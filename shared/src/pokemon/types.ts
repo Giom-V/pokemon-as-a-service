@@ -80,6 +80,7 @@ export interface PokemonDocBuilder {
   mega?: Mega
   megax?: Mega
   megay?: Mega
+  rarity?: 'COMMON' | 'LEGENDARY' | 'MYTHICAL'
 }
 
 export interface PokemonDoc extends PokemonDocBuilder {

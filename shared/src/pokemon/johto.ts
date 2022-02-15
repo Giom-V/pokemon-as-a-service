@@ -2916,7 +2916,7 @@ export const johtoBuilder = {
       ['Iron Head', 'Crunch', 'Rain Dance'],
     ],
     tiers: ['Traditional'],
-    shiny: 'WILD',
+    shiny: 'WILD', rarity: 'LEGENDARY',
   }),
   "potw-244": ensurePkmnBuilder({
     "attack": 115, release: 'ultraball',
@@ -2943,7 +2943,7 @@ export const johtoBuilder = {
       ['Flare Blitz', 'Iron Head', 'Stone Edge', 'Will-O-Wisp'],
     ],
     tiers: ['Traditional'],
-    shiny: 'WILD',
+    shiny: 'WILD', rarity: 'LEGENDARY',
   }),
   "potw-245": ensurePkmnBuilder({
     "speed": 85, release: 'ultraball',
@@ -2971,7 +2971,7 @@ export const johtoBuilder = {
       ['Iron Head', 'Extrasensory', 'Mist'],
     ],
     tiers: ['Traditional'],
-    shiny: 'WILD',
+    shiny: 'WILD', rarity: 'LEGENDARY',
   }),
   "potw-246": ensurePkmnBuilder({
     "eggBase": "potw-246", release: 'greatball',
@@ -3102,7 +3102,7 @@ export const johtoBuilder = {
       ['Dragon Rush'] // ...
     ],
     tiers: ['Traditional'/*, 'Sky Cup' */],
-    shiny: 'SYNCABLE',
+    shiny: 'SYNCABLE', rarity: 'LEGENDARY',
   }),
   "potw-250": ensurePkmnBuilder({
     "species": "Ho-Oh", release: 'ultraball',
@@ -3132,7 +3132,7 @@ export const johtoBuilder = {
     "defense": 90,
     "type1": "Fire",
     tiers: ['Traditional'/*, 'Sky Cup' */],
-    shiny: 'SYNCABLE',
+    shiny: 'SYNCABLE', rarity: 'LEGENDARY',
   }),
   "potw-251": ensurePkmnBuilder({
     "species": "Celebi", release: 'ultraball',
@@ -3161,6 +3161,6 @@ export const johtoBuilder = {
     "attack": 100,
     "defense": 100,
     tiers: ['Traditional'],
-    shiny: 'SYNCABLE',
+    shiny: 'SYNCABLE', rarity: 'MYTHICAL',
   }),
 }

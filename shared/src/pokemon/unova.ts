@@ -3,7 +3,8 @@ import { ensurePkmnBuilder, } from './types'
 export const unovaBuilder = {
   'potw-494': ensurePkmnBuilder({
     species: 'Victini', type1: 'Psychic', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], release: 'ultraball', shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'],
+    release: 'ultraball', shiny: 'FALSE', rarity: 'MYTHICAL',
     pokedex: `This Pokémon brings victory. It is said that Trainers with Victini always win, regardless of the type of encounter.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: ['Stored Power', 'Searing Shot'],
@@ -3145,7 +3146,8 @@ export const unovaBuilder = {
   }),
   'potw-638': ensurePkmnBuilder({
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `This legendary Pokémon battled against humans to protect Pokémon. Its personality is calm and composed.`,
     hp: 91, attack: 90, defense: 129, spAttack: 90, spDefense: 72, speed: 108,
     move: ['Iron Head', 'Sacred Sword'],
@@ -3160,7 +3162,8 @@ export const unovaBuilder = {
   }),
   'potw-639': ensurePkmnBuilder({
     species: 'Terrakion', type1: 'Rock', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `This Pokémon came to the defense of Pokémon that had lost their homes in a war among humans.`,
     hp: 91, attack: 129, defense: 90, spAttack: 72, spDefense: 90, speed: 108,
     move: ['Stone Edge', 'Sacred Sword'],
@@ -3175,7 +3178,8 @@ export const unovaBuilder = {
   }),
   'potw-640': ensurePkmnBuilder({
     species: 'Virizion', type1: 'Grass', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `This Pokémon fought humans in order to protect its friends. Legends about it continue to be passed down.`,
     hp: 91, attack: 90, defense: 72, spAttack: 90, spDefense: 129, speed: 108,
     move: ['Leaf Blade', 'Sacred Sword'],
@@ -3190,7 +3194,8 @@ export const unovaBuilder = {
   }),
   'potw-641': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying', syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -3205,7 +3210,8 @@ export const unovaBuilder = {
   }),
   'potw-641-incarnate': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -3220,7 +3226,8 @@ export const unovaBuilder = {
   }),
   'potw-641-therian': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 100, defense: 80, spAttack: 110, spDefense: 90, speed: 121,
     move: ['Hurricane'],
@@ -3236,7 +3243,8 @@ export const unovaBuilder = {
   'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -3252,7 +3260,8 @@ export const unovaBuilder = {
   }),
   'potw-642-incarnate': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -3268,7 +3277,8 @@ export const unovaBuilder = {
   }),
   'potw-642-therian': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 105, defense: 70, spAttack: 145, spDefense: 80, speed: 101,
     move: ['Thunder', 'Sky Drop'],
@@ -3284,7 +3294,8 @@ export const unovaBuilder = {
   }),
   'potw-643': ensurePkmnBuilder({
     species: 'Reshiram', type1: 'Dragon', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `This Pokémon appears in legends. It sends flames into the air from its tail, burning up everything around it.`,
     hp: 100, attack: 120, defense: 100, spAttack: 150, spDefense: 120, speed: 90,
     move: ['Dragon Pulse', 'Blue Flare'],
@@ -3301,7 +3312,8 @@ export const unovaBuilder = {
   }),
   'potw-644': ensurePkmnBuilder({
     species: 'Zekrom', type1: 'Dragon', type2: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Concealing itself in lightning clouds, it flies throughout the Unova region. It creates electricity in its tail.`,
     hp: 100, attack: 150, defense: 120, spAttack: 120, spDefense: 100, speed: 90,
     move: ['Dragon Claw', 'Bolt Strike'],
@@ -3319,7 +3331,8 @@ export const unovaBuilder = {
   'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
@@ -3334,7 +3347,8 @@ export const unovaBuilder = {
   }),
   'potw-645-incarnate': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
@@ -3349,7 +3363,8 @@ export const unovaBuilder = {
   }),
   'potw-645-therian': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 145, defense: 90, spAttack: 105, spDefense: 80, speed: 91,
     move: ['Earthquake', 'Fly'],
@@ -3364,7 +3379,8 @@ export const unovaBuilder = {
   }),
   'potw-646': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     syncableForms: ['ordinary', 'white', 'black'],
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 130, defense: 90, spAttack: 130, spDefense: 90, speed: 95,
@@ -3384,7 +3400,8 @@ export const unovaBuilder = {
   }),
   'potw-646-black': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 170, defense: 100, spAttack: 120, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Freeze Shock'],
@@ -3403,7 +3420,8 @@ export const unovaBuilder = {
   }),
   'potw-646-white': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 120, defense: 90, spAttack: 170, spDefense: 100, speed: 95,
     move: ['Dragon Pulse', 'Ice Burn'],
@@ -3423,7 +3441,8 @@ export const unovaBuilder = {
   'potw-647': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     syncableForms: ['ordinary', 'resolute'],
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Focus Blast'],
@@ -3438,7 +3457,8 @@ export const unovaBuilder = {
   }),
   'potw-647-ordinary': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Focus Blast'],
@@ -3453,7 +3473,8 @@ export const unovaBuilder = {
   }),
   'potw-647-resolute': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Secret Sword'],
@@ -3469,7 +3490,8 @@ export const unovaBuilder = {
   'potw-648': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
     syncableForms: ['aria', 'pirouette'],
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
     move: ['Hyper Voice', 'Psychic'],
@@ -3487,7 +3509,8 @@ export const unovaBuilder = {
   }),
   'potw-648-aria': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
     move: ['Hyper Voice', 'Psychic'],
@@ -3505,7 +3528,8 @@ export const unovaBuilder = {
   }),
   'potw-648-pirouette': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 128, defense: 90, spAttack: 77, spDefense: 77, speed: 128,
     move: ['Relic Song', 'Close Combat'],
@@ -3523,7 +3547,8 @@ export const unovaBuilder = {
   }),
   'potw-649': ensurePkmnBuilder({
     species: 'Genesect', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `Over 300 million years ago, it was feared as the strongest of hunters. It has been modified by Team Plasma.`,
     hp: 71, attack: 120, defense: 95, spAttack: 120, spDefense: 95, speed: 99,
     move: ['Techno Blast', 'Flash Cannon'],

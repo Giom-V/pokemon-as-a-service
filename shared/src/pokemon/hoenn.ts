@@ -3128,7 +3128,8 @@ export const hoennBuilder = {
   }),
   'potw-377': ensurePkmnBuilder({
     species: 'Regirock', type1: 'Rock',
-    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `REGIROCK was sealed away by people long ago. If this POKéMON's body is damaged in battle, it is said to seek out suitable rocks on its own to repair itself.`,
     hp: 80, attack: 100, defense: 200, spAttack: 50, spDefense: 100, speed: 50,
     move: ['Stone Edge'],
@@ -3148,7 +3149,8 @@ export const hoennBuilder = {
   }),
   'potw-378': ensurePkmnBuilder({
     species: 'Regice', type1: 'Ice',
-    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `REGICE's body was made during an ice age. The deep-frozen body can't be melted, even by fire. This POKéMON controls frigid air of minus 328 degrees F.`,
     hp: 80, attack: 50, defense: 100, spAttack: 100, spDefense: 200, speed: 50,
     move: ['Blizzard'],
@@ -3168,7 +3170,8 @@ export const hoennBuilder = {
   }),
   'potw-379': ensurePkmnBuilder({
     species: 'Registeel', type1: 'Steel',
-    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `REGISTEEL has a body that is harder than any kind of metal. Its body is apparently hollow. No one has any idea what this POKéMON eats.`,
     hp: 80, attack: 75, defense: 150, spAttack: 75, spDefense: 150, speed: 50,
     move: ['Iron Head'],
@@ -3188,7 +3191,8 @@ export const hoennBuilder = {
   }),
   'potw-380': ensurePkmnBuilder({
     species: 'Latias',
-    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    type1: 'Dragon', type2: 'Psychic',
+    shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY',
     tiers: ['Traditional', 'Emerald Cup'/*, 'Sky Cup' */],
     pokedex: `LATIAS is highly sensitive to the emotions of people. If it senses any hostility, this POKéMON ruffles the feathers all over its body and cries shrilly to intimidate the foe.`,
     hp: 80, attack: 80, defense: 90, spAttack: 110, spDefense: 130, speed: 110,
@@ -3214,7 +3218,8 @@ export const hoennBuilder = {
   }),
   'potw-381': ensurePkmnBuilder({
     species: 'Latios',
-    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    type1: 'Dragon', type2: 'Psychic',
+    shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY',
     tiers: ['Traditional', 'Emerald Cup'/*, 'Sky Cup' */],
     pokedex: `LATIOS has the ability to make its foe see an image of what it has seen or imagines in its head. This POKéMON is intelligent and understands human speech.`,
     hp: 80, attack: 90, defense: 80, spAttack: 130, spDefense: 110, speed: 110,
@@ -3240,7 +3245,8 @@ export const hoennBuilder = {
   }),
   'potw-382': ensurePkmnBuilder({
     species: 'Kyogre',
-    type1: 'Water', shiny: 'SYNCABLE', release: 'ultraball',
+    type1: 'Water',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
@@ -3260,7 +3266,8 @@ export const hoennBuilder = {
   }),
   'potw-383': ensurePkmnBuilder({
     species: 'Groudon',
-    type1: 'Ground', shiny: 'SYNCABLE', release: 'ultraball',
+    type1: 'Ground',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
@@ -3282,7 +3289,8 @@ export const hoennBuilder = {
   }),
   'potw-384': ensurePkmnBuilder({
      species: 'Rayquaza',
-     type1: 'Dragon', type2: 'Flying', shiny: 'SYNCABLE', release: 'ultraball',
+     type1: 'Dragon', type2: 'Flying',
+     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
      tiers: ['Traditional', 'Emerald Cup'/*, 'Sky Cup' */],
      pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
      hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
@@ -3305,7 +3313,8 @@ export const hoennBuilder = {
   }),
   'potw-385': ensurePkmnBuilder({
     species: 'Jirachi',
-    type1: 'Steel', type2: 'Psychic', shiny: 'SYNCABLE', release: 'ultraball',
+    type1: 'Steel', type2: 'Psychic',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `A legend states that JIRACHI will make true any wish that is written on notes attached to its head when it awakens. If this POKéMON senses danger, it will fight without awakening.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
@@ -3328,7 +3337,7 @@ export const hoennBuilder = {
   'potw-386': ensurePkmnBuilder({
     species: 'Deoxys',
     syncableForms: ['attack', 'defense', 'speed'],
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 150,
@@ -3352,7 +3361,7 @@ export const hoennBuilder = {
   }),
   'potw-386-attack': ensurePkmnBuilder({
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 180, defense: 20, spAttack: 180, spDefense: 20, speed: 150,
@@ -3376,7 +3385,7 @@ export const hoennBuilder = {
   }),
   'potw-386-defense': ensurePkmnBuilder({
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 70, defense: 160, spAttack: 70, spDefense: 160, speed: 90,
@@ -3400,7 +3409,7 @@ export const hoennBuilder = {
   }),
   'potw-386-speed': ensurePkmnBuilder({
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 95, defense: 90, spAttack: 95, spDefense: 90, speed: 180,
