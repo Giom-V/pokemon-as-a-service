@@ -3,11 +3,11 @@ import { Badge } from "./badge3"
 function pkmnSort(a: Badge, b: Badge) {
   if (a.id < b.id) return -1
   if (a.id > b.id) return 1
-  if (a.personality.variant || b.personality.variant) {
+  if (a.personality.variant  !== undefined || b.personality.variant !== undefined ) {
     if (!a.personality.variant && b.personality.variant) return -1
     if (a.personality.variant && !b.personality.variant) return 1
-    if (a.personality.variant! > b.personality.variant!) return -1
-    if (a.personality.variant! < b.personality.variant!) return 1
+    if (a.personality.variant! > b.personality.variant!) return 1
+    if (a.personality.variant! < b.personality.variant!) return -1
   }
   if (a.personality.gender < b.personality.gender) return -1
   if (a.personality.gender > b.personality.gender) return 1
