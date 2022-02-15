@@ -4,11 +4,9 @@
     They may come back stronger than before, even evolve. You may also
     find eggs from time to time.
   </p>
-  <p>
+  <p *ngIf="parents">
     The <b>Day Care breeding club</b> currently is accepting:
-    <!-- <ul> -->
       <li *ngFor="let p of parents">{{p}}</li>
-    <!-- </ul> -->
   </p>
 </collapsible-card>
 
