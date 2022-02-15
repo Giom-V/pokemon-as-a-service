@@ -73,16 +73,7 @@ export class PagePokedexComponent implements OnInit {
     })
     this.firebase.subscribeUser(async user => {
       if (user) {
-        await this.pullPokedexSprites()
-        this.registered = regions.slice(1, 7).map(r => {
-          const sprites = this.getPokedexSprites(r.range, r.key)
-          return {
-            label: r.label,
-            total: r.total,
-            count: sprites.filter(r => r.registered).length,
-            sprites,
-          }
-        })
+        this.loadRegisteredDex() // Run in parallel
 
         this.living = regions.slice(1, 7).map(r => {
           const sprites = this.getSprites(r.range, 'living', user.pokemon)
@@ -123,6 +114,19 @@ export class PagePokedexComponent implements OnInit {
         this.userPokemon = user.pokemon
         this.hasMoves()
         this.gate.movedex = user.hiddenItemsFound.includes(CATCH_CHARM_BW)
+      }
+    })
+  }
+
+  async loadRegisteredDex() {
+    await this.pullPokedexSprites()
+    this.registered = regions.slice(1, 7).map(r => {
+      const sprites = this.getPokedexSprites(r.range, r.key)
+      return {
+        label: r.label,
+        total: r.total,
+        count: sprites.filter(r => r.registered).length,
+        sprites,
       }
     })
   }
