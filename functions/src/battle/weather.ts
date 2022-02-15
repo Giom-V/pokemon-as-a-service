@@ -92,11 +92,9 @@ export const Weathers: WeathersMapType = {
     name: 'Rain',
     turnsActive: 0,
     weatherBall: 'Water',
-    onActivation: (_, field) => {
-      field.terrain = {...Terrains.Electric}
+    onActivation: () => {
       return new Log()
         .add('It has started to rain.')
-        .add('A surge of electrictiy covered the field.')
     },
     onCasterMove: (_, __, move) => {
       if (move.type === 'Water') {
@@ -111,8 +109,11 @@ export const Weathers: WeathersMapType = {
     name: 'Rain',
     turnsActive: 0,
     weatherBall: 'Water',
-    onActivation: () => {
-      return new Log().add('It has started to rain.')
+    onActivation: (_, field) => {
+      field.terrain = {...Terrains.Electric}
+      return new Log()
+        .add('It has started to rain.')
+        .add('A surge of electrictiy covered the field.')
     },
     onCasterMove: (_, __, move) => {
       if (move.type === 'Water') {
