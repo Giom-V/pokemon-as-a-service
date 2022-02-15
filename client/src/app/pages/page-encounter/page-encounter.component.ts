@@ -40,7 +40,6 @@ export class PageEncounterComponent implements OnInit {
   _season?: string
   _forecast?: WeatherType
   selected?: PokeballId
-  selectionCount?: number
   selectionLabel?: string
   duplicates = false
   catch?: Catch
@@ -93,6 +92,10 @@ export class PageEncounterComponent implements OnInit {
     return Globe[this.user.location]
   }
 
+  get selectionCount() {
+    return this.user.items[this.selected] || 0
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
@@ -121,7 +124,6 @@ export class PageEncounterComponent implements OnInit {
 
   select(item: PokeballId) {
     this.selected = item
-    this.selectionCount = this.user.items[item]
     this.selectionLabel = ITEMS[item].label
   }
 
