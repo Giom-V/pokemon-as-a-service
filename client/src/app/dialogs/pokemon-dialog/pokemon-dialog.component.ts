@@ -54,10 +54,14 @@ export class PokemonDialogComponent implements OnInit {
 
   get count() {
     if (this.filteredEntries.length === 0) return 0
-    return Object.values(this.filteredEntries)
+    const total = Object.values(this.filteredEntries)
       .map(([_, n]) => n)
       .reduce((p, c) => p + c)
-      .toLocaleString()
+    return total
+  }
+
+  get countLabel() {
+    return this.count.toLocaleString()
   }
 
   array(count: number) {
