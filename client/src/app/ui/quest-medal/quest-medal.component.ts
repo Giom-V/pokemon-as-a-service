@@ -79,28 +79,23 @@ export class QuestMedalComponent implements OnInit {
     //   console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
     //   return lastPokeball
     // })()
+
     const questArgs: Requirements = {
-      battleStadiumRecord: [0],
+      battleStadiumRecord: this.user.battleStadiumRecord,
       currentBadges: getAllPokemon(this.user!),
       pokemon: this.user!.pokemon,
       hiddenItemsFound: this.user!.hiddenItemsFound,
       id: '', // Don't need this
       items: this.user!.items,
-      location: Globe['US-MTV'],
-      raidRecord: [],
-      researchCompleted: -1,
-      userJoinedDate: -1,
-      berryGrown: -1,
-      totalTrades: -1,
-      pokedex: {
-        kanto: -1,
-        hoenn: -1,
-        johto: -1,
-        sinnoh: -1,
-        unova: -1,
-      },
-      eggsLaid: -1,
-      moveTutors: -1,
+      location: Globe[this.user.location],
+      raidRecord: this.user.raidRecord,
+      researchCompleted: this.user.researchCompleted,
+      userJoinedDate: 0, // FIXME
+      berryGrown: this.user.berryGrown,
+      totalTrades: (this.user.trainersTraded ?? 0) + (this.user.gtsTraded ?? 0),
+      pokedex: this.user.pokedex!,
+      eggsLaid: this.user.eggsLaid,
+      moveTutors: this.user.moveTutors,
     }
     return questArgs
   }
