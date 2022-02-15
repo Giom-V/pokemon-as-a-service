@@ -87,7 +87,7 @@ if (!process.argv[2]) {
 // node unused-moves.js 123 10 spread
 //      ^ script name   ^   ^  ^________
 //                      pkmn max_count  filter
-// Filter: 'spread' | 'support' | 'recover' | 'special' | 'physical' | 'gen67'
+// Filter: 'spread' | 'support' | 'recover' | 'special' | 'physical' | 'gen67' | 'var4'
 if (process.argv[2]) {
   // Fetch related to a single Pokemon
   (async () => {
@@ -98,7 +98,7 @@ if (process.argv[2]) {
     for (let [move, number] of usedMap) {
       // Additional filtering here
       if(process.argv[4] === 'spread') {
-        if (!['Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)) {
+        if (!['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)) {
           continue
         }
       }
@@ -109,7 +109,7 @@ if (process.argv[2]) {
         if (!Movepool[move].recover) continue
       }
       if (process.argv[4] === 'physical') {
-        if (Movepool[move].attackKey !== 'attack') continue
+        if (Movepool[move].attackKey !== 'attack' || !Movepool[move].power) continue
       }
       if (process.argv[4] === 'special') {
         if (Movepool[move].attackKey !== 'spAttack') continue
@@ -119,6 +119,13 @@ if (process.argv[2]) {
       }
       if (process.argv[4] === 'gen67') {
         if (!introducedGen6.includes(move)) continue
+      }
+      if (process.argv[4] === 'var4') {
+        if (!['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)
+          && Movepool[move].recovery !== true
+        ) {
+          continue
+        }
       }
       if (number < max) {
         if (text.includes(move)) {
