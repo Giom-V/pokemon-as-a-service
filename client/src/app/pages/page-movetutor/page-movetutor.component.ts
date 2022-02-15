@@ -108,6 +108,7 @@ export class PageMovetutorComponent implements AfterViewInit {
         await this.firebase.exec('use_tmtr', { species: this.selection, item: this.tm })
         this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
       }
+      this.close()
       this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 3000})
