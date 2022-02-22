@@ -1579,6 +1579,13 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  Cut: {
+    name: 'Cut', type: 'Normal',
+    power: 0.7, accuracy: 0.95, criticalHit: 1,
+    attackKey: 'attack', defenseKey: 'defense',
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user slices with a blade or sharp claws.',
+  },
   'Dazzling Gleam': {
     name: 'Dazzling Gleam',
     accuracy: 1,
@@ -3384,6 +3391,13 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  'High Horsepower': {
+    name: 'High Horsepower', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.15, accuracy: 0.95, criticalHit: 1,
+    flavor: 'The user strikes fiercely with great effort.',
+    aoe: 'Single Opponent',
+  },
   'High Jump Kick': {
     name: 'High Jump Kick',
     accuracy: 1,
@@ -4470,7 +4484,7 @@ export const Movepool: Movepool = {
   },
   'Muddy Water': {
     name: 'Muddy Water', type: 'Water',
-    attackKey: 'attack', defenseKey: 'defense',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.85, criticalHit: 1, power: 1.1,
     flavor: 'A wave of dirty water crashes into the targets.',
     aoe: 'Nearby Opponents',
@@ -5540,6 +5554,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
   },
+  'Rock Climb': {
+    name: 'Rock Climb', type: 'Normal',
+    power: 1.1, accuracy: 0.85, criticalHit: 1,
+    attackKey: 'attack', defenseKey: 'defense',
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user smashes into the target, which may leave them confused.',
+    onAfterMove: (inp) => Confuse(inp, 0.2),
+  },
   'Rock Polish': {
     name: 'Rock Polish',
     accuracy: Infinity,
@@ -5701,6 +5723,14 @@ export const Movepool: Movepool = {
       log.add(`${caster.species} covered itself in a mystical veil`)
       return log
     }
+  },
+  'Sand Attack': {
+    name: 'Sand Attack', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: 1,
+    flavor: 'The user flings sand, reducing the accuracy of the target.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
   },
   Sandstorm: {
     name: 'Sandstorm',
@@ -6467,6 +6497,19 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.3),
   },
+  'Stomping Tantrum': {
+    name: 'Stomping Tantrum', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.95, accuracy: 1, criticalHit: 1,
+    flavor: 'The user stamps the ground. If the previous move failed, the power doubles.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({caster, move}) => {
+      if (getCondition(caster, 'PreviousMoveFailed')) {
+        move.power *= 2
+      }
+      return new Log()
+    }
+  },
   'Stone Edge': {
     name: 'Stone Edge',
     accuracy: 0.8,
@@ -6504,6 +6547,13 @@ export const Movepool: Movepool = {
     power: 0.8, accuracy: 1, criticalHit: Infinity,
     flavor: 'The user grabs the target and throws them. This move always hits.',
     aoe: 'Single Opponent', contact: true,
+  },
+  Strength: {
+    name: 'Strength', type: 'Normal',
+    power: 1, accuracy: 1, criticalHit: 1,
+    attackKey: 'attack', defenseKey: 'defense',
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user pushes with great force.',
   },
   'String Shot': {
     name: 'String Shot',

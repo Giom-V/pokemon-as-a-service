@@ -948,6 +948,10 @@ export const StatusMap = {
     name: 'Geomancying',
     turnsActive: 0,
   }),
+  PreviousMoveFailed: ensure({
+    name: 'PreviousMoveFailed',
+    turnsActive: 0,
+  }),
   'Future Seen': ensure({
     name: 'Future Seen',
     turnsActive: 0,

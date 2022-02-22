@@ -62,5 +62,6 @@ export type StatusId =
   "SkullDrawn" |
   "SkyPrepared" |
   "Geomancying" |
+  "PreviousMoveFailed" |
   "Future Seen" |
   "Hand Helped"

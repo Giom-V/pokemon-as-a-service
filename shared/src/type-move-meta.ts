@@ -88,6 +88,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Crunch": { type: 'Dark', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user bites with sharp jaws. The target's defense may lower." },
    "Crush Claw": { type: 'Normal', attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user strikes with rough claws. The target's defense may drop." },
    "Crush Grip": { type: 'Normal', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user crushes the target. The more HP the target has, the more damage is done." },
+   "Cut": { type: 'Normal', attackKey: 'attack', power: 0.7, accuracy: 0.95, flavor: "The user slices with a blade or sharp claws." },
    "Dazzling Gleam": { type: 'Fairy', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The targets are struck by a blinding light." },
    "Dark Pulse": { type: 'Dark', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The target is hit by a pulse of dark thoughts. It might flinch." },
    "Dark Void": { type: 'Dark', attackKey: 'attack', power: 0, accuracy: 0.5, flavor: "The targets are pulled into a void of total sleep." },
@@ -212,6 +213,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Helping Hand": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Helps out an ally with their attack." },
    "Hex": { type: 'Ghost', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The user strikes with spooky energy. If the target has a status condition, this attack does more damage." },
    "Hidden Power": { type: 'Psychic', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "High Horsepower": { type: 'Ground', attackKey: 'attack', power: 1.15, accuracy: 0.95, flavor: "The user strikes fiercely with great effort." },
    "High Jump Kick": { type: 'Fighting', attackKey: 'attack', power: 1.5, accuracy: 1, flavor: "The user jumps high in the air and tries to strike. If it misses, it gets hurt." },
    "Hold Back": { type: 'Normal', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "The user strikes at the opponent, but it seems to not be doing so whole-heartedly." },
    "Hone Claws": { type: 'Dark', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user sharpens its claws and prepares to attack. Its attack and speed rise." },
@@ -291,7 +293,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Mud-Slap": { type: 'Ground', attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The user throws mud at the target. Their speed drops." },
    "Mud Bomb": { type: 'Ground', attackKey: 'spAttack', power: 1.1, accuracy: 0.85, flavor: "The user spits up a sphere of mud and whacks the target. Their speed may drop." },
    "Mud Sport": { type: 'Ground', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers the field in a layer of mud. Electric-type moves weaken." },
-   "Muddy Water": { type: 'Water', attackKey: 'attack', power: 1.1, accuracy: 0.85, flavor: "A wave of dirty water crashes into the targets." },
+   "Muddy Water": { type: 'Water', attackKey: 'spAttack', power: 1.1, accuracy: 0.85, flavor: "A wave of dirty water crashes into the targets." },
    "Mystical Fire": { type: 'Fire', attackKey: 'spAttack', power: 0.95, accuracy: 1, flavor: "A strange fire is cast which drops the target's special attack." },
    "Nasty Plot": { type: 'Dark', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user plots frantically, raising their special attack." },
    "Nature Power": { type: 'Normal', attackKey: 'attack', power: 1, accuracy: Infinity, flavor: "The user attacks with the power of nature. This attack changes based on the terrain." },
@@ -361,6 +363,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Reversal": { type: 'Fighting', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user retaliates. The more damage it has, the more this move does." },
    "Roar of Time": { type: 'Dragon', attackKey: 'spAttack', power: 1.7, accuracy: 0.9, flavor: "The user attacks with the power of time. It needs to recharge after." },
    "Rock Blast": { type: 'Rock', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user attacks with multiple rocks in succession." },
+   "Rock Climb": { type: 'Normal', attackKey: 'attack', power: 1.1, accuracy: 0.85, flavor: "The user smashes into the target, which may leave them confused." },
    "Rock Polish": { type: 'Rock', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user polishes its body to move faster." },
    "Rock Slide": { type: 'Rock', attackKey: 'attack', power: 0.95, accuracy: 0.85, flavor: "The user attacks with an avalanche of rocks. Targets may flinch." },
    "Rock Smash": { type: 'Fighting', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "The target is smashed like a common breakable rock." },
@@ -373,6 +376,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Sacred Fire": { type: 'Fire', attackKey: 'attack', power: 1.2, accuracy: 0.95, flavor: "The user emits an ancient fire that has never stopped burning. The target might be burned." },
    "Sacred Sword": { type: 'Fighting', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user attacks with a traditional horn strike. Defenses don't matter here." },
    "Safeguard": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself and friends in a mystic veil that protects against status effects." },
+   "Sand Attack": { type: 'Ground', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user flings sand, reducing the accuracy of the target." },
    "Sandstorm": { type: 'Ground', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user conjures strong wings and sand onto the battlefield." },
    "Sand Tomb": { type: 'Ground', attackKey: 'attack', power: 0.55, accuracy: 0.85, flavor: "The user envelops the target into a vortex of sand that traps them." },
    "Scald": { type: 'Water', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user unleashes a burst of piping hot water, which might even burn the target." },
@@ -428,9 +432,11 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Steamroller": { type: 'Bug', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user rolls over the target, potentially flinching them." },
    "Steel Wing": { type: 'Steel', attackKey: 'attack', power: 0.9, accuracy: 0.9, flavor: "The user flies past the target with reinforced wings." },
    "Stomp": { type: 'Normal', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user stomps the target with a large foot. They might flinch." },
+   "Stomping Tantrum": { type: 'Ground', attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user stamps the ground. If the previous move failed, the power doubles." },
    "Stone Edge": { type: 'Rock', attackKey: 'attack', power: 1.2, accuracy: 0.8, flavor: "The target is smacked by rocks that come out of the earth. Critical hits are more likely." },
    "Stored Power": { type: 'Psychic', attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The user emits a powerful telekinetic burst whose power depends on its stat buffs." },
    "Storm Throw": { type: 'Fighting', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user grabs the target and throws them. This move always hits." },
+   "Strength": { type: 'Normal', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user pushes with great force." },
    "String Shot": { type: 'Bug', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is covered in a sticky web. Their speed drops." },
    "Struggle Bug": { type: 'Bug', attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The user resists the target with bug power. The target's special attack drops." },
    "Stun Spore": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: 0.75, flavor: "The user emits a foul-smelling powder that paralyzes whoever breathes it in." },
@@ -623,6 +629,7 @@ export const SupportMoves: MoveId[] = [
    "Roost",
    "Rototiller",
    "Safeguard",
+   "Sand Attack",
    "Sandstorm",
    "Scary Face",
    "Screech",
@@ -749,6 +756,7 @@ export type MoveId =
   "Crunch" |
   "Crush Claw" |
   "Crush Grip" |
+  "Cut" |
   "Dazzling Gleam" |
   "Dark Pulse" |
   "Dark Void" |
@@ -874,6 +882,7 @@ export type MoveId =
   "Helping Hand" |
   "Hex" |
   "Hidden Power" |
+  "High Horsepower" |
   "High Jump Kick" |
   "Hold Back" |
   "Hone Claws" |
@@ -1027,6 +1036,7 @@ export type MoveId =
   "Reversal" |
   "Roar of Time" |
   "Rock Blast" |
+  "Rock Climb" |
   "Rock Polish" |
   "Rock Slide" |
   "Rock Smash" |
@@ -1039,6 +1049,7 @@ export type MoveId =
   "Sacred Fire" |
   "Sacred Sword" |
   "Safeguard" |
+  "Sand Attack" |
   "Sandstorm" |
   "Sand Tomb" |
   "Scald" |
@@ -1094,9 +1105,11 @@ export type MoveId =
   "Steamroller" |
   "Steel Wing" |
   "Stomp" |
+  "Stomping Tantrum" |
   "Stone Edge" |
   "Stored Power" |
   "Storm Throw" |
+  "Strength" |
   "String Shot" |
   "Struggle" |
   "Struggle Bug" |

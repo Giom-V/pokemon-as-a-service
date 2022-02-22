@@ -5,7 +5,7 @@ import {PokemonDoc, PokemonId, Type} from '../../shared/src/pokemon/types'
 import {ItemId} from '../../shared/src/type-item'
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
-import { Movepool, getCondition, APPLY_TEMP_STATUS } from './battle/movepool'
+import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS, Tier } from '../../shared/src/battle-tiers'
 import { BattleStadium, Users } from './db-types'
@@ -185,7 +185,11 @@ export function attack(params: AttackParams): Log {
 
   // Will this fail once and not for others? I don't think so?
   log.push(move.onBeforeMove?.(moveInput))
-  if (move.failed) return log.debug('Move marked as failed') // No-op. Exit now.
+  if (move.failed) {
+    APPLY_TEMP_STATUS(caster, {...StatusMap['PreviousMoveFailed']})
+    return log.debug('Move marked as failed') // No-op. Exit now.
+  }
+  removeCondition(caster, 'PreviousMoveFailed')
 
   // Create move
   log.add(`${prefix} ${caster.species} used ${move.name}`)
