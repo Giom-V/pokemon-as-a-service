@@ -319,7 +319,6 @@ class PokemonPicker extends PolymerElement {
       }
       return true
     })
-    console.log(`Filtered ${filteredEntries.length} / ${this.currentBadges.length}`)
     this.$['filter-ctx'].innerText = ''
     this.set('filterBadges', filteredEntries)
     this.count = this.filterBadges.length

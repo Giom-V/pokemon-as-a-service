@@ -286,7 +286,6 @@ class PokemonPickerDialog extends PolymerElement {
         return
       }
       const badge3 = Badge.fromLegacy(badge)
-      console.log(badge, badge3.toString())
       this.currentBadges.push({
         id: badge,
         title: this.title(badge),
@@ -297,7 +296,6 @@ class PokemonPickerDialog extends PolymerElement {
         var: badge3.personality.variant,
       })
     })
-    console.log(this.currentBadges)
     if (settings && settings.flagSearch2) {
       this.useCel = true
       this.classList.add('cel')
@@ -443,7 +441,6 @@ class PokemonPickerDialog extends PolymerElement {
       }
       return true
     })
-    console.log(`Filtered ${filteredEntries.length} / ${this.currentBadges.length}`)
     this.$['filter-ctx'].innerText = ''
     this.set('filterBadges', filteredEntries)
     this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
