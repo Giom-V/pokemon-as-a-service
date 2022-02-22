@@ -2191,7 +2191,7 @@ export const johtoBuilder = {
     "eggBase": "potw-220",
     "eggGroup": "Field",
     "type2": "Ground",
-    "move": ["Icicle Crash", "Earthquake"],
+    "move": ["Icicle Crash", "Dig"],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Earthquake', 'Mud-Slap', 
       'Icy Wind', 'Rock Tomb', 'Facade', 'Rock Slide', 'Ice Shard', 
@@ -2205,6 +2205,7 @@ export const johtoBuilder = {
       ['Rock Tomb'],
       ['Superpower', 'Amnesia'],
       ['Iron Head', 'Mist'],
+      ['Powder Snow', 'Bulldoze', 'Mud Sport'],
     ],
     "spDefense": 30,
     "spAttack": 30,
@@ -2218,7 +2219,7 @@ export const johtoBuilder = {
     "eggBase": "potw-220",
     "eggGroup": "Field",
     "type2": "Ground",
-    "move": ["Ice Fang", "Earthquake"],
+    "move": ["Ice Fang", "Magnitude"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Mud-Slap', 'Icy Wind', 'Rock Tomb', 'Facade', 'Rock Slide', 
@@ -2233,6 +2234,7 @@ export const johtoBuilder = {
       ['Stone Edge'],
       ['Superpower', 'Amnesia'],
       ['Iron Head', 'Mist'],
+      ['Rock Slide', 'Mud Sport'],
     ],
     "spAttack": 60,
     "spDefense": 60,

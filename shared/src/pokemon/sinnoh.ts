@@ -2012,7 +2012,7 @@ export const sinnohBuilder = {
     pokedex: `It puts rocks in holes in its palms and uses its muscles to shoot them. GEODUDE are shot at rare times.`,
     eggBase: 'potw-111', eggGroup: ['Monster', 'Field'],
     hp: 115, attack: 140, defense: 130, spAttack: 55, spDefense: 55, speed: 40,
-    move: ['Rock Wrecker', 'Earthquake'],
+    move: ['Rock Wrecker', 'High Horsepower'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Dig', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Fury Cutter', 
@@ -2244,6 +2244,7 @@ export const sinnohBuilder = {
       ['Stone Edge'],
       ['Amnesia'],
       ['Iron Head'],
+      ['Rock Slide', 'Mud Sport'],
     ],
   }),
   'potw-474': ensurePkmnBuilder({
