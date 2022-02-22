@@ -16,7 +16,7 @@
   <ul>
     <li *ngFor="let tm of tms">
       <sprite-item item="{{tm}}" (click)="teachMove(tm)"></sprite-item>
-      <move-span move="{{tm.substring(3)}}"></move-span>
+      <move-span (click)="teachMove(tm)" move="{{tm.substring(3)}}"></move-span>
     </li>
   </ul>
 </mat-card>
