@@ -847,7 +847,7 @@ export const kantoBuilder = {
   }),
   "potw-027": ensurePkmnBuilder({
     "eggGroup": "Field",
-    "move": ["Bulldoze"],
+    "move": ["Sand Tomb"],
     moveTMs: [
       'Ice Punch', 'Snore', 'Dig', 'Bide', 'Earthquake', 
       'Fury Cutter', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 
@@ -861,8 +861,9 @@ export const kantoBuilder = {
     ],
     novelMoves: [[],
       ['Poison Sting'],
-      ['Gyro Ball'],
+      ['Gyro Ball', 'Hone Claws'],
       ['Throat Chop', 'Swords Dance'],
+      ['Bulldoze', 'Sand Attack'],
     ],
     "spDefense": 30,
     "spAttack": 20,
@@ -889,7 +890,7 @@ export const kantoBuilder = {
     "type1": "Ground",
     "species": "Sandslash",
     "pokedex": "Curls up into a spiny ball when threatened. It can roll while curled up to attack or escape.",
-    "move": ["Earthquake"],
+    "move": ["Stomping Tantrum"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Snore', 'Dig', 'Bide', 
       'Earthquake', 'Fury Cutter', 'Rollout', 'Dynamic Punch', 'Iron Tail', 
@@ -904,8 +905,9 @@ export const kantoBuilder = {
     ],
     novelMoves: [[],
       ['Poison Jab'],
-      ['Gyro Ball'],
+      ['Gyro Ball', 'Hone Claws'],
       ['Throat Chop', 'Swords Dance'],
+      ['Earthquake', 'Sand Attack'],
     ],
     "speed": 65,
     "eggBase": "potw-027",
@@ -982,7 +984,7 @@ export const kantoBuilder = {
     "speed": 76,
     "eggGroup": "Undiscovered",
     "type2": "Ground",
-    "move": ["Poison Jab", "Earthquake"],
+    "move": ["Poison Jab", "High Horsepower"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Dig', 'Bide', 'Bubble Beam', 'Thunderbolt', 'Fire Blast', 
@@ -1000,6 +1002,7 @@ export const kantoBuilder = {
       ['Crunch'],
       ['Outrage', 'Sandstorm'],
       ['Ice Punch', 'Reflect'],
+      // Earthquake
     ],
     "spAttack": 75,
     "spDefense": 85,
@@ -1074,7 +1077,7 @@ export const kantoBuilder = {
     "eggBase": ["potw-032", "potw-029"],
     "eggGroup": ["Monster", "Field"],
     "type2": "Ground",
-    "move": ["Poison Jab", "Earthquake"],
+    "move": ["Poison Jab", "High Horsepower"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Dig', 'Bide', 'Bubble Beam', 'Thunderbolt', 'Fire Blast', 
@@ -1091,6 +1094,7 @@ export const kantoBuilder = {
       ['Dynamic Punch'],
       ['Outrage', 'Sandstorm'],
       ['Throat Chop', 'Megahorn', 'Focus Energy'],
+      // Earthquake
     ],
     "spAttack": 85,
     "spDefense": 75,
@@ -1606,7 +1610,7 @@ export const kantoBuilder = {
   }),
   "potw-050": ensurePkmnBuilder({
     "eggGroup": "Field",
-    "move": ["Magnitude"],
+    "move": ["Stomping Tantrum"],
     moveTMs: [
       'Snore', 'Dig', 'Bide', 'Earthquake', 'Mud-Slap', 
       'Rock Tomb', 'Facade', 'Aerial Ace', 'Rock Slide', 'Shadow Claw', 
@@ -1620,6 +1624,7 @@ export const kantoBuilder = {
       ['Rock Tomb'],
       ['Shadow Claw', 'Screech'],
       ['Iron Head', 'Dig', 'Work Up'],
+      // Magnitude
     ],
     "spDefense": 45,
     "spAttack": 35,
@@ -1658,7 +1663,7 @@ export const kantoBuilder = {
     "speed": 120,
     "eggBase": "potw-050",
     "eggGroup": "Field",
-    "move": ["Earthquake"],
+    "move": ["High Horsepower"],
     "spAttack": 50,
     "spDefense": 70,
     "hp": 35,
@@ -2397,7 +2402,7 @@ export const kantoBuilder = {
     "eggBase": "potw-074",
     "eggGroup": "Mineral",
     "type2": "Ground",
-    "move": ["Rollout", "Magnitude"],
+    "move": ["Rollout", "Mud-Slap"],
     moveTMs: [
       'Thunder Punch', 'Fire Punch', 'Snore', 'Double-Edge', 'Dig', 
       'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Fury Cutter', 
@@ -2414,6 +2419,7 @@ export const kantoBuilder = {
       ['Fire Punch'],
       ['Thunder Punch', 'Autotomize'],
       ['Iron Head', 'Screech'],
+      // Magnitue
     ],
     "spDefense": 30,
     "spAttack": 30,
@@ -2426,7 +2432,7 @@ export const kantoBuilder = {
   }),
   "potw-075": ensurePkmnBuilder({
     "type2": "Ground",
-    "move": ["Rollout", "Magnitude"],
+    "move": ["Rollout", "Stomping Tantrum"],
     moveTMs: [
       'Thunder Punch', 'Fire Punch', 'Snore', 'Double-Edge', 'Dig', 
       'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Fury Cutter', 
@@ -2443,6 +2449,7 @@ export const kantoBuilder = {
       ['Fire Punch'],
       ['Thunder Punch', 'Autotomize'],
       ['Iron Head', 'Screech'],
+      // Bulldoze
     ],
     "spAttack": 45,
     "spDefense": 45,
@@ -2466,7 +2473,7 @@ export const kantoBuilder = {
     "eggBase": "potw-074",
     "eggGroup": "Mineral",
     "type2": "Ground",
-    "move": ["Rock Slide", "Earthquake"],
+    "move": ["Rock Slide", "Stomping Tantrum"],
     "moveTMs": [
       'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Double-Edge', 
       'Dig', 'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 
@@ -2567,7 +2574,7 @@ export const kantoBuilder = {
     "eggBase": "potw-079",
     "eggGroup": ["Monster", "Water 1"],
     "type2": "Psychic",
-    "move": ["Brine", "Confusion"],
+    "move": ["Water Gun", "Confusion"],
     moveTMs: [
       'Dream Eater', 'Snore', 'Tri Attack', 'Dive', 'Dig', 
       'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 
@@ -2604,7 +2611,7 @@ export const kantoBuilder = {
     "eggBase": "potw-079",
     "eggGroup": ["Monster", "Water 1"],
     "type2": "Psychic",
-    "move": ["Surf", "Psychic"],
+    "move": ["Water Pulse", "Psychic"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Dream Eater', 'Snore', 'Tri Attack', 
       'Dive', 'Dig', 'Bide', 'Bubble Beam', 'Psywave', 
@@ -3097,7 +3104,7 @@ export const kantoBuilder = {
     "eggBase": "potw-095",
     "eggGroup": "Mineral",
     "type2": "Ground",
-    "move": ["Rock Slide", "Earthquake"],
+    "move": ["Rock Slide", "High Horsepower"],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Bide', 'Earthquake', 
       'Rollout', 'Iron Tail', 'Dragon Breath', 'Rock Tomb', 'Facade', 
@@ -3614,7 +3621,7 @@ export const kantoBuilder = {
     "eggBase": "potw-111",
     "eggGroup": ["Monster", "Field"],
     "type2": "Rock",
-    "move": ["Magnitude", "Rollout"],
+    "move": ["Drill Run", "Rollout"],
     moveTMs: [
       'Snore', 'Dig', 'Bide', 'Thunderbolt', 'Fire Blast', 
       'Earthquake', 'Zap Cannon', 'Rollout', 'Iron Tail', 'Icy Wind', 
@@ -3647,7 +3654,7 @@ export const kantoBuilder = {
     "type1": "Ground",
     "species": "Rhydon",
     "pokedex": "Protected by an armor-like hide, it is capable of living in molten lava of 3,600 degrees.",
-    "move": ["Earthquake", "Rock Slide"],
+    "move": ["Drill Run", "Rock Slide"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Dig', 'Bide', 'Bubble Beam', 'Thunderbolt', 'Fire Blast', 
@@ -3945,7 +3952,7 @@ export const kantoBuilder = {
     "eggBase": "potw-120",
     "eggGroup": "Water 3",
     "type2": "Psychic",
-    "move": ["Surf", "Psychic"],
+    "move": ["Hydro Pump", "Psychic"],
     "spAttack": 100,
     "spDefense": 85,
     "hp": 60,
@@ -4486,7 +4493,7 @@ export const kantoBuilder = {
     "eggBase": "potw-138",
     "eggGroup": ["Water 1", "Water 3"],
     "type2": "Water",
-    "move": ["Ancient Power", "Surf"],
+    "move": ["Ancient Power", "Hydro Pump"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dive', 'Bide', 'Bubble Beam', 
       'Rollout', 'Icy Wind', 'Rock Tomb', 'Facade', 'Water Pulse', 
