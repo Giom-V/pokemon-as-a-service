@@ -7,6 +7,8 @@ import { Globe } from '../../../../../shared/src/locations-list';
 import { GlobalQuest, Medal, PokedexQuest, Quest } from '../../../../../shared/src/quests';
 import { quest } from '../../../../../shared/src/sprites';
 import { Users } from '../../../../../shared/src/server-types'
+import { LocationId } from '../../../../../shared/src/type-location';
+import { LocationService } from 'src/app/service/location.service';
 
 interface SubMedal {
   description: string
@@ -42,6 +44,7 @@ export class QuestMedalComponent implements OnInit {
 
   constructor(
     private firebase: FirebaseService,
+    private locations: LocationService,
   ) {}
 
   ngOnInit(): void {
@@ -70,7 +73,7 @@ export class QuestMedalComponent implements OnInit {
     this.dialog!.nativeElement.close()
   }
 
-  getQuestArgs() {
+  async getQuestArgs() {
     // const {lastPokeball} = this.user
     // const userJoin = (() => {
     //   if (lastPokeball['toMillis']) {
@@ -79,6 +82,9 @@ export class QuestMedalComponent implements OnInit {
     //   console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
     //   return lastPokeball
     // })()
+    let location = {...Globe[this.user.location]}
+    const loc = await this.locations.getLocation(this.user.location)
+    location = {...location, ...loc}
 
     const questArgs: Requirements = {
       battleStadiumRecord: this.user.battleStadiumRecord,
@@ -87,7 +93,7 @@ export class QuestMedalComponent implements OnInit {
       hiddenItemsFound: this.user!.hiddenItemsFound,
       id: '', // Don't need this
       items: this.user!.items,
-      location: Globe[this.user.location],
+      location,
       raidRecord: this.user.raidRecord,
       researchCompleted: this.user.researchCompleted,
       userJoinedDate: 0, // FIXME
@@ -100,8 +106,9 @@ export class QuestMedalComponent implements OnInit {
     return questArgs
   }
 
-  updateCurrentStage() {
-    const counter = this.medal!.condition(this.getQuestArgs())
+  async updateCurrentStage() {
+    const args = await this.getQuestArgs()
+    const counter = this.medal!.condition(args)
     const {medal, i} = (() => {
       let medal = this.medal!.hints[0];
       let i = 0
@@ -124,7 +131,8 @@ export class QuestMedalComponent implements OnInit {
     }
   }
 
-  updateQuest() {
+  async updateQuest() {
+    this.classList = ''
     this.src = quest(this.quest!.badge)
     if (this.quest!.gate) {
       if (!this.user?.hiddenItemsFound.includes(this!.quest!.gate)) {
@@ -133,7 +141,7 @@ export class QuestMedalComponent implements OnInit {
     }
     if (this.quest!.quest) {
       let endOf = false
-      const questArgs = this.getQuestArgs()
+      const questArgs = await this.getQuestArgs()
       this.subquest = {
         completed: true,
         completedHints: [],

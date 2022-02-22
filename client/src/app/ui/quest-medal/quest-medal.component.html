@@ -29,7 +29,7 @@
       <p *ngIf="subquest.uncompletedHint">
         <small>☐ {{subquest.uncompletedHint}}</small>
       </p>
-      <a *ngIf="!classList && subquest.completed" href="/dowsing?{{quest.docId}}">
+      <a *ngIf="classList === 'unfound' && subquest.completed" href="/dowsing?{{quest.docId}}">
         All tasks have been completed! Click here!
       </a>
     </div>
