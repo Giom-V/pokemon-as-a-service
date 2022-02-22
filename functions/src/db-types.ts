@@ -30,7 +30,7 @@ export namespace Users {
     /**
      * Map of Pokemon the user has available and how many of them.
      */
-    pokemon?: TPokemon
+    pokemon: TPokemon
     /**
      * Map of obtained items and their count.
      */

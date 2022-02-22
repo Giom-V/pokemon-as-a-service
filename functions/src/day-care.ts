@@ -134,7 +134,7 @@ export async function getDayCareHistory(userId) {
 }
 
 interface DaycareParams {
-  species: BadgeId[]
+  species: BadgeId[] | PokemonId[]
   heldItem: ItemId | ItemId[],
   isPrivate: boolean
 }

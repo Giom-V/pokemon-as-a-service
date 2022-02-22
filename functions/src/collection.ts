@@ -139,10 +139,9 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       return getLocation('US-MTV') // Default
     })()
     const now = new Date()
-    const userPokemon = getAllPokemon(user)
     try {
       const encounter = group(user, now, location)
-      const availablePokemon = deduplicate(encounter, userPokemon, duplicates)
+      const availablePokemon = deduplicate(encounter, user.pokemon, duplicates)
   
       if (availablePokemon.length === 0) {
         throw new functions.https.HttpsError('out-of-range',

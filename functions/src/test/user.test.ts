@@ -24,6 +24,7 @@ const user: Users.Doc = {
   strikes: 0,
   moveTutors: 0,
   eggsLaid: 0,
+  pokemon: {},
 }
 
 test('User wealth general', t => {
@@ -59,20 +60,21 @@ test('User wealth NaN', t => {
 })
 
 test('hasPokemon', t => {
-  user.currentBadges = ['potw-001', 'potw-002']
   user.pokemon = {
-    ['3#Yf_4' as BadgeId]: 2,
-    ['4#Yf_4' as BadgeId]: 1,
-    ['7#3Yf_4' as BadgeId]: 1, // Squirtle w/MasterBall
+    ['1#Yf_4']: 1,
+    ['2#Yf_4']: 1,
+    ['3#Yf_4']: 2,
+    ['4#Yf_4']: 1,
+    ['7#3Yf_4' as PokemonId]: 1, // Squirtle w/MasterBall
   }
-  t.true(hasPokemon(user, 'potw-001' as PokemonId), 'Should have a Bulbasaur')
-  t.true(hasPokemon(user, ['potw-001', 'potw-002'] as unknown as PokemonId[]), 'Should have both Pkmn')
+  t.true(hasPokemon(user, '1#Yf_4'), 'Should have a Bulbasaur')
+  t.true(hasPokemon(user, ['1#Yf_4', '2#Yf_4']), 'Should have both Pkmn')
   t.true(hasPokemon(user, 'potw-003' as PokemonId), 'Should have Venusaur in compat format')
   t.true(hasPokemon(user, '3#Yf_4'), 'Should have Venusaur in new format')
   t.true(hasPokemon(user, ['3#Yf_4', '4#Yf_4']), 'Should have both new format')
   t.true(hasPokemon(user, 'potw-007' as PokemonId), 'Should recognize Squirtle even with Master Ball')
 
-  t.false(hasPokemon(user, 'potw-010' as PokemonId), 'Should not have Venusaur')
+  t.false(hasPokemon(user, 'potw-010' as PokemonId), 'Should not have Caterpie')
   t.false(hasPokemon(user, ['potw-001', 'potw-001'] as unknown as PokemonId[]), 'Should not have 2 Bulbas')
   t.false(hasPokemon(user, ['4#Yf_4', '4#Yf_4'] as unknown as PokemonId[]), 'Only has one Charm')
   t.false(hasPokemon(user, ['5#Yf_4'] as unknown as PokemonId[]), 'Does not have any Charmeleons')

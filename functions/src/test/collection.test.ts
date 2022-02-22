@@ -3,12 +3,13 @@ import { Users } from '../db-types'
 import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
 import { Globe, Location } from '../../../shared/src/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
-import { BadgeId } from '../../../shared/src/pokemon/types'
+import { BadgeId, PokemonId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
 import { Potw } from '../../../shared/src/badge2'
 import { Pokemon } from '../../../shared/src/badge3'
 import { genReleaseItems, v2Release } from '../collection.utils'
 import * as I from '../../../shared/src/type-pokemon-ids'
+import { hasPokemon } from '../users.utils'
 
 const defaultValues: Users.Doc = {
   location: 'US-MTV',
@@ -29,6 +30,7 @@ const defaultValues: Users.Doc = {
   ldap: 'nobody',
   moveTutors: 0,
   eggsLaid: 0,
+  pokemon: {},
 }
 
 test('Gatekeeping Sinnoh', t => {
@@ -70,17 +72,17 @@ test('Duplicate behavior', t => {
   const common = ENCOUNTERS['pokeball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
-    currentBadges: [
-      P.Caterpie,
-      P.Weedle,
-      P.Snorunt,
-      Potw(P.Snorunt, {gender: 'male'}),
-      Potw(P.Rattata, {shiny: true}),
-      Potw(P.Spearow, {form: 'a'}),
-      Potw(P.Ekans, {var: 2}),
-      Potw(P.Ralts, {gender: 'female'}),
-      Potw(P.Ralts, {gender: 'male'}),
-    ],
+    pokemon: {
+      [Pokemon(I.Caterpie)]: 1,
+      [Pokemon(I.Weedle)]: 1,
+      [Pokemon(I.Snorunt)]: 1,
+      [Pokemon(I.Snorunt, {gender: 'male'})]: 1,
+      [Pokemon(I.Rattata, {shiny: true})]: 1,
+      [Pokemon(I.Burmy, {form: 'trash'})]: 1,
+      [Pokemon(I.Ekans, {variant: 2})]: 1,
+      [Pokemon(I.Ralts, {gender: 'female'})]: 1,
+      [Pokemon(I.Ralts, {gender: 'male'})]: 1,
+    },
     eggs: [],
     hiddenItemsFound: [CATCH_CHARM_GSC],
     items: {},
@@ -93,7 +95,7 @@ test('Duplicate behavior', t => {
   const encounter = common(userDoc, now, location)
   t.true(encounter.list.includes('potw-010'))
 
-  const availableList = deduplicate(encounter, userDoc.currentBadges as BadgeId[], false)
+  const availableList = deduplicate(encounter, userDoc.pokemon, false)
   t.false(availableList.includes('potw-010'), 'Simple Pokemon should be considered duplicate')
   t.true(availableList.includes('potw-361'), 'Genders are considered duplicates')
   t.true(availableList.includes('potw-019'), 'Shinies are considered duplicates')
@@ -162,9 +164,10 @@ test('Release Pokemon', t => {
       ['5#Yf_4' as BadgeId]: 3,
     }
   }
+  t.true(hasPokemon(userDoc, raichu))
 
   // Remove Raichu
-  const items = genReleaseItems(userDoc, [raichu, raichu])
+  const items = genReleaseItems(userDoc, ['potw-026' as PokemonId, 'potw-026' as PokemonId])
   t.deepEqual(items, ['greatball', 'greatball'])
   t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
@@ -177,7 +180,7 @@ test('Release Pokemon', t => {
   })
 
   // Remove Bulb
-  const items2 = genReleaseItems(userDoc, [bulbasaur])
+  const items2 = genReleaseItems(userDoc, ['potw-001' as PokemonId])
   t.deepEqual(items2, ['pokeball'])
   t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
@@ -191,7 +194,7 @@ test('Release Pokemon', t => {
   })
 
   // Remove Venus
-  const items3 = genReleaseItems(userDoc, [venusaur, venusaur])
+  const items3 = genReleaseItems(userDoc, ['potw-003' as PokemonId, 'potw-003' as PokemonId])
   t.deepEqual(items3, ['ultraball', 'ultraball'])
   t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {

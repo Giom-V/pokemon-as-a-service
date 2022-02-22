@@ -25,6 +25,7 @@ test('Checking plots', t => {
       union: false,
     },
     strikes: 0,
+    pokemon: {},
   } as Users.Doc
   t.is(12, F.getTotalPlots(user.berryPlots))
   t.is(200, F.getNextPlotCost(user.berryPlots))

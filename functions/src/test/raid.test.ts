@@ -9,6 +9,7 @@ admin.initializeApp({
 
 import test from 'ava'
 import { Pokemon, Badge } from '../../../shared/src/badge3';
+import { Bulbasaur } from '../../../shared/src/type-pokemon-ids';
 import {violatesSpeciesClause, violatesRoomSize, raidSelectPreconditionCheck, CREATED} from '../battle-raid.utils'
 import { DbRaid, Users } from '../db-types'
 
@@ -42,7 +43,6 @@ const emptyRaid = () => {
 const emptyUser = () => {
   const user: Users.Doc = {
     battleStadiumRecord: [0, 0, 0, 0],
-    currentBadges: ['potw-001'],
     eggs: [],
     eggsLaid: 0,
     hiddenItemsFound: [],
@@ -57,6 +57,9 @@ const emptyUser = () => {
       pokeindex: false, theme: 'dark', union: false,
     },
     strikes: 0,
+    pokemon: {
+      [Pokemon(Bulbasaur)]: 1,
+    }
   }
   return user
 }

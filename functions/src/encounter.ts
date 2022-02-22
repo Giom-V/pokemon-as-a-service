@@ -13,8 +13,8 @@ import spacetime from 'spacetime'
 import { Swarms } from '../../shared/src/swarms'
 import { SWARMS_UNLOCK } from '../../shared/src/quests'
 import { hasPokemon } from './users.utils'
-import {getAllPokemon} from '../../shared/src/badge-inflate'
-import { Pokemon } from '../../shared/src/badge3'
+import {getAllPokemon, inflate, TPokemon} from '../../shared/src/badge-inflate'
+import { Pokemon, Badge } from '../../shared/src/badge3'
 import { Azelf, Mesprit, Pichu, Uxie } from '../../shared/src/type-pokemon-ids'
 
 function setGender(id: BadgeId, gender: PokemonGender) {
@@ -24,11 +24,13 @@ function setGender(id: BadgeId, gender: PokemonGender) {
 };
 
 export function deduplicate(
-    encounters: Encounter, pokemon: readonly BadgeId[],
-    duplicates: boolean) {
+  encounters: Encounter, pokemon: TPokemon, duplicates: boolean
+) {
   if (duplicates) return encounters.list
 
-  const badges: ReadonlySet<BadgeId> = new Set(pokemon)
+  const badges: ReadonlySet<BadgeId> = new Set(
+    inflate(pokemon)!.map(p => new Badge(p).toLegacyString())
+  )
   return encounters.list.filter((id) => {
     const genders = Pkmn.get(id)?.gender
     if (genders?.length) {

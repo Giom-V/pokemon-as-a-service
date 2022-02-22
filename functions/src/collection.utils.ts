@@ -8,10 +8,11 @@ import * as Pkmn from '../../shared/src/pokemon'
 export function genReleaseItems(user: Users.Doc, pokemon: PokemonId[]): ItemId[] {
   const receivedItems: ItemId[] = []
   for (const badgeId of pokemon) {
-    if (!hasPokemon(user, badgeId)) {
+    const badge = Badge.fromLegacy(badgeId)
+    if (!hasPokemon(user, badge.toString())) {
       throw new Error(`User does not have Pokémon ${badgeId}`);
     }
-    removePokemon(user, Badge.fromLegacy(badgeId), 1)
+    removePokemon(user, badge, 1)
     const item = (() => {
       const datastore = Pkmn.get(badgeId)!
       return datastore.release || 'pokeball'
