@@ -72,6 +72,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
     strikes: 0,
     moveTutors: 0,
     eggsLaid: 0,
+    pokemon: {},
   }
   await usersRef.set(defaultUser)
 

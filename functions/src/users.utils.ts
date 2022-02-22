@@ -57,7 +57,7 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => 
       }
     }
   }
-  if (!hasPkmn) {
+  if (!hasPkmn && user.currentBadges) {
     hasPkmn = true // Be optimistic
     // Check the array next
     const parr = [...user.currentBadges!]
@@ -125,7 +125,7 @@ export const removePokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) =
     if (user.pokemon[badge]! === 0) {
       delete user.pokemon[badge]
     }
-  } else if (user.currentBadges!.includes(pkmn.toLegacyString())) {
+  } else if (user.currentBadges?.includes(pkmn.toLegacyString())) {
     const legacy = pkmn.toLegacyString()
     const howMany = user.currentBadges!.filter(x => x === legacy).length
     if (howMany < count) {
