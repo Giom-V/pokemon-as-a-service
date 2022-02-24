@@ -113,7 +113,7 @@
         {{item.rating}} ☆
         &nbsp;-&nbsp;
         {{item.reason}}
-        <button (click)="clear(item.id)">Remove</button>
+        <button mat-button (click)="clear(item.id)">Remove</button>
       </li>
     </ul>
   </div>
@@ -173,7 +173,9 @@
     {{raidPlayers}} / {{raidMax}} players have joined.
   </p>
   <div *ngIf="notInRaid">
-    <button id="raid-join" raised (click)="raidJoin()">Join Raid</button><br>
+    <button mat-button id="raid-join" raised (click)="raidJoin()">
+      Join Raid
+    </button><br>
     <small>
       This will cost {{passPrice}} passes. You have [[_formatNumber(passCount)]] passes.
     </small>
@@ -207,8 +209,7 @@
         <small class="uppercase">{{item.ldap}}@</small>
       </td>
       <td>
-        <!-- <sprite-pokemon [badge]="item.species"></sprite-pokemon> -->
-        <sprite-pokemon badge="{{item.species}}"></sprite-pokemon>
+        <sprite-pokemon badge="{{item.species}}" [dialog]="true"></sprite-pokemon>
       </td>
       <td>
         <sprite-item *ngIf="item.item" item="{{item.item}}"></sprite-item>
@@ -217,9 +218,14 @@
   </table>
   <br>
   <div *ngIf="hosting">
-    <button id="raid-publish" raised (click)="raidPublish()">Make raid public</button><br>
-    <button id="raid-start" raised (click)="raidStart()">Start Raid with Players</button><br>
-    <button id="raid-wish" raised (click)="raidWish()">Use Wishing Piece &nbsp;&nbsp;
+    <button mat-button id="raid-publish" raised (click)="raidPublish()">
+      Make raid public
+    </button><br>
+    <button mat-button id="raid-start" raised (click)="raidStart()">
+      Start Raid with Players
+    </button><br>
+    <button mat-button id="raid-wish" raised (click)="raidWish()">
+      Use Wishing Piece &nbsp;&nbsp;
       <sprite-item item="wishingpiece"></sprite-item>
     </button>
     <small>
@@ -237,11 +243,13 @@
     <button mat-button raised (click)="openItems()">Select Item</button>
     <dialog-items #items></dialog-items>
     <mat-slide-toggle id="ready">Ready</mat-slide-toggle>
-    <button raised id="raid-select">Select</button><br>
+    <button mat-button raised id="raid-select">Select</button><br>
   </div>
   <br><span id="picker-msg"></span>
   <br><br>
-  <button id="raid-leave" raised>Leave Raid</button>
+  <button mat-button id="raid-leave" raised>
+    Leave Raid
+  </button>
   <br><br>
   <button mat-button raised (click)="reset()">
     Return to raid list
@@ -283,12 +291,12 @@
     <div *ngFor="let item of playerArray" class="raidPlayer">
       <div class="mine" *ngIf="item.mine">
         <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
-        <sprite-pokemon class="battler {{resultClass}}" badge="{{item.species}}">
+        <sprite-pokemon class="battler {{resultClass}}" badge="{{item.species}}" [dialog]="true">
         </sprite-pokemon>
       </div>
       <div *ngIf="!item.mine">
         <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
-        <sprite-pokemon class="battler {{resultClass}}" badge="{{item.species}}">
+        <sprite-pokemon class="battler {{resultClass}}" badge="{{item.species}}" [dialog]="true">
         </sprite-pokemon>
       </div>
     </div>

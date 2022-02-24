@@ -51,7 +51,7 @@
   <br>
   <li *ngFor="let n of notices">{{n}}</li>
   <li *ngFor="let entry of pokemon">
-    <sprite-pokemon badge="{{entry[0]}}" dialog="true">
+    <sprite-pokemon badge="{{entry[0]}}" [dialog]="true">
     </sprite-pokemon>
     x{{entry[1]}}
   </li>

@@ -23,7 +23,7 @@
     The egg is hatching...
   </span>
   <span *ngIf="hatchStatus === 'after'">
-    <sprite-pokemon badge="{{hatchSpecies}}" dialog="true"></sprite-pokemon>
+    <sprite-pokemon badge="{{hatchSpecies}}" [dialog]="true"></sprite-pokemon>
     <br>
     Your egg hatched into {{hatchLabel}}!
   </span>

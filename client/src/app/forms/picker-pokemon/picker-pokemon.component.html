@@ -8,7 +8,7 @@
 <div *ngIf="multiple !== 'true'">
   <span *ngFor="let entry of filteredEntries">
     <sprite-pokemon *ngFor="let i of array(entry[1])"
-      badge="{{entry[0]}}" dialog="true">
+      badge="{{entry[0]}}" [dialog]="true">
     </sprite-pokemon>
   </span>
 </div>

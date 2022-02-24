@@ -5,7 +5,7 @@
   </pokemon-picker>
   <div id="pokemon-dedupe" *ngIf="view === 'map'">
     <li *ngFor="let entry of pokemon">
-      <sprite-pokemon badge="{{entry[0]}}" dialog="true"></sprite-pokemon>
+      <sprite-pokemon badge="{{entry[0]}}" [dialog]="true"></sprite-pokemon>
       x{{entry[1]}}
     </li>
   </div>

@@ -6,7 +6,7 @@
       {{r.count}}/{{r.total}}
       <br>
       <span *ngFor="let sprite of r.sprites">
-        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
+        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
         </sprite-pokemon>
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
@@ -21,7 +21,7 @@
       {{r.count}}/{{r.total}}
       <br>
       <span *ngFor="let sprite of r.sprites">
-        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
+        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
         </sprite-pokemon>
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
@@ -36,7 +36,7 @@
       {{r.count}}/{{r.total}}
       <br>
       <span *ngFor="let sprite of r.sprites">
-        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
+        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
         </sprite-pokemon>
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
@@ -51,7 +51,7 @@
       {{unown.count}}/{{unown.total}}
       <br>
       <span *ngFor="let sprite of unown.sprites">
-        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
+        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
         </sprite-pokemon>
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
@@ -72,7 +72,7 @@
       </small>
       <br>
       <span *ngFor="let sprite of variants.sprites">
-        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
+        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
         </sprite-pokemon>
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
@@ -86,6 +86,12 @@
       <li *ngFor="let move of moves">
         <move-span move="{{move.name}}" [attr.disabled]="!move.registered"></move-span>
       </li>
+    </mat-card>
+  </mat-tab>
+
+  <mat-tab label="Berry Dex" *ngIf="false">
+    <mat-card>
+      TODO
     </mat-card>
   </mat-tab>
 </mat-tab-group>
