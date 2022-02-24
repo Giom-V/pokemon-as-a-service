@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+paper-button {
+  background-color: red;
+  color: white;
+  font-size: 10pt;
+  margin-bottom: 24px;
+}
+
+paper-button[disabled] {
+    background-color: #999;
+}

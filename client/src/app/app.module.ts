@@ -61,6 +61,9 @@ import { ButtonLocationComponent } from './ui/button-location/button-location.co
 import { PageMovedeleterComponent } from './pages/page-movedeleter/page-movedeleter.component';
 import { PageMovetutorComponent } from './pages/page-movetutor/page-movetutor.component';
 import { ResearchTaskComponent } from './ui/research-task/research-task.component';
+import { MatchLogComponent } from './ui/match-log/match-log.component';
+import { CelServiceComponent } from './service/cel-service/cel-service.component';
+import { PageDowseComponent } from './pages/page-dowse/page-dowse.component';
 
 @NgModule({
   declarations: [
@@ -108,6 +111,9 @@ import { ResearchTaskComponent } from './ui/research-task/research-task.componen
     PageMovedeleterComponent,
     PageMovetutorComponent,
     ResearchTaskComponent,
+    MatchLogComponent,
+    CelServiceComponent,
+    PageDowseComponent,
   ],
   imports: [
     BrowserModule,

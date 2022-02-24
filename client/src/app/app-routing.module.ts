@@ -6,6 +6,7 @@ import { PageBankComponent } from './pages/page-bank/page-bank.component';
 import { PageBattleComponent } from './pages/page-battle/page-battle.component';
 import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
 import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
+import { PageDowseComponent } from './pages/page-dowse/page-dowse.component';
 import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
 import { PageEncounterComponent } from './pages/page-encounter/page-encounter.component';
 import { PageFarmComponent } from './pages/page-farm/page-farm.component';
@@ -24,6 +25,7 @@ import { PageTrainerComponent } from './pages/page-trainer/page-trainer.componen
 
 const routes: Routes = [
   {path: '', component: PagePokemonComponent},
+  {path: 'dowsing', component: PageDowseComponent},
   {path: 'pokemon', children: [
     {path: 'collection', component: PagePokemonComponent},
     {path: 'eggs', component: PageEggsComponent},
@@ -57,6 +59,7 @@ const routes: Routes = [
   {path: 'help', component: PageAboutComponent},
   // URL compat
   {path: 'raids', component: PageRaidComponent},
+  {path: 'trade', component: PageTradeComponent},
   // {path: '**'}, // 404
 ];
 

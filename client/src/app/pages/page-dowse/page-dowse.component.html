@@ -1,0 +1,9 @@
+<mat-card>
+  <div *ngIf="dowseType === 0">
+    Scanning the area with the dowsing machine...<br>
+    <img src="{{DOWSING_MCHN}}" />
+  </div>
+  <div *ngIf="dowseType === 9">
+    {{textRes}}
+  </div>
+</mat-card>
