@@ -328,7 +328,7 @@ const radioQuizRewards: ItemId[][] = [
   ],
 ]
 
-exports.radio_quiz = functions.https.onCall(async (data, context) => {
+export const radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {question, answer, hiddenItem} = data
   await gameConfigLoad()
@@ -338,20 +338,20 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
     const user = userRef.data()
     const {items, hiddenItemsFound} = user
     if (hiddenItemsFound.includes(hiddenItem)) {
-      return {
-        html: `Sorry, you have already played this week.`
-      }
+      throw new functions.https.HttpsError('already-exists',
+        'Sorry, you have already played this week.')
     }
     if (!radioQuizHiddenIds().includes(hiddenItem)) {
+      throw new functions.https.HttpsError('deadline-exceeded',
+        `You try to call in the answer, but the show has already ended.`)
       return {
         html: `You try to call in the answer, but the show has already ended.`
       }
     }
     const docData = RQ.Questions.filter(q => q.id === question)[0]
     if (!docData) {
-      return {
-        html: `You try to call in the answer, but the show has already ended.`
-      }
+      throw new functions.https.HttpsError('not-found',
+        'Cool answer, but that really is not what we were looking for.')
     }
     console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
 
@@ -391,6 +391,7 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
       }
       return {
         prize,
+        question: docData.question,
         html: `${Sprite.img(Sprite.item(prize as ItemId))}<br>` +
           `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
       }
@@ -436,6 +437,9 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
       }
       return {
         prize,
+        quesition: docData.question,
+        sprite,
+        label,
         html: `${Sprite.img(sprite)}<br>` +
           `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
       }
@@ -454,6 +458,7 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
     }
 
     return {
+      question: docData.question,
       html: `Sorry, that was the wrong answer! That's all the time we have this week. Try again next time.`
     }
   })
