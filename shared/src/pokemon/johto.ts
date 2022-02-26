@@ -589,7 +589,7 @@ export const johtoBuilder = {
     "eggBase": "potw-170",
     "eggGroup": "Water 2",
     "type2": "Electric",
-    "move": ["Bubble Beam", "Discharge"],
+    "move": ["Bubble Beam", "Electro Ball"],
     moveTMs: [
       'Snore', 'Dive', 'Bubble Beam', 'Thunderbolt', 'Zap Cannon', 
       'Icy Wind', 'Shock Wave', 'Facade', 'Water Pulse', 'Brine', 
@@ -867,7 +867,7 @@ export const johtoBuilder = {
   }),
   "potw-179": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
-    "move": ["Discharge"],
+    "move": ["Electro Ball"],
     moveTMs: [
       'Fire Punch', 'Snore', 'Thunderbolt', 'Zap Cannon', 'Iron Tail', 
       'Swift', 'Shock Wave', 'Facade', 'Charge Beam', 'Electroweb', 
@@ -899,7 +899,7 @@ export const johtoBuilder = {
   }),
   "potw-180": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
-    "move": ["Discharge"],
+    "move": ["Electro Ball"],
     moveTMs: [
       'Thunder Punch', 'Fire Punch', 'Snore', 'Thunderbolt', 'Zap Cannon', 
       'Dynamic Punch', 'Iron Tail', 'Swift', 'Focus Punch', 'Shock Wave', 
@@ -1088,7 +1088,7 @@ export const johtoBuilder = {
   "potw-186": ensurePkmnBuilder({
     "eggBase": "potw-060",
     "eggGroup": "Water 1",
-    "move": ["Surf"],
+    "move": ["Whirlpool"],
     "spAttack": 90,
     "spDefense": 100,
     "hp": 90,
@@ -1377,7 +1377,7 @@ export const johtoBuilder = {
     "eggBase": "potw-194",
     "eggGroup": ["Water 1", "Field"],
     "type2": "Ground",
-    "move": ["Waterfall", "Earthquake"],
+    "move": ["Waterfall", "Stomping Tantrum"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
       'Earthquake', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 
@@ -1748,7 +1748,7 @@ export const johtoBuilder = {
     shiny: 'WILD',
   }),
   "potw-207": ensurePkmnBuilder({
-    "move": ["Earthquake", "Wing Attack"],
+    "move": ["Sand Tomb", "Wing Attack"],
     moveTMs: [
       'Dream Eater', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Steel Wing', 'Fury Cutter', 'Iron Tail', 'Swift', 'Rock Tomb', 
@@ -1790,7 +1790,7 @@ export const johtoBuilder = {
     "type1": "Steel",
     "species": "Steelix",
     "pokedex": "The many small metal particles that cover this Pokémon's body reflect bright light well.",
-    "move": ["Iron Tail", "Earthquake"],
+    "move": ["Iron Tail", "High Horsepower"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Rollout', 'Iron Tail', 'Dragon Breath', 'Rock Tomb', 'Facade', 
@@ -2167,7 +2167,7 @@ export const johtoBuilder = {
     "eggBase": "potw-218",
     "eggGroup": "Amorphous",
     "type2": "Rock",
-    "move": ["Lava Plume", "Rock Slide"],
+    "move": ["Incinerate", "Rock Slide"],
     "spAttack": 90,
     "spDefense": 80,
     "hp": 60,
@@ -2219,7 +2219,7 @@ export const johtoBuilder = {
     "eggBase": "potw-220",
     "eggGroup": "Field",
     "type2": "Ground",
-    "move": ["Ice Fang", "Magnitude"],
+    "move": ["Ice Fang", "High Horsepower"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Mud-Slap', 'Icy Wind', 'Rock Tomb', 'Facade', 'Rock Slide', 
@@ -2530,7 +2530,7 @@ export const johtoBuilder = {
     shiny: 'WILD',
   }),
   "potw-231": ensurePkmnBuilder({
-    "move": ["Bulldoze"],
+    "move": ["Dig"],
     moveTMs: [
       'Snore', 'Double-Edge', 'Earthquake', 'Mud-Slap', 'Rollout', 
       'Iron Tail', 'Rock Tomb', 'Facade', 'Rock Slide', 'Ice Shard', 
@@ -2565,7 +2565,7 @@ export const johtoBuilder = {
     "speed": 50,
     "eggBase": "potw-231",
     "eggGroup": "Field",
-    "move": ["Bulldoze"],
+    "move": ["High Horsepower"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Earthquake', 'Mud-Slap', 'Rollout', 
       'Iron Tail', 'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 
@@ -2778,7 +2778,7 @@ export const johtoBuilder = {
     "species": "Elekid",
     "pokedex": "It loves violent thunder. The space between its horns flickers bluish-white when it is charging energy.",
     "speed": 95,
-    "move": ["Discharge"],
+    "move": ["Electro Ball"],
     moveTMs: [
       'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Thunderbolt', 
       'Zap Cannon', 'Dynamic Punch', 'Swift', 'Focus Punch', 'Shock Wave', 
@@ -2989,7 +2989,7 @@ export const johtoBuilder = {
     "levelTo": "potw-247",
     "species": "Larvitar",
     "pokedex": "Born deep underground, this Pokémon becomes a pupa after eating enough dirt to make a mountain.",
-    "move": ["Stone Edge", "Earthquake"],
+    "move": ["Stomping Tantrum", "Earthquake"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
       'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 'Chip Away', 
@@ -3015,7 +3015,7 @@ export const johtoBuilder = {
     "eggBase": "potw-246",
     "eggGroup": "Monster",
     "type2": "Ground",
-    "move": ["Stone Edge", "Earthquake"],
+    "move": ["Stomping Tantrum", "Earthquake"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
       'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 'Chip Away', 

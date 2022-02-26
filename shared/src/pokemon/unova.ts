@@ -1280,7 +1280,7 @@ export const unovaBuilder = {
     eggBase: 'potw-551', eggGroup: ['Field'],
     pokedex: `They never allow prey to escape. Their jaws are so powerful, they can crush the body of an automobile.`,
     hp: 95, attack: 117, defense: 70, spAttack: 65, spDefense: 70, speed: 92,
-    move: ['Earthquake', 'Foul Play'],
+    move: ['High Horsepower', 'Foul Play'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Mud-Slap', 'Iron Tail', 'Rock Tomb', 'Focus Punch', 'Facade', 
@@ -2805,7 +2805,7 @@ export const unovaBuilder = {
     levelAt: 43, levelTo: 'potw-623',
     pokedex: `The energy that burns inside it enables it to move, but no one has yet been able to identify this energy.`,
     hp: 59, attack: 74, defense: 50, spAttack: 35, spDefense: 50, speed: 35,
-    move: ['Magnitude', 'Shadow Punch'],
+    move: ['Stomping Tantrum', 'Shadow Punch'],
     moveTMs: [
       'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Earthquake', 
       'Mud-Slap', 'Rollout', 'Shadow Ball', 'Dynamic Punch', 'Icy Wind', 
@@ -2826,7 +2826,7 @@ export const unovaBuilder = {
     eggBase: 'potw-622', eggGroup: ['Mineral'],
     pokedex: `It flies across the sky at Mach speeds. Removing the seal on its chest makes its internal energy go out of control.`,
     hp: 89, attack: 124, defense: 80, spAttack: 55, spDefense: 80, speed: 55,
-    move: ['Earthquake', 'Shadow Punch'],
+    move: ['High Horsepower', 'Shadow Punch'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Snore', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Rollout', 

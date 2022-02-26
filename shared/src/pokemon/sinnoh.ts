@@ -53,7 +53,7 @@ export const sinnohBuilder = {
     pokedex: `Small Pokémon occasionally gather on its unmoving back to begin building their nests.`,
     eggBase: 'potw-387', eggGroup: ['Monster', 'Grass'],
     hp: 95, attack: 109, defense: 105, spAttack: 75, spDefense: 85, speed: 56,
-    move: ['Wood Hammer', 'Earthquake'],
+    move: ['Wood Hammer', 'Stomping Tantrum'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Double-Edge', 'Mega Drain', 
       'Earthquake', 'Iron Tail', 'Rock Tomb', 'Facade', 'Rock Slide', 
@@ -882,7 +882,7 @@ export const sinnohBuilder = {
     pokedex: `It makes fur balls that crackle with static electricity. It stores them with berries in tree holes.`,
     eggBase: 'potw-417', eggGroup: ['Field', 'Fairy'],
     hp: 60, attack: 45, defense: 70, spAttack: 45, spDefense: 90, speed: 95,
-    move: ['Discharge'],
+    move: ['Nuzzle'],
     moveTMs: [
       'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
       'Rollout', 'Iron Tail', 'Swift', 'Shock Wave', 'Facade', 
@@ -1535,7 +1535,7 @@ export const sinnohBuilder = {
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     levelAt: 48, levelTo: 'potw-445',
     hp: 68, attack: 90, defense: 65, spAttack: 50, spDefense: 55, speed: 82,
-    move: ['Outrage', 'Earthquake'],
+    move: ['Outrage', 'Stomping Tantrum'],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Fire Blast', 'Earthquake', 
       'Fury Cutter', 'Iron Tail', 'Dragon Breath', 'Swift', 'Rock Tomb', 
@@ -1558,7 +1558,7 @@ export const sinnohBuilder = {
     pokedex: `When it folds up its body and extends its wings, it looks like a jet plane. It flies at sonic speed.`,
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     hp: 108, attack: 130, defense: 95, spAttack: 80, spDefense: 85, speed: 102,
-    move: ['Dragon Rush', 'Earthquake'],
+    move: ['Dragon Rush', 'Stomping Tantrum'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Fire Blast', 
       'Earthquake', 'Fury Cutter', 'Iron Tail', 'Dragon Breath', 'Swift', 
@@ -1680,7 +1680,7 @@ export const sinnohBuilder = {
     pokedex: `It blasts internally stored sand from ports on its body to create a towering twister for attack.`,
     eggBase: 'potw-449', eggGroup: ['Field'],
     hp: 108, attack: 112, defense: 118, spAttack: 68, spDefense: 72, speed: 47,
-    move: ['Earthquake'],
+    move: ['High Horsepower'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Iron Tail', 'Rock Tomb', 'Facade', 'Water Pulse', 'Rock Slide', 
@@ -1964,7 +1964,7 @@ export const sinnohBuilder = {
     pokedex: `It evolved from exposure to a special magnetic field. Three units generate magnetism.`,
     eggBase: 'potw-081', eggGroup: 'Mineral',
     hp: 70, attack: 70, defense: 115, spAttack: 130, spDefense: 90, speed: 60,
-    move: ['Discharge', 'Flash Cannon'],
+    move: ['Thunder', 'Magnet Bomb'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Tri Attack', 'Thunderbolt', 'Zap Cannon', 
       'Rollout', 'Swift', 'Shock Wave', 'Facade', 'Flash Cannon', 
@@ -2086,7 +2086,7 @@ export const sinnohBuilder = {
     pokedex: `It blasts fireballs of over 3,600 degrees F from the ends of its arms. It lives in volcanic craters.`,
     eggBase: 'potw-126', eggGroup: 'Human-Like',
     hp: 75, attack: 95, defense: 67, spAttack: 125, spDefense: 95, speed: 93,
-    move: ['Lava Plume'],
+    move: ['Fire Blast'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Thunderbolt', 'Fire Blast', 'Earthquake', 'Dynamic Punch', 'Iron Tail', 
@@ -2204,7 +2204,7 @@ export const sinnohBuilder = {
     pokedex: `It observes prey while hanging inverted from branches. When the chance presents itself, it swoops!`,
     eggBase: 'potw-207', eggGroup: 'Bug',
     hp: 75, attack: 95, defense: 125, spAttack: 45, spDefense: 75, speed: 95,
-    move: ['Earthquake', 'Wing Attack'],
+    move: ['Sand Tomb', 'Wing Attack'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Steel Wing', 'Fury Cutter', 'Iron Tail', 'Swift', 'Rock Tomb', 
@@ -2229,7 +2229,7 @@ export const sinnohBuilder = {
     pokedex: `Its impressive tusks are made of ice. The population thinned when it turned warm after the ice age.`,
     eggBase: 'potw-220', eggGroup: 'Field',
     hp: 110, attack: 130, defense: 80, spAttack: 70, spDefense: 60, speed: 80,
-    move: ['Ice Fang', 'Earthquake', 'Ancient Power'],
+    move: ['Ice Fang', 'High Horsepower', 'Ancient Power'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
       'Mud-Slap', 'Fury Cutter', 'Icy Wind', 'Rock Tomb', 'Facade', 
@@ -2381,7 +2381,7 @@ export const sinnohBuilder = {
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 50, defense: 77, spAttack: 95, spDefense: 77, speed: 91,
-    move: ['Discharge', 'Ominous Wind'],
+    move: ['Electro Ball', 'Ominous Wind'],
     moveTMs: [
       'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 'Swift', 
       'Shock Wave', 'Overheat', 'Facade', 'Leaf Storm', 'Charge Beam', 
@@ -2403,7 +2403,7 @@ export const sinnohBuilder = {
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
-    move: ['Discharge', 'Air Slash'],
+    move: ['Electro Ball', 'Air Slash'],
     moveTMs: [
       'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 'Swift', 
       'Shock Wave', 'Overheat', 'Facade', 'Leaf Storm', 'Charge Beam', 
@@ -2425,7 +2425,7 @@ export const sinnohBuilder = {
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
-    move: ['Discharge', 'Blizzard'],
+    move: ['Electro Ball', 'Blizzard'],
     moveTMs: [
       'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 'Swift', 
       'Shock Wave', 'Overheat', 'Facade', 'Leaf Storm', 'Charge Beam', 
@@ -2447,7 +2447,7 @@ export const sinnohBuilder = {
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
-    move: ['Discharge', 'Overheat'],
+    move: ['Electro Ball', 'Overheat'],
     moveTMs: [
       'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 'Swift', 
       'Shock Wave', 'Overheat', 'Facade', 'Leaf Storm', 'Charge Beam', 
@@ -2469,7 +2469,7 @@ export const sinnohBuilder = {
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
-    move: ['Discharge', 'Leaf Storm'],
+    move: ['Electro Ball', 'Leaf Storm'],
     moveTMs: [
       'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 'Swift', 
       'Shock Wave', 'Overheat', 'Facade', 'Leaf Storm', 'Charge Beam', 
@@ -2491,7 +2491,7 @@ export const sinnohBuilder = {
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
-    move: ['Discharge', 'Hydro Pump'],
+    move: ['Electro Ball', 'Hydro Pump'],
     moveTMs: [
       'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 'Swift', 
       'Shock Wave', 'Overheat', 'Facade', 'Leaf Storm', 'Charge Beam', 

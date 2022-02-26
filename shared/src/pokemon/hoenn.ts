@@ -190,7 +190,7 @@ export const hoennBuilder = {
     eggBase: 'potw-258', eggGroup: ['Monster', 'Water 1'],
     levelAt: 36, levelTo: 'potw-260',
     hp: 70, attack: 85, defense: 70, spAttack: 60, spDefense: 70, speed: 50,
-    move: ['Water Pulse', 'Bulldoze'],
+    move: ['Water Pulse', 'Stomping Tantrum'],
     moveTMs: [
       'Ice Punch', 'Snore', 'Double-Edge', 'Dive', 'Dig', 
       'Bide', 'Sludge', 'Earthquake', 'Mud-Slap', 'Rollout', 
@@ -214,7 +214,7 @@ export const hoennBuilder = {
     pokedex: 'SWAMPERT is very strong. It has enough power to easily drag a boulder weighing more than a ton. This POKéMON also has powerful vision that lets it see even in murky water.',
     eggBase: 'potw-258', eggGroup: ['Monster', 'Water 1'],
     hp: 100, attack: 110, defense: 90, spAttack: 85, spDefense: 90, speed: 60,
-    move: ['Water Pulse', 'Earthquake'],
+    move: ['Water Pulse', 'High Horsepower'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Snore', 'Double-Edge', 'Dive', 
       'Dig', 'Bide', 'Sludge', 'Earthquake', 'Mud-Slap', 
@@ -1426,7 +1426,7 @@ export const hoennBuilder = {
     eggBase: 'potw-309', eggGroup: ['Field'],
     levelAt: 26, levelTo: 'potw-310',
     hp: 40, attack: 45, defense: 40, spAttack: 65, spDefense: 40, speed: 65,
-    move: ['Discharge'],
+    move: ['Electro Ball'],
     moveTMs: [
       'Snore', 'Thunderbolt', 'Iron Tail', 'Swift', 'Shock Wave', 
       'Facade', 'Charge Beam', 'Spark', 'Secret Power', 'Protect', 
@@ -1738,7 +1738,7 @@ export const hoennBuilder = {
     eggBase: 'potw-322', eggGroup: 'Field',
     levelAt: 33, levelTo: 'potw-323',
     hp: 60, attack: 60, defense: 40, spAttack: 65, spDefense: 45, speed: 35,
-    move: ['Ember', 'Magnitude'],
+    move: ['Ember', 'Mud Bomb'],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Fire Blast', 'Earthquake', 
       'Rollout', 'Rock Tomb', 'Overheat', 'Facade', 'Rock Slide', 
@@ -1761,7 +1761,7 @@ export const hoennBuilder = {
     pokedex: `CAMERUPT has a volcano inside its body. Magma of 18,000 degrees F courses through its body. Occasionally, the humps on this POKéMON's back erupt, spewing the superheated magma.`,
     eggBase: 'potw-322', eggGroup: 'Field',
     hp: 70, attack: 100, defense: 70, spAttack: 105, spDefense: 75, speed: 40,
-    move: ['Eruption', 'Earthquake'],
+    move: ['Eruption', 'Mud Bomb'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Dig', 'Fire Blast', 
       'Earthquake', 'Rollout', 'Rock Tomb', 'Overheat', 'Facade', 
@@ -1886,7 +1886,7 @@ export const hoennBuilder = {
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     levelAt: 35, levelTo: 'potw-329',
     hp: 45, attack: 100, defense: 45, spAttack: 45, spDefense: 45, speed: 10,
-    move: ['Magnitude'],
+    move: ['Sand Tomb'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Dig', 'Bide', 
       'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Rock Tomb', 'Facade', 
@@ -1910,7 +1910,7 @@ export const hoennBuilder = {
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     levelAt: 45, levelTo: 'potw-330',
     hp: 50, attack: 70, defense: 50, spAttack: 50, spDefense: 50, speed: 70,
-    move: ['Magnitude', 'Dragon Breath'],
+    move: ['Sand Tomb', 'Dragon Breath'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Dig', 'Bide', 
       'Earthquake', 'Steel Wing', 'Mud-Slap', 'Fury Cutter', 'Dragon Breath', 
@@ -1935,7 +1935,7 @@ export const hoennBuilder = {
     pokedex: `FLYGON is nicknamed "the elemental spirit of the desert." Because its flapping wings whip up a cloud of sand, this POKéMON is always enveloped in a sandstorm while flying.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     hp: 80, attack: 100, defense: 80, spAttack: 80, spDefense: 80, speed: 100,
-    move: ['Earthquake', 'Dragon Breath'],
+    move: ['Earth Power', 'Dragon Breath'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Dig', 'Bide', 'Fire Blast', 'Earthquake', 'Steel Wing', 
@@ -2161,7 +2161,7 @@ export const hoennBuilder = {
     eggBase: 'potw-339', eggGroup: 'Water 2',
     levelAt: 30, levelTo: 'potw-340',
     hp: 50, attack: 48, defense: 43, spAttack: 46, spDefense: 41, speed: 60,
-    move: ['Water Gun', 'Magnitude'],
+    move: ['Water Gun', 'Mud-Slap'],
     moveTMs: [
       'Snore', 'Dive', 'Earthquake', 'Mud-Slap', 'Icy Wind', 
       'Rock Tomb', 'Facade', 'Water Pulse', 'Bulldoze', 'Spark', 
@@ -2185,7 +2185,7 @@ export const hoennBuilder = {
     pokedex: `WHISCASH is extremely territorial. Just one of these POKéMON will claim a large pond as its exclusive territory. If a foe approaches it, it thrashes about and triggers a massive earthquake.`,
     eggBase: 'potw-339', eggGroup: 'Water 2',
     hp: 110, attack: 78, defense: 73, spAttack: 76, spDefense: 71, speed: 60,
-    move: ['Brine', 'Earthquake'],
+    move: ['Brine', 'Stomping Tantrum'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dive', 'Earthquake', 'Mud-Slap', 
       'Icy Wind', 'Rock Tomb', 'Facade', 'Water Pulse', 'Rock Slide', 
@@ -2260,7 +2260,7 @@ export const hoennBuilder = {
     eggBase: 'potw-343', eggGroup: 'Mineral',
     levelAt: 36, levelTo: 'potw-344',
     hp: 40, attack: 40, defense: 55, spAttack: 40, spDefense: 70, speed: 55,
-    move: ['Magnitude', 'Confusion'],
+    move: ['Mud-Slap', 'Confusion'],
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Dig', 'Earthquake', 
       'Mud-Slap', 'Shadow Ball', 'Rock Tomb', 'Facade', 'Extrasensory', 
@@ -2285,7 +2285,7 @@ export const hoennBuilder = {
     pokedex: `CLAYDOL are said to be dolls of mud made by primitive humans and brought to life by exposure to a mysterious ray. This POKéMON moves about while levitating.`,
     eggBase: 'potw-343', eggGroup: 'Mineral',
     hp: 60, attack: 70, defense: 105, spAttack: 70, spDefense: 120, speed: 70,
-    move: ['Earthquake', 'Psychic'],
+    move: ['Earth Power', 'Psychic'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Dig', 
       'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Rock Tomb', 'Facade', 
