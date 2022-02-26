@@ -5,8 +5,8 @@ import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { Users } from '../../../../../shared/src/server-types';
 import { Event, Events } from '../../../../../shared/src/events';
 import { Badge } from '../../../../../shared/src/badge3';
-import { NgLocalization } from '@angular/common';
 import { ITEMS } from '../../../../../shared/src/items-list';
+import { EventId } from '../../../../../shared/src/type-events';
 
 @Component({
   selector: 'button-events',
@@ -69,7 +69,7 @@ export class ButtonEventsComponent implements OnInit {
     this.list.nativeElement.close()
   }
 
-  showDetails(e: string) { /* TODO Use EventId */
+  showDetails(e: EventId) {
     this.selected = Events[e]
     this.details.nativeElement.showModal()
   }

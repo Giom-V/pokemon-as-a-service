@@ -8,6 +8,9 @@ import { BadgeId, PokemonDoc, PokemonGender } from '../../shared/src/pokemon/typ
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from '../../shared/src/quests'
 import { ItemId, PokeballId } from '../../shared/src/type-item'
 import * as P from '../../shared/src/type-pokemon'
+import {Events} from '../../shared/src/events'
+import {EventId} from '../../shared/src/type-events'
+import * as S from '../../shared/src/server-types'
 
 import spacetime from 'spacetime'
 import { Swarms } from '../../shared/src/swarms'
@@ -43,16 +46,6 @@ export function deduplicate(
 
 const nop = () => ''
 
-export const moonstoneEvent = () => {
-  const now = new Date()
-  return now.getDay() === 1 && now.getHours() >= 20
-}
-
-export const bugcatchingContest = () => {
-  const now = new Date()
-  return now.getDay() === 2 || now.getDay() === 4
-}
-
 const enableRse = (user: Users.Doc) => {
   return user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
 }
@@ -87,6 +80,10 @@ interface EncounterRule {
    * Number of mons to add if valid
    */
   count?: number
+  /**
+   * True when the event is active.
+   */
+  event?: EventId
 }
 
 type EncounterParamFormat = 'Pokedex' | 'List'
@@ -110,6 +107,9 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
         return false
       }
       if (opts.region && params.location?.region !== opts.region) {
+        return false
+      }
+      if (opts.event && !Events[opts.event].isActive(params.user as S.Users.Doc)) {
         return false
       }
       if (opts.other !== undefined && !opts.other) {
@@ -144,6 +144,9 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
         }
         if (opts.terrain) {
           msg.push(`${opts.terrain} places`)
+        }
+        if (opts.event) {
+          msg.push(`During ${Events[opts.event].title}`)
         }
         if (opts.other !== undefined) {
           msg.push('One more condition')
@@ -188,7 +191,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Magikarp, {count: 1}, p))
   list.push(...addIf(P.Eevee, {count: 1}, p))
   // Clefairy are available with a Poké Ball & Moon Stone on Monday nights 20:00 - 23:59
-  list.push(...addIf(P.Clefairy, {count: 5, other: moonstoneEvent()}, p))
+  list.push(...addIf(P.Clefairy, {count: 5, event: 'MOON_STONE'}, p))
+  list.push(...addIf(P.Cleffa, {count: 5, event: 'MOON_STONE'}, p))
   list.push(...addIf(P.Zubat, {other: time === 'Night'}, p))
   list.push(...addIf(P.Magnemite, {terrain: 'Mountain'}, p))
   list.push(...addIf(P.Seel, {terrain: 'Oceanic'}, p))
@@ -319,8 +323,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: (species) => {
-      if (species === P.Clefairy && moonstoneEvent()) {
+    guaranteedItem: (species, _, __, user) => {
+      if ([P.Clefairy, P.Cleffa].includes(species) && Events.MOON_STONE.isActive(user)) {
         return 'moonstone'
       }
       return ''
@@ -378,7 +382,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Weezing, {weather: 'Fog'}, p))
   list.push(...addIf(P.Seaking, {region: 'Asia'}, p))
   // Lapras are available with a Great Ball or Ultra Ball on Fridays
-  list.push(...addIf(P.Lapras, {other: now.getDay() === 5}, p))
+  list.push(...addIf(P.Lapras, {event: 'HAPPY_FRIDAY'}, p))
   list.push(...addIf(P.Dratini, {weather: 'Fog'}, p))
 
   // Johto
@@ -466,7 +470,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(Potw(P.Shellos, {form: 'westsea'}), {gate: CATCH_CHARM_RSE, weather: 'Rain', other: location.hemiLong === 'West'}, p))
   list.push(...addIf(P.Floatzel, {gate: CATCH_CHARM_RSE, terrain: 'Bay'}, p))
   list.push(...addIf(P.Pachirisu, {gate: CATCH_CHARM_RSE, region: 'North America'}, p))
-  list.push(...addIf(P.Drifloon, {gate: CATCH_CHARM_RSE, other: now.getDay() === 5}, p))
+  list.push(...addIf(P.Drifloon, {gate: CATCH_CHARM_RSE, event: 'HAPPY_FRIDAY'}, p))
   list.push(...addIf(P.Purugly, {gate: CATCH_CHARM_RSE, terrain: 'Urban'}, p))
   list.push(...addIf(P.Chatot, {gate: CATCH_CHARM_RSE, region: 'South America'}, p))
   list.push(...addIf(P.Bronzor, {gate: CATCH_CHARM_RSE, region: 'Africa / Middle East'}, p))
@@ -566,6 +570,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Pidgeot, {count: 1}, p))
   list.push(...addIf(P.Nidorina, {count: 1}, p))
   list.push(...addIf(P.Nidorino, {count: 1}, p))
+  list.push(...addIf(P.Clefable, {count: 5, event: 'MOON_STONE'}, p))
   list.push(...addIf(P.Kadabra, {count: 1}, p))
   list.push(...addIf(P.Machoke, {count: 1}, p))
   list.push(...addIf(P.Weepinbell, {count: 1}, p))
@@ -594,7 +599,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Electabuzz, {weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Magmar, {weather: 'Heat Wave'}, p))
   // Lapras are available with a Great Ball or Ultra Ball on Fridays
-  list.push(...addIf(P.Lapras, {other: now.getDay() === 5}, p))
+  list.push(...addIf(P.Lapras, {event: 'HAPPY_FRIDAY'}, p))
   list.push(...addIf(P.Ditto, {weather: 'Diamond Dust'}, p))
   list.push(...addIf(P.Dragonite, {terrain: 'Oceanic', weather: 'Fog'}, p))
 
@@ -660,7 +665,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(Potw(P.Cherrim, {form: 'sunshine'}), {gate: CATCH_CHARM_RSE, weather: 'Heat Wave'}, p))
   list.push(...addIf(Potw(P.Gastrodon, {form: 'eastsea'}), {gate: CATCH_CHARM_RSE, weather: 'Rain', other: location.hemiLong === 'East'}, p))
   list.push(...addIf(Potw(P.Gastrodon, {form: 'westsea'}), {gate: CATCH_CHARM_RSE, weather: 'Rain', other: location.hemiLong === 'West'}, p))
-  list.push(...addIf(P.Drifblim, {gate: CATCH_CHARM_RSE, other: now.getDay() === 5}, p))
+  list.push(...addIf(P.Drifblim, {gate: CATCH_CHARM_RSE, event: 'HAPPY_FRIDAY'}, p))
   list.push(...addIf(P.Bronzong, {gate: CATCH_CHARM_RSE, region: 'Africa / Middle East'}, p))
   list.push(...addIf(P.Gabite, {gate: CATCH_CHARM_RSE, weather: 'Sandstorm'}, p))
   list.push(...addIf(P.Riolu, {gate: CATCH_CHARM_RSE, terrain: 'Mountain'}, p))
@@ -991,20 +996,21 @@ const ENCOUNTERS_BUG_CATCHING = (user, _, location: Location, format: EncounterP
   list.push(...addIf(P.Ariados, {count: 1}, p))
   list.push(...addIf(P.Pineco, {count: 2}, p))
 
-  list.push(...addIf(P.Scyther, {other: bugcatchingContest(), count: 5}, p))
-  list.push(...addIf(P.Pinsir, {other: bugcatchingContest(), count: 5}, p))
-  list.push(...addIf(P.Yanma, {other: bugcatchingContest(), count: 3}, p))
+  list.push(...addIf(P.Scyther, {event: 'BUG_CATCHING', count: 5}, p))
+  list.push(...addIf(P.Pinsir, {event: 'BUG_CATCHING', count: 5}, p))
+  list.push(...addIf(P.Yanma, {event: 'BUG_CATCHING', count: 3}, p))
   list.push(...addIf(P.Forretress, {terrain: 'Forest'}, p))
   list.push(...addIf(P.Forretress, {terrain: 'Rainforest'}, p))
 
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: (species, _, location) => {
-      if (location?.terrain === 'Rainforest' && species === 'potw-205') {
+    guaranteedItem: (species, _, location, user) => {
+      if (location?.terrain === 'Rainforest' && species === P.Forretress) {
         return 'bigmushroom'
       }
-      if (bugcatchingContest()) {
+      if (Events.BUG_CATCHING.isActive(user)) {
+        if (species === P.Forretress) return 'bigmushroom'
         return 'tinymushroom'
       }
       return ''
@@ -1255,7 +1261,7 @@ type EncounterTable = {
 interface Encounter {
   shinyMultipler: number
   list: BadgeId[]
-  guaranteedItem: (species: string, time: Date, location?: Location) => (ItemId | string)
+  guaranteedItem: (species: string, time: Date, location: Location, user: Users.Doc) => (ItemId | string)
 }
 
 export const ENCOUNTERS: EncounterTable = {

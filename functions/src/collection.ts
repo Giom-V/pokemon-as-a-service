@@ -23,6 +23,9 @@ import { LocationId } from '../../shared/src/type-location';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { genReleaseItems, v2Release } from './collection.utils';
 import { BankOperation } from './cold-storage';
+import { Events } from '../../shared/src/events';
+import randomItem from '../../shared/src/random-item';
+import * as S from '../../shared/src/server-types';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -153,14 +156,23 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         throw new functions.https.HttpsError('internal',
           'Selected Pokémon does not exist'); 
       }
-      const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
+      const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location, user)
       // Shiny checker
+      const activeEvents = Object.values(Events)
+        .filter(e => e.isActive(user as S.Users.Doc))
+      const eventMult = activeEvents
+        .map(e => e.shinyRate)
+        .reduce((prev, curr) => prev + curr)
+      const isEventPkmn = activeEvents
+        .filter(ev => ev.frequentSpecies.includes(selectedPokemon))
+        .length
       const shiny = shinyRate('throw', hiddenItemsFound) *
         // Diamond Dust special encounters
         (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
         (encounter.shinyMultipler * 1) *// Some balls may have a higher shiny rate
-        (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
-  
+        (Swarms[location.region] === selectedPokemon ? 1.5 : 1) * // Swarms are slightly improved.
+        eventMult * (isEventPkmn ? 2 : 1)
+
       const badge = Badge.fromLegacy(selectedPokemon)
       const dbPkmn = Pkmn.get(selectedPokemon)!
       const canBeShiny = dbPkmn.shiny === 'WILD'
@@ -170,6 +182,9 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
       if (Swarms[location.region] === selectedPokemon && Math.random() < 0.33) {
         // 33% chance for Swarm Pokemon to be a variant
+        badge.personality.variant = randomVariant(dbPkmn)
+      }
+      if (isEventPkmn && Math.random() < 0.5) {
         badge.personality.variant = randomVariant(dbPkmn)
       }
       if (dbPkmn.gender) {
@@ -235,7 +250,25 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       // 15% chance to get a hold item
       if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON) {
         holdItem = HOLD_ITEMS_15[simpleSelection]!
-      } 
+      }
+
+      for (const event of activeEvents) {
+        if (!holdItem && event.isActive(user as S.Users.Doc)) {
+          /**
+           * This likelihood will cut off at a maximum for some valuable items,
+           * where their buy/sell price is ≥10 (whichever is higher). For
+           * example when reapercloths are given out for Halloween the player
+           * cannot hold more than 20 at a time.
+           */
+          const itemDropped = randomItem(event.encounterHoldItems)
+          const dbItem = ITEMS[holdItem]
+          const isValuable = Math.max(dbItem.buy, dbItem.sell) >= 10
+          const eventDrop = isValuable ? user.items[holdItem] < 20 : true
+          if (eventDrop && Math.random() < 0.2) {
+            holdItem = itemDropped
+          }
+        }
+      }
       
       // Add to bag
       if (holdItem) {
