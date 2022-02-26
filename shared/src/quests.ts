@@ -14,6 +14,7 @@ export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
 export const SWARMS_UNLOCK = 'SWARM'
 export const OVALCHARM = 'OVALCHARM'
+export const BANK_UNLOCK = 'BANK'
 export const MEGABRACELET = 'MEGA_EVOLUTION'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
@@ -34,7 +35,8 @@ export interface Quest {
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
     'Xv1vMdFBFFqitJNgmPrU' | 'vJHZReab8dpsCgz6ixJy' |
-    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER'
+    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER',
+  completion?: string
 }
 
 export interface PokedexQuest extends Quest {
@@ -149,6 +151,13 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professors around the world are seeing bunches of wild Pokémon. Can you help research what is going on?'],
   quest: L.Swarms,
   item: 'rotoencounter',
+}, {
+  docId: BANK_UNLOCK,
+  badge: 'pokemonboxlink',
+  title: 'Bank',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['You have collected a lot of Pokémon. You may want to find someplace for them all.'],
+  quest: L.Bank,
 }, /*{
   docId: MEGABRACELET,
   badge: 'megabracelet',
@@ -167,6 +176,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Mewtwo,
   encounter: P.Mewtwo,
   recyclable: true,
+  completion: `Mewtwo has appeared in front of you. It seems intrigued by you.`
 }, {
   docId: L.MEW,
   badge: 'potw-encounter-truck',
@@ -175,6 +185,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Mew,
   encounter: P.Mew,
   recyclable: true,
+  completion: 'The truck is pushed out of the way and a small creature begins to float in the air. It seems to be in a good mood.'
 }, {
   docId: CLEAR_BELL,
   badge: 'potw-item-clearbell',
@@ -198,6 +209,9 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['It has been said that a mysterious creature will present itself to strong trainers holding the wing.'],
   encounter: P.Lugia,
   recyclable: true,
+  completion: 'A gust of wind blows past you, and you look up to find the source. ' +
+  'The creature that dropped the silvery wing sees you, ' +
+  'and you can tell it senses your strength.'
 }, {
   docId: L.HO_OH,
   quest: L.captureHoOh,
@@ -207,6 +221,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Myths state that a strong creature will show itself to trainers who are strong while holding the wing.'],
   encounter: P.Ho_Oh,
   recyclable: true,
+  completion: 'You see a shadow as a large being flies above a rainbow. It turns around and returns ' +
+  'to look at you. It seems to be impressed by you.'
 }, {
   docId: L.GS_BALL,
   quest: L.captureCelebi,
@@ -216,6 +232,10 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.'],
   encounter: P.Celebi,
   recyclable: true,
+  completion: 'The gold and silver ball is placed neatly in the center of the shrine you have built. ' +
+  'Suddenly a ' +
+  'burst of light flashes in front of you. You see a small Pokémon circle around the ' +
+  'shrine and land on top. It seems to appreciate your handiwork.'
 }, {
   docId: L.GROUDON,
   quest: L.captureGroudon,
@@ -225,6 +245,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['A trainer may give you a Red Orb if you prove yourself. What does it do?'],
   encounter: P.Groudon,
   recyclable: true,
+  completion: 'A giant beast emerges from the volcanic lava and appears attracted to the ruby luster of the Red Orb.'
 }, {
   docId: L.KYOGRE,
   quest: L.captureKyogre,
@@ -234,6 +255,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['A trainer may give you a Blue Orb if you prove yourself. What does it do?'],
   encounter: P.Kyogre,
   recyclable: true,
+  completion: 'A large creature emerges from the raging sea and appears attracted to the sapphire glow of the Blue Orb.',
 }, {
   docId: L.REGIROCK,
   quest: L.captureRegirock,
@@ -270,6 +292,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['There is a pillar that appears to touch the sky while in the middle of the ocean. Who built it?'],
   encounter: P.Rayquaza,
   recyclable: true,
+  completion: `From the peak of Sky Pillar you see a dragon descending to meet you.
+  As it hovers above you, you can feel its breath. It seems drawn to you.`
 }, {
   docId: L.JIRACHI,
   quest: L.captureJirachi,
@@ -279,6 +303,9 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Birch has spoken about shooting stars at night and a comet that comes once a millennium!'],
   encounter: P.Jirachi,
   recyclable: true,
+  completion: `A shooting star flies overhead. As you begin to make a wish, it stops
+  and descends in front of you. The star unfurls itself to reveal a small
+  being with its three eyes closed. It wakes up and stares at you quietly.`
 }, {
   docId: L.DEOXYS,
   quest: L.captureDeoxys,
@@ -288,6 +315,9 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['A strange lifeform has been identified in the middle of a meteorite from outer space!'],
   encounter: P.Deoxys,
   recyclable: true,
+  completion: `A burst of light shoots out of the meteorite and a lifeform assembles itself.
+  It looks around at its surroundings with an air of curiosity. It seems to find you
+  to be the most curious.`
 }, {
   docId: L.DEOXYS_ATK,
   quest: L.captureDeoxysAtk,
@@ -297,6 +327,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['The strange lifeform is growing to an intimidating size!'],
   encounter: P.Deoxys_Attack,
   recyclable: true,
+  completion: `Through the chaos of its attacks, it stops when it spots you. The
+  lifeform appears to be intimidated by you, and it calms down.`
 }, {
   docId: L.DEOXYS_DEF,
   quest: L.captureDeoxysDef,
@@ -306,6 +338,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Attempts to subdue the lifeform are being nullified with its shielding!'],
   encounter: P.Deoxys_Defense,
   recyclable: true,
+  completion: `The lifeform's barriers seem impenetrable. Yet, when it sees you nearby,
+  the barriers go away and it seems to await your response.`
 }, {
   docId: L.DEOXYS_SPE,
   quest: L.captureDeoxysSpe,
@@ -315,6 +349,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!'],
   encounter: P.Deoxys_Speed,
   recyclable: true,
+  completion: `While others search far and wide for the missing lifeform, it appears to
+  have retreated into the meteorite. It reforms as it detects your presence.`,
 }, {
   docId: L.SPIRITOMB,
   quest: L.captureSpiritomb,
@@ -692,16 +728,16 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   condition: ({items}) => {
     // Get all TMs/TRs
     const yourCount = Object.entries(items)
-      .filter(([k, v]) => v > 0)
-      .filter(([k, v]) => ITEMS[k] !== undefined)
-      .filter(([k, v]) => ITEMS[k].category === 'tms' || ITEMS[k].category === 'trs')
+      .filter(([_, v]) => v > 0)
+      .filter(([k, _]) => ITEMS[k] !== undefined)
+      .filter(([k, _]) => ITEMS[k].category === 'tms' || ITEMS[k].category === 'trs')
       .length
     return yourCount
   },
   hints: [{
     description: 'Can you collect all the techincal machines and technical records?',
-    count: Object.entries(ITEMS)
-      .filter(([k, v]) => v.category === 'tms' || v.category === 'trs')
+    count: Object.values(ITEMS)
+      .filter(v => v.category === 'tms' || v.category === 'trs')
       .length,
     sprite: 'technical-machine',
   }]
