@@ -1,8 +1,88 @@
 <mat-card>
+  <!-- Loading -->
   <div *ngIf="dowseType === 0">
-    Scanning the area with the dowsing machine...<br>
+    Scanning the area with the dowsing machine...
+    <br>
     <img src="{{DOWSING_MCHN}}" />
   </div>
+
+  <!-- Pkmn -->
+  <div *ngIf="dowseType === 1">
+    You found a wild {{res.label}}} Looks like it wants to stay with you.
+    <br>
+    <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
+  </div>
+
+  <!-- Egg -->
+  <div *ngIf="dowseType === 2">
+    You found an egg! You carefully picked up the egg.
+    <br>
+    <img src="{{res.sprite}}" title="Egg" />
+  </div>
+
+  <!-- Item -->
+  <div *ngIf="dowseType === 3">
+    You found a <strong>{{res.label}}</strong>!
+    The <strong>{{res.label}}</strong> was placed in your bag.
+    <br><br>
+    <sprite-item item="{{res.api.item}}"></sprite-item>
+  </div>
+
+  <!-- Legendary -->
+  <div *ngIf="dowseType === 4">
+    <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
+    <br><br>
+    {{res.text}}
+  </div>
+
+  <!-- Radio -->
+  <div *ngIf="dowseType === 5">
+    <em>Welcome to the radio show! Here's a question for all our listeners out there!</em>
+    <br>
+    {{res.api.question}}
+    <span *ngFor="let ans of res.api.options, index as i">
+      <input type="radio" name="answer" value="{{ans}}" id="ans{{i}}" />
+      <label for="ans{{i}}">{{ans}}</label>
+      &emsp;
+    </span>
+    <br><br>
+    <button mat-button raised (click)="submitAnswer(res.api.question)">Submit</button>
+  </div>
+
+    <!-- Radio Answer -->
+    <div *ngIf="dowseType === 6">
+      <em>Welcome to the radio show! Here's a question for all our listeners out there!</em>
+      <!-- res.api.question,res.api.options,res.api.id-->
+      <br>
+      {{res.api.question}}
+      <span *ngIf="res.api.prize">
+        <!-- We won prize -->
+        <em>
+          Correct! Here is a <strong>{{res.api.label}}</strong>.
+          I hope to see you play again next week.
+        </em>
+        <img src="{{res.api.sprite}}" />
+      </span>
+      <span *ngIf="!res.api.prize">
+        <!-- Lost prize -->
+        <em>
+          Sorry, that was the wrong answer! That's all the time we have this
+          week. Try again next time.
+        </em>
+      </span>
+    </div>
+
+  <!-- Pkmn -->
+  <div *ngIf="dowseType === 7">
+    You found a wild {{res.label}}} Looks like it wants to stay with you.
+    <br>
+    <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
+    <br>
+    It is holding a an item!
+    <sprite-item item="{{res.api.item}}"></sprite-item>
+  </div>
+
+  <!-- Error -->
   <div *ngIf="dowseType === 9">
     {{textRes}}
   </div>

@@ -23,10 +23,11 @@ import * as Utils from './utils'
 import * as Sprite from '../../shared/src/sprites'
 import * as Pkmn from '../../shared/src/pokemon'
 import { SHINY_LIST } from '../../shared/src/shiny';
-import { Badge } from '../../shared/src/badge3';
+import { Badge, Pokemon } from '../../shared/src/badge3';
 import { ITEMS } from '../../shared/src/items-list'
 import { ItemId } from '../../shared/src/type-item'
 import * as P from '../../shared/src/type-pokemon'
+import * as I from '../../shared/src/type-pokemon-ids'
 import { OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from '../../shared/src/locations-list'
@@ -37,6 +38,7 @@ import { BadgeId } from '../../shared/src/pokemon/types';
 import { shinyRate } from './game-config'
 import {toRequirements} from './users'
 import { addPokemon } from './users.utils'
+import { Potw } from '../../shared/src/badge2'
 
 const db = salamander(admin.firestore())
 
@@ -164,9 +166,9 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
     const {hiddenItemsFound} = user.data()
     if (SHINY_LIST.includes(egg) && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
       // It is shiny!!
-      const badge = new Badge(egg)
+      const badge = Badge.fromLegacy(egg)
       badge.personality.shiny = true
-      egg = badge.toString()
+      egg = badge.toLegacyString()
     }
   
     let eggs: EggDoc[] = []
@@ -197,7 +199,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   })
 }
 
-const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
+const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string): Promise<OptCapt | undefined> => {
   // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)._raw
   let pokemon = data.encounter as BadgeId
@@ -234,9 +236,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       for (const hint of hints) {
         const hintCompleted = await hint.completed(questArgs)
         if (!hintCompleted) {
-          return {
-            html: hint.msg
-          }
+          throw new functions.https.HttpsError('failed-precondition', hint.msg)
         }
       }
     } else if (magnetTrainIds()[hiddenItem]) {
@@ -265,7 +265,10 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       hiddenItemsFound,
       items
     })
-    return undefined
+    return {
+      species: badge.toLegacyString(),
+      html: 'n/a'
+    } as OptCapt
   }) as OptCapt | undefined
 
   if (transactionResult !== undefined) {
@@ -281,6 +284,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
   if (hiddenItem === L.MEWTWO) {
     // Mewtwo
     return {
+      species: Potw(P.Mewtwo),
       html: `<img src="${Sprite.quest('potw-item-airmail')}" /><br>` +
         `<img src="${Sprite.pkmn('potw-150')}" /><br>` +
         `Mewtwo has appeared in front of you. It seems intrigued by you.`
@@ -290,6 +294,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
   if (hiddenItem === L.MEW) {
     // Mew
     return {
+      species: Potw(P.Mew),
       html: `<img src="${Sprite.pkmn('potw-151')}" /><br>` + 
       'The truck is pushed out of the way and a small creature begins to float ' +
         'in the air. It seems to be in a good mood.'
@@ -298,6 +303,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.LUGIA) {
     return {
+      species: Potw(P.Lugia),
       html: `<img src="${Sprite.pkmn('potw-249')}" /><br>` + 
       'A gust of wind blows past you, and you look up to find the source. ' +
         'The creature that dropped the silvery wing sees you, ' +
@@ -307,6 +313,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.HO_OH) {
     return {
+      species: Potw(P.Ho_Oh),
       html: `<img src="${Sprite.pkmn('potw-250')}" /><br>` + 
       'You see a shadow as a large being flies above a rainbow. It turns around and returns ' +
         'to look at you. It seems to be impressed by you.'
@@ -315,6 +322,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.GS_BALL) {
     return {
+      species: Potw(P.Celebi),
       html: `<img src="${Sprite.pkmn('potw-251')}" /><br>` + 
       'The gold and silver ball is placed neatly in the center of the shrine you have built. ' +
         'Suddenly a ' +
@@ -325,6 +333,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.GROUDON) {
     return {
+      species: Potw(P.Groudon),
       html: `<img src="${Sprite.pkmn(P.Groudon)}" /><br>
         A giant beast emerges from the volcanic lava and appears attracted
         to the ruby luster of the Red Orb.`
@@ -333,6 +342,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.KYOGRE) {
     return {
+      species: Potw(P.Kyogre),
       html: `<img src="${Sprite.pkmn(P.Kyogre)}" /><br>
         A large creature emerges from the raging sea and appears attracted
         to the sapphire glow of the Blue Orb.`
@@ -341,6 +351,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.RAYQUAZA) {
     return {
+      species: Potw(P.Rayquaza),
       html: `<img src="${Sprite.pkmn(P.Rayquaza)}" /><br>
         From the peak of Sky Pillar you see a dragon descending to meet you.
         As it hovers above you, you can feel its breath. It seems drawn to you.`
@@ -349,6 +360,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.JIRACHI) {
     return {
+      species: Potw(P.Jirachi),
       html: `<img src="${Sprite.pkmn(P.Jirachi)}" /><br>
         A shooting star flies overhead. As you begin to make a wish, it stops
         and descends in front of you. The star unfurls itself to reveal a small
@@ -358,6 +370,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.DEOXYS) {
     return {
+      species: Potw(P.Deoxys),
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         A burst of light shoots out of the meteorite and a lifeform assembles itself.
         It looks around at its surroundings with an air of curiosity. It seems to find you
@@ -367,6 +380,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.DEOXYS_ATK) {
     return {
+      species: Potw(P.Deoxys, {form: 'attack'}),
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         Through the chaos of its attacks, it stops when it spots you. The
         lifeform appears to be intimidated by you, and it calms down.`
@@ -375,6 +389,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.DEOXYS_DEF) {
     return {
+      species: Potw(P.Deoxys, {form: 'defense'}),
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         The lifeform's barriers seem impenetrable. Yet, when it sees you nearby,
         the barriers go away and it seems to await your response.`
@@ -383,6 +398,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === L.DEOXYS_SPE) {
     return {
+      species: Potw(P.Deoxys, {form: 'speed'}),
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         While others search far and wide for the missing lifeform, it appears to
         have retreated into the meteorite. It reforms as it detects your presence.`
@@ -392,6 +408,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
   if (DITTOS[hiddenItem]) {
     const disguise = DITTOS[hiddenItem]
     return {
+      species: Potw(P.Ditto),
       html: `<img src="${Sprite.pkmn('potw-132')}" /><br>` +
       `The ${disguise} turned out to be a Ditto! It appears to enjoy playing with you.`
     }
@@ -401,6 +418,8 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     const item = magnetTrainIds()[hiddenItem].itemGift
     const itemLabel = ITEMS[item].label
     return {
+      species: pokemon,
+      item: item as ItemId,
       html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
         <img src="${url}" title="${species}" /><br>
         It is holding a <strong>${itemLabel}</strong>`
@@ -409,6 +428,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   console.info('Base case, finding wild', species)
   return {
+    species: pokemon,
     html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
       <img src="${url}" title="${species}" />`
   }
@@ -477,9 +497,8 @@ function captureMagnetTrainPass(quest: L.Requirements, items: Users.Items): OptC
   // Poké Doll/Magnet train pass
   if (!hiddenItemsFound.includes(POKEDOLL)) {
     // You do not have the train pass
-    return {
-      html: 'You do not have a ticket to board the train.'
-    }
+    throw new functions.https.HttpsError('failed-precondition', 
+      'You do not have a ticket to board the train.')
   }
   const {itemGift} = magnetTrainIds()[id] as {itemGift: ItemId}
   if (items[itemGift]) {
@@ -494,6 +513,7 @@ function captureSudowoodo(hiddenItems: string[]): OptCapt | void {
   if (!hiddenItems.includes(SQUIRTBOTTLE)) {
     // You do not have a squirt bottle
     return {
+      species: Potw(P.Sudowoodo),
       html: `<img src="${Sprite.badge('potw-encounter-weirdtree')}" /><br>` +
         'You see a tree in front of you.'
     }
@@ -505,6 +525,7 @@ function captureKecleon(hiddenItems: string[]): OptCapt | void {
   if (!hiddenItems.includes(DEVONSCOPE)) {
     // You do not have a devon scope
     return {
+      species: Potw(P.Kecleon),
       html: `<img src="${Sprite.badge('potw-encounter-nothing')}" /><br>` +
         'You see nothing front of you. It is blocking your path.'
     }
@@ -530,6 +551,8 @@ async function runHaircutShop(t: SalamanderTxn,
       items
     })
     return {
+      species: Potw(P.Hoothoot),
+      item: 'pomeg',
       html: `Take this <strong>Pomeg Berry</strong>. Your Pokémon will enjoy eating it, and` +
         ` it will increase your friendship.<br><br>` +
         `<img src="${Sprite.item('pomeg')}" />`
@@ -547,15 +570,16 @@ async function runHaircutShop(t: SalamanderTxn,
       items
     })
     return {
+      species: Potw(P.Hoothoot),
+      item: 'kelpsy',
       html: `Take this <strong>Kelpsy Berry</strong>. Your Pokémon will be delighted to eat it, and` +
         ` it will strengthen your bond together.<br><br>` +
         `<img src="${Sprite.item('kelpsy')}" />`
     }
   } else {
     // Monday
-    return {
-      html: 'The haircut shop is closed for the day.'
-    }
+    throw new functions.https.HttpsError('failed-precondition',
+      'The haircuit shop is closed for the day.')
   }
 }
 

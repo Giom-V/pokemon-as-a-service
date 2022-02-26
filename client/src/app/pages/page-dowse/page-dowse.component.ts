@@ -1,16 +1,64 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
+import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Sprite from '../../../../../shared/src/sprites'
+import { ItemId } from '../../../../../shared/src/type-item';
+import * as Q from '../../../../../shared/src/quests'
+import { ITEMS } from '../../../../../shared/src/items-list';
+import { get } from '../../../../../shared/src/pokemon';
+import { Badge } from '../../../../../shared/src/badge3';
 
 enum DowseType {
-  PENDING = 0,
-  POKEMON = 1,
-  EGG     = 2,
-  ITEM    = 3,
-  LEGEND  = 4,
-  RADIO   = 5,
-  ERROR   = 9,
+  PENDING   = 0,
+  POKEMON   = 1,
+  EGG       = 2,
+  ITEM      = 3,
+  LEGEND    = 4,
+  RADIO     = 5,
+  RADIO_ANS = 6,
+  MAGNET    = 7,
+  ERROR     = 9,
+}
+
+interface Req {
+  hiddenId: string
+}
+
+type Res = ResItem | ResEgg | ResPkmn | ResMagnet | ResRadio
+
+interface ResItem {
+  found: 'item',
+  item: ItemId
+  label: string
+}
+
+interface ResEgg {
+  found: 'egg',
+  egg: BadgeId
+}
+
+interface ResPkmn {
+  species: BadgeId
+}
+
+interface ResMagnet {
+  species: BadgeId
+  item: ItemId
+}
+
+interface ResRadio {
+  id: string
+  question: string
+  option: string[]
+}
+
+interface ResUi {
+  api: any
+  sprite?: string
+  label?: string
+  species?: PokemonId
+  text?: string
 }
 
 @Component({
@@ -22,6 +70,7 @@ export class PageDowseComponent implements OnInit {
   DOWSING_MCHN = Sprite.DOWSING_MCHN
   dowseType: DowseType = DowseType.PENDING
   answer?: string
+  res?: ResUi
   textRes: string = ''
 
   constructor(
@@ -39,8 +88,45 @@ export class PageDowseComponent implements OnInit {
   async dowse() {
     const hiddenId = window.location.search.substring(1, window.location.search.length - 1)
     try {
-      const res = await this.firebase.exec('dowse', {hiddenId})
-      console.log(res)
+      const res = await this.firebase.exec<Req, Res>('dowse', {hiddenId})
+      const {data} = res
+      this.res = {
+        api: data
+      }
+      if ('found' in data) {
+        if (data.found === 'item') {
+          this.dowseType = DowseType.ITEM
+          this.res.label = ITEMS[data.item].label
+        } else if (data.found === 'egg') {
+          this.res.sprite = Sprite.egg(data.egg)
+          this.dowseType = DowseType.EGG
+        }
+      } else if ('question' in data) {
+        this.dowseType = DowseType.RADIO
+      } else {
+        const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS
+          .filter(item => item.docId === hiddenId)
+        const isKeyItemQuest = Q.KEY_ITEM_QUESTS
+          .filter(item => item.docId === hiddenId)
+        const {species} = data
+        if ('item' in data) {
+          this.dowseType = DowseType.MAGNET
+          this.res.label = get(data.species).species
+          this.res.species = Badge.fromLegacy(data.species).toString()
+          // TODO: KEY, RADIO
+        } else {
+          if (isLegendaryQuest.length > 0) {
+            this.dowseType = DowseType.LEGEND
+            const {completion} = isLegendaryQuest[0]
+            this.res.species = Badge.fromLegacy(data.species).toString()
+            this.res.text = completion
+          } else {
+            this.dowseType = DowseType.POKEMON
+            this.res.label = get(data.species).species
+            this.res.species = Badge.fromLegacy(data.species).toString()
+          }
+        }
+      }
     } catch (e: any) {
       this.dowseType = DowseType.ERROR
       this.textRes = e.message
@@ -55,6 +141,8 @@ export class PageDowseComponent implements OnInit {
         hiddenItem,
         answer: this.answer,
       })
+      this.res.api = res.data
+      this.dowseType = DowseType.RADIO_ANS
     } catch (e: any) {
       this.dowseType = DowseType.ERROR
       this.textRes = e.message
