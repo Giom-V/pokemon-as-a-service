@@ -623,7 +623,11 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       if (getCondition(target, 'FloatUnintentional') && moveType === 'Ground') {
         mult = 0
       }
-      const multUnderTest = mult * move.power *
+      let stabMult = 1
+      if (moveType === caster.type1 || moveType === caster.type2) {
+        stabMult = 1.5
+      }
+      const multUnderTest = mult * move.power * move.accuracy * stabMult *
         ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
         ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
         ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
