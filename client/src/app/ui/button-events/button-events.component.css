@@ -1,0 +1,15 @@
+button {
+  color: var(--toolbar-text-color);
+}
+
+div[secondary] {
+  font-size: x-small;
+}
+
+dialog {
+  font-size: 11pt;
+}
+
+li.pnt {
+  cursor: pointer;
+}

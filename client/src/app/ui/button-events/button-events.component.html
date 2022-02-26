@@ -1,0 +1,37 @@
+<button mat-icon-button aria-label="Events" (click)="show()"
+    matBadge="{{activeEventsSize}}" [matBadgeHidden]="hideBadge"
+    matBadgeOverlap="true">
+  <mat-icon>today</mat-icon>
+</button>
+
+<dialog #list id="list">
+  <h1>Current Events</h1>
+  <span *ngIf="activeEventsSize === 0">
+    Nothing of note is happening now.
+  </span>
+  <ul *ngIf="activeEventsSize > 0">
+    <li *ngFor="let e of activeEvents" class="pnt" (click)="showDetails(e.key)">
+      {{e.title}}
+    </li>
+  </ul>
+  <br><br>
+  <button mat-button (click)="closeList()">Close</button>
+</dialog>
+
+<dialog #details>
+  <h1>{{selected?.title}}</h1>
+  <em>{{selected?.description}}</em>
+  <li *ngIf="selected?.frequentSpecies.length">
+    Boosted rate of {{eventSpawns}} in the wild.
+  </li>
+  <li *ngIf="selected?.encounterHoldItems.length">
+    Pokémon may be holding {{itemSpawns}} in the wild.
+  </li>
+  <li *ngFor="let o of selected?.other">{{o}}</li>
+  <li *ngIf="selected?.shinyRate > 1">
+    Luck is in the air! There's a higher chance of shiny Pokémon in
+    standard encounters.
+  </li>
+  <br><br>
+  <button mat-button (click)="closeDetails()">Close</button>
+</dialog>

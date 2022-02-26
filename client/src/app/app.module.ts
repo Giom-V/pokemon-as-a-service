@@ -5,6 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ScaffoldingComponent } from './scaffolding/scaffolding.component';
+import {MatBadgeModule} from '@angular/material/badge'
 import {MatIconModule} from '@angular/material/icon';
 import {MatSidenavModule} from '@angular/material/sidenav'
 import {MatToolbarModule} from '@angular/material/toolbar';
@@ -64,6 +65,9 @@ import { ResearchTaskComponent } from './ui/research-task/research-task.componen
 import { MatchLogComponent } from './ui/match-log/match-log.component';
 import { CelServiceComponent } from './service/cel-service/cel-service.component';
 import { PageDowseComponent } from './pages/page-dowse/page-dowse.component';
+import { ButtonEventsComponent } from './ui/button-events/button-events.component';
+import { ButtonCurrencyComponent } from './ui/button-currency/button-currency.component';
+import { ButtonTimersComponent } from './ui/button-timers/button-timers.component';
 
 @NgModule({
   declarations: [
@@ -114,12 +118,16 @@ import { PageDowseComponent } from './pages/page-dowse/page-dowse.component';
     MatchLogComponent,
     CelServiceComponent,
     PageDowseComponent,
+    ButtonEventsComponent,
+    ButtonCurrencyComponent,
+    ButtonTimersComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
     FormsModule,
+    MatBadgeModule,
     MatCardModule,
     MatGridListModule,
     MatIconModule,
