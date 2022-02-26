@@ -103,9 +103,9 @@ export class FirebaseService {
     };
   }
 
-  async exec(rpc: string, data: any = {}, rpcParams: HttpsCallableOptions = {}): Promise<HttpsCallableResult<any>> {
+  async exec<T = any, U = any>(rpc: string, data: T = undefined, rpcParams: HttpsCallableOptions = {}): Promise<HttpsCallableResult<U>> {
     const caller = httpsCallable(this.functions!, rpc, rpcParams)
-    return await caller(data)
+    return (await caller(data)) as unknown as HttpsCallableResult<U>
   }
 
   async dbGet(path: string[]) {
