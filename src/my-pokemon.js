@@ -54,7 +54,7 @@ class MyPokemon extends PolymerElement {
         <a href="https://next-pokemon-of-the-week.firebaseapp.com/">
           the new version
         </a>.
-        It will become the default in a few weeks.
+        It will become the default in the next week.
       </collapsible-card>
 
       <collapsible-card>
