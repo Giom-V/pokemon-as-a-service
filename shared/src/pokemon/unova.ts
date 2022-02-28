@@ -7,7 +7,7 @@ export const unovaBuilder = {
     release: 'ultraball', shiny: 'FALSE', rarity: 'MYTHICAL',
     pokedex: `This Pokémon brings victory. It is said that Trainers with Victini always win, regardless of the type of encounter.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
-    move: ['Stored Power', 'Searing Shot'],
+    move: ['Psyshock', 'Searing Shot'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Double-Edge', 'Thunderbolt', 'Fire Blast', 'Shadow Ball', 'Shock Wave', 
@@ -18,7 +18,7 @@ export const unovaBuilder = {
       'Confide', 'Flash', 'Taunt', 
     ],
     novelMoves: [[],
-      ['V-create'],
+      ['V-create', 'Stored Power', 'Wild Charge', 'Work Up'],
     ],
   }),
   'potw-495': ensurePkmnBuilder({

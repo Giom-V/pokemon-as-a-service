@@ -35,7 +35,7 @@ test('Replace moves in variant', t => {
 
   const mamoswine1 = Pkmn.get(`${P.Mamoswine}-var1`)!
   // Should replace third move Ancient Power; and add Stone Edge
-  t.deepEqual(mamoswine1.move, ['Ice Fang', 'Earthquake', 'Stone Edge'])
+  t.deepEqual(mamoswine1.move, ['Ice Fang', 'High Horsepower', 'Stone Edge'])
 })
 
 test('Support moves go into secondary slot', t => {
