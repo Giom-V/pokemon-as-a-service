@@ -231,6 +231,25 @@ export const Ovalcharm: LegendaryQuest = {
   }]
 }
 
+export const Bank: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.moveTutors >= 10,
+    msg: 'Use the Move Tutor 10 times.'
+  }, {
+    completed: (r) => r.researchCompleted >= 20,
+    msg: 'Complete 20 research tasks.'
+  }, {
+    completed: (r) => r.totalTrades >= 30,
+    msg: 'Trade 30 times.'
+  }, {
+    completed: (r) => r.berryGrown >= 40,
+    msg: 'Plant and harvest 40 berries.',
+  }, {
+    completed: (r) => r.eggsLaid >= 50,
+    msg: 'Collect over 50 eggs from the Day Care.'
+  }]
+}
+
 export const Megas: LegendaryQuest = {
   hints: [{
     completed: requireItem('gengarite'),

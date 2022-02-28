@@ -4,7 +4,7 @@
     <nav>
       <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a><br>
       <a routerLink="/pokemon/eggs" routerLinkActive="activebutton">Eggs</a><br>
-      <a routerLink="/pokemon/bank" routerLinkActive="activebutton">Bank</a><br>
+      <a routerLink="/pokemon/bank" *ngIf="gate.bank" routerLinkActive="activebutton">Bank</a><br>
       <a routerLink="/pokemon/release" routerLinkActive="activebutton">Release</a><br>
       <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">Pokédex</a><br>
       <a routerLink="/pokemon/catch" routerLinkActive="activebutton">Encounters</a><br>

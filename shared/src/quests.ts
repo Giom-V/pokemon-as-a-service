@@ -158,6 +158,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_DPPT,
   hint: ['You have collected a lot of Pokémon. You may want to find someplace for them all.'],
   quest: L.Bank,
+  // item: 'bankaccount',
 }, /*{
   docId: MEGABRACELET,
   badge: 'megabracelet',
@@ -638,14 +639,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyArceus',
-  badge: 'potw-493-shiny',
-  boss: Potw(P.Arceus, {shiny: true, var: 1}),
-  title: 'Shiny Arceus Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyVictini',
+  badge: 'potw-494-shiny',
+  boss: Potw(P.Victini, {shiny: true, var: 1}),
+  title: 'Shiny Victini Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Arceus raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Victini raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{

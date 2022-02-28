@@ -16,6 +16,7 @@ interface Gate {
   johto: boolean
   hoenn: boolean
   sinnoh: boolean
+  bank: boolean
 }
 
 @Component({
@@ -32,10 +33,11 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('dmove') dmove?: ElementRef
   firestoreManual: boolean = false
   forecastIcon: string = 'reply_all' // TODO Move to dedicated button
-  gate: any = {
+  gate: Gate = {
     johto: false,
     hoenn: false,
     sinnoh: false,
+    bank: false,
   }
 
   constructor(
@@ -51,6 +53,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.gate.johto = user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
         this.gate.hoenn = user.hiddenItemsFound.includes(CATCH_CHARM_RSE)
         this.gate.sinnoh = user.hiddenItemsFound.includes(CATCH_CHARM_DPPT)
+        this.gate.bank = user.items['pokemonboxlink'] > 0
       } else {
         this.firestoreManual = false
       }

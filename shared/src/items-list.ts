@@ -2155,6 +2155,11 @@ const ITEMS_KEY: ItemList = {
     description: `A bracelet with a stone embedded inside. It can help unlock a Pokémon's power.`,
     battle: false, daycare: false, buy: 0, sell: 0,
   },
+  pokemonboxlink: {
+    label: 'Bank Account', category: 'key',
+    description: 'A valid account for the Pokémon Bank.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): Item {
