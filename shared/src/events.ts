@@ -6,6 +6,8 @@ import { Pokemon } from "./badge3";
 import * as P from './type-pokemon'
 import { Globe } from "./locations-list";
 import { ITEMS } from "./items-list";
+import { parents } from "./breeding-club";
+import { TeamsBadge } from "./badge2";
 
 export interface Event {
   /** Title of the event */
@@ -35,6 +37,7 @@ function getLocalTime(user: Users.Doc) {
 }
 
 export const calculateNetWorth = (user: Users.Doc) => {
+  if (!user) return -1
   const {items} = user
   let netWorth = 0
   for (const [item, count] of Object.entries(items)) {
@@ -107,8 +110,17 @@ export const Events: EventMap = {
       return calculateNetWorth(user) < 10_000
     }
   },
-  // 'BREEDING_CLUB': {
-  //   title: 'Breeding Club',
-  //   description: 
-  // },
+  'BREEDING_CLUB': {
+    title: 'Breeding Club',
+    description: `The Breeding Club is accepting: ${parents.map(x => new TeamsBadge(x).toLabel())}`,
+    encounterHoldItems: [],
+    frequentSpecies: [],
+    other: [
+      'Sending one of these Pokémon to the public daycare may increase the likelihood of a shiny!'
+    ],
+    shinyRate: 1,
+    isActive: () => {
+      return parents.length > 0
+    }
+  },
 }
