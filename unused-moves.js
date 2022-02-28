@@ -106,7 +106,7 @@ if (process.argv[2]) {
         if (Movepool[move].power) continue
       }
       if (process.argv[4] === 'recover') {
-        if (!Movepool[move].recover) continue
+        if (Movepool[move].recovery !== true) continue
       }
       if (process.argv[4] === 'physical') {
         if (Movepool[move].attackKey !== 'attack' || !Movepool[move].power) continue
