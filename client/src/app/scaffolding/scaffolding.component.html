@@ -2,33 +2,33 @@
   <mat-drawer #drawer class="example-sidenav" mode="side" opened="true">
     <h1>Menu</h1>
     <nav>
-      <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a><br>
-      <a routerLink="/pokemon/eggs" routerLinkActive="activebutton">Eggs</a><br>
-      <a routerLink="/pokemon/bank" *ngIf="gate.bank" routerLinkActive="activebutton">Bank</a><br>
-      <a routerLink="/pokemon/release" routerLinkActive="activebutton">Release</a><br>
-      <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">Pokédex</a><br>
-      <a routerLink="/pokemon/catch" routerLinkActive="activebutton">Encounters</a><br>
-      <a routerLink="/pokemon/deleter" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Deleter</a><br>
-      <a routerLink="/pokemon/tutor" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Tutor</a><br>
+      <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a>
+      <a routerLink="/pokemon/eggs" routerLinkActive="activebutton">Eggs</a>
+      <a routerLink="/pokemon/bank" *ngIf="gate.bank" routerLinkActive="activebutton">Bank</a>
+      <a routerLink="/pokemon/release" routerLinkActive="activebutton">Release</a>
+      <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">Pokédex</a>
+      <a routerLink="/pokemon/catch" routerLinkActive="activebutton">Encounters</a>
+      <a routerLink="/pokemon/deleter" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Deleter</a>
+      <a routerLink="/pokemon/tutor" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Tutor</a>
 
-      <a routerLink="/items/bag" routerLinkActive="activebutton">Bag</a><br>
-      <a routerLink="/items/mart" routerLinkActive="activebutton">Mart</a><br>
-      <a routerLink="/items/bazaar" routerLinkActive="activebutton" *ngIf="gate.johto">Bazaar</a><br>
-      <!-- <a routerLink="/items/craft">Crafing</a><br> -->
+      <a routerLink="/items/bag" routerLinkActive="activebutton">Bag</a>
+      <a routerLink="/items/mart" routerLinkActive="activebutton">Mart</a>
+      <a routerLink="/items/bazaar" routerLinkActive="activebutton" *ngIf="gate.johto">Bazaar</a>
+      <!-- <a routerLink="/items/craft">Crafing</a> -->
 
-      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton">Day Care</a><br>
-      <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">GTS</a><br>
-      <a routerLink="/multiplayer/trade" routerLinkActive="activebutton">Private Trading</a><br>
-      <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">Battle Stadium</a><br>
-      <a routerLink="/multiplayer/raids" routerLinkActive="activebutton">Raids</a><br>
-      <!-- <a routerLink="/multiplayer/underground">Underground</a><br> -->
+      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton">Day Care</a>
+      <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">GTS</a>
+      <a routerLink="/multiplayer/trade" routerLinkActive="activebutton">Private Trading</a>
+      <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">Battle Stadium</a>
+      <a routerLink="/multiplayer/raids" routerLinkActive="activebutton">Raids</a>
+      <!-- <a routerLink="/multiplayer/underground">Underground</a> -->
 
-      <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a><br>
-      <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.sinnoh">Berry Farm</a><br>
-      <a routerLink="/base/quests" routerLinkActive="activebutton">Quests</a><br>
+      <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a>
+      <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.sinnoh">Berry Farm</a>
+      <a routerLink="/base/quests" routerLinkActive="activebutton">Quests</a>
 
-      <a routerLink="/profile/trainer" routerLinkActive="activebutton">Trainer Card</a><br>
-      <a routerLink="/help/" routerLinkActive="activebutton">About</a><br>
+      <a routerLink="/profile/trainer" routerLinkActive="activebutton">Trainer Card</a>
+      <a routerLink="/help/" routerLinkActive="activebutton">About</a>
     </nav>
   </mat-drawer>
 

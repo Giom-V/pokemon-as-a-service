@@ -39,3 +39,7 @@ mat-drawer a {
   text-decoration: none;
   padding: 0 16px;
 }
+
+nav > a {
+  display: block;
+}
