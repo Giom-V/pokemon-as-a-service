@@ -1,8 +1,7 @@
-import { BadgeId, PokemonId } from "./pokemon/types";
+import { BadgeId } from "./pokemon/types";
 import { Users } from "./server-types";
 import { ItemId } from "./type-item";
-import spacetime, { Spacetime } from 'spacetime'
-import { Pokemon } from "./badge3";
+import spacetime from 'spacetime'
 import * as P from './type-pokemon'
 import { Globe } from "./locations-list";
 import { ITEMS } from "./items-list";
@@ -29,7 +28,7 @@ export interface Event {
 type EventMap = Record<string, Event>
 
 function getLocalTime(user: Users.Doc) {
-  if (!user) return new Date()
+  if (!user || !user.location) return new Date()
   const {timezone} = Globe[user.location]
   let st = spacetime()
   st = st.goto(timezone)

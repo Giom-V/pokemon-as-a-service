@@ -1,6 +1,5 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { moonstoneEvent, bugcatchingContest } from './encounter'
 import { randomItem } from './utils'
 import { Location, WeatherType, Globe, season } from '../../shared/src/locations-list'
 import { babyProduced, parents } from '../../shared/src/breeding-club'
@@ -232,8 +231,6 @@ export const location_list = functions.https.onCall(async (_, context) => {
     // Note: This will be limited in usefulness.
     season: season(Globe['US-MTV'], new Date()),
     events: {
-      'Bug catching contest': bugcatchingContest(),
-      'Clefairy dancing': moonstoneEvent(),
       'Happy Friday': new Date().getDay() === 5,
       'Catch Rally for New Players': new Date().getDay() === 3,
       'Shiny Legendary Raids': GLOBAL_QUEST_DATE(),
