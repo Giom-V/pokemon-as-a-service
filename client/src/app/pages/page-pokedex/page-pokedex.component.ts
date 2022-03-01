@@ -9,6 +9,8 @@ import {ObjectEntries} from '../../../../../shared/src/object-entries';
 import { LinksService } from 'src/app/links.service';
 import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 import { CATCH_CHARM_BW } from '../../../../../shared/src/quests';
+import { BerryId, ItemId } from '../../../../../shared/src/type-item';
+import { ITEMS } from '../../../../../shared/src/items-list';
 
 interface Region {
   label: string
@@ -27,8 +29,15 @@ interface MoveDex {
   registered: boolean
 }
 
+interface BerryDex {
+  name: string
+  label: string
+  registered: boolean
+}
+
 interface Gate {
   movedex: boolean
+  berrydex: boolean
 }
 
 @Component({
@@ -55,14 +64,23 @@ export class PagePokedexComponent implements OnInit {
   }
   variantsFr: string = ''
   userPokemon?: TPokemon
+  userItems?: Record<ItemId, number>
   moves: MoveDex[] = Object.keys(MoveTypeMap)
     .map(name => ({name, registered: false}))
+  berries: BerryDex[] = Object.entries(ITEMS)
+    .filter(([_, value]) => value.category === 'berry')
+    .map(([key, v]) => ({name: key, registered: false, label: v.label}))
   gate: Gate = {
     movedex: false,
+    berrydex: false,
   }
 
   get registeredMoves() {
     return this.moves.filter(m => m.registered).length
+  }
+
+  get registeredBerries() {
+    return this.berries.filter(m => m.registered).length
   }
 
   constructor(private firebase: FirebaseService, private links: LinksService) { }
@@ -112,8 +130,11 @@ export class PagePokedexComponent implements OnInit {
         }
 
         this.userPokemon = user.pokemon
+        this.userItems = user.items as unknown as Record<ItemId, number>
         this.hasMoves()
+        this.hasBerries()
         this.gate.movedex = user.hiddenItemsFound.includes(CATCH_CHARM_BW)
+        this.gate.berrydex = user.berryGrown > 200
       }
     })
   }
@@ -210,6 +231,16 @@ export class PagePokedexComponent implements OnInit {
         if (pkmn.move.includes(this.moves[i].name as MoveId)) {
           this.moves[i].registered = true
         }
+      }
+    }
+  }
+
+  hasBerries() {
+    if (!this.userItems) return
+    for (let i = 0; i < this.berries.length; i++) {
+      const {name} = this.berries[i]
+      if (this.userItems[name]) {
+        this.berries[i].registered = true
       }
     }
   }

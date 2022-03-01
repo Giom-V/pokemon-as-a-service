@@ -19,7 +19,7 @@ import { ElementRef } from '@angular/core';
 })
 export class SpritePokemonComponent implements OnChanges {
   @Input('badge') badge?: PokemonId | string
-  @Input('dialog') showDialog: string = ''
+  @Input('dialog') showDialog = false
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('ddex') ddex?: ElementRef<PokedexDialog>
   src?: string

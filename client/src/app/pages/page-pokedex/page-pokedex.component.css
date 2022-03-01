@@ -34,3 +34,9 @@ img:active {
 #dex-variants, #dex-view-variants {
   display: none;
 }
+
+span.berry[disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
