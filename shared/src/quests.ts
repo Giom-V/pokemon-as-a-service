@@ -764,6 +764,23 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'potw-item-masterball',
   }]
 }, {
+  badge: 'berry-farmer',
+  title: 'Berry Farmer',
+  condition: (r) => r.berryGrown,
+  hints: [{
+    description: 'Seedling - Harvest 10 berries.',
+    count: 10,
+    sprite: 'oran',
+  }, {
+    description: 'Sapling - Harvest 100 berries.',
+    count: 100,
+    sprite: 'sitrus',
+  }, {
+    description: 'Maturity - Harvest 200 berries.',
+    count: 200,
+    sprite: 'figy',
+  }]
+}, {
   badge: 'type-fighting',
   title: 'Black Belt',
   condition: L.countType('Fighting'),

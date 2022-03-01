@@ -322,6 +322,7 @@ export type ItemId =
   'whiteherb' |
   'assaultvest' |
   'weaknesspolicy' |
+  'snowball' |
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
   'tm-Ice Punch' |
@@ -383,6 +384,13 @@ export type ItemId =
   'tm-Dual Chop' |
   'tm-Petal Blizzard' |
   'tm-Rock Blast' |
+  'tm-Infestation' |
+  'tm-Head Smash' |
+  'tm-Power-Up Punch' |
+  'tm-Nuzzle' |
+  'tm-Play Rough' |
+  'tm-Psyshock' |
+  'tm-Glaciate' |
   'tm-Spark' |
   'tm-Giga Impact' |
   'tm-Dragon Rage' |
@@ -508,6 +516,7 @@ export type ItemId =
   'ovalcharm' |
   'rotoencounter' |
   'megabracelet' |
+  'pokemonboxlink' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
@@ -863,6 +872,13 @@ export type TmTrId =
   'tm-Dual Chop' |
   'tm-Petal Blizzard' |
   'tm-Rock Blast' |
+  'tm-Infestation' |
+  'tm-Head Smash' |
+  'tm-Power-Up Punch' |
+  'tm-Nuzzle' |
+  'tm-Play Rough' |
+  'tm-Psyshock' |
+  'tm-Glaciate' |
   'tm-Spark' |
   'tm-Giga Impact' |
   'tm-Dragon Rage' |

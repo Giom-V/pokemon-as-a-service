@@ -1465,6 +1465,7 @@ const ITEMS_BATTLE: ItemList = {
     buy: 0, sell: 0,
     battle: true, daycare: false,
   },
+  snowball: Placeholder({label: 'Snowball'})
 }
 
 /**
@@ -1687,14 +1688,30 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Rock Blast')]: genTm(60, 'Rock Blast', {
     buy: 0, sell: 15,
   }),
-  // [TX('tm', 'Infestation')]: genTm(61, 'Infestation', {}),
-  // [TX('tm', 'Head Smash')]: genTm(62, 'Head Smash', {}),
-  // [TX('tm', 'Power-Up Punch')]: genTm(63, 'Power-Up Punch', {}),
-  // [TX('tm', 'Petal Blizzard')]: genTm(64, 'Petal Blizzard', {}),
-  // [TX('tm', 'Parabolic Charge')]: genTm(65, 'Parabolic Charge', {}),
-  // [TX('tm', 'Play Rough')]: genTm(66, 'Play Rough', {}),
-  // [TX('tm', 'Psyshock')]: genTm(67, 'Psyshock', {}),
-  // [TX('tm', 'Glaciate')]: genTm(68, 'Glaciate', {}),
+  [TX('tm', 'Infestation')]: genTm(61, 'Infestation', {
+    buy: 0, sell: 15
+  }),
+  [TX('tm', 'Head Smash')]: genTm(62, 'Head Smash', {
+    buy: 0, sell: 15
+  }),
+  [TX('tm', 'Power-Up Punch')]: genTm(63, 'Power-Up Punch', {
+    buy: 0, sell: 15
+  }),
+  [TX('tm', 'Petal Blizzard')]: genTm(64, 'Petal Blizzard', {
+    buy: 0, sell: 15
+  }),
+  [TX('tm', 'Nuzzle')]: genTm(65, 'Nuzzle', {
+    buy: 0, sell: 15,
+  }),
+  [TX('tm', 'Play Rough')]: genTm(66, 'Play Rough', {
+    buy: 0, sell: 15
+  }),
+  [TX('tm', 'Psyshock')]: genTm(67, 'Psyshock', {
+    buy: 0, sell: 15,
+  }),
+  [TX('tm', 'Glaciate')]: genTm(68, 'Glaciate', {
+    buy: 0, sell: 15
+  }),
   [TX('tm', 'Spark')]: genTm(69, 'Spark', {
     buy: 0, sell: 15,
   }),
@@ -1750,7 +1767,13 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     functional: true,
   }),
-  /// Bulldoze
+  [TX('tm', 'Bulldoze')]: genTm(100, 'Bulldoze', {
+    buy: 20, sell: 15,
+  })
+  /// Cut
+  /// Strength
+  /// Rock Smash
+  /// Rock Climb
 }
 
 const ITEMS_TRS: ItemList = {
