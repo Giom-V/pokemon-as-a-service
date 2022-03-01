@@ -14,15 +14,8 @@
   <h1>My Notifications</h1>
   <ul>
     <li *ngFor="let item of notifications">
-      <img *ngIf="item.cat === 'GTS_COMPLETE'"
-        src="/images/sprites/items/potw-item-pokeball.png" />
-      <img *ngIf="item.cat === 'RAID_RESET'"
-        src="/images/sprites/items/potw-item-pokeball.png" />
-      <img *ngIf="item.cat === 'RAID_COMPLETE'"
-        src="/images/sprites/items/potw-item-raidpass.png" />
-      <img *ngIf="item.cat === 'RAID_EXPIRE'"
-        src="/images/sprites/items/potw-item-pokeball.png" />
-      <a href="{{item.link}}">
+      <img src="{{notificationIcon[item.cat]}}" />
+      <a routerLink="{{item.link}}">
         {{item.msg}}
       </a>
     </li>
@@ -30,5 +23,8 @@
 
   <button mat-button (click)="close()">
     Close
+  </button>
+  <button mat-button (click)="clear()" *ngIf="notifications.length">
+    Clear All
   </button>
 </dialog>

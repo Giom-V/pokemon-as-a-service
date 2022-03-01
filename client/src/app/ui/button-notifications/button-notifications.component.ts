@@ -1,5 +1,6 @@
 import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Notification } from '../../../../../shared/src/server-types';
 
@@ -12,12 +13,21 @@ export class ButtonNotificationsComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
   notifications: Notification[] = []
   ackedNotificationCount = 0
+  notificationIcon = {
+    GTS_COMPLETE: '/images/sprites/items/potw-item-linkingcord.png',
+    RAID_RESET: '/images/sprites/items/potw-item-raidpass.png',
+    RAID_COMPLETE: '/images/sprites/items/potw-item-raidpass.png',
+    RAID_EXPIRE: '/images/sprites/items/potw-item-raidpass.png',
+  }
 
   get newNotifications() {
     return this.notifications.length - this.ackedNotificationCount
   }
 
-  constructor(private firebase: FirebaseService) {}
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) {}
 
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
@@ -26,15 +36,38 @@ export class ButtonNotificationsComponent implements OnInit {
       if (this.ackedNotificationCount > this.notifications.length) {
         this.ackedNotificationCount = this.notifications.length
       }
+      if (this.newNotifications) {
+        const lastNotif = user.notifications[user.notifications.length - 1]
+        const n = new Notification(lastNotif.msg, {
+          timestamp: lastNotif.timestamp,
+          icon: this.notificationIcon[lastNotif.cat],
+          tag: lastNotif.cat,
+        })
+        n.onclick = () => {
+          window.location.href = lastNotif.link
+        }
+      }
     })
   }
 
   showNotifications() {
     this.dialog.nativeElement.showModal()
     this.ackedNotificationCount = this.notifications.length
+    // Request permission to show notifications via platform
+    Notification.requestPermission() // async
   }
 
   close() {
     this.dialog.nativeElement.close()
+  }
+
+  async clear() {
+    try {
+      await this.firebase.exec('notifications_clear')
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    } finally {
+      this.close()
+    }
   }
 }
