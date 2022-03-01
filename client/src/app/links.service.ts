@@ -24,6 +24,7 @@ export class LinksService {
     variants: string
     moves: string
     achievements: string
+    events: string
   }
   quests?: {
     Chonkorita: string

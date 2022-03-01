@@ -7,6 +7,7 @@ import { Event, Events } from '../../../../../shared/src/events';
 import { Badge } from '../../../../../shared/src/badge3';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { EventId } from '../../../../../shared/src/type-events';
+import { LinksService } from 'src/app/links.service';
 
 @Component({
   selector: 'button-events',
@@ -42,7 +43,7 @@ export class ButtonEventsComponent implements OnInit {
   get eventSpawns() {
     if (!this.selected) return ''
     return this.selected.frequentSpecies
-      .map(x => new Badge(x).toLabel())
+      .map(x => Badge.fromLegacy(x).toLabel())
       .join(', ')
   }
 
@@ -53,11 +54,24 @@ export class ButtonEventsComponent implements OnInit {
       .join(', ')
   }
 
-  constructor(private firebase: FirebaseService) { }
+  get fr() {
+    if (this.links.templates) {
+      return this.links.templates.events
+    }
+    return undefined
+  }
+
+  constructor(
+    private firebase: FirebaseService,
+    private links: LinksService,
+  ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
-      this.user = user
+    this.firebase.subscribeUser(async user => {
+      if (user) {
+        this.user = user
+        await this.links.init()
+      }
     })
   }
 

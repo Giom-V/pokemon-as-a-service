@@ -15,6 +15,12 @@
     </li>
   </ul>
   <br><br>
+  <small *ngIf="fr">
+    <a href="{{fr}}" target="_blank">
+      Suggest a new event
+    </a>
+  </small>
+  <br>
   <button mat-button (click)="closeList()">Close</button>
 </dialog>
 

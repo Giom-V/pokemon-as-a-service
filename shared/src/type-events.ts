@@ -2,5 +2,25 @@ export type EventId =
   'MOON_STONE' |
   'BUG_CATCHING' |
   'HAPPY_FRIDAY' |
-  'CATCH_RALLY'
-const eventCount =  4
+  'CATCH_RALLY' |
+  'BREEDING_CLUB' |
+  'MEWTWO_BIRTHDAY' |
+  'VALENTINES_DAY' |
+  'POKEMON_DAY' |
+  'ST_PATRICKS' |
+  'SPRING' |
+  'EARTH_DAY' |
+  'STARWARS_DAY' |
+  'SUMMER' |
+  'ICE_CREAM_DAY' |
+  'POTW_ANNIVERSARY' |
+  'YOUTH_DAY' |
+  'SOFTWARE_FREEDOM_DAY' |
+  'PIRATE_DAY' |
+  'AUTUMN' |
+  'HALLOWEEN' |
+  'THANKSGIVING' |
+  'WINTER' |
+  'CHRISTMAS' |
+  'NEW_YEARS_EVE'
+const eventCount =  24

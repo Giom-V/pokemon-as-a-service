@@ -6,6 +6,8 @@ import { TeamsBadge, Potw } from './badge2'
 import * as Q from './quests'
 import { BadgeId, PokemonForm } from './pokemon/types'
 import * as SunCalc from 'suncalc'
+import { Events } from './events'
+import { Users } from './server-types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
@@ -266,6 +268,22 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Cresselia, {var: 1}),
     condition: captureCresselia
+  }, {
+    species: Potw(P.Mewtwo, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => Events['MEWTWO_BIRTHDAY'].isActive(r as unknown as Users.Doc),
+        msg: 'This raid cannot be created today'
+      }]
+    }
+  }, {
+    species: Potw(P.Pikachu, {var: 2}),
+    condition: {
+      hints: [{
+        completed: (r) => Events['POKEMON_DA'].isActive(r as unknown as Users.Doc),
+        msg: 'This raid cannot be created today'
+      }]
+    }
   }],
   /* 6-Star */
   [{

@@ -150,6 +150,7 @@ export class PageEncounterComponent implements OnInit {
     try {
       await this.firebase.exec('swarm_vote', {
         species: this.voter._value,
+        position: 'swarm',
       })
       this.snackbar.open('Thanks for voting!', '', {duration: 3000})
     } catch (e: any) {

@@ -112,15 +112,252 @@ export const Events: EventMap = {
   },
   'BREEDING_CLUB': {
     title: 'Breeding Club',
-    description: `The Breeding Club is accepting: ${parents.map(x => new TeamsBadge(x).toLabel())}`,
+    description: `The Breeding Club is accepting certain Pokémon. Sending one of these Pokémon to the public daycare may increase the likelihood of a shiny!`,
     encounterHoldItems: [],
     frequentSpecies: [],
     other: [
-      'Sending one of these Pokémon to the public daycare may increase the likelihood of a shiny!'
+      ...parents!.map(x => new TeamsBadge(x).toLabel()!),
     ],
     shinyRate: 1,
     isActive: () => {
       return parents.length > 0
+    }
+  },
+  'MEWTWO_BIRTHDAY': {
+    title: 'The Birthday of Mewtwo',
+    description: 'On this day, long ago, Mewtwo was born.',
+    frequentSpecies: [P.Abra],
+    encounterHoldItems: ['twistedspoon'],
+    other: [
+      'Mewtwo appears in raids.',
+      'Alakazam may be found with Ultra Balls.'
+    ],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 1 && date.getDate() === 6
+    }
+  },
+  'VALENTINES_DAY': {
+    title: "Valentine's Day",
+    description: 'Today is a day to celebrate with your loved ones: your Pokémon!',
+    encounterHoldItems: ['heartscale'],
+    frequentSpecies: [P.Luvdisc, P.Alomomola],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 1 && date.getDate() === 14
+    }
+  },
+  'POKEMON_DAY': {
+    title: 'Pokémon Day',
+    description: 'Pokémon Red and Green came out on this day in 1996.',
+    frequentSpecies: [P.Pikachu],
+    encounterHoldItems: [],
+    other: [],
+    shinyRate: 2,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 1 && date.getDate() === 27
+    }
+  },
+  'ST_PATRICKS': {
+    title: 'St. Patricks',
+    description: 'Are you feeling the luck of the Irish?',
+    frequentSpecies: [P.Petilil],
+    encounterHoldItems: ['powerherb'],
+    other: [],
+    shinyRate: 1.5,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 2 && date.getDate() === 17
+    }
+  },
+  'SPRING': {
+    title: 'Spring Equinox',
+    description: 'In the northern hemisphere, days will be getting longer and warmer.',
+    frequentSpecies: [P.Cherubi],
+    encounterHoldItems: ['miracleseed'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 2 && date.getDate() === 21
+    }
+  },
+  'EARTH_DAY': {
+    title: 'Earth Day',
+    description: 'Today let us celebrate the planet and all it has given us, for life has no undo shortcut.',
+    frequentSpecies: [P.Corsola],
+    encounterHoldItems: ['blacksludge'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 3 && date.getDate() === 22
+    }
+  },
+  'STARWARS_DAY': {
+    title: 'Star Wars Day',
+    description: 'May the Fourth be with you.',
+    frequentSpecies: [P.Elgyem, P.Beheeyem],
+    encounterHoldItems: ['stardust'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 4 && date.getDate() === 4
+    }
+  },
+  'SUMMER': {
+    title: 'Summer Solstice',
+    description: 'In the northern hemisphere, we have reached peak summer.',
+    frequentSpecies: [P.Cottonee],
+    encounterHoldItems: ['watmel'],
+    other: [
+      'Whimsicott may appear in Ultra Balls',
+    ],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 4 && date.getDate() === 4
+    }
+  },
+  'ICE_CREAM_DAY': {
+    title: 'National Ice Cream Day',
+    description: 'A day to grab a cold treat.',
+    frequentSpecies: [P.Vanillite, P.Vanillish, P.Vanilluxe],
+    encounterHoldItems: ['casteliacone'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 6 && date.getDay() === 0 /* Sunday */
+        && date.getDate() < 21 && date.getDate() >= 14 /* Third Sunday */
+    }
+  },
+  'POTW_ANNIVERSARY': {
+    title: 'Pokémon of the Week Anniversar',
+    description: 'Several years ago this game started. Wow how things have changed.',
+    frequentSpecies: [],
+    encounterHoldItems: [],
+    other: [
+      'There are special raids happening',
+    ],
+    shinyRate: 3,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 7 && date.getDay() === 3 /* Wednesday */
+        && date.getDate() < 21 && date.getDate() >= 14 /* Third Wed */
+    }
+  },
+  'YOUTH_DAY': {
+    title: 'Youth Day',
+    description: 'Kids have it easy. Wow I wish I was still a kid so I could play Pokémon instead of working.',
+    frequentSpecies: [P.Cleffa, P.Togepi, P.Pichu, P.Igglybuff],
+    encounterHoldItems: ['expcandyxs', 'expcandys'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 7 && date.getDate() === 12
+    }
+  },
+  'SOFTWARE_FREEDOM_DAY': {
+    title: 'Software Freedom Day',
+    description: 'What does it mean for software to be free? Free as in beer, or as in speech? Let us celebrate the free software underpinning global infrastructure.',
+    frequentSpecies: [P.Porygon],
+    encounterHoldItems: ['upgrade'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 8 && date.getDate() === 15
+    }
+  },
+  'PIRATE_DAY': {
+    title: 'Talk Like a Pirate Day',
+    description: 'Arr matey.',
+    frequentSpecies: [P.Chatot],
+    encounterHoldItems: ['rarebone'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 8 && date.getDate() === 19
+    }
+  },
+  'AUTUMN': {
+    title: 'Autumn Equinox',
+    description: 'In the northern hemisphere days will grow colder and darker.',
+    frequentSpecies: [P.Sunkern],
+    encounterHoldItems: ['cornn'],
+    other: [
+      'Sunflora may appear in Ultra Balls',
+    ],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 8 && date.getDate() === 21
+    }
+  },
+  'HALLOWEEN': {
+    title: 'Halloween',
+    description: 'On this eve, our connection to the ghost world becomes eerily close.',
+    frequentSpecies: [P.Gastly, P.Haunter, P.Gengar],
+    encounterHoldItems: ['spelltag', 'reapercloth'],
+    other: [
+      'Gengar may appear in Ultra Balls',
+    ],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 9 && date.getDate() === 31
+    }
+  },
+  'THANKSGIVING': {
+    title: 'Thanksgiving',
+    description: 'Take a day to be grateful for what you have, and share with those close to you.',
+    frequentSpecies: [P.Unfezant],
+    encounterHoldItems: ['leftovers'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 10 && date.getDay() === 4
+        && date.getDate() >= 21 && date.getDate() < 28
+    }
+  },
+  'WINTER': {
+    title: 'Winter Solstice',
+    description: 'We have reached peak Winter.',
+    frequentSpecies: [P.Snover],
+    encounterHoldItems: ['snowball'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 11 && date.getDate() === 21
+    }
+  },
+  'CHRISTMAS': {
+    title: 'Christmas',
+    description: 'We have reached peak Winter.',
+    frequentSpecies: [P.Delibird],
+    encounterHoldItems: ['charcoal'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 11 &&
+        date.getDate() >= 23 && date.getDate() <= 26
+    }
+  },
+  'NEW_YEARS_EVE': {
+    title: "New Year's Eve",
+    description: 'Another year over. The one just the same.',
+    frequentSpecies: [],
+    encounterHoldItems: ['wishingpiece'],
+    shinyRate: 2,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 11 &&
+        date.getDate() >= 30
     }
   },
 }
