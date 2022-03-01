@@ -530,16 +530,18 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
 
 interface SwarmVoteParams {
   species: BadgeId
+  /* The specific doc to request. Formats are same. */
+  position: 'swarm' | 'raid'
 };
 
 export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, context) => {
   const {uid} = context.auth!
-  const {species} = data
+  const {species, position} = data
   // You can only vote cycle.
   // Reset fortnightly?
   // Votes will then get placed into `Swarms` structure.
   // Pass via location_list to client.
-  const ref = db.collection('test').doc('swarm')
+  const ref = db.collection('test').doc(position)
   return await db.runTransaction(async t => {
     const swarmCurrentDoc = await t.get<Swarm.Doc>(ref._raw)
     const swarmCurrent = (() => {
@@ -566,11 +568,11 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
       throw new functions.https.HttpsError('not-found',
         `${species} is too shiny.`)
     }
-    if (datastore.release === 'greatball') {
+    if (position === 'swarm' && datastore.release === 'greatball') {
       throw new functions.https.HttpsError('not-found',
         `${species} is too great.`)
     }
-    if (datastore.release === 'ultraball') {
+    if (position === 'swarm' && datastore.release === 'ultraball') {
       throw new functions.https.HttpsError('not-found',
         `${species} is much too great.`)
     }

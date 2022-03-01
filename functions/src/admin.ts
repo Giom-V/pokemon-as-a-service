@@ -605,6 +605,7 @@ export const about_info = functions.https.onCall(async (data, context) => {
       variants: 'https://b.corp.google.com/issues/new?component=554511&template=1505676',
       moves: 'https://b.corp.google.com/issues/new?component=554511&template=1505883',
       achievements: 'https://b.corp.google.com/issues/new?component=554511&template=1505547',
+      events: 'https://b.corp.google.com/issues/new?component=554511&template=1663185',
     },
     quests: {
       Chonkorita: 'http://go/chonkorita',

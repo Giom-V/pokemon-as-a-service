@@ -18,6 +18,7 @@ import { getAvailableBosses } from '../../../../../shared/src/raid-bosses';
 import { LocationService } from 'src/app/service/location.service';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { LocationId } from '../../../../../shared/src/type-location';
+import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 
 const raidBattleSettings = [{
   cost: 0, wishes: 0,
@@ -86,6 +87,7 @@ export class PageRaidComponent implements OnInit {
   @ViewChild('start') dialogStart: ElementRef
   @ViewChild('items') items?: DialogItemsComponent
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
+  @ViewChild('voter') voter?: PokemonDatalistComponent
   raidFull = false
   raidBadId = false
   raid?: Raid
@@ -194,7 +196,6 @@ export class PageRaidComponent implements OnInit {
 
   ngOnInit(): void {
     this.firebase.dbListen(['raids', this.raidId], (doc => {
-      console.debug(`Get raid ${this.raidId} - ${doc.exists()}`)
       if (!doc.exists()) {
         this.raidBadId = true
         this.raid = undefined
@@ -264,7 +265,6 @@ export class PageRaidComponent implements OnInit {
         if (!data.log) {
           return // Exit listener now, wait for next cycle
         }
-        console.log(data.log)
         this.bossHp = data.matchState.opponentHps[0]
         const players = [
           ...Object.keys(data.players).sort()
@@ -482,5 +482,19 @@ export class PageRaidComponent implements OnInit {
     }
 
     return allBosses
+  }
+
+  async raidVote() {
+    try {
+      await this.firebase.exec('swarm_vote', {
+        species: this.voter._value,
+        position: 'raid',
+      })
+      this.snackbar.open('Thanks for voting!', '', {duration: 3000})
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    } finally {
+      this.closeBosses()
+    }
   }
 }

@@ -300,7 +300,8 @@ class PokeEncounters extends PolymerElement {
     target.disabled = true
     try {
       await firebase.functions().httpsCallable('swarm_vote')({
-        species: this.$['swarm-pick'].value
+        species: this.$['swarm-pick'].value,
+        position: 'swarm',
       })
       alert('Thanks for voting!')
     } catch (e) {

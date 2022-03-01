@@ -5,7 +5,7 @@ import { Badge } from '../../../../../shared/src/badge3';
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
-type Filter = 'common' | 'base'
+type Filter = 'common' | 'base' | 'evolved'
 
 interface Listener {
   id: PokemonId
@@ -41,6 +41,9 @@ export class PokemonDatalistComponent implements OnInit {
         // Pick those who release for a Poké Ball (with some exceptions).
         return allEntries.filter(x => x[1].release === undefined)
       }
+      if (this.filter === 'evolved') {
+        return allEntries.filter(x => x[1].rarity === undefined && x[1].levelTo === undefined && x[1].evolveTo === undefined)
+      }
       return allEntries
     })()
     entries.forEach(([id, data]) => {
@@ -68,9 +71,9 @@ export class PokemonDatalistComponent implements OnInit {
   }
 
   update() {
-    const badge = new Badge(this.value)
+    const badge = Badge.fromLegacy(this.value)
     this.listener.next({
-      id: Badge.fromLegacy(this.value).toString(),
+      id: badge.toString(),
       label: badge.toLabel(),
     })
   }
