@@ -100,6 +100,9 @@ export class DialogItemsComponent implements OnInit {
     this.filterBag = []
     for (const key of this.bag) {
       const item = ITEMS[key]
+      if (!item) {
+        continue
+      }
       if (text === 'battle' && item.battle) {
         this.filterBag.push(key)
       } else if (text === 'daycare' && item.daycare) {
@@ -108,8 +111,8 @@ export class DialogItemsComponent implements OnInit {
         this.filterBag.push(key)
       } else {
         if (key.toLowerCase().includes(text) ||
-            (item.category && item.category.toLowerCase().includes(text)) ||
-            item.label.toLowerCase().includes(text)) {
+            (item.category?.toLowerCase()?.includes(text)) ||
+            item.label?.toLowerCase()?.includes(text)) {
           this.filterBag.push(key)
           continue
         }

@@ -81,13 +81,15 @@ export class PokedexDialog implements OnInit {
 
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
-      this.unlocked = {
-        moves: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
-        tiers: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
-        release: user.hiddenItemsFound.includes(CATCH_CHARM_GSC),
-        areas: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
-        items: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
-        forms: user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+      if (user) {
+        this.unlocked = {
+          moves: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
+          tiers: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
+          release: user.hiddenItemsFound.includes(CATCH_CHARM_GSC),
+          areas: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
+          items: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
+          forms: user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+        }
       }
     })
   }
