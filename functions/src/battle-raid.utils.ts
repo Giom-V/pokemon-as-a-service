@@ -673,16 +673,16 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
 
   const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
-      let filterBadges = getAllPokemon(user)
+      let filterBadges = Object.keys(user.pokemon) as PokemonId[]
       if (raid.rating === 7) {
         filterBadges = filterBadges.filter(
-          b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.fromLegacy(b).toSimple()))
+          b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
       }
       if (!filterBadges.length) {
         throw new Error('You have no smol Pokémon.')
       }
       // Join raid quickly
-      return Badge.fromLegacy(filterBadges[0]).toString()
+      return filterBadges[0]
     } else {
       console.log('3.2.0', species)
       // User selected a real Pokémon, do checks
