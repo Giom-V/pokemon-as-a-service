@@ -13,10 +13,12 @@ import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
 
 interface Gate {
+  kanto: boolean
   johto: boolean
   hoenn: boolean
   sinnoh: boolean
   bank: boolean
+  eggs: boolean
 }
 
 @Component({
@@ -34,10 +36,12 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   firestoreManual: boolean = false
   forecastIcon: string = 'reply_all' // TODO Move to dedicated button
   gate: Gate = {
+    kanto: false,
     johto: false,
     hoenn: false,
     sinnoh: false,
     bank: false,
+    eggs: false,
   }
 
   constructor(
@@ -50,10 +54,12 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.firestoreManual = user.settings.disableRealtime
+        this.gate.kanto = user.hiddenItemsFound.includes(CATCH_CHARM_RBY)
         this.gate.johto = user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
         this.gate.hoenn = user.hiddenItemsFound.includes(CATCH_CHARM_RSE)
         this.gate.sinnoh = user.hiddenItemsFound.includes(CATCH_CHARM_DPPT)
         this.gate.bank = user.items['pokemonboxlink'] > 0
+        this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
       } else {
         this.firestoreManual = false
       }

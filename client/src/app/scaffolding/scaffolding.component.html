@@ -3,7 +3,7 @@
     <h1>Menu</h1>
     <nav>
       <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a>
-      <a routerLink="/pokemon/eggs" routerLinkActive="activebutton">Eggs</a>
+      <a routerLink="/pokemon/eggs" *ngIf="gate.eggs" routerLinkActive="activebutton">Eggs</a>
       <a routerLink="/pokemon/bank" *ngIf="gate.bank" routerLinkActive="activebutton">Bank</a>
       <a routerLink="/pokemon/release" routerLinkActive="activebutton">Release</a>
       <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">Pokédex</a>
@@ -16,11 +16,11 @@
       <a routerLink="/items/bazaar" routerLinkActive="activebutton" *ngIf="gate.johto">Bazaar</a>
       <!-- <a routerLink="/items/craft">Crafing</a> -->
 
-      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton">Day Care</a>
+      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton" *ngIf="gate.eggs">Day Care</a>
       <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">GTS</a>
-      <a routerLink="/multiplayer/trade" routerLinkActive="activebutton">Private Trading</a>
+      <a routerLink="/multiplayer/trade" routerLinkActive="activebutton" *ngIf="gate.kanto">Private Trading</a>
       <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">Battle Stadium</a>
-      <a routerLink="/multiplayer/raids" routerLinkActive="activebutton">Raids</a>
+      <a routerLink="/multiplayer/raids" routerLinkActive="activebutton" *ngIf="gate.kanto">Raids</a>
       <!-- <a routerLink="/multiplayer/underground">Underground</a> -->
 
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a>
