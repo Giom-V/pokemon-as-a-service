@@ -121,7 +121,6 @@ export class QuestMedalComponent implements OnInit {
       }
       return {medal, i}
     })()
-    console.log(counter, medal, i)
     this.stage = medal
     this.counter = counter
     this.nextStage = this.medal!.hints[i + 1]

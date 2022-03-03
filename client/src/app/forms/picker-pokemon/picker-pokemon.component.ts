@@ -46,7 +46,6 @@ export class PickerPokemonComponent implements OnInit {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
-        console.log(user.pokemon!, this.entries)
         this.refilter()
       } else {
         this.entries = []
