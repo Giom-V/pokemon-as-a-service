@@ -115,9 +115,7 @@ export const dowse = functions.https.onCall(async (data, context) => {
         return await foundHiddenItem(userId, hiddenItem);
       }
     } catch (e) {
-      return {
-        html: `Error: ${e}`
-      }
+      throw new functions.https.HttpsError('cancelled', e)
     }
   } else {
     console.error('Hidden ID doc', hiddenItem, 'does not exist')
@@ -240,7 +238,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
         }
       }
     } else if (magnetTrainIds()[hiddenItem]) {
-      const cap = captureMagnetTrainPass(questArgs, items)
+      const cap = captureMagnetTrainPass(questArgs, hiddenItem, items)
       if (cap) { return cap }
     } else if (sudowoodoArray().includes(hiddenItem)) {
       const cap = captureSudowoodo(hiddenItemsFound)
@@ -492,15 +490,15 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   })
 }
 
-function captureMagnetTrainPass(quest: L.Requirements, items: Users.Items): OptCapt | void {
-  const {hiddenItemsFound, id} = quest
+function captureMagnetTrainPass(quest: L.Requirements, hiddenItem: string, items: Users.Items): OptCapt | void {
+  const {hiddenItemsFound} = quest
   // Poké Doll/Magnet train pass
   if (!hiddenItemsFound.includes(POKEDOLL)) {
     // You do not have the train pass
     throw new functions.https.HttpsError('failed-precondition', 
-      'You do not have a ticket to board the train.')
+    'You do not have a ticket to board the train.')
   }
-  const {itemGift} = magnetTrainIds()[id] as {itemGift: ItemId}
+  const {itemGift} = magnetTrainIds()[hiddenItem] as {itemGift: ItemId}
   if (items[itemGift]) {
     items[itemGift]!++
   } else {

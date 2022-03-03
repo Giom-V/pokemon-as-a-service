@@ -121,9 +121,14 @@ export class PageDowseComponent implements OnInit {
             this.res.species = Badge.fromLegacy(data.species).toString()
             this.res.text = completion
           } else {
-            this.dowseType = DowseType.POKEMON
-            this.res.label = get(data.species).species
-            this.res.species = Badge.fromLegacy(data.species).toString()
+            if (data.species) {             
+              this.dowseType = DowseType.POKEMON
+              this.res.label = get(data.species).species
+              this.res.species = Badge.fromLegacy(data.species).toString()
+            } else {
+              this.dowseType = DowseType.ERROR
+              this.textRes = data['html']
+            }
           }
         }
       }
