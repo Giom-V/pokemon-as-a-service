@@ -261,11 +261,13 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
            * cannot hold more than 20 at a time.
            */
           const itemDropped = randomItem(event.encounterHoldItems)
-          const dbItem = ITEMS[holdItem]
-          const isValuable = Math.max(dbItem.buy, dbItem.sell) >= 10
-          const eventDrop = isValuable ? user.items[holdItem] < 20 : true
-          if (eventDrop && Math.random() < 0.2) {
-            holdItem = itemDropped
+          if (itemDropped) {
+            const dbItem = ITEMS[itemDropped]
+            const isValuable = Math.max(dbItem.buy, dbItem.sell) >= 10
+            const eventDrop = isValuable ? user.items[itemDropped] < 20 : true
+            if (eventDrop && Math.random() < 0.2) {
+              holdItem = itemDropped
+            }
           }
         }
       }
