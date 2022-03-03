@@ -40,6 +40,11 @@ img {
   background-size: cover;
 }
 
+:host(.small) img {
+  width: 24px;
+  height: 24px;
+}
+
 img.var0 {
   background: url('/images/sprites/bgvar0.png');
 }

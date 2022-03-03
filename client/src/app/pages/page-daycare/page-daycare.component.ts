@@ -1,6 +1,7 @@
 import { AfterViewInit } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { TeamsBadge } from '../../../../../shared/src/badge2';
@@ -15,6 +16,7 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
 })
 export class PageDaycareComponent implements AfterViewInit {
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
+  @ViewChild('items') items?: DialogItemsComponent
   isPrivate: boolean = false
   parents: string[]
   _selection: PokemonId[] = []
@@ -40,7 +42,8 @@ export class PageDaycareComponent implements AfterViewInit {
       const res = await this.firebase.exec('daycare', {
         species: this._selection,
         isPrivate: this.isPrivate,
-        heldItem: this.heldItem,
+        heldItem: this.items._selection ?
+          this.items._selection.map(x => x.item) : undefined,
       })
       const out = res.data.html
       this.snackbar.open(out, '', {
@@ -52,5 +55,9 @@ export class PageDaycareComponent implements AfterViewInit {
       })
     }
     this.pokemon!.reset()
+  }
+
+  openItems() {
+    this.items.open()
   }
 }

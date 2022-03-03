@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from '../../shared/src/badge3';
+import { Badge, Pokemon } from '../../shared/src/badge3';
 import {SHINY_CHARM} from '../../shared/src/quests'
 import { ItemEntry, ItemEntryAdventureLog } from './items';
 import * as Pkmn from '../../shared/src/pokemon'
@@ -17,6 +17,7 @@ import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
+import { Ditto } from '../../shared/src/type-pokemon-ids';
 
 const db = admin.firestore()
 
@@ -135,7 +136,7 @@ export async function getDayCareHistory(userId) {
 
 interface DaycareParams {
   species: BadgeId[] | PokemonId[]
-  heldItem: ItemId | ItemId[],
+  heldItem: ItemId[],
   isPrivate: boolean
 }
 
@@ -152,7 +153,6 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   let {heldItem} = data
   if (typeof heldItem === 'string') heldItem = [heldItem]
 
-  let speciesId: BadgeId
   if (!species) {
     throw new functions.https.HttpsError('invalid-argument',
       `Public day care requires Pokémon, found nothing`)
@@ -165,7 +165,10 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     throw new functions.https.HttpsError('invalid-argument',
       `Private day care requires 2 Pokémon, found ${species.length}`)
   }
-  // TODO(b/188996208): enforce heldItem as array and check length
+  if (data.heldItem && !Array.isArray(data.heldItem)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Held Items must be an array')
+  }
   let html = ''
 
   // Check the last time for the player
@@ -212,9 +215,6 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   })
 
   let {hiddenItemsFound} = user
-  if (species) {
-    speciesId = species[0].toLegacyString()
-  }
 
   if (!heldItem) {
     heldItem = ['oran', 'oran'] // I dunno let's just hardcode it
@@ -222,12 +222,13 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   // Force cast
   let item: ItemId = heldItem[0]
 
-  let motherSpeciesId: BadgeId;
+  let father: Badge = species[0]
+  let mother: (Badge | undefined) = undefined
   let motherItem: ItemId;
   if (isPrivate) {
-    motherSpeciesId = species[0].toLegacyString()
+    mother = species[0]
     motherItem = heldItem[0]
-    speciesId = species[1].toLegacyString()
+    father = species[1]
     item = heldItem[1]
   } else {
     // Grab the last player's Pokémon to use as the mother (or father if it's a Ditto)
@@ -237,44 +238,44 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     .get()
 
     if (querySnapshot.empty) {
-      motherSpeciesId = P.Ditto // For debugging
+      mother = new Badge(Pokemon(Ditto)) // For debugging
     } else {
       // Swap parent (father -> mother)
-      motherSpeciesId = querySnapshot.docs[0].data().fatherSpeciesId
+      mother = Badge.fromLegacy(querySnapshot.docs[0].data().fatherSpeciesId)
     }
   }
 
-  const mother = Pkmn.get(motherSpeciesId)!
-  const father = Pkmn.get(speciesId!)!
+  const motherDb = Pkmn.get(mother.toLegacyString())!
+  const fatherDb = Pkmn.get(father.toLegacyString())!
 
   const specials = (() => {
-    if (daycareItems[item]) return daycareItems[item]!(speciesId!)
+    if (daycareItems[item]) return daycareItems[item]!(father.toLegacyString()!)
     return {itemConsumed: false} // Default
   })()
   const motherSpecials = (() => {
     if (isPrivate && daycareItems[motherItem!]) {
-      return daycareItems[motherItem!]!(motherSpeciesId)
+      return daycareItems[motherItem!]!(mother.toLegacyString())
     }
     return {itemConsumed: false} // Default
   })()
 
-  if (specials.levelMultiplier && father.levelAt) {
+  if (specials.levelMultiplier && fatherDb.levelAt) {
     // If we have a Widget with our Bulbasaur
     // Then using it:
     //   Bulbasaur (16) - 1/4
     //   Widget.levelMultipler - 0.5
     //   Now, Bulbasaur (8) - 1/2
-    father.levelAt *= specials.levelMultiplier
+    fatherDb.levelAt *= specials.levelMultiplier
   }
-  if (motherSpecials.levelMultiplier && mother.levelAt) {
-    mother.levelAt *= motherSpecials.levelMultiplier;
+  if (motherSpecials.levelMultiplier && motherDb.levelAt) {
+    motherDb.levelAt *= motherSpecials.levelMultiplier;
   }
 
   if (isPrivate) {
     // TODO Need to consolidate this code into a handy function
     // Will also help if it can be isolated and unit tested
     // Mother may also evolve since it's in your collection
-    const performEvolution = willEvolve(mother.levelAt)
+    const performEvolution = willEvolve(motherDb.levelAt)
     if (performEvolution && motherItem! !== 'everstone') {
       // Do an evolution quick
       html += 'Your Pokémon evolved!!\n'
@@ -285,7 +286,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         item:'rarecandy', // We already guarantee evo, so just go with it
         items: user.items as any,
         location: Globe[user.location],
-        target: motherSpeciesId,
+        target: mother.toString(),
       })
 
       // Insert data back to user doc
@@ -294,7 +295,10 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         const txnUser = userDoc.data() as Users.Doc
         const {items} = txnUser
 
-        removePokemon(txnUser, Badge.fromLegacy(motherSpeciesId))
+        console.log(`Evolve mother ${mother?.toString()} -> ${evolution.output}`)
+        console.log(`-- ${mother!.toString()}`)
+        console.log(`-- ${Badge.fromLegacy(evolution.output).toString()}`)
+        removePokemon(txnUser, mother!)
         addPokemon(txnUser, Badge.fromLegacy(evolution.output))
         evolution.others?.forEach(badge => {
           addPokemon(user, Badge.fromLegacy(badge)) // For Shedinja
@@ -305,7 +309,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
           items
         })
       })
-      if (!mother.eggGroup) {
+      console.log(`-- Updated txnUser`)
+      if (!motherDb.eggGroup) {
         // This is a Pokémon that has evolved but won't be
         // time-gated by adding an entry in the DayCare collection.
         // We need to document this somewhere, or it will be removed
@@ -314,7 +319,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         const itemEntry: ItemEntry = {
           item: 'Rare Candy',
           userId,
-          offeredPkmn: motherSpeciesId,
+          offeredPkmn: mother.toLegacyString(),
           timestamp: FieldValue.serverTimestamp(),
         }
         await db.collection('items-history').add(itemEntry)
@@ -327,7 +332,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
                 items: FieldValue.arrayUnion({
                   timestamp: Date.now(),
                   item: 'rarecandy',
-                  target: motherSpeciesId,
+                  target: mother?.toLegacyString(),
                 } as ItemEntryAdventureLog)
               })
             } catch (e) {
@@ -342,7 +347,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         const itemEntry: ItemEntry = {
           item: 'Rare Candy',
           userId,
-          offeredPkmn: motherSpeciesId,
+          offeredPkmn: mother.toLegacyString(),
           timestamp: Date.now() - DAY_S, // Throw back a day to avoid gate
         }
         await db.collection('items-history').add(itemEntry)
@@ -350,7 +355,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
   }
 
-  const performEvolution = willEvolve(father.levelAt) || mantykeMethod(motherSpeciesId, speciesId!)
+  const performEvolution = willEvolve(fatherDb.levelAt) ||
+    mantykeMethod(mother.toLegacyString(), father.toLegacyString()!)
   if (performEvolution && item !== 'everstone') {
     // Do an evolution quick
     html += 'Your Pokémon evolved!!\n'
@@ -361,7 +367,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       item: 'rarecandy', // We already guarantee evo, so just go with it
       items: user.items as any,
       location: Globe[user.location],
-      target: speciesId!,
+      target: father.toString()!,
     })
 
     // Insert data back to user doc
@@ -369,8 +375,11 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       const userDoc = await transaction.get(userRef)
       const txnUser = userDoc.data() as Users.Doc
       const {items} = txnUser
-      
-      removePokemon(txnUser, Badge.fromLegacy(speciesId))
+
+      console.log(`Evolve father ${father.toString()} -> ${evolution.output}`)
+      console.log(`-- ${father.toString()}`)
+      console.log(`-- ${Badge.fromLegacy(evolution.output).toString()}`)
+      removePokemon(txnUser, father)
       addPokemon(txnUser, Badge.fromLegacy(evolution.output))
       evolution.others?.forEach(badge => {
         addPokemon(txnUser, Badge.fromLegacy(badge)) // For Shedinja
@@ -381,7 +390,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         items
       })
     })
-    if (!father.eggGroup) {
+    if (!fatherDb.eggGroup) {
       // This is a Pokémon that has evolved but won't be
       // time-gated by adding an entry in the DayCare collection.
       // We need to document this somewhere, or it will be removed
@@ -390,7 +399,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       const itemEntry: ItemEntry = {
         item: 'Rare Candy',
         userId,
-        offeredPkmn: speciesId!,
+        offeredPkmn: father.toLegacyString()!,
         timestamp: FieldValue.serverTimestamp(),
       }
       await db.collection('items-history').add(itemEntry)
@@ -403,7 +412,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
               items: FieldValue.arrayUnion({
                 timestamp: Date.now(),
                 item: 'rarecandy',
-                target: speciesId
+                target: father.toLegacyString()
               } as ItemEntryAdventureLog)
             })
           } catch (e) {
@@ -418,14 +427,14 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       const itemEntry: ItemEntry = {
         item: 'Rare Candy',
         userId,
-        offeredPkmn: speciesId!,
+        offeredPkmn: father.toLegacyString()!,
         timestamp: Date.now() - DAY_S, // Throw back a day to avoid gate
       }
       await db.collection('items-history').add(itemEntry)
     }
   }
 
-  if (!father.eggGroup || isPrivate && !mother.eggGroup) {
+  if (!fatherDb.eggGroup || isPrivate && !motherDb.eggGroup) {
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
       const {items} = user.data()!
@@ -445,12 +454,12 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
   }
 
-  const breedResult = compatibleEggGroup(mother.eggGroup!, father.eggGroup)
+  const breedResult = compatibleEggGroup(motherDb.eggGroup!, fatherDb.eggGroup)
   if (breedResult === 'INVALID') {
     // Insert record
     const record: DayCareDoc = {
-      motherSpeciesId,
-      fatherSpeciesId: speciesId!,
+      motherSpeciesId: mother.toLegacyString(),
+      fatherSpeciesId: father.toLegacyString()!,
       userId,
       evolution: performEvolution,
       timestamp: FieldValue.serverTimestamp(),
@@ -502,10 +511,13 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   }
   // INJECT HERE
 
-  const eggSpecies = generateEgg(motherSpeciesId, speciesId!, breedResult, specials, motherSpecials)
+  const eggSpecies = generateEgg(
+    mother.toLegacyString(), father.toLegacyString()!,
+    breedResult, specials, motherSpecials
+  )
 
   if (!eggSpecies) {
-    console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
+    console.error(`Egg Species is undefined for ${fatherDb.eggBase}, ${motherDb.eggBase}, ${breedResult}`)
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
       const {items} = user.data()!
@@ -587,8 +599,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
   // Insert record
   const record: DayCareDoc = {
-    motherSpeciesId,
-    fatherSpeciesId: speciesId!,
+    motherSpeciesId: mother.toLegacyString(),
+    fatherSpeciesId: father.toLegacyString()!,
     userId,
     timestamp: FieldValue.serverTimestamp(),
     evolution: performEvolution,
@@ -605,7 +617,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     if (adventureLog.exists) {
       await adventureLog.ref.update({
         daycare: FieldValue.arrayUnion({
-          fatherSpeciesId: speciesId!
+          fatherSpeciesId: father.toLegacyString()!
         })
       })
     } else {

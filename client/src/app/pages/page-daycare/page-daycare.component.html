@@ -17,11 +17,11 @@
 <mat-card id="my-collection">
   <p><b>Add one of your Pokémon below</b></p>
   <pokemon-dialog #pokemon></pokemon-dialog>
-  <!--
-    Include an item. Some items will have specific reactions to a Pokémon!<br>
-    <item-dialog id="bag2"></item-dialog>
-    <item-picker id="bag"></item-picker>
-  </div>-->
+  <br>
+  Include an item. Some items will have specific reactions to a Pokémon!<br>
+  <button mat-button raised (click)="openItems()">Select Item</button>
+  <dialog-items #items></dialog-items>
+  
   <mat-slide-toggle [(ngModel)]="isPrivate">Private</mat-slide-toggle>
   <br>
   <small *ngIf="isPrivate">
