@@ -32,7 +32,7 @@ function getLocalTime(user: Users.Doc) {
   const {timezone} = Globe[user.location]
   let st = spacetime()
   st = st.goto(timezone)
-  return st.toNativeDate()
+  return st.toLocalDate()
 }
 
 export const calculateNetWorth = (user: Users.Doc) => {
