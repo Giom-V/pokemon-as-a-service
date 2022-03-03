@@ -96,6 +96,11 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
     return out
   }
 
+  get isLastLeaderboard() {
+    if (!this.paginator) return false
+    return this.paginator.pageIndex === this.tierLength
+  }
+
   constructor(
     private firebase: FirebaseService,
     private location: LocationService,
@@ -117,7 +122,12 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     this.paginator!.page.subscribe(p => {
-      this.populateLeaderboard(this.tierKeys[p.pageIndex])
+      console.log(p.pageIndex, this.tierKeys, this.isLastLeaderboard)
+      if (!this.isLastLeaderboard) {
+        this.populateLeaderboard(this.tierKeys[p.pageIndex])
+      } else {
+        this.populateLeaderboard(this.tierKeys[0])
+      }
     })
   }
 
