@@ -48,6 +48,10 @@ test('Badge.toSimpleString', t => {
   t.is(new TeamsBadge('potw-201-a').toSimple(), 'potw-201')
 })
 
+test('Badge.toSprite', t => {
+  t.is(new TeamsBadge('potw-201-?').toSprite(), 'potw-201-%3F')
+})
+
 test('TeamsBadge.match (simple)', t => {
   const expected: [string, string[]][] = [
     ['potw-001', ['potw-001']],

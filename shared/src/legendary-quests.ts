@@ -5,6 +5,7 @@ import { ItemId } from './items-list'
 import { TeamsBadge, MATCH_REQS, Potw } from "./badge2";
 import { get } from "./pokemon";
 import { TPokemon } from "./badge-inflate";
+import { Badge } from "./badge3";
 
 /**
  * [id]: {
@@ -112,6 +113,11 @@ export interface LegendaryQuest {
 
 const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you have proven yourself yet.`
 
+export function haveCaught(count: number) {
+  return (req: Requirements) => Object.values(req.pokemon)
+  .reduce((prev, curr) => prev + curr) >= count
+}
+
 export function requirePotw(badge: BadgeId | BadgeId[]) {
   if (Array.isArray(badge)) {
     return (req: Requirements) =>
@@ -121,17 +127,26 @@ export function requirePotw(badge: BadgeId | BadgeId[]) {
 }
 
 export function countType(type: Type) {
-  return (req: Requirements) => req.currentBadges.filter(p => {
-    const db = get(p)!
+  return (req: Requirements) => Object.entries(req.pokemon)
+  .filter(([key, _]) => {
+    const dbkey = new Badge(key).toLegacyString()
+    const db = get(dbkey)!
     return db.type1 === type || db.type2 === type
-  }).length
+  })
+  .map(([_, value]) => value)
+  .reduce((prev, curr) => prev + curr)
 }
 
 export function requireType(type: Type, count: number) {
-  return (req: Requirements) => req.currentBadges.filter(p => {
-    const db = get(p)!
+  return (req: Requirements) => Object.entries(req.pokemon)
+  .filter(([key, _]) => {
+    const dbkey = new Badge(key).toLegacyString()
+    const db = get(dbkey)
+    if (!db) return false
     return db.type1 === type || db.type2 === type
-  }).length >= count
+  })
+  .map(([_, value]) => value)
+  .reduce((prev, curr) => prev + curr) >= count
 }
 
 export function requireItem(item: ItemId | ItemId[]): (req: Requirements) => boolean {
@@ -175,7 +190,7 @@ export const Pokedoll: LegendaryQuest = {
     completed: requirePotw(P.Clefable),
     msg: 'What does Clefairy evolve into?'
   }, {
-    completed: (r) => r.currentBadges.length > 20,
+    completed: haveCaught(20),
     msg: 'Quick travelling can get you to new places to catch more Pokémon, but have you caught them all here?'
   }]
 }
@@ -708,7 +723,7 @@ export const captureDeoxysSpe: LegendaryQuest = {
 
 export const captureSpiritomb: LegendaryQuest = {
   hints: [{
-    completed: (r) => r.currentBadges.length >= 108,
+    completed: haveCaught(108),
     msg: 'An eerie voice seeks 108 souls.'
   }, {
     completed: (r) => Object.values(r.items).reduce((prev, curr) => prev! + (curr || 0))! >= 108,
@@ -1158,11 +1173,10 @@ export const captureLandorus: LegendaryQuest = {
   hints: [{
     completed: (r) => r.location.forecast === 'Windy',
     msg: 'A strong wind is brewing.'
-  }, /* {
-    // TODO: Make sure bird gets gendered
+  }, {
     completed: requirePotw([Potw(P.Unfezant, {gender: 'male'}), Potw(P.Unfezant, {gender: 'female'})]),
     msg: 'The male of this bird Pokémon has colorful plumes to attract its counterpart.'
-  }, */ {
+  }, {
     completed: requirePotw([P.Excadrill, P.Seismitoad, P.Krookodile, P.Stunfisk, P.Golurk]),
     msg: 'It has been said that "The Guardian of the Fields" has a deep connection to the land. Professor Juniper wants you to catch Pokémon tied to the ground.'
   }, {

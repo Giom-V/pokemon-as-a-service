@@ -1,10 +1,12 @@
 import { TeamsBadge, Potw } from "./badge2"
 import * as P from './type-pokemon'
+import * as I from './type-pokemon-ids'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
 import { regions } from "./pokedex"
 import { ItemId, ITEMS } from "./items-list"
+import { Badge } from "./badge3"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -158,7 +160,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_DPPT,
   hint: ['You have collected a lot of Pokémon. You may want to find someplace for them all.'],
   quest: L.Bank,
-  // item: 'bankaccount',
+  item: 'pokemonboxlink',
 }, /*{
   docId: MEGABRACELET,
   badge: 'megabracelet',
@@ -947,8 +949,11 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-152',
   title: 'Chonkorita',
-  condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => new TeamsBadge(pkmn as BadgeId).id === 152).length
+  condition: ({pokemon}) => {
+    return Object.entries(pokemon)
+      .filter(([key, _]) => new Badge(key).id === I.Chikorita)
+      .map(([_, value]) => value)
+      .reduce((prev, curr) => prev + curr)
   },
   hints: [{
     description: 'Collect 255 Chikorita',
@@ -971,8 +976,11 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
 }, {
   badge: 'potw-157  ',
   title: 'Space Typhlosion',
-  condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => new TeamsBadge(pkmn as BadgeId).id === 157).length
+  condition: ({pokemon}) => {
+    return Object.entries(pokemon)
+    .filter(([key, _]) => new Badge(key).id === I.Typhlosion)
+    .map(([_, value]) => value)
+    .reduce((prev, curr) => prev + curr)
   },
   hints: [{
     description: 'Catch 10 Typhlosion',
@@ -982,9 +990,11 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
 }, {
   badge: 'mothim-female',
   title: 'Female Mothim',
-  condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => [412, 413, 414].includes(new TeamsBadge(pkmn as BadgeId).id))
-      .length
+  condition: ({pokemon}) => {
+    return Object.entries(pokemon)
+    .filter(([key, _]) => [I.Burmy, I.Wormadam, I.Mothim].includes(new Badge(key).id))
+    .map(([_, value]) => value)
+    .reduce((prev, curr) => prev + curr)
   },
   hints: [{
     description: 'Collect 10 Burmy, Wormadam, or Mothim',
@@ -998,9 +1008,11 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
 }, {
   badge: 'space-kyurem',
   title: 'Negative Space Kyurem (Placeholder)',
-  condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => [646].includes(new TeamsBadge(pkmn as BadgeId).id))
-      .length
+  condition: ({pokemon}) => {
+    return Object.entries(pokemon)
+    .filter(([key, _]) => new Badge(key).id === I.Kyurem)
+    .map(([_, value]) => value)
+    .reduce((prev, curr) => prev + curr)
   },
   hints: [{
     description: 'Catch Kyurem',

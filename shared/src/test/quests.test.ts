@@ -3,23 +3,26 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { Potw } from '../badge2';
+import { getAllPokemon } from '../badge-inflate';
+import { Pokemon } from '../badge3';
 import { Requirements, requirePotw, requireType } from '../legendary-quests';
 import { Globe } from '../locations-list';
 import * as P from '../type-pokemon'
+import * as I from '../type-pokemon-ids'
 
 test('requirePokemon', t => {
   const r: Requirements = {
     battleStadiumRecord: [0, 0, 0, 0],
     berryGrown: 0,
-    currentBadges: [
-      P.Bulbasaur,
-      P.Castform_Rainy,
-      Potw(P.Shellos, {form: 'eastsea'}),
-      Potw(P.Wormadam, {form: 'plant', gender: 'female', shiny: true}),
-      Potw(P.Wormadam, {form: 'sandy', gender: 'female', var: 2}),
-      Potw(P.Wormadam, {form: 'trash'}),
-    ],
+    currentBadges: [],
+    pokemon: {
+      [Pokemon(I.Bulbasaur)]: 1,
+      [Pokemon(I.Castform, {form: 'rainy'})]: 1,
+      [Pokemon(I.Shellos, {form: 'eastsea'})]: 1,
+      [Pokemon(I.Wormadam, {form: 'plant', gender: 'female', shiny: true})]: 1,
+      [Pokemon(I.Wormadam, {form: 'sandy', gender: 'female', variant: 2})]: 1,
+      [Pokemon(I.Wormadam, {form: 'trash'})]: 1,
+    },
     hiddenItemsFound: [],
     id: '',
     items: {},
@@ -28,13 +31,13 @@ test('requirePokemon', t => {
     researchCompleted: 0,
     userJoinedDate: -1,
     totalTrades: 5+10,
-    pokemon: {},
     pokedex: {
       kanto: 1, johto: 1, hoenn: 1, sinnoh: 1, unova: 1,
     },
     eggsLaid: 0,
     moveTutors: 0,
   }
+  r.currentBadges = getAllPokemon(r)
   t.true(requirePotw(P.Bulbasaur)(r))
   t.true(requirePotw(P.Shellos)(r))
   t.true(requirePotw(P.Castform)(r))

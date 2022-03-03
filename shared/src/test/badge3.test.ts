@@ -171,3 +171,8 @@ test('fromLegacy', t => {
   t.is(washRotom.personality.variant, 1)
   t.false(washRotom.personality.shiny)
 })
+
+test('Badge.toSprite', t => {
+  t.is(Badge.fromLegacy('potw-201-?').toSprite(), 'potw-201-%3F')
+  t.is(new Badge('39#Y1K4').toSprite(), 'potw-201-%3F')
+})
