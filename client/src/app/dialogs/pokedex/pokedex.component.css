@@ -24,4 +24,34 @@ div[secondary] {
 .dex-entry {
   width: 340px;
   display: inline-block;
+  margin-left: 8px;
+  border-left: solid 1px #999;
+  padding-left: 8px;
+  opacity: 90%;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+table.nav {
+  width: calc(100% - 40px);
+}
+
+table.nav .l {
+  text-align: left;
+}
+
+table.nav .r {
+  text-align: right;
+}
+
+td.min {
+  width: 38px;
+}
+
+td.min div {
+  display: inline-block;
+}
+
+.small {
+  width:  24px;
+  height: 24px;
 }

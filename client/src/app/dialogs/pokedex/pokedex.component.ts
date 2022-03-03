@@ -41,10 +41,10 @@ export class PokedexDialog implements OnInit {
     item: PokeballId
   }[]
   held?: ItemId[]
-  pokemonEvoPrev?: BadgeId[]
-  pokemonEvoNext?: BadgeId[]
-  pokemonOneMinus?: string
-  pokemonOnePlus?: string
+  pokemonEvoPrev?: PokemonId[]
+  pokemonEvoNext?: PokemonId[]
+  pokemonOneMinus?: PokemonId
+  pokemonOnePlus?: PokemonId
   caughtForms?: PokemonId[]
   unlocked: {
     moves: boolean
@@ -123,11 +123,19 @@ export class PokedexDialog implements OnInit {
 
     // Calculate shortcuts
     const {prev, next} = Pkmn.getDexIndicies(lookupId)
-    this.pokemonOneMinus = prev
-    this.pokemonOnePlus = next
+    this.pokemonOneMinus = (() => {
+      if (!prev) return undefined
+      return Badge.fromLegacy(prev).toString()
+    })()
+    this.pokemonOnePlus = (() => {
+      if (!next) return undefined
+      return Badge.fromLegacy(next).toString()
+    })()
 
     this.pokemonEvoPrev = Pkmn.getAllPreEvolutions(lookupId)
+      .map(x => Badge.fromLegacy(x).toString())
     this.pokemonEvoNext = Pkmn.getAllEvolutions(lookupId)
+      .map(x => Badge.fromLegacy(x).toString())
 
     this.firebase.subscribeUser(user => {
       const {pokemon} = user

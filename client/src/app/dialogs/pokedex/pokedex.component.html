@@ -66,6 +66,42 @@
 
       <br><br>
 
+      <table class='nav'>
+        <td class='l'>
+          <sprite-pokemon class="small" *ngIf="pokemonOneMinus"
+            badge="{{pokemonOneMinus}}" (click)="openDex(pokemonOneMinus)">
+          </sprite-pokemon>
+          <br>
+          ←
+        </td>
+        <td class='l min' *ngIf="pokemonEvoPrev.length">
+          <div *ngFor="let p of pokemonEvoPrev">
+            <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">
+            </sprite-pokemon>
+            <br>
+          </div>
+          ⮞
+        </td>
+        <td class='c min'>
+          <img class="small" src="{{sprite}}" />
+        </td>
+        <td class='r min' *ngIf="pokemonEvoNext.length">
+          ⮞
+          <div *ngFor="let p of pokemonEvoNext">
+            <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">
+            </sprite-pokemon>
+            <br>
+          </div>
+        </td>
+        <td class='r'>
+          <sprite-pokemon class="small" *ngIf="pokemonOnePlus"
+            badge="{{pokemonOnePlus}}" (click)="openDex(pokemonOnePlus)">
+          </sprite-pokemon>
+          <br>
+          →
+        </td>
+      </table>
+
       <!-- TODO Quick Links to #-1, #+1, Evolutions 
       <sprite-pokemon badge="{{pokemonOneMinus}}" on-tap="switch"></sprite-pokemon>
       &emsp;&emsp;
@@ -80,7 +116,7 @@
       </template>
       &emsp;&emsp;
       <sprite-pokemon badge="{{pokemonOnePlus}}" on-tap="switch"></sprite-pokemon>
-      -->
+    -->
     </mat-tab>
 
     <mat-tab label="Moveset" *ngIf="unlocked.moves">
