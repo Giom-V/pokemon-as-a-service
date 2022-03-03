@@ -115,7 +115,7 @@
   </button>
 </mat-card>
 
-<mat-grid-list cols="4">
+<mat-grid-list cols="{{cols}}">
   <mat-grid-tile *ngFor="let listing of filterListings">
     <mat-card class="trade-card">
       <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>

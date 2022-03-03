@@ -77,6 +77,10 @@ export class PageGtsComponent implements OnInit {
     return this.filterListings.length
   }
 
+  get cols() {
+    return Math.floor(window.innerWidth / 300)
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
