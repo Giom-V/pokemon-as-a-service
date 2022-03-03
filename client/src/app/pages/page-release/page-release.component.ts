@@ -79,7 +79,9 @@ export class PageReleaseComponent implements AfterViewInit {
 
   async release() {
     try {
-      const res = await this.firebase.exec('release', {pokemon: this.selection})
+      const res = await this.firebase.exec('release', {
+        operations: this.selection.map(pkmn => ([pkmn, 1]))
+      })
       this.dialogState = 'after'
       this.res = res.data.itemMap
     } catch (e: any) {
