@@ -7,7 +7,8 @@ import { AfterViewInit } from '@angular/core';
 import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../../shared/src/quests';
+import { Badge } from '../../../../shared/src/badge3';
+import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, POKEDOLL } from '../../../../shared/src/quests';
 import { ManagerService } from '../dialogs/manager.service';
 import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
@@ -19,6 +20,7 @@ interface Gate {
   sinnoh: boolean
   bank: boolean
   eggs: boolean
+  raids: boolean
 }
 
 @Component({
@@ -42,14 +44,18 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     sinnoh: false,
     bank: false,
     eggs: false,
+    raids: false,
   }
 
   constructor(
     private firebase: FirebaseService,
-    private dialogs: ManagerService
-  ) { }
+    private dialogs: ManagerService,
+  ) {}
 
   ngOnInit(): void {
+    /* For scripting convenience */
+    window['firebase'] = this.firebase
+    window['badge'] = Badge
     this.firebase.init()
     this.firebase.subscribeUser(user => {
       if (user) {
@@ -60,6 +66,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.gate.sinnoh = user.hiddenItemsFound.includes(CATCH_CHARM_DPPT)
         this.gate.bank = user.items['pokemonboxlink'] > 0
         this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
+        this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
       } else {
         this.firestoreManual = false
       }

@@ -19,6 +19,7 @@ type Snapshot = (snapshot: DocumentSnapshot<DocumentData>) => void
 })
 export class FirebaseService {
   private db?: Firestore
+  private firestore?: Firestore
   private userData?: Users.Doc
   private userSubject: Subject<Users.Doc> = new Subject()
   
@@ -33,6 +34,7 @@ export class FirebaseService {
   init() {
     initializeApp(config)
     this.db = getFirestore()
+    this.firestore = getFirestore()
     this.initializeAuth()
     this.functions = getFunctions()
     console.log('App initialized')
