@@ -243,11 +243,11 @@
     <button mat-button raised (click)="openItems()">Select Item</button>
     <dialog-items #items></dialog-items>
     <mat-slide-toggle id="ready">Ready</mat-slide-toggle>
-    <button mat-button raised id="raid-select">Select</button><br>
+    <button mat-button raised id="raid-select" (click)="select()">Select</button><br>
   </div>
   <br><span id="picker-msg"></span>
   <br><br>
-  <button mat-button id="raid-leave" raised>
+  <button mat-button id="raid-leave" raised (click)="leave()">
     Leave Raid
   </button>
   <br><br>

@@ -405,6 +405,19 @@ export class PageRaidComponent implements OnInit {
     }
   }
 
+  async select() {
+    try {
+      await this.firebase.exec('raid_select', {
+        raidId: this.raidId,
+        ready: false,
+        item: this.items._selection[0].item ?? null,
+        species: this.pokemon._selection[0].species
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
   raidStart() {
     this.dialogStart.nativeElement.showModal()
   }
@@ -424,6 +437,19 @@ export class PageRaidComponent implements OnInit {
         timeout: 180 * 1000 // 3m
       })
     } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  async leave() {
+    try {
+      const actually = confirm('Actually leave this raid?')
+      if (!actually) return // Misclick
+      await this.firebase.exec('raid_select', {
+        raidId: this.raidId,
+        species: 'null' // To remove entry
+      })
+    } catch (e) {
       this.snackbar.open(e.message, '', {duration: 5000})
     }
   }
