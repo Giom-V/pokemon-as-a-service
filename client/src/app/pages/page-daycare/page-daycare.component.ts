@@ -5,7 +5,7 @@ import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { TeamsBadge } from '../../../../../shared/src/badge2';
-import { Badge } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_FILTER, MATCH_REQS } from '../../../../../shared/src/badge3';
 import * as Club from '../../../../../shared/src/breeding-club'
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
@@ -59,5 +59,18 @@ export class PageDaycareComponent implements AfterViewInit {
 
   openItems() {
     this.items.open()
+  }
+
+  openBreedingClub() {
+    this.pokemon.open()
+    const parents = Club.parents.map(p => Badge.fromLegacy(p).toString())
+    this.pokemon.usePredicate(pkmn => {
+      return Badge.match(pkmn, parents, MATCH_FILTER).match
+    })
+    const subscription = this.pokemon.events.subscribe(ev => {
+      if (ev === 'CLOSE') {
+        this.pokemon.usePredicate(x => true)
+      }
+    })
   }
 }
