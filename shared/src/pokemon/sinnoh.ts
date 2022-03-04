@@ -968,7 +968,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Rollout', 'Grass Whistle'],
       ['Nature Power', 'Sunny Day'],
-      ['Seed Bomb', 'Rollout', 'Flower Shield']
+      ['Seed Bomb', 'Rollout', 'Flower Shield'],
+      ['Dazzling Gleam', 'Sweet Scent'],
     ],
   }),
   'potw-421': ensurePkmnBuilder({
@@ -990,7 +991,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Dazzling Gleam', 'Growth'],
       ['Petal Blizzard', 'Weather Ball', 'Sunny Day'],
-      ['Seed Bomb', 'Rollout', 'Flower Shield']
+      ['Seed Bomb', 'Rollout', 'Flower Shield'],
+      ['Dazzling Gleam', 'Sweet Scent'],
     ],
   }),
   'potw-422': ensurePkmnBuilder({
@@ -2052,6 +2054,7 @@ export const sinnohBuilder = {
       ['Knock Off', 'Poison Powder'],
       ['Power Whip', 'Shock Wave', 'Tickle'],
       ['Seed Bomb', 'Wring Out', 'Stun Spore'],
+      ['Earthquake', 'Synthesis'],
     ]
   }),
   'potw-466': ensurePkmnBuilder({
@@ -2220,6 +2223,7 @@ export const sinnohBuilder = {
       ['X-Scissor'],
       ['Poison Jab', 'Swords Dance'],
       ['Throat Chop', 'Substitute'],
+      ['Earthquake', 'Rock Slide', 'Roost'],
     ],
   }),
   'potw-473': ensurePkmnBuilder({
