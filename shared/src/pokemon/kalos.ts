@@ -1,6 +1,6 @@
 import { ensurePkmnBuilder, PokemonDoc } from './types'
 
-const kalosBuilder = {
+export const kalosBuilder = {
   'potw-650': ensurePkmnBuilder({
     species: 'Chespin', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -348,7 +348,24 @@ const kalosBuilder = {
   'potw-670': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
     tiers: [], shiny: 'FALSE',
-    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
+    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white', 'eternal'],
+    eggBase: 'potw-669', eggGroup: ['Fairy'],
+    levelTo: 'potw-671',
+    pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
+    hp: 54, attack: 45, defense: 47, spAttack: 75, spDefense: 98, speed: 52,
+    move: ['Fairy Wind'],
+    moveTMs: [
+    'Solar Beam', 'Snore', 'Facade', 'Petal Blizzard', 'Dazzling Gleam', 
+    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Calm Mind', 
+    'Sunny Day', 'Rain Dance', 'Safeguard', 'Wish', 'Endeavor', 
+    'Attract', 'Captivate', 'Substitute', 'Confide', 
+  ]
+
+  }),
+  /* Defined as separate because it cannot evolve *//*
+  'potw-670-eternal': ensurePkmnBuilder({
+    species: 'Floette', type1: 'Fairy', 
+    tiers: [], shiny: 'FALSE',
     eggBase: 'potw-669', eggGroup: ['Fairy'],
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,

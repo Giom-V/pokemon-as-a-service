@@ -1,7 +1,7 @@
 /**
  * @fileoverview Generator for Pokémon constants
  */
-const {Badge} = require('./badge')
+const {TeamsBadge} = require('../../functions/lib/shared/src/badge2')
 const validBadges = [
     // 'potw-201-a',
     // 'potw-201-b',
@@ -42,13 +42,13 @@ const validBadges = [
     'potw-413-plant', 'potw-413-trash', 'potw-413-sandy',
     'potw-479-fan', 'potw-479-frost', 'potw-479-heat', 'potw-479-mow', 'potw-479-wash',
   ]
-  for (let i = 1; i <= 649; i++) {
+  for (let i = 1; i <= 658; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
 validBadges.forEach(badge => {
-  if (Badge.toLabel(badge)) {
-    const label = Badge.toLabel(badge)
+  if (new TeamsBadge(badge).toLabel()) {
+    const label = new TeamsBadge(badge).toLabel()
       .replace('♂', 'M')
       .replace('♀', 'F')
       .replace(/ /g, '_')

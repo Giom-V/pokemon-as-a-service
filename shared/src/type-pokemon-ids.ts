@@ -1296,3 +1296,21 @@ export const Keldeo = 647
 export const Meloetta = 648
 // 649 potw-649
 export const Genesect = 649
+// 650 potw-650
+export const Chespin = 650
+// 651 potw-651
+export const Quilladin = 651
+// 652 potw-652
+export const Chesnaught = 652
+// 653 potw-653
+export const Fennekin = 653
+// 654 potw-654
+export const Braixen = 654
+// 655 potw-655
+export const Delphox = 655
+// 656 potw-656
+export const Froakie = 656
+// 657 potw-657
+export const Frogadier = 657
+// 658 potw-658
+export const Greninja = 658

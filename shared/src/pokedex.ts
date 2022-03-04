@@ -34,4 +34,7 @@ export const regions: Region[] = [{
 }, {
   key: 'galar', label: 'Galar',
   range: [810, 898], total: 89,
+}, {
+  key: 'hisui', label: 'Hisui',
+  range: [899, 905], total: 7,
 }]

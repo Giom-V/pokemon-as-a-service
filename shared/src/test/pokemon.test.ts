@@ -4,6 +4,11 @@ import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 import { getValidBadges } from '../valid-badges'
 
+test('Get', t => {
+  const chespin = Pkmn.get('potw-650')
+  t.is(chespin.species, 'Chespin')
+})
+
 test('Get default Pokémon if form', t => {
   const unownAny = Pkmn.get(P.Unown)!
   t.is(unownAny.hp, 48)

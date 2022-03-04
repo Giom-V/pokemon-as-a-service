@@ -6,6 +6,7 @@ import { johtoBuilder } from "./pokemon/johto"
 import { hoennBuilder } from "./pokemon/hoenn"
 import { sinnohBuilder } from "./pokemon/sinnoh"
 import { unovaBuilder } from "./pokemon/unova"
+import { kalosBuilder } from "./pokemon/kalos"
 
 export const datastoreBuilder = {
   ...kantoBuilder,
@@ -13,6 +14,7 @@ export const datastoreBuilder = {
   ...hoennBuilder,
   ...sinnohBuilder,
   ...unovaBuilder,
+  ...kalosBuilder,
 }
 
 function getArray<T>(val: T[] | T | undefined): T[] {
@@ -46,6 +48,7 @@ export const johto = assertPkmnDocs(johtoBuilder);
 export const kanto = assertPkmnDocs(kantoBuilder);
 export const sinnoh = assertPkmnDocs(sinnohBuilder);
 export const unova = assertPkmnDocs(unovaBuilder);
+export const kalos = assertPkmnDocs(kalosBuilder);
 export const datastore = assertPkmnDocs(datastoreBuilder);
 
 
@@ -143,12 +146,17 @@ export function getAllPreEvolutions(currentBadge: BadgeId): BadgeId[] {
 
 export function getAllEvolutions(currentBadge: BadgeId): BadgeId[] {
   const pkmn = get(currentBadge)!
+  const evos: BadgeId[] = []
 
   if (Array.isArray(pkmn.levelTo)) {
-    return pkmn.levelTo
+    evos.push(...pkmn.levelTo)
   } else if (pkmn.levelTo) {
-    return [pkmn.levelTo as BadgeId]
-  } else {
-    return []
+    evos.push(pkmn.levelTo as BadgeId)
   }
+
+  if (pkmn.evolveTo) {
+    evos.push(...(pkmn.evolveTo as unknown as BadgeId[]))
+  }
+
+  return evos
 }

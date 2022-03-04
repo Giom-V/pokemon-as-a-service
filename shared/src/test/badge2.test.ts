@@ -39,6 +39,8 @@ test('Badge.toLabel', t => {
   t.is(new TeamsBadge('potw-001-var0').toLabel(), 'Bulbasaur⁰')
   t.is(new TeamsBadge('potw-001-cloudy-male-shiny-var1' as BadgeId).toLabel(), 'Bulbasaur¹ Male (Shiny)')
   t.is(new TeamsBadge('potw-001-sunny-male-shiny-var1').toLabel(), 'Bulbasaur Sunny¹ Male (Shiny)')
+  t.is(new TeamsBadge('potw-649').toLabel(), 'Genesect')
+  t.is(new TeamsBadge('potw-650').toLabel(), 'Chespin')
 })
 
 test('Badge.toSimpleString', t => {

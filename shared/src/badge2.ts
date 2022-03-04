@@ -255,11 +255,10 @@ export class TeamsBadge implements IBadge {
    * @returns Badge string that can be used in `Sprite.pkmn`.
    */
   toSprite() {
-    // Encode to support `potw-201-?`
-    return encodeURIComponent(`potw-${this.id.toString().padStart(3, '0')}`
+    return (`potw-${this.id.toString().padStart(3, '0')}`
     + (this.form ? `-${this.form}` : '')
     + (this.gender ? `-${this.gender}` : '')
-    + (this.shiny ? `-shiny` : '')) as BadgeId
+    + (this.shiny ? `-shiny` : '')).replace('?', '%3F') as BadgeId
   }
 
   /**
