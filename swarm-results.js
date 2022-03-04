@@ -1,6 +1,18 @@
 const { get } = require('./functions/lib/shared/src/pokemon');
 
 const admin = require('firebase-admin');
+
+// swarm | raid
+function getDocId() {
+  const docId = (() => {
+    if (process.argv[2] === 'reset' || process.argv[2] === undefined) {
+      return 'swarm'
+    }
+    return process.argv[2]
+  })()
+  return docId
+}
+
 async function main() {
 
   admin.initializeApp({
@@ -11,7 +23,7 @@ async function main() {
   const settings = {timestampsInSnapshots: true};
   db.settings(settings);
 
-  const swarmDoc = await db.collection('test').doc('swarm').get()
+  const swarmDoc = await db.collection('test').doc(getDocId()).get()
   const {users, votes} = swarmDoc.data()
   const vmap = new Map()
 
@@ -42,10 +54,10 @@ async function main() {
 (async function() {
     await main()
 
-    if (process.argv[2] === 'reset') {
+    if (process.argv.includes('reset')) {
       // node swarm-results.js reset
       const db = admin.firestore()
-      await db.collection('test').doc('swarm').set({
+      await db.collection('test').doc(getDocId()).set({
         users: [],
         votes: {}
       })
