@@ -258,28 +258,28 @@
 
 <mat-card *ngIf="raid?.state === 1">
   <h1>Match Results</h1>
-  <div *ngIf="raid?.result === 1 && !notInRaid">
+  <div *ngIf="raid?.result === 1 && !notInRaid" class="{{resultClass}}">
     The Pokémon was subdued! You captured it!
   </div>
-  <div *ngIf="raid?.result === 1 && notInRaid">
+  <div *ngIf="raid?.result === 1 && notInRaid" class="{{resultClass}}">
     The Pokémon was subdued!
   </div>
-  <div *ngIf="raid?.result === 2">
+  <div *ngIf="raid?.result === 2" class="{{resultClass}}">
     The Pokémon was too powerful and you were forced to flee!
   </div>
-  <div *ngIf="raid?.result === 3">
+  <div *ngIf="raid?.result === 3" class="{{resultClass}}">
     The wild Pokémon grew bored and fled!
   </div>
   <div id="match-boss">
     <hp-bar *ngIf="bossHp" [hp]="bossHp" [width]="120" class="{{resultClass}}"></hp-bar><br>
     <sprite-pokemon class="completed-boss {{resultClass}}" badge="{{boss}}"></sprite-pokemon>
   </div>
-  <div id="match-prize" *ngIf="raid?.prizes">
+  <div id="match-prize" *ngIf="prizes" class="{{resultClass}}">
     <strong>You Won</strong>
     <br>
-    <li *ngFor="let prize of raid?.prizes">
+    <li *ngFor="let prize of prizes">
       <sprite-item item="{{prize}}"></sprite-item>
-      LABEL PLACEHOLDER
+      {{ITEMS[prize].label}}
     </li>
     <button mat-button *ngIf="needClaim" (click)="claimPrizes()">
       Claim Prizes

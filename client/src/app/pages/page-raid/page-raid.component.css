@@ -156,7 +156,6 @@ span.tank {
 
 #match-spoiler,
 #match-prize {
-  opacity: 0;
   transition-delay: 3s;
   transition-duration: 0.5s;
 }
@@ -214,4 +213,18 @@ img.small {
   padding-left: 8px;
   padding-bottom: 16px;
   width: 400px;
+}
+
+#match-prize {
+  vertical-align: top;
+  margin-top: 30px;
+}
+
+#match-prize li {
+  display: block;
+  font-weight: bold;
+}
+
+#match-prize sprite-item {
+  vertical-align: bottom;
 }

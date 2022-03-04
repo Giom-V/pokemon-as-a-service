@@ -164,6 +164,8 @@ export class PageRaidComponent implements OnInit {
   raidPlayers?: number
   raidMax?: number
   resultClass = 'secret'
+  prizes?: ItemId[]
+  ITEMS = ITEMS
 
   RB = RB
   bossList = (arr) => {
@@ -221,6 +223,10 @@ export class PageRaidComponent implements OnInit {
       const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3.25)
       this.expireDate = `${expirationDate.toLocaleString()} local time`
       this.expireDateIso = expirationDate.toISOString()
+      this.notInRaid = data.players[uid] === undefined
+      console.log('d.p', data.prizes)
+
+
       if (data.state === 0 || data.state === 2 || data.state === 4) {
         const p = Pkmn.get(this.raid.boss)
         this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
@@ -236,7 +242,6 @@ export class PageRaidComponent implements OnInit {
           species: player.species.startsWith('potw-') ?
             Badge.fromLegacy(player.species) : new Badge(player.species),
         }))
-        this.notInRaid = !data.players[uid]
         this.hosting = uid === data.host
         this.handlePasses()
 
@@ -283,9 +288,12 @@ export class PageRaidComponent implements OnInit {
         }))
 
         if (data.prizes) {
-          if (data.prizes.includes('Prize allocation failed')) {
+          this.prizes = data.prizes[uid]
+          if (this.prizes.includes('Prize allocation failed' as ItemId)) {
             this.needClaim = true
           }
+        } else {
+          this.prizes = undefined
         }
       } else if (data.state === 2) {
         console.warn('Raid already in progress')
