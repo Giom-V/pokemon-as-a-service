@@ -3,7 +3,7 @@ import { Users } from "./server-types";
 import { ItemId } from "./type-item";
 import spacetime from 'spacetime'
 import * as P from './type-pokemon'
-import { Globe } from "./locations-list";
+import { Globe, getLocalTime } from "./locations-list";
 import { ITEMS } from "./items-list";
 import { parents } from "./breeding-club";
 import { TeamsBadge } from "./badge2";
@@ -26,14 +26,6 @@ export interface Event {
 }
 
 type EventMap = Record<string, Event>
-
-function getLocalTime(user: Users.Doc) {
-  if (!user || !user.location) return new Date()
-  const {timezone} = Globe[user.location]
-  let st = spacetime()
-  st = st.goto(timezone)
-  return st.toLocalDate()
-}
 
 export const calculateNetWorth = (user: Users.Doc) => {
   if (!user) return -1

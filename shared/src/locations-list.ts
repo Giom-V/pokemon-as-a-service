@@ -1,4 +1,8 @@
+import spacetime from "spacetime"
 import { PokemonForm } from "./pokemon/types"
+import { Users } from "./server-types"
+import * as SunCalc from 'suncalc'
+import { LocationId } from "./type-location"
 
 export type TerrainType = 'Bay' | 'Beach' | 'Mountain' | 'Tropical' | 'Rural' |
   'Desert' | 'Grasslands' | 'Gardens' | 'Forest' | 'Urban' | 'Rainforest' |
@@ -133,6 +137,54 @@ export const season = (location: Location, date: Date) => {
 
   return qToSeason[location.hemiLat][quarter]
 }
+
+export function getLocalTime(user: Users.Doc) {
+  if (!user || !user.location) return new Date()
+  const {timezone} = Globe[user.location]
+  let st = spacetime()
+  st = st.goto(timezone)
+  return st.toLocalDate()
+}
+
+export type MoonPhase = 'New Moon' | 'Waxing Crescent' | 'First Quarter' |
+  'Waxing Gibbous' | 'Full Moon' | 'Waning Gibbous' | 'Last Quarter' |
+  'Waning Crescent'
+
+export function getMoonPhase(): MoonPhase {
+  const {phase} = SunCalc.getMoonIllumination(new Date())
+  if (phase > 0.0625 && phase <= 0.1875) {
+    return 'Waxing Crescent'
+  } else if (phase > 0.1875 && phase <= 0.3125) {
+    return 'First Quarter'
+  } else if (phase > 0.3125 && phase <= 0.4375) {
+    return 'Waxing Gibbous'
+  } else if (phase > 0.4375 && phase <= 0.5625) {
+    return 'Full Moon'
+  } else if (phase > 0.5625 && phase <= 0.6875) {
+    return 'Waxing Gibbous'
+  } else if (phase > 0.6875 && phase <= 0.8125) {
+    return 'Last Quarter'
+  } else if (phase > 0.8125 && phase <= 0.9375) {
+    return 'Waning Crescent'
+  }
+  return 'New Moon'
+}
+
+export type Tides = 'Low Tide' | 'High Tide'
+
+export function getTides(location: LocationId): Tides {
+  const {timezone} = Globe[location]
+  let st = spacetime()
+  st = st.goto(timezone)
+  const local = st.toLocalDate()
+  const hours = local.getHours()
+  // Simplification
+  if (hours < 6 || (hours >= 12 && hours < 18)) {
+    return 'Low Tide'
+  }
+  return 'High Tide'
+}
+
 
 // TODO: Find a place for Ocean pattern.
 export const Globe: {[locId: string]: Location} = {

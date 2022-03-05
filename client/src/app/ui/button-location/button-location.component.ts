@@ -7,7 +7,7 @@ import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { Badge } from '../../../../../shared/src/badge3';
-import { Globe, Location, season, Season, WeatherType } from '../../../../../shared/src/locations-list';
+import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, Season, Tides, WeatherType } from '../../../../../shared/src/locations-list';
 import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 import { Swarms } from '../../../../../shared/src/swarms';
@@ -53,7 +53,8 @@ export class ButtonLocationComponent implements OnInit {
   swarm?: string
   localTimeString?: string
   localTimeDay?: string
-  eventsString: string
+  moonPhase: MoonPhase
+  tides: Tides
 
   nextLocation?: LocationId | string
   allLocations = Object.entries(Globe).map(([k, v]) => ({id: k, label: v.label}))
@@ -95,9 +96,9 @@ export class ButtonLocationComponent implements OnInit {
       })()
 
       this.season = season(this.current, new Date())
-      this.eventsString = await this.locations.getEvents()
-
       this.swarm = Badge.fromLegacy(Swarms[this.current.region]).toLabel()
+      this.moonPhase = getMoonPhase()
+      this.tides = getTides(user.location)
     })
   }
 
