@@ -16,7 +16,7 @@ const tips = [
   "You can convert a Pokémon by visiting the Move Tutor.",
   "Have an idea for the game? Create a feature request in the bug tracker or post in the Chat.",
   "If you send a breeding club Pokémon in the Day Care, there is a 4x chance of it being shiny.",
-  "Just starting out? Try out the Beginner's Cup to compete with oter newbies.",
+  "Just starting out? Try out the Beginner's Cup to compete with other newbies.",
   "You get raid passes every day. Keep joining them!",
   "Some Pokémon may be holding items when they are caught.",
   "Want your Pokémon to be friendlier? Pomeg and Kelpsy berries can help.",
@@ -31,7 +31,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.0-rc1'
+  appVersion: string = 'v2.6.0'
   needLogin: boolean = false
   selectedTip: string = '...'
 
