@@ -56,8 +56,22 @@ const routes: Routes = [
   {path: 'profile', children: [
     {path: 'trainer', component: PageTrainerComponent},
   ]},
+  {path: 'about', component: PageAboutComponent},
   {path: 'help', component: PageAboutComponent},
   // URL compat
+  {path: 'box', component: PagePokemonComponent},
+  {path: 'box-release', component: PageReleaseComponent},
+  {path: 'pokedex', component: PagePokedexComponent},
+  {path: 'bag', component: PageBagComponent},
+  {path: 'mart', component: PageMartComponent},
+  {path: 'encounters', component: PageEncounterComponent},
+  {path: 'gts', component: PageGtsComponent},
+  {path: 'lottery', component: PageGamesComponent},
+  {path: 'daycare', component: PageDaycareComponent},
+  {path: 'battle-stadium', component: PageBattleComponent},
+  {path: 'farm', component: PageFarmComponent},
+  {path: 'quests', component: PageQuestsComponent},
+  {path: 'trainer', component: PageTrainerComponent},
   {path: 'raids', component: PageRaidComponent},
   {path: 'trade', component: PageTradeComponent},
   // {path: '**'}, // 404
