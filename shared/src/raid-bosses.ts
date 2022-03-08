@@ -548,15 +548,15 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
     2: [{
       species: Potw(P.Gligar, {var: 4})
     }, {
-      species: Potw(P.Absol, {var: 1})
+      species: Potw(P.Bonsly, {var: 2})
     }],
     3: [{
       species: Potw(P.Gligar, {var: 4})
     }, {
-      species: Potw(P.Absol, {var: 1})
+      species: Potw(P.Sudowoodo, {var: 2})
     }],
     4: [{
-      species: Potw(P.Absol, {var: 1})
+      species: Potw(P.Sudowoodo, {var: 2})
     }, {
       species: Potw(P.Gliscor, {var: 4})
     }],
@@ -667,17 +667,19 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
     2: [{
       species: Potw(P.Goldeen, {var: 4})
     }, {
-      species: Potw(P.Jynx, {var: 1})
+      species: Potw(P.Basculin, {var: 1, form: 'redstripe'})
     }],
     3: [{
       species: Potw(P.Goldeen, {var: 4})
     }, {
-      species: Potw(P.Jynx, {var: 1})
+      species: Potw(P.Basculin, {var: 1, form: 'bluestripe'})
     }],
     4: [{
       species: Potw(P.Seaking, {var: 4})
     }, {
-      species: Potw(P.Jynx, {var: 1})
+      species: Potw(P.Basculin, {var: 2, form: 'redstripe'})
+    }, {
+      species: Potw(P.Basculin, {var: 2, form: 'bluestripe'})
     }],
   }
 }
