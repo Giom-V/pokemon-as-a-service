@@ -1,5 +1,8 @@
 import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { calculateNetWorth } from '../../../../../shared/src/events';
+import { currencies, Currency } from '../../../../../shared/src/items-list';
 
 @Component({
   selector: 'button-currency',
@@ -8,10 +11,33 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 })
 export class ButtonCurrencyComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
+  totalWealth: number
+  userCurrency: Record<Currency, number> = {
+    pokeball: undefined,
+    heartscale: undefined,
+    redshard: undefined,
+    greenshard: undefined,
+    blueshard: undefined,
+    yellowshard: undefined,
+    shoalsalt: undefined,
+    shoalshell: undefined,
+    reliccopper: undefined,
+    relicsilver: undefined,
+    relicgold: undefined
+  }
+  currencyData: any[] = []
 
-  constructor() { }
+  constructor(private firebase: FirebaseService) {}
 
   ngOnInit(): void {
+    this.firebase.subscribeUser(user => {
+      if (!user) return
+      this.totalWealth = calculateNetWorth(user)
+      currencies.forEach(currency => {
+        this.userCurrency[currency] = user.items[currency] || 0
+      })
+      this.currencyData = Object.entries(this.userCurrency)
+    })
   }
 
   show() {

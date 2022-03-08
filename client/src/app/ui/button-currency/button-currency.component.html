@@ -3,5 +3,16 @@
 </button>
 
 <dialog #dialog>
+  <h1>Player Curency</h1>
+
+  <ul>
+    <li *ngFor="let currency of currencyData">
+      <sprite-item item="{{currency[0]}}"></sprite-item>
+      x{{currency[1]}}
+    </li>
+  </ul>
+
+  <strong>Total Wealth:</strong> {{totalWealth}}
+  <br>
   <button mat-button (click)="close()">Close</button>
 </dialog>

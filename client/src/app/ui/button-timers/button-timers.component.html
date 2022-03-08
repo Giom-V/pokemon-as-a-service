@@ -3,5 +3,44 @@
 </button>
 
 <dialog #dialog>
+  <h1>Time Until:</h1>
+  <table>
+    <tbody>
+      <tr>
+        <td>
+          Battle
+        </td>
+        <td>
+          {{timeUntil.battle}} minutes
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Public Daycare
+        </td>
+        <td>
+          {{timeUntil.daycare}} minutes
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Private Daycare
+        </td>
+        <td>
+          {{timeUntil.privateDaycare}} minutes
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Claim Research
+        </td>
+        <td>
+          {{timeUntil.research}} minutes
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- <mat-slide-toggle [(ngModel)]="notify">Send Notifications</mat-slide-toggle> -->
+  <br>
   <button mat-button (click)="close()">Close</button>
 </dialog>

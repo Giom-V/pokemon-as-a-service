@@ -8,4 +8,12 @@ div[secondary] {
 
 dialog {
   font-size: 11pt;
-} 
+}
+
+li {
+  display: block;
+}
+
+sprite-item {
+  vertical-align: bottom;
+}
