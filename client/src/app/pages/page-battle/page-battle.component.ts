@@ -122,7 +122,6 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     this.paginator!.page.subscribe(p => {
-      console.log(p.pageIndex, this.tierKeys, this.isLastLeaderboard)
       if (!this.isLastLeaderboard) {
         this.populateLeaderboard(this.tierKeys[p.pageIndex])
       } else {
@@ -137,7 +136,6 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
     })
     const json = await res.json()
     this.leaderboardData = json.data
-    console.debug('Obtained leaderboard data', json)
     this.populateLeaderboard('Traditional')
   }
 
