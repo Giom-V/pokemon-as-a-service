@@ -406,10 +406,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         throw new functions.https.HttpsError('failed-precondition', 'Trade has expired');
       }
 
-      const lookingForId = (() => {
+      const lookingForId: PokemonId = (() => {
         const lookingForOriginal = gtsDoc.data()!.lookingForId
         // I forget what this does.
-        const has = TeamsBadge.match(lookingForOriginal, [tradeSpeciesId], MATCH_GTS)
+        const has = Badge.match(lookingForOriginal, [tradeSpeciesId], MATCH_GTS)
         if (tradeSpeciesId && has.match) {
           return tradeSpeciesId
         } else if (!tradeSpeciesId) {
@@ -483,7 +483,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       try {
         await A.updatePokedex(transaction, {
           userId: merchantDoc.id,
-          speciesId: lookingForId,
+          speciesId: new Badge(lookingForId).toLegacyString(),
         })
         // Note `seller` previously had a `speciesId`
         await A.updatePokedex(transaction, {

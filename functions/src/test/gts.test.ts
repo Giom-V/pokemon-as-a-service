@@ -49,15 +49,17 @@ test('Verify trainer data', t => {
       greatball: 0,
     }
   } as Users.Doc
+  const bulbasaur = Pokemon(1)
+  const ivysaur = Pokemon(2)
   const pokemon = getAllPokemon(trainer1)
   const b3Pokemon = pokemon.map(p => Badge.fromLegacy(p).toString())
   t.log(pokemon)
   t.log(b3Pokemon)
-  t.true(trainerVerify(trainer1 as Users.Doc, 'potw-001'))
-  t.true(trainerVerify(trainer1 as Users.Doc, 'potw-001', 'pokeball'))
-  t.throws(() => trainerVerify(trainer1 as Users.Doc, 'potw-002'))
-  t.throws(() => trainerVerify(trainer1 as Users.Doc, 'potw-001', 'greatball'))
-  t.throws(() => trainerVerify(trainer1 as Users.Doc, 'potw-001', 'ultraball'))
+  t.true(trainerVerify(trainer1 as Users.Doc, bulbasaur))
+  t.true(trainerVerify(trainer1 as Users.Doc, bulbasaur, 'pokeball'))
+  t.throws(() => trainerVerify(trainer1 as Users.Doc, ivysaur))
+  t.throws(() => trainerVerify(trainer1 as Users.Doc, bulbasaur, 'greatball'))
+  t.throws(() => trainerVerify(trainer1 as Users.Doc, bulbasaur, 'ultraball'))
 })
 
 test('Swap', t => {

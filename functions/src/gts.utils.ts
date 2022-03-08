@@ -222,10 +222,10 @@ export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: Badg
   return undefined
 }
 
-export const trainerVerify = (user: Users.Doc, species: BadgeId, item?: ItemId) => {
+export const trainerVerify = (user: Users.Doc, species: PokemonId, item?: ItemId) => {
   const pokemon = getAllPokemon(user)
   const b3Pokemon = pokemon.map(p => Badge.fromLegacy(p).toString())
-  const searchBadge = Badge.fromLegacy(species).toString()
+  const searchBadge = new Badge(species).toString()
   if (!Badge.match(searchBadge, b3Pokemon, MATCH_EXACT).match) {
     throw new Error(`Trainer does not have exact Pokémon ${species}`)
   }
