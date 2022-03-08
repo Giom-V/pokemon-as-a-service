@@ -111,7 +111,10 @@ export const TMS_BW: ItemId[] = [
   'tm-Bulldoze', 'tm-Sky Drop', 'tm-Frost Breath', 'tm-Dual Chop',
 ]
 
-export const TMS_XY: ItemId[] = []
+export const TMS_XY: ItemId[] = [
+  'tm-Infestation', 'tm-Head Smash', 'tm-Power-Up Punch', 'tm-Petal Blizzard',
+  'tm-Nuzzle', 'tm-Play Rough', 'tm-Psyshock', 'tm-Glaciate',
+]
 
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
