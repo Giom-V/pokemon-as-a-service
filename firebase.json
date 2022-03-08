@@ -1,55 +1,15 @@
 {
   "hosting": [{
     "target": "main",
-    "public": "build/esm-bundled",
+    "public": "client/dist/client",
     "ignore": [
       "firebase.json",
       "**/.*"
     ],
-    "headers": [
-      {
-        "source": "**/*.js",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "max-age=3600"
-          }
-        ]
-      },
-      {
-        "source": "index.html",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "max-age=3600"
-          }
-        ]
-      },
-      {
-        "source": "**/*.png",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "max-age=18144000"
-          }, {
-            "key": "Content-Type",
-            "value": "image/png"
-          }
-        ]
-      },
-      {
-        "source": "**/*.css",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "max-age=3600"
-          }, {
-            "key": "Content-Type",
-            "value": "text/css"
-          }
-        ]
-      }
-    ]
+    "rewrites": [{
+      "source": "**",
+      "destination": "/index.html"
+    }]
   }, {
     "target": "next",
     "public": "client/dist/client",
