@@ -405,9 +405,9 @@ export type ItemId =
   'tm-Weather Ball' |
   'tm-Fire Spin' |
   'tm-Sand Tomb' |
-  'tm-Surf' |
   'tm-Secret Sword' |
   'tm-Relic Song' |
+  'tm-Surf' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |
@@ -517,11 +517,31 @@ export type ItemId =
   'rotoencounter' |
   'megabracelet' |
   'pokemonboxlink' |
+  'redorb' |
+  'blueorb' |
+  'rigidmeteorite' |
+  'sturdymeteorite' |
+  'smoothmeteorite' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
   'blastoiseite' |
-  'gengarite'
+  'alakazamite' |
+  'gengarite' |
+  'pinsirite' |
+  'gyaradosite' |
+  'aerodactylite' |
+  'mewtwoitex' |
+  'mewtwoitey' |
+  'ampharosite' |
+  'scizorite' |
+  'heracrossite' |
+  'mawileite' |
+  'medichamite' |
+  'manectricite' |
+  'banetteite' |
+  'absolite' |
+  'lucarioite'
 export type PokeballId =
   'pokeball' |
   'greatball' |
@@ -642,7 +662,22 @@ export type MegaStoneId =
   'charizarditex' |
   'charizarditey' |
   'blastoiseite' |
-  'gengarite'
+  'alakazamite' |
+  'gengarite' |
+  'pinsirite' |
+  'gyaradosite' |
+  'aerodactylite' |
+  'mewtwoitex' |
+  'mewtwoitey' |
+  'ampharosite' |
+  'scizorite' |
+  'heracrossite' |
+  'mawileite' |
+  'medichamite' |
+  'manectricite' |
+  'banetteite' |
+  'absolite' |
+  'lucarioite'
 export type BattleItemId =
   'seaincense' |
   'laxincense' |
@@ -805,11 +840,28 @@ export type BattleItemId =
   'whiteherb' |
   'assaultvest' |
   'weaknesspolicy' |
+  'redorb' |
+  'blueorb' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
   'blastoiseite' |
-  'gengarite'
+  'alakazamite' |
+  'gengarite' |
+  'pinsirite' |
+  'gyaradosite' |
+  'aerodactylite' |
+  'mewtwoitex' |
+  'mewtwoitey' |
+  'ampharosite' |
+  'scizorite' |
+  'heracrossite' |
+  'mawileite' |
+  'medichamite' |
+  'manectricite' |
+  'banetteite' |
+  'absolite' |
+  'lucarioite'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
@@ -893,9 +945,9 @@ export type TmTrId =
   'tm-Weather Ball' |
   'tm-Fire Spin' |
   'tm-Sand Tomb' |
-  'tm-Surf' |
   'tm-Secret Sword' |
   'tm-Relic Song' |
+  'tm-Surf' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |

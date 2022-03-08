@@ -1817,6 +1817,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 3),
   },
+  'Double-Edge_Aerilate': { // Same as above except for type
+    name: 'Double-Edge',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.4,
+    type: 'Flying',
+    flavor: 'The user charges at the target with great momentum. Both double over in pain.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => RECOIL(inp, 3),
+  },
   'Double Hit': {
     name: 'Double Hit',
     accuracy: 0.9,

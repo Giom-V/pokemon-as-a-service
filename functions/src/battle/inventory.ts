@@ -1388,7 +1388,13 @@ export const Inventory: Inventory = {
   blastoiseite: {
     name: 'Blastoiseite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Blastoise,)
+      return performMegaEvolution(caster, P.Blastoise)
+    },
+  },
+  alakazamite: {
+    name: 'Alakazamite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Alakazam)
     },
   },
   gengarite: {
@@ -1396,7 +1402,103 @@ export const Inventory: Inventory = {
     onBattleStart: (caster) => {
       return performMegaEvolution(caster, P.Gengar)
     },
-  }
+  },
+  absolite: {
+    name: 'Absolite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Absol)
+    },
+  },
+  aerodactylite: {
+    name: 'Aerodactylite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Aerodactyl)
+    },
+  },
+  ampharosite: {
+    name: 'Ampharosite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Ampharos)
+    },
+  },
+  banetteite: {
+    name: 'Banetteite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Banette)
+    },
+  },
+  blueorb: {
+    name: 'Blue Orb',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Kyogre)
+    },
+  },
+  gyaradosite: {
+    name: 'Gyaradosite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Gyarados)
+    },
+  },
+  heracrossite: {
+    name: 'Heracrossite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Heracross)
+    },
+  },
+  lucarioite: {
+    name: 'Lucarioite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Lucario)
+    },
+  },
+  manectricite: {
+    name: 'Manectricite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Manectric)
+    },
+  },
+  mawileite: {
+    name: 'Mawileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Mawile)
+    },
+  },
+  medichamite: {
+    name: 'Medichamite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Medicham)
+    },
+  },
+  mewtwoitex: {
+    name: 'Mewtwoite X',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Mewtwo, 'megax')
+    },
+  },
+  mewtwoitey: {
+    name: 'Mewtwoite Y',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Mewtwo, 'megay')
+    },
+  },
+  pinsirite: {
+    name: 'Pinsirite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Pinsir)
+    },
+  },
+  redorb: {
+    name: 'Red Orb',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Groudon)
+    },
+  },
+  scizorite: {
+    name: 'Scizorite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Scizor)
+    },
+  },
 }
 
 // Add in all TM/TRs

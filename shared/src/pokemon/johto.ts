@@ -965,6 +965,11 @@ export const johtoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Kalos Cup'],
     shiny: 'WILD',
+    mega: {
+      attack: 95, defense: 105, spAttack: 165, spDefense: 110, speed: 45,
+      type2: 'Dragon',
+      move: ['Thunder', 'Dragon Pulse'],
+    }
   }),
   "potw-182": ensurePkmnBuilder({
     "move": ["Petal Dance"],
@@ -1954,6 +1959,10 @@ export const johtoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     shiny: 'WILD',
+    mega: {
+      attack: 150, defense: 140, spAttack: 65, spDefense: 100, speed: 75,
+      move: ['X-Scissor', 'Iron Head'],
+    }
   }),
   "potw-213": ensurePkmnBuilder({
     "eggGroup": "Bug",
@@ -2018,7 +2027,11 @@ export const johtoBuilder = {
     "species": "Heracross",
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     shiny: 'WILD',
-    "pokedex": "With its Herculean powers, it can easily throw around an object that is 100 times its own weight."
+    "pokedex": "With its Herculean powers, it can easily throw around an object that is 100 times its own weight.",
+    mega: {
+      attack: 185, defense: 115, spAttack: 40, spDefense: 105, speed: 75,
+      move: ['Megahorn', 'Reversal'],
+    }
   }),
   "potw-215": ensurePkmnBuilder({
     "move": ["Feint Attack", "Ice Punch"],

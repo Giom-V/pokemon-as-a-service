@@ -104,6 +104,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Dizzy Punch": { type: 'Normal', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The target is hit by an unexpected punch which might confuse them." },
    "Doom Desire": { type: 'Steel', attackKey: 'spAttack', power: 1.6, accuracy: 1, flavor: "The user foresees an attack of metallic light." },
    "Double-Edge": { type: 'Normal', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
+   "Double-Edge_Aerilate": { type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
    "Double Hit": { type: 'Normal', attackKey: 'attack', power: 1.15, accuracy: 0.9, flavor: "The user hits the target twice in quick succession." },
    "Double Kick": { type: 'Fighting', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user kicks the target twice in quick succession." },
    "Double Slap": { type: 'Normal', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user slaps the target's cheeks twice, insulting them." },
@@ -772,6 +773,7 @@ export type MoveId =
   "Dizzy Punch" |
   "Doom Desire" |
   "Double-Edge" |
+  "Double-Edge_Aerilate" |
   "Double Hit" |
   "Double Kick" |
   "Double Slap" |

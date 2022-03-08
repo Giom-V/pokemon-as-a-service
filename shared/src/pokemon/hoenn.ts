@@ -726,7 +726,7 @@ export const hoennBuilder = {
     release: 'greatball',
     pokedex: 'It is said that a KIRLIA that is exposed to the positive emotions of its TRAINER grows beautiful. This POKéMON controls psychokinetic powers with its highly developed brain.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
-    levelAt: 30, levelTo: 'potw-282', // TODO Encode Gallade
+    levelAt: 30, levelTo: 'potw-282', evolveTo: ['potw-475'],
     hp: 38, attack: 35, defense: 35, spAttack: 65, spDefense: 55, speed: 50,
     move: ['Confusion', 'Fairy Wind'],
     moveTMs: [
@@ -1291,6 +1291,10 @@ export const hoennBuilder = {
       ['Metal Burst', 'Ice Punch', 'Fake Tears'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 105, defense: 125, spAttack: 55, spDefense: 95, speed: 50,
+      move: ['Iron Head', 'Play Rough'],
+    }
   }),
   'potw-304': ensurePkmnBuilder({
     species: 'Aron',
@@ -1468,6 +1472,10 @@ export const hoennBuilder = {
       ['Signal Beam', 'Charge'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 75, defense: 80, spAttack: 135, spDefense: 80, speed: 135,
+      move: ['Thunder'],
+    }
   }),
   'potw-311': ensurePkmnBuilder({
     species: 'Plusle',
@@ -2762,7 +2770,7 @@ export const hoennBuilder = {
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
-    levelAt: 42, levelTo: 'potw-362', // TODO Encode Froslass
+    levelAt: 42, levelTo: 'potw-362', evolveTo: ['potw-478'],
     move: ['Powder Snow'],
     moveTMs: [
       'Snore', 'Bide', 'Rollout', 'Shadow Ball', 'Icy Wind', 

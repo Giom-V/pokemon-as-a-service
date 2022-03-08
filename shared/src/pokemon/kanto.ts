@@ -2076,6 +2076,7 @@ export const kantoBuilder = {
       ['Light Screen'],
       ['Psyshock', 'Safeguard'],
       ['Signal Beam', 'Telekinesis'],
+      ['Dazzling Gleam', 'Recycle'],
     ],
     "spDefense": 55,
     "spAttack": 105,
@@ -2109,6 +2110,7 @@ export const kantoBuilder = {
       ['Focus Blast'],
       ['Psyshock', 'Energy Ball', 'Embargo'],
       ['Signal Beam', 'Telekinesis'],
+      ['Dazzling Gleam', 'Recycle'],
     ],
     "spAttack": 120,
     "spDefense": 70,
@@ -2144,6 +2146,7 @@ export const kantoBuilder = {
       ['Focus Blast'],
       ['Psyshock', 'Energy Ball', 'Embargo'],
       ['Signal Beam', 'Telekinesis'],
+      ['Dazzling Gleam', 'Recycle'],
     ],
     "spAttack": 135,
     "spDefense": 95,
@@ -2155,6 +2158,10 @@ export const kantoBuilder = {
     release: 'ultraball',
     shiny: 'WILD',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
+    mega: {
+      attack: 50, defense: 65, spAttack: 175, spDefense: 105, speed: 150,
+      move: ['Psychic'],
+    }
   }),
   "potw-066": ensurePkmnBuilder({
     "species": "Machop",
@@ -3733,9 +3740,10 @@ export const kantoBuilder = {
     "speed": 50,
     "eggBase": "potw-113",
     "eggGroup": "Fairy",
-    release: 'greatball', levelTo: 'potw-243',
+    release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
     shiny: 'WILD',
+    evolveTo: ['potw-243'],
   }),
   "potw-114": ensurePkmnBuilder({
     "eggGroup": "Grass",
@@ -3956,6 +3964,7 @@ export const kantoBuilder = {
     "eggGroup": "Water 3",
     tiers: ['Tiny Cup'],
     shiny: 'WILD',
+    evolveTo: ['potw-121'],
   }),
   "potw-121": ensurePkmnBuilder({
     "pokedex": "Its central core glows with the seven colors of the rainbow. Some people value the core as a gem.",
@@ -4177,6 +4186,11 @@ export const kantoBuilder = {
     "eggGroup": "Bug",
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
     shiny: 'WILD',
+    mega: {
+      attack: 155, defense: 120, spAttack: 65, spDefense: 90, speed: 105,
+      type2: 'Flying',
+      move: ['X-Scissor', 'Double-Edge_Aerilate']
+    }
   }),
   "potw-128": ensurePkmnBuilder({
     "move": ["Take Down"],
@@ -4265,7 +4279,12 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
     shiny: 'WILD',
-    "pokedex": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage."
+    "pokedex": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage.",
+    mega: {
+      attack: 155, defense: 109, spAttack: 70, spDefense: 130, speed: 81,
+      type2: 'Dark',
+      move: ['Aqua Tail', 'Crunch'],
+    }
   }),
   "potw-131": ensurePkmnBuilder({
     "speed": 60,
@@ -4349,6 +4368,7 @@ export const kantoBuilder = {
     "eggGroup": "Field",
     tiers: ['Tiny Cup'],
     shiny: 'WILD',
+    evolveTo: ['potw-134', 'potw-135', 'potw-136', 'potw-196', 'potw-197' /*, potw-700 */]
   }),
   "potw-134": ensurePkmnBuilder({
     "move": ["Hydro Pump"],
@@ -4651,6 +4671,10 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
     shiny: 'WILD',
+    mega: {
+      attack: 135, defense: 85, spAttack: 70, spDefense: 95, speed: 150,
+      move: ['Stone Edge', 'Sky Attack'],
+    }
   }),
   "potw-143": ensurePkmnBuilder({
     "move": ["Body Slam"],

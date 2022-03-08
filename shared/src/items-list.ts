@@ -5,6 +5,7 @@ import * as P from './type-pokemon'
 // and the whole thing is just a string.
 import * as TI from './type-item'
 import { get } from "./pokemon"
+import asLiterals from "./as-literals"
 
 /**
  * Represents an item, something in the player inventory.
@@ -1756,24 +1757,22 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Sand Tomb')]: genTm(96, 'Sand Tomb', {
     buy: 0, sell: 15,
   }),
-  [TX('tm', 'Surf')]: genTm(97, 'Surf', {
+  [TX('tm', 'Secret Sword')]: genTm(97, 'Secret Sword', {
+    buy: 0, sell: 15,
+    functional: true,
+  }),
+  [TX('tm', 'Relic Song')]: genTm(98, 'Relic Song', {
+    buy: 0, sell: 15,
+    functional: true,
+  }),
+  [TX('tm', 'Surf')]: genTm(100, 'Surf', {
     buy: 20, sell: 10,
   }),
-  [TX('tm', 'Secret Sword')]: genTm(98, 'Secret Sword', {
-    buy: 0, sell: 15,
-    functional: true,
-  }),
-  [TX('tm', 'Relic Song')]: genTm(99, 'Relic Song', {
-    buy: 0, sell: 15,
-    functional: true,
-  }),
-  [TX('tm', 'Bulldoze')]: genTm(100, 'Bulldoze', {
-    buy: 20, sell: 15,
-  })
   /// Cut
   /// Strength
   /// Rock Smash
   /// Rock Climb
+  /// Dragon Ascent
 }
 
 const ITEMS_TRS: ItemList = {
@@ -2183,6 +2182,31 @@ const ITEMS_KEY: ItemList = {
     description: 'A valid account for the Pokémon Bank.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
+  redorb: {
+    label: 'Red Orb', category: 'key',
+    description: 'An orb that feels volcanic to the touch.',
+    battle: true, daycare: false, buy: 0, sell: 0,
+  },
+  blueorb: {
+    label: 'Blue Orb', category: 'key',
+    description: 'An orb that sounds vaguely like the ocean.',
+    battle: true, daycare: false, buy: 0, sell: 0,
+  },
+  rigidmeteorite: {
+    label: 'Rigid Meteorite', category: 'key',
+    description: 'A chipped piece of a space rock. It encourages strength when held by a certain Pokémon.',
+    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+  },
+  sturdymeteorite: {
+    label: 'Sturdy Meteorite', category: 'key',
+    description: 'A strong piece of a space rock. It encourages defense when held by a certain Pokémon.',
+    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+  },
+  smoothmeteorite: {
+    label: 'Smooth Meteorite', category: 'key',
+    description: 'A polished piece of a space rock. It encourages speed when held by a certain Pokémon.',
+    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+  },
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): Item {
@@ -2199,7 +2223,22 @@ const ITEMS_MEGA: ItemList = {
   charizarditex: genMegaStone(P.Charizard, ' X'),
   charizarditey: genMegaStone(P.Charizard, ' Y'),
   blastoiseite: genMegaStone(P.Blastoise),
+  alakazamite: genMegaStone(P.Alakazam),
   gengarite: genMegaStone(P.Gengar),
+  pinsirite: genMegaStone(P.Pinsir),
+  gyaradosite: genMegaStone(P.Gyarados),
+  aerodactylite: genMegaStone(P.Aerodactyl),
+  mewtwoitex: genMegaStone(P.Mewtwo, ' X'),
+  mewtwoitey: genMegaStone(P.Mewtwo, ' Y'),
+  ampharosite: genMegaStone(P.Ampharos),
+  scizorite: genMegaStone(P.Scizor),
+  heracrossite: genMegaStone(P.Heracross),
+  mawileite: genMegaStone(P.Mawile),
+  medichamite: genMegaStone(P.Medicham),
+  manectricite: genMegaStone(P.Manectric),
+  banetteite: genMegaStone(P.Banette),
+  absolite: genMegaStone(P.Absol),
+  lucarioite: genMegaStone(P.Lucario),
 }
 
 export const ITEMS: ItemList = {
@@ -2224,9 +2263,11 @@ export const BAZAAR_OPEN = 0
 export const BAZAAR_CLOSED = 1
 export const BAZAAR_SOLDOUT = 2
 
-type Currency = 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' |
-  'blueshard' | 'yellowshard' | 'shoalsalt' | 'shoalshell' | 'reliccopper' |
-  'relicsilver' | 'relicgold'
+export const currencies = asLiterals(['pokeball', 'heartscale', 'redshard', 'greenshard',
+  'blueshard', 'yellowshard', 'shoalsalt', 'shoalshell', 'reliccopper',
+  'relicsilver', 'relicgold'])
+
+export type Currency = keyof {[K in (typeof currencies)[number]]: string}
 
 export interface Bazaar {
   [bazaarId: string]: {
