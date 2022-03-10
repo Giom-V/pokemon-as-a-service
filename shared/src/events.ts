@@ -111,7 +111,8 @@ export const Events: EventMap = {
     ],
     shinyRate: 1,
     isActive: () => {
-      return parents.length > 0
+      return false
+      // return parents.length > 0
     }
   },
   'MEWTWO_BIRTHDAY': {

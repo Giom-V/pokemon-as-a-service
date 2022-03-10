@@ -11,7 +11,7 @@ import * as P from './type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Porygon, P.Magnemite
+  P.Zorua,
 ]
 
 /**
@@ -19,16 +19,12 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Porygon, {var: 1}),
-  Potw(P.Porygon, {var: 2}),
-  Potw(P.Porygon, {var: 3}),
-  Potw(P.Porygon2, {var: 1}),
-  Potw(P.Porygon2, {var: 2}),
-  Potw(P.Porygon2, {var: 3}),
-  Potw(P.Porygon_Z, {var: 1}),
-  Potw(P.Porygon_Z, {var: 2}),
-  Potw(P.Porygon_Z, {var: 3}),
-  Potw(P.Magnezone, {var: 3}),
+  Potw(P.Zorua, {var: 1}),
+  Potw(P.Zorua, {var: 2}),
+  Potw(P.Zorua, {var: 3}),
+  Potw(P.Zoroark, {var: 1}),
+  Potw(P.Zoroark, {var: 2}),
+  Potw(P.Zoroark, {var: 3}),
 ]
 
 export const history: BadgeId[] = [
@@ -141,4 +137,14 @@ export const history: BadgeId[] = [
   Potw(P.Rotom, {var: 1}),
   Potw(P.Rotom, {var: 2}),
   Potw(P.Rotom, {var: 3}),
+  Potw(P.Porygon, {var: 1}),
+  Potw(P.Porygon, {var: 2}),
+  Potw(P.Porygon, {var: 3}),
+  Potw(P.Porygon2, {var: 1}),
+  Potw(P.Porygon2, {var: 2}),
+  Potw(P.Porygon2, {var: 3}),
+  Potw(P.Porygon_Z, {var: 1}),
+  Potw(P.Porygon_Z, {var: 2}),
+  Potw(P.Porygon_Z, {var: 3}),
+  Potw(P.Magnezone, {var: 3}),
 ]
