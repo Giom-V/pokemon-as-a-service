@@ -4,7 +4,7 @@ import { Move, Pokemon } from "./battle/types"
 import { randomItem } from "./utils"
 import { Movepool } from "./battle/movepool"
 import { isQuestComplete, SHINY_CHARM } from "../../shared/src/quests"
-import { ItemId } from "../../shared/src/items-list"
+import { ItemId, ITEMS } from "../../shared/src/items-list"
 import { potentialPrizes } from "./raid/prizes"
 import { calculateNetWorth, hasItem, hasPokemon } from "./users.utils"
 import { Requirements } from "../../shared/src/legendary-quests"
@@ -565,6 +565,84 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     prizes: potentialPrizes[8],
     mandateClaim: true,
   },
+  // 9-Star (Grand Underground Raids)
+  {
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 12
+      opponent.currentHp *= 12
+      opponent.attack *= 3
+      opponent.spAttack *= 3
+      opponent.defense *= 5.5
+      opponent.spDefense *= 5.5
+      opponent.speed *= 2
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.33) {
+        return 4
+      } else if (pct < 0.67) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.33) {
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
+    /**
+     * Requires the explorer kit to be able to create these raids.
+     */
+    eligible: (quest) => hasItem(quest as unknown as Users.Doc, 'explorerkit'),
+    pctLogs: [
+      [0.67, 'The opponent is looking endangered. It is acting more aggressively!'],
+      [0.33, 'The opponent is looking extinct. It is acting more assertive!'],
+    ],
+    maxMembers: 4,
+    wishes: 2,
+    cost: 2,
+    prizes: potentialPrizes[9],
+    mandateClaim: true,
+  },
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: PokemonId) => {
@@ -709,6 +787,9 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
   if (item) {
     if (!hasItem(user, item)) {
       throw new Error(`You don't have the item ${item}`)
+    }
+    if (ITEMS[item].category === 'megastone' && !hasItem(user, 'megabracelet')) {
+      throw new Error(`You don't have the Mega Bracelet.`)
     }
   }
 

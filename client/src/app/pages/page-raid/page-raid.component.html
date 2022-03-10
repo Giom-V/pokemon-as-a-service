@@ -70,13 +70,29 @@
   <button mat-button raised (click)="createRaid(6)">
     Create a 6-Star Raid
   </button>
-  <br><small>A tiny raid for up to 4 players</small><br>
+  <br>
+  <small>A tiny raid for up to 4 players</small>
+  <br>
+  <small><em>Requires 50+ raid victories.</em></small>
+  <br>
   <button mat-button raised (click)="createRaid(7)">
     Create a Tiny Raid
   </button>
-  <br><small>A challenging raid for up to 4 players</small><br>
+  <br>
+  <small>A challenging raid for up to 4 players</small>
+  <br>
+  <small><em>Requires the Shiny Charm.</em></small>
+  <br>
   <button mat-button raised (click)="createRaid(8)">
     Create an Expert Raid
+  </button>
+  <br>
+  <small>A fun prehistoric raid for up to 4 players</small>
+  <br>
+  <small><em>Requires the Explorer Kit.</em></small>
+  <br>
+  <button mat-button raised (click)="createRaid(9)">
+    Create an Grand Underground Raid
   </button>
   </collapsible-card>
 
@@ -335,6 +351,9 @@
     <br>
     <br><strong>Expert Raid</strong><br>
     {{bossList(RB.standardBosses[8])}}
+    <br>
+    <br><strong>Grand Underground Raid</strong><br>
+    {{bossList(RB.standardBosses[9])}}
     <br>
     <br>
     <strong>Time of Day (1-2*) (Changes first week of each month)</strong>

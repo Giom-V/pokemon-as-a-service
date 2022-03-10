@@ -193,6 +193,12 @@ export const INCENSE: ItemId[] = [
   'waveincense', 'fullincense', 'oddincense', 'roseincense',
 ]
 
+export const FOSSILS: ItemId[] = [
+  'helixfossil', 'domefossil', 'oldamber',
+  'rootfossil', 'clawfossil', 'skullfossil', 'armorfossil',
+  'coverfossil', 'plumefossil',
+]
+
 /**
  * Pattern:
  *   Wins = Wins(T-1) + X

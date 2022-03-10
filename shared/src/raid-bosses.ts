@@ -19,15 +19,15 @@ export interface RaidBoss {
   condition?: L.LegendaryQuest
 }
 
-const captureCresselia: L.LegendaryQuest = {
-  hints: [{
-    completed: () => {
-      const {phase} = SunCalc.getMoonIllumination(new Date())
-      return phase >= 0.225 && phase <= 0.325 // Quarter-moon
-    },
-    msg: 'The moon is not in the right spot.'
-  }]
-}
+// const captureCresselia: L.LegendaryQuest = {
+//   hints: [{
+//     completed: () => {
+//       const {phase} = SunCalc.getMoonIllumination(new Date())
+//       return phase >= 0.225 && phase <= 0.325 // Quarter-moon
+//     },
+//     msg: 'The moon is not in the right spot.'
+//   }]
+// }
 
 const capturePhione: L.LegendaryQuest = {
   hints: [{
@@ -265,10 +265,10 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Pinsir, {var: 4}),
   }, {
     species: Potw(P.Scizor, {var: 4}),
-  }, {
+  }, /*{
     species: Potw(P.Cresselia, {var: 1}),
     condition: captureCresselia
-  }, {
+  }, */{
     species: Potw(P.Mewtwo, {var: 1}),
     condition: {
       hints: [{
@@ -321,7 +321,25 @@ export const standardBosses: RaidBoss[][] = [
     ...Object.values(regionBoss)[7][3],
   ],
   /* 9-Star */
-  [],
+  [{
+    species: Potw(P.Omastar, {var: 1})
+  }, {
+    species: Potw(P.Kabutops, {var: 1})
+  }, {
+    species: Potw(P.Aerodactyl, {var: 1})
+  }, {
+    species: Potw(P.Cradily, {var: 1})
+  }, {
+    species: Potw(P.Armaldo, {var: 1})
+  }, {
+    species: Potw(P.Rampardos, {var: 1})
+  }, {
+    species: Potw(P.Bastiodon, {var: 1})
+  }, {
+    species: Potw(P.Carracosta, {var: 1})
+  }, {
+    species: Potw(P.Archeops, {var: 1})
+  }],
   /* 10-Star */
   [],
 ]

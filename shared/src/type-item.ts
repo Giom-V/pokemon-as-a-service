@@ -216,6 +216,7 @@ export type ItemId =
   'pokesnack' |
   'berrymulch' |
   'pokebeans' |
+  'curryfertilizer' |
   'blackbelt' |
   'blackglasses' |
   'dragonfang' |
@@ -522,26 +523,58 @@ export type ItemId =
   'rigidmeteorite' |
   'sturdymeteorite' |
   'smoothmeteorite' |
+  'explorerkit' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
   'blastoiseite' |
+  'beedrillite' |
+  'pidgeotite' |
   'alakazamite' |
+  'slowbroite' |
   'gengarite' |
+  'kangaskhanite' |
   'pinsirite' |
   'gyaradosite' |
   'aerodactylite' |
   'mewtwoitex' |
   'mewtwoitey' |
   'ampharosite' |
+  'steelixite' |
   'scizorite' |
   'heracrossite' |
+  'houndoomite' |
+  'tyranitarite' |
+  'sceptileite' |
+  'blazikenite' |
+  'swampertite' |
+  'aggronite' |
+  'sableyeite' |
   'mawileite' |
   'medichamite' |
   'manectricite' |
   'banetteite' |
   'absolite' |
-  'lucarioite'
+  'glaliteite' |
+  'salamenceite' |
+  'metagross' |
+  'latiosite' |
+  'latiasite' |
+  'lopunnyite' |
+  'lucarioite' |
+  'garchompite' |
+  'abomasnowite' |
+  'galladeite' |
+  'audinoite' |
+  'helixfossil' |
+  'domefossil' |
+  'oldamber' |
+  'rootfossil' |
+  'clawfossil' |
+  'skullfossil' |
+  'armorfossil' |
+  'coverfossil' |
+  'plumefossil'
 export type PokeballId =
   'pokeball' |
   'greatball' |
@@ -656,28 +689,51 @@ export type FertilizerId =
   'classicmulch' |
   'pokesnack' |
   'berrymulch' |
-  'pokebeans'
+  'pokebeans' |
+  'curryfertilizer'
 export type MegaStoneId =
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
   'blastoiseite' |
+  'beedrillite' |
+  'pidgeotite' |
   'alakazamite' |
+  'slowbroite' |
   'gengarite' |
+  'kangaskhanite' |
   'pinsirite' |
   'gyaradosite' |
   'aerodactylite' |
   'mewtwoitex' |
   'mewtwoitey' |
   'ampharosite' |
+  'steelixite' |
   'scizorite' |
   'heracrossite' |
+  'houndoomite' |
+  'tyranitarite' |
+  'sceptileite' |
+  'blazikenite' |
+  'swampertite' |
+  'aggronite' |
+  'sableyeite' |
   'mawileite' |
   'medichamite' |
   'manectricite' |
   'banetteite' |
   'absolite' |
-  'lucarioite'
+  'glaliteite' |
+  'salamenceite' |
+  'metagross' |
+  'latiosite' |
+  'latiasite' |
+  'lopunnyite' |
+  'lucarioite' |
+  'garchompite' |
+  'abomasnowite' |
+  'galladeite' |
+  'audinoite'
 export type BattleItemId =
   'seaincense' |
   'laxincense' |
@@ -846,22 +902,44 @@ export type BattleItemId =
   'charizarditex' |
   'charizarditey' |
   'blastoiseite' |
+  'beedrillite' |
+  'pidgeotite' |
   'alakazamite' |
+  'slowbroite' |
   'gengarite' |
+  'kangaskhanite' |
   'pinsirite' |
   'gyaradosite' |
   'aerodactylite' |
   'mewtwoitex' |
   'mewtwoitey' |
   'ampharosite' |
+  'steelixite' |
   'scizorite' |
   'heracrossite' |
+  'houndoomite' |
+  'tyranitarite' |
+  'sceptileite' |
+  'blazikenite' |
+  'swampertite' |
+  'aggronite' |
+  'sableyeite' |
   'mawileite' |
   'medichamite' |
   'manectricite' |
   'banetteite' |
   'absolite' |
-  'lucarioite'
+  'glaliteite' |
+  'salamenceite' |
+  'metagross' |
+  'latiosite' |
+  'latiasite' |
+  'lopunnyite' |
+  'lucarioite' |
+  'garchompite' |
+  'abomasnowite' |
+  'galladeite' |
+  'audinoite'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |

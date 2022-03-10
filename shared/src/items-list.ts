@@ -60,7 +60,7 @@ export interface Berry extends Item {
 }
 
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
-  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone'
+  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone' | 'fossil'
 
 const HELD_TYPE_ITEM = (label: string, type: Type, buy = 12): Item => {
   return {
@@ -1046,7 +1046,13 @@ const ITEMS_FERTILIZER: ItemList = {
     description: 'A mulch made of ground-up beans. It decreases growth time.',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  }
+  },
+  curryfertilizer: {
+    label: 'Curry Fertilizer', category: 'fertilizer',
+    description: 'A fertilizer made from the remnants of a Galarian dish. It increases growth yield.',
+    buy: 3, sell: 1,
+    battle: false, daycare: false,
+  },
 }
 
 const ITEMS_BATTLE: ItemList = {
@@ -2207,6 +2213,11 @@ const ITEMS_KEY: ItemList = {
     description: 'A polished piece of a space rock. It encourages speed when held by a certain Pokémon.',
     battle: false, daycare: false, buy: 0, sell: 0, functional: true,
   },
+  explorerkit: {
+    label: 'Explorer Kit', category: 'key',
+    description: 'A pickaxe, shovel, and everything you need to travel underground.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  }
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): Item {
@@ -2223,22 +2234,65 @@ const ITEMS_MEGA: ItemList = {
   charizarditex: genMegaStone(P.Charizard, ' X'),
   charizarditey: genMegaStone(P.Charizard, ' Y'),
   blastoiseite: genMegaStone(P.Blastoise),
+  beedrillite: genMegaStone(P.Beedrill),
+  pidgeotite: genMegaStone(P.Pidgeot),
   alakazamite: genMegaStone(P.Alakazam),
+  slowbroite: genMegaStone(P.Slowbro),
   gengarite: genMegaStone(P.Gengar),
+  kangaskhanite: genMegaStone(P.Kangaskhan),
   pinsirite: genMegaStone(P.Pinsir),
   gyaradosite: genMegaStone(P.Gyarados),
   aerodactylite: genMegaStone(P.Aerodactyl),
   mewtwoitex: genMegaStone(P.Mewtwo, ' X'),
   mewtwoitey: genMegaStone(P.Mewtwo, ' Y'),
   ampharosite: genMegaStone(P.Ampharos),
+  steelixite: genMegaStone(P.Steelix),
   scizorite: genMegaStone(P.Scizor),
   heracrossite: genMegaStone(P.Heracross),
+  houndoomite: genMegaStone(P.Houndoom),
+  tyranitarite: genMegaStone(P.Tyranitar),
+  sceptileite: genMegaStone(P.Sceptile),
+  blazikenite: genMegaStone(P.Blaziken),
+  swampertite: genMegaStone(P.Swampert),
+  aggronite: genMegaStone(P.Aggron),
+  sableyeite: genMegaStone(P.Sableye),
   mawileite: genMegaStone(P.Mawile),
   medichamite: genMegaStone(P.Medicham),
   manectricite: genMegaStone(P.Manectric),
   banetteite: genMegaStone(P.Banette),
   absolite: genMegaStone(P.Absol),
+  glaliteite: genMegaStone(P.Glalie),
+  salamenceite: genMegaStone(P.Salamence),
+  metagross: genMegaStone(P.Metagross),
+  latiosite: genMegaStone(P.Latios),
+  latiasite: genMegaStone(P.Latias),
+  lopunnyite: genMegaStone(P.Lopunny),
   lucarioite: genMegaStone(P.Lucario),
+  garchompite: genMegaStone(P.Garchomp),
+  abomasnowite: genMegaStone(P.Abomasnow),
+  galladeite: genMegaStone(P.Gallade),
+  audinoite: genMegaStone(P.Audino),
+  // diancieite: genMegaStone(P.Diancie),
+}
+
+function Fossil(label: string, description = 'A fossil.'): Item {
+  return {
+    battle: false, daycare: false,
+    category: 'fossil', buy: 0, sell: 0 /* 15 */,
+    label, description, functional: false, /* FIXME */
+  }
+}
+
+export const ITEMS_FOSSILS: ItemList = {
+  helixfossil: Fossil('Helix Fossil', 'A shell of something dug up in the Kanto region.'),
+  domefossil: Fossil('Dome Fossil', 'A shell of something dug up in the Kanto region.'),
+  oldamber: Fossil('Old Amber', 'Remains of an old creature trapped in solid amber.'),
+  rootfossil: Fossil('Root Fossil', 'Markings of an ancient plant embedded in a stone from the Hoenn region.'),
+  clawfossil: Fossil('Claw Fossil', 'An old fossil of a claw found in the oceans of Hoenn.'),
+  skullfossil: Fossil('Skull Fossil', 'A fossil of a prominent forehead dug up in the mines of Sinnoh.'),
+  armorfossil: Fossil('Armor Fossil', 'A fossil of a fortified forehead dug up in the mines of Sinnoh.'),
+  coverfossil: Fossil('Cover Fossil', 'The back of an old creature that has dried and solidied due to pressure below Unova.'),
+  plumefossil: Fossil('Plume Fossil', 'An old feather embedded in stone after millions of years of pressure below Unova.'),
 }
 
 export const ITEMS: ItemList = {
@@ -2253,6 +2307,7 @@ export const ITEMS: ItemList = {
   ...ITEMS_TRS,
   ...ITEMS_KEY,
   ...ITEMS_MEGA,
+  ...ITEMS_FOSSILS,
 };
 
 export type ItemId = TI.ItemId

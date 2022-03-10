@@ -6,6 +6,7 @@ import { TeamsBadge, MATCH_REQS, Potw } from "./badge2";
 import { get } from "./pokemon";
 import { TPokemon } from "./badge-inflate";
 import { Badge } from "./badge3";
+import { CATCH_CHARM_DPPT, CATCH_CHARM_RSE } from "./quests";
 
 /**
  * [id]: {
@@ -273,8 +274,7 @@ export const Megas: LegendaryQuest = {
     completed: (r) => r.moveTutors > 25,
     msg: `Mega evolution may boost your Pokémon's power, but so can move tutors.`
   }, {
-    // TODO: Add the terrain TRs as a requirement
-    completed: () => false,
+    completed: requireItem(['tr-Grassy Terrain', 'tr-Misty Terrain', 'tr-Psychic Terrain', 'tr-Electric Terrain']),
     msg: 'More than just your Pokémon, you must excel at battling on many terrains.'
   }, {
     completed: requirePotw([P.Venusaur, P.Charizard, P.Blastoise]),
@@ -282,6 +282,22 @@ export const Megas: LegendaryQuest = {
   }, {
     completed: (r) => r.researchCompleted > 150 /* Level 6 */,
     msg: 'Professor Sycamore will ask you to complete research. Do you have enough experience with research tasks?'
+  }]
+}
+
+export const ExplorerKit: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+    msg: 'Professor Rowan may know a lot about fossils.',
+  }, {
+    completed: requirePotw([P.Omanyte, P.Kabuto, P.Aerodactyl, P.Lileep, P.Anorith, P.Cranidos, P.Shieldon]),
+    msg: 'There may be some Pokémon that can be restored from fossils.'
+  }, {
+    completed: (r) => r.researchCompleted > 60,
+    msg: 'Complete enough tasks to earn the trust of the professors.'
+  }, {
+    completed: requireType('Rock', 100),
+    msg: 'Fossil Pokémon are part Rock-type. Catch enough of these to gain a strong understanding of them.'
   }]
 }
 
