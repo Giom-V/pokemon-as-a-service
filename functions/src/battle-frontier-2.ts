@@ -21,7 +21,7 @@ import * as Pkmn from './../../shared/src/pokemon'
 import * as Sprite from '../../shared/src/sprites'
 import { Location } from '../../shared/src/locations-list'
 import { getLocation } from './location'
-import { awardItem, calculateNetWorth, hasPokemon, hasPokemonOrThrows } from './users.utils'
+import { awardItem, calculateNetWorth, hasItem, hasPokemon, hasPokemonOrThrows } from './users.utils'
 import { SupportMoves, MoveId } from '../../shared/src/type-move-meta'
 import { salamander } from './salamander'
 import { RuntimeOptions } from 'firebase-functions'
@@ -1234,9 +1234,13 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
       }
       // Check items
       for (const item of heldItems) {
-        if (item && (!items[item] || items[item!]! <= 0)) {
+        if (!hasItem(userData, item)) {
           throw new functions.https.HttpsError('failed-precondition',
             `You don't have the item ${item}`)
+        }
+        if (ITEMS[item].category === 'megastone' && !hasItem(userData, 'megabracelet')) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You don't have the Mega Bracelet.`)
         }
       }
       const maxWins = BATTLE_TIERS[tier].rules.maxWins
@@ -1584,13 +1588,76 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
   })
 })
 
+async function raidStats() {
+  const wins: number[][] = [[], [], [], [], [], [], []]
+  const losses: number[][] = [[], [], [], [], [], [], []]
+
+  // One week ago -> now
+  const AFTER = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7);
+
+  const weekRaids = await db.collection('raids')
+    .where('timestamp', '>', AFTER)
+    .where('state', '==', 1)
+    .get()
+  
+  weekRaids.docs.forEach(doc => {
+    const {rating, players, result} = doc.data()
+    const p = Object.keys(players).length
+    console.log(rating, p, result)
+    if (result === 1) {
+      if (!wins[rating]) {
+        wins[rating] = []
+      }
+      if (wins[rating][p]) {
+        wins[rating][p]++
+      } else {
+        wins[rating][p] = 1
+      }
+    }
+    if (result === 2) {
+      if (!losses[rating]) {
+        losses[rating] = []
+      }
+      if (losses[rating][p]) {
+        losses[rating][p]++
+      } else {
+        losses[rating][p] = 1
+      }
+    }
+  })
+
+  const ratio: number[][] = [[]]
+  for (let i = 0; i <= 5; i++) {
+    ratio[i] = []
+    for (let j = 0; j <= 21; j++) {
+      if (wins[i][j] && !losses[i][j]) {
+        ratio[i][j] = 1
+      } else if (losses[i][j] && !wins[i][j]) {
+        ratio[i][j] = 0
+      } else if (losses[i][j] && wins[i][j]) {
+        ratio[i][j] = wins[i][j] / (wins[i][j] + losses[i][j])
+      }
+    }
+  }
+
+  console.log('# Wins')
+  console.table(wins)
+  console.log('# Losses')
+  console.table(losses)
+  console.log('W/L Ratio')
+  console.table(ratio)
+  return {
+    wins, losses, ratio
+  }
+}
+
 // Run at midnight every Wednesday
 const battleStadiumLeaderboardCron = {
   timeoutSeconds: 360,
   memory: '2GB'
 } as RuntimeOptions
 const allSettled = require('promise.allsettled');
-exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderboardCron).pubsub.schedule('0 0 * * 3').onRun(async (_) => {
+export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderboardCron).pubsub.schedule('0 0 * * 3').onRun(async (_) => {
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
   let leaderboard: BattleStadium.Leaderboard = {}
@@ -1730,7 +1797,13 @@ exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderb
   // Save
   await dbx.collection('battleStadium').doc('record').set<BattleStadium.Leaderboard>(leaderboard)
 
+  // Add raid stat pulls
+  const {ratio} = await raidStats()
+  await dbx.collection('raids').doc('record').set({
+    ratio,
+  })
+
   return {
-    tiersProcessed: Object.keys(BATTLE_TIERS)
+    tiersProcessed: Object.keys(BATTLE_TIERS),
   }
 })
