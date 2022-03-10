@@ -5,7 +5,7 @@ import { RED_ORB, BLUE_ORB } from '../../shared/src/legendary-quests'
 import { season, Location, WeatherType, TerrainType, RegionType } from '../../shared/src/locations-list'
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc, PokemonGender } from '../../shared/src/pokemon/types'
-import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from '../../shared/src/quests'
+import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW } from '../../shared/src/quests'
 import { ItemId, PokeballId } from '../../shared/src/type-item'
 import * as P from '../../shared/src/type-pokemon'
 import {Events} from '../../shared/src/events'
@@ -52,7 +52,8 @@ interface EncounterRule {
    * Need a catch charm
    */
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
-    'vJHZReab8dpsCgz6ixJy' | 'drIVxbAeXnuVuWCYWTf5'
+    'vJHZReab8dpsCgz6ixJy' | 'drIVxbAeXnuVuWCYWTf5' |
+    'JUNIPER'
   /**
    * Weather effect that is required
    */
@@ -329,6 +330,12 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Tynamo, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
   list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
 
+  // Kalos
+  list.push(...addIf(P.Chespin, {gate: CATCH_CHARM_BW, item: ['venusaurite']}, p))
+  list.push(...addIf(P.Fennekin, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
+  list.push(...addIf(P.Fennekin, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
+  list.push(...addIf(P.Froakie, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
+
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
     const swarmPokemon = Swarms[location?.region || 'North America']
@@ -567,6 +574,12 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Karrablast, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest'}, p))
   list.push(...addIf(P.Blitzle, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Grasslands'}, p))
 
+  // Kalos
+  list.push(...addIf(P.Quilladin, {gate: CATCH_CHARM_BW, item: ['venusaurite']}, p))
+  list.push(...addIf(P.Braixen, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
+  list.push(...addIf(P.Braixen, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
+  list.push(...addIf(P.Frogadier, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
+
   return {
     shinyMultipler: 1,
     list,
@@ -748,6 +761,12 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Zebstrika, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Larvesta, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
   list.push(...addIf(P.Whimsicott, {event: 'SUMMER'}, p))
+
+  // Kalos
+  list.push(...addIf(P.Chesnaught, {gate: CATCH_CHARM_BW, item: ['venusaurite']}, p))
+  list.push(...addIf(P.Delphox, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
+  list.push(...addIf(P.Delphox, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
+  list.push(...addIf(P.Greninja, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
 
   return {
     shinyMultipler: 1,

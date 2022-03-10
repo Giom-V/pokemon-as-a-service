@@ -6,7 +6,8 @@ import { TeamsBadge, MATCH_REQS, Potw } from "./badge2";
 import { get } from "./pokemon";
 import { TPokemon } from "./badge-inflate";
 import { Badge } from "./badge3";
-import { CATCH_CHARM_DPPT, CATCH_CHARM_RSE } from "./quests";
+
+export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 
 /**
  * [id]: {
