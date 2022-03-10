@@ -1,8 +1,9 @@
 import test from 'ava'
-import { BerryPlot, Users } from '../db-types'
+import { Users } from '../db-types'
 import * as F from '../../../shared/src/farming'
 import { Berry, ITEMS } from '../../../shared/src/items-list'
 import * as Pkmn from '../../../shared/src/pokemon'
+import { FertilizerId } from '../../../shared/src/type-item'
 
 test('Checking plots', t => {
   const user = {
@@ -55,11 +56,11 @@ test('Berry yield makes sense', t => {
 })
 
 test('isEmptyPlot', t => {
-  const berryPlots: (BerryPlot | undefined)[] = [
+  const berryPlots: (F.BerryPlot | undefined)[] = [
     undefined,
     {oran: 123},
     {},
-    {sitrus: 234, fertilizer: 'adamantorb'},
+    {sitrus: 234, fertilizer: 'growthmulch'},
     {fertilizer: 'amazemulch'},
   ]
   t.true(F.isEmptyPlot(berryPlots[0]))
@@ -75,9 +76,9 @@ test('randomVariant', t => {
 })
 
 test('fertilizerVariant', t => {
-  const realBulbasaur = F.getFertilizerPokemon('miracleseed')!
-  t.is(realBulbasaur.id, 1)
+  const realBulbasaur = F.getFertilizerPokemon('growthmulch')!
+  t.not(realBulbasaur.id, undefined)
 
-  const nothing = F.getFertilizerPokemon('adamantorb')
+  const nothing = F.getFertilizerPokemon('adamantorb' as FertilizerId)
   t.is(nothing, undefined)
 })

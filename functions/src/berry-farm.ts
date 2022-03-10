@@ -85,6 +85,7 @@ const weeds: ItemId[] = [
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
   'powerherb', 'whiteherb', 'mentalherb',
+  'helixfossil', 'domefossil', 'rootfossil',
   /*fossils,*/ /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
 ]
 

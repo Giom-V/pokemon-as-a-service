@@ -7,15 +7,13 @@ import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import * as I from './type-pokemon-ids'
 import randomItem from "./random-item"
+import { BerryId, FertilizerId } from "./type-item"
 
-type FertilizerGrowth = {
-  [fertilizer in ItemId]?: (count: number) => number
-}
+type FertilizerGrowth = Record<FertilizerId, (count: number) => number>
 
 const HOUR = 1000 * 60 * 60
 
 const fertilizerGrowth: FertilizerGrowth = {
-  oran: (n) => n,
   growthmulch: (n) => n - HOUR * 24,
   dampmulch: (n) => n + HOUR * 24,
   stablemulch: (n) => n,
@@ -31,14 +29,12 @@ const fertilizerGrowth: FertilizerGrowth = {
   pokesnack: (n) => n,
   berrymulch: (n) => n,
   pokebeans: (n) => n - HOUR * 24,
+  curryfertilizer: (n) => n + HOUR * 3,
 }
 
-type FertilizerYield = {
-  [fertilizer in ItemId]?: (count: number) => number
-}
+type FertilizerYield = Record<FertilizerId, (count: number) => number>
 
 const fertilizerYield: FertilizerYield = {
-  oran: (n) => n,
   growthmulch: (n) => n / 1.5,
   dampmulch: (n) => n * 1.5,
   stablemulch: (n) => n,
@@ -54,15 +50,12 @@ const fertilizerYield: FertilizerYield = {
   pokesnack: (n) => n + 1,
   berrymulch: (n) => n + 1,
   pokebeans: (n) => n,
+  curryfertilizer: (n) => n * 1.6,
 }
 
-type FertilizerEncounters = {
-  [fertilizer in ItemId]?: BadgeId[]
-}
+type FertilizerEncounters = Record<FertilizerId, BadgeId[]>
 
 const fertilizerPokemon: FertilizerEncounters = {
-  oran: [],
-  miracleseed: [P.Bulbasaur], // For testing purposes
   // Attracts DPPt Grass-type Pokemon and others
   growthmulch: [
     P.Starly, P.Kricketot, P.Roselia, Potw(P.Burmy, {form: 'plant'}), P.Wurmple,
@@ -151,15 +144,20 @@ const fertilizerPokemon: FertilizerEncounters = {
     P.Beldum, P.Drifloon, P.Emolga, P.Rufflet, P.Vullaby,
     /*P.Fletchling,*/ /*P.Carbink,*/ /*P.Klefki,*/ /*P.Phantump,*/ /*P.Pikipek,*/
     /*P.Pyukumuku,*/
-  ]
+  ],
+  curryfertilizer: [
+    P.Vulpix, P.Oddish, /* P.Stufful, P.Bounsweet, P.Wooloo, P.Yamper, */
+    P.Pikachu, P.Ralts, P.Munna, /* P.Milcery, */ P.Bronzor, /* P.Cutiefly, */
+    P.Woobat, P.Pichu, P.Togepi, P.Wynaut, P.Budew, P.Munchlax, P.Cleffa,
+    /* P.Mudsale */ P.Machop, P.Tyrogue, P.Onix, P.Timburr, P.Meowth,
+    P.Eevee, P.Growlithe, P.Riolu, P.Gothita, P.Farfetchd, P.Koffing,
+    P.Ponyta, P.Mime_Jr, /* P.Falinks, P.Gen8Mouse */
+  ],
 }
 
-type FertilizerMutation = {
-  [fertilizer in ItemId]?: number
-}
+type FertilizerMutation = Record<FertilizerId, number>
 
 export const fertilizerMutation: FertilizerMutation = {
-  oran: 1,
   growthmulch: 1,
   dampmulch: 1,
   stablemulch: 0,
@@ -175,6 +173,7 @@ export const fertilizerMutation: FertilizerMutation = {
   pokesnack: 1.5,
   berrymulch: 1.5,
   pokebeans: 1.5,
+  curryfertilizer: 2,
 }
 
 export function getTotalPlots(berryPlots = 0) {
@@ -185,30 +184,33 @@ export function getNextPlotCost(berryPlots = 0) {
   return 50 * Math.pow(2, berryPlots)
 }
 
-export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
+export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer?: ItemId) {
   const berryMeta = ITEMS[berry] as Berry
   // Check on effect on mulch
-  const timeDiff = fertilizerGrowth[fertilizer || 'oran']!(berryMeta.growTime * HOUR)
-  return timeDiff + harvestTime
+  if (fertilizer) {
+    const timeDiff = fertilizerGrowth[fertilizer || 'oran']!(berryMeta.growTime * HOUR)
+    return timeDiff + harvestTime
+  }
+  return harvestTime
 }
 
-export function isBerryHarvestable(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
+export function isBerryHarvestable(berry: ItemId, harvestTime: number, fertilizer?: ItemId) {
   return getHarvestTime(berry, harvestTime, fertilizer) <= Date.now()
 }
 
 // See db-types.ts
-type BasicBerryPlot = {
+export type BasicBerryPlot = {
   /**
    * Timestamp when berry was planted.
    */
-  [berry in ItemId]?: number
+  [berry in BerryId]?: number
 }
 
-type BerryPlot = BasicBerryPlot & {
+export type BerryPlot = BasicBerryPlot & {
   /**
    * Item ID for attached fertilizer, if applicable.
    */
-  fertilizer?: ItemId
+  fertilizer?: FertilizerId
 }
 
 export function parsePlot(berry?: BerryPlot) {
@@ -236,9 +238,12 @@ export function isEmptyPlot(plot?: BerryPlot) {
   return !parse || !parse.item
 }
 
-export function getYield(berry: Berry, fertilizer: ItemId = 'oran') {
+export function getYield(berry: Berry, fertilizer?: FertilizerId) {
   const count = Math.random() * (berry.yield.max - berry.yield.min) + berry.yield.min
-  return Math.floor(fertilizerYield[fertilizer]!(count))
+  if (fertilizer) {
+    return Math.floor(fertilizerYield[fertilizer]!(count))
+  }
+  return count
 }
 
 // =1/A2*POW(2,(A2-10)/10)
@@ -255,7 +260,7 @@ export function randomVariant(pkmn: PokemonDoc) {
   return undefined // No variant, not a var0
 }
 
-export function getFertilizerPokemon(fertilizer?: ItemId) {
+export function getFertilizerPokemon(fertilizer?: FertilizerId) {
   const pkmn = (() => {
     if (!fertilizer) {
       return undefined
