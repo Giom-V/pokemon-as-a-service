@@ -160,9 +160,14 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       // Shiny checker
       const activeEvents = Object.values(Events)
         .filter(e => e.isActive(user as S.Users.Doc))
-      const eventMult = activeEvents
-        .map(e => e.shinyRate)
-        .reduce((prev, curr) => prev + curr)
+      const eventMult = (() => {
+        if (activeEvents.length) {
+          return activeEvents
+            .map(e => e.shinyRate)
+            .reduce((prev, curr) => prev + curr)
+        }
+        return 1
+      })()
       const isEventPkmn = activeEvents
         .filter(ev => ev.frequentSpecies.includes(selectedPokemon))
         .length
