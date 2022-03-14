@@ -9,7 +9,7 @@ import { ITEMS } from '../../shared/src/items-list';
 import { ItemId } from '../../shared/src/type-item';
 import { BadgeId, pokemonForms, PokemonId } from '../../shared/src/pokemon/types';
 import * as P from '../../shared/src/type-pokemon'
-import { addPokemon, hasItem, hasPokemon } from './users.utils';
+import { addPokemon, hasItem, hasPokemonFuzzy } from './users.utils';
 import * as A from './adventure-log'
 import {Badge} from '../../shared/src/badge3'
 
@@ -320,7 +320,7 @@ exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, contex
       const user = userRef.data() as Users.Doc
       console.debug(userId, lookingForId)
 
-      if (!hasPokemon(user, speciesId.toString())) {
+      if (!hasPokemonFuzzy(user, speciesId.toString())) {
         throw new functions.https.HttpsError('invalid-argument',
           `User does not have Pokémon ${speciesId}`)
       }

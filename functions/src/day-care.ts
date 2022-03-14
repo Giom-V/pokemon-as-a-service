@@ -8,7 +8,7 @@ import { randomItem } from './utils';
 import * as P from '../../shared/src/type-pokemon'
 import { ItemId } from '../../shared/src/type-item';
 import { Users } from './db-types';
-import { addPokemon, hasItem, hasPokemonOrThrows, removePokemon } from './users.utils';
+import { addPokemon, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
 import { useItem } from '../../shared/src/items-availablity';
@@ -194,10 +194,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
 
     if (species) {
-      try {
-        hasPokemonOrThrows(user, species.map(x => x.toString()))
-      } catch (e) {
-        throw new functions.https.HttpsError('not-found', e)
+      if (!hasPokemonFuzzy(user, species.map(x => x.toString()))) {
+        throw new functions.https.HttpsError('not-found', `Not found in user: ${species.map(x => x.toString())}`)
       }
     }
 

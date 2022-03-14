@@ -6,7 +6,7 @@ import { GtsEntry } from './gts'
 import { DbTradeRoom, Users } from './db-types';
 import * as Pkmn from '../../shared/src/pokemon'
 import { ITEMS } from '../../shared/src/items-list';
-import { hasItem, hasPokemon } from './users.utils';
+import { hasItem, hasPokemonFuzzy } from './users.utils';
 import { swap } from './gts.utils';
 import * as A from './adventure-log'
 import { salamander } from './salamander';
@@ -114,7 +114,7 @@ export const trade_offer = functions.https.onCall(async (data: TradeOfferParams,
 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
-  if (!hasPokemon(user, badge.toString())) {
+  if (!hasPokemonFuzzy(user, badge.toString())) {
     throw new functions.https.HttpsError('failed-precondition',
       `You do not have species ${species}`)
   }

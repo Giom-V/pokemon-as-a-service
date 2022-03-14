@@ -6,7 +6,7 @@ import { Movepool } from "./battle/movepool"
 import { isQuestComplete, SHINY_CHARM } from "../../shared/src/quests"
 import { ItemId, ITEMS } from "../../shared/src/items-list"
 import { potentialPrizes } from "./raid/prizes"
-import { calculateNetWorth, hasItem, hasPokemon } from "./users.utils"
+import { calculateNetWorth, hasItem, hasPokemonFuzzy } from "./users.utils"
 import { Requirements } from "../../shared/src/legendary-quests"
 import { BATTLE_TIERS } from "../../shared/src/battle-tiers"
 import { standardBosses } from "../../shared/src/raid-bosses"
@@ -764,7 +764,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     } else {
       console.log('3.2.0', species)
       // User selected a real Pokémon, do checks
-      if (!hasPokemon(user, species)) {
+      if (!hasPokemonFuzzy(user, species)) {
         throw new Error(`You do not have that Pokémon ${species}`)
       }
       console.log('3.2.0.1', species)
