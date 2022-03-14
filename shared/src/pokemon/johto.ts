@@ -1990,6 +1990,7 @@ export const johtoBuilder = {
       ['Earthquake'],
       ['Stone Edge', 'Gyro Ball', 'Power Trick'],
       ['Earth Power', 'Acupressure'],
+      ['Rock Slide', 'Sludge Wave', 'Sweet Scent'],
     ],
     "speed": 5,
     "eggBase": "potw-213",
