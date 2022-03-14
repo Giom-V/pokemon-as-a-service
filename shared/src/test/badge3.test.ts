@@ -1,8 +1,9 @@
 import test from 'ava'
+import { MATCH_SIMPLE } from '../badge3'
 import * as B from '../badge3'
-import {Badge} from '../badge3'
+import {Badge, Pokemon} from '../badge3'
 import { toBase16 } from '../baseconv'
-import { BadgeId } from '../pokemon/types'
+import { BadgeId, PokemonGender, PokemonId } from '../pokemon/types'
 import { LocationId } from '../type-location'
 import * as P from '../type-pokemon'
 
@@ -176,3 +177,27 @@ test('Badge.toSprite', t => {
   t.is(Badge.fromLegacy('potw-201-?').toSprite(), 'potw-201-%3F')
   t.is(new Badge('39#Y1K4').toSprite(), 'potw-201-%3F')
 })
+
+test('Badge.match (simple)', t => {
+  const expected: [string, string[], string][] = [
+    [Pokemon(1), [Pokemon(1)], Pokemon(1)],
+    [Pokemon(1), [Pokemon(1, {shiny: true})], Pokemon(1, {shiny: true})],
+    [Pokemon(201, {form: 'a'}), [Pokemon(201)], Pokemon(201)],
+    [Pokemon(201, {pokeball: 'greatball'}), [Pokemon(201, {pokeball: 'repeatball'})], Pokemon(201, {pokeball: 'repeatball'})],
+  ]
+  for (const [badge, list, res] of expected) {
+    const {match, result} = Badge.match(badge, list as unknown as PokemonId[], MATCH_SIMPLE)
+    t.true(match)
+    t.is(result, res, `Result ${result} doesn't match expected ${res}`)
+  }
+
+  const unexpected: [string, string[]][] = [
+    [Pokemon(2), [Pokemon(1)]],
+  ]
+  for (const [badge, list] of unexpected) {
+    const {match, result} = Badge.match(badge, list as unknown as PokemonId[], MATCH_SIMPLE)
+    t.false(match)
+    t.falsy(result)
+  }
+})
+
