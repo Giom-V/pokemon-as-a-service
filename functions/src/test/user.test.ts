@@ -1,8 +1,8 @@
 import test from 'ava'
-import { Badge, Pokemon } from '../../../shared/src/badge3'
+import { Badge, MATCH_GTS, Pokemon } from '../../../shared/src/badge3'
 import { BadgeId, PokemonId } from '../../../shared/src/pokemon/types'
 import { Users } from '../db-types'
-import { addPokemon, calculateNetWorth, hasPokemon, removePokemon } from '../users.utils'
+import { addPokemon, calculateNetWorth, hasPokemon, hasPokemonFuzzy, removePokemon } from '../users.utils'
 import * as P from '../../../shared/src/type-pokemon-ids'
 
 const user: Users.Doc = {
@@ -78,6 +78,27 @@ test('hasPokemon', t => {
   t.false(hasPokemon(user, ['potw-001', 'potw-001'] as unknown as PokemonId[]), 'Should not have 2 Bulbas')
   t.false(hasPokemon(user, ['4#Yf_4', '4#Yf_4'] as unknown as PokemonId[]), 'Only has one Charm')
   t.false(hasPokemon(user, ['5#Yf_4'] as unknown as PokemonId[]), 'Does not have any Charmeleons')
+})
+
+test('hasPokemonFuzzy', t => {
+  user.pokemon = {
+    ['1#Yf_4']: 1,
+    ['2#Yf_4']: 1,
+    ['3#Yf_4']: 2,
+    ['4#Yf_4']: 1,
+    ['4#3Yf_4' as PokemonId]: 1, // Charm w/MasterBall
+    ['7#3Yf_4' as PokemonId]: 1, // Squirtle w/MasterBall
+    ['a#Yf_5' as PokemonId]: 1, // Caterpie in NYC
+  }
+  const squirtMatch = Badge.match('7#Yf_4', ['7#3Yf_4'] as unknown as PokemonId[], MATCH_GTS)
+  t.true(squirtMatch.match, 'SquirtMatch failed')
+  t.is('7#3Yf_4', squirtMatch.result, 'SquirtMatch matched wrong')
+  t.true(hasPokemonFuzzy(user, '1#Yf_4'), 'Should have a Bulbasaur')
+  t.true(hasPokemonFuzzy(user, '7#Yf_4'), 'Should match Squirtle')
+  t.true(hasPokemonFuzzy(user, ['4#Yf_4', '4#Yf_4'] as unknown as PokemonId[]), 'Should have two valid Charm')
+  t.true(hasPokemonFuzzy(user, 'a#Yf_4'), 'Should have a valid Caterpie')
+
+  t.false(hasPokemonFuzzy(user, ['5#Yf_4'] as unknown as PokemonId[]), 'Does not have any Charmeleons')
 })
 
 test('Add/Remove Pokemon', t => {

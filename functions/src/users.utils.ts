@@ -2,7 +2,7 @@ import { Users } from "./db-types"
 import { ItemId } from "../../shared/src/type-item"
 import { ITEMS } from "../../shared/src/items-list"
 import { BadgeId, PokemonId } from "../../shared/src/pokemon/types"
-import { Badge } from "../../shared/src/badge3"
+import { Badge, MATCH_GTS } from "../../shared/src/badge3"
 import { getAllPokemon } from "../../shared/src/badge-inflate"
 
 export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
@@ -66,6 +66,40 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => 
       // return
       if (i === -1) hasPkmn = false
       parr.splice(i, 1) // Remove from array
+    }
+  }
+  return hasPkmn
+}
+
+/**
+ * Verifies the user in question has the Pokemon or something similar.
+ * If there is an array provided,
+ * it will check against every single Pokemon without replacement.
+ */
+ export const hasPokemonFuzzy = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => {
+  // Normalize to array
+  const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
+  // Try mapping first
+  let hasPkmn = false
+  if (user.pokemon !== undefined) {
+    hasPkmn = true
+    const pmap = {...user.pokemon}
+    let keys = Object.keys(pmap) as unknown as PokemonId[]
+    for (const p of pkmn) {
+      const matcher = Badge.match(p, keys, MATCH_GTS)
+      if (matcher.match) {
+        const pk = matcher.result!
+        if (pmap[pk] !== undefined && pmap[pk]! > 1) {
+          pmap[pk]!--
+        } else if (pmap[pk] !== undefined && pmap[pk]! === 1) {
+          delete pmap[pk]
+        } else {
+          hasPkmn = false
+        }
+      } else {
+        hasPkmn = false
+      }
+      keys = Object.keys(pmap) as unknown as PokemonId[]
     }
   }
   return hasPkmn

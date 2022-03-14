@@ -319,6 +319,10 @@ export interface MatchResult {
    */
   index: number
   /**
+   * Returns the canonical PokemonId from the first match.
+   */
+  result?: PokemonId
+  /**
    * Returns the total number of matches.
    */
   count: number
@@ -491,6 +495,7 @@ export class Badge {
     let index = -1
     let count = 0
     let match = false
+    let matchedBadge: (Badge | undefined)
 
     const searchBadge = new Badge(searchId)
     const {form, gender, shiny, variant} = searchBadge.personality
@@ -503,7 +508,10 @@ export class Badge {
       const bp = badge.personality
       if (badge.id !== searchBadge.id) return
       if (opts.exactOnly && badgeId === searchId) {
-        if (index === -1) index = i
+        if (index === -1) {
+          index = i
+          matchedBadge = badge
+        }
         count++
         match = true
         return
@@ -525,7 +533,10 @@ export class Badge {
           return
         }
 
-        if (index === -1) index = i
+        if (index === -1) {
+          index = i
+          matchedBadge = badge
+        }
         count++
         match = true
         return
@@ -547,13 +558,17 @@ export class Badge {
         return
       }
 
-      if (index === -1) index = i
+      if (index === -1) {
+        index = i
+        matchedBadge = badge
+      }
       count++
       match = true
     })
 
     return {
-      index, count, match
+      index, count, match,
+      result: matchedBadge ? matchedBadge.toString() : undefined,
     }
   }
 }
