@@ -128,6 +128,11 @@ export function requirePotw(badge: BadgeId | BadgeId[]) {
   return (req: Requirements) => TeamsBadge.match(badge, req.currentBadges, MATCH_REQS).match
 }
 
+export function requirePotwCount(badge: BadgeId[]) {
+  return (req: Requirements) =>
+    badge.filter(i => TeamsBadge.match(i, req.currentBadges, MATCH_REQS).match).length
+}
+
 export function countType(type: Type) {
   return (req: Requirements) => Object.entries(req.pokemon)
   .filter(([key, _]) => {
@@ -299,6 +304,9 @@ export const ExplorerKit: LegendaryQuest = {
   }, {
     completed: requireType('Rock', 100),
     msg: 'Fossil Pokémon are part Rock-type. Catch enough of these to gain a strong understanding of them.'
+  }, {
+    completed: requireItem('tm-Dig'),
+    msg: 'Have a way to DIG down underground.',
   }]
 }
 
