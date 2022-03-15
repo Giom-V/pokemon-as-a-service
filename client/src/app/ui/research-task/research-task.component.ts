@@ -17,7 +17,7 @@ export class ResearchTaskComponent implements OnInit {
   }
 
   get isComplete() {
-    return this.research.steps === this.researchCount
+    return this.research.steps <= this.researchCount
   }
 
   constructor(
