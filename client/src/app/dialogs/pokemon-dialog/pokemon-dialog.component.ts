@@ -211,6 +211,12 @@ export class PokemonDialogComponent implements OnInit {
         }
       }
     })
-    this.filterPageBadges = page
+    // Reformat page to a map
+    const map = {}
+    for (const [p, _] of page) {
+      if (map[p]) map[p]++
+      else map[p] = 1
+    }
+    this.filterPageBadges = Object.entries(map) as [PokemonId, number][]
   }
 }
