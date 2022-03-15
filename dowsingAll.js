@@ -11,19 +11,28 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '1XkaQQKaKkpkeoAlrxct', // potw-npc-haircutbros          undefined
-  'DAPpwV8ewUy4hAv8m71U', // potw-npc-radio          undefined
-  'JFNuPsGkqZFBS3X2Zlhd', // potw-encounter-fishing          potw-550-redstripe
-  'M39iVUzod8g3ue1kFtIf', // potw-encounter-headbutt          potw-015
-  'QciCAp8nMBO9Pu9Afnp1', // potw-location-cave          potw-302
-  'SCDcXPaoAtj3srbpsV0i', // potw-encounter-surfing          potw-195
-  'ToGENDqdkF0FiCoNcNXJ', // potw-encounter-egg          undefined
-  'hANMpOqmTLCdbsa9lAHP', // potw-encounter-grass          potw-050
-  'joKoiObhfOJVrVOfV1pv', // potw-item-pinkapricorn          loveball
-  'pj4ilH74rD3qIw6O38GK', // potw-encounter-honey          potw-446
-  'rO39wo0WM0r2q9ou37is', // potw-encounter-rocksmash          potw-524
-  'xYpm0gUruEUqEjaV4tZb', // potw-npc-steven          thunderstone
-  'yINgVpj7PJ0VqK1f5wuJ', // potw-item-pokeball          pokeball
+  '34eCkNqpCE3biGZnd9oP', // potw-encounter-rocksmash          potw-688
+  '3ZxUI0k3tt6k48Lhclva', // potw-encounter-grass          potw-052
+  '3zB5NyKfsnOhwfXZ2a70', // potw-npc-radio          undefined
+  '4qMrknRlES9Xn7RUm5qo', // potw-item-pokeball          pokeball
+  '7XQlSK60G8vsOZzsh52x', // potw-encounter-grass          potw-054
+  '7YRpwYtJKe5xbA3gxNKa', // potw-encounter-rocksmash          potw-557
+  '8wn39w6emNp7iSD5FEHW', // potw-encounter-honey          potw-190
+  'BL2oVggKlR8K1ibUBIz8', // potw-encounter-surfing          potw-339
+  'COyDqZnGQEqp1x8NWJP5', // potw-item-blueapricorn          lureball
+  'ICgSoSQWLxDjZxmn2fLq', // potw-encounter-surfing          potw-226
+  'PQeRxnu39pqQix5WqgBg', // potw-encounter-egg          undefined
+  'RT2N7WfZ58yJ76ovnUTt', // potw-location-cave          potw-303
+  'TzHE57DFkRKwB795VtyC', // potw-encounter-honey          potw-214
+  'Vo0Myj7mFlQbW2jiYrgR', // potw-location-cave          potw-527
+  'cXM3mSOGGXny1bF9k8vr', // potw-encounter-headbutt          potw-190
+  'kA34kOxYVsJVxYouSMQb', // potw-encounter-fishing          potw-550-bluestripe
+  'kNhFUNjkEfUDQU7iNUJu', // potw-encounter-egg          undefined
+  'kpHLbnk392RaSVqgVDCY', // potw-npc-haircutbros          undefined
+  'myXBefLpk7XKuCeRKAmc', // potw-encounter-headbutt          potw-102
+  'nH7iKwObDVPeXslBfgDi', // potw-item-pokeball          pokeball
+  'q2ePSNgmwbRNOPLCzSnp', // potw-encounter-fishing          potw-116
+  'qIJT2xUzbmq2ChNn1hL6', // potw-npc-steven          sunstone
 ];
 
 const APRICORN_BLACK = {
@@ -88,14 +97,14 @@ const active = [
   badge: 'potw-encounter-grass',
   description: 'Stay out of the tall grass.',
   sprite: Sprite.quest('potw-encounter-grass'),
-  encounter: 'potw-054', // Quaxly
+  encounter: 'potw-056', // Monk
 }, {
   id: '6673243932228321281',
   badge: 'potw-encounter-fishing',
   description: '!! Something is biting!',
   sprite: Sprite.quest('potw-encounter-fishing'),
-  encounter: 'potw-116', // Horsea
-  // encounter: 'potw-118', // Goldeen
+  // encounter: 'potw-116', // Horsea
+  encounter: 'potw-118', // Goldeen
   // encounter: 'potw-120', // Staryu
   // encounter: 'potw-129', // Magikarp
   // encounter: 'potw-223', // Remoraid
@@ -109,14 +118,14 @@ const active = [
   badge: 'potw-encounter-rocksmash',
   description: 'These rocks appear to be breakable. Want to use ROCKSMASH?',
   sprite: Sprite.quest('potw-encounter-rocksmash'),
-  // encounter: 'potw-074' // Geodude
+  encounter: 'potw-074' // Geodude
   // encounter: 'potw-098' // Krabby
   // encounter: 'potw-206' // Dunsparce
   // encounter: 'potw-213' // Shuckle
   // encounter: 'potw-222' // Corsola
   // encounter: 'potw-524' // Roggenrola
   // encounter: 'potw-557' // Dwebble
-  encounter: 'potw-688' // Binacle
+  // encounter: 'potw-688' // Binacle
 }, {
   id: '3403630602757341185',
   badge: 'potw-encounter-surfing',

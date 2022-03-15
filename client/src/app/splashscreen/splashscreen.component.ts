@@ -20,7 +20,8 @@ const tips = [
   "You get raid passes every day. Keep joining them!",
   "Some Pokémon may be holding items when they are caught.",
   "Want your Pokémon to be friendlier? Pomeg and Kelpsy berries can help.",
-  "Breeding two Pokémon? If their movesets overlap the baby can have novel moves."
+  "Breeding two Pokémon? If their movesets overlap the baby can have novel moves.",
+  "Use the Technical Record Defog to reset many Pokémon forms.",
 ]
 
 @Component({
@@ -31,7 +32,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.0'
+  appVersion: string = 'v2.6.1'
   needLogin: boolean = false
   selectedTip: string = '...'
 
