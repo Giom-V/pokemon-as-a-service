@@ -8,11 +8,11 @@
   <ul>
     <li *ngFor="let currency of currencyData">
       <sprite-item item="{{currency[0]}}"></sprite-item>
-      x{{currency[1]}}
+      x{{currency[1].toLocaleString()}}
     </li>
   </ul>
 
-  <strong>Total Wealth:</strong> {{totalWealth}}
+  <strong>Total Wealth:</strong> {{totalWealth.toLocaleString()}}
   <br>
   <button mat-button (click)="close()">Close</button>
 </dialog>

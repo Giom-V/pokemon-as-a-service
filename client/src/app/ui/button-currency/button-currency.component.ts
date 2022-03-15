@@ -11,7 +11,7 @@ import { currencies, Currency } from '../../../../../shared/src/items-list';
 })
 export class ButtonCurrencyComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
-  totalWealth: number
+  totalWealth: number = -1
   userCurrency: Record<Currency, number> = {
     pokeball: undefined,
     heartscale: undefined,
