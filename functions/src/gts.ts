@@ -364,9 +364,17 @@ exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, contex
   }
 })
 
-exports.gts_trade = functions.https.onCall(async (data, context) => {
+interface GtsTradeParams {
+  tradeId: string
+  tradeSpeciesId: BadgeId | PokemonId
+}
+
+export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, context) => {
   const userId = context.auth!.uid
-  const {tradeId, tradeSpeciesId} = data
+  const {tradeId} = data
+  const tradeBadge = data.tradeSpeciesId.startsWith('potw-') ?
+    Badge.fromLegacy(data.tradeSpeciesId) :
+    new Badge(data.tradeSpeciesId)
   console.debug(`Make trade ${tradeId} for seller ${userId}`);
   let html = ''
   // throw new functions.https.HttpsError('invalid-argument', 'GTS is borked right now :\\');
@@ -409,14 +417,14 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       const lookingForId: PokemonId = (() => {
         const lookingForOriginal = gtsDoc.data()!.lookingForId
         // I forget what this does.
-        const has = Badge.match(lookingForOriginal, [tradeSpeciesId], MATCH_GTS)
-        if (tradeSpeciesId && has.match) {
-          return tradeSpeciesId
-        } else if (!tradeSpeciesId) {
+        const has = Badge.match(lookingForOriginal, [tradeBadge.toString()], MATCH_GTS)
+        if (tradeBadge.toString() && has.match) {
+          return tradeBadge.toString()
+        } else if (!tradeBadge.toString()) {
           return lookingForOriginal
         } else {
           throw new functions.https.HttpsError('failed-precondition',
-          `${tradeSpeciesId} does not match trade precondition for ${lookingForOriginal}`)
+          `${tradeBadge.toString()} does not match trade precondition for ${lookingForOriginal}`)
         }
       })()
 
@@ -439,10 +447,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       }
 
       if (!Pkmn.get(speciesId)) {
-        throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
+        throw new functions.https.HttpsError('not-found', `Offered species ${speciesId} does not exist`);
       }
       if (!Pkmn.get(lookingForId)) {
-        throw new functions.https.HttpsError('not-found', 'Seeking species does not exist');
+        throw new functions.https.HttpsError('not-found', `Seeking species ${lookingForId} does not exist`);
       }
 
       // Grant you a badge, remove the previous one
