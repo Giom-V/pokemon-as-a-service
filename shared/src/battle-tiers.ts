@@ -83,9 +83,7 @@ export interface BattleTier {
   /**
    * Optional prizes that can only be won from this tier.
    */
-  keyItemPrizes?: {
-    label: string, giftId: string
-  }[]
+  keyItemPrizes?: ItemId[]
   /**
    * Prizes that are awarded for this tier at varying win levels.
    * This is from a refactoring of functions/src/battle/prizes.ts.
@@ -500,13 +498,7 @@ const EmeraldCup: BattleTier = {
     mega: false,
     maxWins: 0,
   },
-  keyItemPrizes: [{
-    label: 'redorb',
-    giftId: RED_ORB
-  }, {
-    label: 'blueorb',
-    giftId: BLUE_ORB
-  }],
+  keyItemPrizes: ['redorb', 'blueorb'],
   prizes: EmeraldCupPrizeList,
 }
 
