@@ -1817,18 +1817,6 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 3),
   },
-  'Double-Edge_Aerilate': { // Same as above except for type
-    name: 'Double-Edge',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 1,
-    power: 1.4,
-    type: 'Flying',
-    flavor: 'The user charges at the target with great momentum. Both double over in pain.',
-    aoe: 'Single Opponent', contact: true,
-    onAfterMove: (inp) => RECOIL(inp, 3),
-  },
   'Double Hit': {
     name: 'Double Hit',
     accuracy: 0.9,
@@ -3398,8 +3386,9 @@ export const Movepool: Movepool = {
     },
     onBeforeMove: ({move}) => {
       // Randomly assign a type to the move
-      // TODO: Is this still necessary here?
-      move.type = move['hiddenPowerType']
+      if (move['hiddenPowerType']) {
+        move.type = move['hiddenPowerType']
+      }
       return new Log()
     },
   },
@@ -4304,6 +4293,10 @@ export const Movepool: Movepool = {
       const newMove = randomItem(Object.values(Movepool)) as Move
       Object.assign(move, newMove)
       log.add(`${caster.species} wagged its fingers`)
+      if (newMove.onGetType) {
+        // Hidden Power needs this additional step
+        newMove.onGetType(input.caster, input.field, newMove)
+      }
       log.push(newMove.onBeforeMove?.(input))
       return log
     },
@@ -5483,7 +5476,7 @@ export const Movepool: Movepool = {
     power: 0, criticalHit: 0, accuracy: Infinity,
     flavor: 'The user takes a nap in the middle of battle! Somehow it helps.',
     onAfterMove: ({caster}) => {
-      caster.status = StatusMap.Asleep
+      caster.status = {...StatusMap.Asleep}
 
       caster.status!['Rest'] = true
       return logHeal(caster, caster.totalHp)
@@ -5658,7 +5651,7 @@ export const Movepool: Movepool = {
     aoe: 'Self', recovery: true,
     flavor: 'The user lands for a hot second to recover some health.',
     onAfterMove: ({caster}) => {
-      const status = StatusMap['Grounded']
+      const status = {...StatusMap['Grounded']}
       status['Roost'] = true
       APPLY_TEMP_STATUS(caster, status)
       return logHeal(caster, caster.totalHp/2)
@@ -7665,3 +7658,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => Flinch(inp, 0.2),
   }
 }
+
+// Copies of moves and special moves
+Movepool['Double-Edge_Aerilate'] = {...Movepool['Double-Edge']}
+Movepool['Double-Edge_Aerilate'].type = 'Flying'

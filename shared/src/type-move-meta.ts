@@ -104,7 +104,6 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Dizzy Punch": { type: 'Normal', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The target is hit by an unexpected punch which might confuse them." },
    "Doom Desire": { type: 'Steel', attackKey: 'spAttack', power: 1.6, accuracy: 1, flavor: "The user foresees an attack of metallic light." },
    "Double-Edge": { type: 'Normal', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
-   "Double-Edge_Aerilate": { type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
    "Double Hit": { type: 'Normal', attackKey: 'attack', power: 1.15, accuracy: 0.9, flavor: "The user hits the target twice in quick succession." },
    "Double Kick": { type: 'Fighting', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user kicks the target twice in quick succession." },
    "Double Slap": { type: 'Normal', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user slaps the target's cheeks twice, insulting them." },
@@ -509,6 +508,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Yawn": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user looks drowsy. Their contagious yawn causes the target to also grow tired." },
    "Zap Cannon": { type: 'Electric', attackKey: 'spAttack', power: 1.4, accuracy: 0.5, flavor: "The user unleashes a devastating burst of power. The target becomes paralyzed." },
    "Zen Headbutt": { type: 'Psychic', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user tackles the target in a meditative strike. The target might flinch." },
+   "Double-Edge_Aerilate": { type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
 }
 
 export const SupportMoves: MoveId[] = [
@@ -773,7 +773,6 @@ export type MoveId =
   "Dizzy Punch" |
   "Doom Desire" |
   "Double-Edge" |
-  "Double-Edge_Aerilate" |
   "Double Hit" |
   "Double Kick" |
   "Double Slap" |
@@ -1183,4 +1182,5 @@ export type MoveId =
   "Wring Out" |
   "Yawn" |
   "Zap Cannon" |
-  "Zen Headbutt"
+  "Zen Headbutt" |
+  "Double-Edge_Aerilate"
