@@ -12,6 +12,10 @@ export class PagePokemonComponent {
   view: 'array' | 'map' = 'array'
   pokemon: [PokemonId, number][] = []
 
+  get isHome() {
+    return ['/', ''].includes(window.location.pathname)
+  }
+
   constructor(private firebase: FirebaseService) { }
 
   deduplicate() {

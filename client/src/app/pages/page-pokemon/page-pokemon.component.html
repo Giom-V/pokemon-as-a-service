@@ -1,4 +1,9 @@
-<collapsible-card>
+<collapsible-card *ngIf="isHome">
+  <span title>Recent News</span>
+  <ul>
+    <li>The Pokémon of the Week is <strong>Hoppip</strong>.</li>
+    <li>You may find some Pokémon originally from the Kalos region!</li>
+  </ul>
   Looking for the original web app? Check out
   <a href="https://legacy-pokemon-of-the-week.firebaseapp.com/">
     the earlier version
