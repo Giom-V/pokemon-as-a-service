@@ -1,31 +1,35 @@
+import { AfterViewInit } from '@angular/core';
 import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
+import { OVALCHARM } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 
-type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research'
+type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research' | 'release'
 
 @Component({
   selector: 'button-timers',
   templateUrl: './button-timers.component.html',
   styleUrls: ['./button-timers.component.css']
 })
-export class ButtonTimersComponent implements OnInit {
+export class ButtonTimersComponent implements OnInit, AfterViewInit {
   @ViewChild('dialog') dialog: ElementRef
+  hasEggCharm: boolean = false
   notify: boolean = false
   user?: Users.Doc
   notifications: Record<Timeable, boolean> = {
-    battle: false, daycare: false, privateDaycare: false, research: false,
+    battle: false, daycare: false, privateDaycare: false, research: false, release: false,
   }
   releaser?: any
 
   get timeUntil(): Record<Timeable, number> {
+    const privateDaycareTime = this.hasEggCharm ? 30 : 60
     return {
       battle: this.toUntil(60, this.user?.lastBattleStadiumDate, 'battle'),
       daycare: this.toUntil(60, this.user?.lastDayCareDate, 'daycare'),
-      privateDaycare: this.toUntil(60, this.user?.lastDayCareDate, 'privateDaycare'),
+      privateDaycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate, 'privateDaycare'),
       research: this.toUntil(60, this.user?.researchLastClaim, 'research'),
-      // release: this.toUntil(60, this.releaser?.releasedTime)
+      release: this.toUntil(60, this.releaser?.releasedTime, 'release'),
     }
   }
 
@@ -33,14 +37,21 @@ export class ButtonTimersComponent implements OnInit {
 
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
-      this.user = user
+      if (user) {
+        this.user = user
+        this.hasEggCharm = user.hiddenItemsFound.includes(OVALCHARM)
+      }
     })
     this.firebase.subscribeAuth().subscribe(user => {
-      if (!user) return
-      // this.firebase.dbListen(['users', user.user.uid, 'adventureLog', 'released'], (doc => {
-      //   this.releaser = doc.data()
-      // }))
+      if (!user || !user.user) return
+      this.firebase.dbListen(['users', user.user.uid, 'adventureLog', 'released'], (doc => {
+        this.releaser = doc.data()
+      }))
     })
+  }
+
+  ngAfterViewInit(): void {
+    this.notify = window.localStorage.getItem('button-timer.notify') === 'true'
   }
 
   toMinutes(ms: number) {
@@ -71,5 +82,11 @@ export class ButtonTimersComponent implements OnInit {
 
   close() {
     this.dialog.nativeElement.close()
+  }
+
+  updateNotify() {
+    window.requestAnimationFrame(() => {
+      window.localStorage.setItem('button-timer.notify', this.notify ? 'true' : 'false')
+    })
   }
 }

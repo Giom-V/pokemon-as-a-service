@@ -38,9 +38,19 @@
           {{timeUntil.research}} minutes
         </td>
       </tr>
+      <tr>
+        <td>
+          Release
+        </td>
+        <td>
+          {{timeUntil.release}} minutes
+        </td>
+      </tr>
     </tbody>
   </table>
-  <!-- <mat-slide-toggle [(ngModel)]="notify">Send Notifications</mat-slide-toggle> -->
+  <mat-slide-toggle [(ngModel)]="notify" (click)="updateNotify()">
+    Notify this browser (Keep tab open)
+  </mat-slide-toggle>
   <br>
   <button mat-button (click)="close()">Close</button>
 </dialog>
