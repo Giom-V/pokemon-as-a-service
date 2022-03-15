@@ -9,7 +9,7 @@ import * as Sprite from '../../../../../shared/src/sprites'
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { ItemId } from '../../../../../shared/src/type-item';
 import { ItemAvailability } from '../../../../../shared/src/items-availablity';
-import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_FILTER, MATCH_GTS, MATCH_REQS } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ElementRef } from '@angular/core';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -39,14 +39,6 @@ const KeyItems = {
     label: 'Devon Scope',
     badge: 'potw-item-devonscope',
   },
-  [L.RED_ORB]: {
-    label: 'Red Orb',
-    badge: 'potw-item-redorb'
-  },
-  [L.BLUE_ORB]: {
-    label: 'Blue Orb',
-    badge: 'potw-item-blueorb'
-  }
 }
 
 @Component({
@@ -58,6 +50,7 @@ export class PageBagComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
+  loaded: boolean = false
   bag: {
     balls: Item[]
     items: Item[]
@@ -89,6 +82,7 @@ export class PageBagComponent implements OnInit {
     name2: string
     species: PokemonId
   }
+  action: string
 
   constructor(
     private firebase: FirebaseService,
@@ -101,8 +95,10 @@ export class PageBagComponent implements OnInit {
       this.movesFr = this.links.templates!.moves
     })
     this.firebase.subscribeUser(user => {
-      if (user) {
+      if (user && !this.loaded) {
+        this.loaded = true
         // Reset our UI
+        // This will not auto-refresh
         this.bag = {
           balls: [],
           items: [],
@@ -126,7 +122,7 @@ export class PageBagComponent implements OnInit {
     
           if (items[key] && ITEMS[key]) {
             const {category, label, functional} = ITEMS[key]
-            const id = key.replace(/ /g, '-')
+            // const id = key.replace(/ /g, '-')
             this.bag[category].push({
               count,
               key,
@@ -167,7 +163,7 @@ export class PageBagComponent implements OnInit {
     console.log('Open a picker for', itemId)
     const filter = availability.filter.map(potw => Badge.fromLegacy(potw).toString())
     this.pokemon.usePredicate(x => {
-      const {match} = Badge.match(x, filter, MATCH_REQS)
+      const {match} = Badge.match(x, filter, MATCH_FILTER)
       return match
     })
     this.pokemon.open()
@@ -183,11 +179,18 @@ export class PageBagComponent implements OnInit {
               hours: new Date().getHours(),
             })
             this.itemUse = res.data
+            if (res.data.changeType === 'EVO') {
+              this.action = 'evolved'
+            } else if (res.data.changeType === 'FORM') {
+              this.action = 'changed'
+            }
             this.dialog.nativeElement!.showModal()
+            this.pokemon.reset()
           } catch (e: any) {
             this.snackbar.open(e.message, '', {duration: 5000})
           }
         } else {
+          this.pokemon.reset()
           this.snackbar.open('Need to only select one', '', {duration: 5000})
         }
         subscription.unsubscribe()

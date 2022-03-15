@@ -21,7 +21,7 @@ interface SelectionInternal {
 export class PickerPokemonComponent implements OnInit {
   @Input('multiple') multiple: string = 'false'
   readonly selection: Subject<PokemonId[]> = new Subject()
-  useCel = true
+  useCel = false /* true */
   entries: [PokemonId, number][] = []
   filteredEntries: [PokemonId, number][] = []
   filter?: string = ''
