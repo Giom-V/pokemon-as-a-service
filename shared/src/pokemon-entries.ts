@@ -3,6 +3,10 @@ import { Badge } from "./badge3"
 function pkmnSort(a: Badge, b: Badge) {
   if (a.id < b.id) return -1
   if (a.id > b.id) return 1
+  const aForm = a.personality.form || ''
+  const bForm = b.personality.form || ''
+  if (aForm < bForm) return -1
+  if (aForm > bForm) return 1
   if (a.personality.variant  !== undefined || b.personality.variant !== undefined ) {
     if (!a.personality.variant && b.personality.variant) return -1
     if (a.personality.variant && !b.personality.variant) return 1
