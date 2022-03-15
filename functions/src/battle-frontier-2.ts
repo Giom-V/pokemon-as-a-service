@@ -627,7 +627,9 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       if (moveType === caster.type1 || moveType === caster.type2) {
         stabMult = 1.5
       }
-      const multUnderTest = mult * move.power * move.accuracy * stabMult *
+      const accuracy = Math.max(move.accuracy, 1.01)
+      const power = Math.max(move.power, 5)
+      const multUnderTest = mult * power * accuracy * stabMult *
         ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
         ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
         ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
@@ -1391,11 +1393,11 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     })
   }
 
-  const prize: any | ItemId | undefined = (() => {
+  const prize: ItemId | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
       if (BATTLE_TIERS[tier].keyItemPrizes) {
         const filteredGifts = BATTLE_TIERS[tier].keyItemPrizes!.filter(gift =>
-          !hiddenItemsFound.includes(gift.giftId))
+          !hasItem(user, gift))
         if (filteredGifts.length > 0) {
           return filteredGifts[0]
         }
@@ -1426,11 +1428,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     // const userTransRef = await transaction.get<Users.Doc>(userRef._raw)
     const userTransRef = await transaction.get(userRef)
     const user = userTransRef.data() as Users.Doc
-    if (typeof prize !== 'string' && prize !== undefined) {
-      const {hiddenItemsFound} = user
-      hiddenItemsFound.push(prize.giftId)
-      await transaction.update(userTransRef.ref, { battleStadiumRecord, hiddenItemsFound })
-    } else if (typeof prize === 'string') {
+    if (typeof prize === 'string') {
       const {items} = user
       const netWorth = calculateNetWorth(user)
       // Improve prize output for newer users
@@ -1472,8 +1470,6 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
   const returnedPrize: string | undefined = (() => {
     if (typeof prize === 'string') {
       return prize
-    } else if (prize !== undefined) {
-      return prize.giftId
     }
     return undefined
   })()
@@ -1581,8 +1577,10 @@ exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()
+  const raids = await db.collection('raids').doc('record').get()
   response.status(200).send({
-    data: leaderboards.data()
+    data: leaderboards.data(),
+    raids: raids.data(),
   })
 })
 
