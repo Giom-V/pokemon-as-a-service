@@ -24,12 +24,14 @@
     You haven't found <strong>{{missingDowsing}} item(s).</strong>
   </span>
 
-  <h3>Key Items Found</h3>
-  <quest-medal *ngFor="let quest of keyItemQuests" [quest]="quest">
-  </quest-medal>
-
   <h3>Ditto Collector</h3>
   <quest-medal *ngFor="let quest of dittoQuests" [quest]="quest">
+  </quest-medal>
+</mat-card>
+
+<mat-card>
+  <h2>Key Item Quests</h2>
+  <quest-medal *ngFor="let quest of keyItemQuests" [quest]="quest">
   </quest-medal>
 </mat-card>
 
