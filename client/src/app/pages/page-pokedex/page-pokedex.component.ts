@@ -74,6 +74,7 @@ export class PagePokedexComponent implements OnInit {
     movedex: false,
     berrydex: false,
   }
+  loaded: boolean = false
 
   get registeredMoves() {
     return this.moves.filter(m => m.registered).length
@@ -90,7 +91,8 @@ export class PagePokedexComponent implements OnInit {
       this.variantsFr = this.links.templates!.variants
     })
     this.firebase.subscribeUser(async user => {
-      if (user) {
+      if (user && !this.loaded) {
+        this.loaded = true
         this.loadRegisteredDex() // Run in parallel
 
         this.living = regions.slice(1, 7).map(r => {
