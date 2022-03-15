@@ -15,7 +15,7 @@
   <ul>
     <li *ngFor="let item of notifications">
       <img src="{{notificationIcon[item.cat]}}" />
-      <a routerLink="{{item.link}}">
+      <a href="{{item.link}}">
         {{item.msg}}
       </a>
     </li>
