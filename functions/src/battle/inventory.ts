@@ -1548,87 +1548,87 @@ export const Inventory: Inventory = {
     },
   },
   abomasnowite: {
-    name: 'Sceptileite',
+    name: 'Abomasnowite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Abomasnow)
     },
   },
   aggronite: {
-    name: 'Sceptileite',
+    name: 'Aggronite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Aggron)
     },
   },
   audinoite: {
-    name: 'Sceptileite',
+    name: 'Audinoite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Audino)
     },
   },
   blazikenite: {
-    name: 'Sceptileite',
+    name: 'Blazikenite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Blaziken)
     },
   },
   galladeite: {
-    name: 'Sceptileite',
+    name: 'Galladeite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Gallade)
     },
   },
   garchompite: {
-    name: 'Sceptileite',
+    name: 'Garchompite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Garchomp)
     },
   },
-  glaliteite: {
-    name: 'Sceptileite',
+  glalieite: {
+    name: 'Glalieite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Glalie)
     },
   },
   latiasite: {
-    name: 'Sceptileite',
+    name: 'Latiasite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Latias)
     },
   },
   latiosite: {
-    name: 'Sceptileite',
+    name: 'Latiosite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Latios)
     },
   },
   lopunnyite: {
-    name: 'Sceptileite',
+    name: 'Lopunnyite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Lopunny)
     },
   },
-  metagross: {
-    name: 'Sceptileite',
+  metagrossite: {
+    name: 'Metagrossite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Metagross)
     },
   },
   sableyeite: {
-    name: 'Sceptileite',
+    name: 'Sableyeite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Sableye)
     },
   },
   salamenceite: {
-    name: 'Sceptileite',
+    name: 'Salamenceite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Salamence)
     },
   },
   swampertite: {
-    name: 'Sceptileite',
+    name: 'Swampertite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Sceptile)
+      return performMegaEvolution(caster, P.Swampert)
     },
   },
 }
