@@ -196,7 +196,8 @@ export class PageGtsComponent implements OnInit {
   refilter() {
     const pkmn = inflate(this.userPokemon)
     this.filterListings = this.publicListings.filter(listing => {
-      const matcher = Badge.match(listing.lookingForId, pkmn, MATCH_GTS)
+      const seekingMatch = Badge.match(listing.lookingForId, pkmn, MATCH_GTS)
+      const offerMatch = Badge.match(listing.speciesId, pkmn, MATCH_GTS)
       if (!!this.filter.offers &&
           !listing.lookingFor.toLowerCase().includes(this.filter.offers.toLowerCase())) {
         return false
@@ -214,13 +215,13 @@ export class PageGtsComponent implements OnInit {
           return false
         }
       }
-      if (this.filter.seekingYouHave && !matcher.match) {
+      if (this.filter.seekingYouHave && !seekingMatch.match) {
         return false
       }
-      if (this.filter.seekingDuplicates && matcher.count < 2) {
+      if (this.filter.seekingDuplicates && seekingMatch.count < 2) {
         return false
       }
-      if (this.filter.offeringNoHave && matcher.count > 0) {
+      if (this.filter.offeringNoHave && offerMatch.count > 0) {
         return false
       }
       if (this.filter.holdingItem && !listing.heldItem) {
