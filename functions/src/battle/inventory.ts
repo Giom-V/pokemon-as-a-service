@@ -1499,6 +1499,138 @@ export const Inventory: Inventory = {
       return performMegaEvolution(caster, P.Scizor)
     },
   },
+  beedrillite: {
+    name: 'Beedrillite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Beedrill)
+    },
+  },
+  pidgeotite: {
+    name: 'Pidgeotite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Pidgeot)
+    },
+  },
+  slowbroite: {
+    name: 'Slowbroite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Slowbro)
+    },
+  },
+  kangaskhanite: {
+    name: 'Kangaskhanite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Kangaskhan)
+    },
+  },
+  steelixite: {
+    name: 'Steelixite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Steelix)
+    },
+  },
+  houndoomite: {
+    name: 'Houndoomite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Houndoom)
+    },
+  },
+  tyranitarite: {
+    name: 'Tyranitarite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Tyranitar)
+    },
+  },
+  sceptileite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  abomasnowite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  aggronite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  audinoite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  blazikenite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  galladeite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  garchompite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  glaliteite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  latiasite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  latiosite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  lopunnyite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  metagross: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  sableyeite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  salamenceite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
+  swampertite: {
+    name: 'Sceptileite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sceptile)
+    },
+  },
 }
 
 // Add in all TM/TRs

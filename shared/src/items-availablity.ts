@@ -171,6 +171,38 @@ const RotomMap = (form?: PokemonForm) => {
   }
 }
 
+const DeoxysFilter = [
+  B2.Potw(P.Deoxys),
+  B2.Potw(P.Deoxys, {form: 'attack'}),
+  B2.Potw(P.Deoxys, {form: 'defense'}),
+  B2.Potw(P.Deoxys, {form: 'speed'}),
+]
+
+const DeoxysMap = (form?: PokemonForm) => {
+  return {
+    [B2.Potw(P.Deoxys)]: {
+      badge: B2.Potw(P.Deoxys, {form}),
+      changeForm: true,
+      noop: form === undefined,
+    },
+    [B2.Potw(P.Deoxys, {form: 'attack'})]: {
+      badge: B2.Potw(P.Deoxys, {form}),
+      changeForm: true,
+      noop: form === 'attack',
+    },
+    [B2.Potw(P.Deoxys, {form: 'defense'})]: {
+      badge: B2.Potw(P.Deoxys, {form}),
+      changeForm: true,
+      noop: form === 'defense',
+    },
+    [B2.Potw(P.Deoxys, {form: 'speed'})]: {
+      badge: B2.Potw(P.Deoxys, {form}),
+      changeForm: true,
+      noop: form === 'speed',
+    },
+  }
+}
+
 export function getPokemonLevel(level) {
   return Object.entries(datastore).filter(([, value]) => {
     if (value.levelAt !== undefined && value.levelAt <= level) {
@@ -469,6 +501,24 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     },
     usable: () => true,
     consumes: () => true,
+  },
+  rigidmeteorite: {
+    filter: DeoxysFilter,
+    pokemon: DeoxysMap('attack'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  sturdymeteorite: {
+    filter: DeoxysFilter,
+    pokemon: DeoxysMap('defense'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  smoothmeteorite: {
+    filter: DeoxysFilter,
+    pokemon: DeoxysMap('speed'),
+    usable: () => true,
+    consumes: () => false,
   },
   pomeg: {
     filter: friendshipList,
@@ -970,6 +1020,7 @@ export interface UseItemOutput {
    * Whether the provided item should be removed.
    */
   consumedItem: boolean
+  changeType: 'EVO' | 'FORM'
 }
 
 const locationSpecificPokemon: BadgeId[] = [
@@ -1017,7 +1068,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Magnezone
       return {
         consumedItem: true,
-        output: badge.toLegacyString()
+        output: badge.toLegacyString(),
+        changeType: 'EVO',
       }
     }
 
@@ -1026,6 +1078,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       return {
         consumedItem: true,
         output: badge.toLegacyString(),
+        changeType: 'EVO',
       }
     }
 
@@ -1034,6 +1087,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       return {
         consumedItem: true,
         output: badge.toLegacyString(),
+        changeType: 'EVO',
       }
     }
 
@@ -1042,6 +1096,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       return {
         consumedItem: true,
         output: badge.toLegacyString(),
+        changeType: 'EVO',
       }
     }
 
@@ -1092,7 +1147,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   }
   const response: UseItemOutput = {
     consumedItem: availability.consumes(badge),
-    output: badge.toLegacyString()
+    output: badge.toLegacyString(),
+    changeType: transform.changeForm ? 'FORM' : 'EVO'
   }
 
   if (badge.id === PI.Ninjask) {

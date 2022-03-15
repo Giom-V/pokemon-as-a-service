@@ -520,6 +520,7 @@ export type ItemId =
   'pokemonboxlink' |
   'redorb' |
   'blueorb' |
+  'obsidianmeteorite' |
   'rigidmeteorite' |
   'sturdymeteorite' |
   'smoothmeteorite' |
@@ -555,9 +556,9 @@ export type ItemId =
   'manectricite' |
   'banetteite' |
   'absolite' |
-  'glaliteite' |
+  'glalieite' |
   'salamenceite' |
-  'metagross' |
+  'metagrossite' |
   'latiosite' |
   'latiasite' |
   'lopunnyite' |
@@ -723,9 +724,9 @@ export type MegaStoneId =
   'manectricite' |
   'banetteite' |
   'absolite' |
-  'glaliteite' |
+  'glalieite' |
   'salamenceite' |
-  'metagross' |
+  'metagrossite' |
   'latiosite' |
   'latiasite' |
   'lopunnyite' |
@@ -929,9 +930,9 @@ export type BattleItemId =
   'manectricite' |
   'banetteite' |
   'absolite' |
-  'glaliteite' |
+  'glalieite' |
   'salamenceite' |
-  'metagross' |
+  'metagrossite' |
   'latiosite' |
   'latiasite' |
   'lopunnyite' |

@@ -2198,6 +2198,11 @@ const ITEMS_KEY: ItemList = {
     description: 'An orb that sounds vaguely like the ocean.',
     battle: true, daycare: false, buy: 0, sell: 0,
   },
+  obsidianmeteorite: {
+    label: 'Obsidian Meteorite', category: 'key',
+    description: 'A rare piece of space rock. Other than that (which itself is significant) it is rather normal.',
+    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+  },
   rigidmeteorite: {
     label: 'Rigid Meteorite', category: 'key',
     description: 'A chipped piece of a space rock. It encourages strength when held by a certain Pokémon.',
@@ -2261,9 +2266,9 @@ const ITEMS_MEGA: ItemList = {
   manectricite: genMegaStone(P.Manectric),
   banetteite: genMegaStone(P.Banette),
   absolite: genMegaStone(P.Absol),
-  glaliteite: genMegaStone(P.Glalie),
+  glalieite: genMegaStone(P.Glalie),
   salamenceite: genMegaStone(P.Salamence),
-  metagross: genMegaStone(P.Metagross),
+  metagrossite: genMegaStone(P.Metagross),
   latiosite: genMegaStone(P.Latios),
   latiasite: genMegaStone(P.Latias),
   lopunnyite: genMegaStone(P.Lopunny),
