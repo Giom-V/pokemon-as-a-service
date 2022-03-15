@@ -83,7 +83,7 @@ export class PageFarmComponent implements OnInit {
   async plant(index: number) {
     this.items!.open()
     this.items!.filter('berry')
-    this.items!.events.subscribe(async e => {
+    const subscription = this.items!.events.subscribe(async e => {
       if (e === 'CLOSE') {
         if (this.items!._selection.length) {
           const berry = this.items!._selection[0].item
@@ -106,7 +106,7 @@ export class PageFarmComponent implements OnInit {
           }
         }
       }
-      this.items!.events.unsubscribe()
+      subscription.unsubscribe()
     })
   }
 
