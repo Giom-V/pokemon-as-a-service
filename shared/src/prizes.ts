@@ -199,6 +199,11 @@ export const FOSSILS: ItemId[] = [
   'coverfossil', 'plumefossil',
 ]
 
+export const EVO_STONES: ItemId[] = [
+  'everstone', 'thunderstone', 'firestone', 'waterstone', 'leafstone',
+  'sunstone', 'moonstone', 'ovalstone',
+]
+
 /**
  * Pattern:
  *   Wins = Wins(T-1) + X

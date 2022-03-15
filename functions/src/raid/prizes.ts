@@ -68,7 +68,7 @@ export const potentialPrizes: ItemId[][] = [
   ],
   /* 9-Star */
   [
-    ...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.FOSSILS,
+    ...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.FOSSILS, ...Prizes.EVO_STONES,
     ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
     ...Prizes.TRS_BW,
     ...Prizes.RAIDS_3,
