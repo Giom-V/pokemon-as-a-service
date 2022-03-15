@@ -12,7 +12,7 @@
     "serve:firebase": "polymer build && firebase serve",
     "build": "yarn build:hosting && yarn build:functions",
     "build:gen": "bash gen.sh",
-    "build:hosting": "polymer build",
+    "build:hosting": "polymer build && cd client && yarn build",
     "build:functions": "cd functions/ && yarn build",
     "lint": "polymer lint",
     "test": "exit 0",

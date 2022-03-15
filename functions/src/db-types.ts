@@ -5,6 +5,7 @@ import { BadgeId } from '../../shared/src/pokemon/types';
 import { Tier } from "../../shared/src/battle-tiers"
 import { LocationId } from "../../shared/src/type-location";
 import { TPokemon } from "../../shared/src/badge-inflate";
+import { BerryPlot } from "../../shared/src/farming";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -474,24 +475,4 @@ export interface Notification {
   link: string
   timestamp: number
   cat: NotificationType
-}
-
-/**
- * @deprecated
- */
-export type BasicBerryPlot = {
-  /**
-   * Timestamp when berry was planted.
-   */
-  [berry in ItemId]?: number
-}
-
-/**
- * @deprecated
- */
-export type BerryPlot = BasicBerryPlot & {
-  /**
-   * Item ID for attached fertilizer, if applicable.
-   */
-  fertilizer?: ItemId
 }

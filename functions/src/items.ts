@@ -12,7 +12,6 @@ import { salamander } from './salamander';
 import { addPokemon, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { ITEMS } from '../../shared/src/items-list';
 import { MoveId } from '../../shared/src/type-move';
-import { getAllPokemon } from '../../shared/src/badge-inflate';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -82,7 +81,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
     throw new functions.https.HttpsError('invalid-argument', 'Item does not exist');
   }
 
-  const {currentBadge} = await db.runTransaction(async t => {
+  const {currentBadge, changeType} = await db.runTransaction(async t => {
     const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
@@ -129,7 +128,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
         currentBadges: user.currentBadges,
         pokemon: user.pokemon,
       })
-      return { currentBadge: res.output }
+      return { currentBadge: res.output, changeType: res.changeType }
     } catch (e) {
       throw new functions.https.HttpsError('failed-precondition', e)
     }
@@ -170,6 +169,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
     species: Badge.fromLegacy(currentBadge).toString(),
     name1,
     name2,
+    changeType,
     html: `Congratulations! Your ${name1} has evolved into ${name2}!` +
       `<br><img src="${Sprite.pkmn(currentBadge)}" />`,
   }

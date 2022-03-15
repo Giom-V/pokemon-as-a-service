@@ -140,7 +140,7 @@ interface DaycareParams {
   isPrivate: boolean
 }
 
-exports.daycare = functions.https.onCall(async (data: DaycareParams, context) => {
+export const daycare = functions.https.onCall(async (data: DaycareParams, context) => {
   const userId = context.auth!.uid;
   if (!data) {
     throw new functions.https.HttpsError('not-found',

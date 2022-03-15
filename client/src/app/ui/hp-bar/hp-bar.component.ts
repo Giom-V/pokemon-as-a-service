@@ -37,6 +37,5 @@ export class HpBarComponent implements AfterViewInit, OnChanges {
     } else {
       this.inner!.nativeElement.style.backgroundColor = 'orange'
     }
-    console.log('hpbar', this.hp, this.width, innerWidth)
   }
 }
