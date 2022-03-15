@@ -1,7 +1,7 @@
 import config from './firebase.config'
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference, Query, DocumentData, DocumentSnapshot, QuerySnapshot } from 'firebase/firestore'
+import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference, Query, DocumentData, DocumentSnapshot, QuerySnapshot, query, where, WhereFilterOp, getDocs, collection, limit } from 'firebase/firestore'
 import {getAuth, Auth, User, signOut, GoogleAuthProvider, signInWithPopup, onAuthStateChanged} from 'firebase/auth'
 import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
@@ -14,12 +14,19 @@ interface AuthData {
 
 type Snapshot = (snapshot: DocumentSnapshot<DocumentData>) => void
 
+type QueryCallback = (snapshot: QuerySnapshot<DocumentData>) => void
+
+interface Querying {
+  ops: [string, WhereFilterOp, any][]
+  max?: number
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class FirebaseService {
   private db?: Firestore
-  private firestore?: Firestore
+  private _firestore?: Firestore
   private userData?: Users.Doc
   private userSubject: Subject<Users.Doc> = new Subject()
   
@@ -27,16 +34,16 @@ export class FirebaseService {
   private user?: User | null
   private authSubject: Subject<AuthData> = new Subject()
 
-  private functions?: Functions
+  private _functions?: Functions
 
   constructor(private debug: DebugService) {}
 
   init() {
     initializeApp(config)
     this.db = getFirestore()
-    this.firestore = getFirestore()
+    this._firestore = getFirestore()
     this.initializeAuth()
-    this.functions = getFunctions()
+    this._functions = getFunctions()
     console.log('App initialized')
   }
 
@@ -106,7 +113,7 @@ export class FirebaseService {
   }
 
   async exec<T = any, U = any>(rpc: string, data: T = undefined, rpcParams: HttpsCallableOptions = {}): Promise<HttpsCallableResult<U>> {
-    const caller = httpsCallable(this.functions!, rpc, rpcParams)
+    const caller = httpsCallable(this._functions!, rpc, rpcParams)
     return (await caller(data)) as unknown as HttpsCallableResult<U>
   }
 
@@ -123,7 +130,47 @@ export class FirebaseService {
     })
   }
 
+  async dbSearch(path: string, conditions: Querying, callback: QueryCallback) {
+    const ref = collection(this.db!, path)
+    const {ops, max} = conditions
+    const wheres = ops.map(op => where(op[0], op[1], op[2]))
+    const q = (() => {
+      if (max !== undefined) {
+        return query(ref, ...wheres, limit(max))
+      } else {
+        return query(ref, ...wheres)
+      }
+    })()
+    const snapshot = await getDocs(q)
+     
+    return callback(snapshot)
+  }
+
   getUid() {
     return this.auth.currentUser.uid
+  }
+
+  /* For scripting compat */
+  functions() {
+    return {
+      httpsCallable: (name) => {
+        return (args) => this.exec(name, args)
+      }
+    }
+  }
+  
+  firestore() {
+    return {
+      collection: (collection) => {
+        return {
+          doc: (doc) => {
+            return {
+              get: () => this.dbGet([collection, doc]).then(result => {return {data: () => result}}),
+              onSnapshot: (callback) => this.dbListen([collection, doc], callback)
+            }
+          }
+        }
+      }
+    }
   }
 }
