@@ -1070,10 +1070,13 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-152',
   title: 'Chonkorita',
   condition: ({pokemon}) => {
-    return Object.entries(pokemon)
+    const map = Object.entries(pokemon)
       .filter(([key, _]) => new Badge(key).id === I.Chikorita)
       .map(([_, value]) => value)
-      .reduce((prev, curr) => prev + curr)
+    if (map) {
+      return map.reduce((prev, curr) => prev + curr)
+    }
+    return 0
   },
   hints: [{
     description: 'Collect 255 Chikorita',
@@ -1097,10 +1100,13 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-157  ',
   title: 'Space Typhlosion',
   condition: ({pokemon}) => {
-    return Object.entries(pokemon)
+    const map = Object.entries(pokemon)
     .filter(([key, _]) => new Badge(key).id === I.Typhlosion)
     .map(([_, value]) => value)
-    .reduce((prev, curr) => prev + curr)
+    if (map) {
+      return map.reduce((prev, curr) => prev + curr)
+    }
+    return 0
   },
   hints: [{
     description: 'Catch 10 Typhlosion',
@@ -1111,10 +1117,13 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'mothim-female',
   title: 'Female Mothim',
   condition: ({pokemon}) => {
-    return Object.entries(pokemon)
+    const map = Object.entries(pokemon)
     .filter(([key, _]) => [I.Burmy, I.Wormadam, I.Mothim].includes(new Badge(key).id))
     .map(([_, value]) => value)
-    .reduce((prev, curr) => prev + curr)
+    if (map) {
+      return map.reduce((prev, curr) => prev + curr)
+    }
+    return 0
   },
   hints: [{
     description: 'Collect 10 Burmy, Wormadam, or Mothim',
@@ -1129,10 +1138,13 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'space-kyurem',
   title: 'Negative Space Kyurem (Placeholder)',
   condition: ({pokemon}) => {
-    return Object.entries(pokemon)
+    const map = Object.entries(pokemon)
     .filter(([key, _]) => new Badge(key).id === I.Kyurem)
     .map(([_, value]) => value)
-    .reduce((prev, curr) => prev + curr)
+    if (map) {
+      return map.reduce((prev, curr) => prev + curr)
+    }
+    return 0
   },
   hints: [{
     description: 'Catch Kyurem',
