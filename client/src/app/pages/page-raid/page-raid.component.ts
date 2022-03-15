@@ -50,8 +50,8 @@ interface Raid {
 
 interface ListedRaid {
   rating: number
-  title: string
-  boss: BadgeId
+  title?: string
+  boss: PokemonId
   id: string
   reason?: string
   players: number
@@ -140,6 +140,8 @@ export class PageRaidComponent implements OnInit {
   passDebt?: number
   wishingpiece?: number
   needToBuyRaidPass = false
+  playerIsReady = false
+  stats: number[][]
 
   wishId?: BadgeId
   validRaids: ValidRaid[] = []
@@ -197,6 +199,26 @@ export class PageRaidComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.firebase.subscribeUser(user => {
+      this.user = user
+    })
+
+    if (this.raidId) {
+      this.listenToRaid()
+    }
+
+    this.firebase.subscribeAuth().subscribe(user => {
+      if (user && this.publicRaids.length === 0) {
+        this.populateRaidsList()
+      }
+    })
+
+    if (!this.raidId) {
+      this.loadStats() // Is async
+    }
+  }
+
+  listenToRaid() {
     this.firebase.dbListen(['raids', this.raidId], (doc => {
       if (!doc.exists()) {
         this.raidBadId = true
@@ -255,7 +277,7 @@ export class PageRaidComponent implements OnInit {
 
         // Check room capacity
         this.raidFull = false
-        const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4][data.rating]
+        const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4, 4][data.rating]
         if (!data.players[uid] &&
           data.host !== uid &&
           Object.values(data.players).length > capacity - 1) {
@@ -289,8 +311,10 @@ export class PageRaidComponent implements OnInit {
 
         if (data.prizes) {
           this.prizes = data.prizes[uid]
-          if (this.prizes.includes('Prize allocation failed' as ItemId)) {
+          if (this.prizes.filter(p => p.startsWith('Prize allocation failed')).length) {
             this.needClaim = true
+          } else {
+            this.needClaim = false
           }
         } else {
           this.prizes = undefined
@@ -301,9 +325,59 @@ export class PageRaidComponent implements OnInit {
         console.warn('Raid has expired')
       }
     }))
+  }
 
-    this.firebase.subscribeUser(user => {
-      this.user = user
+  async populateRaidsList() {
+    await this.firebase.dbSearch('raids', {
+      ops: [
+        ['host', '==', this.firebase.getUid()],
+        ['state', '==', 0]
+      ],
+      max: 10,
+    }, res => {
+      if (!res.empty) {
+        this.myRaids = res.docs.map(doc => {
+          const data = doc.data()
+          const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4, 4][data.rating]
+          return {
+            id: doc.id,
+            url: `/raids?${doc.id}`,
+            boss: Badge.fromLegacy(data.boss).toString(),
+            rating: data.rating,
+            players: Object.keys(data.players).length,
+            playerMax: capacity,
+          }
+        })
+      }
+    })
+
+    // Get public raids
+    
+    const publicSearch = await this.firebase.dbGet(['raids', '_public'])
+    this.publicRaids = publicSearch.list.map(data => {
+      return {
+        url: `/raids?${data.id}`,
+        id: data.id,
+        boss: Badge.fromLegacy(data.boss).toString(),
+        rating: data.rating,
+      }
+    }).sort((a, b) => {
+      if (a.boss === b.boss) {
+        return a.rating - b.rating
+      }
+      return a.boss > b.boss ? 1 : -1 // Sort by ID
+    })
+
+    // Get joined raids
+    const raidList = await this.firebase.exec('raid_list')
+    this.joinedRaids = raidList.data.map(data => {
+      return {
+        url: `/raids?${data.id}`,
+        id: data.id,
+        boss: Badge.fromLegacy(data.boss).toString(),
+        rating: data.rating,
+        reason: data.reason,
+      }
     })
   }
 
@@ -417,7 +491,7 @@ export class PageRaidComponent implements OnInit {
     try {
       await this.firebase.exec('raid_select', {
         raidId: this.raidId,
-        ready: false,
+        ready: this.playerIsReady,
         item: this.items._selection[0].item ?? null,
         species: this.pokemon._selection[0].species
       })
@@ -489,9 +563,10 @@ export class PageRaidComponent implements OnInit {
 
   async claimPrizes() {
     try {
-      await this.firebase.exec('raid_claim', {
+      const res = await this.firebase.exec('raid_claim', {
         raidId: this.raidId
       })
+      this.snackbar.open(`You received ${res.data.prizes.length} items!`, '', {duration: 3000})
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
     }
@@ -530,5 +605,27 @@ export class PageRaidComponent implements OnInit {
     } finally {
       this.closeBosses()
     }
+  }
+
+  async loadStats() {
+    const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_stadium_leaderboard', {
+      method: 'GET',
+    })
+    const json = await res.json()
+    this.stats = json.raids
+  }
+
+  /**
+   * Calculates an imperfect average of win success.
+   * @param star Raid difficulty.
+   */
+  avgRatio(star: number) {
+    if (!this.stats) return 0
+    const ratioByPlayers = this.stats[star]
+    if (ratioByPlayers?.length) {
+      const sum = ratioByPlayers.reduce((p, c) => p + c)
+      return Math.floor(100 * sum/ratioByPlayers.length)
+    }
+    return 0
   }
 }

@@ -96,6 +96,39 @@
   </button>
   </collapsible-card>
 
+<collapsible-card *ngIf="!raid">
+  <span title>Raid Success Stats</span>
+  <small>Calculated over the past week</small>
+  <table>
+    <thead>
+      <tr>
+        <td>1-Star</td>
+        <td>2-Star</td>
+        <td>3-Star</td>
+        <td>4-Star</td>
+        <td>5-Star</td>
+        <td>6-Star</td>
+        <td>Tiny Raid</td>
+        <td>Expert Raid</td>
+        <td>Grand Underground Raid</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{avgRatio(1)}}%</td>
+        <td>{{avgRatio(2)}}%</td>
+        <td>{{avgRatio(3)}}%</td>
+        <td>{{avgRatio(4)}}%</td>
+        <td>{{avgRatio(5)}}%</td>
+        <td>{{avgRatio(6)}}%</td>
+        <td>{{avgRatio(7)}}%</td>
+        <td>{{avgRatio(8)}}%</td>
+        <td>{{avgRatio(9)}}%</td>
+      </tr>
+    </tbody>
+  </table>
+</collapsible-card>
+
 <collapsible-card id="raid-list-card" *ngIf="!raid">
   <span title>Active Raids</span>
   <div id="my-raids" *ngIf="myRaids">
@@ -105,7 +138,8 @@
         <a class="raid"
             href="/raids?{{item.id}}">
           Versus
-          <img src="{{item.boss}}" class="classified small" />
+          <sprite-pokemon badge="{{item.boss}}" class="classified small">
+          </sprite-pokemon>
         </a>
         &emsp;
         {{item.rating}} ☆
@@ -123,7 +157,8 @@
         <a class="raid"
             href="/raids?{{item.id}}">
           Versus
-          <img src="{{item.boss}}" class="classified small" />
+          <sprite-pokemon badge="{{item.boss}}" class="classified small">
+          </sprite-pokemon>
         </a>
         &emsp;
         {{item.rating}} ☆
@@ -135,16 +170,17 @@
   </div>
 
   <div id="public-raids" *ngIf="publicRaids">
-    <h3>Public raids (BETA)</h3>
+    <h3>Public raids</h3>
+    <small>There are {{publicRaids.length}} public raids.</small>
+    <br>
     <ul id="public-raids-list">
       <li *ngFor="let item of publicRaids">
         <a class="raid"
             href="/raids?{{item.id}}">
           Versus
-          <img src="{{item.boss}}"
-            alt="{{item.title}}"
-            title="{{item.title}}"
-            class="classified small" />
+          <sprite-pokemon badge="{{item.boss}}"
+            class="classified small">
+          </sprite-pokemon>
         </a>
         &emsp;
         {{item.rating}} ☆
@@ -258,7 +294,7 @@
     <pokemon-dialog #pokemon></pokemon-dialog>
     <button mat-button raised (click)="openItems()">Select Item</button>
     <dialog-items #items></dialog-items>
-    <mat-slide-toggle id="ready">Ready</mat-slide-toggle>
+    <mat-slide-toggle id="ready" [(ngModel)]="playerIsReady">Ready</mat-slide-toggle>
     <button mat-button raised id="raid-select" (click)="select()">Select</button><br>
   </div>
   <br><span id="picker-msg"></span>
@@ -293,10 +329,12 @@
   <div id="match-prize" *ngIf="prizes" class="{{resultClass}}">
     <strong>You Won</strong>
     <br>
-    <li *ngFor="let prize of prizes">
-      <sprite-item item="{{prize}}"></sprite-item>
-      {{ITEMS[prize].label}}
-    </li>
+    <div *ngIf="!needClaim">
+      <li *ngFor="let prize of prizes">
+        <sprite-item item="{{prize}}"></sprite-item>
+        {{ITEMS[prize].label}}
+      </li>
+    </div>
     <button mat-button *ngIf="needClaim" (click)="claimPrizes()">
       Claim Prizes
     </button>
