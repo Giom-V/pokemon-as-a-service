@@ -191,7 +191,7 @@ export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer?: 
     const timeDiff = fertilizerGrowth[fertilizer || 'oran']!(berryMeta.growTime * HOUR)
     return timeDiff + harvestTime
   }
-  return harvestTime
+  return harvestTime + berryMeta.growTime * HOUR
 }
 
 export function isBerryHarvestable(berry: ItemId, harvestTime: number, fertilizer?: ItemId) {
@@ -243,7 +243,7 @@ export function getYield(berry: Berry, fertilizer?: FertilizerId) {
   if (fertilizer) {
     return Math.floor(fertilizerYield[fertilizer]!(count))
   }
-  return count
+  return Math.floor(count)
 }
 
 // =1/A2*POW(2,(A2-10)/10)

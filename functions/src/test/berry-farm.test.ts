@@ -50,9 +50,27 @@ test('Check encounter rate', t => {
 
 test('Berry yield makes sense', t => {
   const pomeg = ITEMS.pomeg as Berry
-  const byield = F.getYield(pomeg)
-  t.true(byield >= pomeg.yield.min)
-  t.true(byield <= pomeg.yield.max)
+  const pomegYield = F.getYield(pomeg)
+  t.true(pomegYield >= pomeg.yield.min)
+  t.true(pomegYield <= pomeg.yield.max)
+  t.true(pomegYield === Math.floor(pomegYield), `Yield is not a whole number: ${pomegYield}`)
+
+  const oran = ITEMS.oran as Berry
+  const oranYield = F.getYield(oran, 'stablemulch')
+  t.true(oranYield >= oran.yield.min)
+  t.true(oranYield <= oran.yield.max)
+  t.true(oranYield === Math.floor(oranYield), `Yield is not a whole number: ${oranYield}`)
+})
+
+test('Berry harvest time makes sense', t => {
+  const testStart = Date.now()
+  const HOUR = 1000 * 60 * 60
+  const pomegTime = F.getHarvestTime('pomeg', testStart)
+  t.not(pomegTime, testStart, 'The harvest time should not be the same as when we started!')
+  t.is(pomegTime, testStart + 48 * HOUR)
+
+  const oranTime = F.getHarvestTime('oran', testStart, 'boostmulch')
+  t.is(oranTime, testStart + 36 * HOUR - 24 * HOUR)
 })
 
 test('isEmptyPlot', t => {
