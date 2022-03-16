@@ -2259,6 +2259,7 @@ const ITEMS_MEGA: ItemList = {
   sceptileite: genMegaStone(P.Sceptile),
   blazikenite: genMegaStone(P.Blaziken),
   swampertite: genMegaStone(P.Swampert),
+  gardevoirite: genMegaStone(P.Gardevoir),
   aggronite: genMegaStone(P.Aggron),
   sableyeite: genMegaStone(P.Sableye),
   mawileite: genMegaStone(P.Mawile),
