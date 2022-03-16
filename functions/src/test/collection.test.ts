@@ -146,43 +146,42 @@ test('Unova', t => {
   t.deepEqual(addIf(P.Snivy, {other: haveStone}, p), [P.Snivy, P.Snivy])
 })
 
+test('Kalos', t => {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
+    eggs: [],
+    hiddenItemsFound: [],
+    items: {
+      darkstone: 1,
+      venusaurite: 1,
+      blastoiseite: 0,
+    },
+    lastPokeball: 0,
+    ldap: 'nobody',
+    battleBoxRecord: [],
+  }
+  const location = Globe['US-BLD'] // Boulder is Mountainous
+  const p = {user: userDoc as Users.Doc, location}
+  t.deepEqual(addIf(P.Chespin, {item: ['venusaurite']}, p), [P.Chespin, P.Chespin])
+  t.deepEqual(addIf(P.Fennekin, {item: ['charizarditex']}, p), [])
+  t.deepEqual(addIf(P.Froakie, {item: ['blastoiseite']}, p), [])
+})
+
 test('Release Pokemon', t => {
-  const bulbasaur = Pokemon(I.Bulbasaur)
-  const venusaur = Pokemon(I.Venusaur)
   const raichu = Pokemon(I.Raichu)
 
   const userDoc: Users.Doc = {
     ...defaultValues,
-    currentBadges: [
-      'potw-245-shiny' as BadgeId,
-      'potw-026' as BadgeId,
-      'potw-026' as BadgeId,
-    ],
     pokemon: {
       ['1#Yf_4' as BadgeId]: 3,
       ['3#Yf_4' as BadgeId]: 3,
       ['5#Yf_4' as BadgeId]: 3,
     }
   }
-  t.true(hasPokemon(userDoc, raichu))
-
-  // Remove Raichu
-  const items = genReleaseItems(userDoc, ['potw-026' as PokemonId, 'potw-026' as PokemonId])
-  t.deepEqual(items, ['greatball', 'greatball'])
-  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
-  t.deepEqual(userDoc.pokemon, {
-    ['1#Yf_4' as BadgeId]: 3,
-    ['3#Yf_4' as BadgeId]: 3,
-    ['5#Yf_4' as BadgeId]: 3,
-  })
-  t.deepEqual(userDoc.items, {
-    greatball: 2,
-  })
 
   // Remove Bulb
   const items2 = genReleaseItems(userDoc, ['potw-001' as PokemonId])
   t.deepEqual(items2, ['pokeball'])
-  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
     ['1#Yf_4' as BadgeId]: 2,
     ['3#Yf_4' as BadgeId]: 3,
@@ -190,13 +189,11 @@ test('Release Pokemon', t => {
   })
   t.deepEqual(userDoc.items, {
     pokeball: 1,
-    greatball: 2,
   })
 
   // Remove Venus
   const items3 = genReleaseItems(userDoc, ['potw-003' as PokemonId, 'potw-003' as PokemonId])
   t.deepEqual(items3, ['ultraball', 'ultraball'])
-  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
     ['1#Yf_4' as BadgeId]: 2,
     ['3#Yf_4' as BadgeId]: 1,
@@ -204,7 +201,6 @@ test('Release Pokemon', t => {
   })
   t.deepEqual(userDoc.items, {
     pokeball: 1,
-    greatball: 2,
     ultraball: 2,
   })
 })

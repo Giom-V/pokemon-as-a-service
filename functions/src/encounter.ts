@@ -116,7 +116,7 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
       }
       if (opts.item) {
         for (const item of opts.item) {
-          if (params.user[item] === undefined || params.user[item] <= 0) {
+          if (params.user.items[item] === undefined || params.user.items[item]! <= 0) {
             return false
           }
         }
