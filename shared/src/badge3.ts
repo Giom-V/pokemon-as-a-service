@@ -127,7 +127,7 @@ export function fromPersonality(personality: Personality, id: number): string {
   return toBase64((byte1 + byte2 + byte3 + byte4).toUpperCase())
 }
 
-type Tag = 'FAVORITE' | 'BUDDY' | 'BATTLE' |
+export type Tag = 'FAVORITE' | 'BUDDY' | 'BATTLE' |
   'RELEASE' | 'TRADE' | 'BREED'
 
 // Once this is in production, these tags need to be fixed. They can change
