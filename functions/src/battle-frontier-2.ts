@@ -30,6 +30,7 @@ import { StatusMap } from './battle/status'
 import { Rules } from '../../shared/src/battle-tiers'
 import { ITEMS } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
+import { raidBattleSettings } from './battle-raid.utils'
 
 class CriticalHit extends Log {
   crit: boolean
@@ -167,12 +168,10 @@ export function attack(params: AttackParams): Log {
     log.push(field.terrain.onCasterMove?.(caster, target, move))
   }
   if (caster.status) {
-    caster.status.turnsActive++
     log.push(caster.status.onTurnStart?.(caster.status, caster, move))
   }
   if (caster.conditions) {
     caster.conditions.forEach(condition => {
-      condition.turnsActive++
       log.push(condition.onTurnStart?.(condition, caster, move))
     })
   }
@@ -273,15 +272,17 @@ export function attack(params: AttackParams): Log {
     })
   } else {
     // Damage-dealing move
-    // Reset fields
-    const effect = effectArray.splice(0, 1)[0]
-    move.accuracy = effect.accuracy
-    move.failed = effect.failed
-    const many = targetList.filter(t => t).length > 1
     // Adjust move power based on the number of targets
-    move.power /= targetList.length
-    move.power *= (targetList.length > 1 ? 1.2 : 1)
-    targetList.forEach(target => {
+    const many = targetList.filter(t => t).length > 1
+    if (many) {
+      move.power /= targetList.length
+      move.power *= (targetList.length > 1 ? 1.2 : 1)
+    }
+    targetList.forEach((target) => {
+      const effect = effectArray.splice(0, 1)[0]
+      // Reset fields, recalculated for every target.
+      move.accuracy = effect.accuracy
+      move.failed = effect.failed
       if (!target) return // This target is undefined
       moveInput.target = target
       // Check accuracy
@@ -356,13 +357,13 @@ export function attack(params: AttackParams): Log {
       log.push(move.onAfterMove?.(moveInput))
       // TODO: Will this be a problem for certain ally moves?
       if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
-        log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
+        log.push(casterItem.onAfterCasterMove(moveInput, caster.heldItemConsumed, adjustedDmg))
       }
       if (field.terrain) {
         log.push(field.terrain.onAfterCasterMove?.(caster, target, move))
       }
       if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove && !field.magicRoom) {
-        log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
+        log.push(targetItem.onAfterTargetMove(moveInput, target.heldItemConsumed, adjustedDmg))
       }
       if (target.conditions) {
         target.conditions.forEach(condition => {
@@ -457,7 +458,7 @@ class MoveSelection extends Log {
   target: Pokemon
 }
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
-function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: Prefix, turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
+export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: Prefix, turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
     MoveSelection {
   const log = new MoveSelection()
   log.move = Movepool.Noop
@@ -627,8 +628,8 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       if (moveType === caster.type1 || moveType === caster.type2) {
         stabMult = 1.5
       }
-      const accuracy = Math.max(move.accuracy, 1.01)
-      const power = Math.max(move.power, 5)
+      const accuracy = Math.min(move.accuracy, 1.01)
+      const power = Math.min(move.power, 5)
       const multUnderTest = mult * power * accuracy * stabMult *
         ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
         ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
@@ -708,6 +709,17 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   // Perform move selection first
   battlers.forEach(caster => {
+    // Increment turns active
+    if (caster.status) {
+      caster.status.turnsActive++
+    }
+    if (caster.conditions) {
+      caster.conditions.forEach(condition => {
+        condition.turnsActive++
+      })
+    }
+
+    // Perform move selection
     caster['field'] = field
     if (players.includes(caster)) {
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, field, options)) as MoveSelection
@@ -1623,9 +1635,9 @@ async function raidStats() {
   })
 
   const ratio: number[][] = [[]]
-  for (let i = 0; i <= 5; i++) {
-    ratio[i] = []
-    for (let j = 0; j <= 21; j++) {
+  for (let i = 0; i <= raidBattleSettings.length; i++) {
+    ratio[i] = Array(24).fill(1) // Load '1' by default even if not correct
+    for (let j = 0; j <= 24; j++) {
       if (wins[i][j] && !losses[i][j]) {
         ratio[i][j] = 1
       } else if (losses[i][j] && !wins[i][j]) {
