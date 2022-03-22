@@ -15,6 +15,7 @@ import {PokemonForm} from './../../shared/src/pokemon/types'
 import { optionallyRecycle } from './recycler';
 import * as B3 from './../../shared/src/badge3'
 import { getAllPokemon } from '../../shared/src/badge-inflate';
+import { get } from '../../shared/src/pokemon';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -100,7 +101,7 @@ async function syncBadgesToSheet(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, pokedex, settings} = doc.data()
+      const {ldap, pokedex, settings} = doc.data() as Users.Doc
       const pokemon = getAllPokemon(doc.data() as Users.Doc)
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
@@ -124,7 +125,15 @@ async function syncBadgesToSheet(auth) {
         const badge = new TeamsBadge(badgeId)
         badge.gender = '' // No gender badges?
         if (validBadges.includes(badge.toSprite())) {
-          ldapList.add(badge.toSprite())
+          if (settings.teamsSync === 'ALL' || settings.teamsSync === undefined) {
+            ldapList.add(badge.toSprite())
+          } else if (settings.teamsSync == 'SHINY' && badge.shiny) {
+            ldapList.add(badge.toSprite())
+          } else if (settings.teamsSync === 'LEGENDARY' && get(badgeId)?.rarity === 'LEGENDARY') {
+            ldapList.add(badge.toSprite())
+          } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.shiny && get(badgeId)?.rarity === 'LEGENDARY') {
+            ldapList.add(badge.toSprite())
+          } 
         } else {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }

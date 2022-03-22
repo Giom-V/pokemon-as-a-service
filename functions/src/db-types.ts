@@ -128,6 +128,10 @@ export namespace Users {
        */
       disableSyncTeams: boolean
       /**
+       * Specifies the syncing options to your Teams page.
+       */
+      teamsSync?: 'ALL' | 'SHINY' | 'LEGENDARY' | 'SHINY_LEGENDARY'
+      /**
        * Theme value.
        */
       theme: 'light' | 'dark' | 'default'

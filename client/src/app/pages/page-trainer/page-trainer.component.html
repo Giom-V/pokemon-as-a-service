@@ -58,15 +58,13 @@
     the game first loads.
   </p>
 
-  <mat-slide-toggle [(ngModel)]="settings.disableSyncTeams" (click)="updateSetting('disableSyncTeams')">
-    Disable Realtime Updates
-  </mat-slide-toggle>
-  <p>
-    This app automatically updates when you get new Pokémon or items.
-    Updates that happen too frequently can cause the game to slowdown
-    or become unstable. By turning this on, data is only retrieved when
-    the game first loads.
-  </p>
+  <strong>Sync badges to your profile page</strong>
+  <mat-select [(ngModel)]="settings.theme" (selectionChange)="updateSetting('teamsSync')">
+    <mat-option value="ALL">All Pokémon</mat-option>
+    <mat-option value="SHINY">All Shiny Pokémon</mat-option>
+    <mat-option value="LEGENDARY">Legendary Pokémon</mat-option>
+    <mat-option value="SHINY_LEGENDARY">Shiny Legendary Pokémon</mat-option>
+  </mat-select>
 
   <strong>App theme</strong>
   <mat-select [(ngModel)]="settings.theme" (selectionChange)="updateSetting('theme')">
