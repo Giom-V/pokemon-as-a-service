@@ -9,6 +9,7 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
   styleUrls: ['./page-pokemon.component.css']
 })
 export class PagePokemonComponent {
+  selectMultiple: boolean = false
   view: 'array' | 'map' = 'array'
   pokemon: [PokemonId, number][] = []
 
