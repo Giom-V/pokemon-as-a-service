@@ -103,7 +103,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
     const userLocation = Globe[location || 'US-MTV']
 
     const itemUsageParams: ItemUsageParams = {
-      target,
+      target: targetBadge.toLegacyString(),
       item,
       items: items as Record<ItemId, number>,
       pokemon: user.pokemon || {},
@@ -112,7 +112,9 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
     }
 
     try {
+      console.log(itemUsageParams)
       const res = useItem(itemUsageParams)
+      console.log(res)
       if (res.consumedItem) {
         items[item]!-- // Remove item from your bag
       }
