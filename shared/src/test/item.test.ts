@@ -101,6 +101,7 @@ test('Location evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Leafeon)).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -111,6 +112,7 @@ test('Location evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Glaceon)).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -121,6 +123,7 @@ test('Location evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Probopass, {variant: 1})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -131,6 +134,7 @@ test('Location evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Magnezone, {shiny: true})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.throws(() => useItem({
@@ -148,6 +152,7 @@ test('Location evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Glaceon, {shiny: true, variant: 1})).toLegacyString(),
+    changeType: 'EVO',
   })
 })
 
@@ -174,6 +179,7 @@ test('Basic evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Flareon)).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -183,6 +189,7 @@ test('Basic evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Butterfree)).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -192,6 +199,7 @@ test('Basic evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Froslass, {gender: 'female'})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -201,6 +209,7 @@ test('Basic evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Bibarel, {gender: 'female'})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   const unformedCherubiToFormedCherrim = useItem({
@@ -218,6 +227,7 @@ test('Basic evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Gallade, {gender: 'male'})).toLegacyString(),
+    changeType: 'EVO',
   })
 })
 
@@ -243,6 +253,7 @@ test('Form shifts', t => {
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
+    changeType: 'FORM',
   })
 
   t.deepEqual(useItem({
@@ -252,6 +263,7 @@ test('Form shifts', t => {
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
+    changeType: 'FORM',
   })
 
   t.deepEqual(useItem({
@@ -261,6 +273,7 @@ test('Form shifts', t => {
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Castform)).toLegacyString(),
+    changeType: 'FORM',
   })
 
   t.deepEqual(useItem({
@@ -270,6 +283,7 @@ test('Form shifts', t => {
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Rotom)).toLegacyString(),
+    changeType: 'FORM',
   })
 
   t.deepEqual(useItem({
@@ -279,6 +293,7 @@ test('Form shifts', t => {
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Cherrim, {form: 'sunshine', shiny: true, variant: 1})).toLegacyString(),
+    changeType: 'FORM',
   })
 })
 
@@ -303,7 +318,8 @@ test('Functional evolutions', t => {
     location, pokemon, items,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Lucario)).toLegacyString()
+    output: new Badge(Pokemon(P.Lucario)).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.throws(() => {
@@ -323,7 +339,8 @@ test('Functional evolutions', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Ninjask)).toLegacyString(),
-    others: [new Badge(Pokemon(P.Shedinja)).toLegacyString()]
+    others: [new Badge(Pokemon(P.Shedinja)).toLegacyString()],
+    changeType: 'EVO',
   })
 })
 
@@ -350,6 +367,7 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim, {gender: 'male'})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -359,6 +377,7 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim)).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -368,6 +387,7 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Wormadam, {form: 'trash', gender: 'female'})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -377,6 +397,7 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim, {gender:'male'})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.deepEqual(useItem({
@@ -386,6 +407,7 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim, {gender:'male', variant: 1})).toLegacyString(),
+    changeType: 'EVO',
   })
 })
 
@@ -407,6 +429,7 @@ test('Combee evo', t => {
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Vespiquen, {gender: 'female'})).toLegacyString(),
+    changeType: 'EVO',
   })
 
   t.throws(() => {
