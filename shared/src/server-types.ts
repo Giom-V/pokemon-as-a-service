@@ -136,6 +136,10 @@ export namespace Users {
        * Theme value.
        */
       theme: 'light' | 'dark' | 'default'
+      /**
+       * Common Expression Langauge
+       */
+      flagSearch2: boolean
     }
     /**
      * Record of current research tasks and their progress.

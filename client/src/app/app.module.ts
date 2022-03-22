@@ -68,6 +68,7 @@ import { PageDowseComponent } from './pages/page-dowse/page-dowse.component';
 import { ButtonEventsComponent } from './ui/button-events/button-events.component';
 import { ButtonCurrencyComponent } from './ui/button-currency/button-currency.component';
 import { ButtonTimersComponent } from './ui/button-timers/button-timers.component';
+import { CelDialogComponent } from './dialogs/cel-dialog/cel-dialog.component';
 
 @NgModule({
   declarations: [
@@ -121,6 +122,7 @@ import { ButtonTimersComponent } from './ui/button-timers/button-timers.componen
     ButtonEventsComponent,
     ButtonCurrencyComponent,
     ButtonTimersComponent,
+    CelDialogComponent,
   ],
   imports: [
     BrowserModule,
