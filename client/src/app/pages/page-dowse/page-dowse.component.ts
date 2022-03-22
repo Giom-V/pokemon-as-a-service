@@ -69,6 +69,7 @@ interface ResUi {
 export class PageDowseComponent implements OnInit {
   DOWSING_MCHN = Sprite.DOWSING_MCHN
   dowseType: DowseType = DowseType.PENDING
+  questionId?: string
   answer?: string
   res?: ResUi
   textRes: string = ''
@@ -103,6 +104,7 @@ export class PageDowseComponent implements OnInit {
         }
       } else if ('question' in data) {
         this.dowseType = DowseType.RADIO
+        this.questionId = data.id
       } else {
         const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS
           .filter(item => item.docId === hiddenId)
@@ -113,7 +115,6 @@ export class PageDowseComponent implements OnInit {
           this.dowseType = DowseType.MAGNET
           this.res.label = get(data.species).species
           this.res.species = Badge.fromLegacy(data.species).toString()
-          // TODO: KEY, RADIO
         } else {
           if (isLegendaryQuest.length > 0) {
             this.dowseType = DowseType.LEGEND
@@ -142,7 +143,7 @@ export class PageDowseComponent implements OnInit {
     const hiddenItem = window.location.search.substring(1, window.location.search.length - 1)
     try {
       const res = await this.firebase.exec('radio_quiz', {
-        question,
+        question: this.questionId,
         hiddenItem,
         answer: this.answer,
       })
