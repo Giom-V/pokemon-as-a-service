@@ -643,6 +643,84 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     prizes: potentialPrizes[9],
     mandateClaim: true,
   },
+    // 10-Star (Legendary Raids)
+    {
+      buff: (opponent: Pokemon) => {
+        opponent.totalHp *= 12
+        opponent.currentHp *= 12
+        opponent.attack *= 3
+        opponent.spAttack *= 3
+        opponent.defense *= 5.5
+        opponent.spDefense *= 5.5
+        opponent.speed *= 2
+      },
+      moves: (self: Pokemon) => {
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.33) {
+          return 5
+        } else if (pct < 0.5) {
+          // Be more aggressive
+          return 3
+        }
+        return 2
+      },
+      moveLogic: (self: Pokemon, turn, inTurn) => {
+        if (turn % 5 === 0 && inTurn === 0) {
+          return {...Movepool['Raid Protect']}
+        }
+        if (inTurn > 1) {
+          // Use a random support move
+          const prob = Math.random()
+          const pct = self.currentHp / self.totalHp
+          if (pct < 0.33) {
+            // Different behavior when weakened
+            if (prob < 0.2) {
+              return {...Movepool['Raid Shield']} 
+            } else if (prob < 0.3) {
+              return {...Movepool['Raid Heal']}
+            }
+          } else if (pct < 0.67) {
+            if (prob < 0.2) {
+              return {...Movepool['Raid Sword']} 
+            } else if (prob < 0.25) {
+              return {...Movepool['Raid Heal']}
+            }
+          } else {
+            if (prob < 0.1) {
+              return {...Movepool['Raid Sword']}
+            } else if (prob < 0.2) {
+              return {...Movepool['Raid Shield']}
+            } else if (prob < 0.225) {
+              return {...Movepool['Raid Heal']}
+            }
+          }
+        }
+        // Use default move logic
+        return undefined
+      },
+      targetingLogic: (_, __, targets) => {
+        // Go after the Pokemon with the least current HP.
+        // This is a direct number, not pct.
+        // Blissey may be at 10% but still not be picked.
+        const weakerTargets = targets.sort((a, b) => {
+          return a.currentHp - b.currentHp
+        })
+        return weakerTargets[0]
+      },
+      /**
+       * Requires the enigma stone to be able to create these raids.
+       */
+      eligible: (quest) => hasItem(quest as unknown as Users.Doc, 'enigmastone'),
+      pctLogs: [
+        [0.5, 'The opponent is growing tired but not finished. It is acting more aggressively!'],
+        [0.33, 'The opponent has become enraged. It is acting more assertive!'],
+      ],
+      maxMembers: 4,
+      wishes: 2,
+      cost: 2,
+      prizes: potentialPrizes[10],
+      mandateClaim: true,
+    },
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: PokemonId) => {
@@ -662,12 +740,16 @@ export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: Pokemo
  * Set the room size as a function of rating.
  */
 export const violatesRoomSize = (raid: DbRaid, userId: string) => {
+  const raidPlus2 = (raid.timestamp as FirebaseFirestore.Timestamp).toMillis() + 1000 * 60 * 60 * 24 * 2
   if (raid.host === userId) return false
   if (raid.players === undefined) return false
   if (raid.players[userId] !== undefined) return false
   const roomSize = (() => {
     if (raid.playerList.includes(raid.host)) {
       // Enable last slot
+      return raidBattleSettings[raid.rating].maxMembers
+    } else if (Date.now() > raidPlus2) {
+      // Host has relinquished their slot
       return raidBattleSettings[raid.rating].maxMembers
     } else {
       // Prevent taking of last slot
@@ -691,8 +773,6 @@ export const getPityCount = (user: Users.Doc) => {
  * @param user The user who is trying to join the raid
  */
 export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc, userId: string, species: PokemonId | 'null' | 'first', item?: ItemId) {
-  console.log('3', species)
-  
   const raidPrice = raidBattleSettings[raid.rating].cost
 
   const conditionalBosses = {}
@@ -747,8 +827,6 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     }
   }
 
-  console.log('3.1', species)
-
   const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
       let filterBadges = Object.keys(user.pokemon) as PokemonId[]
@@ -762,23 +840,19 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
       // Join raid quickly
       return filterBadges[0]
     } else {
-      console.log('3.2.0', species)
       // User selected a real Pokémon, do checks
       if (!hasPokemonFuzzy(user, species)) {
         throw new Error(`You do not have that Pokémon ${species}`)
       }
-      console.log('3.2.0.1', species)
 
       if (raid.rating === 7 &&
           !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
         throw new Error(`You cannot use ${species}. It is not smol.`)
       }
-      console.log('3.2.0.2', species)
 
       if (violatesSpeciesClause(raid, userId, species)) {
         throw new Error(`You cannot select species ${species} for this raid (Species Clause)`)
       }
-      console.log('3.2.1', species)
       return species
     }
   })()

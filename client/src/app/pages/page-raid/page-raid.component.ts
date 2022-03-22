@@ -33,11 +33,15 @@ const raidBattleSettings = [{
 }, {
   cost: 3, wishes: 5
 },  {
-  cost: 3, wishes: 5
+  cost: 3, wishes: 5, // 6
 }, {
-  cost: 2, wishes: 2,
+  cost: 2, wishes: 2, // 7
 }, {
-  cost: 2, wishes: 2
+  cost: 2, wishes: 2, // 8
+}, {
+  cost: 2, wishes: 2, // 9
+}, {
+  cost: 2, wishes: 2, // 10
 }]
 
 interface Raid {
@@ -193,7 +197,7 @@ export class PageRaidComponent implements OnInit {
   }
 
   constructor(
-    private firebase: FirebaseService,
+    readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,
     private locationService: LocationService,
   ) { }

@@ -94,6 +94,14 @@
   <button mat-button raised (click)="createRaid(9)">
     Create an Grand Underground Raid
   </button>
+  <br>
+  <small>A challenging raid for up to 4 players</small>
+  <br>
+  <small><em>Requires the Enigma Stone.</em></small>
+  <br>
+  <button mat-button raised (click)="createRaid(10)">
+    Create a Legendary Raid
+  </button>
   </collapsible-card>
 
 <collapsible-card *ngIf="!raid">
@@ -111,6 +119,7 @@
         <td>Tiny Raid</td>
         <td>Expert Raid</td>
         <td>Grand Underground Raid</td>
+        <td>Legendary Raid</td>
       </tr>
     </thead>
     <tbody>
@@ -124,6 +133,7 @@
         <td>{{avgRatio(7)}}%</td>
         <td>{{avgRatio(8)}}%</td>
         <td>{{avgRatio(9)}}%</td>
+        <td>{{avgRatio(10)}}%</td>
       </tr>
     </tbody>
   </table>
@@ -223,6 +233,15 @@
   </p>
   <p *ngIf="!raidFull">
     {{raidPlayers}} / {{raidMax}} players have joined.
+  </p>
+  <p *ngIf="!notInRaid">
+    You have selected:
+    <span *ngFor="let item of playerArray">
+      <span *ngIf="item.key === this.firebase.getUid()">
+        <sprite-pokemon class="small" badge="{{item.species}}"></sprite-pokemon>
+        <sprite-item item="{{item.item}}" *ngIf="item.item"></sprite-item>
+      </span>
+    </span>
   </p>
   <div *ngIf="notInRaid">
     <button mat-button id="raid-join" raised (click)="raidJoin()">
@@ -390,8 +409,13 @@
     <br><strong>Expert Raid</strong><br>
     {{bossList(RB.standardBosses[8])}}
     <br>
-    <br><strong>Grand Underground Raid</strong><br>
+    <br>
+    <strong>Grand Underground Raid</strong><br>
     {{bossList(RB.standardBosses[9])}}
+    <br>
+    <br>
+    <strong>Legendary Raid (Most have special conditions)</strong><br>
+    {{bossList(RB.standardBosses[10])}}
     <br>
     <br>
     <strong>Time of Day (1-2*) (Changes first week of each month)</strong>

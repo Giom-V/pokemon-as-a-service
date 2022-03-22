@@ -280,7 +280,7 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Pikachu, {var: 2}),
     condition: {
       hints: [{
-        completed: (r) => Events['POKEMON_DA'].isActive(r as unknown as Users.Doc),
+        completed: (r) => Events['POKEMON_DAY'].isActive(r as unknown as Users.Doc),
         msg: 'This raid cannot be created today'
       }]
     }
@@ -341,7 +341,37 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Archeops, {var: 1})
   }],
   /* 10-Star */
-  [],
+  [{
+    species: Potw(P.Venusaur, {var: 1}),
+  }, {
+    species: Potw(P.Charizard, {var: 1})
+  }, {
+    species: Potw(P.Blastoise, {var: 1})
+  }, {
+    species: Potw(P.Articuno, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Snow',
+        msg: 'Articuno only appears in the snow.'
+      }]
+    }
+  }, {
+    species: Potw(P.Zapdos, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Thunderstorm',
+        msg: 'Zapdos only appears in the center of thunderstorms.'
+      }]
+    }
+  }, {
+    species: Potw(P.Moltres, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Heat Wave',
+        msg: 'Moltres only appears in areas of extreme heat.'
+      }]
+    }
+  }],
 ]
 
 // 1-2*
@@ -368,126 +398,122 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
     3: [{
-      species: Potw(P.Drifloon, {var: 4})
+      species: Potw(P.Shuppet, {var: 4})
     }, {
-      species: Potw(P.Stunky, {var: 4})
+      species: Potw(P.Absol, {var: 1})
     }],
     4: [{
-      species: Potw(P.Drifblim, {var: 4})
+      species: Potw(P.Banette, {var: 4})
     }, {
-      species: Potw(P.Skuntank, {var: 4})
+      species: Potw(P.Absol, {var: 1})
     }]
   },
   Fog: {
     3: [{
-      species: Potw(P.Stantler, {var: 4})
+      species: Potw(P.Koffing, {var: 4})
     }, {
-      species: Potw(P.Mr_Mime, {var: 4})
+      species: Potw(P.Clefairy, {var: 1})
     }],
     4: [{
-      species: Potw(P.Stantler, {var: 4})
+      species: Potw(P.Weezing, {var: 4})
     }, {
-      species: Potw(P.Mr_Mime, {var: 4})
+      species: Potw(P.Clefable, {var: 1})
     }]
   },
   'Heat Wave': {
     3: [{
-      species: Potw(P.Ponyta, {var: 4})
+      species: Potw(P.Haunter, {var: 4})
     }, {
-      species: Potw(P.Paras, {var: 4})
+      species: Potw(P.Shroomish, {var: 2})
     }],
     4: [{
-      species: Potw(P.Rapidash, {var: 4})
+      species: Potw(P.Gengar, {var: 4})
     }, {
-      species: Potw(P.Parasect, {var: 4})
+      species: Potw(P.Breloom, {var: 2})
     }]
   },
   Rain: {
     3: [{
-      species: Potw(P.Buizel, {var: 4})
+      species: Potw(P.Electrike, {var: 4})
     }, {
-      species: Potw(P.Shellos, {var: 4, form: 'westsea'})
-    }, {
-      species: Potw(P.Shellos, {var: 4, form: 'eastsea'})
+      species: Potw(P.Pachirisu, {var: 1})
     }],
     4: [{
-      species: Potw(P.Floatzel, {var: 4})
+      species: Potw(P.Manectric, {var: 4})
     }, {
-      species: Potw(P.Gastrodon, {var: 4, form: 'westsea'})
-    }, {
-      species: Potw(P.Gastrodon, {var: 4, form: 'eastsea'})
+      species: Potw(P.Pachirisu, {var: 1})
     }]
   },
   Sandstorm: {
     3: [{
-      species: Potw(P.Teddiursa, {var: 4})
+      species: Potw(P.Solrock, {var: 1})
     }, {
-      species: Potw(P.Growlithe, {var: 4})
+      species: Potw(P.Lunatone, {var: 1})
     }],
     4: [{
-      species: Potw(P.Ursaring, {var: 4})
+      species: Potw(P.Solrock, {var: 1})
     }, {
-      species: Potw(P.Arcanine, {var: 4})
+      species: Potw(P.Lunatone, {var: 1})
     }],
   },
   'Diamond Dust': {
     3: [{
-      species: Potw(P.Snover, {var: 4}),
+      species: Potw(P.Sealeo, {var: 2}),
     }, {
-      species: Potw(P.Piloswine, {var: 4})
+      species: Potw(P.Cubchoo, {var: 2})
     }],
     4: [{
-      species: Potw(P.Abomasnow, {var: 4}),
+      species: Potw(P.Walrein, {var: 2}),
     }, {
-      species: Potw(P.Mamoswine, {var: 4})
+      species: Potw(P.Beartic, {var: 2})
     }],
   },
   Snow: {
     3: [{
-      species: Potw(P.Snover, {var: 4}),
+      species: Potw(P.Sealeo, {var: 2}),
     }, {
-      species: Potw(P.Piloswine, {var: 4})
+      species: Potw(P.Cubchoo, {var: 2})
     }],
     4: [{
-      species: Potw(P.Abomasnow, {var: 4}),
+      species: Potw(P.Walrein, {var: 2}),
     }, {
-      species: Potw(P.Mamoswine, {var: 4})
+      species: Potw(P.Beartic, {var: 2})
     }],
   },
   Thunderstorm: {
     3: [{
-      species: Potw(P.Luxio, {var: 4})
+      species: Potw(P.Flaaffy, {var: 4})
     }, {
-      species: Potw(P.Electabuzz, {var: 4})
+      species: Potw(P.Blitzle, {var: 1})
     }],
     4: [{
-      species: Potw(P.Luxray, {var: 4})
+      species: Potw(P.Ampharos, {var: 4})
     }, {
-      species: Potw(P.Electivire, {var: 4})
+      species: Potw(P.Zebstrika, {var: 1})
     }]
   },
   Sunny: {
     3: [{
-      species: Potw(P.Bidoof, {var: 4})
+      species: Potw(P.Kirlia, {var: 4})
     }, {
-      species: Potw(P.Silcoon, {var: 4})
+      species: Potw(P.Carnivine, {var: 1})
     }],
     4: [{
-      species: Potw(P.Bibarel, {var: 4})
+      species: Potw(P.Gardevoir, {var: 4})
     }, {
-      species: Potw(P.Beautifly, {var: 4})
+      species: Potw(P.Carnivine, {var: 1})
     }]
   },
   Windy: {
     3: [{
-      species: Potw(P.Staravia, {var: 4})
+      species: Potw(P.Skarmory, {var: 2})
     }, {
-      species: Potw(P.Murkrow, {var: 4})
+      species: Potw(P.Swablu, {var: 1})
     }],
     4: [{
-      species: Potw(P.Staraptor, {var: 4})
+      species: Potw(P.Skarmory, {var: 2})
     }, {
-      species: Potw(P.Honchkrow, {var: 4})
+      species: Potw(P.Altaria, {var: 1})
     }]
   },
 }
@@ -800,7 +826,15 @@ standardBosses[5].push({
   condition: captureUnown
 })
 
-export const bossPrizes: {[badge: string]: ItemId[]} = {
+
+/** By default the boss holds a Lum Berry, else will have this item. */
+export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
+  [Potw(P.Venusaur, {var: 1})]: 'venusaurite',
+  [Potw(P.Charizard, {var: 1})]: 'charizarditex',
+  [Potw(P.Blastoise, {var: 1})]: 'blastoiseite',
+}
+
+export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Venusaur]: ['tr-Frenzy Plant', 'venusaurite'],
   [P.Charizard]: ['tr-Blast Burn', 'charizarditex', 'charizarditey'],
   [P.Blastoise]: ['tr-Hydro Cannon', 'blastoiseite'],
@@ -844,6 +878,7 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Ledian]: ['charti'],
   [P.Crobat]: ['poisonbarb'],
   [P.Togetic]: ['shinystone'],
+  [P.Ampharos]: ['ampharosite'],
   [P.Sudowoodo]: ['rockincense'],
   [P.Yanma]: ['tm-Ancient Power'],
   [P.Quagsire]: ['rindo'],
@@ -870,10 +905,11 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Beautifly]: ['charti'],
   [P.Shiftry]: ['tanga'],
   [P.Pelipper]: ['wacan'],
-  // [P.Gardevoir]: ['gardevoirite'],
+  [P.Gardevoir]: ['gardevoirite'],
   [P.Breloom]: ['coba'],
   [P.Sableye]: ['roseli'],
   [P.Aggron]: ['chople'],
+  [P.Manectric]: ['manectricite'],
   [P.Roselia]: ['shinystone', 'roseincense'],
   [P.Illumise]: ['tanga'],
   [P.Volbeat]: ['tanga'],

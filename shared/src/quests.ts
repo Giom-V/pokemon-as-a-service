@@ -18,6 +18,7 @@ export const SWARMS_UNLOCK = 'SWARM'
 export const OVALCHARM = 'OVALCHARM'
 export const BANK_UNLOCK = 'BANK'
 export const EXPLORER_KIT = 'GRANDUNDERGROUND'
+export const LEGENDARY_RAIDS = 'ENIGMAMCHN'
 export const MEGABRACELET = 'MEGA_EVOLUTION'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
@@ -170,6 +171,14 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Complete some tasks to impress Mr. Underground.'],
   quest: L.ExplorerKit,
   item: 'explorerkit',
+}, {
+  docId: LEGENDARY_RAIDS,
+  badge: 'potw-item-enigmastone',
+  title: 'Discover the power of the Enigma Stone',
+  gate: CATCH_CHARM_BW,
+  hint: ['What is causing Legendary Pokémon to appear?'],
+  quest: L.EnigmaStone,
+  item: 'enigmastone',
 }, {
   docId: MEGABRACELET,
   badge: 'megabracelet',
