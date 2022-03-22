@@ -1,5 +1,5 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT } from "./movepool"
-import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move } from "./types"
+import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
 import { StatusMap } from "./status"
 import { BadgeId, Type } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../../../shared/src/type-move"
@@ -156,7 +156,6 @@ function removeStatus(msg: string) {
 
 function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'mega' | 'megax' | 'megay' = 'mega') {
   const log = new Log()
-  // TODO: Add some restrictions to who can use mega evo
   const pkmn = get(expectedSpecies)!
   const {species} = pkmn
   const mega = pkmn[key]
@@ -179,7 +178,7 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   mega.move.forEach((moveId, index) => {
     holder.movepool[index] = Movepool[moveId]
   })
-  log.add(`The mega stone has caused ${expectedSpecies} to Mega Evolve!`)
+  log.add(`The mega stone has caused ${species} to Mega Evolve!`)
   return log
 }
 
@@ -419,7 +418,8 @@ export const Inventory: Inventory = {
   },
   enigma: {
     name: 'Enigma Berry',
-    onAfterTargetMove: (_, target: Pokemon, move: Move, consumed: boolean, __) => {
+    onAfterTargetMove: (inp: MoveInput, consumed: boolean) => {
+      const {target, move} = inp
       const typeEffective = typeMultiplier(target, move.type)
       const log = new Log()
       if (typeEffective.mult > 1 && !consumed) {
@@ -603,7 +603,7 @@ export const Inventory: Inventory = {
   },
   focusband: {
     name: 'Focus Band',
-    onAfterTargetMove: (caster, _) => {
+    onAfterTargetMove: ({caster}, _) => {
       // If the wielder of the item is about to faint, there is
       // a 20% chance the focus band activates and the Pokémon
       // survives with 1 hp
@@ -653,7 +653,7 @@ export const Inventory: Inventory = {
       move.power *= 1.3
       return new Log()
     },
-    onAfterCasterMove: (caster) => {
+    onAfterCasterMove: ({caster}) => {
       return logDamage(caster, caster.totalHp / 10, true)
     },
   },
@@ -712,7 +712,7 @@ export const Inventory: Inventory = {
   },
   shellbell: {
     name: 'Shell Bell',
-    onAfterCasterMove: (caster, __, ___, ____, damage: number) => {
+    onAfterCasterMove: ({caster}, _, damage: number) => {
       return logHeal(caster, damage / 8)
     }
   },
@@ -834,6 +834,10 @@ export const Inventory: Inventory = {
   shaloursable: {
     name: 'Shalour Sable',
     onTurnEnd: removeStatus(`ate a Shalour Sable. It recovered.`),
+  },
+  lumiosegalette: {
+    name: 'Lumiouse Galette',
+    onTurnEnd: removeStatus(`ate a Lumiose Galette. It recovered.`),
   },
   choiceband: {
     name: 'Choice Band',
@@ -1079,7 +1083,7 @@ export const Inventory: Inventory = {
       return new Log()
         .push(APPLY_TEMP_STATUS(caster, {...StatusMap['Float']}))
     },
-    onAfterTargetMove: (_, target) => {
+    onAfterTargetMove: ({target}) => {
       if (target.heldItemConsumed) return new Log()
       removeCondition(target, 'Float')
       target.heldItemConsumed = true
@@ -1157,7 +1161,7 @@ export const Inventory: Inventory = {
   },
   absorbbulb: {
     name: 'Absorb Bulb',
-    onAfterTargetMove: (caster, _, move) => {
+    onAfterTargetMove: ({caster, move}) => {
       const log = new Log()
       if (caster.heldItemConsumed) return log
       if (move.type !== 'Water') return log
@@ -1170,7 +1174,7 @@ export const Inventory: Inventory = {
   },
   cellbattery: {
     name: 'Cell Battery',
-    onAfterTargetMove: (caster, _, move) => {
+    onAfterTargetMove: ({caster, move}) => {
       const log = new Log()
       if (caster.heldItemConsumed) return log
       if (move.type !== 'Electric') return log
@@ -1183,7 +1187,7 @@ export const Inventory: Inventory = {
   },
   rockyhelmet: {
     name: 'Rocky Helmet',
-    onAfterTargetMove: (caster, _, move) => {
+    onAfterTargetMove: ({caster, move}) => {
       const log = new Log()
       if (!move.contact) return log
       const dmg = (() => {
@@ -1366,6 +1370,50 @@ export const Inventory: Inventory = {
     onBattleStart: () => {
       return new Log().add('TODO: Item should not be available yet.')
     }
+  },
+  ironball: {
+    name: 'ironball',
+    onBattleStart: (caster) => {
+      caster.speed /= 2
+      return APPLY_TEMP_STATUS(caster, {...StatusMap['Grounded']}, 'SMACK!')
+    }
+  },
+  luminousmoss: {
+    name: 'Luminous Moss',
+    onAfterTargetMove: (inp) => {
+      if (inp.caster.heldItemConsumed) return new Log()
+      if (inp.move.type === 'Water') {
+        const log = BUFF_STAT(inp.target, inp, 'spDefense', 1)
+        log.add('The luminous moss liked the water.')
+        inp.target.heldItemConsumed = true
+        inp.target.heldItemTotallyConsumed = true
+        return log
+      }
+      return new Log()
+    }
+  },
+  snowball: {
+    name: 'Snowball',
+    onAfterTargetMove: (inp) => {
+      if (inp.caster.heldItemConsumed) return new Log()
+      if (inp.move.type === 'Ice') {
+        const log = BUFF_STAT(inp.target, inp, 'attack', 1)
+        log.add('The snowball liked the ice.')
+        inp.target.heldItemConsumed = true
+        inp.target.heldItemTotallyConsumed = true
+        return log
+      }
+      return new Log()
+    }
+  },
+  safetygoggles: {
+    name: 'Safety Goggles',
+  },
+  gardevoirite: {
+    name: 'Gardevoirite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Gardevoir)
+    },    
   },
   venusaurite: {
     name: 'Venusaurite',

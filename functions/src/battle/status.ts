@@ -564,8 +564,12 @@ export const StatusMap = {
       return nop()
     },
     onTargetMove: ({target, move}) => {
-      move.failed = true // Move fails
-      return new Log().add(`${target.species} protected itself!`)
+      if (!getCondition(target, 'Protect')) return new Log()
+      if (move.power > 0) {
+        move.failed = true // Move fails
+        return new Log().add(`${target.species} protected itself!`)
+      }
+      return new Log()
     },
   }),
   ProtectCrafty: ensure({
@@ -576,6 +580,7 @@ export const StatusMap = {
       return nop()
     },
     onTargetMove: ({target, move}) => {
+      if (!getCondition(target, 'ProtectCrafty')) return new Log()
       if (move.power === 0) {
         move.failed = true // Move fails
         return new Log().add(`${target.species} protected itself!`)
@@ -592,6 +597,7 @@ export const StatusMap = {
     },
     onTargetMove: (inp) => {
       const {caster, target, move} = inp
+      if (!getCondition(target, 'ProtectKing')) return new Log()
       move.failed = true // Move fails
       const log = new Log().add(`${target.species} protected itself!`)
       if (move.contact) {
@@ -609,6 +615,7 @@ export const StatusMap = {
     },
     onTargetMove: (inp) => {
       const {caster, target, move} = inp
+      if (!getCondition(target, 'ProtectSpiky')) return new Log()
       move.failed = true // Move fails
       const log = new Log().add(`${target.species} protected itself!`)
       if (move.contact) {

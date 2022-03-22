@@ -9,7 +9,7 @@ admin.initializeApp({
 });
 
 import test from 'ava'
-import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority } from '../battle-frontier-2'
+import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority, moveSelection } from '../battle-frontier-2'
 import { Movepool, BUFF_STAT, getCondition } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
@@ -106,6 +106,58 @@ const CUBONE: Pokemon = {
   movepool: [Movepool.Tackle],
   fainted: false,
   type1: 'Ground',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  moves: {lastMove: undefined},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
+  },
+}
+
+const TYRANITAR: Pokemon = {
+  species: 'Tyanitar',
+  badge: 'potw-248',
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: ['Stone Edge', 'Ice Fang', 'Feint Attack'],
+  movepool: [Movepool['Stone Edge'], Movepool['Ice Fang'], Movepool['Feint Attack']],
+  fainted: false,
+  type1: 'Dark', type2: 'Rock',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  moves: {lastMove: undefined},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
+  },
+}
+
+const DRAGONITE: Pokemon = {
+  species: 'Dragonite',
+  badge: 'potw-149',
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: ['Tackle'],
+  movepool: [Movepool.Tackle],
+  fainted: false,
+  type1: 'Dragon', type2: 'Flying',
   hp: 1,
   attack: 1,
   defense: 1,
@@ -962,4 +1014,37 @@ test('Gengarite works', t => {
   gengar.heldItemKey = 'gengarite'
   const log = gengar.heldItem?.onBattleStart?.(gengar, golem, false)
   t.is(gengar.spAttack, 170, 'Mega evo did not update stats')
+})
+
+test('Gengarite fails on non-Gengar', t => {
+  const golem = {...GOLEM}
+  const magikarp = {...MAGIKARP}
+  magikarp.species = 'Magikarp' // :|
+  magikarp.heldItem = Inventory.gengarite
+  magikarp.heldItemKey = 'gengarite'
+  const log = magikarp.heldItem?.onBattleStart?.(magikarp, golem, false)
+  t.not(magikarp.spAttack, 170, 'Mega evo should not update stats')
+})
+
+test('Move selection', t => {
+  const tyranitar = {...TYRANITAR}
+  const dragonite = {...DRAGONITE}
+  const {move} = moveSelection(tyranitar, [tyranitar], [dragonite], 'PRIMARY', 'Your', 0, 0, FIELD_BAY)
+  t.is(move.name, 'Ice Fang')
+})
+
+test('Snowball', t => {
+  const tyranitar = {...TYRANITAR}
+  const dragonite = {...DRAGONITE}
+  dragonite.heldItemKey = 'snowball'
+  dragonite.heldItem = Inventory.snowball
+  const log = attack({
+    caster: tyranitar, casters: [tyranitar],
+    target: dragonite, targets: [dragonite],
+    move: Movepool['Ice Fang'], field: FIELD_BAY, prefix: 'Your',
+  })
+  log.msg.includes('The snowball liked the ice')
+  t.is(1, dragonite.statBuffs.attack, 'Dragonite should be at +1.')
+  t.is(0, tyranitar.statBuffs.attack, 'Tyranitar should be at 0.')
+  t.true(dragonite.heldItemConsumed)
 })

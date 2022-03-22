@@ -198,11 +198,11 @@ export interface Item {
   /**
    * Logic to run after you use a move.
    */
-  onAfterCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
+  onAfterCasterMove?:  (input: MoveInput, consumed: boolean, damage: number) => Log
   /**
    * Logic to run right after a move hits you.
    */
-  onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
+  onAfterTargetMove?:  (input: MoveInput, consumed: boolean, damage: number) => Log
   /**
    * Logic to run at the end of each turn.
    */
