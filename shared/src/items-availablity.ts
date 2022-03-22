@@ -415,6 +415,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Murkrow),
       B2.Potw(P.Misdreavus),
       B2.Potw(P.Lampent),
+      B2.Potw(P.Doublade)
     ],
     pokemon: {
       [B2.Potw(P.Murkrow)]: {
@@ -425,7 +426,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Lampent)]: {
         badge: B2.Potw(P.Chandelure),
-      }
+      },
+      [B2.Potw(P.Doublade)]: {
+        badge: B2.Potw(P.Aegislash),
+      },
     },
     usable: () => true,
     consumes: () => true,
@@ -818,6 +822,36 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Keldeo, {form: 'resolute'}),
         changeForm: true,
       }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'tr-Iron Defense': {
+    filter: [P.Aegislash, B2.Potw(P.Aegislash, {form: 'blade'})],
+    pokemon: {
+      [P.Aegislash]: {
+        badge: B2.Potw(P.Aegislash, {form: 'shield'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Aegislash, {form: 'blade'})]: {
+        badge: B2.Potw(P.Aegislash, {form: 'shield'}),
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'tr-Swords Dance': {
+    filter: [P.Aegislash, B2.Potw(P.Aegislash, {form: 'shield'})],
+    pokemon: {
+      [P.Aegislash]: {
+        badge: B2.Potw(P.Aegislash, {form: 'blade'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Aegislash, {form: 'shield'})]: {
+        badge: B2.Potw(P.Aegislash, {form: 'blade'}),
+        changeForm: true,
+      },
     },
     usable: () => true,
     consumes: () => false,

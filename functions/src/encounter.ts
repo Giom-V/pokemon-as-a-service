@@ -335,6 +335,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Fennekin, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
   list.push(...addIf(P.Fennekin, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
   list.push(...addIf(P.Froakie, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
+  list.push(...addIf(P.Espurr, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
+  list.push(...addIf(P.Honedge, {gate: CATCH_CHARM_BW, item: ['gengarite']}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -579,6 +581,12 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Braixen, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
   list.push(...addIf(P.Braixen, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
   list.push(...addIf(P.Frogadier, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
+  list.push(...addIf(P.Meowstic, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
+  list.push(...addIf(Potw(P.Pumpkaboo, {form: 'small'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
+  list.push(...addIf(Potw(P.Pumpkaboo, {form: 'average'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
+  list.push(...addIf(Potw(P.Pumpkaboo, {form: 'large'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
+  list.push(...addIf(Potw(P.Pumpkaboo, {form: 'super'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
+  list.push(...addIf(P.Phantump, {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
 
   return {
     shinyMultipler: 1,
@@ -767,6 +775,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Delphox, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
   list.push(...addIf(P.Delphox, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
   list.push(...addIf(P.Greninja, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
+  list.push(...addIf(P.Doublade, {gate: CATCH_CHARM_BW, item: ['gengarite']}, p))
 
   return {
     shinyMultipler: 1,
