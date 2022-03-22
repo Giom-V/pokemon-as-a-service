@@ -63,6 +63,7 @@ export class PageBagComponent implements OnInit {
     tms: Item[]
     trs: Item[]
     megastone: Item[]
+    fossil: Item[]
   } = {
     balls: [],
     items: [],
@@ -75,6 +76,7 @@ export class PageBagComponent implements OnInit {
     tms: [],
     trs: [],
     megastone: [],
+    fossil: [],
   }
   keyItems: KeyItem[] = []
   itemUse?: {
@@ -111,6 +113,7 @@ export class PageBagComponent implements OnInit {
           tms: [],
           trs: [],
           megastone: [],
+          fossil: [],
         }
         this.keyItems = []
         // Now repull
