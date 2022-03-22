@@ -1216,7 +1216,14 @@ const ITEMS_BATTLE: ItemList = {
     label: 'Shalour Sable',
     category: 'battle',
     description: 'A crunchy shortbread from a bakery in Kalos that will heal the status condition when held.',
-    buy: 0, sell: 0,
+    buy: 4, sell: 2,
+    battle: true, daycare: false,
+  },
+  lumiosegalette: {
+    label: 'Lumiose Galette',
+    category: 'battle',
+    description: 'A fruit-filled pastry from a bakery in Kalos that will heal the status condition when held.',
+    buy: 4, sell: 2,
     battle: true, daycare: false,
   },
   choiceband: {
@@ -1460,6 +1467,7 @@ const ITEMS_BATTLE: ItemList = {
     buy: 0, sell: 6,
     battle: true, daycare: false,
   },
+  // Gen 6
   assaultvest: {
     label: 'Assault Vest', category: 'battle',
     description: 'Boosts defenses for offensive-only battlers.',
@@ -1472,7 +1480,30 @@ const ITEMS_BATTLE: ItemList = {
     buy: 0, sell: 0,
     battle: true, daycare: false,
   },
-  snowball: Placeholder({label: 'Snowball'})
+  ironball: {
+    label: 'Iron Ball', category: 'battle',
+    description: 'A perfect sphere made from a ferrous metal. The holder is weighed down to the ground and becomes slower.',
+    buy: 0, sell: 3,
+    battle: true, daycare: false,
+  },
+  snowball: {
+    label: 'Snowball', category: 'battle',
+    description: 'A small ball made of compacted snow. When hit by an Ice-type attack its attack rises.',
+    buy: 0, sell: 1,
+    battle: true, daycare: false,
+  },
+  luminousmoss: {
+    label: 'Luminous Moss', category: 'battle',
+    description: 'A chunk made of glowing plants. When hit by an Water-type attack its special defense rises.',
+    buy: 0, sell: 1,
+    battle: true, daycare: false,
+  },
+  safetygoggles: {
+    label: 'Safety Goggles', category: 'battle',
+    description: 'These IP67-rated goggles protect the user from the scourge of weather damage and powders.',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
 }
 
 /**
@@ -2221,6 +2252,11 @@ const ITEMS_KEY: ItemList = {
   explorerkit: {
     label: 'Explorer Kit', category: 'key',
     description: 'A pickaxe, shovel, and everything you need to travel underground.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  enigmastone: {
+    label: 'Enigma Stone', category: 'key',
+    description: 'A mysterious stone. It has a mysterious energy inside that calls certain Pokémon to raids.',
     battle: false, daycare: false, buy: 0, sell: 0,
   }
 }

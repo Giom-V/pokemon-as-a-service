@@ -254,6 +254,7 @@ export type ItemId =
   'oldgateau' |
   'casteliacone' |
   'shaloursable' |
+  'lumiosegalette' |
   'choiceband' |
   'choicespecs' |
   'choicescarf' |
@@ -323,7 +324,10 @@ export type ItemId =
   'whiteherb' |
   'assaultvest' |
   'weaknesspolicy' |
+  'ironball' |
   'snowball' |
+  'luminousmoss' |
+  'safetygoggles' |
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
   'tm-Ice Punch' |
@@ -525,6 +529,7 @@ export type ItemId =
   'sturdymeteorite' |
   'smoothmeteorite' |
   'explorerkit' |
+  'enigmastone' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
@@ -549,6 +554,7 @@ export type ItemId =
   'sceptileite' |
   'blazikenite' |
   'swampertite' |
+  'gardevoirite' |
   'aggronite' |
   'sableyeite' |
   'mawileite' |
@@ -717,6 +723,7 @@ export type MegaStoneId =
   'sceptileite' |
   'blazikenite' |
   'swampertite' |
+  'gardevoirite' |
   'aggronite' |
   'sableyeite' |
   'mawileite' |
@@ -828,6 +835,7 @@ export type BattleItemId =
   'oldgateau' |
   'casteliacone' |
   'shaloursable' |
+  'lumiosegalette' |
   'choiceband' |
   'choicespecs' |
   'choicescarf' |
@@ -897,6 +905,10 @@ export type BattleItemId =
   'whiteherb' |
   'assaultvest' |
   'weaknesspolicy' |
+  'ironball' |
+  'snowball' |
+  'luminousmoss' |
+  'safetygoggles' |
   'redorb' |
   'blueorb' |
   'venusaurite' |
@@ -923,6 +935,7 @@ export type BattleItemId =
   'sceptileite' |
   'blazikenite' |
   'swampertite' |
+  'gardevoirite' |
   'aggronite' |
   'sableyeite' |
   'mawileite' |
