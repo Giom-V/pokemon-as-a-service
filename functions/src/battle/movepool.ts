@@ -4612,6 +4612,25 @@ export const Movepool: Movepool = {
       return new Log()
     }
   },
+  'Night Shade': {
+    name: 'Night Shade',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Ghost',
+    flavor: 'The user covers the target with nighttime. This move always does the same amount of damage.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({move}) => {
+      move.power = 0
+      return nop()
+    },
+    onAfterMove: (input) => {
+      const {target} = input
+      return applyStaticDamage(target, 40, input)
+    }
+  },
   'Night Slash': {
     name: 'Night Slash',
     accuracy: 1,

@@ -2301,6 +2301,7 @@ export const sinnohBuilder = {
       ['Leaf Blade'],
       ['Thunder Punch', 'Charm'],
       ['Throat Chop', 'Detect'],
+      ['Earthquake', 'Wide Guard'],
     ]
   }),
   'potw-476': ensurePkmnBuilder({
