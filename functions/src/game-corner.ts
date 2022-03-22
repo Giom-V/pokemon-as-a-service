@@ -392,6 +392,8 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
       return {
         prize,
         question: docData.question,
+        label,
+        sprite: Sprite.item(prize as ItemId),
         html: `${Sprite.img(Sprite.item(prize as ItemId))}<br>` +
           `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
       }
