@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from '../../shared/src/badge3';
+import { Badge, DEFAULT_TAGS, Tag } from '../../shared/src/badge3';
 import * as Utils from './utils';
 import * as Sprite from '../../shared/src/sprites';
 import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate } from './encounter'
@@ -12,7 +12,7 @@ import { accomodateResearch } from './research-quests';
 import { ItemId, PokeballId } from '../../shared/src/type-item';
 import { getLocation } from './location';
 import { ITEMS } from '../../shared/src/items-list';
-import { addPokemon, awardItem, calculateNetWorth } from './users.utils';
+import { addPokemon, awardItem, calculateNetWorth, hasPokemon, removePokemon } from './users.utils';
 import { Globe } from '../../shared/src/locations-list';
 import { POKEDOLL } from '../../shared/src/quests';
 import { salamander } from './salamander';
@@ -20,7 +20,6 @@ import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from '../../shared/src/farming';
 import { shinyRate } from './game-config';
 import { LocationId } from '../../shared/src/type-location';
-import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { genReleaseItems, v2Release } from './collection.utils';
 import { BankOperation } from './cold-storage';
 import { Events } from '../../shared/src/events';
@@ -602,4 +601,66 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
       data,
     }
   })
+})
+
+interface TagOperation {
+  species: PokemonId
+  shouldTag: boolean
+  tag: string
+}
+
+interface TagParams {
+  operations: TagOperation[]
+}
+export const tag = functions.https.onCall(async (data: TagParams, context) => {
+  const userId = context.auth!.uid
+  const {operations} = data
+
+  if (!operations || !Array.isArray(operations)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'There is nothing to do.')
+  }
+
+  const txn = await db.runTransaction(async t => {
+    const userRef = db.collection('users').doc(userId)._raw
+    const userDoc = await t.get<Users.Doc>(userRef)
+    const user = userDoc.data() as Users.Doc
+    if (!user.pokemon) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'There is nobody here.')
+    }
+
+    if (!hasPokemon(user, operations.map(x => x.species))) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'Your tagging misses the mark.')
+    }
+
+    for (const op of operations) {
+      const badge = new Badge(op.species)
+      const isCustom = DEFAULT_TAGS.includes(op.tag as Tag)
+      if (op.shouldTag) {
+        if (isCustom) {
+          throw new functions.https.HttpsError('failed-precondition',
+            'You cannot use a custom tag at this time.')
+        }
+        badge.defaultTags.push(op.tag as Tag)
+      } else {
+        const index = badge.defaultTags.indexOf(op.tag as Tag)
+        if (index === -1) {
+          throw new functions.https.HttpsError('failed-precondition',
+            'You cannot use remove an untagged tag.')
+        }
+        badge.defaultTags.splice(index, 1)
+      }
+      removePokemon(user, new Badge(op.species))
+      addPokemon(user, badge)
+    }
+
+    // Update our Pokemon
+    t.update(userRef, {
+      pokemon: user.pokemon
+    })
+  })
+
+  return 'Tags are implemented'
 })
