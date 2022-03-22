@@ -65,6 +65,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
       union: false,
       disableRealtime: false,
       disableSyncTeams: false,
+      teamsSync: 'ALL',
       theme: 'default',
     },
     battleStadiumRecord: [0,0,0,0],
@@ -93,7 +94,8 @@ export const settings = functions.https.onCall(async (data, context) => {
     flagSearch2,
     flagPicker3,
     flagPokedex3,
-    theme
+    theme,
+    teamsSync,
   } = data
 
   const usersRef = db.collection('users').doc(userId);
@@ -176,6 +178,13 @@ export const settings = functions.https.onCall(async (data, context) => {
   if (theme !== undefined) {
     await usersRef.update({
       'settings.theme': theme
+    })
+    return { html: 'ok' }
+  }
+
+  if (teamsSync !== undefined) {
+    await usersRef.update({
+      'settings.teamsSync': teamsSync
     })
     return { html: 'ok' }
   }
