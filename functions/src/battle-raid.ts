@@ -19,7 +19,7 @@ import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, EXPIRY_TIME, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from '../../shared/src/raid-bosses';
+import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses, bossHeldItem } from '../../shared/src/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth, addPokemon } from './users.utils';
 import { ItemId } from '../../shared/src/type-item';
 import { timeOfDay } from './location.utils';
@@ -552,7 +552,7 @@ function buffRaidBoss(opponentPokemon, rating) {
 }
 
 // There is no Mega Evolution exception here.
-async function matchup(players: string[], heldItems: string[], opponent: string, rating: number, location: Location): Promise<ExecuteLog> {
+async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId, rating: number, location: Location): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
     const data = {...Pkmn.get(id)} as PokemonDoc
@@ -576,6 +576,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   })
 
   const data = {...Pkmn.get(opponent)} as PokemonDoc
+  const bossHeldItemKey = bossHeldItem[opponent] || 'lum'
   const opponentPokemon: Pokemon = {
     ...Pkmn.get(opponent)!,
     badge: opponent,
@@ -583,8 +584,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     totalHp: (data.hp || 50) * 4,
     currentHp: (data.hp || 50) * 4,
     movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
-    heldItem: Inventory.lum, // Hold Lum Berry
-    heldItemKey: 'lum',
+    heldItem: Inventory[bossHeldItemKey], // Hold Lum Berry or something else.
+    heldItemKey: bossHeldItemKey,
     heldItemConsumed: false,
     heldItemTotallyConsumed: false,
     moves: {lastMove: undefined},
@@ -592,7 +593,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
       accuracy: 0, evasiveness: 0,
     },
-    conditions: [StatusMap.Raid],
+    conditions: [{...StatusMap.Raid}],
   }
 
   // Buff Raid Boss
@@ -637,8 +638,8 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     for (let i = 0; i < numPrizes; i++) {
       const prizesArr = [...raidBattleSettings[raid.rating].prizes]
       const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
-      if (bossPrizes[simpleBoss]) {
-        prizesArr.push(...bossPrizes[simpleBoss])
+      if (bossPrizes[simpleBoss] !== undefined) {
+        prizesArr.push(...(bossPrizes[simpleBoss]!))
       }
       const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
@@ -757,7 +758,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       .map(key => raid.players![key].species),
   ]
 
-  const playerItems: string[] = [
+  const playerItems: ItemId[] = [
     ...Object.keys(raid.players!).sort()
       .filter(key => raid.players![key].tank)
       .map(key => raid.players![key].item!),

@@ -4,10 +4,12 @@ import * as P from './type-pokemon'
 import { ItemId } from './items-list'
 import { TeamsBadge, MATCH_REQS, Potw } from "./badge2";
 import { get } from "./pokemon";
-import { TPokemon } from "./badge-inflate";
+import { getAllPokemon, TPokemon } from "./badge-inflate";
 import { Badge } from "./badge3";
+import { Users } from "./server-types";
 
 export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
+export const CATCH_CHARM_BW = 'JUNIPER'
 
 /**
  * [id]: {
@@ -269,6 +271,9 @@ export const Bank: LegendaryQuest = {
   }, {
     completed: (r) => r.eggsLaid >= 50,
     msg: 'Collect over 50 eggs from the Day Care.'
+  }, {
+    completed: haveCaught(500),
+    msg: 'Catch 500 Pokémon.'
   }]
 }
 
@@ -307,6 +312,23 @@ export const ExplorerKit: LegendaryQuest = {
   }, {
     completed: requireItem('tm-Dig'),
     msg: 'Have a way to DIG down underground.',
+  }]
+}
+
+export const EnigmaStone: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
+    msg: 'Professor Juniper has a new quest for you.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 151,
+    msg: 'First obtain experience in raids.'
+  }, {
+    completed: (r) => {
+      const badges = getAllPokemon(r as unknown as Users.Doc)
+      const legendary = badges.filter(x => get(x)?.rarity === 'LEGENDARY')
+      return legendary.length >= 30
+    },
+    msg: 'Are you able to handle legendary Pokémon?'
   }]
 }
 
