@@ -99,21 +99,23 @@ export class PageTrainerComponent implements OnInit {
   }
 
   async updateSetting(key: string) {
-    try {
-      await this.firebase.exec('settings', {
-        [key]: this.settings![key] ?? false
-      })
-      this.snackbar.open('Your setting was updated', '', {
-        duration: 3000,
-      })
-      if (key === 'theme') {
-        this.updateTheme()
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('settings', {
+          [key]: this.settings![key] ?? false
+        })
+        this.snackbar.open('Your setting was updated', '', {
+          duration: 3000,
+        })
+        if (key === 'theme') {
+          this.updateTheme()
+        }
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
       }
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    }
+    })
   }
 
   updateTheme() {
