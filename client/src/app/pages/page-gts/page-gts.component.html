@@ -13,7 +13,22 @@
 <collapsible-card *ngIf="myListings.length > 0">
   <span title>My Open Trades</span>
   <div *ngFor="let listing of myListings">
-    {{listing}}
+    <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>
+    <br>
+    Offering <strong>{{listing.species}}</strong>
+    <br>
+    Seeking <strong>{{listing.lookingFor}}</strong>
+    <br>
+    <p *ngIf="listing.heldItem">
+      Holding <strong>{{listing.heldItemLabel}}</strong>
+    </p>
+    <p *ngIf="listing.lookingForItem">
+      Seeking a <strong>{{listing.lookingForItemLabel}}</strong> from you.
+    </p>
+    <button mat-button raised (click)="cancel(listing.id)">
+      Cancel
+    </button>
+    <hr>
   </div>
 </collapsible-card>
 
@@ -106,6 +121,9 @@
   </mat-slide-toggle>
   <mat-slide-toggle [(ngModel)]="filter.tradeEvo" (change)="refilter()">
     Evolves via trade
+  </mat-slide-toggle>
+  <mat-slide-toggle [(ngModel)]="filter.itemYouHave" (change)="refilter()">
+    Seeking item you have
   </mat-slide-toggle>
   <br>
   <strong>{{count}}</strong> results found

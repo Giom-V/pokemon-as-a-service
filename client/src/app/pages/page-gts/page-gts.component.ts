@@ -8,6 +8,7 @@ import { inflate, TPokemon } from '../../../../../shared/src/badge-inflate';
 import { BadgeId, PokemonForm, pokemonForms, PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { ItemId } from '../../../../../shared/src/type-item';
 import { ITEMS } from '../../../../../shared/src/items-list';
+import { User } from 'firebase/auth';
 
 interface GtsEntry {
   heldItem: ItemId
@@ -49,6 +50,7 @@ interface Filters {
   offeringNoHave: boolean
   holdingItem: boolean
   tradeEvo: boolean
+  itemYouHave: boolean
 }
 
 @Component({
@@ -60,6 +62,7 @@ export class PageGtsComponent implements OnInit {
   @ViewChild('items') items: DialogItemsComponent
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   private userPokemon?: TPokemon
+  private userItems?: any
   availablePokemonFormList = pokemonForms
   myListings: GtsEntry[] = []
   publicListings: GtsEntry[] = []
@@ -71,6 +74,7 @@ export class PageGtsComponent implements OnInit {
     seekingDuplicates: false,
     offeringNoHave: false,
     seekingYouHave: false,
+    itemYouHave: false,
   }
 
   get count() {
@@ -90,6 +94,7 @@ export class PageGtsComponent implements OnInit {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.userPokemon = user.pokemon
+        this.userItems = user.items
       }
     })
   }
@@ -159,8 +164,25 @@ export class PageGtsComponent implements OnInit {
         heldItemLabel: x.heldItem ? ITEMS[x.heldItem].label : undefined,
         lookingForItemLabel: x.lookingForItem ? ITEMS[x.lookingForItem].label : undefined,
       }))
+      this.myListings = res.data.filter(x => x.user !== '').map(x => ({
+        ...x,
+        heldItemLabel: x.heldItem ? ITEMS[x.heldItem].label : undefined,
+        lookingForItemLabel: x.lookingForItem ? ITEMS[x.lookingForItem].label : undefined,
+      }))
       this.filterListings = this.publicListings
       this.refilter()
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  async cancel(tradeId: string) {
+    try {
+      await this.firebase.exec('gts_cancel', {
+        tradeId,
+      })
+      this.snackbar.open('Cancelled trade... Reloading listings...', '', {duration: 3000})
+      this.loadListings()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
     }
@@ -199,11 +221,11 @@ export class PageGtsComponent implements OnInit {
       const seekingMatch = Badge.match(listing.lookingForId, pkmn, MATCH_GTS)
       const offerMatch = Badge.match(listing.speciesId, pkmn, MATCH_GTS)
       if (!!this.filter.offers &&
-          !listing.lookingFor.toLowerCase().includes(this.filter.offers.toLowerCase())) {
+          !listing.species.toLowerCase().includes(this.filter.offers.toLowerCase())) {
         return false
       }
       if (!!this.filter.seeking &&
-          !listing.species.toLowerCase().includes(this.filter.seeking.toLowerCase())) {
+          !listing.lookingFor.toLowerCase().includes(this.filter.seeking.toLowerCase())) {
         return false
       }
       if (!!this.filter.regex) {
@@ -228,6 +250,9 @@ export class PageGtsComponent implements OnInit {
         return false
       }
       if (this.filter.tradeEvo && !listing.noteworthy) {
+        return false
+      }
+      if (this.filter.itemYouHave && (!listing.lookingForItem || !this.userItems[listing.lookingForItem] || this.userItems[listing.lookingForItem] === 0)) {
         return false
       }
       return true
