@@ -299,6 +299,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Nature Power": { type: 'Normal', attackKey: 'attack', power: 1, accuracy: Infinity, flavor: "The user attacks with the power of nature. This attack changes based on the terrain." },
    "Needle Arm": { type: 'Grass', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user attacks with sharp protrusions. The target might flinch." },
    "Night Daze": { type: 'Dark', attackKey: 'spAttack', power: 1.05, accuracy: 0.95, flavor: "The user attacks with the fury of darkness. The target's speed might drop." },
+   "Night Shade": { type: 'Ghost', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user covers the target with nighttime. This move always does the same amount of damage." },
    "Night Slash": { type: 'Dark', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user attacks with a dark spirit. Critical hits are likely." },
    "Noble Roar": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "A loud, reverberating roar echoes. The target drops their attacking stats." },
    "Noop": { type: 'Normal', attackKey: 'attack', power: 1, accuracy: 0, flavor: "Nothing should happen. This is a placeholder for testing." },
@@ -491,7 +492,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Water Gun": { type: 'Water', attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The user spits up some water at high pressure." },
    "Water Pledge": { type: 'Water', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user scatters rain around the target. This may have more effects when paired with friends." },
    "Water Pulse": { type: 'Water', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The user hurls an orb of water at the target. They might become confused." },
-   "Water Shuriken": { type: 'Water', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user attacks with multiple watery blades in succession." },
+   "Water Shuriken": { type: 'Water', attackKey: 'attack', power: 0.65, accuracy: 1, flavor: "The user attacks with multiple watery blades in succession." },
    "Water Spout": { type: 'Water', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user causes water to rain down on the target. This attack does more damage if the user is healthier." },
    "Weather Ball": { type: 'Normal', attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The user creates an orb of water vapor and hits the target. The type of this move depends on the weather." },
    "Whirlpool": { type: 'Water', attackKey: 'spAttack', power: 0.55, accuracy: 0.85, flavor: "The user conjures a vortex of water and envelops the target." },
@@ -969,6 +970,7 @@ export type MoveId =
   "Nature Power" |
   "Needle Arm" |
   "Night Daze" |
+  "Night Shade" |
   "Night Slash" |
   "Noble Roar" |
   "Noop" |
