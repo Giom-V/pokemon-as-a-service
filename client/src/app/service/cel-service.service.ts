@@ -1,0 +1,83 @@
+import { Injectable } from '@angular/core';
+import { CelSpec, TextFormatter } from '@fleker/cel-js';
+import { Badge } from '../../../../shared/src/badge3';
+import { get } from '../../../../shared/src/pokemon';
+import { PokemonId } from '../../../../shared/src/pokemon/types';
+
+type Entries = [PokemonId, number][]
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CelServiceService {
+  // worker: Worker
+
+  constructor() {
+    // if (!window.Worker) {
+    //   console.error('This browser does not have a web worker. CEL is not supported.')
+    // }
+    // this.worker = new Worker('/assets/cel.js', {type: 'module'})
+  }
+
+  run(inputEntries: Entries, expr: string) {
+    if (!expr || !expr.length) expr = 'true'
+    const celSpec = new CelSpec()
+    const ast = celSpec.toAST(expr, {});
+    const filteredEntries = inputEntries.filter(entry => {
+      // Create CEL-compatible bindings
+      const badge = new Badge(entry[0])
+      const pkmn = get(badge.toLegacyString())
+
+      const species = pkmn.species.replace(/[♀]/g, 'Female').replace(/[♂]/g, 'Male')
+
+      const bindings = {
+        species: `"${species}"`,
+        id: `${badge.id}`,
+        shiny: `${badge.personality.shiny}`,
+        // FIXME Hack for Unown
+        form: `'${badge.personality.form?.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')}'`,
+        gender: `'${badge.personality.gender}'`,
+        moves: Array.isArray(pkmn.move) ?
+          `[${pkmn.move.map(m => `"${m}", `).join('')}]` :
+          `["${pkmn.move}"]`,
+        tms: `[${pkmn.moveTMs.map(m => `"${m}", `).join('')}]`,
+        types: pkmn.type2 ?
+          `["${pkmn.type1}", "${pkmn.type2}"]` :
+          `["${pkmn.type1}"]`,
+        var: `${badge.personality.variant || null}`,
+        count: `${entry[1]}`
+      }
+
+      const bindingsAst = (() => {
+        if (!bindings) return {}
+        const tf = new TextFormatter({}, bindings)
+        let res = {}
+        for (const [key, entry] of Object.entries(bindings)) {
+          const entryAst = celSpec.toAST(`${entry}`)
+          const entryCel = tf.format(entryAst)
+          res[key] = entryCel
+        }
+        return res
+      })()
+      const tf = new TextFormatter({}, bindingsAst)
+      const cel = tf.format(ast) as any
+      if (cel.bool_value) {
+        return true
+      }
+      return false
+    })
+    return filteredEntries
+    // this.worker.postMessage([inputEntries, celSearch])
+    // return new Promise((res, rej) => {
+    //   this.worker.onmessage = (data) => {
+    //     res(data)
+    //   }
+    //   this.worker.onerror = (err) => {
+    //     rej(err)
+    //   }
+    //   this.worker.onmessageerror = (err) => {
+    //     rej(err)
+    //   }
+    // })
+  }
+}

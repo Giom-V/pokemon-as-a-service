@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { TPokemon } from '../../../../../shared/src/badge-inflate';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -7,6 +7,8 @@ import { PokedexDialog } from 'src/app/dialogs/pokedex/pokedex.component';
 import { Subject } from 'rxjs';
 import { Badge, MATCH_GTS } from '../../../../../shared/src/badge3';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
+import { CelServiceService } from 'src/app/service/cel-service.service';
+import { CelDialogComponent } from 'src/app/dialogs/cel-dialog/cel-dialog.component';
 
 interface SelectionInternal {
   species: PokemonId
@@ -19,9 +21,10 @@ interface SelectionInternal {
   styleUrls: ['./picker-pokemon.component.css']
 })
 export class PickerPokemonComponent implements OnInit {
-  @Input('multiple') multiple: string = 'false'
+  @Input('multiple') multiple: boolean = false
+  @ViewChild('cel') celDialog: CelDialogComponent
   readonly selection: Subject<PokemonId[]> = new Subject()
-  useCel = false /* true */
+  useCel = false
   entries: [PokemonId, number][] = []
   filteredEntries: [PokemonId, number][] = []
   filter?: string = ''
@@ -36,17 +39,32 @@ export class PickerPokemonComponent implements OnInit {
       .toLocaleString()
   }
 
+  get localStorageKey() {
+    return `cel-filter.${window.location.pathname}`
+  }
+
   array(count: number) {
     return Array(count).fill(0)
   }
 
-  constructor(private firebase: FirebaseService) { }
+  constructor(
+    private firebase: FirebaseService,
+    private cel: CelServiceService,
+  ) {
+
+  }
 
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
         this.refilter()
+        this.useCel = user.settings.flagSearch2
+        if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
+          // Pre-load filter
+          this.filter = window.localStorage.getItem(this.localStorageKey)
+          this.runCel()
+        }
       } else {
         this.entries = []
       }
@@ -93,5 +111,15 @@ export class PickerPokemonComponent implements OnInit {
       }
       return true
     })
+  }
+
+  async runCel() {
+    window.localStorage.setItem(this.localStorageKey, this.filter)
+    const data = await this.cel.run(this.entries, this.filter)
+    this.filteredEntries = data as unknown as [PokemonId, number][]
+  }
+
+  celDemo() {
+    this.celDialog.open()
   }
 }

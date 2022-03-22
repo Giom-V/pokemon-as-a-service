@@ -9,6 +9,8 @@ import { Subject } from 'rxjs';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { AfterViewInit } from '@angular/core';
+import { CelServiceService } from 'src/app/service/cel-service.service';
+import { CelDialogComponent } from '../cel-dialog/cel-dialog.component';
 
 interface SelectionInternal {
   species: PokemonId
@@ -28,6 +30,8 @@ export class PokemonDialogComponent implements OnInit {
   @Input('show') show: string = 'true'
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('paginator') paginator?: MatPaginator
+  @ViewChild('cel') celDialog: CelDialogComponent
+  useCel = false
   entries: [PokemonId, number][] = []
   predicatedEntries: [PokemonId, number][] = []
   filteredEntries: [PokemonId, number][] = []
@@ -50,6 +54,7 @@ export class PokemonDialogComponent implements OnInit {
 
   constructor(
     private firebase: FirebaseService,
+    private cel: CelServiceService
   ) {}
 
   get count() {
@@ -72,11 +77,21 @@ export class PokemonDialogComponent implements OnInit {
     return this._selection.map(x => new Badge(x.species).toLabel())
   }
 
+  get localStorageKey() {
+    return `cel-filter.${window.location.pathname}`
+  }
+
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
       if (user) {
+        this.useCel = user.settings.flagSearch2
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
         this.usePredicate(() => true)
+        if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
+          // Pre-load filter
+          this.filter = window.localStorage.getItem(this.localStorageKey)
+          this.runCel()
+        }
       } else {
         this.entries = []
       }
@@ -218,5 +233,17 @@ export class PokemonDialogComponent implements OnInit {
       else map[p] = 1
     }
     this.filterPageBadges = Object.entries(map) as [PokemonId, number][]
+  }
+
+  async runCel() {
+    window.localStorage.setItem(this.localStorageKey, this.filter)
+    const data = await this.cel.run(this.entries, this.filter)
+    this.filteredEntries = data as unknown as [PokemonId, number][]
+    // Reslice to a page
+    this.slice({pageIndex: 0, length: 1, pageSize: 1})
+  }
+
+  celDemo() {
+    this.celDialog.open()
   }
 }
