@@ -136,7 +136,9 @@ export namespace Users {
        * Theme value.
        */
       theme: 'light' | 'dark' | 'default'
-      /** CEL */
+      /**
+       * Common Expression Langauge
+       */
       flagSearch2: boolean
     }
     /**
