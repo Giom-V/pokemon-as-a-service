@@ -159,6 +159,22 @@
 </collapsible-card>
 
 <collapsible-card>
+  <span title>Fossils</span>
+  <i>
+    A rock containing a living creature from long ago. Can anything be done with it?
+  </i>
+  <div *ngFor="let item of bag.fossil">
+    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+    </sprite-item>
+    x{{item.count}}
+    <small>
+      <strong>{{item.label}}</strong> -
+      {{item.description}}
+    </small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
   <span title>Key Items</span>
   <i>Items that are key</i>
   <div *ngFor="let item of bag.key">
