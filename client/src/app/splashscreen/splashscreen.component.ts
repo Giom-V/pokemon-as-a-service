@@ -1,5 +1,5 @@
 import { ElementRef, HostBinding } from '@angular/core';
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FirebaseService } from '../service/firebase.service';
 
 const tips = [
@@ -22,6 +22,7 @@ const tips = [
   "Want your Pokémon to be friendlier? Pomeg and Kelpsy berries can help.",
   "Breeding two Pokémon? If their movesets overlap the baby can have novel moves.",
   "Use the Technical Record Defog to reset many Pokémon forms.",
+  'Swords Dance and Iron Defense! Two great TRs that Aegislash loves',
 ]
 
 @Component({
@@ -32,7 +33,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.1'
+  appVersion: string = 'v2.6.2'
   needLogin: boolean = false
   selectedTip: string = '...'
 
