@@ -41,7 +41,7 @@
     <br>
     {{res.api.question}}
     <span *ngFor="let ans of res.api.options, index as i">
-      <input type="radio" name="answer" value="{{ans}}" id="ans{{i}}" />
+      <input type="radio" name="answer" value="{{ans}}" id="ans{{i}}" [(ngModel)]="answer" />
       <label for="ans{{i}}">{{ans}}</label>
       &emsp;
     </span>
