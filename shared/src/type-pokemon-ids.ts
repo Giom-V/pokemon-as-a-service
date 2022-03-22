@@ -1314,3 +1314,129 @@ export const Froakie = 656
 export const Frogadier = 657
 // 658 potw-658
 export const Greninja = 658
+// 659 potw-659
+// undefined
+// 660 potw-660
+// undefined
+// 661 potw-661
+// undefined
+// 662 potw-662
+// undefined
+// 663 potw-663
+// undefined
+// 664 potw-664
+// undefined
+// 665 potw-665
+// undefined
+// 666 potw-666
+// undefined
+// 667 potw-667
+// undefined
+// 668 potw-668
+// undefined
+// 669 potw-669
+// undefined
+// 670 potw-670
+// undefined
+// 671 potw-671
+// undefined
+// 672 potw-672
+// undefined
+// 673 potw-673
+// undefined
+// 674 potw-674
+// undefined
+// 675 potw-675
+// undefined
+// 676 potw-676
+// undefined
+// 677 potw-677
+export const Espurr = 677
+// 678 potw-678
+export const Meowstic = 678
+// 679 potw-679
+export const Honedge = 679
+// 680 potw-680
+export const Doublade = 680
+// 681 potw-681
+export const Aegislash = 681
+// 682 potw-682
+// undefined
+// 683 potw-683
+// undefined
+// 684 potw-684
+// undefined
+// 685 potw-685
+// undefined
+// 686 potw-686
+// undefined
+// 687 potw-687
+// undefined
+// 688 potw-688
+// undefined
+// 689 potw-689
+// undefined
+// 690 potw-690
+// undefined
+// 691 potw-691
+// undefined
+// 692 potw-692
+// undefined
+// 693 potw-693
+// undefined
+// 694 potw-694
+// undefined
+// 695 potw-695
+// undefined
+// 696 potw-696
+// undefined
+// 697 potw-697
+// undefined
+// 698 potw-698
+// undefined
+// 699 potw-699
+// undefined
+// 700 potw-700
+// undefined
+// 701 potw-701
+// undefined
+// 702 potw-702
+// undefined
+// 703 potw-703
+// undefined
+// 704 potw-704
+// undefined
+// 705 potw-705
+// undefined
+// 706 potw-706
+// undefined
+// 707 potw-707
+// undefined
+// 708 potw-708
+export const Phantump = 708
+// 709 potw-709
+export const Trevenant = 709
+// 710 potw-710
+export const Pumpkaboo = 710
+// 711 potw-711
+export const Gourgeist = 711
+// 712 potw-712
+// undefined
+// 713 potw-713
+// undefined
+// 714 potw-714
+// undefined
+// 715 potw-715
+// undefined
+// 716 potw-716
+// undefined
+// 717 potw-717
+// undefined
+// 718 potw-718
+// undefined
+// 719 potw-719
+// undefined
+// 720 potw-720
+// undefined
+// 721 potw-721
+// undefined

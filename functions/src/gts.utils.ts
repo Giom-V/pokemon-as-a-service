@@ -1,4 +1,5 @@
 import { Badge, MATCH_EXACT } from '../../shared/src/badge3'
+import { Potw } from '../../shared/src/badge2'
 import * as P from '../../shared/src/type-pokemon'
 import { Users } from "./db-types"
 import { ItemId } from '../../shared/src/type-item'
@@ -38,6 +39,8 @@ export const validNoOps = [
   P.Boldore,
   P.Shelmet,
   P.Karrablast,
+  P.Phantump,
+  P.Pumpkaboo,
 ]
 
 export const tradeEvolutionsMap: TradeEvolutionMap = {
@@ -55,36 +58,36 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     valid: (item) => {return item !== 'everstone'},
     consumesItem: false,
   },
-  'potw-067': {
-    badge: 'potw-068',
+  [P.Machoke]: {
+    badge: P.Machamp,
     name1: 'Machoke',
     name2: 'Machamp',
     valid: (item) => {return item !== 'everstone'},
     consumesItem: false,
   },
-  'potw-075': {
-    badge: 'potw-076',
+  [P.Graveler]: {
+    badge: P.Golem,
     name1: 'Graveler',
     name2: 'Golem',
     valid: (item) => {return item !== 'everstone'},
     consumesItem: false,
   },
-  'potw-079': {
-    badge: 'potw-199',
+  [P.Slowpoke]: {
+    badge: P.Slowking,
     name1: 'Slowpoke',
     name2: 'Slowking',
     consumesItem: true,
     valid: (item) => {return item === 'kingsrock'}
   },
-  'potw-093': {
-    badge: 'potw-094',
+  [P.Haunter]: {
+    badge: P.Gengar,
     name1: 'Haunter',
     name2: 'Gengar',
     valid: (item) => {return item !== 'everstone'},
     consumesItem: false,
   },
-  'potw-095': {
-    badge: 'potw-208',
+  [P.Onix]: {
+    badge: P.Steelix,
     name1: 'Onix',
     name2: 'Steelix',
     consumesItem: true,
@@ -97,15 +100,15 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     consumesItem: true,
     valid: (item) => {return item === 'protector'},
   },
-  'potw-117': {
-    badge: 'potw-230',
+  [P.Seadra]: {
+    badge: P.Kingdra,
     name1: 'Seadra',
     name2: 'Kingdra',
     consumesItem: true,
     valid: (item) => {return item === 'dragonscale'}
   },
-  'potw-123': {
-    badge: 'potw-212',
+  [P.Scyther]: {
+    badge: P.Scizor,
     name1: 'Scyther',
     name2: 'Scizor',
     consumesItem: true,
@@ -192,6 +195,48 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     name2: 'Escavalier',
     consumesItem: false,
     valid: (_, other) => Badge.fromLegacy(other).toSimple() === P.Shelmet
+  },
+  [P.Phantump]: {
+    badge: P.Trevenant,
+    name1: 'Phantump',
+    name2: 'Trevenant',
+    consumesItem: false,
+    valid: () => true
+  },
+  [P.Pumpkaboo]: {
+    badge: P.Gourgeist,
+    name1: 'Pumpkaboo',
+    name2: 'Gourgeist',
+    consumesItem: false,
+    valid: () => true
+  },
+  [Potw(P.Pumpkaboo, {form: 'small'})]: {
+    badge: Potw(P.Gourgeist, {form: 'small'}),
+    name1: 'Pumpkaboo',
+    name2: 'Gourgeist',
+    consumesItem: false,
+    valid: () => true
+  },
+  [Potw(P.Pumpkaboo, {form: 'average'})]: {
+    badge: Potw(P.Gourgeist, {form: 'average'}),
+    name1: 'Pumpkaboo',
+    name2: 'Gourgeist',
+    consumesItem: false,
+    valid: () => true
+  },
+  [Potw(P.Pumpkaboo, {form: 'large'})]: {
+    badge: Potw(P.Gourgeist, {form: 'large'}),
+    name1: 'Pumpkaboo',
+    name2: 'Gourgeist',
+    consumesItem: false,
+    valid: () => true
+  },
+  [Potw(P.Pumpkaboo, {form: 'super'})]: {
+    badge: Potw(P.Gourgeist, {form: 'super'}),
+    name1: 'Pumpkaboo',
+    name2: 'Gourgeist',
+    consumesItem: false,
+    valid: () => true
   },
 }
 

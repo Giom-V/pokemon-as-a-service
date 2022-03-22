@@ -199,7 +199,7 @@ export const kalosBuilder = {
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
     levelAt: 17, levelTo: 'potw-662',
-    pokedex: `These friendly Pok&eacute;mon send signals to one another with beautiful chirps and tail-feather movements.`,
+    pokedex: `These friendly Pokémon send signals to one another with beautiful chirps and tail-feather movements.`,
     hp: 45, attack: 50, defense: 43, spAttack: 40, spDefense: 38, speed: 62,
     move: ['Tackle', 'Peck'],
     moveTMs: [
@@ -249,7 +249,7 @@ export const kalosBuilder = {
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-664', eggGroup: ['Bug'],
     levelAt: 9, levelTo: 'potw-665',
-    pokedex: `When under attack from bird Pok&eacute;mon, it spews a poisonous black powder that causes paralysis on contact.`,
+    pokedex: `When under attack from bird Pokémon, it spews a poisonous black powder that causes paralysis on contact.`,
     hp: 38, attack: 35, defense: 40, spAttack: 27, spDefense: 25, speed: 35,
     move: ['Bug Bite'],
     moveTMs: [
@@ -401,7 +401,7 @@ export const kalosBuilder = {
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-672', eggGroup: ['Field'],
     levelAt: 32, levelTo: 'potw-673',
-    pokedex: `Thought to be one of the first Pok&eacute;mon to live in harmony with humans, it has a placid disposition.`,
+    pokedex: `Thought to be one of the first Pokémon to live in harmony with humans, it has a placid disposition.`,
     hp: 66, attack: 65, defense: 48, spAttack: 62, spDefense: 57, speed: 52,
     move: ['Razor Leaf'],
     moveTMs: [
@@ -484,7 +484,7 @@ export const kalosBuilder = {
     'Substitute', 'Work Up', 'Cotton Guard', 'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-677': ensurePkmnBuilder({
     species: 'Espurr', type1: 'Psychic', 
     tiers: ['Tiny Cup'], shiny: 'FALSE', gender: ['female', 'male'],
@@ -527,7 +527,7 @@ export const kalosBuilder = {
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-679', eggGroup: ['Mineral'],
     levelAt: 35, levelTo: 'potw-680',
-    pokedex: `Apparently this Pok&eacute;mon is born when a departed spirit inhabits a sword. It attaches itself to people and drinks their life force.`,
+    pokedex: `Apparently this Pokémon is born when a departed spirit inhabits a sword. It attaches itself to people and drinks their life force.`,
     hp: 45, attack: 80, defense: 100, spAttack: 35, spDefense: 37, speed: 28,
     move: ['Gyro Ball', 'Shadow Sneak'],
     moveTMs: [
@@ -560,7 +560,7 @@ export const kalosBuilder = {
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     syncableForms: ['blade', 'shield'],
     eggBase: 'potw-679', eggGroup: ['Mineral'],
-    pokedex: `Generations of kings were attended by these Pok&eacute;mon, which used their spectral power to manipulate and control people and Pok&eacute;mon.`,
+    pokedex: `Generations of kings were attended by these Pokémon, which used their spectral power to manipulate and control people and Pokémon.`,
     hp: 60, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 60,
     move: ['Iron Head', 'Shadow Claw'],
     moveTMs: [
@@ -580,7 +580,7 @@ export const kalosBuilder = {
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     eggBase: 'potw-679', eggGroup: ['Mineral'],
-    pokedex: `Generations of kings were attended by these Pok&eacute;mon, which used their spectral power to manipulate and control people and Pok&eacute;mon.`,
+    pokedex: `Generations of kings were attended by these Pokémon, which used their spectral power to manipulate and control people and Pokémon.`,
     hp: 60, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 60,
     move: ['Iron Head', 'Shadow Claw'],
     moveTMs: [
@@ -600,7 +600,7 @@ export const kalosBuilder = {
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     eggBase: 'potw-679', eggGroup: ['Mineral'],
-    pokedex: `Generations of kings were attended by these Pok&eacute;mon, which used their spectral power to manipulate and control people and Pok&eacute;mon.`,
+    pokedex: `Generations of kings were attended by these Pokémon, which used their spectral power to manipulate and control people and Pokémon.`,
     hp: 60, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 60,
     move: ['Iron Head', 'Shadow Claw'],
     moveTMs: [
@@ -615,7 +615,7 @@ export const kalosBuilder = {
     // ['Sacred Sword', "King's Shield"]
   ]
 
-  }),
+  }),/*
   'potw-682': ensurePkmnBuilder({
     species: 'Spritzee', type1: 'Fairy', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -707,7 +707,7 @@ export const kalosBuilder = {
     species: 'Malamar', type1: 'Dark', type2: 'Psychic', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     eggBase: 'potw-686', eggGroup: ['Water 1'],
-    pokedex: `It wields the most compelling hypnotic powers of any Pok&eacute;mon, and it forces others to do whatever it wants.`,
+    pokedex: `It wields the most compelling hypnotic powers of any Pokémon, and it forces others to do whatever it wants.`,
     hp: 86, attack: 92, defense: 88, spAttack: 68, spDefense: 75, speed: 73,
     move: ['Night Slash', 'Psycho Cut'],
     moveTMs: [
@@ -874,7 +874,7 @@ export const kalosBuilder = {
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-696', eggGroup: ['Monster'],
     levelAt: 39, levelTo: 'potw-697', // FIXME
-    pokedex: `This Pok&eacute;mon was restored from a fossil. If something happens that it doesn't like, it throws a tantrum and runs wild.`,
+    pokedex: `This Pokémon was restored from a fossil. If something happens that it doesn't like, it throws a tantrum and runs wild.`,
     hp: 58, attack: 89, defense: 77, spAttack: 45, spDefense: 45, speed: 48,
     move: ['Rock Throw', 'Dragon Claw'],
     moveTMs: [
@@ -910,7 +910,7 @@ export const kalosBuilder = {
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-698', eggGroup: ['Monster'],
     levelAt: 39, levelTo: 'potw-699', // FIXME
-    pokedex: `This ancient Pok&eacute;mon was restored  from part of its body that had been  frozen in ice for over 100 million years.`,
+    pokedex: `This ancient Pokémon was restored  from part of its body that had been  frozen in ice for over 100 million years.`,
     hp: 77, attack: 59, defense: 50, spAttack: 67, spDefense: 63, speed: 46,
     move: ['Ancient Power', 'Aurora Beam'],
     moveTMs: [
@@ -1019,7 +1019,7 @@ export const kalosBuilder = {
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
     levelAt: 40, levelTo: 'potw-705',
-    pokedex: `The weakest Dragon-Type Pok&eacute;mon, it lives in damp, shady places, so its body doesn't dry out.`,
+    pokedex: `The weakest Dragon-Type Pokémon, it lives in damp, shady places, so its body doesn't dry out.`,
     hp: 45, attack: 50, defense: 35, spAttack: 55, spDefense: 75, speed: 40,
     move: ['Dragon Breath'],
     moveTMs: [
@@ -1052,7 +1052,7 @@ export const kalosBuilder = {
     species: 'Goodra', type1: 'Dragon', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Arceus Cup' *//*], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
-    pokedex: `This very friendly Dragon-type Pok&eacute;mon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
+    pokedex: `This very friendly Dragon-type Pokémon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
     hp: 90, attack: 100, defense: 70, spAttack: 110, spDefense: 150, speed: 80,
     move: ['Dragon Pulse'],
     moveTMs: [
@@ -1081,7 +1081,7 @@ export const kalosBuilder = {
     'Substitute', 'Magic Room', 'Imprison', 'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-708': ensurePkmnBuilder({
     species: 'Phantump', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1124,7 +1124,7 @@ export const kalosBuilder = {
   'potw-710': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
-    syncableForms: ['small', 'average', 'large', 'jumbo'],
+    syncableForms: ['small', 'average', 'large', 'super'],
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
     levelTo: 'potw-711',
     pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
@@ -1190,7 +1190,7 @@ export const kalosBuilder = {
   ]
 
   }),
-  'potw-710-jumbo': ensurePkmnBuilder({
+  'potw-710-super': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
@@ -1210,7 +1210,7 @@ export const kalosBuilder = {
   'potw-711': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
-    syncableForms: ['small', 'average', 'large', 'jumbo'],
+    syncableForms: ['small', 'average', 'large', 'super'],
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
@@ -1288,7 +1288,7 @@ export const kalosBuilder = {
   ],
 
   }),
-  'potw-711-jumbo': ensurePkmnBuilder({
+  'potw-711-super': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
@@ -1307,7 +1307,7 @@ export const kalosBuilder = {
     // ['Trick-or-Treat']
   ],
 
-  }),
+  }),/*
   'potw-712': ensurePkmnBuilder({
     species: 'Bergmite', type1: 'Ice', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1396,7 +1396,7 @@ export const kalosBuilder = {
   'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' *//*], shiny: 'FALSE',
-    pokedex: `When this legendary Pok&eacute;mon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
+    pokedex: `When this legendary Pokémon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Dark Pulse', 'Oblivion Wing'],
     moveTMs: [
