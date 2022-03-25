@@ -328,7 +328,7 @@ export class PageRaidComponent implements OnInit {
   }
 
   async populateRaidsList() {
-    await this.firebase.dbSearch('raids', {
+    /*await this.firebase.dbSearch('raids', {
       ops: [
         ['host', '==', this.firebase.getUid()],
         ['state', '==', 0]
@@ -349,7 +349,7 @@ export class PageRaidComponent implements OnInit {
           }
         })
       }
-    })
+    })*/
 
     // Get public raids
     

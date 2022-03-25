@@ -63,7 +63,6 @@ import { PageMovedeleterComponent } from './pages/page-movedeleter/page-movedele
 import { PageMovetutorComponent } from './pages/page-movetutor/page-movetutor.component';
 import { ResearchTaskComponent } from './ui/research-task/research-task.component';
 import { MatchLogComponent } from './ui/match-log/match-log.component';
-import { CelServiceComponent } from './service/cel-service/cel-service.component';
 import { PageDowseComponent } from './pages/page-dowse/page-dowse.component';
 import { ButtonEventsComponent } from './ui/button-events/button-events.component';
 import { ButtonCurrencyComponent } from './ui/button-currency/button-currency.component';
@@ -116,7 +115,6 @@ import { ButtonTimersComponent } from './ui/button-timers/button-timers.componen
     PageMovetutorComponent,
     ResearchTaskComponent,
     MatchLogComponent,
-    CelServiceComponent,
     PageDowseComponent,
     ButtonEventsComponent,
     ButtonCurrencyComponent,
