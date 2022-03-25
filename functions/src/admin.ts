@@ -125,16 +125,18 @@ async function syncBadgesToSheet(auth) {
         const badge = new TeamsBadge(badgeId)
         badge.gender = '' // No gender badges?
         if (validBadges.includes(badge.toSprite())) {
-          if (settings.teamsSync === 'ALL' || settings.teamsSync === undefined) {
-            ldapList.add(badge.toSprite())
-          } else if (settings.teamsSync == 'SHINY' && badge.shiny) {
-            ldapList.add(badge.toSprite())
-          } else if (settings.teamsSync === 'LEGENDARY' && get(badgeId)?.rarity === 'LEGENDARY') {
-            ldapList.add(badge.toSprite())
-          } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.shiny && get(badgeId)?.rarity === 'LEGENDARY') {
-            ldapList.add(badge.toSprite())
-          } 
-        } else {
+          if (settings) {
+            if (settings.teamsSync === 'ALL' || settings.teamsSync === undefined) {
+              ldapList.add(badge.toSprite())
+            } else if (settings.teamsSync == 'SHINY' && badge.shiny) {
+              ldapList.add(badge.toSprite())
+            } else if (settings.teamsSync === 'LEGENDARY' && get(badgeId)?.rarity === 'LEGENDARY') {
+              ldapList.add(badge.toSprite())
+            } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.shiny && get(badgeId)?.rarity === 'LEGENDARY') {
+              ldapList.add(badge.toSprite())
+            }
+          }
+        } else if (badge.id < 649) {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
       }
@@ -233,8 +235,8 @@ async function syncBadgesToSheet(auth) {
     };
 
     const spreadsheetId = '11SNTsdTFwKniZexs6BoDEFC3WANfzByTKbHNiwwzQrk';
-    await new Promise((res) => {
-      sheets.spreadsheets.values.batchUpdate({
+    await new Promise(async (res) => {
+      await sheets.spreadsheets.values.batchUpdate({
         spreadsheetId,
         requestBody
       }, () => {

@@ -276,7 +276,7 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'This raid cannot be created today'
       }]
     }
-  }, {
+  }, /*{
     species: Potw(P.Pikachu, {var: 2}),
     condition: {
       hints: [{
@@ -284,7 +284,7 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'This raid cannot be created today'
       }]
     }
-  }],
+  }*/],
   /* 6-Star */
   [{
     species: Q.GLOBAL_QUESTS[0].boss,

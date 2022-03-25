@@ -139,14 +139,12 @@ echo "
 // Here is where we run scripts
 (async () => {
   try {
-    await postBadgeFor('potw-414-sandy')
-    await postBadgeFor('potw-414-trash')
-    await postBadgeFor('potw-414-plant')
-    await postBadgeFor('potw-414-plant-shiny')
-    await postBadgeFor('potw-414-sandy-shiny')
-    await postBadgeFor('potw-414-trash-shiny')
-    await postBadgeFor('potw-010-sandy')
-
+    await postBadgeFor('potw-555-ordinary')
+    await postBadgeFor('potw-681-shield')
+    await postBadgeFor('potw-710-average')
+    await postBadgeFor('potw-710-large')
+    await postBadgeFor('potw-710-small')
+    await postBadgeFor('potw-710-super')
 
     // const owners = await getRecipients('1977168197345869825')
     // console.log(owners)
