@@ -905,7 +905,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Beautifly]: ['charti'],
   [P.Shiftry]: ['tanga'],
   [P.Pelipper]: ['wacan'],
-  [P.Gardevoir]: ['gardevoirite'],
+  // [P.Gardevoir]: ['gardevoirite'],
   [P.Breloom]: ['coba'],
   [P.Sableye]: ['roseli'],
   [P.Aggron]: ['chople'],

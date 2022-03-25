@@ -136,6 +136,8 @@ export namespace Users {
        * Theme value.
        */
       theme: 'light' | 'dark' | 'default'
+      /** CEL */
+      flagSearch2: boolean
     }
     /**
      * Record of current research tasks and their progress.
