@@ -634,6 +634,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Gyarados, {count: 1}, p))
   list.push(...addIf(P.Porygon, {count: 1}, p))
   list.push(...addIf(P.Porygon, {event: 'SOFTWARE_FREEDOM_DAY', count: 20}, p))
+  list.push(...addIf(Potw(P.Porygon, {form: 'brin'}), {event: 'APRIL_FOOLS', count: 20}, p))
+  list.push(...addIf(Potw(P.Porygon, {form: 'page'}), {event: 'APRIL_FOOLS', count: 20}, p))
   list.push(...addIf(P.Dragonair, {count: 1}, p))
 
   // If the player has won at least six times in the Battle Stadium,

@@ -178,6 +178,18 @@ export const Events: EventMap = {
       return date.getMonth() === 2 && date.getDate() === 21
     }
   },
+  'APRIL_FOOLS': {
+    title: 'April Fools',
+    description: 'Trololol',
+    frequentSpecies: [],
+    encounterHoldItems: [],
+    other: ['Something strange is happening.'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 3 && date.getDate() === 1
+    }
+  },
   'EARTH_DAY': {
     title: 'Earth Day',
     description: 'Today let us celebrate the planet and all it has given us, for life has no undo shortcut.',

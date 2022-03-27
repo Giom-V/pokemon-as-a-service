@@ -9,6 +9,7 @@ export type EventId =
   'POKEMON_DAY' |
   'ST_PATRICKS' |
   'SPRING' |
+  'APRIL_FOOLS' |
   'EARTH_DAY' |
   'STARWARS_DAY' |
   'SUMMER' |
@@ -23,4 +24,4 @@ export type EventId =
   'WINTER' |
   'CHRISTMAS' |
   'NEW_YEARS_EVE'
-const eventCount =  24
+const eventCount =  25
