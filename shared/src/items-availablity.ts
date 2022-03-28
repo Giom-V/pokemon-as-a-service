@@ -439,6 +439,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Togetic),
       B2.Potw(P.Roselia),
       B2.Potw(P.Minccino),
+      B2.Potw(P.Floette),
     ],
     pokemon: {
       [B2.Potw(P.Togetic)]: {
@@ -449,6 +450,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Minccino)]: {
         badge: B2.Potw(P.Cinccino),
+      },
+      [B2.Potw(P.Floette)]: {
+        badge: B2.Potw(P.Florges),
       },
     },
     usable: () => true,

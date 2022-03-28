@@ -337,6 +337,11 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Froakie, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
   list.push(...addIf(P.Espurr, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
   list.push(...addIf(P.Honedge, {gate: CATCH_CHARM_BW, item: ['gengarite']}, p))
+  list.push(...addIf(Potw(P.Flabébé, {form: 'blue'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'blue'}, p))
+  list.push(...addIf(Potw(P.Flabébé, {form: 'orange'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'orange'}, p))
+  list.push(...addIf(Potw(P.Flabébé, {form: 'red'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'red'}, p))
+  list.push(...addIf(Potw(P.Flabébé, {form: 'white'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'white'}, p))
+  list.push(...addIf(Potw(P.Flabébé, {form: 'yellow'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'yellow'}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -587,6 +592,11 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(Potw(P.Pumpkaboo, {form: 'large'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
   list.push(...addIf(Potw(P.Pumpkaboo, {form: 'super'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
   list.push(...addIf(P.Phantump, {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
+  list.push(...addIf(Potw(P.Floette, {form: 'blue'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'blue'}, p))
+  list.push(...addIf(Potw(P.Floette, {form: 'orange'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'orange'}, p))
+  list.push(...addIf(Potw(P.Floette, {form: 'red'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'red'}, p))
+  list.push(...addIf(Potw(P.Floette, {form: 'white'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'white'}, p))
+  list.push(...addIf(Potw(P.Floette, {form: 'yellow'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'yellow'}, p))
 
   return {
     shinyMultipler: 1,

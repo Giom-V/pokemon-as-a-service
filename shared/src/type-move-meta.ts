@@ -260,6 +260,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Leech Seed": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: 0.9, flavor: "The user shoots seeds around the target which take root. Their energy is slowly sapped." },
    "Lick": { type: 'Ghost', attackKey: 'attack', power: 0.5, accuracy: 1, flavor: "The user creepily touches the target with its tongue. This may paralyze the target." },
    "Light Screen": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user creates a barrier that protects its side from special attacks." },
+   "Light of Ruin": { type: 'Fairy', attackKey: 'spAttack', power: 1.6, accuracy: 0.9, flavor: "The power of the Eternal Flower is used to deal massive damage. The user takes damage too." },
    "Liquidation": { type: 'Water', attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "A watery tackle strikes the target, which might lower its defense." },
    "Low Sweep": { type: 'Fighting', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user strikes at the target's feet, lowering their speed." },
    "Lucky Chant": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user enchants themselves to prevent critical hits from landing." },
@@ -931,6 +932,7 @@ export type MoveId =
   "Leech Seed" |
   "Lick" |
   "Light Screen" |
+  "Light of Ruin" |
   "Liquidation" |
   "Low Sweep" |
   "Lucky Chant" |

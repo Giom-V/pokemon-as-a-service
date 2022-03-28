@@ -4030,6 +4030,14 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Light of Ruin': {
+    name: 'Light of Ruin', type: 'Fairy',
+    criticalHit: 1, accuracy: 0.9, power: 1.6,
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    flavor: 'The power of the Eternal Flower is used to deal massive damage. The user takes damage too.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => RECOIL(inp, 2),
+  },
   Liquidation: {
     name: 'Liquidation',
     accuracy: 1,

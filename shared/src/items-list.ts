@@ -43,6 +43,14 @@ export interface Item {
    * Whether this item is actionable in your bag.
    */
   functional?: boolean
+  /**
+   * When `functional` is enabled, there is this second flag. When this flag
+   * is turned on as well, the item will be used without being associated with
+   * a single species.
+   *
+   * For some items, such as fossils, they will be restored directly.
+   */
+  direct?: boolean
 }
 
 export interface Berry extends Item {

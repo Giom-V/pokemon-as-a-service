@@ -1335,11 +1335,11 @@ export const Greninja = 658
 // 668 potw-668
 // undefined
 // 669 potw-669
-// undefined
+export const Flabébé = 669
 // 670 potw-670
-// undefined
+export const Floette = 670
 // 671 potw-671
-// undefined
+export const Florges = 671
 // 672 potw-672
 // undefined
 // 673 potw-673

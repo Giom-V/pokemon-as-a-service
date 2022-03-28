@@ -327,7 +327,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Work Up', 'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-669': ensurePkmnBuilder({
     species: 'Flabébé', type1: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -362,7 +362,7 @@ export const kalosBuilder = {
   ]
 
   }),
-  /* Defined as separate because it cannot evolve *//*
+  /* Defined as separate because it cannot evolve */
   'potw-670-eternal': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
     tiers: [], shiny: 'FALSE',
@@ -370,7 +370,8 @@ export const kalosBuilder = {
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
     hp: 54, attack: 45, defense: 47, spAttack: 75, spDefense: 98, speed: 52,
-    move: ['Fairy Wind'],
+    // move: ['Light of Ruin'],
+    move: ['Splash'],
     moveTMs: [
     'Solar Beam', 'Snore', 'Facade', 'Petal Blizzard', 'Dazzling Gleam', 
     'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Calm Mind', 
@@ -395,7 +396,7 @@ export const kalosBuilder = {
     'Captivate', 'Substitute', 'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-672': ensurePkmnBuilder({
     species: 'Skiddo', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
