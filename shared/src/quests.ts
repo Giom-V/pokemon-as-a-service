@@ -171,7 +171,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Complete some tasks to impress Mr. Underground.'],
   quest: L.ExplorerKit,
   item: 'explorerkit',
-}, /*{
+}, {
   docId: LEGENDARY_RAIDS,
   badge: 'potw-item-enigmastone',
   title: 'Discover the power of the Enigma Stone',
@@ -179,7 +179,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['What is causing Legendary Pokémon to appear?'],
   quest: L.EnigmaStone,
   item: 'enigmastone',
-}, */{
+}, {
   docId: MEGABRACELET,
   badge: 'megabracelet',
   title: 'Unlock the power of Mega Evolution',
