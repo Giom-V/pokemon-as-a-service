@@ -47,6 +47,11 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     raids: false,
   }
 
+  get questLabel() {
+    if (new Date().getDate() === 1) return 'NFTs' // April Fools!
+    return 'Quests'
+  }
+
   constructor(
     private firebase: FirebaseService,
     private dialogs: ManagerService,

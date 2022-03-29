@@ -25,7 +25,7 @@
 
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a>
       <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.sinnoh">Berry Farm</a>
-      <a routerLink="/base/quests" routerLinkActive="activebutton">Quests</a>
+      <a routerLink="/base/quests" routerLinkActive="activebutton">{{questLabel}}</a>
 
       <a routerLink="/profile/trainer" routerLinkActive="activebutton">Trainer Card</a>
       <a routerLink="/help/" routerLinkActive="activebutton">About</a>
