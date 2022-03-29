@@ -528,6 +528,12 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => false,
   },
+  obsidianmeteorite: {
+    filter: DeoxysFilter,
+    pokemon: DeoxysMap(),
+    usable: () => true,
+    consumes: () => false,
+  },
   pomeg: {
     filter: friendshipList,
     pokemon: friendshipPokemon,

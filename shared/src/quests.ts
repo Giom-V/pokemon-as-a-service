@@ -38,7 +38,7 @@ export interface Quest {
   recyclable?: boolean
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
-    'Xv1vMdFBFFqitJNgmPrU' | 'vJHZReab8dpsCgz6ixJy' |
+    'DX_DNA_RNA_SPACE' | 'vJHZReab8dpsCgz6ixJy' |
     'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER',
   completion?: string
 }
@@ -336,40 +336,38 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['A strange lifeform has been identified in the middle of a meteorite from outer space!'],
   encounter: P.Deoxys,
   recyclable: true,
+  item: 'obsidianmeteorite',
   completion: `A burst of light shoots out of the meteorite and a lifeform assembles itself.
   It looks around at its surroundings with an air of curiosity. It seems to find you
   to be the most curious.`
 }, {
   docId: L.DEOXYS_ATK,
   quest: L.captureDeoxysAtk,
-  badge: 'potw-encounter-meteorite',
+  badge: 'potw-item-rigidmeteorite',
   title: 'The strange lifeform attacks!',
   gate: L.DEOXYS,
   hint: ['The strange lifeform is growing to an intimidating size!'],
-  encounter: P.Deoxys_Attack,
-  recyclable: true,
+  item: 'rigidmeteorite',
   completion: `Through the chaos of its attacks, it stops when it spots you. The
   lifeform appears to be intimidated by you, and it calms down.`
 }, {
   docId: L.DEOXYS_DEF,
   quest: L.captureDeoxysDef,
-  badge: 'potw-encounter-meteorite',
+  badge: 'potw-item-sturdymeteorite',
   title: 'The strange lifeform protects!',
   gate: L.DEOXYS,
   hint: ['Attempts to subdue the lifeform are being nullified with its shielding!'],
-  encounter: P.Deoxys_Defense,
-  recyclable: true,
+  item: 'sturdymeteorite',
   completion: `The lifeform's barriers seem impenetrable. Yet, when it sees you nearby,
   the barriers go away and it seems to await your response.`
 }, {
   docId: L.DEOXYS_SPE,
   quest: L.captureDeoxysSpe,
-  badge: 'potw-encounter-meteorite',
+  badge: 'potw-item-smoothmeteorite',
   title: 'The strange lifeform vanishes!',
   gate: L.DEOXYS,
   hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!'],
-  encounter: P.Deoxys_Speed,
-  recyclable: true,
+  item: 'smoothmeteorite',
   completion: `While others search far and wide for the missing lifeform, it appears to
   have retreated into the meteorite. It reforms as it detects your presence.`,
 }, {
@@ -1082,7 +1080,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
     const map = Object.entries(pokemon)
       .filter(([key, _]) => new Badge(key).id === I.Chikorita)
       .map(([_, value]) => value)
-    if (map) {
+    if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
     }
     return 0
@@ -1112,7 +1110,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
     const map = Object.entries(pokemon)
     .filter(([key, _]) => new Badge(key).id === I.Typhlosion)
     .map(([_, value]) => value)
-    if (map) {
+    if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
     }
     return 0
@@ -1129,7 +1127,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
     const map = Object.entries(pokemon)
     .filter(([key, _]) => [I.Burmy, I.Wormadam, I.Mothim].includes(new Badge(key).id))
     .map(([_, value]) => value)
-    if (map) {
+    if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
     }
     return 0
@@ -1145,12 +1143,12 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   }]
 }, {
   badge: 'space-kyurem',
-  title: 'Negative Space Kyurem (Placeholder)',
+  title: 'Negative Space Kyurem',
   condition: ({pokemon}) => {
     const map = Object.entries(pokemon)
     .filter(([key, _]) => new Badge(key).id === I.Kyurem)
     .map(([_, value]) => value)
-    if (map) {
+    if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
     }
     return 0
