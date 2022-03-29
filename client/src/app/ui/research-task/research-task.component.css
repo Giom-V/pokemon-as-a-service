@@ -19,3 +19,7 @@ button.trash {
 button.complete {
   vertical-align: top;
 }
+
+mat-progress-spinner {
+  display: inherit;
+}

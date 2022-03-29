@@ -9,6 +9,7 @@ import { getAllPokemon, TPokemon } from "./badge-inflate";
 import { Badge } from "./badge3";
 import { Users } from "./server-types";
 import { FriendSafariMap } from "./friend-safari";
+import { Region } from "./pokedex";
 
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
@@ -169,6 +170,23 @@ export function requireItem(item: ItemId | ItemId[]): (req: Requirements) => boo
       item.filter(i => req.items[i] !== undefined && req.items[i]! > 0).length === item.length
   }
   return (req: Requirements) => req.items[item] !== undefined && req.items[item]! > 0
+}
+
+export function registerShinyRegion(region: Region): (req: Requirements) => number {
+  return (req: Requirements) => {
+    const badgeMap = new Map()
+    for (const key of Object.keys(req.pokemon)) {
+      const badge = new Badge(key)
+      if (badge.personality.shiny) {
+        const {id} = badge
+        if (region.range[0] <= id && id <= region.range[1]) {
+          badgeMap.set(badge.id, true)
+        }
+      }
+    }
+    console.log(badgeMap)
+    return [...badgeMap.values()].filter(n => n === true).length
+  }
 }
 
 export const Squirtbottle: LegendaryQuest = {

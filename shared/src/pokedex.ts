@@ -1,4 +1,4 @@
-interface Region {
+export interface Region {
   key: string
   label: string
   range: [number, number],

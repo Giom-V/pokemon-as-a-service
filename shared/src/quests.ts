@@ -722,6 +722,51 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: regions[5].total,
     sprite: 'potw-dex-unova',
   }],
+},{
+  badge: 'potw-shiny-kanto',
+  title: `Oak's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[1]),
+  hints: [{
+    description: 'Professor Oak wants you to find all the rare Pokémon in Kanto',
+    count: regions[1].total,
+    sprite: 'potw-shiny-kanto',
+  }],
+}, {
+  badge: 'potw-shiny-johto',
+  title: `Elm's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[2]),
+  hints: [{
+    description: 'Professor Elm wants you to find all the rare Pokémon in Johto',
+    count: regions[2].total,
+    sprite: 'potw-shiny-johto',
+  }],
+}, {
+  badge: 'potw-shiny-hoenn',
+  title: `Birch's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[3]),
+  hints: [{
+    description: 'Professor Birch wants you to find all the rare Pokémon in Hoenn',
+    count: regions[3].total,
+    sprite: 'potw-shiny-hoenn',
+  }],
+}, {
+  badge: 'potw-shiny-sinnoh',
+  title: `Rowan's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[4]),
+  hints: [{
+    description: 'Professor Rowan wants you to find all the rare Pokémon in Sinnoh',
+    count: regions[4].total,
+    sprite: 'potw-shiny-sinnoh',
+  }],
+}, {
+  badge: 'potw-shiny-unova',
+  title: `Juniper's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[5]),
+  hints: [{
+    description: 'Professor Juniper wants you to find all the rare Pokémon in Unova',
+    count: regions[5].total,
+    sprite: 'potw-rare-unova',
+  }],
 }, {
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',
@@ -810,6 +855,45 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Hatch 1000 eggs.',
     count: 1000,
     sprite: 'egg4',
+  }]
+}, {
+  badge: 'battle-champ',
+  title: 'Battle Champ',
+  condition: (r) => r.battleStadiumRecord[1],
+  hints: [{
+    description: 'Win 151 battles.',
+    count: 151,
+    sprite: 'champion1', // Lance
+  }, {
+    description: 'Win 250 battles.',
+    count: 250,
+    sprite: 'champion2', // Lance
+  }]
+}, {
+  badge: 'raid-champ',
+  title: 'Raid Champ',
+  condition: (r) => r.raidRecord[1],
+  hints: [{
+    description: 'Win 151 battles.',
+    count: 151,
+    sprite: 'raid1', // Blue
+  }, {
+    description: 'Win 250 battles.',
+    count: 250,
+    sprite: 'raid1', // Silver
+  }]
+}, {
+  badge: 'move-tutor',
+  title: 'Move Expert',
+  condition: (r) => r.moveTutors,
+  hints: [{
+    description: 'Move tutor 50 Pokémon.',
+    count: 50,
+    sprite: 'movetutor1', // Gentleman
+  }, {
+    description: 'Move tutor 250 Pokémon.',
+    count: 250,
+    sprite: 'movetutor1', // Gentleman
   }]
 }, {
   badge: 'catch-female',
@@ -917,6 +1001,10 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 100 Fighting-type Pokémon.',
     count: 100,
     sprite: 'type-fighting',
+  }, {
+    description: 'Catch 250 Fighting-type Pokémon.',
+    count: 250,
+    sprite: 'type-fighting2',
   }]
 }, {
   badge: 'type-steel',
@@ -926,6 +1014,10 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 100 Steel-type Pokémon.',
     count: 100,
     sprite: 'type-steel',
+  }, {
+    description: 'Catch 250 Steel-type Pokémon.',
+    count: 250,
+    sprite: 'type-steel2',
   }]
 }, {
   badge: 'type-rock',
@@ -935,6 +1027,10 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 100 Rock-type Pokémon.',
     count: 100,
     sprite: 'type-rock',
+  }, {
+    description: 'Catch 250 Rock-type Pokémon.',
+    count: 250,
+    sprite: 'type-rock2',
   }]
 }, {
   badge: 'type-grass',
@@ -944,6 +1040,10 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 100 Grass-type Pokémon.',
     count: 100,
     sprite: 'type-grass',
+  }, {
+    description: 'Catch 250 Grass-type Pokémon.',
+    count: 250,
+    sprite: 'type-grass2', // Camper
   }]
 }, {
   badge: 'type-water',
@@ -953,6 +1053,10 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 100 Water-type Pokémon.',
     count: 100,
     sprite: 'type-water',
+  }, {
+    description: 'Catch 250 Water-type Pokémon.',
+    count: 250,
+    sprite: 'type-water2',
   }]
 }, {
   badge: 'type-fire',
@@ -962,6 +1066,10 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 151 Fire-type Pokémon.',
     count: 151, /* More as a way to track the Victini quest */
     sprite: 'type-fire',
+  }, {
+    description: 'Catch 250 Fire-type Pokémon.',
+    count: 250,
+    sprite: 'type-fire2',
   }],
 }, {
   badge: 'type-psychic',
@@ -971,105 +1079,153 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 151 Psychic-type Pokémon.',
     count: 151, /* More as a way to track the Victini quest */
     sprite: 'type-psychic',
+  }, {
+    description: 'Catch 250 Psychic-type Pokémon.',
+    count: 250,
+    sprite: 'type-psychic2',
   }],
 }, {
   badge: 'type-flying',
   title: 'Bird Keeper',
   condition: L.countType('Flying'),
   hints: [{
-    description: 'Catch 200 Flying-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Flying-type Pokémon.',
+    count: 100,
     sprite: 'type-flying',
+  }, {
+    description: 'Catch 250 Flying-type Pokémon.',
+    count: 250,
+    sprite: 'type-flying2',
   }],
 }, {
   badge: 'type-bug',
   title: 'Bug Catcher',
   condition: L.countType('Bug'),
   hints: [{
-    description: 'Catch 200 Bug-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Bug-type Pokémon.',
+    count: 100,
     sprite: 'type-bug',
+  }, {
+    description: 'Catch 250 Bug-type Pokémon.',
+    count: 250,
+    sprite: 'type-bug2',
   }],
 }, {
   badge: 'type-electric',
   title: 'Engineer',
   condition: L.countType('Electric'),
   hints: [{
-    description: 'Catch 200 Electric-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Electric-type Pokémon.',
+    count: 100,
     sprite: 'type-electric',
+  }, {
+    description: 'Catch 250 Electric-type Pokémon.',
+    count: 250,
+    sprite: 'type-electric2', // Guitarist
   }],
 }, {
   badge: 'type-ghost',
   title: 'Channeler',
   condition: L.countType('Ghost'),
   hints: [{
-    description: 'Catch 200 Ghost-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Ghost-type Pokémon.',
+    count: 100,
     sprite: 'type-ghost',
+  }, {
+    description: 'Catch 250 Ghost-type Pokémon.',
+    count: 250,
+    sprite: 'type-ghost2',
   }],
 }, {
   badge: 'type-dragon',
   title: 'Cool Trainer',
   condition: L.countType('Dragon'),
   hints: [{
-    description: 'Catch 200 Dragon-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Dragon-type Pokémon.',
+    count: 100,
     sprite: 'type-dragon',
+  }, {
+    description: 'Catch 250 Dragon-type Pokémon.',
+    count: 250,
+    sprite: 'type-dragon2',
   }],
 }, {
   badge: 'type-fairy',
   title: 'Lass',
   condition: L.countType('Fairy'),
   hints: [{
-    description: 'Catch 200 Fairy-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Fairy-type Pokémon.',
+    count: 100,
     sprite: 'type-fairy',
+  }, {
+    description: 'Catch 250 Fairy-type Pokémon.',
+    count: 250,
+    sprite: 'type-fairy2',
   }],
 }, {
   badge: 'type-dark',
   title: 'Rocker',
   condition: L.countType('Dark'),
   hints: [{
-    description: 'Catch 200 Dark-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Dark-type Pokémon.',
+    count: 100,
     sprite: 'type-dark',
+  }, {
+    description: 'Catch 250 Dark-type Pokémon.',
+    count: 250,
+    sprite: 'type-dark2', //Juggler
   }],
 }, {
   badge: 'type-ice',
-  title: 'Ice Fisherman',
+  title: 'Winter Sportsperson',
   condition: L.countType('Ice'),
   hints: [{
-    description: 'Catch 200 Ice-type Pokémon.',
-    count: 200,
-    sprite: 'type-ice',
+    description: 'Catch 100 Ice-type Pokémon.',
+    count: 100,
+    sprite: 'type-ice', // Ice Fisherman
+  }, {
+    description: 'Catch 250 Ice-type Pokémon.',
+    count: 250,
+    sprite: 'type-ice2', // Skier
   }],
 }, {
   badge: 'type-normal',
   title: 'Poké Maniac',
   condition: L.countType('Normal'),
   hints: [{
-    description: 'Catch 200 Normal-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Normal-type Pokémon.',
+    count: 100,
     sprite: 'type-normal',
+  }, {
+    description: 'Catch 250 Normal-type Pokémon.',
+    count: 250,
+    sprite: 'type-normal2',
   }],
 }, {
   badge: 'type-ground',
   title: 'Tamer',
   condition: L.countType('Ground'),
   hints: [{
-    description: 'Catch 200 Ground-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Ground-type Pokémon.',
+    count: 100,
     sprite: 'type-ground',
+  }, {
+    description: 'Catch 250 Ground-type Pokémon.',
+    count: 250,
+    sprite: 'type-ground2', // Teacher
   }],
 }, {
   badge: 'type-poison',
   title: 'Biker',
   condition: L.countType('Poison'),
   hints: [{
-    description: 'Catch 200 Poison-type Pokémon.',
-    count: 200,
+    description: 'Catch 100 Poison-type Pokémon.',
+    count: 100,
     sprite: 'type-poison',
+  }, {
+    description: 'Catch 250 Poison-type Pokémon.',
+    count: 250,
+    sprite: 'type-poison2',
   }],
 }]
 

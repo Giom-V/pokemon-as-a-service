@@ -123,7 +123,7 @@ export class QuestMedalComponent implements OnInit {
     })()
     this.stage = medal
     this.counter = counter
-    this.nextStage = this.medal!.hints[i + 1]
+    this.nextStage = this.medal!.hints[i]
     this.src = quest(this.stage.sprite)
     if (counter < this.medal!.hints[0].count) {
       this.classList = 'unfound'

@@ -1,4 +1,4 @@
-<img src="{{src}}" alt="Quest medal {{quest?.title}}"
+<img src="{{src}}" alt="Quest medal {{quest?.title}} {{medal?.title}}"
   (click)="open()" class="{{classList}}" *ngIf="!gated" />
 
 <dialog #dialog>
@@ -11,6 +11,10 @@
         {{counter}} / {{stage?.count}}
       </span>
     </p>
+    <div *ngIf="nextStage">
+      Next: {{nextStage.count}}
+      <mat-progress-bar mode="determinate" value="{{counter / nextStage?.count * 100}}"></mat-progress-bar>
+    </div>
   </div>
   <div *ngIf="quest">
     <h1>{{quest.title}}</h1>
