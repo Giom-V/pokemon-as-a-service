@@ -169,6 +169,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Focus Energy": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user takes a moment to focus. Their next hits might be more critical." },
    "Focus Punch": { type: 'Fighting', attackKey: 'attack', power: 1.7, accuracy: 1, flavor: "The user takes a turn to focus. If they can stay focused, this attack does a lot of damage." },
    "Force Palm": { type: 'Fighting', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user strikes with open palms, which might paralyze the target." },
+   "Foresight": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "Using infrared vision, the user is able to hit Ghost-types with Normal and Psychic-type moves." },
    "Forest's Curse": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is hit by a strange force and becomes Grass-type." },
    "Foul Play": { type: 'Dark', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user hits the target with anger. The user does more damage the higher the target's attack." },
    "Freeze-Dry": { type: 'Ice', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "A rapid cooling of the target may leave them frozen. This move is super-effective against Water-types." },
@@ -252,6 +253,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "King's Shield": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly." },
    "Knock Off": { type: 'Dark', attackKey: 'attack', power: 0.75, accuracy: 1, flavor: "The user smacks the item out of the target's hand." },
    "Land's Wrath": { type: 'Ground', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "All nearby foes are pulled into the land, which is feeling wrathful." },
+   "Laser Focus": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user takes a moment to focus. Their next hits might be more critical." },
    "Lava Plume": { type: 'Fire', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user explodes with gushes of lava, hitting all in sight." },
    "Leaf Blade": { type: 'Grass', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user slices with sharp blades of grass. Critical hits are more likely." },
    "Leaf Storm": { type: 'Grass', attackKey: 'spAttack', power: 1.5, accuracy: 0.9, flavor: "The user assaults the target with an intense gust of leaves. This reduces the user's special attack." },
@@ -283,11 +285,12 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Milk Drink": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user produces a sweet dairy drink, healing itself." },
    "Mimic": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user copies what the target is doing." },
    "Minimize": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user shrinks itself, making it more nimble and evasive." },
+   "Miracle Eye": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The power of a magic eye allows Dark-types to be hit by Psychic-type moves." },
+   "Mirror Coat": { type: 'Psychic', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user retaliates against the target's special attack." },
+   "Mirror Shot": { type: 'Steel', attackKey: 'spAttack', power: 0.85, accuracy: 0.85, flavor: "The user emits a reflective burst of energy. It might drop the target's speed." },
    "Mist": { type: 'Ice', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers the entire field in a mist. Stat drops become impossible." },
    "Mist Ball": { type: 'Psychic', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "The user shoots a flurry of down. This may drop the target's special attack." },
    "Misty Terrain": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Incenses the field to make it misty. This applies some benefits." },
-   "Mirror Coat": { type: 'Psychic', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user retaliates against the target's special attack." },
-   "Mirror Shot": { type: 'Steel', attackKey: 'spAttack', power: 0.85, accuracy: 0.85, flavor: "The user emits a reflective burst of energy. It might drop the target's speed." },
    "Moonblast": { type: 'Fairy', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user harnesses lunar power in this attack. The target's special defense might drop." },
    "Moonlight": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user repairs damage with moonlight. The amount healed depends on the sun's strength." },
    "Morning Sun": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user repairs damage with sunlight. The amount healed depends on the sun's strength." },
@@ -308,6 +311,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Nuzzle": { type: 'Electric', attackKey: 'attack', power: 0.4, accuracy: 1, flavor: "Rubbing against the target will cause them to become paralyzed." },
    "Oblivion Wing": { type: 'Flying', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user drains the target of its energy." },
    "Octazooka": { type: 'Water', attackKey: 'spAttack', power: 0.85, accuracy: 1, flavor: "The user shoots a ball of ink at high speeds from its mouth." },
+   "Odor Sleuth": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "You can hide but you cannot stop smelling." },
    "Ominous Wind": { type: 'Ghost', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The user conjures a strange wind that causes goosebumps. All of its stats might rise." },
    "Origin Pulse": { type: 'Water', attackKey: 'attack', power: 1.3, accuracy: 0.85, flavor: "The first waters erupts forward and strkes the targets." },
    "Outrage": { type: 'Dragon', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user might start a tantrum that causes serious damage. Then it becomes confused." },
@@ -564,6 +568,7 @@ export const SupportMoves: MoveId[] = [
    "Flatter",
    "Flower Shield",
    "Focus Energy",
+   "Foresight",
    "Forest's Curse",
    "Geomancy",
    "Glare",
@@ -588,6 +593,7 @@ export const SupportMoves: MoveId[] = [
    "Ion Deluge",
    "Iron Defense",
    "King's Shield",
+   "Laser Focus",
    "Leech Seed",
    "Light Screen",
    "Lucky Chant",
@@ -598,6 +604,7 @@ export const SupportMoves: MoveId[] = [
    "Milk Drink",
    "Mimic",
    "Minimize",
+   "Miracle Eye",
    "Mist",
    "Misty Terrain",
    "Moonlight",
@@ -605,6 +612,7 @@ export const SupportMoves: MoveId[] = [
    "Mud Sport",
    "Nasty Plot",
    "Noble Roar",
+   "Odor Sleuth",
    "Play Nice",
    "Poison Gas",
    "Poison Powder",
@@ -841,6 +849,7 @@ export type MoveId =
   "Focus Energy" |
   "Focus Punch" |
   "Force Palm" |
+  "Foresight" |
   "Forest's Curse" |
   "Foul Play" |
   "Freeze-Dry" |
@@ -924,6 +933,7 @@ export type MoveId =
   "King's Shield" |
   "Knock Off" |
   "Land's Wrath" |
+  "Laser Focus" |
   "Lava Plume" |
   "Leaf Blade" |
   "Leaf Storm" |
@@ -955,11 +965,12 @@ export type MoveId =
   "Milk Drink" |
   "Mimic" |
   "Minimize" |
+  "Miracle Eye" |
+  "Mirror Coat" |
+  "Mirror Shot" |
   "Mist" |
   "Mist Ball" |
   "Misty Terrain" |
-  "Mirror Coat" |
-  "Mirror Shot" |
   "Moonblast" |
   "Moonlight" |
   "Morning Sun" |
@@ -980,6 +991,7 @@ export type MoveId =
   "Nuzzle" |
   "Oblivion Wing" |
   "Octazooka" |
+  "Odor Sleuth" |
   "Ominous Wind" |
   "Origin Pulse" |
   "Outrage" |

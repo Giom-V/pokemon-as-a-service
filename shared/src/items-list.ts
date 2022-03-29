@@ -2101,16 +2101,15 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Fake Tears')]: genTr(90, 'Fake Tears', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Grass Whistle')]: genTr(91, 'Grass Whistle',{
+  [TX('tr', 'Grass Whistle')]: genTr(91, 'Grass Whistle', {
     buy: 10, sell: 5,
   }),
-  /*
-  [TX('tr', 'Odor Sleuth')]: genTr(92, 'Grass Whistle',{
+  [TX('tr', 'Odor Sleuth')]: genTr(92, 'Odor Sleuth', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Miracle Eye')]: genTr(93, 'Grass Whistle',{
+  [TX('tr', 'Miracle Eye')]: genTr(93, 'Miracle Eye', {
     buy: 0, sell: 5,
-  }),
+  }),/*
   [TX('tr', 'Laser Focus')]: genTr(94, 'Grass Whistle',{
     buy: 0, sell: 5,
   }),
