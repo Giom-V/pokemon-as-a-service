@@ -196,6 +196,10 @@ export class PageRaidComponent implements OnInit {
     return this.user.items['wishingpiece'].toLocaleString()
   }
 
+  get passCountStr() {
+    return this.passCount.toLocaleString()
+  }
+
   constructor(
     readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,

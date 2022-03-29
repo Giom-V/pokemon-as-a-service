@@ -73,6 +73,7 @@ export class PageDowseComponent implements OnInit {
   answer?: string
   res?: ResUi
   textRes: string = ''
+  loaded: boolean = false
 
   constructor(
     private firebase: FirebaseService,
@@ -80,8 +81,9 @@ export class PageDowseComponent implements OnInit {
 
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
-      if (user) {
+      if (user && !this.loaded) {
         this.dowse()
+        this.loaded = true
       }
     })
   }
