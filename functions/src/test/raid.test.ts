@@ -19,8 +19,12 @@ const host = 'placeholder'
 const location = 'US-MTV'
 const locationLabel = 'Mountain View'
 const locationWeather = 'Rain'
-const timestamp = {} as unknown as FirebaseFirestore.FieldValue
-const timestampLastUpdated = {} as unknown as FirebaseFirestore.FieldValue
+const timestamp = {
+  toMillis: () => Date.now() - 1000
+} as unknown as FirebaseFirestore.Timestamp
+const timestampLastUpdated = {
+  toMillis: () => Date.now() - 1000
+} as unknown as FirebaseFirestore.Timestamp
 
 const emptyRaid = () => {
   const raid: DbRaid = {

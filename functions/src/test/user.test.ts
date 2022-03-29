@@ -89,6 +89,8 @@ test('hasPokemonFuzzy', t => {
     ['4#3Yf_4' as PokemonId]: 1, // Charm w/MasterBall
     ['7#3Yf_4' as PokemonId]: 1, // Squirtle w/MasterBall
     ['a#Yf_5' as PokemonId]: 1, // Caterpie in NYC
+    ['2q#Yf_4' as PokemonId]: 5, // Meganium
+    ['2q#YL_4' as PokemonId]: 1, // Fancy Meganium
   }
   const squirtMatch = Badge.match('7#Yf_4', ['7#3Yf_4'] as unknown as PokemonId[], MATCH_GTS)
   t.true(squirtMatch.match, 'SquirtMatch failed')
@@ -97,6 +99,7 @@ test('hasPokemonFuzzy', t => {
   t.true(hasPokemonFuzzy(user, '7#Yf_4'), 'Should match Squirtle')
   t.true(hasPokemonFuzzy(user, ['4#Yf_4', '4#Yf_4'] as unknown as PokemonId[]), 'Should have two valid Charm')
   t.true(hasPokemonFuzzy(user, 'a#Yf_4'), 'Should have a valid Caterpie')
+  t.true(hasPokemonFuzzy(user, ['2q#Yf_4', '2q#YL_4' as PokemonId]), 'Should have both Meganium')
 
   t.false(hasPokemonFuzzy(user, ['5#Yf_4'] as unknown as PokemonId[]), 'Does not have any Charmeleons')
 })
