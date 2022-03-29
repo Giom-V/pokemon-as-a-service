@@ -140,6 +140,14 @@ export namespace Users {
        * Common Expression Langauge
        */
       flagSearch2: boolean
+      /**
+       * Text & autocomplete to select user location
+       */
+      flagLocation2: boolean
+      /**
+       * Feature flag for tags
+       */
+      flagTag: boolean
     }
     /**
      * Record of current research tasks and their progress.

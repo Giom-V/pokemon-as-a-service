@@ -140,6 +140,13 @@ export const season = (location: Location, date: Date) => {
 
 export function getLocalTime(user: Users.Doc) {
   if (!user || !user.location) return new Date()
+  if (!user.location) {
+    console.error(`User ${user.ldap} has no canonical location`)
+  }
+  if (!Globe[user.location]) {
+    console.error(`Cannot get timezone of undefined location ${user.location} for ${user.ldap}`)
+    return new Date()
+  }
   const {timezone} = Globe[user.location]
   let st = spacetime()
   st = st.goto(timezone)

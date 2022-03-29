@@ -61,11 +61,19 @@
   </i>
   <br>
 
-  <select [(ngModel)]="nextLocation" (change)="travel()">
+  <select *ngIf="!pickFlag" [(ngModel)]="nextLocation" (change)="travel()">
     <option *ngFor="let item of allLocations" [value]="item.id">
       {{item.id}} - {{item.label}}
     </option>
   </select>
+  <input *ngIf="pickFlag" [(ngModel)]="nextLocation" list="_loc_list"/>
+  <br>
+  <button *ngIf="pickFlag" mat-button (click)="travel()">Let's Go!</button>
+  <datalist id="_loc_list">
+    <option *ngFor="let item of locationLabels" value="{{item}}">
+      {{item}}
+    </option>
+  </datalist>
   <br>
 
   <a href="{{locationFr}}" target="_blank">

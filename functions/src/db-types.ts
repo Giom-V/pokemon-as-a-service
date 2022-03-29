@@ -135,6 +135,14 @@ export namespace Users {
        * Theme value.
        */
       theme: 'light' | 'dark' | 'default'
+      /**
+       * Use CEL
+       */
+      flagSearch2?: boolean
+      /**
+       * Enable tagging of Pokemon.
+       */
+      flagTag?: boolean
     }
     /**
      * Record of current research tasks and their progress.

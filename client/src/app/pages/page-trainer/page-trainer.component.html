@@ -80,10 +80,19 @@
     Try out the latest features before they roll out to everyone.
 
     <br><br>
-
     <mat-slide-toggle [(ngModel)]="settings.flagSearch2" (click)="updateSetting('flagSearch2')">
-      Filter with Common Expression Language (Experimental)
+      Filter with Common Expression Language
     </mat-slide-toggle>
+
+    <br><br>
+    <mat-slide-toggle [(ngModel)]="settings.flagLocation2" (click)="updateSetting('flagSearch2')">
+      Location Selection Autocomplete
+    </mat-slide-toggle>
+
+    <!-- <br><br>
+    <mat-slide-toggle [(ngModel)]="settings.flagTag" (click)="updateSetting('flagTag')">
+      Enable Tagging
+    </mat-slide-toggle> -->
   </p>
 </collapsible-card>
 

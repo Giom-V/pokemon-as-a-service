@@ -45,6 +45,8 @@ const isDusk = (localDate: Spacetime) => {
 export class ButtonLocationComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
   user?: Users.Doc
+  pickFlag: boolean = false
+  locationLabels = Object.values(Globe).map(l => l.label)
   forecast?: WeatherType
   forecastIcon: string = "wb_sunny"
 
@@ -78,6 +80,7 @@ export class ButtonLocationComponent implements OnInit {
     this.firebase.subscribeUser(async user => {
       if (!user) return
       this.user = user
+      this.pickFlag = user.settings.flagLocation2
       this.current = Globe[user.location]
       this.nextLocation = user.location
       const location = user.location
@@ -111,6 +114,10 @@ export class ButtonLocationComponent implements OnInit {
   }
 
   async travel() {
+    if (!Globe[this.nextLocation] || this.pickFlag) {
+      this.nextLocation = Object.entries(Globe)
+        .filter(([key, value]) => value.label === this.nextLocation)[0][0]
+    }
     try {
       await this.firebase.exec('user_location', {location: this.nextLocation})
       this.firebase.refreshUser()
