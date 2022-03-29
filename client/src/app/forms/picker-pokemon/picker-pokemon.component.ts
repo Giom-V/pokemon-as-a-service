@@ -122,4 +122,8 @@ export class PickerPokemonComponent implements OnInit {
   celDemo() {
     this.celDialog.open()
   }
+
+  reset() {
+    this._selection = []
+  }
 }

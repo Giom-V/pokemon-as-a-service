@@ -606,7 +606,7 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
 interface TagOperation {
   species: PokemonId
   shouldTag: boolean
-  tag: string
+  tags: string[]
 }
 
 interface TagParams {
@@ -637,20 +637,22 @@ export const tag = functions.https.onCall(async (data: TagParams, context) => {
 
     for (const op of operations) {
       const badge = new Badge(op.species)
-      const isCustom = DEFAULT_TAGS.includes(op.tag as Tag)
-      if (op.shouldTag) {
-        if (isCustom) {
-          throw new functions.https.HttpsError('failed-precondition',
-            'You cannot use a custom tag at this time.')
+      for (const tag of op.tags) {
+        const isCustomTag = !DEFAULT_TAGS.includes(tag as Tag)
+        if (op.shouldTag) {
+          if (isCustomTag) {
+            throw new functions.https.HttpsError('failed-precondition',
+              'You cannot use a custom tag at this time.')
+          }
+          badge.defaultTags.push(tag as Tag)
+        } else {
+          const index = badge.defaultTags.indexOf(tag as Tag)
+          if (index === -1) {
+            throw new functions.https.HttpsError('failed-precondition',
+              'You cannot use remove an untagged tag.')
+          }
+          badge.defaultTags.splice(index, 1)
         }
-        badge.defaultTags.push(op.tag as Tag)
-      } else {
-        const index = badge.defaultTags.indexOf(op.tag as Tag)
-        if (index === -1) {
-          throw new functions.https.HttpsError('failed-precondition',
-            'You cannot use remove an untagged tag.')
-        }
-        badge.defaultTags.splice(index, 1)
       }
       removePokemon(user, new Badge(op.species))
       addPokemon(user, badge)

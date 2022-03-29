@@ -38,7 +38,7 @@ import { MartButtonComponent } from './ui/mart-button/mart-button.component';
 import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
 import { MartSectionComponent } from './ui/mart-section/mart-section.component';
 import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PokemonDialogComponent } from './dialogs/pokemon-dialog/pokemon-dialog.component';
 import { PageQuestsComponent } from './pages/page-quests/page-quests.component';
 import { QuestMedalComponent } from './ui/quest-medal/quest-medal.component';
@@ -68,6 +68,8 @@ import { ButtonEventsComponent } from './ui/button-events/button-events.componen
 import { ButtonCurrencyComponent } from './ui/button-currency/button-currency.component';
 import { ButtonTimersComponent } from './ui/button-timers/button-timers.component';
 import { CelDialogComponent } from './dialogs/cel-dialog/cel-dialog.component'
+import {MatChipsModule} from '@angular/material/chips'
+import {MatAutocompleteModule} from '@angular/material/autocomplete'
 
 @NgModule({
   declarations: [
@@ -127,8 +129,10 @@ import { CelDialogComponent } from './dialogs/cel-dialog/cel-dialog.component'
     AppRoutingModule,
     BrowserAnimationsModule,
     FormsModule,
+    MatAutocompleteModule,
     MatBadgeModule,
     MatCardModule,
+    MatChipsModule,
     MatGridListModule,
     MatIconModule,
     MatPaginatorModule,
@@ -140,6 +144,7 @@ import { CelDialogComponent } from './dialogs/cel-dialog/cel-dialog.component'
     MatSnackBarModule,
     MatTabsModule,
     MatToolbarModule,
+    ReactiveFormsModule,
   ],
   providers:  [
     {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
