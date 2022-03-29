@@ -555,6 +555,7 @@ export class PageRaidComponent implements OnInit {
   async raidPublishConfirm() {
     try {
       await this.firebase.exec('raid_publicize', {raidId: this.raidId})
+      this.raidPublishCancel()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
     }

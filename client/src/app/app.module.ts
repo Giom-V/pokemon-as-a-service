@@ -70,6 +70,7 @@ import { ButtonTimersComponent } from './ui/button-timers/button-timers.componen
 import { CelDialogComponent } from './dialogs/cel-dialog/cel-dialog.component'
 import {MatChipsModule} from '@angular/material/chips'
 import {MatAutocompleteModule} from '@angular/material/autocomplete'
+import {MatProgressBarModule} from '@angular/material/progress-bar'
 
 @NgModule({
   declarations: [
@@ -136,6 +137,7 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete'
     MatGridListModule,
     MatIconModule,
     MatPaginatorModule,
+    MatProgressBarModule,
     MatProgressSpinnerModule,
     MatRadioModule,
     MatSelectModule,
