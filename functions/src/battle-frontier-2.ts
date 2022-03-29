@@ -279,12 +279,14 @@ export function attack(params: AttackParams): Log {
       move.power *= (targetList.length > 1 ? 1.2 : 1)
     }
     targetList.forEach((target) => {
+      if (!target) return // This target is undefined
+      // Setup the target
+      moveInput.target = target
+
       const effect = effectArray.splice(0, 1)[0]
       // Reset fields, recalculated for every target.
       move.accuracy = effect.accuracy
       move.failed = effect.failed
-      if (!target) return // This target is undefined
-      moveInput.target = target
       // Check accuracy
       const netAccuracy = move.accuracy * statBuff(caster.statBuffs.accuracy) / statBuff(target.statBuffs.evasiveness)
       // log.add(`[D] ${move.name} on ${target.species}: ${netAccuracy}`)
