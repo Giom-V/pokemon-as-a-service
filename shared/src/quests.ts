@@ -652,8 +652,8 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 2 && // March (2)
-    legendaryDate.getUTCDate() <= 30 // March 31st
+  return legendaryDate.getUTCMonth() === 3 && // April (3)
+    legendaryDate.getUTCDate() <= 1 // April 1st
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
@@ -765,7 +765,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   hints: [{
     description: 'Professor Juniper wants you to find all the rare Pokémon in Unova',
     count: regions[5].total,
-    sprite: 'potw-rare-unova',
+    sprite: 'potw-shiny-unova',
   }],
 }, {
   badge: 'potw-201-a',
@@ -894,6 +894,45 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Move tutor 250 Pokémon.',
     count: 250,
     sprite: 'movetutor1', // Gentleman
+  }]
+}, {
+  badge: 'social-butterfly',
+  title: 'Social Butterfly',
+  condition: (r) => r.totalTrades,
+  hints: [{
+    description: 'Trade 100 times.',
+    count: 100,
+    sprite: 'linkingcord',
+  }]
+}, {
+  badge: 'teachers-pet',
+  title: "Teacher's Pet",
+  condition: (r) => r.researchCompleted,
+  hints: [{
+    description: 'Complete 100 research tasks.',
+    count: 100,
+    sprite: 'oak',
+  }, {
+    description: 'Complete 200 research tasks.',
+    count: 200,
+    sprite: 'oak2',
+  }]
+}, {
+  badge: 'foodie',
+  title: 'Foodie',
+  condition: L.countItem([
+    'pewtercrunchies',
+    'ragecandybar',
+    'lavacookie',
+    'oldgateau',
+    'casteliacone',
+    'shaloursable',
+    'lumiosegalette'
+  ]),
+  hints: [{
+    description: 'Collect all the food.',
+    count: 7,
+    sprite: 'leftovers',
   }]
 }, {
   badge: 'catch-female',

@@ -172,6 +172,11 @@ export function requireItem(item: ItemId | ItemId[]): (req: Requirements) => boo
   return (req: Requirements) => req.items[item] !== undefined && req.items[item]! > 0
 }
 
+export function countItem(item: ItemId[]): (req: Requirements) => number {
+  return (req: Requirements) =>
+    item.filter(i => req.items[i] !== undefined && req.items[i]! > 0).length
+}
+
 export function registerShinyRegion(region: Region): (req: Requirements) => number {
   return (req: Requirements) => {
     const badgeMap = new Map()
@@ -184,7 +189,6 @@ export function registerShinyRegion(region: Region): (req: Requirements) => numb
         }
       }
     }
-    console.log(badgeMap)
     return [...badgeMap.values()].filter(n => n === true).length
   }
 }
