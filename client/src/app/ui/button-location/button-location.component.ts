@@ -67,6 +67,34 @@ export class ButtonLocationComponent implements OnInit {
     return this.user?.hiddenItemsFound.includes(MAGNETTRAIN_PASS)
   }
 
+  get tideSprite() {
+    const path = this.tides === 'High Tide' ? 'high-tide' : 'low-tide'
+    return `/images/sprites/icons/${path}.svg`
+  }
+
+  get moonSprite() {
+    const path = {
+      'New Moon': 'moon-new',
+      'Waxing Crescent': 'moon-xc',
+      'First Quarter': 'moon-1q',
+      'Waxing Gibbous': 'moon-xg',
+      'Full Moon': 'moon-full',
+      'Waning Gibbous': 'moon-ng',
+      'Last Quarter': 'moon-3q',
+      'Waning Crescent': 'moon-nc',
+    }[this.moonPhase || 'New Moon']
+    return `/images/sprites/icons/${path}.svg`
+  }
+
+  get todSprite() {
+    const path = {
+      'Day': 'tod-day',
+      'Dusk': 'tod-dusk',
+      'Night': 'tod-night',
+    }[this.localTimeDay || 'Day']
+    return `/images/sprites/icons/${path}.svg`
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
