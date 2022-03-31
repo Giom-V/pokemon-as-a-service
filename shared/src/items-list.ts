@@ -359,7 +359,7 @@ const ITEMS_TREASURE: ItemList = {
   }),
   soot: Treasure({
     label: 'Soot',
-    description: 'A handful of ashes from a volcano.',
+    description: 'Ashes to ashes, dust to dust.',
   }),
   reliccopper: Treasure({
     label: 'Relic Copper',
@@ -393,6 +393,16 @@ const ITEMS_TREASURE: ItemList = {
     description: "A crown from an ancient civilization. Sadly it doesn't fit.",
     sell: 100,
   }),
+  zygardecell: {
+    label: 'Zygarde Cell', category: 'treasure',
+    description: 'A strange lifeforms. It is looking at me.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  wisp: {
+    label: 'Wisp', category: 'treasure',
+    description: 'A purple-ish ball of light that is attracted to a keystone.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
 }
 
 const ITEMS_HOLD: ItemList = {
@@ -2201,10 +2211,11 @@ const ITEMS_KEY: ItemList = {
     battle: false, daycare: false, buy: 0, sell: 0,
     functional: true,
   },
-  zygardecell: {
-    label: 'Zygarde Cell', category: 'key',
+  zygardecube: {
+    label: 'Zygarde Cube', category: 'key',
     description: 'A box that holds strange lifeforms.',
     battle: false, daycare: false, buy: 0, sell: 0,
+    direct: true,
   },
   ovalcharm: {
     label: 'Oval Charm', category: 'key',
@@ -2265,7 +2276,23 @@ const ITEMS_KEY: ItemList = {
     label: 'Enigma Stone', category: 'key',
     description: 'A mysterious stone. It has a mysterious energy inside that calls certain Pokémon to raids.',
     battle: false, daycare: false, buy: 0, sell: 0,
-  }
+  },
+  oddkeystone: {
+    label: 'Odd Keystone', category: 'key',
+    description: 'A frowning stone. Is it crying?',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    direct: true,
+  },
+  sootsack: {
+    label: 'Soot Dack', category: 'key',
+    description: 'A bag with which to store volcanic ashes.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  unownreport: {
+    label: 'Unown Report', category: 'key',
+    description: 'An academic paper full of letters, but they are not quite letters...',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): Item {
