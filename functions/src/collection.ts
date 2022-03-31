@@ -257,7 +257,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
 
       for (const event of activeEvents) {
-        if (!holdItem && event.isActive(user as S.Users.Doc)) {
+        if (!holdItem && event.isActive(user as unknown as S.Users.Doc)) {
           /**
            * This likelihood will cut off at a maximum for some valuable items,
            * where their buy/sell price is ≥10 (whichever is higher). For
@@ -275,6 +275,17 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
           }
         }
       }
+
+      // Souvenirs logic
+      if (user.lastLocations) {
+        if (!user.lastLocations.includes(user.location)) {
+          // Update user locations
+          user.lastLocations.unshift(user.location)
+          user.lastLocations.splice(4, user.lastLocations.length) // Trim size
+        }
+      } else {
+        user.lastLocations = [user.location]
+      }
       
       // Add to bag
       if (holdItem) {
@@ -290,6 +301,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       try {
         await transaction.update(doc.ref, {
           pokemon: user.pokemon,
+          lastLocations: user.lastLocations,
           items,
           researchCurrent,
         })

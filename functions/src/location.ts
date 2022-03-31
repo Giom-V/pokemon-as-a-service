@@ -45,6 +45,7 @@ interface CacheLocation {
   registeel?: boolean
   regirock?: boolean
   regice?: boolean
+  unown?: boolean
 }
 
 interface ILocationCache {
@@ -170,11 +171,13 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const registeelLocation = randomItem(thunderstormLocations)
   const regiceLocation = randomItem(snowLocations)
   const regirockLocation = randomItem(sandstormLocations)
+  const unownLocation = randomItem(Object.keys(locations))
 
   locationMap[feebasLocation].feebas = true
   locationMap[registeelLocation].registeel = true
   locationMap[regirockLocation].regirock = true
   locationMap[regiceLocation].regice = true
+  locationMap[unownLocation].unown = true
 
   for (const [locId, locData] of Object.entries(locationMap)) {
     // Apply additional logic for niche events
@@ -186,6 +189,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     locationCache.forecasts[locId].registeel = locId === registeelLocation,
     locationCache.forecasts[locId].regirock = locId === regirockLocation,
     locationCache.forecasts[locId].regice = locId === regiceLocation,
+    locationCache.forecasts[locId].unown = locId === unownLocation,
     // All of our data is up to date now
     locationCache.forecasts[locId].readDoc = true
 
@@ -196,6 +200,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
         registeel: locId === registeelLocation,
         regirock: locId === regirockLocation,
         regice: locId === regiceLocation,
+        unown: locId === unownLocation,
       })
     )
   }
@@ -224,6 +229,7 @@ export const location_list = functions.https.onCall(async (_, context) => {
       regice: data[key].regice,
       registeel: data[key].registeel,
       feebas: data[key].feebas,
+      unown: data[key].unown,
     }
   })
   console.log('Ordered keys', keys)

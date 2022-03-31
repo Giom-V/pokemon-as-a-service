@@ -4,9 +4,13 @@ import { CanBeShiny } from "../shiny"
 import { MoveId } from "../type-move-meta"
 import {datastoreBuilder} from '../pokemon'
 
-export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
-    'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
-    'Ground' | 'Rock' | 'Status'
+export const types = asLiterals([
+  'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
+    'Psychic', 'Dark', 'Dragon', 'Steel', 'Water', 'Grass', 'Ice', 'Electric',
+    'Ground', 'Rock', 'Status'
+])
+
+export type Type = keyof {[K in (typeof types)[number]]: string}
 
 export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
     | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amorphous' | 'Water 2' | 'Ditto' | 'Dragon'

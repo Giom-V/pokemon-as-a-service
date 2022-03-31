@@ -515,6 +515,24 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Zap Cannon": { type: 'Electric', attackKey: 'spAttack', power: 1.4, accuracy: 0.5, flavor: "The user unleashes a devastating burst of power. The target becomes paralyzed." },
    "Zen Headbutt": { type: 'Psychic', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user tackles the target in a meditative strike. The target might flinch." },
    "Double-Edge_Aerilate": { type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
+   "Hidden Power_Bug": { type: 'Bug', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Normal": { type: 'Normal', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Fighting": { type: 'Fighting', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Flying": { type: 'Flying', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Fire": { type: 'Fire', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Poison": { type: 'Poison', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Fairy": { type: 'Fairy', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Ghost": { type: 'Ghost', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Psychic": { type: 'Psychic', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Dark": { type: 'Dark', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Dragon": { type: 'Dragon', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Steel": { type: 'Steel', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Water": { type: 'Water', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Grass": { type: 'Grass', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Ice": { type: 'Ice', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Electric": { type: 'Electric', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Ground": { type: 'Ground', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
+   "Hidden Power_Rock": { type: 'Rock', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
 }
 
 export const SupportMoves: MoveId[] = [
@@ -1199,4 +1217,23 @@ export type MoveId =
   "Yawn" |
   "Zap Cannon" |
   "Zen Headbutt" |
-  "Double-Edge_Aerilate"
+  "Double-Edge_Aerilate" |
+  "Hidden Power_Bug" |
+  "Hidden Power_Normal" |
+  "Hidden Power_Fighting" |
+  "Hidden Power_Flying" |
+  "Hidden Power_Fire" |
+  "Hidden Power_Poison" |
+  "Hidden Power_Fairy" |
+  "Hidden Power_Ghost" |
+  "Hidden Power_Psychic" |
+  "Hidden Power_Dark" |
+  "Hidden Power_Dragon" |
+  "Hidden Power_Steel" |
+  "Hidden Power_Water" |
+  "Hidden Power_Grass" |
+  "Hidden Power_Ice" |
+  "Hidden Power_Electric" |
+  "Hidden Power_Ground" |
+  "Hidden Power_Rock" |
+  "Hidden Power_Status"

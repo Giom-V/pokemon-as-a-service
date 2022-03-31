@@ -4,7 +4,7 @@ import * as Pkmn from '../../../shared/src/pokemon'
 import { randomItem } from "../utils"
 import { Weathers } from "./weather"
 import { TerrainType, } from "../../../shared/src/locations-list"
-import { Type } from "../../../shared/src/pokemon/types"
+import { Type, types } from "../../../shared/src/pokemon/types"
 import { ITEMS } from "../../../shared/src/items-list"
 import { ItemId } from "../../../shared/src/type-item"
 import { StatusId } from "../../../shared/src/type-status"
@@ -7732,6 +7732,12 @@ export const Movepool: Movepool = {
   }
 }
 
-// Copies of moves and special moves
+// Copies of moves and special moves.
 Movepool['Double-Edge_Aerilate'] = {...Movepool['Double-Edge']}
 Movepool['Double-Edge_Aerilate'].type = 'Flying'
+// Fixed type.
+for (const t of types) {
+  Movepool[`Hidden Power_${t}`] = {...Movepool['Hidden Power']}
+  Movepool[`Hidden Power_${t}`].type = t
+  Movepool[`Hidden Power_${t}`].onGetType = undefined
+}

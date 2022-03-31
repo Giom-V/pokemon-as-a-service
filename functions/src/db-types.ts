@@ -186,6 +186,15 @@ export namespace Users {
      */
     moveTutors: FirebaseFirestore.FieldValue | number
     /**
+     * A 5-item reverse queue to store recent places traveled.
+     * This is used for Souvenirs, so will be updated in the catch function.
+     */
+    lastLocations?: LocationId[]
+    /**
+     * A set of all safaris that have been unlocked.
+     */
+    friendSafari?: string
+    /**
      * A counter of strikes this account has accumulated for bad behavior.
      */
     strikes: number
