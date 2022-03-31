@@ -160,6 +160,20 @@
         badge="{{item}}">
       </sprite-pokemon>
     </mat-tab>
+
+    <mat-tab *ngIf="unlocked.daycare" label="Day Care">
+      <p>
+        Day Care:
+      </p>
+      <span *ngFor="let item of eggGroup">
+        {{item}}
+      </span>
+      <br><br>
+      <span *ngFor="let item of eggBase">
+        <sprite-pokemon badge="{{item}}">
+        </sprite-pokemon>
+      </span>
+    </mat-tab>
   </mat-tab-group>
 </div>
 <ul mat-dialog-actions>

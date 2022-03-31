@@ -28,6 +28,8 @@ export interface PokedexData {
 export class PokedexDialog implements OnInit {
   badge?: Badge
   pokemon?: PokemonDoc
+  eggGroup: string[]
+  eggBase: string[]
   key?: BadgeId
   natDexNo: number = -1
   sprite: string = ''
@@ -53,6 +55,7 @@ export class PokedexDialog implements OnInit {
     items: boolean
     release: boolean
     forms: boolean
+    daycare: boolean
   } = {
     moves: false,
     areas: false,
@@ -60,6 +63,7 @@ export class PokedexDialog implements OnInit {
     items: false,
     release: false,
     forms: false,
+    daycare: false,
   }
 
   get caughtLocation() {
@@ -89,6 +93,7 @@ export class PokedexDialog implements OnInit {
           areas: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
           items: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
           forms: user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+          daycare: user.hiddenItemsFound.includes(CATCH_CHARM_BW),
         }
       }
     })
@@ -99,6 +104,18 @@ export class PokedexDialog implements OnInit {
     const lookupId = this.badge.toLegacyString()
     this.pokemon = Pkmn.get(lookupId)!
     this.key = (this.pokemon as any)['key'] as BadgeId
+    if (Array.isArray(this.pokemon.eggBase)) {
+      this.eggBase = [...this.pokemon.eggBase]
+    } else {
+      this.eggBase = [this.pokemon.eggBase]
+    }
+    // Now convert for sprites
+    this.eggBase = this.eggBase.map(x => Badge.fromLegacy(x).toString())
+    if (Array.isArray(this.pokemon.eggGroup)) {
+      this.eggGroup = [...this.pokemon.eggGroup]
+    } else {
+      this.eggGroup = [this.pokemon.eggGroup]
+    }
     this.natDexNo = this.badge.id
     this.sprite = pkmn(this.badge.toSprite())
     this.movesNative = [...this.pokemon.move]
