@@ -597,6 +597,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(Potw(P.Floette, {form: 'red'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'red'}, p))
   list.push(...addIf(Potw(P.Floette, {form: 'white'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'white'}, p))
   list.push(...addIf(Potw(P.Floette, {form: 'yellow'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'yellow'}, p))
+  list.push(...addIf(P.Dedenne, {gate: CATCH_CHARM_BW, item: ['ampharosite']}, p))
+  list.push(...addIf(P.Helioptile, {gate: CATCH_CHARM_BW, item: ['manectricite']}, p))
 
   return {
     shinyMultipler: 1,

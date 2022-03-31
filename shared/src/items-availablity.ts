@@ -387,6 +387,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Sunkern),
       B2.Potw(P.Cottonee),
       B2.Potw(P.Petilil),
+      B2.Potw(P.Helioptile),
     ],
     pokemon: {
       [B2.Potw(P.Gloom)]: {
@@ -401,11 +402,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [B2.Potw(P.Petilil)]: {
         badge: B2.Potw(P.Lilligant),
       },
-      // 'potw-694': {
-      //   badge: 'potw-695',
-      //   name1: 'Helioptile',
-      //   name2: 'Heliolisk',
-      // }
+      [B2.Potw(P.Helioptile)]: {
+        badge: B2.Potw(P.Heliolisk),
+      }
     },
     usable: () => true,
     consumes: () => true,

@@ -830,7 +830,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Endure', 'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-694': ensurePkmnBuilder({
     species: 'Helioptile', type1: 'Electric', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -869,7 +869,7 @@ export const kalosBuilder = {
     // ['Electrify'],
   ],
 
-  }),
+  }),/*
   'potw-696': ensurePkmnBuilder({
     species: 'Tyrunt', type1: 'Rock', type2: 'Dragon', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -981,7 +981,7 @@ export const kalosBuilder = {
     
   ]
 
-  }),
+  }),*/
   'potw-702': ensurePkmnBuilder({
     species: 'Dedenne', type1: 'Electric', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -997,7 +997,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-703': ensurePkmnBuilder({
     species: 'Carbink', type1: 'Rock', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',

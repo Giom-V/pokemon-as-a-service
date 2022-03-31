@@ -330,6 +330,8 @@ export const ENCOUNTER_MAP =
 "potw-670-red":[{"pokemon":"potw-670-red","rarity":2,"method":["Requires Catching Charm","Gardens places","Requires Gardevoirite in bag","One more condition"],"item":"greatball"}],
 "potw-670-white":[{"pokemon":"potw-670-white","rarity":2,"method":["Requires Catching Charm","Gardens places","Requires Gardevoirite in bag","One more condition"],"item":"greatball"}],
 "potw-670-yellow":[{"pokemon":"potw-670-yellow","rarity":2,"method":["Requires Catching Charm","Gardens places","Requires Gardevoirite in bag","One more condition"],"item":"greatball"}],
+"potw-702":[{"pokemon":"potw-702","rarity":2,"method":["Requires Catching Charm","Requires Ampharosite in bag"],"item":"greatball"}],
+"potw-694":[{"pokemon":"potw-694","rarity":2,"method":["Requires Catching Charm","Requires Manectricite in bag"],"item":"greatball"}],
 "potw-002":[{"pokemon":"potw-002","rarity":1,"method":[],"item":"ultraball"}],
 "potw-003":[{"pokemon":"potw-003","rarity":1,"method":[],"item":"ultraball"}],
 "potw-005":[{"pokemon":"potw-005","rarity":1,"method":[],"item":"ultraball"}],
