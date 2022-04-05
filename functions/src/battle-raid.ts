@@ -1244,6 +1244,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))
     .where('state', '==', CREATED)
     .get()
+  console.log(`There are ${expiredRaids.docs} expired raids`)
   for (const doc of expiredRaids.docs) {
     console.log(`Expire raid ${doc.id}`)
     const raid = doc.data() as DbRaid
@@ -1274,10 +1275,36 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .where('state', '==', COMPLETED)
     .where('log', '==', '') // Empty string
     .get()
+  console.log(`There are ${stalledRaids.docs} expired raids`)
   for (const doc of stalledRaids.docs) {
     const raid = doc.data() as DbRaid
     // Reset them
     console.info(`Reset stalled raid ${doc.id}`)
+    await doc.ref.update({
+      state: CREATED,
+      timestamp: FieldValue.serverTimestamp(),
+    })
+    const notify: Notification = {
+      cat: 'RAID_RESET',
+      link: `/raids?${doc.id}`,
+      msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid was automatically reset after getting stuck somehow.`,
+      timestamp: Date.now()
+    }
+    await db.collection('users').doc(raid.host).update({
+      notifications: FieldValue.arrayUnion(notify),
+    })
+  }
+
+  const brokenRaids = await db.collection('raids')
+    .where('state', '==', IN_PROGRESS)
+    .where('log', '==', '') // Empty string
+    .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))
+    .get()
+  console.log(`There are ${brokenRaids.docs} expired raids`)
+  for (const doc of brokenRaids.docs) {
+    const raid = doc.data() as DbRaid
+    // Reset them
+    console.info(`Reset broken raid ${doc.id}`)
     await doc.ref.update({
       state: CREATED,
       timestamp: FieldValue.serverTimestamp(),
