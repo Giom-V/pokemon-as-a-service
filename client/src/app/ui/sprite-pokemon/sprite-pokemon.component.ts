@@ -30,12 +30,19 @@ export class SpritePokemonComponent implements OnChanges {
   constructor(private dialogs: ManagerService) { }
 
   ngOnChanges(changes: SimpleChanges) {
-    const newv = changes['badge'].currentValue as PokemonId
-    const pkmnBadge = new Badge(newv)
-    this.src = pkmn(pkmnBadge.toSprite())
-    this.alt = pkmnBadge.toLabel()
-    this.var = pkmnBadge.personality.variant
-    this.classes = `var${this.var}`
+    const newv = changes['badge'].currentValue
+    if (newv !== undefined && newv !== "") {
+      const pkmnBadge = new Badge(newv)
+      this.src = pkmn(pkmnBadge.toSprite())
+      this.alt = pkmnBadge.toLabel()
+      this.var = pkmnBadge.personality.variant
+      this.classes = `var${this.var}`
+    } else {
+      this.src = ''
+      this.alt = 'N/A'
+      this.var = 0
+      this.classes = ''
+    }
   }
 
   openDialog() {

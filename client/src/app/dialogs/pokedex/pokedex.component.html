@@ -74,7 +74,7 @@
           <br>
           ←
         </td>
-        <td class='l min' *ngIf="pokemonEvoPrev.length">
+        <td class='l min' *ngIf="pokemonEvoPrev?.length">
           <div *ngFor="let p of pokemonEvoPrev">
             <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">
             </sprite-pokemon>
@@ -85,7 +85,7 @@
         <td class='c min'>
           <img class="small" src="{{sprite}}" />
         </td>
-        <td class='r min' *ngIf="pokemonEvoNext.length">
+        <td class='r min' *ngIf="pokemonEvoNext?.length">
           ⮞
           <div *ngFor="let p of pokemonEvoNext">
             <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">

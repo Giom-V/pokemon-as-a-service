@@ -197,7 +197,7 @@ export class PageRaidComponent implements OnInit {
   }
 
   get passCountStr() {
-    return this.passCount.toLocaleString()
+    return this.passCount?.toLocaleString()
   }
 
   constructor(

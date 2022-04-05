@@ -110,7 +110,8 @@ export class PokedexDialog implements OnInit {
       this.eggBase = [this.pokemon.eggBase]
     }
     // Now convert for sprites
-    this.eggBase = this.eggBase.map(x => Badge.fromLegacy(x).toString())
+    // Remove all undefineds (like for legendaries)
+    this.eggBase = this.eggBase.filter(x => x).map(x => Badge.fromLegacy(x).toString())
     if (Array.isArray(this.pokemon.eggGroup)) {
       this.eggGroup = [...this.pokemon.eggGroup]
     } else {
