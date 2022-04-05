@@ -58,6 +58,8 @@ export type ItemId =
   'relicband' |
   'relicstatue' |
   'reliccrown' |
+  'zygardecell' |
+  'wisp' |
   'firestone' |
   'leafstone' |
   'moonstone' |
@@ -519,7 +521,7 @@ export type ItemId =
   'dnasplicerblack' |
   'dnasplicerwhite' |
   'revealglass' |
-  'zygardecell' |
+  'zygardecube' |
   'ovalcharm' |
   'rotoencounter' |
   'megabracelet' |
@@ -532,6 +534,9 @@ export type ItemId =
   'smoothmeteorite' |
   'explorerkit' |
   'enigmastone' |
+  'oddkeystone' |
+  'sootsack' |
+  'unownreport' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
