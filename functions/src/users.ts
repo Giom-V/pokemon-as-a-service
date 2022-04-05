@@ -316,7 +316,7 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
     researchCompleted: user.researchCompleted!,
     userJoinedDate: userJoin,
     berryGrown: user.berryGrown!,
-    totalTrades: user.gtsTraded! + user.trainersTraded!,
+    totalTrades: (user.gtsTraded || 0) + (user.trainersTraded || 0),
     pokedex: user.pokedex!,
     eggsLaid: user.eggsLaid,
     moveTutors: user.moveTutors as number,
