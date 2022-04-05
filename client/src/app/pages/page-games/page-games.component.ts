@@ -22,6 +22,9 @@ const MAX_DRAWS = 50
 })
 export class PageGamesComponent implements OnInit {
   lottery?: LotteryOut
+  exec = {
+    drawTicket: false,
+  }
 
   get iterations() {
     if (this.lottery) {
@@ -48,6 +51,7 @@ export class PageGamesComponent implements OnInit {
 
   async drawTicket() {
     try {
+      this.exec.drawTicket = true
       const res = await this.firebase.exec('draw_lotto')
       this.lottery = res.data
       if (this.lottery!.item) {

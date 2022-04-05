@@ -30,6 +30,9 @@ export class PickerPokemonComponent implements OnInit {
   filter?: string = ''
   _count: number = 0
   _selection: SelectionInternal[] = []
+  exec = {
+    runCel: false,
+  }
 
   get count() {
     if (this.filteredEntries.length === 0) return 0
@@ -114,9 +117,13 @@ export class PickerPokemonComponent implements OnInit {
   }
 
   async runCel() {
+    this.exec.runCel = true
     window.localStorage.setItem(this.localStorageKey, this.filter)
-    const data = await this.cel.run(this.entries, this.filter)
-    this.filteredEntries = data as unknown as [PokemonId, number][]
+    window.requestAnimationFrame(async () => {
+      const data = await this.cel.run(this.entries, this.filter)
+      this.filteredEntries = data as unknown as [PokemonId, number][]
+      this.exec.runCel = false
+    })
   }
 
   celDemo() {

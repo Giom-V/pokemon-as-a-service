@@ -46,7 +46,7 @@
   </em></small>
   <br>
 
-  <button mat-button raised *ngIf="selected" (click)="throw()">
+  <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
     Throw
     <sprite-item item="{{selected}}"></sprite-item>
   </button>
@@ -87,7 +87,7 @@
     You can vote once below in each swarm cycle.
   </p>
   <pokemon-datalist id="swarm-pick" filter="common" #voter></pokemon-datalist>
-  <button mat-button raised (click)="swarmVote()">
+  <button mat-button raised (click)="swarmVote()" [disabled]="exec.swarmVote">
     Cast Vote
   </button>
   <small *ngIf="!charms.swarm">

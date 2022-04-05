@@ -16,7 +16,9 @@
     {{converterText}}
   </span>
   <br>
-  <button mat-button raised id="bank-list" (click)="list()">List Pokémon in bank</button>
+  <button mat-button raised id="bank-list" (click)="list()" [disabled]="exec.list">
+    List Pokémon in bank
+  </button>
   <br>
   <strong>Withdraw and Deposit</strong>
   <p>
@@ -40,8 +42,12 @@
   </p>
   <textarea #operations>[["potw-001", 3]]</textarea>
   <br>
-  <button mat-button raised id="bank-withdraw" (click)="withdraw()">Execute Withdraw</button>
-  <button mat-button raised id="bank-deposit" (click)="deposit()">Execute Deposit</button>
+  <button mat-button raised id="bank-withdraw" (click)="withdraw()" [disabled]="exec.withdraw">
+    Execute Withdraw
+  </button>
+  <button mat-button raised id="bank-deposit" (click)="deposit()" [disabled]="exec.deposit">
+    Execute Deposit
+  </button>
   <br>
   <span id="bank-op-msg"></span>
 </collapsible-card>
