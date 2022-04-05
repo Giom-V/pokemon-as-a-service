@@ -657,14 +657,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyVictini',
-  badge: 'potw-494-shiny',
-  boss: Potw(P.Victini, {shiny: true, var: 1}),
-  title: 'Shiny Victini Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyKeldeo',
+  badge: 'potw-647-shiny',
+  boss: Potw(P.Keldeo, {shiny: true, var: 1}),
+  title: 'Shiny Keldeo Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Victini raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Keldeo raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
