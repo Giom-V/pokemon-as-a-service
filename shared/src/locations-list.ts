@@ -53,11 +53,17 @@ export interface Location {
    * Where blue => purple and white/red => pink
    */
   flower?: 'red' | 'yellow' | 'orange' | 'blue' | 'white'
+  /**
+   * A fun fact about this office which will appear when an Unown is catchable
+   * at this location.
+   */
+  fact?: string
   forecast?: WeatherType // Changes daily
   feebas?: boolean // Changes daily
   regice?: boolean // Changes daily
   regirock?: boolean // Changes daily
   registeel?: boolean // Changes daily
+  unown?: boolean // Changes daily
 }
 
 // Try to put timezone strings here for type-safety
@@ -140,6 +146,13 @@ export const season = (location: Location, date: Date) => {
 
 export function getLocalTime(user: Users.Doc) {
   if (!user || !user.location) return new Date()
+  if (!user.location) {
+    console.error(`User ${user.ldap} has no canonical location`)
+  }
+  if (!Globe[user.location]) {
+    console.error(`Cannot get timezone of undefined location ${user.location} for ${user.ldap}`)
+    return new Date()
+  }
   const {timezone} = Globe[user.location]
   let st = spacetime()
   st = st.goto(timezone)

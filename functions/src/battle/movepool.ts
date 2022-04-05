@@ -4,7 +4,7 @@ import * as Pkmn from '../../../shared/src/pokemon'
 import { randomItem } from "../utils"
 import { Weathers } from "./weather"
 import { TerrainType, } from "../../../shared/src/locations-list"
-import { Type } from "../../../shared/src/pokemon/types"
+import { Type, types } from "../../../shared/src/pokemon/types"
 import { ITEMS } from "../../../shared/src/items-list"
 import { ItemId } from "../../../shared/src/type-item"
 import { StatusId } from "../../../shared/src/type-status"
@@ -2742,6 +2742,17 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Paralyze(inp, 0.3)
   },
+  'Foresight': {
+    name: 'Foresight', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    flavor: 'Using infrared vision, the user is able to hit Ghost-types with Normal and Psychic-type moves.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Sleuthed']},
+        `${inp.target.species} has been identified!`)
+    }
+  },
   [`Forest's Curse`]: {
     name: `Forest's Curse`, type: 'Grass',
     attackKey: 'attack', defenseKey: 'defense',
@@ -3916,6 +3927,18 @@ export const Movepool: Movepool = {
     power: 1.1, criticalHit: 1, accuracy: 1, aoe: 'Nearby Opponents',
     flavor: 'All nearby foes are pulled into the land, which is feeling wrathful.'
   },
+  'Laser Focus': {
+    name: 'Laser Focus', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    flavor: 'The user takes a moment to focus. Their next hits might be more critical.',
+    aoe: 'Self',
+    onBeforeMove: noop,
+    onAfterMove: ({caster}) => {
+      return APPLY_TEMP_STATUS(caster, StatusMap['Energized'],
+        `${caster.species} is lining up its focus.`)
+    }
+  },
   'Lava Plume': {
     name: 'Lava Plume',
     accuracy: 1,
@@ -4029,6 +4052,14 @@ export const Movepool: Movepool = {
       log.add('A screen of light surrounded the Pokémon and its allies')
       return log
     }
+  },
+  'Light of Ruin': {
+    name: 'Light of Ruin', type: 'Fairy',
+    criticalHit: 1, accuracy: 0.9, power: 1.6,
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    flavor: 'The power of the Eternal Flower is used to deal massive damage. The user takes damage too.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => RECOIL(inp, 2),
   },
   Liquidation: {
     name: 'Liquidation',
@@ -4334,41 +4365,16 @@ export const Movepool: Movepool = {
       return new Log()
     }
   },
-  Mist: {
-    name: 'Mist',
-    accuracy: Infinity,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Ice',
-    flavor: 'The user covers the entire field in a mist. Stat drops become impossible.',
-    aoe: 'Everyone',
-    onAfterMove: ({field, prefix}) => {
-      const log = new Log()
-      field.sides[prefix].mist = 5
-      log.add('The field was covered in an icy mist')
-      return log
-    }
-  },
-  'Mist Ball': {
-    name: 'Mist Ball',
-    accuracy: 1,
-    attackKey: 'spAttack',
-    defenseKey: 'spDefense',
-    criticalHit: 1,
-    power: 0.9,
-    type: 'Psychic',
-    flavor: 'The user shoots a flurry of down. This may drop the target\'s special attack.',
-    aoe: 'Single Opponent',
-    onAfterMove: (inp) => SpaNerf(inp.target, inp, 0.25),
-  },
-  'Misty Terrain': {
-    name: 'Misty Terrain', type: 'Fairy',
+  'Miracle Eye': {
+    name: 'Miracle Eye', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
-    flavor: 'Incenses the field to make it misty. This applies some benefits.',
-    onAfterMove: (inp) => setTerrain(inp, 'Misty')
+    power: 0, accuracy: 1, criticalHit: 0,
+    flavor: 'The power of a magic eye allows Dark-types to be hit by Psychic-type moves.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['EyedUp']},
+        `${inp.target.species} is seen!`)
+    }
   },
   'Mirror Coat': {
     name: 'Mirror Coat',
@@ -4413,6 +4419,42 @@ export const Movepool: Movepool = {
     flavor: 'The user emits a reflective burst of energy. It might drop the target\'s speed.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => SpeNerf(inp.target, inp, 0.3),
+  },
+  Mist: {
+    name: 'Mist',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Ice',
+    flavor: 'The user covers the entire field in a mist. Stat drops become impossible.',
+    aoe: 'Everyone',
+    onAfterMove: ({field, prefix}) => {
+      const log = new Log()
+      field.sides[prefix].mist = 5
+      log.add('The field was covered in an icy mist')
+      return log
+    }
+  },
+  'Mist Ball': {
+    name: 'Mist Ball',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Psychic',
+    flavor: 'The user shoots a flurry of down. This may drop the target\'s special attack.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => SpaNerf(inp.target, inp, 0.25),
+  },
+  'Misty Terrain': {
+    name: 'Misty Terrain', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    flavor: 'Incenses the field to make it misty. This applies some benefits.',
+    onAfterMove: (inp) => setTerrain(inp, 'Misty')
   },
   'Moonblast': {
     // Same as Bug Buzz
@@ -4714,6 +4756,17 @@ export const Movepool: Movepool = {
     flavor: 'The user shoots a ball of ink at high speeds from its mouth.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => SpeNerf(inp.target, inp, 0.5),
+  },
+  'Odor Sleuth': {
+    name: 'Odor Sleuth', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    flavor: 'You can hide but you cannot stop smelling.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Sleuthed']},
+        `${inp.target.species} has been identified!`)
+    }
   },
   'Ominous Wind': {
     name: 'Ominous Wind',
@@ -7679,6 +7732,12 @@ export const Movepool: Movepool = {
   }
 }
 
-// Copies of moves and special moves
+// Copies of moves and special moves.
 Movepool['Double-Edge_Aerilate'] = {...Movepool['Double-Edge']}
 Movepool['Double-Edge_Aerilate'].type = 'Flying'
+// Fixed type.
+for (const t of types) {
+  Movepool[`Hidden Power_${t}`] = {...Movepool['Hidden Power']}
+  Movepool[`Hidden Power_${t}`].type = t
+  Movepool[`Hidden Power_${t}`].onGetType = undefined
+}

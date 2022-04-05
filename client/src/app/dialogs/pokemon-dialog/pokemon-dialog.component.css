@@ -57,3 +57,7 @@ input {
   background: var(--input-bg);
   color: var(--app-text-color);
 }
+
+.long {
+  width: calc(100% - 200px);
+}

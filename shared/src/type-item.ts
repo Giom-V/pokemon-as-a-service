@@ -58,6 +58,8 @@ export type ItemId =
   'relicband' |
   'relicstatue' |
   'reliccrown' |
+  'zygardecell' |
+  'wisp' |
   'firestone' |
   'leafstone' |
   'moonstone' |
@@ -505,6 +507,8 @@ export type ItemId =
   'tr-Roost' |
   'tr-Fake Tears' |
   'tr-Grass Whistle' |
+  'tr-Odor Sleuth' |
+  'tr-Miracle Eye' |
   'brokenmicrowave' |
   'brokenfan' |
   'brokenfridge' |
@@ -517,7 +521,7 @@ export type ItemId =
   'dnasplicerblack' |
   'dnasplicerwhite' |
   'revealglass' |
-  'zygardecell' |
+  'zygardecube' |
   'ovalcharm' |
   'rotoencounter' |
   'megabracelet' |
@@ -530,6 +534,9 @@ export type ItemId =
   'smoothmeteorite' |
   'explorerkit' |
   'enigmastone' |
+  'oddkeystone' |
+  'sootsack' |
+  'unownreport' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
@@ -1131,7 +1138,9 @@ export type TmTrId =
   'tr-Taunt' |
   'tr-Roost' |
   'tr-Fake Tears' |
-  'tr-Grass Whistle'
+  'tr-Grass Whistle' |
+  'tr-Odor Sleuth' |
+  'tr-Miracle Eye'
 export const PokeballArr = [
    'pokeball',
 'greatball',

@@ -64,4 +64,6 @@ export type StatusId =
   "Geomancying" |
   "PreviousMoveFailed" |
   "Future Seen" |
-  "Hand Helped"
+  "Hand Helped" |
+  "Sleuthed" |
+  "EyedUp"

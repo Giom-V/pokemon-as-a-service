@@ -699,8 +699,10 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   BLASTOISEITE: megaQuest([P.Squirtle, P.Wartortle, P.Blastoise], 'blastoiseite'),
   ALAKAZAMITE: megaQuest([P.Abra, P.Kadabra, P.Alakazam], 'alakazamite'),
   GENGARITE: megaQuest([P.Gastly, P.Haunter, P.Gengar], 'gengarite'),
+  AMPHAROSITE: megaQuest([P.Mareep, P.Flaaffy, P.Ampharos], 'ampharosite'),
+  MANECTRICITE: megaQuest([P.Electrike, P.Manectric], 'manectricite'),
   BANETTEITE: megaQuest([P.Shuppet, P.Banette], 'banetteite'),
-  // GARDEVOIRITE: megaQuest([P.Ralts, P.Kirlia, P.Gardevoir], 'gardevoirite'),
+  GARDEVOIRITE: megaQuest([P.Ralts, P.Kirlia, P.Gardevoir], 'gardevoirite'),
   PINSIRITE: megaQuest([P.Pinsir], 'pinsirite'),
   HERACROSSITE: megaQuest([P.Heracross], 'heracrossite'),
 }
@@ -891,7 +893,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
     completedStep: completeForSimple(P.Misdreavus),
   },
   WORMADAM: {
-    title: 'Catch 10 Wormadam',
+    title: 'Catch 8 Wormadam',
     steps: 8,
     icon: Sprite.item('expcandyxl'),
     prize: ['expcandyxl'],
@@ -901,7 +903,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
     completedStep: completeForSimple(P.Wormadam),
   },
   CLEFAIRY: {
-    title: 'Catch 10 Clefairy',
+    title: 'Catch 8 Clefairy',
     steps: 8,
     icon: Sprite.item('expcandyl'),
     prize: ['expcandyl'],
@@ -911,7 +913,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
     completedStep: completeForSimple(P.Clefairy),
   },
   NOSEPASS: {
-    title: 'Catch 10 Nosepass',
+    title: 'Catch 8 Nosepass',
     steps: 8,
     icon: Sprite.item('expcandyl'),
     prize: ['expcandyl'],
@@ -921,7 +923,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
     completedStep: completeForSimple(P.Nosepass),
   },
   KIRLIA: {
-    title: 'Catch 10 Kirlia',
+    title: 'Catch 8 Kirlia',
     steps: 8,
     icon: Sprite.item('expcandyl'),
     prize: ['expcandyl'],
@@ -931,7 +933,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
     completedStep: completeForSimple(P.Kirlia),
   },
   SWINUB: {
-    title: 'Catch 10 Swinub',
+    title: 'Catch 8 Swinub',
     steps: 8,
     icon: Sprite.item('expcandyl'),
     prize: ['expcandyl'],
@@ -942,7 +944,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
   },
   SPHEAL: {
     title: 'Catch 12 Spheal',
-    steps: 8,
+    steps: 12,
     icon: Sprite.item('expcandyxl'),
     prize: ['expcandyxl'],
     level: LEVEL.L4,
@@ -952,7 +954,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
   },
   BURMY: {
     title: 'Catch 20 Burmy',
-    steps: 8,
+    steps: 20,
     icon: Sprite.item('rarecandy'),
     prize: ['rarecandy'],
     level: LEVEL.L4,

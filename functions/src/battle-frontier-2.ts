@@ -279,12 +279,14 @@ export function attack(params: AttackParams): Log {
       move.power *= (targetList.length > 1 ? 1.2 : 1)
     }
     targetList.forEach((target) => {
+      if (!target) return // This target is undefined
+      // Setup the target
+      moveInput.target = target
+
       const effect = effectArray.splice(0, 1)[0]
       // Reset fields, recalculated for every target.
       move.accuracy = effect.accuracy
       move.failed = effect.failed
-      if (!target) return // This target is undefined
-      moveInput.target = target
       // Check accuracy
       const netAccuracy = move.accuracy * statBuff(caster.statBuffs.accuracy) / statBuff(target.statBuffs.evasiveness)
       // log.add(`[D] ${move.name} on ${target.species}: ${netAccuracy}`)
@@ -1597,8 +1599,8 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
 })
 
 async function raidStats() {
-  const wins: number[][] = [[], [], [], [], [], [], []]
-  const losses: number[][] = [[], [], [], [], [], [], []]
+  const wins: number[][] = Array(raidBattleSettings.length).fill([])
+  const losses: number[][] = Array(raidBattleSettings.length).fill([])
 
   // One week ago -> now
   const AFTER = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7);

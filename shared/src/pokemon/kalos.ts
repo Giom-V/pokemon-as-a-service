@@ -327,7 +327,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Work Up', 'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-669': ensurePkmnBuilder({
     species: 'Flabébé', type1: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -362,7 +362,7 @@ export const kalosBuilder = {
   ]
 
   }),
-  /* Defined as separate because it cannot evolve *//*
+  /* Defined as separate because it cannot evolve */
   'potw-670-eternal': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
     tiers: [], shiny: 'FALSE',
@@ -370,7 +370,8 @@ export const kalosBuilder = {
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
     hp: 54, attack: 45, defense: 47, spAttack: 75, spDefense: 98, speed: 52,
-    move: ['Fairy Wind'],
+    // move: ['Light of Ruin'],
+    move: ['Splash'],
     moveTMs: [
     'Solar Beam', 'Snore', 'Facade', 'Petal Blizzard', 'Dazzling Gleam', 
     'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Calm Mind', 
@@ -395,7 +396,7 @@ export const kalosBuilder = {
     'Captivate', 'Substitute', 'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-672': ensurePkmnBuilder({
     species: 'Skiddo', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -829,7 +830,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Endure', 'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-694': ensurePkmnBuilder({
     species: 'Helioptile', type1: 'Electric', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -868,7 +869,7 @@ export const kalosBuilder = {
     // ['Electrify'],
   ],
 
-  }),
+  }),/*
   'potw-696': ensurePkmnBuilder({
     species: 'Tyrunt', type1: 'Rock', type2: 'Dragon', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -980,7 +981,7 @@ export const kalosBuilder = {
     
   ]
 
-  }),
+  }),*/
   'potw-702': ensurePkmnBuilder({
     species: 'Dedenne', type1: 'Electric', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -996,7 +997,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-703': ensurePkmnBuilder({
     species: 'Carbink', type1: 'Rock', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -1086,7 +1087,7 @@ export const kalosBuilder = {
     species: 'Phantump', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-708', eggGroup: ['Grass'],
-    levelTo: 'potw-708',
+    levelTo: 'potw-709',
     pokedex: `These Pokémon are created when spirits possess rotten tree stumps. They prefer to live in abandoned forests.`,
     hp: 43, attack: 70, defense: 48, spAttack: 50, spDefense: 60, speed: 38,
     move: ['Astonish', 'Seed Bomb'],

@@ -446,10 +446,13 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
         throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
       }
 
-      if (!Pkmn.get(speciesId)) {
+      const offer = speciesId.startsWith('potw-') ?
+        Badge.fromLegacy(speciesId) :
+        new Badge(speciesId)
+      if (!Pkmn.get(offer.toLegacyString())) {
         throw new functions.https.HttpsError('not-found', `Offered species ${speciesId} does not exist`);
       }
-      if (!Pkmn.get(lookingForId)) {
+      if (!Pkmn.get(new Badge(lookingForId).toLegacyString())) {
         throw new functions.https.HttpsError('not-found', `Seeking species ${lookingForId} does not exist`);
       }
 

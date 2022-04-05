@@ -7,12 +7,13 @@ const sortedLocales = Object.entries(Globe)
 
 console.log(`export type LocationId =`)
 console.log(' ', validLocales.map(item => `'${item}'`).join(' |\n  '))
-console.log(" | 'Unknown' | 'Hatched'")
+console.log(" | 'Unknown' | 'Hatched' | 'Restored'")
 
 console.log('export const locationArray = [\'Unknown\',', )
 console.log(sortedLocales.map(item => `  '${item}'`).join(',\n'))
 console.log(']')
 console.log("locationArray[154] = 'Hatched'")
+console.log("locationArray[155] = 'Restored'")
 
 // For some debugging/visualization purposes
 console.log('const locationCount = ', validLocales.length)

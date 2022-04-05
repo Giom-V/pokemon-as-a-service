@@ -1,5 +1,6 @@
 import { Location } from "./locations-list";
 import { BadgeId, Type } from "./pokemon/types";
+import * as I from './type-pokemon-ids'
 import * as P from './type-pokemon'
 import { ItemId } from './items-list'
 import { TeamsBadge, MATCH_REQS, Potw } from "./badge2";
@@ -7,9 +8,14 @@ import { get } from "./pokemon";
 import { getAllPokemon, TPokemon } from "./badge-inflate";
 import { Badge } from "./badge3";
 import { Users } from "./server-types";
+import { FriendSafariMap } from "./friend-safari";
+import { Region } from "./pokedex";
 
+export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
+export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
 export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 export const CATCH_CHARM_BW = 'JUNIPER'
+export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
 
 /**
  * [id]: {
@@ -43,10 +49,10 @@ export const BLUE_ORB = 'VGYhxusMAeeqQHuOW3Ew'
 export const KYOGRE = 'oscgmHCCtAgoVD15KG1e'
 export const RAYQUAZA = 'KT67Urw7EtzXitZ4KFa0'
 export const JIRACHI = 'BZNDy1Hccc6xO03MdStA'
-export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU'
-export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6'
-export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7'
-export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
+export const DEOXYS = 'DX_DNA_RNA_SPACE'
+export const DEOXYS_ATK = 'DX_ATK'
+export const DEOXYS_DEF = 'DX_DEF'
+export const DEOXYS_SPE = 'DX_SPE'
 
 // Gen 4 DB IDs
 export const SPIRITOMB = 'GZejp1VvyFQ9jGAv2fTS'
@@ -164,6 +170,27 @@ export function requireItem(item: ItemId | ItemId[]): (req: Requirements) => boo
       item.filter(i => req.items[i] !== undefined && req.items[i]! > 0).length === item.length
   }
   return (req: Requirements) => req.items[item] !== undefined && req.items[item]! > 0
+}
+
+export function countItem(item: ItemId[]): (req: Requirements) => number {
+  return (req: Requirements) =>
+    item.filter(i => req.items[i] !== undefined && req.items[i]! > 0).length
+}
+
+export function registerShinyRegion(region: Region): (req: Requirements) => number {
+  return (req: Requirements) => {
+    const badgeMap = new Map()
+    for (const key of Object.keys(req.pokemon)) {
+      const badge = new Badge(key)
+      if (badge.personality.shiny) {
+        const {id} = badge
+        if (region.range[0] <= id && id <= region.range[1]) {
+          badgeMap.set(badge.id, true)
+        }
+      }
+    }
+    return [...badgeMap.values()].filter(n => n === true).length
+  }
 }
 
 export const Squirtbottle: LegendaryQuest = {
@@ -329,6 +356,113 @@ export const EnigmaStone: LegendaryQuest = {
       return legendary.length >= 30
     },
     msg: 'Are you able to handle legendary Pokémon?'
+  }]
+}
+
+export const TrophyGarden: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+    msg: 'Professor Rowan has a quest for you.'
+  }, {
+    completed: requirePotw(P.Happiny),
+    msg: 'There is a garden where a Happy baby Pokémon roams.'
+  }, {
+    completed: haveCaught(151),
+    msg: 'Did you know there are about 151 Pokémon who live in the Sinnoh region?'
+  }]
+}
+
+export const FriendSafari: LegendaryQuest = {
+  hints: [{
+    // completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
+    completed: (r) => false,
+    msg: 'Professor Sycamore has a quest for you.'
+  }, {
+    completed: requirePotw([P.Nidoran_F, P.Nidoran_M, P.Doduo, P.Exeggcute, P.Rhyhorn, P.Chansey, P.Tangela, P.Kangaskhan, P.Scyther, P.Pinsir, P.Tauros, P.Dratini]),
+    msg: 'Have you visited the Safari Zone from Kanto? There are many Pokémon there.'
+  }, {
+    completed: (r) => { return requirePotw([...FriendSafariMap[r.id]])(r) },
+    msg: 'Have you visited the Friend Safari from Kalos? There are some Pokémon you will find there.'
+  }]
+}
+
+export const SootSack: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_RSE),
+    msg: 'Professor Birch has a quest for you.'
+  }, {
+    completed: ({pokemon}) => {
+      const map = Object.entries(pokemon)
+      .filter(([key, _]) => new Badge(key).id === I.Spinda)
+      .map(([_, value]) => value)
+      if (map) {
+        return map.reduce((prev, curr) => prev + curr) > 12
+      }
+      return false
+    },
+    msg: 'There is a Pokémon with a variety of spots. Can you find a few of them?'
+  }, {
+    completed: requirePotw(P.Skarmory),
+    msg: 'Have you ever seen a metallic bird?'
+  }, {
+    completed: requirePotw(P.Sandshrew),
+    msg: 'Have you ever seen this desert Pokémon curl into a ball?'
+  }, {
+    completed: requireItem('lavacookie'),
+    msg: 'You have caught a lot of Pokémon! Take a break with a cookie.'
+  }]
+}
+
+export const ZygardeCube: LegendaryQuest = {
+  hints: [{
+    completed: (r) => false,
+    msg: 'Dexio and Sina have a quest from Professor Sycamore',
+  }, {
+    completed: requireType('Ground', 50),
+    msg: 'Collect experience with Ground-type Pokémon.'
+  }, {
+    completed: requireType('Dragon', 100),
+    msg: 'Collect experience with Dragon-type Pokémon.'
+  }, {
+    completed: requireItem('zygardecell'),
+    msg: 'Have you seen any strange green things?'
+  }]
+}
+
+export const OddKeystone: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+    msg: 'Professor Rowan has contacted you with a quest.'
+  }, {
+    completed: requireType('Ghost', 108),
+    msg: 'Collect experience with Ghost-type Pokémon.'
+  }, {
+    completed: requireType('Dark', 108),
+    msg: 'Collect experience with Dark-type Pokémon.'
+  }]
+}
+
+export const UnownReport: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_GSC),
+    msg: 'Professor Elm has a quest for you.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(CLEAR_BELL),
+    msg: 'Eusine may help you on this quest.'
+  }, {
+    completed: requirePotw(P.Unown),
+    msg: 'Have you encountered the Pokémon which looks like an Onix?'
+  }, {
+    completed: ({pokemon}) => {
+      const map = Object.entries(pokemon)
+      .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes('Hidden Power'))
+      .map(([_, value]) => value)
+      if (map) {
+        return map.reduce((prev, curr) => prev + curr) > 28
+      }
+      return false
+    },
+    msg: 'Do your Pokémon know how to use their Hidden Power?'
   }]
 }
 

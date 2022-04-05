@@ -1,7 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { PickerPokemonComponent } from 'src/app/forms/picker-pokemon/picker-pokemon.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { MatChipInputEvent } from '@angular/material/chips';
+import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete'
+import { DEFAULT_TAGS } from '../../../../../shared/src/badge3';
+import { Observable } from 'rxjs';
+import { map, startWith } from 'rxjs';
+import {COMMA, ENTER} from '@angular/cdk/keycodes'
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'page-pokemon',
@@ -9,15 +19,40 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
   styleUrls: ['./page-pokemon.component.css']
 })
 export class PagePokemonComponent {
+  @ViewChild('picker') picker?: PickerPokemonComponent
+  @ViewChild('tagger') tagger?: ElementRef
+  @ViewChild('tagInput') tagInput?: ElementRef<HTMLInputElement>
+  separatorKeysCodes: number[] = [ENTER, COMMA]
   selectMultiple: boolean = false
+  enableTag = false
   view: 'array' | 'map' = 'array'
   pokemon: [PokemonId, number][] = []
+  tags: string[] = []
+  filteredTags: Observable<string[]>
+  tagCtrl = new FormControl()
 
   get isHome() {
     return ['/', ''].includes(window.location.pathname)
   }
 
-  constructor(private firebase: FirebaseService) { }
+  get selection() {
+    return this.picker?._selection || []
+  }
+
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) {
+    this.filteredTags = this.tagCtrl.valueChanges.pipe(
+      startWith(null),
+      map((tag: string | null) => (tag ? this._filter(tag) : DEFAULT_TAGS.slice())),
+    );
+    this.firebase.subscribeUser(user => {
+      if (user) {
+        // this.enableTag = user.settings.flagTag
+      }
+    })
+  }
 
   deduplicate() {
     this.view = 'map'
@@ -26,5 +61,74 @@ export class PagePokemonComponent {
         this.pokemon = PokemonEntries(user.pokemon) as [PokemonId, number][]
       }
     })
+  }
+
+  tag() {
+    this.tagger.nativeElement.show()
+  }
+
+  async applyTags() {
+    console.log('Setting tags', this.picker._selection, this.tags)
+    this.snackbar.open('Tagging...', '', {duration: 3000})
+    try {
+      const tagOps = this.picker._selection.map(v => {
+        return {
+          species: v.species,
+          shouldTag: true, // No untagging now
+          tags: this.tags
+        }
+      })
+      await this.firebase.exec('tag', {
+        operations: [...tagOps]
+      })
+      this.firebase.refreshUser()
+    } catch (e) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+    this.tags = []
+    this.close()
+    this.reset()
+  }
+
+  close() {
+    this.tagger.nativeElement.close()
+  }
+
+  reset() {
+    this.picker.reset()
+  }
+
+  remove(tag: string): void {
+    const index = this.tags.indexOf(tag);
+
+    if (index >= 0) {
+      this.tags.splice(index, 1);
+    }
+  }
+
+  add(event: MatChipInputEvent): void {
+    const value = (event.value || '').trim();
+
+    // Add our fruit
+    if (value) {
+      this.tags.push(value);
+    }
+
+    // Clear the input value
+    event.chipInput!.clear();
+
+    this.tagCtrl.setValue(null);
+  }
+
+  selected(event: MatAutocompleteSelectedEvent): void {
+    this.tags.push(event.option.viewValue);
+    this.tagInput.nativeElement.value = '';
+    this.tagCtrl.setValue(null);
+  }
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+
+    return DEFAULT_TAGS.filter(fruit => fruit.toLowerCase().includes(filterValue));
   }
 }

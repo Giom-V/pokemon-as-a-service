@@ -9,37 +9,60 @@
   <div id="details">
     <small>{{user?.location}} &mdash; {{current?.timezone}}</small>
   </div>
-  <br><br>
 
-  <strong>Current Forecast</strong>
-  <mat-icon>{{forecastIcon}}</mat-icon>
-  {{forecast}}
-  <br>
-
-  <strong>Region:</strong> {{current?.region}}
-  <br>
-
-  <strong>Terrain:</strong> {{current?.terrain}}
-  <br>
-
-  <strong>Geolocation:</strong> {{current?.hemiLat}} / {{current?.hemiLong}}
-  <br>
-
+  <table>
+    <tr>
+      <td>
+        <strong>Current Forecast:&nbsp;&nbsp;</strong>
+      </td>
+      <td>
+        <mat-icon>{{forecastIcon}}</mat-icon>
+        {{forecast}}      
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Region:</strong>
+      </td>
+      <td>
+        {{current?.region}}
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Terrain:</strong>
+      </td>
+      <td>
+        {{current?.terrain}}
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Geolocation:</strong>
+      </td>
+      <td>
+       {{current?.hemiLat}} / {{current?.hemiLong}}
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Local Time:</strong>
+      </td>
+      <td>
+        {{localTimeString}} ({{localTimeDay}})
+      </td>
+    </tr>
+  </table>
   <!-- Season -->
   <span>
     It is currently <em>{{season}}</em>
   </span>
   <br>
 
-  <!-- Time of Day -->
-  <strong>Local Time:</strong> {{localTimeString}} ({{localTimeDay}})
-  <br>
-
   <!-- Even More -->
-  <strong>Moon Phase:</strong> {{moonPhase}}
-  <br>
-
-  <strong>Tides:</strong> {{tides}}
+  <img class="icon" src="{{todSprite}}" title="{{localTimeDay}}" alt="{{localTimeDay}}" />
+  <img class="icon right" src="{{moonSprite}}" title="{{moonPhase}}" alt="{{moonPhase}}" />
+  <img class="icon right" src="{{tideSprite}}" title="{{tides}}" alt="{{tides}}" />
   <br>
 
   <!-- Swarms -->
@@ -61,11 +84,19 @@
   </i>
   <br>
 
-  <select [(ngModel)]="nextLocation" (change)="travel()">
+  <select *ngIf="!pickFlag" [(ngModel)]="nextLocation" (change)="travel()">
     <option *ngFor="let item of allLocations" [value]="item.id">
       {{item.id}} - {{item.label}}
     </option>
   </select>
+  <input *ngIf="pickFlag" [(ngModel)]="nextLocation" list="_loc_list"/>
+  <br>
+  <button *ngIf="pickFlag" mat-button (click)="travel()">Let's Go!</button>
+  <datalist id="_loc_list">
+    <option *ngFor="let item of locationLabels" value="{{item}}">
+      {{item}}
+    </option>
+  </datalist>
   <br>
 
   <a href="{{locationFr}}" target="_blank">

@@ -257,7 +257,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
 
       for (const event of activeEvents) {
-        if (!holdItem && event.isActive(user as S.Users.Doc)) {
+        if (!holdItem && event.isActive(user as unknown as S.Users.Doc)) {
           /**
            * This likelihood will cut off at a maximum for some valuable items,
            * where their buy/sell price is ≥10 (whichever is higher). For
@@ -275,6 +275,17 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
           }
         }
       }
+
+      // Souvenirs logic
+      if (user.lastLocations) {
+        if (!user.lastLocations.includes(user.location)) {
+          // Update user locations
+          user.lastLocations.unshift(user.location)
+          user.lastLocations.splice(4, user.lastLocations.length) // Trim size
+        }
+      } else {
+        user.lastLocations = [user.location]
+      }
       
       // Add to bag
       if (holdItem) {
@@ -290,6 +301,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       try {
         await transaction.update(doc.ref, {
           pokemon: user.pokemon,
+          lastLocations: user.lastLocations,
           items,
           researchCurrent,
         })
@@ -606,7 +618,7 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
 interface TagOperation {
   species: PokemonId
   shouldTag: boolean
-  tag: string
+  tags: string[]
 }
 
 interface TagParams {
@@ -637,20 +649,22 @@ export const tag = functions.https.onCall(async (data: TagParams, context) => {
 
     for (const op of operations) {
       const badge = new Badge(op.species)
-      const isCustom = DEFAULT_TAGS.includes(op.tag as Tag)
-      if (op.shouldTag) {
-        if (isCustom) {
-          throw new functions.https.HttpsError('failed-precondition',
-            'You cannot use a custom tag at this time.')
+      for (const tag of op.tags) {
+        const isCustomTag = !DEFAULT_TAGS.includes(tag as Tag)
+        if (op.shouldTag) {
+          if (isCustomTag) {
+            throw new functions.https.HttpsError('failed-precondition',
+              'You cannot use a custom tag at this time.')
+          }
+          badge.defaultTags.push(tag as Tag)
+        } else {
+          const index = badge.defaultTags.indexOf(tag as Tag)
+          if (index === -1) {
+            throw new functions.https.HttpsError('failed-precondition',
+              'You cannot use remove an untagged tag.')
+          }
+          badge.defaultTags.splice(index, 1)
         }
-        badge.defaultTags.push(op.tag as Tag)
-      } else {
-        const index = badge.defaultTags.indexOf(op.tag as Tag)
-        if (index === -1) {
-          throw new functions.https.HttpsError('failed-precondition',
-            'You cannot use remove an untagged tag.')
-        }
-        badge.defaultTags.splice(index, 1)
       }
       removePokemon(user, new Badge(op.species))
       addPokemon(user, badge)

@@ -51,3 +51,7 @@ img:active {
 div.pokeball {
   display: inline-block;
 }
+
+button sprite-item {
+  vertical-align: middle;
+}

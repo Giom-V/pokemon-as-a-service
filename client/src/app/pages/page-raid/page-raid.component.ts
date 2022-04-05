@@ -196,6 +196,10 @@ export class PageRaidComponent implements OnInit {
     return this.user.items['wishingpiece'].toLocaleString()
   }
 
+  get passCountStr() {
+    return this.passCount?.toLocaleString()
+  }
+
   constructor(
     readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,
@@ -332,7 +336,7 @@ export class PageRaidComponent implements OnInit {
   }
 
   async populateRaidsList() {
-    await this.firebase.dbSearch('raids', {
+    /*await this.firebase.dbSearch('raids', {
       ops: [
         ['host', '==', this.firebase.getUid()],
         ['state', '==', 0]
@@ -353,7 +357,7 @@ export class PageRaidComponent implements OnInit {
           }
         })
       }
-    })
+    })*/
 
     // Get public raids
     
@@ -551,6 +555,7 @@ export class PageRaidComponent implements OnInit {
   async raidPublishConfirm() {
     try {
       await this.firebase.exec('raid_publicize', {raidId: this.raidId})
+      this.raidPublishCancel()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
     }

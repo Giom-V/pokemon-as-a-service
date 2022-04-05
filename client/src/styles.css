@@ -71,6 +71,10 @@ body.dark .mat-tab-label, body.dark .mat-tab-link {
   color: rgba(255, 255, 255, 0.87);
 }
 
+body.dark img.icon {
+  filter: invert(100%);
+}
+
 mat-paginator {
   background-color: var(--card-background-color) !important;
   color: var(--app-text-color) !important;
@@ -309,4 +313,13 @@ dialog {
   color: var(--app-text-color);
   border: none;
   box-shadow: black 0px 0px 47px 8px;
+}
+
+img.icon {
+  width: 28px;
+  height: 28px;
+}
+
+img.right {
+  margin-left: 8px;
 }

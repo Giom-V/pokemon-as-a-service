@@ -43,6 +43,10 @@ export class PageEncounterComponent implements OnInit {
   selectionLabel?: string
   duplicates = false
   catch?: Catch
+  exec = {
+    throw: false,
+    swarmVote: false,
+  }
 
   get charms() {
     if (!this.user) {
@@ -128,33 +132,43 @@ export class PageEncounterComponent implements OnInit {
   }
 
   async throw() {
-    try {
-      const res = await this.firebase.exec('throw', {
-        pokeball: this.selected,
-        duplicates: this.duplicates
-      })
-      const badge = Badge.fromLegacy(res.data.selectedPokemon)
-      this.catch = res.data
-      this.catch.speciesId = badge.toString()
-      this.catch.species = badge.toLabel()
-      this.catch.hold = this.catch.holdItem ?
-        ITEMS[this.catch.holdItem].label : undefined
-      this.catch.entry = get(this.catch.selectedPokemon).pokedex
-      this.firebase.refreshUser()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', { duration: 5000 })
-    }
+    this.exec.throw = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('throw', {
+          pokeball: this.selected,
+          duplicates: this.duplicates
+        })
+        const badge = Badge.fromLegacy(res.data.selectedPokemon)
+        this.catch = res.data
+        this.catch.speciesId = badge.toString()
+        this.catch.species = badge.toLabel()
+        this.catch.hold = this.catch.holdItem ?
+          ITEMS[this.catch.holdItem].label : undefined
+        this.catch.entry = get(this.catch.selectedPokemon).pokedex
+        this.firebase.refreshUser()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', { duration: 5000 })
+      } finally {
+        this.exec.throw = false
+      }
+    })
   }
 
   async swarmVote() {
-    try {
-      await this.firebase.exec('swarm_vote', {
-        species: this.voter._value,
-        position: 'swarm',
-      })
-      this.snackbar.open('Thanks for voting!', '', {duration: 3000})
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.swarmVote = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('swarm_vote', {
+          species: this.voter._value,
+          position: 'swarm',
+        })
+        this.snackbar.open('Thanks for voting!', '', {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.swarmVote = false
+      }
+    })
   }
 }

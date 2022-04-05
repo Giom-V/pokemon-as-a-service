@@ -130,11 +130,19 @@ export namespace Users {
       /**
        * Specifies the syncing options to your Teams page.
        */
-      teamsSync?: 'ALL' | 'SHINY' | 'LEGENDARY' | 'SHINY_LEGENDARY'
+      teamsSync?: 'ALL' | 'SHINY' | 'LEGENDARY' | 'SHINY_LEGENDARY' | 'NONE'
       /**
        * Theme value.
        */
       theme: 'light' | 'dark' | 'default'
+      /**
+       * Use CEL
+       */
+      flagSearch2?: boolean
+      /**
+       * Enable tagging of Pokemon.
+       */
+      flagTag?: boolean
     }
     /**
      * Record of current research tasks and their progress.
@@ -177,6 +185,15 @@ export namespace Users {
      * Count of number of times move tutor was used.
      */
     moveTutors: FirebaseFirestore.FieldValue | number
+    /**
+     * A 5-item reverse queue to store recent places traveled.
+     * This is used for Souvenirs, so will be updated in the catch function.
+     */
+    lastLocations?: LocationId[]
+    /**
+     * A set of all safaris that have been unlocked.
+     */
+    friendSafari?: string
     /**
      * A counter of strikes this account has accumulated for bad behavior.
      */

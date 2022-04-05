@@ -982,8 +982,34 @@ export const StatusMap = {
       if (!getCondition(caster, 'Hand Helped')) return new Log()
       move.power *= 1.5
       return new Log()
+    },
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'Hand Helped')
+      return new Log()
     }
-  })
+  }),
+  Sleuthed: ensure({
+    name: 'Sluethed',
+    turnsActive: 0,
+    onTargetMove: ({caster, move}) => {
+      if (getCondition(caster, 'Sleuthed')) {
+        if (move.type === 'Normal' || move.type === 'Fighting') {
+          move.type = 'Status'
+        }
+      }
+      return new Log()
+    }
+  }),
+  EyedUp: ensure({
+    name: 'EyedUp',
+    turnsActive: 0,
+    onTargetMove: ({caster, move}) => {
+      if (getCondition(caster, 'EyedUp') && move.type === 'Psychic') {
+        move.type = 'Status'
+      }
+      return new Log()
+    }
+  }),
 }
 
 // type tsm = typeof StatusMap

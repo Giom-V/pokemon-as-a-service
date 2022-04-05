@@ -43,6 +43,14 @@ export interface Item {
    * Whether this item is actionable in your bag.
    */
   functional?: boolean
+  /**
+   * When `functional` is enabled, there is this second flag. When this flag
+   * is turned on as well, the item will be used without being associated with
+   * a single species.
+   *
+   * For some items, such as fossils, they will be restored directly.
+   */
+  direct?: boolean
 }
 
 export interface Berry extends Item {
@@ -351,7 +359,7 @@ const ITEMS_TREASURE: ItemList = {
   }),
   soot: Treasure({
     label: 'Soot',
-    description: 'A handful of ashes from a volcano.',
+    description: 'Ashes to ashes, dust to dust.',
   }),
   reliccopper: Treasure({
     label: 'Relic Copper',
@@ -385,6 +393,16 @@ const ITEMS_TREASURE: ItemList = {
     description: "A crown from an ancient civilization. Sadly it doesn't fit.",
     sell: 100,
   }),
+  zygardecell: {
+    label: 'Zygarde Cell', category: 'treasure',
+    description: 'A strange lifeforms. It is looking at me.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  wisp: {
+    label: 'Wisp', category: 'treasure',
+    description: 'A purple-ish ball of light that is attracted to a keystone.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
 }
 
 const ITEMS_HOLD: ItemList = {
@@ -2093,16 +2111,15 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Fake Tears')]: genTr(90, 'Fake Tears', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Grass Whistle')]: genTr(91, 'Grass Whistle',{
+  [TX('tr', 'Grass Whistle')]: genTr(91, 'Grass Whistle', {
     buy: 10, sell: 5,
   }),
-  /*
-  [TX('tr', 'Odor Sleuth')]: genTr(92, 'Grass Whistle',{
+  [TX('tr', 'Odor Sleuth')]: genTr(92, 'Odor Sleuth', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Miracle Eye')]: genTr(93, 'Grass Whistle',{
+  [TX('tr', 'Miracle Eye')]: genTr(93, 'Miracle Eye', {
     buy: 0, sell: 5,
-  }),
+  }),/*
   [TX('tr', 'Laser Focus')]: genTr(94, 'Grass Whistle',{
     buy: 0, sell: 5,
   }),
@@ -2194,10 +2211,11 @@ const ITEMS_KEY: ItemList = {
     battle: false, daycare: false, buy: 0, sell: 0,
     functional: true,
   },
-  zygardecell: {
-    label: 'Zygarde Cell', category: 'key',
+  zygardecube: {
+    label: 'Zygarde Cube', category: 'key',
     description: 'A box that holds strange lifeforms.',
     battle: false, daycare: false, buy: 0, sell: 0,
+    direct: true,
   },
   ovalcharm: {
     label: 'Oval Charm', category: 'key',
@@ -2258,7 +2276,23 @@ const ITEMS_KEY: ItemList = {
     label: 'Enigma Stone', category: 'key',
     description: 'A mysterious stone. It has a mysterious energy inside that calls certain Pokémon to raids.',
     battle: false, daycare: false, buy: 0, sell: 0,
-  }
+  },
+  oddkeystone: {
+    label: 'Odd Keystone', category: 'key',
+    description: 'A frowning stone. Is it crying?',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    direct: true,
+  },
+  sootsack: {
+    label: 'Soot Dack', category: 'key',
+    description: 'A bag with which to store volcanic ashes.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  unownreport: {
+    label: 'Unown Report', category: 'key',
+    description: 'An academic paper full of letters, but they are not quite letters...',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): Item {

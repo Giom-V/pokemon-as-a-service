@@ -2,3 +2,7 @@
   outline: solid 1px #555;
   background-color: rgba(0, 0, 0, 0.5)
 }
+
+.long {
+  width: calc(100% - 200px);
+}

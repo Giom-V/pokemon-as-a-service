@@ -64,6 +64,7 @@
     <mat-option value="SHINY">All Shiny Pokémon</mat-option>
     <mat-option value="LEGENDARY">Legendary Pokémon</mat-option>
     <mat-option value="SHINY_LEGENDARY">Shiny Legendary Pokémon</mat-option>
+    <mat-option value="NONE">Nothing</mat-option>
   </mat-select>
 
   <strong>App theme</strong>
@@ -80,10 +81,19 @@
     Try out the latest features before they roll out to everyone.
 
     <br><br>
-
     <mat-slide-toggle [(ngModel)]="settings.flagSearch2" (click)="updateSetting('flagSearch2')">
-      Filter with Common Expression Language (Experimental)
+      Filter with Common Expression Language
     </mat-slide-toggle>
+
+    <br><br>
+    <mat-slide-toggle [(ngModel)]="settings.flagLocation2" (click)="updateSetting('flagSearch2')">
+      Location Selection Autocomplete
+    </mat-slide-toggle>
+
+    <!-- <br><br>
+    <mat-slide-toggle [(ngModel)]="settings.flagTag" (click)="updateSetting('flagTag')">
+      Enable Tagging
+    </mat-slide-toggle> -->
   </p>
 </collapsible-card>
 

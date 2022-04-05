@@ -51,6 +51,9 @@ export class PokemonDialogComponent implements OnInit {
   _selection: SelectionInternal[] = []
   readonly selection: Subject<PokemonId[]> = new Subject()
   readonly events: Subject<Event> = new Subject()
+  exec = {
+    runCel: false,
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -236,11 +239,15 @@ export class PokemonDialogComponent implements OnInit {
   }
 
   async runCel() {
+    this.exec.runCel = true
     window.localStorage.setItem(this.localStorageKey, this.filter)
-    const data = await this.cel.run(this.entries, this.filter)
-    this.filteredEntries = data as unknown as [PokemonId, number][]
-    // Reslice to a page
-    this.slice({pageIndex: 0, length: 1, pageSize: 1})
+    window.requestAnimationFrame(async () => {
+      const data = await this.cel.run(this.entries, this.filter)
+      this.filteredEntries = data as unknown as [PokemonId, number][]
+      // Reslice to a page
+      this.slice({pageIndex: 0, length: 1, pageSize: 1})
+      this.exec.runCel = false
+    })
   }
 
   celDemo() {

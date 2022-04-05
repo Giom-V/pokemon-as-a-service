@@ -1,7 +1,7 @@
 <collapsible-card *ngIf="isHome">
   <span title>Recent News</span>
   <ul>
-    <li>The Pokémon of the Week is <strong>Skiploom</strong>.</li>
+    <li>The Pokémon of the Week is <strong>Aipom</strong>.</li>
     <li>You may find some Pokémon originally from the Kalos region!</li>
     <li>Raids are now two years old! Check out new raid modes!</li>
   </ul>
@@ -15,10 +15,14 @@
 <collapsible-card>
   <span title>My Pokémon</span>
   <p>Your Pokémon are resting peacefully in the PC.</p>
-  <!-- <mat-slide-toggle [(ngModel)]="selectMultiple">Select Multiple</mat-slide-toggle> -->
-  <!-- <span *ngIf="this.selection.length">Selected {{this.selection.length}}</span> -->
+  <mat-slide-toggle *ngIf="enableTag" [(ngModel)]="selectMultiple">Select Multiple</mat-slide-toggle>
+  <span *ngIf="selectMultiple">&emsp;Selected {{selection.length}}</span>
+  <span *ngIf="selectMultiple" (click)="reset()">&emsp;×</span>
+  <button mat-button *ngIf="selectMultiple && selection.length" (click)="tag()">
+    Assign Tag
+  </button>
   <br>
-  <pokemon-picker id="pokemon" *ngIf="view === 'array'" [multiple]="selectMultiple">
+  <pokemon-picker #picker id="pokemon" *ngIf="view === 'array'" [multiple]="selectMultiple">
   </pokemon-picker>
   <div id="pokemon-dedupe" *ngIf="view === 'map'">
     <li *ngFor="let entry of pokemon">
@@ -32,3 +36,45 @@
     Visually De-Duplicate
   </button>
 </collapsible-card>
+
+<dialog #tagger>
+  <h2>Tag {{this.selection.length}} Pokémon (ALPHA)</h2>
+  <small>
+    Currently you create tags. You can only use the following:
+    FAVORITE, BUDDY, BATTLE, RELEASE, TRADE, BREED.
+  </small>
+  <br>
+  <small>
+    Currently, you cannot untag.
+  </small>
+  <mat-form-field appearance="fill">
+    <mat-label>Set Default Tags</mat-label>
+    <mat-chip-list #tagList aria-label="Tag selection">
+      <mat-chip
+        *ngFor="let tag of tags"
+        (removed)="remove(tag)">
+        {{tag}}
+        <button matChipRemove>
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </mat-chip>
+      <input
+        placeholder="New tag..."
+        #tagInput
+        [formControl]="tagCtrl"
+        [matAutocomplete]="auto"
+        [matChipInputFor]="tagList"
+        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+        (matChipInputTokenEnd)="add($event)">
+    </mat-chip-list>
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+      <mat-option *ngFor="let tag of filteredTags | async" [value]="tag">
+        {{tag}}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+  <br><br>
+  <button mat-button (click)="applyTags()">Set Tags</button>
+  <br>
+  <button mat-button (click)="close()">Nevermind</button>
+</dialog>

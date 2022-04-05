@@ -19,12 +19,12 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Zorua, {var: 1}),
-  Potw(P.Zorua, {var: 2}),
-  Potw(P.Zorua, {var: 3}),
-  Potw(P.Zoroark, {var: 1}),
-  Potw(P.Zoroark, {var: 2}),
-  Potw(P.Zoroark, {var: 3}),
+  Potw(P.Ferroseed, {var: 1}),
+  Potw(P.Ferroseed, {var: 2}),
+  Potw(P.Ferroseed, {var: 3}),
+  Potw(P.Ferrothorn, {var: 1}),
+  Potw(P.Ferrothorn, {var: 2}),
+  Potw(P.Ferrothorn, {var: 3}),
 ]
 
 export const history: BadgeId[] = [
@@ -147,4 +147,10 @@ export const history: BadgeId[] = [
   Potw(P.Porygon_Z, {var: 2}),
   Potw(P.Porygon_Z, {var: 3}),
   Potw(P.Magnezone, {var: 3}),
+  Potw(P.Zorua, {var: 1}),
+  Potw(P.Zorua, {var: 2}),
+  Potw(P.Zorua, {var: 3}),
+  Potw(P.Zoroark, {var: 1}),
+  Potw(P.Zoroark, {var: 2}),
+  Potw(P.Zoroark, {var: 3}),
 ]

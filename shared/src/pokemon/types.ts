@@ -4,9 +4,13 @@ import { CanBeShiny } from "../shiny"
 import { MoveId } from "../type-move-meta"
 import {datastoreBuilder} from '../pokemon'
 
-export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
-    'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
-    'Ground' | 'Rock' | 'Status'
+export const types = asLiterals([
+  'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
+    'Psychic', 'Dark', 'Dragon', 'Steel', 'Water', 'Grass', 'Ice', 'Electric',
+    'Ground', 'Rock', 'Status'
+])
+
+export type Type = keyof {[K in (typeof types)[number]]: string}
 
 export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
     | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amorphous' | 'Water 2' | 'Ditto' | 'Dragon'
@@ -103,10 +107,11 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', 'fancy',
   'natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy',
   'lareine', 'kabuki', 'pharaoh',
-  'red', 'yellow', 'orange', 'blue',
+  'red', 'yellow', 'orange', 'blue', 'eternal',
   'blade', 'shield', 'small', 'average', 'large', 'super',
   'confined', 'unbound',
   'fifty', 'ten', 'complete',
+  'page', 'brin',
 ])
 
 export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}

@@ -6,7 +6,7 @@
   <h3>My Boxes</h3>
   <input type="search" *ngIf="!useCel" placeholder="Filter" [(ngModel)]="filter" (input)="refilter()" />
   <input type="search" *ngIf="useCel" class="long" placeholder="Filter" [(ngModel)]="filter" />
-  <button *ngIf="useCel" (click)="runCel()">
+  <button *ngIf="useCel" (click)="runCel()" [disabled]="exec.runCel">
     Run
   </button>
   <button id="cel-help" *ngIf="useCel" (click)="celDemo()">

@@ -1335,11 +1335,11 @@ export const Greninja = 658
 // 668 potw-668
 // undefined
 // 669 potw-669
-// undefined
+export const Flabébé = 669
 // 670 potw-670
-// undefined
+export const Floette = 670
 // 671 potw-671
-// undefined
+export const Florges = 671
 // 672 potw-672
 // undefined
 // 673 potw-673
@@ -1385,9 +1385,9 @@ export const Aegislash = 681
 // 693 potw-693
 // undefined
 // 694 potw-694
-// undefined
+export const Helioptile = 694
 // 695 potw-695
-// undefined
+export const Heliolisk = 695
 // 696 potw-696
 // undefined
 // 697 potw-697
@@ -1401,7 +1401,7 @@ export const Aegislash = 681
 // 701 potw-701
 // undefined
 // 702 potw-702
-// undefined
+export const Dedenne = 702
 // 703 potw-703
 // undefined
 // 704 potw-704

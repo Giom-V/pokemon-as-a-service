@@ -45,6 +45,8 @@ const isDusk = (localDate: Spacetime) => {
 export class ButtonLocationComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
   user?: Users.Doc
+  pickFlag: boolean = false
+  locationLabels = Object.values(Globe).map(l => l.label)
   forecast?: WeatherType
   forecastIcon: string = "wb_sunny"
 
@@ -65,6 +67,34 @@ export class ButtonLocationComponent implements OnInit {
     return this.user?.hiddenItemsFound.includes(MAGNETTRAIN_PASS)
   }
 
+  get tideSprite() {
+    const path = this.tides === 'High Tide' ? 'high-tide' : 'low-tide'
+    return `/images/sprites/icons/${path}.svg`
+  }
+
+  get moonSprite() {
+    const path = {
+      'New Moon': 'moon-new',
+      'Waxing Crescent': 'moon-xc',
+      'First Quarter': 'moon-1q',
+      'Waxing Gibbous': 'moon-xg',
+      'Full Moon': 'moon-full',
+      'Waning Gibbous': 'moon-ng',
+      'Last Quarter': 'moon-3q',
+      'Waning Crescent': 'moon-nc',
+    }[this.moonPhase || 'New Moon']
+    return `/images/sprites/icons/${path}.svg`
+  }
+
+  get todSprite() {
+    const path = {
+      'Day': 'tod-day',
+      'Dusk': 'tod-dusk',
+      'Night': 'tod-night',
+    }[this.localTimeDay || 'Day']
+    return `/images/sprites/icons/${path}.svg`
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
@@ -78,6 +108,7 @@ export class ButtonLocationComponent implements OnInit {
     this.firebase.subscribeUser(async user => {
       if (!user) return
       this.user = user
+      this.pickFlag = user.settings.flagLocation2
       this.current = Globe[user.location]
       this.nextLocation = user.location
       const location = user.location
@@ -111,6 +142,10 @@ export class ButtonLocationComponent implements OnInit {
   }
 
   async travel() {
+    if (!Globe[this.nextLocation] || this.pickFlag) {
+      this.nextLocation = Object.entries(Globe)
+        .filter(([key, value]) => value.label === this.nextLocation)[0][0]
+    }
     try {
       await this.firebase.exec('user_location', {location: this.nextLocation})
       this.firebase.refreshUser()

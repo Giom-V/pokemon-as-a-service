@@ -16,6 +16,11 @@ export class PageBankComponent implements OnInit {
   converterText: string = ''
   notices: string[] = []
   pokemon: [PokemonId, number][] = []
+  exec = {
+    list: false,
+    withdraw: false,
+    deposit: false,
+  }
 
   constructor(private firebase: FirebaseService) { }
 
@@ -42,10 +47,14 @@ export class PageBankComponent implements OnInit {
 
   async list() {
     this.dialog!.nativeElement.showModal()
-    const res = await this.firebase.exec('bank_list', {})
-    const {pokemon, notices} = res.data
-    this.notices = notices
-    this.pokemon = Object.entries(pokemon) as [PokemonId, number][]
+    this.exec.list = true
+    window.requestAnimationFrame(async () => {
+      const res = await this.firebase.exec('bank_list', {})
+      const {pokemon, notices} = res.data
+      this.notices = notices
+      this.pokemon = Object.entries(pokemon) as [PokemonId, number][]
+      this.exec.list = false
+    })
   }
 
   close() {
@@ -54,19 +63,27 @@ export class PageBankComponent implements OnInit {
 
   async deposit() {
     this.dialog!.nativeElement.showModal()
-    const operations = JSON.parse(this.operations!.nativeElement.value)
-    const res = await this.firebase.exec('bank_deposit', { operations })
-    const {notices} = res.data
-    this.notices = notices
-    this.pokemon = []
+    this.exec.deposit = true
+    window.requestAnimationFrame(async () => {
+      const operations = JSON.parse(this.operations!.nativeElement.value)
+      const res = await this.firebase.exec('bank_deposit', { operations })
+      const {notices} = res.data
+      this.notices = notices
+      this.pokemon = []
+      this.exec.deposit = false
+    })
   }
 
   async withdraw() {
     this.dialog!.nativeElement.showModal()
-    const operations = JSON.parse(this.operations!.nativeElement.value)
-    const res = await this.firebase.exec('bank_withdraw', { operations })
-    const {notices} = res.data
-    this.notices = notices
-    this.pokemon = []
+    this.exec.withdraw = true
+    window.requestAnimationFrame(async () => {
+      const operations = JSON.parse(this.operations!.nativeElement.value)
+      const res = await this.firebase.exec('bank_withdraw', { operations })
+      const {notices} = res.data
+      this.notices = notices
+      this.pokemon = []
+      this.exec.withdraw = false
+    })
   }
 }

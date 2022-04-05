@@ -94,6 +94,8 @@ export const settings = functions.https.onCall(async (data, context) => {
     flagSearch2,
     flagPicker3,
     flagPokedex3,
+    flagLocation2,
+    flagTag,
     theme,
     teamsSync,
   } = data
@@ -157,6 +159,20 @@ export const settings = functions.https.onCall(async (data, context) => {
   if (flagSearch2 !== undefined) {
     await usersRef.update({
       'settings.flagSearch2': flagSearch2
+    })
+    return { html: 'ok' }
+  }
+
+  if (flagLocation2 !== undefined) {
+    await usersRef.update({
+      'settings.flagTag': flagLocation2
+    })
+    return { html: 'ok' }
+  }
+
+  if (flagTag !== undefined) {
+    await usersRef.update({
+      'settings.flagTag': flagTag
     })
     return { html: 'ok' }
   }
@@ -300,7 +316,7 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
     researchCompleted: user.researchCompleted!,
     userJoinedDate: userJoin,
     berryGrown: user.berryGrown!,
-    totalTrades: user.gtsTraded! + user.trainersTraded!,
+    totalTrades: (user.gtsTraded || 0) + (user.trainersTraded || 0),
     pokedex: user.pokedex!,
     eggsLaid: user.eggsLaid,
     moveTutors: user.moveTutors as number,
