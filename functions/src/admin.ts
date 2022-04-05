@@ -134,7 +134,7 @@ async function syncBadgesToSheet(auth) {
               ldapList.add(badge.toSprite())
             } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.shiny && get(badgeId)?.rarity === 'LEGENDARY') {
               ldapList.add(badge.toSprite())
-            }
+            } // else teamsSync === 'NONE' which we don't need logic to handle.
           }
         } else if (badge.id < 649) {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)

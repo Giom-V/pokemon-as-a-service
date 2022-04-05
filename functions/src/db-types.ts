@@ -130,7 +130,7 @@ export namespace Users {
       /**
        * Specifies the syncing options to your Teams page.
        */
-      teamsSync?: 'ALL' | 'SHINY' | 'LEGENDARY' | 'SHINY_LEGENDARY'
+      teamsSync?: 'ALL' | 'SHINY' | 'LEGENDARY' | 'SHINY_LEGENDARY' | 'NONE'
       /**
        * Theme value.
        */
