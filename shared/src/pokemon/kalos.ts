@@ -1087,7 +1087,7 @@ export const kalosBuilder = {
     species: 'Phantump', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-708', eggGroup: ['Grass'],
-    levelTo: 'potw-708',
+    levelTo: 'potw-709',
     pokedex: `These Pokémon are created when spirits possess rotten tree stumps. They prefer to live in abandoned forests.`,
     hp: 43, attack: 70, defense: 48, spAttack: 50, spDefense: 60, speed: 38,
     move: ['Astonish', 'Seed Bomb'],
