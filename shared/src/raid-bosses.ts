@@ -194,77 +194,77 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Potw(P.Bulbasaur, {var: 4}),
+    species: Potw(P.Chikorita, {var: 4}),
   }, {
-    species: Potw(P.Charmander, {var: 4})
+    species: Potw(P.Cyndaquil, {var: 4})
   }, {
-    species: Potw(P.Squirtle, {var: 4})
+    species: Potw(P.Totodile, {var: 4})
   }, {
-    species: Potw(P.Wurmple, {var: 4})
+    species: Potw(P.Deerling, {form: 'spring', var: 2})
   }, {
-    species: Potw(P.Omanyte, {var: 4})
+    species: Potw(P.Deerling, {form: 'autumn', var: 2})
   }, {
-    species: Potw(P.Kabuto, {var: 4})
+    species: Potw(P.Cranidos, {var: 4})
+  }, {
+    species: Potw(P.Shieldon, {var: 4})
   }],
   /* 2-Star */
   [{
-    species: Potw(P.Ivysaur, {var: 4})
+    species: Potw(P.Bayleef, {var: 4})
   }, {
-    species: Potw(P.Charmeleon, {var: 4})
+    species: Potw(P.Quilava, {var: 4})
   }, {
-    species: Potw(P.Wartortle, {var: 4})
+    species: Potw(P.Croconaw, {var: 4})
   }, {
-    species: Potw(P.Kabuto, {var: 4})
+    species: Potw(P.Cranidos, {var: 4})
   }, {
-    species: Potw(P.Omanyte, {var: 4})
+    species: Potw(P.Shieldon, {var: 4})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'f'})
+    species: Potw(P.Spinda, {var: 2, form: 'g'})
   }, {
-    species: Potw(P.Silcoon, {var: 4})
+    species: Potw(P.Sawsbuck, {form: 'spring', var: 2})
   }, {
-    species: Potw(P.Cascoon, {var: 4})
+    species: Potw(P.Sawsbuck, {form: 'spring', var: 2})
   }],
   /* 3-Star */
   [{
-    species: Potw(P.Venusaur, {var: 4})
+    species: Potw(P.Meganium, {var: 4})
   }, {
-    species: Potw(P.Charizard, {var: 4})
+    species: Potw(P.Typhlosion, {var: 4})
   }, {
-    species: Potw(P.Blastoise, {var: 4})
+    species: Potw(P.Feraligatr, {var: 4})
   }, {
-    species: Potw(P.Kabutops, {var: 4})
+    species: Potw(P.Rampardos, {var: 4})
   }, {
-    species: Potw(P.Omastar, {var: 4})
+    species: Potw(P.Bastiodon, {var: 4})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'f'})
+    species: Potw(P.Spinda, {var: 2, form: 'g'})
   }, {
-    species: Potw(P.Ledyba, {var: 4})
+    species: Potw(P.Magikarp, {var: 4})
   }, {
-    species: Potw(P.Spinarak, {var: 4})
+    species: Potw(P.Feebas, {var: 4})
   }],
   /* 4-Star */
   [{
-    species: Potw(P.Butterfree, {var: 4}),
+    species: Potw(P.Huntail, {var: 4}),
   }, {
-    species: Potw(P.Beedrill, {var: 4})
+    species: Potw(P.Gorebyss, {var: 4})
   }, {
-    species: Potw(P.Ledian, {var: 4})
+    species: Potw(P.Cloyster, {var: 4})
   }, {
-    species: Potw(P.Ariados, {var: 4})
+    species: Potw(P.Kingler, {var: 4})
   }, {
-    species: Potw(P.Aerodactyl, {var: 4})
+    species: Potw(P.Lapras, {var: 4})
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Vileplume, {var: 4}),
+    species: Potw(P.Gyarados, {var: 4}),
   }, {
-    species: Potw(P.Bellossom, {var: 4}),
+    species: Potw(P.Milotic, {var: 4}),
   }, {
-    species: Potw(P.Heracross, {var: 4}),
+    species: Potw(P.Kingdra, {var: 4}),
   }, {
-    species: Potw(P.Pinsir, {var: 4}),
-  }, {
-    species: Potw(P.Scizor, {var: 4}),
+    species: Potw(P.Sharpedo, {var: 4}),
   }, /*{
     species: Potw(P.Cresselia, {var: 1}),
     condition: captureCresselia
@@ -291,23 +291,23 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Potw(P.Bulbasaur, {var: 1}),
+    species: Potw(P.Charmander, {var: 1}),
   }, {
-    species: Potw(P.Chikorita, {var: 1}),
+    species: Potw(P.Cyndaquil, {var: 1}),
   }, {
-    species: Potw(P.Treecko, {var: 1}),
+    species: Potw(P.Torchic, {var: 1}),
   }, {
-    species: Potw(P.Turtwig, {var: 1}),
+    species: Potw(P.Chimchar, {var: 1}),
   }, {
-    species: Potw(P.Snivy, {var: 1}),
+    species: Potw(P.Tepig, {var: 1}),
   }, {
-    species: Potw(P.Igglybuff, {var: 1}),
+    species: Potw(P.Happiny, {var: 1}),
   }, {
-    species: Potw(P.Cleffa, {var: 1}),
+    species: Potw(P.Bonsly, {var: 1}),
   }, {
-    species: Potw(P.Pichu, {var: 1}),
+    species: Potw(P.Mime_Jr, {var: 1}),
   }, {
-    species: Potw(P.Togepi, {var: 1}),
+    species: Potw(P.Munchlax, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -322,23 +322,23 @@ export const standardBosses: RaidBoss[][] = [
   ],
   /* 9-Star */
   [{
-    species: Potw(P.Omastar, {var: 1})
+    species: Potw(P.Omastar, {var: 2})
   }, {
-    species: Potw(P.Kabutops, {var: 1})
+    species: Potw(P.Kabutops, {var: 2})
   }, {
-    species: Potw(P.Aerodactyl, {var: 1})
+    species: Potw(P.Aerodactyl, {var: 2})
   }, {
-    species: Potw(P.Cradily, {var: 1})
+    species: Potw(P.Cradily, {var: 2})
   }, {
-    species: Potw(P.Armaldo, {var: 1})
+    species: Potw(P.Armaldo, {var: 2})
   }, {
-    species: Potw(P.Rampardos, {var: 1})
+    species: Potw(P.Rampardos, {var: 2})
   }, {
-    species: Potw(P.Bastiodon, {var: 1})
+    species: Potw(P.Bastiodon, {var: 2})
   }, {
-    species: Potw(P.Carracosta, {var: 1})
+    species: Potw(P.Carracosta, {var: 2})
   }, {
-    species: Potw(P.Archeops, {var: 1})
+    species: Potw(P.Archeops, {var: 2})
   }],
   /* 10-Star */
   [{
@@ -378,18 +378,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Grimer, {var: 1})
+      species: Potw(P.Ducklett, {var: 1})
     }],
     2: [{
-      species: Potw(P.Grimer, {var: 1})
+      species: Potw(P.Ducklett, {var: 1})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Koffing, {var: 1})
+      species: Potw(P.Psyduck, {var: 1})
     }],
     2: [{
-      species: Potw(P.Koffing, {var: 1})
+      species: Potw(P.Psyduck, {var: 1})
     }]
   }
 }
@@ -905,7 +905,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Beautifly]: ['charti'],
   [P.Shiftry]: ['tanga'],
   [P.Pelipper]: ['wacan'],
-  // [P.Gardevoir]: ['gardevoirite'],
+  [P.Gardevoir]: ['gardevoirite'],
   [P.Breloom]: ['coba'],
   [P.Sableye]: ['roseli'],
   [P.Aggron]: ['chople'],

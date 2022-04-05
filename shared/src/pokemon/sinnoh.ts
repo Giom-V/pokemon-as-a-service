@@ -521,6 +521,7 @@ export const sinnohBuilder = {
       ['Zen Headbutt', 'Screech'],
       ['Hammer Arm', 'Endeavor'],
       ['Iron Head', 'Focus Energy'],
+      ['Bulldoze', 'Double Team'],
     ],
   }),
   'potw-409': ensurePkmnBuilder({
@@ -545,6 +546,7 @@ export const sinnohBuilder = {
       ['Zen Headbutt', 'Screech'],
       ['Hammer Arm', 'Endeavor'],
       ['Iron Head', 'Focus Energy'],
+      ['Earthquake', 'Double Team'],
     ],
   }),
   'potw-410': ensurePkmnBuilder({
@@ -569,6 +571,7 @@ export const sinnohBuilder = {
       ['Ice Beam', 'Iron Defense'],
       ['Mud-Slap', 'Sandstorm'],
       ['Outrage', 'Magnet Rise'],
+      ['Bulldoze', 'Wide Guard'],
     ],
   }),
   'potw-411': ensurePkmnBuilder({
@@ -593,6 +596,7 @@ export const sinnohBuilder = {
       ['Stone Edge', 'Ice Beam', 'Iron Defense'],
       ['Earthquake', 'Sandstorm'],
       ['Outrage', 'Magnet Rise'],
+      ['Earthquake', 'Wide Guard'],
     ],
   }),
   'potw-412': ensurePkmnBuilder({

@@ -3453,6 +3453,9 @@ export const unovaBuilder = {
       'Swagger', 'Calm Mind', 'Swords Dance', 'Hail', 'Rain Dance', 
       'Reflect', 'Safeguard', 'Endeavor', 'Substitute', 'Quick Guard', 
       'Work Up', 'Confide', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Scald', 'Aura Sphere', 'Air Slash', 'Calm Mind'],
     ]
   }),
   'potw-647-ordinary': ensurePkmnBuilder({
@@ -3469,6 +3472,9 @@ export const unovaBuilder = {
       'Swagger', 'Calm Mind', 'Swords Dance', 'Hail', 'Rain Dance', 
       'Reflect', 'Safeguard', 'Endeavor', 'Substitute', 'Quick Guard', 
       'Work Up', 'Confide', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Scald', 'Aura Sphere', 'Air Slash', 'Calm Mind'],
     ]
   }),
   'potw-647-resolute': ensurePkmnBuilder({
@@ -3485,6 +3491,9 @@ export const unovaBuilder = {
       'Swagger', 'Calm Mind', 'Swords Dance', 'Hail', 'Rain Dance', 
       'Reflect', 'Safeguard', 'Endeavor', 'Substitute', 'Quick Guard', 
       'Work Up', 'Confide', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Scald', 'Air Slash', 'Calm Mind'],
     ]
   }),
   'potw-648': ensurePkmnBuilder({
