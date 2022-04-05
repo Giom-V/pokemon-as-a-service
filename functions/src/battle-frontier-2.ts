@@ -1599,8 +1599,8 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
 })
 
 async function raidStats() {
-  const wins: number[][] = [[], [], [], [], [], [], []]
-  const losses: number[][] = [[], [], [], [], [], [], []]
+  const wins: number[][] = Array(raidBattleSettings.length).fill([])
+  const losses: number[][] = Array(raidBattleSettings.length).fill([])
 
   // One week ago -> now
   const AFTER = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7);
