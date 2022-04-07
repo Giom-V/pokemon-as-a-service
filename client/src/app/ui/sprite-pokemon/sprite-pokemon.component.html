@@ -2,5 +2,7 @@
     class="{{classes}}"
     alt="{{alt}}"
     title="{{alt}}"
+    fetchpriority="low"
+    decoding="async"
     (click)="openDialog()"
     *ngIf="badge !== undefined">
