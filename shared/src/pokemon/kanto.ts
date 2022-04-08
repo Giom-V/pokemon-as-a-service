@@ -2858,6 +2858,7 @@ export const kantoBuilder = {
       ['Ice Beam', 'Signal Beam'],
       ['Ice Shard', 'Double-Edge', 'Aqua Ring'],
       ['Liquidation', 'Safeguard'],
+      ['Surf', 'Icy Wind', 'Sing'],
     ],
     "spDefense": 45,
     "spAttack": 45,
@@ -2892,6 +2893,7 @@ export const kantoBuilder = {
       ['Ice Beam', 'Signal Beam'],
       ['Ice Shard', 'Double-Edge', 'Aqua Ring'],
       ['Liquidation', 'Horn Drill', 'Safeguard'],
+      ['Surf', 'Blizzard', 'Sing'],
     ],
     "spAttack": 70,
     "spDefense": 95,
@@ -3167,6 +3169,7 @@ export const kantoBuilder = {
       ['Iron Tail'],
       ['Stone Edge', 'Rock Polish'],
       ['Iron Head', 'Wrap', 'Rototiller'],
+      ['Earthquake', 'Gyro Ball', 'Magnet Rise'],
     ],
     "spAttack": 30,
     "spDefense": 45,
@@ -3974,6 +3977,7 @@ export const kantoBuilder = {
       ['Thunderbolt'],
       ['Power Gem', 'Cosmic Power'],
       ['Signal Beam', 'Camouflage'],
+      ['Surf', 'Swift', 'Gravity'],
     ],
     "spAttack": 70,
     "spDefense": 55,
@@ -4006,6 +4010,7 @@ export const kantoBuilder = {
       ['Thunderbolt'],
       ['Hydro Pump', 'Power Gem', 'Cosmic Power'],
       ['Psyshock', 'Signal Beam', 'Camouflage'],
+      ['Surf', 'Blizzard', 'Gravity'],
     ],
     "speed": 115,
     "eggBase": "potw-120",
@@ -4341,6 +4346,7 @@ export const kantoBuilder = {
       ['Thunderbolt'],
       ['Ice Shard', 'Thunder', 'Rain Dance'],
       ['Outrage', 'Ice Beam', 'Dragon Dance'],
+      ['Surf', 'Hyper Voice', 'Refresh'],
     ],
     tiers: ['Traditional', 'Red Cup'],
     shiny: 'WILD',
@@ -4366,8 +4372,6 @@ export const kantoBuilder = {
   }),
   "potw-133": ensurePkmnBuilder({
     "move": ["Return"],
-    // TODO Encode others
-    levelAt: 0, levelTo: ['potw-470', 'potw-471'],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Bide', 'Shadow Ball', 
       'Iron Tail', 'Swift', 'Facade', 'Hyper Voice', 'Secret Power', 
@@ -4394,6 +4398,7 @@ export const kantoBuilder = {
     "eggGroup": "Field",
     tiers: ['Tiny Cup'],
     shiny: 'WILD',
+    levelAt: 0, levelTo: ['potw-470', 'potw-471'],
     evolveTo: ['potw-134', 'potw-135', 'potw-136', 'potw-196', 'potw-197' /*, potw-700 */]
   }),
   "potw-134": ensurePkmnBuilder({

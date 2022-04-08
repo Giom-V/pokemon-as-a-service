@@ -1141,6 +1141,7 @@ export const unovaBuilder = {
       ['Nature Power', 'Cotton Guard'],
       ['Shadow Ball', 'Cotton Spore'],
       ['Seed Bomb', 'Gust', 'Detect'],
+      ['Hidden Power_Fire', 'Misty Terrain']
     ],
   }),
   'potw-547': ensurePkmnBuilder({
@@ -1164,6 +1165,7 @@ export const unovaBuilder = {
       ['Hurricane', 'Cotton Guard'],
       ['Moonblast', 'Shadow Ball', 'Cotton Spore'],
       ['Seed Bomb', 'Psychic', 'Detect'],
+      ['Razor Leaf', 'Hidden Power_Fire', 'Misty Terrain']
     ],
   }),
   'potw-548': ensurePkmnBuilder({
