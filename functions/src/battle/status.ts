@@ -827,7 +827,12 @@ export const StatusMap = {
     },
     onTargetMove: (inp) => {
       if (!getCondition(inp.caster, 'Taunted')) return new Log()
-      if (inp.move.power === 0) {
+      // Check that this move is canonically supposed to not do any damage.
+      // We also need to make sure certain type-shifting moves like
+      // Hidden Power do exist in the lookup.
+      // Of course, Hidden Power is a damaging move and won't be subject to
+      // Taunt.
+      if (Movepool[inp.move.name] !== undefined && Movepool[inp.move.name].power === 0) {
         inp.move.failed = true
         return new Log().add(`${inp.move.name} cannot be used.`)
       }
@@ -993,8 +998,10 @@ export const StatusMap = {
     turnsActive: 0,
     onTargetMove: ({caster, move}) => {
       if (getCondition(caster, 'Sleuthed')) {
-        if (move.type === 'Normal' || move.type === 'Fighting') {
-          move.type = 'Status'
+        if (caster.type1 === 'Ghost' || caster.type2 == 'Ghost') {
+          if (move.type === 'Normal' || move.type === 'Fighting') {
+            move.type = 'Status'
+          }
         }
       }
       return new Log()
@@ -1005,13 +1012,11 @@ export const StatusMap = {
     turnsActive: 0,
     onTargetMove: ({caster, move}) => {
       if (getCondition(caster, 'EyedUp') && move.type === 'Psychic') {
-        move.type = 'Status'
+        if (caster.type1 === 'Dark' || caster.type2 === 'Dark') {
+          move.type = 'Status'
+        }
       }
       return new Log()
     }
   }),
 }
-
-// type tsm = typeof StatusMap
-// export type TStatus = keyof typeof StatusMap
-// keyof typeof StatusMap
