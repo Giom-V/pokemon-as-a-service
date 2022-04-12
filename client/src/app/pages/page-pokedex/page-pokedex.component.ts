@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {regions} from '../../../../../shared/src/pokedex'
 import {Pokemon, Badge, MATCH_REQS} from '../../../../../shared/src/badge3'
-import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
+import { BadgeId, PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Pkmn from '../../../../../shared/src/pokemon';
 import {TPokemon} from '../../../../../shared/src/badge-inflate';
 import {ObjectEntries} from '../../../../../shared/src/object-entries';
@@ -178,13 +178,15 @@ export class PagePokedexComponent implements OnInit {
 
     for (let i = range[0]; i <= range[1]; i++) {
       let registered = false
+      const badge = new Badge(Pokemon(i))
       if (filter === 'living') {
         registered = Badge.match(Pokemon(i), keys, MATCH_REQS).match
       } else if (filter === 'shiny') {
+        badge.personality.shiny = true
         registered = Badge.match(Pokemon(i, {shiny: true}), keys, MATCH_REQS).match
       }
       sprites.push({
-        badge: Pokemon(i),
+        badge: badge.toString(),
         registered,
       })
     }
@@ -205,6 +207,11 @@ export class PagePokedexComponent implements OnInit {
     return sprites
   }
 
+  processVariantSprite(sprites: Sprite[], keys: PokemonId[], badge: PokemonId) {
+    const registered = Badge.match(badge, keys, MATCH_REQS).match
+    sprites.push({badge, registered})
+  }
+
   getVariantSprites(pokemon: TPokemon) {
     const sprites: Sprite[] = []
     const keys = Object.keys(pokemon) as PokemonId[]
@@ -214,9 +221,27 @@ export class PagePokedexComponent implements OnInit {
       // Skip var0 Pokémon
       for (let i = 1; i < pokemon.novelMoves.length; i++) {
         const id = parseInt(badgeId.substring(5))
-        const badge = Pokemon(id, {variant: i})
-        const registered = Badge.match(badge, keys, MATCH_REQS).match
-        sprites.push({badge, registered})
+        let badge;
+        if (pokemon.gender) {
+          for (const gender of new Set(pokemon.gender)) {
+            badge = Pokemon(id, {gender: gender as PokemonGender, variant: i})
+            this.processVariantSprite(sprites, keys, badge)
+            // badge = Pokemon(id, {gender: gender as PokemonGender, variant: i, shiny: true})
+            // this.processVariantSprite(sprites, keys, badge)
+          }
+        } else if (pokemon.syncableForms) {
+          for (const form of pokemon.syncableForms) {
+            badge = Pokemon(id, {form, variant: i})
+            this.processVariantSprite(sprites, keys, badge)
+            // badge = Pokemon(id, {form, variant: i, shiny: true})
+            // this.processVariantSprite(sprites, keys, badge)
+          }
+        } else {
+          badge = Pokemon(id, {variant: i})
+          this.processVariantSprite(sprites, keys, badge)
+          // badge = Pokemon(id, {variant: i, shiny: true})
+          // this.processVariantSprite(sprites, keys, badge)
+        }
       }
     }
 
