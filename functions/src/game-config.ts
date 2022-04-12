@@ -1,17 +1,29 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { ItemId } from '../../shared/src/type-item';
 
-export const GROUP_BADGE_ID = 190
+export const GROUP_BADGE_ID = 191
 
 export const MAIL_BADGES = {
+  'potw-177': 'Natu',
+  'potw-178': 'Xatu',
+  'potw-179': 'Mareep',
+  'potw-180': 'Flaaffy',
+  'potw-181': 'Ampharos',
+  'potw-182': 'Bellossom',
+  'potw-183': 'Marill',
+  'potw-184': 'Azumarill',
+  'potw-185': 'Sudowoodo',
+  'potw-186': 'Politoed',
+  'potw-187': 'Hoppip',
   'potw-188': 'Skiploom',
   'potw-189': 'Jumpluff',
   'potw-190': 'Aipom',
+  'potw-191': 'Sunkern',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Power-Up Punch',
-  tr: 'tr-Shift Gear',
+  tm: 'tm-Petal Blizzard',
+  tr: 'tr-Work Up',
 }
 
 export const adminIds = [

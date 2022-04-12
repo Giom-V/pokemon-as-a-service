@@ -11,20 +11,33 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '0xSUtrI1fU3fL2LkfvXR', // potw-item-magnettrainpass          potw-095
-  '1XkaQQKaKkpkeoAlrxct', // potw-npc-haircutbros          undefined
-  'DAPpwV8ewUy4hAv8m71U', // potw-npc-radio          undefined
-  'JFNuPsGkqZFBS3X2Zlhd', // potw-encounter-fishing          potw-550-redstripe
-  'M39iVUzod8g3ue1kFtIf', // potw-encounter-headbutt          potw-015
-  'QciCAp8nMBO9Pu9Afnp1', // potw-location-cave          potw-302
-  'SCDcXPaoAtj3srbpsV0i', // potw-encounter-surfing          potw-195
-  'ToGENDqdkF0FiCoNcNXJ', // potw-encounter-egg          undefined
-  'hANMpOqmTLCdbsa9lAHP', // potw-encounter-grass          potw-050
-  'joKoiObhfOJVrVOfV1pv', // potw-item-pinkapricorn          loveball
-  'pj4ilH74rD3qIw6O38GK', // potw-encounter-honey          potw-446
-  'rO39wo0WM0r2q9ou37is', // potw-encounter-rocksmash          potw-524
-  'xYpm0gUruEUqEjaV4tZb', // potw-npc-steven          thunderstone
-  'yINgVpj7PJ0VqK1f5wuJ', // potw-item-pokeball          pokeball
+  '4inwWRrJDZNC2XqNnKch', // potw-encounter-grass          potw-063
+  '5HQUOJDVVaDevu5PhYU5', // potw-npc-radio          undefined
+  '5QicQ8KLyWyGLyTFs8on', // potw-encounter-headbutt          potw-214
+  'BHxrNqEH8EtYKLLxgsRL', // potw-encounter-honey          potw-415-male
+  'Dg5PLOltMfoAN3Le4wPY', // potw-item-blackapricorn          heavyball
+  'EGarpmTo3KQ9A9ZPcB3T', // potw-encounter-egg          undefined
+  'EnWallQ18wbZDeFe8Bz8', // potw-location-cave          potw-050
+  'Gp4IocZ6WeqqLwoXdaPF', // potw-encounter-surfing          potw-072
+  'Ld7FmfkAAb8xnuFDlzi6', // potw-npc-steven          firestone
+  'OAF5ejH2BzLAeLKyrJcP', // potw-encounter-grass          potw-060
+  'QLo3R5SMSYvT7QKNzFlA', // potw-encounter-honey          potw-412-plant-female
+  'RhJLzjc5O39EVPvuDtpu', // potw-npc-haircutbros          undefined
+  'SkUbtPkXiJaYaPY6AHrF', // potw-item-greenapricorn          friendball
+  'V2oUt0lx9OMDYu998aFh', // potw-encounter-rocksmash          potw-206
+  'WBgdOmvtMwkZdJnKkyYe', // potw-encounter-grass          potw-063
+  'YQ7o8QUW4UdAw6ZssYlH', // potw-npc-steven          waterstone
+  'aGxrWP3uPW5wuStfnLeq', // potw-encounter-fishing          potw-129
+  'cSfxq1F90Fed1vMgOv5a', // potw-encounter-headbutt          potw-012
+  'g8g4jARYaeqBfRyXl2ow', // potw-location-cave          potw-042
+  'jGqW0j2tDUcHyu8bxaOL', // potw-encounter-surfing          potw-073
+  'kJVdarhIKXULZy1QWZnX', // potw-encounter-fishing          potw-223
+  'kUHKpmSW8tpmvjKxW9K1', // potw-item-pokeball          pokeball
+  'mhutpzP05txfrRsbjIJc', // potw-encounter-egg          undefined
+  'mi5af0RwAZ2sAdg5sWRB', // potw-item-pokeball          pokeball
+  'miYLba6qi2pCqtj9GRRu', // potw-npc-haircutbros          undefined
+  'odNoitmyY67NfGQg1gBJ', // potw-encounter-rocksmash          potw-213
+  'ybNEajASi0CKbqcQE7YM', // potw-npc-radio          undefined
 ];
 
 const APRICORN_BLACK = {
@@ -89,7 +102,7 @@ const active = [
   badge: 'potw-encounter-grass',
   description: 'Stay out of the tall grass.',
   sprite: Sprite.quest('potw-encounter-grass'),
-  encounter: 'potw-063', // Mouse-like thing
+  encounter: 'potw-066', // Boulder pusher
 }, {
   id: '6673243932228321281',
   badge: 'potw-encounter-fishing',
@@ -99,8 +112,8 @@ const active = [
   // encounter: 'potw-118', // Goldeen
   // encounter: 'potw-120', // Staryu
   // encounter: 'potw-129', // Magikarp
-  encounter: 'potw-223', // Remoraid
-  // encounter: 'potw-318', // Carvanha
+  // encounter: 'potw-223', // Remoraid
+  encounter: 'potw-318', // Carvanha
   // encounter: 'potw-339', // Barboach
   // encounter: 'potw-456', // Finneon
   // encounter: 'potw-550-redstripe', // Basculin-Red
@@ -113,8 +126,8 @@ const active = [
   // encounter: 'potw-074' // Geodude
   // encounter: 'potw-098' // Krabby
   // encounter: 'potw-206' // Dunsparce
-  encounter: 'potw-213' // Shuckle
-  // encounter: 'potw-222' // Corsola
+  // encounter: 'potw-213' // Shuckle
+  encounter: 'potw-222' // Corsola
   // encounter: 'potw-524' // Roggenrola
   // encounter: 'potw-557' // Dwebble
   // encounter: 'potw-688' // Binacle
@@ -124,8 +137,8 @@ const active = [
   description: 'The water is a deep blue color. Want to use SURF?',
   sprite: Sprite.quest('potw-encounter-surfing'),
   // encounter: 'potw-072', // Tentacool
-  encounter: 'potw-073', // Tentacruel
-  // encounter: 'potw-131', // Lapras
+  // encounter: 'potw-073', // Tentacruel
+  encounter: 'potw-131', // Lapras
   // encounter: 'potw-195', // Quagsire
   // encounter: 'potw-226', // Mantine
   // encounter: 'potw-339', // Barboach
@@ -135,10 +148,10 @@ const active = [
   badge: 'potw-location-cave',
   description: 'Looks dark in here. Something may be lurking.',
   sprite: Sprite.quest('potw-location-cave'),
-  encounter: 'potw-041', // Zubat
+  // encounter: 'potw-041', // Zubat
   // encounter: 'potw-042', // Golbat
-  encounter: 'potw-050', // Diglett
-  // encounter: 'potw-075', // Graveler
+  // encounter: 'potw-050', // Diglett
+  encounter: 'potw-075', // Graveler
   // encounter: 'potw-218', // Slugma
   // encounter: 'potw-220', // Swinub
   // encounter: 'potw-302', // Sableye
@@ -149,8 +162,8 @@ const active = [
   description: 'A Pokemon could be hiding in these trees. Want to use HEADBUTT?',
   badge: 'potw-encounter-headbutt',
   sprite: Sprite.quest('potw-encounter-headbutt'),
-  encounter: 'potw-012' // Butterfree
-  // encounter: 'potw-015' // Beedrill
+  // encounter: 'potw-012' // Butterfree
+  encounter: 'potw-015' // Beedrill
   // encounter: 'potw-102' // Exeggcute
   // encounter: 'potw-190' // Aipom
   // encounter: 'potw-204' // Pineco
@@ -163,8 +176,8 @@ const active = [
   // egg: 'potw-172', // Pichu
   // egg: 'potw-173', // Cleffa
   // egg: 'potw-174', // Igglybuff
-  egg: 'potw-175' // Togepi
-  // egg: 'potw-236' // Tyrogue
+  // egg: 'potw-175' // Togepi
+  egg: 'potw-236' // Tyrogue
   // egg: 'potw-238' // Smoochum
   // egg: 'potw-239' // Elekid
   // egg: 'potw-240' // Magby
@@ -179,8 +192,8 @@ const active = [
   // encounter: 'potw-214',
   // encounter: 'potw-412-plant-male',
   // encounter: 'potw-412-plant-female',
-  encounter: 'potw-415-male',
-  // encounter: 'potw-420',
+  // encounter: 'potw-415-male',
+  encounter: 'potw-420',
   // encounter: 'potw-446',
 }, {
   id: '2908234643746586625',
@@ -190,10 +203,10 @@ const active = [
   item: 'pokeball'
 },
 {
-  ...APRICORN_WHITE,
+  // ...APRICORN_WHITE,
   // ...APRICORN_GREEN,
-  ...APRICORN_BLACK,
-  // ...APRICORN_RED,
+  // ...APRICORN_BLACK,
+  ...APRICORN_RED,
   // ...APRICORN_PINK,
   // ...APRICORN_BLUE,
   // ...APRICORN_YELLOW,
@@ -234,32 +247,32 @@ const active = [
   badge: 'potw-npc-steven',
   description: 'It is the champion, Steven Stone!',
   sprite: Sprite.quest('potw-npc-steven'),
-  item: 'leafstone',
+  // item: 'leafstone',
   // item: 'firestone',
-  item: 'waterstone',
-  // item: 'thunderstone',
+  // item: 'waterstone',
+  item: 'thunderstone',
   // item: 'sunstone',
   // item: 'moonstone',
 },
-{
-  id: '4205271336429289473',
-  badge: 'potw-item-magnettrainpass',
-  description: `A card that grants you access to the maglev train traveling between Kanto and Johto.`,
-  sprite: Sprite.quest('potw-item-magnettrainpass'),
+//{
+  //id: '4205271336429289473',
+  // badge: 'potw-item-magnettrainpass',
+  // description: `A card that grants you access to the maglev train traveling between Kanto and Johto.`,
+  // sprite: Sprite.quest('potw-item-magnettrainpass'),
     // encounter: 'potw-042', // Golbat
     // encounter: 'potw-061', // Poliwhirl
     // encounter: 'potw-079', // Slowpoke
     // encounter: 'potw-095', // Onix
-    encounter: 'potw-113', // Chansey*
+    // encounter: 'potw-113', // Chansey*
 //    // encounter: 'potw-117', // Seadra
       //  encounter: 'potw-123', // Scyther
     // encounter: 'potw-137', // Porygon
-    // itemGift: 'kingsrock', //\*
-    itemGift: 'metalcoat', //*,
+    // itemGift: 'kingsrock', //
+    // itemGift: 'metalcoat', //*,
   //  itemGift: 'dragonscale', //
       // itemGift: 'upgrade', //
-    magnet: true,
-}
+    // magnet: true,
+// }
 
 /*{
   id: '3026295804290662401',
