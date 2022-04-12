@@ -133,13 +133,13 @@ export const TRS_RSE: ItemId[] = [
   'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
   'tr-Dragon Dance', 'tr-Grass Whistle', 'tr-Charm', 'tr-Feather Dance',
   'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle', 'tr-Mud Sport',
-  'tr-Endeavor', 'tr-Fake Out', 'tr-Taunt',
+  'tr-Endeavor', 'tr-Fake Out', 'tr-Taunt', 'tr-Odor Sleuth',
 ]
 
 export const TRS_DPPt: ItemId[] = [
   'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog', 'tr-Rock Polish', 'tr-Acupressure',
   'tr-Power Trick', 'tr-Power Swap', 'tr-Guard Swap', 'tr-Switcheroo',
-  'tr-Trick Room', 'tr-Tailwind', 'tr-Captivate',
+  'tr-Trick Room', 'tr-Tailwind', 'tr-Captivate', 'tr-Miracle Eye',
 ]
 
 export const TRS_BW: ItemId[] = [
@@ -151,7 +151,7 @@ export const TRS_BW: ItemId[] = [
 
 export const TRS_XY: ItemId[] = [
   'tr-Confide', 'tr-Venom Drench', 'tr-Electric Terrain', 'tr-Grassy Terrain',
-  'tr-Misty Terrain', 'tr-Psychic Terrain',
+  'tr-Misty Terrain', 'tr-Psychic Terrain', 'tr-Laser Focus',
 ]
 
 export const TREASURE: ItemId[] = [

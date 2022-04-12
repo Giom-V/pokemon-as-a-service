@@ -509,6 +509,7 @@ export type ItemId =
   'tr-Grass Whistle' |
   'tr-Odor Sleuth' |
   'tr-Miracle Eye' |
+  'tr-Laser Focus' |
   'brokenmicrowave' |
   'brokenfan' |
   'brokenfridge' |
@@ -1140,7 +1141,8 @@ export type TmTrId =
   'tr-Fake Tears' |
   'tr-Grass Whistle' |
   'tr-Odor Sleuth' |
-  'tr-Miracle Eye'
+  'tr-Miracle Eye' |
+  'tr-Laser Focus'
 export const PokeballArr = [
    'pokeball',
 'greatball',

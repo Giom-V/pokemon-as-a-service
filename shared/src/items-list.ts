@@ -1765,7 +1765,7 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Psyshock')]: genTm(67, 'Psyshock', {
     buy: 0, sell: 15,
   }),
-  [TX('tm', 'Glaciate')]: genTm(68, 'Glaciate', {
+  [TX('tm', 'Freeze-Dry')]: genTm(68, 'Freeze-Dry', {
     buy: 0, sell: 15
   }),
   [TX('tm', 'Spark')]: genTm(69, 'Spark', {
@@ -2119,14 +2119,40 @@ const ITEMS_TRS: ItemList = {
   }),
   [TX('tr', 'Miracle Eye')]: genTr(93, 'Miracle Eye', {
     buy: 0, sell: 5,
-  }),/*
-  [TX('tr', 'Laser Focus')]: genTr(94, 'Grass Whistle',{
+  }),
+  [TX('tr', 'Laser Focus')]: genTr(94, 'Laser Focus', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Tearful Look')]: genTr(95, 'Grass Whistle',{
+  /*
+  x : Cosmic Power
+  Destiny Bond
+  Follow Me
+  Rage Powder
+  Lock-On
+  Lucky Chant
+  Memento
+  x : Play Nice
+  x : Quash
+  Spotlight
+  Teeter Dance
+  Scary Face
+  */
+  /*
+  [TX('tr', 'Follow Me')]: genTr(95, 'Follow Me',{
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Life Dew')]: genTr(96, 'Grass Whistle',{
+  */
+  /* These are Gen 7 moves... hold off on releasing
+  [TX('tr', 'Tearful Look')]: genTr(96, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Aurora Veil')]: genTr(97, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Speed Swap')]: genTr(98, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Life Dew')]: genTr(99, 'Grass Whistle',{
     buy: 0, sell: 5,
   }),*/
 }
