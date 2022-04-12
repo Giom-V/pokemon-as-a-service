@@ -32,6 +32,11 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
   roomId?: string
   yourOffer?: TradeOffer = {}
   otherOffer?: TradeOffer = {}
+  exec = {
+    create: false,
+    close: false,
+    confirm: false,
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -74,15 +79,20 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
   }
 
   async create() {
-    try {
-      const res = await this.firebase.exec('trade_room_create')
-      const {roomId} = res.data
-      this.roomId = roomId
-      window.location.search = roomId
-      console.log(res.data)
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.create = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('trade_room_create')
+        const {roomId} = res.data
+        this.roomId = roomId
+        window.location.search = roomId
+        console.log(res.data)
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.create = false
+      }
+    })
   }
 
   async close() {
@@ -90,13 +100,19 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
       this.snackbar.open('Error: No Room ID', '', {duration: 5000})
       return
     }
-    try {
-      await this.firebase.exec('trade_close', {roomId: this.roomId})
-      this.roomId = undefined
-      this.snackbar.open('Room is now closed', '', {duration: 5000})
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+
+    this.exec.close = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('trade_close', {roomId: this.roomId})
+        this.roomId = undefined
+        this.snackbar.open('Room is now closed', '', {duration: 5000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.close = false
+      }
+    })
   }
 
   openItems() {
@@ -108,14 +124,20 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
       this.snackbar.open('Error: No Room ID', '', {duration: 5000})
       return
     }
-    try {
-      await this.firebase.exec('trade_confirm', {
-        roomId: this.roomId,
-        confirmed: true,
-      })
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+
+    this.exec.confirm = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('trade_confirm', {
+          roomId: this.roomId,
+          confirmed: true,
+        })
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.confirm = false
+      }
+    })
   }
 
   hostOrJoin(roomId) {

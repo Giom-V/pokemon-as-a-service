@@ -180,6 +180,19 @@ export class PageRaidComponent implements OnInit {
       .join(', ')
   }
 
+  exec = {
+    claimPrizes: false,
+    clear: false,
+    createRaid: false,
+    leave: false,
+    select: false,
+    tank: false,
+    raidJoin: false,
+    raidPublishConfirm: false,
+    raidVote: false,
+    raidWishConfirm: false,
+  }
+
   get raidId() {
     if (!window.location.search) return undefined
     return window.location.search.substring(1,
@@ -255,7 +268,7 @@ export class PageRaidComponent implements OnInit {
       this.expireDateIso = expirationDate.toISOString()
       this.notInRaid = data.players[uid] === undefined
       console.log('d.p', data.prizes)
-
+      this.handlePasses()
 
       if (data.state === 0 || data.state === 2 || data.state === 4) {
         const p = Pkmn.get(this.raid.boss)
@@ -273,7 +286,6 @@ export class PageRaidComponent implements OnInit {
             Badge.fromLegacy(player.species) : new Badge(player.species),
         }))
         this.hosting = uid === data.host
-        this.handlePasses()
 
         // Enforce species clause
         if (data.rating === 7) {
@@ -402,43 +414,63 @@ export class PageRaidComponent implements OnInit {
   }
 
   async clearAll() {
-    try {
-      await this.firebase.exec('raid_active_clear')
-      this.snackbar.open('Your list of raids has been cleared.', '', {duration: 3000})
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.clear = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('raid_active_clear')
+        this.snackbar.open('Your list of raids has been cleared.', '', {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.clear = false
+      }
+    })
   }
 
   async clear(raidId: string) {
-    try {
-      await this.firebase.exec('raid_active_clear', {id: raidId})
-      this.snackbar.open('This raid has been cleared.', '', {duration: 3000})
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.clear = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('raid_active_clear', {id: raidId})
+        this.snackbar.open('This raid has been cleared.', '', {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.clear = false
+      }
+    })
   }
 
   async tank(playerId: string, isTank: boolean) {
-    try {
-      await this.firebase.exec('raid_tank', {
-        playerId,
-        isTank,
-        raidId: this.raidId
-      })
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.tank = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('raid_tank', {
+          playerId,
+          isTank,
+          raidId: this.raidId
+        })
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.tank = false
+      }
+    })
   }
 
   async createRaid(rating: number) {
-    try {
-      const res = await this.firebase.exec('raid_create', {rating})
-      const {raidId} = res.data
-      window.location.search = raidId
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.createRaid = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('raid_create', {rating})
+        const {raidId} = res.data
+        window.location.search = raidId
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.createRaid = false
+      }
+    })
   }
 
   async raidWish() {
@@ -469,43 +501,58 @@ export class PageRaidComponent implements OnInit {
   async raidWishConfirm() {
     this.dialogWish.nativeElement.close()
     this.dialogWishPicker.nativeElement.close()
-    try {
-      const res = await this.firebase.exec('raid_wish', {
-        raidId: this.raidId,
-        wishForBoss: this.willPity ?
-          this.wishId : undefined
-      })
-      this.bossSprite = '' // Reset image
-      this.willPity = res.data.willPity || false
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.raidWishConfirm = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('raid_wish', {
+          raidId: this.raidId,
+          wishForBoss: this.willPity ?
+            this.wishId : undefined
+        })
+        this.bossSprite = '' // Reset image
+        this.willPity = res.data.willPity || false
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.raidWishConfirm = false
+      }
+    })
   }
 
   async raidJoin() {
-    try {
-      await this.firebase.exec('raid_select', {
-        raidId: this.raidId,
-        ready: false,
-        item: null,
-        species: 'first', // To select first and confirm slot
-      })
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.raidJoin = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('raid_select', {
+          raidId: this.raidId,
+          ready: false,
+          item: null,
+          species: 'first', // To select first and confirm slot
+        })
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.raidJoin = false
+      }
+    })
   }
 
   async select() {
-    try {
-      await this.firebase.exec('raid_select', {
-        raidId: this.raidId,
-        ready: this.playerIsReady,
-        item: this.items._selection[0].item ?? null,
-        species: this.pokemon._selection[0].species
-      })
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.select = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('raid_select', {
+          raidId: this.raidId,
+          ready: this.playerIsReady,
+          item: this.items._selection[0].item ?? null,
+          species: this.pokemon._selection[0].species
+        })
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.select = false
+      }
+    })
   }
 
   raidStart() {
@@ -532,16 +579,21 @@ export class PageRaidComponent implements OnInit {
   }
 
   async leave() {
-    try {
-      const actually = confirm('Actually leave this raid?')
-      if (!actually) return // Misclick
-      await this.firebase.exec('raid_select', {
-        raidId: this.raidId,
-        species: 'null' // To remove entry
-      })
-    } catch (e) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.leave = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const actually = confirm('Actually leave this raid?')
+        if (!actually) return // Misclick
+        await this.firebase.exec('raid_select', {
+          raidId: this.raidId,
+          species: 'null' // To remove entry
+        })
+      } catch (e) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.leave = false
+      }
+    })
   }
 
   raidPublish() {
@@ -553,12 +605,17 @@ export class PageRaidComponent implements OnInit {
   }
 
   async raidPublishConfirm() {
-    try {
-      await this.firebase.exec('raid_publicize', {raidId: this.raidId})
-      this.raidPublishCancel()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.raidPublishConfirm = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('raid_publicize', {raidId: this.raidId})
+        this.raidPublishCancel()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.raidPublishConfirm = false
+      }
+    })
   }
 
   handlePasses() {
@@ -571,14 +628,19 @@ export class PageRaidComponent implements OnInit {
   }
 
   async claimPrizes() {
-    try {
-      const res = await this.firebase.exec('raid_claim', {
-        raidId: this.raidId
-      })
-      this.snackbar.open(`You received ${res.data.prizes.length} items!`, '', {duration: 3000})
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.claimPrizes = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('raid_claim', {
+          raidId: this.raidId
+        })
+        this.snackbar.open(`You received ${res.data.prizes.length} items!`, '', {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.claimPrizes = false
+      }
+    })
   }
 
   openItems() {
@@ -603,17 +665,21 @@ export class PageRaidComponent implements OnInit {
   }
 
   async raidVote() {
-    try {
-      await this.firebase.exec('swarm_vote', {
-        species: this.voter._value,
-        position: 'raid',
-      })
-      this.snackbar.open('Thanks for voting!', '', {duration: 3000})
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    } finally {
-      this.closeBosses()
-    }
+    this.exec.raidVote = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('swarm_vote', {
+          species: this.voter._value,
+          position: 'raid',
+        })
+        this.snackbar.open('Thanks for voting!', '', {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.closeBosses()
+        this.exec.raidVote = false
+      }
+    })
   }
 
   async loadStats() {

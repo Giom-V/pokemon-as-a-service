@@ -17,6 +17,8 @@ interface Plot {
   canFertilize: boolean
   empty: boolean
   ready: boolean
+  /** A frontend field to state whether an operation is running on this plot. */
+  exec: boolean
 }
 
 interface Harvest {
@@ -39,6 +41,9 @@ export class PageFarmComponent implements OnInit {
   private user?: Users.Doc
   plots?: Plot[] = []
   harvestRes?: Harvest
+  exec = {
+    expand: false
+  }
 
   get berryGrown() {
     return this.user?.berryGrown?.toLocaleString() || '0'
@@ -67,17 +72,22 @@ export class PageFarmComponent implements OnInit {
   }
 
   async expand() {
-    try {
-      await this.firebase.exec('berry_plot')
-      this.snackbar.open('More land has been acquired!', '', {
-        duration: 3000,
-      })
-      this.firebase.refreshUser()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    }
+    this.exec.expand = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('berry_plot')
+        this.snackbar.open('More land has been acquired!', '', {
+          duration: 3000,
+        })
+        this.firebase.refreshUser()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.expand = false
+      }
+    })
   }
 
   async plant(index: number) {
@@ -87,78 +97,91 @@ export class PageFarmComponent implements OnInit {
       if (e === 'CLOSE') {
         if (this.items!._selection.length) {
           const berry = this.items!._selection[0].item
-          console.log(`Plant ${berry} in plot ${index}`)
-          try {
-            await this.firebase.exec('berry_plant', {
-              berry,
-              index,
-            })
-            this.snackbar.open('You dropped the seed in the empty hole.', '', {
-              duration: 3000,
-            })
-            this.firebase.refreshUser()
-          } catch (e: any) {
-            this.snackbar.open(e.message, '', {
-              duration: 5000,
-            })
-          } finally {
-            this.items!.reset()
-          }
+          console.debug(`Plant ${berry} in plot ${index}`)
+          this.plots[index].exec = true
+          window.requestAnimationFrame(async () => {
+            try {
+              await this.firebase.exec('berry_plant', {
+                berry,
+                index,
+              })
+              this.snackbar.open('You dropped the seed in the empty hole.', '', {
+                duration: 3000,
+              })
+              this.firebase.refreshUser()
+            } catch (e: any) {
+              this.snackbar.open(e.message, '', {
+                duration: 5000,
+              })
+            } finally {
+              this.items!.reset()
+              this.plots[index].exec = false
+            }  
+          })
         }
+        subscription.unsubscribe()
       }
-      subscription.unsubscribe()
     })
   }
 
   async fertilize(index: number) {
     this.items!.open()
     this.items!.filter('fertilizer')
-    this.items!.events.subscribe(async e => {
+    const subscription = this.items!.events.subscribe(async e => {
       if (e === 'CLOSE') {
         if (this.items!._selection.length) {
           const fertilizer = this.items!._selection[0].item
           console.log(`Fertilize ${fertilizer} in plot ${index}`)
-          try {
-            await this.firebase.exec('berry_fertilize', {
-              fertilizer,
-              index,
-            })
-            this.snackbar.open('You sprinkled the fertilizer on your plant.', '', {
-              duration: 3000,
-            })
-            this.firebase.refreshUser()
-          } catch (e: any) {
-            this.snackbar.open(e.message, '', {
-              duration: 5000,
-            })
-          } finally {
-            this.items!.reset()
-          }
+          this.plots[index].exec = true
+          window.requestAnimationFrame(async () => {
+            try {
+              await this.firebase.exec('berry_fertilize', {
+                fertilizer,
+                index,
+              })
+              this.snackbar.open('You sprinkled the fertilizer on your plant.', '', {
+                duration: 3000,
+              })
+              this.firebase.refreshUser()
+            } catch (e: any) {
+              this.snackbar.open(e.message, '', {
+                duration: 5000,
+              })
+            } finally {
+              this.items!.reset()
+              this.plots[index].exec = false
+            }
+          })
         }
+        subscription.unsubscribe()
       }
-      this.items!.events.unsubscribe()
     })
   }
 
   async harvest(index: number) {
-    try {
-      const res = await this.firebase.exec('berry_harvest', {index})
-      this.dialog!.nativeElement.showModal()
-      const {badge, species, berry, berryYield, weed} = res.data
-      this.harvestRes = {
-        label: ITEMS[berry].label,
-        weed: weed,
-        weedLabel: weed ? ITEMS[weed].label : undefined,
-        pkmn: species,
-        pkmnLabel: species ? get(badge)?.species : undefined,
-        yield: berryYield.toLocaleString(),
+    this.plots[index].exec = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('berry_harvest', {index})
+        this.dialog!.nativeElement.showModal()
+        const {badge, species, berry, berryYield, weed} = res.data
+        this.harvestRes = {
+          label: ITEMS[berry].label,
+          weed: weed,
+          weedLabel: weed ? ITEMS[weed].label : undefined,
+          pkmn: species,
+          pkmnLabel: species ? get(badge)?.species : undefined,
+          yield: berryYield.toLocaleString(),
+        }
+        this.firebase.refreshUser()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.plots[index].exec = false
       }
-      this.firebase.refreshUser()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    }
+    })
   }
 
   close() {
@@ -191,9 +214,10 @@ export class PageFarmComponent implements OnInit {
           canFertilize: fertilizer === undefined,
           empty: false,
           ready: isBerryHarvestable(berry!, harvest, fertilizer),
+          exec: false,
         })
       } else {
-        array.push({ empty: true, ready: false, canFertilize: false })
+        array.push({ empty: true, ready: false, canFertilize: false, exec: false })
       }
     }
     this.plots = array

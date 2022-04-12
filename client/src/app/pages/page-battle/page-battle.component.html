@@ -49,7 +49,7 @@
     Practice (No time limit)
   </mat-slide-toggle>
   <br>
-  <button mat-button raised (click)="startBattle()">Start Battle</button>
+  <button mat-button raised (click)="startBattle()" [disabled]="exec.startBattle">Start Battle</button>
 </collapsible-card>
 
 <collapsible-card id="leaderboard">

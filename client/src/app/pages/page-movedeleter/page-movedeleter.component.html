@@ -34,7 +34,7 @@
   <button mat-button (click)="close()">
     Cancel
   </button>
-  <button mat-button (click)="confirm()">
+  <button mat-button (click)="confirm()" [disabled]="exec.confirm">
     Confirm
   </button>
 </dialog>

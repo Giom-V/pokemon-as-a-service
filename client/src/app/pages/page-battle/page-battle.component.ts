@@ -77,6 +77,10 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
 
   battleResult?: BattleResult
 
+  exec = {
+    startBattle: false
+  }
+
   get battleStadiumRecord() {
     if (!this.user || !this.user.battleStadiumRecord) return undefined
     return `${this.user.battleStadiumRecord[1]}-${this.user.battleStadiumRecord[2]}` +
@@ -169,26 +173,31 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
   }
 
   async startBattle() {
-    try {
-      const res = await this.firebase.exec('battle_stadium', {
-        species: this.pokemon!._selection.map(p => p.species),
-        heldItems: this.items!._selection.map(i => i.item),
-        tier: this.selectedTier,
-        practice: this.isPractice,
-      })
-      this.battleResult = res.data
-      if (res.data.prize && ITEMS[res.data.prize]) {
-        this.battleResult!.prizeLabel = ITEMS[res.data.prize].label
+    this.exec.startBattle = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('battle_stadium', {
+          species: this.pokemon!._selection.map(p => p.species),
+          heldItems: this.items!._selection.map(i => i.item),
+          tier: this.selectedTier,
+          practice: this.isPractice,
+        })
+        this.battleResult = res.data
+        if (res.data.prize && ITEMS[res.data.prize]) {
+          this.battleResult!.prizeLabel = ITEMS[res.data.prize].label
+        }
+        this.battleResult!.species = res.data.species
+          .map((x: BadgeId) => Badge.fromLegacy(x).toString())
+        this.battleResult!.opponent = res.data.opponent
+          .map((x: BadgeId) => Badge.fromLegacy(x).toString())
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.startBattle = false
       }
-      this.battleResult!.species = res.data.species
-        .map((x: BadgeId) => Badge.fromLegacy(x).toString())
-      this.battleResult!.opponent = res.data.opponent
-        .map((x: BadgeId) => Badge.fromLegacy(x).toString())
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    }
+    })
   }
 
   reset() {

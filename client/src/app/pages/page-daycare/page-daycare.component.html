@@ -31,10 +31,10 @@
     flexibility.
   </small>
   <br>
-  <button mat-button raised *ngIf="selection && heldItem" (click)="send()">
+  <button mat-button raised *ngIf="selection && heldItem" (click)="send()" [disabled]="exec.send">
     Send {{selection}} with {{heldItem}} to Day Care
   </button>
-  <button mat-button raised *ngIf="selection && !heldItem" (click)="send()">
+  <button mat-button raised *ngIf="selection && !heldItem" (click)="send()" [disabled]="exec.send">
     Send {{selection}} to Day Care
   </button>
 </mat-card>

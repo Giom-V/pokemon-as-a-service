@@ -1,3 +1,4 @@
+
 import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
@@ -15,7 +16,11 @@ export class PageTrainerComponent implements OnInit {
   @ViewChild('dforbes') dialogForbes?: ElementRef
   forbes: string[] = []
   user?: Users.Doc
-  settings?: Record<string, any>
+  settings: Record<string, any> = {}
+  exec = {
+    getForbes: false,
+    closeAccount: false,
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -59,10 +64,11 @@ export class PageTrainerComponent implements OnInit {
   }
 
   get docSize() {
-    return Math.ceil(JSON.stringify(this.user).length / 1024)
+    return Math.ceil(JSON.stringify(this.user || {}).length / 1024)
   }
 
   get docPercent() {
+    if (!this.user) return '??'
     return Math.ceil(this.docSize / 1024 * 100)
   }
 
@@ -70,6 +76,7 @@ export class PageTrainerComponent implements OnInit {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
+        console.debug(user.settings)
         this.settings = user.settings
         this.updateTheme()
       }
@@ -77,25 +84,32 @@ export class PageTrainerComponent implements OnInit {
   }
 
   async closeAccount() {
-    if (confirm('Delete your account? This cannot be reverted.')) {
-      if (confirm('Are you really sure you want to delete your account?')) {
-        try {
-          await this.firebase.exec('npc')
-          window.location.href = 'https://pokemon.com'
-        } catch (e: any) {
-          this.snackbar.open(e.message, '', {
-            duration: 5000,
-          })
+    this.exec.closeAccount = true
+    window.requestAnimationFrame(async () => {
+      if (confirm('Delete your account? This cannot be reverted.')) {
+        if (confirm('Are you really sure you want to delete your account?')) {
+          try {
+            await this.firebase.exec('npc')
+            window.location.href = 'https://pokemon.com'
+          } catch (e: any) {
+            this.snackbar.open(e.message, '', {
+              duration: 5000,
+            })
+          }
         }
       }
-    }
+    })
   }
 
   async getForbes() {
-    this.dialogForbes!.nativeElement.showModal()
-    const data = await this.firebase.dbGet(['test', 'forbes'])
-    const {peeps} = data!
-    this.forbes = peeps.map((p: any) => p.ldap)
+    this.exec.getForbes = true
+    window.requestAnimationFrame(async () => {
+      this.dialogForbes!.nativeElement.showModal()
+      const data = await this.firebase.dbGet(['test', 'forbes'])
+      const {peeps} = data!
+      this.forbes = peeps.map((p: any) => p.ldap)
+      this.exec.getForbes = false
+    })
   }
 
   async updateSetting(key: string) {

@@ -36,6 +36,9 @@ export class PageQuestsComponent implements OnInit {
   researchCompleted: number = -1
   research: [string, number][] = []
   novelLocation?: NovelLocation
+  exec = {
+    researchGet: false
+  }
 
   get researchLevel() {
     return Math.ceil(this.researchCompleted/30)
@@ -87,13 +90,18 @@ export class PageQuestsComponent implements OnInit {
   }
 
   async researchGet() {
-    try {
-      await this.firebase.exec('research_get')
-      this.snackbar.open('Here are five tasks. Thanks for helping!', '',
-        {duration: 3000})
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.researchGet = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('research_get')
+        this.snackbar.open('Here are five tasks. Thanks for helping!', '',
+          {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.researchGet = false
+      }
+    })
   }
 
   async fetchNovelLocation() {

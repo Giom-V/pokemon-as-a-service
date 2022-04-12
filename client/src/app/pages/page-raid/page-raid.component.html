@@ -47,27 +47,27 @@
   </small>
 
   <br><small>Good for 2-4 players</small><br>
-  <button mat-button raised (click)="createRaid(1)">
+  <button mat-button raised (click)="createRaid(1)" [disabled]="exec.createRaid">
     Create a 1-Star Raid
   </button>
   <br><small>Good for 4-8 players</small><br>
-  <button mat-button raised (click)="createRaid(2)">
+  <button mat-button raised (click)="createRaid(2)" [disabled]="exec.createRaid">
     Create a 2-Star Raid
   </button>
   <br><small>Good for 8-12 players</small><br>
-  <button mat-button raised (click)="createRaid(3)">
+  <button mat-button raised (click)="createRaid(3)" [disabled]="exec.createRaid">
     Create a 3-Star Raid
   </button>
   <br><small>Good for 12-16 players</small><br>
-  <button mat-button raised (click)="createRaid(4)">
+  <button mat-button raised (click)="createRaid(4)" [disabled]="exec.createRaid">
     Create a 4-Star Raid
   </button>
   <br><small>Good for 16-20 players</small><br>
-  <button mat-button raised (click)="createRaid(5)">
+  <button mat-button raised (click)="createRaid(5)" [disabled]="exec.createRaid">
     Create a 5-Star Raid
   </button>
   <br><small>Good for up to 24 players</small><br>
-  <button mat-button raised (click)="createRaid(6)">
+  <button mat-button raised (click)="createRaid(6)" [disabled]="exec.createRaid">
     Create a 6-Star Raid
   </button>
   <br>
@@ -75,7 +75,7 @@
   <br>
   <small><em>Requires 50+ raid victories.</em></small>
   <br>
-  <button mat-button raised (click)="createRaid(7)">
+  <button mat-button raised (click)="createRaid(7)" [disabled]="exec.createRaid">
     Create a Tiny Raid
   </button>
   <br>
@@ -83,7 +83,7 @@
   <br>
   <small><em>Requires the Shiny Charm.</em></small>
   <br>
-  <button mat-button raised (click)="createRaid(8)">
+  <button mat-button raised (click)="createRaid(8)" [disabled]="exec.createRaid">
     Create an Expert Raid
   </button>
   <br>
@@ -91,7 +91,7 @@
   <br>
   <small><em>Requires the Explorer Kit.</em></small>
   <br>
-  <button mat-button raised (click)="createRaid(9)">
+  <button mat-button raised (click)="createRaid(9)" [disabled]="exec.createRaid">
     Create an Grand Underground Raid
   </button>
   <br>
@@ -99,7 +99,7 @@
   <br>
   <small><em>Requires the Enigma Stone.</em></small>
   <br>
-  <button mat-button raised (click)="createRaid(10)">
+  <button mat-button raised (click)="createRaid(10)" [disabled]="exec.createRaid">
     Create a Legendary Raid
   </button>
   </collapsible-card>
@@ -161,7 +161,7 @@
 
   <div id="joined-raids" *ngIf="joinedRaids">
     <h3>Joined raids</h3>
-    <button mat-button (click)="clearAll()" id="raid-clear">Clear all raids</button>
+    <button mat-button (click)="clearAll()" id="raid-clear" [disabled]="exec.clear">Clear all raids</button>
     <ul id="joined-raids-list">
       <li *ngFor="let item of joinedRaids">
         <a class="raid"
@@ -174,7 +174,7 @@
         {{item.rating}} ☆
         &nbsp;-&nbsp;
         {{item.reason}}
-        <button mat-button (click)="clear(item.id)">Remove</button>
+        <button mat-button (click)="clear(item.id)" [disabled]="exec.clear">Remove</button>
       </li>
     </ul>
   </div>
@@ -244,7 +244,7 @@
     </span>
   </p>
   <div *ngIf="notInRaid">
-    <button mat-button id="raid-join" raised (click)="raidJoin()">
+    <button mat-button id="raid-join" raised (click)="raidJoin()" [disabled]="exec.raidJoin">
       Join Raid
     </button><br>
     <small>
@@ -269,12 +269,12 @@
     <tr *ngFor="let item of playerArray">
       <td>
         <span *ngIf="item.ready">✔️</span>
-        <span class="tank" *ngIf="item.tank" (click)="tank(item.key, false)" title="Player has high position">
+        <button class="tank" *ngIf="item.tank" (click)="tank(item.key, false)" [disabled]="exec.tank" title="Player has high position">
           🥇
-        </span>
-        <span class="tank grayed" *ngIf="!item.tank" (click)="tank(item.key, true)" title="Player has normal position">
+        </button>
+        <button class="tank grayed" *ngIf="!item.tank" (click)="tank(item.key, true)" [disabled]="exec.tank" title="Player has normal position">
           🥇
-        </span>
+        </button>
       </td>
       <td>
         <small class="uppercase">{{item.ldap}}@</small>
@@ -313,12 +313,17 @@
     <pokemon-dialog #pokemon></pokemon-dialog>
     <button mat-button raised (click)="openItems()">Select Item</button>
     <dialog-items #items></dialog-items>
-    <mat-slide-toggle id="ready" [(ngModel)]="playerIsReady">Ready</mat-slide-toggle>
-    <button mat-button raised id="raid-select" (click)="select()">Select</button><br>
+    <mat-slide-toggle id="ready" [(ngModel)]="playerIsReady">
+      Ready
+    </mat-slide-toggle>
+    <button mat-button raised id="raid-select" (click)="select()" [disabled]="exec.select">
+      Select
+    </button>
+    <br>
   </div>
   <br><span id="picker-msg"></span>
   <br><br>
-  <button mat-button id="raid-leave" raised (click)="leave()">
+  <button mat-button id="raid-leave" raised (click)="leave()" [disabled]="exec.leave">
     Leave Raid
   </button>
   <br><br>
@@ -354,7 +359,7 @@
         {{ITEMS[prize].label}}
       </li>
     </div>
-    <button mat-button *ngIf="needClaim" (click)="claimPrizes()">
+    <button mat-button *ngIf="needClaim" (click)="claimPrizes()" [disabled]="exec.claimPrizes">
       Claim Prizes
     </button>
   </div>
@@ -437,7 +442,7 @@
     <strong>Vote for what bosses you want to see next</strong>
     <br>
   <pokemon-datalist filter="evolved" #voter></pokemon-datalist>
-  <button mat-button raised (click)="raidVote()">Cast Vote</button>
+  <button mat-button raised (click)="raidVote()" [disabled]="exec.raidVote">Cast Vote</button>
   <button mat-button raised (click)="closeBosses()">
     Close
   </button>
@@ -449,7 +454,7 @@
     find this raid ID. You cannot take it back.
   </p>
   <button mat-button (click)="raidPublishCancel()">Close</button>
-  <button mat-button (click)="raidPublishConfirm()">Make Public</button>
+  <button mat-button (click)="raidPublishConfirm()" [disabled]="exec.raidPublishConfirm">Make Public</button>
 </dialog>
 
 <dialog #wish>
@@ -461,7 +466,7 @@
     change.
   </p>
   <button mat-button (click)="raidWishCancel()">Close</button>
-  <button mat-button (click)="raidWishConfirm()">Cast Wishing Piece</button>
+  <button mat-button (click)="raidWishConfirm()" [disabled]="exec.raidWishConfirm">Cast Wishing Piece</button>
 </dialog>
 
 <dialog #wishselect>
@@ -475,7 +480,7 @@
   </mat-select>
   <br>
   <button mat-button (click)="raidWishCancel()">Close</button>
-  <button mat-button (click)="raidWishConfirm()">Cast Wishing Piece</button>
+  <button mat-button (click)="raidWishConfirm()" [disabled]="exec.raidWishConfirm">Cast Wishing Piece</button>
 </dialog>
 
 <dialog #start>

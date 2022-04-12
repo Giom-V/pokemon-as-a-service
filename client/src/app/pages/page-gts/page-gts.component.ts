@@ -76,6 +76,12 @@ export class PageGtsComponent implements OnInit {
     seekingYouHave: false,
     itemYouHave: false,
   }
+  exec = {
+    /** Represents every cancel together. Kinda inconvenient. */
+    cancel: false,
+    postListing: false,
+    loadListings: false,
+  }
 
   get count() {
     return this.filterListings.length
@@ -100,7 +106,13 @@ export class PageGtsComponent implements OnInit {
   }
 
   openItems() {
+    if (!this.items) return console.error('There are no items to open!')
     this.items!.open()
+  }
+
+  openPokemon() {
+    if (!this.pokemon) return console.error('There are no poke-dialog to open!')
+    this.pokemon!.open()
   }
 
   async postListing() {
@@ -144,51 +156,69 @@ export class PageGtsComponent implements OnInit {
     if (this.search.item) {
       listing.lookingForItem = this.search.item as ItemId
     }
-    try {
-      await this.firebase.exec('gts_upload', listing)
-      // Reset our globals
-      this.pokemon.reset()
-      this.items.reset()
-      // this._loadGts();
-      this.snackbar.open('Posting is now available!', '', {duration: 3000})
-    } catch (e: any) {
-      this.snackbar.open(e, '', { duration: 5000 })
-    }
+
+    // Perform operation
+    this.exec.postListing = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('gts_upload', listing)
+        // Reset our globals
+        this.pokemon.reset()
+        this.items.reset()
+        // this._loadGts();
+        this.snackbar.open('Posting is now available!', '', {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.exec.postListing = false
+      }
+    })
   }
 
   async loadListings() {
-    try {
-      const res = await this.firebase.exec('gts_query')
-      this.publicListings = res.data.map(x => ({
-        ...x,
-        heldItemLabel: x.heldItem ? ITEMS[x.heldItem].label : undefined,
-        lookingForItemLabel: x.lookingForItem ? ITEMS[x.lookingForItem].label : undefined,
-      }))
-      this.myListings = res.data.filter(x => x.user !== '').map(x => ({
-        ...x,
-        heldItemLabel: x.heldItem ? ITEMS[x.heldItem].label : undefined,
-        lookingForItemLabel: x.lookingForItem ? ITEMS[x.lookingForItem].label : undefined,
-      }))
-      this.filterListings = this.publicListings
-      this.refilter()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.loadListings = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('gts_query')
+        this.publicListings = res.data.map(x => ({
+          ...x,
+          heldItemLabel: x.heldItem ? ITEMS[x.heldItem].label : undefined,
+          lookingForItemLabel: x.lookingForItem ? ITEMS[x.lookingForItem].label : undefined,
+        }))
+        this.myListings = res.data.filter(x => x.user !== '').map(x => ({
+          ...x,
+          heldItemLabel: x.heldItem ? ITEMS[x.heldItem].label : undefined,
+          lookingForItemLabel: x.lookingForItem ? ITEMS[x.lookingForItem].label : undefined,
+        }))
+        this.filterListings = this.publicListings
+        this.refilter()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.loadListings = false
+      }
+    })
   }
 
   async cancel(tradeId: string) {
-    try {
-      await this.firebase.exec('gts_cancel', {
-        tradeId,
-      })
-      this.snackbar.open('Cancelled trade... Reloading listings...', '', {duration: 3000})
-      this.loadListings()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.cancel = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec('gts_cancel', {
+          tradeId,
+        })
+        this.snackbar.open('Cancelled trade... Reloading listings...', '', {duration: 3000})
+        this.loadListings()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.exec.cancel = false
+      }
+    })
   }
 
   async inquireListing(gtsEntry: GtsEntry) {
+    if (!this.pokemon) return console.error('There is no pokemon to open!')
     this.pokemon.open()
     this.pokemon.match(gtsEntry.lookingForId)
     const subscription = this.pokemon.events.subscribe(async event => {

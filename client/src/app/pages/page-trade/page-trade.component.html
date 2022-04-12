@@ -3,7 +3,7 @@
     Like with the GTS, you can trade items and Pokémon. Pokémon may even
     evolve!
   </p>
-  <button mat-button raised (click)="create()">
+  <button mat-button raised (click)="create()" [disabled]="exec.create">
     Create Room
   </button>
 </collapsible-card>
@@ -19,7 +19,7 @@
     Like with the GTS, you can trade items and Pokémon. Pokémon may even
     evolve!
   </p>
-  <button mat-button raised (click)="close()">
+  <button mat-button raised (click)="close()" [disabled]="exec.close">
     Close Room
   </button>
 </collapsible-card>
@@ -46,7 +46,7 @@
   </span>
 
   <br>
-  <button mat-button raised (click)="confirm()">
+  <button mat-button raised (click)="confirm()" [disabled]="exec.confirm">
     Confirm
   </button>
 </mat-card>

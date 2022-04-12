@@ -20,6 +20,9 @@ export class PageMovedeleterComponent implements AfterViewInit {
   selectionLabel?: string
   currentMoves?: string[]
   newMoves?: string[]
+  exec = {
+    confirm: false
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -54,12 +57,19 @@ export class PageMovedeleterComponent implements AfterViewInit {
   }
 
   async confirm() {
-    try { 
-      await this.firebase.exec('move_deleter', { species: this.selection })
-      this.snackbar.open(`${this.selectionLabel} has lost its novel moves.`, '', {duration: 3000})
-      this.firebase.refreshUser()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 3000})
-    }
+    this.exec.confirm = true
+    window.requestAnimationFrame(async () => {
+      try { 
+        await this.firebase.exec('move_deleter', { species: this.selection })
+        this.snackbar.open(`${this.selectionLabel} has lost its novel moves.`, '', {duration: 3000})
+        this.firebase.refreshUser()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 3000})
+      } finally {
+        this.exec.confirm = false
+        this.pokemon.reset()
+        this.close()
+      }
+    })
   }
 }

@@ -27,5 +27,5 @@
 
   <br>
   <button mat-button (click)="close()">Close</button>
-  <button mat-button (click)="transaction()">Go!</button>
+  <button mat-button (click)="transaction()" [disabled]="exec">Go!</button>
 </dialog>

@@ -17,7 +17,7 @@
       You currently do not have any plots. You will need to
       purchase a plot of land first. It will cost <b>50 Poké Balls</b>.
   </p>
-  <button mat-button raised (click)="expand()">Purchase Plot of Land</button>
+  <button mat-button raised (click)="expand()" [disabled]="exec.expand">Purchase Plot of Land</button>
 </mat-card>
 
 <collapsible-card *ngIf="plotNum">
@@ -27,21 +27,21 @@
     farm. It will cost <b>{{nextPlotCost}} Poké Balls</b>.
     <!-- farm. It will cost <b>[[_formatNumber(nextPlotCost)]] Pokéballs</b>. -->
   </p>
-  <button mat-button raised (click)="expand()">Expand Land</button>
+  <button mat-button raised (click)="expand()" [disabled]="exec.expand">Expand Land</button>
 </collapsible-card>
 
 <div class="my-farm">
   <div class="plot" *ngFor="let plot of plots; index as i;">
-    <button mat-button (click)="plant(i)" *ngIf="plot.empty">
+    <button mat-button (click)="plant(i)" *ngIf="plot.empty" [disabled]="plot.exec">
       Plant Here
     </button>
-    <button mat-button (click)="harvest(i)" *ngIf="plot.ready">
+    <button mat-button (click)="harvest(i)" *ngIf="plot.ready" [disabled]="plot.exec">
       <sprite-item item="{{plot.berry}}"></sprite-item>
     </button>
     <div *ngIf="!plot.ready && !plot.empty">
       <sprite-item item="{{plot.berry}}"></sprite-item>
       <br>
-      <button mat-button (click)="fertilize(i)" *ngIf="plot.canFertilize">
+      <button mat-button (click)="fertilize(i)" *ngIf="plot.canFertilize" [disabled]="plot.exec">
         Add Fertilizer
       </button>
     </div>

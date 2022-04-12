@@ -40,3 +40,15 @@ paper-item-body > div[secondary] {
 paper-dropdown-menu {
   width: 220px;
 }
+
+/* _select-theme.scss is overriding our ability to change text color here, so it's always white bg. */
+mat-select {
+  background-color: white;
+  padding: 4px;
+  max-width: 200px;
+  display: block;
+}
+
+.mat-select-value, .mat-select-min-line {
+  color: var(--app-text-color) !important;
+}

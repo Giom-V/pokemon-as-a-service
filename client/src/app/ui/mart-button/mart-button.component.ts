@@ -30,6 +30,7 @@ export class MartButtonComponent implements OnInit, OnChanges {
   currencyLabel?: string
   currencyUnits: number = -1
   currencyPrice: number = 1
+  exec = false
 
   constructor(
     private firebase: FirebaseService,
@@ -88,39 +89,41 @@ export class MartButtonComponent implements OnInit, OnChanges {
 
   async transaction() {
     const count = parseInt(this.txnCount!.nativeElement.value)
-    try {
-      if (this.mode === 'buy' && this.bazaar) {
-        await this.firebase.exec('exchange_bazaar', {
-          type: this.item,
-          count,
-          bazaarId: this.bazaar,
+    window.requestAnimationFrame(async () => {
+      try {
+        if (this.mode === 'buy' && this.bazaar) {
+          await this.firebase.exec('exchange_bazaar', {
+            type: this.item,
+            count,
+            bazaarId: this.bazaar,
+          })
+          this.snackbar.open('Purchase complete!', '', {
+            duration: 3000,
+          })
+        } else if (this.mode === 'buy') {
+          await this.firebase.exec('exchange', {
+            type: this.item,
+            count,
+          })
+          this.snackbar.open('Purchase complete!', '', {
+            duration: 3000,
+          })
+        } else {
+          await this.firebase.exec('exchange_inverse', {
+            type: this.item,
+            count,
+          })
+          this.snackbar.open('Selling complete!', '', {
+            duration: 3000,
+          })
+        }
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
         })
-        this.snackbar.open('Purchase complete!', '', {
-          duration: 3000,
-        })
-      } else if (this.mode === 'buy') {
-        await this.firebase.exec('exchange', {
-          type: this.item,
-          count,
-        })
-        this.snackbar.open('Purchase complete!', '', {
-          duration: 3000,
-        })
-      } else {
-        await this.firebase.exec('exchange_inverse', {
-          type: this.item,
-          count,
-        })
-        this.snackbar.open('Selling complete!', '', {
-          duration: 3000,
-        })
+      } finally {
+        this.close()
       }
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    } finally {
-      this.close()
-    }
+    })
   }
 }

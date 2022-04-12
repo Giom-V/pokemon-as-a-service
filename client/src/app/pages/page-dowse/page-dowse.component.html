@@ -8,7 +8,7 @@
 
   <!-- Pkmn -->
   <div *ngIf="dowseType === 1">
-    You found a wild {{res.label}}} Looks like it wants to stay with you.
+    You found a wild {{res.label}} Looks like it wants to stay with you.
     <br>
     <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
   </div>
@@ -46,7 +46,9 @@
       &emsp;
     </span>
     <br><br>
-    <button mat-button raised (click)="submitAnswer(res.api.question)">Submit</button>
+    <button mat-button raised (click)="submitAnswer(res.api.question)" [disabled]="exec.submitAnswer">
+      Submit
+    </button>
   </div>
 
     <!-- Radio Answer -->

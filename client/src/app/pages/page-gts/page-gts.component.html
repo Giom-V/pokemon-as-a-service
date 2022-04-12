@@ -25,7 +25,7 @@
     <p *ngIf="listing.lookingForItem">
       Seeking a <strong>{{listing.lookingForItemLabel}}</strong> from you.
     </p>
-    <button mat-button raised (click)="cancel(listing.id)">
+    <button mat-button raised (click)="cancel(listing.id)" [disabled]="exec.cancel">
       Cancel
     </button>
     <hr>
@@ -34,7 +34,9 @@
 
 <collapsible-card *ngIf="myListings.length < 4">
   <span title>Create Trade</span>
-  <pokemon-dialog #pokemon></pokemon-dialog>
+  <button mat-button (click)="openPokemon()">
+    Select Pokémon
+  </button>
   <button mat-button (click)="openItems()">
     Include item
   </button>
@@ -87,13 +89,13 @@
 
   <br>
 
-  <button mat-button raised *ngIf="search.id !== undefined" (click)="postListing()">
+  <button mat-button raised *ngIf="search.id !== undefined" (click)="postListing()" [disabled]="exec.postListing">
     Post Listing
   </button>
 </collapsible-card>
 
 <mat-card *ngIf="publicListings.length === 0">
-  <button mat-button raised (click)="loadListings()">
+  <button mat-button raised (click)="loadListings()" [disabled]="exec.loadListings">
     Load GTS
   </button>
 </mat-card>
@@ -128,7 +130,7 @@
   <br>
   <strong>{{count}}</strong> results found
   <br>
-  <button mat-button (click)="loadListings()">
+  <button mat-button (click)="loadListings()" [disabled]="exec.loadListings">
     <mat-icon>refresh</mat-icon>
   </button>
 </mat-card>
@@ -154,3 +156,6 @@
     </mat-card>
   </mat-grid-tile>
 </mat-grid-list>
+
+<!-- See bug 222659881 for why I'm sticking it here. -->
+<pokemon-dialog #pokemon></pokemon-dialog>

@@ -74,6 +74,9 @@ export class PageDowseComponent implements OnInit {
   res?: ResUi
   textRes: string = ''
   loaded: boolean = false
+  exec = {
+    submitAnswer: false,
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -143,17 +146,22 @@ export class PageDowseComponent implements OnInit {
 
   async submitAnswer(question) {
     const hiddenItem = window.location.search.substring(1, window.location.search.length - 1)
-    try {
-      const res = await this.firebase.exec('radio_quiz', {
-        question: this.questionId,
-        hiddenItem,
-        answer: this.answer,
-      })
-      this.res.api = res.data
-      this.dowseType = DowseType.RADIO_ANS
-    } catch (e: any) {
-      this.dowseType = DowseType.ERROR
-      this.textRes = e.message
-    }
+    this.exec.submitAnswer = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('radio_quiz', {
+          question: this.questionId,
+          hiddenItem,
+          answer: this.answer,
+        })
+        this.res.api = res.data
+        this.dowseType = DowseType.RADIO_ANS
+      } catch (e: any) {
+        this.dowseType = DowseType.ERROR
+        this.textRes = e.message
+      } finally {
+        this.exec.submitAnswer = false
+      }
+    })
   }
 }

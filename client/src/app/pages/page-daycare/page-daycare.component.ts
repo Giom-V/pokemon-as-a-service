@@ -22,6 +22,9 @@ export class PageDaycareComponent implements AfterViewInit {
   _selection: PokemonId[] = []
   selection?: string
   heldItem?: string
+  exec = {
+    send: false
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -38,27 +41,33 @@ export class PageDaycareComponent implements AfterViewInit {
   }
 
   async send() {
-    try {
-      const res = await this.firebase.exec('daycare', {
-        species: this._selection,
-        isPrivate: this.isPrivate,
-        heldItem: this.items._selection ?
-          this.items._selection.map(x => x.item) : undefined,
-      })
-      const out = res.data.html
-      this.snackbar.open(out, '', {
-        duration: 5000
-      })
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000
-      })
-    }
-    this.pokemon!.reset()
+    this.exec.send = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('daycare', {
+          species: this._selection,
+          isPrivate: this.isPrivate,
+          heldItem: this.items._selection ?
+            this.items._selection.map(x => x.item) : undefined,
+        })
+        const out = res.data.html
+        this.snackbar.open(out, '', {
+          duration: 5000
+        })
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000
+        })
+      } finally {
+        this.pokemon!.reset()
+        this.exec.send = false
+      }
+    })
   }
 
   openItems() {
     this.items.open()
+    this.items.filter('daycare')
   }
 
   openBreedingClub() {

@@ -27,12 +27,16 @@ export class PageMovetutorComponent implements AfterViewInit {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   tms?: ItemId[] = []
+  heartScales: number = -1
   selection?: PokemonId
   selectionLabel?: string
   currentMoves?: string[]
   newMoves?: string[]
   tm?: ItemId
   mode: Mode = Mode.Tutor3
+  exec = {
+    confirm: false
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -42,6 +46,7 @@ export class PageMovetutorComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.firebase.subscribeUser(user => {
       if (user) {
+        this.heartScales = user.items.heartscale || 0
         this.tms = Object.keys(user.items).sort()
           .filter(item => ITEMS[item]?.category === 'tms') as ItemId[]
       }
@@ -100,18 +105,24 @@ export class PageMovetutorComponent implements AfterViewInit {
   }
 
   async confirm() {
-    try { 
-      if (this.mode === Mode.Tutor3) {
-        await this.firebase.exec('move_tutor', { species: this.selection, tutorId: 3 })
-        this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
-      } else if (this.mode === Mode.TM) {
-        await this.firebase.exec('use_tmtr', { species: this.selection, item: this.tm })
-        this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
+    this.exec.confirm = true
+    window.requestAnimationFrame(async () => {
+      try { 
+        if (this.mode === Mode.Tutor3) {
+          await this.firebase.exec('move_tutor', { species: this.selection, tutorId: 3 })
+          this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
+        } else if (this.mode === Mode.TM) {
+          await this.firebase.exec('use_tmtr', { species: this.selection, item: this.tm })
+          this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
+        }
+        this.firebase.refreshUser()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 3000})
+      } finally {
+        this.exec.confirm = false
+        this.pokemon.reset()
+        this.close()
       }
-      this.close()
-      this.firebase.refreshUser()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 3000})
-    }
+    })
   }
 }

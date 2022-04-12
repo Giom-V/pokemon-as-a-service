@@ -39,7 +39,7 @@
   <h2>Research Tasks</h2>
   <p>Complete a rotating set of tasks for Professor Birch.</p>
   <p><strong>Research Level {{researchLevel}}</strong></p>
-  <button mat-button *ngIf="research.length === 0" (click)="researchGet()">
+  <button mat-button *ngIf="research.length === 0" (click)="researchGet()" [disabled]="exec.researchGet">
     Get Research
   </button>
   <research-task *ngFor="let task of research"
