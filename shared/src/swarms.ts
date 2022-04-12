@@ -16,7 +16,7 @@ potw-449 Hippopotas (1)
 export const Swarms: {[region in RegionType]: BadgeId} = {
   'Africa / Middle East': P.Hippopotas,
   'Asia': P.Ekans,
-  'Australia / New Zealand': P.,
+  'Australia / New Zealand': P.Cubone,
   'Mediterranean': P.Poliwag,
   'North America': P.Charmander,
   "North Europe": P.Gible,
