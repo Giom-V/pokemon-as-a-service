@@ -1411,7 +1411,7 @@ export const Dedenne = 702
 // 706 potw-706
 // undefined
 // 707 potw-707
-// undefined
+export const Klefki = 707
 // 708 potw-708
 export const Phantump = 708
 // 709 potw-709

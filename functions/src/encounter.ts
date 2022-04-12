@@ -790,6 +790,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Delphox, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
   list.push(...addIf(P.Greninja, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
   list.push(...addIf(P.Doublade, {gate: CATCH_CHARM_BW, item: ['gengarite']}, p))
+  list.push(...addIf(P.Klefki, {gate: CATCH_CHARM_BW, item: ['mawileite']}, p))
 
   return {
     shinyMultipler: 1,

@@ -325,7 +325,10 @@ export const kalosBuilder = {
     'Giga Impact', 'Dark Pulse', 'Secret Power', 'Fire Spin', 'Protect', 
     'Swagger', 'Will-O-Wisp', 'Sunny Day', 'Rain Dance', 'Endeavor', 
     'Attract', 'Substitute', 'Work Up', 'Confide', 
-  ]
+  ],
+    novelMoves: [[],
+      ['Noble Roar'],
+    ],
 
   }),*/
   'potw-669': ensurePkmnBuilder({
@@ -370,8 +373,7 @@ export const kalosBuilder = {
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
     hp: 54, attack: 45, defense: 47, spAttack: 75, spDefense: 98, speed: 52,
-    // move: ['Light of Ruin'],
-    move: ['Splash'],
+    move: ['Light of Ruin'],
     moveTMs: [
     'Solar Beam', 'Snore', 'Facade', 'Petal Blizzard', 'Dazzling Gleam', 
     'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Calm Mind', 
@@ -649,7 +651,10 @@ export const kalosBuilder = {
     'Nasty Plot', 'Reflect', 'Light Screen', 'Charm', 'Trick Room', 
     'Wish', 'Endeavor', 'Attract', 'Captivate', 'Substitute', 
     'Telekinesis', 'Confide', 
-  ]
+  ],
+  novelMoves: [[],
+    ['Aromatic Mist'],
+  ],
 
   }),
   'potw-684': ensurePkmnBuilder({
@@ -846,7 +851,10 @@ export const kalosBuilder = {
     'Protect', 'Swagger', 'Thunder Wave', 'Agility', 'Sandstorm', 
     'Rain Dance', 'Light Screen', 'Quick Attack', 'Attract', 'Substitute', 
     'Confide', 
-  ]
+  ],
+    // novelMoves: [[],
+    //   ['Electrify'],
+    // ],
 
   }),
   'potw-695': ensurePkmnBuilder({
@@ -1066,7 +1074,7 @@ export const kalosBuilder = {
     
   ]
 
-  }),
+  }),*/
   'potw-707': ensurePkmnBuilder({
     species: 'Klefki', type1: 'Steel', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -1080,9 +1088,12 @@ export const kalosBuilder = {
     'Calm Mind', 'Iron Defense', 'Defog', 'Sunny Day', 'Rain Dance', 
     'Reflect', 'Light Screen', 'Safeguard', 'Switcheroo', 'Attract', 
     'Substitute', 'Magic Room', 'Imprison', 'Confide', 
-  ]
+  ],
+    novelMoves: [[],
+      // ['Crafty Shield'],
+    ],
 
-  }),*/
+  }),
   'potw-708': ensurePkmnBuilder({
     species: 'Phantump', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
