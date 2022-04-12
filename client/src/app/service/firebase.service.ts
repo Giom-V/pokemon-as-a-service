@@ -86,7 +86,7 @@ export class FirebaseService {
         console.debug(data)
       }
       this.userData = data
-      this.userSubject.next(data)
+      this.userSubject.next(this.userData)
       if (data.settings.disableRealtime) {
         console.log('Unsubscribe from realtime updates')
         unsubscribe()

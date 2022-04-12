@@ -32,6 +32,7 @@ export class ButtonNotificationsComponent implements OnInit {
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
       if (!user) return
+      if (!user.notifications) return
       this.notifications = user.notifications
       if (this.ackedNotificationCount > this.notifications.length) {
         this.ackedNotificationCount = this.notifications.length

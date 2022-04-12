@@ -96,7 +96,7 @@ export class DialogItemsComponent implements OnInit {
   }
 
   filter(text: string) {
-    this.search = text
+    // this.search = text
     this.filterBag = []
     for (const key of this.bag) {
       const item = ITEMS[key]
@@ -107,7 +107,7 @@ export class DialogItemsComponent implements OnInit {
         this.filterBag.push(key)
       } else if (text === 'daycare' && item.daycare) {
         this.filterBag.push(key)
-      } else if (text === 'berry' && item.category === 'berry') {
+      } else if (text === 'berry' && 'yield' in item) {
         this.filterBag.push(key)
       } else {
         if (key.toLowerCase().includes(text) ||

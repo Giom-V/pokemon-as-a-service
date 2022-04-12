@@ -23,6 +23,8 @@ const tips = [
   "Breeding two Pokémon? If their movesets overlap the baby can have novel moves.",
   "Use the Technical Record Defog to reset many Pokémon forms.",
   'Swords Dance and Iron Defense! Two great TRs that Aegislash loves',
+  "Don't play at all hours of the night! Change locations, where you'll cross over to other time zones.",
+  "Not every feature is available right away. New modes will unlock as you keep playing.",
 ]
 
 @Component({
@@ -33,7 +35,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.4'
+  appVersion: string = 'v2.6.5'
   needLogin: boolean = false
   selectedTip: string = '...'
 

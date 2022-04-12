@@ -16,6 +16,8 @@ import { optionallyRecycle } from './recycler';
 import * as B3 from './../../shared/src/badge3'
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { get } from '../../shared/src/pokemon';
+import { regions } from '../../shared/src/pokedex';
+import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -101,8 +103,8 @@ async function syncBadgesToSheet(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, pokedex, settings} = doc.data() as Users.Doc
-      const pokemon = getAllPokemon(doc.data() as Users.Doc)
+      const {ldap, pokedex, settings, pokemon} = doc.data() as Users.Doc
+      const badges = getAllPokemon(doc.data() as Users.Doc)
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
       db.collection('backups')
@@ -115,13 +117,13 @@ async function syncBadgesToSheet(auth) {
         // User said explicitly to turn off this feature
         return
       }
-      if (!pokemon || !Array.isArray(pokemon)) {
+      if (!badges || !Array.isArray(badges)) {
         console.error(`User ${ldap} (${doc.id}) has broken getAllPokemon`)
         return
       }
 
       let ldapList = new Set()
-      for (const badgeId of pokemon) {
+      for (const badgeId of badges) {
         const badge = new TeamsBadge(badgeId)
         badge.gender = '' // No gender badges?
         if (validBadges.includes(badge.toSprite())) {
@@ -150,6 +152,28 @@ async function syncBadgesToSheet(auth) {
       }
       if (pokedex && pokedex.hoenn === 135) {
         ldapList.add('potw-dex-hoenn')
+      }
+      if (pokedex && pokedex.sinnoh === 107) {
+        ldapList.add('potw-dex-sinnoh')
+      }
+      if (pokedex && pokedex.unova === 156) {
+        ldapList.add('potw-dex-unova')
+      }
+      // TODO: what is the performance hit of running each of these in sequence?
+      if (registerShinyRegion(regions[1])({ pokemon } as Requirements) === regions[1].total) {
+        ldapList.add('potw-shiny-kanto')
+      }
+      if (registerShinyRegion(regions[2])({ pokemon } as Requirements) === regions[2].total) {
+        ldapList.add('potw-shiny-johto')
+      }
+      if (registerShinyRegion(regions[3])({ pokemon } as Requirements) === regions[3].total) {
+        ldapList.add('potw-shiny-hoenn')
+      }
+      if (registerShinyRegion(regions[4])({ pokemon } as Requirements) === regions[4].total) {
+        ldapList.add('potw-shiny-sinnoh')
+      }
+      if (registerShinyRegion(regions[5])({ pokemon } as Requirements) === regions[5].total) {
+        ldapList.add('potw-shiny-unova')
       }
 
       // Each cell cannot be more than 50K chars (5000 Pkmn?)
@@ -364,13 +388,13 @@ async function getLdapsAndLetter(gmail, subject) {
 export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async (_) => {
   const {google} = require('googleapis')
 
-  const credentials = require('./mail-credentials.json')
+  const credentials = require('../../mail-credentials.json')
   const auth = new google.auth.OAuth2(
     credentials.clientId,
     credentials.clientSecret,
     "urn:ietf:wg:oauth:2.0:oob"
   )
-  auth.setCredentials(require('./mail-2-credentials.json'))
+  auth.setCredentials(require('../../mail-2-credentials.json'))
   const gmail = google.gmail({version: 'v1', auth})
 
   let output = ''

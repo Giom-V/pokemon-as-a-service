@@ -29,8 +29,10 @@ export class MatchLogComponent implements OnChanges, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.paginator!._intl.getRangeLabel = (page, _, length) => {
-      return `${page} of ${length}`
-    }
+    // if (this.paginator && this.paginator._intl) {
+    //   this.paginator!._intl.getRangeLabel = (page, _, length) => {
+    //     return `${page} of ${length}`
+    //   }
+    // }
   }
 }
