@@ -1,57 +1,73 @@
 <mat-card>
-  <h1>Poké Balls</h1>
-  <p>
-    You can use a ball to capture a Pokémon you've never seen before.
-    Select the one you want to use.
-  </p>
-  <div *ngIf="charms.shiny">
-    <sprite-item item="shinycharm"></sprite-item>
-    <p id="shinycharm-info">
-      The Shiny Charm makes it more likely to find <b>Shiny Pokémon</b> in
-      the wild.<br>
-      There are currently <b id="shiny-count">{{shinys}}</b>
-      species which may be shiny.
-    </p>
-  </div>
+  <mat-tab-group>
+    <mat-tab label="Tall Grass">
+      <p>
+        You can use a ball to capture a Pokémon you've never seen before.
+        Select the one you want to use.
+      </p>
+      <div *ngIf="charms.shiny">
+        <sprite-item item="shinycharm"></sprite-item>
+        <p id="shinycharm-info">
+          The Shiny Charm makes it more likely to find <b>Shiny Pokémon</b> in
+          the wild.<br>
+          There are currently <b id="shiny-count">{{shinys}}</b>
+          species which may be shiny.
+        </p>
+      </div>
 
-  <sprite-item item="catchingcharm-rby" *ngIf="charms.rby"></sprite-item>
-  <sprite-item item="catchingcharm-gsc" *ngIf="charms.gsc"></sprite-item>
-  <sprite-item item="catchingcharm-rse" *ngIf="charms.rse"></sprite-item>
-  <sprite-item item="catchingcharm-dppt" *ngIf="charms.dppt"></sprite-item>
-  <sprite-item item="catchingcharm-bw" *ngIf="charms.bw"></sprite-item>
-  <sprite-item item="rotoencounter" *ngIf="charms.swarm"></sprite-item>
+      <sprite-item item="catchingcharm-rby" *ngIf="charms.rby"></sprite-item>
+      <sprite-item item="catchingcharm-gsc" *ngIf="charms.gsc"></sprite-item>
+      <sprite-item item="catchingcharm-rse" *ngIf="charms.rse"></sprite-item>
+      <sprite-item item="catchingcharm-dppt" *ngIf="charms.dppt"></sprite-item>
+      <sprite-item item="catchingcharm-bw" *ngIf="charms.bw"></sprite-item>
+      <sprite-item item="rotoencounter" *ngIf="charms.swarm"></sprite-item>
+      <sprite-item item="unownreport" *ngIf="charms.unownreport"></sprite-item>
+      <sprite-item item="sootsack" *ngIf="charms.sootsack"></sprite-item>
+      <sprite-item item="oddkeystone" *ngIf="charms.oddkeystone"></sprite-item>
+      <sprite-item item="zygardecube" *ngIf="charms.zygardecube"></sprite-item>
 
-  <p>
-    You are currently in <strong>{{location.label}}</strong>.
-    The weather is <strong>{{forecast}}</strong>.
-    <br>
-    <small>It is currently <i>{{season}}</i>.</small>
-    <br>
-    <small *ngIf="charms.swarm">
-      There are swarms of {{currentSwarming}} around.
-    </small>
-  </p>
+      <div>
+        You are currently in <strong>{{location.label}}</strong>.
+        The weather is <strong>{{forecast}}</strong>.
+        <br>
+        <p>It is currently <i>{{season}}</i>.</p>
+        <p *ngIf="charms.swarm">
+          There is a mass outbreak of {{currentSwarming}} around.
+        </p>
+      </div>
 
-  <div>
-    <sprite-item *ngFor="let item of balls" item="{{item}}" (click)="select(item)"></sprite-item>
-  </div>
+      <div>
+        <sprite-item *ngFor="let item of balls" item="{{item}}" (click)="select(item)"></sprite-item>
+      </div>
 
-  <mat-slide-toggle [(ngModel)]="duplicates">
-    Catch Pokémon you already have
-  </mat-slide-toggle>
-  <br>
-  <small><em>
-    Note: If you haven't caught both male/female of a species, you will
-    continue to catch them even with this option turned off.
-  </em></small>
-  <br>
+      <mat-slide-toggle [(ngModel)]="duplicates">
+        Catch Pokémon you already have
+      </mat-slide-toggle>
+      <br>
+      <small><em>
+        Note: If you haven't caught both male/female of a species, you will
+        continue to catch them even with this option turned off.
+      </em></small>
+      <br>
 
-  <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
-    Throw
-    <sprite-item item="{{selected}}"></sprite-item>
-  </button>
-  <br>
-  <small *ngIf="selected">You have {{selectionCount}}.</small>
+      <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
+        Throw
+        <sprite-item item="{{selected}}"></sprite-item>
+      </button>
+      <br>
+      <small *ngIf="selected">You have {{selectionCount}}.</small>
+    </mat-tab>
+    <mat-tab label="Backlot" *ngIf="false">
+      <strong>Mr. Backlot currently has his backlot under construction</strong>
+    </mat-tab>
+    <mat-tab label="Friend Safari">
+      <strong>The Friend Safari is under construction</strong>
+      <br>
+      <strong>Unlocked Areas:</strong>
+      <br>
+      {{user?.friendSafari}}
+    </mat-tab>
+  </mat-tab-group>
 </mat-card>
 
 <mat-card *ngIf="catch">

@@ -53,6 +53,7 @@ export class PageEncounterComponent implements OnInit {
       return {
         rby: false, gsc: false, rse: false, dppt: false, bw: false,
         shiny: false, swarm: false,
+        sootsack: false, unownreport: false, oddkeystone: false, zygardecube: false,
       }
     }
     return {
@@ -62,7 +63,11 @@ export class PageEncounterComponent implements OnInit {
       dppt: this.user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
       bw: this.user.hiddenItemsFound.includes(CATCH_CHARM_BW),
       shiny: this.user.hiddenItemsFound.includes(SHINY_CHARM),
-      swarm: this.user.hiddenItemsFound.includes(SWARMS_UNLOCK)
+      swarm: this.user.hiddenItemsFound.includes(SWARMS_UNLOCK),
+      sootsack: this.user.items.sootsack > 0,
+      unownreport: this.user.items.unownreport > 0,
+      oddkeystone: this.user.items.oddkeystone > 0,
+      zygardecube: this.user.items.zygardecube > 0,
     }
   }
 
