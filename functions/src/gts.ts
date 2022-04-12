@@ -372,6 +372,10 @@ interface GtsTradeParams {
 export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, context) => {
   const userId = context.auth!.uid
   const {tradeId} = data
+  if (data.tradeSpeciesId.startsWith('potw-')) {
+    throw new functions.https.HttpsError('invalid-argument',
+      'Trades that use the legacy badge format are no longer supported. Please send a new badge format and/or use the updated website.')
+  }
   const tradeBadge = data.tradeSpeciesId.startsWith('potw-') ?
     Badge.fromLegacy(data.tradeSpeciesId) :
     new Badge(data.tradeSpeciesId)

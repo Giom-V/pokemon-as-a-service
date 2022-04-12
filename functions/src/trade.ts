@@ -13,6 +13,7 @@ import { salamander } from './salamander';
 import {Badge} from '../../shared/src/badge3'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { ItemId } from '../../shared/src/type-item';
+import { updateFriendSafari } from '../../shared/src/friend-safari';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -91,6 +92,11 @@ interface TradeOfferParams {
 export const trade_offer = functions.https.onCall(async (data: TradeOfferParams, context) => {
   const userId = context.auth!.uid
   const {roomId, species, item} = data
+
+  if (species.startsWith('potw-')) {
+    throw new functions.https.HttpsError('invalid-argument',
+      'Trades that use the legacy badge format are no longer supported. Please send a new badge format and/or use the updated website.')
+  }
 
   const badge = species.startsWith('potw-') ?
     Badge.fromLegacy(species) : new Badge(species)
@@ -188,6 +194,9 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
 
       (host as any).trainersTraded = FieldValue.increment(1);
       (player as any).trainersTraded = FieldValue.increment(1);
+
+      host.friendSafari = updateFriendSafari(host.friendSafari || '', room.player!.id)
+      player.friendSafari = updateFriendSafari(player.friendSafari || '', room.host!.id)
 
       t.update<Users.Doc>(hostDoc.ref, host)
       t.update<Users.Doc>(playerDoc.ref, player)

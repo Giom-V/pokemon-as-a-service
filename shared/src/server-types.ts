@@ -191,6 +191,10 @@ export namespace Users {
      */
     moveTutors: number
     /**
+     * A set of all safaris that have been unlocked.
+     */
+    friendSafari?: string
+    /**
      * A counter of strikes this account has accumulated for bad behavior.
      */
     strikes: number

@@ -58,7 +58,22 @@ class TradeRoom extends PolymerElement {
         <paper-button id="btn-close" raised on-tap="close">Close Room</paper-button>
       </collapsible-card>
 
-      <div class="card" id="host">
+      <collapsible-card>
+        <h1>Notice:</h1>
+        <p>
+          Trades are no longer supported in the old UI. This older UI only
+          supports a legacy badge format which results in matching errors
+          when trying to conduct valid trades.
+        </p>
+        <p>
+          If you want to continue to trade, please use
+          <a href="https://pokemon-of-the-week.firebaseapp.com/multiplayer/trade">
+            the current website
+          </a>. Thank you.
+        </p>
+      </collapsible-card>
+
+      <div class="card" id="host" style="display:none">
         <!--Loading your account...-->
 
         <pokemon-dialog id="pokemon2"></pokemon-dialog>

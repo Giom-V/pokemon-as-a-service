@@ -191,6 +191,21 @@ class GlobalTradeSystem extends PolymerElement {
         </collapsible-card>
 
         <collapsible-card>
+          <h1>Notice:</h1>
+          <p>
+            Trades are no longer supported in the old UI. This older UI only
+            supports a legacy badge format which results in matching errors
+            when trying to conduct valid trades.
+          </p>
+          <p>
+            If you want to continue to trade, please use
+            <a href="https://pokemon-of-the-week.firebaseapp.com/multiplayer/gts">
+              the current website
+            </a>. Thank you.
+          </p>
+        </collapsible-card>
+
+        <collapsible-card style="display:none">
           <p><b>Add one of your Pokémon below</b></p>
           <pokemon-picker id="pokemon"></pokemon-picker>
           <div>

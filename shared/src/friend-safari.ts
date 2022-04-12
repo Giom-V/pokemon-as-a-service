@@ -69,3 +69,10 @@ export const FriendSafariMap: FriendSafariMapping = {
   Y: [P.Raticate, P.Lickitung, P.Persian, P.Furret], // Normal
   Z: [P.Slowpoke, P.Staryu, P.Seaking, P.Mantine], // Water
 }
+
+export function updateFriendSafari(safariStr: string, uid: string) {
+  const safari = safariStr.split('') // Split into each char
+  const set = new Set(safari)
+  set.add(uid.substring(0, 1)) // Append first ID of other user
+  return [...set].join('') // Update our string and return
+}
