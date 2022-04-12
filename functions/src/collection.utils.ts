@@ -31,6 +31,9 @@ export function v2Release(user: Users.Doc, pokemon: PokemonId, count: number): I
     throw new Error(`User does not have ${count} Pokémon ${pokemon}`);
   }
   const badge = new Badge(pokemon)
+  if (badge.defaultTags?.includes('FAVORITE')) {
+    throw new Error(`Cannot release favorite ${pokemon}`)
+  }
   removePokemon(user, new Badge(pokemon), count)
   const item = (() => {
     const datastore = Pkmn.get(badge.toLegacyString())!

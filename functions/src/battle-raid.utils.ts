@@ -838,6 +838,16 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
         throw new Error('You have no smol Pokémon.')
       }
       // Join raid quickly
+      const buddy = (() => {
+        for (const b of filterBadges) {
+          const badge = new Badge(b)
+          if (badge.defaultTags?.includes('BUDDY')) {
+            return b
+          }
+        }
+        return undefined
+      })()
+      if (buddy && filterBadges.includes(buddy)) return buddy
       return filterBadges[0]
     } else {
       // User selected a real Pokémon, do checks

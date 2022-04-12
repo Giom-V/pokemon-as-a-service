@@ -656,14 +656,22 @@ export const tag = functions.https.onCall(async (data: TagParams, context) => {
             throw new functions.https.HttpsError('failed-precondition',
               'You cannot use a custom tag at this time.')
           }
-          badge.defaultTags.push(tag as Tag)
+          if (!badge.defaultTags) {
+            badge.defaultTags = [tag as Tag]
+          } else {
+            badge.defaultTags.push(tag as Tag)
+          }
         } else {
           const index = badge.defaultTags.indexOf(tag as Tag)
           if (index === -1) {
             throw new functions.https.HttpsError('failed-precondition',
               'You cannot use remove an untagged tag.')
           }
-          badge.defaultTags.splice(index, 1)
+          if (!badge.defaultTags) {
+            badge.defaultTags = []
+          } else {
+            badge.defaultTags.splice(index, 1)
+          }
         }
       }
       removePokemon(user, new Badge(op.species))

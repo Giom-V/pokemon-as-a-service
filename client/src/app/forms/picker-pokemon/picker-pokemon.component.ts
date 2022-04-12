@@ -5,7 +5,7 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { SpritePokemonComponent } from 'src/app/ui/sprite-pokemon/sprite-pokemon.component';
 import { PokedexDialog } from 'src/app/dialogs/pokedex/pokedex.component';
 import { Subject } from 'rxjs';
-import { Badge, MATCH_GTS } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_GTS, Tag } from '../../../../../shared/src/badge3';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { CelServiceService } from 'src/app/service/cel-service.service';
 import { CelDialogComponent } from 'src/app/dialogs/cel-dialog/cel-dialog.component';
@@ -108,8 +108,12 @@ export class PickerPokemonComponent implements OnInit {
 
   refilter() {
     this.filteredEntries = this.entries.filter(([p, _]) => {
-      const label = new Badge(p).toLabel()
-      if (!label.toLowerCase().includes(this.filter.toLowerCase())) {
+      if (!this.filter) return true
+      const badge = new Badge(p)
+      const label = badge.toLabel()
+      const notHasName = !label.toLowerCase().includes(this.filter.toLowerCase())
+      const notHasTag = !badge.defaultTags?.includes(this.filter.toUpperCase() as Tag)
+      if (notHasName && notHasTag) {
         return false
       }
       return true
@@ -119,11 +123,11 @@ export class PickerPokemonComponent implements OnInit {
   async runCel() {
     this.exec.runCel = true
     window.localStorage.setItem(this.localStorageKey, this.filter)
-    window.requestAnimationFrame(async () => {
+    window.setTimeout(async () => {
       const data = await this.cel.run(this.entries, this.filter)
       this.filteredEntries = data as unknown as [PokemonId, number][]
       this.exec.runCel = false
-    })
+    }, 15)
   }
 
   celDemo() {

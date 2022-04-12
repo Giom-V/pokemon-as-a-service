@@ -39,6 +39,7 @@
       </button>
       <span>Pokémon of the Week</span>
       <span class="example-spacer"></span>
+      <sprite-pokemon *ngIf="buddy" badge="{{buddy}}" class="small" [dialog]="true"></sprite-pokemon>
       <button-currency></button-currency>
       <button-timers></button-timers>
       <button-events></button-events>

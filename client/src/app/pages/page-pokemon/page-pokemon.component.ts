@@ -30,6 +30,9 @@ export class PagePokemonComponent {
   tags: string[] = []
   filteredTags: Observable<string[]>
   tagCtrl = new FormControl()
+  exec = {
+    applyTags: false
+  }
 
   get isHome() {
     return ['/', ''].includes(window.location.pathname)
@@ -49,7 +52,7 @@ export class PagePokemonComponent {
     );
     this.firebase.subscribeUser(user => {
       if (user) {
-        // this.enableTag = user.settings.flagTag
+        this.enableTag = user.settings.flagTag
       }
     })
   }
@@ -70,24 +73,30 @@ export class PagePokemonComponent {
   async applyTags() {
     console.log('Setting tags', this.picker._selection, this.tags)
     this.snackbar.open('Tagging...', '', {duration: 3000})
-    try {
-      const tagOps = this.picker._selection.map(v => {
-        return {
-          species: v.species,
-          shouldTag: true, // No untagging now
-          tags: this.tags
-        }
-      })
-      await this.firebase.exec('tag', {
-        operations: [...tagOps]
-      })
-      this.firebase.refreshUser()
-    } catch (e) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
-    this.tags = []
-    this.close()
-    this.reset()
+    
+    this.exec.applyTags = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const tagOps = this.picker._selection.map(v => {
+          return {
+            species: v.species,
+            shouldTag: true, // No untagging now
+            tags: this.tags
+          }
+        })
+        await this.firebase.exec('tag', {
+          operations: [...tagOps]
+        })
+        this.firebase.refreshUser()
+      } catch (e) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        this.tags = []
+        this.close()
+        this.reset()
+        this.exec.applyTags = true
+      }
+    })
   }
 
   close() {

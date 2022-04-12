@@ -45,7 +45,8 @@ export class CelServiceService {
           `["${pkmn.type1}", "${pkmn.type2}"]` :
           `["${pkmn.type1}"]`,
         var: `${badge.personality.variant || null}`,
-        count: `${entry[1]}`
+        count: `${entry[1]}`,
+        tags: badge.defaultTags ? `[${badge.defaultTags.map(t => `"${t}", `).join('')}]` : `[]`,
       }
 
       const bindingsAst = (() => {

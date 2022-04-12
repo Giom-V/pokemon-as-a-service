@@ -100,6 +100,9 @@ export const trade_offer = functions.https.onCall(async (data: TradeOfferParams,
 
   const badge = species.startsWith('potw-') ?
     Badge.fromLegacy(species) : new Badge(species)
+  if (badge.defaultTags?.includes('FAVORITE')) {
+    throw new functions.https.HttpsError('failed-precondition', 'You cannot trade a favorite Pokemon.')
+  }
 
   const roomDoc = await db.collection('trades').doc(roomId).get()
   const room = roomDoc.data() as DbTradeRoom

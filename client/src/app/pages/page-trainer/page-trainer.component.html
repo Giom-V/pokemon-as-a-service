@@ -59,7 +59,9 @@
   </p>
 
   <strong>Sync badges to your profile page</strong>
-  <mat-select [(ngModel)]="settings.theme" (selectionChange)="updateSetting('teamsSync')">
+  <br>
+  <small>If you select "Nothing", you may still get Pokédex badges. Don't want that? Please file a bug.</small>
+  <mat-select [(ngModel)]="settings.teamsSync" (selectionChange)="updateSetting('teamsSync')">
     <mat-option value="ALL">All Pokémon</mat-option>
     <mat-option value="SHINY">All Shiny Pokémon</mat-option>
     <mat-option value="LEGENDARY">Legendary Pokémon</mat-option>
@@ -90,16 +92,16 @@
       Location Selection Autocomplete
     </mat-slide-toggle>
 
-    <!-- <br><br>
+    <br><br>
     <mat-slide-toggle [(ngModel)]="settings.flagTag" (click)="updateSetting('flagTag')">
-      Enable Tagging
-    </mat-slide-toggle> -->
+      Enable Tagging (Alpha)
+    </mat-slide-toggle>
   </p>
 </collapsible-card>
 
 <collapsible-card>
   <span title>Records</span>
-  <button mat-button raised (click)="getForbes()">
+  <button mat-button raised (click)="getForbes()" [disabled]="exec.getForbes">
     See wealthiest players
   </button>
 </collapsible-card>
@@ -116,5 +118,5 @@
     You can close your account, removing you from the game. You will not be
     able to earn any more badges.
   </p>
-  <button mat-button raised (click)="closeAccount()">Close my account</button>
+  <button mat-button raised (click)="closeAccount()" [disabled]="exec.closeAccount">Close my account</button>
 </collapsible-card>

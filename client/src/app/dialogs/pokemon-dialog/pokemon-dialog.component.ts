@@ -3,7 +3,7 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import * as Pkmn from '../../../../../shared/src/pokemon';
 import * as Sprite from '../../../../../shared/src/sprites';
-import { Badge, MATCH_GTS } from '../../../../../shared/src/badge3';
+import { Badge, DEFAULT_TAGS, MATCH_GTS, Tag } from '../../../../../shared/src/badge3';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Subject } from 'rxjs';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
@@ -200,8 +200,11 @@ export class PokemonDialogComponent implements OnInit {
   refilter() {
     this.filteredEntries = this.predicatedEntries.filter(([p, _]) => {
       if (!this.filter) return true
-      const label = new Badge(p).toLabel()
-      if (!label.toLowerCase().includes(this.filter.toLowerCase())) {
+      const badge = new Badge(p)
+      const label = badge.toLabel()
+      const notHasName = !label.toLowerCase().includes(this.filter.toLowerCase())
+      const notHasTag = !badge.defaultTags?.includes(this.filter.toUpperCase() as Tag)
+      if (notHasName && notHasTag) {
         return false
       }
       return true
@@ -241,13 +244,13 @@ export class PokemonDialogComponent implements OnInit {
   async runCel() {
     this.exec.runCel = true
     window.localStorage.setItem(this.localStorageKey, this.filter)
-    window.requestAnimationFrame(async () => {
+    window.setTimeout(async () => {
       const data = await this.cel.run(this.entries, this.filter)
       this.filteredEntries = data as unknown as [PokemonId, number][]
       // Reslice to a page
       this.slice({pageIndex: 0, length: 1, pageSize: 1})
       this.exec.runCel = false
-    })
+    }, 15)
   }
 
   celDemo() {

@@ -268,6 +268,9 @@ exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, contex
     Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
   const lookingForId: Badge = data.lookingForId.startsWith('potw-') ?
     Badge.fromLegacy(data.lookingForId) : new Badge(data.lookingForId)
+  if (speciesId.defaultTags?.includes('FAVORITE')) {
+    throw new functions.https.HttpsError('failed-precondition', 'You cannot trade a favorite Pokemon.')
+  }
   if (!speciesId) {
     throw new functions.https.HttpsError('invalid-argument', `Pokémon requires a speciesId`)
   }
@@ -379,6 +382,9 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
   const tradeBadge = data.tradeSpeciesId.startsWith('potw-') ?
     Badge.fromLegacy(data.tradeSpeciesId) :
     new Badge(data.tradeSpeciesId)
+  if (tradeBadge.defaultTags?.includes('FAVORITE')) {
+    throw new functions.https.HttpsError('failed-precondition', 'You cannot trade a favorite Pokemon.')
+  }
   console.debug(`Make trade ${tradeId} for seller ${userId}`);
   let html = ''
   // throw new functions.https.HttpsError('invalid-argument', 'GTS is borked right now :\\');

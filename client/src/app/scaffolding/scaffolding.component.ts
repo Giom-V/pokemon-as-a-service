@@ -8,7 +8,10 @@ import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Badge } from '../../../../shared/src/badge3';
+import { PokemonEntries } from '../../../../shared/src/pokemon-entries';
+import { PokemonId } from '../../../../shared/src/pokemon/types';
 import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, POKEDOLL } from '../../../../shared/src/quests';
+import { Users } from '../../../../shared/src/server-types';
 import { ManagerService } from '../dialogs/manager.service';
 import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
@@ -37,6 +40,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('dmove') dmove?: ElementRef
   firestoreManual: boolean = false
   forecastIcon: string = 'reply_all' // TODO Move to dedicated button
+  buddy?: PokemonId
   gate: Gate = {
     kanto: false,
     johto: false,
@@ -72,6 +76,8 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.gate.bank = user.items['pokemonboxlink'] > 0
         this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
+
+        this.processBuddy(user)
       } else {
         this.firestoreManual = false
       }
@@ -85,6 +91,22 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
       this.movedialog!,
       this.dmove!,
     )
+  }
+
+  /**
+   * Gets the first buddy by sorted Pokemon map.
+   * @param user User doc
+   * @returns
+   */
+  processBuddy(user: Users.Doc) {
+    for (const [key, _] of PokemonEntries(user.pokemon)) {
+      const b = new Badge(key)
+      if (b.defaultTags?.includes('BUDDY')) {
+        this.buddy = key
+        console.debug('You have a buddy!', key)
+        return
+      }
+    }
   }
 
   async refreshUser() {
