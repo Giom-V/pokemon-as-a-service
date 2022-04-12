@@ -13,6 +13,7 @@ import * as T from './terrain'
 
 import { typeMatchup } from "./matchup"
 import { TeamsBadge } from "../../../shared/src/badge2"
+import { TREASURE_RELIC } from "../../../shared/src/prizes"
 
 type Movepool = {
   [K: string]: Move
@@ -619,6 +620,13 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     contact: true,
   },
+  'Arm Thrust': {
+    name: 'Arm Thrust', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent', contact: true,
+    power: 0.75, accuracy: 1, criticalHit: 1,
+    flavor: 'The user attacks with its arms multiple times in a row.',
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.15, 2, 5),
+  },
   Aromatherapy: {
     name: 'Aromatherapy', type: 'Grass', aoe: 'All Allies',
     attackKey: 'attack', defenseKey: 'defense', recovery: true,
@@ -741,6 +749,13 @@ export const Movepool: Movepool = {
     flavor: `A feint that appeals to the target's sense of empathy. This move goes first.`,
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -1)
+  },
+  'Barrage': {
+    name: 'Barrage', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
+    power: 0.95, accuracy: 0.85, criticalHit: 1,
+    flavor: 'The target is assaulted by egg-like objects several times in a row.',
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.15, 2, 5),
   },
   'Barrier': {
     name: 'Barrier',
@@ -1282,6 +1297,15 @@ export const Movepool: Movepool = {
       target.statBuffs.defense = target['tmpDefense']
       return new Log()
     },
+  },
+  Clamp: {
+    name: 'Clamp', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent', contact: true,
+    power: 0.55, accuracy: 0.85, criticalHit: 1,
+    flavor: 'The target is clamped with clamps. They take damage for several turns.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Bound']}, `${inp.target.species} has been clamped!`)
+    }
   },
   'Clear Smog': {
     name: 'Clear Smog', type: 'Poison',
@@ -3888,6 +3912,14 @@ export const Movepool: Movepool = {
     flavor: 'The user slams its hand into the opponent. Critical hits are more likely.',
     aoe: 'Single Opponent', contact: true,
   },
+  Kinesis: {
+    name: 'Kinesis', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 0.8, criticalHit: 0,
+    flavor: 'The user distracts the target, lowering their accuracy.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
+  },
   "King's Shield": {
     name: "King's Shield", type: 'Steel',
     attackKey: 'attack', defenseKey: 'defense',
@@ -4072,6 +4104,13 @@ export const Movepool: Movepool = {
     flavor: 'A watery tackle strikes the target, which might lower its defense.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => DefNerf(inp.target, inp, 0.2),
+  },
+  'Lovely Kiss': {
+    name: 'Lovely Kiss', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
+    power: 0, accuracy: 0.75, criticalHit: 1,
+    flavor: 'The user kisses the target and causes them to fall asleep.',
+    onAfterMove: (inp) => Sleep(inp, 1),
   },
   'Low Sweep': {
     name: 'Low Sweep', type: 'Fighting',
@@ -7288,6 +7327,14 @@ export const Movepool: Movepool = {
     flavor: 'The user strikes at the target with each of its three legs.',
     aoe: 'Single Opponent', contact: true,
   },
+  'Twineedle': {
+    name: 'Twineedle', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent', contact: true,
+    power: 0.7, accuracy: 1, criticalHit: 1,
+    flavor: 'The user stabs twice with spikes. The target may be poisoned.',
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.45, 2, 2),
+    onAfterMove: (inp) => Poison(inp, 0.2),
+  },
   Uproar: {
     name: 'Uproar',
     accuracy: 1,
@@ -7339,7 +7386,7 @@ export const Movepool: Movepool = {
     name: 'Venom Drench', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 0, power: 0,
-    flavor: 'The user spits up an acid that the target does not like. Their attacks drop.',
+    flavor: 'The user spits up an acid that the target does not like. Both attack stats and speed drop.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const log = new Log()
@@ -7369,6 +7416,12 @@ export const Movepool: Movepool = {
     accuracy: 1, criticalHit: 1, power: 0.65,
     flavor: 'The user lashes out with vines from the ground.',
     aoe: 'Single Opponent'
+  },
+  'Vital Throw': {
+    name: 'Vital Throw', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent', contact: true,
+    power: 0.9, accuracy: Infinity, criticalHit: 1, priority: -1,
+    flavor: 'The user attacks last, but never misses.',
   },
   'Volt Tackle': {
     name: 'Volt Tackle',

@@ -24,6 +24,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Aqua Ring": { type: 'Water', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user wraps itself in a watery cover that slowly heals over time." },
    "Aqua Jet": { type: 'Water', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "A swift tackle in a watery covering. This move goes quickly." },
    "Aqua Tail": { type: 'Water', attackKey: 'attack', power: 1.2, accuracy: 0.9, flavor: "The opponent is struck by a tail of water." },
+   "Arm Thrust": { type: 'Fighting', attackKey: 'attack', power: 0.75, accuracy: 1, flavor: "The user attacks with its arms multiple times in a row." },
    "Aromatherapy": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "A strong floral aroma wafts through the user's allies, healing their status conditions." },
    "Aromatic Mist": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "A sweet-smelling mist wafts over an ally, boosting their special defense." },
    "Astonish": { type: 'Ghost', attackKey: 'attack', power: 0.5, accuracy: 1, flavor: "The opponent is spooked by a screaming tackle. They may flinch." },
@@ -34,6 +35,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Autotomize": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user starts shedding pieces in an attempt to go faster. Its speed sharply rises." },
    "Avalanche": { type: 'Ice', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user attack with a snowy crash. If it was hit this turn, the power doubles." },
    "Baby-Doll Eyes": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: 1, flavor: "A feint that appeals to the target's sense of empathy. This move goes first." },
+   "Barrage": { type: 'Normal', attackKey: 'attack', power: 0.95, accuracy: 0.85, flavor: "The target is assaulted by egg-like objects several times in a row." },
    "Barrier": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user raises its defense sharply with a clear barrier." },
    "Belch": { type: 'Poison', attackKey: 'spAttack', power: 1.4, accuracy: 0.9, flavor: "The user consumes its berry. It doesn't go down well. In fact it comes up in a huge burst of gas." },
    "Belly Drum": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user cuts its HP in half to maximize its attack." },
@@ -70,6 +72,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Charm": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user makes itself look cute. The target's attack falls harshly." },
    "Chatter": { type: 'Flying', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The target is hit by a cacaphony of noise. It confuses the target." },
    "Chip Away": { type: 'Normal', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user strikes consistently, ignoring stat changes." },
+   "Clamp": { type: 'Water', attackKey: 'attack', power: 0.55, accuracy: 0.85, flavor: "The target is clamped with clamps. They take damage for several turns." },
    "Clear Smog": { type: 'Poison', attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The target is hit by a cloudy haze. Its stat changes go away." },
    "Close Combat": { type: 'Fighting', attackKey: 'attack', power: 1.3, accuracy: 1, flavor: "The user strikes in close range to the target. The damage is immense, but its own defenses lower." },
    "Coil": { type: 'Poison', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user tenses its body, ready to strike. Its physical stats rise." },
@@ -250,6 +253,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Iron Tail": { type: 'Steel', attackKey: 'attack', power: 1.2, accuracy: 0.75, flavor: "The user slams into the target with a metallic tail, which may drop the target's defense." },
    "Judgment": { type: 'Normal', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user casts its final judgment on the target. The type of this move may vary." },
    "Karate Chop": { type: 'Fighting', attackKey: 'attack', power: 0.7, accuracy: 1, flavor: "The user slams its hand into the opponent. Critical hits are more likely." },
+   "Kinesis": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: 0.8, flavor: "The user distracts the target, lowering their accuracy." },
    "King's Shield": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly." },
    "Knock Off": { type: 'Dark', attackKey: 'attack', power: 0.75, accuracy: 1, flavor: "The user smacks the item out of the target's hand." },
    "Land's Wrath": { type: 'Ground', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "All nearby foes are pulled into the land, which is feeling wrathful." },
@@ -264,6 +268,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Light Screen": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user creates a barrier that protects its side from special attacks." },
    "Light of Ruin": { type: 'Fairy', attackKey: 'spAttack', power: 1.6, accuracy: 0.9, flavor: "The power of the Eternal Flower is used to deal massive damage. The user takes damage too." },
    "Liquidation": { type: 'Water', attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "A watery tackle strikes the target, which might lower its defense." },
+   "Lovely Kiss": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 0.75, flavor: "The user kisses the target and causes them to fall asleep." },
    "Low Sweep": { type: 'Fighting', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user strikes at the target's feet, lowering their speed." },
    "Lucky Chant": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user enchants themselves to prevent critical hits from landing." },
    "Luster Purge": { type: 'Psychic', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "The user emits a bright light. It has a chance to lower the target's special defense." },
@@ -484,12 +489,14 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Trick-or-Treat": { type: 'Ghost', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is hit by a strange force and becomes Ghost-type." },
    "Trick Room": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user causes the battlefield to warp, making slow fast and vice versa." },
    "Triple Kick": { type: 'Fighting', attackKey: 'attack', power: 1.11, accuracy: 1, flavor: "The user strikes at the target with each of its three legs." },
+   "Twineedle": { type: 'Bug', attackKey: 'attack', power: 0.7, accuracy: 1, flavor: "The user stabs twice with spikes. The target may be poisoned." },
    "Uproar": { type: 'Normal', attackKey: 'spAttack', power: 0.5, accuracy: 1, flavor: "The user screeches so loud that even those sleeping awaken. Their special attack raises with each use." },
    "Vacuum Wave": { type: 'Fighting', attackKey: 'spAttack', power: 0.6, accuracy: 1, flavor: "The user strikes quickly with a burst of kinetic energy." },
    "V-create": { type: 'Fire', attackKey: 'attack', power: 2, accuracy: 0.95, flavor: "The user tackles with a fiery burst of devastating power. Their defenses drop afterwards." },
-   "Venom Drench": { type: 'Poison', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user spits up an acid that the target does not like. Their attacks drop." },
+   "Venom Drench": { type: 'Poison', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user spits up an acid that the target does not like. Both attack stats and speed drop." },
    "Venoshock": { type: 'Poison', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user spits up a special poison. The damage doubles if the target is already poisoned." },
    "Vine Whip": { type: 'Grass', attackKey: 'attack', power: 0.65, accuracy: 1, flavor: "The user lashes out with vines from the ground." },
+   "Vital Throw": { type: 'Fighting', attackKey: 'attack', power: 0.9, accuracy: Infinity, flavor: "The user attacks last, but never misses." },
    "Volt Tackle": { type: 'Electric', attackKey: 'attack', power: 1.35, accuracy: 1, flavor: "The user charges up their body and then recklessly hits the target. Both take damage." },
    "X-Scissor": { type: 'Bug', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The target is struck by two sharp blades." },
    "Wake-Up Slap": { type: 'Fighting', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The target is smacked hard. If they are asleep they'll awaken." },
@@ -610,10 +617,12 @@ export const SupportMoves: MoveId[] = [
    "Ingrain",
    "Ion Deluge",
    "Iron Defense",
+   "Kinesis",
    "King's Shield",
    "Laser Focus",
    "Leech Seed",
    "Light Screen",
+   "Lovely Kiss",
    "Lucky Chant",
    "Magic Room",
    "Magnet Rise",
@@ -721,6 +730,7 @@ export type MoveId =
   "Aqua Ring" |
   "Aqua Jet" |
   "Aqua Tail" |
+  "Arm Thrust" |
   "Aromatherapy" |
   "Aromatic Mist" |
   "Astonish" |
@@ -731,6 +741,7 @@ export type MoveId =
   "Autotomize" |
   "Avalanche" |
   "Baby-Doll Eyes" |
+  "Barrage" |
   "Barrier" |
   "Belch" |
   "Belly Drum" |
@@ -767,6 +778,7 @@ export type MoveId =
   "Charm" |
   "Chatter" |
   "Chip Away" |
+  "Clamp" |
   "Clear Smog" |
   "Close Combat" |
   "Coil" |
@@ -948,6 +960,7 @@ export type MoveId =
   "Iron Tail" |
   "Judgment" |
   "Karate Chop" |
+  "Kinesis" |
   "King's Shield" |
   "Knock Off" |
   "Land's Wrath" |
@@ -962,6 +975,7 @@ export type MoveId =
   "Light Screen" |
   "Light of Ruin" |
   "Liquidation" |
+  "Lovely Kiss" |
   "Low Sweep" |
   "Lucky Chant" |
   "Luster Purge" |
@@ -1187,12 +1201,14 @@ export type MoveId =
   "Trick-or-Treat" |
   "Trick Room" |
   "Triple Kick" |
+  "Twineedle" |
   "Uproar" |
   "Vacuum Wave" |
   "V-create" |
   "Venom Drench" |
   "Venoshock" |
   "Vine Whip" |
+  "Vital Throw" |
   "Volt Tackle" |
   "X-Scissor" |
   "Wake-Up Slap" |
