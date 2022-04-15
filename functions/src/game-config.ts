@@ -39,8 +39,8 @@ export type EncounterType = 'throw' | 'daycare' | 'masuda' | 'dowsing' | 'farm'
 export const shinyRate = (type: EncounterType, hiddenItemsFound: string[]) => {
   const rateMap: {[t in EncounterType]: number} = {
     throw: 1024,
-    daycare: 512,
-    masuda: 256, // Public daycare, like Masuda method.
+    daycare: 128,
+    masuda: 64, // Public daycare, like Masuda method.
     dowsing: 256,
     farm: 512,
   }
