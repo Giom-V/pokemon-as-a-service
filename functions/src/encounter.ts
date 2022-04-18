@@ -599,6 +599,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(Potw(P.Floette, {form: 'yellow'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location?.flower === 'yellow'}, p))
   list.push(...addIf(P.Dedenne, {gate: CATCH_CHARM_BW, item: ['ampharosite']}, p))
   list.push(...addIf(P.Helioptile, {gate: CATCH_CHARM_BW, item: ['manectricite']}, p))
+  list.push(...addIf(P.Skrelp, {gate: CATCH_CHARM_BW, item: ['gyaradosite', 'charizarditey']}, p))
 
   return {
     shinyMultipler: 1,
@@ -791,6 +792,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Greninja, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
   list.push(...addIf(P.Doublade, {gate: CATCH_CHARM_BW, item: ['gengarite']}, p))
   list.push(...addIf(P.Klefki, {gate: CATCH_CHARM_BW, item: ['mawileite']}, p))
+  list.push(...addIf(P.Dragalge, {gate: CATCH_CHARM_BW, item: ['gyaradosite', 'charizarditey']}, p))
 
   return {
     shinyMultipler: 1,

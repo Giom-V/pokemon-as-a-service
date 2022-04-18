@@ -1377,9 +1377,9 @@ export const Aegislash = 681
 // 689 potw-689
 // undefined
 // 690 potw-690
-// undefined
+export const Skrelp = 690
 // 691 potw-691
-// undefined
+export const Dragalge = 691
 // 692 potw-692
 // undefined
 // 693 potw-693
