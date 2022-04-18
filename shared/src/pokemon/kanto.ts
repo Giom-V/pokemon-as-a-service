@@ -505,6 +505,10 @@ export const kantoBuilder = {
     release: 'ultraball',
     shiny: 'WILD',
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
+    mega: {
+      attack: 150, defense: 40, spAttack: 15, spDefense: 80, speed: 145,
+      move: ['X-Scissor', 'Poison Jab']
+    }
   }),
   "potw-016": ensurePkmnBuilder({
     "hp": 40,
@@ -604,6 +608,10 @@ export const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
     shiny: 'WILD',
+    mega: {
+      attack: 80, defense: 80, spAttack: 135, spDefense: 80, speed: 121,
+      move: ['Hurricane', 'Razor Wind'],
+    }
   }),
   "potw-019": ensurePkmnBuilder({
     "speed": 72,
@@ -2644,6 +2652,7 @@ export const kantoBuilder = {
       ['Shadow Ball'],
       ['Scald', 'Reflect'],
       ['Signal Beam', 'Yawn'],
+      ['Bubble', 'Blizzard', 'Recycle'],
     ],
     "spDefense": 40,
     "spAttack": 40,
@@ -2682,6 +2691,7 @@ export const kantoBuilder = {
       ['Shadow Ball'],
       ['Scald', 'Focus Blast', 'Iron Defense'],
       ['Signal Beam', 'Yawn'],
+      ['Surf', 'Blizzard', 'Recycle'],
     ],
     "spAttack": 100,
     "spDefense": 80,
@@ -2783,6 +2793,7 @@ export const kantoBuilder = {
       ['Knock Off'],
       ['Quick Attack', 'Brave Bird', 'Leaf Blade', 'Swords Dance'],
       ['Throat Chop', 'Feather Dance'],
+      ['Air Cutter', 'Swift', 'Razor Leaf', 'Roost'],
     ],
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],

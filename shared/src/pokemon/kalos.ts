@@ -769,7 +769,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-690': ensurePkmnBuilder({
     species: 'Skrelp', type1: 'Poison', type2: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -802,7 +802,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Confide', 'Venom Drench', 
   ]
 
-  }),
+  }),/*
   'potw-692': ensurePkmnBuilder({
     species: 'Clauncher', type1: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',

@@ -1845,6 +1845,7 @@ export const sinnohBuilder = {
       ['Silver Wind', 'Aqua Ring'],
       ['Bounce', 'Soak'],
       ['Signal Beam', 'Sweet Kiss'],
+      ['Air Cutter', 'Surf', 'Safeguard'],
     ],
   }),
   'potw-457': ensurePkmnBuilder({
@@ -1868,6 +1869,7 @@ export const sinnohBuilder = {
       ['Silver Wind', 'Aqua Ring'],
       ['Bounce', 'Soak'],
       ['Signal Beam', 'Sweet Kiss'],
+      ['Air Cutter', 'Surf', 'Safeguard'],
     ],
   }),
   'potw-458': ensurePkmnBuilder({
