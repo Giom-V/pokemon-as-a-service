@@ -160,22 +160,23 @@ async function syncBadgesToSheet(auth) {
         ldapList.add('potw-dex-unova')
       }
       // TODO: what is the performance hit of running each of these in sequence?
-      if (registerShinyRegion(regions[1])({ pokemon } as Requirements) === regions[1].total) {
-        ldapList.add('potw-shiny-kanto')
+      if (pokemon) {
+        if (registerShinyRegion(regions[1])({ pokemon } as Requirements) === regions[1].total) {
+          ldapList.add('potw-shiny-kanto')
+        }
+        if (registerShinyRegion(regions[2])({ pokemon } as Requirements) === regions[2].total) {
+          ldapList.add('potw-shiny-johto')
+        }
+        if (registerShinyRegion(regions[3])({ pokemon } as Requirements) === regions[3].total) {
+          ldapList.add('potw-shiny-hoenn')
+        }
+        if (registerShinyRegion(regions[4])({ pokemon } as Requirements) === regions[4].total) {
+          ldapList.add('potw-shiny-sinnoh')
+        }
+        if (registerShinyRegion(regions[5])({ pokemon } as Requirements) === regions[5].total) {
+          ldapList.add('potw-shiny-unova')
+        }
       }
-      if (registerShinyRegion(regions[2])({ pokemon } as Requirements) === regions[2].total) {
-        ldapList.add('potw-shiny-johto')
-      }
-      if (registerShinyRegion(regions[3])({ pokemon } as Requirements) === regions[3].total) {
-        ldapList.add('potw-shiny-hoenn')
-      }
-      if (registerShinyRegion(regions[4])({ pokemon } as Requirements) === regions[4].total) {
-        ldapList.add('potw-shiny-sinnoh')
-      }
-      if (registerShinyRegion(regions[5])({ pokemon } as Requirements) === regions[5].total) {
-        ldapList.add('potw-shiny-unova')
-      }
-
       // Each cell cannot be more than 50K chars (5000 Pkmn?)
       csv.push([
         timestamp.toISOString(),
