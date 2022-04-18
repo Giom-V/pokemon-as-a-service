@@ -1,5 +1,7 @@
 import test from 'ava'
+import { ITEMS } from '../items-list'
 import { Potw } from '../badge2'
+import { Item, MegaStone } from '../items-list'
 import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 import { getValidBadges } from '../valid-badges'
@@ -131,4 +133,18 @@ test('Dex evolutions', t => {
   t.deepEqual(Pkmn.getAllEvolutions(P.Wurmple),
     [P.Silcoon, P.Cascoon]
   )
+})
+
+test('Every Mega Evolution has Mega Stats', t => {
+  for (const value of (Object.values(ITEMS) as Item[])) {
+    if (value.category !== 'megastone') {
+      continue
+    }
+    const {badge} = value as MegaStone
+    const db = Pkmn.get(badge)
+    if (!db.mega && !db.megax) {
+      t.fail(`${db.species}/${badge} has no mega stats`)
+    }
+  }
+  t.pass()
 })

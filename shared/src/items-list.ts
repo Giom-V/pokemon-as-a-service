@@ -67,6 +67,10 @@ export interface Berry extends Item {
   }
 }
 
+export interface MegaStone extends Item {
+  badge: BadgeId
+}
+
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
   'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone' | 'fossil'
 
@@ -2321,12 +2325,13 @@ const ITEMS_KEY: ItemList = {
   },
 }
 
-function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): Item {
+function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
   const pkmn = get(badge)!
   return {
     label: `${pkmn.species}ite${xy}`, category: 'megastone',
     description: `An odd stone which draws out the power of ${pkmn.species}.`,
     battle: true, daycare: false, buy: 0, sell: 0,
+    badge,
   }
 }
 

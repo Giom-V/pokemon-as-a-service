@@ -397,7 +397,7 @@ export type ItemId =
   'tm-Nuzzle' |
   'tm-Play Rough' |
   'tm-Psyshock' |
-  'tm-Glaciate' |
+  'tm-Freeze-Dry' |
   'tm-Spark' |
   'tm-Giga Impact' |
   'tm-Dragon Rage' |
@@ -1030,7 +1030,7 @@ export type TmTrId =
   'tm-Nuzzle' |
   'tm-Play Rough' |
   'tm-Psyshock' |
-  'tm-Glaciate' |
+  'tm-Freeze-Dry' |
   'tm-Spark' |
   'tm-Giga Impact' |
   'tm-Dragon Rage' |
