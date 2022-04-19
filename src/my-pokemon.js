@@ -50,11 +50,12 @@ class MyPokemon extends PolymerElement {
       </style>
 
       <collapsible-card>
-        This web app is getting a major rewrite. Check out
+        This web app has been redesigned. Check out
         <a href="https://next-pokemon-of-the-week.firebaseapp.com/">
           the new version
         </a>.
-        It will become the default in the next week.
+        While this version will continue to see maintenance, it will not
+        see new features or minor bug fixes.
       </collapsible-card>
 
       <collapsible-card>
