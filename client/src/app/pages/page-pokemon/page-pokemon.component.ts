@@ -33,6 +33,7 @@ export class PagePokemonComponent {
   exec = {
     applyTags: false
   }
+  locationBroken = false
 
   get isHome() {
     return ['/', ''].includes(window.location.pathname)
@@ -53,6 +54,10 @@ export class PagePokemonComponent {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.enableTag = user.settings.flagTag
+        // This should never happen, but it might.
+        // The lack of a location may cause NPEs throughout the app.
+        // This can be added manually.
+        this.locationBroken = user.location === undefined
       }
     })
   }

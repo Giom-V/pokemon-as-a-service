@@ -163,12 +163,13 @@
 
     <mat-tab *ngIf="unlocked.daycare" label="Day Care">
       <p>
-        Day Care:
+        <strong>Egg Groups:</strong>
+        <span *ngFor="let item of eggGroup">
+          {{item}}
+        </span>
       </p>
-      <span *ngFor="let item of eggGroup">
-        {{item}}
-      </span>
       <br><br>
+      <strong>Egg Species</strong>
       <span *ngFor="let item of eggBase">
         <sprite-pokemon badge="{{item}}">
         </sprite-pokemon>
