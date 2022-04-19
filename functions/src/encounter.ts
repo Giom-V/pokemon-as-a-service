@@ -1,7 +1,7 @@
 import { Users } from './db-types'
 import { timeOfDay } from './location.utils'
 import { TeamsBadge, MATCH_REQS, Potw } from '../../shared/src/badge2'
-import { RED_ORB, BLUE_ORB } from '../../shared/src/legendary-quests'
+import { RED_ORB, BLUE_ORB, FriendSafari } from '../../shared/src/legendary-quests'
 import { season, Location, WeatherType, TerrainType, RegionType } from '../../shared/src/locations-list'
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc, PokemonGender } from '../../shared/src/pokemon/types'
@@ -20,6 +20,8 @@ import {getAllPokemon, inflate, TPokemon} from '../../shared/src/badge-inflate'
 import { Pokemon, Badge } from '../../shared/src/badge3'
 import { Azelf, Mesprit, Pichu, Uxie } from '../../shared/src/type-pokemon-ids'
 import { ITEMS } from '../../shared/src/items-list'
+import { ThrowMode } from './collection'
+import { FriendSafariMap } from '../../shared/src/friend-safari'
 
 function setGender(id: BadgeId, gender: PokemonGender) {
   const badge = new TeamsBadge(id);
@@ -432,6 +434,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Sunkern, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Sunkern, {event: 'AUTUMN', count: 20}, p))
   list.push(...addIf(P.Quagsire, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  // TODO Unown Report logic goes here!
+  // list.push(...addIf(Potw(P.Unown, {form: 'a'}), {gate: CATCH_CHARM_RBY, item: ['unownreport'], other: p.location.unown}, p))
   list.push(...addIf(P.Gligar, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Granbull, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Sneasel, {gate: CATCH_CHARM_RBY, count: 1}, p))
@@ -460,6 +464,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Loudred, {gate: CATCH_CHARM_GSC, terrain: 'Urban'}, p))
   list.push(...addIf(P.Meditite, {gate: CATCH_CHARM_GSC, region: 'Asia'}, p))
   list.push(...addIf(P.Nosepass, {gate: CATCH_CHARM_GSC, region: 'Pacific Islands'}, p))
+  list.push(...addIf(P.Sableye, {gate: CATCH_CHARM_GSC, weather: 'Fog', other: time === 'Night'}, p))
+  list.push(...addIf(P.Mawile, {gate: CATCH_CHARM_GSC, weather: 'Fog', other: time === 'Day'}, p))
   list.push(...addIf(P.Lairon, {gate: CATCH_CHARM_GSC, terrain: 'Mountain'}, p))
   list.push(...addIf(P.Manectric, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm', terrain: 'Rural'}, p))
   list.push(...addIf(P.Plusle, {gate: CATCH_CHARM_GSC, region: 'North America'}, p))
@@ -677,6 +683,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Wobbuffet, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Girafarig, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Forretress, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Heracross, {gate: CATCH_CHARM_RBY, terrain: 'Gardens', other: time === 'Day'}, p))
   list.push(...addIf(P.Ursaring, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Octillery, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Delibird, {gate: CATCH_CHARM_RBY, other: nowSeason === 'Winter'}, p))
@@ -1289,6 +1296,66 @@ const ENCOUNTERS_DREAM = (user: Users.Doc, now: Date, location?: Location, forma
   }
 }
 
+const ENCOUNTERS_BACKLOT = (user: Users.Doc, now: Date, location?: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const extraPokemon = (() => {
+    const day = new Date().getDate()
+    const extraList = [
+      P.Clefairy,
+      P.Jigglypuff,
+      P.Meowth,
+      P.Chansey,
+      P.Ditto,
+      P.Eevee,
+      P.Cleffa,
+      P.Igglybuff,
+      P.Marill,
+      P.Azurill,
+      P.Plusle,
+      P.Minun,
+      P.Castform,
+      P.Bonsly,
+      P.Mime_Jr,
+      P.Happiny,
+    ] as BadgeId[]
+    // This largely works out to 2 a month
+    // But Happiny is only once
+    // Mime_Jr is only once every other month
+    return extraList[day % extraList.length]
+  })()
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Roselia, {count: 2}, p))
+  list.push(...addIf(P.Pichu, {count: 2}, p))
+  list.push(...addIf(P.Pikachu, {count: 2}, p))
+  list.push(...addIf(P.Kricketot, {count: 2}, p))
+  list.push(...addIf(P.Staravia, {count: 2}, p))
+  list.push(...addIf(extraPokemon, {count: 3}, p))
+  return {
+    list,
+    shinyMultipler: 1.5,
+    guaranteedItem: nop,
+  }
+}
+
+const ENCOUNTER_FRIENDSAFARI = (user: Users.Doc, now: Date, location?: Location, format: EncounterParamFormat = 'List', params: Record<string, string> = {}) => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+
+  const {friendSafari} = params
+  const list: BadgeId[] = []
+
+  for (const safari of friendSafari) {
+    for (const pkmn of FriendSafariMap[safari]) {
+      list.push(...addIf(pkmn, {count: 1}, p))
+    }
+  }
+
+  return {
+    list,
+    shinyMultipler: 1.5,
+    guaranteedItem: nop,
+  }
+}
+
 const ENCOUNTERS_NONE = () => {
   return {
     shinyMultipler: 0,
@@ -1298,25 +1365,25 @@ const ENCOUNTERS_NONE = () => {
 }
 
 function fromDatabase(gift: ItemId) {
-    return [
-      ...fromRegion(Pkmn.kanto, gift),
-      ...fromRegion(Pkmn.johto, gift),
-      ...fromRegion(Pkmn.hoenn, gift),
-      ...fromRegion(Pkmn.sinnoh, gift),
-      ...fromRegion(Pkmn.unova, gift),
-    ]
-  }
+  return [
+    ...fromRegion(Pkmn.kanto, gift),
+    ...fromRegion(Pkmn.johto, gift),
+    ...fromRegion(Pkmn.hoenn, gift),
+    ...fromRegion(Pkmn.sinnoh, gift),
+    ...fromRegion(Pkmn.unova, gift),
+  ]
+}
   
-  function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, gift: ItemId) {
-    const ids: string[] = []
-    const entries = Object.entries(region)
-    entries.forEach(value => {
-      const [key, pokemon] = value
-      if (pokemon!.release === gift) {
-        ids.push(key)
-      }
-    })
-    return ids
+function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, gift: ItemId) {
+  const ids: string[] = []
+  const entries = Object.entries(region)
+  entries.forEach(value => {
+    const [key, pokemon] = value
+    if (pokemon!.release === gift) {
+      ids.push(key)
+    }
+  })
+  return ids
 }
 
 // repeatball: Don't allow just _any_ Pokémon to be recaught
@@ -1330,14 +1397,18 @@ const invalidList = [
   P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
 ]
 
+type EncounterKey = PokeballId | ThrowMode
+
 type EncounterTable = {
-  [key in PokeballId]: (user: Users.Doc, time: Date, location?: Location) => Encounter;
+  [key in EncounterKey]: (user: Users.Doc, time: Date, location: Location,
+      format: EncounterParamFormat, params: Record<string, string>) => Encounter;
 };
 
 interface Encounter {
   shinyMultipler: number
   list: BadgeId[]
-  guaranteedItem: (species: string, time: Date, location: Location, user: Users.Doc) => (ItemId | string)
+  guaranteedItem: (species: string, time: Date, location: Location,
+      user: Users.Doc) => (ItemId | string)
 }
 
 export const ENCOUNTERS: EncounterTable = {
@@ -1399,6 +1470,9 @@ export const ENCOUNTERS: EncounterTable = {
   wingball: ENCOUNTERS_NONE,
   jetball: ENCOUNTERS_NONE,
   originball: ENCOUNTERS_NONE,
+  // ThrowMode encounters
+  MrBacklot: ENCOUNTERS_BACKLOT,
+  FriendSafari: ENCOUNTER_FRIENDSAFARI,
 }
 
 // 5% chance of finding an item

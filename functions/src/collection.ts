@@ -88,21 +88,44 @@ export const hatch = functions.https.onCall(async (data, context) => {
   })
 });
 
-interface FunctionThrowData {
+export type ThrowMode = 'FriendSafari' | 'MrBacklot'
+
+interface ThrowParams {
   pokeball: PokeballId
   duplicates: boolean
   /**
    * Location ID to move locations in the throw script
    */
   locationId?: LocationId
+  /**
+   * The encounter pool you are throwing into.
+   */
+  mode?: ThrowMode
+  /**
+   * If mode == 'FriendSafari', then the safaris being used correspond to
+   * valid friendSafari field in user doc.
+   */
+  friendSafari?: string
 }
-exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
+exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
   const userId = context.auth!.uid
-  const {pokeball, duplicates, locationId} = data
+  const {pokeball, duplicates, locationId, mode, friendSafari} = data
   await gameConfigLoad()
   let items;
   // Get encounter table
-  const group = ENCOUNTERS[pokeball]
+  const group = (() => {
+    if (mode === 'MrBacklot') {
+      // TODO Verify we have unlock
+      // TODO verify ball being used
+      // return ENCOUNTERS.MrBacklot
+    }
+    if (mode === 'FriendSafari') {
+      // TODO Verify we have unlock
+      // TODO verify ball being used
+      // TODO: Verify `friendSafari` is valid against user
+    }
+    return ENCOUNTERS[pokeball] // Default encounter.
+  })()
   if (!group) {
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokémon ${pokeball} is invalid`);
@@ -142,7 +165,9 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     })()
     const now = new Date()
     try {
-      const encounter = group(user, now, location)
+      const encounter = group(user, now, location, 'List', {
+        friendSafari: friendSafari ? friendSafari : '',
+      })
       const availablePokemon = deduplicate(encounter, user.pokemon, duplicates)
   
       if (availablePokemon.length === 0) {
@@ -277,6 +302,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
 
       // Souvenirs logic
+      // TODO Some sort of data structure for these.
       if (user.lastLocations) {
         if (!user.lastLocations.includes(user.location)) {
           // Update user locations
