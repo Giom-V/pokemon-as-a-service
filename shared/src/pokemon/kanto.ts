@@ -3867,8 +3867,7 @@ export const kantoBuilder = {
     shiny: 'WILD',
     mega: {
       attack: 125, defense: 100, spAttack: 60, spDefense: 100, speed: 100,
-      // move: ['Mega Kick']
-      move: ['Tackle']
+      move: ['Mega Kick']
     },
   }),
   "potw-116": ensurePkmnBuilder({

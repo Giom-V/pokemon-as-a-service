@@ -282,6 +282,8 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Mat Block": { type: 'Fighting', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user throws up a mat. Damaging moves will not do anything." },
    "Megahorn": { type: 'Bug', attackKey: 'attack', power: 1.4, accuracy: 0.85, flavor: "The user rams the target using its horn." },
    "Mega Drain": { type: 'Grass', attackKey: 'spAttack', power: 0.6, accuracy: 1, flavor: "The user drains the target of its energy." },
+   "Mega Kick": { type: 'Normal', attackKey: 'attack', power: 1.4, accuracy: 0.7, flavor: "The target is hit by a kick with lots of energy." },
+   "Mega Punch": { type: 'Normal', attackKey: 'attack', power: 1, accuracy: 0.85, flavor: "The target is hit by a punch with lots of energy." },
    "Metal Burst": { type: 'Steel', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user retaliates based on the last damage done to it." },
    "Metal Claw": { type: 'Steel', attackKey: 'attack', power: 1, accuracy: 0.95, flavor: "The user slashes its claws at the target. Their attack might rise." },
    "Metal Sound": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: 0.85, flavor: "The user makes a loud screech. The target's special defense drops." },
@@ -989,6 +991,8 @@ export type MoveId =
   "Mat Block" |
   "Megahorn" |
   "Mega Drain" |
+  "Mega Kick" |
+  "Mega Punch" |
   "Metal Burst" |
   "Metal Claw" |
   "Metal Sound" |

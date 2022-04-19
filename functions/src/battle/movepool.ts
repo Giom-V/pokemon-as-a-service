@@ -4285,6 +4285,20 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Mega Kick': {
+    name: 'Mega Kick', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.4, criticalHit: 1, accuracy: 0.7,
+    flavor: 'The target is hit by a kick with lots of energy.',
+    aoe: 'Single Opponent', contact: true,
+  },
+  'Mega Punch': {
+    name: 'Mega Punch', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, criticalHit: 1, accuracy: 0.85,
+    flavor: 'The target is hit by a punch with lots of energy.',
+    aoe: 'Single Opponent', contact: true,
+  },
   'Metal Burst': {
     name: 'Metal Burst',
     accuracy: 1,
