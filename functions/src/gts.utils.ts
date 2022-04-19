@@ -268,11 +268,10 @@ export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: Badg
 }
 
 export const trainerVerify = (user: Users.Doc, species: PokemonId, item?: ItemId) => {
-  const pokemon = getAllPokemon(user)
-  const b3Pokemon = pokemon.map(p => Badge.fromLegacy(p).toString())
-  const searchBadge = new Badge(species).toString()
-  if (!Badge.match(searchBadge, b3Pokemon, MATCH_EXACT).match) {
-    throw new Error(`Trainer does not have exact Pokémon ${species}`)
+  const b3Pokemon = Object.keys(user.pokemon) as PokemonId[]
+  const searchBadge = new Badge(species)
+  if (!Badge.match(searchBadge.toString(), b3Pokemon, MATCH_EXACT).match) {
+    throw new Error(`[G-M] Trainer ${user.ldap} does not have exact Pokémon ${searchBadge.toSimple()}/${species}`)
   }
   if (item !== undefined && item !== null) {
     if (!hasItem(user, item)) {

@@ -325,7 +325,7 @@ exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, contex
 
       if (!hasPokemonFuzzy(user, speciesId.toString())) {
         throw new functions.https.HttpsError('invalid-argument',
-          `User does not have Pokémon ${speciesId}`)
+          `[G-HPF] User ${user.ldap} does not have Pokémon ${speciesId.toSimple()}/${speciesId.toString()}`)
       }
 
       if (heldItem) {

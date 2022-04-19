@@ -125,7 +125,7 @@ export const trade_offer = functions.https.onCall(async (data: TradeOfferParams,
   const user = userDoc.data() as Users.Doc
   if (!hasPokemonFuzzy(user, badge.toString())) {
     throw new functions.https.HttpsError('failed-precondition',
-      `You do not have species ${species}`)
+      `[T-HPF] You do not have species ${badge.toSimple()}/${badge.toString()}`)
   }
 
   if (item) {
