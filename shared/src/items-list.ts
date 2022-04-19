@@ -1742,8 +1742,9 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Dual Chop')]: genTm(58, 'Dual Chop', {
     buy: 0, sell: 20,
   }),
-  [TX('tm', 'Petal Blizzard')]: genTm(59, 'Petal Blizzard', {
-    buy: 0, sell: 15,
+  [TX('tm', 'Double Hit')]: genTm(59, 'Double Hit', {
+    buy: 0, sell: 10,
+    functional: true,
   }),
   [TX('tm', 'Rock Blast')]: genTm(60, 'Rock Blast', {
     buy: 0, sell: 15,
@@ -1778,6 +1779,14 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Giga Impact')]: genTm(70, 'Giga Impact', {
     buy: 0, sell: 15,
   }),
+  // Placeholder for Gen 7
+  // 71 - Normal
+  // 72 - Water
+  // 73 - Fire
+  // 74 - Grass
+  // 75 - Electric
+  // 76 - Ghost
+  // 77 - Dragon
   [TX('tm', 'Dragon Rage')]: genTm(78, 'Dragon Rage', {
     buy: 20, sell: 10,
   }),
@@ -1787,16 +1796,24 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Dazzling Gleam')]: genTm(80, 'Dazzling Gleam', {
     buy: 20, sell: 10,
   }),
-  [TX('tm', 'Double Hit')]: genTm(81, 'Double Hit', {
-    buy: 0, sell: 10,
-    functional: true,
-  }),
+  // Placeholder for Gen 8
+  // 81 - Grass
+  // 82 - Water
+  // 83 - Fire
+  // 84 - Fighting
+  // 85 - Fairy
+  // 86 - Rock
+  // 87 - Dark
+  // 88 - Dragon
+  // 89 - Ghost*
+  // 90 - Ice*
   [TX('tm', 'Dark Pulse')]: genTm(89, 'Dark Pulse', {
     buy: 20, sell: 10,
   }),
   [TX('tm', 'Nature Power')]: genTm(90, 'Nature Power', {
     buy: 20, sell: 10,
   }),
+  // Gen 9 may fit in here.
   [TX('tm', 'Secret Power')]: genTm(91, 'Secret Power', {
     buy: 20, sell: 10,
   }),
@@ -1824,14 +1841,27 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     functional: true,
   }),
+  // [TX('tm', 'Relic Song')]: genTm(99, 'Dragon Ascent', {
+  //   buy: 0, sell: 15,
+  //   functional: true,
+  // }),
   [TX('tm', 'Surf')]: genTm(100, 'Surf', {
     buy: 20, sell: 10,
   }),
-  /// Cut
-  /// Strength
-  /// Rock Smash
-  /// Rock Climb
-  /// Dragon Ascent
+  /*
+  [TX('tm', 'Cut')]: genTm(101, 'Cut', {
+    buy: 20, sell: 10,
+  }),
+  [TX('tm', 'Strength')]: genTm(102, 'Strength', {
+    buy: 20, sell: 10,
+  }),
+  [TX('tm', 'Rock Smash')]: genTm(103, 'Rock Smash', {
+    buy: 20, sell: 10,
+  }),
+  [TX('tm', 'Rock Climb')]: genTm(104, 'Rock Climb', {
+    buy: 20, sell: 10,
+  }),
+  */
 }
 
 const ITEMS_TRS: ItemList = {
@@ -2156,6 +2186,7 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Speed Swap')]: genTr(98, 'Grass Whistle',{
     buy: 0, sell: 5,
   }),
+  // Gen 8 moves
   [TX('tr', 'Life Dew')]: genTr(99, 'Grass Whistle',{
     buy: 0, sell: 5,
   }),*/

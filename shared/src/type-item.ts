@@ -389,11 +389,12 @@ export type ItemId =
   'tm-Sky Drop' |
   'tm-Frost Breath' |
   'tm-Dual Chop' |
-  'tm-Petal Blizzard' |
+  'tm-Double Hit' |
   'tm-Rock Blast' |
   'tm-Infestation' |
   'tm-Head Smash' |
   'tm-Power-Up Punch' |
+  'tm-Petal Blizzard' |
   'tm-Nuzzle' |
   'tm-Play Rough' |
   'tm-Psyshock' |
@@ -403,7 +404,6 @@ export type ItemId =
   'tm-Dragon Rage' |
   'tm-Fly' |
   'tm-Dazzling Gleam' |
-  'tm-Double Hit' |
   'tm-Dark Pulse' |
   'tm-Nature Power' |
   'tm-Secret Power' |
@@ -1022,11 +1022,12 @@ export type TmTrId =
   'tm-Sky Drop' |
   'tm-Frost Breath' |
   'tm-Dual Chop' |
-  'tm-Petal Blizzard' |
+  'tm-Double Hit' |
   'tm-Rock Blast' |
   'tm-Infestation' |
   'tm-Head Smash' |
   'tm-Power-Up Punch' |
+  'tm-Petal Blizzard' |
   'tm-Nuzzle' |
   'tm-Play Rough' |
   'tm-Psyshock' |
@@ -1036,7 +1037,6 @@ export type TmTrId =
   'tm-Dragon Rage' |
   'tm-Fly' |
   'tm-Dazzling Gleam' |
-  'tm-Double Hit' |
   'tm-Dark Pulse' |
   'tm-Nature Power' |
   'tm-Secret Power' |
