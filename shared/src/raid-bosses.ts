@@ -600,9 +600,9 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
       species: Potw(P.Mightyena, {var: 2})
     }],
     4: [{
-      species: Potw(P.Camerupt, {var: 2})
+      species: Potw(P.Camerupt, {var: 4})
     }, {
-      species: Potw(P.Mightyena, {var: 4})
+      species: Potw(P.Mightyena, {var: 2})
     }],
   },
   Desert: {
