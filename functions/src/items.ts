@@ -74,6 +74,10 @@ interface UseItemRequest {
 export const use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth!.uid
   const {item, target, hours} = data
+  if (data.target.startsWith('potw')) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `You cannot send legacy badge ID ${data.target}.`)
+  }
   const targetBadge = target.startsWith('potw-') ? Badge.fromLegacy(target) : new Badge(target);
   console.log(`Use ${item} on ${target} at ${hours} hours`)
 
@@ -91,7 +95,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
 
     if (!hasPokemon(user, targetBadge.toString())) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You do not have ${targetBadge.toString()}`)
+        `You do not have ${targetBadge.toString()} via ${data.target}`)
     }
 
     if (!hasItem(user, item)) {
