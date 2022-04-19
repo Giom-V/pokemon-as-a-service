@@ -8,13 +8,18 @@ import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Badge } from '../../../../shared/src/badge3';
+import { datastore } from '../../../../shared/src/pokemon';
+import { babyProduced } from '../../../../shared/src/breeding-club';
 import { PokemonEntries } from '../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../shared/src/pokemon/types';
-import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, POKEDOLL } from '../../../../shared/src/quests';
+import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, COMMUNITY_ACHIEVEMENTS, LEGENDARY_ITEM_QUESTS, ONEP_ACHIEVEMENTS, POKEDOLL } from '../../../../shared/src/quests';
+import { ACTIVE_RESEARCH } from '../../../../shared/src/research';
 import { Users } from '../../../../shared/src/server-types';
+import { Swarms } from '../../../../shared/src/swarms';
 import { ManagerService } from '../dialogs/manager.service';
 import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
+import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from '../../../../shared/src/raid-bosses';
 
 interface Gate {
   kanto: boolean
@@ -65,6 +70,22 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     /* For scripting convenience */
     window['firebase'] = this.firebase
     window['badge'] = Badge
+    window['Badge'] = Badge
+    window['Swarms'] = Swarms
+    window['babyProduced'] = babyProduced
+    window['ACTIVE_RESEARCH'] = ACTIVE_RESEARCH
+    window['datastore'] = datastore
+    window['LEGENDARY_ITEM_QUESTS'] = LEGENDARY_ITEM_QUESTS
+    window['ONEP_ACHIEVEMENTS'] = ONEP_ACHIEVEMENTS
+    window['COMMUNITY_ACHIEVEMENTS'] = COMMUNITY_ACHIEVEMENTS
+    window['bosses'] = {
+      regionBoss: regionBoss,
+      terrainBoss: terrainBoss,
+      standardBosses: standardBosses,
+      forecastBoss: forecastBoss,
+      timeBoss: timeBoss,
+      
+    }
     this.firebase.init()
     this.firebase.subscribeUser(user => {
       if (user) {
