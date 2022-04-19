@@ -139,8 +139,6 @@ export class PageRaidComponent implements OnInit {
   joinedRaids: ListedRaid[] = []
   publicRaids: ListedRaid[] = []
 
-  passPrice?: number
-  passCount?: number
   passDebt?: number
   wishingpiece?: number
   needToBuyRaidPass = false
@@ -207,6 +205,15 @@ export class PageRaidComponent implements OnInit {
   get wishingPieces() {
     if (!this.user) return -1
     return this.user.items['wishingpiece'].toLocaleString()
+  }
+
+  get passPrice() {
+    return raidBattleSettings[this.rating || 1].cost
+  }
+
+  get passCount() {
+    if (!this.user.items) return -1
+    return ('raidpass' in this.user.items) ? this.user.items['raidpass'] : 5
   }
 
   get passCountStr() {
@@ -620,8 +627,6 @@ export class PageRaidComponent implements OnInit {
 
   handlePasses() {
     if (!this.items) return
-    this.passPrice = raidBattleSettings[this.rating].cost
-    this.passCount = ('raidpass' in this.user.items) ? this.user.items['raidpass'] : 5
     this.passDebt = this.passPrice - this.passCount
     this.wishingpiece = this.user.items['wishingpiece'] || 0
     this.needToBuyRaidPass = this.passPrice > this.passCount
