@@ -46,7 +46,7 @@ test('Gatekeeping Sinnoh', t => {
   }
   const now = new Date()
   const location = Globe['US-CMH'] // Columbus is Forest
-  const {list} = common(userDoc, now, location)
+  const {list} = common(userDoc, now, location, 'List', {})
   t.false(list.includes('potw-399' as BadgeId)) // Bidoof
 })
 
@@ -64,7 +64,7 @@ test('Burmy-Sandy', t => {
   }
   const now = new Date()
   const location = Globe['US-BLD'] // Boulder is Mountainous
-  const {list} = common(userDoc, now, location)
+  const {list} = common(userDoc, now, location, 'List', {})
   t.true(list.includes('potw-412-sandy' as BadgeId))
 })
 
@@ -92,7 +92,7 @@ test('Duplicate behavior', t => {
   }
   const now = new Date()
   const location: Location = {...Globe['US-BLD'], forecast: 'Snow'} // Boulder is Mountainous
-  const encounter = common(userDoc, now, location)
+  const encounter = common(userDoc, now, location, 'List', {})
   t.true(encounter.list.includes('potw-010'))
 
   const availableList = deduplicate(encounter, userDoc.pokemon, false)

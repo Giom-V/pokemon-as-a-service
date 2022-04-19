@@ -18,7 +18,8 @@ const date = new Date()
 const location = Globe['AE-DXB']
 
 for (const [item, tableFn] of Object.entries(ENCOUNTERS)) {
-  const {list} = tableFn(user, date, location, 'Pokedex')
+  const {list} = tableFn(user, date, location, 'Pokedex',
+    {friendSafari: ''})
   list.forEach(l => {
     if (l.pokemon === undefined) return
     const encounter = {

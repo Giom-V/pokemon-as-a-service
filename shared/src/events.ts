@@ -192,7 +192,7 @@ export const Events: EventMap = {
   },
   'EARTH_DAY': {
     title: 'Earth Day',
-    description: 'Today let us celebrate the planet and all it has given us, for life has no undo shortcut.',
+    description: 'Today let us celebrate the planet and all it has given us, for life has no Ctrl-Z.',
     frequentSpecies: [P.Corsola],
     encounterHoldItems: ['blacksludge'],
     other: [],
@@ -225,7 +225,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 4 && date.getDate() === 4
+      return date.getMonth() === 5 && date.getDate() === 21
     }
   },
   'ICE_CREAM_DAY': {

@@ -44,21 +44,21 @@ export const FriendSafariMap: FriendSafariMapping = {
   z: [P.Wartortle, P.Frogadier, P.Magikarp, P.Wooper], // Water
   A: [P.Volbeat, P.Illumise, P.Pinsir, P.Venomoth], // Bug
   B: [P.Sableye, P.Absol, P.Liepard/*, P.Inkay*/], // Dark
-  C: [P.Seadra, P.Swablu, P.Deino/*, P.Skerlp*/], // Dragon
+  C: [P.Seadra, P.Swablu, P.Deino, P.Skrelp], // Dragon
   D: [P.Manectric, P.Luxio, P.Zebstrika, P.Galvantula], // Electric
   E: [P.Clefairy, P.Floette/*, P.Carbink*/, P.Cottonee], // Fairy
   F: [P.Makuhita, P.Breloom, P.Tyrogue, P.Croagunk], // Fighting
   G: [P.Vulpix, P.Braixen/*, P.Fletchinder*/, P.Houndour], // Fire
   H: [P.Tropius, P.Rufflet/*, P.Fletchinder, P.Hawlucha*/], // Flying
   I: [P.Sableye, P.Yamask, P.Frillish, P.Honedge], // Ghost
-  J: [P.Maractus, P.Quilladin, P.Bayleef/*, P.Gogat*/], // Grass
+  J: [P.Maractus, P.Quilladin, P.Bayleef/*, P.Gogoat*/], // Grass
   K: [Potw(P.Gastrodon, {form: 'eastsea'}), P.Palpitoad/*, P.Diggersby*/, P.Baltoy], // Ground
   L: [P.Dewgong, P.Shellder, P.Lapras, P.Piloswine], // Ice
   M: [P.Chansey, P.Ditto, P.Eevee, P.Smeargle], // Normal
   N: [P.Muk, P.Drapion, P.Toxicroak, P.Whirlipede], // Poison
   O: [P.Wobbuffet, P.Sigilyph, P.Espurr, P.Xatu], // Psychic
   P: [P.Rhyhorn, P.Shuckle/*, P.Barbarcle*/, P.Bonsly], // Rock
-  Q: [P.Pineco/*, P.Klefki*/, P.Lairon, P.Durant], // Steel
+  Q: [P.Pineco, P.Klefki, P.Lairon, P.Durant], // Steel
   R: [P.Floatzel, P.Poliwhirl, P.Azumarill, P.Tentacool], // Water
   S: [P.Yanma, P.Whirlipede, P.Swadloon, P.Durant], // Bug
   T: [P.Plusle, P.Minun, P.Flaaffy, P.Eelektrik], // Electric
