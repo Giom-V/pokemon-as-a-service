@@ -1,10 +1,9 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { ItemId } from '../../shared/src/type-item';
 
-export const GROUP_BADGE_ID = 191
+export const GROUP_BADGE_ID = 192
 
 export const MAIL_BADGES = {
-  'potw-177': 'Natu',
   'potw-178': 'Xatu',
   'potw-179': 'Mareep',
   'potw-180': 'Flaaffy',
@@ -19,11 +18,12 @@ export const MAIL_BADGES = {
   'potw-189': 'Jumpluff',
   'potw-190': 'Aipom',
   'potw-191': 'Sunkern',
+  'potw-192': 'Sunflora',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Petal Blizzard',
-  tr: 'tr-Work Up',
+  tm: 'tm-Nuzzle',
+  tr: 'tr-Cotton Guard',
 }
 
 export const adminIds = [
