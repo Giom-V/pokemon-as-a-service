@@ -825,6 +825,11 @@ export const unovaBuilder = {
       ['Zen Headbutt', 'Sweet Kiss'],
       // Refresh
     ],
+    mega: {
+      type2: 'Fairy',
+      attack: 60, defense: 126, spAttack: 80, spDefense: 126, speed: 50,
+      move: ['Hyper Voice', 'Dazzling Gleam'],
+    },
   }),
   'potw-532': ensurePkmnBuilder({
     species: 'Timburr', type1: 'Fighting',

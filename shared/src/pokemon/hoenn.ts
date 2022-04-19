@@ -80,6 +80,11 @@ export const hoennBuilder = {
     ],
     tiers: ['Traditional', 'Emerald Cup'],
     shiny: 'WILD',
+    mega: {
+      attack: 110, defense: 75, spAttack: 145, spDefense: 85, speed: 145,
+      type2: 'Dragon',
+      move: ['Leaf Storm', 'Dragon Pulse'],
+    },
   }),
   'potw-255': ensurePkmnBuilder({
     species: 'Torchic',
@@ -157,6 +162,10 @@ export const hoennBuilder = {
       ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 160, defense: 80, spAttack: 130, spDefense: 80, speed: 100,
+      move: ['Flare Blitz', 'Sky Uppercut'],
+    },
   }),
   'potw-258': ensurePkmnBuilder({
     species: 'Mudkip',
@@ -233,6 +242,10 @@ export const hoennBuilder = {
     ],
     tiers: ['Traditional', 'Emerald Cup'],
     shiny: 'WILD',
+    mega: {
+      attack: 150, defense: 110, spAttack: 95, spDefense: 110, speed: 70,
+      move: ['Aqua Tail', 'High Horsepower'],
+    },
   }),
   'potw-261': ensurePkmnBuilder({
     species: 'Poochyena',
@@ -779,6 +792,10 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Hyper Voice', 'Heal Bell'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 85, defense: 65, spAttack: 165, spDefense: 135, speed: 100,
+      move: ['Psychic', 'Moonblast'],
+    },
   }),
   'potw-283': ensurePkmnBuilder({
     species: 'Surskit',
@@ -1278,6 +1295,10 @@ export const hoennBuilder = {
       ['Metal Burst', 'Ice Punch'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 85, defense: 125, spAttack: 85, spDefense: 125, speed: 20,
+      move: ['Foul Play', 'Shadow Claw'],
+    },
   }),
   'potw-303': ensurePkmnBuilder({
     species: 'Mawile',
@@ -1389,6 +1410,10 @@ export const hoennBuilder = {
       ['Ice Punch', 'Metal Sound'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 140, defense: 230, spAttack: 60, spDefense: 80, speed: 50,
+      move: ['Iron Tail', 'Stone Edge'],
+    },
   }),
   'potw-307': ensurePkmnBuilder({
     species: 'Meditite',
@@ -1440,6 +1465,10 @@ export const hoennBuilder = {
       ['Ice Punch', 'Gravity'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 100, defense: 85, spAttack: 80, spDefense: 85, speed: 100,
+      move: ['Psycho Cut', 'High Jump Kick'],
+    },
   }),
   'potw-309': ensurePkmnBuilder({
     species: 'Electrike',
@@ -2464,7 +2493,7 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Dragon Breath'],
-      ['Icy Wind', 'Rain Dance'],
+      ['Flail', 'Hail'],
       ['Swift', 'Hypnosis'],
       ['Surf', 'Icy Wind', 'Mist'],
     ],
@@ -2488,8 +2517,8 @@ export const hoennBuilder = {
       'Coil', 'Endure', 'Mist', 'Confide', 
     ],
     novelMoves: [[],
-      ['Dragon Breath'],
-      ['Weather Ball', 'Rain Dance'],
+      ['Dragon Pulse'],
+      ['Weather Ball', 'Hail'],
       ['Iron Head', 'Coil'],
       ['Surf', 'Disarming Voice', 'Refresh'],
     ],
@@ -2790,6 +2819,10 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Razor Wind', 'Detect'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 150, defense: 60, spAttack: 115, spDefense: 60, speed: 115,
+      move: ['Throat Chop'],
+    },
   }),
   'potw-360': ensurePkmnBuilder({
     species: 'Wynaut',
@@ -2856,6 +2889,10 @@ export const hoennBuilder = {
       ['Earthquake', 'Safeguard']
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 120, defense: 80, spAttack: 120, spDefense: 80, speed: 100,
+      move: ['Blizzard'],
+    },
   }),
   'potw-363': ensurePkmnBuilder({
     species: 'Spheal',
@@ -3119,6 +3156,10 @@ export const hoennBuilder = {
       ['Draco Meteor', 'Zen Headbutt', 'Dragon Dance'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 145, defense: 130, spAttack: 120, spDefense: 90, speed: 120,
+      move: ['Dragon Rush', 'Double-Edge_Aerilate']
+    },
   }),
   'potw-374': ensurePkmnBuilder({
     species: 'Beldum',
@@ -3187,6 +3228,10 @@ export const hoennBuilder = {
       ['Ice Punch', 'Hone Claws'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 145, defense: 150, spAttack: 105, spDefense: 115, speed: 110,
+      move: ['Meteor Mash', 'Zen Headbutt'],
+    }
   }),
   'potw-377': ensurePkmnBuilder({
     species: 'Regirock', type1: 'Rock',
@@ -3277,6 +3322,10 @@ export const hoennBuilder = {
       ['Dragon Pulse', 'Thunder', 'Thunder Wave'],
       ['Draco Meteor', 'Zen Headbutt', 'Shadow Claw', 'Magic Room'],
     ],
+    mega: {
+      attack: 100, defense: 120, spAttack: 140, spDefense: 150, speed: 110,
+      move: ['Dragon Pulse', 'Psychic'],
+    }
   }),
   'potw-381': ensurePkmnBuilder({
     species: 'Latios',
@@ -3304,6 +3353,10 @@ export const hoennBuilder = {
       ['Dragon Pulse', 'Shadow Ball', 'Safeguard'],
       ['Draco Meteor', 'Zen Headbutt', 'Steel Wing', 'Wonder Room']
     ],
+    mega: {
+      attack: 130, defense: 100, spAttack: 160, spDefense: 120, speed: 110,
+      move: ['Dragon Pulse', 'Psychic'],
+    }
   }),
   'potw-382': ensurePkmnBuilder({
     species: 'Kyogre',

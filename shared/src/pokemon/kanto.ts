@@ -2700,6 +2700,10 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
     shiny: 'WILD',
+    mega: {
+      attack: 75, defense: 180, spAttack: 130, spDefense: 80, speed: 30,
+      move: ['Scald', 'Psychic']
+    },
   }),
   "potw-081": ensurePkmnBuilder({
     "levelAt": 30,
@@ -3861,6 +3865,11 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
     shiny: 'WILD',
+    mega: {
+      attack: 125, defense: 100, spAttack: 60, spDefense: 100, speed: 100,
+      // move: ['Mega Kick']
+      move: ['Tackle']
+    },
   }),
   "potw-116": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Dragon"],
@@ -5047,6 +5056,15 @@ export const kantoBuilder = {
     "defense": 90,
     "type1": "Psychic",
     shiny: 'SYNCABLE', rarity: 'LEGENDARY',
+    megax: {
+      type2: 'Fighting',
+      attack: 190, defense: 100, spAttack: 154, spDefense: 100, speed: 130,
+      move: ['Psycho Cut', 'Submission'],
+    },
+    megay: {
+      attack: 150, defense: 70, spAttack: 194, spDefense: 120, speed: 140,
+      move: ['Psystrike'],
+    }
   }),
   "potw-151": ensurePkmnBuilder({
     "species": "Mew", release: 'ultraball',

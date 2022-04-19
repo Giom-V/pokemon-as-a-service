@@ -1849,6 +1849,10 @@ export const johtoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     shiny: 'WILD',
+    mega: {
+      attack: 125, defense: 230, spAttack: 55, spDefense: 95, speed: 30,
+      move: ['Iron Tail', 'High Horsepower'],
+    }
   }),
   "potw-209": ensurePkmnBuilder({
     "move": ["Play Rough"],
@@ -2551,6 +2555,10 @@ export const johtoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'],
     shiny: 'WILD',
+    mega: {
+      attack: 90, defense: 90, spAttack: 140, spDefense: 90, speed: 115,
+      move: ['Dark Pulse', 'Fire Blast'],
+    },
   }),
   "potw-230": ensurePkmnBuilder({
     "defense": 95,

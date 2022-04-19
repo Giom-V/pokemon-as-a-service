@@ -1176,6 +1176,11 @@ export const sinnohBuilder = {
       ['Ice Punch', 'Power-Up Punch', 'Sweet Kiss'],
       ['Mach Punch', 'Heal Bell'],
     ],
+    mega: {
+      type2: 'Fighting',
+      attack: 136, defense: 94, spAttack: 54, spDefense: 96, speed: 135,
+      move: ['Headbutt', 'High Jump Kick']
+    },
   }),
   'potw-429': ensurePkmnBuilder({
     species: 'Mismagius',
@@ -1584,6 +1589,10 @@ export const sinnohBuilder = {
       ['Iron Head', 'Swords Dance'],
       ['Outrage', 'Aqua Tail', 'Hone Claws'],
     ],
+    mega: {
+      attack: 170, defense: 115, spAttack: 120, spDefense: 95, speed: 92,
+      move: ['Dragon Rush', 'Stomping Tantrum'],
+    },
   }),
   'potw-446': ensurePkmnBuilder({
     species: 'Munchlax',
@@ -1660,6 +1669,10 @@ export const sinnohBuilder = {
       ['Close Combat', 'Metal Claw', 'Thunder Punch', 'Swords Dance'],
       ['Vacuum Wave', 'Extreme Speed', 'Metal Sound'],
     ],
+    mega: {
+      attack: 145, defense: 88, spAttack: 140, spDefense: 70, speed: 112,
+      move: ['High Jump Kick', 'Meteor Mash'],
+    },
   }),
   'potw-449': ensurePkmnBuilder({
     species: 'Hippopotas', gender: ['female', 'male'],
@@ -1944,6 +1957,10 @@ export const sinnohBuilder = {
       ['Outrage', 'Ingrain'],
       ['Earthquake', 'Mist'],
     ],
+    mega: {
+      attack: 132, defense: 105, spAttack: 132, spDefense: 105, speed: 30,
+      move: ['Blizzard', 'Wood Hammer'],
+    },
   }),
   'potw-461': ensurePkmnBuilder({
     species: 'Weavile',
@@ -2313,7 +2330,11 @@ export const sinnohBuilder = {
       ['Thunder Punch', 'Charm'],
       ['Throat Chop', 'Detect'],
       ['Earthquake', 'Wide Guard'],
-    ]
+    ],
+    mega: {
+      attack: 165, defense: 95, spAttack: 65, spDefense: 115, speed: 110,
+      move: ['Psycho Cut', 'Close Combat']
+    },
   }),
   'potw-476': ensurePkmnBuilder({
     species: 'Probopass',
