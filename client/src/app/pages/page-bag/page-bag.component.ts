@@ -16,6 +16,8 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
 // TODO: Use items
 
+declare var window;
+
 interface Item {
   key: string
   label: string
@@ -85,6 +87,8 @@ export class PageBagComponent implements OnInit {
     species: PokemonId
   }
   action: string
+  /** Capture Gyroscope data for Inkay */
+  gyroscope: any
 
   constructor(
     private firebase: FirebaseService,
@@ -158,6 +162,19 @@ export class PageBagComponent implements OnInit {
         }
       }
     })
+
+    if (!('Gyroscope' in window)) {
+      console.warn('No gyroscope detected')
+    } else {
+      this.gyroscope = new window.Gyroscope({frequency: 5})
+      this.gyroscope.addEventListener('reading', e => {
+        console.debug('Started gyroscope', this.gyroscope.z)
+      })
+      this.gyroscope.addEventListener('error', e => {
+        console.debug('Error loading gyroscope', e.error)
+      })
+      this.gyroscope.start()
+    }
   }
 
   useItem(itemId: ItemId | string) {
@@ -180,6 +197,7 @@ export class PageBagComponent implements OnInit {
               item: itemId,
               target: this.pokemon._selection[0].species,
               hours: new Date().getHours(),
+              gyroZ: this.gyroscope ? this.gyroscope.z : 0,
             })
             this.itemUse = res.data
             if (res.data.changeType === 'EVO') {

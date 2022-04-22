@@ -69,6 +69,7 @@ interface UseItemRequest {
   item: ItemId,
   target: BadgeId | PokemonId,
   hours: number
+  gyroZ: number
 }
 
 export const use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
@@ -113,6 +114,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
       pokemon: user.pokemon || {},
       location: userLocation,
       hours,
+      gyroZ: data.gyroZ,
     }
 
     try {

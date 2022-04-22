@@ -24,3 +24,7 @@ collapsible-card i {
 sprite-item.functional {
   cursor: pointer;
 }
+
+sprite-item {
+  vertical-align: bottom;
+}

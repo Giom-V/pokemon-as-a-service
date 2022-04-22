@@ -1048,6 +1048,8 @@ export interface ItemUsageParams {
   pokemon: TPokemon
   hours: number,
   items: Record<ItemId, number>
+  /** Gyroscopic sensor data for Z-axis. For Inkay. */
+  gyroZ: number
 }
 
 export interface UseItemOutput {
@@ -1144,6 +1146,23 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     }
 
     throw new Error(`Item ${item} cannot be used in this location ${location.label} for ${simple}`)
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Inkay) {
+    if (params.gyroZ === 0) {
+      // Too precise
+      throw new Error(`Item ${item} cannot be used in this position for ${simple}`)
+    }
+    // Check Z
+    if (params.gyroZ > 345 || params.gyroZ < 15) {
+      badge.id = PI.Malamar
+      return {
+        consumedItem: true,
+        output: badge.toLegacyString(),
+        changeType: 'EVO',
+      }
+    }
+    throw new Error(`Item ${item} cannot be used in the position ${params.gyroZ} for ${simple}`)
   }
 
   let transform: EvolutionEntry;
