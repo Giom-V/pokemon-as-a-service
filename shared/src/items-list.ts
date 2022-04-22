@@ -71,6 +71,18 @@ export interface MegaStone extends Item {
   badge: BadgeId
 }
 
+export interface Lure extends Item {
+  isLure: boolean
+}
+
+export interface SouvenirContainer extends Item {
+  isSouvenirContainer: boolean
+}
+
+export interface Souvenir extends Item {
+  isSouvenir: boolean
+}
+
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
   'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone' | 'fossil'
 
@@ -361,10 +373,10 @@ const ITEMS_TREASURE: ItemList = {
     label: 'Strange Souvenir',
     description: 'An odd trinket. Why is it here? Save this for later!'
   }),
-  soot: Treasure({
+  soot: {...Treasure({
     label: 'Soot',
     description: 'Ashes to ashes, dust to dust.',
-  }),
+  }), isSouvenir: true} as Souvenir,
   reliccopper: Treasure({
     label: 'Relic Copper',
     description: 'An old copper coin. It is very valuable.',
@@ -400,13 +412,13 @@ const ITEMS_TREASURE: ItemList = {
   zygardecell: {
     label: 'Zygarde Cell', category: 'treasure',
     description: 'A strange lifeforms. It is looking at me.',
-    battle: false, daycare: false, buy: 0, sell: 0,
-  },
+    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  } as Souvenir,
   wisp: {
     label: 'Wisp', category: 'treasure',
     description: 'A purple-ish ball of light that is attracted to a keystone.',
-    battle: false, daycare: false, buy: 0, sell: 0,
-  },
+    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  } as Souvenir,
 }
 
 const ITEMS_HOLD: ItemList = {
@@ -2235,6 +2247,11 @@ const ITEMS_KEY: ItemList = {
     buy: 0, sell: 1,
     functional: true,
   },
+  unownreport: {
+    label: 'Unown Report', category: 'key',
+    description: 'An academic paper full of letters, but they are not quite letters...',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
   gracidea: {
     label: 'Gracidea Flower', category: 'key',
     description: 'A pleasant smelling flower. A certain Pokémon likes it.',
@@ -2276,8 +2293,8 @@ const ITEMS_KEY: ItemList = {
     label: 'Zygarde Cube', category: 'key',
     description: 'A box that holds strange lifeforms.',
     battle: false, daycare: false, buy: 0, sell: 0,
-    direct: true,
-  },
+    direct: true, isSouvenirContainer: true,
+  } as SouvenirContainer,
   ovalcharm: {
     label: 'Oval Charm', category: 'key',
     description: 'A charm that grants you special permissions in the day care.',
@@ -2338,22 +2355,50 @@ const ITEMS_KEY: ItemList = {
     description: 'A mysterious stone. It has a mysterious energy inside that calls certain Pokémon to raids.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
+  trophygardenkey: {
+    label: 'Trophy Garden Key', category: 'key',
+    description: 'A key that unlocks the Trophy Garden.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    isLure: true,
+  } as Lure,
   oddkeystone: {
     label: 'Odd Keystone', category: 'key',
     description: 'A frowning stone. Is it crying?',
     battle: false, daycare: false, buy: 0, sell: 0,
-    direct: true,
+    direct: true, isSouvenirContainer: true,
+  } as SouvenirContainer,
+  apricornbox: {
+    label: 'Apricorn Box', category: 'key',
+    description: 'A box where you can store apricorns you find.',
+    battle: false, daycare: false, buy: 0, sell: 0,
   },
   sootsack: {
     label: 'Soot Dack', category: 'key',
     description: 'A bag with which to store volcanic ashes.',
     battle: false, daycare: false, buy: 0, sell: 0,
+    isSouvenirContainer: true,
+  } as SouvenirContainer,
+  friendsafaripass: {
+    label: 'Friend Safari Pass', category: 'key',
+    description: 'A badge with a QR code. When scanned, it grants you entry to the Friend Safari.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    isLure: true,
+  } as Lure,
+  prisonbottle: {
+    label: 'Prison Bottle', category: 'key',
+    description: 'A glass bottle with a tight stopper. Something might fit inside.',
+    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
   },
-  unownreport: {
-    label: 'Unown Report', category: 'key',
-    description: 'An academic paper full of letters, but they are not quite letters...',
+  poffincase: {
+    label: 'Poffin Case', category: 'key',
+    description: 'A two-shelf container for single-serving breads.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
+  foragebag: {
+    label: 'Forage Bag', category: 'key',
+    description: 'A bag to hold things you have foraged, and maybe more.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  }
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {

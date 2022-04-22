@@ -516,6 +516,7 @@ export type ItemId =
   'brokenwasher' |
   'brokenmower' |
   'brokenlight' |
+  'unownreport' |
   'gracidea' |
   'darkstone' |
   'lightstone' |
@@ -535,9 +536,14 @@ export type ItemId =
   'smoothmeteorite' |
   'explorerkit' |
   'enigmastone' |
+  'trophygardenkey' |
   'oddkeystone' |
+  'apricornbox' |
   'sootsack' |
-  'unownreport' |
+  'friendsafaripass' |
+  'prisonbottle' |
+  'poffincase' |
+  'foragebag' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |
@@ -1175,3 +1181,18 @@ export const PokeballArr = [
 'jetball',
 'originball'
 ]
+export type LureId =
+  'trophygardenkey' |
+  'friendsafaripass'
+export const LureArr = [
+   'trophygardenkey',
+'friendsafaripass'
+]
+export type SouvenirId =
+  'soot' |
+  'zygardecell' |
+  'wisp'
+export type SouvenirContainerId =
+  'zygardecube' |
+  'oddkeystone' |
+  'sootsack'
