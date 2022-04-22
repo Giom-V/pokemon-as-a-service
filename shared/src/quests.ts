@@ -16,10 +16,13 @@ export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
 export const SWARMS_UNLOCK = 'SWARM'
 export const OVALCHARM = 'OVALCHARM'
+export const UNOWNREPORT = 'RUINS_OF_THE_ALPH'
 export const BANK_UNLOCK = 'BANK'
 export const EXPLORER_KIT = 'GRANDUNDERGROUND'
+export const TROPHY_GARDEN = 'BACKLOTANDBUTLER'
 export const LEGENDARY_RAIDS = 'ENIGMAMCHN'
 export const MEGABRACELET = 'MEGA_EVOLUTION'
+export const FRIENDSAFARI = 'LETSALLBEFRIENDS'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -27,6 +30,7 @@ export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
 export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 export const CATCH_CHARM_BW = 'JUNIPER'
+export const CATCH_CHARM_XY = 'SYCAMORE'
 
 export interface Quest {
   docId: string
@@ -39,7 +43,7 @@ export interface Quest {
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
     'DX_DNA_RNA_SPACE' | 'vJHZReab8dpsCgz6ixJy' |
-    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER',
+    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER' | 'SYCAMORE',
   completion?: string
 }
 
@@ -148,6 +152,14 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.Ovalcharm,
   item: 'ovalcharm',
 }, {
+  docId: UNOWNREPORT,
+  badge: 'unownreport',
+  title: 'L3 Unown Intern',
+  gate: CATCH_CHARM_GSC,
+  hint: ['A researcher wishes to deputize you as an IC in old ruins.'],
+  quest: L.UnownReport,
+  item: 'unownreport',
+}, {
   docId: SWARMS_UNLOCK,
   badge: 'rotoencounter',
   title: 'Breakout! Wild swarms are everywhere!',
@@ -172,6 +184,14 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.ExplorerKit,
   item: 'explorerkit',
 }, {
+  docId: TROPHY_GARDEN,
+  badge: 'trophygardenkey',
+  title: "Mr. Backlot's Trophy Garden",
+  gate: CATCH_CHARM_DPPT,
+  hint: ['Mr. Backlot has a prized garden with many Pokémon. But the gate is locked!'],
+  quest: L.TrophyGarden,
+  item: 'trophygardenkey',
+}, {
   docId: LEGENDARY_RAIDS,
   badge: 'potw-item-enigmastone',
   title: 'Discover the power of the Enigma Stone',
@@ -187,7 +207,19 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Sycamore lives in the Kalos region and is an expert on mega evolution. Can you help with his research?'],
   quest: L.Megas,
   item: 'megabracelet',
-}]
+}, {
+  docId: FRIENDSAFARI,
+  badge: 'friendsafari',
+  title: 'Granting access to the Friend Safari',
+  gate: CATCH_CHARM_XY,
+  hint: ['In the outskirts of the Kalos region there is a new safari zone.'],
+  quest: L.FriendSafari,
+  item: 'friendsafaripass',
+},
+// TODO: ZYGARDE
+// TODO: SOOT
+// TODO: SPIRITOMB
+]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,
@@ -641,6 +673,12 @@ const CATCH_QUESTS: PokedexQuest[] = [{
   title: 'Unova Catching Charm',
   count: 62, region: 'unova', shorthand: 'bw',
   hint: ['Professor Juniper will award you this charm when you catch 62 or more Pokémon from Unova.']
+}, {
+  docId: CATCH_CHARM_XY,
+  badge: 'potw-item-catchingcharm-xy',
+  title: 'Kalos Catching Charm',
+  count: 29, region: 'kalos', shorthand: 'xy',
+  hint: ['Professor Sycamore will award you this charm when you catch 29 or more Pokémon from Kalos.']
 }]
 
 export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
@@ -653,12 +691,12 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
   return legendaryDate.getUTCMonth() === 3 && // April (3)
-    legendaryDate.getUTCDate() <= 1 // April 1st
+    legendaryDate.getUTCDate() <= 27 // April 27st
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyKeldeo',
   badge: 'potw-647-shiny',
   boss: Potw(P.Keldeo, {shiny: true, var: 1}),
@@ -1044,6 +1082,30 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Fighting-type Pokémon.',
     count: 250,
     sprite: 'type-fighting2',
+  }, {
+    description: 'Catch 500 Fighting-type Pokémon.',
+    count: 500,
+    sprite: 'type-fighting3',
+  }, {
+    description: 'Catch 1000 Fighting-type Pokémon.',
+    count: 1000,
+    sprite: 'type-fighting4',
+  }, {
+    description: 'Catch 2500 Fighting-type Pokémon.',
+    count: 2500,
+    sprite: 'type-fighting5',
+  }, {
+    description: 'Catch 5000 Fighting-type Pokémon.',
+    count: 5000,
+    sprite: 'type-fighting6',
+  }, {
+    description: 'Catch 10,000 Fighting-type Pokémon.',
+    count: 10_000,
+    sprite: 'type-fighting7',
+  }, {
+    description: 'Catch 25000 Fighting-type Pokémon.',
+    count: 25_000,
+    sprite: 'type-fighting8',
   }]
 }, {
   badge: 'type-steel',
@@ -1057,7 +1119,27 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Steel-type Pokémon.',
     count: 250,
     sprite: 'type-steel2',
-  }]
+  }, {
+    description: 'Catch 500 Steel-type Pokémon.',
+    count: 500,
+    sprite: 'type-steel3',
+  }, {
+    description: 'Catch 1000 Steel-type Pokémon.',
+    count: 1000,
+    sprite: 'type-steel4',
+  }, {
+    description: 'Catch 2500 Steel-type Pokémon.',
+    count: 2500,
+    sprite: 'type-steel5',
+  }, {
+    description: 'Catch 5000 Steel-type Pokémon.',
+    count: 5000,
+    sprite: 'type-steel6',
+  }, {
+    description: 'Catch 10,000 Steel-type Pokémon.',
+    count: 10_000,
+    sprite: 'type-steel7',
+  }] // There is no Scientist in Gen 8
 }, {
   badge: 'type-rock',
   title: 'Hiker',
@@ -1070,6 +1152,30 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Rock-type Pokémon.',
     count: 250,
     sprite: 'type-rock2',
+  }, {
+    description: 'Catch 500 Rock-type Pokémon.',
+    count: 500,
+    sprite: 'type-rock3',
+  }, {
+    description: 'Catch 1000 Rock-type Pokémon.',
+    count: 1000,
+    sprite: 'type-rock4',
+  }, {
+    description: 'Catch 2500 Rock-type Pokémon.',
+    count: 2500,
+    sprite: 'type-rock5',
+  }, {
+    description: 'Catch 5000 Rock-type Pokémon.',
+    count: 5000,
+    sprite: 'type-rock6',
+  }, {
+    description: 'Catch 10,000 Rock-type Pokémon.',
+    count: 10_000,
+    sprite: 'type-rock7',
+  }, {
+    description: 'Catch 25,000 Rock-type Pokémon.',
+    count: 25_000,
+    sprite: 'type-rock8',
   }]
 }, {
   badge: 'type-grass',
@@ -1083,6 +1189,18 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Grass-type Pokémon.',
     count: 250,
     sprite: 'type-grass2', // Camper
+  }, {
+    description: 'Catch 500 Grass-type Pokémon.',
+    count: 500,
+    sprite: 'type-grass3', // Camper
+  }, {
+    description: 'Catch 1000 Grass-type Pokémon.',
+    count: 1000,
+    sprite: 'type-grass4', // Camper
+  }, { // No 5, 7, 8 Camper
+    description: 'Catch 5000 Grass-type Pokémon.',
+    count: 5000,
+    sprite: 'type-grass6', // Camper
   }]
 }, {
   badge: 'type-water',
@@ -1096,6 +1214,30 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Water-type Pokémon.',
     count: 250,
     sprite: 'type-water2',
+  }, {
+    description: 'Catch 500 Water-type Pokémon.',
+    count: 500,
+    sprite: 'type-water3',
+  }, {
+    description: 'Catch 1000 Water-type Pokémon.',
+    count: 1000,
+    sprite: 'type-water4',
+  }, {
+    description: 'Catch 2500 Water-type Pokémon.',
+    count: 2500,
+    sprite: 'type-water5',
+  }, {
+    description: 'Catch 5000 Water-type Pokémon.',
+    count: 5000,
+    sprite: 'type-water6',
+  }, {
+    description: 'Catch 10,000 Water-type Pokémon.',
+    count: 10_000,
+    sprite: 'type-water7',
+  }, {
+    description: 'Catch 25,000 Water-type Pokémon.',
+    count: 25_000,
+    sprite: 'type-water8',
   }]
 }, {
   badge: 'type-fire',
@@ -1109,7 +1251,15 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Fire-type Pokémon.',
     count: 250,
     sprite: 'type-fire2',
-  }],
+  }, {
+    description: 'Catch 500 Fire-type Pokémon.',
+    count: 500,
+    sprite: 'type-fire3', // Burglar
+  }, {
+    description: 'Catch 1000 Fire-type Pokémon.',
+    count: 1000,
+    sprite: 'type-fire4',
+  }], // There are no more Burglar/Firebreather class after Gen 4
 }, {
   badge: 'type-psychic',
   title: 'Psychic Master',
@@ -1122,7 +1272,23 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Psychic-type Pokémon.',
     count: 250,
     sprite: 'type-psychic2',
-  }],
+  }, {
+    description: 'Catch 500 Psychic-type Pokémon.',
+    count: 500,
+    sprite: 'type-psychic3',
+  }, {
+    description: 'Catch 1000 Psychic-type Pokémon.',
+    count: 1000,
+    sprite: 'type-psychic4',
+  }, {
+    description: 'Catch 2500 Psychic-type Pokémon.',
+    count: 2500,
+    sprite: 'type-psychic5',
+  }, {
+    description: 'Catch 5000 Psychic-type Pokémon.',
+    count: 5000,
+    sprite: 'type-psychic6',
+  }], // No more psychic after Gen 6
 }, {
   badge: 'type-flying',
   title: 'Bird Keeper',
@@ -1135,6 +1301,18 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Flying-type Pokémon.',
     count: 250,
     sprite: 'type-flying2',
+  }, {
+    description: 'Catch 500 Flying-type Pokémon.',
+    count: 500,
+    sprite: 'type-flying3',
+  }, {
+    description: 'Catch 1000 Flying-type Pokémon.',
+    count: 1000,
+    sprite: 'type-flying4',
+  }, { // No Bird Keeper in Gen 5
+    description: 'Catch 5000 Flying-type Pokémon.',
+    count: 5000,
+    sprite: 'type-flying6',
   }],
 }, {
   badge: 'type-bug',
@@ -1148,6 +1326,18 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Bug-type Pokémon.',
     count: 250,
     sprite: 'type-bug2',
+  }, {
+    description: 'Catch 500 Bug-type Pokémon.',
+    count: 500,
+    sprite: 'type-bug3',
+  }, {
+    description: 'Catch 1000 Bug-type Pokémon.',
+    count: 1000,
+    sprite: 'type-bug4',
+  }, { // No Bug Catcher in Gen 5
+    description: 'Catch 5000 Bug-type Pokémon.',
+    count: 5000,
+    sprite: 'type-bug6',
   }],
 }, {
   badge: 'type-electric',
@@ -1161,7 +1351,23 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Electric-type Pokémon.',
     count: 250,
     sprite: 'type-electric2', // Guitarist
-  }],
+  }, {
+    description: 'Catch 500 Electric-type Pokémon.',
+    count: 500,
+    sprite: 'type-electric3', // Engineer
+  }, {
+    description: 'Catch 1000 Electric-type Pokémon.',
+    count: 1000,
+    sprite: 'type-electric4', // Guitarist
+  }, {
+    description: 'Catch 2500 Electric-type Pokémon.',
+    count: 2500,
+    sprite: 'type-electric5',
+  }, {
+    description: 'Catch 5000 Electric-type Pokémon.',
+    count: 5000,
+    sprite: 'type-electric6',
+  }],// None after gen 6
 }, {
   badge: 'type-ghost',
   title: 'Channeler',
@@ -1174,7 +1380,15 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Ghost-type Pokémon.',
     count: 250,
     sprite: 'type-ghost2',
-  }],
+  }, {
+    description: 'Catch 500 Ghost-type Pokémon.',
+    count: 500,
+    sprite: 'type-ghost3',
+  }, {
+    description: 'Catch 1000 Ghost-type Pokémon.',
+    count: 1000,
+    sprite: 'type-ghost4',
+  }], // None after gen 4
 }, {
   badge: 'type-dragon',
   title: 'Cool Trainer',
@@ -1187,7 +1401,27 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Dragon-type Pokémon.',
     count: 250,
     sprite: 'type-dragon2',
-  }],
+  }, {
+    description: 'Catch 500 Dragon-type Pokémon.',
+    count: 500,
+    sprite: 'type-dragon3',
+  }, {
+    description: 'Catch 1000 Dragon-type Pokémon.',
+    count: 1000,
+    sprite: 'type-dragon4',
+  }, {
+    description: 'Catch 2500 Dragon-type Pokémon.',
+    count: 2500,
+    sprite: 'type-dragon5',
+  }, {
+    description: 'Catch 5000 Dragon-type Pokémon.',
+    count: 5000,
+    sprite: 'type-dragon6',
+  }, {
+    description: 'Catch 10,000 Dragon-type Pokémon.',
+    count: 10_000,
+    sprite: 'type-dragon7',
+  }], // No Gen 8
 }, {
   badge: 'type-fairy',
   title: 'Lass',
@@ -1200,6 +1434,30 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Fairy-type Pokémon.',
     count: 250,
     sprite: 'type-fairy2',
+  }, {
+    description: 'Catch 500 Fairy-type Pokémon.',
+    count: 500,
+    sprite: 'type-fairy3',
+  }, {
+    description: 'Catch 1000 Fairy-type Pokémon.',
+    count: 1000,
+    sprite: 'type-fairy4',
+  }, {
+    description: 'Catch 2500 Fairy-type Pokémon.',
+    count: 2500,
+    sprite: 'type-fairy5',
+  }, {
+    description: 'Catch 5000 Fairy-type Pokémon.',
+    count: 5000,
+    sprite: 'type-fairy6',
+  }, {
+    description: 'Catch 10,000 Fairy-type Pokémon.',
+    count: 10_000,
+    sprite: 'type-fairy7',
+  }, {
+    description: 'Catch 25,000 Fairy-type Pokémon.',
+    count: 25_000,
+    sprite: 'type-fairy8',
   }],
 }, {
   badge: 'type-dark',
@@ -1213,7 +1471,15 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Dark-type Pokémon.',
     count: 250,
     sprite: 'type-dark2', //Juggler
-  }],
+  }, {
+    description: 'Catch 500 Dark-type Pokémon.',
+    count: 500,
+    sprite: 'type-dark3', // Rocker
+  }, {
+    description: 'Catch 1000 Dark-type Pokémon.',
+    count: 1000,
+    sprite: 'type-dark4', //Juggler
+  }], // No more after gen 4
 }, {
   badge: 'type-ice',
   title: 'Winter Sportsperson',
@@ -1226,7 +1492,15 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Ice-type Pokémon.',
     count: 250,
     sprite: 'type-ice2', // Skier
-  }],
+  }, {
+    description: 'Catch 500 Ice-type Pokémon.',
+    count: 500,
+    sprite: 'type-ice3', // Fisher
+  }, {
+    description: 'Catch 1000 Ice-type Pokémon.',
+    count: 1000,
+    sprite: 'type-ice4', // Boarder
+  }], // None after gen 4
 }, {
   badge: 'type-normal',
   title: 'Poké Maniac',
@@ -1239,7 +1513,19 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Normal-type Pokémon.',
     count: 250,
     sprite: 'type-normal2',
-  }],
+  }, {
+    description: 'Catch 500 Normal-type Pokémon.',
+    count: 500,
+    sprite: 'type-normal3',
+  }, {
+    description: 'Catch 1000 Normal-type Pokémon.',
+    count: 1000,
+    sprite: 'type-normal4',
+  }, { // none in gen5
+    description: 'Catch 5000 Normal-type Pokémon.',
+    count: 5000,
+    sprite: 'type-normal6',
+  }], // None after gen 6
 }, {
   badge: 'type-ground',
   title: 'Tamer',
@@ -1252,6 +1538,18 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Ground-type Pokémon.',
     count: 250,
     sprite: 'type-ground2', // Teacher
+  }, {
+    description: 'Catch 500 Ground-type Pokémon.',
+    count: 500,
+    sprite: 'type-ground3', // Tamer
+  }, {
+    description: 'Catch 1000 Ground-type Pokémon.',
+    count: 1000,
+    sprite: 'type-ground4', // Teacher
+  }, { // None for Gen 5, 6
+    description: 'Catch 10,000 Ground-type Pokémon.',
+    count: 10_000,
+    sprite: 'type-ground7', // Teacher
   }],
 }, {
   badge: 'type-poison',
@@ -1265,7 +1563,19 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 250 Poison-type Pokémon.',
     count: 250,
     sprite: 'type-poison2',
-  }],
+  }, {
+    description: 'Catch 500 Poison-type Pokémon.',
+    count: 500,
+    sprite: 'type-poison3',
+  }, {
+    description: 'Catch 1000 Poison-type Pokémon.',
+    count: 1000,
+    sprite: 'type-poison4',
+  }, {
+    description: 'Catch 2500 Poison-type Pokémon.',
+    count: 2500,
+    sprite: 'type-poison5',
+  }], // No more after gen 5
 }]
 
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
