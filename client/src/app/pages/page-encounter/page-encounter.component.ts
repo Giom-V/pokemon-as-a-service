@@ -1,19 +1,20 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { Swarms } from '../../../../../shared/src/swarms';
 import { Globe, WeatherType } from '../../../../../shared/src/locations-list';
-import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { get } from '../../../../../shared/src/pokemon';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 import { SHINY_LIST } from '../../../../../shared/src/shiny';
-import { ItemId, PokeballId } from '../../../../../shared/src/type-item';
+import { ItemId, LureId, PokeballId } from '../../../../../shared/src/type-item';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Badge } from '../../../../../shared/src/badge3';
+import { FriendSafariMap } from '../../../../../shared/src/friend-safari';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
+import { MatTabChangeEvent } from '@angular/material/tabs';
 
 interface Catch {
   html: string
@@ -32,8 +33,14 @@ interface Catch {
   templateUrl: './page-encounter.component.html',
   styleUrls: ['./page-encounter.component.css']
 })
-export class PageEncounterComponent implements OnInit {
+export class PageEncounterComponent implements OnInit, AfterViewInit {
   @ViewChild('voter') voter: PokemonDatalistComponent
+  @ViewChild('dcatching') dialogCharm: ElementRef
+  @ViewChild('dswarm') dialogSwarm: ElementRef
+  @ViewChild('dunown') dialogUnown: ElementRef
+  @ViewChild('dsoot') dialogSoot: ElementRef
+  @ViewChild('dkeystone') dialogKeystone: ElementRef
+  @ViewChild('dzygarde') dialogZygarde: ElementRef
   user?: Users.Doc
   balls: PokeballId[] = []
   _events?: string
@@ -41,8 +48,12 @@ export class PageEncounterComponent implements OnInit {
   _forecast?: WeatherType
   selected?: PokeballId
   selectionLabel?: string
+  selectedLure?: LureId = undefined
   duplicates = false
   catch?: Catch
+  unownHint?: string
+  friendSafari: Record<string, boolean> = {}
+  dialogs: Record<string, ElementRef> = {}
   exec = {
     throw: false,
     swarmVote: false,
@@ -53,6 +64,7 @@ export class PageEncounterComponent implements OnInit {
       return {
         rby: false, gsc: false, rse: false, dppt: false, bw: false,
         shiny: false, swarm: false,
+        backlot: false, friendsafari: false,
         sootsack: false, unownreport: false, oddkeystone: false, zygardecube: false,
       }
     }
@@ -64,6 +76,8 @@ export class PageEncounterComponent implements OnInit {
       bw: this.user.hiddenItemsFound.includes(CATCH_CHARM_BW),
       shiny: this.user.hiddenItemsFound.includes(SHINY_CHARM),
       swarm: this.user.hiddenItemsFound.includes(SWARMS_UNLOCK),
+      backlot: this.user.items.trophygardenkey > 0,
+      friendsafari: this.user.items.friendsafaripass > 0,
       sootsack: this.user.items.sootsack > 0,
       unownreport: this.user.items.unownreport > 0,
       oddkeystone: this.user.items.oddkeystone > 0,
@@ -116,6 +130,8 @@ export class PageEncounterComponent implements OnInit {
       .then(events => this._events = events)
     this.locations.getSeason()
       .then(s => this._season = s)
+    this.getUnownHint().then(f => this.unownHint = f)
+    Object.keys(FriendSafariMap).forEach(x => this.friendSafari[x] = false)
     
     this.firebase.subscribeUser(user => {
       if (user) {
@@ -131,9 +147,31 @@ export class PageEncounterComponent implements OnInit {
     })
   }
 
+  ngAfterViewInit(): void {
+    this.dialogs = {
+      'charm': this.dialogCharm,
+      'swarm': this.dialogSwarm,
+      'unown': this.dialogUnown,
+      'soot': this.dialogSoot,
+      'keystone': this.dialogKeystone,
+      'zygarde': this.dialogZygarde,
+    }
+  }
+
   select(item: PokeballId) {
     this.selected = item
     this.selectionLabel = ITEMS[item].label
+  }
+
+  async getUnownHint() {
+    const locations = await this.locations.getAllForecasts()
+    for (const value of Object.values(locations)) {
+      if (!!value.unown) {
+        console.debug("Today's Unown:", value.label, value.unown, value.fact)
+        return value.fact
+      }
+    }
+    return 'No hint found. This may be a bug.'
   }
 
   async throw() {
@@ -142,7 +180,11 @@ export class PageEncounterComponent implements OnInit {
       try {
         const res = await this.firebase.exec('throw', {
           pokeball: this.selected,
-          duplicates: this.duplicates
+          duplicates: this.duplicates,
+          lure: this.selectedLure,
+          friendSafari: Object.entries(this.friendSafari)
+            .filter(([key, value]) => value)
+            .map(([key, value]) => key),
         })
         const badge = Badge.fromLegacy(res.data.selectedPokemon)
         this.catch = res.data
@@ -175,5 +217,31 @@ export class PageEncounterComponent implements OnInit {
         this.exec.swarmVote = false
       }
     })
+  }
+
+  selectLure(event: MatTabChangeEvent) {
+    // Need to use a map of title => item
+    // Since we can have multiple unlocks, we cannot guarantee which position
+    // the current tab corresponds to the lure.
+    this.selectedLure = {
+      "Backlot's Trophy Garden": 'trophygardenkey' as LureId,
+      'Friend Safari': 'friendsafari' as LureId,
+    }[event.tab.textLabel] || undefined
+    console.debug(`Move to ${this.selectedLure}`)
+  }
+
+  friendSafariLabels(char: string) {
+    return FriendSafariMap[char].map(x => Badge.fromLegacy(x).toLabel()).join(', ')
+  }
+
+  openDialog(type: string) {
+    console.debug('Open', type)
+    this.dialogs[type].nativeElement.showModal()
+  }
+
+  closeHelp() {
+    for (const d of Object.values(this.dialogs)) {
+      d.nativeElement.close()
+    }
   }
 }

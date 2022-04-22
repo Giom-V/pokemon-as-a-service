@@ -9,10 +9,10 @@ import { gameConfigLoad } from './dowsing-badge';
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
-import { ItemId, PokeballId } from '../../shared/src/type-item';
+import { ItemId, LureArr, LureId, PokeballId } from '../../shared/src/type-item';
 import { getLocation } from './location';
 import { ITEMS } from '../../shared/src/items-list';
-import { addPokemon, awardItem, calculateNetWorth, hasPokemon, removePokemon } from './users.utils';
+import { addPokemon, awardItem, calculateNetWorth, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { Globe } from '../../shared/src/locations-list';
 import { POKEDOLL } from '../../shared/src/quests';
 import { salamander } from './salamander';
@@ -23,6 +23,7 @@ import { LocationId } from '../../shared/src/type-location';
 import { genReleaseItems, v2Release } from './collection.utils';
 import { BankOperation } from './cold-storage';
 import { Events } from '../../shared/src/events';
+import { Souvenirs } from '../../shared/src/souvenirs';
 import randomItem from '../../shared/src/random-item';
 import * as S from '../../shared/src/server-types';
 
@@ -88,8 +89,6 @@ export const hatch = functions.https.onCall(async (data, context) => {
   })
 });
 
-export type ThrowMode = 'FriendSafari' | 'MrBacklot'
-
 interface ThrowParams {
   pokeball: PokeballId
   duplicates: boolean
@@ -100,29 +99,36 @@ interface ThrowParams {
   /**
    * The encounter pool you are throwing into.
    */
-  mode?: ThrowMode
+  lure?: LureId
   /**
-   * If mode == 'FriendSafari', then the safaris being used correspond to
+   * If lure == 'friendsafaripass', then the safaris being used correspond to
    * valid friendSafari field in user doc.
    */
   friendSafari?: string
 }
 exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
   const userId = context.auth!.uid
-  const {pokeball, duplicates, locationId, mode, friendSafari} = data
+  const {pokeball, duplicates, locationId, lure, friendSafari} = data
   await gameConfigLoad()
   let items;
   // Get encounter table
   const group = (() => {
-    if (mode === 'MrBacklot') {
-      // TODO Verify we have unlock
-      // TODO verify ball being used
-      // return ENCOUNTERS.MrBacklot
-    }
-    if (mode === 'FriendSafari') {
-      // TODO Verify we have unlock
-      // TODO verify ball being used
-      // TODO: Verify `friendSafari` is valid against user
+    if (lure) {
+      // When using a lure, the 'pokeball' is meant to be fixed to one.
+      // We can't just rely on the 'pokeball' field being passed.
+      if (lure === 'trophygardenkey') {
+        if (pokeball !== 'greatball') {
+          throw new functions.https.HttpsError('failed-precondition',
+            'The Trophy Garden requires a Great Ball.')
+        }
+      }
+      if (lure === 'friendsafaripass') {
+        if (pokeball !== 'safariball') {
+          throw new functions.https.HttpsError('failed-precondition',
+            'The Friend Safari requires a Safari Ball.')
+        }
+      }
+      return ENCOUNTERS[lure]
     }
     return ENCOUNTERS[pokeball] // Default encounter.
   })()
@@ -130,7 +136,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokémon ${pokeball} is invalid`);
   }
-  const {selectedPokemon, badge, holdItem, userWorth} = await db.runTransaction(async (transaction) => {
+  const {selectedPokemon, holdItem} = await db.runTransaction(async (transaction) => {
     const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
@@ -140,10 +146,26 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
     items = user.items
     const hiddenItemsFound = user.hiddenItemsFound
   
-    if (!items[pokeball] || items[pokeball] <= 0) {
-      console.info(`No ${pokeball} found for ${user.ldap}`);
+    if (!hasItem(user, pokeball)) {
       throw new functions.https.HttpsError('out-of-range',
         `No ${pokeball} found`);
+    }
+    if (lure && !hasItem(user, lure)) {
+      throw new functions.https.HttpsError('out-of-range',
+        `No ${lure} found`);
+    }
+    if (lure === 'friendsafaripass') {
+      if (friendSafari === undefined) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'Expected, did not find friendSafari parameter.')
+      }
+      // Verify `friendSafari` is valid against user
+      for (const char of friendSafari) {
+        if (!user.friendSafari || !user.friendSafari.includes(char)) {
+          throw new functions.https.HttpsError('out-of-range',
+            `User friend safari unlock does not include "${char}".`)
+        }
+      }
     }
     // Check that the player has not captured too many Pokémon.
     // If they exceed the 1MB doc limit, bad things can happen.
@@ -216,6 +238,10 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
       if (isEventPkmn && Math.random() < 0.5) {
         badge.personality.variant = randomVariant(dbPkmn)
       }
+      if (lure !== undefined && LureArr.includes(lure)) {
+        // All Lure Pokemon are going to be a variant
+        badge.personality.variant = randomVariant(dbPkmn)
+      }
       if (dbPkmn.gender) {
         // Give them a random gender if possible
         badge.personality.gender = Utils.randomItem(dbPkmn.gender)
@@ -248,6 +274,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
 
       // Check for random hidden items
       let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
+      let holdItemQuantity = 1
       if (Math.random() < HOLD_ITEM_POKEBALL) {
         // Pickup a Poké Ball
         holdItem = 'pokeball'
@@ -302,12 +329,26 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
       }
 
       // Souvenirs logic
-      // TODO Some sort of data structure for these.
-      if (user.lastLocations) {
+      if (user.lastLocations && !holdItem) {
         if (!user.lastLocations.includes(user.location)) {
           // Update user locations
           user.lastLocations.unshift(user.location)
           user.lastLocations.splice(4, user.lastLocations.length) // Trim size
+          // Roll for souvenirs
+          const getSouvenir = Math.random() < 0.2 // 20% chance to get souvenir if nothing else.
+          if (getSouvenir) {
+            const souvenirPool: Partial<Record<ItemId, number>> = {}
+            for (const [collector, souvenir] of Object.entries(Souvenirs)) {
+              if (hasItem(user, collector as ItemId)) {
+                const souvenirId = typeof souvenir.item === 'function' ? 
+                  souvenir.item() : souvenir.item
+                const quantity = souvenir.quantity(location.forecast!)
+                souvenirPool[souvenirId] = quantity
+              }
+            }
+            holdItem = randomItem(Object.keys(souvenirPool))
+            holdItemQuantity = souvenirPool[holdItem]
+          }
         }
       } else {
         user.lastLocations = [user.location]
@@ -316,9 +357,9 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
       // Add to bag
       if (holdItem) {
         if (items[holdItem] && items[holdItem] < 1_000) {
-          awardItem(user, holdItem as ItemId)
+          awardItem(user, holdItem as ItemId, holdItemQuantity)
         } else if (!items[holdItem]) {
-          awardItem(user, holdItem as ItemId)
+          awardItem(user, holdItem as ItemId, holdItemQuantity)
         }
       }
    
@@ -354,14 +395,14 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
     <em>${details.pokedex}</em>
     `
 
-  if (userWorth > 1_000_000) {
+  // if (userWorth > 1_000_000) {
     // Are there certain players who are catching too much via scripts?
     // This may result in database transactions failing elsewhere due to
     // contention.
     // await Utils.delay(1000) // Add a second to each function call
     // Hopefully this will be sufficient in creating enough of a buffer
     // to allow database events elsewhere to proceed.
-  }
+  // }
 
   return {
     html, pokedex, selectedPokemon, duplicates, holdItem

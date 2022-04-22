@@ -5,6 +5,8 @@ import { Location, WeatherType, Globe, season } from '../../shared/src/locations
 import { babyProduced, parents } from '../../shared/src/breeding-club'
 import { GLOBAL_QUEST_DATE } from '../../shared/src/quests'
 import { Swarms } from '../../shared/src/swarms'
+import { get } from '../../shared/src/pokemon'
+import { PokemonForm } from '../../shared/src/pokemon/types'
 
 // Initialize Firebase -- DO NOT DO IN PROD
 try {
@@ -45,7 +47,8 @@ interface CacheLocation {
   registeel?: boolean
   regirock?: boolean
   regice?: boolean
-  unown?: boolean
+  /** A string representing the form that will be caught. */
+  unown?: PokemonForm
 }
 
 interface ILocationCache {
@@ -171,13 +174,15 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const registeelLocation = randomItem(thunderstormLocations)
   const regiceLocation = randomItem(snowLocations)
   const regirockLocation = randomItem(sandstormLocations)
-  const unownLocation = randomItem(Object.keys(locations))
+  const unownLocation = randomItem(Object.keys(locationMap))
+  const unownForm = randomItem(get('potw-201')!.syncableForms!)
+  console.log(`You will find Unown ${unownForm} in ${unownLocation}`)
 
   locationMap[feebasLocation].feebas = true
   locationMap[registeelLocation].registeel = true
   locationMap[regirockLocation].regirock = true
   locationMap[regiceLocation].regice = true
-  locationMap[unownLocation].unown = true
+  locationMap[unownLocation].unown = unownForm
 
   for (const [locId, locData] of Object.entries(locationMap)) {
     // Apply additional logic for niche events
@@ -189,7 +194,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     locationCache.forecasts[locId].registeel = locId === registeelLocation,
     locationCache.forecasts[locId].regirock = locId === regirockLocation,
     locationCache.forecasts[locId].regice = locId === regiceLocation,
-    locationCache.forecasts[locId].unown = locId === unownLocation,
+    locationCache.forecasts[locId].unown = locId === unownLocation ? unownForm : undefined,
     // All of our data is up to date now
     locationCache.forecasts[locId].readDoc = true
 
@@ -200,7 +205,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
         registeel: locId === registeelLocation,
         regirock: locId === regirockLocation,
         regice: locId === regiceLocation,
-        unown: locId === unownLocation,
+        unown: locId === unownLocation ? unownForm : undefined,
       })
     )
   }

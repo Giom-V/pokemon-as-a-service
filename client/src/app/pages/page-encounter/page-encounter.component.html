@@ -1,5 +1,5 @@
 <mat-card>
-  <mat-tab-group>
+  <mat-tab-group (selectedTabChange)="selectLure($event)">
     <mat-tab label="Tall Grass">
       <p>
         You can use a ball to capture a Pokémon you've never seen before.
@@ -15,16 +15,26 @@
         </p>
       </div>
 
-      <sprite-item item="catchingcharm-rby" *ngIf="charms.rby"></sprite-item>
-      <sprite-item item="catchingcharm-gsc" *ngIf="charms.gsc"></sprite-item>
-      <sprite-item item="catchingcharm-rse" *ngIf="charms.rse"></sprite-item>
-      <sprite-item item="catchingcharm-dppt" *ngIf="charms.dppt"></sprite-item>
-      <sprite-item item="catchingcharm-bw" *ngIf="charms.bw"></sprite-item>
-      <sprite-item item="rotoencounter" *ngIf="charms.swarm"></sprite-item>
-      <sprite-item item="unownreport" *ngIf="charms.unownreport"></sprite-item>
-      <sprite-item item="sootsack" *ngIf="charms.sootsack"></sprite-item>
-      <sprite-item item="oddkeystone" *ngIf="charms.oddkeystone"></sprite-item>
-      <sprite-item item="zygardecube" *ngIf="charms.zygardecube"></sprite-item>
+      <sprite-item item="catchingcharm-rby" *ngIf="charms.rby" (click)="openDialog('charm')">
+      </sprite-item>
+      <sprite-item item="catchingcharm-gsc" *ngIf="charms.gsc" (click)="openDialog('charm')">
+      </sprite-item>
+      <sprite-item item="catchingcharm-rse" *ngIf="charms.rse" (click)="openDialog('charm')">
+      </sprite-item>
+      <sprite-item item="catchingcharm-dppt" *ngIf="charms.dppt" (click)="openDialog('charm')">
+      </sprite-item>
+      <sprite-item item="catchingcharm-bw" *ngIf="charms.bw" (click)="openDialog('charm')">
+      </sprite-item>
+      <sprite-item item="rotoencounter" *ngIf="charms.swarm" (click)="openDialog('swarm')">
+      </sprite-item>
+      <sprite-item item="unownreport" *ngIf="charms.unownreport" (click)="openDialog('unown')">
+      </sprite-item>
+      <sprite-item item="sootsack" *ngIf="charms.sootsack" (click)="openDialog('soot')">
+      </sprite-item>
+      <sprite-item item="oddkeystone" *ngIf="charms.oddkeystone" (click)="openDialog('keystone')">
+      </sprite-item>
+      <sprite-item item="zygardecube" *ngIf="charms.zygardecube" (click)="openDialog('zygarde')">
+      </sprite-item>
 
       <div>
         You are currently in <strong>{{location.label}}</strong>.
@@ -57,15 +67,85 @@
       <br>
       <small *ngIf="selected">You have {{selectionCount}}.</small>
     </mat-tab>
-    <mat-tab label="Backlot" *ngIf="false">
-      <strong>Mr. Backlot currently has his backlot under construction</strong>
+    <mat-tab label="Backlot's Trophy Garden" *ngIf="charms.backlot">
+      <p>
+        Mr. Backlot has a fantastic garden which has been curated professionally.
+      </p>
+
+      <sprite-item item="greatball" (click)="select('greatball')"></sprite-item>
+      <br><br>
+
+      <mat-slide-toggle [(ngModel)]="duplicates">
+        Catch Pokémon you already have
+      </mat-slide-toggle>
+      <br>
+      <small><em>
+        Note: If you haven't caught both male/female of a species, you will
+        continue to catch them even with this option turned off.
+      </em></small>
+      <br>
+
+      <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
+        Throw
+        <sprite-item item="{{selected}}"></sprite-item>
+      </button>
+      <br>
+      <small *ngIf="selected">You have {{selectionCount}}.</small>
+
     </mat-tab>
-    <mat-tab label="Friend Safari">
+    <mat-tab label="Friend Safari" *ngIf="!charms.friendsafari">
       <strong>The Friend Safari is under construction</strong>
       <br>
       <strong>Unlocked Areas:</strong>
       <br>
       {{user?.friendSafari}}
+    </mat-tab>
+    <mat-tab label="Friend Safari" *ngIf="charms.friendsafari">
+      <strong>The Friend Safari is open for special guests!</strong>
+      <br>
+      <strong>Unlocked Areas:</strong>
+      <br>
+      {{user?.friendSafari}}
+      <br><br>
+
+      <sprite-item item="safariball" (click)="select('safariball')"></sprite-item>
+      <br><br>
+
+      <p>You can select the safari zones you wish to visit.</p>
+      <table>
+        <tr *ngFor="let safari of user?.friendSafari.split('')">
+          <td>
+            <input type="checkbox" name="friendsafari" [(ngModel)]="friendSafari[safari]" value="{{safari}}" />
+          </td>
+          <td>
+            {{safari}}
+          </td>
+          <td>
+            -
+          </td>
+          <td>
+            {{friendSafariLabels(safari)}}
+          </td>
+        </tr>
+      </table>
+      <br><br>
+
+      <mat-slide-toggle [(ngModel)]="duplicates">
+        Catch Pokémon you already have
+      </mat-slide-toggle>
+      <br>
+      <small><em>
+        Note: If you haven't caught both male/female of a species, you will
+        continue to catch them even with this option turned off.
+      </em></small>
+      <br>
+
+      <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
+        Throw
+        <sprite-item item="{{selected}}"></sprite-item>
+      </button>
+      <br>
+      <small *ngIf="selected">You have {{selectionCount}}.</small>
     </mat-tab>
   </mat-tab-group>
 </mat-card>
@@ -96,11 +176,11 @@
 </mat-card>
 
 <collapsible-card>
-  <span title>Swarm Votes</span>
+  <span title>Mass Outbreak Votes</span>
   <p>
-    Wild Pokémon may appear in large swarms all at once depending on
-    which region you are in. What Pokémon do you want to see swarm?
-    You can vote once below in each swarm cycle.
+    Wild Pokémon may appear in large outbreaks all at once depending on
+    which region you are in. What Pokémon do you want to see?
+    You can vote once below in each cycle.
   </p>
   <pokemon-datalist id="swarm-pick" filter="common" #voter></pokemon-datalist>
   <button mat-button raised (click)="swarmVote()" [disabled]="exec.swarmVote">
@@ -112,3 +192,66 @@
     <a href="/quests">unlock them</a>.
   </small>
 </collapsible-card>
+
+<dialog #dcatching>
+  <h1>Catching Charm</h1>
+
+  <p>
+    A <strong>Catching Charm</strong> is a gift from researchers once you have
+    caught a certain number of Pokémon from a region. It can be used as a medal
+    showing your skill. More Pokémon may be found once you have obtained one.
+  </p>
+
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dswarm>
+  <h1>Outbreak Radar</h1>
+  <p>
+    When Mass Outbreaks happen, you will be able to find them using this
+    device. You will also be able to suggest what outbreaks may happen next.
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dunown>
+  <h1>Unown Report</h1>
+  <p>
+    Today's Unown Report provides the following hint as to their location:
+  </p>
+  <p class="unown">
+    {{unownHint}}
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dsoot>
+  <h1>Soot Sack</h1>
+  <p>
+    As you travel around you may pick up pieces of soot. As you collect more,
+    they can be valuable for glassblowers to craft items. Right now you have
+    found <strong>{{user?.items.soot}}</strong> pieces of soot.
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dkeystone>
+  <h1>Odd Keystone</h1>
+  <p>
+    As you travel around you may find odd wisps of an old spirit. They can be
+    contained in an odd keystone to use later. Right now you have
+    found <strong>{{user?.items.wisp}}</strong> odd wisps.
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dzygarde>
+  <h1>Zygarde Cube</h1>
+  <p>
+    As you travel around you may find tiny green lifeforms, which could hardly
+    be considered Pokémon. You can slurp them into your Zygarde Cube and they
+    can merge together.
+    Right now you have found <strong>{{user?.items.zygardecell}}</strong> cells.
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>

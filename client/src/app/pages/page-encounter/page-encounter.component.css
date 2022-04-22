@@ -14,16 +14,6 @@
   cursor: pointer;
 }
 
-paper-button {
-    background-color: red;
-    color: white;
-    font-size: 10pt;
-}
-
-paper-button[disabled] {
-    background-color: #999;
-}
-
 #items-balls {
     padding-bottom: 24px;
 }
@@ -54,4 +44,21 @@ div.pokeball {
 
 button sprite-item {
   vertical-align: middle;
+}
+
+dialog {
+  max-width: 40em;
+}
+
+sprite-item {
+  cursor: pointer;
+}
+
+@font-face {
+  font-family: 'Unown';
+  src: url('https://github.com/readper/UnownTranslator/blob/master/Unown.ttf?raw=true');
+}
+
+p.unown {
+  font-family: 'Unown', cursive;
 }
