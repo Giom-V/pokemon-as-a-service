@@ -20,6 +20,9 @@
 <collapsible-card>
   <span title>My Pokémon</span>
   <p>Your Pokémon are resting peacefully in the PC.</p>
+  <mat-slide-toggle [(ngModel)]="viewMap">
+    De-Duplicate View
+  </mat-slide-toggle>
   <mat-slide-toggle *ngIf="enableTag" [(ngModel)]="selectMultiple">Select Multiple</mat-slide-toggle>
   <span *ngIf="selectMultiple">&emsp;Selected {{selection.length}}</span>
   <span *ngIf="selectMultiple" (click)="reset()">&emsp;×</span>
@@ -27,19 +30,24 @@
     Assign Tag
   </button>
   <br>
-  <pokemon-picker #picker id="pokemon" *ngIf="view === 'array'" [multiple]="selectMultiple">
+  <pokemon-picker #picker id="pokemon" *ngIf="!viewMap" [multiple]="selectMultiple">
   </pokemon-picker>
-  <div id="pokemon-dedupe" *ngIf="view === 'map'">
-    <li *ngFor="let entry of pokemon">
-      <sprite-pokemon badge="{{entry[0]}}" [dialog]="true"></sprite-pokemon>
-      x{{entry[1]}}
-    </li>
+  <div id="pokemon-dedupe" *ngIf="viewMap">
+    <table>
+    <tr *ngFor="let entry of pokemon">
+      <td>
+        <sprite-pokemon badge="{{entry[0]}}" [dialog]="true"></sprite-pokemon>
+      </td>
+      <td>
+        x{{entry[1]}}
+      </td>
+      <td>
+        {{getLabel(entry[0])}}
+      </td>
+    </tr>
+    </table>
   </div>
   <br>
-  <!-- TODO Have multiple views in a clicker -->
-  <button mat-button (click)="deduplicate()">
-    Visually De-Duplicate
-  </button>
 </collapsible-card>
 
 <dialog #tagger>

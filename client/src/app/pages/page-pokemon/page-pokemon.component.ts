@@ -7,7 +7,7 @@ import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { MatChipInputEvent } from '@angular/material/chips';
 import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete'
-import { DEFAULT_TAGS } from '../../../../../shared/src/badge3';
+import { Badge, DEFAULT_TAGS } from '../../../../../shared/src/badge3';
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs';
 import {COMMA, ENTER} from '@angular/cdk/keycodes'
@@ -26,6 +26,7 @@ export class PagePokemonComponent {
   selectMultiple: boolean = false
   enableTag = false
   view: 'array' | 'map' = 'array'
+  viewMap: boolean = false
   pokemon: [PokemonId, number][] = []
   tags: string[] = []
   filteredTags: Observable<string[]>
@@ -58,17 +59,20 @@ export class PagePokemonComponent {
         // The lack of a location may cause NPEs throughout the app.
         // This can be added manually.
         this.locationBroken = user.location === undefined
+        // For Map view
+        this.pokemon = PokemonEntries(user.pokemon) as [PokemonId, number][]
+        // Quick compute sum
+        const sum = this.pokemon.map(([_, value]) => value).reduce((prev, curr) => prev + curr)
+        if (sum > 10_000) {
+          // For people with a LOT of Pokemon, just don't bother inflating them
+          this.viewMap = true
+        }
       }
     })
   }
 
-  deduplicate() {
-    this.view = 'map'
-    this.firebase.subscribeUser(user => {
-      if (user) {
-        this.pokemon = PokemonEntries(user.pokemon) as [PokemonId, number][]
-      }
-    })
+  getLabel(pkmn: PokemonId) {
+    return new Badge(pkmn).toLabel()
   }
 
   tag() {
