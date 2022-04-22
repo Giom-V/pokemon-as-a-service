@@ -7,8 +7,9 @@ import { Badge } from '../../shared/src/badge3'
 import { randomItem } from './utils'
 import {BerryPlot, getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
 import { salamander } from './salamander'
-import { BerryId, FertilizerId } from '../../shared/src/type-item'
+import { BerryId, FertilizerId, PokeballId } from '../../shared/src/type-item'
 import { shinyRate } from './game-config'
+import { F } from '../../shared/src/server-types'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -114,20 +115,32 @@ export const berry_plot = functions.https.onCall(async (data, context) => {
 })
 
 interface BerryPlantParams {
-  berry: BerryId
-  index: number
+  berry: BerryId | BerryId[]
+  index: number | number[]
 }
 
 export const berry_plant = functions.https.onCall(async (data: BerryPlantParams, context) => {
   const userId = context.auth!.uid
-  const berry = ITEMS[data.berry] as Berry
-  if (!berry?.yield) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `What is a ${data.berry}?`)
-  }
-  if (data.index === null || data.index === undefined) {
-    throw new functions.https.HttpsError('data-loss',
-      `Index ${data.index} is invalid`)
+  const dataBerry = (() => {
+    if (Array.isArray(data.berry)) return data.berry
+    return [data.berry]
+  })()
+  const dataIndex = (() => {
+    if (Array.isArray(data.index)) return data.index
+    return [data.index]
+  })()
+  for (let i = 0; i < dataBerry.length; i++) {
+    const db = dataBerry[i]
+    const di = dataIndex[i]
+    const berry = ITEMS[db] as Berry
+    if (!berry?.yield) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `What is a ${db}?`)
+    }
+    if (di === null || di === undefined) {
+      throw new functions.https.HttpsError('data-loss',
+        `Index ${di} is invalid`)
+    }
   }
   const args = await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
@@ -137,23 +150,31 @@ export const berry_plant = functions.https.onCall(async (data: BerryPlantParams,
     if (!user.berryPlanted) {
       user.berryPlanted = Array(plots).fill({})
     }
-    if (data.index < 0) {
-      throw new functions.https.HttpsError('failed-precondition', `Cannot write to plot ${data.index}`)
-    }
-    if (!isEmptyPlot(user.berryPlanted[data.index])) {
-      throw new functions.https.HttpsError('failed-precondition', `A berry is already planted at index ${data.index}`)
-    }
-    
-    if (plots <= data.index) {
-      throw new functions.https.HttpsError('failed-precondition', `Cannnot write to plot ${data.index}`)
-    }
-    if (!hasItem(user, data.berry)) {
-      throw new functions.https.HttpsError('failed-precondition', `You do not have item ${data.berry}`)
-    }
-    // Apply data
-    items[data.berry]!--
-    user.berryPlanted[data.index] = {
-      [data.berry]: Date.now()
+    for (let i = 0; i < dataBerry.length; i++) {
+      const db = dataBerry[i]
+      const di = dataIndex[i]
+      if (data.index < 0) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `Cannot write to plot ${di}`)
+      }
+      if (!isEmptyPlot(user.berryPlanted[di])) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `A berry is already planted at index ${di}`)
+      }
+      
+      if (plots <= di) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `Cannnot write to plot ${di}`)
+      }
+      if (!hasItem(user, db)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You do not have item ${db}`)
+      }
+      // Apply data
+      items[db]!--
+      user.berryPlanted[di] = {
+        [db]: Date.now()
+      }
     }
     console.debug(user.berryPlanted)
     await t.update(userDoc.ref, { items, berryPlanted: user.berryPlanted })
@@ -165,70 +186,88 @@ export const berry_plant = functions.https.onCall(async (data: BerryPlantParams,
   return args
 })
 
-interface BerryHarvestParams {
-  index: number
-}
-
-export const berry_harvest = functions.https.onCall(async (data: BerryHarvestParams, context) => {
+export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.Req, context) => {
   const userId = context.auth!.uid
+  const dataIndex = (() => {
+    if (Array.isArray(data.index)) return data.index
+    return [data.index]
+  })()
   const args = await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     const user = userDoc.data()
     const {berryPlanted} = user
-    if (isEmptyPlot(berryPlanted![data.index])) {
-      throw new functions.https.HttpsError('failed-precondition', `No berry plot at index ${data.index}`)
-    }
-    const entries = Object.entries(berryPlanted![data.index]!)
-    // Parse entry
-    let berry, harvest, fertilizer
-    for (const entry of entries) {
-      if (entry[0] === 'fertilizer') {
-        fertilizer = entry[1]
-      } else {
-        berry = entry[0]
-        harvest = entry[1]
-      }
-    }
-    // Verify entry
-    const ready = isBerryHarvestable(berry, harvest, fertilizer)
-    if (!ready) {
-      throw new functions.https.HttpsError('out-of-range', `${berry} is not ready to harvest`)
-    }
-    const berryMeta = ITEMS[berry] as Berry
 
-    berry = mutateBerry(
-      berryPlanted![data.index - 1]!,
-      berryPlanted![data.index]!,
-      berryPlanted![data.index + 1]!
-    )
-    // Check on wild Pokémon
-    const willEncounter = (Math.random() / 1.5) < encounterRate(user.berryPlots)
-    let badge: Badge | undefined
-    if (willEncounter) {
-      console.log('Will create an encounter')
-      badge = getFertilizerPokemon(fertilizer)
-      if (badge) {
-        console.log('Got badge', badge)
-        if (badge) {
-          if (Math.random() < shinyRate('farm', user.hiddenItemsFound)) {
-            badge.personality.shiny = true
-            console.log('Is shiny', badge)
-          }
-          badge.personality.location = user.location
-          addPokemon(user, badge)
+    const res: F.BerryHarvest.Res = {
+      badge: [],
+      berry: [],
+      berryYield: [],
+      species: [],
+      weed: [],
+    }
+
+    for (const index of dataIndex) {
+      if (isEmptyPlot(berryPlanted![index])) {
+        throw new functions.https.HttpsError('failed-precondition', `No berry plot at index ${index}`)
+      }
+      const entries = Object.entries(berryPlanted![index]!)
+      // Parse entry
+      let berry, harvest, fertilizer
+      for (const entry of entries) {
+        if (entry[0] === 'fertilizer') {
+          fertilizer = entry[1]
+        } else {
+          berry = entry[0]
+          harvest = entry[1]
         }
       }
+      // Verify entry
+      const ready = isBerryHarvestable(berry, harvest, fertilizer)
+      if (!ready) {
+        throw new functions.https.HttpsError('out-of-range', `${berry} is not ready to harvest`)
+      }
+      const berryMeta = ITEMS[berry] as Berry
+
+      berry = mutateBerry(
+        berryPlanted![index - 1]!,
+        berryPlanted![index]!,
+        berryPlanted![index + 1]!
+      )
+      // Check on wild Pokémon
+      const willEncounter = (Math.random() / 1.5) < encounterRate(user.berryPlots)
+      let badge: Badge | undefined
+      if (willEncounter) {
+        console.log('Will create an encounter')
+        badge = getFertilizerPokemon(fertilizer)
+        if (badge) {
+          console.log('Got badge', badge)
+          if (badge) {
+            if (Math.random() < shinyRate('farm', user.hiddenItemsFound)) {
+              badge.personality.shiny = true
+              console.log('Is shiny', badge)
+            }
+            badge.personality.location = user.location
+            addPokemon(user, badge)
+          }
+        }
+      }
+      // Update bag
+      const berryYield = getYield(berryMeta, fertilizer)
+      awardItem(user, berry, berryYield)
+      let weed
+      if (Math.random() < 0.075) {
+        weed = randomItem(weeds)
+        awardItem(user, weed)
+      }
+      // Remove array entry
+      berryPlanted![index]! = {}
+      if (badge) {
+        res.badge.push(badge.toLegacyString())
+        res.species.push(badge.toString())
+      }
+      res.berryYield.push(berryYield)
+      res.berry.push(berry)
+      res.weed.push(weed)
     }
-    // Update bag
-    const berryYield = getYield(berryMeta, fertilizer)
-    awardItem(user, berry, berryYield)
-    let weed
-    if (Math.random() < 0.075) {
-      weed = randomItem(weeds)
-      awardItem(user, weed)
-    }
-    // Remove array entry
-    berryPlanted![data.index]! = {}
 
     await t.update(userDoc.ref, {
       pokemon: user.pokemon,
@@ -239,58 +278,57 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
 
     // TODO AdventureLog update
 
-    return {
-      // Legacy badge format
-      badge: badge ? badge.toLegacyString() : undefined,
-      // New badge format
-      species: badge ? badge.toString() : undefined,
-      berryYield,
-      berry,
-      weed,
-    }
+    return res
   })
   return args
 })
 
 interface BerryFertilizeParams {
-  index: number
+  index: number | number[]
   fertilizer: FertilizerId | FertilizerId[]
 }
 
 export const berry_fertilize = functions.https.onCall(async (data: BerryFertilizeParams, context) => {
   const userId = context.auth!.uid
-  const fertilizer: ItemId = (() => {
-    if (Array.isArray(data.fertilizer)) {
-      return data.fertilizer[0]
-    }
-    return data.fertilizer
+  const dataFertilizer = (() => {
+    if (Array.isArray(data.fertilizer)) return data.fertilizer
+    return [data.fertilizer]
+  })()
+  const dataIndex = (() => {
+    if (Array.isArray(data.index)) return data.index
+    return [data.index]
   })()
   const args = await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     const user = userDoc.data()
     const {berryPlanted, items} = user
-    if (!ITEMS[fertilizer]?.label) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `Cannot use fertilizer ${fertilizer}`)
+    for (let i = 0; i < dataFertilizer.length; i++) {
+      const di = dataIndex[i]
+      const df = dataFertilizer[i]
+
+      if (!ITEMS[df]?.label) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `Cannot use fertilizer ${df}`)
+      }
+      if (ITEMS[df].category !== 'fertilizer') {
+        throw new functions.https.HttpsError('failed-precondition',
+          `Is not a fertilizer ${df}`)
+      }
+      if (!hasItem(user, df)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `Do not have ${df}`)
+      }
+      if (isEmptyPlot(berryPlanted![di]!)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `Cannot put fertilizer in an empty plot #${di}`)
+      }
+      if (berryPlanted![di]!.fertilizer) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `There is already fertilizer in this plot #${di}`)
+      }
+      items[df]!--
+      berryPlanted![di]!.fertilizer = df
     }
-    if (ITEMS[fertilizer].category !== 'fertilizer') {
-      throw new functions.https.HttpsError('failed-precondition',
-        `Is not a fertilizer ${fertilizer}`)
-    }
-    if (!hasItem(user, fertilizer)) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `Do not have ${fertilizer}`)
-    }
-    if (isEmptyPlot(berryPlanted![data.index]!)) {
-      throw new functions.https.HttpsError('failed-precondition',
-        'Cannot put fertilizer in an empty plot')
-    }
-    if (berryPlanted![data.index]!.fertilizer) {
-      throw new functions.https.HttpsError('failed-precondition',
-        'There is already fertilizer in this plot.')
-    }
-    items[fertilizer]!--
-    berryPlanted![data.index]!.fertilizer = fertilizer
 
     await t.update(userDoc.ref, {
       berryPlanted,
@@ -300,7 +338,7 @@ export const berry_fertilize = functions.https.onCall(async (data: BerryFertiliz
     // TODO AdventureLog update
 
     return {
-      fertilizer,
+      dataFertilizer,
       berryPlanted,
     }
   })

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 import { PokemonId, Type } from "./pokemon/types"
-import { ItemId } from "./type-item"
+import { BerryId, ItemId } from "./type-item"
 import { Location, RegionType, WeatherType } from "./locations-list"
 import { BadgeId } from './pokemon/types';
 import { Tier } from "./battle-tiers"
@@ -226,4 +226,22 @@ export type BerryPlot = BasicBerryPlot & {
    * Item ID for attached fertilizer, if applicable.
    */
   fertilizer?: ItemId
+}
+
+export namespace F {
+  export namespace BerryHarvest {
+    export interface Req {
+      index: number | number[]
+    }
+
+    export interface Res {
+      /** Legacy badge format */
+      badge: BadgeId[]
+      /** New badge format */
+      species: PokemonId[]
+      berryYield: number[]
+      berry: BerryId[]
+      weed: ItemId[]
+    }
+  }
 }

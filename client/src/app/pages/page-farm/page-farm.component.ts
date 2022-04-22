@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { Users } from '../../../../../shared/src/server-types';
+import { Users, F } from '../../../../../shared/src/server-types';
 import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
 import { BerryId, FertilizerId, ItemId } from '../../../../../shared/src/type-item';
 import * as Sprite from '../../../../../shared/src/sprites';
@@ -24,7 +24,7 @@ interface Plot {
 interface Harvest {
   label: string
   yield: string
-  weed?: BadgeId
+  weed?: ItemId
   weedLabel?: string
   pkmn?: PokemonId
   pkmnLabel?: string
@@ -162,16 +162,19 @@ export class PageFarmComponent implements OnInit {
     this.plots[index].exec = true
     window.requestAnimationFrame(async () => {
       try {
-        const res = await this.firebase.exec('berry_harvest', {index})
+        const res = await this.firebase.exec<F.BerryHarvest.Req, F.BerryHarvest.Res>('berry_harvest', {index})
         this.dialog!.nativeElement.showModal()
         const {badge, species, berry, berryYield, weed} = res.data
+        // Although we can return an array of elements, the client only shows
+        // the first. People may write scripts to run things quicker, but the
+        // client only works one at a time.
         this.harvestRes = {
-          label: ITEMS[berry].label,
-          weed: weed,
-          weedLabel: weed ? ITEMS[weed].label : undefined,
-          pkmn: species,
-          pkmnLabel: species ? get(badge)?.species : undefined,
-          yield: berryYield.toLocaleString(),
+          label: ITEMS[berry[0]].label,
+          weed: weed[0],
+          weedLabel: weed[0] ? ITEMS[weed[0]].label : undefined,
+          pkmn: species[0],
+          pkmnLabel: species[0] ? get(badge[0])?.species : undefined,
+          yield: berryYield[0].toLocaleString(),
         }
         this.firebase.refreshUser()
       } catch (e: any) {

@@ -76,9 +76,9 @@ const fertilizerPokemon: FertilizerEncounters = {
   ],
   // Attracts XY Fairy-type Pokemon
   amazemulch: [
-    P.Marill, P.Ralts, /*P.Flabebe,*/ /*P.Spritzee,*/ /*P.Swirlix,*/
-    P.Mawile, P.Snubbull, P.Mr_Mime, /*P.Carbink,*/ /*P.Klefki,*/
-    P.Jigglypuff,
+    P.Marill, P.Ralts, /*P.Spritzee,*/ /*P.Swirlix,*/
+    P.Mawile, P.Snubbull, P.Mr_Mime, /*P.Carbink,*/ P.Klefki,
+    P.Jigglypuff, Potw(P.Flabébé, {form: 'white'})
   ],
   // https://serebii.net/xy/berryfields.shtml
   boostmulch: [
@@ -88,11 +88,11 @@ const fertilizerPokemon: FertilizerEncounters = {
   // Attracts XY Steel-type Pokemon
   richmulch: [
     P.Mawile, P.Durant, P.Aron, P.Magnemite, P.Pawniard, P.Ferroseed,
-    /* P.Honedge,*/
+    P.Honedge,
   ],
   // Attracts XY Psychic-type Pokemon
   surprisemulch: [
-    P.Meditite, /*P.Espurr,*/ P.Abra, P.Ralts, P.Spoink, /*P.Inkay,*/
+    P.Meditite, P.Espurr, P.Abra, P.Ralts, P.Spoink, P.Inkay,
     P.Solrock, P.Lunatone, P.Woobat, P.Sigilyph, P.Solosis,
     P.Gothita, P.Wobbuffet, P.Slowpoke, P.Exeggcute, P.Jynx,
   ],
@@ -122,11 +122,15 @@ const fertilizerPokemon: FertilizerEncounters = {
     P.Lillipup, P.Sewaddle, P.Zorua, P.Tympole, P.Gothita,
     Potw(P.Shellos, {form: 'eastsea'}), Potw(P.Shellos, {form: 'westsea'}),
     P.Chatot, P.Pidove, P.Krabby, P.Frillish,
-    /*P.Skrelp,*/ /*P.Clawitzer,*/ P.Trubbish, P.Gible, P.Sandile,
+    P.Skrelp, /*P.Clauncher,*/ P.Trubbish, P.Gible, P.Sandile,
     P.Dwebble, P.Ponyta, P.Tyrogue, P.Throh, P.Sawk, P.Scraggy,
-    P.Bouffalant, /*P.Klefki,*/ P.Misdreavus, P.Skorupi, P.Clefairy,
-    P.Eevee, P.Joltik, P.Rattata, P.Seel, /*P.Deerling,*/ P.Aipom, P.Shinx,
+    P.Bouffalant, P.Klefki, P.Misdreavus, P.Skorupi, P.Clefairy,
+    P.Eevee, P.Joltik, P.Rattata, P.Seel, P.Aipom, P.Shinx,
     P.Drowzee, P.Beheeyem, P.Alomomola, P.Finneon,
+    Potw(P.Deerling, {form: 'spring'}),
+    Potw(P.Deerling, {form: 'summer'}),
+    Potw(P.Deerling, {form: 'autumn'}),
+    Potw(P.Deerling, {form: 'winter'}),
   ],
   // https://serebii.net/xd/pokespot.shtml
   pokesnack: [
@@ -142,7 +146,7 @@ const fertilizerPokemon: FertilizerEncounters = {
     P.Spearow, P.Zubat, P.Poliwag, P.Magnemite, P.Shellder, P.Gastly,
     P.Staryu, P.Scyther, P.Pinsir, P.Murkrow, P.Skarmory, P.Wingull,
     P.Beldum, P.Drifloon, P.Emolga, P.Rufflet, P.Vullaby,
-    /*P.Fletchling,*/ /*P.Carbink,*/ /*P.Klefki,*/ /*P.Phantump,*/ /*P.Pikipek,*/
+    /*P.Fletchling,*/ /*P.Carbink,*/ P.Klefki, P.Phantump, /*P.Pikipek,*/
     /*P.Pyukumuku,*/
   ],
   curryfertilizer: [
