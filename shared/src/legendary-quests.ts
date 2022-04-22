@@ -15,6 +15,7 @@ export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
 export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 export const CATCH_CHARM_BW = 'JUNIPER'
+export const CATCH_CHARM_XY = 'SYCAMORE'
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
 
 /**
@@ -85,6 +86,7 @@ export const KYUREM_BLACK = 'BLACKDRAGON'
 export const KYUREM_WHITE = 'WHITEDRAGON'
 export const THERIAN = 'LOOKING_GLASS'
 
+const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
 export interface Requirements {
@@ -121,7 +123,7 @@ export interface LegendaryQuest {
   hints: Task[]
 }
 
-const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you have proven yourself yet.`
+const ONE_WEEK_ERR = `You sense a powerful force blocking your progress. Try again later.`
 
 export function haveCaught(count: number) {
   return (req: Requirements) => Object.values(req.pokemon)
@@ -214,7 +216,7 @@ export const Squirtbottle: LegendaryQuest = {
  */
 export const Pokedoll: LegendaryQuest = {
   hints: [{
-    completed: (r) => r.userJoinedDate <= oneWeekAgo,
+    completed: (r) => r.userJoinedDate <= oneDayAgo,
     msg: ONE_WEEK_ERR
   }, {
     completed: requirePotw(P.Clefairy),
@@ -368,14 +370,13 @@ export const TrophyGarden: LegendaryQuest = {
     msg: 'There is a garden where a Happy baby Pokémon roams.'
   }, {
     completed: haveCaught(151),
-    msg: 'Did you know there are about 151 Pokémon who live in the Sinnoh region?'
+    msg: 'Did you know there are 151 Pokémon who are known to inhabit in the Sinnoh region?'
   }]
 }
 
 export const FriendSafari: LegendaryQuest = {
   hints: [{
-    // completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
-    completed: (r) => false,
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
     msg: 'Professor Sycamore has a quest for you.'
   }, {
     completed: requirePotw([P.Nidoran_F, P.Nidoran_M, P.Doduo, P.Exeggcute, P.Rhyhorn, P.Chansey, P.Tangela, P.Kangaskhan, P.Scyther, P.Pinsir, P.Tauros, P.Dratini]),
@@ -383,6 +384,9 @@ export const FriendSafari: LegendaryQuest = {
   }, {
     completed: (r) => { return requirePotw([...FriendSafariMap[r.id]])(r) },
     msg: 'Have you visited the Friend Safari from Kalos? There are some Pokémon you will find there.'
+  }, {
+    completed: () => false,
+    msg: 'Please wait just a bit longer for this quest to be ready.'
   }]
 }
 
@@ -410,6 +414,9 @@ export const SootSack: LegendaryQuest = {
   }, {
     completed: requireItem('lavacookie'),
     msg: 'You have caught a lot of Pokémon! Take a break with a cookie.'
+  }, {
+    completed: (r) => false,
+    msg: 'The Unown Report feature is close to launch. Please wait a bit longer.'
   }]
 }
 
@@ -424,6 +431,8 @@ export const ZygardeCube: LegendaryQuest = {
     completed: requireType('Dragon', 100),
     msg: 'Collect experience with Dragon-type Pokémon.'
   }, {
+    // This will require the general Zygarde quest to be completed first
+    // (although in theory you could receive this item in a trade).
     completed: requireItem('zygardecell'),
     msg: 'Have you seen any strange green things?'
   }]
@@ -439,6 +448,9 @@ export const OddKeystone: LegendaryQuest = {
   }, {
     completed: requireType('Dark', 108),
     msg: 'Collect experience with Dark-type Pokémon.'
+  }, {
+    completed: (r) => false,
+    msg: 'The Unown Report feature is close to launch. Please wait a bit longer.'
   }]
 }
 
@@ -448,21 +460,24 @@ export const UnownReport: LegendaryQuest = {
     msg: 'Professor Elm has a quest for you.'
   }, {
     completed: (r) => r.hiddenItemsFound.includes(CLEAR_BELL),
-    msg: 'Eusine may help you on this quest.'
+    msg: 'Eusine may help you on this quest if you have impressed him.'
   }, {
     completed: requirePotw(P.Unown),
-    msg: 'Have you encountered the Pokémon which looks like an Onix?'
+    msg: 'Have you encountered the Pokémon which looks like a?'
   }, {
     completed: ({pokemon}) => {
       const map = Object.entries(pokemon)
       .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes('Hidden Power'))
       .map(([_, value]) => value)
       if (map) {
-        return map.reduce((prev, curr) => prev + curr) > 28
+        return map.reduce((prev, curr) => prev + curr) > 26 // Sans punctuation
       }
       return false
     },
     msg: 'Do your Pokémon know how to use their Hidden Power?'
+  }, {
+    completed: (r) => false,
+    msg: 'The Unown Report feature is close to launch. Please wait a bit longer.'
   }]
 }
 

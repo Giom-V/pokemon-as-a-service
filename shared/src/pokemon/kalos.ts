@@ -398,7 +398,7 @@ export const kalosBuilder = {
     'Captivate', 'Substitute', 'Confide', 
   ]
 
-  }),/*
+  }),
   'potw-672': ensurePkmnBuilder({
     species: 'Skiddo', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -432,7 +432,7 @@ export const kalosBuilder = {
     'Leech Seed', 'Work Up', 'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-674': ensurePkmnBuilder({
     species: 'Pancham', type1: 'Fighting', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -690,7 +690,7 @@ export const kalosBuilder = {
     
   ]
 
-  }),
+  }),*/
   'potw-686': ensurePkmnBuilder({
     species: 'Inkay', type1: 'Dark', type2: 'Psychic', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -726,10 +726,10 @@ export const kalosBuilder = {
     
   ],
   novelMoves: [[],
-    /* ['Topsy-Turvy'], *//*
+    /* ['Topsy-Turvy'], */
   ],
 
-  }),
+  }),/*
   'potw-688': ensurePkmnBuilder({
     species: 'Binacle', type1: 'Rock', type2: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',

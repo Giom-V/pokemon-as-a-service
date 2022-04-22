@@ -1625,6 +1625,12 @@ export const johtoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
     shiny: 'WILD',
+    novelMoves: [[],
+      ['Hidden Power_Dark'],
+      ['Hidden Power_Steel'],
+      ['Hidden Power_Fairy'],
+      ['Hidden Power_Dragon'],
+    ]
   }),
   "potw-202": ensurePkmnBuilder({
     "move": ["Mirror Coat"],

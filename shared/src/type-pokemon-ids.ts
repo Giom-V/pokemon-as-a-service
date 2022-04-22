@@ -1341,9 +1341,9 @@ export const Floette = 670
 // 671 potw-671
 export const Florges = 671
 // 672 potw-672
-// undefined
+export const Skiddo = 672
 // 673 potw-673
-// undefined
+export const Gogoat = 673
 // 674 potw-674
 // undefined
 // 675 potw-675
@@ -1369,9 +1369,9 @@ export const Aegislash = 681
 // 685 potw-685
 // undefined
 // 686 potw-686
-// undefined
+export const Inkay = 686
 // 687 potw-687
-// undefined
+export const Malamar = 687
 // 688 potw-688
 // undefined
 // 689 potw-689
