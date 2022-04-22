@@ -11,6 +11,7 @@ import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 import { CATCH_CHARM_BW } from '../../../../../shared/src/quests';
 import { BerryId, ItemId } from '../../../../../shared/src/type-item';
 import { ITEMS } from '../../../../../shared/src/items-list';
+import { MatTabChangeEvent } from '@angular/material/tabs';
 
 interface Region {
   label: string
@@ -39,6 +40,8 @@ interface Gate {
   movedex: boolean
   berrydex: boolean
 }
+
+const LAZY_LOAD_MS = 500
 
 @Component({
   selector: 'app-page-pokedex',
@@ -95,46 +98,8 @@ export class PagePokedexComponent implements OnInit {
         this.loaded = true
         this.loadRegisteredDex() // Run in parallel
 
-        this.living = regions.slice(1, 7).map(r => {
-          const sprites = this.getSprites(r.range, 'living', user.pokemon)
-          return {
-            label: r.label,
-            total: r.total,
-            count: sprites.filter(r => r.registered).length,
-            sprites,
-          }
-        })
-
-        this.shiny = regions.slice(1, 7).map(r => {
-          const sprites = this.getSprites(r.range, 'shiny', user.pokemon)
-          return {
-            label: r.label,
-            total: r.total,
-            count: sprites.filter(r => r.registered).length,
-            sprites,
-          }
-        })
-
-        const unownSprites = this.getUnownSprites(user.pokemon)
-        this.unown = {
-          label: 'Unown',
-          total: 28,
-          count: unownSprites.filter(r => r.registered).length,
-          sprites: unownSprites,
-        }
-
-        const variantSprites = this.getVariantSprites(user.pokemon)
-        this.variants = {
-          label: 'Variants',
-          total: variantSprites.length,
-          count: variantSprites.filter(r => r.registered).length,
-          sprites: variantSprites,
-        }
-
         this.userPokemon = user.pokemon
         this.userItems = user.items as unknown as Record<ItemId, number>
-        this.hasMoves()
-        this.hasBerries()
         this.gate.movedex = user.hiddenItemsFound.includes(CATCH_CHARM_BW)
         this.gate.berrydex = user.berryGrown > 200
       }
@@ -152,6 +117,70 @@ export class PagePokedexComponent implements OnInit {
         sprites,
       }
     })
+  }
+
+  lazyLoad(event: MatTabChangeEvent) {
+    console.debug('Load', event.index)
+    switch (event.index) {
+      case 1: // Living Dex
+        if (this.living.length > 0) return // Already done
+        setTimeout(() => {
+          this.living = regions.slice(1, 7).map(r => {
+            const sprites = this.getSprites(r.range, 'living', this.userPokemon)
+            return {
+              label: r.label,
+              total: r.total,
+              count: sprites.filter(r => r.registered).length,
+              sprites,
+            }
+          })
+        }, LAZY_LOAD_MS) // Jump to tab, then run.
+        break;
+      case 2: // Shiny Dex
+        if (this.shiny.length > 0) return // Already done
+        setTimeout(() => {
+          this.shiny = regions.slice(1, 7).map(r => {
+            const sprites = this.getSprites(r.range, 'shiny', this.userPokemon)
+            return {
+              label: r.label,
+              total: r.total,
+              count: sprites.filter(r => r.registered).length,
+              sprites,
+            }
+          })
+        }, LAZY_LOAD_MS)
+        break;
+      case 3: // Unown
+        if (this.unown.sprites.length > 0) return // Already done
+        setTimeout(() => {
+          const unownSprites = this.getUnownSprites(this.userPokemon)
+          this.unown = {
+            label: 'Unown',
+            total: 28,
+            count: unownSprites.filter(r => r.registered).length,
+            sprites: unownSprites,
+          }
+        }, LAZY_LOAD_MS)
+        break;
+      case 4: // Variants
+        if (this.variants.sprites.length > 0) return // Already done
+        setTimeout(() => {
+          const variantSprites = this.getVariantSprites(this.userPokemon)
+          this.variants = {
+            label: 'Variants',
+            total: variantSprites.length,
+            count: variantSprites.filter(r => r.registered).length,
+            sprites: variantSprites,
+          }
+        }, LAZY_LOAD_MS)
+        break;
+      case 5: // Moves
+        this.hasMoves()
+        break;
+      case 6: // Berries
+        this.hasBerries()
+        break;
+    }
   }
 
   async pullPokedexSprites() {

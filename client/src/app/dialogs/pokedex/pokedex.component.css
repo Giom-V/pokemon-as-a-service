@@ -55,3 +55,7 @@ td.min div {
   width:  24px;
   height: 24px;
 }
+
+sprite-item.method {
+  vertical-align: middle;
+}

@@ -25,6 +25,7 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
     this.statsLabel = [
       this.hp, this.attack, this.defense, this.spattack, this.spdefense, this.speed,
     ].join(' | ')
+    console.log('Rebuild hexagon')
     this.rebuildHexagon()
   }
 
@@ -36,8 +37,11 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
     if (!this.hexagon) return
     const ctx = this.hexagon!.nativeElement.getContext('2d')
     if (ctx === null) return
+    // Clear
+    ctx.restore()
+    ctx.save()
     ctx.fillStyle = getComputedStyle(document.body)
-      .getPropertyValue('--app-red-stats')
+      .getPropertyValue('--hexagon-bg-color')
     ctx.beginPath()
     ctx.moveTo(15, 0)
     ctx.lineTo(45, 0)
@@ -51,8 +55,8 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
 
     // Text
     ctx.fillStyle = getComputedStyle(document.body)
-      .getPropertyValue('--primary-text-color')
-    ctx.font = "6px monospace"
+      .getPropertyValue('--hexagon-text-color')
+    ctx.font = "7px monospace"
     ctx.fillText("ATK", 4, 6)
     ctx.fillText("DEF", 45, 6)
     ctx.fillText("HP", 0, 28)

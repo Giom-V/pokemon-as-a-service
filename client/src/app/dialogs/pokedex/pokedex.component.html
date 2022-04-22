@@ -130,7 +130,7 @@
     <mat-tab label="Areas" *ngIf="unlocked.areas">
       <h3>Catch Criteria</h3>
       <div *ngFor="let item of criteria">
-        <sprite-item item="{{item.item}}"></sprite-item> ({{item.rarity}})
+        <sprite-item item="{{item.item}}" class="method"></sprite-item> ({{item.rarity}})
         <br>
         <div *ngFor="let method of item.method">
           - {{method}}<br>

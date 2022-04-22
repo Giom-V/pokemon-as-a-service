@@ -1,4 +1,4 @@
-<mat-tab-group>
+<mat-tab-group (selectedTabChange)="lazyLoad($event)">
   <mat-tab label="Registered">
     <mat-spinner *ngIf="registered.length === 0"></mat-spinner>
     <mat-card *ngFor="let r of registered">
