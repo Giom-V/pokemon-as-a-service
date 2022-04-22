@@ -6,6 +6,8 @@ body {
   color: #111;
   /* Light Theme */
   --primary-text-color: #000000;
+  --hexagon-text-color: #000000;
+  --hexagon-bg-color: #E3F2FD;
   --app-primary-color: white;
   --card-background-color: white;
   --app-background-color: #eee;
@@ -45,6 +47,8 @@ body.dark {
   --app-background-color: #424242;
   --card-background-color: #212121;
   --h1-color: #ccc;
+  --hexagon-text-color: #ccc;
+  --hexagon-bg-color: #0D47A1;
   --app-text-color: #bbb;
   --menu-text-color: #ccc;
   --toolbar-color: #212121;
