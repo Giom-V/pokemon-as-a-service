@@ -409,10 +409,10 @@ export class Badge {
   toSprite() {
     // Encode to support `potw-201-?`
     const {form, gender, shiny} = this.personality
-    return encodeURIComponent(`potw-${this.id.toString().padStart(3, '0')}`
-    + (form ? `-${form}` : '')
+    return `potw-${this.id.toString().padStart(3, '0')}`
+    + (form ? `-${form.replace('?', 'question')}` : '')
     + (gender !== '' ? `-${gender}` : '')
-    + (shiny ? `-shiny` : '')) as BadgeId
+    + (shiny ? `-shiny` : '') as BadgeId
   }
 
   /**
@@ -421,9 +421,9 @@ export class Badge {
   toDataStr() {
     // Encode to support `potw-201-?`
     const {form, gender} = this.personality
-    return encodeURIComponent(`potw-${this.id.toString().padStart(3, '0')}`
-    + (form ? `-${form}` : '')
-    + (gender !== '' ? `-${gender}` : '')) as BadgeId
+    return `potw-${this.id.toString().padStart(3, '0')}`
+    + (form ? `-${form.replace('?', 'question')}` : '')
+    + (gender !== '' ? `-${gender}` : '') as BadgeId
   }
 
   toLegacyString() {
