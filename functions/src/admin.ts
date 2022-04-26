@@ -448,7 +448,7 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
 
 // Run the first day of each month
 const adminRecycleLegendariesCron = {
-  timeoutSeconds: 360,
+  timeoutSeconds: 540,
   memory: '2GB'
 } as RuntimeOptions
 export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
