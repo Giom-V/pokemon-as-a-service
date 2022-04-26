@@ -175,6 +175,131 @@
         </sprite-pokemon>
       </span>
     </mat-tab>
+
+    <mat-tab *ngIf="unlocked.mega && hasMega" label="Mega Evolution">
+      <div *ngIf="pokemon.mega">
+        <strong>Mega {{pokemon.species}}</strong>
+        <br>
+        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.mega.type2">
+          {{pokemon.type1}}
+        </span>
+        <span *ngIf="pokemon.type2 && !pokemon.mega.type2">
+          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+          <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
+        </span>
+        <span *ngIf="pokemon.mega.type2">
+          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+          <span class="type {{pokemon.mega.type2}}">{{pokemon.mega.type2}}</span>
+        </span>
+
+        <br><br>
+
+        <move-span *ngFor="let item of movesMega" move="{{item}}">
+        </move-span>
+
+        <stats-hexagon
+              hp="{{pokemon.hp}}" attack="{{pokemon.mega.attack}}"
+              defense="{{pokemon.mega.defense}}" spattack="{{pokemon.mega.spAttack}}"
+              spdefense="{{pokemon.mega.spDefense}}" speed="{{pokemon.mega.speed}}">
+        </stats-hexagon>
+
+        <br><br>
+
+        <table class='stats'>
+          <tr>
+            <td>HP</td><td>ATK</td><td>DEF</td>
+            <td>SpA</td><td>SpD</td><td>SPE</td>
+          </tr>
+          <tr>
+            <td>{{pokemon.hp}}</td><td>{{pokemon.mega.attack}}</td>
+            <td>{{pokemon.mega.defense}}</td><td>{{pokemon.mega.spAttack}}</td>
+            <td>{{pokemon.mega.spDefense}}</td><td>{{pokemon.mega.speed}}</td>
+          </tr>
+        </table>
+      </div>
+
+      <div *ngIf="pokemon.megax">
+        <strong>Mega {{pokemon.species}} X</strong>
+        <br>
+        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.megax.type2">
+          {{pokemon.type1}}
+        </span>
+        <span *ngIf="pokemon.type2 && !pokemon.megax.type2">
+          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+          <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
+        </span>
+        <span *ngIf="pokemon.megax.type2">
+          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+          <span class="type {{pokemon.megax.type2}}">{{pokemon.megax.type2}}</span>
+        </span>
+
+        <br><br>
+
+        <move-span *ngFor="let item of movesMegaX" move="{{item}}">
+        </move-span>
+
+        <stats-hexagon
+              hp="{{pokemon.hp}}" attack="{{pokemon.megax.attack}}"
+              defense="{{pokemon.megax.defense}}" spattack="{{pokemon.megax.spAttack}}"
+              spdefense="{{pokemon.megax.spDefense}}" speed="{{pokemon.megax.speed}}">
+        </stats-hexagon>
+
+        <br><br>
+
+        <table class='stats'>
+          <tr>
+            <td>HP</td><td>ATK</td><td>DEF</td>
+            <td>SpA</td><td>SpD</td><td>SPE</td>
+          </tr>
+          <tr>
+            <td>{{pokemon.hp}}</td><td>{{pokemon.megax.attack}}</td>
+            <td>{{pokemon.megax.defense}}</td><td>{{pokemon.megax.spAttack}}</td>
+            <td>{{pokemon.megax.spDefense}}</td><td>{{pokemon.megax.speed}}</td>
+          </tr>
+        </table>
+      </div>
+
+      <div *ngIf="pokemon.megay">
+        <strong>Mega {{pokemon.species}} Y</strong>
+        <br>
+        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.megay.type2">
+          {{pokemon.type1}}
+        </span>
+        <span *ngIf="pokemon.type2 && !pokemon.megay.type2">
+          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+          <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
+        </span>
+        <span *ngIf="pokemon.megay.type2">
+          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+          <span class="type {{pokemon.megay.type2}}">{{pokemon.megay.type2}}</span>
+        </span>
+
+        <br><br>
+
+        <move-span *ngFor="let item of movesMegaY" move="{{item}}">
+        </move-span>
+
+        <stats-hexagon
+              hp="{{pokemon.hp}}" attack="{{pokemon.megay.attack}}"
+              defense="{{pokemon.megay.defense}}" spattack="{{pokemon.megay.spAttack}}"
+              spdefense="{{pokemon.megay.spDefense}}" speed="{{pokemon.megay.speed}}">
+        </stats-hexagon>
+
+        <br><br>
+
+        <table class='stats'>
+          <tr>
+            <td>HP</td><td>ATK</td><td>DEF</td>
+            <td>SpA</td><td>SpD</td><td>SPE</td>
+          </tr>
+          <tr>
+            <td>{{pokemon.hp}}</td><td>{{pokemon.megay.attack}}</td>
+            <td>{{pokemon.megay.defense}}</td><td>{{pokemon.megay.spAttack}}</td>
+            <td>{{pokemon.megay.spDefense}}</td><td>{{pokemon.megay.speed}}</td>
+          </tr>
+        </table>
+      </div>
+    </mat-tab>
   </mat-tab-group>
 </div>
 <ul mat-dialog-actions>

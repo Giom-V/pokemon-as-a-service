@@ -34,6 +34,9 @@ export class PokedexDialog implements OnInit {
   natDexNo: number = -1
   sprite: string = ''
   movesNative: MoveId[] = []
+  movesMega: MoveId[] = []
+  movesMegaX: MoveId[] = []
+  movesMegaY: MoveId[] = []
   movesVariant: MoveId[] = []
   movesTmTr: MoveId[] = []
   criteria?: {
@@ -48,15 +51,7 @@ export class PokedexDialog implements OnInit {
   pokemonOneMinus?: PokemonId
   pokemonOnePlus?: PokemonId
   caughtForms?: PokemonId[]
-  unlocked: {
-    moves: boolean
-    areas: boolean
-    tiers: boolean
-    items: boolean
-    release: boolean
-    forms: boolean
-    daycare: boolean
-  } = {
+  unlocked = {
     moves: false,
     areas: false,
     tiers: false,
@@ -64,7 +59,9 @@ export class PokedexDialog implements OnInit {
     release: false,
     forms: false,
     daycare: false,
+    mega: false,
   }
+  hasMega = false
 
   get caughtLocation() {
     const location = this.badge.personality.location
@@ -94,6 +91,7 @@ export class PokedexDialog implements OnInit {
           items: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
           forms: user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
           daycare: user.hiddenItemsFound.includes(CATCH_CHARM_BW),
+          mega: user.items.megabracelet > 0 || true,
         }
       }
     })
@@ -154,6 +152,25 @@ export class PokedexDialog implements OnInit {
       .map(x => Badge.fromLegacy(x).toString())
     this.pokemonEvoNext = Pkmn.getAllEvolutions(lookupId)
       .map(x => Badge.fromLegacy(x).toString())
+    this.hasMega = this.pokemon.mega !== undefined || this.pokemon.megax !== undefined
+    if (this.pokemon.mega) {
+      this.movesMega = [...this.pokemon.move]
+      for (let i = 0; i < this.pokemon.mega.move.length; i++) {
+        this.movesMega[i] = this.pokemon.mega.move[i]
+      }
+    }
+    if (this.pokemon.megax) {
+      this.movesMegaX = [...this.pokemon.move]
+      for (let i = 0; i < this.pokemon.megax.move.length; i++) {
+        this.movesMegaX[i] = this.pokemon.megax.move[i]
+      }
+    }
+    if (this.pokemon.megay) {
+      this.movesMegaY = [...this.pokemon.move]
+      for (let i = 0; i < this.pokemon.megay.move.length; i++) {
+        this.movesMegaY[i] = this.pokemon.megay.move[i]
+      }
+    }
 
     this.firebase.subscribeUser(user => {
       const {pokemon} = user
