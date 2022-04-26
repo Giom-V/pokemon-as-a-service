@@ -309,7 +309,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
   if (tradeEffects) {
     swapBadge.id = tradeEffects.badgeId
     addPokemon(destination, swapBadge)
-    html += `Instead of receiving ${tradeEffects.name1}, a ${tradeEffects.name2} arrived.<br>`
+    html += `Instead of receiving ${tradeEffects.name1}, a ${tradeEffects.name2} arrived. `
 
     itemEntry = {
       item: tradeEffects.consumesItem ? item : 'Link Cable',
@@ -330,7 +330,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
       throw new Error(`Origin does not have item ${item}`)
     }
     if (!tradeEffects?.consumesItem) {
-      // html += `You receive one ${item} as an extra gift.<br>`
+      // html += `You receive one ${item} as an extra gift. `
       // Grant item to `destination`
       awardItem(destination, item)
       origin.items[item]!--
