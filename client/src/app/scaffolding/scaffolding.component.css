@@ -43,3 +43,22 @@ mat-drawer a {
 nav > a {
   display: block;
 }
+
+.achievement-toast {
+  position: absolute;
+  top: -50px;
+  left: 16px;
+  background: var(--card-background-color);
+  border: solid 1px var(--menu-text-color);
+  color: var(--app-text-color);
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.achievement-toast.show {
+  top: 10px;
+}

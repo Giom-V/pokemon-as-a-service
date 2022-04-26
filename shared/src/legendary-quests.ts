@@ -698,7 +698,7 @@ export const captureGroudon: LegendaryQuest = {
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: ONE_WEEK_ERR
   }, {
-    completed: (r) => r.hiddenItemsFound.includes(RED_ORB),
+    completed: requireItem('redorb'),
     msg: 'You have found a large volcanic cavern. The entrance seems to be sealed.'
   }, {
     completed: requirePotw(P.Camerupt),
@@ -729,7 +729,7 @@ export const captureKyogre: LegendaryQuest = {
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: ONE_WEEK_ERR
   }, {
-    completed: (r) => r.hiddenItemsFound.includes(BLUE_ORB),
+    completed: requireItem('blueorb'),
     msg: 'You have found a large underwater cavern. The entrance seems to be blocked.'
   }, {
     completed: requirePotw(P.Sharpedo),
@@ -751,7 +751,7 @@ export const captureKyogre: LegendaryQuest = {
     msg: 'The light of the moon reflects on the water. It reminds you of a certain Pokémon.'
   }, {
     completed: (r) => r.location.forecast === 'Rain' || r.location.forecast === 'Thunderstorm',
-    msg: 'The weather is fairly arid. There is nothing of note.'
+    msg: 'The weather is fairly dry. There is nothing of note.'
   }]
 }
 

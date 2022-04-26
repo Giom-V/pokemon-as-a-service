@@ -20,6 +20,7 @@ import { ManagerService } from '../dialogs/manager.service';
 import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
 import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from '../../../../shared/src/raid-bosses';
+import { AchievementsService } from '../service/achievements.service';
 
 interface Gate {
   kanto: boolean
@@ -43,8 +44,8 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('ddex') ddex?: ElementRef
   @ViewChild('movedialog') movedialog?: ElementRef
   @ViewChild('dmove') dmove?: ElementRef
+  @ViewChild('atoast') atoast?: ElementRef<HTMLDivElement>
   firestoreManual: boolean = false
-  forecastIcon: string = 'reply_all' // TODO Move to dedicated button
   buddy?: PokemonId
   gate: Gate = {
     kanto: false,
@@ -64,6 +65,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   constructor(
     private firebase: FirebaseService,
     private dialogs: ManagerService,
+    private achievements: AchievementsService, // Inject into framework
   ) {}
 
   ngOnInit(): void {
@@ -84,7 +86,6 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
       standardBosses: standardBosses,
       forecastBoss: forecastBoss,
       timeBoss: timeBoss,
-      
     }
     this.firebase.init()
     this.firebase.subscribeUser(user => {
@@ -112,6 +113,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
       this.movedialog!,
       this.dmove!,
     )
+    this.achievements.attach(this.atoast)
   }
 
   /**

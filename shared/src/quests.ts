@@ -844,27 +844,6 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'technical-machine',
   }]
 }, {
-  badge: 'catch-champ',
-  title: 'Catching Champion',
-  condition: ({currentBadges}) => currentBadges.length,
-  hints: [{
-    description: 'Catch 50 Pokémon.',
-    count: 50,
-    sprite: 'potw-item-pokeball',
-  }, {
-    description: 'Catch 200 Pokémon.',
-    count: 200,
-    sprite: 'potw-item-greatball',
-  }, {
-    description: 'Catch 500 Pokémon.',
-    count: 500,
-    sprite: 'potw-item-ultraball',
-  }, {
-    description: 'Catch 2000 Pokémon.',
-    count: 2000,
-    sprite: 'potw-item-masterball',
-  }]
-}, {
   badge: 'berry-farmer',
   title: 'Berry Farmer',
   condition: (r) => r.berryGrown,
@@ -1576,6 +1555,27 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 2500,
     sprite: 'type-poison5',
   }], // No more after gen 5
+}, {
+  badge: 'catch-champ',
+  title: 'Catching Champion',
+  condition: ({currentBadges}) => currentBadges.length,
+  hints: [{
+    description: 'Catch 50 Pokémon.',
+    count: 50,
+    sprite: 'potw-item-pokeball',
+  }, {
+    description: 'Catch 200 Pokémon.',
+    count: 200,
+    sprite: 'potw-item-greatball',
+  }, {
+    description: 'Catch 500 Pokémon.',
+    count: 500,
+    sprite: 'potw-item-ultraball',
+  }, {
+    description: 'Catch 2000 Pokémon.',
+    count: 2000,
+    sprite: 'potw-item-masterball',
+  }]
 }]
 
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
