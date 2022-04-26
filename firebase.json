@@ -11,6 +11,7 @@
       "destination": "/index.html"
     }],
     "headers": [
+      { "source":"/service-worker.js", "headers": [{"key": "Cache-Control", "value": "no-cache"}] },
       {
         "source": "**/*.js",
         "headers": [
@@ -52,7 +53,8 @@
             "value": "image/png"
           }
         ]
-      }
+      },
+      { "source":"**", "headers": [{"key": "Cache-Control", "value": "max-age=432000"}] }
     ]
   }, {
     "target": "next",
@@ -64,7 +66,10 @@
     "rewrites": [{
       "source": "**",
       "destination": "/index.html"
-    }]
+    }],
+    "headers": [
+      { "source":"**", "headers": [{"key": "Cache-Control", "value": "no-cache"}] }
+    ]
   }, {
     "target": "legacy",
     "public": "build/esm-bundled",

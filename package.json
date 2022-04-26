@@ -23,7 +23,7 @@
     "mystery": "node mysteryGift.js",
     "dowse": "node dowsingAll.js list",
     "dowse:deploy": "node dowsingAll.js",
-    "mailing-list": "expn -a pokemon-of-the-week",
+    "mailing-list": "expn -a pokemon-of-the-week > pokemon-of-the-week.csv",
     "daycare": "./node_modules/.bin/tsc --downlevelIteration --lib es2019 --target ES5 daycare-club.ts && node daycare-club.js"
   },
   "dependencies": {
