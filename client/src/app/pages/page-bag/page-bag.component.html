@@ -178,7 +178,7 @@
   <span title>Key Items</span>
   <i>Items that are key</i>
   <div *ngFor="let item of bag.key">
-    <sprite-item item="{{item.key}}"></sprite-item>
+    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)"></sprite-item>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
