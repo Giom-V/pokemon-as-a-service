@@ -55,12 +55,16 @@ export const Terrains: TerrainsMapType = {
     onAfterCasterMove: (_, target) => {
       const log = new Log()
       if (target.status) {
-        log.add(`${target.species} is no longer ${target.status.name}`)
+        log.add(`${target.species} is no longer ${target.status.name}ed due to the mist`)
         target.status = undefined
       }
       if (getCondition(target, 'Confusion')) {
-        log.add(`${target.species} is no longer Confused`)
+        log.add(`${target.species} is no longer Confused due to the mist`)
         removeCondition(target, 'Confusion')
+      }
+      if (getCondition(target, 'PoisonBad')) {
+        log.add(`${target.species} is no longer badly Poisoned due to the mist`)
+        removeCondition(target, 'PoisonBad')
       }
       return log
     }
@@ -74,7 +78,7 @@ export const Terrains: TerrainsMapType = {
       }
       if ((move.priority || 0) > 0) {
         move.failed = true
-        log.add(`${move.name} failed`)
+        log.add(`${move.name} was blocked by the mysterious surge of energy on the field`)
       }
       return log
     },
@@ -90,11 +94,11 @@ export const Terrains: TerrainsMapType = {
     onAfterCasterMove: (_, target) => {
       const log = new Log()
       if (target.status?.name === 'Asleep') {
-        log.add(`${target.species} is no longer asleep`)
+        log.add(`${target.species} is no longer asleep and was shocked awake`)
         target.status = undefined
       }
       if (getCondition(target, 'Drowsy')) {
-        log.add(`${target.species} is no longer Drowsy`)
+        log.add(`${target.species} is no longer Drowsy and was shocked to attention`)
         removeCondition(target, 'Drowsy')
       }
       return log
