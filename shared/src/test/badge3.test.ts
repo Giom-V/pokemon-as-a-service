@@ -73,6 +73,15 @@ test('Personality parsing', t => {
 
   const bulbasaur = B.toPersonality('YfY0', 1)
   t.is('pokeball', bulbasaur.pokeball)
+
+  const kyurem = B.toPersonality('AYf_4', 646)
+  t.log('AYf_4', 646)
+  t.log(toBase16('AYf_4').padStart(8, '0'))
+  t.log('24F0FF84'.substring(0, 2))
+  t.log(parseInt('24', 16))
+  t.log()
+  t.fail()
+  t.is('safariball', kyurem.pokeball)
 })
 
 test('Personality encoding', t => {
@@ -98,6 +107,18 @@ test('Personality encoding', t => {
   }
   // 12_FE_FF_03
   t.is(B.fromPersonality(femaleSnorunt, 361), 'i-LY3')
+
+  const safariBallKyurem: B.Personality = {
+    affectionate: false,
+    gender: '',
+    pokeball: 'safariball',
+    location: 'US-MTV',
+    shiny: false,
+    variant: undefined,
+    form: undefined,
+  }
+  t.log(toBase16(''))
+  t.is(B.fromPersonality(safariBallKyurem, 646), '4Yf_4')
 })
 
 test('Default tags I/O', t => {
@@ -174,8 +195,8 @@ test('fromLegacy', t => {
 })
 
 test('Badge.toSprite', t => {
-  t.is(Badge.fromLegacy('potw-201-?').toSprite(), 'potw-201-%3F')
-  t.is(new Badge('39#Y1K4').toSprite(), 'potw-201-%3F')
+  t.is(Badge.fromLegacy('potw-201-?').toSprite(), 'potw-201-question')
+  t.is(new Badge('39#Y1K4').toSprite(), 'potw-201-question')
 })
 
 test('Badge.match (simple)', t => {

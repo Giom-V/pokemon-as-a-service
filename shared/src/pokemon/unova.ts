@@ -2803,7 +2803,7 @@ export const unovaBuilder = {
   'potw-621': ensurePkmnBuilder({
     species: 'Druddigon', type1: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'], shiny: 'WILD',
-    eggBase: 'potw-621', eggGroup: ['Dragon'],
+    eggBase: 'potw-621', eggGroup: ['Dragon', 'Monster'],
     pokedex: `It warms its body by absorbing sunlight with its wings. When its body temperature falls, it can no longer move.`,
     hp: 77, attack: 120, defense: 90, spAttack: 60, spDefense: 90, speed: 48,
     move: ['Dragon Claw'],

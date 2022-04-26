@@ -3195,7 +3195,7 @@ export const kantoBuilder = {
     novelMoves: [[],
       ['Iron Tail'],
       ['Stone Edge', 'Rock Polish'],
-      ['Iron Head', 'Wrap', 'Rototiller'],
+      ['Iron Head', 'Rototiller'],
       ['Earthquake', 'Gyro Ball', 'Magnet Rise'],
     ],
     "spAttack": 30,
