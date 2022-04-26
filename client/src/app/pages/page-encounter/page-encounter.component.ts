@@ -225,7 +225,7 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
     // the current tab corresponds to the lure.
     this.selectedLure = {
       "Backlot's Trophy Garden": 'trophygardenkey' as LureId,
-      'Friend Safari': 'friendsafari' as LureId,
+      'Friend Safari': 'friendsafaripass' as LureId,
     }[event.tab.textLabel] || undefined
     console.debug(`Move to ${this.selectedLure}`)
   }
