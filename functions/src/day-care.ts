@@ -285,6 +285,7 @@ export const daycare = functions.https.onCall(async (data: DaycareParams, contex
         items: user.items as any,
         location: Globe[user.location],
         target: mother.toString(),
+        gyroZ: 0,
       })
 
       // Insert data back to user doc
@@ -366,6 +367,7 @@ export const daycare = functions.https.onCall(async (data: DaycareParams, contex
       items: user.items as any,
       location: Globe[user.location],
       target: father.toString()!,
+      gyroZ: 0,
     })
 
     // Insert data back to user doc

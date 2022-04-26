@@ -4,8 +4,9 @@ import * as P from '../type-pokemon-ids'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
 import { ItemId } from '../items-list'
-import { BadgeId } from '../pokemon/types'
 import { Badge, Pokemon } from '../badge3'
+
+const gyroZ = 0 // Default
 
 test('Eevee hours', t => {
   const friendship = ItemAvailability.kelpsy!
@@ -60,21 +61,21 @@ test('Use item fail precondition', t => {
   t.throws(() => useItem({
     target: Pokemon(P.Abomasnow),
     item: 'pokeball',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }))
 
   // Abomasnow does not evolve
   t.throws(() => useItem({
     target: Pokemon(P.Abomasnow),
     item: 'rarecandy',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }))
 
   // Cannot use item at this time
   t.throws(() => useItem({
     target: Pokemon(P.Riolu),
     item: 'kelpsy',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }))
 })
 
@@ -97,7 +98,7 @@ test('Location evolutions', t => {
     target: Pokemon(P.Eevee),
     item: 'rarecandy',
     location: Globe['BR-GRU'],
-    pokemon, hours, items,
+    pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Leafeon)).toLegacyString(),
@@ -108,7 +109,7 @@ test('Location evolutions', t => {
     target: Pokemon(P.Eevee),
     item: 'rarecandy',
     location: Globe['FI-HEL'],
-    pokemon, hours, items,
+    pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Glaceon)).toLegacyString(),
@@ -119,7 +120,7 @@ test('Location evolutions', t => {
     target: Nosepass,
     item: 'rarecandy',
     location: Globe['US-BLD'],
-    pokemon, hours, items,
+    pokemon, hours, items,  gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Probopass, {variant: 1})).toLegacyString(),
@@ -130,7 +131,7 @@ test('Location evolutions', t => {
     target: Magneton,
     item: 'rarecandy',
     location: Globe['US-BLD'],
-    pokemon, hours, items,
+    pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Magnezone, {shiny: true})).toLegacyString(),
@@ -141,14 +142,14 @@ test('Location evolutions', t => {
     target: Pokemon(P.Eevee),
     item: 'rarecandy',
     location: Globe['US-MTV'],
-    pokemon, hours, items,
+    pokemon, hours, items, gyroZ,
   }))
 
   t.deepEqual(useItem({
     target: Eevee2,
     item: 'rarecandy',
     location: Globe['FI-HEL'],
-    pokemon, hours, items,
+    pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Glaceon, {shiny: true, variant: 1})).toLegacyString(),
@@ -175,7 +176,7 @@ test('Basic evolutions', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Eevee),
     item: 'firestone',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Flareon)).toLegacyString(),
@@ -185,7 +186,7 @@ test('Basic evolutions', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Metapod),
     item: 'expcandyxl',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Butterfree)).toLegacyString(),
@@ -195,7 +196,7 @@ test('Basic evolutions', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Snorunt, {gender: 'female'}),
     item: 'dawnstone',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Froslass, {gender: 'female'})).toLegacyString(),
@@ -205,7 +206,7 @@ test('Basic evolutions', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Bidoof, {gender: 'female'}),
     item: 'rarecandy',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Bibarel, {gender: 'female'})).toLegacyString(),
@@ -215,7 +216,7 @@ test('Basic evolutions', t => {
   const unformedCherubiToFormedCherrim = useItem({
     target: Pokemon(P.Cherubi),
     item: 'rarecandy',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   })
   const cherrim = Badge.fromLegacy(unformedCherubiToFormedCherrim.output)
   t.true(['overcast', 'sunshine'].includes(cherrim.personality.form))
@@ -223,7 +224,7 @@ test('Basic evolutions', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Kirlia, {gender: 'male'}),
     item: 'dawnstone',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Gallade, {gender: 'male'})).toLegacyString(),
@@ -249,7 +250,7 @@ test('Form shifts', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Castform),
     item: 'tr-Sunny Day',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
@@ -259,7 +260,7 @@ test('Form shifts', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Castform, {form: 'rainy'}),
     item: 'tr-Sunny Day',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
@@ -269,7 +270,7 @@ test('Form shifts', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Castform, {form: 'rainy'}),
     item: 'tr-Defog',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Castform)).toLegacyString(),
@@ -279,7 +280,7 @@ test('Form shifts', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Rotom, {form: 'fan'}),
     item: 'brokenlight',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Rotom)).toLegacyString(),
@@ -289,7 +290,7 @@ test('Form shifts', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Cherrim, {form: 'overcast', shiny: true, variant: 1}),
     item: 'tr-Sunny Day',
-    location, pokemon, hours, items,
+    location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
     output: new Badge(Pokemon(P.Cherrim, {form: 'sunshine', shiny: true, variant: 1})).toLegacyString(),
@@ -315,7 +316,7 @@ test('Functional evolutions', t => {
     target: Pokemon(P.Riolu),
     item: 'kelpsy',
     hours: 12,
-    location, pokemon, items,
+    location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Lucario)).toLegacyString(),
@@ -328,14 +329,14 @@ test('Functional evolutions', t => {
       target: Pokemon(P.Riolu),
       item: 'kelpsy',
       hours: 24,
-      location, pokemon, items,
+      location, pokemon, items, gyroZ,
     })
   })
 
   t.deepEqual(useItem({
     target: Pokemon(P.Nincada),
     item: 'rarecandy',
-    hours, location, pokemon, items,
+    hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Ninjask)).toLegacyString(),
@@ -363,7 +364,7 @@ test('Burmy evolution', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Burmy, {gender: 'male'}),
     item: 'rarecandy',
-    hours, location, pokemon, items,
+    hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim, {gender: 'male'})).toLegacyString(),
@@ -373,7 +374,7 @@ test('Burmy evolution', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Burmy),
     item: 'rarecandy',
-    hours, location, pokemon, items,
+    hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim)).toLegacyString(),
@@ -383,7 +384,7 @@ test('Burmy evolution', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Burmy, {form: 'trash', gender: 'female'}),
     item: 'rarecandy',
-    hours, location, pokemon, items,
+    hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Wormadam, {form: 'trash', gender: 'female'})).toLegacyString(),
@@ -393,7 +394,7 @@ test('Burmy evolution', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Burmy, {gender: 'male', form: 'plant'}),
     item: 'expcandym',
-    hours, location, pokemon, items,
+    hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim, {gender:'male'})).toLegacyString(),
@@ -403,7 +404,7 @@ test('Burmy evolution', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Burmy, {gender: 'male', form: 'plant', variant: 1}),
     item: 'expcandym',
-    hours, location, pokemon, items,
+    hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Mothim, {gender:'male', variant: 1})).toLegacyString(),
@@ -425,7 +426,7 @@ test('Combee evo', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Combee, {gender: 'female'}),
     item: 'rarecandy',
-    hours, location, pokemon, items,
+    hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
     output: new Badge(Pokemon(P.Vespiquen, {gender: 'female'})).toLegacyString(),
@@ -436,7 +437,7 @@ test('Combee evo', t => {
     useItem({
       target: Pokemon(P.Combee, {gender: 'male'}),
       item: 'rarecandy',
-      hours, location, pokemon, items,
+      hours, location, pokemon, items, gyroZ,
     })
   })
 })
