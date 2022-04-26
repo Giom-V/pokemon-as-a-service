@@ -93,7 +93,9 @@ function getUserLotto() {
 }
 
 async function getUniqueUserTrades(userId): Promise<Set<String>> {
-  const noTrades = await adventureLogNumber(userId, 'countGts')
+  const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+  const userData = userDoc.data()
+  const noTrades = (userData.trainersTraded || 0) + (userData.gtsTraded || 0)
 
   // You will always have one
   const uniqueTradeIds = new Set(['me'])
