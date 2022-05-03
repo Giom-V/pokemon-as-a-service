@@ -1598,6 +1598,14 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
   })
 })
 
+function matrixToArray(matrix: number[][]) {
+  const flatArray: string[] = []
+  for (const row of matrix) {
+    flatArray.push(row.join(',')) // We will need to decode this on the client-side
+  }
+  return flatArray
+}
+
 async function raidStats() {
   const wins: number[][] = Array(raidBattleSettings.length).fill([])
   const losses: number[][] = Array(raidBattleSettings.length).fill([])
@@ -1636,10 +1644,13 @@ async function raidStats() {
     }
   })
 
+  console.log('Get ratio now.')
   const ratio: number[][] = [[]]
-  for (let i = 0; i <= raidBattleSettings.length; i++) {
+  for (let i = 1; i < raidBattleSettings.length; i++) {
+    console.log(`Rating for ${i} star`)
     ratio[i] = Array(24).fill(1) // Load '1' by default even if not correct
-    for (let j = 0; j <= 24; j++) {
+    for (let j = 1; j <= 24; j++) {
+      console.log(`    When there are ${j} players`)
       if (wins[i][j] && !losses[i][j]) {
         ratio[i][j] = 1
       } else if (losses[i][j] && !wins[i][j]) {
@@ -1656,8 +1667,15 @@ async function raidStats() {
   console.table(losses)
   console.log('W/L Ratio')
   console.table(ratio)
+
+  // Cannot return arrays of arrays
+  // https://stackoverflow.com/questions/54785637/cloud-functions-error-cannot-convert-an-array-value-in-an-array-value
+  // Convert to a comma-separated list that is basically this (but different)
+
   return {
-    wins, losses, ratio
+    wins: matrixToArray(wins),
+    losses: matrixToArray(losses),
+    ratio: matrixToArray(ratio),
   }
 }
 
