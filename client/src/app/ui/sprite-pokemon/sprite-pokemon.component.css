@@ -46,28 +46,28 @@ img {
 }
 
 img.var0 {
-  background: url('/images/sprites/bgvar0.png');
+  background-image: url('/images/sprites/bgvar0.png');
 }
 img.var1 {
-  background: url('/images/sprites/bgvar1.png');
+  background-image: url('/images/sprites/bgvar1.png');
 }
 img.var2 {
-  background: url('/images/sprites/bgvar2.png');
+  background-image: url('/images/sprites/bgvar2.png');
 }
 img.var3 {
-  background: url('/images/sprites/bgvar3.png');
+  background-image: url('/images/sprites/bgvar3.png');
 }
 img.var4 {
-  background: url('/images/sprites/bgvar4.png');
+  background-image: url('/images/sprites/bgvar4.png');
 }
 img.var5 {
-  background: url('/images/sprites/bgvar5.png');
+  background-image: url('/images/sprites/bgvar5.png');
 }
 img.var6 {
-  background: url('/images/sprites/bgvar6.png');
+  background-image: url('/images/sprites/bgvar6.png');
 }
 img.var7 {
-  background: url('/images/sprites/bgvar7.png');
+  background-image: url('/images/sprites/bgvar7.png');
 }
 
 img:hover {
