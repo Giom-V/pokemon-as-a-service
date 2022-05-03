@@ -1,9 +1,11 @@
-<img src="{{src}}" alt="Quest medal {{quest?.title}} {{medal?.title}}"
-  (click)="open()" class="{{classList}}" *ngIf="!gated" />
+<img src="{{src}}" (click)="open()" class="{{classList}}" *ngIf="!gated"
+    alt="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
+    title="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
+  />
 
 <dialog #dialog>
   <div *ngIf="medal">
-    <h1>{{medal.title}}</h1>
+    <h1>{{medal.title}} {{medalStage}}</h1>
     <p>
       {{stage?.description}}
       <br>

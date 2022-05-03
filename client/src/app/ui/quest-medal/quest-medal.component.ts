@@ -34,6 +34,7 @@ export class QuestMedalComponent implements OnInit {
   classList: string = ''
   src?: string
   stage?: SubMedal
+  medalStage?: number
   counter?: number
   nextStage?: SubMedal
   gated: boolean = false
@@ -123,6 +124,10 @@ export class QuestMedalComponent implements OnInit {
     })()
     this.stage = medal
     this.counter = counter
+    if (this.medal.hints.length > 1) {
+      // Add this number to differentiate with increasing levels
+      this.medalStage = i
+    }
     this.nextStage = this.medal!.hints[i]
     this.src = quest(this.stage.sprite)
     if (counter < this.medal!.hints[0].count) {
