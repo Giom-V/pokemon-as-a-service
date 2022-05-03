@@ -8,7 +8,7 @@ import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Badge } from '../../../../shared/src/badge3';
-import { datastore } from '../../../../shared/src/pokemon';
+import { datastore, get } from '../../../../shared/src/pokemon';
 import { babyProduced } from '../../../../shared/src/breeding-club';
 import { PokemonEntries } from '../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../shared/src/pokemon/types';
@@ -21,6 +21,10 @@ import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
 import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from '../../../../shared/src/raid-bosses';
 import { AchievementsService } from '../service/achievements.service';
+import { SHINY_LIST } from '../../../../shared/src/shiny';
+import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map';
+import { FriendSafariMap } from '../../../../shared/src/friend-safari';
+import { ITEMS } from '../../../../shared/src/items-list';
 
 interface Gate {
   kanto: boolean
@@ -58,7 +62,8 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   }
 
   get questLabel() {
-    if (new Date().getDate() === 1) return 'NFTs' // April Fools!
+    const d = new Date()
+    if (d.getDate() === 1 && d.getMonth() === 3) return 'NFTs' // April Fools!
     return 'Quests'
   }
 
@@ -77,9 +82,15 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     window['babyProduced'] = babyProduced
     window['ACTIVE_RESEARCH'] = ACTIVE_RESEARCH
     window['datastore'] = datastore
+    window['datastoreGet'] = get
     window['LEGENDARY_ITEM_QUESTS'] = LEGENDARY_ITEM_QUESTS
     window['ONEP_ACHIEVEMENTS'] = ONEP_ACHIEVEMENTS
     window['COMMUNITY_ACHIEVEMENTS'] = COMMUNITY_ACHIEVEMENTS
+    window['SHINY_LIST'] = SHINY_LIST
+    window['HOLD_ITEMS'] = HOLD_ITEMS
+    window['ENCOUNTER_MAP'] = ENCOUNTER_MAP
+    window['ITEMS'] = ITEMS
+    window['FriendSafariMap'] = FriendSafariMap
     window['bosses'] = {
       regionBoss: regionBoss,
       terrainBoss: terrainBoss,
