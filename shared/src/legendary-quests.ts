@@ -166,12 +166,12 @@ export function requireType(type: Type, count: number) {
   .reduce((prev, curr) => prev + curr) >= count
 }
 
-export function requireItem(item: ItemId | ItemId[]): (req: Requirements) => boolean {
+export function requireItem(item: ItemId | ItemId[], count = 1): (req: Requirements) => boolean {
   if (Array.isArray(item)) {
     return (req: Requirements) =>
-      item.filter(i => req.items[i] !== undefined && req.items[i]! > 0).length === item.length
+      item.filter(i => req.items[i] !== undefined && req.items[i]! >= count).length === item.length
   }
-  return (req: Requirements) => req.items[item] !== undefined && req.items[item]! > 0
+  return (req: Requirements) => req.items[item] !== undefined && req.items[item]! >= count
 }
 
 export function countItem(item: ItemId[]): (req: Requirements) => number {
@@ -384,9 +384,6 @@ export const FriendSafari: LegendaryQuest = {
   }, {
     completed: (r) => { return requirePotw([...FriendSafariMap[r.id]])(r) },
     msg: 'Have you visited the Friend Safari from Kalos? There are some Pokémon you will find there.'
-  }, {
-    completed: () => false,
-    msg: 'Please wait just a bit longer for this quest to be ready.'
   }]
 }
 
@@ -416,7 +413,7 @@ export const SootSack: LegendaryQuest = {
     msg: 'You have caught a lot of Pokémon! Take a break with a cookie.'
   }, {
     completed: (r) => false,
-    msg: 'The Unown Report feature is close to launch. Please wait a bit longer.'
+    msg: 'The feature is close to launch. Please wait a bit longer.'
   }]
 }
 
@@ -450,7 +447,7 @@ export const OddKeystone: LegendaryQuest = {
     msg: 'Collect experience with Dark-type Pokémon.'
   }, {
     completed: (r) => false,
-    msg: 'The Unown Report feature is close to launch. Please wait a bit longer.'
+    msg: 'This feature is close to launch. Please wait a bit longer.'
   }]
 }
 
@@ -1651,5 +1648,263 @@ export const getRevealGlass: LegendaryQuest = {
   }, {
     completed: requireItem(['dnasplicerblack', 'dnasplicerwhite']),
     msg: 'Perhaps the scientist Colress knows more about the Djinns. Have you worked with him before?',
+  }]
+}
+
+export const Xerneas: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('charizarditex'),
+    msg: 'Did you know there is a waX to Mega Evolve Charizard?'
+  }, {
+    completed: requireItem('mewtwoitex'),
+    msg: 'Did you know there is a waX to Mega Evolve Mewtwo?'
+  }, {
+    completed: requirePotw(P.Starmie),
+    msg: 'Have you seen this Pokémon? It looks like a star!'
+  }, {
+    completed: requirePotw(P.Pinsir),
+    msg: 'Have you seen this Pokémon? It has large pincers on its head!'
+  }, {
+    completed: requirePotw(P.Houndoom),
+    msg: 'Have you seen this Pokémon? It has two sinister horns on its hot head!'
+  }, {
+    completed: requirePotw(P.Mightyena),
+    msg: 'Have you seen this Pokémon? It has a sinister snarl like a laugh!'
+  }, {
+    completed: requirePotw(P.Aggron),
+    msg: 'Have you seen this Pokémon? It has a steely exterior!'
+  }, {
+    completed: requirePotw(P.Cradily),
+    msg: 'Have you seen this Pokémon? It has thick roots embedded in old stone!'
+  }, {
+    completed: requirePotw(P.Armaldo),
+    msg: 'Have you seen this Pokémon? It has sharp claws embedded in old stone!'
+  }, {
+    completed: requirePotw(P.Sawk),
+    msg: 'Have you seen this Pokémon? It has a strong chop with its blue hands!'
+  }, {
+    completed: requirePotw(P.Starmie), // FIXME
+    msg: 'Have you seen this Pokémon? It has a sweet odor like a cupcake!'
+  }, {
+    completed: requirePotw(P.Starmie), // FIXME
+    msg: 'Have you seen this Pokémon? It shoots projectiles from its claw!'
+  }, {
+    completed: requirePotw(Potw(P.Florges, {form: 'yellow'})),
+    msg: 'Have you seen this Pokémon? Its bright yellow and smells like a flower!'
+  }, {
+    completed: requirePotw(Potw(P.Aegislash, {form: 'shield'})),
+    msg: 'Have you seen this Pokémon? It holds a shield!'
+  }, {
+    completed: requirePotw(Potw(P.Meowstic, {gender: 'male'})),
+    msg: 'Have you seen this Pokémon? It purrs and licks its dark fur!'
+  }]
+}
+
+export const Yveltal: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('charizarditey'),
+    msg: 'Did you know there is a waY to Mega Evolve Charizard?'
+  }, {
+    completed: requireItem('mewtwoitey'),
+    msg: 'Did you know there is a waY to Mega Evolve Mewtwo?'
+  }, {
+    completed: requirePotw(P.Cloyster),
+    msg: 'Have you seen this Pokémon? It is quite shy, cloistering itself off from strangers!'
+  }, {
+    completed: requirePotw(P.Heracross),
+    msg: 'Have you seen this Pokémon? It has a large horn on its head!'
+  }, {
+    completed: requirePotw(P.Manectric),
+    msg: 'Have you seen this Pokémon? It runs like a bolt of lightning!'
+  }, {
+    completed: requirePotw(P.Liepard),
+    msg: 'Have you seen this Pokémon? It has a sinister snarl like a purr!'
+  }, {
+    completed: requirePotw(P.Tyranitar),
+    msg: 'Have you seen this Pokémon? It has a tyrannical look on its face!'
+  }, {
+    completed: requirePotw(P.Omastar),
+    msg: 'Have you seen this Pokémon? It has a helix shape embedded in old stone!'
+  }, {
+    completed: requirePotw(P.Kabutops),
+    msg: 'Have you seen this Pokémon? It has thick dome head embedded in old stone!'
+  }, {
+    completed: requirePotw(P.Throh),
+    msg: 'Have you seen this Pokémon? It has a powerful throw with its red hands!'
+  }, {
+    completed: requirePotw(P.Starmie), // FIXME
+    msg: 'Have you seen this Pokémon? It has a pleasant aroma and a beak-like face!'
+  }, {
+    completed: requirePotw(P.Dragalge),
+    msg: 'Have you seen this Pokémon? It has a long plant-like tail!'
+  }, {
+    completed: requirePotw(Potw(P.Florges, {form: 'yellow'})),
+    msg: 'Have you seen this Pokémon? Its bright yellow and smells like a flower!'
+  }, {
+    completed: requirePotw(Potw(P.Aegislash, {form: 'blade'})),
+    msg: 'Have you seen this Pokémon? It holds a sword!'
+  }, {
+    completed: requirePotw(Potw(P.Meowstic, {gender: 'female'})),
+    msg: 'Have you seen this Pokémon? It purrs and licks its light fur!'
+  }]
+}
+
+export const ZygardeCell: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw([
+      Potw(P.Gourgeist, {form: 'small'}),
+      Potw(P.Gourgeist, {form: 'average'}),
+      Potw(P.Gourgeist, {form: 'large'}),
+      Potw(P.Gourgeist, {form: 'super'}),
+    ]),
+    msg: 'Have you seen this Pokémon? As it grows from a seed, it can come in four distinct sizes.'
+  }, {
+    completed: requirePotw(P.Pangoro),
+    msg: 'Have you seen this Pokémon? It gets darker as it evolves.'
+  }, {
+    completed: requirePotw(Potw(P.Florges, {form: 'red'})),
+    msg: 'Have you seen this Pokémon? It has a majestic red coloration that smells like a flower!'
+  }, {
+    completed: () => false,
+    msg: "This one's haircut looks like a heart."
+  }, {
+    completed: () => false,
+    msg: "This one's haircut makes it look like a star."
+  }, {
+    completed: () => false,
+    msg: "This one's haircut is a tad matronly."
+  }, {
+    completed: requireItem('tm-Infestation'),
+    msg: 'Placeholder'
+  }, {
+    completed: requireItem('tm-Head Smash'),
+    msg: 'Placeholder'
+  }]
+}
+
+export const Diancie: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('soot', 1000), // Is this too high?
+    msg: 'Before you can collect diamonds, you need to start with dirt.',
+  }, {
+    completed: () => false,
+    msg: 'Have you seen this Pokémon? Its bejeweled body has been formed under intense pressure.'
+  }, {
+    completed: requirePotw([
+      // P.Aromatisse,
+      // P.Slurpuff,
+      // P.Barbaracle,
+      // P.Sylveon
+    ]),
+    msg: 'There are a number of Fairy and Rock-type Pokémon from the Kalos region.'
+  }, {
+    completed: requirePotw(Potw(P.Florges, {form: 'blue'})),
+    msg: 'Have you seen this Pokémon? It has a sky blue coloration that smells like a flower!'
+  }, {
+    completed: () => false,
+    msg: "This one's haircut reminds you of diamonds."
+  }, {
+    completed: () => false,
+    msg: "This one's haircut makes it look quite deputable."
+  }, {
+    completed: requireItem([]),
+    msg: 'TODO'
+  }, {
+    completed: requireItem('tm-Power-Up Punch'),
+    msg: 'Placeholder'
+  }, {
+    completed: requireItem('tm-Petal Blizzard'),
+    msg: 'Placeholder'
+  }]
+}
+
+export const Hoopa: LegendaryQuest = {
+  hints: [{
+    completed: () => false,
+    msg: 'Have you seen this Pokémon? It once terrorized the prehistoric lands of Kalos.'
+  }, {
+    completed: () => false,
+    msg: 'Have you seen this Pokémon? It once brightened the prehistoric lands of Kalos.'
+  }, {
+    completed: requirePotw([
+    ]),
+    msg: 'Did you know that this Pokémon\'s form depends on where it is when it evolves?'
+  }, {
+    completed: requirePotw(Potw(P.Florges, {form: 'orange'})),
+    msg: 'Have you seen this Pokémon? It has a warm orange coloration that smells like a flower!'
+  }, {
+    completed: () => false,
+    msg: "This one's haircut reminds you of kabuki."
+  }, {
+    completed: () => false,
+    msg: "This one's haircut gives major Egyptian vibes."
+  }, {
+    completed: requireItem([]),
+    msg: 'TODO'
+  }, {
+    completed: requireItem('tm-Nuzzle'),
+    msg: 'Placeholder'
+  }, {
+    completed: requireItem('tm-Play Rough'),
+    msg: 'Placeholder'
+  }]
+}
+
+export const PrisonBottle: LegendaryQuest = {
+  hints: [{
+    completed: () => false,
+    msg: 'Elite Four member Malva has a terrific Talonflame',
+  }, {
+    completed: () => false,
+    msg: 'Elite Four member Wikstrom has an agile Aegislash',
+  }, {
+    completed: () => false,
+    msg: 'Elite Four member Drasna has a nice Noiven',
+  }, {
+    completed: () => false,
+    msg: 'Elite Four member Siebold has a barbaric Barbaracle',
+  }, {
+    completed: () => false,
+    msg: 'Champion Diantha has a way to mega evolve her Gardevoir',
+  }, {
+    completed: () => false,
+    msg: 'Have you caught a master of time?',
+  }, {
+    completed: () => false,
+    msg: 'Have you caught a master of space?',
+  }, {
+    completed: () => false,
+    msg: 'There are ancient myths about a Pokémon that likes to open rings to other dimensions',
+  }]
+}
+
+export const Volcanion: LegendaryQuest = {
+  hints: [{
+    completed: () => false,
+    msg: 'There are many Water-type Pokémon that live near the coasts of Kalos.'
+  }, {
+    completed: () => false,
+    msg: 'There are many Fire-type Pokémon that live in the warm inlands of Kalos.'
+  }, {
+    completed: requirePotw(P.Goodra),
+    msg: 'Did you know that this Pokémon evolves when exposed to torrential downpours?'
+  }, {
+    completed: requirePotw(Potw(P.Florges, {form: 'white'})),
+    msg: 'Have you seen this Pokémon? It has an eggshell white coloration that smells like a flower!'
+  }, {
+    completed: () => false,
+    msg: "This one's haircut isn't spectacular, but it's just dandy."
+  }, {
+    completed: () => false,
+    msg: "This one's haircut is quite French."
+  }, {
+    completed: requireItem([]),
+    msg: 'TODO'
+  }, {
+    completed: requireItem('tm-Psyshock'),
+    msg: 'Placeholder'
+  }, {
+    completed: requireItem('tm-Freeze-Dry'),
+    msg: 'Placeholder'
   }]
 }

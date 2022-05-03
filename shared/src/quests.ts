@@ -23,6 +23,9 @@ export const TROPHY_GARDEN = 'BACKLOTANDBUTLER'
 export const LEGENDARY_RAIDS = 'ENIGMAMCHN'
 export const MEGABRACELET = 'MEGA_EVOLUTION'
 export const FRIENDSAFARI = 'LETSALLBEFRIENDS'
+export const SPIRITOMB = 'ONEHUNDREDEIGHT'
+export const ZYGARDECUBE = 'ZZZ_ZZZ_ZZZ'
+export const SOOTSACK = 'SPINDA_ME_RIGHT_ROUND'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -162,11 +165,19 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: SWARMS_UNLOCK,
   badge: 'rotoencounter',
-  title: 'Breakout! Wild swarms are everywhere!',
+  title: 'Breakout! Outbreaks of wild Pokémon are everywhere!',
   gate: CATCH_CHARM_RSE,
   hint: ['Professors around the world are seeing bunches of wild Pokémon. Can you help research what is going on?'],
   quest: L.Swarms,
   item: 'rotoencounter',
+}, {
+  docId: SOOTSACK,
+  badge: 'sootsack',
+  title: "Ash: Catch'em",
+  gate: CATCH_CHARM_RSE,
+  hint: ['You have found a business opportunity in the grasses near Mt. Chimney.'],
+  quest: L.SootSack,
+  item: 'sootsack',
 }, {
   docId: BANK_UNLOCK,
   badge: 'pokemonboxlink',
@@ -192,6 +203,14 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.TrophyGarden,
   item: 'trophygardenkey',
 }, {
+  docId: SPIRITOMB,
+  badge: 'oddkeystone',
+  title: 'What is inside the Odd Keystone?',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['You hear the sound of something wailing. Where is it coming from?'],
+  quest: L.OddKeystone,
+  item: 'oddkeystone',
+}, {
   docId: LEGENDARY_RAIDS,
   badge: 'potw-item-enigmastone',
   title: 'Discover the power of the Enigma Stone',
@@ -209,17 +228,21 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   item: 'megabracelet',
 }, {
   docId: FRIENDSAFARI,
-  badge: 'friendsafari',
+  badge: 'friendsafaripass',
   title: 'Granting access to the Friend Safari',
   gate: CATCH_CHARM_XY,
   hint: ['In the outskirts of the Kalos region there is a new safari zone.'],
   quest: L.FriendSafari,
   item: 'friendsafaripass',
-},
-// TODO: ZYGARDE
-// TODO: SOOT
-// TODO: SPIRITOMB
-]
+}, {
+  docId: ZYGARDECUBE,
+  badge: 'zygardecube',
+  title: 'Celluluar Collection',
+  gate: CATCH_CHARM_XY,
+  hint: ['Professor Sycamore is looking to bequeath you with a new quest.'],
+  quest: L.ZygardeCube,
+  item: 'zygardecube',
+}]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,
@@ -695,8 +718,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyKeldeo',
   badge: 'potw-647-shiny',
   boss: Potw(P.Keldeo, {shiny: true, var: 1}),
