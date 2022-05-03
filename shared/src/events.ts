@@ -76,7 +76,7 @@ export const Events: EventMap = {
     encounterHoldItems: [],
     shinyRate: 1,
     isActive: (user) => {
-      const dow = getLocalTime(user).getDay()
+      const dow = getLocalTime(user).day()
       return dow === 2 || dow === 4
     }
   },
@@ -88,7 +88,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       /* Friday */
-      return getLocalTime(user).getDay() === 5
+      return getLocalTime(user).day() === 5
     }
   },
   'CATCH_RALLY': {
@@ -127,7 +127,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 1 && date.getDate() === 6
+      return date.month() === 1 && date.date() === 6
     }
   },
   'VALENTINES_DAY': {
@@ -139,7 +139,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 1 && date.getDate() === 14
+      return date.month() === 1 && date.date() === 14
     }
   },
   'POKEMON_DAY': {
@@ -151,7 +151,7 @@ export const Events: EventMap = {
     shinyRate: 2,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 1 && date.getDate() === 27
+      return date.month() === 1 && date.date() === 27
     }
   },
   'ST_PATRICKS': {
@@ -163,7 +163,7 @@ export const Events: EventMap = {
     shinyRate: 1.5,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 2 && date.getDate() === 17
+      return date.month() === 2 && date.date() === 17
     }
   },
   'SPRING': {
@@ -175,7 +175,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 2 && date.getDate() === 21
+      return date.month() === 2 && date.date() === 21
     }
   },
   'APRIL_FOOLS': {
@@ -187,7 +187,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 3 && date.getDate() === 1
+      return date.month() === 3 && date.date() === 1
     }
   },
   'EARTH_DAY': {
@@ -199,7 +199,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 3 && date.getDate() === 22
+      return date.month() === 3 && date.date() === 22
     }
   },
   'STARWARS_DAY': {
@@ -211,7 +211,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 4 && date.getDate() === 4
+      return date.month() === 4 && date.date() === 4
     }
   },
   'GOOGLE_IO': {
@@ -220,10 +220,10 @@ export const Events: EventMap = {
     frequentSpecies: [],
     encounterHoldItems: ['cellbattery'],
     other: [],
-    shinyRate: 1.5,
+    shinyRate: 1.25,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 4 && date.getDate() >= 11 && date.getDate() <= 12
+      return date.month() === 4 && date.date() >= 11 && date.date() <= 12
     }
   },
   'SUMMER': {
@@ -237,7 +237,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 5 && date.getDate() === 21
+      return date.month() === 5 && date.date() === 21
     }
   },
   'ICE_CREAM_DAY': {
@@ -249,8 +249,8 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 6 && date.getDay() === 0 /* Sunday */
-        && date.getDate() < 21 && date.getDate() >= 14 /* Third Sunday */
+      return date.month() === 6 && date.day() === 0 /* Sunday */
+        && date.date() < 21 && date.date() >= 14 /* Third Sunday */
     }
   },
   'POTW_ANNIVERSARY': {
@@ -264,8 +264,8 @@ export const Events: EventMap = {
     shinyRate: 3,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 7 && date.getDay() === 3 /* Wednesday */
-        && date.getDate() < 21 && date.getDate() >= 14 /* Third Wed */
+      return date.month() === 7 && date.day() === 3 /* Wednesday */
+        && date.date() < 21 && date.date() >= 14 /* Third Wed */
     }
   },
   'YOUTH_DAY': {
@@ -276,7 +276,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 7 && date.getDate() === 12
+      return date.month() === 7 && date.date() === 12
     }
   },
   'SOFTWARE_FREEDOM_DAY': {
@@ -287,7 +287,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 8 && date.getDate() === 15
+      return date.month() === 8 && date.date() === 15
     }
   },
   'PIRATE_DAY': {
@@ -298,7 +298,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 8 && date.getDate() === 19
+      return date.month() === 8 && date.date() === 19
     }
   },
   'AUTUMN': {
@@ -312,7 +312,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 8 && date.getDate() === 21
+      return date.month() === 8 && date.date() === 21
     }
   },
   'HALLOWEEN': {
@@ -326,7 +326,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 9 && date.getDate() === 31
+      return date.month() === 9 && date.date() === 31
     }
   },
   'THANKSGIVING': {
@@ -337,8 +337,8 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 10 && date.getDay() === 4
-        && date.getDate() >= 21 && date.getDate() < 28
+      return date.month() === 10 && date.day() === 4
+        && date.date() >= 21 && date.date() < 28
     }
   },
   'WINTER': {
@@ -349,7 +349,7 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 11 && date.getDate() === 21
+      return date.month() === 11 && date.date() === 21
     }
   },
   'CHRISTMAS': {
@@ -360,8 +360,8 @@ export const Events: EventMap = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 11 &&
-        date.getDate() >= 23 && date.getDate() <= 26
+      return date.month() === 11 &&
+        date.date() >= 23 && date.date() <= 26
     }
   },
   'NEW_YEARS_EVE': {
@@ -372,8 +372,8 @@ export const Events: EventMap = {
     shinyRate: 2,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.getMonth() === 11 &&
-        date.getDate() >= 30
+      return date.month() === 11 &&
+        date.date() >= 30
     }
   },
 }
