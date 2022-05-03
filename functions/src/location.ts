@@ -180,7 +180,9 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
 
   locationMap[feebasLocation].feebas = true
   locationMap[registeelLocation].registeel = true
-  locationMap[regirockLocation].regirock = true
+  if (regirockLocation) {
+    locationMap[regirockLocation].regirock = true
+  }
   locationMap[regiceLocation].regice = true
   locationMap[unownLocation].unown = unownForm
 
@@ -194,7 +196,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     locationCache.forecasts[locId].registeel = locId === registeelLocation,
     locationCache.forecasts[locId].regirock = locId === regirockLocation,
     locationCache.forecasts[locId].regice = locId === regiceLocation,
-    locationCache.forecasts[locId].unown = locId === unownLocation ? unownForm : undefined,
+    locationCache.forecasts[locId].unown = locId === unownLocation ? unownForm : null,
     // All of our data is up to date now
     locationCache.forecasts[locId].readDoc = true
 
@@ -205,7 +207,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
         registeel: locId === registeelLocation,
         regirock: locId === regirockLocation,
         regice: locId === regiceLocation,
-        unown: locId === unownLocation ? unownForm : undefined,
+        unown: locId === unownLocation ? unownForm : null,
       })
     )
   }
