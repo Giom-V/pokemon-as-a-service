@@ -71,7 +71,8 @@ export const hatch = functions.https.onCall(async (data, context) => {
       // Already some factors like shiny and form are determined from breeding
       badge.personality.location = 'Hatched'
       addPokemon(user, badge)
-      await transaction.update(doc.ref, { eggs, pokemon: user.pokemon })
+      const {researchCurrent} = await accomodateResearch(user as Users.Doc, badge.toLegacyString(), 'pokeball')
+      await transaction.update(doc.ref, { eggs, pokemon: user.pokemon, researchCurrent })
 
       // Add an item to the items-history collection for stats
       await db.collection('items-history').add({
@@ -363,7 +364,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
         }
       }
    
-      const {researchCurrent} = accomodateResearch(user as Users.Doc, badge.toLegacyString(), pokeball)
+      const {researchCurrent} = await accomodateResearch(user as Users.Doc, badge.toLegacyString(), pokeball)
   
       try {
         await transaction.update(doc.ref, {

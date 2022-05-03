@@ -10,6 +10,7 @@ import { salamander } from './salamander'
 import { BerryId, FertilizerId, PokeballId } from '../../shared/src/type-item'
 import { shinyRate } from './game-config'
 import { F } from '../../shared/src/server-types'
+import { accomodateResearch } from './research-quests'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -196,6 +197,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     const user = userDoc.data()
     const {berryPlanted} = user
+    let {researchCurrent} = user
 
     const res: F.BerryHarvest.Res = {
       badge: [],
@@ -247,6 +249,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
             }
             badge.personality.location = user.location
             addPokemon(user, badge)
+            researchCurrent = (await accomodateResearch(user, badge.toLegacyString(), 'pokeball')).researchCurrent
           }
         }
       }
@@ -274,6 +277,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
       berryPlanted,
       items: user.items,
       berryGrown: FieldValue.increment(1),
+      researchCurrent,
     })
 
     // TODO AdventureLog update

@@ -31,6 +31,7 @@ import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
 import { getAllPokemon } from '../../shared/src/badge-inflate'
 import { toRequirements } from './users'
+import { accomodateResearch } from './research-quests'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -656,8 +657,14 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     claimedBoss.personality.pokeball = 'premierball'
     claimedBoss.personality.location = raid.location
     addPokemon(user, claimedBoss)
+    const {researchCurrent} = await accomodateResearch(user as Users.Doc, claimedBoss.toLegacyString(), 'premierball')
     if (!raidBattleSettings[raid.rating].mandateClaim) {
-      await transaction.update(userDoc.ref, { pokemon: user.pokemon, items, raidRecord })
+      await transaction.update(userDoc.ref, {
+        pokemon: user.pokemon,
+        items,
+        raidRecord,
+        researchCurrent,
+      })
     } else {
       console.log('Cannot update database right now')
     }
@@ -1018,13 +1025,20 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     claimedBoss.personality.pokeball = 'premierball'
     claimedBoss.personality.location = location
     addPokemon(user, claimedBoss)
+    const {researchCurrent} = await accomodateResearch(user as Users.Doc, claimedBoss.toLegacyString(), 'premierball')
     let {raidActive} = user
     if (!raidActive) {
       raidActive = {}
     } else {
       delete raidActive[raidId]
     }
-    await transaction.update(userRef.ref, { pokemon: user.pokemon, items, raidRecord, raidActive })
+    await transaction.update(userRef.ref, {
+      pokemon: user.pokemon,
+      items,
+      raidRecord,
+      raidActive,
+      researchCurrent
+    })
     // Mark that the prize has been given to prevent duplicate awards
     if (claimUsers) {
       const updatedClaimUsers = claimUsers.filter(id => id !== userId)

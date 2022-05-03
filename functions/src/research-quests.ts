@@ -8,18 +8,20 @@ import { randomItem } from "./utils";
 import { ItemId } from '../../shared/src/type-item';
 import { salamander } from "./salamander";
 import { awardItem } from "./users.utils";
+import { getLocation } from "./location";
 // Shim until Node v12: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
 const fromEntries = require('object.fromentries');
 
 const db = salamander(admin.firestore())
 const MAX_QUESTS = 5
 
-export const accomodateResearch = (
+export const accomodateResearch = async (
   user: Users.Doc,
   capturedPokemon: BadgeId,
   item: ItemId,
 ) => {
   const {researchCurrent} = user
+  const location = await getLocation(user.location)
   if (researchCurrent) {
     Object.keys(researchCurrent).forEach(research => {
       const task = ACTIVE_RESEARCH[research]
@@ -27,6 +29,7 @@ export const accomodateResearch = (
       const params: ResearchParams = {
         capturedPokemon,
         item,
+        location
       }
       if (task.completedStep(params)) {
         user.researchCurrent![research]++

@@ -11,12 +11,14 @@ import {regions} from './pokedex'
 import { ItemId } from "./items-list";
 import { BadgeId, Type } from "./pokemon/types";
 import { TeamsBadge } from "./badge2";
+import { getTides, getTidesByLocation, Location, timeOfDay } from './locations-list';
 
 export type ResearchOrigin = 'gen3' | 'gen4' | 'gen5' | 'gen6' | 'gen7' |
   'gen8' | 'gen8-pla'
 
 export interface ResearchParams {
   capturedPokemon?: BadgeId
+  location?: Location
   item?: ItemId
 }
 
@@ -714,6 +716,9 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   ABSOLITE: megaQuest([P.Absol], 'absolite'),
   HOUNDOOMITE: megaQuest([P.Houndour, P.Houndoom], 'houndoomite'),
   BLAZIKENITE: megaQuest([P.Torchic, P.Combusken, P.Blaziken], 'blazikenite'),
+  LUCARIOITE: megaQuest([P.Riolu, P.Lucario], 'lucarioite'),
+  MEDICHAMITE: megaQuest([P.Meditite, P.Medicham], 'medichamite'),
+  GARCHOMPITE: megaQuest([P.Gible, P.Gabite, P.Garchomp], 'garchompite'),
 }
 
 /**
@@ -973,6 +978,179 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
   },
 }
 
+export const QUEST_TRAVEL: Record<string, ResearchQuest> = {
+  CATCH_SNOW: {
+    title: 'Catch 5 Pokémon in the snow',
+    steps: 5,
+    icon: Sprite.item('snowball'),
+    prize: ['snowball'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.forecast === 'Snow',
+  },
+  CATCH_RAIN: {
+    title: 'Catch 5 Pokémon in the rain',
+    steps: 5,
+    icon: Sprite.item('absorbbulb'),
+    prize: ['absorbbulb'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.forecast === 'Rain',
+  },
+  CATCH_THUNDER: {
+    title: 'Catch 5 Pokémon in a thunderstorm',
+    steps: 5,
+    icon: Sprite.item('cellbattery'),
+    prize: ['cellbattery'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.forecast === 'Thunderstorm',
+  },
+  CATCH_WIND: {
+    title: 'Catch 5 Pokémon in heavy wind',
+    steps: 5,
+    icon: Sprite.item('prettywing'),
+    prize: ['prettywing'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.forecast === 'Windy',
+  },
+  CATCH_FOG: {
+    title: 'Catch 5 Pokémon in fog',
+    steps: 5,
+    icon: Sprite.item('luminousmoss'),
+    prize: ['luminousmoss'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.forecast === 'Fog',
+  },
+  CATCH_NA: {
+    title: 'Catch 5 Pokémon in North America',
+    steps: 5,
+    icon: Sprite.item('casteliacone'),
+    prize: ['casteliacone'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'North America',
+  },
+  CATCH_SA: {
+    title: 'Catch 5 Pokémon in South America',
+    steps: 5,
+    icon: Sprite.item('expcandym'),
+    prize: ['expcandym'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'South America',
+  },
+  CATCH_AMEA: {
+    title: 'Catch 5 Pokémon in Africa / Middle East',
+    steps: 5,
+    icon: Sprite.item('powerherb'),
+    prize: ['powerherb'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'Africa / Middle East',
+  },
+  CATCH_NE: {
+    title: 'Catch 5 Pokémon in Europe',
+    steps: 5,
+    icon: Sprite.item('shaloursable'),
+    prize: ['shaloursable'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'North Europe',
+  },
+  CATCH_ASIA: {
+    title: 'Catch 5 Pokémon in Asia',
+    steps: 5,
+    icon: Sprite.item('pewtercrunchies'),
+    prize: ['pewtercrunchies'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'Asia',
+  },
+  CATCH_PACIFIC: {
+    title: 'Catch 5 Pokémon in the Pacific Islands',
+    steps: 5,
+    icon: Sprite.item('strangesouvenir'),
+    prize: ['strangesouvenir'],
+    level: LEVEL.L5,
+    active: false, //TODO Wait until Gen 7
+    origin: 'gen7',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'Pacific Islands',
+  },
+  CATCH_DESERT: {
+    title: 'Catch 5 Pokémon in a desert area',
+    steps: 5,
+    icon: Sprite.item('stickybarb'),
+    prize: ['stickybarb'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.terrain === 'Desert',
+  },
+  CATCH_MOUNTAIN: {
+    title: 'Catch 5 Pokémon in a mountain area',
+    steps: 5,
+    icon: Sprite.item('rockyhelmet'),
+    prize: ['rockyhelmet'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.terrain === 'Mountain',
+  },
+  CATCH_FOREST: {
+    title: 'Catch 5 Pokémon in a forest area',
+    steps: 5,
+    icon: Sprite.item('leek'),
+    prize: ['leek'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.terrain === 'Forest',
+  },
+  CATCH_OCEAN: {
+    title: 'Catch 5 Pokémon in an oceanic area',
+    steps: 5,
+    icon: Sprite.item('pearl'),
+    prize: ['pearl'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.terrain === 'Oceanic',
+  },
+  CATCH_NIGHT: {
+    title: 'Catch 5 Pokémon at night',
+    steps: 5,
+    icon: Sprite.item('tinymushroom'),
+    prize: ['tinymushroom'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && timeOfDay(location) === 'Night',
+  },
+  CATCH_LOWTIDE: {
+    title: 'Catch 5 Pokémon in low tide',
+    steps: 5,
+    icon: Sprite.item('shoalshell'),
+    prize: ['shoalshell'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && getTidesByLocation(location) === 'Low Tide',
+  },
+}
+
 export const ACTIVE_RESEARCH = {
   ...QUEST_CAPTURE,
   ...QUEST_POKEMON,
@@ -981,6 +1159,5 @@ export const ACTIVE_RESEARCH = {
   ...QUEST_GEM,
   ...QUEST_MEGAS,
   ...QUEST_HISUI,
+  ...QUEST_TRAVEL,
 }
-
-// export const CATCH_SNOW (location is in function only)
