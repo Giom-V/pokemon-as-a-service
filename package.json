@@ -55,6 +55,7 @@
     "web-animations-js": "^2.3.1"
   },
   "devDependencies": {
+    "@fleker/gents": "^1.0.0",
     "@types/node": "^15.12.5",
     "@webcomponents/webcomponentsjs": "^2.0.0",
     "fast-csv": "^4.3.6",
