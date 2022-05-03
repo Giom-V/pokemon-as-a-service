@@ -148,6 +148,10 @@ export namespace Users {
        * Feature flag for tags
        */
       flagTag: boolean
+      /**
+       * Feature flag to DISABLE the Achievements Service popup
+       */
+      flagAchievementService: boolean
     }
     /**
      * Record of current research tasks and their progress.
