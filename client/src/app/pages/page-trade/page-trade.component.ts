@@ -45,9 +45,10 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     if (window.location.search) {
-      this.roomId = window.location.search.substring(
-        1, window.location.search.length - 1
-      )
+      this.roomId = window.location.search
+        .replace('web%2Btrade:', '')
+        .replace('?', '')
+        .replace('=', '')
       this.hostOrJoin(this.roomId)
     }
   }

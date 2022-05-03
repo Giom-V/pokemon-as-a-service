@@ -146,6 +146,11 @@ export class PageTrainerComponent implements OnInit {
     }
   }
 
+  registerProtocolHandlers() {
+    navigator.registerProtocolHandler('web+raid', '/raids?%s')
+    navigator.registerProtocolHandler('web+trade', '/trade?%s')
+  }
+
   close() {
     this.dialogForbes!.nativeElement.close()
   }

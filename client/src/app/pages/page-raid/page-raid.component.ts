@@ -193,8 +193,10 @@ export class PageRaidComponent implements OnInit {
 
   get raidId() {
     if (!window.location.search) return undefined
-    return window.location.search.substring(1,
-      window.location.search.length - 1)
+    return window.location.search
+      .replace('web%2Braid:', '')
+      .replace('?', '')
+      .replace('=', '')
   }
 
   get lastRaidDate() {
@@ -232,6 +234,7 @@ export class PageRaidComponent implements OnInit {
     })
 
     if (this.raidId) {
+      console.log('listen to ', this.raidId)
       this.listenToRaid()
     }
 
@@ -355,7 +358,7 @@ export class PageRaidComponent implements OnInit {
   }
 
   async populateRaidsList() {
-    /*await this.firebase.dbSearch('raids', {
+    await this.firebase.dbSearch('raids', {
       ops: [
         ['host', '==', this.firebase.getUid()],
         ['state', '==', 0]
@@ -363,6 +366,7 @@ export class PageRaidComponent implements OnInit {
       max: 10,
     }, res => {
       if (!res.empty) {
+        console.debug('User is hosting', res.docs.length, 'raids')
         this.myRaids = res.docs.map(doc => {
           const data = doc.data()
           const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4, 4][data.rating]
@@ -375,8 +379,10 @@ export class PageRaidComponent implements OnInit {
             playerMax: capacity,
           }
         })
+      } else {
+        console.debug('User is not hosting any active raids')
       }
-    })*/
+    })
 
     // Get public raids
     
@@ -546,6 +552,9 @@ export class PageRaidComponent implements OnInit {
 
   async select() {
     this.exec.select = true
+    if (!this.playerIsReady) {
+      this.playerIsReady = window.confirm('Are you ready for this raid?')
+    }
     window.requestAnimationFrame(async () => {
       try {
         await this.firebase.exec('raid_select', {
