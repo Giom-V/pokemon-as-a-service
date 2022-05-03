@@ -163,6 +163,11 @@ button[mat-button] {
 
 button[mat-button]:hover {
   border-radius: 7px;
+  box-shadow: #333 0px 3px 9px 0px;
+}
+
+body.dark button[mat-button]:hover {
+  border-radius: 7px;
   box-shadow: #333 0px 1px 9px 2px;
 }
 
@@ -320,6 +325,11 @@ span.type.Water {
 dialog {
   background: var(--app-background-color);
   color: var(--app-text-color);
+  border: solid 3px #555;
+  box-shadow: #333 0px 14px 44px 0px;
+}
+
+body.dark dialog {
   border: none;
   box-shadow: black 0px 0px 47px 8px;
 }
