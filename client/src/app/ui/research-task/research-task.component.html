@@ -1,4 +1,4 @@
-<button mat-button class="complete" *ngIf="isComplete" (click)="claim()">
+<button mat-button class="complete" *ngIf="isComplete" (click)="claim()" [disabled]="exec.claim">
   <img src="{{research.icon}}" alt="Arbitrary research icon" />
   <br>
   <img src="/images/sprites/{{research.origin}}.png" class="origin" alt="Research origin mark" />
@@ -15,7 +15,7 @@
     <small>{{research.title}}</small>
   </button>
   <br>
-  <button mat-button class="trash" (click)="remove()">
+  <button mat-button class="trash" (click)="remove()" [disabled]="exec.remove">
     🗑️
   </button>
 </div>
