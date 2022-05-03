@@ -1345,9 +1345,9 @@ export const Skiddo = 672
 // 673 potw-673
 export const Gogoat = 673
 // 674 potw-674
-// undefined
+export const Pancham = 674
 // 675 potw-675
-// undefined
+export const Pangoro = 675
 // 676 potw-676
 // undefined
 // 677 potw-677
@@ -1399,17 +1399,17 @@ export const Heliolisk = 695
 // 700 potw-700
 // undefined
 // 701 potw-701
-// undefined
+export const Hawlucha = 701
 // 702 potw-702
 export const Dedenne = 702
 // 703 potw-703
 // undefined
 // 704 potw-704
-// undefined
+export const Goomy = 704
 // 705 potw-705
-// undefined
+export const Sliggoo = 705
 // 706 potw-706
-// undefined
+export const Goodra = 706
 // 707 potw-707
 export const Klefki = 707
 // 708 potw-708

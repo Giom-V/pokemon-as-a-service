@@ -613,6 +613,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Helioptile, {gate: CATCH_CHARM_BW, item: ['manectricite']}, p))
   list.push(...addIf(P.Skrelp, {gate: CATCH_CHARM_BW, item: ['gyaradosite', 'charizarditey']}, p))
   list.push(...addIf(P.Skiddo, {gate: CATCH_CHARM_BW, item: ['houndoomite']}, p))
+  list.push(...addIf(P.Pancham, {gate: CATCH_CHARM_BW, item: ['lucarioite']}, p))
+  list.push(...addIf(P.Hawlucha, {gate: CATCH_CHARM_BW, item: ['medichamite']}, p))
+  list.push(...addIf(P.Goomy, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))
 
   return {
     shinyMultipler: 1,
@@ -808,6 +811,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Klefki, {gate: CATCH_CHARM_BW, item: ['mawileite']}, p))
   list.push(...addIf(P.Dragalge, {gate: CATCH_CHARM_BW, item: ['gyaradosite', 'charizarditey']}, p))
   list.push(...addIf(P.Gogoat, {gate: CATCH_CHARM_BW, item: ['houndoomite']}, p))
+  list.push(...addIf(P.Sliggoo, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))
+
 
   return {
     shinyMultipler: 1,
@@ -854,6 +859,8 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   list.push(...addIf(Potw(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item:['lightstone'], others: [hasLandorus]}, p))
   list.push(...addIf(Potw(P.Thundurus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item: ['darkstone'], others: [hasLandorus]}, p))
   list.push(...addIf(P.Volcarona, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
+
+  list.push(...addIf(P.Goodra, {gate: CATCH_CHARM_BW, item: ['garchompite'], weather: 'Rain'}, p))
 
   return {
     shinyMultipler: 1,
@@ -1731,9 +1738,9 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   // [P.Golurk]: 'lightclay',
   [P.Braviary]: ['musclewing', 'geniuswing'],
   [P.Mandibuzz]: ['musclewing', 'geniuswing'],
-  // [P.Pancham]: 'mentalherb',
-  // [P.Pangoro]: 'mentalherb',
-  // [P.Hawlucha]: 'kingsrock',
+  [P.Pancham]: 'mentalherb',
+  [P.Pangoro]: 'mentalherb',
+  [P.Hawlucha]: 'kingsrock',
   // [P.Goomy]: 'shedshell',
   // [P.Sliggoo]: 'shedshell',
   // [P.Pikipek]: 'oran',

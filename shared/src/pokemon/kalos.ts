@@ -432,7 +432,7 @@ export const kalosBuilder = {
     'Leech Seed', 'Work Up', 'Confide', 
   ]
 
-  }),/*
+  }),
   'potw-674': ensurePkmnBuilder({
     species: 'Pancham', type1: 'Fighting', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -470,7 +470,7 @@ export const kalosBuilder = {
     'Work Up', 'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-676': ensurePkmnBuilder({
     species: 'Furfrou', type1: 'Normal', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -970,7 +970,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-701': ensurePkmnBuilder({
     species: 'Hawlucha', type1: 'Fighting', type2: 'Flying', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -989,7 +989,7 @@ export const kalosBuilder = {
     
   ]
 
-  }),*/
+  }),
   'potw-702': ensurePkmnBuilder({
     species: 'Dedenne', type1: 'Electric', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -1022,7 +1022,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-704': ensurePkmnBuilder({
     species: 'Goomy', type1: 'Dragon', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1059,7 +1059,7 @@ export const kalosBuilder = {
   }),
   'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'Arceus Cup' *//*], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup', 'Arceus Cup'], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
     pokedex: `This very friendly Dragon-type Pokémon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
     hp: 90, attack: 100, defense: 70, spAttack: 110, spDefense: 150, speed: 80,
@@ -1074,7 +1074,7 @@ export const kalosBuilder = {
     
   ]
 
-  }),*/
+  }),
   'potw-707': ensurePkmnBuilder({
     species: 'Klefki', type1: 'Steel', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
