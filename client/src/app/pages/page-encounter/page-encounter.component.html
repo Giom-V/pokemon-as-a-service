@@ -15,25 +15,35 @@
         </p>
       </div>
 
-      <sprite-item item="catchingcharm-rby" *ngIf="charms.rby" (click)="openDialog('charm')">
+      <sprite-item item="catchingcharm-rby" *ngIf="charms.rby"
+        (click)="openDialog('charm')" role="button">
       </sprite-item>
-      <sprite-item item="catchingcharm-gsc" *ngIf="charms.gsc" (click)="openDialog('charm')">
+      <sprite-item item="catchingcharm-gsc" *ngIf="charms.gsc"
+        (click)="openDialog('charm')" role="button">
       </sprite-item>
-      <sprite-item item="catchingcharm-rse" *ngIf="charms.rse" (click)="openDialog('charm')">
+      <sprite-item item="catchingcharm-rse" *ngIf="charms.rse"
+        (click)="openDialog('charm')" role="button">
       </sprite-item>
-      <sprite-item item="catchingcharm-dppt" *ngIf="charms.dppt" (click)="openDialog('charm')">
+      <sprite-item item="catchingcharm-dppt" *ngIf="charms.dppt"
+        (click)="openDialog('charm')" role="button">
       </sprite-item>
-      <sprite-item item="catchingcharm-bw" *ngIf="charms.bw" (click)="openDialog('charm')">
+      <sprite-item item="catchingcharm-bw" *ngIf="charms.bw"
+        (click)="openDialog('charm')" role="button">
       </sprite-item>
-      <sprite-item item="rotoencounter" *ngIf="charms.swarm" (click)="openDialog('swarm')">
+      <sprite-item item="rotoencounter" *ngIf="charms.swarm"
+        (click)="openDialog('swarm')" role="button">
       </sprite-item>
-      <sprite-item item="unownreport" *ngIf="charms.unownreport" (click)="openDialog('unown')">
+      <sprite-item item="unownreport" *ngIf="charms.unownreport"
+        (click)="openDialog('unown')" role="button">
       </sprite-item>
-      <sprite-item item="sootsack" *ngIf="charms.sootsack" (click)="openDialog('soot')">
+      <sprite-item item="sootsack" *ngIf="charms.sootsack"
+        (click)="openDialog('soot')" role="button">
       </sprite-item>
-      <sprite-item item="oddkeystone" *ngIf="charms.oddkeystone" (click)="openDialog('keystone')">
+      <sprite-item item="oddkeystone" *ngIf="charms.oddkeystone"
+        (click)="openDialog('keystone')" role="button">
       </sprite-item>
-      <sprite-item item="zygardecube" *ngIf="charms.zygardecube" (click)="openDialog('zygarde')">
+      <sprite-item item="zygardecube" *ngIf="charms.zygardecube"
+        (click)="openDialog('zygarde')" role="button">
       </sprite-item>
 
       <div>
@@ -219,13 +229,18 @@
   <p>
     Today's Unown Report provides the following hint as to their location:
   </p>
-  <p class="unown">
+  <p class="unown" title="{{unownHint}}" (click)="toastUnown()">
     {{unownHint}}
   </p>
+  <br><br>
+  <small>
+    (You can hover over the hint to get a readable version.)
+  </small>
   <br>
   <small>
     Don't like this hint? We'd appreciate your feedback.
   </small>
+  <br>
   <button mat-button (click)="closeHelp()">Close</button>
 </dialog>
 

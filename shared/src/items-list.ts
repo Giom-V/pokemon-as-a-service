@@ -2398,6 +2398,37 @@ const ITEMS_KEY: ItemList = {
     label: 'Forage Bag', category: 'key',
     description: 'A bag to hold things you have foraged, and maybe more.',
     battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  // For integration with the page-encounter page
+  'catchingcharm-rby': {
+    label: 'RBY Catching Charm',
+    category: 'key', description: '',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  'catchingcharm-gsc': {
+    label: 'GSC Catching Charm',
+    category: 'key', description: '',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  'catchingcharm-rse': {
+    label: 'RSE Catching Charm',
+    category: 'key', description: '',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  'catchingcharm-dppt': {
+    label: 'DPPt Catching Charm',
+    category: 'key', description: '',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  'catchingcharm-bw': {
+    label: 'BW Catching Charm',
+    category: 'key', description: '',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  'catchingcharm-xy': {
+    label: 'XY Catching Charm',
+    category: 'key', description: '',
+    battle: false, daycare: false, buy: 0, sell: 0,
   }
 }
 

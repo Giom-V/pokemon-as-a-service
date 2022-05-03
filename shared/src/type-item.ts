@@ -544,6 +544,12 @@ export type ItemId =
   'prisonbottle' |
   'poffincase' |
   'foragebag' |
+  'catchingcharm-rby' |
+  'catchingcharm-gsc' |
+  'catchingcharm-rse' |
+  'catchingcharm-dppt' |
+  'catchingcharm-bw' |
+  'catchingcharm-xy' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |

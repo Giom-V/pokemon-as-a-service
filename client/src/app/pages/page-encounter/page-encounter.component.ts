@@ -165,10 +165,13 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
 
   async getUnownHint() {
     const locations = await this.locations.getAllForecasts()
-    for (const value of Object.values(locations)) {
+    for (const [key, value] of Object.entries(locations)) {
       if (!!value.unown) {
-        console.debug("Today's Unown:", value.label, value.unown, value.fact)
-        return value.fact
+        // We know the 'label' of the Unown location
+        // Now we need to use that to lookup the fact of the day.
+        const {fact} = Globe[key]
+        console.debug("Today's Unown:", value.label, value.unown, fact)
+        return fact
       }
     }
     return 'No hint found. This may be a bug.'
@@ -232,6 +235,14 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
 
   friendSafariLabels(char: string) {
     return FriendSafariMap[char].map(x => Badge.fromLegacy(x).toLabel()).join(', ')
+  }
+
+  toastUnown() {
+    this.closeHelp()
+    this.snackbar.open(this.unownHint, 'Done', {})
+    this.snackbar._openedSnackBarRef.onAction().subscribe(() => {
+      this.snackbar.dismiss()
+    })
   }
 
   openDialog(type: string) {

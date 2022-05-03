@@ -56,9 +56,13 @@ sprite-item {
 
 @font-face {
   font-family: 'Unown';
-  src: url('https://github.com/readper/UnownTranslator/blob/master/Unown.ttf?raw=true');
+  src: url('/unown.ttf');
 }
 
 p.unown {
   font-family: 'Unown', cursive;
+  font-size: 22pt;
+  text-transform: uppercase;
+  cursor: pointer;
+  line-height: normal;
 }
