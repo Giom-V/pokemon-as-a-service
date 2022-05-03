@@ -27,6 +27,14 @@ a.activebutton {
 mat-toolbar {
   background-color: var(--toolbar-color);
   color: var(--toolbar-text-color);
+  /* See https://web.dev/window-controls-overlay/ */
+  /* position: fixed; */
+  left: env(titlebar-area-x, inherit);
+  top: env(titlebar-area-y, inherit);
+  width: env(titlebar-area-width, 100%);
+  height: env(titlebar-area-height, 64px);
+  -webkit-app-region: drag;
+  app-region: drag;
 }
 
 mat-toolbar button[mat-icon-button] {
