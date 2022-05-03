@@ -825,8 +825,12 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tm-Secret Sword': {
-    filter: [B2.Potw(P.Keldeo, {form: 'ordinary'})],
+    filter: [P.Keldeo, B2.Potw(P.Keldeo, {form: 'ordinary'})],
     pokemon: {
+      [P.Keldeo]: {
+        badge: B2.Potw(P.Keldeo, {form: 'resolute'}),
+        changeForm: true,
+      },
       [B2.Potw(P.Keldeo, {form: 'ordinary'})]: {
         badge: B2.Potw(P.Keldeo, {form: 'resolute'}),
         changeForm: true,
@@ -861,6 +865,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Aegislash, {form: 'blade'}),
         changeForm: true,
       },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'tr-Taunt': {
+    filter: [P.Pancham],
+    pokemon: {
+      [P.Pancham]: {
+        badge: P.Pangoro,
+      }
     },
     usable: () => true,
     consumes: () => false,
@@ -1163,6 +1177,19 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       }
     }
     throw new Error(`Item ${item} cannot be used in the position ${params.gyroZ} for ${simple}`)
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Sliggoo) {
+    // Check the weather
+    if (location.forecast !== 'Rain') {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+    }
+    badge.id = PI.Goodra
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
   }
 
   let transform: EvolutionEntry;
