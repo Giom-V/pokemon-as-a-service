@@ -609,7 +609,7 @@ interface QuestDonateParams {
 export const quest_donate = functions.https.onCall(async (data: QuestDonateParams, context) => {
   const userId = context.auth!.uid
   const {donations, anonymous} = data
-  if (!Number.isInteger(donations) || donations <= 0) {
+  if (!Number.isInteger(donations) || donations < 0) {
     throw new functions.https.HttpsError('invalid-argument', 'Do not do this please')
   }
 
