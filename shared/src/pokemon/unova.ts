@@ -431,6 +431,7 @@ export const unovaBuilder = {
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
       ['Solar Beam', 'Sunny Day'],
       ['Throat Chop', 'Recycle'],
+      ['Disarming Voice', 'Recycle'],
     ],
   }),
   'potw-514': ensurePkmnBuilder({
@@ -453,6 +454,7 @@ export const unovaBuilder = {
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
       ['Solar Beam', 'Sunny Day'],
       ['Throat Chop', 'Recycle'],
+      ['Heat Wave', 'Disarming Voice', 'Recycle'],
     ],
   }),
   'potw-515': ensurePkmnBuilder({
@@ -1332,6 +1334,7 @@ export const unovaBuilder = {
       ['Uproar', 'Work Up'],
       ['Headbutt', 'Taunt'],
       ['Zen Headbutt', 'Focus Energy'],
+      ['Rock Slide', 'Double Team'],
     ],
   }),
   'potw-555': ensurePkmnBuilder({
@@ -1354,6 +1357,7 @@ export const unovaBuilder = {
       ['Hammer Arm', 'Work Up'],
       ['Smack Down', 'Belly Drum'],
       ['Zen Headbutt', 'Focus Energy'],
+      ['Rock Slide', 'Yawn'],
     ],
   }),
   'potw-555-zen': ensurePkmnBuilder({
@@ -1376,6 +1380,7 @@ export const unovaBuilder = {
       ['Focus Blast', 'Work Up'],
       ['Solar Beam', 'Substitute'],
       ['Hidden Power', 'Focus Energy'],
+      ['Uproar', 'Yawn'],
     ],
   }),
   'potw-556': ensurePkmnBuilder({
@@ -2514,6 +2519,7 @@ export const unovaBuilder = {
       ['Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
       ['Heat Wave', 'Psychic', 'Haze'],
+      ['Night Shade', 'Smog', 'Haze'],
     ],
   }),
   'potw-608': ensurePkmnBuilder({
@@ -2536,6 +2542,7 @@ export const unovaBuilder = {
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
       ['Heat Wave', 'Psychic', 'Haze'],
+      ['Haze', 'Dark Pulse'],
     ],
   }),
   'potw-609': ensurePkmnBuilder({
@@ -2558,6 +2565,7 @@ export const unovaBuilder = {
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
       ['Heat Wave', 'Psychic', 'Telekinesis'],
+      ['Inferno', 'Haze', 'Dark Pulse'],
     ],
   }),
   'potw-610': ensurePkmnBuilder({
@@ -3147,6 +3155,7 @@ export const unovaBuilder = {
       ['Double-Edge', 'String Shot'],
       ['Struggle Bug', 'Take Down', 'Will-O-Wisp'],
       ['Heat Wave', 'Thrash', 'Amnesia'],
+      ['Heat Wave', 'Acid', 'Double Team'],
     ],
   }),
   'potw-637': ensurePkmnBuilder({
@@ -3168,6 +3177,7 @@ export const unovaBuilder = {
       ['Hurricane', 'Quiver Dance'],
       ['Psychic', 'Defog'],
       ['Heat Wave', 'Giga Drain', 'Light Screen'],
+      ['Heat Wave', 'Solar Beam', 'Roost'],
     ],
   }),
   'potw-638': ensurePkmnBuilder({
@@ -3540,7 +3550,10 @@ export const unovaBuilder = {
       'Quick Attack', 'Embargo', 'Trick Room', 'Knock Off', 'Substitute', 
       'Hone Claws', 'Wonder Room', 'Magic Room', 'Work Up', 'Telekinesis', 
       'Confide', 'Flash', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Echoed Voice', 'Sing'],
+    ],
   }),
   'potw-648-aria': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
@@ -3559,7 +3572,10 @@ export const unovaBuilder = {
       'Quick Attack', 'Embargo', 'Trick Room', 'Knock Off', 'Substitute', 
       'Hone Claws', 'Wonder Room', 'Magic Room', 'Work Up', 'Telekinesis', 
       'Confide', 'Flash', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Echoed Voice', 'Dazzling Gleam', 'Sing'],
+    ],
   }),
   'potw-648-pirouette': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Fighting',
@@ -3578,7 +3594,10 @@ export const unovaBuilder = {
       'Quick Attack', 'Embargo', 'Trick Room', 'Knock Off', 'Substitute', 
       'Hone Claws', 'Wonder Room', 'Magic Room', 'Work Up', 'Telekinesis', 
       'Confide', 'Flash', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power-Up Punch', 'Stone Edge', 'Sing'],
+    ],
   }),
   'potw-649': ensurePkmnBuilder({
     species: 'Genesect', type1: 'Bug', type2: 'Steel',

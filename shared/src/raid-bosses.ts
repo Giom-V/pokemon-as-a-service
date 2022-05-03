@@ -1,5 +1,5 @@
 import * as P from './type-pokemon'
-import { WeatherType, RegionType, TerrainType, Location } from './locations-list'
+import { WeatherType, RegionType, TerrainType, Location, getTides, getTidesByLocation, getMoonPhase } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './items-list'
 import { TeamsBadge, Potw } from './badge2'
@@ -194,77 +194,75 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Potw(P.Chikorita, {var: 4}),
+    species: Potw(P.Treecko, {var: 4}),
   }, {
-    species: Potw(P.Cyndaquil, {var: 4})
+    species: Potw(P.Torchic, {var: 4})
   }, {
-    species: Potw(P.Totodile, {var: 4})
+    species: Potw(P.Mudkip, {var: 4})
   }, {
-    species: Potw(P.Deerling, {form: 'spring', var: 2})
+    species: Potw(P.Tyrogue, {var: 1})
   }, {
-    species: Potw(P.Deerling, {form: 'autumn', var: 2})
+    species: Potw(P.Lileep, {var: 4})
   }, {
-    species: Potw(P.Cranidos, {var: 4})
-  }, {
-    species: Potw(P.Shieldon, {var: 4})
+    species: Potw(P.Anorith, {var: 4})
   }],
   /* 2-Star */
   [{
-    species: Potw(P.Bayleef, {var: 4})
+    species: Potw(P.Grovyle, {var: 4})
   }, {
-    species: Potw(P.Quilava, {var: 4})
+    species: Potw(P.Combusken, {var: 4})
   }, {
-    species: Potw(P.Croconaw, {var: 4})
+    species: Potw(P.Marshtomp, {var: 4})
   }, {
-    species: Potw(P.Cranidos, {var: 4})
+    species: Potw(P.Lileep, {var: 4})
   }, {
-    species: Potw(P.Shieldon, {var: 4})
+    species: Potw(P.Anorith, {var: 4})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'g'})
+    species: Potw(P.Spinda, {var: 2, form: 'h'})
   }, {
-    species: Potw(P.Sawsbuck, {form: 'spring', var: 2})
+    species: Potw(P.Hitmonchan, {var: 1}),
   }, {
-    species: Potw(P.Sawsbuck, {form: 'autumn', var: 2})
+    species: Potw(P.Hitmonlee, {var: 1}),
   }],
   /* 3-Star */
   [{
-    species: Potw(P.Meganium, {var: 4})
+    species: Potw(P.Sceptile, {var: 4})
   }, {
-    species: Potw(P.Typhlosion, {var: 4})
+    species: Potw(P.Blaziken, {var: 4})
   }, {
-    species: Potw(P.Feraligatr, {var: 4})
+    species: Potw(P.Swampert, {var: 4})
   }, {
-    species: Potw(P.Rampardos, {var: 4})
+    species: Potw(P.Cradily, {var: 4})
   }, {
-    species: Potw(P.Bastiodon, {var: 4})
+    species: Potw(P.Armaldo, {var: 4})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'g'})
+    species: Potw(P.Spinda, {var: 2, form: 'h'})
   }, {
-    species: Potw(P.Magikarp, {var: 4})
+    species: Potw(P.Magmar, {var: 4})
   }, {
-    species: Potw(P.Feebas, {var: 4})
+    species: Potw(P.Lampent, {var: 4})
   }],
   /* 4-Star */
   [{
-    species: Potw(P.Huntail, {var: 4}),
+    species: Potw(P.Chandelure, {var: 4}),
   }, {
-    species: Potw(P.Gorebyss, {var: 4})
+    species: Potw(P.Arcanine, {var: 4})
   }, {
-    species: Potw(P.Cloyster, {var: 4})
+    species: Potw(P.Rapidash, {var: 4})
   }, {
-    species: Potw(P.Kingler, {var: 4})
+    species: Potw(P.Darmanitan, {form: 'zen', var: 4})
   }, {
-    species: Potw(P.Lapras, {var: 4})
+    species: Potw(P.Darmanitan, {var: 4})
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Gyarados, {var: 4}),
+    species: Potw(P.Porygon_Z, {var: 4}),
   }, {
-    species: Potw(P.Milotic, {var: 4}),
+    species: Potw(P.Magmortar, {var: 4}),
   }, {
-    species: Potw(P.Kingdra, {var: 4}),
+    species: Potw(P.Simisear, {var: 4}),
   }, {
-    species: Potw(P.Sharpedo, {var: 4}),
+    species: Potw(P.Volcarona, {var: 4}),
   }, /*{
     species: Potw(P.Cresselia, {var: 1}),
     condition: captureCresselia
@@ -276,7 +274,7 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'This raid cannot be created today'
       }]
     }
-  }, /*{
+  }, {
     species: Potw(P.Pikachu, {var: 2}),
     condition: {
       hints: [{
@@ -284,30 +282,30 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'This raid cannot be created today'
       }]
     }
-  }*/],
+  }],
   /* 6-Star */
   [{
     species: Q.GLOBAL_QUESTS[0].boss,
   }],
   /* 7-Star */
   [{
-    species: Potw(P.Charmander, {var: 1}),
+    species: Potw(P.Squirtle, {var: 1}),
   }, {
-    species: Potw(P.Cyndaquil, {var: 1}),
+    species: Potw(P.Totodile, {var: 1}),
   }, {
-    species: Potw(P.Torchic, {var: 1}),
+    species: Potw(P.Mudkip, {var: 1}),
   }, {
-    species: Potw(P.Chimchar, {var: 1}),
+    species: Potw(P.Piplup, {var: 1}),
   }, {
-    species: Potw(P.Tepig, {var: 1}),
+    species: Potw(P.Oshawott, {var: 1}),
   }, {
-    species: Potw(P.Happiny, {var: 1}),
+    species: Potw(P.Riolu, {var: 1}),
   }, {
-    species: Potw(P.Bonsly, {var: 1}),
+    species: Potw(P.Mantyke, {var: 1}),
   }, {
-    species: Potw(P.Mime_Jr, {var: 1}),
+    species: Potw(P.Chingling, {var: 1}),
   }, {
-    species: Potw(P.Munchlax, {var: 1}),
+    species: Potw(P.Budew, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -342,33 +340,41 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 10-Star */
   [{
-    species: Potw(P.Venusaur, {var: 1}),
+    species: Potw(P.Alakazam, {var: 1}),
   }, {
-    species: Potw(P.Charizard, {var: 1})
+    species: Potw(P.Banette, {var: 1})
   }, {
-    species: Potw(P.Blastoise, {var: 1})
+    species: Potw(P.Gengar, {var: 1})
   }, {
-    species: Potw(P.Articuno, {var: 1}),
-    condition: {
-      hints: [{
-        completed: (r) => r.location.forecast === 'Snow',
-        msg: 'Articuno only appears in the snow.'
-      }]
-    }
-  }, {
-    species: Potw(P.Zapdos, {var: 1}),
-    condition: {
-      hints: [{
-        completed: (r) => r.location.forecast === 'Thunderstorm',
-        msg: 'Zapdos only appears in the center of thunderstorms.'
-      }]
-    }
-  }, {
-    species: Potw(P.Moltres, {var: 1}),
+    species: Potw(P.Heatran, {var: 1}),
     condition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Heat Wave',
-        msg: 'Moltres only appears in areas of extreme heat.'
+        msg: 'Heatran only appears in areas of extreme heat.'
+      }]
+    }
+  }, {
+    species: Potw(P.Regigigas, {var: 1}),
+    condition: {
+      hints: [{
+        completed: L.requirePotw([P.Regirock, P.Regice, P.Registeel]),
+        msg: 'Regigias only appears when you have the three primary golems.'
+      }]
+    }
+  }, {
+    species: Potw(P.Phione, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => getTidesByLocation(r.location) === 'High Tide',
+        msg: 'Phione only appears during high tides.'
+      }]
+    }
+  }, {
+    species: Potw(P.Cresselia, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => getMoonPhase().includes('Crescent'),
+        msg: 'Cresselia only appears during the crescent moon.'
       }]
     }
   }],
@@ -378,18 +384,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Ducklett, {var: 1})
+      species: Potw(P.Croagunk, {var: 1})
     }],
     2: [{
-      species: Potw(P.Ducklett, {var: 1})
+      species: Potw(P.Croagunk, {var: 1})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Psyduck, {var: 1})
+      species: Potw(P.Skorupi, {var: 1})
     }],
     2: [{
-      species: Potw(P.Psyduck, {var: 1})
+      species: Potw(P.Skorupi, {var: 1})
     }]
   }
 }
@@ -838,6 +844,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Blastoise]: ['tr-Hydro Cannon', 'blastoiseite'],
   [P.Butterfree]: ['charti'],
   [P.Pidgeotto]: ['sharpbeak'],
+  [P.Pidgeot]: ['sharpbeak'],
   [P.Pichu]: ['lightball', 'tm-Volt Tackle'],
   [P.Pikachu]: ['lightball', 'tm-Volt Tackle'],
   [P.Raichu]: ['lightball'],
@@ -864,11 +871,12 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Electabuzz]: ['electirizer'],
   [P.Magmar]: ['magmarizer'],
   [P.Pinsir]: ['pinsirite'],
-  [P.Gyarados]: ['ragecandybar'],
+  [P.Gyarados]: ['ragecandybar', 'gyaradosite'],
   [P.Ditto]: ['metalpowder', 'rarecandy'],
   [P.Porygon]: ['upgrade'],
   [P.Omastar]: ['rindo'],
   [P.Kabutops]: ['rindo'],
+  [P.Aerodactyl]: ['aerodactylite'],
   [P.Snorlax]: ['fullincense'],
   [P.Articuno]: ['charti'],
   [P.Moltres]: ['charti'],
@@ -886,7 +894,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Misdreavus]: ['duskstone'],
   [P.Forretress]: ['occa'],
   [P.Gligar]: ['yache'],
-  [P.Scizor]: ['metalcoat', 'occa'],
+  [P.Scizor]: ['metalcoat', 'occa', 'scizorite'],
   [P.Sneasel]: ['razorclaw', 'chople'],
   [P.Heracross]: ['coba', 'heracrossite'],
   [P.Magcargo]: ['passho', 'shuca'],
@@ -894,19 +902,24 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Corsola]: ['rindo'],
   [P.Mantine]: ['waveincense'],
   [P.Delibird]: ['charti'],
+  [P.Houndoom]: ['houndoomite'],
   [P.Kingdra]: ['haban'],
   [P.Porygon2]: ['dubiousdisc'],
   [P.Hitmontop]: ['carbos'],
   [P.Smeargle]: ['ragecandybar'],
   [P.Blissey]: ['luckincense', 'ovalstone'],
+  [P.Tyranitar]: ['chople', 'tyranitarite'],
   [P.Celebi]: ['tanga'],
+  [P.Blaziken]: ['blazikenite'],
   [P.Beautifly]: ['charti'],
   [P.Shiftry]: ['tanga'],
   [P.Pelipper]: ['wacan'],
   [P.Gardevoir]: ['gardevoirite'],
   [P.Breloom]: ['coba'],
+  [P.Medicham]: ['medichamite'],
   [P.Sableye]: ['roseli'],
-  [P.Aggron]: ['chople'],
+  [P.Mawile]: ['mawileite'],
+  [P.Aggron]: ['chople', 'aggronite'],
   [P.Manectric]: ['manectricite'],
   [P.Roselia]: ['shinystone', 'roseincense'],
   [P.Illumise]: ['tanga'],
@@ -914,6 +927,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Camerupt]: ['lavacookie', 'passho'],
   [P.Banette]: ['banetteite'],
   [P.Wynaut]: ['enigma'],
+  [P.Absol]: ['absolite'],
   [P.Turtwig]: ['adamantorb', 'lustrousorb'],
   [P.Grotle]: ['adamantorb', 'lustrousorb'],
   [P.Torterra]: ['adamantorb', 'lustrousorb'],
@@ -932,7 +946,9 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Drapion]: ['lustrousorb'],
   [P.Toxicroak]: ['payapa'],
   [P.Bronzong]: ['adamantorb'],
-  [P.Garchomp]: ['yache'],
+  [P.Garchomp]: ['yache', 'garchompite'],
+  [P.Riolu]: ['lucarioite'],
+  [P.Lucario]: ['lucarioite'],
   [P.Abomasnow]: ['occa'],
   [P.Weavile]: ['chople'],
   [P.Probopass]: ['chople', 'shuca'],

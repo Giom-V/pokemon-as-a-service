@@ -2131,6 +2131,7 @@ export const sinnohBuilder = {
       ['Thunder Punch'],
       ['Solar Beam', 'Sunny Day'],
       ['Heat Wave', 'Focus Blast', 'Barrier'],
+      ['Flare Blitz', 'Earthquake', 'Belly Drum'],
     ],
   }),
   'potw-468': ensurePkmnBuilder({
@@ -2301,6 +2302,7 @@ export const sinnohBuilder = {
       ['Ice Beam'],
       ['Psyshock', 'Thunder', 'Embargo'],
       ['Signal Beam', 'Dark Pulse', 'Conversion2'],
+      ['Swift', 'Discharge', 'Gravity'],
     ],
   }),
   'potw-475': ensurePkmnBuilder({
@@ -2673,7 +2675,10 @@ export const sinnohBuilder = {
       'Swagger', 'Will-O-Wisp', 'Iron Defense', 'Captivate', 'Metal Sound', 
       'Sunny Day', 'Attract', 'Substitute', 'Endure', 'Confide', 
       'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Stone Edge', 'Metal Sound'],
+    ],
   }),
   'potw-486': ensurePkmnBuilder({
     species: 'Regigigas',
@@ -2691,7 +2696,10 @@ export const sinnohBuilder = {
       'Superpower', 'Swagger', 'Thunder Wave', 'Confuse Ray', 'Sunny Day', 
       'Rain Dance', 'Safeguard', 'Rock Polish', 'Knock Off', 'Substitute', 
       'Wide Guard', 'Endure', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Zen Headbutt', 'Drain Punch', 'Gravity'],
+    ],
   }),
   'potw-487': ensurePkmnBuilder({
     species: 'Giratina',
@@ -2796,6 +2804,9 @@ export const sinnohBuilder = {
       'Ancient Power', 'Surf', 'Protect', 'Swagger', 'Hail', 
       'Rain Dance', 'Safeguard', 'Aqua Ring', 'Charm', 'Knock Off', 
       'Substitute', 'Endure', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Whirlpool', 'Ice Beam', 'Mud-Slap', 'Aqua Ring']
     ],
   }),
   'potw-490': ensurePkmnBuilder({
