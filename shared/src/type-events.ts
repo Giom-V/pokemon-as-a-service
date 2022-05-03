@@ -12,6 +12,7 @@ export type EventId =
   'APRIL_FOOLS' |
   'EARTH_DAY' |
   'STARWARS_DAY' |
+  'GOOGLE_IO' |
   'SUMMER' |
   'ICE_CREAM_DAY' |
   'POTW_ANNIVERSARY' |
@@ -24,4 +25,4 @@ export type EventId =
   'WINTER' |
   'CHRISTMAS' |
   'NEW_YEARS_EVE'
-const eventCount =  25
+const eventCount =  26

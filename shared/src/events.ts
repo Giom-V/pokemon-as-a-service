@@ -214,6 +214,18 @@ export const Events: EventMap = {
       return date.getMonth() === 4 && date.getDate() === 4
     }
   },
+  'GOOGLE_IO': {
+    title: 'Google I/O Developer Conference',
+    description: "Learn about the latest news from Google. Keep this tab open, just listen to the audio.",
+    frequentSpecies: [],
+    encounterHoldItems: ['cellbattery'],
+    other: [],
+    shinyRate: 1.5,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.getMonth() === 4 && date.getDate() >= 11 && date.getDate() <= 12
+    }
+  },
   'SUMMER': {
     title: 'Summer Solstice',
     description: 'In the northern hemisphere, we have reached peak summer.',
