@@ -261,7 +261,7 @@ interface GtsUploadParams {
   lookingForItem: ItemId
 }
 
-exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, context) => {
+export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, context) => {
   const userId = context.auth!.uid
   const {heldItem, lookingForItem} = data
   const speciesId: Badge = data.speciesId.startsWith('potw-') ?
@@ -426,6 +426,10 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
 
       const lookingForId: PokemonId = (() => {
         const lookingForOriginal = gtsDoc.data()!.lookingForId
+        if (lookingForOriginal.startsWith('potw-')) {
+          throw new functions.https.HttpsError('invalid-argument',
+            `Looking For Original is ${lookingForOriginal} which is using an old invalid badge format for trade ${data.tradeId}`)
+        }
         // I forget what this does.
         const has = Badge.match(lookingForOriginal, [tradeBadge.toString()], MATCH_GTS)
         if (tradeBadge.toString() && has.match) {
@@ -605,7 +609,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
   }
 });
 
-exports.gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
+export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
   const now = Date.now()
   const pruneDate = new Date(now - 1000 * 60 * 60 * 24 * 10.5) // 10.5 days
   const pruneDateFar = new Date(now - 1000 * 60 * 60 * 24 * 12) // 12 days
@@ -669,7 +673,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(as
   return 'Pruned old GTS entries:' + docs
 })
 
-exports.gts_cancel = functions.https.onCall(async (data, context) => {
+export const gts_cancel = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {tradeId} = data
   console.log(tradeId, userId)
