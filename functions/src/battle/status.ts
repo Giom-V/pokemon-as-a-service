@@ -61,12 +61,12 @@ export const StatusMap = {
         log.add(`${target.species} became unbound`)
         return log
       }
+      log.add(`${target.species} took some damage from the trap`)
       if (getCondition(target, 'Raid')) {
         log.push(logDamage(target, target.totalHp / 48, true))
       } else {
         log.push(logDamage(target, target.totalHp / 16, true))
       }
-      log.add(`${target.species} took some damage from the trap`)
 
       return log
     },
@@ -80,12 +80,12 @@ export const StatusMap = {
     },
     onTurnEnd: (target) => {
       const log = new Log()
+      log.add(`${target.species} was damaged by the burn`)
       if (getCondition(target, 'Raid')) {
         log.push(logDamage(target, target.totalHp / 32, true))
       } else {
         log.push(logDamage(target, target.totalHp / 16, true))
       }
-      log.add(`${target.species} was damaged by the burn`)
       return log
     },
     onDeactivation: (target) => {
@@ -123,9 +123,10 @@ export const StatusMap = {
         return new Log().add(`${target.species} snapped out of confusion`)
       }
       if (Math.random() < 0.33) {
-        const log = logDamage(target, target.totalHp / ratio, true)
-        move.failed = true
+        const log = new Log()
         log.add(`${target.species} hurt itself in its confusion`)
+        log.push(logDamage(target, target.totalHp / ratio, true))
+        move.failed = true
         return log
       }
       return new Log()
@@ -200,12 +201,12 @@ export const StatusMap = {
     turnsActive: 0,
     onTurnEnd: (target, status) => {
       const log = new Log()
+      log.add(`${target.species} was damaged by the magma`)
       if (getCondition(target, 'Raid')) {
         log.push(logDamage(target, target.totalHp / 32, true))
       } else {
         log.push(logDamage(target, target.totalHp / 16, true))
       }
-      log.add(`${target.species} was damaged by the magma`)
       if (status.turnsActive === 4 && Math.random() < 0.5) {
         removeCondition(target, 'Fire Trap')
       } else if (status.turnsActive >= 5) {
@@ -400,9 +401,10 @@ export const StatusMap = {
         return 16
       })()
       const caster = status['caster'] as Pokemon
-      const log = logDamage(target, target.totalHp / pctCng, true)
-      log.push(logHeal(caster, caster.totalHp / pctCng))
+      const log = new Log()
       log.add(`${target.species}'s health was sapped by ${caster.species}`)
+      log.push(logDamage(target, target.totalHp / pctCng, true))
+      log.push(logHeal(caster, caster.totalHp / pctCng))
       return log
     },
   }),
