@@ -96,6 +96,7 @@ export const settings = functions.https.onCall(async (data, context) => {
     flagPokedex3,
     flagLocation2,
     flagTag,
+    flagAchievementService,
     theme,
     teamsSync,
   } = data
@@ -173,6 +174,13 @@ export const settings = functions.https.onCall(async (data, context) => {
   if (flagTag !== undefined) {
     await usersRef.update({
       'settings.flagTag': flagTag
+    })
+    return { html: 'ok' }
+  }
+
+  if (flagAchievementService !== undefined) {
+    await usersRef.update({
+      'settings.flagAchievementService': flagAchievementService
     })
     return { html: 'ok' }
   }

@@ -5,11 +5,6 @@
     This is your Trainer Card. Here is where you can view and change settings.
   </p>
 
-  <p>
-    Looking for the <strong>Location Picker</strong>?
-    It has moved to the dialog in the top bar.
-  </p>
-
   <h2>Stats</h2>
   <span *ngIf="battleBoxRecord">
     Battle Box Record:
@@ -96,7 +91,19 @@
     <mat-slide-toggle [(ngModel)]="settings.flagTag" (click)="updateSetting('flagTag')">
       Enable Tagging (Alpha)
     </mat-slide-toggle>
+
+    <br><br>
+    <mat-slide-toggle [(ngModel)]="settings.flagAchievementService" (click)="updateSetting('flagAchievementService')">
+      Disable Progress Popup
+    </mat-slide-toggle>
   </p>
+  <button mat-button (click)="registerProtocolHandlers()">
+    Register Protocol Handlers (Alpha)
+  </button>
+  <small>
+    Will register web+raid and web+trade as protocols that can open up the corresponding webpage.
+    <a href="web+raid:vSz9HSyPoZxno0OOYJt0">(Demo)</a>
+  </small>
 </collapsible-card>
 
 <collapsible-card>

@@ -24,6 +24,7 @@ export class AchievementsService {
   ) {
     this.firebase.subscribeUser(async user => {
       if (!user) return
+      if (user.settings.flagAchievementService) return // Turn off
       this.user = user
       const r = await this.getQuestArgs()
       const progress = []
@@ -45,7 +46,7 @@ export class AchievementsService {
 
       // QUESTS
       for (const lquest of KEY_ITEM_QUESTS) {
-        const stats = await this.getCompletedSteps(lquest)
+        const stats = await this.getCompletedSteps(lquest, r)
         if (this.currentStats[lquest.badge]) {
           if (this.currentStats[lquest.badge] < stats.steps) {
             if (stats.completed) {
@@ -59,7 +60,7 @@ export class AchievementsService {
       }
 
       for (const lquest of LEGENDARY_ITEM_QUESTS) {
-        const stats = await this.getCompletedSteps(lquest)
+        const stats = await this.getCompletedSteps(lquest, r)
         if (this.currentStats[lquest.badge]) {
           if (this.currentStats[lquest.badge] < stats.steps) {
             if (stats.completed) {
@@ -179,16 +180,15 @@ export class AchievementsService {
   }
 
   // Modified from quest-medal
-  private async getCompletedSteps(quest: Quest) {
+  private async getCompletedSteps(quest: Quest, r: Requirements) {
     const res = {
       completed: true,
       steps: 0,
     }
-    const questArgs = await this.getQuestArgs()
     if (!quest.quest) return res
     quest.quest.hints.forEach(hint => {
       if (!res.completed) return
-      if (hint.completed(questArgs)) {
+      if (hint.completed(r)) {
         res.steps++
       } else {
         res.completed = false
