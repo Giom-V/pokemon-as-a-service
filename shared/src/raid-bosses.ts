@@ -836,6 +836,9 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Venusaur, {var: 1})]: 'venusaurite',
   [Potw(P.Charizard, {var: 1})]: 'charizarditex',
   [Potw(P.Blastoise, {var: 1})]: 'blastoiseite',
+  [Potw(P.Alakazam, {var: 1})]: 'alakazamite',
+  [Potw(P.Gengar, {var: 1})]: 'gengarite',
+  [Potw(P.Banette, {var: 1})]: 'banetteite',
 }
 
 export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
@@ -881,6 +884,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Articuno]: ['charti'],
   [P.Moltres]: ['charti'],
   [P.Dragonite]: ['yache'],
+  [P.Mewtwo]: ['mewtwoitex', 'mewtwoitey'],
   [P.Ledian]: ['charti'],
   [P.Crobat]: ['poisonbarb'],
   [P.Togetic]: ['shinystone'],

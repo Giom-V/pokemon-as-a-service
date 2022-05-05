@@ -568,8 +568,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 9-Star (Grand Underground Raids)
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 12
-      opponent.currentHp *= 12
+      opponent.totalHp *= 8
+      opponent.currentHp *= 8
       opponent.attack *= 3
       opponent.spAttack *= 3
       opponent.defense *= 5.5
@@ -646,12 +646,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     // 10-Star (Legendary Raids)
     {
       buff: (opponent: Pokemon) => {
-        opponent.totalHp *= 12
-        opponent.currentHp *= 12
+        opponent.totalHp *= 7
+        opponent.currentHp *= 7
         opponent.attack *= 3
         opponent.spAttack *= 3
-        opponent.defense *= 5.5
-        opponent.spDefense *= 5.5
+        opponent.defense *= 2.5
+        opponent.spDefense *= 2.5
         opponent.speed *= 2
       },
       moves: (self: Pokemon) => {

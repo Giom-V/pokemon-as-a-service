@@ -113,7 +113,7 @@ export const TMS_BW: ItemId[] = [
 
 export const TMS_XY: ItemId[] = [
   'tm-Infestation', 'tm-Head Smash', 'tm-Power-Up Punch', 'tm-Petal Blizzard',
-  'tm-Nuzzle', 'tm-Play Rough', 'tm-Psyshock',/* 'tm-Freeze Dry',*/
+  'tm-Nuzzle', 'tm-Play Rough', 'tm-Psyshock', 'tm-Freeze-Dry',
 ]
 
 export const TRS_RB: ItemId[] = [
@@ -202,6 +202,15 @@ export const FOSSILS: ItemId[] = [
 export const EVO_STONES: ItemId[] = [
   'everstone', 'thunderstone', 'firestone', 'waterstone', 'leafstone',
   'sunstone', 'moonstone', 'ovalstone',
+]
+
+export const MEGA_STONES: ItemId[] = [
+  'venusaurite', 'charizarditex', 'charizarditey', 'blastoiseite',
+  'alakazamite', 'gengarite', 'banetteite', 'pinsirite', 'heracrossite',
+  'gardevoirite', 'ampharosite', 'manectricite', 'scizorite', 'mawileite',
+  'aggronite', 'gyaradosite', 'aerodactylite', 'tyranitarite', 'absolite',
+  'houndoomite', 'blazikenite', 'lucarioite', 'medichamite', 'garchompite',
+  'mewtwoitex', 'mewtwoitey',
 ]
 
 /**
