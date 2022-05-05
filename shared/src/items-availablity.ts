@@ -1,5 +1,5 @@
 import { Badge, MATCH_FILTER, Pokemon } from "./badge3";
-import { Location } from "./locations-list";
+import { getLocalTime, Location, timeOfDay } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc, PokemonForm, PokemonId } from "./pokemon/types";
 import { ItemId } from "./items-list";
@@ -10,6 +10,8 @@ import { MoveId } from "./type-move-meta";
 import randomItem from "./random-item";
 import * as B2 from './badge2'
 import { TPokemon } from "./badge-inflate";
+import { Users } from "./server-types";
+import { randomVariant } from "./farming";
 
 export interface EvolutionEntry {
   /**
@@ -1079,7 +1081,7 @@ export interface UseItemOutput {
    * Whether the provided item should be removed.
    */
   consumedItem: boolean
-  changeType: 'EVO' | 'FORM'
+  changeType: 'EVO' | 'FORM' | 'RESTORED'
 }
 
 const locationSpecificPokemon: BadgeId[] = [
@@ -1192,6 +1194,32 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     }
   }
 
+  if (evolutionCandy.includes(item) && badge.id === PI.Tyrunt) {
+    // Check the weather
+    if (timeOfDay(location) !== 'Day') {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} tonight`)
+    }
+    badge.id = PI.Tyrantrum
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Amaura) {
+    // Check the weather
+    if (timeOfDay(location) !== 'Night') {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+    }
+    badge.id = PI.Aurorus
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
+  }
+
   let transform: EvolutionEntry;
   if (typeof availability.pokemon[target] === 'object') {
     transform = availability.pokemon[target] as EvolutionEntry
@@ -1289,4 +1317,64 @@ export function getVariantForMove(species: BadgeId | PokemonId, move: MoveId) {
     }
   }
   return undefined
+}
+
+interface DirectUsage {
+  isValid: (user: Users.Doc) => boolean
+  exchange: (user: Users.Doc) => DirectUsageRes
+}
+
+interface DirectUsageRes {
+  items: Partial<Record<ItemId, number>>
+  badge: Badge
+}
+
+function getRestoredFossil(species: BadgeId) {
+  const badge = Badge.fromLegacy(species)
+  const p = Math.random()
+  if (p < 0.67) {
+    badge.personality.variant = randomVariant(Pkmn.get(species)!)
+  }
+  return badge
+}
+
+function getFossilUsage(species: BadgeId, item: ItemId): DirectUsage {
+  return {
+    isValid: () => true,
+    exchange: (user) => {
+      const badge = getRestoredFossil(species)
+      const items = user.items
+      items[item]!--
+      return {
+        badge,
+        items,
+      }
+    }
+  }
+}
+
+export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
+  helixfossil: getFossilUsage(P.Omanyte, 'helixfossil'),
+  domefossil: getFossilUsage(P.Kabuto, 'domefossil'),
+  oldamber: getFossilUsage(P.Aerodactyl, 'oldamber'),
+  rootfossil: getFossilUsage(P.Lileep, 'rootfossil'),
+  clawfossil: getFossilUsage(P.Anorith, 'clawfossil'),
+  skullfossil: getFossilUsage(P.Cranidos, 'skullfossil'),
+  armorfossil: getFossilUsage(P.Shieldon, 'armorfossil'),
+  coverfossil: getFossilUsage(P.Tirtouga, 'coverfossil'),
+  plumefossil: getFossilUsage(P.Archen, 'plumefossil'),
+  oddkeystone: {
+    isValid: (user) => (user.items.wisp ?? 0) >= 108,
+    exchange: (user) => {
+      const badge = Badge.fromLegacy(P.Spiritomb)
+      const p = Math.random()
+      if (p < 0.67) {
+        badge.personality.variant = randomVariant(Pkmn.get(P.Spiritomb)!)
+      }
+      const items = user.items
+      items.wisp! -= 108
+      return {badge, items}
+    }
+  }
+  // TODO: Zygarde
 }

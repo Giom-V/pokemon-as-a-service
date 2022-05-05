@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from '../../shared/src/badge3';
 import * as Sprite from '../../shared/src/sprites';
-import {getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
+import {DirectMap, getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as Pkmn from '../../shared/src/pokemon'
 import { Users } from './db-types';
@@ -12,6 +12,8 @@ import { salamander } from './salamander';
 import { addPokemon, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { ITEMS } from '../../shared/src/items-list';
 import { MoveId } from '../../shared/src/type-move';
+import { shinyRate } from './game-config';
+import { accomodateResearch } from './research-quests';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -65,15 +67,20 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
   return adventureDoc
 }
 
-interface UseItemRequest {
+interface UseItemTargetParams {
   item: ItemId,
   target: BadgeId | PokemonId,
   hours: number
   gyroZ: number
 }
 
-export const use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
-  const userId = context.auth!.uid
+interface UseItemDirectParams {
+  item: ItemId
+}
+
+type UseItemParams = UseItemTargetParams | UseItemDirectParams
+
+async function useItemTarget(data: UseItemTargetParams, userId: string) {
   const {item, target, hours} = data
   if (target.startsWith('potw')) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -180,6 +187,74 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
     changeType,
     html: `Congratulations! Your ${name1} has evolved into ${name2}!` +
       `<br><img src="${Sprite.pkmn(currentBadge)}" />`,
+  }
+}
+
+async function useItemDirect(data: UseItemDirectParams, userId: string) {
+  const {item} = data
+  const itemDb = ITEMS[item]
+  if (!itemDb.direct) {
+    throw new functions.https.HttpsError('failed-precondition', `${item} cannot be used like this`)
+  }
+  const {badge} = await db.runTransaction(async t => {
+    const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    if (!doc.exists) {
+      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+    }
+    const user = doc.data() as Users.Doc
+    if (itemDb.category === 'fossil' && !hasItem(user, 'explorerkit')) {
+      throw new functions.https.HttpsError('invalid-argument', `You cannot restore ${item} without the Explorer Kit`)
+    } else {
+      // We can use it.
+      const directUsage = DirectMap[item]
+      if (!directUsage) {
+        throw new functions.https.HttpsError('unimplemented',
+          `There should be an implementation for ${item} but there is not. Please file a bug.`)
+      }
+      if (!directUsage.isValid(user as any)) {
+        throw new functions.https.HttpsError('invalid-argument',
+          `Using ${item} is declared invalid for whatever reason`)
+      }
+      const {items, badge} = directUsage.exchange(user as any)
+      const isShiny = Math.random() < shinyRate('dowsing', user.hiddenItemsFound)
+      if (isShiny) {
+        badge.personality.shiny = true
+      }
+      // Add other properties
+      badge.personality.pokeball = 'pokeball'
+      badge.personality.location = 'Restored'
+      addPokemon(user, badge)
+
+      const researchCurrent = (await accomodateResearch(user, badge.toLegacyString(), 'pokeball')).researchCurrent
+
+      t.update(doc.ref, {
+        pokemon: user.pokemon,
+        items,
+        researchCurrent,
+      })
+      return {badge}
+    }
+  })
+  // Mirror the same API as above.
+  // Note that the client will need to handle the new `changeType` in a special way.
+  return {
+    target: badge.toLegacyString(),
+    transform: badge.toLegacyString(),
+    species: badge.toLegacyString(),
+    name1: badge.toLabel(),
+    name2: badge.toLabel(),
+    changeType: 'RESTORED',
+    html: `Congratulations! Your ${itemDb.label} has been converted into ${badge.toLabel()}!` +
+    `<br><img src="${badge.toSprite()}" />`,
+  }
+}
+
+export const use_item = functions.https.onCall(async (data: UseItemParams, context) => {
+  const userId = context.auth!.uid
+  if ('target' in data) {
+    return await useItemTarget(data, userId)
+  } else {
+    return await useItemDirect(data, userId)
   }
 });
 

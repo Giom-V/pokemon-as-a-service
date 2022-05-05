@@ -877,7 +877,7 @@ export const kalosBuilder = {
     // ['Electrify'],
   ],
 
-  }),/*
+  }),
   'potw-696': ensurePkmnBuilder({
     species: 'Tyrunt', type1: 'Rock', type2: 'Dragon', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -952,7 +952,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Mist', 'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-700': ensurePkmnBuilder({
     species: 'Sylveon', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',

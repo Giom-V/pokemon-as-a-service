@@ -340,6 +340,20 @@ const active = [
   description: 'An ancient fossil. Whatever it came from, it could fly poorly.',
   sprite: Sprite.quest('potw-fossil-plume'),
   encounter: 'potw-566',
+},
+{
+  id: '3402531091129565185',
+  badge: 'potw-fossil-jaw',
+  description: 'It is hard to say what this fossil may have come from. All that is left is a jaw.',
+  sprite: Sprite.quest('potw-fossil-jaw'),
+  encounter: 'potw-696',
+},
+{
+  id: '5870503686928596993',
+  badge: 'potw-fossil-sail',
+  description: 'It is hard to say what this fossil may have come from. All that is left is a sail.',
+  sprite: Sprite.quest('potw-fossil-sail'),
+  encounter: 'potw-698',
 },/*
 /*
   {

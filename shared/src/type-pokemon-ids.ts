@@ -1389,13 +1389,13 @@ export const Helioptile = 694
 // 695 potw-695
 export const Heliolisk = 695
 // 696 potw-696
-// undefined
+export const Tyrunt = 696
 // 697 potw-697
-// undefined
+export const Tyrantrum = 697
 // 698 potw-698
-// undefined
+export const Amaura = 698
 // 699 potw-699
-// undefined
+export const Aurorus = 699
 // 700 potw-700
 // undefined
 // 701 potw-701

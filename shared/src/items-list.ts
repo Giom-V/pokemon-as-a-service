@@ -2493,7 +2493,7 @@ function Fossil(label: string, description = 'A fossil.'): Item {
   return {
     battle: false, daycare: false,
     category: 'fossil', buy: 0, sell: 0 /* 15 */,
-    label, description, functional: false, /* FIXME */
+    label, description, direct: true,
   }
 }
 
@@ -2507,6 +2507,8 @@ export const ITEMS_FOSSILS: ItemList = {
   armorfossil: Fossil('Armor Fossil', 'A fossil of a fortified forehead dug up in the mines of Sinnoh.'),
   coverfossil: Fossil('Cover Fossil', 'The back of an old creature that has dried and solidied due to pressure below Unova.'),
   plumefossil: Fossil('Plume Fossil', 'An old feather embedded in stone after millions of years of pressure below Unova.'),
+  jawfossil: Fossil('Jaw Fossil', 'An old pair of dentures found in a Kalos archaeological site.'),
+  sailfossil: Fossil('Sail Fossil', 'An ancient head plume found in a Kalos archaeological site.'),
 }
 
 export const ITEMS: ItemList = {
@@ -2534,7 +2536,7 @@ export const BAZAAR_SOLDOUT = 2
 
 export const currencies = asLiterals(['pokeball', 'heartscale', 'redshard', 'greenshard',
   'blueshard', 'yellowshard', 'shoalsalt', 'shoalshell', 'reliccopper',
-  'relicsilver', 'relicgold'])
+  'relicsilver', 'relicgold', 'soot'])
 
 export type Currency = keyof {[K in (typeof currencies)[number]]: string}
 
@@ -3136,6 +3138,38 @@ export const BAZAAR: Bazaar = {
     items: [{
       name: 'chilldrive',
       rate: 4
+    }]
+  },
+  hoennFloutist: {
+    name: 'Hoenn GlassWorks',
+    isOpen: (date) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 8am - 8pm
+      if (hours >= 8) {
+        return BAZAAR_OPEN
+      }
+      if (hours <= 20) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'soot',
+    items: [{
+      name: 'blueflute',
+      rate: 25,
+    }, {
+      name: 'redflute',
+      rate: 50,
+    }, {
+      name: 'yellowflute',
+      rate: 50,
+    }, {
+      name: 'whiteflute',
+      rate: 100,
+    }, {
+      name: 'blackflute',
+      rate: 100,
     }]
   },
 }

@@ -11,6 +11,7 @@ import { BerryId, FertilizerId, PokeballId } from '../../shared/src/type-item'
 import { shinyRate } from './game-config'
 import { F } from '../../shared/src/server-types'
 import { accomodateResearch } from './research-quests'
+import { FOSSILS } from '../../shared/src/prizes'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -82,12 +83,25 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
   return bCenter.item 
 }
 
-const weeds: ItemId[] = [
+/**
+ * Occur 3x in the items pool to increase odds of one of these being selected.
+ */
+const commonWeeds: ItemId[] = [
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
   'powerherb', 'whiteherb', 'mentalherb',
-  'helixfossil', 'domefossil', 'rootfossil',
-  /*fossils,*/ /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
+]
+
+/**
+ * The canonical pool of what you may get from picking berries.
+ * 2.5% chance per plot.
+ */
+const weeds: ItemId[] = [
+  ...commonWeeds,
+  ...commonWeeds,
+  ...commonWeeds,
+  ...FOSSILS,
+  /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
 ]
 
 export const berry_plot = functions.https.onCall(async (data, context) => {
@@ -257,7 +271,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
       const berryYield = getYield(berryMeta, fertilizer)
       awardItem(user, berry, berryYield)
       let weed
-      if (Math.random() < 0.075) {
+      if (Math.random() < 0.025) {
         weed = randomItem(weeds)
         awardItem(user, weed)
       }
