@@ -39,11 +39,12 @@
       <sprite-item item="{{plot.berry}}"></sprite-item>
     </button>
     <div *ngIf="!plot.ready && !plot.empty">
-      <sprite-item item="{{plot.berry}}"></sprite-item>
+      <img src="{{getBerrySprite(plot)}}" />
       <br>
       <button mat-button (click)="fertilize(i)" *ngIf="plot.canFertilize" [disabled]="plot.exec">
         Add Fertilizer
       </button>
+      <sprite-item item="{{plot.fertilizer}}" *ngIf="!plot.canFertilize"></sprite-item>
     </div>
   </div>
 </div>

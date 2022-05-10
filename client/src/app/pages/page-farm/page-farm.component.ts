@@ -17,6 +17,8 @@ interface Plot {
   canFertilize: boolean
   empty: boolean
   ready: boolean
+  /** Timestamp when planted */
+  planted: number
   /** A frontend field to state whether an operation is running on this plot. */
   exec: boolean
 }
@@ -71,6 +73,27 @@ export class PageFarmComponent implements OnInit {
     })
   }
 
+  getBerrySprite(plot: Plot) {
+    // First determine age in hours
+    const age = (Date.now() - plot.planted) / 1000 / 60 / 60
+    if (age < 12) {
+      return '/images/sprites/farm/AllTreeSeedIII.png'
+    } else if (age < 24) {
+      return '/images/sprites/farm/AllTreeSprout.png'
+    } else if (age < 36 && plot.berry === 'aguav') {
+      // Use TreeTaller
+      return `/images/sprites/farm/${plot.berry}TreeTaller.png`
+    } else if (!plot.ready && plot.berry === 'aguav') {
+      // Use TreeBloom
+      return `/images/sprites/farm/${plot.berry}TreeBloom.png`
+    }
+    // Use TreeBerry
+    if (plot.berry === 'aguav') {
+      return `/images/sprites/farm/${plot.berry}TreeBerry.png`
+    }
+    return Sprite.item(plot.berry)
+  }
+
   async expand() {
     this.exec.expand = true
     window.requestAnimationFrame(async () => {
@@ -101,6 +124,7 @@ export class PageFarmComponent implements OnInit {
           this.plots[index].exec = true
           window.requestAnimationFrame(async () => {
             try {
+              this.items!.reset()
               await this.firebase.exec('berry_plant', {
                 berry,
                 index,
@@ -114,7 +138,6 @@ export class PageFarmComponent implements OnInit {
                 duration: 5000,
               })
             } finally {
-              this.items!.reset()
               this.plots[index].exec = false
             }  
           })
@@ -218,9 +241,10 @@ export class PageFarmComponent implements OnInit {
           empty: false,
           ready: isBerryHarvestable(berry!, harvest, fertilizer),
           exec: false,
+          planted: harvest,
         })
       } else {
-        array.push({ empty: true, ready: false, canFertilize: false, exec: false })
+        array.push({ empty: true, ready: false, canFertilize: false, exec: false, planted: -1 })
       }
     }
     this.plots = array
