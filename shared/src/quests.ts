@@ -204,7 +204,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   item: 'trophygardenkey',
 }, {
   docId: SPIRITOMB,
-  badge: 'oddkeystone',
+  badge: 'potw-item-oddkeystone',
   title: 'What is inside the Odd Keystone?',
   gate: CATCH_CHARM_DPPT,
   hint: ['You hear the sound of something wailing. Where is it coming from?'],

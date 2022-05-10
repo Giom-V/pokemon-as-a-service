@@ -448,7 +448,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
       form: (p.location.unown as PokemonForm | undefined),
       var: randomVariant(get('potw-201')!)
     }), // Get a random Unown var guaranteed
-    {gate: CATCH_CHARM_RBY, item: ['unownreport'], other: p.location.unown !== undefined}, p))
+    {gate: CATCH_CHARM_RBY, item: ['unownreport'], other: !!(p.location.unown)}, p))
   
   // Hoenn
   list.push(...addIf(P.Grovyle, {gate: CATCH_CHARM_GSC, count: 1}, p))

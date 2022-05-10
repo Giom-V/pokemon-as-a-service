@@ -10,7 +10,6 @@ import { LocationService } from 'src/app/service/location.service';
 import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
 import { BattleTier, BATTLE_TIERS, Tier } from '../../../../../shared/src/battle-tiers';
 import { ITEMS } from '../../../../../shared/src/items-list';
-import { BLUE_ORB, RED_ORB } from '../../../../../shared/src/legendary-quests';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Users } from '../../../../../shared/src/server-types';
@@ -63,8 +62,6 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
   readonly tiers = BATTLE_TIERS
   readonly tierKeys: Tier[] = Object.keys(BATTLE_TIERS) as Tier[]
   readonly tierLength = this.tierKeys.length
-  readonly RED_ORB = RED_ORB
-  readonly BLUE_ORB = BLUE_ORB
 
   leaderboardData?: Leaderboard
   leaderboardCurr?: TierData

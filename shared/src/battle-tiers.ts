@@ -1,5 +1,4 @@
 import { BadgeId, PokemonDoc } from './pokemon/types'
-import { BLUE_ORB, RED_ORB } from './legendary-quests'
 import { ItemId } from './items-list'
 import * as Prizes from './prizes'
 import {sinnoh, unova, hoenn, johto, kanto} from './pokemon';

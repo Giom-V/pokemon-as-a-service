@@ -44,9 +44,7 @@ export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
 export const REGIROCK = '4rIca77rI58p349pgWEK'
 export const REGICE = 'ggJHm8iE2YI0bxlyXxjo'
 export const REGISTEEL = 'u77F1gEHfRe5kbMN5hP5'
-export const RED_ORB = 'JuCHMym4GZdwCHJeq9bw'
 export const GROUDON = 'vf0sLO0DvvXFDvb23mlf'
-export const BLUE_ORB = 'VGYhxusMAeeqQHuOW3Ew'
 export const KYOGRE = 'oscgmHCCtAgoVD15KG1e'
 export const RAYQUAZA = 'KT67Urw7EtzXitZ4KFa0'
 export const JIRACHI = 'BZNDy1Hccc6xO03MdStA'
@@ -411,9 +409,6 @@ export const SootSack: LegendaryQuest = {
   }, {
     completed: requireItem('lavacookie'),
     msg: 'You have caught a lot of Pokémon! Take a break with a cookie.'
-  }, {
-    completed: (r) => false,
-    msg: 'The feature is close to launch. Please wait a bit longer.'
   }]
 }
 
@@ -445,9 +440,6 @@ export const OddKeystone: LegendaryQuest = {
   }, {
     completed: requireType('Dark', 108),
     msg: 'Collect experience with Dark-type Pokémon.'
-  }, {
-    completed: (r) => false,
-    msg: 'This feature is close to launch. Please wait a bit longer.'
   }]
 }
 
@@ -472,9 +464,6 @@ export const UnownReport: LegendaryQuest = {
       return false
     },
     msg: 'Do your Pokémon know how to use their Hidden Power?'
-  }, {
-    completed: (r) => false,
-    msg: 'The Unown Report feature is close to launch. Please wait a bit longer.'
   }]
 }
 
@@ -775,10 +764,10 @@ export const captureRayquaza: LegendaryQuest = {
     completed: requirePotw(P.Altaria),
     msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the fog!'
   }, {
-    completed: (r) => r.hiddenItemsFound.includes(RED_ORB),
+    completed: requireItem('redorb'),
     msg: 'In the distance you see a large volcanic cave.'
   }, {
-    completed: (r) => r.hiddenItemsFound.includes(BLUE_ORB),
+    completed: requireItem('blueorb'),
     msg: 'In the distance you see a cavern underwater.'
   }, {
     completed: requirePotw(P.Sceptile),
