@@ -601,7 +601,9 @@ export type ItemId =
   'skullfossil' |
   'armorfossil' |
   'coverfossil' |
-  'plumefossil'
+  'plumefossil' |
+  'jawfossil' |
+  'sailfossil'
 export type PokeballId =
   'pokeball' |
   'greatball' |

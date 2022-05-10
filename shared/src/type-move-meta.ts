@@ -516,7 +516,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Wing Attack": { type: 'Flying', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user smacks into the target with its wings." },
    "Wish": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user casts a wish. In a few turns, their wish is granted." },
    "Wonder Room": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user plunges the battlefield into a strange room where defenses are swapped." },
-   "Wood Hammer": { type: 'Grass', attackKey: 'attack', power: 1.5, accuracy: 1, flavor: "The user smacks its fists into the target recklessly. The user takes some damage." },
+   "Wood Hammer": { type: 'Grass', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user smacks its fists into the target recklessly. The user takes some damage." },
    "Work Up": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user prepares to fight next turn. Its attack stats rise." },
    "Wrap": { type: 'Normal', attackKey: 'attack', power: 0.55, accuracy: 0.85, flavor: "The user curls around the target and binds them." },
    "Wring Out": { type: 'Normal', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user grabs the target and threatens to pull them apart. This attack does more damage if the target is healthier." },

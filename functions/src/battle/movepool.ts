@@ -7704,7 +7704,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.5,
+    power: 1.4,
     type: 'Grass',
     flavor: 'The user smacks its fists into the target recklessly. The user takes some damage.',
     aoe: 'Single Opponent', contact: true,
