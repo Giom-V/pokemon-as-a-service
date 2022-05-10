@@ -143,7 +143,7 @@ export class PageRaidComponent implements OnInit {
   wishingpiece?: number
   needToBuyRaidPass = false
   playerIsReady = false
-  stats: number[][]
+  stats: string[]
 
   wishId?: BadgeId
   validRaids: ValidRaid[] = []
@@ -701,7 +701,7 @@ export class PageRaidComponent implements OnInit {
       method: 'GET',
     })
     const json = await res.json()
-    this.stats = json.raids
+    this.stats = json.raids.ratio
   }
 
   /**
@@ -710,9 +710,12 @@ export class PageRaidComponent implements OnInit {
    */
   avgRatio(star: number) {
     if (!this.stats) return 0
-    const ratioByPlayers = this.stats[star]
+    const ratioByPlayers = this.stats[star].split(',')
     if (ratioByPlayers?.length) {
-      const sum = ratioByPlayers.reduce((p, c) => p + c)
+      let sum = 0
+      for (const ratio of ratioByPlayers) {
+        sum += parseInt(ratio)
+      }
       return Math.floor(100 * sum/ratioByPlayers.length)
     }
     return 0

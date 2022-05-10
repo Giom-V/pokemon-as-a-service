@@ -1621,9 +1621,9 @@ async function raidStats() {
   weekRaids.docs.forEach(doc => {
     const {rating, players, result} = doc.data()
     const p = Object.keys(players).length
-    console.log(rating, p, result)
+    // console.log(rating, p, result)
     if (result === 1) {
-      if (!wins[rating]) {
+      if (!wins[rating].length) {
         wins[rating] = []
       }
       if (wins[rating][p]) {
@@ -1633,7 +1633,7 @@ async function raidStats() {
       }
     }
     if (result === 2) {
-      if (!losses[rating]) {
+      if (!losses[rating].length) {
         losses[rating] = []
       }
       if (losses[rating][p]) {
@@ -1645,12 +1645,12 @@ async function raidStats() {
   })
 
   console.log('Get ratio now.')
-  const ratio: number[][] = [[]]
+  const ratio: number[][] =  Array(raidBattleSettings.length).fill([])
   for (let i = 1; i < raidBattleSettings.length; i++) {
     console.log(`Rating for ${i} star`)
     ratio[i] = Array(24).fill(1) // Load '1' by default even if not correct
     for (let j = 1; j <= 24; j++) {
-      console.log(`    When there are ${j} players`)
+      // console.log(`    When there are ${j} players`)
       if (wins[i][j] && !losses[i][j]) {
         ratio[i][j] = 1
       } else if (losses[i][j] && !wins[i][j]) {
