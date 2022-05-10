@@ -7,6 +7,7 @@ import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
 import { getFunctions, Functions, httpsCallable, HttpsCallableResult, HttpsCallableOptions } from "firebase/functions";
 import { Users } from '../../../../shared/src/server-types';
+import {getMessaging, getToken, Messaging} from 'firebase/messaging'
 
 interface AuthData {
   user: User | null
@@ -20,6 +21,8 @@ interface Querying {
   ops: [string, WhereFilterOp, any][]
   max?: number
 }
+
+const vapidKey = 'BPijse_h4bJXlMuwHQIKE1wmJSR_71HlKUI_-Ii2CK3Hban8_HuJnYHW9QL9-jcBcoDXiVMxGvpjri3I9MU52GY'
 
 @Injectable({
   providedIn: 'root'
@@ -36,6 +39,8 @@ export class FirebaseService {
 
   private _functions?: Functions
 
+  private messaging: Messaging
+
   constructor(private debug: DebugService) {}
 
   init() {
@@ -45,6 +50,8 @@ export class FirebaseService {
     this.initializeAuth()
     this._functions = getFunctions()
     console.log('App initialized')
+    this.messaging = getMessaging()
+    this.initializeFCM()
   }
 
   subscribeAuth() {
@@ -92,6 +99,21 @@ export class FirebaseService {
         unsubscribe()
       }
     })
+  }
+
+  private async initializeFCM() {
+    const fcmToken = await getToken(this.messaging, { vapidKey })
+    if (!fcmToken) {
+      console.error('Cannot get FCM. Need permission?')
+    } else {
+      console.info('FCM obtained')
+      console.debug(fcmToken)
+      const res = await this.exec('fcm_manage', {
+        token: fcmToken,
+        action: 'PUSH',
+      })
+      console.debug('FCM Manage', res.data)
+    }
   }
 
   async login() {

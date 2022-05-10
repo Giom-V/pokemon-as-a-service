@@ -576,3 +576,57 @@ export const notifications_clear = functions.https.onCall(async (data: Notificat
     notifications: [],
   })
 })
+
+interface FcmManageParams {
+  /**
+   * If a `token` is provided, add it to the user's array of FCMs
+   */
+  token?: string
+  /**
+   * If an `action` is provided, complete the given action.
+   * * `CLEAR` - Delete all tokens
+   * * `REMOVE` - Remove the provided token
+   * * `PUSH` - Add the provided token
+   */
+  action?: 'CLEAR' | 'REMOVE' | 'PUSH'
+}
+
+export const fcm_manage = functions.https.onCall(async (data: FcmManageParams, context) => {
+  const userId = context.auth!.uid
+  const {token, action} = data
+  await db.runTransaction(async t => {
+    const ref = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(ref._raw)
+    const user = userDoc.data()
+    if (action === 'CLEAR') {
+      if (user.fcm) {
+        t.update(ref._raw, {
+          fcm: []
+        })
+      } else {
+        throw new functions.https.HttpsError('not-found',
+          'You have no tokens to remove')
+      }
+    } else if (action === 'REMOVE') {
+      if (user.fcm) {
+        t.update(ref._raw, {
+          fcm: FirebaseFirestore.FieldValue.arrayRemove(token)
+        })
+      } else {
+        throw new functions.https.HttpsError('not-found',
+          'You have no tokens to remove')
+      }
+    } else if (action === 'PUSH') {
+      if (user.fcm) {
+        t.update(ref._raw, {
+          fcm: FirebaseFirestore.FieldValue.arrayUnion(token)
+        })
+      } else {
+        t.update(ref._raw, {
+          fcm: [token]
+        })
+      }
+    }
+  })
+  return 'OK'
+})

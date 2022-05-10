@@ -198,6 +198,11 @@ export namespace Users {
      * A counter of strikes this account has accumulated for bad behavior.
      */
     strikes: number
+    /**
+     * Token for Firebase Cloud Messaging. May have many, one for each device.
+     * @see https://firebase.google.com/docs/cloud-messaging/js/client
+     */
+    fcm?: string[]
   }
 }
 

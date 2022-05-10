@@ -100,6 +100,7 @@ exports.user_pokedex = users.user_pokedex
 exports.user_adventurelog_clear = users.user_adventurelog_clear
 exports.user_location = users.user_location
 export const notifications_clear = users.notifications_clear
+export const fcm_manage = users.fcm_manage
 
 const raid = require('./battle-raid')
 exports.raid_create = raid.raid_create
