@@ -1,7 +1,7 @@
 import { Users } from './db-types'
 import { timeOfDay } from './location.utils'
 import { TeamsBadge, MATCH_REQS, Potw } from '../../shared/src/badge2'
-import { RED_ORB, BLUE_ORB, FriendSafari } from '../../shared/src/legendary-quests'
+import {FriendSafari } from '../../shared/src/legendary-quests'
 import { season, Location, WeatherType, TerrainType, RegionType } from '../../shared/src/locations-list'
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc, PokemonForm, PokemonGender } from '../../shared/src/pokemon/types'
@@ -841,8 +841,8 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   list.push(...addIf(P.Flygon, {gate: CATCH_CHARM_GSC, weather: 'Sandstorm'}, p))
   list.push(...addIf(P.Salamence, {gate: CATCH_CHARM_GSC, terrain: 'Mountain'}, p))
   list.push(...addIf(P.Metagross, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm'}, p))
-  list.push(...addIf(P.Latias, {other: user.hiddenItemsFound.includes(BLUE_ORB)}, p))
-  list.push(...addIf(P.Latios, {other: user.hiddenItemsFound.includes(RED_ORB)}, p))
+  list.push(...addIf(P.Latias, {item: ['blueorb']}, p))
+  list.push(...addIf(P.Latios, {item: ['redorb']}, p))
 
   // Sinnoh
   list.push(...addIf(P.Garchomp, {gate: CATCH_CHARM_RSE, weather: 'Sandstorm'}, p))
