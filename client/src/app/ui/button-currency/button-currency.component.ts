@@ -23,7 +23,8 @@ export class ButtonCurrencyComponent implements OnInit {
     shoalshell: undefined,
     reliccopper: undefined,
     relicsilver: undefined,
-    relicgold: undefined
+    relicgold: undefined,
+    soot: undefined,
   }
   currencyData: any[] = []
 

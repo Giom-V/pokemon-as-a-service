@@ -48,5 +48,7 @@
       <sprite-item item="ultraball"></sprite-item> x{{res.ultraball}}
     </div>
   </div>
-  <button mat-button (click)="close()">Cheers</button>
+  <button  *ngIf="dialogState === 'after'" mat-button (click)="close()">
+    Cheers
+  </button>
 </dialog>

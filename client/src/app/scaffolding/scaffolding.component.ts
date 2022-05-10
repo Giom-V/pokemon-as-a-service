@@ -51,6 +51,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('atoast') atoast?: ElementRef<HTMLDivElement>
   firestoreManual: boolean = false
   buddy?: PokemonId
+  pwaClass = ''
   gate: Gate = {
     kanto: false,
     johto: false,
@@ -115,6 +116,10 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.firestoreManual = false
       }
     })
+    // Apply PWA overlay
+    if ('windowControlsOverlay' in navigator) {
+      this.pwaClass = 'pwa'
+    }
   }
 
   ngAfterViewInit() {
@@ -133,6 +138,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
    * @returns
    */
   processBuddy(user: Users.Doc) {
+    this.buddy = undefined
     for (const [key, _] of PokemonEntries(user.pokemon)) {
       const b = new Badge(key)
       if (b.defaultTags?.includes('BUDDY')) {

@@ -27,8 +27,11 @@ a.activebutton {
 mat-toolbar {
   background-color: var(--toolbar-color);
   color: var(--toolbar-text-color);
-  /* See https://web.dev/window-controls-overlay/ */
-  /* position: fixed; */
+}
+
+/* See https://web.dev/window-controls-overlay/ */
+mat-toolbar.pwa {
+  position: fixed;
   left: env(titlebar-area-x, inherit);
   top: env(titlebar-area-y, inherit);
   width: env(titlebar-area-width, 100%);
