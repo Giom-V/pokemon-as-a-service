@@ -2826,6 +2826,7 @@ export const johtoBuilder = {
       ['Draining Kiss'],
       ['Heart Stamp', 'Water Pulse', 'Hail'],
       ['Signal Beam', 'Wish'],
+      ['Uproar', 'Heal Bell']
     ],
     "spAttack": 85,
     "spDefense": 65,
@@ -3070,7 +3071,7 @@ export const johtoBuilder = {
     "levelTo": "potw-247",
     "species": "Larvitar",
     "pokedex": "Born deep underground, this Pokémon becomes a pupa after eating enough dirt to make a mountain.",
-    "move": ["Stomping Tantrum", "Earthquake"],
+    "move": ["Stomping Tantrum", "Rock Tomb"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
       'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 'Chip Away', 
@@ -3084,6 +3085,7 @@ export const johtoBuilder = {
       ['Bulldoze', 'Ice Fang'],
       ['Fire Fang'],
       ['Iron Head', 'Sandstorm'],
+      ['Rock Slide', 'Outrage', 'Dragon Dance'],
     ],
     "speed": 41,
     tiers: ['Tiny Cup'],
@@ -3096,7 +3098,7 @@ export const johtoBuilder = {
     "eggBase": "potw-246",
     "eggGroup": "Monster",
     "type2": "Ground",
-    "move": ["Stomping Tantrum", "Earthquake"],
+    "move": ["Stomping Tantrum", "Rock Tomb"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
       'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 'Chip Away', 
@@ -3110,6 +3112,7 @@ export const johtoBuilder = {
       ['Bulldoze', 'Ice Fang'],
       ['Fire Fang'],
       ['Iron Head', 'Sandstorm'],
+      ['Rock Slide', 'Outrage', 'Dragon Dance'],
     ],
     "spDefense": 70,
     "spAttack": 65,
@@ -3151,6 +3154,7 @@ export const johtoBuilder = {
       ["Earthquake", "Ice Fang"], // var1
       ['Fire Fang'], // var2
       ['Crunch', 'Iron Head', 'Sandstorm'],
+      ['Rock Slide', 'Snarl', 'Outrage', 'Dragon Dance'],
     ],
     tiers: ['Traditional', 'Kalos Cup'],
     shiny: 'WILD',

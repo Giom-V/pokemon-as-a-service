@@ -566,6 +566,7 @@ export const unovaBuilder = {
       ['Razor Wind', 'Night Slash', 'Tailwind'],
       ['Steel Wing', 'Bestow'],
       ['Heat Wave', 'Feather Dance'],
+      ['Air Cutter', 'Uproar', 'Defog', 'Roost'],
     ]
   }),
   'potw-520': ensurePkmnBuilder({
@@ -588,6 +589,7 @@ export const unovaBuilder = {
       ['Razor Wind', 'Night Slash', 'Tailwind'],
       ['Steel Wing', 'Bestow'],
       ['Heat Wave', 'Feather Dance'],
+      ['Air Cutter', 'Uproar', 'Defog', 'Roost'],
     ]
   }),
   'potw-521': ensurePkmnBuilder({
@@ -609,6 +611,7 @@ export const unovaBuilder = {
       ['Razor Wind', 'Night Slash', 'Tailwind'],
       ['Steel Wing', 'Bestow'],
       ['Heat Wave', 'Feather Dance'],
+      ['Air Cutter', 'Uproar', 'Defog', 'Roost'],
     ]
   }),
   'potw-522': ensurePkmnBuilder({
@@ -3616,7 +3619,7 @@ export const unovaBuilder = {
       'Substitute', 'Hone Claws', 'Telekinesis', 'Confide', 'Flash', 
       
     ],
-    novelMoves: [['Iron Head', 'X-Scissor', 'Ice Beam', 'Thunderbolt'],
+    novelMoves: [['Iron Head', 'X-Scissor', 'Ice Beam'],
     ]
   }),
 }

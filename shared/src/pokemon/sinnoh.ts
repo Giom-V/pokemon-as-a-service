@@ -2090,7 +2090,7 @@ export const sinnohBuilder = {
     type1: 'Electric',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
     pokedex: `It pushes the tips of its two tails against the foe, then lets loose with over 20,000 volts of power.`,
-    eggBase: 'potw-125', eggGroup: 'Human-Like',
+    eggBase: 'potw-239', eggGroup: 'Human-Like',
     hp: 75, attack: 123, defense: 67, spAttack: 95, spDefense: 85, speed: 95,
     move: ['Thunder Punch'],
     moveTMs: [
@@ -2115,7 +2115,7 @@ export const sinnohBuilder = {
     type1: 'Fire',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
     pokedex: `It blasts fireballs of over 3,600 degrees F from the ends of its arms. It lives in volcanic craters.`,
-    eggBase: 'potw-126', eggGroup: 'Human-Like',
+    eggBase: 'potw-240', eggGroup: 'Human-Like',
     hp: 75, attack: 95, defense: 67, spAttack: 125, spDefense: 95, speed: 93,
     move: ['Fire Blast'],
     moveTMs: [
@@ -2360,6 +2360,7 @@ export const sinnohBuilder = {
       ['Thunderbolt', 'Thunder Wave'],
       ['Ancient Power', 'Ice Punch', 'Sandstorm'],
       ['Earth Power', 'Gravity'],
+      ['Discharge', 'Wide Guard'],
     ],
   }),
   'potw-477': ensurePkmnBuilder({
