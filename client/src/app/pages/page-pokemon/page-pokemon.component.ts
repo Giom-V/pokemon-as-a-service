@@ -63,8 +63,11 @@ export class PagePokemonComponent {
         this.pokemon = PokemonEntries(user.pokemon) as [PokemonId, number][]
         // Quick compute sum
         const sum = this.pokemon.map(([_, value]) => value).reduce((prev, curr) => prev + curr)
-        if (sum > 10_000) {
+        if (sum > 10_000 && localStorage['page-pokemon.viewMap'] !== 'false') {
           // For people with a LOT of Pokemon, just don't bother inflating them
+          this.viewMap = true
+        }
+        if (localStorage['page-pokemon.viewMap'] === 'true') {
           this.viewMap = true
         }
       }
@@ -75,11 +78,27 @@ export class PagePokemonComponent {
     return new Badge(pkmn).toLabel()
   }
 
-  tag() {
-    this.tagger.nativeElement.show()
+  updateSettings() {
+    setTimeout(() => {
+      localStorage['page-pokemon.viewMap'] = this.viewMap
+    }, 33)
   }
 
-  async applyTags() {
+  tag() {
+    this.tagger.nativeElement.show()
+    if (this.picker._selection.length === 1) {
+      const selection = new Badge(this.picker._selection[0].species)
+      this.tags = [...selection.defaultTags]
+    }
+  }
+
+  async clearTags() {
+    const selection = new Badge(this.picker._selection[0].species)
+    this.tags = [...selection.defaultTags]
+    await this.applyTags(false)
+  }
+
+  async applyTags(shouldTag: boolean) {
     console.log('Setting tags', this.picker._selection, this.tags)
     this.snackbar.open('Tagging...', '', {duration: 3000})
     
@@ -89,7 +108,7 @@ export class PagePokemonComponent {
         const tagOps = this.picker._selection.map(v => {
           return {
             species: v.species,
-            shouldTag: true, // No untagging now
+            shouldTag,
             tags: this.tags
           }
         })
@@ -103,7 +122,7 @@ export class PagePokemonComponent {
         this.tags = []
         this.close()
         this.reset()
-        this.exec.applyTags = true
+        this.exec.applyTags = false
       }
     })
   }
@@ -127,7 +146,7 @@ export class PagePokemonComponent {
   add(event: MatChipInputEvent): void {
     const value = (event.value || '').trim();
 
-    // Add our fruit
+    // Add our tag
     if (value) {
       this.tags.push(value);
     }
@@ -147,6 +166,6 @@ export class PagePokemonComponent {
   private _filter(value: string): string[] {
     const filterValue = value.toLowerCase();
 
-    return DEFAULT_TAGS.filter(fruit => fruit.toLowerCase().includes(filterValue));
+    return DEFAULT_TAGS.filter(tag => tag.toLowerCase().includes(filterValue));
   }
 }

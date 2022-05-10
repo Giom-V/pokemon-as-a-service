@@ -21,6 +21,15 @@
     <mat-tab label="Summary">
       <sprite-item item="{{badge.personality.pokeball}}"></sprite-item>
       {{caughtLocation}}
+      <!-- TODO: Use a chip element -->
+      <!-- TODO: Remove tags this way -->
+      <mat-chip *ngFor="let tag of tags" class="tag" (removed)="removeTag(tag)">
+        <mat-icon>label</mat-icon>
+        {{tag}}
+        <button matChipRemove>
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </mat-chip>
       <br>
 
       <span class="dex-entry">
@@ -137,8 +146,11 @@
         </div>
         <hr>
       </div>
+      <p *ngIf="!criteria">
+        Cannot be encountered through standard means.
+      </p>
 
-      <div *ngIf="unlocked.items">
+      <div *ngIf="unlocked.items && held">
         <h3>May be Holding</h3>
         <sprite-item *ngFor="let item of held" item="{{item}}">
         </sprite-item>
@@ -152,9 +164,9 @@
     </mat-tab>
 
     <mat-tab *ngIf="unlocked.forms" label="Forms">
-      <p>
+      <h3>
         Caught forms
-      </p>
+      </h3>
       <!-- TODO Handle switching -->
       <sprite-pokemon *ngFor="let item of caughtForms"
         badge="{{item}}">

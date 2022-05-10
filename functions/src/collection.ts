@@ -730,8 +730,8 @@ export const tag = functions.https.onCall(async (data: TagParams, context) => {
             badge.defaultTags.push(tag as Tag)
           }
         } else {
-          const index = badge.defaultTags.indexOf(tag as Tag)
-          if (index === -1) {
+          const index = badge.defaultTags?.indexOf(tag as Tag)
+          if (index === undefined || index === -1) {
             throw new functions.https.HttpsError('failed-precondition',
               'You cannot use remove an untagged tag.')
           }

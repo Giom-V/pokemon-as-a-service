@@ -20,7 +20,7 @@
 <collapsible-card>
   <span title>My Pokémon</span>
   <p>Your Pokémon are resting peacefully in the PC.</p>
-  <mat-slide-toggle [(ngModel)]="viewMap">
+  <mat-slide-toggle [(ngModel)]="viewMap" (click)="updateSettings()">
     De-Duplicate View
   </mat-slide-toggle>
   <mat-slide-toggle *ngIf="enableTag" [(ngModel)]="selectMultiple">Select Multiple</mat-slide-toggle>
@@ -53,13 +53,10 @@
 <dialog #tagger>
   <h2>Tag {{this.selection.length}} Pokémon (ALPHA)</h2>
   <small>
-    Currently you create tags. You can only use the following:
+    Currently you cannot create tags. You can only use the following:
     FAVORITE, BUDDY, BATTLE, RELEASE, TRADE, BREED.
   </small>
   <br>
-  <small>
-    Currently, you cannot untag.
-  </small>
   <mat-form-field appearance="fill">
     <mat-label>Set Default Tags</mat-label>
     <mat-chip-list #tagList aria-label="Tag selection">
@@ -87,7 +84,9 @@
     </mat-autocomplete>
   </mat-form-field>
   <br><br>
-  <button mat-button (click)="applyTags()" [disabled]="exec.applyTags">Set Tags</button>
+  <button mat-button (click)="applyTags(true)" [disabled]="exec.applyTags">Set Tags</button>
+  <br>
+  <button mat-button (click)="clearTags()" [disabled]="exec.applyTags">Clear Tags</button>
   <br>
   <button mat-button (click)="close()">Nevermind</button>
 </dialog>

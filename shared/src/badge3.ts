@@ -332,8 +332,8 @@ export class Badge {
   id: number
   personality: Personality
   // Tags
-  defaultTags: Tag[]
-  tags: number[] /* Tag indicies */
+  defaultTags?: Tag[]
+  tags?: number[] /* Tag indicies */
 
   constructor(badgeString?: string) {
     if (typeof badgeString !== 'string') return

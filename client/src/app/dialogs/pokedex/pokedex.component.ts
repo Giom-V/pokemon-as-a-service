@@ -4,7 +4,7 @@ import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog
 import { SpritePokemonComponent } from 'src/app/ui/sprite-pokemon/sprite-pokemon.component';
 import { BadgeId, PokemonDoc, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Pkmn from '../../../../../shared/src/pokemon';
-import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_REQS, Tag } from '../../../../../shared/src/badge3';
 import { SimpleChanges } from '@angular/core';
 import { pkmn } from '../../../../../shared/src/sprites';
 import { MoveId } from '../../../../../shared/src/type-move-meta';
@@ -61,6 +61,7 @@ export class PokedexDialog implements OnInit {
     daycare: false,
     mega: false,
   }
+  tags: string[] = []
   hasMega = false
 
   get caughtLocation() {
@@ -172,6 +173,8 @@ export class PokedexDialog implements OnInit {
       }
     }
 
+    this.tags = [...(this.badge.defaultTags || [])]
+
     this.firebase.subscribeUser(user => {
       const {pokemon} = user
       this.badge.personality.shiny = false
@@ -191,5 +194,21 @@ export class PokedexDialog implements OnInit {
 
   close() {
     this.dialogs.closePokedex()
+  }
+
+  async removeTag(tagName: string) {
+    const alphaConfirm = confirm(`Delete tag ${tagName} (alpha)`)
+    if (!alphaConfirm) return
+    const tagOps = [{
+      species: this.badge.toString(),
+      shouldTag: false,
+      tags: [tagName]
+    }]
+    await this.firebase.exec('tag', {
+      operations: tagOps
+    })
+    alert('Removed tag')
+    this.close()
+    this.firebase.refreshUser()
   }
 }
