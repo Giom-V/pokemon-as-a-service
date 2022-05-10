@@ -40,5 +40,17 @@
       "src": "/images/sprites/items/potw-item-wishingpiece.png",
       "sizes": "32x32"
     }]
+  }],
+  "file_handlers": [{
+    "action": "/dowsing",
+    "accept": {
+      "text/plain": [".pkmnegg", ".pkmn", ".potw"]
+    },
+    "icons": [{
+      "src": "images/null144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    }],
+    "launch_type": "single-client"
   }]
 }

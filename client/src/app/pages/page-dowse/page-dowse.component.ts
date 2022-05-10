@@ -89,6 +89,19 @@ export class PageDowseComponent implements OnInit {
         this.loaded = true
       }
     })
+    if ('launchQueue' in window /*&& 'files' in LaunchParams.prototype*/) {
+      // https://web.dev/file-handling/
+      console.info('The File Handling API is supported.');
+      (window as any).launchQueue.setConsumer((params) => {
+        if (!params.files.length) {
+          return;
+        }
+        for (const handle of params.files) {
+          console.info('Obtained handler', handle)
+          // From here we will read the handle and perform the appropriate dowse
+        }
+      })
+    }
   }
 
   async dowse() {
