@@ -624,8 +624,14 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onR
     // Mark as completed and as stale
     console.log(doc.id)
     const {speciesId, lookingForId, user, heldItem} = doc.data() as GtsEntry
-    const species = Pkmn.get(speciesId)!.species
-    const lookingFor = Pkmn.get(lookingForId)!.species
+    const speciesLegacy = new Badge(speciesId).toLegacyString()
+    const lookingForLegacy = new Badge(lookingForId).toLegacyString()
+    const speciesDb = Pkmn.get(speciesLegacy)
+    if (!speciesDb) {
+      console.error(`Error in trade ${doc.id}: ${speciesId}/${speciesLegacy} maps to a null value`)
+    }
+    // const species = Pkmn.get(speciesLegacy)!.species
+    // const lookingFor = Pkmn.get(lookingForLegacy)!.species
 
     // Update database
     await db.runTransaction(async (transaction) => {
@@ -636,6 +642,7 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onR
     })
 
     // Lookup ldap
+    /*
     const userDoc = await db.collection('users').doc(user).get()
     if (!userDoc.exists) {
       console.warn('User', user, 'does not exist anymore')
@@ -668,6 +675,7 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onR
     } catch (e) {
       console.error(`Could not send email: ${e}`)
     }
+    */
   }
   await cacheRebuild()
   return 'Pruned old GTS entries:' + docs
