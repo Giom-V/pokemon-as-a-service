@@ -204,6 +204,8 @@ export class PageBagComponent implements OnInit {
               this.action = 'evolved'
             } else if (res.data.changeType === 'FORM') {
               this.action = 'changed'
+            } else if (res.data.changeType === 'RESTORED') {
+              this.action = 'restored'
             }
             this.dialog.nativeElement!.showModal()
             this.pokemon.reset()
