@@ -11,7 +11,7 @@ export type Tier =
   'Plasma Cup' |
   'Kalos Cup' |
   'Tiny Cup' |
-  // 'Sky Cup' |
+  'Sky Cup' |
   'Arceus Cup' |
   'Beginners Cup'
 
@@ -209,7 +209,7 @@ const TraditionalPrizeList: PrizeList = [{
     ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
     ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
     ...Prizes.TYPE_TREASURE_BERRY,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TYPE_BW_HOLD,
     ...Prizes.TREASURE_RARE]
 }, {
   wins:Prizes.winTier(17),
@@ -222,8 +222,21 @@ const TraditionalPrizeList: PrizeList = [{
     ...Prizes.TMS_BW, ...Prizes.TRS_BW,
     ...Prizes.TRS_XY,
     ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
-    ...Prizes.TREASURE_RARE]
-}]
+    ...Prizes.MEGA_STONES]
+}, {
+  wins:Prizes.winTier(18),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
+    ...Prizes.TYPE_TREASURE_BERRY,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
+    ...Prizes.TRS_XY,
+    ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
+    ...Prizes.MEGA_STONES,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY]
+},]
 
 const RedCupPrizeList: PrizeList = [{
   wins: -1,
@@ -393,9 +406,14 @@ const KalosCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_XY, ...Prizes.TRS_XY],
 }, {
+  wins: Prizes.winTier(7),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY, ...Prizes.TYPE_XY_ITEMS],
+}, {
   wins: Prizes.winTier(8),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TMS_XY, ...Prizes.TRS_XY, ...Prizes.MEGA_STONES],
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY,  ...Prizes.TYPE_XY_ITEMS,
+    ...Prizes.MEGA_STONES],
 }]
 
 const ArceusCupPrizeList: PrizeList = [{
@@ -541,6 +559,18 @@ const KalosCup: BattleTier = {
   prizes: KalosCupPrizeList,
 }
 
+const SkyCup: BattleTier = {
+  label: 'Sky Cup',
+  eligible: fromDatabase('Sky Cup'),
+  rules: {
+    fieldSize: 1,
+    slots: 1,
+    mega: true,
+    maxWins: 0,
+  },
+  prizes: KalosCupPrizeList,
+}
+
 const ArceusCup: BattleTier = {
   label: 'Arceus Cup',
   eligible: fromDatabase('Arceus Cup'),
@@ -585,6 +615,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Platinum Cup': PlatinumCup,
   'Plasma Cup': PlasmaCup,
   'Kalos Cup': KalosCup,
+  'Sky Cup': SkyCup,
   'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,

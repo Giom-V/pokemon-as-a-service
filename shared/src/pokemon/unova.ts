@@ -571,7 +571,7 @@ export const unovaBuilder = {
   }),
   'potw-520': ensurePkmnBuilder({
     species: 'Tranquill', type1: 'Normal', type2: 'Flying',
-    tiers: [/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: [], shiny: 'WILD',
     gender: ['male', 'female'],
     eggBase: 'potw-519', eggGroup: ['Flying'],
     levelAt: 32, levelTo: 'potw-521',
@@ -595,7 +595,7 @@ export const unovaBuilder = {
   'potw-521': ensurePkmnBuilder({
     species: 'Unfezant', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-519', eggGroup: 'Flying',
     pokedex: `Males swing their head plumage to threaten opponents. The females' flying abilities surpass those of the males.`,
     hp: 80, attack: 105, defense: 80, spAttack: 65, spDefense: 55, speed: 93,
@@ -719,7 +719,7 @@ export const unovaBuilder = {
   }),
   'potw-527': ensurePkmnBuilder({
     species: 'Woobat', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Tiny Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'], levelTo: 'potw-528',
     pokedex: `Its habitat is dark forests and caves. It emits ultrasonic waves from its nose to learn about its surroundings.`,
     hp: 55, attack: 45, defense: 43, spAttack: 55, spDefense: 43, speed: 72,
@@ -743,7 +743,7 @@ export const unovaBuilder = {
   }),
   'potw-528': ensurePkmnBuilder({
     species: 'Swoobat', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'],
     pokedex: `It emits sound waves of various frequencies from its nose, including some powerful enough to destroy rocks.`,
     hp: 67, attack: 57, defense: 55, spAttack: 77, spDefense: 55, speed: 114,
@@ -1500,7 +1500,7 @@ export const unovaBuilder = {
   }),
   'potw-561': ensurePkmnBuilder({
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-561', eggGroup: ['Flying'],
     pokedex: `They never vary the route they fly, because their memories of guarding an ancient city remain steadfast.`,
     hp: 72, attack: 58, defense: 80, spAttack: 103, spDefense: 80, speed: 97,
@@ -1637,7 +1637,7 @@ export const unovaBuilder = {
   }),
   'potw-567': ensurePkmnBuilder({
     species: 'Archeops', type1: 'Rock', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'],
     pokedex: `They are intelligent and will cooperate to catch prey. From the ground, they use a running start to take flight.`,
     hp: 75, attack: 140, defense: 65, spAttack: 112, spDefense: 65, speed: 110,
@@ -1953,7 +1953,7 @@ export const unovaBuilder = {
   }),
   'potw-581': ensurePkmnBuilder({
     species: 'Swanna', type1: 'Water', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-580', eggGroup: ['Water 1', 'Flying'],
     pokedex: `Swanna start to dance at dusk. The one dancing in the middle is the leader of the flock.`,
     hp: 75, attack: 87, defense: 63, spAttack: 87, spDefense: 63, speed: 98,
@@ -2081,7 +2081,7 @@ export const unovaBuilder = {
   }),
   'potw-587': ensurePkmnBuilder({
     species: 'Emolga', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-587', eggGroup: ['Field'],
     pokedex: `The energy made in its cheeks' electric pouches is stored inside its membrane and released while it is gliding.`,
     hp: 55, attack: 75, defense: 60, spAttack: 75, spDefense: 60, speed: 103,
@@ -2396,7 +2396,7 @@ export const unovaBuilder = {
   }),
   'potw-602': ensurePkmnBuilder({
     species: 'Tynamo', type1: 'Electric',
-    tiers: ['Tiny Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
     levelAt: 39, levelTo: 'potw-603',
     pokedex: `While one alone doesn't have much power, a chain of many Tynamo can be as powerful as lightning.`,
@@ -2413,7 +2413,7 @@ export const unovaBuilder = {
   }),
   'potw-603': ensurePkmnBuilder({
     species: 'Eelektrik', type1: 'Electric',
-    tiers: [/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
     levelTo: 'potw-604',
     pokedex: `They coil around foes and shock them with electricity-generating organs that seem simply to be circular patterns.`,
@@ -2434,7 +2434,7 @@ export const unovaBuilder = {
   }),
   'potw-604': ensurePkmnBuilder({
     species: 'Eelektross', type1: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
     pokedex: `They crawl out of the ocean using their arms. They will attack prey on shore and immediately drag it into the ocean.`,
     hp: 85, attack: 115, defense: 80, spAttack: 105, spDefense: 80, speed: 50,
@@ -2684,7 +2684,7 @@ export const unovaBuilder = {
   }),
   'potw-615': ensurePkmnBuilder({
     species: 'Cryogonal', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD',
     eggBase: 'potw-615', eggGroup: ['Mineral'],
     pokedex: `When its body temperature goes up, it turns into steam and vanishes. When its temperature lowers, it returns to ice.`,
     hp: 70, attack: 50, defense: 30, spAttack: 95, spDefense: 135, speed: 105,
@@ -2967,7 +2967,7 @@ export const unovaBuilder = {
   }),
   'potw-628': ensurePkmnBuilder({
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-627', eggGroup: ['Flying'],
     pokedex: `They fight for their friends without any thought about danger to themselves. One can carry a car while flying.`,
     hp: 100, attack: 123, defense: 75, spAttack: 57, spDefense: 75, speed: 80,
@@ -3011,7 +3011,7 @@ export const unovaBuilder = {
   }),
   'potw-630': ensurePkmnBuilder({
     species: 'Mandibuzz', type1: 'Dark', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-629', eggGroup: ['Flying'],
     pokedex: `It makes a nest out of bones it finds. It grabs weakened prey in its talons and hauls it to its nest of bones.`,
     hp: 110, attack: 65, defense: 105, spAttack: 55, spDefense: 95, speed: 80,
@@ -3118,7 +3118,7 @@ export const unovaBuilder = {
   }),
   'potw-635': ensurePkmnBuilder({
     species: 'Hydreigon', type1: 'Dark', type2: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
     pokedex: `This brutal Pokémon travels the skies on its six wings. Anything that moves seems like a foe to it, triggering its attack.`,
     hp: 92, attack: 105, defense: 90, spAttack: 125, spDefense: 90, speed: 98,
@@ -3233,7 +3233,7 @@ export const unovaBuilder = {
   }),
   'potw-641': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying', syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
@@ -3249,7 +3249,7 @@ export const unovaBuilder = {
   }),
   'potw-641-incarnate': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
@@ -3282,7 +3282,7 @@ export const unovaBuilder = {
   'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
@@ -3299,7 +3299,7 @@ export const unovaBuilder = {
   }),
   'potw-642-incarnate': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
@@ -3370,7 +3370,7 @@ export const unovaBuilder = {
   'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
@@ -3386,7 +3386,7 @@ export const unovaBuilder = {
   }),
   'potw-645-incarnate': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,

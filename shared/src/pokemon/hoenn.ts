@@ -420,7 +420,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Psychic', 'Stun Spore'],
       ['Acid', 'Roost'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'WILD',
   }),
   'potw-268': ensurePkmnBuilder({
@@ -665,7 +665,7 @@ export const hoennBuilder = {
       ['Reversal', 'Defog'],
       ['Heat Wave', 'Pluck', 'Sing'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
     shiny: 'WILD',
   }),
   'potw-278': ensurePkmnBuilder({
@@ -690,14 +690,14 @@ export const hoennBuilder = {
       ['Shock Wave', 'Rain Dance'],
       ['Liquidation', 'Gust', 'Mist'],
     ],
-    tiers: ['Tiny Cup'/*, 'Sky Cup' */],
+    tiers: ['Tiny Cup', 'Sky Cup'],
     shiny: 'WILD',
   }),
   'potw-279': ensurePkmnBuilder({
     species: 'Pelipper',
     type1: 'Water', type2: 'Flying',
     release: 'greatball',
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: 'PELIPPER is a flying transporter that carries small POKéMON and eggs inside its massive bill. This POKéMON builds its nest on steep cliffs facing the sea.',
     eggBase: 'potw-278', eggGroup: ['Water 1', 'Flying'],
     hp: 60, attack: 50, defense: 100, spAttack: 85, spDefense: 70, speed: 65,
@@ -836,7 +836,7 @@ export const hoennBuilder = {
   'potw-284': ensurePkmnBuilder({
     species: 'Masquerain',
     type1: 'Bug', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: `MASQUERAIN intimidates enemies with the eyelike patterns on its antennas. This POKéMON flaps its four wings to freely fly in any direction - even sideways and backwards - as if it were a helicopter.`,
     eggBase: 'potw-283', eggGroup: ['Water 1', 'Bug'],
     hp: 70, attack: 60, defense: 62, spAttack: 80, spDefense: 82, speed: 60,
@@ -1014,7 +1014,7 @@ export const hoennBuilder = {
   'potw-291': ensurePkmnBuilder({
     species: 'Ninjask',
     type1: 'Bug', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: `NINJASK moves around at such a high speed that it cannot be seen, even while its crying can be clearly heard. For that reason, this POKéMON was long believed to be invisible.`,
     eggBase: 'potw-290', eggGroup: 'Bug',
     hp: 61, attack: 90, defense: 45, spAttack: 50, spDefense: 50, speed: 160,
@@ -1987,7 +1987,7 @@ export const hoennBuilder = {
   'potw-329': ensurePkmnBuilder({
     species: 'Vibrava',
     type1: 'Ground', type2: 'Dragon', release: 'greatball',
-    tiers: [/*, 'Sky Cup' */],
+    tiers: [],
     pokedex: `To make prey faint, VIBRAVA generates ultrasonic waves by vigorously making its two wings vibrate. This POKéMON's ultrasonic waves are so powerful, they can bring on headaches in people.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     levelAt: 45, levelTo: 'potw-330',
@@ -2013,7 +2013,7 @@ export const hoennBuilder = {
   'potw-330': ensurePkmnBuilder({
     species: 'Flygon',
     type1: 'Ground', type2: 'Dragon', release: 'ultraball',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: `FLYGON is nicknamed "the elemental spirit of the desert." Because its flapping wings whip up a cloud of sand, this POKéMON is always enveloped in a sandstorm while flying.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     hp: 80, attack: 100, defense: 80, spAttack: 80, spDefense: 80, speed: 100,
@@ -2089,7 +2089,7 @@ export const hoennBuilder = {
   }),
   'potw-333': ensurePkmnBuilder({
     species: 'Swablu',
-    type1: 'Normal', type2: 'Flying', tiers: ['Tiny Cup'/*, 'Sky Cup' */],
+    type1: 'Normal', type2: 'Flying', tiers: ['Tiny Cup', 'Sky Cup'],
     pokedex: `SWABLU has light and fluffy wings that are like cottony clouds. This POKéMON is not frightened of people. It lands on the heads of people and sits there like a cotton-fluff hat.`,
     eggBase: 'potw-333', eggGroup: ['Flying', 'Dragon'],
     levelAt: 35, levelTo: 'potw-334',
@@ -2114,7 +2114,7 @@ export const hoennBuilder = {
   'potw-334': ensurePkmnBuilder({
     species: 'Altaria',
     type1: 'Dragon', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: `ALTARIA dances and wheels through the sky among billowing, cotton-like clouds. By singing melodies in its crystal-clear voice, this POKéMON makes its listeners experience dreamy wonderment.`,
     eggBase: 'potw-333', eggGroup: ['Flying', 'Dragon'],
     hp: 75, attack: 70, defense: 90, spAttack: 70, spDefense: 105, speed: 80,
@@ -2191,7 +2191,7 @@ export const hoennBuilder = {
   'potw-337': ensurePkmnBuilder({
     species: 'Lunatone',
     type1: 'Rock', type2: 'Psychic',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: `LUNATONE was discovered at a location where a meteorite fell. As a result, some people theorize that this POKéMON came from space. However, no one has been able to prove this theory so far.`,
     eggBase: 'potw-337', eggGroup: ['Mineral'],
     hp: 70, attack: 55, defense: 65, spAttack: 95, spDefense: 85, speed: 70,
@@ -2217,7 +2217,7 @@ export const hoennBuilder = {
   'potw-338': ensurePkmnBuilder({
     species: 'Solrock',
     type1: 'Rock', type2: 'Psychic',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: `SOLROCK is a new species of POKéMON that is said to have fallen from space. It floats in air and moves silently. In battle, this POKéMON releases intensely bright light.`,
     eggBase: 'potw-338', eggGroup: 'Mineral',
     hp: 70, attack: 95, defense: 85, spAttack: 55, spDefense: 65, speed: 70,
@@ -2341,7 +2341,7 @@ export const hoennBuilder = {
   }),
   'potw-343': ensurePkmnBuilder({
     species: 'Baltoy',
-    type1: 'Ground', type2: 'Psychic', tiers: ['Tiny Cup'/*, 'Sky Cup' */],
+    type1: 'Ground', type2: 'Psychic', tiers: ['Tiny Cup', 'Sky Cup'],
     pokedex: `BALTOY moves while spinning around on its one foot. Primitive wall paintings depicting this POKéMON living among people were discovered in some ancient ruins.`,
     eggBase: 'potw-343', eggGroup: 'Mineral',
     levelAt: 36, levelTo: 'potw-344',
@@ -2369,7 +2369,7 @@ export const hoennBuilder = {
   'potw-344': ensurePkmnBuilder({
     species: 'Claydol',
     type1: 'Ground', type2: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'/*, 'Sky Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'],
     pokedex: `CLAYDOL are said to be dolls of mud made by primitive humans and brought to life by exposure to a mysterious ray. This POKéMON moves about while levitating.`,
     eggBase: 'potw-343', eggGroup: 'Mineral',
     hp: 60, attack: 70, defense: 105, spAttack: 70, spDefense: 120, speed: 70,
@@ -2713,7 +2713,7 @@ export const hoennBuilder = {
   }),
   'potw-355': ensurePkmnBuilder({
     species: 'Duskull',
-    type1: 'Ghost', tiers: ['Tiny Cup'/*, 'Sky Cup' */],
+    type1: 'Ghost', tiers: ['Tiny Cup', 'Sky Cup'],
     pokedex: `DUSKULL can pass through any wall no matter how thick it may be. Once this POKéMON chooses a target, it will doggedly pursue the intended victim until the break of dawn.`,
     eggBase: 'potw-355', eggGroup: 'Amorphous',
     levelAt: 37, levelTo: 'potw-356',
@@ -2763,7 +2763,7 @@ export const hoennBuilder = {
   'potw-357': ensurePkmnBuilder({
     species: 'Tropius',
     type1: 'Grass', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'/*, 'Sky Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Sky Cup'],
     pokedex: 'The bunches of fruit around TROPIUS\'s neck are very popular with children. This POKéMON loves fruit, and eats it continuously. Apparently, its love for fruit resulted in its own outgrowth of fruit.',
     eggBase: 'potw-357', eggGroup: ['Monster', 'Grass'],
     hp: 99, attack: 68, defense: 83, spAttack: 72, spDefense: 87, speed: 51,
@@ -2788,7 +2788,7 @@ export const hoennBuilder = {
   'potw-358': ensurePkmnBuilder({
     species: 'Chimecho',
     type1: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',],
     pokedex: `CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.`,
     eggBase: 'potw-358', eggGroup: 'Amorphous',
     hp: 65, attack: 50, defense: 70, spAttack: 95, spDefense: 80, speed: 65,
@@ -3151,7 +3151,7 @@ export const hoennBuilder = {
   'potw-373': ensurePkmnBuilder({
     species: 'Salamence',
     type1: 'Dragon', type2: 'Flying',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
     pokedex: `SALAMENCE came about as a result of a strong, long-held dream of growing wings. It is said that this powerful desire triggered a sudden mutation in this POKéMON's cells, causing it to sprout its magnificent wings.`,
     eggBase: 'potw-371', eggGroup: 'Dragon', release: 'ultraball',
     hp: 95, attack: 135, defense: 80, spAttack: 110, spDefense: 80, speed: 100,
@@ -3317,7 +3317,7 @@ export const hoennBuilder = {
     species: 'Latias',
     type1: 'Dragon', type2: 'Psychic',
     shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY',
-    tiers: ['Traditional', 'Emerald Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'],
     pokedex: `LATIAS is highly sensitive to the emotions of people. If it senses any hostility, this POKéMON ruffles the feathers all over its body and cries shrilly to intimidate the foe.`,
     hp: 80, attack: 80, defense: 90, spAttack: 110, spDefense: 130, speed: 110,
     move: ['Dragon Breath', 'Mist Ball'],
@@ -3348,7 +3348,7 @@ export const hoennBuilder = {
     species: 'Latios',
     type1: 'Dragon', type2: 'Psychic',
     shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY',
-    tiers: ['Traditional', 'Emerald Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'],
     pokedex: `LATIOS has the ability to make its foe see an image of what it has seen or imagines in its head. This POKéMON is intelligent and understands human speech.`,
     hp: 80, attack: 90, defense: 80, spAttack: 130, spDefense: 110, speed: 110,
     move: ['Dragon Breath', 'Luster Purge'],
@@ -3423,7 +3423,7 @@ export const hoennBuilder = {
      species: 'Rayquaza',
      type1: 'Dragon', type2: 'Flying',
      shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
-     tiers: ['Traditional', 'Emerald Cup'/*, 'Sky Cup' */],
+     tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'],
      pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
      hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
      move: ['Outrage', 'Air Slash'],

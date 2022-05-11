@@ -70,6 +70,14 @@ export const TYPE_BW_HOLD: ItemId[] = [
   'firegem', 'watergem', 'electricgem', 'icegem',
 ]
 
+export const TYPE_XY_ITEMS: ItemId[] = [
+  'assaultvest', 'sachet', 'weaknesspolicy', 'whippeddream',
+  'shaloursable', 'luminousmoss', 'lumiosegalette', 'snowball',
+  'pixieplate', 'safetygoggles', 'snowball',
+  'trimdandy', 'trimdeputante', 'trimdiamond', 'trimheart',
+  'trimmatron', 'trimnatural', 'trimstar',
+]
+
 export const TYPE_GEMS: ItemId[] = [
   'firegem', 'watergem', 'electricgem', 'icegem', 'fightinggem', 'dragongem',
   'darkgem', 'rockgem', 'grassgem', 'groundgem', 'normalgem', 'buggem',
@@ -210,7 +218,7 @@ export const MEGA_STONES: ItemId[] = [
   'gardevoirite', 'ampharosite', 'manectricite', 'scizorite', 'mawileite',
   'aggronite', 'gyaradosite', 'aerodactylite', 'tyranitarite', 'absolite',
   'houndoomite', 'blazikenite', 'lucarioite', 'medichamite', 'garchompite',
-  'mewtwoitex', 'mewtwoitey',
+  'mewtwoitex', 'mewtwoitey', 'abomasnowite', 'kangaskhanite',
 ]
 
 /**
