@@ -205,6 +205,80 @@ const DeoxysMap = (form?: PokemonForm) => {
   }
 }
 
+const FurfrouFilter = [
+  B2.Potw(P.Furfrou),
+  B2.Potw(P.Furfrou, {form: 'natural'}),
+  B2.Potw(P.Furfrou, {form: 'heart'}),
+  B2.Potw(P.Furfrou, {form: 'star'}),
+  B2.Potw(P.Furfrou, {form: 'diamond'}),
+  B2.Potw(P.Furfrou, {form: 'deputante'}),
+  B2.Potw(P.Furfrou, {form: 'matron'}),
+  B2.Potw(P.Furfrou, {form: 'dandy'}),
+  B2.Potw(P.Furfrou, {form: 'lariene'}),
+  B2.Potw(P.Furfrou, {form: 'kabuki'}),
+  B2.Potw(P.Furfrou, {form: 'pharaoh'}),
+]
+
+const FurfrouMap = (form?: PokemonForm) => {
+  return {
+    [B2.Potw(P.Furfrou)]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === undefined,
+    },
+    [B2.Potw(P.Furfrou, {form: 'natural'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'natural',
+    },
+    [B2.Potw(P.Furfrou, {form: 'heart'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'heart',
+    },
+    [B2.Potw(P.Furfrou, {form: 'star'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'star',
+    },
+    [B2.Potw(P.Furfrou, {form: 'diamond'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'diamond',
+    },
+    [B2.Potw(P.Furfrou, {form: 'deputante'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'deputante',
+    },
+    [B2.Potw(P.Furfrou, {form: 'matron'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'matron',
+    },
+    [B2.Potw(P.Furfrou, {form: 'dandy'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'dandy',
+    },
+    [B2.Potw(P.Furfrou, {form: 'lareine'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'lareine',
+    },
+    [B2.Potw(P.Furfrou, {form: 'kabuki'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'kabuki',
+    },
+    [B2.Potw(P.Furfrou, {form: 'pharaoh'})]: {
+      badge: B2.Potw(P.Furfrou, {form}),
+      changeForm: true,
+      noop: form === 'pharaoh',
+    },
+  }
+}
+
 export function getPokemonLevel(level) {
   return Object.entries(datastore).filter(([, value]) => {
     if (value.levelAt !== undefined && value.levelAt <= level) {
@@ -1013,6 +1087,66 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => false,
   },
+  trimnatural: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('natural'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimheart: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('heart'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimstar: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('star'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimdiamond: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('diamond'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimdeputante: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('deputante'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimmatron: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('matron'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimdandy: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('dandy'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimlareine: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('lareine'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimkabuki: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('kabuki'),
+    usable: () => true,
+    consumes: () => false,
+  },
+  trimpharaoh: {
+    filter: FurfrouFilter,
+    pokemon: FurfrouMap('pharaoh'),
+    usable: () => true,
+    consumes: () => false,
+  },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
     filter: getPokemonLevel(12),
@@ -1363,6 +1497,8 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
   armorfossil: getFossilUsage(P.Shieldon, 'armorfossil'),
   coverfossil: getFossilUsage(P.Tirtouga, 'coverfossil'),
   plumefossil: getFossilUsage(P.Archen, 'plumefossil'),
+  // jawfossil: getFossilUsage(P.Archen, 'jawfossil'),
+  // sailfossil: getFossilUsage(P.Archen, 'sailfossil'),
   oddkeystone: {
     isValid: (user) => (user.items.wisp ?? 0) >= 108,
     exchange: (user) => {
@@ -1375,6 +1511,26 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
       items.wisp! -= 108
       return {badge, items}
     }
-  }
-  // TODO: Zygarde
+  },
+  /*
+  zygardecell: {
+    isValid: (user) => (user.items.zygardecell ?? 0) >= 10,
+    exchange: (user) => {
+      const badge = Badge.fromLegacy(P.Zygarde)
+      const cells = user.items.zygardecell!
+      const items = user.items
+      if (cells < 50) {
+        badge.personality.form = 'ten'
+        items.zygardecell! -= 10
+      } else if (cells < 100) {
+        badge.personality.form = 'fifty'
+        items.zygardecell! -= 50
+      } else {
+        badge.personality.form = 'complete'
+        items.zygardecell! -= 100
+      }
+      return {badge, items}
+    }
+  },
+  */
 }

@@ -99,6 +99,13 @@ export type ItemId =
   'blackflute' |
   'sachet' |
   'whippeddream' |
+  'trimheart' |
+  'trimstar' |
+  'trimdiamond' |
+  'trimdeputante' |
+  'trimmatron' |
+  'trimdandy' |
+  'trimnatural' |
   'apricorn' |
   'blacktumblestone' |
   'bugwort' |

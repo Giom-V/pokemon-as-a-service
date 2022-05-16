@@ -799,6 +799,56 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet dairy treat that a certain Pokémon enjoys.',
     buy: 0, sell: 0, battle: false, daycare: false,
   },
+  trimheart: {
+    label: 'Heart Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimstar: {
+    label: 'Star Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimdiamond: {
+    label: 'Diamond Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimdeputante: {
+    label: 'Deputante Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimmatron: {
+    label: 'Matron Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimdandy: {
+    label: 'Dandy Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimlareine: {
+    label: 'La Reine Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimkabuki: {
+    label: 'Kabuki Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimpharaoh: {
+    label: 'Pharaoh Grooming Kit', category: 'items',
+    description: 'A small kit including scissors, hair dye, and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
+  trimnatural: {
+    label: 'Natural Grooming Kit', category: 'items',
+    description: 'A small kit including scissors and a beauty manual.',
+    buy: 0, sell: 5, battle: false, daycare: false,
+  },
   apricorn: Placeholder({label: 'Apricorn'}),
   blacktumblestone: Placeholder({label: 'Black Tumblestone'}),
   bugwort: Placeholder({label: 'Bugwort'}),
@@ -3172,4 +3222,42 @@ export const BAZAAR: Bazaar = {
       rate: 100,
     }]
   },
+  beautysalon: {
+    name: 'Lumiose Salon',
+    isOpen: (date) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 8am - 8pm
+      if (hours >= 8) {
+        return BAZAAR_OPEN
+      }
+      if (hours <= 20) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'trimnatural',
+      rate: 15,
+    }, {
+      name: 'trimheart',
+      rate: 15,
+    }, {
+      name: 'trimstar',
+      rate: 15,
+    },  {
+      name: 'trimdiamond',
+      rate: 15,
+    },  {
+      name: 'trimdeputante',
+      rate: 15,
+    },  {
+      name: 'trimmatron',
+      rate: 15,
+    },  {
+      name: 'trimdandy',
+      rate: 15,
+    }, ]
+  }
 }
