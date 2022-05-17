@@ -416,7 +416,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Silver Wind": { type: 'Bug', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The user unleashes a wind with silver particles. All of their stats might raise." },
    "Sing": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 0.55, flavor: "The user begins to sing a lullaby. The target falls asleep." },
    "Skull Bash": { type: 'Normal', attackKey: 'attack', power: 1.5, accuracy: 1, flavor: "The user withdraws at first, then strikes with its head." },
-   "Sky Attack": { type: 'Normal', attackKey: 'attack', power: 1.6, accuracy: 1, flavor: "The user draws its wings in preparation and then strikes. Critical hits are more likely." },
+   "Sky Attack": { type: 'Flying', attackKey: 'attack', power: 1.6, accuracy: 1, flavor: "The user draws its wings in preparation and then strikes. Critical hits are more likely." },
    "Sky Drop": { type: 'Flying', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user takes the target up to the sky and then drops them, dealing a bit of damage." },
    "Sky Uppercut": { type: 'Fighting', attackKey: 'attack', power: 1.05, accuracy: 0.9, flavor: "The user strikes upwards." },
    "Slack Off": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user rests a moment, healing itself." },

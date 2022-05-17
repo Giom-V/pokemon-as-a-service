@@ -1598,8 +1598,8 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     // TODO : Reconsider formula
     onBeforeMove: ({target, move}) => {
-      // Move power between 0 -> 1.5
-      move.power = 1.5 * (target.currentHp / target.totalHp)
+      // Move power between 0.2 -> 1.5
+      move.power = Math.max(1.5 * (target.currentHp / target.totalHp), 0.2)
       return new Log()
     },
   },
@@ -6224,7 +6224,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'SkullDrawn'),
   },
   'Sky Attack': {
-    name: 'Sky Attack', type: 'Normal',
+    name: 'Sky Attack', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.6, accuracy: 1, criticalHit: 2,
     flavor: 'The user draws its wings in preparation and then strikes. Critical hits are more likely.',
