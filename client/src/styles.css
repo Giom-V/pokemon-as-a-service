@@ -327,6 +327,7 @@ dialog {
   color: var(--app-text-color);
   border: solid 3px #555;
   box-shadow: #333 0px 14px 44px 0px;
+  border-radius: 12px;
 }
 
 body.dark dialog {
@@ -341,4 +342,9 @@ img.icon {
 
 img.right {
   margin-left: 8px;
+}
+
+dialog[open]::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
 }
