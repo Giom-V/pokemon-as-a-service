@@ -1121,8 +1121,8 @@ export const kantoBuilder = {
     novelMoves: [[],
       ['Dynamic Punch'],
       ['Outrage', 'Sandstorm'],
-      ['Throat Chop', 'Megahorn', 'Focus Energy'],
-      // Earthquake
+      ['Throat Chop', 'Focus Energy'],
+      // Earthquake, Megahorn
     ],
     "spAttack": 85,
     "spDefense": 75,
@@ -4426,6 +4426,7 @@ export const kantoBuilder = {
       ['Bite'],
       ['Quick Attack', 'Mud-Slap', 'Wish'],
       ['Iron Tail', 'Heal Bell'],
+      ['Swift', 'Lick', 'Sand Attack']
     ],
     "spAttack": 45,
     "spDefense": 65,
@@ -4467,6 +4468,7 @@ export const kantoBuilder = {
       ['Ice Beam'],
       ['Shadow Ball', 'Charm'],
       ['Signal Beam', 'Heal Bell'],
+      ['Muddy Water', 'Hyper Voice', 'Refresh'],
     ],
     "speed": 65,
     "eggBase": "potw-133",
@@ -4501,6 +4503,7 @@ export const kantoBuilder = {
       ['Weather Ball'],
       ['Double Kick', 'Charm'],
       ['Signal Beam', 'Heal Bell'],
+      ['Discharge', 'Hyper Voice', 'Refresh'],
     ],
     "speed": 130,
     release: 'greatball',
@@ -4522,6 +4525,7 @@ export const kantoBuilder = {
       ['Superpower'],
       ['Smog', 'Charm'],
       ['Heat Wave', 'Iron Tail', 'Heal Bell'],
+      ['Heat Wave', 'Hyper Voice', 'Refresh'],
     ],
     "speed": 65,
     "eggBase": "potw-133",
@@ -4570,7 +4574,7 @@ export const kantoBuilder = {
     release: 'greatball', levelTo: 'potw-233',
     tiers: ['Traditional', 'Red Cup'],
     shiny: 'WILD',
-    syncableForms: ['page', 'brin'],
+    // syncableForms: ['page', 'brin'],
   }),
   "potw-137-brin": ensurePkmnBuilder({
     "species": "Porygon",

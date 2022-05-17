@@ -5,6 +5,7 @@ import { Item, MegaStone } from '../items-list'
 import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 import { getValidBadges } from '../valid-badges'
+import { MoveTypeMap, SupportMoves } from '../type-move-meta'
 
 test('Get', t => {
   const chespin = Pkmn.get('potw-650')
@@ -43,6 +44,47 @@ test('Replace moves in variant', t => {
   const mamoswine1 = Pkmn.get(`${P.Mamoswine}-var1`)!
   // Should replace third move Ancient Power; and add Stone Edge
   t.deepEqual(mamoswine1.move, ['Ice Fang', 'High Horsepower', 'Stone Edge'])
+
+  const unfezant4 = Pkmn.get(`${P.Unfezant}-var4`)!
+  t.log(unfezant4.move)
+  t.log(unfezant4.moveAll)
+  t.log(unfezant4.novelMoves[4])
+  let moveArray = ['Return', 'Sky Attack']
+  unfezant4.novelMoves[4].forEach(move => {
+    if (SupportMoves.includes(move)) {
+      // This is a support move, add there instead
+      moveArray.push(move)
+    } else {
+      const moveDetails = MoveTypeMap[move]
+      const oldMoves = moveArray.map(m => MoveTypeMap[m])
+      let replaceSlot = false
+      for (let i = 0; i < oldMoves.length; i++) {
+        if (oldMoves[i]!.type === moveDetails?.type) {
+          t.log(`Replace at ${i} - ${oldMoves[i].type} - ${move}`)
+          moveArray[i] = move
+          replaceSlot = true
+          t.log(moveArray)
+        }
+      }
+      if (!replaceSlot) {
+        moveArray = [...moveArray, move]
+      }
+    }
+  })
+  // Should replace third move Ancient Power; and add Stone Edge
+  t.deepEqual(unfezant4.move, ['Uproar', 'Air Cutter', 'Defog', 'Roost'])
+})
+
+test('Variants have four moves', t => {
+  for (const key of Object.keys(Pkmn.datastore)) {
+    const pkmn = Pkmn.get(key)
+    t.true(pkmn.move.length <= 4)
+    if (!pkmn.novelMoves) continue
+    for (let i = 0; i < pkmn.novelMoves.length; i++) {
+      const pkmn = Pkmn.get(`${key}-var${i}`)
+      t.true(pkmn.move.length <= 4, `${key}-var${i} has ${pkmn.move.length} moves! ${pkmn.move.join(', ')}`)
+    }
+  }
 })
 
 test('Support moves go into secondary slot', t => {

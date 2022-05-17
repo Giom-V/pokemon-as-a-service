@@ -554,7 +554,7 @@ export const unovaBuilder = {
     levelAt: 21, levelTo: 'potw-520',
     pokedex: `Each follows its Trainer's orders as best it can, but they sometimes fail to understand complicated commands.`,
     hp: 50, attack: 55, defense: 50, spAttack: 36, spDefense: 30, speed: 43,
-    move: ['Air Cutter'],
+    move: ['Quick Attack', 'Air Cutter'],
     moveTMs: [
       'Snore', 'Steel Wing', 'Facade', 'Aerial Ace', 'Fly', 
       'Secret Power', 'Protect', 'Swagger', 'Hypnosis', 'Feather Dance', 
@@ -577,7 +577,7 @@ export const unovaBuilder = {
     levelAt: 32, levelTo: 'potw-521',
     pokedex: `It can return to its Trainer's location regardless of the distance separating them.`,
     hp: 62, attack: 77, defense: 62, spAttack: 50, spDefense: 42, speed: 65,
-    move: ['Aerial Ace'],
+    move: ['Quick Attack', 'Aerial Ace'],
     moveTMs: [
       'Snore', 'Steel Wing', 'Facade', 'Aerial Ace', 'Fly', 
       'Secret Power', 'Protect', 'Swagger', 'Hypnosis', 'Feather Dance', 
@@ -599,7 +599,7 @@ export const unovaBuilder = {
     eggBase: 'potw-519', eggGroup: 'Flying',
     pokedex: `Males swing their head plumage to threaten opponents. The females' flying abilities surpass those of the males.`,
     hp: 80, attack: 105, defense: 80, spAttack: 65, spDefense: 55, speed: 93,
-    move: ['Sky Attack', 'Return'],
+    move: ['Return', 'Sky Attack'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Steel Wing', 'Facade', 'Aerial Ace', 
       'Giga Impact', 'Fly', 'Secret Power', 'Protect', 'Swagger', 
@@ -1344,7 +1344,7 @@ export const unovaBuilder = {
     species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
-    pokedex: `Its internal fire burns at 2,500é F, making enough power that it can destroy a dump truck with one punch.`,
+    pokedex: `Its internal fire burns at 2,500° F, making enough power that it can destroy a dump truck with one punch.`,
     hp: 105, attack: 140, defense: 55, spAttack: 30, spDefense: 55, speed: 95,
     move: ['Flare Blitz'],
     moveTMs: [
@@ -1367,7 +1367,7 @@ export const unovaBuilder = {
     species: 'Darmanitan', type1: 'Fire', type2: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
-    pokedex: `Its internal fire burns at 2,500é F, making enough power that it can destroy a dump truck with one punch.`,
+    pokedex: `Its internal fire burns at 2,500° F, making enough power that it can destroy a dump truck with one punch.`,
     hp: 105, attack: 30, defense: 105, spAttack: 140, spDefense: 105, speed: 55,
     move: ['Heat Wave', 'Psychic'],
     moveTMs: [

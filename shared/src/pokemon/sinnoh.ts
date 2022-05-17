@@ -2180,7 +2180,7 @@ export const sinnohBuilder = {
       ['Giga Drain'],
       ['Screech'],
       ['Signal Beam', 'Steel Wing'],
-      ['Air Cutter', 'Swift', 'Roost'],
+      ['Air Cutter', 'Roost'],
     ],
   }),
   'potw-470': ensurePkmnBuilder({
@@ -2203,7 +2203,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Dig'],
       ['X-Scissor', 'Charm'],
-      ['Seed Bomb', 'Iron Tail', 'Heal Bell']
+      ['Seed Bomb', 'Iron Tail', 'Heal Bell'],
+      ['Razor Leaf', 'Hyper Voice', 'Synthesis'],
     ]
   }),
   'potw-471': ensurePkmnBuilder({
@@ -2227,6 +2228,7 @@ export const sinnohBuilder = {
       ['Water Pulse'],
       ['Iron Tail', 'Charm'],
       ['Signal Beam', 'Heal Bell'],
+      ['Hyper Voice', 'Refresh'],
     ],
   }),
   'potw-472': ensurePkmnBuilder({
