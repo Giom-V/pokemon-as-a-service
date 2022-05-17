@@ -49,10 +49,15 @@
       </td>
     </tr>
   </table>
-  <span (click)="reset()">×</span>
-  <span>{{selectedLabel}}</span>
+  <mat-chip (removed)="reset()" *ngIf="_selection.length">
+    <button matChipRemove>
+      <mat-icon>cancel</mat-icon>
+    </button>
+    <span>{{selectedLabel}}</span>
+  </mat-chip>
   <br>
-  <button mat-button raised (click)="close()">Close</button>
+  <button mat-button raised (click)="close()" *ngIf="!_selection.length">Cancel</button>
+  <button mat-button raised (click)="close()" *ngIf="_selection.length">Confirm</button>
 </dialog>
 
 <cel-dialog #cel></cel-dialog>

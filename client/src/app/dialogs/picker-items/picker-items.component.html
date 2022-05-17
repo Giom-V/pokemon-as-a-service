@@ -19,15 +19,17 @@
     <small>{{hoverTxt?.description}}</small> 
   </div>
   <br><br>
-  <div *ngIf="_selection.length">
-    <span (click)="reset()">×</span>
+  <mat-chip (removed)="reset()" *ngIf="_selection.length">
+    <button matChipRemove>
+      <mat-icon>cancel</mat-icon>
+    </button>
     <span>{{selectedLabel}}</span>
-  </div>
+  </mat-chip>
   <br><br>
   <button mat-button (click)="close()" *ngIf="!_selection.length">
-    Close
+    Cancel
   </button>
   <button mat-button (click)="close()" *ngIf="_selection.length">
-    OK
+    Confirm
   </button>
 </dialog>
