@@ -55,7 +55,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
   }
 
   toMinutes(ms: number) {
-    return Math.ceil(ms / 1000 / 60)
+    return Math.floor(ms / 1000 / 60)
   }
   
   toUntil(num: number, field: number, key: Timeable) {
