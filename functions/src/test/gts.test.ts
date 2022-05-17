@@ -43,7 +43,9 @@ test('Evolutions map', t => {
 
 test('Verify trainer data', t => {
   const trainer1 = {
-    currentBadges: ['potw-001'],
+    pokemon: {
+      '1#Yf_4': 1,
+    },
     items: {
       pokeball: 1,
       greatball: 0,
@@ -51,10 +53,6 @@ test('Verify trainer data', t => {
   } as Users.Doc
   const bulbasaur = Pokemon(1)
   const ivysaur = Pokemon(2)
-  const pokemon = getAllPokemon(trainer1)
-  const b3Pokemon = pokemon.map(p => Badge.fromLegacy(p).toString())
-  t.log(pokemon)
-  t.log(b3Pokemon)
   t.true(trainerVerify(trainer1 as Users.Doc, bulbasaur))
   t.true(trainerVerify(trainer1 as Users.Doc, bulbasaur, 'pokeball'))
   t.throws(() => trainerVerify(trainer1 as Users.Doc, ivysaur))
