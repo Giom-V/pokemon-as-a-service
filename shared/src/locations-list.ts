@@ -226,8 +226,7 @@ export function getTides(location: LocationId): Tides {
   const {timezone} = Globe[location]
   let st = spacetime()
   st = st.goto(timezone)
-  const local = st.toLocalDate()
-  const hours = local.getHours()
+  const hours = st.hour()
   // Simplification
   if (hours < 6 || (hours >= 12 && hours < 18)) {
     return 'Low Tide'
@@ -240,8 +239,7 @@ export function getTidesByLocation(location?: Location): Tides {
   const {timezone} = location
   let st = spacetime()
   st = st.goto(timezone)
-  const local = st.toLocalDate()
-  const hours = local.getHours()
+  const hours = st.hour()
   // Simplification
   if (hours < 6 || (hours >= 12 && hours < 18)) {
     return 'Low Tide'

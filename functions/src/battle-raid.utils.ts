@@ -801,7 +801,8 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     const location = await getLocation(raid.location)
     const questArgs = toRequirements(user, location)
     let conditionalErr = isQuestComplete(conditionalBosses[raid.boss], questArgs)
-    if (conditionalErr !== true) {
+    if (conditionalErr !== true && raid.rating !== 10) {
+      // For Legendary Raids, allow eligible players to join
       throw new Error(`Not eligible to join this raid: ${conditionalErr}`)
     }
   }

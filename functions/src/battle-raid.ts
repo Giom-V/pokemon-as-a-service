@@ -74,7 +74,7 @@ const checkShiny = (raid) => {
   return 1/raidDefault
 }
 
-exports.raid_create = functions.https.onCall(async (data, context) => {
+export const raid_create = functions.https.onCall(async (data, context) => {
   const host = context.auth!.uid
   const {rating} = data
 
@@ -84,18 +84,14 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   }
 
   if (isAdmin(host)) {
-    // Consider special six-star raids
-    if (rating < 1 || rating > 8) {
-      throw new functions.https.HttpsError('failed-precondition',
-          `You cannot create a ${rating}-star raid`)
-    }
+    // We're all good here
   } else {
     const supportLegendaryRaid = GLOBAL_QUEST_DATE()
     if (rating === 6 && !supportLegendaryRaid) {
       throw new functions.https.HttpsError('failed-precondition',
           `You, yes you specifically, cannot create a ${rating}-star raid`)
     }
-    if (rating < 1 || rating > 8) {
+    if (rating < 1 || rating > raidBattleSettings.length) {
       throw new functions.https.HttpsError('failed-precondition',
           `You, yes you specifically, cannot create a ${rating}-star raid`)
     }
@@ -274,7 +270,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
     const doc = await transaction.get(raidRef)
     const raid = doc.data() as DbRaid
 
-    if (raid.rating < 1 || raid.rating > 8) {
+    if (raid.rating < 1 || raid.rating > raidBattleSettings.length) {
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish about a ${raid.rating}-star raid`)
     }
