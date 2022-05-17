@@ -240,7 +240,7 @@ async function useItemDirect(data: UseItemDirectParams, userId: string) {
   return {
     target: badge.toLegacyString(),
     transform: badge.toLegacyString(),
-    species: badge.toLegacyString(),
+    species: badge.toString(),
     name1: badge.toLabel(),
     name2: badge.toLabel(),
     changeType: 'RESTORED',

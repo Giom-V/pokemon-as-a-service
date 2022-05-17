@@ -8,7 +8,7 @@ import * as L from '../../../../../shared/src/legendary-quests'
 import * as Sprite from '../../../../../shared/src/sprites'
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { ItemId } from '../../../../../shared/src/type-item';
-import { ItemAvailability } from '../../../../../shared/src/items-availablity';
+import { Availability, DirectMap, ItemAvailability } from '../../../../../shared/src/items-availablity';
 import { Badge, MATCH_FILTER, MATCH_GTS, MATCH_REQS } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ElementRef } from '@angular/core';
@@ -128,24 +128,24 @@ export class PageBagComponent implements OnInit {
           }
     
           if (items[key] && ITEMS[key]) {
-            const {category, label, functional} = ITEMS[key]
+            const {category, label, functional, direct} = ITEMS[key]
             // const id = key.replace(/ /g, '-')
             this.bag[category].push({
               count,
               key,
               label,
               description: ITEMS[key].description ?? '',
-              functional: functional ? 'functional' : '',
+              functional: functional || direct ? 'functional' : '',
             })
           } else if (ITEMS[key]) {
-            const {category, label, functional} = ITEMS[key]
+            const {category, label, functional, direct} = ITEMS[key]
             if (!category) continue
             this.bag[category].push({
               count,
               key,
               label,
               description: ITEMS[key].description ?? '',
-              functional: functional ? 'functional' : '',
+              functional: functional || direct ? 'functional' : '',
             })
           } else {
             console.warn('You have an item', key, 'that is not a canonical item')
@@ -179,8 +179,17 @@ export class PageBagComponent implements OnInit {
 
   useItem(itemId: ItemId | string) {
     const availability = ItemAvailability[itemId as ItemId]
-    if (!availability) return // Nothing doing
+    const direct = DirectMap[itemId as ItemId]
+    if (!availability && !direct) return // Nothing doing
     console.log('Open a picker for', itemId)
+    if (availability) {
+      this.useViaPicker(itemId as ItemId, availability)
+    } else if (direct) {
+      this.useDirect(itemId as ItemId)
+    }
+  }
+
+  useViaPicker(itemId: ItemId, availability: Availability) {
     const filter = availability.filter.map(potw => Badge.fromLegacy(potw).toString())
     this.pokemon.usePredicate(x => {
       const {match} = Badge.match(x, filter, MATCH_FILTER)
@@ -219,6 +228,28 @@ export class PageBagComponent implements OnInit {
         subscription.unsubscribe()
       }
     })
+  }
+
+  async useDirect(itemId: ItemId) {
+    try {
+      this.snackbar.open('Using item directly', '', {duration: 3000})
+      const res = await this.firebase.exec('use_item', {
+        item: itemId,
+        hours: new Date().getHours(),
+        gyroZ: this.gyroscope ? this.gyroscope.z : 0,
+      })
+      this.itemUse = res.data
+      if (res.data.changeType === 'EVO') {
+        this.action = 'evolved'
+      } else if (res.data.changeType === 'FORM') {
+        this.action = 'changed'
+      } else if (res.data.changeType === 'RESTORED') {
+        this.action = 'restored'
+      }
+      this.dialog.nativeElement!.showModal()
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
   close() {
