@@ -144,37 +144,13 @@ async function syncBadgesToSheet(auth) {
       }
 
       // Add special badges for completing the Pokédex
-      if (pokedex && pokedex.kanto === 151) {
-        ldapList.add('potw-dex-kanto')
-      }
-      if (pokedex && pokedex.johto === 100) {
-        ldapList.add('potw-dex-johto')
-      }
-      if (pokedex && pokedex.hoenn === 135) {
-        ldapList.add('potw-dex-hoenn')
-      }
-      if (pokedex && pokedex.sinnoh === 107) {
-        ldapList.add('potw-dex-sinnoh')
-      }
-      if (pokedex && pokedex.unova === 156) {
-        ldapList.add('potw-dex-unova')
-      }
-      // TODO: what is the performance hit of running each of these in sequence?
-      if (pokemon) {
-        if (registerShinyRegion(regions[1])({ pokemon } as Requirements) === regions[1].total) {
-          ldapList.add('potw-shiny-kanto')
+      for (let i = 1; i <= regions.length; i++) {
+        const r = regions[i]
+        if (pokedex && pokedex[r.key] >= r.total) {
+          ldapList.add(`potw-dex-${r.key}`)
         }
-        if (registerShinyRegion(regions[2])({ pokemon } as Requirements) === regions[2].total) {
-          ldapList.add('potw-shiny-johto')
-        }
-        if (registerShinyRegion(regions[3])({ pokemon } as Requirements) === regions[3].total) {
-          ldapList.add('potw-shiny-hoenn')
-        }
-        if (registerShinyRegion(regions[4])({ pokemon } as Requirements) === regions[4].total) {
-          ldapList.add('potw-shiny-sinnoh')
-        }
-        if (registerShinyRegion(regions[5])({ pokemon } as Requirements) === regions[5].total) {
-          ldapList.add('potw-shiny-unova')
+        if (registerShinyRegion(r)({ pokemon } as Requirements) === r.total) {
+          ldapList.add(`potw-shiny-${r.key}`)
         }
       }
       // Each cell cannot be more than 50K chars (5000 Pkmn?)
@@ -404,7 +380,15 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
     // Get Unown from email and store in DB
     const subject = `[Weekly Pokémon] ${mailingListSubject}`
     const ldaps = await getLdapsAndLetter(gmail, subject)
-    await db.collection('unown').doc(mailingListId).set(ldaps)
+    try {
+      console.log('Get ldaps', Object.keys(ldaps).length)
+      console.log(`/unown/${mailingListId}/`)
+      await db.collection('unown').doc(mailingListId).set(ldaps)
+      console.log('Set ldaps')
+    } catch (e) {
+      console.error(e)
+      return
+    }
   
     // Create Hidden Item
     const hiddenItemId = `unown-${mailingListId}`
@@ -412,34 +396,43 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
     if (!hiddenItemDoc.exists) {
       await db.collection('hiddenItems').doc(hiddenItemId).create<UnownDoc>({
         unown: true,
-        active: true
+        active: true,
       })
     }
     for (const [ldap, form] of Object.entries(ldaps)) {
       // Update user account
-      await db.runTransaction(async t => {
-        const userDocs = await db.collection('users').where('ldap', '==', ldap).get<Users.Doc>()
-        if (userDocs.docs.length === 0) {
-          return // User DNE
-        }
-          
-        for (const userDoc of userDocs.docs) {
-          if (userDoc.id.startsWith('npc')) continue
-          output += mailingListId + ' ' + ldap + ' ' + form + '\n'
-          const user = userDoc.data()
-          const {hiddenItemsFound} = user
-          if (!hiddenItemsFound.includes(hiddenItemId)) {
-            hiddenItemsFound.push(hiddenItemId)
-            const awardedUnown = Potw(P.Unown, {form: form as PokemonForm})
-            addPokemon(user, B3.Badge.fromLegacy(awardedUnown))
-            console.info(`Update ${userDoc.id}`)
-            db.collection('users').doc(userDoc.id).update<Users.Doc>({
-              pokemon: user.pokemon,
-              hiddenItemsFound
-            })
+      try {
+        await db.runTransaction(async t => {
+          const userDocs = await db.collection('users').where('ldap', '==', ldap).get<Users.Doc>()
+          if (userDocs.docs.length === 0) {
+            return // User DNE
           }
-        }
-      })
+            
+          for (const userDoc of userDocs.docs) {
+            if (userDoc.id.startsWith('npc')) continue
+            output += mailingListId + ' ' + ldap + ' ' + form + '\n'
+            const user = userDoc.data()
+            const {hiddenItemsFound} = user
+            if (!hiddenItemsFound.includes(hiddenItemId)) {
+              hiddenItemsFound.push(hiddenItemId)
+              const awardedUnown = Potw(P.Unown, {form: form as PokemonForm})
+              addPokemon(user, B3.Badge.fromLegacy(awardedUnown))
+              console.info(`Update ${userDoc.id}`)
+              // These accounts are crashing the cron.
+              // They are seeing Firebase index issues.
+              if ([
+                'lfIHP8QAnwRRiJ0mA36goKx6f3J3',
+              ].includes(userDoc.id)) continue
+              db.collection('users').doc(userDoc.id).update<Users.Doc>({
+                pokemon: user.pokemon,
+                hiddenItemsFound
+              })
+            }
+          }
+        })
+      } catch (e) {
+        console.warn(`User ${ldap} has too many Pokemon to update`, e)
+      }
     }
   }
   console.log('Synced Unown ', output)

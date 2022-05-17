@@ -273,22 +273,10 @@ function getBadgeNumber(badge: string): number {
 
 function insertIntoSet(sets: PokedexSet, badge: string) {
   const id = getBadgeNumber(badge)
-  if (id <= 151) {
-    sets.kanto.add(id)
-  } else if (id <= 251) {
-    sets.johto.add(id)
-  } else if (id <= 386) {
-    sets.hoenn.add(id)
-  } else if (id <= 493) {
-    sets.sinnoh.add(id)
-  } else if (id <= 649) {
-    sets.unova.add(id)
-  } else if (id <= 721) {
-    sets.kalos.add(id)
-  } else if (id <= 807) {
-    sets.alola.add(id)
-  } else if (id <= 809) {
-    sets.lost.add(id)
+  for (const region of regions) {
+    if (id <= region.range[1]) {
+      sets[region.key].add(id)
+    }
   }
 }
 
@@ -591,6 +579,8 @@ interface FcmManageParams {
   action?: 'CLEAR' | 'REMOVE' | 'PUSH'
 }
 
+const FieldValue = admin.firestore.FieldValue
+
 export const fcm_manage = functions.https.onCall(async (data: FcmManageParams, context) => {
   const userId = context.auth!.uid
   const {token, action} = data
@@ -610,7 +600,7 @@ export const fcm_manage = functions.https.onCall(async (data: FcmManageParams, c
     } else if (action === 'REMOVE') {
       if (user.fcm) {
         t.update(ref._raw, {
-          fcm: FirebaseFirestore.FieldValue.arrayRemove(token)
+          fcm: FieldValue.arrayRemove(token)
         })
       } else {
         throw new functions.https.HttpsError('not-found',
@@ -619,7 +609,7 @@ export const fcm_manage = functions.https.onCall(async (data: FcmManageParams, c
     } else if (action === 'PUSH') {
       if (user.fcm) {
         t.update(ref._raw, {
-          fcm: FirebaseFirestore.FieldValue.arrayUnion(token)
+          fcm: FieldValue.arrayUnion(token)
         })
       } else {
         t.update(ref._raw, {
