@@ -27,6 +27,7 @@ const tips = [
   "Not every feature is available right away. New modes will unlock as you keep playing.",
   "You can play this game on your phone in any orientation.",
   "Have a Pancham? Try teaching it a Dark-type move.",
+  "The Unown Report shows a riddle on where Unown may be encountered today. Their form changes daily!"
 ]
 
 @Component({
@@ -37,7 +38,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.9'
+  appVersion: string = 'v2.6.10'
   needLogin: boolean = false
   selectedTip: string = '...'
 

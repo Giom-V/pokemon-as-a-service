@@ -1,6 +1,5 @@
 // node mysteryGift.js [dry]
-const species = 195
-
+const species = 196
 ///
 const admin = require('firebase-admin');
 const {Badge, Pokemon} = require('./functions/lib/shared/src/badge3')
@@ -51,10 +50,14 @@ db.settings(settings);
       }
       hiddenItemsFound.push(hiddenItemId);
       if (!isDryRun) {
-        await db.collection('users').doc(doc.id).update({
-          pokemon,
-          hiddenItemsFound
-        })
+        try {
+          await db.collection('users').doc(doc.id).update({
+            pokemon,
+            hiddenItemsFound
+          })
+        } catch (e) {
+          console.error('CANNOT UPDATE', doc.id, e)
+        }
         console.log(`Updated ${ldap}`)
       }
     }
