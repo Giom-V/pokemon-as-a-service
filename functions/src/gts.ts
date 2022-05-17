@@ -609,6 +609,9 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
   }
 });
 
+/**
+ * Run every six hours.
+ */
 export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
   const now = Date.now()
   const pruneDate = new Date(now - 1000 * 60 * 60 * 24 * 10.5) // 10.5 days
@@ -624,6 +627,16 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onR
     // Mark as completed and as stale
     console.log(doc.id)
     const {speciesId, lookingForId, user, heldItem} = doc.data() as GtsEntry
+    if (speciesId.startsWith('potw')) {
+      // Oh geez this is very old
+      await db.runTransaction(async (transaction) => {
+        return transaction.update(doc.ref, {
+          stale: true,
+          timestampStale: FieldValue.serverTimestamp()
+        })
+      })
+      continue; // Go to the next one
+    }
     const speciesLegacy = new Badge(speciesId).toLegacyString()
     const lookingForLegacy = new Badge(lookingForId).toLegacyString()
     const speciesDb = Pkmn.get(speciesLegacy)

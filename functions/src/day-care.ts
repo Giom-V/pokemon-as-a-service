@@ -142,7 +142,8 @@ interface DaycareParams {
 
 export const daycare = functions.https.onCall(async (data: DaycareParams, context) => {
   const userId = context.auth!.uid;
-  if (!data) {
+  if (!data || !data.species) {
+    console.error(`Getting bad data sent by ${context.auth!.uid}`)
     throw new functions.https.HttpsError('not-found',
       'No data was provided')
   }

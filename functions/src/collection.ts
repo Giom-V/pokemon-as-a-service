@@ -351,8 +351,8 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
             holdItemQuantity = souvenirPool[holdItem]
           }
         }
-      } else {
-        user.lastLocations = [user.location]
+      } else if (!user.lastLocations) {
+        user.lastLocations = [user.location || 'US-MTV']
       }
       
       // Add to bag
