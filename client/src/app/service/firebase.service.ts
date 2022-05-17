@@ -7,7 +7,7 @@ import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
 import { getFunctions, Functions, httpsCallable, HttpsCallableResult, HttpsCallableOptions } from "firebase/functions";
 import { Users } from '../../../../shared/src/server-types';
-import {getMessaging, getToken, Messaging} from 'firebase/messaging'
+import {getMessaging, getToken, Messaging, onMessage} from 'firebase/messaging'
 
 interface AuthData {
   user: User | null
@@ -102,6 +102,7 @@ export class FirebaseService {
   }
 
   private async initializeFCM() {
+    if (Notification.permission !== 'granted') return // Don't do this yet
     const fcmToken = await getToken(this.messaging, { vapidKey })
     if (!fcmToken) {
       console.error('Cannot get FCM. Need permission?')
@@ -114,6 +115,15 @@ export class FirebaseService {
       })
       console.debug('FCM Manage', res.data)
     }
+
+    // Setup our foreground message provider
+    onMessage(this.messaging, (payload) => {
+      console.debug('FG Message received. ', payload)
+      new Notification(payload.notification.title, {
+        body: payload.notification.body,
+        image: payload.notification.image,
+      })
+    })
   }
 
   async login() {
