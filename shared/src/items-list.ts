@@ -830,7 +830,7 @@ const ITEMS_OTHER: ItemList = {
     buy: 0, sell: 5, battle: false, daycare: false,
   },
   trimlareine: {
-    label: 'La Reine Grooming Kit', category: 'items',
+    label: 'LaReine Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
     buy: 0, sell: 5, battle: false, daycare: false,
   },
@@ -2423,7 +2423,7 @@ const ITEMS_KEY: ItemList = {
     battle: false, daycare: false, buy: 0, sell: 0,
   },
   sootsack: {
-    label: 'Soot Dack', category: 'key',
+    label: 'Soot Sack', category: 'key',
     description: 'A bag with which to store volcanic ashes.',
     battle: false, daycare: false, buy: 0, sell: 0,
     isSouvenirContainer: true,
@@ -3239,25 +3239,34 @@ export const BAZAAR: Bazaar = {
     currency: 'pokeball',
     items: [{
       name: 'trimnatural',
-      rate: 15,
+      rate: 5,
     }, {
       name: 'trimheart',
-      rate: 15,
+      rate: 5,
     }, {
       name: 'trimstar',
-      rate: 15,
-    },  {
+      rate: 5,
+    }, {
       name: 'trimdiamond',
-      rate: 15,
-    },  {
+      rate: 5,
+    }, {
       name: 'trimdeputante',
-      rate: 15,
-    },  {
+      rate: 5,
+    }, {
       name: 'trimmatron',
-      rate: 15,
-    },  {
+      rate: 5,
+    }, {
       name: 'trimdandy',
-      rate: 15,
-    }, ]
+      rate: 5,
+    }, {
+      name: 'trimlareine',
+      rate: 5,
+    }, {
+      name: 'trimpharaoh',
+      rate: 5,
+    }, {
+      name: 'trimkabuki',
+      rate: 5,
+    }]
   }
 }

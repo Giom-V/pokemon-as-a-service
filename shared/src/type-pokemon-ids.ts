@@ -1349,7 +1349,7 @@ export const Pancham = 674
 // 675 potw-675
 export const Pangoro = 675
 // 676 potw-676
-// undefined
+export const Furfrou = 676
 // 677 potw-677
 export const Espurr = 677
 // 678 potw-678
@@ -1421,9 +1421,9 @@ export const Pumpkaboo = 710
 // 711 potw-711
 export const Gourgeist = 711
 // 712 potw-712
-// undefined
+export const Bergmite = 712
 // 713 potw-713
-// undefined
+export const Avalugg = 713
 // 714 potw-714
 // undefined
 // 715 potw-715

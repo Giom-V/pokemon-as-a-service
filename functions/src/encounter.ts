@@ -15,7 +15,7 @@ import * as S from '../../shared/src/server-types'
 import spacetime from 'spacetime'
 import { Swarms } from '../../shared/src/swarms'
 import { SWARMS_UNLOCK } from '../../shared/src/quests'
-import { hasPokemon } from './users.utils'
+import { hasPokemon, hasPokemonFuzzy } from './users.utils'
 import {getAllPokemon, inflate, TPokemon} from '../../shared/src/badge-inflate'
 import { Pokemon, Badge } from '../../shared/src/badge3'
 import { Azelf, Mesprit, Uxie } from '../../shared/src/type-pokemon-ids'
@@ -614,6 +614,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Skrelp, {gate: CATCH_CHARM_BW, item: ['gyaradosite', 'charizarditey']}, p))
   list.push(...addIf(P.Skiddo, {gate: CATCH_CHARM_BW, item: ['houndoomite']}, p))
   list.push(...addIf(P.Pancham, {gate: CATCH_CHARM_BW, item: ['lucarioite']}, p))
+  list.push(...addIf(P.Bergmite, {gate: CATCH_CHARM_BW, item: ['abomasnowite']}, p))
+  list.push(...addIf(P.Furfrou, {gate: CATCH_CHARM_BW, item: ['kangaskhanite']}, p))
   list.push(...addIf(P.Hawlucha, {gate: CATCH_CHARM_BW, item: ['medichamite']}, p))
   list.push(...addIf(P.Goomy, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))
 
@@ -811,6 +813,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Klefki, {gate: CATCH_CHARM_BW, item: ['mawileite']}, p))
   list.push(...addIf(P.Dragalge, {gate: CATCH_CHARM_BW, item: ['gyaradosite', 'charizarditey']}, p))
   list.push(...addIf(P.Gogoat, {gate: CATCH_CHARM_BW, item: ['houndoomite']}, p))
+  list.push(...addIf(P.Avalugg, {gate: CATCH_CHARM_BW, item: ['abomasnowite']}, p))
   list.push(...addIf(P.Sliggoo, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))
 
 
@@ -849,7 +852,8 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   const azelf = Pokemon(Azelf)
   const uxie = Pokemon(Uxie)
   const mesprit = Pokemon(Mesprit)
-  const mespritCondition = hasPokemon(user, azelf) && hasPokemon(user, uxie) && !hasPokemon(user, mesprit)
+  const mespritCondition = hasPokemonFuzzy(user, azelf) &&
+      hasPokemonFuzzy(user, uxie) && !hasPokemonFuzzy(user, mesprit)
   list.push(...addIf(P.Mesprit, {other: mespritCondition}, p))
 
   // Unova

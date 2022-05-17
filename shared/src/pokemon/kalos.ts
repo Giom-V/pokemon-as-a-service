@@ -474,7 +474,7 @@ export const kalosBuilder = {
   'potw-676': ensurePkmnBuilder({
     species: 'Furfrou', type1: 'Normal', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
-    syncableForms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy'],
+    syncableForms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy', 'lareine', 'kabuki', 'pharaoh'],
     eggBase: 'potw-676', eggGroup: ['Field'],
     pokedex: `Trimming its fluffy fur not only makes  it more elegant but also increases the  swiftness of its movements.`,
     hp: 75, attack: 80, defense: 60, spAttack: 65, spDefense: 90, speed: 102,

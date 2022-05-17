@@ -105,6 +105,9 @@ export type ItemId =
   'trimdeputante' |
   'trimmatron' |
   'trimdandy' |
+  'trimlareine' |
+  'trimkabuki' |
+  'trimpharaoh' |
   'trimnatural' |
   'apricorn' |
   'blacktumblestone' |

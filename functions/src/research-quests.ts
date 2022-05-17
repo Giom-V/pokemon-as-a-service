@@ -21,6 +21,10 @@ export const accomodateResearch = async (
   item: ItemId,
 ) => {
   const {researchCurrent} = user
+  if (!researchCurrent) {
+    user.researchCurrent = {} // Empty init
+    return user
+  }
   const location = await getLocation(user.location)
   if (researchCurrent) {
     Object.keys(researchCurrent).forEach(research => {
