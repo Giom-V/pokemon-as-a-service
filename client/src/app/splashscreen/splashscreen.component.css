@@ -50,3 +50,17 @@ h1 {
 h3 {
   font-size: 10pt;
 }
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 27pt;
+  }
+  img.main {
+    height: 90px;
+    width: 90px;
+  }
+  h3 {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}

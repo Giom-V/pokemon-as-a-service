@@ -1,5 +1,5 @@
 <mat-drawer-container class="example-container" autosize>
-  <mat-drawer #drawer class="example-sidenav" mode="side" opened="true">
+  <mat-drawer #drawer class="example-sidenav" [mode]="drawerMode" opened="{{drawerOpen}}">
     <h1>Menu</h1>
     <nav>
       <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a>
@@ -37,7 +37,7 @@
       <button mat-icon-button aria-label="Menu icon" (click)="drawer.toggle()">
         <mat-icon>menu</mat-icon>
       </button>
-      <span>Pokémon of the Week</span>
+      <span class="app-name">Pokémon of the Week</span>
       <span class="example-spacer"></span>
       <sprite-pokemon *ngIf="buddy" badge="{{buddy}}" class="small" [dialog]="true"></sprite-pokemon>
       <button-currency></button-currency>

@@ -25,6 +25,7 @@ import { SHINY_LIST } from '../../../../shared/src/shiny';
 import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map';
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
 import { ITEMS } from '../../../../shared/src/items-list';
+import { MatDrawerMode } from '@angular/material/sidenav';
 
 interface Gate {
   kanto: boolean
@@ -51,6 +52,8 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('atoast') atoast?: ElementRef<HTMLDivElement>
   firestoreManual: boolean = false
   buddy?: PokemonId
+  drawerOpen?: string = 'true'
+  drawerMode?: MatDrawerMode = 'side'
   pwaClass = ''
   gate: Gate = {
     kanto: false,
@@ -118,7 +121,12 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     })
     // Apply PWA overlay
     if ('windowControlsOverlay' in navigator) {
-      this.pwaClass = 'pwa'
+      console.info('You have windowControlsOverlay in your browser! But this feature is not being used.')
+      // this.pwaClass = 'pwa'
+    }
+    if (window.innerWidth < 600) {
+      this.drawerOpen = 'false'
+      this.drawerMode = 'over'
     }
   }
 

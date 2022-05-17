@@ -73,3 +73,9 @@ nav > a {
 .achievement-toast.show {
   top: 10px;
 }
+
+@media (max-width: 600px) {
+  .app-name {
+    display: none;
+  }
+}
