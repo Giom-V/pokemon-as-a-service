@@ -878,6 +878,44 @@ test('Aoe - Everyone', t => {
   t.not(cubone.currentHp, cubone.totalHp, 'Cubone took no damage')
 })
 
+test('Aoe - Damage calc', t => {
+  // See b/221247984
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const electrode = {...ELECTRODE}
+  const move = {...Movepool['Blizzard']}
+  move.accuracy = Infinity
+  move.criticalHit = 0
+  // Give it enough HP to survive both hits and compare damage outputs
+  electrode.totalHp = 500
+  electrode.currentHp = 500
+
+  t.log('AOEDC', electrode.currentHp)
+  const log = attack({
+    caster: magikarp, casters: [magikarp, golem],
+    target: electrode, targets: [electrode],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(golem.currentHp, golem.totalHp, 'Golem should take no damage')
+  t.not(electrode.currentHp, electrode.totalHp, 'Electrode took no damage')
+  t.log('AOEDC', electrode.currentHp)
+  let damage1 = electrode.totalHp - electrode.currentHp
+
+  const move2 = {...Movepool['Judgment']}
+  move2.accuracy = Infinity
+  move2.criticalHit = 0
+
+  log.push(attack({
+    caster: magikarp, casters: [magikarp, golem],
+    target: electrode, targets: [electrode],
+    move, field: FIELD_BAY, prefix: 'Your',
+  }))
+  t.log('AOEDC', electrode.currentHp)
+  let damage2 = electrode.totalHp - damage1 - electrode.currentHp
+  t.true(damage1 > damage2, 'The first move has a higher BP even though it can hit many targets')
+  t.true(electrode.currentHp < 10, 'Electrode took no damage')
+})
+
 test('Substitute - Broke', t => {
   // Verify substitute works as expected
   const magikarp = {...MAGIKARP}
