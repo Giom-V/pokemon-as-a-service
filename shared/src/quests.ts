@@ -428,7 +428,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.SPIRITOMB,
   quest: L.captureSpiritomb,
-  badge: 'potw-item-oddkeystone',
+  badge: 'spiritomb',
   title: 'The eerie voice',
   gate: CATCH_CHARM_RSE,
   hint: ['An eerie voice calls out to you at night.'],
