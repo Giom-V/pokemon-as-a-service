@@ -22,6 +22,10 @@ interface BankListParams {
    * This is only a field for output, not internal representation.
    */
   tmp_display_fmt: 'V1' | 'V2'
+  /**
+   * If a box is provided, the document then becomes `users/<user-id>/archive/pokemon<box>`
+   */
+  box?: number
 }
 
 type BankStructure = {
@@ -46,7 +50,7 @@ export const bank_list = functions.https.onCall(async (data: BankListParams, con
   const playerCollection = await db.collection('users')
     .doc(userId)
     .collection('archive')
-    .doc('pokemon')
+    .doc(`pokemon${data.box || ''}`)
     .get<BankStructure>()
   if (!playerCollection.exists) {
     return {
@@ -80,6 +84,7 @@ export const bank_list = functions.https.onCall(async (data: BankListParams, con
 })
 
 interface BankIOParams {
+  box?: number
   operations: BankOperation[]
 }
 
@@ -94,7 +99,7 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
     const archiveDb = db.collection('users')
       .doc(userId)
       .collection('archive')
-      .doc('pokemon')
+      .doc(`pokemon${data.box || ''}`)
     const userDoc = await t.get<Users.Doc>(userDb._raw)
     const archiveDoc = await t.get<BankStructure>(archiveDb._raw)
     const user = userDoc.data()
@@ -124,7 +129,7 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       })()
       const bstr = badge3.toString()
       const bleg = badge3.toLegacyString()
-      const checkArr = Array(count).fill(bleg)
+      const checkArr: PokemonId[] = Array(count).fill(bstr)
       if (!hasPokemon(user, checkArr)) {
         notices.push(`User does not have ${count} ${bstr}/${bleg}`)
         continue;
@@ -168,7 +173,7 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
     const archiveDb = db.collection('users')
       .doc(userId)
       .collection('archive')
-      .doc('pokemon')
+      .doc(`pokemon${data.box || ''}`)
     const userDoc = await t.get<Users.Doc>(userDb._raw)
     const archiveDoc = await t.get<BankStructure>(archiveDb._raw)
     const user = userDoc.data()
