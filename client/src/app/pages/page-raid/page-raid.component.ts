@@ -21,27 +21,27 @@ import { LocationId } from '../../../../../shared/src/type-location';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 
 const raidBattleSettings = [{
-  cost: 0, wishes: 0,
+  cost: 0, wishes: 0, capacity: 0,
 }, {
-  cost: 1, wishes: 1
+  cost: 1, wishes: 1, capacity: 4,
 }, {
-  cost: 1, wishes: 2
+  cost: 1, wishes: 2, capacity: 8,
 }, {
-  cost: 2, wishes: 3
+  cost: 2, wishes: 3, capacity: 12,
 }, {
-  cost: 2, wishes: 4
+  cost: 2, wishes: 4, capacity: 16,
 }, {
-  cost: 3, wishes: 5
+  cost: 3, wishes: 5, capacity: 20,
 },  {
-  cost: 3, wishes: 5, // 6
+  cost: 3, wishes: 5, capacity: 24, // 6
 }, {
-  cost: 2, wishes: 2, // 7
+  cost: 2, wishes: 2, capacity: 4, // 7
 }, {
-  cost: 2, wishes: 2, // 8
+  cost: 2, wishes: 2, capacity: 4,  // 8
 }, {
-  cost: 2, wishes: 2, // 9
+  cost: 2, wishes: 2, capacity: 4,  // 9
 }, {
-  cost: 2, wishes: 2, // 10
+  cost: 2, wishes: 2, capacity: 4,  // 10
 }]
 
 interface Raid {
@@ -307,7 +307,7 @@ export class PageRaidComponent implements OnInit {
 
         // Check room capacity
         this.raidFull = false
-        const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4, 4][data.rating]
+        const capacity = raidBattleSettings[data.rating].capacity
         if (!data.players[uid] &&
           data.host !== uid &&
           Object.values(data.players).length > capacity - 1) {
