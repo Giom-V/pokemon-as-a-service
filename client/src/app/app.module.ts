@@ -70,7 +70,8 @@ import { ButtonTimersComponent } from './ui/button-timers/button-timers.componen
 import { CelDialogComponent } from './dialogs/cel-dialog/cel-dialog.component'
 import {MatChipsModule} from '@angular/material/chips'
 import {MatAutocompleteModule} from '@angular/material/autocomplete'
-import {MatProgressBarModule} from '@angular/material/progress-bar'
+import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { TagComponent } from './dialogs/tag/tag.component'
 
 @NgModule({
   declarations: [
@@ -124,6 +125,7 @@ import {MatProgressBarModule} from '@angular/material/progress-bar'
     ButtonCurrencyComponent,
     ButtonTimersComponent,
     CelDialogComponent,
+    TagComponent,
   ],
   imports: [
     BrowserModule,
