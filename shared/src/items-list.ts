@@ -766,27 +766,27 @@ const ITEMS_OTHER: ItemList = {
   },
   blueflute: {
     label: 'Blue Flute', category: 'items',
-    description: 'Something about sleep.',
+    description: 'A reed with a soprano sound that wakes one from sleep.',
     buy: 0, sell: 0, battle: false, daycare: false, functional: false,
   },
   redflute: {
     label: 'Red Flute', category: 'items',
-    description: 'Something about infatuation.',
+    description: 'A reed with an alto sound that snaps one out of infatuation.',
     buy: 0, sell: 0, battle: false, daycare: false, functional: false,
   },
   yellowflute: {
     label: 'Yellow Flute', category: 'items',
-    description: 'Something about confusion.',
+    description: 'A reed with a tenor sound that prevents confusion.',
     buy: 0, sell: 0, battle: false, daycare: false, functional: false,
   },
   whiteflute: {
     label: 'White Flute', category: 'items',
-    description: 'Something about something.',
+    description: 'A reed with a bass sound.',
     buy: 0, sell: 0, battle: false, daycare: false, functional: false,
   },
   blackflute: {
     label: 'Black Flute', category: 'items',
-    description: 'Something about something.',
+    description: 'A reed with a baritone sound.',
     buy: 0, sell: 0, battle: false, daycare: false, functional: false,
   },
   sachet: {
