@@ -84,6 +84,11 @@ export const KYUREM_BLACK = 'BLACKDRAGON'
 export const KYUREM_WHITE = 'WHITEDRAGON'
 export const THERIAN = 'LOOKING_GLASS'
 
+// Gen 6 IDs
+export const XERNEAS = 'XLIFEPOKEMON'
+export const YVELTAL = 'YDESTRUCTIONPOKEMON'
+export const ZYGARDECELL = 'POKEMONZ'
+
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
@@ -414,7 +419,7 @@ export const SootSack: LegendaryQuest = {
 
 export const ZygardeCube: LegendaryQuest = {
   hints: [{
-    completed: (r) => false,
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
     msg: 'Dexio and Sina have a quest from Professor Sycamore',
   }, {
     completed: requireType('Ground', 50),
@@ -1754,13 +1759,13 @@ export const ZygardeCell: LegendaryQuest = {
     completed: requirePotw(Potw(P.Florges, {form: 'red'})),
     msg: 'Have you seen this Pokémon? It has a majestic red coloration that smells like a flower!'
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'heart'})),
     msg: "This one's haircut looks like a heart."
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'star'})),
     msg: "This one's haircut makes it look like a star."
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'matron'})),
     msg: "This one's haircut is a tad matronly."
   }, {
     completed: requireItem('tm-Infestation'),
@@ -1790,10 +1795,10 @@ export const Diancie: LegendaryQuest = {
     completed: requirePotw(Potw(P.Florges, {form: 'blue'})),
     msg: 'Have you seen this Pokémon? It has a sky blue coloration that smells like a flower!'
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'diamond'})),
     msg: "This one's haircut reminds you of diamonds."
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'deputante'})),
     msg: "This one's haircut makes it look quite deputable."
   }, {
     completed: requireItem([]),
@@ -1809,10 +1814,10 @@ export const Diancie: LegendaryQuest = {
 
 export const Hoopa: LegendaryQuest = {
   hints: [{
-    completed: () => false,
+    completed: requirePotw(P.Tyrantrum),
     msg: 'Have you seen this Pokémon? It once terrorized the prehistoric lands of Kalos.'
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Aurorus),
     msg: 'Have you seen this Pokémon? It once brightened the prehistoric lands of Kalos.'
   }, {
     completed: requirePotw([
@@ -1822,10 +1827,10 @@ export const Hoopa: LegendaryQuest = {
     completed: requirePotw(Potw(P.Florges, {form: 'orange'})),
     msg: 'Have you seen this Pokémon? It has a warm orange coloration that smells like a flower!'
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'kabuki'})),
     msg: "This one's haircut reminds you of kabuki."
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'pharaoh'})),
     msg: "This one's haircut gives major Egyptian vibes."
   }, {
     completed: requireItem([]),
@@ -1844,7 +1849,7 @@ export const PrisonBottle: LegendaryQuest = {
     completed: () => false,
     msg: 'Elite Four member Malva has a terrific Talonflame',
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Aegislash),
     msg: 'Elite Four member Wikstrom has an agile Aegislash',
   }, {
     completed: () => false,
@@ -1853,13 +1858,13 @@ export const PrisonBottle: LegendaryQuest = {
     completed: () => false,
     msg: 'Elite Four member Siebold has a barbaric Barbaracle',
   }, {
-    completed: () => false,
+    completed: requireItem('gardevoirite'),
     msg: 'Champion Diantha has a way to mega evolve her Gardevoir',
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Dialga),
     msg: 'Have you caught a master of time?',
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Palkia),
     msg: 'Have you caught a master of space?',
   }, {
     completed: () => false,

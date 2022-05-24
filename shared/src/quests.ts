@@ -664,6 +664,32 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_BW,
   hint: ['The truth is out there, on the other side.'],
   item: 'revealglass',
+},/* {
+  docId: L.XERNEAS,
+  quest: L.Xerneas,
+  badge: 'xerneas',
+  title: 'The Mysteries of Life',
+  gate: CATCH_CHARM_XY,
+  hint: ['What is this rainbow deer in the woods?'],
+  encounter: P.Xerneas,
+  recyclable: true,
+}, {
+  docId: L.YVELTAL,
+  quest: L.Yveltal,
+  badge: 'yveltal',
+  title: 'The Sorrows of Destruction',
+  gate: CATCH_CHARM_XY,
+  hint: ['What is this glowing red bird in the sky?'],
+  encounter: P.Yveltal,
+  recyclable: true,
+}, */{
+  docId: L.ZYGARDECELL,
+  quest: L.ZygardeCell,
+  badge: 'zygardecell',
+  title: 'Small Green Lifeform',
+  gate: CATCH_CHARM_XY,
+  hint: ['Have you seen something green slithering around? It gives me the creeps.'],
+  item: 'zygardecell',
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
@@ -720,12 +746,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyKeldeo',
-  badge: 'potw-647-shiny',
-  boss: Potw(P.Keldeo, {shiny: true, var: 1}),
-  title: 'Shiny Keldeo Raids',
+  dbKey: 'shinyMeloetta',
+  badge: 'potw-648-shiny',
+  boss: Potw(P.Meloetta, {shiny: true, var: 1}),
+  title: 'Shiny Meloetta Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Keldeo raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Meloetta raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
