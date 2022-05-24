@@ -32,6 +32,7 @@ import { forEveryUser } from './admin';
 import { getAllPokemon } from '../../shared/src/badge-inflate'
 import { toRequirements } from './users'
 import { accomodateResearch } from './research-quests'
+import { sendNotification } from './notifications'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -671,7 +672,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
 const raidStartRuntime = {
   timeoutSeconds: 120,
 } as RuntimeOptions
-exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (data, context) => {
+export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId, override} = data
   const doc = await db.collection('raids').doc(raidId).get()
@@ -870,6 +871,14 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       await t.update(userDoc.ref, {
         raidActive,
         notifications: FieldValue.arrayUnion(notify)
+      })
+
+      // Update notification system to use FCM directly
+      sendNotification(user, {
+        category: 'RAID',
+        icon: Badge.fromLegacy(raid.boss).toSprite(),
+        title: `${Badge.fromLegacy(raid.boss).toLabel()} completed`,
+        body: `${resultLabels[result.result]}`
       })
     })
     // await db.runTransaction(async t => {
@@ -1108,7 +1117,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   const toClaimDocs = await db.collection('raids')
     .where('state', '==', COMPLETED)
     .where('claimUsers', 'array-contains', userId)
-    .limit(5)
+    .limit(10)
     .get()
   toClaimDocs.docs.forEach(doc => {
     const {boss, rating} = doc.data() as DbRaid
