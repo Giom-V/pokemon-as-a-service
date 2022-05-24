@@ -336,7 +336,8 @@ const PlatinumCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS],
+    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS,
+    'lustrousorb', 'adamantorb'],
 }]
 
 const PlasmaCupPrizeList: PrizeList = [{
