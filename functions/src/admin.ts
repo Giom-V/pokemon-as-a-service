@@ -6,7 +6,7 @@ import { HiddenItemDoc, UnownDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import * as P from './../../shared/src/type-pokemon'
-import { addPokemon, calculateNetWorth } from './users.utils'
+import { addPokemon, calculateNetWorth, hasItem } from './users.utils'
 import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from './../../shared/src/valid-badges';
@@ -144,7 +144,7 @@ async function syncBadgesToSheet(auth) {
       }
 
       // Add special badges for completing the Pokédex
-      for (let i = 1; i <= regions.length; i++) {
+      for (let i = 1; i < regions.length; i++) {
         const r = regions[i]
         if (pokedex && pokedex[r.key] >= r.total) {
           ldapList.add(`potw-dex-${r.key}`)
@@ -271,18 +271,30 @@ const adminDispenseCron = {
 export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
   // Function has 1 GB memory, so can hold a limited number of users at a time
   await forEveryUser(async (_, ref) => {
-    await db.runTransaction(async t => {
-      const tuser = await t.get<Users.Doc>(ref._raw)
-      const {items} = tuser.data()
-      if (items.pokeball) {
-        items.pokeball += 5
-      } else {
-        items.pokeball = 5
-      }
-      t.update<Users.Doc>(ref._raw, {
-        items,
+    try {
+      await db.runTransaction(async t => {
+        const doc = await t.get<Users.Doc>(ref._raw)
+        const user = doc.data()
+        if (hasItem(user, 'pokeball')) {
+          user.items.pokeball! += 5
+        } else {
+          user.items.pokeball = 5
+        }
+        if (calculateNetWorth(user) < 1000) {
+          // Additional booster for new players
+          if (hasItem(user, 'greatball')) {
+            user.items.greatball! += 1
+          } else {
+            user.items.greatball = 1
+          }
+        }
+        t.update<Users.Doc>(ref._raw, {
+          items: user.items,
+        })
       })
-    })
+    } catch (e) {
+      console.error(`Cannot dispense user ${_.ldap}: ${e}`)
+    }
   })
   return 'Dispensed Poké Balls'
 })
@@ -609,6 +621,9 @@ export const admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').on
 })
 
 export const about_info = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const {uid} = context.auth!
   if (!uid) {
     throw new functions.https.HttpsError('not-found', '')
