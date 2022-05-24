@@ -305,14 +305,16 @@ export const daycare = functions.https.onCall(async (data: DaycareParams, contex
 
         console.log(`Evolve mother ${mother?.toString()} -> ${evolution.output}`)
         console.log(`-- ${mother!.toString()}`)
-        console.log(`-- ${Badge.fromLegacy(evolution.output).toString()}`)
         removePokemon(txnUser, mother!)
-        addPokemon(txnUser, Badge.fromLegacy(evolution.output))
+        const evolver = Badge.fromLegacy(evolution.output)
+        mother!.id = evolver.id
+        console.log(`-- ${mother!.toString()}`)
+        addPokemon(txnUser, mother!)
         evolution.others?.forEach(badge => {
           addPokemon(user, Badge.fromLegacy(badge)) // For Shedinja
         })
 
-        transaction.update(userRef, {
+        await transaction.update(userRef, {
           pokemon: txnUser.pokemon,
           items
         })
@@ -387,15 +389,17 @@ export const daycare = functions.https.onCall(async (data: DaycareParams, contex
 
       console.log(`Evolve father ${father.toString()} -> ${evolution.output}`)
       console.log(`-- ${father.toString()}`)
-      console.log(`-- ${Badge.fromLegacy(evolution.output).toString()}`)
       removePokemon(txnUser, father)
-      addPokemon(txnUser, Badge.fromLegacy(evolution.output))
+      const evolver = Badge.fromLegacy(evolution.output)
+      father.id = evolver.id
+      console.log(`-- ${father.toString()}`)
+      addPokemon(txnUser, father)
       evolution.others?.forEach(badge => {
         addPokemon(txnUser, Badge.fromLegacy(badge)) // For Shedinja
       })
 
-      transaction.update(userRef, {
-        pokemon: user.pokemon,
+      await transaction.update(userRef, {
+        pokemon: txnUser.pokemon,
         items
       })
     })
