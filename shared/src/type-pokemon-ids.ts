@@ -1429,11 +1429,11 @@ export const Avalugg = 713
 // 715 potw-715
 // undefined
 // 716 potw-716
-// undefined
+export const Xerneas = 716
 // 717 potw-717
-// undefined
+export const Yveltal = 717
 // 718 potw-718
-// undefined
+export const Zygarde = 718
 // 719 potw-719
 // undefined
 // 720 potw-720

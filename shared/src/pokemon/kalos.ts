@@ -39,7 +39,7 @@ export const kalosBuilder = {
   }),
   'potw-652': ensurePkmnBuilder({
     species: 'Chesnaught', type1: 'Grass', type2: 'Fighting', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-650', eggGroup: ['Field'],
     pokedex: `Its Tackle is forceful enough to flip a 50-ton tank. It shields its allies from danger with its own body.`,
     hp: 88, attack: 107, defense: 122, spAttack: 74, spDefense: 75, speed: 64,
@@ -93,7 +93,7 @@ export const kalosBuilder = {
   }),
   'potw-655': ensurePkmnBuilder({
     species: 'Delphox', type1: 'Fire', type2: 'Psychic', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-653', eggGroup: ['Field'],
     pokedex: `It gazes into the flame at the tip of its branch to achieve a focused state, which allows it to see into the future.`,
     hp: 75, attack: 69, defense: 72, spAttack: 114, spDefense: 100, speed: 104,
@@ -144,7 +144,7 @@ export const kalosBuilder = {
   }),
   'potw-658': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-656', eggGroup: ['Water 1'],
     pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
     hp: 72, attack: 95, defense: 67, spAttack: 103, spDefense: 71, speed: 122,
@@ -1388,7 +1388,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Hone Claws', 'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-716': ensurePkmnBuilder({
     species: 'Xerneas', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
@@ -1407,7 +1407,7 @@ export const kalosBuilder = {
   }),
   'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'/*], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'FALSE',
     pokedex: `When this legendary Pokémon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Dark Pulse', 'Oblivion Wing'],
@@ -1422,6 +1422,45 @@ export const kalosBuilder = {
 
   }),
   'potw-718': ensurePkmnBuilder({
+    species: 'Zygarde', type1: 'Dragon', type2: 'Ground', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    syncableForms: ['ten', 'fifty', 'complete'],
+    pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
+    hp: 108, attack: 100, defense: 121, spAttack: 81, spDefense: 95, speed: 95,
+    move: ["Land's Wrath", 'Outrage'],
+    moveTMs: [
+    'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
+    'Dragon Breath', 'Shock Wave', 'Facade', 'Rock Slide', 'Stone Edge', 
+    'Hyper Voice', 'Sludge Wave', 'Bulldoze', 'Giga Impact', 'Secret Power', 
+    'Superpower', 'Protect', 'Swagger', 'Dragon Dance', 'Draco Meteor', 
+    'Sandstorm', 'Sunny Day', 'Haze', 'Safeguard', 'Substitute', 
+    'Coil', 'Confide', 
+  ],
+  novelMoves: [[],
+    // ['Thousand Arrows']
+  ]
+
+  }),
+  'potw-718-ten': ensurePkmnBuilder({
+    species: 'Zygarde', type1: 'Dragon', type2: 'Ground', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
+    hp: 54, attack: 100, defense: 71, spAttack: 61, spDefense: 85, speed: 115,
+    move: ["Stomping Tantrum", 'Dragon Pulse'],
+    moveTMs: [
+    'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
+    'Dragon Breath', 'Shock Wave', 'Facade', 'Rock Slide', 'Stone Edge', 
+    'Hyper Voice', 'Sludge Wave', 'Bulldoze', 'Giga Impact', 'Secret Power', 
+    'Superpower', 'Protect', 'Swagger', 'Dragon Dance', 'Draco Meteor', 
+    'Sandstorm', 'Sunny Day', 'Haze', 'Safeguard', 'Substitute', 
+    'Coil', 'Confide', 
+  ],
+  novelMoves: [[],
+    // ['Thousand Arrows']
+  ]
+
+  }),
+  'potw-718-fifty': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
@@ -1440,6 +1479,25 @@ export const kalosBuilder = {
   ]
 
   }),
+  'potw-718-complete': ensurePkmnBuilder({
+    species: 'Zygarde', type1: 'Dragon', type2: 'Ground', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
+    hp: 216, attack: 100, defense: 121, spAttack: 91, spDefense: 95, speed: 85,
+    move: ["Land's Wrath", 'Outrage'],
+    moveTMs: [
+    'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
+    'Dragon Breath', 'Shock Wave', 'Facade', 'Rock Slide', 'Stone Edge', 
+    'Hyper Voice', 'Sludge Wave', 'Bulldoze', 'Giga Impact', 'Secret Power', 
+    'Superpower', 'Protect', 'Swagger', 'Dragon Dance', 'Draco Meteor', 
+    'Sandstorm', 'Sunny Day', 'Haze', 'Safeguard', 'Substitute', 
+    'Coil', 'Confide', 
+  ],
+  novelMoves: [[],
+    // ['Thousand Arrows']
+  ]
+
+  }),/*
   'potw-719': ensurePkmnBuilder({
     species: 'Diancie', type1: 'Rock', type2: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
