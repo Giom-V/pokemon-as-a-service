@@ -91,7 +91,10 @@ const cacheRemove = async (tradeId: string) => {
   })
 }
 
-exports.gts_query = functions.https.onCall(async (data, context) => {
+export const gts_query = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   console.log('gts_query requested')
   const userId = context.auth!.uid
 
@@ -609,10 +612,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
   }
 });
 
-/**
- * Run every six hours.
- */
-export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
+async function invalidateUncompletedTrades() {
   const now = Date.now()
   const pruneDate = new Date(now - 1000 * 60 * 60 * 24 * 10.5) // 10.5 days
   const pruneDateFar = new Date(now - 1000 * 60 * 60 * 24 * 12) // 12 days
@@ -625,8 +625,8 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onR
   const docs = staleGtsDocs.docs.filter(doc => !doc.data().stale)
   for (const doc of docs) {
     // Mark as completed and as stale
-    console.log(doc.id)
-    const {speciesId, lookingForId, user, heldItem} = doc.data() as GtsEntry
+    console.log('iut', doc.id)
+    const {speciesId, lookingForId} = doc.data() as GtsEntry
     if (speciesId.startsWith('potw')) {
       // Oh geez this is very old
       await db.runTransaction(async (transaction) => {
@@ -653,45 +653,43 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onR
         timestampStale: FieldValue.serverTimestamp()
       })
     })
-
-    // Lookup ldap
-    /*
-    const userDoc = await db.collection('users').doc(user).get()
-    if (!userDoc.exists) {
-      console.warn('User', user, 'does not exist anymore')
-      continue // User deleted account?
-    }
-    const {ldap} = userDoc.data()!
-    if (!ldap) {
-      console.warn('User', user, 'does not have an LDAP')
-      continue // User has no email address?
-    }
-
-    // Email the user
-    const nodemailer = require('nodemailer')
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: require('./mail-credentials.json')
-    })
-    const subject = `Pokémon Let's Google: GTS trade expired`
-    const mailOptions = {
-      from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
-      to: `${ldap}@google.com`,
-      html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has expired.<br>` +
-        `Please try again by visting <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
-        `-GTS Bot`,
-      subject,
-    }
-    try {
-      // const info = await transporter.sendMail(mailOptions)
-      // console.log(`Message sent* ${info.messageId}`)
-    } catch (e) {
-      console.error(`Could not send email: ${e}`)
-    }
-    */
   }
+  return docs.length
+}
+
+// Pick up any old trades that may have escaped the previous check.
+// This might happen if the cron crashes a few days in a row.
+async function invalidateVeryStaleTrades() {
+  const now = Date.now()
+  const pruneDateFar = new Date(now - 1000 * 60 * 60 * 24 * 14) // 14 days
+  const staleGtsDocs = await db.collection('gts')
+    .where('timestampInitiated', '<', pruneDateFar)
+    .where('stale', '==', false)
+    .where('completed', '==', false)
+    .get()
+
+  for (const doc of staleGtsDocs.docs) {
+    // Mark as completed and as stale
+    console.log('ivst', doc.id)
+    // Oh geez this is very old
+    await db.runTransaction(async (transaction) => {
+      return transaction.update(doc.ref, {
+        stale: true,
+        timestampStale: FieldValue.serverTimestamp()
+      })
+    })
+  }
+  return staleGtsDocs.docs.length
+}
+
+/**
+ * Run every twenty-three hours.
+ */
+export const gts_prune_stale_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async (_) => {
+  let stale = await invalidateUncompletedTrades()
+  stale += await invalidateVeryStaleTrades()
   await cacheRebuild()
-  return 'Pruned old GTS entries:' + docs
+  return `Pruned old GTS entries (${stale})`
 })
 
 export const gts_cancel = functions.https.onCall(async (data, context) => {
@@ -733,21 +731,21 @@ export const gts_cancel = functions.https.onCall(async (data, context) => {
 });
 
 // Create one virtual trade everyday, then evaluate later
-exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
+export const gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
   const userDoc = await db.collection('users').doc('npc-joey').get()
   const user = userDoc.data() as Users.Doc
   const potentialTrades = [{
-    speciesId: P.Machoke,
-    lookingForId: P.Kadabra,
+    speciesId: Badge.fromLegacy(P.Machoke),
+    lookingForId: Badge.fromLegacy(P.Kadabra),
   }, {
-    speciesId: P.Graveler,
-    lookingForId: P.Machoke,
+    speciesId: Badge.fromLegacy(P.Graveler),
+    lookingForId: Badge.fromLegacy(P.Machoke),
   }, {
-    speciesId: P.Haunter,
-    lookingForId: P.Graveler,
+    speciesId: Badge.fromLegacy(P.Haunter),
+    lookingForId: Badge.fromLegacy(P.Graveler),
   }, {
-    speciesId: P.Kadabra,
-    lookingForId: P.Haunter,
+    speciesId: Badge.fromLegacy(P.Kadabra),
+    lookingForId: Badge.fromLegacy(P.Haunter),
   }]
   const trade = randomItem(potentialTrades)
   addPokemon(user, Badge.fromLegacy(trade.speciesId))
