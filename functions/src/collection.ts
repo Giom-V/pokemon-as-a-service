@@ -108,6 +108,9 @@ interface ThrowParams {
   friendSafari?: string
 }
 exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   const {pokeball, duplicates, locationId, lure, friendSafari} = data
   await gameConfigLoad()

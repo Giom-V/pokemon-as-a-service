@@ -1193,9 +1193,12 @@ const battleStadiumOptions = {
   timeoutSeconds: 60,
   memory: '256MB'
 } as RuntimeOptions
-exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(async (data: BattleStadiumRequest, context) => {
+export const battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(async (data: BattleStadiumRequest, context) => {
   const userId = context.auth!.uid;
   const {heldItems, tier, practice} = data
+  if (!data.species || !Array.isArray(data.species) || !data.species[0]) {
+    throw new functions.https.HttpsError('failed-precondition', 'No species found')
+  } 
   const species = data.species.map(x =>
     x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
   )

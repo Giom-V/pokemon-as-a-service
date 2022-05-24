@@ -141,11 +141,19 @@ interface DaycareParams {
 }
 
 export const daycare = functions.https.onCall(async (data: DaycareParams, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid;
-  if (!data || !data.species) {
+  if (!data || !data.species || !data.species[0]) {
     console.error(`Getting bad data sent by ${context.auth!.uid}`)
     throw new functions.https.HttpsError('not-found',
       'No data was provided')
+  }
+  if (!Array.isArray(data)) {
+    console.error(`Getting bad data type sent by ${context.auth!.uid}`)
+    throw new functions.https.HttpsError('invalid-argument',
+      'No array of data is being passed')
   }
   const {isPrivate} = data
   const species = data.species.map(x =>

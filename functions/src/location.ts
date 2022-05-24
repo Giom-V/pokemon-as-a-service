@@ -61,7 +61,7 @@ const locationCache: ILocationCache = {
   forecasts: {}
 }
 
-export async function getLocation(locId: string): Promise<Location> {
+export async function getLocation(locId: string = 'US-MTV'): Promise<Location> {
   const staticData = Globe[locId]
   const isCacheFresh = locationCache.lastDay === lastDayTimestamp()
   const isCacheComplete = locationCache.forecasts[locId]?.readDoc
@@ -218,6 +218,9 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
 })
 
 export const location_list = functions.https.onCall(async (_, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   if (!context.auth!.uid) {
     throw new functions.https.HttpsError('not-found', 'Not found')
   }

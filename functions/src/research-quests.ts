@@ -59,6 +59,9 @@ export const accomodateResearch = async (
 }
 
 export const research_claim = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   const {researchId} = data
   const research = ACTIVE_RESEARCH[researchId]

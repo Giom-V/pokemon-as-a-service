@@ -82,9 +82,13 @@ type UseItemParams = UseItemTargetParams | UseItemDirectParams
 
 async function useItemTarget(data: UseItemTargetParams, userId: string) {
   const {item, target, hours} = data
+  if (!target) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `You cannot undefined ${target}.`)
+  }
   if (target.startsWith('potw')) {
     throw new functions.https.HttpsError('failed-precondition',
-      `You cannot send legacy badge ID ${data.target}.`)
+      `You cannot send legacy badge ID ${target}.`)
   }
   const targetBadge = new Badge(target);
   console.log(`Use ${item} on ${target} at ${hours} hours`)

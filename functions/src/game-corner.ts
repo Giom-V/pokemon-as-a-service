@@ -113,7 +113,10 @@ async function getTicketDraws(userId): Promise<number> {
   return Math.min(Math.max(iterations.size, 1), MAX_DRAWS) * 0.6
 }
 
-exports.draw_lotto = functions.https.onCall(async (data, context) => {
+export const draw_lotto = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
@@ -271,7 +274,10 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   }
 })
 
-exports.draw_lotto_debug = functions.https.onCall(async (data, context) => {
+export const draw_lotto_debug = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   const set = await getUniqueUserTrades(userId)
   const uniqueTradeIds = [...set]

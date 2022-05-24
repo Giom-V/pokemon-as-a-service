@@ -7,7 +7,10 @@ import { Users } from './db-types'
 
 const db = salamander(admin.firestore())
 
-exports.exchange = functions.https.onCall(async (data, context) => {
+export const exchange = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   const {type} = data
   const count = parseInt(data.count)
@@ -74,7 +77,10 @@ exports.exchange = functions.https.onCall(async (data, context) => {
 });
 
 // Exchange in certain circumstances
-exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
+export const exchange_bazaar = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   const {type, bazaarId} = data
   let count = parseInt(data.count)
@@ -152,7 +158,10 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
   })
 });
 
-exports.exchange_inverse = functions.https.onCall(async (data, context) => {
+export const exchange_inverse = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   const {type} = data
   const count = parseInt(data.count)

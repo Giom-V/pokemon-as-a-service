@@ -274,8 +274,10 @@ function getBadgeNumber(badge: string): number {
 function insertIntoSet(sets: PokedexSet, badge: string) {
   const id = getBadgeNumber(badge)
   for (const region of regions) {
-    if (id <= region.range[1]) {
+    if (id <= region.range[1] && sets[region.key]) {
       sets[region.key].add(id)
+    } else if (!sets[region.key]) {
+      console.error('Cannot add to set', region.key, badge)
     }
   }
 }
@@ -381,7 +383,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
     .doc('itemHistory')
     .get<any>()
 
-  let itemsUsedArray;
+  let itemsUsedArray: any[] = []
   if (itemsUsed.exists && itemsUsed.data().upToDate) {
     itemsUsedArray = itemsUsed.data().items
   } else {
@@ -389,13 +391,15 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
       .where('userId', '==', userId)
       .limit(500)
       .get()
-    const data: ItemEntry[] = itemsUsedSnapshots.docs.map(doc => doc.data() as ItemEntry)
-    itemsUsedArray = genAdventureLog(data)
-    await db.collection('users')
-      .doc(userId)
-      .collection('adventureLog')
-      .doc('itemHistory')
-      .set({ items: itemsUsedArray, upToDate: true })
+    if (!itemsUsedSnapshots.empty) {
+      const data: ItemEntry[] = itemsUsedSnapshots.docs.map(doc => doc.data() as ItemEntry)
+      itemsUsedArray = genAdventureLog(data)
+      await db.collection('users')
+        .doc(userId)
+        .collection('adventureLog')
+        .doc('itemHistory')
+        .set({ items: itemsUsedArray, upToDate: true })
+    }
   }
 
   itemsUsedArray.forEach(data => {
@@ -439,6 +443,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   }
 
   // Update user stats
+  let charms: string[] = []
   try {
     await db.runTransaction(async transaction => {
       const user = await transaction.get<Users.Doc>(userDoc.ref)
@@ -456,9 +461,11 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
       // Shiny Charm Check
       if (getShinyCharm && !hiddenItemsFound.includes(SHINY_CHARM)) {
         hiddenItemsFound.push(SHINY_CHARM)
+        charms.push('add SHINY_CHARM')
         console.log(`Gave a shiny charm to ${ldap}@ ${userId}`)
       } else if (!getShinyCharm && hiddenItemsFound.includes(SHINY_CHARM)) {
         hiddenItemsFound.splice(hiddenItemsFound.indexOf(SHINY_CHARM), 1)
+        charms.push('remove SHINY_CHARM')
         console.log(`Removed a shiny charm from ${ldap}@ ${userId}`)
       }
 
@@ -468,9 +475,11 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
         const count = Array.from(pokemonSet[pokedexQuest.region]).length
         if (count >= pokedexQuest.count && !hiddenItemsFound.includes(pokedexQuest.docId)) {
           hiddenItemsFound.push(pokedexQuest.docId)
+          charms.push(`add ${pokedexQuest.docId}`)
           console.log(`Gave a ${pokedexQuest.shorthand} catch charm to ${ldap}@ ${userId}`)
         } else if (count < pokedexQuest.count && hiddenItemsFound.includes(pokedexQuest.docId)) {
           hiddenItemsFound.splice(hiddenItemsFound.indexOf(pokedexQuest.docId), 1)
+          charms.push(`remove ${pokedexQuest.docId}`)
           console.log(`Removed a ${pokedexQuest.shorthand} catch charm from ${ldap}@ ${userId}`)
         }
       }
@@ -496,6 +505,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
 
   return {
     kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost,
+    charms, // Only records changes in charms
     // debug values
     debug: {
       badgesArrs,
@@ -520,19 +530,25 @@ export const user_adventurelog_clear = functions.https.onCall(async (data, conte
 export const user_location = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {location} = data
-  if (!Globe[location].label) {
+  if (!!Globe[location] || !Globe[location].label) {
     throw new functions.https.HttpsError('not-found',
       `I don't know where ${location} is. Did you find it on a map?`)
   }
-  const user = await db.collection('users').doc(userId).get()
-  const {hiddenItemsFound} = user.data() as Users.Doc
-  if (!hiddenItemsFound.includes(POKEDOLL)) {
-    throw new functions.https.HttpsError('failed-precondition',
-      'You have no way to travel! Perhaps you should find a transit pass.')
-  }
-  // Update DB
-  return await db.collection('users').doc(userId).update({
-    location
+  return await db.runTransaction(async t => {
+    const user = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const {hiddenItemsFound} = user.data()
+    if (!hiddenItemsFound.includes(POKEDOLL)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You have no way to travel! Perhaps you should find a transit pass.')
+    }
+    // Update DB
+    db.collection('users').doc(userId).update({
+      location
+    })
+    return {
+      location,
+      globe: Globe[location],
+    }
   })
 })
 
@@ -582,6 +598,9 @@ interface FcmManageParams {
 const FieldValue = admin.firestore.FieldValue
 
 export const fcm_manage = functions.https.onCall(async (data: FcmManageParams, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   const {token, action} = data
   await db.runTransaction(async t => {
