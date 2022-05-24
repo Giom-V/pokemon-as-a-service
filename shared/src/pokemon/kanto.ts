@@ -3723,6 +3723,7 @@ export const kantoBuilder = {
       ['Megahorn'],
       ['Surf', 'Sandstorm'],
       ['Iron Head', 'Swords Dance'],
+      ['Magnitude', 'Outrage', 'Rototiller'],
     ],
     "spDefense": 30,
     "spAttack": 30,
@@ -3758,6 +3759,7 @@ export const kantoBuilder = {
       ['Megahorn'],
       ['Surf', 'Sandstorm'],
       ['Iron Head', 'Swords Dance'],
+      ['Earthquake', 'Outrage', 'Rototiller'],
     ],
     "speed": 40,
     "eggBase": "potw-111",
@@ -4574,7 +4576,7 @@ export const kantoBuilder = {
     release: 'greatball', levelTo: 'potw-233',
     tiers: ['Traditional', 'Red Cup'],
     shiny: 'WILD',
-    // syncableForms: ['page', 'brin'],
+    syncableForms: ['page', 'brin'], // These will show up for breeding
   }),
   "potw-137-brin": ensurePkmnBuilder({
     "species": "Porygon",

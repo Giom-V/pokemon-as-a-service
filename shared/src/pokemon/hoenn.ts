@@ -2562,6 +2562,7 @@ export const hoennBuilder = {
       ['Hurricane'],
       ['Energy Ball', 'Defog'],
       ['Air Cutter', 'Reflect Type'],
+      ['Swift', 'Powder Snow', 'Lucky Chant'],
     ],
   }),
   'potw-351-sunny': ensurePkmnBuilder({
@@ -2584,6 +2585,7 @@ export const hoennBuilder = {
       ['Sunny Day', 'Solar Beam'],
       ['Sunny Day', 'Fire Blast'],
       ['Heat Wave', 'Reflect Type'],
+      ['Swift', 'Powder Snow', 'Lucky Chant'],
     ]
   }),
   'potw-351-rainy': ensurePkmnBuilder({
@@ -2606,6 +2608,7 @@ export const hoennBuilder = {
       ['Rain Dance', 'Thunder'],
       ['Rain Dance', 'Scald'],
       ['Liquidation', 'Reflect Type'],
+      ['Swift', 'Powder Snow', 'Lucky Chant'],
     ]
   }),
   'potw-351-snowy': ensurePkmnBuilder({
@@ -2628,6 +2631,7 @@ export const hoennBuilder = {
       ['Hail', 'Blizzard'],
       ['Hail', 'Shock Wave'],
       ['Air Cutter', 'Reflect Type'],
+      ['Swift', 'Powder Snow', 'Lucky Chant'],
     ]
   }),
   'potw-352': ensurePkmnBuilder({
@@ -2729,9 +2733,10 @@ export const hoennBuilder = {
       
     ],
     novelMoves: [[],
-      ['Icy Wind'],
+      ['Headbutt'],
       ['Charge Beam', 'Embargo'],
       ['Dark Pulse', 'Confuse Ray'],
+      ['Icy Wind', 'Gravity'],
     ],
     shiny: 'WILD',
   }),
@@ -2757,6 +2762,7 @@ export const hoennBuilder = {
       ['Fire Punch'],
       ['Thunder Punch', 'Embargo'],
       ['Ice Punch', 'Confuse Ray'],
+      ['Icy Wind', 'Gravity']
     ],
     shiny: 'WILD',
   }),
@@ -2855,6 +2861,7 @@ export const hoennBuilder = {
       ['Counter'],
       ['Counter', 'Safeguard'],
       ['Counter', 'Amnesia'],
+      ['Counter', 'Charm'],
     ],
     shiny: 'WILD',
   }),

@@ -2058,6 +2058,7 @@ export const sinnohBuilder = {
       ['Megahorn'],
       ['Surf', 'Sandstorm'],
       ['Iron Head', 'Swords Dance'],
+      ['Earthquake', 'Outrage', 'Rototiller'],
     ],
   }),
   'potw-465': ensurePkmnBuilder({
@@ -2387,7 +2388,7 @@ export const sinnohBuilder = {
       ['Fire Punch'],
       ['Thunder Punch', 'Embargo'],
       ['Ice Punch', 'Confuse Ray'],
-      // Gravity
+      ['Blizzard', 'Gravity'],
     ],
   }),
   'potw-478': ensurePkmnBuilder({
@@ -2436,6 +2437,7 @@ export const sinnohBuilder = {
       ['Hex', 'Dark Pulse', 'Switcheroo'],
       ['Disarming Voice', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
+      ['Discharge', 'Disarming Voice', 'Charge'],
     ],
   }),
   'potw-479-fan': ensurePkmnBuilder({
@@ -2458,6 +2460,7 @@ export const sinnohBuilder = {
       ['Shadow Ball', 'Switcheroo'],
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
+      ['Discharge', 'Disarming Voice', 'Charge'],
     ],
   }),
   'potw-479-frost': ensurePkmnBuilder({
@@ -2480,6 +2483,7 @@ export const sinnohBuilder = {
       ['Dark Pulse', 'Switcheroo'],
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
+      ['Discharge', 'Disarming Voice', 'Charge'],
     ],
   }),
   'potw-479-heat': ensurePkmnBuilder({
@@ -2502,6 +2506,7 @@ export const sinnohBuilder = {
       ['Disarming Voice', 'Switcheroo'],
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
+      ['Discharge', 'Disarming Voice', 'Charge'],
     ],
   }),
   'potw-479-mow': ensurePkmnBuilder({
@@ -2524,6 +2529,7 @@ export const sinnohBuilder = {
       ['Hyper Voice', 'Switcheroo'],
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
+      ['Discharge', 'Disarming Voice', 'Charge'],
     ],
   }),
   'potw-479-wash': ensurePkmnBuilder({
@@ -2546,6 +2552,7 @@ export const sinnohBuilder = {
       ['Signal Beam', 'Switcheroo'],
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
+      ['Discharge', 'Disarming Voice', 'Charge'],
     ],
   }),
   'potw-480': ensurePkmnBuilder({

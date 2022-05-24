@@ -1641,6 +1641,7 @@ export const johtoBuilder = {
       ['Counter'],
       ['Counter', 'Safeguard'],
       ['Counter', 'Amnesia'],
+      ['Counter', 'Charm'],
     ],
     "spAttack": 33,
     "spDefense": 58,
