@@ -5,12 +5,8 @@ import { PickerPokemonComponent } from 'src/app/forms/picker-pokemon/picker-poke
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
-import { MatChipInputEvent } from '@angular/material/chips';
-import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete'
 import { Badge, DEFAULT_TAGS } from '../../../../../shared/src/badge3';
-import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs';
-import {COMMA, ENTER} from '@angular/cdk/keycodes'
+import { TagComponent } from 'src/app/dialogs/tag/tag.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -20,20 +16,13 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class PagePokemonComponent {
   @ViewChild('picker') picker?: PickerPokemonComponent
-  @ViewChild('tagger') tagger?: ElementRef
-  @ViewChild('tagInput') tagInput?: ElementRef<HTMLInputElement>
-  separatorKeysCodes: number[] = [ENTER, COMMA]
+  @ViewChild('tagger') tagger?: TagComponent
   selectMultiple: boolean = false
   enableTag = false
+  customTags?: string[] = []
   view: 'array' | 'map' = 'array'
   viewMap: boolean = false
   pokemon: [PokemonId, number][] = []
-  tags: string[] = []
-  filteredTags: Observable<string[]>
-  tagCtrl = new FormControl()
-  exec = {
-    applyTags: false
-  }
   locationBroken = false
 
   get isHome() {
@@ -48,10 +37,6 @@ export class PagePokemonComponent {
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
   ) {
-    this.filteredTags = this.tagCtrl.valueChanges.pipe(
-      startWith(null),
-      map((tag: string | null) => (tag ? this._filter(tag) : DEFAULT_TAGS.slice())),
-    );
     this.firebase.subscribeUser(user => {
       if (user) {
         this.enableTag = user.settings.flagTag
@@ -70,6 +55,7 @@ export class PagePokemonComponent {
         if (localStorage['page-pokemon.viewMap'] === 'true') {
           this.viewMap = true
         }
+        this.customTags = user.customTags
       }
     })
   }
@@ -85,87 +71,56 @@ export class PagePokemonComponent {
   }
 
   tag() {
-    this.tagger.nativeElement.show()
-    if (this.picker._selection.length === 1) {
-      const selection = new Badge(this.picker._selection[0].species)
-      this.tags = [...selection.defaultTags]
-    }
-  }
-
-  async clearTags() {
-    const selection = new Badge(this.picker._selection[0].species)
-    this.tags = [...selection.defaultTags]
-    await this.applyTags(false)
-  }
-
-  async applyTags(shouldTag: boolean) {
-    console.log('Setting tags', this.picker._selection, this.tags)
-    this.snackbar.open('Tagging...', '', {duration: 3000})
-    
-    this.exec.applyTags = true
-    window.requestAnimationFrame(async () => {
-      try {
-        const tagOps = this.picker._selection.map(v => {
-          return {
-            species: v.species,
-            shouldTag,
-            tags: this.tags
-          }
-        })
-        await this.firebase.exec('tag', {
-          operations: [...tagOps]
-        })
-        this.firebase.refreshUser()
-      } catch (e) {
-        this.snackbar.open(e.message, '', {duration: 5000})
-      } finally {
-        this.tags = []
-        this.close()
-        this.reset()
-        this.exec.applyTags = false
-      }
-    })
+    this.tagger.open(this.picker._selection.map(x => x.species))
   }
 
   close() {
-    this.tagger.nativeElement.close()
+    this.tagger.close()
   }
 
   reset() {
     this.picker.reset()
   }
 
-  remove(tag: string): void {
-    const index = this.tags.indexOf(tag);
-
-    if (index >= 0) {
-      this.tags.splice(index, 1);
+  async tagAdd() {
+    const tagName = prompt("Name this tag")
+    try {
+      await this.firebase.exec('tag_manage', {
+        tags: [tagName],
+        action: 'PUSH'
+      })
+      this.snackbar.open(`Tag '${tagName}' added`, '', {duration: 5000})
+      this.firebase.refreshUser()
+    } catch (e) {
+      this.snackbar.open(e, '', {duration: 5000})
     }
   }
 
-  add(event: MatChipInputEvent): void {
-    const value = (event.value || '').trim();
-
-    // Add our tag
-    if (value) {
-      this.tags.push(value);
+  async tagRename(index) {
+    const tagName = prompt("Rename this tag", this.customTags[index])
+    try {
+      await this.firebase.exec('tag_manage', {
+        tags: [tagName],
+        index,
+        action: 'UPDATE'
+      })
+      this.snackbar.open(`Tag '${tagName}' renamed`, '', {duration: 5000})
+      this.firebase.refreshUser()
+    } catch (e) {
+      this.snackbar.open(e, '', {duration: 5000})
     }
-
-    // Clear the input value
-    event.chipInput!.clear();
-
-    this.tagCtrl.setValue(null);
   }
 
-  selected(event: MatAutocompleteSelectedEvent): void {
-    this.tags.push(event.option.viewValue);
-    this.tagInput.nativeElement.value = '';
-    this.tagCtrl.setValue(null);
-  }
-
-  private _filter(value: string): string[] {
-    const filterValue = value.toLowerCase();
-
-    return DEFAULT_TAGS.filter(tag => tag.toLowerCase().includes(filterValue));
+  async tagRemove(tagName) {
+    try {
+      await this.firebase.exec('tag_manage', {
+        tags: [tagName],
+        action: 'REMOVE'
+      })
+      this.snackbar.open(`Tag '${tagName}' removed`, '', {duration: 5000})
+      this.firebase.refreshUser()
+    } catch (e) {
+      this.snackbar.open(e, '', {duration: 5000})
+    }
   }
 }

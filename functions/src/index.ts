@@ -84,6 +84,7 @@ exports.throw = pokemon.throw
 export const release = pokemon.release
 export const swarm_vote = pokemon.swarm_vote
 export const tag = pokemon.tag
+export const tag_manage = pokemon.tag_manage
 
 const daycare = require('./day-care')
 exports.daycare = daycare.daycare

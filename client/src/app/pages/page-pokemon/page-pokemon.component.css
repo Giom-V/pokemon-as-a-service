@@ -6,3 +6,7 @@
 mat-slide-toggle {
   margin-right: 16px;
 }
+
+li.tag {
+  display: block;
+}

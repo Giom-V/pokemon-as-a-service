@@ -51,43 +51,41 @@
   <br>
 </collapsible-card>
 
-<dialog #tagger>
-  <h2>Tag {{this.selection.length}} Pokémon (ALPHA)</h2>
-  <small>
-    Currently you cannot create tags. You can only use the following:
-    FAVORITE, BUDDY, BATTLE, RELEASE, TRADE, BREED.
-  </small>
-  <br>
-  <mat-form-field appearance="fill">
-    <mat-label>Set Default Tags</mat-label>
-    <mat-chip-list #tagList aria-label="Tag selection">
-      <mat-chip
-        *ngFor="let tag of tags"
-        (removed)="remove(tag)">
+<dialog-tag #tagger>
+</dialog-tag>
+
+<collapsible-card *ngIf="enableTag">
+  <span title>Your Custom Tags (Alpha)</span>
+  <p>
+    By default there are 6 custom tags you can assign to a Pokémon:
+    <strong>BREED</strong>, <strong>TRADE</strong>, <strong>RELEASE</strong>,
+    <strong>BATTLE</strong>, <strong>BUDDY</strong>, <strong>FAVORITE</strong>
+  </p>
+  <p>
+    You can create and manage custom tags here.
+  </p>
+  <ul>
+    <li class="tag" *ngFor="tag of customTags; index as i">
+      <mat-chip>
+        <mat-icon>label</mat-icon>
         {{tag}}
-        <button matChipRemove>
+        <button matChipRemove (click)="tagRemove(tag)">
           <mat-icon>cancel</mat-icon>
         </button>
+        <button matChipRemove (click)="tagRename(i)">
+          <mat-icon>edit</mat-icon>
+        </button>
       </mat-chip>
-      <input
-        placeholder="New tag..."
-        #tagInput
-        [formControl]="tagCtrl"
-        [matAutocomplete]="auto"
-        [matChipInputFor]="tagList"
-        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-        (matChipInputTokenEnd)="add($event)">
-    </mat-chip-list>
-    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
-      <mat-option *ngFor="let tag of filteredTags | async" [value]="tag">
-        {{tag}}
-      </mat-option>
-    </mat-autocomplete>
-  </mat-form-field>
-  <br><br>
-  <button mat-button (click)="applyTags(true)" [disabled]="exec.applyTags">Set Tags</button>
-  <br>
-  <button mat-button (click)="clearTags()" [disabled]="exec.applyTags">Clear Tags</button>
-  <br>
-  <button mat-button (click)="close()">Nevermind</button>
-</dialog>
+    </li>
+    <li class="tag">
+      <mat-chip>
+        <mat-icon>label</mat-icon>
+        Add New
+        <button matChipRemove (click)="tagAdd()">
+          <mat-icon>add_circle</mat-icon>
+        </button>
+      </mat-chip>
+    </li>
+  </ul>
+</collapsible-card>
+

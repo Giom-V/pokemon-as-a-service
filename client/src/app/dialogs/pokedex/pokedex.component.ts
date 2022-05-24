@@ -1,4 +1,4 @@
-import { OnChanges } from '@angular/core';
+import { OnChanges, ViewChild } from '@angular/core';
 import {Component, Inject, Input, NgModule} from '@angular/core';
 import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
 import { SpritePokemonComponent } from 'src/app/ui/sprite-pokemon/sprite-pokemon.component';
@@ -15,6 +15,7 @@ import { ManagerService } from '../manager.service';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { OnInit } from '@angular/core';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE } from '../../../../../shared/src/quests';
+import { TagComponent } from '../tag/tag.component';
 
 export interface PokedexData {
   badge: PokemonId
@@ -26,6 +27,7 @@ export interface PokedexData {
   styleUrls: ['./pokedex.component.css']
 })
 export class PokedexDialog implements OnInit {
+  @ViewChild('tagger') tagger?: TagComponent
   badge?: Badge
   pokemon?: PokemonDoc
   eggGroup: string[]
@@ -177,14 +179,12 @@ export class PokedexDialog implements OnInit {
 
     this.firebase.subscribeUser(user => {
       const {pokemon} = user
-      this.badge.personality.shiny = false
-      this.badge.personality.gender = ''
-      this.badge.personality.variant = undefined
-      this.badge.personality.form = undefined
       const badgeSet: Set<PokemonId> = new Set(Object.keys(pokemon) as PokemonId[])
       this.caughtForms = []
+      // Need to find the simplest form, but then reconvert that to a canonical badge
+      const simple = Badge.fromLegacy(this.badge.toSimple()).toString()
       badgeSet.forEach(setId => {
-        const {match} = Badge.match(this.badge.toString(), [setId], MATCH_REQS)
+        const {match} = Badge.match(simple, [setId], MATCH_REQS)
         if (match) {
           this.caughtForms!.push(setId)
         }
@@ -194,6 +194,10 @@ export class PokedexDialog implements OnInit {
 
   close() {
     this.dialogs.closePokedex()
+  }
+
+  openTagModal() {
+    this.tagger.open([this.badge.toString()])
   }
 
   async removeTag(tagName: string) {

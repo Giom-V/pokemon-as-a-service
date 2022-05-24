@@ -635,6 +635,9 @@ export const fcm_manage = functions.https.onCall(async (data: FcmManageParams, c
           fcm: [token]
         })
       }
+    } else {
+      throw new functions.https.HttpsError('failed-precondition',
+        'No action found for', action)
     }
   })
   return 'OK'

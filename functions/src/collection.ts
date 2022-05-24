@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, DEFAULT_TAGS, Tag } from '../../shared/src/badge3';
+import { Badge, DEFAULT_TAGS, Tag, toTags } from '../../shared/src/badge3';
 import * as Utils from './utils';
 import * as Sprite from '../../shared/src/sprites';
 import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate } from './encounter'
@@ -299,7 +299,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
       })()
       // 5% chance to get a hold item
       const simpleSelection = badge.toSimple()
-      if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE) {
+      if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE && !holdItem) {
         const itemSelect = HOLD_ITEMS_5[simpleSelection]
         if (Array.isArray(itemSelect)) {
           holdItem = Utils.randomItem(itemSelect)
@@ -308,7 +308,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
         }
       }
       // 15% chance to get a hold item
-      if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON) {
+      if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON && !holdItem) {
         holdItem = HOLD_ITEMS_15[simpleSelection]!
       }
 
@@ -724,24 +724,51 @@ export const tag = functions.https.onCall(async (data: TagParams, context) => {
         const isCustomTag = !DEFAULT_TAGS.includes(tag as Tag)
         if (op.shouldTag) {
           if (isCustomTag) {
-            throw new functions.https.HttpsError('failed-precondition',
-              'You cannot use a custom tag at this time.')
-          }
-          if (!badge.defaultTags) {
-            badge.defaultTags = [tag as Tag]
+            const tagIndex = user.customTags?.indexOf(tag)
+            if (tagIndex === undefined ||tagIndex === -1) {
+              throw new functions.https.HttpsError('failed-precondition',
+                `Tag ${tag} is not a real tag`)
+            }
+            if (!badge.tags) {
+              badge.tags = [tagIndex]
+            } else {
+              badge.tags.push(tagIndex)
+            }
           } else {
-            badge.defaultTags.push(tag as Tag)
+            if (!badge.defaultTags) {
+              badge.defaultTags = [tag as Tag]
+            } else {
+              badge.defaultTags.push(tag as Tag)
+            }
           }
         } else {
-          const index = badge.defaultTags?.indexOf(tag as Tag)
-          if (index === undefined || index === -1) {
-            throw new functions.https.HttpsError('failed-precondition',
-              'You cannot use remove an untagged tag.')
-          }
-          if (!badge.defaultTags) {
-            badge.defaultTags = []
+          if (isCustomTag) {
+            const tagIndex = user.customTags?.indexOf(tag)
+            if (tagIndex === undefined || tagIndex === -1) {
+              throw new functions.https.HttpsError('failed-precondition',
+                `Tag ${tag} is not a real tag`)
+            }
+            const badgeTagIndex = badge.tags?.indexOf(tagIndex)
+            if (badgeTagIndex === undefined || badgeTagIndex === -1) {
+              throw new functions.https.HttpsError('failed-precondition',
+                'You cannot use remove an untagged tag.')
+            }
+            if (!badge.tags) {
+              badge.tags = []
+            } else {
+              badge.tags.splice(badgeTagIndex, 1)
+            }
           } else {
-            badge.defaultTags.splice(index, 1)
+            const index = badge.defaultTags?.indexOf(tag as Tag)
+            if (index === undefined || index === -1) {
+              throw new functions.https.HttpsError('failed-precondition',
+                'You cannot use remove an untagged tag.')
+            }
+            if (!badge.defaultTags) {
+              badge.defaultTags = []
+            } else {
+              badge.defaultTags.splice(index, 1)
+            }
           }
         }
       }
@@ -756,4 +783,68 @@ export const tag = functions.https.onCall(async (data: TagParams, context) => {
   })
 
   return 'Tags are implemented'
+})
+
+interface TagManageParams {
+  /**
+   * A list of tags. They need to either all exist or not at all. Otherwise
+   * there may be some problems.
+   */
+  tags: string[]
+  /**
+   * For a given `action`, complete the given action.
+   * * `PUSH` - Add `tag` entries to bottom of `user.customTags`
+   * * `UPDATE` - Replace `tag` entries starting at `index`
+   * * `REMOVE` - Delete `tag` entries with the provided names.
+   */
+  action: 'PUSH' | 'UPDATE' | 'REMOVE'
+  /**
+   * For `action == UPDATE`, provide the index to update the existing tag.
+   */
+  index?: number
+}
+
+export const tag_manage = functions.https.onCall(async (data: TagManageParams, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
+  const {uid} = context.auth!
+  const {tags, action, index} = data
+  await db.runTransaction(async t => {
+    const ref = db.collection('users').doc(uid)
+    const userDoc = await t.get<Users.Doc>(ref._raw)
+    const user = userDoc.data()
+    if (!user.customTags) {
+      user.customTags = []
+    }
+
+    if (action === 'PUSH') {
+      user.customTags.push(...tags)
+    } else if (action === 'UPDATE') {
+      if (!index) {
+        throw new functions.https.HttpsError('out-of-range',
+          'No index was provided to update')
+      }
+      for (let i = 0; i < tags.length; i++) {
+        user.customTags[i + index] = tags[i]
+      }
+    } else if (action === 'REMOVE') {
+      for (const tag of tags) {
+        const tagIndex = user.customTags.indexOf(tag)
+        if (tagIndex === -1) {
+          throw new functions.https.HttpsError('invalid-argument',
+            `No existing tag found: '${tag}'`)
+        }
+        user.customTags.splice(tagIndex, 1)
+      }
+    } else {
+      throw new functions.https.HttpsError('failed-precondition',
+        'No action found for', action)
+    }
+
+    t.update(ref._raw, {
+      customTags: user.customTags
+    })
+  })
+  return 'OK'
 })

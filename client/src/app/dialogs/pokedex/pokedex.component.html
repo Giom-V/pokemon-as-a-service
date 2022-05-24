@@ -21,14 +21,16 @@
     <mat-tab label="Summary">
       <sprite-item item="{{badge.personality.pokeball}}"></sprite-item>
       {{caughtLocation}}
-      <!-- TODO: Use a chip element -->
-      <!-- TODO: Remove tags this way -->
       <mat-chip *ngFor="let tag of tags" class="tag" (removed)="removeTag(tag)">
         <mat-icon>label</mat-icon>
         {{tag}}
         <button matChipRemove>
           <mat-icon>cancel</mat-icon>
         </button>
+      </mat-chip>
+      <mat-chip *ngIf="!tags.length" class="tag button" role="button" (click)="openTagModal()">
+        <mat-icon>label</mat-icon>
+        Add Tag
       </mat-chip>
       <br>
 
@@ -317,3 +319,5 @@
 <ul mat-dialog-actions>
   <button mat-button cdkFocusInitial (click)="close()">Close</button>
 </ul>
+
+<dialog-tag #tagger></dialog-tag>

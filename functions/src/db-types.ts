@@ -203,6 +203,13 @@ export namespace Users {
      * @see https://firebase.google.com/docs/cloud-messaging/js/client
      */
     fcm?: string[]
+    /**
+     * A list of custom labels to tag Pokemon. Behind the scenes the Pokemon
+     * will have tags corresponding to the index value. This array provides
+     * the user-friendly labels. Due to the way these are defined, you cannot
+     * have any more than 64 labels.
+     */
+    customTags: string[]
   }
 }
 

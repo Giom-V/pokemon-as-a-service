@@ -63,3 +63,7 @@ sprite-item.method {
 .tag {
   float: right;
 }
+
+.tag.button {
+  cursor: pointer;
+}
