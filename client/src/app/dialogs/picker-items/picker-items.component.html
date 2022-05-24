@@ -20,10 +20,10 @@
   </div>
   <br><br>
   <mat-chip (removed)="reset()" *ngIf="_selection.length">
+    {{selectedLabel}}
     <button matChipRemove>
       <mat-icon>cancel</mat-icon>
     </button>
-    <span>{{selectedLabel}}</span>
   </mat-chip>
   <br><br>
   <button mat-button (click)="close()" *ngIf="!_selection.length">

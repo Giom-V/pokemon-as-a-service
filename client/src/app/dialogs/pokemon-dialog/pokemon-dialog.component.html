@@ -21,7 +21,7 @@
           <sprite-pokemon *ngFor="let i of array(entry[1]); index as n"
             (click)="handle(entry[0], n)"
             badge="{{entry[0]}}" class="{{spriteClass(entry[0], n)}}"
-            (mouseover)="hover(entry[0])" (mouseout)="unhover()">
+            (mouseover)="hover(entry[0])">
           </sprite-pokemon>
         </span>
         <mat-paginator #paginator [length]="count"
@@ -50,10 +50,10 @@
     </tr>
   </table>
   <mat-chip (removed)="reset()" *ngIf="_selection.length">
+    {{selectedLabel}}
     <button matChipRemove>
       <mat-icon>cancel</mat-icon>
     </button>
-    <span>{{selectedLabel}}</span>
   </mat-chip>
   <br>
   <button mat-button raised (click)="close()" *ngIf="!_selection.length">Cancel</button>

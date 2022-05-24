@@ -1,7 +1,8 @@
 <button mat-button (click)="open()">
   <span *ngIf="mode === 'buy'">Buy...</span>
   <span *ngIf="mode === 'sell'">Sell...</span>
-  <sprite-item item="{{item}}"></sprite-item>
+  <sprite-item item="{{item}}" role="presentation" aria-hidden="true">
+  </sprite-item>
   {{label}}
 </button>
 

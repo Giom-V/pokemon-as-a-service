@@ -9,12 +9,10 @@ import * as Sprite from '../../../../../shared/src/sprites'
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { ItemId } from '../../../../../shared/src/type-item';
 import { Availability, DirectMap, ItemAvailability } from '../../../../../shared/src/items-availablity';
-import { Badge, MATCH_FILTER, MATCH_GTS, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_FILTER } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ElementRef } from '@angular/core';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
-
-// TODO: Use items
 
 declare var window;
 

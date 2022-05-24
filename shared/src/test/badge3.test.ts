@@ -1,9 +1,9 @@
 import test from 'ava'
-import { MATCH_SIMPLE } from '../badge3'
+import { MATCH_SIMPLE, MATCH_REQS } from '../badge3'
 import * as B from '../badge3'
 import {Badge, Pokemon} from '../badge3'
 import { toBase16 } from '../baseconv'
-import { BadgeId, PokemonGender, PokemonId } from '../pokemon/types'
+import { PokemonId } from '../pokemon/types'
 import { LocationId } from '../type-location'
 import * as P from '../type-pokemon'
 
@@ -218,5 +218,10 @@ test('Badge.match (simple)', t => {
     t.false(match)
     t.falsy(result)
   }
+})
+
+test('Badge.match (predicates)', t => {
+  const {match} = Badge.match('o#4L_4', ['o#Yf_4', '6#Yf_4', 'n#Yf_4'], B.MATCH_FILTER)
+  t.true(match, 'Shiny Arbok does not fit requirement for Arbok')
 })
 

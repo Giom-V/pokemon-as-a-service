@@ -5,7 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_FILTER, MATCH_REQS } from '../../../../../shared/src/badge3';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -93,9 +93,11 @@ export class PageMovetutorComponent implements AfterViewInit {
     this.tm = tm
     const move = tm.substring(3) as MoveId
     const eligible = getEligiblePokemonForMove(move, false)
+    console.log(move, eligible)
     const filter = eligible.filter.map(bid => Badge.fromLegacy(bid).toString())
+    console.log(filter)
     this.pokemon.usePredicate(x =>
-      Badge.match(x, filter, MATCH_REQS).match
+      Badge.match(x, filter, MATCH_FILTER).match
     )
     this.pokemon.open()
   }

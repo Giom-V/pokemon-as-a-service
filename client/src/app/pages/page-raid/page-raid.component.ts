@@ -560,7 +560,7 @@ export class PageRaidComponent implements OnInit {
         await this.firebase.exec('raid_select', {
           raidId: this.raidId,
           ready: this.playerIsReady,
-          item: this.items._selection[0].item ?? null,
+          item: this.items._selection?.[0]?.item ?? null,
           species: this.pokemon._selection[0].species
         })
       } catch (e: any) {
