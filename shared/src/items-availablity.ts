@@ -1512,7 +1512,6 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
       return {badge, items}
     }
   },
-  /*
   zygardecell: {
     isValid: (user) => (user.items.zygardecell ?? 0) >= 10,
     exchange: (user) => {
@@ -1532,5 +1531,4 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
       return {badge, items}
     }
   },
-  */
 }
