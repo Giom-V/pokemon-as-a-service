@@ -36,10 +36,10 @@
       Plant Here
     </button>
     <button mat-button (click)="harvest(i)" *ngIf="plot.ready" [disabled]="plot.exec">
-      <sprite-item item="{{plot.berry}}"></sprite-item>
+      <img src="{{getBerrySprite(plot)}}" alt="{{getBerryInfo(plot)}}" title="{{getBerryInfo(plot)}}" />
     </button>
     <div *ngIf="!plot.ready && !plot.empty">
-      <img src="{{getBerrySprite(plot)}}" />
+      <img src="{{getBerrySprite(plot)}}" alt="{{getBerryInfo(plot)}}" title="{{getBerryInfo(plot)}}" />
       <br>
       <button mat-button (click)="fertilize(i)" *ngIf="plot.canFertilize" [disabled]="plot.exec">
         Add Fertilizer

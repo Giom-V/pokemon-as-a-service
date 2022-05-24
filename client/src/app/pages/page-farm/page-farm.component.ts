@@ -32,6 +32,10 @@ interface Harvest {
   pkmnLabel?: string
 }
 
+const dancing: BerryId[] = [
+  'aguav', 'apicot', 'aspear', 'babiri', 'belue',
+]
+
 @Component({
   selector: 'app-page-farm',
   templateUrl: './page-farm.component.html',
@@ -80,18 +84,37 @@ export class PageFarmComponent implements OnInit {
       return '/images/sprites/farm/AllTreeSeedIII.png'
     } else if (age < 24) {
       return '/images/sprites/farm/AllTreeSprout.png'
-    } else if (age < 36 && plot.berry === 'aguav') {
+    } else if (age < 36 && dancing.includes(plot.berry)) {
       // Use TreeTaller
       return `/images/sprites/farm/${plot.berry}TreeTaller.png`
-    } else if (!plot.ready && plot.berry === 'aguav') {
+    } else if (!plot.ready && dancing.includes(plot.berry)) {
       // Use TreeBloom
       return `/images/sprites/farm/${plot.berry}TreeBloom.png`
     }
     // Use TreeBerry
-    if (plot.berry === 'aguav') {
+    if (dancing.includes(plot.berry)) {
       return `/images/sprites/farm/${plot.berry}TreeBerry.png`
     }
     return Sprite.item(plot.berry)
+  }
+
+  /**
+   * @param plot Berry plot
+   * @returns Appropriate alt text
+   */
+  getBerryInfo(plot: Plot) {
+    // First determine age in hours
+    const age = (Date.now() - plot.planted) / 1000 / 60 / 60
+    if (age < 12) {
+      return `The ${plot.berry} seed has been planted.`
+    } else if (age < 24) {
+      return `There is something sprouting from the earth where you planted the ${plot.berry}.`
+    } else if (age < 36) {
+      return `The ${plot.berry} plant is coming up.`
+    } else if (!plot.ready) {
+      return `The ${plot.berry} is starting to bloom.`
+    }
+    return `The ${plot.berry} has produced berries!`
   }
 
   async expand() {
