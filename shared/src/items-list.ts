@@ -2523,6 +2523,8 @@ const ITEMS_MEGA: ItemList = {
   mawileite: genMegaStone(P.Mawile),
   medichamite: genMegaStone(P.Medicham),
   manectricite: genMegaStone(P.Manectric),
+  sharpedoite: genMegaStone(P.Sharpedo),
+  cameruptite: genMegaStone(P.Camerupt),
   banetteite: genMegaStone(P.Banette),
   absolite: genMegaStone(P.Absol),
   glalieite: genMegaStone(P.Glalie),

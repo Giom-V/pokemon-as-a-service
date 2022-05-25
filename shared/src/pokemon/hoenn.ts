@@ -1759,6 +1759,10 @@ export const hoennBuilder = {
       ['Surf', 'Snarl', 'Uproar', 'Screech']
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 140, defense: 70, spAttack: 110, spDefense: 65, speed: 105,
+      move: ['Liquidation', 'Night Slash']
+    }
   }),
   'potw-320': ensurePkmnBuilder({
     species: 'Wailmer',
@@ -1856,6 +1860,10 @@ export const hoennBuilder = {
       ['Earthquake', 'Rock Slide', 'Sandstorm'],
     ],
     shiny: 'WILD',
+    mega: {
+      attack: 120, defense: 100, spAttack: 145, spDefense: 105, speed: 20,
+      move: ['Flamethrower', 'Earth Power'],
+    },
   }),
   'potw-324': ensurePkmnBuilder({
     species: 'Torkoal',
@@ -3402,6 +3410,10 @@ export const hoennBuilder = {
     novelMoves: [['Blizzard', 'Signal Beam', 'Hail',],
       ['Muddy Water', 'Sheer Cold', 'Thunder', 'Rain Dance'],
     ],
+    mega: {
+      attack: 150, defense: 90, spAttack: 180, spDefense: 160, speed: 90,
+      move: ['Origin Pulse']
+    }
   }),
   'potw-383': ensurePkmnBuilder({
     species: 'Groudon',
@@ -3424,7 +3436,11 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Rollout', 'Solar Beam', 'Brick Break'],
       ['Eruption', 'Fissure', 'Solar Beam', 'Sunny Day'],
-    ]
+    ],
+    mega: {
+      attack: 180, defense: 160, spAttack: 150, spDefense: 90, speed: 90,
+      move: ['Precipice Blades', 'Eruption'],
+    },
   }),
   'potw-384': ensurePkmnBuilder({
      species: 'Rayquaza',
@@ -3449,6 +3465,10 @@ export const hoennBuilder = {
     novelMoves: [['Thunderbolt', 'Surf'],
       ['Extreme Speed', 'Dragon Dance'],
     ],
+    mega: {
+      attack: 180, defense: 100, spAttack: 180, spDefense: 100, speed: 115,
+      move: ['Dragon Ascent']
+    }
   }),
   'potw-385': ensurePkmnBuilder({
     species: 'Jirachi',

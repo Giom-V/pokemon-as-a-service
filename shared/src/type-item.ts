@@ -590,6 +590,8 @@ export type ItemId =
   'mawileite' |
   'medichamite' |
   'manectricite' |
+  'sharpedoite' |
+  'cameruptite' |
   'banetteite' |
   'absolite' |
   'glalieite' |
@@ -761,6 +763,8 @@ export type MegaStoneId =
   'mawileite' |
   'medichamite' |
   'manectricite' |
+  'sharpedoite' |
+  'cameruptite' |
   'banetteite' |
   'absolite' |
   'glalieite' |
@@ -973,6 +977,8 @@ export type BattleItemId =
   'mawileite' |
   'medichamite' |
   'manectricite' |
+  'sharpedoite' |
+  'cameruptite' |
   'banetteite' |
   'absolite' |
   'glalieite' |

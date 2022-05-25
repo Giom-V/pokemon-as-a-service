@@ -442,12 +442,12 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
     3: [{
       species: Potw(P.Castform, {form: 'rainy', var: 4})
     }, {
-      species: Potw(P.Rotom, {form: 'heat', var: 4})
+      species: Potw(P.Rotom, {form: 'wash', var: 4})
     }],
     4: [{
       species: Potw(P.Castform, {form: 'rainy', var: 4})
     }, {
-      species: Potw(P.Rotom, {form: 'heat', var: 4})
+      species: Potw(P.Rotom, {form: 'wash', var: 4})
     }]
   },
   Sandstorm: {
@@ -915,7 +915,9 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Blissey]: ['luckincense', 'ovalstone'],
   [P.Tyranitar]: ['chople', 'tyranitarite'],
   [P.Celebi]: ['tanga'],
+  [P.Sceptile]: ['sceptileite'],
   [P.Blaziken]: ['blazikenite'],
+  [P.Swampert]: ['swampertite'],
   [P.Beautifly]: ['charti'],
   [P.Shiftry]: ['tanga'],
   [P.Pelipper]: ['wacan'],
@@ -929,7 +931,8 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Roselia]: ['shinystone', 'roseincense'],
   [P.Illumise]: ['tanga'],
   [P.Volbeat]: ['tanga'],
-  [P.Camerupt]: ['lavacookie', 'passho'],
+  [P.Sharpedo]: ['sharpedoite'],
+  [P.Camerupt]: ['lavacookie', 'passho', 'cameruptite'],
   [P.Banette]: ['banetteite'],
   [P.Wynaut]: ['enigma'],
   [P.Absol]: ['absolite'],

@@ -1679,6 +1679,18 @@ export const Inventory: Inventory = {
       return performMegaEvolution(caster, P.Swampert)
     },
   },
+  sharpedoite: {
+    name: 'Sharpedoite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Sharpedo)
+    },
+  },
+  cameruptite: {
+    name: 'Cameruptite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Camerupt)
+    },
+  },
 }
 
 // Add in all TM/TRs
