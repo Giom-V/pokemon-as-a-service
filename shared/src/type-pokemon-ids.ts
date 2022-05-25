@@ -1331,9 +1331,9 @@ export const Greninja = 658
 // 666 potw-666
 // undefined
 // 667 potw-667
-// undefined
+export const Litleo = 667
 // 668 potw-668
-// undefined
+export const Pyroar = 668
 // 669 potw-669
 export const Flabébé = 669
 // 670 potw-670
@@ -1373,9 +1373,9 @@ export const Inkay = 686
 // 687 potw-687
 export const Malamar = 687
 // 688 potw-688
-// undefined
+export const Binacle = 688
 // 689 potw-689
-// undefined
+export const Barbaracle = 689
 // 690 potw-690
 export const Skrelp = 690
 // 691 potw-691

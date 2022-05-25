@@ -294,7 +294,7 @@ export const kalosBuilder = {
     /* ['Powder'] *//*
   ],
 
-  }),
+  }),*/
   'potw-667': ensurePkmnBuilder({
     species: 'Litleo', type1: 'Fire', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE', gender: ['male', 'female'],
@@ -330,7 +330,7 @@ export const kalosBuilder = {
       ['Noble Roar'],
     ],
 
-  }),*/
+  }),
   'potw-669': ensurePkmnBuilder({
     species: 'Flabébé', type1: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -729,7 +729,7 @@ export const kalosBuilder = {
     /* ['Topsy-Turvy'], */
   ],
 
-  }),/*
+  }),
   'potw-688': ensurePkmnBuilder({
     species: 'Binacle', type1: 'Rock', type2: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -769,7 +769,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),*/
+  }),
   'potw-690': ensurePkmnBuilder({
     species: 'Skrelp', type1: 'Poison', type2: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',

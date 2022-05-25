@@ -340,6 +340,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Froakie, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
   list.push(...addIf(P.Espurr, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
   list.push(...addIf(P.Honedge, {gate: CATCH_CHARM_BW, item: ['gengarite']}, p))
+  list.push(...addIf(P.Litleo, {gate: CATCH_CHARM_BW, item: ['cameruptite']}, p))
+  list.push(...addIf(P.Binacle, {gate: CATCH_CHARM_BW, item: ['sharpedoite']}, p))
   list.push(...addIf(Potw(P.Flabébé, {form: 'blue'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location.flower === 'blue'}, p))
   list.push(...addIf(Potw(P.Flabébé, {form: 'orange'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location.flower === 'orange'}, p))
   list.push(...addIf(Potw(P.Flabébé, {form: 'red'}), {gate: CATCH_CHARM_BW, item: ['gardevoirite'], terrain: 'Gardens', other: p.location.flower === 'red'}, p))
@@ -815,6 +817,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Gogoat, {gate: CATCH_CHARM_BW, item: ['houndoomite']}, p))
   list.push(...addIf(P.Avalugg, {gate: CATCH_CHARM_BW, item: ['abomasnowite']}, p))
   list.push(...addIf(P.Sliggoo, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))
+  list.push(...addIf(P.Pyroar, {gate: CATCH_CHARM_BW, item: ['cameruptite']}, p))
+  list.push(...addIf(P.Barbaracle, {gate: CATCH_CHARM_BW, item: ['sharpedoite']}, p))
 
 
   return {
