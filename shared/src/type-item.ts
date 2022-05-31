@@ -520,6 +520,7 @@ export type ItemId =
   'tr-Odor Sleuth' |
   'tr-Miracle Eye' |
   'tr-Laser Focus' |
+  'berrypouch' |
   'brokenmicrowave' |
   'brokenfan' |
   'brokenfridge' |

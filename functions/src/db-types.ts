@@ -209,7 +209,7 @@ export namespace Users {
      * the user-friendly labels. Due to the way these are defined, you cannot
      * have any more than 64 labels.
      */
-    customTags: string[]
+    customTags?: string[]
   }
 }
 
