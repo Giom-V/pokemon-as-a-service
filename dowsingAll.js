@@ -11,19 +11,19 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '95wsLLgKuZq9yu2lFxv2', // potw-encounter-grass          potw-079
-  'Afqg8MD8g4Zkc5dBLgWp', // potw-item-whiteapricorn          fastball
-  'EMBgukjgvaqD3ZZTHCBl', // potw-encounter-headbutt          potw-204
-  'Foy5WaeYuLIURKW1PUQx', // potw-encounter-fishing          potw-339
-  'Hdak4bF2JQEL1230vpxa', // potw-encounter-honey          potw-190
-  'L64TFjpjZvcjjnkXlEFV', // potw-encounter-surfing          potw-072
-  'Nm5OQfXKUgkNv3OIspxn', // potw-npc-radio          undefined
-  'S2vJYokKitbzCMlMOcJB', // potw-location-cave          potw-303
-  'cYSUsNkAqznS8Zt3EZyf', // potw-encounter-rocksmash          potw-222
-  'f2wfsKeIbQpXaikwUXIU', // potw-npc-haircutbros          undefined
-  'nKBpAAsiVKESfzsQAvpt', // potw-encounter-egg          undefined
-  'unown-potw-196', // undefined          undefined
-  'xE7dsCTojxDtrXDXQ3Pq', // potw-item-pokeball          pokeball
+  '4QDrCqPeWMKSSZlzduuz', // potw-encounter-fishing          potw-456
+  '7yeMIdT0SrES7I77UU18', // potw-npc-haircutbros          undefined
+  'AdT9RWzP8OmSkjB043RA', // potw-item-greenapricorn          friendball
+  'BeAmoCrNCPwtaWmxs9SM', // potw-encounter-egg          undefined
+  'GVmpW8EdGJ7kjL4Ao3wy', // potw-encounter-honey          potw-214
+  'eVvt5YAyMt3ntSza9jmS', // potw-npc-radio          undefined
+  'j3769711kAhg12vs4NYE', // potw-encounter-surfing          potw-073
+  'nQTpymuhkGVglzRVdmU6', // potw-encounter-rocksmash          potw-524
+  'rLtSPIBLBPbsaG38D7oO', // potw-item-pokeball          pokeball
+  'tKLZUPeN9RDfOBZpKA5A', // potw-encounter-grass          potw-081
+  'ulRemrbZEHTO6lJP7z3e', // potw-location-cave          potw-527
+  'unown-potw-197', // undefined          undefined
+  'x7fFC9UMzQNf4H8FL4dq', // potw-encounter-headbutt          potw-214
 ];
 
 const APRICORN_BLACK = {
@@ -299,7 +299,7 @@ const DOWSE_RADIO = () => ({
   sprite: Sprite.quest('potw-npc-radio'),
 })
 
-const DOWSE_ITEM = (seed) => {
+const DOWSE_STEVEN = (seed) => {
   const options = [
     'leafstone',
     'firestone',
@@ -329,19 +329,20 @@ const DOWSE_MAGNETTRAIN = (seed) => {
     'potw-123', // Scyther
     'potw-137', // Porygon
   ]
-  const encounter = encounters[seed % options.length]
+  const encounter = encounters[seed % encounters.length]
   const items = [
     'kingsrock', //
     'metalcoat', //
     'dragonscale', //
     'upgrade', //
   ]
-  const item = items[seed % options.length]
+  const item = items[seed % items.length]
   return {
     id: '7374486060144787457',
     badge: 'potw-npc-steven',
     description: 'It is the champion, Steven Stone!',
     sprite: Sprite.quest('potw-npc-steven'),
+    magnet: true,
     encounter,
     item,
   }
@@ -435,7 +436,7 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 197
+const seed = 198
 
 const active = [
   DOWSE_GRASS('potw-081'), // Magnetic personality
@@ -448,9 +449,10 @@ const active = [
   DOWSE_HONEY(seed),
   DOWSE_POKEBALL(),
   DOWSE_APRICORN(seed),
-  // DOWSE_MAGNETTRAIN(seed),
+  DOWSE_MAGNETTRAIN(seed),
   DOWSE_HAIRCUTBROS(),
   DOWSE_RADIO(),
+  DOWSE_STEVEN(seed),
 ];
 
 const shuffle = [

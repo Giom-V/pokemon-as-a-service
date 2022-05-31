@@ -4,7 +4,8 @@
   top: 0;
   width: 100vw;
   height: 100vh;
-  background-color: var(--card-background-color);
+  /* background-color: var(--card-background-color); */
+  background: linear-gradient(0.25turn, var(--type-fairy), var(--card-background-color), var(--type-dark));
   font-size: 40pt;
   z-index: 9999;
   text-align: center;
@@ -30,6 +31,7 @@
   width: 48px;
   height: 48px;
   border: none;
+  margin-top: 24px;
 }
 
 :host #bar {
@@ -42,25 +44,39 @@
 }
 
 h1 {
-  margin-top: 100px;
-  margin-bottom: 80px;
+  margin-top: 140px;
+  margin-bottom: 100px;
   font-size: 72pt;
 }
 
 h3 {
-  font-size: 10pt;
+  font-size: 12pt;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+h3.tip {
+  position: fixed;
+  bottom: 100px;
+  width: 100vw;
 }
 
 @media (max-width: 600px) {
   h1 {
     font-size: 27pt;
+    margin-top: 100px;
+    margin-bottom: 80px;
   }
   img.main {
     height: 90px;
     width: 90px;
   }
+  img.small {
+    margin-top: 0px;
+  }
   h3 {
     padding-left: 32px;
     padding-right: 32px;
+    font-size: 10pt;
   }
 }

@@ -1,13 +1,13 @@
-<div #splash>
+<div #splash class="container">
   <div id="bar"></div>
   <h1>Pokémon of the Week</h1>
-  <img class='main fairy' src='/images/sprites/pokemon/potw-707.png'>
-  <img class='main fighting' src='/images/sprites/pokemon/potw-701.png'>
-  <img class='main fairy' src='/images/sprites/pokemon/potw-702.png'>
+  <img class='main fairy' src='/images/sprites/pokemon/potw-716.png'>
+  <img class='main dragon' src='/images/sprites/pokemon/potw-718-fifty.png'>
+  <img class='main dark' src='/images/sprites/pokemon/potw-717.png'>
   <br>
-  <img class='small' src='/images/sprites/items/potw-item-lucarioite.png'>
-  <img class='small' src='/images/sprites/items/potw-item-friendsafaripass.png'>
-  <img class='small' src='/images/sprites/items/potw-item-garchompite.png'>
+  <img class='small' src='/images/sprites/items/potw-item-blueorb.png'>
+  <img class='small' src='/images/sprites/items/potw-item-zygardecube.png'>
+  <img class='small' src='/images/sprites/items/potw-item-redorb.png'>
   <br>
   <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
     Login to Start
@@ -15,7 +15,7 @@
   <h3>
     {{appVersion}}
   </h3>
-  <h3>
+  <h3 class="tip">
     <strong>Did you know?</strong>
     <br>
     <span id="tip">{{selectedTip}}</span>
