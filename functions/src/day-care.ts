@@ -150,10 +150,10 @@ export const daycare = functions.https.onCall(async (data: DaycareParams, contex
     throw new functions.https.HttpsError('not-found',
       'No data was provided')
   }
-  if (!Array.isArray(data)) {
+  if (!Array.isArray(data.species)) {
     console.error(`Getting bad data type sent by ${context.auth!.uid}`)
     throw new functions.https.HttpsError('invalid-argument',
-      'No array of data is being passed')
+      'No array of data.species is being passed')
   }
   const {isPrivate} = data
   const species = data.species.map(x =>
