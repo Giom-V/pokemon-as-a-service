@@ -26,12 +26,14 @@ import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map'
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
 import { ITEMS } from '../../../../shared/src/items-list';
 import { MatDrawerMode } from '@angular/material/sidenav';
+import { Globe } from '../../../../shared/src/locations-list';
 
 interface Gate {
   kanto: boolean
   johto: boolean
   hoenn: boolean
   sinnoh: boolean
+  farm: boolean
   bank: boolean
   eggs: boolean
   raids: boolean
@@ -60,6 +62,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     johto: false,
     hoenn: false,
     sinnoh: false,
+    farm: false,
     bank: false,
     eggs: false,
     raids: false,
@@ -95,6 +98,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     window['ENCOUNTER_MAP'] = ENCOUNTER_MAP
     window['ITEMS'] = ITEMS
     window['FriendSafariMap'] = FriendSafariMap
+    window['Globe'] = Globe
     window['bosses'] = {
       regionBoss: regionBoss,
       terrainBoss: terrainBoss,
@@ -110,6 +114,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.gate.johto = user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
         this.gate.hoenn = user.hiddenItemsFound.includes(CATCH_CHARM_RSE)
         this.gate.sinnoh = user.hiddenItemsFound.includes(CATCH_CHARM_DPPT)
+        this.gate.farm = user.items['berrypouch'] > 0 || this.gate.sinnoh
         this.gate.bank = user.items['pokemonboxlink'] > 0
         this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
