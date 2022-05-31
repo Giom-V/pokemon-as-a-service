@@ -274,7 +274,7 @@ function getBadgeNumber(badge: string): number {
 function insertIntoSet(sets: PokedexSet, badge: string) {
   const id = getBadgeNumber(badge)
   for (const region of regions) {
-    if (id <= region.range[1] && sets[region.key]) {
+    if (id >= region.range[0] && id <= region.range[1] && sets[region.key]) {
       sets[region.key].add(id)
     } else if (!sets[region.key]) {
       console.error('Cannot add to set', region.key, badge)
@@ -530,7 +530,8 @@ export const user_adventurelog_clear = functions.https.onCall(async (data, conte
 export const user_location = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {location} = data
-  if (!!Globe[location] || !Globe[location].label) {
+  if (!Globe[location] || !Globe[location].label) {
+    console.error(`404 - ${location}`)
     throw new functions.https.HttpsError('not-found',
       `I don't know where ${location} is. Did you find it on a map?`)
   }
