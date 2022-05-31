@@ -20,7 +20,7 @@ export function sendNotification(user: Users.Doc, details: Notification) {
       notification: {
         title: details.title,
         tag: details.category,
-        icon: details.icon,
+        icon: `https://pokemon-of-the-week.firebaseapp.com/${details.icon}`,
         body: details.body,
       }
     })
