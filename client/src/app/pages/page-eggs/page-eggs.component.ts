@@ -5,6 +5,7 @@ import * as Sprite from '../../../../../shared/src/sprites'
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import {Users} from '../../../../../shared/src/server-types'
 import { Badge } from '../../../../../shared/src/badge3';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
 
@@ -27,7 +28,10 @@ export class PageEggsComponent implements OnInit {
   hatchLabel: string = ''
   hatchStatus: 'before' | 'after' = 'before'
 
-  constructor(private firebase: FirebaseService) {}
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) {}
 
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
@@ -98,12 +102,16 @@ export class PageEggsComponent implements OnInit {
     console.log('Hatching', key)
     this.dialog!.nativeElement.showModal()
     this.hatchStatus = 'before'
-    const res = await this.firebase.exec('hatch', {key})
-    const species = res.data.species
-    this.hatchStatus = 'after'
-    this.hatchSpecies = Badge.fromLegacy(species).toString()
-    this.hatchLabel = Pkmn.get(species)!.species
-    await this.firebase.refreshUser()
+    try {
+      const res = await this.firebase.exec('hatch', {key})
+      const species = res.data.species
+      this.hatchStatus = 'after'
+      this.hatchSpecies = Badge.fromLegacy(species).toString()
+      this.hatchLabel = Pkmn.get(species)!.species
+      await this.firebase.refreshUser()
+    } catch (e) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
   close() {

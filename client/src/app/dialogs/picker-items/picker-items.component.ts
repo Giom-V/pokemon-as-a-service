@@ -51,7 +51,7 @@ export class DialogItemsComponent implements OnInit {
     key: 'battle',
     label: 'Battle',
   }, {
-    key: 'berries',
+    key: 'berry',
     label: 'Berries',
   }, {
     key: 'fertilizer',
