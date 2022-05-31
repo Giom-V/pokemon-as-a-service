@@ -11,6 +11,7 @@ import { Badge } from "./badge3"
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
 export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
+export const BERRYPOUCH = 'BERRYGLADTOMEETYOU'
 export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
 export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
@@ -129,6 +130,13 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['A weird tree stands in your way. Looks like it needs water.'],
   quest: L.Squirtbottle,
 }, {
+  docId: BERRYPOUCH,
+  badge: 'potw-item-berrypouch',
+  title: 'Nearly Harvest Season',
+  hint: ['You want to try out some gardening in your spare time.'],
+  quest: L.BerryPouch,
+  item: 'berrypouch',
+}, {
   docId: POKEDOLL,
   badge: 'potw-item-pokedoll',
   title: 'Finding a Lost Doll',
@@ -138,7 +146,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   docId: POKEDOLL,
   badge: 'potw-item-pass',
   title: 'Magnet Train Pass',
-  hint: ['Someone will have to give you the Magnet Train Pass.'],
+  hint: ['Someone will have to give you the Magnet Train Pass. Perhaps they may give it as a reward for finding something.'],
 }, {
   docId: DEVONSCOPE,
   badge: 'potw-item-devonscope',

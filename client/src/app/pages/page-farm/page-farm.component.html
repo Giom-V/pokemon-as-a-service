@@ -50,7 +50,7 @@
 </div>
 
 <dialog #dialog>
-  <h1>You plucked some {{harvestRes?.label}} Berries</h1>
+  <h1>{{harvestRes?.label}} Harvest</h1>
   <p>
     You received {{harvestRes?.yield}} {{harvestRes?.label}} berries from the plot.
   </p>
@@ -63,7 +63,7 @@
   <p *ngIf="harvestRes?.pkmn">
     <br><br>
     A wild {{harvestRes?.pkmnLabel}} was attracted to the berries. After seeing
-    seeing you, it appears to be filled with excitement. It decies to stay
+    seeing you, it appears to be filled with excitement. It decides to stay
     with you.
     <br><br>
     <sprite-pokemon badge="{{harvestRes?.pkmn}}"></sprite-pokemon>

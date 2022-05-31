@@ -2255,6 +2255,12 @@ const ITEMS_TRS: ItemList = {
 }
 
 const ITEMS_KEY: ItemList = {
+  berrypouch: {
+    label: 'Berry Pouch', category: 'key',
+    description: 'A small bag to store berry seeds to plant.',
+    battle: false, daycare: false,
+    buy: 0, sell: 0,
+  },
   brokenmicrowave: {
     label: 'Broken Microwave', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',

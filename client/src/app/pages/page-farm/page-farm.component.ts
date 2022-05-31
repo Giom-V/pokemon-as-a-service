@@ -34,6 +34,10 @@ interface Harvest {
 
 const dancing: BerryId[] = [
   'aguav', 'apicot', 'aspear', 'babiri', 'belue',
+  'bluk', 'charti', 'cheri', 'chesto', 'chilan',
+  'chople', 'coba', 'colbur', 'cornn', 'cutsap',
+  'durin', 'enigma', 'figy', 'ganlon', 'grepa',
+  'haban', 'hondew', 'iapapa', 'jaboca', 'kasib',
 ]
 
 @Component({
@@ -78,18 +82,20 @@ export class PageFarmComponent implements OnInit {
   }
 
   getBerrySprite(plot: Plot) {
-    // First determine age in hours
-    const age = (Date.now() - plot.planted) / 1000 / 60 / 60
-    if (age < 12) {
-      return '/images/sprites/farm/AllTreeSeedIII.png'
-    } else if (age < 24) {
-      return '/images/sprites/farm/AllTreeSprout.png'
-    } else if (age < 36 && dancing.includes(plot.berry)) {
-      // Use TreeTaller
-      return `/images/sprites/farm/${plot.berry}TreeTaller.png`
-    } else if (!plot.ready && dancing.includes(plot.berry)) {
-      // Use TreeBloom
-      return `/images/sprites/farm/${plot.berry}TreeBloom.png`
+    if (!plot.ready) {
+      // First determine age in hours
+      const age = (Date.now() - plot.planted) / 1000 / 60 / 60
+      if (age < 12) {
+        return '/images/sprites/farm/AllTreeSeedIII.png'
+      } else if (age < 24) {
+        return '/images/sprites/farm/AllTreeSprout.png'
+      } else if (age < 36 && dancing.includes(plot.berry)) {
+        // Use TreeTaller
+        return `/images/sprites/farm/${plot.berry}TreeTaller.png`
+      } else if (!plot.ready && dancing.includes(plot.berry)) {
+        // Use TreeBloom
+        return `/images/sprites/farm/${plot.berry}TreeBloom.png`
+      }
     }
     // Use TreeBerry
     if (dancing.includes(plot.berry)) {
@@ -103,16 +109,18 @@ export class PageFarmComponent implements OnInit {
    * @returns Appropriate alt text
    */
   getBerryInfo(plot: Plot) {
-    // First determine age in hours
-    const age = (Date.now() - plot.planted) / 1000 / 60 / 60
-    if (age < 12) {
-      return `The ${plot.berry} seed has been planted.`
-    } else if (age < 24) {
-      return `There is something sprouting from the earth where you planted the ${plot.berry}.`
-    } else if (age < 36) {
-      return `The ${plot.berry} plant is coming up.`
-    } else if (!plot.ready) {
-      return `The ${plot.berry} is starting to bloom.`
+    if (!plot.ready) {
+      // First determine age in hours
+      const age = (Date.now() - plot.planted) / 1000 / 60 / 60
+      if (age < 12) {
+        return `The ${plot.berry} seed has been planted.`
+      } else if (age < 24) {
+        return `There is something sprouting from the earth where you planted the ${plot.berry}.`
+      } else if (age < 36) {
+        return `The ${plot.berry} plant is coming up.`
+      } else if (!plot.ready) {
+        return `The ${plot.berry} is starting to bloom.`
+      }
     }
     return `The ${plot.berry} has produced berries!`
   }

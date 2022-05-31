@@ -214,6 +214,30 @@ export const Squirtbottle: LegendaryQuest = {
   }]
 }
 
+export const BerryPouch: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4'), // Squirtbottle quest
+    msg: 'You will need something to water with'
+  }, {
+    completed: requirePotw(P.Bulbasaur),
+    msg: 'Have you seen this Pokémon? It has a giant bulb on its back!'
+  }, {
+    completed: requireItem('oran'),
+    msg: 'There are many berries that can be planted. This one looks large and blue.',
+  }, {
+    completed: ({pokemon}) => {
+      const map = Object.entries(pokemon)
+      .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes('Rototiller'))
+      .map(([_, value]) => value)
+      if (map.length) {
+        return map.reduce((prev, curr) => prev + curr) > 1
+      }
+      return false
+    },
+    msg: 'You need a Pokémon that can TILL the soil.'
+  }]
+}
+
 /**
  * Quest to complete to get a transit pass.
  */
@@ -385,6 +409,9 @@ export const FriendSafari: LegendaryQuest = {
     completed: requirePotw([P.Nidoran_F, P.Nidoran_M, P.Doduo, P.Exeggcute, P.Rhyhorn, P.Chansey, P.Tangela, P.Kangaskhan, P.Scyther, P.Pinsir, P.Tauros, P.Dratini]),
     msg: 'Have you visited the Safari Zone from Kanto? There are many Pokémon there.'
   }, {
+    completed: (r) => { return r.id !== '' },
+    msg: 'User ID should be valid in this context.'
+  }, {
     completed: (r) => { return requirePotw([...FriendSafariMap[r.id]])(r) },
     msg: 'Have you visited the Friend Safari from Kalos? There are some Pokémon you will find there.'
   }]
@@ -399,7 +426,7 @@ export const SootSack: LegendaryQuest = {
       const map = Object.entries(pokemon)
       .filter(([key, _]) => new Badge(key).id === I.Spinda)
       .map(([_, value]) => value)
-      if (map) {
+      if (map.length) {
         return map.reduce((prev, curr) => prev + curr) > 12
       }
       return false
@@ -463,7 +490,7 @@ export const UnownReport: LegendaryQuest = {
       const map = Object.entries(pokemon)
       .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes('Hidden Power'))
       .map(([_, value]) => value)
-      if (map) {
+      if (map.length) {
         return map.reduce((prev, curr) => prev + curr) > 26 // Sans punctuation
       }
       return false
@@ -1778,7 +1805,7 @@ export const ZygardeCell: LegendaryQuest = {
 
 export const Diancie: LegendaryQuest = {
   hints: [{
-    completed: requireItem('soot', 1000), // Is this too high?
+    completed: requireItem('soot', 300), // Is this too high?
     msg: 'Before you can collect diamonds, you need to start with dirt.',
   }, {
     completed: () => false,
@@ -1787,7 +1814,7 @@ export const Diancie: LegendaryQuest = {
     completed: requirePotw([
       // P.Aromatisse,
       // P.Slurpuff,
-      // P.Barbaracle,
+      P.Barbaracle,
       // P.Sylveon
     ]),
     msg: 'There are a number of Fairy and Rock-type Pokémon from the Kalos region.'
@@ -1801,8 +1828,15 @@ export const Diancie: LegendaryQuest = {
     completed: requirePotw(Potw(P.Furfrou, {form: 'deputante'})),
     msg: "This one's haircut makes it look quite deputable."
   }, {
-    completed: requireItem([]),
-    msg: 'TODO'
+    completed: requireItem([
+      'venusaurite', 'charizarditex', 'charizarditey', 'blastoiseite',
+      'alakazamite', 'gengarite', 'banetteite', 'pinsirite', 'heracrossite',
+      'gardevoirite', 'ampharosite', 'manectricite', 'scizorite', 'mawileite',
+      'aggronite', 'gyaradosite', 'aerodactylite', 'tyranitarite', 'absolite',
+      'houndoomite', 'blazikenite', 'lucarioite', 'medichamite', 'garchompite',
+      'mewtwoitex', 'mewtwoitey', 'abomasnowite', 'kangaskhanite',
+    ]),
+    msg: 'Have you mastered Mega Evolution in the Kalos region?'
   }, {
     completed: requireItem('tm-Power-Up Punch'),
     msg: 'Placeholder'
@@ -1874,10 +1908,15 @@ export const PrisonBottle: LegendaryQuest = {
 
 export const Volcanion: LegendaryQuest = {
   hints: [{
-    completed: () => false,
+    completed: requirePotw([
+      P.Greninja, P.Barbaracle, P.Dragalge, /* P.Clawitzer */
+    ]),
     msg: 'There are many Water-type Pokémon that live near the coasts of Kalos.'
   }, {
-    completed: () => false,
+    completed: requirePotw([
+      P.Delphox, /* P.Talonflame */
+      Potw(P.Pyroar, {gender: 'female'}), Potw(P.Pyroar, {gender: 'male'}),
+    ]),
     msg: 'There are many Fire-type Pokémon that live in the warm inlands of Kalos.'
   }, {
     completed: requirePotw(P.Goodra),
@@ -1886,14 +1925,21 @@ export const Volcanion: LegendaryQuest = {
     completed: requirePotw(Potw(P.Florges, {form: 'white'})),
     msg: 'Have you seen this Pokémon? It has an eggshell white coloration that smells like a flower!'
   }, {
-    completed: () => false,
-    msg: "This one's haircut isn't spectacular, but it's just dandy."
+    completed: requirePotw(Potw(P.Furfrou, {form: 'dandy'})),
+    msg: "This one's haircut isn't spectacular, but it's quite dandy."
   }, {
-    completed: () => false,
+    completed: requirePotw(Potw(P.Furfrou, {form: 'lareine'})),
     msg: "This one's haircut is quite French."
   }, {
-    completed: requireItem([]),
-    msg: 'TODO'
+    completed: requireItem([
+      'venusaurite', 'charizarditex', 'charizarditey', 'blastoiseite',
+      'alakazamite', 'gengarite', 'banetteite', 'pinsirite', 'heracrossite',
+      'gardevoirite', 'ampharosite', 'manectricite', 'scizorite', 'mawileite',
+      'aggronite', 'gyaradosite', 'aerodactylite', 'tyranitarite', 'absolite',
+      'houndoomite', 'blazikenite', 'lucarioite', 'medichamite', 'garchompite',
+      'mewtwoitex', 'mewtwoitey', 'abomasnowite', 'kangaskhanite',
+    ]),
+    msg: 'Have you mastered Mega Evolution?'
   }, {
     completed: requireItem('tm-Psyshock'),
     msg: 'Placeholder'

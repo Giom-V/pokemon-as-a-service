@@ -47,6 +47,17 @@ test('Check all items', t => {
   })
 })
 
+test('Verify dancing berry sprites', t => {
+  const items = Object.entries(ITEMS)
+  const suffixes = ['TreeTaller', 'TreeBloom', 'TreeBerry']
+  items.forEach(([key, item]) => {
+    if (item.category !== 'berry') return
+    suffixes.forEach(suffix => {
+      t.true(fs.existsSync(`../images/sprites/farm/${key}${suffix}.png`), `Cannot find sprite ${key}${suffix}.png`)
+    })
+  })
+})
+
 test('Check all Pkmn', t => {
   const pkmn = Object.entries(datastore)
   pkmn.forEach(([key, p]) => {
