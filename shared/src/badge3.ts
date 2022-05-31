@@ -156,6 +156,7 @@ export function toDefaultTags(tagStr: string) {
 }
 
 export function fromDefaultTags(tagArr: Tag[]) {
+  if (tagArr.length === 0) return ''
   let defaultTags = 0
   if (tagArr.includes('BREED'))    defaultTags += 32
   if (tagArr.includes('TRADE'))    defaultTags += 16
@@ -394,6 +395,9 @@ export class Badge {
       defaultTags64 = fromDefaultTags(this.defaultTags)
     }
     let tags64 = ''
+    if (this.tags && defaultTags64 == '') {
+      defaultTags64 = '0'
+    }
     if (this.tags) {
       tags64 = fromTags(this.tags)
     }

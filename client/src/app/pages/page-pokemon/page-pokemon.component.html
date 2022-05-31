@@ -65,7 +65,7 @@
     You can create and manage custom tags here.
   </p>
   <ul>
-    <li class="tag" *ngFor="tag of customTags; index as i">
+    <li class="tag" *ngFor="let tag of customTags; index as i">
       <mat-chip>
         <mat-icon>label</mat-icon>
         {{tag}}

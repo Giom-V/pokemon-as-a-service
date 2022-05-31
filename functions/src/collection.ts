@@ -140,7 +140,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokémon ${pokeball} is invalid`);
   }
-  const {selectedPokemon, holdItem} = await db.runTransaction(async (transaction) => {
+  const {selectedPokemon, badge, holdItem} = await db.runTransaction(async (transaction) => {
     const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
@@ -251,7 +251,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
         badge.personality.gender = Utils.randomItem(dbPkmn.gender)
       }
       badge.personality.pokeball = pokeball
-      badge.personality.location = user.location
+      badge.personality.location = locationId || user.location
       // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
       // But for Pokemon like Spinda, they should have forms.
       if (!badge.personality.form && dbPkmn.forms) {
@@ -334,9 +334,9 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
 
       // Souvenirs logic
       if (user.lastLocations && !holdItem) {
-        if (!user.lastLocations.includes(user.location)) {
+        if (!user.lastLocations.includes(locationId || user.location)) {
           // Update user locations
-          user.lastLocations.unshift(user.location)
+          user.lastLocations.unshift(locationId || user.location)
           user.lastLocations.splice(4, user.lastLocations.length) // Trim size
           // Roll for souvenirs
           const getSouvenir = Math.random() < 0.2 // 20% chance to get souvenir if nothing else.
@@ -355,7 +355,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
           }
         }
       } else if (!user.lastLocations) {
-        user.lastLocations = [user.location || 'US-MTV']
+        user.lastLocations = [locationId || user.location || 'US-MTV']
       }
       
       // Add to bag
@@ -409,7 +409,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
   // }
 
   return {
-    html, pokedex, selectedPokemon, duplicates, holdItem
+    html, pokedex, selectedPokemon, duplicates, holdItem, badge
   }
 })
 
@@ -454,6 +454,14 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
   if (now.getMinutes() < 5) {
     throw new functions.https.HttpsError('unavailable',
       'Please try this again at 5 minutes past the hour.')
+  }
+  if (data.pokemon && data.pokemon.length === 0) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'No pokemon provided')
+  }
+  if (data.operations && data.operations.length === 0) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'No operations provided')
   }
 
   const receivedItems = await db.runTransaction(async (t) => {
@@ -821,7 +829,7 @@ export const tag_manage = functions.https.onCall(async (data: TagManageParams, c
     if (action === 'PUSH') {
       user.customTags.push(...tags)
     } else if (action === 'UPDATE') {
-      if (!index) {
+      if (index === undefined || index < 0) {
         throw new functions.https.HttpsError('out-of-range',
           'No index was provided to update')
       }

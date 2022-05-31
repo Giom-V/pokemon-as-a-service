@@ -84,6 +84,7 @@ export class PagePokemonComponent {
 
   async tagAdd() {
     const tagName = prompt("Name this tag")
+    if (tagName === null) return
     try {
       await this.firebase.exec('tag_manage', {
         tags: [tagName],
@@ -98,6 +99,7 @@ export class PagePokemonComponent {
 
   async tagRename(index) {
     const tagName = prompt("Rename this tag", this.customTags[index])
+    if (tagName === null) return
     try {
       await this.firebase.exec('tag_manage', {
         tags: [tagName],

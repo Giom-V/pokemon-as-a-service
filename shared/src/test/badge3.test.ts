@@ -135,6 +135,13 @@ test('Tags I/O', t => {
   t.deepEqual(B.fromTags([2, 10, 62, 39]), /*x*/'2a_D', 'Encode example 1')
 })
 
+test('Tag string', t => {
+  const bulb = '1#Yf_4'
+  const badge = new Badge(bulb)
+  badge.tags = [2, 10]
+  t.is(badge.toString(), '1#Yf_4#02a')
+})
+
 test('toLabel', t => {
   const basculin = new Badge(B.Pokemon(BASCULIN, {
     pokeball: 'repeatball',
