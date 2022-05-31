@@ -1617,7 +1617,7 @@ export const sinnohBuilder = {
       ['Bite'],
       ['Body Slam', 'Belly Drum'],
       ['Outrage', 'Skull Bash', 'Yawn'],
-      // Hold Back, Happy Hour
+      ['Hold Back', 'Bulldoze', 'Happy Hour'],
     ],
   }),
   'potw-447': ensurePkmnBuilder({

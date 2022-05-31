@@ -11,7 +11,7 @@ import { Users } from './server-types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Bellossom, P.Vileplume
+  P.Meowstic,
 ]
 
 export interface RaidBoss {
@@ -194,75 +194,71 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Potw(P.Treecko, {var: 4}),
+    species: Potw(P.Chespin, {var: 1}),
   }, {
-    species: Potw(P.Torchic, {var: 4})
+    species: Potw(P.Fennekin, {var: 1})
   }, {
-    species: Potw(P.Mudkip, {var: 4})
+    species: Potw(P.Froakie, {var: 1})
   }, {
-    species: Potw(P.Tyrogue, {var: 1})
+    species: Potw(P.Pidgey, {var: 4})
   }, {
-    species: Potw(P.Lileep, {var: 4})
+    species: Potw(P.Tirtouga, {var: 4})
   }, {
-    species: Potw(P.Anorith, {var: 4})
+    species: Potw(P.Archen, {var: 4})
   }],
   /* 2-Star */
   [{
-    species: Potw(P.Grovyle, {var: 4})
+    species: Potw(P.Quilladin, {var: 1})
   }, {
-    species: Potw(P.Combusken, {var: 4})
+    species: Potw(P.Braixen, {var: 1})
   }, {
-    species: Potw(P.Marshtomp, {var: 4})
+    species: Potw(P.Frogadier, {var: 1})
   }, {
-    species: Potw(P.Lileep, {var: 4})
+    species: Potw(P.Tirtouga, {var: 4})
   }, {
-    species: Potw(P.Anorith, {var: 4})
+    species: Potw(P.Archen, {var: 4})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'h'})
+    species: Potw(P.Spinda, {var: 2, form: 'i'})
   }, {
-    species: Potw(P.Hitmonchan, {var: 1}),
-  }, {
-    species: Potw(P.Hitmonlee, {var: 1}),
-  }],
+    species: Potw(P.Pidgeotto, {var: 4}),
+  }, ],
   /* 3-Star */
   [{
-    species: Potw(P.Sceptile, {var: 4})
+    species: Potw(P.Chesnaught, {var: 1})
   }, {
-    species: Potw(P.Blaziken, {var: 4})
+    species: Potw(P.Delphox, {var: 1})
   }, {
-    species: Potw(P.Swampert, {var: 4})
+    species: Potw(P.Greninja, {var: 1})
   }, {
-    species: Potw(P.Cradily, {var: 4})
+    species: Potw(P.Carracosta, {var: 4})
   }, {
-    species: Potw(P.Armaldo, {var: 4})
+    species: Potw(P.Archeops, {var: 4})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'h'})
+    species: Potw(P.Spinda, {var: 2, form: 'i'})
   }, {
-    species: Potw(P.Magmar, {var: 4})
+    species: Potw(P.Linoone, {var: 4})
   }, {
-    species: Potw(P.Lampent, {var: 4})
+    species: Potw(P.Bibarel, {var: 4})
   }],
   /* 4-Star */
   [{
-    species: Potw(P.Chandelure, {var: 4}),
+    species: Potw(P.Crobat, {var: 4}),
   }, {
-    species: Potw(P.Arcanine, {var: 4})
+    species: Potw(P.Exploud, {var: 4})
   }, {
-    species: Potw(P.Rapidash, {var: 4})
+    species: Potw(P.Snorlax, {var: 4})
   }, {
-    species: Potw(P.Darmanitan, {form: 'zen', var: 4})
-  }, {
-    species: Potw(P.Darmanitan, {var: 4})
+    species: Potw(P.Florges, {form: 'white', var: 1})
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Porygon_Z, {var: 4}),
+    species: Potw(P.Haxorus, {var: 4}),
   }, {
-    species: Potw(P.Magmortar, {var: 4}),
+    species: Potw(P.Aegislash, {var: 1}),
   }, {
-    species: Potw(P.Simisear, {var: 4}),
+    species: Potw(P.Meowstic, {var: 1}),
   }, {
-    species: Potw(P.Volcarona, {var: 4}),
+    species: Potw(P.Pangoro, {var: 1}),
   }, /*{
     species: Potw(P.Cresselia, {var: 1}),
     condition: captureCresselia
@@ -289,24 +285,22 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Potw(P.Squirtle, {var: 1}),
+    species: Potw(P.Bulbasaur, {var: 1}),
   }, {
-    species: Potw(P.Totodile, {var: 1}),
+    species: Potw(P.Chikorita, {var: 1}),
   }, {
-    species: Potw(P.Mudkip, {var: 1}),
+    species: Potw(P.Treecko, {var: 1}),
   }, {
-    species: Potw(P.Piplup, {var: 1}),
+    species: Potw(P.Turtwig, {var: 1}),
   }, {
-    species: Potw(P.Oshawott, {var: 1}),
+    species: Potw(P.Snivy, {var: 1}),
   }, {
-    species: Potw(P.Riolu, {var: 1}),
+    species: Potw(P.Chespin, {var: 1}),
   }, {
-    species: Potw(P.Mantyke, {var: 1}),
+    species: Potw(P.Wynaut, {var: 1}),
   }, {
-    species: Potw(P.Chingling, {var: 1}),
-  }, {
-    species: Potw(P.Budew, {var: 1}),
-  }],
+    species: Potw(P.Azurill, {var: 1}),
+  }, ],
   /* 8-Star */
   [
     ...Object.values(regionBoss)[0][3],
@@ -320,23 +314,23 @@ export const standardBosses: RaidBoss[][] = [
   ],
   /* 9-Star */
   [{
-    species: Potw(P.Omastar, {var: 2})
+    species: Potw(P.Omastar, {var: 3})
   }, {
-    species: Potw(P.Kabutops, {var: 2})
+    species: Potw(P.Kabutops, {var: 3})
   }, {
-    species: Potw(P.Aerodactyl, {var: 2})
+    species: Potw(P.Aerodactyl, {var: 3})
   }, {
-    species: Potw(P.Cradily, {var: 2})
+    species: Potw(P.Cradily, {var: 3})
   }, {
-    species: Potw(P.Armaldo, {var: 2})
+    species: Potw(P.Armaldo, {var: 3})
   }, {
-    species: Potw(P.Rampardos, {var: 2})
+    species: Potw(P.Rampardos, {var: 3})
   }, {
-    species: Potw(P.Bastiodon, {var: 2})
+    species: Potw(P.Bastiodon, {var: 3})
   }, {
-    species: Potw(P.Carracosta, {var: 2})
+    species: Potw(P.Carracosta, {var: 3})
   }, {
-    species: Potw(P.Archeops, {var: 2})
+    species: Potw(P.Archeops, {var: 3})
   }],
   /* 10-Star */
   [{
@@ -377,6 +371,30 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'Cresselia only appears during the crescent moon.'
       }]
     }
+  }, {
+    species: Potw(P.Raikou, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Thunderstorm',
+        msg: 'Raikou only appears in thunderstorms.'
+      }]
+    },
+  }, {
+    species: Potw(P.Entei, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Heat Wave',
+        msg: 'Entei only appears in heat waves.'
+      }]
+    },
+  }, {
+    species: Potw(P.Suicune, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Rain',
+        msg: 'Suicune only appears in heavy rains.'
+      }]
+    },
   }],
 ]
 
@@ -384,18 +402,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Croagunk, {var: 1})
+      species: Potw(P.Caterpie, {var: 1})
     }],
     2: [{
-      species: Potw(P.Croagunk, {var: 1})
+      species: Potw(P.Metapod, {var: 1})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Skorupi, {var: 1})
+      species: Potw(P.Weedle, {var: 1})
     }],
     2: [{
-      species: Potw(P.Skorupi, {var: 1})
+      species: Potw(P.Kakuna, {var: 1})
     }]
   }
 }

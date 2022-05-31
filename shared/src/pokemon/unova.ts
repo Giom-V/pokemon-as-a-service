@@ -678,7 +678,7 @@ export const unovaBuilder = {
   }),
   'potw-525': ensurePkmnBuilder({
     species: 'Boldore', type1: 'Rock',
-    tiers: [], shiny: 'WILD',
+    tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-524', eggGroup: ['Mineral'], levelTo: 'potw-526',
     pokedex: `When it overflows with power, the orange crystal on its body glows. It looks for underground water in caves.`,
     hp: 70, attack: 105, defense: 105, spAttack: 50, spDefense: 40, speed: 20,
@@ -699,7 +699,7 @@ export const unovaBuilder = {
   'potw-526': ensurePkmnBuilder({
     species: 'Gigalith', type1: 'Rock',
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'], shiny: 'WILD',
-    eggBase: 'potw-524', eggGroup: ['Mineral'],
+    eggBase: 'potw-524', eggGroup: ['Mineral'], release: 'ultraball',
     pokedex: `Compressing the energy from its internal core lets it fire off an attack capable of blowing away a mountain.`,
     hp: 85, attack: 135, defense: 130, spAttack: 60, spDefense: 70, speed: 25,
     move: ['Stone Edge'],
@@ -1587,6 +1587,7 @@ export const unovaBuilder = {
       ['Body Slam', 'Shell Smash'],
       ['Icy Wind', 'Iron Defense'],
       ['Zen Headbutt', 'Rain Dance'],
+      ['Surf', 'Bulldoze', 'Wide Guard'],
     ],
   }),
   'potw-565': ensurePkmnBuilder({
@@ -1609,6 +1610,7 @@ export const unovaBuilder = {
       ['Body Slam', 'Shell Smash'],
       ['Ice Beam', 'Iron Defense'],
       ['Zen Headbutt', 'Rain Dance'],
+      ['Surf', 'Rock Slide', 'Earthquake', 'Wide Guard'],
     ],
   }),
   'potw-566': ensurePkmnBuilder({
@@ -1633,6 +1635,7 @@ export const unovaBuilder = {
       ['Dragon Claw', 'Scary Face'],
       ['Smack Down', 'Bulldoze', 'Quick Guard'],
       ['Zen Headbutt', 'Switcheroo'],
+      ['Bulldoze', 'Rock Slide', 'Roost']
     ],
   }),
   'potw-567': ensurePkmnBuilder({
@@ -1656,6 +1659,7 @@ export const unovaBuilder = {
       ['Dragon Claw', 'Scary Face'],
       ['Head Smash', 'Earthquake', 'Quick Guard'],
       ['Zen Headbutt', 'Switcheroo'],
+      ['Heat Wave', 'Roost'],
     ],
   }),
   'potw-568': ensurePkmnBuilder({
@@ -2591,6 +2595,7 @@ export const unovaBuilder = {
       ['Dragon Claw', 'Slash', 'Swords Dance'],
       ['Razor Wind', 'Poison Jab', 'Scary Face'],
       ['Outrage', 'Reversal', 'Dragon Dance'],
+      ['Bulldoze', 'Hone Claws'],
     ],
   }),
   'potw-611': ensurePkmnBuilder({
@@ -2613,6 +2618,7 @@ export const unovaBuilder = {
       ['Dragon Claw', 'Slash', 'Swords Dance'],
       ['Razor Wind', 'Poison Jab', 'Scary Face'],
       ['Outrage', 'Reversal', 'Dragon Dance'],
+      ['Outrage', 'Bulldoze', 'Rock Slide', 'Hone Claws'],
     ],
   }),
   'potw-612': ensurePkmnBuilder({
@@ -2621,7 +2627,7 @@ export const unovaBuilder = {
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
     pokedex: `They are kind but can be relentless when defending territory. They challenge foes with tusks that can cut steel.`,
     hp: 76, attack: 147, defense: 90, spAttack: 60, spDefense: 70, speed: 97,
-    move: ['Outrage'],
+    move: ['Dragon Rush'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
       'Rock Tomb', 'Shock Wave', 'Facade', 'Aerial Ace', 'Rock Slide', 
@@ -2635,6 +2641,7 @@ export const unovaBuilder = {
       ['Rock Slide', 'Iron Tail', 'Swords Dance'],
       ['Razor Wind', 'Poison Jab', 'Scary Face'],
       ['Outrage', 'Reversal', 'Dragon Dance'],
+      ['Earthquake', 'Rock Slide', 'Hone Claws'],
     ],
   }),
   'potw-613': ensurePkmnBuilder({

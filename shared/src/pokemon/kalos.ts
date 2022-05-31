@@ -17,6 +17,9 @@ export const kalosBuilder = {
       'Defense Curl', 'Bulk Up', 'Iron Defense', 'Sunny Day', 'Swords Dance', 
       'Reflect', 'Belly Drum', 'Endeavor', 'Attract', 'Substitute', 
       'Leech Seed', 'Quick Guard', 'Work Up', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rollout', 'Leech Seed'],
     ]
   }),
   'potw-651': ensurePkmnBuilder({
@@ -35,6 +38,9 @@ export const kalosBuilder = {
       'Defense Curl', 'Bulk Up', 'Iron Defense', 'Sunny Day', 'Swords Dance', 
       'Reflect', 'Belly Drum', 'Endeavor', 'Attract', 'Substitute', 
       'Leech Seed', 'Hone Claws', 'Quick Guard', 'Work Up', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rollout', 'Leech Seed'],
     ]
   }),
   'potw-652': ensurePkmnBuilder({
@@ -55,7 +61,7 @@ export const kalosBuilder = {
       'Hone Claws', 'Quick Guard', 'Work Up', 'Confide', 
     ],
     novelMoves: [[],
-      // ['Spiky Shield'],
+      ['Stone Edge', 'Spiky Shield'],
     ],
   }),
   'potw-653': ensurePkmnBuilder({
@@ -72,7 +78,10 @@ export const kalosBuilder = {
       'Swagger', 'Hypnosis', 'Will-O-Wisp', 'Sunny Day', 'Rain Dance', 
       'Light Screen', 'Safeguard', 'Embargo', 'Wish', 'Attract', 
       'Substitute', 'Magic Room', 'Work Up', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Fire Spin', 'Psyshock', 'Lucky Chant'],
+    ],
   }),
   'potw-654': ensurePkmnBuilder({
     species: 'Braixen', type1: 'Fire', 
@@ -89,7 +98,10 @@ export const kalosBuilder = {
       'Will-O-Wisp', 'Sunny Day', 'Rain Dance', 'Light Screen', 'Safeguard', 
       'Embargo', 'Wish', 'Attract', 'Substitute', 'Wonder Room', 
       'Magic Room', 'Work Up', 'Telekinesis', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Psyshock', 'Lucky Chant'],
+    ],
   }),
   'potw-655': ensurePkmnBuilder({
     species: 'Delphox', type1: 'Fire', type2: 'Psychic', 
@@ -107,7 +119,10 @@ export const kalosBuilder = {
       'Safeguard', 'Embargo', 'Switcheroo', 'Trick Room', 'Wish', 
       'Attract', 'Substitute', 'Wonder Room', 'Magic Room', 'Work Up', 
       'Telekinesis', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Thunder', 'Lucky Chant'],
+    ],
   }),
   'potw-656': ensurePkmnBuilder({
     species: 'Froakie', type1: 'Water', 
@@ -123,6 +138,9 @@ export const kalosBuilder = {
       'Surf', 'Protect', 'Swagger', 'Mud Sport', 'Rain Dance', 
       'Quick Attack', 'Attract', 'Substitute', 'Work Up', 'Confide', 
       
+    ],
+    novelMoves: [[],
+      ['Lick', 'Smokescreen'],
     ]
   }),
   'potw-657': ensurePkmnBuilder({
@@ -139,8 +157,10 @@ export const kalosBuilder = {
     'Dark Pulse', 'Secret Power', 'Surf', 'Protect', 'Swagger', 
     'Mud Sport', 'Rain Dance', 'Quick Attack', 'Attract', 'Substitute', 
     'Work Up', 'Confide', 
-  ]
-
+    ],
+    novelMoves: [[],
+      ['Ice Beam', 'Smokescreen'],
+    ],
   }),
   'potw-658': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
@@ -156,7 +176,10 @@ export const kalosBuilder = {
       'Surf', 'Protect', 'Swagger', 'Mud Sport', 'Hydro Cannon', 
       'Rain Dance', 'Haze', 'Quick Attack', 'Attract', 'Substitute', 
       'Work Up', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Blizzard', 'Smokescreen',]
+    ],
   }),/*
   'potw-659': ensurePkmnBuilder({
     species: 'Bunnelby', type1: 'Normal', 
@@ -345,7 +368,10 @@ export const kalosBuilder = {
     'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Calm Mind', 
     'Sunny Day', 'Rain Dance', 'Safeguard', 'Wish', 'Endeavor', 
     'Attract', 'Captivate', 'Substitute', 'Confide', 
-  ]
+  ],
+  novelMoves: [[],
+    ['Magical Leaf', 'Aromatherapy'],
+  ],
 
   }),
   'potw-670': ensurePkmnBuilder({
@@ -362,7 +388,10 @@ export const kalosBuilder = {
     'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Calm Mind', 
     'Sunny Day', 'Rain Dance', 'Safeguard', 'Wish', 'Endeavor', 
     'Attract', 'Captivate', 'Substitute', 'Confide', 
-  ]
+  ],
+  novelMoves: [[],
+    ['Petal Blizzard', 'Aromatherapy'],
+  ],
 
   }),
   /* Defined as separate because it cannot evolve */
@@ -379,7 +408,10 @@ export const kalosBuilder = {
     'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Calm Mind', 
     'Sunny Day', 'Rain Dance', 'Safeguard', 'Wish', 'Endeavor', 
     'Attract', 'Captivate', 'Substitute', 'Confide', 
-  ]
+  ],
+  novelMoves: [[],
+    ['Petal Dance', 'Aromatherapy'],
+  ],
 
   }),
   'potw-671': ensurePkmnBuilder({
@@ -396,8 +428,10 @@ export const kalosBuilder = {
     'Swagger', 'Calm Mind', 'Defog', 'Sunny Day', 'Rain Dance', 
     'Light Screen', 'Safeguard', 'Wish', 'Endeavor', 'Attract', 
     'Captivate', 'Substitute', 'Confide', 
-  ]
-
+  ],
+  novelMoves: [[],
+    ['Petal Dance', 'Aromatherapy'],
+  ],
   }),
   'potw-672': ensurePkmnBuilder({
     species: 'Skiddo', type1: 'Grass', 
@@ -449,7 +483,10 @@ export const kalosBuilder = {
     'Swagger', 'Bulk Up', 'Sunny Day', 'Rain Dance', 'Knock Off', 
     'Swords Dance', 'Endeavor', 'Attract', 'Substitute', 'Quick Guard', 
     'Work Up', 'Confide', 
-  ]
+  ],
+  novelMoves: [[],
+    ['Vital Throw', 'Crunch', 'Work Up'],
+  ],
 
   }),
   'potw-675': ensurePkmnBuilder({
@@ -468,8 +505,10 @@ export const kalosBuilder = {
     'Sunny Day', 'Rain Dance', 'Knock Off', 'Swords Dance', 'Embargo', 
     'Endeavor', 'Attract', 'Substitute', 'Hone Claws', 'Quick Guard', 
     'Work Up', 'Confide', 
-  ]
-
+  ],
+  novelMoves: [[],
+    ['Hammer Arm', 'Thunder Punch', 'Taunt']
+  ],
   }),
   'potw-676': ensurePkmnBuilder({
     species: 'Furfrou', type1: 'Normal', 
@@ -503,8 +542,10 @@ export const kalosBuilder = {
     'Reflect', 'Light Screen', 'Safeguard', 'Trick Room', 'Fake Out', 
     'Attract', 'Substitute', 'Wonder Room', 'Magic Room', 'Work Up', 
     'Telekinesis', 'Confide', 
-  ]
-
+  ],
+  novelMoves: [[],
+    ['Charge Beam', 'Light Screen'],
+  ],
   }),
   'potw-678': ensurePkmnBuilder({
     species: 'Meowstic', type1: 'Psychic', 
@@ -522,8 +563,10 @@ export const kalosBuilder = {
     'Fake Out', 'Attract', 'Substitute', 'Quick Guard', 'Wonder Room', 
     'Magic Room', 'Work Up', 'Telekinesis', 'Imprison', 'Confide', 
     
-  ]
-
+  ],
+  novelMoves: [[],
+    ['Thunderbolt', 'Light Screen'],
+  ],
   }),
   'potw-679': ensurePkmnBuilder({
     species: 'Honedge', type1: 'Steel', type2: 'Ghost', 
@@ -539,8 +582,10 @@ export const kalosBuilder = {
     'Swagger', 'Iron Defense', 'Rain Dance', 'Swords Dance', 'Reflect', 
     'Power Trick', 'Attract', 'Substitute', 'Wide Guard', 'Autotomize', 
     'Confide', 
-  ]
-
+  ],
+    novelMoves: [[],
+      ['Fury Cutter', 'Autotomize'],
+    ],
   }),
   'potw-680': ensurePkmnBuilder({
     species: 'Doublade', type1: 'Steel', type2: 'Ghost', 
@@ -556,7 +601,10 @@ export const kalosBuilder = {
     'Swagger', 'Iron Defense', 'Rain Dance', 'Swords Dance', 'Reflect', 
     'Power Trick', 'Attract', 'Substitute', 'Wide Guard', 'Autotomize', 
     'Confide', 
-  ]
+  ],
+  novelMoves: [[],
+    ['Fury Cutter', 'Autotomize'],
+  ],
   }),
   'potw-681': ensurePkmnBuilder({
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
@@ -575,7 +623,7 @@ export const kalosBuilder = {
     
   ],
   novelMoves: [[],
-    // ['Sacred Sword', "King's Shield"]
+    ['Sacred Sword', "King's Shield"]
   ]
 
   }),
@@ -595,7 +643,7 @@ export const kalosBuilder = {
     
   ],
   novelMoves: [[],
-    // ['Sacred Sword', "King's Shield"]
+    ['Sacred Sword', "King's Shield"]
   ]
 
   }),
@@ -615,7 +663,7 @@ export const kalosBuilder = {
     
   ],
   novelMoves: [[],
-    // ['Sacred Sword', "King's Shield"]
+    ['Sacred Sword', "King's Shield"]
   ]
 
   }),/*

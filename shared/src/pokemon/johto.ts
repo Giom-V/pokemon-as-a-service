@@ -584,6 +584,7 @@ export const johtoBuilder = {
       ['Leech Life'],
       ['Brave Bird', 'Steel Wing', 'Haze'],
       ['Zen Headbutt', 'Supersonic'],
+      ['Air Cutter', 'Heat Wave', 'Roost'],
     ],
     "speed": 130,
     "eggBase": "potw-041",
