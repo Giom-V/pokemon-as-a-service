@@ -1512,7 +1512,7 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
       return {badge, items}
     }
   },
-  zygardecell: {
+  zygardecube: {
     isValid: (user) => (user.items.zygardecell ?? 0) >= 10,
     exchange: (user) => {
       const badge = Badge.fromLegacy(P.Zygarde)
