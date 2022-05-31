@@ -20,6 +20,7 @@ export class PageTrainerComponent implements OnInit {
   exec = {
     getForbes: false,
     closeAccount: false,
+    clearFcm: false,
   }
 
   constructor(
@@ -130,6 +131,19 @@ export class PageTrainerComponent implements OnInit {
         })
       }
     })
+  }
+
+  async clearFcm() {
+    try {
+      this.exec.clearFcm = true
+      await this.firebase.exec('fcm_manage', {
+        action: 'CLEAR'
+      })
+    } catch (e) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    } finally {
+      this.exec.clearFcm = false
+    }
   }
 
   updateTheme() {

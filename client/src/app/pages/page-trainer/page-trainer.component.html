@@ -70,6 +70,14 @@
     <mat-option value="light">Light Theme</mat-option>
     <mat-option value="dark">Dark Theme</mat-option>
   </mat-select>
+
+  <br><br>
+  <button mat-button (click)="clearFcm()" [disabled]="exec.clearFcm">
+    Clear all Firebase Cloud Messaging tokens
+  </button>
+  <small>
+    If you're getting an excessive number of notifications, use this option.
+  </small>
 </collapsible-card>
 
 <collapsible-card>
