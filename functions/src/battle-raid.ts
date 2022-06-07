@@ -872,14 +872,6 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
         raidActive,
         notifications: FieldValue.arrayUnion(notify)
       })
-
-      // Update notification system to use FCM directly
-      sendNotification(user, {
-        category: 'RAID',
-        icon: Badge.fromLegacy(raid.boss).toSprite(),
-        title: `${Badge.fromLegacy(raid.boss).toLabel()} completed`,
-        body: `${resultLabels[result.result]}`
-      })
     })
     // await db.runTransaction(async t => {
     //   A.updateRaid(t, {
@@ -954,6 +946,14 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
             raidRecord = [0, 0, 0, 0]
             raidRecord[result.result]++
           }
+          // Update notification system to use FCM directly
+          const resultLabels = ['Unknown', 'Victory', 'Loss', 'Tie']
+          sendNotification(user, {
+            category: 'RAID',
+            icon: Badge.fromLegacy(raid.boss).toSprite(),
+            title: `${resultLabels[result.result]} against ${Badge.fromLegacy(raid.boss).toLabel()}!`,
+            body: `Your Pokémon fought valiantly. You have received ${raid.prizes?.[userId]?.length} prizes!`
+          })
           console.log(`${raidId} - Update loss raid record for ${userId}`)
           await transaction.update(userDoc.ref, { raidRecord })
           return userDoc.id

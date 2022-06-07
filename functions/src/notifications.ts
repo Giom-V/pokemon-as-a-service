@@ -16,6 +16,7 @@ export interface Notification {
 
 export function sendNotification(user: Users.Doc, details: Notification) {
   if (user.fcm) {
+    console.log(`Use title ${details.title} and icon https://pokemon-of-the-week.firebaseapp.com/${details.icon}`)
     return admin.messaging().sendToDevice(user.fcm, {
       notification: {
         title: details.title,
