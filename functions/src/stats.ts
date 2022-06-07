@@ -1,7 +1,7 @@
 import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { RuntimeOptions } from 'firebase-functions'
-import {authorize} from './admin'
+import {authorizeLegacy} from './admin'
 import { google } from 'googleapis';
 import { SHINY_LIST_ALL } from '../../shared/src/shiny';
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
@@ -292,7 +292,7 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
   console.log('AFTER', AFTER)
 
   try {
-    await authorize(require('./sheets-credentials.json'), async auth => {
+    await authorizeLegacy(require('./sheets-credentials.json'), async auth => {
       const sheets = google.sheets({version: 'v4', auth});
       // go/potw-stats
       const spreadsheetId = '1Z51BqlYXeGizzw-UMSe8CIRO1_m83u66ZB60hUf9heY'

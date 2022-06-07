@@ -32,12 +32,22 @@ const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
  * @param {Object} credentials The authorization client credentials.
  * @param {function} callback The callback to call with the authorized client.
  */
-export async function authorize(credentials, callback) {
+export async function authorize(credentials) {
   const {client_secret, client_id, redirect_uris} = credentials.installed;
   const oAuth2Client = new google.auth.OAuth2(
       client_id, client_secret, redirect_uris[0]);
 
-  return await getNewToken(oAuth2Client, callback);
+  return await getNewToken(oAuth2Client);
+}
+
+export async function authorizeLegacy(credentials, callback) {
+  const {client_secret, client_id, redirect_uris} = credentials.installed;
+  const oAuth2Client = new google.auth.OAuth2(
+      client_id, client_secret, redirect_uris[0]);
+  // Get new token
+  const token = require('../../token.json')
+  oAuth2Client.setCredentials(token)
+  return await callback(oAuth2Client)
 }
 
 /**
@@ -46,10 +56,10 @@ export async function authorize(credentials, callback) {
  * @param {google.auth.OAuth2} oAuth2Client The OAuth2 client to get token for.
  * @param {getEventsCallback} callback The callback for the authorized client.
  */
-async function getNewToken(oAuth2Client, callback) {
+async function getNewToken(oAuth2Client) {
   const token = require('../../token.json')
   oAuth2Client.setCredentials(token)
-  await callback(oAuth2Client)
+  await syncBadgesToSheet(oAuth2Client)
 }
 
 /**
@@ -252,15 +262,15 @@ async function syncBadgesToSheet(auth) {
 
 // Run every day roughly
 const adminSyncCron = {
-  timeoutSeconds: 360,
+  timeoutSeconds: 540,
   memory: '1GB'
 } as RuntimeOptions
 export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async (_) => {
-  try {
-    await authorize(require('../../sheets-credentials.json'), syncBadgesToSheet);
-  } catch (e) {
-    throw new Error(e)
-  }
+  await authorize(require('../../sheets-credentials.json'));
+  // try {
+  // } catch (e) {
+  //   throw new Error(e)
+  // }
   return 'OK ' + new Date().toISOString()
 })
 
@@ -287,6 +297,14 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
             user.items.greatball! += 1
           } else {
             user.items.greatball = 1
+          }
+        }
+        if (calculateNetWorth(user) < 100) {
+          // Additional booster for new players
+          if (hasItem(user, 'ultraball')) {
+            user.items.ultraball! += 1
+          } else {
+            user.items.ultraball = 1
           }
         }
         t.update<Users.Doc>(ref._raw, {
