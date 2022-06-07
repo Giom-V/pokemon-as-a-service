@@ -110,6 +110,7 @@ export class PageEggsComponent implements OnInit {
       this.hatchLabel = Pkmn.get(species)!.species
       await this.firebase.refreshUser()
     } catch (e) {
+      this.dialog!.nativeElement.close()
       this.snackbar.open(e.message, '', {duration: 5000})
     }
   }
