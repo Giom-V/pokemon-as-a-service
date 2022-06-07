@@ -567,7 +567,7 @@ export const StatusMap = {
     },
     onTargetMove: ({target, move}) => {
       if (!getCondition(target, 'Protect')) return new Log()
-      if (move.power > 0) {
+      if (move.power > 0 || move.aoe === 'Single Opponent') {
         move.failed = true // Move fails
         return new Log().add(`${target.species} protected itself!`)
       }
@@ -600,10 +600,13 @@ export const StatusMap = {
     onTargetMove: (inp) => {
       const {caster, target, move} = inp
       if (!getCondition(target, 'ProtectKing')) return new Log()
-      move.failed = true // Move fails
-      const log = new Log().add(`${target.species} protected itself!`)
-      if (move.contact) {
-        log.push(BUFF_STAT(caster, inp, 'attack', -2))
+      const log = new Log()
+      if (move.power > 0) {
+        move.failed = true // Move fails
+        log.add(`${target.species} protected itself!`)
+        if (move.contact) {
+          log.push(BUFF_STAT(caster, inp, 'attack', -2))
+        }
       }
       return log
     },
@@ -618,11 +621,14 @@ export const StatusMap = {
     onTargetMove: (inp) => {
       const {caster, target, move} = inp
       if (!getCondition(target, 'ProtectSpiky')) return new Log()
-      move.failed = true // Move fails
-      const log = new Log().add(`${target.species} protected itself!`)
-      if (move.contact) {
-        const ratio = getCondition(caster, 'Raid') ? 32 : 8
-        log.push(logDamage(caster, caster.totalHp / ratio, true))
+      const log = new Log()
+      if (move.power > 0) {
+        move.failed = true // Move fails
+        log.add(`${target.species} protected itself!`)
+        if (move.contact) {
+          const ratio = getCondition(caster, 'Raid') ? 32 : 8
+          log.push(logDamage(caster, caster.totalHp / ratio, true))
+        }
       }
       return log
     },

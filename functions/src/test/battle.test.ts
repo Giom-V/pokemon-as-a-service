@@ -551,6 +551,36 @@ test('Protection', t => {
   t.true(log.msg.includes('Magikarp protected itself!'))
 })
 
+test('Protect works against status moves', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+
+  magikarp.conditions = [{...StatusMap.Protect}]
+  const log = attack({
+    caster: golem, casters: [golem],
+    target: magikarp, targets: [magikarp],
+    move: Movepool.Spore, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(magikarp.status, undefined, 'Magikarp did not protect itself')
+  t.log(log.msg)
+  t.true(log.msg.includes('Magikarp protected itself!'))
+})
+
+test('King Shield does not work against status moves', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+
+  magikarp.conditions = [{...StatusMap.ProtectKing}]
+  const log = attack({
+    caster: golem, casters: [golem],
+    target: magikarp, targets: [magikarp],
+    move: Movepool.Spore, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(magikarp.status?.name, 'Asleep', 'Magikarp falsy protected itself')
+  t.log(log.msg)
+  t.true(log.msg.includes('Magikarp fell asleep!'))
+})
+
 test('Technical Record replacement', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
@@ -886,6 +916,7 @@ test('Aoe - Damage calc', t => {
   const move = {...Movepool['Blizzard']}
   move.accuracy = Infinity
   move.criticalHit = 0
+  move.power = 2
   // Give it enough HP to survive both hits and compare damage outputs
   electrode.totalHp = 500
   electrode.currentHp = 500
@@ -900,20 +931,23 @@ test('Aoe - Damage calc', t => {
   t.not(electrode.currentHp, electrode.totalHp, 'Electrode took no damage')
   t.log('AOEDC', electrode.currentHp)
   let damage1 = electrode.totalHp - electrode.currentHp
+  t.log('AOEDC', `dmg1 - ${damage1}`)
 
   const move2 = {...Movepool['Judgment']}
   move2.accuracy = Infinity
   move2.criticalHit = 0
+  move2.power = 1.5
 
   log.push(attack({
     caster: magikarp, casters: [magikarp, golem],
     target: electrode, targets: [electrode],
-    move, field: FIELD_BAY, prefix: 'Your',
+    move: move2, field: FIELD_BAY, prefix: 'Your',
   }))
   t.log('AOEDC', electrode.currentHp)
   let damage2 = electrode.totalHp - damage1 - electrode.currentHp
+  t.log('AOEDC', `dmg2 - ${damage2}`)
   t.true(damage1 > damage2, 'The first move has a higher BP even though it can hit many targets')
-  t.true(electrode.currentHp < 10, 'Electrode took no damage')
+  t.true(electrode.currentHp < 400, 'Electrode took no damage')
 })
 
 test('Substitute - Broke', t => {

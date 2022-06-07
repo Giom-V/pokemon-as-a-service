@@ -1245,7 +1245,7 @@ export const Movepool: Movepool = {
       return new Log()
         .push!(BUFF_STAT(inp.caster, inp, 'spDefense'))
         .push!(APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Charged']},
-          `${inp.caster} started charging itself up.`))
+          `${inp.caster.species} started charging itself up.`))
     }
   },
   'Charge Beam': {
