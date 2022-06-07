@@ -1,5 +1,6 @@
 {
   "id": "pokemon-of-the-week",
+  "start_url": "/",
   "name": "Pokémon of the Week",
   "short_name": "PotW",
   "description": "Collect and discover Pokémon",
@@ -10,7 +11,6 @@
       "type": "image/png"
     }
   ],
-  "start_url": "/",
   "display": "standalone",
   "display_override": ["window-controls-overlay"],
   "theme_color": "#3f51b5",
@@ -25,11 +25,11 @@
   "screenshots": [{
     "src": "/images/screenshot1.png",
     "type": "image/png",
-    "sizes": "393x851"
+    "sizes": "339x731"
   }, {
     "src": "/images/screenshot2.png",
     "type": "image/png",
-    "sizes": "393x851"
+    "sizes": "337x729"
   }],
   "shortcuts": [{
     "name": "Raids",
@@ -38,13 +38,13 @@
     "url": "/raids",
     "icons": [{
       "src": "/images/sprites/items/potw-item-wishingpiece.png",
-      "sizes": "32x32"
+      "sizes": "24x24"
     }]
   }],
   "file_handlers": [{
     "action": "/dowsing",
     "accept": {
-      "text/plain": [".pkmnegg", ".pkmn", ".potw"]
+      "text/plain": [".pkmnegg", ".pkmn", ".potw", ".txt"]
     },
     "icons": [{
       "src": "images/null144.png",
