@@ -51,11 +51,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
       masterball: 0,
     },
     ldap: email.substring(0, email.indexOf('@google.com')),
-    currentBadges: [
-      'potw-001',
-      'potw-004',
-      'potw-007',
-    ],
+    currentBadges: [],
     lastPokeball: Date.now(),
     hiddenItemsFound: [],
     eggs: [],
@@ -73,7 +69,11 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
     strikes: 0,
     moveTutors: 0,
     eggsLaid: 0,
-    pokemon: {},
+    pokemon: {
+      '1#Yf_4': 1,
+      '4#Yf_4': 1,
+      '7#Yf_4': 1,
+    },
   }
   await usersRef.set(defaultUser)
 
