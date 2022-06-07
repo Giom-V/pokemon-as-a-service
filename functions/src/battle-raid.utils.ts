@@ -184,12 +184,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 3-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 17
-      opponent.currentHp *= 17
+      opponent.totalHp *= 18.5
+      opponent.currentHp *= 18.5
       opponent.attack *= 3.75
       opponent.spAttack *= 3.75
-      opponent.defense *= 5
-      opponent.spDefense *= 5
+      opponent.defense *= 5.25
+      opponent.spDefense *= 5.25
       opponent.speed *= 2.5
     },
     moves: (self: Pokemon) => {
@@ -247,12 +247,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 4-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 21
-      opponent.currentHp *= 21
+      opponent.totalHp *= 22.5
+      opponent.currentHp *= 22.5
       opponent.attack *= 4
       opponent.spAttack *= 4
-      opponent.defense *= 5.25
-      opponent.spDefense *= 5.25
+      opponent.defense *= 5.5
+      opponent.spDefense *= 5.5
       opponent.speed *= 2.75
     },
     moves: (self: Pokemon) => {
@@ -310,12 +310,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 5-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 25
-      opponent.currentHp *= 25
+      opponent.totalHp *= 26.5
+      opponent.currentHp *= 26.5
       opponent.attack *= 4
       opponent.spAttack *= 4
-      opponent.defense *= 6
-      opponent.spDefense *= 6
+      opponent.defense *= 6.25
+      opponent.spDefense *= 6.25
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
@@ -438,12 +438,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 7-Star (Tiny Raids)
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 6
-      opponent.currentHp *= 6
+      opponent.totalHp *= 7
+      opponent.currentHp *= 7
       opponent.attack *= 2
       opponent.spAttack *= 2
-      opponent.defense *= 3
-      opponent.spDefense *= 3
+      opponent.defense *= 3.25
+      opponent.spDefense *= 3.25
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
@@ -500,12 +500,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 8-Star (Expert Raids)
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 10
-      opponent.currentHp *= 10
+      opponent.totalHp *= 11.5
+      opponent.currentHp *= 11.5
       opponent.attack *= 3
       opponent.spAttack *= 3
-      opponent.defense *= 5
-      opponent.spDefense *= 5
+      opponent.defense *= 5.25
+      opponent.spDefense *= 5.25
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
@@ -568,12 +568,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 9-Star (Grand Underground Raids)
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 8
-      opponent.currentHp *= 8
+      opponent.totalHp *= 9.5
+      opponent.currentHp *= 9.5
       opponent.attack *= 3
       opponent.spAttack *= 3
-      opponent.defense *= 5.5
-      opponent.spDefense *= 5.5
+      opponent.defense *= 5.75
+      opponent.spDefense *= 5.75
       opponent.speed *= 2
     },
     moves: (self: Pokemon) => {
@@ -646,12 +646,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     // 10-Star (Legendary Raids)
     {
       buff: (opponent: Pokemon) => {
-        opponent.totalHp *= 7
-        opponent.currentHp *= 7
+        opponent.totalHp *= 8.5
+        opponent.currentHp *= 8.5
         opponent.attack *= 3
         opponent.spAttack *= 3
-        opponent.defense *= 2.5
-        opponent.spDefense *= 2.5
+        opponent.defense *= 2.75
+        opponent.spDefense *= 2.75
         opponent.speed *= 2
       },
       moves: (self: Pokemon) => {
@@ -764,7 +764,7 @@ export const getPityCount = (user: Users.Doc) => {
   const bossLength = 10 // Hardcode for now
   const wealth = calculateNetWorth(user)
   const threshold = Math.floor(bossLength * (1 + Math.max(0, Math.log10(1 + wealth) - 3)))
-  return threshold
+  return Math.min(threshold, 30) // No more than 30 wishing pieces
 }
 
 /**
