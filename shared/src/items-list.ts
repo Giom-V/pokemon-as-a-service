@@ -849,7 +849,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A small kit including scissors and a beauty manual.',
     buy: 0, sell: 5, battle: false, daycare: false,
   },
-  apricorn: Placeholder({label: 'Apricorn'}),
+  apricorn: Placeholder({label: 'Brown Apricorn'}),
   blacktumblestone: Placeholder({label: 'Black Tumblestone'}),
   bugwort: Placeholder({label: 'Bugwort'}),
   cakelurebase: Placeholder({label: 'Cake-Lure Base'}),
@@ -873,6 +873,13 @@ const ITEMS_OTHER: ItemList = {
   blackaugurite: Placeholder({label: 'Black Augurite'}),
   linkingcord: Placeholder({label: 'Linking Cord'}),
   peatblock: Placeholder({label: 'Peat Block'}),
+  greenapricorn: Placeholder({label: 'Green Apricorn'}),
+  redapricorn: Placeholder({label: 'Red Apricorn'}),
+  blueapricorn: Placeholder({label: 'Blue Apricorn'}),
+  yellowapricorn: Placeholder({label: 'Yellow Apricorn'}),
+  pinkapricorn: Placeholder({label: 'Pink Apricorn'}),
+  blackapricorn: Placeholder({label: 'Black Apricorn'}),
+  whiteapricorn: Placeholder({label: 'White Apricorn'}),
 }
 
 const BERRY_SIMPLE = (label, description, battle = true): Berry => {
