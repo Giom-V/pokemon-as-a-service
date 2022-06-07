@@ -32,7 +32,7 @@ export function getValidBadges() {
    }
  }
 
- for (let i = 1; i <= 649; i++) {
+ for (let i = 1; i <= 721; i++) {
    validBadges.add(`potw-${i.toString().padStart(3, '0')}`)
  }
  return [...validBadges]

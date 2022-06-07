@@ -11,19 +11,20 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '4QDrCqPeWMKSSZlzduuz', // potw-encounter-fishing          potw-456
-  '7yeMIdT0SrES7I77UU18', // potw-npc-haircutbros          undefined
-  'AdT9RWzP8OmSkjB043RA', // potw-item-greenapricorn          friendball
-  'BeAmoCrNCPwtaWmxs9SM', // potw-encounter-egg          undefined
-  'GVmpW8EdGJ7kjL4Ao3wy', // potw-encounter-honey          potw-214
-  'eVvt5YAyMt3ntSza9jmS', // potw-npc-radio          undefined
-  'j3769711kAhg12vs4NYE', // potw-encounter-surfing          potw-073
-  'nQTpymuhkGVglzRVdmU6', // potw-encounter-rocksmash          potw-524
-  'rLtSPIBLBPbsaG38D7oO', // potw-item-pokeball          pokeball
-  'tKLZUPeN9RDfOBZpKA5A', // potw-encounter-grass          potw-081
-  'ulRemrbZEHTO6lJP7z3e', // potw-location-cave          potw-527
-  'unown-potw-197', // undefined          undefined
-  'x7fFC9UMzQNf4H8FL4dq', // potw-encounter-headbutt          potw-214
+  '2Vm8CGQZlKSfgBGqOwJQ', // potw-encounter-rocksmash          potw-557
+  '4Zxatm7JlajZFqw3qvlA', // potw-encounter-grass          potw-081
+  '50iwtnjbzFbn4OLoLJwc', // potw-npc-haircutbros          undefined
+  'CF4ITnd9xTLLMQARzxcG', // potw-location-cave          potw-041
+  'GoAcypcGtoUwGtXYN80k', // potw-encounter-fishing          potw-550-redstripe
+  'GoVfMwosoDi090sl0m77', // potw-encounter-surfing          potw-131
+  'HeM0NRKoKCdRXbJ7AJTZ', // potw-item-blackapricorn          heavyball
+  'IbIqhkxHZ2JbeRTOfAPB', // potw-encounter-headbutt          potw-012
+  'Ka6sF1d3kNY9ggSAzhwd', // potw-encounter-honey          potw-412-plant-male
+  'S1C8c9gtSAnZ2phl6RGC', // potw-item-pokeball          pokeball
+  'SsVyPdW6Nz6XyErlJyt6', // potw-npc-radio          undefined
+  'Vf0QSZzYVoRHjawhVYkv', // potw-npc-steven          potw-123
+  'csYoZwXTOuDIi2sd5875', // potw-encounter-egg          undefined
+  'unown-potw-198', // undefined          undefined
 ];
 
 const APRICORN_BLACK = {
@@ -436,7 +437,7 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 198
+const seed = 190
 
 const active = [
   DOWSE_GRASS('potw-081'), // Magnetic personality
