@@ -1775,6 +1775,7 @@ export const johtoBuilder = {
       ['Double-Edge', 'Rollout'],
       ['Take Down', 'Drill Run', 'Glare'],
       ['Zen Headbutt', 'Coil'],
+      ['Earthquake', 'Roost'],
     ],
     "spAttack": 65,
     "spDefense": 65,

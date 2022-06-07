@@ -1094,6 +1094,7 @@ export const unovaBuilder = {
       ['Rollout', 'Screech'],
       ['Gyro Ball', 'Venom Drench'],
       ['Signal Beam', 'Smart Strike', 'Defense Curl'],
+      ['Acid', 'Rock Smash', 'Double Team'],
     ],
   }),
   'potw-544': ensurePkmnBuilder({
@@ -1115,6 +1116,7 @@ export const unovaBuilder = {
       ['Rollout', 'Screech'],
       ['Gyro Ball', 'Venom Drench'],
       ['Signal Beam', 'Smart Strike', 'Iron Defense'],
+      ['Acid', 'Rock Smash', 'Double Team'],
     ],
   }),
   'potw-545': ensurePkmnBuilder({
@@ -1137,6 +1139,7 @@ export const unovaBuilder = {
       ['Rock Slide', 'Screech'],
       ['Smart Strike', 'Venom Drench'],
       ['Throat Chop', 'Iron Defense'],
+      ['Acid', 'Earthquake', 'Double Team'],
     ],
   }),
   'potw-546': ensurePkmnBuilder({
@@ -1473,6 +1476,7 @@ export const unovaBuilder = {
       ['Chip Away', 'Dragon Dance'],
       ['Smack Down', 'Fake Out'],
       ['Zen Headbutt', 'Scary Face'],
+      ['Snarl', 'Rock Slide', 'Sand Attack'],
     ],
   }),
   'potw-560': ensurePkmnBuilder({
@@ -1496,6 +1500,7 @@ export const unovaBuilder = {
       ['Head Smash', 'Dragon Dance'],
       ['Smack Down', 'Fake Out'],
       ['Outrage', 'Scary Face'],
+      ['Snarl', 'Rock Slide', 'Detect'],
     ],
   }),
   'potw-561': ensurePkmnBuilder({
@@ -1953,6 +1958,7 @@ export const unovaBuilder = {
       ['Air Slash', 'Icy Wind', 'Tailwind'],
       ['Aqua Jet', 'Steel Wing', 'Lucky Chant'],
       ['Liquidation', 'Uproar', 'Mud Sport'],
+      ['Surf', 'Air Cutter', 'Uproar', 'Roost'],
     ],
   }),
   'potw-581': ensurePkmnBuilder({
@@ -1971,9 +1977,10 @@ export const unovaBuilder = {
       'Substitute', 'Confide', 'Roost', 
     ],
     novelMoves: [[],
-      ['Air Slash', 'Icy Wind', 'Tailwind'],
+      ['Air Slash', 'Ice Beam', 'Tailwind'],
       ['Brave Bird', 'Steel Wing', 'Lucky Chant'],
       ['Liquidation', 'Uproar', 'Mud Sport'],
+      ['Surf', 'Air Cutter', 'Icy Wind', 'Roost'],
     ],
   }),
   'potw-582': ensurePkmnBuilder({

@@ -837,6 +837,7 @@ export const sinnohBuilder = {
       ['Tailwind'],
       ['Ominous Wind'],
       ['Air Cutter', 'Tailwind'],
+      ['Swift', 'Sweet Scent']
     ],
   }),
   'potw-415-female': ensurePkmnBuilder({
@@ -856,6 +857,7 @@ export const sinnohBuilder = {
       ['Tailwind'],
       ['Ominous Wind'],
       ['Air Cutter', 'Tailwind'],
+      ['Swift', 'Sweet Scent']
     ],
   }),
   'potw-416': ensurePkmnBuilder({
@@ -878,6 +880,7 @@ export const sinnohBuilder = {
       ['Defense Order', 'Heal Order'],
       ['Power Gem', 'Swagger'],
       ['Air Cutter', 'Venoshock', 'Tailwind'],
+      ['Bug Buzz', 'Ominous Wind', 'Sweet Scent']
     ]
   }),
   'potw-417': ensurePkmnBuilder({
@@ -1642,6 +1645,7 @@ export const sinnohBuilder = {
       ['Quick Attack', 'Bulk Up'],
       ['Thunder Punch', 'Swords Dance'],
       ['Vacuum Wave', 'Quick Attack', 'Metal Sound'],
+      ['Bulldoze', 'Double Team'],
     ],
   }),
   'potw-448': ensurePkmnBuilder({
@@ -1668,6 +1672,7 @@ export const sinnohBuilder = {
       ['Water Pulse', 'Nasty Plot'],
       ['Close Combat', 'Metal Claw', 'Thunder Punch', 'Swords Dance'],
       ['Vacuum Wave', 'Extreme Speed', 'Metal Sound'],
+      ['Earthquake', 'Work Up'],
     ],
     mega: {
       attack: 145, defense: 88, spAttack: 140, spDefense: 70, speed: 112,
@@ -1787,6 +1792,7 @@ export const sinnohBuilder = {
       ['Feint Attack', 'Flatter'],
       ['Bullet Punch', 'Acupressure'],
       ['Gunk Shot', 'Mud Bomb', 'Work Up'],
+      ['Acid', 'Rock Slide', 'Double Team'],
     ]
   }),
   'potw-454': ensurePkmnBuilder({
@@ -1812,6 +1818,7 @@ export const sinnohBuilder = {
       ['Feint Attack', 'Flatter'],
       ['Gunk Shot', 'Bullet Punch', 'Acupressure'],
       ['Gunk Shot', 'Mud Bomb', 'Work Up'],
+      ['Sludge Wave', 'Rock Slide', 'Toxic'],
     ],
   }),
   'potw-455': ensurePkmnBuilder({
