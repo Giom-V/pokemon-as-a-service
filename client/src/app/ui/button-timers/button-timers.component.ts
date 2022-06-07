@@ -5,7 +5,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { OVALCHARM } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 
-type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research' | 'release'
+type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research' | 'release' | 'raid'
 
 @Component({
   selector: 'button-timers',
@@ -18,7 +18,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
   notify: boolean = false
   user?: Users.Doc
   notifications: Record<Timeable, boolean> = {
-    battle: false, daycare: false, privateDaycare: false, research: false, release: false,
+    battle: false, daycare: false, privateDaycare: false, research: false, release: false, raid: false,
   }
   releaser?: any
 
@@ -30,6 +30,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
       privateDaycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate, 'privateDaycare'),
       research: this.toUntil(60, this.user?.researchLastClaim, 'research'),
       release: this.toUntil(60, this.releaser?.releasedTime, 'release'),
+      raid: this.toUntil(30, this.user?.lastRaidDate, 'raid'),
     }
   }
 
