@@ -105,10 +105,13 @@ export class DialogItemsComponent implements OnInit {
       }
       if (text === 'battle' && item.battle) {
         this.filterBag.push(key)
+        continue // Bail
       } else if (text === 'daycare' && item.daycare) {
         this.filterBag.push(key)
+        continue // Bail
       } else if (text === 'berry' && 'yield' in item) {
         this.filterBag.push(key)
+        continue // Bail
       } else {
         if (key.toLowerCase().includes(text) ||
             (item.category?.toLowerCase()?.includes(text)) ||
