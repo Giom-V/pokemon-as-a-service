@@ -36,6 +36,8 @@ export class PageQuestsComponent implements OnInit {
   researchCompleted: number = -1
   research: [string, number][] = []
   novelLocation?: NovelLocation
+  /** Locale-Formatted number */
+  globalQuestDonations: string = '-1'
   exec = {
     researchGet: false
   }
@@ -72,6 +74,7 @@ export class PageQuestsComponent implements OnInit {
       }
     })
     this.fetchNovelLocation()
+    this.fetchGlobalQuestDonations()
   }
 
   async loadDowsingItems() {
@@ -115,6 +118,17 @@ export class PageQuestsComponent implements OnInit {
         forecast: interestingLocations[index].forecast,
         label: interestingLocations[index].label,
       }
+    }
+  }
+
+  async fetchGlobalQuestDonations() {
+    try {
+      const global = await this.firebase.dbGet(['test', 'global'])
+      const quest = Q.GLOBAL_QUESTS[0].dbKey
+      const current = global[quest]
+      this.globalQuestDonations = current.toLocaleString()
+    } catch (e) {
+      console.error('Cannot fetch Global Quest data', e)
     }
   }
 }
