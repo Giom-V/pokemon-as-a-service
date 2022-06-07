@@ -92,3 +92,8 @@ mat-card sprite-pokemon {
 mat-card.trade-card {
   padding-top: 12px;
 }
+
+.noteworthy img {
+  width: 24px;
+  height: 24px;
+}

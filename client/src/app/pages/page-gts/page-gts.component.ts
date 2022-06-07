@@ -17,7 +17,7 @@ interface GtsEntry {
   lookingFor: string
   lookingForId: PokemonId
   lookingForItem?: ItemId
-  noteworthy: boolean
+  noteworthy?: string
   species: string
   speciesId: PokemonId
   user: string
@@ -243,6 +243,10 @@ export class PageGtsComponent implements OnInit {
       }
       subscription.unsubscribe()
     })
+  }
+
+  alert(txt: string) {
+    window.alert(`This Pokémon will evolve into ${txt} when you receive it.`) // Hacky
   }
 
   refilter() {

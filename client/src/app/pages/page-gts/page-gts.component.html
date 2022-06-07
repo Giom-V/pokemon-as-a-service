@@ -144,6 +144,11 @@
       <br>
       Seeking <strong>{{listing.lookingFor}}</strong>
       <br>
+      <div class="noteworthy" *ngIf="listing.noteworthy">
+        <button mat-icon-button (click)="alert(listing.noteworthy)">
+          <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media" />
+        </button>
+      </div>
       <p *ngIf="listing.heldItem">
         Holding <strong>{{listing.heldItemLabel}}</strong>
       </p>
