@@ -228,3 +228,7 @@ img.small {
 #match-prize sprite-item {
   vertical-align: bottom;
 }
+
+dialog {
+  max-width: 40em;
+}

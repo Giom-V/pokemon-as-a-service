@@ -81,7 +81,8 @@ interface ValidRaid {
 @Component({
   selector: 'app-page-raid',
   templateUrl: './page-raid.component.html',
-  styleUrls: ['./page-raid.component.css']
+  styleUrls: ['./page-raid.component.css'],
+  // encapsulation: ViewEncapsulation.None,
 })
 export class PageRaidComponent implements OnInit {
   @ViewChild('bosses') dialogBosses: ElementRef
@@ -147,7 +148,7 @@ export class PageRaidComponent implements OnInit {
 
   wishId?: BadgeId
   validRaids: ValidRaid[] = []
-  willPity: boolean = false
+  willPity = false
 
   boss?: PokemonId
   bossHp?: number
@@ -500,7 +501,7 @@ export class PageRaidComponent implements OnInit {
           label: Badge.fromLegacy(validRaids.species).toLabel()
         }]
       }
-      this.dialogWishPicker.nativeElement.showModal()
+      this.dialogWishPicker.nativeElement.show()
     } else {
       this.dialogWish.nativeElement.showModal()
     }
@@ -662,11 +663,46 @@ export class PageRaidComponent implements OnInit {
     this.items!.filter('battle')
   }
 
+  /** From quest-medal.component.ts */
+  async getQuestArgs() {
+    // const {lastPokeball} = this.user
+    // const userJoin = (() => {
+    //   if (lastPokeball['toMillis']) {
+    //     return lastPokeball['toMillis']()
+    //   }
+    //   console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
+    //   return lastPokeball
+    // })()
+    let location = {...Globe[this.user.location]}
+    const loc = await this.locationService.getLocation(this.user.location)
+    location = {...location, ...loc}
+
+    const questArgs = {
+      battleStadiumRecord: this.user.battleStadiumRecord,
+      currentBadges: [],
+      pokemon: this.user!.pokemon,
+      hiddenItemsFound: this.user!.hiddenItemsFound,
+      id: this.firebase.getUid(),
+      items: this.user!.items,
+      location,
+      raidRecord: this.user.raidRecord,
+      researchCompleted: this.user.researchCompleted,
+      userJoinedDate: 0, // FIXME
+      berryGrown: this.user.berryGrown,
+      totalTrades: (this.user.trainersTraded ?? 0) + (this.user.gtsTraded ?? 0),
+      pokedex: this.user.pokedex!,
+      eggsLaid: this.user.eggsLaid,
+      moveTutors: this.user.moveTutors,
+    }
+    return questArgs
+  }
+
   async getRaidBoss(rating: number) {
     const location = Globe[this.locationKey]
     const forecast = await this.locationService.getForecast(this.locationKey)
     location.forecast = forecast
-    const allBosses = getAvailableBosses(rating, location, this.user.hiddenItemsFound)
+    const questArgs = await this.getQuestArgs()
+    const allBosses = getAvailableBosses(rating, location, this.user.hiddenItemsFound, questArgs)
 
     if (!allBosses || !allBosses.length) {
       console.error(`Error trying to get bosses for a ${rating}-star raid`)

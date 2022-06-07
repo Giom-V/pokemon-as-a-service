@@ -260,7 +260,7 @@ interface RaidWishParams {
    */
   wishForBoss?: BadgeId
 }
-exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context) => {
+export const raid_wish = functions.https.onCall(async (data: RaidWishParams, context) => {
   const userId = context.auth!.uid
   const {raidId, wishForBoss} = data
   const raidRef = db.collection('raids').doc(raidId)

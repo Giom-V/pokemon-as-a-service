@@ -479,6 +479,12 @@
      </mat-option>
   </mat-select>
   <br>
+  <!-- <input [value]="wishId" placeholder="Stick a valid boss ID here" />
+  <br>
+  <small *ngFor="let r of validRaids">    
+    {{r.id}},
+  </small> -->
+  <br>
   <button mat-button (click)="raidWishCancel()">Close</button>
   <button mat-button (click)="raidWishConfirm()" [disabled]="exec.raidWishConfirm">Cast Wishing Piece</button>
 </dialog>
