@@ -3927,7 +3927,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     flavor: 'The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectKing']},
-      `${inp.caster} protected itself`)
+      `${inp.caster.species} protected itself`)
   },
   'Knock Off': {
     name: 'Knock Off',
@@ -6550,7 +6550,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     flavor: 'The user protects itself with its spines. If the target strikes head-on, it will take damage.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectSpiky']},
-      `${inp.caster} protected itself`)
+      `${inp.caster.species} protected itself`)
   },
   Splash: {
     name: 'Splash',
