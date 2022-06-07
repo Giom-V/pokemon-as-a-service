@@ -14,11 +14,11 @@
   transition: all 0.6s;
 }
 
-:host img {
+img {
   width: 120px;
   height: 120px;
   padding: 6px;
-  border-radius: 100px;
+  border-radius: 120px;
   border: solid black 12px;
   image-rendering: pixelated;
   margin-right: 24px;
@@ -27,20 +27,22 @@
   margin-bottom: 6px;
 }
 
-:host img.small {
+img.small {
   width: 48px;
   height: 48px;
   border: none;
   margin-top: 24px;
 }
 
-:host #bar {
+#bar {
   position: fixed;
   top: 0;
   left: 0;
   height: 48px;
   width: 100vw;
-  background-color: #2196F3;
+  /* background-color: #2196F3; */
+  background: linear-gradient(to right,
+     red 17%, orange 17% 33%, yellow 33% 50%, green 50% 67%, blue 67% 84%, purple 84% 100%);
 }
 
 h1 {
@@ -75,8 +77,23 @@ h3.tip {
     margin-top: 0px;
   }
   h3 {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: 0px;
+    padding-right: 0px;
     font-size: 10pt;
+  }
+  h3.tip {
+    bottom: 24px;
+  }
+}
+
+@media (min-width: 1400px) {
+  img.main {
+    width: 200px;
+    height: 200px;
+    border-radius: 200px;
+  }
+  img.small {
+    width: 72px;
+    height: 72px;
   }
 }
