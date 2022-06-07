@@ -3,6 +3,7 @@ import { CelSpec, TextFormatter } from '@fleker/cel-js';
 import { Badge } from '../../../../shared/src/badge3';
 import { get } from '../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../shared/src/pokemon/types';
+import { FirebaseService } from './firebase.service';
 
 type Entries = [PokemonId, number][]
 
@@ -11,8 +12,14 @@ type Entries = [PokemonId, number][]
 })
 export class CelServiceService {
   // worker: Worker
+  customTags: string[] = []
 
-  constructor() {
+  constructor(private firebase: FirebaseService) {
+    this.firebase.subscribeUser(user => {
+      if (user) {
+        this.customTags = user.customTags ?? []
+      }
+    })
     // if (!window.Worker) {
     //   console.error('This browser does not have a web worker. CEL is not supported.')
     // }
@@ -30,6 +37,19 @@ export class CelServiceService {
 
       const species = pkmn.species.replace(/[♀]/g, 'Female').replace(/[♂]/g, 'Male')
 
+      const tags = (() => {
+        const allTags = []
+        if (badge.defaultTags) {
+          allTags.push(...badge.defaultTags)
+        }
+        if (badge.tags) {
+          for (const tagId of badge.tags) {
+            allTags.push(this.customTags[tagId])
+          }
+        }
+        return allTags
+      })()
+
       const bindings = {
         species: `"${species}"`,
         id: `${badge.id}`,
@@ -46,7 +66,7 @@ export class CelServiceService {
           `["${pkmn.type1}"]`,
         var: `${badge.personality.variant || null}`,
         count: `${entry[1]}`,
-        tags: badge.defaultTags ? `[${badge.defaultTags.map(t => `"${t}", `).join('')}]` : `[]`,
+        tags: `[${tags.map(t => `"${t}", `).join('')}]`
       }
 
       const bindingsAst = (() => {

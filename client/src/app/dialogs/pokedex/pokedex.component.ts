@@ -63,6 +63,7 @@ export class PokedexDialog implements OnInit {
     daycare: false,
     mega: false,
   }
+  customTags: string[] = []
   tags: string[] = []
   hasMega = false
 
@@ -96,6 +97,7 @@ export class PokedexDialog implements OnInit {
           daycare: user.hiddenItemsFound.includes(CATCH_CHARM_BW),
           mega: user.items.megabracelet > 0 || true,
         }
+        this.customTags = user.customTags
       }
     })
   }
@@ -176,6 +178,12 @@ export class PokedexDialog implements OnInit {
     }
 
     this.tags = [...(this.badge.defaultTags || [])]
+    if (this.badge.tags) {
+      // Add custom tags
+      for (const tagId of this.badge.tags) {
+        this.tags.push(this.customTags[tagId])
+      }
+    }
 
     this.firebase.subscribeUser(user => {
       const {pokemon} = user

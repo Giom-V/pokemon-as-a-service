@@ -21,6 +21,7 @@ export class TagComponent implements OnInit {
   separatorKeysCodes: number[] = [ENTER, COMMA]
   species: PokemonId[] = []
   tags: string[] = []
+  customTagList: string[] = []
   filteredTags: Observable<string[]>
   tagCtrl = new FormControl()
   exec = {
@@ -34,7 +35,16 @@ export class TagComponent implements OnInit {
     this.filteredTags = this.tagCtrl.valueChanges.pipe(
       startWith(null),
       map((tag: string | null) => (tag ? this._filter(tag) : DEFAULT_TAGS.slice())),
-    );
+    )
+    this.firebase.subscribeUser(user => {
+      if (user) {
+        this.customTagList = user.customTags
+      }
+    })
+  }
+
+  get customTagListStr() {
+    return this.customTagList.join(', ')
   }
 
   ngOnInit(): void {
@@ -46,13 +56,16 @@ export class TagComponent implements OnInit {
     // We cannot use a modal here, as then the mat-autocomplete list for some
     // reason winds up in the background and it's invisible.
     // This is one reason the feature is 'alpha'.
-    this.tagger.nativeElement.show()
+    this.tagger.nativeElement.showModal()
     if (species.length === 1) {
       const selection = new Badge(species[0])
+      this.tags = []
       if (selection.defaultTags) {
-        this.tags = [...selection.defaultTags]
+        this.tags.push(...selection.defaultTags)
       }
-      console.log('Found existing tags', this.tags)
+      if (selection.tags) {
+        this.tags.push(...selection.tags.map(id => this.customTagList[id]))
+      }
     }
   }
 
@@ -90,7 +103,13 @@ export class TagComponent implements OnInit {
 
   async clearTags() {
     const selection = new Badge(this.species[0])
-    this.tags = [...selection.defaultTags]
+    this.tags = []
+    if (selection.defaultTags) {
+      this.tags.push(...selection.defaultTags)
+    }
+    if (selection.tags) {
+      this.tags.push(...selection.tags.map(id => this.customTagList[id]))
+    }
     await this.applyTags(false)
   }
 

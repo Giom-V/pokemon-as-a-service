@@ -1,8 +1,11 @@
 <dialog #tagger>
   <h2>Tag {{this.species?.length}} Pokémon (ALPHA)</h2>
   <small>
-    Currently you cannot create tags. You can only use the following:
+    You can use the following tags:
+    <br>
     FAVORITE, BUDDY, BATTLE, RELEASE, TRADE, BREED.
+    <br>
+    {{customTagListStr}}
   </small>
   <br>
   <mat-form-field appearance="fill">

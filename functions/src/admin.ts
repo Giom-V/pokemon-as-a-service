@@ -144,8 +144,9 @@ async function syncBadgesToSheet(auth) {
       }
 
       // Add special badges for completing the Pokédex
-      for (let i = 1; i < regions.length; i++) {
+      for (let i = 1; i <= regions.length; i++) {
         const r = regions[i]
+        if (!r) continue
         if (pokedex && pokedex[r.key] >= r.total) {
           ldapList.add(`potw-dex-${r.key}`)
         }

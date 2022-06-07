@@ -81,13 +81,11 @@
         </button>
       </mat-chip>
     </li>
+    <br>
     <li class="tag">
-      <mat-chip>
-        <mat-icon>label</mat-icon>
+      <mat-chip (click)="tagAdd()" role="button">
+        <mat-icon>new_label</mat-icon>
         Add New
-        <button matChipRemove (click)="tagAdd()">
-          <mat-icon>add_circle</mat-icon>
-        </button>
       </mat-chip>
     </li>
   </ul>
