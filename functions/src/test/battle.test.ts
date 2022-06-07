@@ -1078,6 +1078,41 @@ test('Status - ProtectWide', t => {
   t.not(magikarp.currentHp, magikarp.totalHp, 'Damage should be done')
 })
 
+test('Status - Sleuthed and EyedUp', t => {
+  const magikarp = {...MAGIKARP}
+  magikarp.type1 = 'Dark'
+  magikarp.totalHp = 100
+  magikarp.currentHp = 100
+
+  const golem = {...GOLEM}
+  golem.type1 = 'Ghost'
+  golem.conditions = [StatusMap['Sleuthed']]
+  golem.totalHp = 100
+  golem.currentHp = 100
+
+  const move = {...Movepool['Tackle']}
+  move.accuracy = Infinity
+
+  const log1 = attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.not(golem.currentHp, golem.totalHp, 'Damage should be done. It was not.')
+  t.log(log1)
+
+
+  const move2 = {...Movepool['Psychic']}
+  move2.accuracy = Infinity
+
+  attack({
+    caster: golem, casters: [golem],
+    target: magikarp, targets: [magikarp],
+    move: move2, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(magikarp.currentHp, magikarp.totalHp, 'Damage should not be done')
+})
+
 test('Gengarite works', t => {
   const golem = {...GOLEM}
   const gengar = {...MAGIKARP}

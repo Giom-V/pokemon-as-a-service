@@ -1002,11 +1002,11 @@ export const StatusMap = {
     }
   }),
   Sleuthed: ensure({
-    name: 'Sluethed',
+    name: 'Sleuthed',
     turnsActive: 0,
-    onTargetMove: ({caster, move}) => {
-      if (getCondition(caster, 'Sleuthed')) {
-        if (caster.type1 === 'Ghost' || caster.type2 == 'Ghost') {
+    onTargetMove: ({target, caster, move}) => {
+      if (getCondition(target, 'Sleuthed')) {
+        if (target.type1 === 'Ghost' || target.type2 == 'Ghost') {
           if (move.type === 'Normal' || move.type === 'Fighting') {
             move.type = 'Status'
           }
@@ -1018,9 +1018,9 @@ export const StatusMap = {
   EyedUp: ensure({
     name: 'EyedUp',
     turnsActive: 0,
-    onTargetMove: ({caster, move}) => {
-      if (getCondition(caster, 'EyedUp') && move.type === 'Psychic') {
-        if (caster.type1 === 'Dark' || caster.type2 === 'Dark') {
+    onTargetMove: ({target, move}) => {
+      if (getCondition(target, 'EyedUp') && move.type === 'Psychic') {
+        if (target.type1 === 'Dark' || target.type2 === 'Dark') {
           move.type = 'Status'
         }
       }
