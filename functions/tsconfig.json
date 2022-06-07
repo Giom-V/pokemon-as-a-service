@@ -10,6 +10,8 @@
     "esModuleInterop": true,
     "strictNullChecks": true,
     "resolveJsonModule": true,
+    /* https://stackoverflow.com/questions/70079698/cannot-find-name-abortsignal-during-npm-run-build */
+    "skipLibCheck": true
   },
   "compileOnSave": true,
   "allowJs": true,
