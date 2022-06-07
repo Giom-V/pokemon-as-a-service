@@ -10,6 +10,7 @@ import { Badge } from "./badge3";
 import { Users } from "./server-types";
 import { FriendSafariMap } from "./friend-safari";
 import { Region } from "./pokedex";
+import { MoveId } from "./type-move-meta";
 
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
@@ -146,6 +147,18 @@ export function requirePotwCount(badge: BadgeId[]) {
     badge.filter(i => TeamsBadge.match(i, req.currentBadges, MATCH_REQS).match).length
 }
 
+export function requireMove(move: MoveId, count: number) {
+  return (req: Requirements) => {
+    const map = Object.entries(req.pokemon)
+    .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes(move))
+    .map(([_, value]) => value)
+    if (map.length) {
+      return map.reduce((prev, curr) => prev + curr) >= count
+    }
+    return false
+  }
+}
+
 export function countType(type: Type) {
   return (req: Requirements) => Object.entries(req.pokemon)
   .filter(([key, _]) => {
@@ -225,15 +238,7 @@ export const BerryPouch: LegendaryQuest = {
     completed: requireItem('oran'),
     msg: 'There are many berries that can be planted. This one looks large and blue.',
   }, {
-    completed: ({pokemon}) => {
-      const map = Object.entries(pokemon)
-      .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes('Rototiller'))
-      .map(([_, value]) => value)
-      if (map.length) {
-        return map.reduce((prev, curr) => prev + curr) > 1
-      }
-      return false
-    },
+    completed: requireMove('Rototiller', 1),
     msg: 'You need a Pokémon that can TILL the soil.'
   }]
 }
@@ -486,15 +491,7 @@ export const UnownReport: LegendaryQuest = {
     completed: requirePotw(P.Unown),
     msg: 'Have you encountered the Pokémon which looks like a?'
   }, {
-    completed: ({pokemon}) => {
-      const map = Object.entries(pokemon)
-      .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes('Hidden Power'))
-      .map(([_, value]) => value)
-      if (map.length) {
-        return map.reduce((prev, curr) => prev + curr) > 26 // Sans punctuation
-      }
-      return false
-    },
+    completed: requireMove('Hidden Power', 26),
     msg: 'Do your Pokémon know how to use their Hidden Power?'
   }]
 }
@@ -1315,10 +1312,10 @@ export const captureCobalion: LegendaryQuest = {
   }, {
     completed: (r) => r.location.forecast === 'Thunderstorm',
     msg: 'Your adversary will be training in the midst of a storm.'
-  },/* {
+  }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
-  }*/]
+  }]
 }
 
 export const captureTerrakion: LegendaryQuest = {
@@ -1346,10 +1343,10 @@ export const captureTerrakion: LegendaryQuest = {
   }, {
     completed: (r) => r.location.forecast === 'Sandstorm',
     msg: 'Your adversary will be training in the midst of a dust storm.'
-  },/* {
+  }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
-  }*/]
+  }]
 }
 
 export const captureVirizion: LegendaryQuest = {
@@ -1377,10 +1374,10 @@ export const captureVirizion: LegendaryQuest = {
   }, {
     completed: (r) => r.location.forecast === 'Heat Wave',
     msg: 'Your opponent will be training in the midst of the strong sun.'
-  }, /*{
+  }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
-  }*/]
+  }]
 }
 
 export const captureLandorus: LegendaryQuest = {
@@ -1707,7 +1704,7 @@ export const Xerneas: LegendaryQuest = {
     completed: requirePotw(P.Starmie), // FIXME
     msg: 'Have you seen this Pokémon? It has a sweet odor like a cupcake!'
   }, {
-    completed: requirePotw(P.Starmie), // FIXME
+    completed: requirePotw(P.Clawitzer),
     msg: 'Have you seen this Pokémon? It shoots projectiles from its claw!'
   }, {
     completed: requirePotw(Potw(P.Florges, {form: 'yellow'})),
@@ -1880,7 +1877,7 @@ export const Hoopa: LegendaryQuest = {
 
 export const PrisonBottle: LegendaryQuest = {
   hints: [{
-    completed: () => false,
+    completed: requirePotw(P.Talonflame),
     msg: 'Elite Four member Malva has a terrific Talonflame',
   }, {
     completed: requirePotw(P.Aegislash),
@@ -1889,7 +1886,7 @@ export const PrisonBottle: LegendaryQuest = {
     completed: () => false,
     msg: 'Elite Four member Drasna has a nice Noiven',
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Barbaracle),
     msg: 'Elite Four member Siebold has a barbaric Barbaracle',
   }, {
     completed: requireItem('gardevoirite'),
@@ -1909,12 +1906,12 @@ export const PrisonBottle: LegendaryQuest = {
 export const Volcanion: LegendaryQuest = {
   hints: [{
     completed: requirePotw([
-      P.Greninja, P.Barbaracle, P.Dragalge, /* P.Clawitzer */
+      P.Greninja, P.Barbaracle, P.Dragalge, P.Clawitzer
     ]),
     msg: 'There are many Water-type Pokémon that live near the coasts of Kalos.'
   }, {
     completed: requirePotw([
-      P.Delphox, /* P.Talonflame */
+      P.Delphox, P.Talonflame,
       Potw(P.Pyroar, {gender: 'female'}), Potw(P.Pyroar, {gender: 'male'}),
     ]),
     msg: 'There are many Fire-type Pokémon that live in the warm inlands of Kalos.'
