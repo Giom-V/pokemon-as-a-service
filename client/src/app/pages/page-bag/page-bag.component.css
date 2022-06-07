@@ -21,7 +21,7 @@ collapsible-card i {
   cursor: pointer;
 }
 
-sprite-item.functional {
+.functional {
   cursor: pointer;
 }
 

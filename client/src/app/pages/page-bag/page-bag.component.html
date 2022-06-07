@@ -20,13 +20,15 @@
   <span title>Items</span>
   <i>These items can have unique effects on some Pokémon</i>
   <div *ngFor="let item of bag.items">
-    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
-    </sprite-item>
-    x{{item.count}}
-    <small>
-      <strong>{{item.label}}</strong> -
-      {{item.description}}
-    </small>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}">
+      </sprite-item>
+    </button>
+      x{{item.count}}
+      <small>
+        <strong>{{item.label}}</strong> -
+        {{item.description}}
+      </small>
   </div>
 </collapsible-card>
 
@@ -34,9 +36,10 @@
   <span title>Berries</span>
   <i>Berries can have a variety of effects on a Pokémon</i>
   <div *ngFor="let item of bag.berry">
-    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
-
-    </sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -66,7 +69,10 @@
     <a href='/multiplayer/gts'>while trading</a> and something special might happen
   </i>
   <div *ngFor="let item of bag.hold">
-    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)"></sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -129,8 +135,10 @@
   <small><a href="{{movesFr}}" target="_blank">Request new TM</a></small>
   <br>
   <div *ngFor="let item of bag.tms">
-    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
-    </sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
     <strong>{{item.label}}</strong> -
@@ -148,8 +156,10 @@
   <small><a href="{{movesFr}}" target="_blank">Request new TR</a></small>
   <br>
   <div *ngFor="let item of bag.trs">
-    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
-    </sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -164,8 +174,10 @@
     A rock containing a living creature from long ago. Can anything be done with it?
   </i>
   <div *ngFor="let item of bag.fossil">
-    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
-    </sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -178,7 +190,10 @@
   <span title>Key Items</span>
   <i>Items that are key</i>
   <div *ngFor="let item of bag.key">
-    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)"></sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
