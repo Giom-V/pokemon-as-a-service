@@ -1315,15 +1315,15 @@ export const Frogadier = 657
 // 658 potw-658
 export const Greninja = 658
 // 659 potw-659
-// undefined
+export const Bunnelby = 659
 // 660 potw-660
-// undefined
+export const Diggersby = 660
 // 661 potw-661
-// undefined
+export const Fletchling = 661
 // 662 potw-662
-// undefined
+export const Fletchinder = 662
 // 663 potw-663
-// undefined
+export const Talonflame = 663
 // 664 potw-664
 // undefined
 // 665 potw-665
@@ -1381,9 +1381,9 @@ export const Skrelp = 690
 // 691 potw-691
 export const Dragalge = 691
 // 692 potw-692
-// undefined
+export const Clauncher = 692
 // 693 potw-693
-// undefined
+export const Clawitzer = 693
 // 694 potw-694
 export const Helioptile = 694
 // 695 potw-695

@@ -221,6 +221,7 @@ export const MEGA_STONES: ItemId[] = [
   'mewtwoitex', 'mewtwoitey', 'abomasnowite', 'kangaskhanite',
   // OrAs
   'sceptileite', 'swampertite', 'sharpedoite', 'cameruptite',
+  'slowbroite', 'lopunnyite', 'pidgeotite',
 ]
 
 /**

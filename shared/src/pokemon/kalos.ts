@@ -180,7 +180,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Blizzard', 'Smokescreen',]
     ],
-  }),/*
+  }),
   'potw-659': ensurePkmnBuilder({
     species: 'Bunnelby', type1: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -235,7 +235,7 @@ export const kalosBuilder = {
   }),
   'potw-662': ensurePkmnBuilder({
     species: 'Fletchinder', type1: 'Fire', type2: 'Flying', 
-    tiers: [, 'Sky Cup'/*], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
     levelAt: 35, levelTo: 'potw-663',
     pokedex: `From its beak, it expels embers that set  the tall grass on fire. Then it pounces on  the bewildered prey that pop out of the grass.`,
@@ -252,7 +252,7 @@ export const kalosBuilder = {
   }),
   'potw-663': ensurePkmnBuilder({
     species: 'Talonflame', type1: 'Fire', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'/*], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
     pokedex: `In the fever of an exciting battle, it showers embers from the gaps between its feathers and takes to the air.`,
     hp: 78, attack: 81, defense: 71, spAttack: 74, spDefense: 69, speed: 126,
@@ -266,7 +266,7 @@ export const kalosBuilder = {
     'Work Up', 'Confide', 
   ]
 
-  }),
+  }),/*
   'potw-664': ensurePkmnBuilder({
     species: 'Scatterbug', type1: 'Bug', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -442,13 +442,15 @@ export const kalosBuilder = {
     hp: 66, attack: 65, defense: 48, spAttack: 62, spDefense: 57, speed: 52,
     move: ['Razor Leaf'],
     moveTMs: [
-    'Solar Beam', 'Snore', 'Double-Edge', 'Dig', 'Rollout', 
-    'Iron Tail', 'Facade', 'Rock Slide', 'Bulldoze', 'Nature Power', 
-    'Secret Power', 'Surf', 'Protect', 'Swagger', 'Defense Curl', 
-    'Bulk Up', 'Sunny Day', 'Rain Dance', 'Attract', 'Substitute', 
-    'Leech Seed', 'Work Up', 'Confide', 
-  ]
-
+      'Solar Beam', 'Snore', 'Double-Edge', 'Dig', 'Rollout', 
+      'Iron Tail', 'Facade', 'Rock Slide', 'Bulldoze', 'Nature Power', 
+      'Secret Power', 'Surf', 'Protect', 'Swagger', 'Defense Curl', 
+      'Bulk Up', 'Sunny Day', 'Rain Dance', 'Attract', 'Substitute', 
+      'Leech Seed', 'Work Up', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Take Down', 'Leech Seed'],
+    ],
   }),
   'potw-673': ensurePkmnBuilder({
     species: 'Gogoat', type1: 'Grass', 
@@ -458,14 +460,16 @@ export const kalosBuilder = {
     hp: 123, attack: 100, defense: 62, spAttack: 97, spDefense: 81, speed: 68,
     move: ['Horn Leech'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Snore', 'Double-Edge', 'Dig', 
-    'Earthquake', 'Rollout', 'Iron Tail', 'Facade', 'Aerial Ace', 
-    'Rock Slide', 'Bulldoze', 'Giga Impact', 'Nature Power', 'Secret Power', 
-    'Superpower', 'Surf', 'Protect', 'Swagger', 'Defense Curl', 
-    'Bulk Up', 'Sunny Day', 'Rain Dance', 'Attract', 'Substitute', 
-    'Leech Seed', 'Work Up', 'Confide', 
-  ]
-
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Double-Edge', 'Dig', 
+      'Earthquake', 'Rollout', 'Iron Tail', 'Facade', 'Aerial Ace', 
+      'Rock Slide', 'Bulldoze', 'Giga Impact', 'Nature Power', 'Secret Power', 
+      'Superpower', 'Surf', 'Protect', 'Swagger', 'Defense Curl', 
+      'Bulk Up', 'Sunny Day', 'Rain Dance', 'Attract', 'Substitute', 
+      'Leech Seed', 'Work Up', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Aerial Ace', 'Leech Seed'],
+    ],
   }),
   'potw-674': ensurePkmnBuilder({
     species: 'Pancham', type1: 'Fighting', 
@@ -519,13 +523,15 @@ export const kalosBuilder = {
     hp: 75, attack: 80, defense: 60, spAttack: 65, spDefense: 90, speed: 102,
     move: ['Headbutt'],
     moveTMs: [
-    'Snore', 'Dig', 'Iron Tail', 'Facade', 'Charge Beam', 
-    'Hyper Voice', 'Giga Impact', 'Dark Pulse', 'Secret Power', 'Surf', 
-    'Protect', 'Swagger', 'Mimic', 'Thunder Wave', 'Sunny Day', 
-    'Rain Dance', 'Charm', 'Endeavor', 'Attract', 'Captivate', 
-    'Substitute', 'Work Up', 'Cotton Guard', 'Confide', 
-  ]
-
+      'Snore', 'Dig', 'Iron Tail', 'Facade', 'Charge Beam', 
+      'Hyper Voice', 'Giga Impact', 'Dark Pulse', 'Secret Power', 'Surf', 
+      'Protect', 'Swagger', 'Mimic', 'Thunder Wave', 'Sunny Day', 
+      'Rain Dance', 'Charm', 'Endeavor', 'Attract', 'Captivate', 
+      'Substitute', 'Work Up', 'Cotton Guard', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Wild Charge', 'Cotton Guard'],
+    ],
   }),
   'potw-677': ensurePkmnBuilder({
     species: 'Espurr', type1: 'Psychic', 
@@ -850,7 +856,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Confide', 'Venom Drench', 
   ]
 
-  }),/*
+  }),
   'potw-692': ensurePkmnBuilder({
     species: 'Clauncher', type1: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -883,7 +889,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Endure', 'Confide', 
   ]
 
-  }),*/
+  }),
   'potw-694': ensurePkmnBuilder({
     species: 'Helioptile', type1: 'Electric', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
