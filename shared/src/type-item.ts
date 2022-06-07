@@ -133,6 +133,13 @@ export type ItemId =
   'blackaugurite' |
   'linkingcord' |
   'peatblock' |
+  'greenapricorn' |
+  'redapricorn' |
+  'blueapricorn' |
+  'yellowapricorn' |
+  'pinkapricorn' |
+  'blackapricorn' |
+  'whiteapricorn' |
   'kingsrock' |
   'metalcoat' |
   'dragonscale' |
