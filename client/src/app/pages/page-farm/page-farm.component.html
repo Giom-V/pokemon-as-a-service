@@ -30,6 +30,9 @@
   <button mat-button raised (click)="expand()" [disabled]="exec.expand">Expand Land</button>
 </collapsible-card>
 
+<button mat-button *ngIf="plotsReady.length > 1" (click)="harvestAll()">
+  Harvest All Ready
+</button>
 <div class="my-farm">
   <div class="plot" *ngFor="let plot of plots; index as i;">
     <button mat-button (click)="plant(i)" *ngIf="plot.empty" [disabled]="plot.exec">
@@ -50,24 +53,41 @@
 </div>
 
 <dialog #dialog>
-  <h1>{{harvestRes?.label}} Harvest</h1>
-  <p>
-    You received {{harvestRes?.yield}} {{harvestRes?.label}} berries from the plot.
+  <h1 *ngIf="harvestRes.label.length === 1">
+    {{harvestRes.label}} Harvest
+  </h1>
+  <h1 *ngIf="harvestRes.label.length > 1">
+    You plucked some berries
+  </h1>
+  <p *ngIf="harvestRes.label.length === 1">
+    You received {{harvestRes.yield}} {{harvestRes?.label}} berries from the plot.
   </p>
-  <p *ngIf="harvestRes?.weed">
-    <br><br>
-    There are some weeds growing. You pulled them out and obtained a
-    <strong>{{harvestRes?.weedLabel}}</strong>.
-    <sprite-item item="{{harvestRes?.weed}}"></sprite-item>
+  <p *ngIf="harvestRes.label.length > 1">
+    You received:
   </p>
-  <p *ngIf="harvestRes?.pkmn">
-    <br><br>
-    A wild {{harvestRes?.pkmnLabel}} was attracted to the berries. After seeing
-    seeing you, it appears to be filled with excitement. It decides to stay
-    with you.
-    <br><br>
-    <sprite-pokemon badge="{{harvestRes?.pkmn}}"></sprite-pokemon>
-  </p>
+  <ul *ngIf="harvestRes.label.length > 1">
+    <li *ngFor="let label of harvestRes.label; index as i">
+      {{label}} x{{harvestRes.yield[i]}}
+    </li>
+  </ul>
+  <div *ngFor="let weed of harvestRes.weed; index as i">
+    <p *ngIf="weed">
+      <br><br>
+      There are some weeds growing. You pulled them out and obtained a
+      <strong>{{harvestRes.weedLabel[i]}}</strong>.
+      <sprite-item item="{{weed}}"></sprite-item>
+    </p>
+  </div>
+  <div *ngFor="let pkmn of harvestRes.pkmn; index as i">
+    <p *ngIf="pkmn">
+      <br><br>
+      A wild {{harvestRes.pkmnLabel[i]}} was attracted to the berries. After seeing
+      seeing you, it appears to be filled with excitement. It decides to stay
+      with you.
+      <br><br>
+      <sprite-pokemon badge="{{pkmn}}"></sprite-pokemon>
+    </p>
+  </div>
 
   <button mat-button (click)="close()">OK</button>
 </dialog>

@@ -24,20 +24,30 @@ interface Plot {
 }
 
 interface Harvest {
-  label: string
-  yield: string
-  weed?: ItemId
-  weedLabel?: string
-  pkmn?: PokemonId
-  pkmnLabel?: string
+  label: string[]
+  yield: string[]
+  weed: ItemId[]
+  weedLabel: string[]
+  pkmn: PokemonId[]
+  pkmnLabel: string[]
 }
 
+// https://archives.bulbagarden.net/wiki/Category:Berry_plant_sprites
 const dancing: BerryId[] = [
   'aguav', 'apicot', 'aspear', 'babiri', 'belue',
   'bluk', 'charti', 'cheri', 'chesto', 'chilan',
   'chople', 'coba', 'colbur', 'cornn', 'cutsap',
   'durin', 'enigma', 'figy', 'ganlon', 'grepa',
   'haban', 'hondew', 'iapapa', 'jaboca', 'kasib',
+  'kebia', 'kelpsy', 'lansat', 'leppa', 'liechi',
+  'lum', 'magost', 'mago', 'nanab', 'nomel',
+  'occa', 'oran', 'pamtre', 'passho', 'payapa',
+  'pecha', 'persim', 'petaya', 'pinap', 'pomeg',
+  'qualot', 'rabuta', 'rawst', 'razz', 'rindo',
+  'rowap', 'salac', 'shuca', 'sitrus', 'spelon',
+  'starf', 'tamato', 'tanga', 'wacan', 'watmel',
+  'wepear', 'wiki', 'yache',
+  'kee', 'maranga', 'roseli', // Using enigma
 ]
 
 @Component({
@@ -50,7 +60,14 @@ export class PageFarmComponent implements OnInit {
   @ViewChild('items') items?: DialogItemsComponent
   private user?: Users.Doc
   plots?: Plot[] = []
-  harvestRes?: Harvest
+  harvestRes: Harvest = {
+    label: [],
+    yield: [],
+    pkmn: [],
+    pkmnLabel: [],
+    weed: [],
+    weedLabel: [],
+  }
   exec = {
     expand: false
   }
@@ -65,6 +82,17 @@ export class PageFarmComponent implements OnInit {
 
   get plotNum() {
     return this.user?.berryPlots?.toLocaleString() || '0'
+  }
+
+  /**
+   * Returns an array of all plots that are ready, with the value
+   * corresponding to the index of each plot.
+   */
+  get plotsReady() {
+    if (!this.plots) return []
+    return this.plots
+      .map((v, i) => v.ready ? i : -1)
+      .filter(i => i > -1)
   }
 
   constructor(
@@ -150,15 +178,28 @@ export class PageFarmComponent implements OnInit {
     const subscription = this.items!.events.subscribe(async e => {
       if (e === 'CLOSE') {
         if (this.items!._selection.length) {
-          const berry = this.items!._selection[0].item
+          // We can select multiple indexes here
+          // But we can only select one of each berry (picker limitation)
+          const berry = (() => {
+            return this.items!._selection.map(sel => sel.item)
+          })()
+          const indexArray = (() => {
+            const arr = []
+            for (let i = 0; i < berry.length; i++) {
+              arr.push(index + i)
+            }
+            return arr
+          })()
           console.debug(`Plant ${berry} in plot ${index}`)
-          this.plots[index].exec = true
+          for (const i of indexArray) {
+            this.plots[i].exec = true
+          }
           window.requestAnimationFrame(async () => {
             try {
               this.items!.reset()
               await this.firebase.exec('berry_plant', {
                 berry,
-                index,
+                index: indexArray,
               })
               this.snackbar.open('You dropped the seed in the empty hole.', '', {
                 duration: 3000,
@@ -169,7 +210,9 @@ export class PageFarmComponent implements OnInit {
                 duration: 5000,
               })
             } finally {
-              this.plots[index].exec = false
+              for (const i of indexArray) {
+                this.plots[i].exec = false
+              }
             }  
           })
         }
@@ -184,14 +227,27 @@ export class PageFarmComponent implements OnInit {
     const subscription = this.items!.events.subscribe(async e => {
       if (e === 'CLOSE') {
         if (this.items!._selection.length) {
-          const fertilizer = this.items!._selection[0].item
+          // We can select multiple indexes here
+          // But we can only select one of each fertilizer (picker limitation)
+          const fertilizer = (() => {
+            return this.items!._selection.map(sel => sel.item)
+          })()
+          const indexArray = (() => {
+            const arr = []
+            for (let i = 0; i < fertilizer.length; i++) {
+              arr.push(index + i)
+            }
+            return arr
+          })()
           console.log(`Fertilize ${fertilizer} in plot ${index}`)
-          this.plots[index].exec = true
+          for (const i of indexArray) {
+            this.plots[i].exec = true
+          }
           window.requestAnimationFrame(async () => {
             try {
               await this.firebase.exec('berry_fertilize', {
                 fertilizer,
-                index,
+                index: indexArray,
               })
               this.snackbar.open('You sprinkled the fertilizer on your plant.', '', {
                 duration: 3000,
@@ -203,7 +259,9 @@ export class PageFarmComponent implements OnInit {
               })
             } finally {
               this.items!.reset()
-              this.plots[index].exec = false
+              for (const i of indexArray) {
+                this.plots[i].exec = false
+              }
             }
           })
         }
@@ -223,12 +281,12 @@ export class PageFarmComponent implements OnInit {
         // the first. People may write scripts to run things quicker, but the
         // client only works one at a time.
         this.harvestRes = {
-          label: ITEMS[berry[0]].label,
-          weed: weed[0],
-          weedLabel: weed[0] ? ITEMS[weed[0]].label : undefined,
-          pkmn: species[0],
-          pkmnLabel: species[0] ? get(badge[0])?.species : undefined,
-          yield: berryYield[0].toLocaleString(),
+          label: berry.map(b => ITEMS[b].label),
+          weed,
+          weedLabel: weed[0] ? weed.map(w => ITEMS[w].label) : [],
+          pkmn: species,
+          pkmnLabel: species[0] ? species.map(s => get(s)?.species) : [],
+          yield: berryYield.map(y => y.toLocaleString()),
         }
         this.firebase.refreshUser()
       } catch (e: any) {
@@ -237,6 +295,41 @@ export class PageFarmComponent implements OnInit {
         })
       } finally {
         this.plots[index].exec = false
+      }
+    })
+  }
+
+  async harvestAll() {
+    for (const index of this.plotsReady) {
+      this.plots[index].exec = true
+    }
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec<F.BerryHarvest.Req, F.BerryHarvest.Res>('berry_harvest', {
+          index: this.plotsReady
+        })
+        this.dialog!.nativeElement.showModal()
+        const {badge, species, berry, berryYield, weed} = res.data
+        // Although we can return an array of elements, the client only shows
+        // the first. People may write scripts to run things quicker, but the
+        // client only works one at a time.
+        this.harvestRes = {
+          label: berry.map(b => ITEMS[b].label),
+          weed,
+          weedLabel: weed ? weed.map(w => ITEMS[w].label) : [],
+          pkmn: species,
+          pkmnLabel: species ? species.map(s => get(s)?.species) : [],
+          yield: berryYield.map(y => y.toLocaleString()),
+        }
+        this.firebase.refreshUser()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        for (let i = 0; i < this.plots.length; i++) {
+          this.plots[i].exec = true
+        }
       }
     })
   }

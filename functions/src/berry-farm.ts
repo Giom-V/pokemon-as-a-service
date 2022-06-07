@@ -290,7 +290,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
       pokemon: user.pokemon,
       berryPlanted,
       items: user.items,
-      berryGrown: FieldValue.increment(1),
+      berryGrown: FieldValue.increment(dataIndex.length),
       researchCurrent,
     })
 
