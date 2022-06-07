@@ -409,7 +409,7 @@ exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
   // }
 
   return {
-    html, pokedex, selectedPokemon, duplicates, holdItem, badge
+    html, pokedex, selectedPokemon, duplicates, holdItem, badge: badge.toString()
   }
 })
 

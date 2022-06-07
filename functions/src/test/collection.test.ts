@@ -104,6 +104,35 @@ test('Duplicate behavior', t => {
   t.false(availableList.includes('potw-280'), 'Genders are considered dupliates if you have both female and male')
 })
 
+test('Duplicate behavior in lures', t => {
+  const trophygarden = ENCOUNTERS['trophygardenkey']
+  const userDoc: Users.Doc = {
+    ...defaultValues,
+    pokemon: {
+      [Pokemon(I.Clefairy)]: 1,
+      [Pokemon(I.Jigglypuff)]: 1,
+      [Pokemon(I.Roselia)]: 1,
+      [Pokemon(I.Staravia, {gender: 'male'})]: 1,
+    },
+    eggs: [],
+    hiddenItemsFound: [CATCH_CHARM_GSC],
+    items: {},
+    lastPokeball: 0,
+    ldap: 'nobody',
+    battleBoxRecord: [],
+  }
+  const now = new Date()
+  const location: Location = {...Globe['US-BLD'], forecast: 'Snow'} // Boulder is Mountainous
+  const encounter = trophygarden(userDoc, now, location, 'List', {})
+  t.true(encounter.list.includes(P.Kricketot))
+
+  const availableList = deduplicate(encounter, userDoc.pokemon, false)
+  t.false(availableList.includes(P.Jigglypuff), 'Simple Pokemon should be considered duplicate')
+  t.false(availableList.includes(P.Roselia), 'Roselia is already in there')
+  t.true(availableList.includes(P.Pichu), 'Pichu is not duplicate')
+  t.true(availableList.includes(P.Staravia), 'Staravia can also be female')
+})
+
 test('AddIf', t => {
   const userDoc: Users.Doc = {
     ...defaultValues,
