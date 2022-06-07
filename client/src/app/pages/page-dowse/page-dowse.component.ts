@@ -89,7 +89,7 @@ export class PageDowseComponent implements OnInit {
         this.loaded = true
       }
     })
-    if ('launchQueue' in window /*&& 'files' in LaunchParams.prototype*/) {
+    if ('launchQueue' in window && 'files' in (window as any).LaunchParams.prototype) {
       // https://web.dev/file-handling/
       console.info('The File Handling API is supported.');
       (window as any).launchQueue.setConsumer((params) => {
@@ -126,9 +126,13 @@ export class PageDowseComponent implements OnInit {
       } else {
         const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS
           .filter(item => item.docId === hiddenId)
-        const isKeyItemQuest = Q.KEY_ITEM_QUESTS
-          .filter(item => item.docId === hiddenId)
-        const {species} = data
+        // const isKeyItemQuest = Q.KEY_ITEM_QUESTS
+        //   .filter(item => item.docId === hiddenId)
+        if (hiddenId === Q.DEVONSCOPE) {
+          this.dowseType = DowseType.ITEM
+          this.textRes = 'Congrats! You now have the Devon Scope.'
+          return
+        }
         if ('item' in data) {
           this.dowseType = DowseType.MAGNET
           this.res.label = get(data.species).species
