@@ -139,7 +139,8 @@ echo "
 // Here is where we run scripts
 (async () => {
   try {
-    await postBadgeFor('potw-647-shiny')
+    await postBadgeFor('potw-659')
+    await postBadgeFor('potw-660')
 
     // const owners = await getRecipients('1977168197345869825')
     // console.log(owners)

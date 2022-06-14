@@ -1,16 +1,16 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { ItemId } from '../../shared/src/type-item';
 
-export const GROUP_BADGE_ID = 199
+export const GROUP_BADGE_ID = 200
 
 export const MAIL_BADGES = {
-  'potw-198': 'Murkrow',
   'potw-199': 'Slowking',
+  'potw-200': 'Misdreavus',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Power-Up Punch',
-  tr: 'tr-Electric Terrain',
+  tm: 'tm-Petal Blizzard',
+  tr: 'tr-Grassy Terrain',
 }
 
 export const adminIds = [

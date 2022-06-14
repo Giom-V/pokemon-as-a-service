@@ -44,7 +44,8 @@
   "file_handlers": [{
     "action": "/dowsing",
     "accept": {
-      "text/plain": [".pkmnegg", ".pkmn", ".potw", ".txt"]
+      "text/plain": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"],
+      "application/vnd.pokemon-of-the-week+text": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"]
     },
     "icons": [{
       "src": "images/null144.png",
