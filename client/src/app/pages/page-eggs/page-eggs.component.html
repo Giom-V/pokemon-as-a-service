@@ -1,13 +1,15 @@
 <collapsible-card>
   <span title>My Eggs</span>
-  <p *ngIf="eggs.length === 0">Use the Day Care to collect eggs.</p>
+  <p *ngIf="eggs.length === 0">
+    Use the <a href="/multiplayer/daycare">Day Care</a> to collect eggs.
+  </p>
   <p *ngIf="eggs.length > 0">Your eggs are sitting quietly.</p>
   <div id='eggs'>
     <span *ngFor="let item of eggs">
       <span *ngIf="item.isHatching" class="egg hatching" (click)="hatch(item.species)">
         <img src="{{item.sprite}}" title="{{item.status}}" />
         <br>
-        Your egg is hatching!
+        Your egg is ready to hatch!
       </span>
       <span *ngIf="!item.isHatching" class="egg">
         <img src="{{item.sprite}}" title="{{item.status}}" />
@@ -19,14 +21,14 @@
 </collapsible-card>
 
 <dialog #dialog>
-  <span *ngIf="hatchStatus === 'before'">
+  <div *ngIf="hatchStatus === 'before'">
     The egg is hatching...
-  </span>
-  <span *ngIf="hatchStatus === 'after'">
+  </div>
+  <div *ngIf="hatchStatus === 'after'">
     <sprite-pokemon badge="{{hatchSpecies}}" [dialog]="true"></sprite-pokemon>
-    <br>
+    <br><br>
     Your egg hatched into {{hatchLabel}}!
-  </span>
-  <br>
-  <button mat-button (click)="close()">Yay</button>
+    <br><br><br>
+    <button mat-button (click)="close()">Yay</button>
+  </div>
 </dialog>
