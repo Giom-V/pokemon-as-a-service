@@ -563,7 +563,7 @@ interface NotificatonsClearParams {
 export const notifications_clear = functions.https.onCall(async (data: NotificatonsClearParams, context) => {
   const userId = context.auth!.uid
   const {index} = data || {}
-  if (index) {
+  if (index !== undefined) {
     const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
     const {notifications} = userDoc.data()
     if (!notifications) {
