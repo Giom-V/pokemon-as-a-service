@@ -1439,4 +1439,4 @@ export const Zygarde = 718
 // 720 potw-720
 // undefined
 // 721 potw-721
-// undefined
+export const Volcanion = 721
