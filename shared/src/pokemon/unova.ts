@@ -828,7 +828,7 @@ export const unovaBuilder = {
       ['Double-Edge', 'Wild Charge', 'Wish'],
       ['Draining Kiss', 'Baby-Doll Eyes'],
       ['Zen Headbutt', 'Sweet Kiss'],
-      // Refresh
+      ['Dazzling Gleam', 'Icy Wind', 'Refresh'],
     ],
     mega: {
       type2: 'Fairy',
