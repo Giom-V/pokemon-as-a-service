@@ -1325,11 +1325,11 @@ export const Fletchinder = 662
 // 663 potw-663
 export const Talonflame = 663
 // 664 potw-664
-// undefined
+export const Scatterbug = 664
 // 665 potw-665
-// undefined
+export const Spewpa = 665
 // 666 potw-666
-// undefined
+export const Vivillon = 666
 // 667 potw-667
 export const Litleo = 667
 // 668 potw-668
@@ -1397,13 +1397,13 @@ export const Amaura = 698
 // 699 potw-699
 export const Aurorus = 699
 // 700 potw-700
-// undefined
+export const Sylveon = 700
 // 701 potw-701
 export const Hawlucha = 701
 // 702 potw-702
 export const Dedenne = 702
 // 703 potw-703
-// undefined
+export const Carbink = 703
 // 704 potw-704
 export const Goomy = 704
 // 705 potw-705

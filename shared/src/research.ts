@@ -729,6 +729,10 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   SLOWBROITE: megaQuest([P.Slowpoke, P.Slowbro, P.Slowking], 'slowbroite'),
   LOPUNNYITE: megaQuest([P.Buneary, P.Lopunny], 'lopunnyite'),
   PIDGEOTITE: megaQuest([P.Pidgey, P.Pidgeotto, P.Pidgeot], 'pidgeotite'),
+  GLAILITEITE: megaQuest([P.Snorunt, P.Glalie], 'glalieite'),
+  STEELIXITE: megaQuest([P.Onix, P.Steelix], 'steelixite'),
+  SABLEYEITE: megaQuest([P.Sableye], 'sableyeite'),
+  BEEDRILL: megaQuest([P.Weedle, P.Kakuna, P.Beedrill], 'beedrillite'),
 }
 
 /**

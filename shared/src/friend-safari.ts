@@ -30,12 +30,12 @@ export const FriendSafariMap: FriendSafariMapping = {
   l: [P.Pikachu, P.Electabuzz, P.Stunfisk, P.Helioptile], // Electric
   m: [P.Jigglypuff, P.Mawile/*,P.Spritzee, P.Swirlix*/], // Fairy
   n: [P.Throh, P.Sawk, P.Pancham, P.Riolu], // Fighting
-  o: [P.Charmeleon, P.Slugma, P.Larvesta/*P.Pyroar*/], // Fire
+  o: [P.Charmeleon, P.Slugma, P.Larvesta, P.Pyroar], // Fire
   p: [P.Hoothoot, P.Tranquill, P.Woobat, P.Swanna], // Flying
   q: [P.Phantump, P.Pumpkaboo, P.Drifloon, P.Golett], // Ghost
   r: [P.Pansage, P.Ivysaur, P.Swadloon, P.Petilil], // Grass
   s: [P.Rhyhorn, P.Diglett, P.Cubone, P.Nincada], // Ground
-  t: [P.Sneasel, P.Cubchoo/*, P.Bergmite*/, P.Smoochum], // Ice
+  t: [P.Sneasel, P.Cubchoo, P.Bergmite, P.Smoochum], // Ice
   u: [P.Loudred, P.Kecleon, P.Audino, P.Minccino], // Normal
   v: [P.Venomoth, P.Ariados, P.Swalot, P.Trubbish], // Poison
   w: [P.Abra, P.Drowzee, P.Spoink, P.Munna], // Psychic
@@ -46,18 +46,18 @@ export const FriendSafariMap: FriendSafariMapping = {
   B: [P.Sableye, P.Absol, P.Liepard, P.Inkay], // Dark
   C: [P.Seadra, P.Swablu, P.Deino, P.Skrelp], // Dragon
   D: [P.Manectric, P.Luxio, P.Zebstrika, P.Galvantula], // Electric
-  E: [P.Clefairy, P.Floette/*, P.Carbink*/, P.Cottonee], // Fairy
+  E: [P.Clefairy, P.Floette, P.Carbink, P.Cottonee], // Fairy
   F: [P.Makuhita, P.Breloom, P.Tyrogue, P.Croagunk], // Fighting
-  G: [P.Vulpix, P.Braixen/*, P.Fletchinder*/, P.Houndour], // Fire
-  H: [P.Tropius, P.Rufflet/*, P.Fletchinder,*/, P.Hawlucha], // Flying
+  G: [P.Vulpix, P.Braixen, P.Fletchinder, P.Houndour], // Fire
+  H: [P.Tropius, P.Rufflet, P.Fletchinder, P.Hawlucha], // Flying
   I: [P.Sableye, P.Yamask, P.Frillish, P.Honedge], // Ghost
   J: [P.Maractus, P.Quilladin, P.Bayleef, P.Gogoat], // Grass
-  K: [Potw(P.Gastrodon, {form: 'eastsea'}), P.Palpitoad/*, P.Diggersby*/, P.Baltoy], // Ground
+  K: [Potw(P.Gastrodon, {form: 'eastsea'}), P.Palpitoad, P.Diggersby, P.Baltoy], // Ground
   L: [P.Dewgong, P.Shellder, P.Lapras, P.Piloswine], // Ice
   M: [P.Chansey, P.Ditto, P.Eevee, P.Smeargle], // Normal
   N: [P.Muk, P.Drapion, P.Toxicroak, P.Whirlipede], // Poison
   O: [P.Wobbuffet, P.Sigilyph, P.Espurr, P.Xatu], // Psychic
-  P: [P.Rhyhorn, P.Shuckle/*, P.Barbarcle*/, P.Bonsly], // Rock
+  P: [P.Rhyhorn, P.Shuckle, P.Barbaracle, P.Bonsly], // Rock
   Q: [P.Pineco, P.Klefki, P.Lairon, P.Durant], // Steel
   R: [P.Floatzel, P.Poliwhirl, P.Azumarill, P.Tentacool], // Water
   S: [P.Yanma, P.Whirlipede, P.Swadloon, P.Durant], // Bug

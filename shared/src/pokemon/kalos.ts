@@ -266,7 +266,7 @@ export const kalosBuilder = {
     'Work Up', 'Confide', 
   ]
 
-  }),/*
+  }),
   'potw-664': ensurePkmnBuilder({
     species: 'Scatterbug', type1: 'Bug', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -314,10 +314,10 @@ export const kalosBuilder = {
     'Endeavor', 'Attract', 'Substitute', 'Confide', 
   ],
   novelMoves: [[],
-    /* ['Powder'] *//*
+    /* ['Powder'] */
   ],
 
-  }),*/
+  }),
   'potw-667': ensurePkmnBuilder({
     species: 'Litleo', type1: 'Fire', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE', gender: ['male', 'female'],
@@ -1006,7 +1006,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Mist', 'Confide', 
   ]
 
-  }),/*
+  }),
   'potw-700': ensurePkmnBuilder({
     species: 'Sylveon', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'pokeball',
@@ -1024,7 +1024,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),*/
+  }),
   'potw-701': ensurePkmnBuilder({
     species: 'Hawlucha', type1: 'Fighting', type2: 'Flying', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'greatball',
@@ -1059,7 +1059,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),/*
+  }),
   'potw-703': ensurePkmnBuilder({
     species: 'Carbink', type1: 'Rock', type2: 'Fairy',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'greatball',
@@ -1076,7 +1076,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),*/
+  }),
   'potw-704': ensurePkmnBuilder({
     species: 'Goomy', type1: 'Dragon',
     tiers: ['Tiny Cup'], shiny: 'FALSE', release: 'pokeball',
@@ -1461,7 +1461,7 @@ export const kalosBuilder = {
   }),
   'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY'
+    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `When this legendary Pokémon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Dark Pulse', 'Oblivion Wing'],
@@ -1622,7 +1622,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),
+  }),*/
   'potw-721': ensurePkmnBuilder({
     species: 'Volcanion', type1: 'Fire', type2: 'Water',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL',
@@ -1638,5 +1638,5 @@ export const kalosBuilder = {
     'Mist', 'Confide', 
   ]
 
-  }),*/
+  }),
 }

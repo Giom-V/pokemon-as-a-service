@@ -338,6 +338,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Fennekin, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
   list.push(...addIf(P.Fennekin, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
   list.push(...addIf(P.Froakie, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
+  list.push(...addIf(P.Scatterbug, {gate: CATCH_CHARM_BW, item: ['beedrillite']}, p))
   list.push(...addIf(P.Bunnelby, {gate: CATCH_CHARM_BW, item: ['lopunnyite']}, p))
   list.push(...addIf(P.Fletchling, {gate: CATCH_CHARM_BW, item: ['pidgeotite']}, p))
   list.push(...addIf(P.Espurr, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
@@ -602,6 +603,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Braixen, {gate: CATCH_CHARM_BW, item: ['charizarditex']}, p))
   list.push(...addIf(P.Braixen, {gate: CATCH_CHARM_BW, item: ['charizarditey']}, p))
   list.push(...addIf(P.Frogadier, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
+  list.push(...addIf(P.Spewpa, {gate: CATCH_CHARM_BW, item: ['beedrillite']}, p))
   list.push(...addIf(P.Diggersby, {gate: CATCH_CHARM_BW, item: ['lopunnyite']}, p))
   list.push(...addIf(P.Fletchinder, {gate: CATCH_CHARM_BW, item: ['pidgeotite']}, p))
   list.push(...addIf(P.Meowstic, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
@@ -826,6 +828,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Sliggoo, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))
   list.push(...addIf(P.Pyroar, {gate: CATCH_CHARM_BW, item: ['cameruptite']}, p))
   list.push(...addIf(P.Barbaracle, {gate: CATCH_CHARM_BW, item: ['sharpedoite']}, p))
+  list.push(...addIf(P.Carbink, {gate: CATCH_CHARM_BW, item: ['steelixite']}, p))
 
 
   return {

@@ -198,7 +198,7 @@ export const ENCOUNTER_MAP =
 "potw-221":[{"pokemon":"potw-221","rarity":1,"method":["Requires Catching Charm"],"item":"greatball"},{"pokemon":"potw-221","rarity":1,"method":[],"item":"friendsafaripass"}],
 "potw-226":[{"pokemon":"potw-226","rarity":2,"method":["Requires Catching Charm","Oceanic places"],"item":"greatball"},{"pokemon":"potw-226","rarity":1,"method":[],"item":"heavyball"},{"pokemon":"potw-226","rarity":1,"method":[],"item":"lureball"},{"pokemon":"potw-226","rarity":1,"method":[],"item":"friendsafaripass"}],
 "potw-227":[{"pokemon":"potw-227","rarity":1,"method":["Requires Catching Charm"],"item":"greatball"},{"pokemon":"potw-227","rarity":1,"method":[],"item":"friendsafaripass"}],
-"potw-201-var4":[{"pokemon":"potw-201-var4","rarity":2,"method":["Requires Catching Charm","Requires Unown Report in bag","One more condition"],"item":"greatball"}],
+"potw-201-var2":[{"pokemon":"potw-201-var2","rarity":2,"method":["Requires Catching Charm","Requires Unown Report in bag","One more condition"],"item":"greatball"}],
 "potw-253":[{"pokemon":"potw-253","rarity":1,"method":["Requires Catching Charm"],"item":"greatball"},{"pokemon":"potw-253","rarity":2,"method":["Requires Catching Charm"],"item":"fastball"}],
 "potw-256":[{"pokemon":"potw-256","rarity":1,"method":["Requires Catching Charm"],"item":"greatball"}],
 "potw-259":[{"pokemon":"potw-259","rarity":1,"method":["Requires Catching Charm"],"item":"greatball"}],

@@ -890,8 +890,12 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tm-Relic Song': {
-    filter: [B2.Potw(P.Meloetta, {form: 'aria'})],
+    filter: [P.Meloetta, B2.Potw(P.Meloetta, {form: 'aria'})],
     pokemon: {
+      [P.Meloetta]: {
+        badge: B2.Potw(P.Meloetta, {form: 'pirouette'}),
+        changeForm: true,
+      },
       [B2.Potw(P.Meloetta, {form: 'aria'})]: {
         badge: B2.Potw(P.Meloetta, {form: 'pirouette'}),
         changeForm: true,
@@ -950,6 +954,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [P.Pancham]: {
         badge: P.Pangoro,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'tr-Charm': {
+    filter: [P.Eevee],
+    pokemon: {
+      [P.Eevee]: {
+        badge: P.Sylveon,
       }
     },
     usable: () => true,
@@ -1347,6 +1361,20 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
     }
     badge.id = PI.Aurorus
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Spewpa) {
+    const {vivillon} = location
+    if (!vivillon) {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label}`)
+    }
+    badge.id = PI.Vivillon
+    badge.personality.form = vivillon
     return {
       consumedItem: true,
       output: badge.toLegacyString(),
