@@ -97,3 +97,9 @@ h3.tip {
     height: 72px;
   }
 }
+
+mat-spinner {
+  position: fixed;
+  bottom: 16px;
+  right: 32px;
+}
