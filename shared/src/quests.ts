@@ -672,7 +672,17 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_BW,
   hint: ['The truth is out there, on the other side.'],
   item: 'revealglass',
-},/* {
+}, {
+  docId: L.VIVILLON,
+  quest: L.PokeballVivillon,
+  badge: 'potw-666-pokeball',
+  title: 'The elusive PokéBall Form Vivillon',
+  gate: CATCH_CHARM_XY,
+  hint: ['If you collect enough Vivillon, a rare one may appear.'],
+  encounter: Potw(P.Vivillon, {form: 'pokeball'}),
+  recyclable: true,
+},
+/* {
   docId: L.XERNEAS,
   quest: L.Xerneas,
   badge: 'xerneas',
@@ -698,7 +708,31 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_XY,
   hint: ['Have you seen something green slithering around? It gives me the creeps.'],
   item: 'zygardecell',
-}]
+}, /*{
+  docId: L.HOOPA,
+  quest: L.Hoopa,
+  badge: 'hoopa',
+  title: 'Wishes are easy and fun to do',
+  gate: CATCH_CHARM_XY,
+  hint: ['You are on the search for a wishing Pokémon.'],
+  encounter:
+}, {
+  docId: L.PRISONBOTTLE,
+  quest: L.PrisonBottle,
+  badge: 'prisonbottle',
+  title: 'Actually, be careful what you wish for',
+  gate: CATCH_CHARM_XY,
+  hint: ['This wishing Pokémon belongs in an ancient vessel'],
+  item: 'prisonbottle',
+}, {
+  docId: L.VOLCANION,
+  quest: L.Volcanion,
+  badge: 'volcanion',
+  title: 'Eruption',
+  gate: CATCH_CHARM_XY,
+  hint: ['Something amiss is happening at the power plant.'],
+  encounter: P.Volcanion,
+}*/]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
   docId: CATCH_CHARM_RBY,
@@ -752,8 +786,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyMeloetta',
   badge: 'potw-648-shiny',
   boss: Potw(P.Meloetta, {shiny: true, var: 1}),

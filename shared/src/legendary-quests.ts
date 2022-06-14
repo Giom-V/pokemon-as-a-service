@@ -11,6 +11,7 @@ import { Users } from "./server-types";
 import { FriendSafariMap } from "./friend-safari";
 import { Region } from "./pokedex";
 import { MoveId } from "./type-move-meta";
+import { calculateNetWorth } from "./events";
 
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
@@ -86,9 +87,11 @@ export const KYUREM_WHITE = 'WHITEDRAGON'
 export const THERIAN = 'LOOKING_GLASS'
 
 // Gen 6 IDs
+export const VIVILLON = 'POKEBALLFLY'
 export const XERNEAS = 'XLIFEPOKEMON'
 export const YVELTAL = 'YDESTRUCTIONPOKEMON'
 export const ZYGARDECELL = 'POKEMONZ'
+export const VOLCANION = 'STEAMENGINE'
 
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
@@ -198,6 +201,7 @@ export function countItem(item: ItemId[]): (req: Requirements) => number {
 export function registerShinyRegion(region: Region): (req: Requirements) => number {
   return (req: Requirements) => {
     const badgeMap = new Map()
+    if (!req.pokemon) return 0
     for (const key of Object.keys(req.pokemon)) {
       const badge = new Badge(key)
       if (badge.personality.shiny) {
@@ -1669,6 +1673,38 @@ export const getRevealGlass: LegendaryQuest = {
   }]
 }
 
+export const PokeballVivillon: LegendaryQuest = {
+  hints: [{
+    completed: haveCaught(666),
+    msg: 'Catch 666 Pokémon.',
+  }, {
+    completed: (r) => calculateNetWorth(r as unknown as Users.Doc) >= 666,
+    msg: 'Have over 666 in wealth.'
+  }, {
+    completed: requirePotw([
+      Potw(P.Vivillon, {form: 'archipelago'}),
+      Potw(P.Vivillon, {form: 'continental'}),
+      Potw(P.Vivillon, {form: 'elegant'}),
+      Potw(P.Vivillon, {form: 'garden'}),
+      Potw(P.Vivillon, {form: 'highplains'}),
+      Potw(P.Vivillon, {form: 'icysnow'}),
+      Potw(P.Vivillon, {form: 'jungle'}),
+      Potw(P.Vivillon, {form: 'marine'}),
+      Potw(P.Vivillon, {form: 'meadow'}),
+      Potw(P.Vivillon, {form: 'modern'}),
+      Potw(P.Vivillon, {form: 'monsoon'}),
+      Potw(P.Vivillon, {form: 'ocean'}),
+      Potw(P.Vivillon, {form: 'polar'}),
+      Potw(P.Vivillon, {form: 'river'}),
+      Potw(P.Vivillon, {form: 'sandstorm'}),
+      Potw(P.Vivillon, {form: 'savanna'}),
+      Potw(P.Vivillon, {form: 'sun'}),
+      Potw(P.Vivillon, {form: 'tundra'}),
+    ]),
+    msg: 'Catch Vivillon in its many forms.'
+  }]
+}
+
 export const Xerneas: LegendaryQuest = {
   hints: [{
     completed: requireItem('charizarditex'),
@@ -1793,10 +1829,10 @@ export const ZygardeCell: LegendaryQuest = {
     msg: "This one's haircut is a tad matronly."
   }, {
     completed: requireItem('tm-Infestation'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Bug-type leader Viola.'
   }, {
     completed: requireItem('tm-Head Smash'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Rock-type leader Grant.'
   }]
 }
 
@@ -1812,7 +1848,7 @@ export const Diancie: LegendaryQuest = {
       // P.Aromatisse,
       // P.Slurpuff,
       P.Barbaracle,
-      // P.Sylveon
+      P.Sylveon,
     ]),
     msg: 'There are a number of Fairy and Rock-type Pokémon from the Kalos region.'
   }, {
@@ -1836,10 +1872,10 @@ export const Diancie: LegendaryQuest = {
     msg: 'Have you mastered Mega Evolution in the Kalos region?'
   }, {
     completed: requireItem('tm-Power-Up Punch'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Fighting-type leader Korrina.'
   }, {
     completed: requireItem('tm-Petal Blizzard'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Grass-type leader Ramos.'
   }]
 }
 
@@ -1852,6 +1888,8 @@ export const Hoopa: LegendaryQuest = {
     msg: 'Have you seen this Pokémon? It once brightened the prehistoric lands of Kalos.'
   }, {
     completed: requirePotw([
+      // Dynamically pull in every form
+      ...get('potw-666')!.syncableForms!.map(form => Potw(P.Vivillon, {form}))
     ]),
     msg: 'Did you know that this Pokémon\'s form depends on where it is when it evolves?'
   }, {
@@ -1865,13 +1903,13 @@ export const Hoopa: LegendaryQuest = {
     msg: "This one's haircut gives major Egyptian vibes."
   }, {
     completed: requireItem([]),
-    msg: 'TODO'
+    msg: 'Have you mastered Mega Evolution in the Hoenn region?'
   }, {
     completed: requireItem('tm-Nuzzle'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Electric-type leader Clemont.'
   }, {
     completed: requireItem('tm-Play Rough'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Fairy-type leader Valerie.'
   }]
 }
 
@@ -1939,9 +1977,9 @@ export const Volcanion: LegendaryQuest = {
     msg: 'Have you mastered Mega Evolution?'
   }, {
     completed: requireItem('tm-Psyshock'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Psychic-type leader Olympia.'
   }, {
     completed: requireItem('tm-Freeze-Dry'),
-    msg: 'Placeholder'
+    msg: 'Receive a gift from Ice-type leader Wulfric.'
   }]
 }
