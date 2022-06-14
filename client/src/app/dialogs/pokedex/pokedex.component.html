@@ -19,19 +19,21 @@
 
   <mat-tab-group>
     <mat-tab label="Summary">
-      <sprite-item item="{{badge.personality.pokeball}}"></sprite-item>
+      <sprite-item class="caught" item="{{badge.personality.pokeball}}"></sprite-item>
       {{caughtLocation}}
-      <mat-chip *ngFor="let tag of tags" class="tag" (removed)="removeTag(tag)">
-        <mat-icon>label</mat-icon>
-        {{tag}}
-        <button matChipRemove>
-          <mat-icon>cancel</mat-icon>
-        </button>
-      </mat-chip>
-      <mat-chip class="tag button" role="button" (click)="openTagModal()">
-        <mat-icon>new_label</mat-icon>
-        Add Tag
-      </mat-chip>
+      <div *ngIf="canTag">
+        <mat-chip *ngFor="let tag of tags" class="tag" (removed)="removeTag(tag)">
+          <mat-icon>label</mat-icon>
+          {{tag}}
+          <button matChipRemove>
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip>
+        <mat-chip class="tag button" role="button" (click)="openTagModal()">
+          <mat-icon>new_label</mat-icon>
+          Add Tag
+        </mat-chip>
+      </div>
       <br>
 
       <span class="dex-entry">

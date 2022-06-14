@@ -9,6 +9,7 @@ import { Badge, MATCH_GTS, Tag } from '../../../../../shared/src/badge3';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { CelServiceService } from 'src/app/service/cel-service.service';
 import { CelDialogComponent } from 'src/app/dialogs/cel-dialog/cel-dialog.component';
+import { get } from '../../../../../shared/src/pokemon';
 
 interface SelectionInternal {
   species: PokemonId
@@ -25,6 +26,7 @@ export class PickerPokemonComponent implements OnInit {
   @ViewChild('cel') celDialog: CelDialogComponent
   readonly selection: Subject<PokemonId[]> = new Subject()
   useCel = false
+  customTags: string[] = []
   entries: [PokemonId, number][] = []
   filteredEntries: [PokemonId, number][] = []
   filter?: string = ''
@@ -61,6 +63,7 @@ export class PickerPokemonComponent implements OnInit {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
+        this.customTags = user.customTags ?? []
         this.refilter()
         this.useCel = user.settings.flagSearch2
         if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
@@ -106,14 +109,21 @@ export class PickerPokemonComponent implements OnInit {
     })
   }
 
+  /**
+   * General non-CEL filter
+   */
   refilter() {
     this.filteredEntries = this.entries.filter(([p, _]) => {
       if (!this.filter) return true
       const badge = new Badge(p)
+      const db = get(badge.toLegacyString())
       const label = badge.toLabel()
       const notHasName = !label.toLowerCase().includes(this.filter.toLowerCase())
       const notHasTag = !badge.defaultTags?.includes(this.filter.toUpperCase() as Tag)
-      if (notHasName && notHasTag) {
+      const notHasCustomTag = !badge.tags?.map(tag => this.customTags[tag]).includes(this.filter.toLowerCase())
+      const notHasType = db.type1.toLowerCase() !== this.filter.toLowerCase() &&
+          db.type2?.toLowerCase() !== this.filter.toLowerCase()
+      if (notHasName && notHasTag && notHasCustomTag && notHasType) {
         return false
       }
       return true

@@ -12,7 +12,7 @@
 <div *ngIf="multiple !== true">
   <span *ngFor="let entry of filteredEntries">
     <sprite-pokemon *ngFor="let i of array(entry[1])"
-      badge="{{entry[0]}}" [dialog]="true">
+      badge="{{entry[0]}}" [dialog]="true" [tag]="true">
     </sprite-pokemon>
   </span>
 </div>
@@ -20,7 +20,7 @@
 <div *ngIf="multiple === true">
   <span *ngFor="let entry of filteredEntries">
     <sprite-pokemon *ngFor="let i of array(entry[1]); index as n"
-      (click)="handle(entry[0], n)"
+      (click)="handle(entry[0], n)" [tag]="true"
       badge="{{entry[0]}}" class="{{spriteClass(entry[0], n)}}">
     </sprite-pokemon>
   </span>

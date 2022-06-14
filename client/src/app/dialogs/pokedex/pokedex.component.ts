@@ -29,6 +29,7 @@ export interface PokedexData {
 export class PokedexDialog implements OnInit {
   @ViewChild('tagger') tagger?: TagComponent
   badge?: Badge
+  canTag: boolean = false
   pokemon?: PokemonDoc
   eggGroup: string[]
   eggBase: string[]
@@ -102,8 +103,9 @@ export class PokedexDialog implements OnInit {
     })
   }
 
-  openDex(pkmnId: PokemonId) {
+  openDex(pkmnId: PokemonId, canTag: boolean = false) {
     this.badge = new Badge(pkmnId)
+    this.canTag = canTag
     const lookupId = this.badge.toLegacyString()
     this.pokemon = Pkmn.get(lookupId)!
     this.key = (this.pokemon as any)['key'] as BadgeId

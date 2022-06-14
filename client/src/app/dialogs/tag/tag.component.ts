@@ -21,7 +21,7 @@ export class TagComponent implements OnInit {
   separatorKeysCodes: number[] = [ENTER, COMMA]
   species: PokemonId[] = []
   tags: string[] = []
-  customTagList: string[] = []
+  customTagList?: string[] = []
   filteredTags: Observable<string[]>
   tagCtrl = new FormControl()
   exec = {
@@ -38,13 +38,13 @@ export class TagComponent implements OnInit {
     )
     this.firebase.subscribeUser(user => {
       if (user) {
-        this.customTagList = user.customTags
+        this.customTagList = user.customTags ?? []
       }
     })
   }
 
   get customTagListStr() {
-    return this.customTagList.join(', ')
+    return this.customTagList?.join(', ') ?? ''
   }
 
   ngOnInit(): void {

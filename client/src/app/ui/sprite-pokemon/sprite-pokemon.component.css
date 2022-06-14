@@ -38,6 +38,13 @@ img {
   background-size: contain;
   background-repeat: no-repeat;
   background-size: cover;
+  transition-duration: 0.15s;
+  transition-property: 'opacity';
+  /* opacity: 0; */
+}
+
+img.loaded {
+  opacity: 1;
 }
 
 :host(.small) img {

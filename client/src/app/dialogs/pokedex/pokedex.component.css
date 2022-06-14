@@ -56,7 +56,7 @@ td.min div {
   height: 24px;
 }
 
-sprite-item.method {
+sprite-item.method, sprite-item.caught {
   vertical-align: middle;
 }
 

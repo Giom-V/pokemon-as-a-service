@@ -20,8 +20,10 @@ import { ElementRef } from '@angular/core';
 export class SpritePokemonComponent implements OnChanges {
   @Input('badge') badge?: PokemonId | string
   @Input('dialog') showDialog = false
+  @Input('tag') canTag = false
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('ddex') ddex?: ElementRef<PokedexDialog>
+  @ViewChild('img') img: ElementRef<HTMLImageElement>
   src?: string
   alt?: string
   var?: number
@@ -45,11 +47,15 @@ export class SpritePokemonComponent implements OnChanges {
     }
   }
 
+  load() {
+    // this.img!.nativeElement.classList.add('loaded')
+  }
+
   openDialog() {
     if (this.showDialog) {
       this.dialogs.openPokedex({
         badge: this.badge as PokemonId,
-      })
+      }, this.canTag)
     }
   }
 }
