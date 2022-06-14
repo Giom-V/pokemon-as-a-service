@@ -39,6 +39,7 @@
   </p>
   <p>
     <button mat-button raised (click)="openBosses()">View Bosses</button>
+    <button mat-button raised (click)="openPrizes()">View Prizes</button>
   </p>
 
   <small *ngIf="lastRaidDate">
@@ -146,7 +147,7 @@
     <ul id="my-raids-list">
       <li *ngFor="let item of myRaids">
         <a class="raid"
-            href="/raids?{{item.id}}">
+            routerLink="/raids" [queryParams]="item.query">
           Versus
           <sprite-pokemon badge="{{item.boss}}" class="classified small">
           </sprite-pokemon>
@@ -165,7 +166,7 @@
     <ul id="joined-raids-list">
       <li *ngFor="let item of joinedRaids">
         <a class="raid"
-            href="/raids?{{item.id}}">
+            routerLink="/raids" [queryParams]="item.query">
           Versus
           <sprite-pokemon badge="{{item.boss}}" class="classified small">
           </sprite-pokemon>
@@ -183,10 +184,12 @@
     <h3>Public raids</h3>
     <small>There are {{publicRaids.length}} public raids.</small>
     <br>
+    <input [(ngModel)]="publicRaidFilter" placeholder="Search Badge ID, Label, or Stars" />
+    <br>
     <ul id="public-raids-list">
-      <li *ngFor="let item of publicRaids">
+      <li *ngFor="let item of filteredPublicRaids">
         <a class="raid"
-            href="/raids?{{item.id}}">
+            routerLink="/raids" [queryParams]="item.query">
           Versus
           <sprite-pokemon badge="{{item.boss}}"
             class="classified small">
@@ -444,6 +447,43 @@
   <pokemon-datalist filter="evolved" #voter></pokemon-datalist>
   <button mat-button raised (click)="raidVote()" [disabled]="exec.raidVote">Cast Vote</button>
   <button mat-button raised (click)="closeBosses()">
+    Close
+  </button>
+</dialog>
+
+<dialog #dprizes>
+  <p>
+    Below are the list of prizes in each tier. Your rewards will be selected from this pool.
+  </p>
+  <br>
+  <strong>1-Star</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[1]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>2-Star</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[2]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>3-Star</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[3]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>4-Star</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[4]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>5-Star</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[5]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>Tiny Raid</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[7]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>Expert Raid</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[8]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>Grand Underground Raid</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[9]" item="{{item}}"></sprite-item>
+  <br><br>
+  <strong>Legendary Raid</strong><br>
+  <sprite-item *ngFor="let item of raidPrizes[10]" item="{{item}}"></sprite-item>
+  <br><br>
+  <button mat-button raised (click)="closePrizes()">
     Close
   </button>
 </dialog>

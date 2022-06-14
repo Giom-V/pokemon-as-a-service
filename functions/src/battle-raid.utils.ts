@@ -15,6 +15,7 @@ import { toRequirements } from "./users"
 import { BadgeId, PokemonId } from "../../shared/src/pokemon/types"
 import { getAllEvolutions } from "../../shared/src/pokemon"
 import { getAllPokemon } from "../../shared/src/badge-inflate"
+import { EXPIRY_TIME, raidBattleSettings as sharedSettings, SharedRaidSetting } from "../../shared/src/raid-settings"
 
 // STATES
 export const CREATED = 0
@@ -26,35 +27,12 @@ export const EXPIRED = 3
  */
 export const NEARLY_COMPLETED = 4
 
-/**
- * Start within ~3 days!
- */
-export const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3.25
-
-export interface RaidBattleSetting {
+export interface RaidBattleSetting extends SharedRaidSetting {
   buff: (opponent: Pokemon) => void
   moves: (self: Pokemon) => number
   targetingLogic: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
   moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
   pctLogs: Array<Array<number | string>>
-  maxMembers: number
-  /**
-   * Number of wishing pieces needed.
-   */
-  wishes: number
-  /**
-   * Cost in number of raid passes.
-   */
-  cost: number
-  /**
-   * Specifies eligibility to create one of these raids,
-   * but does not apply to joining one.
-   */
-  eligible?: (quest: Requirements) => boolean
-  /**
-   * List of potential prizes that you may get from winning.
-   */
-  prizes: ItemId[]
   /**
    * If true, players must manually claim prizes after raid.
    */
@@ -64,19 +42,17 @@ export interface RaidBattleSetting {
 export const raidBattleSettings: RaidBattleSetting[] = [
   // 0-Star
   {
+    ...sharedSettings[0],
     buff: () => {},
     moves: () => 1,
     moveLogic: () => undefined,
     targetingLogic: (_, __, targets) => randomItem(targets),
     pctLogs: [],
-    maxMembers: 1,
-    wishes: 0,
-    cost: 0,
-    prizes: potentialPrizes[0],
     mandateClaim: false,
   },
   // 1-Star
   {
+    ...sharedSettings[1],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 8.5
       opponent.currentHp *= 8.5
@@ -119,14 +95,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     pctLogs: [
       [0.5, 'The opponent is growing weary.'],
     ],
-    maxMembers: 4,
-    wishes: 1,
-    cost: 1,
-    prizes: potentialPrizes[1],
     mandateClaim: false,
   },
   // 2-Star
   {
+    ...sharedSettings[2],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 13.5
       opponent.currentHp *= 13.5
@@ -175,14 +148,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     pctLogs: [
       [0.25, 'The opponent is looking tired. It is acting more aggressively!']
     ],
-    maxMembers: 8,
-    wishes: 2,
-    cost: 1,
-    prizes: potentialPrizes[2],
     mandateClaim: false,
   },
   // 3-Star
   {
+    ...sharedSettings[3],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 18.5
       opponent.currentHp *= 18.5
@@ -238,14 +208,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     pctLogs: [
       [0.5, 'The opponent is looking tired. It is acting more aggressively!']
     ],
-    maxMembers: 12,
-    wishes: 3,
-    cost: 2,
-    prizes: potentialPrizes[3],
     mandateClaim: false,
   },
   // 4-Star
   {
+    ...sharedSettings[4],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 22.5
       opponent.currentHp *= 22.5
@@ -301,14 +268,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     pctLogs: [
       [0.5, 'The opponent is looking tired. It is acting more aggressively!']
     ],
-    maxMembers: 16,
-    wishes: 4,
-    cost: 2,
-    prizes: potentialPrizes[4],
     mandateClaim: false,
   },
   // 5-Star
   {
+    ...sharedSettings[5],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 26.5
       opponent.currentHp *= 26.5
@@ -365,14 +329,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       [0.5, 'The opponent is looking tired. It is acting more defensively!'],
       [0.25, 'The opponent is looking exhausted. It is acting more aggressively!'],
     ],
-    maxMembers: 20,
-    wishes: 5,
-    cost: 3,
-    prizes: potentialPrizes[5],
     mandateClaim: false,
   },
   // 6-Star
   {
+    ...sharedSettings[6],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 28
       opponent.currentHp *= 28
@@ -429,14 +390,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       [0.5, 'The opponent is looking tired. It is acting more defensively!'],
       [0.15, 'The opponent is looking exhausted. It is acting more aggressively!'],
     ],
-    maxMembers: 24,
-    wishes: 5,
-    cost: 3,
-    prizes: potentialPrizes[6],
     mandateClaim: false,
   },
   // 7-Star (Tiny Raids)
   {
+    ...sharedSettings[7],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 7
       opponent.currentHp *= 7
@@ -484,21 +442,14 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       // Otherwise choose a random target
       return randomItem(targets)
     },
-    /**
-     * Requires more than 50 raid victories
-     */
-    eligible: (quest) => quest.raidRecord && quest.raidRecord[1] > 50,
     pctLogs: [
       [0.5, 'The opponent is looking tired. It is acting more defensively!'],
     ],
-    maxMembers: 4,
-    wishes: 2,
-    cost: 2,
-    prizes: potentialPrizes[7],
     mandateClaim: true,
   },
   // 8-Star (Expert Raids)
   {
+    ...sharedSettings[8],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 11.5
       opponent.currentHp *= 11.5
@@ -552,21 +503,14 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       })
       return weakerTargets[0]
     },
-    /**
-     * Requires the shiny charm to be able to create these raids.
-     */
-    eligible: (quest) => quest.hiddenItemsFound.includes(SHINY_CHARM),
     pctLogs: [
       [0.5, 'The opponent is looking tired. It is acting more aggressively!'],
     ],
-    maxMembers: 4,
-    wishes: 2,
-    cost: 2,
-    prizes: potentialPrizes[8],
     mandateClaim: true,
   },
   // 9-Star (Grand Underground Raids)
   {
+    ...sharedSettings[9],
     buff: (opponent: Pokemon) => {
       opponent.totalHp *= 9.5
       opponent.currentHp *= 9.5
@@ -629,98 +573,83 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       })
       return weakerTargets[0]
     },
-    /**
-     * Requires the explorer kit to be able to create these raids.
-     */
-    eligible: (quest) => hasItem(quest as unknown as Users.Doc, 'explorerkit'),
     pctLogs: [
       [0.67, 'The opponent is looking endangered. It is acting more aggressively!'],
       [0.33, 'The opponent is looking extinct. It is acting more assertive!'],
     ],
-    maxMembers: 4,
-    wishes: 2,
-    cost: 2,
-    prizes: potentialPrizes[9],
     mandateClaim: true,
   },
-    // 10-Star (Legendary Raids)
-    {
-      buff: (opponent: Pokemon) => {
-        opponent.totalHp *= 8.5
-        opponent.currentHp *= 8.5
-        opponent.attack *= 3
-        opponent.spAttack *= 3
-        opponent.defense *= 2.75
-        opponent.spDefense *= 2.75
-        opponent.speed *= 2
-      },
-      moves: (self: Pokemon) => {
+  // 10-Star (Legendary Raids)
+  {
+    ...sharedSettings[10],
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 8.5
+      opponent.currentHp *= 8.5
+      opponent.attack *= 3
+      opponent.spAttack *= 3
+      opponent.defense *= 2.75
+      opponent.spDefense *= 2.75
+      opponent.speed *= 2
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.33) {
+        return 5
+      } else if (pct < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
         const pct = self.currentHp / self.totalHp
         if (pct < 0.33) {
-          return 5
-        } else if (pct < 0.5) {
-          // Be more aggressive
-          return 3
-        }
-        return 2
-      },
-      moveLogic: (self: Pokemon, turn, inTurn) => {
-        if (turn % 5 === 0 && inTurn === 0) {
-          return {...Movepool['Raid Protect']}
-        }
-        if (inTurn > 1) {
-          // Use a random support move
-          const prob = Math.random()
-          const pct = self.currentHp / self.totalHp
-          if (pct < 0.33) {
-            // Different behavior when weakened
-            if (prob < 0.2) {
-              return {...Movepool['Raid Shield']} 
-            } else if (prob < 0.3) {
-              return {...Movepool['Raid Heal']}
-            }
-          } else if (pct < 0.67) {
-            if (prob < 0.2) {
-              return {...Movepool['Raid Sword']} 
-            } else if (prob < 0.25) {
-              return {...Movepool['Raid Heal']}
-            }
-          } else {
-            if (prob < 0.1) {
-              return {...Movepool['Raid Sword']}
-            } else if (prob < 0.2) {
-              return {...Movepool['Raid Shield']}
-            } else if (prob < 0.225) {
-              return {...Movepool['Raid Heal']}
-            }
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
           }
         }
-        // Use default move logic
-        return undefined
-      },
-      targetingLogic: (_, __, targets) => {
-        // Go after the Pokemon with the least current HP.
-        // This is a direct number, not pct.
-        // Blissey may be at 10% but still not be picked.
-        const weakerTargets = targets.sort((a, b) => {
-          return a.currentHp - b.currentHp
-        })
-        return weakerTargets[0]
-      },
-      /**
-       * Requires the enigma stone to be able to create these raids.
-       */
-      eligible: (quest) => hasItem(quest as unknown as Users.Doc, 'enigmastone'),
-      pctLogs: [
-        [0.5, 'The opponent is growing tired but not finished. It is acting more aggressively!'],
-        [0.33, 'The opponent has become enraged. It is acting more assertive!'],
-      ],
-      maxMembers: 4,
-      wishes: 2,
-      cost: 2,
-      prizes: potentialPrizes[10],
-      mandateClaim: true,
+      }
+      // Use default move logic
+      return undefined
     },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
+    pctLogs: [
+      [0.5, 'The opponent is growing tired but not finished. It is acting more aggressively!'],
+      [0.33, 'The opponent has become enraged. It is acting more assertive!'],
+    ],
+    mandateClaim: true,
+  },
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: PokemonId) => {

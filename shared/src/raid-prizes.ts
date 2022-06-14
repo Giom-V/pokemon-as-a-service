@@ -1,5 +1,5 @@
-import { ItemId } from '../../../shared/src/items-list';
-import * as Prizes from '../../../shared/src/prizes'
+import { ItemId } from './items-list';
+import * as Prizes from './prizes'
 
 // [star count]: ['prize 1', 'prize 2']
 export const potentialPrizes: ItemId[][] = [

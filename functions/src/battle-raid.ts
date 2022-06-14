@@ -6,7 +6,7 @@ import { randomItem } from './utils'
 import {BadgeId, PokemonDoc, PokemonId} from '../../shared/src/pokemon/types'
 import * as Pkmn from '../../shared/src/pokemon'
 import {Badge} from '../../shared/src/badge3'
-import { DbRaid, Notification, Users } from './db-types';
+import { DbRaid, Users } from './db-types';
 import { Location } from '../../shared/src/locations-list'
 import {
   SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE,
@@ -17,7 +17,7 @@ import { Inventory } from './battle/inventory';
 import {Pokemon} from './battle/types'
 import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
-import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, EXPIRY_TIME, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
+import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
 import { getLocation } from './location';
 import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses, bossHeldItem } from '../../shared/src/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth, addPokemon } from './users.utils';
@@ -33,6 +33,10 @@ import { getAllPokemon } from '../../shared/src/badge-inflate'
 import { toRequirements } from './users'
 import { accomodateResearch } from './research-quests'
 import { sendNotification } from './notifications'
+import { ITEMS } from '../../shared/src/items-list'
+import { item, pkmn } from '../../shared/src/sprites'
+import { EXPIRY_TIME } from '../../shared/src/raid-settings'
+import { Notification } from '../../shared/src/server-types'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -665,6 +669,19 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     } else {
       console.log('Cannot update database right now')
     }
+
+    sendNotification(user, {
+      category: 'RAID_COMPLETE',
+      icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+      title: `Victory against ` +
+        `${Badge.fromLegacy(raid.boss).toLabel()}!`,
+      body: `Your Pokémon fought valiantly. You have received: ` +
+        `${prizesMap[userId].map(prize => ITEMS[prize].label)}!`,
+      link: `/multiplayer/raids/${raidId}`,
+    })
+    await transaction.update(userDoc.ref, {
+      notifications: user.notifications,
+    })
     return userDoc.id
   })
 }
@@ -854,13 +871,6 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
       const userDoc = await t.get(db.collection('users').doc(userId))
       if (!userDoc.exists) return Promise.resolve()
       const user = userDoc.data() as Users.Doc
-      const resultLabels = ['Unknown', 'Victory', 'Loss', 'Tie']
-      const notify: Notification = {
-        cat: 'RAID_COMPLETE',
-        link: `/raids?${raidId}`,
-        msg: `${Badge.fromLegacy(raid.boss).toLabel()} completed - ${resultLabels[result.result]}`,
-        timestamp: Date.now()
-      }
       let {raidActive} = user
       if (!raidActive) {
         raidActive = {}
@@ -870,7 +880,6 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
 
       await t.update(userDoc.ref, {
         raidActive,
-        notifications: FieldValue.arrayUnion(notify)
       })
     })
     // await db.runTransaction(async t => {
@@ -905,7 +914,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
 
   const prizesMap = {}
   const claimUsers: string[] = []
-  console.log('Raid result:', result.result)
+  console.log(`${raidId} - Raid result: ${result.result}`)
   if (result.result === 1) {
     // Award Prizes
     // Run in sequence as there seems to be a larger issue happening when this
@@ -949,13 +958,17 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
           // Update notification system to use FCM directly
           const resultLabels = ['Unknown', 'Victory', 'Loss', 'Tie']
           sendNotification(user, {
-            category: 'RAID',
-            icon: Badge.fromLegacy(raid.boss).toSprite(),
+            category: 'RAID_COMPLETE',
+            icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
             title: `${resultLabels[result.result]} against ${Badge.fromLegacy(raid.boss).toLabel()}!`,
-            body: `Your Pokémon fought valiantly. You have received ${raid.prizes?.[userId]?.length} prizes!`
+            body: `Your Pokémon fought valiantly, but alas...`,
+            link: `/multiplayer/raids/${raidId}`
           })
           console.log(`${raidId} - Update loss raid record for ${userId}`)
-          await transaction.update(userDoc.ref, { raidRecord })
+          await transaction.update(userDoc.ref, {
+            raidRecord,
+            notifications: user.notifications,
+          })
           return userDoc.id
         })
       }
@@ -1272,21 +1285,30 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     await allSettled(raid.playerList.map(async (userId) => {
       return await db.runTransaction(async transaction => {
         const doc = await transaction.get(db.collection('users').doc(userId))
-        const {items} = doc.data() as Users.Doc
+        const user = doc.data() as Users.Doc
         const raidPrice = raidBattleSettings[raid.rating].cost
-        items.raidpass! += raidPrice
-        await transaction.update(doc.ref, {items})
+        user.items.raidpass! += raidPrice
+        if (user.raidActive && user.raidActive[doc.id]) {
+          delete user.raidActive[doc.id]
+        }
+        await transaction.update(doc.ref, {
+          items: user.items,
+          raidActive: user.raidActive,
+        })
       })
     }))
     await doc.ref.update({state: EXPIRED})
-    const notify: Notification = {
-      cat: 'RAID_EXPIRE',
-      link: `/raids?${doc.id}`,
-      msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has expired.`,
-      timestamp: Date.now()
-    }
-    await db.collection('users').doc(raid.host).update({
-      notifications: FieldValue.arrayUnion(notify),
+    const hostDoc = await db.collection('users').doc(raid.host).get()
+    const hostData = hostDoc.data() as Users.Doc
+    sendNotification(hostData, {
+      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has expired.`,
+      body: 'Your raid passes have been returned to you for re-use next time.',
+      category: 'RAID_EXPIRE',
+      icon: item('raidpass'),
+      link: '/multiplayer/raids',
+    })
+    await hostDoc.ref.update({
+      notifications: hostData.notifications,
     })
   }
 
@@ -1303,14 +1325,18 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
       state: CREATED,
       timestamp: FieldValue.serverTimestamp(),
     })
-    const notify: Notification = {
-      cat: 'RAID_RESET',
-      link: `/raids?${doc.id}`,
-      msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid was automatically reset after getting stuck somehow.`,
-      timestamp: Date.now()
-    }
-    await db.collection('users').doc(raid.host).update({
-      notifications: FieldValue.arrayUnion(notify),
+
+    const hostDoc = await db.collection('users').doc(raid.host).get()
+    const hostData = hostDoc.data() as Users.Doc
+    sendNotification(hostData, {
+      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has reset.`,
+      body: 'This raid has been automatically reset after getting stuck for some reason.',
+      category: 'RAID_EXPIRE',
+      icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+      link: `/multiplayer/raids/${doc.id}`,
+    })
+    await hostDoc.ref.update({
+      notifications: hostData.notifications,
     })
   }
 

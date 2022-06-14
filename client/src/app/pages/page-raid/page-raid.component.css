@@ -232,3 +232,7 @@ img.small {
 dialog {
   max-width: 40em;
 }
+
+#public-raids input {
+  min-width: 300px;
+}

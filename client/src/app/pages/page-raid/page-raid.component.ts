@@ -19,30 +19,8 @@ import { LocationService } from 'src/app/service/location.service';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { LocationId } from '../../../../../shared/src/type-location';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
-
-const raidBattleSettings = [{
-  cost: 0, wishes: 0, capacity: 0,
-}, {
-  cost: 1, wishes: 1, capacity: 4,
-}, {
-  cost: 1, wishes: 2, capacity: 8,
-}, {
-  cost: 2, wishes: 3, capacity: 12,
-}, {
-  cost: 2, wishes: 4, capacity: 16,
-}, {
-  cost: 3, wishes: 5, capacity: 20,
-},  {
-  cost: 3, wishes: 5, capacity: 24, // 6
-}, {
-  cost: 2, wishes: 2, capacity: 4, // 7
-}, {
-  cost: 2, wishes: 2, capacity: 4,  // 8
-}, {
-  cost: 2, wishes: 2, capacity: 4,  // 9
-}, {
-  cost: 2, wishes: 2, capacity: 4,  // 10
-}]
+import {raidBattleSettings} from '../../../../../shared/src/raid-settings'
+import { potentialPrizes } from '../../../../../shared/src/raid-prizes';
 
 interface Raid {
   state: number
@@ -60,6 +38,9 @@ interface ListedRaid {
   reason?: string
   players: number
   playerMax: number
+  query: {
+    [id: string]: undefined
+  }
 }
 
 interface Participant {
@@ -86,6 +67,7 @@ interface ValidRaid {
 })
 export class PageRaidComponent implements OnInit {
   @ViewChild('bosses') dialogBosses: ElementRef
+  @ViewChild('dprizes') dialogPrizes: ElementRef
   @ViewChild('publish') dialogPublish: ElementRef
   @ViewChild('wish') dialogWish: ElementRef
   @ViewChild('wishselect') dialogWishPicker: ElementRef
@@ -135,10 +117,12 @@ export class PageRaidComponent implements OnInit {
       ...RB.forecastBoss.Thunderstorm[4],
     ],
   }
+  raidPrizes = potentialPrizes
 
   myRaids: ListedRaid[] = []
   joinedRaids: ListedRaid[] = []
   publicRaids: ListedRaid[] = []
+  publicRaidFilter: string = ''
 
   passDebt?: number
   wishingpiece?: number
@@ -221,6 +205,18 @@ export class PageRaidComponent implements OnInit {
 
   get passCountStr() {
     return this.passCount?.toLocaleString()
+  }
+
+  get filteredPublicRaids() {
+    if (!this.publicRaids) return []
+    if (this.publicRaidFilter === '') return this.publicRaids
+    return this.publicRaids.filter((raid) => {
+      const badge = new Badge(raid.boss)
+      if (this.publicRaidFilter === raid.rating.toString()) return true
+      if (this.publicRaidFilter === badge.id.toString()) return true
+      if (badge.toLabel().toLowerCase().includes(this.publicRaidFilter.toLowerCase())) return true
+      return false
+    })
   }
 
   constructor(
@@ -308,7 +304,7 @@ export class PageRaidComponent implements OnInit {
 
         // Check room capacity
         this.raidFull = false
-        const capacity = raidBattleSettings[data.rating].capacity
+        const capacity = raidBattleSettings[data.rating].maxMembers
         if (!data.players[uid] &&
           data.host !== uid &&
           Object.values(data.players).length > capacity - 1) {
@@ -378,6 +374,7 @@ export class PageRaidComponent implements OnInit {
             rating: data.rating,
             players: Object.keys(data.players).length,
             playerMax: capacity,
+            query: {[data.id]: undefined},
           }
         })
       } else {
@@ -394,12 +391,13 @@ export class PageRaidComponent implements OnInit {
         id: data.id,
         boss: Badge.fromLegacy(data.boss).toString(),
         rating: data.rating,
+        query: {[data.id]: undefined},
       }
     }).sort((a, b) => {
-      if (a.boss === b.boss) {
-        return a.rating - b.rating
+      if (a.rating === b.rating) {
+        return a.boss - b.boss
       }
-      return a.boss > b.boss ? 1 : -1 // Sort by ID
+      return a.rating - b.rating // Sort by ID
     })
 
     // Get joined raids
@@ -411,6 +409,7 @@ export class PageRaidComponent implements OnInit {
         boss: Badge.fromLegacy(data.boss).toString(),
         rating: data.rating,
         reason: data.reason,
+        query: {[data.id]: data.id},
       }
     })
   }
@@ -421,6 +420,14 @@ export class PageRaidComponent implements OnInit {
 
   closeBosses() {
     this.dialogBosses.nativeElement.close()
+  }
+
+  openPrizes() {
+    this.dialogPrizes.nativeElement.showModal()
+  }
+
+  closePrizes() {
+    this.dialogPrizes.nativeElement.close()
   }
 
   reset() {
