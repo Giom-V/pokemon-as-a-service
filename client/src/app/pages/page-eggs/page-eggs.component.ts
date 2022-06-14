@@ -6,6 +6,7 @@ import * as Pkmn from '../../../../../shared/src/pokemon'
 import {Users} from '../../../../../shared/src/server-types'
 import { Badge } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {F} from '../../../../../shared/src/server-types'
 
 const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
 
@@ -103,7 +104,7 @@ export class PageEggsComponent implements OnInit {
     this.dialog!.nativeElement.showModal()
     this.hatchStatus = 'before'
     try {
-      const res = await this.firebase.exec('hatch', {key})
+      const res = await this.firebase.exec<F.Hatch.Req, F.Hatch.Res>('hatch', {key})
       const species = res.data.species
       this.hatchStatus = 'after'
       this.hatchSpecies = Badge.fromLegacy(species).toString()

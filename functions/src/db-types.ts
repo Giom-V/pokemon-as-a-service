@@ -6,6 +6,7 @@ import { Tier } from "../../shared/src/battle-tiers"
 import { LocationId } from "../../shared/src/type-location";
 import { TPokemon } from "../../shared/src/badge-inflate";
 import { BerryPlot } from "../../shared/src/farming";
+import { Notification } from "../../shared/src/server-types";
 
 export type UserItems = {[key in ItemId]?: number}
 

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 import { PokemonId, Type } from "./pokemon/types"
-import { BerryId, ItemId } from "./type-item"
+import { BerryId, ItemId, LureId, PokeballId } from "./type-item"
 import { Location, RegionType, WeatherType } from "./locations-list"
 import { BadgeId } from './pokemon/types';
 import { Tier } from "./battle-tiers"
@@ -245,6 +245,10 @@ export type BerryPlot = BasicBerryPlot & {
 }
 
 export namespace F {
+  export namespace Bank {
+    export type BankOperation = [BadgeId | PokemonId, number]
+  }
+
   export namespace BerryHarvest {
     export interface Req {
       index: number | number[]
@@ -258,6 +262,149 @@ export namespace F {
       berryYield: number[]
       berry: BerryId[]
       weed: ItemId[]
+    }
+  }
+
+  export namespace Daycare {
+    export interface Req {
+      species: BadgeId[] | PokemonId[]
+      heldItem: ItemId[],
+      isPrivate: boolean
+    }
+
+    export interface Res {
+      debug: any
+      debugId?: string
+      egg?: any
+      evolution?: any
+      evolved?: boolean
+      html: string
+    }
+  }
+
+  export namespace Hatch {
+    export interface Req {
+      key: BadgeId
+    }
+
+    export interface Res {
+      species: BadgeId
+    }
+  }
+
+  export namespace Release {
+    export interface Req {
+      /**
+       * A direct array of v1 badges (potw-xxx) that should be released.
+       */
+      pokemon?: BadgeId[]
+      /**
+       * An array of v1/v2 badges and how many to be released, which has higher scaling capabilities.
+       */
+      operations?: F.Bank.BankOperation[]
+    }
+
+    export interface Res {
+      /**
+       * @deprecated
+       */
+      html: string
+      receivedItems?: ItemId[],
+      itemMap?: {
+        pokeball:  number | undefined
+        greatball: number | undefined
+        ultraball: number | undefined
+      }
+      debug?: {
+        receivedItems: number
+        string: string
+      }
+    }
+  }
+
+  export namespace SwarmVote {
+    export interface Req {
+      species: BadgeId
+      /* The specific doc to request. Formats are same. */
+      position: 'swarm' | 'raid'
+    }
+
+    export interface Res {
+      species: BadgeId
+      /* The specific doc to request. Formats are same. */
+      position: 'swarm' | 'raid'
+    }
+  }
+
+  export namespace Tag {
+    interface TagOperation {
+      species: PokemonId
+      shouldTag: boolean
+      tags: string[]
+    }
+
+    export interface Req {
+      operations: TagOperation[]
+    }
+
+    export type Res = string
+  }
+
+  export namespace TagManage {
+    export interface Req {
+      /**
+       * A list of tags. They need to either all exist or not at all. Otherwise
+       * there may be some problems.
+       */
+      tags: string[]
+      /**
+       * For a given `action`, complete the given action.
+       * * `PUSH` - Add `tag` entries to bottom of `user.customTags`
+       * * `UPDATE` - Replace `tag` entries starting at `index`
+       * * `REMOVE` - Delete `tag` entries with the provided names.
+       */
+      action: 'PUSH' | 'UPDATE' | 'REMOVE'
+      /**
+       * For `action == UPDATE`, provide the index to update the existing tag.
+       */
+      index?: number
+    }
+
+    export type Res = string
+  }
+
+  export namespace Throw {
+    export interface Req {
+      pokeball: PokeballId
+      duplicates: boolean
+      /**
+       * Location ID to move locations in the throw script
+       */
+      locationId?: LocationId
+      /**
+       * The encounter pool you are throwing into.
+       */
+      lure?: LureId
+      /**
+       * If lure == 'friendsafaripass', then the safaris being used correspond to
+       * valid friendSafari field in user doc.
+       */
+      friendSafari?: string
+    }
+
+    export interface Res {
+      /**
+       * @deprecated
+       */
+      html: string
+      /**
+       * @deprecated
+       */
+      pokedex: string
+      selectedPokemon: BadgeId
+      duplicates: boolean
+      holdItem?: ItemId
+      badge: PokemonId
     }
   }
 }

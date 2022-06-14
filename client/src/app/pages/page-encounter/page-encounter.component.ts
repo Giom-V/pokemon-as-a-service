@@ -5,6 +5,7 @@ import { ITEMS } from '../../../../../shared/src/items-list';
 import { Swarms } from '../../../../../shared/src/swarms';
 import { Globe, WeatherType } from '../../../../../shared/src/locations-list';
 import { get } from '../../../../../shared/src/pokemon';
+import { F } from '../../../../../shared/src/server-types';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 import { SHINY_LIST } from '../../../../../shared/src/shiny';
@@ -21,7 +22,7 @@ interface Catch {
   pokedex: string
   selectedPokemon: BadgeId
   duplicates: boolean
-  holdItem: ItemId
+  holdItem?: ItemId
   speciesId?: PokemonId
   species?: string
   hold?: string
@@ -181,13 +182,14 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
     this.exec.throw = true
     window.requestAnimationFrame(async () => {
       try {
-        const res = await this.firebase.exec('throw', {
+        const res = await this.firebase.exec<F.Throw.Req, F.Throw.Res>('throw', {
           pokeball: this.selected,
           duplicates: this.duplicates,
           lure: this.selectedLure,
           friendSafari: Object.entries(this.friendSafari)
             .filter(([key, value]) => value)
-            .map(([key, value]) => key),
+            .map(([key, value]) => key)
+            .join(''),
         })
         const badge = Badge.fromLegacy(res.data.selectedPokemon)
         this.catch = res.data
@@ -209,8 +211,8 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
     this.exec.swarmVote = true
     window.requestAnimationFrame(async () => {
       try {
-        await this.firebase.exec('swarm_vote', {
-          species: this.voter._value,
+        await this.firebase.exec<F.SwarmVote.Req, F.SwarmVote.Res>('swarm_vote', {
+          species: this.voter._value as BadgeId,
           position: 'swarm',
         })
         this.snackbar.open('Thanks for voting!', '', {duration: 3000})

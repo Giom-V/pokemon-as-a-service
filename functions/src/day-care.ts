@@ -1,11 +1,9 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge, Pokemon } from '../../shared/src/badge3';
-import {SHINY_CHARM} from '../../shared/src/quests'
 import { ItemEntry, ItemEntryAdventureLog } from './items';
 import * as Pkmn from '../../shared/src/pokemon'
 import { randomItem } from './utils';
-import * as P from '../../shared/src/type-pokemon'
 import { ItemId } from '../../shared/src/type-item';
 import { Users } from './db-types';
 import { addPokemon, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils';
@@ -16,8 +14,8 @@ import { Globe } from '../../shared/src/locations-list';
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
-import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { Ditto } from '../../shared/src/type-pokemon-ids';
+import { F } from '../../shared/src/server-types';
 
 const db = admin.firestore()
 
@@ -134,13 +132,7 @@ export async function getDayCareHistory(userId) {
   return { daycare }
 }
 
-interface DaycareParams {
-  species: BadgeId[] | PokemonId[]
-  heldItem: ItemId[],
-  isPrivate: boolean
-}
-
-export const daycare = functions.https.onCall(async (data: DaycareParams, context) => {
+export const daycare = functions.https.onCall(async (data: F.Daycare.Req, context): Promise<F.Daycare.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

@@ -7,6 +7,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { TeamsBadge } from '../../../../../shared/src/badge2';
 import { Badge, MATCH_FILTER, MATCH_REQS } from '../../../../../shared/src/badge3';
 import * as Club from '../../../../../shared/src/breeding-club'
+import {F} from '../../../../../shared/src/server-types'
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
 @Component({
@@ -44,7 +45,7 @@ export class PageDaycareComponent implements AfterViewInit {
     this.exec.send = true
     window.requestAnimationFrame(async () => {
       try {
-        const res = await this.firebase.exec('daycare', {
+        const res = await this.firebase.exec<F.Daycare.Req, F.Daycare.Res>('daycare', {
           species: this._selection,
           isPrivate: this.isPrivate,
           heldItem: this.items._selection ?

@@ -8,6 +8,7 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Badge, DEFAULT_TAGS } from '../../../../../shared/src/badge3';
 import { TagComponent } from 'src/app/dialogs/tag/tag.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { F } from '../../../../../shared/src/server-types';
 
 @Component({
   selector: 'page-pokemon',
@@ -86,7 +87,7 @@ export class PagePokemonComponent {
     const tagName = prompt("Name this tag")
     if (tagName === null) return
     try {
-      await this.firebase.exec('tag_manage', {
+      await this.firebase.exec<F.TagManage.Req, F.TagManage.Res>('tag_manage', {
         tags: [tagName],
         action: 'PUSH'
       })
@@ -101,7 +102,7 @@ export class PagePokemonComponent {
     const tagName = prompt("Rename this tag", this.customTags[index])
     if (tagName === null) return
     try {
-      await this.firebase.exec('tag_manage', {
+      await this.firebase.exec<F.TagManage.Req, F.TagManage.Res>('tag_manage', {
         tags: [tagName],
         index,
         action: 'UPDATE'
@@ -115,7 +116,7 @@ export class PagePokemonComponent {
 
   async tagRemove(tagName) {
     try {
-      await this.firebase.exec('tag_manage', {
+      await this.firebase.exec<F.TagManage.Req, F.TagManage.Res>('tag_manage', {
         tags: [tagName],
         action: 'REMOVE'
       })

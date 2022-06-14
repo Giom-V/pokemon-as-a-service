@@ -7,6 +7,7 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { F } from '../../../../../shared/src/server-types';
 
 @Component({
   selector: 'app-page-release',
@@ -79,7 +80,7 @@ export class PageReleaseComponent implements AfterViewInit {
 
   async release() {
     try {
-      const res = await this.firebase.exec('release', {
+      const res = await this.firebase.exec<F.Release.Req, F.Release.Res>('release', {
         operations: this.selection.map(pkmn => ([pkmn, 1]))
       })
       this.dialogState = 'after'

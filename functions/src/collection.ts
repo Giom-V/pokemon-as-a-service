@@ -26,6 +26,7 @@ import { Events } from '../../shared/src/events';
 import { Souvenirs } from '../../shared/src/souvenirs';
 import randomItem from '../../shared/src/random-item';
 import * as S from '../../shared/src/server-types';
+import {F} from '../../shared/src/server-types';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -36,7 +37,7 @@ interface Egg {
 }
 
 // Gotta remove the egg & add a new badge
-export const hatch = functions.https.onCall(async (data, context) => {
+export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): Promise<F.Hatch.Res> => {
   const userId = context.auth!.uid
   const {key} = data
   let status = 'You do not have this egg.'
@@ -90,24 +91,7 @@ export const hatch = functions.https.onCall(async (data, context) => {
   })
 });
 
-interface ThrowParams {
-  pokeball: PokeballId
-  duplicates: boolean
-  /**
-   * Location ID to move locations in the throw script
-   */
-  locationId?: LocationId
-  /**
-   * The encounter pool you are throwing into.
-   */
-  lure?: LureId
-  /**
-   * If lure == 'friendsafaripass', then the safaris being used correspond to
-   * valid friendSafari field in user doc.
-   */
-  friendSafari?: string
-}
-exports.throw = functions.https.onCall(async (data: ThrowParams, context) => {
+exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -432,17 +416,7 @@ export function checkScripting(releasedTimes) {
 
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 
-interface ReleaseParams {
-  /**
-   * A direct array of v1 badges (potw-xxx) that should be released.
-   */
-  pokemon?: BadgeId[]
-  /**
-   * An array of v1/v2 badges and how many to be released, which has higher scaling capabilities.
-   */
-  operations?: BankOperation[]
-}
-export const release = functions.https.onCall(async (data: ReleaseParams, context) => {
+export const release = functions.https.onCall(async (data: F.Release.Req, context): Promise<F.Release.Res> => {
   const userId = context.auth!.uid
   console.log(`=== Release (${userId}) ===`)
   console.log(data)
@@ -625,13 +599,7 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
   }
 })
 
-interface SwarmVoteParams {
-  species: BadgeId
-  /* The specific doc to request. Formats are same. */
-  position: 'swarm' | 'raid'
-};
-
-export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, context) => {
+export const swarm_vote = functions.https.onCall(async (data: F.SwarmVote.Req, context): Promise<F.SwarmVote.Res> => {
   const {uid} = context.auth!
   const {species, position} = data
   // You can only vote cycle.
@@ -694,16 +662,7 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
   })
 })
 
-interface TagOperation {
-  species: PokemonId
-  shouldTag: boolean
-  tags: string[]
-}
-
-interface TagParams {
-  operations: TagOperation[]
-}
-export const tag = functions.https.onCall(async (data: TagParams, context) => {
+export const tag = functions.https.onCall(async (data: F.Tag.Req, context): Promise<F.Tag.Res> => {
   const userId = context.auth!.uid
   const {operations} = data
 
@@ -793,26 +752,7 @@ export const tag = functions.https.onCall(async (data: TagParams, context) => {
   return 'Tags are implemented'
 })
 
-interface TagManageParams {
-  /**
-   * A list of tags. They need to either all exist or not at all. Otherwise
-   * there may be some problems.
-   */
-  tags: string[]
-  /**
-   * For a given `action`, complete the given action.
-   * * `PUSH` - Add `tag` entries to bottom of `user.customTags`
-   * * `UPDATE` - Replace `tag` entries starting at `index`
-   * * `REMOVE` - Delete `tag` entries with the provided names.
-   */
-  action: 'PUSH' | 'UPDATE' | 'REMOVE'
-  /**
-   * For `action == UPDATE`, provide the index to update the existing tag.
-   */
-  index?: number
-}
-
-export const tag_manage = functions.https.onCall(async (data: TagManageParams, context) => {
+export const tag_manage = functions.https.onCall(async (data: F.TagManage.Req, context): Promise<F.TagManage.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
