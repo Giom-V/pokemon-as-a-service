@@ -1037,6 +1037,22 @@ const bosses = [
     Potw(P.Vileplume, {var:1}),
     Potw(P.Crawdaunt, {var:4}),
     Potw(P.Blastoise, {var:2}),
+    Potw(P.Ninjask, {var:4}),
+    Potw(P.Shedinja, {var:4}),
+    Potw(P.Volbeat, {var:4}),
+    Potw(P.Illumise, {var:4}),
+    Potw(P.Plusle, {var:4}),
+    Potw(P.Minun, {var:4}),
+    Potw(P.Smeargle, {var:4}),
+    Potw(P.Farfetchd, {var:1}),
+    Potw(P.Audino, {var:4}),
+    Potw(P.Medicham, {var:2}),
+    Potw(P.Gardevoir, {var:4}),
+    Potw(P.Gallade, {var:4}),
+    Potw(P.Seaking, {var:4}),
+    Potw(P.Sharpedo, {var:3}),
+    Potw(P.Delcatty, {var:4}),
+    Potw(P.Ledian, {var:1}),
   ]
 ]
 

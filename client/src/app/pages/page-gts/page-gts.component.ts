@@ -233,6 +233,7 @@ export class PageGtsComponent implements OnInit {
             tradeSpeciesId: this.pokemon._selection[0].species
           })
           this.snackbar.open(res.data.html, '', {duration: 3000})
+          this.loadListings()
         } catch (e: any) {
           this.snackbar.open(e.message, '', {duration: 3000})
         }

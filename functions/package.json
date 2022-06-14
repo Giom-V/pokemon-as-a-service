@@ -3,7 +3,7 @@
   "description": "API",
   "main": "lib/functions/src/index.js",
   "engines": {
-    "node": "12"
+    "node": "14"
   },
   "dependencies": {
     "@google-cloud/storage": "^4.3.1",

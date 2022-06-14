@@ -27,7 +27,11 @@ const tips = [
   "Not every feature is available right away. New modes will unlock as you keep playing.",
   "You can play this game on your phone in any orientation.",
   "Have a Pancham? Try teaching it a Dark-type move.",
-  "The Unown Report shows a riddle on where Unown may be encountered today. Their form changes daily!"
+  "The Unown Report shows a riddle on where Unown may be encountered today. Their form changes daily!",
+  "Spewpa can evolve into Pokémon of different forms depending on where it evolves. Try a bunch of locations!",
+  "Eevee can evolve into many different Pokémon. If you teach it a Fairy-type move, something unusual will happen.",
+  'The Quests page shows a variety of challenges. Click on grayed-out quests to see what you need to do next.',
+  'Getting too many notifications? You can clear notification tokens in your Trainer Card.',
 ]
 
 @Component({

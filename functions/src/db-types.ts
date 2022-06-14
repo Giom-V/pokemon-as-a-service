@@ -490,22 +490,3 @@ export interface DbTradeRoom {
   active: boolean
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
 }
-
-/**
- * @deprecated
- */
-export type NotificationType =
-  'GTS_COMPLETE' |
-  'RAID_RESET' |
-  'RAID_COMPLETE' |
-  'RAID_EXPIRE'
-
-/**
- * @deprecated
- */
-export interface Notification {
-  msg: string
-  link: string
-  timestamp: number
-  cat: NotificationType
-}

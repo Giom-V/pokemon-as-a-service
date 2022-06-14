@@ -6,6 +6,7 @@ import { quest } from '../../../../../shared/src/sprites';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Globe, WeatherType } from '../../../../../shared/src/locations-list';
 import { LocationService } from 'src/app/service/location.service';
+import { ObjectEntries } from '../../../../../shared/src/object-entries';
 
 interface DowsingBadge {
   src: string
@@ -69,7 +70,7 @@ export class PageQuestsComponent implements OnInit {
     this.loadDowsingItems()
     this.firebase.subscribeUser(user => {
       if (user) {
-        this.research = Object.entries(user.researchCurrent)
+        this.research = ObjectEntries(user.researchCurrent) as [string, number][]
         this.researchCompleted = user.researchCompleted
       }
     })

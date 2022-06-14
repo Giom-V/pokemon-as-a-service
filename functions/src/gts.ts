@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { TeamsBadge, MATCH_GTS } from '../../shared/src/badge2'
-import { Notification, Users } from './db-types';
+import { Users } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from '../../shared/src/pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
@@ -12,6 +12,7 @@ import * as P from '../../shared/src/type-pokemon'
 import { addPokemon, hasItem, hasPokemonFuzzy } from './users.utils';
 import * as A from './adventure-log'
 import {Badge} from '../../shared/src/badge3'
+import { Notification } from '../../shared/src/server-types';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;

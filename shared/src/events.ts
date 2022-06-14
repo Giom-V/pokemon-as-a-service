@@ -265,7 +265,7 @@ export const Events: EventMap = {
     isActive: (user) => {
       const date = getLocalTime(user)
       return date.month() === 7 && date.day() === 3 /* Wednesday */
-        && date.date() < 21 && date.date() >= 14 /* Third Wed */
+        && date.date() < 27 && date.date() >= 10 /* Second Wed */
     }
   },
   'YOUTH_DAY': {
@@ -366,7 +366,7 @@ export const Events: EventMap = {
   },
   'NEW_YEARS_EVE': {
     title: "New Year's Eve",
-    description: 'Another year over. The one just the same.',
+    description: 'Another year over -- The new one just the same.',
     frequentSpecies: [],
     encounterHoldItems: ['wishingpiece'],
     shinyRate: 2,
