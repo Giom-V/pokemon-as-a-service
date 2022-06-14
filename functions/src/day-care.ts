@@ -9,7 +9,7 @@ import * as P from '../../shared/src/type-pokemon'
 import { ItemId } from '../../shared/src/type-item';
 import { Users } from './db-types';
 import { addPokemon, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils';
-import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
+import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
 import { useItem } from '../../shared/src/items-availablity';
 import { Globe } from '../../shared/src/locations-list';
@@ -366,7 +366,8 @@ export const daycare = functions.https.onCall(async (data: DaycareParams, contex
   }
 
   const performEvolution = willEvolve(fatherDb.levelAt) ||
-    mantykeMethod(mother.toLegacyString(), father.toLegacyString()!)
+    mantykeMethod(mother.toLegacyString(), father.toLegacyString()!) ||
+    panchamMethod(mother.toLegacyString(), father.toLegacyString()!)
   if (performEvolution && item !== 'everstone') {
     // Do an evolution quick
     html += 'Your Pokémon evolved!!\n'

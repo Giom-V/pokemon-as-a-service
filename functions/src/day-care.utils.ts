@@ -62,6 +62,15 @@ export function mantykeMethod(mother: BadgeId, father: BadgeId) {
   return false
 }
 
+export function panchamMethod(mother: BadgeId, father: BadgeId) {
+  const motherLookup = Pkmn.get(mother)!
+  if ((motherLookup.type1 === 'Dark' || motherLookup.type2 === 'Dark') &&
+      TeamsBadge.match(P.Pancham, [father], MATCH_REQS).match) {
+    return true
+  }
+  return false
+}
+
 export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: BreedState, specials: ItemResponse, motherSpecials?: ItemResponse) {
   const mother = Pkmn.get(motherId)!
   const father = Pkmn.get(fatherId)!
