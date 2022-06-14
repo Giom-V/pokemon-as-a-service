@@ -130,7 +130,7 @@ export class PageDowseComponent implements OnInit {
         //   .filter(item => item.docId === hiddenId)
         if (hiddenId === Q.DEVONSCOPE) {
           this.dowseType = DowseType.ITEM
-          this.textRes = 'Congrats! You now have the Devon Scope.'
+          this.textRes = 'Congrats! You now have the Devon Scope. This item was placed in your Key Items pocket.'
           return
         }
         if ('item' in data) {
@@ -144,7 +144,7 @@ export class PageDowseComponent implements OnInit {
             this.res.species = Badge.fromLegacy(data.species).toString()
             this.res.text = completion
           } else {
-            if (data.species) {             
+            if (data.species) {
               this.dowseType = DowseType.POKEMON
               this.res.label = get(data.species).species
               this.res.species = Badge.fromLegacy(data.species).toString()
