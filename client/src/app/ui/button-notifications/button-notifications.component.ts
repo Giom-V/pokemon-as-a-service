@@ -37,17 +37,19 @@ export class ButtonNotificationsComponent implements OnInit {
       if (this.ackedNotificationCount > this.notifications.length) {
         this.ackedNotificationCount = this.notifications.length
       }
-      if (this.newNotifications) {
-        const lastNotif = user.notifications[user.notifications.length - 1]
-        const n = new Notification(lastNotif.msg, {
-          timestamp: lastNotif.timestamp,
-          icon: this.notificationIcon[lastNotif.cat],
-          tag: lastNotif.cat,
-        })
-        n.onclick = () => {
-          window.location.href = lastNotif.link
-        }
-      }
+      // Disable sending notifications in this manner
+      // Use FCMs instead.
+      // if (this.newNotifications) {
+      //   const lastNotif = user.notifications[user.notifications.length - 1]
+      //   const n = new Notification(lastNotif.msg, {
+      //     timestamp: lastNotif.timestamp,
+      //     icon: this.notificationIcon[lastNotif.cat],
+      //     tag: lastNotif.cat,
+      //   })
+      //   n.onclick = () => {
+      //     window.location.href = lastNotif.link
+      //   }
+      // }
     })
   }
 
@@ -62,13 +64,16 @@ export class ButtonNotificationsComponent implements OnInit {
     this.dialog.nativeElement.close()
   }
 
-  async clear() {
+  async clear(index?: number) {
+    const data = (() => {
+      if (index !== undefined) return {index}
+      return {}
+    })()
     try {
-      await this.firebase.exec('notifications_clear')
+      await this.firebase.exec('notifications_clear', data)
+      this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
-    } finally {
-      this.close()
     }
   }
 }

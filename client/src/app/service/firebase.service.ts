@@ -118,11 +118,11 @@ export class FirebaseService {
 
     // Setup our foreground message provider
     onMessage(this.messaging, (payload) => {
-      console.debug('FG Message received. ', payload)
-      new Notification(payload.notification.title, {
-        body: payload.notification.body,
-        image: payload.notification.image,
-      })
+      console.debug('[firebase.service.ts] Received foreground message', payload)
+      // new Notification(payload.notification.title, {
+      //   body: payload.notification.body,
+      //   image: payload.notification.image,
+      // })
     })
   }
 
@@ -174,12 +174,11 @@ export class FirebaseService {
       }
     })()
     const snapshot = await getDocs(q)
-     
     return callback(snapshot)
   }
 
   getUid() {
-    return this.auth.currentUser.uid
+    return this.auth.currentUser?.uid
   }
 
   /* For scripting compat */

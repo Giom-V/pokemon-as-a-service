@@ -1,22 +1,35 @@
 import * as admin from 'firebase-admin'
+import * as S from '../../shared/src/server-types'
 import { Users } from './db-types'
 
 export interface Notification {
   /**
    * General category. Can infer icon and other info.
    */
-  category: 'RAID'
+  category: S.NotificationType
   title: string
   /**
    * Image path for host
    */
   icon: string
   body: string
+  link: string
 }
 
 export function sendNotification(user: Users.Doc, details: Notification) {
   if (user.fcm) {
-    console.log(`Use title ${details.title} and icon https://pokemon-of-the-week.firebaseapp.com/${details.icon}`)
+    if (!user.notifications) {
+      user.notifications = []
+    }
+    const dbNotification: S.Notification = {
+      msg: details.title,
+      link: details.link,
+      timestamp: Date.now(),
+      cat: details.category,
+    }
+    // Inline update of user.notifications.
+    // Still requires manual update on Firestore document.
+    user.notifications.push(dbNotification)
     return admin.messaging().sendToDevice(user.fcm, {
       notification: {
         title: details.title,

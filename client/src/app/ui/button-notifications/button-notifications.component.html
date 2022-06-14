@@ -12,12 +12,18 @@
 
 <dialog #dialog>
   <h1>My Notifications</h1>
+  <small *ngIf="notifications.length === 0">
+    You have no notifications.
+  </small>
   <ul>
-    <li *ngFor="let item of notifications">
+    <li *ngFor="let item of notifications; index as i">
       <img src="{{notificationIcon[item.cat]}}" />
       <a href="{{item.link}}">
         {{item.msg}}
       </a>
+      <button mat-icon-button (click)="clear(i)">
+        <mat-icon>close</mat-icon>
+      </button>
     </li>
   </ul>
 
