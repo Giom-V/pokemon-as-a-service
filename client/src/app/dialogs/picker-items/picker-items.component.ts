@@ -109,8 +109,13 @@ export class DialogItemsComponent implements OnInit {
       } else if (text === 'daycare' && item.daycare) {
         this.filterBag.push(key)
         continue // Bail
-      } else if (text === 'berry' && 'yield' in item) {
-        this.filterBag.push(key)
+      } else if (text === 'berry') {
+        if ('yield' in item) {
+          // Include objects that are a berry
+          // Do not include items like 'Berry Pouch'
+          // Include things that are berry-like (apricorns)
+          this.filterBag.push(key)
+        }
         continue // Bail
       } else {
         if (key.toLowerCase().includes(text) ||

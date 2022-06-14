@@ -517,6 +517,17 @@ const ITEMS_HOLD: ItemList = {
   },
 }
 
+const APRICORN = (color: string, scent: string): Berry => {
+  return {
+    label: `${color.substring(0, 1).toUpperCase()}${color.substring(1)} Apricorn`,
+    category: 'items',
+    description: `A ${color} Apricorn. It ${scent}.`,
+    battle: false, daycare: false,
+    buy: 0, sell: 4,
+    growTime: 96, yield: {min: 2, max: 4},
+  }
+}
+
 const ITEMS_OTHER: ItemList = {
   firestone: {
     label: 'Fire Stone',
@@ -873,13 +884,13 @@ const ITEMS_OTHER: ItemList = {
   blackaugurite: Placeholder({label: 'Black Augurite'}),
   linkingcord: Placeholder({label: 'Linking Cord'}),
   peatblock: Placeholder({label: 'Peat Block'}),
-  greenapricorn: Placeholder({label: 'Green Apricorn'}),
-  redapricorn: Placeholder({label: 'Red Apricorn'}),
-  blueapricorn: Placeholder({label: 'Blue Apricorn'}),
-  yellowapricorn: Placeholder({label: 'Yellow Apricorn'}),
-  pinkapricorn: Placeholder({label: 'Pink Apricorn'}),
-  blackapricorn: Placeholder({label: 'Black Apricorn'}),
-  whiteapricorn: Placeholder({label: 'White Apricorn'}),
+  greenapricorn: APRICORN('green', 'has a mysterious, aromatic scent'),
+  redapricorn: APRICORN('red', 'assails your nostrils'),
+  blueapricorn: APRICORN('blue', 'smells a bit like grass'),
+  yellowapricorn: APRICORN('yellow', 'has an invigorating scent'),
+  pinkapricorn: APRICORN('pink', 'has a nice, sweet scent'),
+  blackapricorn: APRICORN('black', 'has a scent beyond one\'s experience'),
+  whiteapricorn: APRICORN('white', 'does not smell like anything'),
 }
 
 const BERRY_SIMPLE = (label, description, battle = true): Berry => {
