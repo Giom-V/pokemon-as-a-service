@@ -290,6 +290,7 @@ export class PageFarmComponent implements OnInit {
         }
         this.firebase.refreshUser()
       } catch (e: any) {
+        this.dialog!.nativeElement.close()
         this.snackbar.open(e.message, '', {
           duration: 5000,
         })
