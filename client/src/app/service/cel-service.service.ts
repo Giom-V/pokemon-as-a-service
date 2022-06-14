@@ -54,6 +54,7 @@ export class CelServiceService {
         species: `"${species}"`,
         id: `${badge.id}`,
         shiny: `${badge.personality.shiny}`,
+        affectionate: `${badge.personality.affectionate}`,
         // FIXME Hack for Unown
         form: `'${badge.personality.form?.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')}'`,
         gender: `'${badge.personality.gender}'`,
@@ -66,7 +67,12 @@ export class CelServiceService {
           `["${pkmn.type1}"]`,
         var: `${badge.personality.variant || null}`,
         count: `${entry[1]}`,
-        tags: `[${tags.map(t => `"${t}", `).join('')}]`
+        tags: `[${tags.map(t => `"${t}", `).join('')}]`,
+        ball: `"${badge.personality.pokeball}"`,
+        location: `"${badge.personality.location}"`,
+        egg: Array.isArray(pkmn.eggGroup) ?
+          `[${pkmn.eggGroup.map(m => `"${m}", `).join('')}]` :
+          `["${pkmn.eggGroup}"]`,
       }
 
       const bindingsAst = (() => {
