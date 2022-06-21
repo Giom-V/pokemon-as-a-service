@@ -606,6 +606,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Spewpa, {gate: CATCH_CHARM_BW, item: ['beedrillite']}, p))
   list.push(...addIf(P.Diggersby, {gate: CATCH_CHARM_BW, item: ['lopunnyite']}, p))
   list.push(...addIf(P.Fletchinder, {gate: CATCH_CHARM_BW, item: ['pidgeotite']}, p))
+  list.push(...addIf(P.Spritzee, {gate: CATCH_CHARM_BW, item: ['audinoite', 'charizarditey']}, p))
+  list.push(...addIf(P.Swirlix, {gate: CATCH_CHARM_BW, item: ['audinoite', 'charizarditex']}, p))
   list.push(...addIf(P.Meowstic, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
   list.push(...addIf(Potw(P.Pumpkaboo, {form: 'small'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))
   list.push(...addIf(Potw(P.Pumpkaboo, {form: 'average'}), {gate: CATCH_CHARM_BW, item: ['banetteite']}, p))

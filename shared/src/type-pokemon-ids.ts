@@ -1361,13 +1361,13 @@ export const Doublade = 680
 // 681 potw-681
 export const Aegislash = 681
 // 682 potw-682
-// undefined
+export const Spritzee = 682
 // 683 potw-683
-// undefined
+export const Aromatisse = 683
 // 684 potw-684
-// undefined
+export const Swirlix = 684
 // 685 potw-685
-// undefined
+export const Slurpuff = 685
 // 686 potw-686
 export const Inkay = 686
 // 687 potw-687
@@ -1435,8 +1435,8 @@ export const Yveltal = 717
 // 718 potw-718
 export const Zygarde = 718
 // 719 potw-719
-// undefined
+export const Diancie = 719
 // 720 potw-720
-// undefined
+export const Hoopa = 720
 // 721 potw-721
 export const Volcanion = 721

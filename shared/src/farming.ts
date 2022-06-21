@@ -76,7 +76,7 @@ const fertilizerPokemon: FertilizerEncounters = {
   ],
   // Attracts XY Fairy-type Pokemon
   amazemulch: [
-    P.Marill, P.Ralts, /*P.Spritzee,*/ /*P.Swirlix,*/
+    P.Marill, P.Ralts, P.Spritzee, P.Swirlix,
     P.Mawile, P.Snubbull, P.Mr_Mime, P.Carbink, P.Klefki,
     P.Jigglypuff, Potw(P.Flabébé, {form: 'white'})
   ],

@@ -672,7 +672,7 @@ export const kalosBuilder = {
     ['Sacred Sword', "King's Shield"]
   ]
 
-  }),/*
+  }),
   'potw-682': ensurePkmnBuilder({
     species: 'Spritzee', type1: 'Fairy', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -744,7 +744,7 @@ export const kalosBuilder = {
     
   ]
 
-  }),*/
+  }),
   'potw-686': ensurePkmnBuilder({
     species: 'Inkay', type1: 'Dark', type2: 'Psychic', 
     tiers: ['Tiny Cup'], shiny: 'FALSE', release: 'pokeball',
@@ -1551,7 +1551,7 @@ export const kalosBuilder = {
     // ['Thousand Arrows']
   ]
 
-  }),/*
+  }),
   'potw-719': ensurePkmnBuilder({
     species: 'Diancie', type1: 'Rock', type2: 'Fairy',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL',
@@ -1622,7 +1622,7 @@ export const kalosBuilder = {
     'Confide', 
   ]
 
-  }),*/
+  }),
   'potw-721': ensurePkmnBuilder({
     species: 'Volcanion', type1: 'Fire', type2: 'Water',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL',

@@ -28,7 +28,7 @@ export const FriendSafariMap: FriendSafariMapping = {
   j: [P.Sneasel, P.Cacturne, P.Crawdaunt, P.Sandile], // Dark
   k: [/*P.Noibat,*/P.Druddigon, P.Vibrava, P.Sliggoo], // Dragon
   l: [P.Pikachu, P.Electabuzz, P.Stunfisk, P.Helioptile], // Electric
-  m: [P.Jigglypuff, P.Mawile/*,P.Spritzee, P.Swirlix*/], // Fairy
+  m: [P.Jigglypuff, P.Mawile, P.Spritzee, P.Swirlix], // Fairy
   n: [P.Throh, P.Sawk, P.Pancham, P.Riolu], // Fighting
   o: [P.Charmeleon, P.Slugma, P.Larvesta, P.Pyroar], // Fire
   p: [P.Hoothoot, P.Tranquill, P.Woobat, P.Swanna], // Flying

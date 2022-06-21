@@ -41,6 +41,8 @@ export const validNoOps = [
   P.Karrablast,
   P.Phantump,
   P.Pumpkaboo,
+  P.Swirlix,
+  P.Spritzee,
 ]
 
 export const tradeEvolutionsMap: TradeEvolutionMap = {
@@ -238,6 +240,20 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     consumesItem: false,
     valid: () => true
   },
+  [P.Spritzee]: {
+    badge: P.Aromatisse,
+    name1: 'Spritzee',
+    name2: 'Aromatisse',
+    consumesItem: true,
+    valid: (item) => item === 'sachet',
+  },
+  [P.Swirlix]: {
+    badge: P.Slurpuff,
+    name1: 'Swirlix',
+    name2: 'Slurpuff',
+    consumesItem: true,
+    valid: (item) => item === 'whippeddream',
+  }
 }
 
 // Abstract away trade evolution management
