@@ -677,7 +677,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
         `${Badge.fromLegacy(raid.boss).toLabel()}!`,
       body: `Your Pokémon fought valiantly. You have received: ` +
         `${prizesMap[userId].map(prize => ITEMS[prize].label)}!`,
-      link: `/multiplayer/raids/${raidId}`,
+      link: `/multiplayer/raids?${raidId}`,
     })
     await transaction.update(userDoc.ref, {
       notifications: user.notifications,
@@ -962,7 +962,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
             icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
             title: `${resultLabels[result.result]} against ${Badge.fromLegacy(raid.boss).toLabel()}!`,
             body: `Your Pokémon fought valiantly, but alas...`,
-            link: `/multiplayer/raids/${raidId}`
+            link: `/multiplayer/raids?${raidId}`
           })
           console.log(`${raidId} - Update loss raid record for ${userId}`)
           await transaction.update(userDoc.ref, {
@@ -1333,7 +1333,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
       body: 'This raid has been automatically reset after getting stuck for some reason.',
       category: 'RAID_EXPIRE',
       icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
-      link: `/multiplayer/raids/${doc.id}`,
+      link: `/multiplayer/raids?${doc.id}`,
     })
     await hostDoc.ref.update({
       notifications: hostData.notifications,
