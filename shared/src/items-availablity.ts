@@ -1525,8 +1525,8 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
   armorfossil: getFossilUsage(P.Shieldon, 'armorfossil'),
   coverfossil: getFossilUsage(P.Tirtouga, 'coverfossil'),
   plumefossil: getFossilUsage(P.Archen, 'plumefossil'),
-  // jawfossil: getFossilUsage(P.Archen, 'jawfossil'),
-  // sailfossil: getFossilUsage(P.Archen, 'sailfossil'),
+  jawfossil: getFossilUsage(P.Archen, 'jawfossil'),
+  sailfossil: getFossilUsage(P.Archen, 'sailfossil'),
   oddkeystone: {
     isValid: (user) => (user.items.wisp ?? 0) >= 108,
     exchange: (user) => {

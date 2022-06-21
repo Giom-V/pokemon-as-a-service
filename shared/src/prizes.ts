@@ -205,6 +205,7 @@ export const FOSSILS: ItemId[] = [
   'helixfossil', 'domefossil', 'oldamber',
   'rootfossil', 'clawfossil', 'skullfossil', 'armorfossil',
   'coverfossil', 'plumefossil',
+  'jawfossil', 'sailfossil',
 ]
 
 export const EVO_STONES: ItemId[] = [
@@ -222,7 +223,8 @@ export const MEGA_STONES: ItemId[] = [
   // OrAs
   'sceptileite', 'swampertite', 'sharpedoite', 'cameruptite',
   'slowbroite', 'lopunnyite', 'pidgeotite', 'steelixite',
-  'sableyeite', 'beedrillite', 'glalieite',
+  'sableyeite', 'beedrillite', 'glalieite', 'audinoite',
+  'galladeite', 'latiosite', 'latiasite',
 ]
 
 export const APRICORNS: ItemId[] = [

@@ -803,12 +803,12 @@ const ITEMS_OTHER: ItemList = {
   sachet: {
     label: 'Sachet', category: 'items',
     description: 'A container for a perfume. A certain Pokémon enjoys the scent.',
-    buy: 0, sell: 0, battle: false, daycare: false,
+    buy: 0, sell: 10, battle: false, daycare: false,
   },
   whippeddream: {
     label: 'Whipped Dream', category: 'items',
     description: 'A sweet dairy treat that a certain Pokémon enjoys.',
-    buy: 0, sell: 0, battle: false, daycare: false,
+    buy: 0, sell: 10, battle: false, daycare: false,
   },
   trimheart: {
     label: 'Heart Grooming Kit', category: 'items',
