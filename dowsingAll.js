@@ -11,21 +11,20 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '1nvI731fPaZitYfAMB6w', // potw-npc-steven          potw-123
-  '8EbbverfySxH7bhkb4Zv', // potw-npc-steven          sunstone
-  '9CTEUWLPV0HAgeDF7OQt', // potw-encounter-grass          potw-081
-  'C4HmGBK5RUjXeNdJHaCw', // potw-npc-haircutbros          undefined
-  'G6gSP1zw6OA00JZIgHj9', // potw-encounter-honey          potw-214
-  'GB4Ap3szun3L0gF5Xnor', // potw-location-cave          potw-042
-  'NypxHYUVuvfUrPaPfAIZ', // potw-encounter-surfing          potw-073
-  'a6UNWRd3OwFhncKMjW5I', // potw-encounter-rocksmash          potw-557
-  'dlo7p48ouo4ukBPSZySp', // potw-item-pokeball          pokeball
-  'hXD5DBJuyL6sjcLZ5bj4', // potw-npc-radio          undefined
-  'j4r5dklACwNsrDlH7WqB', // potw-encounter-headbutt          potw-204
-  'mzlpRZXNXCMwZrF5XQ3G', // potw-encounter-fishing          potw-116
-  'o7Dp7E9XMASbNs5A0Hio', // potw-item-greenapricorn          friendball
-  'sfMbMDokooZoLmst20AH', // potw-encounter-egg          undefined
-  'unown-potw-199', // undefined          undefined
+  '953q31j22YeRklOadpZl', // potw-encounter-grass          potw-083
+  'FK6vDlWHv3IrdYn3qRqf', // potw-item-pokeball          pokeball
+  'HA2rwGmFAF6zm41ipND1', // potw-encounter-rocksmash          potw-074
+  'PKQZIpxnp4KAk625SQHx', // potw-location-cave          potw-050
+  'XiTfrmyaG9w4lxaocD8b', // potw-encounter-egg          undefined
+  'cnbC2XPZXjkk3zfbVWKV', // potw-encounter-honey          potw-415-male
+  'e1tL05KpzMsdZddRHlry', // potw-item-pinkapricorn          loveball
+  'fbTJqSv4w0K5rtz0kITs', // potw-encounter-headbutt          potw-102
+  'gDwZ5LhUglYBG75DOYXH', // potw-encounter-fishing          potw-116
+  'gwvxxDW8g13gqKJ12cf7', // potw-npc-steven          potw-042
+  'iYC18OmRj2Y0OzrrWraI', // potw-npc-steven          waterstone
+  'qCjeZMX3sXvLRZwnb9bD', // potw-encounter-surfing          potw-226
+  'veaBMeaua2pgxIwSqxYs', // potw-npc-haircutbros          undefined
+  'yafygsNgsoNlFX665g6J', // potw-npc-radio          undefined
 ];
 
 const APRICORN_BLACK = {
@@ -352,7 +351,7 @@ const DOWSE_MAGNETTRAIN = (seed) => {
 
 const FOSSIL_AMBER = () => ({
   id: '3026295804290662401',
-  badge: 'potw-fossil-amber',
+  badge: 'potw-fossil-oldamber',
   description: 'A piece of amber that still contains the genetic material of an ancient Pokémon. It is clear with a tawny, reddish tint.',
   sprite: Sprite.quest('potw-fossil-oldamber'),
   encounter: 'potw-142',
@@ -438,10 +437,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 200
+const seed = 201
 
 const active = [
-  DOWSE_GRASS('potw-083'), // Leek soup
+  DOWSE_GRASS('potw-084'), // Two birds one stone
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
@@ -451,21 +450,21 @@ const active = [
   DOWSE_HONEY(seed),
   DOWSE_POKEBALL(),
   DOWSE_APRICORN(seed),
-  DOWSE_MAGNETTRAIN(seed),
+  // DOWSE_MAGNETTRAIN(seed),
   DOWSE_HAIRCUTBROS(),
   DOWSE_RADIO(),
   DOWSE_STEVEN(seed),
-  FOSSIL_AMBER(),
-  FOSSIL_ARMOR(),
-  FOSSIL_CLAW(),
-  FOSSIL_COVER(),
-  FOSSIL_DOME(),
-  FOSSIL_HELIX(),
-  FOSSIL_JAW(),
-  FOSSIL_PLUME(),
-  FOSSIL_ROOT(),
-  FOSSIL_SAIL(),
-  FOSSIL_SKULL(),
+  // FOSSIL_AMBER(),
+  // FOSSIL_ARMOR(),
+  // FOSSIL_CLAW(),
+  // FOSSIL_COVER(),
+  // FOSSIL_DOME(),
+  // FOSSIL_HELIX(),
+  // FOSSIL_JAW(),
+  // FOSSIL_PLUME(),
+  // FOSSIL_ROOT(),
+  // FOSSIL_SAIL(),
+  // FOSSIL_SKULL(),
 ];
 
 const shuffle = [

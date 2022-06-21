@@ -139,9 +139,15 @@ echo "
 // Here is where we run scripts
 (async () => {
   try {
-    await postBadgeFor('potw-659')
-    await postBadgeFor('potw-660')
+const x = [
+'potw-666',
+'potw-681-shield-shiny',
+'potw-681-blade-shiny',
+]
 
+for (const y of x) {
+  await postBadgeFor(y)
+}
     // const owners = await getRecipients('1977168197345869825')
     // console.log(owners)
     // const deleter = await removeRecipients('1977168197345869825', owners)

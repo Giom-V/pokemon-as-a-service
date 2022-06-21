@@ -45,6 +45,7 @@
     "action": "/dowsing",
     "accept": {
       "text/plain": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"],
+      "text/*": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"],
       "application/vnd.pokemon-of-the-week+text": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"]
     },
     "icons": [{
