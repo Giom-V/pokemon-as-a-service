@@ -682,7 +682,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   encounter: Potw(P.Vivillon, {form: 'pokeball'}),
   recyclable: true,
 },
-/* {
+{
   docId: L.XERNEAS,
   quest: L.Xerneas,
   badge: 'xerneas',
@@ -700,7 +700,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['What is this glowing red bird in the sky?'],
   encounter: P.Yveltal,
   recyclable: true,
-}, */{
+}, {
   docId: L.ZYGARDECELL,
   quest: L.ZygardeCell,
   badge: 'zygardecell',
@@ -716,6 +716,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_XY,
   hint: ['You are on the search for a wishing Pokémon.'],
   encounter:
+  recyclable: true,
 }, {
   docId: L.PRISONBOTTLE,
   quest: L.PrisonBottle,
@@ -732,7 +733,17 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_XY,
   hint: ['Something amiss is happening at the power plant.'],
   encounter: P.Volcanion,
-}*/]
+  recyclable: true,
+},*/ {
+  docId: L.DIANCIE,
+  quest: L.Diancie,
+  badge: 'diancie',
+  title: 'Diamonds are Forever',
+  gate: CATCH_CHARM_XY,
+  hint: ['You come across a shard of carbon, polished and crystalized'],
+  encounter: P.Diancie,
+  recyclable: true,
+}]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
   docId: CATCH_CHARM_RBY,
@@ -788,12 +799,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyMeloetta',
-  badge: 'potw-648-shiny',
-  boss: Potw(P.Meloetta, {shiny: true, var: 1}),
-  title: 'Shiny Meloetta Raids',
+  dbKey: 'shinyGenesect',
+  badge: 'potw-649-shiny',
+  boss: Potw(P.Genesect, {shiny: true, var: 1}),
+  title: 'Shiny Genesect Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Meloetta raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Genesect raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
@@ -930,6 +941,12 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   hints: [{
     description: 'Can you collect all the techincal machines and technical records?',
     count: Object.values(ITEMS)
+      .filter(v => v.category === 'tms')
+      .length,
+    sprite: 'technical-record',
+  }, {
+    description: 'Can you collect all the techincal machines and technical records?',
+    count: Object.values(ITEMS)
       .filter(v => v.category === 'tms' || v.category === 'trs')
       .length,
     sprite: 'technical-machine',
@@ -950,6 +967,22 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Maturity - Harvest 200 berries.',
     count: 200,
     sprite: 'figy',
+  }, {
+    description: 'Harvest 500 berries.',
+    count: 500,
+    sprite: 'enigma',
+  }, {
+    description: 'Harvest 1000 berries.',
+    count: 1000,
+    sprite: 'tamato',
+  }, {
+    description: 'Harvest 2000 berries.',
+    count: 2000,
+    sprite: 'blackapricorn',
+  }, {
+    description: 'Harvest 5000 berries.',
+    count: 5000,
+    sprite: 'mint',
   }]
 }, {
   badge: 'pokemon-breeder',
@@ -976,20 +1009,68 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Win 250 battles.',
     count: 250,
     sprite: 'champion2', // Lance
+  }, {
+    description: 'Win 500 battles.',
+    count: 500,
+    sprite: 'champion3', // Steven
+  }, {
+    description: 'Win 1000 battles.',
+    count: 1000,
+    sprite: 'champion4', // Cynthia
+  }, {
+    description: 'Win 2500 battles.',
+    count: 2500,
+    sprite: 'champion5', // Alder
+  }, {
+    description: 'Win 5000 battles.',
+    count: 5000,
+    sprite: 'champion6', // Diantha
+  }, {
+    description: 'Win 10,000 battles.',
+    count: 10000,
+    sprite: 'champion7', // Kukui
+  }, {
+    description: 'Win 25,000 battles.',
+    count: 25000,
+    sprite: 'champion8', // Leon
   }]
 }, {
   badge: 'raid-champ',
   title: 'Raid Champ',
   condition: (r) => r.raidRecord[1],
   hints: [{
-    description: 'Win 151 battles.',
+    description: 'Win 151 raids.',
     count: 151,
     sprite: 'raid1', // Blue
   }, {
-    description: 'Win 250 battles.',
+    description: 'Win 250 raids.',
     count: 250,
-    sprite: 'raid1', // Silver
-  }]
+    sprite: 'raid2', // Silver
+  }, {
+    description: 'Win 500 raids.',
+    count: 500,
+    sprite: 'raid3', // Wally
+  }, {
+    description: 'Win 1000 raids.',
+    count: 1000,
+    sprite: 'raid4', // Barry
+  }, {
+    description: 'Win 2500 raids.',
+    count: 2500,
+    sprite: 'raid5', // Bianca
+  }, {
+    description: 'Win 5000 raids.',
+    count: 5000,
+    sprite: 'raid6', // Shauna
+  }, {
+    description: 'Win 10,000 raids.',
+    count: 10000,
+    sprite: 'raid7', // Hau
+  }, {
+    description: 'Win 25,000 raids.',
+    count: 250,
+    sprite: 'raid8', // Hop
+  },]
 }, {
   badge: 'move-tutor',
   title: 'Move Expert',
@@ -1001,7 +1082,31 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   }, {
     description: 'Move tutor 250 Pokémon.',
     count: 250,
-    sprite: 'movetutor1', // Gentleman
+    sprite: 'movetutor2', // Gentleman
+  }, {
+    description: 'Move tutor 500 Pokémon.',
+    count: 500,
+    sprite: 'movetutor3', // Gentleman
+  }, {
+    description: 'Move tutor 1000 Pokémon.',
+    count: 1000,
+    sprite: 'movetutor4', // Gentleman
+  }, {
+    description: 'Move tutor 2500 Pokémon.',
+    count: 2500,
+    sprite: 'movetutor5', // Gentleman
+  }, {
+    description: 'Move tutor 5000 Pokémon.',
+    count: 5000,
+    sprite: 'movetutor6', // Gentleman
+  }, {
+    description: 'Move tutor 10,000 Pokémon.',
+    count: 10000,
+    sprite: 'movetutor7', // Gentleman
+  }, {
+    description: 'Move tutor 25,000 Pokémon.',
+    count: 25000,
+    sprite: 'movetutor8', // Gentleman
   }]
 }, {
   badge: 'social-butterfly',
@@ -1021,9 +1126,33 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 100,
     sprite: 'oak',
   }, {
-    description: 'Complete 200 research tasks.',
-    count: 200,
+    description: 'Complete 250 research tasks.',
+    count: 250,
     sprite: 'oak2',
+  }, {
+    description: 'Complete 500 research tasks.',
+    count: 500,
+    sprite: 'birch3',
+  }, {
+    description: 'Complete 1000 research tasks.',
+    count: 1000,
+    sprite: 'oak4',
+  }, {
+    description: 'Complete 2500 research tasks.',
+    count: 2500,
+    sprite: 'juniper5',
+  }, {
+    description: 'Complete 5000 research tasks.',
+    count: 5000,
+    sprite: 'sycamore6',
+  }, {
+    description: 'Complete 10,000 research tasks.',
+    count: 10_000,
+    sprite: 'kukui7',
+  }, {
+    description: 'Complete 25,000 research tasks.',
+    count: 25_000,
+    sprite: 'magnolia8',
   }]
 }, {
   badge: 'foodie',
@@ -1663,8 +1792,24 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 500,
     sprite: 'potw-item-ultraball',
   }, {
-    description: 'Catch 2000 Pokémon.',
-    count: 2000,
+    description: 'Catch 1000 Pokémon.',
+    count: 1000,
+    sprite: 'potw-item-safariball',
+  }, {
+    description: 'Catch 2500 Pokémon.',
+    count: 2500,
+    sprite: 'potw-item-lureball',
+  }, {
+    description: 'Catch 5000 Pokémon.',
+    count: 5000,
+    sprite: 'potw-item-premierball',
+  }, {
+    description: 'Catch 10,000 Pokémon.',
+    count: 10000,
+    sprite: 'potw-item-cherishball',
+  }, {
+    description: 'Catch 25,000 Pokémon.',
+    count: 25000,
     sprite: 'potw-item-masterball',
   }]
 }]

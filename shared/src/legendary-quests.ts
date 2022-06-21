@@ -92,6 +92,7 @@ export const XERNEAS = 'XLIFEPOKEMON'
 export const YVELTAL = 'YDESTRUCTIONPOKEMON'
 export const ZYGARDECELL = 'POKEMONZ'
 export const VOLCANION = 'STEAMENGINE'
+export const DIANCIE = 'CARBONJEWEL'
 
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
@@ -1737,7 +1738,7 @@ export const Xerneas: LegendaryQuest = {
     completed: requirePotw(P.Sawk),
     msg: 'Have you seen this Pokémon? It has a strong chop with its blue hands!'
   }, {
-    completed: requirePotw(P.Starmie), // FIXME
+    completed: requirePotw(P.Slurpuff),
     msg: 'Have you seen this Pokémon? It has a sweet odor like a cupcake!'
   }, {
     completed: requirePotw(P.Clawitzer),
@@ -1786,7 +1787,7 @@ export const Yveltal: LegendaryQuest = {
     completed: requirePotw(P.Throh),
     msg: 'Have you seen this Pokémon? It has a powerful throw with its red hands!'
   }, {
-    completed: requirePotw(P.Starmie), // FIXME
+    completed: requirePotw(P.Aromatisse),
     msg: 'Have you seen this Pokémon? It has a pleasant aroma and a beak-like face!'
   }, {
     completed: requirePotw(P.Dragalge),
@@ -1841,12 +1842,12 @@ export const Diancie: LegendaryQuest = {
     completed: requireItem('soot', 300), // Is this too high?
     msg: 'Before you can collect diamonds, you need to start with dirt.',
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Carbink),
     msg: 'Have you seen this Pokémon? Its bejeweled body has been formed under intense pressure.'
   }, {
     completed: requirePotw([
-      // P.Aromatisse,
-      // P.Slurpuff,
+      P.Aromatisse,
+      P.Slurpuff,
       P.Barbaracle,
       P.Sylveon,
     ]),
@@ -1936,7 +1937,7 @@ export const PrisonBottle: LegendaryQuest = {
     completed: requirePotw(P.Palkia),
     msg: 'Have you caught a master of space?',
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Hoopa),
     msg: 'There are ancient myths about a Pokémon that likes to open rings to other dimensions',
   }]
 }
