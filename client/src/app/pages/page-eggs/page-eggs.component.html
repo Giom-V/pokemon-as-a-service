@@ -6,11 +6,11 @@
   <p *ngIf="eggs.length > 0">Your eggs are sitting quietly.</p>
   <div id='eggs'>
     <span *ngFor="let item of eggs">
-      <span *ngIf="item.isHatching" class="egg hatching" (click)="hatch(item.species)">
+      <button mat-button raised *ngIf="item.isHatching" class="egg hatching" (click)="hatch(item.species)">
         <img src="{{item.sprite}}" title="{{item.status}}" />
         <br>
         Your egg is ready to hatch!
-      </span>
+      </button>
       <span *ngIf="!item.isHatching" class="egg">
         <img src="{{item.sprite}}" title="{{item.status}}" />
         <br>
