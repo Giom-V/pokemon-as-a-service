@@ -147,7 +147,8 @@
     <ul id="my-raids-list">
       <li *ngFor="let item of myRaids">
         <a class="raid"
-            routerLink="/raids" [queryParams]="item.query">
+            href="/raids?{{item.id}}">
+            <!-- routerLink="/raids" [queryParams]="item.query"> -->
           Versus
           <sprite-pokemon badge="{{item.boss}}" class="classified small">
           </sprite-pokemon>
@@ -166,7 +167,8 @@
     <ul id="joined-raids-list">
       <li *ngFor="let item of joinedRaids">
         <a class="raid"
-            routerLink="/raids" [queryParams]="item.query">
+            href="/raids?{{item.id}}">
+            <!-- routerLink="/raids" [queryParams]="item.query"> -->
           Versus
           <sprite-pokemon badge="{{item.boss}}" class="classified small">
           </sprite-pokemon>
@@ -189,7 +191,8 @@
     <ul id="public-raids-list">
       <li *ngFor="let item of filteredPublicRaids">
         <a class="raid"
-            routerLink="/raids" [queryParams]="item.query">
+            href="/raids?{{item.id}}">
+            <!-- routerLink="/raids" [queryParams]="item.query"> -->
           Versus
           <sprite-pokemon badge="{{item.boss}}"
             class="classified small">
@@ -316,6 +319,9 @@
     <pokemon-dialog #pokemon></pokemon-dialog>
     <button mat-button raised (click)="openItems()">Select Item</button>
     <dialog-items #items></dialog-items>
+    <li *ngFor="let info of battleInfo">
+      {{info}}
+    </li>
     <mat-slide-toggle id="ready" [(ngModel)]="playerIsReady">
       Ready
     </mat-slide-toggle>

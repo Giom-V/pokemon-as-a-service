@@ -219,6 +219,19 @@ export class PageRaidComponent implements OnInit {
     })
   }
 
+  get battleInfo() {
+    if (!this.pokemon) return ''
+    let out: string[] = []
+    this.pokemon._selection.forEach((p, i) => {
+      let res = new Badge(p.species).toLabel()!
+      if (this.items?._selection[i]) {
+        res += ` holding ${ITEMS[this.items!._selection[i].item].label}`
+      }
+      out.push(res)
+    })
+    return out
+  }
+
   constructor(
     readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,
@@ -366,7 +379,7 @@ export class PageRaidComponent implements OnInit {
         console.debug('User is hosting', res.docs.length, 'raids')
         this.myRaids = res.docs.map(doc => {
           const data = doc.data()
-          const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4, 4][data.rating]
+          const capacity = raidBattleSettings[data.rating].maxMembers
           return {
             id: doc.id,
             url: `/raids?${doc.id}`,
@@ -383,7 +396,6 @@ export class PageRaidComponent implements OnInit {
     })
 
     // Get public raids
-    
     const publicSearch = await this.firebase.dbGet(['raids', '_public'])
     this.publicRaids = publicSearch.list.map(data => {
       return {
