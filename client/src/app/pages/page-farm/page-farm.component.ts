@@ -322,6 +322,7 @@ export class PageFarmComponent implements OnInit {
           pkmnLabel: species ? species.map(s => get(s)?.species) : [],
           yield: berryYield.map(y => y.toLocaleString()),
         }
+        console.debug('HarvestRes -- All', this.harvestRes)
         this.firebase.refreshUser()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {

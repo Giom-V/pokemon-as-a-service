@@ -123,7 +123,7 @@
 
       <p>You can select the safari zones you wish to visit.</p>
       <table>
-        <tr *ngFor="let safari of user?.friendSafari.split('')">
+        <tr *ngFor="let safari of user?.friendSafari?.split('')">
           <td>
             <input type="checkbox" name="friendsafari" [(ngModel)]="friendSafari[safari]" value="{{safari}}" />
           </td>

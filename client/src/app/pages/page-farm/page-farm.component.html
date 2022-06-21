@@ -53,10 +53,10 @@
 </div>
 
 <dialog #dialog>
-  <h1 *ngIf="harvestRes?.label?.length === 1">
+  <h1 *ngIf="harvestRes?.label.length === 1">
     {{harvestRes.label}} Harvest
   </h1>
-  <h1 *ngIf="harvestRes?.label?.length > 1">
+  <h1 *ngIf="harvestRes?.label.length > 1">
     You plucked some berries
   </h1>
   <p *ngIf="harvestRes.label.length === 1">

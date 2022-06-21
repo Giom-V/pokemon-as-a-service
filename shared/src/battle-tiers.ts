@@ -235,7 +235,7 @@ const TraditionalPrizeList: PrizeList = [{
     ...Prizes.TRS_XY,
     ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
     ...Prizes.MEGA_STONES,
-    ...Prizes.TMS_XY, ...Prizes.TRS_XY]
+    ...Prizes.TMS_XY,]
 },]
 
 const RedCupPrizeList: PrizeList = [{
