@@ -282,6 +282,60 @@ export namespace F {
     }
   }
 
+  export namespace Exchange {
+    export interface Req {
+      type: ItemId
+      count: number | string
+    }
+
+    export interface Res {
+      purchased: ItemId
+      /** User's total count of Premier Balls */
+      premier?: number
+      count: number
+      /** Unit price times count */
+      price: number
+      /** @deprecated */
+      html: 'Exchanged'
+    }
+  }
+
+  export namespace ExchangeBazaar {
+    export interface Req {
+      type: ItemId
+      /** Corresponding to key in Bazaar object */
+      bazaarId: string
+      count: number | string
+    }
+
+    export interface Res {
+      purchased: ItemId
+      count: number
+      /** Rate times count */
+      price: number
+      /** @deprecated */
+      html: 'Exchanged'
+    }
+  }
+
+  export namespace ExchangeInverse {
+    export interface Req {
+      type: ItemId
+      count: number | string
+    }
+
+    export interface Res {
+      sold: ItemId
+      /** Number of PokeBalls user has */
+      pokeball: number
+      count: number
+      /** Unit rate times count */
+      price: number
+      /** @deprecated */
+      html: 'Exchanged'
+    }
+  }
+
   export namespace Hatch {
     export interface Req {
       key: BadgeId

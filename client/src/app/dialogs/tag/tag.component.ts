@@ -8,7 +8,7 @@ import { MatChipInputEvent } from '@angular/material/chips';
 import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete'
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {COMMA, ENTER} from '@angular/cdk/keycodes'
-
+import { F } from '../../../../../shared/src/server-types';
 
 @Component({
   selector: 'dialog-tag',
@@ -127,7 +127,7 @@ export class TagComponent implements OnInit {
             tags: this.tags
           }
         })
-        await this.firebase.exec('tag', {
+        await this.firebase.exec<F.Tag.Req, F.Tag.Res>('tag', {
           operations: [...tagOps]
         })
         this.firebase.refreshUser()

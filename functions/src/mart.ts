@@ -4,16 +4,22 @@ import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT } from '../../shared/src/i
 import { getMaxItemsToBuy } from './mart.utils'
 import { salamander } from './salamander'
 import { Users } from './db-types'
+import {F} from '../../shared/src/server-types'
 
 const db = salamander(admin.firestore())
 
-export const exchange = functions.https.onCall(async (data, context) => {
+export const exchange = functions.https.onCall(async (data: F.Exchange.Req, context): Promise<F.Exchange.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
   const {type} = data
-  const count = parseInt(data.count)
+  const count = (() => {
+    if (typeof data.count === 'string') {
+      return parseInt(data.count)
+    }
+    return data.count
+  })()
   if (!Number.isInteger(count)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You cannot do this`)
@@ -46,10 +52,10 @@ export const exchange = functions.https.onCall(async (data, context) => {
       'No pokeballs found')
     if (items.pokeball >= ITEMS[type].buy * count) {
       items.pokeball -= ITEMS[type].buy * count
-      if (!items[type]) {
+      if (items[type] === undefined) {
         items[type] = count
       } else {
-        items[type] += count
+        items[type]! += count
       }
       // Get a free Premier Ball if you buy 10+ balls
       if (ITEMS[type].category === 'balls' && count >= 10) {
@@ -77,13 +83,18 @@ export const exchange = functions.https.onCall(async (data, context) => {
 });
 
 // Exchange in certain circumstances
-export const exchange_bazaar = functions.https.onCall(async (data, context) => {
+export const exchange_bazaar = functions.https.onCall(async (data: F.ExchangeBazaar.Req, context): Promise<F.ExchangeBazaar.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
   const {type, bazaarId} = data
-  let count = parseInt(data.count)
+  let count = (() => {
+    if (typeof data.count === 'string') {
+      return parseInt(data.count)
+    }
+    return data.count
+  })()
   if (!Number.isInteger(count)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You cannot do this`)
@@ -127,7 +138,7 @@ export const exchange_bazaar = functions.https.onCall(async (data, context) => {
         'This stall has sold all of its goods')
     }
 
-    if (maxItems && items[type] >= maxItems) {
+    if (maxItems && (items[type] ?? 0) >= maxItems) {
       throw new functions.https.HttpsError('invalid-argument',
         `There are no more ${type} for sale`)
     }
@@ -140,7 +151,7 @@ export const exchange_bazaar = functions.https.onCall(async (data, context) => {
       if (!items[type]) {
         items[type] = count
       } else {
-        items[type] += count
+        items[type]! += count
       }
 
       await t.update<Users.Doc>(doc.ref, { items })
@@ -158,13 +169,18 @@ export const exchange_bazaar = functions.https.onCall(async (data, context) => {
   })
 });
 
-export const exchange_inverse = functions.https.onCall(async (data, context) => {
+export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeInverse.Req, context): Promise<F.ExchangeInverse.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
   const {type} = data
-  const count = parseInt(data.count)
+  const count = (() => {
+    if (typeof data.count === 'string') {
+      return parseInt(data.count)
+    }
+    return data.count
+  })()
   if (!Number.isInteger(count)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You cannot do this`)
@@ -193,8 +209,8 @@ export const exchange_inverse = functions.https.onCall(async (data, context) => 
     }
 
     const {items} = doc.data()
-    if (items[type] >= count) {
-      items[type] -= count;
+    if (items[type]! >= count) {
+      items[type]! -= count;
       if (!items.pokeball) {
         items.pokeball = ITEMS[type].sell * count
       } else {

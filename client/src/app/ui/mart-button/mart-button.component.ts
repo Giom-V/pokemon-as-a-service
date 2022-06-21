@@ -1,12 +1,9 @@
-import { ElementRef } from '@angular/core';
-import { SimpleChange } from '@angular/core';
-import { SimpleChanges } from '@angular/core';
-import { OnChanges } from '@angular/core';
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { ElementRef, OnChanges, SimpleChanges, Component, Input, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { BAZAAR, ITEMS } from '../../../../../shared/src/items-list';
 import { ItemId } from '../../../../../shared/src/type-item';
+import { F } from '../../../../../shared/src/server-types';
 
 @Component({
   selector: 'mart-button',
@@ -92,8 +89,8 @@ export class MartButtonComponent implements OnInit, OnChanges {
     window.requestAnimationFrame(async () => {
       try {
         if (this.mode === 'buy' && this.bazaar) {
-          await this.firebase.exec('exchange_bazaar', {
-            type: this.item,
+          await this.firebase.exec<F.ExchangeBazaar.Req, F.ExchangeBazaar.Res>('exchange_bazaar', {
+            type: this.item as ItemId,
             count,
             bazaarId: this.bazaar,
           })
@@ -101,16 +98,16 @@ export class MartButtonComponent implements OnInit, OnChanges {
             duration: 3000,
           })
         } else if (this.mode === 'buy') {
-          await this.firebase.exec('exchange', {
-            type: this.item,
+          await this.firebase.exec<F.Exchange.Req, F.Exchange.Res>('exchange', {
+            type: this.item as ItemId,
             count,
           })
           this.snackbar.open('Purchase complete!', '', {
             duration: 3000,
           })
         } else {
-          await this.firebase.exec('exchange_inverse', {
-            type: this.item,
+          await this.firebase.exec<F.ExchangeInverse.Req, F.ExchangeInverse.Res>('exchange_inverse', {
+            type: this.item as ItemId,
             count,
           })
           this.snackbar.open('Selling complete!', '', {
