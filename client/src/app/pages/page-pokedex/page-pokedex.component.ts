@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import {regions} from '../../../../../shared/src/pokedex'
+import {Region, regions} from '../../../../../shared/src/pokedex'
 import {Pokemon, Badge, MATCH_REQS} from '../../../../../shared/src/badge3'
 import { BadgeId, PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Pkmn from '../../../../../shared/src/pokemon';
@@ -13,11 +13,12 @@ import { BerryId, ItemId } from '../../../../../shared/src/type-item';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 
-interface Region {
+interface DexRegion {
   label: string
   total: number
   count: number
   sprites: Sprite[]
+  emoji: string
 }
 
 interface Sprite {
@@ -50,20 +51,22 @@ const LAZY_LOAD_MS = 500
 })
 export class PagePokedexComponent implements OnInit {
   pokedexBadges: number[] = []
-  registered: Region[] = []
-  living: Region[] = []
-  shiny: Region[] = []
-  unown: Region = {
+  registered: DexRegion[] = []
+  living: DexRegion[] = []
+  shiny: DexRegion[] = []
+  unown: DexRegion = {
     count: -1,
     label: '',
     sprites: [],
     total: 0,
+    emoji: '',
   }
-  variants: Region = {
+  variants: DexRegion = {
     count: -1,
     label: '',
     sprites: [],
     total: 0,
+    emoji: '',
   }
   variantsFr: string = ''
   userPokemon?: TPokemon
@@ -106,6 +109,16 @@ export class PagePokedexComponent implements OnInit {
     })
   }
 
+  getRegionEmoji(r: Region, curr: number) {
+    if (r.total === curr) {
+      return '🎉' // Is complete
+    }
+    if (r.total * 0.4 <= curr) {
+      return '🎈' // Catching charm worthy
+    }
+    return '' // Nothing yet
+  }
+
   async loadRegisteredDex() {
     await this.pullPokedexSprites()
     this.registered = regions.slice(1, 7).map(r => {
@@ -115,6 +128,7 @@ export class PagePokedexComponent implements OnInit {
         total: r.total,
         count: sprites.filter(r => r.registered).length,
         sprites,
+        emoji: this.getRegionEmoji(r, sprites.filter(r => r.registered).length)
       }
     })
   }
@@ -132,6 +146,7 @@ export class PagePokedexComponent implements OnInit {
               total: r.total,
               count: sprites.filter(r => r.registered).length,
               sprites,
+              emoji: this.getRegionEmoji(r, sprites.filter(r => r.registered).length)
             }
           })
         }, LAZY_LOAD_MS) // Jump to tab, then run.
@@ -146,6 +161,7 @@ export class PagePokedexComponent implements OnInit {
               total: r.total,
               count: sprites.filter(r => r.registered).length,
               sprites,
+              emoji: this.getRegionEmoji(r, sprites.filter(r => r.registered).length)
             }
           })
         }, LAZY_LOAD_MS)
@@ -159,6 +175,7 @@ export class PagePokedexComponent implements OnInit {
             total: 28,
             count: unownSprites.filter(r => r.registered).length,
             sprites: unownSprites,
+            emoji: ''
           }
         }, LAZY_LOAD_MS)
         break;
@@ -171,6 +188,7 @@ export class PagePokedexComponent implements OnInit {
             total: variantSprites.length,
             count: variantSprites.filter(r => r.registered).length,
             sprites: variantSprites,
+            emoji: '',
           }
         }, LAZY_LOAD_MS)
         break;

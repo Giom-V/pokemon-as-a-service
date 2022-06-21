@@ -4,6 +4,7 @@
     <mat-card *ngFor="let r of registered">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
+      {{r.emoji}}
       <br>
       <span *ngFor="let sprite of r.sprites">
         <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
@@ -19,6 +20,7 @@
     <mat-card *ngFor="let r of living">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
+      {{r.emoji}}
       <br>
       <span *ngFor="let sprite of r.sprites">
         <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
@@ -34,6 +36,7 @@
     <mat-card *ngFor="let r of shiny">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
+      {{r.emoji}}
       <br>
       <span *ngFor="let sprite of r.sprites">
         <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
