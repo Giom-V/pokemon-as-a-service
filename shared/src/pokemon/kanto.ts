@@ -821,6 +821,7 @@ export const kantoBuilder = {
       ['Iron Tail'],
       ['Surf', 'Fly'],
       ['Signal Beam', 'Nasty Plot'],
+      ['Discharge', 'Disarming Voice', 'Celebrate'],
     ],
     "spAttack": 50,
     "spDefense": 40,
@@ -866,6 +867,7 @@ export const kantoBuilder = {
       ['Iron Tail'],
       ['Surf', 'Fly'],
       ['Signal Beam', 'Nasty Plot'],
+      ['Discharge', 'Disarming Voice', 'Bestow'],
     ],
     "speed": 110,
     release: 'greatball',
@@ -4415,6 +4417,7 @@ export const kantoBuilder = {
     "spDefense": 48,
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
     shiny: 'WILD',
+    novelMoves: [[], []] // var1
   }),
   "potw-133": ensurePkmnBuilder({
     "move": ["Return"],
