@@ -12,6 +12,7 @@ import { FriendSafariMap } from "./friend-safari";
 import { Region } from "./pokedex";
 import { MoveId } from "./type-move-meta";
 import { calculateNetWorth } from "./events";
+import { MEGA_STONES } from "./prizes";
 
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
@@ -93,6 +94,8 @@ export const YVELTAL = 'YDESTRUCTIONPOKEMON'
 export const ZYGARDECELL = 'POKEMONZ'
 export const VOLCANION = 'STEAMENGINE'
 export const DIANCIE = 'CARBONJEWEL'
+export const HOOPA = 'ITSHOOPANING'
+export const PRISONBOTTLE = 'PANDORASBOX'
 
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
@@ -117,6 +120,7 @@ export interface Requirements {
     hoenn: number
     sinnoh: number
     unova: number
+    kalos: number
   }
   eggsLaid: number
   moveTutors: number
@@ -1839,8 +1843,8 @@ export const ZygardeCell: LegendaryQuest = {
 
 export const Diancie: LegendaryQuest = {
   hints: [{
-    completed: requireItem('soot', 300), // Is this too high?
-    msg: 'Before you can collect diamonds, you need to start with dirt.',
+    completed: requireItem('soot', 150), // Is this too high?
+    msg: 'Before you can collect diamonds, you need to start with ash.',
   }, {
     completed: requirePotw(P.Carbink),
     msg: 'Have you seen this Pokémon? Its bejeweled body has been formed under intense pressure.'
@@ -1903,7 +1907,13 @@ export const Hoopa: LegendaryQuest = {
     completed: requirePotw(Potw(P.Furfrou, {form: 'pharaoh'})),
     msg: "This one's haircut gives major Egyptian vibes."
   }, {
-    completed: requireItem([]),
+    completed: requireItem([
+      'sceptileite', 'swampertite', 'sharpedoite', 'cameruptite',
+      'slowbroite', 'lopunnyite', 'pidgeotite', 'steelixite',
+      'sableyeite', 'beedrillite', 'glalieite', 'audinoite',
+      'galladeite', 'latiosite', 'latiasite', 'salamenceite',
+      'metagrossite', 'altariaite',
+    ]),
     msg: 'Have you mastered Mega Evolution in the Hoenn region?'
   }, {
     completed: requireItem('tm-Nuzzle'),
@@ -1922,7 +1932,7 @@ export const PrisonBottle: LegendaryQuest = {
     completed: requirePotw(P.Aegislash),
     msg: 'Elite Four member Wikstrom has an agile Aegislash',
   }, {
-    completed: () => false,
+    completed: requirePotw(P.Noivern),
     msg: 'Elite Four member Drasna has a nice Noiven',
   }, {
     completed: requirePotw(P.Barbaracle),
@@ -1967,14 +1977,7 @@ export const Volcanion: LegendaryQuest = {
     completed: requirePotw(Potw(P.Furfrou, {form: 'lareine'})),
     msg: "This one's haircut is quite French."
   }, {
-    completed: requireItem([
-      'venusaurite', 'charizarditex', 'charizarditey', 'blastoiseite',
-      'alakazamite', 'gengarite', 'banetteite', 'pinsirite', 'heracrossite',
-      'gardevoirite', 'ampharosite', 'manectricite', 'scizorite', 'mawileite',
-      'aggronite', 'gyaradosite', 'aerodactylite', 'tyranitarite', 'absolite',
-      'houndoomite', 'blazikenite', 'lucarioite', 'medichamite', 'garchompite',
-      'mewtwoitex', 'mewtwoitey', 'abomasnowite', 'kangaskhanite',
-    ]),
+    completed: requireItem(MEGA_STONES),
     msg: 'Have you mastered Mega Evolution?'
   }, {
     completed: requireItem('tm-Psyshock'),

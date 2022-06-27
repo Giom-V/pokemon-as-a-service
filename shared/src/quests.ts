@@ -681,8 +681,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['If you collect enough Vivillon, a rare one may appear.'],
   encounter: Potw(P.Vivillon, {form: 'pokeball'}),
   recyclable: true,
-},
-{
+}, {
   docId: L.XERNEAS,
   quest: L.Xerneas,
   badge: 'xerneas',
@@ -708,19 +707,19 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_XY,
   hint: ['Have you seen something green slithering around? It gives me the creeps.'],
   item: 'zygardecell',
-}, /*{
+}, {
   docId: L.HOOPA,
   quest: L.Hoopa,
   badge: 'hoopa',
   title: 'Wishes are easy and fun to do',
   gate: CATCH_CHARM_XY,
   hint: ['You are on the search for a wishing Pokémon.'],
-  encounter:
+  encounter: Potw(P.Hoopa, {form: 'confined'}),
   recyclable: true,
 }, {
   docId: L.PRISONBOTTLE,
   quest: L.PrisonBottle,
-  badge: 'prisonbottle',
+  badge: 'prison-bottle',
   title: 'Actually, be careful what you wish for',
   gate: CATCH_CHARM_XY,
   hint: ['This wishing Pokémon belongs in an ancient vessel'],
@@ -734,7 +733,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something amiss is happening at the power plant.'],
   encounter: P.Volcanion,
   recyclable: true,
-},*/ {
+}, {
   docId: L.DIANCIE,
   quest: L.Diancie,
   badge: 'diancie',
@@ -862,7 +861,18 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: regions[5].total,
     sprite: 'potw-dex-unova',
   }],
-},{
+}, {
+  badge: 'potw-dex-kalos',
+  title: `Sycamore's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.kalos
+  },
+  hints: [{
+    description: 'Professor Sycamore wants you to find all the Pokémon in Kalos',
+    count: regions[6].total,
+    sprite: 'potw-dex-kalos',
+  }],
+}, {
   badge: 'potw-shiny-kanto',
   title: `Oak's Special Evaluation`,
   condition: L.registerShinyRegion(regions[1]),

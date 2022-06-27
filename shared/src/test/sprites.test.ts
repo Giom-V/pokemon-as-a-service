@@ -5,6 +5,7 @@ import { ITEMS, ItemId } from '../items-list'
 import { datastore } from '../pokemon'
 import { TeamsBadge } from '../badge2'
 import { BadgeId } from '../pokemon/types'
+import { LEGENDARY_ITEM_QUESTS } from '../quests'
 
 test('Get item correctly', t => {
   t.is(
@@ -55,6 +56,17 @@ test('Verify dancing berry sprites', t => {
     suffixes.forEach(suffix => {
       t.true(fs.existsSync(`../images/sprites/farm/${key}${suffix}.png`), `Cannot find sprite ${key}${suffix}.png`)
     })
+  })
+})
+
+test('Verify quest sprites', t => {
+  const quests = Object.values(LEGENDARY_ITEM_QUESTS)
+  quests.forEach(q => {
+    if (!q.badge) {
+      t.fail(`Quest ${q.title} has no badge`)
+    }
+    const sprite = S.quest(q.badge)
+    t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
   })
 })
 
