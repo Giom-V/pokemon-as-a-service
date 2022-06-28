@@ -50,6 +50,10 @@ export class CelServiceService {
         return allTags
       })()
 
+      if (badge.toString() === '8y#gfY_' as PokemonId) {
+        console.log(badge, pkmn)
+      }
+
       const bindings = {
         species: `"${species}"`,
         id: `${badge.id}`,
@@ -75,14 +79,22 @@ export class CelServiceService {
           `["${pkmn.eggGroup}"]`,
       }
 
+      if (badge.toString() === '8y#gfY_' as PokemonId) {
+        console.log(bindings)
+      }
+
       const bindingsAst = (() => {
         if (!bindings) return {}
         const tf = new TextFormatter({}, bindings)
         let res = {}
         for (const [key, entry] of Object.entries(bindings)) {
           const entryAst = celSpec.toAST(`${entry}`)
-          const entryCel = tf.format(entryAst)
-          res[key] = entryCel
+          try {
+            const entryCel = tf.format(entryAst)
+            res[key] = entryCel
+          } catch (e) {
+            console.error(`Cannot CEL bind ${key} as ${entry} at ${badge.toString()}: ${e}`)
+          }
         }
         return res
       })()
