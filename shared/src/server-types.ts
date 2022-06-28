@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 import { PokemonId, Type } from "./pokemon/types"
-import { BerryId, ItemId, LureId, PokeballId } from "./type-item"
-import { Location, RegionType, WeatherType } from "./locations-list"
+import { BerryId, FertilizerId, ItemId, LureId, PokeballId } from "./type-item"
+import { Location, RegionType, TerrainType, WeatherType } from "./locations-list"
 import { BadgeId } from './pokemon/types';
 import { Tier } from "./battle-tiers"
 import { LocationId } from "./type-location";
 import { TPokemon } from "./badge-inflate";
+import { MoveId } from "./type-move-meta";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -249,6 +250,51 @@ export namespace F {
     export type BankOperation = [BadgeId | PokemonId, number]
   }
 
+  export namespace BattleStadium {
+    export interface Req {
+      species: (BadgeId | PokemonId)[]
+      heldItems: ItemId[]
+      tier: Tier
+      practice: boolean
+    }
+
+    export interface Res {
+      /** ExecuteLog type */
+      match: {
+        result: number
+        msg: string[]
+        playerHps: number[]
+        opponentHps: number[]
+      }
+      /** Your species */
+      species: BadgeId[]
+      /** Your items */
+      heldItems: ItemId[]
+      opponent: BadgeId[]
+      opponentHeldItems: ItemId[]
+      /** Location info based on where you did the battle. */
+      location: {
+        forecast?: WeatherType
+        terrain: TerrainType
+      }
+      prize?: ItemId
+      /** Current layer battle stadium record as a rendered string. */
+      record?: string
+    }
+  }
+
+  export namespace BerryFertilize {
+    export interface Req {
+      index: number | number[]
+      fertilizer: FertilizerId | FertilizerId[]
+    }
+
+    export interface Res {
+      dataFertilizer: FertilizerId | FertilizerId[]
+      berryPlanted: (BerryPlot | undefined)[]
+    }
+  }
+
   export namespace BerryHarvest {
     export interface Req {
       index: number | number[]
@@ -262,6 +308,27 @@ export namespace F {
       berryYield: number[]
       berry: BerryId[]
       weed: ItemId[]
+    }
+  }
+
+  export namespace BerryPlant {
+    export interface Req {
+      berry: BerryId | BerryId[]
+      index: number | number[]
+    }
+
+    export interface Res {
+      berry: BerryId | BerryId[]
+      berryPlanted: (BerryPlot | undefined)[]
+    }
+  }
+
+  export namespace BerryPlot {
+    // eslint-disable-next-line @typescript-eslint/no-empty-interface
+    export interface Req {}
+
+    export interface Res {
+      plots: number
     }
   }
 
@@ -279,6 +346,22 @@ export namespace F {
       evolution?: any
       evolved?: boolean
       html: string
+    }
+  }
+
+  export namespace DrawLotto {
+    // eslint-disable-next-line @typescript-eslint/no-empty-interface
+    export interface Req {}
+
+    export interface Res {
+      matchCountMax: number
+      bestTicket: string
+      iterations: number
+      ticket: string
+      /** @deprecated */
+      html: string
+      /** Item won, if any. */
+      item?: ItemId
     }
   }
 
@@ -336,6 +419,24 @@ export namespace F {
     }
   }
 
+  export namespace FcmManage {
+    export interface Req {
+      /**
+       * If a `token` is provided, add it to the user's array of FCMs
+       */
+      token?: string
+      /**
+       * If an `action` is provided, complete the given action.
+       * * `CLEAR` - Delete all tokens
+       * * `REMOVE` - Remove the provided token
+       * * `PUSH` - Add the provided token
+       */
+      action?: 'CLEAR' | 'REMOVE' | 'PUSH'
+    }
+
+    export type Res = 'OK'
+  }
+
   export namespace Hatch {
     export interface Req {
       key: BadgeId
@@ -343,6 +444,52 @@ export namespace F {
 
     export interface Res {
       species: BadgeId
+    }
+  }
+
+  export namespace MoveDeleter {
+    export interface Req {
+      species: PokemonId
+    }
+
+    export interface Res {
+      species: PokemonId
+    }
+  }
+
+  export namespace MoveTutor {
+    export interface Req {
+      tutorId: 3
+      species: BadgeId | PokemonId
+    }
+
+    export interface Res {
+      species: PokemonId
+      heartscale: number
+      novelMoves: string[]
+    }
+  }
+
+  export namespace NotificationsClear {
+    export interface Req {
+      /**
+       * If an index is provided, only clear that entry.
+       */
+      index?: number
+    }
+
+    export type Res = unknown
+  }
+
+  export namespace QuestDonate {
+    export interface Req {
+      donations: number
+      anonymous?: boolean
+    }
+
+    export interface Res {
+      current: number
+      list: string[]
     }
   }
 
@@ -374,6 +521,42 @@ export namespace F {
         string: string
       }
     }
+  }
+
+  export namespace ResearchClaim {
+    export interface Req {
+      /** @see research.ts */
+      researchId: string
+    }
+
+    export interface Res {
+      prize: ItemId
+      researchCurrent: Record<string, number>
+      researchCompleted: number
+      /** Timestamp */
+      researchLastClaim: number
+    }
+  }
+
+  export namespace ResearchGet {
+    export interface Req {
+      /**
+       * If true, deletes the research task with the given key, to be replaced.
+       */
+      key?: string
+    }
+
+    export interface Res {
+      researchCurrent: Record<string, number>
+    }
+  }
+
+  export namespace Settings {
+    export interface Req {
+      [key: string]: boolean | string
+    }
+
+    export type Res = { html: 'ok' }
   }
 
   export namespace SwarmVote {
@@ -459,6 +642,75 @@ export namespace F {
       duplicates: boolean
       holdItem?: ItemId
       badge: PokemonId
+      debug: any
+    }
+  }
+
+  export namespace UseItem {
+    export interface OnTarget {
+      item: ItemId,
+      target: PokemonId,
+      hours: number
+      gyroZ: number
+    }
+
+    export interface Directly {
+      item: ItemId
+    }
+
+    export type Req = OnTarget | Directly
+
+    export type ChangeType = 'EVO' | 'FORM' | 'RESTORED'
+
+    export interface Res {
+      target: PokemonId
+      /** @deprecated Old badge format */
+      transform: BadgeId
+      species: PokemonId
+      /** @deprecated We can now infer from the client */
+      name1?: string
+      /** @deprecated We can now infer from the client */
+      name2: string
+      changeType: ChangeType
+      /** @deprecated Use client-side UI construction */
+      html: string
+    }
+  }
+
+  export namespace UserDowsing {
+    // eslint-disable-next-line @typescript-eslint/no-empty-interface
+    export interface Req {}
+
+    export interface Res {
+      data: ({
+        id: string
+        badge: string
+      } | null)[]
+      totalItemsCount: number
+    }
+  }
+
+  export namespace UserLocation {
+    export interface Req {
+      location: LocationId
+    }
+
+    export interface Res {
+      location: LocationId
+      globe: Location
+    }
+  }
+
+  export namespace UseTmTr {
+    export interface Req {
+      species: BadgeId | PokemonId
+      item: ItemId
+    }
+
+    export interface Res {
+      species: PokemonId
+      move: MoveId
+      item: ItemId
     }
   }
 }

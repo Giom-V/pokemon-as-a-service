@@ -2,7 +2,7 @@ import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { Notification } from '../../../../../shared/src/server-types';
+import { Notification, F } from '../../../../../shared/src/server-types';
 
 @Component({
   selector: 'button-notifications',
@@ -70,7 +70,7 @@ export class ButtonNotificationsComponent implements OnInit {
       return {}
     })()
     try {
-      await this.firebase.exec('notifications_clear', data)
+      await this.firebase.exec<F.NotificationsClear.Req, F.NotificationsClear.Res>('notifications_clear', data)
       this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})

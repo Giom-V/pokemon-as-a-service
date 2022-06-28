@@ -601,12 +601,7 @@ async function runRadioQuiz(hiddenItem: string, items: Users.Items) {
   }
 }
 
-interface QuestDonateParams {
-  donations: number
-  anonymous?: boolean
-}
-
-export const quest_donate = functions.https.onCall(async (data: QuestDonateParams, context) => {
+export const quest_donate = functions.https.onCall(async (data: F.QuestDonate.Req, context): Promise<F.QuestDonate.Res> => {
   const userId = context.auth!.uid
   const {donations, anonymous} = data
   if (!Number.isInteger(donations) || donations < 0) {

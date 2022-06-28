@@ -3,6 +3,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { GLOBAL_QUESTS } from '../../../../../shared/src/quests';
+import { F } from '../../../../../shared/src/server-types';
 
 @Component({
   selector: 'global-quest-donation',
@@ -37,7 +38,7 @@ export class GlobalQuestDonationComponent implements OnInit {
 
   async getCurrentDonations() {
     try {
-      const res = await this.firebase.exec('quest_donate', {
+      const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
         donations: 0,
         anonymous: true,
       })
@@ -53,7 +54,7 @@ export class GlobalQuestDonationComponent implements OnInit {
 
   async donate() {
     try {
-      const res = await this.firebase.exec('quest_donate', {
+      const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
         donations: this.donations,
       })
       this.donations = 1
@@ -68,7 +69,7 @@ export class GlobalQuestDonationComponent implements OnInit {
 
   async donateAnon() {
     try {
-      const res = await this.firebase.exec('quest_donate', {
+      const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
         donations: this.donations,
         anonymous: true,
       })

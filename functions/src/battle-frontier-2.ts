@@ -30,6 +30,7 @@ import { StatusMap } from './battle/status'
 import { Rules } from '../../shared/src/battle-tiers'
 import { ITEMS } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
+import { F } from '../../shared/src/server-types'
 import { raidBattleSettings } from './battle-raid.utils'
 
 class CriticalHit extends Log {
@@ -1182,18 +1183,12 @@ interface BattleStadiumDoc {
   tier: string
 }
 
-interface BattleStadiumRequest {
-  species: (BadgeId | PokemonId)[]
-  heldItems: ItemId[]
-  tier: Tier
-  practice: boolean
-}
-
 const battleStadiumOptions = {
   timeoutSeconds: 60,
   memory: '256MB'
 } as RuntimeOptions
-export const battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(async (data: BattleStadiumRequest, context) => {
+export const battle_stadium = functions.runWith(battleStadiumOptions)
+    .https.onCall(async (data: F.BattleStadium.Req, context): Promise<F.BattleStadium.Res> => {
   const userId = context.auth!.uid;
   const {heldItems, tier, practice} = data
   if (!data.species || !Array.isArray(data.species) || !data.species[0]) {
@@ -1366,7 +1361,11 @@ export const battle_stadium = functions.runWith(battleStadiumOptions).https.onCa
       species: inBattleSpecies,
       heldItems,
       opponent,
-      oppoHeldItems,
+      opponentHeldItems: oppoHeldItems,
+      location: {
+        forecast: locationDoc.forecast,
+        terrain: locationDoc.terrain,
+      },
       // No prize, no record
     }
   }
@@ -1484,7 +1483,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions).https.onCa
   }
   // Present value & log to user
   const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
-  const returnedPrize: string | undefined = (() => {
+  const returnedPrize: ItemId | undefined = (() => {
     if (typeof prize === 'string') {
       return prize
     }
@@ -1495,7 +1494,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions).https.onCa
     species: species.map(x => x.toLegacyString()),
     heldItems,
     opponent,
-    oppoHeldItems,
+    opponentHeldItems: oppoHeldItems,
     // {label: 'redorb'} => 'redorb' OR 'pokeball'
     prize: returnedPrize,
     record,

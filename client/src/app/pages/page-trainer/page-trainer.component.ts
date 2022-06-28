@@ -3,7 +3,7 @@ import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { Users } from '../../../../../shared/src/server-types';
+import { Users, F } from '../../../../../shared/src/server-types';
 
 declare var window: any;
 
@@ -116,7 +116,7 @@ export class PageTrainerComponent implements OnInit {
   async updateSetting(key: string) {
     window.requestAnimationFrame(async () => {
       try {
-        await this.firebase.exec('settings', {
+        await this.firebase.exec<F.Settings.Req, F.Settings.Res>('settings', {
           [key]: this.settings![key] ?? false
         })
         this.snackbar.open('Your setting was updated', '', {
@@ -136,7 +136,7 @@ export class PageTrainerComponent implements OnInit {
   async clearFcm() {
     try {
       this.exec.clearFcm = true
-      await this.firebase.exec('fcm_manage', {
+      await this.firebase.exec<F.FcmManage.Req, F.FcmManage.Res>('fcm_manage', {
         action: 'CLEAR'
       })
     } catch (e) {

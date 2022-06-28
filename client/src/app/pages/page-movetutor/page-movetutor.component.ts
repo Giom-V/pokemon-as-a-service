@@ -10,8 +10,9 @@ import { ITEMS } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { ItemId } from '../../../../../shared/src/type-item';
-import {getEligiblePokemonForMove, getVariantForMove, ItemAvailability} from '../../../../../shared/src/items-availablity'
+import {getEligiblePokemonForMove, getVariantForMove} from '../../../../../shared/src/items-availablity'
 import { MoveId } from '../../../../../shared/src/type-move-meta';
+import { F } from '../../../../../shared/src/server-types';
 
 enum Mode {
   TM = 1,
@@ -111,10 +112,10 @@ export class PageMovetutorComponent implements AfterViewInit {
     window.requestAnimationFrame(async () => {
       try { 
         if (this.mode === Mode.Tutor3) {
-          await this.firebase.exec('move_tutor', { species: this.selection, tutorId: 3 })
+          await this.firebase.exec<F.MoveTutor.Req, F.MoveTutor.Res>('move_tutor', { species: this.selection, tutorId: 3 })
           this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
         } else if (this.mode === Mode.TM) {
-          await this.firebase.exec('use_tmtr', { species: this.selection, item: this.tm })
+          await this.firebase.exec<F.UseTmTr.Req, F.UseTmTr.Res>('use_tmtr', { species: this.selection, item: this.tm })
           this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
         }
         this.firebase.refreshUser()

@@ -9,6 +9,7 @@ import { ItemId } from '../../shared/src/type-item';
 import { salamander } from "./salamander";
 import { awardItem } from "./users.utils";
 import { getLocation } from "./location";
+import { F } from "../../shared/src/server-types";
 // Shim until Node v12: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
 const fromEntries = require('object.fromentries');
 
@@ -58,7 +59,7 @@ export const accomodateResearch = async (
   return user
 }
 
-export const research_claim = functions.https.onCall(async (data, context) => {
+export const research_claim = functions.https.onCall(async (data: F.ResearchClaim.Req, context): Promise<F.ResearchClaim.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -160,14 +161,7 @@ const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: 
   return researchId as string
 }
 
-interface ResearchGetParams {
-  /**
-   * If true, deletes the research task with the given key, to be replaced.
-   */
-  key?: number
-}
-
-export const research_get = functions.https.onCall(async (data: ResearchGetParams, context) => {
+export const research_get = functions.https.onCall(async (data: F.ResearchGet.Req, context): Promise<F.ResearchGet.Res> => {
   const userId = context.auth!.uid
   const {key} = data || {}
   return await db.runTransaction(async t => {

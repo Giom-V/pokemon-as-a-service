@@ -12,7 +12,7 @@ import { BattleTier, BATTLE_TIERS, Tier } from '../../../../../shared/src/battle
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
-import { Users } from '../../../../../shared/src/server-types';
+import { Users, F } from '../../../../../shared/src/server-types';
 import { ItemId } from '../../../../../shared/src/type-item';
 
 interface LeaderboardUser {
@@ -35,16 +35,16 @@ interface TierData {
 }
 
 interface BattleResult {
-  prize: ItemId | string
+  prize?: ItemId | string
   match: {
     result: number
     msg: string[]
     playerHps: number[]
     opponentHps: number[]
   }
-  species: PokemonId[]
-  opponent: PokemonId[]
-  record: number[]
+  species?: PokemonId[]
+  opponent?: PokemonId[]
+  record: string
   prizeLabel?: string
 }
 
@@ -173,13 +173,17 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
     this.exec.startBattle = true
     window.requestAnimationFrame(async () => {
       try {
-        const res = await this.firebase.exec('battle_stadium', {
+        const res = await this.firebase.exec<F.BattleStadium.Req, F.BattleStadium.Res>('battle_stadium', {
           species: this.pokemon!._selection.map(p => p.species),
           heldItems: this.items!._selection.map(i => i.item),
           tier: this.selectedTier,
           practice: this.isPractice,
         })
-        this.battleResult = res.data
+        this.battleResult = {
+          match: res.data.match,
+          record: res.data.record,
+          prize: res.data.prize,
+        }
         if (res.data.prize && ITEMS[res.data.prize]) {
           this.battleResult!.prizeLabel = ITEMS[res.data.prize].label
         }

@@ -9,7 +9,7 @@ import { LocationService } from 'src/app/service/location.service';
 import { Badge } from '../../../../../shared/src/badge3';
 import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, Season, Tides, WeatherType } from '../../../../../shared/src/locations-list';
 import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
-import { Users } from '../../../../../shared/src/server-types';
+import { F, Users } from '../../../../../shared/src/server-types';
 import { Swarms } from '../../../../../shared/src/swarms';
 import { LocationId } from '../../../../../shared/src/type-location';
 
@@ -58,7 +58,7 @@ export class ButtonLocationComponent implements OnInit {
   moonPhase: MoonPhase
   tides: Tides
 
-  nextLocation?: LocationId | string
+  nextLocation?: LocationId
   allLocations = Object.entries(Globe).map(([k, v]) => ({id: k, label: v.label}))
 
   locationFr?: string
@@ -144,10 +144,10 @@ export class ButtonLocationComponent implements OnInit {
   async travel() {
     if (!Globe[this.nextLocation] || this.pickFlag) {
       this.nextLocation = Object.entries(Globe)
-        .filter(([key, value]) => value.label === this.nextLocation)[0][0]
+        .filter(([_, value]) => value.label === this.nextLocation)[0][0] as LocationId
     }
     try {
-      await this.firebase.exec('user_location', {location: this.nextLocation})
+      await this.firebase.exec<F.UserLocation.Req, F.UserLocation.Res>('user_location', {location: this.nextLocation})
       this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})

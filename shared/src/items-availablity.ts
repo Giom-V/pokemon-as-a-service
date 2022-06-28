@@ -12,6 +12,7 @@ import * as B2 from './badge2'
 import { TPokemon } from "./badge-inflate";
 import { Users } from "./server-types";
 import { randomVariant } from "./farming";
+import {F} from './server-types'
 
 export interface EvolutionEntry {
   /**
@@ -1161,6 +1162,25 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => true,
   },
+  prisonbottle: {
+    filter: [P.Hoopa, B2.Potw(P.Hoopa, {form: 'confined'}), B2.Potw(P.Hoopa, {form: 'unbound'})],
+    pokemon: {
+      [P.Hoopa]: {
+        badge: B2.Potw(P.Hoopa, {form: 'unbound'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Hoopa, {form: 'confined'})]: {
+        badge: B2.Potw(P.Hoopa, {form: 'unbound'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Hoopa, {form: 'unbound'})]: {
+        badge: B2.Potw(P.Hoopa, {form: 'confined'}),
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
     filter: getPokemonLevel(12),
@@ -1229,7 +1249,7 @@ export interface UseItemOutput {
    * Whether the provided item should be removed.
    */
   consumedItem: boolean
-  changeType: 'EVO' | 'FORM' | 'RESTORED'
+  changeType: F.UseItem.ChangeType
 }
 
 const locationSpecificPokemon: BadgeId[] = [

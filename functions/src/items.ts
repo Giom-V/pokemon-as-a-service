@@ -14,6 +14,8 @@ import { ITEMS } from '../../shared/src/items-list';
 import { MoveId } from '../../shared/src/type-move';
 import { shinyRate } from './game-config';
 import { accomodateResearch } from './research-quests';
+import spacetime from 'spacetime';
+import {F} from '../../shared/src/server-types'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -67,20 +69,7 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
   return adventureDoc
 }
 
-interface UseItemTargetParams {
-  item: ItemId,
-  target: BadgeId | PokemonId,
-  hours: number
-  gyroZ: number
-}
-
-interface UseItemDirectParams {
-  item: ItemId
-}
-
-type UseItemParams = UseItemTargetParams | UseItemDirectParams
-
-async function useItemTarget(data: UseItemTargetParams, userId: string) {
+async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {
   const {item, target, hours} = data
   if (!target) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -91,7 +80,7 @@ async function useItemTarget(data: UseItemTargetParams, userId: string) {
       `You cannot send legacy badge ID ${target}.`)
   }
   const targetBadge = new Badge(target);
-  console.log(`Use ${item} on ${target} at ${hours} hours`)
+  console.log(`Use ${item} on ${target} at ??? hours`)
 
   if (!item) {
     throw new functions.https.HttpsError('invalid-argument', 'Item does not exist');
@@ -117,6 +106,12 @@ async function useItemTarget(data: UseItemTargetParams, userId: string) {
     }
 
     const userLocation = Globe[location || 'US-MTV']
+
+    // Use in-game location
+    let loc = spacetime()
+    const timezone = userLocation.timezone
+    loc = loc.goto(timezone)
+    const hours = loc.hour()
 
     const itemUsageParams: ItemUsageParams = {
       target: targetBadge.toLegacyString(),
@@ -194,7 +189,7 @@ async function useItemTarget(data: UseItemTargetParams, userId: string) {
   }
 }
 
-async function useItemDirect(data: UseItemDirectParams, userId: string) {
+async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<F.UseItem.Res> {
   const {item} = data
   const itemDb = ITEMS[item]
   if (!itemDb.direct) {
@@ -253,7 +248,7 @@ async function useItemDirect(data: UseItemDirectParams, userId: string) {
   }
 }
 
-export const use_item = functions.https.onCall(async (data: UseItemParams, context) => {
+export const use_item = functions.https.onCall(async (data: F.UseItem.Req, context): Promise<F.UseItem.Res> => {
   const userId = context.auth!.uid
   if ('target' in data) {
     return await useItemTarget(data, userId)
@@ -263,11 +258,10 @@ export const use_item = functions.https.onCall(async (data: UseItemParams, conte
 });
 
 interface MoveTutorRequest {
-  tutorId: 3
-  species: BadgeId | PokemonId
+
 }
 
-export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, context) => {
+export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, context): Promise<F.MoveTutor.Res> => {
   const {uid} = context.auth!
   const {tutorId} = data
   if (data.species === undefined) {
@@ -336,11 +330,7 @@ export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, 
   }
 })
 
-interface MoveDeleterRequest {
-  species: BadgeId
-}
-
-export const move_deleter = functions.https.onCall(async (data: MoveDeleterRequest, context) => {
+export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Req, context): Promise<F.MoveDeleter.Res> => {
   const {uid} = context.auth!
   const species = data.species.startsWith('potw-') ?
     Badge.fromLegacy(data.species) : new Badge(data.species)
@@ -377,12 +367,7 @@ export const move_deleter = functions.https.onCall(async (data: MoveDeleterReque
   }
 })
 
-interface UseTmTrRequest {
-  species: BadgeId | PokemonId
-  item: ItemId
-}
-
-export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, context) => {
+export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, context): Promise<F.UseTmTr.Res> => {
   const {uid} = context.auth!
   const {item} = data
   const species = data.species.startsWith('potw-') ?

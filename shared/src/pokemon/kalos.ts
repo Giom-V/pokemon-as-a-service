@@ -1407,10 +1407,10 @@ export const kalosBuilder = {
     'Substitute', 'Wide Guard', 'Mist', 'Confide', 
   ]
 
-  }),/*
+  }),
   'potw-714': ensurePkmnBuilder({
     species: 'Noibat', type1: 'Flying', type2: 'Dragon',
-    tiers: ['Tiny Cup', 'Sky Cup'/*], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Tiny Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-714', eggGroup: ['Flying'],
     levelAt: 48, levelTo: 'potw-715',
     pokedex: `They live in pitch-black caves. Their enormous ears can emit ultrasonic waves of 200,000 hertz.`,
@@ -1428,7 +1428,7 @@ export const kalosBuilder = {
   }),
   'potw-715': ensurePkmnBuilder({
     species: 'Noivern', type1: 'Flying', type2: 'Dragon',
-    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'/*], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball',
     eggBase: 'potw-714', eggGroup: ['Flying'],
     pokedex: `They fly around on moonless nights and attack careless prey. Nothing can beat them in a battle in the dark.`,
     hp: 85, attack: 70, defense: 80, spAttack: 97, spDefense: 80, speed: 123,
@@ -1442,7 +1442,7 @@ export const kalosBuilder = {
     'Attract', 'Substitute', 'Hone Claws', 'Confide', 
   ]
 
-  }),*/
+  }),
   'potw-716': ensurePkmnBuilder({
     species: 'Xerneas', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY',
@@ -1559,14 +1559,17 @@ export const kalosBuilder = {
     hp: 50, attack: 100, defense: 150, spAttack: 100, spDefense: 150, speed: 50,
     move: ['Diamond Storm', 'Moonblast'],
     moveTMs: [
-    'Hyper Beam', 'Snore', 'Rock Tomb', 'Facade', 'Rock Slide', 
-    'Stone Edge', 'Giga Impact', 'Dazzling Gleam', 'Nature Power', 'Secret Power', 
-    'Ancient Power', 'Protect', 'Swagger', 'Calm Mind', 'Iron Defense', 
-    'Hail', 'Sandstorm', 'Sunny Day', 'Reflect', 'Light Screen', 
-    'Safeguard', 'Rock Polish', 'Trick Room', 'Endeavor', 'Substitute', 
-    'Guard Split', 'Wonder Room', 'Telekinesis', 'Confide', 
-  ]
-
+      'Hyper Beam', 'Snore', 'Rock Tomb', 'Facade', 'Rock Slide', 
+      'Stone Edge', 'Giga Impact', 'Dazzling Gleam', 'Nature Power', 'Secret Power', 
+      'Ancient Power', 'Protect', 'Swagger', 'Calm Mind', 'Iron Defense', 
+      'Hail', 'Sandstorm', 'Sunny Day', 'Reflect', 'Light Screen', 
+      'Safeguard', 'Rock Polish', 'Trick Room', 'Endeavor', 'Substitute', 
+      'Guard Split', 'Wonder Room', 'Telekinesis', 'Confide', 
+    ],
+    mega: {
+      attack: 160, defense: 110, spAttack: 160, spDefense: 110, speed: 110,
+      move: ['Diamond Storm', 'Moonblast'],
+    }
   }),
   'potw-720': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',

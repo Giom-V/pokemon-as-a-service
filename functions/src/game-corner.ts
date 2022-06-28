@@ -7,6 +7,7 @@ import { ITEMS } from '../../shared/src/items-list'
 import { radioQuizHiddenIds, gameConfigLoad} from './dowsing-badge'
 import {CLEAR_BELL} from '../../shared/src/quests'
 import { ItemId } from '../../shared/src/type-item';
+import { F } from '../../shared/src/server-types';
 import { Lottery, RadioQuiz, Users } from './db-types';
 import { awardItem } from './users.utils';
 import { adventureLogNumber } from './adventure-log';
@@ -113,7 +114,7 @@ async function getTicketDraws(userId): Promise<number> {
   return Math.min(Math.max(iterations.size, 1), MAX_DRAWS) * 0.6
 }
 
-export const draw_lotto = functions.https.onCall(async (data, context) => {
+export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, context): Promise<F.DrawLotto.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

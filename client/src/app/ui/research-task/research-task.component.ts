@@ -3,6 +3,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import {ACTIVE_RESEARCH} from '../../../../../shared/src/research'
+import {F} from '../../../../../shared/src/server-types'
 
 @Component({
   selector: 'research-task',
@@ -37,7 +38,7 @@ export class ResearchTaskComponent implements OnInit {
     this.exec.claim = true
     setTimeout(async () => {
       try {
-        const res = await this.firebase.exec('research_claim', {researchId: this.researchId})
+        const res = await this.firebase.exec<F.ResearchClaim.Req, F.ResearchClaim.Res>('research_claim', {researchId: this.researchId})
         const {prize} = res.data
         const {label} = ITEMS[prize]
         this.firebase.refreshUser()
@@ -54,7 +55,7 @@ export class ResearchTaskComponent implements OnInit {
     this.exec.remove = true
     setTimeout(async () => {
       try {
-        await this.firebase.exec('research_get', {key: this.researchId})
+        await this.firebase.exec<F.ResearchGet.Req, F.ResearchGet.Res>('research_get', {key: this.researchId})
         this.firebase.refreshUser()
         this.snackbar.open('That task has been replaced', '', {duration: 3000})
       } catch (e: any) {

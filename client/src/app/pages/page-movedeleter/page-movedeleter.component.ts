@@ -7,6 +7,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { Badge } from '../../../../../shared/src/badge3';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { F } from '../../../../../shared/src/server-types';
 
 @Component({
   selector: 'app-page-movedeleter',
@@ -60,7 +61,7 @@ export class PageMovedeleterComponent implements AfterViewInit {
     this.exec.confirm = true
     window.requestAnimationFrame(async () => {
       try { 
-        await this.firebase.exec('move_deleter', { species: this.selection })
+        await this.firebase.exec<F.MoveDeleter.Req, F.MoveDeleter.Res>('move_deleter', { species: this.selection })
         this.snackbar.open(`${this.selectionLabel} has lost its novel moves.`, '', {duration: 3000})
         this.firebase.refreshUser()
       } catch (e: any) {

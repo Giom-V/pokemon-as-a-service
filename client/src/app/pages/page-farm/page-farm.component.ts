@@ -157,7 +157,7 @@ export class PageFarmComponent implements OnInit {
     this.exec.expand = true
     window.requestAnimationFrame(async () => {
       try {
-        await this.firebase.exec('berry_plot')
+        await this.firebase.exec<F.BerryPlot.Req, F.BerryPlot.Res>('berry_plot')
         this.snackbar.open('More land has been acquired!', '', {
           duration: 3000,
         })
@@ -182,7 +182,7 @@ export class PageFarmComponent implements OnInit {
           // But we can only select one of each berry (picker limitation)
           const berry = (() => {
             return this.items!._selection.map(sel => sel.item)
-          })()
+          })() as BerryId[]
           const indexArray = (() => {
             const arr = []
             for (let i = 0; i < berry.length; i++) {
@@ -197,7 +197,7 @@ export class PageFarmComponent implements OnInit {
           window.requestAnimationFrame(async () => {
             try {
               this.items!.reset()
-              await this.firebase.exec('berry_plant', {
+              await this.firebase.exec<F.BerryPlant.Req, F.BerryPlant.Res>('berry_plant', {
                 berry,
                 index: indexArray,
               })
@@ -231,7 +231,7 @@ export class PageFarmComponent implements OnInit {
           // But we can only select one of each fertilizer (picker limitation)
           const fertilizer = (() => {
             return this.items!._selection.map(sel => sel.item)
-          })()
+          })() as FertilizerId[]
           const indexArray = (() => {
             const arr = []
             for (let i = 0; i < fertilizer.length; i++) {
@@ -245,7 +245,7 @@ export class PageFarmComponent implements OnInit {
           }
           window.requestAnimationFrame(async () => {
             try {
-              await this.firebase.exec('berry_fertilize', {
+              await this.firebase.exec<F.BerryFertilize.Req, F.BerryFertilize.Res>('berry_fertilize', {
                 fertilizer,
                 index: indexArray,
               })
@@ -309,7 +309,6 @@ export class PageFarmComponent implements OnInit {
         const res = await this.firebase.exec<F.BerryHarvest.Req, F.BerryHarvest.Res>('berry_harvest', {
           index: this.plotsReady
         })
-        this.dialog!.nativeElement.showModal()
         const {badge, species, berry, berryYield, weed} = res.data
         // Although we can return an array of elements, the client only shows
         // the first. People may write scripts to run things quicker, but the
@@ -317,12 +316,13 @@ export class PageFarmComponent implements OnInit {
         this.harvestRes = {
           label: berry.map(b => ITEMS[b].label),
           weed,
-          weedLabel: weed ? weed.map(w => ITEMS[w].label) : [],
+          weedLabel: weed ? weed.map(w => ITEMS[w]?.label) : [],
           pkmn: species,
           pkmnLabel: species ? species.map(s => get(s)?.species) : [],
           yield: berryYield.map(y => y.toLocaleString()),
         }
         console.debug('HarvestRes -- All', this.harvestRes)
+        this.dialog!.nativeElement.showModal()
         this.firebase.refreshUser()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
@@ -330,7 +330,7 @@ export class PageFarmComponent implements OnInit {
         })
       } finally {
         for (let i = 0; i < this.plots.length; i++) {
-          this.plots[i].exec = true
+          this.plots[i].exec = false
         }
       }
     })

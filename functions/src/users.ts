@@ -13,6 +13,7 @@ import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
+import { F } from '../../shared/src/server-types';
 
 const db = salamander(admin.firestore())
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -82,7 +83,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
   }
 })
 
-export const settings = functions.https.onCall(async (data, context) => {
+export const settings = functions.https.onCall(async (data: F.Settings.Req, context): Promise<F.Settings.Res> => {
   const userId = context.auth!.uid
   const {
     union,
@@ -236,7 +237,7 @@ export const npc = functions.https.onCall(async (data, context) => {
   }
 });
 
-export const user_dowsing = functions.https.onCall(async (data, context) => {
+export const user_dowsing = functions.https.onCall(async (_, context): Promise<F.UserDowsing.Res> => {
   const userId = context.auth!.uid
 
   const doc = await db.collection('users').doc(userId).get<Users.Doc>()
@@ -515,7 +516,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   }
 })
 
-export const user_adventurelog_clear = functions.https.onCall(async (data, context) => {
+export const user_adventurelog_clear = functions.https.onCall(async (data: F.UserLocation.Req, context): Promise<F.UserLocation.Res> => {
   const userId = context.auth!.uid
   const {field} = data
   const validFields = ['battleBox', 'gts', 'itemHistory']
@@ -553,14 +554,7 @@ export const user_location = functions.https.onCall(async (data, context) => {
   })
 })
 
-interface NotificatonsClearParams {
-  /**
-   * If an index is provided, only clear that entry.
-   */
-  index?: number
-}
-
-export const notifications_clear = functions.https.onCall(async (data: NotificatonsClearParams, context) => {
+export const notifications_clear = functions.https.onCall(async (data: F.NotificationsClear.Req, context): Promise<F.NotificationsClear.Res> => {
   const userId = context.auth!.uid
   const {index} = data || {}
   if (index !== undefined) {
@@ -582,23 +576,9 @@ export const notifications_clear = functions.https.onCall(async (data: Notificat
   })
 })
 
-interface FcmManageParams {
-  /**
-   * If a `token` is provided, add it to the user's array of FCMs
-   */
-  token?: string
-  /**
-   * If an `action` is provided, complete the given action.
-   * * `CLEAR` - Delete all tokens
-   * * `REMOVE` - Remove the provided token
-   * * `PUSH` - Add the provided token
-   */
-  action?: 'CLEAR' | 'REMOVE' | 'PUSH'
-}
-
 const FieldValue = admin.firestore.FieldValue
 
-export const fcm_manage = functions.https.onCall(async (data: FcmManageParams, context) => {
+export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, context): Promise<F.FcmManage.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

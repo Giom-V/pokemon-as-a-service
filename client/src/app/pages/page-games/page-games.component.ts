@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
+import { F } from '../../../../../shared/src/server-types';
 import { ItemId } from '../../../../../shared/src/type-item';
 
 interface LotteryOut {
@@ -52,7 +53,7 @@ export class PageGamesComponent implements OnInit {
   async drawTicket() {
     try {
       this.exec.drawTicket = true
-      const res = await this.firebase.exec('draw_lotto')
+      const res = await this.firebase.exec<F.DrawLotto.Req, F.DrawLotto.Res>('draw_lotto')
       this.lottery = res.data
       if (this.lottery!.item) {
         this.lottery!.prizeLabel = ITEMS[this.lottery!.item].label

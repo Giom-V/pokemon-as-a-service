@@ -13,6 +13,7 @@ import { Badge, MATCH_FILTER } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ElementRef } from '@angular/core';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { F } from '../../../../../shared/src/server-types';
 
 declare var window;
 
@@ -79,11 +80,7 @@ export class PageBagComponent implements OnInit {
     fossil: [],
   }
   keyItems: KeyItem[] = []
-  itemUse?: {
-    name1: string
-    name2: string
-    species: PokemonId
-  }
+  itemUse?: F.UseItem.Res
   action: string
   /** Capture Gyroscope data for Inkay */
   gyroscope: any
@@ -200,7 +197,7 @@ export class PageBagComponent implements OnInit {
           // Evolve or something
           try {
             this.snackbar.open('Giving item', '', {duration: 3000})
-            const res = await this.firebase.exec('use_item', {
+            const res = await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_item', {
               item: itemId,
               target: this.pokemon._selection[0].species,
               hours: new Date().getHours(),
@@ -231,7 +228,7 @@ export class PageBagComponent implements OnInit {
   async useDirect(itemId: ItemId) {
     try {
       this.snackbar.open('Using item directly', '', {duration: 3000})
-      const res = await this.firebase.exec('use_item', {
+      const res = await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_item', {
         item: itemId,
         hours: new Date().getHours(),
         gyroZ: this.gyroscope ? this.gyroscope.z : 0,
