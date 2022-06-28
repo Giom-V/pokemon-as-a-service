@@ -533,7 +533,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
       sendNotification(seller, {
         category: 'GTS_COMPLETE',
         link: '/gts',
-        title: `Your ${new Badge(speciesId).toLabel()} was successfully traded for ${new Badge(lookingForId).toLabel()}`,
+        title: `Your ${new Badge(speciesId).toLabel()} was traded for ${new Badge(lookingForId).toLabel()}`,
         body: sellerTradeNotes.html ?? 'Your new Pokémon was placed in your box.',
         icon: pkmn(new Badge(lookingForId).toSprite()),
       })

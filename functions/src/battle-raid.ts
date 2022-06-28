@@ -676,7 +676,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       title: `Victory against ` +
         `${Badge.fromLegacy(raid.boss).toLabel()}!`,
       body: `Your Pokémon fought valiantly. You have received: ` +
-        `${prizesMap[userId].map(prize => ITEMS[prize].label)}!`,
+        `${prizesMap[userId].map(prize => ITEMS[prize].label).join(', ')}!`,
       link: `/multiplayer/raids?${raidId}`,
     })
     await transaction.update(userDoc.ref, {
