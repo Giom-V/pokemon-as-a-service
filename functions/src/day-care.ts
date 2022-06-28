@@ -16,6 +16,7 @@ import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
 import { Ditto } from '../../shared/src/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
+import spacetime from 'spacetime';
 
 const db = admin.firestore()
 
@@ -279,12 +280,18 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       // Do an evolution quick
       html += 'Your Pokémon evolved!!\n'
 
+      // Use in-game location
+      let loc = spacetime()
+      const timezone = Globe[user.location ?? 'US-MTV'].timezone
+      loc = loc.goto(timezone)
+      const hours = loc.hour()
+
       const evolution = useItem({
         pokemon: user.pokemon || {},
-        hours: 0, // No-op
-        item:'rarecandy', // We already guarantee evo, so just go with it
+        hours,
+        item: 'rarecandy', // We already guarantee evo, so just go with it
         items: user.items as any,
-        location: Globe[user.location],
+        location: Globe[user.location?? 'US-MTV'],
         target: mother.toString(),
         gyroZ: 0,
       })
@@ -364,12 +371,18 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     // Do an evolution quick
     html += 'Your Pokémon evolved!!\n'
 
+    // Use in-game location
+    let loc = spacetime()
+    const timezone = Globe[user.location ?? 'US-MTV'].timezone
+    loc = loc.goto(timezone)
+    const hours = loc.hour()
+
     const evolution = useItem({
       pokemon: user.pokemon || {},
-      hours: 0, // No-op
+      hours,
       item: 'rarecandy', // We already guarantee evo, so just go with it
       items: user.items as any,
-      location: Globe[user.location],
+      location: Globe[user.location?? 'US-MTV'],
       target: father.toString()!,
       gyroZ: 0,
     })

@@ -1400,6 +1400,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       output: badge.toLegacyString(),
       changeType: 'EVO',
     }
+  } else if (badge.id === PI.Spewpa) {
+    throw new Error(`Spewpa cannot be evolved in this location ${location.label} with ${item}`)
   }
 
   let transform: EvolutionEntry;
