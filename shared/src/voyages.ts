@@ -1,0 +1,755 @@
+import { Badge } from "./badge3";
+import { LegendaryQuest, requireItem, requireMove, requirePotw } from "./legendary-quests";
+import { WeatherType } from "./locations-list";
+import { get } from "./pokemon";
+import { BadgeId, PokemonId, Type } from "./pokemon/types";
+import { APRICORNS, RAIDS_1, RAIDS_2 } from "./prizes";
+import { ItemId } from "./type-item";
+import * as P from './type-pokemon'
+import { VoyageId } from "./type-voyages";
+
+export enum Leg {
+  ITEM = 1,
+  RARE_ITEM = 2,
+  /**
+   * For items to be prioritized if the host doesn't have one. This may be
+   * useful in the future.
+   */
+  KEY_ITEM = 3,
+  POKEMON = 4,
+}
+
+export enum State {
+  CREATED = 0,
+  STARTED = 1,
+  IN_RAID = 2,
+  COMPLETE = 3,
+}
+
+export interface Prize {
+  items: ItemId[]
+  pokemon: PokemonId[]
+  /** Raids Firebase ID */
+  raid: string
+}
+
+export interface Doc {
+  /** The type of Voyage */
+  vid: VoyageId
+  /** User ID of the host */
+  host: string
+  /** Whether host has the shiny charm. Applicable to all players. */
+  shinyCharm: boolean
+  /** Weather in player location when voyage is created. */
+  weather: WeatherType
+  /** Map of players and selections */
+  players: {
+    [userId: string]: {
+      ldap: string
+      species: PokemonId
+      ready: boolean
+    }
+  }
+  /** List of player IDs in raid */
+  playerList: string[]
+  /** Selected legs */
+  legs: Leg[]
+  /** When created */
+  created: number
+  state: State
+  /** Prizes at each leg */
+  prizes: Prize[]
+}
+
+type VoyageMap = Record<string, Voyage>
+
+/** 4 buckets of items & Pokémon */
+type VoyageItems = [ItemId[], ItemId[], ItemId[], ItemId[]]
+
+type VoyagePkmn = [BadgeId[], BadgeId[], BadgeId[], BadgeId[]]
+
+type VoyageWeatherPkmn = Record<WeatherType, BadgeId[]>
+
+/** For scores of 1/2, and 3 */
+type VoyageRaidBosses = [BadgeId[], BadgeId[]]
+
+type Stat = 'hp' | 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed'
+
+interface Voyage {
+  label: string
+  description: string
+  items: VoyageItems
+  rareitems: VoyageItems
+  pokemon: VoyagePkmn
+  weatherPokemon: VoyageWeatherPkmn
+  bosses: VoyageRaidBosses
+  unlocked: LegendaryQuest
+  typePrimary: Type
+  typeSecondary: Type[]
+  scoreStat: Stat
+  /** Quartiles to set the voyage's bucket ⅓,⅔, max */
+  buckets: [0, number, number, number]
+}
+
+export function getScore(voyageId: VoyageId, party: PokemonId[]) {
+  let score = 0
+  const voyage = Voyages[voyageId]
+  for (const pkmn of party) {
+    const badge = new Badge(pkmn)
+    const badgeId = badge.toLegacyString()
+    const db = get(badgeId)!
+    const types = [db.type1, db.type2 ?? undefined]
+    if (types.includes(voyage.typePrimary)) {
+      score += db[voyage.scoreStat]
+    } else if (types.includes(voyage.typeSecondary[0])) {
+      score += 0.67 * db[voyage.scoreStat]
+    } else if (types.includes(voyage.typeSecondary[1])) {
+      score += 0.67 * db[voyage.scoreStat]
+    } else {
+      score += 0.33 * db[voyage.scoreStat]
+    }
+    if (badge.personality.shiny) {
+      score += 10
+    }
+    if (badge.personality.variant) {
+      score += 10
+    }
+  }
+  return score
+}
+
+export const LegendaryBossConditions: Partial<Record<BadgeId, WeatherType>> = {
+  [P.Thundurus]: 'Thunderstorm',
+  [P.Landorus]: 'Sandstorm',
+}
+
+export const Voyages: VoyageMap = {
+  VAST_OCEAN: {
+    label: 'Vast Ocean',
+    description: 'The midst of a chilly ocean, where you can see icebergs and seaweed surrounding you.',
+    typePrimary: 'Water', typeSecondary: ['Ice', 'Flying'], scoreStat: 'hp',
+    buckets: [0, 0, 0, 0], /* TODO */
+    items: [
+      ['prismscale', ...RAIDS_1],
+      ['prismscale', ...RAIDS_1],
+      ['prismscale', ...RAIDS_1],
+      ['prismscale', ...RAIDS_2],
+    ],
+    rareitems: [
+      ['waterstone'],
+      ['waterstone'],
+      ['waterstone'],
+      ['waterstone'],
+    ],
+    pokemon: [
+      [P.Wailmer, P.Remoraid, P.Tentacool, P.Corphish, P.Horsea],
+      [P.Wailmer, P.Remoraid, P.Tentacool, P.Skrelp, P.Horsea],
+      [P.Wailmer, P.Remoraid, P.Tentacruel, P.Qwilfish, P.Seadra],
+      [P.Wailmer, P.Octillery, P.Lapras, P.Feebas, P.Seadra],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Psyduck],
+      'Diamond Dust': [P.Seel],
+      Fog: [P.Frillish],
+      'Heat Wave': [P.Mantine],
+      Rain: [P.Squirtle],
+      Sandstorm: [P.Wooper],
+      Snow: [P.Seel],
+      Sunny: [P.Piplup],
+      Thunderstorm: [P.Chinchou],
+      Windy: [P.Wingull],
+    },
+    bosses: [
+      [P.Wailord, P.Gyarados, P.Vaporeon],
+      [P.Kyogre],
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Surf'),
+        msg: 'Have a way to teach Pokémon to swim across the water.'
+      }, {
+        completed: requireMove('Surf', 1),
+        msg: 'Have a Pokémon who can swim across the water.'
+      }, {
+        completed: requirePotw(P.Kyogre),
+        msg: 'Catch a Pokémon who is the beast of the sea.'
+      }]
+    }
+  },
+  DYNAMIC_VOLCANO: {
+    label: 'Dynamic Volcano',
+    description: 'Your adventure takes you to a boiling trail to the top of an active volcano.',
+    typePrimary: 'Fire', typeSecondary: ['Dragon', 'Steel'], scoreStat: 'hp',
+    buckets: [0, 0, 0, 0], /* TODO */
+    items: [
+      ['lavacookie', ...RAIDS_1],
+      ['lavacookie', ...RAIDS_1],
+      ['lavacookie', ...RAIDS_1],
+      ['lavacookie', ...RAIDS_2],
+    ],
+    rareitems: [
+      ['firestone', 'flameorb'],
+      ['firestone', 'flameorb'],
+      ['firestone', 'flameorb'],
+      ['firestone', 'flameorb'],
+    ],
+    pokemon: [
+      [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Bronzor],
+      [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Bronzor],
+      [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Bronzor],
+      [P.Magmar, P.Vulpix, P.Numel, P.Bagon, P.Bronzor],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Growlithe],
+      'Diamond Dust': [P.Beldum],
+      Fog: [P.Koffing],
+      'Heat Wave': [P.Darumaka],
+      Rain: [P.Goomy],
+      Sandstorm: [P.Slugma],
+      Snow: [P.Beldum],
+      Sunny: [P.Litleo],
+      Thunderstorm: [P.Elekid],
+      Windy: [P.Fletchling],
+    },
+    bosses: [
+      [P.Magmortar, P.Excadrill, P.Flareon],
+      [P.Groudon, P.Heatran],
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Fire Blast'),
+        msg: 'Have a way to teach Pokémon to burst out flames.'
+      }, {
+        completed: requireMove('Fire Blast', 1),
+        msg: 'Have a Pokémon who can exhale fire.'
+      }, {
+        completed: requirePotw(P.Groudon),
+        msg: 'Catch a Pokémon who is the beast of the land.'
+      }]
+    }
+  },
+  GARGANTUAN_MOUNTAIN: {
+    label: 'Gargantuan Mountain',
+    description: 'You are at the base of a tall mountain. Its peak scratches the clouds above.',
+    typePrimary: 'Fighting', typeSecondary: ['Rock', 'Ice'], scoreStat: 'attack',
+    buckets: [0, 0, 0, 0], /* TODO */
+    items: [
+      ['tumblestone', 'ironchunk', 'starpiece'],
+      ['tumblestone', 'ironchunk', 'starpiece'],
+      ['tumblestone', 'ironchunk', 'starpiece'],
+      ['tumblestone', 'ironchunk', 'starpiece'],
+    ],
+    rareitems: [
+      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
+      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
+      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
+      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
+    ],
+    pokemon: [
+      [P.Zubat, P.Sneasel, P.Machop, P.Bergmite, P.Rhyhorn],
+      [P.Zubat, P.Sneasel, P.Machop, P.Bergmite, P.Rhyhorn],
+      [P.Golbat, P.Sneasel, P.Machop, P.Bergmite, P.Rhyhorn],
+      [P.Golbat, P.Sneasel, P.Machoke, P.Bergmite, P.Rhydon],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Riolu],
+      'Diamond Dust': [P.Snover],
+      Fog: [P.Meditite],
+      'Heat Wave': [P.Houndour],
+      Rain: [P.Goomy],
+      Sandstorm: [P.Gligar],
+      Snow: [P.Snover],
+      Sunny: [P.Skiddo],
+      Thunderstorm: [P.Mareep],
+      Windy: [P.Hawlucha],
+    },
+    bosses: [
+      [P.Rhyperior, P.Beartic, P.Conkeldurr],
+      [P.Dialga, P.Palkia, P.Terrakion],
+    ],
+    unlocked: {
+      hints: [/*{
+        completed: requireItem('tm-Rock Climb'),
+        msg: 'Have a way to teach Pokémon to scale cliffsides.'
+      },*/ {
+        completed: requireMove('Rock Climb', 1),
+        msg: 'Have a Pokémon who can scale cliffsides.'
+      }, {
+        completed: requirePotw(P.Heatran),
+        msg: 'Catch a Pokémon who is the beast of volcanos.'
+      }]
+    }
+  },
+  GRAND_UNDERGROUND: {
+    label: 'Grand Underground',
+    description: 'A vast series of tunnels underneath the Sinnoh region.',
+    typePrimary: 'Ground', typeSecondary: ['Normal', 'Fire'], scoreStat: 'attack',
+    buckets: [0, 0, 0, 0], /* TODO */
+    items: [
+      ['tumblestone', 'ironchunk', 'thickclub', 'skullfossil', 'armorfossil'],
+      ['tumblestone', 'ironchunk', 'thickclub', 'skullfossil', 'armorfossil'],
+      ['tumblestone', 'ironchunk', 'thickclub', 'skullfossil', 'armorfossil'],
+      ['tumblestone', 'ironchunk', 'thickclub', 'skullfossil', 'armorfossil'],
+    ],
+    rareitems: [
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard' */],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard' */],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard' */],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard' */],
+    ],
+    pokemon: [
+      [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur],
+      [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur],
+      [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur],
+      [P.Diglett, P.Furret, P.Teddiursa, P.Diggersby, P.Loudred],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Sandile],
+      'Diamond Dust': [P.Swinub],
+      Fog: [P.Baltoy],
+      'Heat Wave': [P.Slugma],
+      Rain: [P.Wooper],
+      Snow: [P.Swinub],
+      Sunny: [P.Litleo],
+      Sandstorm: [P.Nincada],
+      Thunderstorm: [P.Helioptile],
+      Windy: [P.Spearow],
+    },
+    bosses: [
+      [P.Dugtrio, P.Torkoal, P.Cinccino],
+      [P.Regigigas, P.Reshiram, P.Zekrom, P.Kyurem],
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Dig'),
+        msg: 'Have a way to teach Pokémon to dig holes.'
+      }, {
+        completed: requireMove('Dig', 1),
+        msg: 'Have a Pokémon who create holes underground.'
+      }, {
+        completed: requirePotw(P.Regigigas),
+        msg: 'Catch a Pokémon who is the titan of titans.'
+      }]
+    }
+  },
+  IRON_MINES: {
+    label: 'Iron Mines',
+    description: 'You find yourself in mines. Carts of ore sit all around.',
+    typePrimary: 'Steel', typeSecondary: ['Electric', 'Fighting'], scoreStat: 'defense',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
+    ],
+    rareitems: [
+      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
+      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
+      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
+      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
+    ],
+    pokemon: [
+      [P.Nosepass, P.Aron, P.Beldum, P.Mienfoo, P.Makuhita],
+      [P.Nosepass, P.Aron, P.Beldum, P.Mienfoo, P.Makuhita],
+      [P.Nosepass, P.Aron, P.Beldum, P.Mienfoo, P.Makuhita],
+      [P.Nosepass, P.Lairon, P.Metang, P.Mienfoo, P.Makuhita],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Pawniard],
+      'Diamond Dust': [P.Sneasel],
+      Fog: [P.Mawile],
+      'Heat Wave': [P.Makuhita],
+      Rain: [P.Tynamo],
+      Sandstorm: [P.Onix],
+      Snow: [P.Sneasel],
+      Sunny: [P.Ferroseed],
+      Thunderstorm: [P.Magnemite],
+      Windy: [P.Skarmory],
+    },
+    bosses: [
+      [P.Steelix, P.Hariyama, P.Jolteon],
+      [P.Registeel, P.Cobalion],
+    ],
+    unlocked: {
+      hints: [/*{
+        completed: requireItem('tm-Strength'),
+        msg: 'Have a way to teach Pokémon to push boulders.'
+      }, */{
+        completed: requireMove('Strength', 1),
+        msg: 'Have a Pokémon who can push boulders.'
+      }, {
+        completed: requirePotw(P.Registeel),
+        msg: 'Catch a Pokémon who is the titan of steel.'
+      }]
+    }
+  },
+  ABANDONED_TUNNEL: {
+    label: 'Abandoned Tunnel',
+    description: 'You find yourself venturing deeper into this cave.',
+    typePrimary: 'Rock', typeSecondary: ['Ghost', 'Dark'], scoreStat: 'defense',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
+      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
+      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
+      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
+    ],
+    rareitems: [
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
+    ],
+    pokemon: [
+      [P.Geodude, P.Larvitar, P.Roggenrola, P.Carbink, P.Deino],
+      [P.Geodude, P.Larvitar, P.Roggenrola, P.Carbink, P.Deino],
+      [P.Geodude, P.Larvitar, P.Roggenrola, P.Carbink, P.Deino],
+      [P.Graveler, P.Pupitar, P.Boldore, P.Carbink, P.Zweilous],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Sableye],
+      'Diamond Dust': [P.Sneasel],
+      Fog: [P.Bronzor],
+      'Heat Wave': [P.Houndour],
+      Rain: [P.Binacle],
+      Sandstorm: [P.Rhyhorn],
+      Snow: [P.Sneasel],
+      Sunny: [P.Phantump],
+      Thunderstorm: [P.Rotom],
+      Windy: [P.Zubat],
+    },
+    bosses: [
+      [P.Tyranitar, P.Umbreon, P.Cofagrigus],
+      [P.Regirock]
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tr-Flash'),
+        msg: 'Have a way to teach Pokémon to illuminate the darkness.'
+      }, {
+        completed: requireMove('Strength', 1),
+        msg: 'Have a Pokémon who can push illuminate darkness.'
+      }, {
+        completed: requirePotw(P.Regirock),
+        msg: 'Catch a Pokémon who is the titan of stone.'
+      }]
+    }
+  },
+  LUSH_ISLAND: {
+    label: 'Lush Island',
+    description: 'You find yourself on a small tropical island teeming with life.',
+    typePrimary: 'Grass', typeSecondary: ['Bug', 'Poison'], scoreStat: 'spAttack',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */],
+      ['stickybarb', ...APRICORNS,'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */],
+    ],
+    rareitems: [
+      ['balmmushroom', 'sunstone'],
+      ['balmmushroom', 'sunstone'],
+      ['balmmushroom', 'sunstone'],
+      ['balmmushroom', 'sunstone'],
+    ],
+    pokemon: [
+      [P.Paras, P.Budew, P.Tropius, P.Oddish, P.Foongus],
+      [P.Paras, P.Budew, P.Tropius, P.Oddish, P.Foongus],
+      [P.Paras, P.Budew, P.Tropius, P.Oddish, P.Foongus],
+      [P.Paras, P.Roselia, P.Tropius, P.Gloom, P.Foongus],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Gastly],
+      'Diamond Dust': [P.Snover],
+      Fog: [P.Exeggcute],
+      'Heat Wave': [P.Petilil],
+      Rain: [P.Lotad],
+      Sandstorm: [P.Ferroseed],
+      Snow: [P.Snover],
+      Sunny: [P.Sewaddle],
+      Thunderstorm: [P.Surskit],
+      Windy: [P.Hoppip],
+    },
+    bosses: [
+      [P.Vileplume, P.Scolipede, P.Leafeon],
+      [P.Latias, P.Latios, P.Uxie, P.Mesprit, P.Azelf]
+    ],
+    unlocked: {
+      hints: [/*{
+        completed: requireItem('tm-Whirlpool'),
+        msg: 'Have a way to teach Pokémon to illuminate the darkness.'
+      }, */{
+        completed: requireMove('Whirlpool', 1),
+        msg: 'Have a Pokémon who can navigate through whirlpools.'
+      }, {
+        completed: requirePotw([P.Latias, P.Latios]),
+        msg: 'Catch the Eon Pokémon.'
+      }]
+    }
+  },
+  FROZEN_FALLS: {
+    label: 'Frozen Falls',
+    description: 'You find yourself at the base of a waterfall in a frozen tundra',
+    typePrimary: 'Ice', typeSecondary: ['Water', 'Ground'], scoreStat: 'spAttack',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['nevermeltice', 'snowball'],
+      ['nevermeltice', 'snowball'],
+      ['nevermeltice', 'snowball'],
+      ['nevermeltice', 'snowball'],
+    ],
+    rareitems: [
+      ['dawnstone', 'sailfossil', 'jawfossil'], /* icestone */
+      ['dawnstone', 'sailfossil', 'jawfossil'],
+      ['dawnstone', 'sailfossil', 'jawfossil'],
+      ['dawnstone', 'sailfossil', 'jawfossil'],
+    ],
+    pokemon: [
+      [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Cubchoo],
+      [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Cubchoo],
+      [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Cubchoo],
+      [P.Swinub, P.Jynx, P.Snorunt, P.Piplup, P.Cubchoo],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Frillish],
+      'Diamond Dust': [P.Cryogonal],
+      Fog: [P.Ralts],
+      'Heat Wave': [P.Numel],
+      Rain: [P.Spheal],
+      Sandstorm: [P.Cubone],
+      Snow: [P.Cryogonal],
+      Sunny: [P.Lotad],
+      Thunderstorm: [P.Shinx],
+      Windy: [P.Delibird],
+    },
+    bosses: [
+      [P.Lapras, P.Glaceon, P.Weavile],
+      [P.Articuno, P.Regice]
+    ],
+    unlocked: {
+      hints: [/*{
+        completed: requireItem('tm-Whirlpool'),
+        msg: 'Have a way to teach Pokémon to illuminate the darkness.'
+      }, */{
+        completed: requireMove('Waterfall', 1),
+        msg: 'Have a Pokémon who can ascend waterfalls.'
+      }, {
+        completed: requirePotw(P.Regice),
+        msg: 'Catch a Pokémon who is the titan of ice.'
+      }]
+    }
+  },
+  UNDERWATER_TRENCH: {
+    label: 'Underwater Trench',
+    description: 'You find yourself at the deepest part of the ocean.',
+    typePrimary: 'Water', typeSecondary: ['Dark', 'Grass'], scoreStat: 'spDefense',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
+      ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
+      ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
+      ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
+    ],
+    rareitems: [
+      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
+      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
+      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
+      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
+    ],
+    pokemon: [
+      [P.Clamperl, P.Carvanha, P.Corsola, P.Clauncher, P.Finneon],
+      [P.Clamperl, P.Carvanha, P.Corsola, P.Clauncher, P.Finneon],
+      [P.Clamperl, P.Carvanha, P.Corsola, P.Clauncher, P.Finneon],
+      [P.Clamperl, P.Carvanha, P.Corsola, P.Clauncher, P.Finneon],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Inkay],
+      'Diamond Dust': [P.Shellder],
+      Fog: [P.Qwilfish],
+      'Heat Wave': [P.Lotad],
+      Rain: [P.Alomomola],
+      Sandstorm: [P.Barboach],
+      Snow: [P.Shellder],
+      Sunny: [P.Skrelp],
+      Thunderstorm: [P.Chinchou],
+      Windy: [P.Wingull],
+    },
+    bosses: [
+      [P.Wailord, P.Clawitzer, P.Lumineon],
+      [P.Lugia, P.Phione]
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Dive'),
+        msg: 'Have a way to teach Pokémon to descend into the depths of the ocean.'
+      }, {
+        completed: requireMove('Dive', 1),
+        msg: 'Have a Pokémon who can descend into watery depths.'
+      }, {
+        completed: requirePotw(P.Lugia),
+        msg: 'Catch a Pokémon who is the mediator of birds.'
+      }]
+    }
+  },
+  EERIE_GRAVEYARD: {
+    label: 'Eerie Graveyard',
+    description: 'You find yourself in a ghastly graveyard at midnight.',
+    typePrimary: 'Ghost', typeSecondary: ['Fairy', 'Psychic'], scoreStat: 'spDefense',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['reliccopper', 'spelltag'],
+      ['reliccopper', 'spelltag'],
+      ['reliccopper', 'spelltag'],
+      ['reliccopper', 'spelltag'],
+    ],
+    rareitems: [
+      ['relicsilver', 'duskstone'],
+      ['relicsilver', 'duskstone'],
+      ['relicsilver', 'duskstone'],
+      ['relicsilver', 'duskstone'],
+    ],
+    pokemon: [
+      [P.Gastly, P.Misdreavus, P.Shuppet, P.Espurr, P.Yamask],
+      [P.Gastly, P.Misdreavus, P.Shuppet, P.Espurr, P.Yamask],
+      [P.Gastly, P.Misdreavus, P.Shuppet, P.Espurr, P.Yamask],
+      [P.Gastly, P.Misdreavus, P.Shuppet, P.Espurr, P.Yamask],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Munna],
+      'Diamond Dust': [P.Marill],
+      Fog: [P.Duskull],
+      'Heat Wave': [P.Litwick],
+      Rain: [P.Slowpoke],
+      Sandstorm: [P.Honedge],
+      Snow: [P.Marill],
+      Sunny: [P.Cottonee],
+      Thunderstorm: [P.Dedenne],
+      Windy: [P.Drifloon],
+    },
+    bosses: [
+      [P.Gengar, P.Espeon, P.Chimecho],
+      [P.Cresselia, P.Giratina]
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tr-Defog'),
+        msg: 'Have a way to teach Pokémon to dispel the fog.'
+      }, {
+        completed: requireMove('Defog', 1),
+        msg: 'Have a Pokémon who can dispel Fog.'
+      }, {
+        completed: requirePotw(P.Cresselia),
+        msg: 'Catch a Pokémon who is the crescent personified.'
+      }]
+    }
+  },
+  CUMULUS_CLOUDS: {
+    label: 'Cumulus Clouds',
+    description: 'You find yourself soaring high in the sky.',
+    typePrimary: 'Flying', typeSecondary: ['Dragon', 'Ghost'], scoreStat: 'speed',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['healthwing', 'swiftwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'prettywing', 'sharpbeak', 'softsand'],
+      ['healthwing', 'swiftwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'prettywing', 'sharpbeak', 'softsand'],
+      ['healthwing', 'swiftwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'prettywing', 'sharpbeak', 'softsand'],
+      ['healthwing', 'swiftwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'prettywing', 'sharpbeak', 'softsand'],
+    ],
+    rareitems: [
+      ['brightpowder', 'airballoon', 'whippeddream'],
+      ['brightpowder', 'airballoon', 'whippeddream'],
+      ['brightpowder', 'airballoon', 'whippeddream'],
+      ['brightpowder', 'airballoon', 'whippeddream'],
+    ],
+    pokemon: [
+      [P.Pidgey, P.Drifloon, P.Dratini, P.Hoppip, P.Pidove],
+      [P.Pidgey, P.Drifloon, P.Dratini, P.Hoppip, P.Pidove],
+      [P.Pidgey, P.Drifloon, P.Dratini, P.Hoppip, P.Pidove],
+      [P.Pidgeotto, P.Drifloon, P.Dratini, P.Skiploom, P.Tranquill],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Swablu],
+      'Diamond Dust': [P.Fletchling],
+      Fog: [P.Woobat, P.Natu],
+      'Heat Wave': [P.Tropius],
+      Rain: [P.Ducklett],
+      Sandstorm: [P.Vibrava],
+      Snow: [P.Fletchling],
+      Sunny: [P.Ledyba],
+      Thunderstorm: [P.Emolga],
+      Windy: [/* P.Noibat*/],
+    },
+    bosses: [
+      [P.Dragonite, P.Braviary, P.Jumpluff],
+      [P.Ho_Oh, P.Rayquaza, P.Tornadus, P.Thundurus, P.Landorus, P.Yveltal],
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Fly'),
+        msg: 'Have a way to teach Pokémon to soar the skies.'
+      }, {
+        completed: requireMove('Fly', 1),
+        msg: 'Have a Pokémon who can soar skies.',
+      }, {
+        completed: requirePotw(P.Ho_Oh),
+        msg: 'Catch a Pokémon who is the rising phoenix.'
+      }]
+    }
+  },
+  DENSE_RAINFOREST: {
+    label: 'Dense Rainforest',
+    description: 'You find yourself hiding under the canopy of a giant tree.',
+    typePrimary: 'Bug', typeSecondary: ['Poison', 'Grass'], scoreStat: 'speed',
+    buckets: [0, 0, 0, 0],
+    items: [
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
+    ],
+    rareitems: [
+      ['balmmushroom', 'razorfang', 'leafstone'],
+      ['balmmushroom', 'razorfang', 'leafstone'],
+      ['balmmushroom', 'razorfang', 'leafstone'],
+      ['balmmushroom', 'razorfang', 'leafstone'],
+    ],
+    pokemon: [
+      [P.Slakoth, P.Seviper, P.Heracross, P.Wurmple, P.Cottonee],
+      [P.Slakoth, P.Seviper, P.Heracross, P.Wurmple, P.Cottonee],
+      [P.Slakoth, P.Seviper, P.Heracross, P.Wurmple, P.Cottonee],
+      [P.Vigoroth, P.Seviper, P.Heracross, P.Cascoon, P.Silcoon, P.Cottonee],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Phantump],
+      'Diamond Dust': [P.Foongus],
+      Fog: [P.Stunky],
+      'Heat Wave': [P.Budew],
+      Rain: [P.Qwilfish],
+      Sandstorm: [P.Nincada],
+      Snow: [P.Foongus],
+      Sunny: [P.Larvesta],
+      Thunderstorm: [P.Joltik],
+      Windy: [P.Yanma],
+    },
+    bosses: [
+      [P.Scizor, P.Whimsicott, P.Lilligant],
+      [P.Raikou, P.Entei, P.Suicune, P.Virizion, P.Xerneas],
+    ],
+    unlocked: {
+      hints: [/*{
+        completed: requireItem('tm-Cut'),
+        msg: 'Have a way to teach Pokémon to illuminate the darkness.'
+      }, */{
+        completed: requireMove('Cut', 1),
+        msg: 'Have a Pokémon who can fell trees.'
+      }, {
+        completed: requirePotw([P.Raikou, P.Entei, P.Suicune]),
+        msg: 'Catch Pokémon who are beastly ressurections.'
+      }]
+    }
+  },
+  // Swamp/Marsh?
+  // Desert/Rural area?
+  // Plains?
+  // Cityscape?
+}
