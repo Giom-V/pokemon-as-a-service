@@ -27,6 +27,7 @@ import { Souvenirs } from '../../shared/src/souvenirs';
 import randomItem from '../../shared/src/random-item';
 import * as S from '../../shared/src/server-types';
 import {F} from '../../shared/src/server-types';
+import { inflate } from '../../shared/src/badge-inflate';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -124,7 +125,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokémon ${pokeball} is invalid`);
   }
-  const {selectedPokemon, badge, holdItem} = await db.runTransaction(async (transaction) => {
+  const {selectedPokemon, badge, holdItem, encounter, availablePokemon, pokemon} = await db.runTransaction(async (transaction) => {
     const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
@@ -178,7 +179,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       const encounter = group(user, now, location, 'List', {
         friendSafari: friendSafari ? friendSafari : '',
       })
-      const availablePokemon = deduplicate(encounter, user.pokemon, duplicates)
+      const availablePokemon = deduplicate(encounter, user.pokemon, duplicates, lure !== undefined)
   
       if (availablePokemon.length === 0) {
         throw new functions.https.HttpsError('out-of-range',
@@ -319,12 +320,13 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       // Souvenirs logic
       if (user.lastLocations && !holdItem) {
         if (!user.lastLocations.includes(locationId || user.location)) {
-          // Update user locations
-          user.lastLocations.unshift(locationId || user.location)
-          user.lastLocations.splice(4, user.lastLocations.length) // Trim size
           // Roll for souvenirs
           const getSouvenir = Math.random() < 0.2 // 20% chance to get souvenir if nothing else.
           if (getSouvenir) {
+            // Update user locations when a souvenir is obtained
+            user.lastLocations.unshift(locationId || user.location)
+            user.lastLocations.splice(4, user.lastLocations.length) // Trim size
+
             const souvenirPool: Partial<Record<ItemId, number>> = {}
             for (const [collector, souvenir] of Object.entries(Souvenirs)) {
               if (hasItem(user, collector as ItemId)) {
@@ -364,7 +366,16 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         throw new functions.https.HttpsError('internal', e)
       }
       const userWorth = calculateNetWorth(user)
-      return {selectedPokemon: badge.toLegacyString(), badge, holdItem, userWorth}
+      return {
+        selectedPokemon: badge.toLegacyString(),
+        badge,
+        holdItem,
+        userWorth,
+        // For debug
+        encounter,
+        availablePokemon,
+        pokemon: user.pokemon,
+      }
     } catch (e) {
       throw new functions.https.HttpsError('failed-precondition', `Cannot use ${pokeball}: ${e}`)
     }
@@ -393,7 +404,15 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
   // }
 
   return {
-    html, pokedex, selectedPokemon, duplicates, holdItem, badge: badge.toString()
+    html, pokedex, selectedPokemon, duplicates, holdItem, badge: badge.toString(),
+    debug: {
+      availablePokemon,
+      encounter,
+      pokemon,
+      badges: [...new Set(
+        inflate(pokemon)!.map(p => new Badge(p).toLegacyString())
+      )]
+    }
   }
 })
 

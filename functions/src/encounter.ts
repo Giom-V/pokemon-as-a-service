@@ -31,12 +31,18 @@ function setGender(id: BadgeId, gender: PokemonGender) {
 };
 
 export function deduplicate(
-  encounters: Encounter, pokemon: TPokemon, duplicates: boolean
+  encounters: Encounter, pokemon: TPokemon, duplicates: boolean, isLure: boolean = false
 ) {
   if (duplicates) return encounters.list
 
   const badges: ReadonlySet<BadgeId> = new Set(
-    inflate(pokemon)!.map(p => new Badge(p).toLegacyString())
+    inflate(pokemon)!.map(p => {
+      const b = new Badge(p)
+      if (isLure) {
+        b.personality.variant = undefined
+      }
+      return b.toLegacyString()
+    })
   )
   return encounters.list.filter((id) => {
     const genders = Pkmn.get(id)?.gender
@@ -831,6 +837,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Pyroar, {gate: CATCH_CHARM_BW, item: ['cameruptite']}, p))
   list.push(...addIf(P.Barbaracle, {gate: CATCH_CHARM_BW, item: ['sharpedoite']}, p))
   list.push(...addIf(P.Carbink, {gate: CATCH_CHARM_BW, item: ['steelixite']}, p))
+  list.push(...addIf(P.Noibat, {gate: CATCH_CHARM_BW, item: ['altariaite']}, p))
 
 
   return {
@@ -881,6 +888,8 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   list.push(...addIf(P.Volcarona, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
 
   list.push(...addIf(P.Goodra, {gate: CATCH_CHARM_BW, item: ['garchompite'], weather: 'Rain'}, p))
+  list.push(...addIf(P.Noivern, {gate: CATCH_CHARM_BW, item: ['altariaite']}, p))
+
 
   return {
     shinyMultipler: 1,

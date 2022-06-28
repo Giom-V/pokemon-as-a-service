@@ -300,7 +300,7 @@ export const kalosBuilder = {
     syncableForms: [
       'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
       'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
-      'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', 'fancy',
+      'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', /*'fancy',*/
     ],
     eggBase: 'potw-664', eggGroup: ['Bug'],
     pokedex: `Vivillon with many different patterns are  found all over the world. These patterns  are affected by the climate of their habitat.`,

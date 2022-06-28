@@ -111,7 +111,7 @@ test('Duplicate behavior in lures', t => {
     pokemon: {
       [Pokemon(I.Clefairy)]: 1,
       [Pokemon(I.Jigglypuff)]: 1,
-      [Pokemon(I.Roselia)]: 1,
+      [Pokemon(I.Roselia, {variant: 1})]: 1,
       [Pokemon(I.Staravia, {gender: 'male'})]: 1,
     },
     eggs: [],
@@ -126,9 +126,9 @@ test('Duplicate behavior in lures', t => {
   const encounter = trophygarden(userDoc, now, location, 'List', {})
   t.true(encounter.list.includes(P.Kricketot))
 
-  const availableList = deduplicate(encounter, userDoc.pokemon, false)
+  const availableList = deduplicate(encounter, userDoc.pokemon, false, true)
   t.false(availableList.includes(P.Jigglypuff), 'Simple Pokemon should be considered duplicate')
-  t.false(availableList.includes(P.Roselia), 'Roselia is already in there')
+  t.false(availableList.includes(P.Roselia), 'Roselia is already in there (as a var)')
   t.true(availableList.includes(P.Pichu), 'Pichu is not duplicate')
   t.true(availableList.includes(P.Staravia), 'Staravia can also be female')
 })

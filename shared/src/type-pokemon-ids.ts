@@ -1425,9 +1425,9 @@ export const Bergmite = 712
 // 713 potw-713
 export const Avalugg = 713
 // 714 potw-714
-// undefined
+export const Noibat = 714
 // 715 potw-715
-// undefined
+export const Noivern = 715
 // 716 potw-716
 export const Xerneas = 716
 // 717 potw-717

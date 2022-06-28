@@ -2154,6 +2154,10 @@ export const hoennBuilder = {
       ['Air Cutter', 'Draco Meteor', 'Ice Beam', 'Cotton Guard'],
     ],
     shiny: 'WILD',
+    mega: {
+      type2: 'Fairy', attack: 110, defense: 110, spAttack: 110, spDefense: 105, speed: 80,
+      move: ['Dragon Pulse', 'Moonlight'],
+    }
   }),
   'potw-335': ensurePkmnBuilder({
     species: 'Zangoose',
@@ -3479,7 +3483,7 @@ export const hoennBuilder = {
     ],
     mega: {
       attack: 180, defense: 100, spAttack: 180, spDefense: 100, speed: 115,
-      move: ['Dragon Ascent']
+      move: ['Dragon Pulse', 'Dragon Ascent']
     }
   }),
   'potw-385': ensurePkmnBuilder({
