@@ -272,6 +272,11 @@ const ITEMS_POKEBALLS: ItemList = {
     buy: 0, sell: 0,
   }),
   // 30
+  strangeball: Pokeball({
+    label: 'Strange Ball',
+    description: 'Description to come',
+    buy: 0, sell: 0,
+  }),
   // 31
 }
 
@@ -1921,14 +1926,12 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     functional: true,
   }),
-  // [TX('tm', 'Relic Song')]: genTm(99, 'Dragon Ascent', {
-  //   buy: 0, sell: 15,
-  //   functional: true,
-  // }),
+  [TX('tm', 'Dragon Ascent')]: genTm(99, 'Dragon Ascent', {
+    buy: 0, sell: 15,
+  }),
   [TX('tm', 'Surf')]: genTm(100, 'Surf', {
     buy: 20, sell: 10,
   }),
-  /*
   [TX('tm', 'Cut')]: genTm(101, 'Cut', {
     buy: 20, sell: 10,
   }),
@@ -1941,7 +1944,6 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Rock Climb')]: genTm(104, 'Rock Climb', {
     buy: 20, sell: 10,
   }),
-  */
 }
 
 const ITEMS_TRS: ItemList = {
@@ -2549,6 +2551,7 @@ const ITEMS_MEGA: ItemList = {
   manectricite: genMegaStone(P.Manectric),
   sharpedoite: genMegaStone(P.Sharpedo),
   cameruptite: genMegaStone(P.Camerupt),
+  altariaite: genMegaStone(P.Altaria),
   banetteite: genMegaStone(P.Banette),
   absolite: genMegaStone(P.Absol),
   glalieite: genMegaStone(P.Glalie),
@@ -2562,7 +2565,7 @@ const ITEMS_MEGA: ItemList = {
   abomasnowite: genMegaStone(P.Abomasnow),
   galladeite: genMegaStone(P.Gallade),
   audinoite: genMegaStone(P.Audino),
-  // diancieite: genMegaStone(P.Diancie),
+  diancieite: genMegaStone(P.Diancie),
 }
 
 function Fossil(label: string, description = 'A fossil.'): Item {

@@ -431,7 +431,12 @@ export type ItemId =
   'tm-Sand Tomb' |
   'tm-Secret Sword' |
   'tm-Relic Song' |
+  'tm-Dragon Ascent' |
   'tm-Surf' |
+  'tm-Cut' |
+  'tm-Strength' |
+  'tm-Rock Smash' |
+  'tm-Rock Climb' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |
@@ -600,6 +605,7 @@ export type ItemId =
   'manectricite' |
   'sharpedoite' |
   'cameruptite' |
+  'altariaite' |
   'banetteite' |
   'absolite' |
   'glalieite' |
@@ -613,6 +619,7 @@ export type ItemId =
   'abomasnowite' |
   'galladeite' |
   'audinoite' |
+  'diancieite' |
   'helixfossil' |
   'domefossil' |
   'oldamber' |
@@ -773,6 +780,7 @@ export type MegaStoneId =
   'manectricite' |
   'sharpedoite' |
   'cameruptite' |
+  'altariaite' |
   'banetteite' |
   'absolite' |
   'glalieite' |
@@ -785,7 +793,8 @@ export type MegaStoneId =
   'garchompite' |
   'abomasnowite' |
   'galladeite' |
-  'audinoite'
+  'audinoite' |
+  'diancieite'
 export type BattleItemId =
   'seaincense' |
   'laxincense' |
@@ -987,6 +996,7 @@ export type BattleItemId =
   'manectricite' |
   'sharpedoite' |
   'cameruptite' |
+  'altariaite' |
   'banetteite' |
   'absolite' |
   'glalieite' |
@@ -999,7 +1009,8 @@ export type BattleItemId =
   'garchompite' |
   'abomasnowite' |
   'galladeite' |
-  'audinoite'
+  'audinoite' |
+  'diancieite'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
@@ -1085,7 +1096,12 @@ export type TmTrId =
   'tm-Sand Tomb' |
   'tm-Secret Sword' |
   'tm-Relic Song' |
+  'tm-Dragon Ascent' |
   'tm-Surf' |
+  'tm-Cut' |
+  'tm-Strength' |
+  'tm-Rock Smash' |
+  'tm-Rock Climb' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |

@@ -1174,7 +1174,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     'oldgateau',
     'casteliacone',
     'shaloursable',
-    'lumiosegalette'
+    'lumiosegalette',
   ]),
   hints: [{
     description: 'Collect all the food.',

@@ -122,6 +122,7 @@ export const TMS_BW: ItemId[] = [
 export const TMS_XY: ItemId[] = [
   'tm-Infestation', 'tm-Head Smash', 'tm-Power-Up Punch', 'tm-Petal Blizzard',
   'tm-Nuzzle', 'tm-Play Rough', 'tm-Psyshock', 'tm-Freeze-Dry',
+  'tm-Dragon Ascent',
 ]
 
 export const TRS_RB: ItemId[] = [
@@ -224,7 +225,8 @@ export const MEGA_STONES: ItemId[] = [
   'sceptileite', 'swampertite', 'sharpedoite', 'cameruptite',
   'slowbroite', 'lopunnyite', 'pidgeotite', 'steelixite',
   'sableyeite', 'beedrillite', 'glalieite', 'audinoite',
-  'galladeite', 'latiosite', 'latiasite',
+  'galladeite', 'latiosite', 'latiasite', 'salamenceite',
+  'metagrossite', 'altariaite', 'diancieite',
 ]
 
 export const APRICORNS: ItemId[] = [

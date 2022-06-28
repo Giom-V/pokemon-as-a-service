@@ -1691,6 +1691,18 @@ export const Inventory: Inventory = {
       return performMegaEvolution(caster, P.Camerupt)
     },
   },
+  altariaite: {
+    name: 'Altariaite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Altaria)
+    },
+  },
+  diancieite: {
+    name: 'Diancieite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Diancie)
+    },
+  },
 }
 
 // Add in all TM/TRs
@@ -1702,3 +1714,11 @@ Object.entries(ITEMS).forEach(([key, item]) => {
     Inventory[key] = itemTechnicalRecord(key.substring(3) as MoveId)
   }
 })
+
+// Rewrite what Dragon Ascent does
+Inventory['tm-Dragon Ascent'] = {
+  name: 'TM-099 Dragon Ascent',
+  onBattleStart: (caster) => {
+    return performMegaEvolution(caster, P.Rayquaza)
+  },
+}
