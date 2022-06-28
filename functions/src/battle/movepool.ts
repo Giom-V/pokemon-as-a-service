@@ -2770,11 +2770,14 @@ export const Movepool: Movepool = {
     name: 'Foresight', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 1, criticalHit: 0,
-    flavor: 'Using infrared vision, the user is able to hit Ghost-types with Normal and Psychic-type moves.',
+    flavor: 'Using infrared vision, the user is able to hit Ghost-types with Normal and Fighting-type moves.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
+      // In a slight change from the main series games, in order to esure that
+      // the move is properly typed
+      return new Log().add(`${inp.target.species} has been identified!`)
       return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Sleuthed']},
-        `${inp.target.species} has been identified!`)
+        )
     }
   },
   [`Forest's Curse`]: {
@@ -3436,7 +3439,7 @@ export const Movepool: Movepool = {
   },
   'High Jump Kick': {
     name: 'High Jump Kick',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -3447,17 +3450,14 @@ export const Movepool: Movepool = {
     onBeforeMove: (inp) => {
       const {caster, move} = inp
       const log = failsIfGravity(inp)
-      if (Math.random() < 0.1) {
-        // 90% accuracy
-        move.failed = true
-        log.add(`${caster.species} used High Jump Kick`)
-        log.add(`The attack missed!`)
-        log.add(`${caster.species} kept going and crashed!`)
-        log.push(logDamage(caster, caster.totalHp / 6))
-        return log
-      }
       return log
     },
+    onMiss: ({caster}) => {
+      const log = new Log()
+      log.add(`${caster.species} kept going and crashed!`)
+      log.push(logDamage(caster, caster.totalHp / 6))
+      return log
+    }
   },
   'Hold Back': {
     name: 'Hold Back', type: 'Normal',
@@ -7250,7 +7250,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user disguises themselves as the target.',
-    aoe: 'Self',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const species = Pkmn.get(target.badge)!

@@ -300,8 +300,14 @@ export function attack(params: AttackParams): Log {
       if (netAccuracy < hitRoll) {
         if (many) {
           log.add(`The attack missed on ${target.species}!`)
+          if (move.onMiss) {
+            log.push(move.onMiss(moveInput))
+          }
         } else {
           log.add('The attack missed!')
+          if (move.onMiss) {
+            log.push(move.onMiss(moveInput))
+          }
         }
         return
       } // Miss. Exit now.

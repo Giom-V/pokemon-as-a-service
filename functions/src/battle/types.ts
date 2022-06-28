@@ -173,6 +173,10 @@ export interface Move {
    * Logic to run after the move successfully is used.
    */
   onAfterMove?: (input: MoveInput) => Log
+  /**
+   * Logic to run if the move misses the target.
+   */
+  onMiss?: (input: MoveInput) => Log
 }
 
 /**

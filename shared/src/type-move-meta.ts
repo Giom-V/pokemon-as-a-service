@@ -172,7 +172,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Focus Energy": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user takes a moment to focus. Their next hits might be more critical." },
    "Focus Punch": { type: 'Fighting', attackKey: 'attack', power: 1.7, accuracy: 1, flavor: "The user takes a turn to focus. If they can stay focused, this attack does a lot of damage." },
    "Force Palm": { type: 'Fighting', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user strikes with open palms, which might paralyze the target." },
-   "Foresight": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "Using infrared vision, the user is able to hit Ghost-types with Normal and Psychic-type moves." },
+   "Foresight": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "Using infrared vision, the user is able to hit Ghost-types with Normal and Fighting-type moves." },
    "Forest's Curse": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is hit by a strange force and becomes Grass-type." },
    "Foul Play": { type: 'Dark', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user hits the target with anger. The user does more damage the higher the target's attack." },
    "Freeze-Dry": { type: 'Ice', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "A rapid cooling of the target may leave them frozen. This move is super-effective against Water-types." },
