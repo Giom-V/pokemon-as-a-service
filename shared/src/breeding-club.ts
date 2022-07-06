@@ -11,7 +11,7 @@ import * as P from './type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Shinx
+  P.Klink
 ]
 
 /**
@@ -19,18 +19,15 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Shinx, {var:1}),
-  Potw(P.Shinx, {var:2}),
-  Potw(P.Shinx, {var:3}),
-  Potw(P.Shinx, {var:4}),
-  Potw(P.Luxio, {var:1}),
-  Potw(P.Luxio, {var:2}),
-  Potw(P.Luxio, {var:3}),
-  Potw(P.Luxio, {var:4}),
-  Potw(P.Luxray, {var:1}),
-  Potw(P.Luxray, {var:2}),
-  Potw(P.Luxray, {var:3}),
-  Potw(P.Luxray, {var:4}),
+  Potw(P.Klink, {var:1}),
+  Potw(P.Klink, {var:2}),
+  Potw(P.Klink, {var:3}),
+  Potw(P.Klang, {var:1}),
+  Potw(P.Klang, {var:2}),
+  Potw(P.Klang, {var:3}),
+  Potw(P.Klinklang, {var:1}),
+  Potw(P.Klinklang, {var:2}),
+  Potw(P.Klinklang, {var:3}),
 
 ]
 
@@ -181,4 +178,16 @@ export const history: BadgeId[] = [
   Potw(P.Hydreigon, {var:1}),
   Potw(P.Hydreigon, {var:2}),
   Potw(P.Hydreigon, {var:3}),
+  Potw(P.Shinx, {var:1}),
+  Potw(P.Shinx, {var:2}),
+  Potw(P.Shinx, {var:3}),
+  Potw(P.Shinx, {var:4}),
+  Potw(P.Luxio, {var:1}),
+  Potw(P.Luxio, {var:2}),
+  Potw(P.Luxio, {var:3}),
+  Potw(P.Luxio, {var:4}),
+  Potw(P.Luxray, {var:1}),
+  Potw(P.Luxray, {var:2}),
+  Potw(P.Luxray, {var:3}),
+  Potw(P.Luxray, {var:4}),
 ]
