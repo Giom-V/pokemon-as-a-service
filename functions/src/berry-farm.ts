@@ -89,7 +89,7 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
 const commonWeeds: ItemId[] = [
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
-  'powerherb', 'whiteherb', 'mentalherb',
+  'powerherb', 'whiteherb', 'mentalherb', 'luminousmoss', /* bigroot */
 ]
 
 /**
@@ -129,12 +129,7 @@ export const berry_plot = functions.https.onCall(async (data, context) => {
   }
 })
 
-interface BerryPlantParams {
-  berry: BerryId | BerryId[]
-  index: number | number[]
-}
-
-export const berry_plant = functions.https.onCall(async (data: BerryPlantParams, context) => {
+export const berry_plant = functions.https.onCall(async (data: F.BerryPlant.Req, context): Promise<F.BerryPlant.Res> => {
   const userId = context.auth!.uid
   const dataBerry = (() => {
     if (Array.isArray(data.berry)) return data.berry
@@ -301,12 +296,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
   return args
 })
 
-interface BerryFertilizeParams {
-  index: number | number[]
-  fertilizer: FertilizerId | FertilizerId[]
-}
-
-export const berry_fertilize = functions.https.onCall(async (data: BerryFertilizeParams, context) => {
+export const berry_fertilize = functions.https.onCall(async (data: F.BerryFertilize.Req, context): Promise<F.BerryFertilize.Res> => {
   const userId = context.auth!.uid
   const dataFertilizer = (() => {
     if (Array.isArray(data.fertilizer)) return data.fertilizer
