@@ -39,6 +39,7 @@ import { shinyRate } from './game-config'
 import {toRequirements} from './users'
 import { addPokemon } from './users.utils'
 import { Potw } from '../../shared/src/badge2'
+import { F } from '../../shared/src/server-types'
 
 const db = salamander(admin.firestore())
 

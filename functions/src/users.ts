@@ -516,7 +516,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   }
 })
 
-export const user_adventurelog_clear = functions.https.onCall(async (data: F.UserLocation.Req, context): Promise<F.UserLocation.Res> => {
+export const user_adventurelog_clear = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {field} = data
   const validFields = ['battleBox', 'gts', 'itemHistory']
@@ -528,7 +528,7 @@ export const user_adventurelog_clear = functions.https.onCall(async (data: F.Use
   return {}
 })
 
-export const user_location = functions.https.onCall(async (data, context) => {
+export const user_location = functions.https.onCall(async (data: F.UserLocation.Req, context): Promise<F.UserLocation.Res> => {
   const userId = context.auth!.uid
   const {location} = data
   if (!Globe[location] || !Globe[location].label) {
