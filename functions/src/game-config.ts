@@ -1,11 +1,12 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { ItemId } from '../../shared/src/type-item';
 
-export const GROUP_BADGE_ID = 202
+export const GROUP_BADGE_ID = 203
 
 export const MAIL_BADGES = {
   'potw-201': 'Unown',
   'potw-202': 'Wobbuffet',
+  'potw-203': 'Girafarig',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
