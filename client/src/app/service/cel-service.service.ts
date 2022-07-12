@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { CelSpec, TextFormatter } from '@fleker/cel-js';
 import { Badge } from '../../../../shared/src/badge3';
-import { get } from '../../../../shared/src/pokemon';
+import { get, getAllPreEvolutions, getAllEvolutions } from '../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../shared/src/pokemon/types';
+import { MoveTypeMap } from '../../../../shared/src/type-move-meta';
 import { FirebaseService } from './firebase.service';
 
 type Entries = [PokemonId, number][]
@@ -53,6 +54,13 @@ export class CelServiceService {
       if (badge.toString() === '8y#gfY_' as PokemonId) {
         console.log(badge, pkmn)
       }
+      
+      const family = [...getAllPreEvolutions(badge.toLegacyString()),
+          ...getAllEvolutions(badge.toLegacyString()), badge.toLegacyString()]
+          .map(x => x.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')) // Unown fix
+      if (badge.toLegacyString() === 'potw-133' || badge.toLegacyString() === 'potw-134') {
+        console.debug('Family', badge.toLegacyString(), family)
+      }
 
       const bindings = {
         species: `"${species}"`,
@@ -63,9 +71,10 @@ export class CelServiceService {
         form: `'${badge.personality.form?.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')}'`,
         gender: `'${badge.personality.gender}'`,
         moves: Array.isArray(pkmn.move) ?
-          `[${pkmn.move.map(m => `"${m}", `).join('')}]` :
+          `[${pkmn.move.map(m => `"${MoveTypeMap[m].name}", `).join('')}]` :
           `["${pkmn.move}"]`,
         tms: `[${pkmn.moveTMs.map(m => `"${m}", `).join('')}]`,
+        family: `[${family.map(m => `"${m}", `).join('')}]`,
         types: pkmn.type2 ?
           `["${pkmn.type1}", "${pkmn.type2}"]` :
           `["${pkmn.type1}"]`,

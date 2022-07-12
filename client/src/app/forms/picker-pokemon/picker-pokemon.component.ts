@@ -9,7 +9,7 @@ import { Badge, MATCH_GTS, Tag } from '../../../../../shared/src/badge3';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { CelServiceService } from 'src/app/service/cel-service.service';
 import { CelDialogComponent } from 'src/app/dialogs/cel-dialog/cel-dialog.component';
-import { get } from '../../../../../shared/src/pokemon';
+import { get, getAllEvolutions, getAllPreEvolutions } from '../../../../../shared/src/pokemon';
 
 interface SelectionInternal {
   species: PokemonId
@@ -118,12 +118,24 @@ export class PickerPokemonComponent implements OnInit {
       const badge = new Badge(p)
       const db = get(badge.toLegacyString())
       const label = badge.toLabel()
+      // const family = [...getAllPreEvolutions(badge.toLegacyString()),
+      //   ...getAllEvolutions(badge.toLegacyString()), badge.toLegacyString()]
+      //   .map(x => get(x).species)
+
+      // Perform filter ops
       const notHasName = !label.toLowerCase().includes(this.filter.toLowerCase())
       const notHasTag = !badge.defaultTags?.includes(this.filter.toUpperCase() as Tag)
       const notHasCustomTag = !badge.tags?.map(tag => this.customTags[tag]).includes(this.filter.toLowerCase())
       const notHasType = db.type1.toLowerCase() !== this.filter.toLowerCase() &&
           db.type2?.toLowerCase() !== this.filter.toLowerCase()
-      if (notHasName && notHasTag && notHasCustomTag && notHasType) {
+      /**
+       * nIF | !this.filter.includes('+') | true
+       */
+      // const notInFamily = /*!this.filter.includes('+') ||*/ !family.includes(db.species)
+      // if (db.species === "Eevee" || db.species === "Vaporeon" || db.species === "Ditto") {
+      //   console.debug(this.filter, db.species, family, notInFamily)
+      // }
+      if (notHasName && notHasTag && notHasCustomTag && notHasType /*&& notInFamily*/) {
         return false
       }
       return true
@@ -134,9 +146,14 @@ export class PickerPokemonComponent implements OnInit {
     this.exec.runCel = true
     window.localStorage.setItem(this.localStorageKey, this.filter)
     window.setTimeout(async () => {
-      const data = await this.cel.run(this.entries, this.filter)
-      this.filteredEntries = data as unknown as [PokemonId, number][]
-      this.exec.runCel = false
+      try {
+        const data = await this.cel.run(this.entries, this.filter)
+        this.filteredEntries = data as unknown as [PokemonId, number][]
+      } catch(e) {
+        throw e
+      } finally {
+        this.exec.runCel = false
+      }
     }, 15)
   }
 

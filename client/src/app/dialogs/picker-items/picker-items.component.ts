@@ -1,4 +1,4 @@
-import { ElementRef } from '@angular/core';
+import { ElementRef, Input } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
 import { FirebaseService } from 'src/app/service/firebase.service';
@@ -32,6 +32,7 @@ type Event = 'CLOSE'
   styleUrls: ['./picker-items.component.css']
 })
 export class DialogItemsComponent implements OnInit {
+  @Input('multiuse') multiuse = true
   @ViewChild('dialog') dialog?: ElementRef
   itemMap?: Users.Items
   search?: string
@@ -155,7 +156,8 @@ export class DialogItemsComponent implements OnInit {
 
   click(item: ItemId, index: number) {
     const isSelected = this.isSelected(item, index)
-    if (isSelected > -1) {
+    if (isSelected > -1 && this.multiuse === false) {
+      // In single-use mode, clicking on the same item de-selects it.
       this._selection.splice(isSelected, 1)
     } else {
       this._selection.push({item, index})
