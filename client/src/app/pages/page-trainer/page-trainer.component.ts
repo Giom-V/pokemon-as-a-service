@@ -78,7 +78,7 @@ export class PageTrainerComponent implements OnInit {
       if (user) {
         this.user = user
         console.debug(user.settings)
-        this.settings = user.settings
+        this.settings = user.settings || {}
         this.updateTheme()
       }
     })
