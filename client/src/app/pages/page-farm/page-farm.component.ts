@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Users, F } from '../../../../../shared/src/server-types';
-import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
+import {getHarvestTime, getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
 import { BerryId, FertilizerId, ItemId } from '../../../../../shared/src/type-item';
 import * as Sprite from '../../../../../shared/src/sprites';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -112,12 +112,18 @@ export class PageFarmComponent implements OnInit {
   getBerrySprite(plot: Plot) {
     if (!plot.ready) {
       // First determine age in hours
-      const age = (Date.now() - plot.planted) / 1000 / 60 / 60
-      if (age < 12) {
+      // If rT = 1000, p.p = 500, D.n = 750:
+      // ratio_1 = (rT - p.p) // <- 500
+      // ratio_2 = (D.n - p.p) // <- 250
+      // ratio_3 = ratio_2 / ratio_1 // <- 0.5
+      // ie. ratio_3 = (D.n - p.p) / (Rt - p.p)
+      const readyTime = getHarvestTime(plot.berry, plot.planted, plot.fertilizer)
+      const ratio = (Date.now() - plot.planted) / (readyTime - plot.planted)
+      if (ratio < 0.15) {
         return '/images/sprites/farm/AllTreeSeedIII.png'
-      } else if (age < 24) {
+      } else if (ratio < 0.25) {
         return '/images/sprites/farm/AllTreeSprout.png'
-      } else if (age < 36 && dancing.includes(plot.berry)) {
+      } else if (ratio < 0.5 && dancing.includes(plot.berry)) {
         // Use TreeTaller
         return `/images/sprites/farm/${plot.berry}TreeTaller.png`
       } else if (!plot.ready && dancing.includes(plot.berry)) {
@@ -138,13 +144,13 @@ export class PageFarmComponent implements OnInit {
    */
   getBerryInfo(plot: Plot) {
     if (!plot.ready) {
-      // First determine age in hours
-      const age = (Date.now() - plot.planted) / 1000 / 60 / 60
-      if (age < 12) {
+      const readyTime = getHarvestTime(plot.berry, plot.planted, plot.fertilizer)
+      const ratio = (Date.now() - plot.planted) / (readyTime - plot.planted)
+      if (ratio < 0.15) {
         return `The ${plot.berry} seed has been planted.`
-      } else if (age < 24) {
+      } else if (ratio < 0.25) {
         return `There is something sprouting from the earth where you planted the ${plot.berry}.`
-      } else if (age < 36) {
+      } else if (ratio < 0.5) {
         return `The ${plot.berry} plant is coming up.`
       } else if (!plot.ready) {
         return `The ${plot.berry} is starting to bloom.`
@@ -309,17 +315,27 @@ export class PageFarmComponent implements OnInit {
         const res = await this.firebase.exec<F.BerryHarvest.Req, F.BerryHarvest.Res>('berry_harvest', {
           index: this.plotsReady
         })
-        const {badge, species, berry, berryYield, weed} = res.data
+        const {species, berry, berryYield, weed} = res.data
+        const yieldMap = {}
+        berry.forEach((b, i) => {
+          if (yieldMap[b]) {
+            yieldMap[b] += i
+          } else {
+            yieldMap[b] = i
+          }
+        })
+        const label = Object.keys(yieldMap).map(b => ITEMS[b].label)
+        const bYield = Object.values(yieldMap).map(v => v.toLocaleString())
         // Although we can return an array of elements, the client only shows
         // the first. People may write scripts to run things quicker, but the
         // client only works one at a time.
         this.harvestRes = {
-          label: berry.map(b => ITEMS[b].label),
+          label,
           weed,
           weedLabel: weed ? weed.map(w => ITEMS[w]?.label) : [],
           pkmn: species,
           pkmnLabel: species ? species.map(s => get(s)?.species) : [],
-          yield: berryYield.map(y => y.toLocaleString()),
+          yield: bYield,
         }
         console.debug('HarvestRes -- All', this.harvestRes)
         this.dialog!.nativeElement.showModal()

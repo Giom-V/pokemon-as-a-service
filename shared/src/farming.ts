@@ -188,14 +188,14 @@ export function getNextPlotCost(berryPlots = 0) {
   return 50 * Math.pow(2, berryPlots)
 }
 
-export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer?: ItemId) {
+export function getHarvestTime(berry: ItemId, plantedTime: number, fertilizer?: ItemId) {
   const berryMeta = ITEMS[berry] as Berry
   // Check on effect on mulch
   if (fertilizer) {
     const timeDiff = fertilizerGrowth[fertilizer || 'oran']!(berryMeta.growTime * HOUR)
-    return timeDiff + harvestTime
+    return timeDiff + plantedTime
   }
-  return harvestTime + berryMeta.growTime * HOUR
+  return plantedTime + berryMeta.growTime * HOUR
 }
 
 export function isBerryHarvestable(berry: ItemId, harvestTime: number, fertilizer?: ItemId) {
