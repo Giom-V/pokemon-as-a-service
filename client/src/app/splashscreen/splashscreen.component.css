@@ -5,7 +5,9 @@
   width: 100vw;
   height: 100vh;
   /* background-color: var(--card-background-color); */
-  background: linear-gradient(0.25turn, var(--type-fairy), var(--card-background-color), var(--type-dark));
+  background: linear-gradient(0.25turn, var(--type-dragon), var(--type-ground), var(--type-dragon));
+  /* background-repeat: repeat; */
+  /* background-image: url('/images/hexagon.png'); */
   font-size: 40pt;
   z-index: 9999;
   text-align: center;
@@ -40,9 +42,9 @@ img.small {
   left: 0;
   height: 48px;
   width: 100vw;
-  /* background-color: #2196F3; */
-  background: linear-gradient(to right,
-     red 17%, orange 17% 33%, yellow 33% 50%, green 50% 67%, blue 67% 84%, purple 84% 100%);
+  background-color: #2196F3;
+  /* background: linear-gradient(to right,
+     red 17%, orange 17% 33%, yellow 33% 50%, green 50% 67%, blue 67% 84%, purple 84% 100%); */
 }
 
 h1 {
@@ -55,6 +57,7 @@ h3 {
   font-size: 12pt;
   margin-top: 40px;
   margin-bottom: 40px;
+  clear: left;
 }
 
 h3.tip {
@@ -102,4 +105,38 @@ mat-spinner {
   position: fixed;
   bottom: 16px;
   right: 32px;
+}
+
+.hex {
+  float: left;
+  margin-right: -26px;
+  margin-bottom: -50px;
+}
+.hex .left {
+  float: left;
+  width: 0;
+  border-right: 30px solid var(--type-grass);
+  border-top: 52px solid transparent;
+  border-bottom: 52px solid transparent;
+}
+.hex .middle {
+  float: left;
+  width: 60px;
+  height: 104px;
+  background: var(--type-grass);
+}
+.hex .right {
+  float: left;
+  width: 0;
+  border-left: 30px solid var(--type-grass);
+  border-top: 52px solid transparent;
+  border-bottom: 52px solid transparent;
+}
+.hex-row {
+  clear: left;
+  margin-top: -300px;
+  margin-left: calc(50vw - 163px);
+}
+.hex.even {
+  margin-top: 53px;
 }

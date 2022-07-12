@@ -140,11 +140,7 @@ echo "
 (async () => {
   try {
 const x = [
-  'potw-683',
-  'potw-685',
-  'potw-716',
-  'potw-717',
-  'potw-719',
+  'potw-720-unbound',
 ]
 
 for (const y of x) {
