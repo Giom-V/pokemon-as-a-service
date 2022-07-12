@@ -338,7 +338,7 @@ export const Voyages: VoyageMap = {
     typePrimary: 'Steel', typeSecondary: ['Electric', 'Fighting'], scoreStat: 'defense',
     buckets: [0, 0, 0, 0],
     items: [
-      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', /*quickpowder */],
       ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
       ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
       ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
@@ -393,7 +393,7 @@ export const Voyages: VoyageMap = {
       ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
       ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
       ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
-      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
+      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone', /* lightclay */],
     ],
     rareitems: [
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
@@ -702,7 +702,7 @@ export const Voyages: VoyageMap = {
     typePrimary: 'Bug', typeSecondary: ['Poison', 'Grass'], scoreStat: 'speed',
     buckets: [0, 0, 0, 0],
     items: [
-      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb', /* bigroot */],
       [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
       [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
       [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],

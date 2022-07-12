@@ -140,7 +140,7 @@ export function getAllPreEvolutions(currentBadge: BadgeId): BadgeId[] {
   const datastoreKey = get(currentBadge)!.key as BadgeId
 
   return Object.entries(datastore)
-    .filter(([key, p]) => (p.levelTo as BadgeId) === datastoreKey)
+    .filter(([key, p]) => (p.levelTo as BadgeId) === datastoreKey || p.evolveTo?.includes(datastoreKey))
     .map(([key, p]) => key as BadgeId)
 }
 

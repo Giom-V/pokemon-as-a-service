@@ -8,7 +8,7 @@ import { getValidBadges } from '../valid-badges'
 import { MoveTypeMap, SupportMoves } from '../type-move-meta'
 
 test('Get', t => {
-  const chespin = Pkmn.get('potw-650')
+  const chespin = Pkmn.get('potw-650')!
   t.is(chespin.species, 'Chespin')
 })
 
@@ -22,7 +22,7 @@ test('Get default Pokémon if form', t => {
   const spindaA = Pkmn.get('potw-327-a')!
   t.is(spindaA.hp, 60)
 
-  const darmanNonZen = Pkmn.get('potw-555-ordinary')
+  const darmanNonZen = Pkmn.get('potw-555-ordinary')!
   t.is(darmanNonZen.attack, 140)
 
   // Test inverse
@@ -48,9 +48,9 @@ test('Replace moves in variant', t => {
   const unfezant4 = Pkmn.get(`${P.Unfezant}-var4`)!
   t.log(unfezant4.move)
   t.log(unfezant4.moveAll)
-  t.log(unfezant4.novelMoves[4])
+  t.log(unfezant4.novelMoves![4])
   let moveArray = ['Return', 'Sky Attack']
-  unfezant4.novelMoves[4].forEach(move => {
+  unfezant4.novelMoves![4].forEach(move => {
     if (SupportMoves.includes(move)) {
       // This is a support move, add there instead
       moveArray.push(move)
@@ -77,11 +77,12 @@ test('Replace moves in variant', t => {
 
 test('Variants have four moves', t => {
   for (const key of Object.keys(Pkmn.datastore)) {
-    const pkmn = Pkmn.get(key)
+    const pkmn = Pkmn.get(key)!
     t.true(pkmn.move.length <= 4)
     if (!pkmn.novelMoves) continue
     for (let i = 0; i < pkmn.novelMoves.length; i++) {
-      const pkmn = Pkmn.get(`${key}-var${i}`)
+      t.log(`${key}-var${i}`)
+      const pkmn = Pkmn.get(`${key}-var${i}`)!
       t.true(pkmn.move.length <= 4, `${key}-var${i} has ${pkmn.move.length} moves! ${pkmn.move.join(', ')}`)
     }
   }

@@ -1418,6 +1418,36 @@ const ITEMS_BATTLE: ItemList = {
     buy: 0, sell: 0,
     battle: true, daycare: false,
   },
+  lightclay: {
+    label: 'Light Clay', category: 'battle',
+    description: 'A soft reflective piece of rock that can boost the effectiveness of screens.',
+    buy: 0, sell: 3,
+    battle: true, daycare: false,
+  },
+  bigroot: {
+    label: 'Big Root', category: 'battle',
+    description: 'A long root that can boost the effectiveness of absorption moves.',
+    buy: 0, sell: 3,
+    battle: true, daycare: false,
+  },
+  laggingtail: {
+    label: 'Lagging Tail', category: 'battle',
+    description: 'A long object that slows down whoever is wearing it.',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  quickpowder: {
+    label: 'Quick Powder', category: 'battle',
+    description: 'TODO',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  gripclaw: {
+    label: 'Grip Claw', category: 'battle',
+    description: 'TODO',
+    buy: 0, sell: 4,
+    battle: true, daycare: false,
+  },
   insectplate: HELD_TYPE_ITEM('Insect Plate', 'Bug', 0),
   dreadplate: HELD_TYPE_ITEM('Dread Plate', 'Dark', 0),
   dracoplate: HELD_TYPE_ITEM('Draco Plate', 'Dragon', 0),
@@ -1578,13 +1608,13 @@ const ITEMS_BATTLE: ItemList = {
   assaultvest: {
     label: 'Assault Vest', category: 'battle',
     description: 'Boosts defenses for offensive-only battlers.',
-    buy: 0, sell: 0,
+    buy: 0, sell: 10,
     battle: true, daycare: false,
   },
   weaknesspolicy: {
     label: 'Weakness Policy', category: 'battle',
-    description: 'Sharply boosts stats when hit by a super-effective move.',
-    buy: 0, sell: 0,
+    description: 'Sharply boosts stats when hit by a super-effective move one time.',
+    buy: 0, sell: 5,
     battle: true, daycare: false,
   },
   ironball: {
@@ -2448,6 +2478,18 @@ const ITEMS_KEY: ItemList = {
     description: 'A box where you can store apricorns you find.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
+  // colressmchn: {
+  //   label: 'Colress MCHN', category: 'key',
+  //   description: 'A device that emits a strange radar. It is a prototype, but seems to draw Pokémon towards it.',
+  //   battle: false, daycare: false, buy: 0, sell: 0,
+  //   isLure: true,
+  // } as Lure,
+  // permit: {
+  //   label: 'Permit', category: 'key',
+  //   description: 'A permit that allows you to travel to the Nature Preserve far from Unova.',
+  //   battle: false, daycare: false, buy: 0, sell: 0,
+  //   isLure: true,
+  // } as Lure,
   sootsack: {
     label: 'Soot Sack', category: 'key',
     description: 'A bag with which to store volcanic ashes.',
@@ -2513,7 +2555,7 @@ function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
   return {
     label: `${pkmn.species}ite${xy}`, category: 'megastone',
     description: `An odd stone which draws out the power of ${pkmn.species}.`,
-    battle: true, daycare: false, buy: 0, sell: 0,
+    battle: true, daycare: false, buy: 0, sell: 10,
     badge,
   }
 }
