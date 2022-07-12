@@ -180,7 +180,7 @@ export class PageGtsComponent implements OnInit {
     window.requestAnimationFrame(async () => {
       try {
         const res = await this.firebase.exec('gts_query')
-        this.publicListings = res.data.map(x => ({
+        this.publicListings = res.data.filter(x => x.user === '').map(x => ({
           ...x,
           heldItemLabel: x.heldItem ? ITEMS[x.heldItem].label : undefined,
           lookingForItemLabel: x.lookingForItem ? ITEMS[x.lookingForItem].label : undefined,
@@ -236,6 +236,8 @@ export class PageGtsComponent implements OnInit {
           this.loadListings()
         } catch (e: any) {
           this.snackbar.open(e.message, '', {duration: 3000})
+        } finally {
+          this.pokemon.reset()
         }
       } else {
         this.pokemon.reset()
