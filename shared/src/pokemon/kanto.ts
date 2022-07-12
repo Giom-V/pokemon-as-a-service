@@ -4449,7 +4449,7 @@ export const kantoBuilder = {
     tiers: ['Tiny Cup'],
     shiny: 'WILD',
     levelAt: 0, levelTo: ['potw-470', 'potw-471'],
-    evolveTo: ['potw-134', 'potw-135', 'potw-136', 'potw-196', 'potw-197' /*, potw-700 */]
+    evolveTo: ['potw-134', 'potw-135', 'potw-136', 'potw-196', 'potw-197', 'potw-700']
   }),
   "potw-134": ensurePkmnBuilder({
     "move": ["Hydro Pump"],

@@ -904,6 +904,7 @@ export const sinnohBuilder = {
       ['Hyper Fang', 'Thunder Wave'],
       ['Iron Tail', 'Sweet Kiss'],
       ['Seed Bomb', 'Ion Deluge'],
+      ['Discharge', 'Hyper Voice' ,'Bestow'],
     ],
   }),
   'potw-418': ensurePkmnBuilder({
@@ -1302,9 +1303,10 @@ export const sinnohBuilder = {
       'Endure', 'Confide', 'Flash', 'Taunt', 
     ],
     novelMoves: [[],
-      ['Signal Beam'],
+      ['Energy Ball'],
       ['Uproar', 'Switcheroo'],
       ['Signal Beam', 'Heal Bell'],
+      ['Echoed Voice', 'Heal Pulse']
     ],
   }),
   'potw-434': ensurePkmnBuilder({

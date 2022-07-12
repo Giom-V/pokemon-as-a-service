@@ -679,6 +679,7 @@ export const unovaBuilder = {
       ['Smack Down', 'Magnitude', 'Gravity'],
       ['Iron Head', 'Autotomize'],
       ['Earth Power', 'Wide Guard'],
+      ['Rock Slide', 'Rock Smash', 'Sand Attack'],
     ],
   }),
   'potw-525': ensurePkmnBuilder({
@@ -699,6 +700,7 @@ export const unovaBuilder = {
       ['Magnitude', 'Gravity'],
       ['Iron Head', 'Autotomize'],
       ['Throat Chop', 'Wide Guard'],
+      ['Rock Slide', 'Superpower', 'Sandstorm'],
     ],
   }),
   'potw-526': ensurePkmnBuilder({
@@ -720,6 +722,7 @@ export const unovaBuilder = {
       ['Earthquake', 'Gravity'],
       ['Iron Head', 'Autotomize'],
       ['Throat Chop', 'Wide Guard'],
+      ['Rock Slide', 'Superpower', 'Sandstorm'],
     ],
   }),
   'potw-527': ensurePkmnBuilder({
@@ -1438,6 +1441,7 @@ export const unovaBuilder = {
       ['Feint Attack', 'Shell Smash'],
       ['Bulldoze', 'Rototiller'],
       ['Seed Bomb', 'Hone Claws'],
+      ['Rock Slide', 'Magnitude', 'Wide Guard'],
     ]
   }),
   'potw-558': ensurePkmnBuilder({
@@ -1460,6 +1464,7 @@ export const unovaBuilder = {
       ['Feint Attack', 'Shell Smash'],
       ['Earthquake', 'Rototiller'],
       ['Seed Bomb', 'Swords Dance'],
+      ['Rock Slide', 'Bulldoze', 'Wide Guard'],
     ]
   }),
   'potw-559': ensurePkmnBuilder({
@@ -1896,6 +1901,7 @@ export const unovaBuilder = {
       ['Energy Ball', 'Wonder Room'],
       ['Focus Blast', 'Acid Armor'],
       ['Signal Beam', 'Embargo'],
+      ['Acid', 'Gravity'],
     ],
   }),
   'potw-578': ensurePkmnBuilder({
@@ -1919,6 +1925,7 @@ export const unovaBuilder = {
       ['Energy Ball', 'Wonder Room'],
       ['Focus Blast', 'Acid Armor'],
       ['Signal Beam', 'Embargo'],
+      ['Acid', 'Gravity'],
     ],
   }),
   'potw-579': ensurePkmnBuilder({
@@ -1943,6 +1950,7 @@ export const unovaBuilder = {
       ['Dizzy Punch', 'Energy Ball', 'Wonder Room'],
       ['Focus Blast', 'Flash Cannon', 'Acid Armor'],
       ['Signal Beam', 'Thunder', 'Embargo'],
+      ['Rock Slide', 'Acid', 'Gravity'],
     ],
   }),
   'potw-580': ensurePkmnBuilder({
@@ -2326,6 +2334,7 @@ export const unovaBuilder = {
       ['Rollout', 'Ingrain'],
       ['Pin Missile', 'Gravity'],
       ['Seed Bomb', 'Poison Jab', 'Magnet Rise'],
+      ['Bulldoze', 'Growth'],
     ],
   }),
   'potw-598': ensurePkmnBuilder({
@@ -2348,6 +2357,7 @@ export const unovaBuilder = {
       ['Rollout', 'Ingrain'],
       ['Pin Missile', 'Gravity'],
       ['Seed Bomb', 'Poison Jab', 'Magnet Rise'],
+      ['Bulldoze', 'Growth'],
     ],
   }),
   'potw-599': ensurePkmnBuilder({

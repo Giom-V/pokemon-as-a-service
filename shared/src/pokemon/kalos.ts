@@ -1068,16 +1068,17 @@ export const kalosBuilder = {
     hp: 78, attack: 92, defense: 75, spAttack: 74, spDefense: 63, speed: 118,
     move: ['Flying Press', 'Sky Drop'],
     moveTMs: [
-    'Thunder Punch', 'Fire Punch', 'Snore', 'Dig', 'Steel Wing', 
-    'Rock Tomb', 'Focus Punch', 'Facade', 'Aerial Ace', 'Rock Slide', 
-    'Stone Edge', 'Sky Drop', 'Dual Chop', 'Giga Impact', 'Fly', 
-    'Secret Power', 'Superpower', 'Protect', 'Swagger', 'Bulk Up', 
-    'Mud Sport', 'Agility', 'Feather Dance', 'Defog', 'Sunny Day', 
-    'Rain Dance', 'Swords Dance', 'Tailwind', 'Endeavor', 'Attract', 
-    'Substitute', 'Hone Claws', 'Quick Guard', 'Work Up', 'Confide', 
-    
-  ]
-
+      'Thunder Punch', 'Fire Punch', 'Snore', 'Dig', 'Steel Wing', 
+      'Rock Tomb', 'Focus Punch', 'Facade', 'Aerial Ace', 'Rock Slide', 
+      'Stone Edge', 'Sky Drop', 'Dual Chop', 'Giga Impact', 'Fly', 
+      'Secret Power', 'Superpower', 'Protect', 'Swagger', 'Bulk Up', 
+      'Mud Sport', 'Agility', 'Feather Dance', 'Defog', 'Sunny Day', 
+      'Rain Dance', 'Swords Dance', 'Tailwind', 'Endeavor', 'Attract', 
+      'Substitute', 'Hone Claws', 'Quick Guard', 'Work Up', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Acrobatics', 'X-Scissor', 'Swords Dance'],
+    ],
   }),
   'potw-702': ensurePkmnBuilder({
     species: 'Dedenne', type1: 'Electric', type2: 'Fairy',
@@ -1087,13 +1088,15 @@ export const kalosBuilder = {
     hp: 67, attack: 58, defense: 57, spAttack: 81, spDefense: 67, speed: 101,
     move: ['Parabolic Charge', 'Play Rough'],
     moveTMs: [
-    'Thunder Punch', 'Snore', 'Dig', 'Thunderbolt', 'Iron Tail', 
-    'Shock Wave', 'Facade', 'Aerial Ace', 'Charge Beam', 'Electroweb', 
-    'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 'Thunder Wave', 
-    'Sunny Day', 'Rain Dance', 'Charm', 'Attract', 'Substitute', 
-    'Confide', 
-  ]
-
+      'Thunder Punch', 'Snore', 'Dig', 'Thunderbolt', 'Iron Tail', 
+      'Shock Wave', 'Facade', 'Aerial Ace', 'Charge Beam', 'Electroweb', 
+      'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 'Thunder Wave', 
+      'Sunny Day', 'Rain Dance', 'Charm', 'Attract', 'Substitute', 
+      'Confide', 
+    ],
+    novelMoves: [[],
+      ['Hyper Fang', 'Charm'],
+    ],
   }),
   'potw-703': ensurePkmnBuilder({
     species: 'Carbink', type1: 'Rock', type2: 'Fairy',
