@@ -179,7 +179,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       const encounter = group(user, now, location, 'List', {
         friendSafari: friendSafari ? friendSafari : '',
       })
-      const availablePokemon = deduplicate(encounter, user.pokemon, duplicates, lure !== undefined)
+      const availablePokemon = deduplicate(encounter, user.pokemon, duplicates, !!lure)
   
       if (availablePokemon.length === 0) {
         throw new functions.https.HttpsError('out-of-range',
@@ -407,11 +407,6 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     html, pokedex, selectedPokemon, duplicates, holdItem, badge: badge.toString(),
     debug: {
       availablePokemon,
-      encounter,
-      pokemon,
-      badges: [...new Set(
-        inflate(pokemon)!.map(p => new Badge(p).toLegacyString())
-      )]
     }
   }
 })
@@ -786,6 +781,12 @@ export const tag_manage = functions.https.onCall(async (data: F.TagManage.Req, c
     }
 
     if (action === 'PUSH') {
+      tags.forEach(tag => {
+        if (tag === undefined || tag === '') {
+          throw new functions.https.HttpsError('failed-precondition',
+            `Cannot set custom tag ${tag}`)
+        }
+      })
       user.customTags.push(...tags)
     } else if (action === 'UPDATE') {
       if (index === undefined || index < 0) {
@@ -793,6 +794,10 @@ export const tag_manage = functions.https.onCall(async (data: F.TagManage.Req, c
           'No index was provided to update')
       }
       for (let i = 0; i < tags.length; i++) {
+        if (tags[i] === undefined || tags[i] === '') {
+          throw new functions.https.HttpsError('failed-precondition',
+            `Cannot set custom tag ${i + index} to ${tags[i]}`)
+        }
         user.customTags[i + index] = tags[i]
       }
     } else if (action === 'REMOVE') {
