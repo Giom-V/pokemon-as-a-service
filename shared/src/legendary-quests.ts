@@ -10,7 +10,7 @@ import { Badge } from "./badge3";
 import { Users } from "./server-types";
 import { FriendSafariMap } from "./friend-safari";
 import { Region } from "./pokedex";
-import { MoveId } from "./type-move-meta";
+import { MoveId, MoveTypeMap } from "./type-move-meta";
 import { calculateNetWorth } from "./events";
 import { MEGA_STONES } from "./prizes";
 
@@ -158,7 +158,7 @@ export function requirePotwCount(badge: BadgeId[]) {
 export function requireMove(move: MoveId, count: number) {
   return (req: Requirements) => {
     const map = Object.entries(req.pokemon)
-    .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.includes(move))
+    .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.map(m => MoveTypeMap[m]!.name).includes(move))
     .map(([_, value]) => value)
     if (map.length) {
       return map.reduce((prev, curr) => prev + curr) >= count
@@ -423,10 +423,7 @@ export const FriendSafari: LegendaryQuest = {
     completed: requirePotw([P.Nidoran_F, P.Nidoran_M, P.Doduo, P.Exeggcute, P.Rhyhorn, P.Chansey, P.Tangela, P.Kangaskhan, P.Scyther, P.Pinsir, P.Tauros, P.Dratini]),
     msg: 'Have you visited the Safari Zone from Kanto? There are many Pokémon there.'
   }, {
-    completed: (r) => { return r.id !== '' },
-    msg: 'User ID should be valid in this context.'
-  }, {
-    completed: (r) => { return requirePotw([...FriendSafariMap[r.id]])(r) },
+    completed: (r) => { return requirePotw([...FriendSafariMap[r.id.substring(0, 1)]])(r) },
     msg: 'Have you visited the Friend Safari from Kalos? There are some Pokémon you will find there.'
   }]
 }

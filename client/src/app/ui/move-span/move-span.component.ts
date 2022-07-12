@@ -13,11 +13,13 @@ import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 export class MoveSpanComponent implements OnChanges {
   @Input('move') move?: MoveId | string
   type?: Type
+  name?: string
 
   constructor(private dialogs: ManagerService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     this.type = MoveTypeMap[this.move as MoveId]!.type
+    this.name = MoveTypeMap[this.move as MoveId]!.name
   }
 
   openDialog(): void {
