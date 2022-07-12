@@ -1515,6 +1515,7 @@ export const ENCOUNTERS: EncounterTable = {
   wingball: ENCOUNTERS_NONE,
   jetball: ENCOUNTERS_NONE,
   originball: ENCOUNTERS_NONE,
+  strangeball: ENCOUNTERS_NONE,
   // Lure encounters
   trophygardenkey: ENCOUNTERS_BACKLOT,
   friendsafaripass: ENCOUNTER_FRIENDSAFARI,
@@ -1571,7 +1572,7 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Magmar]: 'magmarizer',
   [P.Gyarados]: 'deepseatooth',
   [P.Lapras]: 'mysticwater',
-  [P.Ditto]: 'metalpowder',
+  [P.Ditto]: ['metalpowder', 'quickpowder'],
   [P.Snorlax]: 'leftovers',
   [P.Dratini]: 'dragonscale',
   [P.Dragonair]: 'dragonscale',
