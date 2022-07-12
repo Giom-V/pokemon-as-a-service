@@ -164,7 +164,7 @@ export class AchievementsService {
       currentBadges: getAllPokemon(this.user!),
       pokemon: this.user!.pokemon,
       hiddenItemsFound: this.user!.hiddenItemsFound,
-      id: '', // Don't need this
+      id: this.firebase.getUid(),
       items: this.user!.items,
       location,
       raidRecord: this.user.raidRecord,
