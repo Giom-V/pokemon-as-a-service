@@ -230,4 +230,19 @@ export const Questions: RadioQuestion[] = [{
   question: 'What is the best way to live in the world?',
   options: ['Pursuit of ideals', 'Pursuit of truth'],
   answer: 'Neither', // NEED TO HANDLE
+}, {
+  id: 'gen6.megaflygon',
+  question: 'True or false: Flygon has a mega evolution.',
+  options: ['True', 'False'],
+  answer: 'False', // :(
+}, {
+  id: 'gen5.genesect',
+  question: 'What type is the move Techno Blast?',
+  options: ['Steel', 'Bug', 'It depends'],
+  answer: 'It depends',
+}, {
+  id: 'gen6.hawlucha',
+  question: 'What type is the move Flying Press?',
+  options: ['Fighting', 'Flying', 'Both'],
+  answer: 'Both',
 }]
