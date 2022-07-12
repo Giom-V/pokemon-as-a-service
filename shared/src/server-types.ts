@@ -7,6 +7,7 @@ import { Tier } from "./battle-tiers"
 import { LocationId } from "./type-location";
 import { TPokemon } from "./badge-inflate";
 import { MoveId } from "./type-move-meta";
+import { RecipeId } from "./type-recipes";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -329,6 +330,23 @@ export namespace F {
 
     export interface Res {
       plots: number
+    }
+  }
+
+  export namespace CraftItem {
+    export interface Req {
+      craft: {
+        item: RecipeId
+        count: number
+      }[]
+    }
+    
+    export interface Res {
+      craft:  {
+        item: RecipeId
+        count: number
+        total: number
+      }[] 
     }
   }
 

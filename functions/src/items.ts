@@ -9,13 +9,16 @@ import { Users } from './db-types';
 import { Globe } from '../../shared/src/locations-list';
 import { ItemId } from '../../shared/src/type-item';
 import { salamander } from './salamander';
-import { addPokemon, hasItem, hasPokemon, removePokemon } from './users.utils';
+import { addPokemon, awardItem, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { ITEMS } from '../../shared/src/items-list';
 import { MoveId } from '../../shared/src/type-move';
 import { shinyRate } from './game-config';
 import { accomodateResearch } from './research-quests';
 import spacetime from 'spacetime';
 import {F} from '../../shared/src/server-types'
+import { Recipes } from '../../shared/src/crafting';
+import { toRequirements } from './users';
+import { getLocation } from './location';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -255,11 +258,7 @@ export const use_item = functions.https.onCall(async (data: F.UseItem.Req, conte
   } else {
     return await useItemDirect(data, userId)
   }
-});
-
-interface MoveTutorRequest {
-
-}
+})
 
 export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, context): Promise<F.MoveTutor.Res> => {
   const {uid} = context.auth!
@@ -434,4 +433,64 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
     move,
     item,
   }
+})
+
+export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, context): Promise<F.CraftItem.Res> => {
+  const {craft} = data
+  const {uid} = context.auth!
+
+  craft.forEach(c => {
+    if (!Recipes[c.item]) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot craft ${c.item}`)
+    }
+  })
+
+  return await db.runTransaction(async t => {
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const user = userDoc.data()
+    const location = await getLocation(user.location || 'US-MTV')
+    const requirements = toRequirements(user, location)
+    const res: F.CraftItem.Res = {
+      craft: []
+    }
+
+    for (const c of craft) {     
+      const recipe = Recipes[c.item]
+      const isValid = (() => {
+        const quest = recipe.unlocked
+        for (const q of quest.hints) {
+          if (!q.completed(requirements)) {
+            return q.msg
+          }
+        }
+        return true
+      })()
+      if (isValid !== true) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You cannot craft ${c.item}: ${isValid}`)
+      }
+      for (const [ingredient, count] of Object.entries(recipe.input)) {
+        if (!hasItem(user, ingredient as ItemId, count * c.count)) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You cannot craft ${c.item}: ${ingredient} < ${count} * ${c.count}`)
+        }
+      }
+    }
+
+    // Now we know they are valid
+    for (const c of craft) {
+      const recipe = Recipes[c.item]
+      for (const [ingredient, count] of Object.entries(recipe.input)) {
+        user.items[ingredient] -= count * c.count
+      }
+      awardItem(user, c.item, c.count)
+      res.craft.push({...c, total: user.items[c.item]!})
+    }
+
+    // TODO: Add an 'itemsCrafted' field
+    t.update(userDoc.ref, { items: user.items })
+
+    return res
+  })
 })

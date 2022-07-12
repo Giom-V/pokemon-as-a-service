@@ -7,6 +7,11 @@ const db = admin.firestore()
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
+// Just put this into the function context
+import * as Voyages from '../../shared/src/voyages'
+import * as Recipes from '../../shared/src/crafting'
+console.debug(Voyages, Recipes)
+
 import * as admins from './admin'
 const stats = require('./stats')
 // Read-only
