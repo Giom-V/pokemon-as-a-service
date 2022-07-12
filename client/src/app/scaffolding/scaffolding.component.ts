@@ -24,9 +24,11 @@ import { AchievementsService } from '../service/achievements.service';
 import { SHINY_LIST } from '../../../../shared/src/shiny';
 import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map';
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
-import { ITEMS } from '../../../../shared/src/items-list';
+import { BAZAAR, ITEMS } from '../../../../shared/src/items-list';
 import { MatDrawerMode } from '@angular/material/sidenav';
 import { Globe } from '../../../../shared/src/locations-list';
+import { Voyages } from '../../../../shared/src/voyages';
+import { Recipes } from '../../../../shared/src/crafting';
 
 interface Gate {
   kanto: boolean
@@ -97,8 +99,11 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     window['HOLD_ITEMS'] = HOLD_ITEMS
     window['ENCOUNTER_MAP'] = ENCOUNTER_MAP
     window['ITEMS'] = ITEMS
+    window['BAZAAR'] = BAZAAR
     window['FriendSafariMap'] = FriendSafariMap
     window['Globe'] = Globe
+    // window['Voyages'] = Voyages
+    // window['Recipes'] = Recipes
     window['bosses'] = {
       regionBoss: regionBoss,
       terrainBoss: terrainBoss,
@@ -133,6 +138,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
       this.drawerOpen = 'false'
       this.drawerMode = 'over'
     }
+    window.navigator.serviceWorker.register('/assets/cel.js')
   }
 
   ngAfterViewInit() {
@@ -166,7 +172,8 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     await this.firebase.refreshUser()
   }
 
-  logout() {
-    this.firebase.logout()
+  async logout() {
+    await this.firebase.logout()
+    window.location.href = 'https://pokemon.com' // Bye
   }
 }
