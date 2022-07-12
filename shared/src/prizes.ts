@@ -27,7 +27,7 @@ export const TYPE_ITEMS_B: ItemId[] = [
 
 export const TYPE_GSC_HOLD: ItemId[] = [
   'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
-  'thickclub', 'leek', 'metalpowder', 'lightball',
+  'thickclub', 'leek', 'metalpowder', 'lightball', 'quickpowder',
 ]
 
 export const TYPE_GSC_BERRY: ItemId[] = [
@@ -61,6 +61,7 @@ export const TYPE_TREASURE_BERRY: ItemId[] = [
 export const TYPE_DPPT_HOLD: ItemId[] = [
   'scopelens', 'widelens', 'lifeorb', 'toxicorb', 'flameorb', 'choiceband',
   'choicescarf', 'choicespecs', 'blacksludge', 'expertbelt', 'metronome',
+  'laggingtail', 'bigroot', 'lightclay', 'gripclaw',
 ]
 
 export const TYPE_BW_HOLD: ItemId[] = [
@@ -205,8 +206,7 @@ export const INCENSE: ItemId[] = [
 export const FOSSILS: ItemId[] = [
   'helixfossil', 'domefossil', 'oldamber',
   'rootfossil', 'clawfossil', 'skullfossil', 'armorfossil',
-  'coverfossil', 'plumefossil',
-  'jawfossil', 'sailfossil',
+  'coverfossil', 'plumefossil', 'jawfossil', 'sailfossil',
 ]
 
 export const EVO_STONES: ItemId[] = [

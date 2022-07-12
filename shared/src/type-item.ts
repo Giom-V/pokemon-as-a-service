@@ -29,6 +29,7 @@ export type ItemId =
   'wingball' |
   'jetball' |
   'originball' |
+  'strangeball' |
   'tinymushroom' |
   'bigmushroom' |
   'balmmushroom' |
@@ -286,6 +287,11 @@ export type ItemId =
   'adamantorb' |
   'griseousorb' |
   'lustrousorb' |
+  'lightclay' |
+  'bigroot' |
+  'laggingtail' |
+  'quickpowder' |
+  'gripclaw' |
   'insectplate' |
   'dreadplate' |
   'dracoplate' |
@@ -661,7 +667,8 @@ export type PokeballId =
   'featherball' |
   'wingball' |
   'jetball' |
-  'originball'
+  'originball' |
+  'strangeball'
 export type BerryId =
   'oran' |
   'aspear' |
@@ -901,6 +908,11 @@ export type BattleItemId =
   'adamantorb' |
   'griseousorb' |
   'lustrousorb' |
+  'lightclay' |
+  'bigroot' |
+  'laggingtail' |
+  'quickpowder' |
+  'gripclaw' |
   'insectplate' |
   'dreadplate' |
   'dracoplate' |
@@ -1227,7 +1239,8 @@ export const PokeballArr = [
 'featherball',
 'wingball',
 'jetball',
-'originball'
+'originball',
+'strangeball'
 ]
 export type LureId =
   'trophygardenkey' |

@@ -39,6 +39,7 @@ export const Weathers: WeathersMapType = {
     onTurnEnd: (battlers) => {
       const log = new Log()
       battlers.forEach(battler => {
+        if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? 48 : 16
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
@@ -60,6 +61,7 @@ export const Weathers: WeathersMapType = {
     onTurnEnd: (battlers) => {
       const log = new Log()
       battlers.forEach(battler => {
+        if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? 48 : 16
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
@@ -143,6 +145,7 @@ export const Weathers: WeathersMapType = {
     onTurnEnd: (battlers) => {
       const log = new Log()
       battlers.forEach(battler => {
+        if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? 48 : 16
         const isBattlerGround = battler.type1 === 'Ground' || battler.type2 === 'Ground'
@@ -176,9 +179,12 @@ export const Weathers: WeathersMapType = {
     onActivation: () => {
       return new Log().add('A strong wind blows across the field.')
     },
-    onCasterMove: (_, __, move) => {
+    onCasterMove: (caster, _, move) => {
       if (['Electric', 'Ice', 'Rock'].includes(move.type)) {
-        move.type = 'Status' // Ignore weaknesses
+        if ([caster.type1, caster.type2].includes('Flying')) {
+          move.power /= 2
+          return new Log().add('A strong headwind weakens the attack.')
+        }
       }
       return new Log()
     }

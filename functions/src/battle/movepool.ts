@@ -349,6 +349,18 @@ const setTerrain = (inp: MoveInput, terrain: T.TerrainType) => {
   return new Log().add(`A surge of ${terrain} energy covered the field.`)
 }
 
+/**
+ * Specific type of logHeal for draining moves which incorporates logic for
+ * those holding the Big Root item.
+ */
+const logDrain = (caster: Pokemon, damage: number, ratio: number) => {
+  let healHp = damage / ratio
+  if (caster.heldItemKey === 'bigroot' && !caster.heldItemConsumed && !caster.heldItemTotallyConsumed) {
+    healHp *= 1.3
+  }
+  return logHeal(caster, healHp)
+}
+
 export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.status) {
     target.status = {...status}
@@ -1304,7 +1316,11 @@ export const Movepool: Movepool = {
     power: 0.55, accuracy: 0.85, criticalHit: 1,
     flavor: 'The target is clamped with clamps. They take damage for several turns.',
     onAfterMove: (inp) => {
-      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Bound']}, `${inp.target.species} has been clamped!`)
+      const status = {...StatusMap.Bound}
+      if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
+        status['longer'] = true
+      }
+      return APPLY_TEMP_STATUS(inp.target, status, `${inp.target.species} has been clamped!`)
     }
   },
   'Clear Smog': {
@@ -1545,6 +1561,7 @@ export const Movepool: Movepool = {
     name: 'Crafty Shield', type: 'Fairy',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity,
+    priority: 4,
     aoe: 'All Allies',
     flavor: 'A crafty shield protects all allies from status moves.',
     onAfterMove: ({caster, target}) => {
@@ -2009,7 +2026,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drains the target of its energy using its fist.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! / 2)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -2025,7 +2042,7 @@ export const Movepool: Movepool = {
     flavor: 'The user steals a kiss. They also steal the target\'s HP.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! * 0.75)
+      const log = logDrain(caster, damage!, 1.33)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -2050,7 +2067,7 @@ export const Movepool: Movepool = {
       return log
     },
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! * 0.5)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its dreams consumed`)
       return log
     },
@@ -2527,7 +2544,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
-      if (inp.caster.heldItemKey === 'bindingband') {
+      if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
       return APPLY_TEMP_STATUS(inp.target, status,
@@ -2775,9 +2792,8 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       // In a slight change from the main series games, in order to esure that
       // the move is properly typed
-      return new Log().add(`${inp.target.species} has been identified!`)
       return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Sleuthed']},
-        )
+        `${inp.target.species} has been identified!`)
     }
   },
   [`Forest's Curse`]: {
@@ -2994,7 +3010,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drains the target of its energy.',
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! / 2)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -3508,7 +3524,7 @@ export const Movepool: Movepool = {
     flavor: 'The user jams its horn into the target and saps the target\'s energy.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! / 2)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -3800,7 +3816,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
-      if (inp.caster.heldItemKey === 'bindingband') {
+      if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
       return APPLY_TEMP_STATUS(inp.target, status,
@@ -3925,6 +3941,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
     aoe: 'Self',
+    priority: 4,
     flavor: 'The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectKing']},
       `${inp.caster.species} protected itself`)
@@ -4031,7 +4048,7 @@ export const Movepool: Movepool = {
     flavor: 'The user absorbs the life force from the target.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! / 2)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -4078,8 +4095,9 @@ export const Movepool: Movepool = {
     flavor: 'The user creates a barrier that protects its side from special attacks.',
     aoe: 'Self',
     onBeforeMove: noop,
-    onAfterMove: ({field, prefix}) => {
-      field.sides[prefix].lightscreen = 5
+    onAfterMove: ({caster, field, prefix}) => {
+      const turns = caster.heldItemKey === 'lightclay' ? 8 : 5
+      field.sides[prefix].lightscreen = turns
       const log = new Log()
       log.add('A screen of light surrounded the Pokémon and its allies')
       return log
@@ -4251,6 +4269,7 @@ export const Movepool: Movepool = {
     name: 'Mat Block', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Self',
+    priority: 4,
     flavor: 'The user throws up a mat. Damaging moves will not do anything.',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
@@ -4280,7 +4299,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drains the target of its energy.',
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! / 2)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -4793,7 +4812,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drains the target of its energy.',
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! / 2)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -4875,7 +4894,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drains the target of its energy.',
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage! / 2)
+      const log = logDrain(caster, damage!, 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -5031,6 +5050,13 @@ export const Movepool: Movepool = {
     type: 'Poison',
     flavor: 'The user emits poisonous spores that the target inhales, much to their chagrin.',
     aoe: 'Single Opponent',
+    onBeforeMove: ({target, move}) => {
+      if (target.heldItemKey === 'safetygoggles') {
+        move.failed = true
+        return new Log().add(`The goggles protected ${target.species}`)
+      }
+      return new Log()
+    },
     onAfterMove: (inp) => Poison(inp, 1),
   },
   'Poison Sting': {
@@ -5073,6 +5099,13 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense', priority: 1,
     power: 0, criticalHit: 0, accuracy: 1, aoe: 'Single Opponent',
     flavor: 'The target is covered in a flammable powder. Or is it inflammable? Either way, do not use Fire-type moves.',
+    onBeforeMove: ({target, move}) => {
+      if (target.heldItemKey === 'safetygoggles') {
+        move.failed = true
+        return new Log().add(`The goggles protected ${target.species}`)
+      }
+      return new Log()
+    },
     onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, {...StatusMap['Powdered']},
       `${target.species} was covered in a combustible powder.`)
   },
@@ -5543,8 +5576,9 @@ export const Movepool: Movepool = {
     flavor: 'The user draws up a screen that filters physical attacks.',
     aoe: 'Self',
     onBeforeMove: noop,
-    onAfterMove: ({field, prefix}) => {
-      field.sides[prefix].reflect = 5
+    onAfterMove: ({caster, field, prefix}) => {
+      const turns = caster.heldItemKey === 'lightclay' ? 8 : 5
+      field.sides[prefix].reflect = turns
       const log = new Log()
       log.add('A reflective screen protects the Pokémon and its allies')
       return log
@@ -5888,7 +5922,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
-      if (inp.caster.heldItemKey === 'bindingband') {
+      if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
       return APPLY_TEMP_STATUS(inp.target, status,
@@ -6314,6 +6348,10 @@ export const Movepool: Movepool = {
         move.accuracy = 0
         move.failed = true
       }
+      if (target.heldItemKey === 'safetygoggles') {
+        move.failed = true
+        return new Log().add(`The goggles protected ${target.species}`)
+      }
       return new Log()
     },
     onAfterMove: (inp) => Sleep(inp, 1)
@@ -6547,6 +6585,7 @@ export const Movepool: Movepool = {
     name: 'Spiky Shield', type: 'Grass',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
+    priority: 4,
     aoe: 'Self',
     flavor: 'The user protects itself with its spines. If the target strikes head-on, it will take damage.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectSpiky']},
@@ -6733,6 +6772,10 @@ export const Movepool: Movepool = {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         move.accuracy = 0
         move.failed = true
+      }
+      if (target.heldItemKey === 'safetygoggles') {
+        move.failed = true
+        return new Log().add(`The goggles protected ${target.species}`)
       }
       return new Log()
     },
@@ -7609,7 +7652,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
-      if (inp.caster.heldItemKey === 'bindingband') {
+      if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
       return APPLY_TEMP_STATUS(inp.target, status,
@@ -7736,7 +7779,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
-      if (inp.caster.heldItemKey === 'bindingband') {
+      if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
       return APPLY_TEMP_STATUS(inp.target, status,

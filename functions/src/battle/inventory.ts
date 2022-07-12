@@ -11,6 +11,7 @@ import { typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
 import { typeMatchup } from "./matchup"
 import { get } from "../../../shared/src/pokemon"
+import { SupportMoves } from "../../../shared/src/type-move-meta"
 
 type Inventory = {
   [name in BattleItemId]: Item
@@ -1361,15 +1362,34 @@ export const Inventory: Inventory = {
   },
   assaultvest: {
     name: 'Assault Vest',
-    onBattleStart: () => {
-      return new Log().add('TODO: Item should not be available yet.')
-    }
+    onBattleStart: (caster) => {
+      // Remove support moves
+      const movepool: Move[] = []
+      for (let i = 0; i < caster.movepool.length; i++) {
+        if (!SupportMoves.includes(caster.movepool[i].name as MoveId)) {
+          movepool.push(caster.movepool[i])
+        }
+      }
+      caster.movepool = movepool
+      caster.spDefense *= 1.5 // Boost sp def
+      return new Log()
+    },
   },
   weaknesspolicy: {
     name: 'weaknesspolicy',
-    onBattleStart: () => {
-      return new Log().add('TODO: Item should not be available yet.')
-    }
+    onAfterTargetMove: (inp: MoveInput, consumed: boolean) => {
+      const {target, move} = inp
+      const typeEffective = typeMultiplier(target, move.type)
+      const log = new Log()
+      if (typeEffective.mult > 1 && !consumed) {
+        log.add(`${target.species}'s Weakness Policy is filing a claim!`)
+        log.push(BUFF_STAT(target, inp, 'attack', 2))
+        log.push(BUFF_STAT(target, inp, 'spAttack', 2))
+        target.heldItemConsumed = true
+        target.heldItemTotallyConsumed = true
+      }
+      return log
+    },
   },
   ironball: {
     name: 'ironball',
@@ -1703,6 +1723,34 @@ export const Inventory: Inventory = {
       return performMegaEvolution(caster, P.Diancie)
     },
   },
+  bigroot: { name: 'Big Root' },
+  gripclaw: { name: 'Grip Claw' },
+  lightclay: { name: 'Light Clay' },
+  quickpowder: {
+    name: 'Quick Powder',
+    onBattleStart: (caster) => {
+      // Boost Ditto's speed
+      if (caster.species === 'Ditto') {
+        caster.speed *= 2
+      }
+      return new Log()
+    },
+  },
+  laggingtail: {
+    name: 'Lagging Tail',
+    onBattleStart: (caster) => {
+      caster.speed = 1 // Set to lowest
+      return new Log()
+    },
+    onTurnEnd: (caster, _, field) => {
+      if (field.trickRoom) {
+        caster.speed = Infinity // Remains slowest even in TR
+      } else {
+        caster.speed = 1
+      }
+      return new Log()
+    }
+  }
 }
 
 // Add in all TM/TRs
@@ -1714,6 +1762,7 @@ Object.entries(ITEMS).forEach(([key, item]) => {
     Inventory[key] = itemTechnicalRecord(key.substring(3) as MoveId)
   }
 })
+
 
 // Rewrite what Dragon Ascent does
 Inventory['tm-Dragon Ascent'] = {
