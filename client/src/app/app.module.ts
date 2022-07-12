@@ -71,7 +71,9 @@ import { CelDialogComponent } from './dialogs/cel-dialog/cel-dialog.component'
 import {MatChipsModule} from '@angular/material/chips'
 import {MatAutocompleteModule} from '@angular/material/autocomplete'
 import {MatProgressBarModule} from '@angular/material/progress-bar';
-import { TagComponent } from './dialogs/tag/tag.component'
+import { TagComponent } from './dialogs/tag/tag.component';
+import { EvolutionComponent } from './ui/evolution/evolution.component';
+import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.component'
 
 @NgModule({
   declarations: [
@@ -126,6 +128,8 @@ import { TagComponent } from './dialogs/tag/tag.component'
     ButtonTimersComponent,
     CelDialogComponent,
     TagComponent,
+    EvolutionComponent,
+    PageSandboxComponent,
   ],
   imports: [
     BrowserModule,

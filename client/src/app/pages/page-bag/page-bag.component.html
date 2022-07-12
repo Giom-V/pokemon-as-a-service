@@ -37,7 +37,7 @@
   <i>Berries can have a variety of effects on a Pokémon</i>
   <div *ngFor="let item of bag.berry">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
-      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
       </sprite-item>
     </button>
     x{{item.count}}
@@ -70,7 +70,7 @@
   </i>
   <div *ngFor="let item of bag.hold">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
-      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
       </sprite-item>
     </button>
     x{{item.count}}
@@ -87,7 +87,10 @@
     <a href='/multiplayer/battle'>while battling</a> to get an advantage
   </i>
   <div *ngFor="let item of bag.battle">
-    <sprite-item item="{{item.key}}"></sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -136,7 +139,7 @@
   <br>
   <div *ngFor="let item of bag.tms">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
-      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
       </sprite-item>
     </button>
     x{{item.count}}
@@ -157,7 +160,7 @@
   <br>
   <div *ngFor="let item of bag.trs">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
-      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
       </sprite-item>
     </button>
     x{{item.count}}
@@ -175,7 +178,7 @@
   </i>
   <div *ngFor="let item of bag.fossil">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
-      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
       </sprite-item>
     </button>
     x{{item.count}}
@@ -191,7 +194,7 @@
   <i>Items that are key</i>
   <div *ngFor="let item of bag.key">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
-      <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
       </sprite-item>
     </button>
     x{{item.count}}
@@ -212,14 +215,17 @@
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>
 
 <dialog #dialog>
-  <span *ngIf="action !== 'RESTORED'">
+  <span *ngIf="!itemUse?.species">
+    Something is happening to your Pokémon...
+  </span>
+  <span *ngIf="action !== 'RESTORED' && itemUse?.species">
     Congratulations! Your {{itemUse?.name1}} has {{action}} into {{itemUse?.name2}}!
   </span>
-  <span *ngIf="action === 'RESTORED'">
+  <span *ngIf="action === 'RESTORED' && itemUse?.species">
     Well, what do you know? You have restored a {{itemUse?.name1}}.
   </span>
   <br>
-  <sprite-pokemon badge="{{itemUse?.species}}"></sprite-pokemon>
+  <sprite-evolution [from]="itemUse?.target" [to]="itemUse?.species"></sprite-evolution>
   <br>
-  <button mat-button (click)="close()">Cool Beans</button>
+  <button mat-button (click)="close()" [disabled]="!itemUse?.species">Cool Beans</button>
 </dialog>

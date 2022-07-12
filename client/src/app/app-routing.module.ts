@@ -20,6 +20,7 @@ import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.componen
 import { PageQuestsComponent } from './pages/page-quests/page-quests.component';
 import { PageRaidComponent } from './pages/page-raid/page-raid.component';
 import { PageReleaseComponent } from './pages/page-release/page-release.component';
+import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.component';
 import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
 
@@ -74,6 +75,7 @@ const routes: Routes = [
   {path: 'trainer', component: PageTrainerComponent},
   {path: 'raids', component: PageRaidComponent},
   {path: 'trade', component: PageTradeComponent},
+  {path: 'sandbox', component: PageSandboxComponent},
   // {path: '**'}, // 404
 ];
 

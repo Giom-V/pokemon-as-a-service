@@ -197,6 +197,17 @@ export class PageBagComponent implements OnInit {
           // Evolve or something
           try {
             this.snackbar.open('Giving item', '', {duration: 3000})
+            this.itemUse = {
+              target: this.pokemon._selection[0].species,
+              changeType: undefined,
+              species: undefined,
+              transform: undefined,
+              name2: undefined,
+              html: undefined,
+            }
+            console.log(this.itemUse)
+            this.dialog.nativeElement!.showModal()
+
             const res = await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_item', {
               item: itemId,
               target: this.pokemon._selection[0].species,
@@ -211,7 +222,6 @@ export class PageBagComponent implements OnInit {
             } else if (res.data.changeType === 'RESTORED') {
               this.action = 'restored'
             }
-            this.dialog.nativeElement!.showModal()
             this.pokemon.reset()
           } catch (e: any) {
             this.snackbar.open(e.message, '', {duration: 5000})
