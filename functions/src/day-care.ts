@@ -7,7 +7,7 @@ import { randomItem } from './utils';
 import { ItemId } from '../../shared/src/type-item';
 import { Users } from './db-types';
 import { addPokemon, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils';
-import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
+import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, daycareItems, DayCareEvolution, daycareEvolution } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
 import { useItem } from '../../shared/src/items-availablity';
 import { Globe } from '../../shared/src/locations-list';
@@ -17,6 +17,7 @@ import { shinyRate } from './game-config';
 import { Ditto } from '../../shared/src/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
 import spacetime from 'spacetime';
+import { Mantine, Pangoro } from '../../shared/src/type-pokemon';
 
 const db = admin.firestore()
 
@@ -41,24 +42,6 @@ export const genAdventureLog = (docs: DayCareDoc[]) => {
     daycare: [...fatherDocSet]
   }
   return adventureDoc
-}
-
-/**
- * Whether a Pokémon evolves is dependent on its level, divided by a
- * particular ratio. What should this ratio be?
- *
- * Bulbasaur evolves at level 16.
- * We should have the odds of Bulbasaur evolving be 1/4, that is RATIO = 0.25
- *
- * Bulbasaur (16) - 1/4
- * Caterpie (7)   - ~1/2
- * Dragonair (55) - ~1/14
- *
- */
-const RATIO = 0.25
-function willEvolve(levelAt?: number): boolean {
-  if (!levelAt) return false
-  return Math.random() < (1/levelAt/RATIO)
 }
 
 const DAY_S = 60 * 60 * 24
@@ -224,7 +207,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
 
   let father: Badge = species[0]
   let mother: (Badge | undefined) = undefined
-  let motherItem: ItemId;
+  let motherItem: ItemId = 'oran' // Default
   if (isPrivate) {
     mother = species[0]
     motherItem = heldItem[0]
@@ -248,228 +231,87 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
   const motherDb = Pkmn.get(mother.toLegacyString())!
   const fatherDb = Pkmn.get(father.toLegacyString())!
 
-  const specials = (() => {
-    if (daycareItems[item]) return daycareItems[item]!(father.toLegacyString()!)
-    return {itemConsumed: false} // Default
-  })()
-  const motherSpecials = (() => {
-    if (isPrivate && daycareItems[motherItem!]) {
-      return daycareItems[motherItem!]!(mother.toLegacyString())
-    }
-    return {itemConsumed: false} // Default
-  })()
-
-  if (specials.levelMultiplier && fatherDb.levelAt) {
-    // If we have a Widget with our Bulbasaur
-    // Then using it:
-    //   Bulbasaur (16) - 1/4
-    //   Widget.levelMultipler - 0.5
-    //   Now, Bulbasaur (8) - 1/2
-    fatherDb.levelAt *= specials.levelMultiplier
-  }
-  if (motherSpecials.levelMultiplier && motherDb.levelAt) {
-    motherDb.levelAt *= motherSpecials.levelMultiplier;
-  }
-
+  const evolutions: DayCareEvolution[] = []
   if (isPrivate) {
-    // TODO Need to consolidate this code into a handy function
-    // Will also help if it can be isolated and unit tested
-    // Mother may also evolve since it's in your collection
-    const performEvolution = willEvolve(motherDb.levelAt)
-    if (performEvolution && motherItem! !== 'everstone') {
-      // Do an evolution quick
-      html += 'Your Pokémon evolved!!\n'
-
-      // Use in-game location
-      let loc = spacetime()
-      const timezone = Globe[user.location ?? 'US-MTV'].timezone
-      loc = loc.goto(timezone)
-      const hours = loc.hour()
-
-      const evolution = useItem({
-        pokemon: user.pokemon || {},
-        hours,
-        item: 'rarecandy', // We already guarantee evo, so just go with it
-        items: user.items as any,
-        location: Globe[user.location?? 'US-MTV'],
-        target: mother.toString(),
-        gyroZ: 0,
-      })
-
-      // Insert data back to user doc
-      await db.runTransaction(async transaction => {
-        const userDoc = await transaction.get(userRef)
-        const txnUser = userDoc.data() as Users.Doc
-        const {items} = txnUser
-
-        console.log(`Evolve mother ${mother?.toString()} -> ${evolution.output}`)
-        console.log(`-- ${mother!.toString()}`)
-        removePokemon(txnUser, mother!)
-        const evolver = Badge.fromLegacy(evolution.output)
-        mother!.id = evolver.id
-        console.log(`-- ${mother!.toString()}`)
-        addPokemon(txnUser, mother!)
-        evolution.others?.forEach(badge => {
-          addPokemon(user, Badge.fromLegacy(badge)) // For Shedinja
-        })
-
-        await transaction.update(userRef, {
-          pokemon: txnUser.pokemon,
-          items
-        })
-      })
-      console.log(`-- Updated txnUser`)
-      if (!motherDb.eggGroup) {
-        // This is a Pokémon that has evolved but won't be
-        // time-gated by adding an entry in the DayCare collection.
-        // We need to document this somewhere, or it will be removed
-        // from the Pokédex as per b/151435721.
-        // Push to items database as using 'Rare Candy'
-        const itemEntry: ItemEntry = {
-          item: 'Rare Candy',
-          userId,
-          offeredPkmn: mother.toLegacyString(),
-          timestamp: FieldValue.serverTimestamp(),
-        }
-        await db.collection('items-history').add(itemEntry)
-        // Add to adventure log
-        try {
-          await db.runTransaction(async (transaction) => {
-            try {
-              transaction.update(userRef.collection('adventureLog').doc('itemHistory'), {
-                upToDate: true,
-                items: FieldValue.arrayUnion({
-                  timestamp: Date.now(),
-                  item: 'rarecandy',
-                  target: mother?.toLegacyString(),
-                } as ItemEntryAdventureLog)
-              })
-            } catch (e) {
-              console.warn('User does not have an adventure log')
-            }
-          })
-        } catch (e) {
-          console.warn('Cannot post to itemHistory AL', e)
-        }
-      } else {
-        // This is a Pokémon that has evolved and needs to be logged
-        const itemEntry: ItemEntry = {
-          item: 'Rare Candy',
-          userId,
-          offeredPkmn: mother.toLegacyString(),
-          timestamp: Date.now() - DAY_S, // Throw back a day to avoid gate
-        }
-        await db.collection('items-history').add(itemEntry)
-      }
-    }
+    // When 'isPrivate' the mother will also be considered.
+    evolutions.push(daycareEvolution(mother, motherItem, user))
+  }
+  evolutions.push(daycareEvolution(father, item, user))
+  if (mantykeMethod(mother.toLegacyString(), father.toLegacyString()!)) {
+    evolutions.push({
+      parent: father,
+      html: 'Your Mantyke evolved!!',
+      useItemOutput: {
+        changeType: 'EVO',
+        consumedItem: false,
+        output: Mantine,
+      },
+      debug: {},
+      item,
+    })
+  }
+  if (panchamMethod(mother.toLegacyString(), father.toLegacyString()!)) {
+    evolutions.push({
+      parent: father,
+      html: 'Your Pancham evolved!!',
+      useItemOutput: {
+        changeType: 'EVO',
+        consumedItem: false,
+        output: Pangoro,
+      },
+      debug: {},
+      item: motherItem,
+    })
   }
 
-  const performEvolution = willEvolve(fatherDb.levelAt) ||
-    mantykeMethod(mother.toLegacyString(), father.toLegacyString()!) ||
-    panchamMethod(mother.toLegacyString(), father.toLegacyString()!)
-  if (performEvolution && item !== 'everstone') {
-    // Do an evolution quick
-    html += 'Your Pokémon evolved!!\n'
-
-    // Use in-game location
-    let loc = spacetime()
-    const timezone = Globe[user.location ?? 'US-MTV'].timezone
-    loc = loc.goto(timezone)
-    const hours = loc.hour()
-
-    const evolution = useItem({
-      pokemon: user.pokemon || {},
-      hours,
-      item: 'rarecandy', // We already guarantee evo, so just go with it
-      items: user.items as any,
-      location: Globe[user.location?? 'US-MTV'],
-      target: father.toString()!,
-      gyroZ: 0,
-    })
-
-    // Insert data back to user doc
-    await db.runTransaction(async transaction => {
-      const userDoc = await transaction.get(userRef)
-      const txnUser = userDoc.data() as Users.Doc
-      const {items} = txnUser
-
-      console.log(`Evolve father ${father.toString()} -> ${evolution.output}`)
-      console.log(`-- ${father.toString()}`)
-      removePokemon(txnUser, father)
-      const evolver = Badge.fromLegacy(evolution.output)
-      father.id = evolver.id
-      console.log(`-- ${father.toString()}`)
-      addPokemon(txnUser, father)
-      evolution.others?.forEach(badge => {
-        addPokemon(txnUser, Badge.fromLegacy(badge)) // For Shedinja
+  // Insert evolutions into user doc
+  await db.runTransaction(async t => {
+    const userDoc = await t.get(userRef)
+    const user = userDoc.data() as Users.Doc
+    for (const evo of evolutions) {
+      if (!evo.useItemOutput) continue // No evo
+      console.log(`Evolution ${evo.parent.toString()} -> ${evo.useItemOutput.output}`)
+      removePokemon(user, evo.parent)
+      const evolver = Badge.fromLegacy(evo.useItemOutput.output)
+      evo.parent.id = evolver.id
+      addPokemon(user, evo.parent)
+      evo.useItemOutput.others?.forEach(badge => {
+        console.log(`-- Also add ${badge}`)
+        addPokemon(user, Badge.fromLegacy(badge))
       })
 
-      await transaction.update(userRef, {
-        pokemon: txnUser.pokemon,
-        items
-      })
-    })
-    if (!fatherDb.eggGroup) {
-      // This is a Pokémon that has evolved but won't be
-      // time-gated by adding an entry in the DayCare collection.
-      // We need to document this somewhere, or it will be removed
-      // from the Pokédex as per b/151435721.
-      // Push to items database as using 'Rare Candy'
+      html += evo.html
+
       const itemEntry: ItemEntry = {
         item: 'Rare Candy',
         userId,
-        offeredPkmn: father.toLegacyString()!,
+        offeredPkmn: evo.parent.toLegacyString(),
         timestamp: FieldValue.serverTimestamp(),
       }
       await db.collection('items-history').add(itemEntry)
-      // Add to adventure log
-      try {
-        await db.runTransaction(async (transaction) => {
-          try {
-            transaction.update(userRef.collection('adventureLog').doc('itemHistory'), {
-              upToDate: true,
-              items: FieldValue.arrayUnion({
-                timestamp: Date.now(),
-                item: 'rarecandy',
-                target: father.toLegacyString()
-              } as ItemEntryAdventureLog)
-            })
-          } catch (e) {
-            console.warn('User does not have an adventure log')
-          }
-        })
-      } catch (e) {
-        console.warn('Cannot post to itemHistory AL (2)', e)
-      }
-    } else {
-      // This is a Pokémon that has evolved and needs to be logged
-      const itemEntry: ItemEntry = {
-        item: 'Rare Candy',
-        userId,
-        offeredPkmn: father.toLegacyString()!,
-        timestamp: Date.now() - DAY_S, // Throw back a day to avoid gate
-      }
-      await db.collection('items-history').add(itemEntry)
     }
-  }
+
+    await t.update(userRef, {
+      pokemon: user.pokemon
+    })
+  })
 
   if (!fatherDb.eggGroup || isPrivate && !motherDb.eggGroup) {
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
       const {items} = user.data()!
-      if (specials.itemConsumed) {
-        items[item]--
-      }
-      if (motherSpecials.itemConsumed) {
-        items[motherItem]--
+      for (const evo of evolutions) {
+        if (!evo.specials) continue
+        if (evo.specials.itemConsumed) {
+          items[evo.item]--
+        }
       }
       transaction.update(userRef, { items })
     })
     html += 'Your Pokémon quickly returned to you. It did not want to play with others.\n'
     return {
       html,
-      debug: {specials, ...(isPrivate ? {motherSpecials} : undefined)},
-      evolution: performEvolution,
+      debug: {evolutions},
     }
   }
 
@@ -480,7 +322,6 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       motherSpeciesId: mother.toLegacyString(),
       fatherSpeciesId: father.toLegacyString()!,
       userId,
-      evolution: performEvolution,
       timestamp: FieldValue.serverTimestamp(),
     }
     if (item) record.item = item
@@ -514,25 +355,28 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
       const {items} = user.data()!
-      if (specials.itemConsumed) {
-        items[item]--
-      }
-      if (motherSpecials.itemConsumed) {
-        items[motherItem]--
+      for (const evo of evolutions) {
+        if (!evo.specials) continue
+        if (evo.specials.itemConsumed) {
+          items[evo.item]--
+        }
       }
       transaction.update(userRef, { items })
     })
     return {
-      evolution: performEvolution,
-      debug: {specials, ...(isPrivate ? {motherSpecials} : undefined)},
+      debug: {evolutions},
       html: html + `Your Pokémon is doing well. It doesn't seem to like playing with the others though.`
     }
   }
-  // INJECT HERE
+
+  const specials = isPrivate ? evolutions[1].specials! : evolutions[0].specials!
+  const motherSpecials = isPrivate ? evolutions[0].specials : undefined
 
   const eggSpecies = generateEgg(
     mother.toLegacyString(), father.toLegacyString()!,
-    breedResult, specials, motherSpecials
+    breedResult,
+    specials,
+    motherSpecials,
   )
 
   if (!eggSpecies) {
@@ -540,17 +384,16 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
       const {items} = user.data()!
-      if (specials.itemConsumed) {
-        items[item]--
-      }
-      if (motherSpecials.itemConsumed) {
-        items[motherItem]--
+      for (const evo of evolutions) {
+        if (!evo.specials) continue
+        if (evo.specials.itemConsumed) {
+          items[evo.item]--
+        }
       }
       transaction.update(userRef, { items })
     })
     return {
-      debug: {specials, ...(isPrivate ? {motherSpecials} : undefined)},
-      evolution: performEvolution,
+      debug: {evolutions},
       html: html + 'Your Pokémon is doing well. It made a friend, but then they got into a fight.'
     }
   }
@@ -569,9 +412,11 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     if (specials.hatchTime) {
       egg.hatch = new Date().getTime() / 1000 + specials.hatchTime
       specials.eggConsumed = true
-      motherSpecials.eggConsumed = false
+      if (motherSpecials) {
+        motherSpecials.eggConsumed = false
+      }
     }
-    if (motherSpecials.hatchTime) {
+    if (motherSpecials && motherSpecials.hatchTime) {
       if (!specials.hatchTime || motherSpecials.hatchTime < specials.hatchTime) {
         egg.hatch = new Date().getTime() / 1000 + motherSpecials.hatchTime
         motherSpecials.eggConsumed = true
@@ -581,13 +426,15 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     if (specials.eggConsumed || specials.itemConsumed) {
       items[item]--
     }
-    if (motherSpecials.eggConsumed || motherSpecials.itemConsumed) {
-      items[motherItem]--
+    if (motherSpecials) {
+      if (motherSpecials.eggConsumed || motherSpecials.itemConsumed) {
+        items[motherItem]--
+      }
     }
     const badge = Badge.fromLegacy(egg.species)
 
     const eggCanBeShiny = canBeShiny(egg.species as BadgeId)
-    if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny.list) {
+    if (!specials.shiny && !motherSpecials?.shiny && eggCanBeShiny.list) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
       const encounterType = isPrivate ? 'daycare' : 'masuda'
       if (!isPrivate && eggCanBeShiny.club) {
@@ -601,7 +448,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       }
     }
 
-    if (specials.shiny || motherSpecials.shiny) {
+    if (specials.shiny || motherSpecials?.shiny) {
       badge.personality.shiny = true
     }
     egg.species = badge.toLegacyString()
@@ -622,7 +469,6 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     fatherSpeciesId: father.toLegacyString()!,
     userId,
     timestamp: FieldValue.serverTimestamp(),
-    evolution: performEvolution,
     eggProduced: egg.species
   }
   if (item) record.item = item
@@ -653,10 +499,10 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       specials,
       ...(isPrivate ? {motherSpecials} : undefined),
       babyProduced,
+      evolutions,
     },
     debugId: daycareId.id,
     egg,
-    evolved: performEvolution,
     html: html + 'Your Pokémon was playing and something amazing happened. An egg was found! ' +
       'We do not know how it got there, but you should probably hold onto it.'
   }

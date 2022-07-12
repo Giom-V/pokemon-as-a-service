@@ -1,5 +1,5 @@
 import { TeamsBadge, MATCH_REQS } from "../../shared/src/badge2"
-import { EggGroup, Type } from "../../shared/src/pokemon/types"
+import { EggGroup, PokemonDoc, Type } from "../../shared/src/pokemon/types"
 import { SHINY_LIST } from "../../shared/src/shiny"
 import { randomItem } from "./utils"
 import * as Club from '../../shared/src/breeding-club';
@@ -8,6 +8,13 @@ import * as P from '../../shared/src/type-pokemon'
 import { MoveId } from "../../shared/src/type-move";
 import { ItemId } from "../../shared/src/type-item";
 import { BadgeId } from '../../shared/src/pokemon/types';
+import { Pokemon } from "./battle/types";
+import { Badge } from "../../shared/src/badge3";
+import { LocationId } from "../../shared/src/type-location";
+import { Users } from "./db-types";
+import { Globe } from "../../shared/src/locations-list";
+import { useItem, UseItemOutput } from "../../shared/src/items-availablity";
+import spacetime from "spacetime";
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
 
@@ -131,6 +138,81 @@ export function getEggBase(eggBase: BadgeId | BadgeId[]): BadgeId {
     return randomItem(eggBase)
   }
   return eggBase
+}
+
+const RATIO = 0.25
+
+/**
+ * Whether a Pokémon evolves is dependent on its level, divided by a
+ * particular ratio. What should this ratio be?
+ *
+ * Bulbasaur evolves at level 16.
+ * We should have the odds of Bulbasaur evolving be 1/4, that is RATIO = 0.25
+ *
+ * Bulbasaur (16) - 1/4
+ * Caterpie (7)   - ~1/2
+ * Dragonair (55) - ~1/14
+ *
+ */
+function willEvolve(levelAt?: number): boolean {
+  if (!levelAt) return false
+  return Math.random() < (1/levelAt/RATIO)
+}
+
+export interface DayCareEvolution {
+  html: string
+  debug: any
+  parent: Badge
+  useItemOutput?: UseItemOutput
+  item: ItemId
+  specials?: ItemResponse
+}
+
+export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Doc): DayCareEvolution {
+  let res: DayCareEvolution = {
+    html: '',
+    parent,
+    debug: {},
+    item: heldItem,
+  }
+
+  const itemUsageSpecials = (() => {
+    if (daycareItems[heldItem]) return daycareItems[heldItem]!(parent.toLegacyString()!)
+    return {itemConsumed: false} // Default
+  })()
+  res.specials = itemUsageSpecials
+  const parentDb = Pkmn.get(parent.toLegacyString())!
+  if (itemUsageSpecials.levelMultiplier && parentDb.levelAt) {
+    parentDb.levelAt *= itemUsageSpecials.levelMultiplier
+  }
+  // If we have a Widget with our Bulbasaur
+  // Then using it:
+  //   Bulbasaur (16) - 1/4
+  //   Widget.levelMultipler - 0.5
+  //   Now, Bulbasaur (8) - 1/2
+  const performEvolution = willEvolve(parentDb.levelAt)
+  if (performEvolution && heldItem !== 'everstone') {
+    res.html += `Your ${parent.toLabel()} evolved!!\n`
+
+    // Use in-game loction
+    let loc = spacetime()
+    const userLocation = Globe[user.location ?? 'US-MTV']
+    const timezone = userLocation.timezone
+    loc = loc.goto(timezone)
+    const hours = loc.hour()
+
+    const evolution = useItem({
+      pokemon: user.pokemon || {},
+      hours,
+      item: 'rarecandy', // We already guarantee evo, so just go with it
+      items: user.items as any,
+      location: userLocation,
+      target: parent.toString(),
+      gyroZ: 0,
+    })
+    res.useItemOutput = evolution
+  }
+  return res
 }
 
 
