@@ -17,19 +17,20 @@ export interface Notification {
 }
 
 export function sendNotification(user: Users.Doc, details: Notification) {
+  if (!user.notifications) {
+    user.notifications = []
+  }
+  const dbNotification: S.Notification = {
+    msg: details.title,
+    link: details.link,
+    timestamp: Date.now(),
+    cat: details.category,
+  }
+  // Inline update of user.notifications.
+  // Still requires manual update on Firestore document.
+  user.notifications.push(dbNotification)
+
   if (user.fcm) {
-    if (!user.notifications) {
-      user.notifications = []
-    }
-    const dbNotification: S.Notification = {
-      msg: details.title,
-      link: details.link,
-      timestamp: Date.now(),
-      cat: details.category,
-    }
-    // Inline update of user.notifications.
-    // Still requires manual update on Firestore document.
-    user.notifications.push(dbNotification)
     return admin.messaging().sendToDevice(user.fcm, {
       notification: {
         title: details.title,
