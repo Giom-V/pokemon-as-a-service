@@ -8,6 +8,7 @@ import { LocationId } from "./type-location";
 import { TPokemon } from "./badge-inflate";
 import { MoveId } from "./type-move-meta";
 import { RecipeId } from "./type-recipes";
+import { VoyageId } from "./type-voyages";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -733,6 +734,18 @@ export namespace F {
       species: PokemonId
       move: MoveId
       item: ItemId
+    }
+  }
+
+  export namespace VoyageCreate {
+    export interface Req {
+      voyage: VoyageId
+    }
+
+    export interface Res {
+      voyage: VoyageId
+      /** Firestore ID: voyages/<docid> */
+      docId: string
     }
   }
 }

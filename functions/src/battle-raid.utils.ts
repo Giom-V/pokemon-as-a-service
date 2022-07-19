@@ -646,6 +646,77 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     ],
     mandateClaim: true,
   },
+  // 11-Star (Voyage Raids)
+  {
+    ...sharedSettings[11],
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 8.5
+      opponent.currentHp *= 8.5
+      opponent.attack *= 3
+      opponent.spAttack *= 3
+      opponent.defense *= 2.75
+      opponent.spDefense *= 2.75
+      opponent.speed *= 2
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.33) {
+        return 5
+      } else if (pct < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.33) {
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
+    pctLogs: [
+      [0.5, 'The opponent is growing tired but not finished. It is acting more aggressively!'],
+      [0.33, 'The opponent has become enraged. It is acting more assertive!'],
+    ],
+    mandateClaim: true,
+  },
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: PokemonId) => {

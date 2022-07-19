@@ -124,4 +124,12 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     cost: 2,
     prizes: potentialPrizes[10],
   },
+  // 11-Star (Voyage Raids)
+  {
+    eligible: () => false, // Users are preset and cannot change.
+    maxMembers: 4,
+    wishes: 0, // Cannot wish.
+    cost: 0, // Cannot join.
+    prizes: potentialPrizes[10], // Same as legendary raids
+  },
 ]

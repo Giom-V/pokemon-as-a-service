@@ -50,14 +50,14 @@ export interface Doc {
       ready: boolean
     }
   }
-  /** List of player IDs in raid */
+  /** List of player IDs in voyage */
   playerList: string[]
   /** Selected legs */
   legs: Leg[]
   /** When created */
   created: number
   state: State
-  /** Prizes at each leg */
+  /** Prizes at each leg. Everyone gets the same. */
   prizes: Prize[]
 }
 
@@ -268,10 +268,10 @@ export const Voyages: VoyageMap = {
       [P.Dialga, P.Palkia, P.Terrakion],
     ],
     unlocked: {
-      hints: [/*{
+      hints: [{
         completed: requireItem('tm-Rock Climb'),
         msg: 'Have a way to teach Pokémon to scale cliffsides.'
-      },*/ {
+      }, {
         completed: requireMove('Rock Climb', 1),
         msg: 'Have a Pokémon who can scale cliffsides.'
       }, {
@@ -338,10 +338,10 @@ export const Voyages: VoyageMap = {
     typePrimary: 'Steel', typeSecondary: ['Electric', 'Fighting'], scoreStat: 'defense',
     buckets: [0, 0, 0, 0],
     items: [
-      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', /*quickpowder */],
-      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
-      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
-      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', 'quickpowder'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', 'quickpowder'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', 'quickpowder'],
+      ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', 'quickpowder'],
     ],
     rareitems: [
       ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
@@ -372,10 +372,10 @@ export const Voyages: VoyageMap = {
       [P.Registeel, P.Cobalion],
     ],
     unlocked: {
-      hints: [/*{
+      hints: [{
         completed: requireItem('tm-Strength'),
         msg: 'Have a way to teach Pokémon to push boulders.'
-      }, */{
+      }, {
         completed: requireMove('Strength', 1),
         msg: 'Have a Pokémon who can push boulders.'
       }, {
@@ -392,8 +392,8 @@ export const Voyages: VoyageMap = {
     items: [
       ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
       ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
-      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone'],
-      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone', /* lightclay */],
+      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone', 'lightclay'],
+      ['tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'hardstone', 'lightclay'],
     ],
     rareitems: [
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
@@ -677,7 +677,7 @@ export const Voyages: VoyageMap = {
       Snow: [P.Fletchling],
       Sunny: [P.Ledyba],
       Thunderstorm: [P.Emolga],
-      Windy: [/* P.Noibat*/],
+      Windy: [P.Noibat],
     },
     bosses: [
       [P.Dragonite, P.Braviary, P.Jumpluff],
@@ -702,10 +702,10 @@ export const Voyages: VoyageMap = {
     typePrimary: 'Bug', typeSecondary: ['Poison', 'Grass'], scoreStat: 'speed',
     buckets: [0, 0, 0, 0],
     items: [
-      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb', /* bigroot */],
-      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
-      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
-      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot'],
+      [/* apricorn */ 'oran', 'sitrus', 'wood', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot'],
     ],
     rareitems: [
       ['balmmushroom', 'razorfang', 'leafstone'],
@@ -736,15 +736,15 @@ export const Voyages: VoyageMap = {
       [P.Raikou, P.Entei, P.Suicune, P.Virizion, P.Xerneas],
     ],
     unlocked: {
-      hints: [/*{
+      hints: [{
         completed: requireItem('tm-Cut'),
         msg: 'Have a way to teach Pokémon to illuminate the darkness.'
-      }, */{
+      }, {
         completed: requireMove('Cut', 1),
         msg: 'Have a Pokémon who can fell trees.'
       }, {
         completed: requirePotw([P.Raikou, P.Entei, P.Suicune]),
-        msg: 'Catch Pokémon who are beastly ressurections.'
+        msg: 'Catch Pokémon who are beastly resurrections.'
       }]
     }
   },

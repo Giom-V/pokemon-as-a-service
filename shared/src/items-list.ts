@@ -865,7 +865,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A small kit including scissors and a beauty manual.',
     buy: 0, sell: 5, battle: false, daycare: false,
   },
-  apricorn: Placeholder({label: 'Brown Apricorn'}),
+  apricorn: APRICORN('brown', 'smells old-fashioned'),
   blacktumblestone: Placeholder({label: 'Black Tumblestone'}),
   bugwort: Placeholder({label: 'Bugwort'}),
   cakelurebase: Placeholder({label: 'Cake-Lure Base'}),
@@ -874,7 +874,11 @@ const ITEMS_OTHER: ItemList = {
   direshroom: Placeholder({label: 'Direshroom'}),
   doppelbonnets: Placeholder({label: 'Doppel Bonnets'}),
   ironbarktongue: Placeholder({label: 'Iron Barktongue'}),
-  ironchunk: Placeholder({label: 'Iron Chunk'}),
+  ironchunk: {
+    label: 'Iron Chunk', category: 'items',
+    description: 'A hunk of metal that can be bent and shaped to your will.',
+    buy: 0, sell: 3, battle: false, daycare: false,
+  },
   kingsleaf: Placeholder({label: "King's Leef"}),
   medicinalleek: Placeholder({label: 'Medicinial Leek'}),
   pepupplant: Placeholder({label: 'Pep-Up Plant'}),
@@ -883,7 +887,11 @@ const ITEMS_OTHER: ItemList = {
   skytumblestone: Placeholder({label: 'Sky Tumblestone'}),
   sootfootroot: Placeholder({label: 'Sootfoot Root'}),
   swordcap: Placeholder({label: 'Swordcap'}),
-  tumblestone: Placeholder({label: 'Tumblestone'}),
+  tumblestone: {
+    label: 'Tumblestone', category: 'items',
+    description: 'A red stone that can be used in crafting.',
+    buy: 0, sell: 2, battle: false, daycare: false,
+  },
   vivichoke: Placeholder({label: 'Vivichoke'}),
   wood: Placeholder({label: 'Wood'}),
   blackaugurite: Placeholder({label: 'Black Augurite'}),
@@ -1971,7 +1979,10 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Rock Smash')]: genTm(103, 'Rock Smash', {
     buy: 20, sell: 10,
   }),
-  [TX('tm', 'Rock Climb')]: genTm(104, 'Rock Climb', {
+  [TX('tm', 'Whirlpool')]: genTm(104, 'Whirlpool', {
+    buy: 20, sell: 10,
+  }),
+  [TX('tm', 'Rock Climb')]: genTm(105, 'Rock Climb', {
     buy: 20, sell: 10,
   }),
 }
