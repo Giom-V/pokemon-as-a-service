@@ -201,16 +201,21 @@ export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Do
     loc = loc.goto(timezone)
     const hours = loc.hour()
 
-    const evolution = useItem({
-      pokemon: user.pokemon || {},
-      hours,
-      item: 'rarecandy', // We already guarantee evo, so just go with it
-      items: user.items as any,
-      location: userLocation,
-      target: parent.toString(),
-      gyroZ: 0,
-    })
-    res.useItemOutput = evolution
+    try {
+      const evolution = useItem({
+        pokemon: user.pokemon || {},
+        hours,
+        item: 'rarecandy', // We already guarantee evo, so just go with it
+        items: user.items as any,
+        location: userLocation,
+        target: parent.toString(),
+        gyroZ: 0,
+      })
+      res.useItemOutput = evolution
+    } catch (e) {
+      // For whatever reason, the evolution cannot occur
+      // useItemOutput remains undefined, so no evo happens.
+    }
   }
   return res
 }
