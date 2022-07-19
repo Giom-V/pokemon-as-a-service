@@ -73,7 +73,8 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete'
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { TagComponent } from './dialogs/tag/tag.component';
 import { EvolutionComponent } from './ui/evolution/evolution.component';
-import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.component'
+import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.component';
+import { PageCraftComponent } from './pages/page-craft/page-craft.component'
 
 @NgModule({
   declarations: [
@@ -130,6 +131,7 @@ import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.componen
     TagComponent,
     EvolutionComponent,
     PageSandboxComponent,
+    PageCraftComponent,
   ],
   imports: [
     BrowserModule,

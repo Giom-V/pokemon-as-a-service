@@ -240,7 +240,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
   // Mirror the same API as above.
   // Note that the client will need to handle the new `changeType` in a special way.
   return {
-    target: badge.toLegacyString(),
+    target: badge.toString(),
     transform: badge.toLegacyString(),
     species: badge.toString(),
     name1: badge.toLabel(),
@@ -486,10 +486,15 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
       }
       awardItem(user, c.item, c.count)
       res.craft.push({...c, total: user.items[c.item]!})
+      if (!user.itemsCrafted) {
+        user.itemsCrafted = c.count
+      } else {
+        user.itemsCrafted += c.count
+      }
     }
 
     // TODO: Add an 'itemsCrafted' field
-    t.update(userDoc.ref, { items: user.items })
+    t.update(userDoc.ref, { items: user.items, itemsCrafted: user.itemsCrafted })
 
     return res
   })

@@ -125,6 +125,7 @@ button[mat-icon-button] {
   background: transparent;
   transition: all 0.3s;
   height: 36px;
+  cursor: pointer;
 }
 
 button[mat-icon-button]:hover {

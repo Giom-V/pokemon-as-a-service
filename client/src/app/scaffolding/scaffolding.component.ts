@@ -39,6 +39,7 @@ interface Gate {
   bank: boolean
   eggs: boolean
   raids: boolean
+  craft: boolean
 }
 
 @Component({
@@ -68,6 +69,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     bank: false,
     eggs: false,
     raids: false,
+    craft: false,
   }
 
   get questLabel() {
@@ -123,6 +125,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.gate.bank = user.items['pokemonboxlink'] > 0
         this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
+        this.gate.craft = this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
 
         this.processBuddy(user)
       } else {

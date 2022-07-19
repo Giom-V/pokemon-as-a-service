@@ -2517,6 +2517,11 @@ const ITEMS_KEY: ItemList = {
     description: 'A bag to hold things you have foraged, and maybe more.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
+  craftingkit: {
+    label: 'Crafting Kit', category: 'key',
+    description: 'A hammer and some nails. With these things you can invent the universe.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',

@@ -5,6 +5,7 @@ import { PageBagComponent } from './pages/page-bag/page-bag.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
 import { PageBattleComponent } from './pages/page-battle/page-battle.component';
 import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
+import { PageCraftComponent } from './pages/page-craft/page-craft.component';
 import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
 import { PageDowseComponent } from './pages/page-dowse/page-dowse.component';
 import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
@@ -41,6 +42,7 @@ const routes: Routes = [
     {path: 'bag', component: PageBagComponent},
     {path: 'mart', component: PageMartComponent},
     {path: 'bazaar', component: PageBazaarComponent},
+    {path: 'craft', component: PageCraftComponent},
   ]},
   {path: 'multiplayer', children: [
     {path: 'battle', component: PageBattleComponent},

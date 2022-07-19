@@ -1,0 +1,12 @@
+dialog li {
+  display: block; 
+}
+
+dialog li sprite-item {
+  vertical-align: bottom; 
+}
+
+sprite-item.unavailable {
+  filter: grayscale(1);
+  opacity: 0.5;
+}

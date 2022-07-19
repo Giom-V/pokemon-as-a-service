@@ -197,6 +197,10 @@ export namespace Users {
      */
     moveTutors: number
     /**
+     * Count of items crafted.
+     */
+    itemsCrafted?: number
+    /**
      * A set of all safaris that have been unlocked.
      */
     friendSafari?: string

@@ -502,6 +502,22 @@ export const UnownReport: LegendaryQuest = {
   }]
 }
 
+export const CraftingKit: LegendaryQuest = {
+  hints: [{
+    completed: (r) => false,
+    msg: 'Please hold your Ponytas.'
+  }, {
+    completed: (r) => calculateNetWorth(r as unknown as Users.Doc) > 10_000,
+    msg: 'Collect a significant number of valuable items before using them for crafting.'
+  }, {
+    completed: (r) => r.researchCompleted > 100,
+    msg: 'Learn crafting from your elders. Complete more tasks for professors.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+    msg: 'Crafting was a skill honed long ago in the Hisui region, which is today known as Sinnoh.'
+  }]
+}
+
 export const Mewtwo: LegendaryQuest = {
   hints: [{
     completed: (r) => r.userJoinedDate <= oneWeekAgo,

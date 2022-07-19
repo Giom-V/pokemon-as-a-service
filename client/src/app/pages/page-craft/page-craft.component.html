@@ -1,0 +1,50 @@
+<mat-card>
+  With multiple items, you can turn them into one item. It's item-ception!
+</mat-card>
+
+<collapsible-card>
+  <span title>Available Recipes</span>
+  <small>Here is everything you can craft.</small>
+  <mat-spinner *ngIf="availableRecipes.length === 0"></mat-spinner>
+  <ul>
+    <button mat-icon-button *ngFor="let recipe of availableRecipes" (click)="openCraftingDialog(recipe.output)">
+      <sprite-item item="{{recipe.output}}"></sprite-item>
+    </button>
+  </ul>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Unavailable Recipes</span>
+  <small>By playing the game, you'll unlock more recipes.</small>
+  <mat-spinner *ngIf="unavailableRecipes.length === 0"></mat-spinner>
+  <ul>
+    <button mat-icon-button *ngFor="let recipe of unavailableRecipes" (click)="reportError(recipe.output)">
+      <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
+    </button>
+  </ul>
+</collapsible-card>
+
+<dialog #crafting>
+  <h2>Craft a {{selected?.output}}</h2>
+  <span>You will need:</span>
+  <ul *ngFor="let inp of selected?.input | keyvalue">
+    <li>
+      <sprite-item item="{{inp.key}}"></sprite-item> x{{inp.value * craftCount}}
+      ({{getInventoryCount(inp.key)}} in bag)
+    </li>
+  </ul>
+  <strong>Craft how many?</strong>
+  <input type="number" min="1" [(ngModel)]="craftCount" />
+  <br><br>
+  <button mat-button (click)="craft()" [disabled]="exec.craft || ineligible()">
+    Craft
+  </button>
+  <br><br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>
+
+<dialog #error>
+  {{errorMsg}}
+  <br><br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>

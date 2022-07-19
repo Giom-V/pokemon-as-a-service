@@ -72,6 +72,7 @@ export const use_item = items.use_item
 export const move_tutor = items.move_tutor
 export const move_deleter = items.move_deleter
 export const use_tmtr = items.use_tmtr
+export const craft_item = items.craft_item
 
 const location = require('./location')
 // Modifies `location` doc
