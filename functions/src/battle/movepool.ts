@@ -7845,6 +7845,13 @@ export const Movepool: Movepool = {
 // Copies of moves and special moves.
 Movepool['Double-Edge_Aerilate'] = {...Movepool['Double-Edge']}
 Movepool['Double-Edge_Aerilate'].type = 'Flying'
+Movepool['Hyper Voice_Pixelate'] = {...Movepool['Hyper Voice']}
+Movepool['Hyper Voice_Pixelate'].type = 'Fairy'
+Movepool['Body Slam_Refrigerate'] = {...Movepool['Body Slam']}
+Movepool['Body Slam_Refrigerate'].type = 'Ice'
+Movepool['Thunder Wave_Normalize'] = {...Movepool['Thunder Wave']}
+Movepool['Thunder Wave_Normalize'].type = 'Normal'
+// TODO: Galvanize moves for A-Golem
 // Fixed type.
 for (const t of types) {
   Movepool[`Hidden Power_${t}`] = {...Movepool['Hidden Power']}

@@ -998,6 +998,7 @@ export const unovaBuilder = {
       ['Poison Jab', 'Wide Guard'],
       ['Ice Punch', 'Focus Energy'],
       ['Zen Headbutt', 'Bide'],
+      ['Bulldoze', 'Double Team'],
     ],
   }),
   'potw-539': ensurePkmnBuilder({
@@ -1020,6 +1021,7 @@ export const unovaBuilder = {
       ['Low Sweep', 'Knock Off', 'Focus Energy'],
       ['Dual Chop', 'Quick Guard'],
       ['Zen Headbutt', 'Bide'],
+      ['Bulldoze', 'Double Team'],
     ],
   }),
   'potw-540': ensurePkmnBuilder({
@@ -2818,6 +2820,7 @@ export const unovaBuilder = {
       ['Fake Out', 'Wide Guard'],
       ['Knock Off', 'Taunt'],
       ['Throat Chop', 'Bulk Up'],
+      ['Rock Slide', 'Swords Dance'],
     ],
   }),
   'potw-620': ensurePkmnBuilder({
@@ -2840,6 +2843,7 @@ export const unovaBuilder = {
       ['Bounce', 'Wide Guard'],
       ['Knock Off', 'Taunt'],
       ['Throat Chop', 'Fake Out'],
+      ['Rock Slide', 'Swords Dance'],
     ],
   }),
   'potw-621': ensurePkmnBuilder({

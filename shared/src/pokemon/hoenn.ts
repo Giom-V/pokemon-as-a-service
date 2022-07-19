@@ -805,7 +805,7 @@ export const hoennBuilder = {
     shiny: 'WILD',
     mega: {
       attack: 85, defense: 65, spAttack: 165, spDefense: 135, speed: 100,
-      move: ['Psychic', 'Moonblast'],
+      move: ['Psychic', 'Hyper Voice_Pixelate'],
     },
   }),
   'potw-283': ensurePkmnBuilder({
@@ -1285,7 +1285,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Play Rough'],
       ['Iron Tail', 'Fake Tears'],
-      ['Zen Headbutt', 'Heal Bell'],
+      ['Zen Headbutt', 'Thunder Wave_Normalize'],
       ['Disarming Voice', 'Hyper Voice', 'Heal Bell'],
     ],
     shiny: 'WILD',
@@ -2159,7 +2159,7 @@ export const hoennBuilder = {
     shiny: 'WILD',
     mega: {
       type2: 'Fairy', attack: 110, defense: 110, spAttack: 110, spDefense: 105, speed: 80,
-      move: ['Dragon Pulse', 'Moonlight'],
+      move: ['Dragon Pulse', 'Hyper Voice_Pixelate'],
     }
   }),
   'potw-335': ensurePkmnBuilder({
@@ -2924,7 +2924,7 @@ export const hoennBuilder = {
     pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
-    move: ['Blizzard'],
+    move: ['Freeze-Dry'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Bide', 'Earthquake', 'Rollout', 
       'Shadow Ball', 'Icy Wind', 'Facade', 'Water Pulse', 'Ice Shard', 
@@ -3112,6 +3112,7 @@ export const hoennBuilder = {
       ['Earthquake'],
       ['Head Smash', 'Take Down', 'Amnesia'],
       ['Zen Headbutt', 'Yawn'],
+      ['Surf', 'Flail', 'Safeguard']
     ],
     shiny: 'WILD',
   }),  

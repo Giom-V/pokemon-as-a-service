@@ -531,6 +531,9 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Zap Cannon": { name: "Zap Cannon", type: 'Electric', attackKey: 'spAttack', power: 1.4, accuracy: 0.5, flavor: "The user unleashes a devastating burst of power. The target becomes paralyzed." },
    "Zen Headbutt": { name: "Zen Headbutt", type: 'Psychic', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user tackles the target in a meditative strike. The target might flinch." },
    "Double-Edge_Aerilate": { name: "Double-Edge", type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
+   "Hyper Voice_Pixelate": { name: "Hyper Voice", type: 'Fairy', attackKey: 'spAttack', power: 1.1, accuracy: 0.9, flavor: "The user creates a loud explosion of noise." },
+   "Body Slam_Refrigerate": { name: "Body Slam", type: 'Ice', attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "The target is crushed by the user. It may leave them paralyzed." },
+   "Thunder Wave_Normalize": { name: "Thunder Wave", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user emits a low-voltage electrical current that paralyzes the target." },
    "Hidden Power_Bug": { name: "Hidden Power", type: 'Bug', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
    "Hidden Power_Normal": { name: "Hidden Power", type: 'Normal', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
    "Hidden Power_Fighting": { name: "Hidden Power", type: 'Fighting', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
@@ -723,6 +726,7 @@ export const SupportMoves: MoveId[] = [
    "Wonder Room",
    "Work Up",
    "Yawn",
+   "Thunder Wave_Normalize",
 ]
 export type MoveId =
   "Acid" |
@@ -1246,6 +1250,9 @@ export type MoveId =
   "Zap Cannon" |
   "Zen Headbutt" |
   "Double-Edge_Aerilate" |
+  "Hyper Voice_Pixelate" |
+  "Body Slam_Refrigerate" |
+  "Thunder Wave_Normalize" |
   "Hidden Power_Bug" |
   "Hidden Power_Normal" |
   "Hidden Power_Fighting" |
