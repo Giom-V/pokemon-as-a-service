@@ -41,7 +41,7 @@
   </p>
   <button mat-button (click)="selectPkmn()">Select Pokémon</button>
   <button mat-button raised (click)="openItems()">Select Item</button>
-  <dialog-items #items></dialog-items>
+  <dialog-items #items [max]="maxItems"></dialog-items>
   <li *ngFor="let info of battleInfo">
     {{info}}
   </li>

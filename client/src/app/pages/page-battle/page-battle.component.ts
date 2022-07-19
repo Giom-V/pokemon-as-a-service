@@ -102,6 +102,11 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
     return this.paginator.pageIndex === this.tierLength
   }
 
+  get maxItems() {
+    const mult = this.isPractice ? 2 : 1
+    return BATTLE_TIERS[this.selectedTier].rules.slots * mult
+  }
+
   constructor(
     private firebase: FirebaseService,
     private location: LocationService,

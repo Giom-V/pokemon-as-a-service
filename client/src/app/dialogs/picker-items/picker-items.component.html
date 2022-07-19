@@ -28,6 +28,7 @@
   <br><br>
   <small *ngIf="multiuse">You can select the same item many times.</small>
   <small *ngIf="!multiuse">You can only select the same item once.</small>
+  <small *ngIf="max != 1000">&nbsp;Only {{max}} item(s) can be chosen.</small>
   <br>
   <button mat-button (click)="close()" *ngIf="!_selection.length">
     Cancel

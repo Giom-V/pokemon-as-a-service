@@ -318,7 +318,7 @@
     <span>Species Clause is <b>ON</b></span>
     <pokemon-dialog #pokemon></pokemon-dialog>
     <button mat-button raised (click)="openItems()">Select Item</button>
-    <dialog-items #items></dialog-items>
+    <dialog-items #items [multiuse]="false" [max]="1"></dialog-items>
     <li *ngFor="let info of battleInfo">
       {{info}}
     </li>

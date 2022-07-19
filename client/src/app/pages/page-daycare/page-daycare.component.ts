@@ -27,6 +27,10 @@ export class PageDaycareComponent implements AfterViewInit {
     send: false
   }
 
+  get maxItems() {
+    return this.isPrivate ? 2 : 1
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar

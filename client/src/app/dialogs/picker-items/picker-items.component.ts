@@ -33,6 +33,7 @@ type Event = 'CLOSE'
 })
 export class DialogItemsComponent implements OnInit {
   @Input('multiuse') multiuse = true
+  @Input('max') max: number = 1000 // means no max
   @ViewChild('dialog') dialog?: ElementRef
   itemMap?: Users.Items
   search?: string
@@ -159,7 +160,7 @@ export class DialogItemsComponent implements OnInit {
     if (isSelected > -1 && this.multiuse === false) {
       // In single-use mode, clicking on the same item de-selects it.
       this._selection.splice(isSelected, 1)
-    } else {
+    } else if (this._selection.length < this.max) {
       this._selection.push({item, index})
     }
     this.selection.next(this._selection.map(v => v.item))

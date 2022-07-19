@@ -21,7 +21,7 @@
   <br>
   Include an item. Some items will have specific reactions to a Pokémon!<br>
   <button mat-button raised (click)="openItems()">Select Item</button>
-  <dialog-items #items></dialog-items>
+  <dialog-items #items [max]="maxItems"></dialog-items>
   
   <mat-slide-toggle [(ngModel)]="isPrivate">Private</mat-slide-toggle>
   <br>
