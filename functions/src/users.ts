@@ -450,7 +450,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
       const user = await transaction.get<Users.Doc>(userDoc.ref)
       const {ldap, hiddenItemsFound} = user.data()
       const getShinyCharm = (() => {
-        for (let i = 1; i <= 5; i++) {
+        for (let i = 1; i <= 6; i++) { // Up to Kalos
           const {key, total} = regions[i]
           if (pokedex[key] !== total) return false
         }

@@ -918,6 +918,15 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'potw-shiny-unova',
   }],
 }, {
+  badge: 'potw-shiny-kalos',
+  title: `Sycamore's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[6]),
+  hints: [{
+    description: 'Professor Sycamore wants you to find all the rare Pokémon in Kalos',
+    count: regions[6].total,
+    sprite: 'potw-shiny-kalos',
+  }],
+}, {
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',
   condition: ({currentBadges}) => {
