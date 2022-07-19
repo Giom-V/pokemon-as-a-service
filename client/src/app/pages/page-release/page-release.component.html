@@ -33,6 +33,9 @@
     <button mat-button (click)="close()">Cancel</button>
     <button mat-button (click)="release()">Confirm Release</button>
   </div>
+  <div *ngIf="dialogState === 'intermediate'">
+    <sprite-item item="pokeball" class="animate"></sprite-item>
+  </div>
   <div *ngIf="dialogState === 'after'">
     You said farewell to your Pokémon.
     <br>
@@ -47,8 +50,8 @@
     <div *ngIf="res.ultraball">
       <sprite-item item="ultraball"></sprite-item> x{{res.ultraball}}
     </div>
+    <button mat-button (click)="close()">
+      Cheers
+    </button>
   </div>
-  <button  *ngIf="dialogState === 'after'" mat-button (click)="close()">
-    Cheers
-  </button>
 </dialog>

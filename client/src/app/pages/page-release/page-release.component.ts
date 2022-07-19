@@ -18,7 +18,7 @@ export class PageReleaseComponent implements AfterViewInit {
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('picker') picker?: PickerPokemonComponent
   selection: PokemonId[] = []
-  dialogState: 'before' | 'after' = 'before'
+  dialogState: 'before' | 'after' | 'intermediate' = 'before'
   releaseSpecies: number = 0
   releaseShiny: number = 0
   releaseShinyVar: number = 0
@@ -80,6 +80,7 @@ export class PageReleaseComponent implements AfterViewInit {
 
   async release() {
     try {
+      this.dialogState = 'intermediate'
       const res = await this.firebase.exec<F.Release.Req, F.Release.Res>('release', {
         operations: this.selection.map(pkmn => ([pkmn, 1]))
       })
