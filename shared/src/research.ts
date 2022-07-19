@@ -11,9 +11,10 @@ import {regions} from './pokedex'
 import { ItemId } from "./items-list";
 import { BadgeId, Type } from "./pokemon/types";
 import { TeamsBadge } from "./badge2";
-import { getTides, getTidesByLocation, Location, timeOfDay } from './locations-list';
+import { getTidesByLocation, Location, timeOfDay } from './locations-list';
+import { weekly } from './weekly';
 
-export type ResearchOrigin = 'gen3' | 'gen4' | 'gen5' | 'gen6' | 'gen7' |
+export type ResearchOrigin = 'gen2' | 'gen3' | 'gen4' | 'gen5' | 'gen6' | 'gen7' |
   'gen8' | 'gen8-pla'
 
 export interface ResearchParams {
@@ -606,6 +607,24 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
       return pkmn.type1 === 'Ghost' || pkmn.type2 === 'Ghost'
     }
   },
+  POTW: {
+    title: (() => {
+      // Yes, if you don't complete this task within the week it will change
+      // the message and be a little confusing. C'est la vie.
+      return `Catch a ${new TeamsBadge(weekly).toLabel()}`
+    })(),
+    steps: 1,
+    icon: Sprite.item('expcandym'),
+    prize: ['expcandym'],
+    level: LEVEL.L2,
+    active: true,
+    origin: 'gen2',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return simple === weekly
+    }
+  }
 }
 
 export const QUEST_TYPE: Record<string, ResearchQuest> = {

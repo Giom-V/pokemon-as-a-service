@@ -1,18 +1,19 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { ItemId } from '../../shared/src/type-item';
+import { weeklyId } from '../../shared/src/weekly';
 
-export const GROUP_BADGE_ID = 204
+export const GROUP_BADGE_ID = weeklyId
 
 export const MAIL_BADGES = {
-  'potw-201': 'Unown',
   'potw-202': 'Wobbuffet',
   'potw-203': 'Girafarig',
   'potw-204': 'Pineco',
+  'potw-205': 'Forretress',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Psyshock',
-  tr: 'tr-Confide',
+  tm: 'tm-Freeze-Dry',
+  tr: 'tr-Venom Drench',
 }
 
 export const adminIds = [
