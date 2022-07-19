@@ -264,7 +264,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       // Check for random hidden items
       let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
       let holdItemQuantity = 1
-      if (Math.random() < HOLD_ITEM_POKEBALL) {
+      if (!holdItem && Math.random() < HOLD_ITEM_POKEBALL) {
         // Pickup a Poké Ball
         holdItem = 'pokeball'
       }
@@ -782,7 +782,8 @@ export const tag_manage = functions.https.onCall(async (data: F.TagManage.Req, c
 
     if (action === 'PUSH') {
       tags.forEach(tag => {
-        if (tag === undefined || tag === '') {
+        const sanitizedTag = tag.trim()
+        if (sanitizedTag === undefined || sanitizedTag === '') {
           throw new functions.https.HttpsError('failed-precondition',
             `Cannot set custom tag ${tag}`)
         }
@@ -794,7 +795,8 @@ export const tag_manage = functions.https.onCall(async (data: F.TagManage.Req, c
           'No index was provided to update')
       }
       for (let i = 0; i < tags.length; i++) {
-        if (tags[i] === undefined || tags[i] === '') {
+        const sanitizedTag = tag[i].trim()
+        if (sanitizedTag === undefined || sanitizedTag === '') {
           throw new functions.https.HttpsError('failed-precondition',
             `Cannot set custom tag ${i + index} to ${tags[i]}`)
         }
