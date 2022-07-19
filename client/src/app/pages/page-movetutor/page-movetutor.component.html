@@ -24,6 +24,9 @@
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>
 
 <dialog #dialog>
+  <sprite-pokemon badge="{{selection}}" *ngIf="!exec.confirm"></sprite-pokemon>
+  <sprite-evolution #evo [from]="selection" *ngIf="exec.confirm"></sprite-evolution>
+  <br>
   Teach moves to {{selectionLabel}}?
 
   <table>

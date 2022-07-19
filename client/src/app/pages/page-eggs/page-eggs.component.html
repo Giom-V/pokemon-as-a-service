@@ -21,10 +21,12 @@
 </collapsible-card>
 
 <dialog #dialog>
-  <div *ngIf="hatchStatus === 'before'">
+  <div *ngIf="hatchStatus === 'before'" class="center">
+    <img class="hatching animate" src="{{defaultSprite}}" />
+    <br>
     The egg is hatching...
   </div>
-  <div *ngIf="hatchStatus === 'after'">
+  <div *ngIf="hatchStatus === 'after'" class="center">
     <sprite-pokemon badge="{{hatchSpecies}}" [dialog]="true"></sprite-pokemon>
     <br><br>
     Your egg hatched into {{hatchLabel}}!

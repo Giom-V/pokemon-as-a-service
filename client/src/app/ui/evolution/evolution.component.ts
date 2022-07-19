@@ -1,7 +1,5 @@
-import { AfterViewInit, Component, ElementRef, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
-import { pkmn, pkmnBadge } from '../../../../../shared/src/sprites';
-import { SpritePokemonComponent } from '../sprite-pokemon/sprite-pokemon.component';
 
 @Component({
   selector: 'sprite-evolution',
@@ -18,7 +16,7 @@ export class EvolutionComponent implements AfterViewInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log('chages', changes)
-    if (changes['to'].currentValue) {
+    if (changes['to']?.currentValue) {
       this.finishEvolution()
     }
   }

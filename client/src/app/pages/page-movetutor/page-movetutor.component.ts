@@ -13,6 +13,7 @@ import { ItemId } from '../../../../../shared/src/type-item';
 import {getEligiblePokemonForMove, getVariantForMove} from '../../../../../shared/src/items-availablity'
 import { MoveId } from '../../../../../shared/src/type-move-meta';
 import { F } from '../../../../../shared/src/server-types';
+import { EvolutionComponent } from 'src/app/ui/evolution/evolution.component';
 
 enum Mode {
   TM = 1,
@@ -27,6 +28,7 @@ enum Mode {
 export class PageMovetutorComponent implements AfterViewInit {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
+  @ViewChild('evo') evo: EvolutionComponent
   tms?: ItemId[] = []
   heartScales: number = -1
   selection?: PokemonId
@@ -110,22 +112,26 @@ export class PageMovetutorComponent implements AfterViewInit {
   async confirm() {
     this.exec.confirm = true
     window.requestAnimationFrame(async () => {
-      try { 
-        if (this.mode === Mode.Tutor3) {
-          await this.firebase.exec<F.MoveTutor.Req, F.MoveTutor.Res>('move_tutor', { species: this.selection, tutorId: 3 })
-          this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
-        } else if (this.mode === Mode.TM) {
-          await this.firebase.exec<F.UseTmTr.Req, F.UseTmTr.Res>('use_tmtr', { species: this.selection, item: this.tm })
-          this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
+      setTimeout(async () => {
+        this.evo.to = this.selection
+        this.evo.finishEvolution()
+        try { 
+          if (this.mode === Mode.Tutor3) {
+            await this.firebase.exec<F.MoveTutor.Req, F.MoveTutor.Res>('move_tutor', { species: this.selection, tutorId: 3 })
+            this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
+          } else if (this.mode === Mode.TM) {
+            await this.firebase.exec<F.UseTmTr.Req, F.UseTmTr.Res>('use_tmtr', { species: this.selection, item: this.tm })
+            this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
+          }
+          this.firebase.refreshUser()
+        } catch (e: any) {
+          this.snackbar.open(e.message, '', {duration: 3000})
+        } finally {
+          this.exec.confirm = false
+          this.pokemon.reset()
+          this.close()
         }
-        this.firebase.refreshUser()
-      } catch (e: any) {
-        this.snackbar.open(e.message, '', {duration: 3000})
-      } finally {
-        this.exec.confirm = false
-        this.pokemon.reset()
-        this.close()
-      }
+      }, 1100) // Need a brief delay to trigger animation correctly
     })
   }
 }

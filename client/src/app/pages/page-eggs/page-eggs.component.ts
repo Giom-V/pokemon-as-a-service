@@ -29,6 +29,10 @@ export class PageEggsComponent implements OnInit {
   hatchLabel: string = ''
   hatchStatus: 'before' | 'after' = 'before'
 
+  // Spriting
+  // Note: This will not be entirely correct in the case of Manaphy, but that's not too bad.
+  defaultSprite = Sprite.egg('potw-001')
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,

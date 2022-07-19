@@ -4,6 +4,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
+import { EvolutionComponent } from 'src/app/ui/evolution/evolution.component';
 import { Badge } from '../../../../../shared/src/badge3';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -17,6 +18,7 @@ import { F } from '../../../../../shared/src/server-types';
 export class PageMovedeleterComponent implements AfterViewInit {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
+  @ViewChild('evo') evo: EvolutionComponent
   selection?: PokemonId
   selectionLabel?: string
   currentMoves?: string[]
@@ -60,17 +62,21 @@ export class PageMovedeleterComponent implements AfterViewInit {
   async confirm() {
     this.exec.confirm = true
     window.requestAnimationFrame(async () => {
-      try { 
-        await this.firebase.exec<F.MoveDeleter.Req, F.MoveDeleter.Res>('move_deleter', { species: this.selection })
-        this.snackbar.open(`${this.selectionLabel} has lost its novel moves.`, '', {duration: 3000})
-        this.firebase.refreshUser()
-      } catch (e: any) {
-        this.snackbar.open(e.message, '', {duration: 3000})
-      } finally {
-        this.exec.confirm = false
-        this.pokemon.reset()
-        this.close()
-      }
+      setTimeout(async () => {
+        this.evo.to = this.selection
+        this.evo.finishEvolution()
+        try {
+          await this.firebase.exec<F.MoveDeleter.Req, F.MoveDeleter.Res>('move_deleter', { species: this.selection })
+          this.snackbar.open(`${this.selectionLabel} has lost its novel moves.`, '', {duration: 3000})
+          this.firebase.refreshUser()
+        } catch (e: any) {
+          this.snackbar.open(e.message, '', {duration: 3000})
+        } finally {
+          this.exec.confirm = false
+          this.pokemon.reset()
+          this.close()
+        }
+      }, 1100) // Need a brief delay to trigger animation correctly
     })
   }
 }
