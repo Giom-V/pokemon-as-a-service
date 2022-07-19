@@ -316,21 +316,24 @@ const PlatinumCupPrizeList: PrizeList = [{
 }, {
   wins: Prizes.winTier(4),
   items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
-    ...Prizes.TYPE_DPPT_HOLD],
+    ...Prizes.TYPE_DPPT_HOLD,
+    'lustrousorb', 'adamantorb'],
 }, {
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
-    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY],
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
+    'lustrousorb', 'adamantorb'],
 }, {
   wins: Prizes.winTier(6),
   items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_PINCH_BERRY],
+    ...Prizes.TYPE_PINCH_BERRY, 'lustrousorb', 'adamantorb'],
 }, {
   wins: Prizes.winTier(7),
   items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS],
+    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS,
+    'lustrousorb', 'adamantorb'],
 }, {
   wins: Prizes.winTier(8),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
