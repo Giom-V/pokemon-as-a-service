@@ -238,6 +238,16 @@ export class PageBagComponent implements OnInit {
   async useDirect(itemId: ItemId) {
     try {
       this.snackbar.open('Using item directly', '', {duration: 3000})
+      this.itemUse = {
+        target: undefined,
+        changeType: undefined,
+        species: undefined,
+        transform: undefined,
+        name2: undefined,
+        html: undefined,
+      }
+      this.dialog.nativeElement!.showModal()
+
       const res = await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_item', {
         item: itemId,
         hours: new Date().getHours(),

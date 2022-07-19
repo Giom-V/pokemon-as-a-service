@@ -218,14 +218,14 @@
   <span *ngIf="!itemUse?.species">
     Something is happening to your Pokémon...
   </span>
-  <span *ngIf="action !== 'RESTORED' && itemUse?.species">
+  <span *ngIf="action !== 'restored' && itemUse?.species">
     Congratulations! Your {{itemUse?.name1}} has {{action}} into {{itemUse?.name2}}!
   </span>
-  <span *ngIf="action === 'RESTORED' && itemUse?.species">
+  <span *ngIf="action === 'restored' && itemUse?.species">
     Well, what do you know? You have restored a {{itemUse?.name1}}.
   </span>
   <br>
   <sprite-evolution [from]="itemUse?.target" [to]="itemUse?.species"></sprite-evolution>
-  <br>
+  <br><br>
   <button mat-button (click)="close()" [disabled]="!itemUse?.species">Cool Beans</button>
 </dialog>
