@@ -187,6 +187,10 @@ export namespace Users {
      */
     moveTutors: FirebaseFirestore.FieldValue | number
     /**
+     * Count of items crafted.
+     */
+    itemsCrafted?: number
+    /**
      * A 5-item reverse queue to store recent places traveled.
      * This is used for Souvenirs, so will be updated in the catch function.
      */

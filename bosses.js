@@ -1133,6 +1133,22 @@ const bosses = [
     Potw(P.Pachirisu, {var:4}),
     Potw(P.Wailord, {var:4}),
     Potw(P.Tentacruel, {var:2}),
+    Potw(P.Probopass, {var:1}),
+    Potw(P.Sawk, {var:4}),
+    Potw(P.Hariyama, {var:2}),
+    Potw(P.Throh, {var:4}),
+    Potw(P.Swoobat, {var:1}),
+    Potw(P.Staraptor, {var:1}),
+    Potw(P.Relicanth, {var:4}),
+    Potw(P.Kingdra, {var:1}),
+    Potw(P.Marowak, {var:4}),
+    Potw(P.Krookodile, {var:1}),
+    Potw(P.Mienshao, {var:4}),
+    Potw(P.Lanturn, {var:2}),
+    Potw(P.Pinsir, {var:3}),
+    Potw(P.Heracross, {var:2}),
+    Potw(P.Kangaskhan, {var:4}),
+    Potw(P.Ampharos, {var:1}),
   ]
 ]
 
