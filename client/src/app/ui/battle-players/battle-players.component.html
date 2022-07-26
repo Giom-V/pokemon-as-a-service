@@ -1,0 +1,24 @@
+<table>
+  <tr>
+    <td>
+      <div *ngFor="let specie of players; index as i">
+        <hp-bar [hp]="playerHps[i]"></hp-bar>
+        <br>
+        <sprite-pokemon badge="{{specie}}"></sprite-pokemon>
+      </div>
+      <div *ngFor="let ball of playerPokeballs">
+        <sprite-item item="{{ball}}"></sprite-item>
+      </div>
+    </td>
+    <td class="right">
+      <div *ngFor="let specie of opponents; index as i">
+        <hp-bar [hp]="opponentHps[i]"></hp-bar>
+        <br>
+        <sprite-pokemon badge="{{specie}}"></sprite-pokemon>
+      </div>
+      <div *ngFor="let ball of opponentPokeballs">
+        <sprite-item item="{{ball}}"></sprite-item>
+      </div>
+    </td>
+  </tr>
+</table>

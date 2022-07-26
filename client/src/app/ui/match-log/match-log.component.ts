@@ -22,8 +22,8 @@ export class MatchLogComponent implements OnChanges, AfterViewInit {
   constructor() { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.logs = this.log.split('==========')
-    if (this.logs[0] === '') {
+    this.logs = this.log?.split('==========')
+    if (this.logs && this.logs[0] === '') {
       this.logs.splice(0, 1)
     }
   }
