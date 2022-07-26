@@ -1,0 +1,211 @@
+.mine {
+  background-color: #999;
+  border: solid 1px red;
+}
+
+.completed-boss {
+  opacity: 1;
+  cursor: initial;
+  width: 120px;
+  margin-top: 12px;
+  margin-left: 8px;
+  image-rendering: pixelated;
+}
+
+@media (min-width: 800px) {
+  .completed-boss {
+    margin-left: calc(50vw - 64px - 248px);
+  }
+}
+
+.secret.small {
+  width: 14pt;
+  margin-top: 0px;
+  margin-left: 0px;
+}
+
+.raidPlayer {
+  width: 40px;
+  display: inline-grid;
+  padding: 4px;
+}
+
+#match-prize {
+  margin-left: 24px;
+}
+
+#match-prize, #match-boss {
+  display: inline-block;
+}
+
+div.resultmsg {
+  opacity: 0;
+  animation: fadein 0.5s 1 linear;
+  animation-delay: 4s;
+  animation-fill-mode: forwards;
+}
+
+div#match-prize {
+  opacity: 0;
+  animation: fadein 0.5s 1 linear;
+  animation-delay: 5s;
+  animation-fill-mode: forwards;
+}
+
+.prize {
+  opacity: 0;
+  animation: fadein 0.5s 1 linear;
+  animation-fill-mode: forwards;
+  animation-delay: 6s;
+}
+
+.prize.n0 {
+  animation-delay: 5s;
+}
+
+.prize.n1 {
+  animation-delay: 5.2s;
+}
+
+.prize.n2 {
+  animation-delay: 5.4s;
+}
+
+.prize.n3 {
+  animation-delay: 5.6s;
+}
+
+.prize.n4 {
+  animation-delay: 5.8s;
+}
+
+.prize.n5 {
+  animation-delay: 6s;
+}
+
+sprite-pokemon.battler {
+  filter: contrast(0);
+  animation: recontrast 0.5s 1 linear;
+  animation-fill-mode: forwards;
+}
+
+sprite-pokemon.battler.n0 {
+  animation-delay: 0.9s;
+}
+
+sprite-pokemon.battler.n1 {
+  animation-delay: 0.95s;
+}
+
+sprite-pokemon.battler.n2 {
+  animation-delay: 1s;
+}
+
+sprite-pokemon.battler.n3 {
+  animation-delay: 1.05s;
+}
+
+sprite-pokemon.battler.n4 {
+  animation-delay: 1.10s;
+}
+
+sprite-pokemon.battler.n5 {
+  animation-delay: 1.15s;
+}
+
+sprite-pokemon.battler.n6 {
+  animation-delay: 1.2s;
+}
+
+sprite-pokemon.battler.n7 {
+  animation-delay: 1.25s;
+}
+
+sprite-pokemon.battler.n8 {
+  animation-delay: 1.3s;
+}
+
+sprite-pokemon.battler.n9 {
+  animation-delay: 1.35s;
+}
+
+sprite-pokemon.battler.n10 {
+  animation-delay: 1.4s;
+}
+
+sprite-pokemon.battler.n11 {
+  animation-delay: 1.45s;
+}
+
+sprite-pokemon.battler.n12 {
+  animation-delay: 1.5s;
+}
+
+sprite-pokemon.battler.n13 {
+  animation-delay: 1.55s;
+}
+
+sprite-pokemon.battler.n14 {
+  animation-delay: 1.6s;
+}
+
+sprite-pokemon.battler.n15 {
+  animation-delay: 1.65s;
+}
+
+sprite-pokemon.battler.n16 {
+  animation-delay: 1.7s;
+}
+
+sprite-pokemon.battler.n17 {
+  animation-delay: 1.75s;
+}
+
+sprite-pokemon.battler.n18 {
+  animation-delay: 1.8s;
+}
+
+sprite-pokemon.battler.n19 {
+  animation-delay: 1.85s;
+}
+
+sprite-pokemon.battler.n20 {
+  animation-delay: 1.9s;
+}
+
+sprite-pokemon.battler.n21 {
+  animation-delay: 1.93s;
+}
+
+sprite-pokemon.battler.n22 {
+  animation-delay: 1.96s;
+}
+
+sprite-pokemon.battler.n23 {
+  animation-delay: 1.99s;
+}
+
+sprite-pokemon.completed-boss {
+  filter: contrast(0);
+  animation: recontrast 1s 1 linear;
+  animation-delay: 2s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadein {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes recontrast {
+  0% {
+    filter: contrast(0);
+  }
+  100% {
+    filter: contrast(1);
+  }
+}

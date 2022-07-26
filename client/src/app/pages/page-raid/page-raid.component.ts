@@ -12,6 +12,7 @@ import { ITEMS } from '../../../../../shared/src/items-list';
 import { BATTLE_TIERS } from '../../../../../shared/src/battle-tiers';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
+import { BattleRaidComponent } from 'src/app/ui/battle-raid/battle-raid.component';
 import { Users } from '../../../../../shared/src/server-types';
 import { ItemId } from '../../../../../shared/src/type-item';
 import { getAvailableBosses } from '../../../../../shared/src/raid-bosses';
@@ -75,6 +76,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   @ViewChild('items') items?: DialogItemsComponent
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
   @ViewChild('voter') voter?: PokemonDatalistComponent
+  @ViewChild('battleui') battleUi?: BattleRaidComponent
   raidFull = false
   raidBadId = false
   raid?: Raid
@@ -357,7 +359,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
 
         if (data.prizes) {
           this.prizes = data.prizes[uid]
-          if (this.prizes.filter(p => p.startsWith('Prize allocation failed')).length) {
+          if (this.prizes && this.prizes.filter(p => p.startsWith('Prize allocation failed')).length) {
             this.needClaim = true
           } else {
             this.needClaim = false
@@ -365,6 +367,17 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         } else {
           this.prizes = undefined
         }
+        // Here we post our UI updates
+        window.requestAnimationFrame(() => {
+          this.battleUi.playerArray = this.playerArray
+          this.battleUi.raid  = this.raid
+          this.battleUi.prizes  = this.prizes
+          this.battleUi.needClaim = this.needClaim
+          this.battleUi.boss  = this.boss
+          this.battleUi.bossHp  = this.bossHp
+          this.battleUi.notInRaid  = this.notInRaid
+          console.debug('Posted battle UI')
+        })
       } else if (data.state === 2) {
         console.warn('Raid already in progress')
       } else if (data.state === 3) {

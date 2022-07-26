@@ -74,7 +74,9 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { TagComponent } from './dialogs/tag/tag.component';
 import { EvolutionComponent } from './ui/evolution/evolution.component';
 import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.component';
-import { PageCraftComponent } from './pages/page-craft/page-craft.component'
+import { PageCraftComponent } from './pages/page-craft/page-craft.component';
+import { BattlePlayersComponent } from './ui/battle-players/battle-players.component';
+import { BattleRaidComponent } from './ui/battle-raid/battle-raid.component'
 
 @NgModule({
   declarations: [
@@ -132,6 +134,8 @@ import { PageCraftComponent } from './pages/page-craft/page-craft.component'
     EvolutionComponent,
     PageSandboxComponent,
     PageCraftComponent,
+    BattlePlayersComponent,
+    BattleRaidComponent,
   ],
   imports: [
     BrowserModule,
