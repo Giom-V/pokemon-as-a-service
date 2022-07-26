@@ -1538,6 +1538,7 @@ export const unovaBuilder = {
       ['Sky Attack', 'Synchronoise', 'Shadow Ball', 'Telekinesis'],
       ['Stored Power', 'Energy Ball', 'Calm Mind'],
       ['Heat Wave', 'Hypnosis'],
+      ['Air Cutter', 'Dazzling Gleam', 'Roost'],
     ],
   }),
   'potw-562': ensurePkmnBuilder({
@@ -2126,7 +2127,7 @@ export const unovaBuilder = {
       ['Iron Tail', 'Charge'],
       ['Nuzzle', 'Knock Off', 'Ion Deluge'],
       ['Signal Beam', 'Tailwind'],
-      /// roost
+      ['Discharge', 'Hidden Power_Water', 'Roost'],
     ],
   }),
   'potw-588': ensurePkmnBuilder({
@@ -2888,6 +2889,7 @@ export const unovaBuilder = {
       ['Hammer Arm', 'Iron Defense'],
       ['Phantom Force', 'Thunder Punch', 'Gravity'],
       ['Ice Punch', 'Telekinesis'],
+      ['Magnitude', 'Rock Slide', 'Safeguard'],
     ],
   }),
   'potw-623': ensurePkmnBuilder({
@@ -2911,6 +2913,7 @@ export const unovaBuilder = {
       ['Hammer Arm', 'Iron Defense'],
       ['Phantom Force', 'Thunder Punch', 'Gravity'],
       ['Ice Punch', 'Telekinesis'],
+      ['Earthquake', 'Rock Slide', 'Safeguard'],
     ],
   }),
   'potw-624': ensurePkmnBuilder({

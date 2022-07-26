@@ -1701,6 +1701,7 @@ export const sinnohBuilder = {
       ['Thunder Fang', 'Sandstorm'],
       ['Ice Fang', 'Yawn'],
       ['Iron Head', 'Confide'],
+      ['Magnitude', 'Rock Slide', 'Sand Attack'],
     ],
   }),
   'potw-450': ensurePkmnBuilder({
@@ -1723,6 +1724,7 @@ export const sinnohBuilder = {
       ['Thunder Fang', 'Sandstorm'],
       ['Ice Fang', 'Yawn'],
       ['Iron Head', 'Confide'],
+      ['Earthquake', 'Rock Slide', 'Double Team'],
     ],
   }),
   'potw-451': ensurePkmnBuilder({
