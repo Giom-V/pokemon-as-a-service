@@ -655,7 +655,9 @@ export const about_info = functions.https.onCall(async (data, context) => {
     },
     contact: {
       email: 'felker+pokemonoftheweek@google.com',
-      label: 'Googler Nick'
+      label: 'Googler Nick',
+      chatmisc: 'https://mail.google.com/chat/u/0/#chat/space/AAAAY8kfga8',
+      chatraid: 'https://mail.google.com/chat/u/0/#chat/space/AAAA9pHq-00',
     },
     guide: {
       url: 'https://sites.google.com/corp/google.com/pokemon-lets-google/'

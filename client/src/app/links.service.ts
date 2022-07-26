@@ -12,6 +12,8 @@ export class LinksService {
   contact?: {
     email: string
     label: string
+    chatmisc: string
+    chatraid: string
   }
   guide?: {
     url: string
