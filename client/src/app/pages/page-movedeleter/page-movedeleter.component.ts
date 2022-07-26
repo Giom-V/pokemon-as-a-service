@@ -1,6 +1,6 @@
 import { ElementRef } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
@@ -15,7 +15,7 @@ import { F } from '../../../../../shared/src/server-types';
   templateUrl: './page-movedeleter.component.html',
   styleUrls: ['./page-movedeleter.component.css']
 })
-export class PageMovedeleterComponent implements AfterViewInit {
+export class PageMovedeleterComponent implements AfterViewInit, OnDestroy {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   @ViewChild('evo') evo: EvolutionComponent
@@ -26,6 +26,7 @@ export class PageMovedeleterComponent implements AfterViewInit {
   exec = {
     confirm: false
   }
+  firebaseListener: any
 
   constructor(
     private firebase: FirebaseService,
@@ -33,7 +34,7 @@ export class PageMovedeleterComponent implements AfterViewInit {
   ) { }
 
   ngAfterViewInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.pokemon.usePredicate((x) =>
           new Badge(x).personality.variant !== undefined)
@@ -53,6 +54,10 @@ export class PageMovedeleterComponent implements AfterViewInit {
         this.dialog!.nativeElement.showModal()
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   close() {

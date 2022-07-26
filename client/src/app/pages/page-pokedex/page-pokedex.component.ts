@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {Region, regions} from '../../../../../shared/src/pokedex'
 import {Pokemon, Badge, MATCH_REQS} from '../../../../../shared/src/badge3'
@@ -49,7 +49,7 @@ const LAZY_LOAD_MS = 500
   templateUrl: './page-pokedex.component.html',
   styleUrls: ['./page-pokedex.component.css']
 })
-export class PagePokedexComponent implements OnInit {
+export class PagePokedexComponent implements OnInit, OnDestroy {
   pokedexBadges: number[] = []
   registered: DexRegion[] = []
   living: DexRegion[] = []
@@ -81,6 +81,7 @@ export class PagePokedexComponent implements OnInit {
     berrydex: false,
   }
   loaded: boolean = false
+  firebaseListener: any
 
   get registeredMoves() {
     return this.moves.filter(m => m.registered).length
@@ -96,7 +97,7 @@ export class PagePokedexComponent implements OnInit {
     this.links.init().then(() => {
       this.variantsFr = this.links.templates!.variants
     })
-    this.firebase.subscribeUser(async user => {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user && !this.loaded) {
         this.loaded = true
         this.loadRegisteredDex() // Run in parallel
@@ -107,6 +108,10 @@ export class PagePokedexComponent implements OnInit {
         this.gate.berrydex = user.berryGrown > 200
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   getRegionEmoji(r: Region, curr: number) {

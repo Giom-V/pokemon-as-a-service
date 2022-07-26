@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
@@ -47,7 +47,7 @@ const KeyItems = {
   templateUrl: './page-bag.component.html',
   styleUrls: ['./page-bag.component.css']
 })
-export class PageBagComponent implements OnInit {
+export class PageBagComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
@@ -84,6 +84,7 @@ export class PageBagComponent implements OnInit {
   action: string
   /** Capture Gyroscope data for Inkay */
   gyroscope: any
+  firebaseListener: any
 
   constructor(
     private firebase: FirebaseService,
@@ -95,7 +96,7 @@ export class PageBagComponent implements OnInit {
     this.links.init().then(() => {
       this.movesFr = this.links.templates!.moves
     })
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user && !this.loaded) {
         this.loaded = true
         // Reset our UI
@@ -170,6 +171,10 @@ export class PageBagComponent implements OnInit {
       })
       this.gyroscope.start()
     }
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   useItem(itemId: ItemId | string) {

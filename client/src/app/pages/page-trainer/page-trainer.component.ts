@@ -1,6 +1,6 @@
 
 import { ElementRef } from '@angular/core';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Users, F } from '../../../../../shared/src/server-types';
@@ -12,7 +12,7 @@ declare var window: any;
   templateUrl: './page-trainer.component.html',
   styleUrls: ['./page-trainer.component.css']
 })
-export class PageTrainerComponent implements OnInit {
+export class PageTrainerComponent implements OnInit, OnDestroy {
   @ViewChild('dforbes') dialogForbes?: ElementRef
   forbes: string[] = []
   user?: Users.Doc
@@ -22,6 +22,7 @@ export class PageTrainerComponent implements OnInit {
     closeAccount: false,
     clearFcm: false,
   }
+  firebaseListener: any
 
   constructor(
     private firebase: FirebaseService,
@@ -74,7 +75,7 @@ export class PageTrainerComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
         console.debug(user.settings)
@@ -82,6 +83,10 @@ export class PageTrainerComponent implements OnInit {
         this.updateTheme()
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   async closeAccount() {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -66,7 +66,7 @@ interface ResUi {
   templateUrl: './page-dowse.component.html',
   styleUrls: ['./page-dowse.component.css']
 })
-export class PageDowseComponent implements OnInit {
+export class PageDowseComponent implements OnInit, OnDestroy {
   DOWSING_MCHN = Sprite.DOWSING_MCHN
   dowseType: DowseType = DowseType.PENDING
   questionId?: string
@@ -77,13 +77,14 @@ export class PageDowseComponent implements OnInit {
   exec = {
     submitAnswer: false,
   }
+  firebaseListener: any
 
   constructor(
     private firebase: FirebaseService,
   ) {}
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user && !this.loaded) {
         this.dowse()
         this.loaded = true
@@ -102,6 +103,10 @@ export class PageDowseComponent implements OnInit {
         }
       })
     }
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   async dowse() {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Users, F } from '../../../../../shared/src/server-types';
 import {getHarvestTime, getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
@@ -55,7 +55,7 @@ const dancing: BerryId[] = [
   templateUrl: './page-farm.component.html',
   styleUrls: ['./page-farm.component.css']
 })
-export class PageFarmComponent implements OnInit {
+export class PageFarmComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('items') items?: DialogItemsComponent
   private user?: Users.Doc
@@ -71,7 +71,8 @@ export class PageFarmComponent implements OnInit {
   exec = {
     expand: false
   }
-
+  firebaseListener: any
+  
   get berryGrown() {
     return this.user?.berryGrown?.toLocaleString() || '0'
   }
@@ -101,12 +102,16 @@ export class PageFarmComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
         this.refreshPlots()
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   getBerrySprite(plot: Plot) {

@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
@@ -14,7 +14,7 @@ import { RecipeId } from '../../../../../shared/src/type-recipes';
   templateUrl: './page-craft.component.html',
   styleUrls: ['./page-craft.component.css']
 })
-export class PageCraftComponent implements OnInit {
+export class PageCraftComponent implements OnInit, OnDestroy {
   @ViewChild('crafting') crafting?: ElementRef
   @ViewChild('error') error?: ElementRef
   user: Users.Doc
@@ -27,6 +27,7 @@ export class PageCraftComponent implements OnInit {
   exec = {
     craft: false,
   }
+  firebaseListener: any
 
   constructor(
     private firebase: FirebaseService,
@@ -84,7 +85,7 @@ export class PageCraftComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(async user => {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (!user) return
       this.user = user
       const args = await this.getQuestArgs()
@@ -100,6 +101,10 @@ export class PageCraftComponent implements OnInit {
         }
       })
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   openCraftingDialog(item: ItemId) {

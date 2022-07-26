@@ -1,5 +1,5 @@
 import { ElementRef } from '@angular/core';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Badge } from '../../../../../shared/src/badge3';
@@ -65,7 +65,7 @@ interface ValidRaid {
   styleUrls: ['./page-raid.component.css'],
   // encapsulation: ViewEncapsulation.None,
 })
-export class PageRaidComponent implements OnInit {
+export class PageRaidComponent implements OnDestroy, OnInit {
   @ViewChild('bosses') dialogBosses: ElementRef
   @ViewChild('dprizes') dialogPrizes: ElementRef
   @ViewChild('publish') dialogPublish: ElementRef
@@ -176,6 +176,8 @@ export class PageRaidComponent implements OnInit {
     raidWishConfirm: false,
   }
 
+  firebaseListener: any
+
   get raidId() {
     if (!window.location.search) return undefined
     return window.location.search
@@ -239,7 +241,7 @@ export class PageRaidComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       this.user = user
     })
 
@@ -257,6 +259,10 @@ export class PageRaidComponent implements OnInit {
     if (!this.raidId) {
       this.loadStats() // Is async
     }
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   listenToRaid() {

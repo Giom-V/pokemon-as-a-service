@@ -1,5 +1,5 @@
 import { ElementRef, ViewChild } from '@angular/core';
-import { AfterViewInit } from '@angular/core';
+import { AfterViewInit, OnDestroy } from '@angular/core';
 import { AfterViewChecked } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -25,7 +25,7 @@ enum Mode {
   templateUrl: './page-movetutor.component.html',
   styleUrls: ['./page-movetutor.component.css']
 })
-export class PageMovetutorComponent implements AfterViewInit {
+export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   @ViewChild('evo') evo: EvolutionComponent
@@ -33,6 +33,7 @@ export class PageMovetutorComponent implements AfterViewInit {
   heartScales: number = -1
   selection?: PokemonId
   selectionLabel?: string
+  selectionVar?: number
   currentMoves?: string[]
   newMoves?: string[]
   tm?: ItemId
@@ -40,6 +41,7 @@ export class PageMovetutorComponent implements AfterViewInit {
   exec = {
     confirm: false
   }
+  firebaseListener: any
 
   constructor(
     private firebase: FirebaseService,
@@ -47,7 +49,7 @@ export class PageMovetutorComponent implements AfterViewInit {
   ) { }
 
   ngAfterViewInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.heartScales = user.items.heartscale || 0
         this.tms = Object.keys(user.items).sort()
@@ -65,16 +67,22 @@ export class PageMovetutorComponent implements AfterViewInit {
 
         if (this.mode === Mode.Tutor3) {
           badge.personality.variant = 3 // Tutor ID 3
+          this.selectionVar = 3
         } else if (this.mode === Mode.TM) {
           const move = this.tm!.substring(3) as MoveId
           const variant = getVariantForMove(badge.toLegacyString(), move) // Any Tutor ID
           badge.personality.variant = variant
+          this.selectionVar = variant
         }
         const tutorPkmn = get(badge.toLegacyString())
         this.newMoves = tutorPkmn.move
         this.dialog!.nativeElement.showModal()
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   useTutor(tutor: number) {

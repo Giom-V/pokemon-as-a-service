@@ -108,13 +108,13 @@
 <mat-card *ngIf="battleResult">
   <h1>Match Results</h1>
   <div id="match-spoiler">
-    <span *ngIf="battleResult?.match.result === 1">
+    <span *ngIf="battleResult?.match?.result === 1">
       You were victorious!
     </span>
-    <span *ngIf="battleResult?.match.result === 2">
+    <span *ngIf="battleResult?.match?.result === 2">
       You whited out!
     </span>
-    <span *ngIf="battleResult?.match.result > 2">
+    <span *ngIf="battleResult?.match?.result > 2">
       You and the other trainer ran out of time!
     </span>
     <span *ngIf="!battleResult?.record">
@@ -127,26 +127,10 @@
       <br>
       You received a <strong>{{battleResult?.prizeLabel}}</strong> as a prize.
     </div>
-  <table>
-    <tr>
-      <td>
-        <div *ngFor="let specie of battleResult?.species; index as i">
-          <hp-bar [hp]="battleResult?.match.playerHps[i]"></hp-bar>
-          <br>
-          <sprite-pokemon badge="{{specie}}"></sprite-pokemon>
-        </div>
-      </td>
-      <td class="right">
-        <div *ngFor="let specie of battleResult?.opponent; index as i">
-          <hp-bar [hp]="battleResult?.match.opponentHps[i]"></hp-bar>
-          <br>
-          <sprite-pokemon badge="{{specie}}"></sprite-pokemon>
-        </div>
-      </td>
-    </tr>
-  </table>
+  <battle-players #battleui>
+  </battle-players>
 
-  <match-log [log]="battleResult?.match.msg.join('\n')">
+  <match-log [log]="battleResult?.match?.msg?.join('\n')">
   </match-log>
 
   <div id="match-record">

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import * as Q from '../../../../../shared/src/quests'
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import { FirebaseService } from 'src/app/service/firebase.service';
@@ -25,7 +25,7 @@ interface NovelLocation {
   templateUrl: './page-quests.component.html',
   styleUrls: ['./page-quests.component.css']
 })
-export class PageQuestsComponent implements OnInit {
+export class PageQuestsComponent implements OnInit, OnDestroy {
   dowsingQuests?: DowsingBadge[]
   missingDowsing: number = 0
   keyItemQuests: Q.Quest[] = Q.KEY_ITEM_QUESTS
@@ -43,6 +43,7 @@ export class PageQuestsComponent implements OnInit {
   exec = {
     researchGet: false
   }
+  firebaseListener: any
 
   get researchLevel() {
     return Math.ceil(this.researchCompleted/30)
@@ -69,7 +70,7 @@ export class PageQuestsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadDowsingItems()
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.research = ObjectEntries(user.researchCurrent) as [string, number][]
         this.researchCompleted = user.researchCompleted
@@ -77,6 +78,10 @@ export class PageQuestsComponent implements OnInit {
     })
     this.fetchNovelLocation()
     this.fetchGlobalQuestDonations()
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   async loadDowsingItems() {

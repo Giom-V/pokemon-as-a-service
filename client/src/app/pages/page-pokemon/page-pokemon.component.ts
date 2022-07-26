@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, OnDestroy } from '@angular/core';
 import { PickerPokemonComponent } from 'src/app/forms/picker-pokemon/picker-pokemon.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
@@ -14,7 +14,7 @@ import { F } from '../../../../../shared/src/server-types';
   templateUrl: './page-pokemon.component.html',
   styleUrls: ['./page-pokemon.component.css']
 })
-export class PagePokemonComponent {
+export class PagePokemonComponent implements OnDestroy {
   @ViewChild('picker') picker?: PickerPokemonComponent
   @ViewChild('tagger') tagger?: TagComponent
   selectMultiple: boolean = false
@@ -24,6 +24,7 @@ export class PagePokemonComponent {
   viewMap: boolean = false
   pokemon: [PokemonId, number][] = []
   locationBroken = false
+  firebaseListener: any
 
   get isHome() {
     return ['/', ''].includes(window.location.pathname)
@@ -41,7 +42,7 @@ export class PagePokemonComponent {
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
   ) {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.enableTag = user.settings.flagTag
         // This should never happen, but it might.
@@ -62,6 +63,12 @@ export class PagePokemonComponent {
         this.customTags = user.customTags
       }
     })
+    console.debug(this.firebaseListener)
+  }
+
+  ngOnDestroy() {
+    console.debug('Destroy page-pokemon')
+    this.firebaseListener?.unsubscribe()
   }
 
   getLabel(pkmn: PokemonId) {

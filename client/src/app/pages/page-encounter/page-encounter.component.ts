@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
@@ -34,7 +34,7 @@ interface Catch {
   templateUrl: './page-encounter.component.html',
   styleUrls: ['./page-encounter.component.css']
 })
-export class PageEncounterComponent implements OnInit, AfterViewInit {
+export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('voter') voter: PokemonDatalistComponent
   @ViewChild('dcatching') dialogCharm: ElementRef
   @ViewChild('dswarm') dialogSwarm: ElementRef
@@ -59,6 +59,7 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
     throw: false,
     swarmVote: false,
   }
+  firebaseListener: any
 
   get charms() {
     if (!this.user) {
@@ -134,7 +135,7 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
     this.getUnownHint().then(f => this.unownHint = f)
     Object.keys(FriendSafariMap).forEach(x => this.friendSafari[x] = false)
     
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
         this.locations.getForecast(this.user.location)
@@ -157,6 +158,10 @@ export class PageEncounterComponent implements OnInit, AfterViewInit {
       'keystone': this.dialogKeystone,
       'zygarde': this.dialogZygarde,
     }
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   select(item: PokeballId) {

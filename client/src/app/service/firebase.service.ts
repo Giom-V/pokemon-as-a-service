@@ -61,9 +61,14 @@ export class FirebaseService {
     return this.authSubject
   }
 
+  /**
+   * Creates a subscription to the user doc and immediately executes a callback
+   * to retrieve the data. Returns the unsubscriber as a function.
+   */
   subscribeUser(callback: (u: Users.Doc) => void) {
-    this.userSubject.subscribe(callback)
+    const listener = this.userSubject.subscribe(callback)
     callback(this.userData)
+    return listener
   }
 
   async refreshUser() {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Sprite from '../../../../../shared/src/sprites'
@@ -15,7 +15,7 @@ const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
   templateUrl: './page-eggs.component.html',
   styleUrls: ['./page-eggs.component.css']
 })
-export class PageEggsComponent implements OnInit {
+export class PageEggsComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog?: ElementRef
   eggs: {
     sprite: string
@@ -23,6 +23,7 @@ export class PageEggsComponent implements OnInit {
     status: string
     species: BadgeId
   }[] = []
+  firebaseListener: any
 
   // Hatch service
   hatchSpecies?: PokemonId
@@ -39,12 +40,16 @@ export class PageEggsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         const {eggs} = user
         this.refreshEggs(eggs)
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   refreshEggs(eggs: Users.Egg[]) {

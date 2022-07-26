@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { BAZAAR } from '../../../../../shared/src/items-list';
 import { ItemId } from '../../../../../shared/src/type-item';
@@ -15,20 +15,25 @@ interface Merchant {
   templateUrl: './page-bazaar.component.html',
   styleUrls: ['./page-bazaar.component.css']
 })
-export class PageBazaarComponent implements OnInit {
+export class PageBazaarComponent implements OnInit, OnDestroy {
   merchants: Merchant[] = []
   items: {[item in ItemId]?: number} = {}
+  firebaseListener: any
 
   constructor(private firebase: FirebaseService) {
   }
 
   ngOnInit() {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.items = user.items
         this.refresh()
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   refresh() {

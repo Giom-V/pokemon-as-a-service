@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
@@ -58,7 +58,7 @@ interface Filters {
   templateUrl: './page-gts.component.html',
   styleUrls: ['./page-gts.component.css']
 })
-export class PageGtsComponent implements OnInit {
+export class PageGtsComponent implements OnInit, OnDestroy {
   @ViewChild('items') items: DialogItemsComponent
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   private userPokemon?: TPokemon
@@ -82,6 +82,7 @@ export class PageGtsComponent implements OnInit {
     postListing: false,
     loadListings: false,
   }
+  firebaseListener: any
 
   get count() {
     return this.filterListings.length
@@ -97,12 +98,16 @@ export class PageGtsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.userPokemon = user.pokemon
         this.userItems = user.items
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   openItems() {

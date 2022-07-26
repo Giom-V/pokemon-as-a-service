@@ -37,7 +37,7 @@ export class PageMartComponent {
   ]
   sellCategories: Category[] = [
     'balls', 'items', 'hold', 'berry', 'fertilizer', 'battle', 'tms', 'trs',
-    'treasure',
+    'treasure', 'megastone',
   ]
 
   constructor() {

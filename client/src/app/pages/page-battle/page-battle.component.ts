@@ -1,10 +1,11 @@
 import { AfterViewInit } from '@angular/core';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatGridTileHeaderCssMatStyler } from '@angular/material/grid-list';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
+import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
@@ -55,10 +56,11 @@ type Leaderboard = Record<Tier, TierData>
   templateUrl: './page-battle.component.html',
   styleUrls: ['./page-battle.component.css']
 })
-export class PageBattleComponent implements OnInit, AfterViewInit {
+export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('items') items?: DialogItemsComponent
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
   @ViewChild('leaderboardpage') paginator?: MatPaginator
+  @ViewChild('battleui') battleUi?: BattlePlayersComponent
   readonly tiers = BATTLE_TIERS
   readonly tierKeys: Tier[] = Object.keys(BATTLE_TIERS) as Tier[]
   readonly tierLength = this.tierKeys.length
@@ -77,6 +79,7 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
   exec = {
     startBattle: false
   }
+  firebaseListener: any
 
   get battleStadiumRecord() {
     if (!this.user || !this.user.battleStadiumRecord) return undefined
@@ -114,7 +117,7 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(async user => {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user) {
         const userLoc = user.location
         this.locationsLabel = Globe[userLoc].label
@@ -134,6 +137,10 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
         this.populateLeaderboard(this.tierKeys[0])
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   async loadLeaderboard() {
@@ -176,11 +183,24 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
 
   async startBattle() {
     this.exec.startBattle = true
+    // Grab now, since this element will disappear
+    const heldItems = this.items!._selection?.map(i => i.item)
+    // Show card now
+    this.battleResult = {
+      match: undefined,
+      record: undefined,
+      prize: undefined,
+    }
+
     window.requestAnimationFrame(async () => {
+      this.battleUi.tier = this.selectedTier
+      this.battleUi.players = this.pokemon!._selection.map(p => p.species)
+      this.battleUi.playerItems = heldItems
+      this.battleUi.beforeMatch()
       try {
         const res = await this.firebase.exec<F.BattleStadium.Req, F.BattleStadium.Res>('battle_stadium', {
           species: this.pokemon!._selection.map(p => p.species),
-          heldItems: this.items!._selection.map(i => i.item),
+          heldItems,
           tier: this.selectedTier,
           practice: this.isPractice,
         })
@@ -196,6 +216,13 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
           .map((x: BadgeId) => Badge.fromLegacy(x).toString())
         this.battleResult!.opponent = res.data.opponent
           .map((x: BadgeId) => Badge.fromLegacy(x).toString())
+        
+        this.battleUi.players = this.battleResult!.species
+        this.battleUi.playerHps = this.battleResult!.match.playerHps
+        this.battleUi.opponents = this.battleResult!.opponent
+        this.battleUi.opponentItems = (this.battleResult! as any).opponentHeldItems
+        this.battleUi.opponentHps = this.battleResult!.match.opponentHps
+        this.battleUi.afterMatch()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000,

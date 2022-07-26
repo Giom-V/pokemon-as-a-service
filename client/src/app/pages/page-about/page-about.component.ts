@@ -20,9 +20,13 @@ export class PageAboutComponent implements OnInit {
   contact: {
     email: string
     label: string
+    chatmisc: string
+    chatraid: string
   } = {
     email: '#',
-    label: '#'
+    label: '#',
+    chatmisc: '#',
+    chatraid: '#',
   }
   bugs: {
     url: string
