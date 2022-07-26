@@ -1,9 +1,9 @@
 // node mysteryGift.js [dry]
-const species = 204
+const species = 206
 ///
 const admin = require('firebase-admin');
 const {Badge, Pokemon} = require('./functions/lib/shared/src/badge3')
-const badge = Pokemon(species, {form: 'a'})
+const badge = Pokemon(species)
 const bstr = new Badge(badge).toString()
 
 const isDryRun = process.argv[2] === 'dry'
