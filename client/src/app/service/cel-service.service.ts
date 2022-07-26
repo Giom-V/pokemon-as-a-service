@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { CelSpec, TextFormatter } from '@fleker/cel-js';
 import { Badge } from '../../../../shared/src/badge3';
 import { get, getAllPreEvolutions, getAllEvolutions } from '../../../../shared/src/pokemon';
-import { PokemonId } from '../../../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../../../shared/src/pokemon/types';
 import { MoveTypeMap } from '../../../../shared/src/type-move-meta';
 import { FirebaseService } from './firebase.service';
 
@@ -27,10 +27,25 @@ export class CelServiceService {
     // this.worker = new Worker('/assets/cel.js', {type: 'module'})
   }
 
+  obtainFamily(seed: string, prev: string[], checked: Set<string>) {
+    const set = new Set<string>()
+    set.add(seed)
+    prev.forEach(p => set.add(p))
+    getAllPreEvolutions(seed as BadgeId).forEach(p => set.add(p))
+    getAllEvolutions(seed as BadgeId).forEach(p => set.add(p))
+    set.forEach(s => {
+      if (checked.has(s)) return
+      const depth = this.obtainFamily(s, [...set], set)
+      depth.forEach(d => set.add(d))
+    })
+    return set
+  }
+
   run(inputEntries: Entries, expr: string) {
     if (!expr || !expr.length) expr = 'true'
     const celSpec = new CelSpec()
     const ast = celSpec.toAST(expr, {});
+    // console.log('family', 'potw-001', this.obtainFamily('potw-001', [], new Set()))
     const filteredEntries = inputEntries.filter(entry => {
       // Create CEL-compatible bindings
       const badge = new Badge(entry[0])
@@ -55,10 +70,9 @@ export class CelServiceService {
         console.log(badge, pkmn)
       }
       
-      const family = [...getAllPreEvolutions(badge.toLegacyString()),
-          ...getAllEvolutions(badge.toLegacyString()), badge.toLegacyString()]
+      const family = [...this.obtainFamily(badge.toLegacyString(), [], new Set())]
           .map(x => x.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')) // Unown fix
-      if (badge.toLegacyString() === 'potw-133' || badge.toLegacyString() === 'potw-134') {
+      if (badge.toLegacyString() === 'potw-001' || badge.toLegacyString() === 'potw-002') {
         console.debug('Family', badge.toLegacyString(), family)
       }
 
