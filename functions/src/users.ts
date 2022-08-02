@@ -544,7 +544,7 @@ export const user_location = functions.https.onCall(async (data: F.UserLocation.
         'You have no way to travel! Perhaps you should find a transit pass.')
     }
     // Update DB
-    db.collection('users').doc(userId).update({
+    t.update(user.ref, {
       location
     })
     return {
