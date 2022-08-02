@@ -144,11 +144,8 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   async loadLeaderboard() {
-    const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_stadium_leaderboard', {
-      method: 'GET',
-    })
-    const json = await res.json()
-    this.leaderboardData = json.data
+    const res = await this.firebase.exec('battle_leaderboards', {})
+    this.leaderboardData = res.data
     this.populateLeaderboard('Traditional')
   }
 
@@ -218,10 +215,12 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
           .map((x: BadgeId) => Badge.fromLegacy(x).toString())
         
         this.battleUi.players = this.battleResult!.species
+        this.battleUi.playerItems = res.data.heldItems
         this.battleUi.playerHps = this.battleResult!.match.playerHps
         this.battleUi.opponents = this.battleResult!.opponent
-        this.battleUi.opponentItems = (this.battleResult! as any).opponentHeldItems
+        this.battleUi.opponentItems = res.data.opponentHeldItems
         this.battleUi.opponentHps = this.battleResult!.match.opponentHps
+        console.log(this.battleUi.playerItems, this.battleUi.opponentItems)
         this.battleUi.afterMatch()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {

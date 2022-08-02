@@ -1251,7 +1251,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         throw new functions.https.HttpsError('not-found', `Not found for user ${species.map(x => x.toString())}`)
       }
       // Check items
-      for (const item of heldItems) {
+      heldItems.forEach((item, index) => {
         if (!hasItem(userData, item)) {
           throw new functions.https.HttpsError('failed-precondition',
             `You don't have the item ${item}`)
@@ -1260,7 +1260,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
           throw new functions.https.HttpsError('failed-precondition',
             `You don't have the Mega Bracelet.`)
         }
-      }
+      })
       const maxWins = BATTLE_TIERS[tier].rules.maxWins
       const userWins = userData.battleStadiumRecord[1]
       if (maxWins) {
@@ -1351,7 +1351,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   })()
 
     // Slice species
-  const inBattleSpecies = species.slice(0, SLICE)
+  const inBattleSpecies: any[] = species.slice(0, SLICE)
     .map(x => x.toLegacyString())
   const opponentSpecies = opponent.slice(0, SLICE)
   console.error(`await matchup(`, inBattleSpecies, species, opponentSpecies)
@@ -1360,6 +1360,17 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     opponentSpecies, oppoHeldItems,
     locationDoc, BATTLE_TIERS[tier].rules,
   )
+  // Kinda hacky...
+  heldItems.forEach((h, i) => {
+    if (ITEMS[h].category === 'megastone') {
+      // inBattleSpecies[i] = `${inBattleSpecies[i]}-mega` as BadgeId
+    }
+  })
+  oppoHeldItems.forEach((h, i) => {
+    if (ITEMS[h].category === 'megastone') {
+      // opponentSpecies[i] = `${opponentSpecies[i]}-mega` as BadgeId
+    }
+  })
   console.log('Match result', match.msg)
   if (practice) {
     return {
@@ -1512,98 +1523,47 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
 })
 
 const dbx = salamander(db)
-exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
+const WEEK = 1000 * 60 * 60 * 24 * 7
+
+export const battle_stadium_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth!.uid;
-  const userSnapshot = await dbx.collection('users').doc(userId).get<Users.Doc>()
-  const {battleStadiumRecord} = userSnapshot.data()
-  const speciesUsed: number[] = []
+  const ref = dbx.collection('users').doc(userId)
+  const userSnapshot = await ref.get<Users.Doc>()
+  const data = userSnapshot.data() as Users.Doc
+  const timeDiff = data.lastHistoryRequest ? Date.now() - data.lastHistoryRequest : Infinity
+  if (timeDiff < WEEK) {
+    throw new functions.https.HttpsError('cancelled', 'You requested data too recently')
+  }
 
-  const userCollectionBattles = await dbx.collection('users')
-    .doc(userId)
-    .collection('adventureLog')
-    .doc('battleStadium')
-    .get<any>()
+  await dbx.runTransaction(async t => {
+    t.update(ref._raw, {
+      lastHistoryRequest: Date.now(),
+    })
+  })
 
-  let boxSnapshotDocs: BattleStadiumDoc[]
-  if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
-    boxSnapshotDocs = userCollectionBattles.data().docs
-  } else {
-    console.log('Need to regenerate battle stadium history')
-    const boxSnapshot = await db.collection('battleStadium')
+  const historyBattleStadium = (async () => {
+    const stadiumSnapshot = await db.collection('battleStadium')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'asc')
       .get()
-    boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data()) as BattleStadiumDoc[]
-    await db.collection('users').doc(userId).collection('adventureLog').doc('battleStadium').set({
-      docs: boxSnapshot.docs.map(doc => doc.data()),
-      upToDate: true
-    })
-  }
-
-  let html = ''
-  // Move from old->new  =>  new->old
-  for (const battle of boxSnapshotDocs.reverse()) {
-    let dateString;
-    if (battle.timestamp['_seconds']) {
-      // Type of Timestamp
-      dateString = new Date(battle.timestamp['_seconds'] * 1000).toDateString()
-    } else if (battle.timestamp) {
-      // Type of Number
-      dateString = new Date(battle.timestamp as number).toDateString()
-    }
-    if (!battle.timestamp) {
-      console.warn('Something went weird with the battle timestamp',
-        battle,
-        userCollectionBattles.data().upToDate,
-        userId)
-    }
-    try {
-      html += `- Your`
-      for (let i = 0; i < BATTLE_TIERS[battle.tier].rules.slots; i++) {
-        if (battle.species[i]) {
-          html += `<img src="${Sprite.pkmn(battle.species[i])}"/>`
-        }
-        const speciesId = new TeamsBadge(battle.species[i]).id
-        speciesUsed.push(speciesId)
-      }
-      html += ` versus `
-      for (let i = 0; i < BATTLE_TIERS[battle.tier].rules.slots; i++) {
-        if (battle.opponent[i]) {
-          html += `<img src="${Sprite.pkmn(battle.opponent[i])}"/>`
-        }
-      }
-      html += ` on ${dateString}`
-      if (battle.result === 1) {
-        html += ` (WIN)`
-      } else if (battle.result === 2) {
-        html += ` (LOSS)`
-      } else {
-        html += ` (DRAW)`
-      }
-      html += '<br>'
-    } catch (e) {
-      html += `Cannot process record (${e}): ${JSON.stringify(battle)}`
-    }
-  }
-
-  const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}<br>`
+    return stadiumSnapshot.docs.map(doc => doc.data())
+  })()
 
   return {
-    html,
-    debug: boxSnapshotDocs.reverse(),
-    speciesUsed,
-    record
+    historyBattleStadium,
   }
 })
 
-exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
-  Utils.middleware(response)
+export const battle_leaderboards = functions.https.onCall(async (_, context) => {
+  if (!context!.auth!.uid) {
+    throw new functions.https.HttpsError('internal', '')
+  }
   const leaderboards = await db.collection('battleStadium').doc('record').get()
   const raids = await db.collection('raids').doc('record').get()
-  response.status(200).send({
+  return {
     data: leaderboards.data(),
     raids: raids.data(),
-  })
+  }
 })
 
 function matrixToArray(matrix: number[][]) {
@@ -1656,8 +1616,9 @@ async function raidStats() {
   const ratio: number[][] =  Array(raidBattleSettings.length).fill([])
   for (let i = 1; i < raidBattleSettings.length; i++) {
     console.log(`Rating for ${i} star`)
-    ratio[i] = Array(24).fill(1) // Load '1' by default even if not correct
-    for (let j = 1; j <= 24; j++) {
+    const max = raidBattleSettings[i].maxMembers
+    ratio[i] = Array(max).fill(1) // Load '1' by default even if not correct
+    for (let j = 1; j <= max; j++) {
       // console.log(`    When there are ${j} players`)
       if (wins[i][j] && !losses[i][j]) {
         ratio[i][j] = 1

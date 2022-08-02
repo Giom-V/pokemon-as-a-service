@@ -43,7 +43,7 @@ exports.battle_box_caterpie = battleFrontier.battle_box_caterpie
 const battleStadium = require('./battle-frontier-2')
 exports.battle_stadium = battleStadium.battle_stadium
 exports.battle_stadium_history = battleStadium.battle_stadium_history
-exports.battle_stadium_leaderboard = battleStadium.battle_stadium_leaderboard
+exports.battle_leaderboards = battleStadium.battle_leaderboards
 // Modifies `items` in txn
 exports.battle_stadium_leaderboard_cron = battleStadium.battle_stadium_leaderboard_cron
 

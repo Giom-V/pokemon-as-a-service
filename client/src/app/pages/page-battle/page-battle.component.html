@@ -117,7 +117,7 @@
     <span *ngIf="battleResult?.match?.result > 2">
       You and the other trainer ran out of time!
     </span>
-    <span *ngIf="!battleResult?.record">
+    <span *ngIf="battleResult && !battleResult?.record">
       This was a practice match, so it does not count towards your record.
     </span>
   </div>
