@@ -160,8 +160,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
 
   RB = RB
   bossList = (arr) => {
-    return arr.map(x => x.species)
-      .map(badgeId => Badge.fromLegacy(badgeId).toLabel())
+    return arr
+      .map(boss => Badge.fromLegacy(boss.species).toLabel() + (boss.condition ? "*" : ""))
       .join(', ')
   }
 
@@ -375,6 +375,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
           this.battleUi.needClaim = this.needClaim
           this.battleUi.boss  = this.boss
           this.battleUi.bossHp  = this.bossHp
+          this.battleUi.bossItem = RB.bossHeldItem[this.boss]
           this.battleUi.notInRaid  = this.notInRaid
           console.debug('Posted battle UI')
         })
@@ -771,10 +772,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   }
 
   async loadStats() {
-    const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_stadium_leaderboard', {
-      method: 'GET',
-    })
-    const json = await res.json()
+    const res = await this.firebase.exec('battle_leaderboards', {})
+    const json = res.data
     this.stats = json.raids.ratio
   }
 
