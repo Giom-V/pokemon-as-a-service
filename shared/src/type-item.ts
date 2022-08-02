@@ -442,6 +442,7 @@ export type ItemId =
   'tm-Cut' |
   'tm-Strength' |
   'tm-Rock Smash' |
+  'tm-Whirlpool' |
   'tm-Rock Climb' |
   'tr-String Shot' |
   'tr-Protect' |
@@ -573,6 +574,7 @@ export type ItemId =
   'prisonbottle' |
   'poffincase' |
   'foragebag' |
+  'craftingkit' |
   'catchingcharm-rby' |
   'catchingcharm-gsc' |
   'catchingcharm-rse' |
@@ -1113,6 +1115,7 @@ export type TmTrId =
   'tm-Cut' |
   'tm-Strength' |
   'tm-Rock Smash' |
+  'tm-Whirlpool' |
   'tm-Rock Climb' |
   'tr-String Shot' |
   'tr-Protect' |

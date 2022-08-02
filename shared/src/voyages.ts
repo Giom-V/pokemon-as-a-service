@@ -752,4 +752,5 @@ export const Voyages: VoyageMap = {
   // Desert/Rural area?
   // Plains?
   // Cityscape?
+  // Ancient Ruins?
 }

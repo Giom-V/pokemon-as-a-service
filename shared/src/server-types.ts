@@ -9,6 +9,7 @@ import { TPokemon } from "./badge-inflate";
 import { MoveId } from "./type-move-meta";
 import { RecipeId } from "./type-recipes";
 import { VoyageId } from "./type-voyages";
+import { Leg } from "./voyages";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -746,6 +747,29 @@ export namespace F {
       voyage: VoyageId
       /** Firestore ID: voyages/<docid> */
       docId: string
+    }
+  }
+
+  export namespace VoyagePath {
+    export interface Req {
+      voyageId: string
+      legs: [Leg, Leg, Leg]
+    }
+
+    export interface Res {
+      legs: [Leg, Leg, Leg]
+    }
+  }
+
+  export namespace VoyageSelect {
+    export interface Req {
+      voyageId: string
+      species: 'null' | 'first' | PokemonId
+      ready: boolean
+    }
+
+    export interface Res {
+      voyageId: string
     }
   }
 }
