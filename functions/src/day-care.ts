@@ -5,7 +5,8 @@ import { ItemEntry, ItemEntryAdventureLog } from './items';
 import * as Pkmn from '../../shared/src/pokemon'
 import { randomItem } from './utils';
 import { ItemId } from '../../shared/src/type-item';
-import { Users } from './db-types';
+import * as ST from '../../shared/src/server-types';
+import * as DB from './db-types';
 import { addPokemon, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, daycareItems, DayCareEvolution, daycareEvolution } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
@@ -160,7 +161,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
   const userRef = db.collection('users').doc(userId)
   const user = await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(userRef)
-    const user = userDoc.data() as Users.Doc
+    const user = userDoc.data() as ST.Users.Doc
     const {lastDayCareDate, hiddenItemsFound} = user
     if (lastDayCareDate && !hiddenItemsFound.includes(OVALCHARM)) {
       const timeDiff = Date.now() - lastDayCareDate
@@ -179,7 +180,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     }
 
     if (species) {
-      if (!hasPokemonFuzzy(user, species.map(x => x.toString()))) {
+      if (!hasPokemonFuzzy(user as DB.Users.Doc, species.map(x => x.toString()))) {
         throw new functions.https.HttpsError('not-found', `Not found in user: ${species.map(x => x.toString())}`)
       }
     }
@@ -187,14 +188,14 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     if (typeof heldItem === 'string') heldItem = [heldItem]
     if (heldItem) {
       heldItem.forEach(item => {
-        if (!hasItem(user as Users.Doc, item)) {
+        if (!hasItem(user as DB.Users.Doc, item)) {
           throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)
         }
       })
     }
 
     transaction.update(userRef, {lastDayCareDate: Date.now()})
-    return userDoc.data() as Users.Doc
+    return userDoc.data() as ST.Users.Doc
   })
 
   let {hiddenItemsFound} = user
@@ -267,17 +268,21 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
   // Insert evolutions into user doc
   await db.runTransaction(async t => {
     const userDoc = await t.get(userRef)
-    const user = userDoc.data() as Users.Doc
+    const user = userDoc.data() as ST.Users.Doc
     for (const evo of evolutions) {
       if (!evo.useItemOutput) continue // No evo
       console.log(`Evolution ${evo.parent.toString()} -> ${evo.useItemOutput.output}`)
-      removePokemon(user, evo.parent)
+      removePokemon(user as DB.Users.Doc, evo.parent)
       const evolver = Badge.fromLegacy(evo.useItemOutput.output)
       evo.parent.id = evolver.id
-      addPokemon(user, evo.parent)
+      if (evolver.personality.form) {
+        // Mainly only useful for Vivillon
+        evo.parent.personality.form = evolver.personality.form
+      }
+      addPokemon(user as DB.Users.Doc, evo.parent)
       evo.useItemOutput.others?.forEach(badge => {
         console.log(`-- Also add ${badge}`)
-        addPokemon(user, Badge.fromLegacy(badge))
+        addPokemon(user as DB.Users.Doc, Badge.fromLegacy(badge))
       })
 
       html += evo.html

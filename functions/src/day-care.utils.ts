@@ -1,5 +1,5 @@
 import { TeamsBadge, MATCH_REQS } from "../../shared/src/badge2"
-import { EggGroup, PokemonDoc, Type } from "../../shared/src/pokemon/types"
+import { EggGroup, Type } from "../../shared/src/pokemon/types"
 import { SHINY_LIST } from "../../shared/src/shiny"
 import { randomItem } from "./utils"
 import * as Club from '../../shared/src/breeding-club';
@@ -8,13 +8,12 @@ import * as P from '../../shared/src/type-pokemon'
 import { MoveId } from "../../shared/src/type-move";
 import { ItemId } from "../../shared/src/type-item";
 import { BadgeId } from '../../shared/src/pokemon/types';
-import { Pokemon } from "./battle/types";
 import { Badge } from "../../shared/src/badge3";
 import { LocationId } from "../../shared/src/type-location";
-import { Users } from "./db-types";
 import { Globe } from "../../shared/src/locations-list";
 import { useItem, UseItemOutput } from "../../shared/src/items-availablity";
 import spacetime from "spacetime";
+import { Users } from "../../shared/src/server-types";
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
 
@@ -191,6 +190,11 @@ export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Do
   //   Widget.levelMultipler - 0.5
   //   Now, Bulbasaur (8) - 1/2
   const performEvolution = willEvolve(parentDb.levelAt)
+
+  if (parent.id === 665) {
+    console.log('Spewpa! Evolve? ' + performEvolution)
+  }
+
   if (performEvolution && heldItem !== 'everstone') {
     res.html += `Your ${parent.toLabel()} evolved!!\n`
 
@@ -202,6 +206,9 @@ export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Do
     const hours = loc.hour()
 
     try {
+      if (parent.id === 665) {
+        console.log('Evolve Spewpa rarecandy at ' + user.location)
+      }
       const evolution = useItem({
         pokemon: user.pokemon || {},
         hours,
@@ -211,6 +218,9 @@ export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Do
         target: parent.toString(),
         gyroZ: 0,
       })
+      if (parent.id === 665) {
+        console.log('Evolve Spewpa -> ' + evolution)
+      }
       res.useItemOutput = evolution
     } catch (e) {
       // For whatever reason, the evolution cannot occur
