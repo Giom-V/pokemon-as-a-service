@@ -1252,7 +1252,7 @@ export const captureDarkrai: LegendaryQuest = {
     msg: 'Looker says this Pokémon has a rival, a bright light at night.'
   }, {
     completed: requirePotw([P.Gliscor, P.Weavile, P.Lickilicky, P.Tangrowth]),
-    msg: 'Looker suggests you should add Pokémon to your team, experienced at night that can rollout with a history of power.'
+    msg: 'Looker suggests you should add several Pokémon to your team: those experienced at night that can rollout with a history of power.'
   }, {
     completed: requireItem('tm-Dream Eater'),
     msg: 'Looker says he had nightmares and does not want someone to consume his sleep.'

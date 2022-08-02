@@ -1,30 +1,15 @@
 <div #splash class="container">
   <div id="bar"></div>
   <h1>Pokémon of the Week</h1>
-  <img class='main ground' src='/images/sprites/pokemon/potw-718-ten.png'>
-  <img class='main dragon' src='/images/sprites/pokemon/potw-718-complete.png'>
-  <img class='main ground' src='/images/sprites/pokemon/potw-718-fifty.png'>
+  <img class='main grass' src='/images/sprites/pokemon/potw-003-mega.png'>
+  <img class='main fire' src='/images/sprites/pokemon/potw-006-megax.png'>
+  <img class='main water' src='/images/sprites/pokemon/potw-009-mega.png'>
   <br>
-  <img class='small' src='/images/sprites/items/potw-item-tm-Dragon.png'>
-  <img class='small' src='/images/sprites/items/potw-item-zygardecube.png'>
-  <img class='small' src='/images/sprites/items/potw-item-tm-Ground.png'>
+  <img class='small' src='/images/sprites/items/potw-item-airballoon.png'>
+  <img class='small' src='/images/sprites/items/potw-item-amuletcoin.png'>
+  <img class='small' src='/images/sprites/items/potw-item-bignugget.png'>
   <br>
   <!-- See http://jtauber.github.io/articles/css-hexagon.html -->
-  <div class="hex-row">
-      <div class="hex"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-      <div class="hex even"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-      <div class="hex"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-  </div>
-  <div class="hex-row">
-      <div class="hex"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-      <div class="hex even"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-      <div class="hex"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-  </div>
-  <div class="hex-row">
-      <div class="hex"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-      <div class="hex even"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-      <div class="hex"><div class="left"></div><div class="middle"></div><div class="right"></div></div>
-  </div>
   <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
     Login to Start
   </button>
