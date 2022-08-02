@@ -324,9 +324,9 @@ export class PageFarmComponent implements OnInit, OnDestroy {
         const yieldMap = {}
         berry.forEach((b, i) => {
           if (yieldMap[b]) {
-            yieldMap[b] += i
+            yieldMap[b] += berryYield[i]
           } else {
-            yieldMap[b] = i
+            yieldMap[b] = berryYield[i]
           }
         })
         const label = Object.keys(yieldMap).map(b => ITEMS[b].label)
