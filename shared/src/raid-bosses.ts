@@ -11,7 +11,7 @@ import { Users } from './server-types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Meowstic,
+  P.Klefki,
 ]
 
 export interface RaidBoss {
@@ -194,73 +194,73 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Potw(P.Chespin, {var: 2}),
+    species: Potw(P.Chespin, {var: 3}),
   }, {
-    species: Potw(P.Fennekin, {var: 2})
+    species: Potw(P.Fennekin, {var: 3})
   }, {
-    species: Potw(P.Froakie, {var: 2})
+    species: Potw(P.Froakie, {var: 3})
   }, {
-    species: Potw(P.Seviper, {var: 2})
+    species: Potw(P.Lickitung, {var: 2})
   }, {
-    species: Potw(P.Zangoose, {var: 2})
+    species: Potw(P.Scyther, {var: 2})
   }, {
-    species: Potw(P.Tyrunt, {var: 1})
+    species: Potw(P.Tyrunt, {var: 2})
   }, {
-    species: Potw(P.Amaura, {var: 1})
+    species: Potw(P.Amaura, {var: 2})
   }],
   /* 2-Star */
   [{
-    species: Potw(P.Quilladin, {var: 2})
+    species: Potw(P.Quilladin, {var: 3})
   }, {
-    species: Potw(P.Braixen, {var: 2})
+    species: Potw(P.Braixen, {var: 3})
   }, {
-    species: Potw(P.Frogadier, {var: 2})
+    species: Potw(P.Frogadier, {var: 3})
   }, {
-    species: Potw(P.Tyrunt, {var: 1})
+    species: Potw(P.Tyrunt, {var: 2})
   }, {
-    species: Potw(P.Amaura, {var: 1})
+    species: Potw(P.Amaura, {var: 2})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'j'})
+    species: Potw(P.Spinda, {var: 2, form: 'k'})
   }, {
-    species: Potw(P.Seviper, {var: 2}),
+    species: Potw(P.Scyther, {var: 2}),
   }, {
-    species: Potw(P.Zangoose, {var: 2}),
+    species: Potw(P.Lickitung, {var: 2}),
   },],
   /* 3-Star */
   [{
-    species: Potw(P.Chesnaught, {var: 2})
+    species: Potw(P.Chesnaught, {var: 3})
   }, {
-    species: Potw(P.Delphox, {var: 2})
+    species: Potw(P.Delphox, {var: 3})
   }, {
-    species: Potw(P.Greninja, {var: 2})
+    species: Potw(P.Greninja, {var: 3})
   }, {
-    species: Potw(P.Tyrantrum, {var: 1})
+    species: Potw(P.Tyrantrum, {var: 2})
   }, {
-    species: Potw(P.Aurorus, {var: 1})
+    species: Potw(P.Aurorus, {var: 2})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'j'})
+    species: Potw(P.Spinda, {var: 2, form: 'k'})
   }, {
-    species: Potw(P.Luvdisc, {var: 1})
+    species: Potw(P.Klefki, {var: 1})
   }],
   /* 4-Star */
   [{
-    species: Potw(P.Dragalge, {var: 1}),
+    species: Potw(P.Lairon, {var: 1}),
   }, {
-    species: Potw(P.Clawitzer, {var: 1})
+    species: Potw(P.Pupitar, {var: 3})
   }, {
-    species: Potw(P.Barbaracle, {var: 1})
+    species: Potw(P.Dragonair, {var: 1})
   }, {
-    species: Potw(P.Sylveon, {var: 1})
+    species: Potw(P.Vibrava, {var: 2})
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Articuno, {var: 2}),
+    species: Potw(P.Goodra, {var: 1}),
   }, {
-    species: Potw(P.Zapdos, {var: 2}),
+    species: Potw(P.Mewtwo, {var: 2}),
   }, {
-    species: Potw(P.Moltres, {var: 2}),
+    species: Potw(P.Hydreigon, {var: 3}),
   }, {
-    species: Potw(P.Malamar, {var: 1}),
+    species: Potw(P.Garchomp, {var: 2}),
   }, /*{
     species: Potw(P.Cresselia, {var: 1}),
     condition: captureCresselia
@@ -287,25 +287,25 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Potw(P.Charmander, {var: 1}),
+    species: Potw(P.Squirtle, {var: 1}),
   }, {
-    species: Potw(P.Cyndaquil, {var: 1}),
+    species: Potw(P.Totodile, {var: 1}),
   }, {
-    species: Potw(P.Torchic, {var: 1}),
+    species: Potw(P.Mudkip, {var: 1}),
   }, {
-    species: Potw(P.Chimchar, {var: 1}),
+    species: Potw(P.Piplup, {var: 1}),
   }, {
-    species: Potw(P.Tepig, {var: 1}),
+    species: Potw(P.Oshawott, {var: 1}),
   }, {
-    species: Potw(P.Fennekin, {var: 1}),
+    species: Potw(P.Froakie, {var: 1}),
   }, {
-    species: Potw(P.Pichu, {var: 1}),
+    species: Potw(P.Elekid, {var: 1}),
   }, {
-    species: Potw(P.Cleffa, {var: 1}),
+    species: Potw(P.Magby, {var: 1}),
   }, {
-    species: Potw(P.Igglybuff, {var: 1}),
+    species: Potw(P.Smoochum, {var: 1}),
   }, {
-    species: Potw(P.Togepi, {var: 1}),
+    species: Potw(P.Tyrogue, {var: 1}),
   }, ],
   /* 8-Star */
   [
@@ -320,31 +320,29 @@ export const standardBosses: RaidBoss[][] = [
   ],
   /* 9-Star */
   [{
-    species: Potw(P.Omastar, {var: 4})
+    species: Potw(P.Omastar, {var: 1})
   }, {
-    species: Potw(P.Kabutops, {var: 4})
+    species: Potw(P.Kabutops, {var: 1})
   }, {
-    species: Potw(P.Aerodactyl, {var: 4})
+    species: Potw(P.Aerodactyl, {var: 1})
   }, {
-    species: Potw(P.Cradily, {var: 4})
+    species: Potw(P.Cradily, {var: 1})
   }, {
-    species: Potw(P.Armaldo, {var: 4})
+    species: Potw(P.Armaldo, {var: 1})
   }, {
-    species: Potw(P.Rampardos, {var: 4})
+    species: Potw(P.Rampardos, {var: 1})
   }, {
-    species: Potw(P.Bastiodon, {var: 4})
+    species: Potw(P.Bastiodon, {var: 1})
   }, {
-    species: Potw(P.Carracosta, {var: 4})
+    species: Potw(P.Carracosta, {var: 1})
   }, {
-    species: Potw(P.Archeops, {var: 4})
+    species: Potw(P.Archeops, {var: 1})
   }],
   /* 10-Star */
   [{
-    species: Potw(P.Pinsir, {var: 1}),
+    species: Potw(P.Ampharos, {var: 1}),
   }, {
-    species: Potw(P.Heracross, {var: 1})
-  }, {
-    species: Potw(P.Gardevoir, {var: 1})
+    species: Potw(P.Manectric, {var: 1})
   }, {
     species: Potw(P.Heatran, {var: 1}),
     condition: {
@@ -425,6 +423,30 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'Registeel only appears in one location a day.'
       }]
     },
+  }, {
+    species: Potw(P.Azelf, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.terrain == 'Bay',
+        msg: 'Azelf only appears in the bay.'
+      }]
+    },
+  }, {
+    species: Potw(P.Mesprit, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.terrain == 'Bay',
+        msg: 'Mesprit only appears in the bay.'
+      }]
+    },
+  }, {
+    species: Potw(P.Uxie, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.terrain == 'Bay',
+        msg: 'Uxie only appears in the bay.'
+      }]
+    },
   }],
 ]
 
@@ -432,18 +454,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Solrock, {var: 2})
+      species: Potw(P.Spearow, {var: 2})
     }],
     2: [{
-      species: Potw(P.Solrock, {var: 2})
+      species: Potw(P.Spearow, {var: 2})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Lunatone, {var: 2})
+      species: Potw(P.Hoothoot, {var: 2})
     }],
     2: [{
-      species: Potw(P.Lunatone, {var: 2})
+      species: Potw(P.Hoothoot, {var: 2})
     }]
   }
 }
@@ -886,10 +908,12 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Blastoise, {var: 1})]: 'blastoiseite',
   [Potw(P.Alakazam, {var: 1})]: 'alakazamite',
   [Potw(P.Gengar, {var: 1})]: 'gengarite',
-  [Potw(P.Banette, {var: 1})]: 'banetteite',
   [Potw(P.Pinsir, {var: 1})]: 'pinsirite',
+  [Potw(P.Ampharos, {var: 1})]: 'ampharosite',
   [Potw(P.Heracross, {var: 1})]: 'heracrossite',
   [Potw(P.Gardevoir, {var: 1})]: 'gardevoirite',
+  [Potw(P.Manectric, {var: 1})]: 'manectricite',
+  [Potw(P.Banette, {var: 1})]: 'banetteite',
 }
 
 export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {

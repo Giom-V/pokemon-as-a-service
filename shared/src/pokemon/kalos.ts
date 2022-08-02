@@ -21,6 +21,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rollout', 'Leech Seed'],
       ['Gyro Ball', 'Belly Drum'],
+      ['Grass Pledge', 'Zen Headbutt', 'Growth']
     ]
   }),
   'potw-651': ensurePkmnBuilder({
@@ -43,6 +44,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rollout', 'Leech Seed'],
       ['Gyro Ball', 'Belly Drum'],
+      ['Grass Pledge', 'Zen Headbutt', 'Growth']
     ]
   }),
   'potw-652': ensurePkmnBuilder({
@@ -65,6 +67,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Stone Edge', 'Spiky Shield'],
       ['Frenzy Plant', 'Gyro Ball', 'Belly Drum'],
+      ['Grass Pledge', 'Zen Headbutt', 'Growth'],
     ],
   }),
   'potw-653': ensurePkmnBuilder({
@@ -85,6 +88,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Fire Spin', 'Psyshock', 'Lucky Chant'],
       ['Solar Beam', 'Sunny Day'],
+      ['Fire Pledge', 'Signal Beam', 'Howl'],
     ],
   }),
   'potw-654': ensurePkmnBuilder({
@@ -106,6 +110,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Psyshock', 'Lucky Chant'],
       ['Solar Beam', 'Sunny Day'],
+      ['Fire Pledge', 'Signal Beam', 'Howl'],
     ],
   }),
   'potw-655': ensurePkmnBuilder({
@@ -128,6 +133,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Thunder', 'Lucky Chant'],
       ['Blast Burn', 'Solar Beam', 'Sunny Day'],
+      ['Fire Pledge', 'Signal Beam', 'Howl'],
     ],
   }),
   'potw-656': ensurePkmnBuilder({
@@ -148,6 +154,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Lick', 'Smokescreen'],
       ['Scald', 'Extrasensory', 'Camouflage'],
+      ['Water Pledge', 'Gunk Shot', 'Haze'],
     ]
   }),
   'potw-657': ensurePkmnBuilder({
@@ -168,6 +175,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Ice Beam', 'Smokescreen'],
       ['Scald', 'Extrasensory', 'Camouflage'],
+      ['Water Pledge', 'Gunk Shot', 'Haze'],
     ],
   }),
   'potw-658': ensurePkmnBuilder({
@@ -188,6 +196,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Blizzard', 'Smokescreen'],
       ['Hydro Cannon', 'Extrasensory', 'Camouflage'],
+      ['Water Pledge', 'Gunk Shot', 'Haze'],
     ],
   }),
   'potw-659': ensurePkmnBuilder({
@@ -406,7 +415,7 @@ export const kalosBuilder = {
   /* Defined as separate because it cannot evolve */
   'potw-670-eternal': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
-    tiers: [], shiny: 'WILD', release: 'greatball',
+    tiers: [], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-669', eggGroup: ['Fairy'],
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
@@ -969,7 +978,8 @@ export const kalosBuilder = {
       'Attract', 'Substitute', 'Hone Claws', 'Confide', 
     ],
     novelMoves: [[],
-      ['Poison Fang', 'Detect']
+      ['Poison Fang', 'Detect'],
+      ['Fire Fang', 'Dragon Dance'],
     ],
   }),
   'potw-697': ensurePkmnBuilder({
@@ -990,7 +1000,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Horn Drill', 'Hone Claws'],
-      // Dragon Dance
+      ['Poison Fang', 'Dragon Dance'],
     ],
   }),
   'potw-698': ensurePkmnBuilder({
@@ -1013,6 +1023,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Water Pulse', 'Light Screen'],
+      ['Thunderbolt', 'Thunder Wave'],
     ],
   }),
   'potw-699': ensurePkmnBuilder({
@@ -1034,7 +1045,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Water Pulse', 'Light Screen'],
-      // Thunder Wave, Body Slam_Refrigerate
+      ['Body Slam_Refrigerate', 'Thunder', 'Thunder Wave'],
     ],
   }),
   'potw-700': ensurePkmnBuilder({
@@ -1125,13 +1136,14 @@ export const kalosBuilder = {
     hp: 45, attack: 50, defense: 35, spAttack: 55, spDefense: 75, speed: 40,
     move: ['Dragon Breath'],
     moveTMs: [
-    'Snore', 'Bide', 'Thunderbolt', 'Iron Tail', 'Dragon Breath', 
-    'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 'Sludge Wave', 
-    'Secret Power', 'Protect', 'Swagger', 'Draco Meteor', 'Sunny Day', 
-    'Rain Dance', 'Attract', 'Substitute', 'Endure', 'Confide', 
-    
-  ]
-
+      'Snore', 'Bide', 'Thunderbolt', 'Iron Tail', 'Dragon Breath', 
+      'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 'Sludge Wave', 
+      'Secret Power', 'Protect', 'Swagger', 'Draco Meteor', 'Sunny Day', 
+      'Rain Dance', 'Attract', 'Substitute', 'Endure', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Mega Drain', 'Protect'],
+    ],
   }),
   'potw-705': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Dragon', 
@@ -1142,13 +1154,14 @@ export const kalosBuilder = {
     hp: 68, attack: 75, defense: 53, spAttack: 83, spDefense: 113, speed: 60,
     move: ['Dragon Pulse'],
     moveTMs: [
-    'Snore', 'Bide', 'Thunderbolt', 'Iron Tail', 'Dragon Breath', 
-    'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 'Sludge Wave', 
-    'Secret Power', 'Protect', 'Swagger', 'Draco Meteor', 'Sunny Day', 
-    'Rain Dance', 'Attract', 'Substitute', 'Endure', 'Confide', 
-    
-  ]
-
+      'Snore', 'Bide', 'Thunderbolt', 'Iron Tail', 'Dragon Breath', 
+      'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 'Sludge Wave', 
+      'Secret Power', 'Protect', 'Swagger', 'Draco Meteor', 'Sunny Day', 
+      'Rain Dance', 'Attract', 'Substitute', 'Endure', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Muddy Water', 'Protect'],
+    ],
   }),
   'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
@@ -1158,15 +1171,16 @@ export const kalosBuilder = {
     hp: 90, attack: 100, defense: 70, spAttack: 110, spDefense: 150, speed: 80,
     move: ['Dragon Pulse'],
     moveTMs: [
-    'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Bide', 
-    'Thunderbolt', 'Fire Blast', 'Earthquake', 'Iron Tail', 'Dragon Breath', 
-    'Focus Punch', 'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 
-    'Sludge Wave', 'Bulldoze', 'Giga Impact', 'Secret Power', 'Superpower', 
-    'Protect', 'Swagger', 'Draco Meteor', 'Hail', 'Sunny Day', 
-    'Rain Dance', 'Attract', 'Substitute', 'Endure', 'Confide', 
-    
-  ]
-
+      'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Bide', 
+      'Thunderbolt', 'Fire Blast', 'Earthquake', 'Iron Tail', 'Dragon Breath', 
+      'Focus Punch', 'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 
+      'Sludge Wave', 'Bulldoze', 'Giga Impact', 'Secret Power', 'Superpower', 
+      'Protect', 'Swagger', 'Draco Meteor', 'Hail', 'Sunny Day', 
+      'Rain Dance', 'Attract', 'Substitute', 'Endure', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Muddy Water', 'Rain Dance'],
+    ],
   }),
   'potw-707': ensurePkmnBuilder({
     species: 'Klefki', type1: 'Steel', type2: 'Fairy',
@@ -1176,16 +1190,15 @@ export const kalosBuilder = {
     hp: 57, attack: 80, defense: 91, spAttack: 80, spDefense: 87, speed: 75,
     move: ['Mirror Shot', 'Play Rough'],
     moveTMs: [
-    'Hyper Beam', 'Snore', 'Facade', 'Flash Cannon', 'Giga Impact', 
-    'Dazzling Gleam', 'Secret Power', 'Protect', 'Swagger', 'Thunder Wave', 
-    'Calm Mind', 'Iron Defense', 'Defog', 'Sunny Day', 'Rain Dance', 
-    'Reflect', 'Light Screen', 'Safeguard', 'Switcheroo', 'Attract', 
-    'Substitute', 'Magic Room', 'Imprison', 'Confide', 
-  ],
-    novelMoves: [[],
-      // ['Crafty Shield'],
+      'Hyper Beam', 'Snore', 'Facade', 'Flash Cannon', 'Giga Impact', 
+      'Dazzling Gleam', 'Secret Power', 'Protect', 'Swagger', 'Thunder Wave', 
+      'Calm Mind', 'Iron Defense', 'Defog', 'Sunny Day', 'Rain Dance', 
+      'Reflect', 'Light Screen', 'Safeguard', 'Switcheroo', 'Attract', 
+      'Substitute', 'Magic Room', 'Imprison', 'Confide', 
     ],
-
+    novelMoves: [[],
+      ['Foul Play', 'Crafty Shield'],
+    ],
   }),
   'potw-708': ensurePkmnBuilder({
     species: 'Phantump', type1: 'Ghost', type2: 'Grass',
