@@ -1,3 +1,37 @@
 td.right {
   padding-left: 200px;
 }
+
+sprite-pokemon.player {
+  filter: contrast(0);
+  animation: shiftleft 0.5s 1 linear;
+  animation-fill-mode: forwards;
+}
+
+sprite-pokemon.opponent {
+  filter: contrast(0);
+  animation: shiftright 0.5s 1 linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes shiftleft {
+  0% {
+    filter: contrast(0);
+    margin-left: -32px;
+  }
+  100% {
+    filter: contrast(1);
+    margin-left: 0px;
+  }
+}
+
+@keyframes shiftright {
+  0% {
+    filter: contrast(0);
+    margin-left: 32px;
+  }
+  100% {
+    filter: contrast(1);
+    margin-left: 0px;
+  }
+}

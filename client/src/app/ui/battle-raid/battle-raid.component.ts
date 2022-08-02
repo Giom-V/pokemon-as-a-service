@@ -37,6 +37,7 @@ export class BattleRaidComponent implements OnInit {
   prizes?: ItemId[]
   needClaim = false
   boss?: PokemonId
+  bossItem?: ItemId
   bossHp?: number
   notInRaid = true
 

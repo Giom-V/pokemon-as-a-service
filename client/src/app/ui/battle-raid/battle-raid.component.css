@@ -85,7 +85,8 @@ div#match-prize {
 
 sprite-pokemon.battler {
   filter: contrast(0);
-  animation: recontrast 0.5s 1 linear;
+  height: 56px;
+  animation: recontrastplayer 0.5s 1 linear;
   animation-fill-mode: forwards;
 }
 
@@ -187,7 +188,8 @@ sprite-pokemon.battler.n23 {
 
 sprite-pokemon.completed-boss {
   filter: contrast(0);
-  animation: recontrast 1s 1 linear;
+  height: 170px;
+  animation: recontrastboss 1s 1 linear;
   animation-delay: 2s;
   animation-fill-mode: forwards;
 }
@@ -201,11 +203,24 @@ sprite-pokemon.completed-boss {
   }
 }
 
-@keyframes recontrast {
+@keyframes recontrastplayer {
   0% {
     filter: contrast(0);
+    height: 56px;
   }
   100% {
     filter: contrast(1);
+    height: 40px;
+  }
+}
+
+@keyframes recontrastboss {
+  0% {
+    filter: contrast(0);
+    height: 170px;
+  }
+  100% {
+    filter: contrast(1);
+    height: 120px;
   }
 }

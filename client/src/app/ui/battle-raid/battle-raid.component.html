@@ -13,7 +13,7 @@
 
 <div id="match-boss">
   <hp-bar *ngIf="bossHp" [hp]="bossHp" [width]="120" class="{{resultClass}}"></hp-bar><br>
-  <sprite-pokemon class="completed-boss {{resultClass}}" badge="{{boss}}"></sprite-pokemon>
+  <sprite-pokemon class="completed-boss {{resultClass}}" badge="{{boss}}" held="{{bossItem || 'oran'}}"></sprite-pokemon>
 </div>
 <div id="match-prize" *ngIf="prizes">
   <strong>You Won</strong>
@@ -31,12 +31,12 @@
   <div *ngFor="let item of playerArray; index as i" class="raidPlayer">
     <div class="mine" *ngIf="item.mine">
       <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
-      <sprite-pokemon class="n{{i}} battler" badge="{{item.species}}" [dialog]="true">
+      <sprite-pokemon class="n{{i}} battler" badge="{{item.species}}" held="{{item.item || 'oran'}}" [dialog]="true">
       </sprite-pokemon>
     </div>
     <div *ngIf="!item.mine">
       <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
-      <sprite-pokemon class="n{{i}} battler" badge="{{item.species}}" [dialog]="true">
+      <sprite-pokemon class="n{{i}} battler" badge="{{item.species}}" held="{{item.item || 'oran'}}" [dialog]="true">
       </sprite-pokemon>
     </div>
   </div>

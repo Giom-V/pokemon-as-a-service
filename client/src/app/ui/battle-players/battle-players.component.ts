@@ -14,11 +14,11 @@ export class BattlePlayersComponent implements OnInit, OnChanges {
   @Input('tier') tier: string /* BattleTier */
   @Input('players') players: PokemonId[]
   playerPokeballs: ItemId[]
-  @Input('playeritems') playerItems: ItemId[]
+  @Input('playeritems') playerItems: ItemId[] = []
   @Input('playerhps') playerHps: number[] = []
-  @Input('opponents') opponents: PokemonId[]
+  @Input('opponents') opponents: PokemonId[] = []
   opponentPokeballs: ItemId[]
-  @Input('opponentitems') opponentItems: ItemId[]
+  @Input('opponentitems') opponentItems: ItemId[] = []
   @Input('opponenthps') opponentHps: number[] = []
 
   constructor() { }
@@ -48,11 +48,21 @@ export class BattlePlayersComponent implements OnInit, OnChanges {
 
     this.playerHps = Array(slots).fill(1)
     this.opponentHps = Array(slots).fill(1)
+    console.log(this.playerItems, this.opponentItems)
   }
 
   afterMatch() {
+    const slots = BATTLE_TIERS[this.tier].rules.slots
     // Match is done
     this.playerPokeballs = []
     this.opponentPokeballs = []
+    if (!this.playerItems) {
+      this.playerItems = Array(slots).fill('oran')
+    }
+    if (!this.opponentItems) {
+      this.opponentItems = Array(slots).fill('oran')
+    }
+    console.log(this.playerItems, this.opponentItems)
+
   }
 }
