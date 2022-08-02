@@ -229,6 +229,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
             }
             this.pokemon.reset()
           } catch (e: any) {
+            this.dialog.nativeElement!.close()
             this.snackbar.open(e.message, '', {duration: 5000})
           }
         } else {
@@ -268,6 +269,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
       }
       this.dialog.nativeElement!.showModal()
     } catch (e: any) {
+      this.dialog.nativeElement!.close()
       this.snackbar.open(e.message, '', {duration: 5000})
     }
   }
