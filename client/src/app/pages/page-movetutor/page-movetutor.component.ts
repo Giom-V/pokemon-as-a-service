@@ -29,7 +29,10 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   @ViewChild('evo') evo: EvolutionComponent
-  tms?: ItemId[] = []
+  tms?: {
+    key: ItemId
+    count: number
+  }[]
   heartScales: number = -1
   selection?: PokemonId
   selectionLabel?: string
@@ -53,7 +56,12 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
       if (user) {
         this.heartScales = user.items.heartscale || 0
         this.tms = Object.keys(user.items).sort()
-          .filter(item => ITEMS[item]?.category === 'tms') as ItemId[]
+          .filter(item => ITEMS[item]?.category === 'tms')
+          .filter(item => user.items[item] > 0)
+          .map(item => ({
+            key: item as ItemId,
+            count: user.items[item]
+          }))
       }
     })
 

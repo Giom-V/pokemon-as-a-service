@@ -10,13 +10,14 @@
 <mat-card>
   <h1>Use a TM</h1>
   <p>
-    You can use a <strong>Techincal Machine</strong> on some of your Pokémon if
+    You can use a <strong>Technical Machine</strong> on some of your Pokémon if
     you have the TM. This will use up that TM.
   </p>
   <ul>
     <li *ngFor="let tm of tms">
-      <sprite-item item="{{tm}}" (click)="teachMove(tm)"></sprite-item>
-      <move-span (click)="teachMove(tm)" move="{{tm.substring(3)}}"></move-span>
+      <sprite-item item="{{tm.key}}" (click)="teachMove(tm.key)"></sprite-item>
+      <span>x {{tm.count}}</span>
+      <move-span (click)="teachMove(tm.key)" move="{{tm.key.substring(3)}}"></move-span>
     </li>
   </ul>
 </mat-card>
