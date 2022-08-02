@@ -11,6 +11,7 @@ import * as Pkmn from './../../shared/src/pokemon'
 import { RuntimeOptions } from 'firebase-functions';
 import * as A from './adventure-log'
 import { BadgeId } from './../../shared/src/pokemon/types';
+import { Users } from './db-types';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -309,74 +310,36 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
     'The Battle Box has been closed and taped up.')
 })
 
-exports.battle_box_history = functions.https.onCall(async (data, context) => {
+const WEEK = 1000 * 60 * 60 * 24 * 7
+
+export const battle_box_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth!.uid;
-  const userSnapshot = await db.collection('users').doc(userId).get()
-  const {battleBoxRecord} = userSnapshot.data()!
-
-  const battleBoxHistory = await A.readBattleBox(userId, {limit: 1})
-
-  if (battleBoxHistory.length) {
-    return {
-      history: battleBoxHistory,
-      record: battleBoxRecord,
-    }
+  const ref = db.collection('users').doc(userId)
+  const userSnapshot = await ref.get()
+  const data = userSnapshot.data() as Users.Doc
+  const timeDiff = data.lastHistoryRequest ? Date.now() - data.lastHistoryRequest : Infinity
+  if (timeDiff < WEEK) {
+    throw new functions.https.HttpsError('cancelled', 'You requested data too recently')
   }
 
-  // Retroactively generate
+  await db.runTransaction(async t => {
+    t.update(ref, {
+      lastHistoryRequest: Date.now(),
+    })
+  })
 
-  const boxSnapshot = await db.collection('battleBox')
+  // TODO: Start pulling all user info
+
+  const historyBattleBox = (async () => {
+    const boxSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'asc')
       .get()
-  const boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data()) as BattleBoxEntry[]
-
-  await db.runTransaction(async t => {
-    for (const doc of boxSnapshotDocs) {
-      let timestamp
-      if (Number.isInteger(doc.timestamp)) {
-        timestamp = doc.timestamp
-      } else {
-        timestamp = (doc.timestamp as FirebaseFirestore.Timestamp).toMillis()
-      }
-      await A.updateBattleBox(t, {
-        userId,
-        battle: {
-          opponent: doc.opponent as BadgeId,
-          result: doc.result,
-          species: doc.species as BadgeId,
-          timestamp,
-        }
-      })
-    }
-  })
-
-
-  
-    // html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
-    //   ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
-    //   ` on ${dateString}`
-    // if (battle.result === 1) {
-    //   html += ` (WIN)`
-    // } else if (battle.result === 2) {
-    //   html += ` (LOSS)`
-    // } else {
-    //   html += ` (DRAW)`
-    // }
-    // html += '<br>'
-
-  const record = (() => {
-    if (battleBoxRecord) {
-      return `Your record: ` +
-        `${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}<br>`
-    } else {
-      return 'No records found'
-    }
+    return boxSnapshot.docs.map(doc => doc.data()) as BattleBoxEntry[]
   })()
 
   return {
-    history: [],
-    record: battleBoxRecord,
+    historyBattleBox,
   }
 })
 

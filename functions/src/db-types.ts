@@ -75,6 +75,10 @@ export namespace Users {
      */
     lastDayCareDate?: number
     /**
+     * Timestamp of last time user history was requested.
+     */
+    lastHistoryRequest?: number
+    /**
      * Count of the number of eggs created from daycare, public or private.
      */
     eggsLaid: number
