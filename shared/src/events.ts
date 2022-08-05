@@ -315,6 +315,17 @@ export const Events: EventMap = {
       return date.month() === 8 && date.date() === 21
     }
   },
+  'LOBSTER': {
+    title: 'National Lobster Day',
+    description: 'Time to celebrate our favorite crustaceans.',
+    frequentSpecies: [P.Corphish, P.Crawdaunt],
+    encounterHoldItems: ['heartscale'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 8 && date.date() === 25
+    }
+  },
   'HALLOWEEN': {
     title: 'Halloween',
     description: 'On this eve, our connection to the ghost world becomes eerily close.',

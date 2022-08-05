@@ -20,9 +20,10 @@ export type EventId =
   'SOFTWARE_FREEDOM_DAY' |
   'PIRATE_DAY' |
   'AUTUMN' |
+  'LOBSTER' |
   'HALLOWEEN' |
   'THANKSGIVING' |
   'WINTER' |
   'CHRISTMAS' |
   'NEW_YEARS_EVE'
-const eventCount =  26
+const eventCount =  27
