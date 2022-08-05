@@ -1899,6 +1899,7 @@ export const hoennBuilder = {
       ['Flamethrower', 'Solar Beam', 'Sunny Day'],
       ['Stone Edge', 'Shell Smash'],
       ['Earth Power', 'Amnesia'],
+      ['Lava Plume', 'Earthquake', 'Smokescreen'],
     ],
     shiny: 'WILD',
   }),
@@ -2129,6 +2130,7 @@ export const hoennBuilder = {
       ['Disarming Voice'],
       ['Heat Wave', 'Feather Dance'],
       ['Air Cutter', 'Astonish', 'Cotton Guard'],
+      ['Swift', 'Dazzling Gleam', 'Heal Bell'],
     ],
     shiny: 'WILD',
   }),
@@ -2155,6 +2157,7 @@ export const hoennBuilder = {
       ['Moonblast'],
       ['Heat Wave', 'Feather Dance'],
       ['Air Cutter', 'Draco Meteor', 'Ice Beam', 'Cotton Guard'],
+      ['Dazzling Gleam', 'Heal Bell'],
     ],
     shiny: 'WILD',
     mega: {

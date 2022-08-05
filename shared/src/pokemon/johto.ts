@@ -1109,7 +1109,8 @@ export const johtoBuilder = {
     novelMoves: [[],
       ['Thunder Punch', 'Ice Punch'],
       ['Hammer Arm', 'Rock Polish'],
-      ['Rock Slide', 'Ice Punch', 'Mimic']
+      ['Stone Edge', 'Ice Punch', 'Mimic'],
+      ['Rock Slide', 'Earthquake', 'Fake Tears'],
     ],
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],

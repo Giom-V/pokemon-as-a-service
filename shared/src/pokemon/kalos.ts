@@ -1209,14 +1209,16 @@ export const kalosBuilder = {
     hp: 43, attack: 70, defense: 48, spAttack: 50, spDefense: 60, speed: 38,
     move: ['Astonish', 'Seed Bomb'],
     moveTMs: [
-    'Solar Beam', 'Dream Eater', 'Snore', 'Dig', 'Shadow Ball', 
-    'Facade', 'Rock Slide', 'Shadow Claw', 'Bulldoze', 'Dark Pulse', 
-    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
-    'Confuse Ray', 'Sunny Day', 'Reflect', 'Safeguard', 'Ingrain', 
-    'Trick Room', 'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 
-    'Imprison', 'Confide', 'Venom Drench', 
-  ]
-
+      'Solar Beam', 'Dream Eater', 'Snore', 'Dig', 'Shadow Ball', 
+      'Facade', 'Rock Slide', 'Shadow Claw', 'Bulldoze', 'Dark Pulse', 
+      'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Confuse Ray', 'Sunny Day', 'Reflect', 'Safeguard', 'Ingrain', 
+      'Trick Room', 'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 
+      'Imprison', 'Confide', 'Venom Drench', 
+    ],
+    novelMoves: [[],
+      ['Feint Attack', "Forest's Curse"],
+    ],
   }),
   'potw-709': ensurePkmnBuilder({
     species: 'Trevenant', type1: 'Ghost', type2: 'Grass',
@@ -1226,18 +1228,17 @@ export const kalosBuilder = {
     hp: 85, attack: 110, defense: 76, spAttack: 65, spDefense: 82, speed: 56,
     move: ['Phantom Force', 'Wood Hammer'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Dig', 
-    'Earthquake', 'Shadow Ball', 'Facade', 'Rock Slide', 'Shadow Claw', 
-    'Bulldoze', 'Giga Impact', 'Dark Pulse', 'Nature Power', 'Secret Power', 
-    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Calm Mind', 
-    'Sunny Day', 'Reflect', 'Safeguard', 'Ingrain', 'Trick Room', 
-    'Attract', 'Substitute', 'Leech Seed', 'Hone Claws', 'Telekinesis', 
-    'Imprison', 'Confide', 'Venom Drench', 
-  ],
-  novelMoves: [[],
-    // ["Forest's Curse"]
-  ],
-
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Dig', 
+      'Earthquake', 'Shadow Ball', 'Facade', 'Rock Slide', 'Shadow Claw', 
+      'Bulldoze', 'Giga Impact', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+      'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Calm Mind', 
+      'Sunny Day', 'Reflect', 'Safeguard', 'Ingrain', 'Trick Room', 
+      'Attract', 'Substitute', 'Leech Seed', 'Hone Claws', 'Telekinesis', 
+      'Imprison', 'Confide', 'Venom Drench', 
+    ],
+    novelMoves: [[],
+      ['Horn Leech', 'Feint Attack', "Forest's Curse"]
+    ],
   }),
   'potw-710': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
@@ -1249,13 +1250,15 @@ export const kalosBuilder = {
     hp: 49, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 51,
     move: ['Astonish', 'Bullet Seed'],
     moveTMs: [
-    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
-    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
-    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
-    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
-    'Leech Seed', 'Telekinesis', 'Confide', 
-  ]
-
+      'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+      'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+      'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+      'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+      'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Smash', 'Trick-or-Treat'],
+    ],
   }),
   'potw-710-small': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
@@ -1266,13 +1269,15 @@ export const kalosBuilder = {
     hp: 44, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 56,
     move: ['Astonish', 'Bullet Seed'],
     moveTMs: [
-    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
-    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
-    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
-    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
-    'Leech Seed', 'Telekinesis', 'Confide', 
-  ]
-
+      'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+      'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+      'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+      'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+      'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Smash', 'Trick-or-Treat'],
+    ],
   }),
   'potw-710-average': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
@@ -1283,13 +1288,15 @@ export const kalosBuilder = {
     hp: 49, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 51,
     move: ['Astonish', 'Bullet Seed'],
     moveTMs: [
-    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
-    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
-    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
-    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
-    'Leech Seed', 'Telekinesis', 'Confide', 
-  ]
-
+      'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+      'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+      'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+      'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+      'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Smash', 'Trick-or-Treat'],
+    ],
   }),
   'potw-710-large': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
@@ -1300,13 +1307,15 @@ export const kalosBuilder = {
     hp: 54, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 46,
     move: ['Astonish', 'Bullet Seed'],
     moveTMs: [
-    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
-    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
-    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
-    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
-    'Leech Seed', 'Telekinesis', 'Confide', 
-  ]
-
+      'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+      'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+      'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+      'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+      'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Smash', 'Trick-or-Treat'],
+    ],
   }),
   'potw-710-super': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
@@ -1317,13 +1326,15 @@ export const kalosBuilder = {
     hp: 59, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 41,
     move: ['Astonish', 'Bullet Seed'],
     moveTMs: [
-    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
-    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
-    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
-    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
-    'Leech Seed', 'Telekinesis', 'Confide', 
-  ]
-
+      'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+      'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+      'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+      'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+      'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Smash', 'Trick-or-Treat'],
+    ],
   }),
   'potw-711': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
@@ -1334,17 +1345,15 @@ export const kalosBuilder = {
     hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
     move: ['Seed Bomb', 'Phantom Force'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
-    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
-    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
-    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
-    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
-    
-  ],
-  novelMoves: [[],
-    // ['Trick-or-Treat']
-  ],
-
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+      'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+      'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+      'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Trick-or-Treat']
+    ],
   }),
   'potw-711-small': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
@@ -1354,17 +1363,15 @@ export const kalosBuilder = {
     hp: 55, attack: 85, defense: 122, spAttack: 58, spDefense: 75, speed: 99,
     move: ['Seed Bomb', 'Phantom Force'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
-    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
-    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
-    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
-    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
-    
-  ],
-  novelMoves: [[],
-    // ['Trick-or-Treat']
-  ],
-
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+      'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+      'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+      'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Trick-or-Treat']
+    ],
   }),
   'potw-711-average': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
@@ -1374,17 +1381,15 @@ export const kalosBuilder = {
     hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
     move: ['Seed Bomb', 'Phantom Force'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
-    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
-    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
-    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
-    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
-    
-  ],
-  novelMoves: [[],
-    // ['Trick-or-Treat']
-  ],
-
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+      'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+      'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+      'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Trick-or-Treat']
+    ],
   }),
   'potw-711-large': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
@@ -1394,17 +1399,15 @@ export const kalosBuilder = {
     hp: 75, attack: 95, defense: 122, spAttack: 58, spDefense: 75, speed: 69,
     move: ['Seed Bomb', 'Phantom Force'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
-    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
-    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
-    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
-    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
-    
-  ],
-  novelMoves: [[],
-    // ['Trick-or-Treat']
-  ],
-
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+      'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+      'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+      'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Trick-or-Treat']
+    ],
   }),
   'potw-711-super': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
@@ -1414,17 +1417,15 @@ export const kalosBuilder = {
     hp: 85, attack: 100, defense: 122, spAttack: 58, spDefense: 75, speed: 54,
     move: ['Seed Bomb', 'Phantom Force'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
-    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
-    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
-    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
-    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
-    
-  ],
-  novelMoves: [[],
-    // ['Trick-or-Treat']
-  ],
-
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+      'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+      'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+      'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Trick-or-Treat']
+    ],
   }),
   'potw-712': ensurePkmnBuilder({
     species: 'Bergmite', type1: 'Ice',
@@ -1435,13 +1436,15 @@ export const kalosBuilder = {
     hp: 55, attack: 69, defense: 85, spAttack: 32, spDefense: 35, speed: 28,
     move: ['Ice Ball'],
     moveTMs: [
-    'Snore', 'Double-Edge', 'Icy Wind', 'Rock Tomb', 'Facade', 
-    'Water Pulse', 'Rock Slide', 'Stone Edge', 'Flash Cannon', 'Frost Breath', 
-    'Secret Power', 'Surf', 'Protect', 'Swagger', 'Iron Defense', 
-    'Hail', 'Rain Dance', 'Safeguard', 'Rock Polish', 'Attract', 
-    'Substitute', 'Mist', 'Confide', 
-  ]
-
+      'Snore', 'Double-Edge', 'Icy Wind', 'Rock Tomb', 'Facade', 
+      'Water Pulse', 'Rock Slide', 'Stone Edge', 'Flash Cannon', 'Frost Breath', 
+      'Secret Power', 'Surf', 'Protect', 'Swagger', 'Iron Defense', 
+      'Hail', 'Rain Dance', 'Safeguard', 'Rock Polish', 'Attract', 
+      'Substitute', 'Mist', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Bite', 'Iron Defense'],
+    ],
   }),
   'potw-713': ensurePkmnBuilder({
     species: 'Avalugg', type1: 'Ice',
@@ -1451,14 +1454,16 @@ export const kalosBuilder = {
     hp: 95, attack: 117, defense: 184, spAttack: 44, spDefense: 46, speed: 28,
     move: ['Avalanche'],
     moveTMs: [
-    'Hyper Beam', 'Snore', 'Double-Edge', 'Earthquake', 'Icy Wind', 
-    'Rock Tomb', 'Facade', 'Water Pulse', 'Rock Slide', 'Stone Edge', 
-    'Flash Cannon', 'Bulldoze', 'Frost Breath', 'Giga Impact', 'Secret Power', 
-    'Superpower', 'Surf', 'Protect', 'Swagger', 'Iron Defense', 
-    'Hail', 'Rain Dance', 'Safeguard', 'Rock Polish', 'Attract', 
-    'Substitute', 'Wide Guard', 'Mist', 'Confide', 
-  ]
-
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Earthquake', 'Icy Wind', 
+      'Rock Tomb', 'Facade', 'Water Pulse', 'Rock Slide', 'Stone Edge', 
+      'Flash Cannon', 'Bulldoze', 'Frost Breath', 'Giga Impact', 'Secret Power', 
+      'Superpower', 'Surf', 'Protect', 'Swagger', 'Iron Defense', 
+      'Hail', 'Rain Dance', 'Safeguard', 'Rock Polish', 'Attract', 
+      'Substitute', 'Wide Guard', 'Mist', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Skull Bash', 'Iron Defense'],
+    ],
   }),
   'potw-714': ensurePkmnBuilder({
     species: 'Noibat', type1: 'Flying', type2: 'Dragon',
@@ -1617,6 +1622,9 @@ export const kalosBuilder = {
       'Hail', 'Sandstorm', 'Sunny Day', 'Reflect', 'Light Screen', 
       'Safeguard', 'Rock Polish', 'Trick Room', 'Endeavor', 'Substitute', 
       'Guard Split', 'Wonder Room', 'Telekinesis', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Psychic', 'Magnet Rise'],
     ],
     mega: {
       attack: 160, defense: 110, spAttack: 160, spDefense: 110, speed: 110,

@@ -1427,6 +1427,7 @@ export const sinnohBuilder = {
       ['Double-Edge'],
       ['Rock Polish'],
       ['Earth Power', 'Mimic'],
+      ['Rock Slide', 'Magnitude', 'Fake Tears'],
     ],
   }),
   'potw-439': ensurePkmnBuilder({

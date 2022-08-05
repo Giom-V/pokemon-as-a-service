@@ -236,6 +236,7 @@ export const unovaBuilder = {
       ['Bite', 'Hypnosis'],
       ['Slam', 'Iron Tail', 'Screech'],
       ['Seed Bomb', 'Focus Energy'],
+      ['Acid', 'Rototiller'],
     ],
   }),
   'potw-505': ensurePkmnBuilder({
@@ -258,6 +259,7 @@ export const unovaBuilder = {
       ['Crunch', 'Confuse Ray'],
       ['Slam', 'Iron Tail', 'Screech'],
       ['Seed Bomb', 'Focus Energy'],
+      ['Acid', 'Rototiller'],
     ],
   }),
   'potw-506': ensurePkmnBuilder({
@@ -1701,6 +1703,7 @@ export const unovaBuilder = {
       ['Rock Blast', 'Amnesia'],
       ['Drain Punch', 'Toxic'],
       ['Seed Bomb', 'Recycle'],
+      ['Stomping Tantrum', 'Poison Gas'],
     ],
   }),
   'potw-569': ensurePkmnBuilder({
@@ -1722,6 +1725,7 @@ export const unovaBuilder = {
       ['Rock Blast', 'Amnesia'],
       ['Drain Punch', 'Toxic'],
       ['Seed Bomb', 'Recycle'],
+      ['Sludge Wave', 'Stomping Tantrum', 'Poison Gas']
     ],
   }),
   'potw-570': ensurePkmnBuilder({
@@ -2148,6 +2152,7 @@ export const unovaBuilder = {
       ['Drill Run', 'Quick Guard'],
       ['Poison Jab', 'Sleep Powder'],
       ['Throat Chop', 'Quick Guard'],
+      ['Aerial Ace', 'Poison Powder'],
     ],
   }),
   'potw-589': ensurePkmnBuilder({
@@ -2168,6 +2173,7 @@ export const unovaBuilder = {
       ['Megahorn', 'Drill Run', 'Quick Guard'],
       ['Poison Jab', 'Sleep Powder'],
       ['Throat Chop', 'Quick Guard'],
+      ['Fell Stinger', 'Smart Strike', 'Aerial Ace', 'Poison Powder'],
     ],
   }),
   'potw-590': ensurePkmnBuilder({
@@ -2755,6 +2761,7 @@ export const unovaBuilder = {
       ['Mega Drain', 'Acid Armor'],
       ['Infestation', 'Acid', 'Dig'],
       ['Signal Beam', 'Acid Spray', 'Guard Swap'],
+      ['Swift', 'Double Team'],
     ],
   }),
   'potw-617': ensurePkmnBuilder({
@@ -2776,7 +2783,7 @@ export const unovaBuilder = {
       ['Giga Drain', 'Substitute'],
       ['Focus Blast', 'Acid Armor'],
       ['Signal Beam', 'Acid Spray', 'Guard Swap'],
-      // ['Water Shuriken'],
+      ['Swift', 'Water Shuriken', 'Double Team'],
     ],
   }),
   'potw-618': ensurePkmnBuilder({
