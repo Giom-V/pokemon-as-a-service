@@ -1460,7 +1460,7 @@ const ENCOUNTERS_HIDDENGROTTO = (user: Users.Doc, now: Date, location: Location,
 
   list.push(...addIf(P.Absol, {count: 2, weather: 'Cloudy'}, p))
   list.push(...addIf(P.Granbull, {count: 2, weather: 'Fog'}, p))
-  list.push(...addIf(P.Amoonguss {count: 2, weather: 'Heat Wave'}, p))
+  list.push(...addIf(P.Amoonguss, {count: 2, weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Manectric, {count: 2, weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Gligar, {count: 2, weather: 'Sandstorm'}, p))
   list.push(...addIf(P.Pelipper, {count: 2, weather: 'Rain'}, p))
@@ -1798,6 +1798,7 @@ export const ENCOUNTERS: EncounterTable = {
   // Lure encounters
   trophygardenkey: ENCOUNTERS_BACKLOT,
   friendsafaripass: ENCOUNTER_FRIENDSAFARI,
+  colressmchn: ENCOUNTERS_HIDDENGROTTO,
 }
 
 // 5% chance of finding an item

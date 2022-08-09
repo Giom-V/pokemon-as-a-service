@@ -178,7 +178,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Forest's Curse": { name: "Forest's Curse", type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is hit by a strange force and becomes Grass-type." },
    "Foul Play": { name: "Foul Play", type: 'Dark', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user hits the target with anger. The user does more damage the higher the target's attack." },
    "Freeze-Dry": { name: "Freeze-Dry", type: 'Ice', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "A rapid cooling of the target may leave them frozen. This move is super-effective against Water-types." },
-   "Freeze Shock": { name: "Freeze Shock", type: 'Ice', attackKey: 'spAttack', power: 1.6, accuracy: 0.9, flavor: "The user unleashes by a burst of shocking cold. This may leave the target paralyzed." },
+   "Freeze Shock": { name: "Freeze Shock", type: 'Ice', attackKey: 'attack', power: 1.6, accuracy: 0.9, flavor: "The user unleashes by a burst of shocking cold. This may leave the target paralyzed." },
    "Frenzy Plant": { name: "Frenzy Plant", type: 'Grass', attackKey: 'spAttack', power: 1.7, accuracy: 0.9, flavor: "The user conjures large roots to strike the target. The user needs to recharge afterwards." },
    "Frost Breath": { name: "Frost Breath", type: 'Ice', attackKey: 'spAttack', power: 0.8, accuracy: 0.9, flavor: "The user exhales a freezing stream of air. This always lands a critical hit." },
    "Frustration": { name: "Frustration", type: 'Normal', attackKey: 'attack', power: 0.71, accuracy: 1, flavor: "The user attacks with the power of anger" },
@@ -531,6 +531,8 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Zap Cannon": { name: "Zap Cannon", type: 'Electric', attackKey: 'spAttack', power: 1.4, accuracy: 0.5, flavor: "The user unleashes a devastating burst of power. The target becomes paralyzed." },
    "Zen Headbutt": { name: "Zen Headbutt", type: 'Psychic', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user tackles the target in a meditative strike. The target might flinch." },
    "Double-Edge_Aerilate": { name: "Double-Edge", type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
+   "Double-Edge_Galvanize": { name: "Double-Edge", type: 'Electric', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
+   "Self-Destruct_Galvanize": { name: "Self-Destruct", type: 'Electric', attackKey: 'attack', power: 2.25, accuracy: 1, flavor: "The user blows up. It does devastating damage to all those nearby." },
    "Hyper Voice_Pixelate": { name: "Hyper Voice", type: 'Fairy', attackKey: 'spAttack', power: 1.1, accuracy: 0.9, flavor: "The user creates a loud explosion of noise." },
    "Body Slam_Refrigerate": { name: "Body Slam", type: 'Ice', attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "The target is crushed by the user. It may leave them paralyzed." },
    "Thunder Wave_Normalize": { name: "Thunder Wave", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user emits a low-voltage electrical current that paralyzes the target." },
@@ -1250,6 +1252,8 @@ export type MoveId =
   "Zap Cannon" |
   "Zen Headbutt" |
   "Double-Edge_Aerilate" |
+  "Double-Edge_Galvanize" |
+  "Self-Destruct_Galvanize" |
   "Hyper Voice_Pixelate" |
   "Body Slam_Refrigerate" |
   "Thunder Wave_Normalize" |

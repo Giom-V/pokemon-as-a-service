@@ -16,13 +16,6 @@ import * as fs from 'fs';
 import * as mkdirp from 'mkdirp';
 import { ITEMS } from './shared/src/items-list';
 import * as daycareClub from './shared/src/breeding-club';
-import {
-  forecastBoss,
-  regionBoss,
-  standardBosses,
-  terrainBoss,
-  timeBoss
-} from './shared/src/raid-bosses';
 
 console.log('Do not forget to switch to Node 12 or higher.')
 

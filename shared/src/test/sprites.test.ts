@@ -53,6 +53,7 @@ test('Verify dancing berry sprites', t => {
   const suffixes = ['TreeTaller', 'TreeBloom', 'TreeBerry']
   items.forEach(([key, item]) => {
     if (item.category !== 'berry') return
+    if (key === 'hopo') return // PLA-exclusive berry w/o grow sprites
     suffixes.forEach(suffix => {
       t.true(fs.existsSync(`../images/sprites/farm/${key}${suffix}.png`), `Cannot find sprite ${key}${suffix}.png`)
     })
