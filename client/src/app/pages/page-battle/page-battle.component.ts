@@ -145,7 +145,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
 
   async loadLeaderboard() {
     const res = await this.firebase.exec('battle_leaderboards', {})
-    this.leaderboardData = res.data
+    this.leaderboardData = res.data.data
     this.populateLeaderboard('Traditional')
   }
 
