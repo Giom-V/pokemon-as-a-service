@@ -18,6 +18,10 @@
   }
 }
 
+#results-table {
+  text-align: center;
+}
+
 .secret.small {
   width: 14pt;
   margin-top: 0px;

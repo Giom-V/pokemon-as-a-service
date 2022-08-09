@@ -12,6 +12,9 @@ sprite-pokemon.opponent {
   filter: contrast(0);
   animation: shiftright 0.5s 1 linear;
   animation-fill-mode: forwards;
+
+  animation-delay: 0.5s;
+  margin-left: 32px;
 }
 
 @keyframes shiftleft {
