@@ -70,6 +70,13 @@
       </em></small>
       <br>
 
+      <mat-slide-toggle [(ngModel)]="shouldRefreshUser">
+        Resync user data after throwing
+      </mat-slide-toggle>
+      <br>
+      <small>It's recommended to keep this on.</small>
+      <br>
+
       <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
         Throw
         <sprite-item item="{{selected}}"></sprite-item>
@@ -83,6 +90,32 @@
       </p>
 
       <sprite-item item="greatball" (click)="select('greatball')"></sprite-item>
+      <br><br>
+
+      <mat-slide-toggle [(ngModel)]="duplicates">
+        Catch Pokémon you already have
+      </mat-slide-toggle>
+      <br>
+      <small><em>
+        Note: If you haven't caught both male/female of a species, you will
+        continue to catch them even with this option turned off.
+      </em></small>
+      <br>
+
+      <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
+        Throw
+        <sprite-item item="{{selected}}"></sprite-item>
+      </button>
+      <br>
+      <small *ngIf="selected">You have {{selectionCount}}.</small>
+
+    </mat-tab>
+    <mat-tab label="Hidden Grotto" *ngIf="charms.grotto">
+      <p>
+        The <strong>Colress MCHN</strong> lets you find hidden hideaways where Pokémon may appear.
+      </p>
+
+      <sprite-item item="ultraball" (click)="select('ultraball')"></sprite-item>
       <br><br>
 
       <mat-slide-toggle [(ngModel)]="duplicates">
@@ -174,7 +207,7 @@
   <p>
     <sprite-pokemon badge="{{catch.speciesId}}"></sprite-pokemon>
     <br>
-    You caught a wild {{catch.species}}!
+    You caught a wild <strong>{{catch.species}}</strong>!
     <br>
   </p>
   <div *ngIf="catch.holdItem">
@@ -184,10 +217,10 @@
     You placed it in your bag.
   </div>
   <p>
-    {{catch.species}} was sent to the PC!
+    <strong>{{catch.species}}</strong> was sent to the PC!
   </p>
   <div *ngIf="!catch.duplicates">
-    {{catch.species}}'s information was added to the Pokédex:<br>
+    <strong>{{catch.species}}</strong>'s information was added to the Pokédex:<br>
     <em>{{catch.entry}}</em>
   </div>
 </mat-card>

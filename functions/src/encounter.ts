@@ -23,6 +23,7 @@ import { ITEMS } from '../../shared/src/items-list'
 import { FriendSafariMap } from '../../shared/src/friend-safari'
 import { randomVariant } from '../../shared/src/farming'
 import { get } from '../../shared/src/pokemon'
+import randomItem from '../../shared/src/random-item'
 
 function setGender(id: BadgeId, gender: PokemonGender) {
   const badge = new TeamsBadge(id);
@@ -1403,6 +1404,282 @@ const ENCOUNTER_FRIENDSAFARI = (user: Users.Doc, now: Date, location: Location, 
   }
 }
 
+const ENCOUNTERS_HIDDENGROTTO = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const grottoCommon = [
+    P.Nidoran_F,
+    P.Nidoran_M,
+    P.Venonat,
+    P.Golduck,
+    P.Muk,
+    P.Kingler,
+    P.Tangela,
+    P.Dragonair,
+    P.Dunsparce,
+    P.Corsola,
+    P.Lombre,
+    P.Nosepass,
+    P.Zangoose,
+    P.Seviper,
+    P.Spheal,
+    P.Pachirisu,
+    P.Skorupi,
+    P.Chatot,
+    P.Watchog,
+    P.Zebstrika,
+    P.Bibarel,
+    P.Foongus,
+    P.Liepard,
+    P.Minccino,
+    P.Woobat,
+    P.Garbodor,
+    P.Mienfoo,
+    P.Bouffalant
+  ] as BadgeId[]
+
+  const grottoUncommon = [
+    P.Eevee,
+    P.Vaporeon,
+    P.Jolteon,
+    P.Flareon,
+    P.Espeon,
+    P.Umbreon,
+    P.Stunky,
+    P.Glameow,
+    P.Glaceon,
+    P.Leafeon,
+  ] as BadgeId[]
+  const list: BadgeId[] = []
+
+  for (const badge of grottoCommon) {
+    list.push(...addIf(badge, {count: 4}, p))
+  }
+  for (const badge of grottoUncommon) {
+    list.push(...addIf(badge, {count: 1}, p))
+  }
+
+  list.push(...addIf(P.Absol, {count: 2, weather: 'Cloudy'}, p))
+  list.push(...addIf(P.Granbull, {count: 2, weather: 'Fog'}, p))
+  list.push(...addIf(P.Amoonguss {count: 2, weather: 'Heat Wave'}, p))
+  list.push(...addIf(P.Manectric, {count: 2, weather: 'Thunderstorm'}, p))
+  list.push(...addIf(P.Gligar, {count: 2, weather: 'Sandstorm'}, p))
+  list.push(...addIf(P.Pelipper, {count: 2, weather: 'Rain'}, p))
+  list.push(...addIf(P.Drifloon, {count: 2, weather: 'Windy'}, p))
+  list.push(...addIf(P.Cubchoo, {count: 2, weather: 'Diamond Dust'}, p))
+  list.push(...addIf(P.Cubchoo, {count: 2, weather: 'Snow'}, p))
+
+  /**
+   * Forest: Pinwheel Forest
+   * Mountain: Giant Chasm
+   * Gardens: Abundant Shrine
+   * Rainforest: Lostlorn Forest
+   * Rural: Floccesy Ranch
+   */
+  list.push(...addIf(P.Butterfree, {count: 2, terrain: 'Forest', item: ['lightstone']}, p))
+  list.push(...addIf(P.Beedrill, {count: 2, terrain: 'Forest', item: ['darkstone']}, p))
+  list.push(...addIf(P.Clefairy, {count: 3, terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Vulpix, {count: 1, terrain: 'Gardens'}, p))
+  list.push(...addIf(P.Golduck, {count: 2, terrain: 'Gardens'}, p))
+  list.push(...addIf(P.Poliwhirl, {count: 1, terrain: 'Forest'}, p))
+  list.push(...addIf(P.Pinsir, {count: 1, terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Ditto, {count: 1, terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Marill, {count: 3, terrain: 'Rural'}, p))
+  list.push(...addIf(P.Murkrow, {count: 1, terrain: 'Forest'}, p))
+  list.push(...addIf(P.Dunsparce, {count: 1, terrain: 'Rural'}, p))
+  list.push(...addIf(P.Heracross, {count: 1, terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Sneasel, {count: 1, terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Breloom, {count: 2, terrain: 'Forest'}, p))
+  list.push(...addIf(P.Hariyama, {count: 3, terrain: 'Forest', item: ['darkstone']}, p))
+  list.push(...addIf(P.Medicham, {count: 3, terrain: 'Forest', item: ['lightstone']}, p))
+  list.push(...addIf(P.Swablu, {count: 1, terrain: 'Gardens'}, p))
+  list.push(...addIf(P.Bagon, {count: 1, terrain: 'Forest'}, p))
+  list.push(...addIf(P.Metang, {count: 1, terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Combee, {count: 3, terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Bronzor, {count: 2, terrain: 'Gardens'}, p))
+  list.push(...addIf(P.Herdier, {count: 2, terrain: 'Rural'}, p))
+  list.push(...addIf(P.Leavanny, {count: 2, terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Amoonguss, {count: 3, terrain: 'Forest'}, p))
+  list.push(...addIf(P.Amoonguss, {count: 3, terrain: 'Gardens'}, p))
+
+  return {
+    list,
+    shinyMultipler: 1.5,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.1) {
+        // Rare item (10%)
+        const items: ItemId[] = [
+          'firestone', 'thunderstone', 'waterstone', 'leafstone',
+          'bigmushroom', 'redshard', 'blueshard', 'yellowshard', 'greenshard',
+          'expcandym', 'expcandyl', 'dawnstone', 'duskstone', 'shinystone',
+          'moonstone', 'sunstone',
+        ]
+        return randomItem(items)
+      } else if (p < 0.35) {
+        // Somewhat more common item (25%)
+        const items: ItemId[] = [
+          'pokeball', 'greatball', 'growthmulch', 'dampmulch', 'stablemulch',
+          'gooeymulch', 'tinymushroom', 'expcandys',
+        ]
+        return randomItem(items)
+      }
+      return ''
+    },
+  }
+}
+
+const ENCOUNTERS_FEATHERBALL = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const day = new Date().getDate()
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Starly, {count: 2}, p))
+
+  list.push(...addIf(P.Magikarp, {count: 2}, p))
+  list.push(...addIf(P.Mantyke, {count: 2}, p))
+  return {
+    list,
+    shinyMultipler: 2,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.01) {
+        return 'stardust'
+      } else if (p < 0.1) {
+        return 'skytumblestone'
+      } else if (p < 0.15) {
+        return 'apricorn'
+      }
+      return ''
+    },
+  }
+}
+
+const ENCOUNTERS_WINGBALL = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const day = new Date().getDate()
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Magneton, {count: 2}, p))
+  list.push(...addIf(P.Murkrow, {count: 2}, p))
+  list.push(...addIf(P.Staravia, {count: 2}, p))
+  list.push(...addIf(P.Golbat, {count: 2}, p))
+
+  list.push(...addIf(P.Barboach, {count: 2}, p))
+  list.push(...addIf(P.Finneon, {count: 2}, p))
+  list.push(...addIf(P.Tentacool, {count: 2}, p))
+  return {
+    list,
+    shinyMultipler: 2,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.01) {
+        return 'shinystone'
+      } if (p < 0.1) {
+        return 'skytumblestone'
+      } else if (p < 0.15) {
+        return 'apricorn'
+      }
+      return ''
+    },
+  }
+}
+
+const ENCOUNTERS_JETBALL = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const day = new Date().getDate()
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Gyarados, {count: 2}, p))
+  list.push(...addIf(P.Crobat, {count: 2}, p))
+  list.push(...addIf(P.Staraptor, {count: 2}, p))
+  list.push(...addIf(P.Honchkrow, {count: 2}, p))
+  list.push(...addIf(P.Magnezone, {count: 2}, p))
+  list.push(...addIf(P.Togekiss, {count: 2}, p))
+
+  list.push(...addIf(P.Whiscash, {count: 2}, p))
+  list.push(...addIf(P.Mantine, {count: 2}, p))
+  list.push(...addIf(P.Tentacruel, {count: 2}, p))
+  return {
+    list,
+    shinyMultipler: 2,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.01) {
+        return 'dawnstone'
+      } else if (p < 0.1) {
+        return 'skytumblestone'
+      } else if (p < 0.15) {
+        return 'apricorn'
+      }
+      return ''
+    },
+  }
+}
+
+const ENCOUNTERS_LEADENBALL = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const day = new Date().getDate()
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Geodude, {count: 2}, p))
+  list.push(...addIf(P.Nosepass, {count: 2}, p))
+  list.push(...addIf(P.Snorunt, {count: 2}, p))
+  list.push(...addIf(P.Bronzor, {count: 2}, p))
+  list.push(...addIf(P.Bonsly, {count: 2}, p))
+  list.push(...addIf(P.Gible, {count: 2}, p))
+  list.push(...addIf(P.Bergmite, {count: 2}, p))
+  
+  list.push(...addIf(P.Aipom, {count: 2}, p))
+  list.push(...addIf(Potw(P.Burmy, {form: 'plant'}), {count: 2}, p))
+  list.push(...addIf(Potw(P.Burmy, {form: 'sandy'}), {count: 2}, p))
+  list.push(...addIf(Potw(P.Burmy, {form: 'trash'}), {count: 2}, p))
+  list.push(...addIf(P.Combee, {count: 2}, p))
+  list.push(...addIf(P.Cherubi, {count: 2}, p))
+  list.push(...addIf(P.Pachirisu, {count: 2}, p))
+  return {
+    list,
+    shinyMultipler: 2,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.01) {
+        return 'stardust'
+      } else if (p < 0.1) {
+        return 'blacktumblestone'
+      } else if (p < 0.15) {
+        return 'apricorn'
+      }
+      return ''
+    },
+  }
+}
+
+const ENCOUNTERS_GIGATONBALL = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const day = new Date().getDate()
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Graveler, {count: 2}, p))
+  list.push(...addIf(P.Glalie, {count: 2}, p))
+  list.push(...addIf(P.Bronzong, {count: 2}, p))
+  list.push(...addIf(P.Garchomp, {count: 2}, p))
+
+  list.push(...addIf(P.Heracross, {count: 2}, p))
+  list.push(...addIf(P.Wormadam_Plant, {count: 2}, p))
+  list.push(...addIf(P.Wormadam_Sandy, {count: 2}, p))
+  list.push(...addIf(P.Wormadam_Trash, {count: 2}, p))
+  list.push(...addIf(P.Cherrim, {count: 2}, p))
+  return {
+    list,
+    shinyMultipler: 2,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.01) {
+        return 'blackaugurite'
+      } else if (p < 0.1) {
+        return 'blacktumblestone'
+      } else if (p < 0.15) {
+        return 'apricorn'
+      }
+      return ''
+    },
+  }
+}
+
 const ENCOUNTERS_NONE = () => {
   return {
     shinyMultipler: 0,
@@ -1511,11 +1788,11 @@ export const ENCOUNTERS: EncounterTable = {
   // Placed here for completion
   beastball: ENCOUNTERS_NONE,
   cherishball: ENCOUNTERS_NONE,
-  leadenball: ENCOUNTERS_NONE,
-  gigatonball: ENCOUNTERS_NONE,
-  featherball: ENCOUNTERS_NONE,
-  wingball: ENCOUNTERS_NONE,
-  jetball: ENCOUNTERS_NONE,
+  leadenball: ENCOUNTERS_LEADENBALL,
+  gigatonball: ENCOUNTERS_GIGATONBALL,
+  featherball: ENCOUNTERS_FEATHERBALL,
+  wingball: ENCOUNTERS_WINGBALL,
+  jetball: ENCOUNTERS_JETBALL,
   originball: ENCOUNTERS_NONE,
   strangeball: ENCOUNTERS_NONE,
   // Lure encounters
@@ -1531,51 +1808,72 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Rattata]: 'chilan',
   [P.Raticate]: 'chilan',
   [P.Fearow]: ['healthwing', 'swiftwing'],
-  [P.Pikachu]: 'lightball',
-  [P.Clefairy]: 'moonstone',
+  [P.Pikachu]: ['lightball', 'oran'],
+  [P.Raichu]: ['lightball', 'oran'],
+  [P.Clefairy]: ['moonstone', 'leppa'],
+  [P.Clefairy]: ['starpiece', 'leppa'],
+  [P.Vulpix]: ['aspear'],
+  [P.Ninetales]: ['rawst'],
+  [P.Zubat]: ['chesto'],
+  [P.Golbat]: ['chesto'],
   [P.Paras]: 'bigmushroom',
   [P.Parasect]: 'bigmushroom',
   [P.Dugtrio]: 'softsand',
   [P.Mankey]: 'payapa',
   [P.Primeape]: 'payapa',
   [P.Poliwhirl]: 'kingsrock',
-  [P.Kadabra]: 'twistedspoon',
-  [P.Alakazam]: 'twistedspoon',
-  [P.Machop]: 'blackbelt',
-  [P.Machoke]: 'focusband',
+  [P.Abra]: ['hopo'],
+  [P.Kadabra]: ['twistedspoon', 'hopo'],
+  [P.Alakazam]: ['twistedspoon', 'hopo'],
+  [P.Machop]: ['blackbelt', 'tumblestone'],
+  [P.Machoke]: ['focusband', 'tumblestone'],
+  [P.Machamp]: ['expertbelt', 'tumblestone'],
   [P.Weepinbell]: 'leafstone',
-  [P.Geodude]: 'everstone',
-  [P.Graveler]: 'everstone',
-  [P.Golem]: 'everstone',
-  [P.Ponyta]: 'shuca',
-  [P.Rapidash]: 'shuca',
+  [P.Geodude]: ['everstone', 'tumblestone'],
+  [P.Graveler]: ['everstone', 'tumblestone'],
+  [P.Golem]: ['everstone', 'tumblestone'],
+  [P.Ponyta]: ['shuca', 'rawst'],
+  [P.Rapidash]: ['shuca', 'rawst'],
+  [P.Tentacool]: ['pecha'],
+  [P.Tentacruel]: ['pecha'],
   [P.Slowpoke]: 'kingsrock',
-  [P.Magnemite]: 'magnet',
-  [P.Magneton]: 'magnet',
+  [P.Magnemite]: ['magnet', 'ironchunk'],
+  [P.Magneton]: ['magnet', 'ironchunk', 'metalcoat'],
   [P.Farfetchd]: 'leek',
   [P.Dodrio]: 'sharpbeak',
   [P.Grimer]: 'nugget',
   [P.Muk]: 'nugget',
   [P.Shellder]: 'bigpearl',
   [P.Cloyster]: 'bigpearl',
-  [P.Onix]: 'nugget',
+  [P.Gastly]: ['chesto'],
+  [P.Haunter]: ['chesto'],
+  [P.Gengar]: ['chesto'],
+  [P.Onix]: ['nugget', 'blacktumblestone'],
   [P.Marowak]: 'thickclub',
   [P.Hitmonlee]: 'protein',
   [P.Hitmonchan]: 'iron',
-  [P.Chansey]: 'luckypunch',
+  [P.Rhyhorn]: ['blacktumblestone'],
+  [P.Rhydon]: ['blacktumblestone'],
+  [P.Chansey]: ['luckypunch', 'razz', 'ovalstone'],
   [P.Horsea]: 'dragonscale',
   [P.Seadra]: 'dragonscale',
   [P.Staryu]: 'starpiece',
   [P.Starmie]: 'starpiece',
-  [P.Mr_Mime]: 'leppa',
+  [P.Mr_Mime]: ['leppa', 'chesto'],
   [P.Scyther]: 'silverpowder',
   [P.Jynx]: 'nevermeltice',
-  [P.Electabuzz]: 'electirizer',
-  [P.Magmar]: 'magmarizer',
-  [P.Gyarados]: 'deepseatooth',
+  [P.Electabuzz]: ['electirizer', 'cheri'],
+  [P.Magmar]: ['magmarizer', 'rawst'],
+  [P.Magikarp]: ['tumblestone'],
+  [P.Gyarados]: ['deepseatooth', 'skytumblestone'],
   [P.Lapras]: 'mysticwater',
   [P.Ditto]: ['metalpowder', 'quickpowder'],
-  [P.Snorlax]: 'leftovers',
+  [P.Eevee]: ['razz'],
+  [P.Vaporeon]: ['razz'],
+  [P.Jolteon]: ['razz'],
+  [P.Flareon]: ['razz'],
+  [P.Porygon]: ['skytumblestone'],
+  [P.Snorlax]: ['leftovers', 'sitrus'],
   [P.Dratini]: 'dragonscale',
   [P.Dragonair]: 'dragonscale',
   [P.Dragonite]: 'dragonfang',
@@ -1583,38 +1881,53 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Furret]: 'sitrus',
   [P.Chinchou]: 'deepseascale',
   [P.Lanturn]: 'deepseascale',
-  [P.Pichu]: 'oran',
-  [P.Cleffa]: 'moonstone',
+  [P.Crobat]: ['chesto'],
+  [P.Pichu]: ['oran'],
+  [P.Cleffa]: ['moonstone', 'leppa'],
+  [P.Togepi]: ['leppa'],
+  [P.Togetic]: ['leppa'],
   [P.Marill]: 'mysticwater',
+  [P.Azumarill]: 'mysticwater',
+  [P.Sudowoodo]: ['blacktumblestone'],
   [P.Politoed]: 'kingsrock',
   [P.Jumpluff]: 'miracleseed',
+  [P.Aipom]: ['nanab'],
   [P.Sunkern]: 'coba',
   [P.Yanma]: 'widelens',
+  [P.Espeon]: ['razz'],
+  [P.Umbreon]: ['razz'],
   [P.Murkrow]: 'blackglasses',
   [P.Slowking]: 'kingsrock',
   [P.Misdreavus]: 'spelltag',
   [P.Girafarig]: 'persim',
-  [P.Steelix]: 'metalcoat',
+  [P.Gligar]: ['razorfang'],
+  [P.Steelix]: ['metalcoat', 'ironchunk'],
+  [P.Scizor]: ['metalcoat', 'ironchunk'],
   [P.Qwilfish]: 'poisonbarb',
-  [P.Sneasel]: 'quickclaw',
+  [P.Sneasel]: ['quickclaw', 'razorclaw'],
   [P.Teddiursa]: 'sitrus',
   [P.Ursaring]: 'sitrus',
   [P.Magcargo]: 'hardstone',
   [P.Piloswine]: 'nevermeltice',
   [P.Corsola]: 'redshard',
   [P.Delibird]: ['nugget', 'bignugget'],
+  [P.Mantine]: ['skytumblestone'],
   [P.Skarmory]: ['resistwing', 'cleverwing'],
   [P.Kingdra]: 'dragonscale',
   [P.Phanpy]: 'passho',
   [P.Donphan]: 'passho',
-  [P.Porygon2]: 'upgrade',
-  [P.Elekid]: 'electirizer',
-  [P.Magby]: 'magmarizer',
+  [P.Porygon2]: ['upgrade', 'skytumblestone'],
+  [P.Elekid]: ['electirizer', 'cheri'],
+  [P.Magby]: ['magmarizer', 'rawst'],
+  [P.Blissey]: ['razz', 'ovalstone'],
   // [P.Ho_Oh]: 'sacredash',
   [P.Poochyena]: 'pecha',
   [P.Mightyena]: 'pecha',
   [P.Zigzagoon]: 'oran',
   [P.Linoone]: 'sitrus',
+  [P.Wurmple]: 'apricorn',
+  [P.Silcoon]: 'apricorn',
+  [P.Cascoon]: 'apricorn',
   [P.Beautifly]: 'silverpowder',
   [P.Dustox]: 'silverpowder',
   [P.Lotad]: 'mentalherb',
@@ -1635,7 +1948,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Exploud]: 'chesto',
   [P.Makuhita]: 'blackbelt',
   [P.Hariyama]: 'kingsrock',
-  [P.Nosepass]: 'hardstone',
+  [P.Nosepass]: ['hardstone', 'ironchunk'],
+  [P.Sableye]: ['stardust'],
   [P.Mawile]: 'occa',
   [P.Skitty]: 'leppa',
   [P.Delcatty]: 'leppa',
@@ -1657,23 +1971,25 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Zangoose]: 'quickclaw',
   [P.Lunatone]: 'moonstone',
   [P.Solrock]: 'sunstone',
-  // [P.Baltoy]: 'lightclay',
-  // [P.Claydol]: 'lightclay',
-  // [P.Lileep]: 'bigroot',
-  // [P.Cradily]: 'bigroot',
+  [P.Barboach]: ['oran'],
+  [P.Whiscash]: ['sitrus'],
+  [P.Baltoy]: 'lightclay',
+  [P.Claydol]: 'lightclay',
+  [P.Lileep]: 'bigroot',
+  [P.Cradily]: 'bigroot',
   [P.Milotic]: 'mysticwater',
   [P.Kecleon]: 'persim',
   [P.Shuppet]: 'spelltag',
   [P.Banette]: 'spelltag',
   [P.Duskull]: 'kasib',
-  [P.Dusclops]: 'kasib',
-  [P.Chimecho]: 'colbur',
+  [P.Dusclops]: ['kasib', 'reapercloth'],
+  [P.Chimecho]: ['colbur', 'skytumblestone'],
   [P.Snorunt]: 'babiri',
-  [P.Glalie]: 'babiri',
-  [P.Glalie]: 'nevermeltice',
+  [P.Glalie]: ['babiri', 'nevermeltice', 'ironchunk'],
   [P.Clamperl]: 'blueshard',
   [P.Huntail]: 'deepseatooth',
   [P.Gorebyss]: 'deepseascale',
+  [P.Walrein]: ['expcandyl'],
   [P.Relicanth]: 'greenshard',
   [P.Bagon]: 'dragonfang',
   [P.Shelgon]: 'dragonfang',
@@ -1684,56 +2000,85 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Latias]: 'souldew',
   [P.Latios]: 'souldew',
   [P.Jirachi]: 'starpiece',
-  [P.Starly]: 'yache',
-  [P.Staravia]: 'yache',
-  [P.Staraptor]: 'yache',
+  [P.Turtwig]: ['oran'],
+  [P.Grotle]: ['sitrus'],
+  [P.Torterra]: ['sitrus'],
+  [P.Chimchar]: ['oran'],
+  [P.Monferno]: ['sitrus'],
+  [P.Infernape]: ['sitrus'],
+  [P.Piplup]: ['oran'],
+  [P.Prinplup]: ['sitrus'],
+  [P.Empoleon]: ['sitrus'],
+  [P.Starly]: ['yache', 'apricorn'],
+  [P.Staravia]: ['yache', 'apricorn'],
+  [P.Staraptor]: ['yache', 'apricorn'],
+  [P.Bidoof]: ['oran'],
   [P.Bibarel]: 'sitrus',
-  [P.Kricketot]: 'metronome',
-  [P.Kricketune]: 'metronome',
+  [P.Kricketot]: ['metronome', 'apricorn'],
+  [P.Kricketune]: ['metronome', 'apricorn'],
   [P.Budew]: 'poisonbarb',
   [P.Roserade]: 'poisonbarb',
-  [P.Wormadam_Plant]: 'poisonbarb',
-  [P.Wormadam_Sandy]: 'poisonbarb',
-  [P.Wormadam_Trash]: 'poisonbarb',
+  [P.Burmy]: ['lum'],
+  [P.Wormadam]: ['lum', 'poisonbarb'],
   [P.Mothim]: 'poisonbarb',
   [P.Vespiquen]: 'poisonbarb',
+  [P.Pachirisu]: ['oran'],
   [P.Buizel]: 'wacan',
   [P.Floatzel]: 'wacan',
-  [P.Cherubi]: 'miracleseed',
-  [P.Cherrim]: 'miracleseed',
+  [P.Cherubi]: ['miracleseed', 'lum'],
+  [P.Cherrim]: ['miracleseed', 'lum'],
+  [P.Shellos]: ['nanab'],
+  [P.Gastrodon]: ['pinap'],
+  [P.Ambipom]: ['nanab'],
+  [P.Cranidos]: ['blacktumblestone'],
+  [P.Rampardos]: ['blacktumblestone'],
+  [P.Shieldon]: ['blacktumblestone'],
+  [P.Bastiodon]: ['blacktumblestone'],
   [P.Drifblim]: 'airballoon',
-  [P.Buneary]: 'chople',
-  [P.Lopunny]: 'chople',
+  [P.Buneary]: ['chople', 'oran'],
+  [P.Lopunny]: ['chople', 'oran'],
   [P.Glameow]: 'cheri',
   [P.Purugly]: 'cheri',
-  [P.Chingling]: 'colbur',
+  [P.Chingling]: ['colbur', 'skytumblestone'],
   [P.Stunky]: 'pecha',
   [P.Skuntank]: 'pecha',
-  [P.Bronzor]: 'metalcoat',
-  [P.Bronzong]: 'metalcoat',
-  [P.Mime_Jr]: 'leppa',
-  [P.Happiny]: 'luckypunch',
+  [P.Bronzor]: ['ironchunk'],
+  [P.Bronzong]: ['ironchunk'],
+  [P.Bonsly]: ['blacktumblestone'],
+  [P.Mime_Jr]: ['leppa', 'chesto'],
+  [P.Happiny]: ['luckypunch', 'razz', 'ovalstone'],
   [P.Chatot]: 'metronome',
+  [P.Munchlax]: ['sitrus'],
   [P.Gible]: 'haban',
   [P.Gabite]: 'haban',
   [P.Garchomp]: 'haban',
-  [P.Skorupi]: 'poisonbarb',
-  [P.Drapion]: 'poisonbarb',
-  [P.Croagunk]: 'blacksludge',
-  [P.Toxicroak]: 'blacksludge',
+  [P.Riolu]: ['ironchunk'],
+  [P.Lucario]: ['ironchunk'],
+  [P.Skorupi]: ['poisonbarb', 'blacktumblestone'],
+  [P.Drapion]: ['poisonbarb', 'blacktumblestone'],
+  [P.Croagunk]: ['blacksludge', 'tumblestone'],
+  [P.Toxicroak]: ['blacksludge', 'tumblestone'],
   [P.Finneon]: 'rindo',
   [P.Lumineon]: 'rindo',
+  [P.Mantyke]: ['skytumblestone'],
   [P.Snover]: 'nevermeltice',
   [P.Abomasnow]: 'nevermeltice',
+  [P.Leafeon]: ['razz'],
+  [P.Glaceon]: ['razz'],
+  [P.Rhyperior]: ['blacktumblestone'],
   [P.Weavile]: 'razorclaw',
-  [P.Magnezone]: 'metalcoat',
-  // [P.Lickilicky]: 'laggingtail',
-  [P.Electivire]: 'electirizer',
-  [P.Magmortar]: 'magmarizer',
+  [P.Togekiss]: ['leppa'],
+  [P.Gliscor]: ['razorfang'],
+  [P.Magnezone]: ['metalcoat', 'ironchunk'],
+  [P.Lickilicky]: 'laggingtail',
+  [P.Porygon_Z]: 'skytumblestone',
+  [P.Electivire]: ['electirizer', 'cheri'],
+  [P.Magmortar]: ['magmarizer', 'rawst'],
   [P.Yanmega]: 'widelens',
-  [P.Probopass]: 'hardstone',
+  [P.Probopass]: ['hardstone', 'ironchunk'],
   [P.Dusknoir]: 'kasib',
-  [P.Froslass]: 'babiri',
+  [P.Froslass]: ['babiri', 'hopo'],
+  [P.Rotom]: ['tumblestone'],
   [P.Simisage]: 'occa',
   [P.Simisear]: 'passho',
   [P.Simipour]: 'rindo',
@@ -1766,13 +2111,14 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Cryogonal]: 'nevermeltice',
   [P.Stunfisk]: 'softsand',
   [P.Druddigon]: 'dragonfang',
-  // [P.Golett]: 'lightclay',
-  // [P.Golurk]: 'lightclay',
+  [P.Golett]: 'lightclay',
+  [P.Golurk]: 'lightclay',
   [P.Braviary]: ['musclewing', 'geniuswing'],
   [P.Mandibuzz]: ['musclewing', 'geniuswing'],
   [P.Pancham]: 'mentalherb',
   [P.Pangoro]: 'mentalherb',
   [P.Hawlucha]: 'kingsrock',
+  [P.Sylveon]: ['razz'],
   // [P.Goomy]: 'shedshell',
   // [P.Sliggoo]: 'shedshell',
   // [P.Pikipek]: 'oran',
@@ -1842,7 +2188,7 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Starmie]: 'stardust',
   [P.Jynx]: 'aspear',
   [P.Magmar]: 'rawst',
-  // [P.Ditto]: 'quickpowder',
+  [P.Ditto]: 'quickpowder',
   [P.Snorlax]: 'leftovers',
   [P.Furret]: 'oran',
   [P.Cleffa]: 'leppa',
@@ -1866,12 +2212,15 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Clamperl]: 'pearl',
   [P.Luvdisc]: 'heartscale',
   [P.Bibarel]: 'oran',
+  [P.Shinx]: 'cheri',
+  [P.Luxio]: 'cheri',
+  [P.Luxray]: 'cheri',
   [P.Combee]: 'honey',
   [P.Buneary]: 'pecha',
   [P.Lopunny]: 'pecha',
   [P.Happiny]: 'ovalstone',
   [P.Munchlax]: 'leftovers',
-  // [P.Weavile]: 'gripclaw',
+  [P.Weavile]: 'gripclaw',
   [P.Rotom]: 'brokenlight',
   [P.Shaymin]: 'lum',
   [P.Pansage]: 'oran',

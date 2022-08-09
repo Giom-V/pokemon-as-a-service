@@ -51,6 +51,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   selectionLabel?: string
   selectedLure?: LureId = undefined
   duplicates = false
+  shouldRefreshUser = true
   catch?: Catch
   unownHint?: string
   friendSafari: Record<string, boolean> = {}
@@ -80,6 +81,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       swarm: this.user.hiddenItemsFound.includes(SWARMS_UNLOCK),
       backlot: this.user.items.trophygardenkey > 0,
       friendsafari: this.user.items.friendsafaripass > 0,
+      grotto: this.user.items['colressmchn'] > 0,
       sootsack: this.user.items.sootsack > 0,
       unownreport: this.user.items.unownreport > 0,
       oddkeystone: this.user.items.oddkeystone > 0,
@@ -203,7 +205,9 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
         this.catch.hold = this.catch.holdItem ?
           ITEMS[this.catch.holdItem].label : undefined
         this.catch.entry = get(this.catch.selectedPokemon).pokedex
-        this.firebase.refreshUser()
+        if (this.shouldRefreshUser) {
+          this.firebase.refreshUser()
+        }
       } catch (e: any) {
         this.snackbar.open(e.message, '', { duration: 5000 })
       } finally {
@@ -236,6 +240,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     this.selectedLure = {
       "Backlot's Trophy Garden": 'trophygardenkey' as LureId,
       'Friend Safari': 'friendsafaripass' as LureId,
+      'Hidden Grotto': 'colressmchn' as LureId,
     }[event.tab.textLabel] || undefined
     console.debug(`Move to ${this.selectedLure}`)
   }

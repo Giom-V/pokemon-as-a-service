@@ -117,6 +117,12 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
             'The Friend Safari requires a Safari Ball.')
         }
       }
+      if (lure === 'colressmchn') {
+        if (pokeball !== 'ultraball') {
+          throw new functions.https.HttpsError('failed-precondition',
+            'The Colress MCHN requires an Ultra Ball.')
+        }
+      }
       return ENCOUNTERS[lure]
     }
     return ENCOUNTERS[pokeball] // Default encounter.
@@ -255,7 +261,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
 
       const nw = calculateNetWorth(user)
       const HOLD_ITEM_POKEBALL = (() => {
-        if (nw < 100) return 1 /* 100% */
+        if (nw < 100) return 0.5  /* 50% */
         if (nw < 500) return 0.15 /* 15% */
         if (nw < 1000) return 0.05 /* 5% */
         return 0.005 // 0.5%
@@ -272,15 +278,15 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         if (nw < 20) return 1 /* 100% */
         if (nw < 100) return 0.25 /* 25% */
         if (nw < 1000) return 0.15 /* 15% */
-        if (nw < 10_000) return 0.1 /* 10% */
-        return 0.05 /* Standard 5% */
+        if (nw < 10_000) return 0.15 /* 15% */
+        return 0.15 /* Standard 15% */
       })()
       const ITEM_RATE_UNCOMMON = (() => {
         if (nw < 20) return 1 /* 100% */
         if (nw < 100) return 0.7 /* 70% */
         if (nw < 1000) return 0.35 /* 35% */
-        if (nw < 10_000) return 0.2 /* 20% */
-        return 0.15 /* Standard 15% */
+        if (nw < 10_000) return 0.25 /* 25% */
+        return 0.25 /* Standard 25% */
       })()
       // 5% chance to get a hold item
       const simpleSelection = badge.toSimple()
