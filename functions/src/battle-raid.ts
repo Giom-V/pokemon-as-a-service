@@ -217,7 +217,7 @@ export const raid_create = functions.https.onCall(async (data, context) => {
   }
 })
 
-exports.raid_publicize = functions.https.onCall(async (data, context) => {
+export const raid_publicize = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId} = data
   const doc = await db.collection('raids').doc(raidId).get()
@@ -417,7 +417,7 @@ async function closeRaid(raidId) {
   await allSettled([transaction])
 }
 
-exports.raid_select = functions.https.onCall(async (data, context) => {
+export const raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {item, raidId} = data
   const dataSpecies: BadgeId | PokemonId | 'null' | 'first' = data.species
@@ -507,10 +507,17 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
           const speciesToJoin = new Badge(res.speciesToJoin).toLegacyString()
           if (item) {
-            raid.players![userId] = {
-              species: speciesToJoin!,
-              item, ready, ldap: user.ldap,
-            }
+            /*if (ITEMS[item].category === 'megastone') {
+              raid.players![userId] = {
+                species: (`${speciesToJoin!}-mega` as BadgeId),
+                item, ready, ldap: user.ldap,
+              }
+            } else {*/
+              raid.players![userId] = {
+                species: speciesToJoin!,
+                item, ready, ldap: user.ldap,
+              }
+            // }
           } else {
             raid.players![userId] = {
               species: speciesToJoin!,
@@ -906,11 +913,14 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   console.log(`${raidId} - Adventure logging complete`)
 
   // Determine shinyness for raid boss
-  if ((Math.random() / raid.rating) < checkShiny(raid)) {
+    if ((Math.random() / raid.rating) < checkShiny(raid)) {
     const badge = Badge.fromLegacy(raid.boss)
     badge.personality.shiny = true
     raid.boss = badge.toLegacyString()
   }
+  // if (bossHeldItem[raid.boss] && ITEMS[bossHeldItem[raid.boss]!].category === 'megastone') {
+  //   raid.boss = (`${raid.boss}-mega` as BadgeId) 
+  // }
 
   const prizesMap = {}
   const claimUsers: string[] = []
@@ -1002,7 +1012,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   return { result }
 })
 
-exports.raid_claim = functions.https.onCall(async (data, context) => {
+export const raid_claim = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId} = data
   const prizes = await db.runTransaction(async transaction => {
@@ -1078,7 +1088,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
   }
 })
 
-exports.raid_tank = functions.https.onCall(async (data, context) => {
+export const raid_tank = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId, playerId, isTank} = data
   const doc = await db.collection('raids').doc(raidId).get()
@@ -1109,7 +1119,7 @@ exports.raid_tank = functions.https.onCall(async (data, context) => {
  * This can now be pulled in directly through Users.Doc.raidActive
  * @deprecated
  */
-exports.raid_list = functions.https.onCall(async (data, context) => {
+export const raid_list = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   // Do a list query with the smallest number of document reads
   const raids: any[] = []
@@ -1150,7 +1160,7 @@ const raidDispenseRuntime = {
   memory: '2GB'
 } as RuntimeOptions
 // Daily, 1AM GMT
-exports.raid_dispense = functions.runWith(raidDispenseRuntime)
+export const raid_dispense = functions.runWith(raidDispenseRuntime)
     .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
 
   let dispenses = 0
@@ -1248,7 +1258,7 @@ export const getAdventureLog = async (userId: string) => {
   }
 }
 
-exports.raid_history = functions.https.onCall(async (_, context) => {
+export const raid_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth!.uid
   const raids = await getAdventureLog(userId)
   const raidsWon = raids.history.filter(raid => raid.result === 1).length
