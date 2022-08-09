@@ -22,6 +22,7 @@ import { LocationId } from '../../../../../shared/src/type-location';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 import {raidBattleSettings} from '../../../../../shared/src/raid-settings'
 import { potentialPrizes } from '../../../../../shared/src/raid-prizes';
+import { Requirements } from '../../../../../shared/src/legendary-quests';
 
 interface Raid {
   state: number
@@ -716,7 +717,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     const loc = await this.locationService.getLocation(this.user.location)
     location = {...location, ...loc}
 
-    const questArgs = {
+    const questArgs: Requirements = {
       battleStadiumRecord: this.user.battleStadiumRecord,
       currentBadges: [],
       pokemon: this.user!.pokemon,
@@ -732,6 +733,9 @@ export class PageRaidComponent implements OnDestroy, OnInit {
       pokedex: this.user.pokedex!,
       eggsLaid: this.user.eggsLaid,
       moveTutors: this.user.moveTutors,
+      friendSafari: this.user.friendSafari,
+      itemsCrafted: this.user.itemsCrafted ?? 0,
+      voyagesCompleted: this.user.voyagesCompleted ?? 0,
     }
     return questArgs
   }

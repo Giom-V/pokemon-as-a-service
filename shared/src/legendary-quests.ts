@@ -128,6 +128,9 @@ export interface Requirements {
   }
   eggsLaid: number
   moveTutors: number
+  friendSafari: string
+  itemsCrafted: number
+  voyagesCompleted: number
 }
 
 export interface Task {

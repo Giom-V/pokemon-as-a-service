@@ -319,6 +319,9 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
     pokedex: user.pokedex!,
     eggsLaid: user.eggsLaid,
     moveTutors: user.moveTutors as number,
+    friendSafari: user.friendSafari ?? '',
+    itemsCrafted: user.itemsCrafted ?? 0,
+    voyagesCompleted: user.voyagesCompleted ?? 0,
   }
   return questArgs
 }

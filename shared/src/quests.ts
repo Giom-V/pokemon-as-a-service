@@ -7,6 +7,10 @@ import { BadgeId } from "./pokemon/types"
 import { regions } from "./pokedex"
 import { ItemId, ITEMS } from "./items-list"
 import { Badge } from "./badge3"
+import { calculateNetWorth } from "./events"
+import { Users } from "./server-types"
+import { MEGA_STONES } from "./prizes"
+import { datastore } from "./pokemon"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -1162,6 +1166,94 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'linkingcord',
   }]
 }, {
+  badge: 'battle-good-try',
+  title: 'Good Try...',
+  condition: (r) => r.battleStadiumRecord[2], // Losses
+  hints: [{
+    description: 'Lose 100 times.',
+    count: 100,
+    sprite: 'potw-129',
+  }, {
+    description: 'Lose 250 times.',
+    count: 250,
+    sprite: 'potw-129-shiny',
+  }, ]
+}, {
+  badge: 'friend-safari',
+  title: 'Best Friend Safari',
+  condition: (r) => r.friendSafari.split('').length,
+  hints: [{
+    description: 'Make 10 safari friends.',
+    count: 10,
+    sprite: 'friendsafaripass',
+  }, {
+    description: 'Make 36 safari friends.',
+    count: 36,
+    sprite: 'holocaster',
+  }, {
+    description: 'Make every safari friend.',
+    count: 64,
+    sprite: 'honorofkalos',
+  }]
+}, {
+  badge: 'crafty-player',
+  title: 'Crafty Player',
+  condition: (r) => r.itemsCrafted,
+  hints: [{
+    description: 'Craft 10 items.',
+    count: 10,
+    sprite: 'potw-item-featherball',
+  }, {
+    description: 'Craft 100 items.',
+    count: 100,
+    sprite: 'potw-item-wingball',
+  }, {
+    description: 'Craft 250 items.',
+    count: 250,
+    sprite: 'potw-item-jetball',
+  }, {
+    description: 'Craft 1000 items.',
+    count: 1000,
+    sprite: 'potw-item-leadenball',
+  }, {
+    description: 'Craft 2500 items.',
+    count: 2500,
+    sprite: 'potw-item-gigatonball',
+  }, {
+    description: 'Craft 10,000 items.',
+    count: 10_000,
+    sprite: 'potw-item-originball',
+  }]
+}, {
+  badge: 'forbes',
+  title: 'Player Income',
+  condition: (r) => calculateNetWorth(r as unknown as Users.Doc),
+  hints: [{
+    description: 'Collect 1,000 PokéBalls of wealth',
+    count: 1_000,
+    sprite: 'potw-item-stardust',
+  }, {
+    description: 'Collect 5,000 PokéBalls of wealth',
+    count: 5_000,
+    sprite: 'potw-item-starpiece',
+  }, {
+    description: 'Collect 10,000 PokéBalls of wealth',
+    count: 10_000,
+    sprite: 'potw-item-cometshard',
+  }, {
+    description: 'Collect 25,000 PokéBalls of wealth',
+    count: 25_000,
+    sprite: 'potw-item-nugget',
+  }, {
+    description: 'Collect 50,000 PokéBalls of wealth',
+    count: 50_000,
+    sprite: 'potw-item-relicstatue',
+  }, {
+    description: 'Collect 100,000 PokéBalls of wealth',
+    count: 100_000,
+    sprite: 'potw-item-reliccrown',
+  }, ]
+}, {
   badge: 'teachers-pet',
   title: "Teacher's Pet",
   condition: (r) => r.researchCompleted,
@@ -1214,6 +1306,40 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Collect all the food.',
     count: 7,
     sprite: 'leftovers',
+  }]
+}, {
+  badge: 'adventurenaut',
+  title: 'Adventurenaut',
+  condition: L.countItem([
+    'tm-Rock Smash',
+    'tm-Surf',
+    'tm-Whirlpool',
+    'tm-Rock Climb',
+    'tm-Fire Blast',
+    'tm-Dig',
+    'tm-Fly',
+    // 'tm-Waterfall',
+    'tm-Strength',
+    'tm-Cut',
+    'tm-Dive',
+    'tr-Defog',
+    'tr-Flash',
+  ]),
+  hints: [{
+    description: 'Collect a variety of adventuring moves.',
+    count: 13,
+    sprite: 'surgebadge',
+  }]
+}, {
+  badge: 'mega-evolver',
+  title: 'Mega Evolution Master',
+  condition: L.countItem([
+    ...MEGA_STONES
+  ]),
+  hints: [{
+    description: 'Collect all of the Mega Stones.',
+    count: MEGA_STONES.length,
+    sprite: 'potw-item-diancieite',
   }]
 }, {
   badge: 'catch-female',
@@ -1312,6 +1438,88 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch all male Pokémon',
     count: 37,
     sprite: 'male',
+  }]
+}, {
+  badge: 'catch-legends',
+  title: 'Legendary Pokémon Collector',
+  condition: L.requirePotwCount(
+    Object.entries(datastore)
+    .filter(([k, p]) => p.rarity === 'LEGENDARY')
+    .filter(([k, p]) => k.length === 8) // Base form
+    .map(([k, _]) => k as BadgeId)
+  ),
+  hints: [{
+    description: 'Catch every legendary Pokémon',
+    count: Object.entries(datastore)
+        .filter(([k, p]) => p.rarity === 'LEGENDARY')
+        .filter(([k, p]) => k.length === 8) // Base form
+        .length,
+    sprite: 'potw-150-shiny',
+  }]
+}, {
+  badge: 'catch-myth',
+  title: 'Ancient Mew Collector',
+  condition: L.requirePotwCount(
+    Object.entries(datastore)
+      .filter(([k, p]) => p.rarity === 'MYTHICAL')
+      .filter(([k, p]) => k.length === 8) // Base form
+      .map(([k, _]) => k as BadgeId)
+  ),
+  hints: [{
+    description: 'Catch every mythical Pokémon',
+    count: Object.entries(datastore)
+        .filter(([k, p]) => p.rarity === 'MYTHICAL')
+        .filter(([k, p]) => k.length === 8) // Base form
+        .length,
+    sprite: 'potw-151-shiny',
+  }]
+}, {
+  badge: 'catch-deoxys',
+  title: 'Meteorite Masher',
+  condition: L.requirePotwCount([
+    Potw(P.Deoxys),
+    Potw(P.Deoxys, {form: 'speed'}),
+    Potw(P.Deoxys, {form: 'defense'}),
+    Potw(P.Deoxys, {form: 'attack'}),
+  ]),
+  hints: [{
+    description: 'Catch every form of Deoxys',
+    count: 4,
+    sprite: 'potw-386-shiny',
+  }]
+}, {
+  badge: 'catch-rotom',
+  title: 'Sears Catalog',
+  condition: L.requirePotwCount([
+    Potw(P.Rotom),
+    Potw(P.Rotom, {form: 'frost'}),
+    Potw(P.Rotom, {form: 'fan'}),
+    Potw(P.Rotom, {form: 'wash'}),
+    Potw(P.Rotom, {form: 'heat'}),
+    Potw(P.Rotom, {form: 'mow'}),
+  ]),
+  hints: [{
+    description: 'Catch every form of Rotom',
+    count: 6,
+    sprite: 'potw-479-shiny',
+  }]
+}, {
+  badge: 'catch-deering',
+  title: 'Seasonal Achievement',
+  condition: L.requirePotwCount([
+    Potw(P.Deerling, {form: 'spring'}),
+    Potw(P.Deerling, {form: 'summer'}),
+    Potw(P.Deerling, {form: 'autumn'}),
+    Potw(P.Deerling, {form: 'winter'}),
+    Potw(P.Sawsbuck, {form: 'spring'}),
+    Potw(P.Sawsbuck, {form: 'summer'}),
+    Potw(P.Sawsbuck, {form: 'autumn'}),
+    Potw(P.Sawsbuck, {form: 'winter'}),
+  ]),
+  hints: [{
+    description: 'Catch every form of Deerling and Sawsbuck',
+    count: 8,
+    sprite: 'potw-586-shiny',
   }]
 }, {
   badge: 'type-fighting',
@@ -1942,6 +2150,23 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch Kyurem',
     count: 1,
     sprite: 'negative-kyurem',
+  }]
+}, {
+  badge: 'founders-porygon',
+  title: 'Founding Porygon',
+  condition: ({pokemon}) => {
+    const map = Object.entries(pokemon)
+    .filter(([key, _]) => new Badge(key).id === I.Porygon)
+    .map(([_, value]) => value)
+    if (map.length) {
+      return map.reduce((prev, curr) => prev + curr)
+    }
+    return 0
+  },
+  hints: [{
+    description: 'Collect 25 Porygon',
+    count: 25,
+    sprite: 'potw-137-brin',
   }]
 }]
 

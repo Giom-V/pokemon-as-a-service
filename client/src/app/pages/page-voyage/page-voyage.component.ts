@@ -171,6 +171,9 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
       pokedex: this.user.pokedex!,
       eggsLaid: this.user.eggsLaid,
       moveTutors: this.user.moveTutors,
+      friendSafari: this.user.friendSafari,
+      itemsCrafted: this.user.itemsCrafted ?? 0,
+      voyagesCompleted: this.user.voyagesCompleted ?? 0,
     }
     return questArgs
   }

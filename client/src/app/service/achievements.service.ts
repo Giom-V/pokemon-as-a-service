@@ -46,6 +46,7 @@ export class AchievementsService {
 
       // QUESTS
       for (const lquest of KEY_ITEM_QUESTS) {
+        if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
         const stats = await this.getCompletedSteps(lquest, r)
         if (this.currentStats[lquest.badge]) {
           if (this.currentStats[lquest.badge] < stats.steps) {
@@ -60,6 +61,7 @@ export class AchievementsService {
       }
 
       for (const lquest of LEGENDARY_ITEM_QUESTS) {
+        if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
         const stats = await this.getCompletedSteps(lquest, r)
         if (this.currentStats[lquest.badge]) {
           if (this.currentStats[lquest.badge] < stats.steps) {
@@ -175,6 +177,9 @@ export class AchievementsService {
       pokedex: this.user.pokedex!,
       eggsLaid: this.user.eggsLaid,
       moveTutors: this.user.moveTutors,
+      friendSafari: this.user.friendSafari,
+      itemsCrafted: this.user.itemsCrafted ?? 0,
+      voyagesCompleted: this.user.voyagesCompleted ?? 0,
     }
     return questArgs
   }
