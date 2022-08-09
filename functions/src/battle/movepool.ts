@@ -13,7 +13,6 @@ import * as T from './terrain'
 
 import { typeMatchup } from "./matchup"
 import { TeamsBadge } from "../../../shared/src/badge2"
-import { TREASURE_RELIC } from "../../../shared/src/prizes"
 
 type Movepool = {
   [K: string]: Move
@@ -2843,7 +2842,7 @@ export const Movepool: Movepool = {
   },
   'Freeze Shock': {
     name: 'Freeze Shock', type: 'Ice',
-    attackKey: 'spAttack', defenseKey: 'spDefense',
+    attackKey: 'attack', defenseKey: 'defense',
     criticalHit: 1, accuracy: 0.9, power: 1.6,
     flavor: 'The user unleashes by a burst of shocking cold. This may leave the target paralyzed.',
     aoe: 'Single Opponent',
@@ -7839,19 +7838,26 @@ export const Movepool: Movepool = {
     flavor: 'The user tackles the target in a meditative strike. The target might flinch.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.2),
-  }
+  },
+  /* Z-Moves Listings */
+  /* Max Moves Listings */
+  /* G-Max Moves Listings */
 }
 
 // Copies of moves and special moves.
 Movepool['Double-Edge_Aerilate'] = {...Movepool['Double-Edge']}
 Movepool['Double-Edge_Aerilate'].type = 'Flying'
+Movepool['Double-Edge_Galvanize'] = {...Movepool['Double-Edge']}
+Movepool['Double-Edge_Galvanize'].type = 'Electric'
+Movepool['Self-Destruct_Galvanize'] = {...Movepool['Self-Destruct']}
+Movepool['Self-Destruct_Galvanize'].type = 'Electric'
 Movepool['Hyper Voice_Pixelate'] = {...Movepool['Hyper Voice']}
 Movepool['Hyper Voice_Pixelate'].type = 'Fairy'
 Movepool['Body Slam_Refrigerate'] = {...Movepool['Body Slam']}
 Movepool['Body Slam_Refrigerate'].type = 'Ice'
 Movepool['Thunder Wave_Normalize'] = {...Movepool['Thunder Wave']}
 Movepool['Thunder Wave_Normalize'].type = 'Normal'
-// TODO: Galvanize moves for A-Golem
+
 // Fixed type.
 for (const t of types) {
   Movepool[`Hidden Power_${t}`] = {...Movepool['Hidden Power']}

@@ -583,6 +583,7 @@ export const StatusMap = {
     },
     onTargetMove: ({target, move}) => {
       if (!getCondition(target, 'ProtectCrafty')) return new Log()
+      if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
       if (move.power === 0) {
         move.failed = true // Move fails
         return new Log().add(`${target.species} protected itself!`)
@@ -600,6 +601,7 @@ export const StatusMap = {
     onTargetMove: (inp) => {
       const {caster, target, move} = inp
       if (!getCondition(target, 'ProtectKing')) return new Log()
+      if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
       const log = new Log()
       if (move.power > 0) {
         move.failed = true // Move fails
@@ -621,6 +623,7 @@ export const StatusMap = {
     onTargetMove: (inp) => {
       const {caster, target, move} = inp
       if (!getCondition(target, 'ProtectSpiky')) return new Log()
+      if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
       const log = new Log()
       if (move.power > 0) {
         move.failed = true // Move fails

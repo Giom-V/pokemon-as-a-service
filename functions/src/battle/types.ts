@@ -177,6 +177,8 @@ export interface Move {
    * Logic to run if the move misses the target.
    */
   onMiss?: (input: MoveInput) => Log
+  /** Logic to run during a Z-Move. Useful for Z-<Status> moves. */
+  onZMove?: (input: MoveInput) => Log
 }
 
 /**
