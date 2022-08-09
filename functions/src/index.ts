@@ -7,11 +7,6 @@ const db = admin.firestore()
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-// Just put this into the function context
-import * as Voyages from '../../shared/src/voyages'
-import * as Recipes from '../../shared/src/crafting'
-console.debug(Voyages, Recipes)
-
 import * as admins from './admin'
 const stats = require('./stats')
 // Read-only
@@ -144,3 +139,8 @@ import * as coldstorage from './cold-storage'
 export const bank_list = coldstorage.bank_list
 export const bank_deposit = coldstorage.bank_deposit
 export const bank_withdraw = coldstorage.bank_withdraw
+
+import * as voyages from './battle-voyages'
+export const voyage_create = voyages.voyage_create
+export const voyage_select = voyages.voyage_select
+export const voyage_path = voyages.voyage_path

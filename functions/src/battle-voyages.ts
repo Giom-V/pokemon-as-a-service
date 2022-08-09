@@ -1,21 +1,26 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { salamander } from './salamander'
-import { Users } from './db-types'
+import { DbRaid, Users } from './db-types'
 import { F } from '../../shared/src/server-types'
-import { Doc, Voyages, State, Leg } from '../../shared/src/voyages'
+import { Doc, Voyages, State, Leg, getScore, Voyage, LegendaryBossConditions } from '../../shared/src/voyages'
 import { toRequirements } from './users'
 import { getLocation } from './location'
 import { SHINY_CHARM } from '../../shared/src/quests'
 import { getAllPokemon, inflate } from '../../shared/src/badge-inflate'
-import { isAdmin } from './game-config'
-import { hasItem, hasPokemonFuzzy } from './users.utils'
-import { PokemonId } from '../../shared/src/pokemon/types'
+import { isAdmin, shinyRate } from './game-config'
+import { addPokemon, awardItem, hasItem, hasPokemonFuzzy } from './users.utils'
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types'
 import { Badge } from '../../shared/src/badge3'
-import { ItemId } from '../../shared/src/type-item'
+import { ItemId, PokeballId } from '../../shared/src/type-item'
 import { ITEMS } from '../../shared/src/items-list'
+import randomItem from '../../shared/src/random-item'
+import { Globe, WeatherType } from '../../shared/src/locations-list'
+import { randomVariant } from '../../shared/src/farming'
+import { get } from '../../shared/src/pokemon'
 
 const db = salamander(admin.firestore())
+const FieldValue = admin.firestore.FieldValue
 
 export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!
@@ -72,6 +77,19 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
   })
 })
 
+export const violatesSpeciesClause = (voyage: Doc, userId: string, pkmn: PokemonId) => {
+  const sprite = new Badge(pkmn).toSprite()
+  const players = voyage.players
+  if (!players) return false
+  for (const [uid, player] of Object.entries(players)) {
+    const inBattleSprite = Badge.fromLegacy(player.species).toSprite()
+    if (inBattleSprite === sprite && userId !== uid) {
+      return true
+    }
+  }
+  return false
+}
+
 /**
  * Asserts all properties of a raid within a DB transaction or throws
  * @param raid The raid the user is trying to join
@@ -92,10 +110,9 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
     return {state: 'LEAVE'}
   }
 
-  // TODO
-  // if (violatesRoomSize(raid, userId)) {
-  //   throw new Error(`Precheck: The raid cannot handle any more players`)
-  // }
+  if (violatesRoomSize(voyage, userId)) {
+    throw new Error(`Precheck: The raid cannot handle any more players`)
+  }
 
   const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
@@ -118,15 +135,36 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
         throw new Error(`You do not have that Pokémon ${species}`)
       }
 
-      // TODO
-      // if (violatesSpeciesClause(voyage, userId, species)) {
-      //   throw new Error(`You cannot select species ${species} for this raid (Species Clause)`)
-      // }
+      if (violatesSpeciesClause(voyage, userId, species)) {
+        throw new Error(`You cannot select species ${species} for this raid (Species Clause)`)
+      }
       return species
     }
   })()
 
   return {state: 'JOIN', speciesToJoin}
+}
+
+/**
+ * Set the room size as a function of rating.
+ */
+ export const violatesRoomSize = (voyage: Doc, userId: string) => {
+  const raidPlus2 = (voyage.created) + 1000 * 60 * 60 * 24 * 2
+  if (voyage.host === userId) return false
+  if (voyage.players === undefined) return false
+  if (voyage.players[userId] !== undefined) return false
+  const roomSize = (() => {
+    if (voyage.playerList.includes(voyage.host)) {
+      // Enable last slot
+      return 4
+    } else if (Date.now() > raidPlus2) {
+      return 4
+    } else {
+      return 3
+    }
+  })()
+  if (voyage.playerList.length >= roomSize) return true
+  return false
 }
 
 export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.Req, context): Promise<F.VoyageSelect.Res> => {
@@ -189,19 +227,17 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
         const playerList = Object.keys(voyage.players!)
         voyage.playerList = playerList
 
-        // if (violatesRoomSize(raid, userId)) {
-          // if (raid.isPublic) {
-            // At this point we should remove from the public list
-            // await closeRaid(raidId)
-          // }
-          // throw new functions.https.HttpsError('failed-precondition',
-            // `The raid cannot handle any more players`)
-        // }
+        if (violatesRoomSize(voyage, uid)) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `The voyage cannot handle any more players`)
+        }
         voyage.players![uid] = {
           species: res.speciesToJoin!,
           ready: data.ready, ldap: user.ldap,
         }
 
+        // FIXME have a way for user to track active voyages
+        //   and for server to only allow X active voyages at a time.
         let {raidActive} = user
         if (!raidActive) {
           raidActive = {}
@@ -212,7 +248,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
         //   reason: 'Joined this raid',
         // }
 
-        t.update(userDoc.ref, {items: user.items, raidActive})
+        t.update(userDoc.ref, {raidActive})
         t.update(voyageDoc.ref, {
           'players': voyage.players,
           playerList: Object.keys(voyage.players!),
@@ -242,8 +278,31 @@ export const voyage_path = functions.https.onCall(async (data: F.VoyagePath.Req,
       throw new functions.https.HttpsError('permission-denied', 'You cannot do this.')
     }
 
-    if (data.legs.length !== 3) {
+    /**
+     * Valid legs are like
+     * |--------------------------------------------|
+     * | ITEM    ->   ITEM    -> ITEM   ->   RAID   |
+     * |                                            |
+     * | PKMN    ->   PKMN    -> PKMN   ->   RAID   |
+     * |                                            |
+     * | RARE    ->           -> ^      ->   RAID   |
+     * |____________________________________________|
+     */
+    if (data.legs.length > 3) {
       throw new functions.https.HttpsError('out-of-range', `Incorrect legs: ${data.legs.length}`)
+    }
+    let selectedRare = false
+    for (let i = 0; i < data.legs.length; i++) {
+      if (data.legs[i] === Leg.RARE_ITEM && i !== 0) {
+        throw new functions.https.HttpsError('failed-precondition', `You cannot do rare at ${i}`)
+      }
+      if (selectedRare && data.legs.length > 2) {
+        // You can only have two slots
+        throw new functions.https.HttpsError('failed-precondition', `You cannot do leg at ${i}`)
+      }
+      if (data.legs[i] === Leg.RARE_ITEM) {
+        selectedRare = true
+      }
     }
 
     t.update(voyageDoc.ref, {
@@ -256,6 +315,194 @@ export const voyage_path = functions.https.onCall(async (data: F.VoyagePath.Req,
   })
 })
 
-export const voyage_start = functions.https.onCall(async (data, context) => {})
-export const voyage_claim = functions.https.onCall(async (data, context) => {})
+function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: number) {
+  const prizes: ItemId[] = []
+  const caught: BadgeId[] = []
+  if (leg === Leg.ITEM) {
+    // 3 pulls from the regular items pool
+    for (let i = 0; i < 3; i++) {
+      prizes.push(randomItem(voyageDb.items[bucket]))
+    }
+  } else if (leg === Leg.RARE_ITEM) {
+    // 2 pulls from the rare items pool
+    for (let i = 0; i < 2; i++) {
+      prizes.push(randomItem(voyageDb.rareitems[bucket]))
+    }
+  } else if (leg === Leg.POKEMON) {
+    // 1 pulls from the Pokemon pool
+    const pool = [...voyageDb.pokemon[bucket]]
+    pool.push(...voyageDb.weatherPokemon[weather])
+    caught.push(randomItem(pool))
+  } else {
+    // Not implemented
+  }
+  return {
+    prizes,
+    caught,
+  }
+}
+
+/** Executable to run a voyage to completion */
+async function runVoyage(data: F.VoyageStart.Req, userId: string): Promise<F.VoyageStart.Res> {
+  return await db.runTransaction(async t => {
+    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(data.voyageId)._raw)
+    const voyage = voyageDoc.data()
+
+    if (voyage.host !== userId) {
+      throw new functions.https.HttpsError('permission-denied', 'You cannot do this.')
+    }
+
+    const hostDoc = await t.get<Users.Doc>(db.collection('users').doc(voyage.host)._raw)
+    const host = hostDoc.data()
+
+    // Start our voyage
+    t.update(voyageDoc.ref, {
+      state: State.STARTED
+    })
+
+    // Calculate voyage bucket
+    const party = Object.values(voyage.players).map(player => player.species)
+    const voyageScore = getScore(voyage.vid, party)
+    const voyageDb = Voyages[voyage.vid]
+    const bucket = (() => {
+      if (voyageScore < voyageDb.buckets[1]) return 0
+      if (voyageScore < voyageDb.buckets[2]) return 1
+      if (voyageScore < voyageDb.buckets[3]) return 2
+      return 3 // Max
+    })()
+    console.log(`Voyage ${data.voyageId} gets bucket ${bucket} with score ${voyageScore} for party ${party}`)
+
+    // Execute every leg
+    for (let i = 0; i < voyage.legs.length; i++) {
+      // If we don't have 3 legs, this may cause a crash. Ah well.
+      const legResult = executeLeg(voyage.legs[i], voyageDb, voyage.weather, bucket)
+      // Return leg results into main doc
+      const caught = legResult.caught.map(bid => Badge.fromLegacy(bid))
+        .map(badge => {
+          badge.personality.location = host.location
+          badge.personality.pokeball = ['pokeball', 'pokeball', 'greatball', 'ultraball'][bucket] as PokeballId
+          if (Math.random() < 0.67) {
+            // 67% to get variant
+            badge.personality.variant = randomVariant(get(badge.toLegacyString())!)
+          }
+          if (Math.random() < shinyRate('dowsing', host.hiddenItemsFound)) {
+            badge.personality.shiny = true
+          }
+          return badge.toString()
+        })
+      voyage.prizes.push({
+        items: [...legResult.prizes],
+        caught: [...caught],
+      })
+    }
+    console.log(`Voyage ${data.voyageId} - All prizes: ${voyage.prizes.join(', ')}`)
+
+
+    // Create a raid at the end
+    const raidPool = (() => {
+      if (bucket === 0) {
+        // Create a raid based on common pool
+        const pool = [...voyageDb.pokemon[bucket]]
+        pool.push(...voyageDb.weatherPokemon[voyage.weather])
+        return pool
+      } else if (bucket === 1 || bucket === 2) {
+        // Create a raid based on common boss pool
+        return voyageDb.bosses[0]
+      } else {
+        // Create a legendary-level raid
+        return voyageDb.bosses[1]
+      }
+    })()
+
+    // Adjust possible bosses based on weather.
+    const filteredRaidPool = raidPool.filter(boss => {
+      if (LegendaryBossConditions[boss] && LegendaryBossConditions[boss] !== voyage.weather) {
+        return false
+      }
+      return true
+    })
+    const raidBoss = randomItem(filteredRaidPool)
+    const raidBadge = Badge.fromLegacy(raidBoss)
+    raidBadge.personality.variant = randomVariant(get(raidBoss)!)
+    const boss = raidBadge.toLegacyString()
+
+    const raidPlayers = {}
+    Object.entries(voyage.players).forEach(([key, value]) => {
+      raidPlayers[key] = {
+        ready: value.ready,
+        ldap: value.ldap,
+        species: new Badge(value.species).toLegacyString()
+      }
+    })
+    const raidDoc = await db.collection('raids').add<DbRaid>({
+      boss,
+      host: voyage.host,
+      isPublic: false,
+      location: host.location,
+      locationLabel: Globe[host.location].label,
+      locationWeather: voyage.weather,
+      playerList: voyage.playerList,
+      rating: 11,
+      state: 0,
+      timestamp: FieldValue.serverTimestamp(),
+      timestampLastUpdated: FieldValue.serverTimestamp(),
+      wishes: 0,
+      players: raidPlayers,
+      shinyCharm: voyage.shinyCharm,
+      log: '',
+    })
+    console.log(`Voyage ${data.voyageId} - VS ${boss} at ${raidDoc.id}`)
+    voyage.raidId = raidDoc.id
+
+    // Update our voyage
+    voyage.state = State.COMPLETE
+    t.update(voyageDoc.ref, voyage)
+
+    return data.voyageId
+  })
+}
+
+/** Runs the voyage from beginning to end. This might not be user-callable, but a cron instead. */
+export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Req, context): Promise<F.VoyageStart.Res> => {
+  return await runVoyage(data, context.auth!.uid)
+})
+
+/** Prizes need to be manually claimed to avoid txn issues */
+export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Req, context): Promise<F.VoyageClaim.Res> => {
+  const userId = context.auth!.uid
+  const {voyageId} = data
+
+  return await db.runTransaction(async t => {
+    const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+    const user = userDoc.data()
+
+    const voyageDoc = await db.collection('voyages').doc(voyageId).get<Doc>()
+    const voyage = voyageDoc.data()
+
+    voyage.prizes.forEach(prize => {
+      prize.items.forEach(item => {
+        awardItem(user, item)
+      })
+      prize.caught.forEach(pid => {
+        addPokemon(user, new Badge(pid))
+      })
+    })
+
+    if (user.voyagesCompleted) {
+      user.voyagesCompleted++
+    } else {
+      user.voyagesCompleted = 1
+    }
+
+    t.update<Users.Doc>(userDoc.ref, {
+      voyagesCompleted: user.voyagesCompleted,
+      pokemon: user.pokemon,
+      items: user.items,
+    })
+
+    return voyageId
+  })
+})
+
+/** Clears out one or multiple voyages from player doc. Currently unused. */
 export const voyage_clear = functions.https.onCall(async (data, context) => {})

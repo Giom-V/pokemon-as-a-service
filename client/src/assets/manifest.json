@@ -21,6 +21,9 @@
   }, {
     "protocol": "web+trade",
     "url": "/trade?%s"
+  }, {
+    "protocol": "web+voyage",
+    "url": "/multiplayer/voyages?%s"
   }],
   "screenshots": [{
     "src": "/images/screenshot1.png",

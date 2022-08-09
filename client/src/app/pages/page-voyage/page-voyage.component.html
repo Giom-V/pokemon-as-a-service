@@ -1,0 +1,218 @@
+<collapsible-card *ngIf="!inVoyage">
+  <span title>What is a Voyage?</span>
+  <strong>Voyages</strong> are journeys your Pokémon can embark upon with friends.
+  They will come back with items, Pokémon, and even a raid battle!
+  The rewards you encounter will depend on the partner you send.
+</collapsible-card>
+
+<mat-card *ngIf="!inVoyage">
+  <h2>Start a new voyage</h2>
+  <strong>Eligible Voyages</strong>
+  <br>
+  <mat-spinner *ngIf="availableVoyages.length === 0"></mat-spinner>
+  <ul>
+    <button mat-button *ngFor="let voyage of availableVoyages" (click)="openVoyageDialog(voyage)">
+      <sprite-item item="{{voyage.rareitems[0][0]}}"></sprite-item>
+      {{voyage.label}}
+    </button>
+  </ul>
+
+  <strong>Ineligible Voyages</strong>
+  <br>
+  <mat-spinner *ngIf="unavailableVoyages.length === 0"></mat-spinner>
+  <ul>
+    <button mat-button *ngFor="let voyage of unavailableVoyages" (click)="reportError(voyage)">
+      <sprite-item item="{{voyage.rareitems[0][0]}}"></sprite-item>
+      {{voyage.label}}
+    </button>
+  </ul>
+</mat-card>
+
+<mat-card *ngIf="inVoyage && voyageBadId">
+  There is no voyage at this ID.
+</mat-card>
+
+<mat-card *ngIf="inVoyage && !voyageBadId">
+  <h2>
+    <sprite-item item="{{voyage?.rareitems[0][0]}}"></sprite-item>
+    {{voyage?.label}}
+  </h2>
+  <span>{{voyage?.description}}</span>
+  <br><br><br>
+
+  <strong>Preferred Types:</strong>
+  <strong class="type {{voyage?.typePrimary}}">&nbsp;{{voyage?.typePrimary}}</strong>,
+  <em class="type {{voyage?.typeSecondary[0]}}">{{voyage?.typeSecondary[0]}}</em>,
+  <em class="type {{voyage?.typeSecondary[1]}}">{{voyage?.typeSecondary[1]}}</em>
+  <br>
+
+  <strong>Key Stat:&nbsp;</strong>
+  <span>{{voyage?.scoreStat.toUpperCase()}}</span>
+  <br>
+
+  <span>The forecast is currently calling for <strong>{{voyageDoc?.weather}}</strong>.</span>
+  <br><br>
+
+  <div>
+    <button mat-button (click)="expectDialog()">
+      What can I expect?
+    </button>
+  </div>
+
+  <div *ngIf="!playerInVoyage">
+    <button mat-button (click)="joinVoyage()">
+      Join this voyage
+    </button>
+  </div>
+
+  <div *ngIf="playerInVoyage">
+    <!-- Selection logic -->
+  </div>
+
+  <!-- TODO: See all players involved here. -->
+
+  <!-- Host can control legs -->
+  <div>
+    <span *ngIf="isHost">The host is able to control the path everyone travels on.</span>
+    <table class="legs">
+      <tr>
+        <td *ngIf="voyageDoc.legs[0] === 1">
+          <strong>Find Items</strong>
+          <mat-icon *ngIf="voyageDoc.legs[1] === 1">east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[1] === 3">south_east</mat-icon>
+        </td>
+        <td *ngIf="voyageDoc.legs[0] !== 1">
+          <button mat-icon-button (click)="updatePath(0, 1)" [disabled]="!isHost">
+            Find Items
+          </button>
+        </td>
+
+        <td *ngIf="voyageDoc.legs[1] === 1">
+          <strong>Find Items</strong>
+          <mat-icon *ngIf="voyageDoc.legs[2] === 1">east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[2] === 3">south_east</mat-icon>
+        </td>
+        <td *ngIf="voyageDoc.legs[1] !== 1">
+          <button mat-icon-button (click)="updatePath(1, 1)" [disabled]="!isHost">
+            Find Items
+          </button>
+        </td>
+
+        <td *ngIf="voyageDoc.legs[2] === 1">
+          <strong>Find Items</strong>
+          <mat-icon>south_east</mat-icon>
+        </td>
+        <td *ngIf="voyageDoc.legs[2] !== 1">
+          <button mat-icon-button (click)="updatePath(2, 1)" [disabled]="!isHost">
+            Find Items
+          </button>
+        </td>
+
+        <td></td>
+      </tr>
+      <tr>
+        <td *ngIf="voyageDoc.legs[0] === 3">
+          <strong>Catch Pokémon</strong>
+          <mat-icon *ngIf="voyageDoc.legs[1] === 3">east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[1] === 1">north_east</mat-icon>
+        </td>
+        <td *ngIf="voyageDoc.legs[0] !== 3">
+          <button mat-icon-button (click)="updatePath(0, 3)" [disabled]="!isHost">
+            Catch Pokémon
+          </button>
+        </td>
+
+        <td *ngIf="voyageDoc.legs[1] === 3">
+          <strong>Catch Pokémon</strong>
+          <mat-icon *ngIf="voyageDoc.legs[2] === 3">east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[2] === 1">north_east</mat-icon>
+        </td>
+        <td *ngIf="voyageDoc.legs[1] !== 3">
+          <button mat-icon-button (click)="updatePath(1, 3)" [disabled]="!isHost">
+            Catch Pokémon
+          </button>
+        </td>
+
+        <td *ngIf="voyageDoc.legs[2] === 3">
+          <strong>Catch Pokémon</strong>
+          <mat-icon>east</mat-icon>
+        </td>
+        <td *ngIf="voyageDoc.legs[2] !== 3">
+          <button mat-icon-button (click)="updatePath(2, 3)" [disabled]="!isHost">
+            Catch Pokémon
+          </button>
+        </td>
+
+        <td>
+          <strong>Raid Battle</strong>
+        </td>
+      </tr>
+      <tr>
+        <td *ngIf="voyageDoc.legs[0] === 2">
+          <strong>Discover Rare Items</strong>
+          <mat-icon>north_east</mat-icon>
+        </td>
+        <td *ngIf="voyageDoc.legs[0] !== 2">
+          <button mat-icon-button (click)="updatePath(0, 2)" [disabled]="!isHost">
+            Discover Rare Items
+          </button>
+        </td>
+
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </table>
+  </div>
+
+</mat-card>
+
+<!-- Voyage completed -->
+<mat-card *ngIf="voyageDoc?.state === 3">
+  <!-- TODO: Results & animations -->
+</mat-card>
+
+<dialog #create>
+  <h2>Create a voyage</h2>
+  <strong>{{selectedVoyage?.label}}</strong>
+  <br>
+  <small>{{selectedVoyage?.description}}</small>
+  <br><br><br>
+  <button mat-button [disabled]="exec.confirmCreation" (click)="confirmCreation()">Let's Go!</button>
+</dialog>
+
+<dialog #expect>
+  <h2>{{voyage?.label}}</h2>
+  <sprite-pokemon *ngFor="let p of voyageListPkmn" badge="{{p}}" class="small"></sprite-pokemon>
+  <br>
+  <small>Pokémon you encounter above depends on your party.</small>
+  <br><br>
+
+  <sprite-pokemon *ngFor="let p of voyageListPkmn2" badge="{{p}}" class="small"></sprite-pokemon>
+  <br>
+  <small>Pokémon you encounter above depends on the location weather.</small>
+  <br><br>
+
+  <sprite-item *ngFor="let i of voyageListItems" item="{{i}}"></sprite-item>
+  <br>
+  <small>Items you'll find above depend on your party.</small>
+  <br><br>
+
+  <sprite-item *ngFor="let i of voyageListItems2" item="{{i}}"></sprite-item>
+  <br>
+  <small>These items above are rare.</small>
+  <br><br>
+
+  <sprite-pokemon *ngFor="let p of voyageListPkmn3" badge="{{p}}"></sprite-pokemon>
+  <br>
+  <small>The final raid Pokémon you encounter above depends on your party and potentially weather.</small>
+  <br><br>
+  <br><br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>
+
+<dialog #error>
+  {{errorMsg}}
+  <br><br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>

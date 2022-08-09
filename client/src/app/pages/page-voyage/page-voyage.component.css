@@ -1,0 +1,11 @@
+button sprite-item, h2 sprite-item {
+  vertical-align: middle;
+}
+
+table.legs td {
+  text-align: center;
+}
+
+button[mat-icon-button] {
+  color: var(--app-text-color);
+}

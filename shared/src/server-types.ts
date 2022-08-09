@@ -222,6 +222,7 @@ export namespace Users {
      * have any more than 64 labels.
      */
      customTags?: string[]
+     voyagesCompleted?: number
   }
 }
 
@@ -738,6 +739,16 @@ export namespace F {
     }
   }
 
+  export namespace VoyageClaim {
+    export interface Req {
+      voyageId: string
+    }
+
+    export interface Res {
+      voyageId: string
+    }
+  }
+
   export namespace VoyageCreate {
     export interface Req {
       voyage: VoyageId
@@ -753,11 +764,11 @@ export namespace F {
   export namespace VoyagePath {
     export interface Req {
       voyageId: string
-      legs: [Leg, Leg, Leg]
+      legs: Leg[]
     }
 
     export interface Res {
-      legs: [Leg, Leg, Leg]
+      legs: Leg[]
     }
   }
 
@@ -770,6 +781,18 @@ export namespace F {
 
     export interface Res {
       voyageId: string
+    }
+  }
+
+  export namespace VoyageStart {
+    export interface Req {
+      voyageId: string
+    }
+
+    export interface Res {
+      voyageId: string
+      /** Raids are created at the end of a voyage. This is the link to that voyage. */
+      raidId: string
     }
   }
 }

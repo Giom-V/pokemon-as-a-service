@@ -219,6 +219,7 @@ export namespace Users {
      * have any more than 64 labels.
      */
     customTags?: string[]
+    voyagesCompleted?: number
   }
 }
 

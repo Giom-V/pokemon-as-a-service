@@ -168,6 +168,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   registerProtocolHandlers() {
     navigator.registerProtocolHandler('web+raid', '/raids?%s')
     navigator.registerProtocolHandler('web+trade', '/trade?%s')
+    navigator.registerProtocolHandler('web+voyage', '/multiplayer/voyages?%s')
   }
 
   close() {
