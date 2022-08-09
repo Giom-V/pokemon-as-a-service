@@ -446,6 +446,7 @@ export type ItemId =
   'tm-Rock Smash' |
   'tm-Whirlpool' |
   'tm-Rock Climb' |
+  'tm-Waterfall' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |
@@ -1123,6 +1124,7 @@ export type TmTrId =
   'tm-Rock Smash' |
   'tm-Whirlpool' |
   'tm-Rock Climb' |
+  'tm-Waterfall' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |

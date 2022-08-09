@@ -528,10 +528,10 @@ export const Voyages: VoyageMap = {
       [P.Articuno, P.Regice]
     ],
     unlocked: {
-      hints: [/*{
+      hints: [{
         completed: requireItem('tm-Waterfall'),
         msg: 'Have a way to teach Pokémon to ascend waterfalls.'
-      }, */{
+      }, {
         completed: requireMove('Waterfall', 1),
         msg: 'Have a Pokémon who can ascend waterfalls.'
       }, {

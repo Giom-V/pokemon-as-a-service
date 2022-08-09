@@ -1225,35 +1225,6 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'potw-item-originball',
   }]
 }, {
-  badge: 'forbes',
-  title: 'Player Income',
-  condition: (r) => calculateNetWorth(r as unknown as Users.Doc),
-  hints: [{
-    description: 'Collect 1,000 PokéBalls of wealth',
-    count: 1_000,
-    sprite: 'potw-item-stardust',
-  }, {
-    description: 'Collect 5,000 PokéBalls of wealth',
-    count: 5_000,
-    sprite: 'potw-item-starpiece',
-  }, {
-    description: 'Collect 10,000 PokéBalls of wealth',
-    count: 10_000,
-    sprite: 'potw-item-cometshard',
-  }, {
-    description: 'Collect 25,000 PokéBalls of wealth',
-    count: 25_000,
-    sprite: 'potw-item-nugget',
-  }, {
-    description: 'Collect 50,000 PokéBalls of wealth',
-    count: 50_000,
-    sprite: 'potw-item-relicstatue',
-  }, {
-    description: 'Collect 100,000 PokéBalls of wealth',
-    count: 100_000,
-    sprite: 'potw-item-reliccrown',
-  }, ]
-}, {
   badge: 'teachers-pet',
   title: "Teacher's Pet",
   condition: (r) => r.researchCompleted,
@@ -1318,7 +1289,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     'tm-Fire Blast',
     'tm-Dig',
     'tm-Fly',
-    // 'tm-Waterfall',
+    'tm-Waterfall',
     'tm-Strength',
     'tm-Cut',
     'tm-Dive',
@@ -2064,7 +2035,36 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 25000,
     sprite: 'potw-item-masterball',
   }]
-}]
+}, {
+  badge: 'forbes',
+  title: 'Player Income',
+  condition: (r) => calculateNetWorth(r as unknown as Users.Doc),
+  hints: [{
+    description: 'Collect 1,000 PokéBalls of wealth',
+    count: 1_000,
+    sprite: 'potw-item-stardust',
+  }, {
+    description: 'Collect 5,000 PokéBalls of wealth',
+    count: 5_000,
+    sprite: 'potw-item-starpiece',
+  }, {
+    description: 'Collect 10,000 PokéBalls of wealth',
+    count: 10_000,
+    sprite: 'potw-item-cometshard',
+  }, {
+    description: 'Collect 25,000 PokéBalls of wealth',
+    count: 25_000,
+    sprite: 'potw-item-nugget',
+  }, {
+    description: 'Collect 50,000 PokéBalls of wealth',
+    count: 50_000,
+    sprite: 'potw-item-relicstatue',
+  }, {
+    description: 'Collect 100,000 PokéBalls of wealth',
+    count: 100_000,
+    sprite: 'potw-item-reliccrown',
+  }, ]
+}, ]
 
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-152',

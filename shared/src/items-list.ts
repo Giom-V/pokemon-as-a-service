@@ -2002,6 +2002,9 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Rock Climb')]: genTm(105, 'Rock Climb', {
     buy: 20, sell: 10,
   }),
+  [TX('tm', 'Waterfall')]: genTm(106, 'Waterfall', {
+    buy: 20, sell: 10,
+  }),
 }
 
 const ITEMS_TRS: ItemList = {
