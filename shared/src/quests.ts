@@ -27,6 +27,7 @@ export const FRIENDSAFARI = 'LETSALLBEFRIENDS'
 export const SPIRITOMB = 'ONEHUNDREDEIGHT'
 export const ZYGARDECUBE = 'ZZZ_ZZZ_ZZZ'
 export const SOOTSACK = 'SPINDA_ME_RIGHT_ROUND'
+export const COLRESSMCHN = 'POKEMONTRAINERCOLRESS'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -227,6 +228,22 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.EnigmaStone,
   item: 'enigmastone',
 }, {
+  docId: COLRESSMCHN,
+  badge: 'potw-item-colressmchn',
+  title: 'Colress & The Mystery Machine',
+  gate: CATCH_CHARM_BW,
+  hint: ['There are Pokémon in hidden places, everywhere. How do we find them to capture them?'],
+  quest: L.ColressMchn,
+  item: 'colressmchn',
+}, /*{
+  docId: L.VOYAGEPASS,
+  badge: 'potw-item-voyagepass',
+  title: 'Begin Voyaging',
+  gate: CATCH_CHARM_BW,
+  hint: ['You are presented with the opportunity for travel.'],
+  quest: L.VoyagePass,
+  item: 'voyagepass',
+}, */{
   docId: MEGABRACELET,
   badge: 'megabracelet',
   title: 'Unlock the power of Mega Evolution',
@@ -250,7 +267,15 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Sycamore is looking to bequeath you with a new quest.'],
   quest: L.ZygardeCube,
   item: 'zygardecube',
-}]
+}, {
+  docId: L.CRAFTING,
+  badge: 'potw-item-craftingkit',
+  title: 'Homemade Goods, Made with Love',
+  gate: CATCH_CHARM_XY,
+  hint: ['You decide to study the history and crafting of the ancient Sinnoh region.'],
+  quest: L.CraftingKit,
+  item: 'craftingkit',
+},]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,
@@ -791,19 +816,19 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 6 && // July (6)
-    legendaryDate.getUTCDate() <= 8 // July 8th
+  return legendaryDate.getUTCMonth() === 7 && // August (7)
+    legendaryDate.getUTCDate() <= 17 // August  17th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   docId: 'available',
   // docId: 'unavailable',
   dbKey: 'shinyGenesect',
-  badge: 'potw-649-shiny',
-  boss: Potw(P.Genesect, {shiny: true, var: 1}),
-  title: 'Shiny Genesect Raids',
+  badge: 'potw-719',
+  boss: Potw(P.Diancie, {shiny: false, var: 1}),
+  title: 'Mega Diancie Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Genesect raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a week of Mega Diancie raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{

@@ -1,6 +1,6 @@
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
-import { LegendaryQuest, requirePotw } from "./legendary-quests"
+import { LegendaryQuest, requirePotw, requireType } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./type-item"
 import * as P from './type-pokemon'
@@ -188,6 +188,130 @@ export const Recipes: RecipeMap = {
           P.Murkrow, P.Sneasel, P.Houndour, P.Skitty,
         ]),
         msg: 'The Moon Ball is able to catch Pokémon that are connected to the moon.'
+      }]
+    }
+  },
+  bluepokeblock: {
+    input: {
+      wiki: 4,
+    },
+    output: 'bluepokeblock',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.berryGrown > 100,
+        msg: 'Grow a bunch of berries to improve your gardening skills.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes('vJHZReab8dpsCgz6ixJy'),
+        msg: 'Catch Pokémon from the Hoenn region.'
+      }]
+    }
+  },
+  featherball: {
+    input: {
+      apricorn: 1,
+      skytumblestone: 1,
+    },
+    output: 'featherball',
+    unlocked: {
+      hints: [{
+        completed: requireType('Flying', 30),
+        msg: 'Catch many Flying-type Pokémon.'
+      }, {
+        completed: requireType('Water', 30),
+        msg: 'Catch many Water-type Pokémon.'
+      }, {
+        completed: requirePotw([
+          P.Staraptor, P.Crobat, P.Togekiss, P.Magnezone, P.Honchkrow, P.Gyarados,
+        ]),
+        msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
+      }]
+    }
+  },
+  wingball: {
+    input: {
+      apricorn: 1,
+      skytumblestone: 1,
+      ironchunk: 1,
+    },
+    output: 'wingball',
+    unlocked: {
+      hints: [{
+        completed: requireType('Flying', 75),
+        msg: 'Catch many Flying-type Pokémon.'
+      }, {
+        completed: requireType('Water', 75),
+        msg: 'Catch many Water-type Pokémon.'
+      }, {
+        completed: requirePotw([
+          P.Staraptor, P.Crobat, P.Togekiss, P.Magnezone, P.Honchkrow, P.Gyarados,
+        ]),
+        msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
+      }]
+    }
+  },
+  jetball: {
+    input: {
+      apricorn: 1,
+      skytumblestone: 1,
+      ironchunk: 2,
+    },
+    output: 'jetball',
+    unlocked: {
+      hints: [{
+        completed: requireType('Flying', 151),
+        msg: 'Catch many Flying-type Pokémon.'
+      }, {
+        completed: requireType('Water', 151),
+        msg: 'Catch many Water-type Pokémon.'
+      }, {
+        completed: requirePotw([
+          P.Staraptor, P.Crobat, P.Togekiss, P.Magnezone, P.Honchkrow, P.Gyarados,
+        ]),
+        msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
+      }]
+    }
+  },
+  leadenball: {
+    input: {
+      apricorn: 1,
+      blacktumblestone: 1,
+      ironchunk: 1,
+    },
+    output: 'leadenball',
+    unlocked: {
+      hints: [{
+        completed: requireType('Rock', 75),
+        msg: 'Catch many Rock-type Pokémon.'
+      }, {
+        completed: requireType('Bug', 75),
+        msg: 'Catch many Bug-type Pokémon.'
+      }, {
+        completed: requirePotw([
+          P.Probopass, P.Bronzong, P.Golem, P.Avalugg, P.Garchomp, P.Sudowoodo, P.Glalie,
+        ]),
+        msg: 'Do you know of the great Pokémon that once lived beneath the historic Sinnoh region?'
+      }]
+    }
+  },
+  gigatonball: {
+    input: {
+      apricorn: 1,
+      blacktumblestone: 1,
+      ironchunk: 2,
+    },
+    output: 'gigatonball',
+    unlocked: {
+      hints: [{
+        completed: requireType('Rock', 151),
+        msg: 'Catch many Rock-type Pokémon.'
+      }, {
+        completed: requireType('Bug', 151),
+        msg: 'Catch many Bug-type Pokémon.'
+      }, {
+        completed: requirePotw([
+          P.Probopass, P.Bronzong, P.Golem, P.Avalugg, P.Garchomp, P.Sudowoodo, P.Glalie,
+        ]),
+        msg: 'Do you know of the great Pokémon that once lived beneath the historic Sinnoh region?'
       }]
     }
   },

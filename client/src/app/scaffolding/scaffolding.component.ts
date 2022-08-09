@@ -40,6 +40,7 @@ interface Gate {
   eggs: boolean
   raids: boolean
   craft: boolean
+  voyages: boolean
 }
 
 @Component({
@@ -70,6 +71,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     eggs: false,
     raids: false,
     craft: false,
+    voyages: false,
   }
 
   get questLabel() {
@@ -104,8 +106,8 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     window['BAZAAR'] = BAZAAR
     window['FriendSafariMap'] = FriendSafariMap
     window['Globe'] = Globe
+    window['Recipes'] = Recipes
     // window['Voyages'] = Voyages
-    // window['Recipes'] = Recipes
     window['bosses'] = {
       regionBoss: regionBoss,
       terrainBoss: terrainBoss,
@@ -125,7 +127,8 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.gate.bank = user.items['pokemonboxlink'] > 0
         this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
-        this.gate.craft = this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
+        this.gate.craft = user.items['craftingkit'] > 0 || this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
+        this.gate.voyages = this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
 
         this.processBuddy(user)
       } else {

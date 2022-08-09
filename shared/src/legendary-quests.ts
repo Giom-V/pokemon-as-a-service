@@ -86,6 +86,7 @@ export const GENESECT = 'PLASMABUG'
 export const KYUREM_BLACK = 'BLACKDRAGON'
 export const KYUREM_WHITE = 'WHITEDRAGON'
 export const THERIAN = 'LOOKING_GLASS'
+export const VOYAGEPASS = 'VOYAGES'
 
 // Gen 6 IDs
 export const VIVILLON = 'POKEBALLFLY'
@@ -96,6 +97,9 @@ export const VOLCANION = 'STEAMENGINE'
 export const DIANCIE = 'CARBONJEWEL'
 export const HOOPA = 'ITSHOOPANING'
 export const PRISONBOTTLE = 'PANDORASBOX'
+
+// Gen 8 IDs
+export const CRAFTING = 'CRAFTINGKIT'
 
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
@@ -415,6 +419,34 @@ export const TrophyGarden: LegendaryQuest = {
   }]
 }
 
+export const ColressMchn: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
+    msg: 'Professor Juniper has a quest for you.'
+  }, {
+    completed: requirePotw([
+      P.Purrloin, P.Pidove, P.Woobat, P.Timburr, P.Tympole, P.Boldore,
+      P.Sandile, P.Darumaka, P.Darmanitan, P.Sigilyph, P.Zorua, P.Joltik,
+      P.Ferroseed, P.Klink
+    ]),
+    msg: 'Have you heard the legends of a Unovan named "N"? He is said to have befriended many Pokémon.',
+  }, /*{
+    completed: requirePotw(P.Crustle),
+    msg: 'You are sent to find a renowned scientist, but a Crustle is blocking your path.'
+  }, */{
+    completed: (r) => r.battleStadiumRecord[1] >= 151,
+    msg: 'A scientist named Colress wishes to challenge you to battle. Do you have a good battle record?'
+  }, {
+    completed: requirePotw([
+      P.Magneton, P.Rotom, P.Metagross, P.Beheeyem, P.Magnezone, P.Klinklang,
+    ]),
+    msg: 'Colress has caught several strong Pokémon. He wishes to compare that to his own collection.'
+  }, {
+    completed: requireItem(['dnasplicerblack', 'dnasplicerwhite']),
+    msg: 'Colress does not remember meeting you before. Are there other items you have that he may have invented?'
+  }]
+}
+
 export const FriendSafari: LegendaryQuest = {
   hints: [{
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
@@ -504,9 +536,6 @@ export const UnownReport: LegendaryQuest = {
 
 export const CraftingKit: LegendaryQuest = {
   hints: [{
-    completed: (r) => false,
-    msg: 'Please hold your Ponytas.'
-  }, {
     completed: (r) => calculateNetWorth(r as unknown as Users.Doc) > 10_000,
     msg: 'Collect a significant number of valuable items before using them for crafting.'
   }, {
@@ -518,22 +547,47 @@ export const CraftingKit: LegendaryQuest = {
   }]
 }
 
+/**
+ * BW Catching Charm
+ * Get Transit Pass
+ * Complete 30 research tasks
+ * Win 30 raids
+ */
+export const VoyagePass: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
+    msg: 'Professor Juniper has a quest for you to complete.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('36NAlRfdNYXVi0Nh2Xvz'),
+    msg: 'To go on voyages, you will need to take the Magnet Train.'
+  }, {
+    completed: (r) => r.researchCompleted > 60,
+    msg: 'Complete tasks for professors.'
+  }, {
+    completed: (r) => r.raidRecord[1] > 60,
+    msg: 'Become victorious in large raid battles. You will need the experience.'
+  }, {
+    completed: (r) => r.berryGrown > 100,
+    msg: 'You will obtain many items. Some may be ready to be planted in the ground.'
+  }]
+}
+
 export const Mewtwo: LegendaryQuest = {
   hints: [{
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: ONE_WEEK_ERR
   }, {
     completed: requirePotw(P.Onix),
-    msg: 'Have you battled the Gym Leader Brock? He has a powerful <b>Onix</b>.'
+    msg: 'Have you battled the Gym Leader Brock? He has a powerful Onix.'
   }, {
     completed: requirePotw(P.Starmie),
-    msg: 'Have you battled the Gym Leader Misty? She has a strong <b>Starmie</b>.'
+    msg: 'Have you battled the Gym Leader Misty? She has a strong Starmie.'
   }, {
     completed: requirePotw(P.Raichu),
-    msg: 'Have you battled the Gym Leader Lt. Surge? He has a capable <b>Raichu</b>.'
+    msg: 'Have you battled the Gym Leader Lt. Surge? He has a capable Raichu.'
   }, {
     completed: requirePotw(P.Vileplume),
-    msg: 'Have you battled the Gym Leader Erika? She has an intimidating <b>Vileplume</b>.'
+    msg: 'Have you battled the Gym Leader Erika? She has an intimidating Vileplume.'
   }]
 }
 

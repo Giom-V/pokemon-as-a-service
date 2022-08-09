@@ -241,28 +241,28 @@ const ITEMS_POKEBALLS: ItemList = {
   }),
   leadenball: Pokeball({
     label: 'Leaden Ball',
-    description: 'Description to come',
+    description: 'An old PokéBall that can catch Pokémon living underground or in trees.',
     buy: 0, sell: 0,
   }),
   gigatonball: Pokeball({
     label: 'Gigaton Ball',
-    description: 'Description to come',
+    description: 'An old PokéBall that can catch rare Pokémon living underground or in trees.',
     buy: 0, sell: 0,
   }),
   featherball: Pokeball({
     label: 'Feather Ball',
-    description: 'Description to come',
+    description: 'A PokéBall prototype that can travel far, either to the sky or the sea.',
     buy: 0, sell: 0,
   }),
   wingball: Pokeball({
     label: 'Wing Ball',
-    description: 'Description to come',
+    description: 'A lightweight PokéBall prototype that can travel long distances, either to the sky or the sea.',
     buy: 0, sell: 0,
   }),
   // 28
   jetball: Pokeball({
     label: 'Jet Ball',
-    description: 'Description to come',
+    description: 'A light PokéBall prototype that can be thrown great distances, all the way to the sky or the depths of the sea.',
     buy: 0, sell: 0,
   }),
   // 29
@@ -277,7 +277,7 @@ const ITEMS_POKEBALLS: ItemList = {
     description: 'Description to come',
     buy: 0, sell: 0,
   }),
-  // 31
+  // 31 (This is the last one that can canonically exist)
 }
 
 const ITEMS_TREASURE: ItemList = {
@@ -629,6 +629,14 @@ const ITEMS_OTHER: ItemList = {
     battle: false, daycare: false,
     functional: true,
   },
+  bluepokeblock: {
+    label: 'Blue PokéBlock',
+    category: 'items',
+    description: 'A fruit snack that enhances beauty.',
+    buy: 0, sell: 5,
+    battle: false, daycare: false,
+    functional: true,
+  },
   carbos: {
     label: 'Carbos',
     category: 'items',
@@ -866,7 +874,11 @@ const ITEMS_OTHER: ItemList = {
     buy: 0, sell: 5, battle: false, daycare: false,
   },
   apricorn: APRICORN('brown', 'smells old-fashioned'),
-  blacktumblestone: Placeholder({label: 'Black Tumblestone'}),
+  blacktumblestone: {
+    label: 'Black Tumblestone', category: 'items',
+    description: 'A black stone that can be used in crafting.',
+    buy: 0, sell: 3, battle: false, daycare: false,
+  },
   bugwort: Placeholder({label: 'Bugwort'}),
   cakelurebase: Placeholder({label: 'Cake-Lure Base'}),
   candytruffle: Placeholder({label: 'Candy Truffle'}),
@@ -884,7 +896,11 @@ const ITEMS_OTHER: ItemList = {
   pepupplant: Placeholder({label: 'Pep-Up Plant'}),
   poppod: Placeholder({label: 'Pop Pod'}),
   sandradish: Placeholder({label: 'Sand Radish'}),
-  skytumblestone: Placeholder({label: 'Sky Tumblestone'}),
+  skytumblestone: {
+    label: 'Sky Tumblestone', category: 'items',
+    description: 'A sky-blue stone that can be used in crafting.',
+    buy: 0, sell: 3, battle: false, daycare: false,
+  },
   sootfootroot: Placeholder({label: 'Sootfoot Root'}),
   swordcap: Placeholder({label: 'Swordcap'}),
   tumblestone: {
@@ -1069,6 +1085,7 @@ const ITEMS_BERRIES: BerryList = {
   qualot: BERRY_TREASURE2('Qualot Berry'),
   tamato: BERRY_TREASURE2('Tamato Berry'),
   wiki: BERRY_TREASURE2('Wiki Berry'),
+  hopo: BERRY_TREASURE('Hopo Berry'), // PLA berry
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -2489,12 +2506,12 @@ const ITEMS_KEY: ItemList = {
     description: 'A box where you can store apricorns you find.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
-  // colressmchn: {
-  //   label: 'Colress MCHN', category: 'key',
-  //   description: 'A device that emits a strange radar. It is a prototype, but seems to draw Pokémon towards it.',
-  //   battle: false, daycare: false, buy: 0, sell: 0,
-  //   isLure: true,
-  // } as Lure,
+  colressmchn: {
+    label: 'Colress MCHN', category: 'key',
+    description: 'A device that emits a strange radar. It is a prototype, but seems to draw Pokémon towards it.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    isLure: true,
+  } as Lure,
   // permit: {
   //   label: 'Permit', category: 'key',
   //   description: 'A permit that allows you to travel to the Nature Preserve far from Unova.',
@@ -2531,6 +2548,16 @@ const ITEMS_KEY: ItemList = {
   craftingkit: {
     label: 'Crafting Kit', category: 'key',
     description: 'A hammer and some nails. With these things you can invent the universe.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  voyagepass: {
+    label: 'Voyage Pass', category: 'key',
+    description: 'A ticket with a QR code. It gives you access to many destinations, all-inclusive.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  zpowerring: {
+    label: 'Z-Power Ring', category: 'key',
+    description: 'TODO',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
   // For integration with the page-encounter page

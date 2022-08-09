@@ -73,6 +73,7 @@ export type ItemId =
   'dawnstone' |
   'ovalstone' |
   'prismscale' |
+  'bluepokeblock' |
   'carbos' |
   'protein' |
   'iron' |
@@ -221,6 +222,7 @@ export type ItemId =
   'qualot' |
   'tamato' |
   'wiki' |
+  'hopo' |
   'growthmulch' |
   'dampmulch' |
   'stablemulch' |
@@ -569,12 +571,15 @@ export type ItemId =
   'trophygardenkey' |
   'oddkeystone' |
   'apricornbox' |
+  'colressmchn' |
   'sootsack' |
   'friendsafaripass' |
   'prisonbottle' |
   'poffincase' |
   'foragebag' |
   'craftingkit' |
+  'voyagepass' |
+  'zpowerring' |
   'catchingcharm-rby' |
   'catchingcharm-gsc' |
   'catchingcharm-rse' |
@@ -738,7 +743,8 @@ export type BerryId =
   'mago' |
   'qualot' |
   'tamato' |
-  'wiki'
+  'wiki' |
+  'hopo'
 export type FertilizerId =
   'growthmulch' |
   'dampmulch' |
@@ -1247,9 +1253,11 @@ export const PokeballArr = [
 ]
 export type LureId =
   'trophygardenkey' |
+  'colressmchn' |
   'friendsafaripass'
 export const LureArr = [
    'trophygardenkey',
+'colressmchn',
 'friendsafaripass'
 ]
 export type SouvenirId =

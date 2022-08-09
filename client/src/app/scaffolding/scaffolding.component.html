@@ -10,23 +10,24 @@
       <a routerLink="/pokemon/catch" routerLinkActive="activebutton">Encounters</a>
       <a routerLink="/pokemon/deleter" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Deleter</a>
       <a routerLink="/pokemon/tutor" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Tutor</a>
-
+      <hr>
       <a routerLink="/items/bag" routerLinkActive="activebutton">Bag</a>
       <a routerLink="/items/mart" routerLinkActive="activebutton">Mart</a>
       <a routerLink="/items/bazaar" routerLinkActive="activebutton" *ngIf="gate.johto">Bazaar</a>
       <a routerLink="/items/craft" routerLinkActive="activebutton" *ngIf="gate.craft">Crafing</a>
-
+      <hr>
       <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton" *ngIf="gate.eggs">Day Care</a>
       <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">GTS</a>
       <a routerLink="/multiplayer/trade" routerLinkActive="activebutton" *ngIf="gate.kanto">Private Trading</a>
       <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">Battle Stadium</a>
       <a routerLink="/multiplayer/raids" routerLinkActive="activebutton" *ngIf="gate.raids">Raids</a>
+      <a routerLink="/multiplayer/voyages" routerLinkActive="activebutton" *ngIf="gate.voyages">Voyages</a>
       <!-- <a routerLink="/multiplayer/underground">Underground</a> -->
-
+      <hr>
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a>
       <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.farm">Berry Farm</a>
       <a routerLink="/base/quests" routerLinkActive="activebutton">{{questLabel}}</a>
-
+      <hr>
       <a routerLink="/profile/trainer" routerLinkActive="activebutton">Trainer Card</a>
       <a routerLink="/help/" routerLinkActive="activebutton">About</a>
     </nav>

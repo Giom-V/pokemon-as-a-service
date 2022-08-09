@@ -8,4 +8,10 @@ export type RecipeId =
   'loveball' |
   'levelball' |
   'fastball' |
-  'moonball'
+  'moonball' |
+  'bluepokeblock' |
+  'featherball' |
+  'wingball' |
+  'jetball' |
+  'leadenball' |
+  'gigatonball'

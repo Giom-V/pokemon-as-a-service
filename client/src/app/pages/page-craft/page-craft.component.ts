@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, OnDestroy, ViewChild } from '@angular/co
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
+import { getAllPokemon } from '../../../../../shared/src/badge-inflate';
 import { Recipe, Recipes } from '../../../../../shared/src/crafting';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
 import { Globe } from '../../../../../shared/src/locations-list';
@@ -59,7 +60,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
 
     const questArgs: Requirements = {
       battleStadiumRecord: this.user.battleStadiumRecord,
-      currentBadges: [],
+      currentBadges: getAllPokemon(this.user!),
       pokemon: this.user!.pokemon,
       hiddenItemsFound: this.user!.hiddenItemsFound,
       id: this.firebase.getUid(),
@@ -127,11 +128,12 @@ export class PageCraftComponent implements OnInit, OnDestroy {
             count: this.craftCount,
           }]
         })
-        this.close()
         this.snackbar.open(`You have crafted ${this.craftCount} ${this.selected.output}`, '', { duration: 5000 })
         this.firebase.refreshUser()
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.close()
       }
     })    
   }
