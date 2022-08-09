@@ -24,6 +24,7 @@ import { PageReleaseComponent } from './pages/page-release/page-release.componen
 import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.component';
 import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
+import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component';
 
 const routes: Routes = [
   {path: '', component: PagePokemonComponent},
@@ -50,6 +51,7 @@ const routes: Routes = [
     {path: 'gts', component: PageGtsComponent},
     {path: 'trade', component: PageTradeComponent},
     {path: 'raids', component: PageRaidComponent},
+    {path: 'voyages', component: PageVoyageComponent},
   ]},
   {path: 'base', children: [
     {path: 'gamecorner', component: PageGamesComponent},

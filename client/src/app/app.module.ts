@@ -76,7 +76,8 @@ import { EvolutionComponent } from './ui/evolution/evolution.component';
 import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.component';
 import { PageCraftComponent } from './pages/page-craft/page-craft.component';
 import { BattlePlayersComponent } from './ui/battle-players/battle-players.component';
-import { BattleRaidComponent } from './ui/battle-raid/battle-raid.component'
+import { BattleRaidComponent } from './ui/battle-raid/battle-raid.component';
+import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component'
 
 @NgModule({
   declarations: [
@@ -136,6 +137,7 @@ import { BattleRaidComponent } from './ui/battle-raid/battle-raid.component'
     PageCraftComponent,
     BattlePlayersComponent,
     BattleRaidComponent,
+    PageVoyageComponent,
   ],
   imports: [
     BrowserModule,
