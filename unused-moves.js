@@ -29,6 +29,15 @@ const introducedGen6 = [
   "Trick-or-Treat", "Venom Drench", "Water Shuriken",
 ]
 
+const hiddenMoves = [
+  'Cut', 'Waterfall', 'Flash', 'Rock Smash', 'Strength', 'Rock Climb', 'Surf',
+  'Whirlpool', 'Fly', 'Dig', 'Defog', 'Fire Blast', 'Dive',
+]
+
+const introducedGen7 = [
+
+]
+
 function addMove(move) {
   if (usedMap.has(move)) {
     usedMap.set(move, usedMap.get(move) + 1)
@@ -92,7 +101,7 @@ if (process.argv[2]) {
   // Fetch related to a single Pokemon
   (async () => {
     const id = process.argv[2]
-    const max = process.argv[3]
+    const max = process.argv[3] === '-' ? 999 : process.argv[3]
     const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
     const text = await page.text()
     for (let [move, number] of usedMap) {
@@ -118,7 +127,7 @@ if (process.argv[2]) {
         if (!validMoveTutors3.includes(move)) continue
       }
       if (process.argv[4] === 'gen67') {
-        if (!introducedGen6.includes(move)) continue
+        if (!introducedGen6.includes(move) && !hiddenMoves.includes(move) && !introducedGen7.includes(move)) continue
       }
       if (process.argv[4] === 'var4') {
         if (!['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)

@@ -79,3 +79,7 @@ nav > a {
     display: none;
   }
 }
+
+hr {
+  opacity: 0.3;
+}

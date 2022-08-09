@@ -5,15 +5,14 @@ import { weeklyId } from '../../shared/src/weekly';
 export const GROUP_BADGE_ID = weeklyId
 
 export const MAIL_BADGES = {
-  'potw-204': 'Pineco',
-  'potw-205': 'Forretress',
   'potw-206': 'Dunsparce',
   'potw-207': 'Gligar',
+  'potw-208': 'Steelix',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Head Smash',
-  tr: 'tr-Sweet Scent',
+  tm: 'tm-Power-Up Punch',
+  tr: 'tr-Taunt',
 }
 
 export const adminIds = [
