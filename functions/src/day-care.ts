@@ -19,6 +19,7 @@ import { Ditto } from '../../shared/src/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
 import spacetime from 'spacetime';
 import { Mantine, Pangoro } from '../../shared/src/type-pokemon';
+import { getLocation } from './location';
 
 const db = admin.firestore()
 
@@ -232,12 +233,13 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
   const motherDb = Pkmn.get(mother.toLegacyString())!
   const fatherDb = Pkmn.get(father.toLegacyString())!
 
+  const userLocation = await getLocation(user.location ?? 'US-MTV')
   const evolutions: DayCareEvolution[] = []
   if (isPrivate) {
     // When 'isPrivate' the mother will also be considered.
-    evolutions.push(daycareEvolution(mother, motherItem, user))
+    evolutions.push(daycareEvolution(mother, motherItem, user, userLocation))
   }
-  evolutions.push(daycareEvolution(father, item, user))
+  evolutions.push(daycareEvolution(father, item, user, userLocation))
   if (mantykeMethod(mother.toLegacyString(), father.toLegacyString()!)) {
     evolutions.push({
       parent: father,

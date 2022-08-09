@@ -10,10 +10,11 @@ import { ItemId } from "../../shared/src/type-item";
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Badge } from "../../shared/src/badge3";
 import { LocationId } from "../../shared/src/type-location";
-import { Globe } from "../../shared/src/locations-list";
+import { Globe, Location } from "../../shared/src/locations-list";
 import { useItem, UseItemOutput } from "../../shared/src/items-availablity";
 import spacetime from "spacetime";
 import { Users } from "../../shared/src/server-types";
+import { getLocation } from "./location";
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
 
@@ -167,7 +168,7 @@ export interface DayCareEvolution {
   specials?: ItemResponse
 }
 
-export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Doc): DayCareEvolution {
+export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Doc, userLocation: Location): DayCareEvolution {
   let res: DayCareEvolution = {
     html: '',
     parent,
@@ -200,7 +201,6 @@ export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Do
 
     // Use in-game loction
     let loc = spacetime()
-    const userLocation = Globe[user.location ?? 'US-MTV']
     const timezone = userLocation.timezone
     loc = loc.goto(timezone)
     const hours = loc.hour()

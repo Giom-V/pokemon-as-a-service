@@ -108,7 +108,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
         `Item ${item} cannot be found`);
     }
 
-    const userLocation = Globe[location || 'US-MTV']
+    const userLocation = await getLocation(location || 'US-MTV')
 
     // Use in-game location
     let loc = spacetime()
@@ -252,6 +252,9 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
 }
 
 export const use_item = functions.https.onCall(async (data: F.UseItem.Req, context): Promise<F.UseItem.Res> => {
+  if (!('uid' in context.auth!)) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
   const userId = context.auth!.uid
   if ('target' in data) {
     return await useItemTarget(data, userId)
