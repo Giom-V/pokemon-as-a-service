@@ -194,6 +194,9 @@
 
     <mat-tab *ngIf="unlocked.mega && hasMega" label="Mega Evolution">
       <div *ngIf="pokemon.mega">
+        <!-- Actual item does not matter -->
+        <sprite-pokemon badge="{{badge.toString()}}" held="venusaurite"></sprite-pokemon>
+        <br>
         <strong>Mega {{pokemon.species}}</strong>
         <br>
         <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.mega.type2">
@@ -235,6 +238,9 @@
       </div>
 
       <div *ngIf="pokemon.megax">
+          <!-- Actual item does not matter -->
+        <sprite-pokemon badge="{{badge.toString()}}" held="charizarditex"></sprite-pokemon>
+        <br>
         <strong>Mega {{pokemon.species}} X</strong>
         <br>
         <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.megax.type2">
@@ -276,6 +282,9 @@
       </div>
 
       <div *ngIf="pokemon.megay">
+        <!-- Actual item does not matter -->
+        <sprite-pokemon badge="{{badge.toString()}}" held="charizarditey"></sprite-pokemon>
+        <br>
         <strong>Mega {{pokemon.species}} Y</strong>
         <br>
         <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.megay.type2">

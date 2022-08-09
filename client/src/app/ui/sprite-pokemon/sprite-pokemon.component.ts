@@ -26,48 +26,48 @@ const validMegas = [
   P.Venusaur,
   P.Charizard,
   P.Blastoise,
-  // P.Beedrill,
-  // P.Pidgeot,
-  // P.Alakazam,
-  // P.Gengar,
-  // P.Gyarados,
-  // P.Kangashkan,
-  // P.Pinsir,
-  // P.Aerodactyl,
-  // P.Mewtwo,
+  P.Beedrill,
+  P.Pidgeot,
+  P.Alakazam,
+  P.Gengar,
+  P.Kangaskhan,
+  P.Pinsir,
+  P.Gyarados,
+  P.Aerodactyl,
+  P.Mewtwo,
   P.Ampharos,
-  // P.Steelix,
-  // P.Scizor,
-  // P.Heracross,
-  // P.Houndoom,
-  // P.Tyranitar,
-  // P.Sceptile,
-  // P.Blaziken,
-  // P.Swampert,
-  // P.Gardevoir,
-  // P.Medicham,
-  // P.Aggron,
-  // P.Sableye,
-  // P.Mawile,
+  P.Steelix,
+  P.Scizor,
+  P.Heracross,
+  P.Houndoom,
+  P.Tyranitar,
+  P.Sceptile,
+  P.Blaziken,
+  P.Swampert,
+  P.Gardevoir,
+  P.Sableye,
+  P.Mawile,
+  P.Aggron,
+  P.Medicham,
   P.Manectric,
-  // P.Sharpedo,
-  // P.Camerupt,
-  // P.Altaria,
-  // P.Banette,
-  // P.Glalie,
-  // P.Salamence,
-  // P.Metagross,
-  // P.Latios,
-  // P.Latias,
-  // P.Kyogre,
-  // P.Groudon,
-  // P.Rayquaza,
-  // P.Lopunny,
-  // P.Garchomp,
-  // P.Abomasnow,
-  // P.Gallade,
-  // P.Audino,
-  // P.Diancie,
+  P.Sharpedo,
+  P.Camerupt,
+  P.Altaria,
+  P.Banette,
+  P.Glalie,
+  P.Salamence,
+  P.Metagross,
+  P.Latias,
+  P.Latios,
+  P.Kyogre,
+  P.Groudon,
+  P.Rayquaza,
+  P.Lopunny,
+  P.Garchomp,
+  P.Abomasnow,
+  P.Gallade,
+  P.Audino,
+  P.Diancie,
 ]
 
 @Component({
@@ -97,7 +97,7 @@ export class SpritePokemonComponent implements OnChanges {
       const megaPath = this.isMegaEvolution()
       if (megaPath) {
         const path = pkmnBadge.toSprite()
-        if (validMegas.includes(path)) {
+        if (validMegas.includes(path.replace('-shiny', ''))) {
           /**
            * Mega sprites have the `-mega` appended to the end.
            * Examples:
@@ -106,6 +106,7 @@ export class SpritePokemonComponent implements OnChanges {
            *   'potw-006-megax'
            */
           this.src = pkmn(path  + megaPath as any)
+          console.debug(path, megaPath, this.src)
         } else {
           this.src = pkmn(path)
         }
