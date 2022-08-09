@@ -914,6 +914,7 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Gardevoir, {var: 1})]: 'gardevoirite',
   [Potw(P.Manectric, {var: 1})]: 'manectricite',
   [Potw(P.Banette, {var: 1})]: 'banetteite',
+  [Potw(P.Diancie, {var: 1})]: 'diancieite',
 }
 
 export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
@@ -1079,4 +1080,5 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Aromatisse]: ['sachet'],
   [P.Slurpuff]: ['whippeddream'],
   [P.Aegislash]: ['gengarite'],
+  [P.Diancie]: ['diancieite']
 }

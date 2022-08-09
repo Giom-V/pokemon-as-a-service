@@ -254,8 +254,8 @@ export const Events: EventMap = {
     }
   },
   'POTW_ANNIVERSARY': {
-    title: 'Pokémon of the Week Anniversar',
-    description: 'Several years ago this game started. Wow how things have changed.',
+    title: 'Pokémon of the Week Anniversary',
+    description: 'Several years ago this game started. Wow, how things have changed.',
     frequentSpecies: [],
     encounterHoldItems: [],
     other: [
@@ -264,8 +264,8 @@ export const Events: EventMap = {
     shinyRate: 3,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.month() === 7 && date.day() === 3 /* Wednesday */
-        && date.date() < 27 && date.date() >= 10 /* Second Wed */
+      return date.month() === 7 && date.day() === 3 /* August & Wednesday */
+        && date.date() < 17 && date.date() >= 10 /* Second Wed */
     }
   },
   'YOUTH_DAY': {
