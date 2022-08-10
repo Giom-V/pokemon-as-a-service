@@ -35,7 +35,7 @@ export const Terrains: TerrainsMapType = {
         if (battler.type1 === 'Flying' || battler.type2 === 'Flying') {
           return
         }
-        if (getCondition(battler, 'Float') || getCondition(battler, 'FloatUnintentional')) {
+        if (getCondition(battler, 'Float') || getCondition(battler, 'FloatUnintentional') || getCondition(battler, 'Levitating')) {
           return
         }
         log.push(logHeal
