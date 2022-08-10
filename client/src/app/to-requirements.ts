@@ -1,0 +1,41 @@
+import { getAllPokemon } from "../../../shared/src/badge-inflate"
+import { Requirements } from "../../../shared/src/legendary-quests"
+import { Globe } from "../../../shared/src/locations-list"
+import { Users } from "../../../shared/src/server-types"
+import { FirebaseService } from "./service/firebase.service"
+import { LocationService } from "./service/location.service"
+
+export default async function getQuestArgs(user: Users.Doc, locations: LocationService, firebase: FirebaseService) {
+  const {lastPokeball} = user
+  const userJoin = (() => {
+    if (lastPokeball['toMillis']) {
+      return lastPokeball['toMillis']()
+    }
+    return lastPokeball
+  })()
+  let location = {...Globe[user.location]}
+  const loc = await locations.getLocation(user.location)
+  location = {...location, ...loc}
+
+  const questArgs: Requirements = {
+    battleStadiumRecord: user.battleStadiumRecord,
+    currentBadges: getAllPokemon(user!),
+    pokemon: user!.pokemon,
+    hiddenItemsFound: user!.hiddenItemsFound,
+    id: firebase.getUid(),
+    items: user!.items,
+    location,
+    raidRecord: user.raidRecord,
+    researchCompleted: user.researchCompleted,
+    userJoinedDate: userJoin,
+    berryGrown: user.berryGrown,
+    totalTrades: (user.trainersTraded ?? 0) + (user.gtsTraded ?? 0),
+    pokedex: user.pokedex!,
+    eggsLaid: user.eggsLaid,
+    moveTutors: user.moveTutors,
+    friendSafari: user.friendSafari,
+    itemsCrafted: user.itemsCrafted ?? 0,
+    voyagesCompleted: user.voyagesCompleted ?? 0, 
+  }
+  return questArgs
+}

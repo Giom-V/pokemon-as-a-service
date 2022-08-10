@@ -23,6 +23,7 @@ import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-da
 import {raidBattleSettings} from '../../../../../shared/src/raid-settings'
 import { potentialPrizes } from '../../../../../shared/src/raid-prizes';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
+import getQuestArgs from 'src/app/to-requirements';
 
 interface Raid {
   state: number
@@ -376,9 +377,9 @@ export class PageRaidComponent implements OnDestroy, OnInit {
           this.battleUi.needClaim = this.needClaim
           this.battleUi.boss  = this.boss
           this.battleUi.bossHp  = this.bossHp
-          this.battleUi.bossItem = RB.bossHeldItem[this.boss]
+          this.battleUi.bossItem = RB.bossHeldItem[this.raid.boss]
           this.battleUi.notInRaid  = this.notInRaid
-          console.debug('Posted battle UI')
+          console.debug('Posted battle UI', this.boss, RB.bossHeldItem[this.raid.boss], this.raid)
         })
       } else if (data.state === 2) {
         console.warn('Raid already in progress')
@@ -703,48 +704,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     this.items!.filter('battle')
   }
 
-  /** From quest-medal.component.ts */
-  async getQuestArgs() {
-    // const {lastPokeball} = this.user
-    // const userJoin = (() => {
-    //   if (lastPokeball['toMillis']) {
-    //     return lastPokeball['toMillis']()
-    //   }
-    //   console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
-    //   return lastPokeball
-    // })()
-    let location = {...Globe[this.user.location]}
-    const loc = await this.locationService.getLocation(this.user.location)
-    location = {...location, ...loc}
-
-    const questArgs: Requirements = {
-      battleStadiumRecord: this.user.battleStadiumRecord,
-      currentBadges: [],
-      pokemon: this.user!.pokemon,
-      hiddenItemsFound: this.user!.hiddenItemsFound,
-      id: this.firebase.getUid(),
-      items: this.user!.items,
-      location,
-      raidRecord: this.user.raidRecord,
-      researchCompleted: this.user.researchCompleted,
-      userJoinedDate: 0, // FIXME
-      berryGrown: this.user.berryGrown,
-      totalTrades: (this.user.trainersTraded ?? 0) + (this.user.gtsTraded ?? 0),
-      pokedex: this.user.pokedex!,
-      eggsLaid: this.user.eggsLaid,
-      moveTutors: this.user.moveTutors,
-      friendSafari: this.user.friendSafari,
-      itemsCrafted: this.user.itemsCrafted ?? 0,
-      voyagesCompleted: this.user.voyagesCompleted ?? 0,
-    }
-    return questArgs
-  }
-
   async getRaidBoss(rating: number) {
     const location = Globe[this.locationKey]
     const forecast = await this.locationService.getForecast(this.locationKey)
     location.forecast = forecast
-    const questArgs = await this.getQuestArgs()
+    const questArgs = await getQuestArgs(this.user, this.locationService, this.firebase)
     const allBosses = getAvailableBosses(rating, location, this.user.hiddenItemsFound, questArgs)
 
     if (!allBosses || !allBosses.length) {

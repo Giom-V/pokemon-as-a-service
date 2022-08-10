@@ -9,6 +9,7 @@ import { quest } from '../../../../../shared/src/sprites';
 import { Users } from '../../../../../shared/src/server-types'
 import { LocationId } from '../../../../../shared/src/type-location';
 import { LocationService } from 'src/app/service/location.service';
+import getQuestArgs from 'src/app/to-requirements';
 
 interface SubMedal {
   description: string
@@ -74,44 +75,8 @@ export class QuestMedalComponent implements OnInit {
     this.dialog!.nativeElement.close()
   }
 
-  async getQuestArgs() {
-    // const {lastPokeball} = this.user
-    // const userJoin = (() => {
-    //   if (lastPokeball['toMillis']) {
-    //     return lastPokeball['toMillis']()
-    //   }
-    //   console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
-    //   return lastPokeball
-    // })()
-    let location = {...Globe[this.user.location]}
-    const loc = await this.locations.getLocation(this.user.location)
-    location = {...location, ...loc}
-
-    const questArgs: Requirements = {
-      battleStadiumRecord: this.user.battleStadiumRecord,
-      currentBadges: getAllPokemon(this.user!),
-      pokemon: this.user!.pokemon,
-      hiddenItemsFound: this.user!.hiddenItemsFound,
-      id: this.firebase.getUid(),
-      items: this.user!.items,
-      location,
-      raidRecord: this.user.raidRecord,
-      researchCompleted: this.user.researchCompleted,
-      userJoinedDate: 0, // FIXME
-      berryGrown: this.user.berryGrown,
-      totalTrades: (this.user.trainersTraded ?? 0) + (this.user.gtsTraded ?? 0),
-      pokedex: this.user.pokedex!,
-      eggsLaid: this.user.eggsLaid,
-      moveTutors: this.user.moveTutors,
-      friendSafari: this.user.friendSafari ?? '',
-      itemsCrafted: this.user.itemsCrafted ?? 0,
-      voyagesCompleted: this.user.voyagesCompleted ?? 0,
-    }
-    return questArgs
-  }
-
   async updateCurrentStage() {
-    const args = await this.getQuestArgs()
+    const args = await getQuestArgs(this.user, this.locations, this.firebase)
     const counter = this.medal!.condition(args)
     const {medal, i} = (() => {
       let medal = this.medal!.hints[0];
@@ -148,7 +113,7 @@ export class QuestMedalComponent implements OnInit {
     }
     if (this.quest!.quest) {
       let endOf = false
-      const questArgs = await this.getQuestArgs()
+      const questArgs = await getQuestArgs(this.user, this.locations, this.firebase)
       this.subquest = {
         completed: true,
         completedHints: [],

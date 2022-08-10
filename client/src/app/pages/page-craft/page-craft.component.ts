@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, OnDestroy, ViewChild } from '@angular/co
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
+import getQuestArgs from 'src/app/to-requirements';
 import { getAllPokemon } from '../../../../../shared/src/badge-inflate';
 import { Recipe, Recipes } from '../../../../../shared/src/crafting';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
@@ -53,34 +54,6 @@ export class PageCraftComponent implements OnInit, OnDestroy {
     return false
   }
 
-  async getQuestArgs() {
-    let location = {...Globe[this.user.location]}
-    const loc = await this.locations.getLocation(this.user.location)
-    location = {...location, ...loc}
-
-    const questArgs: Requirements = {
-      battleStadiumRecord: this.user.battleStadiumRecord,
-      currentBadges: getAllPokemon(this.user!),
-      pokemon: this.user!.pokemon,
-      hiddenItemsFound: this.user!.hiddenItemsFound,
-      id: this.firebase.getUid(),
-      items: this.user!.items,
-      location,
-      raidRecord: this.user.raidRecord,
-      researchCompleted: this.user.researchCompleted,
-      userJoinedDate: 0, // FIXME
-      berryGrown: this.user.berryGrown,
-      totalTrades: (this.user.trainersTraded ?? 0) + (this.user.gtsTraded ?? 0),
-      pokedex: this.user.pokedex!,
-      eggsLaid: this.user.eggsLaid,
-      moveTutors: this.user.moveTutors,
-      friendSafari: this.user.friendSafari,
-      itemsCrafted: this.user.itemsCrafted ?? 0,
-      voyagesCompleted: this.user.voyagesCompleted ?? 0,
-    }
-    return questArgs
-  }
-
   isAvailable(recipe: Recipe, args: Requirements) {
     for (const hint of recipe.unlocked.hints) {
       if (!hint.completed(args)) return hint.msg
@@ -92,7 +65,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (!user) return
       this.user = user
-      const args = await this.getQuestArgs()
+      const args = await getQuestArgs(this.user, this.locations, this.firebase)
       this.availableRecipes = []
       this.unavailableRecipes = []
       Object.entries(Recipes).forEach(([key, value]) => {

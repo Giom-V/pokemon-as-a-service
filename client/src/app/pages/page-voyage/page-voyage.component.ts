@@ -1,6 +1,8 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
+import { LocationService } from 'src/app/service/location.service';
+import getQuestArgs from 'src/app/to-requirements';
 import { getAllPokemon } from '../../../../../shared/src/badge-inflate';
 import { Badge } from '../../../../../shared/src/badge3';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
@@ -36,6 +38,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
+    private locations: LocationService,
   ) { }
 
   get voyageId() {
@@ -115,7 +118,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (!user) return
       this.user = user
-      const args = await this.getQuestArgs()
+      const args = await getQuestArgs(this.user, this.locations, this.firebase)
       this.availableVoyages = []
       this.unavailableVoyages = []
       Object.entries(Voyages).forEach(([key, value]) => {
@@ -150,32 +153,6 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
       this.voyageDoc = doc.data() as Doc
       this.voyage = Voyages[this.voyageDoc.vid]
     }))
-  }
-
-  async getQuestArgs() {
-    let location = {...Globe[this.user.location]}
-
-    const questArgs: Requirements = {
-      battleStadiumRecord: this.user.battleStadiumRecord,
-      currentBadges: getAllPokemon(this.user!),
-      pokemon: this.user!.pokemon,
-      hiddenItemsFound: this.user!.hiddenItemsFound,
-      id: this.firebase.getUid(),
-      items: this.user!.items,
-      location,
-      raidRecord: this.user.raidRecord,
-      researchCompleted: this.user.researchCompleted,
-      userJoinedDate: 0, // FIXME
-      berryGrown: this.user.berryGrown,
-      totalTrades: (this.user.trainersTraded ?? 0) + (this.user.gtsTraded ?? 0),
-      pokedex: this.user.pokedex!,
-      eggsLaid: this.user.eggsLaid,
-      moveTutors: this.user.moveTutors,
-      friendSafari: this.user.friendSafari,
-      itemsCrafted: this.user.itemsCrafted ?? 0,
-      voyagesCompleted: this.user.voyagesCompleted ?? 0,
-    }
-    return questArgs
   }
 
   isAvailable(voyage: Voyage, args: Requirements) {
