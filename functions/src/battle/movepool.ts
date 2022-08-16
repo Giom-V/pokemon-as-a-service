@@ -1,5 +1,5 @@
 import { Pokemon, Move, logDamage, Status, Stat, Log, logHeal, MoveInput, statBuff } from "./types"
-import { StatusMap, StatusId } from "./status"
+import { StatusMap, StatusId, ConditionMap, ConditionId } from "./status"
 import * as Pkmn from '../../../shared/src/pokemon'
 import { randomItem } from "../utils"
 import { Weathers } from "./weather"
@@ -28,7 +28,7 @@ const noop = (input: MoveInput) => {
 const Burn = (input: MoveInput, odds: number = 1) => {
   if (input.target.type1 !== 'Fire' && input.target.type2 !== 'Fire') {
     if (Math.random() < odds) {
-      return APPLY_STATUS(input.target, StatusMap.Burn,
+      return APPLY_STATUS(input.target, 'Burn',
         `${input.target.species} was burned!`)
     }
   }
@@ -40,7 +40,7 @@ const Burn = (input: MoveInput, odds: number = 1) => {
 
 const Confuse = (input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
-    return APPLY_TEMP_STATUS(input.target, StatusMap.Confusion,
+    return APPLY_TEMP_STATUS(input.target, ConditionMap.Confusion,
       `${input.target.species} became confused!`)
   }
   return new Log()
@@ -48,7 +48,7 @@ const Confuse = (input: MoveInput, odds: number = 1) => {
 
 const Flinch = (input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
-    return APPLY_TEMP_STATUS(input.target, StatusMap.Flinch)
+    return APPLY_TEMP_STATUS(input.target, ConditionMap.Flinch)
   }
   return new Log()
 }
@@ -59,7 +59,7 @@ const Freeze = (input: MoveInput, odds: number = 1) => {
   }
   if (input.target.type1 !== 'Ice' && input.target.type2 !== 'Ice') {
     if (Math.random() < odds) {
-      return APPLY_STATUS(input.target, StatusMap.Frozen,
+      return APPLY_STATUS(input.target, 'Frozen',
         `${input.target.species} became frozen!`)
     }
   }
@@ -68,7 +68,7 @@ const Freeze = (input: MoveInput, odds: number = 1) => {
 
 const Sleep = (input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
-    return APPLY_STATUS(input.target, StatusMap.Asleep,
+    return APPLY_STATUS(input.target, 'Asleep',
       `${input.target.species} fell asleep!`)
   }
   return new Log()
@@ -78,7 +78,7 @@ const Paralyze = (input: MoveInput, odds: number = 1) => {
   const { target } = input
   if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
     if (Math.random() < odds) {
-      return APPLY_STATUS(target, StatusMap.Paralyzed,
+      return APPLY_STATUS(target, 'Paralyzed',
         `${target.species} became paralyzed! It may be unable to move.`)
     }
   }
@@ -89,7 +89,7 @@ const Poison = (input: MoveInput, odds: number = 1) => {
   const { target } = input
   if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
     if (Math.random() < odds) {
-      return APPLY_STATUS(target, StatusMap.Poison,
+      return APPLY_STATUS(target, 'Poison',
         `${target.species} was poisoned!`)
     }
   }
@@ -98,7 +98,7 @@ const Poison = (input: MoveInput, odds: number = 1) => {
 
 const RECHARGE = (input: MoveInput): Log => {
   const {caster} = input
-  return APPLY_TEMP_STATUS(caster, {...StatusMap.Recharge}, `${caster.species} needs to cool down.`)
+  return APPLY_TEMP_STATUS(caster, {...ConditionMap.Recharge}, `${caster.species} needs to cool down.`)
 }
 
 const HIT_MANY = (move: Move, mult: number, min: number, max: number): Log => {
@@ -263,7 +263,7 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string
   return new Log()
 }
 
-const multiTurnOnBeforeMove = (inp: MoveInput, status: StatusId, startMsg: string, endMsg: string): Log => {
+const multiTurnOnBeforeMove = (inp: MoveInput, status: ConditionId, startMsg: string, endMsg: string): Log => {
   const {caster, target, move} = inp
   const condition = getCondition(caster, status)
   const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
@@ -287,12 +287,12 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: StatusId, startMsg: strin
   return log
 }
 
-const multiTurnOnAfterMove = (inp: MoveInput, status: StatusId) => {
+const multiTurnOnAfterMove = (inp: MoveInput, status: ConditionId) => {
   const {move, caster} = inp
   if (move['turnone']) {
     // If you started the move correctly, ie. not paralyzed, set the status
     // after move execution.
-    return APPLY_TEMP_STATUS(caster, {...StatusMap[status]},
+    return APPLY_TEMP_STATUS(caster, {...ConditionMap[status]},
       `${caster.species} ${move['startMsg']}`)
   }
   return new Log()
@@ -358,11 +358,11 @@ const logDrain = (caster: Pokemon, damage: number, ratio: number) => {
   return logHeal(caster, healHp)
 }
 
-export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
+export const APPLY_STATUS = (target: Pokemon, status: StatusId, msg?: string) => {
   if (!target.status) {
-    target.status = {...status}
+    target.status = {...StatusMap[status]}
     const log = new Log()
-    const activationLog = status.onActivation?.(target) || new Log()
+    const activationLog = target.status.onActivation?.(target) || new Log()
     if (activationLog) {
       log.push(activationLog)
     }
@@ -394,7 +394,7 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   return log
 }
 
-export const getCondition = (target: Pokemon, status: StatusId) => {
+export const getCondition = (target: Pokemon, status: string) => {
   if (!target.conditions) {
     return undefined
   }
@@ -406,7 +406,7 @@ export const getCondition = (target: Pokemon, status: StatusId) => {
   return undefined
 }
 
-export const removeCondition = (target: Pokemon, status: StatusId) => {
+export const removeCondition = (target: Pokemon, status: string) => {
   if (!target.conditions) {
     return
   }
@@ -625,7 +625,7 @@ export const Movepool: Movepool = {
     flavor: 'The user wraps itself in a watery cover that slowly heals over time.',
     aoe: 'Self',
     onAfterMove: ({caster}) => {
-      APPLY_TEMP_STATUS(caster, StatusMap['Aqua Rung'])
+      APPLY_TEMP_STATUS(caster, ConditionMap['Aqua Rung'])
       return new Log().add(`${caster.species} covered itself in a watery veil`)
     }
   },
@@ -723,7 +723,7 @@ export const Movepool: Movepool = {
       }
       return new Log()
     },
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap['Infatuated']},
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, ConditionMap.Infatuated,
       `${inp.target.species} fell in love.`)
   },
   'Aura Sphere': {
@@ -916,8 +916,8 @@ export const Movepool: Movepool = {
         caster.heldItemConsumed = false
         target.heldItem = caster.heldItem
         target.heldItemConsumed = caster.heldItemConsumed
-        APPLY_TEMP_STATUS(caster, StatusMap.Switcherooed)
-        APPLY_TEMP_STATUS(target, StatusMap.Switcherooed)
+        APPLY_TEMP_STATUS(caster, ConditionMap.Switcherooed)
+        APPLY_TEMP_STATUS(target, ConditionMap.Switcherooed)
       } else {
         log.add(`Nothing happened`)
       }
@@ -950,7 +950,7 @@ export const Movepool: Movepool = {
       } else {
         move.failed = true
         caster['bideLastHp'] = caster.currentHp
-        return APPLY_TEMP_STATUS(caster, StatusMap.Biding,
+        return APPLY_TEMP_STATUS(caster, ConditionMap.Biding,
           `${caster.species} has started concentrating...`)
       }
     },
@@ -1333,7 +1333,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       return new Log()
         .push!(BUFF_STAT(inp.caster, inp, 'spDefense'))
-        .push!(APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Charged']},
+        .push!(APPLY_TEMP_STATUS(inp.caster, ConditionMap.Charged,
           `${inp.caster.species} started charging itself up.`))
     }
   },
@@ -1393,7 +1393,7 @@ export const Movepool: Movepool = {
     power: 0.55, accuracy: 0.85, criticalHit: 1,
     flavor: 'The target is clamped with clamps. They take damage for several turns.',
     onAfterMove: (inp) => {
-      const status = {...StatusMap.Bound}
+      const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
@@ -1667,8 +1667,8 @@ export const Movepool: Movepool = {
     aoe: 'All Allies',
     flavor: 'A crafty shield protects all allies from status moves.',
     onAfterMove: ({caster, target}) => {
-      APPLY_TEMP_STATUS(caster, {...StatusMap['ProtectCrafty']})
-      APPLY_TEMP_STATUS(target, {...StatusMap['ProtectCrafty']})
+      APPLY_TEMP_STATUS(caster, ConditionMap.ProtectCrafty)
+      APPLY_TEMP_STATUS(target, ConditionMap.ProtectCrafty)
       return new Log().add('A crafty shield is protecting all allies')
     }
   },
@@ -1853,7 +1853,7 @@ export const Movepool: Movepool = {
     flavor: 'The user watches cautiously, blocking attacks against it.',
     aoe: 'Self',
     onBeforeMove: noop,
-    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.Protect,
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.Protect,
         `${caster.species} shielded itself!`)
   },
   'Diamond Storm': {
@@ -1945,7 +1945,7 @@ export const Movepool: Movepool = {
       return new Log()
     },
     onAfterMove: ({target, caster}) => {
-      const condition = {...StatusMap['Future Seen']}
+      const condition = {...ConditionMap['Future Seen']}
       const atkStat = caster.spAttack
       const mult = 1
       const stab = (() => {
@@ -2314,7 +2314,7 @@ export const Movepool: Movepool = {
     power: 0, accuracy: 1, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user shoots static electricity at the target. The target will use Electric-type moves this turn.',
     onAfterMove: ({target}) => {
-      return APPLY_TEMP_STATUS(target, {...StatusMap['Electrified']},
+      return APPLY_TEMP_STATUS(target, ConditionMap.Electrified,
         `${target.species} is glowing with static electricity`)
     }
   },
@@ -2424,7 +2424,7 @@ export const Movepool: Movepool = {
     flavor: 'The user braces for impact and survives the next attack.',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
-      return APPLY_TEMP_STATUS(caster, {...StatusMap['Enduring']},
+      return APPLY_TEMP_STATUS(caster, ConditionMap.Enduring,
         `${caster.species} braced for impact.`)
     }
   },
@@ -2681,7 +2681,7 @@ export const Movepool: Movepool = {
     flavor: 'The user traps the target in a fiery vortex for several turns.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      const status = {...StatusMap.Bound}
+      const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
@@ -2830,7 +2830,7 @@ export const Movepool: Movepool = {
       const log = new Log()
       const {target} = input
       log.push(BUFF_STAT(input.target, input, 'spAttack', 2))
-      log.push(APPLY_TEMP_STATUS(target, StatusMap.Confusion,
+      log.push(APPLY_TEMP_STATUS(target, ConditionMap.Confusion,
         `${target.species} grew confused!`))
       return log
     }
@@ -2928,7 +2928,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
-      return APPLY_TEMP_STATUS(caster, StatusMap['Energized'],
+      return APPLY_TEMP_STATUS(caster, ConditionMap.Energized,
         `${caster.species} is getting pumped up.`)
     }
   },
@@ -2944,7 +2944,7 @@ export const Movepool: Movepool = {
       const log = new Log()
       if (!focusing) {
         move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.Focused)
+        return APPLY_TEMP_STATUS(caster, ConditionMap.Focused)
       }
       log.add(`${caster.species} released its focus`)
       removeCondition(caster, 'Focused')
@@ -2971,7 +2971,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       // In a slight change from the main series games, in order to esure that
       // the move is properly typed
-      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Sleuthed']},
+      return APPLY_TEMP_STATUS(inp.target, ConditionMap.Sleuthed,
         `${inp.target.species} has been identified!`)
     }
   },
@@ -3135,7 +3135,7 @@ export const Movepool: Movepool = {
       return new Log()
     },
     onAfterMove: ({target, caster, move}) => {
-      const condition = {...StatusMap['Future Seen']}
+      const condition = {...ConditionMap['Future Seen']}
       const atkStat = caster.spAttack
       const mult = 1
       const stab = (() => {
@@ -3284,11 +3284,11 @@ export const Movepool: Movepool = {
     onAfterMove: ({target}) => {
       const log = new Log()
       if (target.type1 === 'Flying' || target.type2 === 'Flying') {
-        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
+        APPLY_TEMP_STATUS(target, ConditionMap['Grounded'], `${target.species} landed.`)
       } else if (getCondition(target, 'Float') || getCondition(target, 'FloatUnintentional') || getCondition(target, 'Levitating')) {
-        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
+        APPLY_TEMP_STATUS(target, ConditionMap['Grounded'], `${target.species} landed.`)
       } else {
-        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']})
+        APPLY_TEMP_STATUS(target, ConditionMap['Grounded'])
       }
       return log
     },
@@ -3580,7 +3580,7 @@ export const Movepool: Movepool = {
     priority: 5, aoe: 'Single Ally',
     flavor: 'Helps out an ally with their attack.',
     onAfterMove: ({caster, target}) => {
-      return APPLY_TEMP_STATUS(target, {...StatusMap['Hand Helped']},
+      return APPLY_TEMP_STATUS(target, ConditionMap['Hand Helped'],
         `${caster.species} is ready to help ${target.species}.`)
     }
   },
@@ -4006,7 +4006,7 @@ export const Movepool: Movepool = {
     flavor: 'The user traps the target in a buggy vortex for several turns.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      const status = {...StatusMap.Bound}
+      const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
@@ -4027,7 +4027,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       const log = new Log()
       log.add(`${caster.species} dug roots into the earth`)
-      APPLY_TEMP_STATUS(caster, StatusMap.Ingrained)
+      APPLY_TEMP_STATUS(caster, ConditionMap.Ingrained)
       return log
     }
   },
@@ -4134,7 +4134,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     priority: 4,
     flavor: 'The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly.',
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectKing']},
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectKing,
       `${inp.caster.species} protected itself`)
   },
   'Knock Off': {
@@ -4175,7 +4175,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
-      return APPLY_TEMP_STATUS(caster, StatusMap['Energized'],
+      return APPLY_TEMP_STATUS(caster, ConditionMap.Energized,
         `${caster.species} is lining up its focus.`)
     }
   },
@@ -4269,7 +4269,7 @@ export const Movepool: Movepool = {
       return new Log()
     },
     onAfterMove: ({caster, target}) => {
-      const leechStatus = {...StatusMap['Seeded']}
+      const leechStatus = {...ConditionMap.Seeded}
       leechStatus['caster'] = caster
       return APPLY_TEMP_STATUS(target, leechStatus,
         `${target.species} was seeded by ${caster.species}`)
@@ -4347,7 +4347,7 @@ export const Movepool: Movepool = {
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user enchants themselves to prevent critical hits from landing.',
     aoe: 'Self',
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Lucky']},
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.Lucky,
       `${inp.caster.species} spoke an incantation.`)
   },
   'Lunge': {
@@ -4427,7 +4427,7 @@ export const Movepool: Movepool = {
     power: 1.2, accuracy: 0.75, criticalHit: 1,
     flavor: 'Hot lava traps the target.',
     aoe: 'Single Opponent',
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, StatusMap['Fire Trap'])
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, ConditionMap['Fire Trap'])
   },
   'Magnet Bomb': {
     name: 'Magnet Bomb', type: 'Steel',
@@ -4443,7 +4443,7 @@ export const Movepool: Movepool = {
     flavor: 'The user begins to float using electromagnetism.',
     onBeforeMove: (inp) => failsIfGravity(inp),
     onAfterMove: (inp) => {
-      return APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Levitating']},
+      return APPLY_TEMP_STATUS(inp.caster, ConditionMap.Levitating,
         `${inp.caster.species} began levitating.`)
     }
   },
@@ -4489,7 +4489,7 @@ export const Movepool: Movepool = {
     flavor: 'The user throws up a mat. Damaging moves will not do anything.',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
-      return APPLY_TEMP_STATUS(caster, {...StatusMap['MatUp']},
+      return APPLY_TEMP_STATUS(caster, ConditionMap.MatUp,
         `${caster.species} threw up a protective layer.`)
     }
   },
@@ -4658,7 +4658,7 @@ export const Movepool: Movepool = {
     flavor: 'The user shrinks itself, making it more nimble and evasive.',
     onAfterMove: (inp) => {
       BUFF_STAT(inp.caster, inp, 'evasiveness', 2)
-      APPLY_TEMP_STATUS(inp.caster, StatusMap['Minimized'])
+      APPLY_TEMP_STATUS(inp.caster, ConditionMap.Minimized)
       return new Log()
     }
   },
@@ -4669,7 +4669,7 @@ export const Movepool: Movepool = {
     flavor: 'The power of a magic eye allows Dark-types to be hit by Psychic-type moves.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['EyedUp']},
+      return APPLY_TEMP_STATUS(inp.target, ConditionMap.EyedUp,
         `${inp.target.species} is seen!`)
     }
   },
@@ -5072,7 +5072,7 @@ export const Movepool: Movepool = {
     flavor: 'You can hide but you cannot stop smelling.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      return APPLY_TEMP_STATUS(inp.target, {...StatusMap['Sleuthed']},
+      return APPLY_TEMP_STATUS(inp.target, ConditionMap.Sleuthed,
         `${inp.target.species} has been identified!`)
     }
   },
@@ -5105,7 +5105,7 @@ export const Movepool: Movepool = {
     type: 'Dragon',
     flavor: 'The user might start a tantrum that causes serious damage. Then it becomes confused.',
     aoe: 'Random Opponent', contact: true,
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, StatusMap.Outraged),
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.Outraged),
   },
   Overheat: {
     name: 'Overheat',
@@ -5168,7 +5168,7 @@ export const Movepool: Movepool = {
     type: 'Grass',
     flavor: 'The user spins around quickly with bursts of petals. It shortly leaves the user confused.',
     aoe: 'Random Opponent', contact: true,
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, StatusMap['Petal Dancing']),
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap['Petal Dancing']),
   },
   'Phantom Force': {
     name: 'Phantom Force', type: 'Ghost',
@@ -5180,7 +5180,7 @@ export const Movepool: Movepool = {
       const ashadow = getCondition(caster, 'AShadow')
       if (!ashadow) {
         move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.AShadow,
+        return APPLY_TEMP_STATUS(caster, ConditionMap.AShadow,
           `${caster.species} dissolved into the ground`)
       }
       if (getCondition(target, 'Protect')) {
@@ -5365,7 +5365,7 @@ export const Movepool: Movepool = {
       }
       return new Log()
     },
-    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, {...StatusMap['Powdered']},
+    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, ConditionMap.Powdered,
       `${target.species} was covered in a combustible powder.`)
   },
   'Powder Snow': {
@@ -5566,7 +5566,7 @@ export const Movepool: Movepool = {
     flavor: 'The user covers itself in a protective barrier, blocking attacks against it.',
     aoe: 'Self',
     onBeforeMove: noop,
-    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.Protect,
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.Protect,
         `${caster.species} shielded itself!`)
   },
   Psychic: {
@@ -5715,7 +5715,7 @@ export const Movepool: Movepool = {
     flavor: 'The user throws up a barrier that blocks quick moves.',
     aoe: 'Self',
     onBeforeMove: noop,
-    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.ProtectQuick,
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.ProtectQuick,
         `${caster.species} shielded itself!`)
   },
   'Quiver Dance': {
@@ -5769,7 +5769,7 @@ export const Movepool: Movepool = {
     type: 'Status',
     flavor: 'The raid boss creates a multi-layer shield to block attacks.',
     aoe: 'Self',
-    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap['Raid Protect'],
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap['Raid Protect'],
         `${caster.species} grew a large shield around itself!`),
   },
   'Raid Sword': {
@@ -6132,7 +6132,7 @@ export const Movepool: Movepool = {
     aoe: 'Self', recovery: true,
     flavor: 'The user lands for a hot second to recover some health.',
     onAfterMove: ({caster}) => {
-      const status = {...StatusMap['Grounded']}
+      const status = {...ConditionMap['Grounded']}
       status['Roost'] = true
       APPLY_TEMP_STATUS(caster, status)
       return logHeal(caster, caster.totalHp/2)
@@ -6205,7 +6205,7 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = new Log()
-      APPLY_TEMP_STATUS(caster, StatusMap.Safeguard)
+      APPLY_TEMP_STATUS(caster, ConditionMap.Safeguard)
       log.add(`${caster.species} covered itself in a mystical veil`)
       return log
     }
@@ -6243,7 +6243,7 @@ export const Movepool: Movepool = {
     flavor: 'The user envelops the target into a vortex of sand that traps them.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      const status = {...StatusMap.Bound}
+      const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
@@ -6431,7 +6431,7 @@ export const Movepool: Movepool = {
       const ashadow = getCondition(caster, 'AShadow')
       if (!ashadow) {
         move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.AShadow,
+        return APPLY_TEMP_STATUS(caster, ConditionMap.AShadow,
           `${caster.species} dissolved into the ground`)
       }
       if (getCondition(target, 'Protect')) {
@@ -6622,7 +6622,7 @@ export const Movepool: Movepool = {
       const target = move['canonicaltarget']
       const log = multiTurnOnAfterMove(inp, 'SkyDropping')
       if (move['turnone']) {
-        log.push(APPLY_TEMP_STATUS(target, {...StatusMap['Immobile']}, `${target.species} is in the sky. What?`))
+        log.push(APPLY_TEMP_STATUS(target, ConditionMap.Immobile, `${target.species} is in the sky. What?`))
       } else {
         removeCondition(target, 'Immobile')
       }
@@ -6748,7 +6748,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({target}) => {
       const log = new Log()
       if (target.type1 === 'Flying' || target.type2 === 'Flying') {
-        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
+        APPLY_TEMP_STATUS(target, ConditionMap.Grounded, `${target.species} landed.`)
       }
       return log
     },
@@ -6878,7 +6878,7 @@ export const Movepool: Movepool = {
         const charging = getCondition(caster, 'Charging')
         if (!charging && !hasPowerHerb) {
           move.failed = true
-          return log.push(APPLY_TEMP_STATUS(caster, StatusMap.Charging,
+          return log.push(APPLY_TEMP_STATUS(caster, ConditionMap.Charging,
             `${caster.species} began absorbing light`))
         } else if (hasPowerHerb) {
           log.add(`${caster.species} powered up with the Power Herb`)
@@ -6915,7 +6915,7 @@ export const Movepool: Movepool = {
         const charging = getCondition(caster, 'Charging')
         if (!charging && !hasPowerHerb) {
           move.failed = true
-          return log.push(APPLY_TEMP_STATUS(caster, StatusMap.Charging,
+          return log.push(APPLY_TEMP_STATUS(caster, ConditionMap.Charging,
             `${caster.species} began absorbing light`))
         } else if (hasPowerHerb) {
           log.add(`${caster.species} powered up with the Power Herb`)
@@ -7020,7 +7020,7 @@ export const Movepool: Movepool = {
     priority: 4,
     aoe: 'Self',
     flavor: 'The user protects itself with its spines. If the target strikes head-on, it will take damage.',
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectSpiky']},
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectSpiky,
       `${inp.caster.species} protected itself`)
   },
   'Spirit Shackle': {
@@ -7266,7 +7266,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       const log = new Log()
       log.push(logDamage(caster, caster.totalHp / 4))
-      log.push(APPLY_TEMP_STATUS(caster, {...StatusMap['Substituting']},
+      log.push(APPLY_TEMP_STATUS(caster, ConditionMap.Substituting,
         `${caster.species} stepped back and put in a substitute.`))
       return log
     },
@@ -7418,8 +7418,8 @@ export const Movepool: Movepool = {
       caster.heldItemConsumed = target.heldItemConsumed
       target.heldItem = casterHeldItem
       target.heldItemConsumed = casterHeldItemConsumed
-      APPLY_TEMP_STATUS(caster, StatusMap.Switcherooed)
-      APPLY_TEMP_STATUS(target, StatusMap.Switcherooed)
+      APPLY_TEMP_STATUS(caster, ConditionMap.Switcherooed)
+      APPLY_TEMP_STATUS(target, ConditionMap.Switcherooed)
       const log = new Log()
       log.add(`${caster.species} swapped items with ${target.species}`)
       return log
@@ -7519,7 +7519,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
     flavor: 'The opponent is insulted and can no longer use support moves.',
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, StatusMap.Taunted,
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, ConditionMap.Taunted,
       `${inp.target.species} fell for the taunt!`)
   },
   'Tearful Look': {
@@ -7575,7 +7575,7 @@ export const Movepool: Movepool = {
       return failsIfGravity(inp)
     },
     onAfterMove: ({target}) => {
-      return APPLY_TEMP_STATUS(target, StatusMap.FloatUnintentional, `${target.species} started floating`)
+      return APPLY_TEMP_STATUS(target, ConditionMap.FloatUnintentional, `${target.species} started floating`)
     }
   },
   Thrash: {
@@ -7589,7 +7589,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'The user goes on an angry rampage. They become confused later on.',
     aoe: 'Single Opponent', contact: true,
-    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.Thrashing),
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.Thrashing),
   },
   'Throat Chop': {
     name: 'Throat Chop',
@@ -7601,7 +7601,7 @@ export const Movepool: Movepool = {
     type: 'Dark',
     flavor: 'The user sinisterly strikes at the target\'s throat. The target cannot make any sounds afterwards.',
     aoe: 'Single Opponent', contact: true,
-    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, StatusMap.Speechless,
+    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, ConditionMap.Speechless,
       `${target.species} has an injured throat.`),
   },
   Thunder: {
@@ -7739,7 +7739,7 @@ export const Movepool: Movepool = {
       log.push(Poison(inp, 1))
       if (inp.target.status?.name === 'Poison') {
         // If the Poison didn't work, don't toxic
-        log.push(APPLY_TEMP_STATUS(inp.target, {...StatusMap['PoisonBad']}, `${inp.target.species} was badly poisoned`))
+        log.push(APPLY_TEMP_STATUS(inp.target, ConditionMap.PoisonBad, `${inp.target.species} was badly poisoned`))
       } else {
         log.add('It had no effect...')
       }
@@ -7815,13 +7815,13 @@ export const Movepool: Movepool = {
     
       const p = Math.random();
       if (p < 1/3 && field.weather.name !== 'Heat Wave') {
-        return APPLY_STATUS(target, StatusMap.Frozen,
+        return APPLY_STATUS(target, 'Frozen',
             `${target.species} became frozen solid!`);
       } else if (p < 2/3) {
-        return APPLY_STATUS(target, StatusMap.Burn,
+        return APPLY_STATUS(target, 'Burn',
             `${target.species} was burned!`);
       } else {
-        return APPLY_STATUS(target, StatusMap.Paralyzed,
+        return APPLY_STATUS(target, 'Paralyzed',
             `${target.species} was paralyzed, it may be unable to move!`);
       }
     }
@@ -8148,7 +8148,7 @@ export const Movepool: Movepool = {
     flavor: 'The user conjures a vortex of water and envelops the target.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      const status = {...StatusMap.Bound}
+      const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
@@ -8168,7 +8168,7 @@ export const Movepool: Movepool = {
     flavor: 'The user throws up a barrier that blocks wide moves.',
     aoe: 'All Allies',
     onBeforeMove: noop,
-    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, StatusMap.ProtectWide,
+    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, ConditionMap.ProtectWide,
         `${target.species} shielded itself!`)
   },
   'Wild Charge': {
@@ -8216,7 +8216,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       const log = new Log()
       log.add(`${caster.species} spotted a wishing star`)
-      APPLY_TEMP_STATUS(caster, StatusMap.Wishful)
+      APPLY_TEMP_STATUS(caster, ConditionMap.Wishful)
       return log
     }
   },
@@ -8275,7 +8275,7 @@ export const Movepool: Movepool = {
     flavor: 'The user curls around the target and binds them.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
-      const status = {...StatusMap.Bound}
+      const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
         status['longer'] = true
       }
@@ -8309,7 +8309,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
-      return APPLY_TEMP_STATUS(target, StatusMap.Drowsy,
+      return APPLY_TEMP_STATUS(target, ConditionMap.Drowsy,
         `${target.species} grew drowsy.`)
     }
   },

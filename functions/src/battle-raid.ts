@@ -23,7 +23,7 @@ import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses, bossHeldItem }
 import { hasItem, awardItem, calculateNetWorth, addPokemon } from './users.utils';
 import { ItemId } from '../../shared/src/items-list';
 import { timeOfDay } from './location.utils';
-import { StatusMap } from './battle/status';
+import { ConditionMap, StatusMap } from './battle/status';
 
 import * as A from './adventure-log'
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
@@ -602,7 +602,7 @@ async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
       accuracy: 0, evasiveness: 0,
     },
-    conditions: [{...StatusMap.Raid}],
+    conditions: [{...ConditionMap.Raid}],
   }
 
   // Buff Raid Boss

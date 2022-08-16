@@ -15,7 +15,7 @@ import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
 import { Pokemon, Field, MoveInput } from '../battle/types'
 import { Weathers } from '../battle/weather';
-import { StatusMap } from '../battle/status';
+import { ConditionMap, StatusMap } from '../battle/status';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
@@ -540,7 +540,7 @@ test('Protection', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
 
-  magikarp.conditions = [{...StatusMap.Protect}]
+  magikarp.conditions = [{...ConditionMap.Protect}]
   const log = attack({
     caster: golem, casters: [golem],
     target: magikarp, targets: [magikarp],
@@ -555,7 +555,7 @@ test('Protect works against status moves', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
 
-  magikarp.conditions = [{...StatusMap.Protect}]
+  magikarp.conditions = [{...ConditionMap.Protect}]
   const log = attack({
     caster: golem, casters: [golem],
     target: magikarp, targets: [magikarp],
@@ -570,7 +570,7 @@ test('King Shield does not work against status moves', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
 
-  magikarp.conditions = [{...StatusMap.ProtectKing}]
+  magikarp.conditions = [{...ConditionMap.ProtectKing}]
   const log = attack({
     caster: golem, casters: [golem],
     target: magikarp, targets: [magikarp],
@@ -585,7 +585,7 @@ test('Technical Record replacement', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movepool = [Movepool.Agility] // Force replace
-  magikarp.conditions = [{...StatusMap.Encore}]
+  magikarp.conditions = [{...ConditionMap.Encore}]
   magikarp.totalHp = 10000 // Guarantee Magikarp doesn't faint
   magikarp.currentHp = 10000
   const golem = {...GOLEM}
@@ -603,7 +603,7 @@ test('Technical Record plucked', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movepool = [{...Movepool.Agility}] // Force replace
-  magikarp.conditions = [{...StatusMap.Encore}]
+  magikarp.conditions = [{...ConditionMap.Encore}]
   const golem = {...GOLEM}
   golem.movepool = [{...Movepool.Pluck}]
 

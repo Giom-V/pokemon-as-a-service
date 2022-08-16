@@ -1,12 +1,12 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT } from "./movepool"
 import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
-import { StatusMap } from "./status"
+import { ConditionMap } from "./status"
 import { BadgeId, Type } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../../../shared/src/type-move-meta"
 import { TeamsBadge } from "../../../shared/src/badge2"
 import * as P from '../../../shared/src/type-pokemon'
 import {BattleItemId} from '../../../shared/src/type-item'
-import { ITEMS, ItemId } from "../../../shared/src/items-list"
+import { ITEMS } from "../../../shared/src/items-list"
 import { typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
 import { typeMatchup } from "./matchup"
@@ -61,7 +61,7 @@ const itemTechnicalRecord = (move: MoveId) => {
 
       // Overwrite the move
       caster.movepool = [Movepool[move]]
-      APPLY_TEMP_STATUS(caster, StatusMap.Encore)
+      APPLY_TEMP_STATUS(caster, ConditionMap.Encore)
       return {
         msg: [`${caster.species} learned the move ${move}`]
       }
@@ -394,7 +394,7 @@ export const Inventory: Inventory = {
     onTurnEnd: (caster: Pokemon, consumed) => {
       // Boost crit-hit in pinch
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
-        APPLY_TEMP_STATUS(caster, StatusMap['Energized'])
+        APPLY_TEMP_STATUS(caster, ConditionMap.Energized)
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         return new Log()
@@ -453,7 +453,7 @@ export const Inventory: Inventory = {
     name: 'Cutsap Berry',
     onTurnEnd: (caster: Pokemon, consumed) => {
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
-        APPLY_TEMP_STATUS(caster, {...StatusMap['Quick']})
+        APPLY_TEMP_STATUS(caster, ConditionMap.Quick)
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         return new Log()
@@ -585,7 +585,7 @@ export const Inventory: Inventory = {
       if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, caster.totalHp / 3)
       log.add(`${caster.species} ate a Figy Berry. It recovered some health.`)
-      log.push(APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
+      log.push(APPLY_TEMP_STATUS(caster, ConditionMap.Confusion,
           `${caster.species} became confused.`))
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
@@ -618,11 +618,11 @@ export const Inventory: Inventory = {
     },
   },
   kingsrock: {
-    name: 'King\'s Rock',
+    name: "King's Rock",
     onCasterMove: (_, target) => {
       if (Math.random() < 0.1) {
         // Activate flinch
-        APPLY_TEMP_STATUS(target, StatusMap.Flinch)
+        APPLY_TEMP_STATUS(target, ConditionMap.Flinch)
       }
       return new Log()
     },
@@ -794,7 +794,7 @@ export const Inventory: Inventory = {
     onCasterMove: (_, target) => {
       if (Math.random() < 0.1) {
         // Activate flinch
-        APPLY_TEMP_STATUS(target, StatusMap.Flinch)
+        APPLY_TEMP_STATUS(target, ConditionMap.Flinch)
       }
       return new Log()
     },
@@ -910,7 +910,7 @@ export const Inventory: Inventory = {
         return new Log()
       }
       if (!caster.status) {
-        return APPLY_STATUS(caster, StatusMap.Burn, `${caster.species} burned themselves!`)
+        return APPLY_STATUS(caster, 'Burn', `${caster.species} burned themselves!`)
       }
       return new Log()
     },
@@ -923,7 +923,7 @@ export const Inventory: Inventory = {
             return new Log()
       }
       if (!caster.status) {
-        return APPLY_STATUS(caster, StatusMap.Poison, `${caster.species} poisoned themselves!`)
+        return APPLY_STATUS(caster, 'Poison', `${caster.species} poisoned themselves!`)
       }
       return new Log()
     },
@@ -1087,7 +1087,7 @@ export const Inventory: Inventory = {
     name: 'Air Balloon',
     onBattleStart: (caster) => {
       return new Log()
-        .push(APPLY_TEMP_STATUS(caster, {...StatusMap['Float']}))
+        .push(APPLY_TEMP_STATUS(caster, ConditionMap.Float))
     },
     onAfterTargetMove: ({target}) => {
       if (target.heldItemConsumed) return new Log()
@@ -1400,7 +1400,7 @@ export const Inventory: Inventory = {
     name: 'ironball',
     onBattleStart: (caster) => {
       caster.speed /= 2
-      return APPLY_TEMP_STATUS(caster, {...StatusMap['Grounded']}, 'SMACK!')
+      return APPLY_TEMP_STATUS(caster, ConditionMap.Grounded, 'SMACK!')
     }
   },
   luminousmoss: {

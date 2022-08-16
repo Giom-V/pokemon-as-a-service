@@ -6,281 +6,804 @@ import { MoveId, SupportMoves } from "../../../shared/src/type-move-meta"
 
 const nop = () => { return new Log()}
 
+const Asleep =  assert<Status>({
+  name: 'Asleep',
+  turnsActive: 0,
+  onTurnStart: (status, target, move) => {
+    if (status.turnsActive > 5 || Math.random() < 0.2) {
+      target.status = undefined
+      return new Log().add(`${target.species} woke up`)
+    }
+    if (status.turnsActive >= 2 && status['Rest']) {
+      target.status = undefined
+      return new Log().add(`${target.species} woke up`)
+    }
+    move.failed = true
+    return new Log().add(`${target.species} is fast asleep`)
+  },
+})
+
+const Burn = assert<Status>({
+  name: 'Burn',
+  turnsActive: 0,
+  onActivation: (target) => {
+    target.attack /= 1.5
+    return new Log()
+  },
+  onTurnEnd: (target) => {
+    const log = new Log()
+    log.add(`${target.species} was damaged by the burn`)
+    if (getCondition(target, 'Raid')) {
+      log.push(logDamage(target, target.totalHp / 32, true))
+    } else {
+      log.push(logDamage(target, target.totalHp / 16, true))
+    }
+    return log
+  },
+  onDeactivation: (target) => {
+    target.attack *= 1.5
+    return new Log()
+  }
+})
+
+const Confusion = assert<Status>({
+  name: 'Confusion',
+  turnsActive: 0,
+  onTurnStart: (status, target, move) => {
+    const ratio = getCondition(target, 'Raid') ? 64 : 16
+     if (status.turnsActive >= 4 || Math.random() < 0.25) {
+      removeCondition(target, 'Confusion')
+      return new Log().add(`${target.species} snapped out of confusion`)
+    }
+    if (Math.random() < 0.33) {
+      const log = new Log()
+      log.add(`${target.species} hurt itself in its confusion`)
+      log.push(logDamage(target, target.totalHp / ratio, true))
+      move.failed = true
+      return log
+    }
+    return new Log()
+  },
+})
+
+const AlreadyHit = assert<Status>({
+  name: 'Already Hit',
+  turnsActive: 0,
+  onTurnEnd: (target) => {
+    removeCondition(target, 'Already Hit')
+    return new Log()
+  }
+})
+
+const Bound = assert<Status>({
+  name: 'Bound',
+  turnsActive: 0,
+  onTurnEnd: (target, status) => { 
+    const log = new Log()
+    const turnsActive = status['longer'] ? 7 : 4
+    if (status.turnsActive === turnsActive && Math.random() < 0.5 || status.turnsActive > turnsActive) {
+      removeCondition(target, 'Bound')
+      log.add(`${target.species} became unbound`)
+      return log
+    }
+    log.add(`${target.species} took some damage from the trap`)
+    if (getCondition(target, 'Raid')) {
+      log.push(logDamage(target, target.totalHp / 48, true))
+    } else {
+      log.push(logDamage(target, target.totalHp / 16, true))
+    }
+
+    return log
+  },
+})
+
+const Charged = assert<Status>({
+  name: 'Charged', turnsActive: 0,
+  onTargetMove: ({caster, move}) => {
+    if (move.type === 'Electric') {
+      move.power *= 2
+      removeCondition(caster, 'Charged')
+    }
+    return new Log()
+  },
+})
+
+const Drowsy = assert<Status>({
+  name: 'Drowsy', turnsActive: 0,
+  onTurnEnd: (battler, status) => {
+    if (status.turnsActive >= 2) {
+      removeCondition(battler, 'Drowsy')
+      return APPLY_STATUS(battler, 'Asleep',
+        `${battler.species} fell asleep`)
+    }
+    return new Log()
+  }
+})
+
+const Electrified = assert<Status>({
+  name: 'Electrified', turnsActive: 0,
+  onTargetMove: ({move}) => {
+    move.type = 'Electric'
+    return new Log()
+  },
+  onTurnEnd: (battler) => {
+    removeCondition(battler, 'Electrified')
+    return new Log()
+  },
+})
+
+const Enduring = assert<Status>({
+  name: 'Enduring', turnsActive: 0,
+  onTurnEnd: (battler) => {
+    removeCondition(battler, 'Enduring')
+    return new Log()
+  },
+  onAfterTargetMove: (inp) => {
+    if (inp.target.currentHp <= 0) {
+      inp.target.currentHp = 1
+      return new Log().add(`${inp.target.species} held on!`)
+    }
+    return new Log()
+  }
+})
+
+const FireTrap = assert<Status>({
+  name: 'Fire Trap',
+  turnsActive: 0,
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    log.add(`${target.species} was damaged by the magma`)
+    if (getCondition(target, 'Raid')) {
+      log.push(logDamage(target, target.totalHp / 32, true))
+    } else {
+      log.push(logDamage(target, target.totalHp / 16, true))
+    }
+    if (status.turnsActive === 4 && Math.random() < 0.5) {
+      removeCondition(target, 'Fire Trap')
+    } else if (status.turnsActive >= 5) {
+      removeCondition(target, 'Fire Trap')
+    }
+    return log
+  },
+})
+
+const Flinch = assert<Status>({
+  name: 'Flinch',
+  turnsActive: 0,
+  onTurnStart: (status, target, move) => {
+    removeCondition(target, 'Flinch')
+    move.failed = true
+    return new Log().add(`${target.species} flinched!`)
+  },
+  onTurnEnd: (target) => {
+    removeCondition(target, 'Flinch')
+    return new Log()
+  },
+})
+
+const Float = assert<Status>({
+  name: 'Float',
+  turnsActive: 0,
+  onTargetMove: ({target, move}) => {
+    const log = new Log()
+    if (getCondition(target, 'Grounded')) {
+      return log.add('[D] Target is also Grounded') // not really floating
+    }
+    if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
+      move.failed = true
+      log.add(`${target.species} is floating in the air!`)
+    }
+    return log
+  },
+})
+
+const FloatUnintentional = assert<Status>({
+  name: 'FloatUnintentional',
+  turnsActive: 0,
+  onTargetMove: ({target, move}) => {
+    const log = new Log()
+    if (getCondition(target, 'Grounded')) {
+      return log.add('[D] Target is also Grounded') // not really floating
+    }
+    if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
+      move.failed = true
+      log.add('The target is floating in the air!')
+    }
+    if (move.power === Infinity) {
+      return log // Doesn't change OHKO moves
+    }
+    move.accuracy = Infinity // Guaranteed hit
+    return log
+  },
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    if (status.turnsActive === 3) {
+      removeCondition(target, 'FloatUnintentional')
+    }
+    return log
+  },
+})
+
+const Focused = assert<Status>({
+  name: 'Focused',
+  turnsActive: 0,
+  onActivation: (caster) => {
+    const log = new Log()
+    log.add(`${caster.species} began tightening its focus`)
+    return log
+  },
+  onTargetMove: ({caster, move}) => {
+    const log = new Log()
+    if (move.power >= 0) {
+      // Break focus
+      log.add(`${caster.species} lost its focus`)
+      removeCondition(caster, 'Focused')
+    }
+    return log
+  },
+})
+
+const Grounded = assert<Status>({
+  name: 'Grounded',
+  turnsActive: 0,
+  onTargetMove: ({target, move}) => {
+    const log = new Log()
+    if (move.type === 'Ground' && (target.type1 === 'Flying' || target.type2 === 'Flying')) {
+      move.type = 'Status'
+    }
+    // Otherwise it's fine.
+    return log
+  },
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    // Nominaly lasts 5 turns unless you're a rooster
+    if (status.turnsActive === 5 || status['Roost']) {
+      removeCondition(target, 'Grounded')
+    }
+    return log
+  },
+})
+
+const Infatuated = assert<Status>({
+  name: 'Infatuated',
+  turnsActive: 0,
+  onTurnStart: (status, target, move) => {
+    if (status.turnsActive >= 4 || Math.random() < 0.25) {
+      if (getCondition(target, 'Infatuated')) {
+        removeCondition(target, 'Infatuated')
+        return new Log().add(`${target.species} fell out of love 💔`)
+      }
+    }
+    if (Math.random() < 0.5) {
+      move.failed = true
+      return new Log()
+        .add(`${target.species} is immobilized by love ❤️`)
+    }
+    return new Log()
+  },
+})
+
+const Seeded = assert<Status>({
+  name: 'Seeded',
+  turnsActive: 0,
+  onTurnEnd: (target, status) => { 
+    const pctCng = (() => {
+      if (getCondition(target, 'Raid')) return 64
+      return 16
+    })()
+    const caster = status['caster'] as Pokemon
+    const log = new Log()
+    log.add(`${target.species}'s health was sapped by ${caster.species}`)
+    log.push(logDamage(target, target.totalHp / pctCng, true))
+    log.push(logHeal(caster, caster.totalHp / pctCng))
+    return log
+  },
+})
+
+const HandHelped = assert<Status>({
+  name: 'Hand Helped',
+  turnsActive: 0,
+  onTargetMove: ({caster, move}) => {
+    if (!getCondition(caster, 'Hand Helped')) return new Log()
+    move.power *= 1.5
+    return new Log()
+  },
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'Hand Helped')
+    return new Log()
+  }
+})
+
+const FutureSeen = assert<Status>({
+  name: 'Future Seen',
+  turnsActive: 0,
+  onTurnEnd: (battler, status) => {
+    if (status.turnsActive < 2) {
+      return new Log().debug(`Turn ${status.turnsActive}/2 to do ${status['dmg']} on ${battler.species}`)
+    }
+    // Calculate damage
+    const dmg = status['dmg']
+    removeCondition(battler, 'Future Seen')
+    const log = new Log().add('The move finally struck!')
+      .debug(`Deal ${dmg} damage to ${battler.species}`)
+    log.push(logDamage(battler, dmg, true))
+    return log
+  }
+})
+
+const Wishful = assert<Status>({
+  name: 'Wishful',
+  turnsActive: 0,
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    if (status.turnsActive === 2) {
+      const heal = (() => {
+        if (getCondition(target, 'Raid')) {
+          return target.totalHp / 16
+        }
+        return target.totalHp / 2
+      })()
+      log.push(logHeal(target, heal))
+      log.add(`${target.species}'s wish came true`)
+      removeCondition(target, 'Wishful')
+    }
+    return log
+  },
+})
+
+const Taunted = assert<Status>({
+  name: 'Taunted', turnsActive: 0,
+  // For purposes of this game, to make things simpler,
+  // we just won't have any support moves ever.
+  onActivation: (target) => {
+    target.movepool = target.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+    return new Log()
+  },
+  onTargetMove: (inp) => {
+    if (!getCondition(inp.caster, 'Taunted')) return new Log()
+    // Check that this move is canonically supposed to not do any damage.
+    // We also need to make sure certain type-shifting moves like
+    // Hidden Power do exist in the lookup.
+    // Of course, Hidden Power is a damaging move and won't be subject to
+    // Taunt.
+    if (Movepool[inp.move.name] !== undefined && Movepool[inp.move.name].power === 0) {
+      inp.move.failed = true
+      return new Log().add(`${inp.move.name} cannot be used.`)
+    }
+    return new Log()
+  }
+})
+
+const Substituting = assert<Status>({
+  name: 'Substituting',
+  turnsActive: 0,
+  onActivation: (caster) => {
+    caster['substituteHp'] = caster.totalHp / 4
+    return new Log()
+  },
+  onAfterTargetMove: (inp) => {
+    if (inp.move.sound) return new Log() // Ignore
+    inp.target['substituteHp'] -= inp.damage || 0
+    const log = new Log()
+    log.push(logHeal(inp.target, inp.damage || 0))
+    if (inp.target['substituteHp'] <= 0) {
+      removeCondition(inp.target, 'Substituting')
+      return log.add('The substitute broke')
+    }
+    return log
+  },
+  onTargetMove: (inp) => {
+    if (!inp.move.sound) {
+      inp.move.failed = false // Need to repair damage later
+      return new Log()
+        .add('The substitute took the damage')
+    }
+    // Sound-based moves break through sub
+    return new Log()
+  },
+})
+
+const Speechless = assert<Status>({
+  name: 'Speechless',
+  turnsActive: 0,
+  onTurnStart: (status, _, move) => {
+    const log = new Log()
+    if (move.sound) {
+      move.failed = true
+    }
+    return log
+  },
+  onTurnEnd: (caster: Pokemon, status: Status) => {
+    // Lasts two turns
+    if (status.turnsActive >= 2) {
+      if (getCondition(caster, 'Speechless')) {
+        removeCondition(caster, 'Speechless')
+      }
+    }
+    return new Log()
+  },
+})
+
+const Safeguard = assert<Status>({
+  name: 'Safeguard',
+  turnsActive: 0,
+  onTurnEnd: (caster: Pokemon, status: Status) => {
+    // Lasts five turns
+    if (status.turnsActive >= 5) {
+      if (getCondition(caster, 'Safeguard')) {
+        removeCondition(caster, 'Safeguard')
+      }
+    }
+    return new Log()
+  },
+  onAfterTargetMove: ({target}) => {
+    const log = new Log()
+    if (target.status) {
+      log.push(target.status.onDeactivation?.(target))
+      target.status = undefined
+      log.add(`${target.species} shrugged off the status effect`)
+    }
+    return log
+  },
+})
+
+const Recharge = assert<Status>({
+  name: 'Recharge',
+  turnsActive: 0,
+  onTargetMove: ({caster, move}) => {
+    if (getCondition(caster, 'Recharge')) {
+      removeCondition(caster, 'Recharge')
+      move.failed = true
+      return new Log().add(`${caster.species} must recharge!`)
+    }
+    // This should never happen.
+    return new Log()
+  },
+})
+
+const RaidProtect = assert<Status>({
+  name: 'Raid Protect',
+  turnsActive: 0,
+  onActivation: (caster) => {
+    /*
+     *   | Pkmn       | Defense | Boosted Defense | Turns |
+     *    ------------------------------------------------
+     *   | Shuckle 3* |     230 |             920 |     9 |
+     *   | Aggron  4* |     180 |             765 |     7 |
+     *   | Suicune 5* |     115 |             575 |     5 |
+     */
+    const betterStat = Math.max(caster.defense, caster.spDefense)
+    const raidProtectTurns = Math.max(Math.floor(betterStat / 100), 3)
+    caster['raidProtectTurns'] = raidProtectTurns
+    const log = new Log()
+    log.add(`The shield appears to have ${raidProtectTurns} layers`)
+    return log
+  },
+  onTargetMove: (input) => {
+    const log = new Log()
+    const {target, move} = input
+    if (!getCondition(target, 'Raid Protect')) return new Log()
+
+    if (move.power) {
+      if (move.power <= 1) {
+        move.power = 0.01
+      } else {
+        move.power -= 0.99
+      }
+    }
+    return log
+  },
+  onAfterTargetMove: (input) => {
+    const {damage, target} = input
+    const log = new Log()
+    if (damage) {
+      target['raidProtectTurns']--
+      log.add(`${target.species} partially protected itself!`)
+      log.add(`The protective shielding lost a layer, ${target['raidProtectTurns']} remain`)
+      if (target['raidProtectTurns'] <= 0) {
+        if (getCondition(target, 'Raid Protect')) {
+          removeCondition(target, 'Raid Protect')
+          BUFF_STAT(target, input, 'defense', -1)
+          BUFF_STAT(target, input, 'spDefense', -1)
+          log.add(`${target.species} lost its shield. Its defenses dropped.`)
+        }
+      }
+    }
+    return log
+  }
+})
+
+const ProtectWide = assert<Status>({
+  name: 'ProtectWide',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectWide')
+    return nop()
+  },
+  onTargetMove: ({target, move}) => {
+    if (!getCondition(target, 'ProtectWide')) return new Log()
+    if (['All Opponents', 'Everyone', 'Nearby Opponents'].includes(move.aoe)) {
+      move.failed = true // Move fails
+      return new Log().add(`${target.species} protected itself!`)
+    }
+    return new Log() // No protection
+  },
+})
+
+const ProtectQuick = assert<Status>({
+  name: 'ProtectQuick',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectQuick')
+    return nop()
+  },
+  onTargetMove: ({target, move}) => {
+    if ((move.priority || 0) > 0) {
+      move.failed = true // Move fails
+      return new Log().add(`${target.species} protected itself!`)
+    }
+    return new Log() // No protection
+  },
+})
+
+const Quick = assert<Status>({
+  name: 'Quick',
+  turnsActive: 0,
+  onActivation: (caster: Pokemon) => {
+    caster.speed *= 100
+    return new Log()
+  },
+  onTurnEnd: (caster: Pokemon, status: Status) => {
+    // Lasts two turns
+    if (status.turnsActive >= 1) {
+      if (getCondition(caster, 'Quick')) {
+        removeCondition(caster, 'Quick')
+        caster.speed /= 100 // Reverse effect
+      }
+    }
+    return new Log()
+  },
+})
+
+const ProtectSpiky = assert<Status>({
+  name: 'ProtectSpiky',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectSpiky')
+    return nop()
+  },
+  onTargetMove: (inp) => {
+    const {caster, target, move} = inp
+    if (!getCondition(target, 'ProtectSpiky')) return new Log()
+    if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
+    const log = new Log()
+    if (move.power > 0) {
+      move.failed = true // Move fails
+      log.add(`${target.species} protected itself!`)
+      if (move.contact) {
+        const ratio = getCondition(caster, 'Raid') ? 32 : 8
+        log.push(logDamage(caster, caster.totalHp / ratio, true))
+      }
+    }
+    return log
+  },
+})
+
+const ProtectKing = assert<Status>({
+  name: 'ProtectKing',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectKing')
+    return nop()
+  },
+  onTargetMove: (inp) => {
+    const {caster, target, move} = inp
+    if (!getCondition(target, 'ProtectKing')) return new Log()
+    if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
+    const log = new Log()
+    if (move.power > 0) {
+      move.failed = true // Move fails
+      log.add(`${target.species} protected itself!`)
+      if (move.contact) {
+        log.push(BUFF_STAT(caster, inp, 'attack', -2))
+      }
+    }
+    return log
+  },
+})
+
+const ProtectCrafty = assert<Status>({
+  name: 'ProtectCrafty',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectCrafty')
+    return nop()
+  },
+  onTargetMove: ({target, move}) => {
+    if (!getCondition(target, 'ProtectCrafty')) return new Log()
+    if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
+    if (move.power === 0) {
+      move.failed = true // Move fails
+      return new Log().add(`${target.species} protected itself!`)
+    }
+    return new Log() // No protection
+  },
+})
+
+const Protect = assert<Status>({
+  name: 'Protect',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'Protect')
+    return nop()
+  },
+  onTargetMove: ({target, move}) => {
+    if (!getCondition(target, 'Protect')) return new Log()
+    if (move.power > 0 || move.aoe === 'Single Opponent') {
+      move.failed = true // Move fails
+      return new Log().add(`${target.species} protected itself!`)
+    }
+    return new Log()
+  },
+})
+
+const Powdered = assert<Status>({
+  name: 'Powdered', turnsActive: 0,
+  onTargetMove: ({caster, move}) => {
+    if (move.type !== 'Fire') return new Log()
+    const ratio = (() => {
+      if (getCondition(caster, 'Raid')) return 32
+      return 4
+    })()
+    const log = new Log()
+    log.add(`The powder blew up in ${caster.species}'s face!'`)
+    log.push(logDamage(caster, caster.totalHp / ratio, true))
+    move.failed = true
+    return log
+  },
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'Powdered')
+    return new Log()
+  }
+})
+
+const PoisonBad = assert<Status>({
+  name: 'PoisonBad',
+  turnsActive: 0,
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    log.add(`${target.species} took more damage from the severe poison`)
+    if (getCondition(target, 'Raid')) {
+      // Cannot do more than 300 points of damage in this way.
+      const damage = Math.min(target.totalHp / 48 * status.turnsActive, 300)
+      log.push(logDamage(target, damage, true))
+    } else {
+      log.push(logDamage(target, target.totalHp / 16 * status.turnsActive, true))
+    }
+    return log
+  },
+})
+
+const PetalDancing = assert<Status>({
+  name: 'Petal Dancing',
+  turnsActive: 0,
+  onTurnEnd: (caster, status) => {
+    if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
+      removeCondition(caster, 'Petal Dancing')
+      return APPLY_TEMP_STATUS(caster, Confusion,
+        `${caster.species} grew confused from exhaustion`)
+    }
+    return nop()
+  },
+})
+
+const Thrashing = assert<Status>({
+  name: 'Thrashing',
+  turnsActive: 0,
+  onTurnEnd: (caster, status) => {
+    if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
+      removeCondition(caster, 'Thrashing')
+      return APPLY_TEMP_STATUS(caster, Confusion,
+        `${caster.species} grew confused from exhaustion`)
+    }
+    return nop()
+  },
+})
+
+const Outraged = assert<Status>({
+  name: 'Outraged',
+  turnsActive: 0,
+  onTurnEnd: (caster, status) => {
+    if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
+      removeCondition(caster, 'Outraged')
+      return APPLY_TEMP_STATUS(caster, Confusion,
+        `${caster.species} grew confused from exhaustion`)
+    }
+    return nop()
+  },
+})
+
+const MatUp = assert<Status>({
+  name: 'MatUp',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'MatUp')
+    return nop()
+  },
+  onTargetMove: ({target, move}) => {
+    if (move.power > 0) {
+      move.failed = true // Move fails
+      return new Log().add(`${target.species} protected itself!`)
+    }
+    return new Log() // No protection
+  },
+})
+
+const Lucky = assert<Status>({
+  name: 'Lucky',
+  turnsActive: 0,
+  onTargetMove: ({move}) => {
+    const log = new Log()
+    move.criticalHit = 0 // Make it impossible
+    return log
+  },
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    if (status.turnsActive === 5) {
+      removeCondition(target, 'Lucky')
+    }
+    return log
+  },
+})
+
+const Levitating = assert<Status>({
+  name: 'Levitating',
+  turnsActive: 0,
+  onTargetMove: ({target, move}) => {
+    const log = new Log()
+    if (getCondition(target, 'Grounded')) {
+      return log.add('[D] Target is also Grounded') // not really floating
+    }
+    if (move.type === 'Ground') {
+      log.add('It had no effect on the floating target')
+      move.accuracy = 0
+    }
+    return log
+  },
+})
+
+const EyedUp = assert<Status>({
+  name: 'EyedUp',
+  turnsActive: 0,
+  onTargetMove: ({target, move}) => {
+    if (getCondition(target, 'EyedUp') && move.type === 'Psychic') {
+      if (target.type1 === 'Dark' || target.type2 === 'Dark') {
+        move.type = 'Status'
+      }
+    }
+    return new Log()
+  }
+})
+
+const Sleuthed = assert<Status>({
+  name: 'Sleuthed',
+  turnsActive: 0,
+  onTargetMove: ({target, caster, move}) => {
+    if (getCondition(target, 'Sleuthed')) {
+      if (target.type1 === 'Ghost' || target.type2 == 'Ghost') {
+        if (move.type === 'Normal' || move.type === 'Fighting') {
+          move.type = 'Status'
+        }
+      }
+    }
+    return new Log()
+  }
+})
+
 export const StatusMap = {
-  'Aqua Rung': assert<Status>({
-    name: 'Aqua Rung',
-    turnsActive: 0,
-    onTurnEnd: (target) => { 
-      const log = logHeal(target, target.totalHp / 16)
-      log.add(`${target.species} healed some health from its aqua ring`)
-      return log
-    },
-  }),
-  'Already Hit': assert<Status>({
-    name: 'Already Hit',
-    turnsActive: 0,
-    onTurnEnd: (target) => {
-      removeCondition(target, 'Already Hit')
-      return new Log()
-    }
-  }),
-  Asleep: assert<Status>({
-    name: 'Asleep',
-    turnsActive: 0,
-    onTurnStart: (status, target, move) => {
-      if (status.turnsActive > 5 || Math.random() < 0.2) {
-        target.status = undefined
-        return new Log().add(`${target.species} woke up`)
-      }
-      if (status.turnsActive >= 2 && status['Rest']) {
-        target.status = undefined
-        return new Log().add(`${target.species} woke up`)
-      }
-      move.failed = true
-      return new Log().add(`${target.species} is fast asleep`)
-    },
-  }),
-  Biding: assert<Status>({
-    name: 'Biding',
-    turnsActive: 0,
-  }),
-  Bound: assert<Status>({
-    name: 'Bound',
-    turnsActive: 0,
-    onTurnEnd: (target, status) => { 
-      const log = new Log()
-      const turnsActive = status['longer'] ? 7 : 4
-      if (status.turnsActive === turnsActive && Math.random() < 0.5 || status.turnsActive > turnsActive) {
-        removeCondition(target, 'Bound')
-        log.add(`${target.species} became unbound`)
-        return log
-      }
-      log.add(`${target.species} took some damage from the trap`)
-      if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 48, true))
-      } else {
-        log.push(logDamage(target, target.totalHp / 16, true))
-      }
-
-      return log
-    },
-  }),
-  Burn: assert<Status>({
-    name: 'Burn',
-    turnsActive: 0,
-    onActivation: (target) => {
-      target.attack /= 1.5
-      return new Log()
-    },
-    onTurnEnd: (target) => {
-      const log = new Log()
-      log.add(`${target.species} was damaged by the burn`)
-      if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 32, true))
-      } else {
-        log.push(logDamage(target, target.totalHp / 16, true))
-      }
-      return log
-    },
-    onDeactivation: (target) => {
-      target.attack *= 1.5
-      return new Log()
-    }
-  }),
-  /**
-   * For the move Charge.
-   */
-  Charged: assert<Status>({
-    name: 'Charged', turnsActive: 0,
-    onTargetMove: ({caster, move}) => {
-      if (move.type === 'Electric') {
-        move.power *= 2
-        removeCondition(caster, 'Charged')
-      }
-      return new Log()
-    },
-  }),
-  /**
-   * Charging for 2-turn moves
-   */
-  Charging: assert<Status>({
-    name: 'Charging',
-    turnsActive: 0,
-  }),
-  Confusion: assert<Status>({
-    name: 'Confusion',
-    turnsActive: 0,
-    onTurnStart: (status, target, move) => {
-      const ratio = getCondition(target, 'Raid') ? 64 : 16
-       if (status.turnsActive >= 4 || Math.random() < 0.25) {
-        removeCondition(target, 'Confusion')
-        return new Log().add(`${target.species} snapped out of confusion`)
-      }
-      if (Math.random() < 0.33) {
-        const log = new Log()
-        log.add(`${target.species} hurt itself in its confusion`)
-        log.push(logDamage(target, target.totalHp / ratio, true))
-        move.failed = true
-        return log
-      }
-      return new Log()
-    },
-  }),
-  Drowsy: assert<Status>({
-    name: 'Drowsy', turnsActive: 0,
-    onTurnEnd: (battler, status) => {
-      if (status.turnsActive >= 2) {
-        removeCondition(battler, 'Drowsy')
-        return APPLY_STATUS(battler, StatusMap['Asleep'],
-          `${battler.species} fell asleep`)
-      }
-      return new Log()
-    }
-  }),
-  Electrified: assert<Status>({
-    name: 'Electrified', turnsActive: 0,
-    onTargetMove: ({move}) => {
-      move.type = 'Electric'
-      return new Log()
-    },
-    onTurnEnd: (battler) => {
-      removeCondition(battler, 'Electrified')
-      return new Log()
-    },
-  }),
-  Encore: assert<Status>({
-    name: 'Encore',
-    turnsActive: 0,
-    onTurnEnd: (target) => {
-      console.log('Encore')
-      const breakages = [
-        'The record snapped in half!',
-        'The technical record broke!',
-        'The record is no longer usable!',
-        'The technical record is broken!'
-      ]
-
-      if (target.heldItemTotallyConsumed) return new Log()
-      // Reset moves
-      target.heldItemConsumed = true
-      target.heldItemTotallyConsumed = true
-      target.movepool = target.move.map(move => Movepool[move] || Movepool.Tackle)
-      const msg = randomItem(breakages)
-      return new Log().add(msg)
-    },
-  }),
-  Enduring: assert<Status>({
-    name: 'Enduring', turnsActive: 0,
-    onTurnEnd: (battler) => {
-      removeCondition(battler, 'Enduring')
-      return new Log()
-    },
-    onAfterTargetMove: (inp) => {
-      if (inp.target.currentHp <= 0) {
-        inp.target.currentHp = 1
-        return new Log().add(`${inp.target.species} held on!`)
-      }
-      return new Log()
-    }
-  }),
-  Energized: assert<Status>({
-    name: 'Energized', turnsActive: 0,
-    onTurnStart: (status, target, move) => {
-      move.criticalHit *= 2
-      return new Log()
-    },
-  }),
-  'Fire Trap': assert<Status>({
-    name: 'Fire Trap',
-    turnsActive: 0,
-    onTurnEnd: (target, status) => {
-      const log = new Log()
-      log.add(`${target.species} was damaged by the magma`)
-      if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 32, true))
-      } else {
-        log.push(logDamage(target, target.totalHp / 16, true))
-      }
-      if (status.turnsActive === 4 && Math.random() < 0.5) {
-        removeCondition(target, 'Fire Trap')
-      } else if (status.turnsActive >= 5) {
-        removeCondition(target, 'Fire Trap')
-      }
-      return log
-    },
-  }),
-  Flinch: assert<Status>({
-    name: 'Flinch',
-    turnsActive: 0,
-    onTurnStart: (status, target, move) => {
-      removeCondition(target, 'Flinch')
-      move.failed = true
-      return new Log().add(`${target.species} flinched!`)
-    },
-    onTurnEnd: (target) => {
-      removeCondition(target, 'Flinch')
-      return new Log()
-    },
-  }),
-  Float: assert<Status>({
-    name: 'Float',
-    turnsActive: 0,
-    onTargetMove: ({target, move}) => {
-      const log = new Log()
-      if (getCondition(target, 'Grounded')) {
-        return log.add('[D] Target is also Grounded') // not really floating
-      }
-      if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
-        move.failed = true
-        log.add(`${target.species} is floating in the air!`)
-      }
-      return log
-    },
-  }),
-  FloatUnintentional: assert<Status>({
-    name: 'FloatUnintentional',
-    turnsActive: 0,
-    onTargetMove: ({target, move}) => {
-      const log = new Log()
-      if (getCondition(target, 'Grounded')) {
-        return log.add('[D] Target is also Grounded') // not really floating
-      }
-      if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
-        move.failed = true
-        log.add('The target is floating in the air!')
-      }
-      if (move.power === Infinity) {
-        return log // Doesn't change OHKO moves
-      }
-      move.accuracy = Infinity // Guaranteed hit
-      return log
-    },
-    onTurnEnd: (target, status) => {
-      const log = new Log()
-      if (status.turnsActive === 3) {
-        removeCondition(target, 'FloatUnintentional')
-      }
-      return log
-    },
-  }),
-  Focused: assert<Status>({
-    name: 'Focused',
-    turnsActive: 0,
-    onActivation: (caster) => {
-      const log = new Log()
-      log.add(`${caster.species} began tightening its focus`)
-      return log
-    },
-    onTargetMove: ({caster, move}) => {
-      const log = new Log()
-      if (move.power >= 0) {
-        // Break focus
-        log.add(`${caster.species} lost its focus`)
-        removeCondition(caster, 'Focused')
-      }
-      return log
-    },
-  }),
+  Asleep,
+  Burn,
   Frozen: assert<Status>({
     name: 'Frozen',
     turnsActive: 0,
@@ -292,196 +815,6 @@ export const StatusMap = {
       }
       move.failed = true
       return new Log().add(`${target.species} is frozen solid`)
-    },
-  }),
-  Grounded: assert<Status>({
-    name: 'Grounded',
-    turnsActive: 0,
-    onTargetMove: ({target, move}) => {
-      const log = new Log()
-      if (move.type === 'Ground' && (target.type1 === 'Flying' || target.type2 === 'Flying')) {
-        move.type = 'Status'
-      }
-      // Otherwise it's fine.
-      return log
-    },
-    onTurnEnd: (target, status) => {
-      const log = new Log()
-      // Nominaly lasts 5 turns unless you're a rooster
-      if (status.turnsActive === 5 || status['Roost']) {
-        removeCondition(target, 'Grounded')
-      }
-      return log
-    },
-  }),
-  Immobile: assert<Status>({
-    name: 'Immobile',
-    turnsActive: 0,
-    // Mirror conditions for Fly/InAir
-    onTargetMove: ({move}) => {
-      if (move.name === 'Thunder' ||
-          move.name === 'Sky Uppercut' ||
-          move.name === 'Hurricane') {
-        move.power *= 1
-        return new Log()
-      }
-      if (move.name === 'Gust') {
-        move.power *= 2
-        return new Log()
-      }
-      if (move.name === 'Sky Drop') {
-        move.accuracy = Infinity
-        return new Log()
-      }
-      move.accuracy = 0
-      return new Log()
-    },
-    onTurnStart: (status, target, move) => {
-      move.failed = true
-      return new Log().add(`${target.species} can't move!`)
-    },
-    onTurnEnd: (target) => {
-      return new Log()
-    },
-  }),
-  Infatuated: assert<Status>({
-    name: 'Infatuated',
-    turnsActive: 0,
-    onTurnStart: (status, target, move) => {
-      if (status.turnsActive >= 4 || Math.random() < 0.25) {
-        if (getCondition(target, 'Infatuated')) {
-          removeCondition(target, 'Infatuated')
-          return new Log().add(`${target.species} fell out of love 💔`)
-        }
-      }
-      if (Math.random() < 0.5) {
-        move.failed = true
-        return new Log()
-          .add(`${target.species} is immobilized by love ❤️`)
-      }
-      return new Log()
-    },
-  }),
-  Ingrained: assert<Status>({
-    name: 'Ingrained',
-    turnsActive: 0,
-    onTurnEnd: (target) => { 
-      const log = logHeal(target, target.totalHp / 16)
-      log.add(`${target.species} healed some health from its roots`)
-      return log
-    },
-  }),
-  Minimized: assert<Status>({
-    name: 'Minimized', turnsActive: 0,
-    onTargetMove: ({move}) => {
-      // This move, while increasing your evasion, makes you more vulnerable to
-      // certain attacks. These attacks ignore the evasion boost and do double
-      // the original damage.
-      if (['Body Slam', 'Dragon Rush', 'Flying Press', 'Heavy Slam', 'Phantom Force', 'Shadow Force', 'Steamroller', 'Stomp']
-        .includes(move.name)) {
-          move.power *= 2
-          // FIXME: We need to fix the way this is allocated
-          move.accuracy = 1
-      }
-      return new Log()
-    }
-  }),
-  Seeded: assert<Status>({
-    name: 'Seeded',
-    turnsActive: 0,
-    onTurnEnd: (target, status) => { 
-      const pctCng = (() => {
-        if (getCondition(target, 'Raid')) return 64
-        return 16
-      })()
-      const caster = status['caster'] as Pokemon
-      const log = new Log()
-      log.add(`${target.species}'s health was sapped by ${caster.species}`)
-      log.push(logDamage(target, target.totalHp / pctCng, true))
-      log.push(logHeal(caster, caster.totalHp / pctCng))
-      return log
-    },
-  }),
-  Levitating: assert<Status>({
-    name: 'Levitating',
-    turnsActive: 0,
-    onTargetMove: ({target, move}) => {
-      const log = new Log()
-      if (getCondition(target, 'Grounded')) {
-        return log.add('[D] Target is also Grounded') // not really floating
-      }
-      if (move.type === 'Ground') {
-        log.add('It had no effect on the floating target')
-        move.accuracy = 0
-      }
-      return log
-    },
-  }),
-  Lucky: assert<Status>({
-    name: 'Lucky',
-    turnsActive: 0,
-    onTargetMove: ({move}) => {
-      const log = new Log()
-      move.criticalHit = 0 // Make it impossible
-      return log
-    },
-    onTurnEnd: (target, status) => {
-      const log = new Log()
-      if (status.turnsActive === 5) {
-        removeCondition(target, 'Lucky')
-      }
-      return log
-    },
-  }),
-  MatUp: assert<Status>({
-    name: 'MatUp',
-    turnsActive: 0,
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'MatUp')
-      return nop()
-    },
-    onTargetMove: ({target, move}) => {
-      if (move.power > 0) {
-        move.failed = true // Move fails
-        return new Log().add(`${target.species} protected itself!`)
-      }
-      return new Log() // No protection
-    },
-  }),
-  Outraged: assert<Status>({
-    name: 'Outraged',
-    turnsActive: 0,
-    onTurnEnd: (caster, status) => {
-      if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
-        removeCondition(caster, 'Outraged')
-        return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
-          `${caster.species} grew confused from exhaustion`)
-      }
-      return nop()
-    },
-  }),
-  Thrashing: assert<Status>({
-    name: 'Thrashing',
-    turnsActive: 0,
-    onTurnEnd: (caster, status) => {
-      if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
-        removeCondition(caster, 'Thrashing')
-        return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
-          `${caster.species} grew confused from exhaustion`)
-      }
-      return nop()
-    },
-  }),
-  'Petal Dancing': assert<Status>({
-    name: 'Petal Dancing',
-    turnsActive: 0,
-    onTurnEnd: (caster, status) => {
-      if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
-        removeCondition(caster, 'Petal Dancing')
-        return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
-          `${caster.species} grew confused from exhaustion`)
-      }
-      return nop()
     },
   }),
   Paralyzed: assert<Status>({
@@ -517,333 +850,160 @@ export const StatusMap = {
       return log
     },
   }),
-  PoisonBad: assert<Status>({
-    name: 'PoisonBad',
+}
+
+export const ConditionMap = {
+  'Aqua Rung': assert<Status>({
+    name: 'Aqua Rung',
     turnsActive: 0,
-    onTurnEnd: (target, status) => {
-      const log = new Log()
-      log.add(`${target.species} took more damage from the severe poison`)
-      if (getCondition(target, 'Raid')) {
-        // Cannot do more than 300 points of damage in this way.
-        const damage = Math.min(target.totalHp / 48 * status.turnsActive, 300)
-        log.push(logDamage(target, damage, true))
-      } else {
-        log.push(logDamage(target, target.totalHp / 16 * status.turnsActive, true))
-      }
+    onTurnEnd: (target) => { 
+      const log = logHeal(target, target.totalHp / 16)
+      log.add(`${target.species} healed some health from its aqua ring`)
       return log
     },
   }),
-  Powdered: assert<Status>({
-    name: 'Powdered', turnsActive: 0,
-    onTargetMove: ({caster, move}) => {
-      if (move.type !== 'Fire') return new Log()
-      const ratio = (() => {
-        if (getCondition(caster, 'Raid')) return 32
-        return 4
-      })()
-      const log = new Log()
-      log.add(`The powder blew up in ${caster.species}'s face!'`)
-      log.push(logDamage(caster, caster.totalHp / ratio, true))
+  'Already Hit': AlreadyHit,
+  Asleep,
+  Biding: assert<Status>({
+    name: 'Biding',
+    turnsActive: 0,
+  }),
+  Bound,
+  Burn,
+  /**
+   * For the move Charge.
+   */
+  Charged,
+  /**
+   * Charging for 2-turn moves
+   */
+  Charging: assert<Status>({
+    name: 'Charging',
+    turnsActive: 0,
+  }),
+  Confusion,
+  Drowsy,
+  Electrified,
+  Encore: assert<Status>({
+    name: 'Encore',
+    turnsActive: 0,
+    onTurnEnd: (target) => {
+      console.log('Encore')
+      const breakages = [
+        'The record snapped in half!',
+        'The technical record broke!',
+        'The record is no longer usable!',
+        'The technical record is broken!'
+      ]
+
+      if (target.heldItemTotallyConsumed) return new Log()
+      // Reset moves
+      target.heldItemConsumed = true
+      target.heldItemTotallyConsumed = true
+      target.movepool = target.move.map(move => Movepool[move] || Movepool.Tackle)
+      const msg = randomItem(breakages)
+      return new Log().add(msg)
+    },
+  }),
+  Enduring,
+  Energized: assert<Status>({
+    name: 'Energized', turnsActive: 0,
+    onTurnStart: (status, target, move) => {
+      move.criticalHit *= 2
+      return new Log()
+    },
+  }),
+  'Fire Trap': FireTrap,
+  Flinch,
+  Float,
+  FloatUnintentional,
+  Focused,
+  Grounded,
+  Immobile: assert<Status>({
+    name: 'Immobile',
+    turnsActive: 0,
+    // Mirror conditions for Fly/InAir
+    onTargetMove: ({move}) => {
+      if (move.name === 'Thunder' ||
+          move.name === 'Sky Uppercut' ||
+          move.name === 'Hurricane') {
+        move.power *= 1
+        return new Log()
+      }
+      if (move.name === 'Gust') {
+        move.power *= 2
+        return new Log()
+      }
+      if (move.name === 'Sky Drop') {
+        move.accuracy = Infinity
+        return new Log()
+      }
+      move.accuracy = 0
+      return new Log()
+    },
+    onTurnStart: (status, target, move) => {
       move.failed = true
+      return new Log().add(`${target.species} can't move!`)
+    },
+    onTurnEnd: (target) => {
+      return new Log()
+    },
+  }),
+  Infatuated,
+  Ingrained: assert<Status>({
+    name: 'Ingrained',
+    turnsActive: 0,
+    onTurnEnd: (target) => { 
+      const log = logHeal(target, target.totalHp / 16)
+      log.add(`${target.species} healed some health from its roots`)
       return log
     },
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'Powdered')
+  }),
+  Minimized: assert<Status>({
+    name: 'Minimized', turnsActive: 0,
+    onTargetMove: ({move}) => {
+      // This move, while increasing your evasion, makes you more vulnerable to
+      // certain attacks. These attacks ignore the evasion boost and do double
+      // the original damage.
+      if (['Body Slam', 'Dragon Rush', 'Flying Press', 'Heavy Slam', 'Phantom Force', 'Shadow Force', 'Steamroller', 'Stomp']
+        .includes(move.name)) {
+          move.power *= 2
+          // FIXME: We need to fix the way this is allocated
+          move.accuracy = 1
+      }
       return new Log()
     }
   }),
-  Protect: assert<Status>({
-    name: 'Protect',
-    turnsActive: 0,
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'Protect')
-      return nop()
-    },
-    onTargetMove: ({target, move}) => {
-      if (!getCondition(target, 'Protect')) return new Log()
-      if (move.power > 0 || move.aoe === 'Single Opponent') {
-        move.failed = true // Move fails
-        return new Log().add(`${target.species} protected itself!`)
-      }
-      return new Log()
-    },
-  }),
-  ProtectCrafty: assert<Status>({
-    name: 'ProtectCrafty',
-    turnsActive: 0,
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'ProtectCrafty')
-      return nop()
-    },
-    onTargetMove: ({target, move}) => {
-      if (!getCondition(target, 'ProtectCrafty')) return new Log()
-      if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
-      if (move.power === 0) {
-        move.failed = true // Move fails
-        return new Log().add(`${target.species} protected itself!`)
-      }
-      return new Log() // No protection
-    },
-  }),
-  ProtectKing: assert<Status>({
-    name: 'ProtectKing',
-    turnsActive: 0,
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'ProtectKing')
-      return nop()
-    },
-    onTargetMove: (inp) => {
-      const {caster, target, move} = inp
-      if (!getCondition(target, 'ProtectKing')) return new Log()
-      if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
-      const log = new Log()
-      if (move.power > 0) {
-        move.failed = true // Move fails
-        log.add(`${target.species} protected itself!`)
-        if (move.contact) {
-          log.push(BUFF_STAT(caster, inp, 'attack', -2))
-        }
-      }
-      return log
-    },
-  }),
-  ProtectSpiky: assert<Status>({
-    name: 'ProtectSpiky',
-    turnsActive: 0,
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'ProtectSpiky')
-      return nop()
-    },
-    onTargetMove: (inp) => {
-      const {caster, target, move} = inp
-      if (!getCondition(target, 'ProtectSpiky')) return new Log()
-      if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
-      const log = new Log()
-      if (move.power > 0) {
-        move.failed = true // Move fails
-        log.add(`${target.species} protected itself!`)
-        if (move.contact) {
-          const ratio = getCondition(caster, 'Raid') ? 32 : 8
-          log.push(logDamage(caster, caster.totalHp / ratio, true))
-        }
-      }
-      return log
-    },
-  }),
-  Quick: assert<Status>({
-    name: 'Quick',
-    turnsActive: 0,
-    onActivation: (caster: Pokemon) => {
-      caster.speed *= 100
-      return new Log()
-    },
-    onTurnEnd: (caster: Pokemon, status: Status) => {
-      // Lasts two turns
-      if (status.turnsActive >= 1) {
-        if (getCondition(caster, 'Quick')) {
-          removeCondition(caster, 'Quick')
-          caster.speed /= 100 // Reverse effect
-        }
-      }
-      return new Log()
-    },
-  }),
-  ProtectQuick: assert<Status>({
-    name: 'ProtectQuick',
-    turnsActive: 0,
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'ProtectQuick')
-      return nop()
-    },
-    onTargetMove: ({target, move}) => {
-      if ((move.priority || 0) > 0) {
-        move.failed = true // Move fails
-        return new Log().add(`${target.species} protected itself!`)
-      }
-      return new Log() // No protection
-    },
-  }),
-  ProtectWide: assert<Status>({
-    name: 'ProtectWide',
-    turnsActive: 0,
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'ProtectWide')
-      return nop()
-    },
-    onTargetMove: ({target, move}) => {
-      if (!getCondition(target, 'ProtectWide')) return new Log()
-      if (['All Opponents', 'Everyone', 'Nearby Opponents'].includes(move.aoe)) {
-        move.failed = true // Move fails
-        return new Log().add(`${target.species} protected itself!`)
-      }
-      return new Log() // No protection
-    },
-  }),
+  Seeded,
+  Levitating,
+  Lucky,
+  MatUp,
+  Outraged,
+  Thrashing,
+  'Petal Dancing': PetalDancing,
+  PoisonBad,
+  Powdered,
+  Protect,
+  ProtectCrafty,
+  ProtectKing,
+  ProtectSpiky,
+  Quick,
+  ProtectQuick,
+  ProtectWide,
   Raid: assert<Status>({
     name: 'Raid',
     turnsActive: 0,
   }),
-  'Raid Protect': assert<Status>({
-    name: 'Raid Protect',
-    turnsActive: 0,
-    onActivation: (caster) => {
-      /*
-       *   | Pkmn       | Defense | Boosted Defense | Turns |
-       *    ------------------------------------------------
-       *   | Shuckle 3* |     230 |             920 |     9 |
-       *   | Aggron  4* |     180 |             765 |     7 |
-       *   | Suicune 5* |     115 |             575 |     5 |
-       */
-      const betterStat = Math.max(caster.defense, caster.spDefense)
-      const raidProtectTurns = Math.max(Math.floor(betterStat / 100), 3)
-      caster['raidProtectTurns'] = raidProtectTurns
-      const log = new Log()
-      log.add(`The shield appears to have ${raidProtectTurns} layers`)
-      return log
-    },
-    onTargetMove: (input) => {
-      const log = new Log()
-      const {target, move} = input
-      if (!getCondition(target, 'Raid Protect')) return new Log()
-
-      if (move.power) {
-        if (move.power <= 1) {
-          move.power = 0.01
-        } else {
-          move.power -= 0.99
-        }
-      }
-      return log
-    },
-    onAfterTargetMove: (input) => {
-      const {damage, target} = input
-      const log = new Log()
-      if (damage) {
-        target['raidProtectTurns']--
-        log.add(`${target.species} partially protected itself!`)
-        log.add(`The protective shielding lost a layer, ${target['raidProtectTurns']} remain`)
-        if (target['raidProtectTurns'] <= 0) {
-          if (getCondition(target, 'Raid Protect')) {
-            removeCondition(target, 'Raid Protect')
-            BUFF_STAT(target, input, 'defense', -1)
-            BUFF_STAT(target, input, 'spDefense', -1)
-            log.add(`${target.species} lost its shield. Its defenses dropped.`)
-          }
-        }
-      }
-      return log
-    }
-  }),
-  Recharge: assert<Status>({
-    name: 'Recharge',
-    turnsActive: 0,
-    onTargetMove: ({caster, move}) => {
-      if (getCondition(caster, 'Recharge')) {
-        removeCondition(caster, 'Recharge')
-        move.failed = true
-        return new Log().add(`${caster.species} must recharge!`)
-      }
-      // This should never happen.
-      return new Log()
-    },
-  }),
-  Safeguard: assert<Status>({
-    name: 'Safeguard',
-    turnsActive: 0,
-    onTurnEnd: (caster: Pokemon, status: Status) => {
-      // Lasts five turns
-      if (status.turnsActive >= 5) {
-        if (getCondition(caster, 'Safeguard')) {
-          removeCondition(caster, 'Safeguard')
-        }
-      }
-      return new Log()
-    },
-    onAfterTargetMove: ({target}) => {
-      const log = new Log()
-      if (target.status) {
-        log.push(target.status.onDeactivation?.(target))
-        target.status = undefined
-        log.add(`${target.species} shrugged off the status effect`)
-      }
-      return log
-    },
-  }),
-  Speechless: assert<Status>({
-    name: 'Speechless',
-    turnsActive: 0,
-    onTurnStart: (status, _, move) => {
-      const log = new Log()
-      if (move.sound) {
-        move.failed = true
-      }
-      return log
-    },
-    onTurnEnd: (caster: Pokemon, status: Status) => {
-      // Lasts two turns
-      if (status.turnsActive >= 2) {
-        if (getCondition(caster, 'Speechless')) {
-          removeCondition(caster, 'Speechless')
-        }
-      }
-      return new Log()
-    },
-  }),
-  Substituting: assert<Status>({
-    name: 'Substituting',
-    turnsActive: 0,
-    onActivation: (caster) => {
-      caster['substituteHp'] = caster.totalHp / 4
-      return new Log()
-    },
-    onAfterTargetMove: (inp) => {
-      if (inp.move.sound) return new Log() // Ignore
-      inp.target['substituteHp'] -= inp.damage || 0
-      const log = new Log()
-      log.push(logHeal(inp.target, inp.damage || 0))
-      if (inp.target['substituteHp'] <= 0) {
-        removeCondition(inp.target, 'Substituting')
-        return log.add('The substitute broke')
-      }
-      return log
-    },
-    onTargetMove: (inp) => {
-      if (!inp.move.sound) {
-        inp.move.failed = false // Need to repair damage later
-        return new Log()
-          .add('The substitute took the damage')
-      }
-      // Sound-based moves break through sub
-      return new Log()
-    },
-  }),
+  'Raid Protect': RaidProtect,
+  Recharge,
+  Safeguard,
+  Speechless,
+  Substituting,
   Switcherooed: assert<Status>({
     name: 'Switcherooed',
     turnsActive: 0,
   }),
-  Taunted: assert<Status>({
-    name: 'Taunted', turnsActive: 0,
-    // For purposes of this game, to make things simpler,
-    // we just won't have any support moves ever.
-    onActivation: (target) => {
-      target.movepool = target.movepool
-        .filter(m => !SupportMoves.includes(m.name as MoveId))
-      return new Log()
-    },
-    onTargetMove: (inp) => {
-      if (!getCondition(inp.caster, 'Taunted')) return new Log()
-      // Check that this move is canonically supposed to not do any damage.
-      // We also need to make sure certain type-shifting moves like
-      // Hidden Power do exist in the lookup.
-      // Of course, Hidden Power is a damaging move and won't be subject to
-      // Taunt.
-      if (Movepool[inp.move.name] !== undefined && Movepool[inp.move.name].power === 0) {
-        inp.move.failed = true
-        return new Log().add(`${inp.move.name} cannot be used.`)
-      }
-      return new Log()
-    }
-  }),
+  Taunted,
   Underground: assert<Status>({
     name: 'Underground',
     turnsActive: 0,
@@ -930,25 +1090,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Wishful: assert<Status>({
-    name: 'Wishful',
-    turnsActive: 0,
-    onTurnEnd: (target, status) => {
-      const log = new Log()
-      if (status.turnsActive === 2) {
-        const heal = (() => {
-          if (getCondition(target, 'Raid')) {
-            return target.totalHp / 16
-          }
-          return target.totalHp / 2
-        })()
-        log.push(logHeal(target, heal))
-        log.add(`${target.species}'s wish came true`)
-        removeCondition(target, 'Wishful')
-      }
-      return log
-    },
-  }),
+  Wishful,
   WindingRazors: assert<Status>({
     name: 'WindingRazors',
     turnsActive: 0,
@@ -969,61 +1111,10 @@ export const StatusMap = {
     name: 'PreviousMoveFailed',
     turnsActive: 0,
   }),
-  'Future Seen': assert<Status>({
-    name: 'Future Seen',
-    turnsActive: 0,
-    onTurnEnd: (battler, status) => {
-      if (status.turnsActive < 2) {
-        return new Log().debug(`Turn ${status.turnsActive}/2 to do ${status['dmg']} on ${battler.species}`)
-      }
-      // Calculate damage
-      const dmg = status['dmg']
-      removeCondition(battler, 'Future Seen')
-      const log = new Log().add('The move finally struck!')
-        .debug(`Deal ${dmg} damage to ${battler.species}`)
-      log.push(logDamage(battler, dmg, true))
-      return log
-    }
-  }),
-  'Hand Helped': assert<Status>({
-    name: 'Hand Helped',
-    turnsActive: 0,
-    onTargetMove: ({caster, move}) => {
-      if (!getCondition(caster, 'Hand Helped')) return new Log()
-      move.power *= 1.5
-      return new Log()
-    },
-    onTurnEnd: (caster) => {
-      removeCondition(caster, 'Hand Helped')
-      return new Log()
-    }
-  }),
-  Sleuthed: assert<Status>({
-    name: 'Sleuthed',
-    turnsActive: 0,
-    onTargetMove: ({target, caster, move}) => {
-      if (getCondition(target, 'Sleuthed')) {
-        if (target.type1 === 'Ghost' || target.type2 == 'Ghost') {
-          if (move.type === 'Normal' || move.type === 'Fighting') {
-            move.type = 'Status'
-          }
-        }
-      }
-      return new Log()
-    }
-  }),
-  EyedUp: assert<Status>({
-    name: 'EyedUp',
-    turnsActive: 0,
-    onTargetMove: ({target, move}) => {
-      if (getCondition(target, 'EyedUp') && move.type === 'Psychic') {
-        if (target.type1 === 'Dark' || target.type2 === 'Dark') {
-          move.type = 'Status'
-        }
-      }
-      return new Log()
-    }
-  }),
+  'Future Seen': FutureSeen,
+  'Hand Helped': HandHelped,
+  Sleuthed,
+  EyedUp,
   Beaking: assert<Status>({
     name: 'Beaking',
     turnsActive: 0,
@@ -1036,12 +1127,13 @@ export const StatusMap = {
       const log = new Log()
       if (move.contact) {
         // Burn them
-        APPLY_STATUS(target, StatusMap.Burn,
-            `Ouch! ${target.species} crashed into the flaming beak.`)
+        log.push(APPLY_STATUS(target, 'Burn',
+            `Ouch! ${target.species} crashed into the flaming beak.`))
       }
       return log
     },
   }),
 }
 
-export type StatusId = keyof typeof StatusMap
+export type StatusId = keyof typeof StatusMap;
+export type ConditionId = keyof typeof ConditionMap
