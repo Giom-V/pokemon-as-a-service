@@ -1,3 +1,4 @@
+// import { assert } from '@fleker/gents'
 import { BadgeId, Type } from "./pokemon/types"
 import { MoveId, MoveTypeMap } from "./type-move-meta"
 import * as P from './type-pokemon'
@@ -108,6 +109,17 @@ const GEM = (type: Type): Item => {
   }
 }
 
+const RKS_MEMORY = (type: Type): Item => {
+  return {
+    label: `${type} Memory`,
+    category: 'battle',
+    buy: 0, sell: 3,
+    description: `An item to be held by a specific Pokémon. It contains ${type}-type data and changes its type.`,
+    battle: true,
+    daycare: false,
+  }
+}
+
 const APRICORN_BALL = (label): Item => {
   return {
     label,
@@ -133,10 +145,6 @@ const DEVON_BALL = (label): Item => {
 const TX = (cat: 'tm' | 'tr', move: MoveId): string => {
   return `${cat}-${move}`
 }
-
-type ItemList = Record<string, Item>
-
-type BerryList = Record<string, Berry>
 
 function Pokeball(opts: {label: string, description: string, buy: number, sell: number}): Item {
   const {label, description, buy, sell} = opts
@@ -172,7 +180,7 @@ function Placeholder(opts: {label: string}): Item {
   }
 }
 
-const ITEMS_POKEBALLS: ItemList = {
+const ITEMS_POKEBALLS = {
   // Poké Balls
   pokeball: Pokeball({
     label: 'Poké Ball',
@@ -280,7 +288,7 @@ const ITEMS_POKEBALLS: ItemList = {
   // 31 (This is the last one that can canonically exist)
 }
 
-const ITEMS_TREASURE: ItemList = {
+const ITEMS_TREASURE = {
   tinymushroom: Treasure({
     label: 'Tiny Mushroom',
     description: 'A small fungus that is highly sought after by collectors',
@@ -424,9 +432,29 @@ const ITEMS_TREASURE: ItemList = {
     description: 'A purple-ish ball of light that is attracted to a keystone.',
     battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
   } as Souvenir,
+  // pinknectar: {
+  //   label: 'Pink Nectar', category: 'treasure',
+  //   description: 'The pollen from a pink flower that a Pokémon loves. It smells like a rose.',
+  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  // } as Souvenir,
+  // purplenectar: {
+  //   label: 'Purple Nectar', category: 'treasure',
+  //   description: 'The pollen from a purple flower that a Pokémon loves. It smells like grapes.',
+  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  // } as Souvenir,
+  // rednectar: {
+  //   label: 'Red Nectar', category: 'treasure',
+  //   description: 'The pollen from a red flower that a Pokémon loves. It smells like fruit punch.',
+  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  // } as Souvenir,
+  // yellownectar: {
+  //   label: 'Yellow Nectar', category: 'treasure',
+  //   description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
+  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  // } as Souvenir,
 }
 
-const ITEMS_HOLD: ItemList = {
+const ITEMS_HOLD = {
   kingsrock: {
     label: `King's Rock`,
     category: 'hold',
@@ -533,7 +561,7 @@ const APRICORN = (color: string, scent: string): Berry => {
   }
 }
 
-const ITEMS_OTHER: ItemList = {
+const ITEMS_OTHER = {
   firestone: {
     label: 'Fire Stone',
     category: 'items',
@@ -613,6 +641,14 @@ const ITEMS_OTHER: ItemList = {
     battle: false, daycare: false,
     functional: true,
   },
+  icestone: {
+    label: 'Dawn Stone',
+    category: 'items',
+    description: 'A stone cold to the touch. It has a bone-chilling effect on certain Pokémon.',
+    buy: 0, sell: 6,
+    battle: false, daycare: false,
+    functional: true,
+  },
   ovalstone: {
     label: 'Oval Stone',
     category: 'items',
@@ -633,6 +669,38 @@ const ITEMS_OTHER: ItemList = {
     label: 'Blue PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances beauty.',
+    buy: 0, sell: 5,
+    battle: false, daycare: false,
+    functional: true,
+  },
+  greenpokeblock: {
+    label: 'Blue PokéBlock',
+    category: 'items',
+    description: 'A fruit snack that enhances cleverness.',
+    buy: 0, sell: 5,
+    battle: false, daycare: false,
+    functional: true,
+  },
+  pinkpokeblock: {
+    label: 'Blue PokéBlock',
+    category: 'items',
+    description: 'A fruit snack that enhances cuteness.',
+    buy: 0, sell: 5,
+    battle: false, daycare: false,
+    functional: true,
+  },
+  redpokeblock: {
+    label: 'Red PokéBlock',
+    category: 'items',
+    description: 'A fruit snack that enhances coolness.',
+    buy: 0, sell: 5,
+    battle: false, daycare: false,
+    functional: true,
+  },
+  yellowpokeblock: {
+    label: 'Yellow PokéBlock',
+    category: 'items',
+    description: 'A fruit snack that enhances toughness.',
     buy: 0, sell: 5,
     battle: false, daycare: false,
     functional: true,
@@ -1088,7 +1156,7 @@ const ITEMS_BERRIES: BerryList = {
   hopo: BERRY_TREASURE('Hopo Berry'), // PLA berry
 }
 
-const ITEMS_FERTILIZER: ItemList = {
+const ITEMS_FERTILIZER = {
   growthmulch: {
     label: 'Growth Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time and yield',
@@ -1187,7 +1255,7 @@ const ITEMS_FERTILIZER: ItemList = {
   },
 }
 
-const ITEMS_BATTLE: ItemList = {
+const ITEMS_BATTLE = {
   blackbelt: HELD_TYPE_ITEM('Black Belt', 'Fighting'),
   blackglasses: HELD_TYPE_ITEM('Black Glasses', 'Dark'),
   dragonfang: HELD_TYPE_ITEM('Dragon Fang', 'Dragon'),
@@ -1356,6 +1424,14 @@ const ITEMS_BATTLE: ItemList = {
     category: 'battle',
     description: 'A fruit-filled pastry from a bakery in Kalos that will heal the status condition when held.',
     buy: 4, sell: 2,
+    battle: true, daycare: false,
+  },
+  bigmalasada: {
+    label: 'Big Malasada',
+    category: 'battle',
+    description: 'A fried baked good from a bakery in Alola that will heal the status condition when held.',
+    buy: 0, sell: 0,
+    // buy: 4, sell: 2,
     battle: true, daycare: false,
   },
   choiceband: {
@@ -1666,6 +1742,95 @@ const ITEMS_BATTLE: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
+  bugmemory: RKS_MEMORY('Bug'),
+  darkmemory: RKS_MEMORY('Dark'),
+  dragonmemory: RKS_MEMORY('Dragon'),
+  fairymemory: RKS_MEMORY('Fairy'),
+  firememory: RKS_MEMORY('Fire'),
+  flyingmemory: RKS_MEMORY('Flying'),
+  electricmemory: RKS_MEMORY('Electric'),
+  grassmemory: RKS_MEMORY('Grass'),
+  fightingmemory: RKS_MEMORY('Fighting'),
+  ghostmemory: RKS_MEMORY('Ghost'),
+  groundmemory: RKS_MEMORY('Ground'),
+  rockmemory: RKS_MEMORY('Rock'),
+  icememory: RKS_MEMORY('Ice'),
+  poisonmemory: RKS_MEMORY('Poison'),
+  watermemory: RKS_MEMORY('Water'),
+  steelmemory: RKS_MEMORY('Steel'),
+  psychicmemory: RKS_MEMORY('Psychic'),
+  // electricseed: {
+  //   label: 'Electric Seed', category: 'battle',
+  //   description: "Tiny buds that can be planted in Electric Terrain. It will boost the user's defense.",
+  //   buy: 0, sell: 2,
+  //   battle: true, daycare: false,
+  // },
+  // grassyseed: {
+  //   label: 'Grassy Seed', category: 'battle',
+  //   description: "Tiny buds that can be planted in Grassy Terrain. It will boost the user's defense.",
+  //   buy: 0, sell: 2,
+  //   battle: true, daycare: false,
+  // },
+  // mistyseed: {
+  //   label: 'Misty Seed', category: 'battle',
+  //   description: "Tiny buds that can be planted in Misty Terrain. It will boost the user's special defense.",
+  //   buy: 0, sell: 2,
+  //   battle: true, daycare: false,
+  // },
+  // psychicseed: {
+  //   label: 'Psychic Seed', category: 'battle',
+  //   description: "Tiny buds that can be planted in Psychic Terrain. It will boost the user's special defense.",
+  //   buy: 0, sell: 2,
+  //   battle: true, daycare: false,
+  // },
+  // terrainextender: {
+  //   label: 'Terrain Extender', category: 'battle',
+  //   description: "An aerosol can. I don't know what's in it, but Terrain moves will last longer.",
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // bottlecapatk: {
+  //   label: 'ATK Bottle Cap', category: 'battle',
+  //   description: "A plastic cap from a bottle. It will boost a Pokémon's attack during a single battle.",
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // bottlecapdef: {
+  //   label: 'DEF Bottle Cap', category: 'battle',
+  //   description: "A plastic cap from a bottle. It will boost a Pokémon's defense during a single battle.",
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // bottlecapspa: {
+  //   label: 'SpAtk Bottle Cap', category: 'battle',
+  //   description: "A plastic cap from a bottle. It will boost a Pokémon's special attack during a single battle.",
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // bottlecapspd: {
+  //   label: 'SpDef Bottle Cap', category: 'battle',
+  //   description: "A plastic cap from a bottle. It will boost a Pokémon's special defense during a single battle.",
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // bottlecapspe: {
+  //   label: 'SPE Bottle Cap', category: 'battle',
+  //   description: "A plastic cap from a bottle. It will boost a Pokémon's speed during a single battle.",
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // bottlecapgold: {
+  //   label: 'Gold Bottle Cap', category: 'battle',
+  //   description: "A metal cap from an imported bottle. It will boost all of a Pokémon's stats during a single battle.",
+  //   buy: 0, sell: 15,
+  //   battle: true, daycare: false,
+  // },
+  // protectivepads: {
+  //   label: 'Protective Pads', category: 'battle',
+  //   description: "Padded uniform for a Pokémon's safety. It prevents it from making direct contact during battle.",
+  //   buy: 0, sell: 8,
+  //   battle: true, daycare: false,
+  // },
 }
 
 /**
@@ -1703,7 +1868,7 @@ function genTr(number: number, move: MoveId, params: TmTr): Item {
   }
 }
 
-const ITEMS_TMS: ItemList = {
+const ITEMS_TMS = {
   [TX('tm', 'Hyper Beam')]: genTm(0, 'Hyper Beam', {
     buy: 24, sell: 12,
   }),
@@ -1920,13 +2085,27 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
   }),
   // Placeholder for Gen 7
-  // 71 - Normal
-  // 72 - Water
-  // 73 - Fire
-  // 74 - Grass
-  // 75 - Electric
-  // 76 - Ghost
-  // 77 - Dragon
+  // [TX('tm', 'Power Trip')]: genTm(71, 'Power Trip', {
+  //   buy: 0, sell: 20,
+  // }),
+  [TX('tm', 'Liquidation')]: genTm(72, 'Liquidation', {
+    buy: 0, sell: 20,
+  }),
+  // [TX('tm', 'Burn Up')]: genTm(73, 'Burn Up', {
+  //   buy: 0, sell: 20,
+  // }),
+  // [TX('tm', 'Solar Blade')]: genTm(74, 'Solar Blade', {
+  //   buy: 0, sell: 20,
+  // }),
+  // [TX('tm', 'Zing Zap')]: genTm(75, 'Zing Zap', {
+  //   buy: 0, sell: 20,
+  // }),
+  [TX('tm', 'Phantom Force')]: genTm(76, 'Phantom Force', {
+    buy: 0, sell: 20,
+  }),
+  // [TX('tm', 'Dragon Hammer')]: genTm(77, 'Dragon Hammer', {
+  //   buy: 0, sell: 20,
+  // }),
   [TX('tm', 'Dragon Rage')]: genTm(78, 'Dragon Rage', {
     buy: 20, sell: 10,
   }),
@@ -2007,7 +2186,7 @@ const ITEMS_TMS: ItemList = {
   }),
 }
 
-const ITEMS_TRS: ItemList = {
+const ITEMS_TRS = {
   /* TRs */
   [TX('tr', 'String Shot')]: genTr(0, 'String Shot', {
     buy: 0, sell: 5,
@@ -2335,7 +2514,7 @@ const ITEMS_TRS: ItemList = {
   }),*/
 }
 
-const ITEMS_KEY: ItemList = {
+const ITEMS_KEY = {
   berrypouch: {
     label: 'Berry Pouch', category: 'key',
     description: 'A small bag to store berry seeds to plant.',
@@ -2606,7 +2785,7 @@ function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
   }
 }
 
-const ITEMS_MEGA: ItemList = {
+const ITEMS_MEGA = {
   venusaurite: genMegaStone(P.Venusaur),
   charizarditex: genMegaStone(P.Charizard, ' X'),
   charizarditey: genMegaStone(P.Charizard, ' Y'),
@@ -2664,7 +2843,7 @@ function Fossil(label: string, description = 'A fossil.'): Item {
   }
 }
 
-export const ITEMS_FOSSILS: ItemList = {
+export const ITEMS_FOSSILS = {
   helixfossil: Fossil('Helix Fossil', 'A shell of something dug up in the Kanto region.'),
   domefossil: Fossil('Dome Fossil', 'A shell of something dug up in the Kanto region.'),
   oldamber: Fossil('Old Amber', 'Remains of an old creature trapped in solid amber.'),
@@ -2678,7 +2857,7 @@ export const ITEMS_FOSSILS: ItemList = {
   sailfossil: Fossil('Sail Fossil', 'An ancient head plume found in a Kalos archaeological site.'),
 }
 
-export const ITEMS: ItemList = {
+export const ITEMS = {
   ...ITEMS_POKEBALLS,
   ...ITEMS_TREASURE,
   ...ITEMS_OTHER,

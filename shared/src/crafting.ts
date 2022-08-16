@@ -206,6 +206,10 @@ export const Recipes: RecipeMap = {
       }]
     }
   },
+  // Red - Tomato
+  // Pink - Mago
+  // Green - Augauv
+  // Yellow - Iapapa
   featherball: {
     input: {
       apricorn: 1,
