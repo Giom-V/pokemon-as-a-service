@@ -1236,6 +1236,23 @@ const bosses = [
     Potw(P.Victreebel, {var:3}),
     Potw(P.Delibird, {var:2}),
     Potw(P.Altaria, {var:4}),
+    Potw(P.Diancie, {var:1}),
+    Potw(P.Ludicolo, {var:1}),
+    Potw(P.Noivern, {var:1}),
+    Potw(P.Amoonguss, {var:1}),
+    Potw(P.Vanilluxe, {var:4}),
+    Potw(P.Bisharp, {var:3}),
+    Potw(P.Gliscor, {var:1}),
+    Potw(P.Basculin, {var:2}),
+    Potw(P.Floatzel, {var:1}),
+    Potw(P.Weavile, {var:2}),
+    Potw(P.Skarmory, {var:1}),
+    Potw(P.Noctowl, {var:4}),
+    Potw(P.Wigglytuff, {var:2}),
+    Potw(P.Zoroark, {var:4}),
+    Potw(P.Gothitelle, {var:4}),
+    Potw(P.Abomasnow, {var:1}),
+    Potw(P.Cryogonal, {var:2}),
   ]
 ]
 

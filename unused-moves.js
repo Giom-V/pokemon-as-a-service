@@ -34,8 +34,21 @@ const hiddenMoves = [
   'Whirlpool', 'Fly', 'Dig', 'Defog', 'Fire Blast', 'Dive',
 ]
 
+// Sans Move Tutor 3 moves
 const introducedGen7 = [
-
+  'Accelerock', 'Anchor Shot', 'Aurora Veil', 'Baneful Bunker',
+  'Beak Blast', 'Brutal Swing', 'Burn Up', 'Clanging Scales',
+  'Core Enforcer', 'Darkest Lariat', 'Dragon Hammer', 'Fire Lash',
+  'First Impression', 'Fleur Cannon', 'Floral Healing', 'High Horsepower',
+  'Ice Hammer', 'Laser Focus', 'Leafage', /*'Liquidation',*/
+  'Lunge', 'Moongeist Beam', 'Multi-Attack', "Nature's Madness",
+  'Pollen Puff', 'Power Trip', 'Prismatic Laser', 'Psychic Fangs',
+  'Purify', 'Revelation Dance', 'Shadow Bone', 'Shell Trap',
+  'Shore Up', 'Smart Strike', 'Solar Blade', 'Sparkling Aria',
+  'Spectral Thief', 'Speed Swap', 'Spirit Shackle', 'Spotlight',
+  'Stomping Tantrum', 'Strength Sap', 'Sunsteel Strike', 'Tearful Look',
+  /*'Throat Chop',*/ 'Toxic Thread', 'Trop Kick', 'Zing Zap',
+  
 ]
 
 function addMove(move) {

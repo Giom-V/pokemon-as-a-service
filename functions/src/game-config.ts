@@ -1,5 +1,5 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
-import { ItemId } from '../../shared/src/type-item';
+import { ItemId } from '../../shared/src/items-list';
 import { weeklyId } from '../../shared/src/weekly';
 
 export const GROUP_BADGE_ID = weeklyId
@@ -8,11 +8,12 @@ export const MAIL_BADGES = {
   'potw-206': 'Dunsparce',
   'potw-207': 'Gligar',
   'potw-208': 'Steelix',
+  'potw-209': 'Snubbull',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Power-Up Punch',
-  tr: 'tr-Taunt',
+  tm: 'tm-Petal Blizzard',
+  tr: 'tr-Roost',
 }
 
 export const adminIds = [
