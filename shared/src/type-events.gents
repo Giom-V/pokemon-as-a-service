@@ -1,8 +1,0 @@
-const {Events} = require('../../functions/lib/shared/src/events')
-
-const validEvents = Object.keys(Events)
-console.log(`export type EventId =`)
-console.log(' ', validEvents.map(item => `'${item}'`).join(' |\n  '))
-
-// For some debugging/visualization purposes
-console.log('const eventCount = ', validEvents.length)

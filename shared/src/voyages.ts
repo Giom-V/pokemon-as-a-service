@@ -1,14 +1,15 @@
+import { assert } from '@fleker/gents/inferences'
 import { Badge } from "./badge3";
 import { LegendaryQuest, requireItem, requireMove, requirePotw } from "./legendary-quests";
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonId, Type } from "./pokemon/types";
 import { APRICORNS, RAIDS_1, RAIDS_2 } from "./prizes";
-import { ItemId } from "./type-item";
+import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
-import { VoyageId } from "./type-voyages";
 
 export enum Leg {
+  NOTHING = 0,
   ITEM = 1,
   RARE_ITEM = 2,
   /**
@@ -22,6 +23,7 @@ export enum Leg {
 export enum State {
   CREATED = 0,
   STARTED = 1,
+  /** @deprecated */
   IN_RAID = 2,
   COMPLETE = 3,
 }
@@ -50,18 +52,20 @@ export interface Doc {
   }
   /** List of player IDs in voyage */
   playerList: string[]
+  /** List of players who have yet to claim prizes. */
+  claimList?: string[]
   /** Selected legs */
   legs: Leg[]
   /** When created */
   created: number
+  /** Time the voyage started. Voyages complete in T+1 day +/- 1 hour */
+  started: number
   state: State
   /** Prizes at each leg. Everyone gets the same. Prizes defined by leg for UI purposes. */
   prizes: Prize[]
   /** Raids Firebase ID */
   raidId?: string
 }
-
-type VoyageMap = Record<string, Voyage>
 
 /** 4 buckets of items & Pokémon */
 type VoyageItems = [ItemId[], ItemId[], ItemId[], ItemId[]]
@@ -123,8 +127,8 @@ export const LegendaryBossConditions: Partial<Record<BadgeId, WeatherType>> = {
   [P.Landorus]: 'Sandstorm',
 }
 
-export const Voyages: VoyageMap = {
-  VAST_OCEAN: {
+export const Voyages = {
+  VAST_OCEAN: assert<Voyage>({
     label: 'Vast Ocean',
     description: 'The midst of a chilly ocean, where you can see icebergs and seaweed surrounding you.',
     typePrimary: 'Water', typeSecondary: ['Ice', 'Flying'], scoreStat: 'hp',
@@ -175,8 +179,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the beast of the sea.'
       }]
     }
-  },
-  DYNAMIC_VOLCANO: {
+  }),
+  DYNAMIC_VOLCANO: assert<Voyage>({
     label: 'Dynamic Volcano',
     description: 'Your adventure takes you to a boiling trail to the top of an active volcano.',
     typePrimary: 'Fire', typeSecondary: ['Dragon', 'Steel'], scoreStat: 'hp',
@@ -227,8 +231,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the beast of the land.'
       }]
     }
-  },
-  GARGANTUAN_MOUNTAIN: {
+  }),
+  GARGANTUAN_MOUNTAIN: assert<Voyage>({
     label: 'Gargantuan Mountain',
     description: 'You are at the base of a tall mountain. Its peak scratches the clouds above.',
     typePrimary: 'Fighting', typeSecondary: ['Rock', 'Ice'], scoreStat: 'attack',
@@ -279,8 +283,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the beast of volcanos.'
       }]
     }
-  },
-  GRAND_UNDERGROUND: {
+  }),
+  GRAND_UNDERGROUND: assert<Voyage>({
     label: 'Grand Underground',
     description: 'A vast series of tunnels underneath the Sinnoh region.',
     typePrimary: 'Ground', typeSecondary: ['Normal', 'Fire'], scoreStat: 'attack',
@@ -331,8 +335,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the titan of titans.'
       }]
     }
-  },
-  IRON_MINES: {
+  }),
+  IRON_MINES: assert<Voyage>({
     label: 'Iron Mines',
     description: 'You find yourself in mines. Carts of ore sit all around.',
     typePrimary: 'Steel', typeSecondary: ['Electric', 'Fighting'], scoreStat: 'defense',
@@ -383,8 +387,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the titan of steel.'
       }]
     }
-  },
-  ABANDONED_TUNNEL: {
+  }),
+  ABANDONED_TUNNEL: assert<Voyage>({
     label: 'Abandoned Tunnel',
     description: 'You find yourself venturing deeper into this cave.',
     typePrimary: 'Rock', typeSecondary: ['Ghost', 'Dark'], scoreStat: 'defense',
@@ -435,8 +439,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the titan of stone.'
       }]
     }
-  },
-  LUSH_ISLAND: {
+  }),
+  LUSH_ISLAND: assert<Voyage>({
     label: 'Lush Island',
     description: 'You find yourself on a small tropical island teeming with life.',
     typePrimary: 'Grass', typeSecondary: ['Bug', 'Poison'], scoreStat: 'spAttack',
@@ -487,8 +491,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch the Eon Pokémon.'
       }]
     }
-  },
-  FROZEN_FALLS: {
+  }),
+  FROZEN_FALLS: assert<Voyage>({
     label: 'Frozen Falls',
     description: 'You find yourself at the base of a waterfall in a frozen tundra',
     typePrimary: 'Ice', typeSecondary: ['Water', 'Ground'], scoreStat: 'spAttack',
@@ -539,8 +543,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the titan of ice.'
       }]
     }
-  },
-  UNDERWATER_TRENCH: {
+  }),
+  UNDERWATER_TRENCH: assert<Voyage>({
     label: 'Underwater Trench',
     description: 'You find yourself at the deepest part of the ocean.',
     typePrimary: 'Water', typeSecondary: ['Dark', 'Grass'], scoreStat: 'spDefense',
@@ -591,8 +595,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the mediator of birds.'
       }]
     }
-  },
-  EERIE_GRAVEYARD: {
+  }),
+  EERIE_GRAVEYARD: assert<Voyage>({
     label: 'Eerie Graveyard',
     description: 'You find yourself in a ghastly graveyard at midnight.',
     typePrimary: 'Ghost', typeSecondary: ['Fairy', 'Psychic'], scoreStat: 'spDefense',
@@ -643,8 +647,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the crescent personified.'
       }]
     }
-  },
-  CUMULUS_CLOUDS: {
+  }),
+  CUMULUS_CLOUDS: assert<Voyage>({
     label: 'Cumulus Clouds',
     description: 'You find yourself soaring high in the sky.',
     typePrimary: 'Flying', typeSecondary: ['Dragon', 'Ghost'], scoreStat: 'speed',
@@ -695,8 +699,8 @@ export const Voyages: VoyageMap = {
         msg: 'Catch a Pokémon who is the rising phoenix.'
       }]
     }
-  },
-  DENSE_RAINFOREST: {
+  }),
+  DENSE_RAINFOREST: assert<Voyage>({
     label: 'Dense Rainforest',
     description: 'You find yourself hiding under the canopy of a giant tree.',
     typePrimary: 'Bug', typeSecondary: ['Poison', 'Grass'], scoreStat: 'speed',
@@ -747,7 +751,7 @@ export const Voyages: VoyageMap = {
         msg: 'Catch Pokémon who are beastly resurrections.'
       }]
     }
-  },
+  }),
   // Swamp/Marsh?
   // Desert/Rural area?
   // Plains?
@@ -755,3 +759,5 @@ export const Voyages: VoyageMap = {
   // Ancient Ruins?
   // Shopping mall?
 }
+
+export type VoyageId = keyof typeof Voyages

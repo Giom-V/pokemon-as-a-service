@@ -1,6 +1,0 @@
-const {Recipes} = require('../../functions/lib/shared/src/crafting')
-
-const validRecipes = Object.keys(Recipes)
-
-console.log(`export type RecipeId =`)
-console.log(' ', validRecipes.map(item => `'${item}'`).join(' |\n  '))

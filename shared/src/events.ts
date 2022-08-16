@@ -1,3 +1,4 @@
+import { assert } from '@fleker/gents/inferences'
 import { BadgeId } from "./pokemon/types";
 import { Users } from "./server-types";
 import { ItemId } from "./type-item";
@@ -25,8 +26,6 @@ export interface Event {
   isActive: (user: Users.Doc) => boolean
 }
 
-type EventMap = Record<string, Event>
-
 export const calculateNetWorth = (user: Users.Doc) => {
   if (!user) return -1
   const {items} = user
@@ -45,8 +44,8 @@ export const calculateNetWorth = (user: Users.Doc) => {
   return netWorth
 }
 
-export const Events: EventMap = {
-  'MOON_STONE': {
+export const Events = {
+  'MOON_STONE': assert<Event>({
     title: 'Clefairy Dance',
     description: 'In the mountains there appear to be a group of Pokémon coming together.',
     encounterHoldItems: [],
@@ -64,8 +63,8 @@ export const Events: EventMap = {
       /* Mondays 8PM - 12AM UTC only */
       return dow === 1 && hours >= 20
     }
-  },
-  'BUG_CATCHING': {
+  }),
+  'BUG_CATCHING': assert<Event>({
     title: 'Bug Catching Contest',
     description: 'Today is a good day to catch bugs at the National Park.',
     frequentSpecies: [P.Scyther, P.Pinsir, P.Yanma],
@@ -79,8 +78,8 @@ export const Events: EventMap = {
       const dow = getLocalTime(user).day()
       return dow === 2 || dow === 4
     }
-  },
-  'HAPPY_FRIDAY': {
+  }),
+  'HAPPY_FRIDAY': assert<Event>({
     title: 'Happy Friday',
     description: 'Today is Friday, the end of the week.',
     encounterHoldItems: [],
@@ -90,8 +89,8 @@ export const Events: EventMap = {
       /* Friday */
       return getLocalTime(user).day() === 5
     }
-  },
-  'CATCH_RALLY': {
+  }),
+  'CATCH_RALLY': assert<Event>({
     title: 'Catch Rally for New Players',
     description: 'Welcome to the game! Catch some Pokémon for extra rewards.',
     encounterHoldItems: ['nugget', 'bigmushroom', 'starpiece'],
@@ -100,8 +99,8 @@ export const Events: EventMap = {
     isActive: (user) => {
       return calculateNetWorth(user) < 10_000
     }
-  },
-  'BREEDING_CLUB': {
+  }),
+  'BREEDING_CLUB': assert<Event>({
     title: 'Breeding Club',
     description: `The Breeding Club is accepting certain Pokémon. Sending one of these Pokémon to the public daycare may increase the likelihood of a shiny!`,
     encounterHoldItems: [],
@@ -114,8 +113,8 @@ export const Events: EventMap = {
       return false
       // return parents.length > 0
     }
-  },
-  'MEWTWO_BIRTHDAY': {
+  }),
+  'MEWTWO_BIRTHDAY': assert<Event>({
     title: 'The Birthday of Mewtwo',
     description: 'On this day, long ago, Mewtwo was born.',
     frequentSpecies: [P.Abra],
@@ -129,8 +128,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 1 && date.date() === 6
     }
-  },
-  'VALENTINES_DAY': {
+  }),
+  'VALENTINES_DAY': assert<Event>({
     title: "Valentine's Day",
     description: 'Today is a day to celebrate with your loved ones: your Pokémon!',
     encounterHoldItems: ['heartscale'],
@@ -141,8 +140,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 1 && date.date() === 14
     }
-  },
-  'POKEMON_DAY': {
+  }),
+  'POKEMON_DAY': assert<Event>({
     title: 'Pokémon Day',
     description: 'Pokémon Red and Green came out on this day in 1996.',
     frequentSpecies: [P.Pikachu],
@@ -153,8 +152,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 1 && date.date() === 27
     }
-  },
-  'ST_PATRICKS': {
+  }),
+  'ST_PATRICKS': assert<Event>({
     title: 'St. Patricks',
     description: 'Are you feeling the luck of the Irish?',
     frequentSpecies: [P.Petilil],
@@ -165,8 +164,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 2 && date.date() === 17
     }
-  },
-  'SPRING': {
+  }),
+  'SPRING': assert<Event>({
     title: 'Spring Equinox',
     description: 'In the northern hemisphere, days will be getting longer and warmer.',
     frequentSpecies: [P.Cherubi],
@@ -177,8 +176,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 2 && date.date() === 21
     }
-  },
-  'APRIL_FOOLS': {
+  }),
+  'APRIL_FOOLS': assert<Event>({
     title: 'April Fools',
     description: 'Trololol',
     frequentSpecies: [],
@@ -189,8 +188,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 3 && date.date() === 1
     }
-  },
-  'EARTH_DAY': {
+  }),
+  'EARTH_DAY': assert<Event>({
     title: 'Earth Day',
     description: 'Today let us celebrate the planet and all it has given us, for life has no Ctrl-Z.',
     frequentSpecies: [P.Corsola],
@@ -201,8 +200,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 3 && date.date() === 22
     }
-  },
-  'STARWARS_DAY': {
+  }),
+  'STARWARS_DAY': assert<Event>({
     title: 'Star Wars Day',
     description: 'May the Fourth be with you.',
     frequentSpecies: [P.Elgyem, P.Beheeyem],
@@ -213,8 +212,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 4 && date.date() === 4
     }
-  },
-  'GOOGLE_IO': {
+  }),
+  'GOOGLE_IO': assert<Event>({
     title: 'Google I/O Developer Conference',
     description: "Learn about the latest news from Google. Keep this tab open, just listen to the audio.",
     frequentSpecies: [],
@@ -225,8 +224,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 4 && date.date() >= 11 && date.date() <= 12
     }
-  },
-  'SUMMER': {
+  }),
+  'SUMMER': assert<Event>({
     title: 'Summer Solstice',
     description: 'In the northern hemisphere, we have reached peak summer.',
     frequentSpecies: [P.Cottonee],
@@ -239,8 +238,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 5 && date.date() === 21
     }
-  },
-  'ICE_CREAM_DAY': {
+  }),
+  'ICE_CREAM_DAY': assert<Event>({
     title: 'National Ice Cream Day',
     description: 'A day to grab a cold treat.',
     frequentSpecies: [P.Vanillite, P.Vanillish, P.Vanilluxe],
@@ -252,8 +251,8 @@ export const Events: EventMap = {
       return date.month() === 6 && date.day() === 0 /* Sunday */
         && date.date() < 21 && date.date() >= 14 /* Third Sunday */
     }
-  },
-  'POTW_ANNIVERSARY': {
+  }),
+  'POTW_ANNIVERSARY': assert<Event>({
     title: 'Pokémon of the Week Anniversary',
     description: 'Several years ago this game started. Wow, how things have changed.',
     frequentSpecies: [],
@@ -267,8 +266,8 @@ export const Events: EventMap = {
       return date.month() === 7 && date.day() === 3 /* August & Wednesday */
         && date.date() < 17 && date.date() >= 10 /* Second Wed */
     }
-  },
-  'YOUTH_DAY': {
+  }),
+  'YOUTH_DAY': assert<Event>({
     title: 'Youth Day',
     description: 'Kids have it easy. Wow I wish I was still a kid so I could play Pokémon instead of working.',
     frequentSpecies: [P.Cleffa, P.Togepi, P.Pichu, P.Igglybuff],
@@ -278,8 +277,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 7 && date.date() === 12
     }
-  },
-  'SOFTWARE_FREEDOM_DAY': {
+  }),
+  'SOFTWARE_FREEDOM_DAY': assert<Event>({
     title: 'Software Freedom Day',
     description: 'What does it mean for software to be free? Free as in beer, or as in speech? Let us celebrate the free software underpinning global infrastructure.',
     frequentSpecies: [P.Porygon],
@@ -289,8 +288,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 8 && date.date() === 15
     }
-  },
-  'PIRATE_DAY': {
+  }),
+  'PIRATE_DAY': assert<Event>({
     title: 'Talk Like a Pirate Day',
     description: 'Arr matey.',
     frequentSpecies: [P.Chatot],
@@ -300,8 +299,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 8 && date.date() === 19
     }
-  },
-  'AUTUMN': {
+  }),
+  'AUTUMN': assert<Event>({
     title: 'Autumn Equinox',
     description: 'In the northern hemisphere days will grow colder and darker.',
     frequentSpecies: [P.Sunkern],
@@ -314,8 +313,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 8 && date.date() === 21
     }
-  },
-  'LOBSTER': {
+  }),
+  'LOBSTER': assert<Event>({
     title: 'National Lobster Day',
     description: 'Time to celebrate our favorite crustaceans.',
     frequentSpecies: [P.Corphish, P.Crawdaunt],
@@ -325,8 +324,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 8 && date.date() === 25
     }
-  },
-  'HALLOWEEN': {
+  }),
+  'HALLOWEEN': assert<Event>({
     title: 'Halloween',
     description: 'On this eve, our connection to the ghost world becomes eerily close.',
     frequentSpecies: [P.Gastly, P.Haunter, P.Gengar],
@@ -339,8 +338,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 9 && date.date() === 31
     }
-  },
-  'THANKSGIVING': {
+  }),
+  'THANKSGIVING': assert<Event>({
     title: 'Thanksgiving',
     description: 'Take a day to be grateful for what you have, and share with those close to you.',
     frequentSpecies: [P.Unfezant],
@@ -351,8 +350,8 @@ export const Events: EventMap = {
       return date.month() === 10 && date.day() === 4
         && date.date() >= 21 && date.date() < 28
     }
-  },
-  'WINTER': {
+  }),
+  'WINTER': assert<Event>({
     title: 'Winter Solstice',
     description: 'We have reached peak Winter.',
     frequentSpecies: [P.Snover],
@@ -362,8 +361,8 @@ export const Events: EventMap = {
       const date = getLocalTime(user)
       return date.month() === 11 && date.date() === 21
     }
-  },
-  'CHRISTMAS': {
+  }),
+  'CHRISTMAS': assert<Event>({
     title: 'Christmas',
     description: 'We have reached peak Winter.',
     frequentSpecies: [P.Delibird],
@@ -374,8 +373,8 @@ export const Events: EventMap = {
       return date.month() === 11 &&
         date.date() >= 23 && date.date() <= 26
     }
-  },
-  'NEW_YEARS_EVE': {
+  }),
+  'NEW_YEARS_EVE': assert<Event>({
     title: "New Year's Eve",
     description: 'Another year over -- The new one just the same.',
     frequentSpecies: [],
@@ -386,5 +385,7 @@ export const Events: EventMap = {
       return date.month() === 11 &&
         date.date() >= 30
     }
-  },
+  }),
 }
+
+export type EventId = keyof typeof Events

@@ -1,11 +1,10 @@
+import { assert } from '@fleker/gents/inferences'
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
 import { LegendaryQuest, requirePotw, requireType } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./type-item"
 import * as P from './type-pokemon'
-
-export type RecipeMap = Record<string, Recipe>
 
 export interface Recipe {
   /** Required items */
@@ -16,8 +15,8 @@ export interface Recipe {
   unlocked: LegendaryQuest
 }
 
-export const Recipes: RecipeMap = {
-  pokeball: {
+export const Recipes = {
+  pokeball: assert<Recipe>({
     input: {
       tumblestone: 1,
       apricorn: 1, 
@@ -26,8 +25,8 @@ export const Recipes: RecipeMap = {
     unlocked: {
       hints: [],
     }
-  },
-  greatball: {
+  }),
+  greatball: assert<Recipe>({
     input: {
       tumblestone: 1,
       apricorn: 1,
@@ -52,8 +51,8 @@ export const Recipes: RecipeMap = {
         msg: 'Catch more in Great Balls.'
       }],
     }
-  },
-  ultraball: {
+  }),
+  ultraball: assert<Recipe>({
     input: {
       tumblestone: 1,
       apricorn: 1,
@@ -78,8 +77,8 @@ export const Recipes: RecipeMap = {
         msg: 'Catch more in Ultra Balls.'
       }],
     }
-  },
-  heavyball: {
+  }),
+  heavyball: assert<Recipe>({
     input: {
       tumblestone: 1,
       blackapricorn: 1,
@@ -94,8 +93,8 @@ export const Recipes: RecipeMap = {
         msg: 'The Heavy Ball is able to catch Pokémon that are quite heavy.'
       }]
     }
-  },
-  lureball: {
+  }),
+  lureball: assert<Recipe>({
     input: {
       tumblestone: 1,
       blueapricorn: 1,
@@ -110,8 +109,8 @@ export const Recipes: RecipeMap = {
         msg: 'The Lure Ball is able to catch Pokémon that are found in the water.'
       }]
     }
-  },
-  friendball: {
+  }),
+  friendball: assert<Recipe>({
     input: {
       tumblestone: 1,
       greenapricorn: 1,
@@ -126,8 +125,8 @@ export const Recipes: RecipeMap = {
         msg: 'The Friend Ball is able to catch Pokémon that will grow more friendly.'
       }]
     }
-  },
-  loveball: {
+  }),
+  loveball: assert<Recipe>({
     input: {
       tumblestone: 1,
       pinkapricorn: 1,
@@ -142,8 +141,8 @@ export const Recipes: RecipeMap = {
         msg: 'The Love Ball is able to catch Pokémon that are lovable.'
       }]
     }
-  },
-  levelball: {
+  }),
+  levelball: assert<Recipe>({
     input: {
       tumblestone: 1,
       redapricorn: 1,
@@ -158,8 +157,8 @@ export const Recipes: RecipeMap = {
         msg: 'The Level Ball is able to catch Pokémon that are low level.'
       }]
     }
-  },
-  fastball: {
+  }),
+  fastball: assert<Recipe>({
     input: {
       tumblestone: 1,
       blueapricorn: 1,
@@ -174,8 +173,8 @@ export const Recipes: RecipeMap = {
         msg: 'The Fast Ball is able to catch Pokémon that gotta go fast.'
       }]
     }
-  },
-  moonball: {
+  }),
+  moonball: assert<Recipe>({
     input: {
       tumblestone: 1,
       yellowapricorn: 1,
@@ -190,8 +189,8 @@ export const Recipes: RecipeMap = {
         msg: 'The Moon Ball is able to catch Pokémon that are connected to the moon.'
       }]
     }
-  },
-  bluepokeblock: {
+  }),
+  bluepokeblock: assert<Recipe>({
     input: {
       wiki: 4,
     },
@@ -205,12 +204,12 @@ export const Recipes: RecipeMap = {
         msg: 'Catch Pokémon from the Hoenn region.'
       }]
     }
-  },
+  }),
   // Red - Tomato
   // Pink - Mago
   // Green - Augauv
   // Yellow - Iapapa
-  featherball: {
+  featherball: assert<Recipe>({
     input: {
       apricorn: 1,
       skytumblestone: 1,
@@ -230,8 +229,8 @@ export const Recipes: RecipeMap = {
         msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
       }]
     }
-  },
-  wingball: {
+  }),
+  wingball: assert<Recipe>({
     input: {
       apricorn: 1,
       skytumblestone: 1,
@@ -252,8 +251,8 @@ export const Recipes: RecipeMap = {
         msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
       }]
     }
-  },
-  jetball: {
+  }),
+  jetball: assert<Recipe>({
     input: {
       apricorn: 1,
       skytumblestone: 1,
@@ -274,8 +273,8 @@ export const Recipes: RecipeMap = {
         msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
       }]
     }
-  },
-  leadenball: {
+  }),
+  leadenball: assert<Recipe>({
     input: {
       apricorn: 1,
       blacktumblestone: 1,
@@ -296,8 +295,8 @@ export const Recipes: RecipeMap = {
         msg: 'Do you know of the great Pokémon that once lived beneath the historic Sinnoh region?'
       }]
     }
-  },
-  gigatonball: {
+  }),
+  gigatonball: assert<Recipe>({
     input: {
       apricorn: 1,
       blacktumblestone: 1,
@@ -318,5 +317,7 @@ export const Recipes: RecipeMap = {
         msg: 'Do you know of the great Pokémon that once lived beneath the historic Sinnoh region?'
       }]
     }
-  },
+  }),
 }
+
+export type RecipeId = keyof typeof Recipes

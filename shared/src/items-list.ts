@@ -1,10 +1,9 @@
-// import { assert } from '@fleker/gents'
+import { assert } from '@fleker/gents/inferences'
 import { BadgeId, Type } from "./pokemon/types"
 import { MoveId, MoveTypeMap } from "./type-move-meta"
 import * as P from './type-pokemon'
 // If I just use the second entry, it uses the key: string
 // and the whole thing is just a string.
-import * as TI from './type-item'
 import { get } from "./pokemon"
 import asLiterals from "./as-literals"
 
@@ -287,6 +286,8 @@ const ITEMS_POKEBALLS = {
   }),
   // 31 (This is the last one that can canonically exist)
 }
+
+export type PokeballId = keyof typeof ITEMS_POKEBALLS;
 
 const ITEMS_TREASURE = {
   tinymushroom: Treasure({
@@ -1055,7 +1056,7 @@ const BERRY_TREASURE2 = (label): Berry => {
   }
 }
 
-const ITEMS_BERRIES: BerryList = {
+const ITEMS_BERRIES = {
   oran: BERRY_SIMPLE('Oran Berry', 'A berry that heals some health in a pinch.'),
   aspear: BERRY_SIMPLE('Aspear Berry', 'A berry that treats freezing when eaten.'),
   cheri: BERRY_SIMPLE('Cheri Berry', 'A berry that treats paralysis when eaten.'),
@@ -1067,20 +1068,20 @@ const ITEMS_BERRIES: BerryList = {
   persim: BERRY_SIMPLE('Persim Berry', 'A berry that treats confusion when eaten.'),
   pomeg: BERRY_FRIENDSHIP('Pomeg Berry'),
   kelpsy: BERRY_FRIENDSHIP('Kelpsy Berry'),
-  sitrus: {
+  sitrus: assert<Berry>({
     label: 'Sitrus Berry', category: 'berry',
     description: 'A berry that heals health in a pinch.',
     buy: 10, sell: 5,
     battle: true, daycare: false,
     growTime: 48, yield: {min: 5, max: 15},
-  },
-  figy: {
+  }),
+  figy: assert<Berry>({
     label: 'Figy Berry', category: 'berry',
     description: 'A berry that can be held which greatly heals in a pinch. However, it will cause confusion.',
     buy: 10, sell: 5,
     battle: true, daycare: false,
     growTime: 36, yield: {min: 3, max: 9},
-  },
+  }),
   chilan: BERRY_TYPE('Chilan Berry', 'Normal'),
   wacan: BERRY_TYPE('Wacan Berry', 'Electric'),
   passho: BERRY_TYPE('Passho Berry', 'Water'),
@@ -1105,30 +1106,30 @@ const ITEMS_BERRIES: BerryList = {
   apicot: BERRY_PINCH('Apicot Berry', 'Special Defense'),
   lansat: BERRY_PINCH('Lansat Berry', 'Critical-Hit Ratio'),
   starf: BERRY_PINCH('Starf Berry', 'Randomly-Picked'),
-  enigma: {
+  enigma: assert<Berry>({
     label: 'Enigma Berry', category: 'berry',
     description: 'A berry that can be held which greatly heals when hit by a Super-Effective move.',
     buy: 0, sell: 8,
     battle: true, daycare: false,
     growTime: 48, yield: {min: 2, max: 4},
-  },
+  }),
   micle: BERRY_PINCH('Micle Berry', 'Randomly-Picked'),
   cutsap: BERRY_PINCH('Custap Berry', 'Priority'),
   roseli: BERRY_TYPE('Roseli Berry', 'Fairy'),
-  jaboca: {
+  jaboca: assert<Berry>({
     label: 'Jaboca Berry', category: 'berry',
     description: 'A berry that will hurt the attacker if they use a physical move.',
     buy: 0, sell: 8,
     battle: true, daycare: false,
     growTime: 48, yield: {min: 2, max: 4},
-  },
-  rowap: {
+  }),
+  rowap: assert<Berry>({
     label: 'Rowap Berry', category: 'berry',
     description: 'A berry that will hurt the attacker if they use a special move.',
     buy: 0, sell: 8,
     battle: true, daycare: false,
     growTime: 48, yield: {min: 2, max: 4},
-  },
+  }),
   belue: BERRY_TREASURE('Belue Berry'),
   bluk: BERRY_TREASURE('Bluk Berry'),
   cornn: BERRY_TREASURE('Cornn Berry'),
@@ -1156,104 +1157,108 @@ const ITEMS_BERRIES: BerryList = {
   hopo: BERRY_TREASURE('Hopo Berry'), // PLA berry
 }
 
+export type BerryId = keyof typeof ITEMS_BERRIES;
+
 const ITEMS_FERTILIZER = {
-  growthmulch: {
+  growthmulch: assert<Item>({
     label: 'Growth Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time and yield',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  dampmulch: {
+  }),
+  dampmulch: assert<Item>({
     label: 'Damp Mulch', category: 'fertilizer',
     description: 'A mulch that increases growth time and yield',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  stablemulch: {
+  }),
+  stablemulch: assert<Item>({
     label: 'Stable Mulch', category: 'fertilizer',
     description: 'A mulch that removes the chance of mutations',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  gooeymulch: {
+  }),
+  gooeymulch: assert<Item>({
     label: 'Gooey Mulch', category: 'fertilizer',
     description: 'A mulch that slightly increases mutation rate and yield',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  amazemulch: {
+  }),
+  amazemulch: assert<Item>({
     label: 'Amaze Mulch', category: 'fertilizer',
     description: 'A mulch that doubles the chance of mutation',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  boostmulch: {
+  }),
+  boostmulch: assert<Item>({
     label: 'Boost Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  richmulch: {
+  }),
+  richmulch: assert<Item>({
     label: 'Rich Mulch', category: 'fertilizer',
     description: 'A mulch that increases yield',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  surprisemulch: {
+  }),
+  surprisemulch: assert<Item>({
     label: 'Surprise Mulch', category: 'fertilizer',
     description: 'A mulch that guarantees mutations',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  honey: {
+  }),
+  honey: assert<Item>({
     label: 'Sweet Honey', category: 'fertilizer',
     description: 'A mulch that triples the chance of mutations',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  apricorncompost: {
+  }),
+  apricorncompost: assert<Item>({
     label: 'Apricorn Compost', category: 'fertilizer',
     description: 'A nutty compost that decreases the time and increases the yield for Apricorns',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  featheredmulch: {
+  }),
+  featheredmulch: assert<Item>({
     label: 'Feathered Mulch', category: 'fertilizer',
     description: 'A mulch that seems to have loose feathers. It increases growth time and yield.',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  classicmulch: {
+  }),
+  classicmulch: assert<Item>({
     label: 'Classic Mulch', category: 'fertilizer',
     description: 'A mulch that smells unpleasant. It decreases growth time.',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  pokesnack: {
+  }),
+  pokesnack: assert<Item>({
     label: 'Poké Snack', category: 'fertilizer',
     description: 'Shreds of food that increase yield slightly.',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  berrymulch: {
+  }),
+  berrymulch: assert<Item>({
     label: 'Berry Mulch', category: 'fertilizer',
     description: 'A mulch made from berries that increases yield slightly.',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  pokebeans: {
+  }),
+  pokebeans: assert<Item>({
     label: 'Beans', category: 'fertilizer',
     description: 'A mulch made of ground-up beans. It decreases growth time.',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
-  curryfertilizer: {
+  }),
+  curryfertilizer: assert<Item>({
     label: 'Curry Fertilizer', category: 'fertilizer',
     description: 'A fertilizer made from the remnants of a Galarian dish. It increases growth yield.',
     buy: 3, sell: 1,
     battle: false, daycare: false,
-  },
+  }),
 }
+
+export type FertilizerId = keyof typeof ITEMS_FERTILIZER;
 
 const ITEMS_BATTLE = {
   blackbelt: HELD_TYPE_ITEM('Black Belt', 'Fighting'),
@@ -2835,6 +2840,8 @@ const ITEMS_MEGA = {
   diancieite: genMegaStone(P.Diancie),
 }
 
+export type MegaStoneId = keyof typeof ITEMS_MEGA;
+
 function Fossil(label: string, description = 'A fossil.'): Item {
   return {
     battle: false, daycare: false,
@@ -2872,9 +2879,11 @@ export const ITEMS = {
   ...ITEMS_FOSSILS,
 };
 
-export type ItemId = TI.ItemId
-// export type ItemId = keyof typeof ITEMS_TMS;
-// export type ItemId = Partial<string> // FIXME Something is wrong with that above. This is a temporary hack.
+// export type ItemId = keyof typeof ITEMS
+// export type TmTrId = (keyof typeof ITEMS_TMS)
+// export type ItemId = keyof typeof ITEMS | (keyof typeof ITEMS_TMS) | (keyof typeof ITEMS_TRS)
+/** A representation of every item. However, TMs and TRs while spelled correctly are overrepresented. */
+export type ItemId = keyof typeof ITEMS | `tm-${MoveId}` | `tr-${MoveId}`
 
 export const BAZAAR_OPEN = 0
 export const BAZAAR_CLOSED = 1
@@ -2886,17 +2895,15 @@ export const currencies = asLiterals(['pokeball', 'heartscale', 'redshard', 'gre
 
 export type Currency = keyof {[K in (typeof currencies)[number]]: string}
 
-export interface Bazaar {
-  [bazaarId: string]: {
-    name: string
-    isOpen: (date: number, items: Record<string, number>) => 0 | 1 | 2
-    maxItems?: number // Max to buy at a time
-    currency: Currency,
-    items: {
-      name: ItemId
-      rate: number
-    }[]
-  }
+interface Bazaar {
+  name: string
+  isOpen: (date: number, items: Record<string, number>) => 0 | 1 | 2
+  maxItems?: number // Max to buy at a time
+  currency: Currency,
+  items: {
+    name: ItemId
+    rate: number
+  }[]
 }
 
 const generalMoveTutors: {name: ItemId, rate: number}[] = [{
@@ -2943,8 +2950,8 @@ const platinumTreasure: ItemId[] = [
   'electirizer', 'dubiousdisc', 'protector', 'magmarizer',
 ]
 
-export const BAZAAR: Bazaar = {
-  moveTutorLance: {
+export const BAZAAR = {
+  moveTutorLance: assert<Bazaar>({
     name: 'Lance, the move expert',
     isOpen: (date) => {
       // Monday
@@ -2952,8 +2959,8 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'redshard',
     items: generalMoveTutors
-  },
-  moveTutorLance2: {
+  }),
+  moveTutorLance2: assert<Bazaar>({
     name: 'Lance, the move expert',
     isOpen: (date) => {
       // Friday
@@ -2961,8 +2968,8 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'yellowshard',
     items: generalMoveTutors
-  },
-  moveTutorSteven: {
+  }),
+  moveTutorSteven: assert<Bazaar>({
     name: 'Steven, the move expert',
     isOpen: (date) => {
       // Tuesday
@@ -2970,8 +2977,8 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'greenshard',
     items: generalMoveTutors
-  },
-  moveTutorCynthia: {
+  }),
+  moveTutorCynthia: assert<Bazaar>({
     name: 'Cynthia, the move expert',
     isOpen: (date) => {
       // Wednesday
@@ -2994,8 +3001,8 @@ export const BAZAAR: Bazaar = {
         rate: 3,
       }
     ]
-  },
-  moveTutorAlder: {
+  }),
+  moveTutorAlder: assert<Bazaar>({
     name: 'Alder, the move expert',
     isOpen: (date) => {
       // Thursday
@@ -3003,8 +3010,8 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'blueshard',
     items: generalMoveTutors
-  },
-  moveTutorHayley: {
+  }),
+  moveTutorHayley: assert<Bazaar>({
     name: 'Hayley, the expert breeder',
     isOpen: (date) => {
       // Wednesday
@@ -3039,8 +3046,8 @@ export const BAZAAR: Bazaar = {
       name: 'tr-Draco Meteor',
       rate: 4,
     }]
-  },
-  apricornDudeKurt: {
+  }),
+  apricornDudeKurt: assert<Bazaar>({
     name: 'Kurt, the expert Poké Ball maker',
     isOpen: (date, items) => {
       const now = new Date(date)
@@ -3089,8 +3096,8 @@ export const BAZAAR: Bazaar = {
       name: 'moonball',
       rate: 4
     }]
-  },
-  bugcatcher: {
+  }),
+  bugcatcher: assert<Bazaar>({
     name: 'Bugcatcher Arnie',
     isOpen: (date, items) => {
       const dow = new Date(date).getUTCDay()
@@ -3112,8 +3119,8 @@ export const BAZAAR: Bazaar = {
       name: 'competitionball',
       rate: 4
     }]
-  },
-  shellcollectorLow: {
+  }),
+  shellcollectorLow: assert<Bazaar>({
     name: 'Low Tide Shell Merchant',
     isOpen: (date) => {
       const hours = new Date(date).getUTCHours()
@@ -3128,8 +3135,8 @@ export const BAZAAR: Bazaar = {
       name: 'shellbell',
       rate: 4
     }]
-  },
-  shellcollectorHigh: {
+  }),
+  shellcollectorHigh: assert<Bazaar>({
     name: 'High Tide Shell Merchant',
     isOpen: (date) => {
       const hours = new Date(date).getUTCHours()
@@ -3144,8 +3151,8 @@ export const BAZAAR: Bazaar = {
       name: 'shellbell',
       rate: 4
     }]
-  },
-  vitaminClerk: {
+  }),
+  vitaminClerk: assert<Bazaar>({
     name: 'Vitamin Clerk',
     isOpen: (date, items) => {
       const hours = new Date(date).getUTCHours()
@@ -3170,8 +3177,8 @@ export const BAZAAR: Bazaar = {
       name: 'iron',
       rate: 3,
     }]
-  },
-  incenseClerk: {
+  }),
+  incenseClerk: assert<Bazaar>({
     name: 'Pokémon Breeder Isaac',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
@@ -3201,8 +3208,8 @@ export const BAZAAR: Bazaar = {
       name: 'seaincense',
       rate: 15,
     }]
-  },
-  incenseClerkDppt: {
+  }),
+  incenseClerkDppt: assert<Bazaar>({
     name: 'Pokémon Breeder Amber',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
@@ -3250,8 +3257,8 @@ export const BAZAAR: Bazaar = {
       name: 'waveincense',
       rate: 20,
     }]
-  },
-  platinumTreasureHunter: {
+  }),
+  platinumTreasureHunter: assert<Bazaar>({
     name: 'Platinum Treasure Hunter',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
@@ -3280,8 +3287,8 @@ export const BAZAAR: Bazaar = {
         rate: 4,
       }]
     })()
-  },
-  platinumGhost: {
+  }),
+  platinumGhost: assert<Bazaar>({
     name: 'Appliance Guy',
     isOpen: (date, items) => {
       if (items.brokenfan >= 1 &&
@@ -3316,8 +3323,8 @@ export const BAZAAR: Bazaar = {
       name: 'brokenwasher',
       rate: 4,
     }]
-  },
-  platinumGardener: {
+  }),
+  platinumGardener: assert<Bazaar>({
     name: 'Floaroma Gardener',
     isOpen: (_, items) => {
       if (items.gracidea >= 1) {
@@ -3331,8 +3338,8 @@ export const BAZAAR: Bazaar = {
       name: 'gracidea',
       rate: 4,
     }]
-  },
-  platinumDistortion: {
+  }),
+  platinumDistortion: assert<Bazaar>({
     name: 'Dark Trinity',
     isOpen: (_, items) => {
       if (items.griseousorb >= 1) {
@@ -3346,8 +3353,8 @@ export const BAZAAR: Bazaar = {
       name: 'griseousorb',
       rate: 4,
     }]
-  },
-  ruinManiac1: {
+  }),
+  ruinManiac1: assert<Bazaar>({
     name: 'Ruin Fan',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3364,8 +3371,8 @@ export const BAZAAR: Bazaar = {
       name: 'tm-Relic Song',
       rate: 15,
     }],
-  },
-  ruinManiac2: {
+  }),
+  ruinManiac2: assert<Bazaar>({
     name: 'Ruin Fan',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3382,8 +3389,8 @@ export const BAZAAR: Bazaar = {
       name: 'tm-Relic Song',
       rate: 5,
     }],
-  },
-  ruinManiac3: {
+  }),
+  ruinManiac3: assert<Bazaar>({
     name: 'Ruin Fan',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3400,8 +3407,8 @@ export const BAZAAR: Bazaar = {
       name: 'tm-Relic Song',
       rate: 3,
     }],
-  },
-  unovanMonk: {
+  }),
+  unovanMonk: assert<Bazaar>({
     name: 'Unovan Monk',
     isOpen: (_, items) => {
       if (items["tm-Secret Sword"] >= 1) return BAZAAR_SOLDOUT
@@ -3413,8 +3420,8 @@ export const BAZAAR: Bazaar = {
       name: 'tm-Secret Sword',
       rate: 5
     }]
-  },
-  plasmaScientist1: {
+  }),
+  plasmaScientist1: assert<Bazaar>({
     name: 'Plasma Researcher Colress',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3431,8 +3438,8 @@ export const BAZAAR: Bazaar = {
       name: 'burndrive',
       rate: 4
     }]
-  },
-  plasmaScientist2: {
+  }),
+  plasmaScientist2: assert<Bazaar>({
     name: 'Plasma Researcher Colress',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3449,8 +3456,8 @@ export const BAZAAR: Bazaar = {
       name: 'dousedrive',
       rate: 4
     }]
-  },
-  plasmaScientist3: {
+  }),
+  plasmaScientist3: assert<Bazaar>({
     name: 'Plasma Researcher Colress',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3467,8 +3474,8 @@ export const BAZAAR: Bazaar = {
       name: 'shockdrive',
       rate: 4
     }]
-  },
-  plasmaScientist4: {
+  }),
+  plasmaScientist4: assert<Bazaar>({
     name: 'Plasma Researcher Colress',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3485,8 +3492,8 @@ export const BAZAAR: Bazaar = {
       name: 'chilldrive',
       rate: 4
     }]
-  },
-  hoennFloutist: {
+  }),
+  hoennFloutist: assert<Bazaar>({
     name: 'Hoenn GlassWorks',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3517,8 +3524,8 @@ export const BAZAAR: Bazaar = {
       name: 'blackflute',
       rate: 100,
     }]
-  },
-  beautysalon: {
+  }),
+  beautysalon: assert<Bazaar>({
     name: 'Lumiose Salon',
     isOpen: (date) => {
       const timestamp = new Date(date)
@@ -3564,5 +3571,7 @@ export const BAZAAR: Bazaar = {
       name: 'trimkabuki',
       rate: 5,
     }]
-  }
+  })
 }
+
+export type BazaarId = keyof typeof BAZAAR

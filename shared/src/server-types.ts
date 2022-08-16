@@ -1,15 +1,14 @@
 /* eslint-disable @typescript-eslint/no-namespace */
-import { PokemonId, Type } from "./pokemon/types"
+import { PokemonId } from "./pokemon/types"
 import { BerryId, FertilizerId, ItemId, LureId, PokeballId } from "./type-item"
-import { Location, RegionType, TerrainType, WeatherType } from "./locations-list"
+import { Location, TerrainType, WeatherType } from "./locations-list"
 import { BadgeId } from './pokemon/types';
 import { Tier } from "./battle-tiers"
-import { LocationId } from "./type-location";
+import { LocationId } from "./locations-list";
 import { TPokemon } from "./badge-inflate";
 import { MoveId } from "./type-move-meta";
-import { RecipeId } from "./type-recipes";
-import { VoyageId } from "./type-voyages";
-import { Leg } from "./voyages";
+import { RecipeId } from "./crafting";
+import { Leg, VoyageId } from "./voyages";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -222,7 +221,11 @@ export namespace Users {
      * have any more than 64 labels.
      */
      customTags?: string[]
-     voyagesCompleted?: number
+    /**
+     * Map of voyages user is in, <VoyageId, DB key>.
+     */
+    voyagesActive?: Record<string, string>
+    voyagesCompleted?: number
   }
 }
 
@@ -230,7 +233,8 @@ export type NotificationType =
   'GTS_COMPLETE' |
   'RAID_RESET' |
   'RAID_COMPLETE' |
-  'RAID_EXPIRE'
+  'RAID_EXPIRE' |
+  'VOYAGE_COMPLETE'
 
 export interface Notification {
   msg: string
@@ -723,6 +727,25 @@ export namespace F {
     export interface Res {
       location: LocationId
       globe: Location
+    }
+  }
+
+  export namespace UserPokedex {
+    // eslint-disable-next-line @typescript-eslint/no-empty-interface
+    export interface Req {}
+
+    export interface Res {
+      kanto: number[]
+      johto: number[]
+      hoenn: number[]
+      sinnoh: number[]
+      unova: number[]
+      kalos: number[]
+      alola: number[]
+      lost: number[]
+      charmsAdded: string[]
+      charmsRemoved: string[]
+      debug: any 
     }
   }
 

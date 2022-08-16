@@ -1,6 +1,0 @@
-const {Voyages} = require('../../functions/lib/shared/src/voyages')
-
-const validVoyages = Object.keys(Voyages)
-
-console.log(`export type VoyageId =`)
-console.log(' ', validVoyages.map(item => `'${item}'`).join(' |\n  '))
