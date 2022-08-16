@@ -433,10 +433,10 @@ export const ColressMchn: LegendaryQuest = {
       P.Ferroseed, P.Klink
     ]),
     msg: 'Have you heard the legends of a Unovan named "N"? He is said to have befriended many Pokémon.',
-  }, /*{
+  }, {
     completed: requirePotw(P.Crustle),
     msg: 'You are sent to find a renowned scientist, but a Crustle is blocking your path.'
-  }, */{
+  }, {
     completed: (r) => r.battleStadiumRecord[1] >= 151,
     msg: 'A scientist named Colress wishes to challenge you to battle. Do you have a good battle record?'
   }, {
@@ -460,6 +460,9 @@ export const FriendSafari: LegendaryQuest = {
   }, {
     completed: (r) => { return requirePotw([...FriendSafariMap[r.id.substring(0, 1)]])(r) },
     msg: 'Have you visited the Friend Safari from Kalos? There are some Pokémon you will find there.'
+  }, {
+    completed: (r) => r.friendSafari?.length > 0,
+    msg: 'Make some friends. Try trading with them.'
   }]
 }
 

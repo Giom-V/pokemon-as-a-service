@@ -1181,7 +1181,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
 }, {
   badge: 'friend-safari',
   title: 'Best Friend Safari',
-  condition: (r) => r.friendSafari.split('').length,
+  condition: (r) => (r.friendSafari ?? '').split('').length,
   hints: [{
     description: 'Make 10 safari friends.',
     count: 10,
