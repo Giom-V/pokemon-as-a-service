@@ -7,20 +7,23 @@ import { Doc, Voyages, State, Leg, getScore, Voyage, LegendaryBossConditions } f
 import { toRequirements } from './users'
 import { getLocation } from './location'
 import { SHINY_CHARM } from '../../shared/src/quests'
-import { getAllPokemon, inflate } from '../../shared/src/badge-inflate'
+import {  inflate } from '../../shared/src/badge-inflate'
 import { isAdmin, shinyRate } from './game-config'
-import { addPokemon, awardItem, hasItem, hasPokemonFuzzy } from './users.utils'
+import { addPokemon, awardItem, hasPokemonFuzzy } from './users.utils'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types'
 import { Badge } from '../../shared/src/badge3'
-import { ItemId, PokeballId } from '../../shared/src/type-item'
-import { ITEMS } from '../../shared/src/items-list'
+import { ItemId, PokeballId } from '../../shared/src/items-list'
 import randomItem from '../../shared/src/random-item'
 import { Globe, WeatherType } from '../../shared/src/locations-list'
 import { randomVariant } from '../../shared/src/farming'
 import { get } from '../../shared/src/pokemon'
+import { sendNotification } from './notifications'
+import { pkmn } from '../../shared/src/sprites'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
+
+const MAX_VOYAGES = 1 // While we're in testing
 
 export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!
@@ -64,6 +67,7 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
       playerList: [uid],
       legs: [Leg.ITEM, Leg.ITEM, Leg.ITEM], // Host must select legs
       created: Date.now(),
+      started: -1,
       state: State.CREATED,
       prizes: [], // None yet
     }
@@ -187,6 +191,10 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
     
     const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(data.voyageId)._raw)
     const voyage = voyageDoc.data()
+    if (voyage.state !== State.CREATED) {
+      throw new functions.https.HttpsError('out-of-range',
+        'The voyage is already happening!')
+    }
     // Verify user can join this voyage.
     // 1. Verify the user can create this voyage.
     const selectedVoyage = Voyages[voyage.vid]
@@ -217,6 +225,8 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
           timestampLastUpdated: Date.now()
         })
 
+        // TODO Remove for user
+
         if (voyage.players![uid]) {
           return 'ok'
         } else {
@@ -236,19 +246,20 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
           ready: data.ready, ldap: user.ldap,
         }
 
-        // FIXME have a way for user to track active voyages
-        //   and for server to only allow X active voyages at a time.
-        let {raidActive} = user
-        if (!raidActive) {
-          raidActive = {}
+        let {voyagesActive} = user
+        if (!voyagesActive) {
+          voyagesActive = {}
         }
-        // raidActive[raidId] = {
-        //   boss: raid.boss as BadgeId,
-        //   rating: raid.rating,
-        //   reason: 'Joined this raid',
-        // }
+        if (voyagesActive[voyage.vid] && voyagesActive[voyage.vid] !== data.voyageId) {
+          throw new functions.https.HttpsError('failed-precondition',
+            'You already have a voyage scheduled here.')
+        }
+        if (Object.keys(voyagesActive).length > MAX_VOYAGES) {
+          throw new functions.https.HttpsError('out-of-range',
+            `You are already in ${Object.keys(voyagesActive).length} voyages`)
+        }
 
-        t.update(userDoc.ref, {raidActive})
+        t.update(userDoc.ref, {voyagesActive})
         t.update(voyageDoc.ref, {
           'players': voyage.players,
           playerList: Object.keys(voyage.players!),
@@ -291,17 +302,14 @@ export const voyage_path = functions.https.onCall(async (data: F.VoyagePath.Req,
     if (data.legs.length > 3) {
       throw new functions.https.HttpsError('out-of-range', `Incorrect legs: ${data.legs.length}`)
     }
-    let selectedRare = false
     for (let i = 0; i < data.legs.length; i++) {
       if (data.legs[i] === Leg.RARE_ITEM && i !== 0) {
-        throw new functions.https.HttpsError('failed-precondition', `You cannot do rare at ${i}`)
+        throw new functions.https.HttpsError('failed-precondition',
+          `You cannot do rare at ${i}`)
       }
-      if (selectedRare && data.legs.length > 2) {
-        // You can only have two slots
-        throw new functions.https.HttpsError('failed-precondition', `You cannot do leg at ${i}`)
-      }
-      if (data.legs[i] === Leg.RARE_ITEM) {
-        selectedRare = true
+      if (data.legs[i] === Leg.RARE_ITEM && data.legs[i + 1] !== 0) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You cannot do ${data.legs[i + 1]} at ${i + 1}`)
       }
     }
 
@@ -329,7 +337,7 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
       prizes.push(randomItem(voyageDb.rareitems[bucket]))
     }
   } else if (leg === Leg.POKEMON) {
-    // 1 pulls from the Pokemon pool
+    // 1 pull from the Pokemon pool
     const pool = [...voyageDb.pokemon[bucket]]
     pool.push(...voyageDb.weatherPokemon[weather])
     caught.push(randomItem(pool))
@@ -343,22 +351,12 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
 }
 
 /** Executable to run a voyage to completion */
-async function runVoyage(data: F.VoyageStart.Req, userId: string): Promise<F.VoyageStart.Res> {
+async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
   return await db.runTransaction(async t => {
-    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(data.voyageId)._raw)
+    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(voyageId)._raw)
     const voyage = voyageDoc.data()
-
-    if (voyage.host !== userId) {
-      throw new functions.https.HttpsError('permission-denied', 'You cannot do this.')
-    }
-
     const hostDoc = await t.get<Users.Doc>(db.collection('users').doc(voyage.host)._raw)
     const host = hostDoc.data()
-
-    // Start our voyage
-    t.update(voyageDoc.ref, {
-      state: State.STARTED
-    })
 
     // Calculate voyage bucket
     const party = Object.values(voyage.players).map(player => player.species)
@@ -370,7 +368,7 @@ async function runVoyage(data: F.VoyageStart.Req, userId: string): Promise<F.Voy
       if (voyageScore < voyageDb.buckets[3]) return 2
       return 3 // Max
     })()
-    console.log(`Voyage ${data.voyageId} gets bucket ${bucket} with score ${voyageScore} for party ${party}`)
+    console.log(`Voyage ${voyageId} gets bucket ${bucket} with score ${voyageScore} for party ${party}`)
 
     // Execute every leg
     for (let i = 0; i < voyage.legs.length; i++) {
@@ -395,7 +393,7 @@ async function runVoyage(data: F.VoyageStart.Req, userId: string): Promise<F.Voy
         caught: [...caught],
       })
     }
-    console.log(`Voyage ${data.voyageId} - All prizes: ${voyage.prizes.join(', ')}`)
+    console.log(`Voyage ${voyageId} - All prizes: ${voyage.prizes.join(', ')}`)
 
 
     // Create a raid at the end
@@ -451,23 +449,74 @@ async function runVoyage(data: F.VoyageStart.Req, userId: string): Promise<F.Voy
       shinyCharm: voyage.shinyCharm,
       log: '',
     })
-    console.log(`Voyage ${data.voyageId} - VS ${boss} at ${raidDoc.id}`)
+    console.log(`Voyage ${voyageId} - VS ${boss} at ${raidDoc.id}`)
     voyage.raidId = raidDoc.id
 
     // Update our voyage
     voyage.state = State.COMPLETE
+    voyage.claimList = voyage.playerList // Everyone needs to claim.
     t.update(voyageDoc.ref, voyage)
 
-    return data.voyageId
+    for (const [key, player] of Object.entries(voyage.players)) {
+      const playerDoc = await db.collection('users').doc(key).get<Users.Doc>()
+      const playerData = playerDoc.data()
+      sendNotification(playerData, {
+        title: `Your ${new Badge(player.species).toLabel()} returned from the ${voyageDb.label} Voyage!`,
+        body: `They have found a number of rewards for you. Visit the page to claim them.`,
+        category: 'VOYAGE_COMPLETE',
+        icon: pkmn(new Badge(player.species).toSprite()),
+        link: `/multiplayer/voyages?${voyageId}`
+      })
+    }
+
+    return voyageId
   })
 }
 
 /** Runs the voyage from beginning to end. This might not be user-callable, but a cron instead. */
 export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Req, context): Promise<F.VoyageStart.Res> => {
-  return await runVoyage(data, context.auth!.uid)
+  return await db.runTransaction(async t => {
+    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(data.voyageId)._raw)
+    const voyage = voyageDoc.data()
+
+    if (voyage.host !== context.auth!.uid) {
+      throw new functions.https.HttpsError('permission-denied', 'You cannot do this.')
+    }
+
+    if (voyage.state !== State.CREATED) {
+      throw new functions.https.HttpsError('out-of-range',
+        'Your voyage has already started')
+    }
+
+    // Start our voyage
+    t.update<Doc>(voyageDoc.ref, {
+      started: Date.now(),
+      state: State.STARTED,
+    })
+
+    return data.voyageId
+  })
 })
 
-/** Prizes need to be manually claimed to avoid txn issues */
+export const voyage_completion_cron = functions.pubsub.schedule('').onRun(async _ => {
+  const startMin = Date.now() - 1000 * 60 * 60 * 24 // 1 day
+  const voyagesToComplete = await db.collection('voyages')
+    .where('started', '>', 0)
+    .where('started', '<', startMin)
+    .where('state', '==', 1) /* Started */
+    .get<Doc>()
+  
+  console.log(`Found ${voyagesToComplete.docs.length} voyages to complete`)
+  for (const voyage of voyagesToComplete.docs) {
+    await runVoyage(voyage.id)
+  }
+  console.log(`Finished running ${voyagesToComplete.docs.length} voyages`)
+})
+
+/**
+ * Prizes need to be manually claimed to avoid txn issues.
+ * Also, players need to prep for the raid anyway.
+ */
 export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Req, context): Promise<F.VoyageClaim.Res> => {
   const userId = context.auth!.uid
   const {voyageId} = data
@@ -478,6 +527,38 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
 
     const voyageDoc = await db.collection('voyages').doc(voyageId).get<Doc>()
     const voyage = voyageDoc.data()
+
+    if (voyage.state !== State.COMPLETE) {
+      throw new functions.https.HttpsError('out-of-range',
+        'The voyage is not done yet!')
+    }
+
+    if (!voyage.claimList) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'There is nothing to be claimed.')
+    }
+
+    if (!user.voyagesActive) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'User has no active voyages')
+    }
+
+    if (!user.voyagesActive[voyage.vid]) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'User has no active voyages of this kind')
+    }
+
+    if (user.voyagesActive[voyage.vid] !== voyageId) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'User has no active voyages of this ID')
+    }
+
+    const claimIndex = voyage.claimList.indexOf(userId)
+    if (claimIndex < 0) {
+      throw new functions.https.HttpsError('out-of-range',
+        'You have already claimed prizes here, or were never on this voyage!')
+    }
+    voyage.claimList.splice(claimIndex, 1) // Remove user
 
     voyage.prizes.forEach(prize => {
       prize.items.forEach(item => {
@@ -494,15 +575,18 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
       user.voyagesCompleted = 1
     }
 
+    delete user.voyagesActive[voyage.vid]
     t.update<Users.Doc>(userDoc.ref, {
       voyagesCompleted: user.voyagesCompleted,
+      voyagesActive: user.voyagesActive,
       pokemon: user.pokemon,
       items: user.items,
+    })
+
+    t.update<Doc>(voyageDoc.ref, {
+      claimList: voyage.claimList,
     })
 
     return voyageId
   })
 })
-
-/** Clears out one or multiple voyages from player doc. Currently unused. */
-export const voyage_clear = functions.https.onCall(async (data, context) => {})

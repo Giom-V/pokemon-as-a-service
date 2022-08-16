@@ -1,4 +1,4 @@
-button sprite-item, h2 sprite-item {
+button sprite-item, p sprite-item {
   vertical-align: middle;
 }
 
@@ -6,6 +6,27 @@ table.legs td {
   text-align: center;
 }
 
+table.legs mat-icon {
+  vertical-align: bottom;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
 button[mat-icon-button] {
   color: var(--app-text-color);
+}
+
+@media (min-width: 800px) {
+  table.legs {
+    width: 100%;
+  }
+
+  table.legs td {
+    width: 25%;
+  }
+
+  table.legs mat-icon {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }

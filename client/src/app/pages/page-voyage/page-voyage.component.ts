@@ -1,15 +1,27 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import getQuestArgs from 'src/app/to-requirements';
-import { getAllPokemon } from '../../../../../shared/src/badge-inflate';
 import { Badge } from '../../../../../shared/src/badge3';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
-import { Globe } from '../../../../../shared/src/locations-list';
+import { ObjectEntries } from '../../../../../shared/src/object-entries';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Users, F } from '../../../../../shared/src/server-types';
-import { VoyageId } from '../../../../../shared/src/type-voyages';
-import { Doc, Voyage, Voyages } from '../../../../../shared/src/voyages';
+import { Doc, Voyage, Voyages, VoyageId, Leg } from '../../../../../shared/src/voyages';
+
+interface Participant {
+  key: string
+  ldap?: string
+  ready: boolean
+  species: PokemonId
+  mine?: boolean
+}
+
+interface VoyageEntry extends Voyage {
+  key: string
+}
 
 @Component({
   selector: 'app-page-voyage',
@@ -20,7 +32,8 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   @ViewChild('create') create?: ElementRef
   @ViewChild('expect') expect?: ElementRef
   @ViewChild('error') error?: ElementRef
-  availableVoyages: Voyage[] = []
+  @ViewChild('pokemon') pokemon?: PokemonDialogComponent
+  availableVoyages: VoyageEntry[] = []
   unavailableVoyages: Voyage[] = []
   reasons: Partial<Record<VoyageId, string>> = {}
   errorMsg: string = ''
@@ -31,12 +44,17 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   voyage?: Voyage
   selectedVoyage?: Voyage
   voyageDoc?: Doc
+  playerArray?: Participant[]
   exec = {
+    claim: false,
     confirmCreation: false,
+    select: false,
+    startVoyage: false,
   }
+  playerIsReady = false
 
   constructor(
-    private firebase: FirebaseService,
+    readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,
     private locations: LocationService,
   ) { }
@@ -114,6 +132,27 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     return [...s]
   }
 
+  get battleInfo() {
+    if (!this.pokemon) return ''
+    let out: string[] = []
+    this.pokemon._selection.forEach((p, i) => {
+      let res = new Badge(p.species).toLabel()!
+      out.push(res)
+    })
+    return out
+  }
+
+  get voyagesActive() {
+    if (!this.user) return {}
+    return this.user.voyagesActive ?? {}
+  }
+
+  get toClaim() {
+    if (!this.voyageDoc) return false
+    if (!this.user) return false
+    return this.voyageDoc.claimList.includes(this.firebase.getUid())
+  }
+
   ngOnInit(): void {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (!user) return
@@ -124,7 +163,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
       Object.entries(Voyages).forEach(([key, value]) => {
         const available = this.isAvailable(value, args)
         if (available === true) {
-          this.availableVoyages.push(value)
+          this.availableVoyages.push({...value, key})
         } else {
           this.unavailableVoyages.push(value)
           this.reasons[value.label] = available // Returns unlock msg 
@@ -152,6 +191,12 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
       }
       this.voyageDoc = doc.data() as Doc
       this.voyage = Voyages[this.voyageDoc.vid]
+      this.playerArray = ObjectEntries(this.voyageDoc.players).map(([key, player]) => ({
+        ...player,
+        key,
+        species: player.species.startsWith('potw-') ?
+          Badge.fromLegacy(player.species) : new Badge(player.species),
+      }))
     }))
   }
 
@@ -189,6 +234,10 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
 
   updatePath(legIndex: number, legType: number) {
     this.voyageDoc.legs[legIndex] = legType
+    if (legType === Leg.RARE_ITEM) {
+      // Disable the second leg.
+      this.voyageDoc.legs[1] = Leg.NOTHING
+    }
     window.requestAnimationFrame(async () => {
       try {
         await this.firebase.exec<F.VoyagePath.Req, F.VoyagePath.Res>('voyage_path', {
@@ -211,6 +260,56 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
         })
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
+      }
+    })
+  }
+
+  select() {
+    this.exec.select = true
+    if (!this.playerIsReady) {
+      this.playerIsReady = window.confirm('Are you ready for this voyage?')
+    }
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.VoyageSelect.Req, F.VoyageSelect.Res>('voyage_select', {
+          voyageId: this.voyageId,
+          ready: this.playerIsReady,
+          species: this.pokemon._selection[0].species
+        })
+      } catch (e) {
+        this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.exec.select = false
+      }
+    })
+  }
+
+  startVoyage() {
+    this.exec.startVoyage = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.VoyageStart.Req, F.VoyageStart.Res>('voyage_start', {
+          voyageId: this.voyageId,
+        })
+      } catch (e) {
+        this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.exec.startVoyage = false
+      }
+    })
+  }
+
+  claim() {
+    this.exec.claim = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.VoyageClaim.Req, F.VoyageClaim.Res>('voyage_claim', {
+          voyageId: this.voyageId,
+        })
+      } catch (e) {
+        this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.exec.claim = false
       }
     })
   }

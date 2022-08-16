@@ -6,6 +6,16 @@
 </collapsible-card>
 
 <mat-card *ngIf="!inVoyage">
+  <strong *ngIf="voyagesActive">Active Voyages</strong>
+  <ul>
+    <p *ngFor="let voyage of availableVoyages">
+      <a *ngIf="voyagesActive[voyage.key]" href="/multiplayer/voyages?{{voyagesActive[voyage.key]}}">
+        <sprite-item item="{{voyage.rareitems[0][0]}}"></sprite-item>
+        {{voyage.label}}
+      </a>
+    </p>
+  </ul>
+
   <h2>Start a new voyage</h2>
   <strong>Eligible Voyages</strong>
   <br>
@@ -32,11 +42,11 @@
   There is no voyage at this ID.
 </mat-card>
 
-<mat-card *ngIf="inVoyage && !voyageBadId">
-  <h2>
+<collapsible-card *ngIf="inVoyage && !voyageBadId">
+  <p title>
     <sprite-item item="{{voyage?.rareitems[0][0]}}"></sprite-item>
     {{voyage?.label}}
-  </h2>
+  </p>
   <span>{{voyage?.description}}</span>
   <br><br><br>
 
@@ -49,15 +59,23 @@
   <strong>Key Stat:&nbsp;</strong>
   <span>{{voyage?.scoreStat.toUpperCase()}}</span>
   <br>
-
-  <span>The forecast is currently calling for <strong>{{voyageDoc?.weather}}</strong>.</span>
-  <br><br>
-
   <div>
     <button mat-button (click)="expectDialog()">
       What can I expect?
     </button>
   </div>
+</collapsible-card>
+
+<!-- Creation phase -->
+<collapsible-card *ngIf="inVoyage && voyageDoc?.state === 0">
+  <span title>Itinerary</span>
+
+  <span>The forecast is currently calling for <strong>{{voyageDoc?.weather}}</strong>.</span>
+  <br>
+  <a href="/multiplayer/voyages">Return to list</a>
+  <br><br>
+
+  <!-- TODO: Share with teammates -->
 
   <div *ngIf="!playerInVoyage">
     <button mat-button (click)="joinVoyage()">
@@ -65,15 +83,56 @@
     </button>
   </div>
 
+  <p *ngIf="playerInVoyage">
+    You have selected:
+    <span *ngFor="let item of playerArray">
+      <span *ngIf="item.key === this.firebase.getUid()">
+        <sprite-pokemon class="small" badge="{{item.species}}"></sprite-pokemon>
+      </span>
+    </span>
+  </p>
+
+  <br>
+  <table>
+    <tr *ngFor="let item of playerArray">
+      <td>
+        <span *ngIf="item.ready">✔️</span>
+      </td>
+      <td>
+        <small class="uppercase">{{item.ldap}}@</small>
+      </td>
+      <td>
+        <sprite-pokemon badge="{{item.species}}" [dialog]="true"></sprite-pokemon>
+      </td>
+    </tr>
+  </table>
+  <br>
+
   <div *ngIf="playerInVoyage">
-    <!-- Selection logic -->
+    <span>Species Clause is <b>ON</b></span>
+    <pokemon-dialog #pokemon></pokemon-dialog>
+    <li *ngFor="let info of battleInfo">
+      {{info}}
+    </li>
+    <mat-slide-toggle id="ready" [(ngModel)]="playerIsReady">
+      Ready
+    </mat-slide-toggle>
+    <br>
+    <button mat-button raised id="voyage-select" (click)="select()" [disabled]="exec.select">
+      Select
+    </button>
+    <br>
   </div>
 
-  <!-- TODO: See all players involved here. -->
 
   <!-- Host can control legs -->
   <div>
-    <span *ngIf="isHost">The host is able to control the path everyone travels on.</span>
+    <span *ngIf="!isHost">
+      The host is able to control the path everyone travels on.
+    </span>
+    <span *ngIf="isHost">
+      <strong>You</strong> are able to control the path everyone travels on.
+    </span>
     <table class="legs">
       <tr>
         <td *ngIf="voyageDoc.legs[0] === 1">
@@ -165,11 +224,152 @@
     </table>
   </div>
 
-</mat-card>
+  <button mat-button *ngIf="isHost" (click)="startVoyage()" [disabled]="exec.startVoyage">
+    Let's go!
+  </button>
+</collapsible-card>
+
+<!-- Started -->
+<collapsible-card *ngIf="inVoyage && voyageDoc?.state === 1">
+  <span title>Itinerary</span>
+
+  <span>The current forecast is <strong>{{voyageDoc?.weather}}</strong>.</span>
+  <br>
+  <span>Your Pokémon will return within the day.</span>
+  <br>
+  <a href="/multiplayer/voyages">Return to list</a>
+  <br><br>
+
+  <p *ngIf="playerInVoyage">
+    You have selected:
+    <span *ngFor="let item of playerArray">
+      <span *ngIf="item.key === this.firebase.getUid()">
+        <sprite-pokemon class="small" badge="{{item.species}}"></sprite-pokemon>
+      </span>
+    </span>
+  </p>
+
+  <br>
+  <table>
+    <tr *ngFor="let item of playerArray">
+      <td>
+        <span *ngIf="item.ready">✔️</span>
+      </td>
+      <td>
+        <small class="uppercase">{{item.ldap}}@</small>
+      </td>
+      <td>
+        <sprite-pokemon badge="{{item.species}}" [dialog]="true"></sprite-pokemon>
+      </td>
+    </tr>
+  </table>
+  <br>
+
+  <table class="legs">
+    <tr>
+      <td *ngIf="voyageDoc.legs[0] === 1">
+        <strong>Find Items</strong>
+        <mat-icon *ngIf="voyageDoc.legs[1] === 1">east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[1] === 3">south_east</mat-icon>
+      </td>
+      <td *ngIf="voyageDoc.legs[0] !== 1">
+        <button mat-icon-button disabled="true">
+          Find Items
+        </button>
+      </td>
+
+      <td *ngIf="voyageDoc.legs[1] === 1">
+        <strong>Find Items</strong>
+        <mat-icon *ngIf="voyageDoc.legs[2] === 1">east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[2] === 3">south_east</mat-icon>
+      </td>
+      <td *ngIf="voyageDoc.legs[1] !== 1">
+        <button mat-icon-button disabled="true">
+          Find Items
+        </button>
+      </td>
+
+      <td *ngIf="voyageDoc.legs[2] === 1">
+        <strong>Find Items</strong>
+        <mat-icon>south_east</mat-icon>
+      </td>
+      <td *ngIf="voyageDoc.legs[2] !== 1">
+        <button mat-icon-button disabled="true">
+          Find Items
+        </button>
+      </td>
+
+      <td></td>
+    </tr>
+    <tr>
+      <td *ngIf="voyageDoc.legs[0] === 3">
+        <strong>Catch Pokémon</strong>
+        <mat-icon *ngIf="voyageDoc.legs[1] === 3">east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[1] === 1">north_east</mat-icon>
+      </td>
+      <td *ngIf="voyageDoc.legs[0] !== 3">
+        <button mat-icon-button disabled="true">
+          Catch Pokémon
+        </button>
+      </td>
+
+      <td *ngIf="voyageDoc.legs[1] === 3">
+        <strong>Catch Pokémon</strong>
+        <mat-icon *ngIf="voyageDoc.legs[2] === 3">east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[2] === 1">north_east</mat-icon>
+      </td>
+      <td *ngIf="voyageDoc.legs[1] !== 3">
+        <button mat-icon-button disabled="true">
+          Catch Pokémon
+        </button>
+      </td>
+
+      <td *ngIf="voyageDoc.legs[2] === 3">
+        <strong>Catch Pokémon</strong>
+        <mat-icon>east</mat-icon>
+      </td>
+      <td *ngIf="voyageDoc.legs[2] !== 3">
+        <button mat-icon-button disabled="true">
+          Catch Pokémon
+        </button>
+      </td>
+
+      <td>
+        <strong>Raid Battle</strong>
+      </td>
+    </tr>
+    <tr>
+      <td *ngIf="voyageDoc.legs[0] === 2">
+        <strong>Discover Rare Items</strong>
+        <mat-icon>north_east</mat-icon>
+      </td>
+      <td *ngIf="voyageDoc.legs[0] !== 2">
+        <button mat-icon-button disabled="true">
+          Discover Rare Items
+        </button>
+      </td>
+
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </table>
+</collapsible-card> 
 
 <!-- Voyage completed -->
 <mat-card *ngIf="voyageDoc?.state === 3">
   <!-- TODO: Results & animations -->
+
+  <a href="/multiplayer/raids?{{voyageDoc.raidId}}">
+    A raid battle has been discovered at the end!
+  </a>
+
+  <button mat-button *ngIf="toClaim" (click)="claim()" [disabled]="exec.claim">
+    Claim Rewards
+  </button>
+  <button mat-button *ngIf="!toClaim" [disabled]="">
+    Rewards have already been claimed
+  </button>
 </mat-card>
 
 <dialog #create>
