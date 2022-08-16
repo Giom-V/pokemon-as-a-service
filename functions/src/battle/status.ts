@@ -1,3 +1,4 @@
+import { assert } from '@fleker/gents'
 import { Status, logDamage, logHeal, Log, Pokemon } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
@@ -5,15 +6,8 @@ import { MoveId, SupportMoves } from "../../../shared/src/type-move-meta"
 
 const nop = () => { return new Log()}
 
-/**
- * Pass-through function to assure type
- */
-function ensure(status: Status) {
-  return status
-}
-
 export const StatusMap = {
-  'Aqua Rung': ensure({
+  'Aqua Rung': assert<Status>({
     name: 'Aqua Rung',
     turnsActive: 0,
     onTurnEnd: (target) => { 
@@ -22,7 +16,7 @@ export const StatusMap = {
       return log
     },
   }),
-  'Already Hit': ensure({
+  'Already Hit': assert<Status>({
     name: 'Already Hit',
     turnsActive: 0,
     onTurnEnd: (target) => {
@@ -30,7 +24,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Asleep: ensure({
+  Asleep: assert<Status>({
     name: 'Asleep',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -46,11 +40,11 @@ export const StatusMap = {
       return new Log().add(`${target.species} is fast asleep`)
     },
   }),
-  Biding: ensure({
+  Biding: assert<Status>({
     name: 'Biding',
     turnsActive: 0,
   }),
-  Bound: ensure({
+  Bound: assert<Status>({
     name: 'Bound',
     turnsActive: 0,
     onTurnEnd: (target, status) => { 
@@ -71,7 +65,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Burn: ensure({
+  Burn: assert<Status>({
     name: 'Burn',
     turnsActive: 0,
     onActivation: (target) => {
@@ -96,7 +90,7 @@ export const StatusMap = {
   /**
    * For the move Charge.
    */
-  Charged: ensure({
+  Charged: assert<Status>({
     name: 'Charged', turnsActive: 0,
     onTargetMove: ({caster, move}) => {
       if (move.type === 'Electric') {
@@ -109,11 +103,11 @@ export const StatusMap = {
   /**
    * Charging for 2-turn moves
    */
-  Charging: ensure({
+  Charging: assert<Status>({
     name: 'Charging',
     turnsActive: 0,
   }),
-  Confusion: ensure({
+  Confusion: assert<Status>({
     name: 'Confusion',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -132,7 +126,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Drowsy: ensure({
+  Drowsy: assert<Status>({
     name: 'Drowsy', turnsActive: 0,
     onTurnEnd: (battler, status) => {
       if (status.turnsActive >= 2) {
@@ -143,7 +137,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Electrified: ensure({
+  Electrified: assert<Status>({
     name: 'Electrified', turnsActive: 0,
     onTargetMove: ({move}) => {
       move.type = 'Electric'
@@ -154,7 +148,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Encore: ensure({
+  Encore: assert<Status>({
     name: 'Encore',
     turnsActive: 0,
     onTurnEnd: (target) => {
@@ -175,7 +169,7 @@ export const StatusMap = {
       return new Log().add(msg)
     },
   }),
-  Enduring: ensure({
+  Enduring: assert<Status>({
     name: 'Enduring', turnsActive: 0,
     onTurnEnd: (battler) => {
       removeCondition(battler, 'Enduring')
@@ -189,14 +183,14 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Energized: ensure({
+  Energized: assert<Status>({
     name: 'Energized', turnsActive: 0,
     onTurnStart: (status, target, move) => {
       move.criticalHit *= 2
       return new Log()
     },
   }),
-  'Fire Trap': ensure({
+  'Fire Trap': assert<Status>({
     name: 'Fire Trap',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
@@ -215,7 +209,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Flinch: ensure({
+  Flinch: assert<Status>({
     name: 'Flinch',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -228,7 +222,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Float: ensure({
+  Float: assert<Status>({
     name: 'Float',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -243,7 +237,7 @@ export const StatusMap = {
       return log
     },
   }),
-  FloatUnintentional: ensure({
+  FloatUnintentional: assert<Status>({
     name: 'FloatUnintentional',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -269,7 +263,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Focused: ensure({
+  Focused: assert<Status>({
     name: 'Focused',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -287,7 +281,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Frozen: ensure({
+  Frozen: assert<Status>({
     name: 'Frozen',
     turnsActive: 0,
     onActivation: () => { return new Log()},
@@ -300,7 +294,7 @@ export const StatusMap = {
       return new Log().add(`${target.species} is frozen solid`)
     },
   }),
-  Grounded: ensure({
+  Grounded: assert<Status>({
     name: 'Grounded',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -320,7 +314,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Immobile: ensure({
+  Immobile: assert<Status>({
     name: 'Immobile',
     turnsActive: 0,
     // Mirror conditions for Fly/InAir
@@ -350,7 +344,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Infatuated: ensure({
+  Infatuated: assert<Status>({
     name: 'Infatuated',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -368,7 +362,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Ingrained: ensure({
+  Ingrained: assert<Status>({
     name: 'Ingrained',
     turnsActive: 0,
     onTurnEnd: (target) => { 
@@ -377,7 +371,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Minimized: ensure({
+  Minimized: assert<Status>({
     name: 'Minimized', turnsActive: 0,
     onTargetMove: ({move}) => {
       // This move, while increasing your evasion, makes you more vulnerable to
@@ -392,7 +386,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Seeded: ensure({
+  Seeded: assert<Status>({
     name: 'Seeded',
     turnsActive: 0,
     onTurnEnd: (target, status) => { 
@@ -408,7 +402,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Levitating: ensure({
+  Levitating: assert<Status>({
     name: 'Levitating',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -423,7 +417,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Lucky: ensure({
+  Lucky: assert<Status>({
     name: 'Lucky',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -439,7 +433,7 @@ export const StatusMap = {
       return log
     },
   }),
-  MatUp: ensure({
+  MatUp: assert<Status>({
     name: 'MatUp',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -454,7 +448,7 @@ export const StatusMap = {
       return new Log() // No protection
     },
   }),
-  Outraged: ensure({
+  Outraged: assert<Status>({
     name: 'Outraged',
     turnsActive: 0,
     onTurnEnd: (caster, status) => {
@@ -466,7 +460,7 @@ export const StatusMap = {
       return nop()
     },
   }),
-  Thrashing: ensure({
+  Thrashing: assert<Status>({
     name: 'Thrashing',
     turnsActive: 0,
     onTurnEnd: (caster, status) => {
@@ -478,7 +472,7 @@ export const StatusMap = {
       return nop()
     },
   }),
-  'Petal Dancing': ensure({
+  'Petal Dancing': assert<Status>({
     name: 'Petal Dancing',
     turnsActive: 0,
     onTurnEnd: (caster, status) => {
@@ -490,7 +484,7 @@ export const StatusMap = {
       return nop()
     },
   }),
-  Paralyzed: ensure({
+  Paralyzed: assert<Status>({
     name: 'Paralyzed',
     turnsActive: 0,
     onActivation: (target) => { 
@@ -509,7 +503,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Poison: ensure({
+  Poison: assert<Status>({
     name: 'Poison',
     turnsActive: 0,
     onTurnEnd: (target) => { 
@@ -523,7 +517,7 @@ export const StatusMap = {
       return log
     },
   }),
-  PoisonBad: ensure({
+  PoisonBad: assert<Status>({
     name: 'PoisonBad',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
@@ -539,7 +533,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Powdered: ensure({
+  Powdered: assert<Status>({
     name: 'Powdered', turnsActive: 0,
     onTargetMove: ({caster, move}) => {
       if (move.type !== 'Fire') return new Log()
@@ -558,7 +552,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Protect: ensure({
+  Protect: assert<Status>({
     name: 'Protect',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -574,7 +568,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  ProtectCrafty: ensure({
+  ProtectCrafty: assert<Status>({
     name: 'ProtectCrafty',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -591,7 +585,7 @@ export const StatusMap = {
       return new Log() // No protection
     },
   }),
-  ProtectKing: ensure({
+  ProtectKing: assert<Status>({
     name: 'ProtectKing',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -613,7 +607,7 @@ export const StatusMap = {
       return log
     },
   }),
-  ProtectSpiky: ensure({
+  ProtectSpiky: assert<Status>({
     name: 'ProtectSpiky',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -636,7 +630,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Quick: ensure({
+  Quick: assert<Status>({
     name: 'Quick',
     turnsActive: 0,
     onActivation: (caster: Pokemon) => {
@@ -654,7 +648,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  ProtectQuick: ensure({
+  ProtectQuick: assert<Status>({
     name: 'ProtectQuick',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -669,7 +663,7 @@ export const StatusMap = {
       return new Log() // No protection
     },
   }),
-  ProtectWide: ensure({
+  ProtectWide: assert<Status>({
     name: 'ProtectWide',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -685,11 +679,11 @@ export const StatusMap = {
       return new Log() // No protection
     },
   }),
-  Raid: ensure({
+  Raid: assert<Status>({
     name: 'Raid',
     turnsActive: 0,
   }),
-  'Raid Protect': ensure({
+  'Raid Protect': assert<Status>({
     name: 'Raid Protect',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -740,7 +734,7 @@ export const StatusMap = {
       return log
     }
   }),
-  Recharge: ensure({
+  Recharge: assert<Status>({
     name: 'Recharge',
     turnsActive: 0,
     onTargetMove: ({caster, move}) => {
@@ -753,7 +747,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Safeguard: ensure({
+  Safeguard: assert<Status>({
     name: 'Safeguard',
     turnsActive: 0,
     onTurnEnd: (caster: Pokemon, status: Status) => {
@@ -775,7 +769,7 @@ export const StatusMap = {
       return log
     },
   }),
-  Speechless: ensure({
+  Speechless: assert<Status>({
     name: 'Speechless',
     turnsActive: 0,
     onTurnStart: (status, _, move) => {
@@ -795,7 +789,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Substituting: ensure({
+  Substituting: assert<Status>({
     name: 'Substituting',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -823,11 +817,11 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Switcherooed: ensure({
+  Switcherooed: assert<Status>({
     name: 'Switcherooed',
     turnsActive: 0,
   }),
-  Taunted: ensure({
+  Taunted: assert<Status>({
     name: 'Taunted', turnsActive: 0,
     // For purposes of this game, to make things simpler,
     // we just won't have any support moves ever.
@@ -850,7 +844,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Underground: ensure({
+  Underground: assert<Status>({
     name: 'Underground',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -862,7 +856,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Underwater: ensure({
+  Underwater: assert<Status>({
     name: 'Underwater',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -874,7 +868,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  InAir: ensure({
+  InAir: assert<Status>({
     name: 'InAir',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -892,7 +886,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Bouncing: ensure({
+  Bouncing: assert<Status>({
     name: 'Bouncing',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -910,7 +904,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  SkyDropping: ensure({
+  SkyDropping: assert<Status>({
     name: 'SkyDropping',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -928,7 +922,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  AShadow: ensure({
+  AShadow: assert<Status>({
     name: 'AShadow',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -936,7 +930,7 @@ export const StatusMap = {
       return new Log()
     },
   }),
-  Wishful: ensure({
+  Wishful: assert<Status>({
     name: 'Wishful',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
@@ -955,27 +949,27 @@ export const StatusMap = {
       return log
     },
   }),
-  WindingRazors: ensure({
+  WindingRazors: assert<Status>({
     name: 'WindingRazors',
     turnsActive: 0,
   }),
-  SkullDrawn: ensure({
+  SkullDrawn: assert<Status>({
     name: 'SkullDrawn',
     turnsActive: 0,
   }),
-  SkyPrepared: ensure({
+  SkyPrepared: assert<Status>({
     name: 'SkyPrepared',
     turnsActive: 0,
   }),
-  Geomancying: ensure({
+  Geomancying: assert<Status>({
     name: 'Geomancying',
     turnsActive: 0,
   }),
-  PreviousMoveFailed: ensure({
+  PreviousMoveFailed: assert<Status>({
     name: 'PreviousMoveFailed',
     turnsActive: 0,
   }),
-  'Future Seen': ensure({
+  'Future Seen': assert<Status>({
     name: 'Future Seen',
     turnsActive: 0,
     onTurnEnd: (battler, status) => {
@@ -991,7 +985,7 @@ export const StatusMap = {
       return log
     }
   }),
-  'Hand Helped': ensure({
+  'Hand Helped': assert<Status>({
     name: 'Hand Helped',
     turnsActive: 0,
     onTargetMove: ({caster, move}) => {
@@ -1004,7 +998,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Sleuthed: ensure({
+  Sleuthed: assert<Status>({
     name: 'Sleuthed',
     turnsActive: 0,
     onTargetMove: ({target, caster, move}) => {
@@ -1018,7 +1012,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  EyedUp: ensure({
+  EyedUp: assert<Status>({
     name: 'EyedUp',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -1030,7 +1024,7 @@ export const StatusMap = {
       return new Log()
     }
   }),
-  Beaking: ensure({
+  Beaking: assert<Status>({
     name: 'Beaking',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -1049,3 +1043,5 @@ export const StatusMap = {
     },
   }),
 }
+
+export type StatusId = keyof typeof StatusMap

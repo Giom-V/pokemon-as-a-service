@@ -1,12 +1,11 @@
 import { Pokemon, Move, logDamage, Status, Stat, Log, logHeal, MoveInput, statBuff } from "./types"
-import { StatusMap } from "./status"
+import { StatusMap, StatusId } from "./status"
 import * as Pkmn from '../../../shared/src/pokemon'
 import { randomItem } from "../utils"
 import { Weathers } from "./weather"
 import { TerrainType, } from "../../../shared/src/locations-list"
 import { Type, types } from "../../../shared/src/pokemon/types"
 import { ITEMS, ItemId } from "../../../shared/src/items-list"
-import { StatusId } from "../../../shared/src/type-status"
 import { MoveId } from '../../../shared/src/type-move-meta'
 import * as T from './terrain'
 
