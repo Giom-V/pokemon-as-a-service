@@ -6,6 +6,7 @@ import { Globe } from '../../../../shared/src/locations-list';
 import { COMMUNITY_ACHIEVEMENTS, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, Medal, ONEP_ACHIEVEMENTS, POKEDEX_QUESTS, Quest } from '../../../../shared/src/quests';
 import { ACTIVE_RESEARCH } from '../../../../shared/src/research';
 import { Users } from '../../../../shared/src/server-types';
+import getQuestArgs from '../to-requirements';
 import { FirebaseService } from './firebase.service';
 import { LocationService } from './location.service';
 
@@ -26,7 +27,7 @@ export class AchievementsService {
       if (!user) return
       if (user.settings.flagAchievementService) return // Turn off
       this.user = user
-      const r = await this.getQuestArgs()
+      const r = await getQuestArgs(this.user, this.locations, this.firebase)
       const progress = []
 
       // RESEARCH
@@ -145,43 +146,6 @@ export class AchievementsService {
       currentStage: stage,
       nextStage: medal.hints[i],
     }
-  }
-
-  // Copied from quest-medal
-  private async getQuestArgs() {
-    // const {lastPokeball} = this.user
-    // const userJoin = (() => {
-    //   if (lastPokeball['toMillis']) {
-    //     return lastPokeball['toMillis']()
-    //   }
-    //   console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
-    //   return lastPokeball
-    // })()
-    let location = {...Globe[this.user.location]}
-    const loc = await this.locations.getLocation(this.user.location)
-    location = {...location, ...loc}
-
-    const questArgs: Requirements = {
-      battleStadiumRecord: this.user.battleStadiumRecord,
-      currentBadges: getAllPokemon(this.user!),
-      pokemon: this.user!.pokemon,
-      hiddenItemsFound: this.user!.hiddenItemsFound,
-      id: this.firebase.getUid(),
-      items: this.user!.items,
-      location,
-      raidRecord: this.user.raidRecord,
-      researchCompleted: this.user.researchCompleted,
-      userJoinedDate: 0, // FIXME
-      berryGrown: this.user.berryGrown,
-      totalTrades: (this.user.trainersTraded ?? 0) + (this.user.gtsTraded ?? 0),
-      pokedex: this.user.pokedex!,
-      eggsLaid: this.user.eggsLaid,
-      moveTutors: this.user.moveTutors,
-      friendSafari: this.user.friendSafari,
-      itemsCrafted: this.user.itemsCrafted ?? 0,
-      voyagesCompleted: this.user.voyagesCompleted ?? 0,
-    }
-    return questArgs
   }
 
   // Modified from quest-medal
