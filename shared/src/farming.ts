@@ -1,13 +1,11 @@
-import { Badge, Pokemon } from "./badge3"
+import { Badge } from "./badge3"
 import { Potw } from './badge2'
-import { Berry, ITEMS } from "./items-list"
+import { Berry, ITEMS, BerryId, FertilizerId } from "./items-list"
 import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./items-list"
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import * as I from './type-pokemon-ids'
 import randomItem from "./random-item"
-import { BerryId, FertilizerId } from "./type-item"
 
 type FertilizerGrowth = Record<FertilizerId, (count: number) => number>
 

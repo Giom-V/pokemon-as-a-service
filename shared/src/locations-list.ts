@@ -1,4 +1,4 @@
-import { assert } from '@fleker/gents/inferences'
+import { assert } from '@fleker/gents'
 import spacetime from "spacetime"
 import { PokemonForm } from "./pokemon/types"
 import { Users } from "./server-types"

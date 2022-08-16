@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Location, Season, WeatherType } from '../../../../shared/src/locations-list';
-import { LocationId } from '../../../../shared/src/type-location';
+import { Location, Season, LocationId } from '../../../../shared/src/locations-list';
 import { FirebaseService } from './firebase.service';
 
 const DAY = 1000 * 60 * 60 * 24

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-namespace */
 import { PokemonId } from "./pokemon/types"
-import { BerryId, FertilizerId, ItemId, LureId, PokeballId } from "./type-item"
+import { LureId } from "./type-item"
+import { BerryId, FertilizerId, ItemId, PokeballId } from "./items-list"
 import { Location, TerrainType, WeatherType } from "./locations-list"
 import { BadgeId } from './pokemon/types';
 import { Tier } from "./battle-tiers"

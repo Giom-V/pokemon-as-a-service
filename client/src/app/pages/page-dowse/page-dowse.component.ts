@@ -3,9 +3,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Sprite from '../../../../../shared/src/sprites'
-import { ItemId } from '../../../../../shared/src/type-item';
 import * as Q from '../../../../../shared/src/quests'
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { Badge } from '../../../../../shared/src/badge3';
 

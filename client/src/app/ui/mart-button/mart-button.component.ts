@@ -1,8 +1,7 @@
 import { ElementRef, OnChanges, SimpleChanges, Component, Input, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { BAZAAR, ITEMS } from '../../../../../shared/src/items-list';
-import { ItemId } from '../../../../../shared/src/type-item';
+import { BAZAAR, ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { F } from '../../../../../shared/src/server-types';
 
 @Component({

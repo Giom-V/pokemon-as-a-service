@@ -1,5 +1,4 @@
 import { Type } from "../../../shared/src/pokemon/types"
-import { MoveId } from "../../../shared/src/type-move"
 import { getCondition, removeCondition } from "./movepool"
 import { Log, logHeal, Move, Pokemon } from "./types"
 

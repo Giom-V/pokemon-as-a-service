@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { F } from '../../../../../shared/src/server-types';
-import { ItemId } from '../../../../../shared/src/type-item';
 
 interface LotteryOut {
   matchCountMax: number

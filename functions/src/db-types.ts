@@ -1,9 +1,8 @@
 import { PokemonId, Type } from "../../shared/src/pokemon/types"
-import { ItemId } from "../../shared/src/type-item"
-import { Location, RegionType, WeatherType } from "../../shared/src/locations-list"
+import { ItemId } from "../../shared/src/items-list"
+import { WeatherType, LocationId } from "../../shared/src/locations-list"
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Tier } from "../../shared/src/battle-tiers"
-import { LocationId } from "../../shared/src/type-location";
 import { TPokemon } from "../../shared/src/badge-inflate";
 import { BerryPlot } from "../../shared/src/farming";
 import { Notification } from "../../shared/src/server-types";
@@ -219,6 +218,10 @@ export namespace Users {
      * have any more than 64 labels.
      */
     customTags?: string[]
+    /**
+     * Map of voyages user is in, <VoyageId, DB key>.
+     */
+    voyagesActive?: Record<string, string>
     voyagesCompleted?: number
   }
 }

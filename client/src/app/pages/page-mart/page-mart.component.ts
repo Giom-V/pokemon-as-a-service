@@ -1,8 +1,7 @@
 import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MartButtonComponent } from 'src/app/ui/mart-button/mart-button.component';
-import { Category, ITEMS } from '../../../../../shared/src/items-list';
-import { ItemId } from '../../../../../shared/src/type-item';
+import { Category, ITEMS, ItemId } from '../../../../../shared/src/items-list';
 
 interface Mart {
   [category: string]: string[]

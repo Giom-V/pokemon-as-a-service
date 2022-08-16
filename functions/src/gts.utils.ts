@@ -2,7 +2,7 @@ import { Badge, MATCH_EXACT } from '../../shared/src/badge3'
 import { Potw } from '../../shared/src/badge2'
 import * as P from '../../shared/src/type-pokemon'
 import { Users } from "./db-types"
-import { ItemId } from '../../shared/src/type-item'
+import { ItemId } from '../../shared/src/items-list'
 import { hasItem, awardItem, hasPokemon, removePokemon, addPokemon } from "./users.utils"
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { getAllPokemon } from '../../shared/src/badge-inflate'

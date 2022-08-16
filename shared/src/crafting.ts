@@ -1,9 +1,9 @@
-import { assert } from '@fleker/gents/inferences'
+import { assert } from '@fleker/gents'
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
 import { LegendaryQuest, requirePotw, requireType } from "./legendary-quests"
 import { Users } from "./server-types"
-import { ItemId } from "./type-item"
+import { ItemId } from "./items-list"
 import * as P from './type-pokemon'
 
 export interface Recipe {

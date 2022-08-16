@@ -1,9 +1,8 @@
 import { Input, SimpleChanges } from '@angular/core';
 import { OnChanges } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
-import { ItemId } from '../../../../../shared/src/type-item';
 import { item } from '../../../../../shared/src/sprites';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 
 @Component({
   selector: 'sprite-item',
@@ -17,7 +16,7 @@ export class SpriteItemComponent implements OnChanges {
 
   constructor() { }
 
-  ngOnChanges(changes: SimpleChanges): void {
+  ngOnChanges(): void {
     this.src = item(this.item as ItemId)
     if (ITEMS[this.item!]) {
       this.alt = ITEMS[this.item!].label

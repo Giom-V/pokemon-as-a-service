@@ -1,8 +1,7 @@
 import { Component, OnInit, OnChanges, Input, SimpleChanges } from '@angular/core';
-import { BattleTier, BATTLE_TIERS, Tier } from '../../../../../shared/src/battle-tiers';
-import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
-import { ITEMS } from '../../../../../shared/src/items-list';
-import { ItemId } from '../../../../../shared/src/type-item';
+import { BATTLE_TIERS } from '../../../../../shared/src/battle-tiers';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { ItemId } from '../../../../../shared/src/items-list';
 import { Badge } from '../../../../../shared/src/badge3';
 
 @Component({

@@ -5,7 +5,7 @@ import {ResearchParams, ACTIVE_RESEARCH} from '../../shared/src/research'
 import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { randomItem } from "./utils";
-import { ItemId } from '../../shared/src/type-item';
+import { ItemId } from '../../shared/src/items-list';
 import { salamander } from "./salamander";
 import { awardItem } from "./users.utils";
 import { getLocation } from "./location";

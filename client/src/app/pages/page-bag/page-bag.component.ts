@@ -1,18 +1,15 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { ItemEntries } from '../../../../../shared/src/item-entries';
 import * as Quests from '../../../../../shared/src/quests'
-import * as L from '../../../../../shared/src/legendary-quests'
 import * as Sprite from '../../../../../shared/src/sprites'
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
-import { ItemId } from '../../../../../shared/src/type-item';
 import { Availability, DirectMap, ItemAvailability } from '../../../../../shared/src/items-availablity';
 import { Badge, MATCH_FILTER } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ElementRef } from '@angular/core';
-import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { F } from '../../../../../shared/src/server-types';
 
 declare var window;

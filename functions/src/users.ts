@@ -326,7 +326,7 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
   return questArgs
 }
 
-export const user_pokedex = functions.https.onCall(async (data, context) => {
+export const user_pokedex = functions.https.onCall(async (_, context) => {
   const userId = context.auth!.uid
 
   console.log(`${userId} - Init...`)
@@ -447,7 +447,8 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   }
 
   // Update user stats
-  let charms: string[] = []
+  const charmsAdded: string[] = []
+  const charmsRemoved: string[] = []
   try {
     await db.runTransaction(async transaction => {
       const user = await transaction.get<Users.Doc>(userDoc.ref)
@@ -465,11 +466,11 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
       // Shiny Charm Check
       if (getShinyCharm && !hiddenItemsFound.includes(SHINY_CHARM)) {
         hiddenItemsFound.push(SHINY_CHARM)
-        charms.push('add SHINY_CHARM')
+        charmsAdded.push(SHINY_CHARM)
         console.log(`Gave a shiny charm to ${ldap}@ ${userId}`)
       } else if (!getShinyCharm && hiddenItemsFound.includes(SHINY_CHARM)) {
         hiddenItemsFound.splice(hiddenItemsFound.indexOf(SHINY_CHARM), 1)
-        charms.push('remove SHINY_CHARM')
+        charmsRemoved.push(SHINY_CHARM)
         console.log(`Removed a shiny charm from ${ldap}@ ${userId}`)
       }
 
@@ -479,11 +480,11 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
         const count = Array.from(pokemonSet[pokedexQuest.region]).length
         if (count >= pokedexQuest.count && !hiddenItemsFound.includes(pokedexQuest.docId)) {
           hiddenItemsFound.push(pokedexQuest.docId)
-          charms.push(`add ${pokedexQuest.docId}`)
+          charmsAdded.push(pokedexQuest.docId)
           console.log(`Gave a ${pokedexQuest.shorthand} catch charm to ${ldap}@ ${userId}`)
         } else if (count < pokedexQuest.count && hiddenItemsFound.includes(pokedexQuest.docId)) {
           hiddenItemsFound.splice(hiddenItemsFound.indexOf(pokedexQuest.docId), 1)
-          charms.push(`remove ${pokedexQuest.docId}`)
+          charmsRemoved.push(pokedexQuest.docId)
           console.log(`Removed a ${pokedexQuest.shorthand} catch charm from ${ldap}@ ${userId}`)
         }
       }
@@ -509,7 +510,8 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
 
   return {
     kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost,
-    charms, // Only records changes in charms
+    charmsAdded,
+    charmsRemoved,
     // debug values
     debug: {
       badgesArrs,

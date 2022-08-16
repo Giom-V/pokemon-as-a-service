@@ -2,12 +2,11 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Users, F } from '../../../../../shared/src/server-types';
 import {getHarvestTime, getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
-import { BerryId, FertilizerId, ItemId } from '../../../../../shared/src/type-item';
 import * as Sprite from '../../../../../shared/src/sprites';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { ElementRef } from '@angular/core';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, BerryId, FertilizerId, ItemId } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 

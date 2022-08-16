@@ -24,8 +24,7 @@ import * as Sprite from '../../shared/src/sprites'
 import * as Pkmn from '../../shared/src/pokemon'
 import { SHINY_LIST } from '../../shared/src/shiny';
 import { Badge, Pokemon } from '../../shared/src/badge3';
-import { ITEMS } from '../../shared/src/items-list'
-import { ItemId } from '../../shared/src/type-item'
+import { ITEMS, ItemId } from '../../shared/src/items-list'
 import * as P from '../../shared/src/type-pokemon'
 import * as I from '../../shared/src/type-pokemon-ids'
 import { OptCapt } from './dowsing-machine.utils'

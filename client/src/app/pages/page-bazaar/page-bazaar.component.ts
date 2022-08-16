@@ -1,7 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { BAZAAR } from '../../../../../shared/src/items-list';
-import { ItemId } from '../../../../../shared/src/type-item';
+import { BAZAAR, ItemId } from '../../../../../shared/src/items-list';
 
 interface Merchant {
   key: string

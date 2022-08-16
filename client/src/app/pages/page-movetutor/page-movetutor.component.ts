@@ -1,15 +1,13 @@
 import { ElementRef, ViewChild } from '@angular/core';
 import { AfterViewInit, OnDestroy } from '@angular/core';
-import { AfterViewChecked } from '@angular/core';
-import { Component, OnInit } from '@angular/core';
+import { Component} from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { Badge, MATCH_FILTER, MATCH_REQS } from '../../../../../shared/src/badge3';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { Badge, MATCH_FILTER } from '../../../../../shared/src/badge3';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
-import { ItemId } from '../../../../../shared/src/type-item';
 import {getEligiblePokemonForMove, getVariantForMove} from '../../../../../shared/src/items-availablity'
 import { MoveId } from '../../../../../shared/src/type-move-meta';
 import { F } from '../../../../../shared/src/server-types';

@@ -1,6 +1,5 @@
 import { Users } from "./db-types"
-import { ItemId } from "../../shared/src/type-item"
-import { ITEMS } from "../../shared/src/items-list"
+import { ITEMS, ItemId } from "../../shared/src/items-list"
 import { BadgeId, PokemonId } from "../../shared/src/pokemon/types"
 import { Badge, MATCH_GTS } from "../../shared/src/badge3"
 import { getAllPokemon } from "../../shared/src/badge-inflate"

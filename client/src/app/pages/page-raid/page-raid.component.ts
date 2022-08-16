@@ -8,21 +8,17 @@ import * as RB from '../../../../../shared/src/raid-bosses'
 import * as Sprite from '../../../../../shared/src/sprites'
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
-import { ITEMS } from '../../../../../shared/src/items-list';
-import { BATTLE_TIERS } from '../../../../../shared/src/battle-tiers';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattleRaidComponent } from 'src/app/ui/battle-raid/battle-raid.component';
 import { Users } from '../../../../../shared/src/server-types';
-import { ItemId } from '../../../../../shared/src/type-item';
 import { getAvailableBosses } from '../../../../../shared/src/raid-bosses';
 import { LocationService } from 'src/app/service/location.service';
-import { Globe } from '../../../../../shared/src/locations-list';
-import { LocationId } from '../../../../../shared/src/type-location';
+import { Globe, LocationId } from '../../../../../shared/src/locations-list';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 import {raidBattleSettings} from '../../../../../shared/src/raid-settings'
 import { potentialPrizes } from '../../../../../shared/src/raid-prizes';
-import { Requirements } from '../../../../../shared/src/legendary-quests';
 import getQuestArgs from 'src/app/to-requirements';
 
 interface Raid {

@@ -1,13 +1,10 @@
 import { ElementRef } from '@angular/core';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { getAllPokemon } from '../../../../../shared/src/badge-inflate';
-import { Requirements } from '../../../../../shared/src/legendary-quests';
-import { Globe } from '../../../../../shared/src/locations-list';
+import { LocationId } from '../../../../../shared/src/locations-list';
 import { GlobalQuest, Medal, PokedexQuest, Quest } from '../../../../../shared/src/quests';
 import { quest } from '../../../../../shared/src/sprites';
 import { Users } from '../../../../../shared/src/server-types'
-import { LocationId } from '../../../../../shared/src/type-location';
 import { LocationService } from 'src/app/service/location.service';
 import getQuestArgs from 'src/app/to-requirements';
 

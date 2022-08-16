@@ -5,8 +5,7 @@ import { Users } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from '../../shared/src/pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
-import { ITEMS } from '../../shared/src/items-list';
-import { ItemId } from '../../shared/src/type-item';
+import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { BadgeId, pokemonForms, PokemonId } from '../../shared/src/pokemon/types';
 import * as P from '../../shared/src/type-pokemon'
 import { addPokemon, hasItem, hasPokemonFuzzy } from './users.utils';

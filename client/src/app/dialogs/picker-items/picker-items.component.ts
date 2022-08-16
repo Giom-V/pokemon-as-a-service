@@ -2,10 +2,9 @@ import { ElementRef, Input, OnDestroy } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { Users } from '../../../../../shared/src/server-types';
-import { ItemId } from '../../../../../shared/src/type-item';
 
 interface Category {
   key: string

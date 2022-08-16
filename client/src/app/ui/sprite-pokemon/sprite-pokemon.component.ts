@@ -1,19 +1,14 @@
 import { OnChanges, ViewChild } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
-import { SimpleChange } from '@angular/core';
-import { Component, Input, OnInit } from '@angular/core';
-import {BadgeId, PokemonId} from '../../../../../shared/src/pokemon/types'
+import { Component, Input } from '@angular/core';
+import { PokemonId } from '../../../../../shared/src/pokemon/types'
 import {Badge} from '../../../../../shared/src/badge3'
 import {pkmn} from '../../../../../shared/src/sprites'
 import * as P from '../../../../../shared/src/type-pokemon'
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { PokedexDialog } from 'src/app/dialogs/pokedex/pokedex.component';
-import { ViewContainerRef } from '@angular/core';
-import { NgModuleRef } from '@angular/core';
 import { ManagerService } from 'src/app/dialogs/manager.service';
 import { ElementRef } from '@angular/core';
-import { ItemId } from '../../../../../shared/src/type-item';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 
 /**
  * A canonical list of all mega sprites I've added into the game.

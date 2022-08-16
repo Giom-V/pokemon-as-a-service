@@ -1,16 +1,13 @@
-import { OnChanges, OnDestroy, ViewChild } from '@angular/core';
-import {Component, Inject, Input, NgModule} from '@angular/core';
-import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
-import { SpritePokemonComponent } from 'src/app/ui/sprite-pokemon/sprite-pokemon.component';
+import { OnDestroy, ViewChild } from '@angular/core';
+import {Component } from '@angular/core';
 import { BadgeId, PokemonDoc, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Pkmn from '../../../../../shared/src/pokemon';
-import { Badge, MATCH_REQS, Tag } from '../../../../../shared/src/badge3';
-import { SimpleChanges } from '@angular/core';
+import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
 import { pkmn } from '../../../../../shared/src/sprites';
 import { MoveId } from '../../../../../shared/src/type-move-meta';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {ENCOUNTER_MAP, HOLD_ITEMS} from '../../../../../shared/src/encounter-map'
-import { ItemId, PokeballId } from '../../../../../shared/src/type-item';
+import { ItemId, PokeballId } from '../../../../../shared/src/items-list';
 import { ManagerService } from '../manager.service';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { OnInit } from '@angular/core';

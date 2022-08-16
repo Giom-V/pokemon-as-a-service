@@ -5,9 +5,8 @@ import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Badge } from '../../../../../shared/src/badge3';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
-import { ItemId } from '../../../../../shared/src/type-item';
 
 interface TradeOffer {
   species?: PokemonId

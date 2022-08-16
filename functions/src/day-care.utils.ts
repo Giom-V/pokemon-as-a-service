@@ -5,16 +5,14 @@ import { randomItem } from "./utils"
 import * as Club from '../../shared/src/breeding-club';
 import * as Pkmn from '../../shared/src/pokemon'
 import * as P from '../../shared/src/type-pokemon'
-import { MoveId } from "../../shared/src/type-move";
-import { ItemId } from "../../shared/src/type-item";
+import { MoveId } from "../../shared/src/type-move-meta";
+import { ItemId } from "../../shared/src/items-list";
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Badge } from "../../shared/src/badge3";
-import { LocationId } from "../../shared/src/type-location";
-import { Globe, Location } from "../../shared/src/locations-list";
+import { Location } from "../../shared/src/locations-list";
 import { useItem, UseItemOutput } from "../../shared/src/items-availablity";
 import spacetime from "spacetime";
 import { Users } from "../../shared/src/server-types";
-import { getLocation } from "./location";
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
 

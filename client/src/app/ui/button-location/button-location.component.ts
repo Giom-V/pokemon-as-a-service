@@ -1,5 +1,4 @@
-import { ElementRef, SimpleChanges } from '@angular/core';
-import { OnChanges } from '@angular/core';
+import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import spacetime, { Spacetime } from 'spacetime';
@@ -7,11 +6,10 @@ import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { Badge } from '../../../../../shared/src/badge3';
-import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, Season, Tides, WeatherType } from '../../../../../shared/src/locations-list';
+import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, LocationId, Tides, WeatherType } from '../../../../../shared/src/locations-list';
 import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
 import { F, Users } from '../../../../../shared/src/server-types';
 import { Swarms } from '../../../../../shared/src/swarms';
-import { LocationId } from '../../../../../shared/src/type-location';
 
 const iconMap: Record<WeatherType, string> = {
   Cloudy: 'wb_cloudy',

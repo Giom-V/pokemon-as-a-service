@@ -1,4 +1,4 @@
-import { assert } from '@fleker/gents/inferences'
+import { assert } from '@fleker/gents'
 import { Badge } from "./badge3";
 import { LegendaryQuest, requireItem, requireMove, requirePotw } from "./legendary-quests";
 import { WeatherType } from "./locations-list";

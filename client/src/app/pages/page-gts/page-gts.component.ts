@@ -6,8 +6,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { Badge, MATCH_GTS } from '../../../../../shared/src/badge3';
 import { inflate, TPokemon } from '../../../../../shared/src/badge-inflate';
 import { BadgeId, PokemonForm, pokemonForms, PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
-import { ItemId } from '../../../../../shared/src/type-item';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { User } from 'firebase/auth';
 
 interface GtsEntry {

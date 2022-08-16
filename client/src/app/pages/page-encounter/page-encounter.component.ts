@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId, PokeballId } from '../../../../../shared/src/items-list';
 import { Swarms } from '../../../../../shared/src/swarms';
 import { Globe, WeatherType } from '../../../../../shared/src/locations-list';
 import { get } from '../../../../../shared/src/pokemon';
@@ -9,7 +9,7 @@ import { F } from '../../../../../shared/src/server-types';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 import { SHINY_LIST } from '../../../../../shared/src/shiny';
-import { ItemId, LureId, PokeballId } from '../../../../../shared/src/type-item';
+import { LureId } from '../../../../../shared/src/type-item';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Badge } from '../../../../../shared/src/badge3';

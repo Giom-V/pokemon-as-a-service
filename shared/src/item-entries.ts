@@ -1,5 +1,4 @@
-import { ITEMS } from "./items-list"
-import { ItemId } from "./type-item"
+import { ITEMS, ItemId } from "./items-list"
 
 /**
  * Iterator for an item map but in the right order

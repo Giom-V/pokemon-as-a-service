@@ -21,7 +21,7 @@ import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, violatesRoomSize, raidBattleS
 import { getLocation } from './location';
 import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses, bossHeldItem } from '../../shared/src/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth, addPokemon } from './users.utils';
-import { ItemId } from '../../shared/src/type-item';
+import { ItemId } from '../../shared/src/items-list';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
@@ -856,7 +856,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
         if (!userDoc.exists) return Promise.resolve()
         const user = userDoc.data() as Users.Doc
         const {items} = user
-        items[item]--
+        items[item!]--
         await transaction.update(userDoc.ref, {
           items,
         })

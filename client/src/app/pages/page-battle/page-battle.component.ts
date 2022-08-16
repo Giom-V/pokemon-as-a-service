@@ -1,6 +1,5 @@
 import { AfterViewInit } from '@angular/core';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { MatGridTileHeaderCssMatStyler } from '@angular/material/grid-list';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
@@ -8,13 +7,12 @@ import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-d
 import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
-import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
-import { BattleTier, BATTLE_TIERS, Tier } from '../../../../../shared/src/battle-tiers';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { Badge } from '../../../../../shared/src/badge3';
+import { BATTLE_TIERS, Tier } from '../../../../../shared/src/battle-tiers';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Users, F } from '../../../../../shared/src/server-types';
-import { ItemId } from '../../../../../shared/src/type-item';
 
 interface LeaderboardUser {
   ldap: string

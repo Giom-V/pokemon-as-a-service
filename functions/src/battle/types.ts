@@ -5,7 +5,7 @@ import { getCondition } from "./movepool"
 import { MoveId } from "../../../shared/src/type-move-meta"
 import { TerrainEvent } from "./terrain"
 import { StatusId } from "../../../shared/src/type-status"
-import { ItemId } from "../../../shared/src/type-item"
+import { ItemId } from "../../../shared/src/items-list"
 
 export interface Pokemon extends PokemonDoc {
   badge: string

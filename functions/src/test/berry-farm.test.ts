@@ -1,9 +1,8 @@
 import test from 'ava'
 import { Users } from '../db-types'
 import * as F from '../../../shared/src/farming'
-import { Berry, ITEMS } from '../../../shared/src/items-list'
+import { Berry, ITEMS, FertilizerId } from '../../../shared/src/items-list'
 import * as Pkmn from '../../../shared/src/pokemon'
-import { FertilizerId } from '../../../shared/src/type-item'
 
 test('Checking plots', t => {
   const user = {

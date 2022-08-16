@@ -1,12 +1,10 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import * as Sprite from '../../shared/src/sprites'
-import { ITEMS } from '../../shared/src/items-list'
+import { ITEMS, ItemId } from '../../shared/src/items-list'
 
-// Mirror from dowsing-machine.ts
 import { radioQuizHiddenIds, gameConfigLoad} from './dowsing-badge'
 import {CLEAR_BELL} from '../../shared/src/quests'
-import { ItemId } from '../../shared/src/type-item';
 import { F } from '../../shared/src/server-types';
 import { Lottery, RadioQuiz, Users } from './db-types';
 import { awardItem } from './users.utils';
@@ -170,7 +168,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
     <p>Let's see if you have a match...</p>
     <p>
   `
-  let item = undefined
+  let item;
   switch (matchCountMax) {
     case 0:
       html += `Hmm. None of your numbers match.`
@@ -179,31 +177,31 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
       html += `Only one of your numbers match. I'm sorry.`
       break;
     case 2:
-      item = Utils.randomItem(lotteryPrizesMap['2'])
+      item = Utils.randomItem(lotteryPrizesMap['2']) as ItemId
       html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Congratulations! Two digits matched, so you've won a ` +
           `<b>${ITEMS[item!].label}</b>.`
       break;
     case 3:
-      item = Utils.randomItem(lotteryPrizesMap['3'])
+      item = Utils.randomItem(lotteryPrizesMap['3']) as ItemId
       html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Wow! Three digits matched, so you've won a ` +
           `<b>${ITEMS[item!].label}</b>.`
       break;
     case 4:
-      item = Utils.randomItem(lotteryPrizesMap['4'])
+      item = Utils.randomItem(lotteryPrizesMap['4']) as ItemId
       html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Incredible! Four digits matched, so you've won a ` +
           `<b>${ITEMS[item!].label}</b>.`
       break;
     case 5:
-      item = Utils.randomItem(lotteryPrizesMap['5'])
+      item = Utils.randomItem(lotteryPrizesMap['5']) as ItemId
       html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Amazing! Five digits matched, so you've won a ` +
           `<b>${ITEMS[item!].label}</b>.`
       break;
     case 6:
-      item = Utils.randomItem(lotteryPrizesMap['6'])
+      item = Utils.randomItem(lotteryPrizesMap['6']) as ItemId
       html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the ` +
           `<b>${ITEMS[item!].label}</b>!`

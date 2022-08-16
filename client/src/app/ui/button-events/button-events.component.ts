@@ -3,10 +3,9 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { Users } from '../../../../../shared/src/server-types';
-import { Event, Events } from '../../../../../shared/src/events';
+import { Event, Events, EventId } from '../../../../../shared/src/events';
 import { Badge } from '../../../../../shared/src/badge3';
 import { ITEMS } from '../../../../../shared/src/items-list';
-import { EventId } from '../../../../../shared/src/type-events';
 import { LinksService } from 'src/app/links.service';
 
 @Component({

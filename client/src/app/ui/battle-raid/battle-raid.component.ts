@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
-import { ItemId } from '../../../../../shared/src/type-item';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 
 
 interface Raid {

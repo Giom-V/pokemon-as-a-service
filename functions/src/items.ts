@@ -3,15 +3,12 @@ import * as admin from 'firebase-admin'
 import { Badge } from '../../shared/src/badge3';
 import * as Sprite from '../../shared/src/sprites';
 import {DirectMap, getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
-import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as Pkmn from '../../shared/src/pokemon'
 import { Users } from './db-types';
-import { Globe } from '../../shared/src/locations-list';
-import { ItemId } from '../../shared/src/type-item';
 import { salamander } from './salamander';
 import { addPokemon, awardItem, hasItem, hasPokemon, removePokemon } from './users.utils';
-import { ITEMS } from '../../shared/src/items-list';
-import { MoveId } from '../../shared/src/type-move';
+import { ITEMS, ItemId } from '../../shared/src/items-list';
+import { MoveId } from '../../shared/src/type-move-meta';
 import { shinyRate } from './game-config';
 import { accomodateResearch } from './research-quests';
 import spacetime from 'spacetime';

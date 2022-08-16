@@ -1,23 +1,20 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge, Pokemon } from '../../shared/src/badge3';
-import { ItemEntry, ItemEntryAdventureLog } from './items';
+import { ItemEntry } from './items';
 import * as Pkmn from '../../shared/src/pokemon'
 import { randomItem } from './utils';
-import { ItemId } from '../../shared/src/type-item';
+import { ItemId } from '../../shared/src/items-list';
 import * as ST from '../../shared/src/server-types';
 import * as DB from './db-types';
 import { addPokemon, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils';
-import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, daycareItems, DayCareEvolution, daycareEvolution } from './day-care.utils';
+import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, DayCareEvolution, daycareEvolution } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
-import { useItem } from '../../shared/src/items-availablity';
-import { Globe } from '../../shared/src/locations-list';
-import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
+import { BadgeId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
 import { Ditto } from '../../shared/src/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
-import spacetime from 'spacetime';
 import { Mantine, Pangoro } from '../../shared/src/type-pokemon';
 import { getLocation } from './location';
 
