@@ -1030,4 +1030,22 @@ export const StatusMap = {
       return new Log()
     }
   }),
+  Beaking: ensure({
+    name: 'Beaking',
+    turnsActive: 0,
+    onActivation: (caster) => {
+      const log = new Log()
+      log.add(`${caster.species} began heating up`)
+      return log
+    },
+    onTargetMove: ({target, move}) => {
+      const log = new Log()
+      if (move.contact) {
+        // Burn them
+        APPLY_STATUS(target, StatusMap.Burn,
+            `Ouch! ${target.species} crashed into the flaming beak.`)
+      }
+      return log
+    },
+  }),
 }
