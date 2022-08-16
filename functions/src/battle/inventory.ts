@@ -2,11 +2,11 @@ import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeConditio
 import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
 import { StatusMap } from "./status"
 import { BadgeId, Type } from "../../../shared/src/pokemon/types"
-import { MoveId } from "../../../shared/src/type-move"
+import { MoveId } from "../../../shared/src/type-move-meta"
 import { TeamsBadge } from "../../../shared/src/badge2"
 import * as P from '../../../shared/src/type-pokemon'
-import {BattleItemId, ItemId} from '../../../shared/src/type-item'
-import { ITEMS } from "../../../shared/src/items-list"
+import {BattleItemId} from '../../../shared/src/type-item'
+import { ITEMS, ItemId } from "../../../shared/src/items-list"
 import { typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
 import { typeMatchup } from "./matchup"
@@ -166,16 +166,17 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
     log.add('Mega evolutions are not supported in this format.')
     return log
   }
-  // Modify stats
-  holder.attack = mega.attack
-  holder.defense = mega.defense
-  holder.spAttack = mega.spAttack
-  holder.spDefense = mega.spDefense
-  holder.speed = mega.speed
+  // Modify stats by a percent change of the mega buff.
+  // During raids, this means that the raid buff should remain the same.
+  holder.attack *= (mega.attack / pkmn.attack)
+  holder.defense *= (mega.defense / pkmn.defense)
+  holder.spAttack *= (mega.spAttack / pkmn.spAttack)
+  holder.spDefense *= (mega.spDefense / pkmn.spDefense)
+  holder.speed *= (mega.speed / pkmn.speed)
   if (mega.type2) {
     holder.type2 = mega.type2
   }
-  // Modify & replace move slots
+  // Modify & replace first few move slots
   mega.move.forEach((moveId, index) => {
     holder.movepool[index] = Movepool[moveId]
   })
@@ -839,6 +840,10 @@ export const Inventory: Inventory = {
   lumiosegalette: {
     name: 'Lumiouse Galette',
     onTurnEnd: removeStatus(`ate a Lumiose Galette. It recovered.`),
+  },
+  bigmalasada: {
+    name: 'Big Malasada',
+    onTurnEnd: removeStatus(`ate a Big Malasada. It recovered.`),
   },
   choiceband: {
     name: 'Choice Band',

@@ -1,8 +1,10 @@
 import { toBase10, toBase16, toBase64 } from './baseconv'
 import * as Pkmn from './pokemon'
 import { BadgeId, PokemonForm, PokemonId } from './pokemon/types'
-import { PokeballArr, PokeballId } from './type-item'
-import { locationArray, LocationId } from './type-location'
+import { PokeballId } from './items-list'
+import { PokeballArr } from './type-item'
+import { LocationId } from './locations-list'
+import { locationArray } from './type-location'
 import { TeamsBadge } from './badge2'
 
 export interface Personality {
