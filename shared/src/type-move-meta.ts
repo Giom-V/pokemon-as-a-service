@@ -10,6 +10,7 @@ interface IMoveTypeMap {
 }
 
 export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
+   "Accelerock": { name: "Accelerock", type: 'Rock', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "The user strikes the opponent with a rock of ever-increasing velocity." },
    "Acid": { name: "Acid", type: 'Poison', attackKey: 'spAttack', power: 0.6, accuracy: 1, flavor: "Opponents are hit by an acid spray which may lower Special Defense." },
    "Acid Armor": { name: "Acid Armor", type: 'Poison', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself in an acidic coating, sharply raising Defense." },
    "Acid Spray": { name: "Acid Spray", type: 'Poison', attackKey: 'spAttack', power: 0.6, accuracy: 1, flavor: "A burst of acid lowers the opponent's special defense." },
@@ -21,6 +22,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Air Cutter": { name: "Air Cutter", type: 'Flying', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "Razor-sharp blades of wind strike the opponent." },
    "Air Slash": { name: "Air Slash", type: 'Flying', attackKey: 'spAttack', power: 0.95, accuracy: 1, flavor: "Slices of air are hit by the opponent. It may cause a flich." },
    "Amnesia": { name: "Amnesia", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user forgets how to be hit by special attacks. Their special defense rises." },
+   "Anchor Shot": { name: "Anchor Shot", type: 'Steel', attackKey: 'attack', power: 1, accuracy: Infinity, flavor: "The target becomes tangled by the chain of an anchor." },
    "Ancient Power": { name: "Ancient Power", type: 'Rock', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The opponent is hit by fossilized rocks extracted through mystical power." },
    "Aqua Ring": { name: "Aqua Ring", type: 'Water', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user wraps itself in a watery cover that slowly heals over time." },
    "Aqua Jet": { name: "Aqua Jet", type: 'Water', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "A swift tackle in a watery covering. This move goes quickly." },
@@ -33,11 +35,13 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Attract": { name: "Attract", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "Causes the target to become infatuated." },
    "Aura Sphere": { name: "Aura Sphere", type: 'Fighting', attackKey: 'spAttack', power: 1, accuracy: Infinity, flavor: "The power of aura is bundled into a sphere and launched at the opponent. It cannot miss." },
    "Aurora Beam": { name: "Aurora Beam", type: 'Ice', attackKey: 'spAttack', power: 0.85, accuracy: 1, flavor: "A beam of cold colorful air hits the opponent. It might lower attack." },
+   "Aurora Veil": { name: "Aurora Veil", type: 'Ice', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user creates a beautiful aurora backdropped by the snow, protecting its side of the field." },
    "Autotomize": { name: "Autotomize", type: 'Steel', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user starts shedding pieces in an attempt to go faster. Its speed sharply rises." },
    "Avalanche": { name: "Avalanche", type: 'Ice', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user attack with a snowy crash. If it was hit this turn, the power doubles." },
    "Baby-Doll Eyes": { name: "Baby-Doll Eyes", type: 'Fairy', attackKey: 'attack', power: 0, accuracy: 1, flavor: "A feint that appeals to the target's sense of empathy. This move goes first." },
    "Barrage": { name: "Barrage", type: 'Normal', attackKey: 'attack', power: 0.95, accuracy: 0.85, flavor: "The target is assaulted by egg-like objects several times in a row." },
    "Barrier": { name: "Barrier", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user raises its defense sharply with a clear barrier." },
+   "Beak Blast": { name: "Beak Blast", type: 'Flying', attackKey: 'attack', power: 1.2, accuracy: 1, flavor: "The user takes a turn to start burning. Anyone striking at that time will be burned. Then it unleashes its own attack." },
    "Belch": { name: "Belch", type: 'Poison', attackKey: 'spAttack', power: 1.4, accuracy: 0.9, flavor: "The user consumes its berry. It doesn't go down well. In fact it comes up in a huge burst of gas." },
    "Belly Drum": { name: "Belly Drum", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user cuts its HP in half to maximize its attack." },
    "Bestow": { name: "Bestow", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user shares its item with a target who is not holding an item." },
@@ -56,6 +60,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Brave Bird": { name: "Brave Bird", type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges into the target with aerodynamic speeds. It causes some recoil." },
    "Brick Break": { name: "Brick Break", type: 'Fighting', attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user karate chops the target, breaking through screens." },
    "Brine": { name: "Brine", type: 'Water', attackKey: 'spAttack', power: 0.85, accuracy: 1, flavor: "The target is hit by salty water. The power doubles if the target is in a pinch." },
+   "Brutal Swing": { name: "Brutal Swing", type: 'Dark', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user spins around, hitting anyone around it." },
    "Bubble": { name: "Bubble", type: 'Water', attackKey: 'spAttack', power: 0.6, accuracy: 1, flavor: "The target is pelted by bubbles. It may lower their speed." },
    "Bubble Beam": { name: "Bubble Beam", type: 'Water', attackKey: 'spAttack', power: 0.85, accuracy: 1, flavor: "The target is hit by a stream of bubbles. It may lower their speed." },
    "Bug Bite": { name: "Bug Bite", type: 'Bug', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user eats the target's held item." },
@@ -74,6 +79,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Chatter": { name: "Chatter", type: 'Flying', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The target is hit by a cacaphony of noise. It confuses the target." },
    "Chip Away": { name: "Chip Away", type: 'Normal', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user strikes consistently, ignoring stat changes." },
    "Clamp": { name: "Clamp", type: 'Water', attackKey: 'attack', power: 0.55, accuracy: 0.85, flavor: "The target is clamped with clamps. They take damage for several turns." },
+   "Clanging Scales": { name: "Clanging Scales", type: 'Dragon', attackKey: 'attack', power: 1.3, accuracy: 1, flavor: "The scales on the user echo loudly. Its defense drops afterwards." },
    "Clear Smog": { name: "Clear Smog", type: 'Poison', attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The target is hit by a cloudy haze. Its stat changes go away." },
    "Close Combat": { name: "Close Combat", type: 'Fighting', attackKey: 'attack', power: 1.3, accuracy: 1, flavor: "The user strikes in close range to the target. The damage is immense, but its own defenses lower." },
    "Coil": { name: "Coil", type: 'Poison', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user tenses its body, ready to strike. Its physical stats rise." },
@@ -82,6 +88,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Confusion": { name: "Confusion", type: 'Psychic', attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The user strikes with a telekinetic force. It might confuse the target." },
    "Conversion": { name: "Conversion", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user converts its type to be one based on its movepool." },
    "Conversion2": { name: "Conversion2", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user changes its types to resist the last move it was hit with." },
+   "Core Enforcer": { name: "Core Enforcer", type: 'Dragon', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The power of many is condensed into one incredible strike. Oh dear it's quite strong." },
    "Cosmic Power": { name: "Cosmic Power", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user harnesses cosmic energy to boost its defenses." },
    "Cotton Guard": { name: "Cotton Guard", type: 'Grass', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user gathers fluffy material to drastically boost its defenses. It's so fluffy!" },
    "Cotton Spore": { name: "Cotton Spore", type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is struck by fluffy material, making it harder to move. Its speed drops." },
@@ -96,6 +103,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Dazzling Gleam": { name: "Dazzling Gleam", type: 'Fairy', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The targets are struck by a blinding light." },
    "Dark Pulse": { name: "Dark Pulse", type: 'Dark', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The target is hit by a pulse of dark thoughts. It might flinch." },
    "Dark Void": { name: "Dark Void", type: 'Dark', attackKey: 'attack', power: 0, accuracy: 0.5, flavor: "The targets are pulled into a void of total sleep." },
+   "Darkest Lariat": { name: "Darkest Lariat", type: 'Dark', attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "The target is struck by a wrestling move. Its defense stat buffs do not matter." },
    "Defense Curl": { name: "Defense Curl", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user curls into a ball and tries to hide from the stress of modern life. It's defense rises." },
    "Defense Order": { name: "Defense Order", type: 'Bug', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The order is given to protect the queen. The queen's defenses rise." },
    "Defog": { name: "Defog", type: 'Flying', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Items on the field are removed." },
@@ -117,6 +125,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Dragon Breath": { name: "Dragon Breath", type: 'Dragon', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The target is hit by a horrible breath that may leave them paralyzed." },
    "Dragon Claw": { name: "Dragon Claw", type: 'Dragon', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user strikes with its claws. It's *dragon* claws." },
    "Dragon Dance": { name: "Dragon Dance", type: 'Dragon', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user performs an ancient dance which boosts its attack and speed." },
+   "Dragon Hammer": { name: "Dragon Hammer", type: 'Dragon', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user collides into the opponent, dealing draconic damage." },
    "Dragon Pulse": { name: "Dragon Pulse", type: 'Dragon', attackKey: 'spAttack', power: 1.05, accuracy: 1, flavor: "The user emits a burst of draconic energy." },
    "Dragon Rage": { name: "Dragon Rage", type: 'Dragon', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user emits a burst of pure rage. This move always does the same amount of damage." },
    "Dragon Rush": { name: "Dragon Rush", type: 'Dragon', attackKey: 'attack', power: 1.2, accuracy: 0.75, flavor: "The user charges at the opponent with overwhelming power. The target may flinch." },
@@ -155,9 +164,11 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Final Gambit": { name: "Final Gambit", type: 'Fighting', attackKey: 'spAttack', power: 0, accuracy: 1, flavor: "The user goes all out in a final attack. It faints, but does the same amount of damage to the target." },
    "Fire Blast": { name: "Fire Blast", type: 'Fire', attackKey: 'spAttack', power: 1.3, accuracy: 0.85, flavor: "A five-pronged burst of fire strikes the target, which may burn them." },
    "Fire Fang": { name: "Fire Fang", type: 'Fire', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user bites the target with hot fangs. This may burn the target." },
+   "Fire Lash": { name: "Fire Lash", type: 'Bug', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user strkes with a lash made of flames. The target's defense will drop." },
    "Fire Pledge": { name: "Fire Pledge", type: 'Fire', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user scatters embers around the target. This may have more effects when paired with friends." },
    "Fire Punch": { name: "Fire Punch", type: 'Fire', attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user strikes the target with a flaming fist." },
    "Fire Spin": { name: "Fire Spin", type: 'Fire', attackKey: 'spAttack', power: 0.55, accuracy: 0.85, flavor: "The user traps the target in a fiery vortex for several turns." },
+   "First Impression": { name: "First Impression", type: 'Bug', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user moves quickly, dealing a great deal of damage at the start of battle." },
    "Fissure": { name: "Fissure", type: 'Ground', attackKey: 'attack', power: Infinity, accuracy: 0.3, flavor: "The earth opens up around the target, knocking them out instantly." },
    "Flail": { name: "Flail", type: 'Normal', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user strikes the target with a tackle. This move does more damage the more the user is damaged." },
    "Flame Burst": { name: "Flame Burst", type: 'Fire', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "The user shoots a ball of fire at the target. Burning embers may hit their neighbors." },
@@ -167,6 +178,8 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Flash": { name: "Flash", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user creates a burst of light, dropping the target's accuracy." },
    "Flash Cannon": { name: "Flash Cannon", type: 'Steel', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user hits the target with a beam of light. It might lower their special defense." },
    "Flatter": { name: "Flatter", type: 'Flying', attackKey: 'attack', power: 0, accuracy: 0.85, flavor: "The user flatters the target. The target's special attack rises, but becomes confused." },
+   "Fleur Cannon": { name: "Fleur Cannon", type: 'Ice', attackKey: 'spAttack', power: 1.5, accuracy: 0.9, flavor: "The user releases a beam of consolidated flower power. Its special attack subsequently drops." },
+   "Floral Healing": { name: "Floral Healing", type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user employs flowers to do its bidding: healing an ally." },
    "Flower Shield": { name: "Flower Shield", type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "A mysterious power boosts the defense of all Grass-types on the field." },
    "Fly": { name: "Fly", type: 'Flying', attackKey: 'attack', power: 1.1, accuracy: 0.95, flavor: "The user flies into the air and later strikes the target." },
    "Flying Press": { name: "Flying Press", type: 'Status', attackKey: 'attack', power: 1.2, accuracy: 0.95, flavor: "The user flies and crashes into the target. This move is both Fighting and Flying-type." },
@@ -240,6 +253,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Ice Beam": { name: "Ice Beam", type: 'Ice', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The target is hit by a chilly beam. They might freeze." },
    "Ice Burn": { name: "Ice Burn", type: 'Ice', attackKey: 'spAttack', power: 1.6, accuracy: 0.9, flavor: "The target is hit by a freezer burn. They might burn." },
    "Ice Fang": { name: "Ice Fang", type: 'Ice', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user noms into the target with freezing fangs. It might freeze them." },
+   "Ice Hammer": { name: "Ice Hammer", type: 'Ice', attackKey: 'attack', power: 1.2, accuracy: 0.9, flavor: "The user smacks opponent, lowering its own speed." },
    "Ice Punch": { name: "Ice Punch", type: 'Ice', attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user throws a chilly punch. It might freeze the target." },
    "Ice Shard": { name: "Ice Shard", type: 'Ice', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "The user chucks an icy brick swiftly." },
    "Icicle Crash": { name: "Icicle Crash", type: 'Ice', attackKey: 'attack', power: 1.05, accuracy: 0.9, flavor: "A large icicle is thrown at the target. It might cause flinching." },
@@ -261,6 +275,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Land's Wrath": { name: "Land's Wrath", type: 'Ground', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "All nearby foes are pulled into the land, which is feeling wrathful." },
    "Laser Focus": { name: "Laser Focus", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user takes a moment to focus. Their next hits might be more critical." },
    "Lava Plume": { name: "Lava Plume", type: 'Fire', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user explodes with gushes of lava, hitting all in sight." },
+   "Leafage": { name: "Leafage", type: 'Grass', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "The target is pelted by sharp leaves." },
    "Leaf Blade": { name: "Leaf Blade", type: 'Grass', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user slices with sharp blades of grass. Critical hits are more likely." },
    "Leaf Storm": { name: "Leaf Storm", type: 'Grass', attackKey: 'spAttack', power: 1.5, accuracy: 0.9, flavor: "The user assaults the target with an intense gust of leaves. This reduces the user's special attack." },
    "Leaf Tornado": { name: "Leaf Tornado", type: 'Grass', attackKey: 'spAttack', power: 0.85, accuracy: 0.9, flavor: "The user creates a vortex of leaves and strikes the target. This may lower the target's speed." },
@@ -273,6 +288,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Lovely Kiss": { name: "Lovely Kiss", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 0.75, flavor: "The user kisses the target and causes them to fall asleep." },
    "Low Sweep": { name: "Low Sweep", type: 'Fighting', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user strikes at the target's feet, lowering their speed." },
    "Lucky Chant": { name: "Lucky Chant", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user enchants themselves to prevent critical hits from landing." },
+   "Lunge": { name: "Lunge", type: 'Bug', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user lunges with a stinger of some kind. The target's attack subsequently drops" },
    "Luster Purge": { name: "Luster Purge", type: 'Psychic', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "The user emits a bright light. It has a chance to lower the target's special defense." },
    "Mach Punch": { name: "Mach Punch", type: 'Fighting', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "The fist moves at the speed of sound to hit the target." },
    "Magical Leaf": { name: "Magical Leaf", type: 'Grass', attackKey: 'spAttack', power: 0.8, accuracy: Infinity, flavor: "Leafs strike at the target. This move never misses." },
@@ -293,6 +309,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Metronome": { name: "Metronome", type: 'Normal', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user wags their fingers. Then something unexpected happens." },
    "Milk Drink": { name: "Milk Drink", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user produces a sweet dairy drink, healing itself." },
    "Mimic": { name: "Mimic", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user copies what the target is doing." },
+   "Mind Blown": { name: "Mind Blown", type: 'Fire', attackKey: 'spAttack', power: 1.7, accuracy: 1, flavor: "The user throws its head and it literally explodes. Geez that's gotta hurt." },
    "Minimize": { name: "Minimize", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user shrinks itself, making it more nimble and evasive." },
    "Miracle Eye": { name: "Miracle Eye", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The power of a magic eye allows Dark-types to be hit by Psychic-type moves." },
    "Mirror Coat": { name: "Mirror Coat", type: 'Psychic', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user retaliates against the target's special attack." },
@@ -301,6 +318,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Mist Ball": { name: "Mist Ball", type: 'Psychic', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "The user shoots a flurry of down. This may drop the target's special attack." },
    "Misty Terrain": { name: "Misty Terrain", type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Incenses the field to make it misty. This applies some benefits." },
    "Moonblast": { name: "Moonblast", type: 'Fairy', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user harnesses lunar power in this attack. The target's special defense might drop." },
+   "Moongeist Beam": { name: "Moongeist Beam", type: 'Ghost', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user attacks with a ray formed by lunar energy." },
    "Moonlight": { name: "Moonlight", type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user repairs damage with moonlight. The amount healed depends on the sun's strength." },
    "Morning Sun": { name: "Morning Sun", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user repairs damage with sunlight. The amount healed depends on the sun's strength." },
    "Mud-Slap": { name: "Mud-Slap", type: 'Ground', attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The user throws mud at the target. Their speed drops." },
@@ -330,7 +348,9 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Petal Blizzard": { name: "Petal Blizzard", type: 'Grass', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The user emits a burst of flower petals, striking everyone." },
    "Petal Dance": { name: "Petal Dance", type: 'Grass', attackKey: 'spAttack', power: 1.4, accuracy: 1, flavor: "The user spins around quickly with bursts of petals. It shortly leaves the user confused." },
    "Phantom Force": { name: "Phantom Force", type: 'Ghost', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user disappears and then hits the target. This move will pentrate protective barriers." },
+   "Photon Geyser": { name: "Photon Geyser", type: 'Psychic', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user lets out a burst of tiny light particles. The stat used is always highest." },
    "Pin Missile": { name: "Pin Missile", type: 'Bug', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user shoots out multiple pins at the target." },
+   "Plasma Fists": { name: "Plasma Fists", type: 'Electric', attackKey: 'attack', power: 1.2, accuracy: 1, flavor: "The user strikes with the electricity built up in its fists. Electrons remain on the field after." },
    "Play Nice": { name: "Play Nice", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user looks like they want to share. The target lowers their attack." },
    "Play Rough": { name: "Play Rough", type: 'Fairy', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user strikes the target with a playful force. The target's attack may drop." },
    "Pluck": { name: "Pluck", type: 'Flying', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user swoops down and plucks an item from the target." },
@@ -347,12 +367,15 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Power Split": { name: "Power Split", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user and the target decide to split the difference in their attack stats." },
    "Power Swap": { name: "Power Swap", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user decides to swap its attacking power with the target." },
    "Power Trick": { name: "Power Trick", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user swaps their attack and defensive stats." },
+   "Power Trip": { name: "Power Trip", type: 'Dark', attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The stat buffs from the user are employed to deal massive damage." },
    "Power-Up Punch": { name: "Power-Up Punch", type: 'Fighting', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "A weak punch that only gets stronger with repeated use." },
    "Power Whip": { name: "Power Whip", type: 'Grass', attackKey: 'attack', power: 1.3, accuracy: 0.85, flavor: "The user extends a grassy whip at the target with great force." },
    "Precipice Blades": { name: "Precipice Blades", type: 'Ground', attackKey: 'attack', power: 1.4, accuracy: 0.85, flavor: "The edge of the earth bursts forward and strkes the targets." },
    "Present": { name: "Present", type: 'Normal', attackKey: 'spAttack', power: 1, accuracy: 0.9, flavor: "The user pulls a gift out and gives it to the target. What happens when the target opens it? Nobody knows for sure." },
+   "Prismatic Laser": { name: "Prismatic Laser", type: 'Psychic', attackKey: 'spAttack', power: 1.8, accuracy: 1, flavor: "The user unleashes an awe-inspiring burst of rainbow power. The user cannot move the next turn." },
    "Protect": { name: "Protect", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself in a protective barrier, blocking attacks against it." },
    "Psychic": { name: "Psychic", type: 'Psychic', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The user hits the target with telekinetic force. Their special defense may also drop." },
+   "Psychic Fangs": { name: "Psychic Fangs", type: 'Psychic', attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "The user bites with supernatural fangs, breaking through screens." },
    "Psychic Terrain": { name: "Psychic Terrain", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Warps the field with psychic power. This applies some benefits." },
    "Psycho Boost": { name: "Psycho Boost", type: 'Psychic', attackKey: 'spAttack', power: 1.7, accuracy: 0.9, flavor: "The user emits a single burst of telekinetic energy. While powerful, their special attack drops." },
    "Psycho Cut": { name: "Psycho Cut", type: 'Psychic', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user strikes the target with a physical manifestation of psychic energy. Critical hits are more likely." },
@@ -379,6 +402,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Relic Song": { name: "Relic Song", type: 'Normal', attackKey: 'spAttack', power: 0.95, accuracy: 1, flavor: "The user sings an old song." },
    "Rest": { name: "Rest", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user takes a nap in the middle of battle! Somehow it helps." },
    "Return": { name: "Return", type: 'Normal', attackKey: 'attack', power: 0.71, accuracy: 1, flavor: "The user attacks with the power of friendship" },
+   "Revelation Dance": { name: "Revelation Dance", type: 'Normal', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The user dances with a mystical energy. The type of this move is based on the form." },
    "Reversal": { name: "Reversal", type: 'Fighting', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user retaliates. The more damage it has, the more this move does." },
    "Roar of Time": { name: "Roar of Time", type: 'Dragon', attackKey: 'spAttack', power: 1.7, accuracy: 0.9, flavor: "The user attacks with the power of time. It needs to recharge after." },
    "Rock Blast": { name: "Rock Blast", type: 'Rock', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user attacks with multiple rocks in succession." },
@@ -408,6 +432,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Seed Flare": { name: "Seed Flare", type: 'Grass', attackKey: 'spAttack', power: 1.4, accuracy: 0.85, flavor: "The user emits a shock wave that strikes the target. Their special defense may drop sharply." },
    "Self-Destruct": { name: "Self-Destruct", type: 'Normal', attackKey: 'attack', power: 2.25, accuracy: 1, flavor: "The user blows up. It does devastating damage to all those nearby." },
    "Shadow Ball": { name: "Shadow Ball", type: 'Ghost', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user attacks with an orb of spectral energy. It might lower the target's special defense." },
+   "Shadow Bone": { name: "Shadow Bone", type: 'Ghost', attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "The user attacks with the power of a ghastly bone. Where did this bone come from?" },
    "Shadow Claw": { name: "Shadow Claw", type: 'Ghost', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user slashes at the target with a spectral claw. Critical hits are more likely." },
    "Shadow Force": { name: "Shadow Force", type: 'Ghost', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user disappears and then hits the target. This move will pentrate protective barriers." },
    "Shadow Punch": { name: "Shadow Punch", type: 'Ghost', attackKey: 'attack', power: 0.9, accuracy: Infinity, flavor: "The user thrusts their fist with the power of shadows. This move always hits." },
@@ -442,9 +467,14 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Soak": { name: "Soak", type: 'Water', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is drenched in so much water they literally become a Water-type." },
    "Soft-Boiled": { name: "Soft-Boiled", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user consumes a healthy snack, healing itself." },
    "Solar Beam": { name: "Solar Beam", type: 'Grass', attackKey: 'spAttack', power: 1.4, accuracy: 1, flavor: "The user draws in light and then attacks with energy from the sun." },
+   "Solar Blade": { name: "Solar Blade", type: 'Grass', attackKey: 'attack', power: 1.45, accuracy: 1, flavor: "The user draws in light and then attacks with energy from the sun." },
    "Spacial Rend": { name: "Spacial Rend", type: 'Dragon', attackKey: 'spAttack', power: 1.1, accuracy: 0.95, flavor: "The user strikes by bending the fabric of space around the target. Critical hits are more likely." },
    "Spark": { name: "Spark", type: 'Electric', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user tackles the target with electrical energy. The target may become paralyzed." },
+   "Sparkling Aria": { name: "Sparkling Aria", type: 'Water', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The user emits an operatic bubble, popping at everyone. Burned targets will find themselves healed." },
+   "Spectral Thief": { name: "Spectral Thief", type: 'Ghost', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user steals the target's stat boosts. Then it strikes." },
+   "Speed Swap": { name: "Speed Swap", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user swaps its speed stat with the target." },
    "Spiky Shield": { name: "Spiky Shield", type: 'Grass', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user protects itself with its spines. If the target strikes head-on, it will take damage." },
+   "Spirit Shackle": { name: "Spirit Shackle", type: 'Ghost', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user draws back an arrow with a ghastly spirit. The target is then hit and trapped in its place." },
    "Splash": { name: "Splash", type: 'Normal', attackKey: 'attack', power: 1, accuracy: Infinity, flavor: "The user splashes around. Nobody knows why." },
    "Spore": { name: "Spore", type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user emits an aromatic pollen that puts the target to sleep." },
    "Steam Eruption": { name: "Steam Eruption", type: 'Water', attackKey: 'spAttack', power: 1.3, accuracy: 0.95, flavor: "The user unleashes a burst of piping hot water, which might even burn the target." },
@@ -456,6 +486,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Stored Power": { name: "Stored Power", type: 'Psychic', attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The user emits a powerful telekinetic burst whose power depends on its stat buffs." },
    "Storm Throw": { name: "Storm Throw", type: 'Fighting', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user grabs the target and throws them. This move always hits." },
    "Strength": { name: "Strength", type: 'Normal', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user pushes with great force." },
+   "Strength Sap": { name: "Strength Sap", type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is sapped of its attacking prowess. It heals the user." },
    "String Shot": { name: "String Shot", type: 'Bug', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is covered in a sticky web. Their speed drops." },
    "Struggle": { name: "Struggle", type: 'Status', attackKey: 'attack', power: 0.5, accuracy: Infinity, flavor: "The user fights with all it can do. It hurts itself too." },
    "Struggle Bug": { name: "Struggle Bug", type: 'Bug', attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The user resists the target with bug power. The target's special attack drops." },
@@ -463,6 +494,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Submission": { name: "Submission", type: 'Fighting', attackKey: 'attack', power: 1, accuracy: 0.8, flavor: "The user tackles the target until they submit. The user is damaged too." },
    "Substitute": { name: "Substitute", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user creates a placeholder that can take damage." },
    "Sunny Day": { name: "Sunny Day", type: 'Fire', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user draws the sun to the battlefield. Better put on your sunglasses, as it gets pretty bright and hot." },
+   "Sunsteel Strike": { name: "Sunsteel Strike", type: 'Steel', attackKey: 'attack', power: 1.2, accuracy: 1, flavor: "The user attacks with a tackle formed by solar energy." },
    "Superpower": { name: "Superpower", type: 'Fighting', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user strikes with a ton of force. Their attack and defense drop afterwards." },
    "Supersonic": { name: "Supersonic", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 0.55, flavor: "The target hears a high-pitched screech which leaves them confused." },
    "Surf": { name: "Surf", type: 'Water', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "Everyone gets hit by a large tidal wave." },
@@ -480,6 +512,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Tail Slap": { name: "Tail Slap", type: 'Normal', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user smacks the target with their tail a few times in succession." },
    "Take Down": { name: "Take Down", type: 'Normal', attackKey: 'attack', power: 1.5, accuracy: 1, flavor: "The user charges at the target recklessly. They take damage too." },
    "Taunt": { name: "Taunt", type: 'Dark', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The opponent is insulted and can no longer use support moves." },
+   "Tearful Look": { name: "Tearful Look", type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user's eyes grow moist, lowering the attacking stats of the target." },
    "Techno Blast": { name: "Techno Blast", type: 'Normal', attackKey: 'spAttack', power: 1.4, accuracy: 1, flavor: "The user emits a burst of elemental energy. The type of this move depends." },
    "Telekinesis": { name: "Telekinesis", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The target begins to hover helplessly in the air, making them vulnerable to attacks." },
    "Thrash": { name: "Thrash", type: 'Normal', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user goes on an angry rampage. They become confused later on." },
@@ -498,6 +531,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Trick-or-Treat": { name: "Trick-or-Treat", type: 'Ghost', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is hit by a strange force and becomes Ghost-type." },
    "Trick Room": { name: "Trick Room", type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user causes the battlefield to warp, making slow fast and vice versa." },
    "Triple Kick": { name: "Triple Kick", type: 'Fighting', attackKey: 'attack', power: 1.11, accuracy: 1, flavor: "The user strikes at the target with each of its three legs." },
+   "Trop Kick": { name: "Trop Kick", type: 'Grass', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user kicks the target with the power of the tropics. The target's attack subsequently drops" },
    "Twineedle": { name: "Twineedle", type: 'Bug', attackKey: 'attack', power: 0.7, accuracy: 1, flavor: "The user stabs twice with spikes. The target may be poisoned." },
    "Uproar": { name: "Uproar", type: 'Normal', attackKey: 'spAttack', power: 0.5, accuracy: 1, flavor: "The user screeches so loud that even those sleeping awaken. Their special attack raises with each use." },
    "Vacuum Wave": { name: "Vacuum Wave", type: 'Fighting', attackKey: 'spAttack', power: 0.6, accuracy: 1, flavor: "The user strikes quickly with a burst of kinetic energy." },
@@ -530,6 +564,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Yawn": { name: "Yawn", type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user looks drowsy. Their contagious yawn causes the target to also grow tired." },
    "Zap Cannon": { name: "Zap Cannon", type: 'Electric', attackKey: 'spAttack', power: 1.4, accuracy: 0.5, flavor: "The user unleashes a devastating burst of power. The target becomes paralyzed." },
    "Zen Headbutt": { name: "Zen Headbutt", type: 'Psychic', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user tackles the target in a meditative strike. The target might flinch." },
+   "Zing Zap": { name: "Zing Zap", type: 'Electric', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user lunges with electrical force, potentially causing the target to flinch." },
    "Double-Edge_Aerilate": { name: "Double-Edge", type: 'Flying', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
    "Double-Edge_Galvanize": { name: "Double-Edge", type: 'Electric', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
    "Self-Destruct_Galvanize": { name: "Self-Destruct", type: 'Electric', attackKey: 'attack', power: 2.25, accuracy: 1, flavor: "The user blows up. It does devastating damage to all those nearby." },
@@ -566,6 +601,7 @@ export const SupportMoves: MoveId[] = [
    "Aromatherapy",
    "Aromatic Mist",
    "Attract",
+   "Aurora Veil",
    "Autotomize",
    "Baby-Doll Eyes",
    "Barrier",
@@ -604,8 +640,10 @@ export const SupportMoves: MoveId[] = [
    "Fake Tears",
    "Feather Dance",
    "Final Gambit",
+   "First Impression",
    "Flash",
    "Flatter",
+   "Floral Healing",
    "Flower Shield",
    "Focus Energy",
    "Foresight",
@@ -696,8 +734,10 @@ export const SupportMoves: MoveId[] = [
    "Smokescreen",
    "Soak",
    "Soft-Boiled",
+   "Speed Swap",
    "Spiky Shield",
    "Spore",
+   "Strength Sap",
    "String Shot",
    "Stun Spore",
    "Substitute",
@@ -712,6 +752,7 @@ export const SupportMoves: MoveId[] = [
    "Tailwind",
    "Tail Glow",
    "Taunt",
+   "Tearful Look",
    "Telekinesis",
    "Thunder Wave",
    "Tickle",
@@ -731,6 +772,7 @@ export const SupportMoves: MoveId[] = [
    "Thunder Wave_Normalize",
 ]
 export type MoveId =
+  "Accelerock" |
   "Acid" |
   "Acid Armor" |
   "Acid Spray" |
@@ -742,6 +784,7 @@ export type MoveId =
   "Air Cutter" |
   "Air Slash" |
   "Amnesia" |
+  "Anchor Shot" |
   "Ancient Power" |
   "Aqua Ring" |
   "Aqua Jet" |
@@ -754,11 +797,13 @@ export type MoveId =
   "Attract" |
   "Aura Sphere" |
   "Aurora Beam" |
+  "Aurora Veil" |
   "Autotomize" |
   "Avalanche" |
   "Baby-Doll Eyes" |
   "Barrage" |
   "Barrier" |
+  "Beak Blast" |
   "Belch" |
   "Belly Drum" |
   "Bestow" |
@@ -777,6 +822,7 @@ export type MoveId =
   "Brave Bird" |
   "Brick Break" |
   "Brine" |
+  "Brutal Swing" |
   "Bubble" |
   "Bubble Beam" |
   "Bug Bite" |
@@ -795,6 +841,7 @@ export type MoveId =
   "Chatter" |
   "Chip Away" |
   "Clamp" |
+  "Clanging Scales" |
   "Clear Smog" |
   "Close Combat" |
   "Coil" |
@@ -803,6 +850,7 @@ export type MoveId =
   "Confusion" |
   "Conversion" |
   "Conversion2" |
+  "Core Enforcer" |
   "Cosmic Power" |
   "Cotton Guard" |
   "Cotton Spore" |
@@ -817,6 +865,7 @@ export type MoveId =
   "Dazzling Gleam" |
   "Dark Pulse" |
   "Dark Void" |
+  "Darkest Lariat" |
   "Defense Curl" |
   "Defense Order" |
   "Defog" |
@@ -838,6 +887,7 @@ export type MoveId =
   "Dragon Breath" |
   "Dragon Claw" |
   "Dragon Dance" |
+  "Dragon Hammer" |
   "Dragon Pulse" |
   "Dragon Rage" |
   "Dragon Rush" |
@@ -876,9 +926,11 @@ export type MoveId =
   "Final Gambit" |
   "Fire Blast" |
   "Fire Fang" |
+  "Fire Lash" |
   "Fire Pledge" |
   "Fire Punch" |
   "Fire Spin" |
+  "First Impression" |
   "Fissure" |
   "Flail" |
   "Flame Burst" |
@@ -888,6 +940,8 @@ export type MoveId =
   "Flash" |
   "Flash Cannon" |
   "Flatter" |
+  "Fleur Cannon" |
+  "Floral Healing" |
   "Flower Shield" |
   "Fly" |
   "Flying Press" |
@@ -961,6 +1015,7 @@ export type MoveId =
   "Ice Beam" |
   "Ice Burn" |
   "Ice Fang" |
+  "Ice Hammer" |
   "Ice Punch" |
   "Ice Shard" |
   "Icicle Crash" |
@@ -982,6 +1037,7 @@ export type MoveId =
   "Land's Wrath" |
   "Laser Focus" |
   "Lava Plume" |
+  "Leafage" |
   "Leaf Blade" |
   "Leaf Storm" |
   "Leaf Tornado" |
@@ -994,6 +1050,7 @@ export type MoveId =
   "Lovely Kiss" |
   "Low Sweep" |
   "Lucky Chant" |
+  "Lunge" |
   "Luster Purge" |
   "Mach Punch" |
   "Magical Leaf" |
@@ -1014,6 +1071,7 @@ export type MoveId =
   "Metronome" |
   "Milk Drink" |
   "Mimic" |
+  "Mind Blown" |
   "Minimize" |
   "Miracle Eye" |
   "Mirror Coat" |
@@ -1022,6 +1080,7 @@ export type MoveId =
   "Mist Ball" |
   "Misty Terrain" |
   "Moonblast" |
+  "Moongeist Beam" |
   "Moonlight" |
   "Morning Sun" |
   "Mud-Slap" |
@@ -1051,7 +1110,9 @@ export type MoveId =
   "Petal Blizzard" |
   "Petal Dance" |
   "Phantom Force" |
+  "Photon Geyser" |
   "Pin Missile" |
+  "Plasma Fists" |
   "Play Nice" |
   "Play Rough" |
   "Pluck" |
@@ -1068,12 +1129,15 @@ export type MoveId =
   "Power Split" |
   "Power Swap" |
   "Power Trick" |
+  "Power Trip" |
   "Power-Up Punch" |
   "Power Whip" |
   "Precipice Blades" |
   "Present" |
+  "Prismatic Laser" |
   "Protect" |
   "Psychic" |
+  "Psychic Fangs" |
   "Psychic Terrain" |
   "Psycho Boost" |
   "Psycho Cut" |
@@ -1100,6 +1164,7 @@ export type MoveId =
   "Relic Song" |
   "Rest" |
   "Return" |
+  "Revelation Dance" |
   "Reversal" |
   "Roar of Time" |
   "Rock Blast" |
@@ -1129,6 +1194,7 @@ export type MoveId =
   "Seed Flare" |
   "Self-Destruct" |
   "Shadow Ball" |
+  "Shadow Bone" |
   "Shadow Claw" |
   "Shadow Force" |
   "Shadow Punch" |
@@ -1163,9 +1229,14 @@ export type MoveId =
   "Soak" |
   "Soft-Boiled" |
   "Solar Beam" |
+  "Solar Blade" |
   "Spacial Rend" |
   "Spark" |
+  "Sparkling Aria" |
+  "Spectral Thief" |
+  "Speed Swap" |
   "Spiky Shield" |
+  "Spirit Shackle" |
   "Splash" |
   "Spore" |
   "Steam Eruption" |
@@ -1177,6 +1248,7 @@ export type MoveId =
   "Stored Power" |
   "Storm Throw" |
   "Strength" |
+  "Strength Sap" |
   "String Shot" |
   "Struggle" |
   "Struggle Bug" |
@@ -1184,6 +1256,7 @@ export type MoveId =
   "Submission" |
   "Substitute" |
   "Sunny Day" |
+  "Sunsteel Strike" |
   "Superpower" |
   "Supersonic" |
   "Surf" |
@@ -1201,6 +1274,7 @@ export type MoveId =
   "Tail Slap" |
   "Take Down" |
   "Taunt" |
+  "Tearful Look" |
   "Techno Blast" |
   "Telekinesis" |
   "Thrash" |
@@ -1219,6 +1293,7 @@ export type MoveId =
   "Trick-or-Treat" |
   "Trick Room" |
   "Triple Kick" |
+  "Trop Kick" |
   "Twineedle" |
   "Uproar" |
   "Vacuum Wave" |
@@ -1251,6 +1326,7 @@ export type MoveId =
   "Yawn" |
   "Zap Cannon" |
   "Zen Headbutt" |
+  "Zing Zap" |
   "Double-Edge_Aerilate" |
   "Double-Edge_Galvanize" |
   "Self-Destruct_Galvanize" |

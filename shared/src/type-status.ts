@@ -66,4 +66,5 @@ export type StatusId =
   "Future Seen" |
   "Hand Helped" |
   "Sleuthed" |
-  "EyedUp"
+  "EyedUp" |
+  "Beaking"
