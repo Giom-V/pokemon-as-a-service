@@ -649,6 +649,18 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => true,
   },
+  bluepokeblock: {
+    filter: [
+      B2.Potw(P.Feebas),
+    ],
+    pokemon: {
+      [B2.Potw(P.Feebas)]: {
+        badge: B2.Potw(P.Milotic),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
   razorclaw: {
     filter: [
       B2.Potw(P.Sneasel),
