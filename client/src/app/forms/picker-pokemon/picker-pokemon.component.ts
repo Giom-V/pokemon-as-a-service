@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { TPokemon } from '../../../../../shared/src/badge-inflate';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -21,7 +21,7 @@ interface SelectionInternal {
   templateUrl: './picker-pokemon.component.html',
   styleUrls: ['./picker-pokemon.component.css']
 })
-export class PickerPokemonComponent implements OnInit {
+export class PickerPokemonComponent implements OnInit, OnDestroy {
   @Input('multiple') multiple: boolean = false
   @ViewChild('cel') celDialog: CelDialogComponent
   readonly selection: Subject<PokemonId[]> = new Subject()
@@ -35,6 +35,7 @@ export class PickerPokemonComponent implements OnInit {
   exec = {
     runCel: false,
   }
+  firebaseListener?: any
 
   get count() {
     if (this.filteredEntries.length === 0) return 0
@@ -60,7 +61,7 @@ export class PickerPokemonComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
         this.customTags = user.customTags ?? []
@@ -75,6 +76,10 @@ export class PickerPokemonComponent implements OnInit {
         this.entries = []
       }
     })
+  }
+
+  ngOnDestroy(): void {
+    this.firebaseListener?.unsubscribe()
   }
 
   isSelected(species: PokemonId, index: number) {

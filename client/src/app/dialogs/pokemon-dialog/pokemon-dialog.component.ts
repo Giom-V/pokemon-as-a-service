@@ -1,4 +1,4 @@
-import { ElementRef } from '@angular/core';
+import { ElementRef, OnDestroy } from '@angular/core';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import * as Pkmn from '../../../../../shared/src/pokemon';
@@ -26,7 +26,7 @@ type Predicate = (pkmn: PokemonId) => boolean
   templateUrl: './pokemon-dialog.component.html',
   styleUrls: ['./pokemon-dialog.component.css']
 })
-export class PokemonDialogComponent implements OnInit {
+export class PokemonDialogComponent implements OnInit, OnDestroy {
   @Input('show') show: string = 'true'
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('paginator') paginator?: MatPaginator
@@ -54,6 +54,7 @@ export class PokemonDialogComponent implements OnInit {
   exec = {
     runCel: false,
   }
+  firebaseListener?: any
 
   constructor(
     private firebase: FirebaseService,
@@ -85,7 +86,7 @@ export class PokemonDialogComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.useCel = user.settings.flagSearch2
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
@@ -99,6 +100,10 @@ export class PokemonDialogComponent implements OnInit {
         this.entries = []
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   open() {

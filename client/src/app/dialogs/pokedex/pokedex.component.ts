@@ -1,4 +1,4 @@
-import { OnChanges, ViewChild } from '@angular/core';
+import { OnChanges, OnDestroy, ViewChild } from '@angular/core';
 import {Component, Inject, Input, NgModule} from '@angular/core';
 import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
 import { SpritePokemonComponent } from 'src/app/ui/sprite-pokemon/sprite-pokemon.component';
@@ -16,6 +16,7 @@ import { Globe } from '../../../../../shared/src/locations-list';
 import { OnInit } from '@angular/core';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE } from '../../../../../shared/src/quests';
 import { TagComponent } from '../tag/tag.component';
+import { Users } from '../../../../../shared/src/server-types';
 
 export interface PokedexData {
   badge: PokemonId
@@ -26,8 +27,9 @@ export interface PokedexData {
   templateUrl: './pokedex.component.html',
   styleUrls: ['./pokedex.component.css']
 })
-export class PokedexDialog implements OnInit {
+export class PokedexDialog implements OnInit, OnDestroy {
   @ViewChild('tagger') tagger?: TagComponent
+  user?: Users.Doc
   badge?: Badge
   canTag: boolean = false
   pokemon?: PokemonDoc
@@ -67,6 +69,7 @@ export class PokedexDialog implements OnInit {
   customTags: string[] = []
   tags: string[] = []
   hasMega = false
+  firebaseListener?: any
 
   get caughtLocation() {
     const location = this.badge.personality.location
@@ -86,8 +89,9 @@ export class PokedexDialog implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
+        this.user = user
         this.unlocked = {
           moves: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
           tiers: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
@@ -101,6 +105,10 @@ export class PokedexDialog implements OnInit {
         this.customTags = user.customTags
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   openDex(pkmnId: PokemonId, canTag: boolean = false) {
@@ -187,19 +195,18 @@ export class PokedexDialog implements OnInit {
       }
     }
 
-    this.firebase.subscribeUser(user => {
-      const {pokemon} = user
-      const badgeSet: Set<PokemonId> = new Set(Object.keys(pokemon) as PokemonId[])
-      this.caughtForms = []
-      // Need to find the simplest form, but then reconvert that to a canonical badge
-      const simple = Badge.fromLegacy(this.badge.toSimple()).toString()
-      badgeSet.forEach(setId => {
-        const {match} = Badge.match(simple, [setId], MATCH_REQS)
-        if (match) {
-          this.caughtForms!.push(setId)
-        }
-      })
+    const {pokemon} = this.user
+    const badgeSet: Set<PokemonId> = new Set(Object.keys(pokemon) as PokemonId[])
+    this.caughtForms = []
+    // Need to find the simplest form, but then reconvert that to a canonical badge
+    const simple = Badge.fromLegacy(this.badge.toSimple()).toString()
+    badgeSet.forEach(setId => {
+      const {match} = Badge.match(simple, [setId], MATCH_REQS)
+      if (match) {
+        this.caughtForms!.push(setId)
+      }
     })
+    this.caughtForms.sort()
   }
 
   close() {

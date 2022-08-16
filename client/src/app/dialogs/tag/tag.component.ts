@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { map, Observable, startWith } from 'rxjs';
 import { Badge, DEFAULT_TAGS } from '../../../../../shared/src/badge3';
@@ -15,7 +15,7 @@ import { F } from '../../../../../shared/src/server-types';
   templateUrl: './tag.component.html',
   styleUrls: ['./tag.component.css']
 })
-export class TagComponent implements OnInit {
+export class TagComponent implements OnInit, OnDestroy {
   @ViewChild('tagger') tagger?: ElementRef
   @ViewChild('tagInput') tagInput?: ElementRef<HTMLInputElement>
   separatorKeysCodes: number[] = [ENTER, COMMA]
@@ -27,6 +27,7 @@ export class TagComponent implements OnInit {
   exec = {
     applyTags: false
   }
+  firebaseListener?: any
 
   constructor(
     private firebase: FirebaseService,
@@ -36,11 +37,6 @@ export class TagComponent implements OnInit {
       startWith(null),
       map((tag: string | null) => (tag ? this._filter(tag) : DEFAULT_TAGS.slice())),
     )
-    this.firebase.subscribeUser(user => {
-      if (user) {
-        this.customTagList = user.customTags ?? []
-      }
-    })
   }
 
   get customTagListStr() {
@@ -48,6 +44,15 @@ export class TagComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
+      if (user) {
+        this.customTagList = user.customTags ?? []
+      }
+    })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   open(species: PokemonId[]) {

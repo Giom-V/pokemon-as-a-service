@@ -1,4 +1,4 @@
-import { ElementRef, Input } from '@angular/core';
+import { ElementRef, Input, OnDestroy } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
 import { FirebaseService } from 'src/app/service/firebase.service';
@@ -31,7 +31,7 @@ type Event = 'CLOSE'
   templateUrl: './picker-items.component.html',
   styleUrls: ['./picker-items.component.css']
 })
-export class DialogItemsComponent implements OnInit {
+export class DialogItemsComponent implements OnInit, OnDestroy {
   @Input('multiuse') multiuse = true
   @Input('max') max: number = 1000 // means no max
   @ViewChild('dialog') dialog?: ElementRef
@@ -69,6 +69,7 @@ export class DialogItemsComponent implements OnInit {
   filterBag: ItemId[] = []
   _selection: SelectionInternal[] = []
   hoverTxt?: Hover
+  firebaseListener?: any
   readonly selection: Subject<ItemId[]> = new Subject()
   readonly events: Subject<Event> = new Subject()
 
@@ -83,7 +84,7 @@ export class DialogItemsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.bag = []
         ObjectEntries(user.items).forEach(([key, count]) => {
@@ -95,6 +96,10 @@ export class DialogItemsComponent implements OnInit {
         this.itemMap = user.items
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   filter(text: string) {
