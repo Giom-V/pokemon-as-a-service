@@ -5,7 +5,7 @@
 <collapsible-card>
   <span title>Available Recipes</span>
   <small>Here is everything you can craft.</small>
-  <mat-spinner *ngIf="availableRecipes.length === 0"></mat-spinner>
+  <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <ul>
     <button mat-icon-button *ngFor="let recipe of availableRecipes" (click)="openCraftingDialog(recipe.output)">
       <sprite-item item="{{recipe.output}}"></sprite-item>
@@ -16,7 +16,7 @@
 <collapsible-card>
   <span title>Unavailable Recipes</span>
   <small>By playing the game, you'll unlock more recipes.</small>
-  <mat-spinner *ngIf="unavailableRecipes.length === 0"></mat-spinner>
+  <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <ul>
     <button mat-icon-button *ngFor="let recipe of unavailableRecipes" (click)="reportError(recipe.output)">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>

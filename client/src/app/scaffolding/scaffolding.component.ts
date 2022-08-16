@@ -3,7 +3,7 @@
  *
  * Equivalent to the earlier 'my-app.js'
  */
-import { AfterViewInit } from '@angular/core';
+import { AfterViewInit, OnDestroy } from '@angular/core';
 import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -48,7 +48,7 @@ interface Gate {
   templateUrl: './scaffolding.component.html',
   styleUrls: ['./scaffolding.component.css']
 })
-export class ScaffoldingComponent implements OnInit, AfterViewInit {
+export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('drawer') drawer?: ElementRef
   @ViewChild('refresh') refresh?: ElementRef
   @ViewChild('dialog') dialogPokedex?: ElementRef
@@ -73,6 +73,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     craft: false,
     voyages: false,
   }
+  firebaseListener?: any
 
   get questLabel() {
     const d = new Date()
@@ -116,7 +117,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
       timeBoss: timeBoss,
     }
     this.firebase.init()
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.firestoreManual = user.settings.disableRealtime
         this.gate.kanto = user.hiddenItemsFound.includes(CATCH_CHARM_RBY)
@@ -127,7 +128,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
         this.gate.bank = user.items['pokemonboxlink'] > 0
         this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
-        this.gate.craft = user.items['craftingkit'] > 0 || this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
+        this.gate.craft = user.items['craftingkit'] > 0
         this.gate.voyages = this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
 
         this.processBuddy(user)
@@ -145,6 +146,10 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
       this.drawerMode = 'over'
     }
     window.navigator.serviceWorker.register('/assets/cel.js')
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   ngAfterViewInit() {

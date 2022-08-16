@@ -3,13 +3,10 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import getQuestArgs from 'src/app/to-requirements';
-import { getAllPokemon } from '../../../../../shared/src/badge-inflate';
-import { Recipe, Recipes } from '../../../../../shared/src/crafting';
+import { Recipe, Recipes, RecipeId } from '../../../../../shared/src/crafting';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
-import { Globe } from '../../../../../shared/src/locations-list';
 import { Users, F } from '../../../../../shared/src/server-types';
-import { ItemId } from '../../../../../shared/src/type-item';
-import { RecipeId } from '../../../../../shared/src/type-recipes';
+import { ItemId } from '../../../../../shared/src/items-list';
 
 @Component({
   selector: 'page-craft',
@@ -20,6 +17,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   @ViewChild('crafting') crafting?: ElementRef
   @ViewChild('error') error?: ElementRef
   user: Users.Doc
+  processedRecipes = false
   availableRecipes: Recipe[] = []
   unavailableRecipes: Recipe[] = []
   selected?: Recipe
@@ -77,6 +75,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
           this.reasons[value.output] = available // Returns unlock msg 
         }
       })
+      this.processedRecipes = true
     })
   }
 

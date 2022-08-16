@@ -149,6 +149,14 @@
       <strong>Unlocked Areas:</strong>
       <br>
       {{user?.friendSafari}}
+      <span *ngIf="!user?.friendSafari">
+        You currently have no safari zones unlocked. Trade privately with
+        friends to add their zones.
+      </span>
+      <span *ngIf="user?.friendSafari === ''">
+        You currently have no safari zones unlocked. Trade privately with
+        friends to add their zones.
+      </span>
       <br><br>
 
       <sprite-item item="safariball" (click)="select('safariball')"></sprite-item>

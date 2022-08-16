@@ -267,7 +267,6 @@ export class PageBagComponent implements OnInit, OnDestroy {
       } else if (res.data.changeType === 'RESTORED') {
         this.action = 'restored'
       }
-      this.dialog.nativeElement!.showModal()
     } catch (e: any) {
       this.dialog.nativeElement!.close()
       this.snackbar.open(e.message, '', {duration: 5000})

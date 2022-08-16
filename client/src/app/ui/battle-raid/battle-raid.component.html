@@ -11,7 +11,7 @@
   The wild Pokémon grew bored and fled!
 </div>
 
-<div id="match-boss">
+<div id="match-boss" *ngIf="boss">
   <hp-bar *ngIf="bossHp" [hp]="bossHp" [width]="120" class="{{resultClass}}"></hp-bar><br>
   <sprite-pokemon class="completed-boss {{resultClass}}" badge="{{boss}}" held="{{bossItem || 'oran'}}"></sprite-pokemon>
 </div>
