@@ -354,7 +354,7 @@ export const kantoBuilder = {
     "speed": 45,
     "eggBase": "potw-010",
     "eggGroup": "Bug",
-    tiers: ['Traditional', 'Red Cup', 'Tiny Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-011": ensurePkmnBuilder({
@@ -383,6 +383,7 @@ export const kantoBuilder = {
     ],
     release: 'greatball',
     shiny: 'WILD',
+    tiers: [/*, 'Ultra Cup'*/],
   }),
   "potw-012": ensurePkmnBuilder({
     "eggGroup": "Bug",
@@ -414,7 +415,7 @@ export const kantoBuilder = {
       ['Air Cutter', 'Swift', 'Roost']
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Kalos Cup', 'Sky Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-013": ensurePkmnBuilder({
@@ -771,7 +772,7 @@ export const kantoBuilder = {
     "spDefense": 54,
     "spAttack": 40,
     shiny: 'WILD',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
   }),
   "potw-024": ensurePkmnBuilder({
     "spAttack": 65,
@@ -800,7 +801,7 @@ export const kantoBuilder = {
     "speed": 80,
     "eggBase": "potw-023",
     "eggGroup": ["Field", "Dragon"],
-    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-025": ensurePkmnBuilder({
@@ -835,7 +836,7 @@ export const kantoBuilder = {
     "eggBase": "potw-172",
     "eggGroup": ["Field", "Fairy"],
     levelTo: 'potw-026',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-026": ensurePkmnBuilder({
@@ -1380,7 +1381,7 @@ export const kantoBuilder = {
     "eggBase": "potw-041",
     "eggGroup": "Flying",
     "type2": "Flying",
-    tiers: ['Tiny Cup', 'Sky Cup'],
+    tiers: ['Tiny Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-042": ensurePkmnBuilder({
@@ -1413,7 +1414,7 @@ export const kantoBuilder = {
     ],
     "speed": 90,
     levelTo: 'potw-169',
-    tiers: ['Traditional', 'Red Cup', 'Sky Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-043": ensurePkmnBuilder({
@@ -1951,7 +1952,7 @@ export const kantoBuilder = {
     "eggBase": "potw-058",
     "eggGroup": "Field",
     levelTo: 'potw-059',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-059": ensurePkmnBuilder({
@@ -1984,7 +1985,7 @@ export const kantoBuilder = {
     "defense": 80,
     "type1": "Fire",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Arceus Cup',],
+    tiers: ['Traditional', 'Red Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-060": ensurePkmnBuilder({
@@ -2119,7 +2120,7 @@ export const kantoBuilder = {
     "defense": 15,
     "type1": "Psychic",
     "levelTo": "potw-064",
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-064": ensurePkmnBuilder({
@@ -2155,7 +2156,8 @@ export const kantoBuilder = {
     release: 'greatball',
     levelTo: 'potw-065',
     shiny: 'WILD',
-    "pokedex": "It emits special alpha waves from its body that induce headaches just by being close by."
+    "pokedex": "It emits special alpha waves from its body that induce headaches just by being close by.",
+    tiers: [/*, 'Ultra Cup'*/],
   }),
   "potw-065": ensurePkmnBuilder({
     "pokedex": "Its brain can outperform a super-computer. Its intelligence quotient is said to be 5,000.",
@@ -2191,7 +2193,7 @@ export const kantoBuilder = {
     "species": "Alakazam",
     release: 'ultraball',
     shiny: 'WILD',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
     mega: {
       attack: 50, defense: 65, spAttack: 175, spDefense: 105, speed: 150,
       move: ['Psychic'],
@@ -2667,7 +2669,7 @@ export const kantoBuilder = {
     "levelAt": 37,
     "defense": 65,
     "type1": "Water",
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-080": ensurePkmnBuilder({
@@ -2704,7 +2706,7 @@ export const kantoBuilder = {
     "hp": 95,
     "attack": 75,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
     mega: {
       attack: 75, defense: 180, spAttack: 130, spDefense: 80, speed: 30,
@@ -2740,7 +2742,7 @@ export const kantoBuilder = {
     ],
     "hp": 25,
     "attack": 35,
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-082": ensurePkmnBuilder({
@@ -2773,7 +2775,7 @@ export const kantoBuilder = {
     "eggBase": "potw-081",
     "eggGroup": "Mineral",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-083": ensurePkmnBuilder({
@@ -3105,7 +3107,7 @@ export const kantoBuilder = {
     "eggBase": "potw-092",
     "eggGroup": "Amorphous",
     "type2": "Poison",
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-093": ensurePkmnBuilder({
@@ -3139,7 +3141,7 @@ export const kantoBuilder = {
     "speed": 95,
     "eggBase": "potw-092",
     levelTo: 'potw-094',
-    tiers: [],
+    tiers: [/*, 'Ultra Cup'*/],
     release: 'greatball',
     shiny: 'WILD',
   }),
@@ -3175,7 +3177,7 @@ export const kantoBuilder = {
     "eggBase": "potw-092",
     "eggGroup": "Amorphous",
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
     shiny: 'WILD',
     mega: {
       attack: 65, defense: 80, spAttack: 170, spDefense: 95, speed: 130,
@@ -3247,7 +3249,7 @@ export const kantoBuilder = {
     "type1": "Psychic",
     "levelTo": "potw-097",
     "species": "Drowzee",
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-097": ensurePkmnBuilder({
@@ -3281,7 +3283,7 @@ export const kantoBuilder = {
     "speed": 67,
     "eggBase": "potw-096",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-098": ensurePkmnBuilder({
@@ -3807,7 +3809,7 @@ export const kantoBuilder = {
     "eggBase": "potw-113",
     "eggGroup": "Fairy",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
     evolveTo: ['potw-243'],
   }),
@@ -4104,7 +4106,7 @@ export const kantoBuilder = {
       ['Dazzling Gleam', 'Icy Wind', 'Recycle'],
     ],
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-123": ensurePkmnBuilder({
@@ -4850,7 +4852,7 @@ export const kantoBuilder = {
     "eggBase": "potw-143",
     "eggGroup": "Monster",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
     shiny: 'WILD',
   }),
   "potw-144": ensurePkmnBuilder({

@@ -1730,7 +1730,7 @@ export const unovaBuilder = {
   }),
   'potw-570': ensurePkmnBuilder({
     species: 'Zorua', type1: 'Dark',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     eggBase: 'potw-570', eggGroup: ['Field'],
     levelAt: 30, levelTo: 'potw-571',
     pokedex: `It changes into the forms of others to surprise them. Apparently, it often transforms into a silent child.`,
@@ -1748,11 +1748,12 @@ export const unovaBuilder = {
       ['Incinerate', 'Imprison'],
       ['Shadow Ball', 'Nasty Plot'],
       ['Throat Chop', 'Focus Blast', 'Scary Face'],
+      ['Snarl', 'Uproar', 'Double Team'],
     ],
   }),
   'potw-571': ensurePkmnBuilder({
     species: 'Zoroark', type1: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-570', eggGroup: ['Field'],
     pokedex: `Bonds between these Pokémon are very strong. It protects the safety of its pack by tricking its opponents.`,
     hp: 60, attack: 105, defense: 60, spAttack: 120, spDefense: 60, speed: 105,
@@ -1770,6 +1771,7 @@ export const unovaBuilder = {
       ['Night Slash', 'Flamethrower', 'Imprison'],
       ['Shadow Ball', 'Nasty Plot'],
       ['Throat Chop', 'Focus Blast', 'Scary Face'],
+      ['Snarl', 'Hyper Voice', 'Wish'],
     ],
   }),
   'potw-572': ensurePkmnBuilder({
@@ -1838,6 +1840,7 @@ export const unovaBuilder = {
       ['Dark Pulse', 'Magic Room'],
       ['Shock Wave', 'Trick Room'],
       ['Signal Beam', 'Flatter'],
+      ['Uproar', 'Heal Pulse'],
     ],
   }),
   'potw-575': ensurePkmnBuilder({
@@ -1862,6 +1865,7 @@ export const unovaBuilder = {
       ['Psyshock', 'Dark Pulse', 'Magic Room'],
       ['Thunderbolt', 'Trick Room'],
       ['Signal Beam', 'Flatter'],
+      ['Hyper Voice', 'Heal Pulse'],
     ],
   }),
   'potw-576': ensurePkmnBuilder({
@@ -1885,6 +1889,7 @@ export const unovaBuilder = {
       ['Psyshock', 'Dark Pulse', 'Magic Room'],
       ['Thunderbolt', 'Shadow Ball', 'Trick Room'],
       ['Signal Beam', 'Energy Ball', 'Flatter'],
+      ['Rock Slide', 'Hyper Voice', 'Heal Pulse'],
     ],
   }),
   'potw-577': ensurePkmnBuilder({
@@ -2021,9 +2026,10 @@ export const unovaBuilder = {
       'Taunt', 
     ],
     novelMoves: [[],
-      ['Mirror Shot', 'Acid Armor'],
+      ['Mirror Shot', 'Autotomize'],
       ['Powder Snow', 'Mirror Coat', 'Hail'],
       ['Signal Beam', 'Acid Armor'],
+      ['Hyper Voice', 'Flash'],
     ],
   }),
   'potw-583': ensurePkmnBuilder({
@@ -2042,9 +2048,10 @@ export const unovaBuilder = {
       'Taunt', 
     ],
     novelMoves: [[],
-      ['Mirror Shot', 'Acid Armor'],
+      ['Mirror Shot', 'Autotomize'],
       ['Mirror Coat', 'Hail'],
       ['Signal Beam', 'Acid Armor'],
+      ['Hyper Voice', 'Flash'],
     ],
   }),
   'potw-584': ensurePkmnBuilder({
@@ -2065,6 +2072,7 @@ export const unovaBuilder = {
       ['Flash Cannon', 'Hail'],
       ['Mirror Coat', 'Hail'],
       ['Signal Beam', 'Acid Armor'],
+      ['Hyper Voice', 'Flash'],
     ],
   }),
   'potw-585': ensurePkmnBuilder({

@@ -534,7 +534,7 @@ export const kalosBuilder = {
   }),
   'potw-676': ensurePkmnBuilder({
     species: 'Furfrou', type1: 'Normal', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     syncableForms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy', 'lareine', 'kabuki', 'pharaoh'],
     eggBase: 'potw-676', eggGroup: ['Field'],
     pokedex: `Trimming its fluffy fur not only makes  it more elegant but also increases the  swiftness of its movements.`,
@@ -765,7 +765,7 @@ export const kalosBuilder = {
   }),
   'potw-686': ensurePkmnBuilder({
     species: 'Inkay', type1: 'Dark', type2: 'Psychic', 
-    tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball',
     eggBase: 'potw-686', eggGroup: ['Water 1'],
     levelAt: 30, levelTo: 'potw-687', // FIXME
     pokedex: `Opponents who stare at the flashing of the  light-emitting spots on its body become dazed and lose their will to fight.`,
@@ -785,7 +785,7 @@ export const kalosBuilder = {
   }),
   'potw-687': ensurePkmnBuilder({
     species: 'Malamar', type1: 'Dark', type2: 'Psychic', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-686', eggGroup: ['Water 1'],
     pokedex: `It wields the most compelling hypnotic powers of any Pokémon, and it forces others to do whatever it wants.`,
     hp: 86, attack: 92, defense: 88, spAttack: 68, spDefense: 75, speed: 73,
@@ -1474,14 +1474,16 @@ export const kalosBuilder = {
     hp: 40, attack: 30, defense: 35, spAttack: 45, spDefense: 40, speed: 55,
     move: ['Gust', 'Dragon Pulse'],
     moveTMs: [
-    'Solar Beam', 'Dream Eater', 'Snore', 'Steel Wing', 'Shadow Ball', 
-    'Iron Tail', 'Facade', 'Aerial Ace', 'Water Pulse', 'Shadow Claw', 
-    'Hyper Voice', 'Fly', 'Dark Pulse', 'Secret Power', 'Protect', 
-    'Swagger', 'Draco Meteor', 'Agility', 'Defog', 'Sunny Day', 
-    'Screech', 'Switcheroo', 'Tailwind', 'Attract', 'Substitute', 
-    'Confide', 
-  ]
-
+      'Solar Beam', 'Dream Eater', 'Snore', 'Steel Wing', 'Shadow Ball', 
+      'Iron Tail', 'Facade', 'Aerial Ace', 'Water Pulse', 'Shadow Claw', 
+      'Hyper Voice', 'Fly', 'Dark Pulse', 'Secret Power', 'Protect', 
+      'Swagger', 'Draco Meteor', 'Agility', 'Defog', 'Sunny Day', 
+      'Screech', 'Switcheroo', 'Tailwind', 'Attract', 'Substitute', 
+      'Confide', 
+    ],
+    novelMoves: [[],
+      ['Leech Life', 'Tailwind'],
+    ],
   }),
   'potw-715': ensurePkmnBuilder({
     species: 'Noivern', type1: 'Flying', type2: 'Dragon',
@@ -1491,14 +1493,19 @@ export const kalosBuilder = {
     hp: 85, attack: 70, defense: 80, spAttack: 97, spDefense: 80, speed: 123,
     move: ['Hurricane', 'Draco Meteor'],
     moveTMs: [
-    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Steel Wing', 
-    'Shadow Ball', 'Iron Tail', 'Facade', 'Aerial Ace', 'Water Pulse', 
-    'Shadow Claw', 'Hyper Voice', 'Giga Impact', 'Fly', 'Dark Pulse', 
-    'Secret Power', 'Protect', 'Swagger', 'Draco Meteor', 'Agility', 
-    'Defog', 'Sunny Day', 'Screech', 'Switcheroo', 'Tailwind', 
-    'Attract', 'Substitute', 'Hone Claws', 'Confide', 
-  ]
-
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Steel Wing', 
+      'Shadow Ball', 'Iron Tail', 'Facade', 'Aerial Ace', 'Water Pulse', 
+      'Shadow Claw', 'Hyper Voice', 'Giga Impact', 'Fly', 'Dark Pulse', 
+      'Secret Power', 'Protect', 'Swagger', 'Draco Meteor', 'Agility', 
+      'Defog', 'Sunny Day', 'Screech', 'Switcheroo', 'Tailwind', 
+      'Attract', 'Substitute', 'Hone Claws', 'Confide', 
+    ],
+    novelMoves: [[],
+      ['Air Slash', 'Dragon Pulse', 'Water Pulse', 'Tailwind'],
+      // [],
+      // [],
+      // ['Boomburst', 'Moonlight']
+    ],
   }),
   'potw-716': ensurePkmnBuilder({
     species: 'Xerneas', type1: 'Fairy', 

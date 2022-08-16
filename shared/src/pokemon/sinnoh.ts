@@ -1082,7 +1082,7 @@ export const sinnohBuilder = {
   'potw-425': ensurePkmnBuilder({
     species: 'Drifloon',
     type1: 'Ghost', type2: 'Flying',
-    tiers: ['Tiny Cup', 'Sky Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'Sky Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `A Pokémon formed by the spirits of people and Pokémon. It loves damp, humid seasons.`,
     eggBase: 'potw-425', eggGroup: ['Amorphous'],
     levelAt: 28, levelTo: 'potw-426',
@@ -1107,7 +1107,7 @@ export const sinnohBuilder = {
   'potw-426': ensurePkmnBuilder({
     species: 'Drifblim',
     type1: 'Ghost', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It's drowzy in daytime, but flies off in the evening in big groups. No one knows where they go.`,
     eggBase: 'potw-425', eggGroup: ['Amorphous'],
     hp: 150, attack: 80, defense: 44, spAttack: 90, spDefense: 54, speed: 80,
@@ -1132,7 +1132,7 @@ export const sinnohBuilder = {
   'potw-427': ensurePkmnBuilder({
     species: 'Buneary',
     type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It slams foes by sharply uncoiling its rolled ears. It stings enough to make a grown-up cry in pain.`,
     eggBase: 'potw-427', eggGroup: ['Field', 'Human-Like'],
     levelTo: 'potw-428',
@@ -1158,7 +1158,7 @@ export const sinnohBuilder = {
   'potw-428': ensurePkmnBuilder({
     species: 'Lopunny',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `An extremely cautious Pokémon. It cloaks its body with its fluffy ear fur when it senses danger.`,
     eggBase: 'potw-427', eggGroup: ['Field', 'Human-Like'],
     hp: 65, attack: 76, defense: 84, spAttack: 54, spDefense: 96, speed: 105,
@@ -1214,7 +1214,7 @@ export const sinnohBuilder = {
   'potw-430': ensurePkmnBuilder({
     species: 'Honchkrow',
     type1: 'Dark', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Becoming active at night, it is known to swarm with numerous MURKROW in tow.`,
     eggBase: 'potw-198', eggGroup: 'Flying',
     hp: 100, attack: 125, defense: 52, spAttack: 105, spDefense: 52, speed: 71,
@@ -1410,7 +1410,7 @@ export const sinnohBuilder = {
   'potw-438': ensurePkmnBuilder({
     species: 'Bonsly',
     type1: 'Rock',
-    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-185',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', levelTo: 'potw-185',
     pokedex: `It looks as if it is always crying. It is actually adjusting its body fluid levels by eliminating excess.`,
     eggBase: 'potw-185', eggGroup: [],
     hp: 50, attack: 80, defense: 95, spAttack: 10, spDefense: 45, speed: 10,
@@ -1433,7 +1433,7 @@ export const sinnohBuilder = {
   'potw-439': ensurePkmnBuilder({
     species: 'Mime Jr.',
     type1: 'Psychic', type2: 'Fairy',
-    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-122',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', levelTo: 'potw-122',
     pokedex: `It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokémon.`,
     eggBase: 'potw-122', eggGroup: [],
     hp: 20, attack: 25, defense: 45, spAttack: 70, spDefense: 90, speed: 60,
@@ -1459,7 +1459,7 @@ export const sinnohBuilder = {
   'potw-440': ensurePkmnBuilder({
     species: 'Happiny',
     type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-113',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', levelTo: 'potw-113',
     pokedex: `It loves round white things. It carries an egg-shaped rock in imitiation of CHANSEY.`,
     eggBase: 'potw-113', eggGroup: 'Undiscovered',
     hp: 100, attack: 5, defense: 5, spAttack: 15, spDefense: 65, speed: 30,
@@ -1603,7 +1603,7 @@ export const sinnohBuilder = {
   'potw-446': ensurePkmnBuilder({
     species: 'Munchlax',
     type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-143',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', levelTo: 'potw-143',
     pokedex: `It wolfs down its weight in food once a day, swallowing food whole with almost no chewing.`,
     eggBase: 'potw-143', eggGroup: 'Undiscovered',
     hp: 135, attack: 85, defense: 40, spAttack: 40, spDefense: 85, speed: 5,
@@ -2002,7 +2002,7 @@ export const sinnohBuilder = {
   'potw-462': ensurePkmnBuilder({
     species: 'Magnezone',
     type1: 'Electric', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It evolved from exposure to a special magnetic field. Three units generate magnetism.`,
     eggBase: 'potw-081', eggGroup: 'Mineral',
     hp: 70, attack: 70, defense: 115, spAttack: 130, spDefense: 90, speed: 60,
