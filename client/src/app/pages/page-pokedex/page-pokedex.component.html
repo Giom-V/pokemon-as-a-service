@@ -104,3 +104,26 @@
     </mat-card>
   </mat-tab>
 </mat-tab-group>
+
+<dialog #charmdialog>
+  <h2>You have obtained the {{dialog.title}}!</h2>
+  <br>
+  <sprite-item item="{{dialog.sprite}}"></sprite-item>
+  <br>
+  <ul>
+    <li>
+      You will start to find new Pokémon in the wild
+    </li>
+    <li *ngFor="let mode of dialog.modes">
+      You have unlocked the {{mode}}
+    </li>
+    <li>
+      You have unlocked {{dialog.nextQuests.length}} new quests
+    </li>
+  </ul>
+  <small>
+    Congratulations! And thanks for playing!
+  </small>
+  <br><br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>

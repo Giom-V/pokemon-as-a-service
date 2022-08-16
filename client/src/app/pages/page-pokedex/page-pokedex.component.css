@@ -40,3 +40,7 @@ span.berry[disabled="true"] {
   cursor: not-allowed;
   text-decoration: line-through;
 }
+
+dialog sprite-item {
+  margin-left: 150px;
+}

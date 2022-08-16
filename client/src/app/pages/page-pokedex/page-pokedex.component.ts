@@ -1,17 +1,18 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {Region, regions} from '../../../../../shared/src/pokedex'
 import {Pokemon, Badge, MATCH_REQS} from '../../../../../shared/src/badge3'
-import { BadgeId, PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
+import { PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
+import { F } from '../../../../../shared/src/server-types';
 import * as Pkmn from '../../../../../shared/src/pokemon';
 import {TPokemon} from '../../../../../shared/src/badge-inflate';
 import {ObjectEntries} from '../../../../../shared/src/object-entries';
 import { LinksService } from 'src/app/links.service';
 import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
-import { CATCH_CHARM_BW } from '../../../../../shared/src/quests';
-import { BerryId, ItemId } from '../../../../../shared/src/type-item';
-import { ITEMS } from '../../../../../shared/src/items-list';
+import { CATCH_CHARM_BW, CATCH_CHARM_GSC, CATCH_CHARM_RBY, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, SHINY_CHARM } from '../../../../../shared/src/quests';
+import { ITEMS, BerryId, ItemId } from '../../../../../shared/src/items-list';
 import { MatTabChangeEvent } from '@angular/material/tabs';
+import { CATCH_CHARM_DPPT, CATCH_CHARM_RSE, CATCH_CHARM_XY } from '../../../../../shared/src/legendary-quests';
 
 interface DexRegion {
   label: string
@@ -50,6 +51,7 @@ const LAZY_LOAD_MS = 500
   styleUrls: ['./page-pokedex.component.css']
 })
 export class PagePokedexComponent implements OnInit, OnDestroy {
+  @ViewChild('charmdialog') charmDialog?: ElementRef
   pokedexBadges: number[] = []
   registered: DexRegion[] = []
   living: DexRegion[] = []
@@ -82,6 +84,12 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
   }
   loaded: boolean = false
   firebaseListener: any
+  dialog = {
+    title: '',
+    sprite: '',
+    modes: [], // string[]
+    nextQuests: [], // string[]
+  }
 
   get registeredMoves() {
     return this.moves.filter(m => m.registered).length
@@ -206,9 +214,79 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     }
   }
 
+  showLevelUpDialog(charmsAdded: string[]) {
+    // No shiny charm dialog right now
+    if (charmsAdded.length === 1 && charmsAdded[0] === SHINY_CHARM) return
+
+    const questsForLevel = (level: string) => {
+      let arr: string[] = []
+      arr.push(...KEY_ITEM_QUESTS.filter(q => q.gate === level).map(x => x.title))
+      arr.push(...LEGENDARY_ITEM_QUESTS.filter(q => q.gate === level).map(x => x.title))
+      return arr
+    }
+
+    for (const charm of charmsAdded) {
+      if (charm === SHINY_CHARM) continue
+      if (charm === CATCH_CHARM_RBY) {
+        this.dialog = {
+          title: 'RBY Catching Charm',
+          sprite: 'catchingcharm-rby',
+          modes: ['Private Trading'],
+          nextQuests: questsForLevel(CATCH_CHARM_RBY)
+        }
+      } else if (charm === CATCH_CHARM_GSC) {
+        this.dialog = {
+          title: 'GSC Catching Charm',
+          sprite: 'catchingcharm-gsc',
+          modes: ['Bazaar', 'Day Care'],
+          nextQuests: questsForLevel(CATCH_CHARM_GSC)
+        }
+      } else if (charm === CATCH_CHARM_RSE) {
+        this.dialog = {
+          title: 'RSE Catching Charm',
+          sprite: 'catchingcharm-rse',
+          modes: ['Move Deleter', 'Move Tutor'],
+          nextQuests: questsForLevel(CATCH_CHARM_RSE)
+        }
+      } else if (charm === CATCH_CHARM_DPPT) {
+        this.dialog = {
+          title: 'DPPT Catching Charm',
+          sprite: 'catchingcharm-dppt',
+          modes: ['Bazaar', 'Berry Farm*'],
+          nextQuests: questsForLevel(CATCH_CHARM_DPPT)
+        }
+      } else if (charm === CATCH_CHARM_BW) {
+        this.dialog = {
+          title: 'BW Catching Charm',
+          sprite: 'catchingcharm-bw',
+          modes: ['Movedex'],
+          nextQuests: questsForLevel(CATCH_CHARM_BW)
+        }
+      } else if (charm === CATCH_CHARM_XY) {
+        this.dialog = {
+          title: 'XY Catching Charm',
+          sprite: 'catchingcharm-xy',
+          modes: [''],
+          nextQuests: questsForLevel(CATCH_CHARM_XY)
+        }
+      } else {
+        console.error('No dialog info found for unexpected charm', charm)
+      }
+      break // If the user has gotten many catch charms, that's too bad
+    }
+    this.charmDialog.nativeElement!.showModal()
+  }
+
+  close() {
+    this.charmDialog.nativeElement!.close()
+  }
+
   async pullPokedexSprites() {
     if (this.pokedexBadges.length) return this.pokedexBadges // Cache!
-    const res = await this.firebase.exec('user_pokedex')
+    const res = await this.firebase.exec<F.UserPokedex.Req, F.UserPokedex.Res>('user_pokedex')
+    if (res.data.charmsAdded.length) {
+      this.showLevelUpDialog(res.data.charmsAdded)
+    }
     this.pokedexBadges = [...Object.values(res.data).flat()] as number[]
     return []
   }
