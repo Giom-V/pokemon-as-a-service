@@ -32,7 +32,7 @@ export class FirebaseService {
   private _firestore?: Firestore
   private userData?: Users.Doc
   private userSubject: Subject<Users.Doc> = new Subject()
-  
+
   private auth?: Auth
   private user?: User | null
   private authSubject: Subject<AuthData> = new Subject()
@@ -189,19 +189,27 @@ export class FirebaseService {
   /* For scripting compat */
   functions() {
     return {
-      httpsCallable: (name) => {
-        return (args) => this.exec(name, args)
+      httpsCallable: (name, rpcParams) => {
+        return (args) => this.exec(name, args, rpcParams)
       }
     }
   }
-  
+
   firestore() {
     return {
       collection: (collection) => {
         return {
           doc: (doc) => {
             return {
-              get: () => this.dbGet([collection, doc]).then(result => {return {data: () => result}}),
+              get: () => this.dbGet([collection, doc]).then(result => {
+                return {
+                  data: () => result,
+                  get: (path) => {
+                    const keys = path.split('.')
+                    return keys.reduce((obj, key) => obj?.[key], result)
+                  }
+                }
+              }),
               onSnapshot: (callback) => this.dbListen([collection, doc], callback)
             }
           }
