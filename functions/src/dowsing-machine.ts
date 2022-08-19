@@ -265,7 +265,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     })
     return {
       species: badge.toLegacyString(),
-      html: 'n/a'
+      // html: 'n/a'
     } as OptCapt
   }) as OptCapt | undefined
 

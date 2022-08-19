@@ -32,7 +32,13 @@
   <div *ngIf="dowseType === 4">
     <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
     <br><br>
-    {{res.text}}
+    <span *ngIf="res.text">
+      {{res.text}}
+    </span>
+    <span *ngIf="!res.text">
+      <!-- Default -->
+      You found the legendary {{res.label}}! Looks like it wants to stay with you.
+    </span>
   </div>
 
   <!-- Radio -->
