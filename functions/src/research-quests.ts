@@ -6,7 +6,7 @@ import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { randomItem } from "./utils";
 import { ItemId } from '../../shared/src/items-list';
-import { salamander } from "./salamander";
+import { salamander } from "@fleker/salamander";
 import { awardItem } from "./users.utils";
 import { getLocation } from "./location";
 import { F } from "../../shared/src/server-types";
@@ -67,7 +67,8 @@ export const research_claim = functions.https.onCall(async (data: F.ResearchClai
   const {researchId} = data
   const research = ACTIVE_RESEARCH[researchId]
   const res = await db.runTransaction(async t => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     const {researchLastClaim, researchCurrent} = user
     let {researchCompleted} = user
@@ -107,7 +108,7 @@ export const research_claim = functions.https.onCall(async (data: F.ResearchClai
       }
     }
 
-    await t.update<Users.Doc>(userDoc.ref, {
+    await t.update<Users.Doc>(userRef, {
       items: user.items,
       researchCurrent,
       researchCompleted,
@@ -165,7 +166,8 @@ export const research_get = functions.https.onCall(async (data: F.ResearchGet.Re
   const userId = context.auth!.uid
   const {key} = data || {}
   return await db.runTransaction(async t => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     let {researchCurrent} = user
     if (researchCurrent) {
@@ -196,7 +198,7 @@ export const research_get = functions.https.onCall(async (data: F.ResearchGet.Re
       }
     }
 
-    await t.update<Users.Doc>(userDoc.ref, {
+    await t.update<Users.Doc>(userRef, {
       researchCurrent,
     })
 

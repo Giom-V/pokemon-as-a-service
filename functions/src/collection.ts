@@ -11,11 +11,11 @@ import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
 import { LureArr } from '../../shared/src/type-item';
 import { getLocation } from './location';
-import { ITEMS, ItemId, PokeballId } from '../../shared/src/items-list';
+import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { addPokemon, awardItem, calculateNetWorth, hasItem, hasPokemon, removePokemon } from './users.utils';
-import { Globe, LocationId } from '../../shared/src/locations-list';
+import { Globe } from '../../shared/src/locations-list';
 import { POKEDOLL } from '../../shared/src/quests';
-import { salamander } from './salamander';
+import { salamander } from '@fleker/salamander';
 import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from '../../shared/src/farming';
 import { shinyRate } from './game-config';
@@ -39,12 +39,13 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
   const userId = context.auth!.uid
   const {key} = data
   let status = 'You do not have this egg.'
-  const doc = await db.collection('users').doc(userId).get()
-  if (!doc.exists) {
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
-  }
+
   return await db.runTransaction(async transaction => {
-    const userDoc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const userDoc = await transaction.get<Users.Doc>(ref)
+    if (!userDoc.exists) {
+      throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
+    }
     const user = userDoc.data()
     const {eggs, location} = user
 
@@ -71,7 +72,7 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
       badge.personality.location = 'Hatched'
       addPokemon(user, badge)
       const {researchCurrent} = await accomodateResearch(user as Users.Doc, badge.toLegacyString(), 'pokeball')
-      await transaction.update(doc.ref, { eggs, pokemon: user.pokemon, researchCurrent })
+      await transaction.update(ref, { eggs, pokemon: user.pokemon, researchCurrent })
 
       // Add an item to the items-history collection for stats
       await db.collection('items-history').add({
@@ -129,7 +130,8 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       `Category of Pokémon ${pokeball} is invalid`);
   }
   const {selectedPokemon, badge, holdItem, encounter, availablePokemon, pokemon} = await db.runTransaction(async (transaction) => {
-    const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const doc = await transaction.get<Users.Doc>(ref)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
         'User does not exist');
@@ -169,7 +171,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     const location = await (async () => {
       if (locationId && Globe[locationId]?.label && hiddenItemsFound.includes(POKEDOLL)) {
         // Update location or fail silently
-        await transaction.update(doc.ref, { location: locationId })
+        await transaction.update(ref, { location: locationId })
         return await getLocation(locationId)
       }
       if (user.location) {
@@ -359,7 +361,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       const {researchCurrent} = await accomodateResearch(user as Users.Doc, badge.toLegacyString(), pokeball)
   
       try {
-        await transaction.update(doc.ref, {
+        await transaction.update(ref, {
           pokemon: user.pokemon,
           lastLocations: user.lastLocations,
           items,
@@ -456,12 +458,13 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
   }
 
   const receivedItems = await db.runTransaction(async (t) => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(ref)
     if (!userDoc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
 
-    const releasedLog = await t.get(userDoc.ref.collection('adventureLog').doc('released'))
+    const releasedLog = await t.get(ref.collection('adventureLog').doc('released'))
     if (releasedLog.exists) {
       const releasedDoc = releasedLog.data() as ReleasedDoc
       const timeDiff = Date.now() - releasedDoc.releasedTime!
@@ -478,7 +481,7 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
         const pokemonToRelease = data.pokemon.map(badge => Badge.fromLegacy(badge).toString())
         const receivedItems = genReleaseItems(user, pokemonToRelease)
         console.log('Release', userId, data.pokemon, receivedItems)
-        await t.update(userDoc.ref, {
+        await t.update(ref, {
           currentBadges: user.currentBadges,
           pokemon: user.pokemon,
           items: user.items,
@@ -503,7 +506,7 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
             `Error in v2Release: ${e}`)
         }
       }
-      await t.update(userDoc.ref, {
+      await t.update(ref, {
         currentBadges: user.currentBadges,
         pokemon: user.pokemon,
         items: user.items,
@@ -625,7 +628,7 @@ export const swarm_vote = functions.https.onCall(async (data: F.SwarmVote.Req, c
   // Pass via location_list to client.
   const ref = db.collection('test').doc(position)
   return await db.runTransaction(async t => {
-    const swarmCurrentDoc = await t.get<Swarm.Doc>(ref._raw)
+    const swarmCurrentDoc = await t.get<Swarm.Doc>(ref)
     const swarmCurrent = (() => {
       const data = swarmCurrentDoc.data()
       if (data === undefined) {
@@ -668,9 +671,9 @@ export const swarm_vote = functions.https.onCall(async (data: F.SwarmVote.Req, c
     swarmCurrent.users.push(uid)
 
     if (swarmCurrentDoc.exists) {
-      await t.update<Swarm.Doc>(ref._raw, swarmCurrent)
+      await t.update<Swarm.Doc>(ref, swarmCurrent)
     } else {
-      await t.set<Swarm.Doc>(ref._raw, swarmCurrent)
+      await t.set<Swarm.Doc>(ref, swarmCurrent)
     }
 
     return {
@@ -689,7 +692,7 @@ export const tag = functions.https.onCall(async (data: F.Tag.Req, context): Prom
   }
 
   const txn = await db.runTransaction(async t => {
-    const userRef = db.collection('users').doc(userId)._raw
+    const userRef = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data() as Users.Doc
     if (!user.pokemon) {
@@ -777,7 +780,7 @@ export const tag_manage = functions.https.onCall(async (data: F.TagManage.Req, c
   const {tags, action, index} = data
   await db.runTransaction(async t => {
     const ref = db.collection('users').doc(uid)
-    const userDoc = await t.get<Users.Doc>(ref._raw)
+    const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
     if (!user.customTags) {
       user.customTags = []
@@ -819,7 +822,7 @@ export const tag_manage = functions.https.onCall(async (data: F.TagManage.Req, c
         'No action found for', action)
     }
 
-    t.update(ref._raw, {
+    t.update<Users.Doc>(ref, {
       customTags: user.customTags
     })
   })

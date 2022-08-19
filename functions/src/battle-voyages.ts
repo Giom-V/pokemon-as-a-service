@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { salamander } from './salamander'
+import { salamander } from '@fleker/salamander'
 import { DbRaid, Users } from './db-types'
 import { F } from '../../shared/src/server-types'
 import { Doc, Voyages, State, Leg, getScore, Voyage, LegendaryBossConditions } from '../../shared/src/voyages'
@@ -32,7 +32,7 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
   }
   return await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(uid)
-    const userDoc = await t.get<Users.Doc>(userRef._raw)
+    const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     // 1. Verify the user can create this voyage.
     const selectedVoyage = Voyages[data.voyage]
@@ -179,7 +179,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
 
   return await db.runTransaction(async t => {
     const ref = db.collection('users').doc(uid)
-    const userDoc = await t.get<Users.Doc>(ref._raw)
+    const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
 
     const species: PokemonId | 'null' | 'first' = (() => {
@@ -189,7 +189,8 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
       return new Badge(data.species).toString()
     })()
     
-    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(data.voyageId)._raw)
+    const voyageRef = db.collection('voyages').doc(data.voyageId)
+    const voyageDoc = await t.get<Doc>(voyageRef)
     const voyage = voyageDoc.data()
     if (voyage.state !== State.CREATED) {
       throw new functions.https.HttpsError('out-of-range',
@@ -219,10 +220,10 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
         delete voyage.players![uid]
         const playerList = Object.keys(voyage.players!)
 
-        t.update(voyageDoc.ref, {
+        t.update<Doc>(voyageRef, {
           'players': voyage.players,
           playerList,
-          timestampLastUpdated: Date.now()
+          // timestampLastUpdated: Date.now()
         })
 
         // TODO Remove for user
@@ -230,7 +231,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
         if (voyage.players![uid]) {
           return 'ok'
         } else {
-          return 'you are not in this raid but ok'
+          return 'you are not in this voyage but ok'
         }
       } else if (res.state === 'JOIN') {
         // Check room size in transaction
@@ -259,11 +260,11 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
             `You are already in ${Object.keys(voyagesActive).length} voyages`)
         }
 
-        t.update(userDoc.ref, {voyagesActive})
-        t.update(voyageDoc.ref, {
+        t.update<Users.Doc>(ref, {voyagesActive})
+        t.update<Doc>(voyageRef, {
           'players': voyage.players,
           playerList: Object.keys(voyage.players!),
-          timestampLastUpdated: Date.now(),
+          // timestampLastUpdated: Date.now(),
         })
 
         return voyage.players![uid]
@@ -281,8 +282,9 @@ export const voyage_path = functions.https.onCall(async (data: F.VoyagePath.Req,
     throw new functions.https.HttpsError('permission-denied', 'Not ready yet.')
   }
 
-  return await db.runTransaction(async t => { 
-    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(data.voyageId)._raw)
+  return await db.runTransaction(async t => {
+    const voyageRef = db.collection('voyages').doc(data.voyageId) 
+    const voyageDoc = await t.get<Doc>(voyageRef)
     const voyage = voyageDoc.data()
 
     if (voyage.host !== uid) {
@@ -313,7 +315,7 @@ export const voyage_path = functions.https.onCall(async (data: F.VoyagePath.Req,
       }
     }
 
-    t.update(voyageDoc.ref, {
+    t.update(voyageRef, {
       legs: data.legs
     })
 
@@ -353,9 +355,11 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
 /** Executable to run a voyage to completion */
 async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
   return await db.runTransaction(async t => {
-    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(voyageId)._raw)
+    const voyageRef = db.collection('voyages').doc(voyageId)
+    const voyageDoc = await t.get<Doc>(voyageRef)
     const voyage = voyageDoc.data()
-    const hostDoc = await t.get<Users.Doc>(db.collection('users').doc(voyage.host)._raw)
+    const hostRef = db.collection('users').doc(voyage.host)
+    const hostDoc = await t.get<Users.Doc>(hostRef)
     const host = hostDoc.data()
 
     // Calculate voyage bucket
@@ -455,7 +459,7 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
     // Update our voyage
     voyage.state = State.COMPLETE
     voyage.claimList = voyage.playerList // Everyone needs to claim.
-    t.update(voyageDoc.ref, voyage)
+    t.update<Doc>(voyageRef, voyage)
 
     for (const [key, player] of Object.entries(voyage.players)) {
       const playerDoc = await db.collection('users').doc(key).get<Users.Doc>()
@@ -476,7 +480,8 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
 /** Runs the voyage from beginning to end. This might not be user-callable, but a cron instead. */
 export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Req, context): Promise<F.VoyageStart.Res> => {
   return await db.runTransaction(async t => {
-    const voyageDoc = await t.get<Doc>(db.collection('voyages').doc(data.voyageId)._raw)
+    const voyageRef = db.collection('voyages').doc(data.voyageId)
+    const voyageDoc = await t.get<Doc>(voyageRef)
     const voyage = voyageDoc.data()
 
     if (voyage.host !== context.auth!.uid) {
@@ -489,7 +494,7 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
     }
 
     // Start our voyage
-    t.update<Doc>(voyageDoc.ref, {
+    t.update<Doc>(voyageRef, {
       started: Date.now(),
       state: State.STARTED,
     })
@@ -522,10 +527,12 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
   const {voyageId} = data
 
   return await db.runTransaction(async t => {
-    const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await userRef.get<Users.Doc>()
     const user = userDoc.data()
 
-    const voyageDoc = await db.collection('voyages').doc(voyageId).get<Doc>()
+    const voyageRef = db.collection('voyages').doc(voyageId)
+    const voyageDoc = await voyageRef.get<Doc>()
     const voyage = voyageDoc.data()
 
     if (voyage.state !== State.COMPLETE) {
@@ -576,14 +583,14 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
     }
 
     delete user.voyagesActive[voyage.vid]
-    t.update<Users.Doc>(userDoc.ref, {
+    t.update<Users.Doc>(userRef, {
       voyagesCompleted: user.voyagesCompleted,
       voyagesActive: user.voyagesActive,
       pokemon: user.pokemon,
       items: user.items,
     })
 
-    t.update<Doc>(voyageDoc.ref, {
+    t.update<Doc>(voyageRef, {
       claimList: voyage.claimList,
     })
 

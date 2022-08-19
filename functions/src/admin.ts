@@ -7,7 +7,7 @@ import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import * as P from './../../shared/src/type-pokemon'
 import { addPokemon, calculateNetWorth, hasItem } from './users.utils'
-import {salamander, SalamanderRef} from './salamander'
+import {salamander, SalamanderRef} from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from './../../shared/src/valid-badges';
 import { TeamsBadge, Potw } from './../../shared/src/badge2'
@@ -20,8 +20,6 @@ import { regions } from '../../shared/src/pokedex';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
-
-const allSettled = require('promise.allsettled');
 
 // If modifying these scopes, delete token.json.
 const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
@@ -284,7 +282,7 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
   await forEveryUser(async (_, ref) => {
     try {
       await db.runTransaction(async t => {
-        const doc = await t.get<Users.Doc>(ref._raw)
+        const doc = await t.get<Users.Doc>(ref)
         const user = doc.data()
         if (hasItem(user, 'pokeball')) {
           user.items.pokeball! += 5
@@ -307,7 +305,7 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
             user.items.ultraball = 1
           }
         }
-        t.update<Users.Doc>(ref._raw, {
+        t.update<Users.Doc>(ref, {
           items: user.items,
         })
       })
@@ -492,7 +490,7 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
     if (needsUpdate) {
       try {
         await db.runTransaction(async t => {
-          const userDoc = await t.get<Users.Doc>(ref._raw)
+          const userDoc = await t.get<Users.Doc>(ref)
           const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()))
           await ref.update<Users.Doc>({
             hiddenItemsFound: recycleRes.hiddenItemsFound
@@ -607,24 +605,24 @@ export const admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').on
 
     if (hiddenItemsArchive.length > 0) {
       await db.runTransaction(async (transaction) => {
-        const adventureLog = await transaction.get<any>(
-          ref._raw
+        const alRef = ref
           .collection('adventureLog')
-          .doc('hiddenItemsFound'))
+          .doc('hiddenItemsFound')
+        const adventureLog = await transaction.get<any>(alRef)
 
         user.hiddenItemsFound = hiddenItemsFound
-        await transaction.update(ref._raw, { hiddenItemsFound })
+        await transaction.update(ref, { hiddenItemsFound })
         const createNewAdventureLog = !adventureLog.exists 
             || adventureLog.data().hiddenItemsFound.length === 0
         // Post into adventure log
         if (createNewAdventureLog) {
           // Set
-          await transaction.set(adventureLog.ref, {
+          await transaction.set<any>(alRef, {
             hiddenItemsFound: hiddenItemsArchive
           })
         } else {
           // Update
-          await transaction.update(adventureLog.ref, {
+          await transaction.update<any>(alRef, {
             hiddenItemsFound: FieldValue.arrayUnion(...hiddenItemsArchive)
           })
         }

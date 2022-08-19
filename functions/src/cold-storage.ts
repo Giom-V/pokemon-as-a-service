@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { salamander } from './salamander'
+import { salamander } from '@fleker/salamander'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as B2 from '../../shared/src/badge2'
 import * as B3 from '../../shared/src/badge3'
@@ -100,8 +100,8 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       .doc(userId)
       .collection('archive')
       .doc(`pokemon${data.box || ''}`)
-    const userDoc = await t.get<Users.Doc>(userDb._raw)
-    const archiveDoc = await t.get<BankStructure>(archiveDb._raw)
+    const userDoc = await t.get<Users.Doc>(userDb)
+    const archiveDoc = await t.get<BankStructure>(archiveDb)
     const user = userDoc.data()
     const archive = archiveDoc.data() || {}
     if (!Array.isArray(data.operations)) {
@@ -148,11 +148,11 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       notices.push(`Deposited ${badge} as ${bstr}`)
     }
     if (!archiveDoc.exists) {
-      t.set(archiveDoc.ref, archive)
+      t.set(archiveDb, archive)
     } else {
-      t.update(archiveDoc.ref, archive)
+      t.update(archiveDb, archive)
     }
-    t.update(userDoc.ref, {
+    t.update(userDb, {
       currentBadges: user.currentBadges,
       pokemon: user.pokemon,
     })
@@ -174,8 +174,8 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       .doc(userId)
       .collection('archive')
       .doc(`pokemon${data.box || ''}`)
-    const userDoc = await t.get<Users.Doc>(userDb._raw)
-    const archiveDoc = await t.get<BankStructure>(archiveDb._raw)
+    const userDoc = await t.get<Users.Doc>(userDb)
+    const archiveDoc = await t.get<BankStructure>(archiveDb)
     const user = userDoc.data()
     if (!archiveDoc.exists) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -223,8 +223,8 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       // const badge3 = badge2To3(new B2.Badge(badge))
       notices.push(`Withdrew ${badge} as ${badge}`)
     }
-    t.update(archiveDoc.ref, archive)
-    t.update(userDoc.ref, {
+    t.update(archiveDb, archive)
+    t.update(userDb, {
       pokemon: user.pokemon
     })
   })

@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT } from '../../shared/src/items-list'
 import { getMaxItemsToBuy } from './mart.utils'
-import { salamander } from './salamander'
+import { salamander } from '@fleker/salamander'
 import { Users } from './db-types'
 import {F} from '../../shared/src/server-types'
 
@@ -41,7 +41,8 @@ export const exchange = functions.https.onCall(async (data: F.Exchange.Req, cont
   }
 
   return await db.runTransaction(async t => {
-    const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const doc = await t.get<Users.Doc>(ref)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
         'User does not exist')
@@ -66,7 +67,7 @@ export const exchange = functions.https.onCall(async (data: F.Exchange.Req, cont
           items.premierball += premier
         }
       }
-      await t.update<Users.Doc>(doc.ref, { items })
+      await t.update<Users.Doc>(ref, { items })
       return {
         purchased: type,
         premier: items.premierball,
@@ -119,7 +120,8 @@ export const exchange_bazaar = functions.https.onCall(async (data: F.ExchangeBaz
   }
 
   return await db.runTransaction(async t => {
-    const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const doc = await t.get<Users.Doc>(ref)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
         'User does not exist')
@@ -154,7 +156,7 @@ export const exchange_bazaar = functions.https.onCall(async (data: F.ExchangeBaz
         items[type]! += count
       }
 
-      await t.update<Users.Doc>(doc.ref, { items })
+      await t.update<Users.Doc>(ref, { items })
       return {
         purchased: type,
         count,
@@ -202,7 +204,8 @@ export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeIn
   }
 
   return await db.runTransaction(async t => {
-    const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const doc = await t.get<Users.Doc>(ref)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
         'User does not exist')
@@ -221,7 +224,7 @@ export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeIn
       throw new functions.https.HttpsError('out-of-range',
         `Need more items of type ${type}`)
     }
-    await t.update<Users.Doc>(doc.ref, { items })
+    await t.update<Users.Doc>(ref, { items })
     return {
       sold: type,
       pokeball: items.pokeball,

@@ -6,6 +6,7 @@
     "node": "14"
   },
   "dependencies": {
+    "@fleker/salamander": "^1.0.0",
     "@google-cloud/storage": "^4.3.1",
     "actions-on-google": "preview",
     "firebase-admin": "^10.2.0",

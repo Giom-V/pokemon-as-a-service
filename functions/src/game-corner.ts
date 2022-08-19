@@ -8,9 +8,8 @@ import {CLEAR_BELL} from '../../shared/src/quests'
 import { F } from '../../shared/src/server-types';
 import { Lottery, RadioQuiz, Users } from './db-types';
 import { awardItem } from './users.utils';
-import { adventureLogNumber } from './adventure-log';
 import * as RQ from '../../shared/src/radio-quiz'
-import { salamander } from './salamander'
+import { salamander } from '@fleker/salamander'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
@@ -120,8 +119,9 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
   
-  const {ticket, grandPrizes, lottoDoc} = await db.runTransaction(async t => {
-    const lottoDoc = await t.get<Lottery.Doc>(db.collection('lottery').doc(lottoDbId)._raw)
+  const {ticket, grandPrizes, lottoDoc, lottoRef} = await db.runTransaction(async t => {
+    const lottoRef = db.collection('lottery').doc(lottoDbId)
+    const lottoDoc = await t.get<Lottery.Doc>(lottoRef)
     let ticket = getUserLotto()
     let grandPrizes = 0
     if (lottoDoc.exists) {
@@ -133,7 +133,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
           'You already drew a ticket today')
       }
     }
-    return {ticket, grandPrizes, lottoDoc}
+    return {ticket, grandPrizes, lottoDoc, lottoRef}
   })
 
   let matchCountMax = -1 // This way, we always grab the first ticket
@@ -211,7 +211,8 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
 
   const tResult = await db.runTransaction(async (t) => {
     const lottoTDoc = await t.get<Lottery.Doc>(lottoDoc.ref)
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
     let draws: string[] = []
     let matches = (matchCountMax >= 2) ? 1 : 0
     let sum = matchCountMax
@@ -224,7 +225,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
       draws.push(userId)
       matches += lottoTDoc.data().matches
       sum += lottoTDoc.data().sum
-      await t.update(lottoTDoc.ref, {
+      await t.update(lottoRef, {
         ticket,
         draws,
         matches,
@@ -235,7 +236,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
       })
     } else {
       draws.push(userId)
-      await t.set(lottoTDoc.ref, {
+      await t.set(lottoRef, {
         ticket,
         draws,
         matches,
@@ -248,7 +249,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
       const user = userDoc.data()
       awardItem(user, item)
       try {
-        await t.update<Users.Doc>(userDoc.ref, { items: user.items })
+        await t.update<Users.Doc>(userRef, { items: user.items })
       } catch (e) {
         console.error(e)
         return {
@@ -341,8 +342,9 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
   await gameConfigLoad()
 
   return await db.runTransaction(async t => {
-    const userRef = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
-    const user = userRef.data()
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
+    const user = userDoc.data()
     const {items, hiddenItemsFound} = user
     if (hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists',
@@ -376,7 +378,7 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
       })()
       awardItem(user, prize)
       try {
-        await t.update(userRef.ref, { items, hiddenItemsFound })
+        await t.update(userRef, { items, hiddenItemsFound })
       } catch (e) {
         console.error(`Cannot give prize to ${userId}`, e)
       }
@@ -423,7 +425,7 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
         }
       })()
       try {
-        await t.update<Users.Doc>(userRef.ref, { items, hiddenItemsFound })
+        await t.update<Users.Doc>(userRef, { items, hiddenItemsFound })
       } catch (e) {
         console.error(`Cannot give prize to ${userId}`, e)
       }

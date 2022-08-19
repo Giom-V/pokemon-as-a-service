@@ -19,7 +19,7 @@ import { Location } from '../../shared/src/locations-list'
 import { getLocation } from './location'
 import { awardItem, calculateNetWorth, hasItem, hasPokemonFuzzy } from './users.utils'
 import { SupportMoves, MoveId } from '../../shared/src/type-move-meta'
-import { salamander } from './salamander'
+import { salamander } from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
 import { StatusMap } from './battle/status'
@@ -1532,7 +1532,7 @@ export const battle_stadium_history = functions.https.onCall(async (_, context) 
   }
 
   await dbx.runTransaction(async t => {
-    t.update(ref._raw, {
+    t.update(ref, {
       lastHistoryRequest: Date.now(),
     })
   })
@@ -1725,7 +1725,7 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
       const {uid} = winner
       tmPromises.push(dbx.runTransaction(async transaction => {
         const ref = dbx.collection('users').doc(uid)
-        const user = await transaction.get<Users.Doc>(ref._raw)
+        const user = await transaction.get<Users.Doc>(ref)
         const {items} = user.data()
         if (items[STADIUM_REWARDS.tm]) {
           items[STADIUM_REWARDS.tm]!++
@@ -1737,7 +1737,7 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
         } else {
           items[STADIUM_REWARDS.tr] = 1
         }
-        transaction.update<Users.Doc>(ref._raw, {items})
+        transaction.update<Users.Doc>(ref, {items})
       }))
     })
     // If one transaction fails, don't takedown the whole leaderboard

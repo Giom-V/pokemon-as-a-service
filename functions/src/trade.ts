@@ -9,7 +9,7 @@ import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { hasItem, hasPokemonFuzzy } from './users.utils';
 import { swap } from './gts.utils';
 import * as A from './adventure-log'
-import { salamander } from './salamander';
+import { salamander } from '@fleker/salamander';
 import {Badge} from '../../shared/src/badge3'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { updateFriendSafari } from '../../shared/src/friend-safari';
@@ -157,7 +157,8 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {roomId, confirmed} = data
 
-  const roomDoc = await db.collection('trades').doc(roomId).get()
+  const roomRef = db.collection('trades').doc(roomId)
+  const roomDoc = await roomRef.get()
   const room = roomDoc.data() as DbTradeRoom
   if (!room.active) {
     throw new functions.https.HttpsError('out-of-range',
@@ -184,9 +185,11 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       }
 
     return await db.runTransaction(async t => {
-      const hostDoc = await t.get<Users.Doc>(db.collection('users').doc(room.host.id)._raw)
+      const hostRef = db.collection('users').doc(room.host.id)
+      const hostDoc = await t.get<Users.Doc>(hostRef)
       const host = hostDoc.data()
-      const playerDoc = await t.get<Users.Doc>(db.collection('users').doc(room.player!.id)._raw)
+      const playerRef = db.collection('users').doc(room.player!.id)
+      const playerDoc = await t.get<Users.Doc>(playerRef)
       const player = playerDoc.data()
 
       const hostOffer = Badge.fromLegacy(room.host!.offerSpecies!).toString()
@@ -200,11 +203,11 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       host.friendSafari = updateFriendSafari(host.friendSafari || '', room.player!.id)
       player.friendSafari = updateFriendSafari(player.friendSafari || '', room.host!.id)
 
-      t.update<Users.Doc>(hostDoc.ref, host)
-      t.update<Users.Doc>(playerDoc.ref, player)
+      t.update<Users.Doc>(hostRef, host)
+      t.update<Users.Doc>(playerRef, player)
 
       // Reset confirmations
-      await t.update(roomDoc.ref, {
+      await t.update(roomRef, {
         'host.offerConfirmed': false,
         'player.offerConfirmed': false,
       })

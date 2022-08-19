@@ -6,7 +6,7 @@ import { addPokemon, awardItem, hasItem } from './users.utils'
 import { Badge } from '../../shared/src/badge3'
 import { randomItem } from './utils'
 import {BerryPlot, getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
-import { salamander } from './salamander'
+import { salamander } from '@fleker/salamander'
 import { shinyRate } from './game-config'
 import { F } from '../../shared/src/server-types'
 import { accomodateResearch } from './research-quests'
@@ -106,7 +106,8 @@ const weeds: ItemId[] = [
 export const berry_plot = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const plots = await db.runTransaction(async t => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
     // TODO: Check user precondition
     const user = userDoc.data()
     const cost = getNextPlotCost(user.berryPlots)
@@ -120,7 +121,7 @@ export const berry_plot = functions.https.onCall(async (data, context) => {
     }
     berryPlots++
     items.pokeball! -= cost
-    await t.update(userDoc.ref, { items, berryPlots })
+    await t.update(userRef, { items, berryPlots })
     return berryPlots
   })
   return {
@@ -152,7 +153,8 @@ export const berry_plant = functions.https.onCall(async (data: F.BerryPlant.Req,
     }
   }
   const args = await db.runTransaction(async t => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     const {items} = user
     const plots = getTotalPlots(user.berryPlots)
@@ -186,7 +188,7 @@ export const berry_plant = functions.https.onCall(async (data: F.BerryPlant.Req,
       }
     }
     console.debug(user.berryPlanted)
-    await t.update(userDoc.ref, { items, berryPlanted: user.berryPlanted })
+    await t.update(userRef, { items, berryPlanted: user.berryPlanted })
     return {
       berry: data.berry,
       berryPlanted: user.berryPlanted,
@@ -202,7 +204,8 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
     return [data.index]
   })()
   const args = await db.runTransaction(async t => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     const {berryPlanted} = user
     let {researchCurrent} = user
@@ -280,7 +283,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
       res.weed.push(weed)
     }
 
-    await t.update(userDoc.ref, {
+    await t.update(userRef, {
       pokemon: user.pokemon,
       berryPlanted,
       items: user.items,
@@ -306,7 +309,8 @@ export const berry_fertilize = functions.https.onCall(async (data: F.BerryFertil
     return [data.index]
   })()
   const args = await db.runTransaction(async t => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     const {berryPlanted, items} = user
     for (let i = 0; i < dataFertilizer.length; i++) {
@@ -337,7 +341,7 @@ export const berry_fertilize = functions.https.onCall(async (data: F.BerryFertil
       berryPlanted![di]!.fertilizer = df
     }
 
-    await t.update(userDoc.ref, {
+    await t.update(userRef, {
       berryPlanted,
       items,
     })

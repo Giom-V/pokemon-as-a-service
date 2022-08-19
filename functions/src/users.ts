@@ -8,7 +8,7 @@ import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from '../../shared/src/locations-list';
 import { clear, readPokedex } from './adventure-log';
 import * as A from './adventure-log';
-import { salamander } from './salamander';
+import { salamander } from '@fleker/salamander';
 import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
@@ -76,7 +76,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
       '7#Yf_4': 1,
     },
   }
-  await usersRef.set(defaultUser)
+  await usersRef.set<Users.Doc>(defaultUser)
 
   return {
     html: 'Welcome to the world of Pokémon!'
@@ -342,7 +342,8 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
     lost: new Set(),
   }
 
-  const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+  const userRef = db.collection('users').doc(userId)
+  const userDoc = await userRef.get<Users.Doc>()
   if (!userDoc.exists || !userDoc.data()) {
     throw new functions.https.HttpsError('invalid-argument', 'This user does not exist')
   }
@@ -451,7 +452,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   const charmsRemoved: string[] = []
   try {
     await db.runTransaction(async transaction => {
-      const user = await transaction.get<Users.Doc>(userDoc.ref)
+      const user = await transaction.get<Users.Doc>(userRef)
       const {ldap, hiddenItemsFound} = user.data()
       const getShinyCharm = (() => {
         for (let i = 1; i <= 6; i++) { // Up to Kalos
@@ -491,7 +492,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
 
       // Update DB
       console.log(`${userId} - Updating DB entry...`)
-      await transaction.update(userDoc.ref, {
+      await transaction.update(userRef, {
         hiddenItemsFound,
         pokedex,
       })
@@ -542,14 +543,15 @@ export const user_location = functions.https.onCall(async (data: F.UserLocation.
       `I don't know where ${location} is. Did you find it on a map?`)
   }
   return await db.runTransaction(async t => {
-    const user = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const userRef = db.collection('users').doc(userId)
+    const user = await t.get<Users.Doc>(userRef)
     const {hiddenItemsFound} = user.data()
     if (!hiddenItemsFound.includes(POKEDOLL)) {
       throw new functions.https.HttpsError('failed-precondition',
         'You have no way to travel! Perhaps you should find a transit pass.')
     }
     // Update DB
-    t.update(user.ref, {
+    t.update<Users.Doc>(userRef, {
       location
     })
     return {
@@ -591,11 +593,11 @@ export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, c
   const {token, action} = data
   await db.runTransaction(async t => {
     const ref = db.collection('users').doc(userId)
-    const userDoc = await t.get<Users.Doc>(ref._raw)
+    const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
     if (action === 'CLEAR') {
       if (user.fcm) {
-        t.update(ref._raw, {
+        t.update<Users.Doc>(ref, {
           fcm: []
         })
       } else {
@@ -604,7 +606,7 @@ export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, c
       }
     } else if (action === 'REMOVE') {
       if (user.fcm) {
-        t.update(ref._raw, {
+        t.update<any>(ref, {
           fcm: FieldValue.arrayRemove(token)
         })
       } else {
@@ -613,11 +615,11 @@ export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, c
       }
     } else if (action === 'PUSH') {
       if (user.fcm) {
-        t.update(ref._raw, {
+        t.update<any>(ref, {
           fcm: FieldValue.arrayUnion(token)
         })
-      } else {
-        t.update(ref._raw, {
+      } else if (token !== undefined) {
+        t.update<Users.Doc>(ref, {
           fcm: [token]
         })
       }

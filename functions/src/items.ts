@@ -5,7 +5,7 @@ import * as Sprite from '../../shared/src/sprites';
 import {DirectMap, getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
 import * as Pkmn from '../../shared/src/pokemon'
 import { Users } from './db-types';
-import { salamander } from './salamander';
+import { salamander } from '@fleker/salamander';
 import { addPokemon, awardItem, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { MoveId } from '../../shared/src/type-move-meta';
@@ -87,7 +87,8 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
   }
 
   const {currentBadge, changeType} = await db.runTransaction(async t => {
-    const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const doc = await t.get<Users.Doc>(ref)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
@@ -137,7 +138,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
           addPokemon(user, Badge.fromLegacy(other))
         })
       }
-      t.update(doc.ref, {
+      t.update(ref, {
         items,
         currentBadges: user.currentBadges,
         pokemon: user.pokemon,
@@ -196,11 +197,12 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
     throw new functions.https.HttpsError('failed-precondition', `${item} cannot be used like this`)
   }
   const {badge} = await db.runTransaction(async t => {
-    const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const ref = db.collection('users').doc(userId)
+    const doc = await t.get<Users.Doc>(ref)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
-    const user = doc.data() as Users.Doc
+    const user = doc.data()
     if (itemDb.category === 'fossil' && !hasItem(user, 'explorerkit')) {
       throw new functions.https.HttpsError('invalid-argument', `You cannot restore ${item} without the Explorer Kit`)
     } else {
@@ -226,7 +228,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
 
       const researchCurrent = (await accomodateResearch(user, badge.toLegacyString(), 'pokeball')).researchCurrent
 
-      t.update(doc.ref, {
+      t.update(ref, {
         pokemon: user.pokemon,
         items,
         researchCurrent,
@@ -270,7 +272,8 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
     Badge.fromLegacy(data.species) : new Badge(data.species)
 
   const {badge, heartscale, novelMoves} = await db.runTransaction(async (t) => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const ref = db.collection('users').doc(uid)
+    const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
     if (!hasPokemon(user, species.toString())) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -308,7 +311,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
     species.personality.variant = tutorId
     addPokemon(user, species)
 
-    t.update<Users.Doc>(userDoc.ref, {
+    t.update<Users.Doc>(ref, {
       pokemon: user.pokemon,
       currentBadges: user.currentBadges,
       items: user.items,
@@ -335,7 +338,8 @@ export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Re
     Badge.fromLegacy(data.species) : new Badge(data.species)
 
   const {badge} = await db.runTransaction(async (t) => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const ref = db.collection('users').doc(uid)
+    const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
     if (!hasPokemon(user, species.toString())) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -351,7 +355,7 @@ export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Re
     species.personality.variant = undefined // Null-ify var
     addPokemon(user, species)
 
-    t.update<Users.Doc>(userDoc.ref, {
+    t.update<Users.Doc>(ref, {
       currentBadges: user.currentBadges,
       pokemon: user.pokemon,
     })
@@ -382,7 +386,8 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
   }
 
   const {badge, move} = await db.runTransaction(async (t) => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const ref = db.collection('users').doc(uid)
+    const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
     if (!hasPokemon(user, species.toString())) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -416,7 +421,7 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
     }
     addPokemon(user, species)
 
-    t.update<Users.Doc>(userDoc.ref, {
+    t.update<Users.Doc>(ref, {
       pokemon: user.pokemon,
       currentBadges: user.currentBadges,
       items: user.items,
@@ -447,7 +452,8 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
   })
 
   return await db.runTransaction(async t => {
-    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const ref = db.collection('users').doc(uid)
+    const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
     const location = await getLocation(user.location || 'US-MTV')
     const requirements = toRequirements(user, location)
@@ -493,8 +499,7 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
       }
     }
 
-    // TODO: Add an 'itemsCrafted' field
-    t.update(userDoc.ref, { items: user.items, itemsCrafted: user.itemsCrafted })
+    t.update(ref, { items: user.items, itemsCrafted: user.itemsCrafted })
 
     return res
   })
