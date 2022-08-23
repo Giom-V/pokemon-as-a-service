@@ -171,6 +171,23 @@ export type BattleItemId =
   'snowball' |
   'luminousmoss' |
   'safetygoggles' |
+  'bugmemory' |
+  'darkmemory' |
+  'dragonmemory' |
+  'fairymemory' |
+  'firememory' |
+  'flyingmemory' |
+  'electricmemory' |
+  'grassmemory' |
+  'fightingmemory' |
+  'ghostmemory' |
+  'groundmemory' |
+  'rockmemory' |
+  'icememory' |
+  'poisonmemory' |
+  'watermemory' |
+  'steelmemory' |
+  'psychicmemory' |
   'redorb' |
   'blueorb' |
   'venusaurite' |

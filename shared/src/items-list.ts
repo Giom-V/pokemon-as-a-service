@@ -1747,23 +1747,23 @@ const ITEMS_BATTLE = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
-  // bugmemory: RKS_MEMORY('Bug'),
-  // darkmemory: RKS_MEMORY('Dark'),
-  // dragonmemory: RKS_MEMORY('Dragon'),
-  // fairymemory: RKS_MEMORY('Fairy'),
-  // firememory: RKS_MEMORY('Fire'),
-  // flyingmemory: RKS_MEMORY('Flying'),
-  // electricmemory: RKS_MEMORY('Electric'),
-  // grassmemory: RKS_MEMORY('Grass'),
-  // fightingmemory: RKS_MEMORY('Fighting'),
-  // ghostmemory: RKS_MEMORY('Ghost'),
-  // groundmemory: RKS_MEMORY('Ground'),
-  // rockmemory: RKS_MEMORY('Rock'),
-  // icememory: RKS_MEMORY('Ice'),
-  // poisonmemory: RKS_MEMORY('Poison'),
-  // watermemory: RKS_MEMORY('Water'),
-  // steelmemory: RKS_MEMORY('Steel'),
-  // psychicmemory: RKS_MEMORY('Psychic'),
+  bugmemory: RKS_MEMORY('Bug'),
+  darkmemory: RKS_MEMORY('Dark'),
+  dragonmemory: RKS_MEMORY('Dragon'),
+  fairymemory: RKS_MEMORY('Fairy'),
+  firememory: RKS_MEMORY('Fire'),
+  flyingmemory: RKS_MEMORY('Flying'),
+  electricmemory: RKS_MEMORY('Electric'),
+  grassmemory: RKS_MEMORY('Grass'),
+  fightingmemory: RKS_MEMORY('Fighting'),
+  ghostmemory: RKS_MEMORY('Ghost'),
+  groundmemory: RKS_MEMORY('Ground'),
+  rockmemory: RKS_MEMORY('Rock'),
+  icememory: RKS_MEMORY('Ice'),
+  poisonmemory: RKS_MEMORY('Poison'),
+  watermemory: RKS_MEMORY('Water'),
+  steelmemory: RKS_MEMORY('Steel'),
+  psychicmemory: RKS_MEMORY('Psychic'),
   // electricseed: {
   //   label: 'Electric Seed', category: 'battle',
   //   description: "Tiny buds that can be planted in Electric Terrain. It will boost the user's defense.",
@@ -2090,34 +2090,34 @@ const ITEMS_TMS = {
     buy: 0, sell: 15,
   }),
   // Placeholder for Gen 7
-  // [TX('tm', 'Power Trip')]: genTm(71, 'Power Trip', {
-  //   buy: 0, sell: 20,
-  // }),
+  [TX('tm', 'Power Trip')]: genTm(71, 'Power Trip', {
+    buy: 0, sell: 20,
+  }),
   [TX('tm', 'Liquidation')]: genTm(72, 'Liquidation', {
     buy: 0, sell: 20,
   }),
   // [TX('tm', 'Burn Up')]: genTm(73, 'Burn Up', {
   //   buy: 0, sell: 20,
   // }),
-  // [TX('tm', 'Solar Blade')]: genTm(74, 'Solar Blade', {
-  //   buy: 0, sell: 20,
-  // }),
-  // [TX('tm', 'Zing Zap')]: genTm(75, 'Zing Zap', {
-  //   buy: 0, sell: 20,
-  // }),
+  [TX('tm', 'Solar Blade')]: genTm(74, 'Solar Blade', {
+    buy: 0, sell: 20,
+  }),
+  [TX('tm', 'Zing Zap')]: genTm(75, 'Zing Zap', {
+    buy: 0, sell: 20,
+  }),
   [TX('tm', 'Phantom Force')]: genTm(76, 'Phantom Force', {
     buy: 0, sell: 20,
   }),
-  // [TX('tm', 'Dragon Hammer')]: genTm(77, 'Dragon Hammer', {
-  //   buy: 0, sell: 20,
-  // }),
-  [TX('tm', 'Dragon Rage')]: genTm(78, 'Dragon Rage', {
+  [TX('tm', 'Dragon Hammer')]: genTm(77, 'Dragon Hammer', {
+    buy: 0, sell: 20,
+  }),
+  [TX('tm', 'Dazzling Gleam')]: genTm(78, 'Dazzling Gleam', {
     buy: 20, sell: 10,
   }),
   [TX('tm', 'Fly')]: genTm(79, 'Fly', {
     buy: 0, sell: 10,
   }),
-  [TX('tm', 'Dazzling Gleam')]: genTm(80, 'Dazzling Gleam', {
+  [TX('tm', 'Dragon Rage')]: genTm(80, 'Dragon Rage', {
     buy: 20, sell: 10,
   }),
   // Placeholder for Gen 8
@@ -2503,16 +2503,15 @@ const ITEMS_TRS = {
     buy: 0, sell: 5,
   }),
   */
-  /* These are Gen 7 moves... hold off on releasing
-  [TX('tr', 'Tearful Look')]: genTr(96, 'Grass Whistle',{
-    buy: 0, sell: 5,
+  [TX('tr', 'Tearful Look')]: genTr(96, 'Tearful Look', {
+    buy: 0, sell: 7,
   }),
-  [TX('tr', 'Aurora Veil')]: genTr(97, 'Grass Whistle',{
-    buy: 0, sell: 5,
+  [TX('tr', 'Aurora Veil')]: genTr(97, 'Aurora Veil', {
+    buy: 0, sell: 7,
   }),
-  [TX('tr', 'Speed Swap')]: genTr(98, 'Grass Whistle',{
-    buy: 0, sell: 5,
-  }),
+  [TX('tr', 'Speed Swap')]: genTr(98, 'Speed Swap', {
+    buy: 0, sell: 7,
+  }),/*
   // Gen 8 moves
   [TX('tr', 'Life Dew')]: genTr(99, 'Grass Whistle',{
     buy: 0, sell: 5,

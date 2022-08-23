@@ -205,10 +205,66 @@ export const Recipes = {
       }]
     }
   }),
-  // Red - Tomato
-  // Pink - Mago
-  // Green - Augauv
-  // Yellow - Iapapa
+  redpokeblock: assert<Recipe>({
+    input: {
+      tamato: 4,
+    },
+    output: 'redpokeblock',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.berryGrown > 100,
+        msg: 'Grow a bunch of berries to improve your gardening skills.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes('vJHZReab8dpsCgz6ixJy'),
+        msg: 'Catch Pokémon from the Hoenn region.'
+      }]
+    }
+  }),
+  pinkpokeblock: assert<Recipe>({
+    input: {
+      mago: 4,
+    },
+    output: 'pinkpokeblock',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.berryGrown > 100,
+        msg: 'Grow a bunch of berries to improve your gardening skills.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes('vJHZReab8dpsCgz6ixJy'),
+        msg: 'Catch Pokémon from the Hoenn region.'
+      }]
+    }
+  }),
+  greenpokeblock: assert<Recipe>({
+    input: {
+      aguav: 4,
+    },
+    output: 'greenpokeblock',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.berryGrown > 100,
+        msg: 'Grow a bunch of berries to improve your gardening skills.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes('vJHZReab8dpsCgz6ixJy'),
+        msg: 'Catch Pokémon from the Hoenn region.'
+      }]
+    }
+  }),
+  yellowpokeblock: assert<Recipe>({
+    input: {
+      iapapa: 4,
+    },
+    output: 'yellowpokeblock',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.berryGrown > 100,
+        msg: 'Grow a bunch of berries to improve your gardening skills.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes('vJHZReab8dpsCgz6ixJy'),
+        msg: 'Catch Pokémon from the Hoenn region.'
+      }]
+    }
+  }),
   featherball: assert<Recipe>({
     input: {
       apricorn: 1,
