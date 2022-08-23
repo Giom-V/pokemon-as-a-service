@@ -4,7 +4,7 @@ import * as B from '../badge3'
 import {Badge, Pokemon} from '../badge3'
 import { toBase16 } from '../baseconv'
 import { PokemonId } from '../pokemon/types'
-import { LocationId } from '../type-location'
+import { LocationId } from '../locations-list'
 import * as P from '../type-pokemon'
 
 const BASCULIN = 550
