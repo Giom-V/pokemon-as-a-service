@@ -503,7 +503,8 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
   })
 })
 
-export const voyage_completion_cron = functions.pubsub.schedule('').onRun(async _ => {
+// At the 30th minute of every hour
+export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').onRun(async _ => {
   const startMin = Date.now() - 1000 * 60 * 60 * 24 // 1 day
   const voyagesToComplete = await db.collection('voyages')
     .where('started', '>', 0)
