@@ -46,7 +46,6 @@ export const hoennBuilder = {
       'Captivate', 'Sunny Day', 'Safeguard', 'Quick Attack', 'Endeavor', 
       'Attract', 'Substitute', 'Leech Seed', 'Quick Guard', 'Work Up', 
       'Endure', 'Grassy Terrain', 'Confide', 'Flash', 'Grass Whistle', 
-      
     ],
     novelMoves: [[],
       ['Rock Slide'],
@@ -2288,6 +2287,7 @@ export const hoennBuilder = {
       ['Icy Wind'],
       ['Aqua Tail', 'Rock Tomb', 'Amnesia'],
       ['Earth Power', 'Whirlpool', 'Tickle'],
+      ['Muddy Water', 'Magnitude', 'Acid', 'Mud Sport'],
     ],
     shiny: 'WILD',
   }),
@@ -2313,6 +2313,7 @@ export const hoennBuilder = {
       ['Zen Headbutt'],
       ['Aqua Tail', 'Stone Edge', 'Amnesia'],
       ['Earth Power', 'Whirlpool', 'Thrash', 'Tickle'],
+      ['Muddy Water', 'Earthquake', 'Blizzard', 'Mud Sport'],
     ],
     shiny: 'WILD',
   }),

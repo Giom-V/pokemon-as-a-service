@@ -347,6 +347,7 @@ export const unovaBuilder = {
       ['Fake Out', 'Hone Claws'],
       ['Iron Tail', 'Switcheroo'],
       ['Gunk Shot', 'Fake Tears'],
+      ['Snarl', 'Uproar', 'Sand Attack'],
     ],
   }),
   'potw-510': ensurePkmnBuilder({
@@ -369,6 +370,7 @@ export const unovaBuilder = {
       ['Fake Out', 'Play Rough', 'Hone Claws'],
       ['Iron Tail', 'Switcheroo'],
       ['Gunk Shot', 'Fake Tears'],
+      ['Snarl', 'Hyper Voice', 'Nasty Plot'],
     ],
   }),
   'potw-511': ensurePkmnBuilder({
@@ -869,6 +871,7 @@ export const unovaBuilder = {
       ['Drain Punch', 'Rock Throw', 'Bulk Up'],
       ['Power-Up Punch', 'Poison Jab', 'Wide Guard'],
       ['Ice Punch', 'Work Up'],
+      ['Bulldoze', 'Focus Energy'],
     ],
   }),
   'potw-533': ensurePkmnBuilder({
@@ -892,6 +895,7 @@ export const unovaBuilder = {
       ['Drain Punch', 'Rock Slide', 'Bulk Up'],
       ['Power-Up Punch', 'Poison Jab', 'Wide Guard'],
       ['Ice Punch', 'Work Up'],
+      ['Bulldoze', 'Focus Energy'],
     ],
   }),
   'potw-534': ensurePkmnBuilder({
@@ -914,6 +918,7 @@ export const unovaBuilder = {
       ['Stone Edge', 'Bulk Up'],
       ['Power-Up Punch', 'Poison Jab', 'Wide Guard'],
       ['Ice Punch', 'Work Up'],
+      ['Earthquake', 'Focus Energy'],
     ],
   }),
   'potw-535': ensurePkmnBuilder({
@@ -2705,6 +2710,7 @@ export const unovaBuilder = {
       ['Superpower', 'Hail'],
       ['Slam', 'Hone Claws'],
       ['Throat Chop', 'Charm'],
+      ['Powder Snow', 'Surf', 'Work Up'],
     ],
   }),
   'potw-614': ensurePkmnBuilder({
@@ -2728,6 +2734,7 @@ export const unovaBuilder = {
       ['Superpower', 'Hail'],
       ['Night Slash', 'Thrash', 'Hone Claws'],
       ['Throat Chop', 'Yawn'],
+      ['Blizzard', 'Surf', 'Work Up'],
     ],
   }),
   'potw-615': ensurePkmnBuilder({
