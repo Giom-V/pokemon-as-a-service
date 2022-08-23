@@ -186,6 +186,7 @@ export interface Move {
 export interface Item {
   /**
    * User-friendly name for the item.
+   * @deprecated Just use the other lookup table
    */
   name: string
   /**

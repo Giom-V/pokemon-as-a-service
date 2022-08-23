@@ -184,6 +184,18 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   return log
 }
 
+function rksMemory(type: Type): Item {
+  return {
+    name: `${type} Memory`,
+    onBattleStart: (caster) => {
+      if (caster.species === 'Silvally') {
+        caster.type1 = type
+      }
+      return new Log()
+    }
+  }
+}
+
 export const Inventory: Inventory = {
   /* TYPE-BOOSTING ITEMS */
   blackbelt: {
@@ -1755,7 +1767,72 @@ export const Inventory: Inventory = {
       }
       return new Log()
     }
-  }
+  },
+  bugmemory: rksMemory('Bug'),
+  darkmemory: rksMemory('Dark'),
+  dragonmemory: rksMemory('Dragon'),
+  fairymemory: rksMemory('Fairy'),
+  firememory: rksMemory('Fire'),
+  flyingmemory: rksMemory('Flying'),
+  electricmemory: rksMemory('Electric'),
+  grassmemory: rksMemory('Grass'),
+  fightingmemory: rksMemory('Fighting'),
+  ghostmemory: rksMemory('Ghost'),
+  groundmemory: rksMemory('Ground'),
+  rockmemory: rksMemory('Rock'),
+  icememory: rksMemory('Ice'),
+  poisonmemory: rksMemory('Poison'),
+  watermemory: rksMemory('Water'),
+  steelmemory: rksMemory('Steel'),
+  psychicmemory: rksMemory('Psychic'),
+  /*electricseed: {
+    name: 'Electric Seed',
+    onTurnEnd: (caster, _, field) => {
+      if (field.terrain?.name === 'Electric' && !caster.heldItemConsumed) {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.statBuffs.defense++ // Danger of overflow
+        return new Log().add(`${caster.species} got a defense buff from the Electric Seed.`)
+      }
+      return new Log()
+    }
+  },
+  grassyseed: {
+    name: 'Grassy Seed',
+    onTurnEnd: (caster, _, field) => {
+      if (field.terrain?.name === 'Grassy' && !caster.heldItemConsumed) {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.statBuffs.defense++ // Danger of overflow
+        return new Log().add(`${caster.species} got a defense buff from the Grassy Seed.`)
+      }
+      return new Log()
+    }
+  },
+  mistyseed: {
+    name: 'Misty Seed',
+    onTurnEnd: (caster, _, field) => {
+      if (field.terrain?.name === 'Misty' && !caster.heldItemConsumed) {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.statBuffs.spDefense++ // Danger of overflow
+        return new Log().add(`${caster.species} got a special defense buff from the Misty Seed.`)
+      }
+      return new Log()
+    }
+  },
+  psychicseed: {
+    name: 'Psychic Seed',
+    onTurnEnd: (caster, _, field) => {
+      if (field.terrain?.name === 'Psychic' && !caster.heldItemConsumed) {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.statBuffs.spDefense++ // Danger of overflow
+        return new Log().add(`${caster.species} got a special defense buff from the Psychic Seed.`)
+      }
+      return new Log()
+    }
+  },*/
 }
 
 // Add in all TM/TRs

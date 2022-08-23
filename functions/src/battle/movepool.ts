@@ -809,6 +809,16 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -1)
   },
+  'Baneful Bunker': {
+    name: 'Baneful Bunker', type: 'Poison',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    priority: 4,
+    aoe: 'Self',
+    flavor: 'The user protects itself with its barbs. If the target strikes head-on, it will be poisoned.',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectBunker,
+      `${inp.caster.species} protected itself`)
+  },
   'Barrage': {
     name: 'Barrage', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
@@ -1250,6 +1260,22 @@ export const Movepool: Movepool = {
     flavor: 'The user spits out a number of seeds at the opponent. Where do the seeds come from?',
     aoe: 'Single Opponent',
     onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
+  },
+  'Burn Up': {
+    name: 'Burn Up', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.5, criticalHit: 1, accuracy: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user emits all of its fire in one devastating burst. It loses all its fire.',
+    onAfterMove: ({caster}) => {
+      if (caster.type1 === 'Fire') {
+        caster.type1 = 'Status'
+      }
+      if (caster.type2 === 'Fire') {
+        caster.type2 = 'Status'
+      }
+      return new Log().add(`${caster.species} is feeling burned out`)
+    }
   },
   'Calm Mind': {
     name: 'Calm Mind',
@@ -4851,6 +4877,38 @@ export const Movepool: Movepool = {
       return log
     },
   },
+  'Multi-Attack': {
+    name: 'Multi-Attack', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.1, accuracy: 1, criticalHit: 1,
+    flavor: 'A high-energy blitz whose type is variable.',
+    aoe: 'Single Opponent', contact: true,
+    onGetType: (caster) => {
+      if (caster.heldItemKey) {
+        const memoryMapping: Partial<Record<ItemId, Type>> = {
+          bugmemory: 'Bug',
+          darkmemory: 'Dark',
+          dragonmemory: 'Dragon',
+          fairymemory: 'Fairy',
+          firememory: 'Fire',
+          flyingmemory: 'Flying',
+          electricmemory: 'Electric',
+          grassmemory: 'Grass',
+          fightingmemory: 'Fighting',
+          ghostmemory: 'Ghost',
+          groundmemory: 'Ground',
+          rockmemory: 'Rock',
+          icememory: 'Ice',
+          poisonmemory: 'Poison',
+          watermemory: 'Water',
+          steelmemory: 'Steel',
+          psychicmemory: 'Psychic',
+        }
+        return memoryMapping[caster.heldItemKey] || 'Normal'
+      }
+      return 'Normal'
+    }
+  },
   'Mystical Fire': {
     name: 'Mystical Fire', type: 'Fire',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -4935,6 +4993,24 @@ export const Movepool: Movepool = {
       return log
     },
     onAfterMove: nop,
+  },
+  "Nature's Madness": {
+    name: "Nature's Madness", type: 'Fairy',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.01, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The power of nature is called upon in order to deal a halving blow to the target.',
+    onBeforeMove: ({target, move}) => {
+      move.power = 0 // Zero out
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: ({target}) => {
+      return logDamage(target, target.currentHp / 2)
+    }
   },
   'Needle Arm': {
     name: 'Needle Arm',

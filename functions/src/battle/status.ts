@@ -590,6 +590,30 @@ const ProtectSpiky = assert<Status>({
   },
 })
 
+const ProtectBunker = assert<Status>({
+  name: 'ProtectBunker',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectBunker')
+    return nop()
+  },
+  onTargetMove: (inp) => {
+    const {caster, target, move} = inp
+    if (!getCondition(target, 'ProtectBunker')) return new Log()
+    if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
+    const log = new Log()
+    if (move.power > 0) {
+      move.failed = true // Move fails
+      log.add(`${target.species} protected itself!`)
+      if (move.contact) {
+        log.push(APPLY_STATUS(target, 'Poison',
+          `Ouch! ${target.species} was poisoned by the poisonous barbs.`))
+      }
+    }
+    return log
+  },
+})
+
 const ProtectKing = assert<Status>({
   name: 'ProtectKing',
   turnsActive: 0,
@@ -987,6 +1011,7 @@ export const ConditionMap = {
   ProtectCrafty,
   ProtectKing,
   ProtectSpiky,
+  ProtectBunker,
   Quick,
   ProtectQuick,
   ProtectWide,
