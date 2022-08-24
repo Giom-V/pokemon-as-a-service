@@ -210,7 +210,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
   html += `</p>`
 
   const tResult = await db.runTransaction(async (t) => {
-    const lottoTDoc = await t.get<Lottery.Doc>(lottoDoc.ref)
+    const lottoTDoc = await t.get<Lottery.Doc>(lottoRef)
     const userRef = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(userRef)
     let draws: string[] = []
