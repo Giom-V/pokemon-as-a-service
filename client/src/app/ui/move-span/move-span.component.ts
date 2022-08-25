@@ -18,7 +18,7 @@ export class MoveSpanComponent implements OnChanges {
   constructor(private dialogs: ManagerService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.type = MoveTypeMap[this.move as MoveId]!.type
+    this.type = MoveTypeMap[this.move as MoveId]!.type as Type
     this.name = MoveTypeMap[this.move as MoveId]!.name
   }
 

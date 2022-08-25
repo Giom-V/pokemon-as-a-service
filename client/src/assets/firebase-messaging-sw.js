@@ -18,11 +18,11 @@ firebase.initializeApp({
 // messages.
 const messaging = firebase.messaging();
 messaging.onBackgroundMessage((payload) => {
-  console.log('[firebase-messaging-sw.js] Received background message', payload);
-  self.registration.showNotification(payload.notification.title, {
-    body: payload.notification.body,
-    image: payload.notification.image,
-  })
+  console.debug('[firebase-messaging-sw.js] Received background message', payload);
+  // self.registration.showNotification(payload.notification.title, {
+  //   body: payload.notification.body,
+  //   image: payload.notification.image,
+  // })
 });
 
 console.debug('[firebase-messaging-sw.js] Init')
