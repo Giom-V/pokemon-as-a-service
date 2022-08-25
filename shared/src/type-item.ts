@@ -309,11 +309,15 @@ export type TmTrId =
   'tm-Freeze-Dry' |
   'tm-Spark' |
   'tm-Giga Impact' |
+  'tm-Power Trip' |
   'tm-Liquidation' |
+  'tm-Solar Blade' |
+  'tm-Zing Zap' |
   'tm-Phantom Force' |
-  'tm-Dragon Rage' |
-  'tm-Fly' |
+  'tm-Dragon Hammer' |
   'tm-Dazzling Gleam' |
+  'tm-Fly' |
+  'tm-Dragon Rage' |
   'tm-Dark Pulse' |
   'tm-Nature Power' |
   'tm-Secret Power' |
@@ -426,7 +430,10 @@ export type TmTrId =
   'tr-Grass Whistle' |
   'tr-Odor Sleuth' |
   'tr-Miracle Eye' |
-  'tr-Laser Focus'
+  'tr-Laser Focus' |
+  'tr-Tearful Look' |
+  'tr-Aurora Veil' |
+  'tr-Speed Swap'
 export const PokeballArr = [
    'pokeball',
 'greatball',
