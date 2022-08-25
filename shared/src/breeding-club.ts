@@ -11,7 +11,8 @@ import * as P from './type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Dratini, P.Bagon,
+//  P.Dratini, P.Bagon,
+  P.Larvitar,
 ]
 
 /**
@@ -19,11 +20,24 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Dragonair, {var:3}),
-  Potw(P.Bagon, {var:2}),
-  Potw(P.Bagon, {var:3}),
-  Potw(P.Shelgon, {var:2}),
-  Potw(P.Shelgon, {var:3}),
+  // Potw(P.Dragonair, {var:3}),
+  // Potw(P.Bagon, {var:2}),
+  // Potw(P.Bagon, {var:3}),
+  // Potw(P.Shelgon, {var:2}),
+  // Potw(P.Shelgon, {var:3}),
+  Potw(P.Larvitar, {var: 1}),
+  Potw(P.Larvitar, {var: 2}),
+  Potw(P.Larvitar, {var: 3}),
+  Potw(P.Larvitar, {var: 4}),
+  Potw(P.Pupitar, {var: 1}),
+  Potw(P.Pupitar, {var: 2}),
+  Potw(P.Pupitar, {var: 3}),
+  Potw(P.Pupitar, {var: 4}),
+  Potw(P.Tyranitar, {var: 1}),
+  Potw(P.Tyranitar, {var: 2}),
+  Potw(P.Tyranitar, {var: 3}),
+  Potw(P.Tyranitar, {var: 4}),
+
 ]
 
 export const history: BadgeId[] = [
