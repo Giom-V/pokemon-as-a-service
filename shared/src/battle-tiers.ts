@@ -1,7 +1,7 @@
 import { BadgeId, PokemonDoc } from './pokemon/types'
 import { ItemId } from './items-list'
 import * as Prizes from './prizes'
-import {sinnoh, unova, hoenn, johto, kanto} from './pokemon';
+import {datastore} from './pokemon';
 
 export type Tier =
   'Traditional' |
@@ -17,11 +17,7 @@ export type Tier =
 
 function fromDatabase(tier: Tier): BadgeId[] {
   return [
-    ...fromRegion(kanto, tier),
-    ...fromRegion(johto, tier),
-    ...fromRegion(hoenn, tier),
-    ...fromRegion(sinnoh, tier),
-    ...fromRegion(unova, tier),
+    ...fromRegion(datastore, tier),
   ]
 }
 
