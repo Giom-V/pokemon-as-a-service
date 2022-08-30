@@ -61,6 +61,11 @@ const zMove = (move: Partial<Move>): Move => {
     const log = new Log()
     log.add(`The player's Z-Crystal is shining brightly.`)
     log.push(move.onBeforeMove?.(inp))
+    if (getCondition(inp.target, 'Protect')) {
+      // Break through Protect
+      removeCondition(inp.target, 'Protect')
+      inp.move.power /= 4 // Reduce power to 25% of original
+    }
     return log
   }
   move.onAfterMove = (inp) => {
@@ -86,7 +91,46 @@ const ZMoveEffects = {
   AtkBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)),
   AtkBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'attack', 2)),
   AtkBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'attack', 3)),
-  // TODO
+  DefBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'defense', 1)),
+  DefBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'defense', 2)),
+  DefBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'defense', 3)),
+  SpAtkBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 1)),
+  SpAtkBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 2)),
+  SpAtkBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 3)),
+  SpDefBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'spDefense', 1)),
+  SpDefBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'spDefense', 2)),
+  SpDefBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'spDefense', 3)),
+  SpdBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'speed', 1)),
+  SpdBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'speed', 2)),
+  SpdBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'speed', 3)),
+  AccBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'accuracy', 1)),
+  AccBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'accuracy', 2)),
+  AccBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'accuracy', 3)),
+  EvaBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'evasiveness', 1)),
+  EvaBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'evasiveness', 2)),
+  EvaBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'evasiveness', 3)),
+  BuffAll1: assert<ZMoveFx>((inp) => BUFF_ALL(inp, 1, 1)),
+  BuffAll2: assert<ZMoveFx>((inp) => BUFF_ALL(inp, 1, 2)),
+  BuffAll3: assert<ZMoveFx>((inp) => BUFF_ALL(inp, 1, 3)),
+  CriticalHit: assert<ZMoveFx>((inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap['Focused'],
+    `${inp.caster.species} became focused.`)),
+  ResetStat: assert<ZMoveFx>((inp) => {
+    inp.caster.statBuffs = {
+      accuracy: 0,
+      attack: 0,
+      defense: 0,
+      evasiveness: 0,
+      spAttack: 0,
+      spDefense: 0,
+      speed: 0,
+    }
+    return new Log().add(`${inp.caster.species} reset their stat changes`)
+  }),
+  Heal: assert<ZMoveFx>((inp) => logHeal(inp.caster, inp.caster.totalHp / 2)),
+  Spotlight: assert<ZMoveFx>((inp) => {
+    inp.field[inp.prefix].target = inp.caster
+    return new Log().add(`${inp.caster.species} became the center of attention`)
+  })
 }
 
 export type ZMoveStatus = keyof typeof ZMoveEffects;
@@ -173,6 +217,16 @@ const HIT_MANY = (move: Move, mult: number, min: number, max: number): Log => {
   return new Log().add(`Hit ${times} times!`)
 }
 
+const statMgs = {
+  [-3]: 'dropped severely',
+  [-2]: 'dropped sharply',
+  [-1]: 'fell',
+  0: '',
+  1: 'rose',
+  2: 'rose sharply',
+  3: 'rose dramatically',
+}
+
 export const BUFF_STAT = (caster: Pokemon, input: MoveInput, stat: Stat, stages = 1): Log => {
   const { field } = input
   const log = new Log()
@@ -191,29 +245,20 @@ export const BUFF_STAT = (caster: Pokemon, input: MoveInput, stat: Stat, stages 
   caster.statBuffs[stat] += stages
   // Clamp -6 <= stat <= 6
   caster.statBuffs[stat] = Math.max(-6, Math.min(6, caster.statBuffs[stat]))
-  const statMgs = {
-    [-3]: 'dropped severely',
-    [-2]: 'dropped sharply',
-    [-1]: 'fell',
-    0: '',
-    1: 'rose',
-    2: 'rose sharply',
-    3: 'rose dramatically',
-  }
   log.add(`${caster.species}'s ${stat} ${statMgs[stages]}`)
   return log
 }
 
-const BUFF_ALL = (input: MoveInput, odds = 0.17): Log => {
+const BUFF_ALL = (input: MoveInput, odds = 0.17, stages = 1): Log => {
   const {caster} = input
   if (Math.random() < odds) {
     // Do not create a message for every stat
-    BUFF_STAT(caster, input, 'attack')
-    BUFF_STAT(caster, input, 'defense')
-    BUFF_STAT(caster, input, 'spAttack')
-    BUFF_STAT(caster, input, 'spDefense')
-    BUFF_STAT(caster, input, 'speed')
-    return new Log().add(`All of ${caster.species}'s stats rose!`)
+    BUFF_STAT(caster, input, 'attack', stages)
+    BUFF_STAT(caster, input, 'defense', stages)
+    BUFF_STAT(caster, input, 'spAttack', stages)
+    BUFF_STAT(caster, input, 'spDefense', stages)
+    BUFF_STAT(caster, input, 'speed', stages)
+    return new Log().add(`All of ${caster.species}'s stats ${statMgs[stages]}!`)
   }
   return new Log()
 }
@@ -538,8 +583,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Poison',
     flavor: 'The user covers itself in an acidic coating, sharply raising Defense.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 2),
   },
   'Acid Spray': {
@@ -576,7 +620,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'A pressure point is pressed on an ally which will sharply increase a random stat.',
-    aoe: 'Single Ally',
+    aoe: 'Single Ally', zMoveFx: 'CriticalHit',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const randomStat = randomItem([
@@ -616,8 +660,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user sharply boosts their speed.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (input) => BUFF_STAT(input.caster, input, 'speed', 2),
   },
   'Air Cutter': {
@@ -652,8 +695,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user forgets how to be hit by special attacks. Their special defense rises.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (input) => BUFF_STAT(input.caster, input, 'spDefense', 2),
   },
   'Anchor Shot': {
@@ -666,7 +708,6 @@ export const Movepool: Movepool = {
     type: 'Steel',
     flavor: 'The target becomes tangled by the chain of an anchor.',
     aoe: 'Self',
-    onBeforeMove: noop,
     onAfterMove: noop, // Can't flee, but there is no fleeing
   },
   'Ancient Power': {
@@ -690,7 +731,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Water',
     flavor: 'The user wraps itself in a watery cover that slowly heals over time.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'DefBuff1',
     onAfterMove: ({caster}) => {
       APPLY_TEMP_STATUS(caster, ConditionMap['Aqua Rung'])
       return new Log().add(`${caster.species} covered itself in a watery veil`)
@@ -731,7 +772,7 @@ export const Movepool: Movepool = {
   Aromatherapy: {
     name: 'Aromatherapy', type: 'Grass', aoe: 'All Allies',
     attackKey: 'attack', defenseKey: 'defense', recovery: true,
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'Heal',
     flavor: `A strong floral aroma wafts through the user's allies, healing their status conditions.`,
     onAfterMove: ({target}) => {
       const log = new Log()
@@ -746,7 +787,7 @@ export const Movepool: Movepool = {
   'Aromatic Mist': {
     name: 'Aromatic Mist', type: 'Fairy', aoe: 'Single Ally',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'SpDefBuff2',
     flavor: 'A sweet-smelling mist wafts over an ally, boosting their special defense.',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', 1),
@@ -779,7 +820,7 @@ export const Movepool: Movepool = {
     name: 'Attract', type: 'Normal',
     defenseKey: 'defense', attackKey: 'attack',
     accuracy: 1, criticalHit: 0, power: 0,
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     flavor: 'Causes the target to become infatuated.',
     onBeforeMove: (inp) => {
       const genderCaster = new TeamsBadge(inp.caster.badge).gender
@@ -825,7 +866,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ice',
     flavor: 'The user creates a beautiful aurora backdropped by the snow, protecting its side of the field.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpdBuff1',
     onBeforeMove: ({move, field}) => {
       if (field.weather.weatherBall !== 'Ice') {
         move.failed = true
@@ -850,8 +891,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Steel',
     flavor: 'The user starts shedding pieces in an attempt to go faster. Its speed sharply rises.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     // Also loses 100km, but weight isn't factored here.
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 2),
   },
@@ -871,7 +911,7 @@ export const Movepool: Movepool = {
     name: 'Baby-Doll Eyes', type: 'Fairy',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
-    priority: 1, aoe: 'Single Opponent',
+    priority: 1, aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     flavor: `A feint that appeals to the target's sense of empathy. This move goes first.`,
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -1)
@@ -881,7 +921,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
     priority: 4,
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'DefBuff1',
     flavor: 'The user protects itself with its barbs. If the target strikes head-on, it will be poisoned.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectBunker,
       `${inp.caster.species} protected itself`)
@@ -902,8 +942,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user raises its defense sharply with a clear barrier.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 2)
   },
   'Beak Blast': {
@@ -962,7 +1001,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user cuts its HP in half to maximize its attack.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'Heal',
     onBeforeMove: ({caster, move}) => {
       const log = new Log()
       if (caster.currentHp <= caster.totalHp / 2) {
@@ -1355,8 +1394,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user closes their eyes and focuses, raising their special stats.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (input) => {
       const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'spAttack'))
@@ -1369,7 +1407,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity,
     flavor: 'The user tries to blend into the background. Its type changes based on the terrain.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'EvaBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster, field}) => {
       const terrainToType: {[terrain in TerrainType]: Type} = {
@@ -1396,7 +1434,7 @@ export const Movepool: Movepool = {
     name: 'Captivate', type: 'Normal',
     defenseKey: 'defense', attackKey: 'attack',
     accuracy: 1, criticalHit: 0, power: 0,
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpDefBuff2',
     flavor: 'Causes the target to become infatuated and lose special attack.',
     onBeforeMove: (inp) => {
       const genderCaster = new TeamsBadge(inp.caster.badge).gender
@@ -1413,7 +1451,7 @@ export const Movepool: Movepool = {
   Celebrate: {
     name: 'Celebrate', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Self',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'BuffAll1',
     flavor: 'The user finds out how to celebrate. But wait, this is a battle!',
     onAfterMove: ({target}) => {
       return new Log().add(`Hey ${target.species}, you're awesome. Have a pleasant day.`)
@@ -1421,7 +1459,7 @@ export const Movepool: Movepool = {
   },
   Charge: {
     name: 'Charge', type: 'Electric',
-    attackKey: 'attack', defenseKey: 'defense', aoe: 'Self',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Self', zMoveFx: 'SpDefBuff1',
     power: 0, criticalHit: 0, accuracy: Infinity,
     flavor: 'The user builds up a static charge, raising its special defense. Its next Electric-type move will be stronger.',
     onBeforeMove: noop,
@@ -1453,7 +1491,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Fairy',
     flavor: 'The user makes itself look cute. The target\'s attack falls harshly.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -2),
   },
   Chatter: {
@@ -1547,8 +1585,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     criticalHit: 0, accuracy: Infinity, power: 0,
     flavor: 'The user tenses its body, ready to strike. Its physical stats rise.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => {
       // No accuracy stat
       const log = new Log()
@@ -1560,7 +1597,7 @@ export const Movepool: Movepool = {
   Confide: {
     name: 'Confide', type: 'Normal', sound: true,
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: Infinity, criticalHit: 0, power: 0,
+    accuracy: Infinity, criticalHit: 0, power: 0, zMoveFx: 'SpDefBuff1',
     flavor: 'The target is told a secret that distracts it. Its special attack drops.',
     aoe: 'Single Opponent',
     onBeforeMove: noop,
@@ -1575,7 +1612,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ghost',
     flavor: 'A glowing orb strikes the target, confusing it.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => Confuse(inp, 1),
   },
@@ -1596,7 +1633,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
     flavor: 'The user converts its type to be one based on its movepool.',
-    aoe:'Self',
+    aoe:'Self', zMoveFx: 'BuffAll1',
     onBeforeMove: noop,
     onAfterMove: ({caster, move}) => {
       // In MSG, pick same type as at top-of-list
@@ -1613,6 +1650,7 @@ export const Movepool: Movepool = {
     accuracy: Infinity, power: 0, criticalHit: 0,
     flavor: 'The user changes its types to resist the last move it was hit with.',
     aoe: 'Single Opponent', // Because we need a `target` here
+    zMoveFx: 'Heal',
     onBeforeMove: noop,
     onAfterMove: ({caster, target, move}) => {
       if (target.moves.lastMove) {
@@ -1677,7 +1715,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user harnesses cosmic energy to boost its defenses.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = new Log()
@@ -1691,8 +1729,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user gathers fluffy material to drastically boost its defenses. It\'s so fluffy!',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 3)
   },
   'Cotton Spore': {
@@ -1704,7 +1741,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Grass',
     flavor: 'The target is struck by fluffy material, making it harder to move. Its speed drops.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -2)
   },
   Counter: {
@@ -1759,7 +1796,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity,
     priority: 4,
-    aoe: 'All Allies',
+    aoe: 'All Allies', zMoveFx: 'SpDefBuff1',
     flavor: 'A crafty shield protects all allies from status moves.',
     onAfterMove: ({caster, target}) => {
       APPLY_TEMP_STATUS(caster, ConditionMap.ProtectCrafty)
@@ -1852,7 +1889,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 0.5, criticalHit: 0,
     flavor: 'The targets are pulled into a void of total sleep.',
-    aoe: 'Nearby Opponents',
+    aoe: 'Nearby Opponents', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => Sleep(inp, 1),
   },
   'Darkest Lariat': {
@@ -1876,7 +1913,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user curls into a ball and tries to hide from the stress of modern life. It\'s defense rises.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AccBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense')
   },
@@ -1907,7 +1944,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Flying',
     flavor: 'Items on the field are removed.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'AccBuff1',
     onAfterMove: ({target, field, prefix, targetPrefix}) => {
       const log = new Log()
       log.add('The field was cleared.')
@@ -1946,8 +1983,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     priority: 4,
     flavor: 'The user watches cautiously, blocking attacks against it.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'EvaBuff1',
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.Protect,
         `${caster.species} shielded itself!`)
   },
@@ -2119,7 +2155,7 @@ export const Movepool: Movepool = {
   'Double Team': {
     name: 'Double Team', type: 'Normal', aoe: 'Self',
     power: 0, criticalHit: 0, accuracy: Infinity,
-    attackKey: 'attack', defenseKey: 'defense',
+    attackKey: 'attack', defenseKey: 'defense', zMoveFx: 'ResetStat',
     flavor: 'The user moves fast. Wicked fast. It boosts its evasiveness.',
     onAfterMove: (inp) => {
       return BUFF_STAT(inp.target, inp, 'evasiveness', 1)
@@ -2178,8 +2214,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Dragon',
     flavor: 'The user performs an ancient dance which boosts its attack and speed.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (input) => {
       const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'attack'))
@@ -2381,7 +2416,7 @@ export const Movepool: Movepool = {
     criticalHit: 0, power: 0,
     type: 'Electric',
     flavor: 'The target is struck by a strange shock wave. Their special attack drops.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -2)
   },
@@ -2399,14 +2434,14 @@ export const Movepool: Movepool = {
   'Electric Terrain': {
     name: 'Electric Terrain', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self', zMoveFx: 'SpdBuff1',
     flavor: 'Zaps the field to make it electrifying. This applies some benefits.',
     onAfterMove: (inp) => setTerrain(inp, 'Electric')
   },
   Electrify: {
     name: 'Electrify', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: 1, criticalHit: 0, aoe: 'Single Opponent',
+    power: 0, accuracy: 1, criticalHit: 0, aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     flavor: 'The user shoots static electricity at the target. The target will use Electric-type moves this turn.',
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, ConditionMap.Electrified,
@@ -2463,7 +2498,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Dark',
     flavor: 'The target loses the ability to use items.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
       // Block item for the whole battle.
@@ -2517,7 +2552,7 @@ export const Movepool: Movepool = {
     criticalHit: 0, power: 0, accuracy: Infinity, priority: 4,
     aoe: 'Self',
     flavor: 'The user braces for impact and survives the next attack.',
-    onBeforeMove: noop,
+    zMoveFx: 'ResetStat',
     onAfterMove: ({caster}) => {
       return APPLY_TEMP_STATUS(caster, ConditionMap.Enduring,
         `${caster.species} braced for impact.`)
@@ -2628,7 +2663,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Dark',
     flavor: 'The user starts crying, but wait it\'s a trap. The target\'s special defense drops.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', -2),
   },
   'Feather Dance': {
@@ -2640,7 +2675,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Flying',
     flavor: 'The user covers the target in feathers, causing the target\'s attack to fall.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -2),
   },
   'Feint Attack': {
@@ -2888,7 +2923,7 @@ export const Movepool: Movepool = {
   Flash: {
     name: 'Flash', type: 'Normal', aoe: 'Single Opponent',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: 1,
+    power: 0, criticalHit: 0, accuracy: 1, zMoveFx: 'EvaBuff1',
     flavor: `The user creates a burst of light, dropping the target's accuracy.`,
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
@@ -2919,7 +2954,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Flying',
     flavor: 'The user flatters the target. The target\'s special attack rises, but becomes confused.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = new Log()
@@ -2945,7 +2980,7 @@ export const Movepool: Movepool = {
   'Floral Healing': {
     name: 'Floral Healing', type: 'Fairy', aoe: 'Single Ally', recovery: true,
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: 'The user employs flowers to do its bidding: healing an ally.',
     onAfterMove: (inp) => {
       const {field, caster} = inp
@@ -2959,7 +2994,7 @@ export const Movepool: Movepool = {
     name: 'Flower Shield', type: 'Fairy',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'DefBuff1',
     flavor: 'A mysterious power boosts the defense of all Grass-types on the field.',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
@@ -3020,7 +3055,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user takes a moment to focus. Their next hits might be more critical.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AccBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       return APPLY_TEMP_STATUS(caster, ConditionMap.Energized,
@@ -3062,7 +3097,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 1, criticalHit: 0,
     flavor: 'Using infrared vision, the user is able to hit Ghost-types with Normal and Fighting-type moves.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'CriticalHit',
     onAfterMove: (inp) => {
       // In a slight change from the main series games, in order to esure that
       // the move is properly typed
@@ -3076,7 +3111,7 @@ export const Movepool: Movepool = {
     power: 0, criticalHit: 0, accuracy: 1,
     // This is slightly different from MSG
     flavor: 'The target is hit by a strange force and becomes Grass-type.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'BuffAll1',
     onAfterMove: ({target}) => {
       target.type1 = 'Grass'
       target.type2 = undefined
@@ -3261,7 +3296,7 @@ export const Movepool: Movepool = {
     name: 'Geomancy', type: 'Fairy',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'BuffAll1',
     flavor: 'The user draws the power of life itself to boost its stats over two turns.',
     onBeforeMove: (inp) =>
       multiTurnOnBeforeMove(inp, 'Geomancying', 'The user started drawing energy', 'The user has collected energy'),
@@ -3318,7 +3353,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user gives the target a devastating stare. The target gets paralyzed.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpDefBuff1',
     onAfterMove: (inp) => Paralyze(inp, 1),
   },
   'Grass Pledge': {
@@ -3351,7 +3386,7 @@ export const Movepool: Movepool = {
   'Grassy Terrain': {
     name: 'Grassy Terrain', type: 'Grass',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self', zMoveFx: 'DefBuff1',
     flavor: 'Pollinates the field to make it grow. This applies some benefits.',
     onAfterMove: (inp) => setTerrain(inp, 'Grassy')
   },
@@ -3365,7 +3400,7 @@ export const Movepool: Movepool = {
     type: 'Grass',
     sound: true,
     flavor: 'The user plays a soft melody using grass. The target falls asleep.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => Sleep(inp, 1),
   },
@@ -3374,7 +3409,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user increases the force of gravity. Even Flying-type Pokémon have to land.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
       const log = new Log()
@@ -3397,7 +3432,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Grass',
     flavor: 'The user absorbs light and grows via photosynthesis. Their attack stats rise.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = new Log()
@@ -3415,7 +3450,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user goes to the target and averages out their defenses.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
@@ -3517,7 +3552,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ice',
     flavor: 'The user conjures a snowstorm.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -3541,7 +3576,7 @@ export const Movepool: Movepool = {
   'Happy Hour': {
     name: 'Happy Hour', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Self',
+    power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Self', zMoveFx: 'BuffAll1',
     flavor: 'The user decides to celebrate for the next alloted time period.',
     onAfterMove: () => {
       return new Log().add(`Celebrate for the next hour. That is 60 minutes. That is 3600 seconds.`)
@@ -3556,7 +3591,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ice',
     flavor: 'The user emits a smoky gas which resets stat changes.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'Heal',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       caster.statBuffs.attack = 0
@@ -3611,7 +3646,7 @@ export const Movepool: Movepool = {
   'Heal Bell': {
     name: 'Heal Bell', type: 'Normal', aoe: 'All Allies',
     attackKey: 'attack', defenseKey: 'defense', recovery: true,
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'Heal',
     flavor: `A pleasant bell chime rings through the user's allies, healing their status conditions.`,
     onAfterMove: ({target}) => {
       const log = new Log()
@@ -3632,8 +3667,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Bug',
     flavor: 'The order is given. The queen must recover some of its health.',
-    aoe: 'Self', recovery: true,
-    onBeforeMove: noop,
+    aoe: 'Self', recovery: true, zMoveFx: 'ResetStat',
     onAfterMove: ({caster}) => {
       const log = logHeal(caster, caster.totalHp / 2)
       log.add(`${caster.species} healed itself`)
@@ -3644,7 +3678,7 @@ export const Movepool: Movepool = {
     name: 'Heal Pulse', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Single Ally', recovery: true,
+    aoe: 'Single Ally', recovery: true, zMoveFx: 'ResetStat',
     flavor: 'The user emits a burst of healing energy at the target.',
     onAfterMove: ({target}) => logHeal(target, target.totalHp/2)
   },
@@ -3672,7 +3706,7 @@ export const Movepool: Movepool = {
     name: 'Helping Hand', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
-    priority: 5, aoe: 'Single Ally',
+    priority: 5, aoe: 'Single Ally', zMoveFx: 'ResetStat',
     flavor: 'Helps out an ally with their attack.',
     onAfterMove: ({caster, target}) => {
       return APPLY_TEMP_STATUS(target, ConditionMap['Hand Helped'],
@@ -3766,7 +3800,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user sharpens its claws and prepares to attack. Its attack and speed rise.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
       const log = new Log()
@@ -3808,7 +3842,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user lets out a loud howl. Its attack rises.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
   },
@@ -3927,7 +3961,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user relaxes the target and puts them to sleep',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onAfterMove: (inp) => Sleep(inp, 1)
   },
   'Ice Ball': {
@@ -4039,7 +4073,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     criticalHit: 0, power: 0, accuracy: Infinity,
     flavor: 'Blocks the target from using any moves the user knows',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpDefBuff2',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const casterMove = Array.isArray(caster.move) ? caster.move : [caster.move]
@@ -4119,7 +4153,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Grass',
     flavor: 'The user burrows roots into the ground, slowly regaining health.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpDefBuff1',
     onAfterMove: ({caster}) => {
       const log = new Log()
       log.add(`${caster.species} dug roots into the earth`)
@@ -4131,7 +4165,7 @@ export const Movepool: Movepool = {
     name: 'Ion Deluge', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity, priority: 1,
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'SpAtkBuff1',
     flavor: 'The user scatters charged particles on the field, causing Normal-type moves to become Electric-type.',
     onAfterMove: ({field}) => {
       field.ions = true
@@ -4147,7 +4181,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Steel',
     flavor: 'The user reinforces itself, sharply raising defense.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 2)
   },
   'Iron Head': {
@@ -4220,14 +4254,14 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 0.8, criticalHit: 0,
     flavor: 'The user distracts the target, lowering their accuracy.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'EvaBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
   },
   "King's Shield": {
     name: "King's Shield", type: 'Steel',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'ResetStat',
     priority: 4,
     flavor: 'The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectKing,
@@ -4268,7 +4302,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user takes a moment to focus. Their next hits might be more critical.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AtkBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       return APPLY_TEMP_STATUS(caster, ConditionMap.Energized,
@@ -4357,7 +4391,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 0.9, criticalHit: 0,
     flavor: 'The user shoots seeds around the target which take root. Their energy is slowly sapped.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     onBeforeMove: ({target, move}) => {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         move.accuracy = 0
@@ -4392,7 +4426,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user creates a barrier that protects its side from special attacks.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster, field, prefix}) => {
       const turns = caster.heldItemKey === 'lightclay' ? 8 : 5
@@ -4425,7 +4459,7 @@ export const Movepool: Movepool = {
   'Lovely Kiss': {
     name: 'Lovely Kiss', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
-    power: 0, accuracy: 0.75, criticalHit: 1,
+    power: 0, accuracy: 0.75, criticalHit: 1, zMoveFx: 'SpdBuff1',
     flavor: 'The user kisses the target and causes them to fall asleep.',
     onAfterMove: (inp) => Sleep(inp, 1),
   },
@@ -4442,7 +4476,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user enchants themselves to prevent critical hits from landing.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'EvaBuff1',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.Lucky,
       `${inp.caster.species} spoke an incantation.`)
   },
@@ -4504,7 +4538,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'Everyone enters a mysterious room in which items are useless.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -4535,7 +4569,7 @@ export const Movepool: Movepool = {
   'Magnet Rise': {
     name: 'Magnet Rise', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Self',
-    power: 0, accuracy: Infinity, criticalHit: 0,
+    power: 0, accuracy: Infinity, criticalHit: 0, zMoveFx: 'EvaBuff1',
     flavor: 'The user begins to float using electromagnetism.',
     onBeforeMove: (inp) => failsIfGravity(inp),
     onAfterMove: (inp) => {
@@ -4581,7 +4615,7 @@ export const Movepool: Movepool = {
     name: 'Mat Block', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Self',
-    priority: 4,
+    priority: 4, zMoveFx: 'DefBuff1',
     flavor: 'The user throws up a mat. Damaging moves will not do anything.',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
@@ -4677,7 +4711,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.85, criticalHit: 0, power: 0,
     flavor: 'The user makes a loud screech. The target\'s special defense drops.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', -2),
   },
   'Meteor Mash': {
@@ -4721,7 +4755,7 @@ export const Movepool: Movepool = {
     name: 'Milk Drink', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Self', recovery: true,
+    aoe: 'Self', recovery: true, zMoveFx: 'ResetStat',
     flavor: 'The user produces a sweet dairy drink, healing itself.',
     onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
   },
@@ -4730,7 +4764,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user copies what the target is doing.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'AccBuff1',
     onAfterMove: ({caster, target}) => {
       // Caster replaces moveset with target
       caster.movepool = target.movepool
@@ -4750,7 +4784,7 @@ export const Movepool: Movepool = {
   Minimize: {
     name: 'Minimize', type: 'Normal', aoe: 'Self',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: 'The user shrinks itself, making it more nimble and evasive.',
     onAfterMove: (inp) => {
       BUFF_STAT(inp.caster, inp, 'evasiveness', 2)
@@ -4763,7 +4797,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 1, criticalHit: 0,
     flavor: 'The power of a magic eye allows Dark-types to be hit by Psychic-type moves.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onAfterMove: (inp) => {
       return APPLY_TEMP_STATUS(inp.target, ConditionMap.EyedUp,
         `${inp.target.species} is seen!`)
@@ -4822,7 +4856,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ice',
     flavor: 'The user covers the entire field in a mist. Stat drops become impossible.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'Heal',
     onAfterMove: ({field, prefix}) => {
       const log = new Log()
       field.sides[prefix].mist = 5
@@ -4845,7 +4879,7 @@ export const Movepool: Movepool = {
   'Misty Terrain': {
     name: 'Misty Terrain', type: 'Fairy',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self', zMoveFx: 'SpDefBuff1',
     flavor: 'Incenses the field to make it misty. This applies some benefits.',
     onAfterMove: (inp) => setTerrain(inp, 'Misty')
   },
@@ -4876,7 +4910,7 @@ export const Movepool: Movepool = {
   Moonlight: {
     name: 'Moonlight', type: 'Fairy', aoe: 'Self', recovery: true,
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: `The user repairs damage with moonlight. The amount healed depends on the sun's strength.`,
     onAfterMove: (inp) => {
       return weatherDependentHeal(inp)
@@ -4885,7 +4919,7 @@ export const Movepool: Movepool = {
   'Morning Sun': {
     name: 'Morning Sun', type: 'Normal', aoe: 'Self', recovery: true,
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: `The user repairs damage with sunlight. The amount healed depends on the sun's strength.`,
     onAfterMove: (inp) => {
       return weatherDependentHeal(inp)
@@ -4924,7 +4958,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ground',
     flavor: 'The user covers the field in a layer of mud. Electric-type moves weaken.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -4996,8 +5030,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Dark',
     flavor: 'The user plots frantically, raising their special attack.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 2),
   },
   'Nature Power': {
@@ -5142,7 +5175,7 @@ export const Movepool: Movepool = {
     name: 'Noble Roar', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
-    aoe: 'Single Opponent', sound: true,
+    aoe: 'Single Opponent', sound: true, zMoveFx: 'DefBuff1',
     flavor: 'A loud, reverberating roar echoes. The target drops their attacking stats.',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
@@ -5216,7 +5249,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 1, criticalHit: 0,
     flavor: 'You can hide but you cannot stop smelling.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'AtkBuff1',
     onAfterMove: (inp) => {
       return APPLY_TEMP_STATUS(inp.target, ConditionMap.Sleuthed,
         `${inp.target.species} has been identified!`)
@@ -5269,7 +5302,7 @@ export const Movepool: Movepool = {
     name: 'Pain Split', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 1, criticalHit: 0,
-    aoe: 'Single Opponent', recovery: true,
+    aoe: 'Single Opponent', recovery: true, zMoveFx: 'DefBuff1',
     flavor: "Let's share everything, including out pain! You get some and I get some!",
     onAfterMove: (inp) => {
       const log = new Log()
@@ -5401,7 +5434,7 @@ export const Movepool: Movepool = {
     name: 'Play Nice', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     flavor: 'The user looks like they want to share. The target lowers their attack.',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
@@ -5452,7 +5485,7 @@ export const Movepool: Movepool = {
   'Poison Gas': {
     name: 'Poison Gas', type: 'Poison',
     power: 0, criticalHit: 0, accuracy: 0.9,
-    aoe: 'Nearby Opponents',
+    aoe: 'Nearby Opponents', zMoveFx: 'DefBuff1',
     attackKey: 'attack', defenseKey: 'defense',
     flavor: 'The user emits toxic fumes that poison all who breathe it in.',
     onAfterMove: (inp) => Poison(inp, 1),
@@ -5478,7 +5511,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Poison',
     flavor: 'The user emits poisonous spores that the target inhales, much to their chagrin.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onBeforeMove: ({target, move}) => {
       if (target.heldItemKey === 'safetygoggles') {
         move.failed = true
@@ -5557,7 +5590,7 @@ export const Movepool: Movepool = {
   'Powder': {
     name: 'Powder', type: 'Bug',
     attackKey: 'attack', defenseKey: 'defense', priority: 1,
-    power: 0, criticalHit: 0, accuracy: 1, aoe: 'Single Opponent',
+    power: 0, criticalHit: 0, accuracy: 1, aoe: 'Single Opponent', zMoveFx: 'SpDefBuff2',
     flavor: 'The target is covered in a flammable powder. Or is it inflammable? Either way, do not use Fire-type moves.',
     onBeforeMove: ({target, move}) => {
       if (target.heldItemKey === 'safetygoggles') {
@@ -5601,7 +5634,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user and the target decide to split the difference in their attack stats.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
@@ -5629,7 +5662,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user decides to swap its attacking power with the target.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
@@ -5657,7 +5690,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user swaps their attack and defensive stats.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AtkBuff1',
     onAfterMove: ({caster}) => {
       const oldDef = caster.defense
       caster.defense = caster.attack
@@ -5765,8 +5798,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     priority: 4,
     flavor: 'The user covers itself in a protective barrier, blocking attacks against it.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.Protect,
         `${caster.species} shielded itself!`)
   },
@@ -5806,7 +5838,7 @@ export const Movepool: Movepool = {
   'Psychic Terrain': {
     name: 'Psychic Terrain', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self', zMoveFx: 'SpAtkBuff1',
     flavor: 'Warps the field with psychic power. This applies some benefits.',
     onAfterMove: (inp) => setTerrain(inp, 'Psychic')
   },
@@ -5874,7 +5906,7 @@ export const Movepool: Movepool = {
   },
   Purify: {
     name: 'Purify', type: 'Poison', aoe: 'Single Ally', recovery: true,
-    accuracy: Infinity, power: 0, criticalHit: 0,
+    accuracy: Infinity, power: 0, criticalHit: 0, zMoveFx: 'BuffAll1',
     attackKey: 'attack', defenseKey: 'defense',
     flavor: 'The user sucks out the poison from the target. The target and user recover.',
     onBeforeMove: ({target, move}) => {
@@ -5914,7 +5946,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     priority: 3,
     flavor: 'The user throws up a barrier that blocks quick moves.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'DefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.ProtectQuick,
         `${caster.species} shielded itself!`)
@@ -5928,8 +5960,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Bug',
     flavor: 'The user conducts a mating dance, raising its stats.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (input) => {
       const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
@@ -6016,7 +6047,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Water',
     flavor: 'The user conjures a rain storm through a fancy dance.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -6062,7 +6093,7 @@ export const Movepool: Movepool = {
     name: 'Recover', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Self', recovery: true,
+    aoe: 'Self', recovery: true, zMoveFx: 'ResetStat',
     flavor: 'The user rests a moment, healing itself.',
     onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
   },
@@ -6088,7 +6119,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user draws up a screen that filters physical attacks.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'DefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster, field, prefix}) => {
       const turns = caster.heldItemKey === 'lightclay' ? 8 : 5
@@ -6103,7 +6134,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: `The user's body becomes translucent and adopts the same type as the target.`,
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const log = new Log()
@@ -6115,7 +6146,7 @@ export const Movepool: Movepool = {
   },
   Refresh: {
     name: 'Refresh', type: 'Normal', aoe: 'Self', recovery: true,
-    attackKey: 'attack', defenseKey: 'defense',
+    attackKey: 'attack', defenseKey: 'defense', zMoveFx: 'Heal',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user takes a beat to shrug off status conditions.',
     onAfterMove: ({caster}) => {
@@ -6146,7 +6177,7 @@ export const Movepool: Movepool = {
   Rest: {
     name: 'Rest', type: 'Normal', aoe: 'Self', recovery: true,
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: 'The user takes a nap in the middle of battle! Somehow it helps.',
     onAfterMove: ({caster}) => {
       caster.status = {...StatusMap.Asleep}
@@ -6260,8 +6291,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Rock',
     flavor: 'The user polishes its body to move faster.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (input) => BUFF_STAT(input.caster, input, 'speed', 2)
   },
   'Rock Slide': {
@@ -6332,7 +6362,7 @@ export const Movepool: Movepool = {
     name: 'Roost', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Self', recovery: true,
+    aoe: 'Self', recovery: true, zMoveFx: 'ResetStat',
     flavor: 'The user lands for a hot second to recover some health.',
     onAfterMove: ({caster}) => {
       const status = {...ConditionMap['Grounded']}
@@ -6350,7 +6380,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Steel',
     flavor: 'The user tills the soil on the battlefield. Attacks raise for all Grass-types.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'AtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => { 
       const log = new Log().add(`${inp.caster.species} tilled the field.`)
@@ -6404,7 +6434,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user covers itself and friends in a mystic veil that protects against status effects.',
-    aoe: 'All Allies',
+    aoe: 'All Allies', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = new Log()
@@ -6418,7 +6448,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
     flavor: 'The user flings sand, reducing the accuracy of the target.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'EvaBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
   },
   Sandstorm: {
@@ -6430,7 +6460,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ground',
     flavor: 'The user conjures strong wings and sand onto the battlefield.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -6475,7 +6505,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user gives a spooky glare to the target, lowering their speed.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -2),
   },
@@ -6489,7 +6519,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     sound: true,
     flavor: 'The user emits a loud shriek, lowering the defense of the target.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'AtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'defense', -2),
   },
@@ -6673,7 +6703,7 @@ export const Movepool: Movepool = {
     name: 'Sharpen', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AtkBuff1',
     flavor: 'The user sharpens its body to raise its attack.',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
@@ -6695,8 +6725,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user breaks its defenses to boost its attack and speed sharply.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (input) => {
       const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'defense', -1))
@@ -6722,7 +6751,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user grinds their gears in order to boost its attack and speed.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => {
       const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'attack'))
@@ -6744,7 +6773,7 @@ export const Movepool: Movepool = {
   'Shore Up': {
     name: 'Shore Up', type: 'Ground', aoe: 'Self', recovery: true,
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: 'The user rebuilds. It rebuilds better in heavy sand.',
     onAfterMove: (inp) => {
       const {field, caster} = inp
@@ -6788,7 +6817,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     sound: true,
     flavor: 'The user begins to sing a lullaby. The target falls asleep.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onAfterMove: (inp) => Sleep(inp, 1),
   },
   'Skull Bash': {
@@ -6858,7 +6887,7 @@ export const Movepool: Movepool = {
     name: 'Slack Off', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Self', recovery: true,
+    aoe: 'Self', recovery: true, zMoveFx: 'ResetStat',
     flavor: 'The user rests a moment, healing itself.',
     onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
   },
@@ -6889,7 +6918,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Grass',
     flavor: 'The user unleashes a sweet pollen that puts the target to sleep.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: ({target, move}) => {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         move.accuracy = 0
@@ -7016,7 +7045,7 @@ export const Movepool: Movepool = {
   Smokescreen: {
     name: 'Smokescreen', type: 'Poison', aoe: 'Single Opponent',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: 1,
+    power: 0, criticalHit: 0, accuracy: 1, zMoveFx: 'EvaBuff1',
     flavor: `The user blows thick clouds in the target's face, dropping their accuracy.`,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
   },
@@ -7056,7 +7085,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 1, criticalHit: 0,
     flavor: 'The target is drenched in so much water they literally become a Water-type.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
       const log = new Log()
@@ -7070,7 +7099,7 @@ export const Movepool: Movepool = {
     name: 'Soft-Boiled', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    aoe: 'Self', recovery: true,
+    aoe: 'Self', recovery: true, zMoveFx: 'ResetStat',
     flavor: 'The user consumes a healthy snack, healing itself.',
     onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
   },
@@ -7209,7 +7238,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user swaps its speed stat with the target.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
@@ -7231,7 +7260,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
     priority: 4,
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'DefBuff1',
     flavor: 'The user protects itself with its spines. If the target strikes head-on, it will take damage.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectSpiky,
       `${inp.caster.species} protected itself`)
@@ -7257,7 +7286,7 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Normal',
     flavor: 'The user splashes around. Nobody knows why.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AtkBuff3',
     onBeforeMove: (inp) => {
       // Do this to allow it to override Normal-type moves.
       inp.move.power = 0
@@ -7276,7 +7305,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Grass',
     flavor: 'The user emits an aromatic pollen that puts the target to sleep.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => Sleep(inp, 1),
   },
   'Steam Eruption': {
@@ -7385,7 +7414,7 @@ export const Movepool: Movepool = {
     name: 'Strength Sap', type: 'Grass',
     power: 0, accuracy: 1, criticalHit: 0,
     attackKey: 'attack', defenseKey: 'defense',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     flavor: 'The target is sapped of its attacking prowess. It heals the user.',
     onAfterMove: (inp) => {
       const log = BUFF_STAT(inp.target, inp, 'attack', -1)
@@ -7403,7 +7432,7 @@ export const Movepool: Movepool = {
     type: 'Bug',
     flavor: 'The target is covered in a sticky web. Their speed drops.',
     aoe: 'Single Opponent',
-    onBeforeMove: noop,
+    zMoveFx: 'SpdBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
   },
   'Struggle': {
@@ -7436,7 +7465,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Grass',
     flavor: 'The user emits a foul-smelling powder that paralyzes whoever breathes it in.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpDefBuff1',
     onBeforeMove: ({target, move}) => {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         move.accuracy = 0
@@ -7467,7 +7496,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user creates a placeholder that can take damage.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onBeforeMove: ({caster, move}) => {
       const log = new Log()
       if (caster.currentHp <= caster.totalHp / 4) {
@@ -7493,8 +7522,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Fire',
     flavor: 'The user draws the sun to the battlefield. Better put on your sunglasses, as it gets pretty bright and hot.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'SpdBuff1',
     onAfterMove: ({field}) => {
       const log = new Log()
       field.weather = {...Weathers['Heat Wave']}
@@ -7540,7 +7568,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The target hears a high-pitched screech which leaves them confused.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onAfterMove: (inp) => Confuse(inp, 1),
   },
   Surf: {
@@ -7557,7 +7585,7 @@ export const Movepool: Movepool = {
   Synthesis: {
     name: 'Synthesis', type: 'Grass', aoe: 'Self', recovery: true,
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: Infinity,
+    power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: `The user repairs damage with photosynthesis. The amount healed depends on the sun's strength.`,
     onAfterMove: (inp) => {
       return weatherDependentHeal(inp)
@@ -7572,8 +7600,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Dark',
     flavor: 'The user taunts the target, boosting the target\'s attack but leaving them confused.',
-    aoe: 'Single Opponent',
-    onBeforeMove: noop,
+    aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => {
       const log = new Log()
       log.push(BUFF_STAT(inp.target, inp, 'attack', 2))
@@ -7590,13 +7617,13 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Fairy',
     flavor: 'The user blows a strange kiss at the target, confusing them.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onAfterMove: (inp) => Confuse(inp, 1),
   },
   'Sweet Scent': {
     name: 'Sweet Scent', type: 'Normal', aoe: 'Nearby Opponents',
     power: 0, criticalHit: 0, accuracy: 1,
-    attackKey: 'attack', defenseKey: 'defense',
+    attackKey: 'attack', defenseKey: 'defense', zMoveFx: 'AccBuff1',
     flavor: 'A sweet aroma lofts through the air, lowering the evasiness of those stopping to smell the roses.',
     onAfterMove: (inp) => {
       return BUFF_STAT(inp.target, inp, 'evasiveness', -2)
@@ -7647,8 +7674,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user focuses their striking power and sharply raises their attack.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 2)
   },
   Synchronoise: {
@@ -7685,7 +7711,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user starts a wind behind their backs. Their allies get a speed boost.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'CriticalHit',
     onBeforeMove: noop,
     onAfterMove: ({caster, prefix, field}) => {
       const log = new Log()
@@ -7702,9 +7728,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Bug',
-    flavor: 'The user\'s tail emits a bright light. Their special attack raises dramatically.',
-    aoe: 'Self',
-    onBeforeMove: noop,
+    flavor: `The user's tail emits a bright light. Their special attack raises dramatically.`,
+    aoe: 'Self', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 3),
   },
   'Tail Slap': {
@@ -7730,7 +7755,7 @@ export const Movepool: Movepool = {
   Taunt: {
     name: 'Taunt', type: 'Dark', aoe: 'Single Opponent',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, criticalHit: 0, accuracy: 1,
+    power: 0, criticalHit: 0, accuracy: 1, zMoveFx: 'AtkBuff1',
     flavor: 'The opponent is insulted and can no longer use support moves.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, ConditionMap.Taunted,
       `${inp.target.species} fell for the taunt!`)
@@ -7744,7 +7769,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: "The user's eyes grow moist, lowering the attacking stats of the target.",
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onAfterMove: (inp) => {
       const log = BUFF_STAT(inp.target, inp, 'attack', -1)
       log.push(BUFF_STAT(inp.target, inp, 'spAttack', -1))
@@ -7778,7 +7803,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The target begins to hover helplessly in the air, making them vulnerable to attacks.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: (inp) => {
       noop(inp)
       if (['Sandygast', 'Pallosand', 'Diglett', 'Dugtrio'].includes(inp.target.species)) {
@@ -7882,7 +7907,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Electric',
     flavor: 'The user emits a low-voltage electrical current that paralyzes the target.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'SpDefBuff1',
     // T-Wave doesn't work on Ground-types
     onBeforeMove: nop,
     onAfterMove: (inp) => Paralyze(inp, 1),
@@ -7896,7 +7921,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: `The user finds the target's funny bone and exploits it. The target's physical stats drop.`,
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
       const log = new Log()
@@ -7909,7 +7934,7 @@ export const Movepool: Movepool = {
     name: 'Topsy-Turvy', type: 'Dark',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'AtkBuff1',
     flavor: `˙ʇǝƃɹɐʇ ǝɥʇ ɟo sǝƃuɐɥɔ ʇɐʇs sǝsɹǝʌǝɹ`,
     onAfterMove: ({target}) => {
       target.statBuffs.attack *= -1
@@ -7931,7 +7956,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Poison',
     flavor: 'The target is hit by a highly acidic poison. They are not just poisoned by their condition will worsen over time.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onBeforeMove: ({caster, target, move}) => {
       const log = new Log()
       if (target.type1 === 'Steel' || target.type2 === 'Steel') {
@@ -7968,8 +7993,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Poison',
     flavor: 'The user shoots out a poisonous thread that leaves the target with a poison.',
-    aoe: 'Single Opponent',
-    onBeforeMove: noop,
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onAfterMove: (inp) => {
       const {target} = inp
       const log = BUFF_STAT(target, inp, 'speed', -1)
@@ -7990,7 +8014,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user disguises themselves as the target.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'Heal',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const species = Pkmn.get(target.badge)!
@@ -8045,7 +8069,7 @@ export const Movepool: Movepool = {
     power: 0, criticalHit: 0, accuracy: 1,
     // This is slightly different from MSG
     flavor: 'The target is hit by a strange force and becomes Ghost-type.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'BuffAll1',
     onAfterMove: ({target}) => {
       target.type1 = 'Ghost'
       target.type2 = undefined
@@ -8057,7 +8081,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense', priority: -7,
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user causes the battlefield to warp, making slow fast and vice versa.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AccBuff1',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -8154,7 +8178,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 0, power: 0,
     flavor: 'The user spits up an acid that the target does not like. Both attack stats and speed drop.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onAfterMove: (inp) => {
       const log = new Log()
       log.push(BUFF_STAT(inp.target, inp, 'attack', -1))
@@ -8379,7 +8403,7 @@ export const Movepool: Movepool = {
     type: 'Rock',
     priority: 3,
     flavor: 'The user throws up a barrier that blocks wide moves.',
-    aoe: 'All Allies',
+    aoe: 'All Allies', zMoveFx: 'DefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, ConditionMap.ProtectWide,
         `${target.species} shielded itself!`)
@@ -8401,7 +8425,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Fire',
     flavor: 'The user conjures mysterious orbs of fire which burn the target.',
-    aoe: 'Single Opponent',
+    aoe: 'Single Opponent',zMoveFx: 'AtkBuff1',
     onAfterMove: (inp) => Burn(inp, 1),
   },
   'Wing Attack': {
@@ -8424,7 +8448,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user casts a wish. In a few turns, their wish is granted.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = new Log()
@@ -8438,7 +8462,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user plunges the battlefield into a strange room where defenses are swapped.',
-    aoe: 'Everyone',
+    aoe: 'Everyone', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -8472,7 +8496,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The user prepares to fight next turn. Its attack stats rise.',
-    aoe: 'Self',
+    aoe: 'Self', zMoveFx: 'AtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = new Log()
@@ -8512,15 +8536,13 @@ export const Movepool: Movepool = {
       move.power = 1.5 * (target.currentHp / target.totalHp)
       return new Log()
     },
-    onAfterMove: nop,
   },
   'Yawn': {
     name: 'Yawn', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user looks drowsy. Their contagious yawn causes the target to also grow tired.',
-    aoe: 'Single Opponent',
-    onBeforeMove: noop,
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, ConditionMap.Drowsy,
         `${target.species} grew drowsy.`)

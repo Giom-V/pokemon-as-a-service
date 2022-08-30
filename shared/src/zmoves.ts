@@ -1,0 +1,83 @@
+import { BadgeId, Type } from "./pokemon/types"
+import { MoveId } from "./type-move-meta"
+import * as P from './type-pokemon'
+
+/**
+ * Simple implementation of getting Z-Move power
+ * See https://bulbapedia.bulbagarden.net/wiki/Z-Move#Power
+ * @param power Original move power
+ */
+export const zMovePower = (power: number) => {
+  if (power > 0 && power <= 55) {
+    return 100
+  } else if (power <= 65) {
+    return 120
+  } else if (power <= 75) {
+    return 140
+  } else if (power <= 85) {
+    return 160
+  } else if (power <= 95) {
+    return 175
+  } else if (power <= 100) {
+    return 180
+  } else if (power <= 110) {
+    return 185
+  } else if (power <= 125) {
+    return 190
+  } else if (power <= 130) {
+    return 195
+  } else if (power > 130) {
+    return 200
+  }
+  return 0 // No damage
+}
+
+/**
+ * Simple mapping of damaging moves to their corresponding Z-Move.
+ * See https://bulbapedia.bulbagarden.net/wiki/Z-Move#For_each_type
+ */
+export const zMoveMapping: Record<Type, MoveId> = {
+  'Normal': 'Breakneck Blitz',
+  'Fighting': 'All-Out Pummeling',
+  'Flying': 'Supersonic Strike',
+  'Poison': 'Acid Downpour',
+  'Ground': 'Tectonic Rage',
+  'Rock': 'Continental Crush',
+  'Bug': 'Savage Spin-Out',
+  'Ghost': 'Never-Ending Nightmare',
+  'Steel': 'Corkscrew Crash',
+  'Fire': 'Inferno Overdrive',
+  'Water': 'Hydro Vortex',
+  'Grass': 'Bloom Doom',
+  'Electric': 'Gigavolt Havoc',
+  'Psychic': 'Shattered Psyche',
+  'Ice': 'Subzero Slammer',
+  'Dragon': 'Devastating Drake',
+  'Dark': 'Black Hole Eclipse',
+  'Fairy': 'Twinkle Tackle',
+  'Status': 'Splash', // Lol
+}
+
+/**
+ * More specialized mapping of moves for specific Pokemon/Move combinations to Z-Moves.
+ * See https://bulbapedia.bulbagarden.net/wiki/Z-Move#For_specific_Pok.C3.A9mon
+ */
+export const specialZMoveMapping: Partial<Record<MoveId, {holder: BadgeId[], original: MoveId}>> = {
+  'Catastropika': {holder: [P.Pikachu], original: 'Volt Tackle'},
+  '10_000_000 Volt Thunderbolt': {holder: [P.Pikachu], original: 'Thunderbolt'},
+  'Stoked Sparksurfer': {holder: [P.Raichu], original: 'Thunderbolt'},
+  // 'Extreme Evoboost': {holder: P.Eevee, original: 'Last Resort'},
+  'Pulverizing Pancake': {holder: [P.Snorlax], original: 'Giga Impact'},
+  'Genesis Supernova': {holder: [P.Mew], original: 'Psychic'},
+  // 'Sinister Arrow Raid': {holder: P.Decidueye, original: 'Spirit Shackle'},
+  // 'Malicious Moonsault': {holder: P.Inciniroar, original: 'Darkest Lariat'},
+  // 'Oceanic Operetta': {holder: P.Primarina, original: 'Sparkling Aria'},
+  // 'Splintered Stormshards': {holder: P.Lycanroc, original: 'Stone Edge'},
+  // "Let's Snuggle Forever": {holder: P.Mimikyu, original: 'Play Rough'},
+  // 'Clanging Soulblaze': {holder: [P.Kommo-o], original: 'Clanging Scales'},
+  // 'Guardian of Alola': {holder: [P.Tapu_Koko, P.Tapu_Bulu, P.Tapu_Lele, P.Tapu_Fini], original: "Nature's Madness"},
+  // 'Searing Sunraze Smash': {holder: [P.Solgaleo, P.Necrozma], original: 'Sunsteel Strike'},
+  // 'Menacing Moonraze Maelstrom': {holder: [P.Lunala, P.Necrozma], original: 'Moongeist Beam'},
+  // 'Light That Burns the Sky': {holder: [P.Necrozma], original: 'Photon Geyser'},
+  // 'Soul-Stealing 7-Star Strike': {holder: [P.Marshadow], original: 'Spectral Thief'},
+}
