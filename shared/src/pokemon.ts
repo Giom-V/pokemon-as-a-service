@@ -51,13 +51,14 @@ export const unova = assertPkmnDocs(unovaBuilder);
 export const kalos = assertPkmnDocs(kalosBuilder);
 export const datastore = assertPkmnDocs(datastoreBuilder);
 
+type GottenPokemon = (PokemonDoc & {key: BadgeId});
 
-export const get = (id: string) => {
+export const get = (id: string): (GottenPokemon | undefined) => {
   const badge = new TeamsBadge(id.trim() as BadgeId)
   id = id.replace(/-var\d/, '') // Remove variant in ID
   const simpleId = badge.toSimple()
   const lookupId = `${simpleId}-${badge.form}`
-  const baseDoc = ((): (PokemonDoc & {key: BadgeId})|undefined => {
+  const baseDoc = ((): (GottenPokemon)|undefined => {
     if (!(id in datastore)) {
       if (!(lookupId in datastore)) {
         if (!(simpleId in datastore)) {
