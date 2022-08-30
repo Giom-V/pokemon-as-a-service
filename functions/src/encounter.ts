@@ -229,6 +229,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Ledyba, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Spinarak, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Pichu, {event: 'YOUTH_DAY', count: 20}, p))
+  list.push(...addIf(Potw(P.Pichu, {form: 'spiky'}), {count: 1, other: p.location.registeel}, p))
   list.push(...addIf(P.Igglybuff, {event: 'YOUTH_DAY', count: 20}, p))
   list.push(...addIf(P.Cleffa, {event: 'YOUTH_DAY', count: 20}, p))
   list.push(...addIf(P.Togepi, {event: 'YOUTH_DAY', count: 20}, p))

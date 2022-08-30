@@ -503,7 +503,7 @@ export const sinnohBuilder = {
   'potw-408': ensurePkmnBuilder({
     species: 'Cranidos',
     type1: 'Rock',
-    release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
+    release: 'greatball', tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It lived in jungles around 100 million years ago. Its skull is as hard as iron.`,
     eggBase: 'potw-408', eggGroup: 'Monster',
     levelAt: 30, levelTo: 'potw-409',
@@ -528,7 +528,7 @@ export const sinnohBuilder = {
   'potw-409': ensurePkmnBuilder({
     species: 'Rampardos',
     type1: 'Rock',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Its powerful head butt has enough power to shatter even the most durable things upon impact.`,
     eggBase: 'potw-408', eggGroup: 'Monster',
     hp: 97, attack: 165, defense: 60, spAttack: 65, spDefense: 50, speed: 58,
@@ -553,7 +553,7 @@ export const sinnohBuilder = {
   'potw-410': ensurePkmnBuilder({
     species: 'Shieldon',
     type1: 'Rock', type2: 'Steel',
-    release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
+    release: 'greatball', tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `A Pokémon that lived in jungles around 100 million years ago. Its facial hide is extremely hard.`,
     eggBase: 'potw-410', eggGroup: 'Monster',
     levelAt: 30, levelTo: 'potw-411',
@@ -578,7 +578,7 @@ export const sinnohBuilder = {
   'potw-411': ensurePkmnBuilder({
     species: 'Bastiodon',
     type1: 'Rock', type2: 'Steel',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Any frontal attack is repulsed. It is a docile Pokémon that feeds on grass and berries.`,
     eggBase: 'potw-410', eggGroup: 'Monster',
     hp: 60, attack: 52, defense: 168, spAttack: 47, spDefense: 138, speed: 30,
@@ -1007,7 +1007,7 @@ export const sinnohBuilder = {
   'potw-422': ensurePkmnBuilder({
     species: 'Shellos', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     type1: 'Water',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Its colors and shapes differ from region to region. In the Sinnoh region, two types are confirmed.`,
     eggBase: 'potw-422', eggGroup: ['Water 1', 'Amorphous'],
     levelAt: 30, levelTo: 'potw-423',
@@ -1030,7 +1030,7 @@ export const sinnohBuilder = {
   }),
   'potw-423': ensurePkmnBuilder({
     species: 'Gastrodon', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     type1: 'Water', type2: 'Ground',
     pokedex: `It has a pliable body without any bones. If any part of its body is torn off, it grows right back.`,
     eggBase: 'potw-422', eggGroup: ['Water 1', 'Amorphous'],
@@ -1056,7 +1056,7 @@ export const sinnohBuilder = {
   'potw-424': ensurePkmnBuilder({
     species: 'Ambipom',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `To eat, it deftly shucks nuts with its two tails. It rarely uses its arms now.`,
     eggBase: 'potw-190', eggGroup: 'Field',
     hp: 75, attack: 100, defense: 66, spAttack: 60, spDefense: 66, speed: 115,
@@ -1189,7 +1189,7 @@ export const sinnohBuilder = {
   'potw-429': ensurePkmnBuilder({
     species: 'Mismagius',
     type1: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Sky Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Sky Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Its cries sound like incantations. Those hearing it are tormented by headaches and hallucinations.`,
     eggBase: 'potw-200', eggGroup: 'Amorphous',
     hp: 60, attack: 60, defense: 60, spAttack: 105, spDefense: 105, speed: 105,
@@ -1527,7 +1527,7 @@ export const sinnohBuilder = {
   'potw-443': ensurePkmnBuilder({
     species: 'Gible', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It nests in small, horizontal holes in cave walls. It pounces to catch prey that stray too close.`,
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     levelAt: 24, levelTo: 'potw-444',
@@ -1551,7 +1551,7 @@ export const sinnohBuilder = {
   'potw-444': ensurePkmnBuilder({
     species: 'Gabite', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
-    release: 'greatball', shiny: 'WILD',
+    release: 'greatball', shiny: 'WILD', tiers: [/*, 'Ultra Cup'*/],
     pokedex: `There is a long-held belief that medicine made from its scales will heal even incurable illnesses.`,
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     levelAt: 48, levelTo: 'potw-445',
@@ -1575,7 +1575,7 @@ export const sinnohBuilder = {
   'potw-445': ensurePkmnBuilder({
     species: 'Garchomp', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `When it folds up its body and extends its wings, it looks like a jet plane. It flies at sonic speed.`,
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     hp: 108, attack: 130, defense: 95, spAttack: 80, spDefense: 85, speed: 102,
@@ -1629,7 +1629,7 @@ export const sinnohBuilder = {
   'potw-447': ensurePkmnBuilder({
     species: 'Riolu',
     type1: 'Fighting',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `The aura that emanates from its body intensifies to alert others if it is afraid or sad.`,
     eggBase: 'potw-447', eggGroup: 'Undiscovered',
     levelTo: 'potw-448',
@@ -1654,7 +1654,7 @@ export const sinnohBuilder = {
   'potw-448': ensurePkmnBuilder({
     species: 'Lucario',
     type1: 'Fighting', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It has the ability to sense the auras of all things. It understands human speech.`,
     eggBase: 'potw-447', eggGroup: ['Field', 'Human-Like'],
     hp: 70, attack: 110, defense: 70, spAttack: 115, spDefense: 70, speed: 90,
@@ -1852,7 +1852,7 @@ export const sinnohBuilder = {
   'potw-456': ensurePkmnBuilder({
     species: 'Finneon', gender: ['male', 'female'],
     type1: 'Water',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `After long exposure to sunlight, the patterns on its tail fins shine vividly when darkness arrives.`,
     eggBase: 'potw-456', eggGroup: 'Water 2',
     levelAt: 31, levelTo: 'potw-457',
@@ -1876,7 +1876,7 @@ export const sinnohBuilder = {
   'potw-457': ensurePkmnBuilder({
     species: 'Lumineon', gender: ['male', 'female'],
     type1: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It lives on the deep-sea floor. It attracts prey by flashing the patterns on its four tail fins.`,
     eggBase: 'potw-456', eggGroup: 'Water 2',
     hp: 69, attack: 69, defense: 76, spAttack: 69, spDefense: 86, speed: 91,
@@ -1977,7 +1977,7 @@ export const sinnohBuilder = {
   'potw-461': ensurePkmnBuilder({
     species: 'Weavile',
     type1: 'Dark', type2: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `They live in cold regions, forming groups of four or give that hunt prey with impressive coordination.`,
     eggBase: 'potw-215', eggGroup: 'Field',
     hp: 70, attack: 120, defense: 65, spAttack: 45, spDefense: 85, speed: 125,
@@ -2025,7 +2025,7 @@ export const sinnohBuilder = {
   'potw-463': ensurePkmnBuilder({
     species: 'Lickilicky',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It wraps things with its extensible tongue. Getting too close to it will leave you soaked with drool.`,
     eggBase: 'potw-108', eggGroup: ['Monster'],
     hp: 110, attack: 85, defense: 95, spAttack: 80, spDefense: 95, speed: 50,
@@ -2101,7 +2101,7 @@ export const sinnohBuilder = {
   'potw-466': ensurePkmnBuilder({
     species: 'Electivire',
     type1: 'Electric',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It pushes the tips of its two tails against the foe, then lets loose with over 20,000 volts of power.`,
     eggBase: 'potw-239', eggGroup: 'Human-Like',
     hp: 75, attack: 123, defense: 67, spAttack: 95, spDefense: 85, speed: 95,
@@ -2126,7 +2126,7 @@ export const sinnohBuilder = {
   'potw-467': ensurePkmnBuilder({
     species: 'Magmortar',
     type1: 'Fire',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It blasts fireballs of over 3,600 degrees F from the ends of its arms. It lives in volcanic craters.`,
     eggBase: 'potw-240', eggGroup: 'Human-Like',
     hp: 75, attack: 95, defense: 67, spAttack: 125, spDefense: 95, speed: 93,
@@ -2199,7 +2199,7 @@ export const sinnohBuilder = {
   'potw-470': ensurePkmnBuilder({
     species: 'Leafeon',
     type1: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Just like a plant, it uses photosynthesis. As a result, it is always enveloped in clear air.`,
     eggBase: 'potw-133', eggGroup: 'Field',
     hp: 65, attack: 110, defense: 130, spAttack: 60, spDefense: 65, speed: 95,
@@ -2223,7 +2223,7 @@ export const sinnohBuilder = {
   'potw-471': ensurePkmnBuilder({
     species: 'Glaceon',
     type1: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `As a protective technique, it can completely freeze its fur to make its hairs stand like needles.`,
     eggBase: 'potw-133', eggGroup: 'Field',
     hp: 65, attack: 60, defense: 110, spAttack: 130, spDefense: 95, speed: 65,
@@ -2298,7 +2298,7 @@ export const sinnohBuilder = {
   'potw-474': ensurePkmnBuilder({
     species: 'Porygon-Z',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Additional software was installed to make it a better Pokémon. It began acting oddly, however.`,
     eggBase: 'potw-137', eggGroup: 'Mineral',
     hp: 85, attack: 80, defense: 70, spAttack: 135, spDefense: 75, speed: 90,
@@ -2356,7 +2356,7 @@ export const sinnohBuilder = {
   'potw-476': ensurePkmnBuilder({
     species: 'Probopass',
     type1: 'Rock', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It exudes strong magnetism from all over. It controls three small units called Mini-Noses.`,
     eggBase: 'potw-299', eggGroup: 'Mineral',
     hp: 60, attack: 55, defense: 145, spAttack: 75, spDefense: 150, speed: 40,
@@ -2406,7 +2406,7 @@ export const sinnohBuilder = {
   'potw-478': ensurePkmnBuilder({
     species: 'Froslass', gender: ['female'],
     type1: 'Ice', type2: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD',
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `It freezes foes with an icy breath nearly -60 degrees F. What seems to be its body is actually hollow.`,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
     hp: 70, attack: 80, defense: 70, spAttack: 80, spDefense: 70, speed: 110,

@@ -1416,6 +1416,11 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     throw new Error(`Spewpa cannot be evolved in this location ${location.label} with ${item}`)
   }
 
+  if (badge.personality.form === 'spiky') {
+    // Make sure we cannot evolve the Spiky-Eared Pichu.
+    throw new Error(`Pichu cannot be evolved.`)
+  }
+
   let transform: EvolutionEntry;
   if (typeof availability.pokemon[target] === 'object') {
     transform = availability.pokemon[target] as EvolutionEntry
