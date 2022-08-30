@@ -188,6 +188,10 @@ export type BattleItemId =
   'watermemory' |
   'steelmemory' |
   'psychicmemory' |
+  'electricseed' |
+  'grassyseed' |
+  'mistyseed' |
+  'psychicseed' |
   'redorb' |
   'blueorb' |
   'venusaurite' |

@@ -88,20 +88,29 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
 const commonWeeds: ItemId[] = [
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
-  'powerherb', 'whiteherb', 'mentalherb', 'luminousmoss', /* bigroot */
+  'powerherb', 'whiteherb', 'mentalherb', 'luminousmoss', 'bigroot',
+]
+
+/**
+ * Occur 1x in the items pool.
+ */
+const rareWeeds: ItemId[] = [
+  ...FOSSILS,
+  'electricseed', 'grassyseed', 'psychicseed', 'mistyseed',
+  /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
 ]
 
 /**
  * The canonical pool of what you may get from picking berries.
- * 2.5% chance per plot.
  */
 const weeds: ItemId[] = [
   ...commonWeeds,
   ...commonWeeds,
   ...commonWeeds,
-  ...FOSSILS,
-  /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
+  ...rareWeeds,
 ]
+
+const EXTRA_ITEM_ODDS = 0.05 // 5%
 
 export const berry_plot = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
@@ -268,7 +277,7 @@ export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.
       const berryYield = getYield(berryMeta, fertilizer)
       awardItem(user, berry, berryYield)
       let weed
-      if (Math.random() < 0.025) {
+      if (Math.random() < EXTRA_ITEM_ODDS) {
         weed = randomItem(weeds)
         awardItem(user, weed)
       }
