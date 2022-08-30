@@ -303,7 +303,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
 
     await t.update(userRef, {
       pokemon: user.pokemon,
-      evolutionCount: user.evolutionCount,
+      evolutionCount: user.evolutionCount ?? 0,
     })
   })
 

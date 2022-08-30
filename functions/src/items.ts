@@ -141,7 +141,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
 
       const evolutionCount = (() => {
         if (res.changeType !== 'EVO') {
-          return user.evolutionCount
+          return user.evolutionCount ?? 0
         } 
         if (user.evolutionCount) return ++user.evolutionCount
         return 1
@@ -149,7 +149,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
 
       const formChangeCount = (() => {
         if (res.changeType !== 'FORM') {
-          return user.formChangeCount
+          return user.formChangeCount ?? 0
         } 
         if (user.formChangeCount) return ++user.formChangeCount
         return 1
