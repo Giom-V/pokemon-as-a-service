@@ -38,6 +38,7 @@ export const ENCOUNTER_MAP =
 "potw-165":[{"pokemon":"potw-165","rarity":1,"method":["Requires Catching Charm"],"item":"pokeball"},{"pokemon":"potw-165","rarity":2,"method":[],"item":"competitionball"},{"pokemon":"potw-165","rarity":1,"method":[],"item":"nestball"}],
 "potw-167":[{"pokemon":"potw-167","rarity":1,"method":["Requires Catching Charm"],"item":"pokeball"},{"pokemon":"potw-167","rarity":2,"method":[],"item":"competitionball"},{"pokemon":"potw-167","rarity":1,"method":[],"item":"nestball"}],
 "potw-172":[{"pokemon":"potw-172","rarity":20,"method":["During Youth Day"],"item":"pokeball"},{"pokemon":"potw-172","rarity":2,"method":[],"item":"trophygardenkey"}],
+"potw-172-spiky":[{"pokemon":"potw-172-spiky","rarity":1,"method":[],"item":"pokeball"}],
 "potw-174":[{"pokemon":"potw-174","rarity":20,"method":["During Youth Day"],"item":"pokeball"},{"pokemon":"potw-174","rarity":3,"method":["One more condition"],"item":"trophygardenkey"}],
 "potw-175":[{"pokemon":"potw-175","rarity":20,"method":["During Youth Day"],"item":"pokeball"},{"pokemon":"potw-175","rarity":1,"method":[],"item":"friendsafaripass"}],
 "potw-177":[{"pokemon":"potw-177","rarity":1,"method":["Requires Catching Charm"],"item":"pokeball"},{"pokemon":"potw-177","rarity":1,"method":[],"item":"friendsafaripass"}],
