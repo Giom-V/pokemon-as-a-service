@@ -164,6 +164,16 @@ export const TRS_XY: ItemId[] = [
   'tr-Misty Terrain', 'tr-Psychic Terrain', 'tr-Laser Focus',
 ]
 
+/**
+ * Hidden Moves and similar. Used as unlocks for Voyages.
+ */
+export const HMS: ItemId[] = [
+  'tm-Rock Smash', 'tm-Surf', 'tm-Whirlpool',
+  'tm-Rock Climb', 'tm-Fire Blast', 'tm-Dig',
+  'tm-Fly', 'tm-Waterfall', 'tm-Strength',
+  'tm-Cut', 'tm-Dive', 'tr-Defog', 'tr-Flash',
+]
+
 export const TREASURE: ItemId[] = [
   'bigmushroom', 'bigpearl', 'nugget', 'redshard', 'greenshard', 'blueshard',
   'yellowshard', 'heartscale', 'shoalsalt', 'shoalshell',

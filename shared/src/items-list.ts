@@ -2096,9 +2096,9 @@ const ITEMS_TMS = {
   [TX('tm', 'Liquidation')]: genTm(72, 'Liquidation', {
     buy: 0, sell: 20,
   }),
-  // [TX('tm', 'Burn Up')]: genTm(73, 'Burn Up', {
-  //   buy: 0, sell: 20,
-  // }),
+  [TX('tm', 'Burn Up')]: genTm(73, 'Burn Up', {
+    buy: 0, sell: 20,
+  }),
   [TX('tm', 'Solar Blade')]: genTm(74, 'Solar Blade', {
     buy: 0, sell: 20,
   }),

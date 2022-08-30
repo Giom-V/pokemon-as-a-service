@@ -16,7 +16,7 @@ export const potentialPrizes: ItemId[][] = [
   [
     ...Prizes.TYPE_RSE_BERRY,
     ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
-    ...Prizes.TMS_BW,  ...Prizes.TMS_XY,
+    ...Prizes.TMS_BW,  ...Prizes.TMS_XY, ...Prizes.HMS,
     ...Prizes.TYPE_ITEMS_A, ...Prizes.TYPE_ITEMS_B,
     ...Prizes.TREASURE, ...Prizes.RAIDS_1
   ],
@@ -41,7 +41,7 @@ export const potentialPrizes: ItemId[][] = [
   [
     ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
-    ...Prizes.TMS_BW, ...Prizes.TMS_XY,
+    ...Prizes.TMS_BW, ...Prizes.TMS_XY, ...Prizes.HMS,
     ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
   ],
   /* 6-Star */
@@ -51,7 +51,7 @@ export const potentialPrizes: ItemId[][] = [
     ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
     ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
     ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TMS_XY, ...Prizes.TRS_XY,
-    ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
+    ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS, ...Prizes.HMS,
   ],
   /* 7-Star (Tiny) */
   [
