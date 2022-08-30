@@ -32,6 +32,7 @@ const tips = [
   "Eevee can evolve into many different Pokémon. If you teach it a Fairy-type move, something unusual will happen.",
   'The Quests page shows a variety of challenges. Click on grayed-out quests to see what you need to do next.',
   'Getting too many notifications? You can clear notification tokens in your Trainer Card.',
+  "Look at the catching charms. Once you receive one, you will find more things you can do.",
 ]
 
 @Component({
@@ -42,7 +43,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.23'
+  appVersion: string = 'v2.6.24'
   needLogin: boolean = false
   selectedTip: string = '...'
 

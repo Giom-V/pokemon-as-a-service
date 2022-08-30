@@ -1,10 +1,11 @@
 // node mysteryGift.js [dry]
-const species = 210
+const species = 211
 ///
 const admin = require('firebase-admin');
 const {Badge, Pokemon} = require('./functions/lib/shared/src/badge3')
-const badge = Pokemon(species)
-const bstr = new Badge(badge).toString()
+const pkmn = Pokemon(species)
+const badge = new Badge(pkmn)
+const bstr = badge.toString()
 
 const isDryRun = process.argv[2] === 'dry'
 if (isDryRun) {
@@ -25,9 +26,11 @@ db.settings(settings);
     mystery: true
   })
   const hiddenItemId = ref.id
-  console.log(`Granting a MYSTERYGIFT: ${badge}|${bstr} (${hiddenItemId})`)
+  console.log(`Granting a MYSTERYGIFT: ${badge.toLegacyString()} / ${bstr} - (${hiddenItemId})`)
+  console.log('.....')
 
   const querySnapshot = await db.collection('users').get()
+  console.log('.....')
 
   for (const doc of querySnapshot.docs) {
     // console.log(doc.id);
@@ -58,7 +61,11 @@ db.settings(settings);
         } catch (e) {
           console.error('CANNOT UPDATE', doc.id, e)
         }
-        console.log(`Updated ${ldap}`)
+        if (Math.random() < 0.05) {
+          // Occasionally spit out some text so we know it's working
+          console.log('...')
+        }
+        // console.log(`Updated ${ldap}`)
       }
     }
   }
