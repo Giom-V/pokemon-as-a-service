@@ -5,24 +5,24 @@ import * as P from './type-pokemon'
 
 /**
  * ```@markdown
- * potw-001 Bulbasaur (3)
- * potw-025 Pikachu (2)
+ * potw-001 Bulbasaur (6)
+ * potw-133 Eevee (4)
+ * potw-132 Ditto (3)
+ * potw-370 Luvdisc (3)
  * potw-004 Charmander (2)
- * potw-133 Eevee (1)
- * potw-276 Taillow (1)
- * potw-682 Spritzee (1)
- * potw-456 Finneon (1)
- * potw-054 Psyduck (1)
- * 43 votes in total
+ * potw-025 Pikachu (2)
+ * potw-215 Sneasel (1)
+ * potw-072 Tentacool (1)
+ * 51 votes in total
  * ```
  */
 export const Swarms: {[region in RegionType]: BadgeId} = {
-  'Africa / Middle East': P.Charmander,
-  'Asia': P.Eevee,
-  'Australia / New Zealand': P.Spritzee,
-  'Mediterranean': P.Psyduck,
-  'North America': P.Taillow,
-  "North Europe": P.Bulbasaur,
-  "Pacific Islands": P.Finneon,
-  "South America": P.Pikachu,
+  'Africa / Middle East': P.Eevee,
+  'Asia': P.Sneasel,
+  'Australia / New Zealand': P.Bulbasaur,
+  'Mediterranean': P.Pikachu,
+  'North America': P.Charmander,
+  "North Europe": P.Ditto,
+  "Pacific Islands": P.Luvdisc,
+  "South America": P.Tentacool,
 }
