@@ -21,6 +21,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
     getForbes: false,
     closeAccount: false,
     clearFcm: false,
+    requestHistory: false,
   }
   firebaseListener: any
 
@@ -148,6 +149,19 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
       this.snackbar.open(e.message, '', {duration: 5000})
     } finally {
       this.exec.clearFcm = false
+    }
+  }
+
+  async requestHistory() {
+    try {
+      this.exec.requestHistory = true
+      // Data is deposited solely in DevTools Network tab.
+      // This is a temporary output.
+      await this.firebase.exec<F.UserHistory.Req, F.UserHistory.Res>('user_history', {})
+    } catch (e) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    } finally {
+      this.exec.requestHistory = false
     }
   }
 

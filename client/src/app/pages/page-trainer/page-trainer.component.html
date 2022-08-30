@@ -128,6 +128,24 @@
 </dialog>
 
 <collapsible-card>
+  <span title>Request User History <mat-icon>science</mat-icon></span>
+  <p>
+    This is an expensive operation, requesting <em>a ton</em> of data.
+    As such, you can only run this operation once a week.
+  </p>
+  <p>
+    Open the DevTools network panel to get the result. In the future, this
+    data may be converted into something you can just download.
+  </p>
+  <p>
+    This is an experimental feature. Please file bugs if you find an issue.
+  </p>
+  <button mat-button raised (click)="requestHistory()" [disabled]="exec.requestHistory">
+    Request my account data
+  </button>
+</collapsible-card>
+
+<collapsible-card>
   <span title>Dangerous Account Settings</span>
   <p>
     You can close your account, removing you from the game. You will not be
