@@ -223,6 +223,9 @@ export namespace Users {
      */
     voyagesActive?: Record<string, string>
     voyagesCompleted?: number
+    evolutionCount?: number
+    restorationCount?: number
+    formChangeCount?: number
   }
 }
 

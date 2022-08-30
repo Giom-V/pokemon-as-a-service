@@ -138,10 +138,29 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
           addPokemon(user, Badge.fromLegacy(other))
         })
       }
-      t.update(ref, {
+
+      const evolutionCount = (() => {
+        if (res.changeType !== 'EVO') {
+          return user.evolutionCount
+        } 
+        if (user.evolutionCount) return ++user.evolutionCount
+        return 1
+      })()
+
+      const formChangeCount = (() => {
+        if (res.changeType !== 'FORM') {
+          return user.formChangeCount
+        } 
+        if (user.formChangeCount) return ++user.formChangeCount
+        return 1
+      })()
+
+      t.update<Users.Doc>(ref, {
         items,
         currentBadges: user.currentBadges,
         pokemon: user.pokemon,
+        evolutionCount,
+        formChangeCount
       })
       return { currentBadge: res.output, changeType: res.changeType }
     } catch (e) {
@@ -227,11 +246,15 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
       addPokemon(user, badge)
 
       const researchCurrent = (await accomodateResearch(user, badge.toLegacyString(), 'pokeball')).researchCurrent
-
-      t.update(ref, {
+      const restorationCount = (() => {
+        if (user.restorationCount) return ++user.restorationCount
+        return 1
+      })()
+      t.update<Users.Doc>(ref, {
         pokemon: user.pokemon,
         items,
         researchCurrent,
+        restorationCount,
       })
       return {badge}
     }
@@ -255,6 +278,8 @@ export const use_item = functions.https.onCall(async (data: F.UseItem.Req, conte
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
+  // Add logging for usage
+  console.log(`use_item: ${userId} - ${JSON.stringify(data)}`)
   if ('target' in data) {
     return await useItemTarget(data, userId)
   } else {
@@ -475,6 +500,10 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
       if (isValid !== true) {
         throw new functions.https.HttpsError('failed-precondition',
           `You cannot craft ${c.item}: ${isValid}`)
+      }
+      if (c.count < 1 || !Number.isInteger(c.count)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          'You cannot craft that number of items')
       }
       for (const [ingredient, count] of Object.entries(recipe.input)) {
         if (!hasItem(user, ingredient as ItemId, count * c.count)) {

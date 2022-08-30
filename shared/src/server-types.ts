@@ -227,6 +227,9 @@ export namespace Users {
      */
     voyagesActive?: Record<string, string>
     voyagesCompleted?: number
+    evolutionCount?: number
+    restorationCount?: number
+    formChangeCount?: number
   }
 }
 
@@ -396,9 +399,14 @@ export namespace F {
   }
 
   export namespace Exchange {
-    export interface Req {
+    export type Req = {
       type: ItemId
       count: number | string
+    } | {
+      batch: {
+        type: ItemId
+        count: number | string
+      }[]
     }
 
     export interface Res {
@@ -410,6 +418,10 @@ export namespace F {
       price: number
       /** @deprecated */
       html: 'Exchanged'
+      batch: {
+        type: ItemId
+        count: number
+      }[]
     }
   }
 
@@ -432,9 +444,14 @@ export namespace F {
   }
 
   export namespace ExchangeInverse {
-    export interface Req {
+    export type Req = {
       type: ItemId
       count: number | string
+    } | {
+      batch: {
+        type: ItemId
+        count: number | string
+      }[]
     }
 
     export interface Res {
@@ -446,6 +463,10 @@ export namespace F {
       price: number
       /** @deprecated */
       html: 'Exchanged'
+      batch: {
+        type: ItemId
+        count: number
+      }[]
     }
   }
 
@@ -508,7 +529,7 @@ export namespace F {
       index?: number
     }
 
-    export type Res = unknown
+    export type Res = Notification[]
   }
 
   export namespace QuestDonate {
@@ -717,6 +738,24 @@ export namespace F {
         badge: string
       } | null)[]
       totalItemsCount: number
+    }
+  }
+
+  export namespace UserHistory {
+    // eslint-disable-next-line @typescript-eslint/no-empty-interface
+    export interface Req {}
+
+    export interface Res {
+      lastHistory: number
+      /** Standard user doc */
+      user: any
+      historyBattleBox: any
+      historyBattleStadium: any
+      historyHostedRaids: any
+      historyParticipantRaids: any
+      historyGts: any
+      historyItemUsage: any
+      historyDaycare: any
     }
   }
 

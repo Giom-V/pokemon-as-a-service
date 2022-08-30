@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT } from '../../shared/src/items-list'
+import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT, ItemId } from '../../shared/src/items-list'
 import { getMaxItemsToBuy } from './mart.utils'
 import { salamander } from '@fleker/salamander'
 import { Users } from './db-types'
@@ -8,37 +8,37 @@ import {F} from '../../shared/src/server-types'
 
 const db = salamander(admin.firestore())
 
+interface CartItem {
+  type: ItemId
+  count: number
+}
+
+function buildCart(data: F.Exchange.Req | F.ExchangeInverse.Req) {
+  const batch = (() => {
+    if ('type' in data) {
+      // Single
+      return [data]
+    }
+    return data.batch
+  })()
+
+  for (let i = 0; i < batch.length; i++) {
+    const {count} = batch[i]
+    if (typeof count === 'string') {
+      batch[i].count = parseInt(count)
+    }
+  }
+
+  return batch as unknown as CartItem[]
+}
+
 export const exchange = functions.https.onCall(async (data: F.Exchange.Req, context): Promise<F.Exchange.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
-  const {type} = data
-  const count = (() => {
-    if (typeof data.count === 'string') {
-      return parseInt(data.count)
-    }
-    return data.count
-  })()
-  if (!Number.isInteger(count)) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `You cannot do this`)
-  }
 
-  if (!ITEMS[type]) {
-    throw new functions.https.HttpsError('invalid-argument',
-      'Exchange rate is invalid')
-  }
-
-  if (ITEMS[type].buy <= 0) {
-    throw new functions.https.HttpsError('invalid-argument',
-      'You cannot buy this item')
-  }
-
-  if (count < 0) {
-    throw new functions.https.HttpsError('invalid-argument',
-      'Nice try')
-  }
+  const batch = buildCart(data)
 
   return await db.runTransaction(async t => {
     const ref = db.collection('users').doc(userId)
@@ -49,36 +49,64 @@ export const exchange = functions.https.onCall(async (data: F.Exchange.Req, cont
     }
 
     const {items} = doc.data()
-    if (!items.pokeball) throw new functions.https.HttpsError('not-found',
-      'No pokeballs found')
-    if (items.pokeball >= ITEMS[type].buy * count) {
-      items.pokeball -= ITEMS[type].buy * count
-      if (items[type] === undefined) {
-        items[type] = count
-      } else {
-        items[type]! += count
+    if (!items.pokeball) {
+      throw new functions.https.HttpsError('not-found',
+        'No pokeballs found')
+    }
+
+    for (const cartItem of batch) {
+      const {type, count} = cartItem
+      if (!Number.isInteger(count)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You cannot do this`)
       }
-      // Get a free Premier Ball if you buy 10+ balls
-      if (ITEMS[type].category === 'balls' && count >= 10) {
-        const premier = Math.floor(count / 10)
-        if (!items.premierball) {
-          items.premierball = premier
+    
+      if (!ITEMS[type]) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'Exchange rate is invalid')
+      }
+    
+      if (ITEMS[type].buy <= 0) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'You cannot buy this item')
+      }
+    
+      if (count < 0) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'Nice try')
+      }
+
+      if (items.pokeball >= ITEMS[type].buy * count) {
+        items.pokeball -= ITEMS[type].buy * count
+        if (items[type] === undefined) {
+          items[type] = count
         } else {
-          items.premierball += premier
+          items[type]! += count
         }
+        // Get a free Premier Ball if you buy 10+ balls
+        if (ITEMS[type].category === 'balls' && count >= 10) {
+          const premier = Math.floor(count / 10)
+          if (!items.premierball) {
+            items.premierball = premier
+          } else {
+            items.premierball += premier
+          }
+        }
+      } else {
+        console.error('Need more Poké Balls')
+        throw new functions.https.HttpsError('out-of-range',
+          'Need more Poké Balls')
       }
-      await t.update<Users.Doc>(ref, { items })
-      return {
-        purchased: type,
-        premier: items.premierball,
-        count,
-        price: ITEMS[type].buy * count,
-        html: 'Exchanged'
-      }
-    } else {
-      console.error('Need more Poké Balls')
-      throw new functions.https.HttpsError('out-of-range',
-        'Need more Poké Balls')
+    }
+
+    await t.update<Users.Doc>(ref, { items })
+    return {
+      purchased: batch[0].type,
+      premier: items.premierball,
+      count: batch[0].count,
+      price: ITEMS[batch[0].type].buy * batch[0].count,
+      html: 'Exchanged',
+      batch,
     }
   })
 });
@@ -176,32 +204,8 @@ export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeIn
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
-  const {type} = data
-  const count = (() => {
-    if (typeof data.count === 'string') {
-      return parseInt(data.count)
-    }
-    return data.count
-  })()
-  if (!Number.isInteger(count)) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `You cannot do this`)
-  }
 
-  if (!ITEMS[type]) {
-    throw new functions.https.HttpsError('invalid-argument',
-      'Exchange rate is invalid')
-  }
-
-  if (ITEMS[type].sell <= 0) {
-    throw new functions.https.HttpsError('invalid-argument',
-      'You cannot sell this item')
-  }
-
-  if (count < 0) {
-    throw new functions.https.HttpsError('invalid-argument',
-      'Nice try')
-  }
+  const batch = buildCart(data)
 
   return await db.runTransaction(async t => {
     const ref = db.collection('users').doc(userId)
@@ -212,25 +216,51 @@ export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeIn
     }
 
     const {items} = doc.data()
-    if (items[type]! >= count) {
-      items[type]! -= count;
-      if (!items.pokeball) {
-        items.pokeball = ITEMS[type].sell * count
-      } else {
-        items.pokeball += ITEMS[type].sell * count
+
+    for (const cartItem of batch) {
+      const {count, type} = cartItem
+      if (!Number.isInteger(count)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You cannot do this`)
       }
-    } else {
-      console.error('Need more items')
-      throw new functions.https.HttpsError('out-of-range',
-        `Need more items of type ${type}`)
+
+      if (!ITEMS[type]) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'Exchange rate is invalid')
+      }
+
+      if (ITEMS[type].sell <= 0) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'You cannot sell this item')
+      }
+
+      if (count < 0) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'Nice try')
+      }
+
+      if (items[type]! >= count) {
+        items[type]! -= count;
+        if (!items.pokeball) {
+          items.pokeball = ITEMS[type].sell * count
+        } else {
+          items.pokeball += ITEMS[type].sell * count
+        }
+      } else {
+        console.error('Need more items')
+        throw new functions.https.HttpsError('out-of-range',
+          `Need more items of type ${type}`)
+      }
     }
+
     await t.update<Users.Doc>(ref, { items })
     return {
-      sold: type,
+      sold: batch[0].type,
       pokeball: items.pokeball,
-      count,
-      price: ITEMS[type].sell * count,
-      html: 'Exchanged'
+      count: batch[0].count,
+      price: ITEMS[batch[0].type].sell * batch[0].count,
+      html: 'Exchanged',
+      batch,
     }
   })
 })

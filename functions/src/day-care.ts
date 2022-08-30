@@ -284,6 +284,12 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
         addPokemon(user as DB.Users.Doc, Badge.fromLegacy(badge))
       })
 
+      if (user.evolutionCount) {
+        user.evolutionCount++
+      } else {
+        user.evolutionCount = 1
+      }
+
       html += evo.html
 
       const itemEntry: ItemEntry = {
@@ -296,7 +302,8 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     }
 
     await t.update(userRef, {
-      pokemon: user.pokemon
+      pokemon: user.pokemon,
+      evolutionCount: user.evolutionCount,
     })
   })
 
