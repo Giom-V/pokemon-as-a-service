@@ -21,7 +21,7 @@
       <a href="{{item.link}}">
         {{item.msg}}
       </a>
-      <button mat-icon-button (click)="clear(i)">
+      <button mat-icon-button (click)="clear(i)" [disabled]="exec">
         <mat-icon>close</mat-icon>
       </button>
     </li>
@@ -30,7 +30,7 @@
   <button mat-button (click)="close()">
     Close
   </button>
-  <button mat-button (click)="clear()" *ngIf="notifications.length">
+  <button mat-button (click)="clear()" *ngIf="notifications.length" [disabled]="exec">
     Clear All
   </button>
 </dialog>

@@ -19,6 +19,7 @@ export class ButtonNotificationsComponent implements OnInit {
     RAID_COMPLETE: '/images/sprites/items/potw-item-raidpass.png',
     RAID_EXPIRE: '/images/sprites/items/potw-item-raidpass.png',
   }
+  exec = false
 
   get newNotifications() {
     return this.notifications.length - this.ackedNotificationCount
@@ -65,15 +66,19 @@ export class ButtonNotificationsComponent implements OnInit {
   }
 
   async clear(index?: number) {
+    this.exec = true
     const data = (() => {
       if (index !== undefined) return {index}
       return {}
     })()
     try {
-      await this.firebase.exec<F.NotificationsClear.Req, F.NotificationsClear.Res>('notifications_clear', data)
-      this.firebase.refreshUser()
+      // Directly refresh
+      const res = await this.firebase.exec<F.NotificationsClear.Req, F.NotificationsClear.Res>('notifications_clear', data)
+      this.notifications = res.data
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
+    } finally {
+      this.exec = false
     }
   }
 }

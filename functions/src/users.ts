@@ -14,6 +14,8 @@ import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { F } from '../../shared/src/server-types';
+import { daycareEvolution } from './day-care.utils';
+import { assert } from '@fleker/gents';
 
 const db = salamander(admin.firestore())
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -573,14 +575,17 @@ export const notifications_clear = functions.https.onCall(async (data: F.Notific
     }
     notifications.splice(index, 1)
 
-    return await db.collection('users').doc(userId).update({
+    await db.collection('users').doc(userId).update({
       notifications,
     })
+
+    return notifications
   }
 
-  return await db.collection('users').doc(userId).update({
+  await db.collection('users').doc(userId).update({
     notifications: [],
   })
+  return []
 })
 
 const FieldValue = admin.firestore.FieldValue
@@ -629,4 +634,106 @@ export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, c
     }
   })
   return 'OK'
+})
+
+export const user_history = functions.https.onCall(async (data: F.UserHistory.Req, context): Promise<F.UserHistory.Res> => {
+  const userId = context.auth!.uid
+  const oneWeek = 1000 * 60 * 60 * 24 * 7
+
+  return await db.runTransaction(async t => {
+    const ref = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(ref)
+    const user = userDoc.data()
+    if (user.lastHistoryRequest && user.lastHistoryRequest > Date.now() - oneWeek) {
+      throw new functions.https.HttpsError('out-of-range',
+        'Please wait longer to request history again. This operation is expensive in the backend.')
+    }
+
+    const lastHistory = Date.now()
+
+    t.update<Users.Doc>(ref, { lastHistoryRequest: lastHistory })
+
+    // History: Battle Box
+    const historyBattleBox = (async () => {
+      const boxSnapshot = await db.collection('battleBox')
+        .where('userId', '==', userId)
+        .orderBy('timestamp', 'asc')
+        .get()
+      return boxSnapshot.docs.map(doc => doc.data())/* as BattleBoxEntry[]*/
+    })()
+
+    // History: Battle Stadium
+    const historyBattleStadium = (async () => {
+      const stadiumSnapshot = await db.collection('battleStadium')
+        .where('userId', '==', userId)
+        .orderBy('timestamp', 'asc')
+        .get()
+      return stadiumSnapshot.docs.map(doc => doc.data())
+    })()
+
+    // History: GTS
+    const userCreated = await db.collection('gts')
+    .where('user', '==', userId)
+    .where('completed', '==', true)
+    .orderBy('timestampInitiated')
+    .get()
+    
+    // Now do it for the set of users
+    const userCompleted = await db.collection('gts')
+      .where('user2', '==', userId)
+      .where('completed', '==', true)
+      .orderBy('timestampCompleted')
+      .get()
+
+    const historyGts = [
+      ...userCreated.docs.map(d => d.data()),
+      ...userCompleted.docs.map(d => d.data()),
+    ]
+
+    // History: Raids
+    const historyHostedRaids = (async () => {
+      const stadiumSnapshot = await db.collection('raids')
+        .where('host', '==', userId)
+        .orderBy('timestamp', 'asc')
+        .get()
+      return stadiumSnapshot.docs.map(doc => doc.data())
+    })()
+    const historyParticipantRaids = (async () => {
+      const stadiumSnapshot = await db.collection('raids')
+        .where('playerList', 'array-contains', userId)
+        .orderBy('timestamp', 'asc')
+        .get()
+      return stadiumSnapshot.docs.map(doc => doc.data())
+    })()
+
+    // History: Item Usage
+    const historyItemUsage = (async () => {
+      const stadiumSnapshot = await db.collection('items-history')
+        .where('userId', '==', userId)
+        .orderBy('timestamp', 'asc')
+        .get()
+      return stadiumSnapshot.docs.map(doc => doc.data())
+    })()
+
+    // History: DayCare
+    const historyDaycare = (async () => {
+      const stadiumSnapshot = await db.collection('dayCare')
+        .where('userId', '==', userId)
+        .orderBy('timestamp', 'asc')
+        .get()
+      return stadiumSnapshot.docs.map(doc => doc.data())
+    })()
+
+    return assert<F.UserHistory.Res>({
+      lastHistory,
+      user,
+      historyBattleBox,
+      historyBattleStadium,
+      historyHostedRaids,
+      historyParticipantRaids,
+      historyGts,
+      historyItemUsage,
+      historyDaycare,
+    })
+  })
 })
