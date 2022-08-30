@@ -675,7 +675,7 @@ const ITEMS_OTHER = {
     functional: true,
   },
   greenpokeblock: {
-    label: 'Blue PokéBlock',
+    label: 'Green PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances cleverness.',
     buy: 0, sell: 5,
@@ -683,7 +683,7 @@ const ITEMS_OTHER = {
     functional: true,
   },
   pinkpokeblock: {
-    label: 'Blue PokéBlock',
+    label: 'Pink PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances cuteness.',
     buy: 0, sell: 5,
@@ -1764,30 +1764,30 @@ const ITEMS_BATTLE = {
   watermemory: RKS_MEMORY('Water'),
   steelmemory: RKS_MEMORY('Steel'),
   psychicmemory: RKS_MEMORY('Psychic'),
-  // electricseed: {
-  //   label: 'Electric Seed', category: 'battle',
-  //   description: "Tiny buds that can be planted in Electric Terrain. It will boost the user's defense.",
-  //   buy: 0, sell: 2,
-  //   battle: true, daycare: false,
-  // },
-  // grassyseed: {
-  //   label: 'Grassy Seed', category: 'battle',
-  //   description: "Tiny buds that can be planted in Grassy Terrain. It will boost the user's defense.",
-  //   buy: 0, sell: 2,
-  //   battle: true, daycare: false,
-  // },
-  // mistyseed: {
-  //   label: 'Misty Seed', category: 'battle',
-  //   description: "Tiny buds that can be planted in Misty Terrain. It will boost the user's special defense.",
-  //   buy: 0, sell: 2,
-  //   battle: true, daycare: false,
-  // },
-  // psychicseed: {
-  //   label: 'Psychic Seed', category: 'battle',
-  //   description: "Tiny buds that can be planted in Psychic Terrain. It will boost the user's special defense.",
-  //   buy: 0, sell: 2,
-  //   battle: true, daycare: false,
-  // },
+  electricseed: {
+    label: 'Electric Seed', category: 'battle',
+    description: "Tiny buds that can be planted in Electric Terrain. It will boost the user's defense.",
+    buy: 0, sell: 2,
+    battle: true, daycare: false,
+  },
+  grassyseed: {
+    label: 'Grassy Seed', category: 'battle',
+    description: "Tiny buds that can be planted in Grassy Terrain. It will boost the user's defense.",
+    buy: 0, sell: 2,
+    battle: true, daycare: false,
+  },
+  mistyseed: {
+    label: 'Misty Seed', category: 'battle',
+    description: "Tiny buds that can be planted in Misty Terrain. It will boost the user's special defense.",
+    buy: 0, sell: 2,
+    battle: true, daycare: false,
+  },
+  psychicseed: {
+    label: 'Psychic Seed', category: 'battle',
+    description: "Tiny buds that can be planted in Psychic Terrain. It will boost the user's special defense.",
+    buy: 0, sell: 2,
+    battle: true, daycare: false,
+  },
   // terrainextender: {
   //   label: 'Terrain Extender', category: 'battle',
   //   description: "An aerosol can. I don't know what's in it, but Terrain moves will last longer.",

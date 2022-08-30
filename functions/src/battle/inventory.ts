@@ -1785,7 +1785,7 @@ export const Inventory: Inventory = {
   watermemory: rksMemory('Water'),
   steelmemory: rksMemory('Steel'),
   psychicmemory: rksMemory('Psychic'),
-  /*electricseed: {
+  electricseed: {
     name: 'Electric Seed',
     onTurnEnd: (caster, _, field) => {
       if (field.terrain?.name === 'Electric' && !caster.heldItemConsumed) {
@@ -1832,7 +1832,7 @@ export const Inventory: Inventory = {
       }
       return new Log()
     }
-  },*/
+  },
 }
 
 // Add in all TM/TRs
