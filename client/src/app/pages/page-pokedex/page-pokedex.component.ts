@@ -73,6 +73,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
   variantsFr: string = ''
   userPokemon?: TPokemon
   userItems?: Record<ItemId, number>
+  /** TODO: Do not show Z-Moves because they cannot be registered. */
   moves: MoveDex[] = Object.keys(MoveTypeMap)
     .map(name => ({name, registered: false}))
   berries: BerryDex[] = Object.entries(ITEMS)
@@ -198,9 +199,9 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           const variantSprites = this.getVariantSprites(this.userPokemon)
           this.variants = {
             label: 'Variants',
-            total: variantSprites.length,
-            count: variantSprites.filter(r => r.registered).length,
-            sprites: variantSprites,
+            total: variantSprites.size,
+            count: [...variantSprites].filter(r => r.registered).length,
+            sprites: [...variantSprites],
             emoji: '',
           }
         }, LAZY_LOAD_MS)
@@ -337,18 +338,19 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     return sprites
   }
 
-  processVariantSprite(sprites: Sprite[], keys: PokemonId[], badge: PokemonId) {
+  processVariantSprite(sprites: Set<Sprite>, keys: PokemonId[], badge: PokemonId) {
     const registered = Badge.match(badge, keys, MATCH_REQS).match
-    sprites.push({badge, registered})
+    sprites.add({badge, registered})
   }
 
   getVariantSprites(pokemon: TPokemon) {
-    const sprites: Sprite[] = []
+    const sprites: Set<Sprite> = new Set()
     const keys = Object.keys(pokemon) as PokemonId[]
 
     for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
       if (!pokemon.novelMoves || !pokemon.novelMoves.length) continue;
       // Skip var0 Pokémon
+      if (badgeId.length > 8) continue; // Skip the potw-479-heat since it exists elsewhere
       for (let i = 1; i < pokemon.novelMoves.length; i++) {
         const id = parseInt(badgeId.substring(5))
         let badge;
@@ -360,8 +362,13 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             // this.processVariantSprite(sprites, keys, badge)
           }
         } else if (pokemon.syncableForms) {
+          badge = Pokemon(id, {variant: i}) // Empty-case
+          this.processVariantSprite(sprites, keys, badge)
           for (const form of pokemon.syncableForms) {
             badge = Pokemon(id, {form, variant: i})
+            if (id === 479) {
+              console.debug(badge)
+            }
             this.processVariantSprite(sprites, keys, badge)
             // badge = Pokemon(id, {form, variant: i, shiny: true})
             // this.processVariantSprite(sprites, keys, badge)
