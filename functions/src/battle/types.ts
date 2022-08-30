@@ -1,7 +1,7 @@
 import { Type, PokemonDoc } from "../../../shared/src/pokemon/types"
 import { WeatherEvent } from "./weather"
 import { TerrainType } from "../../../shared/src/locations-list"
-import { getCondition } from "./movepool"
+import { getCondition, ZMoveStatus } from "./movepool"
 import { MoveId } from "../../../shared/src/type-move-meta"
 import { TerrainEvent } from "./terrain"
 import { ItemId } from "../../../shared/src/items-list"
@@ -159,6 +159,11 @@ export interface Move {
    */
   flavor: string
   /**
+   * Internal property marking Z-Moves.
+   * These should not appear in the Movedex.
+   */
+  isZMove?: boolean
+  /**
    * Logic to run which should just return the type.
    * This should be implemented in contexts where the move's type may change.
    * This should be run in the move selection to make it more reliable.
@@ -176,19 +181,14 @@ export interface Move {
    * Logic to run if the move misses the target.
    */
   onMiss?: (input: MoveInput) => Log
-  /** Logic to run during a Z-Move. Useful for Z-<Status> moves. */
-  onZMove?: (input: MoveInput) => Log
+  /** Logic to run during a Z-Move. Useful for Z-<Status> moves. Uses ZMoveFx lookup. */
+  zMoveFx?: ZMoveStatus
 }
 
 /**
  * Represents an item held by a Pokemon during battle.
  */
 export interface Item {
-  /**
-   * User-friendly name for the item.
-   * @deprecated Just use the other lookup table
-   */
-  name: string
   /**
    * Logic to run at the start of the battle.
    */

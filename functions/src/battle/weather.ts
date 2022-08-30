@@ -17,6 +17,9 @@ export interface WeatherEvent {
 
 type WeathersMapType = {[weather in WeatherType]: WeatherEvent}
 
+const RAID_DMG = 64
+const STD_DMG = 16
+
 export const Weathers: WeathersMapType = {
   Cloudy: {
     name: 'Cloudy',
@@ -41,7 +44,7 @@ export const Weathers: WeathersMapType = {
       battlers.forEach(battler => {
         if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
-        const fraction = battler['raidBoss'] ? 48 : 16
+        const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
           log.add(`${battler.species} was hit by the hail`)
           log.push(logDamage(battler, battler.totalHp / fraction, true))
@@ -63,7 +66,7 @@ export const Weathers: WeathersMapType = {
       battlers.forEach(battler => {
         if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
-        const fraction = battler['raidBoss'] ? 48 : 16
+        const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
           log.add(`${battler.species} was hit by the hail`)
           log.push(logDamage(battler, battler.totalHp / fraction, true))
@@ -147,7 +150,7 @@ export const Weathers: WeathersMapType = {
       battlers.forEach(battler => {
         if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
-        const fraction = battler['raidBoss'] ? 48 : 16
+        const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
         const isBattlerGround = battler.type1 === 'Ground' || battler.type2 === 'Ground'
         const isBattlerRock = battler.type1 === 'Rock' || battler.type2 === 'Rock'
         const isBattlerSteel = battler.type1 === 'Steel' || battler.type2 === 'Steel'
@@ -163,13 +166,11 @@ export const Weathers: WeathersMapType = {
     name: 'Fog',
     turnsActive: 0,
     weatherBall: 'Normal',
-    onActivation: () => {
-      return new Log().add('A thick fog has rolled in.')
-    },
-    onCasterMove: (_, __, move) => {
-      move.accuracy *= 0.6 // Lower accuracy
+    onActivation: (_, field) => {
+      field.terrain = {...Terrains.Misty}
       return new Log()
-    }
+        .add('A misty fog is tickling at the edges of the field.')
+    },
   },
   // https://bulbapedia.bulbagarden.net/wiki/Strong_winds
   Windy: {

@@ -407,11 +407,11 @@ export function bySpeed(pkmn1: SortablePokemon, pkmn2: SortablePokemon) {
   // Quick Claw logic
   const pkmn1QuickClawActivated =
     (pkmn1.heldItem !== undefined &&
-    pkmn1.heldItem.name === 'Quick Claw' &&
+    pkmn1.heldItemKey === 'quickclaw' &&
     !pkmn1.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
   const pkmn2QuickClawActivated =
     (pkmn2.heldItem !== undefined &&
-    pkmn2.heldItem.name === 'Quick Claw' &&
+    pkmn2.heldItemKey === 'quickclaw' &&
     !pkmn2.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
   if (pkmn1QuickClawActivated && !pkmn2QuickClawActivated) {
     return -1
@@ -646,23 +646,23 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
         ((move.type === 'Psychic' && field.terrain?.name === 'Psychic') ? 1.3 : 1) *
         ((move.type === 'Dragon' && field.terrain?.name === 'Misty') ? 0.5 : 1) *
         ((move.sound && getCondition(caster, 'Speechless')) ? 0 : 1) *
-        ((move.type === 'Fighting' && caster.heldItem?.name === 'Black Belt') ? 1.2 : 1) *
-        ((move.type === 'Dark' && caster.heldItem?.name === 'Black Glasses') ? 1.2 : 1) *
-        ((move.type === 'Fire' && caster.heldItem?.name === 'Charcoal') ? 1.2 : 1) *
-        ((move.type === 'Dragon' && caster.heldItem?.name === 'Dragon Fang') ? 1.2 : 1) *
-        ((move.type === 'Rock' && caster.heldItem?.name === 'Hard Stone') ? 1.2 : 1) *
-        ((move.type === 'Electric' && caster.heldItem?.name === 'Magnet') ? 1.2 : 1) *
-        ((move.type === 'Steel' && caster.heldItem?.name === 'Metal Coat') ? 1.2 : 1) *
-        ((move.type === 'Grass' && caster.heldItem?.name === 'Miracle Seed') ? 1.2 : 1) *
-        ((move.type === 'Water' && caster.heldItem?.name === 'Mystic Water') ? 1.2 : 1) *
-        ((move.type === 'Ice' && caster.heldItem?.name === 'Never-Melt Ice') ? 1.2 : 1) *
-        ((move.type === 'Poison' && caster.heldItem?.name === 'Poison Barb') ? 1.2 : 1) *
-        ((move.type === 'Flying' && caster.heldItem?.name === 'Sharp Beak') ? 1.2 : 1) *
-        ((move.type === 'Normal' && caster.heldItem?.name === 'Silk Scarf') ? 1.2 : 1) *
-        ((move.type === 'Bug' && caster.heldItem?.name === 'Silver Powder') ? 1.2 : 1) *
-        ((move.type === 'Ground' && caster.heldItem?.name === 'Soft Sand') ? 1.2 : 1) *
-        ((move.type === 'Ghost' && caster.heldItem?.name === 'Spell Tag') ? 1.2 : 1) *
-        ((move.type === 'Psychic' && caster.heldItem?.name === 'Twisted Spoon') ? 1.2 : 1) *
+        ((move.type === 'Fighting' && caster.heldItemKey === 'blackbelt') ? 1.2 : 1) *
+        ((move.type === 'Dark' && caster.heldItemKey === 'blackglasses') ? 1.2 : 1) *
+        ((move.type === 'Fire' && caster.heldItemKey === 'charcoal') ? 1.2 : 1) *
+        ((move.type === 'Dragon' && caster.heldItemKey === 'dragonfang') ? 1.2 : 1) *
+        ((move.type === 'Rock' && caster.heldItemKey === 'hardstone') ? 1.2 : 1) *
+        ((move.type === 'Electric' && caster.heldItemKey === 'magnet') ? 1.2 : 1) *
+        ((move.type === 'Steel' && caster.heldItemKey === 'metalcoat') ? 1.2 : 1) *
+        ((move.type === 'Grass' && caster.heldItemKey === 'miracleseed') ? 1.2 : 1) *
+        ((move.type === 'Water' && caster.heldItemKey === 'mysticwater') ? 1.2 : 1) *
+        ((move.type === 'Ice' && caster.heldItemKey === 'nevermeltice') ? 1.2 : 1) *
+        ((move.type === 'Poison' && caster.heldItemKey === 'poisonbarb') ? 1.2 : 1) *
+        ((move.type === 'Flying' && caster.heldItemKey === 'sharpbeak') ? 1.2 : 1) *
+        ((move.type === 'Normal' && caster.heldItemKey === 'silkscarf') ? 1.2 : 1) *
+        ((move.type === 'Bug' && caster.heldItemKey === 'silverpowder') ? 1.2 : 1) *
+        ((move.type === 'Ground' && caster.heldItemKey === 'softsand') ? 1.2 : 1) *
+        ((move.type === 'Ghost' && caster.heldItemKey === 'spelltag') ? 1.2 : 1) *
+        ((move.type === 'Psychic' && caster.heldItemKey === 'twistedspoon') ? 1.2 : 1) *
         1
       if (multUnderTest > bestMult) {
         bestMove = move
@@ -1236,9 +1236,8 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
 
       // Check you have valid Pokémon
       for (const pkmn of species) {
-        // const simple = new TeamsBadge(pkmn).toSimple()
-        const simple = pkmn.toSimple()
-        if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
+        const dblookup = Pkmn.get(pkmn.toLegacyString())!
+        if (dblookup.tiers && !dblookup.tiers.includes(tier)) {
           throw new functions.https.HttpsError('failed-precondition',
             `${pkmn} is not allowed to compete (Tier ${tier})`)
         }
@@ -1247,7 +1246,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         throw new functions.https.HttpsError('not-found', `Not found for user ${species.map(x => x.toString())}`)
       }
       // Check items
-      heldItems.forEach((item, index) => {
+      heldItems.forEach((item) => {
         if (!hasItem(userData, item)) {
           throw new functions.https.HttpsError('failed-precondition',
             `You don't have the item ${item}`)
@@ -1274,14 +1273,12 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     battleStadiumRecord,
     items,
     location,
-    hiddenItemsFound,
   } = user
 
   // Check you have valid Pokémon
   for (const pkmn of species) {
-    // const simple = new TeamsBadge(pkmn).toSimple()
-    const simple = pkmn.toSimple()
-    if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
+    const dblookup = Pkmn.get(pkmn.toLegacyString())!
+    if (dblookup.tiers && !dblookup.tiers.includes(tier)) {
       throw new functions.https.HttpsError('failed-precondition',
         `${pkmn} is not allowed to compete (Tier ${tier})`)
     }

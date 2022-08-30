@@ -590,6 +590,26 @@ const ProtectSpiky = assert<Status>({
   },
 })
 
+const ShellTrapped = assert<Status>({
+  name: 'ShellTrapped',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ShellTrapped')
+    return nop()
+  },
+  onTargetMove: (inp) => {
+    const {caster, target, move} = inp
+    if (!getCondition(target, 'ShellTrapped')) return new Log()
+    if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
+    const log = new Log()
+    if (move.contact) {
+      const ratio = getCondition(caster, 'Raid') ? 64 : 8
+      log.push(logDamage(caster, caster.totalHp / ratio, true))
+    }
+    return log
+  },
+})
+
 const ProtectBunker = assert<Status>({
   name: 'ProtectBunker',
   turnsActive: 0,
@@ -1158,6 +1178,7 @@ export const ConditionMap = {
       return log
     },
   }),
+  ShellTrapped,
 }
 
 export type StatusId = keyof typeof StatusMap;

@@ -11,6 +11,7 @@ import * as T from './terrain'
 
 import { typeMatchup } from "./matchup"
 import { TeamsBadge } from "../../../shared/src/badge2"
+import { assert } from "@fleker/gents"
 
 type Movepool = {
   [K: string]: Move
@@ -24,6 +25,71 @@ const noop = (input: MoveInput) => {
   input.move.type = 'Status'
   return new Log()
 }
+
+/**
+ * Boilerplate for Z-Moves, hard-coding certain universal properties:
+ * - Accuracy
+ * - Aoe
+ * - Removes the Z-Move after use
+ * - Critical hit*
+ * - attackKey, defenseKey*
+ * - power*
+ *
+ * Note that properties like power, atk/defKey may change depending on the
+ * associated move. This will be programmed in when the Z-Crystal activates.
+ * See `inventory.ts`.
+ *
+ * @param move Customizable properties of a Z-Move
+ * @returns A fully-fledged move
+ */
+const zMove = (move: Partial<Move>): Move => {
+  move.accuracy = Infinity
+  if (move.criticalHit === undefined) {
+    move.criticalHit = 1
+  }
+  if (move.attackKey === undefined) {
+    move.attackKey = 'attack'
+  }
+  if (move.defenseKey === undefined) {
+    move.defenseKey = 'defense'
+  }
+  if (move.power === undefined) {
+    move.power = 2 /* Base 180 */
+  }
+  move.aoe = 'Single Opponent'
+  move.onBeforeMove = (inp) => {
+    const log = new Log()
+    log.add(`The player's Z-Crystal is shining brightly.`)
+    log.push(move.onBeforeMove?.(inp))
+    return log
+  }
+  move.onAfterMove = (inp) => {
+    const log = new Log()
+    log.push(move.onAfterMove?.(inp))
+    inp.caster.move.splice(0, 1)
+    inp.caster.movepool.splice(0, 1)
+    inp.caster.heldItemConsumed = true
+    if (move.zMoveFx) {
+      log.push(ZMoveEffects[move.zMoveFx](inp))
+    }
+    return log
+  }
+  return move as Move
+}
+
+type ZMoveFx = (inp: MoveInput) => Log
+/**
+ * Status effects as quick actions that can be added to Movepool.
+ * @see https://serebii.net/sunmoon/zmoves.shtml
+ */
+const ZMoveEffects = {
+  AtkBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)),
+  AtkBuff2: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'attack', 2)),
+  AtkBuff3: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'attack', 3)),
+  // TODO
+}
+
+export type ZMoveStatus = keyof typeof ZMoveEffects;
 
 const Burn = (input: MoveInput, odds: number = 1) => {
   if (input.target.type1 !== 'Fire' && input.target.type2 !== 'Fire') {
@@ -138,9 +204,9 @@ export const BUFF_STAT = (caster: Pokemon, input: MoveInput, stat: Stat, stages 
   return log
 }
 
-const BUFF_ALL = (input: MoveInput): Log => {
+const BUFF_ALL = (input: MoveInput, odds = 0.17): Log => {
   const {caster} = input
-  if (Math.random() < 0.17) {
+  if (Math.random() < odds) {
     // Do not create a message for every stat
     BUFF_STAT(caster, input, 'attack')
     BUFF_STAT(caster, input, 'defense')
@@ -258,7 +324,8 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string
     target.heldItem.onCasterMove?.(caster, target, move, false)
     target.heldItem.onTargetMove?.(caster, target, move, false)
     target.heldItemConsumed = true
-    return new Log().add(`${caster.species} ${msg} ${target.species}'s ${target.heldItem.name}!`)
+    const hiLabel = ITEMS[target.heldItemKey!].label
+    return new Log().add(`${caster.species} ${msg} ${target.species}'s ${hiLabel}!`)
   }
   return new Log()
 }
@@ -920,8 +987,9 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const log = new Log()
-      if (caster.heldItem?.name && !target.heldItem?.name) {
-        log.add(`${caster.species} gave its ${caster.heldItem.name} with ${target.species}`)
+      if (caster.heldItem && !target.heldItem) {
+        const hiLabel = ITEMS[caster.heldItemKey!].label
+        log.add(`${caster.species} gave its ${hiLabel} with ${target.species}`)
         caster.heldItem = undefined
         caster.heldItemConsumed = false
         target.heldItem = caster.heldItem
@@ -1223,7 +1291,8 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(input.caster, input, 'attack'))
       log.push(BUFF_STAT(input.caster, input, 'defense'))
       return log
-    }
+    },
+    zMoveFx: 'AtkBuff1',
   },
   Bulldoze: {
     name: 'Bulldoze',
@@ -4003,11 +4072,12 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: ({target}) => {
       const log = new Log()
-      if (target.heldItem?.name && !target.heldItemTotallyConsumed) {
+      if (target.heldItem && !target.heldItemTotallyConsumed) {
         if (ITEMS[target.heldItemKey!]!.category === 'berry') {
           target.heldItemConsumed = true
           target.heldItemTotallyConsumed = true
-          log.add(`The ${target.heldItem.name} that ${target.species} was holding is now charred beyond use.`)
+          const hiLabel = ITEMS[target.heldItemKey!].label
+          log.add(`The ${hiLabel} that ${target.species} was holding is now charred beyond use.`)
         }
       }
       return log
@@ -5195,6 +5265,30 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', -2),
   },
+  'Pain Split': {
+    name: 'Pain Split', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent', recovery: true,
+    flavor: "Let's share everything, including out pain! You get some and I get some!",
+    onAfterMove: (inp) => {
+      const log = new Log()
+        .add(`${inp.caster.species} shared with ${inp.target.species}.`)
+      /*
+       * Pichu - 100 HP
+       * Chansey - 400 HP
+       * hpTotal = 500
+       * hpAvg = 250
+       * Pichu: Heals hpAvg - pichu.currentHp (+150)
+       * Chansey: Heals hpAvg - chansey.currentHp (-150)
+       */
+      const hpTotal = inp.caster.currentHp + inp.target.currentHp
+      const hpAvg = Math.floor(hpTotal / 2)
+      log.push(logHeal(inp.caster, hpAvg - inp.caster.currentHp))
+      log.push(logHeal(inp.target, hpAvg - inp.target.currentHp))
+      return log
+    }
+  },
   'Parabolic Charge': {
     name: 'Parabolic Charge',
     accuracy: 1,
@@ -5417,6 +5511,37 @@ export const Movepool: Movepool = {
     flavor: 'The user smacks the target with a poisonous tail. Critical hits are more likely.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Poison(inp, 0.1),
+  },
+  /** Pollen Puffs will be one or the other depending on variant. No easy way to change move target for now. */
+  'Pollen Puff_Damage': {
+    name: 'Pollen Puff',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Bug',
+    flavor: 'A burst of pollen shoots out from the user. If the target is an ally, they will be healed.',
+    aoe: 'Self',
+  },
+  'Pollen Puff_Heal': {
+    name: 'Pollen Puff',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Bug',
+    flavor: 'A burst of pollen shoots out from the user. If the target is an ally, they will be healed.',
+    aoe: 'Single Ally',
+    recovery: true,
+    onBeforeMove: ({move}) => {
+      move.power = 0
+      return new Log()
+    },
+    onAfterMove: ({target}) => {
+      return logHeal(target, target.totalHp / 2)
+    }
   },
   Pound: {
     name: 'Pound',
@@ -5949,8 +6074,9 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       if (!caster.heldItem) return new Log().add('Nothing happened.')
       caster.heldItemConsumed = false
-      caster.heldItemTotallyConsumed = false
-      return new Log().add(`${caster.species} made some re-use out of its ${caster.heldItem.name} ♻️`)
+      caster.heldItemTotallyConsumed = false  
+      const hiLabel = ITEMS[caster.heldItemKey!].label
+      return new Log().add(`${caster.species} made some re-use out of its ${hiLabel} ♻️`)
     }
   },
   Reflect: {
@@ -6040,10 +6166,11 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with the power of friendship',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
+      const hiLabel = ITEMS[caster.heldItemKey!].label
       // TODO: deprecate this method of boosting power
       if (caster.heldItem && !caster.heldItemConsumed) {
-        if (caster.heldItem.name === 'Pomeg Berry' ||
-            caster.heldItem.name === 'Kelpsy Berry') {
+        if (hiLabel === 'Pomeg Berry' ||
+            hiLabel === 'Kelpsy Berry') {
           move.power *= 2
         }
       }
@@ -6579,6 +6706,16 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(input.caster, input, 'speed', 2))
       return log
     }
+  },
+  /** To make this easier the damage calculation will be fixed */
+  'Shell Trap': {
+    name: 'Shell Trap', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    accuracy: 1, criticalHit: 1, power: 0, priority: 3,
+    flavor: 'The user braces itself with fire. If it is struck, it will explode.',
+    aoe: 'Self',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ShellTrapped,
+      `${inp.caster.species} laid a trap.`)
   },
   'Shift Gear': {
     name: 'Shift Gear', type: 'Steel',
@@ -8427,6 +8564,173 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => Flinch(inp, 0.3),
   },
   /* Z-Moves Listings */
+  '10_000_000 Volt Thunderbolt': zMove({
+    name: '10,000,000 Volt Thunderbolt', type: 'Electric',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 2.15, criticalHit: 12, /* Standard is 4.17%. This is ~50% */
+    flavor: 'The Pikachu unleashes an incredible strike of lightning using Z-Power. Critical hits are quite frequent.'
+  }),
+  'Acid Downpour': zMove({
+    name: 'Acid Downpour', type: 'Poison',
+    flavor: 'The target is drenched in a toxic swamp.'
+  }),
+  'All-Out Pummeling': zMove({
+    name: 'All-Out Pummeling', type: 'Fighting',
+    flavor: 'The target is slammed by a flurry of blows.'
+  }),
+  'Black Hole Eclipse': zMove({
+    name: 'Black Hole Eclipse', type: 'Dark',
+    flavor: 'A sphere of pure darkness ingests the target.'
+  }),
+  'Bloom Doom': zMove({
+    name: 'Bloom Doom', type: 'Grass',
+    flavor: 'Large flowers burst with photosynthetic energy all around the target.'
+  }),
+  'Breakneck Blitz': zMove({
+    name: 'Breakneck Blitz', type: 'Normal',
+    flavor: 'The user charges with intense momentum, mowing down the target.'
+  }),
+  'Catastropika': zMove({
+    name: 'Catastropika', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense', power: 2.3,
+    flavor: 'Your Pikachu charges with shocking Pikachu power. The target has a hard time managing.',
+  }),
+  'Clangorous Soulblaze': zMove({
+    name: 'Clangorous Soulblaze', type: 'Dragon',
+    attackKey: 'spAttack', defenseKey: 'spDefense', power: 2.05,
+    aoe: 'Nearby Opponents',
+    flavor: 'Scales are hit together to generate a loud but pleasant tone. All stats of your Kommo-o are boosted.',
+    onAfterMove: (inp) => BUFF_ALL(inp, 1)
+  }),
+  'Continental Crush': zMove({
+    name: 'Continental Crush', type: 'Rock',
+    flavor: 'The user takes power of an entire continental shelf and smacks the target.',
+  }),
+  'Corkscrew Crash': zMove({
+    name: 'Corkscrew Crash', type: 'Steel',
+    flavor: 'The user starts spinning and drills into the target.',
+  }),
+  'Devastating Drake': zMove({
+    name: 'Devastating Drake', type: 'Dragon',
+    flavor: 'Draconic power is unleashed against the target.'
+  }),
+  'Genesis Supernova': zMove({
+    name: 'Genesis Supernova', type: 'Psychic',
+    attackKey: 'spAttack', defenseKey: 'spDefense', power: 2.05,
+    flavor: 'Terraforming power is instead turned upon the target. Your Mew creates Psychic Terrain after.',
+    onAfterMove: (inp) => setTerrain(inp, 'Psychic')
+  }),
+  'Gigavolt Havoc': zMove({
+    name: 'Gigavolt Havoc', type: 'Electric',
+    flavor: 'Zap zap! The target is suddenly hit by tons of power.'
+  }),
+  'Hydro Vortex': zMove({
+    name: 'Hydro Vortex', type: 'Water',
+    flavor: 'The user drowns the target with massive waves of water.'
+  }),
+  'Inferno Overdrive': zMove({
+    name: 'Inferno Overdrive', type: 'Fire',
+    flavor: 'The user releases ample amounts of heat, boiling the target.',
+  }),
+  "Let's Snuggle Forever": zMove({
+    name: "Let's Snuggle Forever", type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense', power: 2.1,
+    flavor: 'Your Mimikyu opens its arms to the target in a giant hug. Oh no!'
+  }),
+  'Light That Burns the Sky': zMove({
+    name: 'Light That Burns the Sky', type: 'Psychic',
+    attackKey: 'spAttack', defenseKey: 'spDefense', // Subject to change
+    power: 2.2,
+    onBeforeMove: ({caster, move}) => {
+      if (caster.attack > caster.spAttack) {
+        move.attackKey = 'attack'
+        move.defenseKey = 'defense'
+      }
+      return new Log()
+    }
+  }),
+  'Malicious Moonsault': zMove({
+    name: 'Malicious Moonsault', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense', power: 2,
+    flavor: 'Your Inciniroar collides into the target with great force.',
+  }),
+  'Menacing Moonraze Maelstrom': zMove({
+    name: 'Menacing Moonraze Maelstrom', type: 'Ghost',
+    attackKey: 'spAttack', defenseKey: 'spDefense', power: 2.2,
+    flavor: 'Moonlight is absorbed and focused into an intense beam of pain.'
+  }),
+  'Never-Ending Nightmare': zMove({
+    name: 'Never-Ending Nightmare', type: 'Ghost',
+    flavor: 'The target is trapped in a dream, haunted by their own anxieties.'
+  }),
+  'Oceanic Operetta': zMove({
+    name: 'Oceanic Operetta', type: 'Water',
+    attackKey: 'spAttack', defenseKey: 'spDefense', power: 2.15,
+    flavor: 'Your Primarina sings loudly, filling the target with bubbles.',
+  }),
+  'Pulverizing Pancake': zMove({
+    name: 'Pulverizing Pancake', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense', power: 2.3,
+    flavor: 'What is that up in the sky? It is your Snorlax, headed to the target. Oh no!',
+  }),
+  'Savage Spin-Out': zMove({
+    name: 'Savage Spin-Out', type: 'Bug',
+    flavor: 'The target is wrapped in webbing and then thrust back and forth like a toy.'
+  }),
+  'Searing Sunraze Smash': zMove({
+    name: 'Searing Sunraze Smash', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense', power: 2.2,
+    flavor: 'Sunlight is absorbed and focused into an intense tackle.'
+  }),
+  'Shattered Psyche': zMove({
+    name: 'Shattered Psyche', type: 'Psychic',
+    flavor: 'The user reads the mind of the target and exploits their anxieties.'
+  }),
+  'Sinister Arrow Raid': zMove({
+    name: 'Sinister Arrow Raid', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense', power: 2,
+    flavor: 'Your Decidueye fires a flurry of arrows to collide with the target.'
+  }),
+  'Soul-Stealing 7-Star Strike': zMove({
+    name: 'Soul-Stealing 7-Star Strike', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense', power: 2.15,
+    flavor: 'Your Marshadow takes off the kiddy gloves and puts on the adulting gloves.'
+  }),
+  'Splintered Stormshards': zMove({
+    name: 'Splintered Stormshards', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense', power: 2.1,
+    flavor: 'A hail of stones strike the target from the sky. Your Lycanroc clears all terrains from the field.',
+    onAfterMove: (inp) => {
+      const log = new Log()
+      if (inp.field.terrain) {
+        log.add(`The ${inp.field.terrain.name} was removed`)
+        inp.field.terrain = undefined
+      }
+      return log
+    }
+  }),
+  'Stoked Sparksurfer': zMove({
+    name: 'Stoked Sparksurfer', type: 'Electric',
+    attackKey: 'spAttack', defenseKey: 'spDefense', power: 1.95,
+    flavor: 'Your Alolan Raichu charges into the target quickly, leaving them paralyzed.',
+    onAfterMove: (inp) => Paralyze(inp, 1),
+  }),
+  'Subzero Slammer': zMove({
+    name: 'Subzero Slammer', type: 'Ice',
+    flavor: 'The target is smacked by the chill by the cold-hearted user.'
+  }),
+  'Supersonic Strike': zMove({
+    name: 'Supersonic Strike', type: 'Flying',
+    flavor: 'The user rushes into the target. First the target is hit, then they hear a booming sound.'
+  }),
+  'Tectonic Rage': zMove({
+    name: 'Tectonic Rage', type: 'Ground',
+    flavor: 'A chasm opens in the earth and the target falls into an endless pit.'
+  }),
+  'Twinkle Tackle': zMove({
+    name: 'Twinkle Tackle', type: 'Fairy',
+    flavor: 'The target enters a cosmic space and becomes overwhelmed by the user.'
+  })
   /* Max Moves Listings */
   /* G-Max Moves Listings */
 }
