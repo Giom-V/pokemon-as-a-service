@@ -166,7 +166,9 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   // During raids, this means that the raid buff should remain the same.
   holder.attack *= (mega.attack / pkmn.attack)
   holder.defense *= (mega.defense / pkmn.defense)
+  log.debug(`Holder spAttack is ${holder.spAttack}. Multiply by ${mega.spAttack} / ${pkmn.spAttack} = ${(mega.spAttack / pkmn.spAttack)}`)
   holder.spAttack *= (mega.spAttack / pkmn.spAttack)
+  log.debug(`Holder spAttack is now ${holder.spAttack}`)
   holder.spDefense *= (mega.spDefense / pkmn.spDefense)
   holder.speed *= (mega.speed / pkmn.speed)
   if (mega.type2) {
@@ -174,6 +176,7 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   }
   // Modify & replace first few move slots
   mega.move.forEach((moveId, index) => {
+    holder.move[index] = moveId
     holder.movepool[index] = Movepool[moveId]
   })
   log.add(`The mega stone has caused ${species} to Mega Evolve!`)

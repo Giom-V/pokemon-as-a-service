@@ -323,6 +323,11 @@ export interface SideField {
    * Whether Fusion Bolt has been used this turn.
    */
   fusionElectric: boolean
+  /**
+   * For moves like Rage Powder, Follow Me, Spotlight, a given target will
+   * be forced to become the `target`.
+   */
+  target?: Pokemon
 }
 
 /**

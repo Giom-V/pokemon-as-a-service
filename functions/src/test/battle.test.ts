@@ -524,6 +524,7 @@ test('Weather damage', t => {
 
 test('Weather - Delta Stream', t => {
   const magikarp = {...MAGIKARP}
+  magikarp.type1 = 'Flying' // Sure, go with it
   const golem = {...GOLEM}
   const field = {...FIELD_BAY}
   field.weather = {...Weathers['Windy']}
@@ -532,7 +533,7 @@ test('Weather - Delta Stream', t => {
     target: magikarp, targets: [magikarp],
     move: Movepool['Shock Wave'], field, prefix: 'Your',
   })
-  t.false(log.msg.includes(`It's super effective!`))
+  t.false(log.msg.includes(`A strong headwind weakens the attack.`))
 
 })
 
@@ -601,6 +602,7 @@ test('Technical Record plucked', t => {
   // Using the move Pluck. Also applicable to moves like
   //   Bug Bite and Knock Off.
   const magikarp = {...MAGIKARP}
+  magikarp.heldItemKey = 'tr-Agility'
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movepool = [{...Movepool.Agility}] // Force replace
   magikarp.conditions = [{...ConditionMap.Encore}]
@@ -610,7 +612,7 @@ test('Technical Record plucked', t => {
   const log = turn([magikarp], [golem], FIELD_BAY, 0)
   console.log(log.msg)
   t.true(log.msg.includes('Your Magikarp used Agility'))
-  t.true(log.msg.includes(`Golem plucked the Magikarp's TR Agility!`))
+  t.true(log.msg.includes(`Golem plucked the Magikarp's TR-25 Agility!`))
   // Verify that the move returns at the end of the turn
   // t.is(magikarp.movePrimary.name, 'Splash')
 })
@@ -618,6 +620,7 @@ test('Technical Record plucked', t => {
 // This test is flaky. It resolves itself after running a second time.
 test('Move - Knock Off', t => {
   const magikarp = {...MAGIKARP}
+  magikarp.heldItemKey = 'amuletcoin'
   magikarp.heldItem = {...Inventory.amuletcoin!}
   const golem = {...GOLEM}
   const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
@@ -980,7 +983,7 @@ test('Substitute - Sound', t => {
   // Verify substitute works as expected
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  golem.conditions = [StatusMap['Substituting']]
+  golem.conditions = [ConditionMap['Substituting']]
   const move = {...Movepool['Snarl']}
   move.accuracy = Infinity
 
@@ -1003,15 +1006,17 @@ test('Substitute - Sound', t => {
 
 test('Item - Air Balloon', t => {
   const magikarp = {...MAGIKARP}
+  magikarp.heldItemKey = 'absorbbulb'
   magikarp.heldItem = Inventory.absorbbulb
   magikarp.heldItemConsumed = false
   magikarp.heldItemTotallyConsumed = false
 
   const golem = {...GOLEM}
+  golem.heldItemKey = 'airballoon'
   golem.heldItem = Inventory.airballoon
   golem.heldItemConsumed = false
   golem.heldItemTotallyConsumed = false
-  golem.conditions = [StatusMap['Float']]
+  golem.conditions = [ConditionMap['Float']]
 
   const move = {...Movepool['Earthquake']}
   move.accuracy = Infinity
@@ -1040,7 +1045,7 @@ test('Item - EQ hits everyone but floaters', t => {
   const magikarp = {...MAGIKARP}
 
   const golem = {...GOLEM}
-  golem.conditions = [StatusMap['Float']]
+  golem.conditions = [ConditionMap['Float']]
 
   const move = {...Movepool['Earthquake']}
   move.accuracy = Infinity
@@ -1058,7 +1063,7 @@ test('Status - ProtectWide', t => {
   const magikarp = {...MAGIKARP}
 
   const golem = {...GOLEM}
-  golem.conditions = [StatusMap['ProtectWide']]
+  golem.conditions = [ConditionMap['ProtectWide']]
 
   const move = {...Movepool['Earthquake']}
   move.accuracy = Infinity
@@ -1086,7 +1091,7 @@ test('Status - Sleuthed and EyedUp', t => {
 
   const golem = {...GOLEM}
   golem.type1 = 'Ghost'
-  golem.conditions = [StatusMap['Sleuthed']]
+  golem.conditions = [ConditionMap['Sleuthed']]
   golem.totalHp = 100
   golem.currentHp = 100
 
@@ -1118,9 +1123,11 @@ test('Gengarite works', t => {
   const gengar = {...MAGIKARP}
   gengar.species = 'Gengar' // :|
   gengar.heldItem = Inventory.gengarite
+  gengar.spAttack = 130
   gengar.heldItemKey = 'gengarite'
   const log = gengar.heldItem?.onBattleStart?.(gengar, golem, false)
-  t.is(gengar.spAttack, 170, 'Mega evo did not update stats')
+  t.log(log)
+  t.is(Math.round(gengar.spAttack), 170, 'Mega evo did not update stats')
 })
 
 test('Gengarite fails on non-Gengar', t => {
@@ -1129,8 +1136,9 @@ test('Gengarite fails on non-Gengar', t => {
   magikarp.species = 'Magikarp' // :|
   magikarp.heldItem = Inventory.gengarite
   magikarp.heldItemKey = 'gengarite'
+  magikarp.spAttack = 130
   const log = magikarp.heldItem?.onBattleStart?.(magikarp, golem, false)
-  t.not(magikarp.spAttack, 170, 'Mega evo should not update stats')
+  t.not(Math.round(magikarp.spAttack), 170, 'Mega evo should not update stats')
 })
 
 test('Move selection', t => {

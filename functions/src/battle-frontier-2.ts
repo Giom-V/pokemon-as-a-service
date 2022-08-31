@@ -90,7 +90,11 @@ interface AttackParams {
 }
 
 export function attack(params: AttackParams): Log {
-  const {caster, target, move, field, prefix, casters, targets} = params
+  const {caster, move, field, prefix, casters, targets} = params
+  const targetPrefix = invPrefix(prefix)
+  // For moves like Rage Powder, alter target after move selection or go with default
+  const target = params.target
+  // const target = params.field[targetPrefix]?.target ?? params.target
   const log = new Log()
   if (caster.currentHp <= 0) return log.debug('Caster fainted') // Pokémon fainted. Exit now.
   if (move === undefined) return log.debug('Move is undefined') // No move is used. Exit now.
@@ -111,7 +115,6 @@ export function attack(params: AttackParams): Log {
     log.push(casterAbility.onMoveUsed?.(caster, move))
   }
 
-  const targetPrefix = invPrefix(prefix)
   const moveInput: MoveInput = {
     caster, target, move, field, prefix, targetPrefix, casters, targets
   }
@@ -211,12 +214,12 @@ export function attack(params: AttackParams): Log {
     }
     if (target.conditions) {
       target.conditions.forEach(condition => {
-        tempStatusLog.push(condition.onTargetMove?.(moveInput))
+        tempStatusLog.push(condition?.onTargetMove?.(moveInput))
       })
     }
     if (caster.conditions) {
       caster.conditions.forEach(condition => {
-        tempStatusLog.push(condition.onTargetMove?.(moveInput))
+        tempStatusLog.push(condition?.onTargetMove?.(moveInput))
       })
     }
   
@@ -848,6 +851,10 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
       }
     })
   }
+
+  // Reset moves like Rage Powder
+  field.sides.Your.target = undefined
+  field.sides.Opposing.target = undefined
 
   battlers.forEach(caster => {
     if (caster.heldItem && !caster.heldItemConsumed && !field.magicRoom) {
