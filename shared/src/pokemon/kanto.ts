@@ -645,7 +645,9 @@ export const kantoBuilder = {
     "species": "Rattata",
     tiers: ['Tiny Cup'],
     shiny: 'WILD',
-    "pokedex": "Bites anything when it attacks. Small and very quick, it is a common sight in many places."
+    "pokedex": "Bites anything when it attacks. Small and very quick, it is a common sight in many places.",
+    forms: ['alolan'],
+    syncableForms: ['alolan'],
   }),
   "potw-020": ensurePkmnBuilder({
     "eggGroup": "Field",
@@ -679,6 +681,8 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
     shiny: 'WILD',
+    forms: ['alolan'],
+    syncableForms: ['alolan'],
   }),
   "potw-021": ensurePkmnBuilder({
     "eggGroup": "Flying",
@@ -838,6 +842,34 @@ export const kantoBuilder = {
     levelTo: 'potw-026',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
+    syncableForms: ['belle', 'libre', 'phd', 'popstar', 'rockstar'],
+  }),
+  // Cosplay Pikachus cannot breed nor can they evolve. They cannot be shiny.
+  // See https://www.serebii.net/pokedex-xy/025.shtml
+  "potw-025-belle": ensurePkmnBuilder({
+    "move": ["Thunderbolt", 'Icicle Crash'],
+    moveTMs: [
+      'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
+      'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Swift', 
+      'Focus Punch', 'Shock Wave', 'Facade', 'Volt Tackle', 'Charge Beam', 
+      'Electroweb', 'Nuzzle', 'Spark', 'Fly', 'Secret Power', 
+      'Surf', 'Protect', 'Swagger', 'Defense Curl', 'Mimic', 
+      'Thunder Wave', 'Calm Mind', 'Nasty Plot', 'Agility', 'Captivate', 
+      'Rain Dance', 'Reflect', 'Light Screen', 'Tickle', 'Quick Attack', 
+      'Charm', 'Wish', 'Fake Out', 'Attract', 'Knock Off', 
+      'Substitute', 'Endure', 'Electric Terrain', 'Confide', 'Flash', 
+      'Sweet Scent', 
+    ],
+    novelMoves: [[],
+      ['Iron Tail'],
+      ['Surf', 'Fly'],
+      ['Signal Beam', 'Nasty Plot'],
+      ['Discharge', 'Disarming Voice', 'Celebrate'],
+    ],
+    "hp": 35, "attack": 55, "defense": 30, "spAttack": 50, "spDefense": 40, speed: 90,
+    "species": "Pikachu", "type1": "Electric",
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
   }),
   "potw-026": ensurePkmnBuilder({
     "eggBase": "potw-172",
@@ -874,6 +906,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     shiny: 'WILD',
+    syncableForms: ['alolan'],
   }),
   "potw-027": ensurePkmnBuilder({
     "eggGroup": "Field",

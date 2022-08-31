@@ -154,3 +154,19 @@ test('canBeShiny', t => {
   t.deepEqual(canBeShiny(Potw(babyProduced[0], {})), {list: true, club: true}, 'This baby is in the club')
   t.deepEqual(canBeShiny(Potw(babyProduced[0], {var: 1})), {list: true, club: true}, 'This baby is in the club')
 })
+
+test('Breeding Alolan forms', t => {
+  const aRaticate = Potw(P.Raticate, {form: 'alolan'})
+  const babyARatata = new TeamsBadge(generateEgg(aRaticate, aRaticate, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyARatata.form, 'alolan')
+
+  const kRaticate = Potw(P.Raticate, {})
+  const babyKRatata = new TeamsBadge(generateEgg(kRaticate, kRaticate, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyKRatata.form, undefined)
+
+  const babyMotherRatata = new TeamsBadge(generateEgg(aRaticate, kRaticate, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyMotherRatata.form, 'alolan')
+
+  const babyFatherRatata = new TeamsBadge(generateEgg(kRaticate, aRaticate, 'FATHER-LIKE', {itemConsumed: false}))
+  t.is(babyFatherRatata.form, 'alolan')
+})

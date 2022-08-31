@@ -184,10 +184,22 @@ test('Every Mega Evolution has Mega Stats', t => {
       continue
     }
     const {badge} = value as MegaStone
-    const db = Pkmn.get(badge)
+    const db = Pkmn.get(badge)!
     if (!db.mega && !db.megax) {
       t.fail(`${db.species}/${badge} has no mega stats`)
     }
   }
   t.pass()
+})
+
+test('Alolan forms', t => {
+  const kantonian = Pkmn.get('potw-020')!
+  t.truthy(kantonian)
+  t.is(kantonian.type1, 'Normal')
+  t.true(kantonian.tiers!.includes('Red Cup'))
+
+  const alolan = Pkmn.get('potw-020-alolan')!
+  t.truthy(alolan)
+  t.is(alolan.type1, 'Dark')
+  t.false(alolan.tiers!.includes('Red Cup'))
 })

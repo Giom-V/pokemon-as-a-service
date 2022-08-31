@@ -652,11 +652,15 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   bluepokeblock: {
     filter: [
       B2.Potw(P.Feebas),
+      B2.Potw(P.Pikachu),
     ],
     pokemon: {
       [B2.Potw(P.Feebas)]: {
         badge: B2.Potw(P.Milotic),
-      }
+      },
+      [B2.Potw(P.Pikachu)]: {
+        badge: B2.Potw(P.Pikachu, {form: 'belle'}),
+      },
     },
     usable: () => true,
     consumes: () => true,
@@ -856,6 +860,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Keldeo, {form: 'resolute'}),
       B2.Potw(P.Kyurem, {form: 'black'}),
       B2.Potw(P.Kyurem, {form: 'white'}),
+      B2.Potw(P.Pikachu, {form: 'belle'}),
     ],
     pokemon: {
       [B2.Potw(P.Castform, {form: 'sunny'})]: {
@@ -896,6 +901,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Kyurem, {form: 'white'})]: {
         badge: B2.Potw(P.Kyurem),
+        changeForm: true,
+      },
+      [B2.Potw(P.Pikachu, {form: 'belle'})]: {
+        badge: B2.Potw(P.Pikachu),
         changeForm: true,
       },
     },
@@ -1425,6 +1434,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   if (typeof availability.pokemon[target] === 'object') {
     transform = availability.pokemon[target] as EvolutionEntry
   } else if (typeof availability.pokemon[processedTarget] === 'object') {
+
     transform = availability.pokemon[processedTarget] as EvolutionEntry
   } else if (typeof availability.pokemon[simple] === 'object') {
     transform = availability.pokemon[simple] as EvolutionEntry

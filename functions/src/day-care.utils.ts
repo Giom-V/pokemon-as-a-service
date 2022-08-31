@@ -104,6 +104,10 @@ export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: B
     const motherBadge = new TeamsBadge(motherId)
     if (motherBadge.form && forms.includes(motherBadge.form)) {
       babyBadge.form = motherBadge.form
+    } else if (!motherBadge.form) {
+      // For Pokémon like Alolan forms, the mother may pass down their form.
+      // But if it's a standard form, like Kantonian Raticate, this form does
+      // not pass down.
     } else {
       const randomForm = randomItem(forms)
       babyBadge.form = randomForm

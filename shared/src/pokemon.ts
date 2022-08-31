@@ -7,6 +7,7 @@ import { hoennBuilder } from "./pokemon/hoenn"
 import { sinnohBuilder } from "./pokemon/sinnoh"
 import { unovaBuilder } from "./pokemon/unova"
 import { kalosBuilder } from "./pokemon/kalos"
+import { alolaBuilder } from "./pokemon/alola"
 
 export const datastoreBuilder = {
   ...kantoBuilder,
@@ -15,6 +16,7 @@ export const datastoreBuilder = {
   ...sinnohBuilder,
   ...unovaBuilder,
   ...kalosBuilder,
+  ...alolaBuilder,
 }
 
 function getArray<T>(val: T[] | T | undefined): T[] {
@@ -22,14 +24,14 @@ function getArray<T>(val: T[] | T | undefined): T[] {
     Array.isArray(val) ? val :
     [val];
 }
-function assertIsBadgeId(val: string): asserts val is BadgeId {
+function assertIsBadgeId(val: string, source: string): asserts val is BadgeId {
   if (datastoreBuilder[val] === undefined) {
-    throw new Error(`${val} is not a BadgeId`);
+    throw new Error(`${val} is not a BadgeId in ${source}`);
   }
 }
-function assertIsMaybeBadgeId(val: undefined|string|string[]): asserts val is undefined|BadgeId|BadgeId[] {
+function assertIsMaybeBadgeId(val: undefined|string|string[], source: string): asserts val is undefined|BadgeId|BadgeId[] {
   for (const s of getArray(val)) {
-    assertIsBadgeId(s);
+    assertIsBadgeId(s, source);
   }
 }
 // We can't refer to BadgeId in the PokemonDocBuilder definition because BadgeId is derived from
@@ -37,18 +39,19 @@ function assertIsMaybeBadgeId(val: undefined|string|string[]): asserts val is un
 // more specific type
 export function assertPkmnDocs<K extends string>(obj: {[key in K]: PokemonDocBuilder}) {
   for (const entry of Object.values<PokemonDocBuilder>(obj)) {
-    assertIsMaybeBadgeId(entry.eggBase);
-    assertIsMaybeBadgeId(entry.levelTo);
+    assertIsMaybeBadgeId(entry.eggBase, `${entry.species} Egg Base`);
+    assertIsMaybeBadgeId(entry.levelTo, `${entry.species} Level To`);
   }
   return obj as {[key in K]: PokemonDoc};
 }
 
-export const hoenn = assertPkmnDocs(hoennBuilder);
-export const johto = assertPkmnDocs(johtoBuilder);
 export const kanto = assertPkmnDocs(kantoBuilder);
+export const johto = assertPkmnDocs(johtoBuilder);
+export const hoenn = assertPkmnDocs(hoennBuilder);
 export const sinnoh = assertPkmnDocs(sinnohBuilder);
 export const unova = assertPkmnDocs(unovaBuilder);
 export const kalos = assertPkmnDocs(kalosBuilder);
+export const alola = assertPkmnDocs(alolaBuilder);
 export const datastore = assertPkmnDocs(datastoreBuilder);
 
 type GottenPokemon = (PokemonDoc & {key: BadgeId});
