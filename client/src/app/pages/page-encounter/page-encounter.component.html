@@ -191,7 +191,7 @@
       </em></small>
       <br>
 
-      <button mat-button raised *ngIf="selected && user.friendSafari !== ''" (click)="throw()" [disabled]="exec.throw">
+      <button mat-button raised *ngIf="selected && !!user.friendSafari && user.friendSafari !== ''" (click)="throw()" [disabled]="exec.throw">
         Throw
         <sprite-item item="{{selected}}"></sprite-item>
       </button>
