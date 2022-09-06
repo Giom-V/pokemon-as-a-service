@@ -114,7 +114,7 @@ export const trade_offer = functions.https.onCall(async (data: TradeOfferParams,
       'You are yourself')
   }
 
-  const offerPkmn = Pkmn.get(species)
+  const offerPkmn = Pkmn.get(badge.toLegacyString())
   if (!species || !offerPkmn) {
     throw new functions.https.HttpsError('failed-precondition',
       `No species ${offerPkmn}`)
