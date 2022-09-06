@@ -1163,3 +1163,8 @@ test('Snowball', t => {
   t.is(0, tyranitar.statBuffs.attack, 'Tyranitar should be at 0.')
   t.true(dragonite.heldItemConsumed)
 })
+
+// FIXME: Cannot implement this yet.
+test.skip('Z-Crystal activations', t => {
+  const tyranitar = {...TYRANITAR}
+})

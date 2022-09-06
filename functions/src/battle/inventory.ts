@@ -1,4 +1,4 @@
-import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT } from "./movepool"
+import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT, zMove } from "./movepool"
 import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
 import { ConditionMap } from "./status"
 import { BadgeId, Type } from "../../../shared/src/pokemon/types"
@@ -12,6 +12,8 @@ import { randomItem } from "../utils"
 import { typeMatchup } from "./matchup"
 import { get } from "../../../shared/src/pokemon"
 import { SupportMoves } from "../../../shared/src/type-move-meta"
+import { zMovePower, zMoveMapping, specialZMoveMapping } from "../../../shared/src/zmoves"
+import { Badge } from "../../../shared/src/badge3"
 
 type Inventory = {
   [name in BattleItemId]: Item
@@ -190,6 +192,84 @@ function rksMemory(type: Type): Item {
         caster.type1 = type
       }
       return new Log()
+    }
+  }
+}
+
+/**
+ * For Pokemon that are holding a general elemental Z-Crystal, apply the
+ * moveset update logic. This applies for attacks and support moves.
+ * @param type Elemental type for the given Z-Crystal
+ * @returns Item with appropriate callbacks for Z-Crystal
+ */
+export function simpleZCrystal(type: Type): Item {
+  return {
+    onBattleStart: (caster) => {
+      const hasValidMove = (() => {
+        for (let i = 0; i < caster.move.length; i++) {
+          if (Movepool[caster.move[i]].type === type) {
+            return caster.move[i]
+          }
+        }
+        return undefined
+      })()
+      if (!hasValidMove) {
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
+      }
+      if (Movepool[hasValidMove].power === 0) {
+        // Question: How do we ensure this executes rather than a standard support move?
+        const zMovepool = zMove({...Movepool[hasValidMove]})
+        zMovepool.name = `Z-${zMovepool.name}`
+        caster.move.unshift(hasValidMove)
+        caster.movepool.unshift(zMovepool)
+        // FIXME: We will probably turn these off in the future, but will be useful during debugging.
+        return new Log().add(`${caster.species} added ${zMovepool.name} to its moveset`)
+      } else {
+        const zMoveLookup = zMoveMapping[type]
+        const zMovepool = {...Movepool[zMoveLookup]}
+        zMovepool.power = zMovePower(zMovepool.power)
+        // Add to the first slot of the Pokemon's move.
+        // It'll activate if possible
+        caster.move.unshift(zMoveLookup)
+        caster.movepool.unshift(zMovepool)
+        return new Log().add(`${caster.species} added ${zMovepool.name} to its moveset`)
+      }
+    }
+  }
+}
+
+/**
+ * For Pokemon/move combos in Z-Crystals, apply the moveslot update logic.
+ * @param zLookup Z-Move that could be added
+ * @returns Item with callbacks for Z-Crystal
+ */
+export function complexZCrystal(zLookup: MoveId): Item {
+  return {
+    onBattleStart: (caster) => {
+      const entry = specialZMoveMapping[zLookup]
+      if (entry === undefined) {
+        return new Log().add(`${caster.species}'s Z-Crystal has no logic. This is a bug.`)
+      }
+      // FIXME: How will this handle standard v Alolan Raichu?
+      if (entry.holder.filter(x => x === caster.badge).length === 0) {
+      }
+      const hasValidMove = (() => {
+        for (let i = 0; i < caster.move.length; i++) {
+          if (caster.move[i] === entry.original) {
+            return i
+          }
+        }
+        return -1
+      })()
+      if (hasValidMove === -1) {
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
+      }
+      const zMovepool = {...Movepool[zLookup]}
+      // Add to the first slot of the Pokemon's move.
+      // It'll activate if possible
+      caster.move.unshift(zLookup)
+      caster.movepool.unshift(zMovepool)
+      return new Log().add(`${caster.species} added ${zMovepool.name} to its moveset`)
     }
   }
 }
@@ -1606,6 +1686,14 @@ export const Inventory: Inventory = {
       return new Log()
     }
   },
+  protectivepads: {
+    onCasterMove: (_, __, move) => {
+      move.contact = false // Always override
+      return new Log()
+    }
+  },
+  // Actually terrains are always set, so this doesn't do anything...
+  terrainextender: {},
 }
 
 // Add in all TM/TRs

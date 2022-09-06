@@ -42,7 +42,7 @@ const noop = (input: MoveInput) => {
  * @param move Customizable properties of a Z-Move
  * @returns A fully-fledged move
  */
-const zMove = (move: Partial<Move>): Move => {
+export const zMove = (move: Partial<Move>): Move => {
   move.accuracy = Infinity
   if (move.criticalHit === undefined) {
     move.criticalHit = 1
@@ -56,7 +56,9 @@ const zMove = (move: Partial<Move>): Move => {
   if (move.power === undefined) {
     move.power = 2 /* Base 180 */
   }
-  move.aoe = 'Single Opponent'
+  if (move.aoe === undefined) {
+    move.aoe = 'Single Opponent'
+  }
   move.onBeforeMove = (inp) => {
     const log = new Log()
     log.add(`The player's Z-Crystal is shining brightly.`)
@@ -2880,6 +2882,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 1)
   },
+  'Flame Wheel': {
+    name: 'Flame Wheel',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Fire',
+    flavor: 'The user curls into a ball and rolls into the target. This may leave a burn.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Burn(inp, 0.1),
+  },
   'Flamethrower': {
     name: 'Flamethrower',
     accuracy: 1,
@@ -3069,6 +3083,15 @@ export const Movepool: Movepool = {
       removeCondition(caster, 'Focused')
       return log
     },
+  },
+  'Follow Me': {
+    name: 'Follow Me', type: 'Normal',
+    accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Self',
+    flavor: 'Makes self the center of attention with a distracting motion.',
+    onAfterMove: ({caster, prefix, field}) => {
+      field[prefix].target = caster
+      return new Log().add(`${caster.species} became the center of attention`)
+    }
   },
   'Force Palm': {
     name: 'Force Palm',
@@ -4044,6 +4067,17 @@ export const Movepool: Movepool = {
     flavor: 'A large icicle is thrown at the target. It might cause flinching.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Flinch(inp, 0.3),
+  },
+  'Icicle Spear': {
+    name: 'Icicle Spear', type: 'Ice',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    flavor: 'The user attacks with multiple icicles in succession.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.45, 2, 5),
   },
   'Icy Wind': {
     name: 'Icy Wind',
@@ -5544,7 +5578,7 @@ export const Movepool: Movepool = {
     power: 1.1,
     type: 'Bug',
     flavor: 'A burst of pollen shoots out from the user. If the target is an ally, they will be healed.',
-    aoe: 'Self',
+    aoe: 'Single Opponent',
   },
   'Pollen Puff_Heal': {
     name: 'Pollen Puff',
@@ -5956,6 +5990,15 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(input.caster, input, 'spDefense', 1))
       log.push(BUFF_STAT(input.caster, input, 'speed', 1))
       return log
+    }
+  },
+  'Rage Powder': {
+    name: 'Rage Powder', type: 'Bug',
+    accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Self',
+    flavor: 'Makes self the center of attention with annoying pollen.',
+    onAfterMove: ({caster, prefix, field}) => {
+      field[prefix].target = caster
+      return new Log().add(`${caster.species} became the center of attention`)
     }
   },
   'Raid Heal': {
@@ -7296,6 +7339,17 @@ export const Movepool: Movepool = {
     flavor: 'The user emits an aromatic pollen that puts the target to sleep.',
     aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => Sleep(inp, 1),
+  },
+  'Spotlight': {
+    name: 'Spotlight', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'Makes target the center of attention with a dazzling light.',
+    onBeforeMove: noop,
+    onAfterMove: ({target, targetPrefix, field}) => {
+      field[targetPrefix].target = target
+      return new Log().add(`${target.species} became the center of attention`)
+    }
   },
   'Steam Eruption': {
     name: 'Steam Eruption',
