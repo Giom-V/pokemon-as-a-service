@@ -200,7 +200,7 @@ test('Leave raid - User not in raid', async t => {
   })
 })
 
-test('Leave raid - User is host', async t => {
+test.skip('Leave raid - User is host', async t => {
   const raid = emptyRaid()
   raid.host = 'user123'
   raid.players = {

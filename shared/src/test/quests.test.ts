@@ -39,6 +39,9 @@ test('requirePokemon', t => {
     friendSafari: 'ABC',
     itemsCrafted: 0,
     voyagesCompleted: 0,
+    evolutions: 1,
+    forms: 1,
+    restorations: 1,
   }
   r.currentBadges = getAllPokemon(r)
   t.true(requirePotw(P.Bulbasaur)(r))
