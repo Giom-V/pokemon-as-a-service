@@ -26,7 +26,8 @@ function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, tier: Tier): BadgeI
   const entries = Object.entries(region)
   entries.forEach(value => {
     const [key, pokemon] = value
-    if (pokemon!.tiers?.includes(tier)) {
+    const tiers = pokemon!.tiers ?? []
+    if (tiers.includes(tier) || (tier === 'Beginners Cup' && tiers.includes('Traditional'))) {
       ids.push(key as BadgeId)
     }
   })
@@ -97,142 +98,60 @@ const TraditionalPrizeList: PrizeList = [{
   items: ['pokeball', 'tinymushroom']
 }, {
   wins: 6,
-  items: ['pokeball', ...Prizes.TYPE_ITEMS_A],
+  items: ['greatball', ...Prizes.TYPE_ITEMS_A],
 }, {
   wins: 24,
   items: [...Prizes.BALLS_A, ...Prizes.TYPE_ITEMS],
-}, {
-  wins: Prizes.winTier(0),
-  items: [...Prizes.BALLS_A, ...Prizes.BALLS_B, ...Prizes.TYPE_ITEMS],
-}, {
+},{
   wins: Prizes.winTier(1),
   items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS],
 }, {
   wins:Prizes.winTier(2),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD]
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL]
 }, {
   wins:Prizes.winTier(3),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_GSC_BERRY]
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL,
+    ...Prizes.BERRY_ALL]
 }, {
   wins:Prizes.winTier(4),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B]
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL,
+    ...Prizes.BERRY_ALL, ...Prizes.TREASURE, ...Prizes.TREASURE_RARE]
 }, {
-  wins:Prizes.winTier(5),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin']
+  wins:Prizes.winTier(5), // >312 wins
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL,
+    ...Prizes.BERRY_ALL, ...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_ALL, ...Prizes.TRS_ALL]
 }, {
-  wins:Prizes.winTier(6),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB]
+  wins:Prizes.winTier(6), // >432 wins
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL,
+    ...Prizes.BERRY_ALL, ...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_ALL, ...Prizes.TRS_ALL,
+    ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS]
 }, {
-  wins:Prizes.winTier(7),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS]
+  wins:Prizes.winTier(7), // >576 wins
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL,
+    ...Prizes.BERRY_ALL, ...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_ALL, ...Prizes.TRS_ALL,
+    ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS,
+    ...Prizes.CRAFTING_MATERIALS, ...Prizes.APRICORNS]
 }, {
-  wins:Prizes.winTier(8),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE]
+  wins:Prizes.winTier(8), // >744 wins
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL,
+    ...Prizes.BERRY_ALL, ...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_ALL, ...Prizes.TRS_ALL,
+    ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS,
+    ...Prizes.CRAFTING_MATERIALS, ...Prizes.APRICORNS,
+    ...Prizes.MEGA_STONES, ...Prizes.FOSSILS]
 }, {
-  wins:Prizes.winTier(9),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.DPP_EVOS]
-}, {
-  wins:Prizes.winTier(10),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS]
-}, {
-  wins:Prizes.winTier(11),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD]
-}, {
-  wins:Prizes.winTier(12),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY]
-}, {
-  wins:Prizes.winTier(13),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY]
-}, {
-  wins:Prizes.winTier(14),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TYPE_TREASURE_BERRY]
-}, {
-  wins:Prizes.winTier(15),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TYPE_TREASURE_BERRY,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE]
-}, {
-  wins:Prizes.winTier(16),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TYPE_TREASURE_BERRY,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD]
-}, {
-  wins:Prizes.winTier(16),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TYPE_TREASURE_BERRY,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TYPE_BW_HOLD,
-    ...Prizes.TREASURE_RARE]
-}, {
-  wins:Prizes.winTier(17),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TYPE_TREASURE_BERRY,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
-    ...Prizes.TRS_XY,
-    ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
-    ...Prizes.MEGA_STONES]
-}, {
-  wins:Prizes.winTier(18),
-  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
-    ...Prizes.TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TYPE_TREASURE_BERRY,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
-    ...Prizes.TRS_XY,
-    ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
-    ...Prizes.MEGA_STONES,
-    ...Prizes.TMS_XY,]
-},]
+  wins:Prizes.winTier(9), // >936 wins
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.HOLD_ALL,
+    ...Prizes.BERRY_ALL, ...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_ALL, ...Prizes.TRS_ALL,
+    ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS,
+    ...Prizes.CRAFTING_MATERIALS, ...Prizes.APRICORNS,
+    ...Prizes.MEGA_STONES, ...Prizes.FOSSILS,
+    ...Prizes.INCENSE, ...Prizes.RAIDS_3, ...Prizes.TREASURE_RELIC]
+}]
 
 const RedCupPrizeList: PrizeList = [{
   wins: -1,
@@ -282,10 +201,6 @@ const EmeraldCupPrizeList: PrizeList = [{
     ...Prizes.TYPE_RSE_BERRY],
 }, {
   wins: Prizes.winTier(5),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_RSE, ...Prizes.TRS_RSE,
-    ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_TREASURE_BERRY],
-}, {
-  wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_RSE, ...Prizes.TRS_RSE,
     ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_TREASURE_BERRY],
@@ -311,31 +226,16 @@ const PlatinumCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt],
 }, {
   wins: Prizes.winTier(4),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
-    ...Prizes.TYPE_DPPT_HOLD,
+  items: [...Prizes.TREASURE,
+    ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
     'lustrousorb', 'adamantorb'],
 }, {
   wins: Prizes.winTier(5),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
-    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    'lustrousorb', 'adamantorb'],
-}, {
-  wins: Prizes.winTier(6),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
-    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_PINCH_BERRY, 'lustrousorb', 'adamantorb'],
-}, {
-  wins: Prizes.winTier(7),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
-    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS,
-    'lustrousorb', 'adamantorb'],
-}, {
-  wins: Prizes.winTier(8),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
-    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS,
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.DPP_EVOS,
+    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
     'lustrousorb', 'adamantorb'],
 }]
 
@@ -356,23 +256,14 @@ const PlasmaCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TMS_BW],
 }, {
   wins: Prizes.winTier(3),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_BW, ...Prizes.TRS_BW,
-    ...Prizes.TREASURE_RELIC],
+  items: [...Prizes.TREASURE,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
+    ...Prizes.TYPE_BW_HOLD],
 }, {
   wins: Prizes.winTier(4),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_BW, ...Prizes.TRS_BW,
-    ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC],
-}, {
-  wins: Prizes.winTier(5),
-  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+  items: [...Prizes.TREASURE,...Prizes.TREASURE_RELIC,
     ...Prizes.TMS_BW, ...Prizes.TRS_BW,
-    ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC],
-}, {
-  wins: Prizes.winTier(6),
-  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
-    ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC,
-    ...Prizes.TYPE_GEMS],
+    ...Prizes.TYPE_BW_HOLD, ...Prizes.TYPE_GEMS],
 }]
 
 const KalosCupPrizeList: PrizeList = [{
@@ -392,28 +283,18 @@ const KalosCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TMS_XY],
 }, {
   wins: Prizes.winTier(3),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_XY, ...Prizes.TRS_XY],
+  items: [...Prizes.TREASURE,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY],
 }, {
   wins: Prizes.winTier(4),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_XY, ...Prizes.TRS_XY],
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY,
+    ...Prizes.TYPE_XY_ITEMS],
 }, {
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_XY, ...Prizes.TRS_XY,
-  ]
-}, {
-  wins: Prizes.winTier(6),
-  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TMS_XY, ...Prizes.TRS_XY],
-}, {
-  wins: Prizes.winTier(7),
-  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TMS_XY, ...Prizes.TRS_XY, ...Prizes.TYPE_XY_ITEMS],
-}, {
-  wins: Prizes.winTier(8),
-  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TMS_XY, ...Prizes.TRS_XY,  ...Prizes.TYPE_XY_ITEMS,
-    ...Prizes.MEGA_STONES],
+    ...Prizes.TYPE_XY_ITEMS, ...Prizes.MEGA_STONES],
 }]
 
 const ArceusCupPrizeList: PrizeList = [{
@@ -433,18 +314,27 @@ const ArceusCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TYPE_RSE_BERRY],
 }, {
   wins: Prizes.winTier(3),
-  items: [...Prizes.TREASURE, ...Prizes.TYPE_RSE_BERRY],
+  items: [...Prizes.TREASURE,
+    ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_RSE_BERRY, ...Prizes.CRAFTING_MATERIALS],
 }, {
   wins: Prizes.winTier(4),
-  items: [...Prizes.TREASURE, ...Prizes.TYPE_RSE_BERRY],
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_RSE_BERRY, ...Prizes.CRAFTING_MATERIALS],
 }, {
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TYPE_RSE_BERRY],
+    ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_RSE_BERRY, ...Prizes.CRAFTING_MATERIALS,
+    ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS],
 }, {
   wins: Prizes.winTier(6),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TYPE_RSE_BERRY],
+    ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_RSE_BERRY, ...Prizes.CRAFTING_MATERIALS,
+    ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS,
+    ...Prizes.PLATES],
 }]
 
 const TinyCupPrizeList: PrizeList = [{
@@ -464,26 +354,22 @@ const TinyCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TRS_RB],
 }, {
   wins: Prizes.winTier(3),
-  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS],
+  items: [...Prizes.TREASURE, ...Prizes.INCENSE,
+      ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE],
 }, {
   wins: Prizes.winTier(4),
-  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
-    ...Prizes.INCENSE],
+  items: [...Prizes.TREASURE, ...Prizes.INCENSE,
+    ...Prizes.TRS_ALL],
 }, {
   wins: Prizes.winTier(5),
-  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
-    ...Prizes.TRS_RSE,
-    ...Prizes.INCENSE],
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.INCENSE, ...Prizes.TYPE_RSE_BERRY,
+    ...Prizes.TRS_ALL],
 }, {
   wins: Prizes.winTier(6),
-  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
-    ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
-    ...Prizes.INCENSE],
-}, {
-  wins: Prizes.winTier(7),
-  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
-    ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt, ...Prizes.TRS_BW,
-    ...Prizes.INCENSE],
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.INCENSE, ...Prizes.BERRY_ALL,
+    ...Prizes.TRS_ALL],
 }]
 
 const Traditional: BattleTier = {
