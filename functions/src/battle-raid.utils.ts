@@ -50,12 +50,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[1],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7.5
-      opponent.currentHp *= 7.5
+      opponent.totalHp *= 7.75
+      opponent.currentHp *= 7.75
       opponent.attack *= 3.25
       opponent.spAttack *= 3.25
-      opponent.defense *= 3.5
-      opponent.spDefense *= 3.5
+      opponent.defense *= 3.75
+      opponent.spDefense *= 3.75
       opponent.speed *= 2
     },
     moves: () => 2,
@@ -97,12 +97,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[2],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 13.5
-      opponent.currentHp *= 13.5
+      opponent.totalHp *= 13.75
+      opponent.currentHp *= 13.75
       opponent.attack *= 3.75
       opponent.spAttack *= 3.75
-      opponent.defense *= 4.75
-      opponent.spDefense *= 4.75
+      opponent.defense *= 5
+      opponent.spDefense *= 5
       opponent.speed *= 2.25
     },
     moves: (self: Pokemon) => {
@@ -150,12 +150,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[3],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 18.5
-      opponent.currentHp *= 18.5
+      opponent.totalHp *= 18.75
+      opponent.currentHp *= 18.75
       opponent.attack *= 3.75
       opponent.spAttack *= 3.75
-      opponent.defense *= 5.25
-      opponent.spDefense *= 5.25
+      opponent.defense *= 5.5
+      opponent.spDefense *= 5.5
       opponent.speed *= 2.5
     },
     moves: (self: Pokemon) => {
@@ -210,12 +210,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[4],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 21.5
-      opponent.currentHp *= 21.5
+      opponent.totalHp *= 21
+      opponent.currentHp *= 21
       opponent.attack *= 4
       opponent.spAttack *= 4
-      opponent.defense *= 5
-      opponent.spDefense *= 5
+      opponent.defense *= 4.5
+      opponent.spDefense *= 4.5
       opponent.speed *= 2.75
     },
     moves: (self: Pokemon) => {
@@ -270,12 +270,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[5],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 26
-      opponent.currentHp *= 26
+      opponent.totalHp *= 25
+      opponent.currentHp *= 25
       opponent.attack *= 4
       opponent.spAttack *= 4
-      opponent.defense *= 5.75
-      opponent.spDefense *= 5.75
+      opponent.defense *= 5.25
+      opponent.spDefense *= 5.25
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
@@ -392,12 +392,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[7],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7
-      opponent.currentHp *= 7
+      opponent.totalHp *= 6
+      opponent.currentHp *= 6
       opponent.attack *= 2
       opponent.spAttack *= 2
-      opponent.defense *= 3.25
-      opponent.spDefense *= 3.25
+      opponent.defense *= 3
+      opponent.spDefense *= 3
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
@@ -447,12 +447,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[8],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 10
-      opponent.currentHp *= 10
+      opponent.totalHp *= 8
+      opponent.currentHp *= 8
       opponent.attack *= 3
       opponent.spAttack *= 3
-      opponent.defense *= 4.75
-      opponent.spDefense *= 4.75
+      opponent.defense *= 4.25
+      opponent.spDefense *= 4.25
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
@@ -508,12 +508,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[9],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 8.5
-      opponent.currentHp *= 8.5
+      opponent.totalHp *= 8
+      opponent.currentHp *= 8
       opponent.attack *= 3
       opponent.spAttack *= 3
-      opponent.defense *= 5
-      opponent.spDefense *= 5
+      opponent.defense *= 4.5
+      opponent.spDefense *= 4.5
       opponent.speed *= 2
     },
     moves: (self: Pokemon) => {
@@ -579,12 +579,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[10],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 8.25
-      opponent.currentHp *= 8.25
+      opponent.totalHp *= 7.5
+      opponent.currentHp *= 7.5
       opponent.attack *= 3
       opponent.spAttack *= 3
-      opponent.defense *= 2.5
-      opponent.spDefense *= 2.5
+      opponent.defense *= 2.25
+      opponent.spDefense *= 2.25
       opponent.speed *= 2
     },
     moves: (self: Pokemon) => {
@@ -803,7 +803,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     }
   }
 
-  if (species === 'null' && userId !== raid.host) {
+  if (species === 'null' /* && userId !== raid.host */) {
     if (raid.players![userId] === undefined || !raid.playerList.includes(userId)) {
       throw new Error('You are not in this raid. Sorry.')
     }
