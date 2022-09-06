@@ -820,13 +820,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 7 && // August (7)
-    legendaryDate.getUTCDate() <= 17 // August  17th
+  return legendaryDate.getUTCMonth() === 8 && // September (8)
+    legendaryDate.getUTCDate() <= 7 // September 7th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyVolcanion',
   badge: 'potw-721-shiny',
   boss: Potw(P.Volcanion, {shiny: true, var: 1}),
@@ -1223,6 +1223,89 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Craft 10,000 items.',
     count: 10_000,
     sprite: 'potw-item-originball',
+  }]
+}, {
+  badge: 'items-evolutions',
+  title: 'Evolutionary My Dear Watson',
+  condition: (r) => r.evolutions,
+  hints: [{
+    description: 'Evolve 72 Pokémon',
+    count: 72, // Kanto evos
+    sprite: 'potw-item-expcandyxs',
+  }, {
+    description: 'Evolve 115 Pokémon',
+    count: 115, // + Johto evos
+    sprite: 'potw-item-expcandys',
+  }, {
+    description: 'Evolve 175 Pokémon',
+    count: 175, // + Hoenn evos
+    sprite: 'potw-item-expcandym',
+  }, {
+    description: 'Evolve 231 Pokémon',
+    count: 231, // + Sinnoh evos
+    sprite: 'potw-item-expcandyl',
+  }, {
+    description: 'Evolve 305 Pokémon',
+    count: 305, // + Unova evos
+    sprite: 'potw-item-expcandyxl',
+  }, {
+    description: 'Evolve 340 Pokémon',
+    count: 340, // + Kalos evos
+    sprite: 'potw-item-rarecandy',
+  }]
+}, {
+  badge: 'items-forms',
+  title: 'Form & Function',
+  condition: (r) => r.forms,
+  hints: [{
+    description: 'Change the form for 15 Pokémon',
+    count: 15,
+    sprite: 'potw-172-spiky'
+  }, {
+    description: 'Change the form for 30 Pokémon',
+    count: 30,
+    sprite: 'potw-351-rainy'
+  }, {
+    description: 'Change the form for 60 Pokémon',
+    count: 60,
+    sprite: 'potw-423-westsea',
+  }, {
+    description: 'Change the form for 120 Pokémon',
+    count: 120,
+    sprite: 'potw-550-redstripe',
+  }, {
+    description: 'Change the form for 240 Pokémon',
+    count: 240,
+    sprite: 'potw-676-dandy',
+  }]
+}, {
+  badge: 'items-restorations',
+  title: 'Restore from Backup',
+  condition: (r) => r.restorations,
+  hints: [{
+    description: 'Restore 15 Pokémon',
+    count: 15,
+    sprite: 'potw-fossil-oldamber'
+  }, {
+    description: 'Restore 30 Pokémon',
+    count: 30,
+    sprite: 'potw-fossil-claw'
+  }, {
+    description: 'Restore 60 Pokémon',
+    count: 60,
+    sprite: 'potw-fossil-skull',
+  }, {
+    description: 'Restore 120 Pokémon',
+    count: 120,
+    sprite: 'potw-fossil-plume',
+  }, {
+    description: 'Restore 240 Pokémon',
+    count: 240,
+    sprite: 'potw-fossil-sail',
+  }, {
+    description: 'Restore 480 Pokémon',
+    count: 480,
+    sprite: 'potw-fossil-bird',
   }]
 }, {
   badge: 'teachers-pet',

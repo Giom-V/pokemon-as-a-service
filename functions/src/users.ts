@@ -324,6 +324,9 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
     friendSafari: user.friendSafari ?? '',
     itemsCrafted: user.itemsCrafted ?? 0,
     voyagesCompleted: user.voyagesCompleted ?? 0,
+    evolutions: user.evolutionCount ?? 0,
+    forms: user.formChangeCount ?? 0,
+    restorations: user.restorationCount ?? 0,
   }
   return questArgs
 }

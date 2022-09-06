@@ -131,6 +131,9 @@ export interface Requirements {
   friendSafari: string
   itemsCrafted: number
   voyagesCompleted: number
+  evolutions: number
+  forms: number
+  restorations: number
 }
 
 export interface Task {

@@ -35,7 +35,10 @@ export default async function getQuestArgs(user: Users.Doc, locations: LocationS
     moveTutors: user.moveTutors,
     friendSafari: user.friendSafari,
     itemsCrafted: user.itemsCrafted ?? 0,
-    voyagesCompleted: user.voyagesCompleted ?? 0, 
+    voyagesCompleted: user.voyagesCompleted ?? 0,
+    evolutions: user.evolutionCount ?? 0,
+    forms: user.formChangeCount ?? 0,
+    restorations: user.restorationCount ?? 0,
   }
   return questArgs
 }
