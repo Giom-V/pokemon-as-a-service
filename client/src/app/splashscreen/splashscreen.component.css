@@ -5,7 +5,7 @@
   width: 100vw;
   height: 100vh;
   /* background-color: var(--card-background-color); */
-  background: linear-gradient(0.25turn, var(--type-poison), var(--type-flying), var(--type-fighting));
+  background: linear-gradient(0.25turn, var(--type-grass), var(--type-electric), var(--type-grass));
   /* background-repeat: repeat; */
   /* background-image: url('/images/hexagon.png'); */
   font-size: 40pt;
@@ -42,9 +42,15 @@ img.small {
   left: 0;
   height: 48px;
   width: 100vw;
-  background-color: #2196F3;
-  /* background: linear-gradient(to right,
-     red 17%, orange 17% 33%, yellow 33% 50%, green 50% 67%, blue 67% 84%, purple 84% 100%); */
+  /* background-color: #2196F3; */
+  background: linear-gradient(to right,
+     var(--type-ground) 17%,
+     var(--type-fire) 17% 33%,
+     var(--type-grass) 33% 50%,
+     var(--type-grass) 50% 67%,
+     var(--type-fire) 67% 84%,
+     var(--type-ground) 84% 100%
+  );
 }
 
 h1 {
