@@ -52,3 +52,7 @@ mat-radio-button {
 td.right {
   padding-left: 200px;
 }
+
+dialog {
+  max-width: 40em;
+}

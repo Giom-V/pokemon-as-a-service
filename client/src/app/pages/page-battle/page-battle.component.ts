@@ -1,4 +1,4 @@
-import { AfterViewInit } from '@angular/core';
+import { AfterViewInit, ElementRef } from '@angular/core';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -13,6 +13,8 @@ import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Users, F } from '../../../../../shared/src/server-types';
+import { get } from '../../../../../shared/src/pokemon';
+import { battleRanking } from '../../../../../shared/src/prizes';
 
 interface LeaderboardUser {
   ldap: string
@@ -59,6 +61,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
   @ViewChild('leaderboardpage') paginator?: MatPaginator
   @ViewChild('battleui') battleUi?: BattlePlayersComponent
+  @ViewChild('tierprizes') tierPrizes?: ElementRef
   readonly tiers = BATTLE_TIERS
   readonly tierKeys: Tier[] = Object.keys(BATTLE_TIERS) as Tier[]
   readonly tierLength = this.tierKeys.length
@@ -71,6 +74,8 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   isPractice: boolean = false
 
   selectedTier: Tier = 'Traditional'
+  selectedTierLevel: number = -1
+  selectedTierPrizes: ItemId[] = []
 
   battleResult?: BattleResult
 
@@ -240,8 +245,19 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   selectPkmn() {
     this.pokemon.usePredicate((x) => {
       const badge = new Badge(x)
-      return this.tiers[this.selectedTier].eligible.includes(badge.toSimple())
+      const lookupId = badge.toLegacyString()
+      return get(lookupId).tiers?.includes(this.selectedTier)
     })
     this.pokemon.open()
+  }
+
+  openPrizes() {
+    this.selectedTierLevel = battleRanking(this.user.battleStadiumRecord[1])
+    this.selectedTierPrizes = this.tiers[this.selectedTier].prizes[this.selectedTierLevel].items
+    this.tierPrizes!.nativeElement.showModal()
+  }
+
+  close() {
+    this.tierPrizes!.nativeElement.close()
   }
 }

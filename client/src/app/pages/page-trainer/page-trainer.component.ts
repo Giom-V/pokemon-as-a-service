@@ -3,6 +3,7 @@ import { ElementRef } from '@angular/core';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
+import { battleRanking } from '../../../../../shared/src/prizes';
 import { Users, F } from '../../../../../shared/src/server-types';
 
 declare var window: any;
@@ -43,21 +44,8 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   }
 
   get battleLevel() {
-    if (!this.user || !this.user.battleStadiumRecord) return undefined
-
-    const winTier = (tier: number) => {
-      return 12 * (Math.pow(tier, 2) - tier + 6)
-    }
-    const w = this.user.battleStadiumRecord[1]
-    if (w < 6) return '1'
-    if (w < 24) return '2'
-    let tier = 0
-    while (true) {
-      if (w < winTier(tier)) {
-        return `${tier + 3}`
-      }
-      tier++
-    }
+    if (!this.user || !this.user.battleStadiumRecord) return 0
+    return battleRanking(this.user.battleStadiumRecord[1])
   }
 
   get raidRecord() {

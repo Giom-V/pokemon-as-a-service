@@ -126,6 +126,11 @@ export const TMS_XY: ItemId[] = [
   'tm-Dragon Ascent',
 ]
 
+export const TMS_SM: ItemId[] = [
+  'tm-Power Trip', 'tm-Liquidation', 'tm-Burn Up', 'tm-Solar Blade',
+  'tm-Zing Zap', 'tm-Phantom Force', 'tm-Dragon Hammer',
+]
+
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
@@ -162,6 +167,29 @@ export const TRS_BW: ItemId[] = [
 export const TRS_XY: ItemId[] = [
   'tr-Confide', 'tr-Venom Drench', 'tr-Electric Terrain', 'tr-Grassy Terrain',
   'tr-Misty Terrain', 'tr-Psychic Terrain', 'tr-Laser Focus',
+]
+
+export const TRS_SM: ItemId[] = [
+  'tr-Speed Swap', 'tr-Tearful Look', 'tr-Aurora Veil',
+]
+
+export const TMS_ALL: ItemId[] = [
+  ...TMS_RB, ...TMS_GS, ...TMS_RSE, ...TMS_DPPt, ...TMS_BW, ...TMS_XY,
+  // TODO Add Sun/Moon
+]
+
+export const TRS_ALL: ItemId[] = [
+  ...TRS_RB, ...TRS_GS, ...TRS_RSE, ...TRS_DPPt, ...TRS_BW, ...TRS_XY,
+  // TODO Add Sun/Moon
+]
+
+export const HOLD_ALL: ItemId[] = [
+  ...TYPE_GSC_HOLD, ...TYPE_DPPT_HOLD, ...TYPE_BW_HOLD, 'amuletcoin', 'quickclaw',
+]
+
+export const BERRY_ALL: ItemId[] = [
+  ...TYPE_GSC_BERRY, ...TYPE_GSC_BERRY_B, ...TYPE_RSE_BERRY, ...TYPE_PINCH_BERRY,
+  ...TYPE_TREASURE_BERRY, ...TYPE_ELEMENTAL_BERRY,
 ]
 
 /**
@@ -244,14 +272,57 @@ export const APRICORNS: ItemId[] = [
   'whiteapricorn', 'blackapricorn', 'pinkapricorn',
 ]
 
+export const CRAFTING_MATERIALS: ItemId[] = [
+  'apricorn', 'ironchunk', 'tumblestone', 'skytumblestone', 'blacktumblestone',
+  'hopo', // Just stick that in here
+]
+
+export const PLATES: ItemId[] = [
+  'splashplate', 'zapplate', 'pixieplate', 'fistplate', 'flameplate', 'stoneplate',
+  'earthplate', 'insectplate', 'dracoplate', 'icicleplate', 'ironplate', 'skyplate',
+  'spookyplate', 'toxicplate', 'meadowplate', 'dreadplate', 'mindplate',
+]
+
 /**
  * Pattern:
  *   Wins = Wins(T-1) + X
  *   where X = X(T-1) + 24
+ *
+ * Using this formula, we can calculate prize tiers starting with 0 -> 72
+ * | Tier | Total Wins |
+ * | ---- | ---------- |
+ * |    1 |         72 |
+ * |    2 |         96 |
+ * |    3 |        144 |
+ * |    4 |        216 |
+ * |    5 |        312 |
+ * |    6 |        432 |
+ * |    7 |        576 |
+ * |    8 |        744 |
+ * |    9 |        936 |
+ * |   10 |       1152 |
+ *
  * @param tier The current prize tier the player is at
  * @returns The number of battles to reach this tier
  * @see https://docs.google.com/spreadsheets/d/1sq3WUxgAUupwLsM_0rSCwi8xN1Q6lrH3By-1nTFYUOU/edit?resourcekey=0-3zN2s_RGiJCKS6BxYkYWqg
  */
 export function winTier(tier: number): number {
   return 12 * (Math.pow(tier, 2) - tier + 6)
+}
+
+export function battleRanking(wins: number): number {
+  const winTier = (tier: number) => {
+    return 12 * (Math.pow(tier, 2) - tier + 6)
+  }
+  if (wins < 6) return 0
+  if (wins < 24) return 1
+  if (wins < 72) return 2
+  let tier = 0
+  // eslint-disable-next-line no-constant-condition
+  while (true) {
+    if (wins < winTier(tier)) {
+      return tier + 2
+    }
+    tier++
+  }
 }

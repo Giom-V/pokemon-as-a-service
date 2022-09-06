@@ -28,7 +28,8 @@
   <br><br>
   <p>
     For {{selectedTier}}, select {{tiers[selectedTier].rules.slots}} Pokémon.
-
+    <br>
+    Only certain Pokémon are eligible.
     <span *ngIf="tiers[selectedTier].rules.mega">
       <br>Mega evolutions are allowed.
     </span>
@@ -38,7 +39,10 @@
     <span *ngIf="tiers[selectedTier].rules.maxWins">
       <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} wins.
     </span>
+    <br>
+    <!-- <button mat-button (click)="openPrizes()">View Prizes</button> -->
   </p>
+  <br>
   <button mat-button (click)="selectPkmn()">Select Pokémon</button>
   <button mat-button raised (click)="openItems()">Select Item</button>
   <dialog-items #items [max]="maxItems"></dialog-items>
@@ -146,3 +150,15 @@
 </collapsible-card>
 
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>
+
+<dialog #tierprizes>
+  <h1>Your Record: {{battleStadiumRecord}}</h1>
+  You are at rank {{this.selectedTierLevel}} in {{this.tiers[this.selectedTier].label}}.
+  <br><br>
+  You may win one of these prizes:
+  <br>
+  <sprite-item *ngFor="let item of this.selectedTierPrizes" item="{{item}}">
+  </sprite-item>
+  <br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>
