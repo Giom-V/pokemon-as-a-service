@@ -3087,6 +3087,7 @@ export const Movepool: Movepool = {
   'Follow Me': {
     name: 'Follow Me', type: 'Normal',
     accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Self',
+    attackKey: 'attack', defenseKey: 'defense',
     flavor: 'Makes self the center of attention with a distracting motion.',
     onAfterMove: ({caster, prefix, field}) => {
       field[prefix].target = caster
@@ -5994,6 +5995,7 @@ export const Movepool: Movepool = {
   },
   'Rage Powder': {
     name: 'Rage Powder', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Self',
     flavor: 'Makes self the center of attention with annoying pollen.',
     onAfterMove: ({caster, prefix, field}) => {
