@@ -1878,8 +1878,8 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   title: 'Channeler',
   condition: L.countType('Ghost'),
   hints: [{
-    description: 'Catch 100 Ghost-type Pokémon.',
-    count: 100,
+    description: 'Catch 108 Ghost-type Pokémon.',
+    count: 108,
     sprite: 'type-ghost',
   }, {
     description: 'Catch 250 Ghost-type Pokémon.',

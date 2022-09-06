@@ -192,6 +192,8 @@ export type BattleItemId =
   'grassyseed' |
   'mistyseed' |
   'psychicseed' |
+  'terrainextender' |
+  'protectivepads' |
   'redorb' |
   'blueorb' |
   'venusaurite' |
@@ -315,6 +317,7 @@ export type TmTrId =
   'tm-Giga Impact' |
   'tm-Power Trip' |
   'tm-Liquidation' |
+  'tm-Burn Up' |
   'tm-Solar Blade' |
   'tm-Zing Zap' |
   'tm-Phantom Force' |

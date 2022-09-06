@@ -89,6 +89,7 @@ const commonWeeds: ItemId[] = [
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
   'powerherb', 'whiteherb', 'mentalherb', 'luminousmoss', 'bigroot',
+  'electricseed', 'grassyseed', 'psychicseed', 'mistyseed',
 ]
 
 /**
@@ -96,7 +97,6 @@ const commonWeeds: ItemId[] = [
  */
 const rareWeeds: ItemId[] = [
   ...FOSSILS,
-  'electricseed', 'grassyseed', 'psychicseed', 'mistyseed',
   /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
 ]
 
