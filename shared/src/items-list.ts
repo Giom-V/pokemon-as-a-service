@@ -84,7 +84,7 @@ export interface Souvenir extends Item {
 }
 
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
-  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone' | 'fossil'
+  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone' | 'zcrystal' | 'fossil'
 
 const HELD_TYPE_ITEM = (label: string, type: Type, buy = 12): Item => {
   return {
@@ -643,7 +643,7 @@ const ITEMS_OTHER = {
     functional: true,
   },
   icestone: {
-    label: 'Dawn Stone',
+    label: 'Ice Stone',
     category: 'items',
     description: 'A stone cold to the touch. It has a bone-chilling effect on certain Pokémon.',
     buy: 0, sell: 6,
@@ -1788,40 +1788,40 @@ const ITEMS_BATTLE = {
     buy: 0, sell: 2,
     battle: true, daycare: false,
   },
-  // terrainextender: {
-  //   label: 'Terrain Extender', category: 'battle',
-  //   description: "An aerosol can. I don't know what's in it, but Terrain moves will last longer.",
-  //   buy: 0, sell: 5,
-  //   battle: true, daycare: false,
-  // },
+  terrainextender: {
+    label: 'Terrain Extender', category: 'battle',
+    description: "An aerosol can. I don't know what's in it, but Terrain moves will last longer.",
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
   // bottlecapatk: {
   //   label: 'ATK Bottle Cap', category: 'battle',
   //   description: "A plastic cap from a bottle. It will boost a Pokémon's attack during a single battle.",
-  //   buy: 0, sell: 5,
+  //   buy: 0, sell: 7,
   //   battle: true, daycare: false,
   // },
   // bottlecapdef: {
   //   label: 'DEF Bottle Cap', category: 'battle',
   //   description: "A plastic cap from a bottle. It will boost a Pokémon's defense during a single battle.",
-  //   buy: 0, sell: 5,
+  //   buy: 0, sell: 7,
   //   battle: true, daycare: false,
   // },
   // bottlecapspa: {
   //   label: 'SpAtk Bottle Cap', category: 'battle',
   //   description: "A plastic cap from a bottle. It will boost a Pokémon's special attack during a single battle.",
-  //   buy: 0, sell: 5,
+  //   buy: 0, sell: 7,
   //   battle: true, daycare: false,
   // },
   // bottlecapspd: {
   //   label: 'SpDef Bottle Cap', category: 'battle',
   //   description: "A plastic cap from a bottle. It will boost a Pokémon's special defense during a single battle.",
-  //   buy: 0, sell: 5,
+  //   buy: 0, sell: 7,
   //   battle: true, daycare: false,
   // },
   // bottlecapspe: {
   //   label: 'SPE Bottle Cap', category: 'battle',
   //   description: "A plastic cap from a bottle. It will boost a Pokémon's speed during a single battle.",
-  //   buy: 0, sell: 5,
+  //   buy: 0, sell: 7,
   //   battle: true, daycare: false,
   // },
   // bottlecapgold: {
@@ -1830,12 +1830,12 @@ const ITEMS_BATTLE = {
   //   buy: 0, sell: 15,
   //   battle: true, daycare: false,
   // },
-  // protectivepads: {
-  //   label: 'Protective Pads', category: 'battle',
-  //   description: "Padded uniform for a Pokémon's safety. It prevents it from making direct contact during battle.",
-  //   buy: 0, sell: 8,
-  //   battle: true, daycare: false,
-  // },
+  protectivepads: {
+    label: 'Protective Pads', category: 'battle',
+    description: "Padded uniform for a Pokémon's safety. It prevents it from making direct contact during battle.",
+    buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
 }
 
 /**
@@ -2089,7 +2089,6 @@ const ITEMS_TMS = {
   [TX('tm', 'Giga Impact')]: genTm(70, 'Giga Impact', {
     buy: 0, sell: 15,
   }),
-  // Placeholder for Gen 7
   [TX('tm', 'Power Trip')]: genTm(71, 'Power Trip', {
     buy: 0, sell: 20,
   }),
@@ -2841,6 +2840,28 @@ const ITEMS_MEGA = {
 
 export type MegaStoneId = keyof typeof ITEMS_MEGA;
 
+function genZCrystal(label: string, type: Type): Item {
+  return {
+    battle: true, daycare: false,
+    category: 'zcrystal', buy: 0, sell: 1, // Don't want these to be sold, but you may end up with many.
+    label,
+    description: `A Z-Crystal to be held by your Pokémon. It powers up a ${type}-type to great effect.`
+  }
+}
+
+function genSpecialZCrystal(label: string, holder: string): Item {
+  return {
+    battle: true, daycare: false,
+    category: 'zcrystal', buy: 0, sell: 3,
+    label,
+    description: `A Z-Crystal to be held by ${holder}. It powers up a move to devastating effect.`
+  }
+}
+
+const ITEMS_ZCRYSTAL = {
+
+}
+
 function Fossil(label: string, description = 'A fossil.'): Item {
   return {
     battle: false, daycare: false,
@@ -2875,12 +2896,10 @@ export const ITEMS = {
   ...ITEMS_TRS,
   ...ITEMS_KEY,
   ...ITEMS_MEGA,
+  ...ITEMS_ZCRYSTAL,
   ...ITEMS_FOSSILS,
 };
 
-// export type ItemId = keyof typeof ITEMS
-// export type TmTrId = (keyof typeof ITEMS_TMS)
-// export type ItemId = keyof typeof ITEMS | (keyof typeof ITEMS_TMS) | (keyof typeof ITEMS_TRS)
 /** A representation of every item. However, TMs and TRs while spelled correctly are overrepresented. */
 export type ItemId = keyof typeof ITEMS | `tm-${MoveId}` | `tr-${MoveId}`
 
