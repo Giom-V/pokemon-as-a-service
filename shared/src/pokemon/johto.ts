@@ -1328,6 +1328,7 @@ export const johtoBuilder = {
       ['Double-Edge', 'Grass Whistle'],
       ['Solar Beam', 'Sludge Bomb', 'Sunny Day'],
       ['Seed Bomb', 'Earth Power', 'Flower Shield'],
+      ['Petal Blizzard', 'Uproar', 'Morning Sun']
     ],
     "spAttack": 30,
     "spDefense": 30,
@@ -1364,7 +1365,8 @@ export const johtoBuilder = {
     novelMoves: [[],
       ['Earth Power', 'Grass Whistle'],
       ['Solar Beam', 'Sludge Bomb', 'Sunny Day'],
-      ['Seed Bomb', 'Earth Power', 'Flower Shield']
+      ['Seed Bomb', 'Earth Power', 'Flower Shield'],
+      ['Petal Blizzard', 'Hyper Voice', 'Morning Sun']
     ],
     "speed": 30,
     "eggBase": "potw-191",

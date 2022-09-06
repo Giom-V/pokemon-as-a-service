@@ -2101,6 +2101,7 @@ export const unovaBuilder = {
       ['Nature Power', 'High Jump Kick', 'Leech Seed'],
       ['Feint Attack', 'Camouflage'],
       ['Seed Bomb', 'Wild Charge', 'Grass Whistle'],
+      ['Cut', 'Stomping Tantrum', 'Aromatherapy'],
     ],
   }),
   'potw-586': ensurePkmnBuilder({
@@ -2123,6 +2124,7 @@ export const unovaBuilder = {
       ['Nature Power', 'Megahorn', 'Leech Seed'],
       ['Double Kick', 'Camouflage'],
       ['Seed Bomb', 'Wild Charge', 'Grass Whistle'],
+      ['Cut', 'Stomping Tantrum', 'Aromatherapy'],
     ],
   }),
   'potw-587': ensurePkmnBuilder({
