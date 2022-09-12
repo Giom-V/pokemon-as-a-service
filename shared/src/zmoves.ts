@@ -1,3 +1,4 @@
+import { Potw } from "./badge2"
 import { BadgeId, Type } from "./pokemon/types"
 import { MoveId } from "./type-move-meta"
 import * as P from './type-pokemon'
@@ -8,25 +9,25 @@ import * as P from './type-pokemon'
  * @param power Original move power
  */
 export const zMovePower = (power: number) => {
-  if (power > 0 && power <= 55) {
+  if (power > 0 && power <= 0.55) {
     return 100
-  } else if (power <= 65) {
+  } else if (power <= 0.65) {
     return 120
-  } else if (power <= 75) {
+  } else if (power <= 0.75) {
     return 140
-  } else if (power <= 85) {
+  } else if (power <= 0.85) {
     return 160
-  } else if (power <= 95) {
+  } else if (power <= 1) {
     return 175
-  } else if (power <= 100) {
+  } else if (power <= 1.2) {
     return 180
-  } else if (power <= 110) {
+  } else if (power <= 1.3) {
     return 185
-  } else if (power <= 125) {
+  } else if (power <= 1.45) {
     return 190
-  } else if (power <= 130) {
+  } else if (power <= 1.5) {
     return 195
-  } else if (power > 130) {
+  } else if (power > 1.5) {
     return 200
   }
   return 0 // No damage
@@ -65,7 +66,7 @@ export const zMoveMapping: Record<Type, MoveId> = {
 export const specialZMoveMapping: Partial<Record<MoveId, {holder: BadgeId[], original: MoveId}>> = {
   'Catastropika': {holder: [P.Pikachu], original: 'Volt Tackle'},
   '10_000_000 Volt Thunderbolt': {holder: [P.Pikachu], original: 'Thunderbolt'},
-  'Stoked Sparksurfer': {holder: [P.Raichu], original: 'Thunderbolt'},
+  'Stoked Sparksurfer': {holder: [Potw(P.Raichu, {form: 'alolan'})], original: 'Thunderbolt'},
   // 'Extreme Evoboost': {holder: P.Eevee, original: 'Last Resort'},
   'Pulverizing Pancake': {holder: [P.Snorlax], original: 'Giga Impact'},
   'Genesis Supernova': {holder: [P.Mew], original: 'Psychic'},

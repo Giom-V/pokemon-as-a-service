@@ -227,12 +227,12 @@ export function simpleZCrystal(type: Type): Item {
       } else {
         const zMoveLookup = zMoveMapping[type]
         const zMovepool = {...Movepool[zMoveLookup]}
-        zMovepool.power = zMovePower(zMovepool.power)
+        zMovepool.power = zMovePower(Movepool[hasValidMove].power)
         // Add to the first slot of the Pokemon's move.
         // It'll activate if possible
         caster.move.unshift(zMoveLookup)
         caster.movepool.unshift(zMovepool)
-        return new Log().add(`${caster.species} added ${zMovepool.name} to its moveset`)
+        return new Log().add(`From move ${hasValidMove} (BP ${Movepool[hasValidMove].power})`).add(`${caster.species} added ${zMovepool.name} to its moveset`)
       }
     }
   }
@@ -250,8 +250,9 @@ export function complexZCrystal(zLookup: MoveId): Item {
       if (entry === undefined) {
         return new Log().add(`${caster.species}'s Z-Crystal has no logic. This is a bug.`)
       }
-      // FIXME: How will this handle standard v Alolan Raichu?
+      // How will this handle standard v Alolan Raichu?
       if (entry.holder.filter(x => x === caster.badge).length === 0) {
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
       }
       const hasValidMove = (() => {
         for (let i = 0; i < caster.move.length; i++) {
@@ -1694,6 +1695,10 @@ export const Inventory: Inventory = {
   },
   // Actually terrains are always set, so this doesn't do anything...
   terrainextender: {},
+  zbuginium: simpleZCrystal('Bug'),
+  zdarkinium: simpleZCrystal('Dark'),
+  zdecidium: complexZCrystal('Sinister Arrow Raid'),
+  zaloraichium: complexZCrystal('Stoked Sparksurfer'),
 }
 
 // Add in all TM/TRs

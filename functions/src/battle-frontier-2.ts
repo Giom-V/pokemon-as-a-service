@@ -93,8 +93,14 @@ export function attack(params: AttackParams): Log {
   const {caster, move, field, prefix, casters, targets} = params
   const targetPrefix = invPrefix(prefix)
   // For moves like Rage Powder, alter target after move selection or go with default
-  const target = params.target
-  // const target = params.field[targetPrefix]?.target ?? params.target
+  const target = (() => {
+    const selected = params.field.sides[targetPrefix].target
+    // If selection is fainted, or undefined, revert to default
+    if (selected && !selected.fainted && selected.currentHp > 0) {
+      return selected
+    }
+    return params.target
+  })()
   const log = new Log()
   if (caster.currentHp <= 0) return log.debug('Caster fainted') // Pokémon fainted. Exit now.
   if (move === undefined) return log.debug('Move is undefined') // No move is used. Exit now.
@@ -361,9 +367,9 @@ export function attack(params: AttackParams): Log {
       }
       moveInput.damage = adjustedDmg
   
-      // TODO: Will this be a problem for certain ally moves?
+      // Will this be a problem for certain ally moves?
       log.push(move.onAfterMove?.(moveInput))
-      // TODO: Will this be a problem for certain ally moves?
+      // Will this be a problem for certain ally moves?
       if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
         log.push(casterItem.onAfterCasterMove(moveInput, caster.heldItemConsumed, adjustedDmg))
       }

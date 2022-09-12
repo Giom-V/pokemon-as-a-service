@@ -59,26 +59,32 @@ export const zMove = (move: Partial<Move>): Move => {
   if (move.aoe === undefined) {
     move.aoe = 'Single Opponent'
   }
+  const mOBM = move.onBeforeMove
+  const mOAM = move.onAfterMove
   move.onBeforeMove = (inp) => {
     const log = new Log()
-    log.add(`The player's Z-Crystal is shining brightly.`)
-    log.push(move.onBeforeMove?.(inp))
+    log.add(`The player's Z-Ring is shining brightly.`)
+      .add(`${inp.caster.species} is doing a dance!`)
+    log.push(mOBM?.(inp))
     if (getCondition(inp.target, 'Protect')) {
       // Break through Protect
       removeCondition(inp.target, 'Protect')
+      log.add(`${inp.target.species} was only partially protected`)
       inp.move.power /= 4 // Reduce power to 25% of original
     }
     return log
   }
   move.onAfterMove = (inp) => {
     const log = new Log()
-    log.push(move.onAfterMove?.(inp))
+    log.push(mOAM?.(inp))
+    log.debug('The Z-Move to be used up: ' + inp.caster.move)
     inp.caster.move.splice(0, 1)
     inp.caster.movepool.splice(0, 1)
     inp.caster.heldItemConsumed = true
     if (move.zMoveFx) {
       log.push(ZMoveEffects[move.zMoveFx](inp))
     }
+    log.debug('The Z-Move was used up: ' + inp.caster.move)
     return log
   }
   return move as Move
@@ -107,19 +113,19 @@ const ZMoveEffects = {
     `${inp.caster.species} became focused.`)),
   ResetStat: assert<ZMoveFx>((inp) => {
     inp.caster.statBuffs = {
-      accuracy: 0,
-      attack: 0,
-      defense: 0,
-      evasiveness: 0,
-      spAttack: 0,
-      spDefense: 0,
-      speed: 0,
+      accuracy: Math.max(inp.caster.statBuffs.accuracy, 0),
+      attack: Math.max(inp.caster.statBuffs.attack, 0),
+      defense: Math.max(inp.caster.statBuffs.defense, 0),
+      evasiveness: Math.max(inp.caster.statBuffs.evasiveness, 0),
+      spAttack: Math.max(inp.caster.statBuffs.spAttack, 0),
+      spDefense: Math.max(inp.caster.statBuffs.spDefense, 0),
+      speed: Math.max(inp.caster.statBuffs.speed, 0),
     }
-    return new Log().add(`${inp.caster.species} reset their stat changes`)
+    return new Log().add(`${inp.caster.species} reset their stat drops`)
   }),
   Heal: assert<ZMoveFx>((inp) => logHeal(inp.caster, inp.caster.totalHp / 2)),
   Spotlight: assert<ZMoveFx>((inp) => {
-    inp.field[inp.prefix].target = inp.caster
+    inp.field.sides[inp.prefix].target = inp.caster
     return new Log().add(`${inp.caster.species} became the center of attention`)
   })
 }
@@ -3090,7 +3096,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     flavor: 'Makes self the center of attention with a distracting motion.',
     onAfterMove: ({caster, prefix, field}) => {
-      field[prefix].target = caster
+      field.sides[prefix].target = caster
       return new Log().add(`${caster.species} became the center of attention`)
     }
   },
@@ -4763,7 +4769,8 @@ export const Movepool: Movepool = {
     onBeforeMove: (input) => {
       const {caster, move} = input
       const log = new Log()
-      const newMove = randomItem(Object.values(Movepool)) as Move
+      // Cut out Z-Moves, OHKO moves
+      const newMove = randomItem(Object.values(Movepool).filter(x => x.power <= 100)) as Move
       Object.assign(move, newMove)
       log.add(`${caster.species} wagged its fingers`)
       if (newMove.onGetType) {
@@ -5999,7 +6006,7 @@ export const Movepool: Movepool = {
     accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Self',
     flavor: 'Makes self the center of attention with annoying pollen.',
     onAfterMove: ({caster, prefix, field}) => {
-      field[prefix].target = caster
+      field.sides[prefix].target = caster
       return new Log().add(`${caster.species} became the center of attention`)
     }
   },
@@ -7349,8 +7356,8 @@ export const Movepool: Movepool = {
     flavor: 'Makes target the center of attention with a dazzling light.',
     onBeforeMove: noop,
     onAfterMove: ({target, targetPrefix, field}) => {
-      field[targetPrefix].target = target
-      return new Log().add(`${target.species} became the center of attention`)
+      field.sides[targetPrefix].target = target
+      return new Log().add(`${targetPrefix} ${target.species} became the center of attention`)
     }
   },
   'Steam Eruption': {

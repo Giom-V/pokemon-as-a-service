@@ -123,7 +123,34 @@ const CUBONE: Pokemon = {
 }
 
 const TYRANITAR: Pokemon = {
-  species: 'Tyanitar',
+  species: 'Tyranitar',
+  badge: 'potw-248',
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: ['Stone Edge', 'Feint Attack'],
+  movepool: [Movepool['Stone Edge'], Movepool['Feint Attack']],
+  fainted: false,
+  type1: 'Dark', type2: 'Rock',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  moves: {lastMove: undefined},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
+  },
+}
+
+
+const TYRANITAR_V1: Pokemon = {
+  species: 'Tyranitar',
   badge: 'potw-248',
   pokedex: '', moveTMs: [],
   currentHp: 100,
@@ -158,6 +185,85 @@ const DRAGONITE: Pokemon = {
   movepool: [Movepool.Tackle],
   fainted: false,
   type1: 'Dragon', type2: 'Flying',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  moves: {lastMove: undefined},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
+  },
+}
+
+
+const K_RAICHU: Pokemon = {
+  species: 'Raichu',
+  badge: 'potw-026',
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: ['Thunderbolt'],
+  movepool: [Movepool['Thunderbolt']],
+  fainted: false,
+  type1: 'Electric', type2: 'Psychic',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  moves: {lastMove: undefined},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
+  },
+}
+
+const A_RAICHU_V1: Pokemon = {
+  species: 'Raichu',
+  badge: 'potw-026-alolan',
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: ['Thunderbolt', 'Psychic', 'Nasty Plot'],
+  movepool: [Movepool['Thunderbolt'], Movepool['Psychic'], Movepool['Nasty Plot']],
+  fainted: false,
+  type1: 'Electric', type2: 'Psychic',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  moves: {lastMove: undefined},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
+  },
+}
+
+const A_RAICHU_V4: Pokemon = {
+  species: 'Raichu',
+  badge: 'potw-026-alolan',
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: ['Discharge', 'Psychic', 'Nasty Plot'],
+  movepool: [Movepool['Discharge'], Movepool['Psychic'], Movepool['Nasty Plot']],
+  fainted: false,
+  type1: 'Electric', type2: 'Psychic',
   hp: 1,
   attack: 1,
   defense: 1,
@@ -1142,14 +1248,14 @@ test('Gengarite fails on non-Gengar', t => {
 })
 
 test('Move selection', t => {
-  const tyranitar = {...TYRANITAR}
+  const tyranitar = {...TYRANITAR_V1}
   const dragonite = {...DRAGONITE}
   const {move} = moveSelection(tyranitar, [tyranitar], [dragonite], 'PRIMARY', 'Your', 0, 0, FIELD_BAY)
   t.is(move.name, 'Ice Fang')
 })
 
 test('Snowball', t => {
-  const tyranitar = {...TYRANITAR}
+  const tyranitar = {...TYRANITAR_V1}
   const dragonite = {...DRAGONITE}
   dragonite.heldItemKey = 'snowball'
   dragonite.heldItem = Inventory.snowball
@@ -1164,7 +1270,209 @@ test('Snowball', t => {
   t.true(dragonite.heldItemConsumed)
 })
 
-// FIXME: Cannot implement this yet.
-test.skip('Z-Crystal activations', t => {
+test('Simple Z-Crystal activations', t => {
+  const tyranitar = {...TYRANITAR} // Base form
+  // Bug Crystal shouldn't work
+  tyranitar.heldItemKey = 'zbuginium'
+  tyranitar.heldItem = Inventory.zbuginium
+  t.deepEqual(tyranitar.move, ['Stone Edge', 'Feint Attack'], 'Confirm initial moves')
+
+  const bugLog = tyranitar.heldItem!.onBattleStart!(tyranitar, tyranitar, false)
+  t.true(bugLog.msg.includes("Tyranitar's Z-Crystal failed to activate"), 'Tyranitar should not have a Bug Z-Move')
+
+  // Dark Crystal
+  tyranitar.heldItemKey = 'zdarkinium'
+  tyranitar.heldItem = Inventory.zdarkinium
+  const darkLog = tyranitar.heldItem!.onBattleStart!(tyranitar, tyranitar, false)
+  t.true(darkLog.msg.includes('Tyranitar added Black Hole Eclipse to its moveset'))
+  t.deepEqual(tyranitar.move, ['Black Hole Eclipse', 'Stone Edge', 'Feint Attack'], 'Move should be in first slot')
+  t.is(tyranitar.movepool[0].name, 'Black Hole Eclipse')
+  t.is(tyranitar.movepool[0].power, 160, `Black Hole power is ${tyranitar.movepool[0].power}//${Movepool['Feint Attack'].power}`)
+
+  // Tyranitar & Raichu crystal
+  tyranitar.heldItemKey = 'zaloraichium'
+  tyranitar.heldItem = Inventory.zaloraichium
+  const tyraichuLog = tyranitar.heldItem!.onBattleStart!(tyranitar, tyranitar, false)
+  t.true(tyraichuLog.msg.includes("Tyranitar's Z-Crystal failed to activate"), 'Tyranitar is not Alolan Raichu')
+})
+
+test('Raichu Z-Crystal activations', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const aRaichu4 = {...A_RAICHU_V4}
+  const kRaichu = {...K_RAICHU}
+  
+  // Z-<Support>
+  aRaichu1.heldItemKey = 'zdarkinium'
+  aRaichu1.heldItem = Inventory.zdarkinium
+  const darkLog = aRaichu1.heldItem!.onBattleStart!(aRaichu1, aRaichu1, false)
+  t.true(darkLog.msg.includes("Raichu added Z-Nasty Plot to its moveset"))
+  t.deepEqual(aRaichu1.move, ['Nasty Plot', 'Thunderbolt', 'Psychic', 'Nasty Plot'])
+  t.is(aRaichu1.movepool[0].name, 'Z-Nasty Plot') // Nasty Plot maps to Z-Nasty Plot internally as `Z-NP` isn't a valid key.
+
+  // A-Raichu & Raichu Crystal
+  aRaichu1.heldItemKey = 'zaloraichium'
+  aRaichu1.heldItem = Inventory.zaloraichium
+  const zRaiLog = aRaichu1.heldItem!.onBattleStart!(aRaichu1, aRaichu1, false)
+  t.log(aRaichu1, zRaiLog)
+  t.true(zRaiLog.msg.includes("Raichu added Stoked Sparksurfer to its moveset"))
+  // Whoops we have the previous Z-move in there too. Doesn't make a big difference for this test though.
+  t.deepEqual(aRaichu1.move, ['Stoked Sparksurfer', 'Nasty Plot', 'Thunderbolt', 'Psychic', 'Nasty Plot'])
+  t.is(aRaichu1.movepool[0].name, 'Stoked Sparksurfer')
+
+  // TODO: A-Raichu4 & Raichu Crystal
+  aRaichu4.heldItemKey = 'zaloraichium'
+  aRaichu4.heldItem = Inventory.zaloraichium
+  const zRai4Log = aRaichu4.heldItem!.onBattleStart!(aRaichu4, aRaichu4, false)
+  t.true(zRai4Log.msg.includes("Raichu's Z-Crystal failed to activate"))
+  t.deepEqual(aRaichu4.move, ['Discharge', 'Psychic', 'Nasty Plot'])
+
+  // TODO: K-Raichu & Raichu Crystal
+  kRaichu.heldItemKey = 'zaloraichium'
+  kRaichu.heldItem = Inventory.zaloraichium
+  const zKRaiLog = kRaichu.heldItem!.onBattleStart!(kRaichu, kRaichu, false)
+  t.true(zKRaiLog.msg.includes("Raichu's Z-Crystal failed to activate"))
+  t.deepEqual(kRaichu.move, ['Thunderbolt'])
+})
+
+test('Damaging Z-Moves', t => {
+  const tyranitar = {...TYRANITAR} // Base form
+  tyranitar.move = ['Stone Edge', 'Feint Attack']
+  const dragonite = {...DRAGONITE}
+  // Dark Crystal
+  tyranitar.heldItemKey = 'zdarkinium'
+  tyranitar.heldItem = Inventory.zdarkinium
+  tyranitar.heldItem!.onBattleStart!(tyranitar, tyranitar, false)
+
+  t.deepEqual(tyranitar.move, ['Black Hole Eclipse', 'Stone Edge', 'Feint Attack'], 'Move should be in first slot')
+  const log = attack({
+    caster: tyranitar, casters: [tyranitar],
+    target: dragonite, targets: [dragonite],
+    move: Movepool['Black Hole Eclipse'], field: FIELD_BAY, prefix: 'Your',
+  })
+  t.true(log.msg.includes(`The player's Z-Ring is shining brightly.`))
+  t.true(log.msg.includes(`Tyranitar is doing a dance!`))
+  t.true(log.msg.includes(`Your Tyranitar used Black Hole Eclipse`))
+  t.is(dragonite.currentHp, 0, 'Assume damage is done and is KO')
+  t.deepEqual(tyranitar.move, ['Stone Edge', 'Feint Attack'], 'Z-Move should be removed after')
+
+  // Reset
+  dragonite.currentHp = 50
+  dragonite.fainted = false
+  const log2 = attack({
+    caster: tyranitar, casters: [tyranitar],
+    target: dragonite, targets: [dragonite],
+    move: Movepool['Stoked Sparksurfer'], field: FIELD_BAY, prefix: 'Your',
+  })
+  t.true(log2.msg.includes('Your Tyranitar used Stoked Sparksurfer'))
+  t.true(log2.msg.includes('Dragonite became paralyzed! It may be unable to move.'))
+  t.true(log2.msg.includes('Dragonite fainted!'))
+})
+
+test('Support Z-Moves', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  aRaichu1.move = ['Thunderbolt', 'Psychic', 'Nasty Plot']
+  aRaichu1.heldItemKey = 'zdarkinium'
+  aRaichu1.heldItem = Inventory.zdarkinium
+  aRaichu1.heldItem!.onBattleStart!(aRaichu1, aRaichu1, false)
+  aRaichu1.statBuffs = {
+    accuracy: 1, evasiveness: 0,
+    attack: -1, defense: -2,
+    spAttack: 0, spDefense: 2,
+    speed: 3,
+  }
+  t.is(aRaichu1.movepool[0].name, 'Z-Nasty Plot') // Nasty Plot maps to Z-Nasty Plot internally as `Z-NP` isn't a valid key.
+  const dragonite = {...DRAGONITE}
+
+  // Use our modified Z-Nasty Plot
+  const log = attack({
+    caster: aRaichu1, casters: [aRaichu1],
+    target: dragonite, targets: [dragonite],
+    move: aRaichu1.movepool[0], field: FIELD_BAY, prefix: 'Your',
+  })
+  t.true(log.msg.includes('Your Raichu used Z-Nasty Plot'))
+  t.true(log.msg.includes('Raichu reset their stat drops'))
+  t.deepEqual(aRaichu1.statBuffs, {
+    accuracy: 1, evasiveness: 0,
+    attack: 0, defense: 0,
+    spAttack: 2, spDefense: 2,
+    speed: 3,
+  })
+})
+
+test('Custom targeting - Follow Me, Spotlight, etc.', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const dragonite = {...DRAGONITE}
   const tyranitar = {...TYRANITAR}
+
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sunny,
+    trickRoom: 0,
+    mudSport: 0,
+    locationTerrain: 'Bay',
+    wonderRoom: 0,
+    magicRoom: 0,
+    ions: false,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+        firefield: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        marsh: 0,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
+        rainbow: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+        firefield: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        marsh: 0,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
+        rainbow: 0,
+      },
+    },
+  }
+
+  // Spotlight is used on Tyranitar
+  const log = attack({
+    caster: aRaichu1, casters: [aRaichu1],
+    target: tyranitar, targets: [dragonite, tyranitar],
+    move: Movepool.Spotlight, field, prefix: 'Your',
+  })
+  t.true(log.msg.includes('Opposing Tyranitar became the center of attention'))
+  t.log(log.msg)
+  t.truthy(field.sides.Opposing.target) // Is not undefined
+  t.is(field.sides.Opposing.target?.species, 'Tyranitar')
+  // Canonically the target is Dragonite
+  log.push(attack({
+    caster: aRaichu1, casters: [aRaichu1],
+    target: dragonite, targets: [dragonite, tyranitar],
+    move: Movepool.Thunderbolt, field, prefix: 'Your',
+  }))
+  t.is(dragonite.currentHp, dragonite.totalHp, 'Dragonite should be fine')
+  t.not(tyranitar.currentHp, tyranitar.totalHp, 'Tyranitar should have taken damage')
+  t.log(log.msg)
+
+  // This needs to reset once Tyrantar faints
+  tyranitar.currentHp = 0
+  tyranitar.fainted = true
+  log.push(attack({
+    caster: aRaichu1, casters: [aRaichu1],
+    target: dragonite, targets: [dragonite, tyranitar],
+    move: Movepool.Thunderbolt, field, prefix: 'Your',
+  }))
+  t.not(dragonite.currentHp, dragonite.totalHp, 'Dragonite should be hit now')
+  t.log(log.msg)
 })
