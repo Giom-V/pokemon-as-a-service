@@ -218,7 +218,7 @@ export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeIn
     const {items} = doc.data()
 
     for (const cartItem of batch) {
-      const {count, type} = cartItem
+      const {count, type, toss} = cartItem
       if (!Number.isInteger(count)) {
         throw new functions.https.HttpsError('failed-precondition',
           `You cannot do this`)
@@ -229,7 +229,8 @@ export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeIn
           'Exchange rate is invalid')
       }
 
-      if (ITEMS[type].sell <= 0) {
+      // If `toss` is true for item, then you'll just sell at a rate of 0
+      if (ITEMS[type].sell <= 0 && !toss) {
         throw new functions.https.HttpsError('invalid-argument',
           'You cannot sell this item')
       }

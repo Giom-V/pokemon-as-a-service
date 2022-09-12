@@ -367,7 +367,7 @@ export namespace F {
 
   export namespace Daycare {
     export interface Req {
-      species: BadgeId[] | PokemonId[]
+      species: PokemonId[]
       heldItem: ItemId[],
       isPrivate: boolean
     }
@@ -447,10 +447,12 @@ export namespace F {
     export type Req = {
       type: ItemId
       count: number | string
+      toss?: boolean
     } | {
       batch: {
         type: ItemId
         count: number | string
+        toss?: boolean
       }[]
     }
 
