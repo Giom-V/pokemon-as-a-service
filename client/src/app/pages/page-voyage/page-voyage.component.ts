@@ -288,7 +288,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     this.exec.startVoyage = true
     window.requestAnimationFrame(async () => {
       try {
-        await this.firebase.exec<F.VoyageStart.Req, F.VoyageStart.Res>('voyage_start', {
+        await this.firebase.exec<F.VoyageStart.Req, F.VoyageStart.Res>('voyage_start2', {
           voyageId: this.voyageId,
         })
       } catch (e) {
@@ -303,7 +303,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     this.exec.claim = true
     window.requestAnimationFrame(async () => {
       try {
-        await this.firebase.exec<F.VoyageClaim.Req, F.VoyageClaim.Res>('voyage_claim', {
+        await this.firebase.exec<F.VoyageClaim.Req, F.VoyageClaim.Res>('voyage_claim2', {
           voyageId: this.voyageId,
         })
       } catch (e) {

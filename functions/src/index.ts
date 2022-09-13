@@ -145,6 +145,6 @@ import * as voyages from './battle-voyages'
 export const voyage_create = voyages.voyage_create
 export const voyage_select = voyages.voyage_select
 export const voyage_path = voyages.voyage_path
-export const voyage_start = voyages.voyage_start
+export const voyage_start2 = voyages.voyage_start
 export const voyage_completion_cron = voyages.voyage_completion_cron
-export const voyage_claim = voyages.voyage_claim
+export const voyage_claim2 = voyages.voyage_claim

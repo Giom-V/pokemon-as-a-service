@@ -72,7 +72,24 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
       prizes: [], // None yet
     }
 
+    let {voyagesActive} = user
+    if (!voyagesActive) {
+      voyagesActive = {}
+    }
+    if (voyagesActive[voyage.vid]) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You already have a voyage scheduled here.')
+    }
+    if (Object.keys(voyagesActive).length > MAX_VOYAGES) {
+      throw new functions.https.HttpsError('out-of-range',
+        `You are already in ${Object.keys(voyagesActive).length} voyages`)
+    }  
+
     const doc = await db.collection('voyages').add<Doc>(voyage)
+
+    voyagesActive[voyage.vid] = doc.id
+
+    await t.update<Users.Doc>(userRef, {voyagesActive})
 
     return {
       voyage: data.voyage,
@@ -259,6 +276,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
           throw new functions.https.HttpsError('out-of-range',
             `You are already in ${Object.keys(voyagesActive).length} voyages`)
         }
+        voyagesActive[voyage.vid] = data.voyageId
 
         t.update<Users.Doc>(ref, {voyagesActive})
         t.update<Doc>(voyageRef, {
@@ -387,6 +405,10 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
             // 67% to get variant
             badge.personality.variant = randomVariant(get(badge.toLegacyString())!)
           }
+          if (get(badge.toLegacyString())!.gender) {
+            // Give them a random gender if possible
+            badge.personality.gender = randomItem(get(badge.toLegacyString())!.gender!)
+          }
           if (Math.random() < shinyRate('dowsing', host.hiddenItemsFound)) {
             badge.personality.shiny = true
           }
@@ -479,6 +501,7 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
 
 /** Runs the voyage from beginning to end. This might not be user-callable, but a cron instead. */
 export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Req, context): Promise<F.VoyageStart.Res> => {
+  console.log('Voyage Start: ' + data.voyageId)
   return await db.runTransaction(async t => {
     const voyageRef = db.collection('voyages').doc(data.voyageId)
     const voyageDoc = await t.get<Doc>(voyageRef)
@@ -517,6 +540,8 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
     await runVoyage(voyage.id)
   }
   console.log(`Finished running ${voyagesToComplete.docs.length} voyages`)
+
+  // TODO: Expire unstarted voyages after some point
 })
 
 /**

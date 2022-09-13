@@ -16,6 +16,11 @@ button[mat-icon-button] {
   color: var(--app-text-color);
 }
 
+.center {
+  text-align: center;
+  display: block;
+}
+
 @media (min-width: 800px) {
   table.legs {
     width: 100%;
@@ -28,5 +33,140 @@ button[mat-icon-button] {
   table.legs mat-icon {
     padding-left: 12px;
     padding-right: 12px;
+  }
+}
+
+table.reward {
+  width: 100%;
+}
+
+td.reward {
+  opacity: 0;
+  animation: appear 1s 1 linear;
+  animation-fill-mode: forwards;
+  width: 33%;
+}
+
+td.reward sprite-item, td.reward sprite-pokemon {
+  opacity: 0;
+  animation: appear_contrast 1s 1 linear;
+  animation-fill-mode: forwards;
+}
+
+td.reward.n0 {
+  animation-delay: 1s;
+}
+
+td.reward.n0 sprite-item, td.reward.n0 sprite-pokemon {
+  animation-delay: 1.5s;
+}
+
+td.reward.n1 {
+  animation-delay: 3s;
+}
+
+td.reward.n1 sprite-item, td.reward.n1 sprite-pokemon {
+  animation-delay: 3.5s;
+}
+
+td.reward.n2 {
+  animation-delay: 5s;
+}
+
+td.reward.n2 sprite-item, td.reward.n2 sprite-pokemon {
+  animation-delay: 5.5s;
+}
+
+td.reward.n3 {
+  animation-delay: 7s;
+}
+
+td.reward.n3 sprite-item, td.reward.n3 sprite-pokemon {
+  animation-delay: 7.5s;
+}
+
+td.reward.n4 {
+  animation-delay: 9s;
+}
+
+td.reward.n4 sprite-item, td.reward.n4 sprite-pokemon {
+  animation-delay: 9.5s;
+  text-align: center;
+}
+
+sprite-pokemon.reward {
+  animation: travel 8s 1 linear;
+  animation-fill-mode: forwards;
+}
+
+a.reward.raid {
+  opacity: 0;
+  animation: appear 1s 1 linear;
+  animation-delay: 8s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes appear {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes appear_contrast {
+  0% {
+    opacity: 0;
+    filter: contrast(0);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    filter: contrast(1);
+  }
+}
+
+/* Over Ns */
+@keyframes travel {
+  0% {
+    margin-left: 0px;
+  }
+
+  /* After 1s */
+  17% {
+    margin-left: 16%;
+  }
+
+  33% {
+    margin-left: 16%;
+  }
+
+  /* After 3s */
+  48% {
+    margin-left: 50%;
+  }
+
+  63% {
+    margin-left: 50%;
+  }
+
+  /* After 5s */
+  70% {
+    margin-left: 83%;
+  }
+
+  92% {
+    margin-left: 83%;
+  }
+
+  /* To end */
+  100% {
+    margin-left: calc(100% - 16px);
   }
 }

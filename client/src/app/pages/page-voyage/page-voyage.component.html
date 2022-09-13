@@ -6,7 +6,7 @@
 </collapsible-card>
 
 <mat-card *ngIf="!inVoyage">
-  <strong *ngIf="voyagesActive">Active Voyages</strong>
+  <strong *ngIf="voyagesActive && availableVoyages.length">Active Voyages</strong>
   <ul>
     <p *ngFor="let voyage of availableVoyages">
       <a *ngIf="voyagesActive[voyage.key]" href="/multiplayer/voyages?{{voyagesActive[voyage.key]}}">
@@ -138,7 +138,7 @@
         <td *ngIf="voyageDoc.legs[0] === 1">
           <strong>Find Items</strong>
           <mat-icon *ngIf="voyageDoc.legs[1] === 1">east</mat-icon>
-          <mat-icon *ngIf="voyageDoc.legs[1] === 3">south_east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[1] === 4">south_east</mat-icon>
         </td>
         <td *ngIf="voyageDoc.legs[0] !== 1">
           <button mat-icon-button (click)="updatePath(0, 1)" [disabled]="!isHost">
@@ -149,7 +149,7 @@
         <td *ngIf="voyageDoc.legs[1] === 1">
           <strong>Find Items</strong>
           <mat-icon *ngIf="voyageDoc.legs[2] === 1">east</mat-icon>
-          <mat-icon *ngIf="voyageDoc.legs[2] === 3">south_east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[2] === 4">south_east</mat-icon>
         </td>
         <td *ngIf="voyageDoc.legs[1] !== 1">
           <button mat-icon-button (click)="updatePath(1, 1)" [disabled]="!isHost">
@@ -170,34 +170,34 @@
         <td></td>
       </tr>
       <tr>
-        <td *ngIf="voyageDoc.legs[0] === 3">
+        <td *ngIf="voyageDoc.legs[0] === 4">
           <strong>Catch Pokémon</strong>
-          <mat-icon *ngIf="voyageDoc.legs[1] === 3">east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[1] === 4">east</mat-icon>
           <mat-icon *ngIf="voyageDoc.legs[1] === 1">north_east</mat-icon>
         </td>
-        <td *ngIf="voyageDoc.legs[0] !== 3">
-          <button mat-icon-button (click)="updatePath(0, 3)" [disabled]="!isHost">
+        <td *ngIf="voyageDoc.legs[0] !== 4">
+          <button mat-icon-button (click)="updatePath(0, 4)" [disabled]="!isHost">
             Catch Pokémon
           </button>
         </td>
 
-        <td *ngIf="voyageDoc.legs[1] === 3">
+        <td *ngIf="voyageDoc.legs[1] === 4">
           <strong>Catch Pokémon</strong>
-          <mat-icon *ngIf="voyageDoc.legs[2] === 3">east</mat-icon>
+          <mat-icon *ngIf="voyageDoc.legs[2] === 4">east</mat-icon>
           <mat-icon *ngIf="voyageDoc.legs[2] === 1">north_east</mat-icon>
         </td>
-        <td *ngIf="voyageDoc.legs[1] !== 3">
-          <button mat-icon-button (click)="updatePath(1, 3)" [disabled]="!isHost">
+        <td *ngIf="voyageDoc.legs[1] !== 4">
+          <button mat-icon-button (click)="updatePath(1, 4)" [disabled]="!isHost">
             Catch Pokémon
           </button>
         </td>
 
-        <td *ngIf="voyageDoc.legs[2] === 3">
+        <td *ngIf="voyageDoc.legs[2] === 4">
           <strong>Catch Pokémon</strong>
           <mat-icon>east</mat-icon>
         </td>
-        <td *ngIf="voyageDoc.legs[2] !== 3">
-          <button mat-icon-button (click)="updatePath(2, 3)" [disabled]="!isHost">
+        <td *ngIf="voyageDoc.legs[2] !== 4">
+          <button mat-icon-button (click)="updatePath(2, 4)" [disabled]="!isHost">
             Catch Pokémon
           </button>
         </td>
@@ -270,7 +270,7 @@
       <td *ngIf="voyageDoc.legs[0] === 1">
         <strong>Find Items</strong>
         <mat-icon *ngIf="voyageDoc.legs[1] === 1">east</mat-icon>
-        <mat-icon *ngIf="voyageDoc.legs[1] === 3">south_east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[1] === 4">south_east</mat-icon>
       </td>
       <td *ngIf="voyageDoc.legs[0] !== 1">
         <button mat-icon-button disabled="true">
@@ -281,7 +281,7 @@
       <td *ngIf="voyageDoc.legs[1] === 1">
         <strong>Find Items</strong>
         <mat-icon *ngIf="voyageDoc.legs[2] === 1">east</mat-icon>
-        <mat-icon *ngIf="voyageDoc.legs[2] === 3">south_east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[2] === 4">south_east</mat-icon>
       </td>
       <td *ngIf="voyageDoc.legs[1] !== 1">
         <button mat-icon-button disabled="true">
@@ -302,33 +302,33 @@
       <td></td>
     </tr>
     <tr>
-      <td *ngIf="voyageDoc.legs[0] === 3">
+      <td *ngIf="voyageDoc.legs[0] === 4">
         <strong>Catch Pokémon</strong>
-        <mat-icon *ngIf="voyageDoc.legs[1] === 3">east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[1] === 4">east</mat-icon>
         <mat-icon *ngIf="voyageDoc.legs[1] === 1">north_east</mat-icon>
       </td>
-      <td *ngIf="voyageDoc.legs[0] !== 3">
+      <td *ngIf="voyageDoc.legs[0] !== 4">
         <button mat-icon-button disabled="true">
           Catch Pokémon
         </button>
       </td>
 
-      <td *ngIf="voyageDoc.legs[1] === 3">
+      <td *ngIf="voyageDoc.legs[1] === 4">
         <strong>Catch Pokémon</strong>
-        <mat-icon *ngIf="voyageDoc.legs[2] === 3">east</mat-icon>
+        <mat-icon *ngIf="voyageDoc.legs[2] === 4">east</mat-icon>
         <mat-icon *ngIf="voyageDoc.legs[2] === 1">north_east</mat-icon>
       </td>
-      <td *ngIf="voyageDoc.legs[1] !== 3">
+      <td *ngIf="voyageDoc.legs[1] !== 4">
         <button mat-icon-button disabled="true">
           Catch Pokémon
         </button>
       </td>
 
-      <td *ngIf="voyageDoc.legs[2] === 3">
+      <td *ngIf="voyageDoc.legs[2] === 4">
         <strong>Catch Pokémon</strong>
         <mat-icon>east</mat-icon>
       </td>
-      <td *ngIf="voyageDoc.legs[2] !== 3">
+      <td *ngIf="voyageDoc.legs[2] !== 4">
         <button mat-icon-button disabled="true">
           Catch Pokémon
         </button>
@@ -358,18 +358,46 @@
 
 <!-- Voyage completed -->
 <mat-card *ngIf="voyageDoc?.state === 3">
-  <!-- TODO: Results & animations -->
-
-  <a href="/multiplayer/raids?{{voyageDoc.raidId}}">
-    A raid battle has been discovered at the end!
-  </a>
-
+  <!-- TODO: Animations -->
   <button mat-button *ngIf="toClaim" (click)="claim()" [disabled]="exec.claim">
     Claim Rewards
   </button>
-  <button mat-button *ngIf="!toClaim" [disabled]="">
+  <button mat-button *ngIf="!toClaim" [disabled]="true">
     Rewards have already been claimed
   </button>
+
+  <div *ngIf="!toClaim">
+    <table class="reward">
+      <tr>
+        <td *ngFor="let leg of voyageDoc?.prizes; index as i" class="reward n{{i}}">
+          <strong class="center" *ngIf="voyageDoc?.legs[i] === 1">Items</strong>
+          <strong class="center" *ngIf="voyageDoc?.legs[i] === 2">Items</strong>
+          <strong class="center" *ngIf="voyageDoc?.legs[i] === 3">Items</strong>
+          <strong class="center" *ngIf="voyageDoc?.legs[i] === 4">Pokémon</strong>
+          <br>
+          <div class="center">
+            <mat-icon *ngIf="i !== 0">east</mat-icon>
+            <sprite-item *ngFor="let item of leg.items" item="{{item}}">
+            </sprite-item>
+            <sprite-pokemon *ngFor="let pkmn of leg.caught" badge="{{pkmn}}" [dialog]="true">
+            </sprite-pokemon>
+          </div>
+        </td>
+      </tr>
+    </table>
+    <span *ngFor="let item of playerArray">
+      <span *ngIf="item.key === this.firebase.getUid()">
+        <sprite-pokemon class="reward small" badge="{{item.species}}"></sprite-pokemon>
+      </span>
+    </span>
+  </div>
+
+  <br><br>
+  <a class="reward raid" href="/multiplayer/raids?{{voyageDoc.raidId}}">
+    A raid battle has been discovered at the end!
+  </a>
+  <br><br>
+  <a href="/multiplayer/voyages">Return</a>
 </mat-card>
 
 <dialog #create>
