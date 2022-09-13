@@ -91,12 +91,13 @@
   </select>
   <input *ngIf="pickFlag" [(ngModel)]="nextLocation" list="_loc_list"/>
   <br>
-  <button *ngIf="pickFlag" mat-button (click)="travel()">Let's Go!</button>
+  <button *ngIf="pickFlag" mat-button (click)="travel()" [disabled]="exec.travel">Let's Go!</button>
   <datalist id="_loc_list">
     <option *ngFor="let item of locationLabels" value="{{item}}">
       {{item}}
     </option>
   </datalist>
+  <mat-spinner *ngIf="exec.travel" [diameter]="16"></mat-spinner>
   <br>
 
   <a href="{{locationFr}}" target="_blank">

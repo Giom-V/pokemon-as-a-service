@@ -60,6 +60,9 @@ export class ButtonLocationComponent implements OnInit {
   allLocations = Object.entries(Globe).map(([k, v]) => ({id: k, label: v.label}))
 
   locationFr?: string
+  exec = {
+    travel: false,
+  }
 
   get hasTransitPass() {
     return this.user?.hiddenItemsFound.includes(MAGNETTRAIN_PASS)
@@ -139,16 +142,25 @@ export class ButtonLocationComponent implements OnInit {
     this.dialog!.nativeElement.close()
   }
 
-  async travel() {
+  travel() {
     if (!Globe[this.nextLocation] || this.pickFlag) {
       this.nextLocation = Object.entries(Globe)
         .filter(([_, value]) => value.label === this.nextLocation)[0][0] as LocationId
     }
-    try {
-      await this.firebase.exec<F.UserLocation.Req, F.UserLocation.Res>('user_location', {location: this.nextLocation})
-      this.firebase.refreshUser()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {duration: 5000})
-    }
+    this.exec.travel = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.UserLocation.Req, F.UserLocation.Res>('user_location', {location: this.nextLocation})
+        this.firebase.refreshUser()
+      } catch (e: any) {
+        this.close()
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        setTimeout(() => {
+          // Give time for UI to update
+          this.exec.travel = false
+        }, 1000)
+      }
+    })
   }
 }
