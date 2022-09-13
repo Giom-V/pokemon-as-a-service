@@ -8,6 +8,13 @@
   <strong>Accuracy:</strong> {{accuracy}}<br>
   <br>
   {{metadata?.flavor}}
+
+  <div *ngIf="true">
+    <strong>Z-Move Details</strong>
+    <br>
+    <span class="type {{metadata?.type}}">{{zmoveName}}</span>
+    - Power {{zpower}}
+  </div>
 </div>
 <ul mat-dialog-actions>
   <button mat-button cdkFocusInitial (click)="close()">Close</button>

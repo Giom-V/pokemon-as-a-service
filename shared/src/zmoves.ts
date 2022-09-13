@@ -10,7 +10,7 @@ import * as P from './type-pokemon'
  */
 export const zMovePower = (power: number) => {
   if (power > 0 && power <= 0.55) {
-    return 100
+    return 100 // FIXME: This needs to be normalized
   } else if (power <= 0.65) {
     return 120
   } else if (power <= 0.75) {

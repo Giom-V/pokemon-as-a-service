@@ -2859,7 +2859,12 @@ function genSpecialZCrystal(label: string, holder: string): Item {
 }
 
 const ITEMS_ZCRYSTAL = {
-
+  zbuginium: genZCrystal('Buginium Z', 'Bug'),
+  zdarkinium: genZCrystal('Darkinium Z', 'Dark'),
+  // TODO Other types
+  // TODO Special crystals
+  zdecidium: genSpecialZCrystal('Decidium Z', 'Decidueye'),
+  zaloraichium: genSpecialZCrystal('Aloraichium Z', 'Alolan Raichu'),
 }
 
 function Fossil(label: string, description = 'A fossil.'): Item {

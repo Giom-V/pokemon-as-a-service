@@ -242,7 +242,11 @@ export type BattleItemId =
   'abomasnowite' |
   'galladeite' |
   'audinoite' |
-  'diancieite'
+  'diancieite' |
+  'zbuginium' |
+  'zdarkinium' |
+  'zdecidium' |
+  'zaloraichium'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |

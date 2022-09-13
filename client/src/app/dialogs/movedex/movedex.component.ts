@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 import { ManagerService } from '../manager.service';
+import { zMovePower, zMoveMapping, specialZMoveMapping } from '../../../../../shared/src/zmoves'
 
 @Component({
   selector: 'dialog-movedex',
@@ -13,6 +14,16 @@ export class MovedexComponent {
   power?: string
   metadata?: any
   accuracy?: string
+
+  get zpower() {
+    return zMovePower(this.metadata?.power ?? 0)
+  }
+
+  get zmoveName() {
+    if (!this.metadata) return 'Z-Null'
+    if (this.metadata.power === 0) return `Z-${this.metadata.name}`
+    return zMoveMapping[this.metadata.type]
+  }
 
   constructor(private dialogs: ManagerService) { }
 
