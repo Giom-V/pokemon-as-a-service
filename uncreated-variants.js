@@ -28,6 +28,9 @@ Object.values(pokemon.datastore).forEach(pokemon => {
     if (pokemon.novelMoves && pokemon.novelMoves.length === 1) {
         var0set.add(pokemon)
     }
+    if (pokemon.novelMoves && !pokemon.novelMoves[0]) {
+        console.error(`Pokemon ${pokemon.species} has weird state`)
+    }
     if (pokemon.novelMoves && pokemon.novelMoves[0].length) {
         var0set.add(pokemon)
     }
@@ -81,4 +84,18 @@ var3set.forEach(pkmn => {
 console.log(`Three variants: ${var3set.size} / ${Object.keys(pokemon.datastore).length}`)
 console.log('')
 
-console.log(`Total variants #: ${var1set.size + var2set.size * 2 + var3set.size * 3}`)
+/// VAR4
+const var4set = new Set()
+Object.values(pokemon.datastore).forEach(pokemon => {
+    if (pokemon.novelMoves && pokemon.novelMoves.length === 5) {
+        var4set.add(pokemon)
+    }
+})
+
+var4set.forEach(pkmn => {
+    console.log(`${pkmn.species} var5 (${pkmn.type1} / ${pkmn.type2})`)
+})
+console.log(`Four variants: ${var4set.size} / ${Object.keys(pokemon.datastore).length}`)
+console.log('')
+
+console.log(`Total variants #: ${var1set.size + var2set.size * 2 + var3set.size * 3 + var4set.size * 4}`)
