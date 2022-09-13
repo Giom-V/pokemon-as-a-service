@@ -26,6 +26,7 @@ export class PageDaycareComponent implements AfterViewInit {
   exec = {
     send: false
   }
+  res?: F.Daycare.Res
 
   get maxItems() {
     return this.isPrivate ? 2 : 1
@@ -55,16 +56,13 @@ export class PageDaycareComponent implements AfterViewInit {
           heldItem: this.items._selection ?
             this.items._selection.map(x => x.item) : undefined,
         })
-        const out = res.data.html
-        this.snackbar.open(out, '', {
-          duration: 5000
-        })
+        this.res = res.data
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000
         })
       } finally {
-        this.pokemon!.reset()
+        this.pokemon!.clearSelection()
         this.exec.send = false
       }
     })

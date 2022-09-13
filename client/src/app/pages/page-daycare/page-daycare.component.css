@@ -43,6 +43,43 @@ paper-button[disabled] {
   font-size: 10pt;
 }
 
-#api-res {
-  display: none;
+mat-card.animation div {
+  text-align: center;
+}
+
+mat-card.animation.send sprite-pokemon {
+  animation: send 1s 1 linear;
+  animation-delay: 0.25s;
+  animation-fill-mode: forwards;
+}
+
+mat-card.animation.return sprite-pokemon, mat-card.animation.return img {
+  animation: send 2s 1 linear;
+  animation-fill-mode: backwards;
+  animation-direction: reverse;
+}
+
+@keyframes send {
+  0% {
+    margin-left: -16px;
+    transform: rotate(0deg);
+    height: 40px;
+    width: 40px;
+  }
+
+  33% {
+    transform: rotate(-10deg);
+  }
+
+  67% {
+    transform: rotate(10deg);
+  }
+
+  100% {
+    margin-left: 16px;
+    opacity: 0;
+    transform: rotate(0deg);
+    height: 4px;
+    width: 4px;
+  }
 }

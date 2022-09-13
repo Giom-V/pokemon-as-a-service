@@ -11,10 +11,6 @@
   <button mat-button raised (click)="openBreedingClub()">Select Club</button>
 </collapsible-card>
 
-<collapsible-card id="api-res">
-  <span id="result"></span>
-</collapsible-card>
-
 <mat-card id="my-collection">
   <p><b>Add one of your Pokémon below</b></p>
   <pokemon-dialog #pokemon></pokemon-dialog>
@@ -37,4 +33,29 @@
   <button mat-button raised *ngIf="selection && !heldItem" (click)="send()" [disabled]="exec.send">
     Send {{selection}} to Day Care
   </button>
+</mat-card>
+
+<mat-card *ngIf="exec.send" class="animation send">
+  <!-- Animation Going to DayCare -->
+  <div style="height: 40px">
+    <sprite-pokemon *ngFor="let s of _selection" badge="{{s}}"></sprite-pokemon>
+  </div>
+
+  <p>
+    Have fun in the Day Care!
+    See you soon!
+  </p>
+</mat-card>
+
+<mat-card *ngIf="!exec.send && res" class="animation return">
+  <!-- Animation Returning From DayCare -->
+  <div style="height: 40px">
+    <sprite-pokemon *ngFor="let s of res?.parents" badge="{{s}}"></sprite-pokemon>
+    <img src="/images/sprites/potw-egg-g2.png" *ngIf="res?.egg" />
+  </div>  
+  <br>
+
+  <p>
+    {{res?.html}}
+  </p>
 </mat-card>

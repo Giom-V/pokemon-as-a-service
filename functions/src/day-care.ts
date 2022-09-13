@@ -7,10 +7,10 @@ import { randomItem } from './utils';
 import { ItemId } from '../../shared/src/items-list';
 import * as ST from '../../shared/src/server-types';
 import * as DB from './db-types';
-import { addPokemon, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils';
+import { addPokemon, hasItem, hasPokemon, hasPokemonFuzzy, removePokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, DayCareEvolution, daycareEvolution } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
-import { BadgeId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
 import { Ditto } from '../../shared/src/type-pokemon-ids';
@@ -131,9 +131,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       'No array of data.species is being passed')
   }
   const {isPrivate} = data
-  const species = data.species.map(x =>
-    x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
-  )
+  const species = data.species.map(x => new Badge(x))
   let {heldItem} = data
   if (typeof heldItem === 'string') heldItem = [heldItem]
 
@@ -178,8 +176,8 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     }
 
     if (species) {
-      if (!hasPokemonFuzzy(user as DB.Users.Doc, species.map(x => x.toString()))) {
-        throw new functions.https.HttpsError('not-found', `Not found in user: ${species.map(x => x.toString())}`)
+      if (!hasPokemon(user as DB.Users.Doc, data.species)) {
+        throw new functions.https.HttpsError('not-found', `Not found in user: ${data.species}`)
       }
     }
 
@@ -307,6 +305,20 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     })
   })
 
+  const parents = (() => {
+    const p: PokemonId[] = []
+    for (const evo of evolutions) {
+      if (evo.useItemOutput) {
+        p.push(Badge.fromLegacy(evo.useItemOutput.output).toString())
+        evo.useItemOutput.others?.forEach(badge => {
+          p.push(Badge.fromLegacy(badge).toString())
+        })
+      }
+      p.push(evo.parent.toString())
+    }
+    return p
+  })()
+
   if (!fatherDb.eggGroup || isPrivate && !motherDb.eggGroup) {
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
@@ -322,6 +334,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     html += 'Your Pokémon quickly returned to you. It did not want to play with others.\n'
     return {
       html,
+      parents,
       debug: {evolutions},
     }
   }
@@ -376,6 +389,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     })
     return {
       debug: {evolutions},
+      parents,
       html: html + `Your Pokémon is doing well. It doesn't seem to like playing with the others though.`
     }
   }
@@ -405,6 +419,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     })
     return {
       debug: {evolutions},
+      parents,
       html: html + 'Your Pokémon is doing well. It made a friend, but then they got into a fight.'
     }
   }
@@ -514,6 +529,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     },
     debugId: daycareId.id,
     egg,
+    parents,
     html: html + 'Your Pokémon was playing and something amazing happened. An egg was found! ' +
       'We do not know how it got there, but you should probably hold onto it.'
   }

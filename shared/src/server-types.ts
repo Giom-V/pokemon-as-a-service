@@ -375,9 +375,15 @@ export namespace F {
     export interface Res {
       debug: any
       debugId?: string
-      egg?: any
+      egg?: {
+        /** day-care.ts -> EggDoc */
+        hatch: number
+        species: string
+      }
       evolution?: any
       evolved?: boolean
+      /** Parents IDs (evolved) and Shedinja sometimes */
+      parents: PokemonId[]
       html: string
     }
   }
