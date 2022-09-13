@@ -690,6 +690,7 @@ export const johtoBuilder = {
     "type1": "Electric",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], levelTo: 'potw-025',
     shiny: 'WILD',
+    forms: ['spiky'],
     syncableForms: ['spiky'],
   }),
   // The Notched Ear Pichu cannot evolve

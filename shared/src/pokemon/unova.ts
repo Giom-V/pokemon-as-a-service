@@ -42,6 +42,7 @@ export const unovaBuilder = {
       ['Aqua Tail', 'Coil'],
       ['Mega Drain', 'Wring Out', 'Leech Seed'],
       ['Seed Bomb', 'Iron Tail', 'Toxic'],
+      ['Grass Pledge', 'Cut', 'Synthesis'],
     ],
   }),
   'potw-496': ensurePkmnBuilder({
@@ -65,6 +66,7 @@ export const unovaBuilder = {
       ['Aqua Tail', 'Coil'],
       ['Giga Drain', 'Wring Out', 'Leech Seed'],
       ['Seed Bomb', 'Iron Tail', 'Toxic'],
+      ['Grass Pledge', 'Cut', 'Synthesis'],
     ],
   }),
   'potw-497': ensurePkmnBuilder({
@@ -87,6 +89,7 @@ export const unovaBuilder = {
       ['Aqua Tail', 'Coil'],
       ['Giga Drain', 'Dragon Pulse', 'Leech Seed'],
       ['Frenzy Plant', 'Outrage', 'Toxic'],
+      ['Grass Pledge', 'Wring Out', 'Synthesis'],
     ],
   }),
   'potw-498': ensurePkmnBuilder({
@@ -282,6 +285,7 @@ export const unovaBuilder = {
       ['Play Rough', 'Howl'],
       ['Ice Fang', 'Baby-Doll Eyes'],
       ['Iron Head', 'Yawn'],
+      ['Uproar', 'Snarl', 'Sand Attack'],
     ],
   }),
   'potw-507': ensurePkmnBuilder({
@@ -304,6 +308,7 @@ export const unovaBuilder = {
       ['Play Rough', 'Howl'],
       ['Ice Fang', 'Baby-Doll Eyes'],
       ['Iron Head', 'Yawn'],
+      ['Uproar', 'Snarl', 'Sand Attack'],
     ],
   }),
   'potw-508': ensurePkmnBuilder({
@@ -325,6 +330,7 @@ export const unovaBuilder = {
       ['Play Rough', 'Howl'],
       ['Ice Fang', 'Thunder Fang', 'Baby-Doll Eyes'],
       ['Iron Head', 'Reversal', 'Yawn'],
+      ['Hyper Voice', 'Surf', 'Snarl', 'Odor Sleuth'],
     ],
   }),
   'potw-509': ensurePkmnBuilder({
@@ -940,7 +946,7 @@ export const unovaBuilder = {
       ['Uproar', 'Supersonic'],
       ['Hyper Voice', 'Venom Drench'],
       ['Earth Power', 'Mud Sport'],
-      // Reresh
+      ['Acid', 'Refresh'],
     ],
   }),
   'potw-536': ensurePkmnBuilder({
@@ -962,6 +968,7 @@ export const unovaBuilder = {
       ['Sludge Wave', 'Mist'],
       ['Hyper Voice', 'Venom Drench'],
       ['Earth Power', 'Mud Sport'],
+      ['Bulldoze', 'Icy Wind', 'Refresh'],
     ],
   }),
   'potw-537': ensurePkmnBuilder({
@@ -984,6 +991,7 @@ export const unovaBuilder = {
       ['Muddy Water', 'Sludge Wave', 'Mist'],
       ['Drain Punch', 'Venom Drench'],
       ['Ice Punch', 'Mud Sport'],
+      ['Surf', 'Blizzard', 'Refresh'],
     ],
   }),
   'potw-538': ensurePkmnBuilder({
@@ -1050,6 +1058,7 @@ export const unovaBuilder = {
       ['Air Slash', 'Camouflage'],
       ['Struggle Bug', 'Nature Power', 'Confide'],
       ['Electroweb', 'Sleep Powder'],
+      ['Cut', 'Synthesis']
     ],
   }),
   'potw-541': ensurePkmnBuilder({
@@ -1070,6 +1079,7 @@ export const unovaBuilder = {
       ['Seed Bomb', 'Electroweb', 'Camouflage'],
       ['Razor Wind', 'Poison Powder'],
       ['Electroweb', 'Sleep Powder'],
+      ['Cut', 'Synthesis'],
     ],
   }),
   'potw-542': ensurePkmnBuilder({
@@ -1092,6 +1102,7 @@ export const unovaBuilder = {
       ['Slash', 'Camouflage'],
       ['Razor Wind', 'Poison Powder'],
       ['Electroweb', 'Sleep Powder'],
+      ['Cut', 'Synthesis'],
     ],
   }),
   'potw-543': ensurePkmnBuilder({
@@ -1799,6 +1810,7 @@ export const unovaBuilder = {
       ['Dig', 'Tickle'],
       ['Flail', 'Aqua Tail', 'Baby-Doll Eyes'],
       ['Gunk Shot', 'Sing'],
+      ['Uproar', 'Dazzling Gleam', 'Safeguard'],
     ],
   }),
   'potw-573': ensurePkmnBuilder({
@@ -1821,6 +1833,7 @@ export const unovaBuilder = {
       ['Bullet Seed', 'Rock Blast', 'Sing'],
       ['Flail', 'Aqua Tail', 'Baby-Doll Eyes'],
       ['Gunk Shot', 'Sing'],
+      ['Hyper Voice', 'Dazzling Gleam', 'Safeguard'],
     ],
   }),
   'potw-574': ensurePkmnBuilder({
@@ -2252,6 +2265,7 @@ export const unovaBuilder = {
       ['Wrap', 'Acid Armor'],
       ['Giga Drain', 'Trick Room'],
       ['Signal Beam', 'Mist'],
+      ['Surf', 'Sludge Wave', 'Pain Split'],
     ],
   }),
   'potw-593': ensurePkmnBuilder({
@@ -2275,6 +2289,7 @@ export const unovaBuilder = {
       ['Wring Out', 'Acid Armor'],
       ['Giga Drain', 'Trick Room'],
       ['Signal Beam', 'Mist'],
+      ['Sludge Wave', 'Pain Split'],
     ],
   }),
   'potw-594': ensurePkmnBuilder({
@@ -2296,6 +2311,7 @@ export const unovaBuilder = {
       ['Whirlpool', 'Wake-Up Slap', 'Aqua Ring'],
       ['Double Slap', 'Wide Guard'],
       ['Liquidation', 'Knock Off', 'Refresh'],
+      ['Surf', 'Blizzard', 'Heal Pulse'],
     ],
   }),
   'potw-595': ensurePkmnBuilder({
@@ -2528,6 +2544,7 @@ export const unovaBuilder = {
       ['Dark Pulse', 'Wonder Room'],
       ['Energy Ball', 'Cosmic Power'],
       ['Signal Beam', 'Gravity'],
+      ['Uproar', 'Pain Split'],
     ],
   }),
   'potw-606': ensurePkmnBuilder({
@@ -2551,6 +2568,7 @@ export const unovaBuilder = {
       ['Dark Pulse', 'Wonder Room'],
       ['Energy Ball', 'Cosmic Power'],
       ['Signal Beam', 'Gravity'],
+      ['Uproar', 'Pain Split'],
     ],
   }),
   'potw-607': ensurePkmnBuilder({
@@ -3482,7 +3500,7 @@ export const unovaBuilder = {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
-    syncableForms: ['ordinary', 'white', 'black'],
+    syncableForms: ['white', 'black'],
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 130, defense: 90, spAttack: 130, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Glaciate'],
