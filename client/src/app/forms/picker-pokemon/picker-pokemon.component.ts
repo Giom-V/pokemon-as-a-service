@@ -23,6 +23,8 @@ interface SelectionInternal {
 })
 export class PickerPokemonComponent implements OnInit, OnDestroy {
   @Input('multiple') multiple: boolean = false
+  @Input('filterdefault') filterDefault = ''
+  @Input('filtercel') filterCel = ''
   @ViewChild('cel') celDialog: CelDialogComponent
   readonly selection: Subject<PokemonId[]> = new Subject()
   useCel = false
@@ -67,6 +69,13 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
         this.customTags = user.customTags ?? []
         this.refilter()
         this.useCel = user.settings.flagSearch2
+        if (this.filterDefault && !this.useCel) {
+          this.filter = this.filterDefault
+        }
+        if (this.filterCel && this.useCel) {
+          this.filter = this.filterCel
+          this.runCel()
+        }
         if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
           // Pre-load filter
           this.filter = window.localStorage.getItem(this.localStorageKey)

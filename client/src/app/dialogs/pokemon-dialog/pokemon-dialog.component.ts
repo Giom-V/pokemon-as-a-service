@@ -143,11 +143,17 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     this.hoverMoves = ''
   }
 
-  reset() {
+  /** A light reset */
+  clearSelection() {
     this._selection = []
     this.selection.next([])
+  }
+
+  reset() {
+    this.clearSelection()
     this.filter = ''
     this.usePredicate(() => true)
+    this.paginator.pageIndex = 0
   }
 
   isSelected(species: PokemonId, index: number) {
