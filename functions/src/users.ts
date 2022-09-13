@@ -39,7 +39,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
   }
   const defaultUser: Users.Doc = {
     items: {
-      pokeball: 8,
+      pokeball: 10,
       greatball: 5,
       ultraball: 3,
       safariball: 1,
@@ -52,6 +52,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
       fastball: 1,
       competitionball: 1,
       masterball: 0,
+      stardust: 3,
     },
     ldap: email.substring(0, email.indexOf('@google.com')),
     currentBadges: [],
@@ -73,6 +74,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
     moveTutors: 0,
     eggsLaid: 0,
     pokemon: {
+      // Basic forms of Bulbasaur, Charmander, Squirtle
       '1#Yf_4': 1,
       '4#Yf_4': 1,
       '7#Yf_4': 1,

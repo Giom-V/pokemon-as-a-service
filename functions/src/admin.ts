@@ -292,17 +292,17 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
         if (calculateNetWorth(user) < 1000) {
           // Additional booster for new players
           if (hasItem(user, 'greatball')) {
-            user.items.greatball! += 1
+            user.items.greatball! += 3
           } else {
-            user.items.greatball = 1
+            user.items.greatball = 3
           }
         }
         if (calculateNetWorth(user) < 100) {
           // Additional booster for new players
           if (hasItem(user, 'ultraball')) {
-            user.items.ultraball! += 1
+            user.items.ultraball! += 3
           } else {
-            user.items.ultraball = 1
+            user.items.ultraball = 3
           }
         }
         t.update<Users.Doc>(ref, {
