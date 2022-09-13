@@ -163,6 +163,29 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
               emoji: this.getRegionEmoji(r, sprites.filter(r => r.registered).length)
             }
           })
+
+          // Living Dex+
+          const formSpritesSet = new Set<Sprite>()
+          const keys = Object.keys(this.userPokemon) as PokemonId[]
+          for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+            if (badgeId.length > 8) continue; // Skip the potw-479-heat since it exists elsewhere
+            const id = parseInt(badgeId.substring(5))
+            let badge;
+            if (pokemon.syncableForms) {
+              for (const form of pokemon.syncableForms) {
+                badge = Pokemon(id, {form})
+                this.processVariantSprite(formSpritesSet, keys, badge)
+              }
+            }
+          }
+          const formSprites = [...formSpritesSet]
+          this.living.push({
+            label: 'Forms',
+            total: formSprites.length,
+            count: formSprites.filter(r => r.registered).length,
+            sprites: formSprites,
+            emoji: '',
+          })
         }, LAZY_LOAD_MS) // Jump to tab, then run.
         break;
       case 2: // Shiny Dex

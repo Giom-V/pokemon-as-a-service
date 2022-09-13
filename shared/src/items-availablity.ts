@@ -665,6 +665,18 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => true,
   },
+  yellowpokeblock: {
+    filter: [
+      B2.Potw(P.Pikachu),
+    ],
+    pokemon: {
+      [B2.Potw(P.Pikachu)]: {
+        badge: B2.Potw(P.Pikachu, {form: 'libre'}),
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
   razorclaw: {
     filter: [
       B2.Potw(P.Sneasel),
@@ -861,6 +873,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Kyurem, {form: 'black'}),
       B2.Potw(P.Kyurem, {form: 'white'}),
       B2.Potw(P.Pikachu, {form: 'belle'}),
+      B2.Potw(P.Pikachu, {form: 'libre'}),
     ],
     pokemon: {
       [B2.Potw(P.Castform, {form: 'sunny'})]: {
@@ -904,6 +917,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         changeForm: true,
       },
       [B2.Potw(P.Pikachu, {form: 'belle'})]: {
+        badge: B2.Potw(P.Pikachu),
+        changeForm: true,
+      },
+      [B2.Potw(P.Pikachu, {form: 'libre'})]: {
         badge: B2.Potw(P.Pikachu),
         changeForm: true,
       },
@@ -1468,8 +1485,12 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     if (!dbTransform.syncableForms?.includes(badge.personality.form!) && transformBadge.personality.form !== badge.personality.form) {
       badge.personality.form = randomItem(dbTransform.syncableForms || [])
     }
-    // For Cherubi to Cherrim-X
-    if (dbTransform.syncableForms && !badge.personality.form) {
+    // For Pikachu to Raichu-A
+    if (dbTransform.syncableForms === dbTransform.forms) {
+      // This form is inherent and cannot be changed in a simple evolution
+      // See if-statement above for actually setting the form from the badge itself
+    } else if (dbTransform.syncableForms && !badge.personality.form) {
+      // For Cherubi to Cherrim-X
       badge.personality.form = randomItem(dbTransform.syncableForms)
     }
   }

@@ -219,7 +219,7 @@ test('Basic evolutions', t => {
     location, pokemon, hours, items, gyroZ,
   })
   const cherrim = Badge.fromLegacy(unformedCherubiToFormedCherrim.output)
-  t.true(['overcast', 'sunshine'].includes(cherrim.personality.form))
+  t.true(['overcast', 'sunshine'].includes(cherrim.personality.form!))
 
   t.deepEqual(useItem({
     target: Pokemon(P.Kirlia, {gender: 'male'}),
@@ -465,4 +465,50 @@ test('getVariantForMove', t => {
   t.is(getVariantForMove(Pokemon(P.Bulbasaur), 'Flamethrower'), undefined)
   t.is(getVariantForMove(Pokemon(P.Bulbasaur), 'Flamethrower'), undefined)
   t.is(getVariantForMove(Pokemon(P.Butterfree), 'Confusion'), undefined)
+})
+
+test('Alolan evos', t => {
+  const pokemon = {
+    [Pokemon(P.Pikachu, {})]: 10,
+    [Pokemon(P.Vulpix, {})]: 10,
+  }
+  const hours = 1
+  const location = Globe['US-MTV']
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  // Verify Pikachu + TStone = Raichu
+  t.deepEqual(useItem({
+    target: Pokemon(P.Pikachu, {}),
+    item: 'thunderstone',
+    hours, location, pokemon, items, gyroZ,
+  }), {
+    consumedItem: true,
+    output: new Badge(Pokemon(P.Raichu, {})).toLegacyString(),
+    changeType: 'EVO',
+  })
+  // TODO: Verify Pikachu + Souvenir = A-Raichu
+  // Verify Vulpix + Fire Stone = Ninetales
+  t.deepEqual(useItem({
+    target: Pokemon(P.Vulpix, {}),
+    item: 'firestone',
+    hours, location, pokemon, items, gyroZ,
+  }), {
+    consumedItem: true,
+    output: new Badge(Pokemon(P.Ninetales, {})).toLegacyString(),
+    changeType: 'EVO',
+  })
+
+  // TODO: Verify A-Vulpix + Ice Stone = A-Ninetales
+  // Verify Vulpix + Ice Stone = Nothing
+  t.throws(() => useItem({
+    target: Pokemon(P.Vulpix, {}),
+    item: 'icestone',
+    hours, location, pokemon, items, gyroZ,
+  }))
+
+  // TODO: Verify A-Vulix + Fire Stone = Nothing
+
+  // TODO: Verify A-Sandshrew cannot evolve with candy
 })

@@ -155,7 +155,7 @@ test('canBeShiny', t => {
   t.deepEqual(canBeShiny(Potw(babyProduced[0], {var: 1})), {list: true, club: true}, 'This baby is in the club')
 })
 
-test('Breeding Alolan forms', t => {
+test('Breeding Kantonian & Alolan Raticates', t => {
   const aRaticate = Potw(P.Raticate, {form: 'alolan'})
   const babyARatata = new TeamsBadge(generateEgg(aRaticate, aRaticate, 'MOTHER-LIKE', {itemConsumed: false}))
   t.is(babyARatata.form, 'alolan')
@@ -169,4 +169,30 @@ test('Breeding Alolan forms', t => {
 
   const babyFatherRatata = new TeamsBadge(generateEgg(kRaticate, aRaticate, 'FATHER-LIKE', {itemConsumed: false}))
   t.is(babyFatherRatata.form, 'alolan')
+
+  const babyMKRatata = new TeamsBadge(generateEgg(kRaticate, aRaticate, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyMKRatata.form, undefined)
+})
+
+test('Breeding forms that should not carry down', t => {
+  const nFurfrou = Potw(P.Furfrou, {})
+  const kFurfrou = Potw(P.Furfrou, { form: 'kabuki' })
+  const babyFurfrou = new TeamsBadge(generateEgg(nFurfrou, kFurfrou, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyFurfrou.form, undefined)
+
+  const nPorygon = Potw(P.Porygon, {})
+  const pPorygon = Potw(P.Porygon, { form: 'page' })
+  const babyPorygon = new TeamsBadge(generateEgg(nPorygon, pPorygon, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyPorygon.form, undefined)
+})
+
+test('Breeding Raichus & Pikachus', t => {
+  const kRaichu = Potw(P.Raichu, {})
+  const aRaichu = Potw(P.Raichu, {form: 'alolan'})
+  const kPikachu = Potw(P.Pikachu, {})
+  const babyMPichu = new TeamsBadge(generateEgg(kRaichu, aRaichu, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyMPichu.form, undefined)
+
+  const babyPPichu = new TeamsBadge(generateEgg(kPikachu, aRaichu, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyPPichu.form, undefined)
 })
