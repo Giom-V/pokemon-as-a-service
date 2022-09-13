@@ -11,6 +11,7 @@ const db = salamander(admin.firestore())
 interface CartItem {
   type: ItemId
   count: number
+  toss?: boolean
 }
 
 function buildCart(data: F.Exchange.Req | F.ExchangeInverse.Req) {

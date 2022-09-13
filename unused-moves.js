@@ -48,7 +48,18 @@ const introducedGen7 = [
   'Spectral Thief', 'Speed Swap', 'Spirit Shackle', 'Spotlight',
   'Stomping Tantrum', 'Strength Sap', 'Sunsteel Strike', 'Tearful Look',
   /*'Throat Chop',*/ 'Toxic Thread', 'Trop Kick', 'Zing Zap',
-  
+]
+
+// Moves added to PotW starting with 2.7.x
+const potwIntroducedGen7 = [
+  'Rage Powder', 'Follow Me', 'Icicle Spear', 'Flame Wheel',
+]
+
+const var5 = [
+  ...introducedGen6,
+  ...introducedGen7,
+  ...hiddenMoves,
+  ...potwIntroducedGen7,
 ]
 
 function addMove(move) {
@@ -139,15 +150,15 @@ if (process.argv[2]) {
       if (process.argv[4] === 'tutor3') {
         if (!validMoveTutors3.includes(move)) continue
       }
-      if (process.argv[4] === 'gen67') {
-        if (!introducedGen6.includes(move) && !hiddenMoves.includes(move) && !introducedGen7.includes(move)) continue
-      }
       if (process.argv[4] === 'var4') {
         if (!['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)
           && Movepool[move].recovery !== true
         ) {
           continue
         }
+      }
+      if (process.argv[4] === 'var5') {
+        if (!var5.includes(move)) continue
       }
       if (number < max) {
         if (text.includes(move)) {

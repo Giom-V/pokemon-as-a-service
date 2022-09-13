@@ -448,7 +448,7 @@ export const Voyages = {
     items: [
       ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */'luminousmoss'],
       ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */'luminousmoss'],
-      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */'luminousmoss'],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', /* battle mints, */'luminousmoss', 'wiki'],
       ['stickybarb', ...APRICORNS,'tinymushroom', 'bigmushroom', 'oran', 'sitrus', 'leek', 'grassgem', 'buggem', 'poisongem', /* battle mints, */],
     ],
     rareitems: [

@@ -386,7 +386,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       [0.5, 'The opponent is looking tired. It is acting more defensively!'],
       [0.15, 'The opponent is looking exhausted. It is acting more aggressively!'],
     ],
-    mandateClaim: false,
+    mandateClaim: true,
   },
   // 7-Star (Tiny Raids)
   {
