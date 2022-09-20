@@ -609,6 +609,7 @@ export const MoveTypeMap = {
    "Hyper Voice_Pixelate": { name: "Hyper Voice", type: 'Fairy' as Type, attackKey: 'spAttack', power: 1.1, accuracy: 0.9, flavor: "The user creates a loud explosion of noise." },
    "Body Slam_Refrigerate": { name: "Body Slam", type: 'Ice' as Type, attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "The target is crushed by the user. It may leave them paralyzed." },
    "Thunder Wave_Normalize": { name: "Thunder Wave", type: 'Normal' as Type, attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user emits a low-voltage electrical current that paralyzes the target." },
+   "Hyper Voice_LiquidVoice": { name: "Hyper Voice", type: 'Water' as Type, attackKey: 'spAttack', power: 1.1, accuracy: 0.9, flavor: "The user creates a loud explosion of noise." },
    "Hidden Power_Bug": { name: "Hidden Power", type: 'Bug' as Type, attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
    "Hidden Power_Normal": { name: "Hidden Power", type: 'Normal' as Type, attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
    "Hidden Power_Fighting": { name: "Hidden Power", type: 'Fighting' as Type, attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
