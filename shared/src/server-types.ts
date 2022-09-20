@@ -669,6 +669,65 @@ export namespace F {
     export type Res = string
   }
 
+  export namespace TradeClose {
+    export interface Req {
+      roomId: string
+    }
+
+    export interface Res {
+      roomId: string
+    }
+  }
+
+  export namespace TradeConfirm {
+    export interface Req {
+      roomId: string
+      confirmed: boolean
+    }
+
+    export type Res = {
+      roomId: string
+      dataP: any
+      dataH: any
+      trade: 'SUCCESS'
+    } | {
+      roomId: string
+      trade: 'FAIL'
+    }
+  }
+
+  export namespace TradeOffer {
+    export interface Req {
+      roomId: string
+      species: PokemonId
+      item: ItemId | null
+    }
+
+    export interface Res {
+      roomId: string
+    }
+  }
+
+  export namespace TradeRoomCreate {
+    // eslint-disable-next-line @typescript-eslint/no-empty-interface
+    export interface Req {}
+
+    export interface Res {
+      roomId: string
+    }
+  }
+
+  export namespace TradeRoomJoin {
+    export interface Req {
+      roomId: string
+    }
+
+    export interface Res {
+      roomId: string
+      joined: true,
+    }
+  }
+
   export namespace Throw {
     export interface Req {
       pokeball: PokeballId

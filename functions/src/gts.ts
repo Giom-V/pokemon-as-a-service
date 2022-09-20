@@ -8,7 +8,7 @@ import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gt
 import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { BadgeId, pokemonForms, PokemonId } from '../../shared/src/pokemon/types';
 import * as P from '../../shared/src/type-pokemon'
-import { addPokemon, hasItem, hasPokemonFuzzy } from './users.utils';
+import { addPokemon, hasItem, hasPokemon, hasPokemonFuzzy } from './users.utils';
 import * as A from './adventure-log'
 import {Badge} from '../../shared/src/badge3'
 import { sendNotification } from './notifications';
@@ -268,6 +268,9 @@ interface GtsUploadParams {
 export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, context) => {
   const userId = context.auth!.uid
   const {heldItem, lookingForItem} = data
+  if (data.speciesId.startsWith('potw-')) {
+    throw new functions.https.HttpsError('failed-precondition', 'Using old badge format')
+  }
   const speciesId: Badge = data.speciesId.startsWith('potw-') ?
     Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
   const lookingForId: Badge = data.lookingForId.startsWith('potw-') ?
@@ -327,7 +330,7 @@ export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, c
       const user = userRef.data() as Users.Doc
       console.debug(userId, lookingForId)
 
-      if (!hasPokemonFuzzy(user, speciesId.toString())) {
+      if (!hasPokemon(user, speciesId.toString())) {
         throw new functions.https.HttpsError('invalid-argument',
           `[G-HPF] User ${user.ldap} does not have Pokémon ${speciesId.toSimple()}/${speciesId.toString()}`)
       }

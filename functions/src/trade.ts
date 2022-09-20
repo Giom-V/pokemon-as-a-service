@@ -6,11 +6,12 @@ import { GtsEntry } from './gts'
 import { DbTradeRoom, Users } from './db-types';
 import * as Pkmn from '../../shared/src/pokemon'
 import { ITEMS, ItemId } from '../../shared/src/items-list';
-import { hasItem, hasPokemonFuzzy } from './users.utils';
+import { hasItem, hasPokemon, hasPokemonFuzzy } from './users.utils';
 import { swap } from './gts.utils';
 import * as A from './adventure-log'
 import { salamander } from '@fleker/salamander';
 import {Badge} from '../../shared/src/badge3'
+import {F} from '../../shared/src/server-types'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { updateFriendSafari } from '../../shared/src/friend-safari';
 
@@ -19,7 +20,7 @@ const FieldValue = admin.firestore.FieldValue;
 
 // Note: The lack of transactions being used can cause data loss issues
 
-export const trade_room_create = functions.https.onCall(async (_, context) => {
+export const trade_room_create = functions.https.onCall(async (_, context): Promise<F.TradeRoomCreate.Res> => {
   const userId = context.auth!.uid
 
   const userDoc = await db.collection('users').doc(userId).get()
@@ -44,7 +45,7 @@ export const trade_room_create = functions.https.onCall(async (_, context) => {
   }
 })
 
-export const trade_room_join = functions.https.onCall(async (data, context) => {
+export const trade_room_join = functions.https.onCall(async (data: F.TradeRoomJoin.Req, context): Promise<F.TradeRoomJoin.Res> => {
   const userId = context.auth!.uid
   const {roomId} = data
 
@@ -82,13 +83,7 @@ export const trade_room_join = functions.https.onCall(async (data, context) => {
   }
 })
 
-interface TradeOfferParams {
-  roomId: string
-  species: BadgeId | PokemonId
-  item: ItemId | null
-}
-
-export const trade_offer = functions.https.onCall(async (data: TradeOfferParams, context) => {
+export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req, context): Promise<F.TradeOffer.Res> => {
   const userId = context.auth!.uid
   const {roomId, species, item} = data
 
@@ -122,7 +117,7 @@ export const trade_offer = functions.https.onCall(async (data: TradeOfferParams,
 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
-  if (!hasPokemonFuzzy(user, badge.toString())) {
+  if (!hasPokemon(user, badge.toString())) {
     throw new functions.https.HttpsError('failed-precondition',
       `[T-HPF] You do not have species ${badge.toSimple()}/${badge.toString()}`)
   }
@@ -151,9 +146,13 @@ export const trade_offer = functions.https.onCall(async (data: TradeOfferParams,
   }
 
   await roomDoc.ref.update(room)
+
+  return {
+    roomId
+  }
 })
 
-export const trade_confirm = functions.https.onCall(async (data, context) => {
+export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.Req, context): Promise<F.TradeConfirm.Res> => {
   const userId = context.auth!.uid
   const {roomId, confirmed} = data
 
@@ -192,8 +191,8 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       const playerDoc = await t.get<Users.Doc>(playerRef)
       const player = playerDoc.data()
 
-      const hostOffer = Badge.fromLegacy(room.host!.offerSpecies!).toString()
-      const playerOffer = Badge.fromLegacy(room.player!.offerSpecies!).toString()
+      const hostOffer = new Badge(room.host!.offerSpecies!).toString()
+      const playerOffer = new Badge(room.player!.offerSpecies!).toString()
       const dataP = swap(host, player, room.player!.id, hostOffer, room.host!.offerItem, playerOffer)
       const dataH = swap(player, host, room.host.id, playerOffer, room.player!.offerItem, hostOffer);
 
@@ -290,7 +289,7 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   }
 })
 
-export const trade_close = functions.https.onCall(async (data, context) => {
+export const trade_close = functions.https.onCall(async (data: F.TradeClose.Req, context): Promise<F.TradeClose.Res> => {
   const userId = context.auth!.uid
   const {roomId} = data
 
@@ -307,4 +306,8 @@ export const trade_close = functions.https.onCall(async (data, context) => {
 
   room.active = false
   await roomDoc.ref.update(room)
+
+  return {
+    roomId
+  }
 })
