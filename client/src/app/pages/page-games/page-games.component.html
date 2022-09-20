@@ -17,36 +17,36 @@
   </button>
 
   <div *ngIf="lottery">
-    <p>Today's lucky numbers are <strong>{{lottery?.ticket}}</strong>.</p>
-    <p>{{iterations}}</p>
-    <p>You drew <strong>{{lottery?.bestTicket}}</strong>.</p>
-    <p>Let's see if you have a match...</p>
-    <p *ngIf="lottery?.item">
+    <p class="p0">Today's lucky numbers are <strong>{{lottery?.ticket}}</strong>.</p>
+    <p class="p1">{{iterations}}</p>
+    <p class="p2">You drew <strong>{{lottery?.bestTicket}}</strong>.</p>
+    <p class="p3">Let's see if you have a match...</p>
+    <p class="p4" *ngIf="lottery?.item">
       <sprite-item item="{{lottery?.item}}"></sprite-item>
     </p>
-    <p *ngIf="lottery?.matchCountMax === 0">
+    <p class="p5" *ngIf="lottery?.matchCountMax === 0">
       Hmm. None of your numbers match. Try again tomorrow.
     </p>
-    <p *ngIf="lottery?.matchCountMax === 1">
+    <p class="p5" *ngIf="lottery?.matchCountMax === 1">
       Only one of your numbers match. I'm sorry.
     </p>
-    <p *ngIf="lottery?.matchCountMax === 2">
+    <p class="p5" *ngIf="lottery?.matchCountMax === 2">
       Congratulations! Two digits matched, so you've won a
       <strong>{{lottery?.prizeLabel}}</strong>.
     </p>
-    <p *ngIf="lottery?.matchCountMax === 3">
+    <p class="p5" *ngIf="lottery?.matchCountMax === 3">
       Wow! Three digits matched, so you've won a
       <strong>{{lottery?.prizeLabel}}</strong>.
     </p>
-    <p *ngIf="lottery?.matchCountMax === 4">
+    <p class="p5" *ngIf="lottery?.matchCountMax === 4">
       Incredible! Four digits matched, so you've won a
       <strong>{{lottery?.prizeLabel}}</strong>.
     </p>
-    <p *ngIf="lottery?.matchCountMax === 5">
+    <p class="p5" *ngIf="lottery?.matchCountMax === 5">
       Spectacular! Five digits matched, so you've won a
       <strong>{{lottery?.prizeLabel}}</strong>!
     </p>
-    <p *ngIf="lottery?.matchCountMax === 6">
+    <p class="p5" *ngIf="lottery?.matchCountMax === 6">
       Oh my goodness, all six digits matched!
       You've won the jackpot prize!
       You've won the
