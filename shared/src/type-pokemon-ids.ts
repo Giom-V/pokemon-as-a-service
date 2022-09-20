@@ -1446,3 +1446,123 @@ export const Rowlet = 722
 export const Dartrix = 723
 // 724 potw-724
 export const Decidueye = 724
+// 725 potw-725
+export const Litten = 725
+// 726 potw-726
+export const Torracat = 726
+// 727 potw-727
+export const Incineroar = 727
+// 728 potw-728
+export const Popplio = 728
+// 729 potw-729
+export const Brionne = 729
+// 730 potw-730
+export const Primarina = 730
+// 731 potw-731
+export const Pikipek = 731
+// 732 potw-732
+export const Trumbeak = 732
+// 733 potw-733
+export const Toucannon = 733
+// 734 potw-734
+export const Yungoos = 734
+// 735 potw-735
+export const Gumshoos = 735
+// 736 potw-736
+export const Grubbin = 736
+// 737 potw-737
+export const Charjabug = 737
+// 738 potw-738
+export const Vikavolt = 738
+// 739 potw-739
+export const Crabrawler = 739
+// 740 potw-740
+export const Crabominable = 740
+// 741 potw-741
+export const Oricorio = 741
+// 742 potw-742
+export const Cutiefly = 742
+// 743 potw-743
+export const Ribombee = 743
+// 744 potw-744
+export const Rockruff = 744
+// 745 potw-745
+export const Lycanroc = 745
+// 746 potw-746
+export const Wishiwashi = 746
+// 747 potw-747
+export const Mareanie = 747
+// 748 potw-748
+export const Toxapex = 748
+// 749 potw-749
+export const Mudbray = 749
+// 750 potw-750
+export const Mudsdale = 750
+// 751 potw-751
+export const Dewpider = 751
+// 752 potw-752
+export const Araquanid = 752
+// 753 potw-753
+export const Fomantis = 753
+// 754 potw-754
+export const Lurantis = 754
+// 755 potw-755
+export const Morelull = 755
+// 756 potw-756
+export const Shiinotic = 756
+// 757 potw-757
+export const Salandit = 757
+// 758 potw-758
+export const Salazzle = 758
+// 759 potw-759
+export const Stufful = 759
+// 760 potw-760
+export const Bewear = 760
+// 761 potw-761
+export const Bounsweet = 761
+// 762 potw-762
+export const Steenee = 762
+// 763 potw-763
+export const Tsareena = 763
+// 764 potw-764
+export const Comfey = 764
+// 765 potw-765
+export const Oranguru = 765
+// 766 potw-766
+export const Passimian = 766
+// 767 potw-767
+export const Wimpod = 767
+// 768 potw-768
+export const Golisopod = 768
+// 769 potw-769
+export const Sandygast = 769
+// 770 potw-770
+export const Palossand = 770
+// 771 potw-771
+export const Pyukumuku = 771
+// 772 potw-772
+export const Type_Null = 772
+// 773 potw-773
+export const Silvally = 773
+// 774 potw-774
+export const Minior = 774
+// 775 potw-775
+export const Komala = 775
+// 776 potw-776
+export const Turtonator = 776
+// 777 potw-777
+export const Togedemaru = 777
+// 778 potw-778
+export const Mimikyu = 778
+// 779 potw-779
+export const Bruxish = 779
+// 780 potw-780
+export const Drampa = 780
+// 781 potw-781
+export const Dhelmise = 781
+// 782 potw-782
+export const Jangmo_o = 782
+// 783 potw-783
+export const Hakamo_o = 783
+// 784 potw-784
+export const Kommo_o = 784
