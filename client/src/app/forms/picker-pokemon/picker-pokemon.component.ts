@@ -71,6 +71,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
         this.useCel = user.settings.flagSearch2
         if (this.filterDefault && !this.useCel) {
           this.filter = this.filterDefault
+          this.refilter()
         }
         if (this.filterCel && this.useCel) {
           this.filter = this.filterCel
