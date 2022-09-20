@@ -2045,6 +2045,7 @@ export const sinnohBuilder = {
       ['Power Whip'],
       ['Wring Out', 'Knock Off', 'Screech'],
       ['Zen Headbutt', 'Refresh'],
+      ['Muddy Water', 'Belly Drum'],
     ],
   }),
   'potw-464': ensurePkmnBuilder({
@@ -2850,6 +2851,7 @@ export const sinnohBuilder = {
       
     ],
     novelMoves: [['Scald', 'Ice Beam', 'Energy Ball', 'Tail Glow'],
+      ['Hydro Pump', 'Mud-Slap', 'Blizzard', 'Tail Glow'],
     ]
   }),
   'potw-491': ensurePkmnBuilder({

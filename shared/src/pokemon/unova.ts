@@ -648,6 +648,7 @@ export const unovaBuilder = {
       ['Flame Charge', 'Agility'],
       ['Double Kick', 'Ion Deluge'],
       ['Signal Beam', 'Charge'],
+      ['Discharge', 'Rock Smash', 'Flash']
     ],
   }),
   'potw-523': ensurePkmnBuilder({
@@ -668,6 +669,7 @@ export const unovaBuilder = {
       ['Flame Charge', 'Agility'],
       ['Double Kick', 'Ion Deluge'],
       ['Signal Beam', 'Charge'],
+      ['Discharge', 'Double-Edge', 'Flash'],
     ],
   }),
   'potw-524': ensurePkmnBuilder({
@@ -3500,7 +3502,7 @@ export const unovaBuilder = {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
-    syncableForms: ['white', 'black'],
+    syncableForms: ['white', 'white', 'black'], // See b/246655016
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 130, defense: 90, spAttack: 130, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Glaciate'],

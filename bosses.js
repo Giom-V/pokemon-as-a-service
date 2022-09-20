@@ -1343,6 +1343,21 @@ const bosses = [
     Potw(P.Sceptile, {var:1}),
     Potw(P.Jellicent, {var:4}),
     Potw(P.Octillery, {var:1}),
+    Potw(P.Raticate, {var:1}),
+    Potw(P.Beautifly, {var:1}),
+    Potw(P.Dustox, {var:1}),
+    Potw(P.Meganium, {var:1}),
+    Potw(P.Stantler, {var:1}),
+    Potw(P.Hypno, {var:4}),
+    Potw(P.Gastrodon, {var:1}),
+    Potw(P.Kricketune, {var:2}),
+    Potw(P.Zebstrika, {var:4}),
+    Potw(P.Ninetales, {var:1}),
+    Potw(P.Clefable, {var:2}),
+    Potw(P.Ambipom, {var:1}),
+    Potw(P.Corsola, {var:1}),
+    Potw(P.Lickilicky, {var:4}),
+    Potw(P.Pidgeot, {var:1}),
   ]
 ]
 
