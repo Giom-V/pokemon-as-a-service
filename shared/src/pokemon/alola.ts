@@ -5,7 +5,7 @@ export const alolaBuilder = {
     species: 'Rattata', type1: 'Dark', type2: 'Normal',
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'FALSE',
     eggBase: 'potw-019-alolan', eggGroup: ['Field'],
-    levelTo: 'potw-020-alolan', /* Evolution has condition */
+    levelTo: 'potw-020-alolan', levelAt: 20,
     pokedex: `With its incisors, it gnaws through doors and infiltrates people’s homes. Then, with a twitch of its whiskers, it steals whatever food it finds.`,
     hp: 30, attack: 56, defense: 35, spAttack: 25, spDefense: 35, speed: 72,
     move: ['Bite', 'Quick Attack'],
@@ -194,4 +194,148 @@ export const alolaBuilder = {
   //   moveTMs: [],
   //   novelMoves: [],
   // }),
+  'potw-722': ensurePkmnBuilder({
+    species: 'Rowlet', type1: 'Grass', type2: 'Flying', 
+    tiers: ['Tiny Cup', /* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-722', eggGroup: ['Flying'],
+    levelAt: 17, levelTo: 'potw-723',
+    pokedex: `This wary Pokémon uses photosynthesis to store up energy during the day, while becoming active at night.`,
+    hp: 68, attack: 55, defense: 55, spAttack: 50, spDefense: 50, speed: 42,
+    move: ['Leafage', 'Peck'],
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Steel Wing', 'Facade', 'Shadow Claw', 
+      'Nature Power', 'Protect', 'Swagger', 'Confuse Ray', 'Swords Dance', 
+      'Nasty Plot', 'Feather Dance', 'Defog', 'Sunny Day', 'Light Screen', 
+      'Haze', 'Safeguard', 'Attract', 'Substitute', 'Work Up', 
+      'Confide', 'Roost', 
+    ]
+  }),
+  'potw-723': ensurePkmnBuilder({
+    species: 'Dartrix', type1: 'Grass', type2: 'Flying', 
+    tiers: [/* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-722', eggGroup: ['Flying'],
+    levelAt: 34, levelTo: 'potw-724',
+    pokedex: `A bit of a dandy, it spends its free time preening its wings. Its preoccupation with any dirt on its plumage can leave it unable to battle.`,
+    hp: 78, attack: 75, defense: 75, spAttack: 70, spDefense: 70, speed: 52,
+    move: ['Razor Leaf', 'Pluck'],
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Steel Wing', 'Facade', 'Shadow Claw', 
+      'Nature Power', 'Protect', 'Swagger', 'Confuse Ray', 'Swords Dance', 
+      'Nasty Plot', 'Feather Dance', 'Defog', 'Sunny Day', 'Light Screen', 
+      'Haze', 'Safeguard', 'Attract', 'Substitute', 'Work Up', 
+      'Confide', 'Roost', 
+    ]
+  }),
+  'potw-724': ensurePkmnBuilder({
+    species: 'Decidueye', type1: 'Grass', type2: 'Ghost', 
+    tiers: ['Traditional', /* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-722', eggGroup: ['Flying'],
+    pokedex: `It fires arrow quills from its wings with such precision, they can pierce a pebble at distances over a hundred yards.`,
+    hp: 78, attack: 107, defense: 75, spAttack: 100, spDefense: 100, speed: 70,
+    move: ['Leaf Blade', 'Spirit Shackle'],
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Steel Wing', 'Shadow Ball', 'Facade', 
+      'Leaf Storm', 'Shadow Claw', 'Giga Impact', 'Phantom Force', 'Nature Power', 
+      'Protect', 'Swagger', 'Confuse Ray', 'Frenzy Plant', 'Swords Dance', 
+      'Nasty Plot', 'Feather Dance', 'Defog', 'Sunny Day', 'Light Screen', 
+      'Haze', 'Safeguard', 'Tailwind', 'Attract', 'Substitute', 
+      'Work Up', 'Confide', 'Roost', 'Laser Focus', 
+    ]
+  }),
+  'potw-725': ensurePkmnBuilder({
+    species: 'Litten', type1: 'Fire', 
+    tiers: ['Tiny Cup', /* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-725', eggGroup: ['Field'],
+    levelAt: 17, levelTo: 'potw-726',
+    pokedex: `While grooming itself, it builds up fur inside its stomach. It sets the fur alight and spews fiery attacks, which change based on how it coughs.`,
+    hp: 45, attack: 65, defense: 40, spAttack: 60, spDefense: 40, speed: 70,
+    move: ['Ember'],
+    moveTMs: [
+      'Snore', 'Fire Blast', 'Overheat', 'Facade', 'Shadow Claw', 
+      'Power Trip', 'Protect', 'Swagger', 'Will-O-Wisp', 'Bulk Up', 
+      'Swords Dance', 'Nasty Plot', 'Sunny Day', 'Endeavor', 'Fake Out', 
+      'Attract', 'Substitute', 'Work Up', 'Confide', 'Taunt', 
+    ]
+  }),
+  'potw-726': ensurePkmnBuilder({
+    species: 'Torracat', type1: 'Fire', 
+    tiers: [/* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-725', eggGroup: ['Field'],
+    levelAt: 34, levelTo: 'potw-727',
+    pokedex: `At its throat, it bears a bell of fire. The bell rings brightly whenever this Pokémon spits fire.`,
+    hp: 65, attack: 85, defense: 50, spAttack: 80, spDefense: 50, speed: 90,
+    move: ['Fire Fang'],
+    moveTMs: [
+      'Snore', 'Fire Blast', 'Overheat', 'Facade', 'Shadow Claw', 
+      'Dual Chop', 'Power Trip', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Bulk Up', 'Swords Dance', 'Nasty Plot', 'Sunny Day', 'Endeavor', 
+      'Fake Out', 'Attract', 'Substitute', 'Work Up', 'Confide', 
+      'Taunt', 
+    ]
+  }),
+  'potw-727': ensurePkmnBuilder({
+    species: 'Incineroar', type1: 'Fire', type2: 'Dark', 
+    tiers: ['Traditional', /* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-725', eggGroup: ['Field'],
+    pokedex: `This Pokémon has a violent, selfish disposition. If it's not in the mood to listen, it will ignore its Trainer&#8217;s orders with complete nonchalance.`,
+    hp: 95, attack: 115, defense: 90, spAttack: 80, spDefense: 90, speed: 60,
+    move: ['Flare Blitz', 'Darkest Lariat'],
+    moveTMs: [
+      'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Fire Blast', 
+      'Earthquake', 'Focus Punch', 'Overheat', 'Facade', 'Shadow Claw', 
+      'Bulldoze', 'Dual Chop', 'Giga Impact', 'Power Trip', 'Dark Pulse', 
+      'Superpower', 'Protect', 'Swagger', 'Will-O-Wisp', 'Bulk Up', 
+      'Blast Burn', 'Swords Dance', 'Nasty Plot', 'Sunny Day', 'Embargo', 
+      'Endeavor', 'Fake Out', 'Attract', 'Knock Off', 'Substitute', 
+      'Work Up', 'Confide', 'Taunt', 
+    ]
+  }),
+  'potw-728': ensurePkmnBuilder({
+    species: 'Popplio', type1: 'Water', 
+    tiers: ['Tiny Cup', /* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-728', eggGroup: ['Water 1'],
+    levelAt: 17, levelTo: 'potw-729',
+    pokedex: `This Pokémon snorts body fluids from its nose, blowing balloons to smash into its foes. It&#8217;s famous for being a hard worker.`,
+    hp: 50, attack: 54, defense: 54, spAttack: 66, spDefense: 56, speed: 40,
+    move: ['Water Gun'],
+    moveTMs: [
+      'Snore', 'Bubble Beam', 'Iron Tail', 'Icy Wind', 'Facade', 
+      'Water Pulse', 'Hyper Voice', 'Surf', 'Waterfall', 'Protect', 
+      'Swagger', 'Amnesia', 'Captivate', 'Hail', 'Rain Dance', 
+      'Aqua Ring', 'Charm', 'Attract', 'Substitute', 'Wonder Room', 
+      'Work Up', 'Misty Terrain', 'Confide', 
+    ]
+  }),
+  'potw-729': ensurePkmnBuilder({
+    species: 'Brionne', type1: 'Water', 
+    tiers: [/* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-728', eggGroup: ['Water 1'],
+    levelAt: 34, levelTo: 'potw-730',
+    pokedex: `A skillful dancer, it creates a sequence of water balloons as it dances, and briskly bombards its enemies.`,
+    hp: 60, attack: 69, defense: 69, spAttack: 91, spDefense: 81, speed: 50,
+    move: ['Aqua Jet'],
+    moveTMs: [
+      'Snore', 'Bubble Beam', 'Iron Tail', 'Icy Wind', 'Facade', 
+      'Water Pulse', 'Hyper Voice', 'Surf', 'Waterfall', 'Protect', 
+      'Swagger', 'Amnesia', 'Captivate', 'Hail', 'Rain Dance', 
+      'Aqua Ring', 'Charm', 'Attract', 'Substitute', 'Wonder Room', 
+      'Work Up', 'Misty Terrain', 'Confide', 
+    ]
+  }),
+  'potw-730': ensurePkmnBuilder({
+    species: 'Primarina', type1: 'Water', type2: 'Fairy', 
+    tiers: ['Traditional', /* 'Ultra Cup' */], shiny: 'FALSE',
+    eggBase: 'potw-728', eggGroup: ['Water 1'],
+    pokedex: `It controls its water balloons with song. The melody is learned from others of its kind and is passed down from one generation to the next.`,
+    hp: 80, attack: 74, defense: 74, spAttack: 126, spDefense: 116, speed: 60,
+    move: ['Sparkling Aria', 'Moonblast'],
+    moveTMs: [
+      'Snore', 'Bubble Beam', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 
+      'Facade', 'Water Pulse', 'Hyper Voice', 'Giga Impact', 'Liquidation', 
+      'Dazzling Gleam', 'Surf', 'Waterfall', 'Protect', 'Swagger', 
+      'Hydro Cannon', 'Amnesia', 'Captivate', 'Hail', 'Rain Dance', 
+      'Reflect', 'Light Screen', 'Aqua Ring', 'Charm', 'Attract', 
+      'Substitute', 'Wonder Room', 'Work Up', 'Misty Terrain', 'Confide', 
+    ]
+  }),
 }

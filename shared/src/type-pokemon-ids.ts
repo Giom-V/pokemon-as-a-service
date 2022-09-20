@@ -1440,3 +1440,9 @@ export const Diancie = 719
 export const Hoopa = 720
 // 721 potw-721
 export const Volcanion = 721
+// 722 potw-722
+export const Rowlet = 722
+// 723 potw-723
+export const Dartrix = 723
+// 724 potw-724
+export const Decidueye = 724
