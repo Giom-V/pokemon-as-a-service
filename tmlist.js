@@ -90,7 +90,7 @@ const moveTmsRegex = (id) => new RegExp(`(potw-${id}['"]?:.*?moveTMs['"]?:).*?]`
         try {
           const tmlist = await getTMsList(id)
           pkmnData = pkmnData.replace(moveTmsRegex(id), `$1 ${format(tmlist, '      ')}`)
-          // await delay(1000)
+          await delay(1000)
         } catch (e) {
           console.error(`node tmlist.js ${id} replace ${region}`)
         }
