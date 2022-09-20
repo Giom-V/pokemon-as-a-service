@@ -689,13 +689,14 @@ export const QUEST_GEM: Record<string, ResearchQuest> = {
  * Pokemon.
  * @param species BadgeId of the specific Pokemon
  * @param item The mega stone they'll receive as a reward
+ * @param steps The number of Pokémon to catch
  * @returns A capture-based Mega Quest
  */
-function megaQuest(species: BadgeId[], item: ItemId): ResearchQuest {
+function megaQuest(species: BadgeId[], item: ItemId, steps = 12): ResearchQuest {
   const label = species.map(s => Pkmn.get(s)!.species).join(', ')
   return {
-    title: `Catch 12 ${label}`,
-    steps: 12,
+    title: `Catch ${steps} ${label}`,
+    steps,
     icon: Sprite.item(item),
     prize: [item],
     level: LEVEL.L6,
@@ -757,6 +758,9 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   SALAMENCEITE: megaQuest([P.Bagon, P.Shelgon, P.Salamence], 'salamenceite'),
   METAGROSSITE: megaQuest([P.Beldum, P.Metang, P.Metagross], 'metagrossite'),
   ALTRIAITE: megaQuest([P.Swablu, P.Altaria], 'altariaite'),
+  LATIASITE: megaQuest([P.Latias], 'latiasite', 6),
+  LATIOSITE: megaQuest([P.Latios], 'latiosite', 6),
+  DIANCIEITE: megaQuest([P.Carbink], 'diancieite', 24),
 }
 
 /**
