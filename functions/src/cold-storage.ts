@@ -217,13 +217,15 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       }
       archive[badge]! -= count
       if (archive[badge]! === 0) {
+        notices.push(`Clear entry archive['${badge}']`)
+        console.log(`Clear entry archive['${badge}']`)
         delete archive[badge]
       }
       addPokemon(user, badge3, count)
       // const badge3 = badge2To3(new B2.Badge(badge))
       notices.push(`Withdrew ${badge} as ${badge}`)
     }
-    t.update(archiveDb, archive)
+    t.set(archiveDb, archive)
     t.update(userDb, {
       pokemon: user.pokemon
     })
