@@ -63,12 +63,9 @@ export function updateEggBadge(mother: BadgeId, child: BadgeId, badge: Badge): v
     const motherBadge = Badge.fromLegacy(mother)
     if (motherBadge.personality.form) {
       badge.personality.form = motherBadge.personality.form
-    } else {
-      const randomForm = randomItem(forms)
-      badge.personality.form = randomForm
-    }
+    } // Else you get no form because undefined is inherited
   }
-  if (syncableForms) {
+  if (syncableForms && syncableForms.length !== forms?.length) {
     // For Pokémon like Spinda, their bred form is random
     const randomForm = randomItem(syncableForms)
     badge.personality.form = randomForm
