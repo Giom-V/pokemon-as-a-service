@@ -63,6 +63,8 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
 }
 
 const checkShiny = (raid) => {
+  const db = Pkmn.get(raid.boss)!
+  if (db.shiny === 'FALSE') return Infinity // Never be shiny
   const raidDefault = (() => {
     const boss = Badge.fromLegacy(raid.boss)
     for (const booster of BOOSTED_SHINY) {
