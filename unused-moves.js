@@ -70,7 +70,7 @@ function addMove(move) {
   }
 }
 
-const listOfMoves = Object.keys(Movepool)
+const listOfMoves = Object.values(Movepool).map(x => x.name)
 const usedMap = new Map()
 Object.values(pokemon.datastore).forEach(pokemon => {
     if (Array.isArray(pokemon.move)) {
@@ -126,8 +126,11 @@ if (process.argv[2]) {
   (async () => {
     const id = process.argv[2]
     const max = process.argv[3] === '-' ? 999 : process.argv[3]
-    const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
-    const text = await page.text()
+    const pageSm = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
+    const textSm = await pageSm.text()
+    const pageSwSh = await fetch(`https://serebii.net/pokedex-swsh/${id}.shtml`) // Redirects to canon page
+    const textSwSh = await pageSwSh.text()
+    const text = textSm + textSwSh // Merge movesets together. Will be noisy.
     for (let [move, number] of usedMap) {
       // Additional filtering here
       if(process.argv[4] === 'spread') {
