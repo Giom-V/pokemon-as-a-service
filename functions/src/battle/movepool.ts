@@ -8822,6 +8822,8 @@ Movepool['Body Slam_Refrigerate'] = {...Movepool['Body Slam']}
 Movepool['Body Slam_Refrigerate'].type = 'Ice'
 Movepool['Thunder Wave_Normalize'] = {...Movepool['Thunder Wave']}
 Movepool['Thunder Wave_Normalize'].type = 'Normal'
+Movepool['Hyper Voice_LiquidVoice'] = {...Movepool['Hyper Voice']}
+Movepool['Hyper Voice_LiquidVoice'].type = 'Water'
 
 // Fixed type.
 for (const t of types) {

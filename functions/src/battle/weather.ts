@@ -45,7 +45,7 @@ export const Weathers: WeathersMapType = {
         if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
-        if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
+        if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice' && !battler.fainted) {
           log.add(`${battler.species} was hit by the hail`)
           log.push(logDamage(battler, battler.totalHp / fraction, true))
         }
@@ -67,7 +67,7 @@ export const Weathers: WeathersMapType = {
         if (battler.heldItemKey === 'safetygoggles') return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
-        if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
+        if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice' && !battler.fainted) {
           log.add(`${battler.species} was hit by the hail`)
           log.push(logDamage(battler, battler.totalHp / fraction, true))
         }
@@ -154,7 +154,7 @@ export const Weathers: WeathersMapType = {
         const isBattlerGround = battler.type1 === 'Ground' || battler.type2 === 'Ground'
         const isBattlerRock = battler.type1 === 'Rock' || battler.type2 === 'Rock'
         const isBattlerSteel = battler.type1 === 'Steel' || battler.type2 === 'Steel'
-        if (!isBattlerGround && !isBattlerRock && !isBattlerSteel) {
+        if (!isBattlerGround && !isBattlerRock && !isBattlerSteel && !battler.fainted) {
           log.add(`${battler.species} was hit by the sandstorm`)
           log.push(logDamage(battler, battler.totalHp / fraction, true))
         }

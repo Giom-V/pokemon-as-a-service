@@ -1287,7 +1287,7 @@ test('Simple Z-Crystal activations', t => {
   t.true(darkLog.msg.includes('Tyranitar added Black Hole Eclipse to its moveset'))
   t.deepEqual(tyranitar.move, ['Black Hole Eclipse', 'Stone Edge', 'Feint Attack'], 'Move should be in first slot')
   t.is(tyranitar.movepool[0].name, 'Black Hole Eclipse')
-  t.is(tyranitar.movepool[0].power, 160, `Black Hole power is ${tyranitar.movepool[0].power}//${Movepool['Feint Attack'].power}`)
+  t.is(tyranitar.movepool[0].power, 1.8, `Black Hole power is ${tyranitar.movepool[0].power}//${Movepool['Feint Attack'].power}`)
 
   // Tyranitar & Raichu crystal
   tyranitar.heldItemKey = 'zaloraichium'
@@ -1347,7 +1347,7 @@ test('Damaging Z-Moves', t => {
   const log = attack({
     caster: tyranitar, casters: [tyranitar],
     target: dragonite, targets: [dragonite],
-    move: Movepool['Black Hole Eclipse'], field: FIELD_BAY, prefix: 'Your',
+    move: tyranitar.movepool[0], field: FIELD_BAY, prefix: 'Your',
   })
   t.true(log.msg.includes(`The player's Z-Ring is shining brightly.`))
   t.true(log.msg.includes(`Tyranitar is doing a dance!`))
@@ -1381,6 +1381,7 @@ test('Support Z-Moves', t => {
     speed: 3,
   }
   t.is(aRaichu1.movepool[0].name, 'Z-Nasty Plot') // Nasty Plot maps to Z-Nasty Plot internally as `Z-NP` isn't a valid key.
+  t.is(aRaichu1.movepool[0].power, 0) // Nasty Plot maps to Z-Nasty Plot internally as `Z-NP` isn't a valid key.
   const dragonite = {...DRAGONITE}
 
   // Use our modified Z-Nasty Plot

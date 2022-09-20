@@ -9,26 +9,27 @@ import * as P from './type-pokemon'
  * @param power Original move power
  */
 export const zMovePower = (power: number) => {
+  if (power === 0) return 0
   if (power > 0 && power <= 0.55) {
-    return 100 // FIXME: This needs to be normalized
+    return 1.2 // FIXME: This needs to be normalized
   } else if (power <= 0.65) {
-    return 120
+    return 1.4
   } else if (power <= 0.75) {
-    return 140
+    return 1.6
   } else if (power <= 0.85) {
-    return 160
+    return 1.8
   } else if (power <= 1) {
-    return 175
+    return 1.95
   } else if (power <= 1.2) {
-    return 180
+    return 2
   } else if (power <= 1.3) {
-    return 185
+    return 2.05
   } else if (power <= 1.45) {
-    return 190
+    return 2.1
   } else if (power <= 1.5) {
-    return 195
+    return 2.15
   } else if (power > 1.5) {
-    return 200
+    return 2.2
   }
   return 0 // No damage
 }
