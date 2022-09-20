@@ -244,9 +244,10 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       badge.personality.location = locationId || user.location
       // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
       // But for Pokemon like Spinda, they should have forms.
-      if (!badge.personality.form && dbPkmn.forms) {
+      // Also make sure that there isn't some sort of `undefined` form that can also be valid.
+      if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.forms?.length !== dbPkmn.syncableForms?.length) {
         // Give them a random form if possible
-        badge.personality.form = Utils.randomItem(dbPkmn.forms)
+        badge.personality.form = Utils.randomItem(dbPkmn.syncableForms)
       }
     
       // Add to database

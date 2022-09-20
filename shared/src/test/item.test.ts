@@ -467,10 +467,30 @@ test('getVariantForMove', t => {
   t.is(getVariantForMove(Pokemon(P.Butterfree), 'Confusion'), undefined)
 })
 
+test('Cosplay Pikachu', t => {
+  const pokemon = {
+    [Pokemon(P.Pikachu, {form: 'belle'})]: 10,
+  }
+  const hours = 1
+  const location = Globe['US-MTV']
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  // Cosplay Pikachus cannot evolve
+  t.throws(() => useItem({
+    target: Pokemon(P.Pikachu, {form: 'belle'}),
+    item: 'thunderstone',
+    hours, location, pokemon, items, gyroZ,
+  }))
+})
+
 test('Alolan evos', t => {
   const pokemon = {
     [Pokemon(P.Pikachu, {})]: 10,
     [Pokemon(P.Vulpix, {})]: 10,
+    [Pokemon(P.Vulpix, {form: 'alolan'})]: 10,
+    [Pokemon(P.Sandshrew, {form: 'alolan'})]: 10,
   }
   const hours = 1
   const location = Globe['US-MTV']
@@ -488,7 +508,17 @@ test('Alolan evos', t => {
     output: new Badge(Pokemon(P.Raichu, {})).toLegacyString(),
     changeType: 'EVO',
   })
-  // TODO: Verify Pikachu + Souvenir = A-Raichu
+  // Verify Pikachu + Souvenir = A-Raichu
+  t.deepEqual(useItem({
+    target: Pokemon(P.Pikachu, {}),
+    item: 'strangesouvenir',
+    hours, location, pokemon, items, gyroZ,
+  }), {
+    consumedItem: true,
+    output: new Badge(Pokemon(P.Raichu, {form: 'alolan'})).toLegacyString(),
+    changeType: 'EVO',
+  })
+
   // Verify Vulpix + Fire Stone = Ninetales
   t.deepEqual(useItem({
     target: Pokemon(P.Vulpix, {}),
@@ -500,7 +530,17 @@ test('Alolan evos', t => {
     changeType: 'EVO',
   })
 
-  // TODO: Verify A-Vulpix + Ice Stone = A-Ninetales
+  // Verify A-Vulpix + Ice Stone = A-Ninetales
+  t.deepEqual(useItem({
+    target: Pokemon(P.Vulpix, {form: 'alolan'}),
+    item: 'icestone',
+    hours, location, pokemon, items, gyroZ,
+  }), {
+    consumedItem: true,
+    output: new Badge(Pokemon(P.Ninetales, {form: 'alolan'})).toLegacyString(),
+    changeType: 'EVO',
+  })
+
   // Verify Vulpix + Ice Stone = Nothing
   t.throws(() => useItem({
     target: Pokemon(P.Vulpix, {}),
@@ -508,7 +548,17 @@ test('Alolan evos', t => {
     hours, location, pokemon, items, gyroZ,
   }))
 
-  // TODO: Verify A-Vulix + Fire Stone = Nothing
+  // Verify A-Vulix + Fire Stone = Nothing
+  t.throws(() => useItem({
+    target: Pokemon(P.Vulpix, {form: 'alolan'}),
+    item: 'firestone',
+    hours, location, pokemon, items, gyroZ,
+  }))
 
-  // TODO: Verify A-Sandshrew cannot evolve with candy
+  // Verify A-Sandshrew cannot evolve with candy
+  t.throws(() => useItem({
+    target: Pokemon(P.Sandshrew, {form: 'alolan'}),
+    item: 'rarecandy',
+    hours, location, pokemon, items, gyroZ,
+  }))
 })

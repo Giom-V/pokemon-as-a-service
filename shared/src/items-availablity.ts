@@ -547,6 +547,30 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Gallade),
       }
     },
+    usable: (target) => {
+      if (target.id === 361 && target.personality.gender === 'female') {
+        return true
+      }
+      if (target.id === 281 && target.personality.gender === 'male') {
+        return true
+      }
+      return false
+    },
+    consumes: () => true,
+  },
+  icestone: {
+    filter: [
+      B2.Potw(P.Sandshrew, {form: 'alolan'}),
+      B2.Potw(P.Vulpix, {form: 'alolan'}),
+    ],
+    pokemon: {
+      [B2.Potw(P.Sandshrew, {form: 'alolan'})]: {
+        badge: B2.Potw(P.Sandslash, {form: 'alolan'})
+      },
+      [B2.Potw(P.Vulpix, {form: 'alolan'})]: {
+        badge: B2.Potw(P.Ninetales, {form: 'alolan'})
+      },
+    },
     usable: () => true,
     consumes: () => true,
   },
@@ -672,6 +696,18 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [B2.Potw(P.Pikachu)]: {
         badge: B2.Potw(P.Pikachu, {form: 'libre'}),
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  greenpokeblock: {
+    filter: [
+      B2.Potw(P.Pikachu),
+    ],
+    pokemon: {
+      [B2.Potw(P.Pikachu)]: {
+        badge: B2.Potw(P.Pikachu, {form: 'phd'}),
       },
     },
     usable: () => true,
@@ -1219,6 +1255,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => false,
   },
+  strangesouvenir: {
+    filter: [P.Pikachu],
+    pokemon: {
+      [P.Pikachu]: {
+        badge: B2.Potw(P.Raichu, {form: 'alolan'}),
+      }
+    },
+    usable: () => true, // Not yet
+    consumes: () => true,
+  },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
     filter: getPokemonLevel(12),
@@ -1322,7 +1368,9 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     if (x.startsWith('potw-')) return x
     return new Badge(x).toLegacyString()
   })
-  if (!B2.TeamsBadge.match(badge.toLegacyString(), filter, MATCH_FILTER).match) {
+  const dbKey = Pkmn.get(badge.toLegacyString())!.key
+  if (!filter.includes(dbKey)) { // Verify that Cosplay Pikachu cannot evolve
+  // if (!B2.TeamsBadge.match(badge.toLegacyString(), filter, MATCH_FILTER).match) {
     throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()}: ${filter}`)
   }
   if (!availability.usable(badge, pokemon, hours)) {
@@ -1442,6 +1490,19 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     throw new Error(`Spewpa cannot be evolved in this location ${location.label} with ${item}`)
   }
 
+  if (evolutionCandy.includes(item) && badge.id === PI.Rattata && badge.personality.form === 'alolan') {
+    // Check the weather
+    if (timeOfDay(location) !== 'Night') {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+    }
+    badge.id = PI.Raticate
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
+  }
+
   if (badge.personality.form === 'spiky') {
     // Make sure we cannot evolve the Spiky-Eared Pichu.
     throw new Error(`Pichu cannot be evolved.`)
@@ -1486,9 +1547,10 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.personality.form = randomItem(dbTransform.syncableForms || [])
     }
     // For Pikachu to Raichu-A
-    if (dbTransform.syncableForms === dbTransform.forms) {
+    if (dbTransform.syncableForms?.length === dbTransform.forms?.length) {
       // This form is inherent and cannot be changed in a simple evolution
       // See if-statement above for actually setting the form from the badge itself
+      // Do nothing.
     } else if (dbTransform.syncableForms && !badge.personality.form) {
       // For Cherubi to Cherrim-X
       badge.personality.form = randomItem(dbTransform.syncableForms)
