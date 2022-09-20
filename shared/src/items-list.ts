@@ -423,36 +423,36 @@ const ITEMS_TREASURE = {
     description: "A crown from an ancient civilization. Sadly it doesn't fit.",
     sell: 100,
   }),
-  zygardecell: {
+  zygardecell: assert<Souvenir>({
     label: 'Zygarde Cell', category: 'treasure',
     description: 'A strange lifeforms. It is looking at me.',
     battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
-  } as Souvenir,
-  wisp: {
+  }),
+  wisp: assert<Souvenir>({
     label: 'Wisp', category: 'treasure',
     description: 'A purple-ish ball of light that is attracted to a keystone.',
     battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
-  } as Souvenir,
-  // pinknectar: {
-  //   label: 'Pink Nectar', category: 'treasure',
-  //   description: 'The pollen from a pink flower that a Pokémon loves. It smells like a rose.',
-  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
-  // } as Souvenir,
-  // purplenectar: {
-  //   label: 'Purple Nectar', category: 'treasure',
-  //   description: 'The pollen from a purple flower that a Pokémon loves. It smells like grapes.',
-  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
-  // } as Souvenir,
-  // rednectar: {
-  //   label: 'Red Nectar', category: 'treasure',
-  //   description: 'The pollen from a red flower that a Pokémon loves. It smells like fruit punch.',
-  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
-  // } as Souvenir,
-  // yellownectar: {
-  //   label: 'Yellow Nectar', category: 'treasure',
-  //   description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
-  //   battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
-  // } as Souvenir,
+  }),
+  pinknectar: assert<Souvenir>({
+    label: 'Pink Nectar', category: 'treasure',
+    description: 'The pollen from a pink flower that a Pokémon loves. It smells like a rose.',
+    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  }),
+  purplenectar: assert<Souvenir>({
+    label: 'Purple Nectar', category: 'treasure',
+    description: 'The pollen from a purple flower that a Pokémon loves. It smells like grapes.',
+    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  }),
+  rednectar: assert<Souvenir>({
+    label: 'Red Nectar', category: 'treasure',
+    description: 'The pollen from a red flower that a Pokémon loves. It smells like fruit punch.',
+    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  }),
+  yellownectar: assert<Souvenir>({
+    label: 'Yellow Nectar', category: 'treasure',
+    description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
+    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+  }),
 }
 
 const ITEMS_HOLD = {
@@ -2497,11 +2497,9 @@ const ITEMS_TRS = {
   Teeter Dance
   Scary Face
   */
-  /*
   [TX('tr', 'Follow Me')]: genTr(95, 'Follow Me',{
     buy: 0, sell: 5,
   }),
-  */
   [TX('tr', 'Tearful Look')]: genTr(96, 'Tearful Look', {
     buy: 0, sell: 7,
   }),
@@ -2512,7 +2510,7 @@ const ITEMS_TRS = {
     buy: 0, sell: 7,
   }),/*
   // Gen 8 moves
-  [TX('tr', 'Life Dew')]: genTr(99, 'Grass Whistle',{
+  [TX('tr', 'Life Dew')]: genTr(99, 'Life Dew',{
     buy: 0, sell: 5,
   }),*/
 }
@@ -2608,12 +2606,12 @@ const ITEMS_KEY = {
     battle: false, daycare: false, buy: 0, sell: 0,
     functional: true,
   },
-  zygardecube: {
+  zygardecube: assert<SouvenirContainer>({
     label: 'Zygarde Cube', category: 'key',
     description: 'A box that holds strange lifeforms.',
     battle: false, daycare: false, buy: 0, sell: 0,
     direct: true, isSouvenirContainer: true,
-  } as SouvenirContainer,
+  }),
   ovalcharm: {
     label: 'Oval Charm', category: 'key',
     description: 'A charm that grants you special permissions in the day care.',
@@ -2674,47 +2672,47 @@ const ITEMS_KEY = {
     description: 'A mysterious stone. It has a mysterious energy inside that calls certain Pokémon to raids.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
-  trophygardenkey: {
+  trophygardenkey: assert<Lure>({
     label: 'Trophy Garden Key', category: 'key',
     description: 'A key that unlocks the Trophy Garden.',
     battle: false, daycare: false, buy: 0, sell: 0,
     isLure: true,
-  } as Lure,
-  oddkeystone: {
+  }),
+  oddkeystone: assert<SouvenirContainer>({
     label: 'Odd Keystone', category: 'key',
     description: 'A frowning stone. Is it crying?',
     battle: false, daycare: false, buy: 0, sell: 0,
     direct: true, isSouvenirContainer: true,
-  } as SouvenirContainer,
+  }),
   apricornbox: {
     label: 'Apricorn Box', category: 'key',
     description: 'A box where you can store apricorns you find.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
-  colressmchn: {
+  colressmchn: assert<Lure>({
     label: 'Colress MCHN', category: 'key',
     description: 'A device that emits a strange radar. It is a prototype, but seems to draw Pokémon towards it.',
     battle: false, daycare: false, buy: 0, sell: 0,
     isLure: true,
-  } as Lure,
+  }),
   // permit: {
   //   label: 'Permit', category: 'key',
   //   description: 'A permit that allows you to travel to the Nature Preserve far from Unova.',
   //   battle: false, daycare: false, buy: 0, sell: 0,
   //   isLure: true,
   // } as Lure,
-  sootsack: {
+  sootsack: assert<SouvenirContainer>({
     label: 'Soot Sack', category: 'key',
     description: 'A bag with which to store volcanic ashes.',
     battle: false, daycare: false, buy: 0, sell: 0,
     isSouvenirContainer: true,
-  } as SouvenirContainer,
-  friendsafaripass: {
+  }),
+  friendsafaripass: assert<Lure>({
     label: 'Friend Safari Pass', category: 'key',
     description: 'A badge with a QR code. When scanned, it grants you entry to the Friend Safari.',
     battle: false, daycare: false, buy: 0, sell: 0,
     isLure: true,
-  } as Lure,
+  }),
   prisonbottle: {
     label: 'Prison Bottle', category: 'key',
     description: 'A glass bottle with a tight stopper. Something might fit inside.',
@@ -2725,11 +2723,12 @@ const ITEMS_KEY = {
     description: 'A two-shelf container for single-serving breads.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
-  foragebag: {
+  foragebag: assert<SouvenirContainer>({
     label: 'Forage Bag', category: 'key',
     description: 'A bag to hold things you have foraged, and maybe more.',
     battle: false, daycare: false, buy: 0, sell: 0,
-  },
+    isSouvenirContainer: true,
+  }),
   craftingkit: {
     label: 'Crafting Kit', category: 'key',
     description: 'A hammer and some nails. With these things you can invent the universe.',

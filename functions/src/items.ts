@@ -222,6 +222,13 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
     const user = doc.data()
+
+    if (!hasItem(user, item)) {
+      console.error(`${item} is not available for this user`)
+      throw new functions.https.HttpsError('invalid-argument', 
+        `Item ${item} cannot be found`);
+    }
+
     if (itemDb.category === 'fossil' && !hasItem(user, 'explorerkit')) {
       throw new functions.https.HttpsError('invalid-argument', `You cannot restore ${item} without the Explorer Kit`)
     } else {

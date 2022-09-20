@@ -5,7 +5,8 @@
  * the player travels around and used at a particular threshold.
  */
 
-import { WeatherType } from "./locations-list";
+import { Globe, LocationId, WeatherType } from "./locations-list";
+import randomItem from "./random-item";
 import { SouvenirContainerId, SouvenirId } from "./type-item";
 
 /**
@@ -16,7 +17,7 @@ export interface Souvenir {
   /**
    * The item being given.
    */
-  item: SouvenirId | (() => SouvenirId)
+  item: SouvenirId | ((location: LocationId) => SouvenirId)
   /**
    * The number of this item that will be found.
    */
@@ -54,5 +55,21 @@ export const Souvenirs: Record<SouvenirContainerId, Souvenir> = {
       }
       return 1
     }
+  },
+  foragebag: {
+    item: (location) => {
+      const globe = Globe[location]
+      if (globe.flower === 'red' || globe.flower === 'orange') {
+        return 'soot' // TODO: Red Nectar
+      } else if (globe.flower === 'yellow') {
+        return 'soot' // TODO: Yellow Nectar
+      } else if (globe.flower === 'white') {
+        return 'soot' // TODO: Pink Nectar
+      } else if (globe.flower === 'blue') {
+        return 'soot' // TODO: Purple Nectar
+      }
+      return randomItem(['soot']) // All nectar
+    },
+    quantity: () => 1,
   }
 }

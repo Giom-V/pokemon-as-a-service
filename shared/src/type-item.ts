@@ -442,6 +442,7 @@ export type TmTrId =
   'tr-Odor Sleuth' |
   'tr-Miracle Eye' |
   'tr-Laser Focus' |
+  'tr-Follow Me' |
   'tr-Tearful Look' |
   'tr-Aurora Veil' |
   'tr-Speed Swap'
@@ -490,8 +491,13 @@ export const LureArr = [
 export type SouvenirId =
   'soot' |
   'zygardecell' |
-  'wisp'
+  'wisp' |
+  'pinknectar' |
+  'purplenectar' |
+  'rednectar' |
+  'yellownectar'
 export type SouvenirContainerId =
   'zygardecube' |
   'oddkeystone' |
-  'sootsack'
+  'sootsack' |
+  'foragebag'
