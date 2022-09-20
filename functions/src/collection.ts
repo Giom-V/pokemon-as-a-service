@@ -337,7 +337,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
             for (const [collector, souvenir] of Object.entries(Souvenirs)) {
               if (hasItem(user, collector as ItemId)) {
                 const souvenirId = typeof souvenir.item === 'function' ? 
-                  souvenir.item() : souvenir.item
+                  souvenir.item(user.location) : souvenir.item
                 const quantity = souvenir.quantity(location.forecast!)
                 souvenirPool[souvenirId] = quantity
               }

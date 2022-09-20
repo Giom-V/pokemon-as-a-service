@@ -60,13 +60,13 @@ export const Souvenirs: Record<SouvenirContainerId, Souvenir> = {
     item: (location) => {
       const globe = Globe[location]
       if (globe.flower === 'red' || globe.flower === 'orange') {
-        return 'soot' // TODO: Red Nectar
+        return 'rednectar'
       } else if (globe.flower === 'yellow') {
-        return 'soot' // TODO: Yellow Nectar
+        return 'yellownectar'
       } else if (globe.flower === 'white') {
-        return 'soot' // TODO: Pink Nectar
+        return 'pinknectar'
       } else if (globe.flower === 'blue') {
-        return 'soot' // TODO: Purple Nectar
+        return 'purplenectar'
       }
       return randomItem(['soot']) // All nectar
     },
