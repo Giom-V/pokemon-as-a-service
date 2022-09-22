@@ -15,25 +15,6 @@ export type Tier =
   'Arceus Cup' |
   'Beginners Cup'
 
-function fromDatabase(tier: Tier): BadgeId[] {
-  return [
-    ...fromRegion(datastore, tier),
-  ]
-}
-
-function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, tier: Tier): BadgeId[] {
-  const ids: BadgeId[] = []
-  const entries = Object.entries(region)
-  entries.forEach(value => {
-    const [key, pokemon] = value
-    const tiers = pokemon!.tiers ?? []
-    if (tiers.includes(tier) || (tier === 'Beginners Cup' && tiers.includes('Traditional'))) {
-      ids.push(key as BadgeId)
-    }
-  })
-  return ids
-}
-
 export interface Rules {
   /**
    * Number of Pokémon that ea ch side must select.
@@ -62,12 +43,6 @@ export interface BattleTier {
    * User-friendly name of the tier.
    */
   label: string
-  /**
-   * List of simple Badge IDs for who is eligible to compete.
-   * This should be represented as an array of tiers in each <region>.ts file.
-   * They are then read into here for convenience.
-   */
-  eligible: BadgeId[]
   /**
    * Sprite image URL to represent this tier. Currently not implemented.
    */
@@ -223,7 +198,8 @@ const PlatinumCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt],
 }, {
   wins: Prizes.winTier(3),
-  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt],
+  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    'lustrousorb', 'adamantorb'],
 }, {
   wins: Prizes.winTier(4),
   items: [...Prizes.TREASURE,
@@ -374,7 +350,6 @@ const TinyCupPrizeList: PrizeList = [{
 
 const Traditional: BattleTier = {
   label: 'Traditional',
-  eligible: fromDatabase('Traditional'),
   rules: {
     slots: 1,
     fieldSize: 1,
@@ -386,7 +361,6 @@ const Traditional: BattleTier = {
 
 const RedCup: BattleTier = {
   label: 'Red Cup',
-  eligible: fromDatabase('Red Cup'),
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -398,7 +372,6 @@ const RedCup: BattleTier = {
 
 const EmeraldCup: BattleTier = {
   label: 'Emerald Cup',
-  eligible: fromDatabase('Emerald Cup'),
   rules: {
     fieldSize: 2,
     slots: 2,
@@ -411,7 +384,6 @@ const EmeraldCup: BattleTier = {
 
 const PlatinumCup: BattleTier = {
   label: 'Platinum Cup',
-  eligible: fromDatabase('Platinum Cup'),
   rules: {
     fieldSize: 2,
     slots: 2,
@@ -423,7 +395,6 @@ const PlatinumCup: BattleTier = {
 
 const PlasmaCup: BattleTier = {
   label: 'Plasma Cup',
-  eligible: fromDatabase('Plasma Cup'),
   rules: {
     fieldSize: 3,
     slots: 3,
@@ -435,7 +406,6 @@ const PlasmaCup: BattleTier = {
 
 const KalosCup: BattleTier = {
   label: 'Kalos Cup',
-  eligible: fromDatabase('Kalos Cup'),
   rules: {
     fieldSize: 2,
     slots: 2,
@@ -447,7 +417,6 @@ const KalosCup: BattleTier = {
 
 const SkyCup: BattleTier = {
   label: 'Sky Cup',
-  eligible: fromDatabase('Sky Cup'),
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -459,7 +428,6 @@ const SkyCup: BattleTier = {
 
 const ArceusCup: BattleTier = {
   label: 'Arceus Cup',
-  eligible: fromDatabase('Arceus Cup'),
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -472,7 +440,6 @@ const ArceusCup: BattleTier = {
 
 const TinyCup: BattleTier = {
   label: 'Tiny Cup',
-  eligible: fromDatabase('Tiny Cup'),
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -484,7 +451,6 @@ const TinyCup: BattleTier = {
 
 const BeginnersCup: BattleTier = {
   label: 'Beginners Cup',
-  eligible: fromDatabase('Traditional'),
   rules: {
     fieldSize: 1,
     slots: 1,
