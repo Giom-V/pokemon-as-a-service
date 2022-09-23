@@ -239,7 +239,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['There are Pokémon in hidden places, everywhere. How do we find them to capture them?'],
   quest: L.ColressMchn,
   item: 'colressmchn',
-}, /*{
+}, {
   docId: L.VOYAGEPASS,
   badge: 'potw-item-voyagepass',
   title: 'Begin Voyaging',
@@ -247,7 +247,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['You are presented with the opportunity for travel.'],
   quest: L.VoyagePass,
   item: 'voyagepass',
-}, */{
+}, {
   docId: MEGABRACELET,
   badge: 'megabracelet',
   title: 'Unlock the power of Mega Evolution',

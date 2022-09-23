@@ -8,7 +8,7 @@ import { toRequirements } from './users'
 import { getLocation } from './location'
 import { SHINY_CHARM } from '../../shared/src/quests'
 import {  inflate } from '../../shared/src/badge-inflate'
-import { isAdmin, shinyRate } from './game-config'
+import { shinyRate } from './game-config'
 import { addPokemon, awardItem, hasPokemonFuzzy } from './users.utils'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types'
 import { Badge } from '../../shared/src/badge3'
@@ -27,9 +27,6 @@ const MAX_VOYAGES = 1 // While we're in testing
 
 export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!
-  if (!isAdmin(uid)) {
-    throw new functions.https.HttpsError('permission-denied', 'Not ready yet.')
-  }
   return await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(userRef)
@@ -190,10 +187,6 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
 
 export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.Req, context): Promise<F.VoyageSelect.Res> => {
   const {uid} = context.auth!
-  if (!isAdmin(uid)) {
-    throw new functions.https.HttpsError('permission-denied', 'Not ready yet.')
-  }
-
   return await db.runTransaction(async t => {
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
@@ -296,9 +289,6 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
 
 export const voyage_path = functions.https.onCall(async (data: F.VoyagePath.Req, context): Promise<F.VoyagePath.Res> => {
   const {uid} = context.auth!
-  if (!isAdmin(uid)) {
-    throw new functions.https.HttpsError('permission-denied', 'Not ready yet.')
-  }
 
   return await db.runTransaction(async t => {
     const voyageRef = db.collection('voyages').doc(data.voyageId) 

@@ -108,7 +108,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     window['FriendSafariMap'] = FriendSafariMap
     window['Globe'] = Globe
     window['Recipes'] = Recipes
-    // window['Voyages'] = Voyages
+    window['Voyages'] = Voyages
     window['bosses'] = {
       regionBoss: regionBoss,
       terrainBoss: terrainBoss,
@@ -129,7 +129,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.eggs = user.hiddenItemsFound.includes(CATCH_CHARM_GSC) || user.eggs.length > 0
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
         this.gate.craft = user.items['craftingkit'] > 0
-        this.gate.voyages = this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
+        this.gate.voyages = user.items['voyagepass'] > 0
 
         this.processBuddy(user)
       } else {
