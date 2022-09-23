@@ -1436,7 +1436,7 @@ const ITEMS_BATTLE = {
     category: 'battle',
     description: 'A fried baked good from a bakery in Alola that will heal the status condition when held.',
     buy: 0, sell: 0,
-    // buy: 4, sell: 2,
+    // buy: 4, sell: 2, // TODO
     battle: true, daycare: false,
   },
   choiceband: {
@@ -1794,42 +1794,48 @@ const ITEMS_BATTLE = {
     buy: 0, sell: 5,
     battle: true, daycare: false,
   },
-  // bottlecapatk: {
-  //   label: 'ATK Bottle Cap', category: 'battle',
-  //   description: "A plastic cap from a bottle. It will boost a Pokémon's attack during a single battle.",
-  //   buy: 0, sell: 7,
-  //   battle: true, daycare: false,
-  // },
-  // bottlecapdef: {
-  //   label: 'DEF Bottle Cap', category: 'battle',
-  //   description: "A plastic cap from a bottle. It will boost a Pokémon's defense during a single battle.",
-  //   buy: 0, sell: 7,
-  //   battle: true, daycare: false,
-  // },
-  // bottlecapspa: {
-  //   label: 'SpAtk Bottle Cap', category: 'battle',
-  //   description: "A plastic cap from a bottle. It will boost a Pokémon's special attack during a single battle.",
-  //   buy: 0, sell: 7,
-  //   battle: true, daycare: false,
-  // },
-  // bottlecapspd: {
-  //   label: 'SpDef Bottle Cap', category: 'battle',
-  //   description: "A plastic cap from a bottle. It will boost a Pokémon's special defense during a single battle.",
-  //   buy: 0, sell: 7,
-  //   battle: true, daycare: false,
-  // },
-  // bottlecapspe: {
-  //   label: 'SPE Bottle Cap', category: 'battle',
-  //   description: "A plastic cap from a bottle. It will boost a Pokémon's speed during a single battle.",
-  //   buy: 0, sell: 7,
-  //   battle: true, daycare: false,
-  // },
-  // bottlecapgold: {
-  //   label: 'Gold Bottle Cap', category: 'battle',
-  //   description: "A metal cap from an imported bottle. It will boost all of a Pokémon's stats during a single battle.",
-  //   buy: 0, sell: 15,
-  //   battle: true, daycare: false,
-  // },
+  bottlecaphp: {
+    label: 'HP Bottle Cap', category: 'battle',
+    description: "A plastic cap from a bottle. It will boost a Pokémon's base HP during a single battle.",
+    buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
+  bottlecapatk: {
+    label: 'ATK Bottle Cap', category: 'battle',
+    description: "A plastic cap from a bottle. It will boost a Pokémon's attack during a single battle.",
+    buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
+  bottlecapdef: {
+    label: 'DEF Bottle Cap', category: 'battle',
+    description: "A plastic cap from a bottle. It will boost a Pokémon's defense during a single battle.",
+    buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
+  bottlecapspa: {
+    label: 'SpAtk Bottle Cap', category: 'battle',
+    description: "A plastic cap from a bottle. It will boost a Pokémon's special attack during a single battle.",
+    buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
+  bottlecapspd: {
+    label: 'SpDef Bottle Cap', category: 'battle',
+    description: "A plastic cap from a bottle. It will boost a Pokémon's special defense during a single battle.",
+    buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
+  bottlecapspe: {
+    label: 'SPE Bottle Cap', category: 'battle',
+    description: "A plastic cap from a bottle. It will boost a Pokémon's speed during a single battle.",
+    buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
+  bottlecapgold: {
+    label: 'Gold Bottle Cap', category: 'battle',
+    description: "A metal cap from an imported bottle. It will boost all of a Pokémon's stats during a single battle.",
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
   protectivepads: {
     label: 'Protective Pads', category: 'battle',
     description: "Padded uniform for a Pokémon's safety. It prevents it from making direct contact during battle.",
@@ -2107,7 +2113,7 @@ const ITEMS_TMS = {
   [TX('tm', 'Phantom Force')]: genTm(76, 'Phantom Force', {
     buy: 0, sell: 20,
   }),
-  [TX('tm', 'Dragon Hammer')]: genTm(77, 'Dragon Hammer', {
+  [TX('tm', 'Dragon Pulse')]: genTm(77, 'Dragon Pulse', {
     buy: 0, sell: 20,
   }),
   [TX('tm', 'Dazzling Gleam')]: genTm(78, 'Dazzling Gleam', {
@@ -2187,6 +2193,9 @@ const ITEMS_TMS = {
   }),
   [TX('tm', 'Waterfall')]: genTm(106, 'Waterfall', {
     buy: 20, sell: 10,
+  }),
+  [TX('tm', 'Stomp')]: genTm(107, 'Stomp', {
+    buy: 14, sell: 7,
   }),
 }
 
@@ -2860,16 +2869,34 @@ function genSpecialZCrystal(label: string, holder: string): Item {
 const ITEMS_ZCRYSTAL = {
   zbuginium: genZCrystal('Buginium Z', 'Bug'),
   zdarkinium: genZCrystal('Darkinium Z', 'Dark'),
-  // TODO Other types
+  zdragonium: genZCrystal('Dragonium Z', 'Dragon'),
+  zelectrium: genZCrystal('Electrium Z', 'Electric'),
+  zfairium: genZCrystal('Fairium Z', 'Fairy'),
+  zfightinium: genZCrystal('Fightinium Z', 'Fighting'),
+  zfirium: genZCrystal('Firium Z', 'Fire'),
+  zflyinium: genZCrystal('Flyinium Z', 'Flying'),
+  zghostium: genZCrystal('Ghostium Z', 'Ghost'),
+  zgrassium: genZCrystal('Grassium Z', 'Grass'),
+  zgroundium: genZCrystal('Groundium Z', 'Ground'),
+  zicium: genZCrystal('Icium Z', 'Ice'),
+  znormalium: genZCrystal('Normalium Z', 'Normal'),
+  zpoisonium: genZCrystal('Poisonium Z', 'Poison'),
+  zpsychicium: genZCrystal('Psychicium Z', 'Psychic'),
+  zrockium: genZCrystal('Rockium Z', 'Rock'),
+  zsteelium: genZCrystal('Steelium Z', 'Steel'),
+  zwaterium: genZCrystal('Waterium Z', 'Water'),
   // TODO Special crystals
-  zdecidium: genSpecialZCrystal('Decidium Z', 'Decidueye'),
   zaloraichium: genSpecialZCrystal('Aloraichium Z', 'Alolan Raichu'),
+  zdecidium: genSpecialZCrystal('Decidium Z', 'Decidueye'),
+  zeevium: genSpecialZCrystal('Eevium Z', 'Eevee'),
+  zincinium: genSpecialZCrystal('Incinium Z', 'Incineroar'),
+  zmarshadium: genSpecialZCrystal('Marshadium Z', 'Marshadow'),
 }
 
 function Fossil(label: string, description = 'A fossil.'): Item {
   return {
     battle: false, daycare: false,
-    category: 'fossil', buy: 0, sell: 0 /* 15 */,
+    category: 'fossil', buy: 0, sell: 0 /* TODO: 15 */,
     label, description, direct: true,
   }
 }
@@ -3593,7 +3620,27 @@ export const BAZAAR = {
       name: 'trimkabuki',
       rate: 5,
     }]
-  })
+  }),
+  // aetherfoundation: assert<Bazaar>({
+  //   name: 'Aether Foundation',
+  //   isOpen: (date) => {
+  //     const timestamp = new Date(date)
+  //     const hours = timestamp.getUTCHours()
+  //     // 8am - 8pm
+  //     if (hours >= 8) {
+  //       return BAZAAR_OPEN
+  //     }
+  //     if (hours <= 20) {
+  //       return BAZAAR_OPEN
+  //     }
+  //     return BAZAAR_CLOSED
+  //   },
+  //   currency: 'pokeball',
+  //   items: [{
+  //     name: 'beastball',
+  //     rate: 10,
+  //   }]
+  // })
 }
 
 export type BazaarId = keyof typeof BAZAAR
