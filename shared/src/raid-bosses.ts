@@ -574,122 +574,122 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
     3: [{
-      species: Potw(P.Haunter, {var: 2})
+      species: Potw(P.Yamask, {var: 4})
     }, {
-      species: Potw(P.Lampent, {var: 1})
+      species: Potw(P.Girafarig, {var: 2})
     }],
     4: [{
-      species: Potw(P.Gengar, {var: 2})
+      species: Potw(P.Cofagrigus, {var: 4})
     }, {
-      species: Potw(P.Chandelure, {var: 1})
+      species: Potw(P.Girafarig, {var: 2})
     }]
   },
   Fog: {
     3: [{
-      species: Potw(P.Purrloin, {var: 4})
+      species: Potw(P.Fraxure, {var: 3})
     }, {
-      species: Potw(P.Jynx, {var: 2})
+      species: Potw(P.Baltoy, {var: 1})
     }],
     4: [{
-      species: Potw(P.Liepard, {var: 4})
+      species: Potw(P.Haxorus, {var: 3})
     }, {
-      species: Potw(P.Jynx, {var: 2})
+      species: Potw(P.Claydol, {var: 1})
     }]
   },
   'Heat Wave': {
     3: [{
-      species: Potw(P.Slugma, {var: 4})
+      species: Potw(P.Gloom, {var: 2})
     }, {
-      species: Potw(P.Heatmor, {var: 2})
+      species: Potw(P.Gloom, {var: 2})
     }],
     4: [{
-      species: Potw(P.Magcargo, {var: 4})
+      species: Potw(P.Vileplume, {var: 2})
     }, {
-      species: Potw(P.Heatmor, {var: 2})
+      species: Potw(P.Bellossom, {var: 2})
     }]
   },
   Rain: {
     3: [{
-      species: Potw(P.Poliwhirl, {var: 1})
+      species: Potw(P.Staryu, {var: 2})
     }, {
-      species: Potw(P.Poliwhirl, {var: 1})
+      species: Potw(P.Krabby, {var: 1})
     }],
     4: [{
-      species: Potw(P.Politoed, {var: 1})
+      species: Potw(P.Starmie, {var: 2})
     }, {
-      species: Potw(P.Poliwrath, {var: 1})
+      species: Potw(P.Kingler, {var: 1})
     }]
   },
   Sandstorm: {
     3: [{
-      species: Potw(P.Shuckle, {var: 1})
+      species: Potw(P.Grotle, {var: 2})
     }, {
-      species: Potw(P.Barboach, {var: 4})
+      species: Potw(P.Drilbur, {var: 4})
     }],
     4: [{
-      species: Potw(P.Shuckle, {var: 1})
+      species: Potw(P.Torterra, {var: 2})
     }, {
-      species: Potw(P.Whiscash, {var: 4})
+      species: Potw(P.Excadrill, {var: 4})
     }],
   },
   'Diamond Dust': {
     3: [{
-      species: Potw(P.Piloswine, {var: 1}),
+      species: Potw(P.Sealeo, {var: 3}),
     }, {
-      species: Potw(P.Cubchoo, {var: 4})
+      species: Potw(P.Seel, {var: 2})
     }],
     4: [{
-      species: Potw(P.Mamoswine, {var: 1}),
+      species: Potw(P.Walrein, {var: 3}),
     }, {
-      species: Potw(P.Beartic, {var: 4})
+      species: Potw(P.Dewgong, {var: 2})
     }],
   },
   Snow: {
     3: [{
-      species: Potw(P.Piloswine, {var: 1}),
+      species: Potw(P.Sealeo, {var: 3}),
     }, {
-      species: Potw(P.Cubchoo, {var: 4})
+      species: Potw(P.Seel, {var: 2})
     }],
     4: [{
-      species: Potw(P.Mamoswine, {var: 1}),
+      species: Potw(P.Walrein, {var: 3}),
     }, {
-      species: Potw(P.Beartic, {var: 4})
+      species: Potw(P.Dewgong, {var: 2})
     }],
   },
   Thunderstorm: {
     3: [{
-      species: Potw(P.Stunfisk, {var: 1})
+      species: Potw(P.Eelektrik, {var: 4})
     }, {
-      species: Potw(P.Voltorb, {var: 1})
+      species: Potw(P.Electabuzz, {var: 1})
     }],
     4: [{
-      species: Potw(P.Stunfisk, {var: 1})
+      species: Potw(P.Eelektross, {var: 4})
     }, {
-      species: Potw(P.Electrode, {var: 1})
+      species: Potw(P.Electivire, {var: 1})
     }]
   },
   Sunny: {
     3: [{
-      species: Potw(P.Ekans, {var: 1})
+      species: Potw(P.Skiddo, {var: 2})
     }, {
-      species: Potw(P.Gurdurr, {var: 4})
+      species: Potw(P.Ivysaur, {var: 3})
     }],
     4: [{
-      species: Potw(P.Arbok, {var: 1})
+      species: Potw(P.Gogoat, {var: 2})
     }, {
-      species: Potw(P.Conkeldurr, {var: 4})
+      species: Potw(P.Venusaur, {var: 3})
     }]
   },
   Windy: {
     3: [{
-      species: Potw(P.Murkrow, {var: 2})
+      species: Potw(P.Skiploom, {var: 4})
     }, {
-      species: Potw(P.Spearow, {var: 1})
+      species: Potw(P.Rufflet, {var: 1})
     }],
     4: [{
-      species: Potw(P.Honchkrow, {var: 2})
+      species: Potw(P.Jumpluff, {var: 4})
     }, {
-      species: Potw(P.Fearow, {var: 1})
+      species: Potw(P.Braviary, {var: 1})
     }]
   },
 }
