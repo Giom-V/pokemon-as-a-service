@@ -42,7 +42,7 @@ export interface GtsEntry {
 
 type GtsCache = {[id: string]: GtsQueryEntry}
 
-const MAX_USER_TRADES = 4
+const MAX_USER_TRADES = 8
 
 const cacheRebuild = async () => {
   try {
@@ -271,10 +271,8 @@ export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, c
   if (data.speciesId.startsWith('potw-')) {
     throw new functions.https.HttpsError('failed-precondition', 'Using old badge format')
   }
-  const speciesId: Badge = data.speciesId.startsWith('potw-') ?
-    Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
-  const lookingForId: Badge = data.lookingForId.startsWith('potw-') ?
-    Badge.fromLegacy(data.lookingForId) : new Badge(data.lookingForId)
+  const speciesId: Badge = new Badge(data.speciesId)
+  const lookingForId: Badge = new Badge(data.lookingForId)
   if (speciesId.defaultTags?.includes('FAVORITE')) {
     throw new functions.https.HttpsError('failed-precondition', 'You cannot trade a favorite Pokemon.')
   }
