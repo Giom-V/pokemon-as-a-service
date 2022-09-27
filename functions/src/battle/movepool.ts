@@ -8688,6 +8688,18 @@ export const Movepool: Movepool = {
     name: 'Devastating Drake', type: 'Dragon',
     flavor: 'Draconic power is unleashed against the target.'
   }),
+  'Extreme Evoboost': {
+    name: 'Extreme Evoboost', type: 'Normal',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    attackKey: 'attack', defenseKey: 'defense',
+    flavor: 'Your Eevee gets the power of its friends to boost its stats',
+    aoe: 'Self',
+    onAfterMove: (inp) => {
+      const log = BUFF_ALL(inp, 1, 2)
+      log.add(`Eevee is joined by friends. Its stats rose sharply!`)
+      return log
+    }
+  },
   'Genesis Supernova': zMove({
     name: 'Genesis Supernova', type: 'Psychic',
     attackKey: 'spAttack', defenseKey: 'spDefense', power: 2.05,
@@ -8820,6 +8832,8 @@ Movepool['Hyper Voice_Pixelate'] = {...Movepool['Hyper Voice']}
 Movepool['Hyper Voice_Pixelate'].type = 'Fairy'
 Movepool['Body Slam_Refrigerate'] = {...Movepool['Body Slam']}
 Movepool['Body Slam_Refrigerate'].type = 'Ice'
+Movepool['Water Shuriken_BattleBond'] = {...Movepool['Water Shuriken']}
+Movepool['Water Shuriken_BattleBond'].onBeforeMove = ({move}) => HIT_MANY(move, 0.2, 3, 3),
 Movepool['Thunder Wave_Normalize'] = {...Movepool['Thunder Wave']}
 Movepool['Thunder Wave_Normalize'].type = 'Normal'
 Movepool['Hyper Voice_LiquidVoice'] = {...Movepool['Hyper Voice']}
