@@ -200,6 +200,8 @@ export const kalosBuilder = {
   'potw-658': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball',
+    forms: ['ash'],
+    syncableForms: ['ash'],
     eggBase: 'potw-656', eggGroup: ['Water 1'],
     pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
     hp: 72, attack: 95, defense: 67, spAttack: 103, spDefense: 71, speed: 122,
@@ -218,6 +220,30 @@ export const kalosBuilder = {
       ['Hydro Cannon', 'Extrasensory', 'Camouflage'],
       ['Water Pledge', 'Gunk Shot', 'Haze'],
       ['Surf', 'Echoed Voice', 'Bestow'],
+    ],
+  }),
+  'potw-658-ash': ensurePkmnBuilder({
+    species: 'Greninja', type1: 'Water', type2: 'Dark', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball',
+    eggBase: 'potw-656', eggGroup: ['Water 1'],
+    pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
+    hp: 72, attack: 145, defense: 67, spAttack: 153, spDefense: 71, speed: 132,
+    // move: ['Water Shuriken_BattleBond', 'Night Slash'], TODO
+    move: ['Water Shuriken', 'Night Slash'],
+    moveTMs: [
+      'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
+      'Icy Wind', 'Rock Tomb', 'Facade', 'Aerial Ace', 'Extrasensory', 
+      'Water Pulse', 'Rock Slide', 'Power-Up Punch', 'Giga Impact', 'Dark Pulse', 
+      'Secret Power', 'Surf', 'Cut', 'Strength', 'Rock Smash', 
+      'Waterfall', 'Protect', 'Swagger', 'Mud Sport', 'Hydro Cannon', 
+      'Rain Dance', 'Haze', 'Quick Attack', 'Attract', 'Substitute', 
+      'Work Up', 'Confide', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Blizzard', 'Smokescreen'],
+      ['Extrasensory', 'Camouflage'],
+      ['Gunk Shot', 'Haze'],
+      ['Echoed Voice', 'Bestow'],
     ],
   }),
   'potw-659': ensurePkmnBuilder({
@@ -511,6 +537,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Take Down', 'Leech Seed'],
+      ['Vine Whip', 'Stomping Tantrum', 'Double Team'],
     ],
   }),
   'potw-673': ensurePkmnBuilder({
@@ -531,6 +558,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Aerial Ace', 'Leech Seed'],
+      ['Stomping Tantrum', 'Bulk Up'],
     ],
   }),
   'potw-674': ensurePkmnBuilder({

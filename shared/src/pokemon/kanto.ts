@@ -852,7 +852,8 @@ export const kantoBuilder = {
     evolveTo: ['potw-026', 'potw-026-alolan'],
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
-    syncableForms: ['belle', 'libre', 'phd', /*'popstar', 'rockstar'*/],
+    forms: ['belle', 'libre', 'phd', 'popstar',/* 'rockstar'*/],
+    syncableForms: ['belle', 'libre', 'phd', 'popstar',/* 'rockstar'*/],
   }),
   // Cosplay Pikachus cannot breed nor can they evolve. They cannot be shiny.
   // See https://www.serebii.net/pokedex-xy/025.shtml
@@ -931,7 +932,6 @@ export const kantoBuilder = {
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
   }),
-  /*
   "potw-025-popstar": ensurePkmnBuilder({
     "move": ["Thunderbolt", 'Draining Kiss'],
     moveTMs: [
@@ -956,7 +956,7 @@ export const kantoBuilder = {
     "species": "Pikachu", "type1": "Electric",
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
-  }),
+  }),/*
   "potw-025-rockstar": ensurePkmnBuilder({
     "move": ["Thunderbolt", 'Meteor Mash'],
     moveTMs: [
@@ -3304,7 +3304,7 @@ export const kantoBuilder = {
       'Trick Room', 'Attract', 'Knock Off', 'Substitute', 'Wonder Room', 
       'Telekinesis', 'Endure', 'Confide', 'Taunt', 
     ],
-    novelMoves: [[],
+    novelMoves: [['Substitute', 'Hypnosis', 'Dream Eater', 'Sludge Bomb'],
       ['Mega Drain'],
       ['Dark Pulse', 'Confuse Ray'],
       ['Ice Punch', 'Reflect Type'],
