@@ -147,6 +147,7 @@ export class PageDowseComponent implements OnInit, OnDestroy {
             const {completion} = isLegendaryQuest[0]
             this.res.species = Badge.fromLegacy(data.species).toString()
             this.res.text = completion
+            this.res.label = Badge.fromLegacy(data.species).toLabel()
           } else {
             if (data.species) {
               this.dowseType = DowseType.POKEMON
