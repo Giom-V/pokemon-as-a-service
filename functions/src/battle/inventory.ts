@@ -1693,6 +1693,55 @@ export const Inventory: Inventory = {
       return new Log()
     }
   },
+  bottlecapatk: {
+    onBattleStart: (caster) => {
+      caster.attack += 16
+      return new Log().add(`${caster.species} exchanged its bottle cap for an Attack boost`)
+    }
+  },
+  bottlecapdef: {
+    onBattleStart: (caster) => {
+      caster.defense += 16
+      return new Log().add(`${caster.species} exchanged its bottle cap for a Defense boost`)
+    }
+  },
+  bottlecapspa: {
+    onBattleStart: (caster) => {
+      caster.spAttack += 16
+      return new Log().add(`${caster.species} exchanged its bottle cap for a Special Attack boost`)
+    }
+  },
+  bottlecapspd: {
+    onBattleStart: (caster) => {
+      caster.spDefense += 16
+      return new Log().add(`${caster.species} exchanged its bottle cap for a Special Defense boost`)
+    }
+  },
+  bottlecapspe: {
+    onBattleStart: (caster) => {
+      caster.speed += 16
+      return new Log().add(`${caster.species} exchanged its bottle cap for a Speed boost`)
+    }
+  },
+  bottlecaphp: {
+    onBattleStart: (caster) => {
+      caster.currentHp += 16
+      caster.totalHp += 16
+      return new Log().add(`${caster.species} exchanged its bottle cap for an HP boost`)
+    }
+  },
+  bottlecapgold: {
+    onBattleStart: (caster) => {
+      caster.attack += 16
+      caster.defense += 16
+      caster.spAttack += 16
+      caster.spDefense += 16
+      caster.speed += 16
+      caster.currentHp += 16
+      caster.totalHp += 16
+      return new Log().add(`${caster.species} exchanged its bottle cap for stat boosts`)
+    }
+  },
   // Actually terrains are always set, so this doesn't do anything...
   terrainextender: {},
   zbuginium: simpleZCrystal('Bug'),
