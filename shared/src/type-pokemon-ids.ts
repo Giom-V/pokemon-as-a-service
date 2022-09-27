@@ -1566,3 +1566,53 @@ export const Jangmo_o = 782
 export const Hakamo_o = 783
 // 784 potw-784
 export const Kommo_o = 784
+// 785 potw-785
+export const Tapu_Koko = 785
+// 786 potw-786
+export const Tapu_Lele = 786
+// 787 potw-787
+export const Tapu_Bulu = 787
+// 788 potw-788
+export const Tapu_Fini = 788
+// 789 potw-789
+export const Cosmog = 789
+// 790 potw-790
+export const Cosmoem = 790
+// 791 potw-791
+export const Solgaleo = 791
+// 792 potw-792
+export const Lunala = 792
+// 793 potw-793
+export const Nihilego = 793
+// 794 potw-794
+export const Buzzwole = 794
+// 795 potw-795
+export const Pheromosa = 795
+// 796 potw-796
+export const Xurkitree = 796
+// 797 potw-797
+export const Celesteela = 797
+// 798 potw-798
+export const Kartana = 798
+// 799 potw-799
+export const Guzzlord = 799
+// 800 potw-800
+export const Necrozma = 800
+// 801 potw-801
+export const Magearna = 801
+// 802 potw-802
+export const Marshadow = 802
+// 803 potw-803
+export const Poipole = 803
+// 804 potw-804
+export const Naganadel = 804
+// 805 potw-805
+export const Stakataka = 805
+// 806 potw-806
+export const Blacephalon = 806
+// 807 potw-807
+export const Zeraora = 807
+// 808 potw-808
+export const Meltan = 808
+// 809 potw-809
+export const Melmetal = 809

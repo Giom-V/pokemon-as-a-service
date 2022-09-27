@@ -193,6 +193,13 @@ export type BattleItemId =
   'mistyseed' |
   'psychicseed' |
   'terrainextender' |
+  'bottlecaphp' |
+  'bottlecapatk' |
+  'bottlecapdef' |
+  'bottlecapspa' |
+  'bottlecapspd' |
+  'bottlecapspe' |
+  'bottlecapgold' |
   'protectivepads' |
   'redorb' |
   'blueorb' |
@@ -245,8 +252,27 @@ export type BattleItemId =
   'diancieite' |
   'zbuginium' |
   'zdarkinium' |
+  'zdragonium' |
+  'zelectrium' |
+  'zfairium' |
+  'zfightinium' |
+  'zfirium' |
+  'zflyinium' |
+  'zghostium' |
+  'zgrassium' |
+  'zgroundium' |
+  'zicium' |
+  'znormalium' |
+  'zpoisonium' |
+  'zpsychicium' |
+  'zrockium' |
+  'zsteelium' |
+  'zwaterium' |
+  'zaloraichium' |
   'zdecidium' |
-  'zaloraichium'
+  'zeevium' |
+  'zincinium' |
+  'zmarshadium'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
@@ -325,7 +351,7 @@ export type TmTrId =
   'tm-Solar Blade' |
   'tm-Zing Zap' |
   'tm-Phantom Force' |
-  'tm-Dragon Hammer' |
+  'tm-Dragon Pulse' |
   'tm-Dazzling Gleam' |
   'tm-Fly' |
   'tm-Dragon Rage' |
@@ -347,6 +373,7 @@ export type TmTrId =
   'tm-Whirlpool' |
   'tm-Rock Climb' |
   'tm-Waterfall' |
+  'tm-Stomp' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |
