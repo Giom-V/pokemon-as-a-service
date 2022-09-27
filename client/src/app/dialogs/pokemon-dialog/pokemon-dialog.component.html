@@ -49,8 +49,8 @@
       </td>
     </tr>
   </table>
-  <mat-chip (removed)="clearSelection()" *ngIf="_selection.length">
-    {{selectedLabel}}
+  <mat-chip *ngFor="let s of _selection; index as i" (removed)="clearSelection(i)">
+    {{selectedLabel[i]}}
     <button matChipRemove>
       <mat-icon>cancel</mat-icon>
     </button>

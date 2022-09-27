@@ -75,7 +75,6 @@ export class DialogItemsComponent implements OnInit, OnDestroy {
   get selectedLabel() {
     return this._selection
       .map(item => ITEMS[item.item].label)
-      .join(', ')
   }
 
   constructor(
@@ -170,7 +169,11 @@ export class DialogItemsComponent implements OnInit, OnDestroy {
     this.selection.next(this._selection.map(v => v.item))
   }
 
-  reset() {
-    this._selection = []
+  reset(index?: number) {
+    if (index !== undefined) {
+      this._selection.splice(index, 1)
+    } else {
+      this._selection = []
+    }
   }
 }

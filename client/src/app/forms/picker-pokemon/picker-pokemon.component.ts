@@ -42,7 +42,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   get count() {
     if (this.filteredEntries.length === 0) return 0
     return Object.values(this.filteredEntries)
-      .map(([_, n]) => n)
+      .map(([_, n]) => n ?? 0)
       .reduce((p, c) => p + c)
       .toLocaleString()
   }

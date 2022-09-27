@@ -144,9 +144,13 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   }
 
   /** A light reset */
-  clearSelection() {
-    this._selection = []
-    this.selection.next([])
+  clearSelection(index?: number) {
+    if (index !== undefined) {
+      this._selection.splice(index, 1)
+    } else {
+      this._selection = []
+    }
+    this.selection.next(this._selection.map(x => x.species))
   }
 
   reset() {

@@ -19,8 +19,8 @@
     <small>{{hoverTxt?.description}}</small> 
   </div>
   <br><br>
-  <mat-chip (removed)="reset()" *ngIf="_selection.length">
-    {{selectedLabel}}
+  <mat-chip *ngFor="let item of _selection; index as i" (removed)="reset(i)">
+    {{selectedLabel[i]}}
     <button matChipRemove>
       <mat-icon>cancel</mat-icon>
     </button>
