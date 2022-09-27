@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 import { ManagerService } from '../manager.service';
-import { zMovePower, zMoveMapping, specialZMoveMapping } from '../../../../../shared/src/zmoves'
+import { zMovePower, zMoveMapping } from '../../../../../shared/src/zmoves'
+import { FirebaseService } from 'src/app/service/firebase.service';
 
 @Component({
   selector: 'dialog-movedex',
@@ -14,6 +15,8 @@ export class MovedexComponent {
   power?: string
   metadata?: any
   accuracy?: string
+  showZMove = false
+  firebaseListener: any
 
   get zpower() {
     return zMovePower(this.metadata?.power ?? 0)
@@ -25,7 +28,10 @@ export class MovedexComponent {
     return zMoveMapping[this.metadata.type]
   }
 
-  constructor(private dialogs: ManagerService) { }
+  constructor(
+    private dialogs: ManagerService,
+    private firebase: FirebaseService,
+  ) { }
 
   openDialog(move: MoveId) {
     this.move = move
@@ -39,9 +45,16 @@ export class MovedexComponent {
     this.accuracy = this.metadata.accuracy === Infinity ?
       '--' :
       `${Math.round(this.metadata.accuracy * 100)}%`
+    this.firebaseListener = this.firebase.subscribeUser(user => {
+      if (!user) return
+      if (user && user.items.zpowerring) {
+        this.showZMove = true
+      }
+    })
   }
 
   close() {
     this.dialogs.closeMovedex()
+    this.firebaseListener?.unsubscribe()
   }
 }
