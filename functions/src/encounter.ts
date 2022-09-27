@@ -1533,6 +1533,7 @@ const ENCOUNTERS_FEATHERBALL = (user: Users.Doc, now: Date, location: Location, 
   const day = new Date().getDate()
   const list: BadgeId[] = []
   list.push(...addIf(P.Starly, {count: 2}, p))
+  list.push(...addIf(P.Zubat, {count: 2}, p))
 
   list.push(...addIf(P.Magikarp, {count: 2}, p))
   list.push(...addIf(P.Mantyke, {count: 2}, p))
