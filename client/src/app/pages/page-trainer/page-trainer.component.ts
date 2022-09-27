@@ -146,7 +146,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
       // Data is deposited solely in DevTools Network tab.
       // This is a temporary output.
       const res = await this.firebase.exec<F.UserHistory.Req, F.UserHistory.Res>('user_history', {})
-      this.download(res.data)
+      this.download(JSON.stringify(res.data))
     } catch (e) {
       this.snackbar.open(e.message, '', {duration: 5000})
     } finally {
@@ -154,7 +154,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
     }
   }
 
-  download(data) {
+  download(data: string) {
     const element = document.createElement('a')
     element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(data))
     element.setAttribute('download', `${this.user!.ldap}.json`)
