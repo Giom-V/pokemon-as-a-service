@@ -713,6 +713,30 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => true,
   },
+  pinkpokeblock: {
+    filter: [
+      B2.Potw(P.Pikachu),
+    ],
+    pokemon: {
+      [B2.Potw(P.Pikachu)]: {
+        badge: B2.Potw(P.Pikachu, {form: 'popstar'}),
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  // redpokeblock: {
+  //   filter: [
+  //     B2.Potw(P.Pikachu),
+  //   ],
+  //   pokemon: {
+  //     [B2.Potw(P.Pikachu)]: {
+  //       badge: B2.Potw(P.Pikachu, {form: 'rockstar'}),
+  //     },
+  //   },
+  //   usable: () => true,
+  //   consumes: () => true,
+  // },
   razorclaw: {
     filter: [
       B2.Potw(P.Sneasel),
