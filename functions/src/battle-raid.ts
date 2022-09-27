@@ -132,7 +132,8 @@ export const raid_create = functions.https.onCall(async (data, context) => {
   let filterBadges = getAllPokemon(hostData)
   if (rating === 7) {
     filterBadges = filterBadges.filter(
-      b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.fromLegacy(b).toSimple()))
+      b => Pkmn.get(new Badge(b).toLegacyString())?.tiers?.includes('Tiny Cup')
+    )
   }
   const entry: any = {
     host,

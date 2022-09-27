@@ -246,7 +246,8 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
     this.pokemon.usePredicate((x) => {
       const badge = new Badge(x)
       const lookupId = badge.toLegacyString()
-      return get(lookupId).tiers?.includes(this.selectedTier)
+      return get(lookupId).tiers?.includes(this.selectedTier) ||
+        (this.selectedTier === 'Beginners Cup' && get(lookupId).tiers?.includes('Traditional'))
     })
     this.pokemon.open()
   }
