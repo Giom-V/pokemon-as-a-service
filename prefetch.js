@@ -11,7 +11,10 @@ function parseSpecies(html, gen) {
   } else if (gen === 'sm') {
     const reg = new RegExp('fooinfo">(.*)<')
     return reg.exec(html)[1]
-  }
+  } else if (gen === 'usum') {
+    const reg = new RegExp('fooinfo">(.*)<')
+    return reg.exec(html)[1]
+  } 
 }
 
 function parseEggGroup(html, gen) {
@@ -29,7 +32,7 @@ function parseEggGroup(html, gen) {
       return ''
     }
     return `'${reg.exec(html)[1]}'`
-  } else if (gen === 'sm') {
+  } else if (gen === 'sm' || gen === 'usum') {
     const reg = new RegExp('sm/egg/.*.shtml">(.*)</a>')
     const exec = reg.exec(html)
     if (exec === null) {
@@ -60,6 +63,12 @@ function parsePokedex(html, gen) {
     return reg.exec(html2)[1]
   } else if (gen === 'sm') {
     const html2 = html.replace(/\n/g, ' ').split('foosun">Sun</td>')[2]
+    const reg = new RegExp('<td class="fooinfo">(.*?)<\/td>')
+    // return reg.exec(html)[1]
+    // console.log(reg.exec(html2).length, reg.exec(html2)[1])
+    return reg.exec(html2)[1].replace('&#233;', 'é')
+  } else if (gen === 'usum') {
+    const html2 = html.replace(/\n/g, ' ').split('foousun">Ultra Sun</td>')[2]
     const reg = new RegExp('<td class="fooinfo">(.*?)<\/td>')
     // return reg.exec(html)[1]
     // console.log(reg.exec(html2).length, reg.exec(html2)[1])
@@ -97,7 +106,7 @@ function parseStats(html, gen) {
       html3[6].replace(/<\/td>.*/s, ''),
     ]
     return `hp: ${stats[1]}, attack: ${stats[2]}, defense: ${stats[3]}, spAttack: ${stats[4]}, spDefense: ${stats[5]}, speed: ${stats[6]},`
-  } else if (gen === 'sm') {
+  } else if (gen === 'sm' || gen === 'usum') {
     const html2 = html.replace(/\n/g, ' ')
     const reg = new RegExp('Base Stats - Total:(.*)', 's')
     const html3 = reg.exec(html2)[1].split('<td align="center" class="fooinfo">')
@@ -164,7 +173,7 @@ function parseTypes(html, gen) {
         out += `type${typeNo++}: '${titleCase}', `
       }
     }
-  } else if (gen === 'sm') {
+  } else if (gen === 'sm' || gen === 'usum') {
     const reg = new RegExp('<td class="cen">(.*)</td>')
     const links = reg.exec(html)[1].split('<a')
     // console.log(links)
@@ -182,11 +191,15 @@ function parseTypes(html, gen) {
 }
 
 async function getPrelimInfo(id, gen) {
-  const page = await fetch(`https://serebii.net/pokedex-${gen}/${id}.shtml`)
+  const genPath = (() => {
+    if (gen === 'usum') return 'sm'
+    return gen
+  })()
+  const page = await fetch(`https://serebii.net/pokedex-${genPath}/${id}.shtml`)
   const text = await page.text()
   const tms = (await getTms(id)).split('\n').slice(1).join('\n')
   const tiers = (() => {
-    if (gen === 'sm') {
+    if (gen === 'sm' || gen === 'usum') {
       return "/* 'Ultra Cup' */"
     }
   })()
