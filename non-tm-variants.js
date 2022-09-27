@@ -21,9 +21,11 @@ function print(pokemon, key, i, move) {
 }
 
 let counter = 0
+let total = 0
 for (const [key, pokemon] of Object.entries(datastore)) {
   if (pokemon.novelMoves) {
     for (let i = 1; i < pokemon.novelMoves.length; i++) {
+      total++
       let canChange = false
       if (i === 3) continue // tutor3
       for (let j = 0; j < pokemon.novelMoves[i].length; j++) {
@@ -44,4 +46,4 @@ for (const [key, pokemon] of Object.entries(datastore)) {
   }
 }
 
-console.log(`Is ${counter}/${Object.keys(datastore).length}`)
+console.log(`Is ${counter}/${total}`)

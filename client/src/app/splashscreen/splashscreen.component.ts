@@ -43,7 +43,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.27'
+  appVersion: string = 'v2.6.28'
   needLogin: boolean = false
   selectedTip: string = '...'
 
