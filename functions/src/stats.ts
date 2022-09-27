@@ -420,29 +420,29 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
       console.log('Appended to Shiny Pokemon')
 
       // Append to tab "Battle Box"
-      const {battleBoxUsage} = await getBattleBoxStats(AFTER)
-      await sheets.spreadsheets.values.append({
-        spreadsheetId,
-        range: 'Battle Box!A1:BL',
-        valueInputOption: 'USER_ENTERED',
-        requestBody: {
-          range: 'Battle Box!A1:BL',
-          values: [[
-            undefined,
-            ...battleBoxCols.eligible
-              .map(item => {
-                let sum = 0
-                pokemonFormTypes.forEach(form => {
-                  if (battleBoxUsage.has(`${item}${form}`)) {
-                    sum += battleBoxUsage.get(`${item}${form}`)
-                  }
-                })
-                return sum
-              })
-          ]]
-        }
-      })
-      console.log('Appended to Battle Box')
+      // const {battleBoxUsage} = await getBattleBoxStats(AFTER)
+      // await sheets.spreadsheets.values.append({
+      //   spreadsheetId,
+      //   range: 'Battle Box!A1:BL',
+      //   valueInputOption: 'USER_ENTERED',
+      //   requestBody: {
+      //     range: 'Battle Box!A1:BL',
+      //     values: [[
+      //       undefined,
+      //       ...battleBoxCols.eligible
+      //         .map(item => {
+      //           let sum = 0
+      //           pokemonFormTypes.forEach(form => {
+      //             if (battleBoxUsage.has(`${item}${form}`)) {
+      //               sum += battleBoxUsage.get(`${item}${form}`)
+      //             }
+      //           })
+      //           return sum
+      //         })
+      //     ]]
+      //   }
+      // })
+      // console.log('Appended to Battle Box')
 
       // Append to tab "Battle Stadium"
       const {battleStadiumUsage} = await getBattleStadiumStats(AFTER)

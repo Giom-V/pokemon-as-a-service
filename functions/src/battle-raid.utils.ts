@@ -12,6 +12,7 @@ import { getLocation } from "./location"
 import { toRequirements } from "./users"
 import { PokemonId } from "../../shared/src/pokemon/types"
 import { EXPIRY_TIME, raidBattleSettings as sharedSettings, SharedRaidSetting } from "../../shared/src/raid-settings"
+import { get } from "../../shared/src/pokemon"
 
 // STATES
 export const CREATED = 0
@@ -829,7 +830,8 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
       let filterBadges = Object.keys(user.pokemon) as PokemonId[]
       if (raid.rating === 7) {
         filterBadges = filterBadges.filter(
-          b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
+          b => get(new Badge(b).toLegacyString())?.tiers?.includes('Tiny Cup')
+        )
       }
       if (!filterBadges.length) {
         throw new Error('You have no smol Pokémon.')
@@ -853,7 +855,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
       }
 
       if (raid.rating === 7 &&
-          !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
+          !get(new Badge(species).toLegacyString())?.tiers?.includes('Tiny Cup')) {
         throw new Error(`You cannot use ${species}. It is not smol.`)
       }
 

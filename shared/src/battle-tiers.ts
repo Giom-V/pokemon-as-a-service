@@ -1,7 +1,5 @@
-import { BadgeId, PokemonDoc } from './pokemon/types'
 import { ItemId } from './items-list'
 import * as Prizes from './prizes'
-import {datastore} from './pokemon';
 
 export type Tier =
   'Traditional' |
@@ -436,7 +434,6 @@ const ArceusCup: BattleTier = {
   },
   prizes: ArceusCupPrizeList,
 }
-
 
 const TinyCup: BattleTier = {
   label: 'Tiny Cup',
