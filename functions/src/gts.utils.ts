@@ -308,12 +308,26 @@ export const trainerVerify = (user: Users.Doc, species: PokemonId, item?: ItemId
  * @returns An object including an ItemEntry
  */
 export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: PokemonId, item: ItemId | null, otherBadge: PokemonId | null) => {
-  let html = ''
-  let itemEntry: any = undefined
-
   if (!hasPokemon(origin, badge)) {
     throw new Error(`Origin does not have Pokémon ${badge}: -1`)
   }
+  return swapNoCheck(origin, destination, destinationId, badge, item, otherBadge)
+}
+
+/**
+ * Creates an in-memory data send b/w two accounts without checking if they have Pokémon
+ * @param origin The user doc for who initiated the swap
+ * @param destination The user doc accepting the swap, the recipient
+ * @param destinationId Recipient user id
+ * @param badge The Pokemon being sent
+ * @param item Optional item being sent along with Pokemon
+ * @param otherBadge Pokemon being traded with this one, used for Shelmet/Karrablast.
+ * @returns An object including an ItemEntry
+ */
+ export const swapNoCheck = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: PokemonId, item: ItemId | null, otherBadge: PokemonId | null) => {
+  let html = ''
+  let itemEntry: any = undefined
+
   const swapBadge = new Badge(badge)
   const otherSwapBadge = new Badge(otherBadge!)
   removePokemon(origin, swapBadge)

@@ -7,7 +7,7 @@ import { DbTradeRoom, Users } from './db-types';
 import * as Pkmn from '../../shared/src/pokemon'
 import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { hasItem, hasPokemon, hasPokemonFuzzy } from './users.utils';
-import { swap } from './gts.utils';
+import { swap, swapNoCheck } from './gts.utils';
 import * as A from './adventure-log'
 import { salamander } from '@fleker/salamander';
 import {Badge} from '../../shared/src/badge3'
@@ -92,8 +92,7 @@ export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req,
       'Trades that use the legacy badge format are no longer supported. Please send a new badge format and/or use the updated website.')
   }
 
-  const badge = species.startsWith('potw-') ?
-    Badge.fromLegacy(species) : new Badge(species)
+  const badge = new Badge(species)
   if (badge.defaultTags?.includes('FAVORITE')) {
     throw new functions.https.HttpsError('failed-precondition', 'You cannot trade a favorite Pokemon.')
   }
@@ -109,17 +108,20 @@ export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req,
       'You are yourself')
   }
 
-  const offerPkmn = Pkmn.get(badge.toLegacyString())
-  if (!species || !offerPkmn) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `No species ${offerPkmn}`)
-  }
-
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
-  if (!hasPokemon(user, badge.toString())) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `[T-HPF] You do not have species ${badge.toSimple()}/${badge.toString()}`)
+
+  if (species !== null) {
+    const offerPkmn = Pkmn.get(badge.toLegacyString())
+    if (!species || !offerPkmn) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `No species ${offerPkmn}`)
+    }
+
+    if (!hasPokemon(user, badge.toString())) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `[T-HPF] You do not have species ${badge.toSimple()}/${badge.toString()}`)
+    }
   }
 
   if (item) {
@@ -168,6 +170,11 @@ export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.
       'You are yourself')
   }
 
+  if (room.host?.offerSpecies === null || room.player?.offerSpecies === null) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You need to offer a Pokémon at the very least')
+  }
+
   const performSwap = (async (room: DbTradeRoom) => {
     const speciesId1 = new Badge(room.host!.offerSpecies!).toLegacyString()
     const speciesId2 = new Badge(room.player!.offerSpecies!).toLegacyString()
@@ -191,10 +198,20 @@ export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.
       const playerDoc = await t.get<Users.Doc>(playerRef)
       const player = playerDoc.data()
 
+      if (!hasPokemon(host, room.host!.offerSpecies!)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `[T-HP] Host does not have species ${room.host!.offerSpecies!}`)
+      }
+
+      if (!hasPokemon(player, room.player!.offerSpecies!)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `[T-HP] Player does not have species ${room.player!.offerSpecies!}`)
+      }
+
       const hostOffer = new Badge(room.host!.offerSpecies!).toString()
       const playerOffer = new Badge(room.player!.offerSpecies!).toString()
-      const dataP = swap(host, player, room.player!.id, hostOffer, room.host!.offerItem, playerOffer)
-      const dataH = swap(player, host, room.host.id, playerOffer, room.player!.offerItem, hostOffer);
+      const dataP = swapNoCheck(host, player, room.player!.id, hostOffer, room.host!.offerItem, playerOffer)
+      const dataH = swapNoCheck(player, host, room.host.id, playerOffer, room.player!.offerItem, hostOffer);
 
       (host as any).trainersTraded = FieldValue.increment(1);
       (player as any).trainersTraded = FieldValue.increment(1);
