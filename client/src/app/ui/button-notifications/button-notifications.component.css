@@ -36,3 +36,9 @@ small {
   font-size: 10pt;
   margin-top: 16px;
 }
+
+@media (display-mode: window-controls-overlay) {
+  button {
+    height: 26px;
+  }
+}

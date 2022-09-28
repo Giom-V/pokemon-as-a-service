@@ -53,6 +53,21 @@ img.small {
   );
 }
 
+@media (display-mode: window-controls-overlay) {
+  #bar {
+    height: 28px;
+    background: linear-gradient(to right,
+        var(--type-ground) 17%,
+        var(--type-fire) 17% 33%,
+        var(--type-grass) 33% 50%,
+        var(--type-grass) 50% 67%,
+        var(--type-fire) 67% 84%,
+        var(--type-ground) 84% 90%,
+        rgba(63, 81, 181, 1) 90% 100%
+    );
+  }
+}
+
 h1 {
   margin-top: 140px;
   margin-bottom: 100px;

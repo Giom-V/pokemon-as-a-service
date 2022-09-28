@@ -13,3 +13,9 @@ dialog {
 li.pnt {
   cursor: pointer;
 }
+
+@media (display-mode: window-controls-overlay) {
+  button {
+    height: 26px;
+  }
+}

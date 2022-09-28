@@ -135,12 +135,11 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       } else {
         this.firestoreManual = false
       }
+      // Apply PWA overlay
+      if ('windowControlsOverlay' in navigator && localStorage.getItem('localSetting_overlay') === 'true') {
+        // this.pwaClass = 'pwa'
+      }
     })
-    // Apply PWA overlay
-    if ('windowControlsOverlay' in navigator) {
-      console.info('You have windowControlsOverlay in your browser! But this feature is not being used.')
-      // this.pwaClass = 'pwa'
-    }
     if (window.innerWidth < 600) {
       this.drawerOpen = 'false'
       this.drawerMode = 'over'

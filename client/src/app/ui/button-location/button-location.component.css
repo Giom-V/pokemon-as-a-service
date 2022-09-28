@@ -9,3 +9,9 @@ div[secondary] {
 dialog {
   font-size: 11pt;
 }
+
+@media (display-mode: window-controls-overlay) {
+  button {
+    height: 26px;
+  }
+}

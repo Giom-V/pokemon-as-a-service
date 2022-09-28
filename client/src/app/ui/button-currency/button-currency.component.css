@@ -17,3 +17,9 @@ li {
 sprite-item {
   vertical-align: bottom;
 }
+
+@media (display-mode: window-controls-overlay) {
+  button {
+    height: 26px;
+  }
+}

@@ -30,14 +30,39 @@ mat-toolbar {
 }
 
 /* See https://web.dev/window-controls-overlay/ */
-mat-toolbar.pwa {
-  position: fixed;
-  left: env(titlebar-area-x, inherit);
-  top: env(titlebar-area-y, inherit);
-  width: env(titlebar-area-width, 100%);
-  height: env(titlebar-area-height, 64px);
-  -webkit-app-region: drag;
-  app-region: drag;
+@media (display-mode: window-controls-overlay) {
+  /* React on display mode changes. */ 
+  mat-toolbar {
+    position: fixed;
+    left: env(titlebar-area-x, 0);
+    top: env(titlebar-area-y, 0);
+    width: env(titlebar-area-width, 100%);
+    /* height: env(titlebar-area-height, 64px); */
+    -webkit-app-region: drag;
+    app-region: drag;
+    height: 28px;
+    background: linear-gradient(90deg, var(--card-background-color) 0%, var(--card-background-color) 80%, rgba(63,81,181,1) 100%);
+  }
+
+  mat-toolbar button, mat-toolbar sprite-pokemon {
+    /* margin-left: 240px; */
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+
+  mat-toolbar button, button-currency, button-timers, button-events, button-location, button-notifications {
+    height: 24px;
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+
+  mat-toolbar span {
+    font-size: 13pt;
+  }
+
+  mat-drawer.mat-drawer-opened {
+    margin-top: 28px;
+  }
 }
 
 mat-toolbar button[mat-icon-button] {

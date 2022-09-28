@@ -83,22 +83,30 @@ export class PageDowseComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    const hiddenId = window.location.search.substring(1, window.location.search.length - 1)
     this.firebaseListener = this.firebase.subscribeUser(user => {
-      if (user && !this.loaded) {
-        this.dowse()
+      if (user && !this.loaded && hiddenId) {
+        this.dowse(hiddenId)
         this.loaded = true
       }
     })
     if ('launchQueue' in window && 'files' in (window as any).LaunchParams.prototype) {
       // https://web.dev/file-handling/
       console.info('The File Handling API is supported.');
-      (window as any).launchQueue.setConsumer((params) => {
+      (window as any).launchQueue.setConsumer(async (params) => {
         if (!params.files.length) {
           return;
         }
         for (const handle of params.files) {
-          console.info('Obtained handler', handle)
           // From here we will read the handle and perform the appropriate dowse
+          console.log(handle)
+          const file = await handle.getFile()
+          console.log(file)
+          const rawText = await file.text()
+          console.log(rawText)
+          const {id} = JSON.parse(rawText)
+          console.log(id)
+          this.dowse(id)
         }
       })
     }
@@ -108,8 +116,7 @@ export class PageDowseComponent implements OnInit, OnDestroy {
     this.firebaseListener?.unsubscribe()
   }
 
-  async dowse() {
-    const hiddenId = window.location.search.substring(1, window.location.search.length - 1)
+  async dowse(hiddenId: string) {
     try {
       const res = await this.firebase.exec<Req, Res>('dowse', {hiddenId})
       const {data} = res

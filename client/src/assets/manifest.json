@@ -40,16 +40,16 @@
     "description": "Create, view, and join raids",
     "url": "/raids",
     "icons": [{
-      "src": "/images/sprites/items/potw-item-wishingpiece.png",
-      "sizes": "24x24"
+      "src": "/images/potw-item-wishingpiece96.png",
+      "sizes": "96x96"
     }]
   }],
   "file_handlers": [{
     "action": "/dowsing",
     "accept": {
-      "text/plain": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"],
-      "text/*": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"],
-      "application/vnd.pokemon-of-the-week+text": [".pkmnegg", ".pkmn", ".potw", ".json", ".txt"]
+      "text/plain": [".pkmnegg", ".pkmn", ".potw"],
+      "text/*": [".pkmnegg", ".pkmn", ".potw"],
+      "application/vnd.pokemon-of-the-week+text": [".pkmnegg", ".pkmn", ".potw"]
     },
     "icons": [{
       "src": "images/null144.png",
