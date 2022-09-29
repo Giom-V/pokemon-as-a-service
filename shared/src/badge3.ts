@@ -374,7 +374,9 @@ export class Badge {
     let res = dbRes.species
     const {form, gender, shiny, variant} = this.personality
     if (form && dbRes.syncableForms!.includes(form)) {
-      res += ' ' + form.substring(0,1).toUpperCase() + form.substring(1)
+      form.split('_').forEach(f => {
+        res += ' ' + f.substring(0,1).toUpperCase() + f.substring(1)
+      })
     }
     if (variant !== undefined) {
       const superscripts = [

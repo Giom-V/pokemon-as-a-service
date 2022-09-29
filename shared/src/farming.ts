@@ -118,7 +118,7 @@ const fertilizerPokemon: FertilizerEncounters = {
   // https://serebii.net/omegarubyalphasapphire/dexnav.shtml
   classicmulch: [
     P.Lillipup, P.Sewaddle, P.Zorua, P.Tympole, P.Gothita,
-    Potw(P.Shellos, {form: 'eastsea'}), Potw(P.Shellos, {form: 'westsea'}),
+    Potw(P.Shellos, {form: 'east_sea'}), Potw(P.Shellos, {form: 'west_sea'}),
     P.Chatot, P.Pidove, P.Krabby, P.Frillish,
     P.Skrelp, P.Clauncher, P.Trubbish, P.Gible, P.Sandile,
     P.Dwebble, P.Ponyta, P.Tyrogue, P.Throh, P.Sawk, P.Scraggy,

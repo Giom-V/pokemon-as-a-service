@@ -1517,7 +1517,7 @@ export const captureReshiram: LegendaryQuest = {
     completed: requireItem('lightstone'),
     msg: 'There is a dragon hidden in a bright stone.'
   }, {
-    completed: requirePotw(Potw(P.Basculin, {form: 'redstripe'})),
+    completed: requirePotw(Potw(P.Basculin, {form: 'red_stripe'})),
     msg: 'This Pokémon has a red stripe similar to the red accents of the dragon.'
   }, {
     completed: requirePotw(P.Whimsicott),
@@ -1545,7 +1545,7 @@ export const captureZekrom: LegendaryQuest = {
     completed: requireItem('darkstone'),
     msg: 'There is a dragon hidden in a dark stone.'
   }, {
-    completed: requirePotw(Potw(P.Basculin, {form: 'bluestripe'})),
+    completed: requirePotw(Potw(P.Basculin, {form: 'blue_stripe'})),
     msg: 'This Pokémon has a blue stripe similar to the blue accents of the dragon.'
   }, {
     completed: requirePotw(P.Lilligant),

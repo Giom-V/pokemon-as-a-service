@@ -21,7 +21,7 @@ test('Verify full encode/decode', t => {
     gender: '',
     shiny: false,
     affectionate: false,
-    form: 'bluestripe',
+    form: 'blue_stripe',
     location: 'AT-VIE',
   }))
   t.is(basculin.toString(), '8C#h4043')
@@ -61,7 +61,7 @@ test('Personality parsing', t => {
   t.is('', basculin.gender)
   t.false(basculin.shiny)
   t.false(basculin.affectionate)
-  t.is('bluestripe', basculin.form)
+  t.is('blue_stripe', basculin.form)
   t.is('AT-VIE', basculin.location)
 
   const femaleSnorunt = B.toPersonality('i-LY3', 361)
@@ -85,7 +85,7 @@ test('Personality parsing', t => {
 test('Personality encoding', t => {
   const basculin: B.Personality = {
     affectionate: false,
-    form: 'bluestripe',
+    form: 'blue_stripe',
     location: 'AT-VIE',
     pokeball: 'repeatball',
     gender: '',
@@ -149,10 +149,10 @@ test('toLabel', t => {
     gender: '',
     shiny: false,
     affectionate: false,
-    form: 'bluestripe',
+    form: 'blue_stripe',
     location: 'AT-VIE',
   }))
-  t.is(basculin.toLabel(), 'Basculin Bluestripe¹')
+  t.is(basculin.toLabel(), 'Basculin Blue Stripe¹')
 
   const snorunt = new Badge(B.Pokemon(SNORUNT, {
     affectionate: false,

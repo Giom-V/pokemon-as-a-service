@@ -56,17 +56,17 @@ export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} =
     1: [{
       species: Potw(P.Rattata, {var: 1})
     }, {
-      species: Potw(P.Shellos, {var: 1, form: 'westsea'})
+      species: Potw(P.Shellos, {var: 1, form: 'west_sea'})
     }],
     2: [{
       species: Potw(P.Raticate, {var: 1})
     }, {
-      species: Potw(P.Shellos, {var: 1, form: 'westsea'})
+      species: Potw(P.Shellos, {var: 1, form: 'west_sea'})
     }],
     3: [{
       species: Potw(P.Raticate, {var: 1})
     }, {
-      species: Potw(P.Gastrodon, {var: 1, form: 'westsea'})
+      species: Potw(P.Gastrodon, {var: 1, form: 'west_sea'})
     }]
   },
   'South America': {
@@ -107,17 +107,17 @@ export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} =
     1: [{
       species: Potw(P.Drowzee, {var: 4})
     }, {
-      species: Potw(P.Shellos, {form: 'eastsea', var: 2})
+      species: Potw(P.Shellos, {form: 'east_sea', var: 2})
     }],
     2: [{
       species: Potw(P.Hypno, {var: 4})
     }, {
-      species: Potw(P.Shellos, {form: 'eastsea', var: 2})
+      species: Potw(P.Shellos, {form: 'east_sea', var: 2})
     }],
     3: [{
       species: Potw(P.Hypno, {var: 4})
     }, {
-      species: Potw(P.Gastrodon, {form: 'eastsea', var: 2})
+      species: Potw(P.Gastrodon, {form: 'east_sea', var: 2})
     }]
   },
   'Africa / Middle East': {

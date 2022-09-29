@@ -1021,7 +1021,7 @@ export const sinnohBuilder = {
     ],
   }),
   'potw-422': ensurePkmnBuilder({
-    species: 'Shellos', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
+    species: 'Shellos', forms: ['west_sea', 'east_sea'], syncableForms: ['west_sea', 'east_sea'],
     type1: 'Water',
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD',
     pokedex: `Its colors and shapes differ from region to region. In the Sinnoh region, two types are confirmed.`,
@@ -1045,7 +1045,7 @@ export const sinnohBuilder = {
     ],
   }),
   'potw-423': ensurePkmnBuilder({
-    species: 'Gastrodon', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
+    species: 'Gastrodon', forms: ['west_sea', 'east_sea'], syncableForms: ['west_sea', 'east_sea'],
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     type1: 'Water', type2: 'Ground',
     pokedex: `It has a pliable body without any bones. If any part of its body is torn off, it grows right back.`,
@@ -1229,6 +1229,7 @@ export const sinnohBuilder = {
       ['Psychic'],
       ['Thunderbolt', 'Thunder Wave'],
       ['Power Gem', 'Lucky Chant'],
+      ['Dazzling Gleam', 'Pain Split'],
     ],
   }),
   'potw-430': ensurePkmnBuilder({

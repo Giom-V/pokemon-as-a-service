@@ -18,7 +18,7 @@ test('requirePokemon', t => {
     pokemon: {
       [Pokemon(I.Bulbasaur)]: 1,
       [Pokemon(I.Castform, {form: 'rainy'})]: 1,
-      [Pokemon(I.Shellos, {form: 'eastsea'})]: 1,
+      [Pokemon(I.Shellos, {form: 'east_sea'})]: 1,
       [Pokemon(I.Wormadam, {form: 'plant', gender: 'female', shiny: true})]: 1,
       [Pokemon(I.Wormadam, {form: 'sandy', gender: 'female', variant: 2})]: 1,
       [Pokemon(I.Wormadam, {form: 'trash'})]: 1,

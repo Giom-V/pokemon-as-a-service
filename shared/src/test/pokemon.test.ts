@@ -73,6 +73,9 @@ test('Replace moves in variant', t => {
   })
   // Should replace third move Ancient Power; and add Stone Edge
   t.deepEqual(unfezant4.move, ['Uproar', 'Air Cutter', 'Defog', 'Roost'])
+
+  const pikachuPhd = Pkmn.get(`${P.Pikachu}-phd-var4`)!
+  t.is(pikachuPhd.move[1], 'Electric Terrain')
 })
 
 test('Variants have four moves', t => {

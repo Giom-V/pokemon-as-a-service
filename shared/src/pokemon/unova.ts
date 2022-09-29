@@ -1292,7 +1292,7 @@ export const unovaBuilder = {
   }),
   'potw-550': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
-    syncableForms: ['redstripe', 'bluestripe'],
+    syncableForms: ['red_stripe', 'blue_stripe'],
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/], shiny: 'WILD',
     eggBase: 'potw-550', eggGroup: ['Water 2'],
     pokedex: `Red and blue Basculin get along so poorly, they'll start fighting instantly. These Pokémon are very hostile.`,
@@ -3343,7 +3343,10 @@ export const unovaBuilder = {
       'Reflect', 'Safeguard', 'Quick Attack', 'Rock Polish', 'Substitute', 
       'Hone Claws', 'Quick Guard', 'Work Up', 'Confide', 'Taunt', 
       'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Metal Burst', 'X-Scissor', 'Work Up'],
+    ],
   }),
   'potw-639': ensurePkmnBuilder({
     species: 'Terrakion', type1: 'Rock', type2: 'Fighting',
@@ -3360,7 +3363,10 @@ export const unovaBuilder = {
       'Sandstorm', 'Reflect', 'Safeguard', 'Quick Attack', 'Rock Polish', 
       'Substitute', 'Quick Guard', 'Work Up', 'Confide', 'Taunt', 
       'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Poison Jab', 'Work Up'],
+    ],
   }),
   'potw-640': ensurePkmnBuilder({
     species: 'Virizion', type1: 'Grass', type2: 'Fighting',
@@ -3376,8 +3382,10 @@ export const unovaBuilder = {
       'Swagger', 'Calm Mind', 'Swords Dance', 'Sunny Day', 'Reflect', 
       'Light Screen', 'Safeguard', 'Quick Attack', 'Substitute', 'Quick Guard', 
       'Work Up', 'Confide', 'Flash', 'Taunt', 'Laser Focus', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Giga Drain', 'Aerial Ace', 'Work Up'],
+    ],
   }),
   'potw-641': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying', syncableForms: ['incarnate', 'therian'],
@@ -3393,7 +3401,10 @@ export const unovaBuilder = {
       'Rock Smash', 'Protect', 'Swagger', 'Bulk Up', 'Agility', 
       'Defog', 'Rain Dance', 'Embargo', 'Tailwind', 'Attract', 
       'Knock Off', 'Substitute', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Extrasensory', 'Hammer Arm', 'Rain Dance'],
+    ],
   }),
   'potw-641-incarnate': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
@@ -3409,7 +3420,10 @@ export const unovaBuilder = {
       'Rock Smash', 'Protect', 'Swagger', 'Bulk Up', 'Agility', 
       'Defog', 'Rain Dance', 'Embargo', 'Tailwind', 'Attract', 
       'Knock Off', 'Substitute', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Extrasensory', 'Hammer Arm', 'Rain Dance'],
+    ],
   }),
   'potw-641-therian': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
@@ -3425,7 +3439,10 @@ export const unovaBuilder = {
       'Rock Smash', 'Protect', 'Swagger', 'Bulk Up', 'Agility', 
       'Defog', 'Rain Dance', 'Embargo', 'Tailwind', 'Attract', 
       'Knock Off', 'Substitute', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Extrasensory', 'Dark Pulse', 'Nasty Plot'],
+    ],
   }),
   'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
@@ -3443,7 +3460,10 @@ export const unovaBuilder = {
       'Swagger', 'Thunder Wave', 'Bulk Up', 'Nasty Plot', 'Agility', 
       'Defog', 'Rain Dance', 'Embargo', 'Attract', 'Knock Off', 
       'Substitute', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Charge'],
+    ],
   }),
   'potw-642-incarnate': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
@@ -3460,7 +3480,10 @@ export const unovaBuilder = {
       'Swagger', 'Thunder Wave', 'Bulk Up', 'Nasty Plot', 'Agility', 
       'Defog', 'Rain Dance', 'Embargo', 'Attract', 'Knock Off', 
       'Substitute', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Charge'],
+    ],
   }),
   'potw-642-therian': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
@@ -3477,7 +3500,10 @@ export const unovaBuilder = {
       'Swagger', 'Thunder Wave', 'Bulk Up', 'Nasty Plot', 'Agility', 
       'Defog', 'Rain Dance', 'Embargo', 'Attract', 'Knock Off', 
       'Substitute', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Nasty Plot'],
+    ],
   }),
   'potw-643': ensurePkmnBuilder({
     species: 'Reshiram', type1: 'Dragon', type2: 'Fire',
@@ -3495,7 +3521,10 @@ export const unovaBuilder = {
       'Will-O-Wisp', 'Draco Meteor', 'Defog', 'Sunny Day', 'Reflect', 
       'Light Screen', 'Safeguard', 'Tailwind', 'Substitute', 'Hone Claws', 
       'Imprison', 'Confide', 'Roost', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Outrage', 'Extrasensory', 'Noble Roar'],
+    ],
   }),
   'potw-644': ensurePkmnBuilder({
     species: 'Zekrom', type1: 'Dragon', type2: 'Electric',
@@ -3514,7 +3543,10 @@ export const unovaBuilder = {
       'Reflect', 'Light Screen', 'Safeguard', 'Tailwind', 'Substitute', 
       'Hone Claws', 'Imprison', 'Confide', 'Flash', 'Roost', 
       'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Outrage', 'Zen Headbutt', 'Noble Roar'],
+    ],
   }),
   'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
@@ -3532,7 +3564,10 @@ export const unovaBuilder = {
       'Bulk Up', 'Calm Mind', 'Swords Dance', 'Defog', 'Sandstorm', 
       'Rock Polish', 'Attract', 'Knock Off', 'Substitute', 'Imprison', 
       'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Sandstorm'],
+    ],
   }),
   'potw-645-incarnate': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
@@ -3549,7 +3584,10 @@ export const unovaBuilder = {
       'Bulk Up', 'Calm Mind', 'Swords Dance', 'Defog', 'Sandstorm', 
       'Rock Polish', 'Attract', 'Knock Off', 'Substitute', 'Imprison', 
       'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Sandstorm'],
+    ],
   }),
   'potw-645-therian': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
@@ -3566,7 +3604,10 @@ export const unovaBuilder = {
       'Bulk Up', 'Calm Mind', 'Swords Dance', 'Defog', 'Sandstorm', 
       'Rock Polish', 'Attract', 'Knock Off', 'Substitute', 'Imprison', 
       'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Swords Dance'],
+    ],
   }),
   'potw-646': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
