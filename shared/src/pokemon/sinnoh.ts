@@ -2748,6 +2748,9 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Stone Edge', 'Metal Sound'],
+      ['Dark Pulse', 'Will-O-Wisp'],
+      // ['Heat Wave', 'Earth Power', 'Double Team'],
+      // ['Lava Plume', 'Earthquake', 'Charm'],
     ],
   }),
   'potw-486': ensurePkmnBuilder({

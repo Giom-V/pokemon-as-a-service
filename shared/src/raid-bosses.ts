@@ -282,87 +282,92 @@ const sinnohEgg1 = [{
   species: Potw(P.Happiny, {var: 1}),
 }]
 
-const grandUndergroundVar = 2
+const sinnohEgg2 = [{
+  species: Potw(P.Riolu, {var: 1}),
+}, {
+  species: Potw(P.Mantyke, {var: 1}),
+}, {
+  species: Potw(P.Budew, {var: 1}),
+}, {
+  species: Potw(P.Chingling, {var: 1}),
+}]
+
+
+const grandUndergroundVar = 3
 
 export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Potw(P.Chespin, {var: 4}),
+    species: Potw(P.Bulbasaur, {var: 2}),
   }, {
-    species: Potw(P.Fennekin, {var: 4})
+    species: Potw(P.Charmander, {var: 2})
   }, {
-    species: Potw(P.Froakie, {var: 4})
+    species: Potw(P.Squirtle, {var: 2})
   }, {
-    species: Potw(P.Shroomish, {var: 1})
+    species: Potw(P.Nidoran_M, {var: 4})
   }, {
-    species: Potw(P.Tangela, {var: 1})
+    species: Potw(P.Nidoran_F, {var: 4})
   }, {
-    species: Potw(P.Tyrunt, {var: 3})
+    species: Potw(P.Tyrunt, {var: 4})
   }, {
-    species: Potw(P.Amaura, {var: 3})
+    species: Potw(P.Amaura, {var: 4})
   }],
   /* 2-Star */
   [{
-    species: Potw(P.Quilladin, {var: 4})
+    species: Potw(P.Ivysaur, {var: 2})
   }, {
-    species: Potw(P.Braixen, {var: 4})
+    species: Potw(P.Charmeleon, {var: 2})
   }, {
-    species: Potw(P.Frogadier, {var: 4})
+    species: Potw(P.Wartortle, {var: 2})
   }, {
-    species: Potw(P.Tyrunt, {var: 3})
+    species: Potw(P.Tyrunt, {var: 4})
   }, {
-    species: Potw(P.Amaura, {var: 3})
+    species: Potw(P.Amaura, {var: 4})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'l'})
+    species: Potw(P.Spinda, {var: 3, form: 'a'})
   }, {
-    species: Potw(P.Breloom, {var: 1}),
+    species: Potw(P.Nidorina, {var: 4}),
   }, {
-    species: Potw(P.Tangrowth, {var: 1}),
+    species: Potw(P.Nidorino, {var: 4}),
   },],
   /* 3-Star */
   [{
-    species: Potw(P.Chesnaught, {var: 4})
+    species: Potw(P.Venusaur, {var: 2})
   }, {
-    species: Potw(P.Delphox, {var: 4})
+    species: Potw(P.Charizard, {var: 2})
   }, {
-    species: Potw(P.Greninja, {var: 4})
+    species: Potw(P.Blastoise, {var: 2})
   }, {
-    species: Potw(P.Tyrantrum, {var: 3})
+    species: Potw(P.Tyrantrum, {var: 4})
   }, {
-    species: Potw(P.Aurorus, {var: 3})
+    species: Potw(P.Aurorus, {var: 4})
   }, {
     species: Potw(P.Spinda, {var: 2, form: 'l'})
   }, {
-    species: Potw(P.Lilligant, {var: 1})
-  }, {
-    species: Potw(P.Sawsbuck, {form: 'spring', var: 4})
-  }, {
-    species: Potw(P.Sawsbuck, {form: 'autumn', var: 4})
-  }, {
-    species: Potw(P.Sawsbuck, {form: 'summer', var: 4})
-  }, {
-    species: Potw(P.Sawsbuck, {form: 'winter', var: 4})
+    species: Potw(P.Drifblim, {var: 2})
   }],
   /* 4-Star */
   [{
-    species: Potw(P.Diggersby, {var: 1}),
+    species: Potw(P.Cofagrigus, {var: 1}),
   }, {
-    species: Potw(P.Talonflame, {var: 1})
+    species: Potw(P.Sableye, {var: 3})
   }, {
-    species: Potw(P.Vivillon, {var: 1, form: 'archipelago'})
+    species: Potw(P.Vivillon, {var: 1, form: 'continental'})
   }, {
-    species: Potw(P.Pyroar, {var: 1})
+    species: Potw(P.Banette, {var: 3})
+  }, {
+    species: Potw(P.Shedinja, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Florges, {var: 1, form: 'yellow'}),
+    species: Potw(P.Florges, {var: 1, form: 'red'}),
   }, {
-    species: Potw(P.Aromatisse, {var: 1}),
+    species: Potw(P.Mismagius, {var: 4}),
   }, {
-    species: Potw(P.Slurpuff, {var: 1}),
+    species: Potw(P.Gengar, {var: 3}),
   }, {
-    species: Potw(P.Exeggutor, {var: 2}),
+    species: Potw(P.Dusknoir, {var: 2}),
   }, /*{
     species: Potw(P.Cresselia, {var: 1}),
     condition: captureCresselia
@@ -388,7 +393,7 @@ export const standardBosses: RaidBoss[][] = [
     species: Q.GLOBAL_QUESTS[0].boss,
   }],
   /* 7-Star */
-  [...tinyGrass, ...sinnohEgg1],
+  [...tinyFire, ...sinnohEgg2],
   /* 8-Star */
   [
     ...Object.values(regionBoss)[0][3],
@@ -422,11 +427,11 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 10-Star */
   [{
-    species: Potw(P.Mawile, {var: 1}),
+    species: Potw(P.Gyarados, {var: 1}),
   }, {
-    species: Potw(P.Aggron, {var: 1})
+    species: Potw(P.Tyranitar, {var: 1})
   }, {
-    species: Potw(P.Scizor, {var: 1})
+    species: Potw(P.Aerodactyl, {var: 1})
   }, {
     species: Potw(P.Heatran, {var: 1}),
     condition: {
@@ -545,6 +550,30 @@ export const standardBosses: RaidBoss[][] = [
       hints: [{
         completed: (r) => r.location.terrain == 'Tropical',
         msg: 'Latios only appears in tropical locations.'
+      }]
+    },
+  }, {
+    species: Potw(P.Thundurus, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Windy',
+        msg: 'Thundurus only appears in windy locations.'
+      }]
+    },
+  }, {
+    species: Potw(P.Tornadus, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Windy',
+        msg: 'Tornadus only appears in windy locations.'
+      }]
+    },
+  }, {
+    species: Potw(P.Landorus, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.location.forecast === 'Windy',
+        msg: 'Landorus only appears in windy locations.'
       }]
     },
   }],
@@ -1010,9 +1039,12 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Aggron, {var: 1})]: 'aggronite',
   [Potw(P.Gengar, {var: 1})]: 'gengarite',
   [Potw(P.Pinsir, {var: 1})]: 'pinsirite',
+  [Potw(P.Gyarados, {var: 1})]: 'gyaradosite',
+  [Potw(P.Aerodactyl, {var: 1})]: 'aerodactylite',
   [Potw(P.Ampharos, {var: 1})]: 'ampharosite',
   [Potw(P.Scizor, {var: 1})]: 'scizorite',
   [Potw(P.Heracross, {var: 1})]: 'heracrossite',
+  [Potw(P.Tyranitar, {var: 1})]: 'tyranitarite',
   [Potw(P.Gardevoir, {var: 1})]: 'gardevoirite',
   [Potw(P.Aggron, {var: 1})]: 'aggronite',
   [Potw(P.Mawile, {var: 1})]: 'mawileite',

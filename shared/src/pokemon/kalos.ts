@@ -1071,6 +1071,7 @@ export const kalosBuilder = {
       ['Poison Fang', 'Detect'],
       ['Fire Fang', 'Dragon Dance'],
       ['Zen Headbutt', 'Sandstorm'],
+      ['Rock Slide', 'Outrage', 'Mist'],
     ],
   }),
   'potw-697': ensurePkmnBuilder({
@@ -1093,6 +1094,7 @@ export const kalosBuilder = {
       ['Horn Drill', 'Hone Claws'],
       ['Poison Fang', 'Dragon Dance'],
       ['Zen Headbutt', 'Sandstorm'],
+      ['Rock Slide', 'Outrage', 'Mist'],
     ],
   }),
   'potw-698': ensurePkmnBuilder({
@@ -1117,6 +1119,7 @@ export const kalosBuilder = {
       ['Water Pulse', 'Light Screen'],
       ['Thunderbolt', 'Thunder Wave'],
       ['Earth Power', 'Hail'],
+      ['Blizzard', 'Rock Slide', 'Discharge', 'Mist'],
     ],
   }),
   'potw-699': ensurePkmnBuilder({
@@ -1141,6 +1144,7 @@ export const kalosBuilder = {
       ['Water Pulse', 'Light Screen'],
       ['Body Slam_Refrigerate', 'Thunder', 'Thunder Wave'],
       ['Earth Power', 'Hail'],
+      ['Blizzard', 'Rock Slide', 'Discharge', 'Mist'],
     ],
   }),
   'potw-700': ensurePkmnBuilder({
@@ -1634,8 +1638,10 @@ export const kalosBuilder = {
       'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen', 'Ingrain', 
       'Endeavor', 'Substitute', 'Wonder Room', 'Misty Terrain', 'Confide', 
       'Flash', 'Laser Focus', 
-    ]
-
+    ],
+    novelMoves: [[],
+      ['Horn Leech', 'Night Slash'],
+    ],
   }),
   'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
@@ -1651,8 +1657,10 @@ export const kalosBuilder = {
       'Sunny Day', 'Rain Dance', 'Embargo', 'Tailwind', 'Knock Off', 
       'Substitute', 'Hone Claws', 'Confide', 'Taunt', 'Roost', 
       'Laser Focus', 
-    ]
-
+    ],
+    novelMoves: [[],
+      ['Focus Blast', 'Taunt'],
+    ],
   }),
   'potw-718': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',

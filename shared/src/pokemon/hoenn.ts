@@ -3550,6 +3550,9 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Blizzard', 'Signal Beam', 'Hail',],
       ['Muddy Water', 'Sheer Cold', 'Thunder', 'Rain Dance'],
+      ['Hydro Pump', 'Ice Beam', 'Ancient Power', 'Calm Mind'],
+      // ['Liquidation', 'Iron Head', 'Signal Beam', 'Aqua Ring'],
+      // ['Earthquake', 'Rock Slide', 'Safeguard'],
     ],
     mega: {
       attack: 150, defense: 90, spAttack: 180, spDefense: 160, speed: 90,
@@ -3577,6 +3580,9 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Rollout', 'Solar Beam', 'Brick Break'],
       ['Eruption', 'Fissure', 'Solar Beam', 'Sunny Day'],
+      ['Hammer Arm', 'Aerial Ace', 'Bulk Up'],
+      // ['Earth Power', 'Iron Head', 'Stone Edge', 'Hone Claws'],
+      // ['Lava Plume', 'Rock Slide', 'Safeguard'],
     ],
     mega: {
       attack: 180, defense: 160, spAttack: 150, spDefense: 90, speed: 90,

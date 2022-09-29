@@ -1,3 +1,5 @@
+import { Tier } from '../battle-tiers'
+import { MoveId } from '../type-move-meta'
 import { ensurePkmnBuilder } from './types'
 
 export const kantoBuilder = {
@@ -852,137 +854,9 @@ export const kantoBuilder = {
     evolveTo: ['potw-026', 'potw-026-alolan'],
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
-    forms: ['belle', 'libre', 'phd', 'popstar',/* 'rockstar'*/],
-    syncableForms: ['belle', 'libre', 'phd', 'popstar',/* 'rockstar'*/],
+    forms: ['belle', 'libre', 'phd', 'popstar', 'rockstar'],
+    syncableForms: ['belle', 'libre', 'phd', 'popstar', 'rockstar'],
   }),
-  // Cosplay Pikachus cannot breed nor can they evolve. They cannot be shiny.
-  // See https://www.serebii.net/pokedex-xy/025.shtml
-  "potw-025-belle": ensurePkmnBuilder({
-    "move": ["Thunderbolt", 'Icicle Crash'],
-    moveTMs: [
-      'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
-      'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Swift', 
-      'Focus Punch', 'Shock Wave', 'Facade', 'Volt Tackle', 'Charge Beam', 
-      'Electroweb', 'Nuzzle', 'Spark', 'Fly', 'Secret Power', 
-      'Surf', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
-      'Defense Curl', 'Mimic', 'Thunder Wave', 'Calm Mind', 'Nasty Plot', 
-      'Agility', 'Captivate', 'Rain Dance', 'Reflect', 'Light Screen', 
-      'Tickle', 'Quick Attack', 'Charm', 'Wish', 'Fake Out', 
-      'Attract', 'Knock Off', 'Substitute', 'Endure', 'Electric Terrain', 
-      'Confide', 'Flash', 'Sweet Scent', 'Laser Focus', 
-    ],
-    novelMoves: [[],
-      ['Iron Tail'],
-      ['Surf', 'Fly'],
-      ['Signal Beam', 'Nasty Plot'],
-      ['Discharge', 'Disarming Voice', 'Celebrate'],
-    ],
-    "hp": 35, "attack": 55, "defense": 30, "spAttack": 50, "spDefense": 40, speed: 90,
-    "species": "Pikachu", "type1": "Electric",
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
-    "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
-  }),
-  "potw-025-libre": ensurePkmnBuilder({
-    "move": ["Thunderbolt", 'Flying Press'],
-    moveTMs: [
-      'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
-      'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Swift', 
-      'Focus Punch', 'Shock Wave', 'Facade', 'Volt Tackle', 'Charge Beam', 
-      'Electroweb', 'Nuzzle', 'Spark', 'Fly', 'Secret Power', 
-      'Surf', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
-      'Defense Curl', 'Mimic', 'Thunder Wave', 'Calm Mind', 'Nasty Plot', 
-      'Agility', 'Captivate', 'Rain Dance', 'Reflect', 'Light Screen', 
-      'Tickle', 'Quick Attack', 'Charm', 'Wish', 'Fake Out', 
-      'Attract', 'Knock Off', 'Substitute', 'Endure', 'Electric Terrain', 
-      'Confide', 'Flash', 'Sweet Scent', 'Laser Focus', 
-    ],
-    novelMoves: [[],
-      ['Iron Tail'],
-      ['Surf', 'Fly'],
-      ['Signal Beam', 'Nasty Plot'],
-      ['Discharge', 'Disarming Voice', 'Celebrate'],
-    ],
-    "hp": 35, "attack": 55, "defense": 30, "spAttack": 50, "spDefense": 40, speed: 90,
-    "species": "Pikachu", "type1": "Electric",
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
-    "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
-  }),
-  "potw-025-phd": ensurePkmnBuilder({
-    "move": ["Thunderbolt", 'Electric Terrain'],
-    moveTMs: [
-      'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
-      'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Swift', 
-      'Focus Punch', 'Shock Wave', 'Facade', 'Volt Tackle', 'Charge Beam', 
-      'Electroweb', 'Nuzzle', 'Spark', 'Fly', 'Secret Power', 
-      'Surf', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
-      'Defense Curl', 'Mimic', 'Thunder Wave', 'Calm Mind', 'Nasty Plot', 
-      'Agility', 'Captivate', 'Rain Dance', 'Reflect', 'Light Screen', 
-      'Tickle', 'Quick Attack', 'Charm', 'Wish', 'Fake Out', 
-      'Attract', 'Knock Off', 'Substitute', 'Endure', 'Electric Terrain', 
-      'Confide', 'Flash', 'Sweet Scent', 'Laser Focus', 
-    ],
-    novelMoves: [[],
-      ['Iron Tail'],
-      ['Surf', 'Fly'],
-      ['Signal Beam', 'Nasty Plot'],
-      ['Discharge', 'Disarming Voice', 'Celebrate'],
-    ],
-    "hp": 35, "attack": 55, "defense": 30, "spAttack": 50, "spDefense": 40, speed: 90,
-    "species": "Pikachu", "type1": "Electric",
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
-    "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
-  }),
-  "potw-025-popstar": ensurePkmnBuilder({
-    "move": ["Thunderbolt", 'Draining Kiss'],
-    moveTMs: [
-      'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
-      'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Swift', 
-      'Focus Punch', 'Shock Wave', 'Facade', 'Volt Tackle', 'Charge Beam', 
-      'Electroweb', 'Nuzzle', 'Spark', 'Fly', 'Secret Power', 
-      'Surf', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
-      'Defense Curl', 'Mimic', 'Thunder Wave', 'Calm Mind', 'Nasty Plot', 
-      'Agility', 'Captivate', 'Rain Dance', 'Reflect', 'Light Screen', 
-      'Tickle', 'Quick Attack', 'Charm', 'Wish', 'Fake Out', 
-      'Attract', 'Knock Off', 'Substitute', 'Endure', 'Electric Terrain', 
-      'Confide', 'Flash', 'Sweet Scent', 'Laser Focus', 
-    ],
-    novelMoves: [[],
-      ['Iron Tail'],
-      ['Surf', 'Fly'],
-      ['Signal Beam', 'Nasty Plot'],
-      ['Discharge', 'Disarming Voice', 'Celebrate'],
-    ],
-    "hp": 35, "attack": 55, "defense": 30, "spAttack": 50, "spDefense": 40, speed: 90,
-    "species": "Pikachu", "type1": "Electric",
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
-    "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
-  }),/*
-  "potw-025-rockstar": ensurePkmnBuilder({
-    "move": ["Thunderbolt", 'Meteor Mash'],
-    moveTMs: [
-      'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
-      'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Swift', 
-      'Focus Punch', 'Shock Wave', 'Facade', 'Volt Tackle', 'Charge Beam', 
-      'Electroweb', 'Nuzzle', 'Spark', 'Fly', 'Secret Power', 
-      'Surf', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
-      'Defense Curl', 'Mimic', 'Thunder Wave', 'Calm Mind', 'Nasty Plot', 
-      'Agility', 'Captivate', 'Rain Dance', 'Reflect', 'Light Screen', 
-      'Tickle', 'Quick Attack', 'Charm', 'Wish', 'Fake Out', 
-      'Attract', 'Knock Off', 'Substitute', 'Endure', 'Electric Terrain', 
-      'Confide', 'Flash', 'Sweet Scent', 'Laser Focus', 
-    ],
-    novelMoves: [[],
-      ['Iron Tail'],
-      ['Surf', 'Fly'],
-      ['Signal Beam', 'Nasty Plot'],
-      ['Discharge', 'Disarming Voice', 'Celebrate'],
-    ],
-    "hp": 35, "attack": 55, "defense": 30, "spAttack": 50, "spDefense": 40, speed: 90,
-    "species": "Pikachu", "type1": "Electric",
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
-    "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
-  }),
-  */
   "potw-026": ensurePkmnBuilder({
     "eggBase": "potw-172",
     "eggGroup": ["Field", "Fairy"],
@@ -1117,6 +991,7 @@ export const kantoBuilder = {
       ['Bite'],
       ['Iron Tail', 'Sandstorm'],
       ['Reflect'],
+      ['Acid', 'Bubble', 'Venom Drench'],
     ],
     "spDefense": 40,
     "spAttack": 40,
@@ -1145,6 +1020,7 @@ export const kantoBuilder = {
       ['Bite'],
       ['Iron Tail', 'Sandstorm'],
       ['Water Pulse', 'Reflect'],
+      ['Acid', 'Blizzard', 'Venom Drench'],
     ],
     "spDefense": 55,
     "spAttack": 55,
@@ -1188,7 +1064,7 @@ export const kantoBuilder = {
       ['Crunch'],
       ['Outrage', 'Sandstorm'],
       ['Ice Punch', 'Reflect'],
-      // Earthquake
+      ['Sludge Wave', 'Earthquake', 'Blizzard', 'Venom Drench'],
     ],
     "spAttack": 75,
     "spDefense": 85,
@@ -1213,6 +1089,7 @@ export const kantoBuilder = {
       ['Double Kick'],
       ['Poison Tail', 'Smart Strike', 'Sandstorm'],
       ['Horn Attack', 'Focus Energy'],
+      ['Acid', 'Bubble', 'Venom Drench'],
     ],
     "spDefense": 40,
     "spAttack": 40,
@@ -1247,6 +1124,7 @@ export const kantoBuilder = {
       ['Double Kick'],
       ['Poison Tail', 'Smart Strike', 'Sandstorm'],
       ['Throat Chop', 'Focus Energy'],
+      ['Acid', 'Blizzard', 'Venom Drench'],
     ],
     release: 'greatball',
     "spAttack": 55,
@@ -1283,7 +1161,7 @@ export const kantoBuilder = {
       ['Dynamic Punch'],
       ['Outrage', 'Sandstorm'],
       ['Throat Chop', 'Focus Energy'],
-      // Earthquake, Megahorn
+      ['Sludge Wave', 'Earthquake', 'Megahorn', 'Venom Drench'],
     ],
     "spAttack": 85,
     "spDefense": 75,
@@ -3304,7 +3182,7 @@ export const kantoBuilder = {
       'Trick Room', 'Attract', 'Knock Off', 'Substitute', 'Wonder Room', 
       'Telekinesis', 'Endure', 'Confide', 'Taunt', 
     ],
-    novelMoves: [['Substitute', 'Hypnosis', 'Dream Eater', 'Sludge Bomb'],
+    novelMoves: [[/*'Substitute', */'Hypnosis', 'Dream Eater', 'Sludge Bomb'],
       ['Mega Drain'],
       ['Dark Pulse', 'Confuse Ray'],
       ['Ice Punch', 'Reflect Type'],
@@ -5347,3 +5225,29 @@ export const kantoBuilder = {
     shiny: 'SYNCABLE', rarity: 'MYTHICAL',
   }),
 }
+
+/**
+ * Creates a Pikachu variant that cannot evolve or breed
+ * @param move Base moveset
+ */
+function getPikachuVariant(move: MoveId[], tiers: Tier[]) {
+  const pika = {...kantoBuilder['potw-025']}
+  pika.shiny = 'FALSE'
+  pika.forms = undefined
+  pika.syncableForms = undefined
+  pika.evolveTo = undefined
+  pika.eggGroup = undefined
+  pika.eggBase = undefined
+  pika.move = move
+  pika.tiers = tiers
+  return pika
+}
+
+// Cosplay Pikachus cannot breed nor can they evolve. They cannot be shiny.
+// See https://www.serebii.net/pokedex-xy/025.shtml
+const pikaTiersCosplay: Tier[] = ['Traditional', 'Kalos Cup']
+kantoBuilder['potw-025-belle'] = getPikachuVariant(['Thunderbolt', 'Icicle Crash'], pikaTiersCosplay)
+kantoBuilder['potw-025-libre'] = getPikachuVariant(['Thunderbolt', 'Flying Press'], pikaTiersCosplay)
+kantoBuilder['potw-025-phd'] = getPikachuVariant(['Thunderbolt', 'Electric Terrain'], pikaTiersCosplay)
+kantoBuilder['potw-025-popstar'] = getPikachuVariant(['Thunderbolt', 'Draining Kiss'], pikaTiersCosplay)
+kantoBuilder['potw-025-rockstar'] = getPikachuVariant(['Thunderbolt', 'Meteor Mash'], pikaTiersCosplay)
