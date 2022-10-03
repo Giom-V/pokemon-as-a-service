@@ -175,11 +175,11 @@ export type BattleItemId =
   'darkmemory' |
   'dragonmemory' |
   'fairymemory' |
+  'fightingmemory' |
   'firememory' |
   'flyingmemory' |
   'electricmemory' |
   'grassmemory' |
-  'fightingmemory' |
   'ghostmemory' |
   'groundmemory' |
   'rockmemory' |
@@ -272,7 +272,19 @@ export type BattleItemId =
   'zdecidium' |
   'zeevium' |
   'zincinium' |
-  'zmarshadium'
+  'zmarshadium' |
+  'zmewnium' |
+  'zpikanium' |
+  'zpikashunium' |
+  'zprimarium' |
+  'zsnorlium' |
+  'ztapunium' |
+  'zkommonium' |
+  'zlunalium' |
+  'zlycanium' |
+  'zmimikium' |
+  'zsolganium' |
+  'zultranecrozium'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |

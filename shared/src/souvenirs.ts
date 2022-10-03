@@ -68,7 +68,7 @@ export const Souvenirs: Record<SouvenirContainerId, Souvenir> = {
       } else if (globe.flower === 'blue') {
         return 'purplenectar'
       }
-      return randomItem(['soot']) // All nectar
+      return randomItem(['rednectar', 'yellownectar', 'pinknectar', 'purplenectar']) // All nectar
     },
     quantity: () => 1,
   }

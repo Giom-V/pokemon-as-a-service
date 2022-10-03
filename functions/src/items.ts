@@ -70,7 +70,7 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
 }
 
 async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {
-  const {item, target, hours} = data
+  const {item, target} = data
   if (!target) {
     throw new functions.https.HttpsError('failed-precondition',
       `You cannot undefined ${target}.`)

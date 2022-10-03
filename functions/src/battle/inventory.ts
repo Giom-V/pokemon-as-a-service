@@ -13,7 +13,6 @@ import { typeMatchup } from "./matchup"
 import { get } from "../../../shared/src/pokemon"
 import { SupportMoves } from "../../../shared/src/type-move-meta"
 import { zMovePower, zMoveMapping, specialZMoveMapping } from "../../../shared/src/zmoves"
-import { Badge } from "../../../shared/src/badge3"
 
 type Inventory = {
   [name in BattleItemId]: Item
@@ -89,16 +88,12 @@ const gem = (type: Type) => {
 }
 
 const arceusType = (type: Type) => {
-  return (caster, _, __) => {
+  return (caster) => {
     if (caster.species === 'Arceus') {
       caster.type1 = type
     }
     return new Log()
   }
-}
-
-const nothing = () => {
-  return {}
 }
 
 function halvingBerry(type: Type, name: string) {
@@ -401,7 +396,7 @@ export const Inventory: Inventory = {
     onTargetMove: halvingBerry('Fairy', 'Roseli Berry'),
   },
   jaboca: {
-    onTargetMove: (caster, target, move, _) => {
+    onTargetMove: (caster, target, move) => {
       const log = new Log()
       if (move.attackKey === 'attack') {
         log.add(`${target.species}'s Jacoba Berry activated`)
@@ -418,7 +413,7 @@ export const Inventory: Inventory = {
     },
   },
   rowap: {
-    onTargetMove: (caster, target, move, _) => {
+    onTargetMove: (caster, target, move) => {
       const log = new Log()
       if (move.attackKey === 'spAttack') {
         log.add(`${target.species}'s Rowap Berry activated`)
@@ -631,7 +626,7 @@ export const Inventory: Inventory = {
     },
   },
   focusband: {
-    onAfterTargetMove: ({caster}, _) => {
+    onAfterTargetMove: ({caster}) => {
       // If the wielder of the item is about to faint, there is
       // a 20% chance the focus band activates and the Pokémon
       // survives with 1 hp
@@ -1764,10 +1759,22 @@ export const Inventory: Inventory = {
   zwaterium: simpleZCrystal('Water'),
   zaloraichium: complexZCrystal('Stoked Sparksurfer'),
   zdecidium: complexZCrystal('Sinister Arrow Raid'),
-  // zeevium: complexZCrystal('Extreme Evoboost'),
-  zeevium: complexZCrystal('Splash'), // FIXME
+  zeevium: complexZCrystal('Extreme Evoboost'),
   zincinium: complexZCrystal('Malicious Moonsault'),
   zmarshadium: complexZCrystal('Soul-Stealing 7-Star Strike'),
+  zmewnium: complexZCrystal('Genesis Supernova'),
+  zpikanium: complexZCrystal('Catastropika'),
+  zpikashunium: complexZCrystal('10_000_000 Volt Thunderbolt'),
+  zprimarium: complexZCrystal('Oceanic Operetta'),
+  zsnorlium: complexZCrystal('Pulverizing Pancake'),
+  // ztapunium: complexZCrystal('Guardian of Alola'), // FIXME
+  ztapunium: complexZCrystal('Catastropika'),
+  zkommonium: complexZCrystal('Clangorous Soulblaze'),
+  zlunalium: complexZCrystal('Menacing Moonraze Maelstrom'),
+  zlycanium: complexZCrystal('Splintered Stormshards'),
+  zmimikium: complexZCrystal("Let's Snuggle Forever"),
+  zsolganium: complexZCrystal('Searing Sunraze Smash'),
+  zultranecrozium: complexZCrystal('Light That Burns the Sky')
 }
 
 // Add in all TM/TRs

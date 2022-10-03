@@ -1751,11 +1751,11 @@ const ITEMS_BATTLE = {
   darkmemory: RKS_MEMORY('Dark'),
   dragonmemory: RKS_MEMORY('Dragon'),
   fairymemory: RKS_MEMORY('Fairy'),
+  fightingmemory: RKS_MEMORY('Fighting'),
   firememory: RKS_MEMORY('Fire'),
   flyingmemory: RKS_MEMORY('Flying'),
   electricmemory: RKS_MEMORY('Electric'),
   grassmemory: RKS_MEMORY('Grass'),
-  fightingmemory: RKS_MEMORY('Fighting'),
   ghostmemory: RKS_MEMORY('Ghost'),
   groundmemory: RKS_MEMORY('Ground'),
   rockmemory: RKS_MEMORY('Rock'),
@@ -2517,6 +2517,9 @@ const ITEMS_TRS = {
   }),
   [TX('tr', 'Speed Swap')]: genTr(98, 'Speed Swap', {
     buy: 0, sell: 7,
+  }),
+  [TX('tr', 'Double Team')]: genTr(99, 'Double Team', {
+    buy: 0, sell: 7,
   }),/*
   // Gen 8 moves
   [TX('tr', 'Life Dew')]: genTr(99, 'Life Dew',{
@@ -2750,8 +2753,26 @@ const ITEMS_KEY = {
   },
   zpowerring: {
     label: 'Z-Power Ring', category: 'key',
-    description: 'TODO',
+    description: 'A bracelet that sits on your arm. When paired with a Z-Crystal you can unleash powerful attacks in battle.',
     battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  moonflute: {
+    label: 'Moon Flute', category: 'key',
+    description: 'A flute said to be carved from an old moon rock. It plays softly.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  sunflute: {
+    label: 'Sun Flute', category: 'key',
+    description: 'A flute said to be smelted from the sun. It plays sweetly.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  nluarizer: {
+    label: 'N-Lunarizer', category: 'key',
+    description: 'An odd gadget that can fuse Necrozma with Lunala.'
+  },
+  nsolarizer: {
+    label: 'N-Solarizer', category: 'key',
+    description: 'An odd gizmo that can fuse Necrozma with Lunala.'
   },
   // For integration with the page-encounter page
   'catchingcharm-rby': {
@@ -2885,12 +2906,25 @@ const ITEMS_ZCRYSTAL = {
   zrockium: genZCrystal('Rockium Z', 'Rock'),
   zsteelium: genZCrystal('Steelium Z', 'Steel'),
   zwaterium: genZCrystal('Waterium Z', 'Water'),
-  // TODO Special crystals
+  // SM Special crystals
   zaloraichium: genSpecialZCrystal('Aloraichium Z', 'Alolan Raichu'),
   zdecidium: genSpecialZCrystal('Decidium Z', 'Decidueye'),
   zeevium: genSpecialZCrystal('Eevium Z', 'Eevee'),
   zincinium: genSpecialZCrystal('Incinium Z', 'Incineroar'),
   zmarshadium: genSpecialZCrystal('Marshadium Z', 'Marshadow'),
+  zmewnium: genSpecialZCrystal('Mewnium Z', 'Mew'),
+  zpikanium: genSpecialZCrystal('Pikanium', 'Pikachu'),
+  zpikashunium: genSpecialZCrystal('Pikashunium Z', 'Capped Pikachu'),
+  zprimarium: genSpecialZCrystal('Primarium Z', 'Primarina'),
+  zsnorlium: genSpecialZCrystal('Snorlium Z', 'Snorlax'),
+  ztapunium: genSpecialZCrystal('Tapunium Z', 'Tapus Koko, Bulu, Lele, Fini'),
+  // USUM Special crystals
+  zkommonium: genSpecialZCrystal('Kommonium Z', 'Kommo-o'),
+  zlunalium: genSpecialZCrystal('Lunalium Z', 'Lunala'),
+  zlycanium: genSpecialZCrystal('Lycanium Z', 'Lycanroc'),
+  zmimikium: genSpecialZCrystal('Mimikium Z', 'Mimikyu'),
+  zsolganium: genSpecialZCrystal('Solganium Z', 'Solgaleo'),
+  zultranecrozium: genSpecialZCrystal('Ultranecrozium Z', 'Necrozma'),
 }
 
 function Fossil(label: string, description = 'A fossil.'): Item {

@@ -1,5 +1,5 @@
-import { Badge, MATCH_FILTER, Pokemon } from "./badge3";
-import { getLocalTime, Location, timeOfDay } from "./locations-list";
+import { Badge } from "./badge3";
+import { isDusk, Location, timeOfDay } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc, PokemonForm, PokemonId } from "./pokemon/types";
 import { ItemId } from "./items-list";
@@ -276,6 +276,138 @@ const FurfrouMap = (form?: PokemonForm) => {
       badge: B2.Potw(P.Furfrou, {form}),
       changeForm: true,
       noop: form === 'pharaoh',
+    },
+  }
+}
+
+const miniorFilter = [
+  B2.Potw(P.Minior, {form: 'blue_core'}),
+  B2.Potw(P.Minior, {form: 'green_core'}),
+  B2.Potw(P.Minior, {form: 'indigo_core'}),
+  B2.Potw(P.Minior, {form: 'orange_core'}),
+  B2.Potw(P.Minior, {form: 'yellow_core'}),
+  B2.Potw(P.Minior, {form: 'orange_core'}),
+  B2.Potw(P.Minior, {form: 'red_core'}),
+  B2.Potw(P.Minior, {form: 'violet_core'}),
+  B2.Potw(P.Minior, {form: 'blue_meteor'}),
+  B2.Potw(P.Minior, {form: 'green_meteor'}),
+  B2.Potw(P.Minior, {form: 'indigo_meteor'}),
+  B2.Potw(P.Minior, {form: 'orange_meteor'}),
+  B2.Potw(P.Minior, {form: 'yellow_meteor'}),
+  B2.Potw(P.Minior, {form: 'orange_meteor'}),
+  B2.Potw(P.Minior, {form: 'red_meteor'}),
+  B2.Potw(P.Minior, {form: 'violet_meteor'}),
+]
+
+const MiniorMap = (to: 'meteor' | 'core') => {
+  return {
+    [B2.Potw(P.Minior, {form: 'blue_core'})]: {
+      badge: B2.Potw(P.Minior, {form: `blue_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'core',
+    },
+    [B2.Potw(P.Minior, {form: 'green_core'})]: {
+      badge: B2.Potw(P.Minior, {form: `green_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'core',
+    },
+    [B2.Potw(P.Minior, {form: 'indigo_core'})]: {
+      badge: B2.Potw(P.Minior, {form: `indigo_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'core',
+    },
+    [B2.Potw(P.Minior, {form: 'orange_core'})]: {
+      badge: B2.Potw(P.Minior, {form: `orange_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'core',
+    },
+    [B2.Potw(P.Minior, {form: 'red_core'})]: {
+      badge: B2.Potw(P.Minior, {form: `red_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'core',
+    },
+    [B2.Potw(P.Minior, {form: 'yellow_core'})]: {
+      badge: B2.Potw(P.Minior, {form: `yellow_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'core',
+    },
+    [B2.Potw(P.Minior, {form: 'violet_core'})]: {
+      badge: B2.Potw(P.Minior, {form: `violet_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'core',
+    },
+    [B2.Potw(P.Minior, {form: 'blue_meteor'})]: {
+      badge: B2.Potw(P.Minior, {form: `blue_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'meteor',
+    },
+    [B2.Potw(P.Minior, {form: 'green_meteor'})]: {
+      badge: B2.Potw(P.Minior, {form: `green_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'meteor',
+    },
+    [B2.Potw(P.Minior, {form: 'indigo_meteor'})]: {
+      badge: B2.Potw(P.Minior, {form: `indigo_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'meteor',
+    },
+    [B2.Potw(P.Minior, {form: 'yellow_meteor'})]: {
+      badge: B2.Potw(P.Minior, {form: `yellow_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'meteor',
+    },
+    [B2.Potw(P.Minior, {form: 'orange_meteor'})]: {
+      badge: B2.Potw(P.Minior, {form: `orange_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'meteor',
+    },
+    [B2.Potw(P.Minior, {form: 'red_meteor'})]: {
+      badge: B2.Potw(P.Minior, {form: `red_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'meteor',
+    },
+    [B2.Potw(P.Minior, {form: 'violet_meteor'})]: {
+      badge: B2.Potw(P.Minior, {form: `violet_${to}` as PokemonForm}),
+      changeForm: true,
+      noop: to === 'meteor',
+    },
+  }
+}
+
+const OricorioFilter = [
+  B2.Potw(P.Oricorio),
+  B2.Potw(P.Oricorio, {form: 'pau'}),
+  B2.Potw(P.Oricorio, {form: 'baile'}),
+  B2.Potw(P.Oricorio, {form: 'pom_pom'}),
+  B2.Potw(P.Oricorio, {form: 'sensu'}),
+]
+
+const OricorioMap = (form?: PokemonForm) => {
+  return {
+    [B2.Potw(P.Oricorio)]: {
+      badge: B2.Potw(P.Oricorio, {form}),
+      changeForm: true,
+      noop: form === undefined,
+    },
+    [B2.Potw(P.Oricorio, {form: 'baile'})]: {
+      badge: B2.Potw(P.Oricorio, {form}),
+      changeForm: true,
+      noop: form === 'baile',
+    },
+    [B2.Potw(P.Oricorio, {form: 'pau'})]: {
+      badge: B2.Potw(P.Oricorio, {form}),
+      changeForm: true,
+      noop: form === 'pau',
+    },
+    [B2.Potw(P.Oricorio, {form: 'pom_pom'})]: {
+      badge: B2.Potw(P.Oricorio, {form}),
+      changeForm: true,
+      noop: form === 'pom_pom',
+    },
+    [B2.Potw(P.Oricorio, {form: 'sensu'})]: {
+      badge: B2.Potw(P.Oricorio, {form}),
+      changeForm: true,
+      noop: form === 'sensu',
     },
   }
 }
@@ -719,24 +851,24 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     ],
     pokemon: {
       [B2.Potw(P.Pikachu)]: {
-        badge: B2.Potw(P.Pikachu, {form: 'popstar'}),
+        badge: B2.Potw(P.Pikachu, {form: 'pop_star'}),
       },
     },
     usable: () => true,
     consumes: () => true,
   },
-  // redpokeblock: {
-  //   filter: [
-  //     B2.Potw(P.Pikachu),
-  //   ],
-  //   pokemon: {
-  //     [B2.Potw(P.Pikachu)]: {
-  //       badge: B2.Potw(P.Pikachu, {form: 'rockstar'}),
-  //     },
-  //   },
-  //   usable: () => true,
-  //   consumes: () => true,
-  // },
+  redpokeblock: {
+    filter: [
+      B2.Potw(P.Pikachu),
+    ],
+    pokemon: {
+      [B2.Potw(P.Pikachu)]: {
+        badge: B2.Potw(P.Pikachu, {form: 'rock_star'}),
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
   razorclaw: {
     filter: [
       B2.Potw(P.Sneasel),
@@ -821,6 +953,30 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Piloswine)]: {
         badge: B2.Potw(P.Mamoswine),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'tm-Dragon Pulse': {
+    filter: [
+      B2.Potw(P.Poipole)
+    ],
+    pokemon: {
+      [B2.Potw(P.Poipole)]: {
+        badge: B2.Potw(P.Naganadel)
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'tm-Stomp': {
+    filter: [
+      B2.Potw(P.Steenee)
+    ],
+    pokemon: {
+      [B2.Potw(P.Steenee)]: {
+        badge: B2.Potw(P.Tsareena)
       }
     },
     usable: () => true,
@@ -934,6 +1090,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Kyurem, {form: 'white'}),
       B2.Potw(P.Pikachu, {form: 'belle'}),
       B2.Potw(P.Pikachu, {form: 'libre'}),
+      B2.Potw(P.Pikachu, {form: 'phd'}),
+      B2.Potw(P.Pikachu, {form: 'pop_star'}),
+      B2.Potw(P.Pikachu, {form: 'rock_star'}),
+      B2.Potw(P.Wishiwashi, {form: 'school'}),
     ],
     pokemon: {
       [B2.Potw(P.Castform, {form: 'sunny'})]: {
@@ -984,6 +1144,22 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Pikachu),
         changeForm: true,
       },
+      [B2.Potw(P.Pikachu, {form: 'phd'})]: {
+        badge: B2.Potw(P.Pikachu),
+        changeForm: true,
+      },
+      [B2.Potw(P.Pikachu, {form: 'pop_star'})]: {
+        badge: B2.Potw(P.Pikachu),
+        changeForm: true,
+      },
+      [B2.Potw(P.Pikachu, {form: 'rock_star'})]: {
+        badge: B2.Potw(P.Pikachu),
+        changeForm: true,
+      },
+      [B2.Potw(P.Wishiwashi, {form: 'school'})]: {
+        badge: B2.Potw(P.Wishiwashi),
+        changeForm: true,
+      },
     },
     usable: () => true,
     consumes: () => false,
@@ -1019,7 +1195,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tr-Iron Defense': {
-    filter: [P.Aegislash, B2.Potw(P.Aegislash, {form: 'blade'})],
+    filter: [P.Aegislash, B2.Potw(P.Aegislash, {form: 'blade'}), ...miniorFilter],
     pokemon: {
       [P.Aegislash]: {
         badge: B2.Potw(P.Aegislash, {form: 'shield'}),
@@ -1029,6 +1205,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Aegislash, {form: 'shield'}),
         changeForm: true,
       },
+      ...MiniorMap('meteor'),
     },
     usable: () => true,
     consumes: () => false,
@@ -1064,6 +1241,14 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Eevee]: {
         badge: P.Sylveon,
       }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'tr-Shell Smash': {
+    filter: [...miniorFilter],
+    pokemon: {
+      ...MiniorMap('core')
     },
     usable: () => true,
     consumes: () => false,
@@ -1280,13 +1465,44 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   strangesouvenir: {
-    filter: [P.Pikachu],
+    filter: [P.Pikachu, P.Exeggcute, P.Cubone],
     pokemon: {
       [P.Pikachu]: {
         badge: B2.Potw(P.Raichu, {form: 'alolan'}),
-      }
+      },
+      // TODO
+      // [P.Exeggcute]: {
+      //   badge: B2.Potw(P.Exeggutor, {form: 'alolan'}),
+      // },
+      // [P.Cubone]: {
+      //   badge: B2.Potw(P.Marowak, {form: 'alolan'}),
+      // },
     },
-    usable: () => true, // Not yet
+    usable: () => true,
+    consumes: () => true,
+  },
+  yellownectar: {
+    filter: OricorioFilter,
+    pokemon: OricorioMap('pom_pom'),
+    usable: () => true,
+    consumes: () => true,
+  },
+  rednectar: {
+    filter: OricorioFilter,
+    pokemon: OricorioMap('baile'),
+    usable: () => true,
+    consumes: () => true,
+  },
+  pinknectar: {
+    filter: OricorioFilter,
+    pokemon: OricorioMap('pau'),
+    usable: () => true,
+    consumes: () => true,
+  },
+  purplenectar: {
+    filter: OricorioFilter,
+    pokemon: OricorioMap('sensu'),
+    usable: () => true,
     consumes: () => true,
   },
   expcandyxs: {
@@ -1364,6 +1580,7 @@ const locationSpecificPokemon: BadgeId[] = [
   B2.Potw(P.Magneton),
   B2.Potw(P.Nosepass), 
   B2.Potw(P.Eevee),
+  B2.Potw(P.Charjabug),
 ]
 // Make a specific list here so that something like 'ragecandybar' doesn't get
 // identified as 'candy'.
@@ -1421,6 +1638,15 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       }
     }
 
+    if (badge.id === PI.Charjabug && location.magneticField) {
+      badge.id = PI.Vikavolt
+      return {
+        consumedItem: true,
+        output: badge.toLegacyString(),
+        changeType: 'EVO',
+      }
+    }
+
     if (badge.id === PI.Eevee && location.mossyRock) {
       badge.id = PI.Leafeon
       return {
@@ -1432,6 +1658,17 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
 
     if (badge.id === PI.Eevee && location.icyRock) {
       badge.id = PI.Glaceon
+      return {
+        consumedItem: true,
+        output: badge.toLegacyString(),
+        changeType: 'EVO',
+      }
+    }
+
+    // Crabrawler can only evolve in Regice locations (rather than just Mt. Lanikala)
+    // If Crabrawler returns in S/V with a new evo method, we can adapt.
+    if (badge.id === PI.Crabrawler && location.regice) {
+      badge.id = PI.Crabominable
       return {
         consumedItem: true,
         output: badge.toLegacyString(),
@@ -1520,6 +1757,51 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
     }
     badge.id = PI.Raticate
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Yungoos) {
+    // Check the weather
+    if (timeOfDay(location) !== 'Day') {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+    }
+    badge.id = PI.Gumshoos
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Fomantis) {
+    // Check the weather
+    if (timeOfDay(location) !== 'Day') {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+    }
+    badge.id = PI.Lurantis
+    return {
+      consumedItem: true,
+      output: badge.toLegacyString(),
+      changeType: 'EVO',
+    }
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Rockruff) {
+    // Check the weather
+    const tod = timeOfDay(location)
+    const dusk = isDusk(location)
+    badge.id = PI.Lycanroc
+    if (dusk) {
+      badge.personality.form = 'dusk'
+    } else if (tod === 'Day') {
+      badge.personality.form = 'midday'
+    } else {
+      badge.personality.form = 'midnight'
+    }
     return {
       consumedItem: true,
       output: badge.toLegacyString(),
