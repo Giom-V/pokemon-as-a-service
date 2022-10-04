@@ -44,6 +44,7 @@ const LEVEL = {
   L4: 90,
   L5: 120,
   L6: 150,
+  L7: 180,
 }
 
 const PRIZES_SIMPLE: ItemId[] = [
@@ -761,6 +762,102 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   LATIASITE: megaQuest([P.Latias], 'latiasite', 6),
   LATIOSITE: megaQuest([P.Latios], 'latiosite', 6),
   DIANCIEITE: megaQuest([P.Carbink], 'diancieite', 24),
+}
+
+function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
+  return {
+    title: `Catch ${steps} ${type}-Type Ultra Pokémon`,
+    steps,
+    icon: Sprite.item(item),
+    prize: [item],
+    level: LEVEL.L7,
+    active: false, // TODO
+    origin: 'gen7',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const db = Pkmn.get(capturedPokemon)!
+      if (db.type1 !== type && db.type2 !== type) return false
+      // return db.tiers?.includes('Ultra Cup') // TODO
+      return false
+    }
+  }
+}
+
+function specialZCrystalQuest(species: BadgeId[], item: ItemId, steps = 14): ResearchQuest {
+  const label = species.map(s => Pkmn.get(s)!.species).join(', ')
+  return {
+    title: `Catch ${steps} ${label}`,
+    steps,
+    icon: Sprite.item(item),
+    prize: [item],
+    level: LEVEL.L7,
+    active: false, // TODO
+    origin: 'gen7',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return species.includes(simple)
+    }
+  }
+}
+
+
+export const QUEST_ZCRYSTALS_MEMORIES: Record<string, ResearchQuest> = {
+  ZBUG: zcrystalQuest('zbuginium', 'Bug'),
+  ZDARK: zcrystalQuest('zdarkinium', 'Dark'),
+  ZDRAGON: zcrystalQuest('zdragonium', 'Dragon'),
+  ZELECTRIC: zcrystalQuest('zelectrium', 'Electric'),
+  ZFAIRY: zcrystalQuest('zfairium', 'Fairy'),
+  ZFIGHTING: zcrystalQuest('zfightinium', 'Fighting'),
+  ZFIRE: zcrystalQuest('zfirium', 'Fire'),
+  ZFLYING: zcrystalQuest('zflyinium', 'Flying'),
+  ZGHOST: zcrystalQuest('zghostium', 'Ghost'),
+  ZGRASS: zcrystalQuest('zgrassium', 'Grass'),
+  ZGROUND: zcrystalQuest('zgroundium', 'Ground'),
+  ZICE: zcrystalQuest('zicium', 'Ice'),
+  ZNORMAL: zcrystalQuest('znormalium', 'Normal'),
+  ZPOISON: zcrystalQuest('zpoisonium', 'Poison'),
+  ZPSYCHIC: zcrystalQuest('zpsychicium', 'Psychic'),
+  ZROCK: zcrystalQuest('zrockium', 'Rock'),
+  ZSTEEL: zcrystalQuest('zsteelium', 'Steel'),
+  ZWATER: zcrystalQuest('zwaterium', 'Water'),
+  // Silvally Memories
+  MEMORYBUG: zcrystalQuest('bugmemory', 'Bug', 21),
+  MEMORYDARK: zcrystalQuest('darkmemory', 'Dark', 21),
+  MEMORYDRAGON: zcrystalQuest('dragonmemory', 'Dragon', 21),
+  MEMORYELECTRIC: zcrystalQuest('electricmemory', 'Electric', 21),
+  MEMORYFAIRY: zcrystalQuest('fairymemory', 'Fairy', 21),
+  MEMORYFIGHTING: zcrystalQuest('fightingmemory', 'Fighting', 21),
+  MEMORYFIRE: zcrystalQuest('firememory', 'Fire', 21),
+  MEMORYFLYING: zcrystalQuest('flyingmemory', 'Flying', 21),
+  MEMORYGHOST: zcrystalQuest('ghostmemory', 'Ghost', 21),
+  MEMORYGRASS: zcrystalQuest('grassmemory', 'Grass', 21),
+  MEMORYGROUND: zcrystalQuest('groundmemory', 'Ground', 21),
+  MEMORYICE: zcrystalQuest('icememory', 'Ice', 21),
+  MEMORYPOISON: zcrystalQuest('poisonmemory', 'Poison', 21),
+  MEMORYPSYCHIC: zcrystalQuest('psychicmemory', 'Psychic', 21),
+  MEMORYROCK: zcrystalQuest('rockmemory', 'Rock', 21),
+  MEMORYSTEEL: zcrystalQuest('steelmemory', 'Steel', 21),
+  MEMORYWATER: zcrystalQuest('watermemory', 'Water', 21),
+  // SM Special Crystals
+  ZARAICHU: specialZCrystalQuest([P.Pichu, P.Pikachu, P.Raichu], 'zaloraichium'),
+  ZDECIDUEYE: specialZCrystalQuest([P.Rowlet, P.Dartrix, P.Decidueye], 'zdecidium'),
+  ZEEVEE: specialZCrystalQuest([P.Eevee], 'zeevium'),
+  ZINCINEROAR: specialZCrystalQuest([P.Litten, P.Torracat, P.Incineroar], 'zincinium'),
+  ZMARSHADOW: specialZCrystalQuest([P.Crabrawler, P.Passimian, P.Dhelmise, P.Mimikyu], 'zmarshadium', 28),
+  ZMEW: specialZCrystalQuest([P.Bruxish, P.Oranguru], 'zmewnium', 28),
+  ZPIKACHU: specialZCrystalQuest([P.Pikachu], 'zpikanium', 15),
+  ZPIKACHUCAP: specialZCrystalQuest([P.Pikachu], 'zpikashunium', 16),
+  ZPRIMARINA: specialZCrystalQuest([P.Popplio, P.Brionne, P.Primarina], 'zprimarium'),
+  ZSNORLAX: specialZCrystalQuest([P.Munchlax, P.Snorlax], 'zsnorlium'),
+  ZTAPU: specialZCrystalQuest([P.Cosmog], 'ztapunium', 21),
+  // USUM Special Crystals
+  ZKOMMO: specialZCrystalQuest([P.Jangmo_o, P.Hakamo_o, P.Kommo_o], 'zkommonium'),
+  ZMIMIKYU: specialZCrystalQuest([P.Mimikyu], 'zmimikium'),
+  ZLYCANROC: specialZCrystalQuest([P.Rockruff, P.Lycanroc], 'zlycanium'),
+  ZLUNALA: specialZCrystalQuest([P.Cosmog], 'zlunalium'),
+  ZSOLGALEO: specialZCrystalQuest([P.Cosmog], 'zsolganium'),
+  ZNECROZMA: specialZCrystalQuest([P.Cosmog], 'zultranecrozium', 28),
 }
 
 /**
