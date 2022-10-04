@@ -190,9 +190,14 @@ export const alolaBuilder = {
   //   eggBase: 'potw-104', eggGroup: ['Monster'],
   //   pokedex: `The bones it possesses were once its mother’s. Its mother’s regrets have become like a vengeful spirit protecting this Pokémon.`,
   //   hp: 60, attack: 80, defense: 110, spAttack: 50, spDefense: 80, speed: 45,
-  //   move: [/*'Flame Wheel', */'Shadow Bone'],
+  //   move: ['Flame Wheel', 'Shadow Bone'],
   //   moveTMs: [],
-  //   novelMoves: [],
+  //   novelMoves: [[],
+      //   ['Flare Blitz', 'Hex', 'Stomping Tantrum', 'Will-o-wisp'],
+      //   ['Thunder Punch', 'Iron Defense'],
+      //   ['Throat Chop', 'Belly Drum'],
+      //   ['Rock Slide', 'Focus Energy'],
+      // ],
   // }),
   'potw-722': ensurePkmnBuilder({
     species: 'Rowlet', type1: 'Grass', type2: 'Flying', 
@@ -388,7 +393,7 @@ export const alolaBuilder = {
     species: 'Yungoos', type1: 'Normal', 
     tiers: ['Tiny Cup', /* 'Ultra Cup' */], shiny: 'FALSE',
     eggBase: 'potw-734', eggGroup: ['Field'],
-    levelAt: 20, levelTo: 'potw-735', // TODO: Only during the day
+    levelAt: 20, levelTo: 'potw-735',
     pokedex: `With its sharp fangs, it will bite anything. It did not originally live in Alola but was imported from another region.`,
     hp: 48, attack: 70, defense: 30, spAttack: 30, spDefense: 30, speed: 45,
     move: ['Tackle'],
@@ -433,7 +438,7 @@ export const alolaBuilder = {
     species: 'Charjabug', type1: 'Bug', type2: 'Electric', 
     tiers: [/* 'Ultra Cup' */], shiny: 'FALSE',release: 'greatball',
     eggBase: 'potw-736', eggGroup: ['Bug'],
-    levelAt: 1, levelTo: 'potw-738', // TODO: Only in magnetic field
+    levelAt: 0, levelTo: 'potw-738',
     pokedex: `Its body is capable of storing electricity. On camping trips, people are grateful to have one around.`,
     hp: 57, attack: 82, defense: 95, spAttack: 55, spDefense: 75, speed: 36,
     move: ['X-Scissor'],
@@ -466,7 +471,7 @@ export const alolaBuilder = {
     species: 'Crabrawler', type1: 'Fighting', 
     tiers: ['Tiny Cup', /*'Ultra Cup' */], shiny: 'FALSE',
     eggBase: 'potw-739', eggGroup: ['Water 3'],
-    levelAt: 1, levelTo: 'potw-740', // TODO: Only one location
+    levelAt: 1, levelTo: 'potw-740',
     pokedex: `While guarding its weak points with its pincers, it looks for an opening and unleashes punches. When it loses, it foams at the mouth and faints.`,
     hp: 47, attack: 82, defense: 57, spAttack: 42, spDefense: 47, speed: 63,
     move: ['Power-Up Punch'],
@@ -501,7 +506,7 @@ export const alolaBuilder = {
   'potw-741': ensurePkmnBuilder({
     species: 'Oricorio', type1: 'Fire', type2: 'Flying',
     tiers: ['Traditional', /*'Ultra Cup' */], shiny: 'FALSE',
-    syncableForms: ['baile', 'pompom', 'pau', 'sensu'],
+    syncableForms: ['baile', 'pom_pom', 'pau', 'sensu'],
     eggBase: 'potw-741', eggGroup: ['Flying'],
     pokedex: `It beats its wings together to create fire. As it moves in the steps of its beautiful dance, it bathes opponents in intense flames.`,
     hp: 75, attack: 70, defense: 70, spAttack: 98, spDefense: 70, speed: 93,
@@ -529,8 +534,8 @@ export const alolaBuilder = {
       'Work Up', 'Confide', 'Taunt', 'Roost', 
     ]
   }),
-  'potw-741-pompom': ensurePkmnBuilder({
-    species: 'Oricorio', type1: 'Fire', type2: 'Flying',
+  'potw-741-pom_pom': ensurePkmnBuilder({
+    species: 'Oricorio', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', /*'Ultra Cup' */], shiny: 'FALSE',
     eggBase: 'potw-741', eggGroup: ['Flying'],
     pokedex: `It beats its wings together to create fire. As it moves in the steps of its beautiful dance, it bathes opponents in intense flames.`,
@@ -545,7 +550,7 @@ export const alolaBuilder = {
     ]
   }),
   'potw-741-pau': ensurePkmnBuilder({
-    species: 'Oricorio', type1: 'Fire', type2: 'Flying',
+    species: 'Oricorio', type1: 'Psychic', type2: 'Flying',
     tiers: ['Traditional', /*'Ultra Cup' */], shiny: 'FALSE',
     eggBase: 'potw-741', eggGroup: ['Flying'],
     pokedex: `It beats its wings together to create fire. As it moves in the steps of its beautiful dance, it bathes opponents in intense flames.`,
@@ -560,7 +565,7 @@ export const alolaBuilder = {
     ]
   }),
   'potw-741-sensu': ensurePkmnBuilder({
-    species: 'Oricorio', type1: 'Fire', type2: 'Flying',
+    species: 'Oricorio', type1: 'Ghost', type2: 'Flying',
     tiers: ['Traditional', /*'Ultra Cup' */], shiny: 'FALSE',
     eggBase: 'potw-741', eggGroup: ['Flying'],
     pokedex: `It beats its wings together to create fire. As it moves in the steps of its beautiful dance, it bathes opponents in intense flames.`,
@@ -816,7 +821,7 @@ export const alolaBuilder = {
     species: 'Fomantis', type1: 'Grass', 
     tiers: ['Tiny Cup', /* 'Ultra Cup' */], shiny: 'FALSE',
     eggBase: 'potw-753', eggGroup: ['Grass'],
-    levelAt: 34, levelTo: 'potw-754', // TODO: Day only
+    levelAt: 34, levelTo: 'potw-754',
     pokedex: `During the day, it sleeps and soaks up light. When night falls, it walks around looking for a safer place to sleep.`,
     hp: 40, attack: 55, defense: 35, spAttack: 50, spDefense: 35, speed: 35,
     move: ['Leafage'],
@@ -973,7 +978,7 @@ export const alolaBuilder = {
     species: 'Steenee', type1: 'Grass', 
     tiers: [/* 'Ultra Cup' */], shiny: 'FALSE',release: 'greatball',
     eggBase: 'potw-761', eggGroup: ['Grass'],
-    evolveTo: ['potw-763'], // TODO: Needs to know Stomp
+    evolveTo: ['potw-763'],
     pokedex: `The sepals on its head developed to protect its body. These are quite hard, so even if pecked by bird Pokémon, this Pok&#233;mon is totally fine.`,
     hp: 52, attack: 40, defense: 48, spAttack: 40, spDefense: 48, speed: 62,
     move: ['Razor Leaf'],
@@ -1161,8 +1166,8 @@ export const alolaBuilder = {
   'potw-774': ensurePkmnBuilder({
     species: 'Minior', type1: 'Rock', type2: 'Flying',
     tiers: ['Traditional', /* 'Ultra Cup' */], shiny: 'FALSE',
-    forms: ['bluecore', 'greencore', 'indigocore', 'orangecore', 'redcore', 'violetcore', 'yellowcore', 'bluemeteor', 'greenmeteor', 'indigometeor', 'orangemeteor', 'redmeteor', 'violetmeteor', 'yellowmeteor'],
-    syncableForms: ['bluecore', 'greencore', 'indigocore', 'orangecore', 'redcore', 'violetcore', 'yellowcore', 'bluemeteor', 'greenmeteor', 'indigometeor', 'orangemeteor', 'redmeteor', 'violetmeteor', 'yellowmeteor'],
+    forms: ['blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core', 'blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_meteor', 'red_meteor', 'violet_meteor', 'yellow_meteor'],
+    syncableForms: ['blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core', 'blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_meteor', 'red_meteor', 'violet_meteor', 'yellow_meteor'],
     eggBase: 'potw-774', eggGroup: ['Mineral'],
     pokedex: `Originally making its home in the ozone layer, it hurtles to the ground when the shell enclosing its body grows too heavy.`,
     hp: 60, attack: 60, defense: 100, spAttack: 60, spDefense: 100, speed: 60,
@@ -1427,7 +1432,7 @@ export const alolaBuilder = {
   'potw-790': ensurePkmnBuilder({
     species: 'Cosmoem', type1: 'Psychic', 
     tiers: [/* 'Ultra Cup' */], shiny: 'FALSE',release: 'ultraball', rarity: 'LEGENDARY',
-    levelAt: 53, levelTo: ['potw-791', 'potw-792'], // TODO Change evo method
+    evolveTo: ['potw-791', 'potw-792'],
     pokedex: `Motionless as if dead, its body is faintly warm to the touch. In the distant past, it was called the cocoon of the stars.`,
     hp: 43, attack: 29, defense: 131, spAttack: 29, spDefense: 131, speed: 37,
     move: ['Cosmic Power'],
@@ -1543,8 +1548,7 @@ export const alolaBuilder = {
     tiers: ['Traditional' ,/* 'Ultra Cup' */], shiny: 'FALSE',release: 'ultraball', rarity: 'LEGENDARY',
     pokedex: `This Ultra Beast came from the Ultra Wormhole. It seems not to attack enemies on its own, but its sharp body is a dangerous weapon in itself.`,
     hp: 59, attack: 181, defense: 131, spAttack: 59, spDefense: 31, speed: 109,
-    // move: ['Leaf Blade', 'Smart Strike'], // TODO
-    move: ['Leaf Blade'],
+    move: ['Leaf Blade', 'Smart Strike'],
     moveTMs: [
       'Snore', 'Fury Cutter', 'Aerial Ace', 'Giga Impact', 'Cut', 
       'Protect', 'Swagger', 'Calm Mind', 'Swords Dance', 'Iron Defense', 
@@ -1566,13 +1570,64 @@ export const alolaBuilder = {
       'Iron Defense', 'Knock Off', 'Substitute', 'Wide Guard', 
     ]
   }),
-  // TODO: Other Necrozmas
   'potw-800': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', 
     tiers: ['Traditional', /*'Ultra Cup' */], shiny: 'FALSE',release: 'ultraball', rarity: 'LEGENDARY',
+    syncableForms: ['dusk_mane', 'dawn_wings', 'ultra_burst'],
     pokedex: `Reminiscent of the Ultra Beasts, this life-form, apparently asleep underground, is thought to have come from another world in ancient times.`,
     hp: 97, attack: 107, defense: 101, spAttack: 127, spDefense: 89, speed: 79,
     move: ['Prismatic Laser'],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Earthquake', 'Rock Tomb', 
+      'Shock Wave', 'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 
+      'Shadow Claw', 'Flash Cannon', 'Charge Beam', 'Hyper Voice', 'Bulldoze', 
+      'Rock Blast', 'Psyshock', 'Giga Impact', 'Dark Pulse', 'Protect', 
+      'Swagger', 'Thunder Wave', 'Calm Mind', 'Swords Dance', 'Iron Defense', 
+      'Reflect', 'Light Screen', 'Embargo', 'Rock Polish', 'Trick Room', 
+      'Knock Off', 'Substitute', 'Autotomize', 'Telekinesis', 'Confide', 
+    ]
+  }),
+  'potw-800-dusk_mane': ensurePkmnBuilder({
+    species: 'Necrozma', type1: 'Psychic', type2: 'Steel',
+    tiers: ['Traditional', /*'Ultra Cup' */], shiny: 'FALSE',release: 'ultraball', rarity: 'LEGENDARY',
+    syncableForms: ['dusk_mane', 'dawn_wings', 'ultra_burst'],
+    pokedex: `This is its form while it is devouring the light of Solgaleo. It pounces on foes and then slashes them with the claws on its four limbs and back.`,
+    hp: 97, attack: 157, defense: 127, spAttack: 113, spDefense: 109, speed: 77,
+    move: ['Prismatic Laser', 'Sunsteel Strike'],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Earthquake', 'Rock Tomb', 
+      'Shock Wave', 'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 
+      'Shadow Claw', 'Flash Cannon', 'Charge Beam', 'Hyper Voice', 'Bulldoze', 
+      'Rock Blast', 'Psyshock', 'Giga Impact', 'Dark Pulse', 'Protect', 
+      'Swagger', 'Thunder Wave', 'Calm Mind', 'Swords Dance', 'Iron Defense', 
+      'Reflect', 'Light Screen', 'Embargo', 'Rock Polish', 'Trick Room', 
+      'Knock Off', 'Substitute', 'Autotomize', 'Telekinesis', 'Confide', 
+    ]
+  }),
+  'potw-800-dawn_wings': ensurePkmnBuilder({
+    species: 'Necrozma', type1: 'Psychic', type2: 'Ghost',
+    tiers: ['Traditional', /*'Ultra Cup' */], shiny: 'FALSE',release: 'ultraball', rarity: 'LEGENDARY',
+    syncableForms: ['dusk_mane', 'dawn_wings', 'ultra_burst'],
+    pokedex: `Lunala no longer has a will of its own. Now under the control of Necrozma, it continuously expels all of its energy.`,
+    hp: 97, attack: 113, defense: 109, spAttack: 157, spDefense: 127, speed: 77,
+    move: ['Prismatic Laser', 'Moongeist Beam'],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Earthquake', 'Rock Tomb', 
+      'Shock Wave', 'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 
+      'Shadow Claw', 'Flash Cannon', 'Charge Beam', 'Hyper Voice', 'Bulldoze', 
+      'Rock Blast', 'Psyshock', 'Giga Impact', 'Dark Pulse', 'Protect', 
+      'Swagger', 'Thunder Wave', 'Calm Mind', 'Swords Dance', 'Iron Defense', 
+      'Reflect', 'Light Screen', 'Embargo', 'Rock Polish', 'Trick Room', 
+      'Knock Off', 'Substitute', 'Autotomize', 'Telekinesis', 'Confide', 
+    ]
+  }),
+  'potw-800-ultra_burst': ensurePkmnBuilder({
+    species: 'Necrozma', type1: 'Psychic', type2: 'Dragon',
+    tiers: [], shiny: 'FALSE',release: 'ultraball', rarity: 'LEGENDARY',
+    syncableForms: ['dusk_mane', 'dawn_wings', 'ultra_burst'],
+    pokedex: `This is its form when it has absorbed overwhelming light energy. It fires laser beams from all over its body.`,
+    hp: 97, attack: 167, defense: 97, spAttack: 167, spDefense: 97, speed: 129,
+    move: ['Photon Geyser', 'Dragon Pulse'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Earthquake', 'Rock Tomb', 
       'Shock Wave', 'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 
@@ -1615,7 +1670,7 @@ export const alolaBuilder = {
   'potw-803': ensurePkmnBuilder({
     species: 'Poipole', type1: 'Poison', 
     tiers: [/* 'Ultra Cup' */], shiny: 'FALSE',release: 'ultraball',
-    levelTo: 'potw-804', // TODO Custom
+    evolveTo: ['potw-804'],
     pokedex: `This Ultra Beast is well enough liked to be chosen as a first partner in its own world.`,
     hp: 67, attack: 73, defense: 67, spAttack: 73, spDefense: 67, speed: 73,
     move: ['Poison Jab'],
@@ -1697,19 +1752,21 @@ export const alolaBuilder = {
     tiers: ['Traditional', /* 'Ultra Cup' */], shiny: 'FALSE',release: 'ultraball', rarity: 'MYTHICAL',
     pokedex: `It electrifies its claws and tears its opponents apart with them. Even if they dodge its attack, they&#8217;ll be electrocuted by the flying sparks.`,
     hp: 135, attack: 143, defense: 143, spAttack: 80, spDefense: 65, speed: 34,
-    // move: ['Double Iron Bash'],
-    move: ['Flash Cannon'],
+    move: ['Double Iron Bash'],
     moveTMs: [
-    ]
+    ],
+    // novelMoves: [[],
+    //   ['Thunder Punch']  
+    // ],
   }),
 }
 
-const miniorCores = ['bluecore', 'greencore', 'indigocore', 'orangecore', 'redcore', 'violetcore', 'yellowcore']
-for (const core of miniorCores) {
-  alolaBuilder[`potw-774-${core}`] = {...alolaBuilder['potw-774']}
-  alolaBuilder[`potw-774-${core}`].attack = 100
-  alolaBuilder[`potw-774-${core}`].defense = 60
-  alolaBuilder[`potw-774-${core}`].spAttack = 100
-  alolaBuilder[`potw-774-${core}`].spDefense = 60
-  alolaBuilder[`potw-774-${core}`].speed = 120
+const minior_cores = ['blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core']
+for (const x_core of minior_cores) {
+  alolaBuilder[`potw-774-${x_core}`] = {...alolaBuilder['potw-774']}
+  alolaBuilder[`potw-774-${x_core}`].attack = 100
+  alolaBuilder[`potw-774-${x_core}`].defense = 60
+  alolaBuilder[`potw-774-${x_core}`].spAttack = 100
+  alolaBuilder[`potw-774-${x_core}`].spDefense = 60
+  alolaBuilder[`potw-774-${x_core}`].speed = 120
 }

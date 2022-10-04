@@ -854,8 +854,8 @@ export const kantoBuilder = {
     evolveTo: ['potw-026', 'potw-026-alolan'],
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup'/*, 'Ultra Cup'*/],
     shiny: 'WILD',
-    forms: ['belle', 'libre', 'phd', 'popstar', 'rockstar'],
-    syncableForms: ['belle', 'libre', 'phd', 'popstar', 'rockstar'],
+    forms: ['belle', 'libre', 'phd', 'pop_star', 'rock_star',/* 'kantonian', 'hoennian', 'sinnohian', 'unovan', 'kalosian', 'alolan', 'galarian'*/],
+    syncableForms: ['belle', 'libre', 'phd', 'pop_star', 'rock_star',/* 'kantonian', 'hoennian', 'sinnohian', 'unovan', 'kalosian', 'alolan', 'galarian'*/],
   }),
   "potw-026": ensurePkmnBuilder({
     "eggBase": "potw-172",
@@ -5246,8 +5246,16 @@ function getPikachuVariant(move: MoveId[], tiers: Tier[]) {
 // Cosplay Pikachus cannot breed nor can they evolve. They cannot be shiny.
 // See https://www.serebii.net/pokedex-xy/025.shtml
 const pikaTiersCosplay: Tier[] = ['Traditional', 'Kalos Cup']
+// const pikaTiersHat: Tier[] = ['Traditional', /*'Ultra Cup'*/]
 kantoBuilder['potw-025-belle'] = getPikachuVariant(['Thunderbolt', 'Icicle Crash'], pikaTiersCosplay)
 kantoBuilder['potw-025-libre'] = getPikachuVariant(['Thunderbolt', 'Flying Press'], pikaTiersCosplay)
 kantoBuilder['potw-025-phd'] = getPikachuVariant(['Thunderbolt', 'Electric Terrain'], pikaTiersCosplay)
-kantoBuilder['potw-025-popstar'] = getPikachuVariant(['Thunderbolt', 'Draining Kiss'], pikaTiersCosplay)
-kantoBuilder['potw-025-rockstar'] = getPikachuVariant(['Thunderbolt', 'Meteor Mash'], pikaTiersCosplay)
+kantoBuilder['potw-025-pop_star'] = getPikachuVariant(['Thunderbolt', 'Draining Kiss'], pikaTiersCosplay)
+kantoBuilder['potw-025-rock_star'] = getPikachuVariant(['Thunderbolt', 'Meteor Mash'], pikaTiersCosplay)
+// kantoBuilder['potw-025-kantonian'] = getPikachuVariant(['Thunder', 'Quick Attack'], pikaTiersHat)
+// kantoBuilder['potw-025-hoennian'] = getPikachuVariant(['Thunderbolt', 'Iron Tail'], pikaTiersHat)
+// kantoBuilder['potw-025-sinnohian'] = getPikachuVariant(['Volt Tackle', 'Iron Tail'], pikaTiersHat)
+// kantoBuilder['potw-025-unovan'] = getPikachuVariant(['Electro Ball', 'Iron Tail'], pikaTiersHat)
+// kantoBuilder['potw-025-kalosian'] = getPikachuVariant(['Electro Ball', 'Quick Attack'], pikaTiersHat)
+// kantoBuilder['potw-025-alolan'] = getPikachuVariant(['Electroweb', 'Iron Tail'], pikaTiersHat)
+// kantoBuilder['potw-025-galarian'] = getPikachuVariant(['Electroweb', 'Quick Attack'], pikaTiersHat)

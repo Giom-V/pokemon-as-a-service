@@ -1,4 +1,4 @@
-import { ensurePkmnBuilder, PokemonForm } from './types'
+import { ensurePkmnBuilder } from './types'
 
 export const johtoBuilder = {
   "potw-152": ensurePkmnBuilder({
@@ -1649,7 +1649,7 @@ export const johtoBuilder = {
       ['Psychic'],
       ['Thunderbolt', 'Thunder Wave'],
       ['Power Gem', 'Lucky Chant'],
-      // ['Psywave', 'Pain Split'],
+      ['Psywave', 'Pain Split'],
     ],
     "spAttack": 85,
     "spDefense": 85,
