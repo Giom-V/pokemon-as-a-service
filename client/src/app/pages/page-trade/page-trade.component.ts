@@ -46,6 +46,7 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
     if (window.location.search) {
       this.roomId = window.location.search
         .replace('web%2Btrade:', '')
+        .replace('//', '')
         .replace('?', '')
         .replace('=', '')
       this.hostOrJoin(this.roomId)

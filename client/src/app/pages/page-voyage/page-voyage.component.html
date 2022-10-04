@@ -19,7 +19,7 @@
   <h2>Start a new voyage</h2>
   <strong>Eligible Voyages</strong>
   <br>
-  <mat-spinner *ngIf="availableVoyages.length === 0"></mat-spinner>
+  <mat-spinner *ngIf="!processedVoyages"></mat-spinner>
   <ul>
     <button mat-button *ngFor="let voyage of availableVoyages" (click)="openVoyageDialog(voyage)">
       <sprite-item item="{{voyage.rareitems[0][0]}}"></sprite-item>
@@ -29,7 +29,7 @@
 
   <strong>Ineligible Voyages</strong>
   <br>
-  <mat-spinner *ngIf="unavailableVoyages.length === 0"></mat-spinner>
+  <mat-spinner *ngIf="!processedVoyages"></mat-spinner>
   <ul>
     <button mat-button *ngFor="let voyage of unavailableVoyages" (click)="reportError(voyage)">
       <sprite-item item="{{voyage.rareitems[0][0]}}"></sprite-item>
@@ -76,6 +76,11 @@
   <br><br>
 
   <!-- TODO: Share with teammates -->
+  <b id="share" (click)="shareVoyage()">Share this</b> with your teammates:<br>
+  <small><a href="/multiplayer/voyages?{{voyageId}}">
+    pokemon-of-the-week.firebaseapp.com/multiplayer/voyages?{{voyageId}}
+  </a></small>
+  <br>
 
   <div *ngIf="!playerInVoyage">
     <button mat-button (click)="joinVoyage()">

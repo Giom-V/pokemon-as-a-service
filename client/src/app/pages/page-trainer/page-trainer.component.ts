@@ -18,6 +18,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   forbes: string[] = []
   user?: Users.Doc
   settings: Record<string, any> = {}
+  localSettings: Record<string, any> = {}
   exec = {
     getForbes: false,
     closeAccount: false,
@@ -70,6 +71,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
         console.debug(user.settings)
         this.settings = user.settings || {}
         this.updateTheme()
+        // TODO: Get localSettings too
       }
     })
   }
@@ -119,6 +121,18 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
         if (key === 'theme') {
           this.updateTheme()
         }
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      }
+    })
+  }
+
+  updateLocalSetting(key: string) {
+    window.requestAnimationFrame(async () => {
+      try {
+        localStorage.setItem(`localSetting_${key}`, this.localSettings![key] ?? false)
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000,

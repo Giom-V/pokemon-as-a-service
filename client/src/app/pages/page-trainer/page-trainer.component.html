@@ -106,12 +106,20 @@
     </mat-slide-toggle>
   </p>
   <button mat-button (click)="registerProtocolHandlers()">
-    Register Protocol Handlers (Alpha)
+    Register Protocol Handlers
   </button>
   <small>
     Will register web+raid and web+trade as protocols that can open up the corresponding webpage.
     <a href="web+raid:vSz9HSyPoZxno0OOYJt0">(Demo)</a>
   </small>
+  <br>
+
+  <!-- <mat-slide-toggle [(ngModel)]="localSettings.overlay" (click)="updateLocalSetting('overlay')">
+    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window_Controls_Overlay_API" target="_blank">
+      Window Controls Overlay
+    </a>
+    <mat-icon>science</mat-icon>
+  </mat-slide-toggle> -->
 </collapsible-card>
 
 <collapsible-card>

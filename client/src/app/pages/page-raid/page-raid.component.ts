@@ -182,6 +182,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     if (!window.location.search) return undefined
     return window.location.search
       .replace('web%2Braid:', '')
+      .replace('//', '')
       .replace('?', '')
       .replace('=', '')
   }
@@ -293,7 +294,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
       this.expireDate = `${expirationDate.toLocaleString()} local time`
       this.expireDateIso = expirationDate.toISOString()
       this.notInRaid = data.players[uid] === undefined
-      console.log('d.p', data.prizes)
+      console.debug('d.p', data.prizes)
       this.handlePasses()
 
       if (data.state === 0 || data.state === 2 || data.state === 4) {
@@ -739,6 +740,15 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     const res = await this.firebase.exec('battle_leaderboards', {})
     const json = res.data
     this.stats = json.raids.ratio
+  }
+
+  async shareRaid() {
+    const shareData = {
+      title: `${this.rating} ☆ Raid against ${new Badge(this.boss).toLabel()}`,
+      text: 'You are invited to join this raid!',
+      url: `https://pokemon-of-the-week.web.app/multiplayer/raids?${this.raidId}`
+    }
+    await navigator.share(shareData)
   }
 
   /**

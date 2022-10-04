@@ -33,6 +33,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   @ViewChild('expect') expect?: ElementRef
   @ViewChild('error') error?: ElementRef
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
+  processedVoyages = false
   availableVoyages: VoyageEntry[] = []
   unavailableVoyages: Voyage[] = []
   reasons: Partial<Record<VoyageId, string>> = {}
@@ -63,6 +64,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     if (!window.location.search) return undefined
     return window.location.search
       .replace('web%2Bvoyage:', '')
+      .replace('//', '')
       .replace('?', '')
       .replace('=', '')
   }
@@ -169,6 +171,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
           this.reasons[value.label] = available // Returns unlock msg 
         }
       })
+      this.processedVoyages = true
     })
 
     if (this.voyageId) {
@@ -328,5 +331,14 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     this.create.nativeElement.close()
     this.expect.nativeElement.close()
     this.error.nativeElement.close()
+  }
+
+  async shareVoyage() {
+    const shareData = {
+      title: `Voyage to ${this.selectedVoyage.label}`,
+      text: 'You are invited to join this voyage!',
+      url: `https://pokemon-of-the-week.web.app/multiplayer/voyages?${this.voyageId}`
+    }
+    await navigator.share(shareData)
   }
 }

@@ -52,7 +52,8 @@
 </mat-card>
 
 <mat-card *ngIf="roomId">
-  <h2>Player Offer</h2>
+  <h2 *ngIf="!otherOffer?.ldap">Player Offer</h2>
+  <h2 *ngIf="otherOffer?.ldap">{{otherOffer?.ldap}}@ Offer</h2>
   <div *ngIf="otherOffer">
     <sprite-pokemon badge="{{otherOffer?.species}}" *ngIf="otherOffer.species"></sprite-pokemon>
     <br>

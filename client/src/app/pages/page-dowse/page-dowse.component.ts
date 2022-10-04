@@ -140,7 +140,7 @@ export class PageDowseComponent implements OnInit, OnDestroy {
         // const isKeyItemQuest = Q.KEY_ITEM_QUESTS
         //   .filter(item => item.docId === hiddenId)
         if (hiddenId === Q.DEVONSCOPE) {
-          this.dowseType = DowseType.ITEM
+          this.dowseType = DowseType.ERROR
           this.textRes = 'Congrats! You now have the Devon Scope. This item was placed in your Key Items pocket.'
           return
         }
