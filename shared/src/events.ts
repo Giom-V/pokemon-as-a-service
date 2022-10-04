@@ -276,6 +276,18 @@ export const Events = {
       return date.month() === 7 && date.date() === 12
     }
   }),
+  'VULTURE_AWARENESS': assert<Event>({
+    title: 'Vulture Awareness Day',
+    description: 'Acknowledge the vultures in our lives.',
+    frequentSpecies: [P.Mandibuzz],
+    encounterHoldItems: ['rarebone'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // First Saturday of September
+      return date.month() === 8 && date.date() <= 7 && date.day() === 6
+    }
+  }),
   'SOFTWARE_FREEDOM_DAY': assert<Event>({
     title: 'Software Freedom Day',
     description: 'What does it mean for software to be free? Free as in beer, or as in speech? Let us celebrate the free software underpinning global infrastructure.',
