@@ -79,6 +79,13 @@ export const TYPE_XY_ITEMS: ItemId[] = [
   'trimmatron', 'trimnatural', 'trimstar',
 ]
 
+export const TYPE_SM_ITEMS: ItemId[] = [
+  'icestone', 'strangesouvenir', 'mistyseed', 'grassyseed', 'electricseed', 'psychicseed',
+  'bigmalasada', 'protectivepads', 'pinknectar', 'yellownectar', 'rednectar', 'purplenectar',
+  // Well, pretty much
+  'tm-Stomp', 'tm-Dragon Pulse', 'tr-Double Team', 'tr-Shell Smash', 'tr-Iron Defense',
+]
+
 export const TYPE_GEMS: ItemId[] = [
   'firegem', 'watergem', 'electricgem', 'icegem', 'fightinggem', 'dragongem',
   'darkgem', 'rockgem', 'grassgem', 'groundgem', 'normalgem', 'buggem',
@@ -93,7 +100,7 @@ export const TMS_RB: ItemId[] = [
   'tm-Dragon Rage', 'tm-Dig', 'tm-Bide', 'tm-Bubble Beam',
   'tm-Thunderbolt', 'tm-Mega Drain', 'tm-Sludge', 'tm-Psywave',
   'tm-Fire Blast', 'tm-Earthquake', 'tm-Egg Bomb', 'tm-Fire Spin',
-  'tm-Surf',
+  'tm-Surf', 'tm-Stomp',
 ]
 
 export const TMS_GS: ItemId[] = [
@@ -106,7 +113,7 @@ export const TMS_RSE: ItemId[] = [
   'tm-Rock Tomb', 'tm-Focus Punch', 'tm-Shock Wave', 'tm-Overheat',
   'tm-Facade', 'tm-Aerial Ace', 'tm-Extrasensory', 'tm-Water Pulse',
   'tm-Dive', 'tm-Nature Power', 'tm-Secret Power', 'tm-Sand Tomb',
-  'tm-Weather Ball',
+  'tm-Weather Ball', 'tm-Dragon Pulse',
 ]
 
 export const TMS_DPPt: ItemId[] = [
@@ -128,14 +135,14 @@ export const TMS_XY: ItemId[] = [
 
 export const TMS_SM: ItemId[] = [
   'tm-Power Trip', 'tm-Liquidation', 'tm-Burn Up', 'tm-Solar Blade',
-  'tm-Zing Zap', 'tm-Phantom Force', 'tm-Dragon Hammer',
+  'tm-Zing Zap', 'tm-Phantom Force', 'tm-Dragon Pulse',
 ]
 
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
   'tr-Poison Powder', 'tr-Haze', 'tr-Leech Seed', 'tr-Endure', 'tr-Substitute',
-  'tr-Flash', 'tr-Mist',
+  'tr-Flash', 'tr-Mist', 'tr-Double Team',
 ]
 
 export const TRS_GS: ItemId[] = [
@@ -282,6 +289,9 @@ export const PLATES: ItemId[] = [
   'earthplate', 'insectplate', 'dracoplate', 'icicleplate', 'ironplate', 'skyplate',
   'spookyplate', 'toxicplate', 'meadowplate', 'dreadplate', 'mindplate',
 ]
+
+export const MEMORIES: ItemId[] = [] // TODO
+export const Z_CRYSTALS: ItemId[] = [] // TODO
 
 /**
  * Pattern:

@@ -24,9 +24,13 @@ export interface Rules {
    */
   fieldSize: number
   /**
-   * Whether Mega Evolutions are allowed in this format.
+   * Whether Mega Evolutions are allowed in this format. Requires Mega Ring.
    */
   mega: boolean
+  /**
+   * Whether Z-Moves can be used in this format. Requires Z-Ring.
+   */
+  zmoves: boolean
   /**
    * Max number of allowed wins, or 0 for no limit.
    */
@@ -271,6 +275,37 @@ const KalosCupPrizeList: PrizeList = [{
     ...Prizes.TYPE_XY_ITEMS, ...Prizes.MEGA_STONES],
 }]
 
+const UltraCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'stardust', 'prettywing'],
+}, {
+  wins: 6,
+  items: ['greatball', 'tinymushroom', 'stardust', 'nugget', 'prettywing'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'bigmushroom', 'starpiece', 'nugget', 'prettywing'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE, 'strangesouvenir'],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, 'strangesouvenir', ...Prizes.TMS_SM],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, 'strangesouvenir',
+    ...Prizes.TMS_SM, ...Prizes.TRS_SM],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_SM, ...Prizes.TRS_SM,
+    ...Prizes.TYPE_SM_ITEMS],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_SM, ...Prizes.TRS_SM,
+    ...Prizes.TYPE_SM_ITEMS, ...Prizes.Z_CRYSTALS, ...Prizes.MEMORIES],
+}]
+
 const ArceusCupPrizeList: PrizeList = [{
   wins: -1,
   items: ['pokeball', 'stardust'],
@@ -351,7 +386,7 @@ const Traditional: BattleTier = {
   rules: {
     slots: 1,
     fieldSize: 1,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 0,
   },
   prizes: TraditionalPrizeList
@@ -362,7 +397,7 @@ const RedCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 0,
   },
   prizes: RedCupPrizeList
@@ -373,7 +408,7 @@ const EmeraldCup: BattleTier = {
   rules: {
     fieldSize: 2,
     slots: 2,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 0,
   },
   keyItemPrizes: ['redorb', 'blueorb'],
@@ -385,7 +420,7 @@ const PlatinumCup: BattleTier = {
   rules: {
     fieldSize: 2,
     slots: 2,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 0,
   },
   prizes: PlatinumCupPrizeList,
@@ -396,7 +431,7 @@ const PlasmaCup: BattleTier = {
   rules: {
     fieldSize: 3,
     slots: 3,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 0,
   },
   prizes: PlasmaCupPrizeList,
@@ -407,7 +442,7 @@ const KalosCup: BattleTier = {
   rules: {
     fieldSize: 2,
     slots: 2,
-    mega: true,
+    mega: true, zmoves: false,
     maxWins: 0,
   },
   prizes: KalosCupPrizeList,
@@ -418,7 +453,7 @@ const SkyCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
-    mega: true,
+    mega: true, zmoves: false,
     maxWins: 0,
   },
   prizes: KalosCupPrizeList,
@@ -429,7 +464,7 @@ const ArceusCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 0,
   },
   prizes: ArceusCupPrizeList,
@@ -440,7 +475,7 @@ const TinyCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 0,
   },
   prizes: TinyCupPrizeList,
@@ -451,7 +486,7 @@ const BeginnersCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
-    mega: false,
+    mega: false, zmoves: false,
     maxWins: 151,
   },
   prizes: TinyCupPrizeList,
