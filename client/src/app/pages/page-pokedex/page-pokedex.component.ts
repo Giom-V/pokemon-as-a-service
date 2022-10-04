@@ -44,6 +44,7 @@ interface Gate {
 }
 
 const LAZY_LOAD_MS = 500
+const MAX_REGIONS = 6 // Kalos
 
 @Component({
   selector: 'app-page-pokedex',
@@ -135,7 +136,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
 
   async loadRegisteredDex() {
     await this.pullPokedexSprites()
-    this.registered = regions.slice(1, 7).map(r => {
+    this.registered = regions.slice(1, MAX_REGIONS+1).map(r => {
       const sprites = this.getPokedexSprites(r.range, r.key)
       return {
         label: r.label,
@@ -153,7 +154,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
       case 1: // Living Dex
         if (this.living.length > 0) return // Already done
         setTimeout(() => {
-          this.living = regions.slice(1, 7).map(r => {
+          this.living = regions.slice(1, MAX_REGIONS+1).map(r => {
             const sprites = this.getSprites(r.range, 'living', this.userPokemon)
             return {
               label: r.label,
@@ -191,7 +192,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
       case 2: // Shiny Dex
         if (this.shiny.length > 0) return // Already done
         setTimeout(() => {
-          this.shiny = regions.slice(1, 7).map(r => {
+          this.shiny = regions.slice(1, MAX_REGIONS+1).map(r => {
             const sprites = this.getSprites(r.range, 'shiny', this.userPokemon)
             return {
               label: r.label,

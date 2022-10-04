@@ -129,6 +129,21 @@
   </div>
 </collapsible-card>
 
+<collapsible-card *ngIf="false"> <!-- TODO -->
+  <span title>Z-Crystals</span>
+  <i>Items that a Pokémon can hold in 
+    <a href='/multiplayer/battle'>battles</a> to unleash an attack with devastating power.
+  </i>
+  <div *ngFor="let item of bag.zcrystals">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <small>
+    <strong>{{item.label}}</strong> -
+    {{item.description}}
+  </small>
+  </div>
+</collapsible-card>
+
 <collapsible-card>
   <span title>TMs</span>
   <i>Let your Pokémon learn a new move
