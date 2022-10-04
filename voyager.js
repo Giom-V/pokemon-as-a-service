@@ -14,7 +14,10 @@ const pokemon = require('./functions/lib/shared/src/pokemon')
 const {Voyages} = voyages
 
 function getBuckets(primary, stat) {
-  const primaryList = Object.values(pokemon.datastore).filter(pkmn => pkmn.type1 === primary || pkmn.type2 === primary)
+  const primaryList = Object.values(pokemon.datastore)
+    .filter(pkmn => pkmn.type1 === primary || pkmn.type2 === primary)
+    .filter(pkmn => pkmn.shiny !== "FALSE")
+    .filter(pkmn => pkmn.rarity === undefined)
   primaryList.sort((a, b) => b[stat] - a[stat]) // Sort by stat
   let sum = 0
   // Use 4 players?
