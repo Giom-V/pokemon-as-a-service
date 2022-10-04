@@ -2,7 +2,7 @@ import config from './firebase.config'
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
 import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference, Query, DocumentData, DocumentSnapshot, QuerySnapshot, query, where, WhereFilterOp, getDocs, collection, limit } from 'firebase/firestore'
-import {getAuth, Auth, User, signOut, GoogleAuthProvider, signInWithPopup, onAuthStateChanged} from 'firebase/auth'
+import {getAuth, Auth, User, signOut, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signInWithRedirect} from 'firebase/auth'
 import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
 import { getFunctions, Functions, httpsCallable, HttpsCallableResult, HttpsCallableOptions } from "firebase/functions";
@@ -134,8 +134,8 @@ export class FirebaseService {
   async login() {
     const provider = new GoogleAuthProvider();
     try {
-      const res = await signInWithPopup(this.auth!, provider)
-      console.log('Obtained', res.user.email)
+      const res = await signInWithRedirect(this.auth!, provider)
+      // console.log('Obtained', res.user.email)
     } catch (err) {
       console.error(err)
     }

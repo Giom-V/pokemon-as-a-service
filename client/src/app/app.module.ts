@@ -77,7 +77,9 @@ import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.componen
 import { PageCraftComponent } from './pages/page-craft/page-craft.component';
 import { BattlePlayersComponent } from './ui/battle-players/battle-players.component';
 import { BattleRaidComponent } from './ui/battle-raid/battle-raid.component';
-import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component'
+import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component';
+import { ServiceWorkerModule } from '@angular/service-worker';
+import { environment } from '../environments/environment'
 
 @NgModule({
   declarations: [
@@ -161,6 +163,12 @@ import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component'
     MatTabsModule,
     MatToolbarModule,
     ReactiveFormsModule,
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: environment.production,
+      // Register the ServiceWorker as soon as the application is stable
+      // or after 30 seconds (whichever comes first).
+      registrationStrategy: 'registerWhenStable:30000'
+    }),
   ],
   providers:  [
     {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
