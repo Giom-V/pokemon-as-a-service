@@ -97,7 +97,8 @@ export const get = (id: string): (GottenPokemon | undefined) => {
           const oldMoves = moveArray.map(m => MoveTypeMap[m])
           let replaceSlot = false
           for (let i = 0; i < oldMoves.length; i++) {
-            if (oldMoves[i]!.type === moveDetails?.type) {
+            // Only replace damaging moves
+            if (oldMoves[i]!.type === moveDetails?.type && oldMoves[i].power) {
               moveArray[i] = move
               replaceSlot = true
             }
@@ -144,7 +145,9 @@ export function getAllPreEvolutions(currentBadge: BadgeId): BadgeId[] {
   const datastoreKey = get(currentBadge)!.key as BadgeId
 
   return Object.entries(datastore)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([key, p]) => (p.levelTo as BadgeId) === datastoreKey || p.evolveTo?.includes(datastoreKey))
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([key, p]) => key as BadgeId)
 }
 
