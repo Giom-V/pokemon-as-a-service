@@ -1,6 +1,5 @@
-import { Users } from './server-types'
 import { SHINY_CHARM } from "./quests"
-import { ItemId, ITEMS } from "./items-list"
+import { ItemId } from "./items-list"
 import { potentialPrizes } from "./raid-prizes"
 import { requireItem, Requirements } from "./legendary-quests"
 

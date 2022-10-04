@@ -168,7 +168,9 @@ export function requirePotwCount(badge: BadgeId[]) {
 export function requireMove(move: MoveId, count: number) {
   return (req: Requirements) => {
     const map = Object.entries(req.pokemon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.map(m => MoveTypeMap[m]!.name).includes(move))
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([_, value]) => value)
     if (map.length) {
       return map.reduce((prev, curr) => prev + curr) >= count
@@ -179,23 +181,27 @@ export function requireMove(move: MoveId, count: number) {
 
 export function countType(type: Type) {
   return (req: Requirements) => Object.entries(req.pokemon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   .filter(([key, _]) => {
     const dbkey = new Badge(key).toLegacyString()
     const db = get(dbkey)!
     return db.type1 === type || db.type2 === type
   })
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   .map(([_, value]) => value)
   .reduce((prev, curr) => prev + curr)
 }
 
 export function requireType(type: Type, count: number) {
   return (req: Requirements) => Object.entries(req.pokemon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   .filter(([key, _]) => {
     const dbkey = new Badge(key).toLegacyString()
     const db = get(dbkey)
     if (!db) return false
     return db.type1 === type || db.type2 === type
   })
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   .map(([_, value]) => value)
   .reduce((prev, curr) => prev + curr) >= count
 }
@@ -476,7 +482,9 @@ export const SootSack: LegendaryQuest = {
   }, {
     completed: ({pokemon}) => {
       const map = Object.entries(pokemon)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([key, _]) => new Badge(key).id === I.Spinda)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .map(([_, value]) => value)
       if (map.length) {
         return map.reduce((prev, curr) => prev + curr) > 12

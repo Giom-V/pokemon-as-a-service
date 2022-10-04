@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-namespace */
 import { PokemonId } from "./pokemon/types"
 import { LureId } from "./type-item"

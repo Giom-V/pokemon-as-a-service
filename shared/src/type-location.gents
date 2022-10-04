@@ -12,4 +12,4 @@ console.log("locationArray[154] = 'Hatched'")
 console.log("locationArray[155] = 'Restored'")
 
 // For some debugging/visualization purposes
-console.log('const locationCount = ', validLocales.length)
+console.log('// const locationCount = ', validLocales.length)

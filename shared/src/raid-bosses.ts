@@ -1,11 +1,10 @@
 import * as P from './type-pokemon'
-import { WeatherType, RegionType, TerrainType, Location, getTides, getTidesByLocation, getMoonPhase } from './locations-list'
+import { WeatherType, RegionType, TerrainType, Location, getTidesByLocation, getMoonPhase } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './items-list'
 import { TeamsBadge, Potw } from './badge2'
 import * as Q from './quests'
 import { BadgeId, PokemonForm } from './pokemon/types'
-import * as SunCalc from 'suncalc'
 import { Events } from './events'
 import { Users } from './server-types'
 
@@ -19,36 +18,6 @@ export interface RaidBoss {
   condition?: L.LegendaryQuest
 }
 
-// const captureCresselia: L.LegendaryQuest = {
-//   hints: [{
-//     completed: () => {
-//       const {phase} = SunCalc.getMoonIllumination(new Date())
-//       return phase >= 0.225 && phase <= 0.325 // Quarter-moon
-//     },
-//     msg: 'The moon is not in the right spot.'
-//   }]
-// }
-
-const capturePhione: L.LegendaryQuest = {
-  hints: [{
-    completed: (r) => {
-      if (r.location.terrain !== 'Oceanic') return false
-      if (r.location.forecast !== 'Heat Wave') return false
-      return true
-    },
-    msg: 'The ocean is not warm enough to attract this Pokémon.'
-  }]
-}
-
-const captureSpiritomb: L.LegendaryQuest = {
-  hints: [{
-    completed: () => isHalloweenish(),
-    msg: 'The souls are not restless',
-  }, {
-    completed: (r) => r.currentBadges.length >= 108,
-    msg: 'You need to have connected with 108 souls',
-  }]
-}
 
 // 1-3*
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
@@ -460,7 +429,7 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Cresselia, {var: 1}),
     condition: {
       hints: [{
-        completed: (r) => getMoonPhase().includes('Crescent'),
+        completed: () => getMoonPhase().includes('Crescent'),
         msg: 'Cresselia only appears during the crescent moon.'
       }]
     }
@@ -974,31 +943,9 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
   return filterBosses
 }
 
-const isHalloweenish = () => {
-  const date = new Date()
-  return date.getMonth() === 9 && // October
-    date.getDate() >= 30 // October 30th/31st
-}
-
-// const isThanksgivingish = () => {
-//   const date = new Date()
-//   return date.getMonth() === 10 && // November
-//     date.getDate() >= 23 && // November 23rd
-//     date.getDate() <= 30 // November 30th
-// }
-
-// const isFebruary = () => {
-//   const date = new Date()
-//   return date.getMonth() === 1 // Feb
-// }
-
-// const capturePokemonDay: L.LegendaryQuest = {
-//   hints: [{
-//     completed: () => isFebruary(),
-//     msg: 'Pokemon day has come and gone.'
-//   }]
-// }
-
+/**
+ * Requirement to catch 28 Unown to join Unown raids. They can be of any form.
+ */
 const captureUnown: L.LegendaryQuest = {
   hints: [{
     completed: (r) => {

@@ -820,8 +820,8 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 8 && // September (8)
-    legendaryDate.getUTCDate() <= 7 // September 7th
+  return legendaryDate.getUTCMonth() === 9 && // October (9)
+    legendaryDate.getUTCDate() <= 5 // October 5th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
@@ -980,8 +980,11 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   condition: ({items}) => {
     // Get all TMs/TRs
     const yourCount = Object.entries(items)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([_, v]) => v > 0)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([k, _]) => ITEMS[k] !== undefined)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([k, _]) => ITEMS[k].category === 'tms' || ITEMS[k].category === 'trs')
       .length
     return yourCount
@@ -1498,14 +1501,19 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   title: 'Legendary Pokémon Collector',
   condition: L.requirePotwCount(
     Object.entries(datastore)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([k, p]) => p.rarity === 'LEGENDARY')
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([k, p]) => k.length === 8) // Base form
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([k, _]) => k as BadgeId)
   ),
   hints: [{
     description: 'Catch every legendary Pokémon',
     count: Object.entries(datastore)
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .filter(([k, p]) => p.rarity === 'LEGENDARY')
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .filter(([k, p]) => k.length === 8) // Base form
         .length,
     sprite: 'potw-150-shiny',
@@ -1515,14 +1523,19 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   title: 'Ancient Mew Collector',
   condition: L.requirePotwCount(
     Object.entries(datastore)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([k, p]) => p.rarity === 'MYTHICAL')
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([k, p]) => k.length === 8) // Base form
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .map(([k, _]) => k as BadgeId)
   ),
   hints: [{
     description: 'Catch every mythical Pokémon',
     count: Object.entries(datastore)
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .filter(([k, p]) => p.rarity === 'MYTHICAL')
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .filter(([k, p]) => k.length === 8) // Base form
         .length,
     sprite: 'potw-151-shiny',
@@ -2154,7 +2167,9 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   title: 'Chonkorita',
   condition: ({pokemon}) => {
     const map = Object.entries(pokemon)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([key, _]) => new Badge(key).id === I.Chikorita)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .map(([_, value]) => value)
     if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
@@ -2184,7 +2199,9 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   title: 'Space Typhlosion',
   condition: ({pokemon}) => {
     const map = Object.entries(pokemon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([key, _]) => new Badge(key).id === I.Typhlosion)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([_, value]) => value)
     if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
@@ -2201,7 +2218,9 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   title: 'Female Mothim',
   condition: ({pokemon}) => {
     const map = Object.entries(pokemon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([key, _]) => [I.Burmy, I.Wormadam, I.Mothim].includes(new Badge(key).id))
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([_, value]) => value)
     if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
@@ -2222,7 +2241,9 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   title: 'Negative Space Kyurem',
   condition: ({pokemon}) => {
     const map = Object.entries(pokemon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([key, _]) => new Badge(key).id === I.Kyurem)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([_, value]) => value)
     if (map.length) {
       return map.reduce((prev, curr) => prev + curr)
@@ -2239,7 +2260,9 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   title: 'Founding Porygon',
   condition: ({pokemon}) => {
     const map = Object.entries(pokemon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([key, _]) => new Badge(key).id === I.Porygon)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([_, value]) => value)
     if (map.length) {
       return map.reduce((prev, curr) => prev + curr)

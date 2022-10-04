@@ -1,8 +1,7 @@
 import { Potw } from './badge2'
-import { BadgeId, Type } from './pokemon/types'
+import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-type FriendSafariType = Record<string, Type>
 type FriendSafariMapping = Record<string, BadgeId[]>
 
 export const FriendSafariMap: FriendSafariMapping = {

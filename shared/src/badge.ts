@@ -67,7 +67,7 @@ export class Badge implements IBadge {
   variant?: number
 
   static toBadge(badgeString: string): IBadge {
-    const [potw, id, ...params] = badgeString.split('-')
+    const [, id, ...params] = badgeString.split('-')
     const badge: IBadge = {
       id: parseInt(id),
       form: params.filter(param => { 

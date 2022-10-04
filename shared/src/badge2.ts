@@ -164,7 +164,7 @@ export class TeamsBadge implements IBadge {
     if (typeof badgeString !== 'string') {
       return
     }
-    const [potw, id, ...params] = badgeString.split('-')
+    const [, id, ...params] = badgeString.split('-')
     this.badgeId = badgeString as BadgeId
     this.id = parseInt(id)
     this.form = params.filter(param => { 

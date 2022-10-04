@@ -8,14 +8,6 @@ import {kanto, johto, hoenn, sinnoh, unova} from './pokemon';
  */
 export type CanBeShiny = 'WILD' | 'SYNCABLE' | 'FALSE'
 
-function gen(min: number, max: number) {
-  const arr: string[] = []
-  for (let i = min; i <= max; i++) {
-    arr.push(`potw-${i.toString().padStart(3, '0')}`)
-  }
-  return arr
-}
-
 function fromDatabase(region: {[key in BadgeId]?: PokemonDoc}, category: CanBeShiny) {
   const ids: string[] = []
   if (!region) return [] // How can this happen?
