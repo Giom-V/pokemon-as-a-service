@@ -23,7 +23,7 @@ import { pkmn } from '../../shared/src/sprites'
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
 
-const MAX_VOYAGES = 1 // While we're in testing
+const MAX_VOYAGES = 3 // While we're in testing
 
 export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!

@@ -155,6 +155,13 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     return this.voyageDoc.claimList.includes(this.firebase.getUid())
   }
 
+  get voyageReturn() {
+    if (!this.voyageDoc) return new Date()
+    const date = new Date(this.voyageDoc.started)
+    date.setHours(date.getHours() + 24) // T+1D
+    return date.toString()
+  }
+
   ngOnInit(): void {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (!user) return
