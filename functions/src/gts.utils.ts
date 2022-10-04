@@ -5,7 +5,6 @@ import { Users } from "./db-types"
 import { ItemId } from '../../shared/src/items-list'
 import { hasItem, awardItem, hasPokemon, removePokemon, addPokemon } from "./users.utils"
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
-import { getAllPokemon } from '../../shared/src/badge-inflate'
 
 export type ItemBasedFunction = (item?: ItemId) => string
 

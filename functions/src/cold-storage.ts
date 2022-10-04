@@ -5,11 +5,10 @@ import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as B2 from '../../shared/src/badge2'
 import * as B3 from '../../shared/src/badge3'
 import { Users } from './db-types';
-import { addPokemon, hasPokemon, hasPokemonOrThrows, removePokemon } from './users.utils';
+import { addPokemon, hasPokemon, removePokemon } from './users.utils';
 import { get } from '../../shared/src/pokemon';
 
 const db = salamander(admin.firestore())
-const FieldValue = admin.firestore.FieldValue;
 
 interface BankListParams {
   /**

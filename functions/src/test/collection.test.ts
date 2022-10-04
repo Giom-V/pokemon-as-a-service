@@ -5,11 +5,9 @@ import { Globe, Location } from '../../../shared/src/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
 import { BadgeId, PokemonId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
-import { Potw } from '../../../shared/src/badge2'
 import { Pokemon } from '../../../shared/src/badge3'
 import { genReleaseItems, v2Release } from '../collection.utils'
 import * as I from '../../../shared/src/type-pokemon-ids'
-import { hasPokemon } from '../users.utils'
 
 const defaultValues: Users.Doc = {
   location: 'US-MTV',
@@ -197,8 +195,6 @@ test('Kalos', t => {
 })
 
 test('Release Pokemon', t => {
-  const raichu = Pokemon(I.Raichu)
-
   const userDoc: Users.Doc = {
     ...defaultValues,
     pokemon: {

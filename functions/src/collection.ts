@@ -47,7 +47,7 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
     }
     const user = userDoc.data()
-    const {eggs, location} = user
+    const {eggs} = user
 
     for (let i = 0; i < eggs.length; i++) {
       const egg: Egg = eggs[i]
@@ -129,7 +129,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokémon ${pokeball} is invalid`);
   }
-  const {selectedPokemon, badge, holdItem, encounter, availablePokemon, pokemon} = await db.runTransaction(async (transaction) => {
+  const {selectedPokemon, badge, holdItem, availablePokemon} = await db.runTransaction(async (transaction) => {
     const ref = db.collection('users').doc(userId)
     const doc = await transaction.get<Users.Doc>(ref)
     if (!doc.exists) {
@@ -426,7 +426,7 @@ export function checkScripting(releasedTimes) {
     if ((lastReleaseDate.getTime() + 1000 * 60 * 60 * 24 * 7) < now.getTime()) {
       return false // This is at least a week old, let them slide
     }
-    let avg = (releasedTimes[MAX_LENGTH - 1] - releasedTimes[0]) / (releasedTimes.length - 1)
+    const avg = (releasedTimes[MAX_LENGTH - 1] - releasedTimes[0]) / (releasedTimes.length - 1)
     if (avg < THRESHOLD) {
       return true
     }

@@ -1,5 +1,5 @@
 import { Badge } from "../../shared/src/badge3";
-import { BadgeId, PokemonId } from "../../shared/src/pokemon/types";
+import { PokemonId } from "../../shared/src/pokemon/types";
 import { ItemId } from "../../shared/src/items-list";
 import { Users } from "./db-types";
 import { awardItem, hasPokemonFuzzy, removePokemon } from "./users.utils";

@@ -171,7 +171,7 @@ export interface DayCareEvolution {
 }
 
 export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Doc, userLocation: Location): DayCareEvolution {
-  let res: DayCareEvolution = {
+  const res: DayCareEvolution = {
     html: '',
     parent,
     debug: {},

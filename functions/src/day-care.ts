@@ -7,7 +7,7 @@ import { randomItem } from './utils';
 import { ItemId } from '../../shared/src/items-list';
 import * as ST from '../../shared/src/server-types';
 import * as DB from './db-types';
-import { addPokemon, hasItem, hasPokemon, hasPokemonFuzzy, removePokemon } from './users.utils';
+import { addPokemon, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, DayCareEvolution, daycareEvolution } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
@@ -191,7 +191,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     return userDoc.data() as ST.Users.Doc
   })
 
-  let {hiddenItemsFound} = user
+  const {hiddenItemsFound} = user
 
   if (!heldItem) {
     heldItem = ['oran', 'oran'] // I dunno let's just hardcode it
@@ -424,7 +424,8 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
   // Insert data back to user doc
   const egg = await db.runTransaction(async transaction => {
     const user = await transaction.get(userRef)
-    let {eggs, items} = user.data()!
+    const {items} = user.data()!
+    let {eggs} = user.data()!
 
     // Create an egg
     const egg: EggDoc = {

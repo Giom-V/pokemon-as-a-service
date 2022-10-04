@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Users } from './db-types'
-import {Berry, ITEMS, ItemId, BerryId, FertilizerId, PokeballId } from '../../shared/src/items-list'
+import {Berry, ITEMS, ItemId, BerryId, FertilizerId } from '../../shared/src/items-list'
 import { addPokemon, awardItem, hasItem } from './users.utils'
 import { Badge } from '../../shared/src/badge3'
 import { randomItem } from './utils'
@@ -124,7 +124,8 @@ export const berry_plot = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition',
         `You need ${cost} Poké Balls`)
     }
-    let {items, berryPlots} = user
+    const {items} = user
+    let {berryPlots} = user
     if (!berryPlots) {
       berryPlots = 0
     }

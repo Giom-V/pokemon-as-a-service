@@ -1,10 +1,9 @@
 import { Users } from "./db-types"
 import { ITEMS, ItemId } from "../../shared/src/items-list"
-import { BadgeId, PokemonId } from "../../shared/src/pokemon/types"
+import { PokemonId } from "../../shared/src/pokemon/types"
 import { Badge, MATCH_GTS } from "../../shared/src/badge3"
-import { getAllPokemon } from "../../shared/src/badge-inflate"
 
-export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
+export const hasItem = (user: Users.Doc, item: ItemId, count = 1) => {
   if (!ITEMS.hasOwnProperty(item)) {
     return false
   }
@@ -114,7 +113,7 @@ export const hasPokemonOrThrows = (user: Users.Doc, fnPkmn: PokemonId | PokemonI
   }
 }
 
-export const awardItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
+export const awardItem = (user: Users.Doc, item: ItemId, count = 1) => {
   if (hasItem(user, item)) {
     user.items[item]! += count
   } else {
@@ -128,7 +127,7 @@ export const awardItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
  * @param pkmn The Badge3 object to be added.
  * @param count The number of this Pokemon to add (default is 1).
  */
-export const addPokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) => {
+export const addPokemon = (user: Users.Doc, pkmn: Badge, count = 1) => {
   if (user.pokemon === undefined) {
     console.info('Creating user.pokemon map')
     user.pokemon = {}
@@ -147,7 +146,7 @@ export const addPokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) => {
  * @param pkmn The Badge3 object to be removed.
  * @param count The number of this Pokemon to remove (default is 1).
  */
-export const removePokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) => {
+export const removePokemon = (user: Users.Doc, pkmn: Badge, count = 1) => {
   if (user.pokemon === undefined) {
     console.info('Creating user.pokemon map')
     user.pokemon = {}

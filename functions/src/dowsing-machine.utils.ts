@@ -1,4 +1,4 @@
-import { BadgeId, PokemonId } from "../../shared/src/pokemon/types";
+import { BadgeId } from "../../shared/src/pokemon/types";
 import { ItemId } from "../../shared/src/items-list";
 
 export const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()

@@ -4,7 +4,6 @@ import { RuntimeOptions } from 'firebase-functions'
 import {authorizeLegacy} from './admin'
 import { google } from 'googleapis';
 import { SHINY_LIST_ALL } from '../../shared/src/shiny';
-import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { Users } from './db-types';
 
@@ -210,30 +209,6 @@ async function getRadioQuizStats() {
   return { correct, wrong }
 }
 
-const battleBoxCols = BATTLE_TIERS.Traditional
-
-async function getBattleBoxStats(after) {
-   // Calculate usage just for the given week
-  const battleSnapshot = await db.collection('battleBox')
-    .where('timestamp', '>', after)
-    .get()
-  const usage = new Map()
-
-  battleSnapshot.forEach((doc) => {
-    const {species} = doc.data();
-    if (usage.has(species)) {
-      usage.set(species, usage.get(species) + 1)
-    } else {
-      usage.set(species, 1)
-    }
-  })
-  // Sort
-  const battleBoxUsage = new Map([...usage.entries()].sort())
-  return {
-    battleBoxUsage
-  }
-}
-
 async function getBattleStadiumStats(after) {
    // Calculate usage just for the given week
   const battleSnapshot = await db.collection('battleStadium')
@@ -286,7 +261,7 @@ const adminStatsCronRuntime = {
   memory: '2GB'
 } as RuntimeOptions
 exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
-    .pubsub.schedule('0 0 */1 * 3').onRun(async _ => {
+    .pubsub.schedule('0 0 */1 * 3').onRun(async () => {
 
   const AFTER = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7);
   console.log('AFTER', AFTER)
@@ -326,7 +301,7 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
             /* I2 */ raidData.noRaids,
           ]]
         }
-      });
+      })
       console.log('Appended to Overview')
 
       // FIXME

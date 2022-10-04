@@ -1,10 +1,9 @@
 import test from 'ava'
 import { tradeEvolution, trainerVerify, swap } from '../gts.utils'
 import { Users } from '../db-types'
-import { Badge, Pokemon } from '../../../shared/src/badge3'
+import {Pokemon } from '../../../shared/src/badge3'
 import { getAllPokemon } from '../../../shared/src/badge-inflate'
-import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user'
-import { Bulbasaur, Charmeleon, Graveler, Ivysaur, Machoke, Poliwhirl } from '../../../shared/src/type-pokemon-ids'
+import { Bulbasaur, Graveler, Ivysaur, Machoke, Poliwhirl } from '../../../shared/src/type-pokemon-ids'
 
 test('Evolutions map', t => {
   const machokeEvolution = tradeEvolution('potw-067', undefined, 'potw-001')!
@@ -84,7 +83,6 @@ test('Swap', t => {
   const graveler = Pokemon(Graveler)
   const poliwhirl = Pokemon(Poliwhirl)
   const machoke = Pokemon(Machoke)
-  const charmeleon = Pokemon(Charmeleon)
   swap(trainer1, trainer2, 'trainer2', bulbasaur, null, bulbasaur)
   t.deepEqual(getAllPokemon(trainer1), ['potw-075', 'potw-061'])
   t.deepEqual(getAllPokemon(trainer2), ['potw-002', 'potw-067', 'potw-005', 'potw-001'])

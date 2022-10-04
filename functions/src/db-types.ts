@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-namespace */
 import { PokemonId, Type } from "../../shared/src/pokemon/types"
 import { ItemId } from "../../shared/src/items-list"
 import { WeatherType, LocationId } from "../../shared/src/locations-list"

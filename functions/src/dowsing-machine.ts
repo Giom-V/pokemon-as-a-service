@@ -6,7 +6,6 @@ import {
   POKEDOLL,
   MAGNETTRAIN_PASS,
   DITTOS,
-  SHINY_CHARM,
   GLOBAL_QUESTS
 } from '../../shared/src/quests'
 import * as L from '../../shared/src/legendary-quests'
@@ -26,7 +25,6 @@ import { SHINY_LIST } from '../../shared/src/shiny';
 import { Badge } from '../../shared/src/badge3';
 import { ITEMS, ItemId } from '../../shared/src/items-list'
 import * as P from '../../shared/src/type-pokemon'
-import * as I from '../../shared/src/type-pokemon-ids'
 import { OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from '../../shared/src/locations-list'
@@ -200,7 +198,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string): Promise<OptCapt | undefined> => {
   // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)
-  let pokemon = data.encounter as BadgeId
+  const pokemon = data.encounter as BadgeId
 
   const encounteredPokemon = Pkmn.get(pokemon)
   if (!encounteredPokemon) {

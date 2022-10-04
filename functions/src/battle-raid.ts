@@ -23,10 +23,9 @@ import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses, bossHeldItem }
 import { hasItem, awardItem, calculateNetWorth, addPokemon } from './users.utils';
 import { ItemId } from '../../shared/src/items-list';
 import { timeOfDay } from './location.utils';
-import { ConditionMap, StatusMap } from './battle/status';
+import { ConditionMap } from './battle/status';
 
 import * as A from './adventure-log'
-import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
 import { getAllPokemon } from '../../shared/src/badge-inflate'
@@ -631,7 +630,6 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     if (!userDoc.exists) return Promise.resolve()
     const user = userDoc.data() as Users.Doc
     const {items, strikes} = user
-    const pokemon = getAllPokemon(user)
     if (strikes) {
       return userId // Exit early without rewards or record change
     }
@@ -1164,7 +1162,7 @@ const raidDispenseRuntime = {
 } as RuntimeOptions
 // Daily, 1AM GMT
 export const raid_dispense = functions.runWith(raidDispenseRuntime)
-    .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
+    .pubsub.schedule('0 1 */1 * *').onRun(async () => {
 
   let dispenses = 0
   await forEveryUser(['items.raidpass', '<', 25], async (user, ref) => {
@@ -1283,7 +1281,7 @@ const raidPublicRemoveCron = {
   memory: '256MB'
 } as RuntimeOptions
 export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
-    .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
+    .pubsub.schedule('0 1 */1 * *').onRun(async () => {
   // Run through all expired raids, refund
   const expiredRaids = await db.collection('raids')
     .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))

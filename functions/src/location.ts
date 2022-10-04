@@ -9,14 +9,16 @@ import { get } from '../../shared/src/pokemon'
 import { PokemonForm } from '../../shared/src/pokemon/types'
 
 // Initialize Firebase -- DO NOT DO IN PROD
+/*
 try {
-  // const cred = require('./fb-credentials.json')
-  // admin.initializeApp({
-  //   credential: admin.credential.cert(cred),
-  //   databaseURL: "https://pokemon-of-the-week.firebaseio.com",
-  //   storageBucket: "pokemon-of-the-week.appspot.com",
-  // });
+  const cred = require('./fb-credentials.json')
+  admin.initializeApp({
+    credential: admin.credential.cert(cred),
+    databaseURL: "https://pokemon-of-the-week.firebaseio.com",
+    storageBucket: "pokemon-of-the-week.appspot.com",
+  });
 } catch (e) {}
+*/
 
 const db = admin.firestore()
 
@@ -48,7 +50,7 @@ interface CacheLocation {
   regirock?: boolean
   regice?: boolean
   /** A string representing the form that will be caught. */
-  unown?: PokemonForm
+  unown?: PokemonForm | null
 }
 
 interface ILocationCache {
@@ -61,7 +63,7 @@ const locationCache: ILocationCache = {
   forecasts: {}
 }
 
-export async function getLocation(locId: string = 'US-MTV'): Promise<Location> {
+export async function getLocation(locId = 'US-MTV'): Promise<Location> {
   const staticData = Globe[locId]
   const isCacheFresh = locationCache.lastDay === lastDayTimestamp()
   const isCacheComplete = locationCache.forecasts[locId]?.readDoc
@@ -132,7 +134,7 @@ const genForecast = (stats: {[weather: string]: number}): WeatherType => {
 }
 
 // Run every night overnight (3am)
-export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(async (_) => {
+export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(async () => {
   // Get all locations
   const locations = Object.entries(Globe)
   const locationDocPromises: Promise<any>[] = []

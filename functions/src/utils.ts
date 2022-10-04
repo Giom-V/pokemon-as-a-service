@@ -14,12 +14,12 @@ export const middleware = (res) => {
   res.set('Access-Control-Allow-Methods', 'POST')
 }
 
-export const randomItem = (array: any[]) => {
+export function randomItem<T extends any>(array: T[]) {
   return array[Math.floor(array.length * Math.random())]
 }
 
 export const delay = async function(length: number): Promise<void> {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     setTimeout(() => {
       resolve()
     }, length)

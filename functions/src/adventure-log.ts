@@ -225,7 +225,7 @@ export async function adventureLogNumber(userId: string, cnt: string) {
 }
 
 export async function readGts(userId: string, opts: ReadOptions) {
-  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.gts.slice(0, opts.limit || metadata.gts.length)
   // Read each doc
   const response: any[] = []

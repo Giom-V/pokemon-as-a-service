@@ -132,7 +132,7 @@ const ZMoveEffects = {
 
 export type ZMoveStatus = keyof typeof ZMoveEffects;
 
-const Burn = (input: MoveInput, odds: number = 1) => {
+const Burn = (input: MoveInput, odds = 1) => {
   if (input.target.type1 !== 'Fire' && input.target.type2 !== 'Fire') {
     if (Math.random() < odds) {
       return APPLY_STATUS(input.target, 'Burn',
@@ -145,7 +145,7 @@ const Burn = (input: MoveInput, odds: number = 1) => {
   return new Log()
 }
 
-const Confuse = (input: MoveInput, odds: number = 1) => {
+const Confuse = (input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return APPLY_TEMP_STATUS(input.target, ConditionMap.Confusion,
       `${input.target.species} became confused!`)
@@ -153,14 +153,14 @@ const Confuse = (input: MoveInput, odds: number = 1) => {
   return new Log()
 }
 
-const Flinch = (input: MoveInput, odds: number = 1) => {
+const Flinch = (input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return APPLY_TEMP_STATUS(input.target, ConditionMap.Flinch)
   }
   return new Log()
 }
 
-const Freeze = (input: MoveInput, odds: number = 1) => {
+const Freeze = (input: MoveInput, odds = 1) => {
   if (input.field.weather.name === 'Heat Wave') {
     return new Log() // Cannot freeze in harsh sunlight
   }
@@ -173,7 +173,7 @@ const Freeze = (input: MoveInput, odds: number = 1) => {
   return new Log()
 }
 
-const Sleep = (input: MoveInput, odds: number = 1) => {
+const Sleep = (input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return APPLY_STATUS(input.target, 'Asleep',
       `${input.target.species} fell asleep!`)
@@ -181,7 +181,7 @@ const Sleep = (input: MoveInput, odds: number = 1) => {
   return new Log()
 }
 
-const Paralyze = (input: MoveInput, odds: number = 1) => {
+const Paralyze = (input: MoveInput, odds = 1) => {
   const { target } = input
   if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
     if (Math.random() < odds) {
@@ -192,7 +192,7 @@ const Paralyze = (input: MoveInput, odds: number = 1) => {
   return new Log()
 }
 
-const Poison = (input: MoveInput, odds: number = 1) => {
+const Poison = (input: MoveInput, odds = 1) => {
   const { target } = input
   if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
     if (Math.random() < odds) {
@@ -260,70 +260,70 @@ const BUFF_ALL = (input: MoveInput, odds = 0.17, stages = 1): Log => {
   return new Log()
 }
 
-const AtkBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const AtkBuff = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'attack')
   }
   return new Log()
 }
 
-const AtkNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const AtkNerf = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'attack', -1)
   }
   return new Log()
 }
 
-const DefBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const DefBuff = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'defense')
   }
   return new Log()
 }
 
-const DefNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const DefNerf = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'defense', -1)
   }
   return new Log()
 }
 
-const SpdBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
-  if (Math.random() < odds) {
-    return BUFF_STAT(caster, input, 'spDefense')
-  }
-  return new Log()
-}
+// const SpdBuff = (caster: Pokemon, input: MoveInput, odds = 1) => {
+//   if (Math.random() < odds) {
+//     return BUFF_STAT(caster, input, 'spDefense')
+//   }
+//   return new Log()
+// }
 
-const SpdNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const SpdNerf = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'spDefense', -1)
   }
   return new Log()
 }
 
-const SpaBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const SpaBuff = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'spAttack')
   }
   return new Log()
 }
 
-const SpaNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const SpaNerf = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'spAttack', -1)
   }
   return new Log()
 }
 
-const SpeBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
-  if (Math.random() < odds) {
-    return BUFF_STAT(caster, input, 'speed')
-  }
-  return new Log()
-}
+// const SpeBuff = (caster: Pokemon, input: MoveInput, odds = 1) => {
+//   if (Math.random() < odds) {
+//     return BUFF_STAT(caster, input, 'speed')
+//   }
+//   return new Log()
+// }
 
-const SpeNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
+const SpeNerf = (caster: Pokemon, input: MoveInput, odds = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'speed', -1)
   }
@@ -620,7 +620,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Ally', zMoveFx: 'CriticalHit',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const randomStat = randomItem([
+      const randomStat = randomItem<Stat>([
         'attack', 'defense', 'spAttack', 'spDefense', 'speed'
       ])
       return BUFF_STAT(input.target, input, randomStat, 2)
@@ -949,14 +949,14 @@ export const Movepool: Movepool = {
     flavor: 'The user takes a turn to start burning. Anyone striking at that time will be burned. Then it unleashes its own attack.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
-      // const beaking = getCondition(caster, 'Beaking')
+      const beaking = getCondition(caster, 'Beaking')
       const log = new Log()
-      // if (!beaking) {
-      //   move.failed = true
-      //   return APPLY_TEMP_STATUS(caster, StatusMap.Beaking)
-      // }
-      // log.add(`${caster.species} finally strikes!`)
-      // removeCondition(caster, 'Beaking')
+      if (!beaking) {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, ConditionMap.Beaking)
+      }
+      log.add(`${caster.species} finally strikes!`)
+      removeCondition(caster, 'Beaking')
       return log
     },
   },
@@ -1632,7 +1632,7 @@ export const Movepool: Movepool = {
     flavor: 'The user converts its type to be one based on its movepool.',
     aoe:'Self', zMoveFx: 'BuffAll1',
     onBeforeMove: noop,
-    onAfterMove: ({caster, move}) => {
+    onAfterMove: ({caster}) => {
       // In MSG, pick same type as at top-of-list
       // Here that would always be normal
       const moveToMimic = randomItem(caster.movepool) as Move
@@ -1658,7 +1658,7 @@ export const Movepool: Movepool = {
           'Poison', 'Electric']
         const shuffle = (array) => {
           // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
-          var currentIndex = array.length,  randomIndex;
+          let currentIndex = array.length,  randomIndex;
         
           // While there remain elements to shuffle...
           while (0 !== currentIndex) {
@@ -2116,6 +2116,23 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Double Iron Bash': {
+    name: 'Double Iron Bash',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.4,
+    type: 'Normal',
+    flavor: 'The user hits the target twice with what are effectively iron clubs.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.add('Hit twice')
+      log.push(Flinch(inp, 0.3))
+      return log
+    }
+  },
   'Double Kick': {
     name: 'Double Kick',
     accuracy: 1,
@@ -2309,7 +2326,7 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     flavor: 'The user eats the dreams of a sleeping target.',
     aoe: 'Single Opponent',
-    onBeforeMove: ({caster, target, move, damage}) => {
+    onBeforeMove: ({target, move}) => {
       const log = new Log()
       if (target.status?.name !== 'Asleep') {
         move.failed = true
@@ -3791,9 +3808,7 @@ export const Movepool: Movepool = {
     flavor: 'The user jumps high in the air and tries to strike. If it misses, it gets hurt.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => {
-      const {caster, move} = inp
-      const log = failsIfGravity(inp)
-      return log
+      return failsIfGravity(inp)
     },
     onMiss: ({caster}) => {
       const log = new Log()
@@ -5206,7 +5221,7 @@ export const Movepool: Movepool = {
     name: 'Noble Roar', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
-    aoe: 'Single Opponent', sound: true, zMoveFx: 'DefBuff1',
+    aoe: 'Nearby Opponents', sound: true, zMoveFx: 'DefBuff1',
     flavor: 'A loud, reverberating roar echoes. The target drops their attacking stats.',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
@@ -6584,13 +6599,13 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (input) => {
       const {move, field} = input
-      const terrainToEffectA: {[terrain in TerrainType]?: any} = {
+      const terrainToEffectA: {[terrain in TerrainType]?: Function} = {
         Bay: AtkNerf,
         Beach: AtkNerf,
         Desert: SpeNerf, // No accuracy
         Oceanic: AtkNerf,
       }
-      const terrainToEffectB: {[terrain in TerrainType]?: any} = {
+      const terrainToEffectB: {[terrain in TerrainType]?: Function} = {
         Mountain: Flinch,
         Tropical: Sleep,
         Rural: Sleep,
@@ -6602,10 +6617,10 @@ export const Movepool: Movepool = {
       }
       if (field.locationTerrain in terrainToEffectA) {
         const effect = terrainToEffectA[field.locationTerrain]
-        return effect(input.target, input, 0.25)
+        return effect!(input.target, input, 0.25)
       } else if (field.locationTerrain in terrainToEffectB) {
         const effect = terrainToEffectB[field.locationTerrain]
-        return effect(input, 0.25)
+        return effect!(input, 0.25)
       } else {
         move.failed = true
       }
@@ -8709,6 +8724,21 @@ export const Movepool: Movepool = {
   'Gigavolt Havoc': zMove({
     name: 'Gigavolt Havoc', type: 'Electric',
     flavor: 'Zap zap! The target is suddenly hit by tons of power.'
+  }),
+  'Guardian of Alola': zMove({
+    name: 'Guardian of Alola', type: 'Fairy',
+    flavor: 'All of the Alolan power is gathered to smack the target for massive damage.',
+    onBeforeMove: ({target, move}) => {
+      move.power = 0 // Zero out
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: ({target}) => {
+      return logDamage(target, target.currentHp * 0.75)
+    }
   }),
   'Hydro Vortex': zMove({
     name: 'Hydro Vortex', type: 'Water',

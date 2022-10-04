@@ -118,9 +118,9 @@ test('generateEgg', t => {
   const babyBadge = new TeamsBadge(generateEgg(caterpie, burmyPlant, 'MOTHER-LIKE', {itemConsumed: false}))
   t.not(babyBadge.form, 'plant')
 
-  const gastrodonWest = Potw(P.Gastrodon, {form: 'westsea'})
+  const gastrodonWest = Potw(P.Gastrodon, {form: 'west_sea'})
   const babyBadge2 = new TeamsBadge(generateEgg(gastrodonWest, gastrodonWest, 'MOTHER-LIKE', {itemConsumed: false}))
-  t.is(babyBadge2.form, 'westsea')
+  t.is(babyBadge2.form, 'west_sea')
 
   const snorunt = Potw(P.Snorunt, {})
   const babyBadge3 = new TeamsBadge(generateEgg(snorunt, snorunt, 'MOTHER-LIKE', {itemConsumed: false}))

@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { TeamsBadge, MATCH_GTS } from '../../shared/src/badge2'
+import { MATCH_GTS } from '../../shared/src/badge2'
 import { Users } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from '../../shared/src/pokemon'
@@ -8,7 +8,7 @@ import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gt
 import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { BadgeId, pokemonForms, PokemonId } from '../../shared/src/pokemon/types';
 import * as P from '../../shared/src/type-pokemon'
-import { addPokemon, hasItem, hasPokemon, hasPokemonFuzzy } from './users.utils';
+import { addPokemon, hasItem, hasPokemon } from './users.utils';
 import * as A from './adventure-log'
 import {Badge} from '../../shared/src/badge3'
 import { sendNotification } from './notifications';
@@ -121,11 +121,11 @@ export const gts_query = functions.https.onCall(async (data, context) => {
   }
   console.log('db.collection obtained')
 
-  const entryMap = querySnapshot.data()
+  const entryMap = querySnapshot.data() as Record<string, object>
   // Convert map to array
   const entries = Object.entries(entryMap).map(([id, entry]) => {
     return {
-      ...(entry as object),
+      ...entry,
       id,
     }
   }) as unknown as GtsQueryEntry[]
@@ -405,7 +405,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
   try {
-    const e = await db.runTransaction(async (transaction) => {
+    await db.runTransaction(async (transaction) => {
       // Reset HTML output so that multiple transaction attempts
       // do not duplicate output
       html = ''
@@ -640,7 +640,6 @@ async function invalidateUncompletedTrades() {
       continue; // Go to the next one
     }
     const speciesLegacy = new Badge(speciesId).toLegacyString()
-    const lookingForLegacy = new Badge(lookingForId).toLegacyString()
     const speciesDb = Pkmn.get(speciesLegacy)
     if (!speciesDb) {
       console.error(`Error in trade ${doc.id}: ${speciesId}/${speciesLegacy} maps to a null value`)
@@ -687,7 +686,7 @@ async function invalidateVeryStaleTrades() {
 /**
  * Run every twenty-three hours.
  */
-export const gts_prune_stale_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async (_) => {
+export const gts_prune_stale_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async () => {
   let stale = await invalidateUncompletedTrades()
   stale += await invalidateVeryStaleTrades()
   await cacheRebuild()
@@ -709,7 +708,7 @@ export const gts_cancel = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('not-found', 'Trade ID not found');
   }
 
-  const {user, heldItem} = gtsDoc.data()!;
+  const {user} = gtsDoc.data()!;
   if (user !== userId && gtsDoc.data()!.userId !== userId) {
     throw new functions.https.HttpsError('permission-denied',
       'Cannot cancel this GTS listing');
@@ -733,21 +732,21 @@ export const gts_cancel = functions.https.onCall(async (data, context) => {
 });
 
 // Create one virtual trade everyday, then evaluate later
-export const gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
+export const gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async () => {
   const userDoc = await db.collection('users').doc('npc-joey').get()
   const user = userDoc.data() as Users.Doc
   const potentialTrades = [{
-    speciesId: Badge.fromLegacy(P.Machoke),
-    lookingForId: Badge.fromLegacy(P.Kadabra),
+    speciesId: Badge.fromLegacy(P.Machoke).toString(),
+    lookingForId: Badge.fromLegacy(P.Kadabra).toString(),
   }, {
-    speciesId: Badge.fromLegacy(P.Graveler),
-    lookingForId: Badge.fromLegacy(P.Machoke),
+    speciesId: Badge.fromLegacy(P.Graveler).toString(),
+    lookingForId: Badge.fromLegacy(P.Machoke).toString(),
   }, {
-    speciesId: Badge.fromLegacy(P.Haunter),
-    lookingForId: Badge.fromLegacy(P.Graveler),
+    speciesId: Badge.fromLegacy(P.Haunter).toString(),
+    lookingForId: Badge.fromLegacy(P.Graveler).toString(),
   }, {
-    speciesId: Badge.fromLegacy(P.Kadabra),
-    lookingForId: Badge.fromLegacy(P.Haunter),
+    speciesId: Badge.fromLegacy(P.Kadabra).toString(),
+    lookingForId: Badge.fromLegacy(P.Haunter).toString(),
   }]
   const trade = randomItem(potentialTrades)
   addPokemon(user, Badge.fromLegacy(trade.speciesId))
@@ -757,7 +756,8 @@ export const gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(a
     user: 'npc-joey',
     completed: false,
     stale: false,
-    timestampInitiated: FieldValue.serverTimestamp()
+    timestampInitiated: FieldValue.serverTimestamp(),
+    private: false,
   }
   const gtsRef = await db.collection('gts').add(gtsEntry)
   await cacheAdd(gtsRef.id, gtsEntry)

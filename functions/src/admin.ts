@@ -22,7 +22,7 @@ const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
 // If modifying these scopes, delete token.json.
-const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
+// const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
 
 /**
  * Create an OAuth2 client with the given credentials, and then execute the
@@ -130,7 +130,7 @@ async function syncBadgesToSheet(auth) {
         return
       }
 
-      let ldapList = new Set()
+      const ldapList = new Set()
       for (const badgeId of badges) {
         const badge = new TeamsBadge(badgeId)
         badge.gender = '' // No gender badges?
@@ -201,7 +201,7 @@ async function syncBadgesToSheet(auth) {
   // Also read in a current list of members to populate the spreadsheet
   // Right now this can be done from Firebase-hosted CSV file added manaully
   const fileName = 'pokemon-of-the-week.csv';
-  await new Promise((resolve, reject) => {
+  await new Promise((resolve) => {
     bucket.file(fileName).download(function(err, contents) {
       if (err) {
         throw err
@@ -263,7 +263,7 @@ const adminSyncCron = {
   timeoutSeconds: 540,
   memory: '1GB'
 } as RuntimeOptions
-export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async (_) => {
+export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async () => {
   await authorize(require('../../sheets-credentials.json'));
   // try {
   // } catch (e) {
@@ -277,7 +277,7 @@ const adminDispenseCron = {
   timeoutSeconds: 360,
   memory: '1GB'
 } as RuntimeOptions
-export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
+export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async () => {
   // Function has 1 GB memory, so can hold a limited number of users at a time
   await forEveryUser(async (_, ref) => {
     try {
@@ -391,7 +391,7 @@ async function getLdapsAndLetter(gmail, subject) {
  * This function will run periodically
  *
  */
-export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async (_) => {
+export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async () => {
   const {google} = require('googleapis')
 
   const credentials = require('../../mail-credentials.json')
@@ -431,7 +431,7 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
     for (const [ldap, form] of Object.entries(ldaps)) {
       // Update user account
       try {
-        await db.runTransaction(async t => {
+        await db.runTransaction(async () => {
           const userDocs = await db.collection('users').where('ldap', '==', ldap).get<Users.Doc>()
           if (userDocs.docs.length === 0) {
             return // User DNE
@@ -474,12 +474,13 @@ const adminRecycleLegendariesCron = {
   memory: '2GB'
 } as RuntimeOptions
 export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
-    .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
+    .pubsub.schedule('0 0 1 */1 *').onRun(async () => {
 
   let recycles = 0
 
   await forEveryUser(async (user, ref) => {
-    let {hiddenItemsFound, ldap} = user
+    const {ldap} = user
+    let {hiddenItemsFound} = user
     if (!hiddenItemsFound) return;
     const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(user))
     hiddenItemsFound = recycleRes.hiddenItemsFound
@@ -545,7 +546,7 @@ const adminForbesCronRuntime = {
 export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
-  let priceList: any[] = []
+  const priceList: any[] = []
   await forEveryUser((user, ref) => {
     const {ldap, items} = user
     if (!items) return

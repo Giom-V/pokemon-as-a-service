@@ -15,7 +15,7 @@ import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
 import { Pokemon, Field, MoveInput } from '../battle/types'
 import { Weathers } from '../battle/weather';
-import { ConditionMap, StatusMap } from '../battle/status';
+import { ConditionMap } from '../battle/status';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
@@ -761,7 +761,7 @@ test('Move - Knock Off', t => {
 test('Move - Power Split', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  const log = attack({
+  attack({
     caster: magikarp, casters: [magikarp],
     target: golem, targets: [golem],
     move: Movepool['Power Split'], field: FIELD_BAY, prefix: 'Your',
@@ -988,7 +988,7 @@ test('Aoe - Nearby Opponents - Left', t => {
   move.accuracy = Infinity
   move.criticalHit = Infinity
 
-  const log = attack({
+  attack({
     caster: magikarp, casters: [magikarp],
     target: golem, targets: [golem, electrode, cubone],
     move, field: FIELD_BAY, prefix: 'Your',
@@ -1007,7 +1007,7 @@ test('Aoe - Everyone', t => {
   move.accuracy = Infinity
   move.criticalHit = Infinity
 
-  const log = attack({
+  attack({
     caster: magikarp, casters: [magikarp, golem],
     target: cubone, targets: [electrode, cubone],
     move, field: FIELD_BAY, prefix: 'Your',
@@ -1039,7 +1039,7 @@ test('Aoe - Damage calc', t => {
   t.is(golem.currentHp, golem.totalHp, 'Golem should take no damage')
   t.not(electrode.currentHp, electrode.totalHp, 'Electrode took no damage')
   t.log('AOEDC', electrode.currentHp)
-  let damage1 = electrode.totalHp - electrode.currentHp
+  const damage1 = electrode.totalHp - electrode.currentHp
   t.log('AOEDC', `dmg1 - ${damage1}`)
 
   const move2 = {...Movepool['Judgment']}
@@ -1053,7 +1053,7 @@ test('Aoe - Damage calc', t => {
     move: move2, field: FIELD_BAY, prefix: 'Your',
   }))
   t.log('AOEDC', electrode.currentHp)
-  let damage2 = electrode.totalHp - damage1 - electrode.currentHp
+  const damage2 = electrode.totalHp - damage1 - electrode.currentHp
   t.log('AOEDC', `dmg2 - ${damage2}`)
   t.true(damage1 > damage2, 'The first move has a higher BP even though it can hit many targets')
   t.true(electrode.currentHp < 400, 'Electrode took no damage')
@@ -1243,7 +1243,7 @@ test('Gengarite fails on non-Gengar', t => {
   magikarp.heldItem = Inventory.gengarite
   magikarp.heldItemKey = 'gengarite'
   magikarp.spAttack = 130
-  const log = magikarp.heldItem?.onBattleStart?.(magikarp, golem, false)
+  magikarp.heldItem?.onBattleStart?.(magikarp, golem, false)
   t.not(Math.round(magikarp.spAttack), 170, 'Mega evo should not update stats')
 })
 

@@ -14,7 +14,6 @@ import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { F } from '../../shared/src/server-types';
-import { daycareEvolution } from './day-care.utils';
 import { assert } from '@fleker/gents';
 
 const db = salamander(admin.firestore())
@@ -108,7 +107,6 @@ export const settings = functions.https.onCall(async (data: F.Settings.Req, cont
 
   const usersRef = db.collection('users').doc(userId);
   if (union !== undefined) {
-    const doc = await usersRef.get<Users.Doc>()
     await usersRef.update({
       'settings.union': union,
     })
@@ -659,7 +657,7 @@ export const user_history = functions.https.onCall(async (data: F.UserHistory.Re
     t.update<Users.Doc>(ref, { lastHistoryRequest: lastHistory })
 
     // History: Battle Box
-    const historyBattleBox = (async () => {
+    const historyBattleBox = await (async () => {
       const boxSnapshot = await db.collection('battleBox')
         .where('userId', '==', userId)
         .orderBy('timestamp', 'asc')
@@ -668,7 +666,7 @@ export const user_history = functions.https.onCall(async (data: F.UserHistory.Re
     })()
 
     // History: Battle Stadium
-    const historyBattleStadium = (async () => {
+    const historyBattleStadium = await (async () => {
       const stadiumSnapshot = await db.collection('battleStadium')
         .where('userId', '==', userId)
         .orderBy('timestamp', 'asc')
@@ -696,14 +694,14 @@ export const user_history = functions.https.onCall(async (data: F.UserHistory.Re
     ]
 
     // History: Raids
-    const historyHostedRaids = (async () => {
+    const historyHostedRaids = await (async () => {
       const stadiumSnapshot = await db.collection('raids')
         .where('host', '==', userId)
         .orderBy('timestamp', 'asc')
         .get()
       return stadiumSnapshot.docs.map(doc => doc.data())
     })()
-    const historyParticipantRaids = (async () => {
+    const historyParticipantRaids = await (async () => {
       const stadiumSnapshot = await db.collection('raids')
         .where('playerList', 'array-contains', userId)
         .orderBy('timestamp', 'asc')
@@ -712,7 +710,7 @@ export const user_history = functions.https.onCall(async (data: F.UserHistory.Re
     })()
 
     // History: Item Usage
-    const historyItemUsage = (async () => {
+    const historyItemUsage = await (async () => {
       const stadiumSnapshot = await db.collection('items-history')
         .where('userId', '==', userId)
         .orderBy('timestamp', 'asc')
@@ -721,7 +719,7 @@ export const user_history = functions.https.onCall(async (data: F.UserHistory.Re
     })()
 
     // History: DayCare
-    const historyDaycare = (async () => {
+    const historyDaycare = await (async () => {
       const stadiumSnapshot = await db.collection('dayCare')
         .where('userId', '==', userId)
         .orderBy('timestamp', 'asc')

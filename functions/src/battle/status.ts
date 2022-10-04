@@ -618,7 +618,7 @@ const ProtectBunker = assert<Status>({
     return nop()
   },
   onTargetMove: (inp) => {
-    const {caster, target, move} = inp
+    const {target, move} = inp
     if (!getCondition(target, 'ProtectBunker')) return new Log()
     if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
     const log = new Log()
@@ -833,7 +833,7 @@ const EyedUp = assert<Status>({
 const Sleuthed = assert<Status>({
   name: 'Sleuthed',
   turnsActive: 0,
-  onTargetMove: ({target, caster, move}) => {
+  onTargetMove: ({target, move}) => {
     if (getCondition(target, 'Sleuthed')) {
       if (target.type1 === 'Ghost' || target.type2 == 'Ghost') {
         if (move.type === 'Normal' || move.type === 'Fighting') {
@@ -985,12 +985,9 @@ export const ConditionMap = {
       move.accuracy = 0
       return new Log()
     },
-    onTurnStart: (status, target, move) => {
+    onTurnStart: (_, target, move) => {
       move.failed = true
       return new Log().add(`${target.species} can't move!`)
-    },
-    onTurnEnd: (target) => {
-      return new Log()
     },
   }),
   Infatuated,

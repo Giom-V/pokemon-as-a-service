@@ -1,6 +1,6 @@
 import test from 'ava'
 import { Badge, MATCH_GTS, Pokemon } from '../../../shared/src/badge3'
-import { BadgeId, PokemonId } from '../../../shared/src/pokemon/types'
+import { PokemonId } from '../../../shared/src/pokemon/types'
 import { Users } from '../db-types'
 import { addPokemon, calculateNetWorth, hasPokemon, hasPokemonFuzzy, removePokemon } from '../users.utils'
 import * as P from '../../../shared/src/type-pokemon-ids'

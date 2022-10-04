@@ -48,7 +48,7 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
     }
 
     // 2. Construct voyage object.
-    let filterBadges = inflate(user.pokemon)!
+    const filterBadges = inflate(user.pokemon)!
     const voyage: Doc = {
       vid: data.voyage,
       host: uid,
@@ -77,7 +77,7 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
       throw new functions.https.HttpsError('failed-precondition',
         'You already have a voyage scheduled here.')
     }
-    if (Object.keys(voyagesActive).length > MAX_VOYAGES) {
+    if (Object.keys(voyagesActive).length >= MAX_VOYAGES) {
       throw new functions.https.HttpsError('out-of-range',
         `You are already in ${Object.keys(voyagesActive).length} voyages`)
     }  
@@ -134,7 +134,7 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
 
   const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
-      let filterBadges = Object.keys(user.pokemon) as PokemonId[]
+      const filterBadges = Object.keys(user.pokemon) as PokemonId[]
       // Join raid quickly
       const buddy = (() => {
         for (const b of filterBadges) {
@@ -265,7 +265,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
           throw new functions.https.HttpsError('failed-precondition',
             'You already have a voyage scheduled here.')
         }
-        if (Object.keys(voyagesActive).length > MAX_VOYAGES) {
+        if (Object.keys(voyagesActive).length >= MAX_VOYAGES) {
           throw new functions.https.HttpsError('out-of-range',
             `You are already in ${Object.keys(voyagesActive).length} voyages`)
         }
@@ -517,7 +517,7 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
 })
 
 // At the 30th minute of every hour
-export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').onRun(async _ => {
+export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').onRun(async () => {
   const startMin = Date.now() - 1000 * 60 * 60 * 24 // 1 day
   const voyagesToComplete = await db.collection('voyages')
     .where('started', '>', 0)

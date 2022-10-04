@@ -90,7 +90,7 @@ function getUserLotto() {
   return ticket
 }
 
-async function getUniqueUserTrades(userId): Promise<Set<String>> {
+async function getUniqueUserTrades(userId): Promise<Set<string>> {
   const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
   const userData = userDoc.data()
   const noTrades = (userData.trainersTraded || 0) + (userData.gtsTraded || 0)
@@ -119,7 +119,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
   
-  const {ticket, grandPrizes, lottoDoc, lottoRef} = await db.runTransaction(async t => {
+  const {ticket, lottoDoc, lottoRef} = await db.runTransaction(async t => {
     const lottoRef = db.collection('lottery').doc(lottoDbId)
     const lottoDoc = await t.get<Lottery.Doc>(lottoRef)
     let ticket = getUserLotto()
@@ -133,7 +133,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
           'You already drew a ticket today')
       }
     }
-    return {ticket, grandPrizes, lottoDoc, lottoRef}
+    return {ticket, lottoDoc, lottoRef}
   })
 
   let matchCountMax = -1 // This way, we always grab the first ticket
@@ -213,7 +213,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
     const lottoTDoc = await t.get<Lottery.Doc>(lottoRef)
     const userRef = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(userRef)
-    let draws: string[] = []
+    const draws: string[] = []
     let matches = (matchCountMax >= 2) ? 1 : 0
     let sum = matchCountMax
     if (lottoDoc.exists) {

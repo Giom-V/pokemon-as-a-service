@@ -147,7 +147,7 @@ const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: 
   if (activeResearch && Object.keys(activeResearch).length >= MAX_QUESTS) {
     return undefined // Max of 5 tasks at once
   }
-  const availableResearch = fromEntries(Object.entries(ACTIVE_RESEARCH).filter(([_, val]) => {
+  const availableResearch = fromEntries(Object.entries(ACTIVE_RESEARCH).filter(([, val]) => {
     const rc = user.researchCompleted || 0
     return rc >= val.level
   }))

@@ -1,7 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import * as Badgex from './../../shared/src/badge'
-import { TeamsBadge } from './../../shared/src/badge2';
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup';
 import { Movepool } from './battle/movepool';
@@ -9,12 +8,9 @@ import { BATTLE_TIERS } from './../../shared/src/battle-tiers';
 import { PokemonDoc } from './../../shared/src/pokemon/types'
 import * as Pkmn from './../../shared/src/pokemon'
 import { RuntimeOptions } from 'firebase-functions';
-import * as A from './adventure-log'
-import { BadgeId } from './../../shared/src/pokemon/types';
 import { Users } from './db-types';
 
 const db = admin.firestore()
-const FieldValue = admin.firestore.FieldValue
 
 interface BattleBoxEntry {
   species: string
@@ -23,122 +19,6 @@ interface BattleBoxEntry {
   timestamp: FirebaseFirestore.FieldValue | number | FirebaseFirestore.Timestamp,
   userId: string,
   docId?: string
-}
-
-// Some people have records ~100 wins / 3 weeks
-const BATTLE_BOX_PRIZES = {
-  TIER_A: 30,
-  a: [
-    'pokeball'
-  ],
-  TIER_B: 60,
-  b: [
-    'pokeball',
-    'tinymushroom',
-    'pearl',
-    'stardust',
-    'carbos',
-  ],
-  TIER_C: 90,
-  c: [
-    'pokeball',
-    'tinymushroom',
-    'pearl',
-    'stardust',
-    'levelball',
-    'friendball',
-    'carbos',
-  ],
-  TIER_D: 150,
-  d: [
-    'pokeball',
-    'greatball',
-    'competitionball',
-    'tinymushroom',
-    'pearl',
-    'stardust',
-    'sunstone',
-    'levelball',
-    'friendball',
-    'carbos',
-  ],
-  TIER_E: 210,
-  e: [
-    'pokeball',
-    'greatball',
-    'competitionball',
-    'ultraball',
-    'nugget',
-    'bigmushroom',
-    'stardust',
-    'sunstone',
-    'levelball',
-    'friendball',
-    'carbos',
-    'kingsrock',
-    'metalcoat',
-    'dragonscale',
-    'upgrade',
-  ],
-  TIER_F: 300,
-  f: [
-    'greatball',
-    'competitionball',
-    'ultraball',
-    'nugget',
-    'bigmushroom',
-    'stardust',
-    'sunstone',
-    'levelball',
-    'friendball',
-    'heavyball',
-    'fastball',
-    'carbos',
-    'kingsrock',
-    'metalcoat',
-    'dragonscale',
-    'upgrade',
-  ],
-  TIER_G: 400,
-  g: [
-    'greatball',
-    'competitionball',
-    'ultraball',
-    'nugget',
-    'bigmushroom',
-    'stardust',
-    'sunstone',
-    'levelball',
-    'friendball',
-    'heavyball',
-    'fastball',
-    'loveball',
-    'carbos',
-    'kingsrock',
-    'metalcoat',
-    'dragonscale',
-    'upgrade',
-  ],
-  h: [
-    'competitionball',
-    'ultraball',
-    'nugget',
-    'bigmushroom',
-    'stardust',
-    'sunstone',
-    'levelball',
-    'friendball',
-    'heavyball',
-    'fastball',
-    'loveball',
-    'lureball',
-    'moonball',
-    'carbos',
-    'kingsrock',
-    'metalcoat',
-    'dragonscale',
-    'upgrade',
-  ]
 }
 
 function calculateMultipler(pkmn1, pkmn2, debug) {

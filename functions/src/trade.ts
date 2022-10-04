@@ -5,14 +5,13 @@ import * as admin from 'firebase-admin'
 import { GtsEntry } from './gts'
 import { DbTradeRoom, Users } from './db-types';
 import * as Pkmn from '../../shared/src/pokemon'
-import { ITEMS, ItemId } from '../../shared/src/items-list';
-import { hasItem, hasPokemon, hasPokemonFuzzy } from './users.utils';
-import { swap, swapNoCheck } from './gts.utils';
+import { ITEMS } from '../../shared/src/items-list';
+import { hasItem, hasPokemon } from './users.utils';
+import { swapNoCheck } from './gts.utils';
 import * as A from './adventure-log'
 import { salamander } from '@fleker/salamander';
 import {Badge} from '../../shared/src/badge3'
 import {F} from '../../shared/src/server-types'
-import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { updateFriendSafari } from '../../shared/src/friend-safari';
 
 const db = salamander(admin.firestore())

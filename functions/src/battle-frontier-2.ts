@@ -35,7 +35,7 @@ class CriticalHit extends Log {
 }
 // https://bulbapedia.bulbagarden.net/wiki/Critical_hit
 export const criticalHit = (caster: Pokemon, move: Move): CriticalHit => {
-  let chance = 0.1 * move.criticalHit * (getCondition(caster, 'Raid') ? 2 : 1)
+  const chance = 0.1 * move.criticalHit * (getCondition(caster, 'Raid') ? 2 : 1)
   const log = new CriticalHit()
   log.crit = Math.random() < chance
   log.chance = chance
@@ -1134,6 +1134,9 @@ export function renderItemInert(rules: Rules, item?: ItemId) {
   if (category === 'megastone' && !rules.mega) {
     return true
   }
+  if (category === 'zcrystal' && !rules.zmoves) {
+    return true
+  }
   // We can use this for Z-Crystals in the future.
   return false
 }
@@ -1233,7 +1236,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     const userDoc = await transaction.get(userRef)
     const userData = userDoc.data() as Users.Doc
 
-    const {lastBattleStadiumDate, items} = userData
+    const {lastBattleStadiumDate} = userData
 
     // Check the last time for the player
     const cooldown = 60 * 60 * 1000 // 1 Hour
@@ -1289,11 +1292,8 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     }
     return userData
   })
-  let {
-    battleStadiumRecord,
-    items,
-    location,
-  } = user
+  const {location, items} = user
+  let {battleStadiumRecord} = user
 
   // Check you have valid Pokémon
   for (const pkmn of species) {
@@ -1374,14 +1374,12 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     locationDoc, BATTLE_TIERS[tier].rules,
   )
   // Kinda hacky...
-  heldItems.forEach((h, i) => {
+  heldItems.forEach((h) => {
     if (ITEMS[h].category === 'megastone') {
-      // inBattleSpecies[i] = `${inBattleSpecies[i]}-mega` as BadgeId
     }
   })
-  oppoHeldItems.forEach((h, i) => {
+  oppoHeldItems.forEach((h) => {
     if (ITEMS[h].category === 'megastone') {
-      // opponentSpecies[i] = `${opponentSpecies[i]}-mega` as BadgeId
     }
   })
   console.log('Match result', match.msg)
@@ -1667,10 +1665,10 @@ const battleStadiumLeaderboardCron = {
   memory: '2GB'
 } as RuntimeOptions
 const allSettled = require('promise.allsettled');
-export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderboardCron).pubsub.schedule('0 0 * * 3').onRun(async (_) => {
+export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderboardCron).pubsub.schedule('0 0 * * 3').onRun(async () => {
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
-  let leaderboard: BattleStadium.Leaderboard = {}
+  const leaderboard: BattleStadium.Leaderboard = {}
 
   for (const tier of Object.keys(BATTLE_TIERS)) {
     console.log(`Obtaining all the battles taking place after ` + 
