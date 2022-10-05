@@ -1,4 +1,4 @@
-import { ElementRef, HostBinding } from '@angular/core';
+import { HostBinding } from '@angular/core';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FirebaseService } from '../service/firebase.service';
 
@@ -33,6 +33,20 @@ const tips = [
   'The Quests page shows a variety of challenges. Click on grayed-out quests to see what you need to do next.',
   'Getting too many notifications? You can clear notification tokens in your Trainer Card.',
   "Look at the catching charms. Once you receive one, you will find more things you can do.",
+  'The Pokémon you send on a voyage will have an effect on what you find. A stronger Pokémon can lead to greater rewards.',
+  'The location dialog will show your current time of day wherever you are. This affects your actions in the game.',
+  'Finding souvenirs being held by a caught Pokémon? Try traveling around to find the next.',
+  'Are you in the Pokémon Misc chat? That is a good way to meet other trainers.',
+  'Crafting PokéBlocks? Pikachu love them.',
+  /*
+  'Minior can be caught in hard shells. Once the Shells are Smashed, you may find something inside.',
+  'Minior can be in a rainbow assortment of cores. When you want them to Shield Up, try ensuring their Defense is Iron-clad.',
+  'Wishiwashi can be weak in its base form, but in a Team of Double, Triple, or More, it becomes stronger.',
+  'The Strange Souvenir is an item that can be found in the Alola region. It may have odd effects on some Pokémon.',
+  'Rockruff will evolve at any time of the day. However, this time does determine its final form.',
+  'When Silvally heads into battle with memories, its type changes! This affects its signature move.',
+  'Crabrawler gains more power from the snow. Only one snowy location a day will have this effect.',
+  */
 ]
 
 @Component({
@@ -43,7 +57,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.28'
+  appVersion: string = 'v2.6.29'
   needLogin: boolean = false
   selectedTip: string = '...'
 

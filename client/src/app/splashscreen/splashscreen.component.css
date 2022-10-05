@@ -5,7 +5,7 @@
   width: 100vw;
   height: 100vh;
   /* background-color: var(--card-background-color); */
-  background: linear-gradient(0.25turn, var(--type-grass), var(--type-electric), var(--type-grass));
+  background: linear-gradient(0.25turn, var(--type-fire), var(--type-ground), var(--type-fire));
   /* background-repeat: repeat; */
   /* background-image: url('/images/hexagon.png'); */
   font-size: 40pt;
@@ -46,8 +46,8 @@ img.small {
   background: linear-gradient(to right,
      var(--type-ground) 17%,
      var(--type-fire) 17% 33%,
-     var(--type-grass) 33% 50%,
-     var(--type-grass) 50% 67%,
+     var(--type-electric) 33% 50%,
+     var(--type-electric) 50% 67%,
      var(--type-fire) 67% 84%,
      var(--type-ground) 84% 100%
   );
