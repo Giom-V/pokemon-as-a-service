@@ -112,6 +112,17 @@ export const Events = {
       // return parents.length > 0
     }
   }),
+  'FRIDAY_THIRTEEN': assert<Event>({
+    title: 'Friday the Thirteenth',
+    description: 'Today is not a day for good luck.',
+    encounterHoldItems: ['apricorncompost'], // Something awful
+    frequentSpecies: [P.Misdreavus],
+    shinyRate: 0.25, // Very bad luck
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.day() === 5 && date.date() === 13
+    }
+  }),
   'MEWTWO_BIRTHDAY': assert<Event>({
     title: 'The Birthday of Mewtwo',
     description: 'On this day, long ago, Mewtwo was born.',

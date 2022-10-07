@@ -38,6 +38,9 @@
     Luck is in the air! There's a higher chance of shiny Pokémon in
     standard encounters.
   </li>
+  <li *ngIf="selected?.shinyRate < 1">
+    Today feels particularly unlucky!
+  </li>
   <br><br>
   <button mat-button (click)="closeDetails()">Close</button>
 </dialog>
