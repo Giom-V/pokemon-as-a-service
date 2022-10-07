@@ -2159,6 +2159,7 @@ export const johtoBuilder = {
       ['X-Scissor'],
       ['Metal Claw', 'Screech'],
       ['Throat Chop', 'Ice Shard', 'Fake Out'],
+      ['Snarl', 'Blizzard', 'Nasty Plot'],
       // ['Beat Up'],
     ],
     "spAttack": 35,

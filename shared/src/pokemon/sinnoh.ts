@@ -2031,7 +2031,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['X-Scissor'],
       ['Metal Claw', 'Screech'],
-      ['Throat Chop', 'Ice Shard', 'Fake Out']
+      ['Throat Chop', 'Ice Shard', 'Fake Out'],
+      ['Snarl', 'Blizzard', 'Nasty Plot'],
     ],
   }),
   'potw-462': ensurePkmnBuilder({

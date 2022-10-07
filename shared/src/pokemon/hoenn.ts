@@ -2949,6 +2949,7 @@ export const hoennBuilder = {
       ['Psycho Cut'],
       ['Night Slash', 'Quick Attack', 'Swords Dance'],
       ['Zen Headbutt', 'Razor Wind', 'Detect'],
+      ['Rock Slide', 'Mist'],
     ],
     shiny: 'WILD',
     mega: {
