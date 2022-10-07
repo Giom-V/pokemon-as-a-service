@@ -52,7 +52,8 @@ const introducedGen7 = [
 
 // Moves added to PotW starting with 2.7.x
 const potwIntroducedGen7 = [
-  'Rage Powder', 'Follow Me', 'Icicle Spear', 'Flame Wheel',
+  'Rage Powder', 'Follow Me', 'Icicle Spear', 'Flame Wheel', 'Withdraw',
+  'Cross Chop',
 ]
 
 const var5 = [

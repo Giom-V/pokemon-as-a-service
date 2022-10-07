@@ -1801,6 +1801,17 @@ export const Movepool: Movepool = {
       return new Log().add('A crafty shield is protecting all allies')
     }
   },
+  'Cross Chop': {
+    name: 'Cross Chop',
+    accuracy: 0.8,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 3,
+    power: 1.2,
+    type: 'Fighting',
+    flavor: 'The strikes with two forearms. Critical hits are more likely.',
+    aoe: 'Single Opponent', contact: true,
+  },
   'Cross Poison': {
     name: 'Cross Poison',
     accuracy: 1,
@@ -8522,6 +8533,21 @@ export const Movepool: Movepool = {
       log.add(`${caster.species} spotted a wishing star`)
       APPLY_TEMP_STATUS(caster, ConditionMap.Wishful)
       return log
+    }
+  },
+  'Withdraw': {
+    name: 'Withdraw',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Water',
+    flavor: 'The user withdraws into its shell, boosting its defense.',
+    aoe: 'Self', zMoveFx: 'DefBuff1',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      return DefBuff(inp.caster, inp, 1)
     }
   },
   'Wonder Room': {
