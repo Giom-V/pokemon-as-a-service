@@ -108,6 +108,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
       } finally {
+        this.exec.craft = false
         this.close()
       }
     })    
