@@ -155,4 +155,4 @@ export const locationArray = ['Unknown',
 ]
 locationArray[154] = 'Hatched'
 locationArray[155] = 'Restored'
-const locationCount =  153
+// const locationCount =  153
