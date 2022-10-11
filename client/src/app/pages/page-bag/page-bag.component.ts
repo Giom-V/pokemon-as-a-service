@@ -61,7 +61,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
     tms: Item[]
     trs: Item[]
     megastone: Item[]
-    zcrystals: Item[]
+    zcrystal: Item[]
     fossil: Item[]
   } = {
     balls: [],
@@ -75,7 +75,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
     tms: [],
     trs: [],
     megastone: [],
-    zcrystals: [],
+    zcrystal: [],
     fossil: [],
   }
   keyItems: KeyItem[] = []
@@ -112,7 +112,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
           tms: [],
           trs: [],
           megastone: [],
-          zcrystals: [],
+          zcrystal: [],
           fossil: [],
         }
         this.keyItems = []

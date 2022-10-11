@@ -31,10 +31,16 @@
     <br>
     Only certain Pokémon are eligible.
     <span *ngIf="tiers[selectedTier].rules.mega">
-      <br>Mega evolutions are allowed.
+      <br>Mega evolutions are allowed. Pair the appropriate mega stone to your Mega Bracelet.
     </span>
     <span *ngIf="!tiers[selectedTier].rules.mega">
       <br>Mega evolutions are not allowed.
+    </span>
+    <span *ngIf="tiers[selectedTier].rules.zmoves">
+      <br>Z-Moves are allowed. Pair a Z-Crystal to your Z-Power Ring to add the move to your moveset.
+    </span>
+    <span *ngIf="!tiers[selectedTier].rules.zmoves">
+      <br>Z-Moves are not allowed.
     </span>
     <span *ngIf="tiers[selectedTier].rules.maxWins">
       <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} wins.
