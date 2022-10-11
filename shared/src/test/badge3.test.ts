@@ -1,11 +1,10 @@
 import test from 'ava'
-import { MATCH_SIMPLE, MATCH_REQS } from '../badge3'
+import { MATCH_SIMPLE } from '../badge3'
 import * as B from '../badge3'
 import {Badge, Pokemon} from '../badge3'
 import { toBase16 } from '../baseconv'
 import { PokemonId } from '../pokemon/types'
 import { LocationId } from '../locations-list'
-import * as P from '../type-pokemon'
 
 const BASCULIN = 550
 const SNORUNT =  361

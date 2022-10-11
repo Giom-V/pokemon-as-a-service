@@ -15,6 +15,7 @@ import { Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { F } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
+import { Badge } from '../../shared/src/badge3';
 
 const db = salamander(admin.firestore())
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -270,7 +271,11 @@ export const user_dowsing = functions.https.onCall(async (_, context): Promise<F
 });
 
 function getBadgeNumber(badge: string): number {
-  const b = new TeamsBadge(badge)
+  if (badge.startsWith('potw-')) {
+    const b = new TeamsBadge(badge)
+    return b.id
+  }
+  const b = new Badge(badge)
   return b.id
 }
 
@@ -279,10 +284,10 @@ function insertIntoSet(sets: PokedexSet, badge: string) {
   for (const region of regions) {
     if (id >= region.range[0] && id <= region.range[1] && sets[region.key]) {
       sets[region.key].add(id)
-    } else if (!sets[region.key]) {
-      console.error('Cannot add to set', region.key, badge)
+      return
     }
   }
+  console.error(`Cannot add to set ${badge}`)
 }
 
 interface PokedexSet {
@@ -530,7 +535,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
 export const user_adventurelog_clear = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {field} = data
-  const validFields = ['battleBox', 'gts', 'itemHistory']
+  const validFields = ['battleBox', 'daycare', 'gts', 'itemHistory']
   if (!validFields.includes(field)) {
     throw new functions.https.HttpsError('invalid-argument', 'What are you even doing?')
   }
