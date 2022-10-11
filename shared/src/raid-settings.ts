@@ -27,6 +27,7 @@ export interface SharedRaidSetting {
    * but does not apply to joining one.
    */
   eligible?: (quest: Requirements) => boolean
+  canWish: boolean
 }
 
 export const raidBattleSettings: SharedRaidSetting[] = [
@@ -36,6 +37,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 0,
     cost: 0,
     prizes: potentialPrizes[0],
+    canWish: true,
   },
   // 1-Star
   {
@@ -43,6 +45,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 1,
     cost: 1,
     prizes: potentialPrizes[1],
+    canWish: true,
   },
   // 2-Star
   {
@@ -50,6 +53,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 2,
     cost: 1,
     prizes: potentialPrizes[2],
+    canWish: true,
   },
   // 3-Star
   {
@@ -57,6 +61,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 3,
     cost: 2,
     prizes: potentialPrizes[3],
+    canWish: true,
   },
   // 4-Star
   {
@@ -64,6 +69,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 4,
     cost: 2,
     prizes: potentialPrizes[4],
+    canWish: true,
   },
   // 5-Star
   {
@@ -71,6 +77,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 5,
     cost: 3,
     prizes: potentialPrizes[5],
+    canWish: true,
   },
   // 6-Star
   {
@@ -78,6 +85,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 5,
     cost: 3,
     prizes: potentialPrizes[6],
+    canWish: false,
   },
   // 7-Star (Tiny Raids)
   {
@@ -89,6 +97,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 2,
     cost: 2,
     prizes: potentialPrizes[7],
+    canWish: true,
   },
   // 8-Star (Expert Raids)
   {
@@ -100,6 +109,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 2,
     cost: 2,
     prizes: potentialPrizes[8],
+    canWish: true,
   },
   // 9-Star (Grand Underground Raids)
   {
@@ -111,6 +121,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 2,
     cost: 2,
     prizes: potentialPrizes[9],
+    canWish: true,
   },
   // 10-Star (Legendary Raids)
   {
@@ -122,6 +133,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 2,
     cost: 2,
     prizes: potentialPrizes[10],
+    canWish: true,
   },
   // 11-Star (Voyage Raids)
   {
@@ -130,5 +142,6 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     wishes: 0, // Cannot wish.
     cost: 0, // Cannot join.
     prizes: potentialPrizes[1], // A lot of prizes will be pulled
+    canWish: false,
   },
 ]

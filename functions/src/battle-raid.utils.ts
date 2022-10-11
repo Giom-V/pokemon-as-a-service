@@ -579,8 +579,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[10],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7
-      opponent.currentHp *= 7
+      opponent.totalHp *= 6.5
+      opponent.currentHp *= 6.5
       opponent.attack *= 3
       opponent.spAttack *= 3
       opponent.defense *= 2
@@ -772,11 +772,9 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
   const raidPrice = raidBattleSettings[raid.rating].cost
 
   const conditionalBosses = {}
-  for (const tier of standardBosses) {
-    for (const boss of tier) {
-      if (boss.condition) {
-        conditionalBosses[boss.species] = boss.condition
-      }
+  for (const boss of standardBosses[raid.rating]) {
+    if (boss.condition) {
+      conditionalBosses[boss.species] = boss.condition
     }
   }
 
