@@ -1292,27 +1292,8 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     }
     return userData
   })
-  const {location, items} = user
+  const {location} = user
   let {battleStadiumRecord} = user
-
-  // Check you have valid Pokémon
-  for (const pkmn of species) {
-    const dblookup = Pkmn.get(pkmn.toLegacyString())!
-    if (dblookup.tiers && !dblookup.tiers.includes(tier)) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `${pkmn} is not allowed to compete (Tier ${tier})`)
-    }
-    if (!hasPokemonFuzzy(user, pkmn.toString())) {
-      throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
-    }
-  }
-  // Check items
-  for (const item of heldItems) {
-    if (item && (!items[item] || items[item!]! <= 0)) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `You don't have the item ${item}`)
-    }
-  }
 
   // Grab the last player's Pokémon to use as your opponent
   const {opponent, oppoHeldItems} = await (async () => {

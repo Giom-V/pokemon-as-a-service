@@ -131,10 +131,10 @@ export const raid_create = functions.https.onCall(async (data, context) => {
   let filterBadges = getAllPokemon(hostData)
   if (rating === 7) {
     filterBadges = filterBadges.filter(
-      b => Pkmn.get(new Badge(b).toLegacyString())?.tiers?.includes('Tiny Cup')
+      b => Pkmn.get(b)?.tiers?.includes('Tiny Cup')
     )
   }
-  const entry: any = {
+  const entry: DbRaid = {
     host,
     players: {
       [host]: {
@@ -150,7 +150,7 @@ export const raid_create = functions.https.onCall(async (data, context) => {
     boss: boss.species,
     location: hostLocation,
     locationLabel: location.label,
-    locationWeather: location.forecast,
+    locationWeather: location.forecast!,
     shinyCharm: hostData.hiddenItemsFound.includes(SHINY_CHARM),
     state: CREATED,
     isPublic: false,
@@ -282,7 +282,7 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
           `You cannot wish about a ${raid.rating}-star raid`)
     }
 
-    if (raid.rating === 6) {
+    if (!raidBattleSettings[raid.rating].canWish) {
       // Special case
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish about a ${raid.rating}-star raid`)
