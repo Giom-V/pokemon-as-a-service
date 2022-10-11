@@ -27,21 +27,21 @@ export interface DayCareAdventureLog {
   fatherSpeciesId: string
 }
 
-export const genAdventureLog = (docs: DayCareDoc[]) => {
-  // Design it to be in a single doc
-  // Primarily this is used for Pokédex registration,
-  //   so no other information needs to be here
-  const fatherDocSet = new Set<DayCareAdventureLog>()
-  docs.forEach(doc => {
-    fatherDocSet.add({
-      fatherSpeciesId: doc.fatherSpeciesId
-    })
-  })
-  const adventureDoc = {
-    daycare: [...fatherDocSet]
-  }
-  return adventureDoc
-}
+// export const genAdventureLog = (docs: DayCareDoc[]) => {
+//   // Design it to be in a single doc
+//   // Primarily this is used for Pokédex registration,
+//   //   so no other information needs to be here
+//   const fatherDocSet = new Set<DayCareAdventureLog>()
+//   docs.forEach(doc => {
+//     fatherDocSet.add({
+//       fatherSpeciesId: doc.fatherSpeciesId
+//     })
+//   })
+//   const adventureDoc = {
+//     daycare: [...fatherDocSet]
+//   }
+//   return adventureDoc
+// }
 
 const DAY_S = 60 * 60 * 24
 const WEEK_S = DAY_S * 7
@@ -105,11 +105,11 @@ export async function getDayCareHistory(userId) {
 
   const entries = daycareCollection.docs.map(doc => doc.data()) as DayCareDoc[]
 
-  const daycare = genAdventureLog(entries)
+  // const daycare = genAdventureLog(entries)
 
   // Update db
-  await userCollection.ref.set({ daycare })
-  return { daycare }
+  // await userCollection.ref.set({ daycare })
+  return { }
 }
 
 export const daycare = functions.https.onCall(async (data: F.Daycare.Req, context): Promise<F.Daycare.Res> => {
@@ -310,8 +310,9 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
         evo.useItemOutput.others?.forEach(badge => {
           p.push(Badge.fromLegacy(badge).toString())
         })
+      } else {
+        p.push(evo.parent.toString())
       }
-      p.push(evo.parent.toString())
     }
     return p
   })()
@@ -349,30 +350,30 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     if (isPrivate && motherItem!) record.motherItem = motherItem!
     await db.collection('dayCare').add(record)
 
-    try {
-      const adventureLog = await db.collection('users').doc(userId)
-        .collection('adventureLog').doc('dayCare').get()
-      record.timestamp = new Date().getTime()
-      if (adventureLog.exists) {
-        try {
-          await adventureLog.ref.update({
-            daycare: FieldValue.arrayUnion(record)
-          })
-        } catch (e) {
-          html += `Cannot update adventure log: ${e}<br>`
-        }
-      } else {
-        try {
-          await adventureLog.ref.set({
-            daycare: await getDayCareHistory(userId)
-          })
-        } catch (e) {
-          html += `Cannot set adventure log: ${e}<br>`
-        }
-      }
-    } catch (e) {
-      console.warn('Cannot post to daycare AL', e)
-    }
+    // try {
+    //   const adventureLog = await db.collection('users').doc(userId)
+    //     .collection('adventureLog').doc('dayCare').get()
+    //   record.timestamp = new Date().getTime()
+    //   if (adventureLog.exists) {
+    //     try {
+    //       await adventureLog.ref.update({
+    //         daycare: FieldValue.arrayUnion(record)
+    //       })
+    //     } catch (e) {
+    //       html += `Cannot update adventure log: ${e}<br>`
+    //     }
+    //   } else {
+    //     try {
+    //       await adventureLog.ref.set({
+    //         daycare: await getDayCareHistory(userId)
+    //       })
+    //     } catch (e) {
+    //       html += `Cannot set adventure log: ${e}<br>`
+    //     }
+    //   }
+    // } catch (e) {
+    //   console.warn('Cannot post to daycare AL', e)
+    // }
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
       const {items} = user.data()!
@@ -499,24 +500,24 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
   if (motherItem!) record.motherItem = motherItem!
   const daycareId = await db.collection('dayCare').add(record)
 
-  try {
-    const adventureLog = await db.collection('users').doc(userId)
-        .collection('adventureLog').doc('dayCare').get()
-    record.timestamp = new Date().getTime()
-    if (adventureLog.exists) {
-      await adventureLog.ref.update({
-        daycare: FieldValue.arrayUnion({
-          fatherSpeciesId: father.toLegacyString()!
-        })
-      })
-    } else {
-      await adventureLog.ref.set({
-        daycare: await getDayCareHistory(userId)
-      })
-    }
-  } catch (e) {
-    console.warn('Cannot post to daycare AL (2)', e)
-  }
+  // try {
+  //   const adventureLog = await db.collection('users').doc(userId)
+  //       .collection('adventureLog').doc('dayCare').get()
+  //   record.timestamp = new Date().getTime()
+  //   if (adventureLog.exists) {
+  //     await adventureLog.ref.update({
+  //       daycare: FieldValue.arrayUnion({
+  //         fatherSpeciesId: father.toLegacyString()!
+  //       })
+  //     })
+  //   } else {
+  //     await adventureLog.ref.set({
+  //       daycare: await getDayCareHistory(userId)
+  //     })
+  //   }
+  // } catch (e) {
+  //   console.warn('Cannot post to daycare AL (2)', e)
+  // }
 
   return {
     debug: {
