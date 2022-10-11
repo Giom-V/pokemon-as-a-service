@@ -1401,7 +1401,13 @@ const ENCOUNTER_FRIENDSAFARI = (user: Users.Doc, now: Date, location: Location, 
   return {
     list,
     shinyMultipler: 1.5,
-    guaranteedItem: nop,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.1) {
+        return 'safariball'
+      }
+      return ''
+    },
   }
 }
 
@@ -2115,8 +2121,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Sylveon]: ['razz'],
   // [P.Goomy]: 'shedshell',
   // [P.Sliggoo]: 'shedshell',
-  // [P.Pikipek]: 'oran',
-  // [P.Trumbeak]: 'sitrus',
+  [P.Pikipek]: 'oran',
+  [P.Trumbeak]: 'sitrus',
   // [P.Toucannon]: 'rawst',
   // [P.Yungoos]: 'pecha',
   // [P.Gumshoos]: 'pecha',

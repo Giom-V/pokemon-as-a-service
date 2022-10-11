@@ -923,6 +923,8 @@ export const HOLD_ITEMS =
 "potw-675":["mentalherb"],
 "potw-701":["kingsrock"],
 "potw-700":["razz"],
+"potw-731":["oran"],
+"potw-732":["sitrus"],
 "potw-036":["leppa"],
 "potw-058":["rawst"],
 "potw-059":["rawst"],
