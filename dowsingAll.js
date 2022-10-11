@@ -11,21 +11,22 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '34UgwPwb2z0LCkMB9REh', // potw-location-cave          potw-527
-  '8qyV0I8GfS2e5AACrFby', // potw-item-pokeball          pokeball
-  'CAdfZnrLb3IruxRIzudA', // potw-encounter-fishing          potw-318
-  'HcUM4BV5nxMEWHBL1Rzy', // potw-npc-steven          moonstone
-  'JwUEehUX9BQpeLrtNUhf', // potw-npc-radio          undefined
-  'OpJclZkr8GPzkfaIQE60', // potw-item-blueapricorn          lureball
-  'S2WJDN9vr6bc3GbnSF2d', // potw-encounter-headbutt          potw-214
-  'VmPndIk3Hrn63dgOCaAV', // potw-encounter-rocksmash          potw-688
-  'gwlmtjdTwKWVQwN7wSNp', // potw-encounter-honey          potw-420
-  'jL5gM0lTB10jFEmnxl0P', // potw-encounter-egg          undefined
-  'jzgpZ2iJ7G9q7x3zuScD', // potw-encounter-surfing          potw-339
-  'k1vWE0mqS7b0COln5e5Z', // potw-npc-haircutbros          undefined
-  'kosnxHUIiPF2SukM3Lr7', // potw-encounter-grass          potw-106
-  'unown-potw-214', // undefined          undefined
-  'unown-potw-215', // undefined          undefined
+  '0I60fSIuahh8eNB7lADO', // potw-encounter-egg          undefined
+  '1ZBQ36xNe4KY6xy7F41S', // potw-item-yellowapricorn          moonball
+  '45VN3NyAvnhCXYddu7YU', // potw-item-pokeball          pokeball
+  '4CL2WI5syWWgaTxSzyt7', // potw-encounter-rocksmash          potw-074
+  '4RCCeuJQpiOzTOHxZwfM', // potw-npc-haircutbros          undefined
+  '5uvA4dShzMo3gprD4ZP5', // potw-666-fancy          potw-666-fancy
+  '7ifEPQrzvEyEIx1boYhk', // potw-encounter-fishing          potw-339
+  'Dp6uy5hXxTeHGGZu2Axj', // potw-npc-steven          potw-042
+  'GFTsHyEh3iUsTPXTzXDg', // potw-encounter-honey          potw-446
+  'JUhSHJg2GNjaDJRdOU76', // potw-encounter-grass          potw-107
+  'OHoBI3P5yKpPyvxenjLN', // potw-npc-steven          leafstone
+  'Pz8ILuX8gT6lIAIeNlN3', // potw-location-cave          potw-041
+  'T4sTgX47LctLdVvWHpvi', // potw-npc-radio          undefined
+  'VsdiSGxrPc0jWSWC3fZA', // potw-encounter-headbutt          potw-012
+  'mgfKstpQouSzGS4xBMg5', // potw-encounter-surfing          potw-341
+  'unown-potw-216', // undefined          undefined
 ];
 
 const APRICORN_BLACK = {
@@ -438,10 +439,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 216
+const seed = 217
 
 const active = [
-  DOWSE_GRASS('potw-107'), // It is fist day
+  DOWSE_GRASS('potw-108'), // :p
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),

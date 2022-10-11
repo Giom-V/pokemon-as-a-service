@@ -22,7 +22,7 @@ function getBuckets(primary, stat) {
   let sum = 0
   // Use 4 players?
   for (let i = 0; i < 4; i++) {
-    sum += primaryList[i][stat] + 20
+    sum += primaryList[i][stat] + 15 // Assume shiny-var with leeway 
     console.log(primaryList[i].species, primaryList[i][stat])
   }
   console.log('=', sum)
