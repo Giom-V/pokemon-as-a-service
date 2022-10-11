@@ -18,6 +18,7 @@ import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { get } from '../../shared/src/pokemon';
 import { regions } from '../../shared/src/pokedex';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
+import * as tp from '../../shared/src/top-pokemon'
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -143,6 +144,8 @@ async function syncBadgesToSheet(auth) {
             } else if (settings.teamsSync === 'LEGENDARY' && get(badgeId)?.rarity === 'LEGENDARY') {
               ldapList.add(badge.toSprite())
             } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.shiny && get(badgeId)?.rarity === 'LEGENDARY') {
+              ldapList.add(badge.toSprite())
+            } else if (settings.teamsSync === 'RARE' && tp.t10Arr.includes(badge.toSprite())) {
               ldapList.add(badge.toSprite())
             } // else teamsSync === 'NONE' which we don't need logic to handle.
           }
