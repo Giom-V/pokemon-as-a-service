@@ -10,7 +10,7 @@ import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
 import { Users } from "./server-types"
 import { MEGA_STONES } from "./prizes"
-import { datastore } from "./pokemon"
+import { datastore, get } from "./pokemon"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -1587,6 +1587,17 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch every form of Deerling and Sawsbuck',
     count: 8,
     sprite: 'potw-586-shiny',
+  }]
+}, {
+  badge: 'vivillon-fancy',
+  title: 'Butterfly Garden',
+  condition: L.requirePotwCount([
+    ...get('potw-666')!.syncableForms!.map(form => Potw(P.Vivillon, {form}))
+  ]),
+  hints: [{
+    description: 'Catch all Vivillon forms',
+    count: 20,
+    sprite: 'vivillon-fancy',
   }]
 }, {
   badge: 'type-fighting',
