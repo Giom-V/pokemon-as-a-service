@@ -989,6 +989,11 @@ const ITEMS_OTHER = {
   pinkapricorn: APRICORN('pink', 'has a nice, sweet scent'),
   blackapricorn: APRICORN('black', 'has a scent beyond one\'s experience'),
   whiteapricorn: APRICORN('white', 'does not smell like anything'),
+  abilitycapsule: {
+    label: 'Ability Capsule', category: 'items',
+    description: 'An item that brings out the ability of a certain Pokémon.',
+    buy: 0, sell: 10, battle: false, daycare: false,
+  },
 }
 
 const BERRY_SIMPLE = (label, description, battle = true): Berry => {
@@ -2766,14 +2771,21 @@ const ITEMS_KEY = {
     description: 'A flute said to be smelted from the sun. It plays sweetly.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
-  nluarizer: {
+  nlunarizer: {
     label: 'N-Lunarizer', category: 'key',
-    description: 'An odd gadget that can fuse Necrozma with Lunala.'
+    description: 'An odd gadget that can fuse Necrozma with Lunala.',
+    battle: false, daycare: false, buy: 0, sell: 0,
   },
   nsolarizer: {
     label: 'N-Solarizer', category: 'key',
-    description: 'An odd gizmo that can fuse Necrozma with Lunala.'
+    description: 'An odd gizmo that can fuse Necrozma with Lunala.',
+    battle: false, daycare: false, buy: 0, sell: 0,
   },
+  itemfinder: assert<SouvenirContainer>({
+    label: 'Item Finder', category: 'key',
+    description: 'A tool that detects metal hidden just below the ground.',
+    battle: false, daycare: false, buy: 0, sell: 0, isSouvenirContainer: true,
+  }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',

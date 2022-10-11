@@ -484,7 +484,8 @@ export type TmTrId =
   'tr-Follow Me' |
   'tr-Tearful Look' |
   'tr-Aurora Veil' |
-  'tr-Speed Swap'
+  'tr-Speed Swap' |
+  'tr-Double Team'
 export const PokeballArr = [
    'pokeball',
 'greatball',
@@ -539,4 +540,5 @@ export type SouvenirContainerId =
   'zygardecube' |
   'oddkeystone' |
   'sootsack' |
-  'foragebag'
+  'foragebag' |
+  'itemfinder'

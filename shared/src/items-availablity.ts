@@ -1094,6 +1094,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Pikachu, {form: 'pop_star'}),
       B2.Potw(P.Pikachu, {form: 'rock_star'}),
       B2.Potw(P.Wishiwashi, {form: 'school'}),
+      B2.Potw(P.Necrozma, {form: 'dusk_mane'}),
+      B2.Potw(P.Necrozma, {form: 'dawn_wings'}),
+      B2.Potw(P.Necrozma, {form: 'ultra_burst'}),
     ],
     pokemon: {
       [B2.Potw(P.Castform, {form: 'sunny'})]: {
@@ -1158,6 +1161,18 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Wishiwashi, {form: 'school'})]: {
         badge: B2.Potw(P.Wishiwashi),
+        changeForm: true,
+      },
+      [B2.Potw(P.Necrozma, {form: 'dusk_mane'})]: {
+        badge: B2.Potw(P.Necrozma),
+        changeForm: true,
+      },
+      [B2.Potw(P.Necrozma, {form: 'dawn_wings'})]: {
+        badge: B2.Potw(P.Necrozma),
+        changeForm: true,
+      },
+      [B2.Potw(P.Necrozma, {form: 'ultra_burst'})]: {
+        badge: B2.Potw(P.Necrozma),
         changeForm: true,
       },
     },
@@ -1349,6 +1364,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   revealglass: {
     filter: [
+      B2.Potw(P.Thundurus),
+      B2.Potw(P.Tornadus),
+      B2.Potw(P.Landorus),
       B2.Potw(P.Tornadus, {form: 'incarnate'}),
       B2.Potw(P.Tornadus, {form: 'therian'}),
       B2.Potw(P.Thundurus, {form: 'incarnate'}),
@@ -1357,6 +1375,18 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Landorus, {form: 'therian'}),
     ],
     pokemon: {
+      [B2.Potw(P.Thundurus)]: {
+        badge: B2.Potw(P.Thundurus, {form: 'therian'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Tornadus)]: {
+        badge: B2.Potw(P.Tornadus, {form: 'therian'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Landorus)]: {
+        badge: B2.Potw(P.Landorus, {form: 'therian'}),
+        changeForm: true,
+      },
       [B2.Potw(P.Tornadus, {form: 'incarnate'})]: {
         badge: B2.Potw(P.Tornadus, {form: 'therian'}),
         changeForm: true,
@@ -1504,6 +1534,56 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: OricorioMap('sensu'),
     usable: () => true,
     consumes: () => true,
+  },
+  sunflute: {
+    filter: [P.Cosmoem],
+    pokemon: {
+      [P.Cosmoem]: {
+        badge: B2.Potw(P.Solgaleo)
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  moonflute: {
+    filter: [P.Cosmoem],
+    pokemon: {
+      [P.Cosmoem]: {
+        badge: B2.Potw(P.Lunala)
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  nlunarizer: {
+    filter: [P.Necrozma],
+    pokemon: {
+      [P.Necrozma]: {
+        badge: B2.Potw(P.Necrozma, {form: 'dawn_wings'})
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  nsolarizer: {
+    filter: [P.Necrozma],
+    pokemon: {
+      [P.Necrozma]: {
+        badge: B2.Potw(P.Necrozma, {form: 'dusk_mane'})
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  zultranecrozium: {
+    filter: [P.Necrozma],
+    pokemon: {
+      [P.Necrozma]: {
+        badge: B2.Potw(P.Necrozma, {form: 'ultra_burst'})
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
   },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
