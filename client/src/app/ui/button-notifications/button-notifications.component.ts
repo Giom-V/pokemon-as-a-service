@@ -79,6 +79,10 @@ export class ButtonNotificationsComponent implements OnInit {
       this.snackbar.open(e.message, '', {duration: 5000})
     } finally {
       this.exec = false
+      if (index === undefined) {
+        // Clear All
+        this.close()
+      }
     }
   }
 }
