@@ -315,7 +315,7 @@ export const sinnohBuilder = {
       ['Thunderbolt', 'Amnesia'],
       ['Fury Cutter', 'Swords Dance'],
       ['Liquidation', 'Bulldoze', 'Yawn'],
-      ['Bulldoze', 'Rock Smash', 'Mud Sport'],
+      ['Rock Climb', 'Bulldoze', 'Rock Smash', 'Mud Sport'],
     ]
   }),
   'potw-400': ensurePkmnBuilder({
@@ -343,7 +343,7 @@ export const sinnohBuilder = {
       ['Thunderbolt', 'Amnesia'],
       ['Aqua Jet', 'Rototiller', 'Swords Dance'],
       ['Liquidation', 'Bulldoze', 'Yawn'],
-      ['Bulldoze', 'Surf', 'Mud Sport'],
+      ['Rock Climb', 'Bulldoze', 'Surf', 'Mud Sport'],
     ]
   }),
   'potw-401': ensurePkmnBuilder({

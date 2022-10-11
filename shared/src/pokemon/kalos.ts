@@ -228,8 +228,7 @@ export const kalosBuilder = {
     eggBase: 'potw-656', eggGroup: ['Water 1'],
     pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
     hp: 72, attack: 145, defense: 67, spAttack: 153, spDefense: 71, speed: 132,
-    // move: ['Water Shuriken_BattleBond', 'Night Slash'], TODO
-    move: ['Water Shuriken', 'Night Slash'],
+    move: ['Water Shuriken_BattleBond', 'Night Slash'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
       'Icy Wind', 'Rock Tomb', 'Facade', 'Aerial Ace', 'Extrasensory', 
@@ -916,7 +915,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Clamp', 'Cut', 'Shell Smash'],
-      // ['Razor Shell', 'Brick Break', 'Withdraw'],
+      ['Razor Shell', 'Brick Break', 'Withdraw'],
     ],
   }),
   'potw-689': ensurePkmnBuilder({
@@ -940,7 +939,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Stone Edge', 'Skull Bash', 'Shell Smash'],
-      // ['Cross Chop', 'Withdraw'],
+      ['Cross Chop', 'Withdraw'],
     ],
   }),
   'potw-690': ensurePkmnBuilder({
@@ -1686,7 +1685,7 @@ export const kalosBuilder = {
       'Dragon Dance', 'Draco Meteor', 'Sandstorm', 'Sunny Day', 'Haze', 
       'Safeguard', 'Substitute', 'Coil', 'Confide', 
     ],
-  novelMoves: [[],
+  novelMoves: [['Rock Slide', 'Iron Tail'],
     // ['Thousand Arrows']
   ]
 
@@ -1705,7 +1704,7 @@ export const kalosBuilder = {
       'Dragon Dance', 'Draco Meteor', 'Sandstorm', 'Sunny Day', 'Haze', 
       'Safeguard', 'Substitute', 'Coil', 'Confide', 
     ],
-  novelMoves: [[],
+  novelMoves: [['Rock Slide', 'Iron Tail'],
     // ['Thousand Arrows']
   ]
 
@@ -1724,7 +1723,7 @@ export const kalosBuilder = {
       'Dragon Dance', 'Draco Meteor', 'Sandstorm', 'Sunny Day', 'Haze', 
       'Safeguard', 'Substitute', 'Coil', 'Confide', 
     ],
-  novelMoves: [[],
+  novelMoves: [['Rock Slide', 'Iron Tail'],
     // ['Thousand Arrows']
   ]
 
@@ -1743,7 +1742,7 @@ export const kalosBuilder = {
       'Dragon Dance', 'Draco Meteor', 'Sandstorm', 'Sunny Day', 'Haze', 
       'Safeguard', 'Substitute', 'Coil', 'Confide', 
     ],
-  novelMoves: [[],
+  novelMoves: [['Rock Slide', 'Iron Tail'],
     // ['Thousand Arrows']
   ]
 

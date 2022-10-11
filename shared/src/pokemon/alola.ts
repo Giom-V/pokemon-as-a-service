@@ -182,7 +182,11 @@ export const alolaBuilder = {
   //   hp: 95, attack: 105, defense: 85, spAttack: 125, spDefense: 75, speed: 45,
   //   move: ['Wood Hammer', 'Dragon Hammer'],
   //   moveTMs: [],
-  //   novelMoves: [],
+  //   novelMoves: [
+  //       ['Barrage', 'Sludge Bomb'],
+  //       ['Egg Bomb', 'Hypnosis'],
+  //       ['Outrage', 'Leech Seed'],
+  // ],
   // }),
   // 'potw-105-alolan': ensurePkmnBuilder({
   //   species: 'Marowak', type1: 'Fire', type2: 'Ghost',

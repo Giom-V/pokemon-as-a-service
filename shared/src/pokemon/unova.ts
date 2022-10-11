@@ -2473,6 +2473,7 @@ export const unovaBuilder = {
       ['Charge Beam', 'Shift Gear'],
       ['Mirror Shot', 'Uproar', 'Metal Sound'],
       ['Signal Beam', 'Recycle'],
+      ['Discharge', 'Gravity'],
     ],
   }),
   'potw-600': ensurePkmnBuilder({
@@ -2494,6 +2495,7 @@ export const unovaBuilder = {
       ['Charge Beam', 'Shift Gear'],
       ['Mirror Shot', 'Uproar', 'Metal Sound'],
       ['Signal Beam', 'Recycle'],
+      ['Discharge', 'Gravity'],
     ],
   }),
   'potw-601': ensurePkmnBuilder({
@@ -2515,6 +2517,7 @@ export const unovaBuilder = {
       ['Zap Cannon', 'Shift Gear'],
       ['Mirror Shot', 'Charge Beam', 'Metal Sound'],
       ['Signal Beam', 'Recycle'],
+      ['Discharge', 'Gravity'],
     ],
   }),
   'potw-602': ensurePkmnBuilder({
@@ -2973,6 +2976,7 @@ export const unovaBuilder = {
       ['Superpower', 'Bulk Up'],
       ['Crush Claw', 'Metal Claw', 'Hone Claws'],
       ['Iron Head', 'Glare'],
+      ['Rock Climb', 'Snarl', 'Taunt'],
     ],
   }),
   'potw-622': ensurePkmnBuilder({
@@ -3088,7 +3092,7 @@ export const unovaBuilder = {
       ['Megahorn', 'Swords Dance'],
       ['Skull Bash', 'Smart Strike', 'Cotton Guard'],
       ['Zen Headbutt', 'Work Up'],
-      ['Outrage', 'Earthquake', 'Substitute'],
+      ['Rock Climb', 'Outrage', 'Earthquake', 'Substitute'],
     ],
   }),
   'potw-627': ensurePkmnBuilder({
