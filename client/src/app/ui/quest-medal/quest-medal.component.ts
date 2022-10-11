@@ -132,6 +132,9 @@ export class QuestMedalComponent implements OnInit {
     } else {
       if (!this.user!.hiddenItemsFound.includes(this.quest!.docId)) {
         this.classList = 'unfound'
+        if (this.subquest?.completed) {
+          this.classList = 'unfound animate'
+        }
       }
     }
   }
