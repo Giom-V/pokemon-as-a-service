@@ -158,7 +158,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   get voyageReturn() {
     if (!this.voyageDoc) return new Date()
     const date = new Date(this.voyageDoc.started)
-    date.setHours(date.getHours() + 24) // T+1D
+    date.setHours(date.getHours() + 22) // T+~1D
     return date.toString()
   }
 
@@ -267,6 +267,20 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
           voyageId: this.voyageId,
           ready: false,
           species: 'first'
+        })
+      } catch (e) {
+        this.snackbar.open(e, '', { duration: 5000 })
+      }
+    })
+  }
+
+  leaveVoyage() {
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.VoyageSelect.Req, F.VoyageSelect.Res>('voyage_select', {
+          voyageId: this.voyageId,
+          ready: false,
+          species: 'null'
         })
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })

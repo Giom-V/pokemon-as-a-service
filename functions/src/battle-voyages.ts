@@ -9,7 +9,7 @@ import { getLocation } from './location'
 import { SHINY_CHARM } from '../../shared/src/quests'
 import {  inflate } from '../../shared/src/badge-inflate'
 import { shinyRate } from './game-config'
-import { addPokemon, awardItem, hasPokemonFuzzy } from './users.utils'
+import { addPokemon, awardItem, hasPokemon, hasPokemonFuzzy } from './users.utils'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types'
 import { Badge } from '../../shared/src/badge3'
 import { ItemId, PokeballId } from '../../shared/src/items-list'
@@ -149,8 +149,8 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
       return filterBadges[0]
     } else {
       // User selected a real Pokémon, do checks
-      if (!hasPokemonFuzzy(user, species)) {
-        throw new Error(`You do not have that Pokémon ${species}`)
+      if (!hasPokemon(user, species)) {
+        throw new Error(`You do not have this Pokémon ${species}`)
       }
 
       if (violatesSpeciesClause(voyage, userId, species)) {
@@ -265,7 +265,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
           throw new functions.https.HttpsError('failed-precondition',
             'You already have a voyage scheduled here.')
         }
-        if (Object.keys(voyagesActive).length >= MAX_VOYAGES) {
+        if (!voyagesActive[voyage.vid] && Object.keys(voyagesActive).length >= MAX_VOYAGES) {
           throw new functions.https.HttpsError('out-of-range',
             `You are already in ${Object.keys(voyagesActive).length} voyages`)
         }
@@ -362,7 +362,7 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
 
 /** Executable to run a voyage to completion */
 async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
-  return await db.runTransaction(async t => {
+  const {voyage, voyageDb, boss} = await db.runTransaction(async t => {
     const voyageRef = db.collection('voyages').doc(voyageId)
     const voyageDoc = await t.get<Doc>(voyageRef)
     const voyage = voyageDoc.data()
@@ -443,12 +443,14 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
     const raidPlayers = {}
     Object.entries(voyage.players).forEach(([key, value]) => {
       raidPlayers[key] = {
-        ready: value.ready,
+        ready: false, // Players will want to swap partners
         ldap: value.ldap,
         species: new Badge(value.species).toLegacyString()
       }
     })
-    const raidDoc = await db.collection('raids').add<DbRaid>({
+    // Create deterministic ID that won't be accidentally overwritten
+    const raidId = `v-${voyageId}`
+    await t.set<DbRaid>(db.collection('raids').doc(raidId), {
       boss,
       host: voyage.host,
       isPublic: false,
@@ -465,28 +467,42 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
       shinyCharm: voyage.shinyCharm,
       log: '',
     })
-    console.log(`Voyage ${voyageId} - VS ${boss} at ${raidDoc.id}`)
-    voyage.raidId = raidDoc.id
+    console.log(`Voyage ${voyageId} - VS ${boss} at ${raidId}`)
+    voyage.raidId = raidId
 
     // Update our voyage
     voyage.state = State.COMPLETE
     voyage.claimList = voyage.playerList // Everyone needs to claim.
     t.update<Doc>(voyageRef, voyage)
 
-    for (const [key, player] of Object.entries(voyage.players)) {
-      const playerDoc = await db.collection('users').doc(key).get<Users.Doc>()
-      const playerData = playerDoc.data()
-      sendNotification(playerData, {
-        title: `Your ${new Badge(player.species).toLabel()} returned from the ${voyageDb.label} Voyage!`,
-        body: `They have found a number of rewards for you. Visit the page to claim them.`,
-        category: 'VOYAGE_COMPLETE',
-        icon: pkmn(new Badge(player.species).toSprite()),
-        link: `/multiplayer/voyages?${voyageId}`
-      })
-    }
-
-    return voyageId
+    return {voyage, voyageDb, boss}
   })
+
+  for (const [key, player] of Object.entries((voyage as Doc).players)) {
+    const playerDoc = await db.collection('users').doc(key).get<Users.Doc>()
+    const playerData = playerDoc.data()
+    sendNotification(playerData, {
+      title: `Your ${new Badge(player.species).toLabel()} returned from the ${voyageDb.label} Voyage!`,
+      body: `They have found a number of rewards for you. Visit the page to claim them.`,
+      category: 'VOYAGE_COMPLETE',
+      icon: pkmn(new Badge(player.species).toSprite()),
+      link: `/multiplayer/voyages?${voyageId}`
+    })
+    playerData.raidActive![voyage.raidId] = {
+      boss,
+      rating: 11,
+      reason: 'Voyage raid'
+    }
+    try {
+      // Maybe this won't happen.
+      playerDoc.ref.update({
+        raidActive: playerData.raidActive,
+        notifications: playerData.notifications,
+      })
+    } catch (e) { /* Ignore error */ }
+  }
+
+  return {voyageId, raidId: voyage.raidId}
 }
 
 /** Runs the voyage from beginning to end. This might not be user-callable, but a cron instead. */
@@ -518,7 +534,9 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
 
 // At the 30th minute of every hour
 export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').onRun(async () => {
-  const startMin = Date.now() - 1000 * 60 * 60 * 24 // 1 day
+  // ~1 day
+  // At most it's 22h + 59m => 23h
+  const startMin = Date.now() - 1000 * 60 * 60 * 22
   const voyagesToComplete = await db.collection('voyages')
     .where('started', '>', 0)
     .where('started', '<', startMin)
