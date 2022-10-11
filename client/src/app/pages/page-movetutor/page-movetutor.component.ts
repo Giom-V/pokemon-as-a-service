@@ -31,6 +31,11 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
     key: ItemId
     count: number
   }[]
+  tmFilter: string
+  filterTms?: {
+    key: ItemId
+    count: number
+  }[]
   heartScales: number = -1
   selection?: PokemonId
   selectionLabel?: string
@@ -60,6 +65,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
             key: item as ItemId,
             count: user.items[item]
           }))
+        this.filterTms = this.tms
       }
     })
 
@@ -103,6 +109,14 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
       })
     }
     this.pokemon.open()
+  }
+
+  filterTmList() {
+    window.requestAnimationFrame(() => {
+      this.filterTms = this.tms.filter(tm =>
+        tm.key.includes(this.tmFilter)
+      )
+    })
   }
   
   teachMove(tm: ItemId) {

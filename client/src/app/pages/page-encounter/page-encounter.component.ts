@@ -123,6 +123,14 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     return this.user.items[this.selected] || 0
   }
 
+  get ballString() {
+    return Object.entries(ITEMS)
+      .filter(([, v]) => v.category === 'balls')
+      .filter(([, v]) => v.buy > 0)
+      .map(([k]) => k)
+      .join(',')
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,

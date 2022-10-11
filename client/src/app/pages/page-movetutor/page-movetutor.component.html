@@ -13,8 +13,9 @@
     You can use a <strong>Technical Machine</strong> on some of your Pokémon if
     you have the TM. This will use up that TM.
   </p>
+  <input type="search" placeholder="Filter TMs" [(ngModel)]="tmFilter" (input)="filterTmList()"/>
   <ul>
-    <li *ngFor="let tm of tms">
+    <li *ngFor="let tm of filterTms">
       <sprite-item item="{{tm.key}}" (click)="teachMove(tm.key)"></sprite-item>
       <span>x {{tm.count}}</span>
       <move-span (click)="teachMove(tm.key)" move="{{tm.key.substring(3)}}"></move-span>

@@ -408,6 +408,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
             playerMax: capacity,
             query: {[data.id]: undefined},
           }
+        }).sort((a, b) => {
+          if (a.rating === b.rating) {
+            return a.boss.localeCompare(b.boss)
+          }
+          return a.rating - b.rating // Sort by ID
         })
       } else {
         console.debug('User is not hosting any active raids')
@@ -442,6 +447,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         reason: data.reason,
         query: {[data.id]: data.id},
       }
+    }).sort((a, b) => {
+      if (a.rating === b.rating) {
+        return a.boss.localeCompare(b.boss)
+      }
+      return a.rating - b.rating // Sort by ID
     })
   }
 

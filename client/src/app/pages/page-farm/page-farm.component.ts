@@ -84,6 +84,13 @@ export class PageFarmComponent implements OnInit, OnDestroy {
     return this.user?.berryPlots?.toLocaleString() || '0'
   }
 
+  get fertilizerString() {
+    return Object.entries(ITEMS)
+      .filter(([, v]) => v.category === 'fertilizer')
+      .map(([k]) => k)
+      .join(',')
+  }
+
   /**
    * Returns an array of all plots that are ready, with the value
    * corresponding to the index of each plot.
