@@ -589,6 +589,53 @@ export const VoyagePass: LegendaryQuest = {
   }]
 }
 
+export const ForageBag: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.berryGrown > 140,
+    msg: 'Grow many plants to learn about flowers and pollen.'
+  }, {
+    completed: (r) => r.itemsCrafted >= 30,
+    msg: 'Berries can be used as materials in crafting.'
+  }, {
+    completed: requireType('Flying', 140),
+    msg: 'Many birds are attracted to pollenating flowers. Catch some.'
+  }, {
+    completed: requirePotw(P.Tropius),
+    msg: "This Pokémon doesn't need to forage. It's got fruit hanging from its neck!"
+  }, {
+    completed: requirePotw(P.Amoonguss),
+    msg: "When foraging for mushrooms, make sure they aren't poisonous."
+  }, {
+    completed: (r) => r.forms >= 30,
+    msg: 'There is a particular Pokémon whose form changes with nectar. Gain experience with changing forms.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
+    msg: 'Professor Sycamore might be a good research partner in foraging.'
+  }]
+}
+
+export const ItemFinder: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.battleStadiumRecord[1] >= 300,
+    msg: 'Become a successful Pokémon battler.'
+  }, {
+    completed: (r) => r.restorations >= 30,
+    msg: 'Items you collect can be used to restore Pokémon. Try restoring some.'
+  }, {
+    completed: requireType('Ground', 140),
+    msg: 'To find items underground, you may want to collect Pokémon deeply connected to the earth.'
+  }, {
+    completed: requirePotw(P.Swinub),
+    msg: 'Did you know Swinub use their noses to find hot springs?'
+  }, {
+    completed: requirePotw(P.Nosepass),
+    msg: 'Did you know Nosepass can sense magnetic fields?'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
+    msg: 'Professor Sycamore might be a good research partner in finding hidden items.'
+  }]
+}
+
 export const Mewtwo: LegendaryQuest = {
   hints: [{
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
@@ -1067,7 +1114,7 @@ export const captureAzelf: LegendaryQuest = {
     completed: requireItem(['waveincense', 'fullincense', 'roseincense', 'rockincense', 'oddincense', 'pureincense', 'seaincense']),
     msg: 'The strange sighting may be looking for a strong smoke scent.'
   }, {
-    completed: requirePotw(`${P.Gastrodon}-westsea` as BadgeId),
+    completed: requirePotw(Potw(P.Gastrodon, {form: 'west_sea'})),
     msg: 'Have you heard of a Pokémon that only appears in the west?'
   }]
 }
@@ -1092,7 +1139,7 @@ export const captureUxie: LegendaryQuest = {
     completed: requireItem(['tm-Rollout', 'tm-Ancient Power', 'tm-Double Hit', 'tr-Mimic']),
     msg: 'There are some moves that can cause a Pokémon to evolve.'
   }, {
-    completed: requirePotw(`${P.Gastrodon}-eastsea` as BadgeId),
+    completed: requirePotw(Potw(P.Gastrodon, {form: 'east_sea'})),
     msg: 'Have you heard of a Pokémon that only appears in the east?'
   }]
 }
