@@ -595,11 +595,13 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
     }
 
     const claimIndex = voyage.claimList.indexOf(userId)
-    if (claimIndex < 0) {
-      throw new functions.https.HttpsError('out-of-range',
-        'You have already claimed prizes here, or were never on this voyage!')
+    // if (claimIndex < 0 || false) { // FIXME
+    //   throw new functions.https.HttpsError('out-of-range',
+    //     'You have already claimed prizes here, or were never on this voyage!')
+    // }
+    if (claimIndex >= 0) {
+      voyage.claimList.splice(claimIndex, 1) // Remove user
     }
-    voyage.claimList.splice(claimIndex, 1) // Remove user
 
     voyage.prizes.forEach(prize => {
       prize.items.forEach(item => {
@@ -616,10 +618,10 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
       user.voyagesCompleted = 1
     }
 
-    delete user.voyagesActive[voyage.vid]
+    // delete user.voyagesActive[voyage.vid]
     t.update<Users.Doc>(userRef, {
       voyagesCompleted: user.voyagesCompleted,
-      voyagesActive: user.voyagesActive,
+      [`voyagesActive.${voyage.vid}`]: FieldValue.delete(),
       pokemon: user.pokemon,
       items: user.items,
     })

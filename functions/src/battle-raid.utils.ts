@@ -772,9 +772,11 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
   const raidPrice = raidBattleSettings[raid.rating].cost
 
   const conditionalBosses = {}
-  for (const boss of standardBosses[raid.rating]) {
-    if (boss.condition) {
-      conditionalBosses[boss.species] = boss.condition
+  if (standardBosses[raid.rating]) {
+    for (const boss of standardBosses[raid.rating]) {
+      if (boss.condition) {
+        conditionalBosses[boss.species] = boss.condition
+      }
     }
   }
 
