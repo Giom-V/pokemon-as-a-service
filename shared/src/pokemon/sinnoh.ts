@@ -1280,6 +1280,7 @@ export const sinnohBuilder = {
       ['Shadow Claw', 'Charm'],
       ['Dig', 'Hone Claws'],
       ['Throat Chop', 'Confide'],
+      ['Swift', 'Wake-Up Slap', 'Sand Attack'],
     ],
   }),
   'potw-432': ensurePkmnBuilder({
@@ -1305,6 +1306,7 @@ export const sinnohBuilder = {
       ['Shadow Claw', 'Charm'],
       ['Bulldoze', 'Hone Claws'],
       ['Throat Chop', 'Taunt'],
+      ['Hyper Voice', 'Wake-Up Slap', 'Sand Attack'],
     ],
   }),
   'potw-433': ensurePkmnBuilder({
@@ -1403,6 +1405,7 @@ export const sinnohBuilder = {
       ['Rock Slide', 'Confuse Ray'],
       ['Facade', 'Metal Sound'],
       ['Iron Head', 'Shadow Ball', 'Imprison'],
+      ['Bulldoze', 'Recycle'],
     ],
   }),
   'potw-437': ensurePkmnBuilder({
@@ -1428,6 +1431,7 @@ export const sinnohBuilder = {
       ['Rock Slide', 'Confuse Ray'],
       ['Facade', 'Metal Sound'],
       ['Iron Head', 'Shadow Ball', 'Imprison'],
+      ['Earthquake', 'Recycle'],
     ],
   }),
   'potw-438': ensurePkmnBuilder({
@@ -1500,6 +1504,7 @@ export const sinnohBuilder = {
       ['Psychic', 'Shock Wave'],
       ['Egg Bomb', 'Icy Wind'],
       ['Ice Punch', 'Thunder Wave'],
+      ['Uproar', 'Disarming Voice', 'Soft-Boiled']
     ],
   }),
   'potw-441': ensurePkmnBuilder({
@@ -1522,6 +1527,7 @@ export const sinnohBuilder = {
       ['Synchronoise', 'Feather Dance'],
       ['Steel Wing', 'Defog'],
       ['Heat Wave', 'Taunt'],
+      ['Boomburst', 'Air Cutter', 'Snarl', 'Roost'],
     ],
   }),
   'potw-442': ensurePkmnBuilder({
@@ -1545,6 +1551,7 @@ export const sinnohBuilder = {
       ['Shadow Sneak', 'Shock Wave'],
       ['Water Pulse', 'Switcheroo'],
       ['Snarl', 'Silver Wind', 'Imprison'],
+      ['Icy Wind', 'Pain Split']
     ],
   }),
   'potw-443': ensurePkmnBuilder({
@@ -1570,6 +1577,7 @@ export const sinnohBuilder = {
       ['Dragon Claw', 'Rock Tomb', 'Sandstorm'],
       ['Aerial Ace', 'Scary Face'],
       ['Outrage', 'Aqua Tail', 'Hone Claws'],
+      ['Bulldoze', 'Swift', 'Sand Attack'],
     ],
   }),
   'potw-444': ensurePkmnBuilder({
@@ -1580,7 +1588,7 @@ export const sinnohBuilder = {
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     levelAt: 48, levelTo: 'potw-445',
     hp: 68, attack: 90, defense: 65, spAttack: 50, spDefense: 55, speed: 82,
-    move: ['Outrage', 'Stomping Tantrum'],
+    move: ['Dragon Rush', 'Stomping Tantrum'],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Fire Blast', 'Earthquake', 
       'Fury Cutter', 'Iron Tail', 'Dragon Breath', 'Swift', 'Rock Tomb', 
@@ -1595,6 +1603,7 @@ export const sinnohBuilder = {
       ['Dragon Claw', 'Rock Slide', 'Sandstorm'],
       ['Dual Chop', 'Aerial Ace', 'Scary Face'],
       ['Outrage', 'Aqua Tail', 'Hone Claws'],
+      ['Earthquake', 'Thrash', 'Sand Attack'],
     ],
   }),
   'potw-445': ensurePkmnBuilder({
@@ -1620,6 +1629,7 @@ export const sinnohBuilder = {
       ['Draco Meteor', 'Stone Edge', 'Sandstorm'],
       ['Iron Head', 'Swords Dance'],
       ['Outrage', 'Aqua Tail', 'Hone Claws'],
+      ['Earthquake', 'Fire Fang', 'Laser Focus'],
     ],
     mega: {
       attack: 170, defense: 115, spAttack: 120, spDefense: 95, speed: 92,
@@ -1779,6 +1789,7 @@ export const sinnohBuilder = {
       ['Crunch', 'Scary Face'],
       ['Dig', 'Acupressure'],
       ['Throat Chop', 'Pin Missile', 'Screech'],
+      ['Acid', 'Fell Stinger', 'Flash'],
     ],
   }),
   'potw-452': ensurePkmnBuilder({
@@ -1803,6 +1814,7 @@ export const sinnohBuilder = {
       ['Knock Off', 'Fell Stinger', 'Scary Face'],
       ['Ice Fang', 'Acupressure'],
       ['Throat Chop', 'Pin Missile', 'Screech'],
+      ['Snarl', 'Earthquake', 'Flash'],
     ],
   }),
   'potw-453': ensurePkmnBuilder({
@@ -1879,7 +1891,7 @@ export const sinnohBuilder = {
       ['Crunch', 'Ingrain'],
       ['Leaf Tornado', 'Wring Out', 'Growth'],
       ['Seed Bomb', 'Acid Spray', 'Stun Spore'],
-      // Sweet Scent
+      ['Razor Leaf', 'Acid', 'Sweet Scent'],
     ],
   }),
   'potw-456': ensurePkmnBuilder({
@@ -1953,6 +1965,7 @@ export const sinnohBuilder = {
       ['Icy Wind'],
       ['Signal Beam', 'Aqua Ring'],
       ['Air Cutter', 'Slam', 'Mud Sport'],
+      ['Surf', 'Swift', 'Roost'],
     ],
   }),
   'potw-459': ensurePkmnBuilder({
@@ -2056,6 +2069,7 @@ export const sinnohBuilder = {
       ['Electroweb', 'Swift'],
       ['Zap Cannon', 'Tri Attack', 'Metal Sound'],
       ['Signal Beam', 'Iron Defense'],
+      ['Discharge', 'Hidden Power_Grass', 'Recycle'],
     ],
   }),
   'potw-463': ensurePkmnBuilder({
@@ -2212,6 +2226,7 @@ export const sinnohBuilder = {
       ['Ancient Power'],
       ['Metronome', 'Steel Wing'],
       ['Signal Beam', 'Sweet Kiss'],
+      ['Heat Wave', 'Air Cutter', 'Morning Sun'],
     ],
   }),
   'potw-469': ensurePkmnBuilder({

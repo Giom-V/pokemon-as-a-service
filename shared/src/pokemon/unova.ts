@@ -1339,6 +1339,7 @@ export const unovaBuilder = {
       ['Thrash', 'Embargo'],
       ['Dragon Claw', 'Hone Claws'],
       ['Throat Chop', 'Thunder Fang', 'Focus Energy'],
+      ['Snarl', 'Bulldoze', 'Uproar', 'Sand Attack'],
     ],
   }),
   'potw-552': ensurePkmnBuilder({
@@ -1362,6 +1363,7 @@ export const unovaBuilder = {
       ['Thrash', 'Embargo'],
       ['Dragon Claw', 'Hone Claws'],
       ['Throat Chop', 'Thunder Fang', 'Focus Energy'],
+      ['Snarl', 'Bulldoze', 'Rock Climb', 'Sand Attack'],
     ],
   }),
   'potw-553': ensurePkmnBuilder({
@@ -1385,6 +1387,7 @@ export const unovaBuilder = {
       ['Outrage', 'Embargo'],
       ['Dragon Claw', 'Hone Claws'],
       ['Throat Chop', 'Thunder Fang', 'Focus Energy'],
+      ['Earthquake', 'Snarl', 'Thunder Fang', 'Sand Attack'],
     ],
   }),
   'potw-554': ensurePkmnBuilder({
@@ -1475,6 +1478,7 @@ export const unovaBuilder = {
       ['Petal Dance', 'Acupressure', 'Cotton Guard'],
       ['Drain Punch', 'Spore'],
       ['Throat Chop', 'Cotton Spore'],
+      ['Petal Blizzard', 'Hyper Voice', 'Synthesis']
     ],
   }),
   'potw-557': ensurePkmnBuilder({
@@ -2271,6 +2275,7 @@ export const unovaBuilder = {
       ['Feint Attack', 'Poison Powder'],
       ['Clear Smog', 'Slam', 'Stun Spore'],
       ['Seed Bomb', 'Foul Play', 'Ingrain'],
+      ['Cut', 'Synthesis'],
     ],
   }),
   'potw-591': ensurePkmnBuilder({
@@ -2291,6 +2296,7 @@ export const unovaBuilder = {
       ['Feint Attack', 'Spore'],
       ['Clear Smog', 'Slam', 'Stun Spore'],
       ['Seed Bomb', 'Foul Play', 'Ingrain'],
+      ['Stomping Tantrum', 'Synthesis'],
     ],
   }),
   'potw-592': ensurePkmnBuilder({
@@ -2840,6 +2846,7 @@ export const unovaBuilder = {
       ['Ancient Power', 'Reflect'],
       ['Ice Shard', 'Night Slash', 'Sharpen'],
       ['Signal Beam', 'Acid Armor'],
+      ['Blizzard', 'Flash Cannon', 'Hail']
     ],
   }),
   'potw-616': ensurePkmnBuilder({
@@ -2905,6 +2912,7 @@ export const unovaBuilder = {
       ['Muddy Water', 'Camouflage'],
       ['Sludge Bomb', 'Reflect Type'],
       ['Electroweb', 'Scald', 'Eerie Impulse'],
+      ['Earthquake', 'Discharge', 'Sludge Wave', 'Pain Split'],
     ],
   }),
   'potw-619': ensurePkmnBuilder({
@@ -3048,6 +3056,7 @@ export const unovaBuilder = {
       ['Psycho Cut', 'Hone Claws'],
       ['X-Scissor', 'Embargo'],
       ['Iron Head', 'Guillotine', 'Metal Sound'],
+      ['Snarl', 'Low Sweep', 'Double Team'],
     ],
   }),
   'potw-625': ensurePkmnBuilder({
@@ -3070,6 +3079,7 @@ export const unovaBuilder = {
       ['Metal Burst', 'Psycho Cut', 'Swords Dance'],
       ['Foul Play', 'X-Scissor', 'Embargo'],
       ['Throat Chop', 'Metal Sound'],
+      ['Snarl', 'Outrage', 'Double Team'],
     ],
   }),
   'potw-626': ensurePkmnBuilder({
@@ -3207,6 +3217,7 @@ export const unovaBuilder = {
       ['Bug Bite', 'Amnesia'],
       ['Solar Beam', 'Sunny Day'],
       ['Throat Chop', 'Tickle'],
+      ['Outrage', 'Recycle'],
       // ['Fire Lash'],
     ],
   }),
@@ -3230,6 +3241,7 @@ export const unovaBuilder = {
       ['Stone Edge', 'Metal Sound'],
       ['Thunder Fang', 'Screech'],
       ['Seed Bomb', 'Hone Claws'],
+      ['Rock Slide', 'Supersonic'],
     ],
   }),
   'potw-633': ensurePkmnBuilder({
@@ -3252,6 +3264,7 @@ export const unovaBuilder = {
       ['Body Slam', 'Work Up'],
       ['Headbutt', 'Detect'],
       ['Earth Power', 'Taunt'],
+      ['Uproar', 'Outrage', 'Screech'],
     ],
   }),
   'potw-634': ensurePkmnBuilder({
@@ -3274,6 +3287,7 @@ export const unovaBuilder = {
       ['Body Slam', 'Work Up'],
       ['Fire Fang', 'Detect'],
       ['Earth Power', 'Taunt'],
+      ['Snarl', 'Uproar', 'Outrage', 'Screech']
     ],
   }),
   'potw-635': ensurePkmnBuilder({
@@ -3298,6 +3312,7 @@ export const unovaBuilder = {
       ['Crunch', 'Hyper Voice', 'Work Up'],
       ['Head Smash', 'Detect'],
       ['Earth Power', 'Taunt'],
+      ['Snarl', 'Heat Wave', 'Outrage', 'Screech'],
     ],
   }),
   'potw-636': ensurePkmnBuilder({

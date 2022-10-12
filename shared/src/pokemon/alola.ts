@@ -186,6 +186,7 @@ export const alolaBuilder = {
   //       ['Barrage', 'Sludge Bomb'],
   //       ['Egg Bomb', 'Hypnosis'],
   //       ['Outrage', 'Leech Seed'],
+  //       ['Earthquake', 'Moonlight'],
   // ],
   // }),
   // 'potw-105-alolan': ensurePkmnBuilder({

@@ -1438,6 +1438,22 @@ const bosses = [
     Potw(P.Mothim, {var:1}),
     Potw(P.Sharpedo, {var:2}),
     Potw(P.Barbaracle, {var:2}),
+    Potw(P.Ariados, {var:2}),
+    Potw(P.Garbodor, {var:2}),
+    Potw(P.Dragalge, {var:2}),
+    Potw(P.Amoonguss, {var:2}),
+    Potw(P.Seviper, {var:2}),
+    Potw(P.Mr_Mime, {var:2}),
+    Potw(P.Qwilfish, {var:2}),
+    Potw(P.Azumarill, {var:2}),
+    Potw(P.Scolipede, {var:2}),
+    Potw(P.Granbull, {var:2}),
+    Potw(P.Swalot, {var:2}),
+    Potw(P.Gardevoir, {var:2}),
+    Potw(P.Crobat, {var:2}),
+    Potw(P.Togekiss, {var:2}),
+    Potw(P.Toxicroak, {var:2}),
+    Potw(P.Dedenne, {var:2}),
   ]
 ]
 

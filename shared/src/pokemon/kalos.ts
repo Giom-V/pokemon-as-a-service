@@ -959,6 +959,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Water Pulse', 'Dragon Rage', 'Camouflage'],
+      ['Scald', 'Focus Blast', 'Smokescreen'],
     ],
   }),
   'potw-691': ensurePkmnBuilder({
@@ -978,6 +979,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Water Pulse', 'Camouflage'],
+      ['Focus Blast', 'Smokescreen'],
     ],
   }),
   'potw-692': ensurePkmnBuilder({
@@ -1174,8 +1176,9 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Psyshock'],
-      // 
-      // Hyper Voice_Pixelate
+      ['Magical Leaf', 'Charm'],
+      ['Weather Ball', 'Heal Bell'],
+      ['Hyper Voice_Pixelate', 'Mystical Fire', 'Refresh']
     ],
   }),
   'potw-701': ensurePkmnBuilder({
@@ -1217,6 +1220,9 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Hyper Fang', 'Charm'],
+      ['Iron Tail', 'Flash'],
+      // ['Signal Beam', 'Helping Hand'],
+      // ['Discharge', 'Dazzling Gleam', 'Aerial Ace', 'Recycle'],
     ],
   }),
   'potw-703': ensurePkmnBuilder({
