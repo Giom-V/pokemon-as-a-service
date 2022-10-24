@@ -1494,6 +1494,45 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => false,
   },
+  abilitycapsule: {
+    filter: [P.Darmanitan, P.Greninja, P.Zygarde],
+    pokemon: {
+      [P.Darmanitan]: {
+        badge: B2.Potw(P.Darmanitan, {form: 'zen'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Darmanitan, {form: 'zen'})]: {
+        badge: P.Darmanitan,
+        changeForm: true,
+      },
+      [P.Greninja]: {
+        badge: B2.Potw(P.Greninja, {form: 'ash'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Greninja, {form: 'ash'})]: {
+        badge: P.Greninja,
+        changeForm: true,
+      },
+      [B2.Potw(P.Zygarde)]: {
+        badge: B2.Potw(P.Zygarde, {form: 'complete'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Zygarde, {form: 'ten'})]: {
+        badge: B2.Potw(P.Zygarde, {form: 'fifty'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Zygarde, {form: 'fifty'})]: {
+        badge: B2.Potw(P.Zygarde, {form: 'complete'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Zygarde, {form: 'complete'})]: {
+        badge: B2.Potw(P.Zygarde, {form: 'ten'}), // Loop back
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
   strangesouvenir: {
     filter: [P.Pikachu, P.Exeggcute, P.Cubone],
     pokemon: {
@@ -1584,6 +1623,13 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     },
     usable: () => true,
     consumes: () => false,
+  },
+  jubilifemuffin: {
+    // TODO: Hisuian forms
+    filter: [P.Quilava, P.Dewott, P.Petilil, P.Rufflet, P.Bergmite, P.Goomy, P.Dartrix],
+    pokemon: {},
+    usable: () => false,
+    consumes: () => true,
   },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
@@ -1692,7 +1738,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   const dbKey = Pkmn.get(badge.toLegacyString())!.key
   if (!filter.includes(dbKey)) { // Verify that Cosplay Pikachu cannot evolve
   // if (!B2.TeamsBadge.match(badge.toLegacyString(), filter, MATCH_FILTER).match) {
-    throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()}: ${filter}`)
+    throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()}: ${dbKey} ${filter}`)
   }
   if (!availability.usable(badge, pokemon, hours)) {
     throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()} at this time`)
