@@ -86,10 +86,15 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
  * Occur 3x in the items pool to increase odds of one of these being selected.
  */
 const commonWeeds: ItemId[] = [
+  // Interesting items
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
   'powerherb', 'whiteherb', 'mentalherb', 'luminousmoss', 'bigroot',
+  // Terrain seeds
   'electricseed', 'grassyseed', 'psychicseed', 'mistyseed',
+  // Crafting materials
+  'casterfern', 'direshroom', 'sootfootroot', 'heartygrains', 'swordcap',
+  'plumpbeans', 'springymushroom', 'sandradish', 'kingsleaf',
 ]
 
 /**
