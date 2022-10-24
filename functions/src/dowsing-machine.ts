@@ -34,7 +34,7 @@ import { DowsingHiddenItem, EggDoc, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { shinyRate } from './game-config'
 import {toRequirements} from './users'
-import { addPokemon } from './users.utils'
+import { addPokemon, hasItem } from './users.utils'
 import { Potw } from '../../shared/src/badge2'
 import { F } from '../../shared/src/server-types'
 
@@ -239,10 +239,10 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       const cap = captureMagnetTrainPass(questArgs, hiddenItem, items)
       if (cap) { return cap }
     } else if (sudowoodoArray().includes(hiddenItem)) {
-      const cap = captureSudowoodo(hiddenItemsFound)
+      const cap = captureSudowoodo(user)
       if (cap) { return cap }
     } else if (kecleonArray().includes(hiddenItem)) {
-      const cap = captureKecleon(hiddenItemsFound)
+      const cap = captureKecleon(user)
       if (cap) { return cap }
     }
 
@@ -504,9 +504,9 @@ function captureMagnetTrainPass(quest: L.Requirements, hiddenItem: string, items
   }
 }
 
-function captureSudowoodo(hiddenItems: string[]): OptCapt | void {
+function captureSudowoodo(user: Users.Doc): OptCapt | void {
   // Sudowoodo & squirt bottle
-  if (!hiddenItems.includes(SQUIRTBOTTLE)) {
+  if (!hasItem(user, 'squirtbottle')) {
     // You do not have a squirt bottle
     return {
       species: Potw(P.Sudowoodo),
@@ -516,9 +516,9 @@ function captureSudowoodo(hiddenItems: string[]): OptCapt | void {
   }
 }
 
-function captureKecleon(hiddenItems: string[]): OptCapt | void {
+function captureKecleon(user: Users.Doc): OptCapt | void {
   // Kecleon & devon scope
-  if (!hiddenItems.includes(DEVONSCOPE)) {
+  if (!hasItem(user, 'devonscope')) {
     // You do not have a devon scope
     return {
       species: Potw(P.Kecleon),

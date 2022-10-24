@@ -14,10 +14,10 @@ import { datastore, get } from "./pokemon"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
-export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
+export const SQUIRTBOTTLE = 'SQUIRTBOTTLE'
 export const BERRYPOUCH = 'BERRYGLADTOMEETYOU'
 export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
-export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
+export const DEVONSCOPE = 'DEVONSCOPE'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
 export const SWARMS_UNLOCK = 'SWARM'
 export const OVALCHARM = 'OVALCHARM'
@@ -134,6 +134,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   title: 'Encountering a Weird Tree',
   hint: ['A weird tree stands in your way. Looks like it needs water.'],
   quest: L.Squirtbottle,
+  item: 'squirtbottle',
 }, {
   docId: BERRYPOUCH,
   badge: 'potw-item-berrypouch',
@@ -159,6 +160,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_GSC,
   hint: ['Can you identify the invisible force blocking your path?'],
   quest: L.Devonscope,
+  item: 'devonscope',
 }, {
   docId: OVALCHARM,
   badge: 'ovalcharm',
@@ -827,12 +829,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyManaphy',
-  badge: 'potw-490-shiny',
-  boss: Potw(P.Manaphy, {shiny: true, var: 1}),
-  title: 'Manaphy Raids',
+  dbKey: 'shinyDarkrai',
+  badge: 'potw-491-shiny',
+  boss: Potw(P.Darkrai, {shiny: true, var: 1}),
+  title: 'Darkrai Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a week of Manaphy raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a week of Darkrai raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
@@ -1358,6 +1360,8 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     'casteliacone',
     'shaloursable',
     'lumiosegalette',
+    'jubilifemuffin',
+    // 'bigmalasada', // TODO
   ]),
   hints: [{
     description: 'Collect all the food.',
