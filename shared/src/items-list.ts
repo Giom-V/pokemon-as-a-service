@@ -84,7 +84,8 @@ export interface Souvenir extends Item {
 }
 
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
-  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone' | 'zcrystal' | 'fossil'
+  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'fossil' | 'material' |
+  'megastone' | 'zcrystal'
 
 const HELD_TYPE_ITEM = (label: string, type: Type, buy = 12): Item => {
   return {
@@ -453,6 +454,12 @@ const ITEMS_TREASURE = {
     description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
     battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
   }),
+  pokeshidoll: {
+    label: 'Pokéshi Doll', category: 'treasure',
+    description: 'A piece of wood whittled down to resemble a Pokémon. People might be interested in buying it.',
+    buy: 0, sell: 6,
+    battle: false, daycare: false,
+  },
 }
 
 const ITEMS_HOLD = {
@@ -460,28 +467,28 @@ const ITEMS_HOLD = {
     label: `King's Rock`,
     category: 'hold',
     description: 'An item to be held by a Pokémon. It increases the odds of flinching.',
-    buy: 24, sell: 22,
+    buy: 24, sell: 21,
     battle: true, daycare: false,
   },
   metalcoat: {
     label: 'Metal Coat',
     category: 'hold',
     description: 'An item to be held by a Pokémon. It increases damage done by Steel-type attacks.',
-    buy: 24, sell: 22,
+    buy: 24, sell: 21,
     battle: true, daycare: false,
   },
   dragonscale: {
     label: 'Dragon Scale',
     category: 'hold',
     description: 'A scaly item that is enjoyed by certain Pokémon.',
-    buy: 48, sell: 44,
+    buy: 48, sell: 42,
     battle: false, daycare: false,
   },
   upgrade: {
     label: 'Upgrade',
     category: 'hold',
     description: 'A software update that is enjoyed by certain Pokémon.',
-    buy: 48, sell: 44,
+    buy: 48, sell: 42,
     battle: false, daycare: false,
   },
   deepseatooth: {
@@ -554,11 +561,11 @@ const ITEMS_HOLD = {
 const APRICORN = (color: string, scent: string): Berry => {
   return {
     label: `${color.substring(0, 1).toUpperCase()}${color.substring(1)} Apricorn`,
-    category: 'items',
+    category: 'material',
     description: `A ${color} Apricorn. It ${scent}.`,
     battle: false, daycare: false,
     buy: 0, sell: 4,
-    growTime: 96, yield: {min: 2, max: 4},
+    growTime: 96, yield: {min: 2, max: 5},
   }
 }
 
@@ -942,53 +949,9 @@ const ITEMS_OTHER = {
     description: 'A small kit including scissors and a beauty manual.',
     buy: 0, sell: 5, battle: false, daycare: false,
   },
-  apricorn: APRICORN('brown', 'smells old-fashioned'),
-  blacktumblestone: {
-    label: 'Black Tumblestone', category: 'items',
-    description: 'A black stone that can be used in crafting.',
-    buy: 0, sell: 3, battle: false, daycare: false,
-  },
-  bugwort: Placeholder({label: 'Bugwort'}),
-  cakelurebase: Placeholder({label: 'Cake-Lure Base'}),
-  candytruffle: Placeholder({label: 'Candy Truffle'}),
-  casterfern: Placeholder({label: 'Caster Fern'}),
-  direshroom: Placeholder({label: 'Direshroom'}),
-  doppelbonnets: Placeholder({label: 'Doppel Bonnets'}),
-  ironbarktongue: Placeholder({label: 'Iron Barktongue'}),
-  ironchunk: {
-    label: 'Iron Chunk', category: 'items',
-    description: 'A hunk of metal that can be bent and shaped to your will.',
-    buy: 0, sell: 3, battle: false, daycare: false,
-  },
-  kingsleaf: Placeholder({label: "King's Leef"}),
-  medicinalleek: Placeholder({label: 'Medicinial Leek'}),
-  pepupplant: Placeholder({label: 'Pep-Up Plant'}),
-  poppod: Placeholder({label: 'Pop Pod'}),
-  sandradish: Placeholder({label: 'Sand Radish'}),
-  skytumblestone: {
-    label: 'Sky Tumblestone', category: 'items',
-    description: 'A sky-blue stone that can be used in crafting.',
-    buy: 0, sell: 3, battle: false, daycare: false,
-  },
-  sootfootroot: Placeholder({label: 'Sootfoot Root'}),
-  swordcap: Placeholder({label: 'Swordcap'}),
-  tumblestone: {
-    label: 'Tumblestone', category: 'items',
-    description: 'A red stone that can be used in crafting.',
-    buy: 0, sell: 2, battle: false, daycare: false,
-  },
-  vivichoke: Placeholder({label: 'Vivichoke'}),
-  wood: Placeholder({label: 'Wood'}),
   blackaugurite: Placeholder({label: 'Black Augurite'}),
   linkingcord: Placeholder({label: 'Linking Cord'}),
   peatblock: Placeholder({label: 'Peat Block'}),
-  greenapricorn: APRICORN('green', 'has a mysterious, aromatic scent'),
-  redapricorn: APRICORN('red', 'assails your nostrils'),
-  blueapricorn: APRICORN('blue', 'smells a bit like grass'),
-  yellowapricorn: APRICORN('yellow', 'has an invigorating scent'),
-  pinkapricorn: APRICORN('pink', 'has a nice, sweet scent'),
-  blackapricorn: APRICORN('black', 'has a scent beyond one\'s experience'),
-  whiteapricorn: APRICORN('white', 'does not smell like anything'),
   abilitycapsule: {
     label: 'Ability Capsule', category: 'items',
     description: 'An item that brings out the ability of a certain Pokémon.',
@@ -1412,6 +1375,13 @@ const ITEMS_BATTLE = {
     label: 'Old Gateau',
     category: 'battle',
     description: 'A sticky candy from Sinnoh that will heal the status condition when held.',
+    buy: 4, sell: 2,
+    battle: true, daycare: false,
+  },
+  jubilifemuffin: {
+    label: 'Jubilife Muffin',
+    category: 'battle',
+    description: 'A baked good from Sinnoh that will heal the status condition when held.',
     buy: 4, sell: 2,
     battle: true, daycare: false,
   },
@@ -1845,6 +1815,24 @@ const ITEMS_BATTLE = {
     label: 'Protective Pads', category: 'battle',
     description: "Padded uniform for a Pokémon's safety. It prevents it from making direct contact during battle.",
     buy: 0, sell: 7,
+    battle: true, daycare: false,
+  },
+  choicedumpling: {
+    label: 'Choice Dumpling', category: 'battle',
+    description: 'A cooked dumpling that, when consumed at the start of battle, boosts a single move. The Pokémon takes more damage too.',
+    buy: 0, sell: 3,
+    battle: true, daycare: false,
+  },
+  swapsnack: {
+    label: 'Swap Snack', category: 'battle',
+    description: "A spicy snack which swaps a Pokémon's offensive and defensive stats.",
+    buy: 0, sell: 3,
+    battle: true, daycare: false,
+  },
+  twicespicedradish: {
+    label: 'Twice-Spiced Radish', category: 'battle',
+    description: 'A bitter root vegetable that will boost the power of moves in battle.',
+    buy: 0, sell: 3,
     battle: true, daycare: false,
   },
 }
@@ -2533,6 +2521,16 @@ const ITEMS_TRS = {
 }
 
 const ITEMS_KEY = {
+  squirtbottle: {
+    label: 'Squirtbottle', category: 'key',
+    description: 'A watering can shaped like a familiar Pokémon.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  devonscope: {
+    label: 'Devon Scope', category: 'key',
+    description: 'A high-tech lens from the Devon Corporation. It can see things invisible to the eye.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
   berrypouch: {
     label: 'Berry Pouch', category: 'key',
     description: 'A small bag to store berry seeds to plant.',
@@ -2819,6 +2817,117 @@ const ITEMS_KEY = {
   }
 }
 
+const ITEMS_MATERIALS = {
+  apricorn: APRICORN('brown', 'smells old-fashioned'),
+  greenapricorn: APRICORN('green', 'has a mysterious, aromatic scent'),
+  redapricorn: APRICORN('red', 'assails your nostrils'),
+  blueapricorn: APRICORN('blue', 'smells a bit like grass'),
+  yellowapricorn: APRICORN('yellow', 'has an invigorating scent'),
+  pinkapricorn: APRICORN('pink', 'has a nice, sweet scent'),
+  blackapricorn: APRICORN('black', 'has a scent beyond one\'s experience'),
+  whiteapricorn: APRICORN('white', 'does not smell like anything'),
+  blacktumblestone: {
+    label: 'Black Tumblestone', category: 'material',
+    description: 'A black stone that can be used in crafting.',
+    buy: 0, sell: 3, battle: false, daycare: false,
+  },
+  skytumblestone: {
+    label: 'Sky Tumblestone', category: 'items',
+    description: 'A sky-blue stone that can be used in crafting.',
+    buy: 0, sell: 3, battle: false, daycare: false,
+  },
+  tumblestone: {
+    label: 'Tumblestone', category: 'items',
+    description: 'A red stone that can be used in crafting.',
+    buy: 0, sell: 2, battle: false, daycare: false,
+  },
+  ironchunk: {
+    label: 'Iron Chunk', category: 'material',
+    description: 'A hunk of metal that can be bent and shaped to your will.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  cakelurebase: {
+    label: 'Cake-Lure Base', category: 'material',
+    description: 'A lump of dough with a slightly sweet taste. It is meant to be mixed with other items.',
+    buy: 2, sell: 1, battle: false, daycare: false,
+  },
+  sootfootroot: {
+    label: 'Sootfoot Root', category: 'material',
+    description: 'A dry tuber found growing around.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  heartygrains: {
+    label: 'Hearty Grains', category: 'material',
+    description: 'A few stalks of rice pulled from the ground.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  plumpbeans: {
+    label: 'Plump Beans', category: 'material',
+    description: 'A bean with a surprising amount of bitterness.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  dazzlinghoney: {
+    label: 'Dazzling Honey', category: 'material',
+    description: 'A honeycomb with a sweet taste and scent.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  casterfern: {
+    label: 'Caster Fern', category: 'materials',
+    description: 'A short shrub with large leaves.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  direshroom: {
+    label: 'Direshroom', category: 'materials',
+    description: 'A bulging orange mushroom which can be used in crafting.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  swordcap: {
+    label: 'Sword Cap', category: 'materials',
+    description: 'A red mushroom with many branches that tends to grow in rocky areas.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  candytruffle: {
+    label: 'Candy Truffle', category: 'materials',
+    description: 'A sweet treat which is used as the base in crafting some items.',
+    buy: 0, sell: 1, battle: false, daycare: false, 
+  },
+  springymushroom: {
+    label: 'Springy Mushroom', category: 'materials',
+    description: 'A mushroom that is very squishy.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  sandradish: {
+    label: 'Sand Radish', category: 'materials',
+    description: 'A mushroom that is very squishy.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  crunchysalt: {
+    label: 'Crunchy Salt', category: 'materials',
+    description: 'Large blocks of salt that have a pinkish hue.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  kingsleaf: {
+    label: "King's Leaf", category: 'materials',
+    description: 'A bold and beautiful yellow flower.',
+    buy: 0, sell: 2, battle: false, daycare: false,
+  },
+  wood: {
+    label: "Wood", category: 'materials',
+    description: 'A dry log that was once a tree. You can craft with it.',
+    buy: 0, sell: 1, battle: false, daycare: false,
+  },
+  // These items exist in PLA but craft to items that aren't useful.
+  // See https://serebii.net/legendsarceus/crafting.shtml
+  // So it seems unreasonable to include them here.
+  bugwort: Placeholder({label: 'Bugwort'}),
+  doppelbonnets: Placeholder({label: 'Doppel Bonnets'}),
+  ironbarktongue: Placeholder({label: 'Iron Barktongue'}),
+  medicinalleek: Placeholder({label: 'Medicinial Leek'}),
+  pepupplant: Placeholder({label: 'Pep-Up Plant'}),
+  poppod: Placeholder({label: 'Pop Pod'}),
+  vivichoke: Placeholder({label: 'Vivichoke'}),
+}
+
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
   const pkmn = get(badge)!
   return {
@@ -2972,6 +3081,7 @@ export const ITEMS = {
   ...ITEMS_TMS,
   ...ITEMS_TRS,
   ...ITEMS_KEY,
+  ...ITEMS_MATERIALS,
   ...ITEMS_MEGA,
   ...ITEMS_ZCRYSTAL,
   ...ITEMS_FOSSILS,
@@ -3209,7 +3319,7 @@ export const BAZAAR = {
     currency: 'pokeball',
     items: [{
       name: 'silverpowder',
-      rate: 13
+      rate: 12
     }, {
       name: 'competitionball',
       rate: 4
@@ -3332,25 +3442,25 @@ export const BAZAAR = {
     maxItems: 3,
     items: [{
       name: 'rockincense',
-      rate: 20,
+      rate: 15,
     }, {
       name: 'oddincense',
-      rate: 20,
+      rate: 15,
     }, {
       name: 'fullincense',
-      rate: 20,
+      rate: 15,
     }, {
       name: 'roseincense',
-      rate: 20,
+      rate: 15,
     }, {
       name: 'pureincense',
-      rate: 20,
+      rate: 15,
     }, {
       name: 'luckincense',
-      rate: 20,
+      rate: 15,
     }, {
       name: 'waveincense',
-      rate: 20,
+      rate: 15,
     }]
   }),
   platinumTreasureHunter: assert<Bazaar>({
@@ -3665,6 +3775,70 @@ export const BAZAAR = {
     }, {
       name: 'trimkabuki',
       rate: 5,
+    }]
+  }),
+  battleTower: assert<Bazaar>({
+    name: 'Battle Tower Shop',
+    isOpen: (date) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 9am - 7pm
+      if (hours >= 9) {
+        return BAZAAR_OPEN
+      }
+      if (hours <= 19) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'heartscale',
+    items: [{
+      name: 'airballoon',
+      rate: 2,
+    }, {
+      name: 'bindingband',
+      rate: 2,
+    }, {
+      name: 'protectivepads',
+      rate: 3,
+    }, {
+      name: 'safetygoggles',
+      rate: 3,
+    }, {
+      name: 'weaknesspolicy',
+      rate: 3,
+    }, {
+      name: 'assaultvest',
+      rate: 3,
+    }, {
+      name: 'abilitycapsule',
+      rate: 4,
+    }]
+  }),
+  michaels: assert<Bazaar>({
+    name: 'Craft Bazaar',
+    isOpen: (date) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 10am - 4pm
+      if (hours >= 10) {
+        return BAZAAR_OPEN
+      }
+      if (hours <= 16) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'cakelurebase',
+      rate: 2,
+    }, {
+      name: 'candytruffle',
+      rate: 2,
+    }, {
+      name: 'ironchunk',
+      rate: 2,
     }]
   }),
   // aetherfoundation: assert<Bazaar>({

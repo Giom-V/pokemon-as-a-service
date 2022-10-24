@@ -819,6 +819,9 @@ export const Inventory: Inventory = {
   lavacookie: {
     onTurnEnd: removeStatus('ate a Lava Cookie. It recovered.'),
   },
+  jubilifemuffin: {
+    onTurnEnd: removeStatus(`ate a Jubilife Muffin. It recovered.`),
+  },
   oldgateau: {
     onTurnEnd: removeStatus(`ate an Old Gateau. It recovered.`),
   },
@@ -1739,6 +1742,44 @@ export const Inventory: Inventory = {
   },
   // Actually terrains are always set, so this doesn't do anything...
   terrainextender: {},
+  /*choicedumpling: {
+    onBattleStart: (caster) => {
+      if (caster.movepool.length > 1) {
+        caster.movepool.splice(1, caster.movepool.length - 1)
+        caster.attack *= 1.5
+        caster.spAttack *= 1.5
+        caster.defense *= 0.67
+        caster.spDefense *= 0.67
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        return new Log().add(`${caster.species} consumed the Choice Dumpling.`)
+      }
+      return new Log()
+      // It would not be fair to boost attack if there was only one usable move
+    },
+  },
+  swapsnack: {
+    onBattleStart: (caster) => {
+      const {attack, defense, spAttack, spDefense} = caster
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.attack = defense
+      caster.defense = attack
+      caster.spAttack = spDefense
+      caster.spDefense = spAttack
+      return new Log(`${caster.species} consumed the Swap Snack. Its offensive and defensive stats swapped.`)
+    },
+  },
+  twicespicedradish: {
+    onBattleStart: (caster) => {
+      const {attack, defense, spAttack, spDefense} = caster
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.attack *= 1.5
+      caster.spAttack *= 1.5
+      return new Log(`${caster.species} consumed the Twice-Spiced Radish. It adopted a hard-hitting stance.`)
+    },
+  },*/
   zbuginium: simpleZCrystal('Bug'),
   zdarkinium: simpleZCrystal('Dark'),
   zdragonium: simpleZCrystal('Dragon'),

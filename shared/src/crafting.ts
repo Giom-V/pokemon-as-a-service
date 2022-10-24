@@ -374,6 +374,119 @@ export const Recipes = {
       }]
     }
   }),
+  oldgateau: assert<Recipe>({
+    input: {
+      plumpbeans: 1,
+      dazzlinghoney: 1,
+      sootfootroot: 1,
+      cakelurebase: 1,
+    },
+    output: 'oldgateau',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+        msg: 'Obtain the DPPt Catching Charm'
+      }]
+    }
+  }),
+  jubilifemuffin: assert<Recipe>({
+    input: {
+      heartygrains: 2,
+      hopo: 2,
+      razz: 1,
+      cakelurebase: 1,
+    },
+    output: 'jubilifemuffin',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+        msg: 'Obtain the DPPt Catching Charm'
+      }]
+    }
+  }),
+  starpiece: assert<Recipe>({
+    input: {
+      stardust: 1,
+      blueshard: 3,
+      redshard: 3,
+      greenshard: 3,
+    },
+    output: 'starpiece',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+        msg: 'Obtain the DPPt Catching Charm'
+      }]
+    }
+  }),
+  // TODO
+  choicedumpling: assert<Recipe>({
+    input: {
+      casterfern: 3,
+      direshroom: 1,
+      swordcap: 1,
+      heartygrains: 2,
+    },
+    output: 'choicedumpling',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+        msg: 'Obtain the DPPt Catching Charm'
+      }, {
+        completed: () => false,
+        msg: 'Not ready yet'
+      }]
+    }
+  }),
+  swapsnack: assert<Recipe>({
+    input: {
+      candytruffle: 1,
+      sootfootroot: 1,
+      springymushroom: 1,
+      hopo: 1,
+    },
+    output: 'swapsnack',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+        msg: 'Obtain the DPPt Catching Charm'
+      }, {
+        completed: () => false,
+        msg: 'Not ready yet'
+      }]
+    }
+  }),
+  twicespicedradish: assert<Recipe>({
+    input: {
+      sandradish: 1,
+      crunchysalt: 1,
+      plumpbeans: 1,
+      kingsleaf: 1,
+    },
+    output: 'twicespicedradish',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+        msg: 'Obtain the DPPt Catching Charm'
+      }, {
+        completed: () => false,
+        msg: 'Not ready yet'
+      }]
+    }
+  }),
+  pokeshidoll: assert<Recipe>({
+    input: {
+      wood: 3,
+    },
+    output: 'pokeshidoll',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+        msg: 'Obtain the DPPt Catching Charm'
+      }]
+    }
+  }),
+  // TODO Cooked items & Dolly
 }
 
 export type RecipeId = keyof typeof Recipes
