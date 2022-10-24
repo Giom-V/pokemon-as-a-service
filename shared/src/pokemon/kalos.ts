@@ -303,7 +303,8 @@ export const kalosBuilder = {
       'Taunt', 'Roost', 
     ],
     novelMoves: [[],
-      ['Flame Charge', 'Tailwind']
+      ['Flame Charge', 'Tailwind'],
+      ['Acrobatics', 'Quick Attack', 'Work Up'],
     ],
   }),
   'potw-662': ensurePkmnBuilder({
@@ -322,7 +323,8 @@ export const kalosBuilder = {
       'Work Up', 'Confide', 'Taunt', 'Roost', 
     ],
     novelMoves: [[],
-      ['Steel Wing', 'Tailwind']
+      ['Steel Wing', 'Tailwind'],
+      ['Acrobatics', 'Quick Attack', 'Swords Dance'],
     ],
   }),
   'potw-663': ensurePkmnBuilder({
@@ -341,7 +343,8 @@ export const kalosBuilder = {
       'Work Up', 'Confide', 'Taunt', 'Roost', 
     ],
     novelMoves: [[],
-      ['Flame Charge', 'Tailwind']
+      ['Flame Charge', 'Tailwind'],
+      ['Acrobatics', 'Quick Attack', 'Swords Dance'],
     ],
   }),
   'potw-664': ensurePkmnBuilder({
@@ -580,6 +583,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Vital Throw', 'Crunch', 'Work Up'],
+      ['Storm Throw', 'Bulk Up'],
     ],
   }),
   'potw-675': ensurePkmnBuilder({
@@ -601,7 +605,8 @@ export const kalosBuilder = {
       'Work Up', 'Confide', 'Taunt', 'Laser Focus', 
     ],
     novelMoves: [[],
-      ['Hammer Arm', 'Thunder Punch', 'Taunt']
+      ['Hammer Arm', 'Thunder Punch', 'Taunt'],
+      ['Darkest Lariat', 'Bullet Punch', 'Bulk Up'],
     ],
   }),
   'potw-676': ensurePkmnBuilder({

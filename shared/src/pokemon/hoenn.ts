@@ -2003,7 +2003,7 @@ export const hoennBuilder = {
   }),
   'potw-326': ensurePkmnBuilder({
     species: 'Grumpig',
-    type1: 'Psychic', release: 'greatball',  tiers: ['Traditional', 'Emerald Cup', 'Plasma Cup'],
+    type1: 'Psychic', release: 'greatball',  tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'],
     pokedex: `GRUMPIG uses the black pearls on its body to amplify its psychic power waves for gaining total control over its foe. When this POKéMON uses its special power, its snorting breath grows labored.`,
     eggBase: 'potw-325', eggGroup: 'Field',
     hp: 80, attack: 45, defense: 65, spAttack: 90, spDefense: 110, speed: 80,
@@ -2247,7 +2247,7 @@ export const hoennBuilder = {
   'potw-335': ensurePkmnBuilder({
     species: 'Zangoose',
     type1: 'Normal',
-    tiers: ['Traditional', 'Emerald Cup', 'Plasma Cup'],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'],
     pokedex: `Memories of battling its arch-rival SEVIPER are etched into every cell of ZANGOOSE's body. This POKéMON adroitly dodges attacks with incredible agility.`,
     eggBase: 'potw-335', eggGroup: 'Field',
     hp: 75, attack: 115, defense: 60, spAttack: 60, spDefense: 60, speed: 90,

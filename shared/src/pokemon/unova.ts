@@ -461,7 +461,7 @@ export const unovaBuilder = {
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
       ['Solar Beam', 'Sunny Day'],
       ['Throat Chop', 'Recycle'],
-      ['Disarming Voice', 'Recycle'],
+      ['Disarming Voice', 'Tickle'],
     ],
   }),
   'potw-514': ensurePkmnBuilder({
@@ -484,7 +484,7 @@ export const unovaBuilder = {
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
       ['Solar Beam', 'Sunny Day'],
       ['Throat Chop', 'Recycle'],
-      ['Heat Wave', 'Rock Slide', 'Disarming Voice', 'Recycle'],
+      ['Heat Wave', 'Rock Slide', 'Disarming Voice', 'Tickle'],
     ],
   }),
   'potw-515': ensurePkmnBuilder({
@@ -507,7 +507,7 @@ export const unovaBuilder = {
       ['Brine', 'Hidden Power', 'Nasty Plot'],
       ['Ice Beam', 'Mud Sport'],
       ['Throat Chop', 'Recycle'],
-      ['Disarming Voice', 'Recycle'],
+      ['Disarming Voice', 'Tickle'],
     ],
   }),
   'potw-516': ensurePkmnBuilder({
@@ -531,7 +531,7 @@ export const unovaBuilder = {
       ['Hydro Pump', 'Hidden Power', 'Nasty Plot'],
       ['Ice Beam', 'Mud Sport'],
       ['Throat Chop', 'Recycle'],
-      ['Surf', 'Rock Slide', 'Disarming Voice', 'Recycle'],
+      ['Surf', 'Rock Slide', 'Disarming Voice', 'Tickle'],
     ],
   }),
   'potw-517': ensurePkmnBuilder({

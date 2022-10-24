@@ -1454,6 +1454,19 @@ const bosses = [
     Potw(P.Togekiss, {var:2}),
     Potw(P.Toxicroak, {var:2}),
     Potw(P.Dedenne, {var:2}),
+    Potw(P.Zoroark, {var:2}),
+    Potw(P.Scrafty, {var:2}),
+    Potw(P.Hydreigon, {var:4}),
+    Potw(P.Pangoro, {var:2}),
+    Potw(P.Rotom, {var:1}),
+    Potw(P.Beedrill, {var:2}),
+    Potw(P.Tentacruel, {var:3}),
+    Potw(P.Krookodile, {var:4}),
+    Potw(P.Weezing, {var:3}),
+    Potw(P.Talonflame, {var:2}),
+    Potw(P.Luxray, {var:1}),
+    Potw(P.Victreebel, {var:2}),
+    Potw(P.Honchkrow, {var:3}),
   ]
 ]
 
@@ -1505,6 +1518,26 @@ if (pid === 'never') {
           console.log(`${bstr} - ${db.species} (${db.type1}/${db.type2})`)
         }
       }
+    }
+  }
+} else if (pid === 'frequency') {
+  const freq = process.argv[3]
+  const map = {}
+  for (const month of bosses) {
+    for (const boss of month) {
+      const match = new TeamsBadge(boss)
+      const s = match.toSimple()
+      if (map[s]) {
+        map[s]++
+      } else {
+        map[s] = 1
+      }
+    }
+  }
+  for (const [key, value] of Object.entries(map)) {
+    if (value <= freq) {
+      const match = new TeamsBadge(key)
+      console.log(match.toLabel(), key, value)
     }
   }
 } else if (pid) {

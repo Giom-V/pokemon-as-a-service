@@ -2941,7 +2941,10 @@ export const sinnohBuilder = {
       'Rain Dance', 'Haze', 'Quick Attack', 'Embargo', 'Knock Off', 
       'Substitute', 'Wonder Room', 'Endure', 'Confide', 'Flash', 
       'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Sludge Bomb', 'Psychic'],
+    ],
   }),
   'potw-492': ensurePkmnBuilder({
     species: 'Shaymin',
