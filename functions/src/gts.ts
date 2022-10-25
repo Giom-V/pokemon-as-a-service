@@ -683,6 +683,36 @@ async function invalidateVeryStaleTrades() {
   return staleGtsDocs.docs.length
 }
 
+async function generateLeaderboard() {
+  const now = Date.now()
+  const pruneDateFar = new Date(now - 1000 * 60 * 60 * 24 * 14) // 14 days
+  const successGtsDocs = await db.collection('gts')
+    .where('timestampInitiated', '>', pruneDateFar)
+    .where('stale', '==', false)
+    .where('completed', '==', true)
+    .get()
+  const simplePokemonTrades = {}
+  const canonicalTrades = {}
+  for (const doc of successGtsDocs.docs) {
+    const {lookingForId} = doc.data()
+    const simple = new Badge(lookingForId).toSimple()
+    if (simplePokemonTrades[simple]) {
+      simplePokemonTrades[simple]++
+    } else {
+      simplePokemonTrades[simple] = 1
+    }
+    if (canonicalTrades[lookingForId]) {
+      canonicalTrades[lookingForId]++
+    } else {
+      canonicalTrades[lookingForId] = 1
+    }
+  }
+  await db.collection('gts').doc('leaderboard').set({
+    simplePokemonTrades,
+    canonicalTrades,
+  })
+}
+
 /**
  * Run every twenty-three hours.
  */
@@ -690,6 +720,7 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */23 * * *').on
   let stale = await invalidateUncompletedTrades()
   stale += await invalidateVeryStaleTrades()
   await cacheRebuild()
+  await generateLeaderboard()
   return `Pruned old GTS entries (${stale})`
 })
 
