@@ -52,3 +52,26 @@ sprite-item {
 .section {
   margin-bottom: 36px;
 }
+
+.cart {
+  position: fixed;
+  bottom: 20px;
+  height: 100px;
+  width: 60%;
+  min-width: 200px;
+  left: 20%;
+  right: 20%;
+  z-index: 100;
+}
+
+.cart li {
+  display: inline-block;
+}
+
+.cart sprite-item {
+  vertical-align: middle;
+}
+
+.cart button {
+  margin-left: 24px;
+}

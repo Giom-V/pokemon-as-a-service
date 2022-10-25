@@ -1,18 +1,26 @@
-import { ElementRef } from '@angular/core';
+import { ElementRef, OnDestroy } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatTabChangeEvent } from '@angular/material/tabs';
+import { FirebaseService } from 'src/app/service/firebase.service';
 import { MartButtonComponent } from 'src/app/ui/mart-button/mart-button.component';
-import { Category, ITEMS, ItemId } from '../../../../../shared/src/items-list';
+import asLiterals from '../../../../../shared/src/as-literals';
+import { Category, ITEMS, ItemId, Item } from '../../../../../shared/src/items-list';
+import { Users } from '../../../../../shared/src/server-types';
 
 interface Mart {
   [category: string]: string[]
 }
+
+const martModes = asLiterals(['buy', 'sell', 'toss'])
+
+type MartMode = keyof {[K in (typeof martModes)[number]]: string}
 
 @Component({
   selector: 'app-page-mart',
   templateUrl: './page-mart.component.html',
   styleUrls: ['./page-mart.component.css']
 })
-export class PageMartComponent {
+export class PageMartComponent implements OnInit, OnDestroy {
   @ViewChild('buybtn') buyBtn?: MartButtonComponent
   @ViewChild('buytxt') buyTxt?: ElementRef<HTMLSpanElement>
   @ViewChild('sellbtn') sellBtn?: MartButtonComponent
@@ -27,19 +35,72 @@ export class PageMartComponent {
     berry: 'Berries',
     fertilizer: 'Fertilizers',
     battle: 'Battle Items',
+    material: 'Crafting Materials',
     tms: 'TMs',
     trs: 'TRs',
     treasure: 'Treasure',
+    zcrystal: 'Z-Crystals',
+    megastone: 'Mega Stones',
+    fossil: 'Fossils',
+    key: 'Key Items',
   }
   buyCategories: Category[] = [
     'balls', 'items', 'hold', 'berry', 'fertilizer', 'battle', 'tms', 'trs',
+    'material',
   ]
   sellCategories: Category[] = [
     'balls', 'items', 'hold', 'berry', 'fertilizer', 'battle', 'tms', 'trs',
-    'treasure', 'megastone',
+    'material', 'treasure', 'megastone', 'zcrystal',
   ]
 
-  constructor() {
+  flagMart3 = false
+  martMode: MartMode = 'buy'
+  user: Users.Doc
+  inQuantityMode = false
+  selectedItem: string
+  selectedItemDb: Item
+  cartQuantity: number = 1
+  firebaseListener: any
+  batch: {
+    type: string
+    count: number
+    toss?: boolean
+  }[] = []
+  toss: Mart = {}
+  tossCategories: Category[] = [
+    'balls', 'items',
+    /*'hold', 'berry', 'fertilizer',*/'battle',
+    /* 'tms', 'trs', 'material',*/
+    'treasure',
+    /* 'megastone', 'zcrystal', */ 'fossil', 'key',
+  ]
+
+  get buyPrice() {
+    if (!this.batch.length) return 0
+    return this.batch
+      .map(b => ITEMS[b.type].buy * b.count)
+      .reduce((p, c) => p + c)
+  }
+
+  get buyEnabled() {
+    return this.buyPrice <= this.user.items.pokeball
+  }
+
+  get sellPrice() {
+    if (!this.batch.length) return 0
+    return this.batch
+      .map(b => ITEMS[b.type].sell * b.count)
+      .reduce((p, c) => p + c)
+  }
+
+  get sellEnabled() {
+    for (const b of this.batch) {
+      if (b.count > this.user.items[b.type]) return false
+    }
+    return true
+  }
+
+  constructor(private firebase: FirebaseService) {
     for (const [key, value] of Object.entries(ITEMS)) {
       const {category, buy, sell} = value
       if (buy > 0) {
@@ -56,7 +117,27 @@ export class PageMartComponent {
           this.sell[category] = [key]
         }
       }
+      if (sell === 0) {
+        if (this.toss[category]) {
+          this.toss[category].push(key)
+        } else {
+          this.toss[category] = [key]
+        }
+      }
     }
+  }
+
+  ngOnInit(): void {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
+      if (user) {
+        this.user = user
+        this.flagMart3 = user.settings.flagMart3 as boolean
+      }
+    })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   hover(i: ItemId | string, mode: 'buy' | 'sell') {
@@ -76,5 +157,36 @@ export class PageMartComponent {
       this.sellBtn!.item = i
       this.sellBtn!.update()
     }
+  }
+
+  switchMartMode(event: MatTabChangeEvent) {
+    const {index} = event
+    this.martMode = martModes[index] 
+  }
+
+  openQuantity(item: string) {
+    this.inQuantityMode = true
+    this.selectedItem = item
+    this.selectedItemDb = ITEMS[item]
+  }
+
+  addToCart() {
+    // Actually add item to a cart
+    this.batch.push({
+      type: this.selectedItem,
+      count: this.cartQuantity,
+    })
+    this.cancelAddToCart()
+  }
+
+  cancelAddToCart() {
+    // Reset
+    this.inQuantityMode = false
+    this.selectedItem = undefined
+    this.cartQuantity = 1
+  }
+
+  cartRemove(index: number) {
+    this.batch.splice(index, 1)
   }
 }
