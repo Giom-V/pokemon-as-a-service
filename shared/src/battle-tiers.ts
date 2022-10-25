@@ -4,23 +4,24 @@ import * as Prizes from './prizes'
 export type Tier =
   'Traditional' |
   'Red Cup' |
+  // 'Crystal Cup' |
   'Emerald Cup' |
   'Platinum Cup' |
   'Plasma Cup' |
   'Kalos Cup' |
   'Tiny Cup' |
   'Sky Cup' |
+  // 'Ultra Cup' |
   'Arceus Cup' |
   'Beginners Cup'
 
 export interface Rules {
   /**
-   * Number of Pokémon that ea ch side must select.
+   * Number of Pokémon that each side must select.
    */
   slots: number
   /**
    * Number of Pokémon on the field at one time. Used for AOE calculations.
-   * (AOE is not available yet, so this field doesn't matter right now.)
    */
   fieldSize: number
   /**
@@ -153,6 +154,31 @@ const RedCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TMS_RB, ...Prizes.TRS_RB,
     ...Prizes.TREASURE_RARE],
 }]
+
+const CrystalCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'tinymushroom', 'stardust'],
+}, {
+  wins: 6,
+  items: [...Prizes.TYPE_ITEMS],
+}, {
+  wins: 24,
+  items: [...Prizes.TYPE_ITEMS, ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(1),
+  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS, ...Prizes.TRS_GS],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS, ...Prizes.TRS_GS,
+    ...Prizes.TREASURE_RARE],
+}]
+
 
 const EmeraldCupPrizeList: PrizeList = [{
   wins: -1,
@@ -287,7 +313,7 @@ const UltraCupPrizeList: PrizeList = [{
 }, {
   wins: Prizes.winTier(1),
   items: ['ultraball', ...Prizes.TREASURE, 'strangesouvenir'],
-}, {
+}, /*{
   wins: Prizes.winTier(2),
   items: [...Prizes.TREASURE, 'strangesouvenir', ...Prizes.TMS_SM],
 }, {
@@ -304,7 +330,7 @@ const UltraCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_SM, ...Prizes.TRS_SM,
     ...Prizes.TYPE_SM_ITEMS, ...Prizes.Z_CRYSTALS, ...Prizes.MEMORIES],
-}]
+}*/]
 
 const ArceusCupPrizeList: PrizeList = [{
   wins: -1,
@@ -403,6 +429,17 @@ const RedCup: BattleTier = {
   prizes: RedCupPrizeList
 }
 
+const CrystalCup: BattleTier = {
+  label: 'Crystal Cup',
+  rules: {
+    fieldSize: 1,
+    slots: 1,
+    mega: false, zmoves: false,
+    maxWins: 0,
+  },
+  prizes: CrystalCupPrizeList
+}
+
 const EmeraldCup: BattleTier = {
   label: 'Emerald Cup',
   rules: {
@@ -459,6 +496,17 @@ const SkyCup: BattleTier = {
   prizes: KalosCupPrizeList,
 }
 
+const UltraCup: BattleTier = {
+  label: 'Ultra Cup',
+  rules: {
+    fieldSize: 2,
+    slots: 2,
+    mega: false, zmoves: true,
+    maxWins: 0,
+  },
+  prizes: UltraCupPrizeList,
+}
+
 const ArceusCup: BattleTier = {
   label: 'Arceus Cup',
   rules: {
@@ -500,6 +548,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Plasma Cup': PlasmaCup,
   'Kalos Cup': KalosCup,
   'Sky Cup': SkyCup,
+  // 'Ultra Cup': UltraCup,
   'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,
