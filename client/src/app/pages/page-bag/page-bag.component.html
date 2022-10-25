@@ -102,7 +102,7 @@
 <collapsible-card>
   <span title>Treasure</span>
   <i>Rare items that can go for a high price at the
-    <a href='/items/mart'>Mart</a>
+    <a href='/items/mart'>Mart</a>.
   </i>
   <div *ngFor="let item of bag.treasure">
     <sprite-item item="{{item.key}}"></sprite-item>
@@ -111,6 +111,21 @@
       <strong>{{item.label}}</strong> -
       {{item.description}}
     </small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Crafting Materials</span>
+  <i>Items that may be useful in 
+    <a href='/items/craft'>crafting</a> other items.
+  </i>
+  <div *ngFor="let item of bag.material">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <small>
+    <strong>{{item.label}}</strong> -
+    {{item.description}}
+  </small>
   </div>
 </collapsible-card>
 

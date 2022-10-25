@@ -28,3 +28,8 @@ collapsible-card i {
 sprite-item {
   vertical-align: bottom;
 }
+
+sprite-evolution {
+  text-align: center;
+  display: block;
+}
