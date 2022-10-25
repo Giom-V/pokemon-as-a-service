@@ -114,7 +114,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
   filterTmList() {
     window.requestAnimationFrame(() => {
       this.filterTms = this.tms.filter(tm =>
-        tm.key.includes(this.tmFilter)
+        tm.key.toLowerCase().includes(this.tmFilter.toLowerCase())
       )
     })
   }
