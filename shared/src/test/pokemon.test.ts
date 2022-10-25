@@ -33,6 +33,11 @@ test('Get default Pokémon if form', t => {
   t.is(castformRain.type1, 'Water')
 })
 
+test('Gender lookup', t => {
+  const kirlia = Pkmn.get('potw-281-male-shiny-var1')!
+  t.is(kirlia!.key, 'potw-281-male', 'Male Kirlia is a canonical datastore entry')
+})
+
 test('Replace moves in variant', t => {
   const murkrow = Pkmn.get(P.Murkrow)!
   t.deepEqual(murkrow.move, ['Foul Play', 'Wing Attack'])

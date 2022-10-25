@@ -61,15 +61,19 @@ export const get = (id: string): (GottenPokemon | undefined) => {
   id = id.replace(/-var\d/, '') // Remove variant in ID
   const simpleId = badge.toSimple()
   const lookupId = `${simpleId}-${badge.form}`
+  const genderId = `${simpleId}-${badge.gender}`
   const baseDoc = ((): (GottenPokemon)|undefined => {
     if (!(id in datastore)) {
-      if (!(lookupId in datastore)) {
-        if (!(simpleId in datastore)) {
-          return undefined
+      if (!(genderId in datastore)) {
+        if (!(lookupId in datastore)) {
+          if (!(simpleId in datastore)) {
+            return undefined
+          }
+          return {...datastore[simpleId], key: simpleId as BadgeId}
         }
-        return {...datastore[simpleId], key: simpleId as BadgeId}
+        return {...datastore[lookupId], key: lookupId as BadgeId}
       }
-      return {...datastore[lookupId], key: lookupId as BadgeId}
+      return {...datastore[genderId], key: genderId as BadgeId}
     }
     return {...datastore[id], key: id as BadgeId}
   })()
