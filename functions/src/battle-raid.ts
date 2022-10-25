@@ -472,6 +472,20 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             timestampLastUpdated: FieldValue.serverTimestamp()
           })
 
+          if (raidBattleSettings[raid.rating].maxMembers === playerList.length && raid.isPublic) {
+            // Re-add if necessary
+            const publicDoc = await db.collection('raids').doc('_public').get()
+            const {list} = publicDoc.data() as {list: any[]}
+            if (!list.filter(entry => entry.id === raidId).length) {
+              list.unshift({
+                boss: raid.boss,
+                id: raidId,
+                rating: raid.rating
+              })
+              await publicDoc.ref.set({list})
+            }
+          }
+
           if (raid.players![userId]) {
             return 'ok'
           } else {
@@ -543,6 +557,16 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             playerList: Object.keys(raid.players!),
             timestampLastUpdated: FieldValue.serverTimestamp()
           })
+          if (raidBattleSettings[raid.rating].maxMembers === Object.keys(raid.players!).length && raid.isPublic) {
+            // Remove
+            const publicDoc = await db.collection('raids').doc('_public').get()
+            const {list} = publicDoc.data() as {list: any[]}
+            const listIndex = list.findIndex(entry => entry.id === raidId)
+            if (listIndex > -1) {
+              list.splice(listIndex, 1)
+              await publicDoc.ref.set({list})
+            } 
+          }
 
           return raid.players![userId]
         }
