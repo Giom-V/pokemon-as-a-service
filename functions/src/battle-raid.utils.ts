@@ -50,8 +50,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[1],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 8
-      opponent.currentHp *= 8
+      opponent.totalHp *= 7
+      opponent.currentHp *= 7
       opponent.attack *= 3.25
       opponent.spAttack *= 3.25
       opponent.defense *= 4
@@ -579,8 +579,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[10],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 6.5
-      opponent.currentHp *= 6.5
+      opponent.totalHp *= 6
+      opponent.currentHp *= 6
       opponent.attack *= 3
       opponent.spAttack *= 3
       opponent.defense *= 2
