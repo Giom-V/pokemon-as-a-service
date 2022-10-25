@@ -131,6 +131,15 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       .join(',')
   }
 
+  get souvenirClass() {
+    if (!this.user) return ''
+    if (!this.user.lastLocations) return ''
+    if (this.user.lastLocations.includes(this.user.location)) {
+      return 'disabled'
+    }
+    return ''
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,

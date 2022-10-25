@@ -42,6 +42,10 @@ div.pokeball {
   display: inline-block;
 }
 
+.disabled {
+  filter: contrast(0);
+}
+
 button sprite-item {
   vertical-align: middle;
 }
