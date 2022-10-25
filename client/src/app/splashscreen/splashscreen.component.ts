@@ -38,6 +38,7 @@ const tips = [
   'Finding souvenirs being held by a caught Pokémon? Try traveling around to find the next.',
   'Are you in the Pokémon Misc chat? That is a good way to meet other trainers.',
   'Crafting PokéBlocks? Pikachu love them.',
+  'Souvenir collections will grow dim when catching many Pokémon in one location. Keep traveling to enable them again.',
   /*
   'Minior can be caught in hard shells. Once the Shells are Smashed, you may find something inside.',
   'Minior can be in a rainbow assortment of cores. When you want them to Shield Up, try ensuring their Defense is Iron-clad.',
@@ -57,7 +58,7 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.30'
+  appVersion: string = 'v2.6.31'
   needLogin: boolean = false
   selectedTip: string = '...'
 
