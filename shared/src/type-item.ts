@@ -89,6 +89,7 @@ export type BattleItemId =
   'ragecandybar' |
   'lavacookie' |
   'oldgateau' |
+  'jubilifemuffin' |
   'casteliacone' |
   'shaloursable' |
   'lumiosegalette' |
@@ -201,6 +202,9 @@ export type BattleItemId =
   'bottlecapspe' |
   'bottlecapgold' |
   'protectivepads' |
+  'choicedumpling' |
+  'swapsnack' |
+  'twicespicedradish' |
   'redorb' |
   'blueorb' |
   'venusaurite' |

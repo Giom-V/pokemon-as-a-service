@@ -1742,7 +1742,7 @@ export const Inventory: Inventory = {
   },
   // Actually terrains are always set, so this doesn't do anything...
   terrainextender: {},
-  /*choicedumpling: {
+  choicedumpling: {
     onBattleStart: (caster) => {
       if (caster.movepool.length > 1) {
         caster.movepool.splice(1, caster.movepool.length - 1)
@@ -1767,19 +1767,18 @@ export const Inventory: Inventory = {
       caster.defense = attack
       caster.spAttack = spDefense
       caster.spDefense = spAttack
-      return new Log(`${caster.species} consumed the Swap Snack. Its offensive and defensive stats swapped.`)
+      return new Log().add(`${caster.species} consumed the Swap Snack. Its offensive and defensive stats swapped.`)
     },
   },
   twicespicedradish: {
     onBattleStart: (caster) => {
-      const {attack, defense, spAttack, spDefense} = caster
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.attack *= 1.5
       caster.spAttack *= 1.5
-      return new Log(`${caster.species} consumed the Twice-Spiced Radish. It adopted a hard-hitting stance.`)
+      return new Log().add(`${caster.species} consumed the Twice-Spiced Radish. It adopted a hard-hitting stance.`)
     },
-  },*/
+  },
   zbuginium: simpleZCrystal('Bug'),
   zdarkinium: simpleZCrystal('Dark'),
   zdragonium: simpleZCrystal('Dragon'),

@@ -457,7 +457,7 @@ const ITEMS_TREASURE = {
   pokeshidoll: {
     label: 'Pokéshi Doll', category: 'treasure',
     description: 'A piece of wood whittled down to resemble a Pokémon. People might be interested in buying it.',
-    buy: 0, sell: 6,
+    buy: 0, sell: 8,
     battle: false, daycare: false,
   },
 }
