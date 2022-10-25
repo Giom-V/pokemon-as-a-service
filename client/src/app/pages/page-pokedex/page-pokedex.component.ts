@@ -13,6 +13,7 @@ import { CATCH_CHARM_BW, CATCH_CHARM_GSC, CATCH_CHARM_RBY, KEY_ITEM_QUESTS, LEGE
 import { ITEMS, BerryId, ItemId } from '../../../../../shared/src/items-list';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { CATCH_CHARM_DPPT, CATCH_CHARM_RSE, CATCH_CHARM_XY } from '../../../../../shared/src/legendary-quests';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 interface DexRegion {
   label: string
@@ -101,7 +102,11 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     return this.berries.filter(m => m.registered).length
   }
 
-  constructor(private firebase: FirebaseService, private links: LinksService) { }
+  constructor(
+    private firebase: FirebaseService,
+    private links: LinksService,
+    private snackbar: MatSnackBar,
+  ) { }
 
   ngOnInit(): void {
     this.links.init().then(() => {
@@ -308,11 +313,16 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
 
   async pullPokedexSprites() {
     if (this.pokedexBadges.length) return this.pokedexBadges // Cache!
-    const res = await this.firebase.exec<F.UserPokedex.Req, F.UserPokedex.Res>('user_pokedex')
-    if (res.data.charmsAdded.length) {
-      this.showLevelUpDialog(res.data.charmsAdded)
+    try {
+      const res = await this.firebase.exec<F.UserPokedex.Req, F.UserPokedex.Res>('user_pokedex')
+      if (res.data.charmsAdded.length) {
+        this.showLevelUpDialog(res.data.charmsAdded)
+      }
+      this.pokedexBadges = [...Object.values(res.data).flat()] as number[]
+    } catch (e) {
+      console.error(e)
+      this.snackbar.open(`Cannot read your PokéDex registrations: ${e}`, '', {duration: 5000})
     }
-    this.pokedexBadges = [...Object.values(res.data).flat()] as number[]
     return []
   }
 
