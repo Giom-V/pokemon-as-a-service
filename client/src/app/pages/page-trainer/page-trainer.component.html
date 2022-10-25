@@ -53,6 +53,11 @@
     the game first loads.
   </p>
 
+  <mat-slide-toggle [(ngModel)]="settings.flagAchievementService" (click)="updateSetting('flagAchievementService')">
+    Disable Progress Popup
+  </mat-slide-toggle>
+
+  <br><br>
   <strong>Sync badges to your profile page</strong>
   <br>
   <small>If you select "Nothing", you may still get Pokédex badges. Don't want that? Please file a bug.</small>
@@ -92,7 +97,7 @@
     </mat-slide-toggle>
 
     <br><br>
-    <mat-slide-toggle [(ngModel)]="settings.flagLocation2" (click)="updateSetting('flagSearch2')">
+    <mat-slide-toggle [(ngModel)]="settings.flagLocation2" (click)="updateSetting('flagLocation2')">
       Location Selection Autocomplete
     </mat-slide-toggle>
 
@@ -102,8 +107,8 @@
     </mat-slide-toggle>
 
     <br><br>
-    <mat-slide-toggle [(ngModel)]="settings.flagAchievementService" (click)="updateSetting('flagAchievementService')">
-      Disable Progress Popup
+    <mat-slide-toggle [(ngModel)]="settings.flagMart3" (click)="updateSetting('flagMart3')">
+      Mart UI Redesign
     </mat-slide-toggle>
   </p>
   <button mat-button (click)="registerProtocolHandlers()">

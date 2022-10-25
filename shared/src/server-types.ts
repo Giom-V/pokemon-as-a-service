@@ -11,6 +11,29 @@ import { TPokemon } from "./badge-inflate";
 import { MoveId } from "./type-move-meta";
 import { RecipeId } from "./crafting";
 import { Leg, VoyageId } from "./voyages";
+import asLiterals from "./as-literals";
+
+export const settingKeys = asLiterals([
+  'union',
+  'pokeindex',
+  'disableRealtime',
+  'disableSyncTeams',
+  'flagMart2',
+  'flagPokedex2',
+  'flagSearch2',
+  'flagPicker3',
+  'flagPokedex3',
+  'flagLocation2',
+  'flagTag',
+  'flagAchievementService',
+  'theme',
+  'teamsSync',
+  'flagMart3',
+])
+
+export type SettingKey = keyof {[K in (typeof settingKeys)[number]]: string}
+
+export type Theme = 'light' | 'dark' | 'default'
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -120,7 +143,7 @@ export namespace Users {
     /**
      * Game settings
      */
-    settings: {
+    settings: Partial<Record<SettingKey, boolean | Theme>> & {
       /**
        * Sort by Pokedex number instead of catch order.
        */
@@ -203,6 +226,11 @@ export namespace Users {
      * Count of items crafted.
      */
     itemsCrafted?: number
+    /**
+     * A 5-item reverse queue to store recent places traveled.
+     * This is used for Souvenirs, so will be updated in the catch function.
+     */
+    lastLocations?: LocationId[]
     /**
      * A set of all safaris that have been unlocked.
      */

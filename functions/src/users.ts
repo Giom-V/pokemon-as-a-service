@@ -13,7 +13,7 @@ import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
-import { F } from '../../shared/src/server-types';
+import { F, settingKeys } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge } from '../../shared/src/badge3';
 
@@ -89,135 +89,24 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
 
 export const settings = functions.https.onCall(async (data: F.Settings.Req, context): Promise<F.Settings.Res> => {
   const userId = context.auth!.uid
-  const {
-    union,
-    pokeindex,
-    disableRealtime,
-    disableSyncTeams,
-    flagMart2,
-    flagPokedex2,
-    flagSearch2,
-    flagPicker3,
-    flagPokedex3,
-    flagLocation2,
-    flagTag,
-    flagAchievementService,
-    theme,
-    teamsSync,
-  } = data
 
-  const usersRef = db.collection('users').doc(userId);
-  if (union !== undefined) {
-    await usersRef.update({
-      'settings.union': union,
-    })
-
-    return {
-      html: 'ok'
+  const usersRef = db.collection('users').doc(userId)
+  let somethingHappened = false
+  for (const setting of settingKeys) {
+    if (data[setting] !== undefined) {
+      await usersRef.update({
+        [`settings.${setting}`]: data[setting]
+      })
+      somethingHappened = true
     }
   }
 
-  if (pokeindex !== undefined) {
-    await usersRef.update({
-      'settings.pokeindex': pokeindex
-    })
-
-    return {
-      html: 'ok'
-    }
-  }
-
-  if (disableRealtime !== undefined) {
-    await usersRef.update({
-      'settings.disableRealtime': disableRealtime
-    })
-
-    return {
-      html: 'ok'
-    }
-  }
-
-  if (disableSyncTeams !== undefined) {
-    await usersRef.update({
-      'settings.disableSyncTeams': disableSyncTeams
-    })
-
-    return {
-      html: 'ok'
-    }
-  }
-
-  if (flagPokedex2 !== undefined) {
-    await usersRef.update({
-      'settings.flagPokedex2': flagPokedex2
-    })
+  if (somethingHappened) {
     return { html: 'ok' }
   }
 
-  if (flagMart2 !== undefined) {
-    await usersRef.update({
-      'settings.flagMart2': flagMart2
-    })
-    return { html: 'ok' }
-  }
-
-  if (flagSearch2 !== undefined) {
-    await usersRef.update({
-      'settings.flagSearch2': flagSearch2
-    })
-    return { html: 'ok' }
-  }
-
-  if (flagLocation2 !== undefined) {
-    await usersRef.update({
-      'settings.flagTag': flagLocation2
-    })
-    return { html: 'ok' }
-  }
-
-  if (flagTag !== undefined) {
-    await usersRef.update({
-      'settings.flagTag': flagTag
-    })
-    return { html: 'ok' }
-  }
-
-  if (flagAchievementService !== undefined) {
-    await usersRef.update({
-      'settings.flagAchievementService': flagAchievementService
-    })
-    return { html: 'ok' }
-  }
-
-  if (flagPicker3 !== undefined) {
-    await usersRef.update({
-      'settings.flagPicker3': flagPicker3
-    })
-    return { html: 'ok' }
-  }
-
-  if (flagPokedex3 !== undefined) {
-    await usersRef.update({
-      'settings.flagPokedex3': flagPokedex3
-    })
-    return { html: 'ok' }
-  }
-
-  if (theme !== undefined) {
-    await usersRef.update({
-      'settings.theme': theme
-    })
-    return { html: 'ok' }
-  }
-
-  if (teamsSync !== undefined) {
-    await usersRef.update({
-      'settings.teamsSync': teamsSync
-    })
-    return { html: 'ok' }
-  }
-
-  throw new functions.https.HttpsError('invalid-argument', 'That is not a valid setting');
+  throw new functions.https.HttpsError('invalid-argument',
+    `That is not a valid setting: ${Object.keys(data)}`);
 })
 
 export const npc = functions.https.onCall(async (data, context) => {
@@ -374,22 +263,25 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
 
   if (releasedDoc.exists) {
     const releasedBadges = releasedDoc.data().releasedBadges
-    releasedBadges.forEach(badge => {
-      insertIntoSet(pokemonSet, badge)
-    })
+    if (Array.isArray(releasedBadges)) {
+      releasedBadges.forEach(badge => {
+        insertIntoSet(pokemonSet, badge)
+      })
+    }
   }
 
   console.log(`${userId} - Releases tracked`)
 
   const badgesArrs: any[] = await readPokedex(userId, {limit: 2})
-  badgesArrs.forEach(badgesArr => {
-    if (badgesArr) {
-      badgesArr.badges.forEach(badge => {
-        insertIntoSet(pokemonSet, badge)
-      })
-    }
-  })
-
+  if (Array.isArray(badgesArrs)) {
+    badgesArrs.forEach(badgesArr => {
+      if (badgesArr) {
+        badgesArr.badges.forEach(badge => {
+          insertIntoSet(pokemonSet, badge)
+        })
+      }
+    })
+  }
   console.log(`${userId} - Pokédex entries tracked`)
 
   const itemsUsed = await db.collection('users')
