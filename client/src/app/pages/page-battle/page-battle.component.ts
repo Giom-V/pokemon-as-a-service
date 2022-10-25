@@ -13,7 +13,7 @@ import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Users, F } from '../../../../../shared/src/server-types';
-import { get } from '../../../../../shared/src/pokemon';
+import { datastore, get } from '../../../../../shared/src/pokemon';
 import { battleRanking } from '../../../../../shared/src/prizes';
 
 interface LeaderboardUser {
@@ -62,6 +62,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('leaderboardpage') paginator?: MatPaginator
   @ViewChild('battleui') battleUi?: BattlePlayersComponent
   @ViewChild('tierprizes') tierPrizes?: ElementRef
+  @ViewChild('tiereligible') tierEligible?: ElementRef
   readonly tiers = BATTLE_TIERS
   readonly tierKeys: Tier[] = Object.keys(BATTLE_TIERS) as Tier[]
   readonly tierLength = this.tierKeys.length
@@ -76,6 +77,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   selectedTier: Tier = 'Traditional'
   selectedTierLevel: number = -1
   selectedTierPrizes: ItemId[] = []
+  selectedTierEligible: PokemonId[] = []
 
   battleResult?: BattleResult
 
@@ -253,12 +255,22 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   openPrizes() {
+    // TODO: This fails if you exceed a given level
     this.selectedTierLevel = battleRanking(this.user.battleStadiumRecord[1])
     this.selectedTierPrizes = this.tiers[this.selectedTier].prizes[this.selectedTierLevel].items
     this.tierPrizes!.nativeElement.showModal()
   }
 
+  openEligible() {
+    const tierName = this.selectedTier === 'Beginners Cup' ? 'Traditional' : this.selectedTier
+    this.selectedTierEligible = Object.entries(datastore)
+      .filter(([k, v]) => v.tiers?.includes(tierName))
+      .map(([k, v]) => Badge.fromLegacy(k).toString())
+    this.tierEligible!.nativeElement.showModal()
+  }
+
   close() {
     this.tierPrizes!.nativeElement.close()
+    this.tierEligible!.nativeElement.close()
   }
 }

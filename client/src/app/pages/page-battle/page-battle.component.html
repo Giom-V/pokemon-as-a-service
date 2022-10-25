@@ -46,6 +46,7 @@
       <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} wins.
     </span>
     <br>
+    <button mat-button (click)="openEligible()">View Eligible Pokémon</button>
     <!-- <button mat-button (click)="openPrizes()">View Prizes</button> -->
   </p>
   <br>
@@ -162,5 +163,14 @@
   <sprite-item *ngFor="let item of this.selectedTierPrizes" item="{{item}}">
   </sprite-item>
   <br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>
+
+<dialog #tiereligible>
+  The following Pokémon can be used:
+  <br><br>
+  <sprite-pokemon *ngFor="let item of this.selectedTierEligible" badge="{{item}}" class="small">
+  </sprite-pokemon>
+  <br><br>
   <button mat-button (click)="close()">Close</button>
 </dialog>
