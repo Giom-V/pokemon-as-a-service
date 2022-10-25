@@ -8,7 +8,7 @@
 <mat-card *ngIf="!inVoyage">
   <strong *ngIf="voyagesActive && availableVoyages.length">Active Voyages</strong>
   <ul>
-    <p *ngFor="let voyage of availableVoyages">
+    <p *ngFor="let voyage of allVoyages">
       <a *ngIf="voyagesActive[voyage.key]" href="/multiplayer/voyages?{{voyagesActive[voyage.key]}}">
         <sprite-item item="{{voyage.rareitems[0][0]}}"></sprite-item>
         {{voyage.label}}
@@ -82,11 +82,13 @@
   </a></small>
   <br>
 
-  <div *ngIf="!playerInVoyage">
-    <button mat-button (click)="joinVoyage()">
-      Join this voyage
-    </button>
-  </div>
+  <button *ngIf="!playerInVoyage" mat-button (click)="joinVoyage()">
+    Join this voyage
+  </button>
+
+  <button *ngIf="playerInVoyage" mat-button (click)="leaveVoyage()">
+    Don't go on this voyage
+  </button>
 
   <p *ngIf="playerInVoyage">
     You have selected:
@@ -245,9 +247,6 @@
     Expected time of return is roughly {{voyageReturn}}.
   </span>
   <br>
-  <button mat-button (click)="leaveVoyage()">
-    Don't go on this voyage
-  </button>
   <br>
   <a href="/multiplayer/voyages">Return to list</a>
   <br><br>

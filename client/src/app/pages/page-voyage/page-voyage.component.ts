@@ -34,6 +34,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   @ViewChild('error') error?: ElementRef
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
   processedVoyages = false
+  allVoyages: VoyageEntry[] = []
   availableVoyages: VoyageEntry[] = []
   unavailableVoyages: Voyage[] = []
   reasons: Partial<Record<VoyageId, string>> = {}
@@ -177,6 +178,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
           this.unavailableVoyages.push(value)
           this.reasons[value.label] = available // Returns unlock msg 
         }
+        this.allVoyages.push({...value, key})
       })
       this.processedVoyages = true
     })
