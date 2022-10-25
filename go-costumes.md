@@ -1,0 +1,220 @@
+[Reference: Pokemon Go Fandom](https://pokemongo.fandom.com/wiki/Event_Pok%C3%A9mon)
+
+Count: 138
+
+## Kanto (87)
+- Bulbasaur (3)
+  - Halloween
+  - Party Hat
+  - Visor
+- Charmander (3)
+  - Halloween
+  - Party Hat
+  - Visor
+- Charmeleon (1)
+  - Party Hat
+- Charizard (1)
+  - Party Hat
+- Squirtle (4)
+  - Halloween
+  - Sunglasses
+  - Party Hat
+  - Visor
+- Wartortle (1)
+  - Sunglasses
+- Blastoise (1)
+  - Sunglasses
+- Butterfree (1)
+  - Bow
+- Raticate (1)
+  - Party Hat
+- Pikachu (40)
+  - Halloween
+  - Flying Balloons
+  - Libre*
+  - Explorer
+  - Holiday
+  - Flying Ballons 5th Anniversary
+  - Pop Star*
+  - Rock Star*
+  - Kariyushi
+  - Flying Okinawa
+  - Worlds 2022
+  - Shaymin Scarf
+  - Green Shirt
+  - Purple Shirt
+  - Flying Green
+  - Flying Purple
+  - Summer Hat
+  - Fragment Hat
+  - Witch Hat
+  - Santa Hat
+  - Flower Crown
+  - Ash Hat*
+  - Detective Hat
+  - Party Hat
+  - Straw Hat
+  - Beanie
+  - Red Party Hat
+  - Spring Hat
+  - Charizard Hat
+  - Umbreon Hat
+  - Rayquaza Hat
+  - Lucario Hat
+  - World Cap*
+  - New Year
+  - Meloletta Hat
+  - Safari Hat
+  - Halloween Hat
+  - Shaymin Flower
+  - TCG Hat
+  - Cake Hat
+- Raichu (11)
+  - Summer Hat
+  - Santa Hat
+  - Fragment Hat
+  - Witch Hat
+  - Flower crown
+  - Ash Hat
+  - Party Hat
+  - Detective Hat
+  - Beanie
+  - New Year
+  - World Cap
+- Nidorino (1)
+  - Party Hat
+- Vulpix
+  - Spooky
+- Ninetales
+  - Spooky
+- Diglett (1)
+  - Hat
+- Dugtrio (1)
+  - Hat
+- Ponyta-G (1)
+  - Meloletta
+- Slowpoke (1)
+  - New Year
+- Slowbro (1)
+  - New Year
+- Gengar (3)
+  - Halloween
+  - Party Hat
+  - Spooky
+- Chansey (1)
+  - Flower crown
+- Lapras (1)
+  - Bowtie
+- Eevee (2)
+  - Party Hat
+  - Flower crown
+- Vaporeon (1)
+  - Flower crown
+- Jolteon (1)
+  - Flower crown
+- Flareon (1)
+  - Flower crown
+- Snorlax (1)
+  - Cowboy
+- Mewtwo (1)
+  - Armored
+
+## Johto (20)
+- Hoothoot (1)
+  - New Year
+- Pichu (8)
+  - Summer Hat
+  - Party Hat
+  - Santa Hat
+  - Beanie
+  - Flower crown
+  - Ash Hat
+  - Witch hat
+  - New Year
+- Togepi (1)
+  - Flower crown
+- Togetic (1)
+  - Flower crown
+- Espeon (1)
+  - Flower crown
+- Umbreon (1)
+  - Flower crown
+- Slowking (1)
+  - New Year
+- Wobbuffet (1)
+  - Party Hat
+- Sneasel (1)
+  - Sunglasses
+- Delibird (1)
+  - Holiday
+- Stantler
+  - Sleigh Bells
+- Smoochum
+  - Bow
+- Blissey
+  - Flower crown
+
+## Hoenn (8)
+- Zigzagoon-G
+  - Meloletta Hat
+- Wurmple
+  - Party Hat
+- Kirlia
+  - Hat
+- Gardevoir
+  - Hat
+- Sableye
+  - Halloween
+- Flygon
+  - Hat
+- Absol
+  - Sunglasses
+- Spheal
+  - Scarf
+
+## Sinnoh (18)
+- Turtwig (2)
+  - Dawn
+  - Lucas
+- Chimchar (2)
+  - Dawn
+  - Lucas
+- Piplup (3)
+  - Dawn
+  - Lucas
+  - Halloween
+- Shinx
+  - Hat
+- Drifblim
+  - Halloween
+- Buneary
+  - Flower crown
+- Lopunny
+  - Flower crown
+- Happiny
+  - Flower crown
+- Croagunk
+  - Baseball Cap
+- Toxicroak
+  - Baseball Cap
+- Togekiss
+  - Flower crown
+- Leafeon
+  - Flower crown
+- Glaceon (2)
+  - Flower crown
+  - Holiday
+
+## Unova (2)
+- Blitzle
+  - Collar
+- Cubchoo
+  - Holiday
+
+## Kalos (3)
+- Sylveon
+  - Flower crown
+- Pumpkaboo
+  - Spooky
+- Gourgeist
+  - Spooky
