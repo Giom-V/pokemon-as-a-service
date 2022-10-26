@@ -22,6 +22,7 @@ export const sinnohBuilder = {
       ['Crunch', 'Growth'],
       ['Iron Tail', 'Swords Dance'],
       ['Earth Power', 'Grass Pledge', 'Leech Seed'],
+      ['Bulldoze', 'Synthesis'],
     ],
   }),
   'potw-388': ensurePkmnBuilder({
@@ -45,6 +46,7 @@ export const sinnohBuilder = {
       ['Crunch', 'Growth'],
       ['Iron Tail', 'Swords Dance'],
       ['Earth Power', 'Grass Pledge', 'Leech Seed'],
+      ['Bulldoze', 'Synthesis'],
     ],
   }),
   'potw-389': ensurePkmnBuilder({
@@ -69,6 +71,7 @@ export const sinnohBuilder = {
       ['Crunch', 'Growth'],
       ['Frenzy Plant', 'Iron Tail', 'Swords Dance'],
       ['Iron Head', 'Grass Pledge', 'Leech Seed'],
+      ['Razor Leaf', 'Earthquake', 'Rock Slide', 'Synthesis'],
     ],
   }),
   'potw-390': ensurePkmnBuilder({
@@ -93,6 +96,7 @@ export const sinnohBuilder = {
       ['Acrobatics', 'Will-O-Wisp'],
       ['Thunder Punch', 'Bulk Up'],
       ['Gunk Shot', 'Fire Pledge', 'Work Up'],
+      ['Heat Wave', 'Uproar', 'Slack Off'],
     ],
   }),
   'potw-391': ensurePkmnBuilder({
@@ -118,6 +122,7 @@ export const sinnohBuilder = {
       ['Acrobatics', 'Will-O-Wisp'],
       ['Thunder Punch', 'Bulk Up'],
       ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
+      ['Heat Wave', 'Uproar', 'Slack Off'],
     ],
   }),
   'potw-392': ensurePkmnBuilder({
@@ -143,7 +148,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Acrobatics', 'Bulk Up'],
       ['Blast Burn', 'Focus Blast', 'Solar Beam', 'Calm Mind'],
-      ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
+      ['Gunk Shot', 'Fire Pledge', 'Submission', 'Work Up'],
+      ['Heat Wave', 'Earthquake', 'Slack Off'],
     ],
   }),
   'potw-393': ensurePkmnBuilder({
@@ -168,6 +174,7 @@ export const sinnohBuilder = {
       ['Peck', 'Mist'],
       ['Icy Wind', 'Feather Dance'],
       ['Throat Chop', 'Aqua Ring'],
+      ['Surf', 'Echoed Voice', 'Roost'],
     ],
   }),
   'potw-394': ensurePkmnBuilder({
@@ -192,6 +199,7 @@ export const sinnohBuilder = {
       ['Drill Peck', 'Mist'],
       ['Ice Beam', 'Feather Dance'],
       ['Throat Chop', 'Aqua Ring'],
+      ['Surf', 'Icy Wind', 'Roost'],
     ],
   }),
   'potw-395': ensurePkmnBuilder({
@@ -218,6 +226,7 @@ export const sinnohBuilder = {
       ['Drill Peck', 'Mist'],
       ['Hydro Cannon', 'Blizzard', 'Feather Dance'],
       ['Throat Chop', 'Aqua Ring'],
+      ['Surf', 'Earthquake', 'Roost'],
     ],
   }),
   'potw-396': ensurePkmnBuilder({

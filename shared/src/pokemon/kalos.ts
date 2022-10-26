@@ -305,6 +305,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Flame Charge', 'Tailwind'],
       ['Acrobatics', 'Quick Attack', 'Work Up'],
+      ['Heat Wave', 'Double Team'],
     ],
   }),
   'potw-662': ensurePkmnBuilder({
@@ -325,6 +326,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Steel Wing', 'Tailwind'],
       ['Acrobatics', 'Quick Attack', 'Swords Dance'],
+      ['Heat Wave', 'Steel Wing', 'Will-O-Wisp'],
     ],
   }),
   'potw-663': ensurePkmnBuilder({
@@ -345,6 +347,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Flame Charge', 'Tailwind'],
       ['Acrobatics', 'Quick Attack', 'Swords Dance'],
+      ['Heat Wave', 'Steel Wing', 'Will-O-Wisp'],
     ],
   }),
   'potw-664': ensurePkmnBuilder({

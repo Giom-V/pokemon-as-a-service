@@ -24,7 +24,7 @@ export const alolaBuilder = {
   }),
   'potw-026-alolan': ensurePkmnBuilder({
     species: 'Raichu', type1: 'Electric', type2: 'Psychic',
-    tiers: ['Traditional'/*, 'Ultra Cup'*/], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-025', eggGroup: ['Field', 'Fairy'],
     pokedex: `It only evolves to this form in the Alola region. According to researchers, its diet is one of the causes of this change.`,
     hp: 60, attack: 85, defense: 50, spAttack: 95, spDefense: 85, speed: 110,
@@ -176,7 +176,7 @@ export const alolaBuilder = {
   }),
   'potw-103-alolan': ensurePkmnBuilder({
     species: 'Exeggutor', type1: 'Grass', type2: 'Dragon',
-    tiers: ['Traditional'/*, 'Ultra Cup'*/], shiny: 'FALSE',release: 'greatball',
+    tiers: ['Traditional'/*, 'Ultra Cup'*/], shiny: 'WILD',release: 'greatball',
     eggBase: 'potw-103', eggGroup: ['Grass'],
     pokedex: `Alola is the best environment for this Pokémon. Local people take pride in its appearance, saying this is how Exeggutor ought to look.`,
     hp: 95, attack: 105, defense: 85, spAttack: 125, spDefense: 75, speed: 45,
@@ -191,7 +191,7 @@ export const alolaBuilder = {
   }),
   'potw-105-alolan': ensurePkmnBuilder({
     species: 'Marowak', type1: 'Fire', type2: 'Ghost',
-    tiers: ['Traditional'/*, 'Ultra Cup'*/], shiny: 'FALSE',release: 'greatball',
+    tiers: ['Traditional'/*, 'Ultra Cup'*/], shiny: 'WILD',release: 'greatball',
     eggBase: 'potw-104', eggGroup: ['Monster'],
     pokedex: `The bones it possesses were once its mother’s. Its mother’s regrets have become like a vengeful spirit protecting this Pokémon.`,
     hp: 60, attack: 80, defense: 110, spAttack: 50, spDefense: 80, speed: 45,
