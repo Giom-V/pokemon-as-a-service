@@ -26,6 +26,7 @@ interface Mega {
   speed: number
   type2?: Type
   move: MoveId[]
+  weight?: number
 }
 
 export interface PokemonDocBuilder {
@@ -85,6 +86,8 @@ export interface PokemonDocBuilder {
   megax?: Mega
   megay?: Mega
   rarity?: 'COMMON' | 'LEGENDARY' | 'MYTHICAL'
+  /** Weight of the Pokémon in kilograms. See https://pokemondb.net/pokedex/stats/height-weight */
+  weight?: number
 }
 
 export interface PokemonDoc extends PokemonDocBuilder {

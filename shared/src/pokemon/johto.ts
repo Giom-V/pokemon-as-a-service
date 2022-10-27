@@ -32,7 +32,7 @@ export const johtoBuilder = {
       ['Cut', 'Synthesis'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 6.4,
   }),
   "potw-153": ensurePkmnBuilder({
     "speed": 60,
@@ -65,7 +65,7 @@ export const johtoBuilder = {
       ['Cut', 'Synthesis'],
     ],
     release: 'greatball',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 15.8,
   }),
   "potw-154": ensurePkmnBuilder({
     "spAttack": 83,
@@ -99,7 +99,7 @@ export const johtoBuilder = {
     ],
     release: 'ultraball',
     tiers: ['Traditional'/*, 'Crystal Cup' */],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 100.5,
   }),
   "potw-155": ensurePkmnBuilder({
     "eggBase": "potw-155",
@@ -131,7 +131,7 @@ export const johtoBuilder = {
       ['Swift', 'Double Team'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 7.9,
   }),
   "potw-156": ensurePkmnBuilder({
     "spDefense": 65,
@@ -164,7 +164,7 @@ export const johtoBuilder = {
       ['Eruption', 'Swift', 'Double Team'],
     ],
     release: 'greatball',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 19
   }),
   "potw-157": ensurePkmnBuilder({
     "eggBase": "potw-155",
@@ -199,7 +199,7 @@ export const johtoBuilder = {
     ],
     release: 'ultraball',
     tiers: ['Traditional', 'Arceus Cup',/*, 'Crystal Cup' */],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 79.5,
   }),
   "potw-158": ensurePkmnBuilder({
     "hp": 50,
@@ -234,7 +234,7 @@ export const johtoBuilder = {
       ['Uproar', 'Mud Sport'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 9.5,
   }),
   "potw-159": ensurePkmnBuilder({
     "levelAt": 30,
@@ -269,7 +269,7 @@ export const johtoBuilder = {
       ['Uproar', 'Mud Sport'],
     ],
     release: 'greatball',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 25,
   }),
   "potw-160": ensurePkmnBuilder({
     "spAttack": 79,
@@ -305,7 +305,7 @@ export const johtoBuilder = {
     ],
     release: 'ultraball',
     tiers: ['Traditional'/*, 'Crystal Cup' */],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 88.8,
   }),
   "potw-161": ensurePkmnBuilder({
     "spDefense": 45,
@@ -340,7 +340,7 @@ export const johtoBuilder = {
       ['Uproar', 'Surf', 'Follow Me'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 6,
   }),
   "potw-162": ensurePkmnBuilder({
     "speed": 90,
@@ -374,7 +374,7 @@ export const johtoBuilder = {
       ['Hyper Voice', 'Surf', 'Follow Me'],
     ],
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 32.5,
   }),
   "potw-163": ensurePkmnBuilder({
     "move": ["Tackle", "Peck"],
@@ -408,7 +408,7 @@ export const johtoBuilder = {
     "eggGroup": "Flying",
     "type2": "Flying",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 21.1,
   }),
   "potw-164": ensurePkmnBuilder({
     "species": "Noctowl",
@@ -440,7 +440,7 @@ export const johtoBuilder = {
     "defense": 50,
     "type1": "Normal",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Kalos Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 40.8,
   }),
   "potw-165": ensurePkmnBuilder({
     "pokedex": "It is timid and clusters together with others. The fluid secreted by its feet indicates its location.",
@@ -475,7 +475,7 @@ export const johtoBuilder = {
     "levelTo": "potw-166",
     "species": "Ledyba",
     tiers: ['Tiny Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 10.8,
   }),
   "potw-166": ensurePkmnBuilder({
     "speed": 85,
@@ -508,7 +508,7 @@ export const johtoBuilder = {
     "type1": "Bug",
     "species": "Ledian",
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Kalos Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 35.6,
     "pokedex": "In the daytime when it gets warm, it curls up inside a big leaf and drifts off into a deep slumber."
   }),
   "potw-167": ensurePkmnBuilder({
@@ -541,7 +541,7 @@ export const johtoBuilder = {
     "type1": "Bug",
     "levelTo": "potw-168",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 8.5,
   }),
   "potw-168": ensurePkmnBuilder({
     "speed": 40,
@@ -572,7 +572,7 @@ export const johtoBuilder = {
       ['Acid', 'X-Scissor', 'Shadow Sneak', 'Toxic'],
     ],
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 33.5,
   }),
   "potw-169": ensurePkmnBuilder({
     "move": ["Poison Fang", "Wing Attack"],
@@ -605,7 +605,7 @@ export const johtoBuilder = {
     "type2": "Flying",
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 75,
   }),
   "potw-170": ensurePkmnBuilder({
     "defense": 38,
@@ -640,7 +640,7 @@ export const johtoBuilder = {
     "attack": 38,
     "levelAt": 27,
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 12,
   }),
   "potw-171": ensurePkmnBuilder({
     "hp": 125,
@@ -674,7 +674,7 @@ export const johtoBuilder = {
     "spDefense": 76,
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 22.5,
   }),
   "potw-172": ensurePkmnBuilder({
     "species": "Pichu",
@@ -703,7 +703,7 @@ export const johtoBuilder = {
     "defense": 15,
     "type1": "Electric",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], levelTo: 'potw-025',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2,
     forms: ['spiky'],
     syncableForms: ['spiky'],
   }),
@@ -735,7 +735,7 @@ export const johtoBuilder = {
     "defense": 15,
     "type1": "Electric",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'FALSE',
+    shiny: 'FALSE', weight: 2,
   }),
   "potw-173": ensurePkmnBuilder({
     "species": "Cleffa",
@@ -766,7 +766,7 @@ export const johtoBuilder = {
       ['Bubble', 'Heal Pulse'],
     ],
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], levelTo: 'potw-035',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 3,
   }),
   "potw-174": ensurePkmnBuilder({
     "type1": "Normal",
@@ -797,7 +797,7 @@ export const johtoBuilder = {
     "attack": 30,
     "defense": 15,
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], levelTo: 'potw-039',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1,
   }),
   "potw-175": ensurePkmnBuilder({
     "attack": 20,
@@ -828,7 +828,7 @@ export const johtoBuilder = {
     "speed": 20,
     "hp": 35,
     tiers: ['Tiny Cup'], levelTo: 'potw-176',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1.5,
   }),
   "potw-176": ensurePkmnBuilder({
     "type2": "Flying",
@@ -865,7 +865,7 @@ export const johtoBuilder = {
     "eggGroup": ["Flying", "Fairy"],
     release: 'greatball',
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Sky Cup'], levelTo: 'potw-468',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 3.2,
   }),
   "potw-177": ensurePkmnBuilder({
     "move": ["Confusion", "Peck"],
@@ -900,7 +900,7 @@ export const johtoBuilder = {
     "eggGroup": "Flying",
     "type2": "Flying",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2,
   }),
   "potw-178": ensurePkmnBuilder({
     "type2": "Flying",
@@ -934,7 +934,7 @@ export const johtoBuilder = {
     "eggBase": "potw-177",
     "eggGroup": "Flying",
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Emerald Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 15,
   }),
   "potw-179": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
@@ -967,7 +967,7 @@ export const johtoBuilder = {
     "speed": 35,
     "eggBase": "potw-179",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 7.8,
   }),
   "potw-180": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
@@ -1001,7 +1001,7 @@ export const johtoBuilder = {
     "speed": 45,
     "eggBase": "potw-179",
     release: 'greatball',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 13.3,
     tiers: [/*, 'Ultra Cup'*/],
   }),
   "potw-181": ensurePkmnBuilder({
@@ -1036,9 +1036,9 @@ export const johtoBuilder = {
     "attack": 75,
     release: 'ultraball',
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 61.5,
     mega: {
-      attack: 95, defense: 105, spAttack: 165, spDefense: 110, speed: 45,
+      attack: 95, defense: 105, spAttack: 165, spDefense: 110, speed: 45, weight: 61.5,
       type2: 'Dragon',
       move: ['Thunder', 'Dragon Pulse'],
     }
@@ -1073,7 +1073,7 @@ export const johtoBuilder = {
     "eggGroup": "Grass",
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 5.8,
   }),
   "potw-183": ensurePkmnBuilder({
     "hp": 70,
@@ -1109,7 +1109,7 @@ export const johtoBuilder = {
     "spDefense": 50,
     "spAttack": 20,
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 8.5,
   }),
   "potw-184": ensurePkmnBuilder({
     "pokedex": "The bubble-like pattern on its stomach helps it camouflage itself when it's in the water.",
@@ -1144,7 +1144,7 @@ export const johtoBuilder = {
     "type1": "Water",
     "species": "Azumarill",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28.5,
   }),
   "potw-185": ensurePkmnBuilder({
     "species": "Sudowoodo",
@@ -1171,7 +1171,7 @@ export const johtoBuilder = {
     ],
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 38,
   }),
   "potw-186": ensurePkmnBuilder({
     "eggBase": "potw-060",
@@ -1204,7 +1204,7 @@ export const johtoBuilder = {
     "speed": 70,
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 33.9,
   }),
   "potw-187": ensurePkmnBuilder({
     "move": ["Bullet Seed", "Acrobatics"],
@@ -1237,7 +1237,7 @@ export const johtoBuilder = {
     "eggGroup": ["Fairy", "Grass"],
     "type2": "Flying",
     tiers: ['Tiny Cup', 'Sky Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 0.5,
   }),
   "potw-188": ensurePkmnBuilder({
     "move": ["Bullet Seed", "Acrobatics"],
@@ -1270,7 +1270,7 @@ export const johtoBuilder = {
     "eggGroup": ["Fairy", "Grass"],
     "type2": "Flying",
     release: 'greatball', tiers: [],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1,
   }),
   "potw-189": ensurePkmnBuilder({
     "eggGroup": ["Fairy", "Grass"],
@@ -1303,7 +1303,7 @@ export const johtoBuilder = {
     "eggBase": "potw-187",
     release: 'ultraball',
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Kalos Cup', 'Sky Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 3,
   }),
   "potw-190": ensurePkmnBuilder({
     "speed": 85,
@@ -1337,7 +1337,7 @@ export const johtoBuilder = {
       ['Swift', 'Low Sweep', 'Confide'],
     ],
     tiers: ['Traditional'/*, 'Crystal Cup' *//*, 'Ultra Cup'*/], levelTo: 'potw-424',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 11.5,
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
   }),
   "potw-191": ensurePkmnBuilder({
@@ -1368,7 +1368,7 @@ export const johtoBuilder = {
     "pokedex": "It is very weak. Its only means of defense is to shake its leaves desperately at its attacker.",
     "speed": 30,
     tiers: ['Tiny Cup'], levelTo: 'potw-192',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1.8,
   }),
   "potw-192": ensurePkmnBuilder({
     "eggGroup": "Grass",
@@ -1400,7 +1400,7 @@ export const johtoBuilder = {
     "eggBase": "potw-191",
     release: 'greatball',
     tiers: ['Traditional'/*, 'Crystal Cup' */],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 8.5,
   }),
   "potw-193": ensurePkmnBuilder({
     "hp": 65,
@@ -1432,7 +1432,7 @@ export const johtoBuilder = {
     "spDefense": 45,
     levelTo: 'potw-469',
     tiers: ['Tiny Cup', /*, 'Crystal Cup' */'Sky Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 38,
   }),
   "potw-194": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Field"],
@@ -1468,7 +1468,7 @@ export const johtoBuilder = {
     "speed": 15,
     "eggBase": "potw-194",
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 8.5,
   }),
   "potw-195": ensurePkmnBuilder({
     "speed": 35,
@@ -1503,7 +1503,7 @@ export const johtoBuilder = {
     "species": "Quagsire",
     release: 'greatball',
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Platinum Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 75,
     "pokedex": "Its body is always slimy. It often bangs its head on the river bottom as it swims but seems not to care."
   }),
   "potw-196": ensurePkmnBuilder({
@@ -1538,7 +1538,7 @@ export const johtoBuilder = {
     "eggGroup": "Field",
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 26.5,
   }),
   "potw-197": ensurePkmnBuilder({
     "defense": 110,
@@ -1571,7 +1571,7 @@ export const johtoBuilder = {
     "attack": 65,
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 27,
   }),
   "potw-198": ensurePkmnBuilder({
     "hp": 60,
@@ -1603,7 +1603,7 @@ export const johtoBuilder = {
     "spAttack": 85,
     "spDefense": 42,
     tiers: ['Traditional', 'Tiny Cup'/*, 'Ultra Cup'*/], levelTo: 'potw-430',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2.1,
   }),
   "potw-199": ensurePkmnBuilder({
     "species": "Slowking",
@@ -1640,7 +1640,7 @@ export const johtoBuilder = {
     "type1": "Water",
     release: 'ultraball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 79.5,
   }),
   "potw-200": ensurePkmnBuilder({
     "move": ["Shadow Ball"],
@@ -1673,7 +1673,7 @@ export const johtoBuilder = {
     "eggBase": "potw-200",
     "eggGroup": "Amorphous", levelTo: 'potw-429',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Sky Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1,
   }),
   "potw-201": ensurePkmnBuilder({
     "species": "Unown",
@@ -1695,7 +1695,7 @@ export const johtoBuilder = {
       '!', '?'],
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Sky Cup', 'Arceus Cup',],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 5,
     novelMoves: [[],
       ['Hidden Power_Dark'],
       ['Hidden Power_Steel'],
@@ -1726,7 +1726,7 @@ export const johtoBuilder = {
     "eggBase": "potw-202",
     "eggGroup": "Amorphous",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28.5,
   }),
   "potw-203": ensurePkmnBuilder({
     "speed": 85,
@@ -1760,7 +1760,7 @@ export const johtoBuilder = {
     "type1": "Normal",
     "species": "Girafarig",
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Emerald Cup', 'Platinum Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 41.5,
     "pokedex": "When it is in danger, its tail uses some sort of mysterious powers to drive away the enemy."
   }),
   "potw-204": ensurePkmnBuilder({
@@ -1794,7 +1794,7 @@ export const johtoBuilder = {
     "hp": 50,
     "attack": 65,
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 7.2,
   }),
   "potw-205": ensurePkmnBuilder({
     "speed": 40,
@@ -1829,7 +1829,7 @@ export const johtoBuilder = {
     ],
     release: 'greatball',
     tiers: ['Traditional'/*, 'Crystal Cup' *//*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 125.8,
   }),
   "potw-206": ensurePkmnBuilder({
     "move": ["Tackle"],
@@ -1862,7 +1862,7 @@ export const johtoBuilder = {
     "eggBase": "potw-206",
     "eggGroup": "Field",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 14,
   }),
   "potw-207": ensurePkmnBuilder({
     "move": ["Sand Tomb", "Wing Attack"],
@@ -1897,7 +1897,7 @@ export const johtoBuilder = {
     "eggGroup": "Bug",
     "type2": "Flying",
     tiers: ['Traditional'/*, 'Crystal Cup' */], levelTo: 'potw-472',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 64.8,
   }),
   "potw-208": ensurePkmnBuilder({
     "type2": "Ground",
@@ -1932,9 +1932,9 @@ export const johtoBuilder = {
     "eggGroup": "Mineral",
     release: 'ultraball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 400,
     mega: {
-      attack: 125, defense: 230, spAttack: 55, spDefense: 95, speed: 30,
+      attack: 125, defense: 230, spAttack: 55, spDefense: 95, speed: 30, weight: 740,
       move: ['Iron Tail', 'High Horsepower'],
     }
   }),
@@ -1972,7 +1972,7 @@ export const johtoBuilder = {
     "eggBase": "potw-209",
     "eggGroup": ["Field", "Fairy"],
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 7.8,
   }),
   "potw-210": ensurePkmnBuilder({
     "defense": 75,
@@ -2008,7 +2008,7 @@ export const johtoBuilder = {
     "attack": 120,
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 48.7,
   }),
   "potw-211": ensurePkmnBuilder({
     "species": "Qwilfish",
@@ -2040,7 +2040,7 @@ export const johtoBuilder = {
     "defense": 85,
     "type1": "Water",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup', 'Arceus Cup',],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 3.9,
   }),
   "potw-212": ensurePkmnBuilder({
     "type2": "Steel",
@@ -2074,9 +2074,9 @@ export const johtoBuilder = {
     "eggGroup": "Bug",
     release: 'ultraball',
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 118,
     mega: {
-      attack: 150, defense: 140, spAttack: 65, spDefense: 100, speed: 75,
+      attack: 150, defense: 140, spAttack: 65, spDefense: 100, speed: 75, weight: 125,
       move: ['X-Scissor', 'Iron Head'],
     }
   }),
@@ -2112,7 +2112,7 @@ export const johtoBuilder = {
     "speed": 5,
     "eggBase": "potw-213",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 20.5,
   }),
   "potw-214": ensurePkmnBuilder({
     "speed": 85,
@@ -2145,10 +2145,10 @@ export const johtoBuilder = {
     "type1": "Bug",
     "species": "Heracross",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 54,
     "pokedex": "With its Herculean powers, it can easily throw around an object that is 100 times its own weight.",
     mega: {
-      attack: 185, defense: 115, spAttack: 40, spDefense: 105, speed: 75,
+      attack: 185, defense: 115, spAttack: 40, spDefense: 105, speed: 75, weight: 62.5,
       move: ['Megahorn', 'Reversal'],
     }
   }),
@@ -2186,7 +2186,7 @@ export const johtoBuilder = {
     "eggGroup": "Field",
     "type2": "Ice",
     tiers: ['Traditional'/*, 'Crystal Cup' */], levelTo: 'potw-461',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28,
   }),
   "potw-216": ensurePkmnBuilder({
     "eggGroup": "Field",
@@ -2222,7 +2222,7 @@ export const johtoBuilder = {
     "speed": 40,
     "eggBase": "potw-216",
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 8.8,
   }),
   "potw-217": ensurePkmnBuilder({
     "speed": 55,
@@ -2257,7 +2257,7 @@ export const johtoBuilder = {
     "species": "Ursaring",
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup', 'Arceus Cup',],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 125.8,
     "pokedex": "Although it has a large body, it is quite skilled at climbing trees. It eats and sleeps in the treetops."
   }),
   "potw-218": ensurePkmnBuilder({
@@ -2290,7 +2290,7 @@ export const johtoBuilder = {
     "speed": 20,
     "eggBase": "potw-218",
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 35,
   }),
   "potw-219": ensurePkmnBuilder({
     "species": "Magcargo",
@@ -2324,7 +2324,7 @@ export const johtoBuilder = {
     "type1": "Fire",
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 55,
   }),
   "potw-220": ensurePkmnBuilder({
     "hp": 50,
@@ -2359,7 +2359,7 @@ export const johtoBuilder = {
     "spDefense": 30,
     "spAttack": 30,
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 6.5,
   }),
   "potw-221": ensurePkmnBuilder({
     "species": "Piloswine",
@@ -2392,7 +2392,7 @@ export const johtoBuilder = {
     "defense": 80,
     "type1": "Ice",
     tiers: ['Traditional'/*, 'Crystal Cup' */], levelTo: 'potw-473',
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 55.8,
   }),
   "potw-222": ensurePkmnBuilder({
     "species": "Corsola",
@@ -2428,7 +2428,7 @@ export const johtoBuilder = {
     "defense": 95,
     "type1": "Water",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 5
   }),
   "potw-223": ensurePkmnBuilder({
     "type1": "Water",
@@ -2461,7 +2461,7 @@ export const johtoBuilder = {
     "levelAt": 25,
     "defense": 35,
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 12,
   }),
   "potw-224": ensurePkmnBuilder({
     "eggBase": "potw-223",
@@ -2493,7 +2493,7 @@ export const johtoBuilder = {
     ],
     "speed": 45,
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28.5,
   }),
   "potw-225": ensurePkmnBuilder({
     "speed": 75,
@@ -2523,7 +2523,7 @@ export const johtoBuilder = {
     "type1": "Ice",
     "species": "Delibird",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 16,
     "pokedex": "It always carries its food with it, wherever it goes. If attacked, it throws its food at the opponent."
   }),
   "potw-226": ensurePkmnBuilder({
@@ -2558,7 +2558,7 @@ export const johtoBuilder = {
     "hp": 85,
     "attack": 40,
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 220,
   }),
   "potw-227": ensurePkmnBuilder({
     "pokedex": "The feathers that it sheds are very sharp. It is said that people once used the feathers as swords.",
@@ -2591,7 +2591,7 @@ export const johtoBuilder = {
     "type1": "Steel",
     "species": "Skarmory",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Kalos Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 50.5,
   }),
   "potw-228": ensurePkmnBuilder({
     "eggGroup": "Field",
@@ -2624,7 +2624,7 @@ export const johtoBuilder = {
     "speed": 65,
     "eggBase": "potw-228",
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 10.8,
   }),
   "potw-229": ensurePkmnBuilder({
     "spAttack": 110,
@@ -2657,9 +2657,9 @@ export const johtoBuilder = {
     "type2": "Fire",
     release: 'greatball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 35,
     mega: {
-      attack: 90, defense: 90, spAttack: 140, spDefense: 90, speed: 115,
+      attack: 90, defense: 90, spAttack: 140, spDefense: 90, speed: 115, weight: 49.5,
       move: ['Dark Pulse', 'Fire Blast'],
     },
   }),
@@ -2694,7 +2694,7 @@ export const johtoBuilder = {
     "attack": 95,
     release: 'ultraball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Emerald Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 152,
   }),
   "potw-231": ensurePkmnBuilder({
     "move": ["Dig"],
@@ -2727,7 +2727,7 @@ export const johtoBuilder = {
     "eggBase": "potw-231",
     "eggGroup": "Field",
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 33.5,
   }),
   "potw-232": ensurePkmnBuilder({
     "pokedex": "Because this Pokémon's skin is so tough, a normal attack won't even leave a scratch on it.",
@@ -2759,7 +2759,7 @@ export const johtoBuilder = {
     "type1": "Ground",
     "species": "Donphan",
     tiers: ['Traditional',/*, 'Crystal Cup' */ 'Emerald Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 120,
   }),
   "potw-233": ensurePkmnBuilder({
     "move": ["Tri Attack"],
@@ -2791,7 +2791,7 @@ export const johtoBuilder = {
     "eggGroup": "Mineral",
     release: 'ultraball', levelTo: 'potw-474',
     tiers: ['Traditional'/*, 'Crystal Cup' *//*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 32.5,
   }),
   "potw-234": ensurePkmnBuilder({
     "eggBase": "potw-234",
@@ -2823,7 +2823,7 @@ export const johtoBuilder = {
     "pokedex": "The round balls found on the fallen antlers can be ground into a powder that aids in sleeping.",
     "speed": 85,
     tiers: ['Traditional', /*, 'Crystal Cup' */'Arceus Cup',],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 71.2,
   }),
   "potw-235": ensurePkmnBuilder({
     "hp": 55,
@@ -2848,7 +2848,7 @@ export const johtoBuilder = {
     "spAttack": 20,
     "spDefense": 45,
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 58,
   }),
   "potw-236": ensurePkmnBuilder({
     "species": "Tyrogue",
@@ -2876,7 +2876,7 @@ export const johtoBuilder = {
     "defense": 35,
     "type1": "Fighting",
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 21,
   }),
   "potw-237": ensurePkmnBuilder({
     "speed": 70,
@@ -2908,7 +2908,7 @@ export const johtoBuilder = {
     "species": "Hitmontop",
     release: 'greatball',
     tiers: ['Traditional'/*, 'Crystal Cup' */],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 48,
     "pokedex": "After doing a handstand to throw off the opponent's timing, it presents its fancy kick moves."
   }),
   "potw-238": ensurePkmnBuilder({
@@ -2942,7 +2942,7 @@ export const johtoBuilder = {
     "pokedex": "The sensitivity of its lips develops most quickly. It uses them to try to identify unknown objects.",
     "speed": 65,
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 6,
   }),
   "potw-239": ensurePkmnBuilder({
     "spAttack": 65,
@@ -2973,7 +2973,7 @@ export const johtoBuilder = {
       ['Discharge', 'Uproar', 'Barrier'],
     ],
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 23.5,
   }),
   "potw-240": ensurePkmnBuilder({
     "move": ["Ember"],
@@ -3003,7 +3003,7 @@ export const johtoBuilder = {
     "pokedex": "It naturally spits an 1100-degree flame. It is said when many appear, it heralds a volcanic eruption.",
     "speed": 83,
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 21.4,
   }),
   "potw-241": ensurePkmnBuilder({
     "defense": 105,
@@ -3037,7 +3037,7 @@ export const johtoBuilder = {
     "hp": 95,
     "attack": 80,
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 75.5,
   }),
   "potw-242": ensurePkmnBuilder({
     "spAttack": 75,
@@ -3074,7 +3074,7 @@ export const johtoBuilder = {
     "eggGroup": "Fairy",
     release: 'ultraball',
     tiers: ['Traditional', /*, 'Crystal Cup' */'Platinum Cup', 'Arceus Cup',/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 46.8,
   }),
   "potw-243": ensurePkmnBuilder({
     "species": "Raikou", release: 'ultraball',
@@ -3104,7 +3104,7 @@ export const johtoBuilder = {
       // ['Extreme Speed'],
     ],
     tiers: ['Traditional'/*, 'Crystal Cup' */],
-    shiny: 'WILD', rarity: 'LEGENDARY',
+    shiny: 'WILD', rarity: 'LEGENDARY', weight: 178,
   }),
   "potw-244": ensurePkmnBuilder({
     "attack": 115, release: 'ultraball',
@@ -3133,7 +3133,7 @@ export const johtoBuilder = {
       // ['Extreme Speed'],
     ],
     tiers: ['Traditional'/*, 'Crystal Cup' */],
-    shiny: 'WILD', rarity: 'LEGENDARY',
+    shiny: 'WILD', rarity: 'LEGENDARY', weight: 198,
   }),
   "potw-245": ensurePkmnBuilder({
     "speed": 85, release: 'ultraball',
@@ -3163,7 +3163,7 @@ export const johtoBuilder = {
       // ['Extreme Speed'],
     ],
     tiers: ['Traditional'/*, 'Crystal Cup' */],
-    shiny: 'WILD', rarity: 'LEGENDARY',
+    shiny: 'WILD', rarity: 'LEGENDARY', weight: 187,
   }),
   "potw-246": ensurePkmnBuilder({
     "eggBase": "potw-246", release: 'greatball',
@@ -3197,7 +3197,7 @@ export const johtoBuilder = {
     ],
     "speed": 41,
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 72,
   }),
   "potw-247": ensurePkmnBuilder({
     "species": "Pupitar", release: 'greatball',
@@ -3230,7 +3230,7 @@ export const johtoBuilder = {
     "defense": 70,
     "type1": "Rock",
     "levelTo": "potw-248",
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 152,
     tiers: [/*, 'Ultra Cup'*/],
   }),
   "potw-248": ensurePkmnBuilder({
@@ -3267,9 +3267,9 @@ export const johtoBuilder = {
       ['Rock Slide', 'Snarl', 'Outrage', 'Dragon Dance'],
     ],
     tiers: ['Traditional', /*, 'Crystal Cup' */'Kalos Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 202,
     mega: {
-      attack: 164, defense: 150, spAttack: 95, spDefense: 120, speed: 71,
+      attack: 164, defense: 150, spAttack: 95, spDefense: 120, speed: 71, weight: 255,
       move: ['Stone Edge', 'Crunch'],
     }
   }),
@@ -3304,7 +3304,7 @@ export const johtoBuilder = {
       ['Dragon Rush'] // ...
     ],
     tiers: ['Traditional', /*, 'Crystal Cup' */'Sky Cup'],
-    shiny: 'SYNCABLE', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', rarity: 'LEGENDARY', weight: 216,
   }),
   "potw-250": ensurePkmnBuilder({
     "species": "Ho-Oh", release: 'ultraball',
@@ -3334,7 +3334,7 @@ export const johtoBuilder = {
     "defense": 90,
     "type1": "Fire",
     tiers: ['Traditional', /*, 'Crystal Cup' */'Sky Cup'],
-    shiny: 'SYNCABLE', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', rarity: 'LEGENDARY', weight: 199,
   }),
   "potw-251": ensurePkmnBuilder({
     "species": "Celebi", release: 'ultraball',
@@ -3363,6 +3363,6 @@ export const johtoBuilder = {
     "attack": 100,
     "defense": 100,
     tiers: ['Traditional'],
-    shiny: 'SYNCABLE', rarity: 'MYTHICAL',
+    shiny: 'SYNCABLE', rarity: 'MYTHICAL', weight: 5,
   }),
 }

@@ -27,7 +27,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Synthesis'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 5,
   }),
   'potw-253': ensurePkmnBuilder({
     species: 'Grovyle',
@@ -54,7 +54,7 @@ export const hoennBuilder = {
       ['Grass Pledge', 'Outrage', 'Detect'],
       ['Bulldoze', 'Synthesis'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 21.6,
   }),
   'potw-254': ensurePkmnBuilder({
     species: 'Sceptile',
@@ -83,9 +83,9 @@ export const hoennBuilder = {
       ['Earthquake', 'Synthesis'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 52.2,
     mega: {
-      attack: 110, defense: 75, spAttack: 145, spDefense: 85, speed: 145,
+      attack: 110, defense: 75, spAttack: 145, spDefense: 85, speed: 145, weight: 55.2,
       type2: 'Dragon',
       move: ['Leaf Storm', 'Dragon Pulse'],
     },
@@ -114,7 +114,7 @@ export const hoennBuilder = {
       ['Heat Wave', 'Bulldoze', 'Defog'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2.5,
   }),
   'potw-256': ensurePkmnBuilder({
     species: 'Combusken',
@@ -141,7 +141,7 @@ export const hoennBuilder = {
       ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
       ['Heat Wave', 'Bulldoze', 'Defog'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 19.5,
   }),
   'potw-257': ensurePkmnBuilder({
     species: 'Blaziken',
@@ -170,9 +170,9 @@ export const hoennBuilder = {
       ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
       ['Heat Wave', 'Earthquake', 'Defog'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 52,
     mega: {
-      attack: 160, defense: 80, spAttack: 130, spDefense: 80, speed: 100,
+      attack: 160, defense: 80, spAttack: 130, spDefense: 80, speed: 100, weight: 52,
       move: ['Flare Blitz', 'Sky Uppercut'],
     },
   }),
@@ -201,7 +201,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Refresh'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 7.6,
   }),
   'potw-259': ensurePkmnBuilder({
     species: 'Marshtomp',
@@ -228,7 +228,7 @@ export const hoennBuilder = {
       ['Water Pledge', 'Outrage', 'Refresh'],
       ['Bulldoze', 'Sludge Wave', 'Refresh'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28,
   }),
   'potw-260': ensurePkmnBuilder({
     species: 'Swampert',
@@ -256,9 +256,9 @@ export const hoennBuilder = {
       ['Earthquake', 'Sludge Wave', 'Refresh'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 81.9,
     mega: {
-      attack: 150, defense: 110, spAttack: 95, spDefense: 110, speed: 70,
+      attack: 150, defense: 110, spAttack: 95, spDefense: 110, speed: 70, weight: 102,
       move: ['Aqua Tail', 'High Horsepower'],
     },
   }),
@@ -284,7 +284,7 @@ export const hoennBuilder = {
       ['Snarl', 'Uproar', 'Odor Sleuth'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 13.6,
   }),
   'potw-262': ensurePkmnBuilder({
     species: 'Mightyena',
@@ -309,7 +309,7 @@ export const hoennBuilder = {
       ['Snarl', 'Hyper Voice', 'Odor Sleuth'],
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 37,
   }),
   'potw-263': ensurePkmnBuilder({
     species: 'Zigzagoon',
@@ -337,7 +337,7 @@ export const hoennBuilder = {
       ['Uproar', 'Surf', 'Rototiller'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 17.5,
   }),
   'potw-264': ensurePkmnBuilder({
     species: 'Linoone',
@@ -366,7 +366,7 @@ export const hoennBuilder = {
       ['Hyper Voice', 'Surf', 'Rototiller'],
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 32.5,
   }),
   'potw-265': ensurePkmnBuilder({
     species: 'Wurmple',
@@ -386,7 +386,7 @@ export const hoennBuilder = {
       ['Acid'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 3.6,
   }),
   'potw-266': ensurePkmnBuilder({
     species: 'Silcoon',
@@ -405,7 +405,7 @@ export const hoennBuilder = {
       ['Electroweb'],
       ['Acid'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 10,
   }),
   'potw-267': ensurePkmnBuilder({
     species: 'Beautifly',
@@ -430,7 +430,7 @@ export const hoennBuilder = {
       ['Acid', 'Roost'],
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Sky Cup', 'Arceus Cup',],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28.4,
   }),
   'potw-268': ensurePkmnBuilder({
     species: 'Cascoon',
@@ -449,7 +449,7 @@ export const hoennBuilder = {
       ['Electroweb'],
       ['Acid'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 11.5,
   }),
   'potw-269': ensurePkmnBuilder({
     species: 'Dustox',
@@ -474,7 +474,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Moonlight'],
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Arceus Cup',],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 31.6,
   }),
   'potw-270': ensurePkmnBuilder({
     species: 'Lotad',
@@ -499,7 +499,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2.6,
   }),
   'potw-271': ensurePkmnBuilder({
     species: 'Lombre',
@@ -525,7 +525,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Growth'],
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 32.5,
   }),
   'potw-272': ensurePkmnBuilder({
     species: 'Ludicolo',
@@ -553,7 +553,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 55,
   }),
   'potw-273': ensurePkmnBuilder({
     species: 'Seedot',
@@ -578,7 +578,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Synthesis'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 4,
   }),
   'potw-274': ensurePkmnBuilder({
     species: 'Nuzleaf',
@@ -604,7 +604,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Growth'],
       ['Razor Leaf', 'Snarl', 'Rock Slide' ,'Synthesis'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28,
   }),
   'potw-275': ensurePkmnBuilder({
     species: 'Shiftry',
@@ -633,7 +633,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Snarl', 'Rock Slide' ,'Synthesis'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 59.6,
   }),
   'potw-276': ensurePkmnBuilder({
     species: 'Taillow',
@@ -658,7 +658,7 @@ export const hoennBuilder = {
       ['Swift', 'Wing Attack', 'Ominous Wind', 'Refresh'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2.3,
   }),
   'potw-277': ensurePkmnBuilder({
     species: 'Swellow',
@@ -683,7 +683,7 @@ export const hoennBuilder = {
       ['Boomburst', 'Sky Attack', 'Ominous Wind', 'Refresh']
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 19.8,
   }),
   'potw-278': ensurePkmnBuilder({
     species: 'Wingull',
@@ -709,7 +709,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Uproar', 'Roost'],
     ],
     tiers: ['Tiny Cup', 'Sky Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 9.5,
   }),
   'potw-279': ensurePkmnBuilder({
     species: 'Pelipper',
@@ -736,7 +736,7 @@ export const hoennBuilder = {
       ['Liquidation', 'Hurricane', 'Mist'],
       ['Air Cutter', 'Blizzard', 'Roost'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 28,
   }),
   'potw-280': ensurePkmnBuilder({
     species: 'Ralts', gender: ['male', 'female'],
@@ -764,7 +764,7 @@ export const hoennBuilder = {
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 6.6,
   }),
   'potw-281': ensurePkmnBuilder({
     species: 'Kirlia', gender: ['male', 'female'],
@@ -792,7 +792,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Recycle'],
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 20.2,
   }),
   // To get a valid key when using Dawn Stone
   'potw-281-male': ensurePkmnBuilder({
@@ -821,7 +821,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Recycle'],
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 20.2,
   }),
   'potw-282': ensurePkmnBuilder({
     species: 'Gardevoir',
@@ -850,9 +850,9 @@ export const hoennBuilder = {
       ['Signal Beam', 'Lucky Chant'],
       ['Dazzling Gleam', 'Hyper Voice', 'Heal Bell'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 48.4,
     mega: {
-      attack: 85, defense: 65, spAttack: 165, spDefense: 135, speed: 100,
+      attack: 85, defense: 65, spAttack: 165, spDefense: 135, speed: 100, weight: 48.4,
       move: ['Psychic', 'Hyper Voice_Pixelate'],
     },
   }),
@@ -879,7 +879,7 @@ export const hoennBuilder = {
       ['Bubble', 'Sweet Scent'],
     ],
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1.7,
   }),
   'potw-284': ensurePkmnBuilder({
     species: 'Masquerain',
@@ -905,7 +905,7 @@ export const hoennBuilder = {
       ['Liquidation', 'Stun Spore'],
       ['Air Cutter', 'Roost'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 3.6,
   }),
   'potw-285': ensurePkmnBuilder({
     species: 'Shroomish',
@@ -929,7 +929,7 @@ export const hoennBuilder = {
       ['Acid', 'Synthesis'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 4.5,
   }),
   'potw-286': ensurePkmnBuilder({
     species: 'Breloom',
@@ -955,7 +955,7 @@ export const hoennBuilder = {
       ['Vacuum Wave', 'Poison Jab', 'Leech Seed'],
       ['Rock Slide', 'Synthesis'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 39.2,
   }),
   'potw-287': ensurePkmnBuilder({
     species: 'Slakoth',
@@ -983,7 +983,7 @@ export const hoennBuilder = {
       ['Play Rough', 'Slack Off'],
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 24,
   }),
   'potw-288': ensurePkmnBuilder({
     species: 'Vigoroth',
@@ -1011,7 +1011,7 @@ export const hoennBuilder = {
       ['Gunk Shot', 'Focus Energy'],
       ['Earthquake', 'Slack Off'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 46.5,
   }),
   'potw-289': ensurePkmnBuilder({
     species: 'Slaking',
@@ -1039,7 +1039,7 @@ export const hoennBuilder = {
       ['Gunk Shot', 'Yawn'],
       ['Earthquake', 'Slack Off'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 130.5,
   }),
   'potw-290': ensurePkmnBuilder({
     species: 'Nincada',
@@ -1063,7 +1063,7 @@ export const hoennBuilder = {
       ['Hidden Power_Electric', 'Flash']
     ],
     tiers: ['Tiny Cup'],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 5.5,
   }),
   'potw-291': ensurePkmnBuilder({
     species: 'Ninjask',
@@ -1088,7 +1088,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Spark', 'Detect'],
       ['X-Scissor', 'Hidden Power_Water', 'Defog'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 12,
   }),
   'potw-292': ensurePkmnBuilder({
     species: 'Shedinja',
@@ -1112,7 +1112,7 @@ export const hoennBuilder = {
       ['Phantom Force', 'Metal Claw', 'Detect'],
       ['Shadow Sneak', 'X-Scissor', 'Hidden Power_Ground', 'Sand Attack'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1.2,
   }),
   'potw-293': ensurePkmnBuilder({
     species: 'Whismur',
@@ -1137,7 +1137,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Supersonic'],
       ['Surf', 'Supersonic'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 16.3,
   }),
   'potw-294': ensurePkmnBuilder({
     species: 'Loudred',
@@ -1165,7 +1165,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Howl'],
       ['Surf', 'Supersonic'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 40.5,
   }),
   'potw-295': ensurePkmnBuilder({
     species: 'Exploud',
@@ -1192,7 +1192,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Howl'],
       ['Surf', 'Supersonic'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 84,
   }),
   'potw-296': ensurePkmnBuilder({
     species: 'Makuhita',
@@ -1218,7 +1218,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Focus Energy'],
       ['Bulldoze', 'Wide Guard'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 86.4,
   }),
   'potw-297': ensurePkmnBuilder({
     species: 'Hariyama',
@@ -1245,7 +1245,7 @@ export const hoennBuilder = {
       ['Low Sweep', 'Throat Chop', 'Bullet Punch', 'Focus Energy'],
       ['Earthquake', 'Wide Guard'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 253.8,
   }),
   'potw-298': ensurePkmnBuilder({
     species: 'Azurill',
@@ -1268,7 +1268,7 @@ export const hoennBuilder = {
       ['Charm'],
       ['Uproar', 'Refresh'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2,
   }),
   'potw-299': ensurePkmnBuilder({
     species: 'Nosepass',
@@ -1294,7 +1294,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Gravity'],
       ['Discharge', 'Wide Guard'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 97,
   }),
   'potw-300': ensurePkmnBuilder({
     species: 'Skitty',
@@ -1319,7 +1319,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Heal Bell'],
       ['Disarming Voice', 'Uproar', 'Heal Bell'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 11,
   }),
   'potw-301': ensurePkmnBuilder({
     species: 'Delcatty',
@@ -1346,7 +1346,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Thunder Wave_Normalize'],
       ['Disarming Voice', 'Hyper Voice', 'Heal Bell'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 32.6,
   }),
   'potw-302': ensurePkmnBuilder({
     species: 'Sableye',
@@ -1373,9 +1373,9 @@ export const hoennBuilder = {
       ['Metal Burst', 'Ice Punch'],
       ['Snarl', 'Dazzling Gleam', 'Pain Split']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 11,
     mega: {
-      attack: 85, defense: 125, spAttack: 85, spDefense: 125, speed: 20,
+      attack: 85, defense: 125, spAttack: 85, spDefense: 125, speed: 20, weight: 161,
       move: ['Foul Play', 'Shadow Claw'],
     },
   }),
@@ -1404,9 +1404,9 @@ export const hoennBuilder = {
       ['Metal Burst', 'Ice Punch', 'Fake Tears'],
       ['Rock Slide', 'Sweet Scent'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 11.5,
     mega: {
-      attack: 105, defense: 125, spAttack: 55, spDefense: 95, speed: 50,
+      attack: 105, defense: 125, spAttack: 55, spDefense: 95, speed: 50, weight: 23.5,
       move: ['Iron Head', 'Play Rough'],
     }
   }),
@@ -1435,7 +1435,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Endure'],
       ['Uproar', 'Rock Polish'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 60,
   }),
   'potw-305': ensurePkmnBuilder({
     species: 'Lairon',
@@ -1463,7 +1463,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Metal Sound'],
       ['Earthquake', 'Rock Polish']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 120,
   }),
   'potw-306': ensurePkmnBuilder({
     species: 'Aggron',
@@ -1494,9 +1494,9 @@ export const hoennBuilder = {
       ['Ice Punch', 'Metal Sound'],
       ['Earthquake', 'Rock Polish'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 360,
     mega: {
-      attack: 140, defense: 230, spAttack: 60, spDefense: 80, speed: 50,
+      attack: 140, defense: 230, spAttack: 60, spDefense: 80, speed: 50, weight: 395,
       move: ['Iron Tail', 'Stone Edge'],
     },
   }),
@@ -1525,7 +1525,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Gravity'],
       ['Swift', 'Pain Split']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 11.2,
   }),
   'potw-308': ensurePkmnBuilder({
     species: 'Medicham',
@@ -1552,9 +1552,9 @@ export const hoennBuilder = {
       ['Ice Punch', 'Gravity'],
       ['Rock Slide', 'Pain Split'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 31.5,
     mega: {
-      attack: 100, defense: 85, spAttack: 80, spDefense: 85, speed: 100,
+      attack: 100, defense: 85, spAttack: 80, spDefense: 85, speed: 100, weight: 31.5,
       move: ['Psycho Cut', 'High Jump Kick'],
     },
   }),
@@ -1580,7 +1580,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Charge'],
       ['Discharge', 'Snarl', 'Double Team'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 15.2,
   }),
   'potw-310': ensurePkmnBuilder({
     species: 'Manectric',
@@ -1605,9 +1605,9 @@ export const hoennBuilder = {
       ['Signal Beam', 'Charge'],
       ['Discharge', 'Snarl', 'Howl'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 40.2,
     mega: {
-      attack: 75, defense: 80, spAttack: 135, spDefense: 80, speed: 135,
+      attack: 75, defense: 80, spAttack: 135, spDefense: 80, speed: 135, weight: 44,
       move: ['Thunder'],
     }
   }),
@@ -1635,7 +1635,7 @@ export const hoennBuilder = {
       ['Electroweb', 'Iron Tail', 'Wish'],
       ['Discharge', 'Uproar', 'Bestow'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 4.2,
   }),
   'potw-312': ensurePkmnBuilder({
     species: 'Minun',
@@ -1661,7 +1661,7 @@ export const hoennBuilder = {
       ['Electroweb', 'Iron Tail', 'Wish'],
       ['Discharge', 'Uproar', 'Bestow'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 4.2,
   }),
   'potw-313': ensurePkmnBuilder({
     species: 'Volbeat',
@@ -1687,7 +1687,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Wish'],
       ['Dazzling Gleam', 'Moonlight'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 17.7,
   }),
   'potw-314': ensurePkmnBuilder({
     species: 'Illumise',
@@ -1714,7 +1714,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Confuse Ray'],
       ['Air Cutter', 'Moonlight'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 17.7,
   }),
   'potw-315': ensurePkmnBuilder({
     species: 'Roselia',
@@ -1739,7 +1739,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Toxic'],
       ['Razor Leaf', 'Swift', 'Grassy Terrain'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2,
   }),
   'potw-316': ensurePkmnBuilder({
     species: 'Gulpin',
@@ -1765,7 +1765,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Poison Gas'],
       ['Sludge Wave', 'Infestation', 'Toxic'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 10.3,
   }),
   'potw-317': ensurePkmnBuilder({
     species: 'Swalot',
@@ -1791,7 +1791,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Poison Gas'],
       ['Sludge Wave', 'Infestation', 'Toxic'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 80,
   }),
   'potw-318': ensurePkmnBuilder({
     species: 'Carvanha',
@@ -1815,7 +1815,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Scary Face'],
       ['Surf', 'Snarl', 'Uproar', 'Double Team'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 20.8,
   }),
   'potw-319': ensurePkmnBuilder({
     species: 'Sharpedo',
@@ -1841,9 +1841,9 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Scary Face'],
       ['Surf', 'Snarl', 'Uproar', 'Screech']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 88.8,
     mega: {
-      attack: 140, defense: 70, spAttack: 110, spDefense: 65, speed: 105,
+      attack: 140, defense: 70, spAttack: 110, spDefense: 65, speed: 105, weight: 130.3,
       move: ['Liquidation', 'Night Slash']
     }
   }),
@@ -1870,7 +1870,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Amnesia'],
       ['Surf', 'Uproar', 'Noble Roar'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 130,
   }),
   'potw-321': ensurePkmnBuilder({
     species: 'Wailord',
@@ -1896,7 +1896,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Amnesia'],
       ['Surf', 'Hyper Voice', 'Noble Roar'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 398,
   }),
   'potw-322': ensurePkmnBuilder({
     species: 'Numel',
@@ -1920,7 +1920,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Headbutt', 'Yawn'],
       ['Magnitude', 'Rock Slide', 'Sandstorm'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 24,
   }),
   'potw-323': ensurePkmnBuilder({
     species: 'Camerupt',
@@ -1945,9 +1945,9 @@ export const hoennBuilder = {
       ['Earth Power', 'Headbutt', 'Yawn'],
       ['Earthquake', 'Rock Slide', 'Sandstorm'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 220,
     mega: {
-      attack: 120, defense: 100, spAttack: 145, spDefense: 105, speed: 20,
+      attack: 120, defense: 100, spAttack: 145, spDefense: 105, speed: 20, weight: 320.5,
       move: ['Flamethrower', 'Earth Power'],
     },
   }),
@@ -1974,7 +1974,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Amnesia'],
       ['Lava Plume', 'Earthquake', 'Smokescreen'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 80.4,
   }),
   'potw-325': ensurePkmnBuilder({
     species: 'Spoink',
@@ -1999,7 +1999,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Telekinesis'],
       ['Bulldoze', /*'Magic Coat'*/],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 30.6,
   }),
   'potw-326': ensurePkmnBuilder({
     species: 'Grumpig',
@@ -2025,7 +2025,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Telekinesis'],
       ['Bulldoze', /*'Magic Coat'*/],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 71.5,
   }),
   // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
   'potw-327': ensurePkmnBuilder({
@@ -2055,7 +2055,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Recycle'],
       // ['Teeter Dance'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 5,
   }),
   'potw-328': ensurePkmnBuilder({
     species: 'Trapinch',
@@ -2079,7 +2079,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Focus Energy'],
       ['Fissure', 'First Impression', 'Sand Attack'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 15.3,
   }),
   'potw-329': ensurePkmnBuilder({
     species: 'Vibrava',
@@ -2106,7 +2106,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Tailwind'],
       ['Earthquake', 'First Impression', 'Sand Attack']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 15.3,
   }),
   'potw-330': ensurePkmnBuilder({
     species: 'Flygon',
@@ -2134,7 +2134,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Tailwind'],
       ['Earthquake', 'First Impression', 'Sand Attack'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 82,
   }),
   'potw-331': ensurePkmnBuilder({
     species: 'Cacnea',
@@ -2160,7 +2160,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Fell Stinger', 'Cotton Spore'],
       ['Acid', 'Synthesis'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 51.3,
   }),
   'potw-332': ensurePkmnBuilder({
     species: 'Cacturne',
@@ -2186,7 +2186,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Fell Stinger', 'Cotton Spore'],
       ['Acid', 'Synthesis'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 77.4,
   }),
   'potw-333': ensurePkmnBuilder({
     species: 'Swablu',
@@ -2211,7 +2211,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Astonish', 'Cotton Guard'],
       ['Swift', 'Dazzling Gleam', 'Heal Bell'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1.2,
   }),
   'potw-334': ensurePkmnBuilder({
     species: 'Altaria',
@@ -2238,9 +2238,10 @@ export const hoennBuilder = {
       ['Air Cutter', 'Draco Meteor', 'Ice Beam', 'Cotton Guard'],
       ['Dazzling Gleam', 'Heal Bell'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 20.6,
     mega: {
-      type2: 'Fairy', attack: 110, defense: 110, spAttack: 110, spDefense: 105, speed: 80,
+      type2: 'Fairy',
+      attack: 110, defense: 110, spAttack: 110, spDefense: 105, speed: 80, weight: 20.6,
       move: ['Dragon Pulse', 'Hyper Voice_Pixelate'],
     }
   }),
@@ -2271,7 +2272,7 @@ export const hoennBuilder = {
       ['Throat Chop', 'Hone Claws'],
       ['Rock Slide', 'Toxic'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 40.3,
   }),
   'potw-336': ensurePkmnBuilder({
     species: 'Seviper',
@@ -2296,7 +2297,7 @@ export const hoennBuilder = {
       ['Throat Chop', 'Venom Drench'],
       ['Sludge Wave', 'Earthquake', 'Haze'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 52.5,
   }),
   'potw-337': ensurePkmnBuilder({
     species: 'Lunatone',
@@ -2323,7 +2324,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Power Gem', 'Embargo'],
       ['Blizzard', 'Moonlight'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 168,
   }),
   'potw-338': ensurePkmnBuilder({
     species: 'Solrock',
@@ -2350,7 +2351,7 @@ export const hoennBuilder = {
       ['Iron Head', 'Zen Headbutt', 'Trick Room'],
       ['Heat Wave', 'Morning Sun'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 154,
   }),
   'potw-339': ensurePkmnBuilder({
     species: 'Barboach',
@@ -2374,7 +2375,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Whirlpool', 'Tickle'],
       ['Muddy Water', 'Magnitude', 'Acid', 'Mud Sport'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1.9,
   }),
   'potw-340': ensurePkmnBuilder({
     species: 'Whiscash',
@@ -2401,7 +2402,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Whirlpool', 'Thrash', 'Tickle'],
       ['Muddy Water', 'Earthquake', 'Blizzard', 'Mud Sport'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 23.6,
   }),
   'potw-341': ensurePkmnBuilder({
     species: 'Corphish',
@@ -2428,7 +2429,7 @@ export const hoennBuilder = {
       ['Liquidation', 'Dragon Dance'],
       ['Surf', 'Sludge Wave', 'Calm Mind'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 11.5,
   }),
   'potw-342': ensurePkmnBuilder({
     species: 'Crawdaunt',
@@ -2456,7 +2457,7 @@ export const hoennBuilder = {
       ['Liquidation', 'Dragon Dance'],
       ['Surf', 'Snarl', 'Sludge Wave', 'Calm Mind'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 32.8,
   }),
   'potw-343': ensurePkmnBuilder({
     species: 'Baltoy',
@@ -2483,7 +2484,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Gravity'],
       ['Earthquake', 'Dazzling Gleam', 'Recycle'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 21.5,
   }),
   'potw-344': ensurePkmnBuilder({
     species: 'Claydol',
@@ -2511,7 +2512,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Gravity'],
       ['Earthquake', 'Dazzling Gleam', 'Recycle'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 108,
   }),
   'potw-345': ensurePkmnBuilder({
     species: 'Lileep',
@@ -2535,7 +2536,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Tickle'],
       ['Sludge Wave', 'Rock Slide', 'Synthesis'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 23.8,
   }),
   'potw-346': ensurePkmnBuilder({
     species: 'Cradily',
@@ -2561,7 +2562,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Tickle'],
       ['Sludge Wave', 'Rock Slide', 'Synthesis'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 60.4,
   }),
   'potw-347': ensurePkmnBuilder({
     species: 'Anorith',
@@ -2586,7 +2587,7 @@ export const hoennBuilder = {
       ['Liquidation', 'Screech'],
       ['Rock Slide', 'Earthquake', 'Mud Sport'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 12.5,
   }),
   'potw-348': ensurePkmnBuilder({
     species: 'Armaldo',
@@ -2613,7 +2614,7 @@ export const hoennBuilder = {
       ['Smack Down', 'Liquidation', 'Screech'],
       ['Rock Slide', 'Earthquake', 'Mud Sport'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 68.2,
   }),
   'potw-349': ensurePkmnBuilder({
     species: 'Feebas',
@@ -2637,7 +2638,7 @@ export const hoennBuilder = {
       ['Swift', 'Hypnosis'],
       ['Surf', 'Icy Wind', 'Mist'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 7.4,
   }),
   'potw-350': ensurePkmnBuilder({
     species: 'Milotic',
@@ -2663,11 +2664,11 @@ export const hoennBuilder = {
       ['Iron Head', 'Coil'],
       ['Surf', 'Disarming Voice', 'Refresh'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 162,
   }),
   'potw-351': ensurePkmnBuilder({
     species: 'Castform',
-    syncableForms: ['sunny', 'rainy', 'snowy'], shiny: 'WILD',
+    syncableForms: ['sunny', 'rainy', 'snowy'], shiny: 'WILD', weight: 0.8,
     type1: 'Normal', tiers: ['Traditional', 'Emerald Cup'/*, 'Ultra Cup'*/],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
@@ -2691,7 +2692,8 @@ export const hoennBuilder = {
   }),
   'potw-351-sunny': ensurePkmnBuilder({
     species: 'Castform',
-    type1: 'Fire', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'/*, 'Ultra Cup'*/],
+    type1: 'Fire', shiny: 'WILD',  weight: 0.8,
+    tiers: ['Traditional', 'Emerald Cup'/*, 'Ultra Cup'*/],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2714,7 +2716,8 @@ export const hoennBuilder = {
   }),
   'potw-351-rainy': ensurePkmnBuilder({
     species: 'Castform',
-    type1: 'Water', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'/*, 'Ultra Cup'*/],
+    type1: 'Water', shiny: 'WILD', weight: 0.8,
+    tiers: ['Traditional', 'Emerald Cup'/*, 'Ultra Cup'*/],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2737,7 +2740,8 @@ export const hoennBuilder = {
   }),
   'potw-351-snowy': ensurePkmnBuilder({
     species: 'Castform',
-    type1: 'Ice', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'/*, 'Ultra Cup'*/],
+    type1: 'Ice', shiny: 'WILD', weight: 0.8,
+    tiers: ['Traditional', 'Emerald Cup'/*, 'Ultra Cup'*/],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2784,7 +2788,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Camouflage'],
       ['Swift', 'Rock Slide', 'Wonder Room'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 22,
   }),
   'potw-353': ensurePkmnBuilder({
     species: 'Shuppet',
@@ -2810,7 +2814,7 @@ export const hoennBuilder = {
       ['Gunk Shot', 'Magic Room'],
       ['Dazzling Gleam', 'Magic Room'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 2.3,
   }),
   'potw-354': ensurePkmnBuilder({
     species: 'Banette',
@@ -2837,9 +2841,9 @@ export const hoennBuilder = {
       ['Gunk Shot', 'Magic Room'],
       ['Dazzling Gleam', 'Magic Room'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 12.5,
     mega: {
-      attack: 165, defense: 75, spAttack: 93, spDefense: 83, speed: 75,
+      attack: 165, defense: 75, spAttack: 93, spDefense: 83, speed: 75, weight: 13,
       move: ['Phantom Force'],
     }
   }),
@@ -2866,7 +2870,7 @@ export const hoennBuilder = {
       ['Dark Pulse', 'Confuse Ray'],
       ['Icy Wind', 'Gravity'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 15,
   }),
   'potw-356': ensurePkmnBuilder({
     species: 'Dusclops', type1: 'Ghost',
@@ -2892,7 +2896,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Confuse Ray'],
       ['Icy Wind', 'Gravity']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 30.6,
   }),
   'potw-357': ensurePkmnBuilder({
     species: 'Tropius',
@@ -2918,7 +2922,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Leaf Tornado', 'Bestow'],
       ['Outrage', 'Roost'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 100,
   }),
   'potw-358': ensurePkmnBuilder({
     species: 'Chimecho',
@@ -2945,7 +2949,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Heal Bell'],
       ['Dazzling Gleam', 'Heal Pulse'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 1,
   }),
   'potw-359': ensurePkmnBuilder({
     species: 'Absol',
@@ -2974,9 +2978,9 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Razor Wind', 'Detect'],
       ['Rock Slide', 'Mist'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 47,
     mega: {
-      attack: 150, defense: 60, spAttack: 115, spDefense: 60, speed: 115,
+      attack: 150, defense: 60, spAttack: 115, spDefense: 60, speed: 115, weight: 49,
       move: ['Throat Chop'],
     },
   }),
@@ -2996,7 +3000,7 @@ export const hoennBuilder = {
       ['Counter', 'Amnesia'],
       ['Counter', 'Charm'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 14,
   }),
   'potw-361': ensurePkmnBuilder({
     species: 'Snorunt', gender: ['male', 'female'],
@@ -3020,7 +3024,7 @@ export const hoennBuilder = {
       ['Weather Ball', 'Fake Tears'],
       ['Icy Wind', 'Hex', 'Safeguard']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 16.8,
   }),
   // To get a valid key when using Dawn Stone
   'potw-361-female': ensurePkmnBuilder({
@@ -3045,7 +3049,7 @@ export const hoennBuilder = {
       ['Weather Ball', 'Fake Tears'],
       ['Icy Wind', 'Hex', 'Safeguard']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 16.8,
   }),
   'potw-362': ensurePkmnBuilder({
     species: 'Glalie', gender: ['male', 'female'],
@@ -3071,9 +3075,9 @@ export const hoennBuilder = {
       ['Weather Ball', 'Fake Tears'],
       ['Earthquake', 'Safeguard']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 256.5,
     mega: {
-      attack: 120, defense: 80, spAttack: 120, spDefense: 80, speed: 100,
+      attack: 120, defense: 80, spAttack: 120, spDefense: 80, speed: 100, weight: 350.2,
       move: ['Blizzard'],
     },
   }),
@@ -3100,7 +3104,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Aurora Beam', 'Yawn'],
       ['Powder Snow', 'Surf', 'Bulldoze', 'Baby-Doll Eyes'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 39.5,
   }),
   'potw-364': ensurePkmnBuilder({
     species: 'Sealeo',
@@ -3126,7 +3130,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Aurora Beam', 'Yawn'],
       ['Icy Wind', 'Surf', 'Bulldoze', 'Baby-Doll Eyes'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 87.6,
   }),
   'potw-365': ensurePkmnBuilder({
     species: 'Walrein',
@@ -3152,7 +3156,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Yawn'],
       ['Surf', 'Earthquake', 'Belly Drum'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 150.6,
   }),
   'potw-366': ensurePkmnBuilder({
     species: 'Clamperl',
@@ -3176,7 +3180,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Barrier'],
       ['Muddy Water', 'Icy Wind', 'Refresh'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 52.5,
   }),
   'potw-367': ensurePkmnBuilder({
     species: 'Huntail',
@@ -3201,7 +3205,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Barrier'],
       ['Muddy Water', 'Blizzard', 'Refresh'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 27,
   }),
   'potw-368': ensurePkmnBuilder({
     species: 'Gorebyss',
@@ -3226,7 +3230,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Barrier'],
       ['Muddy Water', 'Blizzard', 'Refresh'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 22.6,
   }),
   'potw-369': ensurePkmnBuilder({
     species: 'Relicanth',
@@ -3252,7 +3256,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Yawn'],
       ['Surf', 'Flail', 'Safeguard']
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 23.4,
   }),  
   'potw-370': ensurePkmnBuilder({
     species: 'Luvdisc',
@@ -3275,7 +3279,7 @@ export const hoennBuilder = {
       ['Liquidation', 'Heart Stamp', 'Sweet Kiss'],
       ['Surf', 'Swift', 'Heal Pulse'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 8.7,
   }),
   'potw-371': ensurePkmnBuilder({
     species: 'Bagon',
@@ -3299,7 +3303,7 @@ export const hoennBuilder = {
       ['Flamethrower'],
       ['Outrage', 'Rock Slide', 'Dragon Dance'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 42.1,
   }),
   'potw-372': ensurePkmnBuilder({
     species: 'Shelgon',
@@ -3323,7 +3327,7 @@ export const hoennBuilder = {
       ['Flamethrower'],
       ['Outrage', 'Rock Slide', 'Dragon Dance'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 110.5,
   }),
   'potw-373': ensurePkmnBuilder({
     species: 'Salamence',
@@ -3349,9 +3353,9 @@ export const hoennBuilder = {
       ['Flamethrower'],
       ['Draco Meteor', 'Zen Headbutt', 'Dragon Dance'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 102.6,
     mega: {
-      attack: 145, defense: 130, spAttack: 120, spDefense: 90, speed: 120,
+      attack: 145, defense: 130, spAttack: 120, spDefense: 90, speed: 120, weight: 112.6,
       move: ['Dragon Rush', 'Double-Edge_Aerilate']
     },
   }),
@@ -3372,7 +3376,7 @@ export const hoennBuilder = {
       ['Iron Head', 'Iron Defense'],
       ['Headbutt'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 95.2,
   }),
   'potw-375': ensurePkmnBuilder({
     species: 'Metang',
@@ -3399,7 +3403,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Hone Claws'],
       ['Earthquake', 'Gravity'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 202.5,
     tiers: [/*, 'Ultra Cup'*/],
   }),
   'potw-376': ensurePkmnBuilder({
@@ -3427,16 +3431,16 @@ export const hoennBuilder = {
       ['Ice Punch', 'Hone Claws'],
       ['Earthquake', 'Gravity'],
     ],
-    shiny: 'WILD',
+    shiny: 'WILD', weight: 550,
     mega: {
-      attack: 145, defense: 150, spAttack: 105, spDefense: 115, speed: 110,
+      attack: 145, defense: 150, spAttack: 105, spDefense: 115, speed: 110, weight: 942.9,
       move: ['Meteor Mash', 'Zen Headbutt'],
     }
   }),
   'potw-377': ensurePkmnBuilder({
     species: 'Regirock', type1: 'Rock',
     tiers: ['Traditional', 'Emerald Cup'],
-    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 230,
     pokedex: `REGIROCK was sealed away by people long ago. If this POKéMON's body is damaged in battle, it is said to seek out suitable rocks on its own to repair itself.`,
     hp: 80, attack: 100, defense: 200, spAttack: 50, spDefense: 100, speed: 50,
     move: ['Stone Edge'],
@@ -3457,7 +3461,7 @@ export const hoennBuilder = {
   'potw-378': ensurePkmnBuilder({
     species: 'Regice', type1: 'Ice',
     tiers: ['Traditional', 'Emerald Cup'],
-    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 175,
     pokedex: `REGICE's body was made during an ice age. The deep-frozen body can't be melted, even by fire. This POKéMON controls frigid air of minus 328 degrees F.`,
     hp: 80, attack: 50, defense: 100, spAttack: 100, spDefense: 200, speed: 50,
     move: ['Blizzard'],
@@ -3478,7 +3482,7 @@ export const hoennBuilder = {
   'potw-379': ensurePkmnBuilder({
     species: 'Registeel', type1: 'Steel',
     tiers: ['Traditional', 'Emerald Cup'],
-    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 205,
     pokedex: `REGISTEEL has a body that is harder than any kind of metal. Its body is apparently hollow. No one has any idea what this POKéMON eats.`,
     hp: 80, attack: 75, defense: 150, spAttack: 75, spDefense: 150, speed: 50,
     move: ['Iron Head'],
@@ -3500,7 +3504,7 @@ export const hoennBuilder = {
   'potw-380': ensurePkmnBuilder({
     species: 'Latias',
     type1: 'Dragon', type2: 'Psychic',
-    shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 40,
     tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'],
     pokedex: `LATIAS is highly sensitive to the emotions of people. If it senses any hostility, this POKéMON ruffles the feathers all over its body and cries shrilly to intimidate the foe.`,
     hp: 80, attack: 80, defense: 90, spAttack: 110, spDefense: 130, speed: 110,
@@ -3525,14 +3529,14 @@ export const hoennBuilder = {
       ['Draco Meteor', 'Zen Headbutt', 'Shadow Claw', 'Magic Room'],
     ],
     mega: {
-      attack: 100, defense: 120, spAttack: 140, spDefense: 150, speed: 110,
+      attack: 100, defense: 120, spAttack: 140, spDefense: 150, speed: 110, weight: 52,
       move: ['Dragon Pulse', 'Psychic'],
     }
   }),
   'potw-381': ensurePkmnBuilder({
     species: 'Latios',
     type1: 'Dragon', type2: 'Psychic',
-    shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 60,
     tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'],
     pokedex: `LATIOS has the ability to make its foe see an image of what it has seen or imagines in its head. This POKéMON is intelligent and understands human speech.`,
     hp: 80, attack: 90, defense: 80, spAttack: 130, spDefense: 110, speed: 110,
@@ -3557,14 +3561,14 @@ export const hoennBuilder = {
       ['Draco Meteor', 'Zen Headbutt', 'Steel Wing', 'Wonder Room']
     ],
     mega: {
-      attack: 130, defense: 100, spAttack: 160, spDefense: 120, speed: 110,
+      attack: 130, defense: 100, spAttack: 160, spDefense: 120, speed: 110, weight: 70,
       move: ['Dragon Pulse', 'Psychic'],
     }
   }),
   'potw-382': ensurePkmnBuilder({
     species: 'Kyogre',
     type1: 'Water',
-    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 352,
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
@@ -3586,14 +3590,14 @@ export const hoennBuilder = {
       // ['Earthquake', 'Rock Slide', 'Safeguard'],
     ],
     mega: {
-      attack: 150, defense: 90, spAttack: 180, spDefense: 160, speed: 90,
+      attack: 150, defense: 90, spAttack: 180, spDefense: 160, speed: 90, weight: 430,
       move: ['Origin Pulse']
     }
   }),
   'potw-383': ensurePkmnBuilder({
     species: 'Groudon',
     type1: 'Ground',
-    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 950,
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
@@ -3616,14 +3620,14 @@ export const hoennBuilder = {
       // ['Lava Plume', 'Rock Slide', 'Safeguard'],
     ],
     mega: {
-      attack: 180, defense: 160, spAttack: 150, spDefense: 90, speed: 90,
+      attack: 180, defense: 160, spAttack: 150, spDefense: 90, speed: 90, weight: 999.7,
       move: ['Precipice Blades', 'Eruption'],
     },
   }),
   'potw-384': ensurePkmnBuilder({
      species: 'Rayquaza',
      type1: 'Dragon', type2: 'Flying',
-     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
+     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 206.5,
      tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'],
      pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
      hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
@@ -3645,14 +3649,14 @@ export const hoennBuilder = {
       ['Extreme Speed', 'Dragon Dance'],
     ],
     mega: {
-      attack: 180, defense: 100, spAttack: 180, spDefense: 100, speed: 115,
+      attack: 180, defense: 100, spAttack: 180, spDefense: 100, speed: 115, weight: 392,
       move: ['Dragon Pulse', 'Dragon Ascent']
     }
   }),
   'potw-385': ensurePkmnBuilder({
     species: 'Jirachi',
     type1: 'Steel', type2: 'Psychic',
-    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL',
+    shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 1.1,
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `A legend states that JIRACHI will make true any wish that is written on notes attached to its head when it awakens. If this POKéMON senses danger, it will fight without awakening.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
@@ -3676,7 +3680,7 @@ export const hoennBuilder = {
   'potw-386': ensurePkmnBuilder({
     species: 'Deoxys',
     syncableForms: ['attack', 'defense', 'speed'],
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL', weight: 60.8,
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 150,
@@ -3701,7 +3705,7 @@ export const hoennBuilder = {
   }),
   'potw-386-attack': ensurePkmnBuilder({
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL', weight: 60.8,
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 180, defense: 20, spAttack: 180, spDefense: 20, speed: 150,
@@ -3726,7 +3730,7 @@ export const hoennBuilder = {
   }),
   'potw-386-defense': ensurePkmnBuilder({
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL', weight: 60.8,
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 70, defense: 160, spAttack: 70, spDefense: 160, speed: 90,
@@ -3751,7 +3755,7 @@ export const hoennBuilder = {
   }),
   'potw-386-speed': ensurePkmnBuilder({
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball', rarity: 'MYTHICAL', weight: 60.8,
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 95, defense: 90, spAttack: 95, spDefense: 90, speed: 180,
