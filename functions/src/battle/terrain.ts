@@ -53,7 +53,7 @@ export const Terrains: TerrainsMapType = {
     onAfterCasterMove: (_, target) => {
       const log = new Log()
       if (target.status) {
-        log.add(`${target.species} is no longer ${target.status.name}ed due to the mist`)
+        log.add(`${target.species} was cured by the misty terrain`)
         target.status = undefined
       }
       if (getCondition(target, 'Confusion')) {
