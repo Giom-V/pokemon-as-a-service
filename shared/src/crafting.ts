@@ -432,9 +432,6 @@ export const Recipes = {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
         msg: 'Obtain the DPPt Catching Charm'
-      }, {
-        completed: () => false,
-        msg: 'Not ready yet'
       }]
     }
   }),
@@ -450,9 +447,6 @@ export const Recipes = {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
         msg: 'Obtain the DPPt Catching Charm'
-      }, {
-        completed: () => false,
-        msg: 'Not ready yet'
       }]
     }
   }),
@@ -468,9 +462,6 @@ export const Recipes = {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
         msg: 'Obtain the DPPt Catching Charm'
-      }, {
-        completed: () => false,
-        msg: 'Not ready yet'
       }]
     }
   }),

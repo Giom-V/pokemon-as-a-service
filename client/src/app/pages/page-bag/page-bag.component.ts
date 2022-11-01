@@ -22,23 +22,6 @@ interface Item {
   functional: 'functional' | ''
 }
 
-interface KeyItem {
-  label: string
-  badge: string
-  src: string
-}
-
-const KeyItems = {
-  [Quests.SQUIRTBOTTLE]: {
-    label: 'Squirtbottle',
-    badge: 'potw-item-squirtbottle',
-  },
-  [Quests.DEVONSCOPE]: {
-    label: 'Devon Scope',
-    badge: 'potw-item-devonscope',
-  },
-}
-
 @Component({
   selector: 'app-page-bag',
   templateUrl: './page-bag.component.html',
@@ -80,7 +63,6 @@ export class PageBagComponent implements OnInit, OnDestroy {
     material: [],
     fossil: [],
   }
-  keyItems: KeyItem[] = []
   itemUse?: F.UseItem.Res
   action: string
   /** Capture Gyroscope data for Inkay */
@@ -118,9 +100,8 @@ export class PageBagComponent implements OnInit, OnDestroy {
           material: [],
           fossil: [],
         }
-        this.keyItems = []
         // Now repull
-        const {items, hiddenItemsFound} = user
+        const {items} = user
         for (const [key, count] of ItemEntries(items)) {
           if (count <= 0 || isNaN(count)) {
             continue;
@@ -129,6 +110,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
           if (items[key] && ITEMS[key]) {
             const {category, label, functional, direct} = ITEMS[key]
             // const id = key.replace(/ /g, '-')
+            console.log(key)
             this.bag[category].push({
               count,
               key,
@@ -148,15 +130,6 @@ export class PageBagComponent implements OnInit, OnDestroy {
             })
           } else {
             console.warn('You have an item', key, 'that is not a canonical item')
-          }
-        }
-    
-        for (const [key, value] of Object.entries(KeyItems)) {
-          if (hiddenItemsFound.includes(key)) {
-            this.keyItems.push({
-              ...value,
-              src: Sprite.quest(value.badge)
-            })
           }
         }
       }

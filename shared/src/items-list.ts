@@ -34,11 +34,11 @@ export interface Item {
   /**
    * Whether this item is useful for battles.
    */
-  battle: boolean
+  battle?: boolean
   /**
    * Whether this item is useful for daycare.
    */
-  daycare: boolean
+  daycare?: boolean
   /**
    * Whether this item is actionable in your bag.
    */
@@ -105,7 +105,6 @@ const GEM = (type: Type): Item => {
     buy: 6, sell: 3,
     description: `An item to be held by a Pokémon. It increases the power of ${type}-type attacks once.`,
     battle: true,
-    daycare: false,
   }
 }
 
@@ -115,9 +114,7 @@ const RKS_MEMORY = (type: Type): Item => {
     category: 'battle',
     buy: 0, sell: 3,
     description: `An item to be held by a specific Pokémon. It contains ${type}-type data and changes its type.`,
-    battle: true,
-    daycare: false,
-  }
+    battle: true,  }
 }
 
 const APRICORN_BALL = (label): Item => {
@@ -125,9 +122,7 @@ const APRICORN_BALL = (label): Item => {
     label,
     category: 'balls',
     description: 'A Poké Ball made from an Apricorn that can catch certain Pokémon',
-    buy: 0, sell: 3,
-    battle: false,
-    daycare: false,
+    buy: 0, sell: 3,    
   }
 }
 
@@ -136,9 +131,7 @@ const DEVON_BALL = (label): Item => {
     label,
     category: 'balls',
     description: 'A Poké Ball produced by the Devon Corporation that can catch certain Pokémon',
-    buy: 4, sell: 3,
-    battle: false,
-    daycare: false,
+    buy: 4, sell: 3,    
   }
 }
 
@@ -151,7 +144,7 @@ function Pokeball(opts: {label: string, description: string, buy: number, sell: 
   return {
     label, description, buy, sell,
     category: 'balls',
-    battle: false, daycare: false,
+     
   }
 }
 
@@ -160,7 +153,7 @@ function Treasure(opts: {label: string, description: string, sell?: number}): It
   return {
     label, description, buy: 0, sell: sell || 0,
     category: 'treasure',
-    battle: false, daycare: false,
+     
   }
 }
 
@@ -176,7 +169,7 @@ function Placeholder(opts: {label: string}): Item {
     description: 'Description to come',
     buy: 0, sell: 0,
     category: 'items',
-    battle: false, daycare: false,
+     
   }
 }
 
@@ -427,38 +420,38 @@ const ITEMS_TREASURE = {
   zygardecell: assert<Souvenir>({
     label: 'Zygarde Cell', category: 'treasure',
     description: 'A strange lifeforms. It is looking at me.',
-    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true,
   }),
   wisp: assert<Souvenir>({
     label: 'Wisp', category: 'treasure',
     description: 'A purple-ish ball of light that is attracted to a keystone.',
-    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true,
   }),
   pinknectar: assert<Souvenir>({
     label: 'Pink Nectar', category: 'treasure',
     description: 'The pollen from a pink flower that a Pokémon loves. It smells like a rose.',
-    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true,
   }),
   purplenectar: assert<Souvenir>({
     label: 'Purple Nectar', category: 'treasure',
     description: 'The pollen from a purple flower that a Pokémon loves. It smells like grapes.',
-    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true,
   }),
   rednectar: assert<Souvenir>({
     label: 'Red Nectar', category: 'treasure',
     description: 'The pollen from a red flower that a Pokémon loves. It smells like fruit punch.',
-    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true,
   }),
   yellownectar: assert<Souvenir>({
     label: 'Yellow Nectar', category: 'treasure',
     description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
-    battle: false, daycare: false, buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true,
   }),
   pokeshidoll: {
     label: 'Pokéshi Doll', category: 'treasure',
     description: 'A piece of wood whittled down to resemble a Pokémon. People might be interested in buying it.',
     buy: 0, sell: 8,
-    battle: false, daycare: false,
+     
   },
 }
 
@@ -468,56 +461,56 @@ const ITEMS_HOLD = {
     category: 'hold',
     description: 'An item to be held by a Pokémon. It increases the odds of flinching.',
     buy: 24, sell: 21,
-    battle: true, daycare: false,
+    battle: true, 
   },
   metalcoat: {
     label: 'Metal Coat',
     category: 'hold',
     description: 'An item to be held by a Pokémon. It increases damage done by Steel-type attacks.',
     buy: 24, sell: 21,
-    battle: true, daycare: false,
+    battle: true, 
   },
   dragonscale: {
     label: 'Dragon Scale',
     category: 'hold',
     description: 'A scaly item that is enjoyed by certain Pokémon.',
     buy: 48, sell: 42,
-    battle: false, daycare: false,
+     
   },
   upgrade: {
     label: 'Upgrade',
     category: 'hold',
     description: 'A software update that is enjoyed by certain Pokémon.',
     buy: 48, sell: 42,
-    battle: false, daycare: false,
+     
   },
   deepseatooth: {
     label: 'Deep Sea Tooth',
     category: 'hold',
     description: 'A large sharp tooth from the ocean depths. A certain Pokémon enjoys holding it.',
     buy: 0, sell: 10,
-    battle: true, daycare: false,
+    battle: true, 
   },
   deepseascale: {
     label: 'Deep Sea Scale',
     category: 'hold',
     description: 'A rough scale from the ocean depths. A certain Pokémon enjoys holding it.',
     buy: 0, sell: 10,
-    battle: true, daycare: false,
+    battle: true, 
   },
   reapercloth: {
     label: 'Reaper Cloth',
     category: 'hold',
     description: `A shredded piece of cloth that gives off bad vibes. A certain Pokémon seems to enjoy it, oddly enough.`,
     buy: 0, sell: 10,
-    battle: false, daycare: false,
+     
   },
   razorfang: {
     label: 'Razor Fang',
     category: 'hold',
     description: 'A sharp fang that a certain Pokémon enjoys. It boosts the chance of flinching if held.',
     buy: 0, sell: 10,
-    battle: true, daycare: false,
+    battle: true, 
     functional: true,
   },
   razorclaw: {
@@ -525,7 +518,7 @@ const ITEMS_HOLD = {
     category: 'hold',
     description: 'A hooked claw that a certain Pokémon enjoys. It boosts the chance of critical hits if held.',
     buy: 0, sell: 10,
-    battle: true, daycare: false,
+    battle: true, 
     functional: true,
   },
   protector: {
@@ -533,28 +526,28 @@ const ITEMS_HOLD = {
     category: 'hold',
     description: 'A protective item that a certain Pokémon enjoys.',
     buy: 0, sell: 12,
-    battle: false, daycare: false,
+     
   },
   dubiousdisc: {
     label: 'Dubious Disc',
     category: 'hold',
     description: 'A clear disc that contains malware. A certain Pokémon enjoys it.',
     buy: 0, sell: 12,
-    battle: false, daycare: false,
+     
   },
   electirizer: {
     label: 'Electirizer',
     category: 'hold',
     description: 'A box that contains high voltage. A certain Pokémon enjoys it.',
     buy: 0, sell: 12,
-    battle: false, daycare: false,
+     
   },
   magmarizer: {
     label: 'Magmarizer',
     category: 'hold',
     description: 'A box that contains a boiling furnace. A certain Pokémon enjoys it.',
     buy: 0, sell: 12,
-    battle: false, daycare: false,
+     
   },
 }
 
@@ -563,7 +556,7 @@ const APRICORN = (color: string, scent: string): Berry => {
     label: `${color.substring(0, 1).toUpperCase()}${color.substring(1)} Apricorn`,
     category: 'material',
     description: `A ${color} Apricorn. It ${scent}.`,
-    battle: false, daycare: false,
+     
     buy: 0, sell: 4,
     growTime: 96, yield: {min: 2, max: 5},
   }
@@ -575,7 +568,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fiery red stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   leafstone: {
@@ -583,7 +576,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'An organic green stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   moonstone: {
@@ -591,7 +584,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A lunar gray stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   sunstone: {
@@ -599,7 +592,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A bright orange stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   thunderstone: {
@@ -607,7 +600,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A highly-charged yellow stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   waterstone: {
@@ -615,7 +608,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A moist blue stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   everstone: {
@@ -623,14 +616,14 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A dull stone that prevents evolution in the Pokémon holding it.',
     buy: 6, sell: 6,
-    battle: false, daycare: true,
+     daycare: true,
   },
   duskstone: {
     label: 'Dusk Stone',
     category: 'items',
     description: 'A dark stone that has a duskly effect on certain Pokémon.',
     buy: 0, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   shinystone: {
@@ -638,7 +631,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A bright stone that has a bright effect on certain Pokémon.',
     buy: 0, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   dawnstone: {
@@ -646,7 +639,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vivid stone that has a novel effect on certain Pokémon.',
     buy: 0, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   icestone: {
@@ -654,7 +647,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A stone cold to the touch. It has a bone-chilling effect on certain Pokémon.',
     buy: 0, sell: 6,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   ovalstone: {
@@ -662,7 +655,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A stone that looks like an egg. A certain Pokémon enjoys carrying it around.',
     buy: 0, sell: 4,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   prismscale: {
@@ -670,7 +663,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A scale in an assortment of colors that is enjoyed by a certain Pokémon.',
     buy: 0, sell: 10,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   bluepokeblock: {
@@ -678,7 +671,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances beauty.',
     buy: 0, sell: 5,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   greenpokeblock: {
@@ -686,7 +679,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances cleverness.',
     buy: 0, sell: 5,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   pinkpokeblock: {
@@ -694,7 +687,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances cuteness.',
     buy: 0, sell: 5,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   redpokeblock: {
@@ -702,7 +695,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances coolness.',
     buy: 0, sell: 5,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   yellowpokeblock: {
@@ -710,7 +703,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances toughness.',
     buy: 0, sell: 5,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   carbos: {
@@ -718,7 +711,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vitamin that increases the speed of a Pokémon.',
     buy: 0, sell: 3,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   protein: {
@@ -726,7 +719,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vitamin that increases the attack of a Pokémon.',
     buy: 0, sell: 3,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   iron: {
@@ -734,7 +727,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vitamin that increases the defense of a Pokémon.',
     buy: 0, sell: 3,
-    battle: false, daycare: false,
+     
     functional: true,
   },
   seaincense: {
@@ -785,7 +778,7 @@ const ITEMS_OTHER = {
     // In video games it repels Pokémon. Can this effect be implemented here?
     description: 'An item that may be held. Its aroma is sweet.',
     buy: 0, sell: 12,
-    battle: false, daycare: true,
+     daycare: true,
   },
   luckincense: {
     label: 'Luck Incense',
@@ -793,7 +786,7 @@ const ITEMS_OTHER = {
     // May one day have something to do with amulet coin?
     description: 'An item that may be held. Its aroma is citrusy.',
     buy: 0, sell: 12,
-    battle: false, daycare: true,
+     daycare: true,
   },
   waveincense: {
     label: 'Wave Incense',
@@ -807,21 +800,21 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A ticket that grants a player access to a raid. Some raids may require several.',
     buy: 150, sell: 0,
-    battle: false, daycare: false,
+     
   },
   wishingpiece: {
     label: 'Wishing Piece',
     category: 'items',
     description: 'An unusual stone that can cause a raid to begin or cause a new raid boss to appear.',
     buy: 75, sell: 1,
-    battle: false, daycare: false,
+     
   },
   expcandyxs: {
     label: 'Exp. Candy XS',
     category: 'items',
     description: 'A sweet treat that has a tiny chance of a Pokémon evolving.',
     buy: 0, sell: 1,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   expcandys: {
@@ -829,7 +822,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a small chance of a Pokémon evolving.',
     buy: 0, sell: 2,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   expcandym: {
@@ -837,7 +830,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a fair chance of a Pokémon evolving.',
     buy: 0, sell: 4,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   expcandyl: {
@@ -845,7 +838,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a good chance of a Pokémon evolving.',
     buy: 0, sell: 6,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   expcandyxl: {
@@ -853,7 +846,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a great chance of a Pokémon evolving.',
     buy: 0, sell: 8,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   rarecandy: {
@@ -861,93 +854,93 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a guaranteed chance of a Pokémon evolving.',
     buy: 0, sell: 12,
-    battle: false, daycare: true,
+     daycare: true,
     functional: true,
   },
   blueflute: {
     label: 'Blue Flute', category: 'items',
     description: 'A reed with a soprano sound that wakes one from sleep.',
-    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+    buy: 0, sell: 0,   functional: false,
   },
   redflute: {
     label: 'Red Flute', category: 'items',
     description: 'A reed with an alto sound that snaps one out of infatuation.',
-    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+    buy: 0, sell: 0,   functional: false,
   },
   yellowflute: {
     label: 'Yellow Flute', category: 'items',
     description: 'A reed with a tenor sound that prevents confusion.',
-    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+    buy: 0, sell: 0,   functional: false,
   },
   whiteflute: {
     label: 'White Flute', category: 'items',
     description: 'A reed with a bass sound.',
-    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+    buy: 0, sell: 0,   functional: false,
   },
   blackflute: {
     label: 'Black Flute', category: 'items',
     description: 'A reed with a baritone sound.',
-    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+    buy: 0, sell: 0,   functional: false,
   },
   sachet: {
     label: 'Sachet', category: 'items',
     description: 'A container for a perfume. A certain Pokémon enjoys the scent.',
-    buy: 0, sell: 10, battle: false, daycare: false,
+    buy: 0, sell: 10,  
   },
   whippeddream: {
     label: 'Whipped Dream', category: 'items',
     description: 'A sweet dairy treat that a certain Pokémon enjoys.',
-    buy: 0, sell: 10, battle: false, daycare: false,
+    buy: 0, sell: 10,  
   },
   trimheart: {
     label: 'Heart Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimstar: {
     label: 'Star Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimdiamond: {
     label: 'Diamond Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimdeputante: {
     label: 'Deputante Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimmatron: {
     label: 'Matron Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimdandy: {
     label: 'Dandy Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimlareine: {
     label: 'LaReine Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimkabuki: {
     label: 'Kabuki Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimpharaoh: {
     label: 'Pharaoh Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   trimnatural: {
     label: 'Natural Grooming Kit', category: 'items',
     description: 'A small kit including scissors and a beauty manual.',
-    buy: 0, sell: 5, battle: false, daycare: false,
+    buy: 0, sell: 5,  
   },
   blackaugurite: Placeholder({label: 'Black Augurite'}),
   linkingcord: Placeholder({label: 'Linking Cord'}),
@@ -955,7 +948,7 @@ const ITEMS_OTHER = {
   abilitycapsule: {
     label: 'Ability Capsule', category: 'items',
     description: 'An item that brings out the ability of a certain Pokémon.',
-    buy: 0, sell: 10, battle: false, daycare: false,
+    buy: 0, sell: 10,  
   },
 }
 
@@ -964,7 +957,7 @@ const BERRY_SIMPLE = (label, description, battle = true): Berry => {
     label, category: 'berry',
     description,
     buy: 8, sell: 4,
-    battle, daycare: false,
+    battle, 
     growTime: 36, yield: {min: 4, max: 10},
   }
 }
@@ -975,7 +968,7 @@ const BERRY_TYPE = (label: string, type: Type): Berry => {
     category: 'berry',
     description: `A berry that reduces the damage done by a ${type}-Type move once.`,
     buy: 0, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
     growTime: 48, yield: {min: 2, max: 6},
   }
 }
@@ -986,7 +979,7 @@ const BERRY_PINCH = (label: string, type: string): Berry => {
     category: 'berry',
     description: `A berry that raises the ${type} stat in a pinch.`,
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
     growTime: 96, yield: {min: 4, max: 10},
   }
 }
@@ -995,7 +988,7 @@ const BERRY_FRIENDSHIP = (label): Berry => {
   return {
     label, category: 'berry',
     description: 'A berry that improves the bond between trainer and Pokémon.',
-    battle: true, daycare: false,
+    battle: true, 
     buy: 10, sell: 5,
     functional: true,
     growTime: 48, yield: {min: 5, max: 14},
@@ -1006,7 +999,7 @@ const BERRY_TREASURE = (label): Berry => {
   return {
     label, category: 'berry',
     description: 'A rare berry.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 8,
     functional: false,
     growTime: 72, yield: {min: 2, max: 5},
@@ -1017,7 +1010,7 @@ const BERRY_TREASURE2 = (label): Berry => {
   return {
     label, category: 'berry',
     description: 'A very rare berry.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 10,
     functional: false,
     growTime: 96, yield: {min: 2, max: 5},
@@ -1040,14 +1033,14 @@ const ITEMS_BERRIES = {
     label: 'Sitrus Berry', category: 'berry',
     description: 'A berry that heals health in a pinch.',
     buy: 10, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
     growTime: 48, yield: {min: 5, max: 15},
   }),
   figy: assert<Berry>({
     label: 'Figy Berry', category: 'berry',
     description: 'A berry that can be held which greatly heals in a pinch. However, it will cause confusion.',
     buy: 10, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
     growTime: 36, yield: {min: 3, max: 9},
   }),
   chilan: BERRY_TYPE('Chilan Berry', 'Normal'),
@@ -1078,7 +1071,7 @@ const ITEMS_BERRIES = {
     label: 'Enigma Berry', category: 'berry',
     description: 'A berry that can be held which greatly heals when hit by a Super-Effective move.',
     buy: 0, sell: 8,
-    battle: true, daycare: false,
+    battle: true, 
     growTime: 48, yield: {min: 2, max: 4},
   }),
   micle: BERRY_PINCH('Micle Berry', 'Randomly-Picked'),
@@ -1088,14 +1081,14 @@ const ITEMS_BERRIES = {
     label: 'Jaboca Berry', category: 'berry',
     description: 'A berry that will hurt the attacker if they use a physical move.',
     buy: 0, sell: 8,
-    battle: true, daycare: false,
+    battle: true, 
     growTime: 48, yield: {min: 2, max: 4},
   }),
   rowap: assert<Berry>({
     label: 'Rowap Berry', category: 'berry',
     description: 'A berry that will hurt the attacker if they use a special move.',
     buy: 0, sell: 8,
-    battle: true, daycare: false,
+    battle: true, 
     growTime: 48, yield: {min: 2, max: 4},
   }),
   belue: BERRY_TREASURE('Belue Berry'),
@@ -1132,97 +1125,97 @@ const ITEMS_FERTILIZER = {
     label: 'Growth Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time and yield',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   dampmulch: assert<Item>({
     label: 'Damp Mulch', category: 'fertilizer',
     description: 'A mulch that increases growth time and yield',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   stablemulch: assert<Item>({
     label: 'Stable Mulch', category: 'fertilizer',
     description: 'A mulch that removes the chance of mutations',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   gooeymulch: assert<Item>({
     label: 'Gooey Mulch', category: 'fertilizer',
     description: 'A mulch that slightly increases mutation rate and yield',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   amazemulch: assert<Item>({
     label: 'Amaze Mulch', category: 'fertilizer',
     description: 'A mulch that doubles the chance of mutation',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   boostmulch: assert<Item>({
     label: 'Boost Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   richmulch: assert<Item>({
     label: 'Rich Mulch', category: 'fertilizer',
     description: 'A mulch that increases yield',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   surprisemulch: assert<Item>({
     label: 'Surprise Mulch', category: 'fertilizer',
     description: 'A mulch that guarantees mutations',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   honey: assert<Item>({
     label: 'Sweet Honey', category: 'fertilizer',
     description: 'A mulch that triples the chance of mutations',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   apricorncompost: assert<Item>({
     label: 'Apricorn Compost', category: 'fertilizer',
     description: 'A nutty compost that decreases the time and increases the yield for Apricorns',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   featheredmulch: assert<Item>({
     label: 'Feathered Mulch', category: 'fertilizer',
     description: 'A mulch that seems to have loose feathers. It increases growth time and yield.',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   classicmulch: assert<Item>({
     label: 'Classic Mulch', category: 'fertilizer',
     description: 'A mulch that smells unpleasant. It decreases growth time.',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   pokesnack: assert<Item>({
     label: 'Poké Snack', category: 'fertilizer',
     description: 'Shreds of food that increase yield slightly.',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   berrymulch: assert<Item>({
     label: 'Berry Mulch', category: 'fertilizer',
     description: 'A mulch made from berries that increases yield slightly.',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   pokebeans: assert<Item>({
     label: 'Beans', category: 'fertilizer',
     description: 'A mulch made of ground-up beans. It decreases growth time.',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
   curryfertilizer: assert<Item>({
     label: 'Curry Fertilizer', category: 'fertilizer',
     description: 'A fertilizer made from the remnants of a Galarian dish. It increases growth yield.',
     buy: 3, sell: 1,
-    battle: false, daycare: false,
+     
   }),
 }
 
@@ -1250,161 +1243,161 @@ const ITEMS_BATTLE = {
     category: 'battle',
     description: 'A flashy powder that reduces the accuracy of moves against the Pokémon holding it.',
     buy: 18, sell: 9,
-    battle: true, daycare: false,
+    battle: true, 
   },
   focusband: {
     label: 'Focus Band',
     category: 'battle',
     description: 'A band that Pokémon may hold in battle. It may prevent a Pokémon from fainting.',
     buy: 18, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   luckypunch: {
     label: 'Lucky Punch',
     category: 'battle',
     description: 'An item to be held by Chansey. It increases the critical-hit ratio.',
     buy: 12, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   thickclub: {
     label: 'Thick Club',
     category: 'battle',
     description: 'An item to be held by Cubone or Marowak. It increases its attack.',
     buy: 12, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   leek: {
     label: 'Leek',
     category: 'battle',
     description: `An item to be held by Farfetch'd. It increases the critical-hit ratio.`,
     buy: 12, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   metalpowder: {
     label: 'Metal Powder',
     category: 'battle',
     description: 'An item to be held by Ditto. It increases its bulkiness.',
     buy: 12, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   lightball: {
     label: 'Light Ball',
     category: 'battle',
     description: 'An item to be held by Pikachu. It increases its power.',
     buy: 12, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   leftovers: {
     label: 'Leftovers',
     category: 'battle',
     description: 'A small snack that periodically restores the health of a Pokémon',
     buy: 24, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   quickclaw: {
     label: 'Quick Claw',
     category: 'battle',
     description: 'An item that may allow a Pokémon to move first in battle.',
     buy: 24, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   scopelens: {
     label: 'Scope Lens',
     category: 'battle',
     description: 'A lens with a large zoom. It increases the likelihood of critical hits.',
     buy: 36, sell: 18,
-    battle: true, daycare: false,
+    battle: true, 
   },
   amuletcoin: {
     label: 'Amulet Coin',
     category: 'battle',
     description: 'A lucky coin. It seems to allow you to earn more rewards.',
     buy: 36, sell: 18,
-    battle: true, daycare: false,
+    battle: true, 
   },
   lifeorb: {
     label: 'Life Orb',
     category: 'battle',
     description: 'A mysterious orb that increases the power of moves, but exacts a cost each time.',
     buy: 36, sell: 18,
-    battle: true, daycare: false,
+    battle: true, 
   },
   shellbell: {
     label: 'Shell Bell',
     category: 'battle',
     description: 'A bell that sounds like the ocean. It increases the health of a Pokémon after it uses a move.',
     buy: 0, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
   },
   souldew: {
     label: 'Soul Dew',
     category: 'battle',
     description: 'An item to be held by Latias or Latios. It increases the power of their moves.',
     buy: 0, sell: 10,
-    battle: true, daycare: false,
+    battle: true, 
   },
   widelens: {
     label: 'Wide Lens',
     category: 'battle',
     description: 'An item that boosts the accuracy of using moves when held.',
     buy: 36, sell: 18,
-    battle: true, daycare: false,
+    battle: true, 
   },
   pewtercrunchies: {
     label: 'Pewter Crunchies',
     category: 'battle',
     description: 'A crunchy snack from Kanto that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   ragecandybar: {
     label: 'Rage Candy Bar',
     category: 'battle',
     description: 'A chocolate bar from Johto that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   lavacookie: {
     label: 'Lava Cookie',
     category: 'battle',
     description: 'A spicy baked good from Hoenn that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   oldgateau: {
     label: 'Old Gateau',
     category: 'battle',
     description: 'A sticky candy from Sinnoh that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   jubilifemuffin: {
     label: 'Jubilife Muffin',
     category: 'battle',
     description: 'A baked good from Sinnoh that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   casteliacone: {
     label: 'Castelia Cone',
     category: 'battle',
     description: 'A cold treat from Unova that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   shaloursable: {
     label: 'Shalour Sable',
     category: 'battle',
     description: 'A crunchy shortbread from a bakery in Kalos that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   lumiosegalette: {
     label: 'Lumiose Galette',
     category: 'battle',
     description: 'A fruit-filled pastry from a bakery in Kalos that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bigmalasada: {
     label: 'Big Malasada',
@@ -1412,84 +1405,84 @@ const ITEMS_BATTLE = {
     description: 'A fried baked good from a bakery in Alola that will heal the status condition when held.',
     buy: 0, sell: 0,
     // buy: 4, sell: 2, // TODO
-    battle: true, daycare: false,
+    battle: true, 
   },
   choiceband: {
     label: 'Choice Band',
     category: 'battle',
     description: 'An item that boosts physical prowess, but locks the holder into their first move.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   choicespecs: {
     label: 'Choice Specs',
     category: 'battle',
     description: 'An item that boosts special stength, but locks the holder into their first move.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   choicescarf: {
     label: 'Choice Scarf',
     category: 'battle',
     description: 'An item that increases speed, but locks the holder into their first move.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   expertbelt: {
     label: 'Expert Belt',
     category: 'battle',
     description: 'An item that, when worn, boosts the damage by super-effective moves.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   blacksludge: {
     label: 'Black Sludge',
     category: 'battle',
     description: 'An item that, if held by a Poison-type, heals damage each turn.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   flameorb: {
     label: 'Flame Orb',
     category: 'battle',
     description: 'An item that will burn whoever holds it.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   toxicorb: {
     label: 'Toxic Orb',
     category: 'battle',
     description: 'An item that will poison whoever holds it.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   metronome: {
     label: 'Metronome',
     category: 'battle',
     description: 'An item that will gradually increase the power of moves, but locks the holder into their first move.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   stickybarb: {
     label: 'Sticky Barb',
     category: 'battle',
     description: `A barb that pokes into the user's side. If contact is made, the barb may transfer.`,
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   adamantorb: {
     label: 'Adamant Orb',
     category: 'battle',
     description: 'A crystalline orb that should be held by Dialga to boost its power.',
     buy: 0, sell: 0,
-    battle: true, daycare: false,
+    battle: true, 
   },
   griseousorb: {
     label: 'Griseous Orb',
     category: 'battle',
     description: 'A glowing orb that should be held by Girantina to boost its power.',
     buy: 0, sell: 0,
-    battle: true, daycare: false,
+    battle: true, 
     functional: true,
   },
   lustrousorb: {
@@ -1497,37 +1490,37 @@ const ITEMS_BATTLE = {
     category: 'battle',
     description: 'A smooth orb that should be held by Palkia to boost its power.',
     buy: 0, sell: 0,
-    battle: true, daycare: false,
+    battle: true, 
   },
   lightclay: {
     label: 'Light Clay', category: 'battle',
     description: 'A soft reflective piece of rock that can boost the effectiveness of screens.',
     buy: 0, sell: 3,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bigroot: {
     label: 'Big Root', category: 'battle',
     description: 'A long root that can boost the effectiveness of absorption moves.',
     buy: 0, sell: 3,
-    battle: true, daycare: false,
+    battle: true, 
   },
   laggingtail: {
     label: 'Lagging Tail', category: 'battle',
     description: 'A long object that slows down whoever is wearing it.',
     buy: 0, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
   },
   quickpowder: {
     label: 'Quick Powder', category: 'battle',
     description: 'TODO',
     buy: 0, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
   },
   gripclaw: {
     label: 'Grip Claw', category: 'battle',
     description: 'TODO',
     buy: 0, sell: 4,
-    battle: true, daycare: false,
+    battle: true, 
   },
   insectplate: HELD_TYPE_ITEM('Insect Plate', 'Bug', 0),
   dreadplate: HELD_TYPE_ITEM('Dread Plate', 'Dark', 0),
@@ -1551,103 +1544,103 @@ const ITEMS_BATTLE = {
     label: 'Air Balloon', category: 'battle',
     description: 'A colorful balloon that lets the holder fly above the battle.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bindingband: {
     label: 'Binding Band', category: 'battle',
     description: 'A rubbery thing which lets binding moves last longer.',
     buy: 8, sell: 4,
-    battle: true, daycare: false,
+    battle: true, 
   },
   eviolite: {
     label: 'Eviolite', category: 'battle',
     description: 'A small stone that seems to be handy for non-fully-evolved Pokémon.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   rockyhelmet: {
     label: 'Rocky Helmet', category: 'battle',
     description: 'A helmet with a rough surface. Collisions can cause damage.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   absorbbulb: {
     label: 'Absorb Bulb', category: 'battle',
     description: 'A bulb that raises special attack when hit by a Water-type move.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   cellbattery: {
     label: 'Cell Battery', category: 'battle',
     description: 'A small chunk of Lithium-Ion that boosts attack when hit by an Electric-type move.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   ringtarget: {
     label: 'Ring Target', category: 'battle',
     description: 'Allows the holder to be hit by any move regardless of type immunity.',
     buy: 0, sell: 12,
-    battle: true, daycare: false,
+    battle: true, 
   },
   healthwing: {
     label: 'Health Wing', category: 'battle',
     description: 'Restores a bit of health at the end of the first turn. Tastes foul.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   swiftwing: {
     label: 'Swift Wing', category: 'battle',
     description: 'Boosts speed when consumed. Tastes foul.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   musclewing: {
     label: 'Muscle Wing', category: 'battle',
     description: 'Boosts attack when consumed. Tastes foul.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   resistwing: {
     label: 'Resist Wing', category: 'battle',
     description: 'Boosts defense when consumed. Tastes foul.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   geniuswing: {
     label: 'Genius Wing', category: 'battle',
     description: 'Boosts special attack when consumed. Tastes foul.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   cleverwing: {
     label: 'Clever Wing', category: 'battle',
     description: 'Boosts special defense when consumed. Tastes foul.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   burndrive: {
     label: 'Burn Drive', category: 'battle',
     description: 'A casette tape for Genesect. It turns Techno Blast into a Fire-type move.',
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   dousedrive: {
     label: 'Douse Drive', category: 'battle',
     description: 'A casette tape for Genesect. It turns Techno Blast into a Water-type move.',
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   shockdrive: {
     label: 'Shock Drive', category: 'battle',
     description: 'A casette tape for Genesect. It turns Techno Blast into an Electric-type move.',
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   chilldrive: {
     label: 'Chill Drive', category: 'battle',
     description: 'A casette tape for Genesect. It turns Techno Blast into an Ice-type move.',
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   fightinggem: GEM('Fighting'),
   darkgem: GEM('Dark'),
@@ -1671,56 +1664,56 @@ const ITEMS_BATTLE = {
     label: 'Mental Herb', category: 'battle',
     description: 'Treats any mental conditions the holder receives in battle.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   powerherb: {
     label: 'Power Herb', category: 'battle',
     description: 'Treats any issues arising from recharging.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   whiteherb: {
     label: 'White Herb', category: 'battle',
     description: 'Treats any stat drops the holder gets.',
     buy: 0, sell: 6,
-    battle: true, daycare: false,
+    battle: true, 
   },
   // Gen 6
   assaultvest: {
     label: 'Assault Vest', category: 'battle',
     description: 'Boosts defenses for offensive-only battlers.',
     buy: 0, sell: 10,
-    battle: true, daycare: false,
+    battle: true, 
   },
   weaknesspolicy: {
     label: 'Weakness Policy', category: 'battle',
     description: 'Sharply boosts stats when hit by a super-effective move one time.',
     buy: 0, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
   },
   ironball: {
     label: 'Iron Ball', category: 'battle',
     description: 'A perfect sphere made from a ferrous metal. The holder is weighed down to the ground and becomes slower.',
     buy: 0, sell: 3,
-    battle: true, daycare: false,
+    battle: true, 
   },
   snowball: {
     label: 'Snowball', category: 'battle',
     description: 'A small ball made of compacted snow. When hit by an Ice-type attack its attack rises.',
     buy: 0, sell: 1,
-    battle: true, daycare: false,
+    battle: true, 
   },
   luminousmoss: {
     label: 'Luminous Moss', category: 'battle',
     description: 'A chunk made of glowing plants. When hit by an Water-type attack its special defense rises.',
     buy: 0, sell: 1,
-    battle: true, daycare: false,
+    battle: true, 
   },
   safetygoggles: {
     label: 'Safety Goggles', category: 'battle',
     description: 'These IP67-rated goggles protect the user from the scourge of weather damage and powders.',
     buy: 20, sell: 10,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bugmemory: RKS_MEMORY('Bug'),
   darkmemory: RKS_MEMORY('Dark'),
@@ -1743,97 +1736,97 @@ const ITEMS_BATTLE = {
     label: 'Electric Seed', category: 'battle',
     description: "Tiny buds that can be planted in Electric Terrain. It will boost the user's defense.",
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   grassyseed: {
     label: 'Grassy Seed', category: 'battle',
     description: "Tiny buds that can be planted in Grassy Terrain. It will boost the user's defense.",
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   mistyseed: {
     label: 'Misty Seed', category: 'battle',
     description: "Tiny buds that can be planted in Misty Terrain. It will boost the user's special defense.",
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   psychicseed: {
     label: 'Psychic Seed', category: 'battle',
     description: "Tiny buds that can be planted in Psychic Terrain. It will boost the user's special defense.",
     buy: 0, sell: 2,
-    battle: true, daycare: false,
+    battle: true, 
   },
   terrainextender: {
     label: 'Terrain Extender', category: 'battle',
     description: "An aerosol can. I don't know what's in it, but Terrain moves will last longer.",
     buy: 0, sell: 5,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bottlecaphp: {
     label: 'HP Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's base HP during a single battle.",
     buy: 0, sell: 7,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bottlecapatk: {
     label: 'ATK Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's attack during a single battle.",
     buy: 0, sell: 7,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bottlecapdef: {
     label: 'DEF Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's defense during a single battle.",
     buy: 0, sell: 7,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bottlecapspa: {
     label: 'SpAtk Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's special attack during a single battle.",
     buy: 0, sell: 7,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bottlecapspd: {
     label: 'SpDef Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's special defense during a single battle.",
     buy: 0, sell: 7,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bottlecapspe: {
     label: 'SPE Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's speed during a single battle.",
     buy: 0, sell: 7,
-    battle: true, daycare: false,
+    battle: true, 
   },
   bottlecapgold: {
     label: 'Gold Bottle Cap', category: 'battle',
     description: "A metal cap from an imported bottle. It will boost all of a Pokémon's stats during a single battle.",
     buy: 0, sell: 15,
-    battle: true, daycare: false,
+    battle: true, 
   },
   protectivepads: {
     label: 'Protective Pads', category: 'battle',
     description: "Padded uniform for a Pokémon's safety. It prevents it from making direct contact during battle.",
     buy: 0, sell: 7,
-    battle: true, daycare: false,
+    battle: true, 
   },
   choicedumpling: {
     label: 'Choice Dumpling', category: 'battle',
     description: 'A cooked dumpling that, when consumed at the start of battle, boosts a single move. The Pokémon takes more damage too.',
     buy: 0, sell: 3,
-    battle: true, daycare: false,
+    battle: true, 
   },
   swapsnack: {
     label: 'Swap Snack', category: 'battle',
     description: "A spicy snack which swaps a Pokémon's offensive and defensive stats.",
     buy: 0, sell: 3,
-    battle: true, daycare: false,
+    battle: true, 
   },
   twicespicedradish: {
     label: 'Twice-Spiced Radish', category: 'battle',
     description: 'A bitter root vegetable that will boost the power of moves in battle.',
     buy: 0, sell: 3,
-    battle: true, daycare: false,
+    battle: true, 
   },
 }
 
@@ -1852,9 +1845,7 @@ function genTm(number: number, move: MoveId, params: TmTr): Item {
     category: 'tms',
     buy: params.buy || 0,
     sell: params.sell || 0,
-    battle: true,
-    daycare: false,
-    description: MoveTypeMap[move]!.flavor,
+    battle: true,    description: MoveTypeMap[move]!.flavor,
     functional: params.functional || false
   }
 }
@@ -1865,9 +1856,7 @@ function genTr(number: number, move: MoveId, params: TmTr): Item {
     category: 'trs',
     buy: params.buy || 0,
     sell: params.sell || 0,
-    battle: true,
-    daycare: false,
-    description: MoveTypeMap[move]!.flavor,
+    battle: true,    description: MoveTypeMap[move]!.flavor,
     functional: params.functional || false
   }
 }
@@ -2524,296 +2513,296 @@ const ITEMS_KEY = {
   squirtbottle: {
     label: 'Squirtbottle', category: 'key',
     description: 'A watering can shaped like a familiar Pokémon.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   devonscope: {
     label: 'Devon Scope', category: 'key',
     description: 'A high-tech lens from the Devon Corporation. It can see things invisible to the eye.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   berrypouch: {
     label: 'Berry Pouch', category: 'key',
     description: 'A small bag to store berry seeds to plant.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 0,
   },
   brokenmicrowave: {
     label: 'Broken Microwave', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenfan: {
     label: 'Broken Fan', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenfridge: {
     label: 'Broken Refrigerator', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenwasher: {
     label: 'Broken Washer', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenmower: {
     label: 'Broken Lawn Mower', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenlight: {
     label: 'Broken Lightbulb', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 1,
     functional: true,
   },
   unownreport: {
     label: 'Unown Report', category: 'key',
     description: 'An academic paper full of letters, but they are not quite letters...',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   gracidea: {
     label: 'Gracidea Flower', category: 'key',
     description: 'A pleasant smelling flower. A certain Pokémon likes it.',
-    battle: false, daycare: false,
+     
     buy: 0, sell: 1,
     functional: true,
   },
   darkstone: {
     label: 'Dark Stone', category: 'key',
     description: 'A dark stone.',
-    battle: false, daycare: false, buy: 0, sell: 1,
+      buy: 0, sell: 1,
     functional: false,
   },
   lightstone: {
     label: 'Light Stone', category: 'key',
     description: 'A light stone.',
-    battle: false, daycare: false, buy: 0, sell: 1,
+      buy: 0, sell: 1,
     functional: false,
   },
   dnasplicerblack: {
     label: 'DNA Splicers (Black)', category: 'key',
     description: 'An item that splices DNA between Kyurem and Zekrom.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     functional: true,
   },
   dnasplicerwhite: {
     label: 'DNA Splicers (White)', category: 'key',
     description: 'An item that splices DNA between Kyurem and Reshiram.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     functional: true,
   },
   revealglass: {
     label: 'Reveal Glass', category: 'key',
     description: 'A mirror that points to another world.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     functional: true,
   },
   zygardecube: assert<SouvenirContainer>({
     label: 'Zygarde Cube', category: 'key',
     description: 'A box that holds strange lifeforms.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     direct: true, isSouvenirContainer: true,
   }),
   ovalcharm: {
     label: 'Oval Charm', category: 'key',
     description: 'A charm that grants you special permissions in the day care.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   rotoencounter: {
     label: 'Swarms Charm', category: 'key',
     description: 'An upgrade to the Pokédex that lets you find swarms of Pokémon.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   megabracelet: {
     label: 'Mega Bracelet', category: 'key',
     description: `A bracelet with a stone embedded inside. It can help unlock a Pokémon's power.`,
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   pokemonboxlink: {
     label: 'Bank Account', category: 'key',
     description: 'A valid account for the Pokémon Bank.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   redorb: {
     label: 'Red Orb', category: 'key',
     description: 'An orb that feels volcanic to the touch.',
-    battle: true, daycare: false, buy: 0, sell: 0,
+    battle: true,  buy: 0, sell: 0,
   },
   blueorb: {
     label: 'Blue Orb', category: 'key',
     description: 'An orb that sounds vaguely like the ocean.',
-    battle: true, daycare: false, buy: 0, sell: 0,
+    battle: true,  buy: 0, sell: 0,
   },
   obsidianmeteorite: {
     label: 'Obsidian Meteorite', category: 'key',
     description: 'A rare piece of space rock. Other than that (which itself is significant) it is rather normal.',
-    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+      buy: 0, sell: 0, functional: true,
   },
   rigidmeteorite: {
     label: 'Rigid Meteorite', category: 'key',
     description: 'A chipped piece of a space rock. It encourages strength when held by a certain Pokémon.',
-    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+      buy: 0, sell: 0, functional: true,
   },
   sturdymeteorite: {
     label: 'Sturdy Meteorite', category: 'key',
     description: 'A strong piece of a space rock. It encourages defense when held by a certain Pokémon.',
-    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+      buy: 0, sell: 0, functional: true,
   },
   smoothmeteorite: {
     label: 'Smooth Meteorite', category: 'key',
     description: 'A polished piece of a space rock. It encourages speed when held by a certain Pokémon.',
-    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+      buy: 0, sell: 0, functional: true,
   },
   explorerkit: {
     label: 'Explorer Kit', category: 'key',
     description: 'A pickaxe, shovel, and everything you need to travel underground.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   enigmastone: {
     label: 'Enigma Stone', category: 'key',
     description: 'A mysterious stone. It has a mysterious energy inside that calls certain Pokémon to raids.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   trophygardenkey: assert<Lure>({
     label: 'Trophy Garden Key', category: 'key',
     description: 'A key that unlocks the Trophy Garden.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     isLure: true,
   }),
   oddkeystone: assert<SouvenirContainer>({
     label: 'Odd Keystone', category: 'key',
     description: 'A frowning stone. Is it crying?',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     direct: true, isSouvenirContainer: true,
   }),
   apricornbox: {
     label: 'Apricorn Box', category: 'key',
     description: 'A box where you can store apricorns you find.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   colressmchn: assert<Lure>({
     label: 'Colress MCHN', category: 'key',
     description: 'A device that emits a strange radar. It is a prototype, but seems to draw Pokémon towards it.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     isLure: true,
   }),
   // permit: {
   //   label: 'Permit', category: 'key',
   //   description: 'A permit that allows you to travel to the Nature Preserve far from Unova.',
-  //   battle: false, daycare: false, buy: 0, sell: 0,
+  //     buy: 0, sell: 0,
   //   isLure: true,
   // } as Lure,
   sootsack: assert<SouvenirContainer>({
     label: 'Soot Sack', category: 'key',
     description: 'A bag with which to store volcanic ashes.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     isSouvenirContainer: true,
   }),
   friendsafaripass: assert<Lure>({
     label: 'Friend Safari Pass', category: 'key',
     description: 'A badge with a QR code. When scanned, it grants you entry to the Friend Safari.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     isLure: true,
   }),
   prisonbottle: {
     label: 'Prison Bottle', category: 'key',
     description: 'A glass bottle with a tight stopper. Something might fit inside.',
-    battle: false, daycare: false, buy: 0, sell: 0, functional: true,
+      buy: 0, sell: 0, functional: true,
   },
   poffincase: {
     label: 'Poffin Case', category: 'key',
     description: 'A two-shelf container for single-serving breads.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   foragebag: assert<SouvenirContainer>({
     label: 'Forage Bag', category: 'key',
     description: 'A bag to hold things you have foraged, and maybe more.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
     isSouvenirContainer: true,
   }),
   craftingkit: {
     label: 'Crafting Kit', category: 'key',
     description: 'A hammer and some nails. With these things you can invent the universe.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   voyagepass: {
     label: 'Voyage Pass', category: 'key',
     description: 'A ticket with a QR code. It gives you access to many destinations, all-inclusive.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   zpowerring: {
     label: 'Z-Power Ring', category: 'key',
     description: 'A bracelet that sits on your arm. When paired with a Z-Crystal you can unleash powerful attacks in battle.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   moonflute: {
     label: 'Moon Flute', category: 'key',
     description: 'A flute said to be carved from an old moon rock. It plays softly.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   sunflute: {
     label: 'Sun Flute', category: 'key',
     description: 'A flute said to be smelted from the sun. It plays sweetly.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   nlunarizer: {
     label: 'N-Lunarizer', category: 'key',
     description: 'An odd gadget that can fuse Necrozma with Lunala.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   nsolarizer: {
     label: 'N-Solarizer', category: 'key',
     description: 'An odd gizmo that can fuse Necrozma with Lunala.',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   itemfinder: assert<SouvenirContainer>({
     label: 'Item Finder', category: 'key',
     description: 'A tool that detects metal hidden just below the ground.',
-    battle: false, daycare: false, buy: 0, sell: 0, isSouvenirContainer: true,
+      buy: 0, sell: 0, isSouvenirContainer: true,
   }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
     category: 'key', description: '',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   'catchingcharm-gsc': {
     label: 'GSC Catching Charm',
     category: 'key', description: '',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   'catchingcharm-rse': {
     label: 'RSE Catching Charm',
     category: 'key', description: '',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   'catchingcharm-dppt': {
     label: 'DPPt Catching Charm',
     category: 'key', description: '',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   'catchingcharm-bw': {
     label: 'BW Catching Charm',
     category: 'key', description: '',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   },
   'catchingcharm-xy': {
     label: 'XY Catching Charm',
     category: 'key', description: '',
-    battle: false, daycare: false, buy: 0, sell: 0,
+      buy: 0, sell: 0,
   }
 }
 
@@ -2826,96 +2815,96 @@ const ITEMS_MATERIALS = {
   pinkapricorn: APRICORN('pink', 'has a nice, sweet scent'),
   blackapricorn: APRICORN('black', 'has a scent beyond one\'s experience'),
   whiteapricorn: APRICORN('white', 'does not smell like anything'),
-  blacktumblestone: {
+  blacktumblestone: assert<Item>({
     label: 'Black Tumblestone', category: 'material',
     description: 'A black stone that can be used in crafting.',
-    buy: 0, sell: 3, battle: false, daycare: false,
-  },
-  skytumblestone: {
+    buy: 0, sell: 3,  
+  }),
+  skytumblestone: assert<Item>({
     label: 'Sky Tumblestone', category: 'items',
     description: 'A sky-blue stone that can be used in crafting.',
-    buy: 0, sell: 3, battle: false, daycare: false,
-  },
-  tumblestone: {
+    buy: 0, sell: 3,  
+  }),
+  tumblestone: assert<Item>({
     label: 'Tumblestone', category: 'items',
     description: 'A red stone that can be used in crafting.',
-    buy: 0, sell: 2, battle: false, daycare: false,
-  },
-  ironchunk: {
+    buy: 0, sell: 2,  
+  }),
+  ironchunk: assert<Item>({
     label: 'Iron Chunk', category: 'material',
     description: 'A hunk of metal that can be bent and shaped to your will.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  cakelurebase: {
+    buy: 0, sell: 1,  
+  }),
+  cakelurebase: assert<Item>({
     label: 'Cake-Lure Base', category: 'material',
     description: 'A lump of dough with a slightly sweet taste. It is meant to be mixed with other items.',
-    buy: 2, sell: 1, battle: false, daycare: false,
-  },
-  sootfootroot: {
+    buy: 2, sell: 1,  
+  }),
+  sootfootroot: assert<Item>({
     label: 'Sootfoot Root', category: 'material',
     description: 'A dry tuber found growing around.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  heartygrains: {
+    buy: 0, sell: 1,  
+  }),
+  heartygrains: assert<Item>({
     label: 'Hearty Grains', category: 'material',
     description: 'A few stalks of rice pulled from the ground.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  plumpbeans: {
+    buy: 0, sell: 1,  
+  }),
+  plumpbeans: assert<Item>({
     label: 'Plump Beans', category: 'material',
     description: 'A bean with a surprising amount of bitterness.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  dazzlinghoney: {
+    buy: 0, sell: 1,  
+  }),
+  dazzlinghoney: assert<Item>({
     label: 'Dazzling Honey', category: 'material',
     description: 'A honeycomb with a sweet taste and scent.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  casterfern: {
-    label: 'Caster Fern', category: 'materials',
+    buy: 0, sell: 1,  
+  }),
+  casterfern: assert<Item>({
+    label: 'Caster Fern', category: 'material',
     description: 'A short shrub with large leaves.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  direshroom: {
-    label: 'Direshroom', category: 'materials',
+    buy: 0, sell: 1,  
+  }),
+  direshroom: assert<Item>({
+    label: 'Direshroom', category: 'material',
     description: 'A bulging orange mushroom which can be used in crafting.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  swordcap: {
-    label: 'Sword Cap', category: 'materials',
+    buy: 0, sell: 1,  
+  }),
+  swordcap: assert<Item>({
+    label: 'Sword Cap', category: 'material',
     description: 'A red mushroom with many branches that tends to grow in rocky areas.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  candytruffle: {
-    label: 'Candy Truffle', category: 'materials',
+    buy: 0, sell: 1,  
+  }),
+  candytruffle: assert<Item>({
+    label: 'Candy Truffle', category: 'material',
     description: 'A sweet treat which is used as the base in crafting some items.',
-    buy: 0, sell: 1, battle: false, daycare: false, 
-  },
-  springymushroom: {
-    label: 'Springy Mushroom', category: 'materials',
+    buy: 0, sell: 1,   
+  }),
+  springymushroom: assert<Item>({
+    label: 'Springy Mushroom', category: 'material',
     description: 'A mushroom that is very squishy.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  sandradish: {
-    label: 'Sand Radish', category: 'materials',
+    buy: 0, sell: 1,  
+  }),
+  sandradish: assert<Item>({
+    label: 'Sand Radish', category: 'material',
     description: 'A mushroom that is very squishy.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  crunchysalt: {
-    label: 'Crunchy Salt', category: 'materials',
+    buy: 0, sell: 1,  
+  }),
+  crunchysalt: assert<Item>({
+    label: 'Crunchy Salt', category: 'material',
     description: 'Large blocks of salt that have a pinkish hue.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
-  kingsleaf: {
-    label: "King's Leaf", category: 'materials',
+    buy: 0, sell: 1,  
+  }),
+  kingsleaf: assert<Item>({
+    label: "King's Leaf", category: 'material',
     description: 'A bold and beautiful yellow flower.',
-    buy: 0, sell: 2, battle: false, daycare: false,
-  },
-  wood: {
-    label: "Wood", category: 'materials',
+    buy: 0, sell: 2,  
+  }),
+  wood: assert<Item>({
+    label: "Wood", category: 'material',
     description: 'A dry log that was once a tree. You can craft with it.',
-    buy: 0, sell: 1, battle: false, daycare: false,
-  },
+    buy: 0, sell: 1,  
+  }),
   // These items exist in PLA but craft to items that aren't useful.
   // See https://serebii.net/legendsarceus/crafting.shtml
   // So it seems unreasonable to include them here.
@@ -2933,7 +2922,7 @@ function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
   return {
     label: `${pkmn.species}ite${xy}`, category: 'megastone',
     description: `An odd stone which draws out the power of ${pkmn.species}.`,
-    battle: true, daycare: false, buy: 0, sell: 10,
+    battle: true,  buy: 0, sell: 10,
     badge,
   }
 }
@@ -2992,7 +2981,7 @@ export type MegaStoneId = keyof typeof ITEMS_MEGA;
 
 function genZCrystal(label: string, type: Type): Item {
   return {
-    battle: true, daycare: false,
+    battle: true, 
     category: 'zcrystal', buy: 0, sell: 1, // Don't want these to be sold, but you may end up with many.
     label,
     description: `A Z-Crystal to be held by your Pokémon. It powers up a ${type}-type to great effect.`
@@ -3001,7 +2990,7 @@ function genZCrystal(label: string, type: Type): Item {
 
 function genSpecialZCrystal(label: string, holder: string): Item {
   return {
-    battle: true, daycare: false,
+    battle: true, 
     category: 'zcrystal', buy: 0, sell: 3,
     label,
     description: `A Z-Crystal to be held by ${holder}. It powers up a move to devastating effect.`
@@ -3050,7 +3039,7 @@ const ITEMS_ZCRYSTAL = {
 
 function Fossil(label: string, description = 'A fossil.'): Item {
   return {
-    battle: false, daycare: false,
+     
     category: 'fossil', buy: 0, sell: 0 /* TODO: 15 */,
     label, description, direct: true,
   }
@@ -3782,7 +3771,11 @@ export const BAZAAR = {
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
-      // 9am - 7pm
+      const dow = timestamp.getUTCDay()
+      // 9am - 7pm M - R
+      if ([1, 2, 3, 4].includes(dow)) {
+        return BAZAAR_CLOSED
+      }
       if (hours >= 9) {
         return BAZAAR_OPEN
       }
@@ -3820,11 +3813,15 @@ export const BAZAAR = {
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
-      // 10am - 4pm
-      if (hours >= 10) {
+      const dow = timestamp.getUTCDay()
+      // 9am - 7pm R - S
+      if ([0, 4, 5, 6].includes(dow)) {
+        return BAZAAR_CLOSED
+      }
+      if (hours >= 9) {
         return BAZAAR_OPEN
       }
-      if (hours <= 16) {
+      if (hours <= 19) {
         return BAZAAR_OPEN
       }
       return BAZAAR_CLOSED

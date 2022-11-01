@@ -1495,7 +1495,13 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   abilitycapsule: {
-    filter: [P.Darmanitan, P.Greninja, P.Zygarde],
+    filter: [
+      P.Darmanitan, B2.Potw(P.Darmanitan, {form: 'zen'}),
+      P.Greninja, B2.Potw(P.Greninja, {form: 'ash'}),
+      P.Zygarde, B2.Potw(P.Zygarde, {form: 'ten'}),
+      B2.Potw(P.Zygarde, {form: 'fifty'}),
+      B2.Potw(P.Zygarde, {form: 'complete'}),
+    ],
     pokemon: {
       [P.Darmanitan]: {
         badge: B2.Potw(P.Darmanitan, {form: 'zen'}),
@@ -1539,13 +1545,12 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Pikachu]: {
         badge: B2.Potw(P.Raichu, {form: 'alolan'}),
       },
-      // TODO
-      // [P.Exeggcute]: {
-      //   badge: B2.Potw(P.Exeggutor, {form: 'alolan'}),
-      // },
-      // [P.Cubone]: {
-      //   badge: B2.Potw(P.Marowak, {form: 'alolan'}),
-      // },
+      [P.Exeggcute]: {
+        badge: B2.Potw(P.Exeggutor, {form: 'alolan'}),
+      },
+      [P.Cubone]: {
+        badge: B2.Potw(P.Marowak, {form: 'alolan'}),
+      },
     },
     usable: () => true,
     consumes: () => true,
