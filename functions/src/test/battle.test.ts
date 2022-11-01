@@ -41,6 +41,7 @@ const MAGIKARP: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const GOLEM: Pokemon = {
@@ -68,6 +69,7 @@ const GOLEM: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const ELECTRODE: Pokemon = {
@@ -94,6 +96,7 @@ const ELECTRODE: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const CUBONE: Pokemon = {
@@ -120,6 +123,7 @@ const CUBONE: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const TYRANITAR: Pokemon = {
@@ -146,6 +150,7 @@ const TYRANITAR: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 
@@ -173,6 +178,7 @@ const TYRANITAR_V1: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const DRAGONITE: Pokemon = {
@@ -199,6 +205,7 @@ const DRAGONITE: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 
@@ -226,6 +233,7 @@ const K_RAICHU: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const A_RAICHU_V1: Pokemon = {
@@ -252,6 +260,7 @@ const A_RAICHU_V1: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const A_RAICHU_V4: Pokemon = {
@@ -278,6 +287,7 @@ const A_RAICHU_V4: Pokemon = {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
   },
+  weight: 1, eggCycles: 1,
 }
 
 const FIELD_BAY: Field = {
