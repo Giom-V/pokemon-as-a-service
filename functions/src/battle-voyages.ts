@@ -100,7 +100,7 @@ export const violatesSpeciesClause = (voyage: Doc, userId: string, pkmn: Pokemon
   const players = voyage.players
   if (!players) return false
   for (const [uid, player] of Object.entries(players)) {
-    const inBattleSprite = Badge.fromLegacy(player.species).toSprite()
+    const inBattleSprite = new Badge(player.species).toSprite()
     if (inBattleSprite === sprite && userId !== uid) {
       return true
     }
@@ -235,8 +235,9 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
           playerList,
           // timestampLastUpdated: Date.now()
         })
-
-        // TODO Remove for user
+        t.update<Users.Doc>(ref, {
+          [`voyagesActive.${voyage.vid}`]: FieldValue.delete(),
+        })
 
         if (voyage.players![uid]) {
           return 'ok'
@@ -618,7 +619,6 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
       user.voyagesCompleted = 1
     }
 
-    // delete user.voyagesActive[voyage.vid]
     t.update<Users.Doc>(userRef, {
       voyagesCompleted: user.voyagesCompleted,
       [`voyagesActive.${voyage.vid}`]: FieldValue.delete(),
