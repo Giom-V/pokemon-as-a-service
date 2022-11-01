@@ -76,7 +76,7 @@ export const enumerateBadges = (badge: IBadge, variations: Partial<BadgeVariatio
 /** Gets a list of all Pokemon IDs to use as parents in breeding. */
 export const getAllParentIds = () => [...Object.entries(pokedex)].flatMap(([id, data]) => {
   // The undiscovered group can't breed with anything, so eliminate them from consideration.
-  if (data.eggGroup === 'Undiscovered') return [];
+  if (data.eggGroup?.includes('Undiscovered')) return [];
 
   const badge = Badge.toBadge(id);
   // Consider all forms (though I'm not sure if this affects breeding).
