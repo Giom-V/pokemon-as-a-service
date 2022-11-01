@@ -235,6 +235,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     return out
   }
 
+  get raidIsWishable() {
+    if (!this.raid) return false
+    return raidBattleSettings[this.rating].canWish
+  }
+
   constructor(
     readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,

@@ -302,7 +302,7 @@
     <button mat-button id="raid-start" raised (click)="raidStart()">
       Start Raid with Players
     </button><br>
-    <button mat-button id="raid-wish" raised (click)="raidWish()">
+    <button mat-button id="raid-wish" raised (click)="raidWish()" *ngIf="raidIsWishable">
       Use Wishing Piece &nbsp;&nbsp;
       <sprite-item item="wishingpiece"></sprite-item>
     </button>

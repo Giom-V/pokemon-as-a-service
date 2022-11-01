@@ -170,6 +170,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
       const args = await getQuestArgs(this.user, this.locations, this.firebase)
       this.availableVoyages = []
       this.unavailableVoyages = []
+      this.allVoyages = []
       Object.entries(Voyages).forEach(([key, value]) => {
         const available = this.isAvailable(value, args)
         if (available === true) {
