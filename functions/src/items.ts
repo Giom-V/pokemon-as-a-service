@@ -196,7 +196,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
   }
 
   const name1 = targetBadge.toLabel()
-  const name2 = Pkmn.get(currentBadge)?.species ?? 'Missingno'
+  const name2 = Badge.fromLegacy(currentBadge).toLabel() ?? 'Missingno'
   return {
     target,
     transform: currentBadge,
