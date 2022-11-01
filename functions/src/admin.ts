@@ -122,10 +122,10 @@ async function syncBadgesToSheet(auth) {
         .doc(doc.id)
         .set<Users.Doc>(doc.data() as Users.Doc)
       // Check settings
-      if (settings && settings.disableSyncTeams) {
-        // User said explicitly to turn off this feature
-        return
-      }
+      // if (settings && settings.disableSyncTeams) {
+      //   // User said explicitly to turn off this feature
+      //   return
+      // }
       if (!badges || !Array.isArray(badges)) {
         console.error(`User ${ldap} (${doc.id}) has broken getAllPokemon`)
         return
@@ -152,6 +152,11 @@ async function syncBadgesToSheet(auth) {
         } else if (badge.id < 649) {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
+      }
+
+      // DEBUGGING
+      if (ldap === 'avisontai') {
+        console.log(ldap, settings.teamsSync, ldapList.toString())
       }
 
       // Add special badges for completing the Pokédex
