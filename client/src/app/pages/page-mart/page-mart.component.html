@@ -2,7 +2,7 @@
   <span title>My Bag</span>
 </collapsible-card>
 
-<collapsible-card id="card-buy" *ngIf="!flagMart3 || true">
+<collapsible-card id="card-buy" *ngIf="!flagMart3">
   <span title>Buy</span>
 
   <div *ngFor="let c of buyCategories" class="section">
@@ -13,7 +13,7 @@
   </div>
 </collapsible-card>
 
-<collapsible-card id="card-sell" *ngIf="!flagMart3 || true">
+<collapsible-card id="card-sell" *ngIf="!flagMart3">
   <span title>Sell</span>
 
   <div *ngFor="let c of sellCategories" class="section">
@@ -31,7 +31,7 @@
       <div *ngFor="let c of buyCategories" class="section">
         <strong>{{categories[c]}}</strong>
         <br>
-        <sprite-item *ngFor="let item of buy[c]" item="{{item}}" (click)="openQuantity(item)"></sprite-item>
+        <sprite-item *ngFor="let item of buy[c]" item="{{item}}" (mouseover)="openMetadata(item)" (click)="openQuantity(item)"></sprite-item>
       </div>
     </mat-tab>
     <mat-tab label="Sell">
@@ -39,7 +39,7 @@
       <div *ngFor="let c of sellCategories" class="section">
         <strong>{{categories[c]}}</strong>
         <br>
-        <sprite-item *ngFor="let item of sell[c]" item="{{item}}" (click)="openQuantity(item)"></sprite-item>
+        <sprite-item *ngFor="let item of sell[c]" item="{{item}}" (mouseover)="openMetadata(item)" (click)="openQuantity(item)"></sprite-item>
       </div>
     </mat-tab>
     <mat-tab label="Toss">
@@ -48,7 +48,7 @@
       <div *ngFor="let c of tossCategories" class="section">
         <strong>{{categories[c]}}</strong>
         <br>
-        <sprite-item *ngFor="let item of toss[c]" item="{{item}}" (click)="openQuantity(item)"></sprite-item>
+        <sprite-item *ngFor="let item of toss[c]" item="{{item}}" (mouseover)="openMetadata(item)" (click)="openQuantity(item)"></sprite-item>
       </div>
     </mat-tab>
   </mat-tab-group>
@@ -56,25 +56,40 @@
   <div style="height: 100px"></div>
 </mat-card>
 
-<mat-card class="cart" *ngIf="batch.length || inQuantityMode">
+<mat-card class="cart" *ngIf="batch.length || inQuantityMode || inHoverMode">
   <strong>My Cart</strong>
-  <em>This is currently being built out and isn't working yet.</em>
-  <div *ngIf="!inQuantityMode">
+  <mat-icon>science</mat-icon>
+  <div *ngIf="!inQuantityMode && !inHoverMode">
     <mat-chip *ngFor="let b of batch; index as i" (removed)="cartRemove(i)">
       <sprite-item item="{{b.type}}"></sprite-item> x{{b.count}}
       <button matChipRemove><mat-icon>cancel</mat-icon></button>
     </mat-chip>
   </div>
-  <div *ngIf="!inQuantityMode && martMode === 'buy' && buyPrice">
+  <div *ngIf="!inQuantityMode && !inHoverMode && martMode === 'buy' && buyPrice">
     <strong>Buy for {{buyPrice}}</strong><sprite-item item="pokeball"></sprite-item>
-    <button mat-button [disabled]="!buyEnabled">Confirm Purchase</button>
+    <button mat-button [disabled]="!buyEnabled || exec.confirm" (click)="confirm('buy')">Confirm Purchase</button>
   </div>
-  <div *ngIf="!inQuantityMode && martMode === 'sell' && sellPrice">
+  <div *ngIf="!inQuantityMode && !inHoverMode && martMode === 'sell' && sellPrice">
     <strong>Sell for {{sellPrice}}</strong><sprite-item item="pokeball"></sprite-item>
-    <button mat-button [disabled]="!sellEnabled">Confirm Sale</button>
+    <button mat-button [disabled]="!sellEnabled || exec.confirm" (click)="confirm('sell')">Confirm Sale</button>
   </div>
-  <div *ngIf="!inQuantityMode && martMode === 'toss'">
-    <button mat-button>Confirm Toss All</button>
+  <div *ngIf="!inQuantityMode && !inHoverMode && martMode === 'toss'">
+    <button mat-button [disabled]="exec.confirm" (click)="confirm('toss')">Confirm Toss All</button>
+  </div>
+  <div *ngIf="inHoverMode">
+    {{selectedItemDb.label}}
+    <sprite-item item="{{selectedItem}}"></sprite-item>
+    <span *ngIf="martMode === 'buy'">
+      {{selectedItemDb.buy}}
+    </span>
+    <span *ngIf="martMode === 'sell'">
+      {{selectedItemDb.sell}}
+    </span>
+    <br>
+    <small>{{selectedItemDb.description}}</small>
+    <br>
+    <strong>In Bag:</strong> {{this.user.items[selectedItem] || 0}}
+    <strong>PokéBalls:</strong> {{this.user.items.pokeball}}
   </div>
   <div *ngIf="inQuantityMode">
     <sprite-item item="{{selectedItem}}"></sprite-item>

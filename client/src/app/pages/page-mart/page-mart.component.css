@@ -56,12 +56,13 @@ sprite-item {
 .cart {
   position: fixed;
   bottom: 20px;
-  height: 100px;
+  height: 108px;
   width: 60%;
   min-width: 200px;
   left: 20%;
   right: 20%;
   z-index: 100;
+  box-shadow: var(--app-text-color) 0px 0px 13px -7px;
 }
 
 .cart li {

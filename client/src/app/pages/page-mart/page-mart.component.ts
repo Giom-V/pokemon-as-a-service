@@ -1,11 +1,12 @@
 import { ElementRef, OnDestroy } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { MartButtonComponent } from 'src/app/ui/mart-button/mart-button.component';
 import asLiterals from '../../../../../shared/src/as-literals';
 import { Category, ITEMS, ItemId, Item } from '../../../../../shared/src/items-list';
-import { Users } from '../../../../../shared/src/server-types';
+import { Users, F } from '../../../../../shared/src/server-types';
 
 interface Mart {
   [category: string]: string[]
@@ -56,13 +57,14 @@ export class PageMartComponent implements OnInit, OnDestroy {
   flagMart3 = false
   martMode: MartMode = 'buy'
   user: Users.Doc
+  inHoverMode = false
   inQuantityMode = false
-  selectedItem: string
+  selectedItem: ItemId
   selectedItemDb: Item
   cartQuantity: number = 1
   firebaseListener: any
   batch: {
-    type: string
+    type: ItemId
     count: number
     toss?: boolean
   }[] = []
@@ -74,6 +76,10 @@ export class PageMartComponent implements OnInit, OnDestroy {
     'treasure',
     /* 'megastone', 'zcrystal', */ 'fossil', 'key',
   ]
+
+  exec = {
+    confirm: false,
+  }
 
   get buyPrice() {
     if (!this.batch.length) return 0
@@ -100,7 +106,10 @@ export class PageMartComponent implements OnInit, OnDestroy {
     return true
   }
 
-  constructor(private firebase: FirebaseService) {
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) {
     for (const [key, value] of Object.entries(ITEMS)) {
       const {category, buy, sell} = value
       if (buy > 0) {
@@ -164,9 +173,18 @@ export class PageMartComponent implements OnInit, OnDestroy {
     this.martMode = martModes[index] 
   }
 
+  openMetadata(item: string) {
+    // Don't override
+    if (this.inQuantityMode) return
+    this.inHoverMode = true
+    this.selectedItem = item as ItemId
+    this.selectedItemDb = ITEMS[item]
+  }
+
   openQuantity(item: string) {
+    this.inHoverMode = false
     this.inQuantityMode = true
-    this.selectedItem = item
+    this.selectedItem = item as ItemId
     this.selectedItemDb = ITEMS[item]
   }
 
@@ -182,11 +200,43 @@ export class PageMartComponent implements OnInit, OnDestroy {
   cancelAddToCart() {
     // Reset
     this.inQuantityMode = false
+    this.inHoverMode = false
     this.selectedItem = undefined
     this.cartQuantity = 1
   }
 
   cartRemove(index: number) {
     this.batch.splice(index, 1)
+  }
+
+  confirm(mode: MartMode) {
+    this.exec.confirm = true
+    window.requestAnimationFrame(async () => {
+      try {
+        if (mode === 'buy') {
+          await this.firebase.exec<F.Exchange.Req, F.Exchange.Res>('exchange', {
+            batch: this.batch as {
+              type: ItemId
+              count: number | string
+            }[] // Ignore `toss` field
+          })
+        } else if (mode === 'sell') {
+          await this.firebase.exec<F.ExchangeInverse.Req, F.ExchangeInverse.Res>('exchange_inverse', {
+            batch: this.batch
+          })
+        } else if (mode === 'toss') {
+          await this.firebase.exec<F.ExchangeInverse.Req, F.ExchangeInverse.Res>('exchange_inverse', {
+            batch: this.batch.map(x => ({...x, toss: true}))
+          })
+        }
+        this.snackbar.open('Pleasure doing business with you!', '', {duration: 3000})
+        this.batch = []
+        this.firebase.refreshUser()
+      } catch (e) {
+        this.snackbar.open(e, '', {duration: 5000})
+      } finally {
+        this.exec.confirm = false
+      }
+    })
   }
 }
