@@ -4,7 +4,7 @@ export const kalosBuilder = {
   'potw-650': ensurePkmnBuilder({
     species: 'Chespin', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 9,
-    eggBase: 'potw-650', eggGroup: ['Field'],
+    eggBase: 'potw-650', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-651',
     pokedex: `The quills on its head are usually soft. When it flexes them, the points become so hard and sharp that they can pierce rock.`,
     hp: 56, attack: 61, defense: 65, spAttack: 48, spDefense: 45, speed: 38,
@@ -30,7 +30,7 @@ export const kalosBuilder = {
   'potw-651': ensurePkmnBuilder({
     species: 'Quilladin', type1: 'Grass', 
     tiers: [], shiny: 'WILD', release: 'greatball', weight: 29,
-    eggBase: 'potw-650', eggGroup: ['Field'],
+    eggBase: 'potw-650', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-652',
     pokedex: `It relies on its sturdy shell to deflect predators' attacks. It counterattacks with its sharp quills.`,
     hp: 61, attack: 78, defense: 95, spAttack: 56, spDefense: 58, speed: 57,
@@ -56,7 +56,7 @@ export const kalosBuilder = {
   'potw-652': ensurePkmnBuilder({
     species: 'Chesnaught', type1: 'Grass', type2: 'Fighting', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', weight: 90,
-    eggBase: 'potw-650', eggGroup: ['Field'],
+    eggBase: 'potw-650', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its Tackle is forceful enough to flip a 50-ton tank. It shields its allies from danger with its own body.`,
     hp: 88, attack: 107, defense: 122, spAttack: 74, spDefense: 75, speed: 64,
     move: ['Wood Hammer', 'Hammer Arm'],
@@ -82,7 +82,7 @@ export const kalosBuilder = {
   'potw-653': ensurePkmnBuilder({
     species: 'Fennekin', type1: 'Fire', 
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'greatball', weight: 9.4,
-    eggBase: 'potw-653', eggGroup: ['Field'],
+    eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-654',
     pokedex: `Eating a twig fills it with energy,  and its roomy ears give vent to air  hotter than 390 degrees Fahrenheit.`,
     hp: 40, attack: 45, defense: 40, spAttack: 62, spDefense: 60, speed: 60,
@@ -105,7 +105,7 @@ export const kalosBuilder = {
   'potw-654': ensurePkmnBuilder({
     species: 'Braixen', type1: 'Fire', 
     tiers: [], shiny: 'WILD', release: 'ultraball', weight: 14.5,
-    eggBase: 'potw-653', eggGroup: ['Field'],
+    eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-655',
     pokedex: `It has a twig stuck in its tail. With  friction from its tail fur, it sets the  twig on fire and launches into battle.`,
     hp: 59, attack: 59, defense: 58, spAttack: 90, spDefense: 70, speed: 73,
@@ -129,7 +129,7 @@ export const kalosBuilder = {
   'potw-655': ensurePkmnBuilder({
     species: 'Delphox', type1: 'Fire', type2: 'Psychic', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', weight: 39,
-    eggBase: 'potw-653', eggGroup: ['Field'],
+    eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It gazes into the flame at the tip of its branch to achieve a focused state, which allows it to see into the future.`,
     hp: 75, attack: 69, defense: 72, spAttack: 114, spDefense: 100, speed: 104,
     move: ['Mystical Fire', 'Psyshock'],
@@ -154,7 +154,7 @@ export const kalosBuilder = {
   'potw-656': ensurePkmnBuilder({
     species: 'Froakie', type1: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 7,
-    eggBase: 'potw-656', eggGroup: ['Water 1'],
+    eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-657',
     pokedex: `It secretes flexible bubbles from its chest and back. The bubbles reduce the damage it would otherwise take when attacked.`,
     hp: 41, attack: 56, defense: 40, spAttack: 62, spDefense: 44, speed: 71,
@@ -177,7 +177,7 @@ export const kalosBuilder = {
   'potw-657': ensurePkmnBuilder({
     species: 'Frogadier', type1: 'Water', 
     tiers: [], shiny: 'WILD', release: 'greatball', weight: 10.9,
-    eggBase: 'potw-656', eggGroup: ['Water 1'],
+    eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-658',
     pokedex: `It can throw bubble-covered pebbles with precise control, hitting empty cans up to a hundred feet away.`,
     hp: 54, attack: 63, defense: 52, spAttack: 83, spDefense: 56, speed: 97,
@@ -202,7 +202,7 @@ export const kalosBuilder = {
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', weight: 40,
     forms: ['ash'],
     syncableForms: ['ash'],
-    eggBase: 'potw-656', eggGroup: ['Water 1'],
+    eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
     hp: 72, attack: 95, defense: 67, spAttack: 103, spDefense: 71, speed: 122,
     move: ['Water Shuriken', 'Night Slash'],
@@ -225,7 +225,7 @@ export const kalosBuilder = {
   'potw-658-ash': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', weight: 40,
-    eggBase: 'potw-656', eggGroup: ['Water 1'],
+    eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
     hp: 72, attack: 145, defense: 67, spAttack: 153, spDefense: 71, speed: 132,
     move: ['Water Shuriken_BattleBond', 'Night Slash'],
@@ -248,7 +248,7 @@ export const kalosBuilder = {
   'potw-659': ensurePkmnBuilder({
     species: 'Bunnelby', type1: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 5,
-    eggBase: 'potw-659', eggGroup: ['Field'],
+    eggBase: 'potw-659', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-660',
     pokedex: `They use their large ears to dig burrows.  They will dig the whole night through.`,
     hp: 38, attack: 36, defense: 38, spAttack: 32, spDefense: 36, speed: 57,
@@ -269,7 +269,7 @@ export const kalosBuilder = {
   'potw-660': ensurePkmnBuilder({
     species: 'Diggersby', type1: 'Normal', type2: 'Ground', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 42.4,
-    eggBase: 'potw-659', eggGroup: ['Field'],
+    eggBase: 'potw-659', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `With their powerful ears, they can heft boulders of a ton or more with ease. They can be a big help at construction sites.`,
     hp: 85, attack: 56, defense: 77, spAttack: 50, spDefense: 77, speed: 78,
     move: ['Take Down', 'Bulldoze'],
@@ -290,7 +290,7 @@ export const kalosBuilder = {
   'potw-661': ensurePkmnBuilder({
     species: 'Fletchling', type1: 'Normal', type2: 'Flying', 
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', weight: 1.7,
-    eggBase: 'potw-661', eggGroup: ['Flying'],
+    eggBase: 'potw-661', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 17, levelTo: 'potw-662',
     pokedex: `These friendly Pokémon send signals to one another with beautiful chirps and tail-feather movements.`,
     hp: 45, attack: 50, defense: 43, spAttack: 40, spDefense: 38, speed: 62,
@@ -311,7 +311,7 @@ export const kalosBuilder = {
   'potw-662': ensurePkmnBuilder({
     species: 'Fletchinder', type1: 'Fire', type2: 'Flying', 
     tiers: [/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 16,
-    eggBase: 'potw-661', eggGroup: ['Flying'],
+    eggBase: 'potw-661', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 35, levelTo: 'potw-663',
     pokedex: `From its beak, it expels embers that set  the tall grass on fire. Then it pounces on  the bewildered prey that pop out of the grass.`,
     hp: 62, attack: 73, defense: 55, spAttack: 56, spDefense: 52, speed: 84,
@@ -332,7 +332,7 @@ export const kalosBuilder = {
   'potw-663': ensurePkmnBuilder({
     species: 'Talonflame', type1: 'Fire', type2: 'Flying', 
     tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 24.5,
-    eggBase: 'potw-661', eggGroup: ['Flying'],
+    eggBase: 'potw-661', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `In the fever of an exciting battle, it showers embers from the gaps between its feathers and takes to the air.`,
     hp: 78, attack: 81, defense: 71, spAttack: 74, spDefense: 69, speed: 126,
     move: ['Flare Blitz', 'Brave Bird'],
@@ -353,7 +353,7 @@ export const kalosBuilder = {
   'potw-664': ensurePkmnBuilder({
     species: 'Scatterbug', type1: 'Bug', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 2.5,
-    eggBase: 'potw-664', eggGroup: ['Bug'],
+    eggBase: 'potw-664', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 9, levelTo: 'potw-665',
     pokedex: `When under attack from bird Pokémon, it spews a poisonous black powder that causes paralysis on contact.`,
     hp: 38, attack: 35, defense: 40, spAttack: 27, spDefense: 25, speed: 35,
@@ -368,7 +368,7 @@ export const kalosBuilder = {
   'potw-665': ensurePkmnBuilder({
     species: 'Spewpa', type1: 'Bug', 
     tiers: [], shiny: 'WILD', weight: 8.4,
-    eggBase: 'potw-664', eggGroup: ['Bug'],
+    eggBase: 'potw-664', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 12, levelTo: 'potw-666',
     pokedex: `It lives hidden within thicket shadows. When predators attack, it quickly bristles the fur  covering its body in an effort to threaten them.`,
     hp: 45, attack: 22, defense: 60, spAttack: 27, spDefense: 30, speed: 29,
@@ -389,7 +389,7 @@ export const kalosBuilder = {
       'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
       'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', 'fancy',
     ],
-    eggBase: 'potw-664', eggGroup: ['Bug'],
+    eggBase: 'potw-664', eggGroup: ['Bug'], eggCycles: 15,
     pokedex: `Vivillon with many different patterns are  found all over the world. These patterns  are affected by the climate of their habitat.`,
     hp: 80, attack: 52, defense: 50, spAttack: 90, spDefense: 50, speed: 89,
     move: ['Bug Buzz', 'Hurricane'],
@@ -408,7 +408,7 @@ export const kalosBuilder = {
   'potw-667': ensurePkmnBuilder({
     species: 'Litleo', type1: 'Fire', type2: 'Normal', 
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', gender: ['male', 'female'], weight: 13.5,
-    eggBase: 'potw-667', eggGroup: ['Field'],
+    eggBase: 'potw-667', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-668',
     pokedex: `The stronger the opponent it faces, the more heat surges from its mane and the more power flows through its body.`,
     hp: 62, attack: 50, defense: 58, spAttack: 73, spDefense: 54, speed: 72,
@@ -428,7 +428,7 @@ export const kalosBuilder = {
   'potw-668': ensurePkmnBuilder({
     species: 'Pyroar', type1: 'Fire', type2: 'Normal', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', gender: ['male', 'female'], release: 'greatball', weight: 81.5,
-    eggBase: 'potw-667', eggGroup: ['Field'],
+    eggBase: 'potw-667', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `The male with the largest mane of fire is the leader of the pride.`,
     hp: 86, attack: 68, defense: 72, spAttack: 109, spDefense: 66, speed: 106,
     move: ['Incinerate', 'Hyper Voice'],
@@ -448,7 +448,7 @@ export const kalosBuilder = {
     species: 'Flabébé', type1: 'Fairy',
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', weight: 0.1,
     syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
-    eggBase: 'potw-669', eggGroup: ['Fairy'],
+    eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     levelAt: 19, levelTo: 'potw-670',
     pokedex: `It draws out and controls the hidden power of flowers. The flower Flabébé holds is most likely part of its body.`,
     hp: 44, attack: 38, defense: 39, spAttack: 61, spDefense: 79, speed: 42,
@@ -468,7 +468,7 @@ export const kalosBuilder = {
     species: 'Floette', type1: 'Fairy', 
     tiers: [/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 0.9,
     syncableForms: ['yellow', 'red', 'orange', 'blue', 'white', 'eternal'],
-    eggBase: 'potw-669', eggGroup: ['Fairy'],
+    eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
     hp: 54, attack: 45, defense: 47, spAttack: 75, spDefense: 98, speed: 52,
@@ -488,7 +488,7 @@ export const kalosBuilder = {
   'potw-670-eternal': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
     tiers: [], shiny: 'FALSE', release: 'greatball', weight: 0.9,
-    eggBase: 'potw-669', eggGroup: ['Fairy'],
+    eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
     hp: 54, attack: 45, defense: 47, spAttack: 75, spDefense: 98, speed: 52,
@@ -508,7 +508,7 @@ export const kalosBuilder = {
     species: 'Florges', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 10,
     syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
-    eggBase: 'potw-669', eggGroup: ['Fairy'],
+    eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It claims exquisite flower gardens as its territory, and it obtains power from basking in the energy emitted by flowering plants.`,
     hp: 78, attack: 65, defense: 68, spAttack: 112, spDefense: 154, speed: 75,
     move: ['Moonblast'],
@@ -527,7 +527,7 @@ export const kalosBuilder = {
   'potw-672': ensurePkmnBuilder({
     species: 'Skiddo', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 31,
-    eggBase: 'potw-672', eggGroup: ['Field'],
+    eggBase: 'potw-672', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-673',
     pokedex: `Thought to be one of the first Pokémon to live in harmony with humans, it has a placid disposition.`,
     hp: 66, attack: 65, defense: 48, spAttack: 62, spDefense: 57, speed: 52,
@@ -548,7 +548,7 @@ export const kalosBuilder = {
   'potw-673': ensurePkmnBuilder({
     species: 'Gogoat', type1: 'Grass', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 91,
-    eggBase: 'potw-672', eggGroup: ['Field'],
+    eggBase: 'potw-672', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It can tell how its Trainer is feeling by subtle shifts in the grip on its horns. This empathic sense lets them run as if one being.`,
     hp: 123, attack: 100, defense: 62, spAttack: 97, spDefense: 81, speed: 68,
     move: ['Horn Leech'],
@@ -569,7 +569,7 @@ export const kalosBuilder = {
   'potw-674': ensurePkmnBuilder({
     species: 'Pancham', type1: 'Fighting', 
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', weight: 8,
-    eggBase: 'potw-674', eggGroup: ['Field'],
+    eggBase: 'potw-674', eggGroup: ['Field'], eggCycles: 25,
     levelTo: 'potw-675',
     pokedex: `It does its best to be taken seriously by its enemies, but its glare is not sufficiently intimidating. Chewing on a leaf is its trademark.`,
     hp: 67, attack: 82, defense: 62, spAttack: 46, spDefense: 48, speed: 43,
@@ -592,7 +592,7 @@ export const kalosBuilder = {
   'potw-675': ensurePkmnBuilder({
     species: 'Pangoro', type1: 'Fighting', type2: 'Dark', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 136,
-    eggBase: 'potw-674', eggGroup: ['Field'],
+    eggBase: 'potw-674', eggGroup: ['Field'], eggCycles: 25,
     pokedex: `Although it posses a violent temperament, it won't put up with bullying. It uses the leaf in its mouth to sense the movements of its enemies.`,
     hp: 95, attack: 124, defense: 78, spAttack: 69, spDefense: 71, speed: 58,
     move: ['Sky Uppercut', 'Crunch'],
@@ -617,7 +617,7 @@ export const kalosBuilder = {
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', weight: 28,
     forms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy', 'lareine', 'kabuki', 'pharaoh'],
     syncableForms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy', 'lareine', 'kabuki', 'pharaoh'],
-    eggBase: 'potw-676', eggGroup: ['Field'],
+    eggBase: 'potw-676', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Trimming its fluffy fur not only makes  it more elegant but also increases the  swiftness of its movements.`,
     hp: 75, attack: 80, defense: 60, spAttack: 65, spDefense: 90, speed: 102,
     move: ['Headbutt'],
@@ -636,7 +636,7 @@ export const kalosBuilder = {
   'potw-677': ensurePkmnBuilder({
     species: 'Espurr', type1: 'Psychic', 
     tiers: ['Tiny Cup'], shiny: 'WILD', gender: ['female', 'male'], weight: 3.5,
-    eggBase: 'potw-677', eggGroup: ['Field'],
+    eggBase: 'potw-677', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-678',
     pokedex: `The organ that emits its intense psychic power is sheltered by its ears to keep power from leaking out.`,
     hp: 62, attack: 48, defense: 54, spAttack: 63, spDefense: 60, speed: 68,
@@ -657,7 +657,7 @@ export const kalosBuilder = {
   'potw-678': ensurePkmnBuilder({
     species: 'Meowstic', type1: 'Psychic', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', gender: ['female', 'male'], release: 'greatball', weight: 8.5,
-    eggBase: 'potw-677', eggGroup: ['Field'],
+    eggBase: 'potw-677', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `When in danger, it raises its ears and releases enough psychic power to grind a 10-ton truck into dust.`,
     hp: 74, attack: 48, defense: 76, spAttack: 83, spDefense: 81, speed: 104,
     move: ['Psyshock'],
@@ -679,7 +679,7 @@ export const kalosBuilder = {
   'potw-679': ensurePkmnBuilder({
     species: 'Honedge', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 2,
-    eggBase: 'potw-679', eggGroup: ['Mineral'],
+    eggBase: 'potw-679', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-680',
     pokedex: `Apparently this Pokémon is born when a departed spirit inhabits a sword. It attaches itself to people and drinks their life force.`,
     hp: 45, attack: 80, defense: 100, spAttack: 35, spDefense: 37, speed: 28,
@@ -700,7 +700,7 @@ export const kalosBuilder = {
   'potw-680': ensurePkmnBuilder({
     species: 'Doublade', type1: 'Steel', type2: 'Ghost', 
     tiers: [], shiny: 'WILD', release: 'greatball', weight: 4.5,
-    eggBase: 'potw-679', eggGroup: ['Mineral'],
+    eggBase: 'potw-679', eggGroup: ['Mineral'], eggCycles: 20,
     levelTo: 'potw-681',
     pokedex: `When Honedge evolves, it divides into two swords, which cooperate via telepathy to coordinate attacks and slash their enemies to ribbons.`,
     hp: 59, attack: 110, defense: 150, spAttack: 45, spDefense: 49, speed: 35,
@@ -722,7 +722,7 @@ export const kalosBuilder = {
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 53,
     syncableForms: ['blade', 'shield'],
-    eggBase: 'potw-679', eggGroup: ['Mineral'],
+    eggBase: 'potw-679', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `Generations of kings were attended by these Pokémon, which used their spectral power to manipulate and control people and Pokémon.`,
     hp: 60, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 60,
     move: ['Iron Head', 'Shadow Claw'],
@@ -742,7 +742,7 @@ export const kalosBuilder = {
   'potw-681-blade': ensurePkmnBuilder({
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 53,
-    eggBase: 'potw-679', eggGroup: ['Mineral'],
+    eggBase: 'potw-679', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `Generations of kings were attended by these Pokémon, which used their spectral power to manipulate and control people and Pokémon.`,
     hp: 60, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 60,
     move: ['Iron Head', 'Shadow Claw'],
@@ -762,7 +762,7 @@ export const kalosBuilder = {
   'potw-681-shield': ensurePkmnBuilder({
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 53,
-    eggBase: 'potw-679', eggGroup: ['Mineral'],
+    eggBase: 'potw-679', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `In this defensive stance, Aegislash uses its steel body and a force field of spectral power to reduce the damage of any attack.`,
     hp: 60, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 60,
     move: ['Iron Head', 'Shadow Claw'],
@@ -782,7 +782,7 @@ export const kalosBuilder = {
   'potw-682': ensurePkmnBuilder({
     species: 'Spritzee', type1: 'Fairy', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 0.5,
-    eggBase: 'potw-682', eggGroup: ['Fairy'],
+    eggBase: 'potw-682', eggGroup: ['Fairy'], eggCycles: 20,
     levelTo: 'potw-683',
     pokedex: `It emits a scent that enraptures those who smell it. This fragance changes depending on what it has eaten.`,
     hp: 78, attack: 52, defense: 60, spAttack: 63, spDefense: 65, speed: 23,
@@ -802,7 +802,7 @@ export const kalosBuilder = {
   'potw-683': ensurePkmnBuilder({
     species: 'Aromatisse', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 15.5,
-    eggBase: 'potw-682', eggGroup: ['Fairy'],
+    eggBase: 'potw-682', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It devises various scents, pleasant and unpleasant, and emits scents that its enemies dislike in order to gain an edge in battle.`,
     hp: 101, attack: 72, defense: 72, spAttack: 99, spDefense: 89, speed: 29,
     move: ['Moonblast'],
@@ -822,7 +822,7 @@ export const kalosBuilder = {
   'potw-684': ensurePkmnBuilder({
     species: 'Swirlix', type1: 'Fairy', 
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 3.5,
-    eggBase: 'potw-684', eggGroup: ['Fairy'],
+    eggBase: 'potw-684', eggGroup: ['Fairy'], eggCycles: 20,
     levelTo: 'potw-685',
     pokedex: `To entangle its opponents in battle, it extrudes  white threads as sweet and sticky as cotton candy.`,
     hp: 62, attack: 48, defense: 66, spAttack: 59, spDefense: 57, speed: 49,
@@ -842,7 +842,7 @@ export const kalosBuilder = {
   'potw-685': ensurePkmnBuilder({
     species: 'Slurpuff', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 5,
-    eggBase: 'potw-684', eggGroup: ['Fairy'],
+    eggBase: 'potw-684', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It can distinguish the faintest of scents. It puts its sensitive sense of smell to use by helping pastry chefs in their work.`,
     hp: 82, attack: 80, defense: 86, spAttack: 85, spDefense: 75, speed: 72,
     move: ['Dazzling Gleam'],
@@ -861,7 +861,7 @@ export const kalosBuilder = {
   'potw-686': ensurePkmnBuilder({
     species: 'Inkay', type1: 'Dark', type2: 'Psychic', 
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 3.5,
-    eggBase: 'potw-686', eggGroup: ['Water 1'],
+    eggBase: 'potw-686', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 30, levelTo: 'potw-687', // FIXME
     pokedex: `Opponents who stare at the flashing of the  light-emitting spots on its body become dazed and lose their will to fight.`,
     hp: 53, attack: 54, defense: 53, spAttack: 37, spDefense: 46, speed: 45,
@@ -883,7 +883,7 @@ export const kalosBuilder = {
   'potw-687': ensurePkmnBuilder({
     species: 'Malamar', type1: 'Dark', type2: 'Psychic', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 47,
-    eggBase: 'potw-686', eggGroup: ['Water 1'],
+    eggBase: 'potw-686', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `It wields the most compelling hypnotic powers of any Pokémon, and it forces others to do whatever it wants.`,
     hp: 86, attack: 92, defense: 88, spAttack: 68, spDefense: 75, speed: 73,
     move: ['Night Slash', 'Psycho Cut'],
@@ -905,7 +905,7 @@ export const kalosBuilder = {
   'potw-688': ensurePkmnBuilder({
     species: 'Binacle', type1: 'Rock', type2: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 31,
-    eggBase: 'potw-688', eggGroup: ['Water 3'],
+    eggBase: 'potw-688', eggGroup: ['Water 3'], eggCycles: 20,
     levelAt: 39, levelTo: 'potw-689',
     pokedex: `Two Binacle live together on one rock. When they fight, one of them will move to a different rock.`,
     hp: 42, attack: 52, defense: 67, spAttack: 39, spDefense: 56, speed: 50,
@@ -929,7 +929,7 @@ export const kalosBuilder = {
   'potw-689': ensurePkmnBuilder({
     species: 'Barbaracle', type1: 'Rock', type2: 'Water',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 96,
-    eggBase: 'potw-688', eggGroup: ['Water 3'],
+    eggBase: 'potw-688', eggGroup: ['Water 3'], eggCycles: 20,
     pokedex: `When they evolve, two Binacle multiply into seven. They fight with the power of seven Binacle.`,
     hp: 72, attack: 105, defense: 115, spAttack: 54, spDefense: 86, speed: 68,
     move: ['Razor Shell', 'Rock Slide'],
@@ -953,7 +953,7 @@ export const kalosBuilder = {
   'potw-690': ensurePkmnBuilder({
     species: 'Skrelp', type1: 'Poison', type2: 'Water',
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 7.3,
-    eggBase: 'potw-690', eggGroup: ['Water 1'],
+    eggBase: 'potw-690', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 48, levelTo: 'potw-691',
     pokedex: `Camouflaged as rotten kelp, they spray liquid poison on prey that approaches unawares and then finish it off.`,
     hp: 50, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 30,
@@ -973,7 +973,7 @@ export const kalosBuilder = {
   'potw-691': ensurePkmnBuilder({
     species: 'Dragalge', type1: 'Poison', type2: 'Dragon',
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 81.5,
-    eggBase: 'potw-690', eggGroup: ['Water 1'],
+    eggBase: 'potw-690', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `Their poison is strong enough to eat through the hull of a tanker, and they spit it indiscriminately at anything that enters their territory.`,
     hp: 65, attack: 75, defense: 90, spAttack: 97, spDefense: 123, speed: 44,
     move: ['Sludge Bomb', 'Dragon Pulse'],
@@ -993,7 +993,7 @@ export const kalosBuilder = {
   'potw-692': ensurePkmnBuilder({
     species: 'Clauncher', type1: 'Water', 
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 8.3,
-    eggBase: 'potw-692', eggGroup: ['Water 1'],
+    eggBase: 'potw-692', eggGroup: ['Water 1'], eggCycles: 15,
     levelAt: 37, levelTo: 'potw-693',
     pokedex: `They knock down flying prey by firing  compressed water from their massive  claws like shooting a pistol.`,
     hp: 50, attack: 53, defense: 62, spAttack: 58, spDefense: 63, speed: 44,
@@ -1012,7 +1012,7 @@ export const kalosBuilder = {
   'potw-693': ensurePkmnBuilder({
     species: 'Clawitzer', type1: 'Water', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 35.3,
-    eggBase: 'potw-692', eggGroup: ['Water 1'],
+    eggBase: 'potw-692', eggGroup: ['Water 1'], eggCycles: 15,
     pokedex: `Their enormous claws launch cannonballs of water powerful enough to pierce tanker hulls.`,
     hp: 71, attack: 73, defense: 88, spAttack: 120, spDefense: 89, speed: 59,
     move: ['Water Pulse'],
@@ -1031,7 +1031,7 @@ export const kalosBuilder = {
   'potw-694': ensurePkmnBuilder({
     species: 'Helioptile', type1: 'Electric', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 6,
-    eggBase: 'potw-694', eggGroup: ['Monster'],
+    eggBase: 'potw-694', eggGroup: ['Monster'], eggCycles: 20,
     levelTo: 'potw-695',
     pokedex: `They make their home in deserts. They can  generate their energy from basking in the sun,  so eating food is not a requirement. `,
     hp: 44, attack: 38, defense: 33, spAttack: 61, spDefense: 43, speed: 70,
@@ -1051,7 +1051,7 @@ export const kalosBuilder = {
   'potw-695': ensurePkmnBuilder({
     species: 'Heliolisk', type1: 'Electric', type2: 'Normal', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'pokeball', weight: 21,
-    eggBase: 'potw-694', eggGroup: ['Monster'],
+    eggBase: 'potw-694', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `They flare their frills and generate energy. A single Heliolisk can generate sufficient electricity to power a skyscraper.`,
     hp: 62, attack: 55, defense: 52, spAttack: 109, spDefense: 94, speed: 109,
     move: ['Thunderbolt', 'Razor Wind'],
@@ -1071,7 +1071,7 @@ export const kalosBuilder = {
   'potw-696': ensurePkmnBuilder({
     species: 'Tyrunt', type1: 'Rock', type2: 'Dragon', 
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 26,
-    eggBase: 'potw-696', eggGroup: ['Monster'],
+    eggBase: 'potw-696', eggGroup: ['Monster'], eggCycles: 30,
     levelAt: 39, levelTo: 'potw-697', // FIXME
     pokedex: `This Pokémon was restored from a fossil. If something happens that it doesn't like, it throws a tantrum and runs wild.`,
     hp: 58, attack: 89, defense: 77, spAttack: 45, spDefense: 45, speed: 48,
@@ -1095,7 +1095,7 @@ export const kalosBuilder = {
   'potw-697': ensurePkmnBuilder({
     species: 'Tyrantrum', type1: 'Rock', type2: 'Dragon', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 270,
-    eggBase: 'potw-696', eggGroup: ['Monster'],
+    eggBase: 'potw-696', eggGroup: ['Monster'], eggCycles: 30,
     pokedex: `Thanks to its gargantuan jaws, which could shred thick metal plates as if they were paper, it was invincible in the ancient world it once inhabited.`,
     hp: 82, attack: 121, defense: 119, spAttack: 69, spDefense: 59, speed: 71,
     move: ['Head Smash', 'Dragon Claw'],
@@ -1118,7 +1118,7 @@ export const kalosBuilder = {
   'potw-698': ensurePkmnBuilder({
     species: 'Amaura', type1: 'Rock', type2: 'Ice', 
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 25.2,
-    eggBase: 'potw-698', eggGroup: ['Monster'],
+    eggBase: 'potw-698', eggGroup: ['Monster'], eggCycles: 30,
     levelAt: 39, levelTo: 'potw-699', // FIXME
     pokedex: `This ancient Pokémon was restored  from part of its body that had been  frozen in ice for over 100 million years.`,
     hp: 77, attack: 59, defense: 50, spAttack: 67, spDefense: 63, speed: 46,
@@ -1143,7 +1143,7 @@ export const kalosBuilder = {
   'potw-699': ensurePkmnBuilder({
     species: 'Aurorus', type1: 'Rock', type2: 'Ice', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 225,
-    eggBase: 'potw-698', eggGroup: ['Monster'],
+    eggBase: 'potw-698', eggGroup: ['Monster'], eggCycles: 30,
     pokedex: `The diamond-shaped crystals on its body expel air as cold as -240 degrees Fahrenheit, surrounding its enemies and encasing them in ice.`,
     hp: 123, attack: 77, defense: 72, spAttack: 99, spDefense: 92, speed: 58,
     move: ['Ancient Power', 'Freeze-Dry'],
@@ -1168,7 +1168,7 @@ export const kalosBuilder = {
   'potw-700': ensurePkmnBuilder({
     species: 'Sylveon', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 23.5,
-    eggBase: 'potw-133', eggGroup: ['Field'],
+    eggBase: 'potw-133', eggGroup: ['Field'], eggCycles: 35,
     pokedex: `It sends a soothing aura from its ribbonlike feelers to calm fights.`,
     hp: 95, attack: 65, defense: 65, spAttack: 110, spDefense: 130, speed: 60,
     move: ['Moonblast'],
@@ -1192,7 +1192,7 @@ export const kalosBuilder = {
   'potw-701': ensurePkmnBuilder({
     species: 'Hawlucha', type1: 'Fighting', type2: 'Flying', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 21.5,
-    eggBase: 'potw-701', eggGroup: ['Human-Like'],
+    eggBase: 'potw-701', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `Although its body is small, its proficient fighting skills enable it to keep up with big bruisers like Machamp and Hariyama.`,
     hp: 78, attack: 92, defense: 75, spAttack: 74, spDefense: 63, speed: 118,
     move: ['Flying Press', 'Sky Drop'],
@@ -1214,7 +1214,7 @@ export const kalosBuilder = {
   'potw-702': ensurePkmnBuilder({
     species: 'Dedenne', type1: 'Electric', type2: 'Fairy',
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 2.2,
-    eggBase: 'potw-702', eggGroup: ['Field'],
+    eggBase: 'potw-702', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its whiskers serve as antennas. By sending and  receiving electrical waves, it can communicate  with others over vast distances.`,
     hp: 67, attack: 58, defense: 57, spAttack: 81, spDefense: 67, speed: 101,
     move: ['Parabolic Charge', 'Play Rough'],
@@ -1236,7 +1236,7 @@ export const kalosBuilder = {
   'potw-703': ensurePkmnBuilder({
     species: 'Carbink', type1: 'Rock', type2: 'Fairy',
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 5.7,
-    eggBase: 'potw-703', eggGroup: ['Fairy'],
+    eggBase: 'potw-703', eggGroup: ['Fairy'], eggCycles: 25,
     pokedex: `Born from the temperatures and pressures deep underground, it fires beams from the stone in its head.`,
     hp: 50, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 50,
     move: ['Stone Edge', 'Moonblast'],
@@ -1255,7 +1255,7 @@ export const kalosBuilder = {
   'potw-704': ensurePkmnBuilder({
     species: 'Goomy', type1: 'Dragon',
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 2.8,
-    eggBase: 'potw-704', eggGroup: ['Dragon'],
+    eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 40, levelTo: 'potw-705',
     pokedex: `The weakest Dragon-Type Pokémon, it lives in damp, shady places, so its body doesn't dry out.`,
     hp: 45, attack: 50, defense: 35, spAttack: 55, spDefense: 75, speed: 40,
@@ -1274,7 +1274,7 @@ export const kalosBuilder = {
   'potw-705': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Dragon', 
     tiers: [/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 17.5,
-    eggBase: 'potw-704', eggGroup: ['Dragon'],
+    eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 50, levelTo: 'potw-706',
     pokedex: `It drives away opponents by excreting a  sticky liquid that can dissolve anything.  Its eyes devolved, so it can't see anything. `,
     hp: 68, attack: 75, defense: 53, spAttack: 83, spDefense: 113, speed: 60,
@@ -1293,7 +1293,7 @@ export const kalosBuilder = {
   'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
     tiers: ['Traditional', 'Kalos Cup', 'Arceus Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'ultraball', weight: 150.5,
-    eggBase: 'potw-704', eggGroup: ['Dragon'],
+    eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `This very friendly Dragon-type Pokémon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
     hp: 90, attack: 100, defense: 70, spAttack: 110, spDefense: 150, speed: 80,
     move: ['Dragon Pulse'],
@@ -1313,7 +1313,7 @@ export const kalosBuilder = {
   'potw-707': ensurePkmnBuilder({
     species: 'Klefki', type1: 'Steel', type2: 'Fairy',
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 3,
-    eggBase: 'potw-707', eggGroup: ['Mineral'],
+    eggBase: 'potw-707', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `These key collectors threaten any attackers by fiercely jingling their keys at them.`,
     hp: 57, attack: 80, defense: 91, spAttack: 80, spDefense: 87, speed: 75,
     move: ['Mirror Shot', 'Play Rough'],
@@ -1332,7 +1332,7 @@ export const kalosBuilder = {
   'potw-708': ensurePkmnBuilder({
     species: 'Phantump', type1: 'Ghost', type2: 'Grass',
     tiers: ['Tiny Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 7,
-    eggBase: 'potw-708', eggGroup: ['Grass'],
+    eggBase: 'potw-708', eggGroup: ['Grass'], eggCycles: 20,
     levelTo: 'potw-709',
     pokedex: `These Pokémon are created when spirits possess rotten tree stumps. They prefer to live in abandoned forests.`,
     hp: 43, attack: 70, defense: 48, spAttack: 50, spDefense: 60, speed: 38,
@@ -1353,7 +1353,7 @@ export const kalosBuilder = {
   'potw-709': ensurePkmnBuilder({
     species: 'Trevenant', type1: 'Ghost', type2: 'Grass',
     tiers: ['Traditional', 'Kalos Cup'/*, 'Ultra Cup'*/], shiny: 'WILD', release: 'greatball', weight: 71,
-    eggBase: 'potw-708', eggGroup: ['Grass'],
+    eggBase: 'potw-708', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It can control trees at will. It will trap people who harm the forest, so they can never leave.`,
     hp: 85, attack: 110, defense: 76, spAttack: 65, spDefense: 82, speed: 56,
     move: ['Phantom Force', 'Wood Hammer'],
@@ -1375,7 +1375,7 @@ export const kalosBuilder = {
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 5,
     syncableForms: ['small', 'average', 'large', 'super'],
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     levelTo: 'potw-711',
     pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
     hp: 49, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 51,
@@ -1394,7 +1394,7 @@ export const kalosBuilder = {
   'potw-710-small': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 3.5,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     levelTo: 'potw-711',
     pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
     hp: 44, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 56,
@@ -1413,7 +1413,7 @@ export const kalosBuilder = {
   'potw-710-average': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 5,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     levelTo: 'potw-711',
     pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
     hp: 49, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 51,
@@ -1432,7 +1432,7 @@ export const kalosBuilder = {
   'potw-710-large': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 7.5,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     levelTo: 'potw-711',
     pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
     hp: 54, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 46,
@@ -1451,7 +1451,7 @@ export const kalosBuilder = {
   'potw-710-super': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 15,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     levelTo: 'potw-711',
     pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
     hp: 59, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 41,
@@ -1471,7 +1471,7 @@ export const kalosBuilder = {
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 12.5,
     syncableForms: ['small', 'average', 'large', 'super'],
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
     move: ['Seed Bomb', 'Phantom Force'],
@@ -1490,7 +1490,7 @@ export const kalosBuilder = {
   'potw-711-small': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 9.5,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 55, attack: 85, defense: 122, spAttack: 58, spDefense: 75, speed: 99,
     move: ['Seed Bomb', 'Phantom Force'],
@@ -1509,7 +1509,7 @@ export const kalosBuilder = {
   'potw-711-average': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 12.5,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
     move: ['Seed Bomb', 'Phantom Force'],
@@ -1528,7 +1528,7 @@ export const kalosBuilder = {
   'potw-711-large': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 14,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 75, attack: 95, defense: 122, spAttack: 58, spDefense: 75, speed: 69,
     move: ['Seed Bomb', 'Phantom Force'],
@@ -1547,7 +1547,7 @@ export const kalosBuilder = {
   'potw-711-super': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 39,
-    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 85, attack: 100, defense: 122, spAttack: 58, spDefense: 75, speed: 54,
     move: ['Seed Bomb', 'Phantom Force'],
@@ -1566,7 +1566,7 @@ export const kalosBuilder = {
   'potw-712': ensurePkmnBuilder({
     species: 'Bergmite', type1: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 99.5,
-    eggBase: 'potw-712', eggGroup: ['Monster'],
+    eggBase: 'potw-712', eggGroup: ['Monster'], eggCycles: 20,
     levelAt: 37, levelTo: 'potw-713',
     pokedex: `It blocks opponents' attacks with the ice that shields its body. It uses cold air to repair any cracks with new ice.`,
     hp: 55, attack: 69, defense: 85, spAttack: 32, spDefense: 35, speed: 28,
@@ -1586,7 +1586,7 @@ export const kalosBuilder = {
   'potw-713': ensurePkmnBuilder({
     species: 'Avalugg', type1: 'Ice',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 505,
-    eggBase: 'potw-712', eggGroup: ['Monster'],
+    eggBase: 'potw-712', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `Its ice-covered body is as hard as steel. Its cumbersome frame crushes anything that stands in its way.`,
     hp: 95, attack: 117, defense: 184, spAttack: 44, spDefense: 46, speed: 28,
     move: ['Avalanche'],
@@ -1606,7 +1606,7 @@ export const kalosBuilder = {
   'potw-714': ensurePkmnBuilder({
     species: 'Noibat', type1: 'Flying', type2: 'Dragon',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'greatball', weight: 8,
-    eggBase: 'potw-714', eggGroup: ['Flying'],
+    eggBase: 'potw-714', eggGroup: ['Flying'], eggCycles: 20,
     levelAt: 48, levelTo: 'potw-715',
     pokedex: `They live in pitch-black caves. Their enormous ears can emit ultrasonic waves of 200,000 hertz.`,
     hp: 40, attack: 30, defense: 35, spAttack: 45, spDefense: 40, speed: 55,
@@ -1626,7 +1626,7 @@ export const kalosBuilder = {
   'potw-715': ensurePkmnBuilder({
     species: 'Noivern', type1: 'Flying', type2: 'Dragon',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', weight: 85,
-    eggBase: 'potw-714', eggGroup: ['Flying'],
+    eggBase: 'potw-714', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `They fly around on moonless nights and attack careless prey. Nothing can beat them in a battle in the dark.`,
     hp: 85, attack: 70, defense: 80, spAttack: 97, spDefense: 80, speed: 123,
     move: ['Hurricane', 'Draco Meteor'],
@@ -1648,7 +1648,7 @@ export const kalosBuilder = {
   }),
   'potw-716': ensurePkmnBuilder({
     species: 'Xerneas', type1: 'Fairy', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 215,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 215, eggCycles: -1,
     pokedex: `Legends say it can share eternal life. It slept for a thousand years in the form of a tree before its revival.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Moonblast', 'Geomancy'],
@@ -1667,7 +1667,7 @@ export const kalosBuilder = {
   }),
   'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 203,
+    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 203, eggCycles: -1,
     pokedex: `When this legendary Pokémon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Dark Pulse', 'Oblivion Wing'],
@@ -1686,7 +1686,7 @@ export const kalosBuilder = {
   }),
   'potw-718': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 305,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 305, eggCycles: -1,
     syncableForms: ['ten', 'fifty', 'complete'],
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 108, attack: 100, defense: 121, spAttack: 81, spDefense: 95, speed: 95,
@@ -1706,7 +1706,7 @@ export const kalosBuilder = {
   }),
   'potw-718-ten': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 33.5,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 33.5, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 54, attack: 100, defense: 71, spAttack: 61, spDefense: 85, speed: 115,
     move: ["Stomping Tantrum", 'Dragon Pulse'],
@@ -1725,7 +1725,7 @@ export const kalosBuilder = {
   }),
   'potw-718-fifty': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 305,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 305, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 108, attack: 100, defense: 121, spAttack: 81, spDefense: 95, speed: 95,
     move: ["Land's Wrath", 'Outrage'],
@@ -1744,7 +1744,7 @@ export const kalosBuilder = {
   }),
   'potw-718-complete': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 610,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 610, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 216, attack: 100, defense: 121, spAttack: 91, spDefense: 95, speed: 85,
     move: ["Land's Wrath", 'Outrage'],
@@ -1763,7 +1763,7 @@ export const kalosBuilder = {
   }),
   'potw-719': ensurePkmnBuilder({
     species: 'Diancie', type1: 'Rock', type2: 'Fairy',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 8.8,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 8.8, eggCycles: -1,
     pokedex: `A sudden transformation of Carbink, its pink, glimmering body is said to be the loveliest sight in the whole world.`,
     hp: 50, attack: 100, defense: 150, spAttack: 100, spDefense: 150, speed: 50,
     move: ['Diamond Storm', 'Moonblast'],
@@ -1786,7 +1786,7 @@ export const kalosBuilder = {
   }),
   'potw-720': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9, eggCycles: -1,
     syncableForms: ['confined', 'unbound'],
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 110, defense: 60, spAttack: 150, spDefense: 130, speed: 70,
@@ -1805,7 +1805,7 @@ export const kalosBuilder = {
   }),
   'potw-720-confined': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9, eggCycles: -1,
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 110, defense: 60, spAttack: 150, spDefense: 130, speed: 70,
     move: ['Hyperspace Hole', 'Shadow Ball'],
@@ -1823,7 +1823,7 @@ export const kalosBuilder = {
   }),
   'potw-720-unbound': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Dark',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 490,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 490, eggCycles: -1,
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 160, defense: 60, spAttack: 170, spDefense: 130, speed: 80,
     move: ['Hyperspace Hole', 'Hyperspace Fury'],
@@ -1841,7 +1841,7 @@ export const kalosBuilder = {
   }),
   'potw-721': ensurePkmnBuilder({
     species: 'Volcanion', type1: 'Fire', type2: 'Water',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 195,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 195, eggCycles: -1,
     pokedex: `It expels its internal steam from the arms on its back. It has enough power to blow away a mountain.`,
     hp: 80, attack: 110, defense: 120, spAttack: 130, spDefense: 90, speed: 70,
     move: ['Overheat', 'Steam Eruption'],

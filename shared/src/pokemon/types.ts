@@ -26,7 +26,7 @@ interface Mega {
   speed: number
   type2?: Type
   move: MoveId[]
-  weight?: number
+  weight: number
 }
 
 export interface PokemonDocBuilder {
@@ -48,7 +48,7 @@ export interface PokemonDocBuilder {
   novelMoves?: MoveId[][]
   // Day Care
   eggBase?: string | string[]
-  eggGroup?: EggGroup | EggGroup[]
+  eggGroup?: EggGroup[]
   levelAt?: number
   levelTo?: string | string[]
   /**
@@ -87,7 +87,15 @@ export interface PokemonDocBuilder {
   megay?: Mega
   rarity?: 'COMMON' | 'LEGENDARY' | 'MYTHICAL'
   /** Weight of the Pokémon in kilograms. See https://pokemondb.net/pokedex/stats/height-weight */
-  weight?: number
+  weight: number
+  /**
+   * Number of 'cycles' a given Pokémon needs to hatch.
+   * This corresponds to some number of real-world days TBD.
+   * Legendary Pokémon have this number too, but set very high (80/120). Use -1 for these.
+   *
+   * See https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_base_Egg_cycles
+   */
+  eggCycles: 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | -1
 }
 
 export interface PokemonDoc extends PokemonDocBuilder {
