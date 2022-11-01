@@ -257,6 +257,10 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
 
 // Abstract away trade evolution management
 export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: BadgeId) => {
+  if (pkmn.includes('-page') || pkmn.includes('-brin')) {
+    // Handle these custom forms
+    return undefined // Evolution cannot be done.
+  }
   const badge = Badge.fromLegacy(pkmn).toSimple()
   const details = tradeEvolutionsMap[badge]
   if (details && details.valid(item, other)) {

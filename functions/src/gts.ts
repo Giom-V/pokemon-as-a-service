@@ -405,7 +405,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
   try {
-    await db.runTransaction(async (transaction) => {
+    const txnRes = await db.runTransaction(async (transaction) => {
       // Reset HTML output so that multiple transaction attempts
       // do not duplicate output
       html = ''
@@ -607,7 +607,8 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
     console.log(`${tradeId} - Cache rebuild complete`)
 
     return {
-      html: `${html} Trade completed`
+      html: `${html} Trade completed`,
+      speciesId: txnRes.speciesId
     }
   } catch (err) {
     throw err

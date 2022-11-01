@@ -162,5 +162,10 @@
   </mat-grid-tile>
 </mat-grid-list>
 
+<dialog #gtsdialog>
+  <sprite-gts-trade #gtstrade></sprite-gts-trade>
+  <button mat-button raised (click)="close()">Close</button>
+</dialog>
+
 <!-- See bug 222659881 for why I'm sticking it here. -->
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>

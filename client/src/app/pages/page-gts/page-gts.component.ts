@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
@@ -8,6 +8,7 @@ import { inflate, TPokemon } from '../../../../../shared/src/badge-inflate';
 import { BadgeId, PokemonForm, pokemonForms, PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { User } from 'firebase/auth';
+import { GtsTradeComponent } from 'src/app/ui/gts-trade/gts-trade.component';
 
 interface GtsEntry {
   heldItem: ItemId
@@ -60,6 +61,8 @@ interface Filters {
 export class PageGtsComponent implements OnInit, OnDestroy {
   @ViewChild('items') items: DialogItemsComponent
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
+  @ViewChild('gtsdialog') gtsDialog: ElementRef
+  @ViewChild('gtstrade') gtsSprites: GtsTradeComponent
   private userPokemon?: TPokemon
   private userItems?: any
   availablePokemonFormList = pokemonForms
@@ -231,14 +234,18 @@ export class PageGtsComponent implements OnInit, OnDestroy {
         console.log(gtsEntry)
         this.snackbar.open(`Performing trade...`,
           '', {duration: 5000})
+        this.gtsDialog.nativeElement!.showModal()
+        this.gtsSprites.offer = this.pokemon._selection[0].species
         try {
           const res = await this.firebase.exec('gts_trade', {
             tradeId: gtsEntry.id,
             tradeSpeciesId: this.pokemon._selection[0].species
           })
+          this.gtsSprites.receive = res.data.speciesId as PokemonId
           this.snackbar.open(res.data.html, '', {duration: 3000})
           this.loadListings()
         } catch (e: any) {
+          this.close()
           this.snackbar.open(e.message, '', {duration: 3000})
         } finally {
           this.pokemon.reset()
@@ -298,5 +305,9 @@ export class PageGtsComponent implements OnInit, OnDestroy {
       }
       return true
     })
+  }
+
+  close() {
+    this.gtsDialog.nativeElement!.close()
   }
 }
