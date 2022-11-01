@@ -31,7 +31,7 @@ Object.values(pokemon.datastore).forEach(pokemon => {
     if (pokemon.novelMoves && !pokemon.novelMoves[0]) {
         console.error(`Pokemon ${pokemon.species} has weird state`)
     }
-    if (pokemon.novelMoves && pokemon.novelMoves[0].length) {
+    if (pokemon.novelMoves && pokemon.novelMoves[0]?.length) {
         var0set.add(pokemon)
     }
 })

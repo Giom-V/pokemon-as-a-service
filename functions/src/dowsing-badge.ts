@@ -31,7 +31,7 @@ export const magnetTrainIds = () => {
 export async function gameConfigLoad () {
   if (!_sudowoodoArray.length) {
     const sudowoodoArraySnapshot = await db.collection('hiddenItems')
-      .where('encounter', '==', 'potw-185')
+      .where('encounter', '==', P.Sudowoodo)
       .where('active', '==', true)
       .get()
     _sudowoodoArray = sudowoodoArraySnapshot.docs.map(doc => doc.id)

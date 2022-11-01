@@ -1,5 +1,6 @@
-import { HostBinding } from '@angular/core';
+import { ElementRef, HostBinding, Renderer2, ViewChild } from '@angular/core';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { img, item } from '../../../../shared/src/sprites';
 import { FirebaseService } from '../service/firebase.service';
 
 const tips = [
@@ -39,6 +40,7 @@ const tips = [
   'Are you in the Pokémon Misc chat? That is a good way to meet other trainers.',
   'Crafting PokéBlocks? Pikachu love them.',
   'Souvenir collections will grow dim when catching many Pokémon in one location. Keep traveling to enable them again.',
+  'Want to build up your Friend Safari? Try privately trading with different users.',
   /*
   'Minior can be caught in hard shells. Once the Shells are Smashed, you may find something inside.',
   'Minior can be in a rainbow assortment of cores. When you want them to Shield Up, try ensuring their Defense is Iron-clad.',
@@ -58,11 +60,13 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
-  appVersion: string = 'v2.6.31'
+  @ViewChild('droppings') droppings: ElementRef<HTMLImageElement>
+  appVersion: string = 'v2.6.32'
   needLogin: boolean = false
   selectedTip: string = '...'
+  isLoaded = false
 
-  constructor(private firebase: FirebaseService) { }
+  constructor(private firebase: FirebaseService, private renderer: Renderer2) { }
 
   ngOnInit(): void {
     this.selectedTip = tips[Math.floor(Math.random() * tips.length)]
@@ -77,10 +81,20 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
           this.opacitySplash = '0'
           setTimeout(() => {
             this.showSplash = 'none'
+            this.isLoaded = true
           }, 500)
         }, 500)
       }
     })
+
+    setInterval(() => {
+      if (!this.isLoaded) {
+        const fall = this.renderer.createElement('img')
+        fall.src = item('leftovers')
+        fall.style.left = `${window.innerWidth * Math.random() - 120}px`
+        this.renderer.appendChild(this.droppings.nativeElement, fall)
+      }
+    }, 200)
   }
 
   async login() {
