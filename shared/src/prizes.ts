@@ -281,6 +281,9 @@ export const APRICORNS: ItemId[] = [
 
 export const CRAFTING_MATERIALS: ItemId[] = [
   'apricorn', 'ironchunk', 'tumblestone', 'skytumblestone', 'blacktumblestone',
+  'cakelurebase', 'sootfootroot', 'heartygrains', 'plumpbeans', 'dazzlinghoney',
+  'casterfern', 'direshroom', 'swordcap', 'candytruffle', 'springymushroom',
+  'sandradish', 'crunchysalt', 'kingsleaf', 'wood',
   'hopo', // Just stick that in here
 ]
 

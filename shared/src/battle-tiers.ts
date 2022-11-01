@@ -12,7 +12,11 @@ export type Tier =
   'Tiny Cup' |
   'Sky Cup' |
   // 'Ultra Cup' |
+  // 'Dynamax Cup' |
+  // 'Crown Cup' |
   'Arceus Cup' |
+  // 'Paldean Cup' |
+  // 'Paldean DLC Cup' |
   'Beginners Cup'
 
 export interface Rules {
@@ -172,10 +176,17 @@ const CrystalCupPrizeList: PrizeList = [{
   items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS],
 }, {
   wins: Prizes.winTier(3),
-  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS, ...Prizes.TRS_GS],
+  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS,
+    ...Prizes.TRS_GS, ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B],
 }, {
   wins: Prizes.winTier(4),
-  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS, ...Prizes.TRS_GS,
+  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS,
+    ...Prizes.TRS_GS,  ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TREASURE_RARE],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.APRICORNS, ...Prizes.TYPE_ITEMS, ...Prizes.TREASURE, ...Prizes.TMS_GS,
+    ...Prizes.TRS_GS,  ...Prizes.BERRY_ALL, ...Prizes.TYPE_GSC_HOLD,
     ...Prizes.TREASURE_RARE],
 }]
 
@@ -288,7 +299,7 @@ const KalosCupPrizeList: PrizeList = [{
 }, {
   wins: Prizes.winTier(3),
   items: [...Prizes.TREASURE,
-    ...Prizes.TMS_XY, ...Prizes.TRS_XY],
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY, 'gengarite'],
 }, {
   wins: Prizes.winTier(4),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
@@ -313,7 +324,7 @@ const UltraCupPrizeList: PrizeList = [{
 }, {
   wins: Prizes.winTier(1),
   items: ['ultraball', ...Prizes.TREASURE, 'strangesouvenir'],
-}, /*{
+}, {
   wins: Prizes.winTier(2),
   items: [...Prizes.TREASURE, 'strangesouvenir', ...Prizes.TMS_SM],
 }, {
@@ -330,7 +341,7 @@ const UltraCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_SM, ...Prizes.TRS_SM,
     ...Prizes.TYPE_SM_ITEMS, ...Prizes.Z_CRYSTALS, ...Prizes.MEMORIES],
-}*/]
+}]
 
 const ArceusCupPrizeList: PrizeList = [{
   wins: -1,
