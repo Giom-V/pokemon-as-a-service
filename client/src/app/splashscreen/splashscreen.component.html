@@ -1,14 +1,15 @@
 <div #splash class="container">
   <div id="bar"></div>
   <h1>Pokémon of the Week</h1>
-  <img class='main fire' src='/images/sprites/pokemon/potw-710.png'>
-  <img class='main water' src='/images/sprites/pokemon/potw-025-rock_star.png'>
-  <img class='main fire' src='/images/sprites/pokemon/potw-711.png'>
+  <img class='main fire' src='/images/sprites/pokemon/potw-025-kantonian.png'>
+  <img class='main water' src='/images/sprites/pokemon/potw-521-male.png'>
+  <img class='main fire' src='/images/sprites/pokemon/potw-025-galarian.png'>
   <br>
-  <img class='small' src='/images/sprites/items/potw-item-firestone.png'>
-  <img class='small' src='/images/sprites/items/potw-item-leafstone.png'>
-  <img class='small' src='/images/sprites/items/potw-item-waterstone.png'>
+  <img class='small' src='/images/sprites/items/potw-item-zgrassium.png'>
+  <img class='small' src='/images/sprites/items/potw-item-zfirium.png'>
+  <img class='small' src='/images/sprites/items/potw-item-zwaterium.png'>
   <br>
+  <div #droppings class="droppings"></div>
   <!-- See http://jtauber.github.io/articles/css-hexagon.html -->
   <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
     Login to Start
