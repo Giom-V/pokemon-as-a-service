@@ -3403,6 +3403,33 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', zMoveFx: 'SpDefBuff1',
     onAfterMove: (inp) => Paralyze(inp, 1),
   },
+  'Grass Knot': {
+    name: 'Grass Knot', type: 'Grass',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user trips the target with blades of grass. The heavier they are, the harder they will fall.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({target, move}) => {
+      if (target.weight <= 0) {
+        move.failed = true
+        return new Log().add('The target cannot be tripped.')
+      }
+      if (target.weight < 10) {
+        move.power = 0.4
+      } else if (target.weight < 25) {
+        move.power = 0.6
+      } else if (target.weight < 50) {
+        move.power = 0.8
+      } else if (target.weight < 100) {
+        move.power = 1
+      } else if (target.weight < 200) {
+        move.power = 1.2
+      } else {
+        move.power = 1.4
+      }
+      return new Log()
+    }
+  },
   'Grass Pledge': {
     name: 'Grass Pledge', type: 'Grass',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -3737,6 +3764,33 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.3),
   },
+  'Heat Crash': {
+    name: 'Heat Crash', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user falls into the target at terminal velocity. If the user is much heavier, the attack does more damage.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: ({caster, target, move}) => {
+      if (target.weight <= 0 || caster.weight <= 0) {
+        move.failed = true
+        return new Log().add('The target cannot be crashed into.')
+      }
+      const ratio = target.weight / caster.weight
+
+      if (ratio > 0.5) {
+        move.power = 0.6
+      } else if (ratio > 0.33) {
+        move.power = 0.8
+      } else if (ratio > 0.25) {
+        move.power = 1
+      } else if (ratio > 0.2) {
+        move.power = 1.2
+      } else {
+        move.power = 1.4
+      }
+      return new Log()
+    }
+  },
   'Heat Wave': {
     name: 'Heat Wave',
     accuracy: 0.9,
@@ -3748,6 +3802,33 @@ export const Movepool: Movepool = {
     flavor: 'The user unleashes a burst of hot air, hitting targets.',
     aoe: 'Nearby Opponents',
     onAfterMove: (inp) => Burn(inp, 0.1)
+  },
+  'Heavy Slam': {
+    name: 'Heavy Slam', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user slams into the target. If the user is much heavier, the attack does more damage.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: ({caster, target, move}) => {
+      if (target.weight <= 0 || caster.weight <= 0) {
+        move.failed = true
+        return new Log().add('The target cannot be slammed.')
+      }
+      const ratio = target.weight / caster.weight
+
+      if (ratio > 0.5) {
+        move.power = 0.6
+      } else if (ratio > 0.33) {
+        move.power = 0.8
+      } else if (ratio > 0.25) {
+        move.power = 1
+      } else if (ratio > 0.2) {
+        move.power = 1.2
+      } else {
+        move.power = 1.4
+      }
+      return new Log()
+    }
   },
   'Helping Hand': {
     name: 'Helping Hand', type: 'Normal',
@@ -4518,6 +4599,33 @@ export const Movepool: Movepool = {
     power: 0, accuracy: 0.75, criticalHit: 1, zMoveFx: 'SpdBuff1',
     flavor: 'The user kisses the target and causes them to fall asleep.',
     onAfterMove: (inp) => Sleep(inp, 1),
+  },
+  'Low Kick': {
+    name: 'Low Kick', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user strikes low at the target. The heavier they are, the harder they will fall.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: ({target, move}) => {
+      if (target.weight <= 0) {
+        move.failed = true
+        return new Log().add('The target cannot be kicked.')
+      }
+      if (target.weight < 10) {
+        move.power = 0.4
+      } else if (target.weight < 25) {
+        move.power = 0.6
+      } else if (target.weight < 50) {
+        move.power = 0.8
+      } else if (target.weight < 100) {
+        move.power = 1
+      } else if (target.weight < 200) {
+        move.power = 1.2
+      } else {
+        move.power = 1.4
+      }
+      return new Log()
+    }
   },
   'Low Sweep': {
     name: 'Low Sweep', type: 'Fighting',
@@ -6610,12 +6718,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (input) => {
       const {move, field} = input
+      // eslint-disable-next-line @typescript-eslint/ban-types
       const terrainToEffectA: {[terrain in TerrainType]?: Function} = {
         Bay: AtkNerf,
         Beach: AtkNerf,
         Desert: SpeNerf, // No accuracy
         Oceanic: AtkNerf,
       }
+      // eslint-disable-next-line @typescript-eslint/ban-types
       const terrainToEffectB: {[terrain in TerrainType]?: Function} = {
         Mountain: Flinch,
         Tropical: Sleep,

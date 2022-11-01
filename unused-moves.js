@@ -53,7 +53,7 @@ const introducedGen7 = [
 // Moves added to PotW starting with 2.7.x
 const potwIntroducedGen7 = [
   'Rage Powder', 'Follow Me', 'Icicle Spear', 'Flame Wheel', 'Withdraw',
-  'Cross Chop',
+  'Cross Chop', 'Low Kick', 'Grass Knot', 'Heat Crash', 'Heavy Slam',
 ]
 
 const var5 = [
@@ -151,7 +151,7 @@ if (process.argv[2]) {
       if (process.argv[4] === 'special') {
         if (Movepool[move].attackKey !== 'spAttack') continue
       }
-      if (process.argv[4] === 'tutor3') {
+      if (process.argv[4] === 'tutor3' || process.argv[4] === 'var3') {
         if (!validMoveTutors3.includes(move)) continue
       }
       if (process.argv[4] === 'var4') {
