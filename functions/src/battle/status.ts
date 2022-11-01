@@ -1006,7 +1006,7 @@ export const ConditionMap = {
       // This move, while increasing your evasion, makes you more vulnerable to
       // certain attacks. These attacks ignore the evasion boost and do double
       // the original damage.
-      if (['Body Slam', 'Dragon Rush', 'Flying Press', 'Heavy Slam', 'Phantom Force', 'Shadow Force', 'Steamroller', 'Stomp']
+      if (['Body Slam', 'Dragon Rush', 'Flying Press', 'Heavy Slam', 'Phantom Force', 'Shadow Force', 'Steamroller', 'Stomp', 'Heat Crash', 'Heavy Slam']
         .includes(move.name)) {
           move.power *= 2
           // FIXME: We need to fix the way this is allocated
