@@ -148,10 +148,10 @@ function Pokeball(opts: {label: string, description: string, buy: number, sell: 
   }
 }
 
-function Treasure(opts: {label: string, description: string, sell?: number}): Item {
-  const {label, description, sell} = opts
+function Treasure(opts: {label: string, description: string, sell?: number, functional?: boolean}): Item {
+  const {label, description, sell, functional} = opts
   return {
-    label, description, buy: 0, sell: sell || 0,
+    label, description, buy: 0, sell: sell || 0, functional,
     category: 'treasure',
      
   }
@@ -377,14 +377,16 @@ const ITEMS_TREASURE = {
     label: 'Shoal Shell',
     description: 'A small shell from the ocean. It may be useful in building simple tools.',
   }),
-  strangesouvenir: Treasure({
-    label: 'Strange Souvenir',
-    description: 'An odd trinket. Why is it here? Save this for later!'
+  strangesouvenir: assert<Souvenir>({
+    label: 'Strange Souvenir', category: 'treasure',
+    description: 'An odd trinket. Why is it here? Save this for later!',
+    functional: true, isSouvenir: true, buy: 0, sell: 0,
   }),
-  soot: {...Treasure({
-    label: 'Soot',
+  soot: assert<Souvenir>({
+    label: 'Soot', category: 'treasure',
     description: 'Ashes to ashes, dust to dust.',
-  }), isSouvenir: true} as Souvenir,
+    isSouvenir: true, buy: 0, sell: 0,
+  }),
   reliccopper: Treasure({
     label: 'Relic Copper',
     description: 'An old copper coin. It is very valuable.',
@@ -430,22 +432,22 @@ const ITEMS_TREASURE = {
   pinknectar: assert<Souvenir>({
     label: 'Pink Nectar', category: 'treasure',
     description: 'The pollen from a pink flower that a Pokémon loves. It smells like a rose.',
-      buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true, functional: true,
   }),
   purplenectar: assert<Souvenir>({
     label: 'Purple Nectar', category: 'treasure',
     description: 'The pollen from a purple flower that a Pokémon loves. It smells like grapes.',
-      buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true, functional: true,
   }),
   rednectar: assert<Souvenir>({
     label: 'Red Nectar', category: 'treasure',
     description: 'The pollen from a red flower that a Pokémon loves. It smells like fruit punch.',
-      buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true, functional: true,
   }),
   yellownectar: assert<Souvenir>({
     label: 'Yellow Nectar', category: 'treasure',
     description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
-      buy: 0, sell: 0, isSouvenir: true,
+      buy: 0, sell: 0, isSouvenir: true, functional: true,
   }),
   pokeshidoll: {
     label: 'Pokéshi Doll', category: 'treasure',
@@ -475,14 +477,12 @@ const ITEMS_HOLD = {
     category: 'hold',
     description: 'A scaly item that is enjoyed by certain Pokémon.',
     buy: 48, sell: 42,
-     
   },
   upgrade: {
     label: 'Upgrade',
     category: 'hold',
     description: 'A software update that is enjoyed by certain Pokémon.',
     buy: 48, sell: 42,
-     
   },
   deepseatooth: {
     label: 'Deep Sea Tooth',
@@ -503,7 +503,6 @@ const ITEMS_HOLD = {
     category: 'hold',
     description: `A shredded piece of cloth that gives off bad vibes. A certain Pokémon seems to enjoy it, oddly enough.`,
     buy: 0, sell: 10,
-     
   },
   razorfang: {
     label: 'Razor Fang',
@@ -526,7 +525,6 @@ const ITEMS_HOLD = {
     category: 'hold',
     description: 'A protective item that a certain Pokémon enjoys.',
     buy: 0, sell: 12,
-     
   },
   dubiousdisc: {
     label: 'Dubious Disc',
@@ -895,60 +893,60 @@ const ITEMS_OTHER = {
   trimheart: {
     label: 'Heart Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimstar: {
     label: 'Star Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimdiamond: {
     label: 'Diamond Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimdeputante: {
     label: 'Deputante Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimmatron: {
     label: 'Matron Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimdandy: {
     label: 'Dandy Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimlareine: {
     label: 'LaReine Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimkabuki: {
     label: 'Kabuki Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimpharaoh: {
     label: 'Pharaoh Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   trimnatural: {
     label: 'Natural Grooming Kit', category: 'items',
     description: 'A small kit including scissors and a beauty manual.',
-    buy: 0, sell: 5,  
+    buy: 0, sell: 5, functional: true,
   },
   blackaugurite: Placeholder({label: 'Black Augurite'}),
   linkingcord: Placeholder({label: 'Linking Cord'}),
   peatblock: Placeholder({label: 'Peat Block'}),
   abilitycapsule: {
     label: 'Ability Capsule', category: 'items',
-    description: 'An item that brings out the ability of a certain Pokémon.',
-    buy: 0, sell: 10,  
+    description: 'An item that brings out the ability of certain Pokémon.',
+    buy: 0, sell: 10, functional: true,
   },
 }
 
@@ -1376,7 +1374,7 @@ const ITEMS_BATTLE = {
     category: 'battle',
     description: 'A baked good from Sinnoh that will heal the status condition when held.',
     buy: 4, sell: 2,
-    battle: true, 
+    battle: true, functional: true,
   },
   casteliacone: {
     label: 'Castelia Cone',
@@ -2096,7 +2094,7 @@ const ITEMS_TMS = {
     buy: 0, sell: 20,
   }),
   [TX('tm', 'Dragon Pulse')]: genTm(77, 'Dragon Pulse', {
-    buy: 0, sell: 20,
+    buy: 0, sell: 20, functional: true,
   }),
   [TX('tm', 'Dazzling Gleam')]: genTm(78, 'Dazzling Gleam', {
     buy: 20, sell: 10,
@@ -2177,7 +2175,7 @@ const ITEMS_TMS = {
     buy: 20, sell: 10,
   }),
   [TX('tm', 'Stomp')]: genTm(107, 'Stomp', {
-    buy: 14, sell: 7,
+    buy: 14, sell: 7, functional: true,
   }),
 }
 
@@ -2248,10 +2246,10 @@ const ITEMS_TRS = {
     buy: 0, sell: 10,
   }),
   [TX('tr', 'Swords Dance')]: genTr(21, 'Swords Dance', {
-    buy: 0, sell: 5,
+    buy: 0, sell: 5, functional: true,
   }),
   [TX('tr', 'Iron Defense')]: genTr(22, 'Iron Defense', {
-    buy: 10, sell: 5,
+    buy: 10, sell: 5, functional: true,
   }),
   [TX('tr', 'Nasty Plot')]: genTr(23, 'Nasty Plot', {
     buy: 10, sell: 5,
@@ -2285,17 +2283,16 @@ const ITEMS_TRS = {
     buy: 16, sell: 8,
     functional: true,
   }),
-  [TX('tr', 'Sandstorm')]: genTr(33, 'Sandstorm', {
+  [TX('tr', 'Sunny Day')]: genTr(33, 'Sunny Day', {
     buy: 16, sell: 8,
     functional: true,
   }),
-  [TX('tr', 'Sunny Day')]: genTr(34, 'Sunny Day', {
+  [TX('tr', 'Rain Dance')]: genTr(34, 'Rain Dance', {
     buy: 16, sell: 8,
     functional: true,
   }),
-  [TX('tr', 'Rain Dance')]: genTr(35, 'Rain Dance', {
+  [TX('tr', 'Sandstorm')]: genTr(35, 'Sandstorm', {
     buy: 16, sell: 8,
-    functional: true,
   }),
   [TX('tr', 'Reflect')]: genTr(36, 'Reflect', {
     buy: 16, sell: 8,
@@ -2328,7 +2325,7 @@ const ITEMS_TRS = {
     buy: 0, sell: 5,
   }),
   [TX('tr', 'Charm')]: genTr(46, 'Charm', {
-    buy: 10, sell: 5,
+    buy: 10, sell: 5, functional: true,
   }),
   [TX('tr', 'Rock Polish')]: genTr(47, 'Rock Polish', {
     buy: 0, sell: 6,
@@ -2403,7 +2400,7 @@ const ITEMS_TRS = {
     buy: 0, sell: 5,
   }),
   [TX('tr', 'Shell Smash')]: genTr(71, 'Shell Smash', {
-    buy: 0, sell: 5,
+    buy: 0, sell: 5, functional: true,
   }),
   [TX('tr', 'Shift Gear')]: genTr(72, 'Shift Gear', {
     buy: 0, sell: 5,
@@ -2454,7 +2451,7 @@ const ITEMS_TRS = {
     buy: 10, sell: 5,
   }),
   [TX('tr', 'Taunt')]: genTr(88, 'Taunt', {
-    buy: 0, sell: 5,
+    buy: 0, sell: 5, functional: true,
   }),
   [TX('tr', 'Roost')]: genTr(89, 'Roost', {
     buy: 0, sell: 5,
@@ -2730,48 +2727,48 @@ const ITEMS_KEY = {
   foragebag: assert<SouvenirContainer>({
     label: 'Forage Bag', category: 'key',
     description: 'A bag to hold things you have foraged, and maybe more.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
     isSouvenirContainer: true,
   }),
   craftingkit: {
     label: 'Crafting Kit', category: 'key',
     description: 'A hammer and some nails. With these things you can invent the universe.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   voyagepass: {
     label: 'Voyage Pass', category: 'key',
     description: 'A ticket with a QR code. It gives you access to many destinations, all-inclusive.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   zpowerring: {
     label: 'Z-Power Ring', category: 'key',
     description: 'A bracelet that sits on your arm. When paired with a Z-Crystal you can unleash powerful attacks in battle.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   moonflute: {
     label: 'Moon Flute', category: 'key',
     description: 'A flute said to be carved from an old moon rock. It plays softly.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0, functional: true,
   },
   sunflute: {
     label: 'Sun Flute', category: 'key',
     description: 'A flute said to be smelted from the sun. It plays sweetly.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0, functional: true,
   },
   nlunarizer: {
     label: 'N-Lunarizer', category: 'key',
     description: 'An odd gadget that can fuse Necrozma with Lunala.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0, functional: true,
   },
   nsolarizer: {
     label: 'N-Solarizer', category: 'key',
     description: 'An odd gizmo that can fuse Necrozma with Lunala.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0, functional: true,
   },
   itemfinder: assert<SouvenirContainer>({
     label: 'Item Finder', category: 'key',
     description: 'A tool that detects metal hidden just below the ground.',
-      buy: 0, sell: 0, isSouvenirContainer: true,
+    buy: 0, sell: 0, isSouvenirContainer: true,
   }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
@@ -2988,11 +2985,11 @@ function genZCrystal(label: string, type: Type): Item {
   }
 }
 
-function genSpecialZCrystal(label: string, holder: string): Item {
+function genSpecialZCrystal(label: string, holder: string, functional?: boolean): Item {
   return {
     battle: true, 
     category: 'zcrystal', buy: 0, sell: 3,
-    label,
+    label, functional,
     description: `A Z-Crystal to be held by ${holder}. It powers up a move to devastating effect.`
   }
 }
@@ -3034,7 +3031,7 @@ const ITEMS_ZCRYSTAL = {
   zlycanium: genSpecialZCrystal('Lycanium Z', 'Lycanroc'),
   zmimikium: genSpecialZCrystal('Mimikium Z', 'Mimikyu'),
   zsolganium: genSpecialZCrystal('Solganium Z', 'Solgaleo'),
-  zultranecrozium: genSpecialZCrystal('Ultranecrozium Z', 'Necrozma'),
+  zultranecrozium: genSpecialZCrystal('Ultranecrozium Z', 'Necrozma', true),
 }
 
 function Fossil(label: string, description = 'A fossil.'): Item {

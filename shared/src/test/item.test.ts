@@ -1,9 +1,9 @@
 import test from 'ava'
-import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel, getVariantForMove, getEligiblePokemonForMove } from '../items-availablity'
+import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel, getVariantForMove, getEligiblePokemonForMove, DirectMap } from '../items-availablity'
 import * as P from '../type-pokemon-ids'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
-import { ItemId } from '../items-list'
+import { Item, ItemId, ITEMS } from '../items-list'
 import { Badge, Pokemon } from '../badge3'
 
 const gyroZ = 0 // Default
@@ -561,4 +561,34 @@ test('Alolan evos', t => {
     item: 'rarecandy',
     hours, location, pokemon, items, gyroZ,
   }))
+})
+
+test('Verify ItemAvailabilty keys are marked as functional', t => {
+  for (const key of Object.keys(ItemAvailability)) {
+    const item: Item = ITEMS[key]
+    t.truthy(item, `Item ${key} does not exist`)
+    t.true(item.functional, `Item ${key} is not marked as functional`)
+  }
+
+  // Go inverse too
+  for (const [key, entry] of Object.entries(ITEMS)) {
+    if ('functional' in entry && entry.functional) {
+      t.true(key in ItemAvailability, `Item ${key} is marked as functional but has no ItemAvailability entry`)
+    }
+  }
+})
+
+test('Verify DirectMap keys are marked as direct', t => {
+  for (const key of Object.keys(DirectMap)) {
+    const item: Item = ITEMS[key]
+    t.truthy(item, `Item ${key} does not exist`)
+    t.true(item.direct, `Item ${key} is not marked as directly functional`)
+  }
+
+  // Go inverse too
+  for (const [key, entry] of Object.entries(ITEMS)) {
+    if ('direct' in entry && entry.direct) {
+      t.true(key in DirectMap, `Item ${key} is marked as direct but has no DirectMap entry`)
+    }
+  }
 })
