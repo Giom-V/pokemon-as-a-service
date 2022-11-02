@@ -168,6 +168,7 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   log.debug(`Holder spAttack is now ${holder.spAttack}`)
   holder.spDefense *= (mega.spDefense / pkmn.spDefense)
   holder.speed *= (mega.speed / pkmn.speed)
+  holder.weight *= (mega.weight / pkmn.weight)
   if (mega.type2) {
     holder.type2 = mega.type2
   }
