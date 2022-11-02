@@ -1760,48 +1760,48 @@ const ITEMS_BATTLE = {
     buy: 0, sell: 5,
     battle: true, 
   },
-  bottlecaphp: {
+  bottlecaphp: assert<Souvenir>({
     label: 'HP Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's base HP during a single battle.",
     buy: 0, sell: 7,
-    battle: true, 
-  },
-  bottlecapatk: {
+    battle: true, isSouvenir: true,
+  }),
+  bottlecapatk: assert<Souvenir>({
     label: 'ATK Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's attack during a single battle.",
     buy: 0, sell: 7,
-    battle: true, 
-  },
-  bottlecapdef: {
+    battle: true, isSouvenir: true,
+  }),
+  bottlecapdef: assert<Souvenir>({
     label: 'DEF Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's defense during a single battle.",
     buy: 0, sell: 7,
-    battle: true, 
-  },
-  bottlecapspa: {
+    battle: true, isSouvenir: true,
+  }),
+  bottlecapspa: assert<Souvenir>({
     label: 'SpAtk Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's special attack during a single battle.",
     buy: 0, sell: 7,
-    battle: true, 
-  },
-  bottlecapspd: {
+    battle: true, isSouvenir: true,
+  }),
+  bottlecapspd: assert<Souvenir>({
     label: 'SpDef Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's special defense during a single battle.",
     buy: 0, sell: 7,
-    battle: true, 
-  },
-  bottlecapspe: {
+    battle: true, isSouvenir: true,
+  }),
+  bottlecapspe: assert<Souvenir>({
     label: 'SPE Bottle Cap', category: 'battle',
     description: "A plastic cap from a bottle. It will boost a Pokémon's speed during a single battle.",
     buy: 0, sell: 7,
-    battle: true, 
-  },
-  bottlecapgold: {
+    battle: true, isSouvenir: true,
+  }),
+  bottlecapgold: assert<Souvenir>({
     label: 'Gold Bottle Cap', category: 'battle',
     description: "A metal cap from an imported bottle. It will boost all of a Pokémon's stats during a single battle.",
     buy: 0, sell: 15,
-    battle: true, 
-  },
+    battle: true, isSouvenir: true,
+  }),
   protectivepads: {
     label: 'Protective Pads', category: 'battle',
     description: "Padded uniform for a Pokémon's safety. It prevents it from making direct contact during battle.",
