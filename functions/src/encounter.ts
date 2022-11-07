@@ -1,7 +1,6 @@
 import { Users } from './db-types'
-import { timeOfDay } from './location.utils'
 import { TeamsBadge, MATCH_REQS, Potw } from '../../shared/src/badge2'
-import { season, Location, WeatherType, TerrainType, RegionType } from '../../shared/src/locations-list'
+import { season, Location, WeatherType, TerrainType, RegionType, TimeOfDay, timeOfDay, isDusk } from '../../shared/src/locations-list'
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc, PokemonForm, PokemonGender } from '../../shared/src/pokemon/types'
 import { CLEAR_BELL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW } from '../../shared/src/quests'
@@ -30,6 +29,12 @@ function setGender(id: BadgeId, gender: PokemonGender) {
   return badge.toString();
 }
 
+function setForm(id: BadgeId, form: PokemonForm) {
+  const badge = new TeamsBadge(id);
+  badge.form = form;
+  return badge.toString();
+}
+
 export function deduplicate(
   encounters: Encounter, pokemon: TPokemon, duplicates: boolean, isLure = false
 ) {
@@ -49,7 +54,12 @@ export function deduplicate(
     if (genders?.length) {
       return genders.some((gender) => !badges.has(setGender(id, gender)))
     } else {
-      return !badges.has(id)
+      const {key, syncableForms} = Pkmn.get(id)!
+      if (syncableForms) {
+        return !syncableForms.every(form => badges.has(setForm(id, form)))
+      }
+      if (badges.has(key) && !syncableForms) return false
+      return true
     }
   })
 }
@@ -95,6 +105,7 @@ interface EncounterRule {
    * Requires the user to have one or more of these items in their bag.
    */
   item?: ItemId[]
+  time?: TimeOfDay
 }
 
 type EncounterParamFormat = 'Pokedex' | 'List'
@@ -122,6 +133,10 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
       }
       if (opts.event && !Events[opts.event].isActive(params.user as S.Users.Doc)) {
         return false
+      }
+      if (opts.time) {
+        if (isDusk(params.location)) return 'Dusk'
+        return timeOfDay(params.location)
       }
       if (opts.item) {
         for (const item of opts.item) {
@@ -169,6 +184,9 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
         if (opts.item) {
           msg.push(`Requires ${opts.item.map(i => ITEMS[i].label).join(', ')} in bag`)
         }
+        if (opts.time) {
+          msg.push(`Only during ${opts.time}`)
+        }
         if (opts.other !== undefined) {
           msg.push('One more condition')
         }
@@ -184,7 +202,6 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
 
 const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
   const p: EncounterParams = {user: user as Users.Doc, location, format}
-  const time = timeOfDay(spacetime(now, location.timezone))
 
   const list: BadgeId[] = []
   list.push(...addIf(P.Caterpie, {count: 1}, p))
@@ -214,7 +231,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   // Clefairy are available with a Poké Ball & Moon Stone on Monday nights 20:00 - 23:59
   list.push(...addIf(P.Clefairy, {count: 5, event: 'MOON_STONE'}, p))
   list.push(...addIf(P.Cleffa, {count: 5, event: 'MOON_STONE'}, p))
-  list.push(...addIf(P.Zubat, {other: time === 'Night'}, p))
+  list.push(...addIf(P.Zubat, {time: 'Night'}, p))
   list.push(...addIf(P.Magnemite, {terrain: 'Mountain'}, p))
   list.push(...addIf(P.Seel, {terrain: 'Oceanic'}, p))
   list.push(...addIf(P.Grimer, {terrain: 'Urban'}, p))
@@ -271,9 +288,9 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Aron, {gate: CATCH_CHARM_GSC, terrain: 'Mountain'}, p))
   list.push(...addIf(P.Electrike, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm', terrain: 'Rural'}, p))
   list.push(...addIf(P.Spoink, {gate: CATCH_CHARM_GSC, count: 1}, p))
-  list.push(...addIf(P.Baltoy, {gate: CATCH_CHARM_GSC, other: time === 'Day'}, p))
-  list.push(...addIf(P.Shuppet, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
-  list.push(...addIf(P.Duskull, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
+  list.push(...addIf(P.Baltoy, {gate: CATCH_CHARM_GSC, time: 'Day'}, p))
+  list.push(...addIf(P.Shuppet, {gate: CATCH_CHARM_GSC, time: 'Night'}, p))
+  list.push(...addIf(P.Duskull, {gate: CATCH_CHARM_GSC, time: 'Night'}, p))
   list.push(...addIf(P.Snorunt, {gate: CATCH_CHARM_GSC, weather: 'Snow'}, p))
   list.push(...addIf(P.Spheal, {gate: CATCH_CHARM_GSC, terrain: 'Bay'}, p))
   list.push(...addIf(P.Spheal, {gate: CATCH_CHARM_GSC, terrain: 'Beach'}, p))
@@ -313,8 +330,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Tepig, {gate: CATCH_CHARM_DPPT, item: ['lightstone', 'darkstone']}, p))
   list.push(...addIf(P.Oshawott, {gate: CATCH_CHARM_DPPT, item: ['lightstone', 'darkstone']}, p))
   list.push(...addIf(P.Patrat, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: p.user.berryGrown! >= 16}, p))
-  list.push(...addIf(P.Purrloin, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
-  list.push(...addIf(P.Lillipup, {gate: CATCH_CHARM_DPPT, other: time === 'Day'}, p))
+  list.push(...addIf(P.Purrloin, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', time: 'Night'}, p))
+  list.push(...addIf(P.Lillipup, {gate: CATCH_CHARM_DPPT, time: 'Day'}, p))
   list.push(...addIf(P.Roggenrola, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', other: p.user.battleStadiumRecord[1] >= 4}, p))
   list.push(...addIf(P.Timburr, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: p.user.battleStadiumRecord[1] >= 4}, p))
   list.push(...addIf(P.Woobat, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Fog'}, p))
@@ -330,15 +347,15 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Pidove, {gate: CATCH_CHARM_DPPT, terrain: 'Urban'}, p))
   list.push(...addIf(P.Venipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest'}, p))
   list.push(...addIf(P.Gothita, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', item: ['lightstone']}, p))
-  list.push(...addIf(P.Cottonee, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', item: ['lightstone'], others: [time === 'Day']}, p))
+  list.push(...addIf(P.Cottonee, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', item: ['lightstone'], time: 'Day'}, p))
   list.push(...addIf(P.Cottonee, {event: 'SUMMER', count: 20}, p))
-  list.push(...addIf(P.Petilil, {gate: CATCH_CHARM_DPPT, terrain: 'Tropical', item: ['darkstone'], others: [time === 'Day']}, p))
+  list.push(...addIf(P.Petilil, {gate: CATCH_CHARM_DPPT, terrain: 'Tropical', item: ['darkstone'], time: 'Day'}, p))
   list.push(...addIf(P.Petilil, {event: 'ST_PATRICKS', count: 20}, p))
   list.push(...addIf(P.Solosis, {gate: CATCH_CHARM_DPPT, region: 'North America', weather: 'Rain', item: ['darkstone']}, p))
   list.push(...addIf(P.Minccino, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Klink, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
   list.push(...addIf(P.Tynamo, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
-  list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', time: 'Night'}, p))
 
   // Kalos
   list.push(...addIf(P.Chespin, {gate: CATCH_CHARM_BW, item: ['venusaurite']}, p))
@@ -382,7 +399,6 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
 const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
   const p = {user: user as Users.Doc, location, format}
   const date = spacetime(now, location.timezone)
-  const time = timeOfDay(date)
   const nowSeason = season(location, now)
 
   const list: BadgeId[] = []
@@ -429,7 +445,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Seadra, {count: 1}, p))
   list.push(...addIf(P.Arbok, {region: 'Africa / Middle East'}, p))
   list.push(...addIf(P.Sandslash, {terrain: 'Desert'}, p))
-  list.push(...addIf(P.Golbat, {other: time === 'Night'}, p))
+  list.push(...addIf(P.Golbat, {time: 'Night'}, p))
   list.push(...addIf(P.Gloom, {weather: 'Cloudy'}, p))
   list.push(...addIf(P.Golduck, {weather: 'Cloudy'}, p))
   list.push(...addIf(P.Persian, {region: 'Pacific Islands'}, p))
@@ -491,8 +507,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Loudred, {gate: CATCH_CHARM_GSC, terrain: 'Urban'}, p))
   list.push(...addIf(P.Meditite, {gate: CATCH_CHARM_GSC, region: 'Asia'}, p))
   list.push(...addIf(P.Nosepass, {gate: CATCH_CHARM_GSC, region: 'Pacific Islands'}, p))
-  list.push(...addIf(P.Sableye, {gate: CATCH_CHARM_GSC, weather: 'Fog', other: time === 'Night'}, p))
-  list.push(...addIf(P.Mawile, {gate: CATCH_CHARM_GSC, weather: 'Fog', other: time === 'Day'}, p))
+  list.push(...addIf(P.Sableye, {gate: CATCH_CHARM_GSC, weather: 'Fog', time: 'Night'}, p))
+  list.push(...addIf(P.Mawile, {gate: CATCH_CHARM_GSC, weather: 'Fog', time: 'Day'}, p))
   list.push(...addIf(P.Lairon, {gate: CATCH_CHARM_GSC, terrain: 'Mountain'}, p))
   list.push(...addIf(P.Manectric, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm', terrain: 'Rural'}, p))
   list.push(...addIf(P.Plusle, {gate: CATCH_CHARM_GSC, region: 'North America'}, p))
@@ -510,7 +526,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Swablu, {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
   list.push(...addIf(P.Corphish, {gate: CATCH_CHARM_GSC, region: 'Mediterranean'}, p))
   list.push(...addIf(P.Corphish, {event: 'LOBSTER', count: 20}, p))
-  list.push(...addIf(P.Claydol, {gate: CATCH_CHARM_GSC, other: time === 'Day'}, p))
+  list.push(...addIf(P.Claydol, {gate: CATCH_CHARM_GSC, time: 'Day'}, p))
   list.push(...addIf(Potw(P.Castform, {}), {gate: CATCH_CHARM_GSC, weather: 'Cloudy'}, p))
   list.push(...addIf(Potw(P.Castform, {}), {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
   list.push(...addIf(P.Castform_Sunny, {gate: CATCH_CHARM_GSC, weather: 'Heat Wave'}, p))
@@ -520,9 +536,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Castform_Snowy, {gate: CATCH_CHARM_GSC, weather: 'Snow'}, p))
   list.push(...addIf(P.Castform_Snowy, {gate: CATCH_CHARM_GSC, weather: 'Diamond Dust'}, p))
   list.push(...addIf(P.Kecleon, {gate: CATCH_CHARM_GSC, item: ['devonscope']}, p))
-  list.push(...addIf(P.Banette, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
-  list.push(...addIf(P.Dusclops, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
-  list.push(...addIf(P.Chimecho, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
+  list.push(...addIf(P.Banette, {gate: CATCH_CHARM_GSC, time: 'Night'}, p))
+  list.push(...addIf(P.Dusclops, {gate: CATCH_CHARM_GSC, time: 'Night'}, p))
+  list.push(...addIf(P.Chimecho, {gate: CATCH_CHARM_GSC, time: 'Night'}, p))
   list.push(...addIf(P.Absol, {gate: CATCH_CHARM_GSC, count: 1}, p))
   list.push(...addIf(P.Glalie, {gate: CATCH_CHARM_GSC, weather: 'Snow'}, p))
   list.push(...addIf(P.Sealeo, {gate: CATCH_CHARM_GSC, terrain: 'Bay'}, p))
@@ -555,7 +571,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Pignite, {gate: CATCH_CHARM_DPPT, item: ['lightstone', 'darkstone']}, p))
   list.push(...addIf(P.Dewott, {gate: CATCH_CHARM_DPPT, item: ['lightstone', 'darkstone']}, p))
   list.push(...addIf(P.Watchog, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: p.user.berryGrown! >= 16}, p))
-  list.push(...addIf(P.Herdier, {gate: CATCH_CHARM_DPPT, other: time === 'Day'}, p))
+  list.push(...addIf(P.Herdier, {gate: CATCH_CHARM_DPPT, time: 'Day'}, p))
   list.push(...addIf(P.Pansage, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', weather: 'Sunny'}, p))
   list.push(...addIf(P.Pansear, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Panpour, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', weather: 'Rain'}, p))
@@ -570,7 +586,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Krokorok, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', weather: 'Sandstorm', other: user.battleStadiumRecord[1] >= 4}, p))
   list.push(...addIf(P.Darumaka, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Dwebble, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', other: p.user.raidRecord[1] >= 4}, p))
-  list.push(...addIf(P.Scraggy, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Scraggy, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', time: 'Night'}, p))
   list.push(...addIf(P.Sigilyph, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy'}, p))
   list.push(...addIf(P.Vanillish, {gate: CATCH_CHARM_DPPT, weather: 'Snow'}, p))
   list.push(...addIf(P.Vanillish, {event: 'ICE_CREAM_DAY', count: 20}, p))
@@ -582,11 +598,11 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Gothorita, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', item: ['lightstone']}, p))
   list.push(...addIf(P.Cubchoo, {gate: CATCH_CHARM_DPPT, other: p.location.icyRock}, p))
   list.push(...addIf(P.Audino, {gate: CATCH_CHARM_DPPT, weather: 'Fog', region: 'North America'}, p))
-  list.push(...addIf(P.Yamask, {gate: CATCH_CHARM_DPPT, region: 'Africa / Middle East', other: time === 'Night'}, p))
+  list.push(...addIf(P.Yamask, {gate: CATCH_CHARM_DPPT, region: 'Africa / Middle East', time: 'Night'}, p))
   list.push(...addIf(P.Alomomola, {gate: CATCH_CHARM_DPPT, region: 'Mediterranean', weather: 'Sunny'}, p))
   list.push(...addIf(P.Alomomola, {event: 'VALENTINES_DAY', count: 20}, p))
-  list.push(...addIf(P.Lampent, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
-  list.push(...addIf(P.Golett, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: time === 'Night'}, p))
+  list.push(...addIf(P.Lampent, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', time: 'Night'}, p))
+  list.push(...addIf(P.Golett, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', time: 'Night'}, p))
   list.push(...addIf(P.Stunfisk, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Emolga, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Ducklett, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Cloudy'}, p))
@@ -658,7 +674,6 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
 const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
   const p = {user: user as Users.Doc, location, format}
   const nowSeason = season(location, now)
-  const time = timeOfDay(spacetime(now, location.timezone))
   const allBadges = getAllPokemon(user)
   const simpleBadges = allBadges.map(badge => new TeamsBadge(badge).toSimple())
 
@@ -724,7 +739,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Wobbuffet, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Girafarig, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Forretress, {gate: CATCH_CHARM_RBY, count: 1}, p))
-  list.push(...addIf(P.Heracross, {gate: CATCH_CHARM_RBY, terrain: 'Gardens', other: time === 'Day'}, p))
+  list.push(...addIf(P.Heracross, {gate: CATCH_CHARM_RBY, terrain: 'Gardens', time: 'Day'}, p))
   list.push(...addIf(P.Ursaring, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Octillery, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Delibird, {gate: CATCH_CHARM_RBY, other: nowSeason === 'Winter'}, p))
@@ -786,13 +801,13 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Hippowdon, {gate: CATCH_CHARM_RSE, terrain: 'Desert'}, p))
   list.push(...addIf(P.Abomasnow, {gate: CATCH_CHARM_RSE, weather: 'Diamond Dust'}, p))
   list.push(...addIf(P.Abomasnow, {gate: CATCH_CHARM_RSE, weather: 'Snow'}, p))
-  list.push(...addIf(P.Rotom, {gate: CATCH_CHARM_RSE, weather: 'Thunderstorm', terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Rotom, {gate: CATCH_CHARM_RSE, weather: 'Thunderstorm', terrain: 'Urban', time: 'Night'}, p))
 
   // Unova
   list.push(...addIf(P.Serperior, {gate: CATCH_CHARM_DPPT, item: ['lightstone', 'darkstone']}, p))
   list.push(...addIf(P.Emboar, {gate: CATCH_CHARM_DPPT, item: ['lightstone', 'darkstone']}, p))
   list.push(...addIf(P.Samurott, {gate: CATCH_CHARM_DPPT, item: ['lightstone', 'darkstone']}, p))
-  list.push(...addIf(P.Liepard, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Liepard, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', time: 'Night'}, p))
   list.push(...addIf(P.Stoutland, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Snow'}, p))
   list.push(...addIf(P.Excadrill, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', other: p.user.raidRecord[1] >= 16}, p))
   list.push(...addIf(P.Seismitoad, {gate: CATCH_CHARM_DPPT, terrain: 'Bay', weather: 'Rain', other: user.researchCompleted! >= 4}, p))
@@ -805,7 +820,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Darmanitan, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', weather: 'Heat Wave'}, p))
   list.push(...addIf(Potw(P.Darmanitan, {form: 'zen'}), {gate: CATCH_CHARM_DPPT, terrain: 'Desert', weather: 'Fog'}, p))
   list.push(...addIf(P.Crustle, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Sandstorm', other: p.user.raidRecord[1] >= 4}, p))
-  list.push(...addIf(P.Scrafty, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Scrafty, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', time: 'Night'}, p))
   list.push(...addIf(P.Vanilluxe, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', weather: 'Snow'}, p))
   list.push(...addIf(P.Vanilluxe, {event: 'ICE_CREAM_DAY', count: 10}, p))
   list.push(...addIf(P.Braviary, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy', item: ['darkstone']}, p))
@@ -813,9 +828,9 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Unfezant, {event: 'THANKSGIVING', count: 10}, p))
   list.push(...addIf(P.Scolipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest', weather: 'Sunny'}, p))
   list.push(...addIf(P.Gothitelle, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', terrain: 'Urban', item: ['lightstone']}, p))
-  list.push(...addIf(P.Cofagrigus, {gate: CATCH_CHARM_DPPT, others: [time === 'Night', p.location.label === 'Cairo']}, p))
+  list.push(...addIf(P.Cofagrigus, {gate: CATCH_CHARM_DPPT, time: 'Night', other: p.location.label === 'Cairo'}, p))
   list.push(...addIf(P.Beartic, {gate: CATCH_CHARM_DPPT, other: p.location.icyRock}, p))
-  list.push(...addIf(P.Golurk, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: time === 'Night'}, p))
+  list.push(...addIf(P.Golurk, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', time: 'Night'}, p))
   list.push(...addIf(P.Swanna, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Reuniclus, {gate: CATCH_CHARM_DPPT, region: 'North America', weather: 'Rain', terrain: 'Urban', item: ['darkstone']}, p))
   list.push(...addIf(P.Amoonguss, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.mossyRock}, p))
@@ -832,7 +847,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Mandibuzz, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', item: ['lightstone']}, p))
   list.push(...addIf(P.Mandibuzz, {event: 'VULTURE_AWARENESS', count: 20}, p))
   list.push(...addIf(P.Zebstrika, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Grasslands'}, p))
-  list.push(...addIf(P.Larvesta, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
+  list.push(...addIf(P.Larvesta, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', time: 'Day'}, p))
   list.push(...addIf(P.Whimsicott, {event: 'SUMMER'}, p))
 
   // Kalos
@@ -863,7 +878,6 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
 
 function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterParamFormat = 'List'): Encounter {
   const p = {user: user as Users.Doc, location, format}
-  const time = timeOfDay(spacetime(now, location.timezone))
 
   const list: BadgeId[] = []
   list.push(...addIf(P.Articuno, {count: 1}, p))
@@ -899,7 +913,7 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
   list.push(...addIf(Potw(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item:['lightstone'], others: [hasLandorus]}, p))
   list.push(...addIf(Potw(P.Thundurus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item: ['darkstone'], others: [hasLandorus]}, p))
-  list.push(...addIf(P.Volcarona, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
+  list.push(...addIf(P.Volcarona, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', time: 'Day'}, p))
 
   list.push(...addIf(P.Goodra, {gate: CATCH_CHARM_BW, item: ['garchompite'], weather: 'Rain'}, p))
   list.push(...addIf(P.Noivern, {gate: CATCH_CHARM_BW, item: ['altariaite']}, p))
@@ -1285,7 +1299,6 @@ const ENCOUNTERS_NET = (user, __, location: Location, format: EncounterParamForm
 
 const ENCOUNTERS_DUSK = (user, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
   const p = {user: user as Users.Doc, location, format}
-  const time = timeOfDay(spacetime(now, location.timezone))
 
   const list: BadgeId[] = []
   list.push(...addIf(P.Zubat, {count: 1}, p))
@@ -1301,7 +1314,7 @@ const ENCOUNTERS_DUSK = (user, now: Date, location: Location, format: EncounterP
   // Sinnoh
   list.push(...addIf(P.Kricketune, {gate: CATCH_CHARM_RSE, terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Skuntank, {gate: CATCH_CHARM_RSE, weather: 'Fog'}, p))
-  list.push(...addIf(P.Chingling, {gate: CATCH_CHARM_RSE, other: time === 'Night'}, p))
+  list.push(...addIf(P.Chingling, {gate: CATCH_CHARM_RSE, time: 'Night'}, p))
   list.push(...addIf(P.Spiritomb, {gate: CATCH_CHARM_RSE, region: 'Asia'}, p))
 
   return {
@@ -1517,6 +1530,113 @@ const ENCOUNTERS_HIDDENGROTTO = (user: Users.Doc, now: Date, location: Location,
   list.push(...addIf(P.Leavanny, {count: 2, terrain: 'Rainforest'}, p))
   list.push(...addIf(P.Amoonguss, {count: 3, terrain: 'Forest'}, p))
   list.push(...addIf(P.Amoonguss, {count: 3, terrain: 'Gardens'}, p))
+
+  return {
+    list,
+    shinyMultipler: 1.5,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.1) {
+        // Rare item (10%)
+        const items: ItemId[] = [
+          'firestone', 'thunderstone', 'waterstone', 'leafstone',
+          'bigmushroom', 'redshard', 'blueshard', 'yellowshard', 'greenshard',
+          'expcandym', 'expcandyl', 'dawnstone', 'duskstone', 'shinystone',
+          'moonstone', 'sunstone',
+        ]
+        return randomItem(items)
+      } else if (p < 0.35) {
+        // Somewhat more common item (25%)
+        const items: ItemId[] = [
+          'pokeball', 'greatball', 'growthmulch', 'dampmulch', 'stablemulch',
+          'gooeymulch', 'tinymushroom', 'expcandys',
+        ]
+        return randomItem(items)
+      }
+      return ''
+    },
+  }
+}
+
+const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const sosCommon = [
+    P.Baltoy,
+    P.Happiny,
+    P.Pawniard,
+    P.Mareanie,
+  ] as BadgeId[]
+
+  const sosUncommon = [
+    P.Pikachu,
+    P.Jigglypuff,
+    P.Slowbro,
+    P.Seaking,
+    P.Dragonair,
+    P.Noctowl,
+    P.Lanturn,
+    P.Xatu,
+    P.Sudowoodo,
+    P.Octillery,
+    P.Sableye,
+    P.Sharpedo,
+    P.Whiscash,
+    P.Crawdaunt,
+    P.Shelgon,
+    P.Ambipom,
+    P.Lopunny,
+    P.Fletchinder,
+    P.Pangoro,
+    P.Toucannon,
+  ] as BadgeId[]
+  const list: BadgeId[] = []
+
+  const sosRare = [
+    Potw(P.Persian, {form: 'alolan'}),
+    P.Starmie,
+    P.Mr_Mime,
+    P.Jynx,
+    P.Electabuzz,
+    P.Magmar,
+    P.Snorlax,
+    P.Dragonite,
+    P.Crobat,
+    P.Espeon,
+    P.Umbreon,
+    P.Slowking,
+    P.Blissey,
+    P.Huntail,
+    P.Gorebyss,
+    P.Salamence,
+    P.Lucario,
+    P.Larvesta,
+    P.Salazzle,
+    P.Hakamo_o,
+    P.Kommo_o,
+  ] as BadgeId[]
+
+  for (const badge of sosCommon) {
+    list.push(...addIf(badge, {count: 9}, p))
+  }
+  for (const badge of sosUncommon) {
+    list.push(...addIf(badge, {count: 5}, p))
+  }
+  for (const badge of sosRare) {
+    list.push(...addIf(badge, {count: 1}, p))
+  }
+
+  list.push(...addIf(P.Gengar, {count: 1, time: 'Night'}, p))
+  list.push(...addIf(P.Poliwhirl, {count: 5, weather: 'Rain'}, p))
+  list.push(...addIf(P.Poliwrath, {count: 1, weather: 'Rain'}, p))
+  list.push(...addIf(P.Politoed, {count: 1, weather: 'Rain'}, p))
+  list.push(...addIf(P.Gabite, {count: 1, weather: 'Sandstorm'}, p))
+  list.push(...addIf(P.Vanillite, {count: 9, weather: 'Snow'}, p))
+  list.push(...addIf(P.Vanillish, {count: 5, weather: 'Snow'}, p))
+  list.push(...addIf(P.Goomy, {count: 9, weather: 'Rain'}, p))
+  list.push(...addIf(P.Sliggoo, {count: 5, weather: 'Rain'}, p))
+  list.push(...addIf(Potw(P.Castform, {form: 'sunny'}), {count: 7, weather: 'Heat Wave'}, p))
+  list.push(...addIf(Potw(P.Castform, {form: 'rainy'}), {count: 7, weather: 'Rain'}, p))
+  list.push(...addIf(Potw(P.Castform, {form: 'snowy'}), {count: 7, weather: 'Snow'}, p))
 
   return {
     list,

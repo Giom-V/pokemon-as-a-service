@@ -3,11 +3,16 @@ import { Users } from '../db-types'
 import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
 import { Globe, Location } from '../../../shared/src/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
-import { BadgeId, PokemonId } from '../../../shared/src/pokemon/types'
+import { BadgeId, PokemonForm, PokemonGender, PokemonId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
 import { Pokemon } from '../../../shared/src/badge3'
 import { genReleaseItems, v2Release } from '../collection.utils'
 import * as I from '../../../shared/src/type-pokemon-ids'
+import { CATCH_CHARM_DPPT } from '../../../shared/src/legendary-quests'
+import { inflate } from '../../../shared/src/badge-inflate'
+import { Badge } from '../../../shared/src/badge3'
+import * as Pkmn from '../../../shared/src/pokemon'
+import { TeamsBadge } from '../../../shared/src/badge2'
 
 const defaultValues: Users.Doc = {
   location: 'US-MTV',
@@ -66,7 +71,7 @@ test('Burmy-Sandy', t => {
   t.true(list.includes('potw-412-sandy' as BadgeId))
 })
 
-test('Duplicate behavior', t => {
+test('Duplicate behavior - Common', t => {
   const common = ENCOUNTERS['pokeball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
@@ -100,6 +105,78 @@ test('Duplicate behavior', t => {
   t.true(availableList.includes('potw-021'), 'Forms are considered duplicates')
   t.true(availableList.includes('potw-023'), 'Vars are considered duplicates')
   t.false(availableList.includes('potw-280'), 'Genders are considered dupliates if you have both female and male')
+})
+
+function setGender(id: BadgeId, gender: PokemonGender) {
+  const badge = new TeamsBadge(id);
+  badge.gender = gender;
+  return badge.toString();
+}
+
+function setForm(id: BadgeId, form: PokemonForm) {
+  const badge = new TeamsBadge(id);
+  badge.form = form;
+  return badge.toString();
+}
+
+test('Duplicate behavior - Unommon', t => {
+  const uncommon = ENCOUNTERS['greatball']!
+  const userDoc: Users.Doc = {
+    ...defaultValues,
+    pokemon: {
+      [Pokemon(I.Basculin)]: 1,
+      [Pokemon(I.Basculin, {form: 'blue_stripe'})]: 1,
+      [Pokemon(I.Castform, {form: 'sunny'})]: 1, // No base
+    },
+    eggs: [],
+    hiddenItemsFound: [CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT],
+    items: {},
+    lastPokeball: 0,
+    ldap: 'nobody',
+    battleBoxRecord: [],
+    currentBadges: [],
+  }
+  const now = new Date()
+  const location: Location = {...Globe['US-BLD'], forecast: 'Rain'} // Boulder is Mountainous
+  const encounter = uncommon(userDoc, now, location, 'List', {})
+  t.true(encounter.list.includes('potw-001'))
+
+  const availableList = deduplicate(encounter, userDoc.pokemon, false)
+  const tempBadges = new Set(
+    inflate(userDoc.pokemon)!.map(p => {
+      const b = new Badge(p)
+      return b.toLegacyString()
+    })
+  )
+  encounter.list.filter((id) => {
+    const genders = Pkmn.get(id)?.gender
+    if (genders?.length) {
+      const g = genders.some((gender) => !tempBadges.has(setGender(id, gender)))
+      t.log(`For ${id} - Gender check - ${g}`)
+      return g
+    } else {
+      const {key, syncableForms} = Pkmn.get(id)!
+      if (syncableForms) {
+        const f = syncableForms.every(form => tempBadges.has(setForm(id, form)))
+        t.log(`For ${id} - Form check - ${f}`)
+        return !f
+      }
+      if (tempBadges.has(key) && !syncableForms) {
+        t.log(`For ${key} - Base check - false`)
+        return false
+      }
+      return true
+    }
+  })
+  t.log([...tempBadges])
+  t.log(encounter.list)
+  t.log(availableList)
+  t.false(availableList.includes('potw-550-blue_stripe' as BadgeId), 'Basculin form captured')
+  t.false(availableList.includes('potw-351-sunny' as BadgeId), 'Castform form captured')
+  t.false(availableList.includes('potw-351' as BadgeId), 'Castform form not captured but cannot be in Rain')
+
+  t.true(availableList.includes('potw-550-red_stripe' as BadgeId), 'Basculin form not captured')
+  t.true(availableList.includes('potw-351-rainy' as BadgeId), 'Castform form not captured')
 })
 
 test('Duplicate behavior in lures', t => {
