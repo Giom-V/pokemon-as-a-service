@@ -4,14 +4,14 @@ import * as Prizes from './prizes'
 export type Tier =
   'Traditional' |
   'Red Cup' |
-  // 'Crystal Cup' |
+  'Crystal Cup' |
   'Emerald Cup' |
   'Platinum Cup' |
   'Plasma Cup' |
   'Kalos Cup' |
   'Tiny Cup' |
   'Sky Cup' |
-  // 'Ultra Cup' |
+  'Ultra Cup' |
   // 'Dynamax Cup' |
   // 'Crown Cup' |
   'Arceus Cup' |
@@ -554,12 +554,13 @@ const BeginnersCup: BattleTier = {
 export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   Traditional,
   'Red Cup': RedCup,
+  'Crystal Cup': CrystalCup,
   'Emerald Cup': EmeraldCup,
   'Platinum Cup': PlatinumCup,
   'Plasma Cup': PlasmaCup,
   'Kalos Cup': KalosCup,
   'Sky Cup': SkyCup,
-  // 'Ultra Cup': UltraCup,
+  'Ultra Cup': UltraCup,
   'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,

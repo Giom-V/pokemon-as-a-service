@@ -1278,6 +1278,10 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
           throw new functions.https.HttpsError('failed-precondition',
             `You don't have the Mega Bracelet.`)
         }
+        if (ITEMS[item].category === 'zcrystal' && !hasItem(userData, 'zpowerring')) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You don't have the Z-Power Ring.`)
+        }
       })
       const maxWins = BATTLE_TIERS[tier].rules.maxWins
       const userWins = userData.battleStadiumRecord[1]
@@ -1354,15 +1358,6 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     opponentSpecies, oppoHeldItems,
     locationDoc, BATTLE_TIERS[tier].rules,
   )
-  // Kinda hacky...
-  heldItems.forEach((h) => {
-    if (ITEMS[h].category === 'megastone') {
-    }
-  })
-  oppoHeldItems.forEach((h) => {
-    if (ITEMS[h].category === 'megastone') {
-    }
-  })
   console.log('Match result', match.msg)
   if (practice) {
     return {
