@@ -2014,7 +2014,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
 export function getEligiblePokemonForMove(move: MoveId, isTr: boolean): Availability {
   const pokemon = {}
   Object.entries(datastore).forEach(([key, pkmn]) => {
-    pkmn.novelMoves?.forEach(moveList => {
+    pkmn.novelMoves?.forEach((moveList, i) => {
+      if (i === 0) return // No var0
       if (moveList.includes(move)) {
         // Will have issues for duplicate moves in different variants
         pokemon[key] = {

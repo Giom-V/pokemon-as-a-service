@@ -531,21 +531,18 @@ const ITEMS_HOLD = {
     category: 'hold',
     description: 'A clear disc that contains malware. A certain Pokémon enjoys it.',
     buy: 0, sell: 12,
-     
   },
   electirizer: {
     label: 'Electirizer',
     category: 'hold',
     description: 'A box that contains high voltage. A certain Pokémon enjoys it.',
     buy: 0, sell: 12,
-     
   },
   magmarizer: {
     label: 'Magmarizer',
     category: 'hold',
     description: 'A box that contains a boiling furnace. A certain Pokémon enjoys it.',
     buy: 0, sell: 12,
-     
   },
 }
 
@@ -554,7 +551,6 @@ const APRICORN = (color: string, scent: string): Berry => {
     label: `${color.substring(0, 1).toUpperCase()}${color.substring(1)} Apricorn`,
     category: 'material',
     description: `A ${color} Apricorn. It ${scent}.`,
-     
     buy: 0, sell: 4,
     growTime: 96, yield: {min: 2, max: 5},
   }
@@ -566,7 +562,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fiery red stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   leafstone: {
@@ -574,7 +570,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'An organic green stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-     
     functional: true,
   },
   moonstone: {
@@ -582,7 +577,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A lunar gray stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-     
     functional: true,
   },
   sunstone: {
@@ -590,7 +584,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A bright orange stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   thunderstone: {
@@ -598,7 +592,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A highly-charged yellow stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-     
     functional: true,
   },
   waterstone: {
@@ -606,7 +599,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A moist blue stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
-     
     functional: true,
   },
   everstone: {
@@ -614,14 +606,13 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A dull stone that prevents evolution in the Pokémon holding it.',
     buy: 6, sell: 6,
-     daycare: true,
+    daycare: true,
   },
   duskstone: {
     label: 'Dusk Stone',
     category: 'items',
     description: 'A dark stone that has a duskly effect on certain Pokémon.',
     buy: 0, sell: 6,
-     
     functional: true,
   },
   shinystone: {
@@ -629,7 +620,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A bright stone that has a bright effect on certain Pokémon.',
     buy: 0, sell: 6,
-     
     functional: true,
   },
   dawnstone: {
@@ -637,7 +627,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vivid stone that has a novel effect on certain Pokémon.',
     buy: 0, sell: 6,
-     
     functional: true,
   },
   icestone: {
@@ -645,7 +634,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A stone cold to the touch. It has a bone-chilling effect on certain Pokémon.',
     buy: 0, sell: 6,
-     
     functional: true,
   },
   ovalstone: {
@@ -653,7 +641,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A stone that looks like an egg. A certain Pokémon enjoys carrying it around.',
     buy: 0, sell: 4,
-     
     functional: true,
   },
   prismscale: {
@@ -661,7 +648,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A scale in an assortment of colors that is enjoyed by a certain Pokémon.',
     buy: 0, sell: 10,
-     
     functional: true,
   },
   bluepokeblock: {
@@ -669,7 +655,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances beauty.',
     buy: 0, sell: 5,
-     
     functional: true,
   },
   greenpokeblock: {
@@ -677,7 +662,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances cleverness.',
     buy: 0, sell: 5,
-     
     functional: true,
   },
   pinkpokeblock: {
@@ -685,7 +669,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances cuteness.',
     buy: 0, sell: 5,
-     
     functional: true,
   },
   redpokeblock: {
@@ -693,7 +676,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances coolness.',
     buy: 0, sell: 5,
-     
     functional: true,
   },
   yellowpokeblock: {
@@ -701,7 +683,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A fruit snack that enhances toughness.',
     buy: 0, sell: 5,
-     
     functional: true,
   },
   carbos: {
@@ -709,7 +690,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vitamin that increases the speed of a Pokémon.',
     buy: 0, sell: 3,
-     
     functional: true,
   },
   protein: {
@@ -717,7 +697,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vitamin that increases the attack of a Pokémon.',
     buy: 0, sell: 3,
-     
     functional: true,
   },
   iron: {
@@ -725,7 +704,6 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A vitamin that increases the defense of a Pokémon.',
     buy: 0, sell: 3,
-     
     functional: true,
   },
   seaincense: {
@@ -784,7 +762,7 @@ const ITEMS_OTHER = {
     // May one day have something to do with amulet coin?
     description: 'An item that may be held. Its aroma is citrusy.',
     buy: 0, sell: 12,
-     daycare: true,
+    daycare: true,
   },
   waveincense: {
     label: 'Wave Incense',
@@ -798,21 +776,19 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A ticket that grants a player access to a raid. Some raids may require several.',
     buy: 150, sell: 0,
-     
   },
   wishingpiece: {
     label: 'Wishing Piece',
     category: 'items',
     description: 'An unusual stone that can cause a raid to begin or cause a new raid boss to appear.',
     buy: 75, sell: 1,
-     
   },
   expcandyxs: {
     label: 'Exp. Candy XS',
     category: 'items',
     description: 'A sweet treat that has a tiny chance of a Pokémon evolving.',
     buy: 0, sell: 1,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   expcandys: {
@@ -820,7 +796,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a small chance of a Pokémon evolving.',
     buy: 0, sell: 2,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   expcandym: {
@@ -828,7 +804,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a fair chance of a Pokémon evolving.',
     buy: 0, sell: 4,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   expcandyl: {
@@ -836,7 +812,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a good chance of a Pokémon evolving.',
     buy: 0, sell: 6,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   expcandyxl: {
@@ -844,7 +820,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a great chance of a Pokémon evolving.',
     buy: 0, sell: 8,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   rarecandy: {
@@ -852,7 +828,7 @@ const ITEMS_OTHER = {
     category: 'items',
     description: 'A sweet treat that has a guaranteed chance of a Pokémon evolving.',
     buy: 0, sell: 12,
-     daycare: true,
+    daycare: true,
     functional: true,
   },
   blueflute: {
@@ -1008,7 +984,6 @@ const BERRY_TREASURE2 = (label): Berry => {
   return {
     label, category: 'berry',
     description: 'A very rare berry.',
-     
     buy: 0, sell: 10,
     functional: false,
     growTime: 96, yield: {min: 2, max: 5},
@@ -1510,13 +1485,13 @@ const ITEMS_BATTLE = {
   },
   quickpowder: {
     label: 'Quick Powder', category: 'battle',
-    description: 'TODO',
+    description: 'A fine powder that can be held by Ditto. If it does, its speed doubles.',
     buy: 0, sell: 5,
     battle: true, 
   },
   gripclaw: {
     label: 'Grip Claw', category: 'battle',
-    description: 'TODO',
+    description: 'A tool that enables grappling moves to last longer.',
     buy: 0, sell: 4,
     battle: true, 
   },
