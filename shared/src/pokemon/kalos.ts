@@ -412,7 +412,7 @@ export const kalosBuilder = {
     levelAt: 35, levelTo: 'potw-668',
     pokedex: `The stronger the opponent it faces, the more heat surges from its mane and the more power flows through its body.`,
     hp: 62, attack: 50, defense: 58, spAttack: 73, spDefense: 54, speed: 72,
-    move: ['Echoed Voice', 'Ember'],
+    move: ['Ember', 'Echoed Voice'],
     moveTMs: [
       'Solar Beam', 'Snore', 'Dig', 'Fire Blast', 'Iron Tail', 
       'Overheat', 'Facade', 'Hyper Voice', 'Bulldoze', 'Dark Pulse', 
@@ -423,6 +423,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Crunch', 'Noble Roar'],
+      ['Fire Spin', 'Solar Beam', 'Sunny Day'],
     ],
   }),
   'potw-668': ensurePkmnBuilder({
@@ -442,6 +443,9 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Crunch', 'Noble Roar'],
+      ['Fire Spin', 'Solar Beam', 'Sunny Day'],
+      // [],
+      // ['Snarl']
     ],
   }),
   'potw-669': ensurePkmnBuilder({
@@ -1007,6 +1011,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Dragon Pulse', 'Charm'],
+      ['Scald', 'Aura Sphere', 'Laser Focus'],
     ],
   }),
   'potw-693': ensurePkmnBuilder({
@@ -1026,6 +1031,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Dark Pulse', 'Dragon Pulse', 'Heal Pulse'],
+      ['Scald', 'Aura Sphere', 'Laser Focus'],
     ],
   }),
   'potw-694': ensurePkmnBuilder({
@@ -1621,6 +1627,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Leech Life', 'Tailwind'],
+      ['Wing Attack', 'Flamethrower', 'Laser Focus']
     ],
   }),
   'potw-715': ensurePkmnBuilder({
@@ -1641,7 +1648,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Air Slash', 'Dragon Pulse', 'Water Pulse', 'Tailwind'],
-      // [],
+      ['Air Cutter', 'Flamethrower', 'Laser Focus'],
       // [],
       // ['Boomburst', 'Moonlight']
     ],
