@@ -13,7 +13,7 @@ import { LureId } from '../../../../../shared/src/type-item';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Badge } from '../../../../../shared/src/badge3';
-import { FriendSafariMap } from '../../../../../shared/src/friend-safari';
+import { FriendSafariMap, FriendSafariTypes } from '../../../../../shared/src/friend-safari';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 
@@ -264,6 +264,14 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
 
   friendSafariLabels(char: string) {
     return FriendSafariMap[char].map(x => Badge.fromLegacy(x).toLabel()).join(', ')
+  }
+
+  friendSafariPkmn(char: string) {
+    return FriendSafariMap[char].map(x => Badge.fromLegacy(x).toString())
+  }
+
+  friendSafariClass(char: string) {
+    return FriendSafariTypes[char].toLowerCase()
   }
 
   toastUnown() {

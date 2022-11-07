@@ -163,22 +163,18 @@
       <br><br>
 
       <p>You can select the safari zones you wish to visit.</p>
-      <table>
-        <tr *ngFor="let safari of user?.friendSafari?.split('')">
-          <td>
-            <input type="checkbox" name="friendsafari" [(ngModel)]="friendSafari[safari]" value="{{safari}}" />
-          </td>
-          <td>
-            {{safari}}
-          </td>
-          <td>
-            -
-          </td>
-          <td>
-            {{friendSafariLabels(safari)}}
-          </td>
-        </tr>
-      </table>
+      <!-- <table> -->
+        <!-- <tr > -->
+          <!-- <td> -->
+            <div *ngFor="let safari of user?.friendSafari?.split('')" class="safaribox {{friendSafariClass(safari)}}">
+              <sprite-pokemon *ngFor="let badge of friendSafariPkmn(safari)" badge="{{badge}}"></sprite-pokemon>
+              <strong class="center">{{safari}}</strong>
+              <br>
+              <input type="checkbox" name="friendsafari" [(ngModel)]="friendSafari[safari]" value="{{safari}}" />
+            </div>
+          <!-- </td> -->
+        <!-- </tr> -->
+      <!-- </table> -->
       <br><br>
 
       <mat-slide-toggle [(ngModel)]="duplicates">

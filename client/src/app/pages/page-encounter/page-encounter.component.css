@@ -54,6 +54,21 @@ dialog {
   max-width: 40em;
 }
 
+div.safaribox {
+  width: 160px;
+  height: 108px;
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding-top: 4px;
+  border: solid 1px white;
+}
+
+.center {
+  display: block;
+  text-align: center;
+}
+
 sprite-item {
   cursor: pointer;
 }
