@@ -1,5 +1,5 @@
 import { Location } from "./locations-list";
-import { BadgeId, Type } from "./pokemon/types";
+import { BadgeId, Type, types } from "./pokemon/types";
 import * as I from './type-pokemon-ids'
 import * as P from './type-pokemon'
 import { ItemId } from './items-list'
@@ -549,6 +549,26 @@ export const UnownReport: LegendaryQuest = {
     completed: requireMove('Hidden Power', 26),
     msg: 'Do your Pokémon know how to use their Hidden Power?'
   }]
+}
+
+export const ZRing: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.currentBadges.filter(x => get(x)!.tiers?.includes('Ultra Cup')).length >= 400,
+    msg: 'Catch a dex worth of "Ultra" Pokémon.'
+  }, {
+    completed: (r) => r.currentBadges.filter(x => new TeamsBadge(x).variant !== undefined).length >= 400,
+    msg: 'Some Pokémon are "variants" and have different backgrounds. Catch a bunch to research different kinds.'
+  }]
+}
+
+for (let i = 0; i < 18; i++) {
+  ZRing.hints.push({
+    completed: (r) => r.currentBadges.filter(x => {
+      const lookup = get(x)!
+      return lookup.type1 === types[i] || lookup.type2 === types[i]
+    }).length > 40,
+    msg: `Gain some experience with ${types[i]}-type Pokémon.`
+  })
 }
 
 export const CraftingKit: LegendaryQuest = {

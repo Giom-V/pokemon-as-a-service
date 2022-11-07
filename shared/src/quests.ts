@@ -32,6 +32,7 @@ export const SPIRITOMB = 'ONEHUNDREDEIGHT'
 export const ZYGARDECUBE = 'ZZZ_ZZZ_ZZZ'
 export const SOOTSACK = 'SPINDA_ME_RIGHT_ROUND'
 export const COLRESSMCHN = 'POKEMONTRAINERCOLRESS'
+export const ZRING = 'ZMOVE_ALOLA'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -273,6 +274,14 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Sycamore is looking to bequeath you with a new quest.'],
   quest: L.ZygardeCube,
   item: 'zygardecube',
+},  {
+  docId: ZRING,
+  badge: 'potw-item-zpowerring',
+  title: 'Unlock the power of Z-Moves',
+  gate: CATCH_CHARM_XY,
+  hint: ['Professor Kukui lives in the Alola region and is an expert on Z-Moves. Can you help with his research?'],
+  quest: L.ZRing,
+  item: 'zpowerring',
 }, {
   docId: L.CRAFTING,
   badge: 'potw-item-craftingkit',
