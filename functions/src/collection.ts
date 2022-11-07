@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge, DEFAULT_TAGS, Tag } from '../../shared/src/badge3';
 import * as Utils from './utils';
 import * as Sprite from '../../shared/src/sprites';
-import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate } from './encounter'
+import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate, HOLD_ITEMS_50 } from './encounter'
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
 import * as Pkmn from '../../shared/src/pokemon'
@@ -288,6 +288,13 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         if (nw < 10_000) return 0.25 /* 25% */
         return 0.25 /* Standard 25% */
       })()
+      const ITEM_RATE_COMMON = (() => {
+        if (nw < 20) return 1 /* 100% */
+        if (nw < 100) return 0.75 /* 75% */
+        if (nw < 1000) return 0.65 /* 65% */
+        if (nw < 10_000) return 0.55 /* 55% */
+        return 0.45 /* Standard 45% */
+      })()
       // 5% chance to get a hold item
       const simpleSelection = badge.toSimple()
       if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE && !holdItem) {
@@ -301,6 +308,15 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       // 15% chance to get a hold item
       if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON && !holdItem) {
         holdItem = HOLD_ITEMS_15[simpleSelection]!
+      }
+      // 50% chance to get a hold item
+      if (HOLD_ITEMS_50[simpleSelection] && Math.random() < ITEM_RATE_COMMON && !holdItem) {
+        const itemSelect = HOLD_ITEMS_50[simpleSelection]
+        if (Array.isArray(itemSelect)) {
+          holdItem = Utils.randomItem(itemSelect)
+        } else {
+          holdItem = itemSelect!
+        }
       }
 
       for (const event of activeEvents) {

@@ -381,7 +381,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
 
 const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
   const p = {user: user as Users.Doc, location, format}
-  const time = timeOfDay(spacetime(now, location.timezone))
+  const date = spacetime(now, location.timezone)
+  const time = timeOfDay(date)
   const nowSeason = season(location, now)
 
   const list: BadgeId[] = []
@@ -395,6 +396,13 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Fearow, {count: 1}, p))
   list.push(...addIf(P.Pikachu, {count: 1}, p))
   list.push(...addIf(P.Pikachu, {count: 20, event: 'POKEMON_DAY'}, p))
+  list.push(...addIf(Potw(P.Pikachu, {form: 'kantonian'}), {count: 1, others: [p.location.registeel === true, date.day() === 1]}, p))
+  list.push(...addIf(Potw(P.Pikachu, {form: 'hoennian'}), {count: 1, others: [p.location.registeel === true, date.day() === 2]}, p))
+  list.push(...addIf(Potw(P.Pikachu, {form: 'sinnohian'}), {count: 1, others: [p.location.registeel === true, date.day() === 3]}, p))
+  list.push(...addIf(Potw(P.Pikachu, {form: 'unovan'}), {count: 1, others: [p.location.registeel === true, date.day() === 4]}, p))
+  list.push(...addIf(Potw(P.Pikachu, {form: 'kalosian'}), {count: 1, others: [p.location.registeel === true, date.day() === 5]}, p))
+  list.push(...addIf(Potw(P.Pikachu, {form: 'alolan'}), {count: 1, terrain: 'Tropical', other: p.location.registeel === true}, p))
+  list.push(...addIf(Potw(P.Pikachu, {form: 'galarian'}), {count: 1, region: 'North Europe', other: p.location.registeel === true}, p))
   list.push(...addIf(P.Sandshrew, {count: 1}, p))
   list.push(...addIf(P.Clefairy, {count: 1}, p))
   list.push(...addIf(P.Vulpix, {count: 1}, p))
@@ -445,6 +453,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Xatu, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Azumarill, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Skiploom, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Sudowoodo, {gate: CATCH_CHARM_RBY, item: ['squirtbottle']}, p))
   list.push(...addIf(P.Sunkern, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Sunkern, {event: 'AUTUMN', count: 20}, p))
   list.push(...addIf(P.Quagsire, {gate: CATCH_CHARM_RBY, count: 1}, p))
@@ -510,6 +519,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Castform_Rainy, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Castform_Snowy, {gate: CATCH_CHARM_GSC, weather: 'Snow'}, p))
   list.push(...addIf(P.Castform_Snowy, {gate: CATCH_CHARM_GSC, weather: 'Diamond Dust'}, p))
+  list.push(...addIf(P.Kecleon, {gate: CATCH_CHARM_GSC, item: ['devonscope']}, p))
   list.push(...addIf(P.Banette, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
   list.push(...addIf(P.Dusclops, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
   list.push(...addIf(P.Chimecho, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
@@ -1800,8 +1810,10 @@ export const ENCOUNTERS: EncounterTable = {
   colressmchn: ENCOUNTERS_HIDDENGROTTO,
 }
 
-// 5% chance of finding an item
-export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
+type HoldItemTable = Partial<Record<BadgeId, ItemId | ItemId[]>>
+
+/** 5% chance of finding an item. These items tend to be rare. */
+export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Squirtle]: 'blackglasses',
   [P.Butterfree]: 'silverpowder',
   [P.Beedrill]: 'poisonbarb',
@@ -2193,8 +2205,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   // [P.Kleavor]: ['wood'],
 }
 
-// 15% chance of finding an item
-export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
+/** 15% chance of finding an item. These items tend to be more common or topical. */
+export const HOLD_ITEMS_15: HoldItemTable = {
   [P.Raticate]: 'oran',
   [P.Fearow]: 'sharpbeak',
   [P.Pikachu]: 'oran',
@@ -2288,4 +2300,182 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   // [P.Shiinotic]: 'tinymushroom',
   // [P.Tsareena]: 'grassyseed',
   // [P.Kommo_o]: 'razorclaw',
+}
+
+/** 50% chance of finding an item. These items are common and normally materials. */
+export const HOLD_ITEMS_50: HoldItemTable = {
+  [P.Pikachu]: ['oran'],
+  [P.Raichu]: ['oran'],
+  [P.Clefairy]: ['leppa'],
+  [P.Clefairy]: ['leppa'],
+  [P.Vulpix]: ['aspear'],
+  [P.Ninetales]: ['rawst'],
+  [P.Zubat]: ['chesto'],
+  [P.Golbat]: ['chesto'],
+  [P.Paras]: ['springymushroom'],
+  [P.Parasect]: ['springymushroom'],
+  [P.Abra]: ['hopo'],
+  [P.Kadabra]: ['hopo'],
+  [P.Alakazam]: ['hopo'],
+  [P.Machop]: ['tumblestone'],
+  [P.Machoke]: ['tumblestone'],
+  [P.Machamp]: ['tumblestone'],
+  [P.Geodude]: ['tumblestone'],
+  [P.Graveler]: ['tumblestone'],
+  [P.Golem]: ['tumblestone'],
+  [P.Ponyta]: ['rawst'],
+  [P.Rapidash]: ['rawst'],
+  [P.Tentacool]: ['pecha'],
+  [P.Tentacruel]: ['pecha'],
+  [P.Magnemite]: ['ironchunk'],
+  [P.Magneton]: ['ironchunk'],
+  [P.Farfetchd]: 'leek',
+  [P.Gastly]: ['chesto'],
+  [P.Haunter]: ['chesto'],
+  [P.Gengar]: ['chesto'],
+  [P.Onix]: ['blacktumblestone'],
+  [P.Voltorb]: ['casterfern'], // FIXME: Hisuian only
+  [P.Electrode]: ['casterfern'], // FIXME: Hisuian only
+  [P.Lickitung]: ['casterfern'],
+  [P.Rhyhorn]: ['blacktumblestone'],
+  [P.Rhydon]: ['blacktumblestone'],
+  [P.Chansey]: ['razz'],
+  [P.Mr_Mime]: ['chesto'],
+  [P.Scyther]: ['wood'],
+  [P.Electabuzz]: ['cheri'],
+  [P.Magmar]: ['rawst'],
+  [P.Magikarp]: ['tumblestone'],
+  [P.Gyarados]: ['skytumblestone'],
+  [P.Eevee]: ['razz'],
+  [P.Vaporeon]: ['razz'],
+  [P.Jolteon]: ['razz'],
+  [P.Flareon]: ['razz'],
+  [P.Porygon]: ['skytumblestone'],
+  [P.Snorlax]: ['sitrus'],
+  [P.Typhlosion]: ['kingsleaf'], // Hisuian only
+  [P.Crobat]: ['chesto'],
+  [P.Pichu]: ['oran'],
+  [P.Cleffa]: ['leppa'],
+  [P.Togepi]: ['leppa'],
+  [P.Togetic]: ['leppa'],
+  [P.Sudowoodo]: ['blacktumblestone'],
+  [P.Aipom]: ['nanab'],
+  [P.Yanma]: ['heartygrains'],
+  [P.Espeon]: ['razz'],
+  [P.Umbreon]: ['razz'],
+  [P.Murkrow]: ['plumpbeans'],
+  [P.Gligar]: ['crunchysalt'],
+  [P.Steelix]: ['ironchunk'],
+  [P.Scizor]: ['ironchunk'],
+  [P.Heracross]: ['dazzlinghoney'],
+  [P.Teddiursa]: ['dazzlinghoney'],
+  [P.Ursaring]: ['dazzlinghoney'],
+  [P.Swinub]: ['crunchysalt'],
+  [P.Piloswine]: ['crunchysalt'],
+  [P.Mantine]: ['skytumblestone'],
+  [P.Porygon2]: ['skytumblestone'],
+  [P.Elekid]: ['cheri'],
+  [P.Magby]: ['rawst'],
+  [P.Blissey]: ['razz', 'ovalstone'],
+  [P.Wurmple]: 'apricorn',
+  [P.Silcoon]: 'apricorn',
+  [P.Cascoon]: 'apricorn',
+  [P.Beautifly]: ['dazzlinghoney'],
+  [P.Dustox]: ['dazzlinghoney'],
+  [P.Nosepass]: ['ironchunk'],
+  [P.Roselia]: ['heartygrains'],
+  [P.Barboach]: ['oran'],
+  [P.Whiscash]: ['sitrus'],
+  [P.Chimecho]: ['skytumblestone'],
+  [P.Glalie]: ['ironchunk'],
+  [P.Spheal]: ['plumpbeans', 'expcandyxs'],
+  [P.Sealeo]: ['plumpbeans', 'expcandym'],
+  [P.Turtwig]: ['oran'],
+  [P.Grotle]: ['sitrus'],
+  [P.Torterra]: ['sitrus', 'kingsleaf'],
+  [P.Chimchar]: ['oran'],
+  [P.Monferno]: ['sitrus'],
+  [P.Infernape]: ['sitrus', 'kingsleaf'],
+  [P.Piplup]: ['oran'],
+  [P.Prinplup]: ['sitrus'],
+  [P.Empoleon]: ['sitrus', 'kingsleaf'],
+  [P.Starly]: ['yache', 'apricorn'],
+  [P.Staravia]: ['yache', 'apricorn'],
+  [P.Staraptor]: ['yache', 'apricorn'],
+  [P.Bidoof]: ['oran'],
+  [P.Bibarel]: 'sitrus',
+  [P.Kricketot]: ['apricorn'],
+  [P.Kricketune]: ['apricorn'],
+  [P.Budew]: ['heartygrains'],
+  [P.Roserade]: ['heartygrains'],
+  [P.Burmy]: ['lum'],
+  [P.Wormadam]: ['lum', 'kingsleaf'],
+  [P.Mothim]: ['dazzlinghoney'],
+  [P.Combee]: ['dazzlinghoney'],
+  [P.Vespiquen]: ['dazzlinghoney'],
+  [P.Pachirisu]: ['oran'],
+  [P.Cherubi]: ['lum'],
+  [P.Cherrim]: ['lum', 'kingsleaf'],
+  [P.Shellos]: ['nanab'],
+  [P.Gastrodon]: ['pinap'],
+  [P.Ambipom]: ['nanab'],
+  [P.Cranidos]: ['blacktumblestone'],
+  [P.Rampardos]: ['blacktumblestone'],
+  [P.Shieldon]: ['blacktumblestone'],
+  [P.Bastiodon]: ['blacktumblestone'],
+  [P.Buneary]: ['oran'],
+  [P.Lopunny]: ['oran'],
+  [P.Glameow]: ['cheri', 'casterfern'],
+  [P.Purugly]: ['cheri', 'casterfern'],
+  [P.Honchkrow]: ['plumpbeans'],
+  [P.Chingling]: ['skytumblestone'],
+  [P.Stunky]: 'pecha',
+  [P.Skuntank]: 'pecha',
+  [P.Bronzor]: ['ironchunk'],
+  [P.Bronzong]: ['ironchunk'],
+  [P.Bonsly]: ['blacktumblestone'],
+  [P.Mime_Jr]: ['leppa', 'chesto'],
+  [P.Happiny]: ['razz'],
+  [P.Chatot]: ['plumpbeans'],
+  [P.Munchlax]: ['sitrus'],
+  [P.Gible]: ['crunchysalt'],
+  [P.Gabite]: ['crunchysalt'],
+  [P.Garchomp]: ['crunchysalt'],
+  [P.Riolu]: ['ironchunk'],
+  [P.Lucario]: ['ironchunk'],
+  [P.Carnivine]: ['casterfern'],
+  [P.Skorupi]: ['blacktumblestone'],
+  [P.Drapion]: ['blacktumblestone'],
+  [P.Croagunk]: ['tumblestone'],
+  [P.Toxicroak]: ['tumblestone'],
+  [P.Hippopotas]: ['sootfootroot'],
+  [P.Hippowdon]: ['sootfootroot'],
+  [P.Mantyke]: ['skytumblestone'],
+  [P.Snover]: ['sootfootroot'],
+  [P.Leafeon]: ['razz'],
+  [P.Glaceon]: ['razz'],
+  [P.Rhyperior]: ['blacktumblestone'],
+  [P.Togekiss]: ['leppa'],
+  [P.Gliscor]: ['crunchysalt'],
+  [P.Magnezone]: ['ironchunk'],
+  [P.Lickilicky]: ['casterfern'],
+  [P.Porygon_Z]: 'skytumblestone',
+  [P.Electivire]: ['cheri'],
+  [P.Magmortar]: ['rawst'],
+  [P.Mamoswine]: ['crunchysalt'],
+  [P.Yanmega]: ['heartygrains'],
+  [P.Probopass]: ['ironchunk'],
+  [P.Froslass]: ['hopo'],
+  [P.Rotom]: ['tumblestone'],
+  [P.Samurott]: ['kingsleaf'], // Hisuian only
+  [P.Lilligant]: ['kingsleaf'], // Hisuian only
+  [P.Rufflet]: ['sootfootroot'],
+  [P.Sylveon]: ['razz'],
+  [P.Bergmite]: ['crunchysalt'],
+  [P.Avalugg]: ['crunchysalt'], // Hisuian only
+  [P.Goomy]: ['springymushroom'],
+  [P.Sliggoo]: ['springymushroom'], // Hisuian only
+  [P.Goodra]: ['springymushroom'], // Hisuian only
+  [P.Decidueye]: ['kingsleaf'], // Hisuian only
+  // [P.Kleavor]: ['wood'],
 }
