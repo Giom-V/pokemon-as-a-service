@@ -181,58 +181,58 @@ export const Voyages = {
       }]
     }
   }),
-  // DYNAMIC_VOLCANO: assert<Voyage>({
-  //   label: 'Dynamic Volcano',
-  //   description: 'Your adventure takes you to a boiling trail to the top of an active volcano.',
-  //   typePrimary: 'Fire', typeSecondary: ['Dragon', 'Steel'], scoreStat: 'hp',
-  //   buckets: [0, 170, 345, 516],
-  //   items: [
-  //     ['lavacookie', ...RAIDS_1, 'tumblestone', 'hardstone', 'charcoal', 'ironchunk'],
-  //     ['lavacookie', ...RAIDS_1, 'tumblestone', 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk'],
-  //     ['lavacookie', ...RAIDS_1, 'tumblestone', 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk'],
-  //     ['lavacookie', ...RAIDS_2, 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk', 'firegem', 'dragongem', 'steelgem'],
-  //   ],
-  //   rareitems: [
-  //     ['firestone', 'flameorb'],
-  //     ['firestone', 'flameorb'],
-  //     ['firestone', 'flameorb'],
-  //     ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate'],
-  //   ],
-  //   pokemon: [
-  //     [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Bronzor, P.Charmander],
-  //     [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Bronzor, P.Charmander],
-  //     [P.Magby, P.Torkoal, P.Numel, P.Druddigon, P.Beldum, P.Cyndaquil],
-  //     [P.Magmar, P.Larvesta, P.Camerupt, P.Shelgon, P.Bronzong, P.Charmeleon],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Growlithe],
-  //     'Diamond Dust': [P.Beldum],
-  //     Fog: [P.Koffing],
-  //     'Heat Wave': [P.Darumaka],
-  //     Rain: [P.Goomy],
-  //     Sandstorm: [P.Slugma],
-  //     Snow: [P.Beldum],
-  //     Sunny: [P.Litleo],
-  //     Thunderstorm: [P.Elekid],
-  //     Windy: [P.Fletchling],
-  //   },
-  //   bosses: [
-  //     [P.Magmortar, P.Excadrill, P.Flareon],
-  //     [P.Groudon, P.Heatran],
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: requireItem('tm-Fire Blast'),
-  //       msg: 'Have a way to teach Pokémon to burst out flames.'
-  //     }, {
-  //       completed: requireMove('Fire Blast', 1),
-  //       msg: 'Have a Pokémon who can exhale fire.'
-  //     }, {
-  //       completed: requirePotw(P.Groudon),
-  //       msg: 'Catch a Pokémon who is the beast of the land.'
-  //     }]
-  //   }
-  // }),
+  DYNAMIC_VOLCANO: assert<Voyage>({
+    label: 'Dynamic Volcano',
+    description: 'Your adventure takes you to a boiling trail to the top of an active volcano.',
+    typePrimary: 'Fire', typeSecondary: ['Dragon', 'Steel'], scoreStat: 'hp',
+    buckets: [0, 170, 345, 516],
+    items: [
+      ['lavacookie', ...RAIDS_1, 'tumblestone', 'hardstone', 'charcoal', 'ironchunk', 'soot'],
+      ['lavacookie', ...RAIDS_1, 'tumblestone', 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk', 'soot'],
+      ['lavacookie', ...RAIDS_1, 'tumblestone', 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk', 'lightclay', 'occa'],
+      ['lavacookie', ...RAIDS_2, 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk', 'lightclay', 'occa', 'firegem', 'dragongem', 'steelgem'],
+    ],
+    rareitems: [
+      ['firestone', 'flameorb', 'ironball', 'rockincense'],
+      ['firestone', 'flameorb', 'ironball', 'rockyhelmet'],
+      ['firestone', 'flameorb', 'ironball', 'magmarizer'],
+      ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate'],
+    ],
+    pokemon: [
+      [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Slugma, P.Charmander],
+      [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Bronzor, P.Charmander],
+      [P.Magby, P.Torkoal, P.Numel, P.Axew, P.Bronzor, P.Cyndaquil],
+      [P.Magmar, P.Larvesta, P.Camerupt, P.Druddigon, P.Bronzong, P.Charmeleon],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Growlithe],
+      'Diamond Dust': [P.Beldum],
+      Fog: [P.Koffing],
+      'Heat Wave': [P.Darumaka],
+      Rain: [P.Goomy],
+      Sandstorm: [P.Beldum],
+      Snow: [P.Beldum],
+      Sunny: [P.Litleo],
+      Thunderstorm: [P.Elekid],
+      Windy: [P.Fletchling],
+    },
+    bosses: [
+      [P.Magmortar, P.Excadrill, P.Flareon],
+      [P.Groudon, P.Heatran],
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Fire Blast'),
+        msg: 'Have a way to teach Pokémon to burst out flames.'
+      }, {
+        completed: requireMove('Fire Blast', 1),
+        msg: 'Have a Pokémon who can exhale fire.'
+      }, {
+        completed: requirePotw(P.Groudon),
+        msg: 'Catch a Pokémon who is the beast of the land.'
+      }]
+    }
+  }),
   GARGANTUAN_MOUNTAIN: assert<Voyage>({
     label: 'Gargantuan Mountain',
     description: 'You are at the base of a tall mountain. Its peak scratches the clouds above.',
