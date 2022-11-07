@@ -26,8 +26,10 @@ img.animate {
 @keyframes glow {
   0% {
     background-color: var(--type-fire);
+    transform: rotate(-5deg);
   }
   50% {
     background-color: initial;
+    transform: rotate(5deg);
   }
 }
