@@ -3346,9 +3346,10 @@ export const Movepool: Movepool = {
     aoe: 'Self', zMoveFx: 'BuffAll1',
     flavor: 'The user draws the power of life itself to boost its stats over two turns.',
     onBeforeMove: (inp) =>
-      multiTurnOnBeforeMove(inp, 'Geomancying', 'The user started drawing energy', 'The user has collected energy'),
+      multiTurnOnBeforeMove(inp, 'Geomancying', 'started drawing energy', 'has collected enough energy'),
     onAfterMove: (inp) => {
       const log = multiTurnOnAfterMove(inp, 'Geomancying')
+      if (inp.move['turnone']) return log
       log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 2))
       log.push(BUFF_STAT(inp.caster, inp, 'spDefense', 2))
       log.push(BUFF_STAT(inp.caster, inp, 'speed', 2))
@@ -3864,20 +3865,20 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     flavor: 'The user strikes with a mysterious power. Even the type of the move might change!',
     aoe: 'Single Opponent',
-    onGetType: (_, __, move) => {
-      if (!move['hiddenPowerType']) {
+    onGetType: (caster, __, move) => {
+      if (!caster['hiddenPowerType']) {
         move['hiddenPowerType'] = randomItem([
           'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
           'Psychic', 'Dark', 'Dragon', 'Steel', 'Water', 'Grass', 'Ice', 'Electric',
           'Ground', 'Rock'
         ])
       }
-      return move['hiddenPowerType']
+      return caster['hiddenPowerType']
     },
-    onBeforeMove: ({move}) => {
+    onBeforeMove: ({caster, move}) => {
       // Randomly assign a type to the move
-      if (move['hiddenPowerType']) {
-        move.type = move['hiddenPowerType']
+      if (caster['hiddenPowerType']) {
+        move.type = caster['hiddenPowerType']
       }
       return new Log()
     },
@@ -8214,6 +8215,7 @@ export const Movepool: Movepool = {
       caster.spAttack = Math.min(target.spAttack, species.spAttack * 2)
       caster.spDefense = Math.min(target.spDefense, species.spDefense * 2)
       caster.speed = Math.min(target.speed, species.speed * 2)
+      caster.weight = target.weight
       caster.statBuffs = {...target.statBuffs}
       caster.movepool = target.movepool
       // If Ditto transforms into Ditto, handle this
