@@ -34,7 +34,7 @@ import { accomodateResearch } from './research-quests'
 import { sendNotification } from './notifications'
 import { ITEMS } from '../../shared/src/items-list'
 import { item, pkmn } from '../../shared/src/sprites'
-import { EXPIRY_TIME } from '../../shared/src/raid-settings'
+import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
 import { Notification } from '../../shared/src/server-types'
 
 const db = admin.firestore()
@@ -458,11 +458,13 @@ export const raid_select = functions.https.onCall(async (data, context) => {
           delete raid.players![userId]
           const playerList = Object.keys(raid.players!)
 
-          const {items} = userDoc.data()!
-          if (items.raidpass) {
-            items.raidpass += res.raidPrice
-          } else {
-            items.raidpass = res.raidPrice
+          if (raid.host !== userId) {
+            const {items} = userDoc.data()!
+            if (items.raidpass) {
+              items.raidpass += res.raidPrice
+            } else {
+              items.raidpass = res.raidPrice
+            }
           }
 
           t.update(userDoc.ref, {items})
@@ -702,15 +704,26 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       console.log('Cannot update database right now')
     }
 
-    sendNotification(user, {
-      category: 'RAID_COMPLETE',
-      icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
-      title: `Victory against ` +
-        `${Badge.fromLegacy(raid.boss).toLabel()}!`,
-      body: `Your Pokémon fought valiantly. You have received: ` +
-        `${prizesMap[userId].map(prize => ITEMS[prize].label).join(', ')}!`,
-      link: `/multiplayer/raids?${raidId}`,
-    })
+    if (raidBattleSettings[raid.rating].mandateClaim) {
+      sendNotification(user, {
+        category: 'RAID_COMPLETE',
+        icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+        title: `Victory against ` +
+          `${Badge.fromLegacy(raid.boss).toLabel()}! Claim your prizes!`,
+        body: `Your Pokémon fought valiantly. Return to the raid page to get your rewards!`,
+        link: `/multiplayer/raids?${raidId}`,
+      })
+    } else {
+      sendNotification(user, {
+        category: 'RAID_COMPLETE',
+        icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+        title: `Victory against ` +
+          `${Badge.fromLegacy(raid.boss).toLabel()}!`,
+        body: `Your Pokémon fought valiantly. You have received: ` +
+          `${prizesMap[userId].map(prize => ITEMS[prize].label).join(', ')}!`,
+        link: `/multiplayer/raids?${raidId}`,
+      })
+    }
     await transaction.update(userDoc.ref, {
       notifications: user.notifications,
     })
@@ -1336,11 +1349,36 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     const hostDoc = await db.collection('users').doc(raid.host).get()
     const hostData = hostDoc.data() as Users.Doc
     sendNotification(hostData, {
-      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has expired.`,
+      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has expired and raid passes refunded.`,
       body: 'Your raid passes have been returned to you for re-use next time.',
       category: 'RAID_EXPIRE',
       icon: item('raidpass'),
       link: '/multiplayer/raids',
+    })
+    await hostDoc.ref.update({
+      notifications: hostData.notifications,
+    })
+  }
+
+    // Run through all almost raids, reminder
+  const nearExpiredRaids = await db.collection('raids')
+    .where('timestamp', '<', new Date(Date.now() - NEAR_EXPIRY_TIME))
+    .where('timestamp', '>', new Date(Date.now() - EXPIRY_TIME))
+    .where('state', '==', CREATED)
+    .get()
+  console.log(`There are ${nearExpiredRaids.docs} near-expired raids`)
+  for (const doc of nearExpiredRaids.docs) {
+    console.log(`Reminder for raid ${doc.id}`)
+    const raid = doc.data() as DbRaid
+    if (!raid.playerList) continue // Don't continue with bad raid
+    const hostDoc = await db.collection('users').doc(raid.host).get()
+    const hostData = hostDoc.data() as Users.Doc
+    sendNotification(hostData, {
+      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} is still pending.`,
+      body: 'Make sure to run it before it expires.',
+      category: 'RAID_EXPIRE', // FIXME
+      icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+      link: `/multiplayer/raids?${doc.id}`,
     })
     await hostDoc.ref.update({
       notifications: hostData.notifications,

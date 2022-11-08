@@ -7,6 +7,7 @@ import { requireItem, Requirements } from "./legendary-quests"
  * Start within ~3 days!
  */
 export const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3.25
+export const NEAR_EXPIRY_TIME = 1000 * 60 * 60 * 24 * 2
 
 export interface SharedRaidSetting {
   maxMembers: number
