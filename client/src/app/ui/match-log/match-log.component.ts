@@ -3,6 +3,8 @@ import { AfterViewInit } from '@angular/core';
 import { Component, Input, OnInit } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 
+const LS_KEY = 'match-log.paged'
+
 @Component({
   selector: 'match-log',
   templateUrl: './match-log.component.html',
@@ -19,13 +21,21 @@ export class MatchLogComponent implements OnChanges, AfterViewInit {
     return this.paginator?.pageIndex || 0
   }
 
-  constructor() { }
+  constructor() {
+    this.paged = localStorage.getItem(LS_KEY) === 'true' || false
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     this.logs = this.log?.split('==========')
     if (this.logs && this.logs[0] === '') {
       this.logs.splice(0, 1)
     }
+  }
+
+  updatePaged() {
+    window.requestAnimationFrame(() => {
+      localStorage.setItem(LS_KEY, this.paged ? 'true' : 'false')
+    })
   }
 
   ngAfterViewInit(): void {
