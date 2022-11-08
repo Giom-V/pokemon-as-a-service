@@ -306,11 +306,11 @@
       Use Wishing Piece &nbsp;&nbsp;
       <sprite-item item="wishingpiece"></sprite-item>
     </button>
-    <small>
+    <small *ngIf="raidIsWishable">
       Use a Wishing Piece to change the encounter. You have {{wishingPieces}} pieces.
     </small>
     <mart-section label="Raid Materials"
-      items="wishingpiece" mode="buy">
+      items="wishingpiece" mode="buy" *ngIf="raidIsWishable">
     </mart-section>
     <br><br>
   </div>
@@ -354,7 +354,7 @@
   </div>
   <match-log [log]="raid.log" *ngIf="raid.log">
   </match-log>
-  <button mat-button raised (click)="reset()">Reset</button>
+  <button mat-button raised (click)="reset()">Return to raid list</button>
 </mat-card>
 
 <dialog #bosses>
