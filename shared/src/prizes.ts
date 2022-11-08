@@ -294,7 +294,9 @@ export const PLATES: ItemId[] = [
 ]
 
 export const MEMORIES: ItemId[] = [] // TODO
-export const Z_CRYSTALS: ItemId[] = [] // TODO
+export const Z_CRYSTALS: ItemId[] = [
+  'zgrassium', 'zfirium', 'zwaterium'
+] // TODO
 
 /**
  * Pattern:

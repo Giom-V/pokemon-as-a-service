@@ -765,20 +765,22 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
 }
 
 function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
+  const active = (() => {
+    return ['zfirium', 'zgrassium', 'zwaterium'].includes(item)
+  })()
   return {
     title: `Catch ${steps} ${type}-Type Ultra Pokémon`,
     steps,
     icon: Sprite.item(item),
     prize: [item],
     level: LEVEL.L7,
-    active: false, // TODO
+    active, // TODO
     origin: 'gen7',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const db = Pkmn.get(capturedPokemon)!
       if (db.type1 !== type && db.type2 !== type) return false
-      // return db.tiers?.includes('Ultra Cup') // TODO
-      return false
+      return db.tiers?.includes('Ultra Cup') || false
     }
   }
 }
