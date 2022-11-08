@@ -423,9 +423,9 @@ export type TmTrId =
   'tr-Cotton Spore' |
   'tr-Defog' |
   'tr-Hail' |
-  'tr-Sandstorm' |
   'tr-Sunny Day' |
   'tr-Rain Dance' |
+  'tr-Sandstorm' |
   'tr-Reflect' |
   'tr-Light Screen' |
   'tr-Tickle' |
@@ -533,13 +533,21 @@ export const LureArr = [
 'friendsafaripass'
 ]
 export type SouvenirId =
+  'strangesouvenir' |
   'soot' |
   'zygardecell' |
   'wisp' |
   'pinknectar' |
   'purplenectar' |
   'rednectar' |
-  'yellownectar'
+  'yellownectar' |
+  'bottlecaphp' |
+  'bottlecapatk' |
+  'bottlecapdef' |
+  'bottlecapspa' |
+  'bottlecapspd' |
+  'bottlecapspe' |
+  'bottlecapgold'
 export type SouvenirContainerId =
   'zygardecube' |
   'oddkeystone' |
