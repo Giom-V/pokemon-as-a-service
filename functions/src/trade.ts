@@ -36,6 +36,7 @@ export const trade_room_create = functions.https.onCall(async (_, context): Prom
     },
     active: true,
     timestamp: FieldValue.serverTimestamp(),
+    trades: 0,
   }
 
   const roomDoc = await db.collection('trades').add(tradeRoom)
@@ -136,11 +137,15 @@ export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req,
 
   if (room.host.id === userId) {
     room.host.offerSpecies = badge.toString()
-    room.host.offerItem = item
+    if (item) {
+      room.host.offerItem = item
+    }
     room.host.offerConfirmed = false
   } else if (room.player?.id === userId) {
     room.player.offerSpecies = badge.toString()
-    room.player.offerItem = item
+    if (item) {
+      room.player.offerItem = item
+    }
     room.player.offerConfirmed = false
   } else {
     throw new functions.https.HttpsError('failed-precondition', 'Who are you?')
@@ -225,6 +230,11 @@ export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.
       await t.update(roomRef, {
         'host.offerConfirmed': false,
         'player.offerConfirmed': false,
+        'host.offerSpecies': null,
+        'player.offerSpecies': null,
+        'host.offerItem': null,
+        'player.offerItem': null,
+        trades: FieldValue.increment(1),
       })
 
       return {

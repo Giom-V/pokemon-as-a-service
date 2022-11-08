@@ -29,12 +29,14 @@ export class GtsTradeComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.offer = '4#Yf_4'
-    }, 2000)
-    setTimeout(() => {
-      this.receive = '9#Yf_4'
-    }, 5000)
+    if (false) {
+      // Sandbox logic
+      setTimeout(() => {
+        // this.offer = '4#Yf_4'
+      }, 2000)
+      setTimeout(() => {
+        // this.receive = '9#Yf_4'
+      }, 5000)
+    }
   }
-
 }

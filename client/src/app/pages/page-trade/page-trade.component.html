@@ -19,13 +19,19 @@
     Like with the GTS, you can trade items and Pokémon. Pokémon may even
     evolve!
   </p>
+  <p>
+    Trades completed in this room: <strong>{{tradesCompleted}}</strong>
+  </p>
   <button mat-button raised (click)="close()" [disabled]="exec.close">
     Close Room
   </button>
 </collapsible-card>
 
 <mat-card *ngIf="roomId">
-  <h2>My Offer</h2>
+  <h2>
+    My Offer
+    <span class="fsc" title="Friend Safari character">[{{yourOffer?.id}}]</span>
+  </h2>
   <pokemon-dialog #pokemon></pokemon-dialog>
   <dialog-items #items></dialog-items>
   <button mat-button (click)="openItems()">
@@ -53,9 +59,12 @@
 
 <mat-card *ngIf="roomId">
   <h2 *ngIf="!otherOffer?.ldap">Player Offer</h2>
-  <h2 *ngIf="otherOffer?.ldap">{{otherOffer?.ldap}}@ Offer</h2>
+  <h2 *ngIf="otherOffer?.ldap">
+    {{otherOffer?.ldap}}@ Offer
+    <span class="fsc" title="Friend Safari character">[{{otherOffer?.id}}]</span>
+  </h2>
   <div *ngIf="otherOffer">
-    <sprite-pokemon badge="{{otherOffer?.species}}" *ngIf="otherOffer.species"></sprite-pokemon>
+    <sprite-pokemon badge="{{otherOffer?.species}}" [dialog]="true" *ngIf="otherOffer.species"></sprite-pokemon>
     <br>
     <small>{{otherOffer?.speciesLabel}}</small>
   </div>
@@ -67,4 +76,16 @@
   <span *ngIf="otherOffer?.confirmed">
     ✓ Confirmed
   </span>
+  <br><br><br>
+  <small>{{otherOffer?.ldap}}@ Badges</small>
+  <div class="hiddenitems">
+    <a *ngFor="let h of validHiddenItems" href="/dowsing?{{h.id}}" target="_blank">
+      <img src="/images/sprites/quests/{{h.badge}}.png" class="{{h.have}}" />
+    </a>
+  </div>
 </mat-card>
+
+<dialog #gtsdialog>
+  <sprite-gts-trade #gtstrade></sprite-gts-trade>
+  <button mat-button raised (click)="dialogClose()">Close</button>
+</dialog>

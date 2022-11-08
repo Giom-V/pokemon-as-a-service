@@ -1,4 +1,4 @@
-import { AfterViewInit } from '@angular/core';
+import { AfterViewInit, ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
@@ -7,8 +7,11 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { Badge } from '../../../../../shared/src/badge3';
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import dowseBadges from '../../../../../shared/src/dowsing-badges';
+import { GtsTradeComponent } from 'src/app/ui/gts-trade/gts-trade.component';
 
 interface TradeOffer {
+  id?: string
   species?: PokemonId
   item?: ItemId
   speciesLabel?: string
@@ -28,9 +31,13 @@ type Role = 'host' | 'player' | 'INVALID'
 export class PageTradeComponent implements OnInit, AfterViewInit {
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   @ViewChild('items') items: DialogItemsComponent
+  @ViewChild('gtsdialog') gtsDialog: ElementRef
+  @ViewChild('gtstrade') gtsSprites: GtsTradeComponent
   roomId?: string
   yourOffer?: TradeOffer = {}
   otherOffer?: TradeOffer = {}
+  tradesCompleted: number = -1
+  validHiddenItems: any[] = []
   exec = {
     create: false,
     close: false,
@@ -172,8 +179,26 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
         return
       }
 
+      if (data.trades > this.tradesCompleted && this.tradesCompleted >= 0) {
+        const yourOffer = this.yourOffer.species
+        const theirOffer = this.otherOffer.species
+        this.gtsDialog.nativeElement!.showModal()
+        this.gtsSprites.offer = yourOffer
+        setTimeout(() => {
+          this.gtsSprites.receive = theirOffer
+        }, 1500)
+        // We have completed a trade
+        this.tradesCompleted = data.trades
+        console.log('Recorded a trade')
+      } else if (data.trades > this.tradesCompleted) {
+        this.tradesCompleted = data.trades
+        console.log('Trades have client reset')
+      }
+
       const yours = data[this.yourOffer.role]
+      console.log(yours)
       this.yourOffer = {
+        id: yours.id.substring(0, 1),
         role: this.yourOffer.role,
         species: yours.offerSpecies,
         speciesLabel: new Badge(yours.offerSpecies).toLabel(),
@@ -185,6 +210,7 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
 
       const others = data[this.otherOffer.role]
       this.otherOffer = {
+        id: others.id.substring(0, 1), // friend safari
         role: this.otherOffer.role,
         species: others.offerSpecies,
         speciesLabel: new Badge(others.offerSpecies).toLabel(),
@@ -192,6 +218,21 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
         itemLabel: ITEMS[others.offerItem]?.label,
         confirmed: others.offerConfirmed,
         ldap: others.ldap
+      }
+
+      this.validHiddenItems = []
+      if (others.hiddenItems) {
+        for (const id of others.hiddenItems) {
+          const index = dowseBadges.find(b => b.id === id)
+          if (index) {
+            const playerHas = data[this.yourOffer.role].hiddenItems.includes(id)
+            this.validHiddenItems.push({
+              id,
+              badge: index.badge,
+              have: !playerHas ? 'shake' : ''
+            })
+          }
+        }
       }
     })
   }
@@ -204,5 +245,9 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
     }
+  }
+
+  dialogClose() {
+    this.gtsDialog.nativeElement!.close()
   }
 }

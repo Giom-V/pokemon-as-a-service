@@ -507,4 +507,5 @@ export interface DbTradeRoom {
   player?: DbTradeRoomParticipant
   active: boolean
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
+  trades: number | FirebaseFirestore.FieldValue
 }
