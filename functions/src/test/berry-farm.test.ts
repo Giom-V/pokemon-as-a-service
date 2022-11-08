@@ -88,7 +88,7 @@ test('isEmptyPlot', t => {
 })
 
 test('randomVariant', t => {
-  t.is(F.randomVariant(Pkmn.get('potw-638')!), undefined)
+  t.is(F.randomVariant(Pkmn.get('potw-800')!), undefined)
   t.true(F.randomVariant(Pkmn.get('potw-001')!)! > 0) // Bulbasaur
 })
 

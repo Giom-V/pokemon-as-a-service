@@ -28,8 +28,16 @@ img.animate {
     background-color: var(--type-fire);
     transform: rotate(-5deg);
   }
-  50% {
+  25% {
     background-color: initial;
+    transform: rotate(0deg);
+  }
+  50% {
+    background-color: var(--type-fire);
     transform: rotate(5deg);
+  }
+  75% {
+    background-color: initial;
+    transform: rotate(0deg);
   }
 }

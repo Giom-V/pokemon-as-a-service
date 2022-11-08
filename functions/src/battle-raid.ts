@@ -465,9 +465,9 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             } else {
               items.raidpass = res.raidPrice
             }
+            t.update(userDoc.ref, {items})
           }
 
-          t.update(userDoc.ref, {items})
           t.update(raidDoc.ref, {
             'players': raid.players,
             playerList,

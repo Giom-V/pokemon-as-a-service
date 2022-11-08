@@ -78,7 +78,7 @@ export const bank_list = functions.https.onCall(async (data: BankListParams, con
 
   return {
     pokemon: output,
-    notices: ['This function is still in-progress.']
+    notices: []
   }
 })
 
