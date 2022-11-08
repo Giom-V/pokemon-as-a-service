@@ -85,6 +85,7 @@ export class MartButtonComponent implements OnInit, OnChanges {
 
   async transaction() {
     const count = parseInt(this.txnCount!.nativeElement.value)
+    this.exec = true
     window.requestAnimationFrame(async () => {
       try {
         if (this.mode === 'buy' && this.bazaar) {
@@ -118,6 +119,7 @@ export class MartButtonComponent implements OnInit, OnChanges {
           duration: 5000,
         })
       } finally {
+        this.exec = false
         this.close()
       }
     })
