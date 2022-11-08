@@ -32,7 +32,7 @@
   </div>
 </collapsible-card>
 
-<collapsible-card *ngIf="myListings.length < 4">
+<collapsible-card *ngIf="myListings.length < MAX_USER_TRADES">
   <span title>Create Trade</span>
   <button mat-button (click)="openPokemon()">
     Select Pokémon

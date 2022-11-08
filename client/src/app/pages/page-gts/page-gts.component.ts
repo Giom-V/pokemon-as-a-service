@@ -65,6 +65,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
   @ViewChild('gtstrade') gtsSprites: GtsTradeComponent
   private userPokemon?: TPokemon
   private userItems?: any
+  MAX_USER_TRADES = 8
   availablePokemonFormList = pokemonForms
   myListings: GtsEntry[] = []
   publicListings: GtsEntry[] = []
