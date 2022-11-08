@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import * as Q from '../../../../../shared/src/quests'
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import { FirebaseService } from 'src/app/service/firebase.service';
@@ -26,6 +26,7 @@ interface NovelLocation {
   styleUrls: ['./page-quests.component.css']
 })
 export class PageQuestsComponent implements OnInit, OnDestroy {
+  @ViewChild('tutorial') tutorial?: ElementRef
   dowsingQuests?: DowsingBadge[]
   missingDowsing: number = 0
   keyItemQuests: Q.Quest[] = Q.KEY_ITEM_QUESTS
@@ -137,5 +138,13 @@ export class PageQuestsComponent implements OnInit, OnDestroy {
     } catch (e) {
       console.error('Cannot fetch Global Quest data', e)
     }
+  }
+
+  tutorialOpen() {
+    this.tutorial!.nativeElement.showModal()
+  }
+
+  tutorialClose() {
+    this.tutorial!.nativeElement.close()
   }
 }

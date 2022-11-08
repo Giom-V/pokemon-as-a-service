@@ -23,7 +23,7 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>My Pokémon</span>
+  <span title>My Pokémon <mat-icon (click)="tutorialOpen($event)">help</mat-icon></span>
   <p>Your Pokémon are resting peacefully in the PC.</p>
   <mat-slide-toggle [(ngModel)]="viewMap" (click)="updateSettings()">
     De-Duplicate View
@@ -91,3 +91,22 @@
   </ul>
 </collapsible-card>
 
+<dialog #tutorial>
+  <h1>Welcome to the world of Pokémon!</h1>
+  <p>
+    Welcome there new trainer. We're happy to see you start your journey.
+    This page displays all the Pokémon you've caught.
+  </p>
+  <p>
+    Here are some resources to help you get started:
+  </p>
+  <ul>
+    <li>
+      <a href="{{links.contact?.chatmisc}}">Misc Chat</a>
+    </li>
+    <li>
+      <a href="{{links.contact?.chatraid}}">Raid Chat</a>
+    </li>
+  </ul>
+  <button mat-button (click)="tutorialClose()">Close</button>
+</dialog>

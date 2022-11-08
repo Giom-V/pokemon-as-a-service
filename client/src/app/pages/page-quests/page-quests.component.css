@@ -50,3 +50,7 @@ td > paper-button {
 button[mat-icon-button] {
   color: var(--app-text-color);
 }
+
+dialog {
+  max-width: 40em;
+}

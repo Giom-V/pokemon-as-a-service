@@ -26,6 +26,7 @@ export class PageMartComponent implements OnInit, OnDestroy {
   @ViewChild('buytxt') buyTxt?: ElementRef<HTMLSpanElement>
   @ViewChild('sellbtn') sellBtn?: MartButtonComponent
   @ViewChild('selltxt') sellTxt?: ElementRef<HTMLSpanElement>
+  @ViewChild('tutorial') tutorial?: ElementRef
 
   buy: Mart = {}
   sell: Mart = {}
@@ -238,5 +239,14 @@ export class PageMartComponent implements OnInit, OnDestroy {
         this.exec.confirm = false
       }
     })
+  }
+
+  tutorialOpen(event: Event) {
+    this.tutorial!.nativeElement.showModal()
+    event.stopPropagation()
+  }
+
+  tutorialClose() {
+    this.tutorial!.nativeElement.close()
   }
 }

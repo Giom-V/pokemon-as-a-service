@@ -19,6 +19,10 @@ paper-button[disabled] {
   display: inline-block;
 }
 
+dialog {
+  max-width: 40em;
+}
+
 sprite-item.animate {
   animation: rotation 0.5s infinite linear;
 }

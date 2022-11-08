@@ -17,6 +17,7 @@ import { F } from '../../../../../shared/src/server-types';
 export class PageReleaseComponent implements AfterViewInit {
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('picker') picker?: PickerPokemonComponent
+  @ViewChild('tutorial') tutorial?: ElementRef
   selection: PokemonId[] = []
   dialogState: 'before' | 'after' | 'intermediate' = 'before'
   releaseSpecies: number = 0
@@ -92,5 +93,13 @@ export class PageReleaseComponent implements AfterViewInit {
         duration: 5000,
       })
     }
+  }
+
+  tutorialOpen() {
+    this.tutorial!.nativeElement.showModal()
+  }
+
+  tutorialClose() {
+    this.tutorial!.nativeElement.close()
   }
 }

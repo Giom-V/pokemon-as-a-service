@@ -33,3 +33,7 @@ sprite-evolution {
   text-align: center;
   display: block;
 }
+
+dialog {
+  max-width: 40em;
+}

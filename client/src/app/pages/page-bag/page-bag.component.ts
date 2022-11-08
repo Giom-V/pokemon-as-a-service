@@ -29,6 +29,7 @@ interface Item {
 })
 export class PageBagComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog: ElementRef
+  @ViewChild('tutorial') tutorial: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
   loaded: boolean = false
@@ -251,5 +252,14 @@ export class PageBagComponent implements OnInit, OnDestroy {
 
   close() {
     this.dialog.nativeElement!.close()
+  }
+
+  tutorialOpen(event: Event) {
+    this.tutorial!.nativeElement.showModal()
+    event.stopPropagation()
+  }
+
+  tutorialClose() {
+    this.tutorial!.nativeElement.close()
   }
 }

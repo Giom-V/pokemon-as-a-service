@@ -1,11 +1,11 @@
 <collapsible-card>
-  <span title>Bag</span>
+  <span title>Bag <mat-icon (click)="tutorialOpen($event)">help</mat-icon></span>
   <p>Your items are here, split into several pockets.</p>
 </collapsible-card>
 
 <collapsible-card>
   <span title>Poké Balls</span>
-  <i>Use Poké Balls <a href='/pokemon/encounters'>to catch Pokémon</a></i>
+  <i>Use Poké Balls <a href='/pokemon/catch'>to catch Pokémon</a></i>
   <div *ngFor="let item of bag.balls">
     <sprite-item item="{{item.key}}"></sprite-item>
     x{{item.count}}
@@ -251,4 +251,17 @@
   <sprite-evolution [from]="itemUse?.target" [to]="itemUse?.species"></sprite-evolution>
   <br><br>
   <button mat-button (click)="close()" [disabled]="!itemUse?.species">Cool Beans</button>
+</dialog>
+
+<dialog #tutorial>
+  <p>
+    Welcome there! Throughout your adventure you'll find a variety of items.
+    To make things easier, these items are placed into separate pockets below.
+  </p>
+  <p>
+    Some items will have an effect! When you click on an evolution stone, a
+    new dialog will show compatible Pokémon in your collection. Other items can
+    be tapped and be used without a Pokémon.
+  </p>
+  <button mat-button (click)="tutorialClose()">Close</button>
 </dialog>

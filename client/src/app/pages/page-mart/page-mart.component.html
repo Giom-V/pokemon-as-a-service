@@ -1,5 +1,5 @@
 <collapsible-card *ngIf="!flagMart3">
-  <span title>My Bag</span>
+  <span title>My Bag <mat-icon (click)="tutorialOpen($event)">help</mat-icon></span>
 </collapsible-card>
 
 <collapsible-card id="card-buy" *ngIf="!flagMart3">
@@ -111,3 +111,12 @@
   </div>
   <br><br>
 </mat-card>
+
+<dialog #tutorial>
+  <p>
+    Welcome to the mart new trainer! Here you can find a number of general
+    items that are available for purchase. You can also sell items you've
+    accumulated through your adventure.
+  </p>
+  <button mat-button (click)="tutorialClose()">Close</button>
+</dialog>

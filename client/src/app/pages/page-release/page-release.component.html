@@ -1,5 +1,5 @@
 <mat-card>
-  <h1>My Pokémon</h1>
+  <h1>My Pokémon <mat-icon (click)="tutorialOpen()">help</mat-icon></h1>
   <p>Your Pokémon are waiting patiently with bated breath.</p>
   <pokemon-picker #picker [multiple]="true" filterdefault="RELEASE" filtercel='"RELEASE" in tags'></pokemon-picker>
   <br>
@@ -54,4 +54,14 @@
       Cheers
     </button>
   </div>
+</dialog>
+
+<dialog #tutorial>
+  <h1>Releasing Pokémon!</h1>
+  <p>
+    Welcome there new trainer. After you catch a bunch of Pokémon you might
+    want to let some go. You can select a bunch here and send them away.
+    You will receive some PokéBalls, Great Balls, and Ultra Balls back.
+  </p>
+  <button mat-button (click)="tutorialClose()">Close</button>
 </dialog>

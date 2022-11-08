@@ -42,6 +42,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('dsoot') dialogSoot: ElementRef
   @ViewChild('dkeystone') dialogKeystone: ElementRef
   @ViewChild('dzygarde') dialogZygarde: ElementRef
+  @ViewChild('tutorial') tutorial: ElementRef
   user?: Users.Doc
   balls: PokeballId[] = []
   _events?: string
@@ -291,5 +292,13 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     for (const d of Object.values(this.dialogs)) {
       d.nativeElement.close()
     }
+  }
+
+  tutorialOpen() {
+    this.tutorial!.nativeElement.showModal()
+  }
+
+  tutorialClose() {
+    this.tutorial!.nativeElement.close()
   }
 }

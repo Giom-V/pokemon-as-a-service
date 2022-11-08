@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnDestroy } from '@angular/core';
+import { Component, ViewChild, OnDestroy, ElementRef } from '@angular/core';
 import { PickerPokemonComponent } from 'src/app/forms/picker-pokemon/picker-pokemon.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
@@ -8,6 +8,7 @@ import { weekly } from '../../../../../shared/src/weekly';
 import { TagComponent } from 'src/app/dialogs/tag/tag.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { F } from '../../../../../shared/src/server-types';
+import { LinksService } from 'src/app/links.service';
 
 @Component({
   selector: 'page-pokemon',
@@ -17,6 +18,7 @@ import { F } from '../../../../../shared/src/server-types';
 export class PagePokemonComponent implements OnDestroy {
   @ViewChild('picker') picker?: PickerPokemonComponent
   @ViewChild('tagger') tagger?: TagComponent
+  @ViewChild('tutorial') tutorial?: ElementRef
   selectMultiple: boolean = false
   enableTag = false
   customTags?: string[] = []
@@ -41,6 +43,7 @@ export class PagePokemonComponent implements OnDestroy {
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
+    readonly links: LinksService,
   ) {
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
@@ -61,9 +64,14 @@ export class PagePokemonComponent implements OnDestroy {
           this.viewMap = true
         }
         this.customTags = user.customTags
+        // Open tutorial
+        if (Object.keys(user.pokemon).length <= 3) {
+          this.tutorial?.nativeElement?.showModal()
+        }
       }
     })
     console.debug(this.firebaseListener)
+    this.links.init()
   }
 
   ngOnDestroy() {
@@ -135,5 +143,14 @@ export class PagePokemonComponent implements OnDestroy {
     } catch (e) {
       this.snackbar.open(e, '', {duration: 5000})
     }
+  }
+
+  tutorialOpen(event: Event) {
+    this.tutorial!.nativeElement.showModal()
+    event.stopPropagation()
+  }
+
+  tutorialClose() {
+    this.tutorial!.nativeElement.close()
   }
 }

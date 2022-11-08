@@ -1,4 +1,5 @@
 <mat-card>
+  <mat-icon (click)="tutorialOpen()">help</mat-icon>
   <mat-tab-group (selectedTabChange)="selectLure($event)">
     <mat-tab label="Tall Grass">
       <p>
@@ -301,6 +302,9 @@
     they can be valuable for glassblowers to craft items. Right now you have
     found <strong>{{user?.items.soot}}</strong> pieces of soot.
   </p>
+  <p *ngIf="souvenirClass === 'disabled'">
+    All of the soot has been collected from this area. Try traveling to someplace new.
+  </p>
   <button mat-button (click)="closeHelp()">Close</button>
 </dialog>
 
@@ -310,6 +314,9 @@
     As you travel around you may find odd wisps of an old spirit. They can be
     contained in an odd keystone to use later. Right now you have
     found <strong>{{user?.items.wisp}}</strong> odd wisps.
+  </p>
+  <p *ngIf="souvenirClass === 'disabled'">
+    All of the wisps has been collected from this area. Try traveling to someplace new.
   </p>
   <button mat-button (click)="closeHelp()">Close</button>
 </dialog>
@@ -322,5 +329,26 @@
     can merge together.
     Right now you have found <strong>{{user?.items.zygardecell}}</strong> cells.
   </p>
+  <p *ngIf="souvenirClass === 'disabled'">
+    All of the cells has been collected from this area. Try traveling to someplace new.
+  </p>
   <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #tutorial>
+  <p>
+    Welcome there new trainer! This page allows you to go out into the wild
+    and catch wild Pokémon. You can catch a new Pokémon or any.
+  </p>
+  <p>
+    Select the PokéBall you want to use and click. The Pokémon you encounter
+    will depend on your location, the current weather, and the season.
+    Some Pokémon are rarer and have their own encounter criteria.
+  </p>
+  <p>
+    When you start out, you'll only be able to find Pokémon originally
+    discovered in the Kanto region. Once you obtain Catching Charms, you may
+    find even more Pokémon even in the same location.
+  </p>
+  <button mat-button (click)="tutorialClose()">Close</button>
 </dialog>

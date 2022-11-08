@@ -76,3 +76,7 @@ sprite-item {
 .cart button {
   margin-left: 24px;
 }
+
+dialog {
+  max-width: 40em;
+}
