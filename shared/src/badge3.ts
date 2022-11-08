@@ -119,7 +119,10 @@ export function fromPersonality(personality: Personality, id: number): string {
         // throw new Error(`No Pokemon syncable forms exist for potw-${id}` +
         //   `/${personality.form}`)
       }
-      return pkmn.syncableForms!.indexOf(personality.form)
+      const index = pkmn.syncableForms!.indexOf(personality.form)
+      if (index > -1) {
+        return index
+      }
     }
     return 255
   })().toString(16).padStart(2, '0')

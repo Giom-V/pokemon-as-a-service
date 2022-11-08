@@ -231,3 +231,15 @@ test('Badge.match (predicates)', t => {
   t.true(match, 'Shiny Arbok does not fit requirement for Arbok')
 })
 
+test('Handle unknown forms', t => {
+  const badge = Badge.fromLegacy('potw-025-zen')
+  t.log(badge)
+  t.is(badge.personality.location, 'US-MTV')
+  t.is(badge.personality.shiny, false)
+  t.is(badge.personality.form, undefined)
+  t.is(badge.personality.variant, undefined)
+  const bstr = badge.toString()
+  t.is(bstr, 'p#Yf_4')
+  t.is(badge.toLabel(), 'Pikachu')
+})
+
