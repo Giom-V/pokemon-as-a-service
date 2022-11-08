@@ -9,12 +9,13 @@ export const MAIL_BADGES = {
   'potw-217': 'Ursaring',
   'potw-218': 'Slugma',
   'potw-219': 'Magcargo',
-  'potw-220': 'Swinub'
+  'potw-220': 'Swinub',
+  'potw-221': 'Piloswine',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Play Rough',
-  tr: 'tr-Double Team',
+  tm: 'tm-Psyshock',
+  tr: 'tr-String Shot',
 }
 
 export const adminIds = [
@@ -31,7 +32,7 @@ export const shinyRate = (type: EncounterType, hiddenItemsFound: string[]) => {
   const rateMap: {[t in EncounterType]: number} = {
     throw: 1024,
     daycare: 512,
-    masuda: 256, // Public daycare, like Masuda method.
+    masuda: 200, // Public daycare, like Masuda method.
     dowsing: 256,
     farm: 512,
   }

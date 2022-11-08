@@ -11,23 +11,21 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '20bZuiQPM8rX4Chrvm56', // potw-npc-radio          undefined
-  '2plDmyahD8ThuuuESFrN', // potw-npc-haircutbros          undefined
-  '5WkpaxU9ZWeKG5A46LGy', // potw-npc-steven          thunderstone
-  'DQjF7e24qps7ejiub2oW', // potw-item-blackapricorn          heavyball
-  'Dx5H3Vb6OLEWXZZ5PpOu', // potw-location-cave          potw-075
-  'KUcgJZceRQNP7iDnCTmi', // potw-encounter-egg          undefined
-  'OQnPQWuzO8e4BtPftxqe', // potw-item-pokeball          pokeball
-  'Q5K6lMJV8hyUXz7NaSqP', // potw-npc-steven          potw-095
-  'kWoyNCo1sVjZmGMCrwFx', // potw-encounter-surfing          potw-131
-  'stW2FavoiPPrcSewkFWu', // potw-encounter-headbutt          potw-190
-  't3oKuWcdlOGYrqfHIAW7', // potw-encounter-honey          potw-412-plant-male
-  'unown-potw-217', // undefined          undefined
-  'unown-potw-218', // undefined          undefined
-  'unown-potw-219', // undefined          undefined
-  'uyvM1BYDJkRVPlKqpJOb', // potw-encounter-rocksmash          potw-213
-  'wJEPYO2QZz4WPG1cIQPF', // potw-encounter-grass          potw-109
-  'z9H5KHwisRjKseLIQGwt', // potw-encounter-fishing          potw-550-blue_stripe
+  '5Hi6hc961yok7nXq3Pcb', // potw-encounter-fishing          potw-116
+  '5uvA4dShzMo3gprD4ZP5', // vivillon-fancy          potw-666-fancy
+  '6FJB0DXRXvbBvWsjFXtd', // potw-encounter-egg          undefined
+  'EfROuPNhisVK68bSmVp8', // potw-npc-haircutbros          undefined
+  'FdjyuPPU6WT7S5IjfjLK', // potw-location-cave          potw-218
+  'IKnBcU9lPlnJBMhOQiw9', // potw-npc-radio          undefined
+  'LAocywb3jmfzPMDBy5L5', // potw-encounter-surfing          potw-194
+  'T1WpZNKbL4zISd6OPd5e', // potw-item-redapricorn          levelball
+  'UhOqaXth4gsrOUDbQMe7', // potw-encounter-honey          potw-412-plant-female
+  'ay5DeW987z2bBCA0Iyoj', // potw-item-pokeball          pokeball
+  'ewaeLjG6MAveYuG9vche', // potw-encounter-headbutt          potw-204
+  'ezPwGijh23YVsu1mztmN', // potw-npc-steven          sunstone
+  'qKnAQZfQ63qrhTbHIhYQ', // potw-npc-steven          potw-113
+  'wNPMbQxgJkwEsEnQ1n41', // potw-encounter-rocksmash          potw-222
+  'yaIabPIvbhh3DDCGgwpV', // potw-encounter-grass          potw-111
 ];
 
 const APRICORN_BLACK = {
@@ -274,7 +272,7 @@ const DOWSE_WEIRDTREE = () => ({
 })
 
 const DOWSE_NOTHING = () => ({
-  // id: 'potw-encounter-nothing',
+  id: '6762559460775821313',
   description: 'You see nothing in front of you.',
   badge: 'potw-encounter-nothing',
   sprite: Sprite.quest('potw-encounter-nothing'),
@@ -440,23 +438,25 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 220
+const seed = 221
 
 const active = [
-  DOWSE_GRASS('potw-111'), // Earth hippo
-  DOWSE_FISHING(seed),
-  DOWSE_ROCKSMASH(seed),
-  DOWSE_SURFING(seed),
-  DOWSE_CAVE(seed),
-  DOWSE_HEADBUTT(seed),
-  DOWSE_EGG(seed),
-  DOWSE_HONEY(seed),
-  DOWSE_POKEBALL(),
-  DOWSE_APRICORN(seed),
-  DOWSE_MAGNETTRAIN(seed),
-  DOWSE_HAIRCUTBROS(),
-  DOWSE_RADIO(),
-  DOWSE_STEVEN(seed),
+  // DOWSE_GRASS('potw-113'), // Hard-boiled
+  // DOWSE_FISHING(seed),
+  // DOWSE_ROCKSMASH(seed),
+  // DOWSE_SURFING(seed),
+  // DOWSE_CAVE(seed),
+  // DOWSE_HEADBUTT(seed),
+  // DOWSE_EGG(seed),
+  // DOWSE_HONEY(seed),
+  // DOWSE_POKEBALL(),
+  // DOWSE_APRICORN(seed),
+  // DOWSE_MAGNETTRAIN(seed),
+  // DOWSE_HAIRCUTBROS(),
+  // DOWSE_RADIO(),
+  // DOWSE_STEVEN(seed),
+  // DOWSE_WEIRDTREE(),
+  DOWSE_NOTHING(),
   // FOSSIL_AMBER(),
   // FOSSIL_ARMOR(),
   // FOSSIL_CLAW(),
@@ -687,6 +687,17 @@ echo "
   if (process.argv.length > 2) {
     // List instead of computing
     const items = await db.collection('hiddenItems').where('active', '==', true).get()
+
+    const datas = items.docs
+      .map(d => ({...d.data(), id: d.id}))
+      .map(d => ({
+        id: d.id,
+        badge: d.badge,
+        encounter: d.encounter,
+        keyItem: d.keyItem,
+      }))
+    console.log(JSON.stringify(datas))
+
     for (const doc of items.docs) {
       if (doc.data().keyItem) {
         console.log(doc.id, doc.data().badge, '          ', doc.data().encounter || doc.data().item)

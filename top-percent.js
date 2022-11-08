@@ -5,7 +5,7 @@
  * This outputs a JSON object in console which can be copied to shared/top-pokemon.ts 
  */
 const { Badge } = require('./functions/lib/shared/src/badge3.js');
-const RARE_COUNT = 50 // <= 50 players have this Pkmn
+const RARE_COUNT = 100 // <= RARE_COUNT players have this Pkmn
 
 async function main() {
   const admin = require('firebase-admin');
