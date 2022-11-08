@@ -282,12 +282,12 @@ export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule(
 
 // Run every Wednesday
 const adminDispenseCron = {
-  timeoutSeconds: 360,
+  timeoutSeconds: 540,
   memory: '1GB'
 } as RuntimeOptions
 export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async () => {
   // Function has 1 GB memory, so can hold a limited number of users at a time
-  await forEveryUser(async (_, ref) => {
+  await forEveryUser(['items.pokeball', '<', 1000], async (_, ref) => {
     try {
       await db.runTransaction(async t => {
         const doc = await t.get<Users.Doc>(ref)
