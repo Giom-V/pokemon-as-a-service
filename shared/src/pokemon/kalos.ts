@@ -547,6 +547,9 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Take Down', 'Leech Seed'],
       ['Vine Whip', 'Stomping Tantrum', 'Double Team'],
+      ['Seed Bomb', 'Zen Headbutt', 'Grassy Terrain'],
+      // Milk Drink
+
     ],
   }),
   'potw-673': ensurePkmnBuilder({
@@ -568,6 +571,8 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Aerial Ace', 'Leech Seed'],
       ['Stomping Tantrum', 'Bulk Up'],
+      ['Seed Bomb', 'Zen Headbutt', 'Grassy Terrain'],
+      // Milk Drink
     ],
   }),
   'potw-674': ensurePkmnBuilder({

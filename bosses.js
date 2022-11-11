@@ -1569,6 +1569,22 @@ const bosses = [
     Potw(P.Zangoose, {var:3}),
     Potw(P.Gyarados, {var:2}),
     Potw(P.Clawitzer, {var:2}),
+    Potw(P.Gogoat, {var:3}),
+    Potw(P.Magnezone, {var:4}),
+    Potw(P.Houndoom, {var:4}),
+    Potw(P.Golduck, {var:3}),
+    Potw(P.Abomasnow, {var:2}),
+    Potw(P.Dugtrio, {var:3}),
+    Potw(P.Lumineon, {var:1}),
+    Potw(P.Quagsire, {var:3}),
+    Potw(P.Toxicroak, {var:1}),
+    Potw(P.Azumarill, {var:1}),
+    Potw(P.Muk, {var:4}),
+    Potw(P.Gengar, {var:4}),
+    Potw(P.Sunflora, {var:3}),
+    Potw(P.Forretress, {var:3}),
+    Potw(P.Venomoth, {var:3}),
+    Potw(P.Hypno, {var:3}),
   ]
 ]
 
