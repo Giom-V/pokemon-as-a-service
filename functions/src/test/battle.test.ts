@@ -1487,3 +1487,57 @@ test('Custom targeting - Follow Me, Spotlight, etc.', t => {
   t.not(dragonite.currentHp, dragonite.totalHp, 'Dragonite should be hit now')
   t.log(log.msg)
 })
+
+test('Hidden Power works', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const tyranitar = {...TYRANITAR}
+
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sunny,
+    trickRoom: 0,
+    mudSport: 0,
+    locationTerrain: 'Bay',
+    wonderRoom: 0,
+    magicRoom: 0,
+    ions: false,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+        firefield: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        marsh: 0,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
+        rainbow: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+        firefield: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        marsh: 0,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
+        rainbow: 0,
+      },
+    },
+  }
+
+  // Hidden Power is used on Tyranitar
+  attack({
+    caster: aRaichu1, casters: [aRaichu1],
+    target: tyranitar, targets: [tyranitar],
+    move: Movepool['Hidden Power'], field, prefix: 'Your',
+  })
+  t.truthy(aRaichu1['hiddenPowerType'], 'Hidden Power has no type!')
+})

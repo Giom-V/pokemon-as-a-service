@@ -889,8 +889,10 @@ export const Movepool: Movepool = {
     type: 'Steel',
     flavor: 'The user starts shedding pieces in an attempt to go faster. Its speed sharply rises.',
     aoe: 'Self', zMoveFx: 'ResetStat',
-    // Also loses 100km, but weight isn't factored here.
-    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 2),
+    onAfterMove: (inp) => {
+      inp.caster.weight -= 100 /* Lose 100 kg */
+      return BUFF_STAT(inp.caster, inp, 'speed', 2)
+    },
   },
   Avalanche: {
     name: 'Avalanche', type: 'Ice',
@@ -3867,7 +3869,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onGetType: (caster, __, move) => {
       if (!caster['hiddenPowerType']) {
-        move['hiddenPowerType'] = randomItem([
+        caster['hiddenPowerType'] = randomItem([
           'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
           'Psychic', 'Dark', 'Dragon', 'Steel', 'Water', 'Grass', 'Ice', 'Electric',
           'Ground', 'Rock'
