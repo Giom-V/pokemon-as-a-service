@@ -9,6 +9,7 @@ import { ElementRef } from '@angular/core';
 import { ITEMS, BerryId, FertilizerId, ItemId } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
+import { Badge } from '../../../../../shared/src/badge3';
 
 interface Plot {
   berry?: BerryId
@@ -345,7 +346,7 @@ export class PageFarmComponent implements OnInit, OnDestroy {
           weed,
           weedLabel: weed ? weed.map(w => ITEMS[w]?.label) : [],
           pkmn: species,
-          pkmnLabel: species ? species.map(s => get(s)?.species) : [],
+          pkmnLabel: species ? species.map(s => new Badge(s).toLabel()) : [],
           yield: bYield,
         }
         console.debug('HarvestRes -- All', this.harvestRes)
