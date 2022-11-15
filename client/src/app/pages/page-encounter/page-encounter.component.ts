@@ -16,6 +16,7 @@ import { Badge } from '../../../../../shared/src/badge3';
 import { FriendSafariMap, FriendSafariTypes } from '../../../../../shared/src/friend-safari';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 import { MatTabChangeEvent } from '@angular/material/tabs';
+import { FriendSafariComponent } from 'src/app/ui/friendsafari/friendsafari.component';
 
 interface Catch {
   html: string
@@ -43,6 +44,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('dkeystone') dialogKeystone: ElementRef
   @ViewChild('dzygarde') dialogZygarde: ElementRef
   @ViewChild('tutorial') tutorial: ElementRef
+  @ViewChild('fs') friendSafariSelector: FriendSafariComponent
   user?: Users.Doc
   balls: PokeballId[] = []
   _events?: string
@@ -55,7 +57,6 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   shouldRefreshUser = true
   catch?: Catch
   unownHint?: string
-  friendSafari: Record<string, boolean> = {}
   dialogs: Record<string, ElementRef> = {}
   exec = {
     throw: false,
@@ -153,7 +154,6 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     this.locations.getSeason()
       .then(s => this._season = s)
     this.getUnownHint().then(f => this.unownHint = f)
-    Object.keys(FriendSafariMap).forEach(x => this.friendSafari[x] = false)
     
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
@@ -211,10 +211,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
           pokeball: this.selected,
           duplicates: this.duplicates,
           lure: this.selectedLure,
-          friendSafari: Object.entries(this.friendSafari)
-            .filter(([key, value]) => value)
-            .map(([key, value]) => key)
-            .join(''),
+          friendSafari: this.friendSafariSelector.zones,
         })
         const badge = Badge.fromLegacy(res.data.selectedPokemon)
         this.catch = res.data
@@ -261,18 +258,6 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       'Hidden Grotto': 'colressmchn' as LureId,
     }[event.tab.textLabel] || undefined
     console.debug(`Move to ${this.selectedLure}`)
-  }
-
-  friendSafariLabels(char: string) {
-    return FriendSafariMap[char].map(x => Badge.fromLegacy(x).toLabel()).join(', ')
-  }
-
-  friendSafariPkmn(char: string) {
-    return FriendSafariMap[char].map(x => Badge.fromLegacy(x).toString())
-  }
-
-  friendSafariClass(char: string) {
-    return FriendSafariTypes[char].toLowerCase()
   }
 
   toastUnown() {

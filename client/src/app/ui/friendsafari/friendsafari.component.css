@@ -1,0 +1,31 @@
+div.safaribox {
+  width: 160px;
+  height: 108px;
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding-top: 4px;
+  border: dashed 1px white;
+  cursor: pointer;
+}
+
+div.safaribox sprite-pokemon {
+  filter: grayscale(75%);
+}
+
+div.safaribox.selected {
+  border-width: 2px;
+  border-style: solid;
+  padding-top: 3px;
+  height: 106px;
+  margin-right: 6px;
+}
+
+div.safaribox.selected sprite-pokemon {
+  filter: grayscale(0%);
+}
+
+.center {
+  display: block;
+  text-align: center;
+}

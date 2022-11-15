@@ -1,0 +1,7 @@
+<div *ngFor="let safari of safari?.split('')" class="safaribox {{friendSafariClass(safari)}}" (click)="handleClick(safari)">
+  <br>
+  <sprite-pokemon *ngFor="let badge of friendSafariPkmn(safari)" badge="{{badge}}"></sprite-pokemon>
+  <br><br>
+  <strong class="center">{{safari}}</strong>
+  <br>
+</div>
