@@ -10,6 +10,16 @@
   </p>
 </collapsible-card>
 
+<collapsible-card *ngIf="gtsLeaderboard.simplePokemonTrades.length">
+  <span title>GTS Leaderboard</span>
+  <small>Top trades made in the last week</small>
+  <ul>
+    <li *ngFor="let item of gtsLeaderboard.simplePokemonTrades">
+      {{item}}
+    </li>
+  </ul>
+</collapsible-card>
+
 <collapsible-card *ngIf="myListings.length > 0">
   <span title>My Open Trades</span>
   <div *ngFor="let listing of myListings">
@@ -49,7 +59,7 @@
   <br>
   Select the Pokémon you want in return.<br>
 
-  <pokemon-datalist filter="base" [(ngModel)]="search.id" name="_" ngDefaultControl></pokemon-datalist>
+  <pokemon-datalist filter="simple" [(ngModel)]="search.id" name="_" ngDefaultControl></pokemon-datalist>
   <input placeholder="Optional form" type="search" list="formlist"
     name="_" ngDefaultControl
     [(ngModel)]="search.form" />
@@ -59,7 +69,7 @@
   <input placeholder="Optional gender" type="search" list="genderlist"
     name="_" ngDefaultControl
     [(ngModel)]="search.gender" />
-  <mat-slide-toggle [(ngModel)]="search.shiny" name="_" ngDefaultControl>
+  <mat-slide-toggle class="shiny" [(ngModel)]="search.shiny" name="_" ngDefaultControl>
     Shiny
   </mat-slide-toggle>
 
@@ -75,6 +85,7 @@
     <option value="1">var1</option>
     <option value="2">var2</option>
     <option value="3">var3</option>
+    <option value="4">var4</option>
   </datalist>
 
   <datalist id="genderlist">
@@ -112,18 +123,23 @@
   <mat-slide-toggle [(ngModel)]="filter.seekingYouHave" (change)="refilter()">
     Seeking Pkmn you have
   </mat-slide-toggle>
+  <br>
   <mat-slide-toggle [(ngModel)]="filter.seekingDuplicates" (change)="refilter()">
     Seeking Pkmn you have many of
   </mat-slide-toggle>
+  <br>
   <mat-slide-toggle [(ngModel)]="filter.offeringNoHave" (change)="refilter()">
     Offering Pkmn you don't have
   </mat-slide-toggle>
+  <br>
   <mat-slide-toggle [(ngModel)]="filter.holdingItem" (change)="refilter()">
     Holding an item
   </mat-slide-toggle>
+  <br>
   <mat-slide-toggle [(ngModel)]="filter.tradeEvo" (change)="refilter()">
     Evolves via trade
   </mat-slide-toggle>
+  <br>
   <mat-slide-toggle [(ngModel)]="filter.itemYouHave" (change)="refilter()">
     Seeking item you have
   </mat-slide-toggle>
@@ -141,20 +157,27 @@
       <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>
       <br>
       Offering <strong>{{listing.species}}</strong>
-      <br>
+      <span *ngIf="listing.heldItem">
+        Holding
+        <strong class="lookingforitem" (click)="displayBagCount(listing.heldItem)">
+          {{listing.heldItemLabel}}
+        </strong>
+      </span>
+      <br><br>
       Seeking <strong>{{listing.lookingFor}}</strong>
+      <span *ngIf="listing.lookingForItem">
+        Seeking a
+        <strong class="lookingforitem" (click)="displayBagCount(listing.lookingForItem)">
+          {{listing.lookingForItemLabel}}
+        </strong>
+        from you.
+      </span>
       <br>
       <div class="noteworthy" *ngIf="listing.noteworthy">
         <button mat-icon-button (click)="alert(listing.noteworthy)">
           <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media" />
         </button>
       </div>
-      <p *ngIf="listing.heldItem">
-        Holding <strong>{{listing.heldItemLabel}}</strong>
-      </p>
-      <p *ngIf="listing.lookingForItem">
-        Seeking a <strong>{{listing.lookingForItemLabel}}</strong> from you.
-      </p>
       <button mat-button raised (click)="inquireListing(listing)">
         Trade
       </button>

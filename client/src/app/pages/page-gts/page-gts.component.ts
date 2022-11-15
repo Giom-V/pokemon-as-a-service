@@ -9,6 +9,7 @@ import { BadgeId, PokemonForm, pokemonForms, PokemonGender, PokemonId } from '..
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { User } from 'firebase/auth';
 import { GtsTradeComponent } from 'src/app/ui/gts-trade/gts-trade.component';
+import { TeamsBadge } from '../../../../../shared/src/badge2';
 
 interface GtsEntry {
   heldItem: ItemId
@@ -76,7 +77,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
     tradeEvo: false,
     seekingDuplicates: false,
     offeringNoHave: false,
-    seekingYouHave: false,
+    seekingYouHave: true,
     itemYouHave: false,
   }
   exec = {
@@ -84,6 +85,9 @@ export class PageGtsComponent implements OnInit, OnDestroy {
     cancel: false,
     postListing: false,
     loadListings: false,
+  }
+  gtsLeaderboard = {
+    simplePokemonTrades: [],
   }
   firebaseListener: any
 
@@ -107,6 +111,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
         this.userItems = user.items
       }
     })
+    this.fetchGtsLeaderboard() // Async
   }
 
   ngOnDestroy() {
@@ -264,47 +269,71 @@ export class PageGtsComponent implements OnInit, OnDestroy {
     window.alert(`This Pokémon will evolve into ${txt} when you receive it.`) // Hacky
   }
 
+  async fetchGtsLeaderboard() {
+    try {
+      const dbData = await this.firebase.dbGet(['gts', 'leaderboard'])
+      const simples = dbData.simplePokemonTrades
+      console.log('simples', simples)
+      const sortedSimples = Object.entries(simples)
+        .sort((a, b) => (b[1] as number) - (a[1] as number))
+      this.gtsLeaderboard.simplePokemonTrades = [...sortedSimples]
+        .map(entry => entry[0])
+        .map(bid => new TeamsBadge(bid).toLabel())
+        .filter(x => x) // Needs to be valid
+        .slice(0, 5)
+    } catch (e) {
+      console.error('Cannot fetch GTS leaderboard', e)
+    }
+  }
+
+  displayBagCount(item: ItemId) {
+    alert(`You have ${this.userItems[item]} ${item}`)
+  }
+
   refilter() {
     const pkmn = inflate(this.userPokemon)
-    this.filterListings = this.publicListings.filter(listing => {
-      const seekingMatch = Badge.match(listing.lookingForId, pkmn, MATCH_GTS)
-      const offerMatch = Badge.match(listing.speciesId, pkmn, MATCH_GTS)
-      if (!!this.filter.offers &&
-          !listing.species.toLowerCase().includes(this.filter.offers.toLowerCase())) {
-        return false
-      }
-      if (!!this.filter.seeking &&
-          !listing.lookingFor.toLowerCase().includes(this.filter.seeking.toLowerCase())) {
-        return false
-      }
-      if (!!this.filter.regex) {
-        const filterString = `Offering ${listing.species} Seeking ` +
-          `${listing.lookingFor} Holding ${listing.heldItemLabel} ` +
-          `Seeking ${listing.lookingForItemLabel} from you!`
-        const regex = new RegExp(this.filter.regex)
-        if (!regex.test(filterString)) {
+    // Give time for UI animtaion to happen
+    window.requestAnimationFrame(() => {
+      this.filterListings = this.publicListings.filter(listing => {
+        const seekingMatch = Badge.match(listing.lookingForId, pkmn, MATCH_GTS)
+        const offerMatch = Badge.match(listing.speciesId, pkmn, MATCH_GTS)
+        if (!!this.filter.offers &&
+            !listing.species.toLowerCase().includes(this.filter.offers.toLowerCase())) {
           return false
         }
-      }
-      if (this.filter.seekingYouHave && !seekingMatch.match) {
-        return false
-      }
-      if (this.filter.seekingDuplicates && seekingMatch.count < 2) {
-        return false
-      }
-      if (this.filter.offeringNoHave && offerMatch.count > 0) {
-        return false
-      }
-      if (this.filter.holdingItem && !listing.heldItem) {
-        return false
-      }
-      if (this.filter.tradeEvo && !listing.noteworthy) {
-        return false
-      }
-      if (this.filter.itemYouHave && (!listing.lookingForItem || !this.userItems[listing.lookingForItem] || this.userItems[listing.lookingForItem] === 0)) {
-        return false
-      }
-      return true
+        if (!!this.filter.seeking &&
+            !listing.lookingFor.toLowerCase().includes(this.filter.seeking.toLowerCase())) {
+          return false
+        }
+        if (!!this.filter.regex) {
+          const filterString = `Offering ${listing.species} Seeking ` +
+            `${listing.lookingFor} Holding ${listing.heldItemLabel} ` +
+            `Seeking ${listing.lookingForItemLabel} from you!`
+          const regex = new RegExp(this.filter.regex)
+          if (!regex.test(filterString)) {
+            return false
+          }
+        }
+        if (this.filter.seekingYouHave && !seekingMatch.match) {
+          return false
+        }
+        if (this.filter.seekingDuplicates && seekingMatch.count < 2) {
+          return false
+        }
+        if (this.filter.offeringNoHave && offerMatch.count > 0) {
+          return false
+        }
+        if (this.filter.holdingItem && !listing.heldItem) {
+          return false
+        }
+        if (this.filter.tradeEvo && !listing.noteworthy) {
+          return false
+        }
+        if (this.filter.itemYouHave && listing.lookingForItem && (!this.userItems[listing.lookingForItem] || this.userItems[listing.lookingForItem] === 0)) {
+          return false
+        }
+        return true
+      })
     })
   }
 

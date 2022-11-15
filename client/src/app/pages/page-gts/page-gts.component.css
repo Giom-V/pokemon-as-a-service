@@ -101,3 +101,12 @@ mat-card.trade-card {
   width: 24px;
   height: 24px;
 }
+
+.lookingforitem {
+  border-bottom: dotted 1px #999;
+  cursor: pointer;
+}
+
+.shiny {
+  margin-left: 16px;  
+}
