@@ -19,7 +19,11 @@ export class MovedexComponent {
   firebaseListener: any
 
   get zpower() {
-    return zMovePower(this.metadata?.power ?? 0)
+    const zpower = zMovePower(this.metadata?.power ?? 0)
+    if (zpower) {
+      return Math.round(zpower * 100 - 20)
+    }
+    return 0
   }
 
   get zmoveName() {
