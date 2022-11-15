@@ -5,7 +5,18 @@ import { Badge } from '../../../../../shared/src/badge3';
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
-type Filter = 'common' | 'base' | 'evolved'
+/**
+ * A filter will produce a subset of all Pokémon IDs
+ */
+type Filter =
+  /** Only Pokémon who release for a PokéBall (with only a few exceptions). */
+  'common' |
+  /** Every Pokémon ID listed in datastore */
+  'base' |
+  /** Only fully-evolved Pokémon */
+  'evolved' |
+  /** Only Pokémon with base IDs */
+  'simple'
 
 interface Listener {
   id: PokemonId
@@ -43,6 +54,9 @@ export class PokemonDatalistComponent implements OnInit {
       }
       if (this.filter === 'evolved') {
         return allEntries.filter(x => x[1].rarity === undefined && x[1].levelTo === undefined && x[1].evolveTo === undefined)
+      }
+      if (this.filter === 'simple') {
+        return allEntries.filter(x => x[0].length === 8) // potw-XXX
       }
       return allEntries
     })()
