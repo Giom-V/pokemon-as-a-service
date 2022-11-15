@@ -299,28 +299,22 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       const simpleSelection = badge.toSimple()
       if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE && !holdItem) {
         const itemSelect = HOLD_ITEMS_5[simpleSelection]
-        if (Array.isArray(itemSelect)) {
+        if (itemSelect) {
           holdItem = Utils.randomItem(itemSelect)
-        } else {
-          holdItem = itemSelect!
         }
       }
       // 15% chance to get a hold item
       if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON && !holdItem) {
         const itemSelect = HOLD_ITEMS_15[simpleSelection]
-        if (Array.isArray(itemSelect)) {
+        if (itemSelect) {
           holdItem = Utils.randomItem(itemSelect)
-        } else {
-          holdItem = itemSelect!
         }
       }
       // 50% chance to get a hold item
       if (HOLD_ITEMS_50[simpleSelection] && Math.random() < ITEM_RATE_COMMON && !holdItem) {
         const itemSelect = HOLD_ITEMS_50[simpleSelection]
-        if (Array.isArray(itemSelect)) {
+        if (itemSelect) {
           holdItem = Utils.randomItem(itemSelect)
-        } else {
-          holdItem = itemSelect!
         }
       }
 
