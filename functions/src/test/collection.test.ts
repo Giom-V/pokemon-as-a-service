@@ -78,6 +78,7 @@ test('Duplicate behavior - Common', t => {
     pokemon: {
       [Pokemon(I.Caterpie)]: 1,
       [Pokemon(I.Weedle)]: 1,
+      [Pokemon(I.Meowth)]: 1,
       [Pokemon(I.Snorunt)]: 1,
       [Pokemon(I.Snorunt, {gender: 'male'})]: 1,
       [Pokemon(I.Rattata, {shiny: true})]: 1,
@@ -100,6 +101,7 @@ test('Duplicate behavior - Common', t => {
 
   const availableList = deduplicate(encounter, userDoc.pokemon, false)
   t.false(availableList.includes('potw-010'), 'Simple Pokemon should be considered duplicate')
+  t.false(availableList.includes('potw-052'), 'Can only catch one Meowth (base form)')
   t.true(availableList.includes('potw-361'), 'Genders are considered duplicates')
   t.true(availableList.includes('potw-019'), 'Shinies are considered duplicates')
   t.true(availableList.includes('potw-021'), 'Forms are considered duplicates')
