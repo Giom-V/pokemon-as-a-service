@@ -56,11 +56,19 @@ const potwIntroducedGen7 = [
   'Cross Chop', 'Low Kick', 'Grass Knot', 'Heat Crash', 'Heavy Slam',
 ]
 
+// Sans Move Tutor 6 moves
+const introducedGen8 = []
+
+// Moves added to PotW starting with 2.8.x
+const potwIntroducedGen8 = []
+
 const var5 = [
   ...introducedGen6,
   ...introducedGen7,
   ...hiddenMoves,
   ...potwIntroducedGen7,
+  ...introducedGen8,
+  ...potwIntroducedGen8,
 ]
 
 function addMove(move) {
@@ -150,6 +158,9 @@ if (process.argv[2]) {
       }
       if (process.argv[4] === 'special') {
         if (Movepool[move].attackKey !== 'spAttack') continue
+      }
+      if (process.argv[4] === 'mixed') {
+        if (!Movepool[move].power) continue
       }
       if (process.argv[4] === 'tutor3' || process.argv[4] === 'var3') {
         if (!validMoveTutors3.includes(move)) continue

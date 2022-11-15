@@ -5,17 +5,15 @@ import { weeklyId } from '../../shared/src/weekly';
 export const GROUP_BADGE_ID = weeklyId
 
 export const MAIL_BADGES = {
-  'potw-216': 'Teddiursa',
-  'potw-217': 'Ursaring',
-  'potw-218': 'Slugma',
   'potw-219': 'Magcargo',
   'potw-220': 'Swinub',
   'potw-221': 'Piloswine',
+  'potw-222': 'Corsola',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Psyshock',
-  tr: 'tr-String Shot',
+  tm: 'tm-Freeze-Dry',
+  tr: 'tr-Protect',
 }
 
 export const adminIds = [
@@ -32,7 +30,7 @@ export const shinyRate = (type: EncounterType, hiddenItemsFound: string[]) => {
   const rateMap: {[t in EncounterType]: number} = {
     throw: 1024,
     daycare: 512,
-    masuda: 200, // Public daycare, like Masuda method.
+    masuda: 256, // Public daycare, like Masuda method.
     dowsing: 256,
     farm: 512,
   }
