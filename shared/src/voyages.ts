@@ -285,58 +285,58 @@ export const Voyages = {
       }]
     }
   }),
-  // GRAND_UNDERGROUND: assert<Voyage>({
-  //   label: 'Grand Underground',
-  //   description: 'A vast series of tunnels underneath the Sinnoh region.',
-  //   typePrimary: 'Ground', typeSecondary: ['Normal', 'Fire'], scoreStat: 'attack',
-  //   buckets: [0, 202, 412, 615],
-  //   items: [
-  //     ['thickclub', 'tumblestone', 'ironchunk', 'blacktumblestone', 'skytumblestone', 'crunchysalt'],
-  //     ['thickclub', 'tumblestone', 'blacktumblestone', 'skytumblestone', 'ironchunk', 'skullfossil', 'armorfossil', 'crunchysalt'],
-  //     ['thickclub', 'blacktumblestone', 'skytumblestone', 'ironchunk', 'skullfossil', 'armorfossil'],
-  //     ['thickclub', 'tumblestone', 'blacktumblestone', 'skytumblestone', 'ironchunk', 'skullfossil', 'armorfossil', 'groundgem', 'normalgem', 'firegem'],
-  //   ],
-  //   rareitems: [
-  //     ['skullfossil', 'rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard' */],
-  //     ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard' */],
-  //     ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard' */],
-  //     ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', /* 'mysteriousshard', */ 'earthplate', 'flameplate'],
-  //   ],
-  //   pokemon: [
-  //     [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur, P.Patrat],
-  //     [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur, P.Patrat],
-  //     [P.Diglett, P.Zigzagoon, P.Teddiursa, P.Nosepass, P.Onix, P.Patrat],
-  //     [P.Diglett, P.Furret, P.Rhyhorn, P.Diggersby, P.Loudred, P.Watchog],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Sandile],
-  //     'Diamond Dust': [P.Swinub],
-  //     Fog: [P.Baltoy],
-  //     'Heat Wave': [P.Slugma],
-  //     Rain: [P.Wooper],
-  //     Snow: [P.Swinub],
-  //     Sunny: [P.Litleo],
-  //     Sandstorm: [P.Nincada],
-  //     Thunderstorm: [P.Helioptile],
-  //     Windy: [P.Spearow],
-  //   },
-  //   bosses: [
-  //     [P.Dugtrio, P.Torkoal, P.Cinccino],
-  //     [P.Regigigas, P.Reshiram, P.Zekrom, P.Kyurem],
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: requireItem('tm-Dig'),
-  //       msg: 'Have a way to teach Pokémon to dig holes.'
-  //     }, {
-  //       completed: requireMove('Dig', 1),
-  //       msg: 'Have a Pokémon who create holes underground.'
-  //     }, {
-  //       completed: requirePotw(P.Regigigas),
-  //       msg: 'Catch a Pokémon who is the titan of titans.'
-  //     }]
-  //   }
-  // }),
+  GRAND_UNDERGROUND: assert<Voyage>({
+    label: 'Grand Underground',
+    description: 'A vast series of tunnels underneath the Sinnoh region.',
+    typePrimary: 'Ground', typeSecondary: ['Normal', 'Fire'], scoreStat: 'attack',
+    buckets: [0, 202, 412, 615],
+    items: [
+      ['thickclub', 'tumblestone', 'ironchunk', 'blacktumblestone', 'skytumblestone', 'crunchysalt'],
+      ['thickclub', 'tumblestone', 'blacktumblestone', 'skytumblestone', 'ironchunk', 'skullfossil', 'armorfossil', 'crunchysalt'],
+      ['thickclub', 'blacktumblestone', 'skytumblestone', 'ironchunk', 'skullfossil', 'armorfossil'],
+      ['thickclub', 'tumblestone', 'blacktumblestone', 'skytumblestone', 'ironchunk', 'skullfossil', 'armorfossil', 'groundgem', 'normalgem', 'firegem'],
+    ],
+    rareitems: [
+      ['skullfossil', 'rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'starpiece', /* 'mysteriousshard' */],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'starpiece', /* 'mysteriousshard' */],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'rarebone', /* 'mysteriousshard' */],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'cometshard', /* 'mysteriousshard', */ 'earthplate', 'flameplate'],
+    ],
+    pokemon: [
+      [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur, P.Patrat],
+      [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur, P.Patrat],
+      [P.Diglett, P.Zigzagoon, P.Teddiursa, P.Nosepass, P.Onix, P.Patrat],
+      [P.Diglett, P.Furret, P.Rhyhorn, P.Diggersby, P.Loudred, P.Watchog],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Sandile],
+      'Diamond Dust': [P.Swinub],
+      Fog: [P.Baltoy],
+      'Heat Wave': [P.Slugma],
+      Rain: [P.Wooper],
+      Snow: [P.Swinub],
+      Sunny: [P.Litleo],
+      Sandstorm: [P.Nincada],
+      Thunderstorm: [P.Helioptile],
+      Windy: [P.Spearow],
+    },
+    bosses: [
+      [P.Dugtrio, P.Torkoal, P.Cinccino],
+      [P.Regigigas, P.Reshiram, P.Zekrom, P.Kyurem],
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Dig'),
+        msg: 'Have a way to teach Pokémon to dig holes.'
+      }, {
+        completed: requireMove('Dig', 1),
+        msg: 'Have a Pokémon who create holes underground.'
+      }, {
+        completed: requirePotw(P.Regigigas),
+        msg: 'Catch a Pokémon who is the titan of titans.'
+      }]
+    }
+  }),
   IRON_MINES: assert<Voyage>({
     label: 'Iron Mines',
     description: 'You find yourself in mines. Carts of ore sit all around.',
