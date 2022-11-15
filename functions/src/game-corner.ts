@@ -57,6 +57,7 @@ const lotteryPrizesMap: {[matches: number]: ItemId[]} = {
     'dragonscale',
     'upgrade',
     'rarecandy',
+    'strangesouvenir',
   ],
   6: [
     // 'strangesouvenir',

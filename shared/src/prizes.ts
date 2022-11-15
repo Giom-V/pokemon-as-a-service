@@ -49,7 +49,7 @@ export const TYPE_ELEMENTAL_BERRY: ItemId[] = [
 
 export const TYPE_PINCH_BERRY: ItemId[] = [
   'liechi', 'ganlon', 'salac', 'petaya', 'micle', 'cutsap', 'jaboca', 'rowap',
-  'starf', 'lansat',
+  'starf', 'lansat', 'apicot',
 ]
 
 export const TYPE_TREASURE_BERRY: ItemId[] = [
