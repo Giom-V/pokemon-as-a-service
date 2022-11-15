@@ -1268,6 +1268,17 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => false,
   },
+  'tr-Double Team': {
+    filter: [B2.Potw(P.Wishiwashi, {form: 'school'})],
+    pokemon: {
+      [B2.Potw(P.Wishiwashi, {form: 'school'})]: {
+        badge: P.Wishiwashi,
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
   griseousorb: {
     filter: [
       B2.Potw(P.Giratina),

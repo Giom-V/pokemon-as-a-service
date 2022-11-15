@@ -2473,7 +2473,7 @@ const ITEMS_TRS = {
     buy: 0, sell: 7,
   }),
   [TX('tr', 'Double Team')]: genTr(99, 'Double Team', {
-    buy: 0, sell: 7,
+    buy: 0, sell: 7, functional: true,
   }),/*
   // Gen 8 moves
   [TX('tr', 'Life Dew')]: genTr(99, 'Life Dew',{
@@ -2744,6 +2744,11 @@ const ITEMS_KEY = {
     label: 'Item Finder', category: 'key',
     description: 'A tool that detects metal hidden just below the ground.',
     buy: 0, sell: 0, isSouvenirContainer: true,
+  }),
+  adrenalineorb: assert<Lure>({
+    label: 'Adrenaline Orb', category: 'key',
+    description: 'A orb that pesters wild Pokémon. It might attract curious ones who want to investigate.',
+    buy: 0, sell: 0, isLure: true,
   }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
