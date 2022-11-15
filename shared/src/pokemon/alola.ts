@@ -1761,7 +1761,7 @@ export const alolaBuilder = {
     moveTMs: [
     ],
     // novelMoves: [[],
-    //   ['Thunder Punch']  
+    //   ['Thunder Punch']
     // ],
   }),
 }

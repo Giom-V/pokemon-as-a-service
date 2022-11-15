@@ -59,6 +59,7 @@ export interface PokemonDocBuilder {
   /**
    * List of forms this Pokémon can have. Used to determine form when
    * breeding. They also appear in the Pokédex.
+   * @deprecated We need to fix this.
    */
   forms?: PokemonForm[]
   /**

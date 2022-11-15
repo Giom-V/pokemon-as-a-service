@@ -1280,6 +1280,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Mega Drain', 'Protect'],
+      ['Poison Tail', 'Acid Armor'],
     ],
   }),
   'potw-705': ensurePkmnBuilder({
@@ -1299,6 +1300,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Muddy Water', 'Protect'],
+      ['Poison Tail', 'Acid Armor'],
     ],
   }),
   'potw-706': ensurePkmnBuilder({
@@ -1319,6 +1321,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Muddy Water', 'Rain Dance'],
+      ['Power Whip', 'Poison Tail', 'Acid Armor'],
     ],
   }),
   'potw-707': ensurePkmnBuilder({
