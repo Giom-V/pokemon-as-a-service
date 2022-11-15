@@ -1139,7 +1139,7 @@ export const alolaBuilder = {
   }),
   'potw-772': ensurePkmnBuilder({
     species: 'Type: Null', type1: 'Normal', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 120.5, eggCycles: -1,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 120.5, eggCycles: -1, release: 'ultraball',
     evolveTo: ['potw-773'],
     pokedex: `The heavy control mask it wears suppresses its intrinsic capabilities. This Pokémon has some hidden special power.`,
     hp: 95, attack: 95, defense: 95, spAttack: 95, spDefense: 95, speed: 59,
@@ -1154,7 +1154,7 @@ export const alolaBuilder = {
   }),
   'potw-773': ensurePkmnBuilder({
     species: 'Silvally', type1: 'Normal', // Types get modified in battle with 'X Memory'
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 100.5, eggCycles: -1,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 100.5, eggCycles: -1, release: 'ultraball',
     pokedex: `Its trust in its partner is what awakens it. This Pokémon is capable of changing its type, a flexibility that is well displayed in battle.`,
     hp: 95, attack: 95, defense: 95, spAttack: 95, spDefense: 95, speed: 95,
     move: ['Multi-Attack'],
