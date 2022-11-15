@@ -80,7 +80,8 @@ import { BattleRaidComponent } from './ui/battle-raid/battle-raid.component';
 import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
-import { GtsTradeComponent } from './ui/gts-trade/gts-trade.component'
+import { GtsTradeComponent } from './ui/gts-trade/gts-trade.component';
+import { FriendSafariComponent } from './ui/friendsafari/friendsafari.component'
 
 @NgModule({
   declarations: [
@@ -142,6 +143,7 @@ import { GtsTradeComponent } from './ui/gts-trade/gts-trade.component'
     BattleRaidComponent,
     PageVoyageComponent,
     GtsTradeComponent,
+    FriendSafariComponent,
   ],
   imports: [
     BrowserModule,

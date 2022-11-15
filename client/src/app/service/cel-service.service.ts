@@ -97,6 +97,7 @@ export class CelServiceService {
         tags: `[${tags.map(t => `"${t}", `).join('')}]`,
         ball: `"${badge.personality.pokeball}"`,
         location: `"${badge.personality.location}"`,
+        weight: `${pkmn.weight}`,
         egg: Array.isArray(pkmn.eggGroup) ?
           `[${pkmn.eggGroup.map(m => `"${m}", `).join('')}]` :
           `["${pkmn.eggGroup}"]`,

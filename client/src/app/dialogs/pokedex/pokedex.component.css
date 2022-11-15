@@ -12,6 +12,13 @@ div[secondary] {
   font-size: x-small;
 }
 
+.main-sprite {
+  float:right;
+  margin-top: -64px;
+  margin-right: 30px;
+  width: 60px;
+}
+
 .moveset-tab {
   height: 30vh; /* Makes sense only for desktop, not mobile */
   overflow-y: auto;
@@ -27,8 +34,22 @@ div[secondary] {
   margin-left: 8px;
   border-left: solid 1px #999;
   padding-left: 8px;
+  padding-right: 4px;
   opacity: 90%;
   background-color: rgba(0, 0, 0, 0.15);
+}
+
+.weight {
+  width: 5em;
+  display: inline-block;
+  margin-left: 8px;
+  border-left: solid 1px #999;
+  padding-left: 8px;
+  padding-right: 4px;
+  opacity: 90%;
+  background-color: rgba(0, 0, 0, 0.15);
+  cursor: help;
+  border-bottom: dotted 1px #999;
 }
 
 table.nav {
@@ -49,6 +70,10 @@ td.min {
 
 td.min div {
   display: inline-block;
+}
+
+td.padding-left {
+  padding-left: 32px;
 }
 
 .small {
