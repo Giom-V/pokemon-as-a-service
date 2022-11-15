@@ -1,4 +1,5 @@
 import { Type, PokemonDoc } from "../../../shared/src/pokemon/types"
+import { TargetingLogic, MoveLogic } from "./natures"
 import { WeatherEvent } from "./weather"
 import { TerrainType } from "../../../shared/src/locations-list"
 import { getCondition, ZMoveStatus } from "./movepool"
@@ -31,6 +32,8 @@ export interface Pokemon extends PokemonDoc {
     lastMove?: MoveId
   }
   statBuffs: Record<Stat, number>
+  targetingLogic?: TargetingLogic,
+  moveLogic?: MoveLogic,
 }
 
 export const statBuff = (counter: number) => {

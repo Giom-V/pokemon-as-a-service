@@ -498,6 +498,15 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
       }
       return dynamicTarget
     }
+    if (caster.targetingLogic) {
+      const dynamicTarget = caster.targetingLogic(caster, turnCount, validTargets)
+      if (dynamicTarget === undefined) {
+        // This should not happen.
+        console.warn(`Dynamic target for caster ${caster.species} undefined`)
+        return validTargets[0]
+      }
+      return dynamicTarget
+    }
     return validTargets[0]
   })()
 
@@ -508,6 +517,13 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
       if (logicalMove) {
         // Otherwise use the default move logic
         return logicalMove
+      }
+      if (caster.moveLogic) {
+        const logicalMove = caster.moveLogic(caster, turnCount, inTurnCount)
+        if (logicalMove) {
+          // Otherwise use the default move logic
+          return logicalMove
+        }
       }
     }
 
