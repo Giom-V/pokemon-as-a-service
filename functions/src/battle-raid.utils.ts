@@ -1,6 +1,7 @@
 import { Badge } from "../../shared/src/badge3"
 import { DbRaid, Users } from './db-types'
-import { Move, Pokemon } from "./battle/types"
+import { Pokemon } from "./battle/types"
+import { TargetSelection, MoveSelection } from "./battle/natures"
 import { randomItem } from "./utils"
 import { Movepool } from "./battle/movepool"
 import { isQuestComplete } from "../../shared/src/quests"
@@ -26,8 +27,11 @@ export const NEARLY_COMPLETED = 4
 export interface RaidBattleSetting extends SharedRaidSetting {
   buff: (opponent: Pokemon) => void
   moves: (self: Pokemon) => number
-  targetingLogic: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
+  targetingLogic: TargetSelection
+  moveLogic: MoveSelection
+  /**
+   * Custom messages to give when the boss drops below a certain percentage at the end of a turn
+   */
   pctLogs: Array<Array<number | string>>
   /**
    * If true, players must manually claim prizes after raid.
@@ -36,9 +40,10 @@ export interface RaidBattleSetting extends SharedRaidSetting {
 }
 
 export const raidBattleSettings: RaidBattleSetting[] = [
-  // 0-Star
+  // 0-Star. Not used.
   {
     ...sharedSettings[0],
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
     buff: () => {},
     moves: () => 1,
     moveLogic: () => undefined,
@@ -59,7 +64,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       opponent.speed *= 2
     },
     moves: () => 2,
-    moveLogic: (_, turn, inTurn) => {
+    moveLogic: (_, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         const prob = Math.random()
         if (prob < 0.5) {
@@ -112,7 +117,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 2
     },
-    moveLogic: (_, turn, inTurn) => {
+    moveLogic: (_, __, ___,  turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         const prob = Math.random()
         if (prob < 0.8) {
@@ -165,7 +170,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 2
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
@@ -225,7 +230,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 3
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
@@ -285,7 +290,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 4
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
@@ -346,7 +351,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 5
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
@@ -403,7 +408,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     moves: () => {
       return 2
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0 && Math.random() < 0.5) {
         // 50% odds
         return {...Movepool['Raid Protect']}
@@ -462,7 +467,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 3
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
@@ -526,7 +531,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 2
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
@@ -597,7 +602,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 2
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
@@ -668,7 +673,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       }
       return 2
     },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }

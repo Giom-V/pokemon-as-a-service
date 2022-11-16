@@ -518,12 +518,12 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
         // Otherwise use the default move logic
         return logicalMove
       }
-      if (caster.moveLogic) {
-        const logicalMove = caster.moveLogic(caster, turnCount, inTurnCount)
-        if (logicalMove) {
-          // Otherwise use the default move logic
-          return logicalMove
-        }
+    }
+    if (caster.moveLogic) {
+      const logicalMove = caster.moveLogic(caster, turnCount, inTurnCount)
+      if (logicalMove) {
+        // Otherwise use the default move logic
+        return logicalMove
       }
     }
 
