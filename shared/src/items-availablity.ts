@@ -1269,10 +1269,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tr-Double Team': {
-    filter: [B2.Potw(P.Wishiwashi, {form: 'school'})],
+    filter: [P.Wishiwashi],
     pokemon: {
-      [B2.Potw(P.Wishiwashi, {form: 'school'})]: {
-        badge: P.Wishiwashi,
+      [P.Wishiwashi]: {
+        badge: B2.Potw(P.Wishiwashi, {form: 'school'}),
         changeForm: true,
       }
     },

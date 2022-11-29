@@ -300,8 +300,10 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
   if (data.species === undefined) {
     throw new functions.https.HttpsError('failed-precondition', `data.species is undefined`)
   }
-  const species = data.species.startsWith('potw-') ?
-    Badge.fromLegacy(data.species) : new Badge(data.species)
+  if (data.species.startsWith('potw')) {
+    throw new functions.https.HttpsError('failed-precondition', `Please send PokemonId format--found BadgeId format`)
+  }
+  const species = new Badge(data.species)
 
   const {badge, heartscale, novelMoves} = await db.runTransaction(async (t) => {
     const ref = db.collection('users').doc(uid)
