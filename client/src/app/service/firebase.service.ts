@@ -24,6 +24,53 @@ interface Querying {
 
 const vapidKey = 'BPijse_h4bJXlMuwHQIKE1wmJSR_71HlKUI_-Ii2CK3Hban8_HuJnYHW9QL9-jcBcoDXiVMxGvpjri3I9MU52GY'
 
+const defaultUser: Users.Doc = {
+  items: {
+    pokeball: 10,
+    greatball: 5,
+    ultraball: 3,
+    safariball: 1,
+    lureball: 1,
+    moonball: 1,
+    levelball: 1,
+    heavyball: 1,
+    friendball: 1,
+    loveball: 1,
+    fastball: 1,
+    competitionball: 1,
+    masterball: 0,
+    stardust: 3,
+  },
+  ldap: 'nobody',
+  currentBadges: [],
+  lastPokeball: Date.now(),
+  hiddenItemsFound: [],
+  eggs: [],
+  location: 'US-MTV',
+  settings: {
+    pokeindex: false,
+    union: false,
+    disableRealtime: false,
+    disableSyncTeams: false,
+    theme: 'default',
+    flagAchievementService: false,
+    flagLocation2: false,
+    flagSearch2: false,
+    flagTag: false,
+  },
+  battleStadiumRecord: [0,0,0,0],
+  raidRecord: [0,0,0,0],
+  strikes: 0,
+  moveTutors: 0,
+  eggsLaid: 0,
+  pokemon: {
+    // Basic forms of Bulbasaur, Charmander, Squirtle
+    '1#Yf_4': 1,
+    '4#Yf_4': 1,
+    '7#Yf_4': 1,
+  },
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -98,6 +145,7 @@ export class FirebaseService {
         console.debug(data)
       }
       this.userData = data
+      // this.userData = defaultUser
       this.userSubject.next(this.userData)
       if (data.settings.disableRealtime) {
         console.log('Unsubscribe from realtime updates')
