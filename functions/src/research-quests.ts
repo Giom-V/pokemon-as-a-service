@@ -149,7 +149,7 @@ const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: 
   }
   const availableResearch = fromEntries(Object.entries(ACTIVE_RESEARCH).filter(([, val]) => {
     const rc = user.researchCompleted || 0
-    return rc >= val.level
+    return rc >= val.level && val.active
   }))
   const researchId = (() => {
     while (true) {
