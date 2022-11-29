@@ -28,6 +28,7 @@ import { ITEMS, ItemId } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
 import { F } from '../../shared/src/server-types'
 import { raidBattleSettings } from './battle-raid.utils'
+import { TargetSelection, MoveSelection as MoveSelectionFn } from './battle/natures'
 
 class CriticalHit extends Log {
   crit: boolean
@@ -513,14 +514,14 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
   const move: Move = (() => {
     // Custom move logic for opponents
     if (options?.moveLogic && prefix === 'Opposing') {
-      const logicalMove = options.moveLogic(caster, turnCount, inTurnCount)
+      const logicalMove = options.moveLogic(caster, target, field, turnCount, inTurnCount)
       if (logicalMove) {
         // Otherwise use the default move logic
         return logicalMove
       }
     }
     if (caster.moveLogic) {
-      const logicalMove = caster.moveLogic(caster, turnCount, inTurnCount)
+      const logicalMove = caster.moveLogic(caster, target, field, turnCount, inTurnCount)
       if (logicalMove) {
         // Otherwise use the default move logic
         return logicalMove
@@ -966,8 +967,8 @@ export interface BattleOptions {
   startMsg?: string
   lossMsg?: string
   victoryMsg?: string
-  targetingLogic?: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic?: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
+  targetingLogic?: TargetSelection
+  moveLogic?: MoveSelectionFn
   pctLogs: Array<Array<number | string>>
 }
 
