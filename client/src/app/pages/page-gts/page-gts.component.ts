@@ -89,6 +89,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
   gtsLeaderboard = {
     simplePokemonTrades: [],
   }
+  flagPickerPro = false
   firebaseListener: any
 
   get count() {
@@ -109,6 +110,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
       if (user) {
         this.userPokemon = user.pokemon
         this.userItems = user.items
+        this.flagPickerPro = user.settings.flagPickerPro === true
       }
     })
     this.fetchGtsLeaderboard() // Async
@@ -287,7 +289,8 @@ export class PageGtsComponent implements OnInit, OnDestroy {
   }
 
   displayBagCount(item: ItemId) {
-    alert(`You have ${this.userItems[item]} ${item}`)
+    const {label} = ITEMS[item]
+    alert(`You have ${this.userItems[item] ?? 0} ${label}`)
   }
 
   refilter() {

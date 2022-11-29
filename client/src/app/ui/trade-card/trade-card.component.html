@@ -1,0 +1,35 @@
+<mat-card class="trade-card">
+  <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>
+  <br>
+  Offering <strong>{{listing.species}}</strong>
+  <span *ngIf="flagPickerPro">
+    ({{listing.speciesId}})
+  </span>
+  <span *ngIf="listing.heldItem">
+    Holding
+    <strong class="lookingforitem" (click)="sendDisplayBagCount(listing.heldItem)">
+      {{listing.heldItemLabel}}
+    </strong>
+  </span>
+  <br><br>
+  Seeking <strong>{{listing.lookingFor}}</strong>
+  <span *ngIf="listing.lookingForItem">
+    Seeking a
+    <strong class="lookingforitem" (click)="sendDisplayBagCount(listing.lookingForItem)">
+      {{listing.lookingForItemLabel}}
+    </strong>
+    from you.
+  </span>
+  <br>
+  <div class="noteworthy" *ngIf="listing.noteworthy">
+    <button mat-icon-button (click)="sendAlert(listing.noteworthy)">
+      <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media" />
+    </button>
+  </div>
+  <button *ngIf="activeTrade" mat-button raised (click)="sendInquireListing(listing)">
+    Trade
+  </button>
+  <button *ngIf="cancellable" mat-button raised (click)="sendCancel(listing.id)" [disabled]="exec_cancel">
+    Cancel
+  </button>
+</mat-card>

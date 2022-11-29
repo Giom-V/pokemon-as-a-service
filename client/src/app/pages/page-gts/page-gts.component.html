@@ -26,15 +26,21 @@
     <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>
     <br>
     Offering <strong>{{listing.species}}</strong>
-    <br>
+    <span *ngIf="listing.heldItem">
+      Holding
+      <strong class="lookingforitem" (click)="displayBagCount(listing.heldItem)">
+        {{listing.heldItemLabel}}
+      </strong>
+    </span>
+    <br><br>
     Seeking <strong>{{listing.lookingFor}}</strong>
-    <br>
-    <p *ngIf="listing.heldItem">
-      Holding <strong>{{listing.heldItemLabel}}</strong>
-    </p>
-    <p *ngIf="listing.lookingForItem">
-      Seeking a <strong>{{listing.lookingForItemLabel}}</strong> from you.
-    </p>
+    <span *ngIf="listing.lookingForItem">
+      Seeking a
+      <strong class="lookingforitem" (click)="displayBagCount(listing.lookingForItem)">
+        {{listing.lookingForItemLabel}}
+      </strong>
+      from you.
+    </span>
     <button mat-button raised (click)="cancel(listing.id)" [disabled]="exec.cancel">
       Cancel
     </button>
@@ -153,35 +159,10 @@
 
 <mat-grid-list cols="{{cols}}">
   <mat-grid-tile *ngFor="let listing of filterListings">
-    <mat-card class="trade-card">
-      <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>
-      <br>
-      Offering <strong>{{listing.species}}</strong>
-      <span *ngIf="listing.heldItem">
-        Holding
-        <strong class="lookingforitem" (click)="displayBagCount(listing.heldItem)">
-          {{listing.heldItemLabel}}
-        </strong>
-      </span>
-      <br><br>
-      Seeking <strong>{{listing.lookingFor}}</strong>
-      <span *ngIf="listing.lookingForItem">
-        Seeking a
-        <strong class="lookingforitem" (click)="displayBagCount(listing.lookingForItem)">
-          {{listing.lookingForItemLabel}}
-        </strong>
-        from you.
-      </span>
-      <br>
-      <div class="noteworthy" *ngIf="listing.noteworthy">
-        <button mat-icon-button (click)="alert(listing.noteworthy)">
-          <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media" />
-        </button>
-      </div>
-      <button mat-button raised (click)="inquireListing(listing)">
-        Trade
-      </button>
-    </mat-card>
+    <trade-card [listing]="listing" [flagPickerPro]="flagPickerPro" [active]="true"
+      (inquireListing)="inquireListing($event)" (cancel)="cancel($event)"
+      (makeAlert)="alert($event)" (displayBagCount)="displayBagCount($event)">
+    </trade-card>
   </mat-grid-tile>
 </mat-grid-list>
 
