@@ -707,8 +707,8 @@ export const HOLD_ITEMS =
 "potw-173":["moonstone","leppa","leppa","leppa"],
 "potw-175":["leppa","leppa"],
 "potw-176":["leppa","leppa"],
-"potw-183":["mysticwater"],
-"potw-184":["mysticwater"],
+"potw-183":["mysticwater","azurillfur"],
+"potw-184":["mysticwater","azurillfur"],
 "potw-185":["blacktumblestone","blacktumblestone"],
 "potw-186":["kingsrock"],
 "potw-189":["miracleseed"],
@@ -727,8 +727,8 @@ export const HOLD_ITEMS =
 "potw-211":["poisonbarb"],
 "potw-214":["dazzlinghoney","dazzlinghoney"],
 "potw-215":["quickclaw","razorclaw"],
-"potw-216":["sitrus","dazzlinghoney","oran","dazzlinghoney"],
-"potw-217":["sitrus","dazzlinghoney","oran","dazzlinghoney"],
+"potw-216":["sitrus","dazzlinghoney","oran","dazzlinghoney","teddiursaclaw"],
+"potw-217":["sitrus","dazzlinghoney","oran","dazzlinghoney","teddiursaclaw"],
 "potw-219":["hardstone"],
 "potw-220":["crunchysalt","aspear","crunchysalt"],
 "potw-221":["nevermeltice","crunchysalt","aspear","crunchysalt"],
@@ -1027,4 +1027,5 @@ export const HOLD_ITEMS =
 "potw-648":["starpiece"],
 "potw-710":["miracleseed"],
 "potw-763":["grassyseed"],
-"potw-784":["razorclaw"]}
+"potw-784":["razorclaw"],
+"potw-298":["azurillfur"]}
