@@ -40,9 +40,6 @@ export class DialogItemsComponent implements OnInit, OnDestroy {
     key: 'items',
     label: 'Misc.'
   }, {
-    key: 'balls',
-    label: 'Balls',
-  }, {
     key: 'hold',
     label: 'Hold',
   }, {
@@ -54,9 +51,6 @@ export class DialogItemsComponent implements OnInit, OnDestroy {
   }, {
     key: 'berry',
     label: 'Berries',
-  }, {
-    key: 'fertilizer',
-    label: 'Fertilizer',
   }, {
     key: 'tms',
     label: 'TMs',
@@ -102,19 +96,20 @@ export class DialogItemsComponent implements OnInit, OnDestroy {
 
   filter(text: string) {
     // this.search = text
+    const tl = text.toLowerCase()
     this.filterBag = []
     for (const key of this.bag) {
       const item = ITEMS[key]
       if (!item) {
         continue
       }
-      if (text === 'battle' && item.battle) {
+      if (tl === 'battle' && item.battle) {
         this.filterBag.push(key)
         continue // Bail
-      } else if (text === 'daycare' && item.daycare) {
+      } else if (tl === 'daycare' && item.daycare) {
         this.filterBag.push(key)
         continue // Bail
-      } else if (text === 'berry') {
+      } else if (tl === 'berry') {
         if ('yield' in item) {
           // Include objects that are a berry
           // Do not include items like 'Berry Pouch'
@@ -123,9 +118,9 @@ export class DialogItemsComponent implements OnInit, OnDestroy {
         }
         continue // Bail
       } else {
-        if (key.toLowerCase().includes(text) ||
-            (item.category?.toLowerCase()?.includes(text)) ||
-            item.label?.toLowerCase()?.includes(text)) {
+        if (key.toLowerCase().includes(tl) ||
+            (item.category?.toLowerCase()?.includes(tl)) ||
+            item.label?.toLowerCase()?.includes(tl)) {
           this.filterBag.push(key)
           continue
         }

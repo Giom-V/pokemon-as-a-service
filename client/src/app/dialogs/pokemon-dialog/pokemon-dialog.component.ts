@@ -11,6 +11,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { AfterViewInit } from '@angular/core';
 import { CelServiceService } from 'src/app/service/cel-service.service';
 import { CelDialogComponent } from '../cel-dialog/cel-dialog.component';
+import { get } from '../../../../../shared/src/pokemon';
 
 interface SelectionInternal {
   species: PokemonId
@@ -20,6 +21,28 @@ interface SelectionInternal {
 type Event = 'CLOSE'
 
 type Predicate = (pkmn: PokemonId) => boolean
+
+/**
+ * Resets and initializes hover fields
+ * @returns Empty Hover object
+ */
+function getHover() {
+  return {
+    name: '',
+    img: '',
+    type: '',
+    hp: '0',
+    attack: '0',
+    defense: '0',
+    spAttack: '0',
+    spDefense: '0',
+    speed: '0',
+    moves: '',
+    key: '',
+    ball: 'pokeball',
+    location: 'US-MTV',
+  }
+}
 
 @Component({
   selector: 'pokemon-dialog',
@@ -37,16 +60,8 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   filteredEntries: [PokemonId, number][] = []
   filterPageBadges: [PokemonId, number][] = []
   /* Hover */
-  hoverName: string = ''
-  hoverImg: string = ''
-  hoverType: string = ''
-  hoverHp: string = '0'
-  hoverAttack: string = '0'
-  hoverDefense: string = '0'
-  hoverSpAttack: string = '0'
-  hoverSpDefense: string = '0'
-  hoverSpeed: string = '0'
-  hoverMoves: string = ''
+  hoverSelect = getHover()
+  flagPickerPro = false
   filter: string = ''
   _selection: SelectionInternal[] = []
   readonly selection: Subject<PokemonId[]> = new Subject()
@@ -89,6 +104,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.useCel = user.settings.flagSearch2
+        this.flagPickerPro = user.settings.flagPickerPro === true
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
         this.usePredicate(() => true)
         if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
@@ -118,29 +134,25 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   hover(id: string) {
     const badge = new Badge(id)
     const pokemon = Pkmn.get(badge.toLegacyString())!
-    this.hoverName = badge.toLabel()!
-    this.hoverImg = Sprite.pkmn(badge.toSprite())
-    this.hoverType = `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`
-    this.hoverHp = pokemon.hp.toString()
-    this.hoverAttack = pokemon.attack.toString()
-    this.hoverDefense = pokemon.defense.toString()
-    this.hoverSpAttack = pokemon.spAttack.toString()
-    this.hoverSpDefense = pokemon.spDefense.toString()
-    this.hoverSpeed = pokemon.speed.toString()
-    this.hoverMoves = [...pokemon.move].join('\n-')
+    this.hoverSelect = {
+      name: badge.toLabel()!,
+      img: Sprite.pkmn(badge.toSprite()),
+      type: `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`,
+      hp: pokemon.hp.toString(),
+      attack: pokemon.attack.toString(),
+      defense: pokemon.defense.toString(),
+      spAttack: pokemon.spAttack.toString(),
+      spDefense: pokemon.spDefense.toString(),
+      speed: pokemon.speed.toString(),
+      moves: [...pokemon.move].join('\n- '),
+      key: id,
+      ball: badge.personality.pokeball,
+      location: badge.personality.location,
+    }
   }
 
   unhover() {
-    this.hoverImg = ''
-    this.hoverName = ''
-    this.hoverType = ''
-    this.hoverHp = '0'
-    this.hoverAttack = '0'
-    this.hoverDefense = '0'
-    this.hoverSpAttack = '0'
-    this.hoverSpDefense = '0'
-    this.hoverSpeed = '0'
-    this.hoverMoves = ''
+    this.hoverSelect = getHover()
   }
 
   /** A light reset */
@@ -216,10 +228,16 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     this.filteredEntries = this.predicatedEntries.filter(([p, _]) => {
       if (!this.filter) return true
       const badge = new Badge(p)
+      const db = get(badge.toLegacyString())
       const label = badge.toLabel()
       const notHasName = !label.toLowerCase().includes(this.filter.toLowerCase())
       const notHasTag = !badge.defaultTags?.includes(this.filter.toUpperCase() as Tag)
-      if (notHasName && notHasTag) {
+      // const notHasCustomTag = !badge.tags?.map(tag => this.customTags[tag]).includes(this.filter.toLowerCase())
+      const notHasType = db.type1.toLowerCase() !== this.filter.toLowerCase() &&
+        db.type2?.toLowerCase() !== this.filter.toLowerCase()
+    const notIsShiny = this.filter.toLowerCase() !== 'shiny' || !badge.personality.shiny
+    const notHasVar = !Number.isInteger(parseInt(this.filter)) || badge.personality.variant !== parseInt(this.filter)
+      if (notHasName && notHasTag && notHasType && notIsShiny && notHasVar) {
         return false
       }
       return true
@@ -260,11 +278,16 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     this.exec.runCel = true
     window.localStorage.setItem(this.localStorageKey, this.filter)
     window.setTimeout(async () => {
-      const data = await this.cel.run(this.entries, this.filter)
-      this.filteredEntries = data as unknown as [PokemonId, number][]
-      // Reslice to a page
-      this.slice({pageIndex: 0, length: 1, pageSize: 1})
-      this.exec.runCel = false
+      try {
+        const data = await this.cel.run(this.entries, this.filter)
+        this.filteredEntries = data as unknown as [PokemonId, number][]
+        // Reslice to a page
+        this.slice({pageIndex: 0, length: 1, pageSize: 1})
+      } catch (e) {
+        throw e
+      } finally {
+        this.exec.runCel = false
+      }
     }, 15)
   }
 

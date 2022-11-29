@@ -143,6 +143,8 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
       const notHasCustomTag = !badge.tags?.map(tag => this.customTags[tag]).includes(this.filter.toLowerCase())
       const notHasType = db.type1.toLowerCase() !== this.filter.toLowerCase() &&
           db.type2?.toLowerCase() !== this.filter.toLowerCase()
+      const notIsShiny = this.filter.toLowerCase() !== 'shiny' || !badge.personality.shiny
+      const notHasVar = !Number.isInteger(parseInt(this.filter)) || badge.personality.variant !== parseInt(this.filter)
       /**
        * nIF | !this.filter.includes('+') | true
        */
@@ -150,7 +152,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
       // if (db.species === "Eevee" || db.species === "Vaporeon" || db.species === "Ditto") {
       //   console.debug(this.filter, db.species, family, notInFamily)
       // }
-      if (notHasName && notHasTag && notHasCustomTag && notHasType /*&& notInFamily*/) {
+      if (notHasName && notHasTag && notHasCustomTag && notHasType && notIsShiny && notHasVar) {
         return false
       }
       return true

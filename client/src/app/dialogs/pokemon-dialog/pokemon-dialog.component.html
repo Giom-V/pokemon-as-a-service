@@ -32,19 +32,26 @@
         </mat-paginator>
       </td>
       <td id="details">
-        <img src="{{hoverImg}}" width="64" />
+        <img src="{{hoverSelect.img}}" width="64" />
         <br>
-        {{hoverName}}
+        {{hoverSelect.name}}
+        <sprite-item item="{{hoverSelect.ball}}" class="tiny" *ngIf="flagPickerPro"></sprite-item>
         <br>
-        <small>{{hoverType}}</small>
+        <small>{{hoverSelect.type}}</small>
         <br><br>
-        <stats-hexagon id="hexagon" hp="{{hoverHp}}" attack="{{hoverAttack}}"
-            defense="{{hoverDefense}}" spattack="{{hoverSpAttack}}"
-            spdefense="{{hoverSpDefense}}" speed="{{hoverSpeed}}">
+        <stats-hexagon id="hexagon" hp="{{hoverSelect.hp}}" attack="{{hoverSelect.attack}}"
+            defense="{{hoverSelect.defense}}" spattack="{{hoverSelect.spAttack}}"
+            spdefense="{{hoverSelect.spDefense}}" speed="{{hoverSelect.speed}}">
         </stats-hexagon>
         <br>
         <small id="moveset">
-        - {{hoverMoves}}
+        - {{hoverSelect.moves}}
+        </small>
+        <br>
+        <small *ngIf="flagPickerPro">
+          {{hoverSelect.key}}
+          <br>
+          {{hoverSelect.location}}
         </small>
       </td>
     </tr>
@@ -55,7 +62,7 @@
       <mat-icon>cancel</mat-icon>
     </button>
   </mat-chip>
-  <br>
+  <br><br>
   <button mat-button raised (click)="close()" *ngIf="!_selection.length">Cancel</button>
   <button mat-button raised (click)="close()" *ngIf="_selection.length">Confirm</button>
 </dialog>

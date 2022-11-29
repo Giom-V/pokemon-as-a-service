@@ -29,6 +29,7 @@ export const settingKeys = asLiterals([
   'theme',
   'teamsSync',
   'flagMart3',
+  'flagPickerPro',
 ])
 
 export type SettingKey = keyof {[K in (typeof settingKeys)[number]]: string}

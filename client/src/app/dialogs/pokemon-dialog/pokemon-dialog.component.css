@@ -20,10 +20,6 @@ iron-list div {
   background-color: rgba(0, 0, 0, 0.5)
 }
 
-paper-dialog {
-  width: 420px;
-}
-
 table {
   height: 280px;
 }
@@ -60,4 +56,8 @@ input {
 
 .long {
   width: calc(100% - 200px);
+}
+
+dialog {
+  min-height: 513px;
 }

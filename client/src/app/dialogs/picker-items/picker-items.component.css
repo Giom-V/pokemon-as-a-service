@@ -29,3 +29,7 @@ input {
 dialog {
   max-width: 40em;
 }
+
+sprite-item {
+  vertical-align: middle;
+}
