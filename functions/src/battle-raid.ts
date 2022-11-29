@@ -34,8 +34,9 @@ import { accomodateResearch } from './research-quests'
 import { sendNotification } from './notifications'
 import { ITEMS } from '../../shared/src/items-list'
 import { item, pkmn } from '../../shared/src/sprites'
-import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
+import { EXPIRY_TIME, EXPIRY_TIME_11S, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
 import { Notification } from '../../shared/src/server-types'
+import { typePrizes } from '../../shared/src/raid-prizes'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -666,13 +667,18 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     const netMult = (() => {
       if (netWorth < 100) return 3
       if (netWorth < 1000) return 2
-      return 1
+      if (netWorth < 5000) return 1
+      return 0
     })()
+    // const numPrizes = raidBattleSettings[raid.rating].prizeCount * amuletMult + netMult
     const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult * netMult
 
     prizesMap[userId] = []
     for (let i = 0; i < numPrizes; i++) {
       const prizesArr = [...raidBattleSettings[raid.rating].prizes]
+      // const bossDb = Pkmn.get(raid.boss)!
+      // prizesArr.push(...typePrizes([bossDb.type1, bossDb.type2], 'common'))
+      // prizesArr.push(...typePrizes([bossDb.type1, bossDb.type2], 'uncommon'))
       const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
       if (bossPrizes[simpleBoss] !== undefined) {
         prizesArr.push(...(bossPrizes[simpleBoss]!))
@@ -1320,47 +1326,50 @@ const raidPublicRemoveCron = {
 export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .pubsub.schedule('0 1 */1 * *').onRun(async () => {
   // Run through all expired raids, refund
-  const expiredRaids = await db.collection('raids')
-    .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))
-    .where('state', '==', CREATED)
-    .get()
-  console.log(`There are ${expiredRaids.docs} expired raids`)
-  for (const doc of expiredRaids.docs) {
-    console.log(`Expire raid ${doc.id}`)
-    const raid = doc.data() as DbRaid
-    if (!raid.playerList) continue // Don't continue with bad raid
-    // Return all of the user passes that they had put into it
-    await allSettled(raid.playerList.map(async (userId) => {
-      return await db.runTransaction(async transaction => {
-        const doc = await transaction.get(db.collection('users').doc(userId))
-        const user = doc.data() as Users.Doc
-        const raidPrice = raidBattleSettings[raid.rating].cost
-        user.items.raidpass! += raidPrice
-        if (user.raidActive && user.raidActive[doc.id]) {
-          delete user.raidActive[doc.id]
-        }
-        await transaction.update(doc.ref, {
-          items: user.items,
-          raidActive: user.raidActive,
+  for (let i = 1; i < raidBattleSettings.length; i++) {
+    const expiredRaids = await db.collection('raids')
+      .where('timestamp', '<', new Date(Date.now() - raidBattleSettings[i].expires))
+      .where('state', '==', CREATED)
+      .where('rating', '==', i)
+      .get()
+    console.log(`There are ${expiredRaids.docs} expired raids`)
+    for (const doc of expiredRaids.docs) {
+      console.log(`Expire raid ${doc.id}`)
+      const raid = doc.data() as DbRaid
+      if (!raid.playerList) continue // Don't continue with bad raid
+      // Return all of the user passes that they had put into it
+      await allSettled(raid.playerList.map(async (userId) => {
+        return await db.runTransaction(async transaction => {
+          const doc = await transaction.get(db.collection('users').doc(userId))
+          const user = doc.data() as Users.Doc
+          const raidPrice = raidBattleSettings[raid.rating].cost
+          user.items.raidpass! += raidPrice
+          if (user.raidActive && user.raidActive[doc.id]) {
+            delete user.raidActive[doc.id]
+          }
+          await transaction.update(doc.ref, {
+            items: user.items,
+            raidActive: user.raidActive,
+          })
         })
+      }))
+      await doc.ref.update({state: EXPIRED})
+      const hostDoc = await db.collection('users').doc(raid.host).get()
+      const hostData = hostDoc.data() as Users.Doc
+      sendNotification(hostData, {
+        title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has expired and raid passes refunded.`,
+        body: 'Your raid passes have been returned to you for re-use next time.',
+        category: 'RAID_EXPIRE',
+        icon: item('raidpass'),
+        link: '/multiplayer/raids',
       })
-    }))
-    await doc.ref.update({state: EXPIRED})
-    const hostDoc = await db.collection('users').doc(raid.host).get()
-    const hostData = hostDoc.data() as Users.Doc
-    sendNotification(hostData, {
-      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has expired and raid passes refunded.`,
-      body: 'Your raid passes have been returned to you for re-use next time.',
-      category: 'RAID_EXPIRE',
-      icon: item('raidpass'),
-      link: '/multiplayer/raids',
-    })
-    await hostDoc.ref.update({
-      notifications: hostData.notifications,
-    })
+      await hostDoc.ref.update({
+        notifications: hostData.notifications,
+      })
+    }
   }
 
-    // Run through all almost raids, reminder
+  // Run through all almost raids, reminder
   const nearExpiredRaids = await db.collection('raids')
     .where('timestamp', '<', new Date(Date.now() - NEAR_EXPIRY_TIME))
     .where('timestamp', '>', new Date(Date.now() - EXPIRY_TIME))
