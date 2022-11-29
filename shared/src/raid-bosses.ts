@@ -16,6 +16,7 @@ export const BOOSTED_SHINY: BadgeId[] = [
 export interface RaidBoss {
   species: BadgeId
   condition?: L.LegendaryQuest
+  special?: boolean
 }
 
 
@@ -344,12 +345,14 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Huntail, {var: 1}),
   }, {
     species: Potw(P.Camerupt, {var: 1}),
+    special: true,
   }, {
     species: Potw(P.Persian, {var: 1}),
   }, {
     species: florgesForm,
   }, {
     species: Potw(P.Mewtwo, {var: 1}),
+    special: true,
     condition: {
       hints: [{
         completed: (r) => Events['MEWTWO_BIRTHDAY'].isActive(r as unknown as Users.Doc),
@@ -358,6 +361,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Pikachu, {var: 2}),
+    special: true,
     condition: {
       hints: [{
         completed: (r) => Events['POKEMON_DAY'].isActive(r as unknown as Users.Doc),
@@ -368,6 +372,7 @@ export const standardBosses: RaidBoss[][] = [
   /* 6-Star */
   [{
     species: Q.GLOBAL_QUESTS[0].boss,
+    special: true,
   }],
   /* 7-Star */
   [...tinyWater, ...hoennEgg],
@@ -630,7 +635,7 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
     3: [{
       species: Potw(P.Eevee, {var: 2})
     }, {
-      species: Potw(P.Growlithe, {var: 2})
+      species: Potw(P.Growlithe, {var: 3})
     }],
     4: [{
       species: Potw(P.Flareon, {var: 2})
@@ -1087,6 +1092,8 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Crobat]: ['poisonbarb'],
   [P.Togetic]: ['shinystone'],
   [P.Ampharos]: ['ampharosite'],
+  [P.Marill]: ['azurillfur'],
+  [P.Azumarill]: ['azurillfur'],
   [P.Sudowoodo]: ['rockincense'],
   [P.Yanma]: ['tm-Ancient Power'],
   [P.Quagsire]: ['rindo'],
@@ -1100,6 +1107,8 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Scizor]: ['metalcoat', 'occa', 'scizorite'],
   [P.Sneasel]: ['razorclaw', 'chople'],
   [P.Heracross]: ['coba', 'heracrossite'],
+  [P.Teddiursa]: ['teddiursaclaw'],
+  [P.Ursaring]: ['teddiursaclaw'],
   [P.Magcargo]: ['passho', 'shuca'],
   [P.Piloswine]: ['tm-Ancient Power'],
   [P.Corsola]: ['rindo'],
@@ -1121,6 +1130,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Pelipper]: ['wacan'],
   [P.Gardevoir]: ['gardevoirite'],
   [P.Breloom]: ['coba'],
+  [P.Azurill]: ['azurillfur'],
   [P.Medicham]: ['medichamite'],
   [P.Sableye]: ['roseli', 'sableyeite'],
   [P.Mawile]: ['mawileite'],
@@ -1162,6 +1172,8 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Abomasnow]: ['occa', 'abomasnowite'],
   [P.Weavile]: ['chople'],
   [P.Gallade]: ['galladeite'],
+  [P.Electivire]: ['electirizer'],
+  [P.Magmortar]: ['magmarizer'],
   [P.Probopass]: ['chople', 'shuca'],
   [P.Rotom]: ['oldgateau'],
   [P.Shaymin]: ['yache'],
@@ -1201,5 +1213,6 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Aromatisse]: ['sachet'],
   [P.Slurpuff]: ['whippeddream'],
   [P.Aegislash]: ['gengarite'],
-  [P.Diancie]: ['diancieite']
+  [P.Diancie]: ['diancieite'],
+  // TODO: Gen 7-specific rewards
 }

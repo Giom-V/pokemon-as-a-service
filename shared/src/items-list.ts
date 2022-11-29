@@ -453,8 +453,8 @@ const ITEMS_TREASURE = {
     label: 'Pokéshi Doll', category: 'treasure',
     description: 'A piece of wood whittled down to resemble a Pokémon. People might be interested in buying it.',
     buy: 0, sell: 8,
-     
   },
+  gimmighoulcoin: Placeholder({label: 'Gimmighoul Coin'}),
 }
 
 const ITEMS_HOLD = {
@@ -2745,11 +2745,11 @@ const ITEMS_KEY = {
     description: 'A tool that detects metal hidden just below the ground.',
     buy: 0, sell: 0, isSouvenirContainer: true,
   }),
-  adrenalineorb: assert<Lure>({
-    label: 'Adrenaline Orb', category: 'key',
-    description: 'A orb that pesters wild Pokémon. It might attract curious ones who want to investigate.',
-    buy: 0, sell: 0, isLure: true,
-  }),
+  // adrenalineorb: assert<Lure>({
+  //   label: 'Adrenaline Orb', category: 'key',
+  //   description: 'A orb that pesters wild Pokémon. It might attract curious ones who want to investigate.',
+  //   buy: 0, sell: 0, isLure: true,
+  // }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
@@ -2781,6 +2781,16 @@ const ITEMS_KEY = {
     category: 'key', description: '',
       buy: 0, sell: 0,
   }
+}
+
+type PokemonMaterialType = 'Claw' | 'Fur'
+
+const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
+  return assert<Item>({
+    label: `${species} ${component}`, category: 'material',
+    description: `${component} dropped by ${species} in the wild. It can be used for crafting.`,
+    buy: 0, sell: 1,
+  })
 }
 
 const ITEMS_MATERIALS = {
@@ -2892,6 +2902,9 @@ const ITEMS_MATERIALS = {
   pepupplant: Placeholder({label: 'Pep-Up Plant'}),
   poppod: Placeholder({label: 'Pop Pod'}),
   vivichoke: Placeholder({label: 'Vivichoke'}),
+  // TM Machine
+  teddiursaclaw: PokemonMaterial('Teddiursa', 'Claw'),
+  azurillfur: PokemonMaterial('Azurill', 'Fur'),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {

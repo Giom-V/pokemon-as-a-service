@@ -295,7 +295,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         if (nw < 10_000) return 0.55 /* 55% */
         return 0.45 /* Standard 45% */
       })()
-      // 5% chance to get a hold item
+      // ~5% chance to get a hold item
       const simpleSelection = badge.toSimple()
       if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE && !holdItem) {
         const itemSelect = HOLD_ITEMS_5[simpleSelection]
@@ -303,18 +303,19 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
           holdItem = Utils.randomItem(itemSelect)
         }
       }
-      // 15% chance to get a hold item
+      // ~15% chance to get a hold item
       if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON && !holdItem) {
         const itemSelect = HOLD_ITEMS_15[simpleSelection]
         if (itemSelect) {
           holdItem = Utils.randomItem(itemSelect)
         }
       }
-      // 50% chance to get a hold item
+      // ~50% chance to get a hold item
       if (HOLD_ITEMS_50[simpleSelection] && Math.random() < ITEM_RATE_COMMON && !holdItem) {
         const itemSelect = HOLD_ITEMS_50[simpleSelection]
         if (itemSelect) {
           holdItem = Utils.randomItem(itemSelect)
+          holdItemQuantity = Utils.randomItem([1, 1, 1, 2, 2, 3])
         }
       }
 
