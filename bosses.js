@@ -32,6 +32,7 @@ const dates = [
   'Sep 22',
   'Oct 22',
   'Nov 22',
+  'Dec 22',
 ]
 
 const bosses = [
@@ -346,6 +347,7 @@ const bosses = [
     Potw(P.Bidoof, {var:3}),
     Potw(P.Rampardos, {var:1}),
     Potw(P.Bastiodon, {var:1}),
+    Potw(P.Combee, {var:1}),
     Potw(P.Vespiquen, {var:1}),
     Potw(P.Kricketune, {var:1}),
     Potw(P.Spinda, {var:2, form: 'b'}),
@@ -378,6 +380,7 @@ const bosses = [
     Potw(P.Gastrodon, {var:3}),
     Potw(P.Lumineon, {var:3}),
     Potw(P.Hippowdon, {var:3}),
+    Potw(P.Combee, {var:3}),
     Potw(P.Vespiquen, {var:3}),
     Potw(P.Drifblim, {var:3}),
     Potw(P.Purugly, {var:3}),
@@ -515,6 +518,7 @@ const bosses = [
     Potw(P.Forretress, {var:2}),
     Potw(P.Walrein, {var:2}),
     Potw(P.Seaking, {var:2}),
+    Potw(P.Jirachi, {var:1}),
   ],
   // January'22
   [
@@ -865,6 +869,7 @@ const bosses = [
     Potw(P.Swalot, {var:4}),
     Potw(P.Sableye, {var:1}),
     Potw(P.Volbeat, {var:4}),
+    Potw(P.Combee, {var:1}),
     Potw(P.Vespiquen, {var:1}),
     Potw(P.Azumarill, {var:4}),
     Potw(P.Pelipper, {var:1}),
@@ -984,7 +989,7 @@ const bosses = [
     Potw(P.Mismagius, {var:1}),
     Potw(P.Castform_Rainy, {var:4}),
     Potw(P.Castform_Sunny, {var:4}),
-    Potw(P.Castform_Rainy, {var:4}),
+    Potw(P.Castform_Snowy, {var:4}),
     Potw(P.Castform, {var:4}),
     Potw(P.Rotom, {var:4}),
     Potw(P.Rotom_Fan, {var:4}),
@@ -1356,6 +1361,7 @@ const bosses = [
     Potw(P.Cherrim, {var:1}),
     Potw(P.Leavanny, {var:4}),
     Potw(P.Serperior, {var:4}),
+    Potw(P.Combee, {var:2}),
     Potw(P.Vespiquen, {var:2}),
     Potw(P.Cinccino, {var:4}),
     Potw(P.Beheeyem, {var:4}),
@@ -1607,13 +1613,26 @@ const bosses = [
     Potw(P.Pyroar, {var:2}),
     Potw(P.Sylveon, {var:2}),
     Potw(P.Noivern, {var:2}),
+    Potw(P.Unown, {var:1}),
+    Potw(P.Unown, {var:2}),
+    Potw(P.Unown, {var:3}),
+    Potw(P.Unown, {var:4}),
   ]
+]
+
+/**
+ * Even if these are datastore distinctive forms, ignore in boss set
+ */
+const formsToIgnore = [
+  'ash', 'therian', 'attack', 'defense', 'speed',
+  'sunny', 'rainy', 'snowy', 'zen', 'black', 'white',
 ]
 
 function getEvolvedBossesOnly() {
   const arr = []
   for (const [key, value] of Object.entries(datastore)) {
-    if (!value.levelTo && !value.evolveTo) {
+    const [_, __, form] = key.split('-')
+    if (!value.levelTo && !value.evolveTo && !formsToIgnore.includes(form)) {
       arr.push(key)
     }
   }
