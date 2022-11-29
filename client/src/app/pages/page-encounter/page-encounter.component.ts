@@ -211,7 +211,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
           pokeball: this.selected,
           duplicates: this.duplicates,
           lure: this.selectedLure,
-          friendSafari: this.friendSafariSelector.zones,
+          friendSafari: this.friendSafariSelector?.zones,
         })
         const badge = Badge.fromLegacy(res.data.selectedPokemon)
         this.catch = res.data

@@ -6,7 +6,7 @@
   {{log}}
 </div>
 
-<div *ngIf="paged">
+<div *ngIf="paged && logs">
   {{logs[pageIndex]}}
   <mat-paginator #paginator [length]="logs.length" [pageSize]="1"
       hidePageSize="true">

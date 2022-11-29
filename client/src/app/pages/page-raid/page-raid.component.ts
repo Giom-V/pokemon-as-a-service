@@ -278,6 +278,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         this.raid = undefined
         return
       }
+      this.raidBadId = false
       const uid = this.firebase.getUid()
       const data = doc.data()
       this.raid = data as Raid
@@ -295,7 +296,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         return data.players[data.host].ldap
       })()
       this.bossSprite = Sprite.pkmn(this.raid.boss)
-      const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3.25)
+      const expireDateMs = data.timestamp.toMillis() + raidBattleSettings[data.rating].expires
+      const expirationDate = new Date(expireDateMs)
       this.expireDate = `${expirationDate.toLocaleString()} local time`
       this.expireDateIso = expirationDate.toISOString()
       this.notInRaid = data.players[uid] === undefined

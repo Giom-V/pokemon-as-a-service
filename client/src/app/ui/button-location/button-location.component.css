@@ -15,3 +15,7 @@ dialog {
     height: 26px;
   }
 }
+
+mat-icon {
+  vertical-align: middle;
+}
