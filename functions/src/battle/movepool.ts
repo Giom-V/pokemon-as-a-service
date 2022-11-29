@@ -662,7 +662,7 @@ export const Movepool: Movepool = {
   },
   'Air Cutter': {
     name: 'Air Cutter',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 2,
@@ -673,7 +673,7 @@ export const Movepool: Movepool = {
   },
   'Air Slash': {
     name: 'Air Slash',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
@@ -1837,7 +1837,7 @@ export const Movepool: Movepool = {
   },
   'Crush Claw': {
     name: 'Crush Claw',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -1850,8 +1850,8 @@ export const Movepool: Movepool = {
   'Crush Grip': {
     name: 'Crush Grip',
     accuracy: 1,
-    attackKey: 'spAttack',
-    defenseKey: 'spDefense',
+    attackKey: 'attack',
+    defenseKey: 'defense',
     criticalHit: 1,
     power: 1,
     type: 'Normal',
@@ -1990,7 +1990,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Normal',
+    type: 'Fighting',
     priority: 4,
     flavor: 'The user watches cautiously, blocking attacks against it.',
     aoe: 'Self', zMoveFx: 'EvaBuff1',
@@ -2274,8 +2274,8 @@ export const Movepool: Movepool = {
   'Dragon Rage': {
     name: 'Dragon Rage',
     accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
     criticalHit: 1,
     power: 1,
     type: 'Dragon',
@@ -2769,7 +2769,7 @@ export const Movepool: Movepool = {
   },
   'Fire Fang': {
     name: 'Fire Fang',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -2986,12 +2986,12 @@ export const Movepool: Movepool = {
   },
   Flatter: {
     name: 'Flatter',
-    accuracy: 0.85,
+    accuracy: 1,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Flying',
+    type: 'Dark',
     flavor: 'The user flatters the target. The target\'s special attack rises, but becomes confused.',
     aoe: 'Single Opponent', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,
@@ -3247,11 +3247,11 @@ export const Movepool: Movepool = {
   },
   'Fury Attack': {
     name: 'Fury Attack',
-    accuracy: 1,
+    accuracy: 0.85,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1,
+    power: 0.9,
     type: 'Normal',
     flavor: 'The user strikes repeatedly with a beak or horn.',
     aoe: 'Single Opponent', contact: true,
@@ -3259,7 +3259,7 @@ export const Movepool: Movepool = {
   },
   'Fury Cutter': {
     name: 'Fury Cutter',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -3287,7 +3287,7 @@ export const Movepool: Movepool = {
     }
   },
   'Fusion Flare': {
-    name: 'Fusion Flare', type: 'Electric',
+    name: 'Fusion Flare', type: 'Fire',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.2, accuracy: 1, criticalHit: 1,
     flavor: 'The user strikes with a burst of blue fire. This attack does more damage when paired with lightning.',
@@ -3376,7 +3376,7 @@ export const Movepool: Movepool = {
   },
   'Giga Impact': {
     name: 'Giga Impact',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -3507,14 +3507,19 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Grass',
+    type: 'Normal',
     flavor: 'The user absorbs light and grows via photosynthesis. Their attack stats rise.',
     aoe: 'Self', zMoveFx: 'SpAtkBuff1',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = new Log()
-      log.push(BUFF_STAT(input.caster, input, 'attack', 1))
-      log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
+      if (input.field.weather.name === 'Heat Wave') {
+        log.push(BUFF_STAT(input.caster, input, 'attack', 2))
+        log.push(BUFF_STAT(input.caster, input, 'spAttack', 2))
+      } else {
+        log.push(BUFF_STAT(input.caster, input, 'attack', 1))
+        log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
+      }
       return log
     }
   },
@@ -3864,7 +3869,7 @@ export const Movepool: Movepool = {
     defenseKey: 'spDefense',
     criticalHit: 1,
     power: 1.2,
-    type: 'Psychic',
+    type: 'Normal',
     flavor: 'The user strikes with a mysterious power. Even the type of the move might change!',
     aoe: 'Single Opponent',
     onGetType: (caster, __, move) => {
@@ -3967,7 +3972,7 @@ export const Movepool: Movepool = {
     }
   },
   Howl: {
-    name: 'Howl', type: 'Dark', sound: true,
+    name: 'Howl', type: 'Normal', sound: true,
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user lets out a loud howl. Its attack rises.',
@@ -3977,7 +3982,7 @@ export const Movepool: Movepool = {
   },
   Hurricane: {
     name: 'Hurricane',
-    accuracy: 0.75,
+    accuracy: 0.7,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
@@ -4020,7 +4025,7 @@ export const Movepool: Movepool = {
   },
   'Hyper Beam': {
     name: 'Hyper Beam',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
@@ -4072,7 +4077,7 @@ export const Movepool: Movepool = {
   },
   'Hyper Voice': {
     name: 'Hyper Voice',
-    accuracy: 0.9,
+    accuracy: 1,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
@@ -4095,7 +4100,7 @@ export const Movepool: Movepool = {
   },
   'Ice Ball': {
     name: 'Ice Ball',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -4127,7 +4132,7 @@ export const Movepool: Movepool = {
   },
   'Ice Fang': {
     name: 'Ice Fang',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -4746,7 +4751,7 @@ export const Movepool: Movepool = {
   },
   Magnitude: {
     name: 'Magnitude',
-    accuracy: 0.95,
+    accuracy: 1,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -4820,7 +4825,7 @@ export const Movepool: Movepool = {
   'Mega Kick': {
     name: 'Mega Kick', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1.4, criticalHit: 1, accuracy: 0.7,
+    power: 1.4, criticalHit: 1, accuracy: 0.75,
     flavor: 'The target is hit by a kick with lots of energy.',
     aoe: 'Single Opponent', contact: true,
   },
@@ -5402,7 +5407,7 @@ export const Movepool: Movepool = {
   },
   Octazooka: {
     name: 'Octazooka',
-    accuracy: 1,
+    accuracy: 0.85,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
@@ -5578,7 +5583,7 @@ export const Movepool: Movepool = {
   },
   'Pin Missile': {
     name: 'Pin Missile',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -5916,8 +5921,8 @@ export const Movepool: Movepool = {
   Present: {
     name: 'Present',
     accuracy: 0.9,
-    attackKey: 'spAttack',
-    defenseKey: 'spDefense',
+    attackKey: 'attack',
+    defenseKey: 'defense',
     criticalHit: 1,
     power: 1,
     type: 'Normal',
@@ -6111,7 +6116,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Normal',
+    type: 'Fighting',
     priority: 3,
     flavor: 'The user throws up a barrier that blocks quick moves.',
     aoe: 'Self', zMoveFx: 'DefBuff1',
@@ -6353,7 +6358,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => Sleep(inp, 0.1),
   },
   Rest: {
-    name: 'Rest', type: 'Normal', aoe: 'Self', recovery: true,
+    name: 'Rest', type: 'Psychic', aoe: 'Self', recovery: true,
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity, zMoveFx: 'ResetStat',
     flavor: 'The user takes a nap in the middle of battle! Somehow it helps.',
@@ -6442,7 +6447,7 @@ export const Movepool: Movepool = {
   },
   'Rock Blast': {
     name: 'Rock Blast',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -6474,7 +6479,7 @@ export const Movepool: Movepool = {
   },
   'Rock Slide': {
     name: 'Rock Slide',
-    accuracy: 0.85,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -6506,7 +6511,7 @@ export const Movepool: Movepool = {
   },
   'Rock Tomb': {
     name: 'Rock Tomb',
-    accuracy: 0.9,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -6526,7 +6531,7 @@ export const Movepool: Movepool = {
   },
   Rollout: {
     name: 'Rollout',
-    accuracy: 0.85,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -6610,7 +6615,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Psychic',
+    type: 'Normal',
     flavor: 'The user covers itself and friends in a mystic veil that protects against status effects.',
     aoe: 'All Allies', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
@@ -6636,7 +6641,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Ground',
+    type: 'Rock',
     flavor: 'The user conjures strong wings and sand onto the battlefield.',
     aoe: 'Self', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
@@ -6689,7 +6694,7 @@ export const Movepool: Movepool = {
   },
   Screech: {
     name: 'Screech',
-    accuracy: 1,
+    accuracy: 0.85,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
@@ -7016,7 +7021,7 @@ export const Movepool: Movepool = {
   'Sky Attack': {
     name: 'Sky Attack', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1.6, accuracy: 1, criticalHit: 2,
+    power: 1.6, accuracy: 0.9, criticalHit: 2,
     flavor: 'The user draws its wings in preparation and then strikes. Critical hits are more likely.',
     aoe: 'Single Opponent',
     onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkyPrepared', 'drew its wings', 'attacked!'),
@@ -7615,7 +7620,7 @@ export const Movepool: Movepool = {
   },
   'String Shot': {
     name: 'String Shot',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
@@ -7789,7 +7794,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Dark',
+    type: 'Normal',
     flavor: 'The user taunts the target, boosting the target\'s attack but leaving them confused.',
     aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     onAfterMove: (inp) => {
@@ -7926,18 +7931,18 @@ export const Movepool: Movepool = {
   'Tail Slap': {
     name: 'Tail Slap', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: 1, criticalHit: 1, power: 1,
+    accuracy: 0.85, criticalHit: 1, power: 1,
     flavor: 'The user smacks the target with their tail a few times in succession.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
   },
   'Take Down': {
     name: 'Take Down',
-    accuracy: 1,
+    accuracy: 0.85,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.5,
+    power: 1.1,
     type: 'Normal',
     flavor: 'The user charges at the target recklessly. They take damage too.',
     aoe: 'Single Opponent', contact: true,
@@ -8067,7 +8072,7 @@ export const Movepool: Movepool = {
   },
   'Thunder Fang': {
     name: 'Thunder Fang',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -8288,7 +8293,7 @@ export const Movepool: Movepool = {
   },
   'Triple Kick': {
     name: 'Triple Kick',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -8381,7 +8386,7 @@ export const Movepool: Movepool = {
   },
   'Venoshock': {
     name: 'Venoshock', type: 'Poison',
-    attackKey: 'attack', defenseKey: 'defense',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 1, criticalHit: 1, power: 0.85,
     flavor: 'The user spits up a special poison. The damage doubles if the target is already poisoned.',
     aoe: 'Single Opponent',
@@ -8715,7 +8720,7 @@ export const Movepool: Movepool = {
   'Wrap': {
     name: 'Wrap', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: 0.85, criticalHit: 1, power: 0.55,
+    accuracy: 0.9, criticalHit: 1, power: 0.55,
     flavor: 'The user curls around the target and binds them.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
