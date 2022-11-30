@@ -668,7 +668,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       if (netWorth < 100) return 3
       if (netWorth < 1000) return 2
       if (netWorth < 5000) return 1
-      return 0
+      return 1
     })()
     // const numPrizes = raidBattleSettings[raid.rating].prizeCount * amuletMult + netMult
     const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult * netMult
