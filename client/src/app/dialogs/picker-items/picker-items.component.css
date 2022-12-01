@@ -3,6 +3,11 @@
   padding: 10px;
 }
 
+button.filter {
+  font-size: 2pt;
+  margin-right: 17px;
+}
+
 .selected {
   outline: solid 1px #555;
   background-color: rgba(0, 0, 0, 0.5)

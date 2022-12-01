@@ -526,10 +526,10 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
     for (const c of craft) {
       const recipe = Recipes[c.item]
       for (const [ingredient, count] of Object.entries(recipe.input)) {
-        user.items[ingredient] -= count * c.count
+        user.items[ingredient]! -= count * c.count
       }
-      awardItem(user, c.item, c.count)
-      res.craft.push({...c, total: user.items[c.item]!})
+      awardItem(user, recipe.output, c.count)
+      res.craft.push({...c, total: user.items[recipe.output]!})
       if (!user.itemsCrafted) {
         user.itemsCrafted = c.count
       } else {

@@ -83,9 +83,100 @@ export interface Souvenir extends Item {
   isSouvenir: boolean
 }
 
-export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
-  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'fossil' | 'material' |
-  'megastone' | 'zcrystal'
+export const categoryKeys = asLiterals([
+  'balls', 'items', 'hold', 'treasure', 'berry',
+  'battle', 'tms', 'trs', 'key', 'fertilizer', 'fossil', 'material',
+  'megastone', 'zcrystal', 'cooking', 'bait', 'terashard',
+])
+export type Category = keyof {[K in (typeof categoryKeys)[number]]: string}
+
+
+interface CategoryAttributes {
+  label: string
+  /** See https://fonts.google.com/icons */
+  icon: string
+  /** A quick way to disable new categories */
+  active?: boolean
+}
+
+export const categoryAttributes: Record<Category, CategoryAttributes> = {
+  balls: {
+    label: `PokéBalls`,
+    icon: 'sports_baseball',
+  },
+  items: {
+    label: 'Other Items',
+    icon: 'category',
+  },
+  hold: {
+    label: 'Hold Items',
+    icon: 'back_hand',
+  },
+  treasure: {
+    label: 'Treasure',
+    icon: 'redeem',
+  },
+  berry: {
+    label: 'Berries',
+    // icon: 'nutrition',
+    icon: 'park',
+  },
+  battle: {
+    label: 'Battle Items',
+    // icon: 'swords',
+    icon: 'sports_mma',
+  },
+  tms: {
+    label: 'Technial Machines',
+    icon: 'album',
+  },
+  trs: {
+    label: 'Technical Records',
+    icon: 'disc_full',
+  },
+  key: {
+    label: 'Key Items',
+    icon: 'key',
+  },
+  fertilizer: {
+    label: 'Fertilizers',
+    icon: 'compost',
+  },
+  fossil: {
+    label: 'Fossils',
+    // icon: 'skeleton',
+    icon: 'pets',
+  },
+  material: {
+    label: 'Crafting Materials',
+    icon: 'handyman',
+  },
+  megastone: {
+    label: 'Mega Stones',
+    // icon: 'genetics',
+    icon: 'stream',
+  },
+  zcrystal: {
+    label: 'Z-Crystals',
+    icon: 'diamond',
+  },
+  cooking: {
+    label: 'Cooking Items',
+    // icon: 'cooking',
+    icon: 'outdoor_grill',
+    active: false,
+  },
+  bait: {
+    label: 'Bait',
+    icon: 'lunch_dining',
+    active: false,
+  },
+  terashard: {
+    label: 'Tera Shards',
+    icon: 'heart_broken',
+    active: false,
+  }
+}
 
 const HELD_TYPE_ITEM = (label: string, type: Type, buy = 12): Item => {
   return {
@@ -2783,7 +2874,11 @@ const ITEMS_KEY = {
   }
 }
 
-type PokemonMaterialType = 'Claw' | 'Fur'
+type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
+  | 'Toxin' | 'Poison' | 'Spores' | 'Lava' | 'Coal' | 'Fuzz' | 'Nail' | 'Dirt'
+  | 'Slime' | 'Feather' | 'Wool' | 'Pearl' | 'Gas' | 'Fluff' | 'Dust' | 'Needle'
+  | 'Leaf' | 'Fragment' | 'Husk' | 'Tuft' | 'Screw' | 'Sparks' | 'Gem' | 'Tears'
+  | 'Key' | 'Pollen' | 'Powder'
 
 const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
   return assert<Item>({
@@ -2874,7 +2969,7 @@ const ITEMS_MATERIALS = {
   }),
   sandradish: assert<Item>({
     label: 'Sand Radish', category: 'material',
-    description: 'A mushroom that is very squishy.',
+    description: 'A veggie that grows in harsh conditions. It can be used in crafting.',
     buy: 0, sell: 1,  
   }),
   crunchysalt: assert<Item>({
@@ -2903,8 +2998,59 @@ const ITEMS_MATERIALS = {
   poppod: Placeholder({label: 'Pop Pod'}),
   vivichoke: Placeholder({label: 'Vivichoke'}),
   // TM Machine
+  tmm_diglett: PokemonMaterial('Diglett', 'Dirt'),
+  tmm_meowth: PokemonMaterial('Meowth', 'Fur'),
+  tmm_growlithe: PokemonMaterial('Growlithe', 'Fur'),
+  tmm_slowpoke: PokemonMaterial('Slowpoke', 'Claw'),
+  tmm_magnemite: PokemonMaterial('Magnemite', 'Screw'),
+  tmm_grimer: PokemonMaterial('Grimer', 'Toxin'),
+  tmm_gastly: PokemonMaterial('Gastly', 'Gas'),
+  tmm_drowzee: PokemonMaterial('Drowzee', 'Fur'),
+  tmm_voltorb: PokemonMaterial('Voltorb', 'Sparks'),
+  tmm_scyther: PokemonMaterial('Scyther', 'Claw'),
+  tmm_tauros: PokemonMaterial('Tauros', 'Hair'),
+  tmm_magikarp: PokemonMaterial('Magikarp', 'Scales'),
+  tmm_dratini: PokemonMaterial('Dratini', 'Scales'),
+  tmm_igglybuff: PokemonMaterial('Igglybuff', 'Fluff'),
+  tmm_mareep: PokemonMaterial('Mareep', 'Wool'),
+  tmm_sunkern: PokemonMaterial('Sunkern', 'Leaf'),
+  tmm_wooper: PokemonMaterial('Wooper', 'Slime'),
+  tmm_pineco: PokemonMaterial('Pineco', 'Husk'),
+  tmm_sneasel: PokemonMaterial('Sneasel', 'Claw'),
   teddiursaclaw: PokemonMaterial('Teddiursa', 'Claw'),
+  tmm_phanpy: PokemonMaterial('Phanpy', 'Nail'),
+  tmm_slakoth: PokemonMaterial('slakoth', 'Fur'),
   azurillfur: PokemonMaterial('Azurill', 'Fur'),
+  tmm_meditite: PokemonMaterial('Meditite', 'Sweat'),
+  tmm_makuhita: PokemonMaterial('Makuhita', 'Sweat'),
+  tmm_sableye: PokemonMaterial('Sableye', 'Gem'),
+  tmm_numel: PokemonMaterial('Numel', 'Lava'),
+  tmm_torkoal: PokemonMaterial('Torkoal', 'Coal'),
+  tmm_spoink: PokemonMaterial('Spoink', 'Pearl'),
+  tmm_cacnea: PokemonMaterial('Cacnea', 'Needle'),
+  tmm_zangoose: PokemonMaterial('Zangoose', 'Claw'),
+  tmm_barboach: PokemonMaterial('Barboach', 'Slime'),
+  tmm_tropius: PokemonMaterial('Tropius', 'Leaf'),
+  tmm_starly: PokemonMaterial('Starly', 'Feather'),
+  tmm_buizel: PokemonMaterial('Buizel', 'Fur'),
+  tmm_happiny: PokemonMaterial('Happiny', 'Dust'),
+  tmm_bonsly: PokemonMaterial('Bonsly', 'Tears'),
+  tmm_bronzor: PokemonMaterial('Bronzor', 'Fragment'),
+  tmm_croagunk: PokemonMaterial('Croagunk', 'Poison'),
+  tmm_gible: PokemonMaterial('Gible', 'Scales'),
+  tmm_zorua: PokemonMaterial('Zorua', 'Fur'),
+  tmm_foongus: PokemonMaterial('Foonguss', 'Spores'),
+  tmm_cubchoo: PokemonMaterial('Cubchoo', 'Fur'),
+  tmm_axew: PokemonMaterial('Axew', 'Scales'),
+  tmm_larvesta: PokemonMaterial('Larvesta', 'Fuzz'),
+  tmm_scatterbug: PokemonMaterial('Scatterbug', 'Powder'),
+  tmm_fletchling: PokemonMaterial('Fletchling', 'Feather'),
+  tmm_litleo: PokemonMaterial('Litleo', 'Tuft'),
+  tmm_skiddo: PokemonMaterial('Skiddo', 'Leaf'),
+  tmm_flabebe: PokemonMaterial('Flabébé', 'Pollen'),
+  tmm_dedenne: PokemonMaterial('Dedenne', 'Fur'),
+  tmm_klefki: PokemonMaterial('Klefki', 'Key'),
+  tmm_goomy: PokemonMaterial('Goomy', 'Goo'),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {

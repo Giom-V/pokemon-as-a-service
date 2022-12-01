@@ -1,22 +1,75 @@
 import { assert } from '@fleker/gents'
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
-import { LegendaryQuest, requirePotw, requireType } from "./legendary-quests"
+import { LegendaryQuest, requireItem, requirePotw, requireType } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./items-list"
 import * as P from './type-pokemon'
+import asLiterals from './as-literals'
+
+export const recipeCategoryKeys = asLiterals(['crafting', 'tmmachine'])
+export type RecipeCategory = keyof {[K in (typeof recipeCategoryKeys)[number]]: string}
+
+type CraftInput = Partial<Record<ItemId, number>>
+type CraftPair = [ItemId, number]
 
 export interface Recipe {
   /** Required items */
-  input: Partial<Record<ItemId, number>>
+  input: CraftInput
   /** Item you get in return */
   output: ItemId
   /** Whether you have this recipe unlocked */
   unlocked: LegendaryQuest
+  category: RecipeCategory
+}
+
+function craftTm(tm: ItemId, inputs: CraftPair[]): Recipe {
+  const input: CraftInput = {}
+  for (const i of inputs) {
+    const key = i[0] as ItemId
+    input[key] = i[1]
+  }
+  return {
+    category: 'tmmachine',
+    input,
+    output: tm,
+    unlocked: {
+      hints: [{
+        completed: (r) => r.battleStadiumRecord[1] >= 50 + 25 * inputs.length,
+        msg: 'Develop an expertise with battles.'
+      }, {
+        completed: requireItem(tm),
+        msg: `Already be familiar with the move ${tm.substring(3)}.`
+      }]
+    }
+  }
+}
+
+function craftTr(tr: ItemId, inputs: CraftPair[]): Recipe {
+  const input: CraftInput = {}
+  for (const i of inputs) {
+    const key = i[0] as ItemId
+    input[key] = i[1]
+  }
+  return {
+    category: 'tmmachine',
+    input,
+    output: tr,
+    unlocked: {
+      hints: [{
+        completed: (r) => r.raidRecord[1] >= 50 + 25 * inputs.length,
+        msg: 'Develop an expertise with raids.'
+      }, {
+        completed: requireItem(tr),
+        msg: `Already be familiar with the move ${tr.substring(3)}.`
+      }]
+    }
+  }
 }
 
 export const Recipes = {
   pokeball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       apricorn: 1, 
@@ -27,6 +80,7 @@ export const Recipes = {
     }
   }),
   greatball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       apricorn: 1,
@@ -53,6 +107,7 @@ export const Recipes = {
     }
   }),
   ultraball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       apricorn: 1,
@@ -79,6 +134,7 @@ export const Recipes = {
     }
   }),
   heavyball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       blackapricorn: 1,
@@ -95,6 +151,7 @@ export const Recipes = {
     }
   }),
   lureball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       blueapricorn: 1,
@@ -111,6 +168,7 @@ export const Recipes = {
     }
   }),
   friendball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       greenapricorn: 1,
@@ -127,6 +185,7 @@ export const Recipes = {
     }
   }),
   loveball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       pinkapricorn: 1,
@@ -143,6 +202,7 @@ export const Recipes = {
     }
   }),
   levelball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       redapricorn: 1,
@@ -159,6 +219,7 @@ export const Recipes = {
     }
   }),
   fastball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       blueapricorn: 1,
@@ -175,6 +236,7 @@ export const Recipes = {
     }
   }),
   moonball: assert<Recipe>({
+    category: 'crafting',
     input: {
       tumblestone: 1,
       yellowapricorn: 1,
@@ -191,6 +253,7 @@ export const Recipes = {
     }
   }),
   bluepokeblock: assert<Recipe>({
+    category: 'crafting',
     input: {
       wiki: 4,
     },
@@ -206,6 +269,7 @@ export const Recipes = {
     }
   }),
   redpokeblock: assert<Recipe>({
+    category: 'crafting',
     input: {
       tamato: 4,
     },
@@ -221,6 +285,7 @@ export const Recipes = {
     }
   }),
   pinkpokeblock: assert<Recipe>({
+    category: 'crafting',
     input: {
       mago: 4,
     },
@@ -236,6 +301,7 @@ export const Recipes = {
     }
   }),
   greenpokeblock: assert<Recipe>({
+    category: 'crafting',
     input: {
       aguav: 4,
     },
@@ -251,6 +317,7 @@ export const Recipes = {
     }
   }),
   yellowpokeblock: assert<Recipe>({
+    category: 'crafting',
     input: {
       iapapa: 4,
     },
@@ -266,6 +333,7 @@ export const Recipes = {
     }
   }),
   featherball: assert<Recipe>({
+    category: 'crafting',
     input: {
       apricorn: 1,
       skytumblestone: 1,
@@ -287,6 +355,7 @@ export const Recipes = {
     }
   }),
   wingball: assert<Recipe>({
+    category: 'crafting',
     input: {
       apricorn: 1,
       skytumblestone: 1,
@@ -309,6 +378,7 @@ export const Recipes = {
     }
   }),
   jetball: assert<Recipe>({
+    category: 'crafting',
     input: {
       apricorn: 1,
       skytumblestone: 1,
@@ -331,6 +401,7 @@ export const Recipes = {
     }
   }),
   leadenball: assert<Recipe>({
+    category: 'crafting',
     input: {
       apricorn: 1,
       blacktumblestone: 1,
@@ -353,6 +424,7 @@ export const Recipes = {
     }
   }),
   gigatonball: assert<Recipe>({
+    category: 'crafting',
     input: {
       apricorn: 1,
       blacktumblestone: 1,
@@ -375,6 +447,7 @@ export const Recipes = {
     }
   }),
   oldgateau: assert<Recipe>({
+    category: 'crafting',
     input: {
       plumpbeans: 1,
       dazzlinghoney: 1,
@@ -390,6 +463,7 @@ export const Recipes = {
     }
   }),
   jubilifemuffin: assert<Recipe>({
+    category: 'crafting',
     input: {
       heartygrains: 2,
       hopo: 2,
@@ -405,6 +479,7 @@ export const Recipes = {
     }
   }),
   starpiece: assert<Recipe>({
+    category: 'crafting',
     input: {
       stardust: 1,
       blueshard: 3,
@@ -419,8 +494,8 @@ export const Recipes = {
       }]
     }
   }),
-  // TODO
   choicedumpling: assert<Recipe>({
+    category: 'crafting',
     input: {
       casterfern: 3,
       direshroom: 1,
@@ -436,6 +511,7 @@ export const Recipes = {
     }
   }),
   swapsnack: assert<Recipe>({
+    category: 'crafting',
     input: {
       candytruffle: 1,
       sootfootroot: 1,
@@ -451,6 +527,7 @@ export const Recipes = {
     }
   }),
   twicespicedradish: assert<Recipe>({
+    category: 'crafting',
     input: {
       sandradish: 1,
       crunchysalt: 1,
@@ -466,6 +543,7 @@ export const Recipes = {
     }
   }),
   pokeshidoll: assert<Recipe>({
+    category: 'crafting',
     input: {
       wood: 3,
     },
@@ -477,7 +555,83 @@ export const Recipes = {
       }]
     }
   }),
-  // TODO Cooked items & Dolly
+  'tm-000': craftTm('tm-Hyper Beam', [['tmm_dratini', 8], ['tmm_goomy', 5], ['tmm_tauros', 3]]),
+  // 'tm-001': craftTm('tm-Solar Beam', [['bounsweetsweet', 5], ['tmm_tropius', 3], ['tmm_foongus', 3]]),
+  'tm-002': craftTm('tm-Ice Punch', [['tmm_meditite', 3], ['tmm_cubchoo', 3]]),
+  // 'tm-003': craftTm('tm-Thunder Punch', [['tmm_meditite', 3], ['toxelsparks', 3]]),
+  // 'tm-004': craftTm('tm-Fire Punch', [['tmm_meditite', 3], ['charcadetsoot', 3]]),
+  // 'tm-010': craftTm('tm-Dig', [['tmm_diglett', 3], ['greavardwax', 3], ['orthwormtarnish', 3]]),
+  // 'tm-013': craftTm('tm-Thunderbolt', [['pachirisufur', 5], ['tadbulbmucus', 3], ['pichufur', 3]]),
+  // 'tm-014': craftTm('tm-Mega Drain', [['capsakidseed', 3], ['hoppipleaf', 3], ['tmm_skiddo', 3]]),
+  'tm-015': craftTm('tm-Sludge', [['tmm_croagunk', 5], ['tmm_grimer', 3], ['tmm_foongus', 3]]),
+  'tm-017': craftTm('tm-Fire Blast', [['tmm_numel', 5], ['tmm_larvesta', 3], ['tmm_torkoal', 3]]),
+  'tm-018': craftTm('tm-Earthquake', [['tmm_phanpy', 5], ['tmm_diglett', 3], ['tmm_barboach', 3]]),
+  'tm-021': craftTm('tm-Mud-Slap', [['tmm_wooper', 3]]),
+  // 'tm-024': craftTm('tm-Shadow Ball', [['tmm_gastly', 5], ['sandygastsand', 3], ['sinisteachip', 3]]),
+  // 'tm-027': craftTm('tm-Icy Wind', [['snomthread', 3], ['snoverberries', 3]]),
+  'tm-030': craftTm('tm-Swift', [['tmm_fletchling', 3]]),
+  // 'tm-031': craftTm('tm-Rock Tomb', [['rockruffrock', 3], ['klawfclaw', 3]]),
+  // 'tm-034': craftTm('tm-Overheat', [['tmm_litleo', 5], ['tmm_numel', 3], ['capsakidseed', 3]]),
+  // 'tm-035': craftTm('tm-Facade', [['komalaclaw', 3], ['tinkatinkhair', 3], ['stantlerhair', 3]]),
+  'tm-036': craftTm('tm-Aerial Ace', [['tmm_starly', 3], ['tmm_fletchling', 3]]),
+  'tm-038': craftTm('tm-Water Pulse', [['tmm_buizel', 3], ['tmm_magikarp', 3]]),
+  // 'tm-039': craftTm('tm-Rock Slide', [['naclisalt', 3], ['rockruffrock', 3], ['tmm_bonsly', 3]]),
+  // 'tm-041': craftTm('tm-Stone Edge', [['rolycolycoal', 5], ['rockruffrock', 3], ['klawfclaw', 3]]),
+  // 'tm-042': craftTm('tm-Leaf Storm', [['bounsweetsweet', 5], ['tmm_tropius', 3], ['toedscoolflaps', 3]]),
+  // 'tm-043': craftTm('tm-Close Combat', [['riolufur', 5], ['crabrawlershell', 3], ['tmm_makuhita', 3]]),
+  // 'tm-045': craftTm('tm-Shadow Claw', [['mimikyuscrap', 3], ['komalaclaw', 3]]),
+  // 'tm-046': craftTm('tm-Flash Cannon', [['varoomfume', 3], ['impidimphair', 3], ['spiritombfragment', 3]]),
+  'tm-048': craftTm('tm-Charge Beam', [['tmm_mareep', 3], ['tmm_dedenne', 3]]),
+  // 'tm-050': craftTm('tm-Hyper Voice', [['tmm_litleo', 5], ['tandemausfur', 3], ['skwovetfur', 3]]),
+  // 'tm-055': craftTm('tm-Bulldoze', [['mudbraymud', 3], ['sandygastsand', 3]]),
+  // 'tm-060': craftTm('tm-Rock Blast', [['naclisalt', 3], ['chewtleclaw', 3]]),
+  // 'tm-066': craftTm('tm-Play Rough', [['fidoughfur', 5], ['tandemausfur', 3], ['tinkatinkhair', 3]]),
+  'tm-067': craftTm('tm-Psyshock', [['tmm_meditite', 3], ['tmm_spoink', 3], ['tmm_drowzee', 3]]),
+  'tm-070': craftTm('tm-Giga Impact', [['tmm_tauros', 8], ['tmm_zangoose', 5], ['tmm_slakoth', 3]]),
+  // 'tm-072': craftTm('tm-Liquidation', [['arrokudascales', 3], ['wiglettsand', 3], ['tmm_buizel', 3]]),
+  // 'tm-076': craftTm('tm-Phantom Force', [['sinisteachip', 5], ['shuppetscrap', 3], ['greavardwax', 3]]),
+  // 'tm-077': craftTm('tm-Dragon Pulse', [['tmm_goomy', 5], ['swablufluff', 3], ['tatsugiriscales', 3]]),
+  // 'tm-078': craftTm('tm-Dazzling Gleam', [['hatennadust', 3], ['swablufluff', 3], ['fidoughfur', 3]]),
+  // 'tm-079': craftTm('tm-Fly', [['squawkabillyfeathre', 3], ['bombirdierfeather', 3], ['ruffletfeather', 3]]),
+  'tm-095': craftTm('tm-Fire Spin', [['tmm_growlithe', 3], ['tmm_torkoal', 3]]),
+  // 'tm-100': craftTm('tm-Surf', [['finneonscales', 5], ['finizenmucus', 3], ['wiglettsand', 3]]),
+  // 'tm-106': craftTm('tm-Waterfall', [['tmm_magikarp', 5], ['basculinfang', 3], ['arrokudascales', 3]]),
+  // 'tr-001': craftTr('tr-Protect', [['lechonkhair', 3], ['tmm_scatterbug', 3]]),
+  // 'tr-007': craftTr('tr-Thunder Wave', [['tmm_mareep', 3], ['pawmifur', 3]]),
+  'tr-008': craftTr('tr-Metronome', [['tmm_igglybuff', 3], ['tmm_happiny', 3]]),
+  // 'tr-010': craftTr('tr-Will-O-Wisp', [['salanditgas', 3], ['shuppetscrap', 3]]),
+  'tr-012': craftTr('tr-Confuse Ray', [['tmm_gastly', 3], ['tmm_mareep', 3]]),
+  'tr-013': craftTr('tr-Bulk Up', [['tmm_makuhita', 3], ['tmm_axew', 3]]),
+  // 'tr-014': craftTr('tr-Calm Mind', [['stantlerhair', 3], ['indeedeefur', 3]]),
+  // 'tr-015': craftTr('tr-Dragon Dance', [['tatsugiriscales', 3], ['tmm_gible', 3], ['noibatfur', 3]]),
+  'tr-017': craftTr('tr-Frenzy Plant', [['tmm_tropius', 8], ['tmm_skiddo', 5], ['tmm_cacnea', 3]]),
+  // 'tr-018': craftTr('tr-Blast Burn', [['houndourfang', 8], ['charcadetsoot', 5], ['tmm_growlithe', 3]]),
+  // 'tr-019': craftTr('tr-Hydro Cannon', [['qwilfishspines', 8], ['dondozowhisker', 5], ['luvdiscscales', 3]]),
+  // 'tr-020': craftTr('tr-Draco Meteor', [['tmm_goomy', 8], ['frigibaxscales', 5], ['applinjuice', 3]]),
+  'tr-021': craftTr('tr-Swords Dance', [['tmm_zangoose', 3], ['tmm_gible', 3], ['tmm_scyther', 3]]),
+  'tr-022': craftTr('tr-Iron Defense', [['tmm_bronzor', 3], ['tmm_pineco', 3]]),
+  // 'tr-023': craftTr('tr-Nasty Plot', [['tmm_meowth', 3], ['spiritombfragment', 3], ['tatsugiriscales', 3]]),
+  'tr-024': craftTr('tr-Amnesia', [['tmm_slowpoke', 3], ['tmm_slakoth', 3]]),
+  // 'tr-025': craftTr('tr-Agility', [['tmm_fletchling', 3], ['oricoriofeather', 3]]),
+  // 'tr-032': craftTr('tr-Hail', [['snoverberries', 3], ['delibirdparcel', 3], ['snomthread', 3]]),
+  'tr-033': craftTr('tr-Sunny Day', [['tmm_sunkern', 3], ['tmm_torkoal', 3], ['tmm_litleo', 3]]),
+  // 'tr-034': craftTr('tr-Rain Dance', [['shellosmucus', 3], ['azurillfur', 3], ['wattrelfeather', 3]]),
+  // 'tr-035': craftTr('tr-Sandstorm', [['hippopotassand', 3], ['silicobrasand', 3], ['sandygastsand', 3]]),
+  // 'tr-036': craftTr('tr-Reflect', [['tmm_drowzee', 3], ['flittledown', 3]]),
+  'tr-037': craftTr('tr-Light Screen', [['tmm_magnemite', 3], ['tmm_voltorb', 3]]),
+  'tr-046': craftTr('tr-Charm', [['azurillfur', 3], ['teddiursaclaw', 3]]),
+  // 'tr-052': craftTr('tr-Switcheroo', [['shuppetscrap', 3], ['tmm_sableye', 3], ['sinisteachip', 3]]),
+  // 'tr-053': craftTr('tr-Trick Room', [['hatennadust', 3], ['tmm_bronzor', 3], ['gothiaeyelash', 3]]),
+  // 'tr-054': craftTr('tr-Tailwind', [['ruffletfeather', 3], ['rookideefeather', 3], ['bombirdierfeather', 3]]),
+  // 'tr-060': craftTr('tr-Substitute', [['mimikyuscrap', 3], ['azurillfur', 3], ['falinkssweat', 3]]),
+  'tr-077': craftTr('tr-Endure', [['tmm_scatterbug', 3]]),
+  'tr-079': craftTr('tr-Imprison', [['tmm_bronzor', 3], ['tmm_zorua', 3]]),
+  // 'tr-080': craftTr('tr-Electric Terrain', [['pincurchinspines', 3], ['tadbulbmucus', 3], ['pawmifur', 3]]),
+  // 'tr-081': craftTr('tr-Grassy Terrain', [['tmm_flabebe', 3], ['tmm_sunkern', 3], ['fomantisleaf', 3]]),
+  'tr-082': craftTr('tr-Misty Terrain', [['tmm_klefki', 3], ['tmm_igglybuff', 3], ['tmm_flabebe', 3]]),
+  // 'tr-083': craftTr('tr-Psychic Terrain', [['tmm_slowpoke', 3], ['indeedeefur', 3], ['tmm_drowzee', 3]]),
+  'tr-088': craftTr('tr-Taunt', [['tmm_meowth', 3], ['tmm_sableye', 3], ['tmm_sneasel', 3]]),
+  'tr-090': craftTr('tr-Fake Tears', [['tmm_bonsly', 3], ['teddiursaclaw', 3]]),
 }
 
 export type RecipeId = keyof typeof Recipes

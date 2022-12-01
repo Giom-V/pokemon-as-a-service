@@ -41,6 +41,10 @@ export function item(item: ItemId): string {
     // Should load from hosting
     return `/images/sprites/items/potw-item-tr-${type}.png`
   }
+  if (item?.startsWith('tmm_')) {
+    // Most* of TM Machine matrials
+    return `/images/sprites/items/potw-item-azurillfur.png`
+  }
   if (ITEMS[item] && ITEMS[item].category === 'berry') {
     return `/images/sprites/berries/${item}.png`
   }
