@@ -3,10 +3,10 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import getQuestArgs from 'src/app/to-requirements';
-import { Recipe, Recipes, RecipeId } from '../../../../../shared/src/crafting';
+import { Recipe, Recipes, RecipeId, RecipeCategory } from '../../../../../shared/src/crafting';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
 import { Users, F } from '../../../../../shared/src/server-types';
-import { ItemId } from '../../../../../shared/src/items-list';
+import { ItemId, ITEMS } from '../../../../../shared/src/items-list';
 
 @Component({
   selector: 'page-craft',
@@ -18,8 +18,12 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   @ViewChild('error') error?: ElementRef
   user: Users.Doc
   processedRecipes = false
-  availableRecipes: Recipe[] = []
-  unavailableRecipes: Recipe[] = []
+  availableRecipes: Record<RecipeCategory, Recipe[]> = {
+    crafting: [], tmmachine: []
+  }
+  unavailableRecipes: Record<RecipeCategory, Recipe[]> = {
+    crafting: [], tmmachine: []
+  }
   selected?: Recipe
   reasons: Partial<Record<ItemId, string>> = {}
   errorMsg: string = ''
@@ -36,6 +40,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   ) {}
 
   getInventoryCount(item: string) {
+    if (!this.user) return -1
     return this.user.items[item as ItemId] ?? 0
   }
 
@@ -64,14 +69,14 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       if (!user) return
       this.user = user
       const args = await getQuestArgs(this.user, this.locations, this.firebase)
-      this.availableRecipes = []
-      this.unavailableRecipes = []
+      this.availableRecipes = {crafting: [], tmmachine: []}
+      this.unavailableRecipes = {crafting: [], tmmachine: []}
       Object.entries(Recipes).forEach(([key, value]) => {
         const available = this.isAvailable(value, args)
         if (available === true) {
-          this.availableRecipes.push(value)
+          this.availableRecipes[value.category].push(value)
         } else {
-          this.unavailableRecipes.push(value)
+          this.unavailableRecipes[value.category].push(value)
           this.reasons[value.output] = available // Returns unlock msg 
         }
       })
@@ -84,7 +89,8 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   }
 
   openCraftingDialog(item: ItemId) {
-    this.selected = Recipes[item]
+    const recipe = Object.entries(Recipes).find(([key, value]) => value.output === item)
+    this.selected = recipe[1]
     this.crafting.nativeElement.showModal()
   }
   
@@ -112,6 +118,11 @@ export class PageCraftComponent implements OnInit, OnDestroy {
         this.close()
       }
     })    
+  }
+
+  label(item: string) {
+    if (!item) return item
+    return ITEMS[item]?.label ?? item
   }
 
   /** Close all dialogs on this page. */
