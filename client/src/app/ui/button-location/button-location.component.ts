@@ -6,23 +6,10 @@ import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { Badge } from '../../../../../shared/src/badge3';
-import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, LocationId, Tides, WeatherType } from '../../../../../shared/src/locations-list';
+import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, LocationId, Tides, WeatherType, iconMap } from '../../../../../shared/src/locations-list';
 import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
 import { F, Users } from '../../../../../shared/src/server-types';
 import { Swarms } from '../../../../../shared/src/swarms';
-
-const iconMap: Record<WeatherType, string> = {
-  Cloudy: 'wb_cloudy',
-  'Diamond Dust': 'flare',
-  Fog: 'reorder',
-  'Heat Wave': 'whatshot',
-  Rain: 'invert_colors',
-  Sandstorm: 'blur_on',
-  Snow: 'ac_unit',
-  Sunny: 'wb_sunny',
-  Thunderstorm: 'flash_on',
-  Windy: 'reply_all',
-}
 
 const timeOfDay = (localDate: Spacetime) => {
   if (localDate.hour() > 6 && localDate.hour() <= 18) {

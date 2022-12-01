@@ -19,6 +19,7 @@ export class ButtonNotificationsComponent implements OnInit {
     RAID_COMPLETE: '/images/sprites/items/potw-item-raidpass.png',
     RAID_EXPIRE: '/images/sprites/items/potw-item-raidpass.png',
     VOYAGE_COMPLETE: '/images/sprites/items/potw-item-voyagepass.png',
+    BATTLE_LEADERBOARD: '/images/sprites/items/potw-item-tm-Normal.png',
   }
   exec = false
 

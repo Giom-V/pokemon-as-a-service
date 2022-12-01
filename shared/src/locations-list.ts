@@ -84,6 +84,19 @@ export interface Location {
   unown?: PokemonForm
 }
 
+export const iconMap: Record<WeatherType, string> = {
+  Cloudy: 'wb_cloudy',
+  'Diamond Dust': 'flare',
+  Fog: 'reorder',
+  'Heat Wave': 'whatshot',
+  Rain: 'invert_colors',
+  Sandstorm: 'blur_on',
+  Snow: 'ac_unit',
+  Sunny: 'wb_sunny',
+  Thunderstorm: 'flash_on',
+  Windy: 'reply_all',
+}
+
 // Try to put timezone strings here for type-safety
 export type Timezone =
   'Africa/Johannesburg' |
