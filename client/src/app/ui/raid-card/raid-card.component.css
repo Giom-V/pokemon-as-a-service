@@ -1,0 +1,24 @@
+:host {
+  display: inline-block;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+
+.special {
+  background-color: var(--type-fire);
+}
+
+div.container {
+  width: 132px;
+  display: grid;
+  border: solid 1px var(--app-text-color);
+  padding-top: 4px;
+  padding-left: 6px;
+  padding-right: 6px;
+  text-align: center;
+  /* display: inline-block; */
+}
+
+sprite-pokemon {
+  padding-left: 6px;
+}

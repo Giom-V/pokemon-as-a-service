@@ -1,0 +1,13 @@
+<div class="container">
+  <sprite-pokemon badge="{{boss}}" class="classified"></sprite-pokemon>
+  <br>
+  <span class="rating">{{stars}}</span>
+  <div *ngIf="reason">
+    <em>{{reason}}</em>
+  </div>
+  <div *ngIf="players">
+    <strong>{{players}}</strong>
+  </div>
+  <button mat-button *ngIf="cancellable" (click)="sendClear()" [disabled]="exec">Remove</button>
+  <button mat-button (click)="join()">Join</button>
+</div>

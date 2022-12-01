@@ -144,103 +144,96 @@
   <span title>Active Raids</span>
   <div id="my-raids" *ngIf="myRaids">
     <h3>Current raids you are hosting</h3>
-    <ul id="my-raids-list">
-      <li *ngFor="let item of myRaids">
-        <a class="raid"
-            href="/raids?{{item.id}}">
-            <!-- routerLink="/raids" [queryParams]="item.query"> -->
-          Versus
-          <sprite-pokemon badge="{{item.boss}}" class="classified small">
-          </sprite-pokemon>
-        </a>
-        &emsp;
-        {{item.rating}} ☆
-        &emsp;
-        {{item.players}}/{{item.playerMax}}
-      </li>
-    </ul>
+    <br><br>
+    <raid-card *ngFor="let item of myRaids" [id]="item.id" [boss]="item.boss" [rating]="item.rating" [players]="item.reason + '/' + item.playerMax"
+      (cancel)="clear($event)">
+    </raid-card>
   </div>
 
   <div id="joined-raids" *ngIf="joinedRaids">
     <h3>Joined raids</h3>
     <button mat-button (click)="clearAll()" id="raid-clear" [disabled]="exec.clear">Clear all raids</button>
-    <ul id="joined-raids-list">
-      <li *ngFor="let item of joinedRaids">
-        <a class="raid"
-            href="/raids?{{item.id}}">
-            <!-- routerLink="/raids" [queryParams]="item.query"> -->
-          Versus
-          <sprite-pokemon badge="{{item.boss}}" class="classified small">
-          </sprite-pokemon>
-        </a>
-        &emsp;
-        {{item.rating}} ☆
-        &nbsp;-&nbsp;
-        {{item.reason}}
-        <button mat-button (click)="clear(item.id)" [disabled]="exec.clear">Remove</button>
-      </li>
-    </ul>
+    <br><br>
+    <raid-card *ngFor="let item of joinedRaids" [id]="item.id" [boss]="item.boss" [rating]="item.rating" [reason]="item.reason" [exec]="exec.clear" [cancel]="true"
+      (cancel)="clear($event)">
+    </raid-card>
   </div>
 
   <div id="public-raids" *ngIf="publicRaids">
     <h3>Public raids</h3>
     <small>There are {{publicRaids.length}} public raids.</small>
     <br>
-    <input [(ngModel)]="publicRaidFilter" placeholder="Search Badge ID, Label, or Stars" />
+    <button mat-button (click)="joinAny()">Join Any Raid</button>
     <br>
-    <ul id="public-raids-list">
-      <li *ngFor="let item of filteredPublicRaids">
-        <a class="raid"
-            href="/raids?{{item.id}}">
-            <!-- routerLink="/raids" [queryParams]="item.query"> -->
-          Versus
-          <sprite-pokemon badge="{{item.boss}}"
-            class="classified small">
-          </sprite-pokemon>
-        </a>
-        &emsp;
-        {{item.rating}} ☆
-      </li>
-    </ul>
+    <input [(ngModel)]="publicRaidFilter" placeholder="Search Badge ID, Label, or Stars" />
+    <br><br><br>
+    <raid-card *ngFor="let item of filteredPublicRaids" [id]="item.id" [boss]="item.boss" [rating]="item.rating" [special]="false"
+      (cancel)="clear($event)">
+    </raid-card>
   </div>
 </collapsible-card>
 
-<mat-card *ngIf="raid && raid?.state === 0">
-  <sprite-pokemon class="classified" [badge]="boss"></sprite-pokemon>
-  <br>
-  <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
-  <small>
-    You are in <b>{{location}}</b>. The weather is <b>{{weather}}</b>.
-  </small>
-  <br>
-  <small>Hosted by {{host}}@</small><br>
-  <small>Expires at
-    <!-- <time class="underline" datetime="{{expireDateIso}}"> -->
-    <time class="underline">
-      {{expireDate}}
-    </time>
-  </small><br>
-  <br><br>
-  A raid Pokémon has been found!<br>
-  <b id="share" (click)="shareRaid()">Share this</b> with your teammates:<br>
-  <small><a href="/raids?{{raidId}}">
-    pokemon-of-the-week.firebaseapp.com/raids?{{raidId}}
-  </a></small>
-  <br>
-  <small>
-    Join the Raids <a href="https://chat.google.com/room/AAAA9pHq-00" target="_blank">
-      Chat
-    </a>.
-  </small>
-  <br>
+<collapsible-card *ngIf="hosting && raidIsWishable">
+  <mart-section label="Raid Materials"
+    items="wishingpiece" mode="buy">
+  </mart-section>
+</collapsible-card>
 
-  <br><br>
-  <p *ngIf="raidFull">
-    This raid will have the full number of players.
-  </p>
-  <p *ngIf="!raidFull">
-    {{raidPlayers}} / {{raidMax}} players have joined.
-  </p>
+<collapsible-card *ngIf="notInRaid">
+  <mart-section label="Raid Materials"
+    items="wishingpiece,raidpass,amuletcoin" mode="buy">
+  </mart-section>
+</collapsible-card>
+
+<mat-card *ngIf="raid && raid?.state === 0">
+  <table class="raid-header">
+    <tr>
+      <td>
+        <sprite-pokemon class="classified" [badge]="boss"></sprite-pokemon>
+      </td>
+      <td>
+        <span class="type {{types[0]}}">{{types[0]}}</span>
+        <span *ngIf="types[1]">/</span>
+        <span *ngIf="types[1]" class="type {{types[1]}}">{{types[1]}}</span>
+        <br>
+        <span>{{stars}}</span>
+        <br><br>
+        <span>
+          <mat-icon>{{iconMap[weather]}}</mat-icon> <b>{{location}}</b>
+        </span>
+      </td>
+      <td>
+        <small>Hosted by {{host}}@</small><br>
+        <!-- <small>
+          You are in <b>{{location}}</b>. The weather is <b>{{weather}}</b>.
+        </small> -->
+        <br>
+        <small>Expires at
+          <!-- <time class="underline" datetime="{{expireDateIso}}"> -->
+          <time class="underline">
+            {{expireDate}}
+          </time>
+        </small>
+        <br>
+        <small>
+          <mat-icon id="share" (click)="shareRaid()">share</mat-icon> Others can join at:
+        </small>
+        <small><a href="/raids?{{raidId}}">
+          pokemon-of-the-week.firebaseapp.com/raids?{{raidId}}
+        </a></small>
+        <br>
+        <small>
+          Join the
+          <a href="https://chat.google.com/room/AAAA9pHq-00" target="_blank">
+            Raids Chat</a> to discuss strategies.
+        </small>
+      </td>
+    </tr>
+  </table>
+  <br>
+  <br>
+  A rare Pokémon has been found! Get ready for a raid battle!<br>
+  <br>
   <p *ngIf="!notInRaid">
     You have selected:
     <span *ngFor="let item of playerArray">
@@ -267,14 +260,17 @@
         </a>
     </small>
     <br>
-    <mart-section label="Raid Materials"
-      items="wishingpiece,raidpass" mode="buy">
-    </mart-section>
   </div>
+  <p *ngIf="raidFull">
+    This raid will have the full number of players.
+  </p>
+  <p *ngIf="!raidFull">
+    {{raidPlayers}} / {{raidMax}} players have joined.
+  </p>
   <br>
-  <table>
+  <table class="raid-players">
     <tr *ngFor="let item of playerArray">
-      <td>
+      <td class="col-tank">
         <span *ngIf="item.ready">✔️</span>
         <button class="tank" *ngIf="item.tank" (click)="tank(item.key, false)" [disabled]="exec.tank" title="Player has high position">
           🥇
@@ -283,13 +279,13 @@
           🥇
         </button>
       </td>
-      <td>
+      <td class="col-ldap">
         <small class="uppercase">{{item.ldap}}@</small>
       </td>
-      <td>
+      <td class="col-species">
         <sprite-pokemon badge="{{item.species}}" [dialog]="true"></sprite-pokemon>
       </td>
-      <td>
+      <td class="col-item">
         <sprite-item *ngIf="item.item" item="{{item.item}}"></sprite-item>
       </td>
     </tr>
@@ -309,16 +305,15 @@
     <small *ngIf="raidIsWishable">
       Use a Wishing Piece to change the encounter. You have {{wishingPieces}} pieces.
     </small>
-    <mart-section label="Raid Materials"
-      items="wishingpiece" mode="buy" *ngIf="raidIsWishable">
-    </mart-section>
     <br><br>
   </div>
 
   <div *ngIf="!notInRaid">
     <span>Species Clause is <b>ON</b></span>
-    <pokemon-dialog #pokemon></pokemon-dialog>
-    <button mat-button raised (click)="openItems()">Select Item</button>
+    <div>
+      <pokemon-dialog #pokemon></pokemon-dialog>
+      <button mat-button raised (click)="openItems()"><mat-icon>business_center</mat-icon>Select Item</button>
+    </div>
     <dialog-items #items [multiuse]="false" [max]="1"></dialog-items>
     <li *ngFor="let info of battleInfo">
       {{info}}
@@ -326,14 +321,15 @@
     <mat-slide-toggle id="ready" [(ngModel)]="playerIsReady">
       Ready
     </mat-slide-toggle>
+    <br><br>
     <button mat-button raised id="raid-select" (click)="select()" [disabled]="exec.select">
-      Select
+      <mat-icon>publish</mat-icon>Select
     </button>
     <br>
   </div>
   <br><span id="picker-msg"></span>
   <br><br>
-  <button mat-button id="raid-leave" raised (click)="leave()" [disabled]="exec.leave">
+  <button mat-button *ngIf="!notInRaid" id="raid-leave" raised (click)="leave()" [disabled]="exec.leave">
     Leave Raid
   </button>
   <br><br>
@@ -427,31 +423,59 @@
   </p>
   <br>
   <strong>1-Star</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[1]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[1]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>2-Star</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[2]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[2]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>3-Star</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[3]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[3]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>4-Star</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[4]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[4]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>5-Star</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[5]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[5]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>Tiny Raid</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[7]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[7]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>Expert Raid</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[8]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[8]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>Grand Underground Raid</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[9]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[9]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
   <br><br>
   <strong>Legendary Raid</strong><br>
-  <sprite-item *ngFor="let item of raidPrizes[10]" item="{{item}}"></sprite-item>
+  <div *ngFor="let pool of raidPrizes[10]">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </div>
+  <br><br>
+  <strong>Prizes dependent on type</strong><br>
+  <span *ngFor="let pool of allTypePrizes">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </span>
+  <br><br>
+  <strong>Prizes dependent on boss</strong><br>
+  <span *ngFor="let pool of bossPrizes">
+    <sprite-item *ngFor="let item of pool" item="{{item}}"></sprite-item>
+  </span>
   <br><br>
   <button mat-button raised (click)="closePrizes()">
     Close

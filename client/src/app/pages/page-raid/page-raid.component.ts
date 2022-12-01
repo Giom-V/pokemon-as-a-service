@@ -3,7 +3,7 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Badge } from '../../../../../shared/src/badge3';
-import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
+import { BadgeId, PokemonId, Type } from '../../../../../shared/src/pokemon/types';
 import * as RB from '../../../../../shared/src/raid-bosses'
 import * as Sprite from '../../../../../shared/src/sprites'
 import * as Pkmn from '../../../../../shared/src/pokemon'
@@ -13,13 +13,14 @@ import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattleRaidComponent } from 'src/app/ui/battle-raid/battle-raid.component';
 import { Users } from '../../../../../shared/src/server-types';
-import { getAvailableBosses } from '../../../../../shared/src/raid-bosses';
+import { getAvailableBosses, bossPrizes } from '../../../../../shared/src/raid-bosses';
 import { LocationService } from 'src/app/service/location.service';
-import { Globe, LocationId } from '../../../../../shared/src/locations-list';
+import { Globe, LocationId, iconMap } from '../../../../../shared/src/locations-list';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 import {raidBattleSettings} from '../../../../../shared/src/raid-settings'
-import { potentialPrizes } from '../../../../../shared/src/raid-prizes';
+import { potentialPrizes, allTypePrizes } from '../../../../../shared/src/raid-prizes';
 import getQuestArgs from 'src/app/to-requirements';
+import randomItem from '../../../../../shared/src/random-item';
 
 interface Raid {
   state: number
@@ -118,6 +119,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     ],
   }
   raidPrizes = potentialPrizes
+  allTypePrizes = allTypePrizes
+  bossPrizes = Object.values(bossPrizes)
 
   myRaids: ListedRaid[] = []
   joinedRaids: ListedRaid[] = []
@@ -140,7 +143,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   bossSprite?: string
   expireDate?: string
   expireDateIso?: string
-  types?: string
+  types?: Type[]
   rating?: number
   stars?: string
   locationKey?: LocationId
@@ -162,6 +165,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
       .map(boss => Badge.fromLegacy(boss.species).toLabel() + (boss.condition ? "*" : ""))
       .join(', ')
   }
+  iconMap = iconMap
 
   exec = {
     claimPrizes: false,
@@ -306,7 +310,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
 
       if (data.state === 0 || data.state === 2 || data.state === 4) {
         const p = Pkmn.get(this.raid.boss)
-        this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
+        this.types = [p.type1, p.type2]
         this.rating = data.rating
         this.stars = '☆'.repeat(this.rating)
 
@@ -766,6 +770,14 @@ export class PageRaidComponent implements OnDestroy, OnInit {
       url: `https://pokemon-of-the-week.web.app/multiplayer/raids?${this.raidId}`
     }
     await navigator.share(shareData)
+  }
+
+  joinAny() {
+    // Join random raid
+    if (this.publicRaids.length) {
+      const randomRaid = randomItem(this.publicRaids)
+      window.location.href = `/raids?${randomRaid.id}`
+    }
   }
 
   /**
