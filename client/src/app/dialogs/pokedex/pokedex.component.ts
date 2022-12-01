@@ -29,6 +29,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
   user?: Users.Doc
   badge?: Badge
   canTag: boolean = false
+  uncaught: boolean = false
   pokemon?: PokemonDoc
   eggGroup: string[]
   eggBase: string[]
@@ -108,9 +109,10 @@ export class PokedexDialog implements OnInit, OnDestroy {
     this.firebaseListener?.unsubscribe()
   }
 
-  openDex(pkmnId: PokemonId, canTag: boolean = false) {
+  openDex(pkmnId: PokemonId, canTag: boolean = false, uncaught: boolean = false) {
     this.badge = new Badge(pkmnId)
     this.canTag = canTag
+    this.uncaught = uncaught
     const lookupId = this.badge.toLegacyString()
     this.pokemon = Pkmn.get(lookupId)!
     this.key = (this.pokemon as any)['key'] as BadgeId

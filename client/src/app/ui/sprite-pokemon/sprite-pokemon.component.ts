@@ -65,6 +65,8 @@ const validMegas = [
   P.Diancie,
 ]
 
+// See https://msikma.github.io/pokesprite/overview/dex-gen8.html for more icons
+
 @Component({
   selector: 'sprite-pokemon',
   templateUrl: './sprite-pokemon.component.html',
@@ -74,6 +76,7 @@ export class SpritePokemonComponent implements OnChanges {
   @Input('badge') badge?: PokemonId | string
   @Input('held') held?: ItemId | string
   @Input('dialog') showDialog = false
+  @Input('uncaught') uncaught = false
   @Input('tag') canTag = false
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('ddex') ddex?: ElementRef<PokedexDialog>
@@ -134,7 +137,7 @@ export class SpritePokemonComponent implements OnChanges {
     if (this.showDialog) {
       this.dialogs.openPokedex({
         badge: this.badge as PokemonId,
-      }, this.canTag)
+      }, this.canTag, this.uncaught)
     }
   }
 }

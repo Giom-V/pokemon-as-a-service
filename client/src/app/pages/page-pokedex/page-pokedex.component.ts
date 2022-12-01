@@ -45,7 +45,7 @@ interface Gate {
 }
 
 const LAZY_LOAD_MS = 500
-const MAX_REGIONS = 6 // Kalos
+const MAX_REGIONS = 7 // Alola
 
 @Component({
   selector: 'app-page-pokedex',

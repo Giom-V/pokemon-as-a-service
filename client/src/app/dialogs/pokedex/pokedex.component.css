@@ -14,9 +14,13 @@ div[secondary] {
 
 .main-sprite {
   float:right;
-  margin-top: -64px;
+  margin-top: -96px;
   margin-right: 30px;
   width: 60px;
+}
+
+img.main-sprite.uncaught {
+  filter: contrast(0);
 }
 
 .moveset-tab {
@@ -65,7 +69,7 @@ table.nav .r {
 }
 
 td.min {
-  width: 38px;
+  width: 56px;
 }
 
 td.min div {
@@ -91,4 +95,8 @@ sprite-item.method, sprite-item.caught {
 
 .tag.button {
   cursor: pointer;
+}
+
+div.uncaught img {
+  margin-top: -26px;
 }

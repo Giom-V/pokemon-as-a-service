@@ -1,7 +1,7 @@
 <h1 mat-dialog-title *ngIf="pokemon">
   {{pokemon.species}}
 </h1>
-<div mat-dialog-content *ngIf="pokemon">
+<div mat-dialog-content *ngIf="pokemon && uncaught !== true">
   <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2">
     {{pokemon.type1}}
   </span>
@@ -96,23 +96,27 @@
           ←
         </td>
         <td class='l min' *ngIf="pokemonEvoPrev?.length">
-          <div *ngFor="let p of pokemonEvoPrev">
-            <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">
-            </sprite-pokemon>
-            <br>
-          </div>
-          ⮞
+          <span>
+            <div *ngFor="let p of pokemonEvoPrev">
+              <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">
+              </sprite-pokemon>
+              <br>
+            </div>
+            ⮞
+          </span>
         </td>
         <td class='c min'>
           <img class="small" src="{{sprite}}" />
         </td>
         <td class='r min' *ngIf="pokemonEvoNext?.length">
-          ⮞
-          <div *ngFor="let p of pokemonEvoNext">
-            <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">
-            </sprite-pokemon>
-            <br>
-          </div>
+          <span>
+            ⮞
+            <div *ngFor="let p of pokemonEvoNext">
+              <sprite-pokemon class="small" badge="{{p}}" (click)="openDex(p)">
+              </sprite-pokemon>
+              <br>
+            </div>
+          </span>
         </td>
         <td class='r'>
           <sprite-pokemon class="small" *ngIf="pokemonOnePlus"
@@ -342,6 +346,39 @@
     </mat-tab>
   </mat-tab-group>
 </div>
+
+<div mat-dialog-content class="uncaught" *ngIf="uncaught === true">
+  <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2">
+    {{pokemon.type1}}
+  </span>
+  <span *ngIf="pokemon.type2">
+    <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+    <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
+  </span>
+
+  <small>
+    #{{natDexNo}}
+  </small>
+  <br>
+
+  <img class="main-sprite uncaught" src="{{sprite}}" />
+
+  <div *ngIf="unlocked.areas">
+    <h3>Areas</h3>
+    <div *ngFor="let item of criteria">
+      <sprite-item item="{{item.item}}" class="method"></sprite-item> ({{item.rarity}})
+      <br>
+      <div *ngFor="let method of item.method">
+        - {{method}}<br>
+      </div>
+      <hr>
+    </div>
+    <p *ngIf="!criteria">
+      Cannot be encountered through standard means.
+    </p>
+  </div>
+</div>
+
 <ul mat-dialog-actions>
   <button mat-button cdkFocusInitial (click)="close()">Close</button>
 </ul>

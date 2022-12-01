@@ -21,7 +21,6 @@
 :host(.uncaught) img {
   filter: grayscale(100%);
   opacity: 0.5;
-  cursor: initial;
 }
 
 :host(.invalid) img {
