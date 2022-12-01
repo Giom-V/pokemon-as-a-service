@@ -25,8 +25,7 @@ export interface SharedRaidSetting {
   /**
    * List of potential prizes that you may get from winning in common/uncommon/rare pools.
    */
-  // prizes: [ItemId[], ItemId[], ItemId[]]
-  prizes: ItemId[]
+  prizes: [ItemId[], ItemId[], ItemId[]]
   /**
    * Specifies eligibility to create one of these raids,
    * but does not apply to joining one.

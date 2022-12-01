@@ -1,83 +1,191 @@
 import { ItemId } from './items-list';
+import { Type } from './pokemon/types';
 import * as Prizes from './prizes'
 
+const commonBerries = [
+  ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TYPE_RSE_BERRY
+]
+
+const uncommonBerries = [
+  ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_TREASURE_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY
+]
+
+const tms = [
+  ...Prizes.TMS_ALL
+]
+
+const trs = [
+  ...Prizes.TRS_ALL
+]
+
+const commonTreasure = [
+  ...Prizes.RAIDS_1
+]
+
+const uncommonTreasure = [
+  ...Prizes.TREASURE, ...Prizes.RAIDS_2
+]
+
+const rareTreasure = [
+  ...Prizes.TREASURE_RARE, ...Prizes.RAIDS_3
+]
+
+const commonBalls = [
+  ...Prizes.BALLS_C, ...Prizes.BALLS_D
+]
+
+const commonItems = [
+  ...Prizes.TYPE_ITEMS
+]
+
+const evos = [
+  ...Prizes.DPP_EVOS, ...Prizes.EVO_STONES,
+]
+
+const commonMap: Record<Type, ItemId[]> = {
+  Bug: ['silverpowder'],
+  Normal: ['silkscarf'],
+  Fighting: ['blackbelt'],
+  Flying: ['sharpbeak'],
+  Fire: ['charcoal'],
+  Poison: ['poisonbarb'],
+  Fairy: ['silkscarf'],
+  Ghost: ['spelltag'],
+  Psychic: ['twistedspoon'],
+  Dark: ['blackglasses'],
+  Dragon: ['dragonfang'],
+  Steel: ['metalcoat'],
+  Water: ['mysticwater'],
+  Grass: ['miracleseed'],
+  Ice: ['nevermeltice'],
+  Electric: ['magnet'],
+  Ground: ['softsand'],
+  Rock: ['hardstone'],
+  Status: [],
+}
+
+const uncommonMap: Record<Type, ItemId[]> = {
+  Bug: ['stickybarb', 'tanga', 'buggem'],
+  Normal: ['everstone', 'chilan', 'normalgem'],
+  Fighting: ['expertbelt', 'chople', 'fightinggem'],
+  Flying: ['prettywing', 'coba', 'flyinggem'],
+  Fire: ['firestone', 'occa', 'firegem'],
+  Poison: ['blacksludge', 'kebia', 'poisongem'],
+  Fairy: ['shinystone', 'roseli', 'fairygem'],
+  Ghost: ['mentalherb', 'kasib', 'ghostgem'],
+  Psychic: ['dawnstone', 'payapa', 'psychicgem'],
+  Dark: ['duskstone', 'colbur', 'darkgem'],
+  Dragon: ['dragonscale', 'haban', 'dragongem'],
+  Steel: ['ironball', 'babiri', 'steelgem'],
+  Water: ['waterstone', 'passho', 'watergem'],
+  Grass: ['leafstone', 'rindo', 'grassgem'],
+  Ice: ['icestone', 'yache', 'icegem'],
+  Electric: ['thunderstone', 'wacan', 'electricgem'],
+  Ground: ['ovalstone', 'shuca', 'groundgem'],
+  Rock: ['nugget', 'charti', 'rockgem'],
+  Status: [],
+}
+
+const rareMap: Record<Type, ItemId[]> = {
+  Bug: ['insectplate', 'zbuginium', 'bugmemory'],
+  Normal: ['pixieplate','znormalium', 'normalgem'],
+  Fighting: ['fistplate','zfightinium', 'fightingmemory'],
+  Flying: ['skyplate','zflyinium', 'flyingmemory'],
+  Fire: ['flameplate','zfirium', 'firememory'],
+  Poison: ['toxicplate','zpoisonium', 'poisonmemory'],
+  Fairy: ['pixieplate','zfairium', 'fairymemory'],
+  Ghost: ['spookyplate','zghostium', 'ghostmemory'],
+  Psychic: ['mindplate','zpsychicium', 'psychicmemory'],
+  Dark: ['dreadplate','zdarkinium', 'darkmemory'],
+  Dragon: ['dracoplate','zdragonium', 'dragonmemory'],
+  Steel: ['ironplate','zsteelium', 'steelmemory'],
+  Water: ['splashplate','zwaterium', 'watermemory'],
+  Grass: ['meadowplate','zgrassium', 'grassmemory'],
+  Ice: ['icicleplate','zicium', 'icememory'],
+  Electric: ['zapplate','zelectrium', 'electricmemory'],
+  Ground: ['earthplate','zgroundium', 'groundmemory'],
+  Rock: ['stoneplate','zrockium', 'rockmemory'],
+  Status: [],
+}
+
+export const allTypePrizes = [...Object.values(commonMap), ...Object.values(uncommonMap)]
+
+export const typePrizes = (types: (Type | undefined)[], rarity: 'common' | 'uncommon' | 'rare'): ItemId[] => {
+  const pool: ItemId[] = []
+  const typeA = types[0] as Type
+  const typeB = types[1] ?? types[0] as Type
+  const prizesMap = (() => {
+    if (rarity === 'common') return commonMap
+    if (rarity === 'uncommon') return uncommonMap
+    return rareMap
+  })()
+  pool.push(...(prizesMap[typeA] as unknown as ItemId[]))
+  pool.push(...(prizesMap[typeB] as unknown as ItemId[]))
+  return pool
+}
+
 // [star count]: ['prize 1', 'prize 2']
-export const potentialPrizes: ItemId[][] = [
-  ['pokeball'],
+type RaidPrizes = [ItemId[], ItemId[], ItemId[]]
+export const potentialPrizes: RaidPrizes[] = [
+  [['pokeball'], ['pokeball'], ['pokeball']],
   /* 1-Star */
   [
-    ...Prizes.TYPE_RSE_BERRY,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
-    ...Prizes.TRS_BW, ...Prizes.TRS_XY,
-    ...Prizes.BALLS_C, ...Prizes.BALLS_D,
-    ...Prizes.TREASURE, ...Prizes.RAIDS_1
+    [...commonBerries, ...commonTreasure, ...commonBalls],
+    [...uncommonBerries, ...uncommonTreasure, ...trs],
+    [...rareTreasure, ...tms],
   ],
   /* 2-Star */
   [
-    ...Prizes.TYPE_RSE_BERRY,
-    ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
-    ...Prizes.TMS_BW,  ...Prizes.TMS_XY, ...Prizes.HMS,
-    ...Prizes.TYPE_ITEMS_A, ...Prizes.TYPE_ITEMS_B,
-    ...Prizes.TREASURE, ...Prizes.RAIDS_1
+    [...commonBerries, ...commonTreasure, ...commonBalls, ...commonItems],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...Prizes.EVO_STONES],
+    [...rareTreasure, ...tms],
   ],
   /* 3-Star */
   [
-    ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B,
-    ...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
-    ...Prizes.TRS_BW, ...Prizes.TRS_XY,
-    ...Prizes.RAIDS_2, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_PINCH_BERRY,
+    [...commonBerries, ...commonTreasure, ...commonBalls, ...commonItems],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...Prizes.EVO_STONES],
+    [...rareTreasure, ...tms],
   ],
   /* 4-Star */
   [
-    ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_BW_HOLD,
-    ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
-    ...Prizes.TRS_BW, ...Prizes.TRS_XY,
-    ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
+    [...commonBerries, ...commonTreasure, ...commonBalls, ...commonItems],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos],
+    [...rareTreasure, ...tms],
   ],
   /* 5-Star */
   [
-    ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
-    ...Prizes.TMS_BW, ...Prizes.TMS_XY, ...Prizes.HMS,
-    ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
+    [...commonBerries, ...commonTreasure],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos],
+    [...rareTreasure, ...tms, ...Prizes.HMS],
   ],
   /* 6-Star */
   [
-    ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TYPE_RSE_BERRY,
-    ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
-    ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
-    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TMS_XY, ...Prizes.TRS_XY,
-    ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS, ...Prizes.HMS,
+    [...commonBerries, ...uncommonTreasure],
+    [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
+    [...tms, ...Prizes.HMS],
   ],
   /* 7-Star (Tiny) */
   [
-    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
-    ...Prizes.TYPE_RSE_BERRY,
-    ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
-    ...Prizes.INCENSE, ...Prizes.TREASURE_RARE,
+    [...commonBerries, ...commonTreasure],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.INCENSE],
+    [...tms, ...rareTreasure],
   ],
   /* 8-Star (Expert) */
   [
-    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD,
-    ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
-    ...Prizes.TRS_BW, ...Prizes.TRS_XY,
-    ...Prizes.TYPE_TREASURE_BERRY,
+    [...commonBerries, ...commonTreasure],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD],
+    [...tms, ...rareTreasure],
   ],
   /* 9-Star (Fossil) */
   [
-    ...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.FOSSILS, ...Prizes.EVO_STONES,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
-    ...Prizes.TRS_BW, ...Prizes.TRS_XY,
-    ...Prizes.RAIDS_3,
+    [...commonBerries, ...commonTreasure, ...Prizes.EVO_STONES],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.FOSSILS],
+    [...tms, ...rareTreasure],
   ],
   /* 10-Star (Legendary) */
   [
-    ...Prizes.TREASURE_RARE, ...Prizes.TREASURE_RELIC, ...Prizes.EVO_STONES,
-    ...Prizes.DPP_EVOS, ...Prizes.TYPE_GEMS, ...Prizes.RAIDS_3, ...Prizes.MEGA_STONES,
-  ]
+    [...commonBerries, ...uncommonTreasure],
+    [...uncommonBerries, ...rareTreasure, ...trs, ...evos, ...Prizes.TYPE_GEMS],
+    [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES],
+  ],
 ]

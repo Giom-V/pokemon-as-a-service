@@ -668,21 +668,30 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       if (netWorth < 100) return 3
       if (netWorth < 1000) return 2
       if (netWorth < 5000) return 1
-      return 1
+      return 0
     })()
-    // const numPrizes = raidBattleSettings[raid.rating].prizeCount * amuletMult + netMult
-    const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult * netMult
+    const numPrizes = raidBattleSettings[raid.rating].prizeCount * amuletMult + netMult
 
     prizesMap[userId] = []
+
+    /// Create the prize pool
+    const stdPrizes = raidBattleSettings[raid.rating].prizes
+    // Make common ones more common
+    const prizesArr = [
+      ...stdPrizes[0], ...stdPrizes[0], ...stdPrizes[1], ...stdPrizes[1],
+      ...stdPrizes[2],
+    ]
+    const bossDb = Pkmn.get(raid.boss)!
+    const cTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'common')
+    const uTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'uncommon')
+    prizesArr.push(...cTypePrizes, ...cTypePrizes, ...uTypePrizes)
+    const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
+    if (bossPrizes[simpleBoss] !== undefined) {
+      const bprizes = (bossPrizes[simpleBoss]!)
+      prizesArr.push(...bprizes, ...bprizes, ...bprizes)
+    }
+
     for (let i = 0; i < numPrizes; i++) {
-      const prizesArr = [...raidBattleSettings[raid.rating].prizes]
-      // const bossDb = Pkmn.get(raid.boss)!
-      // prizesArr.push(...typePrizes([bossDb.type1, bossDb.type2], 'common'))
-      // prizesArr.push(...typePrizes([bossDb.type1, bossDb.type2], 'uncommon'))
-      const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
-      if (bossPrizes[simpleBoss] !== undefined) {
-        prizesArr.push(...(bossPrizes[simpleBoss]!))
-      }
       const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
       awardItem(user as Users.Doc, prize)
