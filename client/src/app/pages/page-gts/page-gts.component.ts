@@ -100,6 +100,50 @@ export class PageGtsComponent implements OnInit, OnDestroy {
     return Math.floor(window.innerWidth / 300)
   }
 
+  get customListing(): GtsEntry | undefined {
+    if (!this.search.id) return undefined
+    if (this.pokemon._selection.length === 0) return undefined
+    // Merge all form fields together
+    const lookingForPokemon = Badge.fromLegacy(this.search.id)
+    try {
+      lookingForPokemon.personality.form = this.search.form
+    } catch (e) {
+      window.requestAnimationFrame(() => {
+        this.snackbar.open(`Form ${this.search.form} is invalid`, '', {
+          duration: 3000,
+        })
+        this.search.form = undefined
+      })
+    }
+    lookingForPokemon.personality. gender = this.search.gender
+    if (lookingForPokemon.personality.gender === '') {
+      lookingForPokemon.personality.gender = undefined
+    }
+    if (this.search.variant !== '') {
+      lookingForPokemon.personality.variant = this.search.variant
+    }
+    lookingForPokemon.personality.shiny = this.search.shiny
+    // Update our variable
+    const lookingForPokemonId = lookingForPokemon.toString()
+    const searchId = this.pokemon._selection[0].species
+    const heldItem = this.items._selection[0]?.item ?? undefined
+    // Send to GTS
+    const listing: GtsEntry = {
+      species: new Badge(searchId).toLabel(),
+      speciesId: searchId,
+      lookingFor: lookingForPokemon.toLabel(),
+      lookingForId: lookingForPokemonId,
+      id: 'null',
+      user: 'me',
+      legacySpeciesId: new Badge(searchId).toLegacyString(),
+      heldItem: heldItem ?? undefined,
+      heldItemLabel: heldItem ? ITEMS[heldItem].label : undefined,
+      lookingForItem: this.search.item as ItemId ?? undefined,
+      lookingForItemLabel: this.search.item ? ITEMS[this.search.item].label : undefined,
+    }
+    return listing
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
@@ -131,46 +175,21 @@ export class PageGtsComponent implements OnInit, OnDestroy {
   }
 
   async postListing() {
-    // Merge all form fields together
-    const lookingForPokemon = Badge.fromLegacy(this.search.id)
-    lookingForPokemon.personality.form = this.search.form
-    lookingForPokemon.personality. gender = this.search.gender
-    if (lookingForPokemon.personality.gender === '') {
-      lookingForPokemon.personality.gender = undefined
-    }
-    if (this.search.variant !== '') {
-      lookingForPokemon.personality.variant = this.search.variant
-    }
-    lookingForPokemon.personality.shiny = this.search.shiny
-    // Update our variable
-    const lookingForPokemonId = lookingForPokemon.toString()
-    const searchId = this.pokemon._selection[0].species
-    const heldItem = this.items._selection[0]?.item ?? undefined
+    const listing = this.customListing
     const msg = (() => {
-      let out = `Trading your ${new Badge(searchId).toLabel()}`
-      if (heldItem) {
-        out += ` holding ${heldItem}`
+      let out = `Trading your ${listing.species}`
+      if (listing.heldItem) {
+        out += ` holding ${listing.heldItemLabel}`
       }
-      out += ` and seeking ${lookingForPokemon.toString()}`
+      out += ` and seeking ${listing.lookingFor}`
       if (this.search.item) {
-        out += ` holding ${this.search.item}`
+        out += ` holding ${listing.lookingForItemLabel}`
       }
       return out
     })()
     this.snackbar.open(msg, '', {
       duration: 3000,
     })
-    // Send to GTS
-    const listing: GtsListing = {
-      speciesId: searchId,
-      lookingForId: lookingForPokemonId
-    };
-    if (heldItem) {
-      listing.heldItem = heldItem
-    }
-    if (this.search.item) {
-      listing.lookingForItem = this.search.item as ItemId
-    }
 
     // Perform operation
     this.exec.postListing = true

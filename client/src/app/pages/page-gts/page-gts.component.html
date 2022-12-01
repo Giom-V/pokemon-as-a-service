@@ -23,27 +23,10 @@
 <collapsible-card *ngIf="myListings.length > 0">
   <span title>My Open Trades</span>
   <div *ngFor="let listing of myListings">
-    <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>
-    <br>
-    Offering <strong>{{listing.species}}</strong>
-    <span *ngIf="listing.heldItem">
-      Holding
-      <strong class="lookingforitem" (click)="displayBagCount(listing.heldItem)">
-        {{listing.heldItemLabel}}
-      </strong>
-    </span>
-    <br><br>
-    Seeking <strong>{{listing.lookingFor}}</strong>
-    <span *ngIf="listing.lookingForItem">
-      Seeking a
-      <strong class="lookingforitem" (click)="displayBagCount(listing.lookingForItem)">
-        {{listing.lookingForItemLabel}}
-      </strong>
-      from you.
-    </span>
-    <button mat-button raised (click)="cancel(listing.id)" [disabled]="exec.cancel">
-      Cancel
-    </button>
+    <trade-card [listing]="listing" [flagPickerPro]="flagPickerPro" [cancel]="true"
+      (inquireListing)="inquireListing($event)" (cancel)="cancel($event)"
+      (makeAlert)="alert($event)" (displayBagCount)="displayBagCount($event)">
+    </trade-card>
     <hr>
   </div>
 </collapsible-card>
@@ -104,6 +87,9 @@
   Optionally request an item in return
   <items-datalist [(ngModel)]="search.item" name="_" ngDefaultControl></items-datalist>
 
+  <trade-card *ngIf="customListing" [listing]="customListing" [flagPickerPro]="flagPickerPro"
+      [active]="false" (displayBagCount)="displayBagCount($event)">
+  </trade-card>
   <br>
 
   <button mat-button raised *ngIf="search.id !== undefined" (click)="postListing()" [disabled]="exec.postListing">
@@ -113,7 +99,7 @@
 
 <mat-card *ngIf="publicListings.length === 0">
   <button mat-button raised (click)="loadListings()" [disabled]="exec.loadListings">
-    Load GTS
+    <mat-icon>cloud_download</mat-icon> Load GTS
   </button>
 </mat-card>
 
@@ -150,7 +136,9 @@
     Seeking item you have
   </mat-slide-toggle>
   <br>
-  <strong>{{count}}</strong> results found
+  <span>
+    <strong>{{count}}</strong> results found
+  </span>
   <br>
   <button mat-button (click)="loadListings()" [disabled]="exec.loadListings" aria-label="Refresh GTS listings">
     <mat-icon>refresh</mat-icon>
