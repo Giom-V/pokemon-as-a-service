@@ -1,5 +1,5 @@
 <button mat-button *ngIf="show === 'true'" (click)="open()">
-  Select Pokémon
+  <mat-icon>launch</mat-icon>Select Pokémon
 </button>
 
 <dialog #dialog>
@@ -13,6 +13,7 @@
     Help
   </button>
   {{countLabel}}
+  <mat-slide-toggle [(ngModel)]="duplicate" (click)="slice()">Duplicates</mat-slide-toggle>
   <br><br>
   <table>
     <tr>

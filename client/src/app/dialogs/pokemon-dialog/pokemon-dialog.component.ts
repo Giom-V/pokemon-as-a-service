@@ -55,6 +55,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   @ViewChild('paginator') paginator?: MatPaginator
   @ViewChild('cel') celDialog: CelDialogComponent
   useCel = false
+  duplicate = true
   entries: [PokemonId, number][] = []
   predicatedEntries: [PokemonId, number][] = []
   filteredEntries: [PokemonId, number][] = []
@@ -235,8 +236,8 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
       // const notHasCustomTag = !badge.tags?.map(tag => this.customTags[tag]).includes(this.filter.toLowerCase())
       const notHasType = db.type1.toLowerCase() !== this.filter.toLowerCase() &&
         db.type2?.toLowerCase() !== this.filter.toLowerCase()
-    const notIsShiny = this.filter.toLowerCase() !== 'shiny' || !badge.personality.shiny
-    const notHasVar = !Number.isInteger(parseInt(this.filter)) || badge.personality.variant !== parseInt(this.filter)
+      const notIsShiny = this.filter.toLowerCase() !== 'shiny' || !badge.personality.shiny
+      const notHasVar = !Number.isInteger(parseInt(this.filter)) || badge.personality.variant !== parseInt(this.filter)
       if (notHasName && notHasTag && notHasType && notIsShiny && notHasVar) {
         return false
       }
@@ -250,26 +251,52 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
    * make it fit in the 30-entry page of the dialog
    * @param event Event or pseudo-event that occurs when paginator is clicked.
    */
-  slice(event: PageEvent) {
+  slice(event: PageEvent = {pageIndex: 0, length: 1, pageSize: 1}) {
     const pageIndex = event.pageIndex
     const min = pageIndex * 30 // eg. 0
     const max = (pageIndex + 1) * 30 // eg. 30
     const page = []
     let index = 0
-    this.filteredEntries.forEach(([key, value]) => {
-      if (index > max) return
-      for (let j = 0; j < value; j++) {
-        index++
-        if (index > min && index <= max) {
-          page.push([key, 1])
-        }
-      }
-    })
-    // Reformat page to a map
+
     const map = {}
-    for (const [p, _] of page) {
-      if (map[p]) map[p]++
-      else map[p] = 1
+    if (this.duplicate) {
+      this.filteredEntries.forEach(([key, value]) => {
+        if (index > max) return
+        for (let j = 0; j < value; j++) {
+          index++
+          if (index > min && index <= max) {
+            page.push([key, 1])
+          }
+        }
+      })
+      // Reformat page to a map
+      for (const [p, _] of page) {
+        if (map[p]) map[p]++
+        else map[p] = 1
+      }
+    } else {
+      const legacySet = new Set()
+      const uniqueLegacies = this.filteredEntries.filter(([key, value]) => {
+        const legacy = new Badge(key).toLegacyString()
+        if (legacySet.has(legacy)) return false
+        legacySet.add(legacy)
+        return [key, value]
+      })
+      uniqueLegacies.forEach(([key, _]) => {
+        if (index > max) return
+        // Fix to '1'
+        for (let j = 0; j < 1; j++) {
+          index++
+          if (index > min && index <= max) {
+            page.push([key, 1])
+          }
+        }
+      })
+      // Reformat page to a map
+      for (const [p, _] of page) {
+        if (map[p]) map[p]++
+        else map[p] = 1
+      }
     }
     this.filterPageBadges = Object.entries(map) as [PokemonId, number][]
   }
@@ -282,7 +309,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
         const data = await this.cel.run(this.entries, this.filter)
         this.filteredEntries = data as unknown as [PokemonId, number][]
         // Reslice to a page
-        this.slice({pageIndex: 0, length: 1, pageSize: 1})
+        this.slice()
       } catch (e) {
         throw e
       } finally {
