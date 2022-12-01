@@ -1,6 +1,9 @@
 :host {
   margin-right: 24px;
   margin-top: 4px;
+  width: 40px;
+  height: 40px;
+  display: inline-block;
 }
 
 img {

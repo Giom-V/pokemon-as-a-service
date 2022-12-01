@@ -223,7 +223,7 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
       this.validHiddenItems = []
       if (others.hiddenItems) {
         for (const id of others.hiddenItems) {
-          const index = dowseBadges.find(b => b.id === id)
+          const index = dowseBadges.filter(b => !b.keyItem).find(b => b.id === id)
           if (index) {
             const playerHas = data[this.yourOffer.role].hiddenItems.includes(id)
             this.validHiddenItems.push({

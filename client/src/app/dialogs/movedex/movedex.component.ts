@@ -32,6 +32,13 @@ export class MovedexComponent {
     return zMoveMapping[this.metadata.type]
   }
 
+  get moveIcon() {
+    if (!this.metadata) return ''
+    if (!this.metadata.power) return 'pending'
+    if (this.attackKey === 'Physical') return 'flare'
+    return 'visibility'
+  }
+
   constructor(
     private dialogs: ManagerService,
     private firebase: FirebaseService,

@@ -50,8 +50,8 @@
     <!-- <button mat-button (click)="openPrizes()">View Prizes</button> -->
   </p>
   <br>
-  <button mat-button (click)="selectPkmn()">Select Pokémon</button>
-  <button mat-button raised (click)="openItems()">Select Item</button>
+  <button mat-button (click)="selectPkmn()"><mat-icon>launch</mat-icon>Select Pokémon</button>
+  <button mat-button raised (click)="openItems()"><mat-icon>business_center</mat-icon>Select Item</button>
   <dialog-items #items [max]="maxItems"></dialog-items>
   <li *ngFor="let info of battleInfo">
     {{info}}
@@ -60,7 +60,7 @@
     Practice (No time limit)
   </mat-slide-toggle>
   <br>
-  <button mat-button raised (click)="startBattle()" [disabled]="exec.startBattle">Start Battle</button>
+  <button mat-button raised (click)="startBattle()" [disabled]="exec.startBattle"><mat-icon>sports_mma</mat-icon>Start Battle</button>
 </collapsible-card>
 
 <collapsible-card id="leaderboard">

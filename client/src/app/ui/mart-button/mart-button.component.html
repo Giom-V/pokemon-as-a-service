@@ -22,9 +22,12 @@
   <sprite-item item="{{currency}}"></sprite-item> x{{currencyPrice}}
   <br>
   <br>
-  <small>You have {{itemsInBag}} {{label}} in your bag.</small>
-  <br>
-  <small>You have {{currencyUnits}} {{currencyLabel}} in your bag.</small>
+  <sprite-item item="{{item}}"></sprite-item>
+  <mat-icon>business_center</mat-icon>
+  ×{{itemsInBag}}
+  <sprite-item item="{{currency}}"></sprite-item>
+  <mat-icon>business_center</mat-icon>
+  ×{{currencyUnits}}
 
   <br>
   <button mat-button (click)="close()">Close</button>

@@ -40,6 +40,9 @@ body {
   --type-normal: #546e7a;
   --type-poison: #7B1FA2;
   --type-steel: #616161;
+
+  /* MDC Overrides */
+  --mdc-circular-progress-active-indicator-color: var(--type-fairy);
 }
 
 body.dark {
@@ -79,6 +82,14 @@ body.dark img.icon {
   filter: invert(100%);
 }
 
+body.dark mat-slide-toggle, body.dark .mat-mdc-slide-toggle, body.dark .mdc-form-field {
+  color: var(--app-text-color) !important;
+}
+
+body.dark .mdc-tab__text-label {
+  color: var(--app-text-color) !important;
+}
+
 mat-paginator {
   background-color: var(--card-background-color) !important;
   color: var(--app-text-color) !important;
@@ -114,6 +125,14 @@ mat-drawer {
 
 mat-drawer-content {
   background-color: var(--app-background-color) !important;
+}
+
+mat-icon {
+  vertical-align: middle; /* Unless overridden */
+}
+
+button mat-icon {
+  margin-right: 4px;
 }
 
 mat-select {
@@ -181,6 +200,10 @@ button[mat-button][disabled] {
   cursor: initial;
   box-shadow: none;
   background-color: #999;
+}
+
+button[mat-icon-button] {
+  color: var(--button-text-color);
 }
 
 .bug {

@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId, categoryKeys, categoryAttributes, Category } from '../../../../../shared/src/items-list';
 import { ItemEntries } from '../../../../../shared/src/item-entries';
 import * as Quests from '../../../../../shared/src/quests'
 import * as Sprite from '../../../../../shared/src/sprites'
@@ -22,6 +22,8 @@ interface Item {
   functional: 'functional' | ''
 }
 
+const categories = categoryKeys
+
 @Component({
   selector: 'app-page-bag',
   templateUrl: './page-bag.component.html',
@@ -33,48 +35,23 @@ export class PageBagComponent implements OnInit, OnDestroy {
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
   loaded: boolean = false
-  bag: {
-    balls: Item[]
-    items: Item[]
-    berry: Item[]
-    fertilizer: Item[]
-    hold: Item[]
-    battle: Item[]
-    treasure: Item[]
-    key: Item[]
-    tms: Item[]
-    trs: Item[]
-    megastone: Item[]
-    zcrystal: Item[]
-    material: Item[]
-    fossil: Item[]
-  } = {
-    balls: [],
-    items: [],
-    berry: [],
-    fertilizer: [],
-    hold: [],
-    battle: [],
-    treasure: [],
-    key: [],
-    tms: [],
-    trs: [],
-    megastone: [],
-    zcrystal: [],
-    material: [],
-    fossil: [],
-  }
+  bag: Partial<Record<Category, Item[]>> = {}
   itemUse?: F.UseItem.Res
   action: string
   /** Capture Gyroscope data for Inkay */
   gyroscope: any
   firebaseListener: any
+  categoryAttributes = categoryAttributes
 
   constructor(
     private firebase: FirebaseService,
     private links: LinksService,
     private snackbar: MatSnackBar,
-  ) {}
+  ) {
+    for (const c of categories) {
+      this.bag[c] = []
+    }
+  }
 
   ngOnInit(): void {
     this.links.init().then(() => {
@@ -85,21 +62,8 @@ export class PageBagComponent implements OnInit, OnDestroy {
         this.loaded = true
         // Reset our UI
         // This will not auto-refresh
-        this.bag = {
-          balls: [],
-          items: [],
-          berry: [],
-          fertilizer: [],
-          hold: [],
-          battle: [],
-          treasure: [],
-          key: [],
-          tms: [],
-          trs: [],
-          megastone: [],
-          zcrystal: [],
-          material: [],
-          fossil: [],
+        for (const c of categories) {
+          this.bag[c] = []
         }
         // Now repull
         const {items} = user
@@ -111,7 +75,6 @@ export class PageBagComponent implements OnInit, OnDestroy {
           if (items[key] && ITEMS[key]) {
             const {category, label, functional, direct} = ITEMS[key]
             // const id = key.replace(/ /g, '-')
-            console.log(key)
             this.bag[category].push({
               count,
               key,

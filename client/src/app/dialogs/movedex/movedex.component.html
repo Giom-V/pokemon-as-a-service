@@ -1,11 +1,21 @@
 <h1 mat-dialog-title>
-  {{metadata?.name}}
+  <span class="type {{metadata?.type}}">
+    {{metadata?.name}}
+  </span>
 </h1>
 <div mat-dialog-content>
   <span class="type {{metadata?.type}}">{{metadata?.type}}</span><br>
-  {{attackKey}} Move<br>
-  <strong>Power:</strong> {{power}}<br>
-  <strong>Accuracy:</strong> {{accuracy}}<br>
+  <mat-icon title="{{attackKey}}">{{moveIcon}}</mat-icon>&emsp;{{attackKey}}<br>
+  <table>
+    <tr>
+      <td>Power</td>
+      <td>{{power}}</td>
+    </tr>
+    <tr>
+      <td>Accuracy</td>
+      <td>{{accuracy}}</td>
+    </tr>
+  </table>
   <br>
   {{metadata?.flavor}}
 

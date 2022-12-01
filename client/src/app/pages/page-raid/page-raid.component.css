@@ -236,3 +236,15 @@ dialog {
 #public-raids input {
   min-width: 300px;
 }
+
+table.raid-players, table.raid-header {
+  display: inline;
+}
+
+table.raid-header td {
+  padding-right: 56px;
+}
+
+table.raid-header mat-icon {
+  vertical-align: middle;
+}

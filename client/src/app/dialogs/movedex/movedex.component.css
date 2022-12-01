@@ -1,3 +1,11 @@
 div > div {
   margin-top: 24px;
 }
+
+table {
+  display: inline;
+}
+
+mat-icon {
+  vertical-align: middle;
+}

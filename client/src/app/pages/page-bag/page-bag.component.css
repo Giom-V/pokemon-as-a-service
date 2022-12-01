@@ -37,3 +37,7 @@ sprite-evolution {
 dialog {
   max-width: 40em;
 }
+
+span[title] mat-icon {
+  vertical-align: middle;
+}

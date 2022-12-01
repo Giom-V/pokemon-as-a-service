@@ -3,8 +3,9 @@
   <input type="search" placeholder="Filter"
     [(ngModel)]="search" (input)="filter(search)" />
   <br><br>
-  <button mat-button *ngFor="let cat of bagCategories" (click)="filter(cat.key)">
-    {{cat.label}}
+  <button mat-button *ngFor="let c of categoryKeys" (click)="filter(c)"
+      class="filter" title="{{categoryAttributes[c].label}}">
+     <mat-icon>{{categoryAttributes[c].icon}}</mat-icon>
   </button>
   <br>
   <sprite-item *ngFor="let item of filterBag; index as i" item="{{item}}"

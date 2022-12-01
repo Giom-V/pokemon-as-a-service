@@ -12,14 +12,17 @@
 </collapsible-card>
 
 <mat-card id="my-collection">
-  <p><b>Add one of your Pokémon below</b></p>
-  <pokemon-dialog #pokemon></pokemon-dialog>
-  <br>
-  Include an item. Some items will have specific reactions to a Pokémon!<br>
-  <button mat-button raised (click)="openItems()">Select Item</button>
-  <dialog-items #items [max]="maxItems"></dialog-items>
-  
+  <p *ngIf="!isPrivate"><b>Select one of your Pokémon below</b></p>
+  <p *ngIf="isPrivate"><b>Send two of your Pokémon</b></p>
   <mat-slide-toggle [(ngModel)]="isPrivate">Private</mat-slide-toggle>
+  <br>
+  <div>
+    <pokemon-dialog #pokemon></pokemon-dialog>
+    <button mat-button raised (click)="openItems()"><mat-icon>business_center</mat-icon>Select Item</button>
+  </div>
+  <br>
+  If your Pokémon holds an item, there may be a specific reactions!<br>
+  <dialog-items #items [max]="maxItems"></dialog-items>
   <br>
   <small *ngIf="isPrivate">
     When using the Private Day Care, you can choose the (1) the mother and (2)

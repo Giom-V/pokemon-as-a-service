@@ -1,3 +1,7 @@
+:host {
+  width: 260px;
+}
+
 mat-card sprite-pokemon {
   display: table;
   margin-left: auto;

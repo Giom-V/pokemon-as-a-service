@@ -25,14 +25,17 @@
   </span>
 
   <h3>Ditto Collector</h3>
-  <quest-medal *ngFor="let quest of dittoQuests" [quest]="quest">
-  </quest-medal>
+  <div>
+    <quest-medal *ngFor="let quest of dittoQuests" [quest]="quest"></quest-medal>
+  </div>
 </mat-card>
 
 <mat-card>
   <h2>Key Item Quests</h2>
-  <quest-medal *ngFor="let quest of keyItemQuests" [quest]="quest">
-  </quest-medal>
+  <div>
+    <quest-medal *ngFor="let quest of keyItemQuests" [quest]="quest">
+    </quest-medal>
+  </div>
 </mat-card>
 
 <mat-card>
@@ -42,8 +45,10 @@
   <button mat-button *ngIf="research.length === 0" (click)="researchGet()" [disabled]="exec.researchGet">
     Get Research
   </button>
-  <research-task *ngFor="let task of research"
-    id="{{task[0]}}" [count]="task[1]"></research-task>
+  <div>
+    <research-task *ngFor="let task of research"
+      id="{{task[0]}}" [count]="task[1]"></research-task>
+  </div>
 </mat-card>
 
 <mat-card>
@@ -52,31 +57,38 @@
     Different Pokémon may appear in various locations based on weather.
   </small>
   <br>
-  <button mat-icon-button (click)="fetchNovelLocation()" aria-label="Obtain interesting weather">
-    <mat-icon>refresh</mat-icon>
-  </button>
-  <span>
-    The weather is <strong>{{novelLocation?.forecast}}</strong>
-    in <strong>{{novelLocation?.label}}</strong>.
-  </span>
+  <div>
+    <button mat-icon-button (click)="fetchNovelLocation()" aria-label="Obtain interesting weather">
+      <mat-icon>refresh</mat-icon>
+    </button>
+    <span>
+      The weather is <strong>{{novelLocation?.forecast}}</strong>
+      in <strong>{{novelLocation?.label}}</strong>.
+    </span>
+  </div>
   <br><br>
-  <quest-medal *ngFor="let quest of pokedexQuests" [quest]="quest">
-  </quest-medal>
+  <div>
+    <quest-medal *ngFor="let quest of pokedexQuests" [quest]="quest"></quest-medal>
+  </div>
 </mat-card>
 
 <mat-card>
   <h2>Legendary Quests</h2>
 
-  <quest-medal *ngFor="let quest of legendaryQuests" [quest]="quest">
-  </quest-medal>
+  <div>
+    <quest-medal *ngFor="let quest of legendaryQuests" [quest]="quest">
+    </quest-medal>
+  </div>
 </mat-card>
 
 <mat-card>
   <h2>Global Quests</h2>
   <p>A single quest that requires group cooperation.</p>
 
-  <quest-medal *ngFor="let quest of globalQuests" [quest]="quest">
-  </quest-medal>
+  <div>
+    <quest-medal *ngFor="let quest of globalQuests" [quest]="quest">
+    </quest-medal>
+  </div>
 
   <global-quest-donation></global-quest-donation>
 
@@ -90,14 +102,18 @@
   <h2>Achievements</h2>
   <p>These achievements don't get you anything, but go ahead and complete them all.</p>
 
-  <quest-medal *ngFor="let medal of onepAchievements" [medal]="medal">
-  </quest-medal>
+  <div>
+    <quest-medal *ngFor="let medal of onepAchievements" [medal]="medal">
+    </quest-medal>
+  </div>
 
   <h3>Community Achievements</h3>
   <p>Many community-created achievements can be found here.</p><br>
 
-  <quest-medal *ngFor="let medal of communityAchievements" [medal]="medal">
-  </quest-medal>
+  <div>
+    <quest-medal *ngFor="let medal of communityAchievements" [medal]="medal">
+    </quest-medal>
+  </div>
 </mat-card>
 
 <dialog #tutorial>

@@ -4,7 +4,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Poké Balls</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.balls.icon}}</mat-icon>
+    {{categoryAttributes.balls.label}}
+  </span>
   <i>Use Poké Balls <a href='/pokemon/catch'>to catch Pokémon</a></i>
   <div *ngFor="let item of bag.balls">
     <sprite-item item="{{item.key}}"></sprite-item>
@@ -17,7 +20,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Items</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.items.icon}}</mat-icon>
+    {{categoryAttributes.items.label}}
+  </span>
   <i>These items can have unique effects on some Pokémon</i>
   <div *ngFor="let item of bag.items">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
@@ -33,7 +39,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Berries</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.berry.icon}}</mat-icon>
+    {{categoryAttributes.berry.label}}
+  </span>
   <i>Berries can have a variety of effects on a Pokémon</i>
   <div *ngFor="let item of bag.berry">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
@@ -49,7 +58,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Fertilizers</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.fertilizer.icon}}</mat-icon>
+    {{categoryAttributes.fertilizer.label}}
+  </span>
   <i>Fertilizers can be used on
     <a href='/base/farm'>berry plots</a> for varying effects
   </i>
@@ -64,7 +76,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Hold Items</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.hold.icon}}</mat-icon>
+    {{categoryAttributes.hold.label}}
+  </span>
   <i>Let your Pokémon hold an item
     <a href='/multiplayer/gts'>while trading</a> and something special might happen
   </i>
@@ -82,7 +97,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Battle Items</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.battle.icon}}</mat-icon>
+    {{categoryAttributes.battle.label}}
+  </span>
   <i>Let your Pokémon hold an item
     <a href='/multiplayer/battle'>while battling</a> to get an advantage
   </i>
@@ -100,7 +118,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Treasure</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.treasure.icon}}</mat-icon>
+    {{categoryAttributes.treasure.label}}
+  </span>
   <i>Rare items that can go for a high price at the
     <a href='/items/mart'>Mart</a>.
   </i>
@@ -115,7 +136,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Crafting Materials</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.material.icon}}</mat-icon>
+    {{categoryAttributes.material.label}}
+  </span>
   <i>Items that may be useful in 
     <a href='/items/craft'>crafting</a> other items.
   </i>
@@ -129,8 +153,47 @@
   </div>
 </collapsible-card>
 
+<collapsible-card *ngIf="categoryAttributes.cooking.active">
+  <span title>
+    <mat-icon>{{categoryAttributes.cooking.icon}}</mat-icon>
+    {{categoryAttributes.cooking.label}}
+  </span>
+  <i>Items that may be useful in 
+    <a href='/items/craft'>creating</a> bait.
+  </i>
+  <div *ngFor="let item of bag.cooking">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <small>
+    <strong>{{item.label}}</strong> -
+    {{item.description}}
+  </small>
+  </div>
+</collapsible-card>
+
+<collapsible-card *ngIf="categoryAttributes.bait.active">
+  <span title>
+    <mat-icon>{{categoryAttributes.bait.icon}}</mat-icon>
+    {{categoryAttributes.bait.label}}
+  </span>
+  <i>Items that may be useful in 
+    <a href='/items/encounters'>encountering</a> rare Pokémon.
+  </i>
+  <div *ngFor="let item of bag.bait">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <small>
+    <strong>{{item.label}}</strong> -
+    {{item.description}}
+  </small>
+  </div>
+</collapsible-card>
+
 <collapsible-card>
-  <span title>Mega Stones</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.megastone.icon}}</mat-icon>
+    {{categoryAttributes.megastone.label}}
+  </span>
   <i>Items that a Pokémon can hold in 
     <a href='/multiplayer/battle'>battles</a> to bring out their full power.
   </i>
@@ -145,7 +208,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Z-Crystals</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.zcrystal.icon}}</mat-icon>
+    {{categoryAttributes.zcrystal.label}}
+  </span>
   <i>Items that a Pokémon can hold in 
     <a href='/multiplayer/battle'>battles</a> to unleash an attack with devastating power.
   </i>
@@ -159,8 +225,29 @@
   </div>
 </collapsible-card>
 
+<collapsible-card *ngIf="categoryAttributes.terashard.active">
+  <span title>
+    <mat-icon>{{categoryAttributes.terashard.icon}}</mat-icon>
+    {{categoryAttributes.terashard.label}}
+  </span>
+  <i>Items that a Pokémon can hold in 
+    <a href='/multiplayer/battle'>battles</a> to let them terrastalize (sp?).
+  </i>
+  <div *ngFor="let item of bag.terashard">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <small>
+    <strong>{{item.label}}</strong> -
+    {{item.description}}
+  </small>
+  </div>
+</collapsible-card>
+
 <collapsible-card>
-  <span title>TMs</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.tms.icon}}</mat-icon>
+    {{categoryAttributes.tms.label}}
+  </span>
   <i>Let your Pokémon learn a new move
     <a href='/multiplayer/battle'>while battling</a> to get an advantage
   </i>
@@ -181,7 +268,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>TRs</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.trs.icon}}</mat-icon>
+    {{categoryAttributes.trs.label}}
+  </span>
   <i>Let your Pokémon use a new move <b>once</b>
     <a href='/multiplayer/battle'>while battling</a> to get an advantage
   </i>
@@ -202,7 +292,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Fossils</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.fossil.icon}}</mat-icon>
+    {{categoryAttributes.fossil.label}}
+  </span>
   <i>
     A rock containing a living creature from long ago. Can anything be done with it?
   </i>
@@ -220,7 +313,10 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>Key Items</span>
+  <span title>
+    <mat-icon>{{categoryAttributes.key.icon}}</mat-icon>
+    {{categoryAttributes.key.label}}
+  </span>
   <i>Items that are key</i>
   <div *ngFor="let item of bag.key">
     <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">

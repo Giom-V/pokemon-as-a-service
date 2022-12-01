@@ -10,7 +10,7 @@
   <br>
   <mat-form-field appearance="fill">
     <mat-label>Set Default Tags</mat-label>
-    <mat-chip-list #tagList aria-label="Tag selection">
+    <mat-chip-grid #tagList aria-label="Tag selection">
       <mat-chip
         *ngFor="let tag of tags"
         (removed)="remove(tag)">
@@ -27,7 +27,7 @@
         [matChipInputFor]="tagList"
         [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
         (matChipInputTokenEnd)="add($event)">
-    </mat-chip-list>
+    </mat-chip-grid>
     <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
       <mat-option *ngFor="let tag of filteredTags | async" [value]="tag">
         {{tag}}

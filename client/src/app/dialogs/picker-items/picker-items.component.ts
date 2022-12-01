@@ -2,14 +2,9 @@ import { ElementRef, Input, OnDestroy } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId, categoryAttributes, categoryKeys } from '../../../../../shared/src/items-list';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { Users } from '../../../../../shared/src/server-types';
-
-interface Category {
-  key: string
-  label: string
-}
 
 interface SelectionInternal {
   item: ItemId
@@ -36,33 +31,13 @@ export class DialogItemsComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog?: ElementRef
   itemMap?: Users.Items
   search?: string
-  bagCategories: Category[] = [{
-    key: 'items',
-    label: 'Misc.'
-  }, {
-    key: 'hold',
-    label: 'Hold',
-  }, {
-    key: 'treasure',
-    label: 'Treasure',
-  }, {
-    key: 'battle',
-    label: 'Battle',
-  }, {
-    key: 'berry',
-    label: 'Berries',
-  }, {
-    key: 'tms',
-    label: 'TMs',
-  }, {
-    key: 'trs',
-    label: 'TRs',
-  }]
   bag: ItemId[] = []
   filterBag: ItemId[] = []
   _selection: SelectionInternal[] = []
   hoverTxt?: Hover
   firebaseListener?: any
+  categoryAttributes = categoryAttributes
+  categoryKeys = categoryKeys.filter(k => categoryAttributes[k].active !== false)
   readonly selection: Subject<ItemId[]> = new Subject()
   readonly events: Subject<Event> = new Subject()
 

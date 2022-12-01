@@ -66,7 +66,7 @@ export class MartButtonComponent implements OnInit, OnChanges {
 
     if (this.mode === 'buy' && this.bazaar) {
       this.currencyPrice = BAZAAR[this.bazaar].items
-        .filter(i => i.name === this.item)[0].rate
+        .filter(i => i.name === this.item)[0].rate * count
     } else if (this.mode === 'buy') {
       this.currencyPrice = item.buy * count
     } else {

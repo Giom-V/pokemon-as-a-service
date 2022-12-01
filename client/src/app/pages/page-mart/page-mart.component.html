@@ -57,8 +57,6 @@
 </mat-card>
 
 <mat-card class="cart" *ngIf="batch.length || inQuantityMode || inHoverMode">
-  <strong>My Cart</strong>
-  <mat-icon>science</mat-icon>
   <div *ngIf="!inQuantityMode && !inHoverMode">
     <mat-chip *ngFor="let b of batch; index as i" (removed)="cartRemove(i)">
       <sprite-item item="{{b.type}}"></sprite-item> x{{b.count}}
@@ -88,8 +86,8 @@
     <br>
     <small>{{selectedItemDb.description}}</small>
     <br>
-    <strong>In Bag:</strong> {{this.user.items[selectedItem] || 0}}
-    <strong>PokéBalls:</strong> {{this.user.items.pokeball}}
+    <mat-icon>business_center</mat-icon> {{this.user.items[selectedItem] || 0}}
+    <sprite-item item="pokeball"></sprite-item> {{this.user.items.pokeball}}
   </div>
   <div *ngIf="inQuantityMode">
     <sprite-item item="{{selectedItem}}"></sprite-item>
@@ -106,8 +104,8 @@
     <br>
     <small>{{selectedItemDb.description}}</small>
     <br>
-    <strong>In Bag:</strong> {{this.user.items[selectedItem] || 0}}
-    <strong>PokéBalls:</strong> {{this.user.items.pokeball}}
+    <mat-icon>business_center</mat-icon> {{this.user.items[selectedItem] || 0}}
+    <sprite-item item="pokeball"></sprite-item> {{this.user.items.pokeball}}
   </div>
   <br><br>
 </mat-card>
