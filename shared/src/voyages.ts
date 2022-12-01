@@ -389,58 +389,58 @@ export const Voyages = {
       }]
     }
   }),
-  // ABANDONED_TUNNEL: assert<Voyage>({
-  //   label: 'Abandoned Tunnel',
-  //   description: 'You find yourself venturing deeper into this cave.',
-  //   typePrimary: 'Rock', typeSecondary: ['Ghost', 'Dark'], scoreStat: 'defense',
-  //   buckets: [0, 283, 574, 858],
-  //   items: [
-  //     ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'crunchysalt'],
-  //     ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'crunchysalt'],
-  //     ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'lightclay'],
-  //     ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'lightclay', 'rockgem', 'ghostgem', 'darkgem'],
-  //   ],
-  //   rareitems: [
-  //     ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
-  //     ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
-  //     ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
-  //     ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate'],
-  //   ],
-  //   pokemon: [
-  //     [P.Geodude, P.Larvitar, P.Roggenrola, P.Solrock, P.Deino, P.Mawile, P.Woobat],
-  //     [P.Geodude, P.Larvitar, P.Roggenrola, P.Lunatone, P.Deino, P.Mawile, P.Woobat],
-  //     [P.Geodude, P.Larvitar, P.Roggenrola, P.Solrock, P.Lunatone, P.Deino, P.Mawile, P.Woobat],
-  //     [P.Graveler, P.Pupitar, P.Boldore, P.Carbink, P.Zweilous, P.Mawile, P.Woobat],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Sableye],
-  //     'Diamond Dust': [P.Sneasel],
-  //     Fog: [P.Bronzor],
-  //     'Heat Wave': [P.Houndour],
-  //     Rain: [P.Binacle],
-  //     Sandstorm: [P.Rhyhorn],
-  //     Snow: [P.Sneasel],
-  //     Sunny: [P.Phantump],
-  //     Thunderstorm: [P.Rotom],
-  //     Windy: [P.Zubat],
-  //   },
-  //   bosses: [
-  //     [P.Tyranitar, P.Umbreon, P.Cofagrigus],
-  //     [P.Regirock]
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: requireItem('tr-Flash'),
-  //       msg: 'Have a way to teach Pokémon to illuminate the darkness.'
-  //     }, {
-  //       completed: requireMove('Strength', 1),
-  //       msg: 'Have a Pokémon who can push illuminate darkness.'
-  //     }, {
-  //       completed: requirePotw(P.Regirock),
-  //       msg: 'Catch a Pokémon who is the titan of stone.'
-  //     }]
-  //   }
-  // }),
+  ABANDONED_TUNNEL: assert<Voyage>({
+    label: 'Abandoned Tunnel',
+    description: 'You find yourself venturing deeper into this cave.',
+    typePrimary: 'Rock', typeSecondary: ['Ghost', 'Dark'], scoreStat: 'defense',
+    buckets: [0, 283, 574, 858],
+    items: [
+      ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'crunchysalt'],
+      ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'crunchysalt'],
+      ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'lightclay'],
+      ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'lightclay', 'rockgem', 'ghostgem', 'darkgem'],
+    ],
+    rareitems: [
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate'],
+    ],
+    pokemon: [
+      [P.Geodude, P.Larvitar, P.Roggenrola, P.Solrock, P.Deino, P.Mawile, P.Woobat],
+      [P.Geodude, P.Larvitar, P.Roggenrola, P.Lunatone, P.Deino, P.Mawile, P.Woobat],
+      [P.Geodude, P.Larvitar, P.Roggenrola, P.Solrock, P.Lunatone, P.Deino, P.Mawile, P.Woobat],
+      [P.Graveler, P.Pupitar, P.Boldore, P.Carbink, P.Zweilous, P.Mawile, P.Woobat],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Sableye],
+      'Diamond Dust': [P.Sneasel],
+      Fog: [P.Bronzor],
+      'Heat Wave': [P.Houndour],
+      Rain: [P.Binacle],
+      Sandstorm: [P.Rhyhorn],
+      Snow: [P.Sneasel],
+      Sunny: [P.Phantump],
+      Thunderstorm: [P.Rotom],
+      Windy: [P.Zubat],
+    },
+    bosses: [
+      [P.Tyranitar, P.Umbreon, P.Cofagrigus],
+      [P.Regirock]
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tr-Flash'),
+        msg: 'Have a way to teach Pokémon to illuminate the darkness.'
+      }, {
+        completed: requireMove('Strength', 1),
+        msg: 'Have a Pokémon who can push illuminate darkness.'
+      }, {
+        completed: requirePotw(P.Regirock),
+        msg: 'Catch a Pokémon who is the titan of stone.'
+      }]
+    }
+  }),
   LUSH_ISLAND: assert<Voyage>({
     label: 'Lush Island',
     description: 'You find yourself on a small tropical island teeming with life.',
