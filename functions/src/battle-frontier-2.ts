@@ -29,6 +29,7 @@ import { Badge } from '../../shared/src/badge3'
 import { F } from '../../shared/src/server-types'
 import { raidBattleSettings } from './battle-raid.utils'
 import { TargetSelection, MoveSelection as MoveSelectionFn } from './battle/natures'
+import { sendNotification } from './notifications'
 
 class CriticalHit extends Log {
   crit: boolean
@@ -1733,19 +1734,25 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
       const {uid} = winner
       tmPromises.push(dbx.runTransaction(async transaction => {
         const ref = dbx.collection('users').doc(uid)
-        const user = await transaction.get<Users.Doc>(ref)
-        const {items} = user.data()
-        if (items[STADIUM_REWARDS.tm]) {
-          items[STADIUM_REWARDS.tm]!++
-        } else {
-          items[STADIUM_REWARDS.tm] = 1
-        }
-        if (items[STADIUM_REWARDS.tr]) {
-          items[STADIUM_REWARDS.tr]!++
-        } else {
-          items[STADIUM_REWARDS.tr] = 1
-        }
-        transaction.update<Users.Doc>(ref, {items})
+        const userDoc = await transaction.get<Users.Doc>(ref)
+        const user = userDoc.data()
+        awardItem(user, STADIUM_REWARDS.tm)
+        awardItem(user, STADIUM_REWARDS.tr)
+        const labels = [
+          ITEMS[STADIUM_REWARDS.tm].label,
+          ITEMS[STADIUM_REWARDS.tr].label,
+        ]
+        sendNotification(user, {
+          category: 'BATTLE_LEADERBOARD',
+          title: `You are in this week's battle leaderboard! You win ${labels[0]} and ${labels[1]}.`,
+          body: 'Thanks for participating.',
+          link: '',
+          icon: 'images/sprites/items/potw-item-tm-Normal.png',
+        })
+        transaction.update<Users.Doc>(ref, {
+          items: user.items,
+          notifications: user.notifications,
+        })
       }))
     })
     // If one transaction fails, don't takedown the whole leaderboard

@@ -268,7 +268,8 @@ export type NotificationType =
   'RAID_RESET' |
   'RAID_COMPLETE' |
   'RAID_EXPIRE' |
-  'VOYAGE_COMPLETE'
+  'VOYAGE_COMPLETE' |
+  'BATTLE_LEADERBOARD'
 
 export interface Notification {
   msg: string
