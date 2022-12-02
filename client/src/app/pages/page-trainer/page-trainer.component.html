@@ -63,13 +63,14 @@
   <small>If you select "Nothing", you may still get Pokédex badges. Don't want that? Please file a bug.</small>
   <mat-select [(ngModel)]="settings.teamsSync" (selectionChange)="updateSetting('teamsSync')">
     <mat-option value="ALL">All Pokémon</mat-option>
+    <mat-option value="FAVORITE">Pokémon tagged as FAVORITE</mat-option>
     <mat-option value="SHINY">All Shiny Pokémon</mat-option>
     <mat-option value="LEGENDARY">Legendary Pokémon</mat-option>
     <mat-option value="SHINY_LEGENDARY">Shiny Legendary Pokémon</mat-option>
-    <mat-option value="RARE">Rarest Pokémon</mat-option>
+    <mat-option value="RARE">Pokémon owned by &lt;100 players</mat-option>
     <mat-option value="NONE">Nothing</mat-option>
   </mat-select>
-
+  <br>
   <strong>App theme</strong>
   <mat-select [(ngModel)]="settings.theme" (selectionChange)="updateSetting('theme')">
     <mat-option value="default">Browser Default</mat-option>
@@ -79,6 +80,7 @@
 
   <br><br>
   <button mat-button (click)="clearFcm()" [disabled]="exec.clearFcm">
+    <mat-icon>delete_forever</mat-icon>
     Clear all Firebase Cloud Messaging tokens
   </button>
   <small>
@@ -117,6 +119,7 @@
     </mat-slide-toggle>
   </p>
   <button mat-button (click)="registerProtocolHandlers()">
+    <mat-icon>code</mat-icon>
     Register Protocol Handlers
   </button>
   <small>
@@ -136,18 +139,20 @@
 <collapsible-card>
   <span title>Records</span>
   <button mat-button raised (click)="getForbes()" [disabled]="exec.getForbes">
+    <mat-icon>payments</mat-icon>
     See wealthiest players
   </button>
 </collapsible-card>
 
 <dialog #dforbes>
-  <li *ngFor="let forbe of forbes">{{forbe}}</li>
+  <h1>Wealthiest players this week</h1>
+  <li *ngFor="let forbe of forbes">{{forbe}}@</li>
   <br><br><br>
   <button mat-button (click)="close()">Yay</button>
 </dialog>
 
 <collapsible-card>
-  <span title>Request User History <mat-icon>science</mat-icon></span>
+  <span title><mat-icon>science</mat-icon> Request User History</span>
   <p>
     This is an expensive operation, requesting <em>a ton</em> of data.
     As such, you can only run this operation once a week.
@@ -159,6 +164,7 @@
     This is an experimental feature. Please file bugs if you find an issue.
   </p>
   <button mat-button raised (click)="requestHistory()" [disabled]="exec.requestHistory">
+    <mat-icon>save</mat-icon>
     Request my account data
   </button>
 </collapsible-card>
@@ -169,5 +175,8 @@
     You can close your account, removing you from the game. You will not be
     able to earn any more badges.
   </p>
-  <button mat-button raised (click)="closeAccount()" [disabled]="exec.closeAccount">Close my account</button>
+  <button mat-button raised (click)="closeAccount()" [disabled]="exec.closeAccount">
+    <mat-icon>person_remove</mat-icon>
+    Close my account
+  </button>
 </collapsible-card>

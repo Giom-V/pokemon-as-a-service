@@ -11,7 +11,7 @@ import {salamander, SalamanderRef} from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from './../../shared/src/valid-badges';
 import { TeamsBadge, Potw } from './../../shared/src/badge2'
-import {PokemonForm} from './../../shared/src/pokemon/types'
+import {PokemonForm, PokemonId} from './../../shared/src/pokemon/types'
 import { optionallyRecycle } from './recycler';
 import * as B3 from './../../shared/src/badge3'
 import { getAllPokemon } from '../../shared/src/badge-inflate';
@@ -113,7 +113,9 @@ async function syncBadgesToSheet(auth) {
       }
       // doc.data() is never undefined for query doc snapshots
       const {ldap, pokedex, settings, pokemon} = doc.data() as Users.Doc
-      const badges = getAllPokemon(doc.data() as Users.Doc)
+      const badges = Object.entries(pokemon)
+        .filter(([key, c]) => c > 0)
+        .map(([key, _]) => key) as PokemonId[]
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
       db.collection('backups')
@@ -133,30 +135,29 @@ async function syncBadgesToSheet(auth) {
 
       const ldapList = new Set()
       for (const badgeId of badges) {
-        const badge = new TeamsBadge(badgeId)
-        badge.gender = '' // No gender badges?
+        const badge = new B3.Badge(badgeId)
+        badge.personality.gender = '' // No gender badges?
+        const legacy = badge.toLegacyString()
+        const db = get(legacy)!
         if (validBadges.includes(badge.toSprite())) {
           if (settings) {
             if (settings.teamsSync === 'ALL' || settings.teamsSync === undefined) {
               ldapList.add(badge.toSprite())
-            } else if (settings.teamsSync == 'SHINY' && badge.shiny) {
+            } else if (settings.teamsSync == 'SHINY' && badge.personality.shiny) {
               ldapList.add(badge.toSprite())
-            } else if (settings.teamsSync === 'LEGENDARY' && get(badgeId)?.rarity === 'LEGENDARY') {
+            } else if (settings.teamsSync === 'LEGENDARY' && db.rarity === 'LEGENDARY') {
               ldapList.add(badge.toSprite())
-            } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.shiny && get(badgeId)?.rarity === 'LEGENDARY') {
+            } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.personality.shiny && db.rarity === 'LEGENDARY') {
               ldapList.add(badge.toSprite())
             } else if (settings.teamsSync === 'RARE' && tp.c10Arr.includes(badge.toSprite())) {
+              ldapList.add(badge.toSprite())
+            } else if (settings.teamsSync === 'FAVORITE' && badge.defaultTags?.includes('FAVORITE')) {
               ldapList.add(badge.toSprite())
             } // else teamsSync === 'NONE' which we don't need logic to handle.
           }
         } else if (badge.id < 649) {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
-      }
-
-      // DEBUGGING
-      if (ldap === 'avisontai') {
-        console.log(ldap, settings.teamsSync, ldapList.toString())
       }
 
       // Add special badges for completing the Pokédex
