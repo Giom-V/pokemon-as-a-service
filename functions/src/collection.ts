@@ -215,7 +215,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         // Diamond Dust special encounters
         (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
         (encounter.shinyMultipler * 1) *// Some balls may have a higher shiny rate
-        (Swarms[location.region] === selectedPokemon ? 1.5 : 1) * // Swarms are slightly improved.
+        (Swarms[location.region] === selectedPokemon ? 3 : 1) * // Swarms are slightly improved.
         eventMult * (isEventPkmn ? 2 : 1)
 
       const badge = Badge.fromLegacy(selectedPokemon)
