@@ -78,7 +78,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
     seekingDuplicates: false,
     offeringNoHave: false,
     seekingYouHave: true,
-    itemYouHave: false,
+    itemYouHave: true,
   }
   exec = {
     /** Represents every cancel together. Kinda inconvenient. */
@@ -287,7 +287,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
   }
 
   alert(txt: string) {
-    window.alert(`This Pokémon will evolve into ${txt} when you receive it.`) // Hacky
+    this.snackbar.open(`This Pokémon will evolve into ${txt} when you receive it.`, '', {duration: 5000})
   }
 
   async fetchGtsLeaderboard() {
@@ -309,7 +309,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
 
   displayBagCount(item: ItemId) {
     const {label} = ITEMS[item]
-    alert(`You have ${this.userItems[item] ?? 0} ${label}`)
+    this.snackbar.open(`You have ${this.userItems[item] ?? 0} ${label}`, '', {duration: 5000})
   }
 
   refilter() {

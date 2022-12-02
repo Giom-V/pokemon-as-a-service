@@ -38,6 +38,8 @@ td#details {
 }
 
 #details img {
+  margin-left: 18px;
+  margin-top: 4px;
   image-rendering: pixelated;
 }
 
@@ -60,4 +62,26 @@ input {
 
 dialog {
   min-height: 513px;
+  padding-right: 0px;
+}
+
+.hovername {
+  height: 2.1em;
+}
+
+#moveset {
+  display: block;
+  height: 5em;
+  padding-left: 2px;
+}
+
+#details {
+  border-radius: 12px;
+  border-bottom-right-radius: 0px;
+  border-top-right-radius: 0px;
+  padding-left: 4px;
+}
+
+#details stats-hexagon {
+  margin-left: 19px;
 }

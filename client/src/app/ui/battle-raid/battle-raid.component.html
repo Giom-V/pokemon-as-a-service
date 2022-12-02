@@ -15,7 +15,7 @@
   <hp-bar *ngIf="bossHp" [hp]="bossHp" [width]="120" class="{{resultClass}}"></hp-bar><br>
   <sprite-pokemon class="completed-boss {{resultClass}}" badge="{{boss}}" held="{{bossItem || 'oran'}}"></sprite-pokemon>
 </div>
-<div id="match-prize" *ngIf="prizes">
+<div id="match-prize" *ngIf="prizes" class="typebg {{bossType}}">
   <strong>You Won</strong>
   <br>
   <div *ngIf="!needClaim">

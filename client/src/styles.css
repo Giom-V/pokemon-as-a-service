@@ -20,6 +20,8 @@ body {
   --h1-color: black;
   --button-text-color: white;
   --link-color: blue;
+  /* https://stackoverflow.com/questions/40010597/how-do-i-apply-opacity-to-a-css-color-variable */
+  --white-high-opacity: rgba(255, 255, 255, .7);
 
   /* Types Colors */
   --type-bug: #7CB342;
@@ -56,6 +58,7 @@ body.dark {
   --menu-text-color: #ccc;
   --toolbar-color: #212121;
   --link-color: #09f;
+  --white-high-opacity: rgba(0, 0, 0, .7);
 
   /* Type Colors */
   --type-fighting: #a1887f;
@@ -129,6 +132,10 @@ mat-drawer-content {
 
 mat-icon {
   vertical-align: middle; /* Unless overridden */
+}
+
+button sprite-item {
+  vertical-align: middle;
 }
 
 button mat-icon {
@@ -344,6 +351,114 @@ span.type.Steel {
 
 span.type.Water {
     color: var(--type-water);
+}
+
+.typebg.Bug {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-bug), var(--type-bug)) no-repeat;
+}
+
+.typebg.Dark {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-dark), var(--type-dark)) no-repeat;
+}
+
+.typebg.Dragon {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-dragon), var(--type-dragon)) no-repeat;
+}
+
+.typebg.Electric {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-electric), var(--type-electric)) no-repeat;
+}
+
+.typebg.Fairy {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-fairy), var(--type-fairy)) no-repeat;
+}
+
+.typebg.Fighting {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-fighting), var(--type-fighting)) no-repeat;
+}
+
+.typebg.Fire {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-fire), var(--type-fire)) no-repeat;
+}
+
+.typebg.Flying {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-flying), var(--type-flying)) no-repeat;
+}
+
+.typebg.Ghost {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-ghost), var(--type-ghost)) no-repeat;
+}
+
+.typebg.Grass {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-grass), var(--type-grass)) no-repeat;
+}
+
+.typebg.Ground {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-ground), var(--type-ground)) no-repeat;
+}
+
+.typebg.Ice {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-ice), var(--type-ice)) no-repeat;
+}
+
+.typebg.Normal {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-normal), var(--type-normal)) no-repeat;
+}
+
+.typebg.Poison {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-poison), var(--type-poison)) no-repeat;
+}
+
+.typebg.Psychic {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-psychic), var(--type-psychic)) no-repeat;
+}
+
+.typebg.Rock {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-rock), var(--type-rock)) no-repeat;
+}
+
+.typebg.Steel {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-steel), var(--type-steel)) no-repeat;
+}
+
+.typebg.Water {
+  background: 
+linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+  linear-gradient(var(--type-water), var(--type-water)) no-repeat;
 }
 
 dialog {

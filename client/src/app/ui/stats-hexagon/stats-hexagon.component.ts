@@ -73,12 +73,13 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
     // Smaller hexagon
     const divisor = 130
     const mult = 20
-    const hpp = Math.min(mult * (parseInt(this.hp)/divisor), mult)
+    const multStr = 30
+    const hpp = Math.min(multStr * (parseInt(this.hp)/divisor), multStr)
     const attackp = Math.min(mult * (parseInt(this.attack)/divisor), mult)
     const defensep = Math.min(mult * (parseInt(this.defense)/divisor), mult)
     const spAttackp = Math.min(mult * (parseInt(this.spattack)/divisor), mult)
     const spDefensep = Math.min(mult * (parseInt(this.spdefense)/divisor), mult)
-    const speedp = Math.min(mult * (parseInt(this.speed)/divisor), mult)
+    const speedp = Math.min(multStr * (parseInt(this.speed)/divisor), multStr)
     ctx.fillStyle = '#09f';
     ctx.beginPath();
     ctx.moveTo(32, 35 - hpp);

@@ -32,10 +32,12 @@
           aria-label="Select page">
         </mat-paginator>
       </td>
-      <td id="details">
+      <td id="details" class="typebg {{hoverSelect.t1}}">
         <img src="{{hoverSelect.img}}" width="64" />
         <br>
-        {{hoverSelect.name}}
+        <div class="hovername">
+          {{hoverSelect.name}}
+        </div>
         <sprite-item item="{{hoverSelect.ball}}" class="tiny" *ngIf="flagPickerPro"></sprite-item>
         <br>
         <small>{{hoverSelect.type}}</small>

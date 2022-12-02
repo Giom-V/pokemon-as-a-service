@@ -241,10 +241,27 @@ table.raid-players, table.raid-header {
   display: inline;
 }
 
+table.raid-header {
+  border-radius: 8px;
+  padding-left: 8px;
+  padding-top: 4px;
+  padding-bottom: 8px;
+  border: solid 1px var(--app-text-color);
+}
+
 table.raid-header td {
   padding-right: 56px;
 }
 
 table.raid-header mat-icon {
   vertical-align: middle;
+}
+
+#boss-dialog sprite-pokemon {
+  margin-right: 8px;
+  margin-bottom: 4px;
+}
+
+span.location {
+  margin-left: 8px;
 }

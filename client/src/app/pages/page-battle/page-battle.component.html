@@ -144,7 +144,13 @@
   <match-log [log]="battleResult?.match?.msg?.join('\n')">
   </match-log>
 
-  <button mat-button raised (click)="reset()">Reset</button>
+  <br>
+  <div>
+    <button mat-button raised (click)="reset()">
+      <mat-icon>keyboard_return</mat-icon>
+      Return
+    </button>
+  </div>
 </mat-card>
 
 <collapsible-card id="card-record">

@@ -1,4 +1,4 @@
-<h1 mat-dialog-title *ngIf="pokemon">
+<h1 mat-dialog-title *ngIf="pokemon" class="typebg {{pokemon.type1}}">
   {{pokemon.species}}
 </h1>
 <div mat-dialog-content *ngIf="pokemon && uncaught !== true">

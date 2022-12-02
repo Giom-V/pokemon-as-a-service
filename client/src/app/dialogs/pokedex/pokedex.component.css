@@ -3,11 +3,6 @@
   height: 100vh;
 }
 
-paper-dialog {
-  min-width: 400px;
-  border-radius: 16px;
-}
-
 div[secondary] {
   font-size: x-small;
 }
@@ -69,7 +64,7 @@ table.nav .r {
 }
 
 td.min {
-  width: 56px;
+  width: 40px;
 }
 
 td.min div {
@@ -99,4 +94,9 @@ sprite-item.method, sprite-item.caught {
 
 div.uncaught img {
   margin-top: -26px;
+}
+
+h1 {
+  padding-left: 8px;
+  border-radius: 12px 20px 20px 12px;
 }

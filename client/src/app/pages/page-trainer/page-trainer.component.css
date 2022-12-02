@@ -9,16 +9,6 @@
   display: inline-block;
 }
 
-paper-button {
-  background-color: red;
-  color: white;
-  font-size: 10pt;
-}
-
-paper-button[disabled] {
-  background-color: #999;
-}
-
 #trainer-classes > img.selected {
   border: solid 1px black;
 }
@@ -49,6 +39,6 @@ mat-select {
   display: block;
 }
 
-.mat-select-value, .mat-select-min-line {
+.mat-select-value, .mat-mdc-select-value-text, .mat-select-min-line {
   color: var(--app-text-color) !important;
 }

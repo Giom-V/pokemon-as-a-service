@@ -1,5 +1,8 @@
 :host {
   width: 260px;
+  border: solid 1px var(--app-text-color);
+  border-radius: 4px;
+  display: inline-block;
 }
 
 mat-card sprite-pokemon {

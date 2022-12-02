@@ -28,12 +28,15 @@
   <p>
     Want to grow more berries? You can add six additional plots to your
     farm. It will cost <b>{{nextPlotCost}} Poké Balls</b>.
-    <!-- farm. It will cost <b>[[_formatNumber(nextPlotCost)]] Pokéballs</b>. -->
   </p>
-  <button mat-button raised (click)="expand()" [disabled]="exec.expand">Expand Land</button>
+  <button mat-button raised (click)="expand()" [disabled]="exec.expand">
+    <mat-icon>expand</mat-icon>
+    Expand Land
+  </button>
 </collapsible-card>
 
 <button mat-button *ngIf="plotsReady.length > 1" (click)="harvestAll()">
+  <mat-icon>agriculture</mat-icon>
   Harvest All Ready
 </button>
 <div class="my-farm">

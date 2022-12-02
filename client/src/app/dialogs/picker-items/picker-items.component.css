@@ -3,6 +3,10 @@
   padding: 10px;
 }
 
+button mat-icon {
+  margin-right: 0px;
+}
+
 button.filter {
   font-size: 2pt;
   margin-right: 17px;

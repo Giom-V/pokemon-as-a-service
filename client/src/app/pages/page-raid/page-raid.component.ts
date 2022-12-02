@@ -13,7 +13,7 @@ import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattleRaidComponent } from 'src/app/ui/battle-raid/battle-raid.component';
 import { Users } from '../../../../../shared/src/server-types';
-import { getAvailableBosses, bossPrizes } from '../../../../../shared/src/raid-bosses';
+import { getAvailableBosses, bossPrizes, RaidBoss } from '../../../../../shared/src/raid-bosses';
 import { LocationService } from 'src/app/service/location.service';
 import { Globe, LocationId, iconMap } from '../../../../../shared/src/locations-list';
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
@@ -35,10 +35,11 @@ interface ListedRaid {
   title?: string
   boss: PokemonId
   id: string
+  isSpecial?: boolean
   reason?: string
-  players: number
-  playerMax: number
-  query: {
+  players?: number
+  playerMax?: number
+  query?: {
     [id: string]: undefined
   }
 }
@@ -57,6 +58,15 @@ interface Participant {
 interface ValidRaid {
   id: BadgeId
   label: string
+}
+
+function flatten(obj:  {[key: string]: {[rating: number]: RaidBoss[]}}) {
+  return Object.values(obj)
+    .map(x => Object.values(x))
+    .flat()
+    .flat()
+    .map(x => x.species)
+    .map(x => Badge.fromLegacy(x).toString())
 }
 
 @Component({
@@ -81,42 +91,10 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   raid?: Raid
   user?: Users.Doc
   raidList = {
-    time: [...RB.timeBoss.Day[2], ...RB.timeBoss.Night[2]],
-    terrain: [
-      ...RB.terrainBoss.Bay[4],
-      ...RB.terrainBoss.Beach[4],
-      ...RB.terrainBoss.Desert[4],
-      ...RB.terrainBoss.Forest[4],
-      ...RB.terrainBoss.Gardens[4],
-      ...RB.terrainBoss.Grasslands[4],
-      ...RB.terrainBoss.Mountain[4],
-      ...RB.terrainBoss.Oceanic[4],
-      ...RB.terrainBoss.Rainforest[4],
-      ...RB.terrainBoss.Rural[4],
-      ...RB.terrainBoss.Tropical[4],
-      ...RB.terrainBoss.Urban[4],
-    ],
-    region: [
-      ...RB.regionBoss["Africa / Middle East"][3],
-      ...RB.regionBoss.Asia[3],
-      ...RB.regionBoss["Australia / New Zealand"][3],
-      ...RB.regionBoss.Mediterranean[3],
-      ...RB.regionBoss["North America"][3],
-      ...RB.regionBoss["North Europe"][3],
-      ...RB.regionBoss["Pacific Islands"][3],
-      ...RB.regionBoss["South America"][3],
-    ],
-    forecast: [
-      ...RB.forecastBoss.Cloudy[4],
-      ...RB.forecastBoss["Diamond Dust"][4],
-      ...RB.forecastBoss.Fog[4],
-      ...RB.forecastBoss["Heat Wave"][4],
-      ...RB.forecastBoss.Rain[4],
-      ...RB.forecastBoss.Sandstorm[4],
-      ...RB.forecastBoss.Snow[4],
-      ...RB.forecastBoss.Sunny[4],
-      ...RB.forecastBoss.Thunderstorm[4],
-    ],
+    time: flatten(RB.timeBoss),
+    terrain: flatten(RB.terrainBoss),
+    region: flatten(RB.regionBoss),
+    forecast: flatten(RB.forecastBoss),
   }
   raidPrizes = potentialPrizes
   allTypePrizes = allTypePrizes
@@ -161,9 +139,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
 
   RB = RB
   bossList = (arr) => {
+    // return arr
+    //   .map(boss => Badge.fromLegacy(boss.species).toLabel() + (boss.condition ? "*" : ""))
+    //   .join(', ')
     return arr
-      .map(boss => Badge.fromLegacy(boss.species).toLabel() + (boss.condition ? "*" : ""))
-      .join(', ')
+      .map(boss => Badge.fromLegacy(boss.species).toString())
   }
   iconMap = iconMap
 
@@ -251,6 +231,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   ) { }
 
   ngOnInit(): void {
+    console.log(RB.regionBoss)
     this.firebaseListener = this.firebase.subscribeUser(user => {
       this.user = user
     })
@@ -432,20 +413,33 @@ export class PageRaidComponent implements OnDestroy, OnInit {
 
     // Get public raids
     const publicSearch = await this.firebase.dbGet(['raids', '_public'])
-    this.publicRaids = publicSearch.list.map(data => {
+    const publicRaidMap = publicSearch.list.map(data => {
+      console.log(data.boss, RB.specialRaids.includes(data.boss), RB.specialRaids)
       return {
         url: `/raids?${data.id}`,
         id: data.id,
         boss: Badge.fromLegacy(data.boss).toString(),
         rating: data.rating,
         query: {[data.id]: undefined},
+        isSpecial: RB.specialRaids.includes(data.boss)
       }
-    }).sort((a, b) => {
-      if (a.rating === b.rating) {
-        return a.boss - b.boss
-      }
-      return a.rating - b.rating // Sort by ID
     })
+    this.publicRaids = publicRaidMap.filter(d => d.isSpecial)
+      .sort((a, b) => {
+        if (a.rating === b.rating) {
+          return a.boss - b.boss
+        }
+        return a.rating - b.rating // Sort by ID
+      })
+    this.publicRaids.push(...publicRaidMap.filter(d => !d.isSpecial)
+      .sort((a, b) => {
+        if (a.rating === b.rating) {
+          return a.boss - b.boss
+        }
+        return a.rating - b.rating // Sort by ID
+      })
+    )
+    
 
     // Get joined raids
     const raidList = await this.firebase.exec('raid_list')

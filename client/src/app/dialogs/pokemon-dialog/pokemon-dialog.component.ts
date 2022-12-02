@@ -30,6 +30,7 @@ function getHover() {
   return {
     name: '',
     img: '',
+    t1: 'Status',
     type: '',
     hp: '0',
     attack: '0',
@@ -138,6 +139,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     this.hoverSelect = {
       name: badge.toLabel()!,
       img: Sprite.pkmn(badge.toSprite()),
+      t1: pokemon.type1,
       type: `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`,
       hp: pokemon.hp.toString(),
       attack: pokemon.attack.toString(),

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
+import { get } from '../../../../../shared/src/pokemon';
+import { Badge } from '../../../../../shared/src/badge3';
 
 
 interface Raid {
@@ -39,6 +41,11 @@ export class BattleRaidComponent implements OnInit {
   bossItem?: ItemId
   bossHp?: number
   notInRaid = true
+
+  get bossType() {
+    if (!this.boss) return ''
+    return get(new Badge(this.boss).toLegacyString()).type1
+  }
 
   constructor() { }
 

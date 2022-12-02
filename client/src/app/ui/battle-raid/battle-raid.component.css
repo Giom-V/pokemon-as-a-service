@@ -14,8 +14,16 @@
 
 @media (min-width: 800px) {
   .completed-boss {
-    margin-left: calc(50vw - 64px - 248px);
+    margin-left: calc(50vw - 248px);
   }
+}
+
+#match-prize li {
+  display: block;
+}
+
+#match-prize sprite-item {
+  vertical-align: middle;
 }
 
 #results-table {
@@ -35,7 +43,12 @@
 }
 
 #match-prize {
-  margin-left: 24px;
+  vertical-align: top;
+  margin-left: 32px;
+  border: solid 1px var(--app-text-color);
+  border-radius: 8px;
+  padding: 8px;
+  padding-top: 4px;
 }
 
 #match-prize, #match-boss {

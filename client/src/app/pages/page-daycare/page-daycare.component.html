@@ -31,9 +31,11 @@
   </small>
   <br>
   <button mat-button raised *ngIf="selection && heldItem" (click)="send()" [disabled]="exec.send">
+    <mat-icon>egg</mat-icon>
     Send {{selection}} with {{heldItem}} to Day Care
   </button>
   <button mat-button raised *ngIf="selection && !heldItem" (click)="send()" [disabled]="exec.send">
+    <mat-icon>egg</mat-icon>
     Send {{selection}} to Day Care
   </button>
 </mat-card>
