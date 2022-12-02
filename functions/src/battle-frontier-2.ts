@@ -1195,6 +1195,7 @@ async function matchup(
       currentHp: (data.hp || 50) * 4,
       movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
       heldItem: Inventory[oppoHeld[index]],
+      heldItemKey: oppoHeld[index] as ItemId,
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
       moves: {lastMove: undefined},

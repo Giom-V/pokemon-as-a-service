@@ -366,7 +366,7 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string
     target.heldItem.onCasterMove?.(caster, target, move, false)
     target.heldItem.onTargetMove?.(caster, target, move, false)
     target.heldItemConsumed = true
-    const hiLabel = ITEMS[target.heldItemKey!].label
+    const hiLabel = ITEMS[target.heldItemKey!]?.label ?? target.heldItemKey
     return new Log().add(`${caster.species} ${msg} ${target.species}'s ${hiLabel}!`)
   }
   return new Log()
@@ -3994,7 +3994,7 @@ export const Movepool: Movepool = {
       if (field.weather.name === 'Rain') {
         move.accuracy = Infinity
       } else if (field.weather.name === 'Heat Wave') {
-        move.accuracy *= 0.5/0.75
+        move.accuracy *= 0.5/0.7
       }
       return new Log()
     },
