@@ -19,7 +19,7 @@
   <ul>
     <li *ngFor="let tm of filterTms">
       <sprite-item item="{{tm.key}}" (click)="teachMove(tm.key)"></sprite-item>
-      <span>x {{tm.count}}</span>
+      <span>×{{tm.count}}</span>
       <move-span (click)="teachMove(tm.key)" move="{{tm.key.substring(3)}}"></move-span>
     </li>
   </ul>

@@ -5,3 +5,11 @@ sprite-item {
 move-span {
   cursor: text;
 }
+
+li {
+  display: block;
+}
+
+sprite-item {
+  vertical-align: middle;
+}
