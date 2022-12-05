@@ -41,7 +41,8 @@ export const zMovePower = (power: number) => {
 export const zMoveMapping: Record<Type, MoveId> = {
   'Normal': 'Breakneck Blitz',
   'Fighting': 'All-Out Pummeling',
-  'Flying': 'Supersonic Strike',
+  // 'Flying': 'Supersonic Skystrike',
+  'Flying': 'Breakneck Blitz',
   'Poison': 'Acid Downpour',
   'Ground': 'Tectonic Rage',
   'Rock': 'Continental Crush',

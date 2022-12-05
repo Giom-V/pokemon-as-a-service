@@ -54,10 +54,18 @@ const introducedGen7 = [
 const potwIntroducedGen7 = [
   'Rage Powder', 'Follow Me', 'Icicle Spear', 'Flame Wheel', 'Withdraw',
   'Cross Chop', 'Low Kick', 'Grass Knot', 'Heat Crash', 'Heavy Slam',
+  'Comet Punch', 'Sonic Boom', 'Fury Swipes', 'Mud Shot', 'Scratch',
+  'Seismic Toss', 'Spike Cannon', 'Thousand Arrows', 'Thousand Waves',
+  'Vise Grip', 'Psybeam', 'Absorb', 'Psybeam', 'Tail Whip', 'Leer',
+  'Growl', 'Twister', 'Beat Up', 'Harden', 'Constrict', 'Meditate',
+  'Natural Gift', 'Revenge', 'Trick', 'Teeter Dance', 'Retaliate',
+  'Payback', 'Assurace',
 ]
 
 // Sans Move Tutor 6 moves
-const introducedGen8 = []
+const introducedGen8 = [
+  'Dynamax Cannon', 'Snipe Shot',
+]
 
 // Moves added to PotW starting with 2.8.x
 const potwIntroducedGen8 = []
@@ -70,6 +78,16 @@ const var5 = [
   ...introducedGen8,
   ...potwIntroducedGen8,
 ]
+
+// Move Tutor 6
+const var6 = [
+
+]
+
+const introducedGen9 = []
+const potwIntroducedGen9 = []
+
+const var7 = []
 
 function addMove(move) {
   if (usedMap.has(move)) {

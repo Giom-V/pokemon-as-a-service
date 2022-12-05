@@ -1261,7 +1261,7 @@ export const kantoBuilder = {
     "speed": 65,
     "eggBase": "potw-037", eggCycles: 20,
     eggGroup: ['Field'],
-    "move": ["Flamethrower"],
+    "move": ["Incinerate"],
     moveTMs: [
       'Snore', 'Dig', 'Bide', 'Fire Blast', 'Iron Tail', 
       'Icy Wind', 'Swift', 'Overheat', 'Facade', 'Extrasensory', 
@@ -5269,7 +5269,7 @@ export const kantoBuilder = {
  * Creates a Pikachu variant that cannot evolve or breed
  * @param move Base moveset
  */
-function getPikachuVariant(move: MoveId[], tiers: Tier[]) {
+function getPikachuVariant(move: MoveId[], tiers: Tier[], novelMoves = true) {
   const pika = {...kantoBuilder['potw-025']}
   pika.shiny = 'FALSE'
   pika.forms = undefined
@@ -5279,6 +5279,9 @@ function getPikachuVariant(move: MoveId[], tiers: Tier[]) {
   pika.eggBase = undefined
   pika.move = move
   pika.tiers = tiers
+  if (!novelMoves) {
+    pika.novelMoves = [] // None are valid
+  }
   return pika
 }
 
@@ -5291,10 +5294,10 @@ kantoBuilder['potw-025-libre'] = getPikachuVariant(['Thunderbolt', 'Flying Press
 kantoBuilder['potw-025-phd'] = getPikachuVariant(['Thunderbolt', 'Electric Terrain'], pikaTiersCosplay)
 kantoBuilder['potw-025-pop_star'] = getPikachuVariant(['Thunderbolt', 'Draining Kiss'], pikaTiersCosplay)
 kantoBuilder['potw-025-rock_star'] = getPikachuVariant(['Thunderbolt', 'Meteor Mash'], pikaTiersCosplay)
-kantoBuilder['potw-025-kantonian'] = getPikachuVariant(['Thunder', 'Quick Attack'], pikaTiersHat)
-kantoBuilder['potw-025-hoennian'] = getPikachuVariant(['Thunderbolt', 'Iron Tail'], pikaTiersHat)
-kantoBuilder['potw-025-sinnohian'] = getPikachuVariant(['Volt Tackle', 'Iron Tail'], pikaTiersHat)
-kantoBuilder['potw-025-unovan'] = getPikachuVariant(['Electro Ball', 'Iron Tail'], pikaTiersHat)
-kantoBuilder['potw-025-kalosian'] = getPikachuVariant(['Electro Ball', 'Quick Attack'], pikaTiersHat)
-kantoBuilder['potw-025-alolan'] = getPikachuVariant(['Electroweb', 'Iron Tail'], pikaTiersHat)
-kantoBuilder['potw-025-galarian'] = getPikachuVariant(['Electroweb', 'Quick Attack'], pikaTiersHat)
+kantoBuilder['potw-025-kantonian'] = getPikachuVariant(['Thunder', 'Quick Attack'], pikaTiersHat, false)
+kantoBuilder['potw-025-hoennian'] = getPikachuVariant(['Thunderbolt', 'Iron Tail'], pikaTiersHat, false)
+kantoBuilder['potw-025-sinnohian'] = getPikachuVariant(['Volt Tackle', 'Iron Tail'], pikaTiersHat, false)
+kantoBuilder['potw-025-unovan'] = getPikachuVariant(['Electro Ball', 'Iron Tail'], pikaTiersHat, false)
+kantoBuilder['potw-025-kalosian'] = getPikachuVariant(['Electro Ball', 'Quick Attack'], pikaTiersHat, false)
+kantoBuilder['potw-025-alolan'] = getPikachuVariant(['Electroweb', 'Iron Tail'], pikaTiersHat, false)
+kantoBuilder['potw-025-galarian'] = getPikachuVariant(['Electroweb', 'Quick Attack'], pikaTiersHat, false)

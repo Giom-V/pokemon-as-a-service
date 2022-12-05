@@ -900,7 +900,7 @@ export const sinnohBuilder = {
       'Flash', 'Sweet Scent', 'Roost', 'Laser Focus', 
     ],
     novelMoves: [[],
-      ['Defense Order', 'Heal Order'],
+      ['Defend Order', 'Heal Order'],
       ['Power Gem', 'Swagger'],
       ['Air Cutter', 'Venoshock', 'Tailwind'],
       ['Bug Buzz', 'Ominous Wind', 'Sweet Scent']

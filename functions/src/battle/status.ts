@@ -845,6 +845,26 @@ const Sleuthed = assert<Status>({
   }
 })
 
+const Dynamaxed = assert<Status>({
+  name: 'Dynamaxed',
+  turnsActive: 0,
+  onTargetMove: ({target, move}) => {
+    if (getCondition(target, 'Flinch')) {
+      removeCondition(target, 'Flinch')
+      move.failed = false
+    }
+    return new Log()
+  },
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive >= 3) {
+      removeCondition(target, 'Dynamaxed')
+      // TODO: Replace movepool
+      return new Log().add(`${target.species} reverted to normal size`)
+    }
+    return new Log()
+  }
+})
+
 export const StatusMap = {
   Asleep,
   Burn,
