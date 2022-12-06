@@ -82,7 +82,8 @@ import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
 import { GtsTradeComponent } from './ui/gts-trade/gts-trade.component';
 import { FriendSafariComponent } from './ui/friendsafari/friendsafari.component';
-import { TradeCardComponent } from './ui/trade-card/trade-card.component'
+import { TradeCardComponent } from './ui/trade-card/trade-card.component';
+import { RaidCardComponent } from './ui/raid-card/raid-card.component'
 
 @NgModule({
   declarations: [
@@ -146,6 +147,7 @@ import { TradeCardComponent } from './ui/trade-card/trade-card.component'
     GtsTradeComponent,
     FriendSafariComponent,
     TradeCardComponent,
+    RaidCardComponent,
   ],
   imports: [
     BrowserModule,

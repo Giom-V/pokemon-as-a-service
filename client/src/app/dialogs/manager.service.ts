@@ -27,9 +27,9 @@ export class ManagerService {
     this.dialogMove = dialogMove as unknown as MovedexComponent
   }
 
-  openPokedex(data: PokedexData, canTag: boolean) {
+  openPokedex(data: PokedexData, canTag: boolean, uncaught: boolean) {
     this.dialogDexWrapper!.nativeElement.showModal()
-    this.dialogDex!.openDex(data.badge, canTag)
+    this.dialogDex!.openDex(data.badge, canTag, uncaught)
   }
 
   closePokedex() {
