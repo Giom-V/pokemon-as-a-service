@@ -133,7 +133,7 @@ export const Voyages = {
     label: 'Vast Ocean',
     description: 'The midst of a chilly ocean, where you can see icebergs and seaweed surrounding you.',
     typePrimary: 'Water', typeSecondary: ['Ice', 'Flying'], scoreStat: 'hp',
-    buckets: [0, 222, 452, 675],
+    buckets: [0, 216, 438, 655],
     items: [
       ['prismscale', ...RAIDS_1],
       ['prismscale', 'heartscale', ...RAIDS_1],
@@ -185,7 +185,7 @@ export const Voyages = {
     label: 'Dynamic Volcano',
     description: 'Your adventure takes you to a boiling trail to the top of an active volcano.',
     typePrimary: 'Fire', typeSecondary: ['Dragon', 'Steel'], scoreStat: 'hp',
-    buckets: [0, 170, 345, 516],
+    buckets: [0, 155, 314, 470],
     items: [
       ['lavacookie', ...RAIDS_1, 'tumblestone', 'hardstone', 'charcoal', 'ironchunk', 'soot'],
       ['lavacookie', ...RAIDS_1, 'tumblestone', 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk', 'soot'],
@@ -237,7 +237,7 @@ export const Voyages = {
     label: 'Gargantuan Mountain',
     description: 'You are at the base of a tall mountain. Its peak scratches the clouds above.',
     typePrimary: 'Fighting', typeSecondary: ['Rock', 'Ice'], scoreStat: 'attack',
-    buckets: [0, 199, 405, 605],
+    buckets: [0, 193, 391, 585],
     items: [
       ['tumblestone', 'ironchunk', 'starpiece', 'blacktumblestone', 'skytumblestone', 'swordcap', 'springymushroom', 'sandradish', 'crunchysalt'],
       ['tumblestone', 'ironchunk', 'starpiece', 'blacktumblestone', 'skytumblestone', 'swordcap', 'springymushroom', 'sandradish', 'crunchysalt'],
@@ -289,7 +289,7 @@ export const Voyages = {
     label: 'Grand Underground',
     description: 'A vast series of tunnels underneath the Sinnoh region.',
     typePrimary: 'Ground', typeSecondary: ['Normal', 'Fire'], scoreStat: 'attack',
-    buckets: [0, 202, 412, 615],
+    buckets: [0, 196, 398, 595],
     items: [
       ['thickclub', 'tumblestone', 'ironchunk', 'blacktumblestone', 'skytumblestone', 'crunchysalt'],
       ['thickclub', 'tumblestone', 'blacktumblestone', 'skytumblestone', 'ironchunk', 'skullfossil', 'armorfossil', 'crunchysalt'],
@@ -341,7 +341,7 @@ export const Voyages = {
     label: 'Iron Mines',
     description: 'You find yourself in mines. Carts of ore sit all around.',
     typePrimary: 'Steel', typeSecondary: ['Electric', 'Fighting'], scoreStat: 'defense',
-    buckets: [0, 256, 521, 778],
+    buckets: [0, 250, 507, 758],
     items: [
       ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', 'quickpowder', 'crunchysalt'],
       ['ironchunk', 'stardust', 'redshard', 'blueshard', 'greenshard', 'yellowshard', 'metalpowder', 'cellbattery', 'quickpowder', 'crunchysalt'],
@@ -393,7 +393,7 @@ export const Voyages = {
     label: 'Abandoned Tunnel',
     description: 'You find yourself venturing deeper into this cave.',
     typePrimary: 'Rock', typeSecondary: ['Ghost', 'Dark'], scoreStat: 'defense',
-    buckets: [0, 283, 574, 858],
+    buckets: [0, 263, 534, 798],
     items: [
       ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'crunchysalt'],
       ['hardstone', 'tumblestone', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'tinymushroom', 'crunchysalt'],
@@ -445,7 +445,7 @@ export const Voyages = {
     label: 'Lush Island',
     description: 'You find yourself on a small tropical island teeming with life.',
     typePrimary: 'Grass', typeSecondary: ['Bug', 'Poison'], scoreStat: 'spAttack',
-    buckets: [0, 183, 371, 555],
+    buckets: [0, 181, 368, 550],
     items: [
       ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom'],
       ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom'],
@@ -549,7 +549,7 @@ export const Voyages = {
     label: 'Underwater Trench',
     description: 'You find yourself at the deepest part of the ocean.',
     typePrimary: 'Water', typeSecondary: ['Dark', 'Grass'], scoreStat: 'spDefense',
-    buckets: [0, 193, 391, 585],
+    buckets: [0, 186, 378, 565],
     items: [
       ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
       ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
@@ -653,7 +653,7 @@ export const Voyages = {
     label: 'Cumulus Clouds',
     description: 'You find yourself soaring high in the sky.',
     typePrimary: 'Flying', typeSecondary: ['Dragon', 'Ghost'], scoreStat: 'speed',
-    buckets: [0, 206, 420, 626],
+    buckets: [0, 199, 406, 606],
     items: [
       ['healthwing', 'swiftwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'prettywing', 'sharpbeak', 'softsand'],
       ['healthwing', 'swiftwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'prettywing', 'sharpbeak', 'softsand'],
@@ -705,7 +705,7 @@ export const Voyages = {
     label: 'Dense Rainforest',
     description: 'You find yourself hiding under the canopy of a giant tree.',
     typePrimary: 'Bug', typeSecondary: ['Poison', 'Grass'], scoreStat: 'speed',
-    buckets: [0, 199, 406, 606],
+    buckets: [0, 193, 392, 586],
     items: [
       [...APRICORNS, 'oran', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot', 'direshroom'],
       [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'direshroom'],
@@ -759,10 +759,10 @@ export const Voyages = {
   //   typePrimary: 'Bug', typeSecondary: ['Steel', 'Ghost'], scoreStat: 'attack',
   //   buckets: [0, 199, 406, 606], // TODO
   //   items: [
-  //     ['strangesouvenir'],
-  //     ['strangesouvenir'],
-  //     ['strangesouvenir'],
-  //     ['strangesouvenir'],
+  //     ['strangesouvenir', 'pokebeans', 'nectars'],
+  //     ['strangesouvenir', 'pokebeans', 'nectars'],
+  //     ['strangesouvenir', 'pokebeans', 'nectars'],
+  //     ['strangesouvenir', 'pokebeans', 'bottlecaphp', ...],
   //   ],
   //   rareitems: [
   //     ['strangesouvenir', 'bottlecapgold', 'icestone'],

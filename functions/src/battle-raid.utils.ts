@@ -55,15 +55,21 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[1],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7.5
-      opponent.currentHp *= 7.5
+      opponent.totalHp *= 7.75
+      opponent.currentHp *= 7.75
       opponent.attack *= 3.25
       opponent.spAttack *= 3.25
       opponent.defense *= 4.25
       opponent.spDefense *= 4.25
       opponent.speed *= 2
     },
-    moves: () => 2,
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
     moveLogic: (_, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         const prob = Math.random()
@@ -94,7 +100,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       return randomItem(targets)
     },
     pctLogs: [
-      [0.5, 'The opponent is growing weary.'],
+      [0.5, 'The opponent is growing frustrated!'],
     ],
     mandateClaim: false,
   },
@@ -102,8 +108,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[2],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 14
-      opponent.currentHp *= 14
+      opponent.totalHp *= 14.5
+      opponent.currentHp *= 14.5
       opponent.attack *= 3.75
       opponent.spAttack *= 3.75
       opponent.defense *= 5
@@ -111,6 +117,10 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       opponent.speed *= 2.25
     },
     moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        // Be more aggressive
+        return 4
+      }
       if (self.currentHp / self.totalHp < 0.25) {
         // Be more aggressive
         return 3
@@ -155,8 +165,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[3],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 19.5
-      opponent.currentHp *= 19.5
+      opponent.totalHp *= 20
+      opponent.currentHp *= 20
       opponent.attack *= 3.75
       opponent.spAttack *= 3.75
       opponent.defense *= 6
@@ -164,6 +174,10 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       opponent.speed *= 2.5
     },
     moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        // Be more aggressive
+        return 4
+      }
       if (self.currentHp / self.totalHp < 0.5) {
         // Be more aggressive
         return 3
@@ -215,15 +229,18 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[4],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 21.5
-      opponent.currentHp *= 21.5
+      opponent.totalHp *= 21.75
+      opponent.currentHp *= 21.75
       opponent.attack *= 4
       opponent.spAttack *= 4
-      opponent.defense *= 5
-      opponent.spDefense *= 5
+      opponent.defense *= 5.25
+      opponent.spDefense *= 5.25
       opponent.speed *= 2.75
     },
     moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        return 5
+      }
       if (self.currentHp / self.totalHp < 0.5) {
         // Be more aggressive
         return 4
@@ -275,16 +292,16 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[5],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 24.5
-      opponent.currentHp *= 24.5
+      opponent.totalHp *= 24.75
+      opponent.currentHp *= 24.75
       opponent.attack *= 4
       opponent.spAttack *= 4
-      opponent.defense *= 5.25
-      opponent.spDefense *= 5.25
+      opponent.defense *= 5.5
+      opponent.spDefense *= 5.5
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
-      if (self.currentHp / self.totalHp < 0.25) {
+      if (self.currentHp / self.totalHp < 0.33) {
         // Be more aggressive
         return 5
       }
@@ -328,7 +345,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     },
     pctLogs: [
       [0.5, 'The opponent is looking tired. It is acting more defensively!'],
-      [0.25, 'The opponent is looking exhausted. It is acting more aggressively!'],
+      [0.33, 'The opponent is looking exhausted. It is acting more aggressively!'],
     ],
     mandateClaim: false,
   },
@@ -397,15 +414,19 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[7],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 5.5
-      opponent.currentHp *= 5.5
+      opponent.totalHp *= 5.75
+      opponent.currentHp *= 5.75
       opponent.attack *= 2
       opponent.spAttack *= 2
-      opponent.defense *= 3
-      opponent.spDefense *= 3
+      opponent.defense *= 3.25
+      opponent.spDefense *= 3.25
       opponent.speed *= 3
     },
-    moves: () => {
+    moves: (self) => {
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 3
+      }
       return 2
     },
     moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
@@ -452,15 +473,18 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[8],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7.75
-      opponent.currentHp *= 7.75
+      opponent.totalHp *= 8
+      opponent.currentHp *= 8
       opponent.attack *= 3
       opponent.spAttack *= 3
-      opponent.defense *= 4
-      opponent.spDefense *= 4
+      opponent.defense *= 4.25
+      opponent.spDefense *= 4.25
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        return 5
+      }
       if (self.currentHp / self.totalHp < 0.5) {
         // Be more aggressive
         return 4
@@ -513,8 +537,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[9],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7
-      opponent.currentHp *= 7
+      opponent.totalHp *= 6.5
+      opponent.currentHp *= 6.5
       opponent.attack *= 3
       opponent.spAttack *= 3
       opponent.defense *= 4
@@ -523,7 +547,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     },
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
-      if (pct < 0.33) {
+      if (pct < 0.1) {
         return 4
       } else if (pct < 0.67) {
         // Be more aggressive
@@ -576,7 +600,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     },
     pctLogs: [
       [0.67, 'The opponent is looking endangered. It is acting more aggressively!'],
-      [0.33, 'The opponent is looking extinct. It is acting more assertive!'],
+      [0.1, 'The opponent is looking extinct. It is acting more assertive!'],
     ],
     mandateClaim: true,
   },
@@ -655,8 +679,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[11],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 5.25
-      opponent.currentHp *= 5.25
+      opponent.totalHp *= 5.5
+      opponent.currentHp *= 5.5
       opponent.attack *= 3
       opponent.spAttack *= 3
       opponent.defense *= 2.75
@@ -666,7 +690,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
       if (pct < 0.33) {
-        return 5
+        return 4
       } else if (pct < 0.5) {
         // Be more aggressive
         return 3
