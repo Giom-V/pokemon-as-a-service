@@ -258,7 +258,7 @@ export class TeamsBadge implements IBadge {
     return (`potw-${this.id.toString().padStart(3, '0')}`
     + (this.form ? `-${this.form}` : '')
     + (this.gender ? `-${this.gender}` : '')
-    + (this.shiny ? `-shiny` : '')).replace('?', '%3F') as BadgeId
+    + (this.shiny ? `-shiny` : '')).replace('?', 'question') as BadgeId
   }
 
   /**

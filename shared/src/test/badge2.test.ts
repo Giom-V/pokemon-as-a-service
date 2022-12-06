@@ -51,7 +51,7 @@ test('Badge.toSimpleString', t => {
 })
 
 test('Badge.toSprite', t => {
-  t.is(new TeamsBadge('potw-201-?').toSprite(), 'potw-201-%3F')
+  t.is(new TeamsBadge('potw-201-?').toSprite(), 'potw-201-question')
 })
 
 test('TeamsBadge.match (simple)', t => {
