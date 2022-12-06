@@ -1467,8 +1467,7 @@ const ITEMS_BATTLE = {
     label: 'Big Malasada',
     category: 'battle',
     description: 'A fried baked good from a bakery in Alola that will heal the status condition when held.',
-    buy: 0, sell: 0,
-    // buy: 4, sell: 2, // TODO
+    buy: 4, sell: 2,
     battle: true, 
   },
   choiceband: {
