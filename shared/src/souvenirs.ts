@@ -75,10 +75,11 @@ export const Souvenirs: Record<SouvenirContainerId, Souvenir> = {
   itemfinder: {
     item: () => {
       const p = Math.random()
-      if (p < 0.01) return 'strangesouvenir' // 1%
-      if (p < 0.1) return 'bottlecapgold' // 9%
-      if (p < 0.25) return 'bottlecaphp' // 15%
-      if (p < 0.4) return 'bottlecapatk'
+      if (p < 0.03) return 'strangesouvenir' // 3%
+      // if (p < 0.06) return 'gimmighoulcoin' // 3%
+      if (p < 0.11) return 'bottlecapgold' // 5%
+      if (p < 0.25) return 'bottlecaphp' // 14%
+      if (p < 0.4) return 'bottlecapatk' // 15%
       if (p < 0.55) return 'bottlecapdef'
       if (p < 0.7) return 'bottlecapspa'
       if (p < 0.85) return 'bottlecapspd'

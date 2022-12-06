@@ -1,9 +1,9 @@
 <div #splash class="container">
   <div id="bar"></div>
   <h1>Pokémon of the Week</h1>
-  <img class='main fire' src='/images/sprites/pokemon/potw-025-kantonian.png'>
-  <img class='main water' src='/images/sprites/pokemon/potw-521-male.png'>
-  <img class='main fire' src='/images/sprites/pokemon/potw-025-galarian.png'>
+  <img class='main grass' src='/images/sprites/pokemon/potw-722.png'>
+  <img class='main fire' src='/images/sprites/pokemon/potw-725.png'>
+  <img class='main water' src='/images/sprites/pokemon/potw-728.png'>
   <br>
   <img class='small' src='/images/sprites/items/potw-item-zgrassium.png'>
   <img class='small' src='/images/sprites/items/potw-item-zfirium.png'>
@@ -14,13 +14,13 @@
   <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
     Login to Start
   </button>
-  <h3>
+  <h3 class="version">
     {{appVersion}}
   </h3>
   <h3 class="tip">
-    <strong>Did you know?</strong>
+    <em>Did you know?</em>
     <br>
     <span id="tip">{{selectedTip}}</span>
   </h3>
-  <mat-spinner [diameter]="32"></mat-spinner>
+  <mat-spinner [diameter]="64"></mat-spinner>
 </div>

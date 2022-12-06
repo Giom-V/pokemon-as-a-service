@@ -5,7 +5,7 @@
   width: 100vw;
   height: 100vh;
   /* background-color: var(--card-background-color); */
-  background: linear-gradient(0.25turn, var(--type-electric), var(--type-flying), var(--type-electric));
+  background: linear-gradient(0.25turn, var(--type-dragon), var(--type-poison), var(--type-dragon));
   /* background-repeat: repeat; */
   /* background-image: url('/images/hexagon.png'); */
   font-size: 40pt;
@@ -14,6 +14,19 @@
   overflow-y: scroll;
   opacity: 1;
   transition: all 0.6s;
+}
+
+h1 {
+  background: linear-gradient(0.25turn,
+    var(--type-fire),
+    var(--type-fairy),
+    var(--type-electric),
+    var(--type-grass),
+    var(--type-water),
+    var(--type-dragon),
+    var(--type-psychic)
+  );
+  border: solid 3px var(--type-dragon);
 }
 
 img {
@@ -27,6 +40,18 @@ img {
   margin-left: 24px;
   margin-top: 6px;
   margin-bottom: 6px;
+}
+
+img.main {
+  background: linear-gradient(0.25turn,
+    var(--type-fire),
+    var(--type-fairy),
+    var(--type-electric),
+    var(--type-grass),
+    var(--type-water),
+    var(--type-dragon),
+    var(--type-psychic)
+  );
 }
 
 img.small {
@@ -44,12 +69,12 @@ img.small {
   width: 100vw;
   /* background-color: #2196F3; */
   background: linear-gradient(to right,
-     var(--type-ice) 17%,
-     var(--type-flying) 17% 33%,
-     var(--type-electric) 33% 50%,
-     var(--type-electric) 50% 67%,
-     var(--type-flying) 67% 84%,
-     var(--type-ice) 84% 100%
+     var(--type-flying) 17%,
+     var(--type-ice) 17% 33%,
+     var(--type-water) 33% 50%,
+     var(--type-water) 50% 67%,
+     var(--type-ice) 67% 84%,
+     var(--type-flying) 84% 100%
   );
 }
 
@@ -57,12 +82,12 @@ img.small {
   #bar {
     height: 28px;
     background: linear-gradient(to right,
-        var(--type-ice) 17%,
-        var(--type-flying) 17% 33%,
-        var(--type-electric) 33% 50%,
-        var(--type-electric) 50% 67%,
-        var(--type-flying) 67% 84%,
-        var(--type-ice) 84% 90%,
+        var(--type-flying) 17%,
+        var(--type-ice) 17% 33%,
+        var(--type-water) 33% 50%,
+        var(--type-water) 50% 67%,
+        var(--type-ice) 67% 84%,
+        var(--type-flying) 84% 90%,
         rgba(63, 81, 181, 1) 90% 100%
     );
   }
@@ -79,6 +104,8 @@ h3 {
   margin-top: 40px;
   margin-bottom: 40px;
   clear: left;
+  border-bottom: solid 1px var(--type-dragon);
+  padding-bottom: 2px;
 }
 
 h3.tip {
