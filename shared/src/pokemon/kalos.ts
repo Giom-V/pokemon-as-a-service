@@ -806,6 +806,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Psywave', 'Charm'],
+      ['Hidden Power_Grass', 'Misty Terrain'],
     ],
   }),
   'potw-683': ensurePkmnBuilder({
@@ -826,6 +827,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Psychic', 'Aromatic Mist'],
+      ['Energy Ball', 'Misty Terrain'],
     ],
   }),
   'potw-684': ensurePkmnBuilder({
