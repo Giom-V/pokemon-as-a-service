@@ -865,6 +865,69 @@ const Dynamaxed = assert<Status>({
   }
 })
 
+const Swarming = assert<Status>({
+  name: 'Swarming', turnsActive: 0,
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive > 3) {
+      return new Log().add('The swarming has subsided.')
+    }
+    target.attack += 10
+    target.defense += 10
+    target.spAttack += 10
+    target.spDefense += 10
+    target.speed += 10
+    return new Log().add(`${target.species} is powered up by the swarm.`)
+  }
+})
+
+const Vetrifying = assert<Status>({
+  name: 'Vetrifying', turnsActive: 0,
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive > 3) {
+      return new Log().add('The vetrification process has halted.')
+    }
+    target.attack -= 10
+    target.defense -= 10
+    target.spAttack -= 10
+    target.spDefense -= 10
+    target.speed -= 10
+    return new Log().add(`${target.species} is being vetrified! Its base stats dropped.`)
+  }
+})
+
+const Sprinting = assert<Status>({
+  name: 'Sprinting', turnsActive: 0,
+  onTargetMove: (inp) => {
+    if (inp.move.attackKey === 'attack') {
+      inp.move.power *= 2
+    }
+    return new Log()
+  },
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive > 1) {
+      removeCondition(target, 'Sprinting')
+    }
+    return new Log()
+  }
+})
+
+const Mindfulness = assert<Status>({
+  name: 'Mindfulness', turnsActive: 0,
+  onTargetMove: (inp) => {
+    if (inp.move.attackKey === 'spAttack') {
+      inp.move.power *= 2
+    }
+    inp.move.accuracy = Infinity
+    return new Log()
+  },
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive > 1) {
+      removeCondition(target, 'Mindfulness')
+    }
+    return new Log()
+  }
+})
+
 export const StatusMap = {
   Asleep,
   Burn,
@@ -947,6 +1010,7 @@ export const ConditionMap = {
   }),
   Confusion,
   Drowsy,
+  Dynamaxed,
   Electrified,
   Encore: assert<Status>({
     name: 'Encore',
@@ -1039,6 +1103,7 @@ export const ConditionMap = {
   Levitating,
   Lucky,
   MatUp,
+  Mindfulness,
   Outraged,
   Thrashing,
   'Petal Dancing': PetalDancing,
@@ -1060,7 +1125,9 @@ export const ConditionMap = {
   Recharge,
   Safeguard,
   Speechless,
+  Sprinting,
   Substituting,
+  Swarming,
   Switcherooed: assert<Status>({
     name: 'Switcherooed',
     turnsActive: 0,
@@ -1090,6 +1157,7 @@ export const ConditionMap = {
       return new Log()
     },
   }),
+  Vetrifying,
   InAir: assert<Status>({
     name: 'InAir',
     turnsActive: 0,

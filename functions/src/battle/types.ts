@@ -162,6 +162,11 @@ export interface Move {
    */
   flavor: string
   /**
+   * Property to hide from Movedex. This move is for testing or otherwise not a
+   * 'legitimate' move.
+   */
+  hide?: boolean
+  /**
    * Internal property marking Z-Moves.
    * These should not appear in the Movedex.
    */

@@ -59,6 +59,7 @@ export const zMove = (move: Partial<Move>): Move => {
   if (move.aoe === undefined) {
     move.aoe = 'Single Opponent'
   }
+  move.hide = true
   const mOBM = move.onBeforeMove
   const mOAM = move.onAfterMove
   move.onBeforeMove = (inp) => {
@@ -5699,6 +5700,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'Nothing should happen. This is a placeholder for testing.',
     aoe: 'Single Opponent',
+    hide: true,
   },
   NoopAoeSelf: {
     name: 'NoopAoeSelf',
@@ -5710,6 +5712,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'Test AOE (Self)',
     aoe: 'Self',
+    hide: true,
   },
   Nuzzle: {
     name: 'Nuzzle', type: 'Electric',
@@ -6543,53 +6546,6 @@ export const Movepool: Movepool = {
         caster.status = undefined
       }
       log.add(`${caster.species} healed itself`)
-      return log
-    }
-  },
-  'Raid Protect': {
-    name: 'Raid Protect',
-    accuracy: Infinity,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Status',
-    flavor: 'The raid boss creates a multi-layer shield to block attacks.',
-    aoe: 'Self',
-    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap['Raid Protect'],
-        `${caster.species} grew a large shield around itself!`),
-  },
-  'Raid Sword': {
-    name: 'Raid Sword',
-    accuracy: Infinity,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Status',
-    flavor: 'The raid boss raises its attacks sharply.',
-    aoe: 'Self',
-    onAfterMove: (input) => {
-      const log = new Log()
-      log.push(BUFF_STAT(input.caster, input, 'attack', 2))
-      log.push(BUFF_STAT(input.caster, input, 'spAttack', 2))
-      return log
-    }
-  },
-  'Raid Shield': {
-    name: 'Raid Shield',
-    accuracy: Infinity,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Status',
-    flavor: 'The raid boss raises its defenses sharply.',
-    aoe: 'Self',
-    onAfterMove: (input) => {
-      const log = new Log()
-      log.push(BUFF_STAT(input.caster, input, 'defense', 2))
-      log.push(BUFF_STAT(input.caster, input, 'spDefense', 2))
       return log
     }
   },
@@ -7461,7 +7417,11 @@ export const Movepool: Movepool = {
     flavor: 'The user takes the target up to the sky and then drops them, dealing a bit of damage.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => {
-      const {target} = inp
+      const {target, move} = inp
+      if (target.weight > 200) {
+        move.failed = true
+        return new Log().add(`${target.species} is just too heavy to pick up!`)
+      }
       const log = failsIfGravity(inp)
       log.push(multiTurnOnBeforeMove(inp, 'SkyDropping',
         `took ${target.species} to the sky`, 'dropped the opponent!'))
@@ -9570,7 +9530,304 @@ export const Movepool: Movepool = {
   'Twinkle Tackle': zMove({
     name: 'Twinkle Tackle', type: 'Fairy',
     flavor: 'The target enters a cosmic space and becomes overwhelmed by the user.'
-  })
+  }),
+  /* Raid Boss Listings */
+  'Raid Protect': {
+    name: 'Raid Protect', type: 'Status',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Self', hide: true,
+    flavor: 'The raid boss creates a multi-layer shield to block attacks.',
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap['Raid Protect'],
+        `${caster.species} grew a large shield around itself!`),
+  },
+  'Raid Sword': {
+    name: 'Raid Sword', type: 'Status',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Self', hide: true,
+    flavor: 'The raid boss raises its attacks sharply.',
+    onAfterMove: (input) => {
+      const log = new Log()
+      log.push(BUFF_STAT(input.caster, input, 'attack', 2))
+      log.push(BUFF_STAT(input.caster, input, 'spAttack', 2))
+      return log
+    }
+  },
+  'Raid Shield': {
+    name: 'Raid Shield', type: 'Status',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Self', hide: true,
+    flavor: 'The raid boss raises its defenses sharply.',
+    onAfterMove: (input) => {
+      const log = new Log()
+      log.push(BUFF_STAT(input.caster, input, 'defense', 2))
+      log.push(BUFF_STAT(input.caster, input, 'spDefense', 2))
+      return log
+    }
+  },
+  'Raid Swarm': {
+    name: 'Raid Swarm', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'Single Opponent', hide: true,
+    flavor: 'The raid boss calls others for help. Its stats will slowly raise over several turns.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.caster, ConditionMap.Swarming,
+        `${inp.caster.species} has gathered assistance`)
+    }
+  },
+  'Raid Normalize': {
+    name: 'Raid Normalize', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, criticalHit: 2, accuracy: Infinity,
+    aoe: 'Single Opponent', hide: true,
+    flavor: 'The raid boss puts the target in a box. All of its moves suddenly become Normal-type.',
+    onAfterMove: ({target}) => {
+      target.movepool.forEach(move => {
+        move.type = 'Normal'
+      })
+      return new Log().add(`${target.species} has been normalized!`)
+    }
+  },
+  'Raid Sprint': {
+    name: 'Raid Sprint', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, criticalHit: 2, accuracy: Infinity,
+    aoe: 'Single Opponent', hide: true,
+    flavor: 'The raid boss puts all its energy into a sudden burst of speed. Its moves raise in priority. Physical attacks will do more damage.',
+    onAfterMove: ({caster}) => {
+      caster.movepool.forEach(move => {
+        if (!move.priority) {
+          move.priority = 0
+        }
+        move.priority++
+      })
+      APPLY_TEMP_STATUS(caster, ConditionMap.Sprinting)
+      return new Log().add(`${caster.species} has begun rushing!`)
+    }
+  },
+  'Raid Headwinds': {
+    name: 'Raid Headwinds', type: 'Flying',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.85, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss unleashes a gust of wind. Those struck will find moves drop in priority.',
+    onAfterMove: (inp) => {
+      inp.target.movepool.forEach(move => {
+        if (!move.priority) {
+          move.priority = 0
+        }
+        move.priority--
+      })
+      return new Log().add(`${inp.target.species} is facing serious headwinds.`)
+    }
+  },
+  'Raid Boil': {
+    name: 'Raid Boil', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss unleashes releases boiling hot liquid on opponents. If weak, they will burn. Else their stats will drop.',
+    onAfterMove: (inp) => {
+      const netEffective = typeMatchup.Fire[inp.target.type1] * typeMatchup.Fire[inp.target.type2 || inp.target.type1]
+      if (netEffective > 1) {
+        return APPLY_STATUS(inp.target, 'Burn', `${inp.target.species} was burned.`)
+      }
+      if (netEffective < 1) {
+        return new Log()
+          .push(BUFF_STAT(inp.target, inp, 'attack', -1))
+          .push(BUFF_STAT(inp.target, inp, 'defense', -1))
+      }
+      return new Log()
+    }
+  },
+  'Raid Haze': {
+    name: 'Raid Haze', type: 'Poison',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss unleashes a murky haze. Any stat drops it has will be cleared. If a weak Pokémon breathes this in, they are badly poisoned.',
+    onAfterMove: (inp) => {
+      const log = new Log()
+      for (const [stat, val] of Object.entries(inp.caster.statBuffs)) {
+        if (val < 0) {
+          log.push(BUFF_STAT(inp.caster, inp, stat as Stat, -val))
+        }
+      }
+      const netEffective = typeMatchup.Poison[inp.target.type1] * typeMatchup.Poison[inp.target.type2 || inp.target.type1]
+      if (netEffective > 1) {
+        log.push(APPLY_STATUS(inp.target, 'Poison', `${inp.target.species} was badly poisoned`))
+        log.push(APPLY_TEMP_STATUS(inp.target, ConditionMap.PoisonBad))
+      }
+      return log
+    }
+  },
+  'Raid Sparkle': {
+    name: 'Raid Sparkle', type: 'Fairy',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss starts shining brightly. Opponents must look away and their accuracy will drop.',
+    onAfterMove: (inp) => {
+      const log = BUFF_STAT(inp.target, inp, 'accuracy', -1)
+      return log
+    }
+  },
+  'Raid Shadow': {
+    name: 'Raid Shadow', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss dissolves into a shadow. Moves will become harder to land.',
+    onAfterMove: (inp) => {
+      const log = BUFF_STAT(inp.caster, inp, 'evasiveness', 1)
+      log.push(BUFF_STAT(inp.caster, inp, 'accuracy', 1))
+      return log
+    }
+  },
+  'Raid Mind Read': {
+    name: 'Raid Mind Read', type: 'Psychic',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, criticalHit: 2, accuracy: Infinity,
+    aoe: 'Single Opponent', hide: true,
+    flavor: 'The raid boss predicts the future. Its next moves will always hit. Special attacks will do even more damage.',
+    onAfterMove: ({caster}) => {
+      APPLY_TEMP_STATUS(caster, ConditionMap.Mindfulness)
+      return new Log().add(`${caster.species} has begun rushing!`)
+    }
+  },
+  'Raid Thief': {
+    name: 'Raid Thief', type: 'Dark',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss steals the stat boosts of its opponent.',
+    onAfterMove: (inp) => {
+      const log = new Log()
+      for (const [stat, val] of Object.entries(inp.target.statBuffs)) {
+        if (val > 0) {
+          // 'Steal' buff
+          log.push(BUFF_STAT(inp.target, inp, stat as Stat, -val))
+          log.push(BUFF_STAT(inp.caster, inp, stat as Stat, val))
+        }
+      }
+      return log
+    }
+  },
+  'Raid Rebirth': {
+    name: 'Raid Rebirth', type: 'Dragon',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.3, criticalHit: 2, accuracy: Infinity,
+    aoe: 'Single Opponent', hide: true,
+    flavor: 'The raid boss rises from the ashes using the energy sapped from its target.',
+    onAfterMove: (inp) => {
+      const log = logDrain(inp.caster, inp.damage!, 1)
+      log.add(`${inp.target.species} had its energy drained!`)
+      log.add(`${inp.caster.species} has risen from the ashes.`)
+      return log
+    }
+  },
+  'Raid Smelt': {
+    name: 'Raid Smelt', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss creates an environment of hot, flowing iron. Those weak will see stats drop. Those resistant will lose energy.',
+    onAfterMove: (inp) => {
+      const netEffective = typeMatchup.Steel[inp.target.type1] * typeMatchup.Steel[inp.target.type2 || inp.target.type1]
+      if (netEffective < 1) {
+        return logDrain(inp.caster, inp.damage!, 2)
+      }
+      if (netEffective > 1) {
+        return new Log()
+          .push(BUFF_STAT(inp.target, inp, 'attack', -1))
+          .push(BUFF_STAT(inp.target, inp, 'defense', -1))
+      }
+      return new Log()
+    }
+  },
+  'Raid Rogue Wave': {
+    name: 'Raid Rogue Wave', type: 'Water',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.6, criticalHit: 2, accuracy: Infinity, priority: 1,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss surprises opponents with a sudden wave. They will flinch.',
+    onAfterMove: (inp) => {
+      return Flinch(inp, 1)
+    }
+  },
+  'Raid Shroom Burst': {
+    name: 'Raid Shroom Burst', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss emits a burst of spores onto the field. Those who breathe it in will get a status effect and a stat will be lowered.',
+    onAfterMove: (inp) => {
+      const entries: [StatusId, Stat, string][] = [
+        ['Poison', 'spAttack', 'was poisoned'],
+        ['Asleep', 'defense', 'fell asleep'],
+        ['Paralyzed', 'spDefense', 'became paralyzed'],
+      ]
+      const [status, stat, msg] = randomItem(entries)
+      return APPLY_STATUS(inp.target, status, `${inp.target} ${msg}.`)
+        .push(BUFF_STAT(inp.target, inp, stat, -1))
+    }
+  },
+  'Raid Supercool': {
+    name: 'Raid Supercool', type: 'Ice',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, criticalHit: 2, accuracy: Infinity,
+    aoe: 'Single Opponent', hide: true,
+    flavor: 'The raid boss suddenly sets the environment to absolute zero around the target. They will freeze.',
+    onAfterMove: (inp) => {
+      return Freeze(inp, 1)
+    }
+  },
+  'Raid Voltage Drop': {
+    name: 'Raid Voltage Drop', type: 'Electric',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.7, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss discharges energy into the air with a whiff of ozone. Opposing moves will become weaker in power.',
+    onAfterMove: ({target, field}) => {
+      field.ions = true
+      target.movepool.forEach(move => {
+        move.power -= 0.1
+      })
+      return new Log()
+        .add('Ions scattered across the field.')
+        .add(`${target.species} experienced a voltage drop.`)
+    }
+  },
+  'Raid High Ground': {
+    name: 'Raid High Ground', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.7, criticalHit: 2, accuracy: Infinity,
+    aoe: 'All Opponents', hide: true,
+    flavor: 'The raid boss raises itself onto an overlook. Its moves will become stronger in power.',
+    onAfterMove: ({caster, field}) => {
+      field.mudSport = 2
+      caster.movepool.forEach(move => {
+        move.power += 0.2
+      })
+      return new Log()
+        .add('Mud covered the field.')
+        .add(`${caster.species} has the high ground now.`)
+    }
+  },
+  'Raid Vetrification': {
+    name: 'Raid Vetrification', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    aoe: 'Single Opponent', hide: true,
+    flavor: 'The raid boss begins turning the target into glass. Their stats will drop over time.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, ConditionMap.Vetrifying,
+        `${inp.target.species} is beginning to turn into glass!`)
+    }
+  },
   /* Max Moves Listings */
   /* G-Max Moves Listings */
 }
