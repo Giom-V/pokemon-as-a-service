@@ -379,8 +379,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Rowlet, {gate: CATCH_CHARM_XY, item: ['zgrassium']}, p))
   list.push(...addIf(P.Litten, {gate: CATCH_CHARM_XY, item: ['zfirium']}, p))
   list.push(...addIf(P.Popplio, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
-  // list.push(...addIf(P.Pikipek, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
-  // list.push(...addIf(P.Yungoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
+  list.push(...addIf(P.Pikipek, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
+  list.push(...addIf(P.Yungoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
   // list.push(...addIf(P.Grubbin, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
   // list.push(...addIf(P.Stufful, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
   // list.push(...addIf(P.Bounsweet, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
@@ -679,8 +679,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Dartrix, {gate: CATCH_CHARM_XY, item: ['zgrassium']}, p))
   list.push(...addIf(P.Torracat, {gate: CATCH_CHARM_XY, item: ['zfirium']}, p))
   list.push(...addIf(P.Brionne, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
-  // list.push(...addIf(P.Trumbeak, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
-  // list.push(...addIf(P.Gumshoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
+  list.push(...addIf(P.Trumbeak, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
+  list.push(...addIf(P.Gumshoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
   // list.push(...addIf(P.Charjabug, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
   // list.push(...addIf(P.Rockruff, {gate: CATCH_CHARM_XY, item: ['zrockium']}, p))
   // TODO Oricorio
@@ -914,7 +914,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Decidueye, {gate: CATCH_CHARM_XY, item: ['zgrassium']}, p))
   list.push(...addIf(P.Incineroar, {gate: CATCH_CHARM_XY, item: ['zfirium']}, p))
   list.push(...addIf(P.Primarina, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
-  // list.push(...addIf(P.Toucannon, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
+  list.push(...addIf(P.Toucannon, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
   // list.push(...addIf(P.Lycanroc, {gate: CATCH_CHARM_XY, item: ['zrockium']}, p)) // TODO Forms
   // list.push(...addIf(P.Toxapex, {gate: CATCH_CHARM_XY, item: ['zpoisonium']}, p))
   // list.push(...addIf(P.Mudsdale, {gate: CATCH_CHARM_XY, item: ['zgroundium']}, p))
@@ -1632,7 +1632,6 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
   const sosUncommon = [
     P.Pikachu,
     P.Jigglypuff,
-    P.Slowbro,
     P.Seaking,
     P.Dragonair,
     P.Noctowl,
@@ -1644,7 +1643,6 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
     P.Sharpedo,
     P.Whiscash,
     P.Crawdaunt,
-    P.Shelgon,
     P.Ambipom,
     P.Lopunny,
     P.Fletchinder,
@@ -1654,9 +1652,6 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
   const list: BadgeId[] = []
 
   const sosRare = [
-    Potw(P.Persian, {form: 'alolan'}),
-    P.Starmie,
-    P.Mr_Mime,
     P.Jynx,
     P.Electabuzz,
     P.Magmar,
@@ -1665,10 +1660,6 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
     P.Crobat,
     P.Espeon,
     P.Umbreon,
-    P.Slowking,
-    P.Blissey,
-    P.Huntail,
-    P.Gorebyss,
     P.Salamence,
     P.Lucario,
     P.Larvesta,
@@ -1687,10 +1678,25 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
     list.push(...addIf(badge, {count: 1}, p))
   }
 
-  list.push(...addIf(P.Gengar, {count: 1, time: 'Night'}, p))
+  // Malie Garden
+  list.push(...addIf(Potw(P.Persian, {form: 'alolan'}), {count: 1, terrain: 'Gardens'}, p))
+  list.push(...addIf(P.Slowbro, {count: 5, terrain: 'Bay'}, p))
   list.push(...addIf(P.Poliwhirl, {count: 5, weather: 'Rain'}, p))
   list.push(...addIf(P.Poliwrath, {count: 1, weather: 'Rain'}, p))
+  list.push(...addIf(P.Gengar, {count: 1, time: 'Night'}, p))
+  // Hano Beach
+  list.push(...addIf(P.Starmie, {count: 1, terrain: 'Beach'}, p))
+  // Hau'oli City
+  list.push(...addIf(P.Mr_Mime, {count: 1, terrain: 'Urban'}, p))
   list.push(...addIf(P.Politoed, {count: 1, weather: 'Rain'}, p))
+  // Kala'e Bay
+  list.push(...addIf(P.Slowking, {count: 1, terrain: 'Bay'}, p))
+  // Poni Plains
+  list.push(...addIf(P.Blissey, {count: 1, terrain: 'Grasslands'}, p))
+  // Melemele Sea
+  list.push(...addIf(P.Huntail, {count: 1, terrain: 'Oceanic'}, p))
+  list.push(...addIf(P.Gorebyss, {count: 1, terrain: 'Oceanic'}, p))
+  list.push(...addIf(P.Shelgon, {count: 5, terrain: 'Bay'}, p))
   list.push(...addIf(P.Gabite, {count: 1, weather: 'Sandstorm'}, p))
   list.push(...addIf(P.Vanillite, {count: 9, weather: 'Snow'}, p))
   list.push(...addIf(P.Vanillish, {count: 5, weather: 'Snow'}, p))
@@ -1700,15 +1706,37 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
   list.push(...addIf(Potw(P.Castform, {form: 'rainy'}), {count: 7, weather: 'Rain'}, p))
   list.push(...addIf(Potw(P.Castform, {form: 'snowy'}), {count: 7, weather: 'Snow'}, p))
 
+  // Add titans as quite rare encounters
+  // list.push(...addIf(Potw(P.Gumshoos, {form: 'totem'}), {count: 1, item: 'znormalium'}, p))
+  // list.push(...addIf(Potw(P.Raticate, {form: 'totem'}), {count: 1, item: 'zdarkinium'}, p))
+  // list.push(...addIf(Potw(P.Marowak, {form: 'totem'}), {count: 1, item: 'zfirium'}, p))
+  // list.push(...addIf(Potw(P.Araquanid, {form: 'totem'}), {count: 1, item: 'zwaterium'}, p))
+  // list.push(...addIf(Potw(P.Lurantis, {form: 'totem'}), {count: 1, item: 'zgrassium'}, p))
+  // list.push(...addIf(Potw(P.Salazzle, {form: 'totem'}), {count: 1, item: 'zfirium'}, p))
+  // list.push(...addIf(Potw(P.Vikavolt, {form: 'totem'}), {count: 1, item: 'zelectrium'}, p))
+  // list.push(...addIf(Potw(P.Togedemaru, {form: 'totem'}), {count: 1, item: 'zelectrium'}, p))
+  // list.push(...addIf(Potw(P.Mimikyu, {form: 'totem'}), {count: 1, item: 'zghostium'}, p))
+  // list.push(...addIf(Potw(P.Ribombee, {form: 'totem'}), {count: 1, item: 'zfairium'}, p))
+  // list.push(...addIf(Potw(P.Kommo_o, {form: 'totem'}), {count: 1, item: 'zdragonium'}, p))
+
   return {
     list,
     shinyMultipler: 2,
     guaranteedItem: () => {
       const p = Math.random()
-      if (p < 0.1) {
-        // Rare item (10%)
+      if (p < 0.11) {
+        // Rare item (11%)
         const items: ItemId[] = [
           'abilitycapsule', 'icestone',
+        ]
+        return randomItem(items)
+      }
+      if (p < 0.33) {
+        // Other Alolan item
+        const items: ItemId[] = [
+          'electricseed', 'grassyseed', 'mistyseed', 'psychicseed',
+          'pinknectar', 'yellownectar', 'rednectar', 'purplenectar',
+          'bigmalasada',
         ]
         return randomItem(items)
       }
@@ -1980,6 +2008,7 @@ export const ENCOUNTERS: EncounterTable = {
   trophygardenkey: ENCOUNTERS_BACKLOT,
   friendsafaripass: ENCOUNTER_FRIENDSAFARI,
   colressmchn: ENCOUNTERS_HIDDENGROTTO,
+  adrenalineorb: ENCOUNTERS_ADRENALINE,
 }
 
 type HoldItemTable = Partial<Record<BadgeId, ItemId[]>>
@@ -2747,5 +2776,6 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Sliggoo]: ['springymushroom', 'tmm_goomy'], // Hisuian only
   [P.Goodra]: ['springymushroom', 'tmm_goomy'], // Hisuian only
   [P.Decidueye]: ['kingsleaf'], // Hisuian only
+  [P.Meltan]: ['meltancandy'],
   // [P.Kleavor]: ['wood'],
 }

@@ -1818,6 +1818,9 @@ export const kalosBuilder = {
       'Magic Room', 'Telekinesis', 'Confide', 'Flash', 'Taunt', 
       'Laser Focus', 
     ],
+    novelMoves: [[],
+      ['Drain Punch', 'Magic Room'],
+    ],
   }),
   'potw-720-confined': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
@@ -1836,6 +1839,9 @@ export const kalosBuilder = {
       'Magic Room', 'Telekinesis', 'Confide', 'Flash', 'Taunt', 
       'Laser Focus', 
     ],
+    novelMoves: [[],
+      ['Drain Punch', 'Magic Room'],
+    ],
   }),
   'potw-720-unbound': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Dark',
@@ -1853,6 +1859,9 @@ export const kalosBuilder = {
       'Knock Off', 'Substitute', 'Power Split', 'Guard Split', 'Wonder Room', 
       'Magic Room', 'Telekinesis', 'Confide', 'Flash', 'Taunt', 
       'Laser Focus', 
+    ],
+    novelMoves: [[],
+      ['Fire Punch', 'Magic Room'],
     ],
   }),
   'potw-721': ensurePkmnBuilder({
