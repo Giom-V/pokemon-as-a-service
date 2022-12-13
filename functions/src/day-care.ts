@@ -57,15 +57,15 @@ const COOLDOWN_OVAL_MS = 1000 * 60 * 30 * 1 // 30 Min
  * @deprecated Use generateEgg
  */
 export function updateEggBadge(mother: BadgeId, child: BadgeId, badge: Badge): void {
-  const {forms, syncableForms} = Pkmn.get(child)!
-  if (forms) {
+  const {needForm, syncableForms} = Pkmn.get(child)!
+  if (needForm) {
     // For Pokémon like Shellos, their bred form is based on parent (if valid)
     const motherBadge = Badge.fromLegacy(mother)
     if (motherBadge.personality.form) {
       badge.personality.form = motherBadge.personality.form
     } // Else you get no form because undefined is inherited
   }
-  if (syncableForms && syncableForms.length !== forms?.length) {
+  if (syncableForms && needForm) {
     // For Pokémon like Spinda, their bred form is random
     const randomForm = randomItem(syncableForms)
     badge.personality.form = randomForm

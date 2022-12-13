@@ -121,6 +121,12 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
             'The Colress MCHN requires an Ultra Ball.')
         }
       }
+      if (lure === 'adrenalineorb') {
+        if (pokeball !== 'quickball') {
+          throw new functions.https.HttpsError('failed-precondition',
+            'The Adrenaline Orb requires a Quick Ball.')
+        }
+      }
       return ENCOUNTERS[lure]
     }
     return ENCOUNTERS[pokeball] // Default encounter.
@@ -245,8 +251,8 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
       // But for Pokemon like Spinda, they should have forms.
       // Also make sure that there isn't some sort of `undefined` form that can also be valid.
-      if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.forms?.length !== dbPkmn.syncableForms?.length) {
-        // Give them a random form if possible
+      if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm) {
+        // Give them a random form if necessary
         badge.personality.form = Utils.randomItem(dbPkmn.syncableForms)
       }
     

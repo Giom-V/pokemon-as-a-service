@@ -2034,6 +2034,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup'],
     pokedex: `All the SPINDA that exist in the world are said to have utterly unique spot patterns. The shaky, tottering steps of this POKéMON give it the appearance of dancing.`,
     eggBase: 'potw-327', eggGroup: ['Field', 'Human-Like'], eggCycles: 15,
+    needForm: true,
     syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], // Random form
     hp: 60, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 60,
     move: ['Dizzy Punch'],
