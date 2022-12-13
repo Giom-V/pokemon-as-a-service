@@ -219,7 +219,8 @@ test('Basic evolutions', t => {
     location, pokemon, hours, items, gyroZ,
   })
   const cherrim = Badge.fromLegacy(unformedCherubiToFormedCherrim.output)
-  t.true(['overcast', 'sunshine'].includes(cherrim.personality.form!))
+  t.true(['overcast', 'sunshine'].includes(cherrim.personality.form!),
+    `Cherrim has form ${cherrim.personality.form}`)
 
   t.deepEqual(useItem({
     target: Pokemon(P.Kirlia, {gender: 'male'}),

@@ -91,8 +91,8 @@ test('Check all Pkmn', t => {
         t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
       })
     }
-    if (p.forms) {
-      p.forms.forEach(f => {
+    if (p.syncableForms) {
+      p.syncableForms.forEach(f => {
         badge.gender = ''
         badge.form = f
         badge.shiny = false

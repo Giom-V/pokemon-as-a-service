@@ -1007,7 +1007,7 @@ export const sinnohBuilder = {
   }),
   'potw-421': ensurePkmnBuilder({
     species: 'Cherrim', type1: 'Grass',
-    syncableForms: ['overcast', 'sunshine'],
+    syncableForms: ['overcast', 'sunshine'],  needForm: true,
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',], shiny: 'WILD', weight: 9.3,
     pokedex: `It blooms during times of strong sunlight. It tries to make up for everything it endured as a bud.`,
     eggBase: 'potw-420', eggGroup: ['Fairy', 'Grass'], eggCycles: 20,
