@@ -28,6 +28,7 @@ interface Raid {
   log: string
   prizes: (ItemId | string)[]
   boss: BadgeId
+  isPublic: boolean
 }
 
 interface ListedRaid {
