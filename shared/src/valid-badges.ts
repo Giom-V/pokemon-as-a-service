@@ -18,12 +18,6 @@ export function getValidBadges() {
        validBadges.add(`${key}-${form}-shiny`)
      }
    }
-   if (value.forms) {
-     for (const form of value.forms) {
-       validBadges.add(`${key}-${form}`)
-       validBadges.add(`${key}-${form}-shiny`)
-     }
-   }
    if (value.gender) {
      for (const form of value.gender) {
        validBadges.add(`${key}-${form}`)
