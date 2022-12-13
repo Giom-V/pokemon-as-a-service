@@ -9,5 +9,5 @@
     <strong>{{players}}</strong>
   </div>
   <button mat-button *ngIf="cancellable" (click)="sendClear()" [disabled]="exec">Remove</button>
-  <button mat-button (click)="join()">Join</button>
+  <a href="/raids?{{id}}"><button mat-button>Join</button></a>
 </div>
