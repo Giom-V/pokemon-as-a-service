@@ -86,7 +86,8 @@ export interface Souvenir extends Item {
 export const categoryKeys = asLiterals([
   'balls', 'items', 'hold', 'treasure', 'berry',
   'battle', 'tms', 'trs', 'key', 'fertilizer', 'fossil', 'material',
-  'megastone', 'zcrystal', 'cooking', 'bait', 'terashard',
+  'megastone', 'zcrystal', 'cooking', 'bait', 'terashard', 'clothing',
+  'sticker',
 ])
 export type Category = keyof {[K in (typeof categoryKeys)[number]]: string}
 
@@ -173,6 +174,16 @@ export const categoryAttributes: Record<Category, CategoryAttributes> = {
   },
   terashard: {
     label: 'Tera Shards',
+    icon: 'heart_broken',
+    active: false,
+  },
+  clothing: {
+    label: 'Fashion',
+    icon: 'heart_broken',
+    active: false,
+  },
+  sticker: {
+    label: 'Stickers',
     icon: 'heart_broken',
     active: false,
   }
@@ -539,6 +550,11 @@ const ITEMS_TREASURE = {
     label: 'Yellow Nectar', category: 'treasure',
     description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
       buy: 0, sell: 0, isSouvenir: true, functional: true,
+  }),
+  meltancandy: ({
+    label: 'Meltan Candy', category: 'treasure',
+    description: 'A colorful block of metal that Meltan might drop. You SHOULD NOT eat it.',
+    buy: 0, sell: 0,
   }),
   pokeshidoll: {
     label: 'Pokéshi Doll', category: 'treasure',
@@ -1620,6 +1636,12 @@ const ITEMS_BATTLE = {
     description: 'A small stone that seems to be handy for non-fully-evolved Pokémon.',
     buy: 0, sell: 6,
     battle: true, 
+  },
+  floatstone: {
+    label: 'Float Stone', category: 'battle',
+    description: 'A wondrous stone that, when held, halves the weight of the holder.',
+    buy: 0, sell: 6,
+    battle: true,
   },
   rockyhelmet: {
     label: 'Rocky Helmet', category: 'battle',
@@ -2835,11 +2857,16 @@ const ITEMS_KEY = {
     description: 'A tool that detects metal hidden just below the ground.',
     buy: 0, sell: 0, isSouvenirContainer: true,
   }),
-  // adrenalineorb: assert<Lure>({
-  //   label: 'Adrenaline Orb', category: 'key',
-  //   description: 'A orb that pesters wild Pokémon. It might attract curious ones who want to investigate.',
-  //   buy: 0, sell: 0, isLure: true,
-  // }),
+  adrenalineorb: assert<Lure>({
+    label: 'Adrenaline Orb', category: 'key',
+    description: 'A orb that pesters wild Pokémon. It might attract curious ones who want to investigate.',
+    buy: 0, sell: 0, isLure: true,
+  }),
+  meltanbox: assert<Item>({
+    label: 'Mystery Box', category: 'key',
+    description: 'A box that smells like copper when opened. It can lure a particular Pokémon if it is in a location.',
+    buy: 0, sell: 0,
+  }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
@@ -2882,7 +2909,7 @@ type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
 const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
   return assert<Item>({
     label: `${species} ${component}`, category: 'material',
-    description: `${component} dropped by ${species} in the wild. It can be used for crafting.`,
+    description: `${component} dropped by ${species} and its ilk in the wild. It can be used for crafting.`,
     buy: 0, sell: 1,
   })
 }
