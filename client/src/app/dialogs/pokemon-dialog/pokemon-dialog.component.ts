@@ -173,6 +173,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     this.filter = ''
     this.usePredicate(() => true)
     this.paginator.pageIndex = 0
+    this.unhover()
   }
 
   isSelected(species: PokemonId, index: number) {

@@ -167,10 +167,11 @@ export class PageBagComponent implements OnInit, OnDestroy {
             } else if (res.data.changeType === 'RESTORED') {
               this.action = 'restored'
             }
-            this.pokemon.reset()
           } catch (e: any) {
             this.dialog.nativeElement!.close()
             this.snackbar.open(e.message, '', {duration: 5000})
+          } finally {
+            this.pokemon.reset()
           }
         } else {
           this.pokemon.reset()
