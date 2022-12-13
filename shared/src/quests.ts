@@ -33,6 +33,10 @@ export const ZYGARDECUBE = 'ZZZ_ZZZ_ZZZ'
 export const SOOTSACK = 'SPINDA_ME_RIGHT_ROUND'
 export const COLRESSMCHN = 'POKEMONTRAINERCOLRESS'
 export const ZRING = 'ZMOVE_ALOLA'
+export const ADRENALINE = 'ALOLA_SOS'
+export const FORAGEBAG = 'NECTARCOLLECTOR'
+export const ITEMFINDER = 'METALDETECTOR'
+export const MELTANBOX = 'MELTANBOX'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -282,7 +286,39 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Kukui lives in the Alola region and is an expert on Z-Moves. Can you help with his research?'],
   quest: L.ZRing,
   item: 'zpowerring',
+}, /*{
+  docId: ADRENALINE,
+  badge: 'potw-item-adrenalineorb',
+  title: 'Save our Ship!',
+  gate: CATCH_CHARM_XY,
+  hint: ['Pokémon may call for help when they feel trapped. Can you catch those helper Pokémon as well?'],
+  quest: L.AdrenalineOrb,
+  item: 'adrenalineorb',
 }, {
+  docId: FORAGEBAG,
+  badge: 'potw-item-foragebag',
+  title: 'Nectar Collector',
+  gate: CATCH_CHARM_XY,
+  hint: ['All around the world are colorful flowers. Closer inspection may reveal something even more.'],
+  quest: L.ForageBag,
+  item: 'foragebag',
+}, {
+  docId: ITEMFINDER,
+  badge: 'potw-item-itemfinder',
+  title: 'Scanning for buried treasure',
+  gate: CATCH_CHARM_XY,
+  hint: ['Alola has many beaches. Historical records tell of many treasures beneath them.'],
+  quest: L.ItemFinder,
+  item: 'itemfinder',
+}, {
+  docId: MELTANBOX,
+  badge: 'potw-item-meltanbox',
+  title: 'What is this thing? It looks like a placeholder!',
+  gate: CATCH_CHARM_XY,
+  hint: ['A small odd-looking thing is becoming more common. What is it exactly? How can you get one close enough?'],
+  quest: L.Meltan,
+  item: 'meltanbox',
+}, */{
   docId: L.CRAFTING,
   badge: 'potw-item-craftingkit',
   title: 'Homemade Goods, Made with Love',
@@ -782,7 +818,182 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You come across a shard of carbon, polished and crystalized'],
   encounter: P.Diancie,
   recyclable: true,
-}]
+}, /*{
+  docId: L.TYPE_NULL,
+  quest: L.TypeNull,
+  badge: 'typenull',
+  title: 'The chimera of Aether',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['While in the Aether Foundation you spot something unusual.'],
+  encounter: P.Type_Null,
+  recyclable: true,
+}, {
+  docId: L.TAPU_KOKO,
+  quest: L.TapuKoko,
+  badge: 'tapukoko',
+  title: 'The Guardian of Mele Mele Island',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['An Electric-type Pokémon is said to protect the island.'],
+  encounter: P.Tapu_Koko,
+  recyclable: true,
+}, {
+  docId: L.TAPU_LELE,
+  quest: L.TapuLele,
+  badge: 'tapulele',
+  title: 'The Guardian of Akala Island',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['A Psychic-type Pokémon is said to protect the island.'],
+  encounter: P.Tapu_Lele,
+  recyclable: true,
+}, {
+  docId: L.TAPU_BULU,
+  quest: L.TapuBulu,
+  badge: 'tapubulu',
+  title: "The Guardian of Ula'Ula Island",
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['A Grass-type Pokémon is said to protect the island.'],
+  encounter: P.Tapu_Bulu,
+  recyclable: true,
+}, {
+  docId: L.TAPU_FINI,
+  quest: L.TapuFini,
+  badge: 'tapufini',
+  title: 'The Guardian of Poni Island',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['A Water-type Pokémon is said to protect the island.'],
+  encounter: P.Tapu_Fini,
+  recyclable: true,
+}, {
+  docId: L.SUN_FLUTE,
+  quest: L.SunFlute,
+  badge: 'solgaleo',
+  title: 'The Beast Who Devours the Sun',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['This Pokémon reminds you of the sun.'],
+  item: 'sunflute',
+}, {
+  docId: L.MOON_FLUTE,
+  quest: L.MoonFlute,
+  badge: 'solgaleo',
+  title: 'The Bat Who Devours the Moon',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['This Pokémon reminds you of the moon.'],
+  item: 'moonflute',
+}, {
+  docId: L.NECROZMA,
+  quest: L.Necrozma,
+  badge: 'necrozma',
+  title: 'The Prism Pokémon',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something is stirring underground and inching towards the light.'],
+  encounter: P.Necrozma,
+  recyclable: true,
+}, {
+  docId: L.NECROZMA_Z,
+  quest: L.NecrozmaUltra,
+  badge: 'necrozmaz',
+  title: 'The Ultra Light Eater',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Your Necrozma is getting hungry for more light.'],
+  item: 'zultranecrozium',
+}, {
+  docId: L.NECROZMA_SOLGALEO,
+  quest: L.NSolarizer,
+  badge: 'nsolarizer',
+  title: 'Solar Fusion',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['A mysterious inventor offers you a chance to bind to the sun.'],
+  item: 'nsolarizer',
+}, {
+  docId: L.NECROZMA_LUNALA,
+  quest: L.NLunarizer,
+  badge: 'nlunarizer',
+  title: 'Lunar Fusion',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['A mysterious inventor offers you a chance to bind to the moon.'],
+  item: 'nlunarizer',
+}, {
+  docId: L.NIHILEGO,
+  quest: L.Nihilego,
+  badge: 'nihilego',
+  title: 'UB-01 SYMBIONT',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something came out of the Ultra Wormhole!'],
+  encounter: P.Tapu_Fini,
+  recyclable: true,
+}, {
+  docId: L.BUZZWOLE,
+  quest: L.Buzzwole,
+  badge: 'buzzwole',
+  title: 'UB-02 ABSORPTION',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something swole came out of the Ultra Wormhole!'],
+  encounter: P.Buzzwole,
+  recyclable: true,
+}, {
+  docId: L.PHERAMOSA,
+  quest: L.Pheramosa,
+  badge: 'pheramosa',
+  title: 'UB-02 BEAUTY',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something elegant came out of the Ultra Wormhole!'],
+  encounter: P.Pheromosa,
+  recyclable: true,
+}, {
+  docId: L.TAPU_FINI,
+  quest: L.Xurkitree,
+  badge: 'xurkitree',
+  title: 'UB-03 LIGHTING',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something bright came out of the Ultra Wormhole!'],
+  encounter: P.Xurkitree,
+  recyclable: true,
+}, {
+  docId: L.CELESTEELA,
+  quest: L.Celesteela,
+  badge: 'celesteela',
+  title: 'UB-04 BLASTER',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something tall came out of the Ultra Wormhole!'],
+  encounter: P.Celesteela,
+  recyclable: true,
+}, {
+  docId: L.KARTANA,
+  quest: L.Kartana,
+  badge: 'kartana',
+  title: 'UB-04 BLADE',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something sharp came out of the Ultra Wormhole!'],
+  encounter: P.Kartana,
+  recyclable: true,
+}, {
+  docId: L.GUZZLORD,
+  quest: L.Guzzlord,
+  badge: 'guzzlord',
+  title: 'UB-05 GLUTTONY',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something massive came out of the Ultra Wormhole!'],
+  encounter: P.Guzzlord,
+  recyclable: true,
+}, {
+  docId: L.STAKATAKA,
+  quest: L.Stakataka,
+  badge: 'stakataka',
+  title: 'UB-?? ASSEMBLY',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something sturdy came out of the Ultra Wormhole!'],
+  encounter: P.Stakataka,
+  recyclable: true,
+}, {
+  docId: L.BLACEPHALON,
+  quest: L.Blacephalon,
+  badge: 'blacephalon',
+  title: 'UB-?? BURST',
+  gate: CATCH_CHARM_XY, // FIXME
+  hint: ['Something funny came out of the Ultra Wormhole!'],
+  encounter: P.Blacephalon,
+  recyclable: true,
+}*/]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
   docId: CATCH_CHARM_RBY,
@@ -838,12 +1049,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyDarkrai',
-  badge: 'potw-491-shiny',
-  boss: Potw(P.Darkrai, {shiny: true, var: 1}),
-  title: 'Darkrai Raids',
-  count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a week of Darkrai raids.']
+  dbKey: 'shinyHoopa',
+  badge: 'potw-720-unbound-shiny',
+  boss: Potw(P.Hoopa, {shiny: true, var: 1, form: 'unbound'}),
+  title: 'Hoopa Unbound Raids',
+  count: 1_500_000,
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a week of Hoopa raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
@@ -1370,11 +1581,11 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     'shaloursable',
     'lumiosegalette',
     'jubilifemuffin',
-    // 'bigmalasada', // TODO
+    'bigmalasada',
   ]),
   hints: [{
     description: 'Collect all the food.',
-    count: 7,
+    count: 9,
     sprite: 'leftovers',
   }]
 }, {
@@ -1455,10 +1666,13 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     Potw(P.Unfezant, {gender: 'female'}),
     Potw(P.Frillish, {gender: 'female'}),
     Potw(P.Jellicent, {gender: 'female'}),
+    Potw(P.Meowstic, {gender: 'female'}),
+    Potw(P.Pyroar, {gender: 'female'}),
+    Potw(P.Salazzle, {gender: 'female'}),
   ]),
   hints: [{
     description: 'Catch all female Pokémon',
-    count: 39,
+    count: 42,
     sprite: 'female',
   }]
 }, {
@@ -1503,10 +1717,12 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     Potw(P.Unfezant, {gender: 'male'}),
     Potw(P.Frillish, {gender: 'male'}),
     Potw(P.Jellicent, {gender: 'male'}),
+    Potw(P.Meowstic, {gender: 'male'}),
+    Potw(P.Pyroar, {gender: 'male'}),
   ]),
   hints: [{
     description: 'Catch all male Pokémon',
-    count: 37,
+    count: 39,
     sprite: 'male',
   }]
 }, {
@@ -1611,6 +1827,87 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch all Vivillon forms',
     count: 20,
     sprite: 'vivillon-fancy',
+  }]
+}, {
+  badge: 'pika-pika',
+  title: 'The Electric Mouse Pokémon',
+  condition: L.requirePotwCount([
+    ...get('potw-025')!.syncableForms!.map(form => Potw(P.Pikachu, {form}))
+  ]),
+  hints: [{
+    description: 'Catch every form of Pikachu',
+    count: get('potw-025')!.syncableForms!.length,
+    sprite: 'potw-025-kantonian',
+  }]
+}, {
+  badge: 'sparkle-star',
+  title: 'Shiny Living Dex',
+  condition: (r) => {
+    const valid = Object.entries(r.pokemon) 
+      .filter(([key, count]) => new Badge(key).personality.shiny)
+      .map(([key, count]) => count)
+    if (valid.length) return valid.reduce((pre, curr) => pre + curr)
+    return 0
+  },
+  hints: [{
+    description: 'Catch 151 shiny Pokémon',
+    count: 151,
+    sprite: 'potw-149-shiny',
+  }, {
+    description: 'Catch 251 shiny Pokémon',
+    count: 251,
+    sprite: 'potw-248-shiny',
+  }, {
+    description: 'Catch 386 shiny Pokémon',
+    count: 386,
+    sprite: 'potw-376-shiny'
+  }, {
+    description: 'Catch 493 shiny Pokémon',
+    count: 493,
+    sprite: 'potw-445-shiny',
+  }, {
+    description: 'Catch 649 shiny Pokémon',
+    count: 649,
+    sprite: 'potw-635-shiny',
+  }, {
+    description: 'Catch 721 shiny Pokémon',
+    count: 721,
+    sprite: 'potw-706-shiny'
+  }, {
+    description: 'Catch 807 shiny Pokémon',
+    count: 807,
+    sprite: 'potw-784-shiny',
+  }]
+}, {
+  badge: 'totem-alpha-titan',
+  title: 'Pokémon, Extra-Large',
+  condition: (r) => {
+    const valid = Object.entries(r.pokemon) 
+      .filter(([key, count]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
+      .map(([key, count]) => count)
+    if (valid.length) return valid.reduce((pre, curr) => pre + curr)
+    return 0
+  },
+  hints: [{
+    // https://www.serebii.net/ultrasunultramoon/totemstickers.shtml
+    description: 'Catch 11 Extra-Large Pokémon',
+    count: 11,
+    sprite: 'potw-735-totem',
+  }, {
+    // Plus Alphas
+    description: 'Catch 25 Extra-Large Pokémon', // TODO #
+    count: 25,
+    sprite: 'garchomp-alpha',
+  }, {
+    // Plus Nobles
+    description: 'Catch 30 Extra-Large Pokémon', // TODO #
+    count: 30,
+    sprite: 'kleavor-noble',
+  }, {
+    // Plus Titans
+    description: 'Catch 35 Extra-Large Pokémon', // TODO #
+    count: 35,
+    sprite: 'klawf-titan',
   }]
 }, {
   badge: 'type-fighting',

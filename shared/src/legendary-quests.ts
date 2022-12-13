@@ -12,7 +12,7 @@ import { FriendSafariMap } from "./friend-safari";
 import { Region } from "./pokedex";
 import { MoveId, MoveTypeMap } from "./type-move-meta";
 import { calculateNetWorth } from "./events";
-import { MEGA_STONES } from "./prizes";
+import { MEGA_STONES, MEMORIES, Z_CRYSTALS } from "./prizes";
 
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
@@ -98,6 +98,28 @@ export const DIANCIE = 'CARBONJEWEL'
 export const HOOPA = 'ITSHOOPANING'
 export const PRISONBOTTLE = 'PANDORASBOX'
 
+// Gen 7 IDs
+export const TYPE_NULL = 'RKS_SYSTEM'
+export const TAPU_KOKO = 'MELEMELEGUARDIAN'
+export const TAPU_LELE = 'AKALAGUARDIAN'
+export const TAPU_BULU = 'ULAULAGUARDIAN'
+export const TAPU_FINI = 'PONIGUARDIAN'
+export const SUN_FLUTE = 'ABCDEflat'
+export const MOON_FLUTE = 'EFGABCsharp'
+export const NECROZMA = 'LIGHTEATING'
+export const NECROZMA_Z = 'ULTRANECROZMA'
+export const NECROZMA_SOLGALEO = 'DUSKMANE'
+export const NECROZMA_LUNALA = 'DAWNWING'
+export const NIHILEGO = 'SYMBIONT'
+export const BUZZWOLE = 'ABSORPTION'
+export const PHERAMOSA = 'BEAUTY'
+export const XURKITREE = 'LIGHTING'
+export const CELESTEELA = 'BLASTER'
+export const KARTANA = 'BLADE'
+export const GUZZLORD = 'GLUTTONY'
+export const STAKATAKA = 'BRICKBREK'
+export const BLACEPHALON = 'MINDBLOWN'
+
 // Gen 8 IDs
 export const CRAFTING = 'CRAFTINGKIT'
 
@@ -125,6 +147,7 @@ export interface Requirements {
     sinnoh: number
     unova: number
     kalos: number
+    alola: number
   }
   eggsLaid: number
   moveTutors: number
@@ -571,6 +594,31 @@ for (let i = 0; i < 18; i++) {
   })
 }
 
+export const AdrenalineOrb: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('zpowerring'),
+    msg: 'First, obtain a Z-Power Ring.'
+  }, {
+    completed: requireItem(['zgrassium', 'zfirium', 'zwaterium']),
+    msg: 'Next, obtain some Z-Crystals.'
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] >= 200,
+    msg: 'Now, try out some battles.'
+  }, {
+    completed: (r) => r.pokedex.alola >= 9,
+    msg: 'You may have success with your current team, but try finding Pokémon from the Alola region.'
+  }, {
+    completed: (r) => r.voyagesCompleted >= 12,
+    msg: 'There are many Pokémon in the world. Take some voyages and discover them.'
+  }, {
+    completed: (r) => r.location.terrain === 'Tropical',
+    msg: 'Have you been to Alola? Places like it are very Tropical.'
+  }, {
+    completed: (r) => false,
+    msg: 'This quest is still in-progress.'
+  }]
+}
+
 export const CraftingKit: LegendaryQuest = {
   hints: [{
     completed: (r) => calculateNetWorth(r as unknown as Users.Doc) > 10_000,
@@ -629,6 +677,9 @@ export const ForageBag: LegendaryQuest = {
     completed: (r) => r.forms >= 30,
     msg: 'There is a particular Pokémon whose form changes with nectar. Gain experience with changing forms.'
   }, {
+    completed: (r) => r.voyagesCompleted >= 15,
+    msg: 'As you go on voyages, you may find different nectars.'
+  }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
     msg: 'Professor Sycamore might be a good research partner in foraging.'
   }]
@@ -650,6 +701,9 @@ export const ItemFinder: LegendaryQuest = {
   }, {
     completed: requirePotw(P.Nosepass),
     msg: 'Did you know Nosepass can sense magnetic fields?'
+  }, {
+    completed: (r) => r.voyagesCompleted >= 15,
+    msg: 'As you go on voyages, you may find different items.'
   }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
     msg: 'Professor Sycamore might be a good research partner in finding hidden items.'
@@ -2136,5 +2190,457 @@ export const Volcanion: LegendaryQuest = {
   }, {
     completed: requireItem('tm-Freeze-Dry'),
     msg: 'Receive a gift from Ice-type leader Wulfric.'
+  }]
+}
+
+export const TapuX: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.currentBadges.filter(x => get(x)!.tiers?.includes('Ultra Cup')).length >= 400,
+    msg: 'Catch a dex worth of "Ultra" Pokémon.'
+  }, {
+    completed: (r) => r.location.terrain === 'Tropical',
+    msg: 'Alola is a Tropical location.'
+  }, {
+    completed: (r) => Object.entries(r.pokemon) 
+      .filter(([key, count]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
+      .map(([key, count]) => count)
+      .length > 0,
+    msg: 'Alola is known for having larger-than-normal Totem Pokémon. Catch one.'
+  }, {
+    completed: requirePotw(Potw(P.Pikachu, {form: 'alolan'})),
+    msg: 'Catch a Pikachu wearing a tropical hat.'
+  }]
+}
+
+export const TapuKoko: LegendaryQuest = {
+  hints: [...TapuX.hints, {
+    completed: requirePotw(P.Gumshoos),
+    msg: 'Gumshoos is a common Pokémon of Mele Mele Island.'
+  }, {
+    completed: requirePotw(Potw(P.Raticate, {form: 'alolan'})),
+    msg: 'Alolan Raticate is a common Pokémon of Mele Mele Island.'
+  }, {
+    completed: requirePotw(P.Crabrawler),
+    msg: 'Kahuna Hala has a strong Crabrawler at his side.',
+  }, {
+    completed: requirePotw(Potw(P.Oricorio, {form: 'pom_pom'})),
+    msg: 'This cheerful yellow bird enjoys dancing.'
+  }, {
+    completed: requireItem('tm-Power Trip'),
+    msg: "Obtain a TM that does more damage depending on a user's stat boosts."
+  }]
+}
+
+export const TapuLele: LegendaryQuest = {
+  hints: [...TapuX.hints, {
+    completed: requirePotw(P.Wishiwashi),
+    msg: 'This Pokémon of Akala Island will often form in large schools.'
+  }, {
+    completed: requirePotw(P.Salazzle),
+    msg: 'This Pokémon of Akala Island spits corrosive acid.'
+  }, {
+    completed: requirePotw(P.Lurantis),
+    msg: 'This Pokémon of Akala Island looks like a candy cane, but you should not lick its sharp scythes.'
+  }, {
+    completed: requirePotw(Potw(P.Lycanroc, {form: 'midnight'})),
+    msg: 'Kahuna Olivia has a harsh Lycanroc at her side.',
+  }, {
+    completed: requirePotw(Potw(P.Oricorio, {form: 'pau'})),
+    msg: 'This relaxed pink bird enjoys dancing.'
+  }, {
+    completed: requireItem('tm-Liquidation'),
+    msg: "Obtain a TM in which the user strikes the opponent with water."
+  }, {
+    completed: requireItem('tm-Burn Up'),
+    msg: "Obtain a TM in whichthe user from a Fire-type to something else."
+  }, {
+    completed: requireItem('tm-Solar Blade'),
+    msg: "Obtain a TM in which the user slashes with solar energy."
+  }]
+}
+export const TapuBulu: LegendaryQuest = {
+  hints: [...TapuX.hints, {
+    completed: requirePotw(P.Vikavolt),
+    msg: "This Pokémon of Ula'Ula Island flies past with eletrical power."
+  }, {
+    completed: requirePotw(P.Mimikyu),
+    msg: "This Pokémon of Ula'Ula Island has never been seen. It hides under a disguise."
+  }, {
+    completed: requirePotw(Potw(P.Persian, {form: 'alolan'})),
+    msg: 'Kahuna Nanu has a sinister Persian at his side.',
+  }, {
+    completed: requirePotw(Potw(P.Oricorio, {form: 'baile'})),
+    msg: 'This charismatic red bird enjoys dancing.'
+  }, {
+    completed: requireItem('tm-Zing Zap'),
+    msg: "Obtain a TM in which the user's electrical collision can cause a flinch."
+  }, {
+    completed: requireItem('tm-Phantom Force'),
+    msg: "Obtain a TM in which the user disappears into the shadows for a turn."
+  }]
+}
+
+export const TapuFini: LegendaryQuest = {
+  hints: [...TapuX.hints, {
+    completed: requirePotw(P.Kommo_o),
+    msg: 'This Pokémon of Poni Island clangs its scales together to make loud noises.'
+  }, {
+    completed: requirePotw(P.Mudsdale),
+    msg: 'Kahuna Hala has an enduring Mudsdale at her side.',
+  }, {
+    completed: requirePotw(Potw(P.Oricorio, {form: 'sensu'})),
+    msg: 'This respectful purple bird enjoys dancing.'
+  }, {
+    completed: requireItem('tm-Dragon Pulse'),
+    msg: "Obtain a TM that distills draconic power into a pulse of energy.",
+  }]
+}
+
+export const SunFlute: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw(Potw(P.Ninetales, {form: 'alolan'})),
+    msg: 'Catch a mystical fox that lives in the snowy mountains.',
+  }, {
+    completed: requirePotw(Potw(P.Houndoom)),
+    msg: 'Catch a fiery hound.',
+  }, {
+    completed: requirePotw(Potw(P.Whimsicott)),
+    msg: 'Catch a cottony Pokémon.',
+  }, {
+    completed: requirePotw(Potw(P.Basculin, {form: 'red_stripe'})),
+    msg: 'Catch a red-ish fish.',
+  }, {
+    completed: requirePotw(P.Golurk),
+    msg: 'Catch a clay golem.',
+  }, {
+    completed: requirePotw(P.Braviary),
+    msg: 'Catch an eagle.',
+  }, {
+    completed: requirePotw(P.Clawitzer),
+    msg: 'Catch a lobster.',
+  }, {
+    completed: requirePotw(P.Turtonator),
+    msg: 'Catch a draconic tortoise.',
+  }, {
+    completed: requirePotw(P.Passimian),
+    msg: 'Catch a rugby monkey.',
+  }, {
+    completed: requirePotw(Potw(P.Lycanroc, {form: 'midday'})),
+    msg: 'Catch a sunny rock dog.',
+  }]
+}
+
+export const MoonFlute: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw(Potw(P.Sandslash, {form: 'alolan'})),
+    msg: 'Catch a sharp shrew that lives in the snowy mountains.',
+  }, {
+    completed: requirePotw(Potw(P.Manectric)),
+    msg: 'Catch a thundrous hound.',
+  }, {
+    completed: requirePotw(Potw(P.Lilligant)),
+    msg: 'Catch a lily Pokémon.',
+  }, {
+    completed: requirePotw(Potw(P.Basculin, {form: 'blue_stripe'})),
+    msg: 'Catch a blue-ish fish.',
+  }, {
+    completed: requirePotw(P.Claydol),
+    msg: 'Catch a clay doll.',
+  }, {
+    completed: requirePotw(P.Mandibuzz),
+    msg: 'Catch a vulture.',
+  }, {
+    completed: requirePotw(P.Dragalge),
+    msg: 'Catch a sea dragon.',
+  }, {
+    completed: requirePotw(P.Drampa),
+    msg: 'Catch a draconic grandpa.',
+  }, {
+    completed: requirePotw(P.Oranguru),
+    msg: 'Catch a meditative orangutan.',
+  }, {
+    completed: requirePotw(Potw(P.Lycanroc, {form: 'midnight'})),
+    msg: 'Catch a lunar rock dog.',
+  }]
+}
+
+export const TypeNull: LegendaryQuest = {
+  hints: [{
+    completed: requireItem([...MEMORIES]),
+    msg: 'You first must seek out discs that contain data on Pokémon types.',
+  }, {
+    completed: requirePotw([P.Crobat, P.Zoroark, P.Lucario]),
+    msg: 'There is a Pokémon trainer named Gladion who holds a rare Pokémon.'
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] >= 200,
+    msg: 'Prove to Gladion you are skilled at battling trainers.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 200,
+    msg: 'Prove to Gladion you are skilled at battling in raids.'
+  }]
+}
+
+export const Necrozma: LegendaryQuest = {
+  hints: [{
+    completed: requireItem([...Z_CRYSTALS]),
+    msg: 'There are Z-Crystals for every type.'
+  }, {
+    completed: requirePotw(P.Crabominable),
+    msg: 'Elite Four member Hala has a muscular Crabominable'
+  }, {
+    completed: requirePotw(Potw(P.Golem, {form: 'alolan'})),
+    msg: 'Elite Four member Olivia has an electrifying Golem.'
+  }, {
+    completed: requirePotw(P.Palossand),
+    msg: 'Elite Four member Acerola has a Pokémon that might get stuck in your shoes.'
+  }, {
+    completed: requirePotw(P.Toucannon),
+    msg: 'Elite Four member Kahili has a Pokémon with a long beak.',
+  }]
+}
+
+export const NecrozmaUltra: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw(Potw(P.Lycanroc, {form: 'dusk'})),
+    msg: 'Lycanroc has a distinct form only available one hour a day.'
+  }, {
+    completed: requirePotw(P.Naganadel),
+    msg: 'This Ultra Beast has a toxic stinger.'
+  }, {
+    completed: requireItem(['zkommonium', 'zlunalium', 'zlycanium', 'zmimikium', 'zsolganium']),
+    msg: 'Some Z-Crystals can give distinct Z-Moves to specific Pokémon.'
+  }]
+}
+
+export const Magearna: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw([
+      Potw(P.Minior, {form: 'red_core'}),
+      Potw(P.Minior, {form: 'orange_core'}),
+      Potw(P.Minior, {form: 'yellow_core'}),
+      Potw(P.Minior, {form: 'green_core'}),
+      Potw(P.Minior, {form: 'blue_core'}),
+      Potw(P.Minior, {form: 'indigo_core'}),
+      Potw(P.Minior, {form: 'violet_core'}),
+    ]),
+    msg: 'A Pokémon known as Minior comes in many colors.'
+  }, {
+    completed: requirePotw([
+      Potw(P.Raticate, {form: 'alolan'}),
+      Potw(P.Raichu, {form: 'alolan'}),
+      Potw(P.Sandslash, {form: 'alolan'}),
+      Potw(P.Ninetales, {form: 'alolan'}),
+      Potw(P.Dugtrio, {form: 'alolan'}),
+      Potw(P.Persian, {form: 'alolan'}),
+      Potw(P.Golem, {form: 'alolan'}),
+      Potw(P.Muk, {form: 'alolan'}),
+      Potw(P.Exeggutor, {form: 'alolan'}),
+      Potw(P.Marowak, {form: 'alolan'}),
+    ]),
+    msg: 'Some Pokémon have a distinct form exclusively in the Alolan region.'
+  }]
+}
+
+export const MagearnaPokeball: LegendaryQuest = {
+  hints: [{
+    completed: (r) => {
+      return r.pokedex.kanto === 151 &&
+        r.pokedex.johto  === 100 &&
+        r.pokedex.hoenn  === 135 &&
+        r.pokedex.sinnoh === 107 &&
+        r.pokedex.unova  === 156 &&
+        r.pokedex.kalos  === 72 &&
+        r.pokedex.alola  === 86
+    },
+    msg: 'Have you worked on completing the PokéDex?'
+  }, {
+    completed: (r) => r.currentBadges.filter(x => new TeamsBadge(x).variant !== undefined).length >= 807,
+    msg: 'Some Pokémon are "variants" and have different backgrounds. Catch a bunch to research different kinds.'
+  }, {
+    completed: (r) => {
+      const valid = Object.entries(r.pokemon) 
+        .filter(([key, count]) => new Badge(key).personality.shiny)
+        .map(([key, count]) => count)
+      return valid.length > 81
+    },
+    msg: 'Some Pokémon have alternate colors. Try finding more of them.'
+  }, {
+    completed: (r) => {
+      const valid = Object.entries(r.pokemon) 
+        .filter(([key, count]) => new Badge(key).personality.gender)
+        .map(([key, count]) => count)
+      return valid.length > 81
+    },
+    msg: 'Some Pokémon have distinct genders. Try finding more of them.'
+  }, {
+    completed: (r) => {
+      const valid = Object.entries(r.pokemon) 
+        .filter(([key, count]) => new Badge(key).personality.form)
+        .map(([key, count]) => count)
+      return valid.length > 81
+    },
+    msg: 'Some Pokémon have distinct forms. Try finding more of them.'
+  }, {
+    completed: requirePotw(P.Magearna),
+    msg: 'Have you ever encountered the mechanical Pokémon, Magearna?'
+  }]
+}
+
+export const Zeraora: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw([
+      P.Pichu, P.Pikachu, Potw(P.Raichu, {form: 'alolan'}),
+      P.Charjabug, P.Vikavolt, P.Magnemite, P.Magneton, P.Magnezone,
+      Potw(P.Oricorio, {form: 'pom_pom'}),
+      Potw(P.Geodude, {form: 'alolan'}), Potw(P.Graveler, {form: 'alolan'}), Potw(P.Golem, {form: 'alolan'}),
+      P.Jolteon, P.Mareep, P.Flaaffy, P.Ampharos, P.Chinchou, P.Lanturn,
+      P.Dedenne, P.Togedemaru, P.Electrike, P.Manectric, P.Elekid, P.Electabuzz,
+      P.Electivire, P.Tapu_Koko, P.Xurkitree,
+    ]),
+    msg: 'There are many Electric-type Pokémon that call Alola their home.'
+  }, {
+    completed: requirePotw([
+      P.Nihilego, P.Stakataka, P.Blacephalon, P.Buzzwole, P.Pheromosa,
+      P.Xurkitree, P.Celesteela, P.Kartana, P.Guzzlord,
+    ]),
+    msg: 'Have you encountered the Ultra Beasts from Ultra Space?'
+  }, {
+    completed: requirePotw([
+      Potw(P.Pikachu, {form: 'kantonian'}),
+      Potw(P.Pikachu, {form: 'hoennian'}),
+      Potw(P.Pikachu, {form: 'sinnohian'}),
+      Potw(P.Pikachu, {form: 'unovan'}),
+      Potw(P.Pikachu, {form: 'kalosian'}),
+      Potw(P.Pikachu, {form: 'alolan'}),
+      Potw(P.Pikachu, {form: 'galarian'}),
+    ]),
+    msg: "Have you ever seen a Pikachu wearing a hat? It's so cute! What hats might it be wearing?"
+  }]
+}
+
+export const NSolarizer: LegendaryQuest = {
+  hints: [{
+    completed: requireItem(['dnasplicerblack', 'dnasplicerwhite', 'colressmchn']),
+    msg: 'Have you encountered the scientist Colress in the past?'
+  }, {
+    completed: requirePotw([P.Solgaleo, P.Necrozma]),
+    msg: 'Have you encountered the legendary Pokémon of Alola?'
+  }, {
+    completed: requireItem('zultranecrozium'),
+    msg: 'There is a Z-Crystal that can only be held by Necrozma.'
+  }]
+}
+
+export const NLunarizer: LegendaryQuest = {
+  hints: [{
+    completed: requireItem(['dnasplicerblack', 'dnasplicerwhite', 'colressmchn']),
+    msg: 'Have you encountered the scientist Colress in the past?'
+  }, {
+    completed: requirePotw([P.Lunala, P.Necrozma]),
+    msg: 'Have you encountered the legendary Pokémon of Alola?'
+  }, {
+    completed: requireItem('zultranecrozium'),
+    msg: 'There is a Z-Crystal that can only be held by Necrozma.'
+  }]
+}
+
+export const UltraBeast: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('zpowerring'),
+    msg: 'Before you go searching for Ultra Beasts, be prepared with a Z-Power ring.'
+  }, {
+    completed: (r) => false, // TODO,
+    msg: 'Catch a number of Pokémon from the Alola region.'
+  }]
+}
+
+export const Nihilego: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(Potw(P.Grimer, {form: 'alolan'})),
+    msg: 'Catch a shimmering oil Pokémon.'
+  }]
+}
+
+export const Buzzwole: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(Potw(P.Sandshrew, {form: 'alolan'})),
+    msg: 'Catch a snowy shrew Pokémon.'
+  }]
+}
+
+export const Pheramosa: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(Potw(P.Vulpix, {form: 'alolan'})),
+    msg: 'Catch a snowy fox Pokémon.'
+  }]
+}
+
+export const Xurkitree: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(Potw(P.Raichu, {form: 'alolan'})),
+    msg: 'Catch a surging surfer Pokémon.'
+  }]
+}
+
+export const Celesteela: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(Potw(P.Exeggutor, {form: 'alolan'})),
+    msg: 'Catch a tall tree Pokémon.'
+  }]
+}
+
+export const Kartana: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(Potw(P.Marowak, {form: 'alolan'})),
+    msg: 'Catch a fire juggling Pokémon.'
+  }]
+}
+
+export const Guzzlord: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(Potw(P.Golem, {form: 'alolan'})),
+    msg: 'Catch a ferrous electromagnetic Pokémon.'
+  }]
+}
+
+export const Stakataka: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(P.Solgaleo),
+    msg: 'Catch a sun-chasing Pokémon.'
+  }, {
+    completed: requireItem('zsolganium'),
+    msg: 'Obtain a Z-Crystal that can only be used by Solgaleo.'
+  }]
+}
+
+export const Blacephalon: LegendaryQuest = {
+  hints: [...UltraBeast.hints, {
+    completed: requirePotw(P.Solgaleo),
+    msg: 'Catch a moon-flying Pokémon.'
+  }, {
+    completed: requireItem('zlunalium'),
+    msg: 'Obtain a Z-Crystal that can only be used by Lunala.'
+  }]
+}
+
+export const Meltan: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw([
+      P.Magnemite, P.Magneton, P.Magnezone, Potw(P.Diglett, {form: 'alolan'}), Potw(P.Dugtrio, {form: 'alolan'}),
+      P.Mawile, P.Shieldon, P.Bastiodon, P.Probopass, P.Forretress, P.Skarmory,
+      P.Beldum, P.Metang, P.Metagross, P.Togedemaru, P.Pawniard, P.Bisharp,
+      P.Scizor, P.Lucario, P.Solgaleo, P.Stakataka, P.Celesteela, P.Kartana,
+      P.Magearna,
+    ]),
+    msg: 'There are many Steel-type Pokémon that inhabit Alola. But is there one we are missing?'
+  }, {
+    completed: requireItem('ironball'),
+    msg: 'There is a small Steel-type Pokémon. Do you think it likes to eat iron objects?'
+  }, {
+    completed: requireItem('metalcoat'),
+    msg: 'It is unusual. It seems to be covered in a metallic coating.'
+  }, {
+    completed: requireItem('zsteelium'),
+    msg: 'It might be interested in seeing your Z-Power ring.'
   }]
 }
