@@ -766,7 +766,9 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
 
 function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
   const active = (() => {
-    return ['zfirium', 'zgrassium', 'zwaterium'].includes(item)
+    return [
+      'zfirium', 'zgrassium', 'zwaterium', 'zflyinium', 'znormalium',
+    ].includes(item)
   })()
   return {
     title: `Catch ${steps} ${type}-Type Ultra Pokémon`,
