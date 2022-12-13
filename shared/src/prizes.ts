@@ -67,7 +67,7 @@ export const TYPE_DPPT_HOLD: ItemId[] = [
 export const TYPE_BW_HOLD: ItemId[] = [
   'airballoon', 'healthwing', 'musclewing', 'resistwing', 'geniuswing',
   'cleverwing', 'swiftwing', 'eviolite', 'absorbbulb', 'cellbattery',
-  'bindingband', 'ringtarget',
+  'bindingband', 'ringtarget', 'floatstone',
   'firegem', 'watergem', 'electricgem', 'icegem',
 ]
 
@@ -293,9 +293,13 @@ export const PLATES: ItemId[] = [
   'spookyplate', 'toxicplate', 'meadowplate', 'dreadplate', 'mindplate',
 ]
 
-export const MEMORIES: ItemId[] = [] // TODO
+export const MEMORIES: ItemId[] = [
+  'grassmemory', 'firememory', 'watermemory',
+  'flyingmemory',
+] // TODO
 export const Z_CRYSTALS: ItemId[] = [
-  'zgrassium', 'zfirium', 'zwaterium'
+  'zgrassium', 'zfirium', 'zwaterium',
+  'zflyinium', 'znormalium',
 ] // TODO
 
 /**

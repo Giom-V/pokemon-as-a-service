@@ -1061,6 +1061,12 @@ export const Inventory: Inventory = {
         .add(`${target.species}'s balloon popped!`)
     },
   },
+  floatstone: {
+    onBattleStart: (caster) => {
+      caster.weight /= 2
+      return new Log()
+    }
+  },
   healthwing: {
     onTurnEnd: (caster) => {
       if (caster.heldItemConsumed) return new Log()

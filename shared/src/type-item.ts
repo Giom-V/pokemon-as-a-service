@@ -131,6 +131,7 @@ export type BattleItemId =
   'airballoon' |
   'bindingband' |
   'eviolite' |
+  'floatstone' |
   'rockyhelmet' |
   'absorbbulb' |
   'cellbattery' |
@@ -526,11 +527,13 @@ export const PokeballArr = [
 export type LureId =
   'trophygardenkey' |
   'colressmchn' |
-  'friendsafaripass'
+  'friendsafaripass' |
+  'adrenalineorb'
 export const LureArr = [
    'trophygardenkey',
 'colressmchn',
-'friendsafaripass'
+'friendsafaripass',
+'adrenalineorb'
 ]
 export type SouvenirId =
   'strangesouvenir' |

@@ -136,14 +136,14 @@ export const Voyages = {
     buckets: [0, 216, 438, 655],
     items: [
       ['prismscale', ...RAIDS_1],
-      ['prismscale', 'heartscale', ...RAIDS_1],
-      ['prismscale', 'heartscale', ...RAIDS_1, 'stardust'],
-      ['prismscale', 'heartscale', ...RAIDS_2, 'watergem', 'icegem', 'flyinggem'],
+      ['prismscale', 'heartscale', ...RAIDS_1, 'floatstone'],
+      ['prismscale', 'heartscale', ...RAIDS_1, 'stardust', 'floatstone'],
+      ['prismscale', 'heartscale', ...RAIDS_2, 'starpiece', 'watergem', 'icegem', 'flyinggem'],
     ],
     rareitems: [
       ['waterstone', 'relicsilver', 'dragonscale', 'pearl'],
-      ['waterstone', 'relicsilver', 'dragonscale', 'pearl'],
       ['waterstone', 'relicsilver', 'dragonscale', 'bigpearl'],
+      ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring'],
       ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring', 'splashplate', 'icicleplate', 'skyplate'],
     ],
     pokemon: [
