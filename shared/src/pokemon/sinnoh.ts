@@ -625,12 +625,11 @@ export const sinnohBuilder = {
   }),
   'potw-412': ensurePkmnBuilder({
     species: 'Burmy', gender: ['male', 'female'], // For compat
-    syncableForms: ['plant', 'trash', 'sandy'],
+    needForm: true, syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 3.4,
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: ['Bug'], eggCycles: 15,
-    forms: ['plant', 'sandy', 'trash'],
     levelAt: 20, levelTo: 'potw-414',
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
@@ -650,7 +649,7 @@ export const sinnohBuilder = {
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 3.4,
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: ['Bug'], eggCycles: 15,
-    forms: ['plant', 'sandy', 'trash'],
+    needForm: false, // Has one
     levelAt: 20, levelTo: 'potw-413-plant',
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
@@ -670,7 +669,7 @@ export const sinnohBuilder = {
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 3.4,
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: ['Bug'], eggCycles: 15,
-    forms: ['plant', 'sandy', 'trash'],
+    needForm: false, // Has one
     levelAt: 20, levelTo: 'potw-413-sandy',
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
@@ -690,7 +689,7 @@ export const sinnohBuilder = {
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 3.4,
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: ['Bug'], eggCycles: 15,
-    forms: ['plant', 'sandy', 'trash'],
+    needForm: false, // Has one
     levelAt: 20, levelTo: 'potw-413-trash',
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
@@ -710,7 +709,7 @@ export const sinnohBuilder = {
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 3.4,
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: ['Bug'], eggCycles: 15,
-    forms: ['plant', 'sandy', 'trash'],
+    needForm: true,
     levelAt: 20, levelTo: 'potw-414',
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
@@ -725,7 +724,7 @@ export const sinnohBuilder = {
     ],
   }),
   'potw-413': ensurePkmnBuilder({
-    species: 'Wormadam', gender: ['female'], syncableForms: ['plant', 'trash', 'sandy'],
+    species: 'Wormadam', gender: ['female'], syncableForms: ['plant', 'trash', 'sandy'], needForm: true,
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD', weight: 6.5,
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
@@ -1030,7 +1029,7 @@ export const sinnohBuilder = {
     ],
   }),
   'potw-422': ensurePkmnBuilder({
-    species: 'Shellos', forms: ['west_sea', 'east_sea'], syncableForms: ['west_sea', 'east_sea'],
+    species: 'Shellos', needForm: true, syncableForms: ['west_sea', 'east_sea'],
     type1: 'Water',
     tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'WILD', weight: 6.3,
     pokedex: `Its colors and shapes differ from region to region. In the Sinnoh region, two types are confirmed.`,
@@ -1054,7 +1053,7 @@ export const sinnohBuilder = {
     ],
   }),
   'potw-423': ensurePkmnBuilder({
-    species: 'Gastrodon', forms: ['west_sea', 'east_sea'], syncableForms: ['west_sea', 'east_sea'],
+    species: 'Gastrodon', needForm: true, syncableForms: ['west_sea', 'east_sea'],
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Ultra Cup'], shiny: 'WILD', weight: 29.9,
     type1: 'Water', type2: 'Ground',
     pokedex: `It has a pliable body without any bones. If any part of its body is torn off, it grows right back.`,
@@ -2502,7 +2501,7 @@ export const sinnohBuilder = {
   }),
   'potw-479': ensurePkmnBuilder({
     species: 'Rotom',
-    syncableForms: ['fan', 'frost', 'heat', 'mow', 'wash'],
+    syncableForms: ['fan', 'frost', 'heat', 'mow', 'wash'], needForm: false,
     type1: 'Electric', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup',], shiny: 'WILD', weight: 0.3,
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,

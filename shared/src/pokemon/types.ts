@@ -57,11 +57,9 @@ export interface PokemonDocBuilder {
   evolveTo?: string[]
   // Other metadata
   /**
-   * List of forms this Pokémon can have. Used to determine form when
-   * breeding. They also appear in the Pokédex.
-   * @deprecated We need to fix this.
+   * Whether a base form of this Pokémon makes sense.
    */
-  forms?: PokemonForm[]
+  needForm?: boolean | PokemonForm
   /**
    * Other valid forms this may have but cannot breed. Used for syncing badges.
    */
@@ -130,6 +128,7 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'school', 'original', 'dusk_mane', 'dawn_wings', 'ultra_burst',
   'blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core', 
   'blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_meteor', 'red_meteor', 'violet_meteor', 'yellow_meteor', 
+  'totem', 'alpha', 'noble', 'titan',
 ])
 
 export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}

@@ -704,8 +704,7 @@ export const johtoBuilder = {
     "type1": "Electric",
     tiers: ['Tiny Cup', 'Ultra Cup'], levelTo: 'potw-025',
     shiny: 'WILD', weight: 2, eggCycles: 10,
-    forms: ['spiky'],
-    syncableForms: ['spiky'],
+    needForm: false, syncableForms: ['spiky'],
   }),
   // The Notched Ear Pichu cannot evolve
   "potw-172-spiky": ensurePkmnBuilder({

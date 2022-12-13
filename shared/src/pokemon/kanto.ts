@@ -659,8 +659,7 @@ export const kantoBuilder = {
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 3.5,
     "pokedex": "Bites anything when it attacks. Small and very quick, it is a common sight in many places.",
-    forms: ['alolan'],
-    syncableForms: ['alolan'],
+    syncableForms: ['alolan'], needForm: false,
   }),
   "potw-020": ensurePkmnBuilder({
     eggGroup: ['Field'],
@@ -695,8 +694,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup'],
     shiny: 'WILD', weight: 18.5,
-    forms: ['alolan'],
-    syncableForms: ['alolan'],
+    syncableForms: ['alolan', 'totem'], needForm: false,
   }),
   "potw-021": ensurePkmnBuilder({
     eggGroup: ['Flying'],
@@ -860,7 +858,7 @@ export const kantoBuilder = {
     evolveTo: ['potw-026', 'potw-026-alolan'],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 6,
-    forms: ['belle', 'libre', 'phd', 'pop_star', 'rock_star', 'kantonian', 'hoennian', 'sinnohian', 'unovan', 'kalosian', 'alolan', 'galarian'],
+    needForm: false,
     syncableForms: ['belle', 'libre', 'phd', 'pop_star', 'rock_star', 'kantonian', 'hoennian', 'sinnohian', 'unovan', 'kalosian', 'alolan', 'galarian'],
   }),
   "potw-026": ensurePkmnBuilder({
@@ -899,7 +897,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     shiny: 'WILD', weight: 30,
-    forms: ['alolan'],
+    needForm: false,
     syncableForms: ['alolan'],
   }),
   "potw-027": ensurePkmnBuilder({
@@ -937,7 +935,7 @@ export const kantoBuilder = {
     "eggBase": "potw-027", eggCycles: 20,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 12,
-    forms: ['alolan'],
+    needForm: false,
     syncableForms: ['alolan'],
   }),
   "potw-028": ensurePkmnBuilder({
@@ -975,7 +973,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup'],
     shiny: 'WILD', weight: 29.5,
-    forms: ['alolan'],
+    needForm: false,
     syncableForms: ['alolan'],
   }),
   "potw-029": ensurePkmnBuilder({
@@ -1290,7 +1288,7 @@ export const kantoBuilder = {
     levelTo: 'potw-038',
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 9.9,
-    forms: ['alolan'],
+    needForm: false,
     syncableForms: ['alolan'],
     "pokedex": "At the time of birth, it has just one tail. The tail splits from its tip as it grows older."
   }),
@@ -1327,7 +1325,7 @@ export const kantoBuilder = {
     "species": "Ninetales",
     release: 'greatball',
     shiny: 'WILD', weight: 19.9,
-    forms: ['alolan'],
+    needForm: false,
     syncableForms: ['alolan'],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Arceus Cup',],
   }),
@@ -1737,7 +1735,7 @@ export const kantoBuilder = {
     "eggBase": "potw-050", eggCycles: 20,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 0.8,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-051": ensurePkmnBuilder({
     "type1": "Ground",
@@ -1771,7 +1769,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup'],
     shiny: 'WILD', weight: 33.3,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-052": ensurePkmnBuilder({
     "type1": "Normal",
@@ -1808,7 +1806,7 @@ export const kantoBuilder = {
     "defense": 35,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 4.2,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-053": ensurePkmnBuilder({
     "move": ["Slash"],
@@ -1844,7 +1842,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup'],
     shiny: 'WILD', weight: 32,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-054": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Field"],
@@ -2570,7 +2568,7 @@ export const kantoBuilder = {
     "defense": 100,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 20,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-075": ensurePkmnBuilder({
     "type2": "Ground",
@@ -2608,7 +2606,7 @@ export const kantoBuilder = {
     levelTo: 'potw-076',
     release: 'greatball',
     shiny: 'WILD', weight: 105,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-076": ensurePkmnBuilder({
     "species": "Golem",
@@ -2646,7 +2644,7 @@ export const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Emerald Cup', 'Kalos Cup', 'Arceus Cup',],
     shiny: 'WILD', weight: 300,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-077": ensurePkmnBuilder({
     "defense": 55,
@@ -3058,7 +3056,7 @@ export const kantoBuilder = {
     "hp": 80,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 30,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-089": ensurePkmnBuilder({
     "eggBase": "potw-088", eggCycles: 20,
@@ -3094,7 +3092,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup'],
     shiny: 'WILD', weight: 30,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-090": ensurePkmnBuilder({
     eggGroup: ['Water 3'],
@@ -3575,7 +3573,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup'],
     shiny: 'WILD', weight: 120,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-104": ensurePkmnBuilder({
     "speed": 35,
@@ -3647,7 +3645,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 45,
-    forms: ['alolan'], syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'],
   }),
   "potw-106": ensurePkmnBuilder({
     "pokedex": "When in a hurry, its legs lengthen progressively. It runs smoothly with extra long, loping strides.",
@@ -4703,8 +4701,7 @@ export const kantoBuilder = {
     release: 'greatball', levelTo: 'potw-233',
     tiers: ['Traditional', 'Red Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 36.5,
-    forms: ['page', 'brin'],
-    syncableForms: ['page', 'brin'],
+    needForm: false, syncableForms: ['page', 'brin'],
   }),
   "potw-137-brin": ensurePkmnBuilder({
     "species": "Porygon",
@@ -5272,7 +5269,6 @@ export const kantoBuilder = {
 function getPikachuVariant(move: MoveId[], tiers: Tier[], novelMoves = true) {
   const pika = {...kantoBuilder['potw-025']}
   pika.shiny = 'FALSE'
-  pika.forms = undefined
   pika.syncableForms = undefined
   pika.evolveTo = undefined
   pika.eggGroup = undefined

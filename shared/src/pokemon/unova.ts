@@ -1298,7 +1298,7 @@ export const unovaBuilder = {
   }),
   'potw-550': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
-    syncableForms: ['red_stripe', 'blue_stripe'],
+    syncableForms: ['red_stripe', 'blue_stripe'], needForm: true,
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup'], shiny: 'WILD', weight: 18,
     eggBase: 'potw-550', eggGroup: ['Water 2'], eggCycles: 40,
     pokedex: `Red and blue Basculin get along so poorly, they'll start fighting instantly. These Pokémon are very hostile.`,
@@ -1414,7 +1414,7 @@ export const unovaBuilder = {
     ],
   }),
   'potw-555': ensurePkmnBuilder({
-    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'],
+    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'], needForm: false,
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball', weight: 92.9,
     eggBase: 'potw-554', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its internal fire burns at 2,500° F, making enough power that it can destroy a dump truck with one punch.`,
@@ -2145,7 +2145,7 @@ export const unovaBuilder = {
   }),
   'potw-585': ensurePkmnBuilder({
     species: 'Deerling', type1: 'Normal', type2: 'Grass',
-    syncableForms: ['spring', 'summer', 'autumn', 'winter'],
+    syncableForms: ['spring', 'summer', 'autumn', 'winter'], needForm: true,
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 19.5,
     eggBase: 'potw-585', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 34, levelTo: 'potw-586',
@@ -2170,7 +2170,7 @@ export const unovaBuilder = {
   'potw-586': ensurePkmnBuilder({
     species: 'Sawsbuck', type1: 'Normal', type2: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball', weight: 92.5,
-    syncableForms: ['spring', 'summer', 'autumn', 'winter'],
+    syncableForms: ['spring', 'summer', 'autumn', 'winter'], needForm: true,
     eggBase: 'potw-585', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `They migrate according to the seasons. People can tell the season by looking at Sawsbuck's horns.`,
     hp: 80, attack: 100, defense: 70, spAttack: 60, spDefense: 70, speed: 95,
@@ -3476,7 +3476,7 @@ export const unovaBuilder = {
   }),
   'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    syncableForms: ['incarnate', 'therian'],
+    syncableForms: ['incarnate', 'therian'], needForm: 'incarnate',
     tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 61, eggCycles: -1,
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
@@ -3580,7 +3580,7 @@ export const unovaBuilder = {
   }),
   'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    syncableForms: ['incarnate', 'therian'],
+    syncableForms: ['incarnate', 'therian'], needForm: 'incarnate',
     tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup',],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 68, eggCycles: -1,
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
@@ -3643,7 +3643,7 @@ export const unovaBuilder = {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 325, eggCycles: -1,
-    syncableForms: ['ordinary', 'white', 'black'], // See b/246655016
+    syncableForms: ['ordinary', 'white', 'black'], needForm: 'ordinary', // See b/246655016
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 130, defense: 90, spAttack: 130, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Glaciate'],
@@ -3705,7 +3705,7 @@ export const unovaBuilder = {
   }),
   'potw-647': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    syncableForms: ['ordinary', 'resolute'],
+    syncableForms: ['ordinary', 'resolute'], needForm: 'ordinary',
     tiers: ['Traditional', 'Plasma Cup'],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 48.5, eggCycles: -1,
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,

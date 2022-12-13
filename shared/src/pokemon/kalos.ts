@@ -200,8 +200,7 @@ export const kalosBuilder = {
   'potw-658': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', weight: 40,
-    forms: ['ash'],
-    syncableForms: ['ash'],
+    syncableForms: ['ash'], needForm: false,
     eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
     hp: 72, attack: 95, defense: 67, spAttack: 103, spDefense: 71, speed: 122,
@@ -388,7 +387,7 @@ export const kalosBuilder = {
       'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
       'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
       'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', 'fancy',
-    ],
+    ], needForm: true,
     eggBase: 'potw-664', eggGroup: ['Bug'], eggCycles: 15,
     pokedex: `Vivillon with many different patterns are  found all over the world. These patterns  are affected by the climate of their habitat.`,
     hp: 80, attack: 52, defense: 50, spAttack: 90, spDefense: 50, speed: 89,
@@ -451,7 +450,7 @@ export const kalosBuilder = {
   'potw-669': ensurePkmnBuilder({
     species: 'Flabébé', type1: 'Fairy',
     tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'WILD', weight: 0.1,
-    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
+    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'], needForm: true,
     eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     levelAt: 19, levelTo: 'potw-670',
     pokedex: `It draws out and controls the hidden power of flowers. The flower Flabébé holds is most likely part of its body.`,
@@ -471,7 +470,7 @@ export const kalosBuilder = {
   'potw-670': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
     tiers: ['Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 0.9,
-    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white', 'eternal'],
+    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white', 'eternal'], needForm: 'yellow',
     eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
@@ -511,7 +510,7 @@ export const kalosBuilder = {
   'potw-671': ensurePkmnBuilder({
     species: 'Florges', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 10,
-    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
+    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'], needForm: true,
     eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It claims exquisite flower gardens as its territory, and it obtains power from basking in the energy emitted by flowering plants.`,
     hp: 78, attack: 65, defense: 68, spAttack: 112, spDefense: 154, speed: 75,
@@ -624,8 +623,8 @@ export const kalosBuilder = {
   'potw-676': ensurePkmnBuilder({
     species: 'Furfrou', type1: 'Normal', 
     tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'], shiny: 'WILD', weight: 28,
-    forms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy', 'lareine', 'kabuki', 'pharaoh'],
     syncableForms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy', 'lareine', 'kabuki', 'pharaoh'],
+    needForm: 'natural',
     eggBase: 'potw-676', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Trimming its fluffy fur not only makes  it more elegant but also increases the  swiftness of its movements.`,
     hp: 75, attack: 80, defense: 60, spAttack: 65, spDefense: 90, speed: 102,
@@ -730,7 +729,7 @@ export const kalosBuilder = {
   'potw-681': ensurePkmnBuilder({
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 53,
-    syncableForms: ['blade', 'shield'],
+    syncableForms: ['blade', 'shield'], needForm: 'shield',
     eggBase: 'potw-679', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `Generations of kings were attended by these Pokémon, which used their spectral power to manipulate and control people and Pokémon.`,
     hp: 60, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 60,
@@ -1390,7 +1389,7 @@ export const kalosBuilder = {
   'potw-710': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'pokeball', weight: 5,
-    syncableForms: ['small', 'average', 'large', 'super'],
+    syncableForms: ['small', 'average', 'large', 'super'], needForm: true,
     eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     levelTo: 'potw-711',
     pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
@@ -1486,7 +1485,7 @@ export const kalosBuilder = {
   'potw-711': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 12.5,
-    syncableForms: ['small', 'average', 'large', 'super'],
+    syncableForms: ['small', 'average', 'large', 'super'], needForm: true,
     eggBase: 'potw-710', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
@@ -1704,7 +1703,7 @@ export const kalosBuilder = {
   'potw-718': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 305, eggCycles: -1,
-    syncableForms: ['ten', 'fifty', 'complete'],
+    syncableForms: ['ten', 'fifty', 'complete'], needForm: 'fifty',
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 108, attack: 100, defense: 121, spAttack: 81, spDefense: 95, speed: 95,
     move: ["Land's Wrath", 'Outrage'],
@@ -1804,7 +1803,7 @@ export const kalosBuilder = {
   'potw-720': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9, eggCycles: -1,
-    syncableForms: ['confined', 'unbound'],
+    syncableForms: ['confined', 'unbound'], needForm: 'confined',
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 110, defense: 60, spAttack: 150, spDefense: 130, speed: 70,
     move: ['Hyperspace Hole', 'Shadow Ball'],

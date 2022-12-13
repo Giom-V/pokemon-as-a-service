@@ -431,9 +431,9 @@ function getPokemonMap(level) {
             badge: value.levelTo as BadgeId
           }
         })
-      } else if (value.forms) {
+      } else if (value.syncableForms) {
         // Pokemon with both gender/form changes will still break
-        value.forms.forEach(f => {
+        value.syncableForms.forEach(f => {
           map[`${key}-${f}`] = {
             badge: value.levelTo as BadgeId
           }
@@ -1995,7 +1995,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.personality.form = randomItem(dbTransform.syncableForms || [])
     }
     // For Pikachu to Raichu-A
-    if (dbTransform.syncableForms?.length === dbTransform.forms?.length) {
+    if (dbTransform.syncableForms?.length && !dbTransform.needForm) {
       // This form is inherent and cannot be changed in a simple evolution
       // See if-statement above for actually setting the form from the badge itself
       // Do nothing.
