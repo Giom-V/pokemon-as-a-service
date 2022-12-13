@@ -85,6 +85,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       friendsafari: this.user.items.friendsafaripass > 0,
       grotto: this.user.items['colressmchn'] > 0,
       sootsack: this.user.items.sootsack > 0,
+      sos: this.user.items.adrenalineorb > 0,
       unownreport: this.user.items.unownreport > 0,
       oddkeystone: this.user.items.oddkeystone > 0,
       zygardecube: this.user.items.zygardecube > 0,
@@ -256,6 +257,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       "Backlot's Trophy Garden": 'trophygardenkey' as LureId,
       'Friend Safari': 'friendsafaripass' as LureId,
       'Hidden Grotto': 'colressmchn' as LureId,
+      'SOS Encounters': 'adrenalineorb' as LureId,
     }[event.tab.textLabel] || undefined
     console.debug(`Move to ${this.selectedLure}`)
   }
