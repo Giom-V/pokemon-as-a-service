@@ -7,7 +7,7 @@ const commonBerries = [
 ]
 
 const uncommonBerries = [
-  ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_TREASURE_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY
+  ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_TREASURE_BERRY,
 ]
 
 const tms = [
@@ -35,11 +35,15 @@ const commonBalls = [
 ]
 
 const commonItems = [
-  ...Prizes.TYPE_ITEMS
+  // ...Prizes.TYPE_ITEMS,
 ]
 
 const evos = [
-  ...Prizes.DPP_EVOS, ...Prizes.EVO_STONES,
+  // ...Prizes.DPP_EVOS, ...Prizes.EVO_STONES,
+]
+
+const bottleCaps: ItemId[] = [
+  'bottlecapatk', 'bottlecapdef', 'bottlecaphp', 'bottlecapspa', 'bottlecapspd', 'bottlecapspe',
 ]
 
 const commonMap: Record<Type, ItemId[]> = {
@@ -47,27 +51,27 @@ const commonMap: Record<Type, ItemId[]> = {
   Normal: ['silkscarf'],
   Fighting: ['blackbelt'],
   Flying: ['sharpbeak'],
-  Fire: ['charcoal'],
+  Fire: ['charcoal', 'rednectar'],
   Poison: ['poisonbarb'],
-  Fairy: ['silkscarf'],
-  Ghost: ['spelltag'],
-  Psychic: ['twistedspoon'],
+  Fairy: ['silkscarf', 'mistyseed'],
+  Ghost: ['spelltag', 'purplenectar'],
+  Psychic: ['twistedspoon', 'pinknectar', 'psychicseed'],
   Dark: ['blackglasses'],
   Dragon: ['dragonfang'],
   Steel: ['metalcoat'],
-  Water: ['mysticwater'],
-  Grass: ['miracleseed'],
-  Ice: ['nevermeltice'],
-  Electric: ['magnet'],
-  Ground: ['softsand'],
-  Rock: ['hardstone'],
+  Water: ['mysticwater', 'shoalshell', 'luminousmoss'],
+  Grass: ['miracleseed', 'grassyseed'],
+  Ice: ['nevermeltice', 'snowball'],
+  Electric: ['magnet', 'yellownectar', 'electricseed'],
+  Ground: ['softsand', 'soot'],
+  Rock: ['hardstone', 'shoalsalt'],
   Status: [],
 }
 
 const uncommonMap: Record<Type, ItemId[]> = {
   Bug: ['stickybarb', 'tanga', 'buggem'],
   Normal: ['everstone', 'chilan', 'normalgem'],
-  Fighting: ['expertbelt', 'chople', 'fightinggem'],
+  Fighting: ['expertbelt', 'chople', 'fightinggem', 'protectivepads'],
   Flying: ['prettywing', 'coba', 'flyinggem'],
   Fire: ['firestone', 'occa', 'firegem'],
   Poison: ['blacksludge', 'kebia', 'poisongem'],
@@ -156,13 +160,13 @@ export const potentialPrizes: RaidPrizes[] = [
   [
     [...commonBerries, ...commonTreasure],
     [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos],
-    [...rareTreasure, ...tms, ...Prizes.HMS],
+    [...rareTreasure, ...tms, ...Prizes.HMS, ...bottleCaps],
   ],
   /* 6-Star */
   [
     [...commonBerries, ...uncommonTreasure],
     [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
-    [...tms, ...Prizes.HMS],
+    [...tms, ...Prizes.HMS, ...bottleCaps],
   ],
   /* 7-Star (Tiny) */
   [

@@ -34,7 +34,7 @@ import { accomodateResearch } from './research-quests'
 import { sendNotification } from './notifications'
 import { ITEMS } from '../../shared/src/items-list'
 import { item, pkmn } from '../../shared/src/sprites'
-import { EXPIRY_TIME, EXPIRY_TIME_11S, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
+import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
 import { Notification } from '../../shared/src/server-types'
 import { typePrizes } from '../../shared/src/raid-prizes'
 
@@ -277,6 +277,7 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
     // Get raid preconditions
     const doc = await transaction.get(raidRef)
     const raid = doc.data() as DbRaid
+    const expiryTime = raidBattleSettings[raid.rating].expires
 
     if (raid.rating < 1 || raid.rating > raidBattleSettings.length) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -295,7 +296,7 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
     }
   
     const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
-    if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
+    if (timestamp.toMillis() < Date.now() - expiryTime) {
       // await doc.ref.update({ state: EXPIRED })
       throw new functions.https.HttpsError('failed-precondition',
         'This raid has expired')
@@ -764,7 +765,8 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
   const timestampUpdated = raid.timestampLastUpdated as FirebaseFirestore.Timestamp
-  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
+  const expiryTime = raidBattleSettings[raid.rating].expires
+  if (timestamp.toMillis() < Date.now() - expiryTime) {
     await doc.ref.update({ state: EXPIRED })
     if (raid.isPublic) {
       try {
@@ -1466,10 +1468,11 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
       staleRaids.push(raidDoc!.id)
       return // Broken raid
     }
-    const {timestamp, state} = raidDoc.data() as DbRaid
+    const {timestamp, state, rating} = raidDoc.data() as DbRaid
     const timestampStamp = timestamp as FirebaseFirestore.Timestamp
+    const expiryTime = raidBattleSettings[rating].expires
     if (timestampStamp.toMillis) {
-      if (timestampStamp.toMillis() < Date.now() - EXPIRY_TIME) {
+      if (timestampStamp.toMillis() < Date.now() - expiryTime) {
         staleRaids.push(raidDoc.id)
       }
     } else {

@@ -335,7 +335,9 @@ const UltraCupPrizeList: PrizeList = [{
   wins: Prizes.winTier(4),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_SM, ...Prizes.TRS_SM,
-    ...Prizes.TYPE_SM_ITEMS, 'zgrassium', 'zfirium', 'zwaterium'],
+    ...Prizes.TYPE_SM_ITEMS,
+    'zgrassium', 'zfirium', 'zwaterium',
+  ],
 }, {
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,

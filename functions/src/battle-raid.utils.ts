@@ -239,7 +239,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     },
     moves: (self: Pokemon) => {
       if (self.currentHp < 100) {
-        return 5
+        return 4
       }
       if (self.currentHp / self.totalHp < 0.5) {
         // Be more aggressive
@@ -303,7 +303,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     moves: (self: Pokemon) => {
       if (self.currentHp / self.totalHp < 0.33) {
         // Be more aggressive
-        return 5
+        return 4
       }
       return 4
     },
@@ -364,7 +364,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     moves: (self: Pokemon) => {
       if (self.currentHp / self.totalHp < 0.15) {
         // Be more aggressive
-        return 6
+        return 5
       }
       return 5
     },
@@ -483,7 +483,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     },
     moves: (self: Pokemon) => {
       if (self.currentHp < 100) {
-        return 5
+        return 4
       }
       if (self.currentHp / self.totalHp < 0.5) {
         // Be more aggressive
@@ -619,7 +619,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
       if (pct < 0.33) {
-        return 5
+        return 4
       } else if (pct < 0.5) {
         // Be more aggressive
         return 3
@@ -815,7 +815,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
 
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
   if (timestamp.toMillis !== undefined) {
-    if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
+    if (timestamp.toMillis() < Date.now() - raidBattleSettings[raid.rating].expires) {
       // await doc.ref.update({ state: EXPIRED })
       throw new Error('This raid has expired')
     }
