@@ -5,24 +5,24 @@ import * as P from './type-pokemon'
 
 /**
  * ```@markdown
- * potw-025 Pikachu (4)
- * potw-132 Ditto (3)
- * potw-401 Kricketot (2)
- * potw-527 Woobat (2)
- * potw-116 Horsea (2)
- * potw-252 Treecko (1)
- * potw-019 Rattata (1)
- * potw-370 Luvdisc (1)
- * 39 votes in total
+ * potw-039 Jigglypuff (3)
+ * potw-004 Charmander (2)
+ * potw-327 Spinda (1)
+ * potw-155 Cyndaquil (1)
+ * potw-016 Pidgey (1)
+ * potw-024 Arbok (1)
+ * potw-235 Smeargle (1)
+ * potw-270 Lotad (1)
+ * 28 votes in total
  * ```
  */
 export const Swarms: {[region in RegionType]: BadgeId} = {
-  'Africa / Middle East': P.Pikachu,
-  'Asia': P.Ditto,
-  'Australia / New Zealand': P.Woobat,
-  'Mediterranean': P.Horsea,
-  'North America': P.Rattata,
-  "North Europe": P.Kricketot,
-  "Pacific Islands": P.Luvdisc,
-  "South America": P.Treecko,
+  'Africa / Middle East': P.Ekans,
+  'Asia': P.Smeargle,
+  'Australia / New Zealand': P.Spinda,
+  'Mediterranean': P.Pidgey,
+  'North America': P.Lotad,
+  "North Europe": P.Cyndaquil,
+  "Pacific Islands": P.Jigglypuff,
+  "South America": P.Charmander,
 }
