@@ -26,7 +26,8 @@
 
 <dialog #details>
   <h1>{{selected?.title}}</h1>
-  <em>{{selected?.description}}</em>
+  <span>{{selected?.description}}</span>
+  <br>
   <li *ngIf="selected?.frequentSpecies.length">
     Boosted rate of {{eventSpawns}} in the wild.
   </li>

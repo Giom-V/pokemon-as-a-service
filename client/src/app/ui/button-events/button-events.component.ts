@@ -18,18 +18,7 @@ export class ButtonEventsComponent implements OnInit {
   @ViewChild('details') details?: ElementRef
   user?: Users.Doc
   selected?: Event
-
-  get activeEvents() {
-    return ObjectEntries(Events)
-      .filter(([_, value]) => {
-        return value.isActive(this.user)
-      })
-      .map(([key, value]) => {
-        return {
-          ...value, key
-        }
-      })
-  }
+  activeEvents: (Event & {key: EventId})[] = []
 
   get activeEventsSize() {
     return this.activeEvents.length
@@ -70,11 +59,25 @@ export class ButtonEventsComponent implements OnInit {
       if (user) {
         this.user = user
         await this.links.init()
+        this.refreshEvents()
       }
     })
   }
 
+  refreshEvents() {
+    this.activeEvents = ObjectEntries(Events)
+      .filter(([_, value]) => {
+        return value.isActive(this.user)
+      })
+      .map(([key, value]) => {
+        return {
+          ...value, key
+        }
+      })
+  }
+
   show() {
+    this.refreshEvents()
     this.list.nativeElement.showModal()
   }
 
@@ -83,6 +86,7 @@ export class ButtonEventsComponent implements OnInit {
   }
 
   showDetails(e: EventId) {
+    console.debug('Second dialog', e)
     this.selected = Events[e]
     this.details.nativeElement.showModal()
   }
