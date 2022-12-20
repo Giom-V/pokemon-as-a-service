@@ -34,6 +34,10 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
     }
   }
 
+  get counter(): number {
+    return Object.values(this.timeUntil).filter(x => x === 0).length
+  }
+
   constructor(private firebase: FirebaseService) {}
 
   ngOnInit(): void {
