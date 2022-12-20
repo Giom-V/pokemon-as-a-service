@@ -59,6 +59,16 @@ mat-card.animation.return sprite-pokemon, mat-card.animation.return img {
   animation-direction: reverse;
 }
 
+@media (prefers-reduced-motion) {
+  mat-card.animation.send sprite-pokemon {
+    animation: sendLimited 1s 1 linear;
+  }
+  
+  mat-card.animation.return sprite-pokemon, mat-card.animation.return img {
+    animation: sendLimited 2s 1 linear;
+  }
+}
+
 @keyframes send {
   0% {
     margin-left: -16px;
@@ -79,6 +89,22 @@ mat-card.animation.return sprite-pokemon, mat-card.animation.return img {
     margin-left: 16px;
     opacity: 0;
     transform: rotate(0deg);
+    height: 4px;
+    width: 4px;
+  }
+}
+
+@keyframes sendLimited {
+  0% {
+    margin-left: -16px;
+    transform: rotate(0deg);
+    height: 40px;
+    width: 40px;
+  }
+
+  100% {
+    margin-left: 16px;
+    opacity: 0;
     height: 4px;
     width: 4px;
   }

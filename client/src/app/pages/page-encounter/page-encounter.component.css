@@ -90,6 +90,22 @@ sprite-item.animate {
   animation: rotation 0.5s infinite linear;
 }
 
+@media (prefers-reduced-motion) {
+  sprite-item.animate {
+    animation: none;
+  }
+}
+
+sprite-pokemon.animate {
+  animation: jump 0.4s 2 linear;
+}
+
+@media (prefers-reduced-motion) {
+  sprite-pokemon.animate {
+    animation: none;
+  }
+}
+
 @keyframes rotation {
   0% {
     transform: rotate(0deg);
@@ -108,5 +124,17 @@ sprite-item.animate {
   }
   90% {
     transform: rotate(0deg);
+  }
+}
+
+@keyframes jump {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
   }
 }

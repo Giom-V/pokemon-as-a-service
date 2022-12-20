@@ -100,3 +100,36 @@ h1 {
   padding-left: 8px;
   border-radius: 12px 20px 20px 12px;
 }
+
+img.main-sprite:hover {
+  animation: wiggle 1s infinite linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion) {
+  img.main-sprite:hover {
+    animation: none;
+  }
+}
+
+@keyframes wiggle {
+  0% {
+    transform: rotate(0deg) translateY(0px);
+  }
+
+  25% {
+    transform: rotate(-10deg) translateY(-10px);
+  }
+
+  50% {
+    transform: rotate(0deg) translateY(0px);
+  }
+
+  75% {
+    transform: rotate(10deg) translateY(-10px);
+  }
+
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+}
