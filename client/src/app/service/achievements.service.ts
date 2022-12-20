@@ -30,84 +30,7 @@ export class AchievementsService {
       const r = await getQuestArgs(this.user, this.locations, this.firebase)
       const progress = []
 
-      // RESEARCH
-      for (const [research, steps] of Object.entries(this.user.researchCurrent)) {
-        const rquest = ACTIVE_RESEARCH[research]
-        if (this.currentStats[research]) {
-          if (this.currentStats[research] < steps) {
-            if (steps === rquest.steps) {
-              progress.push(`${rquest.title}: Completed!`)
-            } else {
-              progress.push(`${rquest.title}: (${steps}/${rquest.steps})`)
-            }
-          }
-        }
-        this.currentStats[research] = steps
-      }
-
-      // QUESTS
-      for (const lquest of KEY_ITEM_QUESTS) {
-        if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
-        const stats = await this.getCompletedSteps(lquest, r)
-        if (this.currentStats[lquest.badge]) {
-          if (this.currentStats[lquest.badge] < stats.steps) {
-            if (stats.completed) {
-              progress.push(`${lquest.title}: Completed!`)
-            } else {
-              progress.push(`${lquest.title}: (${stats.steps}/${lquest.quest.hints.length})`)
-            }
-          }
-        }
-        this.currentStats[lquest.badge] = stats.steps
-      }
-
-      for (const lquest of LEGENDARY_ITEM_QUESTS) {
-        if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
-        const stats = await this.getCompletedSteps(lquest, r)
-        if (this.currentStats[lquest.badge]) {
-          if (this.currentStats[lquest.badge] < stats.steps) {
-            if (stats.completed) {
-              progress.push(`${lquest.title}: Completed!`)
-            } else {
-              progress.push(`${lquest.title}: (${stats.steps}/${lquest.quest.hints.length})`)
-            }
-          }
-        }
-        this.currentStats[lquest.badge] = stats.steps
-      }
-
-      // ONEP_ACHIEVEMENTS
-      for (const onep of ONEP_ACHIEVEMENTS) {
-        const nextVal = onep.condition(r)
-        if (this.currentStats[onep.badge]) {
-          if (this.currentStats[onep.badge] < nextVal) {
-            const ns = this.getCurrentStage(onep, nextVal).nextStage
-            if (ns && ns.count) {
-              const nsc = ns.count
-              progress.push(`${onep.title}: (${nextVal}/${nsc})`)
-            } /*else { // Already done with this quest. No more progress can be made.
-              progress.push(`${onep.title}: (${nextVal})`)
-            }*/
-          }
-        }
-        this.currentStats[onep.badge] = nextVal
-      }
-
-      for (const medal of COMMUNITY_ACHIEVEMENTS) {
-        const nextVal = medal.condition(r)
-        if (this.currentStats[medal.badge]) {
-          if (this.currentStats[medal.badge] < nextVal) {
-            const ns =  this.getCurrentStage(medal, nextVal).nextStage
-            if (ns && ns.count) {
-              const nsc = ns.count
-              progress.push(`${medal.title}: (${nextVal}/${nsc})`)
-            } /*else {
-              progress.push(`${medal.title}: (${nextVal})`)
-            }*/
-          }
-        }
-        this.currentStats[medal.badge] = nextVal
-      }
+      await this.fetchProgress(this.user, r, progress)
 
       console.debug('Achievements Service', progress.length, progress)
       const msg = (() => {
@@ -168,5 +91,111 @@ export class AchievementsService {
 
   attach(toast: ElementRef<HTMLDivElement>) {
     this.toast = toast
+  }
+
+  // Code listed below is part of Chrome's effort to improve the UI thread
+  // While JS is still not multi-threaded, breaking up steps can help improve
+  // performance for operations like catching and hatching.
+  // See https://web.dev/optimize-long-tasks/ for future APIs.
+  private yieldToMain() {
+    return new Promise(resolve => {
+      setTimeout(resolve, 0);
+    });
+  }
+
+  private async fetchProgress(user: Users.Doc, r: Requirements, progress: string[]) {
+    const tasks: (() => Promise<void>)[] = []
+    // RESEARCH
+    for (const [research, steps] of Object.entries(this.user.researchCurrent)) {
+      const rquest = ACTIVE_RESEARCH[research]
+      if (this.currentStats[research]) {
+        if (this.currentStats[research] < steps) {
+          if (steps === rquest.steps) {
+            progress.push(`${rquest.title}: Completed!`)
+          } else {
+            progress.push(`${rquest.title}: (${steps}/${rquest.steps})`)
+          }
+        }
+      }
+      this.currentStats[research] = steps
+    }
+
+    // QUESTS
+    for (const lquest of KEY_ITEM_QUESTS) {
+      if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
+      tasks.push((async () => {
+        const stats = await this.getCompletedSteps(lquest, r)
+        if (this.currentStats[lquest.badge]) {
+          if (this.currentStats[lquest.badge] < stats.steps) {
+            if (stats.completed) {
+              progress.push(`${lquest.title}: Completed!`)
+            } else {
+              progress.push(`${lquest.title}: (${stats.steps}/${lquest.quest.hints.length})`)
+            }
+          }
+        }
+        this.currentStats[lquest.badge] = stats.steps
+      }))
+    }
+
+    for (const lquest of LEGENDARY_ITEM_QUESTS) {
+      if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
+      tasks.push((async () => {
+        const stats = await this.getCompletedSteps(lquest, r)
+        if (this.currentStats[lquest.badge]) {
+          if (this.currentStats[lquest.badge] < stats.steps) {
+            if (stats.completed) {
+              progress.push(`${lquest.title}: Completed!`)
+            } else {
+              progress.push(`${lquest.title}: (${stats.steps}/${lquest.quest.hints.length})`)
+            }
+          }
+        }
+        this.currentStats[lquest.badge] = stats.steps
+      }))
+    }
+
+    // ONEP_ACHIEVEMENTS
+    for (const onep of ONEP_ACHIEVEMENTS) {
+      tasks.push((async () => {
+        const nextVal = onep.condition(r)
+        if (this.currentStats[onep.badge]) {
+          if (this.currentStats[onep.badge] < nextVal) {
+            const ns = this.getCurrentStage(onep, nextVal).nextStage
+            if (ns && ns.count) {
+              const nsc = ns.count
+              progress.push(`${onep.title}: (${nextVal}/${nsc})`)
+            } /*else { // Already done with this quest. No more progress can be made.
+              progress.push(`${onep.title}: (${nextVal})`)
+            }*/
+          }
+        }
+        this.currentStats[onep.badge] = nextVal
+      }))
+    }
+
+    for (const medal of COMMUNITY_ACHIEVEMENTS) {
+      tasks.push((async () => {
+        const nextVal = medal.condition(r)
+        if (this.currentStats[medal.badge]) {
+          if (this.currentStats[medal.badge] < nextVal) {
+            const ns =  this.getCurrentStage(medal, nextVal).nextStage
+            if (ns && ns.count) {
+              const nsc = ns.count
+              progress.push(`${medal.title}: (${nextVal}/${nsc})`)
+            } /*else {
+              progress.push(`${medal.title}: (${nextVal})`)
+            }*/
+          }
+        }
+        this.currentStats[medal.badge] = nextVal
+      }))
+    }
+
+    while (tasks.length > 0) {
+      const task = tasks.shift()
+      await task()
+      await this.yieldToMain()
+    }
   }
 }
