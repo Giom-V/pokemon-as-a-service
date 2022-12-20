@@ -381,7 +381,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Popplio, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
   list.push(...addIf(P.Pikipek, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
   list.push(...addIf(P.Yungoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
-  // list.push(...addIf(P.Grubbin, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
+  list.push(...addIf(P.Grubbin, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
   // list.push(...addIf(P.Stufful, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
   // list.push(...addIf(P.Bounsweet, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Wimpod, {gate: CATCH_CHARM_XY, weather: 'Fog', item: ['zbuginium']}, p))
@@ -681,8 +681,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Brionne, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
   list.push(...addIf(P.Trumbeak, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
   list.push(...addIf(P.Gumshoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
-  // list.push(...addIf(P.Charjabug, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
-  // list.push(...addIf(P.Rockruff, {gate: CATCH_CHARM_XY, item: ['zrockium']}, p))
+  list.push(...addIf(P.Charjabug, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
+  list.push(...addIf(P.Rockruff, {gate: CATCH_CHARM_XY, item: ['zrockium']}, p))
   // TODO Oricorio
   // TODO Minior
   // list.push(...addIf(P.Wishiwashi, {gate: CATCH_CHARM_XY, terrain: 'Bay', item: ['zwaterium']}, p))
@@ -915,7 +915,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Incineroar, {gate: CATCH_CHARM_XY, item: ['zfirium']}, p))
   list.push(...addIf(P.Primarina, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
   list.push(...addIf(P.Toucannon, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
-  // list.push(...addIf(P.Lycanroc, {gate: CATCH_CHARM_XY, item: ['zrockium']}, p)) // TODO Forms
+  list.push(...addIf(Potw(P.Lycanroc, {form: 'midday'}), {gate: CATCH_CHARM_XY, time: 'Day', item: ['zrockium']}, p)) // TODO Forms
+  list.push(...addIf(Potw(P.Lycanroc, {form: 'midnight'}), {gate: CATCH_CHARM_XY, time: 'Night', item: ['zrockium']}, p)) // TODO Forms
   // list.push(...addIf(P.Toxapex, {gate: CATCH_CHARM_XY, item: ['zpoisonium']}, p))
   // list.push(...addIf(P.Mudsdale, {gate: CATCH_CHARM_XY, item: ['zgroundium']}, p))
   // list.push(...addIf(P.Araquanid, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zwaterium']}, p))
@@ -2777,5 +2778,7 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Goodra]: ['springymushroom', 'tmm_goomy'], // Hisuian only
   [P.Decidueye]: ['kingsleaf'], // Hisuian only
   [P.Meltan]: ['meltancandy'],
+  [P.Rockruff]: ['tmm_rockruff'],
+  [P.Lycanrock]: ['tmm_rockruff'],
   // [P.Kleavor]: ['wood'],
 }
