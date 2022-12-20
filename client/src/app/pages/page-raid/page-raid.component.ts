@@ -303,7 +303,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
           ...player,
           key,
           species: player.species.startsWith('potw-') ?
-            Badge.fromLegacy(player.species) : new Badge(player.species),
+            Badge.fromLegacy(player.species).toString() :
+            new Badge(player.species).toString(),
         }))
         this.hosting = uid === data.host
 
@@ -325,6 +326,25 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         }
         this.raidPlayers = Object.values(data.players).length
         this.raidMax = capacity
+
+        // Update pickers selection between page loads
+        for (const player of this.playerArray) {
+          if (player.key === uid) {
+            setTimeout(() => {
+              // Wait for UI load
+              console.debug('Found mine', player.item, player.species)
+              console.debug('tis', this.items._selection)
+              if (player.item && !this.items._selection.length) {
+                this.items._selection = [{index: 0, item: player.item}]
+              }
+              if (player.species && !this.pokemon._selection.length) {
+                this.pokemon._selection = [{index: 0, species: player.species}]
+              }
+              console.debug('tis2', this.items._selection)
+            }, 1000)
+          }
+        }
+
       } else if (data.state === 1) {
         setTimeout(() => {
           this.resultClass = ''
@@ -415,7 +435,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     // Get public raids
     const publicSearch = await this.firebase.dbGet(['raids', '_public'])
     const publicRaidMap = publicSearch.list.map(data => {
-      console.log(data.boss, RB.specialRaids.includes(data.boss), RB.specialRaids)
+      // console.log(data.boss, RB.specialRaids.includes(data.boss), RB.specialRaids)
       return {
         url: `/raids?${data.id}`,
         id: data.id,
