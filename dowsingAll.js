@@ -11,19 +11,18 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  'AE5PAJxBudZZIXyXDhAH', // potw-item-whiteapricorn          fastball
-  'AdMFEC5JJu1eO3ma1wpq', // potw-encounter-egg          undefined
-  'D9jYRSpojh5RiNnSho08', // potw-item-pokeball          pokeball
-  'G0nHcQzTDkljqouxb6hE', // potw-encounter-headbutt          potw-102
-  'GogAy4iMoEIlisLjphiG', // potw-encounter-rocksmash          potw-074
-  'O1F50J301poWEdQUFpQL', // potw-encounter-honey          potw-190
-  'YBsLCDYKnDAiibACEvwC', // potw-encounter-grass          potw-115
-  'cvsZ4EsLp4cXJKYd3OWM', // potw-encounter-surfing          potw-072
-  'jqQWCNecRFt5TYppDd1J', // potw-location-cave          potw-527
-  'nm4MDCxjXI06uMWbygdw', // potw-encounter-fishing          potw-223
-  'vlp0SfXkVUPnxsHcMW30', // potw-npc-haircutbros          undefined
-  'yihzXCUzXOBQG3EKtSgA', // potw-npc-radio          undefined
-  'zdmGlAHQimk1REVa80Wn', // potw-npc-steven          waterstone
+  '1KxFsmr4GgtXpXKVN5CQ', // potw-encounter-headbutt          potw-204
+  '90NeemmCP1MjiprRpaKZ', // potw-encounter-rocksmash          potw-206
+  'LYFhOrZxXmddMnx2Xdmf', // potw-npc-haircutbros          undefined
+  'OMnqGZOSc8R20RFytWKM', // potw-encounter-grass          potw-118
+  'RxuPlvVA4KD8yrwwx5jG', // potw-npc-radio          undefined
+  'TDBvfdu7Ci6qofQKkesu', // potw-item-pokeball          pokeball
+  'UW1M9eIeBSrYOKoQYph2', // potw-encounter-fishing          potw-339
+  'WzF2EhKsbN1eJ75iBa0m', // potw-npc-steven          sunstone
+  'Y7IfdP0vfmQ4p99BOLye', // potw-encounter-egg          undefined
+  'hnoDXXqykmhU4QiXquT3', // potw-encounter-surfing          potw-131
+  'i1x3vJqnMRs6umPnBS1e', // potw-item-blackapricorn          heavyball
+  'pMgom17IMRjbGooz1GOz', // potw-encounter-honey          potw-412-plant-male
 ];
 
 const APRICORN_BLACK = {
@@ -436,10 +435,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 225
+const seed = 227
 
 const active = [
-  DOWSE_GRASS('potw-116'), // misty
+  DOWSE_GRASS('potw-120'), // 1-star
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),

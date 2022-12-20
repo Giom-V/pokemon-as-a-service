@@ -80,7 +80,7 @@ export const getAllParentIds = () => [...Object.entries(pokedex)].flatMap(([id, 
 
   const badge = Badge.toBadge(id);
   // Consider all forms (though I'm not sure if this affects breeding).
-  const forms = data.forms ?? [badge.form];
+  const forms = data.syncableForms ?? [badge.form];
   // Consider all genders (though I'm not sure if this affects breeding).
   const genders: PokemonGender[] = data.gender ?? [badge.gender];
   // Consider all non-variant and variant parents (except var 0).
@@ -137,7 +137,7 @@ export const getPossibleChildren = (
         variant: variantBadge.variant
       };
       // Form is randomized from among all possible forms.
-      const forms = eggPokemon?.forms ?? [eggBadge.form];
+      const forms = eggPokemon?.syncableForms ?? [eggBadge.form];
       // Gender is randomized from among all possible genders.
       const genders = eggPokemon?.gender ?? [eggBadge.gender];
       // Enumerate all combinations of form and gender.
