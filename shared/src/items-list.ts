@@ -446,6 +446,11 @@ const ITEMS_TREASURE = {
     description: 'An old bone from the ground. Who did it belong to?',
     sell: 10,
   }),
+  goldteeth: Treasure({
+    label: 'Gold Teeth',
+    description: 'A set of dentures made of gold. Do not stick them in your mouth! You can sell them instead.',
+    sell: 8,
+  }),
   prettywing: Treasure({
     label: 'Pretty Wing',
     description: 'An elegant feather that collectors may appreciate.',
@@ -651,6 +656,81 @@ const ITEMS_HOLD = {
     description: 'A box that contains a boiling furnace. A certain Pokémon enjoys it.',
     buy: 0, sell: 12,
   },
+  seaincense: {
+    label: 'Sea Incense',
+    category: 'hold',
+    description: 'An item that may be held. Its aroma boosts the power of Water-type attacks.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  laxincense: {
+    label: 'Lax Incense',
+    category: 'hold',
+    description: 'An item that may be held. Its aroma can cause the accuracy of moves to reduce.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  rockincense: {
+    label: 'Rock Incense',
+    category: 'hold',
+    description: 'An item that may be held. Its aroma boosts the power of Rock-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  oddincense: {
+    label: 'Odd Incense',
+    category: 'hold',
+    description: 'An item that may be held. Its aroma boosts the power of Psychic-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  fullincense: {
+    label: 'Full Incense',
+    category: 'hold',
+    description: 'An item that may be held. Its aroma makes the holder bloated and slow moving.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  roseincense: {
+    label: 'Rose Incense',
+    category: 'hold',
+    description: 'An item that may be held. Its aroma boosts the power of Grass-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  pureincense: {
+    label: 'Pure Incense',
+    category: 'hold',
+    // In video games it repels Pokémon. Can this effect be implemented here?
+    description: 'An item that may be held. Its aroma is sweet.',
+    buy: 0, sell: 12,
+     daycare: true,
+  },
+  luckincense: {
+    label: 'Luck Incense',
+    category: 'hold',
+    // May one day have something to do with amulet coin?
+    description: 'An item that may be held. Its aroma is citrusy.',
+    buy: 0, sell: 12,
+    daycare: true,
+  },
+  waveincense: {
+    label: 'Wave Incense',
+    category: 'hold',
+    description: 'An item to be held. Its aroma boosts the power of Water-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  sachet: {
+    label: 'Sachet', category: 'hold',
+    description: 'A container for a perfume. A certain Pokémon enjoys the scent.',
+    buy: 0, sell: 10,  
+  },
+  whippeddream: {
+    label: 'Whipped Dream', category: 'hold',
+    description: 'A sweet dairy treat that a certain Pokémon enjoys.',
+    buy: 0, sell: 10,  
+  },
 }
 
 const APRICORN = (color: string, scent: string): Berry => {
@@ -813,71 +893,6 @@ const ITEMS_OTHER = {
     buy: 0, sell: 3,
     functional: true,
   },
-  seaincense: {
-    label: 'Sea Incense',
-    category: 'items',
-    description: 'An item that may be held. Its aroma boosts the power of Water-type attacks.',
-    buy: 0, sell: 12,
-    battle: true, daycare: true,
-  },
-  laxincense: {
-    label: 'Lax Incense',
-    category: 'items',
-    description: 'An item that may be held. Its aroma can cause the accuracy of moves to reduce.',
-    buy: 0, sell: 12,
-    battle: true, daycare: true,
-  },
-  rockincense: {
-    label: 'Rock Incense',
-    category: 'items',
-    description: 'An item that may be held. Its aroma boosts the power of Rock-type moves.',
-    buy: 0, sell: 12,
-    battle: true, daycare: true,
-  },
-  oddincense: {
-    label: 'Odd Incense',
-    category: 'items',
-    description: 'An item that may be held. Its aroma boosts the power of Psychic-type moves.',
-    buy: 0, sell: 12,
-    battle: true, daycare: true,
-  },
-  fullincense: {
-    label: 'Full Incense',
-    category: 'items',
-    description: 'An item that may be held. Its aroma makes the holder bloated and slow moving.',
-    buy: 0, sell: 12,
-    battle: true, daycare: true,
-  },
-  roseincense: {
-    label: 'Rose Incense',
-    category: 'items',
-    description: 'An item that may be held. Its aroma boosts the power of Grass-type moves.',
-    buy: 0, sell: 12,
-    battle: true, daycare: true,
-  },
-  pureincense: {
-    label: 'Pure Incense',
-    category: 'items',
-    // In video games it repels Pokémon. Can this effect be implemented here?
-    description: 'An item that may be held. Its aroma is sweet.',
-    buy: 0, sell: 12,
-     daycare: true,
-  },
-  luckincense: {
-    label: 'Luck Incense',
-    category: 'items',
-    // May one day have something to do with amulet coin?
-    description: 'An item that may be held. Its aroma is citrusy.',
-    buy: 0, sell: 12,
-    daycare: true,
-  },
-  waveincense: {
-    label: 'Wave Incense',
-    category: 'items',
-    description: 'An item to be held. Its aroma boosts the power of Water-type moves.',
-    buy: 0, sell: 12,
-    battle: true, daycare: true,
-  },
   raidpass: {
     label: 'Raid Pass',
     category: 'items',
@@ -962,16 +977,6 @@ const ITEMS_OTHER = {
     label: 'Black Flute', category: 'items',
     description: 'A reed with a baritone sound.',
     buy: 0, sell: 0,   functional: false,
-  },
-  sachet: {
-    label: 'Sachet', category: 'items',
-    description: 'A container for a perfume. A certain Pokémon enjoys the scent.',
-    buy: 0, sell: 10,  
-  },
-  whippeddream: {
-    label: 'Whipped Dream', category: 'items',
-    description: 'A sweet dairy treat that a certain Pokémon enjoys.',
-    buy: 0, sell: 10,  
   },
   trimheart: {
     label: 'Heart Grooming Kit', category: 'items',
@@ -2904,7 +2909,7 @@ type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
   | 'Toxin' | 'Poison' | 'Spores' | 'Lava' | 'Coal' | 'Fuzz' | 'Nail' | 'Dirt'
   | 'Slime' | 'Feather' | 'Wool' | 'Pearl' | 'Gas' | 'Fluff' | 'Dust' | 'Needle'
   | 'Leaf' | 'Fragment' | 'Husk' | 'Tuft' | 'Screw' | 'Sparks' | 'Gem' | 'Tears'
-  | 'Key' | 'Pollen' | 'Powder'
+  | 'Key' | 'Pollen' | 'Powder' | 'Rock'
 
 const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
   return assert<Item>({
@@ -2929,12 +2934,12 @@ const ITEMS_MATERIALS = {
     buy: 0, sell: 3,  
   }),
   skytumblestone: assert<Item>({
-    label: 'Sky Tumblestone', category: 'items',
+    label: 'Sky Tumblestone', category: 'material',
     description: 'A sky-blue stone that can be used in crafting.',
     buy: 0, sell: 3,  
   }),
   tumblestone: assert<Item>({
-    label: 'Tumblestone', category: 'items',
+    label: 'Tumblestone', category: 'material',
     description: 'A red stone that can be used in crafting.',
     buy: 0, sell: 2,  
   }),
@@ -3077,6 +3082,12 @@ const ITEMS_MATERIALS = {
   tmm_dedenne: PokemonMaterial('Dedenne', 'Fur'),
   tmm_klefki: PokemonMaterial('Klefki', 'Key'),
   tmm_goomy: PokemonMaterial('Goomy', 'Goo'),
+  tmm_rockruff: PokemonMaterial('Rockruff', 'Rock'),
+  // tmm_bounsweet: PokemonMaterial('Bounsweet', 'Sweat'),
+  // tmm_mimikyu: PokemonMaterial('Mimikyu', 'Scrap'),
+  // tmm_komala: PokemonMaterial('Komala', 'Claw'),
+  // tmm_sandyghast: PokemonMaterial('Sandyghast', 'Sand'),
+  // tmm_mudbray: PokemonMaterial('Mudbray', 'Mud'),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
