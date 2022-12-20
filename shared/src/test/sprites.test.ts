@@ -5,7 +5,7 @@ import { ITEMS, ItemId } from '../items-list'
 import { datastore } from '../pokemon'
 import { TeamsBadge } from '../badge2'
 import { BadgeId } from '../pokemon/types'
-import { LEGENDARY_ITEM_QUESTS } from '../quests'
+import { LEGENDARY_ITEM_QUESTS, GLOBAL_QUESTS, KEY_ITEM_QUESTS, ONEP_ACHIEVEMENTS } from '../quests'
 
 test('Get item correctly', t => {
   t.is(
@@ -61,13 +61,38 @@ test('Verify dancing berry sprites', t => {
 })
 
 test('Verify quest sprites', t => {
-  const quests = Object.values(LEGENDARY_ITEM_QUESTS)
-  quests.forEach(q => {
+  Object.values(LEGENDARY_ITEM_QUESTS).forEach(q => {
     if (!q.badge) {
       t.fail(`Quest ${q.title} has no badge`)
     }
     const sprite = S.quest(q.badge)
     t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
+  })
+
+  Object.values(KEY_ITEM_QUESTS).forEach(q => {
+    if (!q.badge) {
+      t.fail(`Quest ${q.title} has no badge`)
+    }
+    const sprite = S.quest(q.badge)
+    t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
+  })
+
+  Object.values(GLOBAL_QUESTS).forEach(q => {
+    if (!q.badge) {
+      t.fail(`Quest ${q.title} has no badge`)
+    }
+    const sprite = S.quest(q.badge)
+    t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
+  })
+
+  Object.values(ONEP_ACHIEVEMENTS).forEach(q => {
+    if (!q.badge) {
+      t.fail(`Quest ${q.title} has no badge`)
+    }
+    q.hints.forEach(h => {
+      const sprite = S.quest(h.sprite)
+      t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
+    })
   })
 })
 
