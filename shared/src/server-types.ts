@@ -260,6 +260,23 @@ export namespace Users {
     evolutionCount?: number
     restorationCount?: number
     formChangeCount?: number
+    yearInReview21?: {
+      // We're in Gen 6 now--Angular
+      battleWins: number
+      raidWins: number
+      eggsLaid: number
+      pokedex: {
+        kanto: number
+        johto: number
+        hoenn: number
+        sinnoh: number
+        unova: number // Note: no kalos
+      }
+      gtsTraded: number
+      berryGrown: number
+      researchCompleted: number
+      currentBadgesLength: number
+    }
   }
 }
 
@@ -272,7 +289,10 @@ export type NotificationType =
   'BATTLE_LEADERBOARD'
 
 export interface Notification {
+  /** Notification title */
   msg: string
+  /** Longer notification body */
+  body: string
   link: string
   timestamp: number
   cat: NotificationType
@@ -791,6 +811,10 @@ export namespace F {
       duplicates: boolean
       holdItem?: ItemId
       badge: PokemonId
+      /** Quantity of existing balls remaining */
+      balls: number
+      /** user.lastLocations as of last throw */
+      lastLocations: LocationId[]
       debug: any
     }
   }

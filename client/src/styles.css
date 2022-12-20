@@ -488,6 +488,14 @@ dialog[open]::backdrop {
   backdrop-filter: blur(2px);
 }
 
+.mat-stepper-horizontal {
+  background: none !important;
+}
+
+.mat-step-header .mat-step-label.mat-step-label-active {
+  color: var(--app-text-color);
+}
+
 @media (max-width: 600px) {
   .mat-card {
     margin:2px;

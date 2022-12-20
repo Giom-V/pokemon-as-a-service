@@ -228,6 +228,22 @@ export namespace Users {
     evolutionCount?: number
     restorationCount?: number
     formChangeCount?: number
+    yearInReview21?: {
+      battleWins: number
+      raidWins: number
+      eggsLaid: number
+      pokedex: {
+        kanto: number
+        johto: number
+        hoenn: number
+        sinnoh: number
+        unova: number
+      }
+      gtsTraded: number
+      berryGrown: number
+      researchCompleted: number
+      currentBadgesLength: number
+    }
   }
 }
 

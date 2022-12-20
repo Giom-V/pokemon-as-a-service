@@ -20,6 +20,7 @@ import {MatTabsModule} from '@angular/material/tabs'
 import {MatSlideToggleModule} from '@angular/material/slide-toggle'
 import {MatPaginatorModule} from '@angular/material/paginator'
 import {MatGridListModule} from '@angular/material/grid-list'
+import {MatStepperModule} from '@angular/material/stepper'
 import {PokedexDialog } from './dialogs/pokedex/pokedex.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -168,6 +169,7 @@ import { RaidCardComponent } from './ui/raid-card/raid-card.component'
     MatSidenavModule,
     MatSlideToggleModule,
     MatSnackBarModule,
+    MatStepperModule,
     MatTabsModule,
     MatToolbarModule,
     ReactiveFormsModule,

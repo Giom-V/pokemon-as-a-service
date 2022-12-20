@@ -42,3 +42,7 @@ mat-select {
 .mat-select-value, .mat-mdc-select-value-text, .mat-select-min-line {
   color: var(--app-text-color) !important;
 }
+
+dialog {
+  max-width: 40em;
+}
