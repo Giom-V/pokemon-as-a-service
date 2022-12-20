@@ -493,58 +493,58 @@ export const Voyages = {
       }]
     }
   }),
-  // FROZEN_FALLS: assert<Voyage>({
-  //   label: 'Frozen Falls',
-  //   description: 'You find yourself at the base of a waterfall in a frozen tundra',
-  //   typePrimary: 'Ice', typeSecondary: ['Water', 'Ground'], scoreStat: 'spAttack',
-  //   buckets: [0, 207, 422, 630],
-  //   items: [
-  //     ['nevermeltice', 'snowball', 'ironchunk', 'swordcap', 'sandradish', 'crunchysalt'],
-  //     ['nevermeltice', 'snowball', 'ironchunk', 'swordcap', 'sandradish', 'crunchysalt'],
-  //     ['nevermeltice', 'snowball', 'ironchunk', 'ironball', 'stardust'],
-  //     ['nevermeltice', 'snowball', 'ironchunk', 'stardust', 'icegem', 'watergem', 'groundgem'],
-  //   ],
-  //   rareitems: [
-  //     ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
-  //     ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
-  //     ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
-  //     ['dawnstone', 'icestone', 'sailfossil', 'jawfossil', 'icicleplate', 'splashplate', 'earthplate'],
-  //   ],
-  //   pokemon: [
-  //     [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Snover, P.Stantler],
-  //     [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Snover, P.Stantler],
-  //     [P.Swinub, P.Jynx, P.Snorunt, P.Piplup, P.Cubchoo, P.Stantler],
-  //     [P.Piloswine, P.Jynx, P.Snorunt, P.Prinplup, P.Cubchoo, P.Stantler],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Frillish],
-  //     'Diamond Dust': [P.Cryogonal],
-  //     Fog: [P.Ralts],
-  //     'Heat Wave': [P.Numel],
-  //     Rain: [P.Spheal],
-  //     Sandstorm: [P.Cubone],
-  //     Snow: [P.Cryogonal],
-  //     Sunny: [P.Lotad],
-  //     Thunderstorm: [P.Shinx],
-  //     Windy: [P.Delibird],
-  //   },
-  //   bosses: [
-  //     [P.Lapras, P.Glaceon, P.Weavile],
-  //     [P.Articuno, P.Regice]
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: requireItem('tm-Waterfall'),
-  //       msg: 'Have a way to teach Pokémon to ascend waterfalls.'
-  //     }, {
-  //       completed: requireMove('Waterfall', 1),
-  //       msg: 'Have a Pokémon who can ascend waterfalls.'
-  //     }, {
-  //       completed: requirePotw(P.Regice),
-  //       msg: 'Catch a Pokémon who is the titan of ice.'
-  //     }]
-  //   }
-  // }),
+  FROZEN_FALLS: assert<Voyage>({
+    label: 'Frozen Falls',
+    description: 'You find yourself at the base of a waterfall in a frozen tundra',
+    typePrimary: 'Ice', typeSecondary: ['Water', 'Ground'], scoreStat: 'spAttack',
+    buckets: [0, 207, 422, 630],
+    items: [
+      ['nevermeltice', 'snowball', 'ironchunk', 'swordcap', 'sandradish', 'crunchysalt'],
+      ['nevermeltice', 'snowball', 'ironchunk', 'swordcap', 'sandradish', 'crunchysalt'],
+      ['nevermeltice', 'snowball', 'ironchunk', 'ironball', 'stardust'],
+      ['nevermeltice', 'snowball', 'ironchunk', 'stardust', 'icegem', 'watergem', 'groundgem'],
+    ],
+    rareitems: [
+      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
+      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
+      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
+      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil', 'icicleplate', 'splashplate', 'earthplate'],
+    ],
+    pokemon: [
+      [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Snover, P.Stantler],
+      [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Snover, P.Stantler],
+      [P.Swinub, P.Jynx, P.Snorunt, P.Piplup, P.Cubchoo, P.Stantler],
+      [P.Piloswine, P.Jynx, P.Snorunt, P.Prinplup, P.Cubchoo, P.Stantler],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Frillish],
+      'Diamond Dust': [P.Cryogonal],
+      Fog: [P.Ralts],
+      'Heat Wave': [P.Numel],
+      Rain: [P.Spheal],
+      Sandstorm: [P.Cubone],
+      Snow: [P.Cryogonal],
+      Sunny: [P.Lotad],
+      Thunderstorm: [P.Shinx],
+      Windy: [P.Delibird],
+    },
+    bosses: [
+      [P.Lapras, P.Glaceon, P.Weavile],
+      [P.Articuno, P.Regice]
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tm-Waterfall'),
+        msg: 'Have a way to teach Pokémon to ascend waterfalls.'
+      }, {
+        completed: requireMove('Waterfall', 1),
+        msg: 'Have a Pokémon who can ascend waterfalls.'
+      }, {
+        completed: requirePotw(P.Regice),
+        msg: 'Catch a Pokémon who is the titan of ice.'
+      }]
+    }
+  }),
   UNDERWATER_TRENCH: assert<Voyage>({
     label: 'Underwater Trench',
     description: 'You find yourself at the deepest part of the ocean.',
@@ -815,6 +815,7 @@ export const Voyages = {
   // Beach/Coastline?
   // Farm?
   // Coral Reef?
+  // Someting with Kubfu?
 }
 
 export type VoyageId = keyof typeof Voyages
