@@ -113,6 +113,7 @@ async function syncBadgesToSheet(auth) {
       }
       // doc.data() is never undefined for query doc snapshots
       const {ldap, pokedex, settings, pokemon} = doc.data() as Users.Doc
+      if (!pokemon) return // Player has no Pokemon!
       const badges = Object.entries(pokemon)
         .filter(([key, c]) => c > 0)
         .map(([key, _]) => key) as PokemonId[]
