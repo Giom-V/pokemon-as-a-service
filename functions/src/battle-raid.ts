@@ -685,7 +685,8 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     const bossDb = Pkmn.get(raid.boss)!
     const cTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'common')
     const uTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'uncommon')
-    prizesArr.push(...cTypePrizes, ...cTypePrizes, ...uTypePrizes)
+    const rTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'rare')
+    prizesArr.push(...cTypePrizes, ...cTypePrizes, ...uTypePrizes, ...rTypePrizes)
     const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
     if (bossPrizes[simpleBoss] !== undefined) {
       const bprizes = (bossPrizes[simpleBoss]!)

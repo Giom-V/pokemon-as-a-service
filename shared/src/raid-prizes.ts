@@ -1,6 +1,7 @@
-import { ItemId } from './items-list';
+import { ItemId, ITEMS } from './items-list';
 import { Type } from './pokemon/types';
 import * as Prizes from './prizes'
+import { MoveId, MoveTypeMap } from './type-move-meta';
 
 const commonBerries = [
   ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TYPE_RSE_BERRY
@@ -11,11 +12,11 @@ const uncommonBerries = [
 ]
 
 const tms = [
-  ...Prizes.TMS_ALL
+  // ...Prizes.TMS_ALL
 ]
 
 const trs = [
-  ...Prizes.TRS_ALL
+  // ...Prizes.TRS_ALL
 ]
 
 const commonTreasure = [
@@ -45,6 +46,13 @@ const evos = [
 const bottleCaps: ItemId[] = [
   'bottlecapatk', 'bottlecapdef', 'bottlecaphp', 'bottlecapspa', 'bottlecapspd', 'bottlecapspe',
 ]
+
+const trmsByType = (type: Type, cat: 'tms' | 'trs') => {
+  return Object.entries(ITEMS)
+    .filter(([k, i]) => i.category === cat)
+    .filter(([k, i]) => MoveTypeMap[k.substring(3) as MoveId].type === type)
+    .map(([k, i]) => k) as ItemId[]
+}
 
 const commonMap: Record<Type, ItemId[]> = {
   Bug: ['silverpowder'],
@@ -125,6 +133,14 @@ export const typePrizes = (types: (Type | undefined)[], rarity: 'common' | 'unco
   })()
   pool.push(...(prizesMap[typeA] as unknown as ItemId[]))
   pool.push(...(prizesMap[typeB] as unknown as ItemId[]))
+  if (rarity === 'uncommon') {
+    pool.push(...trmsByType(typeA, 'trs'))
+    pool.push(...trmsByType(typeB, 'trs'))
+  }
+  if (rarity === 'rare') {
+    pool.push(...trmsByType(typeA, 'tms'))
+    pool.push(...trmsByType(typeB, 'tms'))
+  }
   return pool
 }
 
@@ -189,7 +205,7 @@ export const potentialPrizes: RaidPrizes[] = [
   /* 10-Star (Legendary) */
   [
     [...commonBerries, ...uncommonTreasure],
-    [...uncommonBerries, ...rareTreasure, ...trs, ...evos, ...Prizes.TYPE_GEMS],
+    [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
     [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES],
   ],
 ]
