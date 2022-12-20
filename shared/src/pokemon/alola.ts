@@ -104,7 +104,7 @@ export const alolaBuilder = {
     species: 'Meowth', type1: 'Dark',
     tiers: ['Tiny Cup'/*, 'Ultra Cup' */], shiny: 'FALSE', weight: 4.2,
     eggBase: 'potw-052-alolan', eggGroup: ['Field'], eggCycles: 20,
-    levelTo: 'potw-053-alolan',
+    evolveTo: ['potw-053-alolan'],
     pokedex: `This Pokémon was not originally found in Alola. Human actions caused a surge in their numbers, and they went feral. They’re prideful and crafty.`,
     hp: 40, attack: 35, defense: 35, spAttack: 50, spDefense: 40, speed: 90,
     move: ['Feint Attack'],

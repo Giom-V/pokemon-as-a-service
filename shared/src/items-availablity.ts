@@ -44,7 +44,7 @@ const friendshipList: BadgeId[] = [
   B2.Potw(P.Golbat), B2.Potw(P.Chansey), B2.Potw(P.Eevee), B2.Potw(P.Pichu),
   B2.Potw(P.Cleffa), B2.Potw(P.Igglybuff), B2.Potw(P.Togepi), B2.Potw(P.Azurill),
   B2.Potw(P.Budew), B2.Potw(P.Chingling), B2.Potw(P.Munchlax), B2.Potw(P.Buneary),
-  B2.Potw(P.Riolu), B2.Potw(P.Woobat), B2.Potw(P.Swadloon),
+  B2.Potw(P.Riolu), B2.Potw(P.Woobat), B2.Potw(P.Swadloon), B2.Potw(P.Meowth, {form: 'alolan'})
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -127,6 +127,18 @@ const friendshipPokemon: EvolutionMap = {
   },
   [B2.Potw(P.Swadloon)]: {
     badge: B2.Potw(P.Leavanny),
+  },
+  [B2.Potw(P.Meowth, {form: 'alolan'})]: (hours) => {
+    if (hours < 6 || hours > 18) {
+      return {
+        badge: B2.Potw(P.Persian, {form: 'alolan'}),
+      }
+    } else {
+      return {
+        badge: B2.Potw(P.Meowth, {form: 'alolan'}),
+        noop: true,
+      }
+    }
   },
 }
 
