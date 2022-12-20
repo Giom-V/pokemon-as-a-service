@@ -1042,13 +1042,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 10 && // November (10)
-    legendaryDate.getUTCDate() <= 2 // November 2nd
+  return legendaryDate.getUTCMonth() === 11 && // December (11)
+    legendaryDate.getUTCDate() <= 21 // December 21st
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyHoopa',
   badge: 'potw-720-unbound-shiny',
   boss: Potw(P.Hoopa, {shiny: true, var: 1, form: 'unbound'}),
@@ -1294,7 +1294,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Win 2500 battles.',
     count: 2500,
     sprite: 'champion5', // Alder
-  }, {
+  },/* {
     description: 'Win 5000 battles.',
     count: 5000,
     sprite: 'champion6', // Diantha
@@ -1306,7 +1306,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Win 25,000 battles.',
     count: 25000,
     sprite: 'champion8', // Leon
-  }]
+  }*/]
 }, {
   badge: 'raid-champ',
   title: 'Raid Champ',
@@ -1551,7 +1551,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   }, {
     description: 'Complete 1000 research tasks.',
     count: 1000,
-    sprite: 'oak4',
+    sprite: 'rowan4',
   }, {
     description: 'Complete 2500 research tasks.',
     count: 2500,

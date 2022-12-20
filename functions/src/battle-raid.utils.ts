@@ -353,8 +353,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[6],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 28.5
-      opponent.currentHp *= 28.5
+      opponent.totalHp *= 22
+      opponent.currentHp *= 22
       opponent.attack *= 4
       opponent.spAttack *= 4
       opponent.defense *= 6.75
@@ -366,11 +366,18 @@ export const raidBattleSettings: RaidBattleSetting[] = [
         // Be more aggressive
         return 5
       }
-      return 5
+      return 4
     },
     moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
+      }
+      // FIXME: Hard-coded behaviors for Hoopa only
+      if (turn === 1 && inTurn === 0) {
+        return {...Movepool['Raid Thief']}
+      }
+      if (turn === 6 && inTurn === 0) {
+        return {...Movepool['Raid Mind Read']}
       }
       if (inTurn > 1) {
         // Use a random support move
