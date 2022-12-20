@@ -224,6 +224,8 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
         if (this.shouldRefreshUser) {
           this.firebase.refreshUser()
         }
+        this.user.items[this.selected] = res.data.balls
+        this.user.lastLocations = res.data.lastLocations
       } catch (e: any) {
         this.snackbar.open(e.message, '', { duration: 5000 })
       } finally {

@@ -135,7 +135,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokémon ${pokeball} is invalid`);
   }
-  const {selectedPokemon, badge, holdItem, availablePokemon} = await db.runTransaction(async (transaction) => {
+  const txnRes = await db.runTransaction(async (transaction) => {
     const ref = db.collection('users').doc(userId)
     const doc = await transaction.get<Users.Doc>(ref)
     if (!doc.exists) {
@@ -403,12 +403,14 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         encounter,
         availablePokemon,
         pokemon: user.pokemon,
+        balls: items[pokeball],
+        lastLocations: user.lastLocations,
       }
     } catch (e) {
       throw new functions.https.HttpsError('failed-precondition', `Cannot use ${pokeball}: ${e}`)
     }
   })
-  
+  const {selectedPokemon, badge, holdItem, availablePokemon, balls, lastLocations} = txnRes
   const url = Sprite.pkmn(selectedPokemon)
   const details = await Utils.getPokemonDetails(selectedPokemon)
   let html = `<img src="${url}" /><br>
@@ -433,6 +435,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
 
   return {
     html, pokedex, selectedPokemon, duplicates, holdItem, badge: badge.toString(),
+    balls, lastLocations,
     debug: {
       availablePokemon,
     }
