@@ -182,9 +182,13 @@ export interface Move {
    */
   onBeforeMove?: (input: MoveInput) => Log
   /**
-   * Logic to run after the move successfully is used.
+   * Logic to run after the move successfully is used for every target.
    */
   onAfterMove?: (input: MoveInput) => Log
+  /**
+   * Logic that runs once after the move successfully is used for the fa.
+   */
+  onAfterMoveOnce?: (input: MoveInput) => Log
   /**
    * Logic to run if the move misses the target.
    */

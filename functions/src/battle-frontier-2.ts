@@ -286,6 +286,7 @@ export function attack(params: AttackParams): Log {
       move.power /= targetList.length
       move.power *= (targetList.length > 1 ? 1.2 : 1)
     }
+    let onAfterMoveOnce = true
     targetList.forEach((target) => {
       if (!target) return // This target is undefined
       // Setup the target
@@ -370,6 +371,10 @@ export function attack(params: AttackParams): Log {
       moveInput.damage = adjustedDmg
   
       // Will this be a problem for certain ally moves?
+      if (onAfterMoveOnce) {
+        log.push(move.onAfterMoveOnce?.(moveInput))
+        onAfterMoveOnce = false
+      }
       log.push(move.onAfterMove?.(moveInput))
       // Will this be a problem for certain ally moves?
       if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
@@ -1745,8 +1750,8 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
         ]
         sendNotification(user, {
           category: 'BATTLE_LEADERBOARD',
-          title: `You are in this week's battle leaderboard! You win ${labels[0]} and ${labels[1]}.`,
-          body: 'Thanks for participating.',
+          title: `You're in this week's battle leaderboard!`,
+          body: `Thanks for participating. You win ${labels[0]} and ${labels[1]}.`,
           link: '',
           icon: 'images/sprites/items/potw-item-tm-Normal.png',
         })

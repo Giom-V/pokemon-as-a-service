@@ -374,7 +374,7 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string
 }
 
 const multiTurnOnBeforeMove = (inp: MoveInput, status: ConditionId, startMsg: string, endMsg: string): Log => {
-  const {caster, target, move} = inp
+  const {caster, target, move, field, targetPrefix} = inp
   const condition = getCondition(caster, status)
   const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
   const log = new Log()
@@ -391,6 +391,9 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: ConditionId, startMsg: st
     log.add(`${caster.species} powered up with the Power Herb`)
     caster.heldItemConsumed = true
     caster.heldItemTotallyConsumed = true
+  }
+  if (move['canonicaltarget']) {
+    field.sides[targetPrefix].target = move['canonicaltarget']
   }
   removeCondition(caster, status) // Reset
   log.add(`${caster.species} ${endMsg}`)
@@ -3118,13 +3121,20 @@ export const Movepool: Movepool = {
     aoe: 'Everyone', zMoveFx: 'DefBuff1',
     flavor: 'A mysterious power boosts the defense of all Grass-types on the field.',
     onBeforeMove: noop,
+    onAfterMoveOnce: (inp) => {
+      const {caster} = inp
+      if (caster.type1 === 'Grass' || caster.type2 === 'Grass') {
+        return BUFF_STAT(caster, inp, 'defense', 1)
+      }
+      return new Log()
+    },
     onAfterMove: (inp) => {
       const {target} = inp
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         return BUFF_STAT(target, inp, 'defense', 1)
       }
       return new Log()
-    }
+    },
   },
   'Fly': {
     name: 'Fly',
@@ -3445,6 +3455,7 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 2))
       log.push(BUFF_STAT(inp.caster, inp, 'spDefense', 2))
       log.push(BUFF_STAT(inp.caster, inp, 'speed', 2))
+      removeCondition(inp.caster, 'Geomancying')
       return log
     }
   },
@@ -6918,18 +6929,22 @@ export const Movepool: Movepool = {
     flavor: 'The user tills the soil on the battlefield. Attacks raise for all Grass-types.',
     aoe: 'Everyone', zMoveFx: 'AtkBuff1',
     onBeforeMove: noop,
-    onAfterMove: (inp) => { 
+    onAfterMoveOnce: (inp) => {
       const log = new Log().add(`${inp.caster.species} tilled the field.`)
       if (inp.caster.type1 === 'Grass' || inp.caster.type2 === 'Grass') {
         log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
         log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 1))
       }
+      return log
+    },
+    onAfterMove: (inp) => {
+      const log = new Log()
       if (inp.target.type1 === 'Grass' || inp.target.type2 === 'Grass') {
         log.push(BUFF_STAT(inp.target, inp, 'attack', 1))
         log.push(BUFF_STAT(inp.target, inp, 'spAttack', 1))
       }
       return log
-    }
+    },
   },
   'Sacred Fire': {
     name: 'Sacred Fire',
@@ -9112,7 +9127,6 @@ export const Movepool: Movepool = {
       }
       return new Log()
     },
-    onAfterMove: nop
   },
   'Whirlpool': {
     name: 'Whirlpool', type: 'Water',
