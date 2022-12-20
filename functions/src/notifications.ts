@@ -22,6 +22,7 @@ export function sendNotification(user: Users.Doc, details: Notification) {
   }
   const dbNotification: S.Notification = {
     msg: details.title,
+    body: details.body,
     link: details.link,
     timestamp: Date.now(),
     cat: details.category,
