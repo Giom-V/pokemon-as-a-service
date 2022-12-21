@@ -7,13 +7,14 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Farfetch'd¹, Farfetch'd², Farfetch'd³, Farfetch'd⁴, Ducklett², Ducklett⁴, Ducklett¹ (Send: Swanna², Farfetch'd⁴, Swanna⁴, Farfetch'd³, Farfetch'd¹, Farfetch'd²)
-
+// Pansage¹, Pansage², Pansage³, Pansage⁴, Pansear¹, Pansear⁴, Pansear³
+// (Send: Simisear¹, Pansear³, Simisage³, Pansear⁴, Simisage⁴, Pansage⁴, Simisear⁴, Simisage¹, Pansage³,
+// Pansear¹, Pansage¹, Simisear³, Simisage², Pansage²)?
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Archen,
+  P.Pansage, P.Pansear
 ]
 
 /**
@@ -21,14 +22,20 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Archen, {var: 1}),
-  Potw(P.Archen, {var: 2}),
-  Potw(P.Archen, {var: 3}),
-  Potw(P.Archen, {var: 4}),
-  Potw(P.Archeops, {var: 1}),
-  Potw(P.Archeops, {var: 2}),
-  Potw(P.Archeops, {var: 3}),
-  Potw(P.Archeops, {var: 4}),
+  Potw(P.Pansage, {var: 1}),
+  Potw(P.Pansage, {var: 2}),
+  Potw(P.Pansage, {var: 3}),
+  Potw(P.Pansage, {var: 4}),
+  Potw(P.Simisage, {var: 1}),
+  Potw(P.Simisage, {var: 2}),
+  Potw(P.Simisage, {var: 3}),
+  Potw(P.Simisage, {var: 4}),
+  Potw(P.Pansear, {var: 1}),
+  Potw(P.Pansear, {var: 3}),
+  Potw(P.Pansear, {var: 4}),
+  Potw(P.Simisear, {var: 1}),
+  Potw(P.Simisear, {var: 3}),
+  Potw(P.Simisear, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -275,4 +282,12 @@ export const history: BadgeId[] = [
   Potw(P.Farfetchd, {var: 4}),
   Potw(P.Swanna, {var: 2}),
   Potw(P.Swanna, {var: 4}),
+  Potw(P.Archen, {var: 1}),
+  Potw(P.Archen, {var: 2}),
+  Potw(P.Archen, {var: 3}),
+  Potw(P.Archen, {var: 4}),
+  Potw(P.Archeops, {var: 1}),
+  Potw(P.Archeops, {var: 2}),
+  Potw(P.Archeops, {var: 3}),
+  Potw(P.Archeops, {var: 4}),
 ]
