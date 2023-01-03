@@ -768,7 +768,7 @@ function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
   const active = (() => {
     const activeZCrystals: ItemId[] = [
       'zfirium', 'zgrassium', 'zwaterium', 'zflyinium', 'znormalium',
-      'zbuginium', 'zrockium',
+      'zbuginium', 'zrockium', 'zpoisonium', 'zgroundium',
     ]
     return activeZCrystals.includes(item)
   })()
