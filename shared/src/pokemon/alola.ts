@@ -10,7 +10,9 @@ export const alolaBuilder = {
     hp: 30, attack: 56, defense: 35, spAttack: 25, spDefense: 35, speed: 72,
     move: ['Bite', 'Quick Attack'],
     moveTMs: [],
-    // novelMoves: [],
+    novelMoves: [[],
+      ['Assurance', 'Reversal', 'Focus Energy'],
+    ],
   }),
   'potw-020-alolan': ensurePkmnBuilder({
     species: 'Raticate', type1: 'Dark', type2: 'Normal',
@@ -20,7 +22,9 @@ export const alolaBuilder = {
     hp: 75, attack: 71, defense: 80, spAttack: 40, spDefense: 80, speed: 77,
     move: ['Crunch', 'Double-Edge'],
     moveTMs: [],
-    // novelMoves: [],
+    novelMoves: [[],
+      ['Revenge', 'Focus Energy'],
+    ],
   }),
   'potw-026-alolan': ensurePkmnBuilder({
     species: 'Raichu', type1: 'Electric', type2: 'Psychic',

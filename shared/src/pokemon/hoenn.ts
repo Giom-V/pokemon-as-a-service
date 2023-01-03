@@ -3303,6 +3303,7 @@ export const hoennBuilder = {
       ['Zen Headbutt'],
       ['Flamethrower'],
       ['Outrage', 'Rock Slide', 'Dragon Dance'],
+      ['Heat Wave', 'Defog'],
     ],
     shiny: 'WILD', weight: 42.1,
   }),
@@ -3327,6 +3328,7 @@ export const hoennBuilder = {
       ['Zen Headbutt'],
       ['Flamethrower'],
       ['Outrage', 'Rock Slide', 'Dragon Dance'],
+      ['Heat Wave', 'Defog'],
     ],
     shiny: 'WILD', weight: 110.5,
   }),
@@ -3353,6 +3355,7 @@ export const hoennBuilder = {
       ['Iron Tail'],
       ['Flamethrower'],
       ['Draco Meteor', 'Zen Headbutt', 'Dragon Dance'],
+      ['Heat Wave', 'Roost'],
     ],
     shiny: 'WILD', weight: 102.6,
     mega: {

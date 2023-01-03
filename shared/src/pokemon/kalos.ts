@@ -1636,7 +1636,8 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Leech Life', 'Tailwind'],
-      ['Wing Attack', 'Flamethrower', 'Laser Focus']
+      ['Wing Attack', 'Flamethrower', 'Laser Focus'],
+      ['Heat Wave', 'Screech'],
     ],
   }),
   'potw-715': ensurePkmnBuilder({
@@ -1658,6 +1659,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Air Slash', 'Dragon Pulse', 'Water Pulse', 'Tailwind'],
       ['Air Cutter', 'Flamethrower', 'Laser Focus'],
+      ['Heat Wave', 'Outrage', 'Screech'],
       // [],
       // ['Boomburst', 'Moonlight']
     ],
