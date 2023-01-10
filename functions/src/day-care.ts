@@ -15,7 +15,7 @@ import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
 import { Ditto } from '../../shared/src/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
-import { Mantine, Pangoro } from '../../shared/src/type-pokemon';
+import * as I from '../../shared/src/type-pokemon-ids';
 import { getLocation } from './location';
 
 const db = admin.firestore()
@@ -239,7 +239,11 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       useItemOutput: {
         changeType: 'EVO',
         consumedItem: false,
-        output: Mantine,
+        output: (() => {
+          const baby = new Badge(father.toString())
+          baby.id = I.Mantine
+          return baby.toString()
+        })(),
       },
       debug: {},
       item,
@@ -252,7 +256,11 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       useItemOutput: {
         changeType: 'EVO',
         consumedItem: false,
-        output: Pangoro,
+        output: (() => {
+          const baby = new Badge(father.toString())
+          baby.id = I.Pangoro
+          return baby.toString()
+        })(),
       },
       debug: {},
       item: motherItem,
@@ -267,7 +275,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       if (!evo.useItemOutput) continue // No evo
       console.log(`Evolution ${evo.parent.toString()} -> ${evo.useItemOutput.output}`)
       removePokemon(user as DB.Users.Doc, evo.parent)
-      const evolver = Badge.fromLegacy(evo.useItemOutput.output)
+      const evolver = new Badge(evo.useItemOutput.output)
       evo.parent.id = evolver.id
       if (evolver.personality.form) {
         // Mainly only useful for Vivillon
@@ -276,7 +284,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
       addPokemon(user as DB.Users.Doc, evo.parent)
       evo.useItemOutput.others?.forEach(badge => {
         console.log(`-- Also add ${badge}`)
-        addPokemon(user as DB.Users.Doc, Badge.fromLegacy(badge))
+        addPokemon(user as DB.Users.Doc, new Badge(badge))
       })
 
       if (user.evolutionCount) {
@@ -306,9 +314,9 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     const p: PokemonId[] = []
     for (const evo of evolutions) {
       if (evo.useItemOutput) {
-        p.push(Badge.fromLegacy(evo.useItemOutput.output).toString())
+        p.push(new Badge(evo.useItemOutput.output).toString())
         evo.useItemOutput.others?.forEach(badge => {
-          p.push(Badge.fromLegacy(badge).toString())
+          p.push(new Badge(badge).toString())
         })
       } else {
         p.push(evo.parent.toString())
