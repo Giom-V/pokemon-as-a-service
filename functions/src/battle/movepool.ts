@@ -110,8 +110,8 @@ const ZMoveEffects = {
   AccBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'accuracy', 1)),
   EvaBuff1: assert<ZMoveFx>((inp) => BUFF_STAT(inp.caster, inp, 'evasiveness', 1)),
   BuffAll1: assert<ZMoveFx>((inp) => BUFF_ALL(inp, 1, 1)),
-  CriticalHit: assert<ZMoveFx>((inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap['Focused'],
-    `${inp.caster.species} became focused.`)),
+  CriticalHit: assert<ZMoveFx>((inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap['Energized'],
+    `${inp.caster.species} became intensely focused.`)),
   ResetStat: assert<ZMoveFx>((inp) => {
     inp.caster.statBuffs = {
       accuracy: Math.max(inp.caster.statBuffs.accuracy, 0),
@@ -121,6 +121,7 @@ const ZMoveEffects = {
       spAttack: Math.max(inp.caster.statBuffs.spAttack, 0),
       spDefense: Math.max(inp.caster.statBuffs.spDefense, 0),
       speed: Math.max(inp.caster.statBuffs.speed, 0),
+      criticalHit: inp.caster.statBuffs.criticalHit,
     }
     return new Log().add(`${inp.caster.species} reset their stat drops`)
   }),
@@ -3188,9 +3189,8 @@ export const Movepool: Movepool = {
     flavor: 'The user takes a moment to focus. Their next hits might be more critical.',
     aoe: 'Self', zMoveFx: 'AccBuff1',
     onBeforeMove: noop,
-    onAfterMove: ({caster}) => {
-      return APPLY_TEMP_STATUS(caster, ConditionMap.Energized,
-        `${caster.species} is getting pumped up.`)
+    onAfterMove: (inp) => {
+      return BUFF_STAT(inp.caster, inp, 'criticalHit', 1)
     }
   },
   'Focus Punch': {
@@ -3214,7 +3214,7 @@ export const Movepool: Movepool = {
   },
   'Follow Me': {
     name: 'Follow Me', type: 'Normal',
-    accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Self',
+    accuracy: Infinity, power: 0, criticalHit: 0, aoe: 'Self', priority: 2,
     attackKey: 'attack', defenseKey: 'defense',
     flavor: 'Makes self the center of attention with a distracting motion.',
     onAfterMove: ({caster, prefix, field}) => {
@@ -5183,7 +5183,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ice',
     flavor: 'The user covers the entire field in a mist. Stat drops become impossible.',
-    aoe: 'Everyone', zMoveFx: 'Heal',
+    aoe: 'Self', zMoveFx: 'Heal',
     onAfterMove: ({field, prefix}) => {
       const log = new Log()
       field.sides[prefix].mist = 5

@@ -37,7 +37,11 @@ class CriticalHit extends Log {
 }
 // https://bulbapedia.bulbagarden.net/wiki/Critical_hit
 export const criticalHit = (caster: Pokemon, move: Move): CriticalHit => {
-  const chance = 0.1 * move.criticalHit * (getCondition(caster, 'Raid') ? 2 : 1)
+  const probabilityByStage = [0, 0.0417, 0.125, 0.50, 1, 1]
+  const raidLuck = getCondition(caster, 'Raid') ? 2 : 1
+  const critStage = move.criticalHit + caster.statBuffs.criticalHit + raidLuck
+  const clamp = Math.min(Math.max(critStage, 0), 5)
+  const chance = probabilityByStage[clamp]
   const log = new CriticalHit()
   log.crit = Math.random() < chance
   log.chance = chance
@@ -60,7 +64,7 @@ export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
   if (mult > 1) {
     return log.add(`It's super effective!`)
   } else if (mult === 0) {
-    return log.add('It had no effect...')
+    return log.add(`It had no effect on ${target.species}...`)
   } else if (mult < 1) {
     return log.add(`It's not very effective...`)
   }
@@ -266,6 +270,7 @@ export function attack(params: AttackParams): Log {
     // Get an ally at random
     const ally = (() => {
       if (params.casters.length === 1) return caster
+      // eslint-disable-next-line no-constant-condition
       while (true) {
         const ally = randomItem(params.casters)
         if (ally !== caster) return ally
@@ -327,6 +332,14 @@ export function attack(params: AttackParams): Log {
       const {mult} = multLog
       if (!mult) return // No effect. Exit now.
 
+      const defenseKey = (() => {
+        if (field.wonderRoom) {
+          if (move.defenseKey === 'defense') return 'spDefense'
+          return 'defense'
+        }
+        return move.defenseKey
+      })()
+
       // Apply damage
       // Critical Hit calculator
       const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
@@ -336,15 +349,9 @@ export function attack(params: AttackParams): Log {
         } else {
           log.add('A critical hit!')
         }
-        move.power *= 1.5
+        // Ignore positive defense stat boosts
+        move.power *= 1.5 * Math.max(statBuff(target.statBuffs[defenseKey]), 0)
       }
-      const defenseKey = (() => {
-        if (field.wonderRoom) {
-          if (move.defenseKey === 'defense') return 'spDefense'
-          return 'defense'
-        }
-        return move.defenseKey
-      })()
       const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
       const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
       const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
@@ -577,23 +584,45 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
       console.debug(`${secondaryMoves[0].name} - ${caster.species} - OK`)
       // Use once every 3 turns in a second slot
       const supportMove = {...randomItem(secondaryMoves)} as Move
-      if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
-        return supportMove
+      if (!supportMove.recovery && turnCount === 0) { // Don't use recovery move on first turn.
+        if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
+          return supportMove
+        }
+        if (supportMove.name === 'Hail' && field.weather.name !== 'Hail') {
+          return supportMove
+        }
+        if (supportMove.name === 'Sandstorm' && field.weather.name !== 'Sandstorm') {
+          return supportMove
+        }
+        if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
+          return supportMove
+        }
+        if (supportMove.name !== 'Rain Dance' &&
+            supportMove.name !== 'Hail' &&
+            supportMove.name !== 'Sandstorm' &&
+            supportMove.name !== 'Sunny Day') {
+              return supportMove
+        }
       }
-      if (supportMove.name === 'Hail' && field.weather.name !== 'Hail') {
-        return supportMove
-      }
-      if (supportMove.name === 'Sandstorm' && field.weather.name !== 'Sandstorm') {
-        return supportMove
-      }
-      if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
-        return supportMove
-      }
-      if (supportMove.name !== 'Rain Dance' &&
-          supportMove.name !== 'Hail' &&
-          supportMove.name !== 'Sandstorm' &&
-          supportMove.name !== 'Sunny Day') {
-            return supportMove
+      if (turnCount > 0) { // Can use recovery move on non-first turn.
+        if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
+          return supportMove
+        }
+        if (supportMove.name === 'Hail' && field.weather.name !== 'Hail') {
+          return supportMove
+        }
+        if (supportMove.name === 'Sandstorm' && field.weather.name !== 'Sandstorm') {
+          return supportMove
+        }
+        if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
+          return supportMove
+        }
+        if (supportMove.name !== 'Rain Dance' &&
+            supportMove.name !== 'Hail' &&
+            supportMove.name !== 'Sandstorm' &&
+            supportMove.name !== 'Sunny Day') {
+              return supportMove
+        }
       }
     }
 
@@ -1043,7 +1072,7 @@ export function execute(
   for (const pkmn of players) {
     if (pkmn.ability) {
       for (const oppo of opponents) {
-        log.push!(pkmn.ability.onBattleStart?.(pkmn, oppo)!)
+        log.push!(pkmn.ability.onBattleStart?.(pkmn, oppo))
       }
     }
     if (pkmn.heldItem) {
@@ -1054,7 +1083,7 @@ export function execute(
   for (const pkmn of opponents) {
     if (pkmn.ability) {
       for (const oppo of players) {
-        log.push!(pkmn.ability.onBattleStart?.(pkmn, oppo)!)
+        log.push!(pkmn.ability.onBattleStart?.(pkmn, oppo))
       }
     }
     if (pkmn.heldItem) {
@@ -1185,7 +1214,7 @@ async function matchup(
       moves: {lastMove: undefined},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-        accuracy: 0, evasiveness: 0,
+        accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
     }
     return pkmn
@@ -1206,7 +1235,7 @@ async function matchup(
       moves: {lastMove: undefined},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-        accuracy: 0, evasiveness: 0,
+        accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
     }
     return pkmn

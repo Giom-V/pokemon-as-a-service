@@ -130,7 +130,7 @@ function pinchBerry(stat: Stat, berry: string) {
 }
 
 function removeStatus(msg: string) {
-  return (caster: Pokemon) => {
+  return ({caster}) => {
     const log = new Log()
     if (caster.currentHp <= 0) return log
     if (caster.heldItemConsumed) return log
@@ -414,7 +414,7 @@ export const Inventory: Inventory = {
     },
   },
   rowap: {
-    onTargetMove: (caster, target, move) => {
+    onAfterTargetMove: ({caster, target, move}) => {
       const log = new Log()
       if (move.attackKey === 'spAttack') {
         log.add(`${target.species}'s Rowap Berry activated`)
@@ -431,20 +431,20 @@ export const Inventory: Inventory = {
     },
   },
   lansat: {
-    onTurnEnd: (caster: Pokemon, consumed) => {
+    onAfterTargetMove: (inp, consumed) => {
       // Boost crit-hit in pinch
-      if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
-        APPLY_TEMP_STATUS(caster, ConditionMap.Energized)
-        caster.heldItemConsumed = true
-        caster.heldItemTotallyConsumed = true
+      if (inp.caster.currentHp / inp.caster.totalHp < 0.25 && !consumed) {
+        BUFF_STAT(inp.caster, inp, 'criticalHit', 1)
+        inp.caster.heldItemConsumed = true
+        inp.caster.heldItemTotallyConsumed = true
         return new Log()
-          .add(`${caster.species}'s became fired up with the Lansat Berry`)
+          .add(`${inp.caster.species}'s became fired up with the Lansat Berry`)
       }
       return new Log()
     },
   },
   starf: {
-    onTurnEnd: (caster: Pokemon, consumed) => {
+    onAfterTargetMove: ({caster}, consumed) => {
       // Boost random stat in pinch
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
         const stat = randomItem(['attack', 'defense', 'spAttack', 'spDefense', 'speed'])
@@ -472,7 +472,7 @@ export const Inventory: Inventory = {
     },
   },
   micle: {
-    onTurnEnd: (caster: Pokemon, consumed) => {
+    onAfterTargetMove: ({caster}, consumed) => {
       // Replicate Starf Berry, as Accuracy does not exist
       // Boost random stat in pinch
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
@@ -487,7 +487,7 @@ export const Inventory: Inventory = {
     },
   },
   cutsap: {
-    onTurnEnd: (caster: Pokemon, consumed) => {
+    onAfterTargetMove: ({caster}, consumed) => {
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
         APPLY_TEMP_STATUS(caster, ConditionMap.Quick)
         caster.heldItemConsumed = true
@@ -499,7 +499,7 @@ export const Inventory: Inventory = {
     },
   },
   oran: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, 10)
@@ -510,7 +510,7 @@ export const Inventory: Inventory = {
     },
   },
   aspear: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Frozen') {
         caster.heldItemConsumed = true
@@ -523,7 +523,7 @@ export const Inventory: Inventory = {
     },
   },
   rawst: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Burn') {
         caster.heldItemConsumed = true
@@ -537,7 +537,7 @@ export const Inventory: Inventory = {
     },
   },
   chesto: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Asleep') {
         caster.heldItemConsumed = true
@@ -550,10 +550,10 @@ export const Inventory: Inventory = {
     },
   },
   lum: {
-    onTurnEnd: removeStatus('ate a Lum Berry. It recovered.'),
+    onAfterTargetMove: removeStatus('ate a Lum Berry. It recovered.'),
   },
   cheri: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Paralyzed') {
         caster.heldItemConsumed = true
@@ -567,7 +567,7 @@ export const Inventory: Inventory = {
     },
   },
   pecha: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Poison') {
         caster.heldItemConsumed = true
@@ -581,7 +581,7 @@ export const Inventory: Inventory = {
     },
   },
   persim: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       const confusion = getCondition(caster, 'Confusion')
       if (confusion) {
@@ -595,7 +595,7 @@ export const Inventory: Inventory = {
     },
   },
   sitrus: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, caster.totalHp / 4)
@@ -606,7 +606,7 @@ export const Inventory: Inventory = {
     },
   },
   figy: {
-    onTurnEnd: (caster) => {
+    onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, caster.totalHp / 3)
@@ -812,31 +812,31 @@ export const Inventory: Inventory = {
     },
   },
   pewtercrunchies: {
-    onTurnEnd: removeStatus('ate Pewter Crunchies. It recovered.'),
+    onAfterTargetMove: removeStatus('ate Pewter Crunchies. It recovered.'),
   },
   ragecandybar: {
-    onTurnEnd: removeStatus('ate a Rage Candy Bar. It recovered.'),
+    onAfterTargetMove: removeStatus('ate a Rage Candy Bar. It recovered.'),
   },
   lavacookie: {
-    onTurnEnd: removeStatus('ate a Lava Cookie. It recovered.'),
+    onAfterTargetMove: removeStatus('ate a Lava Cookie. It recovered.'),
   },
   jubilifemuffin: {
-    onTurnEnd: removeStatus(`ate a Jubilife Muffin. It recovered.`),
+    onAfterTargetMove: removeStatus(`ate a Jubilife Muffin. It recovered.`),
   },
   oldgateau: {
-    onTurnEnd: removeStatus(`ate an Old Gateau. It recovered.`),
+    onAfterTargetMove: removeStatus(`ate an Old Gateau. It recovered.`),
   },
   casteliacone: {
-    onTurnEnd: removeStatus(`ate a Castelia Cone. It recovered.`),
+    onAfterTargetMove: removeStatus(`ate a Castelia Cone. It recovered.`),
   },
   shaloursable: {
-    onTurnEnd: removeStatus(`ate a Shalour Sable. It recovered.`),
+    onAfterTargetMove: removeStatus(`ate a Shalour Sable. It recovered.`),
   },
   lumiosegalette: {
-    onTurnEnd: removeStatus(`ate a Lumiose Galette. It recovered.`),
+    onAfterTargetMove: removeStatus(`ate a Lumiose Galette. It recovered.`),
   },
   bigmalasada: {
-    onTurnEnd: removeStatus(`ate a Big Malasada. It recovered.`),
+    onAfterTargetMove: removeStatus(`ate a Big Malasada. It recovered.`),
   },
   choiceband: {
     onBattleStart: (caster) => {

@@ -141,6 +141,7 @@ const Enduring = assert<Status>({
   onAfterTargetMove: (inp) => {
     if (inp.target.currentHp <= 0) {
       inp.target.currentHp = 1
+      inp.target.fainted = false
       return new Log().add(`${inp.target.species} held on!`)
     }
     return new Log()

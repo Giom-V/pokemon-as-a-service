@@ -10,9 +10,10 @@ import { calculateNetWorth, hasItem, hasPokemonFuzzy } from "./users.utils"
 import { standardBosses } from "../../shared/src/raid-bosses"
 import { getLocation } from "./location"
 import { toRequirements } from "./users"
-import { PokemonId } from "../../shared/src/pokemon/types"
+import { PokemonId, Type } from "../../shared/src/pokemon/types"
 import { EXPIRY_TIME, raidBattleSettings as sharedSettings, SharedRaidSetting } from "../../shared/src/raid-settings"
 import { get } from "../../shared/src/pokemon"
+import { MoveId } from "../../shared/src/type-move-meta"
 
 // STATES
 export const CREATED = 0
@@ -37,6 +38,32 @@ export interface RaidBattleSetting extends SharedRaidSetting {
    * If true, players must manually claim prizes after raid.
    */
   mandateClaim: boolean
+}
+
+/**
+ * Some raid bosses can select a custom raid move based on their
+ * types. This is like them having Z-Moves.
+ */
+const typedRaidMoves: Record<Type, MoveId> = {
+  Bug: 'Raid Swarm',
+  Normal: 'Raid Normalize',
+  Fighting: 'Raid Sprint',
+  Flying: 'Raid Headwinds',
+  Fire: 'Raid Boil',
+  Poison: 'Raid Haze',
+  Fairy: 'Raid Sparkle',
+  Ghost: 'Raid Shadow',
+  Psychic: 'Raid Mind Read',
+  Dark: 'Raid Thief',
+  Dragon: 'Raid Rebirth',
+  Steel: 'Raid Smelt',
+  Water: 'Raid Rogue Wave',
+  Grass: 'Raid Shroom Burst',
+  Ice: 'Raid Supercool',
+  Electric: 'Raid Voltage Drop',
+  Ground: 'Raid High Ground',
+  Rock: 'Raid Vetrification',
+  Status: 'Raid Heal',
 }
 
 export const raidBattleSettings: RaidBattleSetting[] = [
@@ -321,6 +348,10 @@ export const raidBattleSettings: RaidBattleSetting[] = [
             return {...Movepool['Raid Shield']} 
           } else if (prob < 0.3) {
             return {...Movepool['Raid Heal']}
+          } else if (prob < 0.4) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.45) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
           }
         } else {
           if (prob < 0.1) {
@@ -329,6 +360,10 @@ export const raidBattleSettings: RaidBattleSetting[] = [
             return {...Movepool['Raid Shield']}
           } else if (prob < 0.225) {
             return {...Movepool['Raid Heal']}
+          } else if (prob < 0.325) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.35) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
           }
         }
       }
@@ -372,13 +407,6 @@ export const raidBattleSettings: RaidBattleSetting[] = [
       if (turn % 5 === 0 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
-      // FIXME: Hard-coded behaviors for Hoopa only
-      if (turn === 1 && inTurn === 0) {
-        return {...Movepool['Raid Thief']}
-      }
-      if (turn === 6 && inTurn === 0) {
-        return {...Movepool['Raid Mind Read']}
-      }
       if (inTurn > 1) {
         // Use a random support move
         const prob = Math.random()
@@ -389,6 +417,10 @@ export const raidBattleSettings: RaidBattleSetting[] = [
             return {...Movepool['Raid Shield']} 
           } else if (prob < 0.3) {
             return {...Movepool['Raid Heal']}
+          } else if (prob < 0.4) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.45) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
           }
         } else {
           if (prob < 0.1) {
@@ -397,6 +429,10 @@ export const raidBattleSettings: RaidBattleSetting[] = [
             return {...Movepool['Raid Shield']}
           } else if (prob < 0.225) {
             return {...Movepool['Raid Heal']}
+          } else if (prob < 0.325) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.35) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
           }
         }
       }

@@ -927,7 +927,7 @@ test('Move - Hyper Beam', t => {
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
-  t.truthy(getCondition(magikarp, 'Recharge'))
+  t.truthy(getCondition(magikarp, 'Recharge'), 'Magikarp does not need to recharge')
 
   // Verify that there is a recharge step
   log.push(attack({

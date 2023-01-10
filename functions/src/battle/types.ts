@@ -54,7 +54,7 @@ export const statBuff = (counter: number) => {
   }[counter] || 1
 }
 
-export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed' | 'evasiveness' | 'accuracy'
+export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed' | 'evasiveness' | 'accuracy' | 'criticalHit'
 
 export interface MoveInput {
   /**
