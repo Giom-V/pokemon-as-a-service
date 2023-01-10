@@ -37,6 +37,25 @@ test('Chingling hours', t => {
   t.is(evolution(19, chinglingData).badge, chimechoStr)
 })
 
+test('Alolan Meowth hours', t => {
+  const friendship = ItemAvailability.kelpsy!
+  const meow = Pokemon(P.Meowth, {form: 'alolan'})
+  const meowStr = new Badge(meow).toLegacyString()
+  const meowData = Pkmn.get(meowStr)!
+  const persianStr = new Badge(Pokemon(P.Persian, {form: 'alolan'})).toLegacyString()
+  const evolution = friendship.pokemon[meowStr] as EvolutionEntryFunction
+  t.is(evolution(6, meowData).badge,  persianStr)
+  t.is(evolution(7, meowData).badge,  meowStr)
+  t.is(evolution(17, meowData).badge, meowStr)
+  t.is(evolution(18, meowData).badge, persianStr)
+  t.is(evolution(19, meowData).badge, persianStr)
+
+  // And verify the Kantonian Meowth doesn't evolve.
+  const kMeow = Pokemon(P.Meowth)
+  const kMeowStr = new Badge(kMeow).toLegacyString()
+  t.is(friendship.pokemon[kMeowStr], undefined)
+})
+
 test('Gligar and razor fang', t => {
   const razorfang = ItemAvailability.razorfang!
   const gligarBadge = Pokemon(P.Gligar)
@@ -101,7 +120,7 @@ test('Location evolutions', t => {
     pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Leafeon)).toLegacyString(),
+    output: new Badge(Pokemon(P.Leafeon)).toString(),
     changeType: 'EVO',
   })
 
@@ -112,7 +131,7 @@ test('Location evolutions', t => {
     pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Glaceon)).toLegacyString(),
+    output: new Badge(Pokemon(P.Glaceon)).toString(),
     changeType: 'EVO',
   })
 
@@ -123,7 +142,7 @@ test('Location evolutions', t => {
     pokemon, hours, items,  gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Probopass, {variant: 1})).toLegacyString(),
+    output: new Badge(Pokemon(P.Probopass, {variant: 1})).toString(),
     changeType: 'EVO',
   })
 
@@ -134,7 +153,7 @@ test('Location evolutions', t => {
     pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Magnezone, {shiny: true})).toLegacyString(),
+    output: new Badge(Pokemon(P.Magnezone, {shiny: true})).toString(),
     changeType: 'EVO',
   })
 
@@ -152,7 +171,7 @@ test('Location evolutions', t => {
     pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Glaceon, {shiny: true, variant: 1})).toLegacyString(),
+    output: new Badge(Pokemon(P.Glaceon, {shiny: true, variant: 1})).toString(),
     changeType: 'EVO',
   })
 })
@@ -179,7 +198,7 @@ test('Basic evolutions', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Flareon)).toLegacyString(),
+    output: new Badge(Pokemon(P.Flareon)).toString(),
     changeType: 'EVO',
   })
 
@@ -189,7 +208,7 @@ test('Basic evolutions', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Butterfree)).toLegacyString(),
+    output: new Badge(Pokemon(P.Butterfree)).toString(),
     changeType: 'EVO',
   })
 
@@ -199,7 +218,7 @@ test('Basic evolutions', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Froslass, {gender: 'female'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Froslass, {gender: 'female'})).toString(),
     changeType: 'EVO',
   })
 
@@ -209,7 +228,7 @@ test('Basic evolutions', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Bibarel, {gender: 'female'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Bibarel, {gender: 'female'})).toString(),
     changeType: 'EVO',
   })
 
@@ -218,7 +237,7 @@ test('Basic evolutions', t => {
     item: 'rarecandy',
     location, pokemon, hours, items, gyroZ,
   })
-  const cherrim = Badge.fromLegacy(unformedCherubiToFormedCherrim.output)
+  const cherrim = new Badge(unformedCherubiToFormedCherrim.output)
   t.true(['overcast', 'sunshine'].includes(cherrim.personality.form!),
     `Cherrim has form ${cherrim.personality.form}`)
 
@@ -228,7 +247,7 @@ test('Basic evolutions', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Gallade, {gender: 'male'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Gallade, {gender: 'male'})).toString(),
     changeType: 'EVO',
   })
 })
@@ -254,7 +273,7 @@ test('Form shifts', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
-    output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toString(),
     changeType: 'FORM',
   })
 
@@ -264,7 +283,7 @@ test('Form shifts', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
-    output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toString(),
     changeType: 'FORM',
   })
 
@@ -274,7 +293,7 @@ test('Form shifts', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
-    output: new Badge(Pokemon(P.Castform)).toLegacyString(),
+    output: new Badge(Pokemon(P.Castform)).toString(),
     changeType: 'FORM',
   })
 
@@ -284,7 +303,7 @@ test('Form shifts', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
-    output: new Badge(Pokemon(P.Rotom)).toLegacyString(),
+    output: new Badge(Pokemon(P.Rotom)).toString(),
     changeType: 'FORM',
   })
 
@@ -294,7 +313,17 @@ test('Form shifts', t => {
     location, pokemon, hours, items, gyroZ,
   }), {
     consumedItem: false,
-    output: new Badge(Pokemon(P.Cherrim, {form: 'sunshine', shiny: true, variant: 1})).toLegacyString(),
+    output: new Badge(Pokemon(P.Cherrim, {form: 'sunshine', shiny: true, variant: 1})).toString(),
+    changeType: 'FORM',
+  })
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Cherrim, {form: 'sunshine', variant: 4}),
+    item: 'tr-Defog',
+    location, pokemon, hours, items, gyroZ,
+  }), {
+    consumedItem: false,
+    output: new Badge(Pokemon(P.Cherrim, {form: 'overcast', variant: 4})).toString(),
     changeType: 'FORM',
   })
 })
@@ -320,7 +349,7 @@ test('Functional evolutions', t => {
     location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Lucario)).toLegacyString(),
+    output: new Badge(Pokemon(P.Lucario)).toString(),
     changeType: 'EVO',
   })
 
@@ -340,8 +369,8 @@ test('Functional evolutions', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Ninjask)).toLegacyString(),
-    others: [new Badge(Pokemon(P.Shedinja)).toLegacyString()],
+    output: new Badge(Pokemon(P.Ninjask)).toString(),
+    others: [new Badge(Pokemon(P.Shedinja)).toString()],
     changeType: 'EVO',
   })
 })
@@ -368,7 +397,7 @@ test('Burmy evolution', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Mothim, {gender: 'male'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Mothim, {gender: 'male'})).toString(),
     changeType: 'EVO',
   })
 
@@ -378,7 +407,7 @@ test('Burmy evolution', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Mothim)).toLegacyString(),
+    output: new Badge(Pokemon(P.Mothim)).toString(),
     changeType: 'EVO',
   })
 
@@ -388,7 +417,7 @@ test('Burmy evolution', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Wormadam, {form: 'trash', gender: 'female'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Wormadam, {form: 'trash', gender: 'female'})).toString(),
     changeType: 'EVO',
   })
 
@@ -398,7 +427,7 @@ test('Burmy evolution', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Mothim, {gender:'male'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Mothim, {gender:'male'})).toString(),
     changeType: 'EVO',
   })
 
@@ -408,7 +437,7 @@ test('Burmy evolution', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Mothim, {gender:'male', variant: 1})).toLegacyString(),
+    output: new Badge(Pokemon(P.Mothim, {gender:'male', variant: 1})).toString(),
     changeType: 'EVO',
   })
 })
@@ -430,7 +459,7 @@ test('Combee evo', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Vespiquen, {gender: 'female'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Vespiquen, {gender: 'female'})).toString(),
     changeType: 'EVO',
   })
 
@@ -506,7 +535,7 @@ test('Alolan evos', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Raichu, {})).toLegacyString(),
+    output: new Badge(Pokemon(P.Raichu, {})).toString(),
     changeType: 'EVO',
   })
   // Verify Pikachu + Souvenir = A-Raichu
@@ -516,7 +545,7 @@ test('Alolan evos', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Raichu, {form: 'alolan'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Raichu, {form: 'alolan'})).toString(),
     changeType: 'EVO',
   })
 
@@ -527,7 +556,7 @@ test('Alolan evos', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Ninetales, {})).toLegacyString(),
+    output: new Badge(Pokemon(P.Ninetales, {})).toString(),
     changeType: 'EVO',
   })
 
@@ -538,7 +567,7 @@ test('Alolan evos', t => {
     hours, location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Ninetales, {form: 'alolan'})).toLegacyString(),
+    output: new Badge(Pokemon(P.Ninetales, {form: 'alolan'})).toString(),
     changeType: 'EVO',
   })
 
