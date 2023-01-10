@@ -39,7 +39,7 @@ const MAGIKARP: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -67,7 +67,7 @@ const GOLEM: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -94,7 +94,7 @@ const ELECTRODE: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -121,7 +121,7 @@ const CUBONE: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -148,7 +148,7 @@ const TYRANITAR: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -176,7 +176,7 @@ const TYRANITAR_V1: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -203,7 +203,7 @@ const DRAGONITE: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -231,7 +231,7 @@ const K_RAICHU: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -258,7 +258,7 @@ const A_RAICHU_V1: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -285,7 +285,7 @@ const A_RAICHU_V4: Pokemon = {
   moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-    accuracy: 0, evasiveness: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
 }
@@ -840,12 +840,12 @@ test('Move - Acupressure', t => {
   magikarp.statBuffs = {
     attack: 0, defense: 0,
     spAttack: 0, spDefense: 0,
-    speed: 0, accuracy: 0, evasiveness: 0,
+    speed: 0, accuracy: 0, evasiveness: 0, criticalHit: 0,
   }
   golem.statBuffs = {
     attack: 0, defense: 0,
     spAttack: 0, spDefense: 0,
-    speed: 0, accuracy: 0, evasiveness: 0,
+    speed: 0, accuracy: 0, evasiveness: 0, criticalHit: 0,
   }
   const move = {...Movepool.Acupressure}
 
@@ -877,7 +877,7 @@ test('Move - Howl', t => {
   magikarp.statBuffs = {
     attack: 0, defense: 0,
     spAttack: 0, spDefense: 0,
-    speed: 0, accuracy: 0, evasiveness: 0,
+    speed: 0, accuracy: 0, evasiveness: 0, criticalHit: 0,
   }
   const move = {...Movepool.Howl}
 
@@ -900,7 +900,7 @@ test('Move - Techno Blast', t => {
   magikarp.statBuffs = {
     attack: 0, defense: 0,
     spAttack: 0, spDefense: 0,
-    speed: 0, accuracy: 0, evasiveness: 0,
+    speed: 0, accuracy: 0, evasiveness: 0, criticalHit: 0,
   }
   const move = {...Movepool['Techno Blast']}
 
@@ -918,7 +918,7 @@ test('Move - Hyper Beam', t => {
   magikarp.statBuffs = {
     attack: 0, defense: 0,
     spAttack: 0, spDefense: 0,
-    speed: 0, accuracy: 0, evasiveness: 0,
+    speed: 0, accuracy: 0, evasiveness: 0, criticalHit: 0,
   }
   const move = {...Movepool['Hyper Beam']}
 
@@ -1385,7 +1385,7 @@ test('Support Z-Moves', t => {
   aRaichu1.heldItem = Inventory.zdarkinium
   aRaichu1.heldItem!.onBattleStart!(aRaichu1, aRaichu1, false)
   aRaichu1.statBuffs = {
-    accuracy: 1, evasiveness: 0,
+    accuracy: 1, evasiveness: 0, criticalHit: 0,
     attack: -1, defense: -2,
     spAttack: 0, spDefense: 2,
     speed: 3,
@@ -1403,7 +1403,7 @@ test('Support Z-Moves', t => {
   t.true(log.msg.includes('Your Raichu used Z-Nasty Plot'))
   t.true(log.msg.includes('Raichu reset their stat drops'))
   t.deepEqual(aRaichu1.statBuffs, {
-    accuracy: 1, evasiveness: 0,
+    accuracy: 1, evasiveness: 0, criticalHit: 0,
     attack: 0, defense: 0,
     spAttack: 2, spDefense: 2,
     speed: 3,
