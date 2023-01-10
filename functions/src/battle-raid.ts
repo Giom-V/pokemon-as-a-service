@@ -749,7 +749,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
 }
 
 const raidStartRuntime = {
-  timeoutSeconds: 120,
+  timeoutSeconds: 240,
 } as RuntimeOptions
 export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
@@ -1451,7 +1451,8 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     const notify: Notification = {
       cat: 'RAID_RESET',
       link: `/raids?${doc.id}`,
-      msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid was automatically reset after getting stuck somehow.`,
+      msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid was reset.`,
+      body: 'The raid had gotten stuck somehow. Revisit the page to try running it again.',
       timestamp: Date.now()
     }
     await db.collection('users').doc(raid.host).update({
