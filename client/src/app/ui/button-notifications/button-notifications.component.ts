@@ -56,6 +56,27 @@ export class ButtonNotificationsComponent implements OnInit {
     })
   }
 
+  /**
+   * Computes quick info on when the notification occurred.
+   * @param ts Timestamp of notification
+   * @returns Language-sensitive relative time formatting
+   * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat
+   */
+  timeAgo(ts: number): string {
+    const rtf = new Intl.RelativeTimeFormat('en', { style: 'narrow' });
+    const diff = Math.ceil((ts - Date.now()) / 1000)
+    if (diff >= -60) {
+      return rtf.format(diff, 'second')
+    } 
+    if (diff >= -3600) {
+      return rtf.format(Math.ceil(diff / 60), 'minute')
+    }
+    if (diff >= -86400) {
+      return rtf.format(Math.ceil(diff / 3600), 'hour')
+    }
+    return rtf.format(Math.ceil(diff / 86400), 'day')
+  }
+
   showNotifications() {
     this.dialog.nativeElement.showModal()
     this.ackedNotificationCount = this.notifications.length
@@ -67,7 +88,16 @@ export class ButtonNotificationsComponent implements OnInit {
     this.dialog.nativeElement.close()
   }
 
-  async clear(index?: number) {
+  navigate(link) {
+    window.location.href = link;
+  }
+
+  async clear(item?: Notification) {
+    let index = undefined
+    if (item) {
+      index = this.notifications.findIndex(x => x.body === item.body && x.msg === item.msg)
+      if (index === -1) { return }
+    }
     this.exec = true
     const data = (() => {
       if (index !== undefined) return {index}

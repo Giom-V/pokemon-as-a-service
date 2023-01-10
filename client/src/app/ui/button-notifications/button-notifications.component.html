@@ -18,19 +18,23 @@
     You have no notifications.
   </small>
   <table>
-    <tr *ngFor="let item of notifications; index as i">
-      <td class="notification-icon">
+    <tr *ngFor="let item of notifications.reverse(); index as i">
+      <td class="notification-icon" (click)="navigate(item.link)">
         <img src="{{notificationIcon[item.cat]}}" />
       </td>
-      <td class="notification-msg">
+      <td class="notification-msg" (click)="navigate(item.link)">
         <a href="{{item.link}}">
           {{item.msg}}
         </a>
-        <br *ngIf="item.body">
-        <small *ngIf="item.body"></small>
+        <p *ngIf="item.body">
+          {{item.body}}
+        </p>
+        <p class="timestamp">
+          {{timeAgo(item.timestamp)}}
+        </p>
       </td>
       <td class="notification-close">
-        <button mat-icon-button (click)="clear(i)" [disabled]="exec">
+        <button mat-icon-button (click)="clear(item)" [disabled]="exec">
           <mat-icon>close</mat-icon>
         </button>
       </td>
