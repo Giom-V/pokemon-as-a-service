@@ -36,7 +36,7 @@ export class PageBankComponent implements OnInit {
   badgeNewOld() {
     const orig = this.badge!.nativeElement.value
     const next = new Badge(orig)
-    this.converterText = next.toLegacyString()
+    this.converterText = `${next.toLegacyString()}  (${next.toLabel()})`
   }
 
   badgeParse() {
