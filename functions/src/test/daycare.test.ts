@@ -109,7 +109,7 @@ test('Spinda baby has random form', t => {
   const spindaBadge = new TeamsBadge(spindaUnobtainable)
   t.is(spindaBadge.form, 'form')
   const spindaBaby = new TeamsBadge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
-  t.true([...'abcdefghijkl'].includes(spindaBaby.form))
+  t.true([...'abcdefghijkl'].includes(spindaBaby.form), `Baby Spinda has unexpected form ${spindaBaby.form}`)
 })
 
 test('generateEgg', t => {
@@ -178,7 +178,7 @@ test('Breeding forms that should not carry down', t => {
   const nFurfrou = Potw(P.Furfrou, {})
   const kFurfrou = Potw(P.Furfrou, { form: 'kabuki' })
   const babyFurfrou = new TeamsBadge(generateEgg(nFurfrou, kFurfrou, 'MOTHER-LIKE', {itemConsumed: false}))
-  t.is(babyFurfrou.form, undefined)
+  t.is(babyFurfrou.form, 'natural')
 
   const nPorygon = Potw(P.Porygon, {})
   const pPorygon = Potw(P.Porygon, { form: 'page' })

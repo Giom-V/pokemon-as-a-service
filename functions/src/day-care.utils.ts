@@ -99,19 +99,20 @@ export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: B
   babyBadge.variant = getEggMoveVariation(motherId, fatherId)
 
   const {needForm, syncableForms} = baby
-  if (needForm) {
+  const motherBadge = new TeamsBadge(motherId)
+  if (needForm === true) {
     // For Pokémon like Shellos, their bred form is based on parent (if valid)
-    const motherBadge = new TeamsBadge(motherId)
     if (motherBadge.form && syncableForms!.includes(motherBadge.form)) {
       babyBadge.form = motherBadge.form
-    } else if (!motherBadge.form) {
-      // For Pokémon like Alolan forms, the mother may pass down their form.
-      // But if it's a standard form, like Kantonian Raticate, this form does
-      // not pass down.
     } else {
       const randomForm = randomItem(syncableForms!)
       babyBadge.form = randomForm
     }
+  } else if (needForm) {
+    babyBadge.form = needForm
+  } else if (motherBadge.form) {
+    // Or the mother passes its form down directly
+    babyBadge.form = motherBadge.form
   }
 
   if (baby.gender) {

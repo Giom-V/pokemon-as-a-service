@@ -7,7 +7,7 @@ import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate, HOLD_ITEMS_50 } f
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
 import * as Pkmn from '../../shared/src/pokemon'
-import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonForm, PokemonId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
 import { LureArr } from '../../shared/src/type-item';
 import { getLocation } from './location';
@@ -251,11 +251,12 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
       // But for Pokemon like Spinda, they should have forms.
       // Also make sure that there isn't some sort of `undefined` form that can also be valid.
-      if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm) {
+      if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm === true) {
         // Give them a random form if necessary
         badge.personality.form = Utils.randomItem(dbPkmn.syncableForms)
+      } else if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm) {
+        badge.personality.form = dbPkmn.needForm as PokemonForm
       }
-    
       // Add to database
       selectedPokemon = badge.toLegacyString()
       console.log(`Adding ${selectedPokemon}`)
