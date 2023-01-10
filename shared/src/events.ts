@@ -123,6 +123,22 @@ export const Events = {
       return date.day() === 5 && date.date() === 13
     }
   }),
+  'THREE_KINGS': assert<Event>({
+    title: 'Three Kings Day',
+    description: 'Three Kings have traveled from far away. Perhaps they will share their riches.',
+    frequentSpecies: [],
+    encounterHoldItems: ['kingsrock', 'kingsleaf'],
+    other: [
+      'Nidoking may be found with Ultra Balls.',
+      'Slowking may be found with Ultra Balls.',
+      'Kingdra may be found with Ultra Balls.',
+    ],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 0 && date.date() === 6
+    }
+  }),
   'MEWTWO_BIRTHDAY': assert<Event>({
     title: 'The Birthday of Mewtwo',
     description: 'On this day, long ago, Mewtwo was born.',
@@ -186,6 +202,18 @@ export const Events = {
       return date.month() === 2 && date.date() === 21
     }
   }),
+  'MARDI_GRAS': assert<Event>({
+    title: 'Mardi Gras',
+    description: 'Today is a good day to chill and eat some food.',
+    frequentSpecies: [P.Munchlax],
+    encounterHoldItems: ['lavacookie'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 2 && date.date() === 21
+    }
+  }),
   'APRIL_FOOLS': assert<Event>({
     title: 'April Fools',
     description: 'Trololol',
@@ -196,6 +224,18 @@ export const Events = {
     isActive: (user) => {
       const date = getLocalTime(user)
       return date.month() === 3 && date.date() === 1
+    }
+  }),
+  'EASTER': assert<Event>({
+    title: 'EASTER',
+    description: 'Pastel eggs are everywhere, but chocolate is inside??',
+    frequentSpecies: [P.Buneary],
+    encounterHoldItems: ['ragecandybar'],
+    other: ['Lopunny may be found in Ultra Balls.'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 3 && date.date() === 9
     }
   }),
   'EARTH_DAY': assert<Event>({
