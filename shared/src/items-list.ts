@@ -1931,7 +1931,7 @@ interface TmTr {
 
 function genTm(number: number, move: MoveId, params: TmTr): Item {
   return {
-    label: `TM-${number.toString().padStart(2, '0')} ${move}`,
+    label: `TM-${number.toString().padStart(3, '0')} ${move}`,
     category: 'tms',
     buy: params.buy || 0,
     sell: params.sell || 0,
@@ -1942,7 +1942,7 @@ function genTm(number: number, move: MoveId, params: TmTr): Item {
 
 function genTr(number: number, move: MoveId, params: TmTr): Item {
   return {
-    label: `TR-${number.toString().padStart(2, '0')} ${move}`,
+    label: `TR-${number.toString().padStart(3, '0')} ${move}`,
     category: 'trs',
     buy: params.buy || 0,
     sell: params.sell || 0,
@@ -3946,7 +3946,8 @@ export const BAZAAR = {
       const hours = timestamp.getUTCHours()
       const dow = timestamp.getUTCDay()
       // 9am - 7pm M - R
-      if ([1, 2, 3, 4].includes(dow)) {
+      // (so closed Su, F, Sa)
+      if ([0, 5, 6].includes(dow)) {
         return BAZAAR_CLOSED
       }
       if (hours >= 9) {

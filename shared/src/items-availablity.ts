@@ -129,7 +129,7 @@ const friendshipPokemon: EvolutionMap = {
     badge: B2.Potw(P.Leavanny),
   },
   [B2.Potw(P.Meowth, {form: 'alolan'})]: (hours) => {
-    if (hours < 6 || hours > 18) {
+    if (hours <= 6 || hours >= 18) {
       return {
         badge: B2.Potw(P.Persian, {form: 'alolan'}),
       }
@@ -1016,7 +1016,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Castform, {form: 'rainy'}),
       B2.Potw(P.Castform, {form: 'snowy'}),
       B2.Potw(P.Cherrim),
-      B2.Potw(P.Cherrim, {form: 'overcast'})],
+    ],
     pokemon: {
       [B2.Potw(P.Castform)]: {
         badge: B2.Potw(P.Castform, {form: 'sunny'}),
@@ -1034,10 +1034,6 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Cherrim, {form: 'sunshine'}),
         changeForm: true,
       },
-      [B2.Potw(P.Cherrim, {form: 'overcast'})]: {
-        badge: `${P.Cherrim}-sunshine`,
-        changeForm: true,
-      }
     },
     usable: () => true,
     consumes: () => false,
@@ -1716,13 +1712,13 @@ export interface ItemUsageParams {
 
 export interface UseItemOutput {
   /**
-   * Badge of the changed Pokemon
+   * Identifier of the changed Pokemon
    */
-  output: BadgeId,
+  output: PokemonId,
   /**
    * Really only useful for Shedinja
    */
-  others?: BadgeId[],
+  others?: PokemonId[],
   /**
    * Whether the provided item should be removed.
    */
@@ -1778,7 +1774,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Magnezone
       return {
         consumedItem: true,
-        output: badge.toLegacyString(),
+        output: badge.toString(),
         changeType: 'EVO',
       }
     }
@@ -1787,7 +1783,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Probopass
       return {
         consumedItem: true,
-        output: badge.toLegacyString(),
+        output: badge.toString(),
         changeType: 'EVO',
       }
     }
@@ -1796,7 +1792,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Vikavolt
       return {
         consumedItem: true,
-        output: badge.toLegacyString(),
+        output: badge.toString(),
         changeType: 'EVO',
       }
     }
@@ -1805,7 +1801,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Leafeon
       return {
         consumedItem: true,
-        output: badge.toLegacyString(),
+        output: badge.toString(),
         changeType: 'EVO',
       }
     }
@@ -1814,7 +1810,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Glaceon
       return {
         consumedItem: true,
-        output: badge.toLegacyString(),
+        output: badge.toString(),
         changeType: 'EVO',
       }
     }
@@ -1825,7 +1821,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Crabominable
       return {
         consumedItem: true,
-        output: badge.toLegacyString(),
+        output: badge.toString(),
         changeType: 'EVO',
       }
     }
@@ -1843,7 +1839,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       badge.id = PI.Malamar
       return {
         consumedItem: true,
-        output: badge.toLegacyString(),
+        output: badge.toString(),
         changeType: 'EVO',
       }
     }
@@ -1858,7 +1854,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     badge.id = PI.Goodra
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   }
@@ -1871,7 +1867,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     badge.id = PI.Tyrantrum
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   }
@@ -1884,7 +1880,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     badge.id = PI.Aurorus
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   }
@@ -1898,7 +1894,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     badge.personality.form = vivillon
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   } else if (badge.id === PI.Spewpa) {
@@ -1913,7 +1909,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     badge.id = PI.Raticate
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   }
@@ -1926,7 +1922,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     badge.id = PI.Gumshoos
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   }
@@ -1939,7 +1935,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     badge.id = PI.Lurantis
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   }
@@ -1958,7 +1954,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     }
     return {
       consumedItem: true,
-      output: badge.toLegacyString(),
+      output: badge.toString(),
       changeType: 'EVO',
     }
   }
@@ -2018,7 +2014,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   }
   const response: UseItemOutput = {
     consumedItem: availability.consumes(badge),
-    output: badge.toLegacyString(),
+    output: badge.toString(),
     changeType: transform.changeForm ? 'FORM' : 'EVO'
   }
 
@@ -2027,7 +2023,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       items.pokeball--
       const shedinja = badge
       shedinja.id = PI.Shedinja // Shedinja
-      response.others = [shedinja.toLegacyString()]
+      response.others = [shedinja.toString()]
     }
   }
 
@@ -2137,18 +2133,19 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
     isValid: (user) => (user.items.zygardecell ?? 0) >= 10,
     exchange: (user) => {
       const badge = Badge.fromLegacy(P.Zygarde)
-      const cells = user.items.zygardecell!
+      // const cells = user.items.zygardecell!
       const items = user.items
-      if (cells < 50) {
-        badge.personality.form = 'ten'
-        items.zygardecell! -= 10
-      } else if (cells < 100) {
-        badge.personality.form = 'fifty'
-        items.zygardecell! -= 50
-      } else {
-        badge.personality.form = 'complete'
-        items.zygardecell! -= 100
-      }
+      // Always do ten. Use ability capsule to cycle through others.
+      badge.personality.form = 'ten'
+      items.zygardecell! -= 10
+      // if (cells < 50) {
+      // } else if (cells < 100) {
+      //   badge.personality.form = 'fifty'
+      //   items.zygardecell! -= 50
+      // } else {
+      //   badge.personality.form = 'complete'
+      //   items.zygardecell! -= 100
+      // }
       return {badge, items}
     }
   },

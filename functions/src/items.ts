@@ -132,10 +132,10 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
         items[item]!-- // Remove item from your bag
       }
       removePokemon(user, targetBadge)
-      addPokemon(user, Badge.fromLegacy(res.output))
+      addPokemon(user, new Badge(res.output))
       if (res.others?.length) {
         res.others.forEach(other => {
-          addPokemon(user, Badge.fromLegacy(other))
+          addPokemon(user, new Badge(other))
         })
       }
 
