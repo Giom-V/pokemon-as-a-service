@@ -8,7 +8,7 @@
   justify-content: center;
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 2;
 }
 
 .example-sidenav {
@@ -96,7 +96,7 @@ nav > a {
   padding-bottom: 12px;
   border-radius: 4px;
   transition: all 0.3s;
-  z-index: 2;
+  z-index: 3;
 }
 
 .achievement-toast.show {

@@ -145,7 +145,7 @@
   <div id="my-raids" *ngIf="myRaids">
     <h3>Current raids you are hosting</h3>
     <br><br>
-    <raid-card *ngFor="let item of myRaids" [id]="item.id" [boss]="item.boss" [rating]="item.rating" [players]="item.reason + '/' + item.playerMax"
+    <raid-card *ngFor="let item of myRaids" [id]="item.id" [boss]="item.boss" [rating]="item.rating" [players]="item.players + '/' + item.playerMax"
       (cancel)="clear($event)">
     </raid-card>
   </div>

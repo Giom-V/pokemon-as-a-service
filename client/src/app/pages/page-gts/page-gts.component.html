@@ -89,6 +89,8 @@
   Optionally request an item in return
   <items-datalist [(ngModel)]="search.item" name="_" ngDefaultControl></items-datalist>
 
+  <br>
+
   <trade-card *ngIf="customListing" [listing]="customListing" [flagPickerPro]="flagPickerPro"
       [active]="false" (displayBagCount)="displayBagCount($event)">
   </trade-card>
