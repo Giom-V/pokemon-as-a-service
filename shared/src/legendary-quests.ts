@@ -410,7 +410,15 @@ export const ExplorerKit: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
     msg: 'Professor Rowan may know a lot about fossils.',
   }, {
-    completed: requirePotw([P.Omanyte, P.Kabuto, P.Aerodactyl, P.Lileep, P.Anorith, P.Cranidos, P.Shieldon]),
+    completed: (r) => {
+      const hasPkmn = requirePotw(
+        [P.Omanyte, P.Kabuto, P.Aerodactyl, P.Lileep, P.Anorith, P.Cranidos, P.Shieldon]
+      )(r)
+      const hasItems = requireItem(
+        ['helixfossil', 'domefossil', 'oldamber', 'rootfossil', 'clawfossil', 'skullfossil', 'armorfossil']
+      )(r)
+      return hasPkmn || hasItems
+    },
     msg: 'There may be some Pokémon that can be restored from fossils.'
   }, {
     completed: (r) => r.researchCompleted > 60,
