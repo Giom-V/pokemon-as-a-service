@@ -1,4 +1,10 @@
 export type BattleItemId =
+  'kingsrock' |
+  'metalcoat' |
+  'deepseatooth' |
+  'deepseascale' |
+  'razorfang' |
+  'razorclaw' |
   'seaincense' |
   'laxincense' |
   'rockincense' |
@@ -6,12 +12,6 @@ export type BattleItemId =
   'fullincense' |
   'roseincense' |
   'waveincense' |
-  'kingsrock' |
-  'metalcoat' |
-  'deepseatooth' |
-  'deepseascale' |
-  'razorfang' |
-  'razorclaw' |
   'oran' |
   'aspear' |
   'cheri' |
