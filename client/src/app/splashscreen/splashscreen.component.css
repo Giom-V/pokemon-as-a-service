@@ -5,7 +5,7 @@
   width: 100vw;
   height: 100vh;
   /* background-color: var(--card-background-color); */
-  background: linear-gradient(0.25turn, var(--type-dragon), var(--type-poison), var(--type-dragon));
+  background: linear-gradient(0.25turn, var(--color-bg-sides), var(--color-bg-middl), var(--color-bg-sides));
   /* background-repeat: repeat; */
   /* background-image: url('/images/hexagon.png'); */
   font-size: 40pt;
@@ -14,6 +14,12 @@
   overflow-y: scroll;
   opacity: 1;
   transition: all 0.6s;
+
+  --color-bg-sides: var(--type-normal);
+  --color-bg-middl: var(--type-steel);
+  --color-bar-num1: var(--type-fighting);
+  --color-bar-num2: var(--type-ground);
+  --color-bar-num3: var(--type-rock);
 }
 
 h1 {
@@ -26,7 +32,7 @@ h1 {
     var(--type-dragon),
     var(--type-psychic)
   );
-  border: solid 3px var(--type-dragon);
+  border: solid 3px var(--color-bg-sides);
 }
 
 img {
@@ -61,6 +67,25 @@ img.small {
   margin-top: 24px;
 }
 
+img.main {
+  animation: jump 0.4s 3 linear;
+}
+
+img.ambient {
+  width: 40px;
+  height: 40px;
+  animation: jump 0.6s infinite linear;
+  border-width: 3px;
+}
+
+img.d1 {
+  animation-delay: 0.3s;
+}
+
+img.d2 {
+  animation-delay: 0.2s;
+}
+
 #bar {
   position: fixed;
   top: 0;
@@ -69,12 +94,12 @@ img.small {
   width: 100vw;
   /* background-color: #2196F3; */
   background: linear-gradient(to right,
-     var(--type-flying) 17%,
-     var(--type-ice) 17% 33%,
-     var(--type-water) 33% 50%,
-     var(--type-water) 50% 67%,
-     var(--type-ice) 67% 84%,
-     var(--type-flying) 84% 100%
+     var(--color-bar-num1) 17%,
+     var(--color-bar-num2) 17% 33%,
+     var(--color-bar-num3) 33% 50%,
+     var(--color-bar-num3) 50% 67%,
+     var(--color-bar-num2) 67% 84%,
+     var(--color-bar-num1) 84% 100%
   );
 }
 
@@ -82,12 +107,12 @@ img.small {
   #bar {
     height: 28px;
     background: linear-gradient(to right,
-        var(--type-flying) 17%,
-        var(--type-ice) 17% 33%,
-        var(--type-water) 33% 50%,
-        var(--type-water) 50% 67%,
-        var(--type-ice) 67% 84%,
-        var(--type-flying) 84% 90%,
+        var(--color-bar-num1) 17%,
+        var(--color-bar-num2) 17% 33%,
+        var(--color-bar-num3) 33% 50%,
+        var(--color-bar-num3) 50% 67%,
+        var(--color-bar-num2) 67% 84%,
+        var(--color-bar-num1) 84% 90%,
         rgba(63, 81, 181, 1) 90% 100%
     );
   }
@@ -104,8 +129,9 @@ h3 {
   margin-top: 40px;
   margin-bottom: 40px;
   clear: left;
-  border-bottom: solid 1px var(--type-dragon);
+  border-bottom: solid 1px var(--color-bg-sides);
   padding-bottom: 2px;
+  color: #555;
 }
 
 h3.tip {
@@ -195,11 +221,32 @@ mat-spinner {
   animation-fill-mode: forwards;
 }
 
+@media (prefers-reduced-motion) {
+  .droppings > img {
+    display: none; /* Snowballs spawn but you don't know that */
+  }
+  img.ambient, img.main {
+    animation: none;
+  }
+}
+
 @keyframes drop {
   0% {
     top: 0px;
   }
   100% {
     top: 100vh;
+  }
+}
+
+@keyframes jump {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
   }
 }
