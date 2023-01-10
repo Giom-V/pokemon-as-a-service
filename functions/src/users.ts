@@ -18,6 +18,7 @@ import { assert } from '@fleker/gents';
 import { Badge } from '../../shared/src/badge3';
 
 const db = salamander(admin.firestore())
+const auth = admin.auth()
 require("firebase-functions/lib/logger/compat") // Log compat
 
 export const create_user_auto = functions.auth.user().onCreate(async (user) => {
@@ -275,7 +276,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   const badgesArrs: any[] = await readPokedex(userId, {limit: 2})
   if (Array.isArray(badgesArrs)) {
     badgesArrs.forEach(badgesArr => {
-      if (badgesArr) {
+      if (badgesArr && badgesArr.badges && Array.isArray(badgesArr.badges)) {
         badgesArr.badges.forEach(badge => {
           insertIntoSet(pokemonSet, badge)
         })
@@ -636,4 +637,30 @@ export const user_history = functions.https.onCall(async (data: F.UserHistory.Re
       historyDaycare,
     })
   })
+})
+
+/**
+ * This function will quietly update the `<user>.ldap` field in Firestore if
+ * it has changed since user account creation. This will not affect other
+ * datastore places where the LDAP is a set field, such as raids. However,
+ * those are transient places.
+ */
+export const user_sync_ldap = functions.https.onCall(async (data: Record<string, never>, context): Promise<void> => {
+  const {uid} = context.auth!
+  const userAccount = await auth.getUser(uid)
+  const userRef = db.collection('users').doc(uid)
+  const userDoc = await userRef.get<Users.Doc>()
+  const user = userDoc.data()
+  const {email} = userAccount
+  if (!email) {
+    throw new functions.https.HttpsError('not-found', `Syncing user account has no email`)
+  }
+  const ldap = email!.substring(0, email!.indexOf('@google.com'))
+  if (ldap !== user.ldap) {
+    console.log('Sync LDAP')
+    await userRef.update<Users.Doc>({
+      ldap,
+    })
+  }
+  return undefined
 })

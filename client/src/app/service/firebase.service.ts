@@ -145,6 +145,14 @@ export class FirebaseService {
         console.debug(data)
       }
       this.userData = data
+      if (this.userData && !user.email.includes(this.userData.ldap)) {
+        // User email has changed
+        console.debug("Your LDAP appears to have changed. Let's update that.")
+        // In parallel
+        this.exec('user_sync_ldap', {})
+          // Update any related UI in client
+          .then(_ => this.refreshUser())
+      }
       // this.userData = defaultUser
       this.userSubject.next(this.userData)
       if (data.settings.disableRealtime) {
