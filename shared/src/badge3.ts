@@ -24,6 +24,9 @@ export interface Personality {
 }
 
 export function toPersonality(personality64: string, id: number): Personality {
+  const pkmn = Pkmn.get(`potw-${id}`)
+  if (!pkmn) throw new Error(`No Pokemon exists potw-${id}`)
+
   const personality16 = toBase16(personality64).padStart(8, '0')
   // Breaks up the personality into base16 strings, where every 2 characters is one byte
   // Byte 1
@@ -43,6 +46,7 @@ export function toPersonality(personality64: string, id: number): Personality {
   })()
   const genderId = (number2 & 12) >> 2 // Apply mask
   const gender = (() => {
+    if (!pkmn.gender) return ''
     if (genderId === 3) return 'female'
     if (genderId === 2) return 'male'
     return ''
@@ -59,7 +63,6 @@ export function toPersonality(personality64: string, id: number): Personality {
   const form = (() => {
     if (formIndex !== undefined) {
       // Do datastore lookup to get forms on base
-      const pkmn = Pkmn.get(`potw-${id}`)!
       if (!pkmn.syncableForms) return undefined
       return pkmn.syncableForms![formIndex]
     }
@@ -87,6 +90,9 @@ export function toPersonality(personality64: string, id: number): Personality {
 }
 
 export function fromPersonality(personality: Personality, id: number): string {
+  const pkmn = Pkmn.get(`potw-${id}`)
+  if (!pkmn) throw new Error(`No Pokemon exists potw-${id}`)
+
   // Byte 1
   const byte1 = (() => {
     const ballIndex = PokeballArr.indexOf(personality.pokeball)
@@ -98,11 +104,13 @@ export function fromPersonality(personality: Personality, id: number): string {
       variant = personality.variant
     }
     let gender = 0
-    if (personality.gender === 'male') {
-      gender = 2
-    }
-    if (personality.gender === 'female') {
-      gender = 3
+    if (pkmn.gender) {
+      if (personality.gender === 'male') {
+        gender = 2
+      }
+      if (personality.gender === 'female') {
+        gender = 3
+      }
     }
     const shiny = personality.shiny ? 1 : 0
     const affection = personality.affectionate ? 1 : 0
@@ -110,8 +118,6 @@ export function fromPersonality(personality: Personality, id: number): string {
   })().toString(16).padStart(2, '0')
   const byte3 = (() => {
     if (personality.form) {
-      const pkmn = Pkmn.get(`potw-${id}`)
-      if (!pkmn) throw new Error(`No Pokemon exists potw-${id}`)
       if (!pkmn.syncableForms) {
         console.error(`No Pokemon syncable forms exist for potw-${id}` +
           `/${personality.form}`)

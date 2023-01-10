@@ -6,6 +6,7 @@ import { datastore } from '../pokemon'
 import { TeamsBadge } from '../badge2'
 import { BadgeId } from '../pokemon/types'
 import { LEGENDARY_ITEM_QUESTS, GLOBAL_QUESTS, KEY_ITEM_QUESTS, ONEP_ACHIEVEMENTS } from '../quests'
+import { Badge } from '../badge3'
 
 test('Get item correctly', t => {
   t.is(
@@ -94,6 +95,21 @@ test('Verify quest sprites', t => {
       t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
     })
   })
+})
+
+test('Verify strange Pkmn cases', t => {
+  // None of these Pokemon should exist. We should handle them appropriately.
+  const legacyList = [
+    'potw-351-female',
+    'potw-550-blue_stripe-female',
+    'potw-550-female-blue_stripe',
+  ]
+  for (const bid of legacyList) {
+    const badge = Badge.fromLegacy(bid)
+    const key = badge.toSprite()
+    const sprite = S.pkmn(key as BadgeId)
+    t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
+  }
 })
 
 test('Check all Pkmn', t => {

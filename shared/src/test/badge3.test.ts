@@ -79,6 +79,20 @@ test('Personality parsing', t => {
   // t.log('24F0FF84'.substring(0, 2))
   // t.log(parseInt('24', 16))
   t.is('safariball', kyurem.pokeball)
+
+  // Castform shouldn't have a gender
+  const femaleCastform = B.toPersonality('i-LY3', 351)
+  t.is('', femaleCastform.gender, 'Castform should clear out gender')
+
+  const maleCastform = B.fromPersonality({
+    gender: 'male',
+    pokeball: 'premierball',
+    shiny: true,
+    variant: undefined,
+    location: 'AT-VIE',
+    affectionate: false,
+  }, 351)
+  t.is('iYLY3', maleCastform, 'Castform gender should not matter')
 })
 
 test('Personality encoding', t => {

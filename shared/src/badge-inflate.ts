@@ -36,12 +36,14 @@ export interface User {
  * @param user A User Doc object
  * @returns Merged array of badges in legacy format
  */
-export function getAllPokemon(user: User): BadgeId[] {
+export function getAllPokemon(user: User, filter?: ((badge: PokemonId) => boolean)): BadgeId[] {
   const badges = [...user.currentBadges!]
   if (user.pokemon) {
-    const inflatedPkmn = inflate(user.pokemon)!.map(p =>
-        new Badge(p).toLegacyString())
-    badges.push(...inflatedPkmn)
+    let inflatedPkmn = inflate(user.pokemon)!
+    if (filter) {
+      inflatedPkmn = inflatedPkmn.filter(x => filter(x))
+    }
+    badges.push(...(inflatedPkmn.map(p => new Badge(p).toLegacyString())))
   }
   return badges
 }
