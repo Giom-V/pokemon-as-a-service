@@ -172,6 +172,8 @@ export class PageFarmComponent implements OnInit, OnDestroy {
   }
 
   async expand() {
+    const quickPrompt = confirm('Confirm purchase of land')
+    if (!quickPrompt) return // Exit early
     this.exec.expand = true
     window.requestAnimationFrame(async () => {
       try {
