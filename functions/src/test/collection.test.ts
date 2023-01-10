@@ -1,7 +1,7 @@
 import test from 'ava'
 import { Users } from '../db-types'
 import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
-import { Globe, Location } from '../../../shared/src/locations-list'
+import { Globe, Location, timeOfDay } from '../../../shared/src/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
 import { BadgeId, PokemonForm, PokemonGender, PokemonId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
@@ -121,7 +121,7 @@ function setForm(id: BadgeId, form: PokemonForm) {
   return badge.toString();
 }
 
-test('Duplicate behavior - Unommon', t => {
+test('Duplicate behavior - Uncommon', t => {
   const uncommon = ENCOUNTERS['greatball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
@@ -271,6 +271,30 @@ test('Kalos', t => {
   t.deepEqual(addIf(P.Chespin, {item: ['venusaurite']}, p), [P.Chespin, P.Chespin])
   t.deepEqual(addIf(P.Fennekin, {item: ['charizarditex']}, p), [])
   t.deepEqual(addIf(P.Froakie, {item: ['blastoiseite']}, p), [])
+})
+
+test('Alola', t => {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
+    eggs: [],
+    hiddenItemsFound: [],
+    items: {
+      zrockium: 1,
+    },
+    lastPokeball: 0,
+    ldap: 'nobody',
+    battleBoxRecord: [],
+  }
+  const location = Globe['US-BLD'] // Boulder is Mountainous
+  const tod = timeOfDay(location)
+  const oppositeTod = (() => {
+    if (tod === 'Day') return 'Night'
+    return 'Day'
+  })()
+  const p = {user: userDoc as Users.Doc, location}
+  t.deepEqual(addIf(P.Lycanroc, {time: tod, item: ['zrockium'], count: 1}, p), [P.Lycanroc], "Lycanroc should appear")
+  t.deepEqual(addIf(P.Lycanroc, {time: oppositeTod, item: ['zrockium'], count: 1}, p), [], "Lycanroc is in wrong time")
+  t.deepEqual(addIf(P.Lycanroc, {time: tod, item: ['zghostium'], count: 1}, p), [], "Lycanroc needs item")
 })
 
 test('Release Pokemon', t => {

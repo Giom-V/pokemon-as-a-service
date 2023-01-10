@@ -134,8 +134,12 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
         return false
       }
       if (opts.time) {
-        if (isDusk(params.location)) return 'Dusk'
-        return timeOfDay(params.location)
+        if (opts.time === 'Dusk' && !isDusk(params.location)) {
+          return false
+        }
+        if (opts.time !== timeOfDay(params.location)) {
+          return false
+        }
       }
       if (opts.item) {
         for (const item of opts.item) {
@@ -319,7 +323,9 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Buizel, {gate: CATCH_CHARM_RSE, terrain: 'Beach'}, p))
   list.push(...addIf(P.Cherubi, {gate: CATCH_CHARM_RSE, weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Cherubi, {event: 'SPRING', count: 20}, p))
+  list.push(...addIf(P.Munchlax, {event: 'MARDI_GRAS', count: 20}, p))
   list.push(...addIf(P.Buneary, {gate: CATCH_CHARM_RSE, terrain: 'Rural'}, p))
+  list.push(...addIf(P.Buneary, {event: 'EASTER', count: 20}, p))
   list.push(...addIf(P.Glameow, {gate: CATCH_CHARM_RSE, terrain: 'Urban'}, p))
   list.push(...addIf(P.Stunky, {gate: CATCH_CHARM_RSE, weather: 'Fog'}, p))
   list.push(...addIf(P.Hippopotas, {gate: CATCH_CHARM_RSE, terrain: 'Desert'}, p))
@@ -382,7 +388,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Pikipek, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
   list.push(...addIf(P.Yungoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
   list.push(...addIf(P.Grubbin, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
-  // list.push(...addIf(P.Stufful, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
+  list.push(...addIf(P.Stufful, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
   // list.push(...addIf(P.Bounsweet, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Wimpod, {gate: CATCH_CHARM_XY, weather: 'Fog', item: ['zbuginium']}, p))
   // list.push(...addIf(P.Sandygast, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zghostium']}, p))
@@ -671,7 +677,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Skiddo, {gate: CATCH_CHARM_BW, item: ['houndoomite']}, p))
   list.push(...addIf(P.Pancham, {gate: CATCH_CHARM_BW, item: ['lucarioite']}, p))
   list.push(...addIf(P.Bergmite, {gate: CATCH_CHARM_BW, item: ['abomasnowite']}, p))
-  list.push(...addIf(P.Furfrou, {gate: CATCH_CHARM_BW, item: ['kangaskhanite']}, p))
+  list.push(...addIf(Potw(P.Furfrou, {form: 'natural'}), {gate: CATCH_CHARM_BW, item: ['kangaskhanite']}, p))
   list.push(...addIf(P.Hawlucha, {gate: CATCH_CHARM_BW, item: ['medichamite']}, p))
   list.push(...addIf(P.Goomy, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))
 
@@ -695,13 +701,13 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   // list.push(...addIf(P.Steenee, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Comfey, {gate: CATCH_CHARM_XY, terrain: 'Tropical', item: ['zfairium']}, p))
   // list.push(...addIf(P.Cutiefly, {gate: CATCH_CHARM_XY, terrain: 'Gardens', item: ['zbuginium']}, p))
-  // list.push(...addIf(P.Oranguru, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zpsychicium']}, p))
-  // list.push(...addIf(P.Passimian, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zfightinium']}, p))
+  list.push(...addIf(P.Oranguru, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zpsychicium']}, p))
+  list.push(...addIf(P.Passimian, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zfightinium']}, p))
   list.push(...addIf(P.Pyukumuku, {gate: CATCH_CHARM_XY, terrain: 'Oceanic', item: ['zwaterium']}, p))
   // list.push(...addIf(P.Komala, {gate: CATCH_CHARM_XY, item: ['blueflute']}, p))
   // list.push(...addIf(P.Togedemaru, {gate: CATCH_CHARM_XY, item: ['zelectrium']}, p))
   // list.push(...addIf(P.Mimikyu, {gate: CATCH_CHARM_XY, terrain: 'Urban', item: ['zghostium']}, p))
-  // list.push(...addIf(P.Bruxish, {gate: CATCH_CHARM_XY, terrain: 'Oceanic', item: ['zpsychicium']}, p))
+  list.push(...addIf(P.Bruxish, {gate: CATCH_CHARM_XY, terrain: 'Oceanic', item: ['zpsychicium']}, p))
   // list.push(...addIf(P.Drampa, {gate: CATCH_CHARM_XY, terrain: 'Rural', item: ['zdragonium']}, p))
   // list.push(...addIf(P.Dhelmise, {gate: CATCH_CHARM_XY, terrain: 'Oceanic', item: ['zsteelium']}, p))
   // list.push(...addIf(P.Jangmo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
@@ -731,6 +737,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Pidgeot, {count: 1}, p))
   list.push(...addIf(P.Nidorina, {count: 1}, p))
   list.push(...addIf(P.Nidorino, {count: 1}, p))
+  list.push(...addIf(P.Nidoking, {gate: CATCH_CHARM_RSE, event: 'THREE_KINGS', count: 10}, p))
   list.push(...addIf(P.Clefable, {count: 5, event: 'MOON_STONE'}, p))
   list.push(...addIf(P.Kadabra, {count: 1}, p))
   list.push(...addIf(P.Alakazam, {count: 1, event: 'MEWTWO_BIRTHDAY'}, p))
@@ -777,6 +784,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Lanturn, {gate: CATCH_CHARM_RBY, region: 'Pacific Islands'}, p))
   list.push(...addIf(P.Ampharos, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Sunflora, {event: 'AUTUMN'}, p))
+  list.push(...addIf(P.Slowking, {gate: CATCH_CHARM_RSE, event: 'THREE_KINGS', count: 10}, p))
   list.push(...addIf(P.Misdreavus, {gate: CATCH_CHARM_RBY, terrain: 'Rural'}, p))
   list.push(...addIf(P.Wobbuffet, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Girafarig, {gate: CATCH_CHARM_RBY, count: 1}, p))
@@ -789,6 +797,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Delibird, {gate: CATCH_CHARM_RBY, weather: 'Snow'}, p))
   list.push(...addIf(P.Delibird, {event: 'CHRISTMAS', count: 20}, p))
   list.push(...addIf(P.Houndoom, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Kingdra, {gate: CATCH_CHARM_RSE, event: 'THREE_KINGS', count: 10}, p))
   list.push(...addIf(P.Donphan, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Smeargle, {gate: CATCH_CHARM_RBY, weather: 'Diamond Dust'}, p))
   list.push(...addIf(P.Larvitar, {gate: CATCH_CHARM_RBY, count: 1}, p))
@@ -837,6 +846,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(Potw(P.Gastrodon, {form: 'east_sea'}), {gate: CATCH_CHARM_RSE, weather: 'Rain', other: location.hemiLong === 'East'}, p))
   list.push(...addIf(Potw(P.Gastrodon, {form: 'west_sea'}), {gate: CATCH_CHARM_RSE, weather: 'Rain', other: location.hemiLong === 'West'}, p))
   list.push(...addIf(P.Drifblim, {gate: CATCH_CHARM_RSE, event: 'HAPPY_FRIDAY'}, p))
+  list.push(...addIf(P.Lopunny, {gate: CATCH_CHARM_RSE, event: 'EASTER'}, p))
   list.push(...addIf(P.Bronzong, {gate: CATCH_CHARM_RSE, region: 'Africa / Middle East'}, p))
   list.push(...addIf(P.Gabite, {gate: CATCH_CHARM_RSE, weather: 'Sandstorm'}, p))
   list.push(...addIf(P.Riolu, {gate: CATCH_CHARM_RSE, terrain: 'Mountain'}, p))
@@ -922,7 +932,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   // list.push(...addIf(P.Araquanid, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zwaterium']}, p))
   // list.push(...addIf(P.Lurantis, {gate: CATCH_CHARM_XY, terrain: 'Grasslands', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Shiinotic, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zgrassium']}, p))
-  // list.push(...addIf(P.Bewear, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
+  list.push(...addIf(P.Bewear, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
   // list.push(...addIf(P.Ribombee, {gate: CATCH_CHARM_XY, terrain: 'Gardens', item: ['zbuginium']}, p))
   // list.push(...addIf(P.Palossand, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zghostium']}, p))
   // list.push(...addIf(P.Turtonator, {gate: CATCH_CHARM_XY, weather: 'Heat Wave', item: ['zfirium']}, p))
@@ -1967,7 +1977,8 @@ export const ENCOUNTERS: EncounterTable = {
   quickball: ENCOUNTERS_QUICK,
   dreamball: ENCOUNTERS_DREAM,
   repeatball: (user) => {
-    const validBadges = getAllPokemon(user).map(
+    // Event Pokémon, like Fancy Vivillon, are not going to be repeat-able even though they aren't rare.
+    const validBadges = getAllPokemon(user, (x => new Badge(x).personality.pokeball !== 'cherishball')).map(
       x => {
         const badge = new TeamsBadge(x)
         badge.shiny = false

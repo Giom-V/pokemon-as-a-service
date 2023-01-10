@@ -297,11 +297,14 @@ export const MEMORIES: ItemId[] = [
   'grassmemory', 'firememory', 'watermemory',
   'flyingmemory',
   'bugmemory', 'rockmemory',
+  'fightingmemory', 'psychicmemory',
 ] // TODO
+
 export const Z_CRYSTALS: ItemId[] = [
   'zgrassium', 'zfirium', 'zwaterium',
   'zflyinium', 'znormalium',
   'zbuginium', 'zrockium',
+  'zfightinium', 'zpsychicium',
 ] // TODO
 
 /**
