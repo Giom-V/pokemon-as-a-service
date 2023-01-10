@@ -639,6 +639,8 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Wild Charge', 'Cotton Guard'],
+      ['Take Down', 'Iron Tail', 'Charm'],
+      // ['Odor Sleuth'],
     ],
   }),
   'potw-677': ensurePkmnBuilder({
@@ -1666,7 +1668,7 @@ export const kalosBuilder = {
   }),
   'potw-716': ensurePkmnBuilder({
     species: 'Xerneas', type1: 'Fairy', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 215, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 215, eggCycles: -1,
     pokedex: `Legends say it can share eternal life. It slept for a thousand years in the form of a tree before its revival.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Moonblast', 'Geomancy'],
@@ -1685,7 +1687,7 @@ export const kalosBuilder = {
   }),
   'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 203, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 203, eggCycles: -1,
     pokedex: `When this legendary Pokémon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Dark Pulse', 'Oblivion Wing'],
