@@ -31,7 +31,12 @@
   <sprite-pokemon badge="{{selection}}" *ngIf="!exec.confirm"></sprite-pokemon>
   <sprite-evolution #evo [from]="selection" *ngIf="exec.confirm"></sprite-evolution>
   <br>
-  Teach moves to {{selectionLabel}}? It would become var{{selectionVar}}.
+  <span *ngIf="selectionVar">
+    Teach moves to {{selectionLabel}}? It would become var{{selectionVar}}.
+  </span>
+  <span *ngIf="!selectionVar">
+    Actually, {{selectionLabel}} cannot be taught.
+  </span>
 
   <table>
     <thead>
@@ -42,14 +47,10 @@
     </thead>
     <tbody>
       <td>
-        <ul>
-          <move-span *ngFor="let move of currentMoves" move="{{move}}"></move-span>
-        </ul>
+        <move-span *ngFor="let move of currentMoves" move="{{move}}"></move-span>
       </td>
       <td>
-        <ul>
-          <move-span *ngFor="let move of newMoves" move="{{move}}"></move-span>
-        </ul>
+        <move-span *ngFor="let move of newMoves" move="{{move}}"></move-span>
       </td>
     </tbody>
   </table>
