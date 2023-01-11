@@ -38,8 +38,7 @@ class CriticalHit extends Log {
 // https://bulbapedia.bulbagarden.net/wiki/Critical_hit
 export const criticalHit = (caster: Pokemon, move: Move): CriticalHit => {
   const probabilityByStage = [0, 0.0417, 0.125, 0.50, 1, 1]
-  const raidLuck = getCondition(caster, 'Raid') ? 2 : 1
-  const critStage = move.criticalHit + caster.statBuffs.criticalHit + raidLuck
+  const critStage = move.criticalHit + caster.statBuffs.criticalHit
   const clamp = Math.min(Math.max(critStage, 0), 5)
   const chance = probabilityByStage[clamp]
   const log = new CriticalHit()
@@ -342,6 +341,7 @@ export function attack(params: AttackParams): Log {
 
       // Apply damage
       // Critical Hit calculator
+      let targetMovePower = move.power
       const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
       if (move.power > 0 && crit) {
         if (many) {
@@ -350,7 +350,7 @@ export function attack(params: AttackParams): Log {
           log.add('A critical hit!')
         }
         // Ignore positive defense stat boosts
-        move.power *= 1.5 * Math.max(statBuff(target.statBuffs[defenseKey]), 0)
+        targetMovePower *= 1.5 * Math.max(statBuff(target.statBuffs[defenseKey]), 1)
       }
       const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
       const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
@@ -358,18 +358,18 @@ export function attack(params: AttackParams): Log {
       const defStat = (target[defenseKey] || 50) * statBuff(target.statBuffs[defenseKey])
   
       if (field.mudSport && move.type === 'Electric') {
-        move.power /= 2 // Halve the base power of Electric-type moves
+        targetMovePower /= 2 // Halve the base power of Electric-type moves
       }
   
       if (applyReflect(field, prefix) && move.attackKey === 'attack') {
-        move.power /= 2 // Halve the base power of physical attacks
+        targetMovePower /= 2 // Halve the base power of physical attacks
       }
   
       if (applyLightScreen(field, prefix) && move.attackKey === 'spAttack') {
-        move.power /= 2 // Halve the base power of special attacks
+        targetMovePower /= 2 // Halve the base power of special attacks
       }
   
-      const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
+      const dmg = atkStat * mult * stab * targetMovePower * dmgRange / defStat * 50
       adjustedDmg = Math.min(dmg, target.currentHp)
       if (move.power > 0) {
         log.push(logDamage(target, adjustedDmg))

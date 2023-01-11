@@ -5728,7 +5728,7 @@ export const Movepool: Movepool = {
   Nuzzle: {
     name: 'Nuzzle', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
-    power: 0.4, accuracy: 1, criticalHit: 0, contact: true,
+    power: 0.4, accuracy: 1, criticalHit: 1, contact: true,
     flavor: 'Rubbing against the target will cause them to become paralyzed.',
     onAfterMove: (inp) => {
       return Paralyze(inp, 1)

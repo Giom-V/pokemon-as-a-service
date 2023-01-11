@@ -630,7 +630,7 @@ async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId
     moves: {lastMove: undefined},
     statBuffs: {
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
-      accuracy: 0, evasiveness: 0, criticalHit: 0,
+      accuracy: 0, evasiveness: 0, criticalHit: 1,
     },
     conditions: [{...ConditionMap.Raid}],
   }
@@ -1332,7 +1332,7 @@ export const raid_history = functions.https.onCall(async (_, context) => {
 
 // Periodically, 1AM GMT
 const raidPublicRemoveCron = {
-  timeoutSeconds: 360,
+  timeoutSeconds: 540,
   memory: '256MB'
 } as RuntimeOptions
 export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
@@ -1344,7 +1344,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
       .where('state', '==', CREATED)
       .where('rating', '==', i)
       .get()
-    console.log(`There are ${expiredRaids.docs} expired raids`)
+    console.log(`There are ${expiredRaids.docs.length} expired raids`)
     for (const doc of expiredRaids.docs) {
       console.log(`Expire raid ${doc.id}`)
       const raid = doc.data() as DbRaid
@@ -1355,14 +1355,16 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
           const doc = await transaction.get(db.collection('users').doc(userId))
           const user = doc.data() as Users.Doc
           const raidPrice = raidBattleSettings[raid.rating].cost
-          user.items.raidpass! += raidPrice
           if (user.raidActive && user.raidActive[doc.id]) {
             delete user.raidActive[doc.id]
           }
-          await transaction.update(doc.ref, {
-            items: user.items,
-            raidActive: user.raidActive,
-          })
+          console.log(`            ${doc.id} - ${userId}`)
+          if (!user.strikes) {
+            await transaction.update(doc.ref, {
+              'items.raidpass': FieldValue.increment(raidPrice),
+              raidActive: user.raidActive,
+            })
+          }
         })
       }))
       await doc.ref.update({state: EXPIRED})
@@ -1387,7 +1389,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .where('timestamp', '>', new Date(Date.now() - EXPIRY_TIME))
     .where('state', '==', CREATED)
     .get()
-  console.log(`There are ${nearExpiredRaids.docs} near-expired raids`)
+  console.log(`There are ${nearExpiredRaids.docs.length} near-expired raids`)
   for (const doc of nearExpiredRaids.docs) {
     console.log(`Reminder for raid ${doc.id}`)
     const raid = doc.data() as DbRaid
@@ -1410,7 +1412,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .where('state', '==', COMPLETED)
     .where('log', '==', '') // Empty string
     .get()
-  console.log(`There are ${stalledRaids.docs} expired raids`)
+  console.log(`There are ${stalledRaids.docs} stalled raids`)
   for (const doc of stalledRaids.docs) {
     const raid = doc.data() as DbRaid
     // Reset them
@@ -1439,7 +1441,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .where('log', '==', '') // Empty string
     .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))
     .get()
-  console.log(`There are ${brokenRaids.docs} expired raids`)
+  console.log(`There are ${brokenRaids.docs} broken raids`)
   for (const doc of brokenRaids.docs) {
     const raid = doc.data() as DbRaid
     // Reset them
