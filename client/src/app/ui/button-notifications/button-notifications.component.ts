@@ -27,6 +27,10 @@ export class ButtonNotificationsComponent implements OnInit {
     return this.notifications.length - this.ackedNotificationCount
   }
 
+  get invNotifications() {
+    return this.notifications.reverse()
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
