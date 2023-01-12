@@ -1106,7 +1106,7 @@ export const unovaBuilder = {
       
     ],
     novelMoves: [[],
-      ['Seed Bomb', 'Electroweb', 'Camouflage'],
+      ['Seed Bomb', 'Air Slash', 'Camouflage'],
       ['Razor Wind', 'Poison Powder'],
       ['Electroweb', 'Sleep Powder'],
       ['Cut', 'Synthesis'],
@@ -1414,7 +1414,7 @@ export const unovaBuilder = {
     ],
   }),
   'potw-555': ensurePkmnBuilder({
-    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'], needForm: false,
+    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'], needForm: 'ordinary',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball', weight: 92.9,
     eggBase: 'potw-554', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its internal fire burns at 2,500° F, making enough power that it can destroy a dump truck with one punch.`,
@@ -1718,7 +1718,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dragon Claw', 'Scary Face'],
-      ['Smack Down', 'Bulldoze', 'Quick Guard'],
+      ['Smack Down', 'Pluck', 'Quick Guard'],
       ['Zen Headbutt', 'Switcheroo'],
       ['Bulldoze', 'Rock Slide', 'Roost']
     ],
@@ -1743,9 +1743,9 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dragon Claw', 'Scary Face'],
-      ['Head Smash', 'Earthquake', 'Quick Guard'],
+      ['Head Smash', 'Pluck', 'Quick Guard'],
       ['Zen Headbutt', 'Switcheroo'],
-      ['Heat Wave', 'Roost'],
+      ['Earthquake', 'Roost'],
     ],
   }),
   'potw-568': ensurePkmnBuilder({
@@ -2773,7 +2773,7 @@ export const unovaBuilder = {
       'Laser Focus', 
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Iron Tail', 'Swords Dance'],
+      ['Psycho Cut', 'Iron Tail', 'Swords Dance'],
       ['Razor Wind', 'Poison Jab', 'Scary Face'],
       ['Outrage', 'Reversal', 'Dragon Dance'],
       ['Earthquake', 'Rock Slide', 'Hone Claws'],

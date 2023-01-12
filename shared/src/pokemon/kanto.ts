@@ -99,7 +99,7 @@ export const kantoBuilder = {
       'Grass Whistle', 
     ],
     novelMoves: [[],
-      ['Earthquake'],
+      ['Mud Bomb'],
       ['Frenzy Plant', 'Echoed Voice', 'Growth'],
       ['Grass Pledge', 'Outrage', 'Leech Seed'],
       ['Petal Blizzard', 'Acid', 'Earthquake', 'Synthesis'],
@@ -2095,7 +2095,7 @@ export const kantoBuilder = {
       'Mist', 'Confide', 
     ],
     novelMoves: [[],
-      ['Ice Punch'],
+      ['Double Slap'],
       ['Rock Slide', 'Belly Drum'],
       ['Ice Punch', 'Rain Dance'],
       ['Bubble', 'Blizzard', 'Refresh'],
@@ -5055,8 +5055,8 @@ export const kantoBuilder = {
       
     ],
     "novelMoves": [[],
-      ["Hyper Beam", "Ancient Power"], // var1
-      ['Ancient Power', 'Solar Beam'],
+      ["Hyper Beam", "Steel Wing"], // var1
+      ['Ancient Power', 'Weather Ball'],
       ['Air Cutter', 'Solar Beam', 'Sunny Day'],
       ['Hyper Voice', 'Roost'],
     ],

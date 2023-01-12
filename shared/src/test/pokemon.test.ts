@@ -211,3 +211,30 @@ test('Alolan forms', t => {
   t.is(alolan.type1, 'Dark')
   t.false(alolan.tiers!.includes('Red Cup'))
 })
+
+test('Duplicate novel moves are not TM-able', t => {
+  const tms = Object.keys(ITEMS)
+    .filter(x => x.startsWith('tm-'))
+    .map(x => x.substring(3))
+  const overlaps: {id: string, move: string}[] = []
+  for (const key of Object.keys(Pkmn.datastore)) {
+    const pkmn = Pkmn.get(key)!
+    if (!pkmn.novelMoves) continue
+    const allMoves: string[] = []
+    for (let i = 1; i < pkmn.novelMoves.length; i++) {
+      for (let j = 0; j < pkmn.novelMoves[i].length; j++) {
+        if (allMoves.includes(pkmn.novelMoves[i][j])) {
+          overlaps.push({id: key, move: pkmn.novelMoves[i][j]})
+        }
+        allMoves.push(pkmn.novelMoves[i][j])
+      }
+    }
+  }
+
+  for (const o of overlaps) {
+    if (tms.includes(o.move)) {
+      t.fail(`${o.id} has the same TM move ${o.move} in many places`)
+    }
+  }
+  t.pass()
+})

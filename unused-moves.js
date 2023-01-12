@@ -59,7 +59,7 @@ const potwIntroducedGen7 = [
   'Vise Grip', 'Psybeam', 'Absorb', 'Psybeam', 'Tail Whip', 'Leer',
   'Growl', 'Twister', 'Beat Up', 'Harden', 'Constrict', 'Meditate',
   'Natural Gift', 'Revenge', 'Trick', 'Teeter Dance', 'Retaliate',
-  'Payback', 'Assurance',
+  'Payback', 'Assurance', 'Reversal',
 ]
 
 // Sans Move Tutor 6 moves
