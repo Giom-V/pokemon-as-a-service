@@ -845,8 +845,6 @@ export namespace F {
       /** @deprecated We can now infer from the client */
       name2: string
       changeType: ChangeType
-      /** @deprecated Use client-side UI construction */
-      html: string
     }
   }
 

@@ -196,16 +196,14 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
   }
 
   const name1 = targetBadge.toLabel()
-  const name2 = Badge.fromLegacy(currentBadge).toLabel() ?? 'Missingno'
+  const name2 = new Badge(currentBadge).toLabel() ?? 'Missingno'
   return {
     target,
     transform: currentBadge,
-    species: Badge.fromLegacy(currentBadge).toString(),
+    species: new Badge(currentBadge).toString(),
     name1,
     name2,
     changeType,
-    html: `Congratulations! Your ${name1} has evolved into ${name2}!` +
-      `<br><img src="${Sprite.pkmn(currentBadge)}" />`,
   }
 }
 
@@ -275,8 +273,6 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
     name1: badge.toLabel(),
     name2: badge.toLabel(),
     changeType: 'RESTORED',
-    html: `Congratulations! Your ${itemDb.label} has been converted into ${badge.toLabel()}!` +
-    `<br><img src="${badge.toSprite()}" />`,
   }
 }
 

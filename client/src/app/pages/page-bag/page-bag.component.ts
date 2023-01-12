@@ -148,7 +148,6 @@ export class PageBagComponent implements OnInit, OnDestroy {
               species: undefined,
               transform: undefined,
               name2: undefined,
-              html: undefined,
             }
             console.log(this.itemUse)
             this.dialog.nativeElement!.showModal()
@@ -191,7 +190,6 @@ export class PageBagComponent implements OnInit, OnDestroy {
         species: undefined,
         transform: undefined,
         name2: undefined,
-        html: undefined,
       }
       this.dialog.nativeElement!.showModal()
 
