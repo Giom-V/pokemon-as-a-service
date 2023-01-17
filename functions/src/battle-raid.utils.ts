@@ -82,12 +82,12 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   {
     ...sharedSettings[1],
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7.75
-      opponent.currentHp *= 7.75
+      opponent.totalHp *= 7.25
+      opponent.currentHp *= 7.25
       opponent.attack *= 3.25
       opponent.spAttack *= 3.25
-      opponent.defense *= 4.25
-      opponent.spDefense *= 4.25
+      opponent.defense *= 4
+      opponent.spDefense *= 4
       opponent.speed *= 2
     },
     moves: (self: Pokemon) => {
