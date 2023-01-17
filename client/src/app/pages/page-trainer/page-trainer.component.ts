@@ -11,7 +11,7 @@ import { Globe } from '../../../../../shared/src/locations-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { battleRanking } from '../../../../../shared/src/prizes';
-import { Users, F } from '../../../../../shared/src/server-types';
+import { Users, F, notificationTypes } from '../../../../../shared/src/server-types';
 import { egg, quest } from '../../../../../shared/src/sprites';
 
 declare var window: any;
@@ -28,6 +28,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   user?: Users.Doc
   settings: Record<string, any> = {}
   localSettings: Record<string, any> = {}
+  notificationTypes = notificationTypes
   exec = {
     getForbes: false,
     closeAccount: false,

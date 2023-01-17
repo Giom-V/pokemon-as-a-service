@@ -87,6 +87,27 @@
   </mat-select>
 
   <br><br>
+  <strong>Notifications</strong>
+  <br>
+  <table *ngIf="false">
+    <tr>
+      <td></td>
+      <td>In-App Notification</td>
+      <td>Push Notification</td>
+    </tr>
+    <tr *ngFor="let not of notificationTypes">
+      <td>
+        {{not}}
+      </td>
+      <td>
+        <mat-slide-toggle [(ngModel)]="settings.notification?.[not].inapp" (click)="updateSetting('notification.' + not + '.inapp')"></mat-slide-toggle>
+      </td>
+      <td>
+        <mat-slide-toggle [(ngModel)]="settings.notification?.[not].push" (click)="updateSetting('notification.' + not + '.push')"></mat-slide-toggle>
+      </td>
+    </tr>
+  </table>
+  <br>
   <button mat-button (click)="clearFcm()" [disabled]="exec.clearFcm">
     <mat-icon>delete_forever</mat-icon>
     Clear all Firebase Cloud Messaging tokens
