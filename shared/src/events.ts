@@ -139,6 +139,18 @@ export const Events = {
       return date.month() === 0 && date.date() === 6
     }
   }),
+  'LUNAR_NY': assert<Event>({
+    title: 'Lunar New Year',
+    description: 'Another year over, the new one just the same (except with Rabbits)',
+    frequentSpecies: [P.Bunnelby],
+    encounterHoldItems: ['stardust'],
+    shinyRate: 1.25, // Moderate increase
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // Officially on the 22nd but celebrations start on Friday.
+      return date.month() === 0 && date.date() <= 22 && date.date() >= 20
+    }
+  }),
   'MEWTWO_BIRTHDAY': assert<Event>({
     title: 'The Birthday of Mewtwo',
     description: 'On this day, long ago, Mewtwo was born.',
