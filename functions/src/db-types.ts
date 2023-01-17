@@ -7,7 +7,7 @@ import { BadgeId } from '../../shared/src/pokemon/types';
 import { Tier } from "../../shared/src/battle-tiers"
 import { TPokemon } from "../../shared/src/badge-inflate";
 import { BerryPlot } from "../../shared/src/farming";
-import { Notification } from "../../shared/src/server-types";
+import { Notification, NotificationValue } from "../../shared/src/server-types";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -148,7 +148,8 @@ export namespace Users {
       /**
        * Enable tagging of Pokemon.
        */
-      flagTag?: boolean
+      flagTag?: boolean,
+      // notification: NotificationValue,
     }
     /**
      * Record of current research tasks and their progress.

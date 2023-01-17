@@ -13,7 +13,7 @@ import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
-import { F, settingKeys } from '../../shared/src/server-types';
+import { F, notificationTypes, settingKeys } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge } from '../../shared/src/badge3';
 
@@ -100,6 +100,20 @@ export const settings = functions.https.onCall(async (data: F.Settings.Req, cont
       })
       somethingHappened = true
     }
+    // for (const notificationType of notificationTypes) {
+    //   if (data[notificationType].inapp) {
+    //     await usersRef.update({
+    //       [`settings.${notificationType}.inapp`]: data[setting]
+    //     })
+    //     somethingHappened = true
+    //   }
+    //   if (data[notificationType].push) {
+    //     await usersRef.update({
+    //       [`settings.${notificationType}.push`]: data[setting]
+    //     })
+    //     somethingHappened = true
+    //   }
+    // }
   }
 
   if (somethingHappened) {

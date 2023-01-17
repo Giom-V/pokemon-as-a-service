@@ -668,16 +668,22 @@ export const voyage_publicize = functions.https.onCall(async (data: VoyagePublic
   await db.collection('voyages').doc(voyageId).update({isPublic: true})
 
   await db.runTransaction(async transaction => {
-    const publicDoc = await transaction.get(db.collection('voyages').doc('_public'))
-    const {entries} = publicDoc.data() as PublicVoyages
+    const publicRef = db.collection('voyages').doc('_public')
+    const publicDoc = await transaction.get<PublicVoyages>(publicRef)
+    const {entries} = publicDoc.data()
 
     if (voyageId in entries) {
       throw new functions.https.HttpsError('already-exists',
         'This voyage is already marked as public.')
     }
 
-    await transaction.update(publicDoc.ref, {
-      [`entries.${voyageId}`]: doc.
+    await transaction.update(publicRef, {
+      [`entries.${voyageId}`]: doc,
     })
   })
+
+  return {
+    voyageId,
+    vid: voyage.vid,
+  }
 })

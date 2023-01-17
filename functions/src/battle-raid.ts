@@ -1472,6 +1472,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
       link: `/raids?${doc.id}`,
       msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid was reset.`,
       body: 'The raid had gotten stuck somehow. Revisit the page to try running it again.',
+      icon: item('raidpass'),
       timestamp: Date.now()
     }
     await db.collection('users').doc(raid.host).update({

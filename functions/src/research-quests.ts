@@ -152,6 +152,7 @@ const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: 
     return rc >= val.level && val.active
   }))
   const researchId = (() => {
+    // eslint-disable-next-line no-constant-condition
     while (true) {
       const randomId = randomItem(Object.keys(availableResearch))
       if (!activeResearch[randomId]) {
