@@ -26,6 +26,7 @@ interface DexRegion {
 interface Sprite {
   badge: PokemonId
   registered: boolean
+  hold?: string
 }
 
 interface MoveDex {
@@ -192,6 +193,43 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             sprites: formSprites,
             emoji: '',
           })
+
+          // Megas
+          const megaSpritesSet = new Set<Sprite>()
+          const items = Object.keys(this.userItems) as ItemId[]
+          for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+            const id = parseInt(badgeId.substring(5))
+            // Any megastone will do
+            if (pokemon.mega) {
+              const megastone = `${pokemon.species.toLowerCase()}ite` as ItemId
+              // const badge = `${badgeId}-mega`
+              const badge = Pokemon(id)
+              const registered = items.includes(megastone)
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+            }
+            if (pokemon.megax) {
+              const megastone = `${pokemon.species.toLowerCase()}itex` as ItemId
+              // const badge = `${badgeId}-megax`
+              const badge = Pokemon(id)
+              const registered = items.includes(megastone)
+              megaSpritesSet.add({ badge, registered, hold: 'charizarditex' })
+            }
+            if (pokemon.megay) {
+              const megastone = `${pokemon.species.toLowerCase()}itey` as ItemId
+              // const badge = `${badgeId}-megay`
+              const badge = Pokemon(id)
+              const registered = items.includes(megastone)
+              megaSpritesSet.add({ badge, registered, hold: 'charizarditey' })
+            }
+          }
+          const megaSprites = [...megaSpritesSet]
+          this.living.push({
+            label: 'Mega Evolutions',
+            total: megaSprites.length,
+            count: megaSprites.filter(r => r.registered).length,
+            sprites: megaSprites,
+            emoji: '',
+          })
         }, LAZY_LOAD_MS) // Jump to tab, then run.
         break;
       case 2: // Shiny Dex
@@ -206,6 +244,29 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
               sprites,
               emoji: this.getRegionEmoji(r, sprites.filter(r => r.registered).length)
             }
+          })
+
+          // Living Dex+
+          const formSpritesSet = new Set<Sprite>()
+          const keys = Object.keys(this.userPokemon) as PokemonId[]
+          for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+            if (badgeId.length > 8) continue; // Skip the potw-479-heat since it exists elsewhere
+            const id = parseInt(badgeId.substring(5))
+            let badge;
+            if (pokemon.syncableForms) {
+              for (const form of pokemon.syncableForms) {
+                badge = Pokemon(id, {form, shiny: true})
+                this.processVariantSprite(formSpritesSet, keys, badge)
+              }
+            }
+          }
+          const formSprites = [...formSpritesSet]
+          this.shiny.push({
+            label: 'Forms',
+            total: formSprites.length,
+            count: formSprites.filter(r => r.registered).length,
+            sprites: formSprites,
+            emoji: '',
           })
         }, LAZY_LOAD_MS)
         break;

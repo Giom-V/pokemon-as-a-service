@@ -30,7 +30,7 @@
       <br>
       <div>
         <span *ngFor="let sprite of r.sprites">
-          <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
+          <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true" [held]="sprite.hold">
           </sprite-pokemon>
           <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" [dialog]="true" [uncaught]="true" class="uncaught">
           </sprite-pokemon>
