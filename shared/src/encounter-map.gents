@@ -2,6 +2,7 @@ const {ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, HOLD_ITEMS_50} = require('../../
 const { Globe } = require('../../functions/lib/shared/src/locations-list')
 
 const pokemonMap = {}
+const conditionMap = {}
 
 const user = {
   items: {
@@ -30,6 +31,23 @@ for (const [item, tableFn] of Object.entries(ENCOUNTERS)) {
       pokemonMap[l.pokemon].push(encounter)
     } else {
       pokemonMap[l.pokemon] = [encounter]
+    }
+  })
+}
+
+for (const [item, tableFn] of Object.entries(ENCOUNTERS)) {
+  const {list} = tableFn(user, date, location, 'Client',
+    {friendSafari: '01234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'})
+  list.forEach(l => {
+    if (l.pokemon === undefined) return
+    const encounter = {
+      ...l,
+      item,
+    }
+    if (l.pokemon in conditionMap) {
+      conditionMap[l.pokemon].push(encounter)
+    } else {
+      conditionMap[l.pokemon] = [encounter]
     }
   })
 }
@@ -64,6 +82,9 @@ for (const [key, value] of Object.entries(HOLD_ITEMS_50)) {
 
 console.log('export const ENCOUNTER_MAP = ')
 console.log(JSON.stringify(pokemonMap).replace(/}],"/g, '}],\n"'))
+
+console.log('export const ENCOUNTER_CONDITION = ')
+console.log(JSON.stringify(conditionMap).replace(/}],"/g, '}],\n"'))
 
 console.log('export const HOLD_ITEMS = ')
 console.log(JSON.stringify(itemMap).replace(/],"/g, '],\n"'))

@@ -107,7 +107,7 @@ interface EncounterRule {
   time?: TimeOfDay
 }
 
-type EncounterParamFormat = 'Pokedex' | 'List'
+type EncounterParamFormat = 'Pokedex' | 'List' | 'Client'
 
 interface EncounterParams {
   user: Users.Doc
@@ -197,6 +197,14 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
           msg.push(`${opts.others.length} more conditions`)
         }
         return msg
+      })()
+    }]
+  } else if (params.format === 'Client') {
+    return [{
+      pokemon,
+      rarity: opts.count || 2,
+      method: (() => {
+        return opts
       })()
     }]
   }
