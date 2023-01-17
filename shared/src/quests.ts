@@ -45,6 +45,7 @@ export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
 export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 export const CATCH_CHARM_BW = 'JUNIPER'
 export const CATCH_CHARM_XY = 'SYCAMORE'
+export const CATCH_CHARM_SM = 'KUKUI'
 
 export interface Quest {
   docId: string
@@ -57,7 +58,7 @@ export interface Quest {
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
     'DX_DNA_RNA_SPACE' | 'vJHZReab8dpsCgz6ixJy' |
-    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER' | 'SYCAMORE',
+    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER' | 'SYCAMORE' | 'KUKUI',
   completion?: string
 }
 
@@ -286,39 +287,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Kukui lives in the Alola region and is an expert on Z-Moves. Can you help with his research?'],
   quest: L.ZRing,
   item: 'zpowerring',
-}, /*{
-  docId: ADRENALINE,
-  badge: 'potw-item-adrenalineorb',
-  title: 'Save our Ship!',
-  gate: CATCH_CHARM_XY,
-  hint: ['Pokémon may call for help when they feel trapped. Can you catch those helper Pokémon as well?'],
-  quest: L.AdrenalineOrb,
-  item: 'adrenalineorb',
 }, {
-  docId: FORAGEBAG,
-  badge: 'potw-item-foragebag',
-  title: 'Nectar Collector',
-  gate: CATCH_CHARM_XY,
-  hint: ['All around the world are colorful flowers. Closer inspection may reveal something even more.'],
-  quest: L.ForageBag,
-  item: 'foragebag',
-}, {
-  docId: ITEMFINDER,
-  badge: 'potw-item-itemfinder',
-  title: 'Scanning for buried treasure',
-  gate: CATCH_CHARM_XY,
-  hint: ['Alola has many beaches. Historical records tell of many treasures beneath them.'],
-  quest: L.ItemFinder,
-  item: 'itemfinder',
-}, {
-  docId: MELTANBOX,
-  badge: 'potw-item-meltanbox',
-  title: 'What is this thing? It looks like a placeholder!',
-  gate: CATCH_CHARM_XY,
-  hint: ['A small odd-looking thing is becoming more common. What is it exactly? How can you get one close enough?'],
-  quest: L.Meltan,
-  item: 'meltanbox',
-}, */{
   docId: L.CRAFTING,
   badge: 'potw-item-craftingkit',
   title: 'Homemade Goods, Made with Love',
@@ -326,7 +295,39 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['You decide to study the history and crafting of the ancient Sinnoh region.'],
   quest: L.CraftingKit,
   item: 'craftingkit',
-},]
+}, {
+  docId: ADRENALINE,
+  badge: 'potw-item-adrenalineorb',
+  title: 'Save our Ship!',
+  gate: CATCH_CHARM_SM,
+  hint: ['Pokémon may call for help when they feel trapped. Can you catch those helper Pokémon as well?'],
+  quest: L.AdrenalineOrb,
+  item: 'adrenalineorb',
+}, /*{
+  docId: FORAGEBAG,
+  badge: 'potw-item-foragebag',
+  title: 'Nectar Collector',
+  gate: CATCH_CHARM_SM,
+  hint: ['All around the world are colorful flowers. Closer inspection may reveal something even more.'],
+  quest: L.ForageBag,
+  item: 'foragebag',
+}, {
+  docId: ITEMFINDER,
+  badge: 'potw-item-itemfinder',
+  title: 'Scanning for buried treasure',
+  gate: CATCH_CHARM_SM,
+  hint: ['Alola has many beaches. Historical records tell of many treasures beneath them.'],
+  quest: L.ItemFinder,
+  item: 'itemfinder',
+}, {
+  docId: MELTANBOX,
+  badge: 'potw-item-meltanbox',
+  title: 'What is this thing? It looks like a placeholder!',
+  gate: CATCH_CHARM_SM,
+  hint: ['A small odd-looking thing is becoming more common. What is it exactly? How can you get one close enough?'],
+  quest: L.Meltan,
+  item: 'meltanbox',
+}, */]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,
@@ -823,7 +824,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.TypeNull,
   badge: 'typenull',
   title: 'The chimera of Aether',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['While in the Aether Foundation you spot something unusual.'],
   encounter: P.Type_Null,
   recyclable: true,
@@ -832,7 +833,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.TapuKoko,
   badge: 'tapukoko',
   title: 'The Guardian of Mele Mele Island',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['An Electric-type Pokémon is said to protect the island.'],
   encounter: P.Tapu_Koko,
   recyclable: true,
@@ -841,7 +842,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.TapuLele,
   badge: 'tapulele',
   title: 'The Guardian of Akala Island',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['A Psychic-type Pokémon is said to protect the island.'],
   encounter: P.Tapu_Lele,
   recyclable: true,
@@ -850,7 +851,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.TapuBulu,
   badge: 'tapubulu',
   title: "The Guardian of Ula'Ula Island",
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['A Grass-type Pokémon is said to protect the island.'],
   encounter: P.Tapu_Bulu,
   recyclable: true,
@@ -859,7 +860,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.TapuFini,
   badge: 'tapufini',
   title: 'The Guardian of Poni Island',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['A Water-type Pokémon is said to protect the island.'],
   encounter: P.Tapu_Fini,
   recyclable: true,
@@ -868,7 +869,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.SunFlute,
   badge: 'solgaleo',
   title: 'The Beast Who Devours the Sun',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['This Pokémon reminds you of the sun.'],
   item: 'sunflute',
 }, {
@@ -876,7 +877,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.MoonFlute,
   badge: 'solgaleo',
   title: 'The Bat Who Devours the Moon',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['This Pokémon reminds you of the moon.'],
   item: 'moonflute',
 }, {
@@ -884,7 +885,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Necrozma,
   badge: 'necrozma',
   title: 'The Prism Pokémon',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something is stirring underground and inching towards the light.'],
   encounter: P.Necrozma,
   recyclable: true,
@@ -893,7 +894,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.NecrozmaUltra,
   badge: 'necrozmaz',
   title: 'The Ultra Light Eater',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Your Necrozma is getting hungry for more light.'],
   item: 'zultranecrozium',
 }, {
@@ -901,7 +902,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.NSolarizer,
   badge: 'nsolarizer',
   title: 'Solar Fusion',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['A mysterious inventor offers you a chance to bind to the sun.'],
   item: 'nsolarizer',
 }, {
@@ -909,7 +910,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.NLunarizer,
   badge: 'nlunarizer',
   title: 'Lunar Fusion',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['A mysterious inventor offers you a chance to bind to the moon.'],
   item: 'nlunarizer',
 }, {
@@ -917,7 +918,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Nihilego,
   badge: 'nihilego',
   title: 'UB-01 SYMBIONT',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something came out of the Ultra Wormhole!'],
   encounter: P.Tapu_Fini,
   recyclable: true,
@@ -926,7 +927,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Buzzwole,
   badge: 'buzzwole',
   title: 'UB-02 ABSORPTION',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something swole came out of the Ultra Wormhole!'],
   encounter: P.Buzzwole,
   recyclable: true,
@@ -935,7 +936,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Pheramosa,
   badge: 'pheramosa',
   title: 'UB-02 BEAUTY',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something elegant came out of the Ultra Wormhole!'],
   encounter: P.Pheromosa,
   recyclable: true,
@@ -944,7 +945,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Xurkitree,
   badge: 'xurkitree',
   title: 'UB-03 LIGHTING',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something bright came out of the Ultra Wormhole!'],
   encounter: P.Xurkitree,
   recyclable: true,
@@ -953,7 +954,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Celesteela,
   badge: 'celesteela',
   title: 'UB-04 BLASTER',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something tall came out of the Ultra Wormhole!'],
   encounter: P.Celesteela,
   recyclable: true,
@@ -962,7 +963,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Kartana,
   badge: 'kartana',
   title: 'UB-04 BLADE',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something sharp came out of the Ultra Wormhole!'],
   encounter: P.Kartana,
   recyclable: true,
@@ -971,7 +972,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Guzzlord,
   badge: 'guzzlord',
   title: 'UB-05 GLUTTONY',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something massive came out of the Ultra Wormhole!'],
   encounter: P.Guzzlord,
   recyclable: true,
@@ -980,7 +981,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Stakataka,
   badge: 'stakataka',
   title: 'UB-?? ASSEMBLY',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something sturdy came out of the Ultra Wormhole!'],
   encounter: P.Stakataka,
   recyclable: true,
@@ -989,7 +990,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   quest: L.Blacephalon,
   badge: 'blacephalon',
   title: 'UB-?? BURST',
-  gate: CATCH_CHARM_XY, // FIXME
+  gate: CATCH_CHARM_SM,
   hint: ['Something funny came out of the Ultra Wormhole!'],
   encounter: P.Blacephalon,
   recyclable: true,
@@ -1047,14 +1048,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyHoopa',
-  badge: 'potw-720-unbound-shiny',
-  boss: Potw(P.Hoopa, {shiny: true, var: 1, form: 'unbound'}),
-  title: 'Hoopa Unbound Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyMew2',
+  badge: 'potw-151-shiny',
+  boss: Potw(P.Mew, {shiny: true, var: 2}),
+  title: 'Shiny Mew Raids',
   count: 1_500_000,
-  hint: ['A global pot of 1,500,000 Poké Balls will unlock a week of Hoopa raids.']
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Mew raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{

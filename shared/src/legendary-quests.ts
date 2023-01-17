@@ -19,6 +19,7 @@ export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
 export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 export const CATCH_CHARM_BW = 'JUNIPER'
 export const CATCH_CHARM_XY = 'SYCAMORE'
+export const CATCH_CHARM_SM = 'KUKUI'
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
 
 /**
