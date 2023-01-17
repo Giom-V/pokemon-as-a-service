@@ -140,28 +140,7 @@ echo "
 (async () => {
   try {
 const x = [
-  'potw-020-totem',
-  'potw-025-alolan',
-  'potw-027-alolan',
-  'potw-028-alolan',
-  'potw-037-alolan',
-  'potw-038-alolan',
-  'potw-050-alolan',
-  'potw-051-alolan',
-  'potw-052-alolan',
-  'potw-074-alolan',
-  'potw-074-alolan-shiny',
-  'potw-075-alolan',
-  'potw-076-alolan',
-  'potw-088-alolan',
-  'potw-088-alolan-shiny',
-  'potw-089-alolan',
-  'potw-710',
-  'potw-720-confined-shiny',
-  'potw-720-unbound-shiny',
-  'potw-745-dusk',
-  'potw-745-midday',
-  'potw-745-midnight',
+  'potw-670-eternal',
 ]
 
 for (const y of x) {
