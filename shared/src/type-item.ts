@@ -544,6 +544,7 @@ export type SouvenirId =
   'purplenectar' |
   'rednectar' |
   'yellownectar' |
+  'gimmighoulcoin' |
   'bottlecaphp' |
   'bottlecapatk' |
   'bottlecapdef' |

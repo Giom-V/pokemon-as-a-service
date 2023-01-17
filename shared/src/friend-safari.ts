@@ -116,7 +116,7 @@ export const FriendSafariMap: FriendSafariMapping = {
   H: [P.Tropius, P.Rufflet, P.Fletchinder, P.Hawlucha], // Flying
   I: [P.Sableye, P.Yamask, P.Frillish, P.Honedge], // Ghost
   J: [P.Maractus, P.Quilladin, P.Bayleef, P.Gogoat], // Grass
-  K: [Potw(P.Gastrodon, {form: 'east_sea'}), P.Palpitoad, P.Diggersby, P.Baltoy], // Ground
+  K: [P.Gastrodon, P.Palpitoad, P.Diggersby, P.Baltoy], // Ground
   L: [P.Dewgong, P.Shellder, P.Lapras, P.Piloswine], // Ice
   M: [P.Chansey, P.Ditto, P.Eevee, P.Smeargle], // Normal
   N: [P.Muk, P.Drapion, P.Toxicroak, P.Whirlipede], // Poison

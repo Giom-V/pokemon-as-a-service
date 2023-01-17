@@ -93,6 +93,22 @@ test('Personality parsing', t => {
     affectionate: false,
   }, 351)
   t.is('iYLY3', maleCastform, 'Castform gender should not matter')
+
+  const femaleBlueShinyBasculin3 = B.fromPersonality({
+    gender: 'female',
+    pokeball: 'pokeball',
+    shiny: true,
+    variant: 3,
+    location: 'US-MTV',
+    affectionate: false,
+    form: 'blue_stripe',
+  }, 550)
+  t.is('cw64', femaleBlueShinyBasculin3, 'Basculin should parse')
+  const inversedBlueShinyBasculin3 = B.toPersonality('cw64', 550)
+  t.is('blue_stripe', inversedBlueShinyBasculin3.form)
+  t.is(3, inversedBlueShinyBasculin3.variant)
+  t.is(true, inversedBlueShinyBasculin3.shiny)
+  t.is('', inversedBlueShinyBasculin3.gender, 'Basculin does not have a gender')
 })
 
 test('Personality encoding', t => {

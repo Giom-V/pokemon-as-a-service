@@ -305,6 +305,7 @@ export const Z_CRYSTALS: ItemId[] = [
   'zflyinium', 'znormalium',
   'zbuginium', 'zrockium',
   'zfightinium', 'zpsychicium',
+  'zelectrium', 'zicium', 'zghostium',
 ] // TODO
 
 /**
