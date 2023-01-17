@@ -196,15 +196,18 @@ export class PokedexDialog implements OnInit, OnDestroy {
 
     const {pokemon} = this.user
     const badgeSet: Set<PokemonId> = new Set(Object.keys(pokemon) as PokemonId[])
-    this.caughtForms = []
+    const allCaughtForms = []
     // Need to find the simplest form, but then reconvert that to a canonical badge
     const simple = Badge.fromLegacy(this.badge.toSimple()).toString()
     badgeSet.forEach(setId => {
       const {match} = Badge.match(simple, [setId], MATCH_REQS)
       if (match) {
-        this.caughtForms!.push(setId)
+        allCaughtForms!.push(setId)
       }
     })
+    this.caughtForms = [...new Set(allCaughtForms
+        .map(p => new Badge(p).toLegacyString())
+        .map(p => Badge.fromLegacy(p).toString()))]
     this.caughtForms.sort()
   }
 
