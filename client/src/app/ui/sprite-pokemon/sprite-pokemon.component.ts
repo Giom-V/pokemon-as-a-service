@@ -73,6 +73,7 @@ const validMegas = [
   styleUrls: ['./sprite-pokemon.component.css']
 })
 export class SpritePokemonComponent implements OnChanges {
+  @Input('animate') animate?: boolean = false
   @Input('badge') badge?: PokemonId | string
   @Input('held') held?: ItemId | string
   @Input('dialog') showDialog = false
@@ -113,7 +114,7 @@ export class SpritePokemonComponent implements OnChanges {
       }
       this.alt = pkmnBadge.toLabel()
       this.var = pkmnBadge.personality.variant
-      this.classes = `var${this.var}`
+      this.classes = `var${this.var} ${pkmnBadge.personality.shiny ? 'shiny' : ''} ${this.animate ? 'animate' : ''}`
     } else {
       this.src = ''
       this.alt = 'N/A'
