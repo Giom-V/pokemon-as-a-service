@@ -30,7 +30,7 @@ function getHover() {
   return {
     name: '',
     img: '',
-    t1: 'Status',
+    t1: '',
     type: '',
     hp: '0',
     attack: '0',
@@ -40,8 +40,8 @@ function getHover() {
     speed: '0',
     moves: '',
     key: '',
-    ball: 'pokeball',
-    location: 'US-MTV',
+    ball: '',
+    location: '',
   }
 }
 
@@ -52,6 +52,7 @@ function getHover() {
 })
 export class PokemonDialogComponent implements OnInit, OnDestroy {
   @Input('show') show: string = 'true'
+  @Input('max') max: number = 1000 // means no max
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('paginator') paginator?: MatPaginator
   @ViewChild('cel') celDialog: CelDialogComponent
@@ -82,6 +83,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     if (this.filteredEntries.length === 0) return 0
     const total = Object.values(this.filteredEntries)
       .map(([_, n]) => n)
+      .filter(n => !isNaN(n))
       .reduce((p, c) => p + c)
     return total
   }
@@ -114,6 +116,9 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
           this.filter = window.localStorage.getItem(this.localStorageKey)
           this.runCel()
         }
+        if (localStorage.getItem('pokemon-dialog.component.duplicate')) {
+          this.duplicate = localStorage.getItem('pokemon-dialog.component.duplicate') === 'true'
+        }
       } else {
         this.entries = []
       }
@@ -130,6 +135,10 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
 
   close() {
     this.dialog!.nativeElement.close()
+    if (this._selection.length === 0) {
+      // Clear all
+      this.reset()
+    }
     this.events.next('CLOSE')
   }
 
@@ -187,7 +196,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     const isSelected = this.isSelected(species, index)
     if (isSelected > -1) {
       this._selection.splice(isSelected, 1)
-    } else {
+    } else if (this._selection.length < this.max) {
       this._selection.push({species, index})
     }
     this.selection.next(this._selection.map(v => v.species))
@@ -230,6 +239,11 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
    */
   refilter() {
     this.filteredEntries = this.predicatedEntries.filter(([p, _]) => {
+      if ((p as string) === 'aq#nU-Zt') {
+        const vb = new Badge(p)
+        console.log('Bad Vivillon!', p, vb)
+        console.log('Bad Vivillon!', vb, vb.toLegacyString(), vb.toLabel(), get(vb.toLegacyString()))
+      }
       if (!this.filter) return true
       const badge = new Badge(p)
       const db = get(badge.toLegacyString())
@@ -262,6 +276,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     let index = 0
 
     const map = {}
+    localStorage.setItem('pokemon-dialog.component.duplicate', this.duplicate ? 'true' : 'false')
     if (this.duplicate) {
       this.filteredEntries.forEach(([key, value]) => {
         if (index > max) return

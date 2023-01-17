@@ -17,7 +17,7 @@
   <mat-slide-toggle [(ngModel)]="isPrivate">Private</mat-slide-toggle>
   <br>
   <div>
-    <pokemon-dialog #pokemon></pokemon-dialog>
+    <pokemon-dialog #pokemon [max]="maxItems"></pokemon-dialog>
     <button mat-button raised (click)="openItems()"><mat-icon>business_center</mat-icon>Select Item</button>
   </div>
   <br>

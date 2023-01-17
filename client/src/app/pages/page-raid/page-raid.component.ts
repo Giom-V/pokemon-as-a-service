@@ -12,7 +12,7 @@ import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattleRaidComponent } from 'src/app/ui/battle-raid/battle-raid.component';
-import { Users } from '../../../../../shared/src/server-types';
+import { Users, F } from '../../../../../shared/src/server-types';
 import { getAvailableBosses, bossPrizes, RaidBoss } from '../../../../../shared/src/raid-bosses';
 import { LocationService } from 'src/app/service/location.service';
 import { Globe, LocationId, iconMap } from '../../../../../shared/src/locations-list';
@@ -91,11 +91,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   raidBadId = false
   raid?: Raid
   user?: Users.Doc
-  raidList = {
-    time: flatten(RB.timeBoss),
-    terrain: flatten(RB.terrainBoss),
-    region: flatten(RB.regionBoss),
-    forecast: flatten(RB.forecastBoss),
+  locBossList = {
+    time: [...new Set(flatten(RB.timeBoss))],
+    terrain: [...new Set(flatten(RB.terrainBoss))],
+    region: [...new Set(flatten(RB.regionBoss))],
+    forecast: [...new Set(flatten(RB.forecastBoss))],
   }
   raidPrizes = potentialPrizes
   allTypePrizes = allTypePrizes
@@ -143,8 +143,10 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     // return arr
     //   .map(boss => Badge.fromLegacy(boss.species).toLabel() + (boss.condition ? "*" : ""))
     //   .join(', ')
-    return arr
-      .map(boss => Badge.fromLegacy(boss.species).toString())
+    const bosses = new Set<PokemonId>()
+    arr.map(boss => Badge.fromLegacy(boss.species).toString())
+      .forEach(b => bosses.add(b))
+    return [...bosses]
   }
   iconMap = iconMap
 
@@ -758,8 +760,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     this.exec.raidVote = true
     window.requestAnimationFrame(async () => {
       try {
-        await this.firebase.exec('swarm_vote', {
-          species: this.voter._value,
+        await this.firebase.exec<F.SwarmVote.Req, F.SwarmVote.Res>('swarm_vote', {
+          species: this.voter._value as BadgeId,
           position: 'raid',
         })
         this.snackbar.open('Thanks for voting!', '', {duration: 3000})

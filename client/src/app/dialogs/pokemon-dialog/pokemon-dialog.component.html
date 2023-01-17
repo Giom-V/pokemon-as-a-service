@@ -66,6 +66,8 @@
     </button>
   </mat-chip>
   <br><br>
+  <small *ngIf="max != 1000">&nbsp;Only {{max}} item(s) can be chosen.</small>
+  <br>
   <button mat-button raised (click)="close()" *ngIf="!_selection.length">Cancel</button>
   <button mat-button raised (click)="close()" *ngIf="_selection.length">Confirm</button>
 </dialog>

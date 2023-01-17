@@ -194,12 +194,19 @@ export class PageFarmComponent implements OnInit, OnDestroy {
 
   async plant(index: number) {
     this.items!.open()
+    this.items!.max = (() => {
+      let c = 0
+      for (let i = index; i < this.plots.length; i++) {
+        if (this.plots[i].empty) c++
+        else break
+      }
+      return c
+    })()
     this.items!.filter('berry')
     const subscription = this.items!.events.subscribe(async e => {
       if (e === 'CLOSE') {
         if (this.items!._selection.length) {
           // We can select multiple indexes here
-          // But we can only select one of each berry (picker limitation)
           const berry = (() => {
             return this.items!._selection.map(sel => sel.item)
           })() as BerryId[]
@@ -243,6 +250,14 @@ export class PageFarmComponent implements OnInit, OnDestroy {
 
   async fertilize(index: number) {
     this.items!.open()
+    this.items!.max = (() => {
+      let c = 0
+      for (let i = index; i < this.plots.length; i++) {
+        if (this.plots[i].canFertilize) c++
+        else break
+      }
+      return c
+    })()
     this.items!.filter('fertilizer')
     const subscription = this.items!.events.subscribe(async e => {
       if (e === 'CLOSE') {
