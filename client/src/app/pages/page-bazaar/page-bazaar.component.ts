@@ -1,6 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
+import { LocationService } from 'src/app/service/location.service';
+import getQuestArgs from 'src/app/to-requirements';
 import { BAZAAR, ItemId } from '../../../../../shared/src/items-list';
+import { Users } from '../../../../../shared/src/server-types';
 
 interface Merchant {
   key: string
@@ -16,17 +19,21 @@ interface Merchant {
 })
 export class PageBazaarComponent implements OnInit, OnDestroy {
   merchants: Merchant[] = []
-  items: {[item in ItemId]?: number} = {}
+  user?: Users.Doc;
+  items?: Record<ItemId, number>
   firebaseListener: any
 
-  constructor(private firebase: FirebaseService) {
-  }
+  constructor(
+    private firebase: FirebaseService,
+    private locations: LocationService,
+  ) {}
 
   ngOnInit() {
-    this.firebaseListener = this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user) {
-        this.items = user.items
-        this.refresh()
+        this.user = user
+        this.items = user.items as Record<ItemId, number>
+        await this.refresh()
       }
     })
   }
@@ -35,9 +42,10 @@ export class PageBazaarComponent implements OnInit, OnDestroy {
     this.firebaseListener?.unsubscribe()
   }
 
-  refresh() {
+  async refresh() {
+    const requirements = await getQuestArgs(this.user!, this.locations, this.firebase)
     const bazaarItems = Object.entries(BAZAAR)
-      .filter(([_, merchant]) => !merchant.isOpen(Date.now(), this.items))
+      .filter(([_, merchant]) => !merchant.isOpen(Date.now(), this.items!, requirements))
     this.merchants = bazaarItems.map(b => ({
       key: b[0],
       currency: b[1].currency,

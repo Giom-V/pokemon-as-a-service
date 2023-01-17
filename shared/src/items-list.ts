@@ -6,6 +6,7 @@ import * as P from './type-pokemon'
 // and the whole thing is just a string.
 import { get } from "./pokemon"
 import asLiterals from "./as-literals"
+import { CATCH_CHARM_SM, Requirements } from './legendary-quests'
 
 /**
  * Represents an item, something in the player inventory.
@@ -566,7 +567,11 @@ const ITEMS_TREASURE = {
     description: 'A piece of wood whittled down to resemble a Pokémon. People might be interested in buying it.',
     buy: 0, sell: 8,
   },
-  gimmighoulcoin: Placeholder({label: 'Gimmighoul Coin'}),
+  gimmighoulcoin: assert<Souvenir>({
+    label: 'Gimmighoul Coin', category: 'treasure',
+    description: 'A strange coin dropped by a small Pokémon. What currency is this used for?',
+    buy: 0, sell: 0, isSouvenir: true, functional: false, /* FIXME */
+  }),
 }
 
 const ITEMS_HOLD = {
@@ -3264,7 +3269,7 @@ export type Currency = keyof {[K in (typeof currencies)[number]]: string}
 
 interface Bazaar {
   name: string
-  isOpen: (date: number, items: Record<string, number>) => 0 | 1 | 2
+  isOpen: (date: number, items: Record<ItemId, number>, r: Requirements) => 0 | 1 | 2
   maxItems?: number // Max to buy at a time
   currency: Currency,
   items: {
@@ -4012,26 +4017,52 @@ export const BAZAAR = {
       rate: 2,
     }]
   }),
-  // aetherfoundation: assert<Bazaar>({
-  //   name: 'Aether Foundation',
-  //   isOpen: (date) => {
-  //     const timestamp = new Date(date)
-  //     const hours = timestamp.getUTCHours()
-  //     // 8am - 8pm
-  //     if (hours >= 8) {
-  //       return BAZAAR_OPEN
-  //     }
-  //     if (hours <= 20) {
-  //       return BAZAAR_OPEN
-  //     }
-  //     return BAZAAR_CLOSED
-  //   },
-  //   currency: 'pokeball',
-  //   items: [{
-  //     name: 'beastball',
-  //     rate: 10,
-  //   }]
-  // })
+  dentures: assert<Bazaar>({
+    name: 'Safari Zone Delivery',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const dow = timestamp.getUTCDay()
+      // Closed on weekends
+      if ([0, 6].includes(dow)) {
+        return BAZAAR_CLOSED
+      }
+      if (items.goldteeth > 0) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'safariball',
+      rate: 4,
+    }, {
+      name: 'competitionball',
+      rate: 4,
+    }]
+  }),
+  aetherfoundation: assert<Bazaar>({
+    name: 'Aether Foundation',
+    isOpen: (date, _, r) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      if (!r.hiddenItemsFound.includes(CATCH_CHARM_SM)) {
+        return BAZAAR_CLOSED
+      }
+      // 8am - 8pm
+      if (hours >= 8) {
+        return BAZAAR_OPEN
+      }
+      if (hours <= 20) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'beastball',
+      rate: 10,
+    }]
+  }),
 }
 
 export type BazaarId = keyof typeof BAZAAR

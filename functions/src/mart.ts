@@ -5,6 +5,8 @@ import { getMaxItemsToBuy } from './mart.utils'
 import { salamander } from '@fleker/salamander'
 import { Users } from './db-types'
 import {F} from '../../shared/src/server-types'
+import { toRequirements } from './users'
+import { Globe } from '../../shared/src/locations-list'
 
 const db = salamander(admin.firestore())
 
@@ -158,7 +160,8 @@ export const exchange_bazaar = functions.https.onCall(async (data: F.ExchangeBaz
 
     const {items} = doc.data()!
 
-    const openState = BAZAAR[bazaarId].isOpen(Date.now(), items as Record<string, number>)
+    const requirements = toRequirements(doc.data(), Globe[doc.data().location])
+    const openState = BAZAAR[bazaarId].isOpen(Date.now(), items as Record<string, number>, requirements)
     if (openState === BAZAAR_CLOSED) {
       throw new functions.https.HttpsError('invalid-argument',
         'This stall has closed')
