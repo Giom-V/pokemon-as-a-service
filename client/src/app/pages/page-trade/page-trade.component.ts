@@ -33,6 +33,7 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
   @ViewChild('items') items: DialogItemsComponent
   @ViewChild('gtsdialog') gtsDialog: ElementRef
   @ViewChild('gtstrade') gtsSprites: GtsTradeComponent
+  activeTradeRooms: [string, any][] = []
   roomId?: string
   yourOffer?: TradeOffer = {}
   otherOffer?: TradeOffer = {}
@@ -57,16 +58,31 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
         .replace('?', '')
         .replace('=', '')
       this.hostOrJoin(this.roomId)
+    } else {
+      this.firebase.subscribeUser(user => {
+        if (user) {
+          this.firebase.dbSearch('trades', {
+            ops: [
+              ['host.id', '==', this.firebase.getUid()],
+              ['active', '==', true]
+            ]
+          }, (snapshot) => {
+            const docs = snapshot.docs
+            this.activeTradeRooms = docs.map(doc => [doc.id, doc.data()])
+            console.log(`Found ${docs.length} open trade rooms`, this.activeTradeRooms)
+          })
+        }
+      })
     }
   }
 
   ngAfterViewInit(): void {
-    this.pokemon.events.subscribe(event => {
+    this.pokemon?.events.subscribe(event => {
       if (event === 'CLOSE') {
         this.updateOffer()
       }
     })
-    this.items.events.subscribe(event => {
+    this.items?.events.subscribe(event => {
       if (event === 'CLOSE') {
         this.updateOffer()
       }

@@ -3,6 +3,12 @@
     Like with the GTS, you can trade items and Pokémon. Pokémon may even
     evolve!
   </p>
+  <ul>
+    <li *ngFor="let room of activeTradeRooms">
+      <a *ngIf="room[1].player" href="/multiplayer/trade?{{room[0]}}">Open trade with {{room[1].player.ldap}}@</a>
+      <a *ngIf="!room[1].player" href="/multiplayer/trade?{{room[0]}}">Open trade</a>
+    </li>
+  </ul>
   <button mat-button raised (click)="create()" [disabled]="exec.create">
     <mat-icon>add_circle</mat-icon> Create Room
   </button>
@@ -35,10 +41,12 @@
   </h2>
   <pokemon-dialog #pokemon></pokemon-dialog>
   <dialog-items #items></dialog-items>
-  <button mat-button (click)="openItems()">
-    <mat-icon>business_center</mat-icon>
-    Include item
-  </button>
+  <div>
+    <button mat-button (click)="openItems()">
+      <mat-icon>business_center</mat-icon>
+      Include item
+    </button>
+  </div>
   <div *ngIf="yourOffer">
     <sprite-pokemon badge="{{yourOffer?.species}}" *ngIf="yourOffer.species"></sprite-pokemon>
     <br>
@@ -54,10 +62,12 @@
   </span>
 
   <br>
-  <button mat-button raised (click)="confirm()" [disabled]="exec.confirm">
-    <mat-icon>cable</mat-icon>
-    Confirm
-  </button>
+  <div>
+    <button mat-button raised (click)="confirm()" [disabled]="exec.confirm">
+      <mat-icon>cable</mat-icon>
+      Confirm
+    </button>
+  </div>
 </mat-card>
 
 <mat-card *ngIf="roomId">

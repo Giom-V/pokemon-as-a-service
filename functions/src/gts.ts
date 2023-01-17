@@ -174,7 +174,7 @@ export const gts_query = functions.https.onCall(async (data, context) => {
         user: userId == data.user ? userId : ''
       })
     } catch (e) {
-      console.error(`Error generating datum: ${data.id} ${e}`)
+      console.error(`Error generating datum: ${data.id} offer ${speciesId} lf ${lookingForId}`, e)
       throw new functions.https.HttpsError('unavailable',
         `Error generating datum: ${data.id} ${e}`)
     }
@@ -684,6 +684,30 @@ async function invalidateVeryStaleTrades() {
   return staleGtsDocs.docs.length
 }
 
+/**
+ * Any private trade room older than a week gets closed.
+ */
+async function invalidateOldTradeRooms() {
+  const now = Date.now()
+  const pruneDateFar = new Date(now - 1000 * 60 * 60 * 24 * 7) // 14 days
+  const staleTradeDocs = await db.collection('trades')
+    .where('timestamp', '<', pruneDateFar)
+    .where('active', '==', true)
+    .get()
+
+  for (const doc of staleTradeDocs.docs) {
+    // Mark as completed and as stale
+    console.log('iotr', doc.id)
+    // Oh geez this is very old
+    await db.runTransaction(async (transaction) => {
+      return transaction.update(doc.ref, {
+        active: false,
+      })
+    })
+  }
+  return staleTradeDocs.docs.length
+}
+
 async function generateLeaderboard() {
   const now = Date.now()
   const pruneDateFar = new Date(now - 1000 * 60 * 60 * 24 * 14) // 14 days
@@ -720,6 +744,7 @@ async function generateLeaderboard() {
 export const gts_prune_stale_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async () => {
   let stale = await invalidateUncompletedTrades()
   stale += await invalidateVeryStaleTrades()
+  stale += await invalidateOldTradeRooms()
   await cacheRebuild()
   await generateLeaderboard()
   return `Pruned old GTS entries (${stale})`
