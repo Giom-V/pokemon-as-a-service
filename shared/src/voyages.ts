@@ -66,6 +66,8 @@ export interface Doc {
   prizes: Prize[]
   /** Raids Firebase ID */
   raidId?: string
+  /** Whether it has already been marked as public. */
+  isPublic?: boolean
 }
 
 /** 4 buckets of items & Pokémon */
@@ -144,7 +146,7 @@ export const Voyages = {
       ['waterstone', 'relicsilver', 'dragonscale', 'pearl'],
       ['waterstone', 'relicsilver', 'dragonscale', 'bigpearl'],
       ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring'],
-      ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring', 'splashplate', 'icicleplate', 'skyplate'],
+      ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring', 'splashplate', 'icicleplate', 'skyplate', 'zwaterium', 'zflyinium', 'zicium'],
     ],
     pokemon: [
       [P.Wailmer, P.Remoraid, P.Tentacool, P.Corphish, P.Horsea, P.Oshawott],
@@ -196,7 +198,7 @@ export const Voyages = {
       ['firestone', 'flameorb', 'ironball', 'rockincense'],
       ['firestone', 'flameorb', 'ironball', 'rockyhelmet'],
       ['firestone', 'flameorb', 'ironball', 'magmarizer'],
-      ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate'],
+      ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate', 'zfirium'],
     ],
     pokemon: [
       [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Slugma, P.Charmander],
@@ -248,7 +250,7 @@ export const Voyages = {
       ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
       ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
       ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
-      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil', 'fistplate', 'stoneplate', 'icicleplate'],
+      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil', 'fistplate', 'stoneplate', 'icicleplate', 'zrockium', 'zfightinium', 'zicium'],
     ],
     pokemon: [
       [P.Zubat, P.Sneasel, P.Machop, P.Bergmite, P.Rhyhorn, P.Mankey],
@@ -300,7 +302,7 @@ export const Voyages = {
       ['skullfossil', 'rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'starpiece', /* 'mysteriousshard' */],
       ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'starpiece', /* 'mysteriousshard' */],
       ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'rarebone', /* 'mysteriousshard' */],
-      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'cometshard', /* 'mysteriousshard', */ 'earthplate', 'flameplate'],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'cometshard', /* 'mysteriousshard', */ 'earthplate', 'flameplate', 'zfirium', 'znormalium', 'zgroundium'],
     ],
     pokemon: [
       [P.Diglett, P.Sentret, P.Teddiursa, P.Bunnelby, P.Whismur, P.Patrat],
@@ -352,7 +354,7 @@ export const Voyages = {
       ['thunderstone', 'bignugget', 'nugget', 'metalcoat', 'ironball'],
       ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
       ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
-      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball', 'ironplate', 'zapplate', 'fistplate'],
+      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball', 'ironplate', 'zapplate', 'fistplate', 'zfightinium', 'zelectrium'],
     ],
     pokemon: [
       [P.Nosepass, P.Aron, P.Beldum, P.Mienfoo, P.Makuhita, P.Pichu],
@@ -404,7 +406,7 @@ export const Voyages = {
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
-      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate', 'zrockium'],
     ],
     pokemon: [
       [P.Geodude, P.Larvitar, P.Roggenrola, P.Solrock, P.Deino, P.Mawile, P.Woobat],
@@ -456,7 +458,7 @@ export const Voyages = {
       ['sunstone', 'balmmushroom'],
       ['balmmushroom', 'sunstone'],
       ['balmmushroom', 'sunstone'],
-      ['balmmushroom', 'sunstone', 'meadowplate', 'insectplate', 'toxicplate'],
+      ['balmmushroom', 'sunstone', 'meadowplate', 'insectplate', 'toxicplate', 'zgrassium', 'zbuginium', 'zpoisonium'],
     ],
     pokemon: [
       [P.Paras, P.Budew, P.Ledyba, P.Oddish, P.Sunkern, P.Chikorita],
@@ -508,7 +510,7 @@ export const Voyages = {
       ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
       ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
       ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
-      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil', 'icicleplate', 'splashplate', 'earthplate'],
+      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil', 'icicleplate', 'splashplate', 'earthplate', 'zwaterium', 'zgroundium', 'zicium'],
     ],
     pokemon: [
       [P.Swinub, P.Smoochum, P.Snorunt, P.Piplup, P.Snover, P.Stantler],
@@ -560,7 +562,7 @@ export const Voyages = {
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
-      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil', 'splashplate', 'dreadplate', 'meadowplate'],
+      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil', 'splashplate', 'dreadplate', 'meadowplate', 'zgrassium', 'zwaterium'],
     ],
     pokemon: [
       [P.Clamperl, P.Carvanha, P.Corsola, P.Seel, P.Magikarp, P.Wailmer],
@@ -597,58 +599,58 @@ export const Voyages = {
       }]
     }
   }),
-  // EERIE_GRAVEYARD: assert<Voyage>({
-  //   label: 'Eerie Graveyard',
-  //   description: 'You find yourself in a ghastly graveyard at midnight.',
-  //   typePrimary: 'Ghost', typeSecondary: ['Fairy', 'Psychic'], scoreStat: 'spDefense',
-  //   buckets: [0, 212, 432, 645],
-  //   items: [
-  //     ['spelltag', 'wisp', 'direshroom', 'swordcap', 'springymushroom'],
-  //     ['reliccopper', 'spelltag', 'wisp', 'direshroom', 'swordcap', 'springymushroom'],
-  //     ['reliccopper', 'spelltag', 'wisp', 'reapercloth', 'direshroom', 'swordcap', 'springymushroom'],
-  //     ['reliccopper', 'spelltag', 'wisp', 'sachet', 'ghostgem', 'fairygem', 'psychicgem'],
-  //   ],
-  //   rareitems: [
-  //     ['duskstone', 'relicsilver'],
-  //     ['relicsilver', 'duskstone'],
-  //     ['relicsilver', 'duskstone'],
-  //     ['relicsilver', 'duskstone', 'mindplate', 'spookyplate', 'pixieplate'],
-  //   ],
-  //   pokemon: [
-  //     [P.Gastly, P.Misdreavus, P.Shuppet, P.Ralts, P.Yamask, P.Drowzee],
-  //     [P.Gastly, P.Misdreavus, P.Shuppet, P.Kirlia, P.Yamask, P.Drowzee],
-  //     [P.Gastly, P.Misdreavus, P.Shuppet, P.Espurr, P.Yamask, P.Drowzee],
-  //     [P.Haunter, P.Duskull, P.Frillish, P.Espurr, P.Phantump, P.Chingling],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Munna],
-  //     'Diamond Dust': [P.Snorunt],
-  //     Fog: [P.Absol],
-  //     'Heat Wave': [P.Litwick],
-  //     Rain: [P.Gothita],
-  //     Sandstorm: [P.Honedge],
-  //     Snow: [P.Snorunt],
-  //     Sunny: [P.Audino],
-  //     Thunderstorm: [P.Joltik],
-  //     Windy: [P.Drifloon],
-  //   },
-  //   bosses: [
-  //     [P.Gengar, P.Espeon, P.Chimecho],
-  //     [P.Cresselia, P.Giratina]
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: requireItem('tr-Defog'),
-  //       msg: 'Have a way to teach Pokémon to dispel the fog.'
-  //     }, {
-  //       completed: requireMove('Defog', 1),
-  //       msg: 'Have a Pokémon who can dispel Fog.'
-  //     }, {
-  //       completed: requirePotw(P.Cresselia),
-  //       msg: 'Catch a Pokémon who is the crescent personified.'
-  //     }]
-  //   }
-  // }),
+  EERIE_GRAVEYARD: assert<Voyage>({
+    label: 'Eerie Graveyard',
+    description: 'You find yourself in a ghastly graveyard at midnight.',
+    typePrimary: 'Ghost', typeSecondary: ['Fairy', 'Psychic'], scoreStat: 'spDefense',
+    buckets: [0, 212, 432, 645],
+    items: [
+      ['spelltag', 'wisp', 'direshroom', 'swordcap', 'springymushroom'],
+      ['reliccopper', 'spelltag', 'wisp', 'direshroom', 'swordcap', 'springymushroom'],
+      ['reliccopper', 'spelltag', 'wisp', 'reapercloth', 'direshroom', 'swordcap', 'springymushroom'],
+      ['reliccopper', 'spelltag', 'wisp', 'sachet', 'ghostgem', 'fairygem', 'psychicgem'],
+    ],
+    rareitems: [
+      ['duskstone', 'relicsilver'],
+      ['relicsilver', 'duskstone'],
+      ['relicsilver', 'duskstone'],
+      ['relicsilver', 'duskstone', 'mindplate', 'spookyplate', 'pixieplate', 'zpsychicium'],
+    ],
+    pokemon: [
+      [P.Gastly, P.Misdreavus, P.Shuppet, P.Ralts, P.Yamask, P.Drowzee],
+      [P.Gastly, P.Misdreavus, P.Shuppet, P.Kirlia, P.Yamask, P.Drowzee],
+      [P.Gastly, P.Misdreavus, P.Shuppet, P.Espurr, P.Yamask, P.Drowzee],
+      [P.Haunter, P.Duskull, P.Frillish, P.Espurr, P.Phantump, P.Chingling],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Munna],
+      'Diamond Dust': [P.Snorunt],
+      Fog: [P.Absol],
+      'Heat Wave': [P.Litwick],
+      Rain: [P.Gothita],
+      Sandstorm: [P.Honedge],
+      Snow: [P.Snorunt],
+      Sunny: [P.Audino],
+      Thunderstorm: [P.Joltik],
+      Windy: [P.Drifloon],
+    },
+    bosses: [
+      [P.Gengar, P.Espeon, P.Chimecho],
+      [P.Cresselia, P.Giratina]
+    ],
+    unlocked: {
+      hints: [{
+        completed: requireItem('tr-Defog'),
+        msg: 'Have a way to teach Pokémon to dispel the fog.'
+      }, {
+        completed: requireMove('Defog', 1),
+        msg: 'Have a Pokémon who can dispel Fog.'
+      }, {
+        completed: requirePotw(P.Cresselia),
+        msg: 'Catch a Pokémon who is the crescent personified.'
+      }]
+    }
+  }),
   CUMULUS_CLOUDS: assert<Voyage>({
     label: 'Cumulus Clouds',
     description: 'You find yourself soaring high in the sky.',
@@ -664,7 +666,7 @@ export const Voyages = {
       ['brightpowder', 'airballoon', 'whippeddream'],
       ['brightpowder', 'airballoon', 'whippeddream'],
       ['brightpowder', 'airballoon', 'whippeddream'],
-      ['brightpowder', 'airballoon', 'whippeddream', 'skyplate', 'spookyplate', 'dracoplate'],
+      ['brightpowder', 'airballoon', 'whippeddream', 'skyplate', 'spookyplate', 'dracoplate', 'zflyinium'],
     ],
     pokemon: [
       [P.Pidgey, P.Combee, P.Yanma, P.Hoppip, P.Taillow, P.Farfetchd],
@@ -716,7 +718,7 @@ export const Voyages = {
       ['leafstone', 'balmmushroom', 'razorfang'],
       ['balmmushroom', 'razorfang', 'leafstone'],
       ['balmmushroom', 'razorfang', 'leafstone'],
-      ['balmmushroom', 'razorfang', 'leafstone', 'meadowplate', 'insectplate', 'toxicplate'],
+      ['balmmushroom', 'razorfang', 'leafstone', 'meadowplate', 'insectplate', 'toxicplate', 'zgrassium', 'zbuginium', 'zpoisonium'],
     ],
     pokemon: [
       [P.Slakoth, P.Seviper, P.Surskit, P.Wurmple, P.Cottonee, P.Karrablast],
@@ -768,7 +770,7 @@ export const Voyages = {
   //     ['strangesouvenir', 'bottlecapgold', 'icestone'],
   //     ['bottlecapgold', 'icestone'],
   //     ['bottlecapgold', 'icestone'],
-  //     ['bottlecapgold', 'icestone'],
+  //     ['bottlecapgold', 'icestone', 'zbuginium'],
   //   ],
   //   pokemon: [
   //     [Potw(P.Rattata, {form: 'alolan'}), Potw(P.Sandshrew, {form: 'alolan'}), Potw(P.Geodude, {form: 'alolan'}), Potw(P.Grimer, {form: 'alolan'}), Potw(P.Meowth, {form: 'alolan'}), Potw(P.Diglett, {form: 'alolan'})],
@@ -816,6 +818,8 @@ export const Voyages = {
   // Farm?
   // Coral Reef?
   // Someting with Kubfu?
+  // Wild Area?/Galar?
+  // Great Crater/Area Zero?
 }
 
 export type VoyageId = keyof typeof Voyages
