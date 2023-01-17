@@ -149,3 +149,4 @@ export const voyage_path = voyages.voyage_path
 export const voyage_start2 = voyages.voyage_start
 export const voyage_completion_cron = voyages.voyage_completion_cron
 export const voyage_claim2 = voyages.voyage_claim
+export const voyage_publicize = voyages.voyage_publicize

@@ -633,3 +633,51 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
     return voyageId
   })
 })
+
+/* eslint-disable @typescript-eslint/no-namespace */
+namespace VoyagePublicize {
+  export interface Req {
+    voyageId: string
+  }
+
+  export interface Res {
+    voyageId: string
+    vid: string
+  }
+}
+
+interface PublicVoyages {
+  // [key: DBKey]: [VoyageType]
+  entries: Record<string, string>
+}
+
+export const voyage_publicize = functions.https.onCall(async (data: VoyagePublicize.Req, context): Promise<VoyagePublicize.Res> => {
+  const userId = context.auth!.uid
+  const {voyageId} = data
+  const doc = await db.collection('voyages').doc(voyageId).get<Doc>()
+  const voyage = doc.data()
+  if (voyage.host !== userId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Only the host can publish a new raid')
+  }
+  if (voyage.state !== State.CREATED) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `The raid cannot be published in its current state ${voyage.state}`)
+  }
+
+  await db.collection('voyages').doc(voyageId).update({isPublic: true})
+
+  await db.runTransaction(async transaction => {
+    const publicDoc = await transaction.get(db.collection('voyages').doc('_public'))
+    const {entries} = publicDoc.data() as PublicVoyages
+
+    if (voyageId in entries) {
+      throw new functions.https.HttpsError('already-exists',
+        'This voyage is already marked as public.')
+    }
+
+    await transaction.update(publicDoc.ref, {
+      [`entries.${voyageId}`]: doc.
+    })
+  })
+})
