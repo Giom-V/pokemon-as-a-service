@@ -18,12 +18,14 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   @ViewChild('error') error?: ElementRef
   user: Users.Doc
   processedRecipes = false
+  craftItems: [string, number][] = []
   availableRecipes: Record<RecipeCategory, Recipe[]> = {
     crafting: [], tmmachine: []
   }
   unavailableRecipes: Record<RecipeCategory, Recipe[]> = {
     crafting: [], tmmachine: []
   }
+  selectedKey?: RecipeId
   selected?: Recipe
   reasons: Partial<Record<ItemId, string>> = {}
   errorMsg: string = ''
@@ -69,6 +71,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       if (!user) return
       this.user = user
       const args = await getQuestArgs(this.user, this.locations, this.firebase)
+      this.craftItems = Object.entries(this.user.items).filter(([k, n]) => ITEMS[k]?.category === 'material')
       this.availableRecipes = {crafting: [], tmmachine: []}
       this.unavailableRecipes = {crafting: [], tmmachine: []}
       Object.entries(Recipes).forEach(([key, value]) => {
@@ -90,6 +93,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
 
   openCraftingDialog(item: ItemId) {
     const recipe = Object.entries(Recipes).find(([key, value]) => value.output === item)
+    this.selectedKey = recipe[0] as RecipeId
     this.selected = recipe[1]
     this.crafting.nativeElement.showModal()
   }
@@ -105,7 +109,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       try {
         const res = await this.firebase.exec<F.CraftItem.Req, F.CraftItem.Res>('craft_item', {
           craft: [{
-            item: this.selected.output as RecipeId,
+            item: this.selectedKey as RecipeId,
             count: this.craftCount,
           }]
         })

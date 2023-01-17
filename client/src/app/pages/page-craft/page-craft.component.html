@@ -1,5 +1,12 @@
 <mat-card>
   With multiple items, you can turn them into one item. It's item-ception!
+  <div>
+    <small>My Crafting Items</small>
+    <br>
+    <span *ngFor="let item of craftItems">
+      <sprite-item item="{{item[0]}}"></sprite-item>x{{item[1]}}
+    </span>
+  </div>
 </mat-card>
 
 <collapsible-card>
