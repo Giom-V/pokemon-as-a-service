@@ -30,11 +30,14 @@ export const settingKeys = asLiterals([
   'teamsSync',
   'flagMart3',
   'flagPickerPro',
+  'notifications',
 ])
 
 export type SettingKey = keyof {[K in (typeof settingKeys)[number]]: string}
 
 export type Theme = 'light' | 'dark' | 'default'
+
+export type NotificationValue = Record<NotificationType, {inapp: boolean, push: boolean}>
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -144,7 +147,7 @@ export namespace Users {
     /**
      * Game settings
      */
-    settings: Partial<Record<SettingKey, boolean | Theme>> & {
+    settings: Partial<Record<SettingKey, boolean | Theme | NotificationValue>> & {
       /**
        * Sort by Pokedex number instead of catch order.
        */
@@ -280,13 +283,13 @@ export namespace Users {
   }
 }
 
-export type NotificationType =
-  'GTS_COMPLETE' |
-  'RAID_RESET' |
-  'RAID_COMPLETE' |
-  'RAID_EXPIRE' |
-  'VOYAGE_COMPLETE' |
-  'BATTLE_LEADERBOARD'
+export const notificationTypes = asLiterals([
+  'GTS_COMPLETE', 'VOYAGE_COMPLETE', 'BATTLE_LEADERBOARD',
+  'RAID_RESET', 'RAID_COMPLETE', 'RAID_EXPIRE', 'RAID_CLAIM',
+  'ITEM_DISPENSE',
+])
+
+export type NotificationType = keyof {[K in (typeof notificationTypes)[number]]: string}
 
 export interface Notification {
   /** Notification title */
@@ -296,6 +299,7 @@ export interface Notification {
   link: string
   timestamp: number
   cat: NotificationType
+  icon: string /* path only */
 }
 
 export type BasicBerryPlot = {

@@ -20,7 +20,8 @@
   <table>
     <tr *ngFor="let item of invNotifications; index as i">
       <td class="notification-icon" (click)="navigate(item.link)">
-        <img src="{{notificationIcon[item.cat]}}" />
+        <img *ngIf="!item.icon" src="{{notificationIcon[item.cat]}}" />
+        <img *ngIf="item.icon" src="{{item.icon}}" />
       </td>
       <td class="notification-msg" (click)="navigate(item.link)">
         <a href="{{item.link}}">

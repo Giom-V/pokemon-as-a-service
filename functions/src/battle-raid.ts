@@ -723,7 +723,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
 
     if (raidBattleSettings[raid.rating].mandateClaim) {
       sendNotification(user, {
-        category: 'RAID_COMPLETE',
+        category: 'RAID_CLAIM',
         icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
         title: `Victory against ` +
           `${Badge.fromLegacy(raid.boss).toLabel()}! Claim your prizes!`,
@@ -990,6 +990,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
         await prizesPromise(raidId, raid, prizesMap, userId)
         console.log(`${raidId} - Prize allocation complete for ${userId}`)
       } catch (e) {
+        // Adjust notifications?
         console.error(`${raidId} - Transaction failed for ${userId}: ${e}`)
         prizesMap[userId].unshift(
           'Prize allocation failed: ' +
@@ -1178,36 +1179,52 @@ export const raid_tank = functions.https.onCall(async (data, context) => {
 export const raid_list = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   // Do a list query with the smallest number of document reads
-  const raids: any[] = []
+  const raids: Record<string, any> = {}
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
   const {raidActive} = user
   if (raidActive) {
     Object.entries(raidActive).forEach(([key, value]) => {
-      raids.push({
+      raids[key] = {
         id: key,
         boss: value.boss,
         rating: value.rating,
         reason: value.reason
-      })
+      }
     })
   }
   // A list of raids that need to be claimed
   const toClaimDocs = await db.collection('raids')
     .where('state', '==', COMPLETED)
     .where('claimUsers', 'array-contains', userId)
-    .limit(10)
+    .limit(20)
     .get()
   toClaimDocs.docs.forEach(doc => {
     const {boss, rating} = doc.data() as DbRaid
-    raids.unshift({
+    raids[doc.id] = {
       id: doc.id,
       boss,
       rating,
       reason: 'Claim prize'
-    })
+    }
   })
-  return raids
+  // A list of raids that may have been missed from before.
+  const otherInRaidDocs = await db.collection('raids')
+    .where('state', '==', CREATED)
+    .where('playerList', 'array-contains', userId)
+    .where('rating', '>', 5)
+    .limit(10)
+    .get()
+  otherInRaidDocs.docs.forEach(doc => {
+    const {boss, rating} = doc.data() as DbRaid
+    raids[doc.id] = {
+      id: doc.id,
+      boss,
+      rating,
+      reason: 'Joined raid'
+    }
+  })
+  return Object.values(raids)
 })
 
 // Run daily

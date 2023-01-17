@@ -26,12 +26,17 @@ export function sendNotification(user: Users.Doc, details: Notification) {
     link: details.link,
     timestamp: Date.now(),
     cat: details.category,
+    icon: details.icon,
   }
   // Inline update of user.notifications.
   // Still requires manual update on Firestore document.
+  // if (user.settings.notification[details.category].inapp !== false) {
+  //   user.notifications.push(dbNotification)
+  // }
   user.notifications.push(dbNotification)
-
-  if (user.fcm) {
+  
+  // if (user.fcm && user.settings.notification[details.category].push !== false) {
+    if (user.fcm) {
     return admin.messaging().sendToDevice(user.fcm, {
       notification: {
         title: details.title,

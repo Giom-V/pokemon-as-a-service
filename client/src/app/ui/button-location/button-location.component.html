@@ -82,6 +82,9 @@
   <i *ngIf="current?.icyRock">
     This rocks nearby are covered in a thick layer of ice.
   </i>
+  <i *ngIf="current?.flower">
+    You see {{current.flower}} flowers blooming.
+  </i>
   <br>
 
   <select *ngIf="!pickFlag" [(ngModel)]="nextLocation" (change)="travel()">
