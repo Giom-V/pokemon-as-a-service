@@ -1,4 +1,4 @@
-import { ElementRef } from '@angular/core';
+import { ElementRef, OnDestroy } from '@angular/core';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationId } from '../../../../../shared/src/locations-list';
@@ -25,7 +25,7 @@ interface SubLQuest {
   templateUrl: './quest-medal.component.html',
   styleUrls: ['./quest-medal.component.css']
 })
-export class QuestMedalComponent implements OnInit {
+export class QuestMedalComponent implements OnInit, OnDestroy {
   @Input('medal') medal?: Medal
   @Input('quest') quest?: Quest | PokedexQuest | GlobalQuest
   @ViewChild('dialog') dialog?: ElementRef
@@ -36,6 +36,7 @@ export class QuestMedalComponent implements OnInit {
   counter?: number
   nextStage?: SubMedal
   gated: boolean = false
+  firebaseListener?: any
 
   subquest?: SubLQuest
 
@@ -47,7 +48,7 @@ export class QuestMedalComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
         if (this.medal) {
@@ -57,6 +58,10 @@ export class QuestMedalComponent implements OnInit {
         }
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
   }
 
   open() {
