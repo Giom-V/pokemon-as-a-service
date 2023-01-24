@@ -1264,6 +1264,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Flail', 'Sharpen'],
+      ['Power Gem', 'Gyro Ball', 'Misty Terrain'],
     ],
   }),
   'potw-704': ensurePkmnBuilder({
