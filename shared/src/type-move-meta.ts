@@ -396,7 +396,7 @@ export const MoveTypeMap = {
    "Present": { name: "Present", type: 'Normal' as Type, attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user pulls a gift out and gives it to the target. What happens when the target opens it? Nobody knows for sure." },
    "Prismatic Laser": { name: "Prismatic Laser", type: 'Psychic' as Type, attackKey: 'spAttack', power: 1.8, accuracy: 1, flavor: "The user unleashes an awe-inspiring burst of rainbow power. The user cannot move the next turn." },
    "Protect": { name: "Protect", type: 'Normal' as Type, attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself in a protective barrier, blocking attacks against it." },
-   "Psybeam": { name: "Supersonic", type: 'Psychic' as Type, attackKey: 'spAttack', power: 0.85, accuracy: 1, flavor: "Psionic energy is fired at the target. They might become confused." },
+   "Psybeam": { name: "Psybeam", type: 'Psychic' as Type, attackKey: 'spAttack', power: 0.85, accuracy: 1, flavor: "Psionic energy is fired at the target. They might become confused." },
    "Psychic": { name: "Psychic", type: 'Psychic' as Type, attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The user hits the target with telekinetic force. Their special defense may also drop." },
    "Psychic Fangs": { name: "Psychic Fangs", type: 'Psychic' as Type, attackKey: 'attack', power: 1.05, accuracy: 1, flavor: "The user bites with supernatural fangs, breaking through screens." },
    "Psychic Terrain": { name: "Psychic Terrain", type: 'Psychic' as Type, attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Warps the field with psychic power. This applies some benefits." },

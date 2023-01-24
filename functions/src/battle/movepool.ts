@@ -6333,7 +6333,7 @@ export const Movepool: Movepool = {
         `${caster.species} shielded itself!`)
   },
   Psybeam: {
-    name: 'Supersonic',
+    name: 'Psybeam',
     accuracy: 1,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
@@ -6627,7 +6627,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       if (!caster.heldItem) return new Log().add('Nothing happened.')
       caster.heldItemConsumed = false
-      caster.heldItemTotallyConsumed = false  
+      caster.heldItemTotallyConsumed = false
       const hiLabel = ITEMS[caster.heldItemKey!].label
       return new Log().add(`${caster.species} made some re-use out of its ${hiLabel} ♻️`)
     }
