@@ -184,6 +184,7 @@ export namespace Users {
        * Feature flag to DISABLE the Achievements Service popup
        */
       flagAchievementService: boolean
+      notification: NotificationValue,
     }
     /**
      * Record of current research tasks and their progress.
@@ -958,6 +959,17 @@ export namespace F {
       legs: Leg[]
     }
   }
+
+  export namespace VoyagePublicize {
+    export interface Req {
+      voyageId: string
+    }
+  
+    export interface Res {
+      voyageId: string
+      vid: string
+    }
+  }  
 
   export namespace VoyageSelect {
     export interface Req {
