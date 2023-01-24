@@ -1849,7 +1849,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   if (evolutionCandy.includes(item) && badge.id === PI.Sliggoo) {
     // Check the weather
     if (location.forecast !== 'Rain') {
-      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} in this weather`)
     }
     badge.id = PI.Goodra
     return {
@@ -1862,7 +1862,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   if (evolutionCandy.includes(item) && badge.id === PI.Tyrunt) {
     // Check the weather
     if (timeOfDay(location) !== 'Day') {
-      throw new Error(`Item ${item} cannot be used in this location ${location.label} tonight`)
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} this time of day`)
     }
     badge.id = PI.Tyrantrum
     return {
@@ -1875,7 +1875,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   if (evolutionCandy.includes(item) && badge.id === PI.Amaura) {
     // Check the weather
     if (timeOfDay(location) !== 'Night') {
-      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} this time of day`)
     }
     badge.id = PI.Aurorus
     return {
