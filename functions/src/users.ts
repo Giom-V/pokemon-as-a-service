@@ -68,6 +68,16 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
       disableSyncTeams: false,
       teamsSync: 'ALL',
       theme: 'default',
+      notification: {
+        BATTLE_LEADERBOARD: {inapp: true, push: true},
+        GTS_COMPLETE: {inapp: true, push: true},
+        ITEM_DISPENSE: {inapp: true, push: true},
+        RAID_CLAIM: {inapp: true, push: true},
+        RAID_COMPLETE: {inapp: true, push: true},
+        RAID_EXPIRE: {inapp: true, push: true},
+        RAID_RESET: {inapp: true, push: true},
+        VOYAGE_COMPLETE: {inapp: true, push: true},
+      }
     },
     battleStadiumRecord: [0,0,0,0],
     raidRecord: [0,0,0,0],

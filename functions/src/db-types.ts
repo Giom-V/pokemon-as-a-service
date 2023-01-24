@@ -149,7 +149,7 @@ export namespace Users {
        * Enable tagging of Pokemon.
        */
       flagTag?: boolean,
-      // notification: NotificationValue,
+      notification: NotificationValue,
     }
     /**
      * Record of current research tasks and their progress.

@@ -22,6 +22,16 @@ const defaultValues: Users.Doc = {
     disableRealtime: false,
     disableSyncTeams: false,
     theme: 'default',
+    notification: {
+      BATTLE_LEADERBOARD: {inapp: true, push: true},
+      GTS_COMPLETE: {inapp: true, push: true},
+      ITEM_DISPENSE: {inapp: true, push: true},
+      RAID_CLAIM: {inapp: true, push: true},
+      RAID_COMPLETE: {inapp: true, push: true},
+      RAID_EXPIRE: {inapp: true, push: true},
+      RAID_RESET: {inapp: true, push: true},
+      VOYAGE_COMPLETE: {inapp: true, push: true},
+    }
   },
   strikes: 0,
   battleStadiumRecord: [0, 0, 0, 0],
