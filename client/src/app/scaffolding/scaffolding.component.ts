@@ -20,7 +20,7 @@ import { ManagerService } from '../dialogs/manager.service';
 import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
 import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from '../../../../shared/src/raid-bosses';
-import { AchievementsService } from '../service/achievements.service';
+import { AchievementEvent, AchievementsService } from '../service/achievements.service';
 import { SHINY_LIST } from '../../../../shared/src/shiny';
 import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map';
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
@@ -73,6 +73,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     craft: false,
     voyages: false,
   }
+  achievementEvents: AchievementEvent[] = []
   firebaseListener?: any
 
   get questLabel() {
@@ -158,7 +159,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       this.movedialog!,
       this.dmove!,
     )
-    this.achievements.attach(this.atoast)
+    this.achievements.attach(this.atoast, this.achievementEvents)
   }
 
   /**

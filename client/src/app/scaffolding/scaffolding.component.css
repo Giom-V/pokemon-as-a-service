@@ -103,6 +103,48 @@ nav > a {
   top: 10px;
 }
 
+.achievement-event {
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-radius: 4px;
+  transition: all 0.3s;
+  z-index: 3;
+}
+
+.achievement-event li {
+  display: block;
+  background: var(--card-background-color);
+  border: solid 1px var(--menu-text-color);
+  color: var(--app-text-color);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeout 5s 1 linear;
+  animation-fill-mode: forwards;
+}
+
+.achievement-event span.count, .achievement-event span.label {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.achievement-event small {
+  display: block;
+}
+
+.achievement-event sprite-item {
+  vertical-align: middle;
+}
+
+.achievement-event sprite-item {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
 @media (max-width: 600px) {
   .app-name {
     display: none;
@@ -111,4 +153,20 @@ nav > a {
 
 hr {
   opacity: 0.3;
+}
+
+
+@keyframes fadeout {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }

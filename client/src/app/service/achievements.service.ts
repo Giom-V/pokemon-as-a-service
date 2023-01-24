@@ -1,14 +1,27 @@
 import { ElementRef, Injectable } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { getAllPokemon } from '../../../../shared/src/badge-inflate';
+import { Badge } from '../../../../shared/src/badge3';
+import { ItemId, ITEMS } from '../../../../shared/src/items-list';
 import { Requirements } from '../../../../shared/src/legendary-quests';
 import { Globe } from '../../../../shared/src/locations-list';
+import { get } from '../../../../shared/src/pokemon';
+import { PokemonId } from '../../../../shared/src/pokemon/types';
 import { COMMUNITY_ACHIEVEMENTS, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, Medal, ONEP_ACHIEVEMENTS, POKEDEX_QUESTS, Quest } from '../../../../shared/src/quests';
 import { ACTIVE_RESEARCH } from '../../../../shared/src/research';
 import { Users } from '../../../../shared/src/server-types';
 import getQuestArgs from '../to-requirements';
 import { FirebaseService } from './firebase.service';
 import { LocationService } from './location.service';
+
+export type AchievementEvent = {
+  item?: ItemId
+  pokemon?: PokemonId
+  label: string
+  description: string
+  count?: number
+  new?: boolean
+}
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +30,10 @@ export class AchievementsService {
   timer: any
   user: Users.Doc
   currentStats: Record<string, number> = {}
+  currentItems?: Partial<Record<string, number>>
+  currentPokemon?: Partial<Record<string, number>>
   toast?: ElementRef<HTMLDivElement>
+  events: AchievementEvent[]
 
   constructor(
     private firebase: FirebaseService,
@@ -28,9 +44,16 @@ export class AchievementsService {
       if (user.settings.flagAchievementService) return // Turn off
       this.user = user
       const r = await getQuestArgs(this.user, this.locations, this.firebase)
+      if (!this.currentItems) {
+        this.currentItems = this.user.items
+      }
+      if (!this.currentPokemon) {
+        this.currentPokemon = this.user.pokemon
+      }
       const progress = []
 
       await this.fetchProgress(this.user, r, progress)
+      await this.fetchEvents(this.user, this.events)
 
       console.debug('Achievements Service', progress.length, progress)
       const msg = (() => {
@@ -41,13 +64,22 @@ export class AchievementsService {
         }
         return ''
       })()
+      const body = progress.join(', ')
       if (progress.length) {
         this.toast.nativeElement.innerText = msg
+        this.toast.nativeElement.title = body // Show all
         this.toast.nativeElement.classList.add('show')
         clearTimeout(this.timer) // Cancel previous hides
         this.timer = setTimeout(() => {
           this.toast.nativeElement.classList.remove('show')
         }, 5000)
+      }
+      if (this.events.length) {
+        for (let i = 0; i < this.events.length; i++) {
+          setTimeout(() => {
+            this.events.shift() // Pop first element out of queue
+          }, 5500)
+        }
       }
     })
   }
@@ -89,8 +121,9 @@ export class AchievementsService {
     return res
   }
 
-  attach(toast: ElementRef<HTMLDivElement>) {
+  attach(toast: ElementRef<HTMLDivElement>, achievementEvents: AchievementEvent[]) {
     this.toast = toast
+    this.events = achievementEvents
   }
 
   // Code listed below is part of Chrome's effort to improve the UI thread
@@ -197,5 +230,31 @@ export class AchievementsService {
       await task()
       await this.yieldToMain()
     }
+  }
+
+  private async fetchEvents(user: Users.Doc, events: AchievementEvent[]) {
+    for (const [key, value] of Object.entries(user.items)) {
+      const db = ITEMS[key]
+      if (!db) continue
+      if (this.currentItems[key] && this.currentItems[key] < value) {
+        events.push({ item: key as ItemId, label: db.label, description: db.description, count: value - this.currentItems[key] })
+      } else if (!(key in this.currentItems)) {
+        events.push({ item: key as ItemId, label: db.label, description: db.description, count: value, new: true })
+      }
+    }
+    this.currentItems = user.items
+
+    // for (const [key, value] of Object.entries(user.pokemon)) {
+    //   const badge = new Badge(key)
+    //   const db = get(badge.toLegacyString())
+    //   if (!db) continue
+    //   if (this.currentPokemon[key] && this.currentPokemon[key] < value) {
+    //     events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'sent to your boxes'})
+    //   } else if (!(key in this.currentPokemon)) {
+    //     events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Added to your Pokédex', new: true })
+    //   }
+    // }
+    // this.currentPokemon = user.pokemon
+    console.log(this.events)
   }
 }

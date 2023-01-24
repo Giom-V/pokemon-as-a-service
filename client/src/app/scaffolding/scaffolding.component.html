@@ -57,6 +57,17 @@
     <br>
   </div>
   <div class="achievement-toast" #atoast></div>
+  <div class="achievement-event">
+    <ul>
+      <li *ngFor="let event of achievementEvents">
+        <sprite-item *ngIf="event.item" item="{{event.item}}"></sprite-item>
+        <sprite-pokemon class="small" *ngIf="event.pokemon" badge="{{event.pokemon}}"></sprite-pokemon>
+        <span class="count" *ngIf="event.count">x{{event.count}}</span> 
+        <span class="label">{{event.label}}</span>
+        <small *ngIf="event.new">{{event.description}}</small>
+      </li>
+    </ul>
+  </div>
   <!-- Here is our page content -->
   <router-outlet></router-outlet>
   <!-- Here are our dialogs -->
