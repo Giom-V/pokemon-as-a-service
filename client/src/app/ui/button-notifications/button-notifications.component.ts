@@ -12,6 +12,7 @@ import { Notification, F } from '../../../../../shared/src/server-types';
 export class ButtonNotificationsComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
   notifications: Notification[] = []
+  invNotifications: Notification[] = []
   ackedNotificationCount = 0
   notificationIcon = {
     GTS_COMPLETE: '/images/sprites/items/potw-item-linkingcord.png',
@@ -27,10 +28,6 @@ export class ButtonNotificationsComponent implements OnInit {
     return this.notifications.length - this.ackedNotificationCount
   }
 
-  get invNotifications() {
-    return this.notifications.reverse()
-  }
-
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
@@ -41,6 +38,7 @@ export class ButtonNotificationsComponent implements OnInit {
       if (!user) return
       if (!user.notifications) return
       this.notifications = user.notifications
+      this.invNotifications = this.notifications.reverse()
       if (this.ackedNotificationCount > this.notifications.length) {
         this.ackedNotificationCount = this.notifications.length
       }
@@ -111,6 +109,7 @@ export class ButtonNotificationsComponent implements OnInit {
       // Directly refresh
       const res = await this.firebase.exec<F.NotificationsClear.Req, F.NotificationsClear.Res>('notifications_clear', data)
       this.notifications = res.data
+      this.invNotifications = this.notifications.reverse()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
     } finally {
