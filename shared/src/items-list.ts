@@ -2907,7 +2907,12 @@ const ITEMS_KEY = {
     label: 'XY Catching Charm',
     category: 'key', description: '',
       buy: 0, sell: 0,
-  }
+  },
+  'catchingcharm-sm': {
+    label: 'SM Catching Charm',
+    category: 'key', description: '',
+      buy: 0, sell: 0,
+  },
 }
 
 type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
@@ -4042,20 +4047,11 @@ export const BAZAAR = {
   }),
   aetherfoundation: assert<Bazaar>({
     name: 'Aether Foundation',
-    isOpen: (date, _, r) => {
-      const timestamp = new Date(date)
-      const hours = timestamp.getUTCHours()
+    isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SM)) {
         return BAZAAR_CLOSED
       }
-      // 8am - 8pm
-      if (hours >= 8) {
-        return BAZAAR_OPEN
-      }
-      if (hours <= 20) {
-        return BAZAAR_OPEN
-      }
-      return BAZAAR_CLOSED
+      return BAZAAR_OPEN
     },
     currency: 'pokeball',
     items: [{

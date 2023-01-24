@@ -2,9 +2,10 @@ import test from 'ava'
 import { MATCH_SIMPLE } from '../badge3'
 import * as B from '../badge3'
 import {Badge, Pokemon} from '../badge3'
-import { toBase16 } from '../baseconv'
+import { toBase10, toBase16 } from '../baseconv'
 import { PokemonId } from '../pokemon/types'
 import { LocationId } from '../locations-list'
+import { get } from '../pokemon'
 
 const BASCULIN = 550
 const SNORUNT =  361
@@ -51,6 +52,66 @@ test('Verify full encode/decode', t => {
   })
   const bulbasaur = new Badge(bulbPkmn)
   t.is(bulbasaur.toString(), '1#YfY0')
+})
+
+test('Verify Furfrou does not change with bad location', t => {
+  /**
+   * Furfrou Diamond: aA#1Y0bN
+   * Furfrou Star: aA#1Y07N
+   * Furfrou Heart: aA#1Y03N
+   * Furfrou Natural: aA#1X--N
+   * Furfrou¹⁴✨: aA#1U-XN // Should never happen
+   */
+  const printPersonality = (str) => {
+    const personality16 = toBase16(str).padStart(8, '0')
+    t.log(str, personality16)
+    const byte3 = personality16.substring(4, 6)
+    t.log(byte3)
+    const number3 = parseInt(byte3, 16)
+    t.log(number3)
+  }
+  printPersonality('1Y0fN')
+  printPersonality('1Y0c0')
+  printPersonality('1Y0bN')
+  // Instead of '1Y0fN' we get '1Y0bN'
+  const furfrou = get(`potw-676`)!
+  const index = furfrou.syncableForms!.indexOf('diamond')
+  t.is(3, index)
+  t.deepEqual(B.toPersonality('1Y0fN', 676), {
+    form: 'diamond',
+    pokeball: 'greatball',
+    affectionate: false,
+    gender: '',
+    shiny: false,
+    location: 'Unknown',
+    variant: undefined,
+    debug: {
+      byte1: '01',
+      byte2: 'F0',
+      byte3: '03',
+      byte4: 'F1',
+      formIndex: 3,
+      number1: 1,
+      number2: 240,
+      number3: 3,
+      number4: 241,
+      variantId: 15,
+    },
+  })
+  t.is(B.fromPersonality({
+    form: 'diamond',
+    pokeball: 'greatball',
+    affectionate: false,
+    gender: '',
+    shiny: false,
+    location: 'Unknown',
+  }, 676), '1Y0c0')
+  t.is(new Badge('aA#1Y0fN').personality.form, 'diamond', 'toPersonality fail')
+  t.is(new Badge('aA#1Y0fN').toString(), 'aA#1Y0c0')
+  t.is(new Badge('aA#1Y07N').toString(), 'aA#1Y040')
+  t.is(new Badge('aA#1Y03N').toString(), 'aA#1Y000')
+  t.is(new Badge('aA#1X--N').toString(), 'aA#1U-Y0')
+  t.is(new Badge('aA#1Y0fN').toOriginalString(), 'aA#1Y0fN', 'Should preserve bad ID')
 })
 
 test('Personality parsing', t => {

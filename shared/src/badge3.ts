@@ -25,7 +25,7 @@ export interface Personality {
 
 export function toPersonality(personality64: string, id: number): Personality {
   const pkmn = Pkmn.get(`potw-${id}`)
-  if (!pkmn) throw new Error(`No Pokemon exists potw-${id}`)
+  if (!pkmn) throw new Error(`No Pokemon exists potw-${id} w/${personality64}`)
 
   const personality16 = toBase16(personality64).padStart(8, '0')
   // Breaks up the personality into base16 strings, where every 2 characters is one byte
@@ -71,7 +71,7 @@ export function toPersonality(personality64: string, id: number): Personality {
   // Byte 4 - Location
   const byte4 = personality16.substring(6, 8)
   const number4 = parseInt(byte4, 16)
-  const location = locationArray[number4]
+  const location = locationArray[number4] ?? 'Unknown'
 
   return {
     pokeball: pokeball as PokeballId,
@@ -133,7 +133,9 @@ export function fromPersonality(personality: Personality, id: number): string {
     return 255
   })().toString(16).padStart(2, '0')
   const byte4 = (() => {
-    return locationArray.indexOf(personality.location)
+    const locale = locationArray.indexOf(personality.location)
+    if (locale > -1) return locale
+    return 0 // Unknown
   })().toString(16).padStart(2, '0')
   return toBase64((byte1 + byte2 + byte3 + byte4).toUpperCase())
 }
@@ -341,6 +343,7 @@ export interface MatchResult {
 }
 
 export class Badge {
+  original?: string
   id: number
   personality: Personality
   // Tags
@@ -360,6 +363,7 @@ export class Badge {
         shiny: false,
       }
     }
+    this.original = badgeString
     const [id, personality, tags] = badgeString.split('#')
     this.id = toBase10(id)
     if (personality) {
@@ -418,6 +422,10 @@ export class Badge {
       return `${id64}#${personality64}` as PokemonId
     }
     return `${id64}#${personality64}#${defaultTags64}${tags64}` as unknown as PokemonId
+  }
+
+  toOriginalString(): PokemonId {
+    return this.original! as PokemonId
   }
 
   /**
