@@ -80,12 +80,24 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   ) {}
 
   get count() {
-    if (this.filteredEntries.length === 0) return 0
-    const total = Object.values(this.filteredEntries)
-      .map(([_, n]) => n)
-      .filter(n => !isNaN(n))
-      .reduce((p, c) => p + c)
-    return total
+    if (this.duplicate) {
+      if (this.filteredEntries.length === 0) return 0
+      const total = Object.values(this.filteredEntries)
+        .map(([_, n]) => n)
+        .filter(n => !isNaN(n))
+        .reduce((p, c) => p + c)
+      return total
+    } else {
+      // Note: This is quite inefficient
+      const legacySet = new Set()
+      const uniqueLegacies = this.filteredEntries.filter(([key, value]) => {
+        const legacy = new Badge(key).toLegacyString()
+        if (legacySet.has(legacy)) return false
+        legacySet.add(legacy)
+        return [key, value]
+      })
+      return uniqueLegacies.length
+    }
   }
 
   get countLabel() {
@@ -102,6 +114,17 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
 
   get localStorageKey() {
     return `cel-filter.${window.location.pathname}`
+  }
+
+  dupCount(label: string) {
+    if (!label || label === '') return 0
+    if (this.entries.length === 0) return 0
+    const total = Object.values(this.entries)
+      .filter(([k, _]) => new Badge(k).toLabel() === label)
+      .map(([_, n]) => n)
+      .filter(n => !isNaN(n))
+      .reduce((p, c) => p + c)
+    return total
   }
 
   ngOnInit(): void {
@@ -317,6 +340,12 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
       }
     }
     this.filterPageBadges = Object.entries(map) as [PokemonId, number][]
+  }
+
+  resetDuplicate() {
+    // Jump back to start.
+    this.paginator!.pageIndex = 0
+    this.slice() // Reset filterPageBadges
   }
 
   async runCel() {

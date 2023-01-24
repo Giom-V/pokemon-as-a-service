@@ -13,7 +13,7 @@
     Help
   </button>
   {{countLabel}}
-  <mat-slide-toggle [(ngModel)]="duplicate" (click)="slice()">Duplicates</mat-slide-toggle>
+  <mat-slide-toggle [(ngModel)]="duplicate" (click)="resetDuplicate()">Duplicates</mat-slide-toggle>
   <br><br>
   <table>
     <tr>
@@ -27,6 +27,7 @@
         </span>
         <mat-paginator #paginator [length]="count"
           [pageSize]="30"
+          [showFirstLastButtons]="true"
           (page)="slice($event)"
           hidePageSize="true"
           aria-label="Select page">
@@ -56,6 +57,9 @@
           <br>
           {{hoverSelect.location}}
         </small>
+        <small *ngIf="!duplicate">
+          You have {{dupCount(hoverSelect.name)}} of this Pokémon.
+        </small>
       </td>
     </tr>
   </table>
@@ -66,7 +70,7 @@
     </button>
   </mat-chip>
   <br><br>
-  <small *ngIf="max != 1000">&nbsp;Only {{max}} item(s) can be chosen.</small>
+  <small *ngIf="max != 1000">&nbsp;Only {{max}} Pokémon can be chosen.</small>
   <br>
   <button mat-button raised (click)="close()" *ngIf="!_selection.length">Cancel</button>
   <button mat-button raised (click)="close()" *ngIf="_selection.length">Confirm</button>
