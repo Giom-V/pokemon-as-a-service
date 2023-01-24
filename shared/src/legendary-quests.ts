@@ -622,9 +622,6 @@ export const AdrenalineOrb: LegendaryQuest = {
   }, {
     completed: (r) => r.location.terrain === 'Tropical',
     msg: 'Have you been to Alola? Places like it are very Tropical.'
-  }, {
-    completed: (r) => false,
-    msg: 'This quest is still in-progress.'
   }]
 }
 

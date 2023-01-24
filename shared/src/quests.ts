@@ -1032,6 +1032,12 @@ const CATCH_QUESTS: PokedexQuest[] = [{
   title: 'Kalos Catching Charm',
   count: 29, region: 'kalos', shorthand: 'xy',
   hint: ['Professor Sycamore will award you this charm when you catch 29 or more Pokémon from Kalos.']
+}, {
+  docId: CATCH_CHARM_SM,
+  badge: 'potw-item-catchingcharm-sm',
+  title: 'Alola Catching Charm',
+  count: 34, region: 'alola', shorthand: 'sm',
+  hint: ['Professor Kukui will award you this charm when you catch 34 or more Pokémon from Alola.']
 }]
 
 export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
@@ -1125,6 +1131,17 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'potw-dex-kalos',
   }],
 }, {
+  badge: 'potw-dex-alola',
+  title: `Kukui's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.alola
+  },
+  hints: [{
+    description: 'Professor Kukui wants you to find all the Pokémon in Alola',
+    count: regions[7].total,
+    sprite: 'potw-dex-alola',
+  }],
+}, {
   badge: 'potw-shiny-kanto',
   title: `Oak's Special Evaluation`,
   condition: L.registerShinyRegion(regions[1]),
@@ -1177,6 +1194,15 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Professor Sycamore wants you to find all the rare Pokémon in Kalos',
     count: regions[6].total,
     sprite: 'potw-shiny-kalos',
+  }],
+}, {
+  badge: 'potw-shiny-alola',
+  title: `Kukui's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[7]),
+  hints: [{
+    description: 'Professor Kukui wants you to find all the rare Pokémon in Alola',
+    count: regions[7].total,
+    sprite: 'potw-shiny-alola',
   }],
 }, {
   badge: 'potw-201-a',
@@ -1622,6 +1648,30 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Collect all of the Mega Stones.',
     count: MEGA_STONES.length,
     sprite: 'potw-item-diancieite',
+  }]
+}, {
+  badge: 'zmovekahuna',
+  title: 'Z-Move Champion',
+  condition: ({items}) => {
+    // Get all TMs/TRs
+    const yourCount = Object.entries(items)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      .filter(([_, v]) => v > 0)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      .filter(([k, _]) => ITEMS[k] !== undefined)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      .filter(([k, _]) => ITEMS[k].category === 'zcrystal')
+      .length
+    return yourCount
+  },
+  hints: [{
+    description: 'Collect all the primary Z-Crystals',
+    count: 18,
+    sprite: 'potw-item-znormalium',
+  }, {
+    description: 'Collect all the Z-Crystals',
+    count: 35,
+    sprite: 'potw-item-ztapunium',
   }]
 }, {
   badge: 'catch-female',
