@@ -769,10 +769,12 @@ function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
     const activeZCrystals: ItemId[] = [
       'zfirium', 'zgrassium', 'zwaterium', 'zflyinium', 'znormalium',
       'zbuginium', 'zrockium', 'zpoisonium', 'zgroundium', 'zfightinium',
-      'zpsychicium', 'zelectrium', 'zghostium', 'zicium',
+      'zpsychicium', 'zelectrium', 'zghostium', 'zicium', 'zfairium',
+      'zsteelium', 'zdarkinium',
       'firememory', 'watermemory', 'grassmemory', 'flyingmemory',
       'bugmemory', 'rockmemory', 'poisonmemory', 'groundmemory', 'fightingmemory',
       'psychicmemory', 'electricmemory', 'ghostmemory', 'icememory',
+      'fairymemory', 'steelmemory', 'darkmemory',
     ]
     return activeZCrystals.includes(item)
   })()
