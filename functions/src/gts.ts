@@ -175,8 +175,8 @@ export const gts_query = functions.https.onCall(async (data, context) => {
       })
     } catch (e) {
       console.error(`Error generating datum: ${data.id} offer ${speciesId} lf ${lookingForId}`, e)
-      throw new functions.https.HttpsError('unavailable',
-        `Error generating datum: ${data.id} ${e}`)
+      // throw new functions.https.HttpsError('unavailable',
+      //   `Error generating datum: ${data.id} ${e}`)
     }
   }
   return queryEntries
