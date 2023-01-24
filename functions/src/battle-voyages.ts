@@ -634,24 +634,12 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
   })
 })
 
-/* eslint-disable @typescript-eslint/no-namespace */
-namespace VoyagePublicize {
-  export interface Req {
-    voyageId: string
-  }
-
-  export interface Res {
-    voyageId: string
-    vid: string
-  }
-}
-
 interface PublicVoyages {
   // [key: DBKey]: [VoyageType]
   entries: Record<string, string>
 }
 
-export const voyage_publicize = functions.https.onCall(async (data: VoyagePublicize.Req, context): Promise<VoyagePublicize.Res> => {
+export const voyage_publicize = functions.https.onCall(async (data: F.VoyagePublicize.Req, context): Promise<F.VoyagePublicize.Res> => {
   const userId = context.auth!.uid
   const {voyageId} = data
   const doc = await db.collection('voyages').doc(voyageId).get<Doc>()
@@ -678,7 +666,7 @@ export const voyage_publicize = functions.https.onCall(async (data: VoyagePublic
     }
 
     await transaction.update(publicRef, {
-      [`entries.${voyageId}`]: doc,
+      [`entries.${voyageId}`]: voyage.vid,
     })
   })
 

@@ -198,7 +198,7 @@ export const Voyages = {
       ['firestone', 'flameorb', 'ironball', 'rockincense'],
       ['firestone', 'flameorb', 'ironball', 'rockyhelmet'],
       ['firestone', 'flameorb', 'ironball', 'magmarizer'],
-      ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate', 'zfirium'],
+      ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate', 'zfirium', 'zsteelium'],
     ],
     pokemon: [
       [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Slugma, P.Charmander],
@@ -354,7 +354,7 @@ export const Voyages = {
       ['thunderstone', 'bignugget', 'nugget', 'metalcoat', 'ironball'],
       ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
       ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
-      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball', 'ironplate', 'zapplate', 'fistplate', 'zfightinium', 'zelectrium'],
+      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball', 'ironplate', 'zapplate', 'fistplate', 'zfightinium', 'zelectrium', 'zsteelium'],
     ],
     pokemon: [
       [P.Nosepass, P.Aron, P.Beldum, P.Mienfoo, P.Makuhita, P.Pichu],
@@ -406,7 +406,7 @@ export const Voyages = {
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
-      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate', 'zrockium'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate', 'zrockium', 'zdarkinium'],
     ],
     pokemon: [
       [P.Geodude, P.Larvitar, P.Roggenrola, P.Solrock, P.Deino, P.Mawile, P.Woobat],
@@ -562,7 +562,7 @@ export const Voyages = {
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
-      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil', 'splashplate', 'dreadplate', 'meadowplate', 'zgrassium', 'zwaterium'],
+      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil', 'splashplate', 'dreadplate', 'meadowplate', 'zgrassium', 'zwaterium', 'zdarkinium'],
     ],
     pokemon: [
       [P.Clamperl, P.Carvanha, P.Corsola, P.Seel, P.Magikarp, P.Wailmer],
@@ -603,7 +603,7 @@ export const Voyages = {
     label: 'Eerie Graveyard',
     description: 'You find yourself in a ghastly graveyard at midnight.',
     typePrimary: 'Ghost', typeSecondary: ['Fairy', 'Psychic'], scoreStat: 'spDefense',
-    buckets: [0, 212, 432, 645],
+    buckets: [0, 206, 418, 625],
     items: [
       ['spelltag', 'wisp', 'direshroom', 'swordcap', 'springymushroom'],
       ['reliccopper', 'spelltag', 'wisp', 'direshroom', 'swordcap', 'springymushroom'],
@@ -614,7 +614,7 @@ export const Voyages = {
       ['duskstone', 'relicsilver'],
       ['relicsilver', 'duskstone'],
       ['relicsilver', 'duskstone'],
-      ['relicsilver', 'duskstone', 'mindplate', 'spookyplate', 'pixieplate', 'zpsychicium'],
+      ['relicsilver', 'duskstone', 'mindplate', 'spookyplate', 'pixieplate', 'zpsychicium', 'zfairium'],
     ],
     pokemon: [
       [P.Gastly, P.Misdreavus, P.Shuppet, P.Ralts, P.Yamask, P.Drowzee],

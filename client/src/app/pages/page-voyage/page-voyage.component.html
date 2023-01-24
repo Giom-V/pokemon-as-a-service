@@ -38,6 +38,26 @@
   </ul>
 </mat-card>
 
+<mat-card *ngIf="!inVoyage">
+  <span title><mat-icon>science</mat-icon>Public Voyages</span>
+  <p>
+    Players are reaching out to the public, including <em>you</em>, to join
+    their voyage.
+  </p>
+  <p>
+    This feature is still in development. Please report bugs.
+  </p>
+  <mat-spinner *ngIf="!processedPublicVoyages"></mat-spinner>
+  <ul>
+    <p *ngFor="let voyage of publicVoyages">
+      <a *ngIf="voyage.key" href="/multiplayer/voyages?{{voyage.key}}">
+        <sprite-item item="{{voyage.item}}"></sprite-item>
+        {{voyage.label}}
+      </a>
+    </p>
+  </ul>
+</mat-card>
+
 <mat-card *ngIf="inVoyage && voyageBadId">
   There is no voyage at this ID.
 </mat-card>
@@ -80,14 +100,18 @@
   <small><a href="/multiplayer/voyages?{{voyageId}}">
     pokemon-of-the-week.firebaseapp.com/multiplayer/voyages?{{voyageId}}
   </a></small>
-  <br>
+  <br><br><br>
 
-  <button *ngIf="!playerInVoyage" mat-button (click)="joinVoyage()">
+  <button *ngIf="!playerInVoyage" mat-button (click)="joinVoyage()" [disabled]="exec.joinVoyage">
     Join this voyage
   </button>
 
-  <button *ngIf="playerInVoyage" mat-button (click)="leaveVoyage()">
+  <button *ngIf="playerInVoyage" mat-button (click)="leaveVoyage()" [disabled]="exec.leaveVoyage">
     Don't go on this voyage
+  </button>
+
+  <button *ngIf="isHost" mat-button (click)="publishVoyage()" [disabled]="exec.publishVoyage">
+    <mat-icon>science</mat-icon>Make voyage public
   </button>
 
   <p *ngIf="playerInVoyage">
@@ -117,7 +141,7 @@
 
   <div *ngIf="playerInVoyage">
     <span>Species Clause is <b>ON</b></span>
-    <pokemon-dialog #pokemon></pokemon-dialog>
+    <pokemon-dialog #pokemon [max]="1"></pokemon-dialog>
     <li *ngFor="let info of battleInfo">
       {{info}}
     </li>

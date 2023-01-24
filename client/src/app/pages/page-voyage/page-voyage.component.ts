@@ -1,3 +1,4 @@
+import { I } from '@angular/cdk/keycodes';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
@@ -5,6 +6,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import getQuestArgs from 'src/app/to-requirements';
 import { Badge } from '../../../../../shared/src/badge3';
+import { ItemId } from '../../../../../shared/src/items-list';
 import { Requirements } from '../../../../../shared/src/legendary-quests';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -23,6 +25,12 @@ interface VoyageEntry extends Voyage {
   key: string
 }
 
+interface PublicVoyage {
+  key: string
+  label: string
+  item: ItemId
+}
+
 @Component({
   selector: 'app-page-voyage',
   templateUrl: './page-voyage.component.html',
@@ -34,9 +42,12 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   @ViewChild('error') error?: ElementRef
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
   processedVoyages = false
+  processedPublicVoyages = false
   allVoyages: VoyageEntry[] = []
+  availableVoyageKeys: string[] = []
   availableVoyages: VoyageEntry[] = []
   unavailableVoyages: Voyage[] = []
+  publicVoyages: PublicVoyage[]
   reasons: Partial<Record<VoyageId, string>> = {}
   errorMsg: string = ''
   user: Users.Doc
@@ -52,6 +63,9 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     confirmCreation: false,
     select: false,
     startVoyage: false,
+    joinVoyage: false,
+    leaveVoyage: false,
+    publishVoyage: false,
   }
   playerIsReady = false
 
@@ -174,6 +188,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
       Object.entries(Voyages).forEach(([key, value]) => {
         const available = this.isAvailable(value, args)
         if (available === true) {
+          this.availableVoyageKeys.push(key)
           this.availableVoyages.push({...value, key})
         } else {
           this.unavailableVoyages.push(value)
@@ -182,6 +197,19 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
         this.allVoyages.push({...value, key})
       })
       this.processedVoyages = true
+
+      const allPublicVoyages = await this.firebase.dbGet(['voyages', '_public'])
+      this.publicVoyages = []
+      for (const [key, vid] of Object.entries(allPublicVoyages.entries)) {
+        if (this.availableVoyageKeys.includes(vid as string)) {
+          this.publicVoyages.push({
+            key: key as string,
+            item: Voyages[vid as string].rareitems[0][0],
+            label: Voyages[vid as string].label
+          })
+        }
+      }
+      this.processedPublicVoyages = true
     })
 
     if (this.voyageId) {
@@ -264,6 +292,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   }
 
   joinVoyage() {
+    this.exec.joinVoyage = true
     window.requestAnimationFrame(async () => {
       try {
         await this.firebase.exec<F.VoyageSelect.Req, F.VoyageSelect.Res>('voyage_select', {
@@ -273,11 +302,14 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
         })
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.exec.joinVoyage = false
       }
     })
   }
 
   leaveVoyage() {
+    this.exec.leaveVoyage = true
     window.requestAnimationFrame(async () => {
       try {
         await this.firebase.exec<F.VoyageSelect.Req, F.VoyageSelect.Res>('voyage_select', {
@@ -287,6 +319,25 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
         })
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.exec.leaveVoyage = false
+      }
+    })
+  }
+
+  publishVoyage() {
+    this.exec.publishVoyage = true
+    const quickConfirm = confirm('Confirm you want to make this public')
+    if (!quickConfirm) return
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.VoyagePublicize.Req, F.VoyagePublicize.Res>('voyage_publicize', {
+          voyageId: this.voyageId,
+        })
+      } catch (e) {
+        this.snackbar.open(e, '', { duration: 5000 })
+      } finally {
+        this.exec.publishVoyage = false
       }
     })
   }
