@@ -114,6 +114,29 @@ export class SpritePokemonComponent implements OnChanges {
       }
       this.alt = pkmnBadge.toLabel()
       this.var = pkmnBadge.personality.variant
+      this.classes = (() => {
+        const clist = []
+        if (this.var) {
+          clist.push(`var${this.var}`)
+        }
+        if (pkmnBadge.personality.shiny) {
+          clist.push('shiny')
+        }
+        const {number1, number2, number3, number4} = pkmnBadge.personality.debug
+        // Come up with a deterministic way* to get size
+        // ID & PokeBall & gender & shiny & Location
+        const sizeModifier = (pkmnBadge.id + (number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
+        if (this.animate) {
+          clist.push('animate')
+        }
+        if (sizeModifier === 62) {
+          clist.push('xxs')
+        }
+        if (sizeModifier === 63) {
+          clist.push('xxl')
+        }
+        return clist.join(' ')
+      })()
       this.classes = `var${this.var} ${pkmnBadge.personality.shiny ? 'shiny' : ''} ${this.animate ? 'animate' : ''}`
     } else {
       this.src = ''

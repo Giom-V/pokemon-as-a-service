@@ -51,6 +51,16 @@ img.loaded {
   height: 24px;
 }
 
+img.xxs {
+  width: 36px;
+  height: 36px;
+}
+
+img.xxl {
+  width: 44px;
+  height: 44px;
+}
+
 img.var0 {
   background-image: url('/images/sprites/bgvar0.png');
 }
