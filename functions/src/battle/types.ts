@@ -127,7 +127,7 @@ export interface Move {
    * Percentage where 1 is the norm.
    */
   criticalHit: number
-  attackKey: 'attack' | 'spAttack'
+  attackKey: 'attack' | 'spAttack' | 'defense'
   defenseKey: 'defense' | 'spDefense'
   /**
    * Set `failed` to true if move will fail somehow. This does not

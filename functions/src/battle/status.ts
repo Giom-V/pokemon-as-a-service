@@ -713,6 +713,18 @@ const Powdered = assert<Status>({
   }
 })
 
+const Tarred = assert<Status>({
+  name: 'Tarred', turnsActive: 0,
+  onAfterTargetMove: ({caster, move, damage}) => {
+    if (move.type !== 'Fire') return new Log()
+    const ratio = 2
+    const log = new Log()
+    log.add(`The tar on ${caster.species} ignited!'`)
+    log.push(logDamage(caster, (damage ?? 1) * ratio, false))
+    return log
+  },
+})
+
 const PoisonBad = assert<Status>({
   name: 'PoisonBad',
   turnsActive: 0,
@@ -929,6 +941,21 @@ const Mindfulness = assert<Status>({
   }
 })
 
+const Octolocked = assert<Status>({
+  name: 'Octolocked',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    if (caster.statBuffs.defense > -6) {
+      caster.statBuffs.defense--
+    }
+    if (caster.statBuffs.spDefense > -6) {
+      caster.statBuffs.spDefense--
+    }
+    return new Log()
+      .add(`${caster.species} is locked up. Its defenses dropped!`)
+  },
+})
+
 export const StatusMap = {
   Asleep,
   Burn,
@@ -1105,6 +1132,7 @@ export const ConditionMap = {
   Lucky,
   MatUp,
   Mindfulness,
+  Octolocked,
   Outraged,
   Thrashing,
   'Petal Dancing': PetalDancing,
@@ -1133,6 +1161,7 @@ export const ConditionMap = {
     name: 'Switcherooed',
     turnsActive: 0,
   }),
+  Tarred,
   Taunted,
   Underground: assert<Status>({
     name: 'Underground',

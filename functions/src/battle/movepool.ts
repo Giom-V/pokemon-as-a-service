@@ -740,6 +740,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: BUFF_ALL
   },
+  'Apple Acid': {
+    name: 'Apple Acid', type: 'Grass',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    accuracy: 1, criticalHit: 1, power: 1,
+    flavor: 'The user splashes the target with tart apple juice. The target\'s special defense drops.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', -1),
+  },
   'Aqua Ring': {
     name: 'Aqua Ring',
     accuracy: Infinity,
@@ -1187,6 +1195,13 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Burn(inp, 0.2)
   },
+  'Body Press': {
+    name: 'Body Press', type: 'Fighting',
+    attackKey: 'defense', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user presses its thick body into the target. Damage is based on its defense.',
+    aoe: 'Single Opponent', contact: true,
+  },
   'Body Slam': {
     name: 'Body Slam',
     accuracy: 1,
@@ -1199,6 +1214,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     contact: true,
     onAfterMove: (inp) => Paralyze(inp, 0.3),
+  },
+  'Bolt Beak': {
+    name: 'Bolt Beak', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
+    accuracy: 1, criticalHit: 1, power: 1.05, contact: true,
+    flavor: 'The user rushes with a charged beak. If the user has moved earlier than the target, the power of the attack is doubled.',
+    onBeforeMove: ({caster, move}) => {
+      if (!getCondition(caster, 'Already Hit')) {
+        move.power *= 2
+      }
+      return new Log()
+    }
   },
   'Bolt Strike': {
     name: 'Bolt Strike', type: 'Electric',
@@ -1243,6 +1270,18 @@ export const Movepool: Movepool = {
       return log
     },
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'Bouncing'),
+  },
+  'Branch Poke': {
+    name: 'Branch Poke',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    contact: true,
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Grass',
+    flavor: "The target is impaled by a sharp branch.",
+    aoe: 'Single Opponent',
   },
   'Brave Bird': {
     name: 'Brave Bird',
@@ -1598,6 +1637,18 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', -1)
   },
+  'Clangorous Soul': {
+    name: 'Clangorous Soul', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    flavor: 'The user burns a part of its hit points to raise all its stats.',
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(logDamage(inp.caster, inp.caster.totalHp/3, true))
+      log.push(BUFF_ALL(inp, 1, 1))
+      return log
+    },
+  },
   'Clear Smog': {
     name: 'Clear Smog', type: 'Poison',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -1852,6 +1903,19 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  'Court Change': {
+    name: 'Court Change', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    aoe: 'Self',
+    flavor: 'The user calls for a halftime. The battle resumes with swapped sides.',
+    onAfterMove: ({field}) => {
+      const yourSide = {...field.sides.Your}
+      field.sides.Your = {...field.sides.Opposing}
+      field.sides.Opposing = {...yourSide}
+      return new Log().add('The sides of the field swapped')
+    }
+  },
   Crabhammer: {
     name: 'Crabhammer',
     accuracy: 0.9,
@@ -1985,6 +2049,18 @@ export const Movepool: Movepool = {
       // Adjust move power based on target defense stat
       move.power *= statBuff(target.statBuffs.defense)
       return new Log()
+    },
+  },
+  Decorate: {
+    name: 'Decorate', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Single Ally',
+    flavor: 'The user dresses up an ally with inspiring fashion. It sharply raises its attacks.',
+    onAfterMove: (inp) => {
+      return new Log()
+        .push(BUFF_STAT(inp.target, inp, 'attack', 2))
+        .push(BUFF_STAT(inp.target, inp, 'spAttack', 2))
     },
   },
   'Defend Order': {
@@ -2322,6 +2398,13 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Dragon Darts': {
+    name: 'Dragon Darts', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.7, criticalHit: 1, accuracy: 1,
+    aoe: 'Nearby Opponents', /* Close enough */
+    flavor: 'The user attacks the foes using Dreepy. Nearby foes should be wary.',
+  },
   'Dragon Hammer': {
     name: 'Dragon Hammer',
     accuracy: 1,
@@ -2448,6 +2531,14 @@ export const Movepool: Movepool = {
     type: 'Ground',
     flavor: 'The user runs with a drill. Critical hits are more likely.',
     aoe: 'Single Opponent', contact: true,
+  },
+  'Drum Beating': {
+    name: 'Drum Beating', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, criticalHit: 1, accuracy: 1,
+    flavor: 'The target is attacked by roots following the beat of the drum. Its speed lowers.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
   },
   'Dual Chop': {
     name: 'Dual Chop', type: 'Dragon',
@@ -2707,6 +2798,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Flinch(inp, 0.1),
   },
+  'Eternabeam': {
+    name: 'Eternabeam',
+    accuracy: 0.9,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.8,
+    type: 'Dragon',
+    flavor: 'Eternatus reveals its ultimate power. Then it cannot move the next turn.',
+    aoe: 'Single Opponent',
+    onAfterMove: RECHARGE
+  },
   'Extreme Speed': {
     name: 'Extreme Speed',
     accuracy: 1,
@@ -2947,6 +3050,18 @@ export const Movepool: Movepool = {
       move.power += 1.1 // Set the power here
       return new Log()
     },
+  },
+  'Fishious Rend': {
+    name: 'Fishious Rend', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
+    accuracy: 1, criticalHit: 1, power: 1.05, contact: true,
+    flavor: 'The user rushes with a fishy jaw. If the user has moved earlier than the target, the power of the attack is doubled.',
+    onBeforeMove: ({caster, move}) => {
+      if (!getCondition(caster, 'Already Hit')) {
+        move.power *= 2
+      }
+      return new Log()
+    }
   },
   'Fissure': {
     name: 'Fissure', type: 'Ground',
@@ -3581,6 +3696,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onBeforeMove: noop,
     onAfterMove: (inp) => Sleep(inp, 1),
+  },
+  'Grav Apple': {
+    name: 'Grav Apple', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1,
+    flavor: 'The user strikes the target with a sweet apple at terminal velocity. The target\'s defense drops.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'defense', -1),
   },
   'Gravity': {
     name: 'Gravity', type: 'Psychic',
@@ -4482,6 +4605,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => DefNerf(inp.target, inp, 0.3),
   },
+  'Jaw Lock': {
+    name: 'Jaw Lock', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, criticalHit: 1, accuracy: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user bites down quite hard on the opponent, keeping them both in the match.',
+    // This effect is not applicable
+  },
   Judgment: {
     name: 'Judgment', type: 'Normal',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -4847,6 +4978,18 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Magic Powder': {
+    name: `Magic Powder`, type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: 1,
+    flavor: 'The target is hit by a fantasic burst of powder and becomes Psychic-type.',
+    aoe: 'Single Opponent',
+    onAfterMove: ({target}) => {
+      target.type1 = 'Psychic'
+      target.type2 = undefined
+      return new Log().add(`${target.species} became a Psychic-type.`)
+    },
+  },
   'Magic Room': {
     name: 'Magic Room', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
@@ -5039,6 +5182,18 @@ export const Movepool: Movepool = {
     flavor: 'The user makes a loud screech. The target\'s special defense drops.',
     aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', -2),
+  },
+  'Meteor Assault': {
+    name: 'Meteor Assault',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.7,
+    type: 'Fighting',
+    flavor: 'The user charges with its leek. The user cannot move for the next turn.',
+    aoe: 'Single Opponent',
+    onAfterMove: RECHARGE
   },
   'Meteor Mash': {
     name: 'Meteor Mash',
@@ -5687,6 +5842,17 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with a dark spirit. Critical hits are likely.',
     aoe: 'Single Opponent', contact: true,
   },
+  'No Retreat': {
+    name: 'No Retreat', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Self',
+    flavor: 'The user burns its bridges and boosts its stats. It is going to remain in the battle.'
+    onAfterMove: (inp) => {
+      // We can't actually enforce that.
+      return new Log().push(BUFF_ALL(inp, 1, 1))
+    }
+  },
   'Noble Roar': {
     name: 'Noble Roar', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
@@ -5762,6 +5928,17 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => SpeNerf(inp.target, inp, 0.5),
   },
+  Octolock: {
+    name: 'Octolock', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    flavor: 'The target is locked with tentacles. Its defenses will drop each turn.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, ConditionMap.Octolocked,
+        `${inp.target.species} has been locked!`)
+    }
+  },
   'Odor Sleuth': {
     name: 'Odor Sleuth', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
@@ -5803,6 +5980,17 @@ export const Movepool: Movepool = {
     flavor: 'The user might start a tantrum that causes serious damage. Then it becomes confused.',
     aoe: 'Random Opponent', contact: true,
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.Outraged),
+  },
+  'Overdrive': {
+    name: 'Overdrive',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Electric',
+    flavor: 'The user strikes aloud with vibrations of a string instrument.',
+    aoe: 'Nearby Opponents', sound: true,
   },
   Overheat: {
     name: 'Overheat',
@@ -6482,6 +6670,14 @@ export const Movepool: Movepool = {
       log.push(logHeal(caster, caster.totalHp / 4))
       return log
     }
+  },
+  'Pyro Ball': {
+    name: 'Pyro Ball', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.4, accuracy: 0.9, criticalHit: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user kicks up a small stone and shoots a flaming ball at the target.',
+    onAfterMove: (inp) => Burn(inp, 0.1),
   },
   'Quick Attack': {
     name: 'Quick Attack',
@@ -7964,6 +8160,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.3),
   },
+  'Steel Beam': {
+    name: 'Steel Beam',
+    accuracy: 0.95,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.6,
+    type: 'Steel',
+    flavor: 'A burst of steel is launched at the target. The steel comes from the caster, so it takes some damage.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => logDamage(inp.caster, inp.caster.totalHp / 2, true),
+  },
   'Steel Wing': {
     name: 'Steel Wing',
     accuracy: 0.9,
@@ -8091,6 +8299,35 @@ export const Movepool: Movepool = {
     flavor: 'The user resists the target with bug power. The target\'s special attack drops.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -1)
+  },
+  'Stuff Cheeks': {
+    name: 'Stuff Cheeks', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self',
+    flavor: `The user consumes its berry and boosts its defense.`,
+    onBeforeMove: ({caster, move}) => {
+      const log = new Log()
+      if (!caster.heldItem) {
+        log.add(`It failed...`)
+        move.failed = true
+      }
+      const key = caster.heldItemKey!
+      if (ITEMS[key].category !== 'berry') {
+        log.add('It failed...')
+        move.failed = true
+      }
+      if (caster.heldItemConsumed) {
+        log.add('It failed...')
+        move.failed = true
+      }
+      return log
+    },
+    onAfterMove: (inp) => {
+      inp.caster.heldItemConsumed = true
+      inp.caster.heldItemTotallyConsumed = true
+      return new Log().push(BUFF_STAT(inp.caster, inp, 'defense', 2))
+    }
   },
   'Stun Spore': {
     name: 'Stun Spore',
@@ -8402,6 +8639,19 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
+  'Tar Shot': {
+    name: 'Tar Shot', type: 'Rock', aoe: 'Single Opponent',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    flavor: 'The opponent is struck by hot tar, slowing them down. Fire-type moves will be more damaging.',
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(BUFF_STAT(inp.target, inp, 'speed', -1))
+      log.push(APPLY_TEMP_STATUS(inp.target, ConditionMap.Tarred,
+        `${inp.target.species} was covered in a hot sticky tar.`))
+      return log
+    }
+  },
   Taunt: {
     name: 'Taunt', type: 'Dark', aoe: 'Single Opponent',
     attackKey: 'attack', defenseKey: 'defense',
@@ -8424,6 +8674,28 @@ export const Movepool: Movepool = {
       const log = BUFF_STAT(inp.target, inp, 'attack', -1)
       log.push(BUFF_STAT(inp.target, inp, 'spAttack', -1))
       return log
+    },
+  },
+  Teatime: {
+    name: 'Teatime', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Everyone',
+    flavor: 'The battle is temporarily paused while everyone drinks tea and eats their berries.',
+    onAfterMove: ({target}) => {
+      if (!target.heldItem) {
+        return new Log()
+      }
+      const key = target.heldItemKey!
+      if (ITEMS[key].category !== 'berry') {
+        return new Log()
+      }
+      if (target.heldItemConsumed) {
+        return new Log()
+      }
+      target.heldItemConsumed = true
+      target.heldItemTotallyConsumed = true
+      return new Log().add(`${target.species} consumed their berry`)
     },
   },
   'Techno Blast': {

@@ -64,7 +64,11 @@ const potwIntroducedGen7 = [
 
 // Sans Move Tutor 6 moves
 const introducedGen8 = [
-  'Dynamax Cannon', 'Snipe Shot',
+  'Dynamax Cannon', 'Snipe Shot', 'Apple Acid', 'Body Press', 'Bolt Beak',
+  'Branch Poke', 'Clangorous Soul', 'Court Change', 'Decorate', 'Dragon Darts',
+  'Drum Beating', 'Eternabeam', 'Fishious Rend', 'Grav Apple', 'Jaw Lock',
+  'Magic Powder', 'Meteor Assault', 'No Retreat', 'Octolock', 'Overdrive',
+  'Pyro Ball', 'Steel Beam', 'Stuff Cheeks', 'Tar Shot', 'Teatime',
 ]
 
 // Moves added to PotW starting with 2.8.x
