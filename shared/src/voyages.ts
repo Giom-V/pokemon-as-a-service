@@ -1,11 +1,11 @@
 import { assert } from '@fleker/gents'
 import { Potw } from "./badge2";
 import { Badge } from "./badge3";
-import { LegendaryQuest, requireItem, requireMove, requirePotw } from "./legendary-quests";
+import { CATCH_CHARM_SM, LegendaryQuest, requireItem, requireMove, requirePotw } from "./legendary-quests";
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonId, Type } from "./pokemon/types";
-import { APRICORNS, RAIDS_1, RAIDS_2 } from "./prizes";
+import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS } from "./prizes";
 import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 
@@ -755,59 +755,55 @@ export const Voyages = {
       }]
     }
   }),
-  // ULTRA_WORMHOLE: assert<Voyage>({
-  //   label: 'Ultra Wormhole',
-  //   description: 'You see a giant portal in front of you. What happens when you step through?',
-  //   typePrimary: 'Bug', typeSecondary: ['Steel', 'Ghost'], scoreStat: 'attack',
-  //   buckets: [0, 199, 406, 606], // TODO
-  //   items: [
-  //     ['strangesouvenir', 'pokebeans', 'nectars'],
-  //     ['strangesouvenir', 'pokebeans', 'nectars'],
-  //     ['strangesouvenir', 'pokebeans', 'nectars'],
-  //     ['strangesouvenir', 'pokebeans', 'bottlecaphp', ...],
-  //   ],
-  //   rareitems: [
-  //     ['strangesouvenir', 'bottlecapgold', 'icestone'],
-  //     ['bottlecapgold', 'icestone'],
-  //     ['bottlecapgold', 'icestone'],
-  //     ['bottlecapgold', 'icestone', 'zbuginium'],
-  //   ],
-  //   pokemon: [
-  //     [Potw(P.Rattata, {form: 'alolan'}), Potw(P.Sandshrew, {form: 'alolan'}), Potw(P.Geodude, {form: 'alolan'}), Potw(P.Grimer, {form: 'alolan'}), Potw(P.Meowth, {form: 'alolan'}), Potw(P.Diglett, {form: 'alolan'})],
-  //     [Potw(P.Rattata, {form: 'alolan'}), Potw(P.Vulpix, {form: 'alolan'}), Potw(P.Geodude, {form: 'alolan'}), Potw(P.Grimer, {form: 'alolan'}), Potw(P.Meowth, {form: 'alolan'}), Potw(P.Diglett, {form: 'alolan'})],
-  //     [Potw(P.Raticate, {form: 'alolan'}), Potw(P.Sandslash, {form: 'alolan'}), Potw(P.Graveler, {form: 'alolan'}), Potw(P.Grimer, {form: 'alolan'}), Potw(P.Meowth, {form: 'alolan'}), Potw(P.Diglett, {form: 'alolan'})],
-  //     [Potw(P.Raticate, {form: 'alolan'}), Potw(P.Ninetales, {form: 'alolan'}), Potw(P.Graveler, {form: 'alolan'}), Potw(P.Muk, {form: 'alolan'}), Potw(P.Persian, {form: 'alolan'}), Potw(P.Dugtrio, {form: 'alolan'})],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Rowlet],
-  //     'Diamond Dust': [P.Crawbrawler],
-  //     Fog: [P.Grubbin],
-  //     'Heat Wave': [P.Litten],
-  //     Rain: [P.Popplio],
-  //     Sandstorm: [P.Cubone],
-  //     Snow: [P.Crabrawler],
-  //     Sunny: [P.Exeggcute],
-  //     Thunderstorm: [P.Pikachu],
-  //     Windy: [P.Pikipek],
-  //   },
-  //   bosses: [
-  //     [Potw(P.Raticate, {form: 'alolan'}), Potw(P.Sandslash, {form: 'alolan'}), Potw(P.Ninetales, {form: 'alolan'}), Potw(P.Golem, {form: 'alolan'}), Potw(P.Muk, {form: 'alolan'}), Potw(P.Persian, {form: 'alolan'}), Potw(P.Dugtrio, {form: 'alolan'})],
-  //     [/* TODO */],
-  //   ],
-  //   unlocked: {
-  //     // TODO
-  //     hints: [{
-  //       completed: requireItem('tm-Cut'),
-  //       msg: 'Have a way to teach Pokémon to illuminate the darkness.'
-  //     }, {
-  //       completed: requireMove('Cut', 1),
-  //       msg: 'Have a Pokémon who can fell trees.'
-  //     }, {
-  //       completed: requirePotw([P.Raikou, P.Entei, P.Suicune]),
-  //       msg: 'Catch Pokémon who are beastly resurrections.'
-  //     }]
-  //   }
-  // }),
+  ULTRA_WORMHOLE: assert<Voyage>({
+    label: 'Ultra Wormhole',
+    description: 'You see a giant portal in front of you. What happens when you step through?',
+    typePrimary: 'Bug', typeSecondary: ['Steel', 'Ghost'], scoreStat: 'attack',
+    buckets: [0, 199, 406, 606], // TODO
+    items: [
+      ['strangesouvenir', 'pokebeans', ...SEEDS],
+      ['strangesouvenir', 'pokebeans', ...NECTARS],
+      ['strangesouvenir', 'pokebeans', ...NECTARS],
+      ['strangesouvenir', 'pokebeans', 'bottlecaphp', ...NECTARS],
+    ],
+    rareitems: [
+      ['strangesouvenir', 'bottlecapgold', 'icestone'],
+      ['bottlecapgold', 'icestone'],
+      ['bottlecapgold', 'icestone'],
+      ['bottlecapgold', 'icestone', 'zbuginium', 'zsteelium', 'zghostium'],
+    ],
+    pokemon: [
+      [Potw(P.Rattata, {form: 'alolan'}), Potw(P.Sandshrew, {form: 'alolan'}), Potw(P.Geodude, {form: 'alolan'}), Potw(P.Grimer, {form: 'alolan'}), Potw(P.Meowth, {form: 'alolan'}), Potw(P.Diglett, {form: 'alolan'})],
+      [Potw(P.Rattata, {form: 'alolan'}), Potw(P.Vulpix, {form: 'alolan'}), Potw(P.Geodude, {form: 'alolan'}), Potw(P.Grimer, {form: 'alolan'}), Potw(P.Meowth, {form: 'alolan'}), Potw(P.Diglett, {form: 'alolan'})],
+      [Potw(P.Raticate, {form: 'alolan'}), Potw(P.Sandslash, {form: 'alolan'}), Potw(P.Graveler, {form: 'alolan'}), Potw(P.Grimer, {form: 'alolan'}), Potw(P.Meowth, {form: 'alolan'}), Potw(P.Diglett, {form: 'alolan'})],
+      [Potw(P.Raticate, {form: 'alolan'}), Potw(P.Ninetales, {form: 'alolan'}), Potw(P.Graveler, {form: 'alolan'}), Potw(P.Muk, {form: 'alolan'}), Potw(P.Persian, {form: 'alolan'}), Potw(P.Dugtrio, {form: 'alolan'})],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Rowlet],
+      'Diamond Dust': [/*P.Crawbrawler*/],
+      Fog: [P.Grubbin],
+      'Heat Wave': [P.Litten],
+      Rain: [P.Popplio],
+      Sandstorm: [P.Cubone],
+      Snow: [/*P.Crabrawler*/],
+      Sunny: [P.Exeggcute],
+      Thunderstorm: [P.Pikachu],
+      Windy: [P.Pikipek],
+    },
+    bosses: [
+      [Potw(P.Raticate, {form: 'alolan'}), Potw(P.Sandslash, {form: 'alolan'}), Potw(P.Ninetales, {form: 'alolan'}), Potw(P.Golem, {form: 'alolan'}), Potw(P.Muk, {form: 'alolan'}), Potw(P.Persian, {form: 'alolan'}), Potw(P.Dugtrio, {form: 'alolan'})],
+      [P.Cosmog],
+    ],
+    unlocked: {
+      hints: [{
+        completed: requirePotw([P.Rowlet, P.Litten, P.Popplio]),
+        msg: 'Are you familiar with the starter Pokémon of Alola?'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SM),
+        msg: 'Become an expert on the Pokémon of Alola.'
+      }]
+    }
+  }),
   // Swamp/Marsh?
   // Desert/Rural area?
   // Plains?
