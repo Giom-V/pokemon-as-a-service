@@ -2555,7 +2555,7 @@ export const UltraBeast: LegendaryQuest = {
     completed: requireItem('zpowerring'),
     msg: 'Before you go searching for Ultra Beasts, be prepared with a Z-Power ring.'
   }, {
-    completed: (r) => false, // TODO,
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SM),
     msg: 'Catch a number of Pokémon from the Alola region.'
   }]
 }

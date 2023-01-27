@@ -66,6 +66,9 @@ export interface PokedexQuest extends Quest {
   count: number
   region: string
   shorthand: string
+  /** For page-pokedex */
+  sprite: string
+  modes: string[]
 }
 
 export interface GlobalQuest extends Quest {
@@ -913,16 +916,16 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_SM,
   hint: ['A mysterious inventor offers you a chance to bind to the moon.'],
   item: 'nlunarizer',
-}, {
+}, */{
   docId: L.NIHILEGO,
   quest: L.Nihilego,
   badge: 'nihilego',
   title: 'UB-01 SYMBIONT',
   gate: CATCH_CHARM_SM,
   hint: ['Something came out of the Ultra Wormhole!'],
-  encounter: P.Tapu_Fini,
-  recyclable: true,
-}, {
+  encounter: P.Nihilego,
+  recyclable: false,
+}, /*{
   docId: L.BUZZWOLE,
   quest: L.Buzzwole,
   badge: 'buzzwole',
@@ -1002,42 +1005,56 @@ const CATCH_QUESTS: PokedexQuest[] = [{
   title: 'Kanto Catching Charm',
   count: 60, region: 'kanto', shorthand: 'rby',
   hint: ['Professor Oak will award you this charm when you catch 60 or more Pokémon from Kanto.'],
+  sprite: 'catchingcharm-rby',
+  modes: ['Private Trading', 'Battle info in Pokédex'],
 }, {
   docId: CATCH_CHARM_GSC,
   badge: 'potw-item-catchingcharm-gsc',
   title: 'Johto Catching Charm',
   count: 40, region: 'johto', shorthand: 'gsc',
-  hint: ['Professor Elm will award you this charm when you catch 40 or more Pokémon from Johto.']
+  hint: ['Professor Elm will award you this charm when you catch 40 or more Pokémon from Johto.'],
+  sprite: 'catchingcharm-gsc',
+  modes: ['Bazaar', 'Day Care', 'Release info in Pokédex'],
 }, {
   docId: CATCH_CHARM_RSE,
   badge: 'potw-item-catchingcharm-rse',
   title: 'Hoenn Catching Charm',
   count: 54, region: 'hoenn', shorthand: 'rse',
-  hint: ['Professor Birch will award you this charm when you catch 54 or more Pokémon from Hoenn.']
+  hint: ['Professor Birch will award you this charm when you catch 54 or more Pokémon from Hoenn.'],
+  sprite: 'catchingcharm-rse',
+  modes: ['Move Deleter', 'Move Tutor', 'Areas in Pokédex'],
 }, {
   docId: CATCH_CHARM_DPPT,
   badge: 'potw-item-catchingcharm-dppt',
   title: 'Sinnoh Catching Charm',
   count: 43, region: 'sinnoh', shorthand: 'dppt',
-  hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokémon from Sinnoh.']
+  hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokémon from Sinnoh.'],
+  sprite: 'catchingcharm-dppt',
+  modes: ['Forms in Pokédex']
 }, {
   docId: CATCH_CHARM_BW,
   badge: 'potw-item-catchingcharm-bw',
   title: 'Unova Catching Charm',
   count: 62, region: 'unova', shorthand: 'bw',
-  hint: ['Professor Juniper will award you this charm when you catch 62 or more Pokémon from Unova.']
+  hint: ['Professor Juniper will award you this charm when you catch 62 or more Pokémon from Unova.'],
+  sprite: 'catchingcharm-bw',
+  modes: ['Movedex', 'Day Care in Pokédex'],
 }, {
   docId: CATCH_CHARM_XY,
   badge: 'potw-item-catchingcharm-xy',
   title: 'Kalos Catching Charm',
   count: 29, region: 'kalos', shorthand: 'xy',
-  hint: ['Professor Sycamore will award you this charm when you catch 29 or more Pokémon from Kalos.']
+  hint: ['Professor Sycamore will award you this charm when you catch 29 or more Pokémon from Kalos.'],
+  sprite: 'catchingcharm-xy',
+  modes: [],
 }, {
   docId: CATCH_CHARM_SM,
   badge: 'potw-item-catchingcharm-sm',
   title: 'Alola Catching Charm',
   count: 34, region: 'alola', shorthand: 'sm',
-  hint: ['Professor Kukui will award you this charm when you catch 34 or more Pokémon from Alola.']
+  hint: ['Professor Kukui will award you this charm when you catch 34 or more Pokémon from Alola.'],
+  sprite: 'catchingcharm-sm',
+  modes: ['New Voyages', 'New Bazaar stalls'],
 }]
 
 export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {

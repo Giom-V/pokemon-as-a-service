@@ -9,7 +9,7 @@ import {TPokemon} from '../../../../../shared/src/badge-inflate';
 import {ObjectEntries} from '../../../../../shared/src/object-entries';
 import { LinksService } from 'src/app/links.service';
 import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
-import { CATCH_CHARM_BW, CATCH_CHARM_GSC, CATCH_CHARM_RBY, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, SHINY_CHARM } from '../../../../../shared/src/quests';
+import { CATCH_CHARM_BW, CATCH_CHARM_GSC, CATCH_CHARM_RBY, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, PokedexQuest, POKEDEX_QUESTS, SHINY_CHARM } from '../../../../../shared/src/quests';
 import { ITEMS, BerryId, ItemId } from '../../../../../shared/src/items-list';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { CATCH_CHARM_DPPT, CATCH_CHARM_RSE, CATCH_CHARM_XY } from '../../../../../shared/src/legendary-quests';
@@ -318,54 +318,19 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
 
     for (const charm of charmsAdded) {
       if (charm === SHINY_CHARM) continue
-      if (charm === CATCH_CHARM_RBY) {
-        this.dialog = {
-          title: 'RBY Catching Charm',
-          sprite: 'catchingcharm-rby',
-          modes: ['Private Trading'],
-          nextQuests: questsForLevel(CATCH_CHARM_RBY)
-        }
-      } else if (charm === CATCH_CHARM_GSC) {
-        this.dialog = {
-          title: 'GSC Catching Charm',
-          sprite: 'catchingcharm-gsc',
-          modes: ['Bazaar', 'Day Care'],
-          nextQuests: questsForLevel(CATCH_CHARM_GSC)
-        }
-      } else if (charm === CATCH_CHARM_RSE) {
-        this.dialog = {
-          title: 'RSE Catching Charm',
-          sprite: 'catchingcharm-rse',
-          modes: ['Move Deleter', 'Move Tutor'],
-          nextQuests: questsForLevel(CATCH_CHARM_RSE)
-        }
-      } else if (charm === CATCH_CHARM_DPPT) {
-        this.dialog = {
-          title: 'DPPT Catching Charm',
-          sprite: 'catchingcharm-dppt',
-          modes: ['Bazaar', 'Berry Farm*'],
-          nextQuests: questsForLevel(CATCH_CHARM_DPPT)
-        }
-      } else if (charm === CATCH_CHARM_BW) {
-        this.dialog = {
-          title: 'BW Catching Charm',
-          sprite: 'catchingcharm-bw',
-          modes: ['Movedex'],
-          nextQuests: questsForLevel(CATCH_CHARM_BW)
-        }
-      } else if (charm === CATCH_CHARM_XY) {
-        this.dialog = {
-          title: 'XY Catching Charm',
-          sprite: 'catchingcharm-xy',
-          modes: [''],
-          nextQuests: questsForLevel(CATCH_CHARM_XY)
-        }
-      } else {
-        console.error('No dialog info found for unexpected charm', charm)
+      // else get charm data directly from Pokedex Quests
+      const charmData = POKEDEX_QUESTS.find(x => x.docId === charm) as PokedexQuest
+      if (!charmData) continue // Okay
+      this.dialog = {
+        title: charmData.title,
+        sprite: charmData.sprite,
+        modes: charmData.modes,
+        nextQuests: questsForLevel(charmData.docId),
       }
+      // If the dialog would be empty, do not show a dialog!
+      this.charmDialog.nativeElement!.showModal()
       break // If the user has gotten many catch charms, that's too bad
     }
-    this.charmDialog.nativeElement!.showModal()
   }
 
   close() {
