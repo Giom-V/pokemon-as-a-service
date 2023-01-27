@@ -770,11 +770,11 @@ function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
       'zfirium', 'zgrassium', 'zwaterium', 'zflyinium', 'znormalium',
       'zbuginium', 'zrockium', 'zpoisonium', 'zgroundium', 'zfightinium',
       'zpsychicium', 'zelectrium', 'zghostium', 'zicium', 'zfairium',
-      'zsteelium', 'zdarkinium',
+      'zsteelium', 'zdarkinium', 'zdragonium',
       'firememory', 'watermemory', 'grassmemory', 'flyingmemory',
       'bugmemory', 'rockmemory', 'poisonmemory', 'groundmemory', 'fightingmemory',
       'psychicmemory', 'electricmemory', 'ghostmemory', 'icememory',
-      'fairymemory', 'steelmemory', 'darkmemory',
+      'fairymemory', 'steelmemory', 'darkmemory', 'dragonmemory',
     ]
     return activeZCrystals.includes(item)
   })()

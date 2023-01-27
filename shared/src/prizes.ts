@@ -86,6 +86,14 @@ export const TYPE_SM_ITEMS: ItemId[] = [
   'tm-Stomp', 'tm-Dragon Pulse', 'tr-Double Team', 'tr-Shell Smash', 'tr-Iron Defense',
 ]
 
+export const SEEDS: ItemId[] = [
+  'mistyseed', 'grassyseed', 'electricseed', 'psychicseed',
+]
+
+export const NECTARS: ItemId[] = [
+  'pinknectar', 'yellownectar', 'rednectar', 'purplenectar',
+]
+
 export const TYPE_GEMS: ItemId[] = [
   'firegem', 'watergem', 'electricgem', 'icegem', 'fightinggem', 'dragongem',
   'darkgem', 'rockgem', 'grassgem', 'groundgem', 'normalgem', 'buggem',
@@ -300,7 +308,8 @@ export const MEMORIES: ItemId[] = [
   'fightingmemory', 'psychicmemory',
   'electricmemory', 'icememory', 'ghostmemory',
   'fairymemory', 'steelmemory', 'darkmemory',
-] // TODO
+  'dragonmemory',
+]
 
 export const Z_CRYSTALS: ItemId[] = [
   'zgrassium', 'zfirium', 'zwaterium',
@@ -309,7 +318,8 @@ export const Z_CRYSTALS: ItemId[] = [
   'zfightinium', 'zpsychicium',
   'zelectrium', 'zicium', 'zghostium',
   'zfairium', 'zsteelium', 'zdarkinium',
-] // TODO
+  'zdragonium',
+]
 
 /**
  * Pattern:
