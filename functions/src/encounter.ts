@@ -6,6 +6,7 @@ import { BadgeId, PokemonDoc, PokemonForm, PokemonGender } from '../../shared/sr
 import { CLEAR_BELL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW } from '../../shared/src/quests'
 import { LureId } from '../../shared/src/type-item'
 import { ItemId, PokeballId } from '../../shared/src/items-list'
+import * as I from '../../shared/src/type-pokemon-ids'
 import * as P from '../../shared/src/type-pokemon'
 import {Events, EventId} from '../../shared/src/events'
 import * as S from '../../shared/src/server-types'
@@ -23,6 +24,7 @@ import { randomVariant } from '../../shared/src/farming'
 import { get } from '../../shared/src/pokemon'
 import randomItem from '../../shared/src/random-item'
 import { CATCH_CHARM_XY } from '../../shared/src/legendary-quests'
+import { NECTARS } from '../../shared/src/prizes'
 
 function setGender(id: BadgeId, gender: PokemonGender) {
   const badge = new TeamsBadge(id);
@@ -706,7 +708,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Mareanie, {gate: CATCH_CHARM_XY, item: ['zpoisonium']}, p))
   list.push(...addIf(P.Mudbray, {gate: CATCH_CHARM_XY, item: ['zgroundium']}, p))
   list.push(...addIf(P.Dewpider, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zwaterium']}, p))
-  // list.push(...addIf(P.Fomantis, {gate: CATCH_CHARM_XY, terrain: 'Grasslands', item: ['zgrassium']}, p))
+  list.push(...addIf(P.Fomantis, {gate: CATCH_CHARM_XY, terrain: 'Grasslands', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Morelull, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Salandit, {gate: CATCH_CHARM_XY, terrain: 'Mountain', item: ['zfirium']}, p))
   // list.push(...addIf(P.Steenee, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
@@ -719,9 +721,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Togedemaru, {gate: CATCH_CHARM_XY, item: ['zelectrium']}, p))
   list.push(...addIf(P.Mimikyu, {gate: CATCH_CHARM_XY, terrain: 'Urban', item: ['zghostium']}, p))
   list.push(...addIf(P.Bruxish, {gate: CATCH_CHARM_XY, terrain: 'Oceanic', item: ['zpsychicium']}, p))
-  // list.push(...addIf(P.Drampa, {gate: CATCH_CHARM_XY, terrain: 'Rural', item: ['zdragonium']}, p))
+  list.push(...addIf(P.Drampa, {gate: CATCH_CHARM_XY, terrain: 'Rural', item: ['zdragonium']}, p))
   list.push(...addIf(P.Dhelmise, {gate: CATCH_CHARM_XY, terrain: 'Oceanic', item: ['zsteelium']}, p))
-  // list.push(...addIf(P.Jangmo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
+  list.push(...addIf(P.Jangmo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
 
   return {
     shinyMultipler: 1,
@@ -941,13 +943,13 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Toxapex, {gate: CATCH_CHARM_XY, item: ['zpoisonium']}, p))
   list.push(...addIf(P.Mudsdale, {gate: CATCH_CHARM_XY, item: ['zgroundium']}, p))
   list.push(...addIf(P.Araquanid, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zwaterium']}, p))
-  // list.push(...addIf(P.Lurantis, {gate: CATCH_CHARM_XY, terrain: 'Grasslands', item: ['zgrassium']}, p))
+  list.push(...addIf(P.Lurantis, {gate: CATCH_CHARM_XY, terrain: 'Grasslands', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Shiinotic, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zgrassium']}, p))
   list.push(...addIf(P.Bewear, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
   list.push(...addIf(P.Ribombee, {gate: CATCH_CHARM_XY, terrain: 'Gardens', item: ['zbuginium']}, p))
   list.push(...addIf(P.Palossand, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zghostium']}, p))
-  // list.push(...addIf(P.Turtonator, {gate: CATCH_CHARM_XY, weather: 'Heat Wave', item: ['zfirium']}, p))
-  // list.push(...addIf(P.Hakomo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
+  list.push(...addIf(P.Turtonator, {gate: CATCH_CHARM_XY, weather: 'Heat Wave', item: ['zfirium']}, p))
+  list.push(...addIf(P.Hakomo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
 
 
   return {
@@ -1001,7 +1003,7 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   list.push(...addIf(P.Noivern, {gate: CATCH_CHARM_BW, item: ['altariaite']}, p))
 
   // Alola
-  // list.push(...addIf(P.Kommo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
+  list.push(...addIf(P.Kommo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
 
   return {
     shinyMultipler: 1,
@@ -1915,6 +1917,29 @@ const ENCOUNTERS_GIGATONBALL = (user: Users.Doc, now: Date, location: Location, 
   }
 }
 
+const ENCOUNTERS_BEASTBALL = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const list: BadgeId[] = []
+  const nihilegoCondition = hasPokemonFuzzy(user, Pokemon(I.Nihilego))
+  list.push(...addIf(P.Nihilego, {other: nihilegoCondition}, p))
+
+  return {
+    list,
+    shinyMultipler: 3,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.01) {
+        return 'icestone'
+      } else if (p < 0.05) {
+        return 'strangesouvenir'
+      } else if (p < 0.2) {
+        return randomItem(NECTARS)
+      }
+      return ''
+    },
+  }
+}
+
 const ENCOUNTERS_NONE = () => {
   return {
     shinyMultipler: 0,
@@ -2018,7 +2043,7 @@ export const ENCOUNTERS: EncounterTable = {
     }
   },
   // Placed here for completion
-  beastball: ENCOUNTERS_NONE,
+  beastball: ENCOUNTERS_BEASTBALL,
   cherishball: ENCOUNTERS_NONE,
   leadenball: ENCOUNTERS_LEADENBALL,
   gigatonball: ENCOUNTERS_GIGATONBALL,
@@ -2592,6 +2617,8 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Whiscash]: ['sitrus', 'tmm_barboach'],
   [P.Tropius]: ['tmm_tropius'],
   [P.Chimecho]: ['skytumblestone'],
+  [P.Shuppet]: ['tmm_shuppet'],
+  [P.Banette]: ['tmm_shuppet'],
   [P.Glalie]: ['ironchunk'],
   [P.Spheal]: ['plumpbeans', 'expcandyxs'],
   [P.Sealeo]: ['plumpbeans', 'expcandym'],
@@ -2648,8 +2675,8 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Gible]: ['crunchysalt', 'tmm_gible'],
   [P.Gabite]: ['crunchysalt', 'tmm_gible'],
   [P.Garchomp]: ['crunchysalt', 'tmm_gible'],
-  [P.Riolu]: ['ironchunk'],
-  [P.Lucario]: ['ironchunk'],
+  [P.Riolu]: ['ironchunk', 'tmm_riolu'],
+  [P.Lucario]: ['ironchunk', 'tmm_riolu'],
   [P.Carnivine]: ['casterfern'],
   [P.Skorupi]: ['blacktumblestone'],
   [P.Drapion]: ['blacktumblestone'],
@@ -2712,7 +2739,23 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Goodra]: ['springymushroom', 'tmm_goomy'], // Hisuian only
   [P.Decidueye]: ['kingsleaf'], // Hisuian only
   [P.Meltan]: ['meltancandy'],
+  [P.Crabrawler]: ['tmm_crabrawler'],
+  [P.Crabominable]: ['tmm_crabrawler'],
+  [P.Oricorio]: ['tmm_oricorio'],
   [P.Rockruff]: ['tmm_rockruff'],
   [P.Lycanroc]: ['tmm_rockruff'],
+  [P.Bounsweet]: ['tmm_bounsweet'],
+  [P.Steenee]: ['tmm_bounsweet'],
+  [P.Tsareena]: ['tmm_bounsweet'],
+  [P.Fomantis]: ['tmm_fomantis'],
+  [P.Lurantis]: ['tmm_fomantis'],
+  [P.Mimikyu]: ['tmm_mimikyu'],
+  [P.Komala]: ['tmm_komala'],
+  [P.Sandygast]: ['tmm_sandyghast'],
+  [P.Palossand]: ['tmm_sandyghast'],
+  [P.Mudbray]: ['tmm_mudbray'],
+  [P.Mudsdale]: ['tmm_mudbray'],
+  [P.Salandit]: ['tmm_salandit'],
+  [P.Salazzle]: ['tmm_salandit'],
   // [P.Kleavor]: ['wood'],
 }

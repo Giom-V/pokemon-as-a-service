@@ -2919,7 +2919,7 @@ type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
   | 'Toxin' | 'Poison' | 'Spores' | 'Lava' | 'Coal' | 'Fuzz' | 'Nail' | 'Dirt'
   | 'Slime' | 'Feather' | 'Wool' | 'Pearl' | 'Gas' | 'Fluff' | 'Dust' | 'Needle'
   | 'Leaf' | 'Fragment' | 'Husk' | 'Tuft' | 'Screw' | 'Sparks' | 'Gem' | 'Tears'
-  | 'Key' | 'Pollen' | 'Powder' | 'Rock'
+  | 'Key' | 'Pollen' | 'Powder' | 'Rock' | 'Shell' | 'Scrap' | 'Sand' | 'Mud'
 
 const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
   return assert<Item>({
@@ -3072,6 +3072,7 @@ const ITEMS_MATERIALS = {
   tmm_zangoose: PokemonMaterial('Zangoose', 'Claw'),
   tmm_barboach: PokemonMaterial('Barboach', 'Slime'),
   tmm_tropius: PokemonMaterial('Tropius', 'Leaf'),
+  tmm_shuppet: PokemonMaterial('Shuppet', 'Scrap'),
   tmm_starly: PokemonMaterial('Starly', 'Feather'),
   tmm_buizel: PokemonMaterial('Buizel', 'Fur'),
   tmm_happiny: PokemonMaterial('Happiny', 'Dust'),
@@ -3079,6 +3080,7 @@ const ITEMS_MATERIALS = {
   tmm_bronzor: PokemonMaterial('Bronzor', 'Fragment'),
   tmm_croagunk: PokemonMaterial('Croagunk', 'Poison'),
   tmm_gible: PokemonMaterial('Gible', 'Scales'),
+  tmm_riolu: PokemonMaterial('Riolu', 'Fur'),
   tmm_zorua: PokemonMaterial('Zorua', 'Fur'),
   tmm_foongus: PokemonMaterial('Foonguss', 'Spores'),
   tmm_cubchoo: PokemonMaterial('Cubchoo', 'Fur'),
@@ -3092,12 +3094,16 @@ const ITEMS_MATERIALS = {
   tmm_dedenne: PokemonMaterial('Dedenne', 'Fur'),
   tmm_klefki: PokemonMaterial('Klefki', 'Key'),
   tmm_goomy: PokemonMaterial('Goomy', 'Goo'),
+  tmm_crabrawler: PokemonMaterial('Crabrawler', 'Shell'),
+  tmm_oricorio: PokemonMaterial('Oricorio', 'Feather'),
   tmm_rockruff: PokemonMaterial('Rockruff', 'Rock'),
-  // tmm_bounsweet: PokemonMaterial('Bounsweet', 'Sweat'),
-  // tmm_mimikyu: PokemonMaterial('Mimikyu', 'Scrap'),
-  // tmm_komala: PokemonMaterial('Komala', 'Claw'),
-  // tmm_sandyghast: PokemonMaterial('Sandyghast', 'Sand'),
-  // tmm_mudbray: PokemonMaterial('Mudbray', 'Mud'),
+  tmm_bounsweet: PokemonMaterial('Bounsweet', 'Sweat'),
+  tmm_fomantis: PokemonMaterial('Fomantis', 'Leaf'),
+  tmm_mimikyu: PokemonMaterial('Mimikyu', 'Scrap'),
+  tmm_komala: PokemonMaterial('Komala', 'Claw'),
+  tmm_sandyghast: PokemonMaterial('Sandyghast', 'Sand'),
+  tmm_mudbray: PokemonMaterial('Mudbray', 'Mud'),
+  tmm_salandit: PokemonMaterial('Salandit', 'Gas'),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
