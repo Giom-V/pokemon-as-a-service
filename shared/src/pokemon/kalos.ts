@@ -305,6 +305,7 @@ export const kalosBuilder = {
       ['Flame Charge', 'Tailwind'],
       ['Acrobatics', 'Quick Attack', 'Work Up'],
       ['Heat Wave', 'Double Team'],
+      ['Swift', 'Roost'],
     ],
   }),
   'potw-662': ensurePkmnBuilder({
@@ -326,6 +327,7 @@ export const kalosBuilder = {
       ['Facade', 'Tailwind'],
       ['Acrobatics', 'Quick Attack', 'Swords Dance'],
       ['Heat Wave', 'Steel Wing', 'Will-O-Wisp'],
+      ['Swift', 'Roost'],
     ],
   }),
   'potw-663': ensurePkmnBuilder({
@@ -347,6 +349,7 @@ export const kalosBuilder = {
       ['Flame Charge', 'Facade', 'Tailwind'],
       ['Acrobatics', 'Quick Attack', 'Swords Dance'],
       ['Heat Wave', 'Steel Wing', 'Will-O-Wisp'],
+      ['Swift', 'Roost'],
     ],
   }),
   'potw-664': ensurePkmnBuilder({
@@ -1285,6 +1288,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Mega Drain', 'Protect'],
       ['Poison Tail', 'Acid Armor'],
+      ['Weather Ball', 'Sunny Day'],
     ],
   }),
   'potw-705': ensurePkmnBuilder({
@@ -1305,6 +1309,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Muddy Water', 'Protect'],
       ['Poison Tail', 'Acid Armor'],
+      ['Weather Ball', 'Sunny Day'],
     ],
   }),
   'potw-706': ensurePkmnBuilder({
@@ -1326,6 +1331,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Muddy Water', 'Rain Dance'],
       ['Power Whip', 'Poison Tail', 'Acid Armor'],
+      ['Weather Ball', 'Focus Blast', 'Sunny Day'],
     ],
   }),
   'potw-707': ensurePkmnBuilder({
@@ -1366,6 +1372,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Feint Attack', "Forest's Curse"],
+      ['Power-Up Punch', 'Bestow'],
     ],
   }),
   'potw-709': ensurePkmnBuilder({
@@ -1386,7 +1393,8 @@ export const kalosBuilder = {
       'Imprison', 'Confide', 'Venom Drench', 
     ],
     novelMoves: [[],
-      ['Horn Leech', 'Feint Attack', "Forest's Curse"]
+      ['Horn Leech', 'Feint Attack', "Forest's Curse"],
+      ['Drain Punch', 'Bestow'],
     ],
   }),
   'potw-710': ensurePkmnBuilder({
@@ -1407,6 +1415,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-710-small': ensurePkmnBuilder({
@@ -1426,6 +1435,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-710-average': ensurePkmnBuilder({
@@ -1445,6 +1455,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-710-large': ensurePkmnBuilder({
@@ -1464,6 +1475,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-710-super': ensurePkmnBuilder({
@@ -1483,6 +1495,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-711': ensurePkmnBuilder({
@@ -1502,7 +1515,8 @@ export const kalosBuilder = {
       'Telekinesis', 'Confide', 'Flash', 
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Trick-or-Treat']
+      ['Rock Slide', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-711-small': ensurePkmnBuilder({
@@ -1521,7 +1535,8 @@ export const kalosBuilder = {
       'Telekinesis', 'Confide', 'Flash', 
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Trick-or-Treat']
+      ['Rock Slide', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-711-average': ensurePkmnBuilder({
@@ -1540,7 +1555,8 @@ export const kalosBuilder = {
       'Telekinesis', 'Confide', 'Flash', 
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Trick-or-Treat']
+      ['Rock Slide', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-711-large': ensurePkmnBuilder({
@@ -1559,7 +1575,8 @@ export const kalosBuilder = {
       'Telekinesis', 'Confide', 'Flash', 
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Trick-or-Treat']
+      ['Rock Slide', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-711-super': ensurePkmnBuilder({
@@ -1578,7 +1595,8 @@ export const kalosBuilder = {
       'Telekinesis', 'Confide', 'Flash', 
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Trick-or-Treat']
+      ['Rock Slide', 'Trick-or-Treat'],
+      ['Shadow Sneak', 'Foul Play', 'Bestow'],
     ],
   }),
   'potw-712': ensurePkmnBuilder({
@@ -1797,7 +1815,7 @@ export const kalosBuilder = {
       'Substitute', 'Guard Split', 'Wonder Room', 'Telekinesis', 'Confide', 
       'Flash', 
     ],
-    novelMoves: [[],
+    novelMoves: [['Play Rough', 'Flash Cannon', 'Reflect'],
       ['Psychic', 'Magnet Rise'],
     ],
     mega: {

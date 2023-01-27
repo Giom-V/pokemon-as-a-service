@@ -93,7 +93,9 @@ export const alolaBuilder = {
       'Knock Off', 'Substitute', 'Hone Claws', 'Work Up', 'Endure', 
       'Confide', 'Aurora Veil', 
     ],
-    // novelMoves: [],
+    novelMoves: [[],
+      ['Fury Cutter', 'Hail'],
+    ],
   }),
   'potw-028-alolan': ensurePkmnBuilder({
     species: 'Sandslash', type1: 'Ice', type2: 'Steel',
@@ -114,7 +116,9 @@ export const alolaBuilder = {
       'Sunny Day', 'Safeguard', 'Attract', 'Knock Off', 'Substitute', 
       'Hone Claws', 'Work Up', 'Endure', 'Confide', 'Aurora Veil', 
     ],
-    // novelMoves: [],
+    novelMoves: [[],
+      ['Metal Burst', 'Leech Life', 'Hail'],
+    ],
   }),
   'potw-037-alolan': ensurePkmnBuilder({
     species: 'Vulpix', type1: 'Ice',
@@ -134,7 +138,9 @@ export const alolaBuilder = {
       'Quick Attack', 'Charm', 'Power Swap', 'Attract', 'Substitute', 
       'Endure', 'Mist', 'Imprison', 'Confide', 'Aurora Veil', 
     ],
-    // novelMoves: [],
+    novelMoves: [[],
+      ['Aurora Beam', 'Extrasensory', 'Confuse Ray'],
+    ],
   }),
   'potw-038-alolan': ensurePkmnBuilder({
     species: 'Ninetales', type1: 'Ice', type2: 'Fairy',
@@ -155,7 +161,9 @@ export const alolaBuilder = {
       'Attract', 'Substitute', 'Wonder Room', 'Endure', 'Mist', 
       'Imprison', 'Confide', 'Laser Focus', 'Aurora Veil', 
     ],
-    // novelMoves: [],
+    novelMoves: [[],
+      ['Extrasensory', 'Nasty Plot']
+    ],
   }),
   'potw-050-alolan': ensurePkmnBuilder({
     species: 'Diglett', type1: 'Ground', type2: 'Steel',
@@ -174,7 +182,9 @@ export const alolaBuilder = {
       'Sunny Day', 'Attract', 'Substitute', 'Hone Claws', 'Work Up', 
       'Endure', 'Confide', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Astonish', 'Sand Attack']
+    ],
   }),
   'potw-051-alolan': ensurePkmnBuilder({
     species: 'Dugtrio', type1: 'Ground', type2: 'Steel',
@@ -193,7 +203,9 @@ export const alolaBuilder = {
       'Sandstorm', 'Sunny Day', 'Attract', 'Substitute', 'Hone Claws', 
       'Work Up', 'Endure', 'Confide', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Sand Tomb', 'Shadow Claw', 'Rototiller'] 
+    ],
   }),
   'potw-052-alolan': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Dark',
@@ -215,7 +227,9 @@ export const alolaBuilder = {
       'Work Up', 'Endure', 'Confide', 'Flash', 'Taunt', 
       'Odor Sleuth', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Fake Out', 'Screech'],
+    ],
   }),
   'potw-053-alolan': ensurePkmnBuilder({
     species: 'Persian', type1: 'Dark',
@@ -236,7 +250,9 @@ export const alolaBuilder = {
       'Knock Off', 'Substitute', 'Hone Claws', 'Work Up', 'Endure', 
       'Confide', 'Flash', 'Taunt', 'Odor Sleuth', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Swift', 'Embargo'],
+    ],
   }),
   'potw-074-alolan': ensurePkmnBuilder({
     species: 'Geodude', type1: 'Rock', type2: 'Electric',
@@ -258,7 +274,9 @@ export const alolaBuilder = {
       'Sandstorm', 'Sunny Day', 'Rock Polish', 'Attract', 'Substitute', 
       'Wide Guard', 'Autotomize', 'Endure', 'Confide', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Fire Punch', 'Rock Polish']
+    ],
   }),
   'potw-075-alolan': ensurePkmnBuilder({
     species: 'Graveler', type1: 'Rock', type2: 'Electric',
@@ -281,7 +299,9 @@ export const alolaBuilder = {
       'Substitute', 'Wide Guard', 'Autotomize', 'Endure', 'Confide', 
     ],
     // Double-Edge_Galvanize, Self-Destruct_Galvanize
-    novelMoves: [],
+    novelMoves: [[],
+      ['Double-Edge_Galvanize', 'Fire Punch', 'Rock Polish']
+    ],
   }),
   'potw-076-alolan': ensurePkmnBuilder({
     species: 'Golem', type1: 'Rock', type2: 'Electric',
@@ -303,7 +323,10 @@ export const alolaBuilder = {
       'Sunny Day', 'Rock Polish', 'Attract', 'Substitute', 'Wide Guard', 
       'Autotomize', 'Endure', 'Confide', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Heavy Slam', 'Rock Polish']
+      // Steamroller
+    ],
   }),
   'potw-088-alolan': ensurePkmnBuilder({
     species: 'Grimer', type1: 'Poison', type2: 'Dark',
@@ -323,7 +346,9 @@ export const alolaBuilder = {
       'Attract', 'Knock Off', 'Substitute', 'Endure', 'Imprison', 
       'Confide', 'Taunt', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Power-Up Punch', 'Minimize']
+    ],
   }),
   'potw-089-alolan': ensurePkmnBuilder({
     species: 'Muk', type1: 'Poison', type2: 'Dark',
@@ -344,7 +369,9 @@ export const alolaBuilder = {
       'Attract', 'Knock Off', 'Substitute', 'Endure', 'Imprison', 
       'Confide', 'Venom Drench', 'Taunt', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Power-Up Punch', 'Venom Drench']
+    ],
   }),
   'potw-103-alolan': ensurePkmnBuilder({
     species: 'Exeggutor', type1: 'Grass', type2: 'Dragon',
@@ -413,7 +440,10 @@ export const alolaBuilder = {
       'Nasty Plot', 'Feather Dance', 'Defog', 'Sunny Day', 'Light Screen', 
       'Haze', 'Safeguard', 'Attract', 'Substitute', 'Work Up', 
       'Confide', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Fury Attack', 'Feather Dance']
+    ],
   }),
   'potw-723': ensurePkmnBuilder({
     species: 'Dartrix', type1: 'Grass', type2: 'Flying', 
@@ -428,8 +458,11 @@ export const alolaBuilder = {
       'Nature Power', 'Protect', 'Swagger', 'Confuse Ray', 'Swords Dance', 
       'Nasty Plot', 'Feather Dance', 'Defog', 'Sunny Day', 'Light Screen', 
       'Haze', 'Safeguard', 'Attract', 'Substitute', 'Work Up', 
-      'Confide', 'Roost', 
-    ]
+      'Confide', 'Roost',
+    ],
+    novelMoves: [[],
+      ['Ominous Wind', 'Feather Dance']
+    ],
   }),
   'potw-724': ensurePkmnBuilder({
     species: 'Decidueye', type1: 'Grass', type2: 'Ghost', 
@@ -445,7 +478,10 @@ export const alolaBuilder = {
       'Nasty Plot', 'Feather Dance', 'Defog', 'Sunny Day', 'Light Screen', 
       'Haze', 'Safeguard', 'Tailwind', 'Attract', 'Substitute', 
       'Work Up', 'Confide', 'Roost', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Brave Bird', 'Feather Dance'],
+    ],
   }),
   'potw-725': ensurePkmnBuilder({
     species: 'Litten', type1: 'Fire', 
@@ -460,7 +496,10 @@ export const alolaBuilder = {
       'Power Trip', 'Protect', 'Swagger', 'Will-O-Wisp', 'Bulk Up', 
       'Swords Dance', 'Nasty Plot', 'Sunny Day', 'Endeavor', 'Fake Out', 
       'Attract', 'Substitute', 'Work Up', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Fury Swipes', 'Scary Face'],
+    ],
   }),
   'potw-726': ensurePkmnBuilder({
     species: 'Torracat', type1: 'Fire', 
@@ -476,7 +515,10 @@ export const alolaBuilder = {
       'Bulk Up', 'Swords Dance', 'Nasty Plot', 'Sunny Day', 'Endeavor', 
       'Fake Out', 'Attract', 'Substitute', 'Work Up', 'Confide', 
       'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double Kick', 'Scary Face'],
+    ],
   }),
   'potw-727': ensurePkmnBuilder({
     species: 'Incineroar', type1: 'Fire', type2: 'Dark', 
@@ -493,7 +535,10 @@ export const alolaBuilder = {
       'Blast Burn', 'Swords Dance', 'Nasty Plot', 'Sunny Day', 'Embargo', 
       'Endeavor', 'Fake Out', 'Attract', 'Knock Off', 'Substitute', 
       'Work Up', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Cross Chop', 'Scary Face'],
+    ],
   }),
   'potw-728': ensurePkmnBuilder({
     species: 'Popplio', type1: 'Water', 
@@ -509,7 +554,10 @@ export const alolaBuilder = {
       'Swagger', 'Amnesia', 'Captivate', 'Hail', 'Rain Dance', 
       'Aqua Ring', 'Charm', 'Attract', 'Substitute', 'Wonder Room', 
       'Work Up', 'Misty Terrain', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double Slap', 'Captivate'],
+    ],
   }),
   'potw-729': ensurePkmnBuilder({
     species: 'Brionne', type1: 'Water', 
@@ -525,7 +573,10 @@ export const alolaBuilder = {
       'Swagger', 'Amnesia', 'Captivate', 'Hail', 'Rain Dance', 
       'Aqua Ring', 'Charm', 'Attract', 'Substitute', 'Wonder Room', 
       'Work Up', 'Misty Terrain', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Icy Wind', 'Captivate'],
+    ],
   }),
   'potw-730': ensurePkmnBuilder({
     species: 'Primarina', type1: 'Water', type2: 'Fairy', 
@@ -541,7 +592,10 @@ export const alolaBuilder = {
       'Hydro Cannon', 'Amnesia', 'Captivate', 'Hail', 'Rain Dance', 
       'Reflect', 'Light Screen', 'Aqua Ring', 'Charm', 'Attract', 
       'Substitute', 'Wonder Room', 'Work Up', 'Misty Terrain', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Beam', 'Captivate'],
+    ],
   }),
   'potw-731': ensurePkmnBuilder({
     species: 'Pikipek', type1: 'Normal', type2: 'Flying', 
@@ -1684,7 +1738,10 @@ export const alolaBuilder = {
       'Tickle', 'Safeguard', 'Trick Room', 'Knock Off', 'Substitute', 
       'Power Split', 'Guard Split', 'Wonder Room', 'Telekinesis', 'Confide', 
       'Venom Drench', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Grass Knot', 'Wonder Room']
+    ],
   }),
   'potw-794': ensurePkmnBuilder({
     species: 'Buzzwole', type1: 'Bug', type2: 'Fighting', 
