@@ -122,6 +122,7 @@ export class SpritePokemonComponent implements OnChanges {
         if (pkmnBadge.personality.shiny) {
           clist.push('shiny')
         }
+        // TODO: Merge into core badge file
         const {number1, number2, number3, number4} = pkmnBadge.personality.debug
         // Come up with a deterministic way* to get size
         // ID & PokeBall & gender & shiny & Location
@@ -130,14 +131,15 @@ export class SpritePokemonComponent implements OnChanges {
           clist.push('animate')
         }
         if (sizeModifier === 62) {
+          // console.debug(`${pkmnBadge.toLabel()} -> ${pkmnBadge.toString()} is XXS`)
           clist.push('xxs')
         }
         if (sizeModifier === 63) {
+          // console.debug(`${pkmnBadge.toLabel()} -> ${pkmnBadge.toString()} is XXL`)
           clist.push('xxl')
         }
         return clist.join(' ')
       })()
-      this.classes = `var${this.var} ${pkmnBadge.personality.shiny ? 'shiny' : ''} ${this.animate ? 'animate' : ''}`
     } else {
       this.src = ''
       this.alt = 'N/A'

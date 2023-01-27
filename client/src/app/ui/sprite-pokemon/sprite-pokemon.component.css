@@ -51,12 +51,12 @@ img.loaded {
   height: 24px;
 }
 
-img.xxs {
+:host(.xxs) img, img.xxs {
   width: 36px;
   height: 36px;
 }
 
-img.xxl {
+:host(.xxl) img, img.xxl {
   width: 44px;
   height: 44px;
 }
