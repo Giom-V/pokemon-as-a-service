@@ -5847,7 +5847,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: Infinity,
     aoe: 'Self',
-    flavor: 'The user burns its bridges and boosts its stats. It is going to remain in the battle.'
+    flavor: 'The user burns its bridges and boosts its stats. It is going to remain in the battle.',
     onAfterMove: (inp) => {
       // We can't actually enforce that.
       return new Log().push(BUFF_ALL(inp, 1, 1))

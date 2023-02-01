@@ -20,7 +20,11 @@ export interface Personality {
    * debugging the parsers. Do not expect this to
    * stay.
    */
-  debug?: unknown
+  debug?: {
+    byte1: string, byte2: string, byte3: string, byte4: string,
+    number1: number, number2: number, number3: number, number4: number,
+    formIndex?: number, variantId: number,
+  }
 }
 
 export function toPersonality(personality64: string, id: number): Personality {
