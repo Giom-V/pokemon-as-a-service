@@ -144,5 +144,9 @@ test('Check all Pkmn', t => {
         t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
       })
     }
+    if (p.mega) {
+      t.true(fs.existsSync(`../images/sprites/pokemon/${key}-mega.png`), `Cannot find sprite Mega ${p.species} ${key}-mega.png`)
+      t.true(fs.existsSync(`../images/sprites/pokemon/${key}-mega-shiny.png`), `Cannot find shiny sprite Mega ${p.species} ${key}-mega-shiny.png`)
+    }
   })
 })
