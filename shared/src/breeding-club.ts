@@ -7,12 +7,12 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Meditite¹, Elekid  (Send:Meditite¹, Electivire, Medicham¹)
+// Skorupi³, Skorupi¹, Skorupi², Skorupi⁴ (Send: Drapion⁴, Drapion¹, Drapion³, Drapion², Skorupi³, Skorupi⁴, Skorupi², Skorupi, Skorupi¹)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Meditite, P.Elekid,
+  P.Skorupi,
 ]
 
 /**
@@ -20,9 +20,14 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Meditite, {var: 1}),
-  Potw(P.Medicham, {var: 1}),
-  Potw(P.Electivire),
+  Potw(P.Skorupi, {var: 1}),
+  Potw(P.Skorupi, {var: 2}),
+  Potw(P.Skorupi, {var: 3}),
+  Potw(P.Skorupi, {var: 4}),
+  Potw(P.Drapion, {var: 1}),
+  Potw(P.Drapion, {var: 2}),
+  Potw(P.Drapion, {var: 3}),
+  Potw(P.Drapion, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
