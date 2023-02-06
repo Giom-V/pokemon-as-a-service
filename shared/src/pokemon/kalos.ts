@@ -550,8 +550,7 @@ export const kalosBuilder = {
       ['Take Down', 'Leech Seed'],
       ['Vine Whip', 'Stomping Tantrum', 'Double Team'],
       ['Seed Bomb', 'Zen Headbutt', 'Grassy Terrain'],
-      // Milk Drink
-
+      ['Bulldoze', 'Milk Drink'],
     ],
   }),
   'potw-673': ensurePkmnBuilder({
@@ -574,7 +573,7 @@ export const kalosBuilder = {
       ['Aerial Ace', 'Leech Seed'],
       ['Stomping Tantrum', 'Bulk Up'],
       ['Seed Bomb', 'Zen Headbutt', 'Grassy Terrain'],
-      // Milk Drink
+      ['Razor Leaf', 'Earthquake', 'Milk Drink'],
     ],
   }),
   'potw-674': ensurePkmnBuilder({
@@ -939,6 +938,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Clamp', 'Cut', 'Shell Smash'],
       ['Razor Shell', 'Brick Break', 'Withdraw'],
+      ['Liquidation', 'X-Scissor', 'Sand Attack'],
     ],
   }),
   'potw-689': ensurePkmnBuilder({
@@ -947,7 +947,7 @@ export const kalosBuilder = {
     eggBase: 'potw-688', eggGroup: ['Water 3'], eggCycles: 20,
     pokedex: `When they evolve, two Binacle multiply into seven. They fight with the power of seven Binacle.`,
     hp: 72, attack: 105, defense: 115, spAttack: 54, spDefense: 86, speed: 68,
-    move: ['Razor Shell', 'Rock Slide'],
+    move: ['Rock Slide', 'Razor Shell'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Mud-Slap', 
       'Fury Cutter', 'Icy Wind', 'Rock Tomb', 'Facade', 'Aerial Ace', 
@@ -963,6 +963,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Stone Edge', 'Skull Bash', 'Shell Smash'],
       ['Cross Chop', 'Withdraw'],
+      ['Liquidation', 'Outrage', 'Sand Attack'],
     ],
   }),
   'potw-690': ensurePkmnBuilder({

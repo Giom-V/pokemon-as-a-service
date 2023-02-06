@@ -7,6 +7,9 @@ import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from 
 function haveNovelMoves(t: ExecutionContext, pkmn: BadgeId) {
   const badge = new TeamsBadge(pkmn)
   const pokemon = get(pkmn)!
+  if (badge.variant === 0) {
+    t.fail(`${pkmn} should not be a var0`)
+  }
   if (badge.variant !== undefined) {
     const variantSize = pokemon.novelMoves?.length
     t.true(variantSize! > badge.variant,
