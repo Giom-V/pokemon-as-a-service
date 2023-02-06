@@ -210,16 +210,9 @@ export class PokedexDialog implements OnInit, OnDestroy {
         .map(p => new Badge(p).toLegacyString())
         .map(p => Badge.fromLegacy(p).toString()))]
     this.caughtForms.sort()
-    // TODO: Merge into core badge file
-    const {number1, number2, number3, number4} = this.badge.personality.debug
-    // Come up with a deterministic way* to get size
-    // ID & PokeBall & gender & shiny & Location
-    const sizeModifier = (this.badge.id + (number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
-    if (sizeModifier === 62) {
-      this.novelSize = 'xxs'
-    }
-    if (sizeModifier === 63) {
-      this.novelSize = 'xxl'
+    const sizeModifier = this.badge.size
+    if (sizeModifier) {
+      this.novelSize = sizeModifier
     }
   }
 

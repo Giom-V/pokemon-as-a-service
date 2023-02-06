@@ -7,7 +7,20 @@ import { LocationId } from './locations-list'
 import { locationArray } from './type-location'
 import { TeamsBadge } from './badge2'
 
+/**
+ * All natures programmed in the main series. Plus Neutral for Pokémon without defined natures.
+ * See https://serebii.net/games/natures.shtml
+ */
+export type Nature = 'Adamant' | 'Neutral'
+  | 'Hardy' /*| 'Lonely' | 'Brave' | 'Naughty' */| 'Bold' | 'Docile' /*| 'Relaxed'
+  | 'Impish' | 'Lax' | 'Timid' | 'Hasty' */| 'Serious' /*| 'Jolly' | 'Naive'
+  | 'Modest' | 'Mild' | 'Quiet' */| 'Bashful' /*| 'Rash' | 'Calm' | 'Gentle'
+  | 'Sassy' | 'Careful' */| 'Quirky'
+
+const NatureArr = ['Hardy', 'Adamant', 'Bold', 'Timid', 'Modest', 'Calm', 'Naughty', 'Jolly']
+
 export interface Personality {
+  nature?: Nature
   pokeball: PokeballId
   variant?: number
   gender: 'male' | 'female' | ''
@@ -36,7 +49,9 @@ export function toPersonality(personality64: string, id: number): Personality {
   // Byte 1
   const byte1 = personality16.substring(0, 2)
   const number1 = parseInt(byte1, 16)
-  // | FUTURE (3) | POKEBALL (5) |
+  // | NATURE (3) | POKEBALL (5) |
+  const natureIndex = number1 >> 5 // Apply mask
+  const nature = NatureArr[natureIndex]
   const pokeballIndex = number1 & 31 // Apply mask
   const pokeball = PokeballArr[pokeballIndex]
   // Byte 2
@@ -79,6 +94,7 @@ export function toPersonality(personality64: string, id: number): Personality {
 
   return {
     pokeball: pokeball as PokeballId,
+    nature: nature as Nature,
     variant,
     gender,
     shiny,
@@ -99,8 +115,9 @@ export function fromPersonality(personality: Personality, id: number): string {
 
   // Byte 1
   const byte1 = (() => {
+    const natureIndex = NatureArr.indexOf(personality.nature || 'Hardy')
     const ballIndex = PokeballArr.indexOf(personality.pokeball)
-    return ballIndex
+    return natureIndex << 5 | ballIndex
   })().toString(16).padStart(2, '0')
   const byte2 = (() => {
     let variant = 15
@@ -380,6 +397,25 @@ export class Badge {
   }
 
   /**
+   * Obtains novel size or undefined.
+   */
+  get size() {
+    // Come up with a deterministic way* to get size
+    // ID & PokeBall & gender & shiny & Location
+    if (!this.personality.debug) return undefined
+    const {number1, number2, number4} = this.personality.debug
+    if (number4 === 0) return undefined
+    const sizeModifier = (this.id + (number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
+    if (sizeModifier === 62) {
+      return 'xxs'
+    }
+    if (sizeModifier === 63) {
+      return 'xxl'
+    }
+    return undefined
+  }
+
+  /**
    * Returns visual label for this badge.
    * @returns User-friendly representation of badge.
    */
@@ -412,14 +448,14 @@ export class Badge {
     const id64 = toBase64(this.id.toString(16).toUpperCase())
     const personality64 = fromPersonality(this.personality, this.id)
     let defaultTags64 = ''
-    if (this.defaultTags) {
+    if (this.defaultTags?.length) {
       defaultTags64 = fromDefaultTags(this.defaultTags)
     }
     let tags64 = ''
-    if (this.tags && defaultTags64 == '') {
+    if (this.tags?.length && defaultTags64 == '') {
       defaultTags64 = '0'
     }
-    if (this.tags) {
+    if (this.tags?.length) {
       tags64 = fromTags(this.tags)
     }
     if (defaultTags64 === '' && tags64 === '') {

@@ -36,7 +36,7 @@
       </div>
       <br>
       <!-- Maybe this should be a bit fancier -->
-      <div *ngIf="novelSize">{{novelSize}}</div>
+      <div *ngIf="novelSize" class="novelSize">{{novelSize}}</div>
 
       <!-- Should weight also be affected by size? That has battle implications. -->
       <span class="weight" title="{{pokemon.weight * 2.20462 | number:'1.1-1'}} lbs">
@@ -78,6 +78,11 @@
           </td>
         </tr>
       </table>
+      <br><br>
+
+      <span *ngIf="badge?.personality" class="nature" title="Natures are all Hardy right now.">
+        Has a <strong>{{badge?.personality?.nature}}</strong> Nature. <mat-icon>science</mat-icon>
+      </span>
       <br><br>
 
       <div *ngIf="unlocked.tiers">
@@ -217,7 +222,7 @@
     <mat-tab *ngIf="unlocked.mega && hasMega" label="Mega Evolution">
       <div *ngIf="pokemon.mega">
         <!-- Actual item does not matter -->
-        <sprite-pokemon badge="{{badge.toString()}}" held="venusaurite"></sprite-pokemon>
+        <sprite-pokemon badge="{{badge.toString()}}" held="venusaurite" class="mega"></sprite-pokemon>
         <br>
         <strong>Mega {{pokemon.species}}</strong>
         <br>

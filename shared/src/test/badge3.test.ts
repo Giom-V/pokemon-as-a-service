@@ -85,6 +85,7 @@ test('Verify Furfrou does not change with bad location', t => {
     shiny: false,
     location: 'Unknown',
     variant: undefined,
+    nature: 'Hardy',
     debug: {
       byte1: '01',
       byte2: 'F0',
@@ -334,3 +335,12 @@ test('Handle unknown forms', t => {
   t.is(badge.toLabel(), 'Pikachu')
 })
 
+test('Nature parsing', t => {
+  const badge = Badge.fromLegacy('potw-025')
+  t.is(badge.personality.nature, 'Hardy', 'Hardy should be default')
+  badge.personality.nature = 'Bold'
+  const restring = badge.toString()
+  t.is(restring, 'p#10Yf_4')
+  const rebadge = new Badge(restring)
+  t.is(rebadge.personality.nature, 'Bold')
+})
