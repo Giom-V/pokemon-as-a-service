@@ -110,20 +110,13 @@ export const settings = functions.https.onCall(async (data: F.Settings.Req, cont
       })
       somethingHappened = true
     }
-    // for (const notificationType of notificationTypes) {
-    //   if (data[notificationType].inapp) {
-    //     await usersRef.update({
-    //       [`settings.${notificationType}.inapp`]: data[setting]
-    //     })
-    //     somethingHappened = true
-    //   }
-    //   if (data[notificationType].push) {
-    //     await usersRef.update({
-    //       [`settings.${notificationType}.push`]: data[setting]
-    //     })
-    //     somethingHappened = true
-    //   }
-    // }
+    if (setting.startsWith('notification')) {
+      const [_, notificationType, notificationMethod] = setting.split('.')
+      await usersRef.update({
+        [`settings.notification.${notificationType}.${notificationMethod}`]: data[setting]
+      })
+      somethingHappened = true
+    }
   }
 
   if (somethingHappened) {
