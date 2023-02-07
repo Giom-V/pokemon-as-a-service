@@ -6,7 +6,7 @@ import { HiddenItemDoc, UnownDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import * as P from './../../shared/src/type-pokemon'
-import { addPokemon, calculateNetWorth, hasItem } from './users.utils'
+import { addPokemon, awardItem, calculateNetWorth, hasItem } from './users.utils'
 import {salamander, SalamanderRef} from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from './../../shared/src/valid-badges';
@@ -19,6 +19,7 @@ import { get } from '../../shared/src/pokemon';
 import { regions } from '../../shared/src/pokedex';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 import tp from '../../shared/src/top-pokemon'
+import { sendNotification } from './notifications';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -162,6 +163,7 @@ async function syncBadgesToSheet(auth) {
       }
 
       // Add special badges for completing the Pokédex
+      /*
       for (let i = 1; i <= regions.length; i++) {
         const r = regions[i]
         if (!r) continue
@@ -172,6 +174,7 @@ async function syncBadgesToSheet(auth) {
           ldapList.add(`potw-shiny-${r.key}`)
         }
       }
+      */
       // Each cell cannot be more than 50K chars (5000 Pkmn?)
       csv.push([
         timestamp.toISOString(),
@@ -294,29 +297,25 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
       await db.runTransaction(async t => {
         const doc = await t.get<Users.Doc>(ref)
         const user = doc.data()
-        if (hasItem(user, 'pokeball')) {
-          user.items.pokeball! += 5
-        } else {
-          user.items.pokeball = 5
-        }
+        awardItem(user, 'pokeball', 5)
         if (calculateNetWorth(user) < 1000) {
           // Additional booster for new players
-          if (hasItem(user, 'greatball')) {
-            user.items.greatball! += 3
-          } else {
-            user.items.greatball = 3
-          }
+          awardItem(user, 'greatball', 3)
         }
         if (calculateNetWorth(user) < 100) {
           // Additional booster for new players
-          if (hasItem(user, 'ultraball')) {
-            user.items.ultraball! += 3
-          } else {
-            user.items.ultraball = 3
-          }
+          awardItem(user, 'ultraball', 3)
         }
+        sendNotification(user, {
+          category: 'ITEM_DISPENSE',
+          title: "Here are some PokéBalls on the house.",
+          body: 'You can use these to catch more Pokémon.',
+          link: '',
+          icon: 'images/sprites/items/potw-item-pokeball.png',
+        })
         t.update<Users.Doc>(ref, {
           items: user.items,
+          notifications: user.notifications,
         })
       })
     } catch (e) {
