@@ -4,13 +4,15 @@
  * @see [Badges API](https://g3doc.corp.google.com/moma/badges/g3doc/api.md?cl=head)
  */
 
-const Pkmn = require('./functions/lib/shared/src/pokemon')
-const Sprite = require('./functions/lib/shared/src/sprites')
+import { BadgeId } from "../shared/src/pokemon/types"
+import * as Pkmn from '../shared/src/pokemon'
+import * as Sprite from '../shared/src/sprites'
 const { exec } = require('child_process')
 
-function postBadgeFor(badgeId) {
+function postBadgeFor(badgeId: BadgeId) {
   const badgeName = badgeId
   const pkmn = Pkmn.get(badgeId)
+  if (!pkmn) throw new Error(`${badgeId} is invalid Pokemon!`)
   const badgeDescription = pkmn.pokedex
   const badgeImageFile = Sprite.pkmn(badgeId)
   const url = 'https://pokemon-of-the-week.web.app'
@@ -37,7 +39,7 @@ echo "
     call blade:google.corp.moma.badges.v1.badgesservice-prod BadgesService.CreateBadge \\
       --set_field "badge.image_bytes=readfile(.${badgeImageFile})" \\
       --field badge.badge_id`
-  return new Promise((res, rej) => {
+  return new Promise<void>((res, rej) => {
     exec(command, (err, stdout, stderr) => {
       if (stdout) {
         res()
@@ -57,7 +59,7 @@ echo "
   })
 }
 
-async function getBadge(internalBadgeCode) {
+async function getBadge(internalBadgeCode: string) {
   const command =
   `/google/data/ro/projects/gaiamint/bin/get_mint --type=loas --text --endusercreds > /tmp/euc.txt
 echo "
@@ -70,7 +72,7 @@ echo "
     call blade:google.corp.moma.badges.v1.badgesservice-prod BadgesService.ListBadges
 `
 
-  return new Promise((res, rej) => {
+  return new Promise<void>((res, rej) => {
     exec(command, (err, stdout, stderr) => {
       if (stdout) {
         res()
@@ -90,7 +92,7 @@ echo "
   })
 }
 
-async function updateBadge(internalBadgeCode, name, description, image, url) {
+async function updateBadge(internalBadgeCode: string, name: string, description: string, image: string, url: string) {
   const command =
   `/google/data/ro/projects/gaiamint/bin/get_mint --type=loas --text --endusercreds > /tmp/euc.txt
 echo "
@@ -116,7 +118,7 @@ echo "
     --field badge.badge_id
 `
 
-  return new Promise((res, rej) => {
+  return new Promise<void>((res, rej) => {
     exec(command, (err, stdout, stderr) => {
       if (stdout) {
         res()
@@ -139,24 +141,13 @@ echo "
 // Here is where we run scripts
 (async () => {
   try {
-const x = [
-  'potw-721-shiny',
-]
+    const x: string[] = [
+      // 'potw-487-shiny',
+    ]
 
-for (const y of x) {
-  await postBadgeFor(y)
-}
-    // const owners = await getRecipients('1977168197345869825')
-    // console.log(owners)
-    // const deleter = await removeRecipients('1977168197345869825', owners)
-    // console.log(deleter)
-    // const adder = await addRecipients('1977168197345869825', ['fleker'])
-    // console.log(adder)
-    // await updateBadge('1977168197345869825',
-    //   'potw-item-hpup',
-    //   'A nutritious drink for Pokémon. When consumed, it raises the base HP of a single Pokémon.',
-    //   Sprite.item('oran'),
-    //   'http://google.com')
+    for (const y of x) {
+      await postBadgeFor(y as BadgeId)
+    }
   } catch (e) {
     console.error(e)
   }
