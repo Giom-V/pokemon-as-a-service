@@ -86,11 +86,18 @@ export class SpritePokemonComponent implements OnChanges {
   alt?: string
   var?: number
   classes?: string
+  sparkles = ''
 
   constructor(private dialogs: ManagerService) { }
 
   ngOnChanges(changes: SimpleChanges) {
     const newv = changes['badge'].currentValue
+    if (this.animate) {
+      this.sparkles = ''
+      setTimeout(() => {
+        this.sparkles = 'gone'
+      }, 2817) // Remove
+    }
     if (newv !== undefined && newv !== "") {
       const pkmnBadge = new Badge(newv)
       const megaPath = this.isMegaEvolution()
@@ -104,8 +111,12 @@ export class SpritePokemonComponent implements OnChanges {
            *   'potw-003-shiny-mega'
            *   'potw-006-megax'
            */
-          this.src = pkmn(path  + megaPath as any)
-          console.debug(path, megaPath, this.src)
+          if (path.includes('-shiny')) {
+            this.src = pkmn(path).replace('-shiny', megaPath + '-shiny')
+          } else {
+            this.src = pkmn(path + megaPath as any)
+          }
+          console.debug('Mega Sprite', path, megaPath, this.src)
         } else {
           this.src = pkmn(path)
         }
@@ -122,21 +133,11 @@ export class SpritePokemonComponent implements OnChanges {
         if (pkmnBadge.personality.shiny) {
           clist.push('shiny')
         }
-        // TODO: Merge into core badge file
-        const {number1, number2, number3, number4} = pkmnBadge.personality.debug
-        // Come up with a deterministic way* to get size
-        // ID & PokeBall & gender & shiny & Location
-        const sizeModifier = (pkmnBadge.id + (number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
         if (this.animate) {
           clist.push('animate')
         }
-        if (sizeModifier === 62) {
-          // console.debug(`${pkmnBadge.toLabel()} -> ${pkmnBadge.toString()} is XXS`)
-          clist.push('xxs')
-        }
-        if (sizeModifier === 63) {
-          // console.debug(`${pkmnBadge.toLabel()} -> ${pkmnBadge.toString()} is XXL`)
-          clist.push('xxl')
+        if (pkmnBadge.size) {
+          clist.push(pkmnBadge.size)
         }
         return clist.join(' ')
       })()
