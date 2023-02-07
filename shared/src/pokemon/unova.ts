@@ -2440,7 +2440,7 @@ export const unovaBuilder = {
   'potw-598': ensurePkmnBuilder({
     species: 'Ferrothorn', type1: 'Grass', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'], shiny: 'WILD', release: 'greatball', weight: 110,
-    eggBase: 'potw-597', eggGroup: ['Grass'], eggCycles: 20,
+    eggBase: 'potw-597', eggGroup: ['Grass', 'Mineral'], eggCycles: 20,
     pokedex: `It fights by swinging around its three spiky feelers. A hit from these steel spikes can reduce a boulder to rubble.`,
     hp: 74, attack: 94, defense: 131, spAttack: 54, spDefense: 116, speed: 20,
     move: ['Power Whip', 'Gyro Ball'],

@@ -1,6 +1,9 @@
 <div #splash class="container">
   <div id="bar"></div>
   <h1>Pokémon of the Week</h1>
+  <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
+    Login to Start
+  </button>
   <img class='main ghost' src='/images/sprites/pokemon/potw-724.png'>
   <img class='main dark' src='/images/sprites/pokemon/potw-727.png'>
   <img class='main fairy' src='/images/sprites/pokemon/potw-730.png'>
@@ -16,10 +19,6 @@
   <img class="ambient steel" src='/images/sprites/pokemon/potw-027-alolan.png'>
   <br>
   <div #droppings class="droppings"></div>
-  <!-- See http://jtauber.github.io/articles/css-hexagon.html -->
-  <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
-    Login to Start
-  </button>
   <h3 class="version">
     {{appVersion}}
   </h3>

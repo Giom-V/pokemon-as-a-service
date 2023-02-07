@@ -20,6 +20,7 @@ functions/dist
 functions/src/shared
 daycare-club.js
 daycareclub/
+scripts/*.js
 # Other files
 yarn.lock
 scratch*
@@ -33,3 +34,4 @@ client/src/assets/images
 # Local emulation logs
 firestore-debug.log
 ui-debug.log
+pokemon-of-the-week.csv

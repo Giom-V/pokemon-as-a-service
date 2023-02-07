@@ -11,19 +11,19 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '5GhQnqr1WtcQd1abC4FG', // potw-npc-haircutbros          undefined
-  '6AbvbInW1Ba4bTeVB5Og', // potw-npc-steven          thunderstone
-  'IQQJ0jAodIgNKa8CdDxX', // potw-npc-radio          undefined
-  'IbiHFWOK2bumXNQea71S', // potw-encounter-fishing          potw-118
-  'KLAAG6gqoJeXsXZCRyhn', // potw-item-whiteapricorn          fastball
-  'RQX0G5t9cQu2nPYdOAuD', // potw-encounter-headbutt          potw-190
-  'XFn9qQBWkC63BP1SZBn5', // potw-encounter-grass          potw-123
-  'bT3nX58hR9BlIxlsdmhn', // potw-encounter-rocksmash          potw-688
-  'bcnJEwO4rACfmsDdVMWp', // potw-encounter-egg          undefined
-  'pvTmqibz4tJyG0vkHdmd', // potw-item-pokeball          pokeball
-  'sJrjHIg93gSgrmc0p1de', // potw-location-cave          potw-302
-  'tOg24ksGIiroSHHjhiCc', // potw-encounter-honey          potw-190
-  'xU5KjvfhRLFdxlElmKoI', // potw-encounter-surfing          potw-072
+  '2OLBJobtKby27vi01SS7', // potw-encounter-headbutt          potw-204
+  '9WoE5M3lE8ZjwVzaqAeL', // potw-npc-steven          sunstone
+  'USLvCgiSxa6CVvTneZxh', // potw-encounter-surfing          potw-073
+  'aC8Yq3tRWGLN57tssdk1', // potw-npc-radio          undefined
+  'aPFWsB43GwZn5IQBGp4I', // potw-encounter-fishing          potw-120
+  'dDJSpST7UN2VUnMvZJkB', // potw-encounter-rocksmash          potw-074
+  'diBUg1QubmzXdo9OkXR3', // potw-encounter-honey          potw-214
+  'jNsjmUcXOCSITbYOOS90', // potw-encounter-grass          potw-124
+  'lWqgNwK1jrJZ61ufcxVe', // potw-item-greenapricorn          friendball
+  'mUH9XlJV7Yf9y4H55zwN', // potw-location-cave          potw-303
+  'pAp90Ow29SeOBBI8rxST', // potw-npc-haircutbros          undefined
+  'tJWvnePzyhmcKMXlmXaa', // potw-item-pokeball          pokeball
+  'yqN5pxOLFJWbpGbsW41M', // potw-encounter-egg          undefined
 ];
 
 const APRICORN_BLACK = {
@@ -436,10 +436,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 232
+const seed = 233
 
 const active = [
-  DOWSE_GRASS('potw-124'), // Icy
+  DOWSE_GRASS('potw-125'), // Buzz buzz
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
