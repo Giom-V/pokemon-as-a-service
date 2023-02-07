@@ -115,7 +115,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
     const hours = loc.hour()
 
     const itemUsageParams: ItemUsageParams = {
-      target: targetBadge.toLegacyString(),
+      target: targetBadge.toString(),
       item,
       items: items as Record<ItemId, number>,
       pokemon: user.pokemon || {},

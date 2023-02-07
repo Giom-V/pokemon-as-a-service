@@ -1700,7 +1700,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
 }
 
 export interface ItemUsageParams {
-  target: BadgeId | PokemonId,
+  target: PokemonId,
   item: ItemId
   location: Location,
   pokemon: TPokemon
@@ -1741,15 +1741,7 @@ const evolutionCandy: ItemId[] = [
 export function useItem(params: ItemUsageParams): UseItemOutput {
   const {target, item, location, pokemon, hours, items} = params
   // We assume this Pokemon exists
-  const badge = target.startsWith('potw-') ? Badge.fromLegacy(target) : new Badge(target)
-  const processedTargetBadge = target.startsWith('potw-') ? Badge.fromLegacy(target) : new Badge(target)
-  processedTargetBadge.personality.shiny = false
-  processedTargetBadge.personality.variant = undefined
-  const processedTarget = processedTargetBadge.toLegacyString()
-  const simple = badge.toSimple()
-  processedTargetBadge.personality.gender = ''
-  const sansgender = processedTargetBadge.toLegacyString()
-
+  const badge = new Badge(target)
   const availability: Availability = ItemAvailability[item]!
   if (!availability) {
     throw new Error(`Cannot use item ${item} on any target`)
@@ -1768,7 +1760,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()} at this time`)
   }
 
-  if (evolutionCandy.includes(item) && locationSpecificPokemon.includes(simple)) {
+  if (evolutionCandy.includes(item) && locationSpecificPokemon.includes(dbKey)) {
     // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
     if (badge.id === PI.Magneton && location.magneticField) {
       badge.id = PI.Magnezone
@@ -1826,13 +1818,13 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       }
     }
 
-    throw new Error(`Item ${item} cannot be used in this location ${location.label} for ${simple}`)
+    throw new Error(`Item ${item} cannot be used in this location ${location.label} for ${dbKey}`)
   }
 
   if (evolutionCandy.includes(item) && badge.id === PI.Inkay) {
     if (params.gyroZ === 0) {
       // Too precise
-      throw new Error(`Item ${item} cannot be used in this position for ${simple}`)
+      throw new Error(`Item ${item} cannot be used in this position for ${dbKey}`)
     }
     // Check Z
     if (params.gyroZ > 345 || params.gyroZ < 15) {
@@ -1843,7 +1835,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
         changeType: 'EVO',
       }
     }
-    throw new Error(`Item ${item} cannot be used in the position ${params.gyroZ} for ${simple}`)
+    throw new Error(`Item ${item} cannot be used in the position ${params.gyroZ} for ${dbKey}`)
   }
 
   if (evolutionCandy.includes(item) && badge.id === PI.Sliggoo) {
@@ -1967,25 +1959,20 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   let transform: EvolutionEntry;
   if (typeof availability.pokemon[target] === 'object') {
     transform = availability.pokemon[target] as EvolutionEntry
-  } else if (typeof availability.pokemon[processedTarget] === 'object') {
-
-    transform = availability.pokemon[processedTarget] as EvolutionEntry
-  } else if (typeof availability.pokemon[simple] === 'object') {
-    transform = availability.pokemon[simple] as EvolutionEntry
-  } else if (typeof availability.pokemon[sansgender] === 'object') {
-    transform = availability.pokemon[sansgender] as EvolutionEntry
-  } else if (typeof availability.pokemon[simple] === 'function') {
+  } else if (typeof availability.pokemon[dbKey] === 'object') {
+    transform = availability.pokemon[dbKey] as EvolutionEntry
+  } else if (typeof availability.pokemon[dbKey] === 'function') {
     // Evaluate based on the time.
-    const evoFunction = availability.pokemon[simple] as EvolutionEntryFunction
+    const evoFunction = availability.pokemon[dbKey] as EvolutionEntryFunction
     transform = evoFunction(hours, Pkmn.get(target)!)
   } else {
-    throw new Error(`Item ${item} has no relationship to ${simple} (${target}, ${processedTarget}), must match ${JSON.stringify(availability.pokemon)}, got ${typeof availability.pokemon[target]}`)
+    throw new Error(`Item ${item} has no relationship to ${dbKey} (${target}, ${dbKey}), must match ${JSON.stringify(availability.pokemon)}, got ${typeof availability.pokemon[target]}`)
   }
   if (!transform?.badge) {
-    throw new Error(`Item ${item} does nothing to ${simple}`)
+    throw new Error(`Item ${item} does nothing to ${dbKey}`)
   }
   if (transform.noop) {
-    throw new Error(`Item ${item} did nothing to ${simple}. Maybe try with other conditions?`)
+    throw new Error(`Item ${item} did nothing to ${dbKey}. Maybe try with other conditions?`)
   }
 
   const transformBadge = Badge.fromLegacy(transform.badge)
