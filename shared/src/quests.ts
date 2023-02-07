@@ -922,7 +922,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   badge: 'nihilego',
   title: 'UB-01 SYMBIONT',
   gate: CATCH_CHARM_SM,
-  hint: ['Something came out of the Ultra Wormhole!'],
+  hint: ['Something alien came out of the Ultra Wormhole!'],
   encounter: P.Nihilego,
   recyclable: false,
 }, /*{
@@ -943,16 +943,16 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something elegant came out of the Ultra Wormhole!'],
   encounter: P.Pheromosa,
   recyclable: true,
-}, {
-  docId: L.TAPU_FINI,
+}, */{
+  docId: L.XURKITREE,
   quest: L.Xurkitree,
   badge: 'xurkitree',
   title: 'UB-03 LIGHTING',
   gate: CATCH_CHARM_SM,
   hint: ['Something bright came out of the Ultra Wormhole!'],
   encounter: P.Xurkitree,
-  recyclable: true,
-}, {
+  recyclable: false,
+}, /*{
   docId: L.CELESTEELA,
   quest: L.Celesteela,
   badge: 'celesteela',
@@ -1066,13 +1066,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 11 && // December (11)
-    legendaryDate.getUTCDate() <= 21 // December 21st
+  return legendaryDate.getUTCMonth() === 1 && // February (1)
+    legendaryDate.getUTCDate() <= 8 // February 8th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyMew2',
   badge: 'potw-151-shiny',
   boss: Potw(P.Mew, {shiny: true, var: 2}),
@@ -1945,6 +1945,36 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     description: 'Catch 807 shiny Pokémon',
     count: 807,
     sprite: 'potw-784-shiny',
+  }]
+}, {
+  badge: 'tiny-star',
+  title: 'Honey, I shrunk the Pokémon',
+  condition: (r) => {
+    const valid = Object.entries(r.pokemon) 
+      .filter(([key, count]) => new Badge(key).size === 'xxs')
+      .map(([key, count]) => count)
+    if (valid.length) return valid.reduce((pre, curr) => pre + curr)
+    return 0
+  },
+  hints: [{
+    description: 'Catch 151 extra-extra-small Pokémon',
+    count: 151,
+    sprite: 'voltorb-xxs',
+  }]
+}, {
+  badge: 'massive-star',
+  title: 'Honey, I grew the Pokémon',
+  condition: (r) => {
+    const valid = Object.entries(r.pokemon) 
+      .filter(([key, count]) => new Badge(key).size === 'xxl')
+      .map(([key, count]) => count)
+    if (valid.length) return valid.reduce((pre, curr) => pre + curr)
+    return 0
+  },
+  hints: [{
+    description: 'Catch 151 extra-extra-large Pokémon',
+    count: 151,
+    sprite: 'electrode-xxl',
   }]
 }, {
   badge: 'totem-alpha-titan',
