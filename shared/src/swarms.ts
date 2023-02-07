@@ -5,27 +5,25 @@ import * as P from './type-pokemon'
 
 /**
  * ```@markdown
- * potw-039 Jigglypuff (2)
- * potw-010 Caterpie (2)
- * potw-001 Bulbasaur (2)
- * potw-443 Gible (2)
- * potw-519 Pidove (1)
- * potw-241 Miltank (1)
- * [x] potw-774-blue_core Minior (1)
- * potw-025-belle Pikachu (1)
- * ---
- * [x] potw-779 Bruxish (1)
- * potw-111 Rhyhorn (1)
+ * potw-116 Horsea (3)
+ * potw-439 Mime Jr. (2)
+ * potw-007 Squirtle (2)
+ * [x] potw-025 Pikachu (2)
+ * potw-025-kantonian Pikachu (1)
+ * potw-602 Tynamo (1)
+ * potw-010 Caterpie (1)
+ * potw-656 Froakie (1)
+ * potw-290 Nincada (1)
  * 30 votes in total
  * ```
  */
 export const Swarms: {[region in RegionType]: BadgeId} = {
-  'Africa / Middle East': P.Rhyhorn,
-  'Asia': P.Caterpie,
-  'Australia / New Zealand': P.Jigglypuff,
-  'Mediterranean': P.Pikachu,
-  'North America': P.Pidove,
-  "North Europe": P.Bulbasaur,
-  "Pacific Islands": P.Gible,
-  "South America": P.Miltank,
+  'Africa / Middle East': P.Squirtle,
+  'Asia': Potw(P.Pikachu, {form: 'kantonian'}),
+  'Australia / New Zealand': P.Horsea,
+  'Mediterranean': P.Tynamo,
+  'North America': P.Caterpie,
+  "North Europe": P.Nincada,
+  "Pacific Islands": P.Froakie,
+  "South America": P.Mr_Mime,
 }
