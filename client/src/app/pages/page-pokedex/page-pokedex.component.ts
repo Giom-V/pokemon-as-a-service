@@ -447,15 +447,14 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
 
   hasMoves() {
     if (!this.userPokemon) return
+    const moveBool: Partial<Record<MoveId, boolean>> = {}
+    for (const [key] of Object.entries(this.userPokemon)) {
+      const badge = new Badge(key)
+      const pkmn = Pkmn.get(badge.toLegacyString())
+      pkmn.move.forEach(m => moveBool[m] = true)
+    }
     for (let i = 0; i < this.moves.length; i++) {
-      this.moves[i].registered = false
-      for (const [key, value] of Object.entries(this.userPokemon)) {
-        const badge = new Badge(key)
-        const pkmn = Pkmn.get(badge.toLegacyString())
-        if (pkmn.move.includes(this.moves[i].name as MoveId)) {
-          this.moves[i].registered = true
-        }
-      }
+      this.moves[i].registered = moveBool[this.moves[i].name] ?? false
     }
   }
 
