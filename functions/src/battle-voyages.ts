@@ -550,7 +550,18 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
   }
   console.log(`Finished running ${voyagesToComplete.docs.length} voyages`)
 
-  // TODO: Expire unstarted voyages after some point
+  // Expire unstarted voyages after some point
+  // If a raid has been sitting for over a week, auto-run
+  const expireMin = Date.now() - 1000 * 60 * 60 * 24 * 7
+  const voyagesToExpire = await db.collection('voyages')
+    .where('created', '<', expireMin)
+    .where('state', '==', 0) /* Created */
+    .get<Doc>()
+  console.log(`Found ${voyagesToExpire.docs.length} voyages to complete`)
+  for (const voyage of voyagesToExpire.docs) {
+    await runVoyage(voyage.id)
+  }
+  console.log(`Finished running ${voyagesToExpire.docs.length} voyages`)
 })
 
 /**
@@ -563,11 +574,11 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
 
   return await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(userId)
-    const userDoc = await userRef.get<Users.Doc>()
+    const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
 
     const voyageRef = db.collection('voyages').doc(voyageId)
-    const voyageDoc = await voyageRef.get<Doc>()
+    const voyageDoc = await t.get<Doc>(voyageRef)
     const voyage = voyageDoc.data()
 
     if (voyage.state !== State.COMPLETE) {
