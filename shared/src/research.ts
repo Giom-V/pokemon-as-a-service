@@ -797,13 +797,19 @@ function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
 
 function specialZCrystalQuest(species: BadgeId[], item: ItemId, steps = 14): ResearchQuest {
   const label = species.map(s => Pkmn.get(s)!.species).join(', ')
+  const active = (() => {
+    const activeZCrystals: ItemId[] = [
+      'zaloraichium', 'zeevium', 'zpikanium',
+    ]
+    return activeZCrystals.includes(item)
+  })()
   return {
     title: `Catch ${steps} ${label}`,
     steps,
     icon: Sprite.item(item),
     prize: [item],
     level: LEVEL.L7,
-    active: false, // TODO
+    active,
     origin: 'gen7',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false

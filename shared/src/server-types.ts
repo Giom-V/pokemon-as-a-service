@@ -30,7 +30,7 @@ export const settingKeys = asLiterals([
   'teamsSync',
   'flagMart3',
   'flagPickerPro',
-  'notifications',
+  'notification',
 ])
 
 export type SettingKey = keyof {[K in (typeof settingKeys)[number]]: string}
