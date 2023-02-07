@@ -3,46 +3,48 @@
  */
 
 // ---
-const {Movepool} = require('./functions/lib/functions/src/battle/movepool')
-const pokemon = require('./functions/lib/shared/src/pokemon')
-const fetch = require('node-fetch')
+import { Movepool } from '../functions/lib/functions/src/battle/movepool'
+import { Move } from '../functions/lib/functions/src/battle/types'
+import * as pokemon from '../shared/src/pokemon'
+import fetch from 'node-fetch'
+import { MoveId } from '../shared/src/type-move-meta'
 
-const validMoveTutors3 = [
+const validMoveTutors3: MoveId[] = [
   'Weather Ball', 'Air Cutter', 'Heat Wave', 'Seed Bomb', 'Liquidation',
   'Electroweb', 'Ice Punch', 'Throat Chop', 'Outrage', 'Vacuum Wave',
   'Zen Headbutt', 'Signal Beam', 'Gunk Shot', 'Earth Power', 'Iron Head',
   'Power Gem',
 ]
 
-const introducedGen6 = [
+const introducedGen6: MoveId[] = [
   "Aromatic Mist", "Baby-Doll Eyes", "Belch", "Boomburst", "Celebrate",
   "Confide", "Crafty Shield", "Dazzling Gleam", "Disarming Voice",
   "Draining Kiss", "Eerie Impulse", "Electric Terrain", "Electrify",
-  "Fairy Lock", "Fairy Wind", "Fell Stinger", "Flower Shield",
+  /*"Fairy Lock",*/ "Fairy Wind", "Fell Stinger", "Flower Shield",
   "Flying Press", "Forest's Curse", "Freeze-Dry", "Geomancy",
   "Grassy Terrain", "Happy Hour", "Hold Back", "Infestation",
-  "Ion Deluge", "King's Shield", "Land's Wrath", "Magnetic Flux",
+  "Ion Deluge", "King's Shield", "Land's Wrath", /*"Magnetic Flux",*/
   "Mat Block", "Misty Terrain", "Moonblast", "Mystical Fire", "Noble Roar",
-  "Nuzzle", "Oblivion Wing", "Parabolic Charge", "Parting Shot",
+  "Nuzzle", "Oblivion Wing", "Parabolic Charge", /*"Parting Shot",*/
   "Petal Blizzard", "Phantom Force", "Play Nice", "Play Rough", "Powder",
-  "Power-Up Punch", "Rototiller", "Spiky Shield", "Sticky Web", "Topsy-Turvy",
+  "Power-Up Punch", "Rototiller", "Spiky Shield", /*"Sticky Web",*/ "Topsy-Turvy",
   "Trick-or-Treat", "Venom Drench", "Water Shuriken",
 ]
 
-const hiddenMoves = [
+const hiddenMoves: MoveId[] = [
   'Cut', 'Waterfall', 'Flash', 'Rock Smash', 'Strength', 'Rock Climb', 'Surf',
   'Whirlpool', 'Fly', 'Dig', 'Defog', 'Fire Blast', 'Dive',
 ]
 
 // Sans Move Tutor 3 moves
-const introducedGen7 = [
+const introducedGen7: MoveId[] = [
   'Accelerock', 'Anchor Shot', 'Aurora Veil', 'Baneful Bunker',
   'Beak Blast', 'Brutal Swing', 'Burn Up', 'Clanging Scales',
   'Core Enforcer', 'Darkest Lariat', 'Dragon Hammer', 'Fire Lash',
   'First Impression', 'Fleur Cannon', 'Floral Healing', 'High Horsepower',
   'Ice Hammer', 'Laser Focus', 'Leafage', /*'Liquidation',*/
   'Lunge', 'Moongeist Beam', 'Multi-Attack', "Nature's Madness",
-  'Pollen Puff', 'Power Trip', 'Prismatic Laser', 'Psychic Fangs',
+  ('Pollen Puff' as MoveId), 'Power Trip', 'Prismatic Laser', 'Psychic Fangs',
   'Purify', 'Revelation Dance', 'Shadow Bone', 'Shell Trap',
   'Shore Up', 'Smart Strike', 'Solar Blade', 'Sparkling Aria',
   'Spectral Thief', 'Speed Swap', 'Spirit Shackle', 'Spotlight',
@@ -51,7 +53,7 @@ const introducedGen7 = [
 ]
 
 // Moves added to PotW starting with 2.7.x
-const potwIntroducedGen7 = [
+const potwIntroducedGen7: MoveId[] = [
   'Rage Powder', 'Follow Me', 'Icicle Spear', 'Flame Wheel', 'Withdraw',
   'Cross Chop', 'Low Kick', 'Grass Knot', 'Heat Crash', 'Heavy Slam',
   'Comet Punch', 'Sonic Boom', 'Fury Swipes', 'Mud Shot', 'Scratch',
@@ -63,7 +65,7 @@ const potwIntroducedGen7 = [
 ]
 
 // Sans Move Tutor 6 moves
-const introducedGen8 = [
+const introducedGen8: MoveId[] = [
   'Dynamax Cannon', 'Snipe Shot', 'Apple Acid', 'Body Press', 'Bolt Beak',
   'Branch Poke', 'Clangorous Soul', 'Court Change', 'Decorate', 'Dragon Darts',
   'Drum Beating', 'Eternabeam', 'Fishious Rend', 'Grav Apple', 'Jaw Lock',
@@ -76,16 +78,16 @@ const introducedGen8 = [
   'Obstruct', 'False Surrender', 'Behemoth Blade', 'Behemoth Bash',
   // PLA
   'Dire Claw', 'Psyshield Bash', 'Wave Crash', 'Headlong Rush',
-  'Springtide Storm', 'Bleakwind Storm', 'Windbolt Storm', 'Sandsear Storm',
+  'Springtide Storm', 'Bleakwind Storm', 'Wildbolt Storm', 'Sandsear Storm',
   'Victory Dance', 'Chloroblast', 'Mountain Gale', 'Barb Barrage', 'Shelter',
   'Esper Wing', 'Bitter Malice', 'Infernal Parade', 'Mystical Power',
   'Raging Fury', 'Triple Arrows', 'Lunar Blessing', 'Take Heart',
 ]
 
 // Moves added to PotW starting with 2.8.x
-const potwIntroducedGen8 = []
+const potwIntroducedGen8: MoveId[] = []
 
-const var5 = [
+const var5: MoveId[] = [
   ...introducedGen6,
   ...hiddenMoves,
   ...introducedGen7,
@@ -95,7 +97,7 @@ const var5 = [
 ]
 
 // Move Tutor 6
-const var6 = [
+const var6: MoveId[] = [
   'Expanding Force', 'Steel Roller', 'Scale Shot', 'Meteor Beam',
   'Misty Explosion', 'Grassy Glide', 'Rising Voltage', 'Terrain Pulse',
   'Skitter Smack', 'Burning Jealousy', 'Lash Out', 'Poltergeist',
@@ -105,10 +107,11 @@ const var6 = [
   'Power Shift',
 ]
 
-const introducedGen9 = []
-const potwIntroducedGen9 = []
+const introducedGen9: MoveId[] = []
+const potwIntroducedGen9: MoveId[] = []
 
-const var7 = []
+// ??
+const var7: MoveId[] = []
 
 function addMove(move) {
   if (usedMap.has(move)) {
@@ -118,7 +121,7 @@ function addMove(move) {
   }
 }
 
-const listOfMoves = Object.values(Movepool).map(x => x.name)
+const listOfMoves = Object.values(Movepool).map((x: Move) => x.name)
 const usedMap = new Map()
 Object.values(pokemon.datastore).forEach(pokemon => {
     if (Array.isArray(pokemon.move)) {
@@ -174,9 +177,9 @@ if (process.argv[2]) {
   (async () => {
     const id = process.argv[2]
     const max = process.argv[3] === '-' ? 999 : process.argv[3]
-    const pageSm = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
+    const pageSm = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`, {})
     const textSm = await pageSm.text()
-    const pageSwSh = await fetch(`https://serebii.net/pokedex-swsh/${id}.shtml`) // Redirects to canon page
+    const pageSwSh = await fetch(`https://serebii.net/pokedex-swsh/${id}.shtml`, {}) // Redirects to canon page
     const textSwSh = await pageSwSh.text()
     const text = textSm + textSwSh // Merge movesets together. Will be noisy.
     for (let [move, number] of usedMap) {

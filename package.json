@@ -26,7 +26,7 @@
     "dowse:deploy": "node dowsingAll.js",
     "mailing-list": "expn -a pokemon-of-the-week > pokemon-of-the-week.csv",
     "daycare": "./node_modules/.bin/tsc --downlevelIteration --lib es2019 --target ES5 daycare-club.ts && node daycare-club.js",
-    "script": "sh -c './node_modules/.bin/tsc --downlevelIteration --lib es2019 --target ES5 scripts/${0}.ts && node scripts/${0}.js'"
+    "script": "sh -c './node_modules/.bin/tsc --downlevelIteration --lib es2019 --target ES5 scripts/${0}.ts && node scripts/${0}.js ${*:1}'"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.1",

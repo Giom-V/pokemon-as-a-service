@@ -1,5 +1,7 @@
-const {ITEMS} = require('./functions/lib/shared/src/items-list')
-const {datastore} = require('./functions/lib/shared/src/pokemon')
+import {ITEMS} from '../shared/src/items-list'
+import {datastore} from '../shared/src/pokemon'
+import { PokemonDoc } from '../shared/src/pokemon/types';
+import { MoveId } from '../shared/src/type-move-meta';
 
 // node non-tm-variants.js true
 // node non-tm-variants.js false
@@ -13,7 +15,7 @@ for (let i in ITEMS) {
   }
 }
 
-function print(pokemon, key, i, move) {
+function print(pokemon: PokemonDoc, key: string, i: number, move?: MoveId) {
   if (!move) {
     move = datastore[key].novelMoves[i].join(',')
   }

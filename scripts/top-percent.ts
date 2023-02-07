@@ -4,7 +4,7 @@
  * - List of all Pokémon with <= N players having caught it
  * This outputs a JSON object in console which can be copied to shared/top-pokemon.ts 
  */
-const { Badge } = require('./functions/lib/shared/src/badge3.js');
+import { Badge } from '../shared/src/badge3'
 const RARE_COUNT = 100 // <= RARE_COUNT players have this Pkmn
 
 async function main() {
@@ -12,7 +12,7 @@ async function main() {
 
   admin.initializeApp({
     storageBucket: 'pokemon-of-the-week.appspot.com',
-    credential: admin.credential.cert(require('./service-key.json'))
+    credential: admin.credential.cert(require('../service-key.json'))
   });
   const db = admin.firestore()
   const settings = {timestampsInSnapshots: true};

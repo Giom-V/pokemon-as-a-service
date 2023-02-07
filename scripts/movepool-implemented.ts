@@ -1,7 +1,12 @@
-const fetch = require('node-fetch')
-const MP = require('./functions/lib/shared/src/type-move-meta')
+import fetch from 'node-fetch'
+import * as MP from '../shared/src/type-move-meta'
 
-function parseMoveRow(row) {
+interface MoveRow {
+  name: string
+  generation: string
+}
+
+function parseMoveRow(row: string): MoveRow | undefined {
   // console.log(row)
   const cols = row.split('<td')
   // console.log(cols)
@@ -21,22 +26,23 @@ function parseMoveRow(row) {
 const listOfMoves = 'https://bulbapedia.bulbagarden.net/wiki/List_of_moves'
 async function main() {
   const potwMoves = Object.values(MP.MoveTypeMap).map(x => x.name)
-  const page = await fetch(listOfMoves)
+  const page = await fetch(listOfMoves, {})
   const text = await page.text()
   const indexA = text.indexOf(`List of moves</span></h2>`)
   const indexB = text.indexOf(`<h2><span class="mw-headline" id="List_of_G-Max_Moves">`)
   const tableOfInterest = text.substring(indexA, indexB)
   const rows = tableOfInterest.split('<tr>')
   for (let i = 2; i < rows.length - 1; i++) {
-    const {name, generation} = parseMoveRow(rows[i])
-    if (!potwMoves.includes(name)) {
-      console.log(`${name} (Gen ${generation})`)
+    const row = parseMoveRow(rows[i])
+    if (row) {
+      const {name, generation} = row 
+      if (!potwMoves.includes(name)) {
+        console.log(`${name} (Gen ${generation})`)
+      }
     }
   }
 }
 
 (async () => {
-  const res = await (async () => {
-    return await main()
-  })()
+  await main()
 })()

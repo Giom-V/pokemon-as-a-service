@@ -1,14 +1,14 @@
 const fs = require('fs')
-const {ITEMS} = require('./functions/lib/shared/src/items-list')
-const fetch = require('node-fetch')
+import { ITEMS } from '../shared/src/items-list'
+import fetch from 'node-fetch'
 
 const validItems = Object.entries(ITEMS)
 
 async function getTMsList(id) {
-  const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
+  const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`, {})
   const text = await page.text()
   // console.log(text)
-  const movesTM = []
+  const movesTM: string[] = []
   validItems.forEach(([key, item]) => {
     if (item.category === 'tms' || item.category === 'trs') {
       const label = key.substring(3)
@@ -22,7 +22,7 @@ async function getTMsList(id) {
 }
 
 async function getMoveTutors(id) {
-  const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
+  const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`, {})
   const text = await page.text()
   const validMoveTutors = [
     'Weather Ball', 'Air Cutter', 'Heat Wave', 'Seed Bomb', 'Liquidation',
@@ -30,7 +30,7 @@ async function getMoveTutors(id) {
     'Zen Headbutt', 'Signal Beam', 'Gunk Shot', 'Earth Power', 'Iron Head',
     'Power Gem',
   ]
-  const movesTM = []
+  const movesTM: string[] = []
   validMoveTutors.forEach(move => {
     if (text.includes(move)) {
       movesTM.push(move)

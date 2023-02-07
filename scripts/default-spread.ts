@@ -3,9 +3,8 @@
  * may be bad for raids and other situations.
  */
 
-const {Movepool} = require('./functions/lib/functions/src/battle/movepool')
-const pokemon = require('./functions/lib/shared/src/pokemon')
-const fetch = require('node-fetch')
+import {Movepool} from '../functions/src/battle/movepool'
+import * as pokemon from '../shared/src/pokemon'
 
 const spreadCat = ['Everyone']
 

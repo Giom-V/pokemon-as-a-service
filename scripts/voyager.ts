@@ -8,8 +8,8 @@
  *    node voyager.js novelty-check # Counts number of Pokemon appearances to minimize duplicates
  */
 
-const voyages = require('./functions/lib/shared/src/voyages')
-const pokemon = require('./functions/lib/shared/src/pokemon')
+import * as voyages from '../shared/src/voyages'
+import * as pokemon from '../shared/src/pokemon'
 
 const {Voyages} = voyages
 
@@ -108,7 +108,7 @@ if (cmd === 'encounters') {
     }
   }
   for (const [k, v] of Object.entries(pkmn)) {
-    const label = pokemon.get(k).species
+    const label = pokemon.get(k)?.species
     console.log(label, v)
   }
 } else {

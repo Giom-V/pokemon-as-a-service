@@ -1,5 +1,4 @@
-const { get } = require('./functions/lib/shared/src/pokemon');
-
+import { get } from '../shared/src/pokemon'
 const admin = require('firebase-admin');
 
 // swarm | raid
@@ -17,7 +16,7 @@ async function main() {
 
   admin.initializeApp({
     storageBucket: 'pokemon-of-the-week.appspot.com',
-    credential: admin.credential.cert(require('./service-key.json'))
+    credential: admin.credential.cert(require('../service-key.json'))
   });
   const db = admin.firestore()
   const settings = {timestampsInSnapshots: true};
@@ -37,14 +36,14 @@ async function main() {
 
   const topEight = [...vmap].slice(0, 8).map(k => k[0])
   topEight.forEach(p => {
-    const pkmn = get(p)
+    const pkmn = get(p)!
     console.log(p, pkmn.species, `(${vmap.get(p)})`)
   })
 
   console.log('---')
   const rest = [...vmap].slice(8).map(k => k[0])
   rest.forEach(p => {
-    const pkmn = get(p)
+    const pkmn = get(p)!
     console.log(p, pkmn.species, `(${vmap.get(p)})`)
   })
 

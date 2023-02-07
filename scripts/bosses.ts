@@ -10,9 +10,10 @@
  * node bosses.js nevervar # Prints out those who have never been bosses.
  */
 
-const {Potw, TeamsBadge} = require('./functions/lib/shared/src/badge2')
-const P = require('./functions/lib/shared/src/type-pokemon')
-const {datastore, get} = require('./functions/lib/shared/src/pokemon')
+import {Potw, TeamsBadge} from '../shared/src/badge2'
+import * as P from '../shared/src/type-pokemon'
+import {datastore, get} from '../shared/src/pokemon'
+import { BadgeId } from '../shared/src/pokemon/types'
 
 const dates = [
   'Jul 21',
@@ -284,7 +285,7 @@ const bosses = [
     Potw(P.Ursaring, {var:3}),
     Potw(P.Rotom, {form: 'fan', var:2}),
     Potw(P.Forretress, {var:3}),
-    Potw(P.Rotom, {form: 'fridge', var:2}),
+    Potw(P.Rotom, {form: 'frost', var:2}),
     Potw(P.Smeargle, {var:3}),
     Potw(P.Rotom, {form: 'wash', var:2}),
     Potw(P.Shuckle, {var:3}),
@@ -1999,7 +2000,7 @@ const formsToIgnore = [
 ]
 
 function getEvolvedBossesOnly() {
-  const arr = []
+  const arr: string[] = []
   for (const [key, value] of Object.entries(datastore)) {
     const [_, __, form] = key.split('-')
     if (!value.levelTo && !value.evolveTo && !formsToIgnore.includes(form)) {
@@ -2022,7 +2023,7 @@ if (pid === 'never') {
   for (const boss of allBosses) {
     if (!bossSet.has(boss)) {
       if (boss === new TeamsBadge(boss).toSimple()) {
-        const db = get(boss)
+        const db = get(boss)!
         console.log(`${db.species} (${db.type1}/${db.type2})`)
       }
     }
@@ -2037,7 +2038,7 @@ if (pid === 'never') {
     }
   }
   for (const boss of allBosses) {
-    const db = get(boss)
+    const db = get(boss)!
     if (db.novelMoves) {
       for (let i = 1; i < db.novelMoves.length; i++) {
         const b = new TeamsBadge(boss)
@@ -2050,8 +2051,8 @@ if (pid === 'never') {
     }
   }
 } else if (pid === 'frequency') {
-  const freq = process.argv[3]
-  const map = {}
+  const freq = parseInt(process.argv[3])
+  const map: Record<string, number> = {}
   for (const month of bosses) {
     for (const boss of month) {
       const match = new TeamsBadge(boss)
@@ -2072,7 +2073,7 @@ if (pid === 'never') {
 } else if (pid) {
   // Get the appeareances of this Pokemon
   const variant = process.argv[3] // Optional variant
-  const db = get(pid)
+  const db = get(pid)!
   for (let i = 0; i < bosses.length; i++) {
     const month = bosses[i]
     for (const p of month) {
@@ -2085,7 +2086,7 @@ if (pid === 'never') {
   if (variant) {
     console.log('~~~')
     const match = new TeamsBadge(pid)
-    match.variant = variant
+    match.variant = parseInt(variant)
     const bstr = match.toString()
     console.log('#', bstr)
     for (let i = 0; i < bosses.length; i++) {
@@ -2116,7 +2117,7 @@ if (pid === 'never') {
     console.log(`~~ ${month} ~~`)
     for (const [key, value] of Object.entries(bossMap)) {
       if (value === month) {
-        const db = get(key)
+        const db = get(key)!
         console.log(`${db.species} (${db.type1}/${db.type2})`)
       }
     }
