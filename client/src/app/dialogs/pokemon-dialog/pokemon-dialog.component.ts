@@ -57,6 +57,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   @ViewChild('paginator') paginator?: MatPaginator
   @ViewChild('cel') celDialog: CelDialogComponent
   useCel = false
+  celError = ''
   duplicate = true
   entries: [PokemonId, number][] = []
   predicatedEntries: [PokemonId, number][] = []
@@ -350,18 +351,42 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
 
   async runCel() {
     this.exec.runCel = true
-    window.localStorage.setItem(this.localStorageKey, this.filter)
     window.setTimeout(async () => {
       try {
         const data = await this.cel.run(this.entries, this.filter)
+        // Save only if it worked
+        window.localStorage.setItem(this.localStorageKey, this.filter)
         this.filteredEntries = data as unknown as [PokemonId, number][]
         // Reslice to a page
         this.slice()
+      } catch (e) {
+        this.celError = e
+      } finally {
+        this.exec.runCel = false
+      }
+    }, 15)
+  }
+
+  async cancelCel() {
+    window.setTimeout(async () => {
+      try {
+        this.cel.stop()
+        // Reset listings
+        window.requestAnimationFrame(() => {
+          this.filteredEntries = this.entries
+          this.slice()
+        })
       } catch (e) {
         throw e
       } finally {
         this.exec.runCel = false
       }
+    }, 15)
+  }
+
+  async clearCelError() {
+    window.setTimeout(async () => {
+      this.celError = ''
     }, 15)
   }
 

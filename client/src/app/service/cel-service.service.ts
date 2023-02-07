@@ -8,6 +8,10 @@ import { FirebaseService } from './firebase.service';
 
 type Entry = [PokemonId, number]
 type Entries = Entry[]
+interface Task {
+  fn: (() => Promise<void>)
+  runId: number
+}
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +19,7 @@ type Entries = Entry[]
 export class CelServiceService {
   // worker: Worker
   customTags: string[] = []
+  runId: number = -1
 
   constructor(private firebase: FirebaseService) {
     this.firebase.subscribeUser(user => {
@@ -138,25 +143,30 @@ export class CelServiceService {
 
   async run(inputEntries: Entries, expr: string) {
     if (!expr || !expr.length) expr = 'true'
+    this.runId = Date.now()
     const celSpec = new CelSpec()
     const ast = celSpec.toAST(expr, {});
     // console.log('family', 'potw-001', this.obtainFamily('potw-001', [], new Set()))
-    const tasks: (() => Promise<void>)[] = []
+    const tasks: Task[] = []
     const filteredEntries = []
     
     inputEntries.forEach(entry => {
-      tasks.push(async () => {
-        if (this.filterEntry(entry, ast, celSpec)) {
-          filteredEntries.push(entry)
+      tasks.push({
+        runId: this.runId,
+        fn: async () => {
+          if (this.filterEntry(entry, ast, celSpec)) {
+            filteredEntries.push(entry)
+          }
         }
       })
     })
     while (tasks.length > 0) {
       const task = tasks.shift()
-      await task()
-      if (Math.random() < 0.02) {
-        // Every ~50
-        await this.yieldToMain()
+      if (task.runId === this.runId) {
+        await task.fn()
+        if (tasks.length % 50 === 0) {
+          await this.yieldToMain()
+        }
       }
     }
     return filteredEntries
@@ -172,5 +182,9 @@ export class CelServiceService {
     //     rej(err)
     //   }
     // })
+  }
+
+  stop() {
+    this.runId = Date.now() // Forces existing tasks to no-op
   }
 }
