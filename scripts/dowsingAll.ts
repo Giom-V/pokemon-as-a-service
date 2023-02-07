@@ -1,8 +1,9 @@
 const admin = require('firebase-admin');
-const Sprite = require('./functions/lib/shared/src/sprites')
+import { Users } from '../shared/src/server-types';
+import * as Sprite from '../shared/src/sprites'
 
 admin.initializeApp({
-  credential: admin.credential.cert(require('./service-key.json'))
+  credential: admin.credential.cert(require('../service-key.json'))
 });
 
 const db = admin.firestore();
@@ -436,7 +437,7 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 233
+const seed = 233 /* Jump two slots */
 
 const active = [
   DOWSE_GRASS('potw-125'), // Buzz buzz
@@ -660,7 +661,7 @@ echo "
     --field badge.badge_id
 `
 
-  return new Promise((res, rej) => {
+  return new Promise<void>((res, rej) => {
     exec(command, (err, stdout, stderr) => {
       if (stdout) {
         console.debug(`Update badge ${name} to ${url}`)
@@ -711,9 +712,9 @@ echo "
   }
 
   const usersSnapshot = await db.collection('users').get()
-  const playerSet = []
+  const playerSet: string[] = []
   usersSnapshot.forEach(doc => {
-    const {ldap} = doc.data()
+    const {ldap} = doc.data() as Users.Doc
     if (ldap) {
       playerSet.push(doc.data().ldap)
     }
@@ -730,15 +731,15 @@ echo "
   console.log('Activating new items...')
   for (let i = 0; i < active.length; i++) {
     const item = active[i];
-    const playerItemSet = []
+    const playerItemSet: string[] = []
     for (let j = 0; j < 10; j++) {
       const index = Math.floor(Math.random() * playerSet.length)
       const ldap = playerSet[index]
       playerSet.splice(index, 1) // Remove from set to avoid dupes
       playerItemSet.push(ldap)
     }
-    item.active = true
-    item.ldaps = playerItemSet
+    item['active'] = true
+    item['ldaps'] = playerItemSet
     const response = await db.collection('hiddenItems').add(item)
     const hiddenId = response.id
     const url = `https://pokemon-of-the-week.firebaseapp.com/dowsing?${hiddenId}`
@@ -749,7 +750,7 @@ echo "
   console.log('Shuffling key items...')
   for (let i = 0; i < shuffle.length; i++) {
     const hiddenId = shuffle[i];
-    const ldaps = []
+    const ldaps: string[] = []
     for (let j = 0; j < 10; j++) {
       const index = Math.floor(Math.random() * playerSet.length)
       const ldap = playerSet[index]
