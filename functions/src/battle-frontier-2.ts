@@ -1209,15 +1209,15 @@ export function renderItemInert(rules: Rules, item?: ItemId) {
 }
 
 async function matchup(
-  players: BadgeId[], heldItems: ItemId[],
-  opponents: BadgeId[], oppoHeld: ItemId[],
+  players: Badge[], heldItems: ItemId[],
+  opponents: Badge[], oppoHeld: ItemId[],
   location: Location, rules: Rules,
 ): Promise<ExecuteLog> {
 
-  const playerPokemon = players.map((id, index) => {
-    const data = {...Pkmn.get(id)} as PokemonDoc
+  const playerPokemon = players.map((badge, index) => {
+    const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
-      badge: id,
+      badge: badge.toLegacyString(),
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -1232,13 +1232,15 @@ async function matchup(
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
     }
+    const size = badge.size
+    pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
     return pkmn
   })
 
-  const opponentPokemon = opponents.map((id, index) => {
-    const data = {...Pkmn.get(id)} as PokemonDoc
+  const opponentPokemon = opponents.map((badge, index) => {
+    const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
-      badge: id,
+      badge: badge.toLegacyString(),
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -1253,6 +1255,8 @@ async function matchup(
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
     }
+    const size = badge.size
+    pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
     return pkmn
   })
   return execute(playerPokemon, opponentPokemon, undefined!, location)
@@ -1280,7 +1284,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   if (!data.species || !Array.isArray(data.species) || !data.species[0]) {
     throw new functions.https.HttpsError('failed-precondition', 'No species found')
   } 
-  const species = data.species.map(x =>
+  const species: Badge[] = data.species.map(x =>
     x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
   )
 
@@ -1401,8 +1405,8 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
           tier
         }
       })()
-      const opponent = lastMatch.species
-      const oppoHeldItems = lastMatch.heldItems
+      const opponent = lastMatch.species as BadgeId[]
+      const oppoHeldItems = lastMatch.heldItems as ItemId[]
       return {opponent, oppoHeldItems}
     }
   })()
@@ -1417,9 +1421,8 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   })()
 
     // Slice species
-  const inBattleSpecies: any[] = species.slice(0, SLICE)
-    .map(x => x.toLegacyString())
-  const opponentSpecies = opponent.slice(0, SLICE)
+  const inBattleSpecies: Badge[] = species.slice(0, SLICE)
+  const opponentSpecies: Badge[] = opponent.slice(0, SLICE).map(x => Badge.fromLegacy(x))
   console.error(`await matchup(`, inBattleSpecies, species, opponentSpecies)
   const match = await matchup(
     inBattleSpecies, heldItems,
@@ -1430,7 +1433,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   if (practice) {
     return {
       match,
-      species: inBattleSpecies,
+      species: inBattleSpecies.map(x => x.toLegacyString()),
       heldItems,
       opponent,
       opponentHeldItems: oppoHeldItems,
@@ -1459,7 +1462,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   const battleEntry: BattleStadiumDoc = {
     userId,
     timestamp: FieldValue.serverTimestamp(),
-    species: inBattleSpecies,
+    species: inBattleSpecies.map(x => x.toLegacyString()),
     opponent,
     tier,
     heldItems,

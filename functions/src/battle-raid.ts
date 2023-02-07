@@ -611,6 +611,9 @@ async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
     }
+    // TODO
+    // const size = badge.size
+    // pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
     return pkmn
   })
 
@@ -634,6 +637,7 @@ async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId
     },
     conditions: [{...ConditionMap.Raid}],
   }
+  // Raid bosses have no explicit size modifier
 
   // Buff Raid Boss
   buffRaidBoss(opponentPokemon, rating)
