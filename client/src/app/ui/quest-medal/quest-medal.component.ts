@@ -52,9 +52,13 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
       if (user) {
         this.user = user
         if (this.medal) {
-          this.updateCurrentStage()
+          setTimeout(() => {
+            this.updateCurrentStage()
+          }, 17)
         } else {
-          this.updateQuest()
+          setTimeout(() => {
+            this.updateQuest()
+          }, 17)
         }
       }
     })
