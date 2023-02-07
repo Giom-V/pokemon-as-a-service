@@ -529,6 +529,16 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
       state: State.STARTED,
     })
 
+    if (voyage.isPublic) {
+      await db.runTransaction(async transaction => {
+        const publicRef = db.collection('voyages').doc('_public')
+    
+        await transaction.update(publicRef, {
+          [`entries.${data.voyageId}`]: FieldValue.delete(),
+        })
+      })
+    }
+
     return data.voyageId
   })
 })
@@ -562,6 +572,22 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
     await runVoyage(voyage.id)
   }
   console.log(`Finished running ${voyagesToExpire.docs.length} voyages`)
+
+  // Clear out any public voyages that shouldn't be here anymore
+  const publicRef = db.collection('voyages').doc('_public')
+  const publicDoc = await publicRef.get<PublicVoyages>()
+  const {entries} = publicDoc.data()
+
+  for (const voyageId of Object.keys(entries)) {
+    const publicVoyageDoc = await db.collection('voyages').doc(voyageId).get<Doc>()
+    const publicVoyage = publicVoyageDoc.data()
+    if (publicVoyage.state !== 0) {
+      // Not 'Created'
+      await publicRef.update({
+        [`entries.${voyageId}`]: FieldValue.delete(),
+      })
+    }
+  }
 })
 
 /**
