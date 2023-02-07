@@ -124,12 +124,12 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
     this.tm = tm
     const move = tm.substring(3) as MoveId
     const eligible = getEligiblePokemonForMove(move, false)
-    console.log(move, eligible)
-    const filter = eligible.filter.map(bid => Badge.fromLegacy(bid).toString())
-    console.log(filter)
-    this.pokemon.usePredicate(x =>
-      Badge.match(x, filter, MATCH_REQS).match
-    )
+    this.pokemon.usePredicate(x => {
+      const badge = new Badge(x)
+      const str = badge.toLegacyString()
+      const pkmn = get(str)
+      return eligible.filter.includes(pkmn.key)
+    })
     this.pokemon.open()
   }
 
