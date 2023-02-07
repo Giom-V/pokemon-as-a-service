@@ -38,7 +38,7 @@ export class ButtonNotificationsComponent implements OnInit {
       if (!user) return
       if (!user.notifications) return
       this.notifications = user.notifications
-      this.invNotifications = this.notifications.reverse()
+      this.invNotifications = [...this.notifications].reverse()
       if (this.ackedNotificationCount > this.notifications.length) {
         this.ackedNotificationCount = this.notifications.length
       }
@@ -98,6 +98,7 @@ export class ButtonNotificationsComponent implements OnInit {
     let index = undefined
     if (item) {
       index = this.notifications.findIndex(x => x.body === item.body && x.msg === item.msg)
+      console.log(this.notifications, index)
       if (index === -1) { return }
     }
     this.exec = true
@@ -109,7 +110,7 @@ export class ButtonNotificationsComponent implements OnInit {
       // Directly refresh
       const res = await this.firebase.exec<F.NotificationsClear.Req, F.NotificationsClear.Res>('notifications_clear', data)
       this.notifications = res.data
-      this.invNotifications = this.notifications.reverse()
+      this.invNotifications = [...this.notifications].reverse()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {duration: 5000})
     } finally {
