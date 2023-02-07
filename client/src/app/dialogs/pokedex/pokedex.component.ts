@@ -69,6 +69,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
   tags: string[] = []
   hasMega = false
   firebaseListener?: any
+  weight: number = -1
 
   get caughtLocation() {
     const location = this.badge.personality.location
@@ -116,6 +117,8 @@ export class PokedexDialog implements OnInit, OnDestroy {
     this.uncaught = uncaught
     const lookupId = this.badge.toLegacyString()
     this.pokemon = Pkmn.get(lookupId)!
+    const size = this.badge.size
+    this.weight = Math.round(this.pokemon.weight * 10 * {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']) / 10
     this.key = (this.pokemon as any)['key'] as BadgeId
     if (Array.isArray(this.pokemon.eggBase)) {
       this.eggBase = [...this.pokemon.eggBase]
