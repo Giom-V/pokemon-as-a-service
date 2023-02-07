@@ -676,6 +676,29 @@ const ProtectCrafty = assert<Status>({
   },
 })
 
+const ProtectObstruct = assert<Status>({
+  name: 'ProtectObstruct',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectObstruct')
+    return nop()
+  },
+  onTargetMove: (inp) => {
+    const {caster, target, move} = inp
+    if (!getCondition(target, 'ProtectObstruct')) return new Log()
+    if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
+    const log = new Log()
+    if (move.power > 0) {
+      move.failed = true // Move fails
+      log.add(`${target.species} protected itself!`)
+      if (move.contact) {
+        log.push(BUFF_STAT(caster, inp, 'defense', -2))
+      }
+    }
+    return log
+  },
+})
+
 const Protect = assert<Status>({
   name: 'Protect',
   turnsActive: 0,
@@ -774,6 +797,19 @@ const Outraged = assert<Status>({
   onTurnEnd: (caster, status) => {
     if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
       removeCondition(caster, 'Outraged')
+      return APPLY_TEMP_STATUS(caster, Confusion,
+        `${caster.species} grew confused from exhaustion`)
+    }
+    return nop()
+  },
+})
+
+const FuryRaging = assert<Status>({
+  name: 'Fury Raging',
+  turnsActive: 0,
+  onTurnEnd: (caster, status) => {
+    if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
+      removeCondition(caster, 'Fury Raging')
       return APPLY_TEMP_STATUS(caster, Confusion,
         `${caster.species} grew confused from exhaustion`)
     }
@@ -1136,11 +1172,13 @@ export const ConditionMap = {
   Outraged,
   Thrashing,
   'Petal Dancing': PetalDancing,
+  'Fury Raging': FuryRaging,
   PoisonBad,
   Powdered,
   Protect,
   ProtectCrafty,
   ProtectKing,
+  ProtectObstruct,
   ProtectSpiky,
   ProtectBunker,
   Quick,
@@ -1265,6 +1303,10 @@ export const ConditionMap = {
   }),
   Geomancying: assert<Status>({
     name: 'Geomancying',
+    turnsActive: 0,
+  }),
+  MeteorGathering: assert<Status>({
+    name: 'MeteorGathering',
     turnsActive: 0,
   }),
   PreviousMoveFailed: assert<Status>({

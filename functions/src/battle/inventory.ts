@@ -619,7 +619,13 @@ export const Inventory: Inventory = {
     },
   },
   /* OTHER HELD ITEMS */
-  amuletcoin: {},
+  amuletcoin: {
+    onAfterCasterMove: (inp) => {
+      // There's no access to field at start of match.
+      inp.field[inp.prefix].goldCoins = true
+      return new Log()
+    },
+  },
   brightpowder: {
     onTargetMove: (_, __, move) => {
       move.accuracy -= 0.1 // Remove 10% from accuracy

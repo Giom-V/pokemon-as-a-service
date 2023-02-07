@@ -340,6 +340,16 @@ export interface SideField {
    * be forced to become the `target`.
    */
   target?: Pokemon
+  /**
+   * Moves like "Pay Day", "Make it Rain", or the "Amulet Coin" will set this
+   * field to true.
+   */
+  goldCoins: boolean
+  stealthRock: boolean
+  spikes: 0 | 1 | 2 | 3
+  toxicSpikes: 0 | 1 | 2
+  stickyWeb: boolean
+  sharpSteel: boolean
 }
 
 /**

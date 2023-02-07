@@ -660,6 +660,9 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
     if (getCondition(caster, 'Thrashing')) {
       return {...Movepool.Thrash}
     }
+    if (getCondition(caster, 'Fury Raging')) {
+      return {...Movepool['Raging Fury']}
+    }
     if (getCondition(caster, 'Underground')) {
       return {...Movepool.Dig}
     }
@@ -994,6 +997,7 @@ export class ExecuteLog extends Log {
   playerHeldItemsConsumed: string[]
   opponentHps: number[]
   result: MatchResult
+  field: Field
 }
 
 export interface BattleOptions {
@@ -1047,6 +1051,12 @@ export function execute(
         pledgeFire: false,
         pledgeGrass: false,
         pledgeWater: false,
+        goldCoins: false,
+        sharpSteel: false,
+        stickyWeb: false,
+        stealthRock: false,
+        spikes: 0,
+        toxicSpikes: 0,
       },
       Opposing: {
         reflect: 0,
@@ -1061,6 +1071,12 @@ export function execute(
         pledgeFire: false,
         pledgeGrass: false,
         pledgeWater: false,
+        goldCoins: false,
+        sharpSteel: false,
+        stickyWeb: false,
+        stealthRock: false,
+        spikes: 0,
+        toxicSpikes: 0,
       },
     },
     locationTerrain: location.terrain
@@ -1163,7 +1179,7 @@ export function execute(
       log.playerHeldItemsConsumed.push(undefined!) // Hmm
     }
   })
-
+  log.field = field
   return log
 }
 
@@ -1475,9 +1491,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         }
       }
       // Award a prize to the user based on their total win count
+      // Check if prize count should double.
       let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
-      // Check if amulet coin is being used
-      if (heldItems.includes('amuletcoin')) {
+      if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
         userWins *= 2
       }
   
@@ -1510,7 +1526,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         return 1
       })()
       // Double the reward with an Amulet Coin
-      if (heldItems.includes('amuletcoin')) {
+      if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
         if (prize) {
           awardItem(user, prize as ItemId, 2 * prizeMultiplier)
         }

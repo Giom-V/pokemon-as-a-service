@@ -69,6 +69,17 @@ const introducedGen8 = [
   'Drum Beating', 'Eternabeam', 'Fishious Rend', 'Grav Apple', 'Jaw Lock',
   'Magic Powder', 'Meteor Assault', 'No Retreat', 'Octolock', 'Overdrive',
   'Pyro Ball', 'Steel Beam', 'Stuff Cheeks', 'Tar Shot', 'Teatime',
+  'Shell Side Arm', 'Jungle Healing', 'Wicked Blow', 'Surging Strikes',
+  'Thunder Cage', 'Dragon Energy', 'Freezing Glare', 'Fiery Wrath',
+  'Thunderous Kick', 'Glacial Lance', 'Astral Barrage', 'Eerie Spell',
+  'Snap Trap', 'Aura Wheel', 'Breaking Swipe', 'Spirit Break', 'Strange Steam',
+  'Obstruct', 'False Surrender', 'Behemoth Blade', 'Behemoth Bash',
+  // PLA
+  'Dire Claw', 'Psyshield Bash', 'Wave Crash', 'Headlong Rush',
+  'Springtide Storm', 'Bleakwind Storm', 'Windbolt Storm', 'Sandsear Storm',
+  'Victory Dance', 'Chloroblast', 'Mountain Gale', 'Barb Barrage', 'Shelter',
+  'Esper Wing', 'Bitter Malice', 'Infernal Parade', 'Mystical Power',
+  'Raging Fury', 'Triple Arrows', 'Lunar Blessing', 'Take Heart',
 ]
 
 // Moves added to PotW starting with 2.8.x
@@ -76,8 +87,8 @@ const potwIntroducedGen8 = []
 
 const var5 = [
   ...introducedGen6,
-  ...introducedGen7,
   ...hiddenMoves,
+  ...introducedGen7,
   ...potwIntroducedGen7,
   ...introducedGen8,
   ...potwIntroducedGen8,
@@ -85,7 +96,13 @@ const var5 = [
 
 // Move Tutor 6
 const var6 = [
-
+  'Expanding Force', 'Steel Roller', 'Scale Shot', 'Meteor Beam',
+  'Misty Explosion', 'Grassy Glide', 'Rising Voltage', 'Terrain Pulse',
+  'Skitter Smack', 'Burning Jealousy', 'Lash Out', 'Poltergeist',
+  'Corrosive Gas', 'Coaching', 'Triple Axel', 'Dual Wingbeat',
+  'Scorching Sands',
+  // PLA
+  'Power Shift',
 ]
 
 const introducedGen9 = []
@@ -196,6 +213,9 @@ if (process.argv[2]) {
       }
       if (process.argv[4] === 'var5') {
         if (!var5.includes(move)) continue
+      }
+      if (process.argv[4] === 'var6') {
+        if (!var6.includes(move)) continue
       }
       if (number < max) {
         if (text.includes(move)) {

@@ -650,7 +650,7 @@ async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId
   return execute(playerPokemon, [opponentPokemon], options, location)
 }
 
-function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>, userId: string) {
+function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>, userId: string, result: any, mult: number) {
   // Do we do one prize per person? Do we add more based on difficulty?
   // Make prizes change for each person
   return db.runTransaction(async transaction => {
@@ -663,7 +663,6 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     }
     let {raidRecord} = user
     // Get prizes
-    const amuletMult = raid.players![userId].item === 'amuletcoin' ? 2 : 1
     const netWorth = calculateNetWorth(user as Users.Doc)
     const netMult = (() => {
       if (netWorth < 100) return 3
@@ -671,7 +670,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       if (netWorth < 5000) return 1
       return 0
     })()
-    const numPrizes = raidBattleSettings[raid.rating].prizeCount * amuletMult + netMult
+    const numPrizes = raidBattleSettings[raid.rating].prizeCount * mult + netMult
 
     prizesMap[userId] = []
 
@@ -987,7 +986,8 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
     // runs in parallel. The function seems to just stop and timeout.
     for (const userId of playerIds) {
       try {
-        await prizesPromise(raidId, raid, prizesMap, userId)
+        const mult = result.field.sides.Your.goldCoins ? 2 : 1
+        await prizesPromise(raidId, raid, prizesMap, userId, result, mult)
         console.log(`${raidId} - Prize allocation complete for ${userId}`)
       } catch (e) {
         // Adjust notifications?
@@ -1265,7 +1265,14 @@ export const raid_dispense = functions.runWith(raidDispenseRuntime)
         } else {
           items.wishingpiece = 2
         }
-        transaction.update(ref._raw, {items})
+        sendNotification(user, {
+          category: 'ITEM_DISPENSE',
+          title: "Here are some raid passes and wishing pieces.",
+          body: '',
+          link: '',
+          icon: 'images/sprites/items/potw-item-wishingpiece.png',
+        })
+        transaction.update(ref._raw, {items, notifications: user.notifications})
       })
     } catch (e) {
       console.info(`User ${ref.id} dispense error -- ${e}`)
@@ -1414,8 +1421,8 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     const hostDoc = await db.collection('users').doc(raid.host).get()
     const hostData = hostDoc.data() as Users.Doc
     sendNotification(hostData, {
-      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} is still pending.`,
-      body: 'Make sure to run it before it expires.',
+      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} will expire soon`,
+      body: 'This pending raid has about one day left, so run it.',
       category: 'RAID_EXPIRE', // FIXME
       icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
       link: `/multiplayer/raids?${doc.id}`,

@@ -662,7 +662,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
       if (pct < 0.33) {
-        return 4
+        return 3
       } else if (pct < 0.5) {
         // Be more aggressive
         return 3
@@ -733,7 +733,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
       if (pct < 0.33) {
-        return 4
+        return 3
       } else if (pct < 0.5) {
         // Be more aggressive
         return 3

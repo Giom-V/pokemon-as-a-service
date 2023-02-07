@@ -3,23 +3,16 @@ import { SupportMoves, MoveId } from "../../../shared/src/type-move-meta"
 import { typeMultiplier } from "../battle-frontier-2"
 import { getCondition, Movepool } from "./movepool"
 import { Move, Pokemon, Stat, Field } from "./types"
+import { Nature } from '../../../shared/src/badge3'
+import { typeMatchup } from "./matchup"
 
 export type TargetSelection = (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
 export type MoveSelection = (self: Pokemon, target: Pokemon, field: Field, turnCount: number, inTurnCount: number) => Move | undefined
 
-/**
- * All natures programmed in the main series. Plus Neutral for Pokémon without defined natures.
- * See https://serebii.net/games/natures.shtml
- */
-export type Nature = 'Adamant' | 'Neutral'
-  | 'Hardy' /*| 'Lonely' | 'Brave' | 'Naughty' | 'Bold' */| 'Docile' /*| 'Relaxed'
-  | 'Impish' | 'Lax' | 'Timid' | 'Hasty' */| 'Serious' /*| 'Jolly' | 'Naive'
-  | 'Modest' | 'Mild' | 'Quiet' */| 'Bashful' /*| 'Rash' | 'Calm' | 'Gentle'
-  | 'Sassy' | 'Careful' */| 'Quirky'
-
 export const statAdjustment: Record<Nature, {buff?: Stat, nerf?: Stat}> = {
-  Adamant: { buff: 'attack', nerf: 'spAttack' },
   Hardy: {},
+  Adamant: { buff: 'attack', nerf: 'spAttack' },
+  Bold: { buff: 'defense', nerf: 'attack' },
   Docile: {},
   Serious: {},
   Bashful: {},
@@ -27,9 +20,28 @@ export const statAdjustment: Record<Nature, {buff?: Stat, nerf?: Stat}> = {
   Neutral: {},
 }
 
+const sortByTypeMatchup = (self: Pokemon, a: Pokemon, b: Pokemon) => {
+  const matches = [a, b].map(p => {
+    let mult = 1
+    mult *= typeMatchup[self.type1][p.type1]
+    if (self.type2) {
+      mult *= typeMatchup[self.type2][p.type1]
+    }
+    if (p.type2) {
+      mult *= typeMatchup[self.type1][p.type2]
+      if (self.type2) {
+        mult *= typeMatchup[self.type2][p.type2]
+      }
+    }
+    return mult
+  })
+  return matches[1] - matches[0]
+}
+
 export const targetSelection: Record<Nature, TargetSelection> = {
-  Adamant: (_, __, t) => t[0],
   Hardy: (_, __, t) => t[0],
+  Adamant: (self, __, t) => t.sort((a, b) => sortByTypeMatchup(self, a, b))[0],
+  Bold: (_, __, t) => t.sort((a, b) => b.currentHp - a.currentHp)[0],
   Docile: (_, __, t) => t[0],
   Serious: (_, __, t) => t[0],
   Bashful: (_, __, t) => t[0],
@@ -75,6 +87,9 @@ const getLockedInMove = (caster) => {
   }
   if (getCondition(caster, 'Thrashing')) {
     return {...Movepool.Thrash}
+  }
+  if (getCondition(caster, 'Fury Raging')) {
+    return {...Movepool['Raging Fury']}
   }
   if (getCondition(caster, 'Underground')) {
     return {...Movepool.Dig}
@@ -196,6 +211,46 @@ const getNetPower = (caster, target, field, move) => {
 }
 
 /**
+ * Calculate the average net power of a given move.
+ * Does not take into account accuracy.
+ */
+const getTotalPower = (caster, target, field, move) => {
+  const moveType = (() => {
+    if (move.onGetType) return move.onGetType(caster, field, move)
+    return move.type
+  })()
+  const {mult} = typeMultiplier(target, moveType)
+  let stabMult = 1
+  if (moveType === caster.type1 || moveType === caster.type2) {
+    stabMult = 1.5
+  }
+  const power = Math.min(move.power, 5)
+  return mult * power * stabMult
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+}
+
+/**
+ * Calculate the average net power of a given move.
+ * Does not take into account accuracy.
+ * Takes into account attack/defense ratio.
+ */
+const getRatioPower = (caster, target, field, move) => {
+  const moveType = (() => {
+    if (move.onGetType) return move.onGetType(caster, field, move)
+    return move.type
+  })()
+  const {mult} = typeMultiplier(target, moveType)
+  let stabMult = 1
+  if (moveType === caster.type1 || moveType === caster.type2) {
+    stabMult = 1.5
+  }
+  const ratioPower = caster[move.attackKey] / target[move.defenseKey]
+  const power = Math.min(move.power, 5)
+  return mult * power * stabMult * ratioPower
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+}
+
+/**
  * The move selection function that runs by default.
  * @param caster Caster using the move
  * @param target Target receiving the move
@@ -259,9 +314,76 @@ const defaultMoveSelection: MoveSelection = (caster, target, field, turnCount, i
   return {...bestMove}
 }
 
+/** First turn use status move if on self or ally. Else use best move (no accuracy check) */
+const adamantMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
+  const damageMoves = caster.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+  const secondaryMoves = caster.movepool
+      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => ['All Allies', 'Single Ally', 'Self'].includes(m.aoe))
+  const hasSupportMoves = secondaryMoves.length > 0
+  const isRaidBoss = getCondition(caster, 'Raid')
+
+  // Secondary move logic
+  if (!isRaidBoss && hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+
+  // Locked-in moves
+  const lockInMove = getLockedInMove(caster)
+  if (lockInMove) return lockInMove
+
+  // Default move logic: Get move with net highest power.
+  let bestMove = caster.movepool[0]
+  let bestMult = 0
+  damageMoves.forEach(move => {
+    const multUnderTest = getRatioPower(caster, target, field, move)
+    if (multUnderTest > bestMult) {
+      bestMove = move
+      bestMult = multUnderTest
+    }
+  })
+  if (bestMult === 0) {
+    // If all of a Pokémon's moves are not
+    // available, provide some sort of default.
+    return {...Movepool.Struggle}
+  }
+  return {...bestMove}
+}
+
+/** Uses the move with highest power regardless of accuracy. Never uses status moves. */
+const boldMoveSelection: MoveSelection = (caster, target, field) => {
+  const damageMoves = caster.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+
+  // Locked-in moves
+  const lockInMove = getLockedInMove(caster)
+  if (lockInMove) return lockInMove
+
+  // Default move logic: Get move with net highest power.
+  let bestMove = caster.movepool[0]
+  let bestMult = 0
+  damageMoves.forEach(move => {
+    const multUnderTest = getTotalPower(caster, target, field, move)
+    if (multUnderTest > bestMult) {
+      bestMove = move
+      bestMult = multUnderTest
+    }
+  })
+  if (bestMult === 0) {
+    // If all of a Pokémon's moves are not
+    // available, provide some sort of default.
+    return {...Movepool.Struggle}
+  }
+  return {...bestMove}
+}
+
 export const moveSelection: Record<Nature, MoveSelection> = {
-  Adamant: defaultMoveSelection,
   Hardy: defaultMoveSelection,
+  Adamant: adamantMoveSelection,
+  Bold: boldMoveSelection,
   Docile: defaultMoveSelection,
   Serious: defaultMoveSelection,
   Bashful: defaultMoveSelection,
