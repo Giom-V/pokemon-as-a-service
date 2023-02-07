@@ -400,7 +400,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Yungoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
   list.push(...addIf(P.Grubbin, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
   list.push(...addIf(P.Stufful, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
-  // list.push(...addIf(P.Bounsweet, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
+  list.push(...addIf(P.Bounsweet, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Wimpod, {gate: CATCH_CHARM_XY, weather: 'Fog', item: ['zbuginium']}, p))
   list.push(...addIf(P.Sandygast, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zghostium']}, p))
 
@@ -704,14 +704,14 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Rockruff, {gate: CATCH_CHARM_XY, item: ['zrockium']}, p))
   // TODO Oricorio
   // TODO Minior
-  // list.push(...addIf(P.Wishiwashi, {gate: CATCH_CHARM_XY, terrain: 'Bay', item: ['zwaterium']}, p))
+  list.push(...addIf(P.Wishiwashi, {gate: CATCH_CHARM_XY, terrain: 'Bay', item: ['zwaterium']}, p))
   list.push(...addIf(P.Mareanie, {gate: CATCH_CHARM_XY, item: ['zpoisonium']}, p))
   list.push(...addIf(P.Mudbray, {gate: CATCH_CHARM_XY, item: ['zgroundium']}, p))
   list.push(...addIf(P.Dewpider, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zwaterium']}, p))
   list.push(...addIf(P.Fomantis, {gate: CATCH_CHARM_XY, terrain: 'Grasslands', item: ['zgrassium']}, p))
-  // list.push(...addIf(P.Morelull, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zgrassium']}, p))
+  list.push(...addIf(P.Morelull, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zgrassium']}, p))
   // list.push(...addIf(P.Salandit, {gate: CATCH_CHARM_XY, terrain: 'Mountain', item: ['zfirium']}, p))
-  // list.push(...addIf(P.Steenee, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
+  list.push(...addIf(P.Steenee, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
   list.push(...addIf(P.Comfey, {gate: CATCH_CHARM_XY, terrain: 'Tropical', item: ['zfairium']}, p))
   list.push(...addIf(P.Cutiefly, {gate: CATCH_CHARM_XY, terrain: 'Gardens', item: ['zbuginium']}, p))
   list.push(...addIf(P.Oranguru, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zpsychicium']}, p))
@@ -944,12 +944,12 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Mudsdale, {gate: CATCH_CHARM_XY, item: ['zgroundium']}, p))
   list.push(...addIf(P.Araquanid, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zwaterium']}, p))
   list.push(...addIf(P.Lurantis, {gate: CATCH_CHARM_XY, terrain: 'Grasslands', item: ['zgrassium']}, p))
-  // list.push(...addIf(P.Shiinotic, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zgrassium']}, p))
+  list.push(...addIf(P.Shiinotic, {gate: CATCH_CHARM_XY, terrain: 'Rainforest', item: ['zgrassium']}, p))
   list.push(...addIf(P.Bewear, {gate: CATCH_CHARM_XY, item: ['zfightinium']}, p))
   list.push(...addIf(P.Ribombee, {gate: CATCH_CHARM_XY, terrain: 'Gardens', item: ['zbuginium']}, p))
   list.push(...addIf(P.Palossand, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zghostium']}, p))
   list.push(...addIf(P.Turtonator, {gate: CATCH_CHARM_XY, weather: 'Heat Wave', item: ['zfirium']}, p))
-  list.push(...addIf(P.Hakomo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
+  list.push(...addIf(P.Hakamo_o, {gate: CATCH_CHARM_XY, item: ['zdragonium']}, p))
 
 
   return {
@@ -1922,6 +1922,8 @@ const ENCOUNTERS_BEASTBALL = (user: Users.Doc, now: Date, location: Location, fo
   const list: BadgeId[] = []
   const nihilegoCondition = hasPokemonFuzzy(user, Pokemon(I.Nihilego))
   list.push(...addIf(P.Nihilego, {other: nihilegoCondition}, p))
+  const xurkitreeCondition = hasPokemonFuzzy(user, Pokemon(I.Xurkitree))
+  list.push(...addIf(P.Xurkitree, {other: xurkitreeCondition}, p))
 
   return {
     list,

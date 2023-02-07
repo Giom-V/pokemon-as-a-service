@@ -145,13 +145,13 @@ const fertilizerPokemon: FertilizerEncounters = {
     P.Staryu, P.Scyther, P.Pinsir, P.Murkrow, P.Skarmory, P.Wingull,
     P.Beldum, P.Drifloon, P.Emolga, P.Rufflet, P.Vullaby,
     P.Fletchling, P.Carbink, P.Klefki, P.Phantump, P.Pikipek,
-    /*P.Pyukumuku,*/
+    P.Crabrawler, /*P.Pyukumuku,*/
   ],
   curryfertilizer: [
-    P.Vulpix, P.Oddish, /* P.Stufful, P.Bounsweet, P.Wooloo, P.Yamper, */
-    P.Pikachu, P.Ralts, P.Munna, /* P.Milcery, */ P.Bronzor, /* P.Cutiefly, */
+    P.Vulpix, P.Oddish, P.Stufful, P.Bounsweet,/* P.Wooloo, P.Yamper, */
+    P.Pikachu, P.Ralts, P.Munna, /* P.Milcery, */ P.Bronzor, P.Cutiefly,
     P.Woobat, P.Pichu, P.Togepi, P.Wynaut, P.Budew, P.Munchlax, P.Cleffa,
-    /* P.Mudsale */ P.Machop, P.Tyrogue, P.Onix, P.Timburr, P.Meowth,
+    P.Mudbray, P.Machop, P.Tyrogue, P.Onix, P.Timburr, P.Meowth,
     P.Eevee, P.Growlithe, P.Riolu, P.Gothita, P.Farfetchd, P.Koffing,
     P.Ponyta, P.Mime_Jr, /* P.Falinks, P.Morpeko */
   ],
