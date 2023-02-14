@@ -759,7 +759,7 @@ export const Voyages = {
     label: 'Ultra Wormhole',
     description: 'You see a giant portal in front of you. What happens when you step through?',
     typePrimary: 'Bug', typeSecondary: ['Steel', 'Ghost'], scoreStat: 'attack',
-    buckets: [0, 199, 406, 606], // TODO
+    buckets: [0, 189, 385, 575], // TODO
     items: [
       ['strangesouvenir', 'pokebeans', ...SEEDS],
       ['strangesouvenir', 'pokebeans', ...NECTARS],
@@ -780,12 +780,12 @@ export const Voyages = {
     ],
     weatherPokemon: {
       Cloudy: [P.Rowlet],
-      'Diamond Dust': [/*P.Crawbrawler*/],
+      'Diamond Dust': [P.Crabrawler],
       Fog: [P.Grubbin],
       'Heat Wave': [P.Litten],
       Rain: [P.Popplio],
       Sandstorm: [P.Cubone],
-      Snow: [/*P.Crabrawler*/],
+      Snow: [P.Crabrawler],
       Sunny: [P.Exeggcute],
       Thunderstorm: [P.Pikachu],
       Windy: [P.Pikipek],
@@ -804,7 +804,7 @@ export const Voyages = {
       }]
     }
   }),
-  // Swamp/Marsh?
+  // Swamp/Marsh/Mudflats?
   // Desert/Rural area?
   // Plains?
   // Cityscape?
