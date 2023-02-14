@@ -86,6 +86,32 @@
   </ul>
 </collapsible-card>
 
+<collapsible-card *ngIf="abnormalBadges.length">
+  <span title>Your Pokémon with abnormal badge IDs</span>
+  <p>
+    This is usually the result of a bug at some point. These Pokémon may have
+    problems in some operations. While they are generally fine to keep, it
+    should be feasible to correct these on a case-by-case basis.
+  </p>
+  <table>
+    <tr>
+      <td colspan="2"><b>Affected Pokémon</b></td> 
+      <td><b>Original ID -> Canonical ID</b></td> 
+    </tr>
+    <tr *ngFor="let badge of abnormalBadges">
+      <td>
+        <sprite-pokemon badge="{{badge.toString()}}"></sprite-pokemon>
+      </td>
+      <td>
+        {{badge.toLabel()}}
+      </td>
+      <td>
+        {{badge.toOriginalString()}} -> {{badge.toString()}}
+      </td>
+    </tr>
+  </table>
+</collapsible-card>
+
 <dialog #tutorial>
   <h1>Welcome to the world of Pokémon!</h1>
   <p>

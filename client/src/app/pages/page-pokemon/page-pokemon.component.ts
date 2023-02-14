@@ -26,6 +26,7 @@ export class PagePokemonComponent implements OnDestroy {
   viewMap: boolean = false
   pokemon: [PokemonId, number][] = []
   locationBroken = false
+  abnormalBadges: Badge[] = []
   firebaseListener: any
 
   get isHome() {
@@ -54,9 +55,16 @@ export class PagePokemonComponent implements OnDestroy {
         this.locationBroken = user.location === undefined
         // For Map view
         this.pokemon = PokemonEntries(user.pokemon) as [PokemonId, number][]
+        this.abnormalBadges = []
+        for (const k of Object.keys(user.pokemon)) {
+          const b = new Badge(k)
+          if (b.isAbnormal) {
+            this.abnormalBadges.push(b)
+          }
+        }
         // Quick compute sum
         const sum = this.pokemon.map(([_, value]) => value).reduce((prev, curr) => prev + curr)
-        if (sum > 10_000 && localStorage['page-pokemon.viewMap'] !== 'false') {
+        if (sum > 5_000 && localStorage['page-pokemon.viewMap'] !== 'false') {
           // For people with a LOT of Pokemon, just don't bother inflating them
           this.viewMap = true
         }

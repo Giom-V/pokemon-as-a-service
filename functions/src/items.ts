@@ -95,7 +95,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
     const user = doc.data() as Users.Doc
     const {items, location} = user
 
-    if (!hasPokemon(user, targetBadge.toString())) {
+    if (!hasPokemon(user, targetBadge.toOriginalString())) {
       throw new functions.https.HttpsError('failed-precondition',
         `You do not have ${targetBadge.toString()} via ${data.target}`)
     }
@@ -305,7 +305,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
-    if (!hasPokemon(user, species.toString())) {
+    if (!hasPokemon(user, species.toOriginalString())) {
       throw new functions.https.HttpsError('failed-precondition',
         `User does not have Pokemon ${species.toString()}.`)
     }
@@ -371,7 +371,7 @@ export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Re
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
-    if (!hasPokemon(user, species.toString())) {
+    if (!hasPokemon(user, species.toOriginalString())) {
       throw new functions.https.HttpsError('failed-precondition',
         `User does not have Pokemon ${species}.`)
     }
@@ -419,7 +419,7 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
-    if (!hasPokemon(user, species.toString())) {
+    if (!hasPokemon(user, species.toOriginalString())) {
       throw new functions.https.HttpsError('failed-precondition',
         `User does not have Pokemon ${species.toString()}.`)
     }
