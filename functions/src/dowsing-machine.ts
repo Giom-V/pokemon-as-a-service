@@ -176,8 +176,10 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
       throw new functions.https.HttpsError('already-exists', 
         'There is a Pokémon nest here. The nest is now empty.');
     }
+    const DAY_S = 60 * 60 * 24
+    const WEEK_S = DAY_S * 7
     eggs.push({
-      laid: Date.now() / 1000, // Can't use timestamps in arrays?
+      hatch: Date.now() / 1000 + WEEK_S, // Can't use timestamps in arrays?
       species: egg
     });
     hiddenItemsFound.push(hiddenItem);

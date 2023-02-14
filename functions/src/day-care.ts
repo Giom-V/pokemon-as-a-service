@@ -438,12 +438,12 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
 
     // Create an egg
     const egg: EggDoc = {
-      hatch: new Date().getTime() / 1000 + WEEK_S,
+      hatch: Date.now() / 1000 + WEEK_S,
       species: eggSpecies
     }
     // choose one item for egg hatch time
     if (specials.hatchTime) {
-      egg.hatch = new Date().getTime() / 1000 + specials.hatchTime
+      egg.hatch = Date.now() / 1000 + specials.hatchTime
       specials.eggConsumed = true
       if (motherSpecials) {
         motherSpecials.eggConsumed = false
@@ -451,7 +451,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     }
     if (motherSpecials && motherSpecials.hatchTime) {
       if (!specials.hatchTime || motherSpecials.hatchTime < specials.hatchTime) {
-        egg.hatch = new Date().getTime() / 1000 + motherSpecials.hatchTime
+        egg.hatch = Date.now() / 1000 + motherSpecials.hatchTime
         motherSpecials.eggConsumed = true
         specials.eggConsumed = false
       }

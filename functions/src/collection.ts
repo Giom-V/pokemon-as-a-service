@@ -84,6 +84,7 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
 
       return {
         species: egg.species,
+        badge: badge.toString()
       }
     }
     throw new functions.https.HttpsError('failed-precondition', status);
