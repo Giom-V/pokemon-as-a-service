@@ -94,6 +94,11 @@ export const NECTARS: ItemId[] = [
   'pinknectar', 'yellownectar', 'rednectar', 'purplenectar',
 ]
 
+export const BOTTLECAPS: ItemId[] = [
+  'bottlecaphp', 'bottlecapatk', 'bottlecapdef', 'bottlecapspe',
+  'bottlecapspa', 'bottlecapspd',
+]
+
 export const TYPE_GEMS: ItemId[] = [
   'firegem', 'watergem', 'electricgem', 'icegem', 'fightinggem', 'dragongem',
   'darkgem', 'rockgem', 'grassgem', 'groundgem', 'normalgem', 'buggem',

@@ -800,6 +800,7 @@ function specialZCrystalQuest(species: BadgeId[], item: ItemId, steps = 14): Res
   const active = (() => {
     const activeZCrystals: ItemId[] = [
       'zaloraichium', 'zeevium', 'zpikanium',
+      'zdecidium', 'zprimarium', 'zincinium',
     ]
     return activeZCrystals.includes(item)
   })()
