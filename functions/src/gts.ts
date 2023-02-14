@@ -140,7 +140,7 @@ export const gts_query = functions.https.onCall(async (data, context) => {
     try {
       const noteworthy = (() => {
         if (tradeEvolutionsMap[badgeString]) {
-          if (tradeEvolutionsMap[badgeString].valid(data.heldItem as ItemId, data.lookingForId as BadgeId)) {
+          if (tradeEvolutionsMap[badgeString].valid(data.heldItem as ItemId, data.lookingForId)) {
             if (typeof tradeEvolutionsMap[badgeString].name2 === 'string') {
               return tradeEvolutionsMap[badgeString].name2
             } else {
@@ -328,7 +328,7 @@ export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, c
       const user = userRef.data() as Users.Doc
       console.debug(userId, lookingForId)
 
-      if (!hasPokemon(user, speciesId.toString())) {
+      if (!hasPokemon(user, speciesId.toOriginalString())) {
         throw new functions.https.HttpsError('invalid-argument',
           `[G-HPF] User ${user.ldap} does not have Pokémon ${speciesId.toSimple()}/${speciesId.toString()}`)
       }

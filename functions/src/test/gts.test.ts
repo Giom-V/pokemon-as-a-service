@@ -4,6 +4,7 @@ import { Users } from '../db-types'
 import {Pokemon } from '../../../shared/src/badge3'
 import { getAllPokemon } from '../../../shared/src/badge-inflate'
 import { Bulbasaur, Graveler, Ivysaur, Machoke, Poliwhirl } from '../../../shared/src/type-pokemon-ids'
+import * as P from '../../../shared/src/type-pokemon'
 
 test('Evolutions map', t => {
   const machokeEvolution = tradeEvolution('potw-067', undefined, 'potw-001')!
@@ -30,10 +31,10 @@ test('Evolutions map', t => {
   t.is('Huntail', clampearlEvolution.name2)
   t.true(clampearlEvolution.consumesItem)
 
-  const shelmetNoop = tradeEvolution('potw-616', 'raidpass', 'potw-616')!
+  const shelmetNoop = tradeEvolution(P.Shelmet, 'raidpass', P.Shelmet)!
   t.is(shelmetNoop, undefined)
 
-  const shelmetEvolution = tradeEvolution('potw-616', 'raidpass', 'potw-588')!
+  const shelmetEvolution = tradeEvolution(P.Shelmet, 'raidpass', P.Karrablast)!
   t.truthy(shelmetEvolution)
   t.is(617, shelmetEvolution.badgeId)
   t.is('Accelgor', shelmetEvolution.name2)

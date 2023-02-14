@@ -13,7 +13,7 @@ export interface TradeEvolution {
   name1: string,
   name2: string | ItemBasedFunction,
   consumesItem: boolean,
-  valid: (item: ItemId, otherSpecies: BadgeId) => boolean
+  valid: (item: ItemId, otherSpecies: PokemonId) => boolean
 }
 
 export interface TradeEvolutionMap {
@@ -188,14 +188,14 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     name1: 'Shelmet',
     name2: 'Accelgor',
     consumesItem: false,
-    valid: (_, other) => Badge.fromLegacy(other).toSimple() === P.Karrablast
+    valid: (_, other) => new Badge(other).toSimple() === P.Karrablast
   },
   [P.Karrablast]: {
     badge: P.Escavalier,
     name1: 'Karrablast',
     name2: 'Escavalier',
     consumesItem: false,
-    valid: (_, other) => Badge.fromLegacy(other).toSimple() === P.Shelmet
+    valid: (_, other) => new Badge(other).toSimple() === P.Shelmet
   },
   [P.Phantump]: {
     badge: P.Trevenant,
@@ -263,7 +263,7 @@ export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: Badg
   }
   const badge = Badge.fromLegacy(pkmn).toSimple()
   const details = tradeEvolutionsMap[badge]
-  if (details && details.valid(item, other)) {
+  if (details && details.valid(item, Badge.fromLegacy(other).toString())) {
     const badge = (() => {
       if (typeof details.badge === 'string') {
         return Badge.fromLegacy(details.badge)

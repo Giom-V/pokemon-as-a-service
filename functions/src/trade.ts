@@ -118,7 +118,7 @@ export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req,
         `No species ${offerPkmn}`)
     }
 
-    if (!hasPokemon(user, badge.toString())) {
+    if (!hasPokemon(user, badge.toOriginalString())) {
       throw new functions.https.HttpsError('failed-precondition',
         `[T-HPF] You do not have species ${badge.toSimple()}/${badge.toString()}`)
     }
