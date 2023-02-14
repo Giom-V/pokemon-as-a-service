@@ -9,7 +9,7 @@ import { getLocation } from './location'
 import { SHINY_CHARM } from '../../shared/src/quests'
 import {  inflate } from '../../shared/src/badge-inflate'
 import { shinyRate } from './game-config'
-import { addPokemon, awardItem, hasPokemon, hasPokemonFuzzy } from './users.utils'
+import { addPokemon, awardItem, hasPokemon } from './users.utils'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types'
 import { Badge } from '../../shared/src/badge3'
 import { ItemId, PokeballId } from '../../shared/src/items-list'
@@ -558,7 +558,7 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
   for (const voyage of voyagesToComplete.docs) {
     await runVoyage(voyage.id)
   }
-  console.log(`Finished running ${voyagesToComplete.docs.length} voyages`)
+  console.log(`Finished running ${voyagesToComplete.docs.length} started voyages`)
 
   // Expire unstarted voyages after some point
   // If a raid has been sitting for over a week, auto-run
@@ -567,11 +567,11 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
     .where('created', '<', expireMin)
     .where('state', '==', 0) /* Created */
     .get<Doc>()
-  console.log(`Found ${voyagesToExpire.docs.length} voyages to complete`)
+  console.log(`Found ${voyagesToExpire.docs.length} voyages to expire complete`)
   for (const voyage of voyagesToExpire.docs) {
     await runVoyage(voyage.id)
   }
-  console.log(`Finished running ${voyagesToExpire.docs.length} voyages`)
+  console.log(`Finished running ${voyagesToExpire.docs.length} expired voyages`)
 
   // Clear out any public voyages that shouldn't be here anymore
   const publicRef = db.collection('voyages').doc('_public')
@@ -581,8 +581,10 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
   for (const voyageId of Object.keys(entries)) {
     const publicVoyageDoc = await db.collection('voyages').doc(voyageId).get<Doc>()
     const publicVoyage = publicVoyageDoc.data()
+    console.log(`Check public voyage ${voyageId}: ${publicVoyage.state}`)
     if (publicVoyage.state !== 0) {
       // Not 'Created'
+      console.log(`Remove public voyage ${voyageId}`)
       await publicRef.update({
         [`entries.${voyageId}`]: FieldValue.delete(),
       })

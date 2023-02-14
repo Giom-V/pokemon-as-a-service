@@ -126,11 +126,13 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
         }
         return new B3.Badge(badge)
       })()
+      const bostr = badge3.toOriginalString()
       const bstr = badge3.toString()
       const bleg = badge3.toLegacyString()
-      const checkArr: PokemonId[] = Array(count).fill(bstr)
+      // Look up OriginalString, convert to String
+      const checkArr: PokemonId[] = Array(count).fill(bostr)
       if (!hasPokemon(user, checkArr)) {
-        notices.push(`User does not have ${count} ${bstr}/${bleg}`)
+        notices.push(`User does not have ${count} ${bostr}/${bleg}`)
         continue;
       }
       if (get(bleg) === undefined) {

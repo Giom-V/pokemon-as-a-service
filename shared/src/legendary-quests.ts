@@ -278,7 +278,7 @@ export const Squirtbottle: LegendaryQuest = {
 
 export const BerryPouch: LegendaryQuest = {
   hints: [{
-    completed: (r) => r.hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4'), // Squirtbottle quest
+    completed: (r) => r.hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4') || (r.items.squirtbottle ?? 0) > 0, // Squirtbottle quest
     msg: 'You will need something to water with'
   }, {
     completed: requirePotw(P.Bulbasaur),

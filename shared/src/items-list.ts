@@ -3060,7 +3060,7 @@ const ITEMS_MATERIALS = {
   tmm_sneasel: PokemonMaterial('Sneasel', 'Claw'),
   teddiursaclaw: PokemonMaterial('Teddiursa', 'Claw'),
   tmm_phanpy: PokemonMaterial('Phanpy', 'Nail'),
-  tmm_slakoth: PokemonMaterial('slakoth', 'Fur'),
+  tmm_slakoth: PokemonMaterial('Slakoth', 'Fur'),
   azurillfur: PokemonMaterial('Azurill', 'Fur'),
   tmm_meditite: PokemonMaterial('Meditite', 'Sweat'),
   tmm_makuhita: PokemonMaterial('Makuhita', 'Sweat'),
