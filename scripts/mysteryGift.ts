@@ -1,5 +1,5 @@
 // node mysteryGift.js [dry]
-const species = 234
+const species = 235
 ///
 const admin = require('firebase-admin');
 import {Badge, Pokemon} from '../shared/src/badge3'
@@ -13,7 +13,7 @@ if (isDryRun) {
 }
 
 admin.initializeApp({
-  credential: admin.credential.cert(require('./service-key.json'))
+  credential: admin.credential.cert(require('../service-key.json'))
 });
 
 const db = admin.firestore();
