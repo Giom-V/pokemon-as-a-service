@@ -1,4 +1,7 @@
-<img src="{{src}}" (click)="open()" class="{{classList}}" *ngIf="!gated"
+<!-- <img src="{{src}}" class="unfound" *ngIf="!gated && !loaded" alt="Medal loading..." /> -->
+<mat-spinner *ngIf="!loaded" diameter="40"></mat-spinner>
+
+<img src="{{src}}" (click)="open()" class="{{classList}}" *ngIf="!gated && loaded"
     alt="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
     title="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
   />

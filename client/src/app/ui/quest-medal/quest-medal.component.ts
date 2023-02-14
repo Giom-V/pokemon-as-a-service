@@ -36,6 +36,7 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
   counter?: number
   nextStage?: SubMedal
   gated: boolean = false
+  loaded = false
   firebaseListener?: any
 
   subquest?: SubLQuest
@@ -52,13 +53,17 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
       if (user) {
         this.user = user
         if (this.medal) {
-          setTimeout(() => {
-            this.updateCurrentStage()
-          }, 17)
+          this.src = quest(this.medal.badge)
+          setTimeout(async () => {
+            await this.updateCurrentStage()
+            this.loaded = true
+          }, 1000)
         } else {
-          setTimeout(() => {
-            this.updateQuest()
-          }, 17)
+          this.src = quest(this.quest.badge)
+          setTimeout(async () => {
+            await this.updateQuest()
+            this.loaded = true
+          }, 1000)
         }
       }
     })
