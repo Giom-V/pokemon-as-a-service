@@ -70,13 +70,18 @@ export const Souvenirs: Record<SouvenirContainerId, Souvenir> = {
       }
       return randomItem(['rednectar', 'yellownectar', 'pinknectar', 'purplenectar']) // All nectar
     },
-    quantity: () => 1,
+    quantity: () => {
+      const p = Math.random()
+      if (p < 0.1) return 3
+      if (p < 0.3) return 2
+      return 1
+    },
   },
   itemfinder: {
     item: () => {
       const p = Math.random()
       if (p < 0.03) return 'strangesouvenir' // 3%
-      // if (p < 0.06) return 'gimmighoulcoin' // 3%
+      if (p < 0.06) return 'gimmighoulcoin' // 3%
       if (p < 0.11) return 'bottlecapgold' // 5%
       if (p < 0.25) return 'bottlecaphp' // 14%
       if (p < 0.4) return 'bottlecapatk' // 15%

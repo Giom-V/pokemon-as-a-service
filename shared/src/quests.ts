@@ -306,7 +306,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Pokémon may call for help when they feel trapped. Can you catch those helper Pokémon as well?'],
   quest: L.AdrenalineOrb,
   item: 'adrenalineorb',
-}, /*{
+}, {
   docId: FORAGEBAG,
   badge: 'potw-item-foragebag',
   title: 'Nectar Collector',
@@ -314,7 +314,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['All around the world are colorful flowers. Closer inspection may reveal something even more.'],
   quest: L.ForageBag,
   item: 'foragebag',
-}, {
+}, /*{
   docId: ITEMFINDER,
   badge: 'potw-item-itemfinder',
   title: 'Scanning for buried treasure',
@@ -925,7 +925,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something alien came out of the Ultra Wormhole!'],
   encounter: P.Nihilego,
   recyclable: false,
-}, /*{
+}, {
   docId: L.BUZZWOLE,
   quest: L.Buzzwole,
   badge: 'buzzwole',
@@ -943,7 +943,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something elegant came out of the Ultra Wormhole!'],
   encounter: P.Pheromosa,
   recyclable: true,
-}, */{
+}, {
   docId: L.XURKITREE,
   quest: L.Xurkitree,
   badge: 'xurkitree',
@@ -1071,8 +1071,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyMew2',
   badge: 'potw-151-shiny',
   boss: Potw(P.Mew, {shiny: true, var: 2}),
