@@ -13,7 +13,7 @@ import { TeamsBadge } from './badge2'
  */
 export type Nature = 'Adamant' | 'Neutral'
   | 'Hardy' /*| 'Lonely' | 'Brave' | 'Naughty' */| 'Bold' | 'Docile' /*| 'Relaxed'
-  | 'Impish' | 'Lax' | 'Timid' | 'Hasty' */| 'Serious' /*| 'Jolly' | 'Naive'
+  | 'Impish' | 'Lax' */| 'Timid' /*| 'Hasty' */| 'Serious' /*| 'Jolly' | 'Naive'
   | 'Modest' | 'Mild' | 'Quiet' */| 'Bashful' /*| 'Rash' | 'Calm' | 'Gentle'
   | 'Sassy' | 'Careful' */| 'Quirky'
 
@@ -401,11 +401,12 @@ export class Badge {
    */
   get size() {
     // Come up with a deterministic way* to get size
-    // ID & PokeBall & gender & shiny & Location
+    // PokeBall & gender & shiny & Location
     if (!this.personality.debug) return undefined
     const {number1, number2, number4} = this.personality.debug
-    if (number4 === 0) return undefined
-    const sizeModifier = (this.id + (number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
+    // No Mountain View Pokemon can be xx[s|l] as its default
+    if (number4 === 0 || number4 === 132) return undefined
+    const sizeModifier = ((number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
     if (sizeModifier === 62) {
       return 'xxs'
     }
@@ -413,6 +414,11 @@ export class Badge {
       return 'xxl'
     }
     return undefined
+  }
+
+  /** Identifies whether a badge is abnormal and is automatically corrected in constructor. */
+  get isAbnormal() {
+    return this.original !== this.toString()
   }
 
   /**
