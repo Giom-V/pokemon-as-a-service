@@ -13,6 +13,7 @@ export const statAdjustment: Record<Nature, {buff?: Stat, nerf?: Stat}> = {
   Hardy: {},
   Adamant: { buff: 'attack', nerf: 'spAttack' },
   Bold: { buff: 'defense', nerf: 'attack' },
+  Timid: { buff: 'speed', nerf: 'attack' },
   Docile: {},
   Serious: {},
   Bashful: {},
@@ -42,6 +43,7 @@ export const targetSelection: Record<Nature, TargetSelection> = {
   Hardy: (_, __, t) => t[0],
   Adamant: (self, __, t) => t.sort((a, b) => sortByTypeMatchup(self, a, b))[0],
   Bold: (_, __, t) => t.sort((a, b) => b.currentHp - a.currentHp)[0],
+  Timid: (_, __, t) => t.sort((a, b) => a.defense - b.defense)[0],
   Docile: (_, __, t) => t[0],
   Serious: (_, __, t) => t[0],
   Bashful: (_, __, t) => t[0],
@@ -251,6 +253,26 @@ const getRatioPower = (caster, target, field, move) => {
 }
 
 /**
+ * Calculate the Timid-optimized power of a given move.
+ */
+const getTimidPower = (caster, target, field, move) => {
+  const moveType = (() => {
+    if (move.onGetType) return move.onGetType(caster, field, move)
+    return move.type
+  })()
+  const {mult} = typeMultiplier(target, moveType)
+  let stabMult = 1
+  if (moveType === caster.type1 || moveType === caster.type2) {
+    stabMult = 1.5
+  }
+  const accuracy = Math.min(move.accuracy, 1.01)
+  const power = Math.min(move.power, 5)
+  const targetMult = move.aoe === 'Single Opponent' ? 2 : 1
+  return mult * power * accuracy * stabMult * targetMult
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+}
+
+/**
  * The move selection function that runs by default.
  * @param caster Caster using the move
  * @param target Target receiving the move
@@ -380,10 +402,61 @@ const boldMoveSelection: MoveSelection = (caster, target, field) => {
   return {...bestMove}
 }
 
+/** Uses status first turn. Status every other turn when in danger. Recovery when allies in danger. Higher accuracy, single opponent. */
+const timidMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
+  const damageMoves = caster.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+  const secondaryMoves = caster.movepool
+      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+  const hasSupportMoves = secondaryMoves.length > 0
+  const healingMoves = secondaryMoves.filter(x => x.recovery)
+  const isInDanger = caster.currentHp / caster.totalHp < 0.33
+
+  // Secondary move logic
+  if (hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+  if (hasSupportMoves && turnCount % 2 === 0 && inTurnCount === 0 && isInDanger) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+  // TODO: Add allies into MoveSelection param
+  if (hasSupportMoves && turnCount === 2 && inTurnCount === 0) {
+    if (healingMoves.length) {
+      return randomItem(healingMoves)
+    }
+  }
+
+  // Locked-in moves
+  const lockInMove = getLockedInMove(caster)
+  if (lockInMove) return lockInMove
+
+  // Default move logic: Get move with net highest power.
+  let bestMove = caster.movepool[0]
+  let bestMult = 0
+  damageMoves.forEach(move => {
+    const multUnderTest = getTimidPower(caster, target, field, move)
+    if (multUnderTest > bestMult) {
+      bestMove = move
+      bestMult = multUnderTest
+    }
+  })
+  if (bestMult === 0) {
+    // If all of a Pokémon's moves are not
+    // available, provide some sort of default.
+    return {...Movepool.Struggle}
+  }
+  return {...bestMove}
+}
+
 export const moveSelection: Record<Nature, MoveSelection> = {
   Hardy: defaultMoveSelection,
   Adamant: adamantMoveSelection,
   Bold: boldMoveSelection,
+  Timid: timidMoveSelection,
   Docile: defaultMoveSelection,
   Serious: defaultMoveSelection,
   Bashful: defaultMoveSelection,
