@@ -117,7 +117,6 @@ export function attack(params: AttackParams): Log {
   // Apply effects before attack occurs
   // Items
   const casterItem = caster.heldItem
-  const targetItem = target.heldItem
 
   const casterAbility = caster.ability
   const targetAbility = target.ability
@@ -216,8 +215,8 @@ export function attack(params: AttackParams): Log {
     move.accuracy = originalAccuracy
     moveInput.target = target
 
-    if (targetItem && !target.heldItemConsumed && !field.magicRoom) {
-      log.push(targetItem.onTargetMove?.(caster, target, move, target.heldItemConsumed))
+    if (target.heldItem && !target.heldItemConsumed && !field.magicRoom) {
+      log.push(target.heldItem.onTargetMove?.(caster, target, move, target.heldItemConsumed))
     }
 
     if (target.status) {
@@ -390,8 +389,19 @@ export function attack(params: AttackParams): Log {
       if (field.terrain) {
         log.push(field.terrain.onAfterCasterMove?.(caster, target, move))
       }
-      if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove && !field.magicRoom) {
-        log.push(targetItem.onAfterTargetMove(moveInput, target.heldItemConsumed, adjustedDmg))
+      if (target.heldItem && !target.heldItemConsumed && target.heldItem.onAfterTargetMove && !field.magicRoom) {
+        const tiInput: MoveInput = {
+          caster: moveInput.target,
+          casters: moveInput.targets,
+          field: moveInput.field,
+          move: moveInput.move,
+          prefix: moveInput.targetPrefix,
+          target: moveInput.caster,
+          targets: moveInput.casters,
+          targetPrefix: moveInput.prefix,
+          damage: moveInput.damage,
+        }
+        log.push(target.heldItem.onAfterTargetMove(tiInput, target.heldItemConsumed, adjustedDmg))
       }
       if (target.conditions) {
         target.conditions.forEach(condition => {

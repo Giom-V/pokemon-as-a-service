@@ -417,15 +417,15 @@ export const Inventory: Inventory = {
     onAfterTargetMove: ({caster, target, move}) => {
       const log = new Log()
       if (move.attackKey === 'spAttack') {
-        log.add(`${target.species}'s Rowap Berry activated`)
-        log.add(`${caster.species} took damage`)
+        log.add(`${caster.species}'s Rowap Berry activated`)
+        log.add(`${target.species} took damage`)
         if (getCondition(caster, 'Raid')) {
-          log.push(logDamage(caster, caster.totalHp/32, true))
+          log.push(logDamage(target, caster.totalHp/32, true))
         } else {
-          log.push(logDamage(caster, caster.totalHp/8, true))
+          log.push(logDamage(target, caster.totalHp/8, true))
         }
-        target.heldItemConsumed = true
-        target.heldItemTotallyConsumed = true
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
       }
       return log
     },
@@ -501,6 +501,7 @@ export const Inventory: Inventory = {
   oran: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, 10)
       log.add(`${caster.species} ate an Oran Berry. It recovered some health.`)
@@ -512,6 +513,7 @@ export const Inventory: Inventory = {
   aspear: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       if (caster.status && caster.status.name === 'Frozen') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
@@ -525,6 +527,7 @@ export const Inventory: Inventory = {
   rawst: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       if (caster.status && caster.status.name === 'Burn') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
@@ -539,6 +542,7 @@ export const Inventory: Inventory = {
   chesto: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       if (caster.status && caster.status.name === 'Asleep') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
@@ -555,6 +559,7 @@ export const Inventory: Inventory = {
   cheri: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       if (caster.status && caster.status.name === 'Paralyzed') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
@@ -569,6 +574,7 @@ export const Inventory: Inventory = {
   pecha: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       if (caster.status && caster.status.name === 'Poison') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
@@ -583,6 +589,7 @@ export const Inventory: Inventory = {
   persim: {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       const confusion = getCondition(caster, 'Confusion')
       if (confusion) {
         caster.heldItemConsumed = true
@@ -598,6 +605,7 @@ export const Inventory: Inventory = {
     onAfterTargetMove: ({caster}) => {
       if (caster.currentHp <= 0) return new Log()
       if (caster.currentHp / caster.totalHp > 0.5) return new Log()
+      if (caster.heldItemConsumed) return new Log()
       const log = logHeal(caster, caster.totalHp / 4)
       log.add(`${caster.species} ate a Sitrus Berry. It recovered some health.`)
       caster.heldItemConsumed = true
@@ -622,7 +630,7 @@ export const Inventory: Inventory = {
   amuletcoin: {
     onAfterCasterMove: (inp) => {
       // There's no access to field at start of match.
-      inp.field[inp.prefix].goldCoins = true
+      inp.field.sides[inp.prefix].goldCoins = true
       return new Log()
     },
   },
@@ -1058,13 +1066,13 @@ export const Inventory: Inventory = {
       return new Log()
         .push(APPLY_TEMP_STATUS(caster, ConditionMap.Float))
     },
-    onAfterTargetMove: ({target}) => {
-      if (target.heldItemConsumed) return new Log()
-      removeCondition(target, 'Float')
-      target.heldItemConsumed = true
-      target.heldItemTotallyConsumed = true
+    onAfterTargetMove: ({caster}) => {
+      if (caster.heldItemConsumed) return new Log()
+      removeCondition(caster, 'Float')
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
       return new Log()
-        .add(`${target.species}'s balloon popped!`)
+        .add(`${caster.species}'s balloon popped!`)
     },
   },
   floatstone: {
@@ -1319,15 +1327,15 @@ export const Inventory: Inventory = {
   },
   weaknesspolicy: {
     onAfterTargetMove: (inp: MoveInput, consumed: boolean) => {
-      const {target, move} = inp
-      const typeEffective = typeMultiplier(target, move.type)
+      const {caster, move} = inp
+      const typeEffective = typeMultiplier(caster, move.type)
       const log = new Log()
       if (typeEffective.mult > 1 && !consumed) {
-        log.add(`${target.species}'s Weakness Policy is filing a claim!`)
-        log.push(BUFF_STAT(target, inp, 'attack', 2))
-        log.push(BUFF_STAT(target, inp, 'spAttack', 2))
-        target.heldItemConsumed = true
-        target.heldItemTotallyConsumed = true
+        log.add(`${caster.species}'s Weakness Policy is filing a claim!`)
+        log.push(BUFF_STAT(caster, inp, 'attack', 2))
+        log.push(BUFF_STAT(caster, inp, 'spAttack', 2))
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
       }
       return log
     },
@@ -1342,10 +1350,10 @@ export const Inventory: Inventory = {
     onAfterTargetMove: (inp) => {
       if (inp.caster.heldItemConsumed) return new Log()
       if (inp.move.type === 'Water') {
-        const log = BUFF_STAT(inp.target, inp, 'spDefense', 1)
+        const log = BUFF_STAT(inp.caster, inp, 'spDefense', 1)
         log.add('The luminous moss liked the water.')
-        inp.target.heldItemConsumed = true
-        inp.target.heldItemTotallyConsumed = true
+        inp.caster.heldItemConsumed = true
+        inp.caster.heldItemTotallyConsumed = true
         return log
       }
       return new Log()
@@ -1355,10 +1363,10 @@ export const Inventory: Inventory = {
     onAfterTargetMove: (inp) => {
       if (inp.caster.heldItemConsumed) return new Log()
       if (inp.move.type === 'Ice') {
-        const log = BUFF_STAT(inp.target, inp, 'attack', 1)
+        const log = BUFF_STAT(inp.caster, inp, 'attack', 1)
         log.add('The snowball liked the ice.')
-        inp.target.heldItemConsumed = true
-        inp.target.heldItemTotallyConsumed = true
+        inp.caster.heldItemConsumed = true
+        inp.caster.heldItemTotallyConsumed = true
         return log
       }
       return new Log()

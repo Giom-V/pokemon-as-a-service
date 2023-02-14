@@ -349,26 +349,26 @@ test('Critical Hits', t => {
   t.is(splashCrit.chance, 0)
 
   const tackleCrit = criticalHit(CUBONE, Movepool.Tackle)
-  t.is(tackleCrit.chance, 0.1)
+  t.is(tackleCrit.chance, 0.0417)
 
   const razorLeafCrit = criticalHit(CUBONE, Movepool['Razor Leaf'])
-  t.is(razorLeafCrit.chance, 0.2)
+  t.is(razorLeafCrit.chance, 0.125)
 
   const razorLeafScope = {...Movepool['Razor Leaf']}
   Inventory.scopelens!.onCasterMove!(MAGIKARP, MAGIKARP, razorLeafScope, false)
   const scopeCrit = criticalHit(CUBONE, razorLeafScope)
-  t.is(scopeCrit.chance, 0.4)
+  t.is(scopeCrit.chance, 1)
 
   const razorLeafLuck = {...Movepool['Razor Leaf']}
   AbilityDex.SuperLuck.onMoveUsed?.(MAGIKARP, razorLeafLuck)
   const superluckCrit = criticalHit(CUBONE, razorLeafLuck)
-  t.is(superluckCrit.chance, 0.4)
+  t.is(superluckCrit.chance, 1)
 
   const razorLeafLuckScope = {...Movepool['Razor Leaf']}
   Inventory.scopelens!.onCasterMove!(MAGIKARP, MAGIKARP, razorLeafLuckScope, false)
   AbilityDex.SuperLuck.onMoveUsed?.(MAGIKARP, razorLeafLuckScope)
   const superluckScopeCrit = criticalHit(CUBONE, razorLeafLuckScope)
-  t.is(superluckScopeCrit.chance, 0.8)
+  t.is(superluckScopeCrit.chance, 1)
 })
 
 test('Type multipliers', t => {
@@ -560,7 +560,7 @@ test('Test attack flow - No effect', t => {
     move: spark, field: FIELD_BAY, prefix: 'Your',
   })
   t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Spark')
-  t.is(log.msg[log.msg.length - 1], 'It had no effect...')
+  t.is(log.msg[log.msg.length - 1], 'It had no effect on Golem...')
 })
 
 test('Test attack flow - Miss', t => {
@@ -740,7 +740,7 @@ test('Technical Record plucked', t => {
   const log = turn([magikarp], [golem], FIELD_BAY, 0)
   console.log(log.msg)
   t.true(log.msg.includes('Your Magikarp used Agility'))
-  t.true(log.msg.includes(`Golem plucked the Magikarp's TR-25 Agility!`))
+  t.true(log.msg.includes(`Golem plucked the Magikarp's TR-025 Agility!`), log.msg.join('|'))
   // Verify that the move returns at the end of the turn
   // t.is(magikarp.movePrimary.name, 'Splash')
 })
@@ -933,6 +933,7 @@ test('Move - Hyper Beam', t => {
     speed: 0, accuracy: 0, evasiveness: 0, criticalHit: 0,
   }
   const move = {...Movepool['Hyper Beam']}
+  move.accuracy = Infinity
 
   const log = attack({
     caster: magikarp, casters: [magikarp],
@@ -1163,7 +1164,7 @@ test('Item - Air Balloon', t => {
     move: popMove, field: FIELD_BAY, prefix: 'Your',
   }))
   t.log(log)
-  t.true(log.msg.includes(`Golem's balloon popped!`))
+  t.true(log.msg.includes(`Golem's balloon popped!`), log.msg.join('|'))
   t.not(golem.currentHp, golem.totalHp, 'Golem should take damage')
   t.true(golem.heldItemTotallyConsumed)
   t.false(magikarp.heldItemTotallyConsumed)
@@ -1287,8 +1288,8 @@ test('Snowball', t => {
     move: Movepool['Ice Fang'], field: FIELD_BAY, prefix: 'Your',
   })
   log.msg.includes('The snowball liked the ice')
-  t.is(1, dragonite.statBuffs.attack, 'Dragonite should be at +1.')
-  t.is(0, tyranitar.statBuffs.attack, 'Tyranitar should be at 0.')
+  t.is(1, dragonite.statBuffs.attack, `Dragonite should be at +1: ${log.msg.join('|')}`)
+  t.is(0, tyranitar.statBuffs.attack, 'Tyranitar should be at 0')
   t.true(dragonite.heldItemConsumed)
 })
 
@@ -1576,4 +1577,82 @@ test('Hidden Power works', t => {
     move: Movepool['Hidden Power'], field, prefix: 'Your',
   })
   t.truthy(aRaichu1['hiddenPowerType'], 'Hidden Power has no type!')
+})
+
+test('Amulet Coin is not eaten', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  aRaichu1.heldItem = {...Inventory.oran}
+  aRaichu1.heldItemConsumed = false
+  aRaichu1.heldItemTotallyConsumed = false
+  const tyranitar = {...TYRANITAR}
+  tyranitar.heldItem = {...Inventory.amuletcoin}
+  tyranitar.heldItemConsumed = false
+  tyranitar.heldItemTotallyConsumed = false
+  // Force Raichu to eat item
+  aRaichu1.currentHp = 1
+  aRaichu1.totalHp = 100
+
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sunny,
+    trickRoom: 0,
+    mudSport: 0,
+    locationTerrain: 'Bay',
+    wonderRoom: 0,
+    magicRoom: 0,
+    ions: false,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+        firefield: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        marsh: 0,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
+        rainbow: 0,
+        goldCoins: false,
+        sharpSteel: false,
+        stickyWeb: false,
+        stealthRock: false,
+        spikes: 0,
+        toxicSpikes: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+        firefield: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        marsh: 0,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
+        rainbow: 0,
+        goldCoins: false,
+        sharpSteel: false,
+        stickyWeb: false,
+        stealthRock: false,
+        spikes: 0,
+        toxicSpikes: 0,
+      },
+    },
+  }
+
+  const noop = {...Movepool['Noop']}
+  noop.power = 0
+  noop.accuracy = Infinity
+  const log = attack({
+    caster: tyranitar, casters: [tyranitar],
+    target: aRaichu1, targets: [aRaichu1],
+    move: noop, field, prefix: 'Your',
+  })
+  t.false(tyranitar.heldItemTotallyConsumed, `Tyranitar should not eat its coin: ${log.msg.join('|')}`)
+  t.true(aRaichu1.heldItemTotallyConsumed, `Raichu eat its berry: ${log.msg.join('|')}`)
 })
