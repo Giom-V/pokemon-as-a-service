@@ -41,8 +41,8 @@ td.notification-msg p.timestamp {
   opacity: 0.75;
 }
 
-td.notification-close {
-  /* float: right; */
+td.notification-close button, td.notification-close mat-icon {
+  color: var(--app-text-color);
 }
 
 small {
