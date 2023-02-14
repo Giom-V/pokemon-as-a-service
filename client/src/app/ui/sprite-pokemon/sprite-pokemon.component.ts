@@ -157,7 +157,7 @@ export class SpritePokemonComponent implements OnChanges {
       if (this.held.endsWith('y')) return '-megay'
       return '-mega'
     }
-    if (['redorb', 'blueorb'].includes(this.held)) {
+    if (['redorb', 'blueorb', 'tm-Dragon Ascent'].includes(this.held)) {
       return '-mega'
     }
     return false
