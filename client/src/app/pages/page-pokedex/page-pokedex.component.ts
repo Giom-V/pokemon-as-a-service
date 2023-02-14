@@ -199,6 +199,24 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           const items = Object.keys(this.userItems) as ItemId[]
           for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
             const id = parseInt(badgeId.substring(5))
+            if (id === 382) {
+              const badge = Pokemon(id)
+              const registered = items.includes('blueorb')
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+              continue
+            }
+            if (id === 383) {
+              const badge = Pokemon(id)
+              const registered = items.includes('redorb')
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+              continue
+            }
+            if (id === 384) {
+              const badge = Pokemon(id)
+              const registered = items.includes('tm-Dragon Ascent')
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+              continue
+            }
             // Any megastone will do
             if (pokemon.mega) {
               const megastone = `${pokemon.species.toLowerCase()}ite` as ItemId

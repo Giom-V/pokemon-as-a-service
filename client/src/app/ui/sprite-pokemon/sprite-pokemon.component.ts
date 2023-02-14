@@ -127,7 +127,7 @@ export class SpritePokemonComponent implements OnChanges {
       this.var = pkmnBadge.personality.variant
       this.classes = (() => {
         const clist = []
-        if (this.var) {
+        if (this.var !== undefined) {
           clist.push(`var${this.var}`)
         }
         if (pkmnBadge.personality.shiny) {
@@ -155,6 +155,9 @@ export class SpritePokemonComponent implements OnChanges {
       // This is for sprite rendering only, not having any backend effect
       if (this.held.endsWith('x')) return '-megax'
       if (this.held.endsWith('y')) return '-megay'
+      return '-mega'
+    }
+    if (['redorb', 'blueorb'].includes(this.held)) {
       return '-mega'
     }
     return false
