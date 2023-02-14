@@ -26,6 +26,7 @@ export const admin_forbes_cron = admins.admin_forbes_cron
 // Modifies to `hiddenItemsFound`
 export const admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
 export const about_info = admins.about_info
+export const admin_notify_cron = admins.admin_notify_cron
 
 const battleFrontier = require('./battle-frontier')
 exports.battle_box = battleFrontier.battle_box

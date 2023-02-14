@@ -20,6 +20,7 @@ import { regions } from '../../shared/src/pokedex';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 import tp from '../../shared/src/top-pokemon'
 import { sendNotification } from './notifications';
+import { isBerryHarvestable, parsePlot } from '../../shared/src/farming';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -741,3 +742,103 @@ export async function forEveryUser(callback: IterativeCallback | any[], altCallb
     }
   }
 }
+
+// Run every Wednesday
+const adminNotifyCron = {
+  timeoutSeconds: 540,
+  memory: '1GB'
+} as RuntimeOptions
+// Fifteen past every hour
+export const admin_notify_cron = functions.runWith(adminNotifyCron).pubsub.schedule('15 */1 * * *').onRun(async () => {
+  // Notify when berries are ready
+  await forEveryUser(['berryPlots', '>', 0], async (_, ref) => {
+    try {
+      await db.runTransaction(async t => {
+        const doc = await t.get<Users.Doc>(ref)
+        const user = doc.data()
+        // Only send an explicit notification if not already
+        // This means a notification might be outdated by the time the user
+        // takes action on it.
+        // Right now, as `sendNotification` does both in-app and FCM
+        // notifications, we cannot update a notification.
+        if (!user.berryPlanted) return
+        const hasFarmNotification = user.notifications?.find(n => n.link === '/base/farm')
+        if (hasFarmNotification) return
+        let plotsReady = 0
+        let firstBerry
+        user.berryPlanted?.forEach(bp => {
+          const parsedPlot = parsePlot(bp)
+          if (!parsedPlot) return
+          if (!firstBerry) {
+            firstBerry = parsedPlot.item
+          }
+          if (isBerryHarvestable(parsedPlot.item, parsedPlot.harvest, parsedPlot.fertilizer)) {
+            plotsReady++
+          }
+        })
+        sendNotification(user, {
+          category: 'ITEM_DISPENSE',
+          title: `There are ${plotsReady} berry plots ready to harvest`,
+          body: 'Visit your Berry Farm and see what you have collected.',
+          link: '/base/farm',
+          icon: `images/sprites/berries/${firstBerry}.png`,
+        })
+        t.update<Users.Doc>(ref, {
+          notifications: user.notifications,
+        })
+      })
+    } catch (e) {
+      console.error(`Cannot read user ${_.ldap}: ${e}`)
+    }
+  })
+
+  // Notify when eggs are ready
+  // Cannot query whether there are eggs actively laid
+  // (see https://stackoverflow.com/questions/55287819/query-firebase-for-documents-that-contain-an-array-of-length-0)
+  // but we can limit to at least anyone who has ever had an egg.
+  await forEveryUser(['eggsLaid', '>', 0], async (_, ref) => {
+    try {
+      await db.runTransaction(async t => {
+        const doc = await t.get<Users.Doc>(ref)
+        const user = doc.data()
+        if (!user.eggs || user.eggs.length === 0) return
+        // Only send an explicit notification if not already
+        // This means a notification might be outdated by the time the user
+        // takes action on it.
+        // Right now, as `sendNotification` does both in-app and FCM
+        // notifications, we cannot update a notification.
+        const hasEggNotification = user.notifications?.find(n => n.link === '/pokemon/eggs')
+        if (hasEggNotification) return
+        const countHatching = user.eggs.filter(egg => {
+          // Don't support `egg.laid`
+          if (egg.hatch) {
+            return Math.floor((Date.now()/1000)) > egg.hatch
+          }
+          return false
+        }).length
+        if (countHatching === 0) return
+        const eggTitle = (() => {
+          if (countHatching === 1) {
+            return `is one egg`
+          }
+          return `are ${countHatching} eggs`
+        })()
+        sendNotification(user, {
+          category: 'ITEM_DISPENSE',
+          title: `There ${eggTitle} ready to hatch`,
+          body: 'Visit your Eggs page and be ready to welcome them.',
+          link: '/pokemon/eggs',
+          // Generic egg icon, won't change for Phione-only action
+          icon: `images/sprites/potw-egg-g2.png`,
+        })
+        t.update<Users.Doc>(ref, {
+          notifications: user.notifications,
+        })
+      })
+    } catch (e) {
+      console.error(`Cannot read user ${_.ldap}: ${e}`)
+    }
+  })
+  return 'Notified users of in-game actions'
+})
+
