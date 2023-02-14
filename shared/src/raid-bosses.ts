@@ -38,138 +38,138 @@ export interface RaidBoss {
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Potw(P.Miltank, {var: 3})
+      species: Potw(P.Swinub, {var: 2})
     }, {
-      species: Potw(P.Clamperl, {var: 3})
+      species: Potw(P.Snorunt, {var: 3})
     }],
     2: [{
-      species: Potw(P.Miltank, {var: 3})
+      species: Potw(P.Piloswine, {var: 2})
     }, {
-      species: Potw(P.Clamperl, {var: 3})
+      species: Potw(P.Snorunt, {var: 3})
     }],
     3: [{
-      species: Potw(P.Miltank, {var: 3})
+      species: Potw(P.Mamoswine, {var: 2})
     }, {
-      species: Potw(P.Huntail, {var: 3})
+      species: Potw(P.Froslass, {var: 3})
     }]
   },
   'South America': {
     1: [{
-      species: Potw(P.Croagunk, {var: 3})
+      species: Potw(P.Chimchar, {var: 2})
     }, {
-      species: Potw(P.Clamperl, {var: 3})
+      species: Potw(P.Durant, {var: 4})
     }],
     2: [{
-      species: Potw(P.Toxicroak, {var: 3})
+      species: Potw(P.Monferno, {var: 2})
     }, {
-      species: Potw(P.Clamperl, {var: 3})
+      species: Potw(P.Durant, {var: 4})
     }],
     3: [{
-      species: Potw(P.Toxicroak, {var: 3})
+      species: Potw(P.Infernape, {var: 2})
     }, {
-      species: Potw(P.Gorebyss, {var: 3})
+      species: Potw(P.Durant, {var: 4})
     }]
   },
   'North Europe': {
     1: [{
-      species: Potw(P.Spearow, {var: 2})
+      species: Potw(P.Cryogonal, {var: 4})
     }, {
-      species: Potw(P.Wynaut, {var: 2})
+      species: Potw(P.Tyrogue, {var: 2})
     }],
     2: [{
-      species: Potw(P.Fearow, {var: 2})
+      species: Potw(P.Cryogonal, {var: 4})
     }, {
-      species: Potw(P.Wobbuffet, {var: 2})
+      species: Potw(P.Tyrogue, {var: 2})
     }],
     3: [{
-      species: Potw(P.Fearow, {var: 2})
+      species: Potw(P.Cryogonal, {var: 4})
     }, {
-      species: Potw(P.Wobbuffet, {var: 2})
+      species: Potw(P.Hitmontop, {var: 2})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Potw(P.Lapras, {var: 3})
+      species: Potw(P.Piplup, {var: 2})
     }, {
-      species: Potw(P.Buizel, {var: 2})
+      species: Potw(P.Clamperl, {var: 2})
     }],
     2: [{
-      species: Potw(P.Lapras, {var: 3})
+      species: Potw(P.Prinplup, {var: 2})
     }, {
-      species: Potw(P.Buizel, {var: 2})
+      species: Potw(P.Clamperl, {var: 2})
     }],
     3: [{
-      species: Potw(P.Lapras, {var: 3})
+      species: Potw(P.Empoleon, {var: 2})
     }, {
-      species: Potw(P.Floatzel, {var: 2})
+      species: Potw(P.Gorebyss, {var: 2})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Potw(P.Mankey, {var: 4})
+      species: Potw(P.Gligar, {var: 2})
     }, {
-      species: Potw(P.Poliwag, {var: 3})
+      species: Potw(P.Bidoof, {var: 1})
     }],
     2: [{
-      species: Potw(P.Mankey, {var: 4})
+      species: Potw(P.Gligar, {var: 2})
     }, {
-      species: Potw(P.Poliwhirl, {var: 3})
+      species: Potw(P.Bibarel, {var: 1})
     }],
     3: [{
-      species: Potw(P.Primeape, {var: 4})
+      species: Potw(P.Gliscor, {var: 2})
     }, {
-      species: Potw(P.Poliwrath, {var: 3})
+      species: Potw(P.Bibarel, {var: 1})
     }]
   },
   'Asia': {
     1: [{
-      species: Potw(P.Hitmonlee, {var: 3})
+      species: Potw(P.Darumaka, {var: 3})
     }, {
-      species: Potw(P.Hitmonchan, {var: 3})
+      species: Potw(P.Zangoose, {var: 4})
     }],
     2: [{
-      species: Potw(P.Hitmonlee, {var: 3})
+      species: Potw(P.Darumaka, {var: 3})
     }, {
-      species: Potw(P.Hitmonchan, {var: 3})
+      species: Potw(P.Zangoose, {var: 4})
     }],
     3: [{
-      species: Potw(P.Hitmonlee, {var: 3})
+      species: Potw(P.Darmanitan, {var: 3, form: 'ordinary'})
     }, {
-      species: Potw(P.Hitmonchan, {var: 3})
+      species: Potw(P.Zangoose, {var: 4})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Potw(P.Tentacool, {var: 1})
+      species: Potw(P.Feebas, {var: 4})
     }, {
-      species: Potw(P.Corsola, {var: 4})
+      species: Potw(P.Alomomola, {var: 1})
     }],
     2: [{
-      species: Potw(P.Tentacool, {var: 1})
+      species: Potw(P.Feebas, {var: 4})
     }, {
-      species: Potw(P.Corsola, {var: 4})
+      species: Potw(P.Alomomola, {var: 1})
     }],
     3: [{
-      species: Potw(P.Tentacruel, {var: 1})
+      species: Potw(P.Milotic, {var: 4})
     }, {
-      species: Potw(P.Corsola, {var: 4})
+      species: Potw(P.Alomomola, {var: 1})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Potw(P.Corphish, {var: 3})
+      species: Potw(P.Kangaskhan, {var: 1})
     }, {
-      species: Potw(P.Mantyke, {var: 2})
+      species: Potw(P.Skorupi, {var: 4})
     }],
     2: [{
-      species: Potw(P.Corphish, {var: 3})
+      species: Potw(P.Kangaskhan, {var: 1})
     }, {
-      species: Potw(P.Mantine, {var: 2})
+      species: Potw(P.Skorupi, {var: 4})
     }],
     3: [{
-      species: Potw(P.Crawdaunt, {var: 3})
+      species: Potw(P.Kangaskhan, {var: 1})
     }, {
-      species: Potw(P.Mantine, {var: 2})
+      species: Potw(P.Drapion, {var: 4})
     }]
   },
 }
