@@ -7,12 +7,12 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Skorupi³, Skorupi¹, Skorupi², Skorupi⁴ (Send: Drapion⁴, Drapion¹, Drapion³, Drapion², Skorupi³, Skorupi⁴, Skorupi², Skorupi, Skorupi¹)
+// Gothita¹, Gothita², Gothita³, Gothita⁴ (Send: Gothitelle³, Gothorita⁴, Gothitelle⁴, Gothitelle¹, Gothitelle², Gothita², Gothorita³, Gothorita¹, Gothita⁴, Gothita¹, Gothorita², Gothita³)! 
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Skorupi,
+  P.Gothita,
 ]
 
 /**
@@ -20,14 +20,18 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Skorupi, {var: 1}),
-  Potw(P.Skorupi, {var: 2}),
-  Potw(P.Skorupi, {var: 3}),
-  Potw(P.Skorupi, {var: 4}),
-  Potw(P.Drapion, {var: 1}),
-  Potw(P.Drapion, {var: 2}),
-  Potw(P.Drapion, {var: 3}),
-  Potw(P.Drapion, {var: 4}),
+  Potw(P.Gothita, {var: 1}),
+  Potw(P.Gothita, {var: 2}),
+  Potw(P.Gothita, {var: 3}),
+  Potw(P.Gothita, {var: 4}),
+  Potw(P.Gothorita, {var: 1}),
+  Potw(P.Gothorita, {var: 2}),
+  Potw(P.Gothorita, {var: 3}),
+  Potw(P.Gothorita, {var: 4}),
+  Potw(P.Gothitelle, {var: 1}),
+  Potw(P.Gothitelle, {var: 2}),
+  Potw(P.Gothitelle, {var: 3}),
+  Potw(P.Gothitelle, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -296,4 +300,12 @@ export const history: BadgeId[] = [
   Potw(P.Simisear, {var: 1}),
   Potw(P.Simisear, {var: 3}),
   Potw(P.Simisear, {var: 4}),
+  Potw(P.Skorupi, {var: 1}),
+  Potw(P.Skorupi, {var: 2}),
+  Potw(P.Skorupi, {var: 3}),
+  Potw(P.Skorupi, {var: 4}),
+  Potw(P.Drapion, {var: 1}),
+  Potw(P.Drapion, {var: 2}),
+  Potw(P.Drapion, {var: 3}),
+  Potw(P.Drapion, {var: 4}),
 ]
