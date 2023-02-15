@@ -6,6 +6,7 @@ import { toBase10, toBase16 } from '../baseconv'
 import { PokemonId } from '../pokemon/types'
 import { LocationId } from '../locations-list'
 import { get } from '../pokemon'
+import * as P from '../type-pokemon'
 
 const BASCULIN = 550
 const SNORUNT =  361
@@ -343,4 +344,25 @@ test('Nature parsing', t => {
   t.is(restring, 'p#10Yf_4')
   const rebadge = new Badge(restring)
   t.is(rebadge.personality.nature, 'Bold')
+})
+
+test('Badge.create', t => {
+  const gible = Badge.create(P.Gible)
+  t.not(gible.personality.gender, '', 'Gible needs a gender!')
+
+  const furfrou = Badge.create(P.Furfrou)
+  t.is(furfrou.personality.form, 'natural', 'Furfrou needs a form')
+
+  const burmy = Badge.create(P.Burmy)
+  t.truthy(burmy.personality.gender)
+  t.truthy(burmy.personality.form)
+})
+
+test('Badge sizes', t => {
+  const squirtleFromDenver = new Badge('7#1YfZT')
+  const monfernoFromDenver = new Badge('67#1YfZT')
+  const gulpinFromMtv = new Badge('4Y#4f_4')
+  t.is(squirtleFromDenver.size, 'xxl')
+  t.is(monfernoFromDenver.size, 'xxs')
+  t.is(gulpinFromMtv.size, undefined)
 })

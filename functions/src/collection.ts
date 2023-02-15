@@ -9,7 +9,7 @@ import { gameConfigLoad } from './dowsing-badge';
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonForm, PokemonId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
-import { LureArr } from '../../shared/src/type-item';
+import { LureArr, LureId } from '../../shared/src/type-item';
 import { getLocation } from './location';
 import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { addPokemon, awardItem, calculateNetWorth, hasItem, hasPokemon, removePokemon } from './users.utils';
@@ -67,7 +67,7 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
       }
     
       eggs.splice(i, 1)
-      const badge = Badge.fromLegacy(egg.species)
+      const badge = Badge.create(egg.species)
       // Already some factors like shiny and form are determined from breeding
       badge.personality.location = 'Hatched'
       addPokemon(user, badge)
@@ -91,6 +91,13 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
   })
 });
 
+const lureBallMapping: Record<LureId, PokeballId[]> = {
+  trophygardenkey: ['greatball'],
+  friendsafaripass: ['safariball'],
+  colressmchn: ['ultraball'],
+  adrenalineorb: ['quickball'],
+}
+
 exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
@@ -104,29 +111,9 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     if (lure) {
       // When using a lure, the 'pokeball' is meant to be fixed to one.
       // We can't just rely on the 'pokeball' field being passed.
-      if (lure === 'trophygardenkey') {
-        if (pokeball !== 'greatball') {
-          throw new functions.https.HttpsError('failed-precondition',
-            'The Trophy Garden requires a Great Ball.')
-        }
-      }
-      if (lure === 'friendsafaripass') {
-        if (pokeball !== 'safariball') {
-          throw new functions.https.HttpsError('failed-precondition',
-            'The Friend Safari requires a Safari Ball.')
-        }
-      }
-      if (lure === 'colressmchn') {
-        if (pokeball !== 'ultraball') {
-          throw new functions.https.HttpsError('failed-precondition',
-            'The Colress MCHN requires an Ultra Ball.')
-        }
-      }
-      if (lure === 'adrenalineorb') {
-        if (pokeball !== 'quickball') {
-          throw new functions.https.HttpsError('failed-precondition',
-            'The Adrenaline Orb requires a Quick Ball.')
-        }
+      if (lureBallMapping[lure].includes(pokeball)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `The lure ${lure} requires ball ${lureBallMapping[lure].join(',')}`)
       }
       return ENCOUNTERS[lure]
     }
@@ -225,7 +212,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         (Swarms[location.region] === selectedPokemon ? 3 : 1) * // Swarms are slightly improved.
         eventMult * (isEventPkmn ? 2 : 1)
 
-      const badge = Badge.fromLegacy(selectedPokemon)
+      const badge = Badge.create(selectedPokemon)
       const dbPkmn = Pkmn.get(selectedPokemon)!
       const canBeShiny = dbPkmn.shiny === 'WILD'
       if (canBeShiny && Math.random() < shiny) {
@@ -243,21 +230,8 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         // All Lure Pokemon are going to be a variant
         badge.personality.variant = randomVariant(dbPkmn)
       }
-      if (dbPkmn.gender) {
-        // Give them a random gender if possible
-        badge.personality.gender = Utils.randomItem(dbPkmn.gender)
-      }
       badge.personality.pokeball = pokeball
       badge.personality.location = locationId || user.location
-      // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
-      // But for Pokemon like Spinda, they should have forms.
-      // Also make sure that there isn't some sort of `undefined` form that can also be valid.
-      if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm === true) {
-        // Give them a random form if necessary
-        badge.personality.form = Utils.randomItem(dbPkmn.syncableForms)
-      } else if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm) {
-        badge.personality.form = dbPkmn.needForm as PokemonForm
-      }
       // Add to database
       selectedPokemon = badge.toLegacyString()
       console.log(`Adding ${selectedPokemon}`)

@@ -6,18 +6,23 @@ import { PokeballArr } from './type-item'
 import { LocationId } from './locations-list'
 import { locationArray } from './type-location'
 import { TeamsBadge } from './badge2'
+import randomItem from './random-item'
 
 /**
  * All natures programmed in the main series. Plus Neutral for Pokémon without defined natures.
  * See https://serebii.net/games/natures.shtml
  */
 export type Nature = 'Adamant' | 'Neutral'
-  | 'Hardy' /*| 'Lonely' | 'Brave' | 'Naughty' */| 'Bold' | 'Docile' /*| 'Relaxed'
-  | 'Impish' | 'Lax' */| 'Timid' /*| 'Hasty' */| 'Serious' /*| 'Jolly' | 'Naive'
-  | 'Modest' | 'Mild' | 'Quiet' */| 'Bashful' /*| 'Rash' | 'Calm' | 'Gentle'
+  | 'Hardy' /*| 'Lonely' | 'Brave' */| 'Naughty' | 'Bold' | 'Docile' /*| 'Relaxed'
+  | 'Impish' | 'Lax' */| 'Timid' /*| 'Hasty' */| 'Serious' | 'Jolly'/* | 'Naive'
+  */| 'Modest' /*| 'Mild' | 'Quiet' */| 'Bashful' /*| 'Rash' */| 'Calm' /*| 'Gentle'
   | 'Sassy' | 'Careful' */| 'Quirky'
 
 const NatureArr = ['Hardy', 'Adamant', 'Bold', 'Timid', 'Modest', 'Calm', 'Naughty', 'Jolly']
+
+// export const NatureDescription: Record<Nature, string> = {
+
+// }
 
 export interface Personality {
   nature?: Nature
@@ -401,12 +406,23 @@ export class Badge {
    */
   get size() {
     // Come up with a deterministic way* to get size
-    // PokeBall & gender & shiny & Location
+    // ID & PokeBall & gender & shiny & Location
     if (!this.personality.debug) return undefined
     const {number1, number2, number4} = this.personality.debug
+    const legacyId = this.toLegacyString()
+    const {eggBase} = Pkmn.get(legacyId)!
+    const idMod = (() => {
+      if (Array.isArray(eggBase)) {
+        return parseInt(eggBase[0].substring(5))
+      }
+      if (eggBase) {
+        return parseInt(eggBase.substring(5))
+      }
+      return parseInt(legacyId.substring(5))
+    })()
     // No Mountain View Pokemon can be xx[s|l] as its default
     if (number4 === 0 || number4 === 132) return undefined
-    const sizeModifier = ((number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
+    const sizeModifier = (idMod + (number1 & 31) + (number2 & 12) + (number2 & 2) + number4) % 64
     if (sizeModifier === 62) {
       return 'xxs'
     }
@@ -538,6 +554,41 @@ export class Badge {
     })
     const next = new Badge(pkmn)
     return next
+  }
+
+  /**
+   * Generates a new _valid_ Pokemon from scratch.
+   * This will make certain assumptions about the badge format
+   * - Form if not provided and it needs one (`needForm`)
+   * - Gender if not provided and it needs one
+   * - Will assign one of eight natures
+   * 
+   * This will NOT add additional properties:
+   * - Shiny
+   * - Location
+   * - PokeBall
+   * @param badgeId Optional badge ID format
+   * @returns A pre-fabbed Badge object where you can add custom properties as-needed
+   */
+  static create(badgeId: string) {
+    const badge = this.fromLegacy(badgeId)
+    const dbPkmn = Pkmn.get(badgeId)!
+    if (dbPkmn.gender && !badge.personality.gender) {
+      badge.personality.gender = randomItem(dbPkmn.gender)
+    }
+    if (!badge.personality.nature) {
+      badge.personality.nature = randomItem(NatureArr)
+    }
+    // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
+    // But for Pokemon like Spinda, they should have forms.
+    // Also make sure that there isn't some sort of `undefined` form that can also be valid.
+    if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm === true) {
+      // Give them a random form if necessary
+      badge.personality.form = randomItem(dbPkmn.syncableForms)
+    } else if (!badge.personality.form && dbPkmn.syncableForms && dbPkmn.needForm) {
+      badge.personality.form = dbPkmn.needForm as PokemonForm
+    }
+    return badge
   }
 
   /**
