@@ -388,17 +388,13 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
       // If we don't have 3 legs, this may cause a crash. Ah well.
       const legResult = executeLeg(voyage.legs[i], voyageDb, voyage.weather, bucket)
       // Return leg results into main doc
-      const caught = legResult.caught.map(bid => Badge.fromLegacy(bid))
+      const caught = legResult.caught.map(bid => Badge.create(bid))
         .map(badge => {
           badge.personality.location = host.location
           badge.personality.pokeball = ['pokeball', 'pokeball', 'greatball', 'ultraball'][bucket] as PokeballId
           if (Math.random() < 0.67) {
             // 67% to get variant
             badge.personality.variant = randomVariant(get(badge.toLegacyString())!)
-          }
-          if (get(badge.toLegacyString())!.gender) {
-            // Give them a random gender if possible
-            badge.personality.gender = randomItem(get(badge.toLegacyString())!.gender!)
           }
           if (Math.random() < shinyRate('dowsing', host.hiddenItemsFound)) {
             badge.personality.shiny = true

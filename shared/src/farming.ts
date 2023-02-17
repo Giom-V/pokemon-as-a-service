@@ -277,12 +277,8 @@ export function getFertilizerPokemon(fertilizer?: FertilizerId) {
   if (!pkmn) {
     return undefined
   }
-  const badge = pkmn.startsWith('potw-') ? Badge.fromLegacy(pkmn) : new Badge(pkmn);
+  const badge = Badge.create(pkmn)
   const entry = Pkmn.get(badge.toLegacyString())!
   badge.personality.variant = randomVariant(entry)
-  if (entry.gender) {
-    // Give them a random gender if possible
-    badge.personality.gender = randomItem(entry.gender)
-  }
   return badge
 }

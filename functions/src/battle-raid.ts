@@ -52,11 +52,7 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
     }
     return randomItem(filterBosses) as RaidBoss
   })()
-  const badge = Badge.fromLegacy(simpleBoss.species)
-  if (Pkmn.get(simpleBoss.species)!.gender) {
-    // Give them a random gender if possible
-    badge.personality.gender = randomItem(Pkmn.get(simpleBoss.species)!.gender!)
-  }
+  const badge = Badge.create(simpleBoss.species)
   return {
     species: badge.toLegacyString()
   }
@@ -708,7 +704,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     }
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
     // Player then captures the Pokémon
-    const claimedBoss = Badge.fromLegacy(raid.boss)
+    const claimedBoss = Badge.create(raid.boss)
     claimedBoss.personality.pokeball = 'premierball'
     claimedBoss.personality.location = raid.location
     addPokemon(user, claimedBoss)
@@ -1110,7 +1106,7 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokémon
-    const claimedBoss = Badge.fromLegacy(boss as BadgeId)
+    const claimedBoss = Badge.create(boss as BadgeId)
     claimedBoss.personality.pokeball = 'premierball'
     claimedBoss.personality.location = location
     addPokemon(user, claimedBoss)

@@ -248,7 +248,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       if (cap) { return cap }
     }
 
-    const badge = Badge.fromLegacy(pokemon)
+    const badge = Badge.create(pokemon)
     badge.personality.location = user.location
     badge.personality.pokeball = 'cherishball'
     if (encounteredPokemon.shiny === 'WILD' && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
