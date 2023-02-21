@@ -867,10 +867,10 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['A Water-type Pokémon is said to protect the island.'],
   encounter: P.Tapu_Fini,
   recyclable: true,
-}, {
+}, */{
   docId: L.SUN_FLUTE,
   quest: L.SunFlute,
-  badge: 'solgaleo',
+  badge: 'sunflute',
   title: 'The Beast Who Devours the Sun',
   gate: CATCH_CHARM_SM,
   hint: ['This Pokémon reminds you of the sun.'],
@@ -878,12 +878,12 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.MOON_FLUTE,
   quest: L.MoonFlute,
-  badge: 'solgaleo',
+  badge: 'moonflute',
   title: 'The Bat Who Devours the Moon',
   gate: CATCH_CHARM_SM,
   hint: ['This Pokémon reminds you of the moon.'],
   item: 'moonflute',
-}, {
+}, /*{
   docId: L.NECROZMA,
   quest: L.Necrozma,
   badge: 'necrozma',

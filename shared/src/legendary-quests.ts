@@ -310,7 +310,7 @@ export const Pokedoll: LegendaryQuest = {
     msg: 'What does Clefairy evolve into?'
   }, {
     completed: haveCaught(20),
-    msg: 'Quick travelling can get you to new places to catch more Pokémon, but have you caught them all here?'
+    msg: 'Quick traveling can get you to new places to catch more Pokémon, but have you caught them all here?'
   }]
 }
 
@@ -713,6 +713,9 @@ export const ItemFinder: LegendaryQuest = {
   }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
     msg: 'Professor Sycamore might be a good research partner in finding hidden items.'
+  }, {
+    completed: haveCaught(999),
+    msg: "Have you caught a lot of Pokémon? They are good, as good as gold.",
   }]
 }
 
