@@ -452,9 +452,7 @@ function getPokemonMap(level) {
         })
       }
       if (Array.isArray(value.levelTo)) {
-        map[key] = (_, value) => {
-          return { badge: randomItem(value.levelTo as BadgeId[]) as BadgeId }
-        }
+        map[key] = { badge: randomItem<BadgeId>(value.levelTo) }
       } else {
         map[key] = {
           badge: value.levelTo!
