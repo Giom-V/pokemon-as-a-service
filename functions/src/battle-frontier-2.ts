@@ -1,7 +1,7 @@
 import { Log, logDamage,
   Move, Pokemon, Field, statBuff, Prefix, MoveInput
 } from './battle/types'
-import {PokemonDoc, Type} from '../../shared/src/pokemon/types'
+import {PokemonDoc, PokemonId, Type} from '../../shared/src/pokemon/types'
 import { typeMatchup } from './battle/matchup'
 import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition } from './battle/movepool'
 import { Inventory } from './battle/inventory'
@@ -28,8 +28,9 @@ import { ITEMS, ItemId } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
 import { F } from '../../shared/src/server-types'
 import { raidBattleSettings } from './battle-raid.utils'
-import { TargetSelection, MoveSelection as MoveSelectionFn } from './battle/natures'
+import { TargetSelection, MoveSelection as MoveSelectionFn, targetSelection } from './battle/natures'
 import { sendNotification } from './notifications'
+import { item } from '../../shared/src/sprites'
 
 class CriticalHit extends Log {
   crit: boolean
@@ -1241,6 +1242,8 @@ async function matchup(
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
+      // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
+      // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
@@ -1264,6 +1267,8 @@ async function matchup(
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
+      // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
+      // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
@@ -1273,8 +1278,8 @@ async function matchup(
 }
 
 interface BattleStadiumDoc {
-  species: BadgeId[]
-  opponent: BadgeId[]
+  species: (BadgeId | PokemonId)[]
+  opponent: (BadgeId | PokemonId)[]
   result: 1 | 2 | 3 | number
   timestamp: FirebaseFirestore.FieldValue | number
   userId: string
@@ -1391,6 +1396,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
           'your opponent from your collection.')
       }
       const opponent = [...species.slice(SLICE).map(x => x.toLegacyString())]
+      // const opponent = [...species.slice(SLICE).map(x => x.toString())]
       const oppoHeldItems = [...heldItems.slice(SLICE)]
       return {opponent, oppoHeldItems}
     } else {
@@ -1407,7 +1413,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         // Bootstrap new tier
         return {
           species: ['potw-003'],
+          // species: ['3#Yf_4'],
           opponent: ['potw-006'],
+          // opponent: ['6#Yf_4'],
           result: 1,
           timestamp: 0,
           userId: 'npc-joey',
@@ -1430,9 +1438,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     return forecast
   })()
 
-    // Slice species
+  // Slice species
   const inBattleSpecies: Badge[] = species.slice(0, SLICE)
-  const opponentSpecies: Badge[] = opponent.slice(0, SLICE).map(x => Badge.fromLegacy(x))
+  const opponentSpecies: Badge[] = opponent.slice(0, SLICE).map(x => x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x))
   console.error(`await matchup(`, inBattleSpecies, species, opponentSpecies)
   const match = await matchup(
     inBattleSpecies, heldItems,
@@ -1473,6 +1481,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     userId,
     timestamp: FieldValue.serverTimestamp(),
     species: inBattleSpecies.map(x => x.toLegacyString()),
+    // species: inBattleSpecies.map(x => x.toString()),
     opponent,
     tier,
     heldItems,
@@ -1792,6 +1801,7 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises: any[] = []
+    const icon = item(STADIUM_REWARDS.tm)
 
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
@@ -1810,7 +1820,7 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
           title: `You're in this week's battle leaderboard!`,
           body: `Thanks for participating. You win ${labels[0]} and ${labels[1]}.`,
           link: '',
-          icon: 'images/sprites/items/potw-item-tm-Normal.png',
+          icon,
         })
         transaction.update<Users.Doc>(ref, {
           items: user.items,
