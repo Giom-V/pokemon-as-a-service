@@ -587,12 +587,12 @@ function buffRaidBoss(opponentPokemon, rating) {
 }
 
 // There is no Mega Evolution exception here.
-async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId, rating: number, location: Location): Promise<ExecuteLog> {
+async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId, rating: number, location: Location): Promise<ExecuteLog> {
 
-  const playerPokemon = players.map((id, index) => {
-    const data = {...Pkmn.get(id)} as PokemonDoc
+  const playerPokemon = players.map((badge, index) => {
+    const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
-      badge: id,
+      badge: badge.toLegacyString(),
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -606,10 +606,11 @@ async function matchup(players: string[], heldItems: ItemId[], opponent: BadgeId
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
+      // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
+      // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
-    // TODO
-    // const size = badge.size
-    // pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
+    const size = badge.size
+    pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
     return pkmn
   })
 
@@ -709,7 +710,8 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     claimedBoss.personality.location = raid.location
     addPokemon(user, claimedBoss)
     const {researchCurrent} = await accomodateResearch(user as Users.Doc, claimedBoss.toLegacyString(), 'premierball')
-    if (!raidBattleSettings[raid.rating].mandateClaim) {
+    const mandateClaim = raidBattleSettings[raid.rating].mandateClaim || claimedBoss.personality.shiny
+    if (!mandateClaim) {
       await transaction.update(userDoc.ref, {
         pokemon: user.pokemon,
         items,
@@ -720,7 +722,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       console.log('Cannot update database right now')
     }
 
-    if (raidBattleSettings[raid.rating].mandateClaim) {
+    if (mandateClaim) {
       sendNotification(user, {
         category: 'RAID_CLAIM',
         icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
@@ -832,13 +834,15 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   }
 
   /// Look at battle-frontier-2.ts
-  const players = [
+  const players: Badge[] = [
     ...Object.keys(raid.players!).sort()
       .filter(key => raid.players![key].tank)
-      .map(key => raid.players![key].species),
-    ...Object.keys(raid.players!).sort()
+      .map(key => raid.players![key].species)
+      .map(key => key.startsWith('potw-') ? Badge.fromLegacy(key) : new Badge(key)),
+      ...Object.keys(raid.players!).sort()
       .filter(key => !raid.players![key].tank)
-      .map(key => raid.players![key].species),
+      .map(key => raid.players![key].species)
+      .map(key => key.startsWith('potw-') ? Badge.fromLegacy(key) : new Badge(key)),
   ]
 
   const playerItems: ItemId[] = [
@@ -968,14 +972,13 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   console.log(`${raidId} - Adventure logging complete`)
 
   // Determine shinyness for raid boss
-    if ((Math.random() / raid.rating) < checkShiny(raid)) {
+  let mandateClaim = raidBattleSettings[raid.rating].mandateClaim
+  if ((Math.random() / raid.rating) < checkShiny(raid)) {
     const badge = Badge.fromLegacy(raid.boss)
     badge.personality.shiny = true
     raid.boss = badge.toLegacyString()
+    mandateClaim = true // Always mandate claim for shiny
   }
-  // if (bossHeldItem[raid.boss] && ITEMS[bossHeldItem[raid.boss]!].category === 'megastone') {
-  //   raid.boss = (`${raid.boss}-mega` as BadgeId) 
-  // }
 
   const prizesMap = {}
   const claimUsers: string[] = []
@@ -985,24 +988,25 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
     // Run in sequence as there seems to be a larger issue happening when this
     // runs in parallel. The function seems to just stop and timeout.
     for (const userId of playerIds) {
-      try {
-        const mult = result.field.sides.Your.goldCoins ? 2 : 1
-        await prizesPromise(raidId, raid, prizesMap, userId, result, mult)
-        console.log(`${raidId} - Prize allocation complete for ${userId}`)
-      } catch (e) {
-        // Adjust notifications?
-        console.error(`${raidId} - Transaction failed for ${userId}: ${e}`)
-        prizesMap[userId].unshift(
-          'Prize allocation failed: ' +
-          e.toString()
-        )
-        claimUsers.push(userId)
-      }
-      if (raidBattleSettings[raid.rating].mandateClaim) {
+      if (mandateClaim) {
         prizesMap[userId].unshift(
           'Prize allocation failed: Must get manually.'
         )
         claimUsers.push(userId)
+      } else {
+        try {
+          const mult = result.field.sides.Your.goldCoins ? 2 : 1
+          await prizesPromise(raidId, raid, prizesMap, userId, result, mult)
+          console.log(`${raidId} - Prize allocation complete for ${userId}`)
+        } catch (e) {
+          // Adjust notifications?
+          console.error(`${raidId} - Transaction failed for ${userId}: ${e}`)
+          prizesMap[userId].unshift(
+            'Prize allocation failed: ' +
+            e.toString()
+          )
+          claimUsers.push(userId)
+        }
       }
     }
     console.log(`${raidId} - Prizes Map: ${JSON.stringify(prizesMap)}`)
@@ -1246,7 +1250,8 @@ export const raid_dispense = functions.runWith(raidDispenseRuntime)
     })()
     try {
       await db.runTransaction(async transaction => {
-        const {items} = user
+        const {items, notifications} = user
+        const hasDispenseNotification = notifications?.find(n => n.link === '/multiplayer/raids')
 
         if (items.raidpass && items.raidpass > max) {
           // Do not change, allowing one to theoretically have many
@@ -1265,13 +1270,16 @@ export const raid_dispense = functions.runWith(raidDispenseRuntime)
         } else {
           items.wishingpiece = 2
         }
-        sendNotification(user, {
-          category: 'ITEM_DISPENSE',
-          title: "Here are some raid passes and wishing pieces.",
-          body: '',
-          link: '',
-          icon: 'images/sprites/items/potw-item-wishingpiece.png',
-        })
+        // Only send novel notification
+        if (!hasDispenseNotification) {
+          sendNotification(user, {
+            category: 'ITEM_DISPENSE',
+            title: "Here are some raid passes and wishing pieces.",
+            body: '',
+            link: '/multiplayer/raids',
+            icon: 'images/sprites/items/potw-item-wishingpiece.png',
+          })
+        }
         transaction.update(ref._raw, {items, notifications: user.notifications})
       })
     } catch (e) {
