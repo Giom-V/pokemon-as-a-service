@@ -18,11 +18,23 @@ export type Nature = 'Adamant' | 'Neutral'
   */| 'Modest' /*| 'Mild' | 'Quiet' */| 'Bashful' /*| 'Rash' */| 'Calm' /*| 'Gentle'
   | 'Sassy' | 'Careful' */| 'Quirky'
 
-const NatureArr = ['Hardy', 'Adamant', 'Bold', 'Timid', 'Modest', 'Calm', 'Naughty', 'Jolly']
+const NatureArr: Nature[] = ['Hardy', 'Adamant', 'Bold', 'Timid', 'Modest', 'Calm', 'Naughty', 'Jolly']
 
-// export const NatureDescription: Record<Nature, string> = {
-
-// }
+export const NatureDescription: Record<Nature, string> = {
+  Hardy: 'A Pokémon with a Hardy nature will attack by balancing power and accuracy, supporting itself occasionally.',
+  Neutral: 'A Pokémon with a Neutral nature will attack by balancing power and accuracy, supporting itself occasionally.',
+  Quirky: 'A Pokémon with a Quirky nature will attack by balancing power and accuracy, supporting itself occasionally.',
+  Bashful: 'A Pokémon with a Bashful nature will attack by balancing power and accuracy, supporting itself occasionally.',
+  Serious: 'A Pokémon with a Serious nature will attack by balancing power and accuracy, supporting itself occasionally.',
+  Docile: 'A Pokémon with a Docile nature will attack by balancing power and accuracy, supporting itself occasionally.',
+  Adamant: 'A Pokémon with an Adamant nature has more physical attack than special attack. It wants to attack with super-effective moves that deal the most damage regardless of accuracy.',
+  Bold: 'A Pokémon with a Bold nature has more physical defense than physical attack. It wants to attack the healthiest opponents with higher-power, lower-accuracy moves.',
+  Timid: 'A Pokémon with a Timid nature has more speed than physical attack. It may attack defenseless opponents with high-accuracy moves, but tends to sit back and help teammates.',
+  Modest: 'A Pokémon with a Modest nature has more special attack than physical attack. It strikes at slower individual opponents, but tends to sit back and help teammates.',
+  Calm: 'A Pokémon with a Calm nature has more special defense than physical attack. It strikes at fast opponents with ease, but those moves tend to strike more than one target.',
+  Naughty: 'A Pokémon with a Naughty nature has more attack than special defense. It strikes at weak opponents with high priority moves that have additional effects.',
+  Jolly: 'A Pokémon with a Naughty nature has more speed than special attack. It strikes at bulky opponents with high priority moves that have additional effects.',
+}
 
 export interface Personality {
   nature?: Nature

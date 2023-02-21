@@ -2,7 +2,7 @@ import { OnDestroy, ViewChild } from '@angular/core';
 import {Component } from '@angular/core';
 import { BadgeId, PokemonDoc, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Pkmn from '../../../../../shared/src/pokemon';
-import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_REQS, NatureDescription } from '../../../../../shared/src/badge3';
 import { pkmn } from '../../../../../shared/src/sprites';
 import { MoveId } from '../../../../../shared/src/type-move-meta';
 import { FirebaseService } from 'src/app/service/firebase.service';
@@ -69,6 +69,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
   tags: string[] = []
   hasMega = false
   firebaseListener?: any
+  natureDescription?: string
   weight: number = -1
 
   get caughtLocation() {
@@ -216,7 +217,10 @@ export class PokedexDialog implements OnInit, OnDestroy {
     const sizeModifier = this.badge.size
     if (sizeModifier) {
       this.novelSize = sizeModifier
+    } else {
+      this.novelSize = undefined // Clear out
     }
+    this.natureDescription = NatureDescription[this.badge.personality.nature]
   }
 
   close() {

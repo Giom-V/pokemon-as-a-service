@@ -1,11 +1,11 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from '../../shared/src/badge3';
+import { Badge, Nature } from '../../shared/src/badge3';
 import * as Sprite from '../../shared/src/sprites';
 import {DirectMap, getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
 import * as Pkmn from '../../shared/src/pokemon'
 import { Users } from './db-types';
-import { salamander } from '@fleker/salamander';
+import { salamander, SalamanderRef, SalamanderTxn } from '@fleker/salamander';
 import { addPokemon, awardItem, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { MoveId } from '../../shared/src/type-move-meta';
@@ -16,6 +16,8 @@ import {F} from '../../shared/src/server-types'
 import { Recipes } from '../../shared/src/crafting';
 import { toRequirements } from './users';
 import { getLocation } from './location';
+import { PokemonId } from '../../shared/src/pokemon/types';
+import * as A from './adventure-log'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -69,6 +71,44 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
   return adventureDoc
 }
 
+/**
+ * Pre-validated function to change nature of a given Pokémon
+ * @param data Function data
+ * @param t Salamander Transaction to update User Doc
+ */
+async function useMint(data: F.UseItem.OnTarget, user: Users.Doc, ref: SalamanderRef, t: SalamanderTxn) {
+  const map: Partial<Record<ItemId, Nature>> = {
+    minthardy: 'Hardy',
+    mintadamant: 'Adamant',
+    mintbold: 'Bold',
+    minttimid: 'Timid',
+    mintmodest: 'Modest',
+    mintcalm: 'Calm',
+    mintnaughty: 'Naughty',
+    mintjolly: 'Jolly',
+  }
+  const nature = map[data.item]
+  if (!nature) {
+    throw new functions.https.HttpsError('invalid-argument',
+      `The mint ${data.item} is not a valid mint.`)
+  }
+  const target = new Badge(data.target)
+  removePokemon(user, target)
+  target.personality.nature = nature
+  addPokemon(user, target)
+  user.items[data.item]!--
+  t.update<Users.Doc>(ref, {
+    items: user.items,
+    pokemon: user.pokemon,
+  })
+  return {
+    target: target.toString(),
+    nature,
+    item: data.item,
+    mintsCount: user.items[data.item]
+  }
+}
+
 async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {
   const {item, target} = data
   if (!target) {
@@ -104,6 +144,11 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
       console.error(`${item} is not available for this user`)
       throw new functions.https.HttpsError('invalid-argument', 
         `Item ${item} cannot be found`);
+    }
+
+    if (item.startsWith('mint')) {
+      // Short-circuit for mints
+      return useMint(data, user, ref, t)
     }
 
     const userLocation = await getLocation(location || 'US-MTV')
@@ -162,6 +207,8 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
         evolutionCount,
         formChangeCount
       })
+      await A.updatePokedex(t._raw, { speciesId: new Badge(targetBadge).toLegacyString(), userId })
+      await A.updatePokedex(t._raw, { speciesId: new Badge(res.output).toLegacyString(), userId })
       return { currentBadge: res.output, changeType: res.changeType }
     } catch (e) {
       throw new functions.https.HttpsError('failed-precondition', e)
@@ -312,7 +359,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
 
     if (species.personality.variant !== undefined) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot teach additional moves to Pokemon ${species.toString()}.`)
+        `You cannot teach additional moves to Pokemon ${species.toString()}; is var${species.personality.variant}.`)
     }
 
     if (Pkmn.get(species.toLegacyString())?.novelMoves === undefined) {
@@ -426,7 +473,7 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
 
     if (species.personality.variant !== undefined) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot teach additional moves to Pokemon ${species.toString()}.`)
+        `You cannot teach additional moves to Pokemon ${species.toString()}; is var${species.personality.variant}.`)
     }
 
     const dbPkmn = Pkmn.get(species.toLegacyString())

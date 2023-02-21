@@ -7,6 +7,7 @@ import * as P from './type-pokemon'
 import { get } from "./pokemon"
 import asLiterals from "./as-literals"
 import { CATCH_CHARM_SM, Requirements } from './legendary-quests'
+import { Nature } from './badge3'
 
 /**
  * Represents an item, something in the player inventory.
@@ -1311,6 +1312,16 @@ const ITEMS_FERTILIZER = {
 
 export type FertilizerId = keyof typeof ITEMS_FERTILIZER;
 
+function MINT(nature: Nature): Berry {
+  return {
+    label: `${nature} Mint`,
+    category: 'battle',
+    buy: 0, sell: 6,
+    description: `Leaves of a mint that, when consumed, will draw out a ${nature} nature.`,
+    growTime: 96, yield: {min: 2, max: 5},
+  }
+}
+
 const ITEMS_BATTLE = {
   blackbelt: HELD_TYPE_ITEM('Black Belt', 'Fighting'),
   blackglasses: HELD_TYPE_ITEM('Black Glasses', 'Dark'),
@@ -1923,6 +1934,14 @@ const ITEMS_BATTLE = {
     buy: 0, sell: 3,
     battle: true, 
   },
+  minthardy: MINT('Hardy'),
+  mintadamant: MINT('Adamant'),
+  mintbold: MINT('Bold'),
+  minttimid: MINT('Timid'),
+  mintmodest: MINT('Modest'),
+  mintcalm: MINT('Calm'),
+  mintnaughty: MINT('Naughty'),
+  mintjolly: MINT('Jolly'),
 }
 
 /**

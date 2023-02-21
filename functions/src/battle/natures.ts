@@ -14,6 +14,10 @@ export const statAdjustment: Record<Nature, {buff?: Stat, nerf?: Stat}> = {
   Adamant: { buff: 'attack', nerf: 'spAttack' },
   Bold: { buff: 'defense', nerf: 'attack' },
   Timid: { buff: 'speed', nerf: 'attack' },
+  Modest: { buff: 'spAttack', nerf: 'attack' },
+  Calm: { buff: 'spDefense', nerf: 'attack' },
+  Naughty: { buff: 'attack', nerf: 'spDefense' },
+  Jolly: { buff: 'speed', nerf: 'spAttack' },
   Docile: {},
   Serious: {},
   Bashful: {},
@@ -43,7 +47,11 @@ export const targetSelection: Record<Nature, TargetSelection> = {
   Hardy: (_, __, t) => t[0],
   Adamant: (self, __, t) => t.sort((a, b) => sortByTypeMatchup(self, a, b))[0],
   Bold: (_, __, t) => t.sort((a, b) => b.currentHp - a.currentHp)[0],
-  Timid: (_, __, t) => t.sort((a, b) => a.defense - b.defense)[0],
+  Timid: (_, __, t) => t.sort((a, b) => (a.defense + a.spDefense) - (b.defense + a.spDefense))[0],
+  Modest: (_, __, t) => t.sort((a, b) => a.speed - b.speed)[0],
+  Calm: (_, __, t) => t.sort((a, b) => b.speed - a.speed)[0],
+  Naughty: (_, __, t) => t.sort((a, b) => a.currentHp - b.currentHp)[0],
+  Jolly: (_, __, t) => t.sort((a, b) => (b.defense + b.spDefense) - (a.defense + a.spDefense))[0],
   Docile: (_, __, t) => t[0],
   Serious: (_, __, t) => t[0],
   Bashful: (_, __, t) => t[0],
@@ -273,6 +281,119 @@ const getTimidPower = (caster, target, field, move) => {
 }
 
 /**
+ * Calculate the Modest-optimized power of a given move.
+ */
+const getModestPower = (caster, target, field, move) => {
+  const moveType = (() => {
+    if (move.onGetType) return move.onGetType(caster, field, move)
+    return move.type
+  })()
+  const {mult} = typeMultiplier(target, moveType)
+  let stabMult = 1
+  if (moveType === caster.type1 || moveType === caster.type2) {
+    stabMult = 1.5
+  }
+  const accuracy = Math.min(move.accuracy, 1.01)
+  const power = Math.min(move.power, 5)
+  const targetMult = move.aoe === 'Single Opponent' ? 2 : 1
+  const moveMetaMult = (() => {
+    let mult = 1
+    if (!move.sound) mult *= 2
+    if (!move.contact) mult *= 2
+    return mult
+  })()
+  return mult * power * accuracy * stabMult * targetMult * moveMetaMult
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+}
+
+/**
+ * Calculate the Calm-optimized power of a given move.
+ */
+const getCalmPower = (caster, target, field, move) => {
+  const moveType = (() => {
+    if (move.onGetType) return move.onGetType(caster, field, move)
+    return move.type
+  })()
+  const {mult} = typeMultiplier(target, moveType)
+  let stabMult = 1
+  if (moveType === caster.type1 || moveType === caster.type2) {
+    stabMult = 1.5
+  }
+  const accuracy = Math.min(move.accuracy, 1.01)
+  const power = Math.min(move.power, 5)
+  const targetMult = (() => {
+    if (move.aoe === 'Everyone') return 4
+    if (move.aoe === 'All Opponents') return 3
+    if (move.aoe === 'Nearby Opponents') return 2
+    return 1 
+  })()
+  return mult * power * accuracy * stabMult * targetMult
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+}
+
+/**
+ * Calculate the Naughty-optimized power of a given move.
+ */
+const getNaughtyPower = (caster, target, field, move) => {
+  const moveType = (() => {
+    if (move.onGetType) return move.onGetType(caster, field, move)
+    return move.type
+  })()
+  const {mult} = typeMultiplier(target, moveType)
+  let stabMult = 1
+  if (moveType === caster.type1 || moveType === caster.type2) {
+    stabMult = 1.5
+  }
+  const accuracy = Math.min(move.accuracy, 1.01)
+  const power = Math.min(move.power, 5)
+  const targetMult = (() => {
+    if (move.aoe === 'Everyone') return 2
+    if (move.aoe === 'All Opponents') return 2
+    if (move.aoe === 'Nearby Opponents') return 2
+    return 1 
+  })()
+  const moveMetaMult = (() => {
+    let mult = 1
+    if (move.priority > 0) mult *= 2
+    if (move.onBeforeMove) mult *= 1.5
+    if (move.onAfterMove) mult *= 1.5
+    return mult
+  })()
+  return mult * power * accuracy * stabMult * targetMult * moveMetaMult
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+}
+
+/**
+ * Calculate the Naughty-optimized power of a given move.
+ */
+const getJollyPower = (caster, target, field, move) => {
+  const moveType = (() => {
+    if (move.onGetType) return move.onGetType(caster, field, move)
+    return move.type
+  })()
+  const {mult} = typeMultiplier(target, moveType)
+  let stabMult = 1
+  if (moveType === caster.type1 || moveType === caster.type2) {
+    stabMult = 1.5
+  }
+  const accuracy = Math.min(move.accuracy, 1.01)
+  const power = Math.min(move.power, 5)
+  const targetMult = (() => {
+    if (move.aoe === 'Single Opponent') return 3
+    return 1 
+  })()
+  const moveMetaMult = (() => {
+    let mult = 1
+    if (move.priority > 0) mult *= 2
+    if (move.onBeforeMove) mult *= 1.5
+    if (move.onAfterMove) mult *= 1.5
+    return mult
+  })()
+  return mult * power * accuracy * stabMult * targetMult * moveMetaMult
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+}
+
+/**
  * The move selection function that runs by default.
  * @param caster Caster using the move
  * @param target Target receiving the move
@@ -452,11 +573,187 @@ const timidMoveSelection: MoveSelection = (caster, target, field, turnCount, inT
   return {...bestMove}
 }
 
+/** Uses status first turn. Use recovery moves when it or allies in danger. Prioritize single target, non-contact, non-sound moves. */
+const modestMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
+  const damageMoves = caster.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+  const secondaryMoves = caster.movepool
+      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+  const hasSupportMoves = secondaryMoves.length > 0
+  const healingMoves = secondaryMoves.filter(x => x.recovery)
+  const isInDanger = caster.currentHp / caster.totalHp < 0.33
+
+  // Secondary move logic
+  if (hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+  if (hasSupportMoves && turnCount % 2 === 0 && inTurnCount === 0 && isInDanger) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+  // TODO: Add allies into MoveSelection param
+  if (healingMoves.length && isInDanger) {
+    return randomItem(healingMoves)
+  }
+
+  // Locked-in moves
+  const lockInMove = getLockedInMove(caster)
+  if (lockInMove) return lockInMove
+
+  // Default move logic: Get move with net highest power.
+  let bestMove = caster.movepool[0]
+  let bestMult = 0
+  damageMoves.forEach(move => {
+    const multUnderTest = getModestPower(caster, target, field, move)
+    if (multUnderTest > bestMult) {
+      bestMove = move
+      bestMult = multUnderTest
+    }
+  })
+  if (bestMult === 0) {
+    // If all of a Pokémon's moves are not
+    // available, provide some sort of default.
+    return {...Movepool.Struggle}
+  }
+  return {...bestMove}
+}
+
+/** Uses status regularly. Prioritize large AOE moves. */
+const calmMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
+  const damageMoves = caster.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+  const secondaryMoves = caster.movepool
+      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+  const hasSupportMoves = secondaryMoves.length > 0
+  const isInDanger = caster.currentHp / caster.totalHp < 0.33
+
+  // Secondary move logic
+  if (hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+  if (hasSupportMoves && turnCount % 2 === 0 && inTurnCount === 0 && isInDanger) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+
+  // Locked-in moves
+  const lockInMove = getLockedInMove(caster)
+  if (lockInMove) return lockInMove
+
+  // Default move logic: Get move with net highest power.
+  let bestMove = caster.movepool[0]
+  let bestMult = 0
+  damageMoves.forEach(move => {
+    const multUnderTest = getCalmPower(caster, target, field, move)
+    if (multUnderTest > bestMult) {
+      bestMove = move
+      bestMult = multUnderTest
+    }
+  })
+  if (bestMult === 0) {
+    // If all of a Pokémon's moves are not
+    // available, provide some sort of default.
+    return {...Movepool.Struggle}
+  }
+  return {...bestMove}
+}
+
+/** Uses status first turn. Then go for high priority, large AOE moves with before/after effects. */
+const naughtyMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
+  const damageMoves = caster.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+  const secondaryMoves = caster.movepool
+      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+  const hasSupportMoves = secondaryMoves.length > 0
+  const isInDanger = caster.currentHp / caster.totalHp < 0.33
+
+  // Secondary move logic
+  if (hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+
+  // Locked-in moves
+  const lockInMove = getLockedInMove(caster)
+  if (lockInMove) return lockInMove
+
+  // Default move logic: Get move with net highest power.
+  let bestMove = caster.movepool[0]
+  let bestMult = 0
+  damageMoves.forEach(move => {
+    const multUnderTest = getNaughtyPower(caster, target, field, move)
+    if (multUnderTest > bestMult) {
+      bestMove = move
+      bestMult = multUnderTest
+    }
+  })
+  if (bestMult === 0) {
+    // If all of a Pokémon's moves are not
+    // available, provide some sort of default.
+    return {...Movepool.Struggle}
+  }
+  return {...bestMove}
+}
+
+/** Uses status first turn (if on target). Recovery moves when in danger. Then go for high priority, small AOE moves with before/after effects. */
+const jollyMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
+  const damageMoves = caster.movepool
+      .filter(m => !SupportMoves.includes(m.name as MoveId))
+  const secondaryMoves = caster.movepool
+      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+  const hasSupportMoves = secondaryMoves.length > 0
+  const healingMoves = secondaryMoves.filter(x => x.recovery)
+  const isInDanger = caster.currentHp / caster.totalHp < 0.33
+
+  // Secondary move logic
+  if (hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
+    const supportMove = {...randomItem(secondaryMoves)} as Move
+    const weatherMove = getWeatherChangeMove(supportMove, field)
+    if (weatherMove) return weatherMove
+  }
+  // TODO: Add allies into MoveSelection param
+  if (healingMoves.length && isInDanger) {
+    return randomItem(healingMoves)
+  }
+
+  // Locked-in moves
+  const lockInMove = getLockedInMove(caster)
+  if (lockInMove) return lockInMove
+
+  // Default move logic: Get move with net highest power.
+  let bestMove = caster.movepool[0]
+  let bestMult = 0
+  damageMoves.forEach(move => {
+    const multUnderTest = getJollyPower(caster, target, field, move)
+    if (multUnderTest > bestMult) {
+      bestMove = move
+      bestMult = multUnderTest
+    }
+  })
+  if (bestMult === 0) {
+    // If all of a Pokémon's moves are not
+    // available, provide some sort of default.
+    return {...Movepool.Struggle}
+  }
+  return {...bestMove}
+}
+
 export const moveSelection: Record<Nature, MoveSelection> = {
   Hardy: defaultMoveSelection,
   Adamant: adamantMoveSelection,
   Bold: boldMoveSelection,
   Timid: timidMoveSelection,
+  Modest: modestMoveSelection,
+  Calm: calmMoveSelection,
+  Naughty: naughtyMoveSelection,
+  Jolly: jollyMoveSelection,
   Docile: defaultMoveSelection,
   Serious: defaultMoveSelection,
   Bashful: defaultMoveSelection,
