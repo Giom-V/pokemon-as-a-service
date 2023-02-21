@@ -368,8 +368,15 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string
     target.heldItem.onCasterMove?.(caster, target, move, false)
     target.heldItem.onTargetMove?.(caster, target, move, false)
     target.heldItemConsumed = true
-    const hiLabel = ITEMS[target.heldItemKey!]?.label ?? target.heldItemKey
-    return new Log().add(`${caster.species} ${msg} ${target.species}'s ${hiLabel}!`)
+    const itemLookup = ITEMS[target.heldItemKey!]
+    const hiLabel = itemLookup.label ?? target.heldItemKey
+    const log = new Log().add(`${caster.species} ${msg} ${target.species}'s ${hiLabel}!`)
+    if (itemLookup.category !== 'berry') {
+      log.add(`${caster.species} spit the ${hiLabel} back out, as it is not actually food.`)
+      log.add(`That's really gross.`)
+      log.add(`Looks like it will need a deep clean. Better not use it for the rest of the battle.`)
+    }
+    return log
   }
   return new Log()
 }
@@ -1315,6 +1322,14 @@ export const Movepool: Movepool = {
     flavor: 'The user swings its bone at the target, which may cause a flinch.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Flinch(inp, 0.1),
+  },
+  'Bonemerang': {
+    name: 'Bonemerang', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.9, criticalHit: 1, power: 1.2,
+    flavor: 'The user throws its bone at the target, which hits coming and going.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.5, 2, 2)
   },
   'Bone Rush': {
     name: 'Bone Rush', type: 'Ground',
@@ -3008,6 +3023,22 @@ export const Movepool: Movepool = {
         move.power *= 1.5
       }
       return new Log()
+    }
+  },
+  'Explosion': {
+    name: 'Explosion',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 2.7,
+    type: 'Normal',
+    flavor: 'The user explodes in tremendeous fashion. It does devastating damage to all those nearby.',
+    aoe: 'Everyone',
+    onAfterMove: ({caster}) => {
+      caster.currentHp = 0
+      caster.fainted = true
+      return new Log().add(`${caster.species} exploded!!`)
     }
   },
   Extrasensory: {
@@ -6474,6 +6505,16 @@ export const Movepool: Movepool = {
       return new Log()
     }
   },
+  'Pay Day': {
+    name: 'Pay Day', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
+    accuracy: 1, power: 0.6, criticalHit: 1,
+    flavor: 'Golden coins are hurled at the foe. The field becomes covered in coinage.',
+    onAfterMove: ({prefix, field}) => {
+      field.sides[prefix].goldCoins = true
+      return new Log().add('Coins were scattered on the field')
+    }
+  },
   Peck: {
     name: 'Peck',
     accuracy: 1,
@@ -7899,7 +7940,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 2.25,
+    power: 2.2,
     type: 'Normal',
     flavor: 'The user blows up. It does devastating damage to all those nearby.',
     aoe: 'Everyone',

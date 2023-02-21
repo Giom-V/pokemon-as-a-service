@@ -61,7 +61,8 @@ const potwIntroducedGen7: MoveId[] = [
   'Vise Grip', 'Psybeam', 'Absorb', 'Psybeam', 'Tail Whip', 'Leer',
   'Growl', 'Twister', 'Beat Up', 'Harden', 'Constrict', 'Meditate',
   'Natural Gift', 'Revenge', 'Trick', 'Teeter Dance', 'Retaliate',
-  'Payback', 'Assurance', 'Reversal',
+  'Payback', 'Assurance', 'Reversal', 'Pay Day', 'Explosion',
+  'Bonemerang',
 ]
 
 // Sans Move Tutor 6 moves
