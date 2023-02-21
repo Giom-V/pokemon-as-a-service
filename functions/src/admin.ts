@@ -15,7 +15,7 @@ import {PokemonForm, PokemonId} from './../../shared/src/pokemon/types'
 import { optionallyRecycle } from './recycler';
 import * as B3 from './../../shared/src/badge3'
 import { getAllPokemon } from '../../shared/src/badge-inflate';
-import { get } from '../../shared/src/pokemon';
+import { datastore, get } from '../../shared/src/pokemon';
 import { regions } from '../../shared/src/pokedex';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 import tp from '../../shared/src/top-pokemon'
@@ -86,6 +86,10 @@ async function syncBadgesToSheet(auth) {
   const csv: any[] = [];
   const letsGooglePlayers = new Set();
 
+  const legendaries = Object.entries(datastore)
+    .filter(([key, value]) => value.rarity === 'LEGENDARY' || value.rarity === 'MYTHICAL')
+    .map(([key, value]) => key)
+
   // Function has limited memory, so hold a limited number of users at a time
   const LIMIT = 300
   let lastDoc
@@ -141,21 +145,22 @@ async function syncBadgesToSheet(auth) {
         const badge = new B3.Badge(badgeId)
         badge.personality.gender = '' // No gender badges?
         const legacy = badge.toLegacyString()
-        const db = get(legacy)!
+        const isLegend = legendaries.includes(legacy)
+        const sprite = badge.toSprite()
         if (validBadges.includes(badge.toSprite())) {
           if (settings) {
             if (settings.teamsSync === 'ALL' || settings.teamsSync === undefined) {
-              ldapList.add(badge.toSprite())
+              ldapList.add(sprite)
             } else if (settings.teamsSync == 'SHINY' && badge.personality.shiny) {
-              ldapList.add(badge.toSprite())
-            } else if (settings.teamsSync === 'LEGENDARY' && db.rarity === 'LEGENDARY') {
-              ldapList.add(badge.toSprite())
-            } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.personality.shiny && db.rarity === 'LEGENDARY') {
-              ldapList.add(badge.toSprite())
-            } else if (settings.teamsSync === 'RARE' && tp.c10Arr.includes(badge.toSprite())) {
-              ldapList.add(badge.toSprite())
+              ldapList.add(sprite)
+            } else if (settings.teamsSync === 'LEGENDARY' && isLegend) {
+              ldapList.add(sprite)
+            } else if (settings.teamsSync === 'SHINY_LEGENDARY' && badge.personality.shiny && isLegend) {
+              ldapList.add(sprite)
+            } else if (settings.teamsSync === 'RARE' && tp.c10Arr.includes(sprite)) {
+              ldapList.add(sprite)
             } else if (settings.teamsSync === 'FAVORITE' && badge.defaultTags?.includes('FAVORITE')) {
-              ldapList.add(badge.toSprite())
+              ldapList.add(sprite)
             } // else teamsSync === 'NONE' which we don't need logic to handle.
           }
         } else if (badge.id < 649) {
@@ -776,6 +781,7 @@ export const admin_notify_cron = functions.runWith(adminNotifyCron).pubsub.sched
             plotsReady++
           }
         })
+        if (plotsReady === 0) return
         sendNotification(user, {
           category: 'ITEM_DISPENSE',
           title: `There are ${plotsReady} berry plots ready to harvest`,
