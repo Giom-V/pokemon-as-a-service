@@ -56,13 +56,17 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
           this.src = quest(this.medal.badge)
           setTimeout(async () => {
             await this.updateCurrentStage()
-            this.loaded = true
+            setTimeout(() => {
+              this.loaded = true
+            }, 17)
           }, 1000)
         } else {
           this.src = quest(this.quest.badge)
           setTimeout(async () => {
             await this.updateQuest()
-            this.loaded = true
+            setTimeout(() => {
+              this.loaded = true
+            }, 17)
           }, 1000)
         }
       }
