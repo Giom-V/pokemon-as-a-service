@@ -826,7 +826,7 @@ export const hoennBuilder = {
   'potw-282': ensurePkmnBuilder({
     species: 'Gardevoir',
     type1: 'Psychic', type2: 'Fairy',
-    release: 'ultraball',
+    release: 'ultraball', gender: ['male', 'female'],
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     pokedex: 'GARDEVOIR has the ability to read the future. If it senses impending danger to its TRAINER, this POKéMON is said to unleash its psychokinetic energy at full power.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'], eggCycles: 20,
