@@ -99,6 +99,11 @@ export const BOTTLECAPS: ItemId[] = [
   'bottlecapspa', 'bottlecapspd',
 ]
 
+export const MINTS: ItemId[] = [
+  'minthardy', 'mintadamant', 'minttimid', 'mintnaughty',
+  'mintjolly', 'mintmodest', 'mintbold', 'mintcalm',
+]
+
 export const TYPE_GEMS: ItemId[] = [
   'firegem', 'watergem', 'electricgem', 'icegem', 'fightinggem', 'dragongem',
   'darkgem', 'rockgem', 'grassgem', 'groundgem', 'normalgem', 'buggem',

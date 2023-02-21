@@ -9,8 +9,8 @@
   </div>
 </mat-card>
 
-<mat-card>
-  <h1>Use a TM</h1>
+<collapsible-card>
+  <span title>Use a TM</span>
   <p>
     You can use a <strong>Technical Machine</strong> on some of your Pokémon if
     you have the TM. This will use up that TM.
@@ -23,7 +23,22 @@
       <move-span (click)="teachMove(tm.key)" move="{{tm.key.substring(3)}}"></move-span>
     </li>
   </ul>
-</mat-card>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Use a Mint</span>
+  <p>
+    You can change a Pokémon's nature by feeding them a minty snack.
+  </p>
+  <ul>
+    <li *ngFor="let mint of mints">
+      <sprite-item item="{{mint.key}}" *ngIf="mint.count > 0" (click)="useMint(mint.nature, mint.key)"></sprite-item>
+      <sprite-item item="{{mint.key}}" *ngIf="mint.count === 0"></sprite-item>
+      <span>×{{mint.count}}</span>
+      <small>&emsp;{{mint.description}}</small>
+    </li>
+  </ul>
+</collapsible-card>
 
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>
 

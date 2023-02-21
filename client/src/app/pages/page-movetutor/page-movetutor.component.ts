@@ -4,7 +4,7 @@ import { Component} from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { Badge, MATCH_FILTER, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_FILTER, MATCH_REQS, Nature, NatureDescription } from '../../../../../shared/src/badge3';
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -15,6 +15,7 @@ import { EvolutionComponent } from 'src/app/ui/evolution/evolution.component';
 
 enum Mode {
   TM = 1,
+  Mint = 2,
   Tutor3 = 3,
 }
 
@@ -36,6 +37,12 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
     key: ItemId
     count: number
   }[]
+  mints?: {
+    key: ItemId
+    count: number
+    nature: Nature
+    description: string
+  }[]
   heartScales: number = -1
   selection?: PokemonId
   selectionLabel?: string
@@ -43,6 +50,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
   currentMoves?: string[]
   newMoves?: string[]
   tm?: ItemId
+  mint?: ItemId
   mode: Mode = Mode.Tutor3
   exec = {
     confirm: false
@@ -66,6 +74,17 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
             count: user.items[item]
           }))
         this.filterTms = this.tms
+        this.mints = Object.keys(ITEMS).sort()
+          .filter(item => item.startsWith('mint'))
+          .map(item => ({
+            key: item as ItemId,
+            count: user.items[item] ?? 0,
+            nature: item.substring(4, 5).toUpperCase() + item.substring(5) as Nature,
+          })).map(item => ({
+            ...item,
+            description: NatureDescription[item.nature],
+          }))
+        console.log(this.mints)
       }
     })
 
@@ -133,6 +152,16 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
     this.pokemon.open()
   }
 
+  useMint(nature: Nature, mint: ItemId) {
+    this.mode = Mode.Mint
+    this.mint = mint
+    this.pokemon.usePredicate(x => {
+      const badge = new Badge(x)
+      return badge.personality.nature !== nature
+    })
+    this.pokemon.open()
+  }
+
   close() {
     this.dialog!.nativeElement.close()
   }
@@ -149,6 +178,9 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
             this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
           } else if (this.mode === Mode.TM) {
             await this.firebase.exec<F.UseTmTr.Req, F.UseTmTr.Res>('use_tmtr', { species: this.selection, item: this.tm })
+            this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
+          } else if (this.mode === Mode.Mint) {
+            await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_tmtr', { target: this.selection, item: this.mint })
             this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
           }
           this.firebase.refreshUser()
