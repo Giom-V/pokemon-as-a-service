@@ -103,7 +103,7 @@ export const settings = functions.https.onCall(async (data: F.Settings.Req, cont
 
   const usersRef = db.collection('users').doc(userId)
   let somethingHappened = false
-  for (const setting of settingKeys) {
+  for (const setting of Object.keys(data)) {
     if (data[setting] !== undefined) {
       await usersRef.update({
         [`settings.${setting}`]: data[setting]
@@ -111,7 +111,9 @@ export const settings = functions.https.onCall(async (data: F.Settings.Req, cont
       somethingHappened = true
     }
     if (setting.startsWith('notification')) {
+      console.log('Modify notifications:', setting)
       const [_, notificationType, notificationMethod] = setting.split('.')
+      console.log('Modify notifications part 2:', notificationType, notificationMethod)
       await usersRef.update({
         [`settings.notification.${notificationType}.${notificationMethod}`]: data[setting]
       })
