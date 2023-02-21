@@ -82,6 +82,11 @@ export interface Location {
    * Whether you can catch wild Unown here. Changes daily. Value is its form.
    */
   unown?: PokemonForm
+  /**
+   * For Minior, what kind of form can be found here.
+   * This should be applied to locations of type 'Mountain'.
+   */
+  meteor?: PokemonForm
 }
 
 export const iconMap: Record<WeatherType, string> = {
@@ -371,7 +376,7 @@ export const Globe = {
   }),
   'CA-CAL': assert<Location>({
     label:"Calgary", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇨🇦', id: 13,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'icysnow',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'icysnow', meteor: 'blue_meteor',
     fact: "This city's office has an Ursaring proof garbage bin.",
     weatherSpring:{Rain:0.1,Cloudy:0.15,Snow:0.075,Fog:0.075, Windy: 0.05},
     weatherSummer:{Rain:0.075,Fog:0.05,'Heat Wave':0.01,Thunderstorm:0.075,Cloudy:0.15, Windy: 0.05},
@@ -434,7 +439,7 @@ export const Globe = {
   }),
   'CH-ZRH': assert<Location>({
     label:"Zürich", region:"North Europe", terrain:"Mountain", flag: '🇨🇭', id: 20,
-    hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Zurich', vivillon: 'polar',
+    hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Zurich', vivillon: 'polar', meteor: 'green_meteor',
     fact: "This city has a cafe without spoons or knives.",
     weatherSpring:{Cloudy:0.25,Rain:0.1,Fog:0.05,"Diamond Dust":0.001,Snow:0.1, Windy: 0.05},
     weatherSummer:{Cloudy:0.25,Rain:0.1,Fog:0.1,Thunderstorm:0.1,'Heat Wave':0.05, Windy: 0.05},
@@ -443,7 +448,7 @@ export const Globe = {
   }),
   'CL-SCL': assert<Location>({
     label:"Santiago", region:"South America", terrain:"Mountain", flag: '🇨🇱', id: 21,
-    hemiLat: 'South', hemiLong: 'West', timezone: 'America/Santiago', vivillon: 'marine',
+    hemiLat: 'South', hemiLong: 'West', timezone: 'America/Santiago', vivillon: 'marine', meteor: 'indigo_meteor',
     fact: "This city has a cafe named after a Nobel Prize-winning poet.",
     weatherAutumn:{Fog:0.125,Rain:0.1,Thunderstorm:0.05,Cloudy:0.2, Snow: 0.01, Windy: 0.025},
     weatherWinter:{Snow:0.125,Rain:0.075,Fog:0.15,"Diamond Dust":0.001,Cloudy:0.225, Windy: 0.025},
@@ -623,7 +628,7 @@ export const Globe = {
   }),
   'FR-GNB': assert<Location>({
     label:"Grenoble", region:"North Europe", terrain: "Mountain", flag: '🇫🇷', id: 41,
-    hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'meadow',
+    hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'meadow', meteor: 'orange_meteor',
     fact: "This city's office will make you feel like you've climbed Everest",
     weatherSpring:{Rain:0.125,Thunderstorm:0.01,Snow:0.05,Cloudy:0.2, Windy: 0.05},
     weatherSummer:{Rain:0.1,Thunderstorm:0.1,Cloudy:0.2,'Heat Wave':0.1, Windy: 0.05},
@@ -911,7 +916,7 @@ export const Globe = {
   }),
   'PE-LIM': assert<Location>({
     label:"Lima", region:"South America", terrain:"Mountain", flag: '🇵🇪', id: 73,
-    hemiLat: 'South', hemiLong: 'West', timezone: 'America/Lima', vivillon: 'savanna',
+    hemiLat: 'South', hemiLong: 'West', timezone: 'America/Lima', vivillon: 'savanna', meteor: 'red_meteor',
     fact: "When you're in this country, take a chance to visit a landmark not named after a Pokémon",
     weatherAutumn:{'Heat Wave':0.05,Rain:0.2,Thunderstorm:0.1,Cloudy:0.2,Fog:0.15},
     weatherWinter:{Snow:0.025,Cloudy:0.225,Thunderstorm:0.025,Fog:0.1,Rain:0.2},
@@ -1181,7 +1186,7 @@ export const Globe = {
   }),
   'US-BEV': assert<Location>({
     label:"Beverly Hills", region:"North America", terrain:"Mountain", flag: '🇺🇸', id: 103,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains', meteor: 'violet_meteor',
     fact: "This city's office has the real food",
     weatherSpring:{Cloudy:0.15,Rain:0.1,'Heat Wave':0.01,Fog:0.05, Windy: 0.05},
     weatherSummer:{Fog:0.05,'Heat Wave':0.125,Rain:0.05,Cloudy:0.15,Thunderstorm:0.1, Windy: 0.05},
@@ -1190,7 +1195,7 @@ export const Globe = {
   }),
   'US-BLD': assert<Location>({
     label:"Boulder", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 104,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'yellow_meteor',
     fact: "This city's office has a human-sized block game",
     weatherSpring:{Rain:0.1,Thunderstorm:0.1,Snow:0.075,Fog:0.05, Windy: 0.05},
     weatherSummer:{Rain:0.1,'Heat Wave':0.2,Thunderstorm:0.1,Fog:0.05,Snow:0.03, Windy: 0.05},
@@ -1325,7 +1330,7 @@ export const Globe = {
   }),
   'US-DEN': assert<Location>({
     label:"Denver", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 119,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'blue_meteor',
     fact: "You can take a plane to this city. You don't need to climb a mile.",
     weatherSpring:{Fog:0.05,Cloudy:0.2,Rain:0.1,Snow:0.075, Windy: 0.075},
     weatherSummer:{Cloudy:0.175,Rain:0.075,Fog:0.025,'Heat Wave':0.075,Thunderstorm:0.1,Snow:0.03, Windy: 0.075},
@@ -1496,7 +1501,7 @@ export const Globe = {
   }),
   'US-PVU': assert<Location>({
     label:"Provo", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 138,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'green_meteor',
     fact: 'This city is full of fiber and Olympic spirit.',
     weatherSpring:{Cloudy:0.125,Rain:0.15,Snow:0.01,Thunderstorm:0.025,Fog:0.125, Windy: 0.05},
     weatherSummer:{Fog:0.125,Cloudy:0.125,Rain:0.05,Thunderstorm:0.15,'Heat Wave':0.05, Windy: 0.05},
@@ -1532,7 +1537,7 @@ export const Globe = {
   }),
   'US-SAN': assert<Location>({
     label:"San Diego", region:"North America", terrain:"Mountain", flag: '🇺🇸', id: 142,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains', meteor: 'indigo_meteor',
     fact: "This city's FunCo hosts regular social events.",
     weatherSpring:{Rain:0.025,Fog:0.05,'Heat Wave':0.025,Thunderstorm:0.05,Cloudy:0.2},
     weatherSummer:{Fog:0.05,'Heat Wave':0.1,Thunderstorm:0.075,Cloudy:0.2},
@@ -1577,7 +1582,7 @@ export const Globe = {
   }),
   'US-SLC': assert<Location>({
     label:"Salt Lake City", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 147,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'orange_meteor',
     fact: 'This city are quite healthy, with moderate amounts of fiber and sodium.',
     weatherSpring:{Fog:0.15,Thunderstorm:0.025,Rain:0.125,Cloudy:0.15, Snow: 0.01, Windy: 0.05},
     weatherSummer:{'Heat Wave':0.1,Rain:0.1,Fog:0.15,Thunderstorm:0.1,Cloudy:0.15, Windy: 0.05},
@@ -1595,7 +1600,7 @@ export const Globe = {
   }),
   'US-THN': assert<Location>({
     label:"Thornton", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 149,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'red_meteor',
     fact: "This city's office has a cafe which offers Surprise & Delight.",
     weatherSpring:{Rain:0.15,Thunderstorm:0.05,Cloudy:0.1,Fog:0.1,Snow:0.05, Windy: 0.05},
     weatherSummer:{Thunderstorm:0.15,Rain:0.05,'Heat Wave':0.05,Cloudy:0.1,Fog:0.1, Windy: 0.05},
