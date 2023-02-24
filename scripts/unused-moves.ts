@@ -62,7 +62,8 @@ const potwIntroducedGen7: MoveId[] = [
   'Growl', 'Twister', 'Beat Up', 'Harden', 'Constrict', 'Meditate',
   'Natural Gift', 'Revenge', 'Trick', 'Teeter Dance', 'Retaliate',
   'Payback', 'Assurance', 'Reversal', 'Pay Day', 'Explosion',
-  'Bonemerang',
+  'Bonemerang', 'Jump Kick', 'Water Sport', 'Heart Swap', 'Bind',
+  'Psycho Shift', 'Feint',
 ]
 
 // Sans Move Tutor 6 moves
@@ -108,11 +109,23 @@ const var6: MoveId[] = [
   'Power Shift',
 ]
 
-const introducedGen9: MoveId[] = []
+const introducedGen9: MoveId[] = [
+  'Comeuppance', 'Flower Trick', 'Aqua Step', 'Aqua Cutter', 'Axe Kick',
+  'Silk Trap', 'Jet Punch', 'Spicy Extract', 'Population Bomb',
+  'Ice Spinner', 'Triple Dive', 'Fillet Away', 'Kowtow Cleave',
+  'Torch Song', 'Raging Bull', 'Make It Rain', 'Pounce', 'Trailblaze',
+  'Chilling Water', 'Hyper Drill', 'Twin Beam', 'Double Shock',
+  'Armor Cannon', 'Bitter Blade', 'Ruination', 'Lumina Crash',
+]
 const potwIntroducedGen9: MoveId[] = []
 
 // ??
-const var7: MoveId[] = []
+const var7: MoveId[] = [
+  ...introducedGen8,
+  ...potwIntroducedGen8,
+  ...introducedGen9,
+  ...potwIntroducedGen9,
+]
 
 function addMove(move) {
   if (usedMap.has(move)) {

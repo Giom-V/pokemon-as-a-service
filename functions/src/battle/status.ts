@@ -699,6 +699,29 @@ const ProtectObstruct = assert<Status>({
   },
 })
 
+const ProtectSilky = assert<Status>({
+  name: 'ProtectSilky',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'ProtectSilky')
+    return nop()
+  },
+  onTargetMove: (inp) => {
+    const {caster, target, move} = inp
+    if (!getCondition(target, 'ProtectSilky')) return new Log()
+    if (['Single Ally', 'Self', 'All Allies'].includes(move.aoe)) return new Log()
+    const log = new Log()
+    if (move.power > 0) {
+      move.failed = true // Move fails
+      log.add(`${target.species} protected itself!`)
+      if (move.contact) {
+        log.push(BUFF_STAT(caster, inp, 'speed', -1))
+      }
+    }
+    return log
+  },
+})
+
 const Protect = assert<Status>({
   name: 'Protect',
   turnsActive: 0,
@@ -992,6 +1015,11 @@ const Octolocked = assert<Status>({
   },
 })
 
+// Applied to many moves as a specific marker
+const TrappedInBattle = assert<Status>({
+  name: 'TrappedInBattle', turnsActive: 0,
+})
+
 export const StatusMap = {
   Asleep,
   Burn,
@@ -1184,6 +1212,7 @@ export const ConditionMap = {
   Quick,
   ProtectQuick,
   ProtectWide,
+  ProtectSilky,
   Raid: assert<Status>({
     name: 'Raid',
     turnsActive: 0,
@@ -1336,6 +1365,7 @@ export const ConditionMap = {
     },
   }),
   ShellTrapped,
+  TrappedInBattle,
 }
 
 export type StatusId = keyof typeof StatusMap;

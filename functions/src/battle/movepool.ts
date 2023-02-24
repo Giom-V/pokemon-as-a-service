@@ -10,7 +10,6 @@ import { MoveId } from '../../../shared/src/type-move-meta'
 import * as T from './terrain'
 
 import { typeMatchup } from "./matchup"
-import { TeamsBadge } from "../../../shared/src/badge2"
 import { assert } from "@fleker/gents"
 
 type Movepool = {
@@ -755,6 +754,30 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', -1),
   },
+  'Aqua Cutter': {
+    name: 'Aqua Cutter',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 0.9,
+    type: 'Water',
+    flavor: 'The user strikes with the power of pressurized water. Critical hits are likely.',
+    aoe: 'Single Opponent',
+  },
+  'Aqua Jet': {
+    name: 'Aqua Jet',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Water',
+    priority: 1,
+    flavor: 'A swift tackle in a watery covering. This move goes quickly.',
+    aoe: 'Single Opponent',
+    contact: true,
+  },
   'Aqua Ring': {
     name: 'Aqua Ring',
     accuracy: Infinity,
@@ -770,18 +793,13 @@ export const Movepool: Movepool = {
       return new Log().add(`${caster.species} covered itself in a watery veil`)
     }
   },
-  'Aqua Jet': {
-    name: 'Aqua Jet',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 1,
-    power: 0.6,
-    type: 'Water',
-    priority: 1,
-    flavor: 'A swift tackle in a watery covering. This move goes quickly.',
-    aoe: 'Single Opponent',
-    contact: true,
+  'Aqua Step': {
+    name: 'Aqua Step', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user strikes with splashingly good dance moves. This raises its speed.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 1)
   },
   'Aqua Tail': {
     name: 'Aqua Tail',
@@ -801,6 +819,23 @@ export const Movepool: Movepool = {
     power: 0.75, accuracy: 1, criticalHit: 1,
     flavor: 'The user attacks with its arms multiple times in a row.',
     onBeforeMove: ({move}) => HIT_MANY(move, 0.15, 2, 5),
+  },
+  'Armor Cannon': {
+    name: 'Armor Cannon',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.4,
+    type: 'Fire',
+    flavor: 'The user draws fire from its body and launches. The damage is immense, but its own defenses lower.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(BUFF_STAT(inp.caster, inp, 'defense', -1))
+      log.push(BUFF_STAT(inp.caster, inp, 'spDefense', -1))
+      return log
+    }
   },
   Aromatherapy: {
     name: 'Aromatherapy', type: 'Grass', aoe: 'All Allies',
@@ -875,8 +910,8 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', zMoveFx: 'ResetStat',
     flavor: 'Causes the target to become infatuated.',
     onBeforeMove: (inp) => {
-      const genderCaster = new TeamsBadge(inp.caster.badge).gender
-      const genderTarget = new TeamsBadge(inp.target.badge).gender
+      const genderCaster = inp.caster.badge.personality.gender
+      const genderTarget = inp.target.badge.personality.gender
       if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
           inp.move.failed = true
           return new Log().add('It has no effect...')
@@ -968,6 +1003,27 @@ export const Movepool: Movepool = {
         move.power *= 2
       }
       return new Log()
+    }
+  },
+  'Axe Kick': {
+    name: 'Axe Kick',
+    accuracy: 0.9,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.7,
+    type: 'Fighting',
+    flavor: 'The user jumps in the air and thrusts its heel at the target. If it misses, it gets hurt. It is hits, the opponent might become confused.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: (inp) => {
+      return failsIfGravity(inp)
+    },
+    onAfterMove: (inp) => Confuse(inp, 0.3),
+    onMiss: ({caster}) => {
+      const log = new Log()
+      log.add(`${caster.species} kept going and crashed!`)
+      log.push(logDamage(caster, caster.totalHp / 6))
+      return log
     }
   },
   'Baby-Doll Eyes': {
@@ -1194,6 +1250,21 @@ export const Movepool: Movepool = {
       }
     },
   },
+  'Bind': {
+    name: 'Bind', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 1, power: 0.35,
+    flavor: 'The user curls around the target and binds them.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => {
+      const status = {...ConditionMap.Bound}
+      if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
+        status['longer'] = true
+      }
+      return APPLY_TEMP_STATUS(inp.target, status,
+        `${inp.target.species} became trapped!`)
+    },
+  },
   Bite: {
     name: 'Bite',
     accuracy: 1,
@@ -1205,6 +1276,22 @@ export const Movepool: Movepool = {
     flavor: 'The user bites its target with sharp fangs. It may cause flinching.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.3)
+  },
+  'Bitter Blade': {
+    name: 'Bitter Blade',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Fire',
+    flavor: 'The user slashes the target. Once the wound is open, it drains the target of its energy.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: ({caster, target, damage}) => {
+      const log = logDrain(caster, damage!, 2)
+      log.add(`${target.species} had its energy drained`)
+      return log
+    }
   },
   'Bitter Malice': {
     name: 'Bitter Malice', type: 'Ghost',
@@ -1640,8 +1727,8 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', zMoveFx: 'SpDefBuff2',
     flavor: 'Causes the target to become infatuated and lose special attack.',
     onBeforeMove: (inp) => {
-      const genderCaster = new TeamsBadge(inp.caster.badge).gender
-      const genderTarget = new TeamsBadge(inp.target.badge).gender
+      const genderCaster = inp.caster.badge.personality.gender
+      const genderTarget = inp.target.badge.personality.gender
       if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
           inp.move.failed = true
           return new Log().add('It has no effect...')
@@ -1704,6 +1791,18 @@ export const Movepool: Movepool = {
     flavor: 'The target is hit by a cacaphony of noise. It confuses the target.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Confuse(inp, 1)
+  },
+  'Chilling Water': {
+    name: 'Chilling Water',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.7,
+    type: 'Water',
+    flavor: "The user sprays the target with ice water. The target's attack subsequently drops",
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -1)
   },
   'Chip Away': {
     name: 'Chip Away', type: 'Normal',
@@ -1845,6 +1944,36 @@ export const Movepool: Movepool = {
     flavor: 'The user throws its fist multiple times in rapid succession.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({move}) => HIT_MANY(move, 0.18, 2, 5),
+  },
+  'Comeuppance': {
+    name: 'Comeuppance',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Dark',
+    flavor: 'The user retaliates based on the last damage done to it.',
+    aoe: 'Single Opponent',
+    onAfterMove: (input) => {
+      const {caster, move, target} = input
+      if (!caster.moves.lastMove) {
+        return new Log()
+      }
+      const hp = caster['metalBurstLastHp'] || caster.totalHp
+      const delta = hp - caster.currentHp
+      if (delta < 0) {
+        // Healed
+        move.failed = true
+        return new Log().add('Nothing happened')
+      }
+      caster['metalBurstLastHp'] = caster.currentHp
+      return applyStaticDamage(target, delta * 1.5, input)
+    },
+    onBeforeMove: ({move}) => {
+      move.power = 0
+      return nop()
+    },
   },
   Confide: {
     name: 'Confide', type: 'Normal', sound: true,
@@ -2487,6 +2616,22 @@ export const Movepool: Movepool = {
       const log = new Log()
       log.add('Hit two times')
       return log
+    }
+  },
+  'Double Shock': {
+    name: 'Double Shock', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.4, criticalHit: 1, accuracy: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user emits all of its electricity in one devastating shock. It loses all its charge.',
+    onAfterMove: ({caster}) => {
+      if (caster.type1 === 'Electric') {
+        caster.type1 = 'Status'
+      }
+      if (caster.type2 === 'Electric') {
+        caster.type2 = 'Status'
+      }
+      return new Log().add(`${caster.species} is feeling grounded`)
     }
   },
   'Double Slap': {
@@ -3156,6 +3301,20 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', zMoveFx: 'DefBuff1',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -2),
   },
+  'Feint': {
+    name: 'Feint', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.5, criticalHit: 1, accuracy: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: "Makes an attack. No it won't. Yes it will. Removes protect.",
+    onBeforeMove: ({target}) => {
+      if (getCondition(target, 'Protect')) {
+        // Break through Protect
+        removeCondition(target, 'Protect')
+      }
+      return new Log()
+    },
+  },
   'Feint Attack': {
     name: 'Feint Attack',
     accuracy: Infinity,
@@ -3200,6 +3359,32 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       return Flinch(inp, 0.2)
+    }
+  },
+  'Fillet Away': {
+    name: 'Fillet Away',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    flavor: 'The user cuts its HP in half to boost its attacking stats as well as its speed.',
+    aoe: 'Self', zMoveFx: 'Heal',
+    onBeforeMove: ({caster, move}) => {
+      const log = new Log()
+      if (caster.currentHp <= caster.totalHp / 2) {
+        move.failed = true
+        log.add(`${caster.species} is too weak`)
+      }
+      return log
+    },
+    onAfterMove: (inp) => {
+      const log = logDamage(inp.caster, inp.caster.totalHp / 2)
+      log.push(BUFF_STAT(inp.caster, inp, 'attack', 2))
+      log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 2))
+      log.push(BUFF_STAT(inp.caster, inp, 'speed', 2))
+      return log
     }
   },
   'Final Gambit': {
@@ -3524,6 +3709,13 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  'Flower Trick': {
+    name: 'Flower Trick', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.9, accuracy: Infinity, criticalHit: Infinity,
+    aoe: 'Single Opponent',
+    flavor: "The user gives flowers to the target. Oh no, it's a trap! This move always hits and is always a critical hit."
+  },
   'Fly': {
     name: 'Fly',
     accuracy: 0.95,
@@ -3727,8 +3919,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
       // TODO: Switch to a falsy statement
-      const badge = new TeamsBadge(caster.badge)
-      if (badge['affectionate']) {
+      if (!caster.badge.personality.affectionate) {
         move.power *= 2
       }
       return new Log()
@@ -4330,6 +4521,20 @@ export const Movepool: Movepool = {
     flavor: 'The user emits a burst of healing energy at the target.',
     onAfterMove: ({target}) => logHeal(target, target.totalHp/2)
   },
+  'Heart Swap': {
+    name: 'Heart Swap', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    criticalHit: 0, accuracy: Infinity, power: 0,
+    flavor: 'The user switches hearts with the target, switching stats as well.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => {
+      const targetStats = {...inp.target.statBuffs}
+      const casterStats = {...inp.caster.statBuffs}
+      inp.target.statBuffs = casterStats
+      inp.caster.statBuffs = targetStats
+      return new Log().add(`${inp.caster.species} swapped stats with ${inp.target.species}`)
+    },
+  },
   'Heart Stamp': {
     name: 'Heart Stamp', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
@@ -4601,6 +4806,20 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: RECHARGE
   },
+  'Hyper Drill': {
+    name: 'Hyper Drill', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.2, criticalHit: 1, accuracy: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: "Spins its body at high speed as it strikes the target. Removes protect.",
+    onBeforeMove: ({target}) => {
+      if (getCondition(target, 'Protect')) {
+        // Break through Protect
+        removeCondition(target, 'Protect')
+      }
+      return new Log()
+    },
+  },
   'Hyper Fang': {
     name: 'Hyper Fang',
     accuracy: 0.9,
@@ -4743,6 +4962,20 @@ export const Movepool: Movepool = {
     priority: 1,
     flavor: 'The user chucks an icy brick swiftly.',
     aoe: 'Single Opponent',
+  },
+  'Ice Spinner': {
+    name: 'Ice Spinner', type: 'Ice',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user spins with icy elegance and strikes the target. This attack will dig up all terrain and deal damage.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: ({field}) => {
+      if (field.terrain) {
+        field.terrain = undefined
+        return new Log().add('The terrain was dug up!')
+      }
+      return new Log()
+    }
   },
   'Icicle Crash': {
     name: 'Icicle Crash',
@@ -4940,6 +5173,19 @@ export const Movepool: Movepool = {
     flavor: 'The user bites down quite hard on the opponent, keeping them both in the match.',
     // This effect is not applicable
   },
+  'Jet Punch': {
+    name: 'Jet Punch',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Water',
+    priority: 1,
+    flavor: 'A swift punch covered by a torrent. This move goes quickly.',
+    aoe: 'Single Opponent',
+    contact: true,
+  },
   Judgment: {
     name: 'Judgment', type: 'Normal',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -4973,6 +5219,26 @@ export const Movepool: Movepool = {
       }
       return move.type
     },
+  },
+  'Jump Kick': {
+    name: 'Jump Kick',
+    accuracy: 0.95,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.2,
+    type: 'Fighting',
+    flavor: 'The user jumps into the air and tries to strike. If it misses, it gets hurt.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: (inp) => {
+      return failsIfGravity(inp)
+    },
+    onMiss: ({caster}) => {
+      const log = new Log()
+      log.add(`${caster.species} kept going and crashed!`)
+      log.push(logDamage(caster, caster.totalHp / 6))
+      return log
+    }
   },
   'Jungle Healing': {
     name: 'Jungle Healing', type: 'Grass',
@@ -5034,6 +5300,17 @@ export const Movepool: Movepool = {
       }
       return nop()
     }
+  },
+  'Kowtow Cleave': {
+    name: 'Kowtow Cleave',
+    accuracy: Infinity,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.05, contact: true,
+    type: 'Dark',
+    flavor: 'The user bows its head. Oh no, its head has a giant blade on it! This move always hits.',
+    aoe: 'Single Opponent',
   },
   "Land's Wrath": {
     name: "Land's Wrath", type: 'Ground',
@@ -5291,6 +5568,14 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.Lucky,
       `${inp.caster.species} spoke an incantation.`)
   },
+  'Lumina Crash': {
+    name: 'Lumina Crash', type: 'Psychic',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: "The user releases a burst of light from its mind. The target's special defense drops harshly.",
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', -2)
+  },
   'Lunar Blessing': {
     name: 'Lunar Blessing', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
@@ -5456,6 +5741,19 @@ export const Movepool: Movepool = {
       move.power = power[mag]
       return new Log().add(`Magnitude ${mag}!`)
     },
+  },
+  'Make It Rain': {
+    name: 'Make It Rain', type: 'Steel',
+    attackKey: 'spAttack', defenseKey: 'spDefense', aoe: 'Single Opponent',
+    accuracy: 1, power: 1.4, criticalHit: 1,
+    flavor: 'Golden coins are hurled at opponents. As coins cover the field, the user loses special attack.',
+    onAfterMove: (inp) => {
+      inp.field.sides[inp.prefix].goldCoins = true
+      const log = new Log()
+      log.push(BUFF_STAT(inp.caster, inp, 'spAttack', -1))
+      log.add('Coins were scattered on the field')
+      return log
+    }
   },
   'Mat Block': {
     name: 'Mat Block', type: 'Fighting',
@@ -6766,6 +7064,31 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  'Population Bomb': {
+    name: 'Population Bomb',
+    accuracy: 0.9,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Rock',
+    flavor: 'The user gathers its friends to launch a combo attack.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.4, 1, 10),
+  },
+  'Pounce': {
+    name: 'Pounce',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    contact: true,
+    criticalHit: 1,
+    power: 0.7,
+    type: 'Bug',
+    flavor: "The user pounces with a stinger of some kind. The target's speed subsequently drops",
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
+  },
   Pound: {
     name: 'Pound',
     accuracy: 1,
@@ -7086,6 +7409,29 @@ export const Movepool: Movepool = {
     flavor: 'The user strikes the target with a physical manifestation of psychic energy. Critical hits are more likely.',
     aoe: 'Single Opponent',
   },
+  'Psycho Shift': {
+    name: 'Psycho Shift',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Psychic',
+    flavor: 'The user uses telepathy to transfer its status condition to the target.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({caster, move}) => {
+      if (!caster.status) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: ({caster, target}) => {
+      target.status = {...caster.status!}
+      caster.status = undefined
+      return new Log().add(`${caster.species} transferred its ${target.status?.name} to ${target.species}`)
+    }
+  },
   'Psyshield Bash': {
     name: 'Psyshield Bash', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
@@ -7235,6 +7581,39 @@ export const Movepool: Movepool = {
       return new Log().add(`${caster.species} became the center of attention`)
     }
   },
+  'Raging Bull': {
+    name: 'Raging Bull', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.1, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user rampages and charges with fury. Its type depends on its breed.',
+    onGetType: (caster) => {
+      return caster.type2 ?? caster.type1
+    },
+    onBeforeMove: ({move, field, targetPrefix}) => {
+      if (field.sides[targetPrefix].reflect) {
+        // If reflect is up, this move will break it
+        // But first we need to wait after damage is done
+        // So let's just double the move power to simulate
+        // the reflect breaking
+        move.power *= 2
+      }
+      return new Log()
+    },
+    onAfterMove: ({field, targetPrefix}) => {
+      // Break screens
+      const log = new Log()
+      if (field.sides[targetPrefix].reflect) {
+        log.add('The reflected barrier shattered')
+        field.sides[targetPrefix].reflect = 0
+      }
+      if (field.sides[targetPrefix].lightscreen) {
+        log.add('The light screen shattered')
+        field.sides[targetPrefix].lightscreen = 0
+      }
+      return log
+    }
+  },
   'Raging Fury': {
     name: 'Raging Fury', type: 'Fire',
     attackKey: 'attack', defenseKey: 'defense',
@@ -7242,7 +7621,6 @@ export const Movepool: Movepool = {
     aoe: 'Random Opponent',
     flavor: 'The user rampages with fiery power, then becoming confused.',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap['Fury Raging']),
-
   },
   'Raid Heal': {
     name: 'Raid Heal',
@@ -7438,16 +7816,8 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with the power of friendship',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
-      const hiLabel = ITEMS[caster.heldItemKey!].label
-      // TODO: deprecate this method of boosting power
-      if (caster.heldItem && !caster.heldItemConsumed) {
-        if (hiLabel === 'Pomeg Berry' ||
-            hiLabel === 'Kelpsy Berry') {
-          move.power *= 2
-        }
-      }
-      const badge = new TeamsBadge(caster.badge)
-      if (badge['affectionate']) {
+      const badge = caster.badge
+      if (badge.personality.affectionate) {
         move.power *= 2
       }
       return new Log()
@@ -7664,6 +8034,24 @@ export const Movepool: Movepool = {
       }
       return log
     },
+  },
+  "Ruination": {
+    name: "Ruination", type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.01, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The power of ruin is called upon in order to deal a halving blow to the target.',
+    onBeforeMove: ({target, move}) => {
+      move.power = 0 // Zero out
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: ({target}) => {
+      return logDamage(target, target.currentHp / 2)
+    }
   },
   'Sacred Fire': {
     name: 'Sacred Fire',
@@ -8154,6 +8542,16 @@ export const Movepool: Movepool = {
     flavor: 'The user emits a sinister beam of light. The target might be confused by this.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Confuse(inp, 0.1),
+  },
+  'Silk Trap': {
+    name: 'Silk Trap', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    priority: 4,
+    aoe: 'Self', zMoveFx: 'DefBuff1',
+    flavor: 'The user protects itself with spun silk. If the target strikes head-on, it will slow down.',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectSilky,
+      `${inp.caster.species} protected itself`)
   },
   'Silver Wind': {
     name: 'Silver Wind',
@@ -8674,6 +9072,19 @@ export const Movepool: Movepool = {
       target.speed = casterSpd
       const log = new Log()
       log.add(`${caster.species} and ${target.species} swapped their Speed stats`)
+      return log
+    }
+  },
+  'Spicy Extract': {
+    name: 'Spicy Extract', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Single Opponent',
+    flavor: 'The user spits spicy dust at the target. Their attack will raise dramatically but their defense will drop dramatically.',
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(BUFF_STAT(inp.target, inp, 'attack', 2))
+      log.push(BUFF_STAT(inp.target, inp, 'defense', -2))
       return log
     }
   },
@@ -9659,6 +10070,13 @@ export const Movepool: Movepool = {
       return new Log().add(`${target.species}'s stat changes were flipped.'`)
     }
   },
+  'Torch Song': {
+    name: 'Torch Song', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1, aoe: 'Single Opponent', sound: true,
+    flavor: 'A fiery song only raises its special attack with lyric.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 1)
+  },
   'Toxic': {
     name: 'Toxic',
     accuracy: 0.9,
@@ -9717,6 +10135,14 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Trailblaze': {
+    name: 'Trailblaze', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.7, accuracy: 1, criticalHit: 1,
+    flavor: 'The user rushes out of the brush to strike. This raises its speed.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 1)
+  },
   Transform: {
     name: 'Transform',
     accuracy: Infinity,
@@ -9729,7 +10155,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', zMoveFx: 'Heal',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
-      const species = Pkmn.get(target.badge)!
+      const species = Pkmn.get(target.badge.toLegacyString())!
       caster.type1 = species.type1
       caster.type2 = species.type2
       // Mirror opponent stats, but don't let Ditto get too OP
@@ -9870,6 +10296,18 @@ export const Movepool: Movepool = {
       return new Log().add('Struck thrice!')
     },
   },
+  'Triple Dive': {
+    name: 'Triple Dive',
+    accuracy: 0.95,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Water',
+    flavor: 'The user rises from the water in a stunning pose, striking the target thrice.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.5, 3, 3),
+  },
   'Triple Kick': {
     name: 'Triple Kick',
     accuracy: 0.9,
@@ -9893,6 +10331,14 @@ export const Movepool: Movepool = {
     flavor: "The user kicks the target with the power of the tropics. The target's attack subsequently drops",
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -1)
+  },
+  'Twin Beam': {
+    name: 'Twin Beam', type: 'Psychic',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    aoe: 'Single Opponent',
+    power: 1, accuracy: 1, criticalHit: 1,
+    flavor: "The user issues a beam from its head. Then it issues a beam from its other head.",
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.4, 2, 2),
   },
   'Twineedle': {
     name: 'Twineedle', type: 'Bug',
@@ -10146,6 +10592,24 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     priority: 1,
     onBeforeMove: ({move}) => HIT_MANY(move, 0.15, 2, 5),
+  },
+  'Water Sport': {
+    name: 'Water Sport',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Ground',
+    flavor: 'The user covers the field in puddles. Fire-type moves weaken.',
+    aoe: 'Everyone', zMoveFx: 'SpDefBuff1',
+    onBeforeMove: noop,
+    onAfterMove: ({field}) => {
+      const log = new Log()
+      field.waterSport = 5
+      log.add('Shallow puddles covered the field.')
+      return log
+    }
   },
   'Water Spout': {
     name: 'Water Spout',
