@@ -6,9 +6,10 @@ import { getCondition, ZMoveStatus } from "./movepool"
 import { MoveId } from "../../../shared/src/type-move-meta"
 import { TerrainEvent } from "./terrain"
 import { ItemId } from "../../../shared/src/items-list"
+import { Badge } from "../../../shared/src/badge3"
 
 export interface Pokemon extends PokemonDoc {
-  badge: string
+  badge: Badge
   ability?: Ability
   heldItem?: Item
   heldItemKey?: ItemId
@@ -376,6 +377,10 @@ export interface Field {
    * Number of turns remaining for Mud Sport.
    */
   mudSport: number
+  /**
+   * Number of turns remaining for Water Sport.
+   */
+  waterSport: number
   /**
    * Number of turns remaining for Trick Room.
    */

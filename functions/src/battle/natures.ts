@@ -155,6 +155,7 @@ const itemFieldModifier = (caster, field, move) => {
   ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
   ((move.type === 'Water' && field.weather.name === 'Rain') ? 1.5 : 1) *
   ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1) *
+  ((move.type === 'Fire' && field.fireSport) ? 0.5 : 1) *
   ((move.type === 'Grass' && field.terrain?.name === 'Grassy') ? 1.3 : 1) *
   ((move.type === 'Electric' && field.terrain?.name === 'Electric') ? 1.3 : 1) *
   ((move.type === 'Psychic' && field.terrain?.name === 'Psychic') ? 1.3 : 1) *

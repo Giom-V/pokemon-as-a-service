@@ -360,6 +360,10 @@ export function attack(params: AttackParams): Log {
       if (field.mudSport && move.type === 'Electric') {
         targetMovePower /= 2 // Halve the base power of Electric-type moves
       }
+
+      if (field.waterSport && move.type === 'Fire') {
+        targetMovePower /= 2 // Halve the base power of Fire-type moves
+      }
   
       if (applyReflect(field, prefix) && move.attackKey === 'attack') {
         targetMovePower /= 2 // Halve the base power of physical attacks
@@ -960,6 +964,9 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   if (field.mudSport) {
     field.mudSport--
   }
+  if (field.waterSport) {
+    field.waterSport--
+  }
   if (field.trickRoom) {
     field.trickRoom--
   }
@@ -1045,6 +1052,7 @@ export function execute(
     weather,
     trickRoom: 0,
     mudSport: 0,
+    waterSport: 0,
     magicRoom: 0,
     wonderRoom: 0,
     ions: false,
@@ -1228,7 +1236,7 @@ async function matchup(
   const playerPokemon = players.map((badge, index) => {
     const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
-      badge: badge.toLegacyString(),
+      badge: badge,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -1253,7 +1261,7 @@ async function matchup(
   const opponentPokemon = opponents.map((badge, index) => {
     const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
-      badge: badge.toLegacyString(),
+      badge: badge,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,

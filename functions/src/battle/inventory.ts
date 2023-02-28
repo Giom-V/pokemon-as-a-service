@@ -169,7 +169,7 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   holder.spDefense *= (mega.spDefense / pkmn.spDefense)
   holder.speed *= (mega.speed / pkmn.speed)
   holder.weight *= (mega.weight / pkmn.weight)
-  if (mega.type2) {
+  if ('type2' in mega) {
     holder.type2 = mega.type2
   }
   // Modify & replace first few move slots
@@ -247,7 +247,7 @@ export function complexZCrystal(zLookup: MoveId): Item {
         return new Log().add(`${caster.species}'s Z-Crystal has no logic. This is a bug.`)
       }
       // How will this handle standard v Alolan Raichu?
-      if (entry.holder.filter(x => x === caster.badge).length === 0) {
+      if (entry.holder.filter(x => x === caster.badge.toLegacyString()).length === 0) {
         return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
       }
       const hasValidMove = (() => {
@@ -768,7 +768,7 @@ export const Inventory: Inventory = {
   deepseatooth: {
     onBattleStart: (caster) => {
       // Doubles spattack stat of Clamperl
-      if (new TeamsBadge(caster.badge).toSimple() === P.Clamperl) {
+      if (caster.species === 'Clamperl') {
         caster.spAttack *= 2
       }
       return new Log()
@@ -777,7 +777,7 @@ export const Inventory: Inventory = {
   deepseascale: {
     onBattleStart: (caster) => {
       // Doubles spdef stat of Clamperl
-      if (new TeamsBadge(caster.badge).toSimple() === P.Clamperl) {
+      if (caster.species === 'Clamperl') {
         caster.spDefense *= 2
       }
       return new Log()

@@ -592,7 +592,7 @@ async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId,
   const playerPokemon = players.map((badge, index) => {
     const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
-      badge: badge.toLegacyString(),
+      badge: badge,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -618,7 +618,7 @@ async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId,
   const bossHeldItemKey = bossHeldItem[opponent] || 'lum'
   const opponentPokemon: Pokemon = {
     ...Pkmn.get(opponent)!,
-    badge: opponent,
+    badge: Badge.fromLegacy(opponent),
     fainted: false,
     totalHp: (data.hp || 50) * 4,
     currentHp: (data.hp || 50) * 4,
@@ -704,6 +704,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       raidRecord = [0, 1, 0, 0]
     }
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
+
     // Player then captures the Pokémon
     const claimedBoss = Badge.create(raid.boss)
     claimedBoss.personality.pokeball = 'premierball'
@@ -719,6 +720,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
         researchCurrent,
       })
     } else {
+      prizesMap[userId].unshift('Prize allocation failed: Manual claim')
       console.log('Cannot update database right now')
     }
 
@@ -988,25 +990,25 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
     // Run in sequence as there seems to be a larger issue happening when this
     // runs in parallel. The function seems to just stop and timeout.
     for (const userId of playerIds) {
-      if (mandateClaim) {
-        prizesMap[userId].unshift(
-          'Prize allocation failed: Must get manually.'
-        )
-        claimUsers.push(userId)
-      } else {
-        try {
-          const mult = result.field.sides.Your.goldCoins ? 2 : 1
-          await prizesPromise(raidId, raid, prizesMap, userId, result, mult)
-          console.log(`${raidId} - Prize allocation complete for ${userId}`)
-        } catch (e) {
-          // Adjust notifications?
-          console.error(`${raidId} - Transaction failed for ${userId}: ${e}`)
+      try {
+        const mult = result.field.sides.Your.goldCoins ? 2 : 1
+        await prizesPromise(raidId, raid, prizesMap, userId, result, mult)
+        console.log(`${raidId} - Prize allocation complete for ${userId}`)
+      } catch (e) {
+        // Adjust notifications?
+        console.error(`${raidId} - Transaction failed for ${userId}: ${e}`)
+        if (prizesMap[userId]) {
           prizesMap[userId].unshift(
             'Prize allocation failed: ' +
             e.toString()
           )
-          claimUsers.push(userId)
+        } else {
+          prizesMap[userId] = [
+            'Prize allocation failed: ' +
+            e.toString()
+          ]
         }
+        claimUsers.push(userId)
       }
     }
     console.log(`${raidId} - Prizes Map: ${JSON.stringify(prizesMap)}`)

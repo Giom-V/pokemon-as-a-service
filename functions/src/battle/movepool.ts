@@ -11137,7 +11137,7 @@ export const Movepool: Movepool = {
   'Raid Swarm': {
     name: 'Raid Swarm', type: 'Bug',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 0.9, criticalHit: 2, accuracy: Infinity,
     aoe: 'Single Opponent', hide: true,
     flavor: 'The raid boss calls others for help. Its stats will slowly raise over several turns.',
     onAfterMove: (inp) => {
@@ -11148,7 +11148,7 @@ export const Movepool: Movepool = {
   'Raid Normalize': {
     name: 'Raid Normalize', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1, criticalHit: 2, accuracy: Infinity,
+    power: 1.1, criticalHit: 2, accuracy: Infinity,
     aoe: 'Single Opponent', hide: true,
     flavor: 'The raid boss puts the target in a box. All of its moves suddenly become Normal-type.',
     onAfterMove: ({target}) => {
@@ -11161,7 +11161,7 @@ export const Movepool: Movepool = {
   'Raid Sprint': {
     name: 'Raid Sprint', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1, criticalHit: 2, accuracy: Infinity,
+    power: 1.1, criticalHit: 2, accuracy: Infinity,
     aoe: 'Single Opponent', hide: true,
     flavor: 'The raid boss puts all its energy into a sudden burst of speed. Its moves raise in priority. Physical attacks will do more damage.',
     onAfterMove: ({caster}) => {
@@ -11178,7 +11178,7 @@ export const Movepool: Movepool = {
   'Raid Headwinds': {
     name: 'Raid Headwinds', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.85, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss unleashes a gust of wind. Those struck will find moves drop in priority.',
     onAfterMove: (inp) => {
@@ -11194,7 +11194,7 @@ export const Movepool: Movepool = {
   'Raid Boil': {
     name: 'Raid Boil', type: 'Fire',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss unleashes releases boiling hot liquid on opponents. If weak, they will burn. Else their stats will drop.',
     onAfterMove: (inp) => {
@@ -11213,7 +11213,7 @@ export const Movepool: Movepool = {
   'Raid Haze': {
     name: 'Raid Haze', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss unleashes a murky haze. Any stat drops it has will be cleared. If a weak Pokémon breathes this in, they are badly poisoned.',
     onAfterMove: (inp) => {
@@ -11234,7 +11234,7 @@ export const Movepool: Movepool = {
   'Raid Sparkle': {
     name: 'Raid Sparkle', type: 'Fairy',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss starts shining brightly. Opponents must look away and their accuracy will drop.',
     onAfterMove: (inp) => {
@@ -11245,7 +11245,7 @@ export const Movepool: Movepool = {
   'Raid Shadow': {
     name: 'Raid Shadow', type: 'Ghost',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss dissolves into a shadow. Moves will become harder to land.',
     onAfterMove: (inp) => {
@@ -11257,7 +11257,7 @@ export const Movepool: Movepool = {
   'Raid Mind Read': {
     name: 'Raid Mind Read', type: 'Psychic',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 1, criticalHit: 2, accuracy: Infinity,
+    power: 1.1, criticalHit: 2, accuracy: Infinity,
     aoe: 'Single Opponent', hide: true,
     flavor: 'The raid boss predicts the future. Its next moves will always hit. Special attacks will do even more damage.',
     onAfterMove: ({caster}) => {
@@ -11268,7 +11268,7 @@ export const Movepool: Movepool = {
   'Raid Thief': {
     name: 'Raid Thief', type: 'Dark',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss steals the stat boosts of its opponent.',
     onAfterMove: (inp) => {
@@ -11299,7 +11299,7 @@ export const Movepool: Movepool = {
   'Raid Smelt': {
     name: 'Raid Smelt', type: 'Steel',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss creates an environment of hot, flowing iron. Those weak will see stats drop. Those resistant will lose energy.',
     onAfterMove: (inp) => {
@@ -11318,17 +11318,18 @@ export const Movepool: Movepool = {
   'Raid Rogue Wave': {
     name: 'Raid Rogue Wave', type: 'Water',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 0.6, criticalHit: 2, accuracy: Infinity, priority: 1,
+    power: 1, criticalHit: 2, accuracy: Infinity, priority: 1,
     aoe: 'All Opponents', hide: true,
-    flavor: 'The raid boss surprises opponents with a sudden wave. They will flinch.',
+    flavor: 'The raid boss surprises opponents with a sudden wave. They will flinch. Shallow puddles remain afterwards.',
     onAfterMove: (inp) => {
+      inp.field.waterSport = 2
       return Flinch(inp, 1)
     }
   },
   'Raid Shroom Burst': {
     name: 'Raid Shroom Burst', type: 'Grass',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 1.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss emits a burst of spores onto the field. Those who breathe it in will get a status effect and a stat will be lowered.',
     onAfterMove: (inp) => {
@@ -11345,7 +11346,7 @@ export const Movepool: Movepool = {
   'Raid Supercool': {
     name: 'Raid Supercool', type: 'Ice',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 1, criticalHit: 2, accuracy: Infinity,
+    power: 1.1, criticalHit: 2, accuracy: Infinity,
     aoe: 'Single Opponent', hide: true,
     flavor: 'The raid boss suddenly sets the environment to absolute zero around the target. They will freeze.',
     onAfterMove: (inp) => {
@@ -11355,7 +11356,7 @@ export const Movepool: Movepool = {
   'Raid Voltage Drop': {
     name: 'Raid Voltage Drop', type: 'Electric',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 0.7, criticalHit: 2, accuracy: Infinity,
+    power: 1.3, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss discharges energy into the air with a whiff of ozone. Opposing moves will become weaker in power.',
     onAfterMove: ({target, field}) => {
@@ -11371,13 +11372,13 @@ export const Movepool: Movepool = {
   'Raid High Ground': {
     name: 'Raid High Ground', type: 'Ground',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.7, criticalHit: 2, accuracy: Infinity,
+    power: 1.3, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
-    flavor: 'The raid boss raises itself onto an overlook. Its moves will become stronger in power.',
+    flavor: 'The raid boss raises itself onto an overlook. Its moves will become stronger in power. Mud will cover the field afterwards.',
     onAfterMove: ({caster, field}) => {
       field.mudSport = 2
       caster.movepool.forEach(move => {
-        move.power += 0.2
+        move.power += 0.1
       })
       return new Log()
         .add('Mud covered the field.')
@@ -11387,7 +11388,7 @@ export const Movepool: Movepool = {
   'Raid Vetrification': {
     name: 'Raid Vetrification', type: 'Rock',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.8, criticalHit: 2, accuracy: Infinity,
+    power: 0.9, criticalHit: 2, accuracy: Infinity,
     aoe: 'Single Opponent', hide: true,
     flavor: 'The raid boss begins turning the target into glass. Their stats will drop over time.',
     onAfterMove: (inp) => {
@@ -11396,6 +11397,74 @@ export const Movepool: Movepool = {
     }
   },
   /* Max Moves Listings */
+  'Max Flare': {
+    name: 'Max Flare',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Fire',
+    flavor: 'The user unleashes a Fiery max move. This causes intense sunlight to be drawn to the field.',
+    aoe: 'Single Opponent', hide: true,
+    onAfterMove: ({field}) => {
+      const log = new Log()
+      field.weather = {...Weathers['Heat Wave']}
+      log.add('The sky grew bright and warm.')
+      return log
+    }
+  },
+  'Max Rockfall': {
+    name: 'Max Rockfall',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Water',
+    flavor: 'The user unleashes a Rocking max move. This causes a sandstorm to be drawn to the field.',
+    aoe: 'Single Opponent', hide: true,
+    onAfterMove: ({field}) => {
+      const log = new Log()
+      field.weather = {...Weathers['Sandstorm']}
+      log.add('The sky grew thick with sand.')
+      return log
+    }
+  },
+  'Max Geyser': {
+    name: 'Max Geyser',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Water',
+    flavor: 'The user unleashes a Moist max move. This causes a torrential downpour to be drawn to the field.',
+    aoe: 'Single Opponent', hide: true,
+    onAfterMove: ({field}) => {
+      const log = new Log()
+      field.weather = {...Weathers['Rain']}
+      log.add('The sky grew stormy and wet.')
+      return log
+    }
+  },
+  'Max Hailstorm': {
+    name: 'Max Hailstorm',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Ice',
+    flavor: 'The user unleashes a Chilly max move. This causes a hailstorm to be drawn to the field.',
+    aoe: 'Single Opponent', hide: true,
+    onAfterMove: ({field}) => {
+      const log = new Log()
+      field.weather = {...Weathers['Snow']}
+      log.add('The sky grew dark and cold. Hail is starting to fall.')
+      return log
+    }
+  },
   /* G-Max Moves Listings */
 }
 
