@@ -8,6 +8,9 @@ import { sinnohBuilder } from "./pokemon/sinnoh"
 import { unovaBuilder } from "./pokemon/unova"
 import { kalosBuilder } from "./pokemon/kalos"
 import { alolaBuilder } from "./pokemon/alola"
+import { galarBuilder } from "./pokemon/galar"
+import { hisuiBuilder } from "./pokemon/hisui"
+import { paldeaBuilder } from "./pokemon/paldea"
 
 export const datastoreBuilder = {
   ...kantoBuilder,
@@ -17,6 +20,9 @@ export const datastoreBuilder = {
   ...unovaBuilder,
   ...kalosBuilder,
   ...alolaBuilder,
+  ...galarBuilder,
+  ...hisuiBuilder,
+  ...paldeaBuilder,
 }
 
 function getArray<T>(val: T[] | T | undefined): T[] {
@@ -52,6 +58,9 @@ export const sinnoh = assertPkmnDocs(sinnohBuilder);
 export const unova = assertPkmnDocs(unovaBuilder);
 export const kalos = assertPkmnDocs(kalosBuilder);
 export const alola = assertPkmnDocs(alolaBuilder);
+export const galar = assertPkmnDocs(galarBuilder);
+export const hisui = assertPkmnDocs(hisuiBuilder);
+export const paldea = assertPkmnDocs(paldeaBuilder);
 export const datastore = assertPkmnDocs(datastoreBuilder);
 
 type GottenPokemon = (PokemonDoc & {key: BadgeId});
