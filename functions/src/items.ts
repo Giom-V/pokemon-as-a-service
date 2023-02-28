@@ -109,6 +109,37 @@ async function useMint(data: F.UseItem.OnTarget, user: Users.Doc, ref: Salamande
   }
 }
 
+/**
+ * Pre-validated function to change affection of a given Pokémon
+ * @param affection Final value of affection change. Could be turned off with bitter item.
+ * @param data Function data
+ * @param t Salamander Transaction to update User Doc
+ */
+async function useAffectionChange(affection: boolean, data: F.UseItem.OnTarget, user: Users.Doc, ref: SalamanderRef, t: SalamanderTxn) {
+  const target = new Badge(data.target)
+  // Check if we should update affection or evolve
+  if (affection && target.personality.affectionate) {
+    return undefined // Okay we may want to check for evolution (or throw)
+  }
+  removePokemon(user, target)
+  target.personality.affectionate = affection
+  addPokemon(user, target)
+  user.items[data.item]!--
+  t.update<Users.Doc>(ref, {
+    items: user.items,
+    pokemon: user.pokemon,
+  })
+  return {
+    target: target.toString(),
+    affection,
+    item: data.item,
+    itemCount: user.items[data.item]
+  }
+}
+
+const affectionTrueItems: ItemId[] = ['pomeg', 'kelpsy', 'grepa', 'hondew', 'qualot', 'tamato']
+const affectionFalseItems: ItemId[] = ['energypowder', 'healpowder', 'energyroot', 'revivalherb']
+
 async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {
   const {item, target} = data
   if (!target) {
@@ -149,6 +180,20 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
     if (item.startsWith('mint')) {
       // Short-circuit for mints
       return useMint(data, user, ref, t)
+    }
+
+    if (affectionTrueItems.includes(item)) {
+      // Short-circuit for affection
+      const uac = useAffectionChange(true, data, user, ref, t)
+      if (uac) {
+        return uac // Or pass-through evo
+      }
+    }
+
+    if (affectionFalseItems.includes(item)) {
+      // Short-circuit for affection
+      // No pass-through in the falsy case (we cannot de-evolve)
+      return useAffectionChange(false, data, user, ref, t)
     }
 
     const userLocation = await getLocation(location || 'US-MTV')
@@ -207,7 +252,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
         evolutionCount,
         formChangeCount
       })
-      await A.updatePokedex(t._raw, { speciesId: new Badge(targetBadge).toLegacyString(), userId })
+      await A.updatePokedex(t._raw, { speciesId: targetBadge.toLegacyString(), userId })
       await A.updatePokedex(t._raw, { speciesId: new Badge(res.output).toLegacyString(), userId })
       return { currentBadge: res.output, changeType: res.changeType }
     } catch (e) {
@@ -346,9 +391,9 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
   if (data.species.startsWith('potw')) {
     throw new functions.https.HttpsError('failed-precondition', `Please send PokemonId format--found BadgeId format`)
   }
-  const species = new Badge(data.species)
 
   const {badge, heartscale, novelMoves} = await db.runTransaction(async (t) => {
+    const species = new Badge(data.species)
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
@@ -411,10 +456,9 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
 
 export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Req, context): Promise<F.MoveDeleter.Res> => {
   const {uid} = context.auth!
-  const species = data.species.startsWith('potw-') ?
-    Badge.fromLegacy(data.species) : new Badge(data.species)
 
   const {badge} = await db.runTransaction(async (t) => {
+    const species = new Badge(data.species)
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()

@@ -10,6 +10,7 @@ interface Merchant {
   name: string
   items: ItemId[]
   currency: ItemId
+  icon?: string
 }
 
 @Component({
@@ -49,6 +50,7 @@ export class PageBazaarComponent implements OnInit, OnDestroy {
     this.merchants = bazaarItems.map(b => ({
       key: b[0],
       currency: b[1].currency,
+      icon: b[1].icon,
       items: b[1].items.map(i => i.name),
       name: b[1].name
     }))

@@ -780,11 +780,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: friendshipList,
     pokemon: friendshipPokemon,
     usable: (badge) => {
-      // Check that this is not a recent Pokémon
       if (!badge.personality.affectionate) {
         // This Pokémon needs to spend more time with you
-        // FIXME: Pass through affection
-        // return false
+        return false
       }
       return true
     },
@@ -794,13 +792,80 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: friendshipList,
     pokemon: friendshipPokemon,
     usable: (badge) => {
-      // Check that this is not a recent Pokémon, but more recent
       if (!badge.personality.affectionate) {
-        // FIXME: Pass through affection
-        // return false
+        return false
       }
       return true
     },
+    consumes: () => true,
+  },
+  grepa: {
+    filter: friendshipList,
+    pokemon: friendshipPokemon,
+    usable: (badge) => {
+      if (!badge.personality.affectionate) {
+        return false
+      }
+      return true
+    },
+    consumes: () => true,
+  },
+  hondew: {
+    filter: friendshipList,
+    pokemon: friendshipPokemon,
+    usable: (badge) => {
+      if (!badge.personality.affectionate) {
+        return false
+      }
+      return true
+    },
+    consumes: () => true,
+  },
+  qualot: {
+    filter: friendshipList,
+    pokemon: friendshipPokemon,
+    usable: (badge) => {
+      if (!badge.personality.affectionate) {
+        return false
+      }
+      return true
+    },
+    consumes: () => true,
+  },
+  tamato: {
+    filter: friendshipList,
+    pokemon: friendshipPokemon,
+    usable: (badge) => {
+      if (!badge.personality.affectionate) {
+        return false
+      }
+      return true
+    },
+    consumes: () => true,
+  },
+  // While we stub these, they should actually be handled as special cases
+  energypowder: {
+    filter: [],
+    pokemon: {},
+    usable: () => true,
+    consumes: () => true,
+  },
+  healpowder: {
+    filter: [],
+    pokemon: {},
+    usable: () => true,
+    consumes: () => true,
+  },
+  energyroot: {
+    filter: [],
+    pokemon: {},
+    usable: () => true,
+    consumes: () => true,
+  },
+  revivalherb: {
+    filter: [],
+    pokemon: {},
+    usable: () => true,
     consumes: () => true,
   },
   prismscale: {

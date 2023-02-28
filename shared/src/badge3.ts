@@ -459,7 +459,7 @@ export class Badge {
       return undefined
     }
     let res = dbRes.species
-    const {form, gender, shiny, variant} = this.personality
+    const {form, gender, shiny, variant, affectionate} = this.personality
     if (form && dbRes.syncableForms!.includes(form)) {
       form.split('_').forEach(f => {
         res += ' ' + f.substring(0,1).toUpperCase() + f.substring(1)
@@ -474,6 +474,7 @@ export class Badge {
     }
     if (gender === 'male') res += ' ♂'
     if (gender === 'female') res += ' ♀'
+    if (affectionate) res += '♥'
     if (shiny) res += '✨'
     return res
   }

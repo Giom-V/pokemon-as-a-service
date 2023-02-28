@@ -1042,6 +1042,26 @@ const ITEMS_OTHER = {
     description: 'An item that brings out the ability of certain Pokémon.',
     buy: 0, sell: 10, functional: true,
   },
+  energypowder: {
+    label: 'Energy Powder', category: 'items',
+    description: 'A bitter medicine that can only be uesd outside of battle. Pokémon do not like the taste.',
+    buy: 0, sell: 2, functional: true,
+  },
+  healpowder: {
+    label: 'Heal Powder', category: 'items',
+    description: 'A bitter medicine that can only be uesd outside of battle. Pokémon do not like the taste.',
+    buy: 0, sell: 2, functional: true,
+  },
+  energyroot: {
+    label: 'Energy Root', category: 'items',
+    description: 'A bitter medicine that can only be uesd outside of battle. Pokémon do not like the taste.',
+    buy: 0, sell: 3, functional: true,
+  },
+  revivalherb: {
+    label: 'Revival Herb', category: 'items',
+    description: 'A bitter medicine that can only be uesd outside of battle. Pokémon do not like the taste.',
+    buy: 0, sell: 3, functional: true,
+  },
 }
 
 const BERRY_SIMPLE = (label, description, battle = true): Berry => {
@@ -1098,12 +1118,12 @@ const BERRY_TREASURE = (label): Berry => {
   }
 }
 
-const BERRY_TREASURE2 = (label): Berry => {
+const BERRY_TREASURE2 = (label, functional = false): Berry => {
   return {
     label, category: 'berry',
     description: 'A very rare berry.',
     buy: 0, sell: 10,
-    functional: false,
+    functional,
     growTime: 96, yield: {min: 2, max: 5},
   }
 }
@@ -1199,12 +1219,12 @@ const ITEMS_BERRIES = {
   kee: BERRY_TREASURE2('Kee Berry'),
   maranga: BERRY_TREASURE2('Maranga Berry'),
   aguav: BERRY_TREASURE2('Aguav Berry'),
-  grepa: BERRY_TREASURE2('Grepa Berry'),
-  hondew: BERRY_TREASURE2('Hondew Berry'),
+  grepa: BERRY_TREASURE2('Grepa Berry', true),
+  hondew: BERRY_TREASURE2('Hondew Berry', true),
   iapapa: BERRY_TREASURE2('Iapapa Berry'),
   mago: BERRY_TREASURE2('Mago Berry'),
-  qualot: BERRY_TREASURE2('Qualot Berry'),
-  tamato: BERRY_TREASURE2('Tamato Berry'),
+  qualot: BERRY_TREASURE2('Qualot Berry', true),
+  tamato: BERRY_TREASURE2('Tamato Berry', true),
   wiki: BERRY_TREASURE2('Wiki Berry'),
   hopo: BERRY_TREASURE('Hopo Berry'), // PLA berry
 }
@@ -2792,19 +2812,24 @@ const ITEMS_KEY = {
   trophygardenkey: assert<Lure>({
     label: 'Trophy Garden Key', category: 'key',
     description: 'A key that unlocks the Trophy Garden.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
     isLure: true,
   }),
   oddkeystone: assert<SouvenirContainer>({
     label: 'Odd Keystone', category: 'key',
     description: 'A frowning stone. Is it crying?',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
     direct: true, isSouvenirContainer: true,
   }),
   apricornbox: {
     label: 'Apricorn Box', category: 'key',
     description: 'A box where you can store apricorns you find.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
+  },
+  gogoggles: {
+    label: 'Go-Goggles', category: 'key',
+    description: 'High-powered goggles that grant you with greater vision than usual.',
+    buy: 0, sell: 0,
   },
   colressmchn: assert<Lure>({
     label: 'Colress MCHN', category: 'key',
@@ -3300,7 +3325,10 @@ export type Currency = keyof {[K in (typeof currencies)[number]]: string}
 interface Bazaar {
   name: string
   isOpen: (date: number, items: Record<ItemId, number>, r: Requirements) => 0 | 1 | 2
-  maxItems?: number // Max to buy at a time
+  /** Max to buy at a time */
+  maxItems?: number
+  /** Material Icon */
+  icon?: string
   currency: Currency,
   items: {
     name: ItemId
@@ -3354,7 +3382,7 @@ const platinumTreasure: ItemId[] = [
 
 export const BAZAAR = {
   moveTutorLance: assert<Bazaar>({
-    name: 'Lance, the move expert',
+    name: 'Lance, the move expert', icon: 'emoji_events',
     isOpen: (date) => {
       // Monday
       return new Date(date).getUTCDay() === 1 ? BAZAAR_OPEN : BAZAAR_CLOSED
@@ -3363,7 +3391,7 @@ export const BAZAAR = {
     items: generalMoveTutors
   }),
   moveTutorLance2: assert<Bazaar>({
-    name: 'Lance, the move expert',
+    name: 'Lance, the move expert', icon: 'emoji_events',
     isOpen: (date) => {
       // Friday
       return new Date(date).getUTCDay() === 5 ? BAZAAR_OPEN : BAZAAR_CLOSED
@@ -3372,7 +3400,7 @@ export const BAZAAR = {
     items: generalMoveTutors
   }),
   moveTutorSteven: assert<Bazaar>({
-    name: 'Steven, the move expert',
+    name: 'Steven, the move expert', icon: 'emoji_events',
     isOpen: (date) => {
       // Tuesday
       return new Date(date).getUTCDay() === 2 ? BAZAAR_OPEN : BAZAAR_CLOSED
@@ -3381,7 +3409,7 @@ export const BAZAAR = {
     items: generalMoveTutors
   }),
   moveTutorCynthia: assert<Bazaar>({
-    name: 'Cynthia, the move expert',
+    name: 'Cynthia, the move expert', icon: 'emoji_events',
     isOpen: (date) => {
       // Wednesday
       return new Date(date).getUTCDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
@@ -3405,7 +3433,7 @@ export const BAZAAR = {
     ]
   }),
   moveTutorAlder: assert<Bazaar>({
-    name: 'Alder, the move expert',
+    name: 'Alder, the move expert', icon: 'emoji_events',
     isOpen: (date) => {
       // Thursday
       return new Date(date).getUTCDay() === 4 ? BAZAAR_OPEN : BAZAAR_CLOSED
@@ -3414,7 +3442,7 @@ export const BAZAAR = {
     items: generalMoveTutors
   }),
   moveTutorHayley: assert<Bazaar>({
-    name: 'Hayley, the expert breeder',
+    name: 'Hayley, the expert breeder', icon: 'egg',
     isOpen: (date) => {
       // Wednesday
       return new Date(date).getUTCDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
@@ -3500,7 +3528,7 @@ export const BAZAAR = {
     }]
   }),
   bugcatcher: assert<Bazaar>({
-    name: 'Bugcatcher Arnie',
+    name: 'Bugcatcher Arnie', icon: 'emoji_nature',
     isOpen: (date, items) => {
       const dow = new Date(date).getUTCDay()
       if (dow !== 1 && dow !== 3) {
@@ -3523,7 +3551,7 @@ export const BAZAAR = {
     }]
   }),
   shellcollectorLow: assert<Bazaar>({
-    name: 'Low Tide Shell Merchant',
+    name: 'Low Tide Shell Merchant', icon: 'beach_access',
     isOpen: (date) => {
       const hours = new Date(date).getUTCHours()
       // Low
@@ -3539,7 +3567,7 @@ export const BAZAAR = {
     }]
   }),
   shellcollectorHigh: assert<Bazaar>({
-    name: 'High Tide Shell Merchant',
+    name: 'High Tide Shell Merchant', icon: 'beach_access',
     isOpen: (date) => {
       const hours = new Date(date).getUTCHours()
       // High
@@ -3555,7 +3583,7 @@ export const BAZAAR = {
     }]
   }),
   vitaminClerk: assert<Bazaar>({
-    name: 'Vitamin Clerk',
+    name: 'Vitamin Clerk', icon: 'medication',
     isOpen: (date, items) => {
       const hours = new Date(date).getUTCHours()
       // Open at seedy hours
@@ -3581,7 +3609,7 @@ export const BAZAAR = {
     }]
   }),
   incenseClerk: assert<Bazaar>({
-    name: 'Pokémon Breeder Isaac',
+    name: 'Pokémon Breeder Isaac', icon: 'cake',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
       const dow = timestamp.getUTCDay()
@@ -3612,7 +3640,7 @@ export const BAZAAR = {
     }]
   }),
   incenseClerkDppt: assert<Bazaar>({
-    name: 'Pokémon Breeder Amber',
+    name: 'Pokémon Breeder Amber', icon: 'cake',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
       const dow = timestamp.getUTCDay()
@@ -3661,7 +3689,7 @@ export const BAZAAR = {
     }]
   }),
   platinumTreasureHunter: assert<Bazaar>({
-    name: 'Platinum Treasure Hunter',
+    name: 'Platinum Treasure Hunter', icon: 'paid',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3691,7 +3719,7 @@ export const BAZAAR = {
     })()
   }),
   platinumGhost: assert<Bazaar>({
-    name: 'Appliance Guy',
+    name: 'Appliances Depot', icon: 'kitchen',
     isOpen: (date, items) => {
       if (items.brokenfan >= 1 &&
           items.brokenfridge >= 1 &&
@@ -3727,7 +3755,7 @@ export const BAZAAR = {
     }]
   }),
   platinumGardener: assert<Bazaar>({
-    name: 'Floaroma Gardener',
+    name: 'Floaroma Gardener', icon: 'filter_vintage',
     isOpen: (_, items) => {
       if (items.gracidea >= 1) {
         return BAZAAR_SOLDOUT
@@ -3742,7 +3770,7 @@ export const BAZAAR = {
     }]
   }),
   platinumDistortion: assert<Bazaar>({
-    name: 'Dark Trinity',
+    name: 'Dark Trinity', icon: 'more_horiz',
     isOpen: (_, items) => {
       if (items.griseousorb >= 1) {
         return BAZAAR_SOLDOUT
@@ -3757,7 +3785,7 @@ export const BAZAAR = {
     }]
   }),
   ruinManiac1: assert<Bazaar>({
-    name: 'Ruin Fan',
+    name: 'Ruin Fan', icon: 'search',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3775,7 +3803,7 @@ export const BAZAAR = {
     }],
   }),
   ruinManiac2: assert<Bazaar>({
-    name: 'Ruin Fan',
+    name: 'Ruin Fan', icon: 'search',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3793,7 +3821,7 @@ export const BAZAAR = {
     }],
   }),
   ruinManiac3: assert<Bazaar>({
-    name: 'Ruin Fan',
+    name: 'Ruin Fan', icon: 'search',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3811,7 +3839,7 @@ export const BAZAAR = {
     }],
   }),
   unovanMonk: assert<Bazaar>({
-    name: 'Unovan Monk',
+    name: 'Unovan Monk', icon: 'church',
     isOpen: (_, items) => {
       if (items["tm-Secret Sword"] >= 1) return BAZAAR_SOLDOUT
       return BAZAAR_OPEN
@@ -3824,7 +3852,7 @@ export const BAZAAR = {
     }]
   }),
   plasmaScientist1: assert<Bazaar>({
-    name: 'Plasma Researcher Colress',
+    name: 'Plasma Researcher Colress', icon: 'save',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3842,7 +3870,7 @@ export const BAZAAR = {
     }]
   }),
   plasmaScientist2: assert<Bazaar>({
-    name: 'Plasma Researcher Colress',
+    name: 'Plasma Researcher Colress', icon: 'save',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3860,7 +3888,7 @@ export const BAZAAR = {
     }]
   }),
   plasmaScientist3: assert<Bazaar>({
-    name: 'Plasma Researcher Colress',
+    name: 'Plasma Researcher Colress', icon: 'save',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3878,7 +3906,7 @@ export const BAZAAR = {
     }]
   }),
   plasmaScientist4: assert<Bazaar>({
-    name: 'Plasma Researcher Colress',
+    name: 'Plasma Researcher Colress', icon: 'save',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3896,7 +3924,7 @@ export const BAZAAR = {
     }]
   }),
   hoennFloutist: assert<Bazaar>({
-    name: 'Hoenn GlassWorks',
+    name: 'Hoenn GlassWorks', icon: 'sports',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3928,7 +3956,7 @@ export const BAZAAR = {
     }]
   }),
   beautysalon: assert<Bazaar>({
-    name: 'Lumiose Salon',
+    name: 'Lumiose Salon', icon: 'content_cut',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -3975,7 +4003,7 @@ export const BAZAAR = {
     }]
   }),
   battleTower: assert<Bazaar>({
-    name: 'Battle Tower Shop',
+    name: 'Battle Tower Shop', icon: 'sports_mma',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -4018,7 +4046,7 @@ export const BAZAAR = {
     }]
   }),
   michaels: assert<Bazaar>({
-    name: 'Craft Bazaar',
+    name: 'Craft Bazaar', icon: 'handyman',
     isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
@@ -4048,7 +4076,7 @@ export const BAZAAR = {
     }]
   }),
   dentures: assert<Bazaar>({
-    name: 'Safari Zone Delivery',
+    name: 'Safari Zone Delivery', icon: 'delivery_dining',
     isOpen: (date, items) => {
       const timestamp = new Date(date)
       const dow = timestamp.getUTCDay()
@@ -4071,7 +4099,7 @@ export const BAZAAR = {
     }]
   }),
   aetherfoundation: assert<Bazaar>({
-    name: 'Aether Foundation',
+    name: 'Aether Foundation', icon: 'balcony',
     isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SM)) {
         return BAZAAR_CLOSED
@@ -4082,6 +4110,29 @@ export const BAZAAR = {
     items: [{
       name: 'beastball',
       rate: 10,
+    }]
+  }),
+  apotheke: assert<Bazaar>({
+    name: 'Apotheke', icon: 'medication_liquid',
+    isOpen: (date) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 6pm - 6am
+      if (hours >= 18) {
+        return BAZAAR_OPEN
+      }
+      if (hours <= 6) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'energypowder',
+      rate: 4,
+    }, {
+      name: 'healpowder',
+      rate: 4,
     }]
   }),
 }
