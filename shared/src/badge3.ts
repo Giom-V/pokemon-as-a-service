@@ -589,9 +589,8 @@ export class Badge {
     if (dbPkmn.gender && !badge.personality.gender) {
       badge.personality.gender = randomItem(dbPkmn.gender)
     }
-    if (!badge.personality.nature) {
-      badge.personality.nature = randomItem(NatureArr)
-    }
+    badge.personality.nature = randomItem(NatureArr)
+
     // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
     // But for Pokemon like Spinda, they should have forms.
     // Also make sure that there isn't some sort of `undefined` form that can also be valid.
