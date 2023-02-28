@@ -25,6 +25,7 @@ import { Souvenirs } from '../../shared/src/souvenirs';
 import randomItem from '../../shared/src/random-item';
 import * as S from '../../shared/src/server-types';
 import {F} from '../../shared/src/server-types';
+import {PokeballId} from '../../shared/src/items-list';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -111,7 +112,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     if (lure) {
       // When using a lure, the 'pokeball' is meant to be fixed to one.
       // We can't just rely on the 'pokeball' field being passed.
-      if (lureBallMapping[lure].includes(pokeball)) {
+      if (!lureBallMapping[lure].includes(pokeball)) {
         throw new functions.https.HttpsError('failed-precondition',
           `The lure ${lure} requires ball ${lureBallMapping[lure].join(',')}`)
       }
@@ -313,7 +314,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
           if (itemDropped) {
             const dbItem = ITEMS[itemDropped]
             const isValuable = Math.max(dbItem.buy, dbItem.sell) >= 10
-            const eventDrop = isValuable ? user.items[itemDropped] < 20 : true
+            const eventDrop = isValuable ? (user.items[itemDropped] ?? 0) < 20 : true
             if (eventDrop && Math.random() < 0.2) {
               holdItem = itemDropped
             }
