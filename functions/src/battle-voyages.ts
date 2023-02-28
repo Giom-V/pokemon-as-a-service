@@ -519,6 +519,11 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
         'Your voyage has already started')
     }
 
+    if (voyage.playerList.length === 0) {
+      throw new functions.https.HttpsError('out-of-range',
+        'You cannot go on a voyage if nobody is on the voyage!')
+    }
+
     // Start our voyage
     t.update<Doc>(voyageRef, {
       started: Date.now(),
@@ -565,6 +570,7 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
     .get<Doc>()
   console.log(`Found ${voyagesToExpire.docs.length} voyages to expire complete`)
   for (const voyage of voyagesToExpire.docs) {
+    if (voyage.data().playerList.length === 0) continue // Skip no-player voyages
     await runVoyage(voyage.id)
   }
   console.log(`Finished running ${voyagesToExpire.docs.length} expired voyages`)
@@ -637,21 +643,21 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
     // }
     if (claimIndex >= 0) {
       voyage.claimList.splice(claimIndex, 1) // Remove user
-    }
 
-    voyage.prizes.forEach(prize => {
-      prize.items.forEach(item => {
-        awardItem(user, item)
+      voyage.prizes.forEach(prize => {
+        prize.items.forEach(item => {
+          awardItem(user, item)
+        })
+        prize.caught.forEach(pid => {
+          addPokemon(user, new Badge(pid))
+        })
       })
-      prize.caught.forEach(pid => {
-        addPokemon(user, new Badge(pid))
-      })
-    })
 
-    if (user.voyagesCompleted) {
-      user.voyagesCompleted++
-    } else {
-      user.voyagesCompleted = 1
+      if (user.voyagesCompleted) {
+        user.voyagesCompleted++
+      } else {
+        user.voyagesCompleted = 1
+      }
     }
 
     t.update<Users.Doc>(userRef, {
