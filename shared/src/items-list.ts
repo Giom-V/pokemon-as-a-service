@@ -4191,7 +4191,7 @@ export const BAZAAR = {
   }),
   ramanass: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',
-    isOpen: () => BAZAAR_CLOSED
+    isOpen: () => BAZAAR_CLOSED,
     currency: 'mysteriousshards',
     items: [{
       name: 'slategb',
@@ -4230,7 +4230,7 @@ export const BAZAAR = {
   }),
   ramanasl: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',
-    isOpen: () => BAZAAR_CLOSED
+    isOpen: () => BAZAAR_CLOSED,
     currency: 'mysteriousshardl',
     items: [{
       name: 'slategb',

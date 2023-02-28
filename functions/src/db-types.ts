@@ -480,7 +480,7 @@ export interface DbRaid {
   players?: {
     [userId: string]: {
       ldap: string
-      species: BadgeId
+      species: BadgeId | PokemonId
       ready: boolean
       item?: ItemId
       tank?: boolean
