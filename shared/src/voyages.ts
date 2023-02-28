@@ -145,7 +145,7 @@ export const Voyages = {
     rareitems: [
       ['waterstone', 'relicsilver', 'dragonscale', 'pearl'],
       ['waterstone', 'relicsilver', 'dragonscale', 'bigpearl'],
-      ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring'],
+      ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring', 'zwaterium'],
       ['waterstone', 'relicsilver', 'dragonscale', 'pearlstring', 'splashplate', 'icicleplate', 'skyplate', 'zwaterium', 'zflyinium', 'zicium'],
     ],
     pokemon: [
@@ -197,8 +197,8 @@ export const Voyages = {
     rareitems: [
       ['firestone', 'flameorb', 'ironball', 'rockincense'],
       ['firestone', 'flameorb', 'ironball', 'rockyhelmet'],
-      ['firestone', 'flameorb', 'ironball', 'magmarizer'],
-      ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate', 'zfirium', 'zsteelium'],
+      ['firestone', 'flameorb', 'ironball', 'magmarizer', 'zfirium'],
+      ['firestone', 'flameorb', 'flameplate', 'dracoplate', 'ironplate', 'zfirium', 'zsteelium', 'zdragonium'],
     ],
     pokemon: [
       [P.Magby, P.Vulpix, P.Numel, P.Bagon, P.Slugma, P.Charmander],
@@ -220,7 +220,7 @@ export const Voyages = {
     },
     bosses: [
       [P.Magmortar, P.Excadrill, P.Flareon],
-      [P.Groudon, P.Heatran],
+      [P.Groudon, P.Heatran, P.Moltres],
     ],
     unlocked: {
       hints: [{
@@ -249,7 +249,7 @@ export const Voyages = {
     rareitems: [
       ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
       ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
-      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil'],
+      ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil', 'zfightinium'],
       ['cometshard', 'airballoon', 'kingsrock', 'razorclaw', 'helixfossil', 'domefossil', 'fistplate', 'stoneplate', 'icicleplate', 'zrockium', 'zfightinium', 'zicium'],
     ],
     pokemon: [
@@ -301,7 +301,7 @@ export const Voyages = {
     rareitems: [
       ['skullfossil', 'rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'starpiece', /* 'mysteriousshard' */],
       ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'starpiece', /* 'mysteriousshard' */],
-      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'rarebone', /* 'mysteriousshard' */],
+      ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'rarebone', 'zgroundium', /*'mysteriousshard' */],
       ['rootfossil', 'clawfossil', 'shinystone', 'rockyhelmet', 'nugget', 'cometshard', /* 'mysteriousshard', */ 'earthplate', 'flameplate', 'zfirium', 'znormalium', 'zgroundium'],
     ],
     pokemon: [
@@ -353,7 +353,7 @@ export const Voyages = {
     rareitems: [
       ['thunderstone', 'bignugget', 'nugget', 'metalcoat', 'ironball'],
       ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
-      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball'],
+      ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball', 'zsteelium'],
       ['bignugget', 'nugget', 'metalcoat', 'thunderstone', 'ironball', 'ironplate', 'zapplate', 'fistplate', 'zfightinium', 'zelectrium', 'zsteelium'],
     ],
     pokemon: [
@@ -376,7 +376,7 @@ export const Voyages = {
     },
     bosses: [
       [P.Steelix, P.Hariyama, P.Jolteon],
-      [P.Registeel, P.Cobalion],
+      [P.Registeel, P.Cobalion, P.Zapdos],
     ],
     unlocked: {
       hints: [{
@@ -405,8 +405,8 @@ export const Voyages = {
     rareitems: [
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
       ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
-      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb'],
-      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate', 'zrockium', 'zdarkinium'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'zrockium'],
+      ['rarebone', 'moonstone', 'blacksludge', 'toxicorb', 'dreadplate', 'stoneplate', 'spookyplate', 'zrockium', 'zdarkinium', 'zghostium'],
     ],
     pokemon: [
       [P.Geodude, P.Larvitar, P.Roggenrola, P.Solrock, P.Deino, P.Mawile, P.Woobat],
@@ -428,7 +428,7 @@ export const Voyages = {
     },
     bosses: [
       [P.Tyranitar, P.Umbreon, P.Cofagrigus],
-      [P.Regirock]
+      [P.Regirock, Potw(P.Zygarde, {form: 'fifty'})]
     ],
     unlocked: {
       hints: [{
@@ -449,15 +449,15 @@ export const Voyages = {
     typePrimary: 'Grass', typeSecondary: ['Bug', 'Poison'], scoreStat: 'spAttack',
     buckets: [0, 181, 368, 550],
     items: [
-      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom'],
-      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom'],
-      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'sitrus', 'leek', /* battle mints, */'luminousmoss', 'wiki', 'dazzlinghoney', 'heartygrains', 'kingsleaf'],
-      ['stickybarb', ...APRICORNS,'tinymushroom', 'bigmushroom', 'sitrus', 'leek', 'grassgem', 'buggem', 'poisongem', /* battle mints, */ 'heartygrains', 'kingsleaf'],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom', 'energyroot'],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom', 'energyroot'],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'sitrus', 'leek', /* battle mints, */'luminousmoss', 'wiki', 'dazzlinghoney', 'heartygrains', 'kingsleaf', 'revivalherb'],
+      ['stickybarb', ...APRICORNS,'tinymushroom', 'bigmushroom', 'sitrus', 'leek', 'grassgem', 'buggem', 'poisongem', /* battle mints, */ 'heartygrains', 'kingsleaf', 'revivalherb'],
     ],
     rareitems: [
       ['sunstone', 'balmmushroom'],
       ['balmmushroom', 'sunstone'],
-      ['balmmushroom', 'sunstone'],
+      ['balmmushroom', 'sunstone', 'zgrassium'],
       ['balmmushroom', 'sunstone', 'meadowplate', 'insectplate', 'toxicplate', 'zgrassium', 'zbuginium', 'zpoisonium'],
     ],
     pokemon: [
@@ -509,7 +509,7 @@ export const Voyages = {
     rareitems: [
       ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
       ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
-      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil'],
+      ['dawnstone', 'icestone', 'sailfossil', 'jawfossil', 'zicium'],
       ['dawnstone', 'icestone', 'sailfossil', 'jawfossil', 'icicleplate', 'splashplate', 'earthplate', 'zwaterium', 'zgroundium', 'zicium'],
     ],
     pokemon: [
@@ -561,7 +561,7 @@ export const Voyages = {
     rareitems: [
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
-      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil'],
+      ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil', 'zwaterium'],
       ['bigpearl', 'dragonscale', 'cometshard', 'coverfossil', 'plumefossil', 'splashplate', 'dreadplate', 'meadowplate', 'zgrassium', 'zwaterium', 'zdarkinium'],
     ],
     pokemon: [
@@ -613,8 +613,8 @@ export const Voyages = {
     rareitems: [
       ['duskstone', 'relicsilver'],
       ['relicsilver', 'duskstone'],
-      ['relicsilver', 'duskstone'],
-      ['relicsilver', 'duskstone', 'mindplate', 'spookyplate', 'pixieplate', 'zpsychicium', 'zfairium'],
+      ['relicsilver', 'duskstone', 'zghostium'],
+      ['relicsilver', 'duskstone', 'mindplate', 'spookyplate', 'pixieplate', 'zpsychicium', 'zfairium', 'zghostium'],
     ],
     pokemon: [
       [P.Gastly, P.Misdreavus, P.Shuppet, P.Ralts, P.Yamask, P.Drowzee],
@@ -665,8 +665,8 @@ export const Voyages = {
     rareitems: [
       ['brightpowder', 'airballoon', 'whippeddream'],
       ['brightpowder', 'airballoon', 'whippeddream'],
-      ['brightpowder', 'airballoon', 'whippeddream'],
-      ['brightpowder', 'airballoon', 'whippeddream', 'skyplate', 'spookyplate', 'dracoplate', 'zflyinium'],
+      ['brightpowder', 'airballoon', 'whippeddream', 'zflyinium'],
+      ['brightpowder', 'airballoon', 'whippeddream', 'skyplate', 'spookyplate', 'dracoplate', 'zflyinium', 'zdragonium', 'zghostium'],
     ],
     pokemon: [
       [P.Pidgey, P.Combee, P.Yanma, P.Hoppip, P.Taillow, P.Farfetchd],
@@ -709,15 +709,15 @@ export const Voyages = {
     typePrimary: 'Bug', typeSecondary: ['Poison', 'Grass'], scoreStat: 'speed',
     buckets: [0, 193, 392, 586],
     items: [
-      [...APRICORNS, 'oran', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot', 'direshroom'],
-      [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'direshroom'],
-      [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot'],
-      [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot', 'buggem', 'poisongem', 'grassgem'],
+      [...APRICORNS, 'oran', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot', 'direshroom', 'energyroot'],
+      [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'direshroom', 'energyroot'],
+      [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot', 'revivalherb'],
+      [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot', 'revivalherb', 'buggem', 'poisongem', 'grassgem'],
     ],
     rareitems: [
       ['leafstone', 'balmmushroom', 'razorfang'],
       ['balmmushroom', 'razorfang', 'leafstone'],
-      ['balmmushroom', 'razorfang', 'leafstone'],
+      ['balmmushroom', 'razorfang', 'leafstone', 'zbuginium'],
       ['balmmushroom', 'razorfang', 'leafstone', 'meadowplate', 'insectplate', 'toxicplate', 'zgrassium', 'zbuginium', 'zpoisonium'],
     ],
     pokemon: [
@@ -769,7 +769,7 @@ export const Voyages = {
     rareitems: [
       ['strangesouvenir', 'bottlecapgold', 'icestone'],
       ['bottlecapgold', 'icestone'],
-      ['bottlecapgold', 'icestone'],
+      ['bottlecapgold', 'icestone', 'zbuginium'],
       ['bottlecapgold', 'icestone', 'zbuginium', 'zsteelium', 'zghostium'],
     ],
     pokemon: [
@@ -804,18 +804,46 @@ export const Voyages = {
       }]
     }
   }),
-  // Swamp/Marsh/Mudflats?
+  /**
+  // Swamp/Marsh/Mudflats/Peat Bog?
+  - Poliwag, Totodile, Marill, Pineco, Dunsparce, Mudkip, Bidoof, Croagunk, Carnivine, Tympole, Stunfisk,
   // Desert/Rural area?
-  // Plains?
-  // Cityscape?
+  - Sandshrew, Cyndaquil, Phanpy, Electrike, Trapinch, Cacnea, Zangoose, Gible, Hippopotas, Skorupi, Maractus, Dwebble, Vullaby,
+  // Plains? Safari/Serengeti? Watering Hole?
+  - Venonat, Doduo, Kangaskhan, Tauros, Dratini, Girafarig, Poochyena, Blitzle, Bouffalant, Yungoos
+  // Cityscape? Urban Plaza? Sewers?
+  - Rattata, Meowth, Abra, Grimer, Mr. Mime, Snorlax, Snubbull, Gulpin, Glameow, Purrloin, Timburr, Venipede, Trubbish,
   // Ancient Ruins?
-  // Shopping mall?
-  // Beach/Coastline?
+  - Chimecho, Relicanth, Sigilyph, Golett,
+  // Shopping mall? Airport?
+  - Skitty, Plusle, Minun, Pidove, Scraggy, Minccino, Vanillite, Furfrou, Klefki,
   // Farm?
+  - Rattata, Ekans, Spinarak, Murkrow, Miltank, Torchic, Kricketot, Buneary, Tepig, Lillipup, Dedenne, Pumpkaboo, Mudbray,
+  // Beach/Coastline?
   // Coral Reef?
+  - Slowpoke, Krabby, Staryu, Lapras, Shuckle, Luvdisc, Shellos, Marieanie, Wimpod, Sandygast, Pyukumuku, Bruxish, dhelmise,
   // Someting with Kubfu?
-  // Wild Area?/Galar?
+  // Wild Area?/Galarian Countryside?
   // Great Crater/Area Zero?
+  // Rose Garden/Park/Botantical Gardens?
+  - Caterpie, Weedle, Bellsprout, Lickitung, Chansey, Sudowoodo, Smeargle, Roselia, Pachirisu, Cherubi, Drilbur, Flabebe, Cutiefly, Bounsweet,
+  // Power Plant? Solar plant/wind turbines?
+  - Togedemaru,
+  // Great Lake? With Evergreens nearby? Mist?
+  - Basculin, Deerling, Seedot, Shroomish, Treecko, Aipom, Rufflet, Heatmor, Durant, Chespin, Wishiwashi, Dewpider, Fomantis,
+  // Bamboo Forest? Luminous Forest? Haunted Forest?
+  - Pancham, Morelull, Oranguru, Passimian, Komala, Mimikyu, Drampa,
+  // Carbon Roughlands? Rocky Peak? Hike? Stars? Abandoned Telescope? Observatory? (Rock, Fairy, Psychic)
+  - Rockruff, Salandit, Stufful, Minior (could make each core a weather), Lunatone, Carbink, (Elgyeum)
+  // Nothing Yet (or perhaps retrofit):
+  - Tangela, Ditto, Eevee, Porygon, Fossil-mons,
+  - Wobbuffet,
+  - Spoink, Spinda, Castform, Kecleon,
+  - Turtwig, Chimchar, Burmy, Spiritomb, Phione,
+  - Snivy, Pansage, Pansear, Panpour, Zorua, Solosis, Elgyem,
+  - Fennekin, Froakie, Scatterbug, Spritzee, Swirlix,
+  - Oricorio, Jangmo-o
+  */
 }
 
 export type VoyageId = keyof typeof Voyages

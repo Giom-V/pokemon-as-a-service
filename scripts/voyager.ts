@@ -111,6 +111,61 @@ if (cmd === 'encounters') {
     const label = pokemon.get(k)?.species
     console.log(label, v)
   }
+} else if (cmd === 'unused-pokemon') {
+  // Copy novelty-check to get a list of those who are in now.
+  const pkmn = {}
+  for (const voyage of Object.values(Voyages)) {
+    for (const pkmns of voyage.pokemon) {
+      for (const p of pkmns) {
+        if (pkmn[p]) {
+          pkmn[p]++
+        } else {
+          pkmn[p] = 1
+        }
+      }
+    }
+    for (const p of Object.values(voyage.weatherPokemon)) {
+      for (const pp of p) {
+        if (pkmn[pp]) {
+          pkmn[pp]++
+        } else {
+          pkmn[pp] = 1
+        }
+      }
+    }
+  }
+  const pkmnKeys = Object.keys(pkmn)
+  // Now look for all base-form Pokemon
+  // These will be considered as any Pokemon whose eggBase is itself
+  // This means special Pokemon including babies and legendaries won't be caught.
+  // That is intentional.
+  for (const [key, value] of Object.entries(pokemon.datastore)) {
+    if (key !== value.eggBase) continue
+    if (!pkmnKeys.includes(key)) {
+      console.log(`${key} ${value.species} - ${value.type1}/${value.type2}`)
+    }
+  }
+} else if (cmd === 'unused-bosses') {
+  const pkmn = {}
+  for (const voyage of Object.values(Voyages)) {
+    for (const bosses of voyage.bosses) {
+      for (const p of bosses) {
+        if (pkmn[p]) {
+          pkmn[p]++
+        } else {
+          pkmn[p] = 1
+        }
+      }
+    }
+  }
+  const pkmnKeys = Object.keys(pkmn)
+  for (const [key, value] of Object.entries(pokemon.datastore)) {
+    if (value.rarity !== 'LEGENDARY') continue
+    if (!pkmnKeys.includes(key)) {
+      console.log(`${key} ${value.species} - ${value.type1}/${value.type2}`)
+    }
+  }
+  // TODO: unused-bosses
 } else {
   console.log('Unknown command')
 }
