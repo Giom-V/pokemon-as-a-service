@@ -95,6 +95,8 @@ const commonWeeds: ItemId[] = [
   // Crafting materials
   'casterfern', 'direshroom', 'sootfootroot', 'heartygrains', 'swordcap',
   'plumpbeans', 'springymushroom', 'sandradish', 'kingsleaf',
+  // Frustration plants
+  'energyroot', 'revivalherb',
 ]
 
 /**
@@ -115,7 +117,7 @@ const weeds: ItemId[] = [
   ...rareWeeds,
 ]
 
-const EXTRA_ITEM_ODDS = 0.05 // 5%
+const EXTRA_ITEM_ODDS = 0.075
 
 export const berry_plot = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
