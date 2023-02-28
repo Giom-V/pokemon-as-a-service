@@ -173,7 +173,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     }
 
     if (species) {
-      if (!hasPokemon(user as DB.Users.Doc, data.species)) {
+      if (!hasPokemon(user as unknown as DB.Users.Doc, data.species)) {
         throw new functions.https.HttpsError('not-found', `Not found in user: ${data.species}`)
       }
     }
@@ -181,7 +181,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     if (typeof heldItem === 'string') heldItem = [heldItem]
     if (heldItem) {
       heldItem.forEach(item => {
-        if (!hasItem(user as DB.Users.Doc, item)) {
+        if (!hasItem(user as unknown as DB.Users.Doc, item)) {
           throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)
         }
       })
@@ -274,17 +274,17 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     for (const evo of evolutions) {
       if (!evo.useItemOutput) continue // No evo
       console.log(`Evolution ${evo.parent.toString()} -> ${evo.useItemOutput.output}`)
-      removePokemon(user as DB.Users.Doc, evo.parent)
+      removePokemon(user as unknown as DB.Users.Doc, evo.parent)
       const evolver = new Badge(evo.useItemOutput.output)
       evo.parent.id = evolver.id
       if (evolver.personality.form) {
         // Mainly only useful for Vivillon
         evo.parent.personality.form = evolver.personality.form
       }
-      addPokemon(user as DB.Users.Doc, evo.parent)
+      addPokemon(user as unknown as DB.Users.Doc, evo.parent)
       evo.useItemOutput.others?.forEach(badge => {
         console.log(`-- Also add ${badge}`)
-        addPokemon(user as DB.Users.Doc, new Badge(badge))
+        addPokemon(user as unknown as DB.Users.Doc, new Badge(badge))
       })
 
       if (user.evolutionCount) {
