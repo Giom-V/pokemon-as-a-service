@@ -4,10 +4,10 @@
 
 // ---
 import { Movepool } from '../functions/lib/functions/src/battle/movepool'
-import { Move } from '../functions/lib/functions/src/battle/types'
 import * as pokemon from '../shared/src/pokemon'
 import fetch from 'node-fetch'
 import { MoveId } from '../shared/src/type-move-meta'
+import { Move } from '../functions/src/battle/types'
 
 const validMoveTutors3: MoveId[] = [
   'Weather Ball', 'Air Cutter', 'Heat Wave', 'Seed Bomb', 'Liquidation',
