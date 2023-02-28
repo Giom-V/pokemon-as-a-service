@@ -556,7 +556,7 @@ export const Recipes = {
     }
   }),
   'tm-000': craftTm('tm-Hyper Beam', [['tmm_dratini', 8], ['tmm_goomy', 5], ['tmm_tauros', 3]]),
-  // 'tm-001': craftTm('tm-Solar Beam', [['bounsweetsweet', 5], ['tmm_tropius', 3], ['tmm_foongus', 3]]),
+  'tm-001': craftTm('tm-Solar Beam', [['tmm_bounsweet', 5], ['tmm_tropius', 3], ['tmm_foongus', 3]]),
   'tm-002': craftTm('tm-Ice Punch', [['tmm_meditite', 3], ['tmm_cubchoo', 3]]),
   // 'tm-003': craftTm('tm-Thunder Punch', [['tmm_meditite', 3], ['toxelsparks', 3]]),
   // 'tm-004': craftTm('tm-Fire Punch', [['tmm_meditite', 3], ['charcadetsoot', 3]]),
@@ -577,7 +577,7 @@ export const Recipes = {
   'tm-038': craftTm('tm-Water Pulse', [['tmm_buizel', 3], ['tmm_magikarp', 3]]),
   // 'tm-039': craftTm('tm-Rock Slide', [['naclisalt', 3], ['rockruffrock', 3], ['tmm_bonsly', 3]]),
   // 'tm-041': craftTm('tm-Stone Edge', [['rolycolycoal', 5], ['rockruffrock', 3], ['klawfclaw', 3]]),
-  // 'tm-042': craftTm('tm-Leaf Storm', [['bounsweetsweet', 5], ['tmm_tropius', 3], ['toedscoolflaps', 3]]),
+  // 'tm-042': craftTm('tm-Leaf Storm', [['tmm_bounsweet', 5], ['tmm_tropius', 3], ['toedscoolflaps', 3]]),
   'tm-043': craftTm('tm-Close Combat', [['tmm_riolu', 5], ['tmm_crabrawler', 3], ['tmm_makuhita', 3]]),
   'tm-045': craftTm('tm-Shadow Claw', [['tmm_mimikyu', 3], ['tmm_komala', 3]]),
   // 'tm-046': craftTm('tm-Flash Cannon', [['varoomfume', 3], ['impidimphair', 3], ['spiritombfragment', 3]]),
