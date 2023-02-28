@@ -554,6 +554,29 @@ export const ZygardeCube: LegendaryQuest = {
   }]
 }
 
+export const Goggles: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.currentBadges.filter(x => get(x)!.tiers?.includes('Emerald Cup')).length >= 211,
+    msg: 'Catch a dex worth of Pokémon.'
+  }, {
+    completed: (r) => r.currentBadges.filter(x => new TeamsBadge(x).variant !== undefined).length >= 211,
+    msg: 'Some Pokémon are "variants" and have different backgrounds. Catch a bunch to research different kinds.'
+  }, {
+    completed: requireItem(['sceptileite', 'blazikenite', 'swampertite']),
+    msg: 'Have you caught the starter Pokémon of Hoenn? Did you know they can mega evolve?'
+  }]
+}
+
+for (let i = 0; i < 18; i++) {
+  Goggles.hints.push({
+    completed: (r) => r.currentBadges.filter(x => {
+      const lookup = get(x)!
+      return lookup.type1 === types[i] || lookup.type2 === types[i]
+    }).length > 200,
+    msg: `Gain experience catching at least 200 ${types[i]}-type Pokémon.`
+  })
+}
+
 export const OddKeystone: LegendaryQuest = {
   hints: [{
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),

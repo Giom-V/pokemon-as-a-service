@@ -7,9 +7,27 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { Badge } from '../../../../../shared/src/badge3';
 import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, LocationId, Tides, WeatherType, iconMap } from '../../../../../shared/src/locations-list';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
+import randomItem from '../../../../../shared/src/random-item';
 import { F, Users } from '../../../../../shared/src/server-types';
 import { Swarms } from '../../../../../shared/src/swarms';
+import { ENCOUNTER_CONDITION } from '../../../../../shared/src/encounter-map';
+import { ItemId, PokeballId } from '../../../../../shared/src/items-list';
+import { Events } from '../../../../../shared/src/events';
+import { PokeballArr } from '../../../../../shared/src/type-item';
+
+
+interface BinocularPokemon {
+  id: PokemonId
+  animation: string
+}
+
+const binocularAnimations = [
+  'hop1', 'hop2', 'hop3',
+  'wiggle1', 'wiggle2', 'wiggle3',
+  'none',
+]
 
 const timeOfDay = (localDate: Spacetime) => {
   if (localDate.hour() > 6 && localDate.hour() <= 18) {
@@ -29,6 +47,7 @@ const isDusk = (localDate: Spacetime) => {
 })
 export class ButtonLocationComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
+  @ViewChild('emap') dialogEMap: ElementRef
   user?: Users.Doc
   pickFlag: boolean = false
   locationLabels = Object.values(Globe).map(l => l.label)
@@ -50,6 +69,10 @@ export class ButtonLocationComponent implements OnInit {
   exec = {
     travel: false,
   }
+  
+  availablePokemon: Partial<Record<ItemId, BinocularPokemon[]>> = {}
+  selected = 'pokeball'
+  balls = PokeballArr
 
   get hasTransitPass() {
     return this.user?.hiddenItemsFound.includes(MAGNETTRAIN_PASS)
@@ -81,6 +104,16 @@ export class ButtonLocationComponent implements OnInit {
       'Night': 'tod-night',
     }[this.localTimeDay || 'Day']
     return `/images/sprites/icons/${path}.svg`
+  }
+
+  get location() {
+    if (!this.user) return Globe['US-MTV']
+    return Globe[this.user.location]
+  }
+
+  get hasGoggles() {
+    if (!this.user) return false
+    return this.user.items.gogoggles > 0
   }
 
   constructor(
@@ -149,5 +182,73 @@ export class ButtonLocationComponent implements OnInit {
         }, 1000)
       }
     })
+  }
+
+  openMap() {
+    this.availablePokemon = {}
+    for (const [key, methods] of Object.entries(ENCOUNTER_CONDITION)) {
+      for (const method of methods) {
+        // Same as encounter.ts
+        const opts = method.method as any
+        const willAdd = (() => {
+          if (opts.gate && !this.user.hiddenItemsFound.includes(opts.gate)) {
+            return false
+          }
+          if (opts.weather && this.location.forecast !== opts.weather) {
+            return false
+          }
+          if (opts.terrain && this.location.terrain !== opts.terrain) {
+            return false
+          }
+          if (opts.region && this.location.region !== opts.region) {
+            return false
+          }
+          if (opts.event && !Events[opts.event].isActive(this.user as Users.Doc)) {
+            return false
+          }
+          if (opts.time) {
+            if (opts.time === 'Dusk' && !isDusk(spacetime())) {
+              return false
+            }
+            if (opts.time !== timeOfDay(spacetime())) {
+              return false
+            }
+          }
+          if (opts.item) {
+            for (const item of opts.item) {
+              if (this.user.items[item] === undefined || this.user.items[item]! <= 0) {
+                return false
+              }
+            }
+          }
+          if ('other' in opts || 'others' in opts) {
+            return false
+          }
+          return true
+        })()
+        if (willAdd) {
+          if (this.availablePokemon[method.item]) {
+            this.availablePokemon[method.item].push({
+              id: Badge.fromLegacy(key),
+              animation: randomItem(binocularAnimations),
+            })
+          } else {
+            this.availablePokemon[method.item] = [{
+              id: Badge.fromLegacy(key),
+              animation: randomItem(binocularAnimations),
+            }]
+          }
+        }
+      }
+    }
+    this.dialogEMap.nativeElement.showModal()
+  }
+
+  select(item: string) {
+    this.selected = item
+  }
+
+  closeHelp() {
+    this.dialogEMap.nativeElement.close()
   }
 }

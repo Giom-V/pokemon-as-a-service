@@ -85,7 +85,17 @@
   <i *ngIf="current?.flower">
     You see {{current.flower}} flowers blooming.
   </i>
+  <i *ngIf="current?.meteor">
+    You see {{current.meteor}} shards.
+  </i>
   <br>
+  <div *ngIf="hasGoggles">
+    <button mat-button (click)="openMap()">
+      <sprite-item item="gogoggles"></sprite-item>
+      Check Goggles
+    </button>
+    <br>
+  </div>
 
   <select *ngIf="!pickFlag" [(ngModel)]="nextLocation" (change)="travel()">
     <option *ngFor="let item of allLocations" [value]="item.id">
@@ -111,4 +121,36 @@
   <button mat-button (click)="close()">
     Close
   </button>
+</dialog>
+
+<dialog #emap>
+  <h1>{{location.flag}} {{location.label}}</h1>
+  <!--
+    TODO: Environment UI
+    - Add tides?
+    - Add sun/dusk/moon?
+    - Add weather effect (clouds??)
+    - Add other flourishes like flowers?
+    Icon: Go goggles?
+  -->
+  <div class="binoculars sky {{location.terrain}}">
+    <mat-icon>{{forecastIcon}}</mat-icon>
+  </div>
+  <div class="binoculars horizon {{location.terrain}}"></div>
+  <div class="binoculars land {{location.terrain}}">
+    <div *ngIf="selected" class="binoculars grid">
+      <sprite-item item="{{selected}}"></sprite-item>
+      <br>
+      <sprite-pokemon *ngFor="let badge of availablePokemon[selected]" badge="{{badge.id}}" class="small animate {{badge.animation}}"></sprite-pokemon>
+    </div>
+  </div>
+  <div class="binoculars tabs">
+    <sprite-item *ngFor="let item of balls" item="{{item}}" (click)="select(item)"></sprite-item>
+  </div>
+  <small>
+    You can find some Pokémon through the binoculars.
+    There may be others here that we don't know about!
+  </small>
+  <br><br>
+  <button mat-button (click)="closeHelp()">Close</button>
 </dialog>

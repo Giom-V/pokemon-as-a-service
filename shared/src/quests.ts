@@ -9,7 +9,7 @@ import { ItemId, ITEMS } from "./items-list"
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
 import { Users } from "./server-types"
-import { MEGA_STONES } from "./prizes"
+import { MEGA_STONES, PLATES } from "./prizes"
 import { datastore, get } from "./pokemon"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
@@ -31,6 +31,7 @@ export const FRIENDSAFARI = 'LETSALLBEFRIENDS'
 export const SPIRITOMB = 'ONEHUNDREDEIGHT'
 export const ZYGARDECUBE = 'ZZZ_ZZZ_ZZZ'
 export const SOOTSACK = 'SPINDA_ME_RIGHT_ROUND'
+export const GOGGLES = 'PROJECT_BINOCULARS'
 export const COLRESSMCHN = 'POKEMONTRAINERCOLRESS'
 export const ZRING = 'ZMOVE_ALOLA'
 export const ADRENALINE = 'ALOLA_SOS'
@@ -282,7 +283,15 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Sycamore is looking to bequeath you with a new quest.'],
   quest: L.ZygardeCube,
   item: 'zygardecube',
-},  {
+}, {
+  docId: GOGGLES,
+  badge: 'goggles',
+  title: 'Go-Goggles',
+  gate: CATCH_CHARM_XY,
+  hint: ['A rare pair of goggles are available for purchase. Can you prove you deserve them?'],
+  quest: L.Goggles,
+  item: 'gogoggles',
+}, {
   docId: ZRING,
   badge: 'potw-item-zpowerring',
   title: 'Unlock the power of Z-Moves',
@@ -1073,12 +1082,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyMew2',
-  badge: 'potw-151-shiny',
-  boss: Potw(P.Mew, {shiny: true, var: 2}),
-  title: 'Shiny Mew Raids',
+  dbKey: 'shinyShaymin',
+  badge: 'potw-492-shiny',
+  boss: Potw(P.Shaymin, {shiny: true, var: 1}),
+  title: 'Shiny Shaymin Raids',
   count: 1_500_000,
-  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Mew raids.']
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Shaymin raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
@@ -1656,6 +1665,17 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'surgebadge',
   }]
 }, {
+  badge: 'legendsarceus',
+  title: 'Legends: Arceus',
+  condition: L.countItem([
+    ...PLATES
+  ]),
+  hints: [{
+    description: 'Have you obtained all the typed plates of Arceus?.',
+    count: 18,
+    sprite: 'legendsarceus',
+  }]
+}, {
   badge: 'mega-evolver',
   title: 'Mega Evolution Master',
   condition: L.countItem([
@@ -1978,7 +1998,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   }]
 }, {
   badge: 'totem-alpha-titan',
-  title: 'Pokémon, Extra-Large',
+  title: 'Pokémon Giants',
   condition: (r) => {
     const valid = Object.entries(r.pokemon) 
       .filter(([key, count]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
@@ -1988,22 +2008,22 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   },
   hints: [{
     // https://www.serebii.net/ultrasunultramoon/totemstickers.shtml
-    description: 'Catch 11 Extra-Large Pokémon',
+    description: 'Catch 11 Giant Pokémon',
     count: 11,
     sprite: 'potw-735-totem',
   }, {
     // Plus Alphas
-    description: 'Catch 25 Extra-Large Pokémon', // TODO #
+    description: 'Catch 25 Giant Pokémon', // TODO #
     count: 25,
     sprite: 'garchomp-alpha',
   }, {
     // Plus Nobles
-    description: 'Catch 30 Extra-Large Pokémon', // TODO #
+    description: 'Catch 30 Giant Pokémon',
     count: 30,
     sprite: 'kleavor-noble',
   }, {
     // Plus Titans
-    description: 'Catch 35 Extra-Large Pokémon', // TODO #
+    description: 'Catch 35 Giant Pokémon',
     count: 35,
     sprite: 'klawf-titan',
   }]
