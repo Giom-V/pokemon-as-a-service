@@ -782,9 +782,15 @@ export const admin_notify_cron = functions.runWith(adminNotifyCron).pubsub.sched
           }
         })
         if (plotsReady === 0) return
+        const plotTitle = (() => {
+          if (plotsReady === 1) {
+            return `is one berry plot`
+          }
+          return `are ${plotsReady} berry plots`
+        })()
         sendNotification(user, {
           category: 'ITEM_DISPENSE',
-          title: `There are ${plotsReady} berry plots ready to harvest`,
+          title: `There ${plotTitle} ready to harvest`,
           body: 'Visit your Berry Farm and see what you have collected.',
           link: '/base/farm',
           icon: `images/sprites/berries/${firstBerry}.png`,
