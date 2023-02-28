@@ -19,8 +19,7 @@
 }
 
 :host(.uncaught) img {
-  filter: grayscale(100%);
-  opacity: 0.5;
+  filter: grayscale(100%) invert(0.5) opacity(0.5);
 }
 
 :host(.invalid) img {
