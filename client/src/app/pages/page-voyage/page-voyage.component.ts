@@ -167,7 +167,8 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   get toClaim() {
     if (!this.voyageDoc) return false
     if (!this.user) return false
-    return this.voyageDoc.claimList.includes(this.firebase.getUid())
+    // return this.voyageDoc.claimList.includes(this.firebase.getUid())
+    return true // This may be incorrect.
   }
 
   get voyageReturn() {

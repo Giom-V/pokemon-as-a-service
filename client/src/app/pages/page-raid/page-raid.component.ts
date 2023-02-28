@@ -100,6 +100,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   raidPrizes = potentialPrizes
   allTypePrizes = allTypePrizes
   bossPrizes = Object.values(bossPrizes)
+  MONTH_THEME = RB.MONTH_THEME
 
   myRaids: ListedRaid[] = []
   joinedRaids: ListedRaid[] = []

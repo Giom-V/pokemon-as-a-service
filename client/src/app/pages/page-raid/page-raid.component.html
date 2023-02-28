@@ -47,6 +47,14 @@
     at any time.
   </small>
 
+  <p>
+    <strong>Create a Raid</strong>
+    <br>
+    <small>
+      This month raids are inspired by {{MONTH_THEME.label}}.
+    </small>
+  </p>
+
   <br><small>Good for 2-4 players</small><br>
   <button mat-button raised (click)="createRaid(1)" [disabled]="exec.createRaid">
     Create a 1-Star Raid
@@ -366,6 +374,7 @@
   <p>Here are the primary bosses in each category. You may also encounter
     their pre-evolutions.</p>
     <strong>Standard (Changes first week of each month)</strong><br>
+    <em>Based on {{MONTH_THEME.label}}</em><br>
     <strong>☆</strong><br>
     <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[1])" [badge]="b"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[1])}} -->

@@ -15,8 +15,8 @@ export type Tier =
   // 'Dynamax Cup' |
   // 'Crown Cup' |
   'Arceus Cup' |
-  // 'Paldean Cup' |
-  // 'Paldean DLC Cup' |
+  // 'Terastallize Cup' |
+  // 'Treasure Cup' |
   'Beginners Cup'
 
 export interface Rules {
