@@ -332,6 +332,7 @@ export const alolaBuilder = {
     species: 'Grimer', type1: 'Poison', type2: 'Dark',
     tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 42,
     eggBase: 'potw-088-alolan', eggGroup: ['Amorphous'], eggCycles: 20,
+    levelAt: 38, levelTo: 'potw-089-alolan',
     pokedex: `A Grimer, which had been brought in to solve a problem with garbage, developed over time into this form.`,
     hp: 80, attack: 80, defense: 50, spAttack: 40, spDefense: 50, speed: 25,
     move: ['Poison Fang', 'Knock Off'],
@@ -347,12 +348,12 @@ export const alolaBuilder = {
       'Confide', 'Taunt', 
     ],
     novelMoves: [[],
-      ['Power-Up Punch', 'Minimize']
+      ['Power-Up Punch', 'Minimize'],
     ],
   }),
   'potw-089-alolan': ensurePkmnBuilder({
     species: 'Muk', type1: 'Poison', type2: 'Dark',
-      tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 52,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 52,
     eggBase: 'potw-088-alolan', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `The garbage it eats causes continuous chemical changes in its body, which produce its exceedingly vivid coloration.`,
     hp: 105, attack: 105, defense: 75, spAttack: 65, spDefense: 100, speed: 50,
@@ -370,7 +371,7 @@ export const alolaBuilder = {
       'Confide', 'Venom Drench', 'Taunt', 
     ],
     novelMoves: [[],
-      ['Power-Up Punch', 'Venom Drench']
+      ['Power-Up Punch', 'Venom Drench'],
     ],
   }),
   'potw-103-alolan': ensurePkmnBuilder({
@@ -442,7 +443,8 @@ export const alolaBuilder = {
       'Confide', 'Roost', 
     ],
     novelMoves: [[],
-      ['Fury Attack', 'Feather Dance']
+      ['Fury Attack', 'Feather Dance'],
+      ['Steel Wing', 'Grassy Terrain'],
     ],
   }),
   'potw-723': ensurePkmnBuilder({
@@ -461,7 +463,8 @@ export const alolaBuilder = {
       'Confide', 'Roost',
     ],
     novelMoves: [[],
-      ['Ominous Wind', 'Feather Dance']
+      ['Ominous Wind', 'Feather Dance'],
+      ['Steel Wing', 'Grassy Terrain'],
     ],
   }),
   'potw-724': ensurePkmnBuilder({
@@ -481,6 +484,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Brave Bird', 'Feather Dance'],
+      ['Frenzy Plant', 'Steel Wing', 'Grassy Terrain'],
     ],
   }),
   'potw-725': ensurePkmnBuilder({
@@ -499,6 +503,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Fury Swipes', 'Scary Face'],
+      ['Bite', 'Charm'],
     ],
   }),
   'potw-726': ensurePkmnBuilder({
@@ -518,6 +523,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Double Kick', 'Scary Face'],
+      ['Crunch', 'Charm'],
     ],
   }),
   'potw-727': ensurePkmnBuilder({
@@ -538,6 +544,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Cross Chop', 'Scary Face'],
+      ['Blast Burn', 'Fake Out', 'Charm'],
     ],
   }),
   'potw-728': ensurePkmnBuilder({
@@ -557,6 +564,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Double Slap', 'Captivate'],
+      ['Scald', 'Hidden Power_Psychic', 'Aromatic Mist'],
     ],
   }),
   'potw-729': ensurePkmnBuilder({
@@ -576,6 +584,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Icy Wind', 'Captivate'],
+      ['Scald', 'Hidden Power_Psychic', 'Aromatic Mist'],
     ],
   }),
   'potw-730': ensurePkmnBuilder({
@@ -595,6 +604,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Ice Beam', 'Captivate'],
+      ['Hydro Cannon', 'Hidden Power_Psychic', 'Aromatic Mist'],
     ],
   }),
   'potw-731': ensurePkmnBuilder({
@@ -687,7 +697,10 @@ export const alolaBuilder = {
       'Facade', 'Charge Beam', 'Electroweb', 'Spark', 'String Shot', 
       'Protect', 'Swagger', 'Thunder Wave', 'Rain Dance', 'Light Screen', 
       'Attract', 'Substitute', 'Endure', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dig', 'String Shot'],
+    ],
   }),
   'potw-737': ensurePkmnBuilder({
     species: 'Charjabug', type1: 'Bug', type2: 'Electric', 
@@ -703,7 +716,9 @@ export const alolaBuilder = {
       'Protect', 'Swagger', 'Thunder Wave', 'Iron Defense', 'Rain Dance', 
       'Light Screen', 'Attract', 'Substitute', 'Endure', 'Confide', 
     ],
-    // novelMoves: [[], ['Charge']]
+    novelMoves: [[],
+      ['Dig', 'Charge']
+    ]
   }),
   'potw-738': ensurePkmnBuilder({
     species: 'Vikavolt', type1: 'Bug', type2: 'Electric', 
@@ -720,7 +735,9 @@ export const alolaBuilder = {
       'Agility', 'Rain Dance', 'Light Screen', 'Attract', 'Substitute', 
       'Endure', 'Confide', 'Roost', 'Laser Focus', 
     ],
-    // novelMoves: [[], ['Zap Cannon']]
+    novelMoves: [[],
+      ['Zap Cannon', 'Air Slash', 'Charge'],
+    ],
   }),
   'potw-739': ensurePkmnBuilder({
     species: 'Crabrawler', type1: 'Fighting', 
@@ -879,7 +896,10 @@ export const alolaBuilder = {
       'Stone Edge', 'Hyper Voice', 'Rock Climb', 'Protect', 'Swagger', 
       'Iron Defense', 'Rock Polish', 'Endeavor', 'Attract', 'Substitute', 
       'Confide', 'Taunt', 'Odor Sleuth', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Bite', 'Sand Attack'],
+    ],
   }),
   'potw-745': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
@@ -896,7 +916,10 @@ export const alolaBuilder = {
       'Swords Dance', 'Iron Defense', 'Quick Attack', 'Rock Polish', 'Endeavor', 
       'Attract', 'Substitute', 'Quick Guard', 'Confide', 'Taunt', 
       'Odor Sleuth', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Taunt'],
+    ],
   }),
   'potw-745-midday': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
@@ -912,7 +935,10 @@ export const alolaBuilder = {
       'Swords Dance', 'Iron Defense', 'Quick Attack', 'Rock Polish', 'Endeavor', 
       'Attract', 'Substitute', 'Quick Guard', 'Confide', 'Taunt', 
       'Odor Sleuth', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Taunt'],
+    ],
   }),
   'potw-745-midnight': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
@@ -928,7 +954,10 @@ export const alolaBuilder = {
       'Swords Dance', 'Iron Defense', 'Quick Attack', 'Rock Polish', 'Endeavor', 
       'Attract', 'Substitute', 'Quick Guard', 'Confide', 'Taunt', 
       'Odor Sleuth', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Counter', 'Taunt'],
+    ],
   }),
   'potw-745-dusk': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
@@ -944,7 +973,10 @@ export const alolaBuilder = {
       'Swords Dance', 'Iron Defense', 'Quick Attack', 'Rock Polish', 'Endeavor', 
       'Attract', 'Substitute', 'Quick Guard', 'Confide', 'Taunt', 
       'Odor Sleuth', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Thrash', 'Taunt'],
+    ],
   }),
   'potw-746': ensurePkmnBuilder({
     species: 'Wishiwashi', type1: 'Water', 
@@ -2016,6 +2048,11 @@ export const alolaBuilder = {
     //   ['Thunder Punch']
     // ],
   }),
+}
+
+const minior_meteors = ['blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_meteor', 'red_meteor', 'violet_meteor', 'yellow_meteor']
+for (const x_meteor of minior_meteors) {
+  alolaBuilder[`potw-774-${x_meteor}`] = {...alolaBuilder['potw-774']}
 }
 
 const minior_cores = ['blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core']

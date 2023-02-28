@@ -426,6 +426,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Crunch', 'Noble Roar'],
       ['Fire Spin', 'Solar Beam', 'Sunny Day'],
+      ['Heat Wave', 'Hidden Power_Bug', 'Will-O-Wisp'],
     ],
   }),
   'potw-668': ensurePkmnBuilder({
@@ -446,6 +447,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Crunch', 'Noble Roar'],
       ['Fire Spin', 'Solar Beam', 'Sunny Day'],
+      ['Heat Wave', 'Hidden Power_Bug', 'Will-O-Wisp'],
       // [],
       // ['Snarl']
     ],
@@ -597,6 +599,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Vital Throw', 'Crunch', 'Work Up'],
       ['Storm Throw', 'Bulk Up'],
+      ['Gunk Shot', 'Helping Hand'],
     ],
   }),
   'potw-675': ensurePkmnBuilder({
@@ -620,6 +623,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Hammer Arm', 'Thunder Punch', 'Taunt'],
       ['Darkest Lariat', 'Bullet Punch', 'Bulk Up'],
+      ['Throat Chop', 'Gunk Shot', 'Helping Hand'],
     ],
   }),
   'potw-676': ensurePkmnBuilder({
@@ -664,6 +668,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Charge Beam', 'Light Screen'],
+      ['Psybeam', 'Magical Leaf', 'Psychic Terrain'],
     ],
   }),
   'potw-678': ensurePkmnBuilder({
@@ -686,6 +691,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Thunderbolt', 'Light Screen'],
+      ['Future Sight', 'Magical Leaf', 'Psychic Terrain'],
     ],
   }),
   'potw-679': ensurePkmnBuilder({
@@ -810,6 +816,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Psywave', 'Charm'],
       ['Hidden Power_Grass', 'Misty Terrain'],
+      ['Outrage', 'Sweet Kiss'],
     ],
   }),
   'potw-683': ensurePkmnBuilder({
@@ -831,6 +838,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Psychic', 'Aromatic Mist'],
       ['Energy Ball', 'Misty Terrain'],
+      ['Outrage', 'Heal Pulse'],
     ],
   }),
   'potw-684': ensurePkmnBuilder({
@@ -851,6 +859,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Energy Ball', 'Cotton Guard'],
+      ['Hidden Power_Electric', 'Cotton Spore'],
     ],
   }),
   'potw-685': ensurePkmnBuilder({
@@ -870,6 +879,8 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Energy Ball', 'Cotton Guard'],
+      ['Thunder', 'Cotton Spore'],
+      // Belly Drum set
     ],
   }),
   'potw-686': ensurePkmnBuilder({
@@ -892,6 +903,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Topsy-Turvy'],
       ['Peck', 'Psychic Terrain'],
+      ['Liquidation', 'Camouflage'],
     ],
   }),
   'potw-687': ensurePkmnBuilder({
@@ -913,7 +925,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Superpower', 'Topsy-Turvy'],
       ['Pluck', 'Psychic Terrain'],
-      // ['']
+      ['Liquidation', 'Camouflage'],
     ],
   }),
   'potw-688': ensurePkmnBuilder({
@@ -984,6 +996,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Water Pulse', 'Dragon Rage', 'Camouflage'],
       ['Scald', 'Focus Blast', 'Smokescreen'],
+      ['Gunk Shot', 'Hidden Power_Fighting', 'Venom Drench']
     ],
   }),
   'potw-691': ensurePkmnBuilder({
@@ -1004,6 +1017,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Water Pulse', 'Camouflage'],
       ['Focus Blast', 'Smokescreen'],
+      ['Gunk Shot', 'Outrage', 'Focus Blast', 'Toxic']
     ],
   }),
   'potw-692': ensurePkmnBuilder({
@@ -1024,6 +1038,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Dragon Pulse', 'Charm'],
       ['Scald', 'Aura Sphere', 'Laser Focus'],
+      ['Liquidation', 'Venoshock', 'Toxic'],
     ],
   }),
   'potw-693': ensurePkmnBuilder({
@@ -1044,6 +1059,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Dark Pulse', 'Dragon Pulse', 'Heal Pulse'],
       ['Scald', 'Aura Sphere', 'Laser Focus'],
+      ['Liquidation', 'Venoshock', 'Toxic'],
     ],
   }),
   'potw-694': ensurePkmnBuilder({
@@ -1064,6 +1080,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Mud-Slap', 'Electrify'],
+      ['Grass Knot', 'Eerie Impulse'],
     ],
   }),
   'potw-695': ensurePkmnBuilder({
@@ -1084,6 +1101,8 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Razor Wind', 'Electrify'],
+      ['Grass Knot', 'Eerie Impulse'],
+      // Hidden Power_Ice
     ],
   }),
   'potw-696': ensurePkmnBuilder({
@@ -1227,6 +1246,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Acrobatics', 'X-Scissor', 'Swords Dance'],
+      ['Brave Bird', 'Poison Jab', 'Feather Dance'],
     ],
   }),
   'potw-702': ensurePkmnBuilder({
@@ -1247,7 +1267,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Hyper Fang', 'Charm'],
       ['Iron Tail', 'Flash'],
-      // ['Signal Beam', 'Helping Hand'],
+      ['Signal Beam', 'Helping Hand'],
       // ['Discharge', 'Dazzling Gleam', 'Aerial Ace', 'Recycle'],
     ],
   }),
@@ -1352,6 +1372,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Foul Play', 'Crafty Shield'],
+      ['Psyshock', 'Recycle'],
     ],
   }),
   'potw-708': ensurePkmnBuilder({
@@ -1618,6 +1639,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Bite', 'Iron Defense'],
+      ['Icicle Spear', 'Heavy Slam', 'Sharpen'],
     ],
   }),
   'potw-713': ensurePkmnBuilder({
@@ -1638,6 +1660,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Crunch', 'Skull Bash', 'Iron Defense'],
+      ['Icicle Spear', 'Heavy Slam', 'Sharpen'],
     ],
   }),
   'potw-714': ensurePkmnBuilder({
@@ -1660,6 +1683,7 @@ export const kalosBuilder = {
       ['Leech Life', 'Tailwind'],
       ['Wing Attack', 'Flamethrower', 'Laser Focus'],
       ['Heat Wave', 'Screech'],
+      ['Uproar', 'Moonlight']
     ],
   }),
   'potw-715': ensurePkmnBuilder({
@@ -1682,8 +1706,7 @@ export const kalosBuilder = {
       ['Air Slash', 'Dragon Pulse', 'Water Pulse', 'Tailwind'],
       ['Air Cutter', 'Flamethrower', 'Laser Focus'],
       ['Heat Wave', 'Outrage', 'Screech'],
-      // [],
-      // ['Boomburst', 'Moonlight']
+      ['Boomburst', 'Moonlight']
     ],
   }),
   'potw-716': ensurePkmnBuilder({

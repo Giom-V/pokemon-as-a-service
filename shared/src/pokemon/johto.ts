@@ -3300,7 +3300,7 @@ export const johtoBuilder = {
     "type1": "Psychic",
     novelMoves: [[],
       ['Hydro Pump', 'Signal Beam'],
-      ['Dragon Rush'] // ...
+      ['Dragon Rush', 'Tailwind'] // ...
     ],
     tiers: ['Traditional', 'Crystal Cup', 'Sky Cup'],
     shiny: 'SYNCABLE', rarity: 'LEGENDARY', weight: 216, eggCycles: -1,
@@ -3325,6 +3325,7 @@ export const johtoBuilder = {
     ],
     novelMoves: [[],
       ['Earthquake', 'Iron Head'],
+      ['Zen Headbutt', 'Tailwind'],
     ],
     "spAttack": 110,
     "spDefense": 154,

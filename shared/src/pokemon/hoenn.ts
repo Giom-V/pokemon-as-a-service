@@ -1496,6 +1496,7 @@ export const hoennBuilder = {
     ],
     shiny: 'WILD', weight: 360,
     mega: {
+      type2: undefined,
       attack: 140, defense: 230, spAttack: 60, spDefense: 80, speed: 50, weight: 395,
       move: ['Iron Tail', 'Stone Edge'],
     },
@@ -3461,6 +3462,7 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Dig', 'Thunder Punch', 'Ice Punch'],
       ['Ice Punch', 'Thunder Punch', 'Sandstorm'],
+      ['Heavy Slam', 'Drain Punch', 'Thunder Wave'],
     ],
   }),
   'potw-378': ensurePkmnBuilder({
@@ -3482,6 +3484,7 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Ancient Power', 'Mud-Slap', 'Thunderbolt'],
       ['Earthquake', 'Hail'],
+      ['Frost Breath', 'Charge Beam', 'Focus Blast', 'Aurora Veil'],
     ],
   }),
   'potw-379': ensurePkmnBuilder({
@@ -3504,6 +3507,7 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Thunder Punch', 'Rock Tomb', 'Counter'],
       ['Zap Cannon', 'Earthquake', 'Sandstorm'],
+      ['Stomping Tantrum', 'Hammer Arm', 'Magnet Rise']
     ],
   }),
   'potw-380': ensurePkmnBuilder({
@@ -3652,6 +3656,7 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Thunderbolt', 'Surf'],
       ['Extreme Speed', 'Dragon Dance'],
+      ['Dragon Pulse', 'Hurricane', 'Fire Blast', 'Cosmic Power']
     ],
     mega: {
       attack: 180, defense: 100, spAttack: 180, spDefense: 100, speed: 115, weight: 392,
