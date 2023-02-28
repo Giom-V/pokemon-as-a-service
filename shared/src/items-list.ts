@@ -573,6 +573,60 @@ const ITEMS_TREASURE = {
     description: 'A strange coin dropped by a small Pokémon. What currency is this used for?',
     buy: 0, sell: 0, isSouvenir: true, functional: false, /* FIXME */
   }),
+  mysteriousshards: Treasure({
+    label: 'Mysterious Shard (Small)',
+    description: 'A small mysterious shard with a faint glow.',
+    sell: 0,
+  }),
+  mysteriousshardl: Treasure({
+    label: 'Mysterious Shard (Large)',
+    description: 'A large mysterious shard with a fascinating glow.',
+    sell: 0,
+  }),
+  slategb: Treasure({
+    label: 'Kantonian Slate',
+    description: 'A slate.'
+  }),
+  slategbc: Treasure({
+    label: 'Johtonian Slate',
+    description: 'A slate.'
+  }),
+  slategba: Treasure({
+    label: 'Discovery Slate',
+    description: 'A slate.'
+  }),
+  slaters: Treasure({
+    label: 'Soul Slate',
+    description: 'A slate.'
+  }),
+  slatemewtwo: Treasure({
+    label: 'Genome Slate',
+    description: 'A slate.'
+  }),
+  slatelugia: Treasure({
+    label: 'Squall Slate',
+    description: 'A slate.'
+  }),
+  slatehooh: Treasure({
+    label: 'Rainbow Slate',
+    description: 'A slate.'
+  }),
+  slatekyogre: Treasure({
+    label: 'Oceanic Slate',
+    description: 'A slate.'
+  }),
+  slategroudon: Treasure({
+    label: 'Tectonic Slate',
+    description: 'A slate.'
+  }),
+  slaterayquaza: Treasure({
+    label: 'Stratospheric Slate',
+    description: 'A slate.'
+  }),
+  slategiratina: Treasure({
+    label: 'Distortion Slate',
+    description: 'A slate.'
+  }),
 }
 
 const ITEMS_HOLD = {
@@ -3318,7 +3372,7 @@ export const BAZAAR_SOLDOUT = 2
 
 export const currencies = asLiterals(['pokeball', 'heartscale', 'redshard', 'greenshard',
   'blueshard', 'yellowshard', 'shoalsalt', 'shoalshell', 'reliccopper',
-  'relicsilver', 'relicgold', 'soot'])
+  'relicsilver', 'relicgold', 'soot', 'mysteriousshards', 'mysteriousshardl'])
 
 export type Currency = keyof {[K in (typeof currencies)[number]]: string}
 
@@ -4134,6 +4188,84 @@ export const BAZAAR = {
       name: 'healpowder',
       rate: 4,
     }]
+  }),
+  ramanass: assert<Bazaar>({
+    name: 'Ramanas Park', icon: 'park',
+    isOpen: () => BAZAAR_CLOSED
+    currency: 'mysteriousshards',
+    items: [{
+      name: 'slategb',
+      rate: 3
+    },{
+      name: 'slategbc',
+      rate: 3
+    },{
+      name: 'slategba',
+      rate: 3
+    },{
+      name: 'slaters',
+      rate: 3
+    },{
+      name: 'slatemewtwo',
+      rate: 3
+    },{
+      name: 'slatelugia',
+      rate: 3
+    },{
+      name: 'slatehooh',
+      rate: 3
+    },{
+      name: 'slatekyogre',
+      rate: 3
+    },{
+      name: 'slategroudon',
+      rate: 3
+    },{
+      name: 'slaterayquaza',
+      rate: 3
+    },{
+      name: 'slategiratina',
+      rate: 3
+    },]
+  }),
+  ramanasl: assert<Bazaar>({
+    name: 'Ramanas Park', icon: 'park',
+    isOpen: () => BAZAAR_CLOSED
+    currency: 'mysteriousshardl',
+    items: [{
+      name: 'slategb',
+      rate: 1
+    },{
+      name: 'slategbc',
+      rate: 1
+    },{
+      name: 'slategba',
+      rate: 1
+    },{
+      name: 'slaters',
+      rate: 1
+    },{
+      name: 'slatemewtwo',
+      rate: 1
+    },{
+      name: 'slatelugia',
+      rate: 1
+    },{
+      name: 'slatehooh',
+      rate: 1
+    },{
+      name: 'slatekyogre',
+      rate: 1
+    },{
+      name: 'slategroudon',
+      rate: 1
+    },{
+      name: 'slaterayquaza',
+      rate: 1
+    },{
+      name: 'slategiratina',
+      rate: 1
+    },]
   }),
 }
 
