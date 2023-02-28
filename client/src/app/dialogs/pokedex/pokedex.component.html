@@ -229,14 +229,18 @@
         <br>
         <strong>Mega {{pokemon.species}}</strong>
         <br>
-        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.mega.type2">
+        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !'type2' in pokemon.mega">
           {{pokemon.type1}}
         </span>
-        <span *ngIf="pokemon.type2 && !pokemon.mega.type2">
+        <span *ngIf="pokemon.type2 && !'type2' in pokemon.mega">
           <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
           <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
         </span>
         <span *ngIf="pokemon.mega.type2">
+          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+          <span class="type {{pokemon.mega.type2}}">{{pokemon.mega.type2}}</span>
+        </span>
+        <span *ngIf="'type2' in pokemon.mega && !pokemon.mega.type2">
           <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
           <span class="type {{pokemon.mega.type2}}">{{pokemon.mega.type2}}</span>
         </span>
