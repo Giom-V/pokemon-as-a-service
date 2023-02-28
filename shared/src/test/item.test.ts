@@ -342,16 +342,27 @@ test('Functional evolutions', t => {
     pokeball: 1
   } as Record<ItemId, number>
 
+  // t.notDeepEqual(useItem({
+  //   target: Pokemon(P.Riolu),
+  //   item: 'kelpsy',
+  //   hours: 12,
+  //   location, pokemon, items, gyroZ,
+  // }), {
+  //   consumedItem: true,
+  //   output: new Badge(Pokemon(P.Lucario)).toString(),
+  //   changeType: 'EVO',
+  // }, 'Pokemon is not affectionate right now')
+
   t.deepEqual(useItem({
-    target: Pokemon(P.Riolu),
+    target: Pokemon(P.Riolu, {affectionate: true}),
     item: 'kelpsy',
     hours: 12,
     location, pokemon, items, gyroZ,
   }), {
     consumedItem: true,
-    output: new Badge(Pokemon(P.Lucario)).toString(),
+    output: new Badge(Pokemon(P.Lucario, {affectionate: true})).toString(),
     changeType: 'EVO',
-  })
+  }, 'Pokemon should be affectionate enough')
 
   t.throws(() => {
     // Noop evolution b/c it's too late at night
@@ -521,11 +532,13 @@ test('Alolan evos', t => {
     [Pokemon(P.Vulpix, {})]: 10,
     [Pokemon(P.Vulpix, {form: 'alolan'})]: 10,
     [Pokemon(P.Sandshrew, {form: 'alolan'})]: 10,
+    [Pokemon(P.Minior, {form: 'blue_meteor'})]: 10,
+    [Pokemon(P.Minior, {form: 'blue_core'})]: 10,
   }
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
-    pokeball: 1
+    pokeball: 1,
   } as Record<ItemId, number>
 
   // Verify Pikachu + TStone = Raichu
@@ -591,6 +604,28 @@ test('Alolan evos', t => {
     item: 'rarecandy',
     hours, location, pokemon, items, gyroZ,
   }))
+
+  // Verify Miniors can crack open
+  t.deepEqual(useItem({
+    target: Pokemon(P.Minior, {form: 'blue_meteor'}),
+    item: 'tr-Shell Smash',
+    hours, location, pokemon, items, gyroZ,
+  }), {
+    consumedItem: false,
+    output: new Badge(Pokemon(P.Minior, {form: 'blue_core'})).toString(),
+    changeType: 'FORM',
+  })
+
+  // Verify Miniors can repair
+  t.deepEqual(useItem({
+    target: Pokemon(P.Minior, {form: 'blue_core'}),
+    item: 'tr-Iron Defense',
+    hours, location, pokemon, items, gyroZ,
+  }), {
+    consumedItem: false,
+    output: new Badge(Pokemon(P.Minior, {form: 'blue_meteor'})).toString(),
+    changeType: 'FORM',
+  })
 })
 
 test('Verify ItemAvailabilty keys are marked as functional', t => {

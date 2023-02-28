@@ -16,10 +16,11 @@ import { AbilityDex } from '../battle/ability';
 import { Pokemon, Field, MoveInput } from '../battle/types'
 import { Weathers } from '../battle/weather';
 import { ConditionMap } from '../battle/status';
+import { Badge } from '../../../shared/src/badge3';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
-  badge: 'potw-129',
+  badge: Badge.fromLegacy('potw-129'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -46,7 +47,7 @@ const MAGIKARP: Pokemon = {
 
 const GOLEM: Pokemon = {
   species: 'Golem',
-  badge: 'potw-076',
+  badge: Badge.fromLegacy('potw-076'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -74,7 +75,7 @@ const GOLEM: Pokemon = {
 
 const ELECTRODE: Pokemon = {
   species: 'Electrode',
-  badge: 'potw-101',
+  badge: Badge.fromLegacy('potw-101'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -101,7 +102,7 @@ const ELECTRODE: Pokemon = {
 
 const CUBONE: Pokemon = {
   species: 'Cubone',
-  badge: 'potw-104',
+  badge: Badge.fromLegacy('potw-104'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -128,7 +129,7 @@ const CUBONE: Pokemon = {
 
 const TYRANITAR: Pokemon = {
   species: 'Tyranitar',
-  badge: 'potw-248',
+  badge: Badge.fromLegacy('potw-248'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -156,7 +157,7 @@ const TYRANITAR: Pokemon = {
 
 const TYRANITAR_V1: Pokemon = {
   species: 'Tyranitar',
-  badge: 'potw-248',
+  badge: Badge.fromLegacy('potw-248'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -183,7 +184,7 @@ const TYRANITAR_V1: Pokemon = {
 
 const DRAGONITE: Pokemon = {
   species: 'Dragonite',
-  badge: 'potw-149',
+  badge: Badge.fromLegacy('potw-149'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -211,7 +212,7 @@ const DRAGONITE: Pokemon = {
 
 const K_RAICHU: Pokemon = {
   species: 'Raichu',
-  badge: 'potw-026',
+  badge: Badge.fromLegacy('potw-026'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -238,7 +239,7 @@ const K_RAICHU: Pokemon = {
 
 const A_RAICHU_V1: Pokemon = {
   species: 'Raichu',
-  badge: 'potw-026-alolan',
+  badge: Badge.fromLegacy('potw-026-alolan'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -265,7 +266,7 @@ const A_RAICHU_V1: Pokemon = {
 
 const A_RAICHU_V4: Pokemon = {
   species: 'Raichu',
-  badge: 'potw-026-alolan',
+  badge: Badge.fromLegacy('potw-026-alolan'),
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -295,6 +296,7 @@ const FIELD_BAY: Field = {
   weather: Weathers.Sunny,
   trickRoom: 0,
   mudSport: 0,
+  waterSport: 0,
   locationTerrain: 'Bay',
   wonderRoom: 0,
   magicRoom: 0,
@@ -1433,6 +1435,7 @@ test('Custom targeting - Follow Me, Spotlight, etc.', t => {
     weather: Weathers.Sunny,
     trickRoom: 0,
     mudSport: 0,
+    waterSport: 0,
     locationTerrain: 'Bay',
     wonderRoom: 0,
     magicRoom: 0,
@@ -1522,6 +1525,7 @@ test('Hidden Power works', t => {
     weather: Weathers.Sunny,
     trickRoom: 0,
     mudSport: 0,
+    waterSport: 0,
     locationTerrain: 'Bay',
     wonderRoom: 0,
     magicRoom: 0,
@@ -1597,6 +1601,7 @@ test('Amulet Coin is not eaten', t => {
     weather: Weathers.Sunny,
     trickRoom: 0,
     mudSport: 0,
+    waterSport: 0,
     locationTerrain: 'Bay',
     wonderRoom: 0,
     magicRoom: 0,
