@@ -29,6 +29,10 @@ interface Mega {
   weight: number
 }
 
+interface Gigantamax {
+  gmaxMove: MoveId
+}
+
 export interface PokemonDocBuilder {
   species: string
   pokedex: string
@@ -84,6 +88,7 @@ export interface PokemonDocBuilder {
   mega?: Mega
   megax?: Mega
   megay?: Mega
+  gmax?: Gigantamax
   rarity?: 'COMMON' | 'LEGENDARY' | 'MYTHICAL'
   /** Weight of the Pokémon in kilograms. See https://pokemondb.net/pokedex/stats/height-weight */
   weight: number

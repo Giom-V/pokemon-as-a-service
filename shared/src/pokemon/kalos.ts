@@ -263,6 +263,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Dig', 'Odor Sleuth'],
+      ['Fire Punch', 'Rototiller'],
     ],
   }),
   'potw-660': ensurePkmnBuilder({
@@ -284,6 +285,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Facade', 'Hammer Arm', 'Odor Sleuth'],
+      ['Fire Punch', 'Rototiller'],
     ],
   }),
   'potw-661': ensurePkmnBuilder({
@@ -1289,6 +1291,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Flail', 'Sharpen'],
       ['Power Gem', 'Gyro Ball', 'Misty Terrain'],
+      ['Earth Power', 'Guard Swap'],
     ],
   }),
   'potw-704': ensurePkmnBuilder({

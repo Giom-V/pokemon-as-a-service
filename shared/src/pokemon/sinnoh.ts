@@ -2407,7 +2407,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Ice Beam'],
       ['Psyshock', 'Thunder', 'Embargo'],
-      ['Signal Beam', 'Dark Pulse', 'Conversion2'],
+      ['Signal Beam', 'Dark Pulse', 'Conversion 2'],
       ['Swift', 'Discharge', 'Gravity'],
     ],
   }),

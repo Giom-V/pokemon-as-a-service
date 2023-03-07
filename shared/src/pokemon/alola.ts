@@ -1149,7 +1149,10 @@ export const alolaBuilder = {
       'Confuse Ray', 'Amnesia', 'Sunny Day', 'Light Screen', 'Safeguard', 
       'Ingrain', 'Attract', 'Substitute', 'Leech Seed', 'Wonder Room', 
       'Magic Room', 'Confide', 'Flash', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Astonish', 'Strength Sap'],
+    ],
   }),
   'potw-756': ensurePkmnBuilder({
     species: 'Shiinotic', type1: 'Grass', type2: 'Fairy', 
@@ -1164,7 +1167,10 @@ export const alolaBuilder = {
       'Thunder Wave', 'Poison Powder', 'Confuse Ray', 'Amnesia', 'Sunny Day', 
       'Light Screen', 'Safeguard', 'Ingrain', 'Attract', 'Substitute', 
       'Leech Seed', 'Wonder Room', 'Magic Room', 'Confide', 'Flash', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Charge Beam', 'Strength Sap'],
+    ],
   }),
   'potw-757': ensurePkmnBuilder({
     species: 'Salandit', type1: 'Poison', type2: 'Fire',
@@ -2053,6 +2059,7 @@ export const alolaBuilder = {
 const minior_meteors = ['blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_meteor', 'red_meteor', 'violet_meteor', 'yellow_meteor']
 for (const x_meteor of minior_meteors) {
   alolaBuilder[`potw-774-${x_meteor}`] = {...alolaBuilder['potw-774']}
+  alolaBuilder[`potw-774-${x_meteor}`].needForm = false
 }
 
 const minior_cores = ['blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core']
@@ -2064,4 +2071,5 @@ for (const x_core of minior_cores) {
   alolaBuilder[`potw-774-${x_core}`].spDefense = 60
   alolaBuilder[`potw-774-${x_core}`].speed = 120
   alolaBuilder[`potw-774-${x_core}`].weight = 0.3
+  alolaBuilder[`potw-774-${x_core}`].needForm = false
 }

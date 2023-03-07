@@ -2782,7 +2782,7 @@ export const johtoBuilder = {
     novelMoves: [[],
       ['Ice Beam'],
       ['Psyshock', 'Embargo'],
-      ['Signal Beam', 'Conversion2'],
+      ['Signal Beam', 'Conversion 2'],
       ['Swift', 'Discharge', 'Gravity'],
     ],
     "speed": 60,
