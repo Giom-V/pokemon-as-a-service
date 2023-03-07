@@ -126,7 +126,10 @@
     <a href='/items/mart'>Mart</a>.
   </i>
   <div *ngFor="let item of bag.treasure">
-    <sprite-item item="{{item.key}}"></sprite-item>
+    <button mat-icon-button class="{{item.functional}}" (click)="useItem(item.key)">
+      <sprite-item item="{{item.key}}" class="{{item.functional}}">
+      </sprite-item>
+    </button>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
