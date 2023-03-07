@@ -137,7 +137,7 @@ export const raid_create = functions.https.onCall(async (data, context) => {
       [host]: {
         ldap: hostData.ldap,
         ready: false,
-        species: filterBadges[0],
+        species: Badge.fromLegacy(filterBadges[0]),
       }
     },
     playerList: [host],
@@ -521,7 +521,7 @@ export const raid_select = functions.https.onCall(async (data, context) => {
           // Join the room!
           console.log('5', species)
 
-          const speciesToJoin = new Badge(res.speciesToJoin).toLegacyString()
+          const speciesToJoin = new Badge(res.speciesToJoin).toString()
           if (item) {
             /*if (ITEMS[item].category === 'megastone') {
               raid.players![userId] = {
@@ -1292,6 +1292,9 @@ export const raid_dispense = functions.runWith(raidDispenseRuntime)
     // await allSettled(itemUpdatePromises)
   })
   console.log(`Dispensed Raid Passes and Wishing Pieces for ${dispenses} accounts`)
+  await db.collection('admin').doc('cron').update({
+    raidDispense: Date.now()
+  })
   return `Dispensed Raid Passes and Wishing Pieces for ${dispenses} accounts`
 })
 
@@ -1539,6 +1542,9 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
   } catch (e) {
     console.error('cannot prune public raid list', e)
   }
+  await db.collection('admin').doc('cron').update({
+    raidPublicRemove: Date.now()
+  })
   console.info(`Removed ${staleRaids.length} raids from the public list`)
 })
 
