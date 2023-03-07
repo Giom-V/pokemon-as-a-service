@@ -44,7 +44,8 @@ const friendshipList: BadgeId[] = [
   B2.Potw(P.Golbat), B2.Potw(P.Chansey), B2.Potw(P.Eevee), B2.Potw(P.Pichu),
   B2.Potw(P.Cleffa), B2.Potw(P.Igglybuff), B2.Potw(P.Togepi), B2.Potw(P.Azurill),
   B2.Potw(P.Budew), B2.Potw(P.Chingling), B2.Potw(P.Munchlax), B2.Potw(P.Buneary),
-  B2.Potw(P.Riolu), B2.Potw(P.Woobat), B2.Potw(P.Swadloon), B2.Potw(P.Meowth, {form: 'alolan'})
+  B2.Potw(P.Riolu), B2.Potw(P.Woobat), B2.Potw(P.Swadloon), B2.Potw(P.Meowth, {form: 'alolan'}),
+  B2.Potw(P.Type_Null), /* B2.Potw(P.Snom) */
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -140,6 +141,21 @@ const friendshipPokemon: EvolutionMap = {
       }
     }
   },
+  [B2.Potw(P.Type_Null)]: {
+    badge: B2.Potw(P.Silvally),
+  },
+  // [B2.Potw(P.Snom)]: (hours) => {
+  //   if (hours > 6 && hours < 18) {
+  //     return {
+  //       badge: B2.Potw(P.Snom),
+  //       noop: true,
+  //     }
+  //   } else {
+  //     return {
+  //       badge: B2.Potw(P.Frosmoth),
+  //     }
+  //   }
+  // },
 }
 
 const RotomFilter = [
@@ -2198,5 +2214,49 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
       // }
       return {badge, items}
     }
+  },
+  slategb: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slatemewtwo: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slategbc: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slategba: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slaters: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slatelugia: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slatehooh: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slatekyogre: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slategroudon: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slaterayquaza: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
+  },
+  slategiratina: {
+    isValid: () => false,
+    exchange: () => { throw new Error('Not ready yet') },
   },
 }

@@ -13,11 +13,13 @@ import { shinyRate } from './game-config';
 import { accomodateResearch } from './research-quests';
 import spacetime from 'spacetime';
 import {F} from '../../shared/src/server-types'
+import * as P from '../../shared/src/type-pokemon'
 import { Recipes } from '../../shared/src/crafting';
 import { toRequirements } from './users';
 import { getLocation } from './location';
-import { PokemonId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as A from './adventure-log'
+import randomItem from '../../shared/src/random-item';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -105,7 +107,8 @@ async function useMint(data: F.UseItem.OnTarget, user: Users.Doc, ref: Salamande
     target: target.toString(),
     nature,
     item: data.item,
-    mintsCount: user.items[data.item]
+    mintsCount: user.items[data.item],
+    noop: true,
   }
 }
 
@@ -115,11 +118,19 @@ async function useMint(data: F.UseItem.OnTarget, user: Users.Doc, ref: Salamande
  * @param data Function data
  * @param t Salamander Transaction to update User Doc
  */
-async function useAffectionChange(affection: boolean, data: F.UseItem.OnTarget, user: Users.Doc, ref: SalamanderRef, t: SalamanderTxn) {
+function useAffectionChange(affection: boolean, data: F.UseItem.OnTarget, user: Users.Doc, ref: SalamanderRef, t: SalamanderTxn) {
   const target = new Badge(data.target)
   // Check if we should update affection or evolve
-  if (affection && target.personality.affectionate) {
-    return undefined // Okay we may want to check for evolution (or throw)
+  console.log('useAffectionChange', affection, target.personality.affectionate)
+  if (affection && target.personality.affectionate === affection) {
+    // Return a no-op
+    // return {
+    //   target: target.toString(),
+    //   affection,
+    //   item: data.item,
+    //   itemCount: user.items[data.item]!
+    // }
+    return undefined
   }
   removePokemon(user, target)
   target.personality.affectionate = affection
@@ -130,15 +141,29 @@ async function useAffectionChange(affection: boolean, data: F.UseItem.OnTarget, 
     pokemon: user.pokemon,
   })
   return {
+    noop: true,
     target: target.toString(),
     affection,
     item: data.item,
-    itemCount: user.items[data.item]
+    itemCount: user.items[data.item]!
   }
 }
 
 const affectionTrueItems: ItemId[] = ['pomeg', 'kelpsy', 'grepa', 'hondew', 'qualot', 'tamato']
 const affectionFalseItems: ItemId[] = ['energypowder', 'healpowder', 'energyroot', 'revivalherb']
+const slateItems: Partial<Record<ItemId, BadgeId[]>> = {
+  slategb: [P.Articuno, P.Zapdos, P.Moltres],
+  slategbc: [P.Suicune, P.Entei, P.Raikou],
+  slategba: [P.Regirock, P.Regice, P.Registeel],
+  slaters: [P.Latios, P.Latias],
+  slatemewtwo: [P.Mewtwo],
+  slatelugia: [P.Lugia],
+  slatehooh: [P.Ho_Oh],
+  slatekyogre: [P.Kyogre],
+  slategroudon: [P.Groudon],
+  slaterayquaza: [P.Rayquaza],
+  slategiratina: [P.Giratina],
+}
 
 async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {
   const {item, target} = data
@@ -157,7 +182,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
     throw new functions.https.HttpsError('invalid-argument', 'Item does not exist');
   }
 
-  const {currentBadge, changeType} = await db.runTransaction(async t => {
+  const {currentBadge, noop, changeType} = await db.runTransaction(async t => {
     const ref = db.collection('users').doc(userId)
     const doc = await t.get<Users.Doc>(ref)
     if (!doc.exists) {
@@ -186,8 +211,10 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
       // Short-circuit for affection
       const uac = useAffectionChange(true, data, user, ref, t)
       if (uac) {
+        console.info('Pokemon became affectionate but does not evolve', targetBadge.personality)
         return uac // Or pass-through evo
       }
+      console.log('Pokemon is eligible for evolution')
     }
 
     if (affectionFalseItems.includes(item)) {
@@ -260,6 +287,17 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
     }
   })
 
+  if (noop) {
+    return {
+      target,
+      transform: targetBadge.toLegacyString(),
+      species: targetBadge.toString(),
+      name1: targetBadge.toLabel(),
+      name2: targetBadge.toLabel()!,
+      changeType: 'FORM',
+    }
+  }
+
   if (!currentBadge) {
     throw new functions.https.HttpsError('invalid-argument',
         `There's a time and place for everything, but not now.`);
@@ -299,6 +337,29 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
   }
 }
 
+async function createRaidFromSlate(item: ItemId, user: Users.Doc, t: SalamanderTxn, ref: SalamanderRef) {
+  const boss = randomItem(slateItems[item]!)
+  const badge = Badge.fromLegacy(boss)
+  // TODO: Create Raid
+  // Decrement slate from bag
+  user.items[item]!--
+  // TODO: Update user raidActive
+  // Complete transaction and return
+  // t.update(ref, {
+  //   items: user.items,
+  //   raidActive: user.raidActive,
+  // })
+  return {
+    target: badge.toString(),
+    transform: badge.toLegacyString(),
+    species: badge.toString(),
+    name1: badge.toLabel(),
+    name2: badge.toLabel(),
+    changeType: 'RESTORED',
+    raidId: 'placeholder'
+  }
+}
+
 async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<F.UseItem.Res> {
   const {item} = data
   const itemDb = ITEMS[item]
@@ -321,40 +382,44 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
 
     if (itemDb.category === 'fossil' && !hasItem(user, 'explorerkit')) {
       throw new functions.https.HttpsError('invalid-argument', `You cannot restore ${item} without the Explorer Kit`)
-    } else {
-      // We can use it.
-      const directUsage = DirectMap[item]
-      if (!directUsage) {
-        throw new functions.https.HttpsError('unimplemented',
-          `There should be an implementation for ${item} but there is not. Please file a bug.`)
-      }
-      if (!directUsage.isValid(user as any)) {
-        throw new functions.https.HttpsError('invalid-argument',
-          `Using ${item} is declared invalid for whatever reason`)
-      }
-      const {items, badge} = directUsage.exchange(user as any)
-      const isShiny = Math.random() < shinyRate('dowsing', user.hiddenItemsFound)
-      if (isShiny) {
-        badge.personality.shiny = true
-      }
-      // Add other properties
-      badge.personality.pokeball = 'pokeball'
-      badge.personality.location = 'Restored'
-      addPokemon(user, badge)
-
-      const researchCurrent = (await accomodateResearch(user, badge.toLegacyString(), 'pokeball')).researchCurrent
-      const restorationCount = (() => {
-        if (user.restorationCount) return ++user.restorationCount
-        return 1
-      })()
-      t.update<Users.Doc>(ref, {
-        pokemon: user.pokemon,
-        items,
-        researchCurrent,
-        restorationCount,
-      })
-      return {badge}
     }
+
+    if (Object.keys(slateItems).includes(item)) {
+      return createRaidFromSlate(item, user, t, ref)
+    }
+
+    // We can use it.
+    const directUsage = DirectMap[item]
+    if (!directUsage) {
+      throw new functions.https.HttpsError('unimplemented',
+        `There should be an implementation for ${item} but there is not. Please file a bug.`)
+    }
+    if (!directUsage.isValid(user as any)) {
+      throw new functions.https.HttpsError('invalid-argument',
+        `Using ${item} is declared invalid for whatever reason`)
+    }
+    const {items, badge} = directUsage.exchange(user as any)
+    const isShiny = Math.random() < shinyRate('dowsing', user.hiddenItemsFound)
+    if (isShiny) {
+      badge.personality.shiny = true
+    }
+    // Add other properties
+    badge.personality.pokeball = 'pokeball'
+    badge.personality.location = 'Restored'
+    addPokemon(user, badge)
+
+    const researchCurrent = (await accomodateResearch(user, badge.toLegacyString(), 'pokeball')).researchCurrent
+    const restorationCount = (() => {
+      if (user.restorationCount) return ++user.restorationCount
+      return 1
+    })()
+    t.update<Users.Doc>(ref, {
+      pokemon: user.pokemon,
+      items,
+      researchCurrent,
+      restorationCount,
+    })
+    return {badge}
   })
   // Mirror the same API as above.
   // Note that the client will need to handle the new `changeType` in a special way.

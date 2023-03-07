@@ -257,7 +257,15 @@ function Treasure(opts: {label: string, description: string, sell?: number, func
   return {
     label, description, buy: 0, sell: sell || 0, functional,
     category: 'treasure',
-     
+  }
+}
+
+function Slate(opts: {label: string, description: string}): Item {
+  const {label, description} = opts
+  return {
+    label, description: `${description}. This will create an 11-Star raid.`,
+    buy: 0, sell: 0, direct: true,
+    category: 'treasure',
   }
 }
 
@@ -583,49 +591,49 @@ const ITEMS_TREASURE = {
     description: 'A large mysterious shard with a fascinating glow.',
     sell: 0,
   }),
-  slategb: Treasure({
+  slategb: Slate({
     label: 'Kantonian Slate',
-    description: 'A slate.'
+    description: 'An old slate sealed with three colors'
   }),
-  slategbc: Treasure({
+  slategbc: Slate({
     label: 'Johtonian Slate',
-    description: 'A slate.'
+    description: 'An old state sealed with three metals'
   }),
-  slategba: Treasure({
+  slategba: Slate({
     label: 'Discovery Slate',
-    description: 'A slate.'
+    description: 'An old slate sealed with three materials'
   }),
-  slaters: Treasure({
+  slaters: Slate({
     label: 'Soul Slate',
-    description: 'A slate.'
+    description: 'An old slate sealed with rubies and sapphires'
   }),
-  slatemewtwo: Treasure({
+  slatemewtwo: Slate({
     label: 'Genome Slate',
-    description: 'A slate.'
+    description: 'An old slate that has been imbued with a strange energy'
   }),
-  slatelugia: Treasure({
+  slatelugia: Slate({
     label: 'Squall Slate',
-    description: 'A slate.'
+    description: 'An old slate weathered by rain'
   }),
-  slatehooh: Treasure({
+  slatehooh: Slate({
     label: 'Rainbow Slate',
-    description: 'A slate.'
+    description: 'An old slate with a rainbow shimmer'
   }),
-  slatekyogre: Treasure({
+  slatekyogre: Slate({
     label: 'Oceanic Slate',
-    description: 'A slate.'
+    description: 'An old slate found at the bottom of the sea'
   }),
-  slategroudon: Treasure({
+  slategroudon: Slate({
     label: 'Tectonic Slate',
-    description: 'A slate.'
+    description: 'An old slate dug up from the earth core'
   }),
-  slaterayquaza: Treasure({
+  slaterayquaza: Slate({
     label: 'Stratospheric Slate',
-    description: 'A slate.'
+    description: 'An old slate that may have come from space'
   }),
-  slategiratina: Treasure({
+  slategiratina: Slate({
     label: 'Distortion Slate',
-    description: 'A slate.'
+    description: 'An old slate from a world unlike our own'
   }),
 }
 
