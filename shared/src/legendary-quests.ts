@@ -569,11 +569,15 @@ export const Goggles: LegendaryQuest = {
 
 for (let i = 0; i < 18; i++) {
   Goggles.hints.push({
-    completed: (r) => r.currentBadges.filter(x => {
-      const lookup = get(x)!
-      return lookup.type1 === types[i] || lookup.type2 === types[i]
-    }).length > 200,
-    msg: `Gain experience catching at least 200 ${types[i]}-type Pokémon.`
+    // completed: (r) => r.currentBadges.filter(x => {
+    //   const lookup = get(x)!
+    //   return lookup.type1 === types[i] || lookup.type2 === types[i]
+    // }).length > 200,
+    completed: (r) => {
+      const c = countType(types[i])(r)
+      return c > 200
+    },
+    msg: `Gain experience catching at least 200 ${types[i]}-type Pokémon.`,
   })
 }
 
@@ -618,10 +622,14 @@ export const ZRing: LegendaryQuest = {
 
 for (let i = 0; i < 18; i++) {
   ZRing.hints.push({
-    completed: (r) => r.currentBadges.filter(x => {
-      const lookup = get(x)!
-      return lookup.type1 === types[i] || lookup.type2 === types[i]
-    }).length > 40,
+    // completed: (r) => r.currentBadges.filter(x => {
+    //   const lookup = get(x)!
+    //   return lookup.type1 === types[i] || lookup.type2 === types[i]
+    // }).length > 40,
+    completed: (r) => {
+      const c = countType(types[i])(r)
+      return c > 40
+    },
     msg: `Gain some experience with ${types[i]}-type Pokémon.`
   })
 }

@@ -831,7 +831,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You come across a shard of carbon, polished and crystalized'],
   encounter: P.Diancie,
   recyclable: true,
-}, /*{
+}, {
   docId: L.TYPE_NULL,
   quest: L.TypeNull,
   badge: 'typenull',
@@ -876,7 +876,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['A Water-type Pokémon is said to protect the island.'],
   encounter: P.Tapu_Fini,
   recyclable: true,
-}, */{
+}, {
   docId: L.SUN_FLUTE,
   quest: L.SunFlute,
   badge: 'sunflute',
@@ -1672,8 +1672,12 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   ]),
   hints: [{
     description: 'Have you obtained all the typed plates of Arceus?.',
-    count: 18,
+    count: 17,
     sprite: 'legendsarceus',
+  }, {
+    description: 'Have you obtained every single plate of Arceus?.',
+    count: 18,
+    sprite: 'legendsarceus2',
   }]
 }, {
   badge: 'mega-evolver',
