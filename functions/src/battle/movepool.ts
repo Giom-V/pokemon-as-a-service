@@ -1326,6 +1326,14 @@ export const Movepool: Movepool = {
     contact: true,
     onAfterMove: (inp) => Burn(inp, 0.1),
   },
+  'Blazing Torque': {
+    name: 'Blazing Torque', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1,
+    flavor: 'The user rushes forward into the target, which may leave a burn.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Burn(inp, 0.3),
+  },
   'Bleakwind Storm': {
     name: 'Bleakwind Storm', type: 'Flying',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -1937,6 +1945,14 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Combat Torque': {
+    name: 'Combat Torque', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1.2,
+    flavor: 'The user rushes forward into the target, which may leave them paralyzed.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Paralyze(inp, 0.3),
+  },
   'Comet Punch': {
     name: 'Comet Punch', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
@@ -2037,8 +2053,8 @@ export const Movepool: Movepool = {
       return new Log().add(`${caster.species} became a ${caster.type1}-type!`)
     }
   },
-  'Conversion2': {
-    name: 'Conversion2', type: 'Normal',
+  'Conversion 2': {
+    name: 'Conversion 2', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
     flavor: 'The user changes its types to resist the last move it was hit with.',
@@ -4794,6 +4810,23 @@ export const Movepool: Movepool = {
     flavor: 'The user puts out a blast of cold water.',
     aoe: 'Single Opponent',
   },
+  'Hydro Steam': {
+    name: 'Hydro Steam',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Water',
+    flavor: "A boiling-hot water stream strikes the target. This move's power is boosted in sun.",
+    aoe: 'Single Opponent',
+    onBeforeMove: (inp) => {
+      if (inp.field.weather?.name === 'Heat Wave') {
+        inp.move.power *= 2.25 // Take into account the sunlight drop still happens
+      }
+      return new Log()
+    }
+  },
   'Hyper Beam': {
     name: 'Hyper Beam',
     accuracy: 0.9,
@@ -5651,6 +5684,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Magical Torque': {
+    name: 'Magical Torque', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1.2,
+    flavor: 'The user rushes forward into the target, which may leave them confused.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Confuse(inp, 0.3),
   },
   'Magic Powder': {
     name: `Magic Powder`, type: 'Psychic',
@@ -6628,6 +6669,14 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     hide: true,
   },
+  'Noxious Torque': {
+    name: 'Noxious Torque', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1.2,
+    flavor: 'The user rushes forward into the target, which may leave them poisoned.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Poison(inp, 0.3),
+  },
   Nuzzle: {
     name: 'Nuzzle', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
@@ -7346,6 +7395,23 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
     onAfterMove: (inp) => Confuse(inp, 0.1),
   },
+  'Psyblade': {
+    name: 'Psyblade',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Psychic',
+    flavor: "An ethereal blade slices the target. This move's power is boosted in electric terrain.",
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: (inp) => {
+      if (inp.field.terrain?.name === 'Electric Terrain') {
+        inp.move.power *= 1.5
+      }
+      return new Log()
+    }
+  },
   Psychic: {
     name: 'Psychic',
     accuracy: 1,
@@ -7569,6 +7635,16 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(input.caster, input, 'spDefense', 1))
       log.push(BUFF_STAT(input.caster, input, 'speed', 1))
       return log
+    }
+  },
+  'Rage': {
+    name: 'Rage', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, power: 0.4, criticalHit: 1, aoe: 'Single Opponent', contact: true,
+    flavor: 'The user strikes with anger. The more it is hit, the angrier it gets.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.Raging},
+        `${inp.caster.species} is raging`)
     }
   },
   'Rage Powder': {
@@ -10686,6 +10762,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     flavor: 'The user builds up energy to attack the foe in one blow, always resulting in a critical hit.',
   },
+  'Wicked Torque': {
+    name: 'Wicked Torque', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1,
+    flavor: 'The user rushes forward into the target, which may leave them asleep.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Sleep(inp, 0.1),
+  },
   'Wide Guard': {
     name: 'Wide Guard',
     accuracy: Infinity,
@@ -11465,7 +11549,471 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Max Mindstorm': {
+    name: 'Max Mindstorm', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user unleashes a Mindful max move. This causes Psychic Terrain to cover the field.',
+    onAfterMove: (inp) => setTerrain(inp, 'Psychic')
+  },
+  'Max Lighting': {
+    name: 'Max Lightning', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user unleashes a Shocking max move. This causes Electric Terrain to cover the field.',
+    onAfterMove: (inp) => setTerrain(inp, 'Electric')
+  },
+  'Max Starfall': {
+    name: 'Max Starfall', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user unleashes a Fantastic max move. This causes Misty Terrain to cover the field.',
+    onAfterMove: (inp) => setTerrain(inp, 'Misty')
+  },
+  'Max Overgrowth': {
+    name: 'Max Overgrowth', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user unleashes a Leafy max move. This causes Grassy Terrain to cover the field.',
+    onAfterMove: (inp) => setTerrain(inp, 'Grassy')
+  },
+  'Max Strike': {
+    name: 'Max Strike', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents', // FIXME
+    flavor: 'The user unleashes a Damaging max move. This causes opponent speeds to fall.',
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
+  },
+  'Max Airstream': {
+    name: 'Max Airstream', type: 'Flying',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Windy max move. This causes ally speeds to rise.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 1)
+  },
+  'Max Knuckle': {
+    name: 'Max Knuckle', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Punchy max move. This causes ally attack to rise.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
+  },
+  'Max Wyrmwind': {
+    name: 'Max Wyrmwind', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Draconic max move. This causes opponent attacks to fall.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', -1)
+  },
+  'Max Steelspike': {
+    name: 'Max Steelspike', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Sharp max move. This causes ally defenses to rise.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 1)
+  },
+  'Max Phantasm': {
+    name: 'Max Phantasm', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Ghastly max move. This causes opponent defenses to fall.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', -1)
+  },
+  'Max Ooze': {
+    name: 'Max Ooze', type: 'Poison',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Toxic max move. This causes ally special attack to rise.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 1)
+  },
+  'Max Flutterby': {
+    name: 'Max Flutterby', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Buggy max move. This causes opponent special attacks to fall.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', -1)
+  },
+  'Max Quake': {
+    name: 'Max Quake', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes an Earthy max move. This causes ally special defenses to rise.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spDefense', 1)
+  },
+  'Max Darkness': {
+    name: 'Max Darkness', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user unleashes a Dark max move. This causes opponent special defenses to fall.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spDefense', -1)
+  },
   /* G-Max Moves Listings */
+  'G-Max Vine Lash': {
+    name: 'G-Max Vine Lash', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user lashes foes with massive vines. These vines stay on the field for several turns, continuing to damage the opponent.',
+    onAfterMove: (inp) => {
+      if (inp.target.type1 === 'Grass' || inp.target.type2 === 'Grass') {
+        return new Log()
+      }
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Bound},
+        `${inp.target.species} is struck by vines all around it`)
+    }
+  },
+  'G-Max Wildfire': {
+    name: 'G-Max Wildfire', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user lashes foes with overwhelming heat. These flames stay on the field for several turns, continuing to damage the opponent.',
+    onAfterMove: (inp) => {
+      if (inp.target.type1 === 'Fire' || inp.target.type2 === 'Fire') {
+        return new Log()
+      }
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Bound},
+        `${inp.target.species} is struck by scorching flames all around it`)
+    }
+  },
+  'G-Max Cannonade': {
+    name: 'G-Max Cannonade', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user lashes foes with torrents of water. This water stays on the field for several turns, continuing to damage the opponent.',
+    onAfterMove: (inp) => {
+      if (inp.target.type1 === 'Water' || inp.target.type2 === 'Water') {
+        return new Log()
+      }
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Bound},
+        `${inp.target.species} is struck by a downpour all around it`)
+    }
+  },
+  'G-Max Befuddle': {
+    name: 'G-Max Befuddle', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with a flurry of pollen. All opponents become poisoned, paralyzed, or fall asleep.',
+    onAfterMove: (inp) => {
+      const p = Math.random()
+      if (p <= 0.33) {
+        return Sleep(inp, 1)
+      }
+      if (p <= 0.67) {
+        return Poison(inp, 1)
+      }
+      return Paralyze(inp, 1)
+    }
+  },
+  'G-Max Volt Crash': {
+    name: 'G-Max Volt Crash', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes a massive bolt of lightning. All opponents become paralyzed.',
+    onAfterMove: (inp) => Paralyze(inp, 1),
+  },
+  'G-Max Gold Rush': {
+    name: 'G-Max Gold Rush', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user befuddles the opponents with a rush of coinage. All opponents become confused.',
+    onAfterMove: (inp) => {
+      inp.field.sides[inp.prefix].goldCoins = true
+      return Confuse(inp, 1)
+    },
+  },
+  'G-Max Chi Strike': {
+    name: 'G-Max Chi Strike', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with deep focus. All allies see their critical hits become more likely.',
+    onAfterMove: (inp) => {
+      return BUFF_STAT(inp.caster, inp, 'criticalHit', 1)
+    },
+  },
+  'G-Max Terror': {
+    name: 'G-Max Terror', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user terrifies the opponents. They become trapped in battle.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.TrappedInBattle},
+        `${inp.target.species} became infatuated by the Gigantamax Gengar.`)
+    },
+  },
+  'G-Max Foam Burst': {
+    name: 'G-Max Foam Burst', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user covers opponents in thick seafoam. All opponents see their speed drop a lot.',
+    onAfterMove: (inp) => {
+      return BUFF_STAT(inp.target, inp, 'speed', -2)
+    },
+  },
+  'G-Max Resonance': {
+    name: 'G-Max Resonance', type: 'Ice',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user emits a wondrous song. A veil of energy reduces damage from foes.',
+    onAfterMove: (inp) => {
+      inp.field.sides[inp.prefix].reflect = 5
+      inp.field.sides[inp.prefix].lightscreen = 5
+      return new Log().add(`A veil covered ${inp.prefix} Side of the field.`)
+    },
+  },
+  'G-Max Cuddle': {
+    name: 'G-Max Cuddle', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user wraps its warm, fluffy body around the opponents. They will become infatuated.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Infatuated},
+        `${inp.target.species} became infatuated by the Gigantamax Eevee.`)
+    },
+  },
+  'G-Max Replenish': {
+    name: 'G-Max Replenish', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with natural forces. Berries might grow back as well.',
+    onAfterMove: (inp) => {
+      if (Math.random() < 0.5) {
+        inp.caster.heldItemConsumed = false
+        inp.caster.heldItemTotallyConsumed = false
+        return new Log().add(`${inp.caster.species} sees its ${inp.caster.heldItemKey} grow back`)
+      }
+      return new Log()
+    },
+  },
+  'G-Max Malodor': {
+    name: 'G-Max Malodor', type: 'Poison',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with a surge of sludge. All opponents become poisoned.',
+    onAfterMove: (inp) => Poison(inp, 1),
+  },
+  'G-Max Meltdown': {
+    name: 'G-Max Meltdown', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    // MSG uses Torment but that doesn't apply here.
+    flavor: 'The user wraps strikes with liquid metal from its own body. Opponents become taunted.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Taunted},
+        `${inp.target.species} can not use support moves.`)
+    },
+  },
+  'G-Max Drum Solo': {
+    name: 'G-Max Drum Solo', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.8, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user uses the power of Rock & Roll to attack with vines.',
+  },
+  'G-Max Fireball': {
+    name: 'G-Max Fireball', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.8, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user uses the power of Fire to attack with a massive flaming orb.',
+  },
+  'G-Max Hydrosnipe': {
+    name: 'G-Max Hydrosnipe', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.8, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user uses the power of high-pressure water to strike the opponent.',
+  },
+  'G-Max Wind Rage': {
+    name: 'G-Max Wind Rage', type: 'Flying',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user blows sharp winds. The opponent side of the field sees things blow away.',
+    onAfterMove: ({target, field, prefix, targetPrefix}) => {
+      const log = new Log()
+      log.add('The field was cleared.')
+
+      field.sides[prefix].lightscreen = 0
+      field.sides[prefix].reflect = 0
+      field.sides[prefix].mist = 0
+
+      field.sides[targetPrefix].lightscreen = 0
+      field.sides[targetPrefix].reflect = 0
+      field.sides[targetPrefix].mist = 0
+
+      field.terrain = undefined
+
+      if (getCondition(target, 'Safeguard')) {
+        // Doesn't hit all targets. This is a known issue.
+        removeCondition(target, 'Safeguard')
+        log.add(`${target.species} safeguard was removed`)
+      }
+
+      if (field.weather.name === 'Fog') {
+        // Well, defog it then!
+        // Sunny is the default.
+        field.weather = {...Weathers.Sunny}
+      }
+      return log
+    }
+  },
+  'G-Max Gravitas': {
+    name: 'G-Max Gravitas', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with intense gravity. Opponents are thrust to the ground.',
+    onAfterMove: ({target}) => {
+      const log = new Log()
+      if (target.type1 === 'Flying' || target.type2 === 'Flying') {
+        APPLY_TEMP_STATUS(target, ConditionMap['Grounded'], `${target.species} landed.`)
+      } else if (getCondition(target, 'Float') || getCondition(target, 'FloatUnintentional') || getCondition(target, 'Levitating')) {
+        APPLY_TEMP_STATUS(target, ConditionMap['Grounded'], `${target.species} landed.`)
+      } else {
+        APPLY_TEMP_STATUS(target, ConditionMap['Grounded'])
+      }
+      return log
+    },
+  },
+  'G-Max Volcalith': {
+    name: 'G-Max Volcalith', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user drops a volcanic rock on the opponents. These rocks stay on the field for several turns, continuing to damage the opponent.',
+    onAfterMove: (inp) => {
+      if (inp.target.type1 === 'Rock' || inp.target.type2 === 'Rock') {
+        return new Log()
+      }
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Bound},
+        `${inp.target.species} is struck by lava rocks all around it`)
+    }
+  },
+  'G-Max Tartness': {
+    name: 'G-Max Tartness', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with tart applesauce. All opponents see their evasiveness drop.',
+    onAfterMove: (inp) => {
+      return BUFF_STAT(inp.target, inp, 'evasiveness', -1)
+    },
+  },
+  'G-Max Sweetness': {
+    name: 'G-Max Sweetness', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with sweet applesauce. All allies recover from status conditions.',
+    onAfterMove: ({target}) => {
+      const log = new Log()
+      if (target.status) {
+        log.add(`${target.species} is no longer ${target.status.name}`)
+        target.status = undefined
+        removeCondition(target, 'PoisonBad')
+      }
+      return log
+    }
+  },
+  'G-Max Sandblast': {
+    name: 'G-Max Sandblast', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user thrusts sandy winds at opponents. This sand stays on the field for several turns, continuing to damage the opponent.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Bound},
+        `${inp.target.species} is struck by sandy gusts all around it`)
+    }
+  },
+  'G-Max Stun Shock': {
+    name: 'G-Max Stun Shock', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with a jolt of poison. All opponents become poisoned or paralyzed.',
+    onAfterMove: (inp) => {
+      const p = Math.random()
+      if (p <= 0.5) {
+        return Poison(inp, 1)
+      }
+      return Paralyze(inp, 1)
+    }
+  },
+  'G-Max Centiferno': {
+    name: 'G-Max Centiferno', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user radiates intense heat at opponents. This heat stays on the field for several turns, continuing to damage the opponent.',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Bound},
+        `${inp.target.species} is struck by firey winds all around it`)
+    }
+  },
+  'G-Max Smite': {
+    name: 'G-Max Smite', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user releases Fairy power upon the opponents. All opponents become confused.',
+    onAfterMove: (inp) => Confuse(inp, 1),
+  },
+  'G-Max Snooze': {
+    name: 'G-Max Snooze', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user releases Sleepy power upon the opponents. Many opponents become drowsy.',
+    onAfterMove: ({target}) => {
+      if (Math.random() < 0.5) return new Log()
+      return APPLY_TEMP_STATUS(target, ConditionMap.Drowsy,
+        `${target.species} grew drowsy.`)
+    }
+  },
+  'G-Max Finale': {
+    name: 'G-Max Finale', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user puts the cherry on top. It is a huge cherry! Allies restore health.',
+    onAfterMove: ({target}) => {
+      return logHeal(target, target.totalHp / 6)
+    }
+  },
+  'G-Max Steelsurge': {
+    name: 'G-Max Steelsurge', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes with huge steel spikes. These spikes scatter across the opponent side of the field',
+    onAfterMove: (inp) => {
+      inp.field.sides[inp.targetPrefix].sharpSteel = true
+      return new Log().add('Steel spikes cover the floor')
+    }
+  },
+  'G-Max Depletion': {
+    name: 'G-Max Depletion', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user strikes with an unusual draconic power. It loses the ability to use one of its moves.',
+    onAfterMove: (inp) => {
+      const firstMove = inp.caster.movepool[0]
+      inp.caster.movepool.shift()
+      inp.caster.move.shift()
+      return new Log().add(`${inp.caster.species} has lost the ability to use ${firstMove.name}`)
+    }
+  },
+  'G-Max One Blow': {
+    name: 'G-Max One Blow', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes through any protective layers.',
+    onBeforeMove: ({target}) => {
+      if (getCondition(target, 'Protect')) {
+        // Break through Protect
+        removeCondition(target, 'Protect')
+      }
+      return new Log()
+    },
+  },
+  'G-Max Rapid Flow': {
+    name: 'G-Max Rapid Flow', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    flavor: 'The user strikes through any protective layers.',
+    onBeforeMove: ({target}) => {
+      if (getCondition(target, 'Protect')) {
+        // Break through Protect
+        removeCondition(target, 'Protect')
+      }
+      return new Log()
+    },
+  },
 }
 
 // Copies of moves and special moves.

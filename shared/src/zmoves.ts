@@ -41,8 +41,7 @@ export const zMovePower = (power: number) => {
 export const zMoveMapping: Record<Type, MoveId> = {
   'Normal': 'Breakneck Blitz',
   'Fighting': 'All-Out Pummeling',
-  // 'Flying': 'Supersonic Skystrike',
-  'Flying': 'Breakneck Blitz',
+  'Flying': 'Supersonic Skystrike',
   'Poison': 'Acid Downpour',
   'Ground': 'Tectonic Rage',
   'Rock': 'Continental Crush',
@@ -78,7 +77,7 @@ export const specialZMoveMapping: Partial<Record<MoveId, {holder: BadgeId[], ori
   'Splintered Stormshards': {holder: [P.Lycanroc], original: 'Stone Edge'},
   "Let's Snuggle Forever": {holder: [P.Mimikyu], original: 'Play Rough'},
   'Clangorous Soulblaze': {holder: [P.Kommo_o], original: 'Clanging Scales'},
-  // 'Guardian of Alola': {holder: [P.Tapu_Koko, P.Tapu_Bulu, P.Tapu_Lele, P.Tapu_Fini], original: "Nature's Madness"},
+  'Guardian of Alola': {holder: [P.Tapu_Koko, P.Tapu_Bulu, P.Tapu_Lele, P.Tapu_Fini], original: "Nature's Madness"},
   'Searing Sunraze Smash': {holder: [P.Solgaleo, P.Necrozma], original: 'Sunsteel Strike'},
   'Menacing Moonraze Maelstrom': {holder: [P.Lunala, P.Necrozma], original: 'Moongeist Beam'},
   'Light That Burns the Sky': {holder: [P.Necrozma], original: 'Photon Geyser'},

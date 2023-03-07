@@ -1020,6 +1020,15 @@ const TrappedInBattle = assert<Status>({
   name: 'TrappedInBattle', turnsActive: 0,
 })
 
+const Raging = assert<Status>({
+  name: 'Raging', turnsActive: 0,
+  onTargetMove: (inp) => {
+    const l = new Log().add(`${inp.caster.species} is raging`)
+    l.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
+    return l
+  },
+})
+
 export const StatusMap = {
   Asleep,
   Burn,
@@ -1366,6 +1375,7 @@ export const ConditionMap = {
   }),
   ShellTrapped,
   TrappedInBattle,
+  Raging,
 }
 
 export type StatusId = keyof typeof StatusMap;

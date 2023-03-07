@@ -63,7 +63,7 @@ const potwIntroducedGen7: MoveId[] = [
   'Natural Gift', 'Revenge', 'Trick', 'Teeter Dance', 'Retaliate',
   'Payback', 'Assurance', 'Reversal', 'Pay Day', 'Explosion',
   'Bonemerang', 'Jump Kick', 'Water Sport', 'Heart Swap', 'Bind',
-  'Psycho Shift', 'Feint',
+  'Psycho Shift', 'Feint', 'Rage',
 ]
 
 // Sans Move Tutor 6 moves
@@ -116,6 +116,8 @@ const introducedGen9: MoveId[] = [
   'Torch Song', 'Raging Bull', 'Make It Rain', 'Pounce', 'Trailblaze',
   'Chilling Water', 'Hyper Drill', 'Twin Beam', 'Double Shock',
   'Armor Cannon', 'Bitter Blade', 'Ruination', 'Lumina Crash',
+  'Blazing Torque', 'Wicked Torque', 'Combat Torque', 'Noxious Torque',
+  'Magical Torque', 'Hydro Steam', 'Psyblade',
 ]
 const potwIntroducedGen9: MoveId[] = []
 
