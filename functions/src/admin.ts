@@ -118,7 +118,7 @@ async function syncBadgesToSheet(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, pokedex, settings, pokemon} = doc.data() as Users.Doc
+      const {ldap, momaBadges, settings, pokemon} = doc.data() as Users.Doc
       if (!pokemon) return // Player has no Pokemon!
       const badges = Object.entries(pokemon)
         .filter(([key, c]) => c > 0)
@@ -169,17 +169,9 @@ async function syncBadgesToSheet(auth) {
       }
 
       // Add special badges for completing the Pokédex
+      momaBadges?.forEach(m => ldapList.add(m))
       /*
-      for (let i = 1; i <= regions.length; i++) {
-        const r = regions[i]
-        if (!r) continue
-        if (pokedex && pokedex[r.key] >= r.total) {
-          ldapList.add(`potw-dex-${r.key}`)
-        }
-        if (registerShinyRegion(r)({ pokemon } as Requirements) === r.total) {
-          ldapList.add(`potw-shiny-${r.key}`)
-        }
-      }
+ 
       */
       // Each cell cannot be more than 50K chars (5000 Pkmn?)
       csv.push([
@@ -284,6 +276,9 @@ const adminSyncCron = {
 } as RuntimeOptions
 export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async () => {
   await authorize(require('../../sheets-credentials.json'));
+  await db.collection('admin').doc('cron').update({
+    adminSyncCron: Date.now()
+  })
   // try {
   // } catch (e) {
   //   throw new Error(e)
@@ -327,6 +322,9 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
     } catch (e) {
       console.error(`Cannot dispense user ${_.ldap}: ${e}`)
     }
+  })
+  await db.collection('admin').doc('cron').update({
+    adminDispenseCron: Date.now()
   })
   return 'Dispensed Poké Balls'
 })
@@ -480,6 +478,9 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
     }
   }
   console.log('Synced Unown ', output)
+  await db.collection('admin').doc('cron').update({
+    adminUnownCron: Date.now()
+  })
   return 'Synced Unown\n' + output
 })
 
@@ -521,6 +522,9 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
   })
   
   console.log(`OK, recycled for ${recycles} users`)
+  await db.collection('admin').doc('cron').update({
+    adminRecycleLegendariesCron: Date.now()
+  })
   return `OK, recycled for ${recycles} users`
 })
 
@@ -579,6 +583,9 @@ export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     peeps: topTen
   })
 
+  await db.collection('admin').doc('cron').update({
+    adminForbesCron: Date.now()
+  })
   return sortedList.slice(0, 10)
 })
 
@@ -650,6 +657,9 @@ export const admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').on
   })
   const res = `Hidden Item cleanup finished for the week, saving a net ${bytesSaved} bytes`
   console.log(res)
+  await db.collection('admin').doc('cron').update({
+    adminHiddenIdCleanup: Date.now()
+  })
   return res
 })
 
@@ -789,7 +799,7 @@ export const admin_notify_cron = functions.runWith(adminNotifyCron).pubsub.sched
           return `are ${plotsReady} berry plots`
         })()
         sendNotification(user, {
-          category: 'ITEM_DISPENSE',
+          category: 'PLAYER_EVENT',
           title: `There ${plotTitle} ready to harvest`,
           body: 'Visit your Berry Farm and see what you have collected.',
           link: '/base/farm',
@@ -836,7 +846,7 @@ export const admin_notify_cron = functions.runWith(adminNotifyCron).pubsub.sched
           return `are ${countHatching} eggs`
         })()
         sendNotification(user, {
-          category: 'ITEM_DISPENSE',
+          category: 'PLAYER_EVENT',
           title: `There ${eggTitle} ready to hatch`,
           body: 'Visit your Eggs page and be ready to welcome them.',
           link: '/pokemon/eggs',
@@ -850,6 +860,9 @@ export const admin_notify_cron = functions.runWith(adminNotifyCron).pubsub.sched
     } catch (e) {
       console.error(`Cannot read user ${_.ldap}: ${e}`)
     }
+  })
+  await db.collection('admin').doc('cron').update({
+    adminNotifyCron: Date.now()
   })
   return 'Notified users of in-game actions'
 })
