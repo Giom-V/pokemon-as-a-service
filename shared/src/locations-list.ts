@@ -339,7 +339,7 @@ export const Globe = {
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.15,Cloudy:0.1,Rain:0.05},
   }),
   'BR-GRU': assert<Location>({
-    label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 9,
+    label:"Guarulhos", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 9,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
     fact: "This city has a data center on an unnamed road.",
     weatherAutumn:{Fog:0.15,Rain:0.125,Thunderstorm:0.125,'Heat Wave':0.025,Cloudy:0.225},
