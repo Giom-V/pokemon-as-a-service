@@ -281,13 +281,15 @@ export namespace Users {
       researchCompleted: number
       currentBadgesLength: number
     }
+    // Custom moma badges that the user may have, which we need to sync
+    momaBadges?: string[]
   }
 }
 
 export const notificationTypes = asLiterals([
   'GTS_COMPLETE', 'VOYAGE_COMPLETE', 'BATTLE_LEADERBOARD',
   'RAID_RESET', 'RAID_COMPLETE', 'RAID_EXPIRE', 'RAID_CLAIM',
-  'ITEM_DISPENSE',
+  'ITEM_DISPENSE', 'PLAYER_EVENT', 'GAME_EVENT',
 ])
 
 export type NotificationType = keyof {[K in (typeof notificationTypes)[number]]: string}

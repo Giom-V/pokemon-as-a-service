@@ -1661,3 +1661,23 @@ test('Amulet Coin is not eaten', t => {
   t.false(tyranitar.heldItemTotallyConsumed, `Tyranitar should not eat its coin: ${log.msg.join('|')}`)
   t.true(aRaichu1.heldItemTotallyConsumed, `Raichu eat its berry: ${log.msg.join('|')}`)
 })
+
+test('Defog then Weather Ball', t => {
+  // Castform v2, see b/262306810
+  const aRaichu1 = {...A_RAICHU_V1}
+  const tyranitar = {...TYRANITAR}
+  const field = {...FIELD_BAY}
+  field.weather = {...Weathers.Fog}
+  const log = attack({
+    caster: tyranitar, casters: [tyranitar],
+    target: aRaichu1, targets: [aRaichu1],
+    move: {...Movepool.Defog}, field, prefix: 'Your',
+  })
+  log.push(attack({
+    caster: tyranitar, casters: [tyranitar],
+    target: aRaichu1, targets: [aRaichu1],
+    move: {...Movepool['Weather Ball']}, field, prefix: 'Your',
+  }))
+  t.log(log)
+  t.pass('Did not crash')
+})

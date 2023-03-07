@@ -68,6 +68,8 @@ const emptyUser = () => {
         RAID_EXPIRE: {inapp: true, push: true},
         RAID_RESET: {inapp: true, push: true},
         VOYAGE_COMPLETE: {inapp: true, push: true},
+        PLAYER_EVENT: {inapp: true, push: true},
+        GAME_EVENT: {inapp: true, push: true},
       }
     },
     strikes: 0,
