@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PageAboutComponent } from './pages/page-about/page-about.component';
+import { PageAdminComponent } from './pages/page-admin/page-admin.component';
 import { PageBagComponent } from './pages/page-bag/page-bag.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
 import { PageBattleComponent } from './pages/page-battle/page-battle.component';
@@ -63,6 +64,7 @@ const routes: Routes = [
   ]},
   {path: 'about', component: PageAboutComponent},
   {path: 'help', component: PageAboutComponent},
+  {path: 'admin', component: PageAdminComponent},
   // URL compat
   {path: 'box', component: PagePokemonComponent},
   {path: 'box-release', component: PageReleaseComponent},
