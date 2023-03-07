@@ -69,22 +69,17 @@ export const get = (id: string): (GottenPokemon | undefined) => {
   const badge = new TeamsBadge(id.trim() as BadgeId)
   id = id.replace(/-var\d/, '') // Remove variant in ID
   const simpleId = badge.toSimple()
-  const lookupId = `${simpleId}-${badge.form}`
+  const formId = `${simpleId}-${badge.form}`
   const genderId = `${simpleId}-${badge.gender}`
+  const genderFormId = `${simpleId}-${badge.form}-${badge.gender}`
+  const lookupOrder = [id, genderFormId, formId, genderId, simpleId]
   const baseDoc = ((): (GottenPokemon)|undefined => {
-    if (!(id in datastore)) {
-      if (!(genderId in datastore)) {
-        if (!(lookupId in datastore)) {
-          if (!(simpleId in datastore)) {
-            return undefined
-          }
-          return {...datastore[simpleId], key: simpleId as BadgeId}
-        }
-        return {...datastore[lookupId], key: lookupId as BadgeId}
+    for (const pid of lookupOrder) {
+      if (pid in datastore) {
+        return {...datastore[pid], key: pid as BadgeId}
       }
-      return {...datastore[genderId], key: genderId as BadgeId}
     }
-    return {...datastore[id], key: id as BadgeId}
+    return undefined
   })()
   if (!baseDoc) return undefined
   // Now we are guaranteeing baseDoc.move is an array

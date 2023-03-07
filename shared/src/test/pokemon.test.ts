@@ -131,6 +131,9 @@ test('Burmy getter', t => {
   t.log(Potw(P.Burmy, {gender: 'female', form: 'sandy'}))
   const burmyFemale = Pkmn.get(Potw(P.Burmy, {gender: 'female', form: 'sandy'}))!
   t.is(burmyFemale.levelTo, Potw(P.Wormadam_Sandy, {form: 'sandy'}))
+
+  const burmyFemaleShiny = Pkmn.get(Potw(P.Burmy, {gender: 'female', form: 'sandy', shiny: true}))!
+  t.is(burmyFemaleShiny.levelTo, Potw(P.Wormadam_Sandy, {form: 'sandy'}))
 })
 
 test('Combee', t => {
@@ -143,6 +146,14 @@ test('Combee', t => {
 
   const combeeFemale1 = Pkmn.get(Potw(P.Combee, {gender: 'female', var: 1}))!
   t.is(combeeFemale1.levelTo, 'potw-416')
+})
+
+test('Ghouldengo', t => {
+  const ghouldengo = Pkmn.get(Potw('potw-1000', {}))
+  t.truthy(ghouldengo)
+
+  const ghouldengoShiny = Pkmn.get(Potw('potw-1000', {shiny: true}))
+  t.truthy(ghouldengoShiny)
 })
 
 test('getValidBadges', t => {
