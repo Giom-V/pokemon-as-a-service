@@ -72,13 +72,13 @@ export class AchievementsService {
         clearTimeout(this.timer) // Cancel previous hides
         this.timer = setTimeout(() => {
           this.toast.nativeElement.classList.remove('show')
-        }, 5000)
+        }, 9000)
       }
       if (this.events.length) {
         for (let i = 0; i < this.events.length; i++) {
           setTimeout(() => {
             this.events.shift() // Pop first element out of queue
-          }, 5500)
+          }, 9500)
         }
       }
     })

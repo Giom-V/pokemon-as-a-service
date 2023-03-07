@@ -66,6 +66,8 @@ const defaultUser: Users.Doc = {
       RAID_EXPIRE: {inapp: true, push: true},
       RAID_RESET: {inapp: true, push: true},
       VOYAGE_COMPLETE: {inapp: true, push: true},
+      PLAYER_EVENT: {inapp: true, push: true},
+      GAME_EVENT: {inapp: true, push: true},
     }
   },
   battleStadiumRecord: [0,0,0,0],
