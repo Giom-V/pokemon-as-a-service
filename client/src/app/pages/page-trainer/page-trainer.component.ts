@@ -81,6 +81,12 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
         this.user = user
         console.debug(user.settings)
         this.settings = user.settings || {}
+        for (const n of notificationTypes) {
+          if (!(n in this.settings.notification)) {
+            // Preset UI
+            this.settings.notification[n] = {inapp: false, push: false}
+          }
+        }
         this.updateTheme()
         // TODO: Get localSettings too
         this.computeYir()
