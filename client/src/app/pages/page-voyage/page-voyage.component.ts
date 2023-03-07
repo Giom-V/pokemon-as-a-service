@@ -167,8 +167,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   get toClaim() {
     if (!this.voyageDoc) return false
     if (!this.user) return false
-    // return this.voyageDoc.claimList.includes(this.firebase.getUid())
-    return true // This may be incorrect.
+    return Object.values(this.user.voyagesActive).includes(this.voyageId)
   }
 
   get voyageReturn() {
@@ -385,6 +384,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
         await this.firebase.exec<F.VoyageClaim.Req, F.VoyageClaim.Res>('voyage_claim2', {
           voyageId: this.voyageId,
         })
+        this.firebase.refreshUser()
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
       } finally {
