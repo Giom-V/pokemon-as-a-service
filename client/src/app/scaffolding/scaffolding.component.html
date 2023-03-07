@@ -1,35 +1,67 @@
 <mat-drawer-container class="example-container" autosize>
   <mat-drawer #drawer class="example-sidenav" [mode]="drawerMode" opened="{{drawerOpen}}">
-    <h1>Menu</h1>
-    <nav>
+    <h1 *ngIf="!engagement.isNextUi">Menu</h1>
+    <nav [class.next]="engagement.isNextUi">
+      <strong *ngIf="engagement.isNextUi">Pokémon</strong>
       <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a>
-      <a routerLink="/pokemon/eggs" *ngIf="gate.eggs" routerLinkActive="activebutton">Eggs</a>
+      <a routerLink="/pokemon/eggs" *ngIf="gate.eggs" routerLinkActive="activebutton">
+        <span [matBadge]="engagement.eggsToHatch" [matBadgeHidden]="engagement.eggsToHatch === 0" matBadgeOverlap="true" matBadgePosition="after">
+          Eggs
+        </span>
+      </a>
       <a routerLink="/pokemon/bank" *ngIf="gate.bank" routerLinkActive="activebutton">Bank</a>
-      <a routerLink="/pokemon/release" routerLinkActive="activebutton">Release</a>
+      <a routerLink="/pokemon/release" routerLinkActive="activebutton">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.release > 0" matBadgeOverlap="true" matBadgePosition="after">
+          Release
+        </span>
+      </a>
       <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">Pokédex</a>
       <a routerLink="/pokemon/catch" routerLinkActive="activebutton">Encounters</a>
       <a routerLink="/pokemon/deleter" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Deleter</a>
       <a routerLink="/pokemon/tutor" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Tutor</a>
-      <hr>
+      <hr *ngIf="!engagement.isNextUi">
+      <strong *ngIf="engagement.isNextUi">Items</strong>
       <a routerLink="/items/bag" routerLinkActive="activebutton">Bag</a>
       <a routerLink="/items/mart" routerLinkActive="activebutton">Mart</a>
       <a routerLink="/items/bazaar" routerLinkActive="activebutton" *ngIf="gate.johto">Bazaar</a>
       <a routerLink="/items/craft" routerLinkActive="activebutton" *ngIf="gate.craft">Crafting</a>
-      <hr>
-      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton" *ngIf="gate.eggs">Day Care</a>
+      <hr *ngIf="!engagement.isNextUi">
+      <strong *ngIf="engagement.isNextUi">Multiplayer</strong>
+      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton" *ngIf="gate.eggs">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.privateDaycare > 0 && engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after">
+          Day Care
+        </span>
+      </a>
       <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">GTS</a>
       <a routerLink="/multiplayer/trade" routerLinkActive="activebutton" *ngIf="gate.kanto">Private Trading</a>
-      <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">Battle Stadium</a>
+      <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.battle > 0 && engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after">
+          Battle Stadium
+        </span>
+      </a>
       <a routerLink="/multiplayer/raids" routerLinkActive="activebutton" *ngIf="gate.raids">Raids</a>
       <a routerLink="/multiplayer/voyages" routerLinkActive="activebutton" *ngIf="gate.voyages">Voyages</a>
       <!-- <a routerLink="/multiplayer/underground">Underground</a> -->
-      <hr>
+      <hr *ngIf="!engagement.isNextUi">
+      <strong *ngIf="engagement.isNextUi">Secret Base</strong>
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a>
-      <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.farm">Berry Farm</a>
-      <a routerLink="/base/quests" routerLinkActive="activebutton">{{questLabel}}</a>
-      <hr>
-      <a routerLink="/profile/trainer" routerLinkActive="activebutton">Trainer Card</a>
+      <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.farm">
+        <span [matBadge]="engagement.berriesToPlot" [matBadgeHidden]="engagement.berriesToPlot === 0" matBadgeOverlap="true" matBadgePosition="after">
+          Berry Farm
+        </span>
+      </a>
+      <a routerLink="/base/quests" routerLinkActive="activebutton">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.research > 0 && engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after">
+          {{questLabel}}
+        </span>
+      </a>
+      <hr *ngIf="!engagement.isNextUi">
+      <strong *ngIf="engagement.isNextUi">Account</strong>
+      <a routerLink="/profile/trainer" routerLinkActive="activebutton">
+        Trainer Card
+      </a>
       <a routerLink="/help/" routerLinkActive="activebutton">About</a>
+      <a routerLink="/admin/" routerLinkActive="activebutton">Admin</a>
     </nav>
   </mat-drawer>
 

@@ -29,6 +29,7 @@ import { MatDrawerMode } from '@angular/material/sidenav';
 import { Globe } from '../../../../shared/src/locations-list';
 import { Voyages } from '../../../../shared/src/voyages';
 import { Recipes } from '../../../../shared/src/crafting';
+import { EngagementService } from '../engagement.service';
 
 interface Gate {
   kanto: boolean
@@ -75,6 +76,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   }
   achievementEvents: AchievementEvent[] = []
   firebaseListener?: any
+  engagement: EngagementService
 
   get questLabel() {
     const d = new Date()
@@ -86,7 +88,10 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     private firebase: FirebaseService,
     private dialogs: ManagerService,
     private achievements: AchievementsService, // Inject into framework
-  ) {}
+    engagement: EngagementService,
+  ) {
+    this.engagement = engagement
+  }
 
   ngOnInit(): void {
     /* For scripting convenience */

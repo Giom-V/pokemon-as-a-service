@@ -27,6 +27,13 @@ a.activebutton {
   font-weight: bold;
 }
 
+nav.next a.activebutton {
+  background-color: var(--hexagon-bg-color);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  text-decoration: none !important;
+}
+
 mat-toolbar {
   background-color: var(--toolbar-color);
   color: var(--toolbar-text-color);
