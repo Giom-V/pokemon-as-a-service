@@ -144,6 +144,8 @@ export const typePrizes = (types: (Type | undefined)[], rarity: 'common' | 'unco
   return pool
 }
 
+const shards: ItemId[] = ['mysteriousshards', 'mysteriousshardl']
+
 // [star count]: ['prize 1', 'prize 2']
 type RaidPrizes = [ItemId[], ItemId[], ItemId[]]
 export const potentialPrizes: RaidPrizes[] = [
@@ -193,19 +195,20 @@ export const potentialPrizes: RaidPrizes[] = [
   /* 8-Star (Expert) */
   [
     [...commonBerries, ...commonTreasure],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD],
-    [...tms, ...rareTreasure],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos,
+      ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD],
+    [...tms, ...rareTreasure, ...shards],
   ],
   /* 9-Star (Fossil) */
   [
     [...commonBerries, ...commonTreasure, ...Prizes.EVO_STONES],
     [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.FOSSILS],
-    [...tms, ...rareTreasure],
+    [...tms, ...rareTreasure, ...shards, ...Prizes.TREASURE_RELIC],
   ],
   /* 10-Star (Legendary) */
   [
     [...commonBerries, ...uncommonTreasure],
     [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
-    [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES],
+    [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES, ...shards],
   ],
 ]
