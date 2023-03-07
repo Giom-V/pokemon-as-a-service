@@ -245,6 +245,8 @@ export namespace Users {
       researchCompleted: number
       currentBadgesLength: number
     }
+    // Custom moma badges that the user may have, which we need to sync
+    momaBadges?: string[]
   }
 }
 

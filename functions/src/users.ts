@@ -11,7 +11,7 @@ import * as A from './adventure-log';
 import { salamander } from '@fleker/salamander';
 import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
-import { Requirements } from '../../shared/src/legendary-quests';
+import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { F, notificationTypes, settingKeys } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
@@ -77,6 +77,8 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
         RAID_EXPIRE: {inapp: true, push: true},
         RAID_RESET: {inapp: true, push: true},
         VOYAGE_COMPLETE: {inapp: true, push: true},
+        PLAYER_EVENT: {inapp: true, push: true},
+        GAME_EVENT: {inapp: true, push: true},
       }
     },
     battleStadiumRecord: [0,0,0,0],
@@ -375,7 +377,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   try {
     await db.runTransaction(async transaction => {
       const user = await transaction.get<Users.Doc>(userRef)
-      const {ldap, hiddenItemsFound} = user.data()
+      const {ldap, hiddenItemsFound, momaBadges, pokemon} = user.data()
       const getShinyCharm = (() => {
         for (let i = 1; i <= 6; i++) { // Up to Kalos
           const {key, total} = regions[i]
@@ -412,11 +414,34 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
         }
       }
 
+      const updatedMomaBadges = momaBadges ?? []
+      for (let i = 1; i <= regions.length; i++) {
+        const r = regions[i]
+        if (!r) continue
+        if (pokedex && pokedex[r.key] >= r.total) {
+          updatedMomaBadges.push(`potw-dex-${r.key}`)
+        } else {
+          const dexIndex = updatedMomaBadges.indexOf(`potw-dex-${r.key}`)
+          if (dexIndex > -1) {
+            updatedMomaBadges.splice(dexIndex, 1)
+          }
+        }
+        if (registerShinyRegion(r)({ pokemon } as Requirements) === r.total) {
+          updatedMomaBadges.push(`potw-shiny-${r.key}`)
+        } else {
+          const dexIndex = updatedMomaBadges.indexOf(`potw-shiny-${r.key}`)
+          if (dexIndex > -1) {
+            updatedMomaBadges.splice(dexIndex, 1)
+          }
+        }
+      }
+
       // Update DB
       console.log(`${userId} - Updating DB entry...`)
       await transaction.update(userRef, {
         hiddenItemsFound,
         pokedex,
+        momaBadges: updatedMomaBadges,
       })
       console.log(`${userId} - Updated DB entry`)
     })
