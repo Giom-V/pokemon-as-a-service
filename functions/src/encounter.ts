@@ -2050,8 +2050,8 @@ export const ENCOUNTERS: EncounterTable = {
       guaranteedItem: nop,
     }
   },
-  premierball: (user, time, location) => {
-    const {list, guaranteedItem} = ENCOUNTERS_COMMON(user, time, location!)
+  premierball: (a, b, c, d) => {
+    const {list, guaranteedItem} = ENCOUNTERS_COMMON(a, b, c, d)
     return {
       shinyMultipler: 3,
       list,

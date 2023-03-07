@@ -38,11 +38,20 @@ for (const [item, tableFn] of Object.entries(ENCOUNTERS)) {
 for (const [item, tableFn] of Object.entries(ENCOUNTERS)) {
   const {list} = tableFn(user, date, location, 'Client',
     {friendSafari: '01234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'})
+  if (item === 'premierball') {
+    // console.log(`// ${JSON.stringify(list)}`)
+  }
   list.forEach(l => {
+    if (item === 'pokeball' || item === 'premierball') {
+      // console.log(`// ${item} ${JSON.stringify(l)}`)
+    }
     if (l.pokemon === undefined) return
     const encounter = {
       ...l,
       item,
+    }
+    if (item === 'premierball') {
+      // console.log(`// ${JSON.stringify(encounter)}`)
     }
     if (l.pokemon in conditionMap) {
       conditionMap[l.pokemon].push(encounter)
