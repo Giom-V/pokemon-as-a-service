@@ -61,6 +61,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   buddy?: PokemonId
   drawerOpen?: string = 'true'
   drawerMode?: MatDrawerMode = 'side'
+  drawerCollapsed = true
   pwaClass = ''
   gate: Gate = {
     kanto: false,

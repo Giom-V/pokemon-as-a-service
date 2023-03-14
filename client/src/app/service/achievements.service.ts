@@ -78,7 +78,7 @@ export class AchievementsService {
         for (let i = 0; i < this.events.length; i++) {
           setTimeout(() => {
             this.events.shift() // Pop first element out of queue
-          }, 9500)
+          }, 9000 + i * 500)
         }
       }
     })
@@ -242,6 +242,9 @@ export class AchievementsService {
         events.push({ item: key as ItemId, label: db.label, description: db.description, count: value, new: true })
       }
     }
+    // events.push({ item: 'pokeball', label: 'Poke Ball', description: 'Hide this in the future', count: 0, new: true })
+    // events.push({ item: 'greatball', label: 'Poke Ball', description: 'Hide this in the future', count: 0, new: true })
+    // events.push({ item: 'ultraball', label: 'Poke Ball', description: 'Hide this in the future', count: 0, new: true })
     this.currentItems = user.items
 
     // for (const [key, value] of Object.entries(user.pokemon)) {
@@ -255,6 +258,5 @@ export class AchievementsService {
     //   }
     // }
     // this.currentPokemon = user.pokemon
-    console.log(this.events)
   }
 }

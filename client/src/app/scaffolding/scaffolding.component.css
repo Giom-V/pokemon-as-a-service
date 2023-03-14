@@ -17,10 +17,15 @@
 
 mat-drawer {
   width: 256px;
+  transition: all 0.3s;
 }
 
 mat-drawer-container, mat-drawer {
   height: 100vh;
+}
+
+mat-drawer.false {
+  width: 48px !important;
 }
 
 a.activebutton {
@@ -29,6 +34,9 @@ a.activebutton {
 
 nav.next a.activebutton {
   background-color: var(--hexagon-bg-color);
+  border-top: solid 1px #2196f3;
+  border-left: solid 1px #2196f3;
+  border-bottom: solid 1px #2196f3;
   border-top-left-radius: 16px;
   border-bottom-left-radius: 16px;
   text-decoration: none !important;
@@ -124,13 +132,17 @@ nav > a {
 }
 
 .achievement-event li {
+  min-width: 220px;
   display: block;
   background: var(--card-background-color);
   border: solid 1px var(--menu-text-color);
   color: var(--app-text-color);
   margin-bottom: 16px;
+  padding-left: 8px;
+  padding-bottom: 4px;
   opacity: 0;
-  animation: fadeout 5s 1 linear;
+  animation: fadeout 7s 1 linear;
+  animation-delay: 1s;
   animation-fill-mode: forwards;
 }
 
@@ -166,14 +178,18 @@ hr {
 @keyframes fadeout {
   0% {
     opacity: 0;
+    transform: translateX(220px);
   }
   10% {
     opacity: 1;
+    transform: translateX(0px);
   }
-  80% {
+  90% {
     opacity: 1;
+    transform: translateX(0px);
   }
   100% {
     opacity: 0;
+    transform: translateX(220px);
   }
 }
