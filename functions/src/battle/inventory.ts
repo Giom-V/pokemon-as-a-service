@@ -1835,7 +1835,22 @@ export const Inventory: Inventory = {
   zlycanium: complexZCrystal('Splintered Stormshards'),
   zmimikium: complexZCrystal("Let's Snuggle Forever"),
   zsolganium: complexZCrystal('Searing Sunraze Smash'),
-  zultranecrozium: complexZCrystal('Light That Burns the Sky')
+  zultranecrozium: complexZCrystal('Light That Burns the Sky'),
+  dynamaxcandy: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Dynamax Candy')
+    }
+  },
+  maxmushroom: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Mushroom')
+    }
+  },
+  maxhoney: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
 }
 
 // Add in all TM/TRs

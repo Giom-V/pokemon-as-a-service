@@ -4,7 +4,7 @@ import { Badge, Nature } from '../../shared/src/badge3';
 import * as Sprite from '../../shared/src/sprites';
 import {DirectMap, getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
 import * as Pkmn from '../../shared/src/pokemon'
-import { Users } from './db-types';
+import { DbRaid, Users } from './db-types';
 import { salamander, SalamanderRef, SalamanderTxn } from '@fleker/salamander';
 import { addPokemon, awardItem, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { ITEMS, ItemId } from '../../shared/src/items-list';
@@ -20,6 +20,8 @@ import { getLocation } from './location';
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as A from './adventure-log'
 import randomItem from '../../shared/src/random-item';
+import { SHINY_CHARM } from '../../shared/src/quests';
+import { Globe } from '../../shared/src/locations-list';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -156,13 +158,13 @@ const slateItems: Partial<Record<ItemId, BadgeId[]>> = {
   slategbc: [P.Suicune, P.Entei, P.Raikou],
   slategba: [P.Regirock, P.Regice, P.Registeel],
   slaters: [P.Latios, P.Latias],
-  slatemewtwo: [P.Mewtwo],
-  slatelugia: [P.Lugia],
-  slatehooh: [P.Ho_Oh],
-  slatekyogre: [P.Kyogre],
-  slategroudon: [P.Groudon],
-  slaterayquaza: [P.Rayquaza],
-  slategiratina: [P.Giratina],
+  slatemewtwo: [...Array(5).fill(P.Mewtwo), P.Mew],
+  slatelugia: [...Array(5).fill(P.Lugia), P.Celebi],
+  slatehooh: [...Array(5).fill(P.Ho_Oh), P.Celebi],
+  slatekyogre: [...Array(5).fill(P.Kyogre), P.Jirachi],
+  slategroudon: [...Array(5).fill(P.Groudon), P.Jirachi],
+  slaterayquaza: [...Array(5).fill(P.Rayquaza), P.Deoxys],
+  slategiratina: [...Array(5).fill(P.Giratina), P.Darkrai],
 }
 
 async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {
@@ -337,18 +339,48 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
   }
 }
 
-async function createRaidFromSlate(item: ItemId, user: Users.Doc, t: SalamanderTxn, ref: SalamanderRef) {
+async function createRaidFromSlate(item: ItemId, user: Users.Doc, userId: string, t: SalamanderTxn, ref: SalamanderRef) {
   const boss = randomItem(slateItems[item]!)
   const badge = Badge.fromLegacy(boss)
-  // TODO: Create Raid
+  // Create Raid
+  const location = await getLocation(user.location)
+  const newRaid = await db.collection('raids').add<DbRaid>({
+    boss,
+    host: userId,
+    isPublic: false,
+    location: user.location,
+    locationLabel: Globe[user.location].label,
+    locationWeather: location.forecast ?? 'Sunny',
+    playerList: [userId],
+    rating: 11,
+    state: 0,
+    timestamp: FieldValue.serverTimestamp(),
+    timestampLastUpdated: FieldValue.serverTimestamp(),
+    wishes: 0,
+    players: {
+      [userId]: {
+        ready: false,
+        ldap: user.ldap,
+        species: randomItem(Object.keys(user.pokemon)) as PokemonId,
+      }
+    },
+    shinyCharm: user.hiddenItemsFound.includes(SHINY_CHARM),
+    log: '',
+  })
   // Decrement slate from bag
   user.items[item]!--
-  // TODO: Update user raidActive
+  // Update user raidActive
+  user.raidActive![newRaid.id] = {
+    boss,
+    rating: 11,
+    reason: 'Host',
+  }
+  // TODO: This might cause some txn glitches
   // Complete transaction and return
-  // t.update(ref, {
-  //   items: user.items,
-  //   raidActive: user.raidActive,
-  // })
+  t.update<Users.Doc>(ref, {
+    items: user.items,
+    raidActive: user.raidActive,
+  })
   return {
     target: badge.toString(),
     transform: badge.toLegacyString(),
@@ -356,7 +388,7 @@ async function createRaidFromSlate(item: ItemId, user: Users.Doc, t: SalamanderT
     name1: badge.toLabel(),
     name2: badge.toLabel(),
     changeType: 'RESTORED',
-    raidId: 'placeholder'
+    raidId: newRaid.id,
   }
 }
 
@@ -385,7 +417,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
     }
 
     if (Object.keys(slateItems).includes(item)) {
-      return createRaidFromSlate(item, user, t, ref)
+      // return createRaidFromSlate(item, user, t, ref)
     }
 
     // We can use it.

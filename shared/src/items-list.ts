@@ -2024,6 +2024,21 @@ const ITEMS_BATTLE = {
   mintcalm: MINT('Calm'),
   mintnaughty: MINT('Naughty'),
   mintjolly: MINT('Jolly'),
+  dynamaxcandy: {
+    label: 'Dynamax Candy', category: 'battle',
+    description: 'A sour candy. When consumed in battle, your Pokémon will instantly Dynamax.',
+    buy: 0, sell: 1, battle: true,
+  },
+  maxmushroom: {
+    label: 'Max Mushrooms', category: 'battle',
+    description: 'A poisonous mushroom. When consumed in battle, your Pokémon will instantly Gigantamax if possible.',
+    buy: 0, sell: 5, battle: true,
+  },
+  maxhoney: {
+    label: 'Max Honey', category: 'battle',
+    description: 'A sweet and sticky liquid that some Pokémon really enjoy. When consumed in battle, that Pokémon will instantly Gigantamax.',
+    buy: 0, sell: 15, battle: true,
+  },
 }
 
 /**
@@ -2981,6 +2996,11 @@ const ITEMS_KEY = {
   meltanbox: assert<Item>({
     label: 'Mystery Box', category: 'key',
     description: 'A box that smells like copper when opened. It can lure a particular Pokémon if it is in a location.',
+    buy: 0, sell: 0,
+  }),
+  dynamaxband: assert<Item>({
+    label: 'Dynamax Band', category: 'key',
+    description: 'A piece of fabric wrapped around your arm. A small meteorite is placed inside. It allows your Pokémon to dynamax.',
     buy: 0, sell: 0,
   }),
   // For integration with the page-encounter page
