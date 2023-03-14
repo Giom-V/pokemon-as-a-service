@@ -18,6 +18,21 @@
   }
 }
 
+#match {
+  width: calc(100% - 270px);
+  display: inline-block;
+}
+
+#match-prize {
+  vertical-align: top;
+  margin-left: 32px;
+  border: solid 1px var(--app-text-color);
+  border-radius: 8px;
+  padding: 8px;
+  padding-top: 4px;
+  width: 210px;
+}
+
 #match-prize li {
   display: block;
 }
@@ -27,6 +42,7 @@
 }
 
 #results-table {
+  margin-top: 48px;
   text-align: center;
 }
 
@@ -40,15 +56,6 @@
   width: 40px;
   display: inline-grid;
   padding: 4px;
-}
-
-#match-prize {
-  vertical-align: top;
-  margin-left: 32px;
-  border: solid 1px var(--app-text-color);
-  border-radius: 8px;
-  padding: 8px;
-  padding-top: 4px;
 }
 
 #match-prize, #match-boss {
@@ -73,7 +80,7 @@ div#match-prize {
   opacity: 0;
   animation: fadein 0.5s 1 linear;
   animation-fill-mode: forwards;
-  animation-delay: 6s;
+  animation-delay: 7s;
 }
 
 .prize.n0 {
@@ -98,6 +105,26 @@ div#match-prize {
 
 .prize.n5 {
   animation-delay: 6s;
+}
+
+.prize.n6 {
+  animation-delay: 6.2s;
+}
+
+.prize.n7 {
+  animation-delay: 6.4s;
+}
+
+.prize.n8 {
+  animation-delay: 6.6s;
+}
+
+.prize.n9 {
+  animation-delay: 6.8s;
+}
+
+.prize.n10 {
+  animation-delay: 7s;
 }
 
 sprite-pokemon.battler {
