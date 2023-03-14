@@ -852,6 +852,8 @@ export namespace F {
       /** @deprecated We can now infer from the client */
       name2: string
       changeType: ChangeType
+      /** Some items can generate raids */
+      raidId?: string
     }
   }
 

@@ -206,6 +206,9 @@ export type BattleItemId =
   'choicedumpling' |
   'swapsnack' |
   'twicespicedradish' |
+  'dynamaxcandy' |
+  'maxmushroom' |
+  'maxhoney' |
   'redorb' |
   'blueorb' |
   'venusaurite' |

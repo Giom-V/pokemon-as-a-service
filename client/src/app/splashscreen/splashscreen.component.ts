@@ -41,7 +41,6 @@ const tips = [
   'Crafting PokéBlocks? Pikachu love them.',
   'Souvenir collections will grow dim when catching many Pokémon in one location. Keep traveling to enable them again.',
   'Want to build up your Friend Safari? Try privately trading with different users.',
-  /*
   'Minior can be caught in hard shells. Once the Shells are Smashed, you may find something inside.',
   'Minior can be in a rainbow assortment of cores. When you want them to Shield Up, try ensuring their Defense is Iron-clad.',
   'Wishiwashi can be weak in its base form, but in a Team of Double, Triple, or More, it becomes stronger.',
@@ -49,7 +48,6 @@ const tips = [
   'Rockruff will evolve at any time of the day. However, this time does determine its final form.',
   'When Silvally heads into battle with memories, its type changes! This affects its signature move.',
   'Crabrawler gains more power from the snow. Only one snowy location a day will have this effect.',
-  */
 ]
 
 @Component({
@@ -61,7 +59,7 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
   @ViewChild('droppings') droppings: ElementRef<HTMLImageElement>
-  appVersion: string = 'v2.7.12'
+  appVersion: string = 'v2.7.13'
   needLogin: boolean = false
   selectedTip: string = '...'
   isLoaded = false
