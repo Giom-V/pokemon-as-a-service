@@ -113,7 +113,10 @@ export const kantoBuilder = {
     mega: {
       attack: 100, defense: 123, spAttack: 122, spDefense: 120, speed: 80, weight: 155.5,
       move: ['Energy Ball', 'Sludge Bomb'],
-    }
+    },
+    gmax: {
+      gmaxMove: 'G-Max Vine Lash'
+    },
   }),
   "potw-004": ensurePkmnBuilder({
     move: ["Ember"],
@@ -230,7 +233,10 @@ export const kantoBuilder = {
     megay: {
       attack: 104, defense: 78, spAttack: 159, spDefense: 115, speed: 100, weight: 100.5,
       move: ['Fire Blast', 'Air Slash']
-    }
+    },
+    gmax: {
+      gmaxMove: 'G-Max Wildfire',
+    },
   }),
   "potw-007": ensurePkmnBuilder({
     levelAt: 16,
@@ -339,6 +345,9 @@ export const kantoBuilder = {
     mega: {
       attack: 103, defense: 120, spAttack: 135, spDefense: 115, speed: 78, weight: 101.1,
       move: ['Hydro Pump']
+    },
+    gmax: {
+      gmaxMove: 'G-Max Cannonade',
     }
   }),
   "potw-010": ensurePkmnBuilder({

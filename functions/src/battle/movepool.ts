@@ -11532,6 +11532,20 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Max Guard': {
+    name: 'Max Guard',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    priority: 4,
+    flavor: 'The user covers itself in a protective barrier, blocking attacks against it.',
+    aoe: 'Self',
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, ConditionMap.MaxGuard,
+        `${caster.species} shielded itself!`)
+  },
   'Max Hailstorm': {
     name: 'Max Hailstorm',
     accuracy: Infinity,
@@ -11556,7 +11570,7 @@ export const Movepool: Movepool = {
     flavor: 'The user unleashes a Mindful max move. This causes Psychic Terrain to cover the field.',
     onAfterMove: (inp) => setTerrain(inp, 'Psychic')
   },
-  'Max Lighting': {
+  'Max Lightning': {
     name: 'Max Lightning', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',

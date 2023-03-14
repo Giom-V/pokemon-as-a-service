@@ -14,6 +14,7 @@ import { OnInit } from '@angular/core';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE } from '../../../../../shared/src/quests';
 import { TagComponent } from '../tag/tag.component';
 import { Users } from '../../../../../shared/src/server-types';
+import { getMaxMoveset } from '../../../../../shared/src/dynamax';
 
 export interface PokedexData {
   badge: PokemonId
@@ -40,6 +41,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
   movesMega: MoveId[] = []
   movesMegaX: MoveId[] = []
   movesMegaY: MoveId[] = []
+  movesGmax: MoveId[] = []
   movesVariant: MoveId[] = []
   movesTmTr: MoveId[] = []
   criteria?: {
@@ -64,10 +66,12 @@ export class PokedexDialog implements OnInit, OnDestroy {
     forms: false,
     daycare: false,
     mega: false,
+    gmax: false,
   }
   customTags: string[] = []
   tags: string[] = []
   hasMega = false
+  hasGmax = false
   firebaseListener?: any
   natureDescription?: string
   weight: number = -1
@@ -101,7 +105,8 @@ export class PokedexDialog implements OnInit, OnDestroy {
           items: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
           forms: user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
           daycare: user.hiddenItemsFound.includes(CATCH_CHARM_BW),
-          mega: user.items.megabracelet > 0 || true,
+          mega: user.items.megabracelet > 0,
+          gmax: true, // FIXME
         }
         this.customTags = user.customTags
       }
@@ -190,6 +195,10 @@ export class PokedexDialog implements OnInit, OnDestroy {
         this.movesMegaY[i] = this.pokemon.megay.move[i]
       }
     }
+    // this.hasGmax = this.pokemon.gmax !== undefined
+    // if (this.hasGmax) {
+    //   this.movesGmax = getMaxMoveset(this.pokemon.move, this.pokemon.gmax.gmaxMove)
+    // }
 
     this.tags = [...(this.badge.defaultTags || [])]
     if (this.badge.tags) {

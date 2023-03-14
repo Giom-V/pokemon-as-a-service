@@ -58,7 +58,7 @@ export class MovedexComponent {
       `${Math.round(this.metadata.accuracy * 100)}%`
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (!user) return
-      if (user && user.items.zpowerring) {
+      if (user && user.items.zpowerring && !move.startsWith('G-Max') && !move.startsWith('Max ')) {
         this.showZMove = true
       }
     })

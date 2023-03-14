@@ -739,6 +739,23 @@ const Protect = assert<Status>({
   },
 })
 
+const MaxGuard = assert<Status>({
+  name: 'MaxGuard',
+  turnsActive: 0,
+  onTurnEnd: (caster) => {
+    removeCondition(caster, 'MaxGuard')
+    return nop()
+  },
+  onTargetMove: ({target, move}) => {
+    if (!getCondition(target, 'MaxGuard')) return new Log()
+    if (move.power > 0 || move.aoe === 'Single Opponent') {
+      move.failed = true // Move fails
+      return new Log().add(`${target.species} protected itself!`)
+    }
+    return new Log()
+  },
+})
+
 const Powdered = assert<Status>({
   name: 'Powdered', turnsActive: 0,
   onTargetMove: ({caster, move}) => {
@@ -1376,6 +1393,7 @@ export const ConditionMap = {
   ShellTrapped,
   TrappedInBattle,
   Raging,
+  MaxGuard,
 }
 
 export type StatusId = keyof typeof StatusMap;
