@@ -359,6 +359,19 @@
         </table>
       </div>
     </mat-tab>
+
+    <mat-tab *ngIf="unlocked.gmax && hasGmax" label="Gigantamax">
+      <!-- Actual item does not matter -->
+      <sprite-pokemon badge="{{badge.toString()}}" held="venusaurite" class="gmax"></sprite-pokemon>
+      <br>
+      <strong>Gigantamax {{pokemon.species}}</strong>
+      <br>
+
+      <br><br>
+
+      <move-span *ngFor="let item of movesGmax" move="{{item}}">
+      </move-span>
+    </mat-tab>
   </mat-tab-group>
 </div>
 
