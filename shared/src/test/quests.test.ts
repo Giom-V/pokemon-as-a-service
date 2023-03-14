@@ -4,8 +4,10 @@ admin.initializeApp();
 
 import test from 'ava'
 import { getAllPokemon } from '../badge-inflate';
+import { TeamsBadge } from '../badge2';
 import { Pokemon } from '../badge3';
-import { Requirements, requirePotw, requireType } from '../legendary-quests';
+import { toBase64 } from '../baseconv';
+import { Requirements, requirePotw, simpleRequirePotw, simpleRequirePotwArr, complexRequirePotw, requireType } from '../legendary-quests';
 import { Globe } from '../locations-list';
 import * as P from '../type-pokemon'
 import * as I from '../type-pokemon-ids'
@@ -44,15 +46,18 @@ test('requirePokemon', t => {
     restorations: 1,
   }
   r.currentBadges = getAllPokemon(r)
-  t.true(requirePotw(P.Bulbasaur)(r))
-  t.true(requirePotw(P.Shellos)(r))
-  t.true(requirePotw(P.Castform)(r))
-  t.true(requirePotw(P.Castform_Rainy)(r))
+  t.true(simpleRequirePotw(P.Bulbasaur)(r))
+  const ftt = 422
+  t.log('potw-422', new TeamsBadge('potw-422').id, toBase64(ftt.toString(16).toUpperCase()))
+  t.log(Object.keys(r.pokemon))
+  t.true(simpleRequirePotw(P.Shellos)(r))
+  t.true(simpleRequirePotw(P.Castform)(r))
+  t.true(complexRequirePotw(P.Castform, {form: 'rainy'})(r))
   t.true(requirePotw([P.Wormadam_Plant, P.Wormadam_Sandy, P.Wormadam_Trash])(r))
   t.true(requireType('Bug', 3)(r))
   
   t.false(requirePotw([P.Bulbasaur, P.Caterpie])(r))
-  t.false(requirePotw(P.Castform_Snowy)(r))
+  t.false(simpleRequirePotwArr([P.Castform, P.Chimecho])(r))
+  t.false(complexRequirePotw(P.Castform, {form: 'snowy'})(r))
   t.false(requireType('Bug', 100)(r))
-
 })

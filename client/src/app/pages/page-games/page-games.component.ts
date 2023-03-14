@@ -57,6 +57,7 @@ export class PageGamesComponent implements OnInit {
       if (this.lottery!.item) {
         this.lottery!.prizeLabel = ITEMS[this.lottery!.item].label
       }
+      this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {
         duration: 5000,

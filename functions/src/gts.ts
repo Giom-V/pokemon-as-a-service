@@ -747,6 +747,9 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */23 * * *').on
   stale += await invalidateOldTradeRooms()
   await cacheRebuild()
   await generateLeaderboard()
+  await db.collection('admin').doc('cron').update({
+    gtsPruneStaleCron: Date.now()
+  })
   return `Pruned old GTS entries (${stale})`
 })
 
