@@ -1,4 +1,4 @@
-<collapsible-card>
+<collapsible-card [collapsed]="true">
   <span title>Berry Farm</span>
   <p>
       You can manage a set of plots with which to grow berries.
@@ -22,7 +22,7 @@
   <button mat-button raised (click)="expand()" [disabled]="exec.expand">Purchase Plot of Land</button>
 </mat-card>
 
-<collapsible-card *ngIf="plotNum">
+<collapsible-card *ngIf="plotNum" [collapsed]="true">
   <span title>Expand Farm</span>
   <p>
     Want to grow more berries? You can add six additional plots to your
