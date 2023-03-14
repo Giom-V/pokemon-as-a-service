@@ -6,13 +6,14 @@ import { ItemId } from './items-list'
 import { TeamsBadge, MATCH_REQS, Potw } from "./badge2";
 import { get } from "./pokemon";
 import { getAllPokemon, TPokemon } from "./badge-inflate";
-import { Badge } from "./badge3";
+import { Badge, Personality } from "./badge3";
 import { Users } from "./server-types";
 import { FriendSafariMap } from "./friend-safari";
 import { Region } from "./pokedex";
 import { MoveId, MoveTypeMap } from "./type-move-meta";
 import { calculateNetWorth } from "./events";
 import { MEGA_STONES, MEMORIES, Z_CRYSTALS } from "./prizes";
+import { toBase64 } from "./baseconv";
 
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
@@ -120,6 +121,8 @@ export const KARTANA = 'BLADE'
 export const GUZZLORD = 'GLUTTONY'
 export const STAKATAKA = 'BRICKBREK'
 export const BLACEPHALON = 'MINDBLOWN'
+export const MAGEARNA = 'STEAMPUNK'
+export const MAGEARNA_POKEBALL = 'CLOCKWORK'
 
 // Gen 8 IDs
 export const CRAFTING = 'CRAFTINGKIT'
@@ -176,7 +179,57 @@ export function haveCaught(count: number) {
   .reduce((prev, curr) => prev + curr) >= count
 }
 
-export function requirePotw(badge: BadgeId | BadgeId[]) {
+/**
+ * Verifies if you have a certain Pokemon in your collection using nat dex number only.
+ * @param prefix The Pokemon's nat dex number, encoded as a base64 string
+ * @returns true if this Pokemon appears, short-circuits
+ */
+export function simpleRequirePotw(badge: BadgeId) {
+  const b64 = toBase64(new TeamsBadge(badge).id.toString(16).toUpperCase())
+  return (req: Requirements) => {
+    for (const [k, v] of Object.entries(req.pokemon)) {
+      const ks = k.split('#')
+      if (ks[0] === b64 && v > 0) return true
+    }
+    return false
+  }
+}
+
+export function simpleRequirePotwArr(badge: BadgeId[]) {
+  const b64 = badge.map(b => toBase64(new TeamsBadge(b).id.toString(16).toUpperCase()))
+  const validArray = Array(badge.length).fill(false)
+  return (req: Requirements) => {
+    for (const [k, v] of Object.entries(req.pokemon)) {
+      const ks = k.split('#')
+      const i = b64.indexOf(ks[0])
+      if (i > -1 && v > 0) {
+        validArray[i] = true
+      }
+      if (validArray.every(x => x)) return true
+    }
+    return false
+  }
+}
+
+export function complexRequirePotw(badge: BadgeId, personality: Partial<Personality>) {
+  const b64 = toBase64(new TeamsBadge(badge).id.toString(16).toUpperCase())
+  return (req: Requirements) => {
+    for (const [k, v] of Object.entries(req.pokemon)) {
+      const ks = k.split('#')
+      if (b64.includes(ks[0]) && v > 0) {
+        const badge = new Badge(k)
+        for (const [pk, pv] of Object.entries(personality)) {
+          if (badge.personality[pk] === pv) {
+            return true
+          }
+        }
+      }
+    }
+    return false
+  }
+}
+
+export function requirePotw(badge: BadgeId[]) {
   if (Array.isArray(badge)) {
     return (req: Requirements) =>
       badge.filter(i => TeamsBadge.match(i, req.currentBadges, MATCH_REQS).match).length === badge.length
@@ -216,18 +269,21 @@ export function countType(type: Type) {
   .reduce((prev, curr) => prev + curr)
 }
 
-export function requireType(type: Type, count: number) {
-  return (req: Requirements) => Object.entries(req.pokemon)
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  .filter(([key, _]) => {
-    const dbkey = new Badge(key).toLegacyString()
-    const db = get(dbkey)
-    if (!db) return false
-    return db.type1 === type || db.type2 === type
-  })
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  .map(([_, value]) => value)
-  .reduce((prev, curr) => prev + curr) >= count
+export function requireType(type: Type, total: number) {
+  return (req: Requirements) => {
+    let count = 0
+    for (const [key, c] of Object.entries(req.pokemon)) {
+      const dbkey = new Badge(key).toLegacyString()
+      const db = get(dbkey)
+      if (!db) continue;
+      if (db.type1 === type || db.type2 === type) {
+        count += c
+      }
+      // Short-circuit even if we're only partially through calc
+      if (count >= total) return true
+    }
+    return false
+  }
 }
 
 export function requireItem(item: ItemId | ItemId[], count = 1): (req: Requirements) => boolean {
@@ -262,16 +318,16 @@ export function registerShinyRegion(region: Region): (req: Requirements) => numb
 
 export const Squirtbottle: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(P.Squirtle),
+    completed: simpleRequirePotw(P.Squirtle),
     msg: 'There is a watering can shaped like a turtle Pokémon.'
   }, {
-    completed: requirePotw(P.Geodude),
+    completed: simpleRequirePotw(P.Geodude),
     msg: 'Rock-type Pokémon do not like water, particularly this one that looks like a rock.'
   }, {
-    completed: requirePotw(P.Ponyta),
+    completed: simpleRequirePotw(P.Ponyta),
     msg: 'Fire-type Pokémon also do not like water. This one is racing away from you.'
   }, {
-    completed: requirePotw(P.Diglett),
+    completed: simpleRequirePotw(P.Diglett),
     msg: 'Ground-type Pokémon likewise detest water. This one has burrowed into its hole.'
   }]
 }
@@ -281,7 +337,7 @@ export const BerryPouch: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4') || (r.items.squirtbottle ?? 0) > 0, // Squirtbottle quest
     msg: 'You will need something to water with'
   }, {
-    completed: requirePotw(P.Bulbasaur),
+    completed: simpleRequirePotw(P.Bulbasaur),
     msg: 'Have you seen this Pokémon? It has a giant bulb on its back!'
   }, {
     completed: requireItem('oran'),
@@ -300,13 +356,13 @@ export const Pokedoll: LegendaryQuest = {
     completed: (r) => r.userJoinedDate <= oneDayAgo,
     msg: ONE_WEEK_ERR
   }, {
-    completed: requirePotw(P.Clefairy),
+    completed: simpleRequirePotw(P.Clefairy),
     msg: 'The doll reminds you of a certain Pokémon'
   }, {
     completed: requireItem('moonstone'),
     msg: 'Did you know Clefairy have a connection to a certain stone from space?'
   }, {
-    completed: requirePotw(P.Clefable),
+    completed: simpleRequirePotw(P.Clefable),
     msg: 'What does Clefairy evolve into?'
   }, {
     completed: haveCaught(20),
@@ -316,38 +372,38 @@ export const Pokedoll: LegendaryQuest = {
 
 export const Devonscope: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(P.Gastly),
+    completed: simpleRequirePotw(P.Gastly),
     msg: 'The Silph Scope made this ghostly Pokémon visible.'
   }, {
-    completed: requirePotw(P.Staryu),
+    completed: simpleRequirePotw(P.Staryu),
     msg: 'Some Pokémon can blend into their surroundings, like this star-shaped Pokémon.'
   }, {
-    completed: requirePotw(P.Shuppet),
+    completed: simpleRequirePotw(P.Shuppet),
     msg: 'The source is not a Ghost-type Pokémon from the Hoenn region. This one looks like a puppet.'
   }, {
-    completed: requirePotw(P.Duskull),
+    completed: simpleRequirePotw(P.Duskull),
     msg: 'The source is not a Ghost-type Pokémon from the Hoenn region. This one looks like a skull.'
   }, {
     completed: requireItem(['widelens']),
     msg: 'Perhaps you need a lens to help you see better.'
   }, {
-    completed: requirePotw(P.Beldum),
+    completed: simpleRequirePotw(P.Beldum),
     msg: 'Steven Stone may be able to help you. He has a small metallic Pokémon.'
   },]
 }
 
 export const Swarms: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([P.Bulbasaur, P.Charmander, P.Squirtle]),
+    completed: simpleRequirePotwArr([P.Bulbasaur, P.Charmander, P.Squirtle]),
     msg: 'Professor Oak reports swarms in Kanto.'
   }, {
-    completed: requirePotw([P.Chikorita, P.Cyndaquil, P.Totodile]),
+    completed: simpleRequirePotwArr([P.Chikorita, P.Cyndaquil, P.Totodile]),
     msg: 'Professor Elm reports swarms in Johto.'
   }, {
-    completed: requirePotw([P.Treecko, P.Torchic, P.Mudkip]),
+    completed: simpleRequirePotwArr([P.Treecko, P.Torchic, P.Mudkip]),
     msg: 'Professor Birch reports swarms in Hoenn.'
   }, {
-    completed: requirePotw([P.Turtwig, P.Chimchar, P.Piplup]),
+    completed: simpleRequirePotwArr([P.Turtwig, P.Chimchar, P.Piplup]),
     msg: 'Professor Rowan reports swarms in Sinnoh.'
   }, {
     completed: requireItem('tr-Sweet Scent'),
@@ -360,7 +416,7 @@ export const Ovalcharm: LegendaryQuest = {
     completed: (r) => r.eggsLaid > 50,
     msg: 'Collect over 50 eggs from the Day Care.'
   }, {
-    completed: requirePotw(P.Togepi),
+    completed: simpleRequirePotw(P.Togepi),
     msg: 'Have you seen this cute baby Pokémon? Its body is an eggshell!'
   }]
 }
@@ -398,7 +454,7 @@ export const Megas: LegendaryQuest = {
     completed: requireItem(['tr-Grassy Terrain', 'tr-Misty Terrain', 'tr-Psychic Terrain', 'tr-Electric Terrain']),
     msg: 'More than just your Pokémon, you must excel at battling on many terrains.'
   }, {
-    completed: requirePotw([P.Venusaur, P.Charizard, P.Blastoise]),
+    completed: simpleRequirePotwArr([P.Venusaur, P.Charizard, P.Blastoise]),
     msg: 'What causes Kanto starter Pokémon to mega evolve? We will need them to start with.'
   }, {
     completed: (r) => r.researchCompleted > 150 /* Level 6 */,
@@ -412,7 +468,7 @@ export const ExplorerKit: LegendaryQuest = {
     msg: 'Professor Rowan may know a lot about fossils.',
   }, {
     completed: (r) => {
-      const hasPkmn = requirePotw(
+      const hasPkmn = simpleRequirePotwArr(
         [P.Omanyte, P.Kabuto, P.Aerodactyl, P.Lileep, P.Anorith, P.Cranidos, P.Shieldon]
       )(r)
       const hasItems = requireItem(
@@ -455,7 +511,7 @@ export const TrophyGarden: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
     msg: 'Professor Rowan has a quest for you.'
   }, {
-    completed: requirePotw(P.Happiny),
+    completed: simpleRequirePotw(P.Happiny),
     msg: 'There is a garden where a Happy baby Pokémon roams.'
   }, {
     completed: haveCaught(151),
@@ -468,20 +524,20 @@ export const ColressMchn: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper has a quest for you.'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Purrloin, P.Pidove, P.Woobat, P.Timburr, P.Tympole, P.Boldore,
       P.Sandile, P.Darumaka, P.Darmanitan, P.Sigilyph, P.Zorua, P.Joltik,
       P.Ferroseed, P.Klink
     ]),
     msg: 'Have you heard the legends of a Unovan named "N"? He is said to have befriended many Pokémon.',
   }, {
-    completed: requirePotw(P.Crustle),
+    completed: simpleRequirePotw(P.Crustle),
     msg: 'You are sent to find a renowned scientist, but a Crustle is blocking your path.'
   }, {
     completed: (r) => r.battleStadiumRecord[1] >= 151,
     msg: 'A scientist named Colress wishes to challenge you to battle. Do you have a good battle record?'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Magneton, P.Rotom, P.Metagross, P.Beheeyem, P.Magnezone, P.Klinklang,
     ]),
     msg: 'Colress has caught several strong Pokémon. He wishes to compare that to his own collection.'
@@ -496,10 +552,10 @@ export const FriendSafari: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
     msg: 'Professor Sycamore has a quest for you.'
   }, {
-    completed: requirePotw([P.Nidoran_F, P.Nidoran_M, P.Doduo, P.Exeggcute, P.Rhyhorn, P.Chansey, P.Tangela, P.Kangaskhan, P.Scyther, P.Pinsir, P.Tauros, P.Dratini]),
+    completed: simpleRequirePotwArr([P.Nidoran_F, P.Nidoran_M, P.Doduo, P.Exeggcute, P.Rhyhorn, P.Chansey, P.Tangela, P.Kangaskhan, P.Scyther, P.Pinsir, P.Tauros, P.Dratini]),
     msg: 'Have you visited the Safari Zone from Kanto? There are many Pokémon there.'
   }, {
-    completed: (r) => { return requirePotw([...FriendSafariMap[r.id.substring(0, 1)]])(r) },
+    completed: (r) => { return simpleRequirePotwArr([...FriendSafariMap[r.id.substring(0, 1)]])(r) },
     msg: 'Have you visited the Friend Safari from Kalos? There are some Pokémon you will find there.'
   }, {
     completed: (r) => r.friendSafari?.length > 0,
@@ -525,10 +581,10 @@ export const SootSack: LegendaryQuest = {
     },
     msg: 'There is a Pokémon with a variety of spots. Can you find a few of them?'
   }, {
-    completed: requirePotw(P.Skarmory),
+    completed: simpleRequirePotw(P.Skarmory),
     msg: 'Have you ever seen a metallic bird?'
   }, {
-    completed: requirePotw(P.Sandshrew),
+    completed: simpleRequirePotw(P.Sandshrew),
     msg: 'Have you ever seen this desert Pokémon curl into a ball?'
   }, {
     completed: requireItem('lavacookie'),
@@ -569,10 +625,6 @@ export const Goggles: LegendaryQuest = {
 
 for (let i = 0; i < 18; i++) {
   Goggles.hints.push({
-    // completed: (r) => r.currentBadges.filter(x => {
-    //   const lookup = get(x)!
-    //   return lookup.type1 === types[i] || lookup.type2 === types[i]
-    // }).length > 200,
     completed: (r) => {
       const c = countType(types[i])(r)
       return c > 200
@@ -602,7 +654,7 @@ export const UnownReport: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes(CLEAR_BELL),
     msg: 'Eusine may help you on this quest if you have impressed him.'
   }, {
-    completed: requirePotw(P.Unown),
+    completed: simpleRequirePotw(P.Unown),
     msg: 'Have you encountered the Pokémon which looks like a?'
   }, {
     completed: requireMove('Hidden Power', 26),
@@ -705,10 +757,10 @@ export const ForageBag: LegendaryQuest = {
     completed: requireType('Flying', 140),
     msg: 'Many birds are attracted to pollenating flowers. Catch some.'
   }, {
-    completed: requirePotw(P.Tropius),
+    completed: simpleRequirePotw(P.Tropius),
     msg: "This Pokémon doesn't need to forage. It's got fruit hanging from its neck!"
   }, {
-    completed: requirePotw(P.Amoonguss),
+    completed: simpleRequirePotw(P.Amoonguss),
     msg: "When foraging for mushrooms, make sure they aren't poisonous."
   }, {
     completed: (r) => r.forms >= 30,
@@ -733,10 +785,10 @@ export const ItemFinder: LegendaryQuest = {
     completed: requireType('Ground', 140),
     msg: 'To find items underground, you may want to collect Pokémon deeply connected to the earth.'
   }, {
-    completed: requirePotw(P.Swinub),
+    completed: simpleRequirePotw(P.Swinub),
     msg: 'Did you know Swinub use their noses to find hot springs?'
   }, {
-    completed: requirePotw(P.Nosepass),
+    completed: simpleRequirePotw(P.Nosepass),
     msg: 'Did you know Nosepass can sense magnetic fields?'
   }, {
     completed: (r) => r.voyagesCompleted >= 15,
@@ -755,16 +807,16 @@ export const Mewtwo: LegendaryQuest = {
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: ONE_WEEK_ERR
   }, {
-    completed: requirePotw(P.Onix),
+    completed: simpleRequirePotw(P.Onix),
     msg: 'Have you battled the Gym Leader Brock? He has a powerful Onix.'
   }, {
-    completed: requirePotw(P.Starmie),
+    completed: simpleRequirePotw(P.Starmie),
     msg: 'Have you battled the Gym Leader Misty? She has a strong Starmie.'
   }, {
-    completed: requirePotw(P.Raichu),
+    completed: simpleRequirePotw(P.Raichu),
     msg: 'Have you battled the Gym Leader Lt. Surge? He has a capable Raichu.'
   }, {
-    completed: requirePotw(P.Vileplume),
+    completed: simpleRequirePotw(P.Vileplume),
     msg: 'Have you battled the Gym Leader Erika? She has an intimidating Vileplume.'
   }]
 }
@@ -774,9 +826,9 @@ export const Mew: LegendaryQuest = {
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: 'You see a truck on a platform.'
   }, {
-    completed: requirePotw(P.Machamp),
+    completed: simpleRequirePotw(P.Machamp),
     msg: 'There is a truck. It is too heavy to move. If only you had a strong ' +
-      'Pokémon that could use its strength...'
+      'Pokémon that could use its many strong arms...'
   }, {
     completed: (r) => r.hiddenItemsFound.includes(MEWTWO) &&
       r.hiddenItemsFound.includes(BEAD_MAIL) &&
@@ -791,28 +843,28 @@ export const captureGyarados: LegendaryQuest = {
     completed: (r) => r.currentBadges.filter(b => b.includes('shiny')).length > 0,
     msg: 'Have you seen a Pokémon with unusual colors?'
   }, {
-    completed: requirePotw(P.Pidgeotto),
+    completed: simpleRequirePotw(P.Pidgeotto),
     msg: `Falkner of Violet City has an impressive Pidgeotto.`
   }, {
-    completed: requirePotw(P.Scyther),
+    completed: simpleRequirePotw(P.Scyther),
     msg: `Bugsy of Azalea Town has a formidable Scyther.`
   }, {
-    completed: requirePotw(P.Miltank),
+    completed: simpleRequirePotw(P.Miltank),
     msg: `Whitney of Goldenrod City has a scary Miltank.`
   }, {
-    completed: requirePotw(P.Gengar),
+    completed: simpleRequirePotw(P.Gengar),
     msg: `Morty of Ecruteak City has a spooky Gengar.`
   }, {
-    completed: requirePotw(P.Poliwrath),
+    completed: simpleRequirePotw(P.Poliwrath),
     msg: `Chuck of Cianwood City has a strong Poliwrath.`,
   }, {
-    completed: requirePotw(P.Steelix),
+    completed: simpleRequirePotw(P.Steelix),
     msg: `Jasmine of Olivine City has a polished Steelix.`
   }, {
-    completed: requirePotw(P.Piloswine),
+    completed: simpleRequirePotw(P.Piloswine),
     msg: `Pryce of Mahogany Town has a cold-hearted Piloswine.`
   }, {
-    completed: requirePotw(P.Kingdra),
+    completed: simpleRequirePotw(P.Kingdra),
     msg: `Clair of Blackthorn City has an intimidating Kingdra.`
   }]
 }
@@ -867,23 +919,23 @@ export const captureCelebi: LegendaryQuest = {
     msg: 'You want to craft something, but you do not know how. ' +
     'You may need to visit a library and read for a while.'
   }, {
-    completed: requirePotw(P.Farfetchd),
+    completed: simpleRequirePotw(P.Farfetchd),
     msg: 'You want to build something out of wood, but you will need some help cutting down trees.'
   }, {
     // Check that we have a Heracross, proxy for headbutting
-    completed: requirePotw(P.Heracross),
+    completed: simpleRequirePotw(P.Heracross),
     msg: 'As you approach the trees, you hear something buzzing inside. You should probably find ' +
     'out what is hiding in the trees.'
   }, {
     // Check that we have caught Apricorn-exclusive Pokémon
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Jumpluff, P.Togetic, P.Pupitar, P.Flaaffy, P.Miltank,
       P.Chinchou, P.Qwilfish, P.Murkrow,
     ]),
     msg: 'The tree dropped several Apricorns. These may be good to turn into Poké Balls.'
   }, {
     // Check that we have Yanma, proxy for bug catching
-    completed: requirePotw(P.Yanma),
+    completed: simpleRequirePotw(P.Yanma),
     msg: 'You take a step back. You have finished the woodwork on your shrine. It is a good ' +
       'time to take a break. The park is close.'
   }, {
@@ -903,10 +955,10 @@ const commonRegi: Task[] = [{
   completed: (r) => r.userJoinedDate <= oneWeekAgo,
   msg: ONE_WEEK_ERR
 }, {
-  completed: requirePotw(P.Relicanth),
+  completed: simpleRequirePotw(P.Relicanth),
   msg: 'There are rumors of an ancient fish that has not actually gone extinct.'
 }, {
-  completed: requirePotw(P.Wailord),
+  completed: simpleRequirePotw(P.Wailord),
   msg: 'There seems to be something hidden under the water that only the largest Pokémon can reach.'
 }, {
   completed: requireItem('tm-Dive'),
@@ -938,7 +990,7 @@ export const captureRegirock: LegendaryQuest = {
   hints: [
     ...commonRegi,
     {
-      completed: requirePotw(P.Machamp),
+      completed: simpleRequirePotw(P.Machamp),
       msg: 'Artifacts from the ancient wall hold an inscription: Be sure to use your strength.'
     },
     {
@@ -970,22 +1022,22 @@ export const captureGroudon: LegendaryQuest = {
     completed: requireItem('redorb'),
     msg: 'You have found a large volcanic cavern. The entrance seems to be sealed.'
   }, {
-    completed: requirePotw(P.Camerupt),
+    completed: simpleRequirePotw(P.Camerupt),
     msg: 'The environment is dry and warm. Quadruped Pokémon are grazing nearby.'
   }, {
-    completed: requirePotw(P.Wynaut),
+    completed: simpleRequirePotw(P.Wynaut),
     msg: 'The environment is dry and warm. You feel relaxed. It would be a good place to hatch an egg.'
   }, {
-    completed: requirePotw(P.Castform_Sunny),
+    completed: simpleRequirePotw(P.Castform_Sunny),
     msg: 'The environment is dry and warm. It may cause a Pokémon to change its form.'
   }, {
-    completed: requirePotw(P.Shiftry),
+    completed: simpleRequirePotw(P.Shiftry),
     msg: 'The environment is dry and warm. It may help a forest guardian grow.'
   }, {
-    completed: requirePotw(P.Mawile),
+    completed: simpleRequirePotw(P.Mawile),
     msg: 'The environment is dry and warm. There seems to be a scary Pokémon near the entrance of the cave. It has two heads?!'
   }, {
-    completed: requirePotw(P.Solrock),
+    completed: simpleRequirePotw(P.Solrock),
     msg: 'The environment is very sunny. It reminds you of a certain Pokémon.'
   }, {
     completed: (r) => r.location.forecast === 'Sandstorm' || r.location.forecast === 'Heat Wave',
@@ -1001,22 +1053,22 @@ export const captureKyogre: LegendaryQuest = {
     completed: requireItem('blueorb'),
     msg: 'You have found a large underwater cavern. The entrance seems to be blocked.'
   }, {
-    completed: requirePotw(P.Sharpedo),
+    completed: simpleRequirePotw(P.Sharpedo),
     msg: 'The environment is wet and cool. Razor-toothed Pokémon are lurking nearby.'
   }, {
-    completed: requirePotw(P.Azurill),
+    completed: simpleRequirePotw(P.Azurill),
     msg: 'The environment is wet and cool. You feel one with the sea. It would be a nice spot to hatch an egg.'
   }, {
-    completed: requirePotw(P.Castform_Rainy),
+    completed: simpleRequirePotw(P.Castform_Rainy),
     msg: 'The environment is wet and cool. It may cause a Pokémon to change its form.'
   }, {
-    completed: requirePotw(P.Ludicolo),
+    completed: simpleRequirePotw(P.Ludicolo),
     msg: 'The environment is wet and cool. It may help certain water plants to grow.'
   }, {
-    completed: requirePotw(P.Sableye),
+    completed: simpleRequirePotw(P.Sableye),
     msg: 'The environment is wet and cool. There seems to be an unusual Pokémon near the entrance of the cave. It is guarding the treasure on its body.'
   }, {
-    completed: requirePotw(P.Lunatone),
+    completed: simpleRequirePotw(P.Lunatone),
     msg: 'The light of the moon reflects on the water. It reminds you of a certain Pokémon.'
   }, {
     completed: (r) => r.location.forecast === 'Rain' || r.location.forecast === 'Thunderstorm',
@@ -1029,22 +1081,22 @@ export const captureRayquaza: LegendaryQuest = {
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: ONE_WEEK_ERR
   }, {
-    completed: requirePotw(P.Ludicolo),
+    completed: simpleRequirePotw(P.Ludicolo),
     msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the rain!'
   }, {
-    completed: requirePotw(P.Manectric),
+    completed: simpleRequirePotw(P.Manectric),
     msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in a thunderstorm!'
   }, {
-    completed: requirePotw(P.Torkoal),
+    completed: simpleRequirePotw(P.Torkoal),
     msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the bright sun!'
   }, {
-    completed: requirePotw(P.Glalie),
+    completed: simpleRequirePotw(P.Glalie),
     msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the snow!'
   }, {
-    completed: requirePotw(P.Flygon),
+    completed: simpleRequirePotw(P.Flygon),
     msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in a sandstorm!'
   }, {
-    completed: requirePotw(P.Altaria),
+    completed: simpleRequirePotw(P.Altaria),
     msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the fog!'
   }, {
     completed: requireItem('redorb'),
@@ -1053,13 +1105,13 @@ export const captureRayquaza: LegendaryQuest = {
     completed: requireItem('blueorb'),
     msg: 'In the distance you see a cavern underwater.'
   }, {
-    completed: requirePotw(P.Sceptile),
+    completed: simpleRequirePotw(P.Sceptile),
     msg: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be cut by a blade made of leaves.'
   }, {
-    completed: requirePotw(P.Blaziken),
+    completed: simpleRequirePotw(P.Blaziken),
     msg: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be crushed by a blazing kick.'
   }, {
-    completed: requirePotw(P.Swampert),
+    completed: simpleRequirePotw(P.Swampert),
     msg: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be washed out to sea with some muddy water.'
   }, {
     completed: (r) => r.location.forecast === 'Fog' || r.location.forecast === 'Cloudy',
@@ -1075,43 +1127,43 @@ export const captureJirachi: LegendaryQuest = {
     completed: (r) => r.researchCompleted > 4,
     msg: 'Professor Birch has a secret task, but wants to get to know you better first.'
   }, {
-    completed: requirePotw(P.Milotic),
+    completed: simpleRequirePotw(P.Milotic),
     msg:  'Professor Birch has spoken at length about the most beautiful Pokémon in the world.'
   }, {
-    completed: requirePotw(P.Gorebyss),
+    completed: simpleRequirePotw(P.Gorebyss),
     msg: 'Professor Birch has said a scale at the bottom of the sea may make a certain Pokémon evolve!'
   }, {
-    completed: requirePotw(P.Pelipper),
+    completed: simpleRequirePotw(P.Pelipper),
     msg: 'People all over the world like to make wishes, even at the beach!'
   }, {
-    completed: requirePotw(P.Aggron),
+    completed: simpleRequirePotw(P.Aggron),
     msg: 'People all over the world like to make wishes, even in the mountains!'
   }, {
-    completed: requirePotw(P.Tropius),
+    completed: simpleRequirePotw(P.Tropius),
     msg: 'People all over the world like to make wishes, even in tropical climates!'
   }, {
-    completed: requirePotw(P.Mightyena),
+    completed: simpleRequirePotw(P.Mightyena),
     msg: 'People all over the world like to make wishes, even in rural areas!'
   }, {
-    completed: requirePotw(P.Cacturne),
+    completed: simpleRequirePotw(P.Cacturne),
     msg: 'People all over the world like to make wishes, even in the desert!'
   }, {
-    completed: requirePotw(P.Roselia),
+    completed: simpleRequirePotw(P.Roselia),
     msg: 'People all over the world like to make wishes, even in grassy lands!'
   }, {
-    completed: requirePotw(P.Breloom),
+    completed: simpleRequirePotw(P.Breloom),
     msg: 'People all over the world like to make wishes, even in the forest!'
   }, {
-    completed: requirePotw(P.Swalot),
+    completed: simpleRequirePotw(P.Swalot),
     msg: 'People all over the world like to make wishes, even in cities!'
   }, {
-    completed: requirePotw(P.Slaking),
+    completed: simpleRequirePotw(P.Slaking),
     msg: 'People all over the world like to make wishes, even in the rainforest!'
   }, {
-    completed: requirePotw(P.Wailord),
+    completed: simpleRequirePotw(P.Wailord),
     msg: 'People all over the world like to make wishes, even alongside the ocean!'
   }, {
-    completed: requirePotw(P.Rayquaza),
+    completed: simpleRequirePotw(P.Rayquaza),
     msg: 'Professor Birch has said spoken about a Pokémon at the top of a large pillar in the sky!'
   }]
 }
@@ -1124,40 +1176,40 @@ export const captureDeoxys: LegendaryQuest = {
     completed: (r) => r.raidRecord && r.raidRecord[1] > 4,
     msg: 'Professor Birch has a secret task, but wants to ensure you can handle the challenge.'
   }, {
-    completed: requirePotw(P.Lunatone),
+    completed: simpleRequirePotw(P.Lunatone),
     msg: 'Astronomers have looked up at the moon in wonder for centuries.'
   }, {
-    completed: requirePotw(P.Solrock),
+    completed: simpleRequirePotw(P.Solrock),
     msg: 'Astronomers have long looked at the many stars in the sky in wonder. They are billions of suns.'
   }, {
-    completed: requirePotw(P.Huntail),
+    completed: simpleRequirePotw(P.Huntail),
     msg: 'Professor Birch has said a tooth at the bottom of the sea may make a certain Pokémon evolve!'
   }, {
-    completed: requirePotw(P.Ninjask),
+    completed: simpleRequirePotw(P.Ninjask),
     msg: 'Sightings of meteorites have been reported all over the world, even in North America!'
   }, {
-    completed: requirePotw(P.Plusle),
+    completed: simpleRequirePotw(P.Plusle),
     msg: 'Sightings of meteorites have been reported all over the world, even in South America!'
   }, {
-    completed: requirePotw(P.Volbeat),
+    completed: simpleRequirePotw(P.Volbeat),
     msg: 'Sightings of meteorites have been reported all over the world, even in Northern Europe!'
   }, {
-    completed: requirePotw(P.Crawdaunt),
+    completed: simpleRequirePotw(P.Crawdaunt),
     msg: 'Sightings of meteorites have been reported all over the world, even in the Mediterranean!'
   }, {
-    completed: requirePotw(P.Camerupt),
+    completed: simpleRequirePotw(P.Camerupt),
     msg: 'Sightings of meteorites have been reported all over the world, even in Africa and the Middle East!'
   }, {
-    completed: requirePotw(P.Medicham),
+    completed: simpleRequirePotw(P.Medicham),
     msg: 'Sightings of meteorites have been reported all over the world, even in Asia!'
   }, {
-    completed: requirePotw(P.Nosepass),
+    completed: simpleRequirePotw(P.Nosepass),
     msg: 'Sightings of meteorites have been reported all over the world, even in the Pacific Islands!'
   }, {
-    completed: requirePotw(P.Kangaskhan),
+    completed: simpleRequirePotw(P.Kangaskhan),
     msg: 'Sightings of meteorites have been reported all over the world, even in Australia and New Zealand!'
   }, {
-    completed: requirePotw(P.Rayquaza),
+    completed: simpleRequirePotw(P.Rayquaza),
     msg: 'Professor Birch has said spoken about a Pokémon at the top of a large pillar in the sky!'
   }]
 }
@@ -1219,16 +1271,16 @@ export const captureAzelf: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 10,
     msg: 'The strange sighting may be looking for strong trainers.'
   }, {
-    completed: requirePotw([P.Pachirisu, P.Chatot, P.Lumineon, P.Bronzor]),
+    completed: simpleRequirePotwArr([P.Pachirisu, P.Chatot, P.Lumineon, P.Bronzor]),
     msg: 'There are many Pokémon that are only sighted in certain locations.'
   }, {
-    completed: requirePotw([P.Combee, P.Vespiquen]),
+    completed: simpleRequirePotwArr([P.Combee, P.Vespiquen]),
     msg: 'Wherever this strange sighting goes, there are Pokémon attracted by sweet honey.'
   }, {
     completed: requireItem(['waveincense', 'fullincense', 'roseincense', 'rockincense', 'oddincense', 'pureincense', 'seaincense']),
     msg: 'The strange sighting may be looking for a strong smoke scent.'
   }, {
-    completed: requirePotw(Potw(P.Gastrodon, {form: 'west_sea'})),
+    completed: complexRequirePotw(P.Gastrodon, {form: 'west_sea'}),
     msg: 'Have you heard of a Pokémon that only appears in the west?'
   }]
 }
@@ -1244,16 +1296,16 @@ export const captureUxie: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 10,
     msg: 'The strange sighting may be looking for strong trainers.'
   }, {
-    completed: requirePotw([P.Buizel, P.Riolu, P.Buneary, P.Hippopotas, P.Kricketot, P.Budew, P.Bidoof, P.Glameow]),
+    completed: simpleRequirePotwArr([P.Buizel, P.Riolu, P.Buneary, P.Hippopotas, P.Kricketot, P.Budew, P.Bidoof, P.Glameow]),
     msg: 'Lakes can appear in all kinds of terrains.'
   }, {
-    completed: requirePotw([P.Combee, P.Vespiquen]),
+    completed: simpleRequirePotwArr([P.Combee, P.Vespiquen]),
     msg: 'Wherever this strange sighting goes, there are Pokémon attracted by sweet honey.'
   }, {
     completed: requireItem(['tm-Rollout', 'tm-Ancient Power', 'tm-Double Hit', 'tr-Mimic']),
     msg: 'There are some moves that can cause a Pokémon to evolve.'
   }, {
-    completed: requirePotw(Potw(P.Gastrodon, {form: 'east_sea'})),
+    completed: complexRequirePotw(P.Gastrodon, {form: 'east_sea'}),
     msg: 'Have you heard of a Pokémon that only appears in the east?'
   }]
 }
@@ -1263,25 +1315,25 @@ export const captureDialga: LegendaryQuest = {
     completed: requireItem('adamantorb'),
     msg: 'Find something made of diamond.'
   }, {
-    completed: requirePotw([P.Azelf, P.Uxie, P.Mesprit]),
+    completed: simpleRequirePotwArr([P.Azelf, P.Uxie, P.Mesprit]),
     msg: 'Have you ever looked at the lakes?'
   }, {
-    completed: requirePotw(P.Dewgong),
+    completed: simpleRequirePotw(P.Dewgong),
     msg: 'There are seal-like Pokémon reportedly found near lakes.'
   }, {
-    completed: requirePotw(P.Scizor),
+    completed: simpleRequirePotw(P.Scizor),
     msg: 'There are reportedly beatle-like Pokémon with sharp metallic claws.'
   }, {
-    completed: requirePotw(P.Honchkrow),
+    completed: simpleRequirePotw(P.Honchkrow),
     msg: 'There are reportedly large crow-like Pokémon flying towards the mountains.'
   }, {
-    completed: requirePotw(P.Rampardos),
+    completed: simpleRequirePotw(P.Rampardos),
     msg: 'In another time, Pokémon with large skulls roamed the land.'
   }, {
-    completed: requirePotw(P.Skuntank),
+    completed: simpleRequirePotw(P.Skuntank),
     msg: 'There is a foul odor being emitted by Pokémon near the mountains.'
   }, {
-    completed: requirePotw('potw-201-!' as BadgeId),
+    completed: complexRequirePotw(P.Unown, {form: '!'}),
     msg: 'A certain legend is seen in carvings of the mountain cliffside!'
   }, {
     completed: (r) => r.berryGrown >= 64,
@@ -1290,7 +1342,7 @@ export const captureDialga: LegendaryQuest = {
     completed: requireItem('choiceband'),
     msg: 'You will need to choose lot of strength.'
   }, {
-    completed: requirePotw(P.Gallade),
+    completed: simpleRequirePotw(P.Gallade),
     msg: 'A Psychic-type Pokémon with sharp blades may help you finish the journey.'
   }]
 }
@@ -1300,25 +1352,25 @@ export const capturePalkia: LegendaryQuest = {
     completed: requireItem('lustrousorb'),
     msg: 'Find something made from pearl.'
   }, {
-    completed: requirePotw([P.Azelf, P.Uxie, P.Mesprit]),
+    completed: simpleRequirePotwArr([P.Azelf, P.Uxie, P.Mesprit]),
     msg: 'Have you ever looked at the lakes?'
   }, {
-    completed: requirePotw(P.Slowbro),
+    completed: simpleRequirePotw(P.Slowbro),
     msg: 'There are slow-moving Pokémon reportedly found near lakes.'
   }, {
-    completed: requirePotw(P.Pinsir),
+    completed: simpleRequirePotw(P.Pinsir),
     msg: 'There are reportedly beatle-like Pokémon with sharp jaws.'
   }, {
-    completed: requirePotw(P.Mismagius),
+    completed: simpleRequirePotw(P.Mismagius),
     msg: 'There are reportedly large witch-like Pokémon flying towards the mountains.'
   }, {
-    completed: requirePotw(P.Bastiodon),
+    completed: simpleRequirePotw(P.Bastiodon),
     msg: 'When the place was different, Pokémon with thick skulls roamed the land.'
   }, {
-    completed: requirePotw(P.Purugly),
+    completed: simpleRequirePotw(P.Purugly),
     msg: 'An unattractive-looking Pokémon is headed towards the mountains.'
   }, {
-    completed: requirePotw('potw-201-?' as BadgeId),
+    completed: complexRequirePotw(P.Unown, {form: '?'}),
     msg: 'A certain legend is seen in carvings. What do they mean?'
   }, {
     completed: (r) => r.berryGrown >= 64,
@@ -1327,14 +1379,14 @@ export const capturePalkia: LegendaryQuest = {
     completed: requireItem('choicespecs'),
     msg: 'You will need to choose to see new things.'
   }, {
-    completed: requirePotw(P.Froslass),
+    completed: simpleRequirePotw(P.Froslass),
     msg: 'A Ghost-type Pokémon familiar with the icy peaks may help you complete your journey.'
   }]
 }
 
 export const captureGirantina: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([P.Dialga, P.Palkia]),
+    completed: simpleRequirePotwArr([P.Dialga, P.Palkia]),
     msg: 'Before you can leave reality, you must have a grasp over time and space.'
   }, {
     completed: requireItem('choicescarf'),
@@ -1343,28 +1395,28 @@ export const captureGirantina: LegendaryQuest = {
     completed: requirePotw([P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash]),
     msg: 'Make sure you pack your appliances before leaving.'
   }, {
-    completed: requirePotw(P.Cranidos),
+    completed: simpleRequirePotw(P.Cranidos),
     msg: 'Gym Leader Roark has a hardy Cranidos.'
   }, {
-    completed: requirePotw(P.Roserade),
+    completed: simpleRequirePotw(P.Roserade),
     msg: 'Gym Leader Gardenia has a modest Roserade.'
   }, {
-    completed: requirePotw(P.Mismagius),
+    completed: simpleRequirePotw(P.Mismagius),
     msg: 'Gym Leader Fantina has a spooky Mismagius.'
   }, {
-    completed: requirePotw(P.Lucario),
+    completed: simpleRequirePotw(P.Lucario),
     msg: 'Gym Leader Maylene has an adamant Lucario.'
   }, {
-    completed: requirePotw(P.Floatzel),
+    completed: simpleRequirePotw(P.Floatzel),
     msg: 'Gym Leader Crasher Wake has a swift Floatzel.'
   }, {
-    completed: requirePotw(P.Bastiodon),
+    completed: simpleRequirePotw(P.Bastiodon),
     msg: 'Gym Leader Byron has a sturdy Bastiodon.'
   }, {
-    completed: requirePotw(P.Froslass),
+    completed: simpleRequirePotw(P.Froslass),
     msg: 'Gym Leader Candice has a haunted Froslass.'
   }, {
-    completed: requirePotw(P.Electivire),
+    completed: simpleRequirePotw(P.Electivire),
     msg: 'Gym Leader Volkner has a relaxed Electivire.'
   }]
 }
@@ -1374,7 +1426,7 @@ export const captureRegigias: LegendaryQuest = {
     completed: (r) => r.location.terrain === 'Mountain' && r.location.forecast === 'Snow',
     msg: 'There is a temple up in the snowy mountains.'
   }, {
-    completed: requirePotw([P.Regice, P.Regirock, P.Registeel]),
+    completed: simpleRequirePotwArr([P.Regice, P.Regirock, P.Registeel]),
     msg: 'The temple seems to have carvings that resemble historical golems.'
   }, {
     completed: requireItem('tr-Acupressure'),
@@ -1383,7 +1435,7 @@ export const captureRegigias: LegendaryQuest = {
     completed: requireItem('lifeorb'),
     msg: 'You may need a leeching sphere to enter.'
   }, {
-    completed: requirePotw([P.Happiny, P.Bonsly, P.Mime_Jr, P.Mantyke]),
+    completed: simpleRequirePotwArr([P.Happiny, P.Bonsly, P.Mime_Jr, P.Mantyke]),
     msg: 'The entrance is too small. Maybe small or young Pokémon can slip inside.'
   }, {
     completed: requirePotw([P.Wormadam_Plant, P.Wormadam_Sandy, P.Wormadam_Trash]),
@@ -1399,7 +1451,7 @@ export const captureHeatran: LegendaryQuest = {
     completed: requireItem('tr-Rock Polish'),
     msg: 'Rocks are falling quickly down the mountain. As they roll, they become smoother.'
   }, {
-    completed: requirePotw(P.Vespiquen),
+    completed: simpleRequirePotw(P.Vespiquen),
     msg: 'Elite Four member Aaron has an intimidating Vespiquen.'
   }, {
     completed: requirePotw([
@@ -1408,13 +1460,13 @@ export const captureHeatran: LegendaryQuest = {
     ]),
     msg: 'Elite Four member Bertha has a pair of relaxed Hippowdon.'
   }, {
-    completed: requirePotw(P.Magmortar),
+    completed: simpleRequirePotw(P.Magmortar),
     msg: 'Elite Four member Flint has a rash Magmortar.'
   }, {
-    completed: requirePotw(P.Gallade),
+    completed: simpleRequirePotw(P.Gallade),
     msg: 'Elite Four member Lucian has a focused Gallade.'
   }, {
-    completed: requirePotw(P.Garchomp),
+    completed: simpleRequirePotw(P.Garchomp),
     msg: 'Champion Cynthia has an incredible Garchomp.'
   }, {
     completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
@@ -1424,19 +1476,19 @@ export const captureHeatran: LegendaryQuest = {
 
 export const captureCresselia: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(P.Blissey),
+    completed: simpleRequirePotw(P.Blissey),
     msg: 'Cheryl is awakened by her Blissey under the stars.'
   }, {
-    completed: requirePotw(P.Claydol),
+    completed: simpleRequirePotw(P.Claydol),
     msg: 'Buck is alerted by a silhouette passing across the full moon.'
   }, {
-    completed: requirePotw(P.Arcanine),
+    completed: simpleRequirePotw(P.Arcanine),
     msg: 'Marley climbs on her Arcanine and chases after the silhouette.'
   }, {
-    completed: requirePotw(P.Lucario),
+    completed: simpleRequirePotw(P.Lucario),
     msg: 'Riley sends his Lucario to cut off the silhouette\'s path.'
   }, {
-    completed: requirePotw(P.Alakazam),
+    completed: simpleRequirePotw(P.Alakazam),
     msg: 'Mira asks her Alakazam to trap the silhouette from retreating.'
   }, {
     completed: (r) => r.researchCompleted >= 14,
@@ -1452,13 +1504,13 @@ export const captureManaphy: LegendaryQuest = {
     completed: (r) => r.berryGrown >= 64,
     msg: 'You find a mysterious egg at the beach. You are asked to meet a Pokémon Ranger in Ring Town. You see farmland in the distance as you wait.'
   }, {
-    completed: requirePotw(P.Leafeon),
+    completed: simpleRequirePotw(P.Leafeon),
     msg: 'The Pokémon Ranger takes you to the Raira Forest, where there is a lot of moss.'
   }, {
-    completed: requirePotw(P.Glaceon),
+    completed: simpleRequirePotw(P.Glaceon),
     msg: 'The Pokémon Ranger takes you to Panulla Cave, where there is a lot of ice.'
   }, {
-    completed: requirePotw([P.Probopass, P.Magnezone]),
+    completed: simpleRequirePotwArr([P.Probopass, P.Magnezone]),
     msg: 'The Pokémon Ranger takes you to Shikura Mountains. Its strong magnetic field disrupts your compass.'
   }, {
     completed: requireItem('tr-Aqua Ring'),
@@ -1480,10 +1532,10 @@ export const captureDarkrai: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
     msg: 'Looker suggests a Pokémon did this to him. He wants to know whether you will be able to catch it.'
   }, {
-    completed: requirePotw(P.Cresselia),
+    completed: simpleRequirePotw(P.Cresselia),
     msg: 'Looker says this Pokémon has a rival, a bright light at night.'
   }, {
-    completed: requirePotw([P.Gliscor, P.Weavile, P.Lickilicky, P.Tangrowth]),
+    completed: simpleRequirePotwArr([P.Gliscor, P.Weavile, P.Lickilicky, P.Tangrowth]),
     msg: 'Looker suggests you should add several Pokémon to your team: those experienced at night that can rollout with a history of power.'
   }, {
     completed: requireItem('tm-Dream Eater'),
@@ -1496,16 +1548,16 @@ export const captureDarkrai: LegendaryQuest = {
 
 export const captureShaymin: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(P.Porygon_Z),
+    completed: simpleRequirePotw(P.Porygon_Z),
     msg: 'Professor Oak wants to send you a phone call, but your phone seems to have a virus.'
   }, {
-    completed: requirePotw(P.Electivire),
+    completed: simpleRequirePotw(P.Electivire),
     msg: 'The phone got a software update, but now needs its battery to be recharged.'
   }, {
-    completed: requirePotw(P.Magmortar),
+    completed: simpleRequirePotw(P.Magmortar),
     msg: 'Professor Oak is looking for a Pokémon that lives in volcanic craters.'
   }, {
-    completed: requirePotw(P.Rhyperior),
+    completed: simpleRequirePotw(P.Rhyperior),
     msg: 'Professor Oak is protecting a Pokémon so it can surf without taking damage.'
   }, {
     completed: requireItem('tm-Leaf Storm'),
@@ -1521,7 +1573,7 @@ export const captureShaymin: LegendaryQuest = {
 
 export const captureArceus: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([P.Dialga, P.Palkia, P.Giratina]),
+    completed: simpleRequirePotwArr([P.Dialga, P.Palkia, P.Giratina]),
     msg: 'You must first obtain a mastery of space and time.'
   }, {
     completed: requireItem([
@@ -1552,10 +1604,10 @@ export const captureCobalion: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 100,
     msg: 'You must first win against powerful adversaries.'
   }, {
-    completed: requirePotw(P.Emboar),
+    completed: simpleRequirePotw(P.Emboar),
     msg: 'Facing this adversary will require a mega fire boar.'
   }, {
-    completed: requirePotw(P.Simisear),
+    completed: simpleRequirePotw(P.Simisear),
     msg: 'Facing this adversary will require a searing simian.'
   }, {
     completed: requireItem('bignugget'),
@@ -1583,10 +1635,10 @@ export const captureTerrakion: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 100,
     msg: 'You must first win against powerful adversaries.'
   }, {
-    completed: requirePotw(P.Samurott),
+    completed: simpleRequirePotw(P.Samurott),
     msg: 'Facing this adversary will require a formidable sea lion.'
   }, {
-    completed: requirePotw(P.Simipour),
+    completed: simpleRequirePotw(P.Simipour),
     msg: 'Facing this adversary will require a pouring simian.'
   }, {
     completed: requireItem('pearlstring'),
@@ -1614,10 +1666,10 @@ export const captureVirizion: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 100,
     msg: 'You must first win against powerful adversaries.'
   }, {
-    completed: requirePotw(P.Serperior),
+    completed: simpleRequirePotw(P.Serperior),
     msg: 'Facing this adversary will require a regal serpent.'
   }, {
-    completed: requirePotw(P.Simisage),
+    completed: simpleRequirePotw(P.Simisage),
     msg: 'Facing this adversary will require a sage simian.'
   }, {
     completed: requireItem('balmmushroom'),
@@ -1642,19 +1694,19 @@ export const captureLandorus: LegendaryQuest = {
     completed: requirePotw([Potw(P.Unfezant, {gender: 'male'}), Potw(P.Unfezant, {gender: 'female'})]),
     msg: 'The male of this bird Pokémon has colorful plumes to attract its counterpart.'
   }, {
-    completed: requirePotw([P.Excadrill, P.Seismitoad, P.Krookodile, P.Stunfisk, P.Golurk]),
+    completed: simpleRequirePotwArr([P.Excadrill, P.Seismitoad, P.Krookodile, P.Stunfisk, P.Golurk]),
     msg: 'It has been said that "The Guardian of the Fields" has a deep connection to the land. Professor Juniper wants you to catch Pokémon tied to the ground.'
   }, {
     completed: requireItem(['tm-Sky Drop', 'tm-Bulldoze']),
     msg: 'Gym Leaders Skyla and Clay may be able to help by sharing their expertise with Pokémon.'
   }, {
-    completed: requirePotw([P.Whimsicott, P.Lilligant]),
+    completed: simpleRequirePotwArr([P.Whimsicott, P.Lilligant]),
     msg: 'Some Pokémon grow stronger when connected to the Sun.'
   }, {
-    completed: requirePotw(P.Eelektross),
+    completed: simpleRequirePotw(P.Eelektross),
     msg: 'Plants get nourishment during strong storms. Some Pokémon grow stronger too.'
   }, {
-    completed: requirePotw([P.Swoobat, P.Leavanny]),
+    completed: simpleRequirePotwArr([P.Swoobat, P.Leavanny]),
     msg: 'Regardless of how, all Pokémon need friendship.'
   }]
 }
@@ -1676,7 +1728,7 @@ export const captureVictini: LegendaryQuest = {
     completed: requirePotw([P.Darmanitan, Potw(P.Darmanitan, {form: 'zen'})]),
     msg: 'A winner needs to have a mix of fiery spirit and moments of zen.'
   }, {
-    completed: requirePotw([P.Archeops, P.Carracosta]),
+    completed: simpleRequirePotwArr([P.Archeops, P.Carracosta]),
     msg: 'Whether in the sea or sky, there have been records of victories since ancient times.'
   }]
 }
@@ -1686,22 +1738,22 @@ export const captureReshiram: LegendaryQuest = {
     completed: requireItem('lightstone'),
     msg: 'There is a dragon hidden in a bright stone.'
   }, {
-    completed: requirePotw(Potw(P.Basculin, {form: 'red_stripe'})),
+    completed: complexRequirePotw(P.Basculin, {form: 'red_stripe'}),
     msg: 'This Pokémon has a red stripe similar to the red accents of the dragon.'
   }, {
-    completed: requirePotw(P.Whimsicott),
+    completed: simpleRequirePotw(P.Whimsicott),
     msg: `This Pokémon's white fluff reminds you of the white sheen of the dragon.`
   }, {
-    completed: requirePotw(P.Gothitelle),
+    completed: simpleRequirePotw(P.Gothitelle),
     msg: `This Pokémon's gothic mood reminds you of the dragon's demeanor.`
   }, {
-    completed: requirePotw(P.Mandibuzz),
+    completed: simpleRequirePotw(P.Mandibuzz),
     msg: `This Pokémon's large bone reminds you of the dragon's hard, white scales.`
   }, {
-    completed: requirePotw(P.Tornadus),
+    completed: simpleRequirePotw(P.Tornadus),
     msg: `This Pokémon blows strong funnels of wind on warm days, much like the dragon.`
   }, {
-    completed: requirePotw(P.Hydreigon),
+    completed: simpleRequirePotw(P.Hydreigon),
     msg: `This Pokemon has three heads, which is a lot. It is smaller than the dragon, but shares similarities too.`
   }, {
     completed: requireItem(['tm-Sludge Wave', 'tm-Steamroller', 'tm-Bulldoze', 'tm-Frost Breath']),
@@ -1714,22 +1766,22 @@ export const captureZekrom: LegendaryQuest = {
     completed: requireItem('darkstone'),
     msg: 'There is a dragon hidden in a dark stone.'
   }, {
-    completed: requirePotw(Potw(P.Basculin, {form: 'blue_stripe'})),
+    completed: complexRequirePotw(P.Basculin, {form: 'blue_stripe'}),
     msg: 'This Pokémon has a blue stripe similar to the blue accents of the dragon.'
   }, {
-    completed: requirePotw(P.Lilligant),
+    completed: simpleRequirePotw(P.Lilligant),
     msg: `This Pokémon's colorful flower constrasts with the black sheen of the dragon.`
   }, {
-    completed: requirePotw(P.Reuniclus),
+    completed: simpleRequirePotw(P.Reuniclus),
     msg: `This Pokémon's amorphus body has large hands much like dragon's own.`
   }, {
-    completed: requirePotw(P.Braviary),
+    completed: simpleRequirePotw(P.Braviary),
     msg: `Few Pokémon can handle flying in the dragon's strong storms, but this one can.`
   }, {
-    completed: requirePotw(P.Thundurus),
+    completed: simpleRequirePotw(P.Thundurus),
     msg: `This Pokémon blows strong gusts of wind, with thunderous power matching the dragon.`
   }, {
-    completed: requirePotw(P.Haxorus),
+    completed: simpleRequirePotw(P.Haxorus),
     msg: `This Pokémon has strong tusks, but not strong enough to penetrate the dragon's black scales.`
   }, {
     completed: requireItem(['tm-Chip Away', 'tm-Electroweb', 'tm-Sky Drop', 'tm-Dual Chop']),
@@ -1739,61 +1791,61 @@ export const captureZekrom: LegendaryQuest = {
 
 export const captureKyurem: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([P.Zekrom, P.Reshiram]),
+    completed: simpleRequirePotwArr([P.Zekrom, P.Reshiram]),
     msg: `There was once a single ultimate dragon but split apart. You will need to first capture a part of that dragon.`
   }, {
-    completed: requirePotw(P.Chandelure),
+    completed: simpleRequirePotw(P.Chandelure),
     msg: 'You meet Shauntal. She has a spooky Chandelure.'
   }, {
-    completed: requirePotw(P.Bisharp),
+    completed: simpleRequirePotw(P.Bisharp),
     msg: 'You meet Grimsley. He has a disciplined Bisharp.'
   }, {
-    completed: requirePotw(P.Gothitelle),
+    completed: simpleRequirePotw(P.Gothitelle),
     msg: 'You meet Caitlin. She has a decisive Gothitelle.'
   }, {
-    completed: requirePotw(P.Mienshao),
+    completed: simpleRequirePotw(P.Mienshao),
     msg: 'You meet Marshal. He has a strong Meinshao.'
   }, {
-    completed: requirePotw(P.Volcarona),
+    completed: simpleRequirePotw(P.Volcarona),
     msg: 'You meet the champion, Alder. He has a Volacrona that emits a brilliant light.'
   }]
 }
 
 export const captureKyuremBlack: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
+    completed: simpleRequirePotwArr([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
     msg: 'Colress is researching Dragon-type Pokémon from the Unova region.'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Zebstrika, P.Emolga, P.Galvantula, P.Eelektross, P.Stunfisk,
       P.Ampharos, P.Electivire, P.Jolteon,
     ]),
     msg: 'Colress thinks there is a connection between Electric-type Pokémon and the ultimate dragon. He will need Electric-type Pokémon from Unova and beyond.'
   }, {
-    completed: requirePotw([P.Kyurem, P.Zekrom]),
+    completed: simpleRequirePotwArr([P.Kyurem, P.Zekrom]),
     msg: 'Colress has a device that can splice the DNA together between two Pokémon.'
   }]
 }
 
 export const captureKyuremWhite: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
+    completed: simpleRequirePotwArr([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
     msg: 'Colress is researching Dragon-type Pokémon from the Unova region.'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Emboar, P.Simisear, P.Darmanitan, P.Chandelure, P.Volcarona, P.Heatmor,
       P.Arcanine, P.Magmortar, P.Flareon, P.Camerupt, P.Ninetales,
     ]),
     msg: 'Colress thinks there is a connection between Fire-type Pokémon and the ultimate dragon. He will need Fire-type Pokémon from Unova and beyond.'
   }, {
-    completed: requirePotw([P.Kyurem, P.Reshiram]),
+    completed: simpleRequirePotwArr([P.Kyurem, P.Reshiram]),
     msg: 'Colress has a device that can splice the DNA together between two Pokémon.'
   }]
 }
 
 export const captureKeldeo: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([P.Cobalion, P.Terrakion, P.Virizion]),
+    completed: simpleRequirePotwArr([P.Cobalion, P.Terrakion, P.Virizion]),
     msg: 'The Swords of Justice will lead you towards their apprentice.'
   }, {
     completed: requireType('Fighting', 100),
@@ -1818,39 +1870,39 @@ export const captureMeloletta: LegendaryQuest = {
     completed: requireItem(['tm-Snore', 'tm-Hyper Voice', 'tr-Grass Whistle', 'tr-Screech']),
     msg: 'You hear a voice in the distance. Can your Pokémon learn ways to call back?'
   }, {
-    completed: requirePotw([P.Jigglypuff, P.Exploud, P.Ludicolo, P.Chatot, P.Seismitoad]),
+    completed: simpleRequirePotwArr([P.Jigglypuff, P.Exploud, P.Ludicolo, P.Chatot, P.Seismitoad]),
     msg: 'Some Pokémon may be better skilled at making noise.'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Emboar, P.Throh, P.Sawk, P.Scrafty, P.Mienshao
     ]),
     msg: 'This may be coming from a Fighting-type Pokémon. What Fighting-type Pokémon in Unova could it be?',
   }, {
-    completed: requirePotw(Potw(P.Jellicent, {gender: 'male'})),
+    completed: complexRequirePotw(P.Jellicent, {gender: 'male'}),
     msg: 'The music creates strong vibrations, attracting the King of the Sea.',
   }, {
     completed: requirePotw([Potw(P.Sawsbuck, {form: 'spring'}), Potw(P.Sawsbuck, {form: 'summer'})]),
     msg: 'The music attracts the attention of a deer Pokémon. Some are blooming flowers while others are fully green.'
   }, {
-    completed: requirePotw(P.Gigalith),
+    completed: simpleRequirePotw(P.Gigalith),
     msg: 'The music is so loud it attracts a large rocky Pokémon.'
   }, {
-    completed: requirePotw(P.Accelgor),
+    completed: simpleRequirePotw(P.Accelgor),
     msg: 'This Pokémon sheds its shell to get there sooner.',
   }, {
-    completed: requirePotw(P.Whirlipede),
+    completed: simpleRequirePotw(P.Whirlipede),
     msg: 'Gym Leader Roxie has a swift Whirlipede.'
   },  {
-    completed: requirePotw(P.Leavanny),
+    completed: simpleRequirePotw(P.Leavanny),
     msg: 'Gym Leader Leavanny has an elegant Leavanny.'
   },  {
-    completed: requirePotw(P.Excadrill),
+    completed: simpleRequirePotw(P.Excadrill),
     msg: 'Gym Leader Clay has a fierce Excadrill.'
   },  {
-    completed: requirePotw(P.Beartic),
+    completed: simpleRequirePotw(P.Beartic),
     msg: 'Gym Leader Brycen has a ferocious Beartic.'
   }, {
-    completed: requirePotw([P.Zekrom, P.Reshiram]),
+    completed: simpleRequirePotwArr([P.Zekrom, P.Reshiram]),
     msg: 'The music, sang from ancient times, depicts two legendary dragons.'
   }, {
     completed: requireItem('reliccrown'),
@@ -1863,39 +1915,41 @@ export const captureGenesect: LegendaryQuest = {
     completed: requireItem(['tm-Water Pulse', 'tm-Dark Pulse', 'tm-Hyper Beam', 'tm-Solar Beam', 'tm-Bubble Beam', 'tm-Charge Beam']),
     msg: 'Team Plasma has been manipulating a Pokémon to use Pulse and Beam moves.'
   }, {
-    completed: requirePotw([P.Omastar, P.Kabutops, P.Aerodactyl, P.Cradily, P.Armaldo, P.Rampardos, P.Bastiodon, P.Archeops, P.Carracosta]),
+    completed: simpleRequirePotwArr([
+      P.Omastar, P.Kabutops, P.Aerodactyl, P.Cradily, P.Armaldo, P.Rampardos, P.Bastiodon, P.Archeops, P.Carracosta
+    ]),
     msg: 'Team Plasma resurrected this Pokémon from an ancient fossil. Catching other fossil Pokémon may help with the research.'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Leavanny, P.Scolipede, P.Crustle, P.Accelgor, P.Galvantula, P.Durant, P.Volcarona,
     ]),
     msg: 'You see a burst of energy which may be coming from a Bug-type Pokémon. What Bug-type Pokémon in Unova could it be?',
   }, {
-    completed: requirePotw(Potw(P.Jellicent, {gender: 'female'})),
+    completed: complexRequirePotw(P.Jellicent, {gender: 'female'}),
     msg: 'This bright energy attracts a Queen of the Sea.',
   }, {
     completed: requirePotw([Potw(P.Sawsbuck, {form: 'autumn'}), Potw(P.Sawsbuck, {form: 'winter'})]),
     msg: 'These bursts spook deer Pokémon. One has red leaves while the other looks ready to head north.'
   }, {
-    completed: requirePotw(P.Conkeldurr),
+    completed: simpleRequirePotw(P.Conkeldurr),
     msg: 'It would be wise to have a Pokémon which could block pulses with concrete.'
   }, {
-    completed: requirePotw(P.Escavalier),
+    completed: simpleRequirePotw(P.Escavalier),
     msg: 'This Pokémon finds a set of armor to defend itself.'
   }, {
-    completed: requirePotw(P.Watchog),
+    completed: simpleRequirePotw(P.Watchog),
     msg: 'Gym Leader Lenora has a patient Watchog.'
   }, {
-    completed: requirePotw(P.Zebstrika),
+    completed: simpleRequirePotw(P.Zebstrika),
     msg: 'Gym Leader Elesa has a brave Zebstrika.'
   }, {
-    completed: requirePotw(P.Swanna),
+    completed: simpleRequirePotw(P.Swanna),
     msg: 'Gym Leader Skyla has a fanciful Swanna.'
   }, {
-    completed: requirePotw(P.Haxorus),
+    completed: simpleRequirePotw(P.Haxorus),
     msg: 'Gym Leader Iris has a razor-sharp Haxorus.'
   }, {
-    completed: requirePotw([P.Zekrom, P.Reshiram]),
+    completed: simpleRequirePotwArr([P.Zekrom, P.Reshiram]),
     msg: 'This ancient Pokémon seems to embody both truth and ideals.'
   }, {
     completed: requireItem(['firegem', 'electricgem', 'watergem', 'icegem']),
@@ -1908,10 +1962,10 @@ export const getRevealGlass: LegendaryQuest = {
     completed: (r) => r.location.forecast === 'Windy',
     msg: 'Go to where the winds blow.'
   }, {
-    completed: requirePotw([P.Thundurus, P.Tornadus, P.Landorus]),
+    completed: simpleRequirePotwArr([P.Thundurus, P.Tornadus, P.Landorus]),
     msg: 'You hear the whispers of the djinn.'
   }, {
-    completed: requirePotw([P.Tranquill, P.Swoobat, P.Sigilyph, P.Archeops, P.Swanna,
+    completed: simpleRequirePotwArr([P.Tranquill, P.Swoobat, P.Sigilyph, P.Archeops, P.Swanna,
       P.Emolga, P.Braviary, P.Mandibuzz]),
     msg: 'Professor Juniper requests you obtain a mastery of Flying-type Pokémon.'
   }, {
@@ -1963,43 +2017,43 @@ export const Xerneas: LegendaryQuest = {
     completed: requireItem('mewtwoitex'),
     msg: 'Did you know there is a waX to Mega Evolve Mewtwo?'
   }, {
-    completed: requirePotw(P.Starmie),
+    completed: simpleRequirePotw(P.Starmie),
     msg: 'Have you seen this Pokémon? It looks like a star!'
   }, {
-    completed: requirePotw(P.Pinsir),
+    completed: simpleRequirePotw(P.Pinsir),
     msg: 'Have you seen this Pokémon? It has large pincers on its head!'
   }, {
-    completed: requirePotw(P.Houndoom),
+    completed: simpleRequirePotw(P.Houndoom),
     msg: 'Have you seen this Pokémon? It has two sinister horns on its hot head!'
   }, {
-    completed: requirePotw(P.Mightyena),
+    completed: simpleRequirePotw(P.Mightyena),
     msg: 'Have you seen this Pokémon? It has a sinister snarl like a laugh!'
   }, {
-    completed: requirePotw(P.Aggron),
+    completed: simpleRequirePotw(P.Aggron),
     msg: 'Have you seen this Pokémon? It has a steely exterior!'
   }, {
-    completed: requirePotw(P.Cradily),
+    completed: simpleRequirePotw(P.Cradily),
     msg: 'Have you seen this Pokémon? It has thick roots embedded in old stone!'
   }, {
-    completed: requirePotw(P.Armaldo),
+    completed: simpleRequirePotw(P.Armaldo),
     msg: 'Have you seen this Pokémon? It has sharp claws embedded in old stone!'
   }, {
-    completed: requirePotw(P.Sawk),
+    completed: simpleRequirePotw(P.Sawk),
     msg: 'Have you seen this Pokémon? It has a strong chop with its blue hands!'
   }, {
-    completed: requirePotw(P.Slurpuff),
+    completed: simpleRequirePotw(P.Slurpuff),
     msg: 'Have you seen this Pokémon? It has a sweet odor like a cupcake!'
   }, {
-    completed: requirePotw(P.Clawitzer),
+    completed: simpleRequirePotw(P.Clawitzer),
     msg: 'Have you seen this Pokémon? It shoots projectiles from its claw!'
   }, {
-    completed: requirePotw(Potw(P.Florges, {form: 'yellow'})),
+    completed: complexRequirePotw(P.Florges, {form: 'yellow'}),
     msg: 'Have you seen this Pokémon? Its bright yellow and smells like a flower!'
   }, {
-    completed: requirePotw(Potw(P.Aegislash, {form: 'shield'})),
+    completed: complexRequirePotw(P.Aegislash, {form: 'shield'}),
     msg: 'Have you seen this Pokémon? It holds a shield!'
   }, {
-    completed: requirePotw(Potw(P.Meowstic, {gender: 'male'})),
+    completed: complexRequirePotw(P.Meowstic, {gender: 'male'}),
     msg: 'Have you seen this Pokémon? It purrs and licks its dark fur!'
   }]
 }
@@ -2012,43 +2066,43 @@ export const Yveltal: LegendaryQuest = {
     completed: requireItem('mewtwoitey'),
     msg: 'Did you know there is a waY to Mega Evolve Mewtwo?'
   }, {
-    completed: requirePotw(P.Cloyster),
+    completed: simpleRequirePotw(P.Cloyster),
     msg: 'Have you seen this Pokémon? It is quite shy, cloistering itself off from strangers!'
   }, {
-    completed: requirePotw(P.Heracross),
+    completed: simpleRequirePotw(P.Heracross),
     msg: 'Have you seen this Pokémon? It has a large horn on its head!'
   }, {
-    completed: requirePotw(P.Manectric),
+    completed: simpleRequirePotw(P.Manectric),
     msg: 'Have you seen this Pokémon? It runs like a bolt of lightning!'
   }, {
-    completed: requirePotw(P.Liepard),
+    completed: simpleRequirePotw(P.Liepard),
     msg: 'Have you seen this Pokémon? It has a sinister snarl like a purr!'
   }, {
-    completed: requirePotw(P.Tyranitar),
+    completed: simpleRequirePotw(P.Tyranitar),
     msg: 'Have you seen this Pokémon? It has a tyrannical look on its face!'
   }, {
-    completed: requirePotw(P.Omastar),
+    completed: simpleRequirePotw(P.Omastar),
     msg: 'Have you seen this Pokémon? It has a helix shape embedded in old stone!'
   }, {
-    completed: requirePotw(P.Kabutops),
+    completed: simpleRequirePotw(P.Kabutops),
     msg: 'Have you seen this Pokémon? It has thick dome head embedded in old stone!'
   }, {
-    completed: requirePotw(P.Throh),
+    completed: simpleRequirePotw(P.Throh),
     msg: 'Have you seen this Pokémon? It has a powerful throw with its red hands!'
   }, {
-    completed: requirePotw(P.Aromatisse),
+    completed: simpleRequirePotw(P.Aromatisse),
     msg: 'Have you seen this Pokémon? It has a pleasant aroma and a beak-like face!'
   }, {
-    completed: requirePotw(P.Dragalge),
+    completed: simpleRequirePotw(P.Dragalge),
     msg: 'Have you seen this Pokémon? It has a long plant-like tail!'
   }, {
-    completed: requirePotw(Potw(P.Florges, {form: 'yellow'})),
+    completed: complexRequirePotw(P.Florges, {form: 'yellow'}),
     msg: 'Have you seen this Pokémon? Its bright yellow and smells like a flower!'
   }, {
-    completed: requirePotw(Potw(P.Aegislash, {form: 'blade'})),
+    completed: complexRequirePotw(P.Aegislash, {form: 'blade'}),
     msg: 'Have you seen this Pokémon? It holds a sword!'
   }, {
-    completed: requirePotw(Potw(P.Meowstic, {gender: 'female'})),
+    completed: complexRequirePotw(P.Meowstic, {gender: 'female'}),
     msg: 'Have you seen this Pokémon? It purrs and licks its light fur!'
   }]
 }
@@ -2063,19 +2117,19 @@ export const ZygardeCell: LegendaryQuest = {
     ]),
     msg: 'Have you seen this Pokémon? As it grows from a seed, it can come in four distinct sizes.'
   }, {
-    completed: requirePotw(P.Pangoro),
+    completed: simpleRequirePotw(P.Pangoro),
     msg: 'Have you seen this Pokémon? It gets darker as it evolves.'
   }, {
-    completed: requirePotw(Potw(P.Florges, {form: 'red'})),
+    completed: complexRequirePotw(P.Florges, {form: 'red'}),
     msg: 'Have you seen this Pokémon? It has a majestic red coloration that smells like a flower!'
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'heart'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'heart'}),
     msg: "This one's haircut looks like a heart."
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'star'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'star'}),
     msg: "This one's haircut makes it look like a star."
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'matron'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'matron'}),
     msg: "This one's haircut is a tad matronly."
   }, {
     completed: requireItem('tm-Infestation'),
@@ -2091,10 +2145,10 @@ export const Diancie: LegendaryQuest = {
     completed: requireItem('soot', 150), // Is this too high?
     msg: 'Before you can collect diamonds, you need to start with ash.',
   }, {
-    completed: requirePotw(P.Carbink),
+    completed: simpleRequirePotw(P.Carbink),
     msg: 'Have you seen this Pokémon? Its bejeweled body has been formed under intense pressure.'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Aromatisse,
       P.Slurpuff,
       P.Barbaracle,
@@ -2102,13 +2156,13 @@ export const Diancie: LegendaryQuest = {
     ]),
     msg: 'There are a number of Fairy and Rock-type Pokémon from the Kalos region.'
   }, {
-    completed: requirePotw(Potw(P.Florges, {form: 'blue'})),
+    completed: complexRequirePotw(P.Florges, {form: 'blue'}),
     msg: 'Have you seen this Pokémon? It has a sky blue coloration that smells like a flower!'
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'diamond'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'diamond'}),
     msg: "This one's haircut reminds you of diamonds."
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'deputante'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'deputante'}),
     msg: "This one's haircut makes it look quite deputable."
   }, {
     completed: requireItem([
@@ -2131,10 +2185,10 @@ export const Diancie: LegendaryQuest = {
 
 export const Hoopa: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(P.Tyrantrum),
+    completed: simpleRequirePotw(P.Tyrantrum),
     msg: 'Have you seen this Pokémon? It once terrorized the prehistoric lands of Kalos.'
   }, {
-    completed: requirePotw(P.Aurorus),
+    completed: simpleRequirePotw(P.Aurorus),
     msg: 'Have you seen this Pokémon? It once brightened the prehistoric lands of Kalos.'
   }, {
     completed: requirePotw([
@@ -2143,13 +2197,13 @@ export const Hoopa: LegendaryQuest = {
     ]),
     msg: 'Did you know that this Pokémon\'s form depends on where it is when it evolves?'
   }, {
-    completed: requirePotw(Potw(P.Florges, {form: 'orange'})),
+    completed: complexRequirePotw(P.Florges, {form: 'orange'}),
     msg: 'Have you seen this Pokémon? It has a warm orange coloration that smells like a flower!'
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'kabuki'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'kabuki'}),
     msg: "This one's haircut reminds you of kabuki."
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'pharaoh'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'pharaoh'}),
     msg: "This one's haircut gives major Egyptian vibes."
   }, {
     completed: requireItem([
@@ -2171,35 +2225,35 @@ export const Hoopa: LegendaryQuest = {
 
 export const PrisonBottle: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(P.Talonflame),
+    completed: simpleRequirePotw(P.Talonflame),
     msg: 'Elite Four member Malva has a terrific Talonflame',
   }, {
-    completed: requirePotw(P.Aegislash),
+    completed: simpleRequirePotw(P.Aegislash),
     msg: 'Elite Four member Wikstrom has an agile Aegislash',
   }, {
-    completed: requirePotw(P.Noivern),
+    completed: simpleRequirePotw(P.Noivern),
     msg: 'Elite Four member Drasna has a nice Noiven',
   }, {
-    completed: requirePotw(P.Barbaracle),
+    completed: simpleRequirePotw(P.Barbaracle),
     msg: 'Elite Four member Siebold has a barbaric Barbaracle',
   }, {
     completed: requireItem('gardevoirite'),
     msg: 'Champion Diantha has a way to mega evolve her Gardevoir',
   }, {
-    completed: requirePotw(P.Dialga),
+    completed: simpleRequirePotw(P.Dialga),
     msg: 'Have you caught a master of time?',
   }, {
-    completed: requirePotw(P.Palkia),
+    completed: simpleRequirePotw(P.Palkia),
     msg: 'Have you caught a master of space?',
   }, {
-    completed: requirePotw(P.Hoopa),
+    completed: simpleRequirePotw(P.Hoopa),
     msg: 'There are ancient myths about a Pokémon that likes to open rings to other dimensions',
   }]
 }
 
 export const Volcanion: LegendaryQuest = {
   hints: [{
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Greninja, P.Barbaracle, P.Dragalge, P.Clawitzer
     ]),
     msg: 'There are many Water-type Pokémon that live near the coasts of Kalos.'
@@ -2210,16 +2264,16 @@ export const Volcanion: LegendaryQuest = {
     ]),
     msg: 'There are many Fire-type Pokémon that live in the warm inlands of Kalos.'
   }, {
-    completed: requirePotw(P.Goodra),
+    completed: simpleRequirePotw(P.Goodra),
     msg: 'Did you know that this Pokémon evolves when exposed to torrential downpours?'
   }, {
-    completed: requirePotw(Potw(P.Florges, {form: 'white'})),
+    completed: complexRequirePotw(P.Florges, {form: 'white'}),
     msg: 'Have you seen this Pokémon? It has an eggshell white coloration that smells like a flower!'
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'dandy'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'dandy'}),
     msg: "This one's haircut isn't spectacular, but it's quite dandy."
   }, {
-    completed: requirePotw(Potw(P.Furfrou, {form: 'lareine'})),
+    completed: complexRequirePotw(P.Furfrou, {form: 'lareine'}),
     msg: "This one's haircut is quite French."
   }, {
     completed: requireItem(MEGA_STONES),
@@ -2247,23 +2301,23 @@ export const TapuX: LegendaryQuest = {
       .length > 0,
     msg: 'Alola is known for having larger-than-normal Totem Pokémon. Catch one.'
   }, {
-    completed: requirePotw(Potw(P.Pikachu, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Pikachu, {form: 'alolan'}),
     msg: 'Catch a Pikachu wearing a tropical hat.'
   }]
 }
 
 export const TapuKoko: LegendaryQuest = {
   hints: [...TapuX.hints, {
-    completed: requirePotw(P.Gumshoos),
+    completed: simpleRequirePotw(P.Gumshoos),
     msg: 'Gumshoos is a common Pokémon of Mele Mele Island.'
   }, {
-    completed: requirePotw(Potw(P.Raticate, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Raticate, {form: 'alolan'}),
     msg: 'Alolan Raticate is a common Pokémon of Mele Mele Island.'
   }, {
-    completed: requirePotw(P.Crabrawler),
+    completed: simpleRequirePotw(P.Crabrawler),
     msg: 'Kahuna Hala has a strong Crabrawler at his side.',
   }, {
-    completed: requirePotw(Potw(P.Oricorio, {form: 'pom_pom'})),
+    completed: complexRequirePotw(P.Oricorio, {form: 'pom_pom'}),
     msg: 'This cheerful yellow bird enjoys dancing.'
   }, {
     completed: requireItem('tm-Power Trip'),
@@ -2273,19 +2327,19 @@ export const TapuKoko: LegendaryQuest = {
 
 export const TapuLele: LegendaryQuest = {
   hints: [...TapuX.hints, {
-    completed: requirePotw(P.Wishiwashi),
+    completed: simpleRequirePotw(P.Wishiwashi),
     msg: 'This Pokémon of Akala Island will often form in large schools.'
   }, {
-    completed: requirePotw(P.Salazzle),
+    completed: simpleRequirePotw(P.Salazzle),
     msg: 'This Pokémon of Akala Island spits corrosive acid.'
   }, {
-    completed: requirePotw(P.Lurantis),
+    completed: simpleRequirePotw(P.Lurantis),
     msg: 'This Pokémon of Akala Island looks like a candy cane, but you should not lick its sharp scythes.'
   }, {
-    completed: requirePotw(Potw(P.Lycanroc, {form: 'midnight'})),
+    completed: complexRequirePotw(P.Lycanroc, {form: 'midnight'}),
     msg: 'Kahuna Olivia has a harsh Lycanroc at her side.',
   }, {
-    completed: requirePotw(Potw(P.Oricorio, {form: 'pau'})),
+    completed: complexRequirePotw(P.Oricorio, {form: 'pau'}),
     msg: 'This relaxed pink bird enjoys dancing.'
   }, {
     completed: requireItem('tm-Liquidation'),
@@ -2300,16 +2354,16 @@ export const TapuLele: LegendaryQuest = {
 }
 export const TapuBulu: LegendaryQuest = {
   hints: [...TapuX.hints, {
-    completed: requirePotw(P.Vikavolt),
+    completed: simpleRequirePotw(P.Vikavolt),
     msg: "This Pokémon of Ula'Ula Island flies past with eletrical power."
   }, {
-    completed: requirePotw(P.Mimikyu),
+    completed: simpleRequirePotw(P.Mimikyu),
     msg: "This Pokémon of Ula'Ula Island has never been seen. It hides under a disguise."
   }, {
-    completed: requirePotw(Potw(P.Persian, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Persian, {form: 'alolan'}),
     msg: 'Kahuna Nanu has a sinister Persian at his side.',
   }, {
-    completed: requirePotw(Potw(P.Oricorio, {form: 'baile'})),
+    completed: complexRequirePotw(P.Oricorio, {form: 'baile'}),
     msg: 'This charismatic red bird enjoys dancing.'
   }, {
     completed: requireItem('tm-Zing Zap'),
@@ -2322,13 +2376,13 @@ export const TapuBulu: LegendaryQuest = {
 
 export const TapuFini: LegendaryQuest = {
   hints: [...TapuX.hints, {
-    completed: requirePotw(P.Kommo_o),
+    completed: simpleRequirePotw(P.Kommo_o),
     msg: 'This Pokémon of Poni Island clangs its scales together to make loud noises.'
   }, {
-    completed: requirePotw(P.Mudsdale),
+    completed: simpleRequirePotw(P.Mudsdale),
     msg: 'Kahuna Hala has an enduring Mudsdale at her side.',
   }, {
-    completed: requirePotw(Potw(P.Oricorio, {form: 'sensu'})),
+    completed: complexRequirePotw(P.Oricorio, {form: 'sensu'}),
     msg: 'This respectful purple bird enjoys dancing.'
   }, {
     completed: requireItem('tm-Dragon Pulse'),
@@ -2338,68 +2392,68 @@ export const TapuFini: LegendaryQuest = {
 
 export const SunFlute: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(Potw(P.Ninetales, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Ninetales, {form: 'alolan'}),
     msg: 'Catch a mystical fox that lives in the snowy mountains.',
   }, {
-    completed: requirePotw(Potw(P.Houndoom)),
+    completed: simpleRequirePotw(P.Houndoom),
     msg: 'Catch a fiery hound.',
   }, {
-    completed: requirePotw(Potw(P.Whimsicott)),
+    completed: simpleRequirePotw(P.Whimsicott),
     msg: 'Catch a cottony Pokémon.',
   }, {
-    completed: requirePotw(Potw(P.Basculin, {form: 'red_stripe'})),
+    completed: complexRequirePotw(P.Basculin, {form: 'red_stripe'}),
     msg: 'Catch a red-ish fish.',
   }, {
-    completed: requirePotw(P.Golurk),
+    completed: simpleRequirePotw(P.Golurk),
     msg: 'Catch a clay golem.',
   }, {
-    completed: requirePotw(P.Braviary),
+    completed: simpleRequirePotw(P.Braviary),
     msg: 'Catch an eagle.',
   }, {
-    completed: requirePotw(P.Clawitzer),
+    completed: simpleRequirePotw(P.Clawitzer),
     msg: 'Catch a lobster.',
   }, {
-    completed: requirePotw(P.Turtonator),
+    completed: simpleRequirePotw(P.Turtonator),
     msg: 'Catch a draconic tortoise.',
   }, {
-    completed: requirePotw(P.Passimian),
+    completed: simpleRequirePotw(P.Passimian),
     msg: 'Catch a rugby monkey.',
   }, {
-    completed: requirePotw(Potw(P.Lycanroc, {form: 'midday'})),
+    completed: complexRequirePotw(P.Lycanroc, {form: 'midday'}),
     msg: 'Catch a sunny rock dog.',
   }]
 }
 
 export const MoonFlute: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(Potw(P.Sandslash, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Sandslash, {form: 'alolan'}),
     msg: 'Catch a sharp shrew that lives in the snowy mountains.',
   }, {
-    completed: requirePotw(Potw(P.Manectric)),
+    completed: simpleRequirePotw(P.Manectric),
     msg: 'Catch a thundrous hound.',
   }, {
-    completed: requirePotw(Potw(P.Lilligant)),
+    completed: simpleRequirePotw(P.Lilligant),
     msg: 'Catch a lily Pokémon.',
   }, {
-    completed: requirePotw(Potw(P.Basculin, {form: 'blue_stripe'})),
+    completed: complexRequirePotw(P.Basculin, {form: 'blue_stripe'}),
     msg: 'Catch a blue-ish fish.',
   }, {
-    completed: requirePotw(P.Claydol),
+    completed: simpleRequirePotw(P.Claydol),
     msg: 'Catch a clay doll.',
   }, {
-    completed: requirePotw(P.Mandibuzz),
+    completed: simpleRequirePotw(P.Mandibuzz),
     msg: 'Catch a vulture.',
   }, {
-    completed: requirePotw(P.Dragalge),
+    completed: simpleRequirePotw(P.Dragalge),
     msg: 'Catch a sea dragon.',
   }, {
-    completed: requirePotw(P.Drampa),
+    completed: simpleRequirePotw(P.Drampa),
     msg: 'Catch a draconic grandpa.',
   }, {
-    completed: requirePotw(P.Oranguru),
+    completed: simpleRequirePotw(P.Oranguru),
     msg: 'Catch a meditative orangutan.',
   }, {
-    completed: requirePotw(Potw(P.Lycanroc, {form: 'midnight'})),
+    completed: complexRequirePotw(P.Lycanroc, {form: 'midnight'}),
     msg: 'Catch a lunar rock dog.',
   }]
 }
@@ -2409,7 +2463,7 @@ export const TypeNull: LegendaryQuest = {
     completed: requireItem([...MEMORIES]),
     msg: 'You first must seek out discs that contain data on Pokémon types.',
   }, {
-    completed: requirePotw([P.Crobat, P.Zoroark, P.Lucario]),
+    completed: simpleRequirePotwArr([P.Crobat, P.Zoroark, P.Lucario]),
     msg: 'There is a Pokémon trainer named Gladion who holds a rare Pokémon.'
   }, {
     completed: (r) => r.battleStadiumRecord[1] >= 200,
@@ -2425,26 +2479,26 @@ export const Necrozma: LegendaryQuest = {
     completed: requireItem([...Z_CRYSTALS]),
     msg: 'There are Z-Crystals for every type.'
   }, {
-    completed: requirePotw(P.Crabominable),
+    completed: simpleRequirePotw(P.Crabominable),
     msg: 'Elite Four member Hala has a muscular Crabominable'
   }, {
-    completed: requirePotw(Potw(P.Golem, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Golem, {form: 'alolan'}),
     msg: 'Elite Four member Olivia has an electrifying Golem.'
   }, {
-    completed: requirePotw(P.Palossand),
+    completed: simpleRequirePotw(P.Palossand),
     msg: 'Elite Four member Acerola has a Pokémon that might get stuck in your shoes.'
   }, {
-    completed: requirePotw(P.Toucannon),
-    msg: 'Elite Four member Kahili has a Pokémon with a long beak.',
+    completed: simpleRequirePotw(P.Toucannon),
+    msg: 'Elite Four member Kahili has a Pokémon with a long colorful beak.',
   }]
 }
 
 export const NecrozmaUltra: LegendaryQuest = {
   hints: [{
-    completed: requirePotw(Potw(P.Lycanroc, {form: 'dusk'})),
+    completed: complexRequirePotw(P.Lycanroc, {form: 'dusk'}),
     msg: 'Lycanroc has a distinct form only available one hour a day.'
   }, {
-    completed: requirePotw(P.Naganadel),
+    completed: simpleRequirePotw(P.Naganadel),
     msg: 'This Ultra Beast has a toxic stinger.'
   }, {
     completed: requireItem(['zkommonium', 'zlunalium', 'zlycanium', 'zmimikium', 'zsolganium']),
@@ -2521,7 +2575,7 @@ export const MagearnaPokeball: LegendaryQuest = {
     },
     msg: 'Some Pokémon have distinct forms. Try finding more of them.'
   }, {
-    completed: requirePotw(P.Magearna),
+    completed: simpleRequirePotw(P.Magearna),
     msg: 'Have you ever encountered the mechanical Pokémon, Magearna?'
   }]
 }
@@ -2539,7 +2593,7 @@ export const Zeraora: LegendaryQuest = {
     ]),
     msg: 'There are many Electric-type Pokémon that call Alola their home.'
   }, {
-    completed: requirePotw([
+    completed: simpleRequirePotwArr([
       P.Nihilego, P.Stakataka, P.Blacephalon, P.Buzzwole, P.Pheromosa,
       P.Xurkitree, P.Celesteela, P.Kartana, P.Guzzlord,
     ]),
@@ -2563,7 +2617,7 @@ export const NSolarizer: LegendaryQuest = {
     completed: requireItem(['dnasplicerblack', 'dnasplicerwhite', 'colressmchn']),
     msg: 'Have you encountered the scientist Colress in the past?'
   }, {
-    completed: requirePotw([P.Solgaleo, P.Necrozma]),
+    completed: simpleRequirePotwArr([P.Solgaleo, P.Necrozma]),
     msg: 'Have you encountered the legendary Pokémon of Alola?'
   }, {
     completed: requireItem('zultranecrozium'),
@@ -2576,7 +2630,7 @@ export const NLunarizer: LegendaryQuest = {
     completed: requireItem(['dnasplicerblack', 'dnasplicerwhite', 'colressmchn']),
     msg: 'Have you encountered the scientist Colress in the past?'
   }, {
-    completed: requirePotw([P.Lunala, P.Necrozma]),
+    completed: simpleRequirePotwArr([P.Lunala, P.Necrozma]),
     msg: 'Have you encountered the legendary Pokémon of Alola?'
   }, {
     completed: requireItem('zultranecrozium'),
@@ -2596,56 +2650,56 @@ export const UltraBeast: LegendaryQuest = {
 
 export const Nihilego: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(Potw(P.Grimer, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Grimer, {form: 'alolan'}),
     msg: 'Catch a shimmering oil Pokémon.'
   }]
 }
 
 export const Buzzwole: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(Potw(P.Sandshrew, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Sandshrew, {form: 'alolan'}),
     msg: 'Catch a snowy shrew Pokémon.'
   }]
 }
 
 export const Pheramosa: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(Potw(P.Vulpix, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Vulpix, {form: 'alolan'}),
     msg: 'Catch a snowy fox Pokémon.'
   }]
 }
 
 export const Xurkitree: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(Potw(P.Raichu, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Raichu, {form: 'alolan'}),
     msg: 'Catch a surging surfer Pokémon.'
   }]
 }
 
 export const Celesteela: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(Potw(P.Exeggutor, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Exeggutor, {form: 'alolan'}),
     msg: 'Catch a tall tree Pokémon.'
   }]
 }
 
 export const Kartana: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(Potw(P.Marowak, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Marowak, {form: 'alolan'}),
     msg: 'Catch a fire juggling Pokémon.'
   }]
 }
 
 export const Guzzlord: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(Potw(P.Golem, {form: 'alolan'})),
+    completed: complexRequirePotw(P.Golem, {form: 'alolan'}),
     msg: 'Catch a ferrous electromagnetic Pokémon.'
   }]
 }
 
 export const Stakataka: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(P.Solgaleo),
+    completed: simpleRequirePotw(P.Solgaleo),
     msg: 'Catch a sun-chasing Pokémon.'
   }, {
     completed: requireItem('zsolganium'),
@@ -2655,7 +2709,7 @@ export const Stakataka: LegendaryQuest = {
 
 export const Blacephalon: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: requirePotw(P.Solgaleo),
+    completed: simpleRequirePotw(P.Solgaleo),
     msg: 'Catch a moon-flying Pokémon.'
   }, {
     completed: requireItem('zlunalium'),

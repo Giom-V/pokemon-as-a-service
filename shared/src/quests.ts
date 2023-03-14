@@ -892,7 +892,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_SM,
   hint: ['This Pokémon reminds you of the moon.'],
   item: 'moonflute',
-}, /*{
+}, {
   docId: L.NECROZMA,
   quest: L.Necrozma,
   badge: 'necrozma',
@@ -902,6 +902,15 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   encounter: P.Necrozma,
   recyclable: true,
 }, {
+  docId: L.MAGEARNA,
+  quest: L.Magearna,
+  badge: 'magearna',
+  title: 'The Artificial Pokémon',
+  gate: CATCH_CHARM_SM,
+  hint: ['What is the source of that mysterious ticking noise?'],
+  encounter: P.Magearna,
+  recyclable: true,
+},/*{
   docId: L.NECROZMA_Z,
   quest: L.NecrozmaUltra,
   badge: 'necrozmaz',
@@ -1075,13 +1084,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 1 && // February (1)
-    legendaryDate.getUTCDate() <= 8 // February 8th
+  return legendaryDate.getUTCMonth() === 2 && // March (2)
+    legendaryDate.getUTCDate() <= 15 // March 15th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyShaymin',
   badge: 'potw-492-shiny',
   boss: Potw(P.Shaymin, {shiny: true, var: 1}),

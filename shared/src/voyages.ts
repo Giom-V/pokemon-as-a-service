@@ -1,7 +1,7 @@
 import { assert } from '@fleker/gents'
 import { Potw } from "./badge2";
 import { Badge } from "./badge3";
-import { CATCH_CHARM_SM, LegendaryQuest, requireItem, requireMove, requirePotw } from "./legendary-quests";
+import { CATCH_CHARM_SM, LegendaryQuest, requireItem, requireMove, simpleRequirePotw, simpleRequirePotwArr } from "./legendary-quests";
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonId, Type } from "./pokemon/types";
@@ -178,7 +178,7 @@ export const Voyages = {
         completed: requireMove('Surf', 1),
         msg: 'Have a Pokémon who can swim across the water.'
       }, {
-        completed: requirePotw(P.Kyogre),
+        completed: simpleRequirePotw(P.Kyogre),
         msg: 'Catch a Pokémon who is the beast of the sea.'
       }]
     }
@@ -230,7 +230,7 @@ export const Voyages = {
         completed: requireMove('Fire Blast', 1),
         msg: 'Have a Pokémon who can exhale fire.'
       }, {
-        completed: requirePotw(P.Groudon),
+        completed: simpleRequirePotw(P.Groudon),
         msg: 'Catch a Pokémon who is the beast of the land.'
       }]
     }
@@ -282,7 +282,7 @@ export const Voyages = {
         completed: requireMove('Rock Climb', 1),
         msg: 'Have a Pokémon who can scale cliffsides.'
       }, {
-        completed: requirePotw(P.Heatran),
+        completed: simpleRequirePotw(P.Heatran),
         msg: 'Catch a Pokémon who is the beast of volcanos.'
       }]
     }
@@ -334,7 +334,7 @@ export const Voyages = {
         completed: requireMove('Dig', 1),
         msg: 'Have a Pokémon who create holes underground.'
       }, {
-        completed: requirePotw(P.Regigigas),
+        completed: simpleRequirePotw(P.Regigigas),
         msg: 'Catch a Pokémon who is the titan of titans.'
       }]
     }
@@ -386,7 +386,7 @@ export const Voyages = {
         completed: requireMove('Strength', 1),
         msg: 'Have a Pokémon who can push boulders.'
       }, {
-        completed: requirePotw(P.Registeel),
+        completed: simpleRequirePotw(P.Registeel),
         msg: 'Catch a Pokémon who is the titan of steel.'
       }]
     }
@@ -438,7 +438,7 @@ export const Voyages = {
         completed: requireMove('Strength', 1),
         msg: 'Have a Pokémon who can push illuminate darkness.'
       }, {
-        completed: requirePotw(P.Regirock),
+        completed: simpleRequirePotw(P.Regirock),
         msg: 'Catch a Pokémon who is the titan of stone.'
       }]
     }
@@ -490,7 +490,7 @@ export const Voyages = {
         completed: requireMove('Whirlpool', 1),
         msg: 'Have a Pokémon who can navigate through whirlpools.'
       }, {
-        completed: requirePotw([P.Latias, P.Latios]),
+        completed: simpleRequirePotwArr([P.Latias, P.Latios]),
         msg: 'Catch the Eon Pokémon.'
       }]
     }
@@ -542,7 +542,7 @@ export const Voyages = {
         completed: requireMove('Waterfall', 1),
         msg: 'Have a Pokémon who can ascend waterfalls.'
       }, {
-        completed: requirePotw(P.Regice),
+        completed: simpleRequirePotw(P.Regice),
         msg: 'Catch a Pokémon who is the titan of ice.'
       }]
     }
@@ -594,7 +594,7 @@ export const Voyages = {
         completed: requireMove('Dive', 1),
         msg: 'Have a Pokémon who can descend into watery depths.'
       }, {
-        completed: requirePotw(P.Lugia),
+        completed: simpleRequirePotw(P.Lugia),
         msg: 'Catch a Pokémon who is the mediator of birds.'
       }]
     }
@@ -646,7 +646,7 @@ export const Voyages = {
         completed: requireMove('Defog', 1),
         msg: 'Have a Pokémon who can dispel Fog.'
       }, {
-        completed: requirePotw(P.Cresselia),
+        completed: simpleRequirePotw(P.Cresselia),
         msg: 'Catch a Pokémon who is the crescent personified.'
       }]
     }
@@ -698,7 +698,7 @@ export const Voyages = {
         completed: requireMove('Fly', 1),
         msg: 'Have a Pokémon who can soar skies.',
       }, {
-        completed: requirePotw(P.Ho_Oh),
+        completed: simpleRequirePotw(P.Ho_Oh),
         msg: 'Catch a Pokémon who is the rising phoenix.'
       }]
     }
@@ -750,7 +750,7 @@ export const Voyages = {
         completed: requireMove('Cut', 1),
         msg: 'Have a Pokémon who can fell trees.'
       }, {
-        completed: requirePotw([P.Raikou, P.Entei, P.Suicune]),
+        completed: simpleRequirePotwArr([P.Raikou, P.Entei, P.Suicune]),
         msg: 'Catch Pokémon who are beastly resurrections.'
       }]
     }
@@ -796,7 +796,7 @@ export const Voyages = {
     ],
     unlocked: {
       hints: [{
-        completed: requirePotw([P.Rowlet, P.Litten, P.Popplio]),
+        completed: simpleRequirePotwArr([P.Rowlet, P.Litten, P.Popplio]),
         msg: 'Are you familiar with the starter Pokémon of Alola?'
       }, {
         completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SM),
