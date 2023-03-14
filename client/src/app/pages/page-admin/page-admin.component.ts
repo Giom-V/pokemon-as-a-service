@@ -16,7 +16,10 @@ export class PageAdminComponent implements OnInit {
   }
 
   get timingArray() {
-    if (this.timingMap) return Object.entries(this.timingMap)
+    if (this.timingMap) {
+      return Object.entries(this.timingMap)
+        .map(([a, b]) => [a, new Date(b as number).toString()])
+    }
     return []
   }
 
