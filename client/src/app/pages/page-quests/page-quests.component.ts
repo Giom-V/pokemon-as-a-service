@@ -36,19 +36,10 @@ export class PageQuestsComponent implements OnInit, OnDestroy {
   globalQuests: Q.GlobalQuest[] = Q.GLOBAL_QUESTS
   onepAchievements: Q.Medal[] = Q.ONEP_ACHIEVEMENTS
   communityAchievements: Q.Medal[] = Q.COMMUNITY_ACHIEVEMENTS
-  researchCompleted: number = -1
-  research: [string, number][] = []
   novelLocation?: NovelLocation
   /** Locale-Formatted number */
-  globalQuestDonations: string = '-1'
-  exec = {
-    researchGet: false
-  }
-  firebaseListener: any
-
-  get researchLevel() {
-    return Math.ceil(this.researchCompleted/30)
-  }
+  globalQuestDonations: string = '-1';
+  firebaseListener: any;
 
   constructor(
     private firebase: FirebaseService,
@@ -71,12 +62,6 @@ export class PageQuestsComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadDowsingItems()
-    this.firebaseListener = this.firebase.subscribeUser(user => {
-      if (user) {
-        this.research = ObjectEntries(user.researchCurrent) as [string, number][]
-        this.researchCompleted = user.researchCompleted
-      }
-    })
     this.fetchNovelLocation()
     this.fetchGlobalQuestDonations()
   }
@@ -98,21 +83,6 @@ export class PageQuestsComponent implements OnInit, OnDestroy {
       key: item.keyItem
     }))
     this.missingDowsing = res.data.totalItemsCount - res.data.data.length
-  }
-
-  async researchGet() {
-    this.exec.researchGet = true
-    window.requestAnimationFrame(async () => {
-      try {
-        await this.firebase.exec<F.ResearchGet.Req, F.ResearchGet.Res>('research_get')
-        this.snackbar.open('Here are five tasks. Thanks for helping!', '',
-          {duration: 3000})
-      } catch (e: any) {
-        this.snackbar.open(e.message, '', {duration: 5000})
-      } finally {
-        this.exec.researchGet = false
-      }
-    })
   }
 
   async fetchNovelLocation() {

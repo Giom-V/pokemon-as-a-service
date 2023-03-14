@@ -85,7 +85,8 @@ import { GtsTradeComponent } from './ui/gts-trade/gts-trade.component';
 import { FriendSafariComponent } from './ui/friendsafari/friendsafari.component';
 import { TradeCardComponent } from './ui/trade-card/trade-card.component';
 import { RaidCardComponent } from './ui/raid-card/raid-card.component';
-import { PageAdminComponent } from './pages/page-admin/page-admin.component'
+import { PageAdminComponent } from './pages/page-admin/page-admin.component';
+import { PageResearchComponent } from './pages/page-research/page-research.component'
 
 @NgModule({
   declarations: [
@@ -151,6 +152,7 @@ import { PageAdminComponent } from './pages/page-admin/page-admin.component'
     TradeCardComponent,
     RaidCardComponent,
     PageAdminComponent,
+    PageResearchComponent,
   ],
   imports: [
     BrowserModule,

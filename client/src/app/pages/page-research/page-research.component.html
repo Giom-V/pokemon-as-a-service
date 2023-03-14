@@ -1,0 +1,19 @@
+<mat-card>
+  <h2>Research Tasks</h2>
+  <p>
+    Complete a rotating set of tasks for Professor Birch.
+    You have completed <strong>{{researchCompleted}}</strong> tasks so far.
+  </p>
+  <p>
+    <strong>Research Level {{researchLevel}}</strong>
+    <mat-progress-spinner color="primary" [diameter]="18" mode="determinate" [value]="researchProgress" title="You are getting closer to the next level">
+    </mat-progress-spinner>
+  </p>
+  <button mat-button *ngIf="research.length === 0" (click)="researchGet()" [disabled]="exec.researchGet">
+    Get Research
+  </button>
+  <div>
+    <research-task *ngFor="let task of research"
+      id="{{task[0]}}" [count]="task[1]"></research-task>
+  </div>
+</mat-card>
