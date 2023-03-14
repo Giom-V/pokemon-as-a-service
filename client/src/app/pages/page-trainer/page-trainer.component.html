@@ -243,7 +243,7 @@
         You even won an Assault Vest after one match. Do you remember how
         close that battle was?
       </p>
-      <sprite-pokemon *ngIf="yir?.rb" badge="{{yir.rb.sprite}}"></sprite-pokemon>
+      <sprite-pokemon *ngIf="yir?.rb" badge="{{yir?.rb?.sprite}}"></sprite-pokemon>
       <br>
       <p *ngIf="yir?.raidWins > 0">
         You really seem to love raids.
@@ -251,7 +251,7 @@
         this year, you have been victorious!
       </p>
       <p *ngIf="yir?.rb">
-        Remember when you battled against that {{yir.rb.label}}?
+        Remember when you battled against that {{yir?.rb?.label}}?
         You and a bunch of friends had to work together. That was awesome.
       </p>
       <p>
@@ -265,13 +265,13 @@
     <mat-step>
       <b>Eggs</b>
       <br>
-      <img src="{{yir.egg}}">
+      <img src="{{yir?.egg}}">
       <p *ngIf="yir?.eggsLaid">
-        You have gone to the Day Care a lot this year. {{this.user.eggsLaid - yir.eggsLaid}} eggs
+        You have gone to the Day Care a lot this year. {{this.user.eggsLaid - yir?.eggsLaid}} eggs
         were laid in 2022.
       </p>
-      <sprite-item item="ovalcharm" *ngIf="yir.ovalcharm"></sprite-item>
-      <p *ngIf="yir.ovalcharm">
+      <sprite-item item="ovalcharm" *ngIf="yir?.ovalcharm"></sprite-item>
+      <p *ngIf="yir?.ovalcharm">
         It probably helps that you have the Oval Charm.
       </p>
       <p>
@@ -357,7 +357,7 @@
         Incredible job this year, you've caught
         {{yir?.pkmnCaught - yir?.currentBadgesLength}} Pokémon,
         not including those stored in Bank. That includes catching
-        {{yir?.pkmnTop.label}} in {{yir?.pkmnTop.location}}.
+        {{yir?.pkmnTop?.label}} in {{yir?.pkmnTop?.location}}.
       </p>
       <p *ngIf="this.user.formChangeCount">
         They didn't just sit in a box somewhere. You have been active.

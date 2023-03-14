@@ -129,9 +129,16 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
 
   async updateSetting(key: string) {
     window.requestAnimationFrame(async () => {
+      const path = key.split('.')
+      let keyValue = this.settings
+      for (const p of path) {
+        if (keyValue[p]) {
+          keyValue = keyValue[p]
+        }
+      }
       try {
         await this.firebase.exec<F.Settings.Req, F.Settings.Res>('settings', {
-          [key]: this.settings![key] ?? false
+          [key]: (keyValue as unknown as boolean|string) ?? false
         })
         this.snackbar.open('Your setting was updated', '', {
           duration: 3000,
