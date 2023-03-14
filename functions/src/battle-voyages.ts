@@ -96,16 +96,23 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
 })
 
 export const violatesSpeciesClause = (voyage: Doc, userId: string, pkmn: PokemonId) => {
-  const sprite = new Badge(pkmn).toSprite()
+  const suggested = new Badge(pkmn)
   const players = voyage.players
   if (!players) return false
-  for (const [uid, player] of Object.entries(players)) {
-    const inBattleSprite = new Badge(player.species).toSprite()
-    if (inBattleSprite === sprite && userId !== uid) {
-      return true
+  const idMap = {}
+  for (const [_, player] of Object.entries(players)) {
+    const badge = player.species.startsWith('potw-') ? Badge.fromLegacy(player.species) : new Badge(player.species)
+    if (idMap[badge.id] >= 2) {
+      return false
+    }
+    if (idMap[badge.id]) {
+      idMap[badge.id]++
+    }
+    if (!idMap[badge.id]) {
+      idMap[badge.id] = 1
     }
   }
-  return false
+  return idMap[suggested.id] <= 1
 }
 
 /**
@@ -592,6 +599,10 @@ export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').on
       })
     }
   }
+
+  await db.collection('admin').doc('cron').update({
+    voyageCompletionCron: Date.now()
+  })
 })
 
 /**

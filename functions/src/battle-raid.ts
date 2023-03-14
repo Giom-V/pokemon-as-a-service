@@ -137,7 +137,7 @@ export const raid_create = functions.https.onCall(async (data, context) => {
       [host]: {
         ldap: hostData.ldap,
         ready: false,
-        species: Badge.fromLegacy(filterBadges[0]),
+        species: Badge.fromLegacy(filterBadges[0]).toString(),
       }
     },
     playerList: [host],
@@ -451,6 +451,7 @@ export const raid_select = functions.https.onCall(async (data, context) => {
       // Pass precondition check or throw
       try {
         const res = await raidSelectPreconditionCheck(raid, user, userId, species, item)
+        console.log('3', species, res.state)
         if (res.state === 'LEAVE') {
           // Leave room
           delete raid.players![userId]
@@ -521,7 +522,12 @@ export const raid_select = functions.https.onCall(async (data, context) => {
           // Join the room!
           console.log('5', species)
 
-          const speciesToJoin = new Badge(res.speciesToJoin).toString()
+          const speciesToJoin = (() => {
+            if (res.speciesToJoin!.startsWith('potw-')) {
+              return Badge.fromLegacy(res.speciesToJoin!).toString()
+            }
+            return new Badge(res.speciesToJoin).toString()
+          })()
           if (item) {
             /*if (ITEMS[item].category === 'megastone') {
               raid.players![userId] = {
@@ -984,6 +990,9 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
 
   const prizesMap = {}
   const claimUsers: string[] = []
+  if (mandateClaim) {
+    playerIds.forEach(p => claimUsers.push(p))
+  }
   console.log(`${raidId} - Raid result: ${result.result}`)
   if (result.result === 1) {
     // Award Prizes
@@ -1093,7 +1102,7 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition',
         'Prize already allocated')
     }
-    const prizesToAllocate = prizes![userId].slice(1) as ItemId[]
+    const prizesToAllocate = prizes![userId].filter(p => !p.includes('Prize allocation failed'))
 
     const userRef = await transaction.get(db.collection('users').doc(userId))
     if (!userRef.exists) return Promise.resolve()
@@ -1102,8 +1111,12 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     let {raidRecord} = user
     // Get prizes
     prizesToAllocate.forEach(prize => {
-      const item: ItemId = prize as ItemId
-      awardItem(user, item)
+      if (ITEMS[prize]) {
+        const item: ItemId = prize as ItemId
+        awardItem(user, item)
+      } else {
+        console.error(`Trying to give user ${userId} bad item ${prize}`)
+      }
     })
     if (raidRecord) {
       raidRecord[1]++
@@ -1206,6 +1219,20 @@ export const raid_list = functions.https.onCall(async (data, context) => {
     .limit(20)
     .get()
   toClaimDocs.docs.forEach(doc => {
+    const {boss, rating} = doc.data() as DbRaid
+    raids[doc.id] = {
+      id: doc.id,
+      boss,
+      rating,
+      reason: 'Claim prize'
+    }
+  })
+  // See b/273274962
+  const toClaim2Docs = await db.collection('raids')
+    .where(`prizes.${userId}`, 'array-contains', 'Prize allocation failed: Manual claim')
+    .limit(20)
+    .get()
+  toClaim2Docs.docs.forEach(doc => {
     const {boss, rating} = doc.data() as DbRaid
     raids[doc.id] = {
       id: doc.id,
@@ -1420,6 +1447,50 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     }
   }
 
+  // Next cleanup public raids
+  const publicRaids = await db.collection('raids').doc('_public').get()
+  const {list} = publicRaids.data() as {list: any[]}
+  const staleRaids: string[] = []
+  const listedRaids = list.map(raid => db.collection('raids').doc(raid.id).get())
+  const raidDocs = await Promise.all(listedRaids)
+  raidDocs.forEach(raidDoc => {
+    if (!raidDoc.data()) {
+      staleRaids.push(raidDoc!.id)
+      return // Broken raid
+    }
+    const {timestamp, state, rating} = raidDoc.data() as DbRaid
+    const timestampStamp = timestamp as FirebaseFirestore.Timestamp
+    const expiryTime = raidBattleSettings[rating].expires
+    if (timestampStamp.toMillis) {
+      if (timestampStamp.toMillis() < Date.now() - expiryTime) {
+        staleRaids.push(raidDoc.id)
+      }
+    } else {
+      console.error(`Unknown timestamp for ${raidDoc.id}`)
+    }
+    if (state === COMPLETED || state === EXPIRED) {
+      staleRaids.push(raidDoc.id)
+    }
+  })
+
+  try {
+    await db.runTransaction(async transaction => {
+      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+      const {list} = publicDoc.data() as {list: any[]}
+      for (const raidId of staleRaids) {
+        // Iterate through all the invalid raids and prune them
+        const listIndex = list.findIndex(value => value.id === raidId)
+        if (listIndex > -1) {
+          list.splice(listIndex, 1)
+        }
+      }
+      // Update our public list
+      await transaction.update(publicDoc.ref, {list})
+    })
+  } catch (e) {
+    console.error('cannot prune public raid list', e)
+  }
+
   // Run through all almost raids, reminder
   const nearExpiredRaids = await db.collection('raids')
     .where('timestamp', '<', new Date(Date.now() - NEAR_EXPIRY_TIME))
@@ -1500,48 +1571,6 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     })
   }
 
-  const publicRaids = await db.collection('raids').doc('_public').get()
-  const {list} = publicRaids.data() as {list: any[]}
-  const staleRaids: string[] = []
-  const listedRaids = list.map(raid => db.collection('raids').doc(raid.id).get())
-  const raidDocs = await Promise.all(listedRaids)
-  raidDocs.forEach(raidDoc => {
-    if (!raidDoc.data()) {
-      staleRaids.push(raidDoc!.id)
-      return // Broken raid
-    }
-    const {timestamp, state, rating} = raidDoc.data() as DbRaid
-    const timestampStamp = timestamp as FirebaseFirestore.Timestamp
-    const expiryTime = raidBattleSettings[rating].expires
-    if (timestampStamp.toMillis) {
-      if (timestampStamp.toMillis() < Date.now() - expiryTime) {
-        staleRaids.push(raidDoc.id)
-      }
-    } else {
-      console.error(`Unknown timestamp for ${raidDoc.id}`)
-    }
-    if (state === COMPLETED || state === EXPIRED) {
-      staleRaids.push(raidDoc.id)
-    }
-  })
-
-  try {
-    await db.runTransaction(async transaction => {
-      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-      const {list} = publicDoc.data() as {list: any[]}
-      for (const raidId of staleRaids) {
-        // Iterate through all the invalid raids and prune them
-        const listIndex = list.findIndex(value => value.id === raidId)
-        if (listIndex > -1) {
-          list.splice(listIndex, 1)
-        }
-      }
-      // Update our public list
-      await transaction.update(publicDoc.ref, {list})
-    })
-  } catch (e) {
-    console.error('cannot prune public raid list', e)
-  }
   await db.collection('admin').doc('cron').update({
     raidPublicRemove: Date.now()
   })

@@ -792,16 +792,23 @@ export const raidBattleSettings: RaidBattleSetting[] = [
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: PokemonId) => {
-  const sprite = new Badge(pkmn).toSprite()
+  const suggested = new Badge(pkmn)
   const players = raid.players
   if (!players) return false
-  for (const [uid, player] of Object.entries(players)) {
-    const inBattleSprite = Badge.fromLegacy(player.species).toSprite()
-    if (inBattleSprite === sprite && userId !== uid) {
-      return true
+  const idMap = {}
+  for (const [_, player] of Object.entries(players)) {
+    const badge = player.species.startsWith('potw-') ? Badge.fromLegacy(player.species) : new Badge(player.species)
+    if (idMap[badge.id] >= 2) {
+      return false
+    }
+    if (idMap[badge.id]) {
+      idMap[badge.id]++
+    }
+    if (!idMap[badge.id]) {
+      idMap[badge.id] = 1
     }
   }
-  return false
+  return idMap[suggested.id] <= 1
 }
 
 /**
