@@ -103,6 +103,12 @@ img.animate {
   /* animation: jump 0.4s 1 linear; */
 }
 
+span.sparkle {
+  top: -20px;
+  transform: translateX(-8px) translateY(-20px);
+  position: relative;
+}
+
 img.animate.shiny ~ span.sparkle.c {
   display: inline-block;
   animation: sparkle 1.6s 1 linear;
@@ -153,69 +159,69 @@ span.gone {
 
 @keyframes sparkle {
   0% {
-    transform: translateX(-8px) translateY(-0px);
+    transform: translateX(-8px) translateY(-20px);
     opacity: 1;
     font-size: 10pt;
   }
   50% {
-    transform: translateX(-8px) translateY(-30px);
+    transform: translateX(-8px) translateY(-40px);
     opacity: 1;
     font-size: 16pt;
   }
   99% {
-    transform: translateX(-8px) translateY(-20px);
+    transform: translateX(-8px) translateY(-30px);
     opacity: 0;
     font-size: 16pt;
   }
   100% {
     opacity: 0;
-    transform: translateX(-8px) translateY(0px);
+    transform: translateX(-8px) translateY(-20px);
     font-size: 1pt;
   }
 }
 
 @keyframes sparklel {
   0% {
-    transform: translateX(0px) translateY(-0px);
+    transform: translateX(0px) translateY(-20px);
     opacity: 1;
     font-size: 10pt;
   }
   50% {
-    transform: translateX(-8px) translateY(-20px);
+    transform: translateX(-8px) translateY(-40px);
     opacity: 1;
     font-size: 10pt;
   }
   99% {
-    transform: translateX(-20px) translateY(-10px);
+    transform: translateX(-20px) translateY(-30px);
     opacity: 0;
     font-size: 10pt;
   }
   100% {
     opacity: 0;
-    transform: translateX(0px) translateY(0px);
+    transform: translateX(0px) translateY(-20px);
     font-size: 1pt;
   }
 }
 
 @keyframes sparkler {
   0% {
-    transform: translateX(0px) translateY(-0px);
+    transform: translateX(0px) translateY(-20px);
     opacity: 1;
     font-size: 10pt;
   }
   50% {
-    transform: translateX(8px) translateY(-20px);
+    transform: translateX(8px) translateY(-40px);
     opacity: 1;
     font-size: 10pt;
   }
   99% {
-    transform: translateX(20px) translateY(-10px);
+    transform: translateX(20px) translateY(-30px);
     opacity: 0;
     font-size: 10pt;
   }
   100% {
     opacity: 0;
-    transform: translateX(0px) translateY(0px);
+    transform: translateX(0px) translateY(-20px);
     font-size: 1pt;
   }
 }
