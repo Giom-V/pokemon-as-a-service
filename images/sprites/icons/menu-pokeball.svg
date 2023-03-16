@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <ellipse style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); visibility: hidden;" cx="252.957" cy="245.748" rx="238.586" ry="238.586"/>
+  <ellipse style="stroke: rgb(0, 0, 0); fill: rgb(153, 153, 153);" cx="252.91" cy="243.957" rx="238.586" ry="238.586"/>
+  <rect x="14.772" y="228.347" width="476.276" height="20.143" style="stroke: rgb(0, 0, 0); fill: rgb(255, 255, 255);"/>
+  <ellipse style="stroke: rgb(0, 0, 0); paint-order: fill; fill: rgb(255, 255, 255);" cx="251.762" cy="238.524" rx="39.615" ry="39.615"/>
+</svg>

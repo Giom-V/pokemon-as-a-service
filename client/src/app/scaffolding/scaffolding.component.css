@@ -13,6 +13,7 @@
 
 .example-sidenav {
   padding: 20px;
+  padding-right: 0px;
 }
 
 mat-drawer {
@@ -25,7 +26,20 @@ mat-drawer-container, mat-drawer {
 }
 
 mat-drawer.false {
-  width: 48px !important;
+  width: 72px !important;
+  overflow-x: hidden;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+mat-drawer.false strong, mat-drawer.false span.label {
+  display: none;
+}
+
+mat-drawer img {
+  width: 18px;
+  vertical-align: middle;
+  margin-right: 4px;
 }
 
 a.activebutton {
