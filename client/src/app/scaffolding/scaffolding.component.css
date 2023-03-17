@@ -46,8 +46,25 @@ a.activebutton {
   font-weight: bold;
 }
 
+nav.next a {
+  /* Make these transparent so that hover fx do not push item */
+  border-top: solid 1px #2196f300;
+  border-left: solid 1px #2196f300;
+  border-bottom: solid 1px #2196f300;
+}
+
 nav.next a.activebutton {
   background-color: var(--hexagon-bg-color);
+  border-top: solid 1px #2196f3;
+  border-left: solid 1px #2196f3;
+  border-bottom: solid 1px #2196f3;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  text-decoration: none !important;
+}
+
+nav.next a:hover {
+  /* background-color: var(--hexagon-bg-color); */
   border-top: solid 1px #2196f3;
   border-left: solid 1px #2196f3;
   border-bottom: solid 1px #2196f3;

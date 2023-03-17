@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg viewBox="9.879 85.91 285.654 285.654" width="285.654" height="285.654" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <path style="stroke: rgb(0, 0, 0); fill: rgb(153, 153, 153);" d="M 104.174 97.26 C 96.976 101.596 91.904 107.568 88.959 115.175 L 87.977 337.023 C 89.613 343.813 96.158 349.13 107.61 352.975 L 210.926 353.711 C 215.343 352.975 225.078 343.322 225.896 336.042 L 227.614 115.175 C 229.005 107.567 223.851 101.76 212.153 97.751 L 104.174 97.26 Z"/>
+  <path style="stroke: rgb(0, 0, 0); fill: rgb(153, 153, 153);" d="M 211.862 97.751 C 225.058 101.76 230.873 107.567 229.304 115.175 L 227.366 336.042 C 226.442 343.322 215.46 352.975 210.478 353.711 L 93.927 352.975 C 81.009 349.13 73.626 343.813 71.78 337.023 L 72.888 115.175 C 76.21 107.568 81.931 101.596 90.052 97.26 Z M 103.684 256.284 L 188.84 256.284 L 188.84 172.846 L 103.684 172.846 Z"/>
   <image width="280.254" height="280.254" x="81.229" y="77.997" style="visibility: hidden;" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAACDElEQVRYCe2YPU4DQQyFt0Voi1T00NDRkQtwETqEaKgoUtNxAg7CFShHNHScxehFvNXLxDvj/VECJEiW33jGni+e/UlomuPfIXXg8+LKphh7ZWan1LN5BXt4+9gCfW6adSz3mgc9G5AW0k0A174mU0iFek+tYdymxdprLjVqm9ml7jFJszDhAFiCxHpCM1c9YczsjHqS1+KE1A7qfEQrjJndmNlCY9Bmdm5mT3ncHeebKhw6NcZuf67ZvLaOXRgvqEmqCaaxPg2gr/vH7kYiIHyfebXIhznqhiD0mFTtFcpjJcB8LcceOOfgO0ANEgxe4zU9BtCrSWjMuYBeUiRWA1wulxYx7IVaLmBKyYYa4XcGuFqtLGr4MHsBjHQRH2KvgKXrBWBHQO8u1s4cO9jz2Kk+Znhtzd1B3u0RX3wOHizgyd2LRSx8xLVnITvNI6u9SQDHL8IlHQLE5hEb8qAuQSl4FbDWuXx+SAcnHzE3G+N3csRjwJjzLwB/9RGz0xHf+6COJGMN3jL52toRYz1+bTIv1zp2AfXVRgjGWLQUjwBqnZIOA7bXaaNbBFbPjfYCSBBCwDMGr/EaII5Qjbka4zG7HWRCxOdwyKkBRupyTQhQO0XNAp7vA8RazA0x1t/6Xaydgca/2Gg6xwLqS4C6bojuACHyRHZNfb5GxwTcKDr3QDccqgE4N8+fqPcNjfHrWJ3fmDUAAAAASUVORK5CYII="/>
-  <rect x="103.684" y="172.846" width="85.156" height="83.438" style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);"/>
-  <ellipse style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);" cx="120.003" cy="125.85" rx="16.32" ry="16.32"/>
-  <ellipse style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);" cx="154.606" cy="118.243" rx="5.522" ry="5.767"/>
-  <ellipse style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);" cx="170.065" cy="118.421" rx="5.522" ry="5.767"/>
-  <ellipse style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);" cx="185.065" cy="117.421" rx="5.522" ry="5.767"/>
-  <rect x="95.585" y="296.04" width="20.86" height="17.179" style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);"/>
-  <rect x="125.77" y="296.531" width="18.16" height="17.179" style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);"/>
-  <rect x="123.807" y="324.017" width="33.621" height="19.387" style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);"/>
-  <rect x="170.68" y="289.66" width="7.853" height="31.903" style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);"/>
-  <rect x="155.464" y="299.967" width="37.547" height="8.098" style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);"/>
+  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;" cx="106.003" cy="125.85" rx="16.32" ry="16.32"/>
+  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;" cx="154.606" cy="117.243" rx="5.522" ry="5.767"/>
+  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;" cx="174.065" cy="117.421" rx="5.522" ry="5.767"/>
+  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;" cx="185.065" cy="117.421" rx="5.522" ry="5.767" transform="matrix(0, 1, -1, 0, 312.485992, -67.643997)"/>
+  <rect x="95.585" y="296.04" width="20.86" height="17.179" style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;"/>
+  <rect x="125.77" y="296.531" width="18.16" height="17.179" style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;"/>
+  <rect x="123.807" y="324.017" width="33.621" height="19.387" style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;"/>
+  <path d="M 175.464 299.967 L 190.68 299.967 L 190.68 289.66 L 198.533 289.66 L 198.533 299.967 L 213.011 299.967 L 213.011 308.065 L 198.533 308.065 L 198.533 321.563 L 190.68 321.563 L 190.68 308.065 L 175.464 308.065 L 175.464 299.967 Z" style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 4px;"/>
 </svg>
