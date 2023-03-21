@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+  <path d="M 246.564 11.169 L 303.471 149.716 L 451.91 129.726 L 360.378 248.282 L 451.91 366.838 L 303.471 346.848 L 246.564 485.395 L 189.657 346.848 L 41.218 366.839 L 132.75 248.282 L 41.218 129.725 L 189.657 149.716 Z" style="stroke: rgb(0, 0, 0); fill: rgb(153, 153, 153);" bx:shape="star 246.564 248.282 237.113 237.113 0.48 6 1@ed1ba226"/>
+  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 20px;" cx="137.886" cy="188.574" rx="35.653" ry="35.653"/>
+  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 20px;" cx="357.603" cy="311.21" rx="35.438" ry="35.438"/>
+</svg>

@@ -10,6 +10,9 @@
     <tbody>
       <tr>
         <td>
+          <img src="/images/sprites/icons/menu-battle.svg" />
+        </td>
+        <td>
           Battle
         </td>
         <td>
@@ -18,21 +21,19 @@
       </tr>
       <tr>
         <td>
-          Public Daycare
+          <img src="/images/sprites/icons/menu-daycare.svg" />
         </td>
         <td>
-          {{timeUntil.daycare}} minutes
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Private Daycare
+          Daycare
         </td>
         <td>
           {{timeUntil.privateDaycare}} minutes
         </td>
       </tr>
       <tr>
+        <td>
+          <img src="/images/sprites/icons/menu-research.svg" />
+        </td>
         <td>
           Claim Research
         </td>
@@ -42,6 +43,9 @@
       </tr>
       <tr>
         <td>
+          <img src="/images/sprites/icons/menu-release.svg" />
+        </td>
+        <td>
           Release
         </td>
         <td>
@@ -49,6 +53,9 @@
         </td>
       </tr>
       <tr>
+        <td>
+          <img src="/images/sprites/icons/menu-raids.svg" />
+        </td>
         <td>
           Create Raid
         </td>
@@ -58,9 +65,10 @@
       </tr>
     </tbody>
   </table>
+  <br>
   <mat-slide-toggle [(ngModel)]="notify" (click)="updateNotify()">
     Notify this browser (Keep tab open)
   </mat-slide-toggle>
-  <br>
+  <br><br><br>
   <button mat-button (click)="close()">Close</button>
 </dialog>

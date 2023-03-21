@@ -4,9 +4,14 @@
 }
 
 .badge {
-    margin: 8px;
-    cursor: pointer;
-    display: inline-block;
+  margin: 8px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+img.icon {
+  width: 14px;
+  height: 14px;
 }
 
 .selected {

@@ -6,57 +6,57 @@
         Pokémon
       </strong>
       <a routerLink="/pokemon/collection" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-pokeball.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-pokeball.svg" />
         <span class="label">Pokémon</span>
       </a>
       <a routerLink="/pokemon/eggs" *ngIf="gate.eggs" routerLinkActive="activebutton">
         <span [matBadge]="engagement.eggsToHatch" [matBadgeHidden]="engagement.eggsToHatch === 0" matBadgeOverlap="true" matBadgePosition="after">
-          <img src="/images/sprites/icons/menu-egg.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-egg.svg" />
           <span class="label">Eggs</span>
         </span>
       </a>
       <a routerLink="/pokemon/bank" *ngIf="gate.bank" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-bank.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-bank.svg" />
         <span class="label">Bank</span>
       </a>
       <a routerLink="/pokemon/release" routerLinkActive="activebutton">
         <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.release > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
-          <img src="/images/sprites/icons/menu-release.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-release.svg" />
           <span class="label">Release</span>
         </span>
       </a>
       <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-pokedex.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-pokedex.svg" />
         <span class="label">Pokédex</span>
       </a>
       <a routerLink="/pokemon/catch" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-encounters.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-encounters.svg" />
         <span class="label">Encounters</span>
       </a>
       <a routerLink="/pokemon/deleter" routerLinkActive="activebutton" *ngIf="gate.hoenn">
-        <img src="/images/sprites/icons/menu-deleter.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-deleter.svg" />
         <span class="label">Move Deleter</span>
       </a>
       <a routerLink="/pokemon/tutor" routerLinkActive="activebutton" *ngIf="gate.hoenn">
-        <img src="/images/sprites/icons/menu-tutor.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-tutor.svg" />
         <span class="label">Move Tutor</span>
       </a>
       <hr *ngIf="!engagement.isNextUi">
       <strong *ngIf="engagement.isNextUi">Items</strong>
       <a routerLink="/items/bag" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-bag.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-bag.svg" />
         <span class="label">Bag</span>
       </a>
       <a routerLink="/items/mart" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-mart.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-mart.svg" />
         <span class="label">Mart</span>
       </a>
       <a routerLink="/items/bazaar" routerLinkActive="activebutton" *ngIf="gate.johto">
-        <img src="/images/sprites/icons/menu-bazaar.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-bazaar.svg" />
         <span class="label">Bazaar</span>
       </a>
       <a routerLink="/items/craft" routerLinkActive="activebutton" *ngIf="gate.craft">
-        <img src="/images/sprites/icons/menu-crafting.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-crafting.svg" />
         <span class="label">Crafting</span>
       </a>
       <hr *ngIf="!engagement.isNextUi">
@@ -66,67 +66,67 @@
       </a>
       <a routerLink="/multiplayer/nursery" routerLinkActive="activebutton" *ngIf="gate.eggs && engagement.isNextUi">
         <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.privateDaycare > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
-          <img src="/images/sprites/icons/menu-daycare.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-daycare.svg" />
           <span class="label">Nursery</span>
         </span>
       </a>
       <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-gts.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-gts.svg" />
         <span class="label">GTS</span>
       </a>
       <a routerLink="/multiplayer/trade" routerLinkActive="activebutton" *ngIf="gate.kanto">
-        <img src="/images/sprites/icons/menu-trade.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-trade.svg" />
         <span class="label">Private Trading</span>
       </a>
       <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">
         <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.battle > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
-          <img src="/images/sprites/icons/menu-battle.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-battle.svg" />
           <span class="label">Battle Stadium</span>
         </span>
       </a>
       <a routerLink="/multiplayer/raids" routerLinkActive="activebutton" *ngIf="gate.raids">
-        <img src="/images/sprites/icons/menu-raids.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-raids.svg" />
         <span class="label">Raids</span>
       </a>
       <a routerLink="/multiplayer/voyages" routerLinkActive="activebutton" *ngIf="gate.voyages">
-        <img src="/images/sprites/icons/menu-voyages.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-voyages.svg" />
         <span class="label">Voyages</span>
       </a>
       <!-- <a routerLink="/multiplayer/underground">Underground</a> -->
       <hr *ngIf="!engagement.isNextUi">
       <strong *ngIf="engagement.isNextUi">Secret Base</strong>
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-games.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-games.svg" />
         <span class="label">Game Corner</span>
       </a>
       <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.farm">
         <span [matBadge]="engagement.berriesToPlot" [matBadgeHidden]="engagement.berriesToPlot === 0" matBadgeOverlap="true" matBadgePosition="after">
-          <img src="/images/sprites/icons/menu-farm.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-farm.svg" />
           <span class="label">Berry Farm</span>
         </span>
       </a>
       <a routerLink="/base/quests" routerLinkActive="activebutton">
-          <img src="/images/sprites/icons/menu-quests.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-quests.svg" />
           <span class="label">{{questLabel}}</span>
       </a>
       <a routerLink="/base/research" routerLinkActive="activebutton">
         <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.research > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
-          <img src="/images/sprites/icons/menu-research.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-research.svg" />
           <span class="label">Research</span>
         </span>
       </a>
       <hr *ngIf="!engagement.isNextUi">
       <strong *ngIf="engagement.isNextUi">Account</strong>
       <a routerLink="/profile/trainer" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-trainer.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-trainer.svg" />
         <span class="label">Trainer Card</span>
       </a>
       <a routerLink="/help/" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-about.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-about.svg" />
         <span class="label">About</span>
       </a>
       <a routerLink="/admin/" routerLinkActive="activebutton">
-        <img src="/images/sprites/icons/menu-admin.svg" />
+        <img class="icon" src="/images/sprites/icons/menu-admin.svg" />
         <span class="label">Admin</span>
       </a>
     </nav>

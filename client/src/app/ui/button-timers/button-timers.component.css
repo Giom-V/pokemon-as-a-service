@@ -10,6 +10,10 @@ dialog {
   font-size: 11pt;
 }
 
+img {
+  width: 18px;
+}
+
 @media (display-mode: window-controls-overlay) {
   button {
     height: 26px;
