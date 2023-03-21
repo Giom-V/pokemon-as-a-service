@@ -37,6 +37,7 @@ import { item, pkmn } from '../../shared/src/sprites'
 import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
 import { Notification } from '../../shared/src/server-types'
 import { typePrizes } from '../../shared/src/raid-prizes'
+import { targetSelection, moveSelection } from './battle/natures'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -612,8 +613,8 @@ async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId,
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
-      // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
-      // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
+      targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
+      moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
@@ -1215,6 +1216,7 @@ export const raid_list = functions.https.onCall(async (data, context) => {
   // A list of raids that need to be claimed
   const toClaimDocs = await db.collection('raids')
     .where('state', '==', COMPLETED)
+    .where('result', '==', 1) // Won raid
     .where('claimUsers', 'array-contains', userId)
     .limit(20)
     .get()
@@ -1532,16 +1534,20 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
 
     const hostDoc = await db.collection('users').doc(raid.host).get()
     const hostData = hostDoc.data() as Users.Doc
-    sendNotification(hostData, {
-      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has reset.`,
-      body: 'This raid has been automatically reset after getting stuck for some reason.',
-      category: 'RAID_EXPIRE',
-      icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
-      link: `/multiplayer/raids?${doc.id}`,
-    })
-    await hostDoc.ref.update({
-      notifications: hostData.notifications,
-    })
+    try {
+      sendNotification(hostData, {
+        title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has reset.`,
+        body: 'This raid has been automatically reset after getting stuck for some reason.',
+        category: 'RAID_EXPIRE',
+        icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+        link: `/multiplayer/raids?${doc.id}`,
+      })
+      await hostDoc.ref.update({
+        notifications: hostData.notifications,
+      })
+    } catch (e) {
+      console.error(`Error notifying stalled raid: ${e}`)
+    }
   }
 
   const brokenRaids = await db.collection('raids')
