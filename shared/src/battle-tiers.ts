@@ -422,6 +422,7 @@ const TinyCupPrizeList: PrizeList = [{
 
 const Traditional: BattleTier = {
   label: 'Traditional',
+  icon: 'menu-battle.svg',
   rules: {
     slots: 1,
     fieldSize: 1,
@@ -433,6 +434,7 @@ const Traditional: BattleTier = {
 
 const RedCup: BattleTier = {
   label: 'Red Cup',
+  icon: 'battle-red.svg',
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -444,6 +446,7 @@ const RedCup: BattleTier = {
 
 const CrystalCup: BattleTier = {
   label: 'Crystal Cup',
+  icon: 'battle-crystal.svg',
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -455,6 +458,7 @@ const CrystalCup: BattleTier = {
 
 const EmeraldCup: BattleTier = {
   label: 'Emerald Cup',
+  icon: 'battle-emerald.svg',
   rules: {
     fieldSize: 2,
     slots: 2,
@@ -467,6 +471,7 @@ const EmeraldCup: BattleTier = {
 
 const PlatinumCup: BattleTier = {
   label: 'Platinum Cup',
+  icon: 'battle-platinum.svg',
   rules: {
     fieldSize: 2,
     slots: 2,
@@ -478,6 +483,7 @@ const PlatinumCup: BattleTier = {
 
 const PlasmaCup: BattleTier = {
   label: 'Plasma Cup',
+  icon: 'battle-plasma.svg',
   rules: {
     fieldSize: 3,
     slots: 3,
@@ -489,6 +495,7 @@ const PlasmaCup: BattleTier = {
 
 const KalosCup: BattleTier = {
   label: 'Kalos Cup',
+  icon: 'battle-kalos.svg',
   rules: {
     fieldSize: 2,
     slots: 2,
@@ -500,6 +507,7 @@ const KalosCup: BattleTier = {
 
 const SkyCup: BattleTier = {
   label: 'Sky Cup',
+  icon: 'battle-sky.svg',
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -511,6 +519,7 @@ const SkyCup: BattleTier = {
 
 const UltraCup: BattleTier = {
   label: 'Ultra Cup',
+  icon: 'battle-ultra.svg',
   rules: {
     fieldSize: 2,
     slots: 2,
@@ -522,6 +531,7 @@ const UltraCup: BattleTier = {
 
 const ArceusCup: BattleTier = {
   label: 'Arceus Cup',
+  icon: 'battle-arceus.svg',
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -533,6 +543,7 @@ const ArceusCup: BattleTier = {
 
 const TinyCup: BattleTier = {
   label: 'Tiny Cup',
+  icon: 'battle-tiny.svg',
   rules: {
     fieldSize: 1,
     slots: 1,
@@ -544,6 +555,7 @@ const TinyCup: BattleTier = {
 
 const BeginnersCup: BattleTier = {
   label: 'Beginners Cup',
+  icon: 'battle-beginner.svg',
   rules: {
     fieldSize: 1,
     slots: 1,
