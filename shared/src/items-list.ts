@@ -4219,7 +4219,18 @@ export const BAZAAR = {
   }),
   ramanass: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',
-    isOpen: () => BAZAAR_CLOSED,
+    isOpen: (date) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 6pm - 6am
+      if (hours >= 18) {
+        return BAZAAR_OPEN
+      }
+      if (hours <= 6) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
     currency: 'mysteriousshards',
     items: [{
       name: 'slategb',
@@ -4258,7 +4269,18 @@ export const BAZAAR = {
   }),
   ramanasl: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',
-    isOpen: () => BAZAAR_CLOSED,
+    isOpen: (date) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 6am - 6pm
+      if (hours >= 18) {
+        return BAZAAR_CLOSED
+      }
+      if (hours <= 6) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_OPEN
+    },
     currency: 'mysteriousshardl',
     items: [{
       name: 'slategb',
