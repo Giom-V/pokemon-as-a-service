@@ -22,6 +22,7 @@ import * as A from './adventure-log'
 import randomItem from '../../shared/src/random-item';
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { Globe } from '../../shared/src/locations-list';
+import { randomVariant } from '../../shared/src/farming';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -164,7 +165,7 @@ const slateItems: Partial<Record<ItemId, BadgeId[]>> = {
   slatekyogre: [...Array(5).fill(P.Kyogre), P.Jirachi],
   slategroudon: [...Array(5).fill(P.Groudon), P.Jirachi],
   slaterayquaza: [...Array(5).fill(P.Rayquaza), P.Deoxys],
-  slategiratina: [...Array(5).fill(P.Giratina), P.Darkrai],
+  slategiratina: [...Array(5).fill(P.Giratina), P.Darkrai, P.Manaphy, P.Shaymin],
 }
 
 async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {
@@ -342,10 +343,11 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
 async function createRaidFromSlate(item: ItemId, user: Users.Doc, userId: string, t: SalamanderTxn, ref: SalamanderRef) {
   const boss = randomItem(slateItems[item]!)
   const badge = Badge.fromLegacy(boss)
+  badge.personality.variant = randomVariant(Pkmn.get(boss)!)
   // Create Raid
   const location = await getLocation(user.location)
   const newRaid = await db.collection('raids').add<DbRaid>({
-    boss,
+    boss: badge.toLegacyString(),
     host: userId,
     isPublic: false,
     location: user.location,
@@ -381,8 +383,10 @@ async function createRaidFromSlate(item: ItemId, user: Users.Doc, userId: string
     items: user.items,
     raidActive: user.raidActive,
   })
+  console.log(badge)
   return {
     target: badge.toString(),
+    badge,
     transform: badge.toLegacyString(),
     species: badge.toString(),
     name1: badge.toLabel(),
@@ -398,7 +402,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
   if (!itemDb.direct) {
     throw new functions.https.HttpsError('failed-precondition', `${item} cannot be used like this`)
   }
-  const {badge} = await db.runTransaction(async t => {
+  const {badge, raidId} = await db.runTransaction(async t => {
     const ref = db.collection('users').doc(userId)
     const doc = await t.get<Users.Doc>(ref)
     if (!doc.exists) {
@@ -417,7 +421,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
     }
 
     if (Object.keys(slateItems).includes(item)) {
-      // return createRaidFromSlate(item, user, t, ref)
+      return createRaidFromSlate(item, user, userId, t, ref)
     }
 
     // We can use it.
@@ -431,9 +435,12 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
         `Using ${item} is declared invalid for whatever reason`)
     }
     const {items, badge} = directUsage.exchange(user as any)
-    const isShiny = Math.random() < shinyRate('dowsing', user.hiddenItemsFound)
-    if (isShiny) {
-      badge.personality.shiny = true
+    const db = Pkmn.get(badge.toLegacyString())!
+    if (db.shiny === 'WILD') {
+      const isShiny = Math.random() < shinyRate('dowsing', user.hiddenItemsFound)
+      if (isShiny) {
+        badge.personality.shiny = true
+      }
     }
     // Add other properties
     badge.personality.pokeball = 'pokeball'
@@ -462,6 +469,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
     name1: badge.toLabel(),
     name2: badge.toLabel(),
     changeType: 'RESTORED',
+    raidId,
   }
 }
 
@@ -584,15 +592,13 @@ export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Re
   })
 
   return {
-    species: badge,
+    species: badge.toString(),
   }
 })
 
 export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, context): Promise<F.UseTmTr.Res> => {
   const {uid} = context.auth!
   const {item} = data
-  const species = data.species.startsWith('potw-') ?
-    Badge.fromLegacy(data.species) : new Badge(data.species);
   const itemDb = ITEMS[item]
   if (itemDb === undefined) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -607,6 +613,9 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
+    const species = data.species.startsWith('potw-') ?
+      Badge.fromLegacy(data.species) : new Badge(data.species)
+
     if (!hasPokemon(user, species.toOriginalString())) {
       throw new functions.https.HttpsError('failed-precondition',
         `User does not have Pokemon ${species.toString()}.`)

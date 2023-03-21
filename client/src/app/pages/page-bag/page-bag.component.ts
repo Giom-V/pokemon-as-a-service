@@ -199,6 +199,14 @@ export class PageBagComponent implements OnInit, OnDestroy {
         gyroZ: this.gyroscope ? this.gyroscope.z : 0,
       })
       this.itemUse = res.data
+      if (res.data.raidId) {
+        this.dialog.nativeElement!.close()
+        this.snackbar.open('The mysterious item activated!', '', {duration: 5000})
+        window.setTimeout(() => {
+          window.location.href = `/multiplayer/raids?${res.data.raidId}`
+        }, 1000)
+        return;
+      }
       if (res.data.changeType === 'EVO') {
         this.action = 'evolved'
       } else if (res.data.changeType === 'FORM') {
