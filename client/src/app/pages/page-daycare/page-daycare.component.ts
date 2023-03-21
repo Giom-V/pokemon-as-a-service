@@ -57,6 +57,7 @@ export class PageDaycareComponent implements AfterViewInit {
             this.items._selection.map(x => x.item) : undefined,
         })
         this.res = res.data
+        this.firebase.refreshUser()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000

@@ -227,6 +227,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
         this.battleUi.opponentHps = this.battleResult!.match.opponentHps
         console.log(this.battleUi.playerItems, this.battleUi.opponentItems)
         this.battleUi.afterMatch()
+        this.firebase.refreshUser()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000,
