@@ -620,6 +620,9 @@ export const alolaBuilder = {
       'Rock Smash', 'Protect', 'Swagger', 'Swords Dance', 'Feather Dance', 
       'Screech', 'Defog', 'Sunny Day', 'Tailwind', 'Attract', 
       'Knock Off', 'Substitute', 'Work Up', 'Confide', 'Roost', 
+    ],
+    novelMoves: [[],
+      ['Rock Smash', 'Growl'],
     ]
   }),
   'potw-732': ensurePkmnBuilder({
@@ -636,7 +639,10 @@ export const alolaBuilder = {
       'Feather Dance', 'Screech', 'Defog', 'Sunny Day', 'Tailwind', 
       'Attract', 'Knock Off', 'Substitute', 'Work Up', 'Confide', 
       'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Bullet Seed', 'Screech'],
+    ],
   }),
   'potw-733': ensurePkmnBuilder({
     species: 'Toucannon', type1: 'Normal', type2: 'Flying', 
@@ -651,7 +657,10 @@ export const alolaBuilder = {
       'Swagger', 'Swords Dance', 'Feather Dance', 'Screech', 'Defog', 
       'Sunny Day', 'Tailwind', 'Attract', 'Knock Off', 'Substitute', 
       'Work Up', 'Confide', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rock Blast', 'Feather Dance'],
+    ],
   }),
   'potw-734': ensurePkmnBuilder({
     species: 'Yungoos', type1: 'Normal', 
@@ -666,7 +675,10 @@ export const alolaBuilder = {
       'Rock Tomb', 'Shock Wave', 'Facade', 'Protect', 'Swagger', 
       'Sandstorm', 'Endeavor', 'Attract', 'Substitute', 'Work Up', 
       'Confide', 'Taunt', 'Odor Sleuth', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Take Down', 'Bite', 'Sand Attack'],
+    ],
   }),
   'potw-735': ensurePkmnBuilder({
     species: 'Gumshoos', type1: 'Normal', 
@@ -682,7 +694,10 @@ export const alolaBuilder = {
       'Facade', 'Bulldoze', 'Dual Chop', 'Protect', 'Swagger', 
       'Sandstorm', 'Endeavor', 'Attract', 'Substitute', 'Work Up', 
       'Confide', 'Taunt', 'Odor Sleuth', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Thrash', 'Crunch', 'Yawn'],
+    ],
   }),
   'potw-736': ensurePkmnBuilder({
     species: 'Grubbin', type1: 'Bug', 
@@ -1422,6 +1437,9 @@ export const alolaBuilder = {
       'Rain Dance', 'Reflect', 'Light Screen', 'Tickle', 'Safeguard', 
       'Attract', 'Substitute', 'Soak', 'Endure', 'Confide', 
       'Venom Drench', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Counter', 'Purify'], 
     ],
   }),
   'potw-772': ensurePkmnBuilder({
