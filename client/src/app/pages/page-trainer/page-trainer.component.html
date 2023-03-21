@@ -220,7 +220,7 @@
       <sprite-item item="{{yir?.battleItem}}"></sprite-item>
       <p *ngIf="yir?.battleWins > 0">
         Wow you've been battling a lot this year! You have won
-        {{this.user.battleStadiumRecord[1] - yir!.battleWins}}
+        {{this.user?.battleStadiumRecord[1] - yir!.battleWins}}
         matches.
       </p>
       <p *ngIf="yir?.battleItem === 'megabracelet'">
@@ -247,7 +247,7 @@
       <br>
       <p *ngIf="yir?.raidWins > 0">
         You really seem to love raids.
-        In {{this.user.raidRecord[1] - yir!.raidWins}}
+        In {{this.user?.raidRecord[1] - yir!.raidWins}}
         this year, you have been victorious!
       </p>
       <p *ngIf="yir?.rb">
@@ -267,7 +267,7 @@
       <br>
       <img src="{{yir?.egg}}">
       <p *ngIf="yir?.eggsLaid">
-        You have gone to the Day Care a lot this year. {{this.user.eggsLaid - yir?.eggsLaid}} eggs
+        You have gone to the Day Care a lot this year. {{this.user?.eggsLaid - yir?.eggsLaid}} eggs
         were laid in 2022.
       </p>
       <sprite-item item="ovalcharm" *ngIf="yir?.ovalcharm"></sprite-item>
@@ -293,7 +293,7 @@
       <sprite-item item="{{yir?.favoriteBerry?.key}}"></sprite-item>
       <p *ngIf="yir?.berryGrown">
         You have grown a lot of berries this year. In total, you have
-        harvested from {{this.user.berryGrown - yir?.berryGrown}} plots.
+        harvested from {{this.user?.berryGrown - yir?.berryGrown}} plots.
         That's quite an accomplishment!
       </p>
       <p>
@@ -307,7 +307,7 @@
       </p>
       <p *ngIf="this.user?.itemsCrafted">
         You aren't just growing them either. You seem to have an eye for
-        crafting. {{this.user.itemsCrafted}} items have been crafted.
+        crafting. {{this.user?.itemsCrafted}} items have been crafted.
       </p>
       <p *ngIf="!yir?.pokeblock">
         Once you start crafting, try making PokéBlocks. Pikachu seem to enjoy
@@ -330,7 +330,7 @@
       <img src="{{yir?.oak}}" />
       <p>
         You've been very helpful this year. You have completed
-        {{this.user.researchCompleted - yir?.researchCompleted}}
+        {{this.user?.researchCompleted - yir?.researchCompleted}}
         research tasks.
       </p>
       <p *ngIf="yir?.zcrystals">
@@ -338,9 +338,9 @@
         <br>
         You've even managed to obtain a Z-Crystal.
       </p>
-      <p *ngIf="this.user.moveTutors">
+      <p *ngIf="this.user?.moveTutors">
         You have also been carefully studying the Move Tutor. Over the last
-        year you have tutored your Pokémon {{this.user.moveTutors}} times.
+        year you have tutored your Pokémon {{this.user?.moveTutors}} times.
       </p>
       <div>
         <button mat-button matStepperPrevious>Back</button>
@@ -359,23 +359,23 @@
         not including those stored in Bank. That includes catching
         {{yir?.pkmnTop?.label}} in {{yir?.pkmnTop?.location}}.
       </p>
-      <p *ngIf="this.user.formChangeCount">
+      <p *ngIf="this.user?.formChangeCount">
         They didn't just sit in a box somewhere. You have been active.
-        Your Pokémon have changed forms {{this.user.formChangeCount}} times.
+        Your Pokémon have changed forms {{this.user?.formChangeCount}} times.
       </p>
-      <p *ngIf="this.user.evolutionCount">
+      <p *ngIf="this.user?.evolutionCount">
         While you may admire your Pokémon, they have grown a lot. You have
-        evolved your Pokémon {{this.user.evolutionCount}} times.
+        evolved your Pokémon {{this.user?.evolutionCount}} times.
       </p>
-      <p *ngIf="this.user.restorationCount">
+      <p *ngIf="this.user?.restorationCount">
         Your Pokémon have come from all kinds of places.
-        {{this.user.restorationCount}} have been restored from an item.
+        {{this.user?.restorationCount}} have been restored from an item.
       </p>
       <p *ngIf="yir">
-        You have used the GTS {{this.user.gtsTraded - yir?.gtsTraded}} times
-        this year. You have also traded personally with {{this.user.trainersTraded}}.
-        <span *ngIf="this.user.friendSafari">
-          That must be why you have unlocked {{this.user.friendSafari.length}}
+        You have used the GTS {{this.user?.gtsTraded - yir?.gtsTraded}} times
+        this year. You have also traded personally with {{this.user?.trainersTraded}}.
+        <span *ngIf="this.user?.friendSafari">
+          That must be why you have unlocked {{this.user?.friendSafari.length}}
           zones in the Friend Safari.
         </span>
       </p>
@@ -383,16 +383,16 @@
         <span *ngIf="yir?.newDex">
           You finally finished the {{yir?.newDex}} PokéDex this year. Way to go!
         </span>
-        <span *ngIf="this.user.pokedex.kalos === 72">
+        <span *ngIf="this.user?.pokedex.kalos === 72">
           You not only unlocked Kalos this year, but caught all of the Pokémon!
         </span>
-        <span *ngIf="this.user.pokedex.kalos < 72">
-          You not only unlocked Kalos this year, but caught {{this.user.pokedex.kalos}}
+        <span *ngIf="this.user?.pokedex.kalos < 72">
+          You not only unlocked Kalos this year, but caught {{this.user?.pokedex.kalos}}
           of the Pokémon there! You're so close!
         </span>
-        <span *ngIf="this.user.pokedex.alola">
+        <span *ngIf="this.user?.pokedex.alola">
           Pokémon from the Alola region are just being discovered, but you've
-          already managed to catch {{this.user.pokedex.alola}} of them.
+          already managed to catch {{this.user?.pokedex.alola}} of them.
         </span>
       </p>
       <div>
@@ -422,11 +422,11 @@
       <p>
         New game modes provide new ways to play the game includin crafting and
         voyages.
-        <span *ngIf="this.user.itemsCrafted">
-          And you've already crafted {{this.user.itemsCrafted}} items.
+        <span *ngIf="this.user?.itemsCrafted">
+          And you've already crafted {{this.user?.itemsCrafted}} items.
         </span>
-        <span *ngIf="this.user.voyagesCompleted">
-          You have already gone on {{this.user.voyagesCompleted}}
+        <span *ngIf="this.user?.voyagesCompleted">
+          You have already gone on {{this.user?.voyagesCompleted}}
           voyages in such a short period of time.
         </span>
       </p>
