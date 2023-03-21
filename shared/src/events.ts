@@ -223,7 +223,7 @@ export const Events = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.month() === 2 && date.date() === 21
+      return date.month() === 1 && date.date() === 21
     }
   }),
   'APRIL_FOOLS': assert<Event>({
