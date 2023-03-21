@@ -9,6 +9,7 @@ admin.initializeApp({
 
 import test from 'ava'
 import { Pokemon, Badge } from '../../../shared/src/badge3';
+import { BadgeId } from '../../../shared/src/pokemon/types';
 import { Bulbasaur } from '../../../shared/src/type-pokemon-ids';
 import {violatesSpeciesClause, violatesRoomSize, raidSelectPreconditionCheck, CREATED} from '../battle-raid.utils'
 import { DbRaid, Users } from '../db-types'
@@ -109,7 +110,7 @@ test('Species Clause - Replace Pkmn', t => {
   }
   const bulb1 = Pokemon(1, {variant: 1})
   t.false(violatesSpeciesClause(raid, 'user123', bulb1))
-})
+});
 
 test('Species Clause - Same Pkmn', t => {
   const raid = emptyRaid()
@@ -134,6 +135,24 @@ test('Species Clause - Variant Pkmn', t => {
   }
   const bulb1 = Pokemon(1, {variant: 1})
   t.true(violatesSpeciesClause(raid, 'user456', bulb1))
+})
+
+test('Species Clause - Form Pkmn', t => {
+  const raid = emptyRaid()
+  raid.players = {
+    user123: {
+      ldap: 'user123',
+      ready: false,
+      species: 'potw-025-kantonian' as BadgeId,
+    },
+    user124: {
+      ldap: 'user123',
+      ready: false,
+      species: 'potw-001-shiny' as BadgeId,
+    }
+  }
+  const pik = Pokemon(25, {})
+  t.true(violatesSpeciesClause(raid, 'user456', pik))
 })
 
 test('Room Size - First Player', t => {

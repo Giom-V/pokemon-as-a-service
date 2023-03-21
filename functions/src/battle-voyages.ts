@@ -95,24 +95,22 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
   })
 })
 
-export const violatesSpeciesClause = (voyage: Doc, userId: string, pkmn: PokemonId) => {
-  const suggested = new Badge(pkmn)
-  const players = voyage.players
-  if (!players) return false
-  const idMap = {}
-  for (const [_, player] of Object.entries(players)) {
-    const badge = player.species.startsWith('potw-') ? Badge.fromLegacy(player.species) : new Badge(player.species)
-    if (idMap[badge.id] >= 2) {
-      return false
+export const violatesSpeciesClause = (raid: Doc, userId: string, pkmn: PokemonId) => {
+  const suggested = new Badge(pkmn);
+  const { id } = suggested
+  let seen = false;
+  for (const [uid, player] of Object.entries(raid.players??{})) {
+    if (userId === uid) continue;
+    const badge = player.species.startsWith('potw-') 
+                ? Badge.fromLegacy(player.species)
+                : new Badge(player.species)
+    if (badge.id !== id) continue;
+    if (seen || badge.personality.shiny === suggested.personality.shiny) {
+      return true;
     }
-    if (idMap[badge.id]) {
-      idMap[badge.id]++
-    }
-    if (!idMap[badge.id]) {
-      idMap[badge.id] = 1
-    }
+    seen = true;
   }
-  return idMap[suggested.id] <= 1
+  return false;
 }
 
 /**
