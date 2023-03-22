@@ -20,6 +20,16 @@ mat-icon {
   vertical-align: middle;
 }
 
+img.vivillon {
+  width: 26px;
+  height: 26px;
+}
+
+img.uncaught {
+  filter: grayscale(2);
+  opacity: 0.6;
+}
+
 /* PROJECT BINOCULAR */
 dialog {
   max-width: 40em;
@@ -224,4 +234,15 @@ sprite-pokemon.animate.none {
   100% {
     transform: translateY(0px);
   }
+}
+
+/* Project PokeEarth */
+#map {
+  height: 30em;
+  width: 40em;
+}
+
+img.icon.smol {
+  height: 10px;
+  width: 10px;
 }

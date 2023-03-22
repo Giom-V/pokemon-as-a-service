@@ -53,7 +53,7 @@ body.dark {
   --card-background-color: #212121;
   --h1-color: #ccc;
   --hexagon-text-color: #ccc;
-  --hexagon-bg-color: #0D47A1;
+  --hexagon-bg-color: rgb(13, 71, 161);
   --app-text-color: #bbb;
   --menu-text-color: #ccc;
   --toolbar-color: #212121;
@@ -82,7 +82,7 @@ body.dark .mat-tab-label, body.dark .mat-tab-link {
 }
 
 body.dark img.icon {
-  filter: invert(100%);
+  filter: brightness(2);
 }
 
 body.dark mat-slide-toggle, body.dark .mat-mdc-slide-toggle, body.dark .mdc-form-field {
@@ -91,6 +91,14 @@ body.dark mat-slide-toggle, body.dark .mat-mdc-slide-toggle, body.dark .mdc-form
 
 body.dark .mdc-tab__text-label {
   color: var(--app-text-color) !important;
+}
+
+/** Only for SVG icons **/
+.leaflet-marker-icon.icon {
+  background-color: var(--hexagon-bg-color);
+  border: solid 1px var(--hexagon-text-color);
+  border-radius: 30px;
+  padding: 4px !important;
 }
 
 mat-paginator {
@@ -104,6 +112,13 @@ h1 {
 
 dialog {
   min-width: 300px;
+}
+
+dialog h1 {
+  /* font-size: 18pt; */
+  /* font-weight: normal; */
+  /* text-align: center; */
+  /* margin-top: -2px; */
 }
 
 a {

@@ -52,6 +52,14 @@
         {{localTimeString}} ({{localTimeDay}})
       </td>
     </tr>
+    <tr *ngIf="hasTownMap">
+      <td>
+        <strong>Vivillon:</strong>
+      </td>
+      <td>
+        <img src="{{vivillon?.sprite}}" title="{{current?.vivillon}} Vivillon" class="vivillon {{vivillon?.caught}}" />
+      </td>
+    </tr>
   </table>
   <!-- Season -->
   <span>
@@ -96,6 +104,13 @@
     </button>
     <br>
   </div>
+  <div *ngIf="hasTownMap">
+    <button mat-button (click)="openEarth()">
+      <sprite-item item="strangesouvenir"></sprite-item>
+      Open Town Map
+    </button>
+    <br>
+  </div>
 
   <select *ngIf="!pickFlag" [(ngModel)]="nextLocation" (change)="travel()">
     <option *ngFor="let item of allLocations" [value]="item.id">
@@ -121,6 +136,14 @@
   <button mat-button (click)="close()">
     Close
   </button>
+</dialog>
+
+<dialog #pokearth>
+  <h1>PokéEarth</h1>
+  <div id="map" #earth></div>
+  <small *ngIf="!exec.travel">Your current location: {{current?.flag}} {{current?.label}}</small>
+  <small *ngIf="exec.travel">Traveling...</small>
+  <img class="icon right smol" src="{{moonSprite}}" title="{{moonPhase}}" alt="{{moonPhase}}" />
 </dialog>
 
 <dialog #emap>

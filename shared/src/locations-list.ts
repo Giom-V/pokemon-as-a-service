@@ -36,6 +36,8 @@ export interface Location {
   hemiLat: 'North' | 'South'
   hemiLong: 'West' | 'East'
   timezone: Timezone
+  latitude?: number
+  longitude?: number
   /**
    * Emoji flag.
    */
@@ -94,12 +96,12 @@ export const iconMap: Record<WeatherType, string> = {
   'Diamond Dust': 'flare',
   Fog: 'reorder',
   'Heat Wave': 'whatshot',
-  Rain: 'invert_colors',
+  Rain: 'water_drop',
   Sandstorm: 'blur_on',
   Snow: 'ac_unit',
   Sunny: 'wb_sunny',
-  Thunderstorm: 'flash_on',
-  Windy: 'reply_all',
+  Thunderstorm: 'thunderstorm',
+  Windy: 'air',
 }
 
 // Try to put timezone strings here for type-safety
@@ -269,6 +271,7 @@ export const Globe = {
   'AE-DXB': assert<Location>({
     label: 'Dubai', region: 'Africa / Middle East', terrain: 'Desert', flag: '🇦🇪', id: 1,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Dubai', vivillon: 'sandstorm',
+    latitude: 25.20, longitude: 55.27,
     fact: 'This city has a Nol card to take the train.',
     weatherSpring: {Cloudy: 0.125, Fog: 0.1, 'Heat Wave': 0.1, Rain: 0.025, Sandstorm: 0.125, Windy: 0.025},
     weatherSummer: {Cloudy: 0.125, Fog: 0.1, 'Heat Wave': 0.2, Rain: 0.025, Sandstorm: 0.125, Thunderstorm: 0.025, Windy: 0.025},
@@ -278,6 +281,7 @@ export const Globe = {
   'AR-BUE': assert<Location>({
     label: 'Buenos Aires', region: 'South America', terrain: 'Oceanic', flag: '🇦🇷', id: 2,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Argentina/Buenos_Aires', vivillon: 'continental',
+    latitude: -34.60, longitude: -58.38,
     fact: "This city's office gives you a wonderful view of the Dique.",
     weatherAutumn: {Cloudy:0.175, 'Heat Wave':0.025, Rain:0.1, Fog:0.125, Thunderstorm:0.05, Snow:0.01},
     weatherWinter: {Cloudy:0.2, "Diamond Dust":0.0015, Snow:0.175, Fog:0.15, Rain:0.125},
@@ -287,6 +291,7 @@ export const Globe = {
   'AT-VIE': assert<Location>({
     label:"Vienna", region:"North Europe", terrain:"Urban", flag: '🇦🇹', id: 3,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 48.21, longitude: 16.37,
     fact: "This city's office rooms are named after old coffee houses in the city.",
     weatherSpring:{Thunderstorm:0.05,Fog:0.025,Cloudy:0.2,Rain:0.15, Windy: 0.025},
     weatherSummer:{Cloudy:0.2,Thunderstorm:0.1,Rain:0.1,Fog:0.01, Windy: 0.025},
@@ -296,6 +301,7 @@ export const Globe = {
   'AU-MEL': assert<Location>({
     label:"Melbourne", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇦🇺', id: 4,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Australia/Melbourne', vivillon: 'river',
+    latitude: -37.81, longitude: 144.96,
     fact: "This city lets you grab breakfast and lunch with Vic.",
     weatherAutumn:{'Heat Wave':0.025,Thunderstorm:0.05,Fog:0.1,Cloudy:0.1,Rain:0.05, Windy: 0.05},
     weatherWinter:{Fog:0.15,"Diamond Dust":0.005,Snow:0.1,Rain:0.075,Cloudy:0.15, Windy: 0.05},
@@ -305,6 +311,7 @@ export const Globe = {
   'AU-SYD': assert<Location>({
     label:"Sydney", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇦🇺', id: 5,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Australia/Sydney', vivillon: 'river',
+    latitude: -33.87, longitude: 151.21,
     fact: "This city lets you grab lunch in the office in an art gallery.",
     weatherAutumn:{Fog:0.1,Cloudy:0.15,Rain:0.1,Thunderstorm:0.1, Windy: 0.05},
     weatherWinter:{Rain:0.05,Thunderstorm:0.05,Fog:0.1,Snow:0.15,Cloudy:0.15, Windy: 0.05},
@@ -314,6 +321,7 @@ export const Globe = {
   'BE-BRU': assert<Location>({
     label:"Brussels", region:"North Europe", terrain:"Urban", flag: '🇧🇪', id: 6,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Brussels', vivillon: 'polar',
+    latitude: 50.85, longitude: 4.36,
     fact: 'Grab a casserole for lunch in this office.',
     weatherSpring:{Cloudy:0.25, Rain:0.1, Snow:0.025},
     weatherSummer:{Thunderstorm:0.1,'Heat Wave':0.025,Rain:0.05,Cloudy:0.25},
@@ -323,6 +331,7 @@ export const Globe = {
   'BE-GBL': assert<Location>({
     label:"Baudour", region:"North Europe", terrain:"Grasslands", flag: '🇧🇪', id: 7,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Brussels', vivillon: 'polar',
+    latitude: 50.48, longitude: 3.84,
     fact: "This city's data center hosts great battle leagues.",
     weatherSpring:{Cloudy:0.2,'Heat Wave':0.01,Rain:0.15},
     weatherSummer:{Rain:0.05,'Heat Wave':0.075,Cloudy:0.2,Thunderstorm:0.125},
@@ -332,6 +341,7 @@ export const Globe = {
   'BR-BHZ': assert<Location>({
     label:"Belo Horizonte", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 8,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
+    latitude: -19.92, longitude: -43.94,
     fact: 'Where else but this city can you visit a beauty salon before the ball pit?',
     weatherAutumn:{Cloudy:0.1,Thunderstorm:0.1,Rain:0.1,Fog:0.1},
     weatherWinter:{Rain:0.175,Cloudy:0.1,Thunderstorm:0.025,Fog:0.1},
@@ -341,6 +351,7 @@ export const Globe = {
   'BR-GRU': assert<Location>({
     label:"Guarulhos", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 9,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
+    latitude: -23.45, longitude: -46.53,
     fact: "This city has a data center on an unnamed road.",
     weatherAutumn:{Fog:0.15,Rain:0.125,Thunderstorm:0.125,'Heat Wave':0.025,Cloudy:0.225},
     weatherWinter:{Thunderstorm:0.025,Rain:0.175,Fog:0.175,Cloudy:0.225},
@@ -350,6 +361,7 @@ export const Globe = {
   'BR-PRA': assert<Location>({
     label:"Praja Grande", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 10,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
+    latitude: -24.01, longitude: -46.41,
     fact: "While ships may enter a port, this city is where cables land.",
     weatherAutumn:{Fog:0.15,Cloudy:0.225,Rain:0.125,'Heat Wave':0.05,Thunderstorm:0.125},
     weatherWinter:{Cloudy:0.225,Thunderstorm:0.05,Fog:0.175,Rain:0.175},
@@ -359,6 +371,7 @@ export const Globe = {
   'BR-RIO': assert<Location>({
     label:"Rio de Janeiro", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 11,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
+    latitude: -22.91, longitude: -43.17,
     fact: "This city has a YouTube space overlooking a bay.",
     weatherAutumn:{Cloudy:0.225,'Heat Wave':0.025,Fog:0.075,Rain:0.175,Thunderstorm:0.125},
     weatherWinter:{Cloudy:0.225,Fog:0.1,Thunderstorm:0.05,Rain:0.2},
@@ -368,6 +381,7 @@ export const Globe = {
   'BR-SAO': assert<Location>({
     label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 12,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
+    latitude: -23.56, longitude: -46.64,
     fact: "You cannot digitize food, but this city has gigabytes of it.",
     weatherAutumn:{Rain:0.15,Cloudy:0.15,Fog:0.1},
     weatherWinter:{Cloudy:0.15,Snow:0.025,Fog:0.1,Rain:0.125},
@@ -377,6 +391,7 @@ export const Globe = {
   'CA-CAL': assert<Location>({
     label:"Calgary", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇨🇦', id: 13,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'icysnow', meteor: 'blue_meteor',
+    latitude: 51.04, longitude: -114.07,
     fact: "This city's office has an Ursaring proof garbage bin.",
     weatherSpring:{Rain:0.1,Cloudy:0.15,Snow:0.075,Fog:0.075, Windy: 0.05},
     weatherSummer:{Rain:0.075,Fog:0.05,'Heat Wave':0.01,Thunderstorm:0.075,Cloudy:0.15, Windy: 0.05},
@@ -386,6 +401,7 @@ export const Globe = {
   'CA-MON': assert<Location>({
     label:"Montreal", region:"North America", terrain:"Rural", flag: '🇨🇦', id: 14,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'icysnow',
+    latitude: 45.50, longitude: -73.57,
     fact: "This city's offices are named after trees much like Professors.",
     weatherSpring:{Rain:0.1,Snow:0.05,Fog:0.05,Cloudy:0.15,Thunderstorm:0.05, Windy: 0.025},
     weatherSummer:{Fog:0.05,Rain:0.1,Thunderstorm:0.1,Cloudy:0.15, Windy: 0.025},
@@ -395,6 +411,7 @@ export const Globe = {
   'CA-OTT': assert<Location>({
     label:"Ottawa", region:"North America", terrain:"Grasslands", flag: '🇨🇦', id: 15,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'icysnow',
+    latitude: 45.42, longitude: -75.70,
     fact: "This city's small Cloud office is close to queen.",
     weatherSpring:{Fog:0.05,Cloudy:0.2,Rain:0.1,Snow:0.05, Windy: 0.025},
     weatherSummer:{Cloudy:0.175,Rain:0.1,Thunderstorm:0.05,'Heat Wave':0.025,Fog:0.025, Windy: 0.025},
@@ -404,6 +421,7 @@ export const Globe = {
   'CA-TOR': assert<Location>({
     label:"Toronto", region:"North America", terrain:"Bay", flag: '🇨🇦', id: 16,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'icysnow',
+    latitude: 43.65, longitude: -79.38,
     fact: "This city's office was opened in 2002 near the king.",
     weatherWinter:{Rain:0.025,"Diamond Dust":0.0075,Fog:0.175,Cloudy:0.25,Snow:0.225, Windy: 0.025},
     weatherAutumn:{Rain:0.125,Cloudy:0.225,Snow:0.05,Fog:0.125, Windy: 0.025},
@@ -413,6 +431,7 @@ export const Globe = {
   'CA-VAN': assert<Location>({
     label:"Vancouver", region:"North America", terrain:"Bay", flag: '🇨🇦', id: 17,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'icysnow',
+    latitude: 49.28, longitude: -123.12,
     fact: 'This city has a large park with an aquarium and petting zoo.',
     weatherSpring:{Fog:0.2,Cloudy:0.25,Rain:0.125,Snow:0.025, Windy: 0.025},
     weatherSummer:{'Heat Wave':0.025,Thunderstorm:0.15,Fog:0.15,Cloudy:0.25,Rain:0.1, Windy: 0.025},
@@ -422,6 +441,7 @@ export const Globe = {
   'CA-WAT': assert<Location>({
     label:"Waterloo", region:"North America", terrain:"Grasslands", flag: '🇨🇦', id: 18,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'icysnow',
+    latitude: 43.46, longitude: -80.52,
     fact: "This city's office started with Reqwireless.",
     weatherSpring:{Snow:0.025,Fog:0.075,Cloudy:0.2,Rain:0.1, Windy: 0.025},
     weatherSummer:{Cloudy:0.2,Thunderstorm:0.075,Rain:0.075,Fog:0.05,'Heat Wave':0.075, Windy: 0.025},
@@ -431,6 +451,7 @@ export const Globe = {
   'CA-YEG': assert<Location>({
     label:"Edmonton", region:"North America", terrain:"Rural", flag: '🇨🇦', id: 19,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'icysnow',
+    latitude: 53.55, longitude: -113.49,
     fact: "This city's sole cafe is named after a famous astronomer.",
     weatherSpring:{Fog:0.025,Cloudy:0.125,"Diamond Dust":0.001,Rain:0.075,Snow:0.075, Windy: 0.025},
     weatherSummer:{Fog:0.01,Rain:0.075,Thunderstorm:0.05,Cloudy:0.15, Windy: 0.025},
@@ -440,6 +461,7 @@ export const Globe = {
   'CH-ZRH': assert<Location>({
     label:"Zürich", region:"North Europe", terrain:"Mountain", flag: '🇨🇭', id: 20,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Zurich', vivillon: 'polar', meteor: 'green_meteor',
+    latitude: 47.38, longitude: 8.54,
     fact: "This city has a cafe without spoons or knives.",
     weatherSpring:{Cloudy:0.25,Rain:0.1,Fog:0.05,"Diamond Dust":0.001,Snow:0.1, Windy: 0.05},
     weatherSummer:{Cloudy:0.25,Rain:0.1,Fog:0.1,Thunderstorm:0.1,'Heat Wave':0.05, Windy: 0.05},
@@ -449,6 +471,7 @@ export const Globe = {
   'CL-SCL': assert<Location>({
     label:"Santiago", region:"South America", terrain:"Mountain", flag: '🇨🇱', id: 21,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Santiago', vivillon: 'marine', meteor: 'indigo_meteor',
+    latitude: -33.45, longitude: -70.67,
     fact: "This city has a cafe named after a Nobel Prize-winning poet.",
     weatherAutumn:{Fog:0.125,Rain:0.1,Thunderstorm:0.05,Cloudy:0.2, Snow: 0.01, Windy: 0.025},
     weatherWinter:{Snow:0.125,Rain:0.075,Fog:0.15,"Diamond Dust":0.001,Cloudy:0.225, Windy: 0.025},
@@ -458,6 +481,7 @@ export const Globe = {
   'CN-GUA': assert<Location>({
     label:"Guangzhou", region:"Asia", terrain:"Urban", flag: '🇨🇳', id: 22,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai', vivillon: 'continental',
+    latitude: 23.13, longitude: 113.26,
     fact: 'This city is known as the "City of Flowers".',
     weatherSpring:{'Heat Wave':0.025,Rain:0.1,Thunderstorm:0.025,Cloudy:0.15,Fog:0.15},
     weatherSummer:{Fog:0.175,Thunderstorm:0.1,Cloudy:0.15,'Heat Wave':0.1,Rain:0.05},
@@ -467,6 +491,7 @@ export const Globe = {
   'CN-PEK': assert<Location>({
     label:"Beijing", region:"Asia", terrain:"Urban", flag: '🇨🇳', id: 23,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai', vivillon: 'continental',
+    latitude: 39.9, longitude: 116.41,
     fact: "This city's tech talk spaces are Universal at a Quantum level.",
     weatherSpring:{'Heat Wave':0.025,Snow:0.025,Rain:0.1,Fog:0.2,Cloudy:0.2},
     weatherSummer:{'Heat Wave':0.1,Fog:0.25,Thunderstorm:0.1,Cloudy:0.2,Rain:0.075},
@@ -476,6 +501,7 @@ export const Globe = {
   'CN-SHA': assert<Location>({
     label:"Shanghai", region:"Asia", terrain:"Urban", flag: '🇨🇳', id: 24,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai', vivillon: 'continental',
+    latitude: 31.23, longitude: 121.47,
     fact: "This city's office has cafes which are named after the city.",
     weatherSpring:{'Heat Wave':0.025,Cloudy:0.2,Rain:0.1,Fog:0.15},
     weatherSummer:{'Heat Wave':0.125,Cloudy:0.2,Thunderstorm:0.1,Rain:0.1,Fog:0.2},
@@ -485,6 +511,7 @@ export const Globe = {
   'CN-SZX': assert<Location>({
     label:"Shenzhen", region:"Asia", terrain:"Urban", flag: '🇨🇳', id: 25,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai', vivillon: 'continental',
+    latitude: 22.54, longitude: 114.06,
     fact: "This city has Pearly water at its beaches.",
     weatherSpring:{Rain:0.125,Cloudy:0.175,'Heat Wave':0.025,Fog:0.15},
     weatherSummer:{Fog:0.15,Thunderstorm:0.1,Rain:0.1,'Heat Wave':0.1,Cloudy:0.175},
@@ -494,6 +521,7 @@ export const Globe = {
   'CO-BOG': assert<Location>({
     label:"Bogota", region:"South America", terrain:"Rainforest", flag: '🇨🇴', id: 26,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Bogota', vivillon: 'archipelago',
+    latitude: 4.70, longitude: -74.07,
     fact: "This city's data centers are on both land and a satellite.",
     weatherAutumn:{Rain:0.1,Cloudy:0.15,Thunderstorm:0.2,"Sunny":0.5},
     weatherWinter:{Thunderstorm:0.25,"Sunny":0.5,Rain:0.05,Snow:0.01},
@@ -503,6 +531,7 @@ export const Globe = {
   'CZ-PRG': assert<Location>({
     label:"Prague", region: "North Europe", terrain:"Grasslands", flag: '🇨🇿', id: 27,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Prague', vivillon: 'polar',
+    latitude: 50.10, longitude: 14.42,
     fact: "This city's office is too small for a cafeteria, but does have a game room.",
     weatherSpring:{Cloudy:0.25,Thunderstorm:0.025,Rain:0.125, Snow: 0.01, Windy: 0.025},
     weatherSummer:{Rain:0.1,'Heat Wave':0.025,Thunderstorm:0.1,Cloudy:0.25, Windy: 0.025},
@@ -512,6 +541,7 @@ export const Globe = {
   'DE-BER': assert<Location>({
     label:"Berlin", region:"North Europe", terrain:"Urban", flag: '🇩🇪', id: 28,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin', vivillon: 'continental',
+    latitude: 51.52, longitude: 13.40,
     fact: "This city's office is in-between a museum spree",
     weatherSpring:{Cloudy:0.225,Rain:0.1,Snow:0.025},
     weatherSummer:{'Heat Wave':0.025,Rain:0.075,Thunderstorm:0.075,Cloudy:0.225},
@@ -521,6 +551,7 @@ export const Globe = {
   'DE-FRA': assert<Location>({
     label:"Frankfurt", region:"North Europe", terrain:"Grasslands", flag: '🇩🇪', id: 29,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin', vivillon: 'continental',
+    latitude: 50.12, longitude: 8.70,
     fact: "The city's office is located in a place that's not quite Manhattan",
     weatherSpring:{Cloudy:0.25,Fog:0.05,Thunderstorm:0.01,Rain:0.15, Snow: 0.01, Windy: 0.03},
     weatherSummer:{Cloudy:0.25,Thunderstorm:0.1,'Heat Wave':0.075,Rain:0.075, Windy: 0.03},
@@ -530,6 +561,7 @@ export const Globe = {
   'DE-HAM': assert<Location>({
     label:"Hamburg", region:"North Europe", terrain:"Bay", flag: '🇩🇪', id: 30,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin', vivillon: 'continental',
+    latitude: 53.58, longitude: 9.99,
     fact: "This city's office started when the first Googler from this country was hired.",
     weatherSpring:{Snow:0.025,Fog:0.1,Cloudy:0.15,Rain:0.1, Windy: 0.025},
     weatherSummer:{Fog:0.1,Cloudy:0.15,Rain:0.05,Thunderstorm:0.1, Windy: 0.025},
@@ -539,6 +571,7 @@ export const Globe = {
   'DE-MUC': assert<Location>({
     label:"Munich", region:"North Europe", terrain:"Urban", flag: '🇩🇪', id: 31,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin', vivillon: 'continental',
+    latitude: 48.14, longitude: 11.59,
     fact: "To welcome Nooglers in this office, a Bavarian Olympic competition is held.",
     weatherSpring:{Cloudy:0.15,Rain:0.1,Thunderstorm:0.05,Fog:0.025},
     weatherSummer:{Fog:0.025,Thunderstorm:0.125,'Heat Wave':0.075,Rain:0.05,Cloudy:0.15},
@@ -548,6 +581,7 @@ export const Globe = {
   'DK-AAR': assert<Location>({
     label:"Aarhus", region:"North Europe", terrain:"Bay", flag: '🇩🇰', id: 32,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'continental',
+    latitude: 55.68, longitude: 9.27,
     fact: "This city's sole cafe is named after a Tolkein geographical place or an art museum",
     weatherSpring:{Fog:0.15,Rain:0.175,Cloudy:0.25,Snow:0.075, Windy: 0.03},
     weatherSummer:{Rain:0.15,Fog:0.1,Thunderstorm:0.05,Cloudy:0.25, Windy: 0.03},
@@ -557,6 +591,7 @@ export const Globe = {
   'DK-BLL': assert<Location>({
     label:"Fredericia", region:"North Europe", terrain:"Bay", flag: '🇩🇰', id: 33,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'continental',
+    latitude: 55.70, longitude: 9.27,
     fact: "This city's data center is not next to the foot soldier but you can get there on foot",
     weatherSpring:{Fog:0.15,Rain:0.18,Cloudy:0.25,Snow:0.07, Windy: 0.03},
     weatherSummer:{Rain:0.16,Fog:0.1,Thunderstorm:0.06,Cloudy:0.25, Windy: 0.03},
@@ -566,6 +601,7 @@ export const Globe = {
   'DK-CPH': assert<Location>({
     label:"Copenhagen", region:"North Europe", terrain:"Bay", flag: '🇩🇰', id: 34,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'continental',
+    latitude: 55.75, longitude: 9.32,
     fact: "If you are visiting this city's office, take some time to see oldest open air museum",
     weatherSpring:{Rain:0.15,Fog:0.1,Cloudy:0.2,Snow:0.05, Windy: 0.03},
     weatherSummer:{'Heat Wave':0.01,Rain:0.125,Cloudy:0.2,Fog:0.075,Thunderstorm:0.1, Windy: 0.03},
@@ -575,6 +611,7 @@ export const Globe = {
   'EG-CAI': assert<Location>({
     label:"Cairo", region:"Mediterranean", terrain:"Bay", flag: '🇪🇬', id: 35,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens', vivillon: 'marine',
+    latitude: 29.83, longitude: 31.12,
     fact: "When you take a phone call in this city's office, you do not need to bring your own heels.",
     weatherSpring:{Fog:0.1,Sandstorm:0.125,Cloudy:0.15,'Heat Wave':0.025,Rain:0.05, Windy: 0.075},
     weatherSummer:{Sandstorm:0.125,Cloudy:0.175,Rain:0.05,Fog:0.1,'Heat Wave':0.075, Windy: 0.075},
@@ -584,6 +621,7 @@ export const Globe = {
   'ES-MAD': assert<Location>({
     label:"Madrid", region:"North Europe", terrain:"Rural", flag: '🇪🇸', id: 36,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'marine',
+    latitude: 40.42, longitude: -3.66,
     fact: "When you get food here, take a look for famous paintings from the namesake.",
     weatherSpring:{Rain:0.15,'Heat Wave':0.025,Thunderstorm:0.025,Cloudy:0.15, Snow: 0.01, Windy: 0.025},
     weatherSummer:{Cloudy:0.15,Thunderstorm:0.1,Rain:0.075,'Heat Wave':0.1, Windy: 0.025},
@@ -593,6 +631,7 @@ export const Globe = {
   'ES-MLG': assert<Location>({
     label:"Malaga", region:"Mediterranean", terrain:"Beach", flag: '🇪🇸', id: 37,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'marine',
+    latitude: 36.45, longitude: -5.09,
     fact: "This city's office may be futuristic, but it is one of the oldest cities in Europe.",
     weatherSpring:{Thunderstorm:0.01,Cloudy:0.1,'Heat Wave':0.01,Fog:0.11,Rain:0.1, Sandstorm: 0.05, Windy: 0.05},
     weatherSummer:{'Heat Wave':0.125,Thunderstorm:0.1,Fog:0.075,Cloudy:0.1,Rain:0.075, Sandstorm: 0.05, Windy: 0.05},
@@ -611,6 +650,7 @@ export const Globe = {
   'FI-HEL': assert<Location>({
     label:"Helsinki", region:"North Europe", terrain:"Bay", icyRock: true, flag: '🇫🇮', id: 39,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens', vivillon: 'icysnow',
+    latitude: 60.17, longitude: 24.94,
     fact: "You can work in this city's office when luna is new, a crescent, or full.",
     weatherSpring:{Fog:0.1,Snow:0.05,Rain:0.1,Cloudy:0.2},
     weatherSummer:{Cloudy:0.2,Rain:0.1,Fog:0.075,Thunderstorm:0.1},
@@ -620,6 +660,7 @@ export const Globe = {
   'FI-LPP': assert<Location>({
     label:"Hamina", region:"North Europe", terrain:"Bay", icyRock: true, flag: '🇫🇮', id: 40,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens', vivillon: 'icysnow',
+    latitude: 60.57, longitude: 27.19,
     fact: "This city's data center started with the purchase of a paper mill.",
     weatherSpring:{Rain:0.15,Cloudy:0.225,Fog:0.125,Snow:0.075},
     weatherSummer:{Cloudy:0.2,Thunderstorm:0.1,Fog:0.1,Rain:0.125},
@@ -629,6 +670,7 @@ export const Globe = {
   'FR-GNB': assert<Location>({
     label:"Grenoble", region:"North Europe", terrain: "Mountain", flag: '🇫🇷', id: 41,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'meadow', meteor: 'orange_meteor',
+    latitude: 45.80, longitude: 5.80,
     fact: "This city's office will make you feel like you've climbed Everest",
     weatherSpring:{Rain:0.125,Thunderstorm:0.01,Snow:0.05,Cloudy:0.2, Windy: 0.05},
     weatherSummer:{Rain:0.1,Thunderstorm:0.1,Cloudy:0.2,'Heat Wave':0.1, Windy: 0.05},
@@ -638,6 +680,7 @@ export const Globe = {
   'FR-PAR': assert<Location>({
     label:"Paris", region:"North Europe", terrain:"Gardens", flag: '🇫🇷', id: 42,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'meadow', flower: 'blue',
+    latitude: 48.86, longitude: 2.35,
     fact: "This city's office is full of nice people to be in Kahoots with",
     weatherSpring:{Cloudy:0.1,Thunderstorm:0.1,Rain:0.1, Snow: 0.01},
     weatherSummer:{'Heat Wave':0.1,Rain:0.1,Thunderstorm:0.15,Cloudy:0.1},
@@ -647,6 +690,7 @@ export const Globe = {
   'FR-RNS': assert<Location>({
     label:"Rennes", region:"North Europe", terrain:"Gardens", flag: '🇫🇷', id: 43,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'meadow', flower: 'orange',
+    latitude: 48.12, longitude: 1.68,
     fact: "This city's office overlooks a park, but may have closed. A search finds it in Mountain View.",
     weatherSpring:{Thunderstorm:0.025,Rain:0.1,Cloudy:0.2, Snow: 0.01},
     weatherSummer:{Rain:0.05,Thunderstorm:0.1,Cloudy:0.2,'Heat Wave':0.05},
@@ -656,6 +700,7 @@ export const Globe = {
   'GH-ACC': assert<Location>({
     label:"Accra", region:"Africa / Middle East", terrain:"Grasslands", flag: '🇬🇭', id: 44,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Etc/GMT', vivillon: 'jungle',
+    latitude: 5.67, longitude: -0.16,
     fact: "Everyone who works in this office is brainiac",
     weatherSpring:{'Heat Wave':0.1,Cloudy:0.15,Fog:0.15,Rain:0.1,Thunderstorm:0.1, Windy: 0.05},
     weatherSummer:{Cloudy:0.15,Rain:0.01,Fog:0.15,'Heat Wave':0.2,Thunderstorm:0.2, Windy: 0.05},
@@ -665,6 +710,7 @@ export const Globe = {
   'GR-ATH': assert<Location>({
     label:"Athens", region:"Mediterranean", terrain:"Bay", flag: '🇬🇷', id: 45,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens', vivillon: 'polar',
+    latitude: 37.98, longitude: 23.74,
     fact: "When you visit this office, you ironically cannot vote for which cafe you visit as there is only one.",
     weatherSpring:{Cloudy:0.2,Fog:0.1,Rain:0.125,Thunderstorm:0.05,'Heat Wave':0.05, Windy: 0.05},
     weatherSummer:{Rain:0.1,Cloudy:0.2,'Heat Wave':0.125,Thunderstorm:0.125,Fog:0.075, Windy: 0.05},
@@ -674,6 +720,7 @@ export const Globe = {
   'HK-HKG': assert<Location>({
     label:"Hong Kong", region:"Asia", terrain:"Urban", flag: '🇭🇰', id: 46,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Hong_Kong', vivillon: 'monsoon',
+    latitude: 22.28, longitude: 114.16,
     fact: "This city's office is in Times Square. No, not that one.",
     weatherSpring:{'Heat Wave':0.025,Rain:0.1,Fog:0.15,Thunderstorm:0.025,Cloudy:0.15},
     weatherSummer:{Fog:0.125,'Heat Wave':0.075,Thunderstorm:0.1,Rain:0.05,Cloudy:0.15},
@@ -683,6 +730,7 @@ export const Globe = {
   'HR-ZAG': assert<Location>({
     label:"Zagreb", terrain:"Grasslands", region: "Mediterranean", flag: '🇭🇷', id: 47,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 45.71, longitude: 16.09,
     fact: "This city's name dates back to the twelfth century",
     weatherSpring:{Rain:0.1,Cloudy:0.15,Thunderstorm:0.05,Fog:0.1, Windy: 0.025},
     weatherSummer:{Cloudy:0.15,'Heat Wave':0.125,Fog:0.05,Rain:0.1,Thunderstorm:0.125, Windy: 0.025},
@@ -692,6 +740,7 @@ export const Globe = {
   'HU-BUD': assert<Location>({
     label:"Budapest", region:"North Europe", terrain:"Rural", flag: '🇭🇺', id: 48,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 47.50, longitude: 19.05,
     fact: "When you visit this city you should bolt around to its many old bathhouses",
     weatherSpring:{Rain:0.125,'Heat Wave':0.025,Cloudy:0.2,Thunderstorm:0.025, Windy: 0.025},
     weatherSummer:{Cloudy:0.2,Thunderstorm:0.1,Rain:0.1,'Heat Wave':0.1, Windy: 0.025},
@@ -701,6 +750,7 @@ export const Globe = {
   'ID-CGK': assert<Location>({
     label:"Jakarta", region:"Pacific Islands", terrain:"Tropical", flag: '🇮🇩', id: 49,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Jakarta', vivillon: 'sun',
+    latitude: 6.13, longitude: 106.87,
     fact: "This city is among the oldest in the Southeast Asian region.",
     weatherAutumn:{Cloudy:0.1,'Heat Wave':0.1,Fog:0.15,Thunderstorm:0.05,Rain:0.15, Windy: 0.01},
     weatherWinter:{Thunderstorm:0.05,Fog:0.15,Cloudy:0.1,Rain:0.2, Windy: 0.01},
@@ -710,6 +760,7 @@ export const Globe = {
   'IE-DUB': assert<Location>({
     label:"Dublin", region:"North Europe", terrain:"Grasslands", flag: '🇮🇪', id: 50,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Dublin', vivillon: 'garden',
+    latitude: 53.34, longitude: -8.87,
     fact: "All of us can take advantage of the wall of wisdom in this city's office.",
     weatherSpring:{Fog:0.05,Thunderstorm:0.15,Cloudy:0.2,Rain:0.15, Snow: 0.025, Windy: 0.025},
     weatherSummer:{Fog:0.05,Cloudy:0.2,Thunderstorm:0.2,'Heat Wave':0.1,Rain:0.1, Windy: 0.025},
@@ -719,6 +770,7 @@ export const Globe = {
   'IL-HFA': assert<Location>({
     label:"Haifa", region:"Africa / Middle East", terrain:"Desert", flag: '🇮🇱', id: 51,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Jerusalem', vivillon: 'sandstorm',
+    latitude: 32.79, longitude: 34.99,
     fact: "Take the 101 to this office. No, the other one.",
     weatherSpring:{Sandstorm:0.125,Fog:0.025,Cloudy:0.05,Rain:0.025, Windy: 0.03},
     weatherSummer:{Cloudy:0.05,Sandstorm:0.125,Fog:0.025,Thunderstorm:0.05,Rain:0.01,'Heat Wave':0.05, Windy: 0.03},
@@ -728,6 +780,7 @@ export const Globe = {
   'IL-TLV': assert<Location>({
     label:"Tel Aviv", region:"Africa / Middle East", terrain:"Desert", flag: '🇮🇱', id: 52,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Jerusalem', vivillon: 'sandstorm',
+    latitude: 32.09, longitude: 34.78,
     fact: "If you find the secret game room in this office let me know. I will be in the multistory library.",
     weatherSpring:{'Heat Wave':0.1,Sandstorm:0.125,Fog:0.05,Cloudy:0.05,Rain:0.01, Windy: 0.05},
     weatherSummer:{Sandstorm:0.125,Cloudy:0.05,'Heat Wave':0.25,Fog:0.05,Rain:0.05, Windy: 0.05},
@@ -737,6 +790,7 @@ export const Globe = {
   'IN-BLR': assert<Location>({
     label:"Bangalore", region:"Asia", terrain:"Urban", flag: '🇮🇳', id: 53,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Kolkata', vivillon: 'monsoon',
+    latitude: 12.97, longitude: 77.69,
     fact: "This city's office opened in 2004 and is in a Silicon Valley",
     weatherSpring:{Rain:0.1,Cloudy:0.075,Fog:0.075},
     weatherSummer:{Cloudy:0.075,Rain:0.05,Fog:0.075, 'Heat Wave': 0.025, 'Thunderstorm': 0.1},
@@ -746,6 +800,7 @@ export const Globe = {
   'IN-HYD': assert<Location>({
     label:"Hyderabad", region:"Asia", terrain:"Urban", flag: '🇮🇳', id: 54,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Kolkata', vivillon: 'monsoon',
+    latitude: 16.77, longitude: 78.42,
     fact: "This city's office has airplane food",
     weatherSpring:{Rain:0.125,Cloudy:0.075,Fog:0.075},
     weatherSummer:{Cloudy:0.075,Rain:0.05,Fog:0.075, 'Thunderstorm': 0.1, 'Heat Wave':0.1},
@@ -755,6 +810,7 @@ export const Globe = {
   'IT-MIL': assert<Location>({
     label:"Milan", region:"North Europe", terrain:"Grasslands", flag: '🇮🇹', id: 55,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'marine',
+    latitude: 45.69, longitude: 9.11,
     fact: "This city is notable for its high fashion that draws in many from around the world.",
     weatherSpring:{Thunderstorm:0.05,'Heat Wave':0.025,Cloudy:0.125,Rain:0.125, Snow: 0.01, Windy: 0.05},
     weatherSummer:{Thunderstorm:0.1,Cloudy:0.125,'Heat Wave':0.1,Rain:0.125, Windy: 0.05},
@@ -764,6 +820,7 @@ export const Globe = {
   'IT-ROM': assert<Location>({
     label:"Rome", region:"Mediterranean", terrain:"Gardens", flag: '🇮🇹', id: 56,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'marine', flower: 'red',
+    latitude: 41.45, longitude: 12.50,
     fact: "This city's office has one conference room that makes you daydream of summer",
     weatherSpring:{'Heat Wave':0.05,Thunderstorm:0.05,Rain:0.1,Cloudy:0.15, Windy: 0.05},
     weatherSummer:{Rain:0.1,Cloudy:0.15,Thunderstorm:0.15,'Heat Wave':0.15, Windy: 0.05},
@@ -773,6 +830,7 @@ export const Globe = {
   'JP-FUK': assert<Location>({
     label:"Fukuoka", region:"Asia", terrain:"Beach", flag: '🇯🇵', id: 57,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo', vivillon: 'elegant',
+    latitude: 33.59, longitude: 130.60,
     fact: "This city's office gives you a view across the sea to another country",
     weatherSpring:{Rain:0.15,Snow:0.025,Cloudy:0.15,Fog:0.1, Sandstorm: 0.025},
     weatherSummer:{Rain:0.1,Thunderstorm:0.1,Fog:0.075,'Heat Wave':0.05,Cloudy:0.15, Sandstorm: 0.025},
@@ -782,6 +840,7 @@ export const Globe = {
   'JP-KIX': assert<Location>({
     label:"Sanda", region:"Asia", terrain:"Rural", flag: '🇯🇵', id: 58,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo', vivillon: 'elegant',
+    latitude: 34.34, longitude: 139.60,
     fact: "This city is named after its numerous plots of crops",
     weatherSpring:{Snow:0.025,Rain:0.1,Fog:0.01,Cloudy:0.125},
     weatherSummer:{Thunderstorm:0.1,Fog:0.01,Rain:0.1,Cloudy:0.1},
@@ -791,6 +850,7 @@ export const Globe = {
   'JP-NRT': assert<Location>({
     label:"Chiba", region:"Asia", terrain:"Urban", flag: '🇯🇵', id: 59,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo', vivillon: 'elegant',
+    latitude: 35.67, longitude: 141.63,
     fact: "This minor capital city has the longest monorail in the world",
     weatherSpring:{Snow:0.01,Cloudy:0.15,Rain:0.125,Fog:0.1},
     weatherSummer:{Fog:0.075,Rain:0.1,Thunderstorm:0.1,Cloudy:0.15,'Heat Wave':0.05},
@@ -800,6 +860,7 @@ export const Globe = {
   'JP-OSA': assert<Location>({
     label:"Osaka", region:"Asia", terrain:"Beach", flag: '🇯🇵', id: 60,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo', vivillon: 'elegant',
+    latitude: 34.53, longitude: 135.59,
     fact: "This city is known for its athletic buffaloes and tigers",
     weatherSpring:{Snow:0.025,Rain:0.125,Fog:0.1,Cloudy:0.175, Sandstorm: 0.025},
     weatherSummer:{Rain:0.1,Thunderstorm:0.1,Cloudy:0.175,'Heat Wave':0.025,Fog:0.1, Sandstorm: 0.025},
@@ -809,6 +870,7 @@ export const Globe = {
   'JP-TOK': assert<Location>({
     label:"Tokyo", region:"Asia", terrain:"Urban", flag: '🇯🇵', id: 61,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo', vivillon: 'elegant',
+    latitude: 35.69, longitude: 139.68,
     fact: "This city's office has a flower arrangement amenity",
     weatherSpring:{Thunderstorm:0.05,Rain:0.05,Snow:0.05,Fog:0.05,Cloudy:0.2},
     weatherSummer:{Cloudy:0.2,Thunderstorm:0.1,'Heat Wave':0.1,Rain:0.1,Fog:0.05},
@@ -818,6 +880,7 @@ export const Globe = {
   'KE-NBO': assert<Location>({
     label:"Nairobi", region:"Africa / Middle East", terrain:"Grasslands", flag: '🇰🇪', id: 62,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Africa/Nairobi', vivillon: 'river',
+    latitude: 1.29, longitude: 36.82,
     fact: 'This city is green in the day and its color at night is to be determined',
     weatherAutumn:{Thunderstorm:0.075,Rain:0.1,Cloudy:0.15,'Heat Wave':0.025, Windy: 0.025},
     weatherWinter:{Thunderstorm:0.125,Cloudy:0.2,'Heat Wave':0.1,Rain:0.075, Windy: 0.025},
@@ -827,6 +890,7 @@ export const Globe = {
   'KR-ICN': assert<Location>({
     label:"Anyang-Si", region:"Asia", terrain:"Beach", flag: '🇰🇷', id: 63,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Seoul', vivillon: 'continental',
+    latitude: 39.92, longitude: 113.55,
     fact: "This city is livable, something that makes its citizens proud",
     weatherSpring:{Cloudy:0.175,Snow:0.025,Fog:0.1,Rain:0.175,Thunderstorm:0.05, Sandstorm: 0.025},
     weatherSummer:{Cloudy:0.15,Thunderstorm:0.125,Rain:0.1,Fog:0.075,'Heat Wave':0.05, Sandstorm: 0.025},
@@ -836,6 +900,7 @@ export const Globe = {
   'KR-SEO': assert<Location>({
     label:"Seoul", region:"Asia", terrain:"Beach", flag: '🇰🇷', id: 64,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Seoul', vivillon: 'continental',
+    latitude: 37.57, longitude: 126.98,
     fact: "This city's famed palace is over six hundred years old.",
     weatherSpring:{Thunderstorm:0.05,Cloudy:0.1,Rain:0.1,Snow:0.025,Fog:0.1, Sandstorm: 0.025},
     weatherSummer:{Fog:0.1,'Heat Wave':0.075,Thunderstorm:0.125,Rain:0.025,Cloudy:0.1, Sandstorm: 0.025},
@@ -845,6 +910,7 @@ export const Globe = {
   'LT-VNO': assert<Location>({
     label:"Vilnius", region:"North Europe", terrain:"Rural", flag: '🇱🇹', id: 65,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens', vivillon: 'polar',
+    latitude: 54.69, longitude: 25.28,
     fact: "In its old town days this city held a large Jewish population",
     weatherSpring:{Cloudy:0.2,Rain:0.1,Snow:0.025, Windy: 0.025},
     weatherSummer:{Rain:0.1,Cloudy:0.2,Thunderstorm:0.05, Windy: 0.025},
@@ -854,7 +920,8 @@ export const Globe = {
   'MX-MEX': assert<Location>({
     label:"Mexico City", region:"North America", terrain:"Desert", flag: '🇲🇽', id: 66,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'archipelago',
-    fact: "Not far from this city are the ruins of a ancient city now uninhabited.",
+    latitude: 19.42, longitude: -99.13,
+    fact: "Not far from this city are the ruins of an ancient city now uninhabited.",
     weatherSpring:{Cloudy:0.15,Rain:0.025,Sandstorm:0.125,'Heat Wave':0.025, Windy: 0.1},
     weatherSummer:{Sandstorm:0.125,'Heat Wave':0.15,Thunderstorm:0.05,Cloudy:0.15,Rain:0.025, Windy: 0.1},
     weatherAutumn:{Sandstorm:0.125,'Heat Wave':0.05,Rain:0.025,Cloudy:0.15, Windy: 0.1},
@@ -863,6 +930,7 @@ export const Globe = {
   'MY-KUL': assert<Location>({
     label:"Kuala Lumpur", region:"Pacific Islands", terrain:"Tropical", flag: '🇲🇾', id: 67,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Kuala_Lumpur', vivillon: 'jungle',
+    latitude: 3.16, longitude: 101.71,
     fact: "Two rivers join in this city, though it is no longer muddy",
     weatherSpring:{Rain:0.1,Fog:0.05, Thunderstorm:0.15,Cloudy:0.1,'Heat Wave':0.05},
     weatherSummer:{Thunderstorm:0.1,Cloudy:0.1,Fog:0.05,Rain:0.15},
@@ -872,6 +940,7 @@ export const Globe = {
   'NG-LAG': assert<Location>({
     label:"Lagos", region:"Africa / Middle East", terrain:"Beach", flag: '🇳🇬', id: 68,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Africa/Lagos', vivillon: 'river',
+    latitude: 6.52, longitude: 3.38,
     fact: "This coastal city has a park where you're free to listen to concerts",
     weatherSpring:{Fog:0.1,Rain:0.15,Cloudy:0.175,Thunderstorm:0.05,'Heat Wave':0.05, Sandstorm: 0.025},
     weatherSummer:{Rain:0.075,Thunderstorm:0.2,'Heat Wave':0.25,Fog:0.1,Cloudy:0.175, Sandstorm: 0.025},
@@ -881,6 +950,7 @@ export const Globe = {
   'NL-GRQ': assert<Location>({
     label:"Groningen", region:"North Europe", terrain:"Bay", flag: '🇳🇱', id: 69,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 52.92, longitude: 5.97,
     fact: "This city is known for its film festival of bikers",
     weatherSpring:{Rain:0.125,Fog:0.15,Snow:0.1,Cloudy:0.175,"Diamond Dust":0.0025},
     weatherSummer:{Rain:0.1,Fog:0.125,'Heat Wave':0.025,Cloudy:0.175,Thunderstorm:0.025},
@@ -890,6 +960,7 @@ export const Globe = {
   'NO-OSL': assert<Location>({
     label:"Oslo", region:"North Europe", terrain:"Bay", flag: '🇳🇴', id: 70,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'tundra',
+    latitude: 59.96, longitude: 10.46,
     fact: "Visiting the city's muesums will make you want to scream",
     weatherSpring:{Fog:0.125,Cloudy:0.15,Snow:0.1,"Diamond Dust":0.001,Rain:0.075},
     weatherSummer:{Fog:0.1,Cloudy:0.175,Rain:0.125},
@@ -899,6 +970,7 @@ export const Globe = {
   'NZ-AKL': assert<Location>({
     label:"Auckland", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇳🇿', id: 71,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Pacific/Auckland', vivillon: 'garden',
+    latitude: -36.90, longitude: 174.81,
     fact: "With some irony, you can get hot soup in this city's office",
     weatherAutumn:{Fog:0.125,Thunderstorm:0.075,Cloudy:0.15,Rain:0.125, Windy: 0.05},
     weatherWinter:{Fog:0.15,Rain:0.075,Snow:0.05,"Diamond Dust":0.001,Cloudy:0.175, Windy: 0.05},
@@ -908,6 +980,7 @@ export const Globe = {
   'NZ-WLG': assert<Location>({
     label:"Wellington", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇳🇿', id: 72,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Pacific/Auckland', vivillon: 'garden',
+    latitude: -41.28, longitude: 174.81,
     fact: "Overlooking the bay, this city's office is as relaxing as a lamb",
     weatherAutumn:{Fog:0.15,Cloudy:0.125,Thunderstorm:0.05,Rain:0.1, Windy: 0.05},
     weatherWinter:{Fog:0.175,"Diamond Dust":0.002,Snow:0.075,Cloudy:0.15,Rain:0.075, Windy: 0.05},
@@ -917,6 +990,7 @@ export const Globe = {
   'PE-LIM': assert<Location>({
     label:"Lima", region:"South America", terrain:"Mountain", flag: '🇵🇪', id: 73,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Lima', vivillon: 'savanna', meteor: 'red_meteor',
+    latitude: -12.80, longitude: -77.00,
     fact: "When you're in this country, take a chance to visit a landmark not named after a Pokémon",
     weatherAutumn:{'Heat Wave':0.05,Rain:0.2,Thunderstorm:0.1,Cloudy:0.2,Fog:0.15},
     weatherWinter:{Snow:0.025,Cloudy:0.225,Thunderstorm:0.025,Fog:0.1,Rain:0.2},
@@ -926,6 +1000,7 @@ export const Globe = {
   'PH-CEB': assert<Location>({
     label:"Cebu City", region:"Pacific Islands", terrain:"Beach", flag: '🇵🇭', id: 74,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Manila', vivillon: 'ocean',
+    latitude: 10.65, longitude: 103.93,
     fact: "This old trading city is great place to get creative as you stare into the sea",
     weatherSpring:{Rain:0.1,Cloudy:0.15,Fog:0.05,'Heat Wave':0.1,Thunderstorm:0.1, Sandstorm: 0.025},
     weatherSummer:{Fog:0.05,'Heat Wave':0.15,Rain:0.025,Thunderstorm:0.2,Cloudy:0.15, Sandstorm: 0.025},
@@ -935,6 +1010,7 @@ export const Globe = {
   'PH-MNL': assert<Location>({
     label:"Manila", region:"Pacific Islands", terrain:"Beach", flag: '🇵🇭', id: 75,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Manila', vivillon: 'ocean',
+    latitude: 14.59, longitude: 121.00,
     fact: "This queen city has grown plants that yield a colorful dye",
     weatherSpring:{Thunderstorm:0.1,Fog:0.05,Cloudy:0.15,'Heat Wave':0.05,Rain:0.075, Sandstorm: 0.025},
     weatherSummer:{Rain:0.05,Fog:0.05,'Heat Wave':0.125,Thunderstorm:0.125,Cloudy:0.15, Sandstorm: 0.025},
@@ -944,6 +1020,7 @@ export const Globe = {
   'PH-QZT': assert<Location>({
     label:"Quezon City", region:"Pacific Islands", terrain:"Beach", flag: '🇵🇭', id: 76,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Manila', vivillon: 'ocean',
+    latitude: 16.46, longitude: 121.06,
     fact: "When in this city, you can really see the stars",
     weatherSpring:{Fog:0.05,Rain:0.125,Thunderstorm:0.075,'Heat Wave':0.075,Cloudy:0.15, Sandstorm: 0.025},
     weatherSummer:{Fog:0.025,Thunderstorm:0.125,'Heat Wave':0.15,Rain:0.075,Cloudy:0.15, Sandstorm: 0.025},
@@ -953,6 +1030,7 @@ export const Globe = {
   'PL-KRK': assert<Location>({
     label:"Krakow", region:"North Europe", terrain:"Grasslands", flag: '🇵🇱', id: 77,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 50.09, longitude: 19.19,
     fact: "This city is said to have been build over a dragon's cave",
     weatherSpring:{Rain:0.15,Snow:0.03,Cloudy:0.225,Thunderstorm:0.025, Windy: 0.05},
     weatherSummer:{Cloudy:0.225,'Heat Wave':0.075,Rain:0.1,Thunderstorm:0.1, Windy: 0.05},
@@ -962,6 +1040,7 @@ export const Globe = {
   'PL-WAW': assert<Location>({
     label:"Warsaw", region:"North Europe", terrain:"Grasslands", flag: '🇵🇱', id: 78,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 52.25, longitude: 21.06,
     fact: "To find the cafe in the city's office, follow the north star",
     weatherSpring:{Thunderstorm:0.05,Fog:0.05,Cloudy:0.25,Rain:0.1, Snow: 0.025, Windy: 0.05},
     weatherSummer:{Fog:0.05,Cloudy:0.25,'Heat Wave':0.025,Rain:0.05,Thunderstorm:0.1, Windy: 0.05},
@@ -971,6 +1050,7 @@ export const Globe = {
   'PL-WRO': assert<Location>({
     label:"Wroclaw", region:"North Europe", terrain:"Rural", flag: '🇵🇱', id: 79,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 51.12, longitude: 19.96,
     fact: "When walking around this city, look out for bronze dwarves",
     weatherSpring:{Cloudy:0.225,Rain:0.15,Thunderstorm:0.05,Snow:0.025, Windy: 0.025},
     weatherSummer:{'Heat Wave':0.05,Cloudy:0.225,Rain:0.075,Thunderstorm:0.1, Windy: 0.025},
@@ -980,6 +1060,7 @@ export const Globe = {
   'PT-LIS': assert<Location>({
     label:"Lisbon", region:"North Europe", terrain:"Beach", flag: '🇵🇹', id: 80,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London', vivillon: 'marine',
+    latitude: 38.72, longitude: -9.18,
     fact: 'This city is in west Europe. But like, very west.',
     weatherSpring:{Fog:0.1,Rain:0.1,Thunderstorm:0.01,Cloudy:0.15,'Heat Wave':0.01, Sandstorm: 0.025},
     weatherSummer:{Thunderstorm:0.075,Fog:0.1,'Heat Wave':0.1,Cloudy:0.125,Rain:0.075, Sandstorm: 0.025},
@@ -989,6 +1070,7 @@ export const Globe = {
   'RO-BUH': assert<Location>({
     label:"Bucharest", region:"North Europe", terrain:"Rural", flag: '🇷🇴', id: 81,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens', vivillon: 'polar',
+    latitude: 47.18, longitude: 26.03,
     fact: "This city's famous palace contains the burial place of a famed prince",
     weatherSpring:{Rain:0.125,Thunderstorm:0.025,Fog:0.025,Cloudy:0.2, Windy: 0.025},
     weatherSummer:{Cloudy:0.175,Rain:0.075,'Heat Wave':0.1,Thunderstorm:0.1, Windy: 0.025},
@@ -998,6 +1080,7 @@ export const Globe = {
   'RU-MSK': assert<Location>({
     label:"Moscow", region:"North Europe", terrain:"Urban", flag: '🇷🇺', id: 82,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Moscow', vivillon: 'icysnow',
+    latitude: 55.76, longitude: 37.62,
     fact: "This city's office lets you make manicure appointments on Mondays and Fridays",
     weatherSpring:{Cloudy:0.2,Rain:0.1,Snow:0.05},
     weatherSummer:{Cloudy:0.2,'Heat Wave':0.01,Rain:0.075,Thunderstorm:0.075},
@@ -1007,6 +1090,7 @@ export const Globe = {
   'SE-STO': assert<Location>({
     label:"Stockholm", region:"North Europe", terrain:"Bay", flag: '🇸🇪', id: 83,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 59.28, longitude: 18.06,
     fact: "The first office in this city started in August of 2004. The most recent move was in October 2009.",
     weatherSpring:{Snow:0.05,Fog:0.15,Cloudy:0.15,Rain:0.125},
     weatherSummer:{Thunderstorm:0.05,Rain:0.1,Fog:0.125,Cloudy:0.15},
@@ -1016,6 +1100,7 @@ export const Globe = {
   'SG-SIN': assert<Location>({
     label:"Singapore", region:"Pacific Islands", terrain:"Tropical", flag: '🇸🇬', id: 84,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Singapore', vivillon: 'sun',
+    latitude: 1.35, longitude: 103.82,
     fact: "One cafe in this city's office would be a good fit for Pikachu, Jolteon, and Voltorb", // TODO Geez this is super obscure
     weatherAutumn:{Rain:0.15,Thunderstorm:0.15,Fog:0.15,Cloudy:0.15},
     weatherWinter:{'Heat Wave':0.2,Rain:0.1,Fog:0.15,Cloudy:0.15,Thunderstorm:0.2},
@@ -1025,6 +1110,7 @@ export const Globe = {
   'SK-BTS': assert<Location>({
     label:"Bratislava", region:"North Europe", terrain:"Rural", flag: '🇸🇰', id: 85,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'polar',
+    latitude: 48.11, longitude: 18.02,
     fact: "This is the most stary city",
     weatherSpring:{'Heat Wave':0.025,Thunderstorm:0.025,Cloudy:0.2,Rain:0.125,Fog:0.025, Windy: 0.025},
     weatherSummer:{Cloudy:0.2,Rain:0.1,Thunderstorm:0.125,'Heat Wave':0.125, Windy: 0.025},
@@ -1034,6 +1120,7 @@ export const Globe = {
   'TH-BKK': assert<Location>({
     label:"Bangkok", region:"Asia", terrain:"Grasslands", flag: '🇹🇭', id: 86,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Bangkok', vivillon: 'sun',
+    latitude: 13.76, longitude: 100.52,
     fact: "This city started as a trading post in the fifteenth century and continues to be a popular place for tourists", // TODO Might be too vague
     weatherSpring:{Fog:0.05,Rain:0.1,Cloudy:0.1,Thunderstorm:0.1},
     weatherSummer:{Thunderstorm:0.05,Rain:0.1,Fog:0.075,Cloudy:0.15},
@@ -1043,6 +1130,7 @@ export const Globe = {
   'TR-IST': assert<Location>({
     label:"Istanbul", region:"Mediterranean", terrain:"Bay", flag: '🇹🇷', id: 87,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Istanbul', vivillon: 'sandstorm',
+    latitude: 41.00, longitude: 28.98,
     fact: "Many places have bazaars, but only the one in this city can be called great.",
     weatherSpring:{Cloudy:0.2,Rain:0.15,Fog:0.175,'Heat Wave':0.05,Thunderstorm:0.05},
     weatherSummer:{Thunderstorm:0.15,'Heat Wave':0.15,Fog:0.15,Cloudy:0.2,Rain:0.1},
@@ -1052,6 +1140,7 @@ export const Globe = {
   'TW-CHG': assert<Location>({
     label:"Changhua", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼', id: 88,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei', vivillon: 'monsoon',
+    latitude: 23.66, longitude: 120.93,
     fact: "This island city was among the first to have offshore wind farms",
     weatherSpring:{Fog:0.1,'Heat Wave':0.025,Rain:0.1,Thunderstorm:0.025,Cloudy:0.15, Sandstorm: 0.025},
     weatherSummer:{Thunderstorm:0.125,Fog:0.1,'Heat Wave':0.125,Cloudy:0.15,Rain:0.075, Sandstorm: 0.025},
@@ -1061,6 +1150,7 @@ export const Globe = {
   'TW-NTC': assert<Location>({
     label:"New Taipei City", region:"Pacific Islands", terrain:"Urban", flag: '🇹🇼', id: 89,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei', vivillon: 'monsoon',
+    latitude: 25.02, longitude: 121.46,
     fact: "This city has a green line and a blue line near its riverside park",
     weatherSpring:{Cloudy:0.15,'Heat Wave':0.05,Fog:0.05,Rain:0.125,Thunderstorm:0.05},
     weatherSummer:{Fog:0.025,Rain:0.05,Cloudy:0.15,Thunderstorm:0.125,'Heat Wave':0.1},
@@ -1070,6 +1160,7 @@ export const Globe = {
   'TW-TAO': assert<Location>({
     label:"Taoyuan City", region:"Pacific Islands", terrain:"Gardens", flag: '🇹🇼', id: 90,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei', vivillon: 'monsoon', flower: 'white',
+    latitude: 24.94, longitude: 121.68,
     fact: "All that shimmers tastes like gold in this city's office",
     weatherSpring:{Rain:0.125,Thunderstorm:0.025,Fog:0.125,Cloudy:0.15,'Heat Wave':0.025},
     weatherSummer:{Cloudy:0.15,Rain:0.05,Thunderstorm:0.125,'Heat Wave':0.1,Fog:0.1},
@@ -1079,6 +1170,7 @@ export const Globe = {
   'TW-TNN': assert<Location>({
     label:"Tainan City", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼', id: 91,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei', vivillon: 'monsoon',
+    latitude: 23.56, longitude: 121.03,
     fact: "This city houses the nation's literature museum",
     weatherSpring:{Cloudy:0.15,'Heat Wave':0.025,Thunderstorm:0.025,Fog:0.1,Rain:0.1, Sandstorm: 0.025},
     weatherSummer:{Thunderstorm:0.1,Fog:0.1,'Heat Wave':0.1,Cloudy:0.15,Rain:0.05, Sandstorm: 0.025},
@@ -1088,6 +1180,7 @@ export const Globe = {
   'TW-TPE': assert<Location>({
     label:"Taipei", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼', id: 92,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei', vivillon: 'monsoon',
+    latitude: 25.03, longitude: 121.57,
     fact: "The office in this city is a green building at Google scale.",
     weatherSpring:{Cloudy:0.175,'Heat Wave':0.05,Fog:0.175,Thunderstorm:0.05,Rain:0.125, Sandstorm: 0.025},
     weatherSummer:{'Heat Wave':0.125,Fog:0.15,Cloudy:0.2,Rain:0.05,Thunderstorm:0.125, Sandstorm: 0.025},
@@ -1097,6 +1190,7 @@ export const Globe = {
   'TW-ZBC': assert<Location>({
     label:"Zhubei City", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼', id: 93,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei', vivillon: 'monsoon',
+    latitude: 24.92, longitude: 121.60,
     fact: "The opposite of the full moon, go to the beach in this city",
     weatherSpring:{Thunderstorm:0.025,Cloudy:0.15,'Heat Wave':0.025,Rain:0.125,Fog:0.125, Sandstorm: 0.025},
     weatherSummer:{Fog:0.1,Cloudy:0.15,'Heat Wave':0.1,Thunderstorm:0.1,Rain:0.1, Sandstorm: 0.025},
@@ -1106,6 +1200,7 @@ export const Globe = {
   'UA-KIE': assert<Location>({
     label:"Kyiv", region:"North Europe", terrain:"Urban", flag: '🇺🇦', id: 94,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens', vivillon: 'icysnow',
+    latitude: 50.45, longitude: 30.52,
     fact: "This city has managed to contain its chimaeras inside.",
     weatherSpring:{Fog:0.125,Thunderstorm:0.025,Cloudy:0.175,'Heat Wave':0.025,Rain:0.125, Snow: 0.025, Windy: 0.02},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.125,Cloudy:0.175,Fog:0.1,Rain:0.1, Windy: 0.02},
@@ -1115,6 +1210,7 @@ export const Globe = {
   'UK-CBG': assert<Location>({
     label:"Cambridge, UK", region:"North Europe", terrain:"Gardens", flag: '🇬🇧', id: 95,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London', vivillon: 'garden', flower: 'yellow',
+    latitude: 52.77, longitude: 0.13,
     fact: "This city's office is outside the city core, overlooking several pits",
     weatherSpring:{Rain:0.2,Thunderstorm:0.1,Fog:0.05,Cloudy:0.2, Snow: 0.025},
     weatherSummer:{Rain:0.15,Thunderstorm:0.15,Fog:0.05,Cloudy:0.2,'Heat Wave':0.05},
@@ -1122,8 +1218,9 @@ export const Globe = {
     weatherWinter:{Cloudy:0.25,Thunderstorm:0.05,Fog:0.05,"Diamond Dust":0.01,Rain:0.05,Snow:0.225},
   }),
   'UK-LON': assert<Location>({
-    label:"London", region:"North Europe", terrain:"Urban", flag: '🇬🇧', id: 96,
+    label:'London', region:"North Europe", terrain:"Urban", flag: '🇬🇧', id: 96,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London', vivillon: 'garden',
+    latitude: 51.5, longitude: -0.09,
     fact: "This city's office was the first to open in the country, which happened in 2003.",
     weatherSpring:{Thunderstorm:0.1,Cloudy:0.25,Rain:0.2,Fog:0.25, Snow: 0.025},
     weatherSummer:{Rain:0.15,Fog:0.25,Cloudy:0.25,Thunderstorm:0.25},
@@ -1133,6 +1230,7 @@ export const Globe = {
   'UK-MAN': assert<Location>({
     label:"Manchester", region:"North Europe", terrain:"Grasslands", flag: '🇬🇧', id: 97,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London', vivillon: 'garden',
+    latitude: 53.45, longitude: -2.41,
     fact: "A place that should be united is ironically known for first splitting",
     weatherSpring:{Cloudy:0.2,Rain:0.2,Thunderstorm:0, Snow: 0.025},
     weatherSummer:{Rain:0.2,Thunderstorm:0.2,Cloudy:0.2,'Heat Wave':0.05},
@@ -1142,6 +1240,7 @@ export const Globe = {
   'UK-OXF': assert<Location>({
     label:"Oxford", region:"North Europe", terrain:"Grasslands", flag: '🇬🇧', id: 98,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London', vivillon: 'garden',
+    latitude: 51.75, longitude: 1.26,
     fact: "This city has among the oldest universities in the world",
     weatherSpring:{Fog:0.075,Snow:0.01,Cloudy:0.2,Rain:0.1},
     weatherSummer:{Rain:0.075,Fog:0.05,Cloudy:0.175,'Heat Wave':0.05,Thunderstorm:0.125},
@@ -1151,6 +1250,7 @@ export const Globe = {
   'US-ARB': assert<Location>({
     label:"Ann Arbor", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 99,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 42.28, longitude: -83.74,
     fact: "This city is a special place to a cofounder",
     weatherSpring:{Rain:0.15,Thunderstorm:0.05,Cloudy:0.15, Snow: 0.025},
     weatherSummer:{'Heat Wave':0.05,Rain:0.1,Thunderstorm:0.15,Cloudy:0.15},
@@ -1160,6 +1260,7 @@ export const Globe = {
   'US-AST': assert<Location>({
     label:"Lithia Springs", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 100,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 33.95, longitude: -84.44,
     fact: "This data center has a dungeon ironically not underground",
     weatherSpring:{Thunderstorm:0.1,Cloudy:0.2,'Heat Wave':0.05,Rain:0.1, Windy: 0.025},
     weatherSummer:{Thunderstorm:0.2,Rain:0.05,'Heat Wave':0.15,Cloudy:0.2, Windy: 0.025},
@@ -1169,6 +1270,7 @@ export const Globe = {
   'US-ATL': assert<Location>({
     label:"Atlanta", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 101,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 33.76, longitude: -84.50,
     fact: "The city's office is at the peach tree.",
     weatherSpring:{Rain:0.1,Thunderstorm:0.05,Cloudy:0.2,'Heat Wave':0.05},
     weatherSummer:{Cloudy:0.2,'Heat Wave':0.15,Rain:0.05,Thunderstorm:0.15},
@@ -1178,6 +1280,7 @@ export const Globe = {
   'US-AUS': assert<Location>({
     label:"Austin", region:"North America", terrain:"Grasslands", flag: '🇺🇸', id: 102,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'modern',
+    latitude: 30.27, longitude: -97.73,
     fact: "As you walk over in this city, you may not realize how many bats are underneath.",
     weatherSpring:{'Heat Wave':0.025,Cloudy:0.1,Sandstorm:0.1,Rain:0.05, Windy: 0.025},
     weatherSummer:{Thunderstorm:0.075,Sandstorm:0.1,'Heat Wave':0.125,Rain:0.025,Cloudy:0.1, Windy: 0.025},
@@ -1187,6 +1290,7 @@ export const Globe = {
   'US-BEV': assert<Location>({
     label:"Beverly Hills", region:"North America", terrain:"Mountain", flag: '🇺🇸', id: 103,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains', meteor: 'violet_meteor',
+    latitude: 34.43, longitude: -118.41,
     fact: "This city's office has the real food",
     weatherSpring:{Cloudy:0.15,Rain:0.1,'Heat Wave':0.01,Fog:0.05, Windy: 0.05},
     weatherSummer:{Fog:0.05,'Heat Wave':0.125,Rain:0.05,Cloudy:0.15,Thunderstorm:0.1, Windy: 0.05},
@@ -1196,6 +1300,7 @@ export const Globe = {
   'US-BLD': assert<Location>({
     label:"Boulder", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 104,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'yellow_meteor',
+    latitude: 40.03, longitude: -105.66,
     fact: "This city's office has a human-sized block game",
     weatherSpring:{Rain:0.1,Thunderstorm:0.1,Snow:0.075,Fog:0.05, Windy: 0.05},
     weatherSummer:{Rain:0.1,'Heat Wave':0.2,Thunderstorm:0.1,Fog:0.05,Snow:0.03, Windy: 0.05},
@@ -1205,6 +1310,7 @@ export const Globe = {
   'US-BNA': assert<Location>({
     label:"Nashville", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 105,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'modern',
+    latitude: 36.22, longitude: -86.77,
     fact: "This city sang with joy with the introduction of Google Fiber",
     weatherSpring:{'Heat Wave':0.05,Cloudy:0.15,Thunderstorm:0.05,Rain:0.1, Windy: 0.075},
     weatherSummer:{Rain:0.05,Cloudy:0.15,'Heat Wave':0.1,Thunderstorm:0.125, Windy: 0.125},
@@ -1214,6 +1320,7 @@ export const Globe = {
   'US-BOS': assert<Location>({
     label:"Boston", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 106,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 42.36, longitude: -71.06,
     fact: "This city is where you can get an aptly-named beer where a founding father was buried",
     weatherSpring:{Cloudy:0.1,Rain:0.1,Thunderstorm:0.1, Snow: 0.025},
     weatherSummer:{Cloudy:0.1,Rain:0.1,Thunderstorm:0.1},
@@ -1223,6 +1330,7 @@ export const Globe = {
   'US-BOT': assert<Location>({
     label:"Bothell", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 107,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 47.76, longitude: -122.21,
     fact: "This city has a park which sounds like a theme park",
     weatherSpring:{Cloudy:0.15,Rain:0.15,Snow:0.025,Fog:0.15, Windy: 0.025},
     weatherSummer:{Fog:0.125,'Heat Wave':0.01,Rain:0.1,Cloudy:0.175,Thunderstorm:0.1, Windy: 0.025},
@@ -1232,6 +1340,7 @@ export const Globe = {
   'US-BVE': assert<Location>({
     label:"Bellevue", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 108,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 47.61, longitude: -122.20,
     fact: "Check out this city's beautiful view of the lake",
     weatherSpring:{Cloudy:0.25,Rain:0.1,Thunderstorm:0.025,Fog:0.125,Snow:0.01, Windy: 0.025},
     weatherSummer:{Fog:0.1,Thunderstorm:0.1,Cloudy:0.25,'Heat Wave':0.025,Rain:0.075, Windy: 0.025},
@@ -1241,6 +1350,7 @@ export const Globe = {
   'US-CAM': assert<Location>({
     label:"Cambridge, MA", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 109,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 42.37, longitude: -71.11,
     fact: "They take fun seriously in this city's office.",
     weatherSpring:{Snow:0.025,Fog:0.15,Cloudy:0.15,Rain:0.15},
     weatherSummer:{Thunderstorm:0.1,Fog:0.15,Cloudy:0.15,Rain:0.1,'Heat Wave':0.05},
@@ -1250,6 +1360,7 @@ export const Globe = {
   'US-CBF': assert<Location>({
     label:"Council Bluffs", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 110,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 41.01, longitude: -95.86,
     fact: "You can flutter to this office's cafe for a taste of the Wizard of Oz",
     weatherSpring:{Thunderstorm:0.05,'Heat Wave':0.05,Rain:0.15,Cloudy:0.15, Snow: 0.01, Windy: 0.025},
     weatherSummer:{Thunderstorm:0.25,Rain:0.1,Cloudy:0.15,'Heat Wave':0.1, Windy: 0.05},
@@ -1259,6 +1370,7 @@ export const Globe = {
   'US-CHAP': assert<Location>({
     label:"Chapel Hill", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 111,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 35.87, longitude: -79.12,
     fact: "This city's office was founded with the acquisition of Skia",
     weatherSpring:{Cloudy:0.2,Thunderstorm:0.05,Rain:0.1, Windy: 0.025},
     weatherSummer:{Cloudy:0.2,Rain:0.05,'Heat Wave':0.1,Thunderstorm:0.15, Windy: 0.05},
@@ -1268,6 +1380,7 @@ export const Globe = {
   'US-CHD': assert<Location>({
     label:"Chandler", region:"North America", terrain:"Desert", flag: '🇺🇸', id: 112,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains',
+    latitude: 33.58, longitude: -122.05,
     fact: "This city was started by a veterinary surgeon. Today the surgery would be autonomous.",
     weatherSpring:{Sandstorm:0.2,'Heat Wave':0.05,Rain:0.01, Windy: 0.1},
     weatherSummer:{Sandstorm:0.2,Rain:0.01,'Heat Wave':0.2,Thunderstorm:0.04, Windy: 0.1},
@@ -1277,6 +1390,7 @@ export const Globe = {
   'US-CHI': assert<Location>({
     label:"Chicago", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 113,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 41.93, longitude: -87.62,
     fact: "While not the Emerald Isles, something similar does happen annually here",
     weatherSpring:{Rain:0.15,Snow:0.025,Cloudy:0.2,Fog:0.1,Thunderstorm:0.05},
     weatherSummer:{Thunderstorm:0.15,Rain:0.05,Cloudy:0.2,'Heat Wave':0.025,Fog:0.1},
@@ -1286,6 +1400,7 @@ export const Globe = {
   'US-CKV': assert<Location>({
     label:"Clarksville", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 114,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 36.00, longitude: -88.45,
     fact: "This majestic city is the top spot both culturally and geographically",
     weatherSpring:{'Heat Wave':0.025,Thunderstorm:0.025,Cloudy:0.15,Rain:0.1, Windy: 0.05},
     weatherSummer:{'Heat Wave':0.075,Thunderstorm:0.1,Cloudy:0.15,Rain:0.05, Windy: 0.075},
@@ -1295,6 +1410,7 @@ export const Globe = {
   'US-CLT': assert<Location>({
     label:"Charlotte", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 115,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 35.28, longitude: -80.80,
     fact: "This majestic city has housed Google Fiber since 2015",
     weatherSpring:{Thunderstorm:0.05,Cloudy:0.15,'Heat Wave':0.01,Rain:0.15,Fog:0.05, Windy: 0.05},
     weatherSummer:{Cloudy:0.15,'Heat Wave':0.1,Fog:0.05,Rain:0.1,Thunderstorm:0.15, Windy: 0.05},
@@ -1304,6 +1420,7 @@ export const Globe = {
   'US-CMH': assert<Location>({
     label: 'Columbus', region: 'North America', terrain: 'Forest', flag: '🇺🇸', id: 116,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 39.96, longitude: -83.00,
     fact: "This city is a great place to visit for fans of jazz and ribs.",
     weatherSpring: {'Cloudy': 0.1, 'Heat Wave': 0.01, Rain: 0.1, Thunderstorm: 0.05, Snow: 0.01, Fog: 0.025},
     weatherSummer: {Cloudy: 0.1, 'Heat Wave': 0.075, Rain: 0.05, Thunderstorm: 0.125, Fog: 0.025},
@@ -1313,6 +1430,7 @@ export const Globe = {
   'US-CMH-NBY': assert<Location>({
     label: 'New Albany', region: 'North America', terrain: 'Forest', flag: '🇺🇸', id: 117,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 38.85, longitude: -85.46,
     fact: "This is a new city, but its pedestrianism is classic",
     weatherSpring: {'Cloudy': 0.1, 'Heat Wave': 0.01, Rain: 0.1, Thunderstorm: 0.05, Snow: 0.01, Fog: 0.025},
     weatherSummer: {Cloudy: 0.1, 'Heat Wave': 0.075, Rain: 0.05, Thunderstorm: 0.125, Fog: 0.025},
@@ -1322,6 +1440,7 @@ export const Globe = {
   'US-DAL': assert<Location>({
     label:"Dallas", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 118,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'modern',
+    latitude: 32.78, longitude: -96.80,
     fact: "You can grab a snack at this office's concourse before exploring the city. It's worth it.",
     weatherSpring:{Thunderstorm:0.05,Rain:0.075,'Heat Wave':0.05,Cloudy:0.15, Windy: 0.05},
     weatherSummer:{Rain:0.05,Thunderstorm:0.1,Cloudy:0.15,'Heat Wave':0.1, Windy: 0.075},
@@ -1331,6 +1450,7 @@ export const Globe = {
   'US-DEN': assert<Location>({
     label:"Denver", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 119,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'blue_meteor',
+    latitude: 39.72, longitude: -104.99,
     fact: "You can take a plane to this city. You don't need to climb a mile.",
     weatherSpring:{Fog:0.05,Cloudy:0.2,Rain:0.1,Snow:0.075, Windy: 0.075},
     weatherSummer:{Cloudy:0.175,Rain:0.075,Fog:0.025,'Heat Wave':0.075,Thunderstorm:0.1,Snow:0.03, Windy: 0.075},
@@ -1340,6 +1460,7 @@ export const Globe = {
   'US-DFW': assert<Location>({
     label:"Midlothian", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 120,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 37.72, longitude: -77.12,
     fact: "Those aren't southern stars, they are servers.",
     weatherSpring:{Rain:0.05,Thunderstorm:0.1,'Heat Wave':0.05,Cloudy:0.1, Windy: 0.05},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.1,Cloudy:0.1, Windy: 0.075},
@@ -1349,6 +1470,7 @@ export const Globe = {
   'US-DTW': assert<Location>({
     label:"Detroit", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 121,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 48.27, longitude: -83.28,
     fact: "This city drove motown to prominence",
     weatherSpring:{Cloudy:0.2,Rain:0.15,Fog:0.1,Thunderstorm:0.1, Snow: 0.01},
     weatherSummer:{Fog:0.1,Rain:0.05,Thunderstorm:0.15,Cloudy:0.2,'Heat Wave':0.05},
@@ -1358,6 +1480,7 @@ export const Globe = {
   'US-HEN': assert<Location>({
     label:"Henderson", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 122,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 37.18, longitude: -115.18,
     fact: "You can eat like a Californian here, despite being in a state away",
     weatherSpring:{Sandstorm:0.1,Rain:0.025,Cloudy:0.075,'Heat Wave':0.05,Thunderstorm:0.025},
     weatherSummer:{Cloudy:0.075,'Heat Wave':0.1,Thunderstorm:0.05,Sandstorm:0.1},
@@ -1367,6 +1490,7 @@ export const Globe = {
   'US-IAD': assert<Location>({
     label:"Ashburn, Leesburg, Sterling", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 123,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 39.18, longitude: -77.60,
     fact: "If you don't strike a bullseye, you can get silver or third place",
     weatherSpring:{Cloudy:0.2,Rain:0.1,Thunderstorm:0.1,'Heat Wave':0.05, Windy: 0.05},
     weatherSummer:{Thunderstorm:0.175,Rain:0.025,Cloudy:0.2,'Heat Wave':0.15, Windy: 0.075},
@@ -1376,6 +1500,7 @@ export const Globe = {
   'US-IRV': assert<Location>({
     label:"Irvine", region:"North America", terrain:"Beach", flag: '🇺🇸', id: 124,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 33.73, longitude: -117.83,
     fact: "This is the site of Applied Schematics which Google acquired in 2003",
     weatherSpring:{Cloudy:0.05,Rain:0.05,'Heat Wave':0.05, Sandstorm: 0.02},
     weatherSummer:{'Heat Wave':0.1,Cloudy:0.05,Rain:0.05, Sandstorm: 0.02},
@@ -1385,6 +1510,7 @@ export const Globe = {
   'US-KCI': assert<Location>({
     label:"Kansas City", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 125,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 39.12, longitude: -94.81,
     fact: "This city is fountainous!",
     weatherSpring:{Cloudy:0.15,'Heat Wave':0.025,Rain:0.15,Thunderstorm:0.05, Windy: 0.075},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.15,Cloudy:0.15,Rain:0.05, Windy: 0.1},
@@ -1394,6 +1520,7 @@ export const Globe = {
   'US-KIR': assert<Location>({
     label:"Kirkland", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 126,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 47.68, longitude: -122.21,
     fact: "In this city, you travel on whales",
     weatherSpring:{Rain:0.15,Thunderstorm:0.025,Fog:0.1,Cloudy:0.2, Snow: 0.025},
     weatherSummer:{Rain:0.1,Cloudy:0.2,'Heat Wave':0.05,Thunderstorm:0.1,Fog:0.1},
@@ -1403,6 +1530,7 @@ export const Globe = {
   'US-LAX': assert<Location>({
     label:"Los Angeles", region:"North America", terrain:"Beach", flag: '🇺🇸', id: 127,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 34.05, longitude: -118.24,
     fact: "No, the other Venice",
     weatherSpring:{Rain:0.05,Cloudy:0.05,'Heat Wave':0.05, Sandstorm: 0.03},
     weatherSummer:{Cloudy:0.05,Rain:0.05,'Heat Wave':0.15, Sandstorm: 0.03},
@@ -1412,6 +1540,7 @@ export const Globe = {
   'US-LNR': assert<Location>({
     label:"Lenoir", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 128,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 35.78, longitude: -80.07,
     fact: "This city's founder built defiantly",
     weatherSpring:{Rain:0.15,Thunderstorm:0.1,Cloudy:0.2, Fog: 0.025},
     weatherSummer:{Cloudy:0.2,'Heat Wave':0.1,Rain:0.1,Thunderstorm:0.15, Fog: 0.025},
@@ -1421,6 +1550,7 @@ export const Globe = {
   'US-MIA': assert<Location>({
     label:"Miami", region:"North America", terrain:"Beach", flag: '🇺🇸', id: 129,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 25.73, longitude: -80.19,
     fact: "A keys city alongside the coast",
     weatherSpring:{'Heat Wave':0.15,Rain:0.15,Thunderstorm:0.15,Sandstorm: 0.035},
     weatherSummer:{'Heat Wave':0.2,Thunderstorm:0.2,Rain:0.1,Sandstorm: 0.035},
@@ -1430,6 +1560,7 @@ export const Globe = {
   'US-MNK': assert<Location>({
     label:"Moncks Corner", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 130,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 32.98, longitude: -90.59,
     fact: "Ironically this city is in the center of its region",
     weatherSpring:{Fog:0.1,Cloudy:0.15,Rain:0.15},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.15,Cloudy:0.15,Rain:0.05,Fog:0.1},
@@ -1439,6 +1570,7 @@ export const Globe = {
   'US-MSN': assert<Location>({
     label:"Madison", region:"North America", terrain:"Gardens", flag: '🇺🇸', id: 131,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'modern', flower: 'blue',
+    latitude: 43.07, longitude: -89.22,
     fact: "Having lunch in this city's office is a capital affair",
     weatherSpring:{Rain:0.15,Cloudy:0.15,Fog:0.15,Snow:0.05,Thunderstorm:0.025},
     weatherSummer:{Fog:0.15,Cloudy:0.15,Thunderstorm:0.15,Rain:0.05},
@@ -1448,6 +1580,7 @@ export const Globe = {
   'US-MTV': assert<Location>({
     label:"Mountain View", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 132,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 37.41, longitude: -122.07,
     fact: "This city serves as the headquarters for a big tech company.",
     weatherSpring:{Thunderstorm:0.01,Cloudy:0.05,'Heat Wave':0.05,Rain:0.01},
     weatherSummer:{Cloudy:0.05,Thunderstorm:0.01,'Heat Wave':0.05,Rain:0.01,Fog:0.05},
@@ -1457,6 +1590,7 @@ export const Globe = {
   'US-NYC': assert<Location>({
     label:"New York City", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 133,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 40.71, longitude: -74.00,
     fact: "Part of this city's campus spans three entire city blocks.",
     weatherSpring:{Cloudy:0.175,'Heat Wave':0.01,Rain:0.125,Fog:0.15,Thunderstorm:0.05, Snow: 0.03},
     weatherSummer:{Fog:0.125,'Heat Wave':0.1,Rain:0.1,Thunderstorm:0.1,Cloudy:0.175},
@@ -1466,6 +1600,7 @@ export const Globe = {
   'US-PCT': assert<Location>({
     label:"Princeton", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 134,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 40.36, longitude: -74.67,
     fact: "This city has a train known as the 'Dinky'.",
     weatherSpring:{Thunderstorm:0.05,Rain:0.1,Cloudy:0.1, Snow: 0.01},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.1,Rain:0.1,Cloudy:0.15},
@@ -1475,6 +1610,7 @@ export const Globe = {
   'US-PIT': assert<Location>({
     label:"Pittsburgh", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 135,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 40.44, longitude: -80,
     fact: "This city has over 100 bike share stations for a 'Healthy Ride'.",
     weatherSpring:{Thunderstorm:0.05,Snow:0.05,Fog:0.025,Cloudy:0.2,Rain:0.15},
     weatherSummer:{Fog:0.025,Rain:0.05,'Heat Wave':0.1,Thunderstorm:0.15,Cloudy:0.2},
@@ -1484,6 +1620,7 @@ export const Globe = {
   'US-PLV': assert<Location>({
     label:"Playa Vista", region:"North America", terrain:"Beach", flag: '🇺🇸', id: 136,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 33.98, longitude: -118.42,
     fact: "This city's home to the 'Spruce Goose' hangar.",
     weatherSpring:{Thunderstorm:0.05,Cloudy:0.1,'Heat Wave':0.025,Rain:0.025,Fog:0.1, Sandstorm: 0.035},
     weatherSummer:{'Heat Wave':0.125,Cloudy:0.1,Fog:0.1,Thunderstorm:0.075, Sandstorm: 0.035},
@@ -1493,6 +1630,7 @@ export const Globe = {
   'US-PRY': assert<Location>({
     label:"Pryor Creek", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 137,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'polar',
+    latitude: 36.31, longitude: -95.32,
     fact: 'This city is an OK datacenter.',
     weatherSpring:{Cloudy:0.1,Rain:0.05,'Heat Wave':0.05,Thunderstorm:0.15, Snow: 0.01, Windy: 0.075},
     weatherSummer:{Thunderstorm:0.2,Rain:0.025,Cloudy:0.1,'Heat Wave':0.1, Windy: 0.1},
@@ -1502,6 +1640,7 @@ export const Globe = {
   'US-PVU': assert<Location>({
     label:"Provo", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 138,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'green_meteor',
+    latitude: 40.23, longitude: -111.66,
     fact: 'This city is full of fiber and Olympic spirit.',
     weatherSpring:{Cloudy:0.125,Rain:0.15,Snow:0.01,Thunderstorm:0.025,Fog:0.125, Windy: 0.05},
     weatherSummer:{Fog:0.125,Cloudy:0.125,Rain:0.05,Thunderstorm:0.15,'Heat Wave':0.05, Windy: 0.05},
@@ -1511,6 +1650,7 @@ export const Globe = {
   'US-RDU': assert<Location>({
     label:"Durham", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 139,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
+    latitude: 37.51, longitude: -78.88,
     fact: 'This city has mor engineers.',
     weatherSpring:{Cloudy:0.2,Rain:0.15,Thunderstorm:0.1, Fog: 0.05},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.15,Cloudy:0.2,Rain:0.05, Fog: 0.05},
@@ -1520,6 +1660,7 @@ export const Globe = {
   'US-RES': assert<Location>({
     label:"Reston", region:"North America", terrain:"Gardens", flag: '🇺🇸', id: 140,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern', flower: 'red',
+    latitude: 38.96, longitude: -77.36,
     fact: 'This city was the first planned community of its kind from the 1960s.',
     weatherSpring:{'Heat Wave':0.025,Thunderstorm:0.05,Rain:0.15,Cloudy:0.15},
     weatherSummer:{Thunderstorm:0.1,Cloudy:0.125,Rain:0.1,'Heat Wave':0.075},
@@ -1529,6 +1670,7 @@ export const Globe = {
   'US-RMD': assert<Location>({
     label:"Redmond", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 141,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 47.67, longitude: -122.12,
     fact: "This city is the Bicycle Capital of its given region.",
     weatherSpring:{Rain:0.1,Fog:0.125,Cloudy:0.15,Snow:0.01},
     weatherSummer:{Thunderstorm:0.1,Cloudy:0.175,Rain:0.1,Fog:0.1,'Heat Wave':0.01},
@@ -1538,6 +1680,7 @@ export const Globe = {
   'US-SAN': assert<Location>({
     label:"San Diego", region:"North America", terrain:"Mountain", flag: '🇺🇸', id: 142,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains', meteor: 'indigo_meteor',
+    latitude: 32.92, longitude: -117.25,
     fact: "This city's FunCo hosts regular social events.",
     weatherSpring:{Rain:0.025,Fog:0.05,'Heat Wave':0.025,Thunderstorm:0.05,Cloudy:0.2},
     weatherSummer:{Fog:0.05,'Heat Wave':0.1,Thunderstorm:0.075,Cloudy:0.2},
@@ -1547,6 +1690,7 @@ export const Globe = {
   'US-SAT': assert<Location>({
     label:"San Antonio", region:"North America", terrain:"Grasslands", flag: '🇺🇸', id: 143,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago', vivillon: 'modern',
+    latitude: 29.65, longitude: -98.45,
     fact: "This city's Pearl District is a place that should be remembered.",
     weatherSpring:{Rain:0.1,'Heat Wave':0.075,Cloudy:0.15,Thunderstorm:0.05},
     weatherSummer:{Cloudy:0.15,Thunderstorm:0.1,'Heat Wave':0.125,Rain:0.05},
@@ -1556,6 +1700,7 @@ export const Globe = {
   'US-SBO': assert<Location>({
     label:"San Bruno", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 144,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 37.61, longitude: -122.19,
     fact: 'This city is home to YouTube.',
     weatherSpring:{Rain:0.025,Fog:0.05,Cloudy:0.15},
     weatherSummer:{Fog:0.05,Thunderstorm:0.025,Cloudy:0.15,Rain:0.025,'Heat Wave':0.05},
@@ -1565,6 +1710,7 @@ export const Globe = {
   'US-SEA': assert<Location>({
     label:"Seattle", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 145,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 47.60, longitude: -122.33,
     fact: 'This city has an iconic space-era tower.',
     weatherSpring:{Rain:0.3,Fog:0.1,Cloudy:0.3,Thunderstorm:0.1, Snow: 0.025},
     weatherSummer:{'Heat Wave':0.025,Rain:0.2,Thunderstorm:0.2,Cloudy:0.3,Fog:0.1},
@@ -1574,6 +1720,7 @@ export const Globe = {
   'US-SFO': assert<Location>({
     label:"San Francisco", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 146,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 37.78, longitude: -122.47,
     fact: "This city's office has a great theater but watch your feet.",
     weatherSpring:{Thunderstorm:0.01,Rain:0.01,Cloudy:0.05,Fog:0.15},
     weatherSummer:{Rain:0.01,Cloudy:0.05,'Heat Wave':0.1,Fog:0.25,Thunderstorm:0.01},
@@ -1583,6 +1730,7 @@ export const Globe = {
   'US-SLC': assert<Location>({
     label:"Salt Lake City", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 147,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'orange_meteor',
+    latitude: 40.76, longitude: -111.89,
     fact: 'This city are quite healthy, with moderate amounts of fiber and sodium.',
     weatherSpring:{Fog:0.15,Thunderstorm:0.025,Rain:0.125,Cloudy:0.15, Snow: 0.01, Windy: 0.05},
     weatherSummer:{'Heat Wave':0.1,Rain:0.1,Fog:0.15,Thunderstorm:0.1,Cloudy:0.15, Windy: 0.05},
@@ -1592,6 +1740,7 @@ export const Globe = {
   'US-SVL': assert<Location>({
     label:"Sunnyvale", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 148,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 37.37, longitude: -122.04,
     fact: "This city features the first Google owned, Cloud occupied building.",
     weatherSpring:{Thunderstorm:0.025,Rain:0.025,Cloudy:0.05},
     weatherSummer:{Fog:0.025,Cloudy:0.05,Rain:0.01,Thunderstorm:0.04,'Heat Wave':0.05},
@@ -1601,6 +1750,7 @@ export const Globe = {
   'US-THN': assert<Location>({
     label:"Thornton", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸', id: 149,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains', meteor: 'red_meteor',
+    latitude: 39.87, longitude: -104.97,
     fact: "This city's office has a cafe which offers Surprise & Delight.",
     weatherSpring:{Rain:0.15,Thunderstorm:0.05,Cloudy:0.1,Fog:0.1,Snow:0.05, Windy: 0.05},
     weatherSummer:{Thunderstorm:0.15,Rain:0.05,'Heat Wave':0.05,Cloudy:0.1,Fog:0.1, Windy: 0.05},
@@ -1610,6 +1760,7 @@ export const Globe = {
   'US-UOS': assert<Location>({
     label:"Bridgeport", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 150,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 41.28, longitude: -73.19,
     fact: "This city is named after two types of infrastructure.",
     weatherSpring:{Cloudy:0.2,Thunderstorm:0.05,Fog:0.05,Rain:0.1},
     weatherSummer:{Cloudy:0.2,Thunderstorm:0.125,Fog:0.05,Rain:0.05,'Heat Wave':0.1},
@@ -1619,6 +1770,7 @@ export const Globe = {
   'US-WAS': assert<Location>({
     label:"Washington, DC", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 151,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 38.9, longitude: -77.02,
     fact: "This city's office is right across from Union Station.",
     weatherSpring:{Cloudy:0.15,Thunderstorm:0.1,'Heat Wave':0.025,Rain:0.1},
     weatherSummer:{'Heat Wave':0.15,Rain:0.1,Cloudy:0.1,Thunderstorm:0.15},
@@ -1628,6 +1780,7 @@ export const Globe = {
   'US-WRJ': assert<Location>({
     label:"White River Junction", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 152,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 44.61, longitude: -72.35,
     fact: "This city is Tiptop and Cooler.",
     weatherSpring:{Cloudy:0.1,Rain:0.1,Snow:0.05,Thunderstorm:0.05,"Diamond Dust":0.001, Windy: 0.05},
     weatherSummer:{Thunderstorm:0.125,Cloudy:0.1,Rain:0.05, Windy: 0.075},
@@ -1637,6 +1790,7 @@ export const Globe = {
   'ZA-JNB': assert<Location>({
     label:"Johannesburg", region:"Africa / Middle East", terrain:"Grasslands", flag: '🇿🇦', id: 153,
     hemiLat: 'South', hemiLong: 'East', timezone: 'Africa/Johannesburg', vivillon: 'river',
+    latitude: -25.73, longitude: 28.05,
     fact: "This city's office can only be described as a place of gold.",
     weatherAutumn:{Cloudy:0.2,'Heat Wave':0.025,Rain:0.125,Thunderstorm:0.025, Windy: 0.025},
     weatherWinter: {Snow:0.075,Rain:0.15,Cloudy:0.2, Windy: 0.025},

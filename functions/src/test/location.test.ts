@@ -70,6 +70,15 @@ test('Garden locations have flowers', t => {
   }
 })
 
+test('Mountain locations have meteor shards', t => {
+  const locations = Object.values(Globe)
+  for (const location of locations) {
+    if (location.terrain === 'Mountain') {
+      t.truthy(location.meteor, `${location.label} is a Mountain without Meteors`)
+    }
+  }
+})
+
 test('No two locations have the same ID', t => {
   const locations = Object.values(Globe)
 
@@ -77,4 +86,30 @@ test('No two locations have the same ID', t => {
     const locationsWithId = locations.filter(l => l.id === i)
     t.true(locationsWithId.length < 2, `${locationsWithId.join(', ')} have same id ${i}`)
   }
+})
+
+test('No two locations have same geocoordinates', t => {
+  const locations = Object.values(Globe)
+  const latSet = new Set<number>()
+  const longSet = new Set<number>()
+  let hasFailed = false
+
+  for (const location of locations) {
+    if (!location.latitude) continue
+    if (latSet.has(location.latitude)) {
+      hasFailed = true
+      t.log(`Location ${location.label} has non-unique latitude ${location.latitude}`)
+    }
+    latSet.add(location.latitude)
+    
+    if (longSet.has(location.longitude!)) {
+      hasFailed = true
+      t.log(`Location ${location.label} has non-unique longitude ${location.longitude}`)
+    }
+    longSet.add(location.latitude)
+  }
+  if (hasFailed) {
+    t.fail('Found location errors')
+  }
+  t.pass()
 })
