@@ -10,6 +10,28 @@ dialog {
   font-size: 11pt;
 }
 
+dialog.pokearth {
+  height: calc(100vh - 156px);
+  width: calc(100vw - 156px);
+  max-width: initial;
+}
+
+dialog.pokearth table {
+  display: inline-block;
+}
+
+widget-pokearth, widget-binoculars {
+  /* float: right; */
+  /* padding-top: 8px; */
+}
+
+mat-tab-group {
+  display: inline-block;
+  width: calc(100% - 300px);
+  margin-top: -83px;
+  float: right;
+}
+
 @media (display-mode: window-controls-overlay) {
   button {
     height: 26px;
@@ -234,12 +256,6 @@ sprite-pokemon.animate.none {
   100% {
     transform: translateY(0px);
   }
-}
-
-/* Project PokeEarth */
-#map {
-  height: 30em;
-  width: 40em;
 }
 
 img.icon.smol {

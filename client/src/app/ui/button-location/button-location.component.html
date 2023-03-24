@@ -2,13 +2,22 @@
   <mat-icon>{{forecastIcon}}</mat-icon>
 </button>
 
-<dialog #dialog>
+<dialog #dialog [class.pokearth]="hasTownMap || hasGoggles">
   <h1>
     {{current?.flag}} {{current?.label}}
   </h1>
   <div id="details">
     <small>{{user?.location}} &mdash; {{current?.timezone}}</small>
   </div>
+
+  <mat-tab-group *ngIf="hasTownMap && hasGoggles">
+    <mat-tab label="PokéEarth" *ngIf="hasTownMap">
+      <widget-pokearth #earth *ngIf="hasTownMap"></widget-pokearth>
+    </mat-tab>
+    <mat-tab label="Go-Goggles" *ngIf="hasGoggles">
+      <widget-binoculars #bincoulars *ngIf="hasGoggles" [forecastIcon]="forecastIcon"></widget-binoculars>
+    </mat-tab>
+  </mat-tab-group>
 
   <table>
     <tr>
@@ -62,6 +71,7 @@
     </tr>
   </table>
   <!-- Season -->
+  <br>
   <span>
     It is currently <strong>{{season}}</strong>.
   </span>
@@ -97,17 +107,10 @@
     You see {{current.meteor}} shards.
   </i>
   <br>
-  <div *ngIf="hasGoggles">
+  <div *ngIf="hasGoggles && !hasTownMap">
     <button mat-button (click)="openMap()">
       <sprite-item item="gogoggles"></sprite-item>
       Check Goggles
-    </button>
-    <br>
-  </div>
-  <div *ngIf="hasTownMap">
-    <button mat-button (click)="openEarth()">
-      <sprite-item item="strangesouvenir"></sprite-item>
-      Open Town Map
     </button>
     <br>
   </div>
@@ -138,9 +141,8 @@
   </button>
 </dialog>
 
-<dialog #pokearth>
+<dialog #pokearth id="pokearth">
   <h1>PokéEarth</h1>
-  <div id="map" #earth></div>
   <small *ngIf="!exec.travel">Your current location: {{current?.flag}} {{current?.label}}</small>
   <small *ngIf="exec.travel">Traveling...</small>
   <img class="icon right smol" src="{{moonSprite}}" title="{{moonPhase}}" alt="{{moonPhase}}" />

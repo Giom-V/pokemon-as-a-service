@@ -86,7 +86,10 @@ import { FriendSafariComponent } from './ui/friendsafari/friendsafari.component'
 import { TradeCardComponent } from './ui/trade-card/trade-card.component';
 import { RaidCardComponent } from './ui/raid-card/raid-card.component';
 import { PageAdminComponent } from './pages/page-admin/page-admin.component';
-import { PageResearchComponent } from './pages/page-research/page-research.component'
+import { PageResearchComponent } from './pages/page-research/page-research.component';
+import { TypeBoxComponent } from './ui/type-box/type-box.component';
+import { PokearthComponent } from './ui/pokearth/pokearth.component';
+import { BinocularsComponent } from './ui/binoculars/binoculars.component'
 
 @NgModule({
   declarations: [
@@ -153,6 +156,9 @@ import { PageResearchComponent } from './pages/page-research/page-research.compo
     RaidCardComponent,
     PageAdminComponent,
     PageResearchComponent,
+    TypeBoxComponent,
+    PokearthComponent,
+    BinocularsComponent,
   ],
   imports: [
     BrowserModule,

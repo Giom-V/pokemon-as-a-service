@@ -1380,7 +1380,7 @@ export const Globe = {
   'US-CHD': assert<Location>({
     label:"Chandler", region:"North America", terrain:"Desert", flag: '🇺🇸', id: 112,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver', vivillon: 'highplains',
-    latitude: 33.58, longitude: -122.05,
+    latitude: 33.31, longitude: -111.84,
     fact: "This city was started by a veterinary surgeon. Today the surgery would be autonomous.",
     weatherSpring:{Sandstorm:0.2,'Heat Wave':0.05,Rain:0.01, Windy: 0.1},
     weatherSummer:{Sandstorm:0.2,Rain:0.01,'Heat Wave':0.2,Thunderstorm:0.04, Windy: 0.1},
@@ -1700,7 +1700,7 @@ export const Globe = {
   'US-SBO': assert<Location>({
     label:"San Bruno", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 144,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
-    latitude: 37.61, longitude: -122.19,
+    latitude: 37.63, longitude: -122.41,
     fact: 'This city is home to YouTube.',
     weatherSpring:{Rain:0.025,Fog:0.05,Cloudy:0.15},
     weatherSummer:{Fog:0.05,Thunderstorm:0.025,Cloudy:0.15,Rain:0.025,'Heat Wave':0.05},
