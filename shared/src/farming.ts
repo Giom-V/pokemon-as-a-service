@@ -145,7 +145,7 @@ const fertilizerPokemon: FertilizerEncounters = {
     P.Staryu, P.Scyther, P.Pinsir, P.Murkrow, P.Skarmory, P.Wingull,
     P.Beldum, P.Drifloon, P.Emolga, P.Rufflet, P.Vullaby,
     P.Fletchling, P.Carbink, P.Klefki, P.Phantump, P.Pikipek,
-    P.Crabrawler, /*P.Pyukumuku,*/
+    P.Crabrawler, P.Pyukumuku,
   ],
   curryfertilizer: [
     P.Vulpix, P.Oddish, P.Stufful, P.Bounsweet,/* P.Wooloo, P.Yamper, */

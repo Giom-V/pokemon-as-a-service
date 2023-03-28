@@ -1589,7 +1589,7 @@ export const Globe = {
   }),
   'US-NYC': assert<Location>({
     label:"New York City", region:"North America", terrain:"Urban", flag: '🇺🇸', id: 133,
-    hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
     latitude: 40.71, longitude: -74.00,
     fact: "Part of this city's campus spans three entire city blocks.",
     weatherSpring:{Cloudy:0.175,'Heat Wave':0.01,Rain:0.125,Fog:0.15,Thunderstorm:0.05, Snow: 0.03},

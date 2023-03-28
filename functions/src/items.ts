@@ -435,8 +435,8 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
         `Using ${item} is declared invalid for whatever reason`)
     }
     const {items, badge} = directUsage.exchange(user as any)
-    const db = Pkmn.get(badge.toLegacyString())!
-    if (db.shiny === 'WILD') {
+    const dbpk = Pkmn.get(badge.toLegacyString())!
+    if (dbpk.shiny === 'WILD') {
       const isShiny = Math.random() < shinyRate('dowsing', user.hiddenItemsFound)
       if (isShiny) {
         badge.personality.shiny = true

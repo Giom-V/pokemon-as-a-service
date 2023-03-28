@@ -98,7 +98,7 @@ body.dark .mdc-tab__text-label {
   background-color: var(--hexagon-bg-color);
   border: solid 1px var(--hexagon-text-color);
   border-radius: 30px;
-  padding: 4px !important;
+  padding: 7px !important;
 }
 
 mat-paginator {

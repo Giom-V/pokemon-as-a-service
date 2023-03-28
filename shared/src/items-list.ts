@@ -3003,6 +3003,11 @@ const ITEMS_KEY = {
     description: 'A piece of fabric wrapped around your arm. A small meteorite is placed inside. It allows your Pokémon to dynamax.',
     buy: 0, sell: 0,
   }),
+  townmap: assert<Item>({
+    label: 'Town Map', category: 'key',
+    description: 'A high-tech version of the classic atlas. It provides you with a graphical layout of places in the world, along with several toggleable layers. View it in the location dialog.',
+    buy: 0, sell: 0,
+  }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
