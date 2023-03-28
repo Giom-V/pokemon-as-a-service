@@ -5,7 +5,15 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { OVALCHARM } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 
-type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research' | 'release' | 'raid'
+type Timeable = 'battle' | 'daycare' | 'research' | 'release' | 'raid'
+
+const icons: Record<Timeable, string> = {
+  battle: '/images/sprites/icons/menu-battle.svg',
+  daycare: '/images/sprites/icons/menu-daycare.svg',
+  research: '/images/sprites/icons/menu-research.svg',
+  release: '/images/sprites/icons/menu-release.svg',
+  raid: '/images/sprites/icons/menu-raid.svg',
+}
 
 @Component({
   selector: 'button-timers',
@@ -18,7 +26,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
   notify: boolean = false
   user?: Users.Doc
   notifications: Record<Timeable, boolean> = {
-    battle: false, daycare: false, privateDaycare: false, research: false, release: false, raid: false,
+    battle: false, daycare: false, research: false, release: false, raid: false,
   }
   releaser?: any
 
@@ -26,8 +34,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
     const privateDaycareTime = this.hasEggCharm ? 30 : 60
     return {
       battle: this.toUntil(60, this.user?.lastBattleStadiumDate, 'battle'),
-      daycare: this.toUntil(60, this.user?.lastDayCareDate, 'daycare'),
-      privateDaycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate, 'privateDaycare'),
+      daycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate, 'daycare'),
       research: this.toUntil(60, this.user?.researchLastClaim, 'research'),
       release: this.toUntil(60, this.releaser?.releasedTime, 'release'),
       raid: this.toUntil(30, this.user?.lastRaidDate, 'raid'),
@@ -70,7 +77,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
       if (this.notify && !this.notifications[key]) {
         new Notification(`You can now use the ${key}.`, {
           timestamp: Date.now(),
-          icon: '/images/null.png',
+          icon: icons[key],
           tag: 'timer',
         })
       }
