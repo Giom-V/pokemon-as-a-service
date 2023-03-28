@@ -814,4 +814,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     }
     return 0
   }
+
+  typeIcon(type: Type) {
+    return `/images/sprites/icons/type-${type}.svg`
+  }
 }

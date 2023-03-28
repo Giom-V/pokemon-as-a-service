@@ -265,3 +265,21 @@ table.raid-header mat-icon {
 span.location {
   margin-left: 8px;
 }
+
+td > img.icon {
+  position: absolute;
+  right: 0px;
+  top: 10px;
+  opacity: 0.1;
+  transition: all 300ms;
+  width: 150px;
+  height: 150px;
+}
+
+td > img.icon2 {
+  right: 100px;
+}
+
+td > img.icon:hover {
+  opacity: 0.4;
+}

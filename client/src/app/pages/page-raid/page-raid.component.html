@@ -212,6 +212,9 @@
         </span>
       </td>
       <td>
+        <img class="icon" *ngIf="!types[1]" src="{{typeIcon(types[0])}}" />
+        <img class="icon icon2" *ngIf="types[1]" src="{{typeIcon(types[0])}}" />
+        <img class="icon" *ngIf="types[1]" src="{{typeIcon(types[1])}}" />
         <small>Hosted by {{host}}@</small><br>
         <!-- <small>
           You are in <b>{{location}}</b>. The weather is <b>{{weather}}</b>.
