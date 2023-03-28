@@ -1,7 +1,9 @@
 import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {Badge} from '../../../../../shared/src/badge3'
+import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
 @Component({
@@ -13,6 +15,8 @@ export class PageBankComponent implements OnInit {
   @ViewChild('badge') badge?: ElementRef<HTMLInputElement>
   @ViewChild('dialog') dialog?: ElementRef
   @ViewChild('operations') operations?: ElementRef<HTMLTextAreaElement>
+  @ViewChild('dpokemon') pokemonPicker?: PokemonDialogComponent
+  boxNumber?: number
   converterText: string = ''
   notices: string[] = []
   pokemon: [PokemonId, number][] = []
@@ -49,10 +53,10 @@ export class PageBankComponent implements OnInit {
     this.dialog!.nativeElement.showModal()
     this.exec.list = true
     window.requestAnimationFrame(async () => {
-      const res = await this.firebase.exec('bank_list', {})
+      const res = await this.firebase.exec('bank_list', {box: this.boxNumber})
       const {pokemon, notices} = res.data
       this.notices = notices
-      this.pokemon = Object.entries(pokemon) as [PokemonId, number][]
+      this.pokemon = ObjectEntries(pokemon) as [PokemonId, number][]
       this.exec.list = false
     })
   }
@@ -66,7 +70,7 @@ export class PageBankComponent implements OnInit {
     this.exec.deposit = true
     window.requestAnimationFrame(async () => {
       const operations = JSON.parse(this.operations!.nativeElement.value)
-      const res = await this.firebase.exec('bank_deposit', { operations })
+      const res = await this.firebase.exec('bank_deposit', { operations, box: this.boxNumber })
       const {notices} = res.data
       this.notices = notices
       this.pokemon = []
@@ -79,11 +83,44 @@ export class PageBankComponent implements OnInit {
     this.exec.withdraw = true
     window.requestAnimationFrame(async () => {
       const operations = JSON.parse(this.operations!.nativeElement.value)
-      const res = await this.firebase.exec('bank_withdraw', { operations })
+      const res = await this.firebase.exec('bank_withdraw', { operations, box: this.boxNumber })
       const {notices} = res.data
       this.notices = notices
       this.pokemon = []
       this.exec.withdraw = false
+    })
+  }
+
+  selectPkmn() {
+    this.pokemonPicker.open()
+  }
+
+  depositPicker() {
+    this.dialog!.nativeElement.showModal()
+    this.exec.deposit = true
+    const selection = this.pokemonPicker?._selection
+    if (!selection.length) {
+      this.exec.deposit = false
+      return
+    }
+    this.pokemon = (() => {
+      const m: Partial<Record<PokemonId, number>> = {}
+      for (const {species} of selection) {
+        if (m[species]) {
+          m[species]++
+        } else {
+          m[species] = 1
+        }
+      }
+      return Object.entries(m) as [PokemonId, number][]
+    })()
+    window.requestAnimationFrame(async () => {
+      const operations = JSON.parse(this.operations!.nativeElement.value)
+      const res = await this.firebase.exec('bank_deposit', { operations, box: this.boxNumber })
+      const {notices} = res.data
+      this.notices = notices
+      this.pokemon = []
+      this.exec.deposit = false
     })
   }
 }
