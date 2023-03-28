@@ -2,13 +2,8 @@
   {{pokemon.species}}
 </h1>
 <div mat-dialog-content *ngIf="pokemon && uncaught !== true">
-  <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2">
-    {{pokemon.type1}}
-  </span>
-  <span *ngIf="pokemon.type2">
-    <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-    <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
-  </span>
+  <type-box [type]="pokemon.type1"></type-box>
+  <type-box [type]="pokemon.type2"></type-box>
 
   <small>
     #{{natDexNo}}
@@ -376,13 +371,8 @@
 </div>
 
 <div mat-dialog-content class="uncaught" *ngIf="uncaught === true">
-  <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2">
-    {{pokemon.type1}}
-  </span>
-  <span *ngIf="pokemon.type2">
-    <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-    <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
-  </span>
+  <type-box [type]="pokemon.type1"></type-box>
+  <type-box [type]="pokemon.type2"></type-box>
 
   <small>
     #{{natDexNo}}

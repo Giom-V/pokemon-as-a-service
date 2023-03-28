@@ -1,10 +1,10 @@
-<h1 mat-dialog-title>
+<h1 mat-dialog-title class="{{metadata?.type}} typebg">
   <span class="type {{metadata?.type}}">
     {{metadata?.name}}
   </span>
 </h1>
 <div mat-dialog-content>
-  <span class="type {{metadata?.type}}">{{metadata?.type}}</span><br>
+  <type-box [type]="metadata?.type"></type-box>
   <mat-icon title="{{attackKey}}">{{moveIcon}}</mat-icon>&emsp;{{attackKey}}<br>
   <table>
     <tr>
