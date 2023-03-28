@@ -37,7 +37,7 @@ import { item, pkmn } from '../../shared/src/sprites'
 import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
 import { Notification } from '../../shared/src/server-types'
 import { typePrizes } from '../../shared/src/raid-prizes'
-import { targetSelection, moveSelection } from './battle/natures'
+import { targetSelection, moveSelection, statAdjustment } from './battle/natures'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -616,6 +616,13 @@ async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId,
       targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
       moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
+    const {buff, nerf} = statAdjustment[badge.personality.nature ?? 'Hardy']
+    if (buff) {
+      pkmn[buff] *= 1.1
+    }
+    if (nerf) {
+      pkmn[nerf] /= 1.1
+    }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
     return pkmn
@@ -697,7 +704,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
     if (bossPrizes[simpleBoss] !== undefined) {
       const bprizes = (bossPrizes[simpleBoss]!)
-      prizesArr.push(...bprizes, ...bprizes, ...bprizes)
+      prizesArr.push(...bprizes, ...bprizes, ...bprizes, ...bprizes)
     }
 
     for (let i = 0; i < numPrizes; i++) {

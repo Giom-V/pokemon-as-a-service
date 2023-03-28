@@ -28,7 +28,7 @@ import { ITEMS, ItemId } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
 import { F } from '../../shared/src/server-types'
 import { raidBattleSettings } from './battle-raid.utils'
-import { TargetSelection, MoveSelection as MoveSelectionFn, targetSelection } from './battle/natures'
+import { TargetSelection, MoveSelection as MoveSelectionFn, targetSelection, statAdjustment } from './battle/natures'
 import { sendNotification } from './notifications'
 import { item } from '../../shared/src/sprites'
 
@@ -1253,6 +1253,13 @@ async function matchup(
       // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
       // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
+    const {buff, nerf} = statAdjustment[badge.personality.nature ?? 'Hardy']
+    if (buff) {
+      pkmn[buff] *= 1.1
+    }
+    if (nerf) {
+      pkmn[nerf] /= 1.1
+    }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
     return pkmn
@@ -1277,6 +1284,13 @@ async function matchup(
       },
       // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
       // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
+    }
+    const {buff, nerf} = statAdjustment[badge.personality.nature ?? 'Hardy']
+    if (buff) {
+      pkmn[buff] *= 1.1
+    }
+    if (nerf) {
+      pkmn[nerf] /= 1.1
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
