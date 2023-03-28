@@ -1259,7 +1259,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped!`)
@@ -1850,7 +1850,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status, `${inp.target.species} has been clamped!`)
     }
@@ -2569,7 +2569,7 @@ export const Movepool: Movepool = {
       const movePower = 1.6
       const defStat = target.spDefense
       const dmg = atkStat * mult * stab * movePower * 1 / defStat * 50
-      condition['dmg'] = dmg
+      condition.p = {dmg}
       return APPLY_TEMP_STATUS(target, condition, `${caster.species} foresaw an attack!`)
     },
   },
@@ -3502,7 +3502,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped in a fiery vortex!`)
@@ -4029,7 +4029,7 @@ export const Movepool: Movepool = {
       const movePower = move.power
       const defStat = target.spDefense
       const dmg = atkStat * mult * stab * movePower * 1 / defStat * 50
-      condition['dmg'] = dmg
+      condition.p = {dmg}
       return APPLY_TEMP_STATUS(target, condition, `${caster.species} foresaw an attack!`)
     },
   },
@@ -5128,7 +5128,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped in a buggy vortex!`)
@@ -5471,7 +5471,7 @@ export const Movepool: Movepool = {
     },
     onAfterMove: ({caster, target}) => {
       const leechStatus = {...ConditionMap.Seeded}
-      leechStatus['caster'] = caster
+      leechStatus.p = {caster}
       return APPLY_TEMP_STATUS(target, leechStatus,
         `${target.species} was seeded by ${caster.species}`)
     }
@@ -7864,7 +7864,9 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       caster.status = {...StatusMap.Asleep}
 
-      caster.status!['Rest'] = true
+      caster.status.p = {
+        Rest: true
+      }
       return logHeal(caster, caster.totalHp)
     }
   },
@@ -8078,7 +8080,9 @@ export const Movepool: Movepool = {
     flavor: 'The user lands for a hot second to recover some health.',
     onAfterMove: ({caster}) => {
       const status = {...ConditionMap['Grounded']}
-      status['Roost'] = true
+      status.p = {
+        Roost: true,
+      }
       APPLY_TEMP_STATUS(caster, status)
       return logHeal(caster, caster.totalHp/2)
     }
@@ -8223,7 +8227,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped in a sandy vortex!`)
@@ -8909,7 +8913,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped in a large trap!`)
@@ -10749,7 +10753,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped in a watery vortex!`)
@@ -10916,7 +10920,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const status = {...ConditionMap.Bound}
       if (['bindingband', 'gripclaw'].includes(inp.caster.heldItemKey ?? '')) {
-        status['longer'] = true
+        status.p = {longer: true}
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped!`)

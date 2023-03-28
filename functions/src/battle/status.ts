@@ -14,7 +14,7 @@ const Asleep =  assert<Status>({
       target.status = undefined
       return new Log().add(`${target.species} woke up`)
     }
-    if (status.turnsActive >= 2 && status['Rest']) {
+    if (status.turnsActive >= 2 && status.p?.Rest) {
       target.status = undefined
       return new Log().add(`${target.species} woke up`)
     }
@@ -80,7 +80,7 @@ const Bound = assert<Status>({
   turnsActive: 0,
   onTurnEnd: (target, status) => { 
     const log = new Log()
-    const turnsActive = status['longer'] ? 7 : 4
+    const turnsActive = status.p?.longer ? 7 : 4
     if (status.turnsActive === turnsActive && Math.random() < 0.5 || status.turnsActive > turnsActive) {
       removeCondition(target, 'Bound')
       log.add(`${target.species} became unbound`)
@@ -257,8 +257,8 @@ const Grounded = assert<Status>({
   },
   onTurnEnd: (target, status) => {
     const log = new Log()
-    // Nominaly lasts 5 turns unless you're a rooster
-    if (status.turnsActive === 5 || status['Roost']) {
+    // Nominally lasts 5 turns unless you're a rooster
+    if (status.turnsActive === 5 || status.p?.Roost) {
       removeCondition(target, 'Grounded')
     }
     return log
@@ -292,8 +292,11 @@ const Seeded = assert<Status>({
       if (getCondition(target, 'Raid')) return 64
       return 16
     })()
-    const caster = status['caster'] as Pokemon
+    const caster = status.p?.caster
     const log = new Log()
+    if (!caster) {
+      return log
+    }
     log.add(`${target.species}'s health was sapped by ${caster.species}`)
     log.push(logDamage(target, target.totalHp / pctCng, true))
     log.push(logHeal(caster, caster.totalHp / pctCng))
@@ -320,10 +323,10 @@ const FutureSeen = assert<Status>({
   turnsActive: 0,
   onTurnEnd: (battler, status) => {
     if (status.turnsActive < 2) {
-      return new Log().debug(`Turn ${status.turnsActive}/2 to do ${status['dmg']} on ${battler.species}`)
+      return new Log().debug(`Turn ${status.turnsActive}/2 to do ${status.p?.dmg} on ${battler.species}`)
     }
     // Calculate damage
-    const dmg = status['dmg']
+    const dmg = status.p?.dmg ?? 0
     removeCondition(battler, 'Future Seen')
     const log = new Log().add('The move finally struck!')
       .debug(`Deal ${dmg} damage to ${battler.species}`)

@@ -228,6 +228,14 @@ export interface Item {
   onTurnEnd?:     (caster: Pokemon, consumed: boolean, field: Field) => Log
 }
 
+interface StatusField {
+  dmg?: number
+  longer?: boolean
+  Roost?: boolean
+  Rest?: boolean
+  caster?: Pokemon
+}
+
 /**
  * Represents a status effect or condition in battle.
  */
@@ -240,6 +248,10 @@ export interface Status {
    * Number of turns this status has been on this Pokemon.
    */
   turnsActive: number
+  /**
+   * A mapping of various status-specific parameters.
+   */
+  p?: StatusField
   /**
    * Logic to run when the status effect is applied.
    */
