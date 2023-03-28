@@ -2013,9 +2013,11 @@ const bosses = [
     Potw(P.Ninetales, {var:1, form: 'alolan'}),
     Potw(P.Dedenne, {var:3}),
     Potw(P.Magnezone, {var:1}),
+    Potw(P.Lycanroc, {var:1}),
     Potw(P.Lycanroc, {var:1, form: 'midday'}),
     Potw(P.Lycanroc, {var:1, form: 'dusk'}),
     Potw(P.Lycanroc, {var:1, form: 'midnight'}),
+    Potw(P.Gourgeist, {var:2}),
     Potw(P.Gourgeist, {var:2, form: 'small'}),
     Potw(P.Gengar, {var:3}),
     Potw(P.Cinccino, {var:1}),
@@ -2062,7 +2064,7 @@ const bosses = [
     Potw(P.Latias, {var:3}),
     Potw(P.Latios, {var:3}),
     Potw(P.Groudon, {var:2}),
-    Potw(P.Kyogre, {var:3}),
+    Potw(P.Kyogre, {var:2}),
     Potw(P.Slowbro, {var:4}),
     Potw(P.Lopunny, {var:2}),
     Potw(P.Pidgeot, {var:2}),
@@ -2132,6 +2134,9 @@ const bosses = [
     Potw(P.Amoonguss, {var:4}),
     Potw(P.Relicanth, {var:3}),
     Potw(P.Jellicent, {var:1}),
+    Potw(P.Shaymin, {var:1}),
+    Potw(P.Shaymin, {form: 'land', var:1}),
+    Potw(P.Shaymin, {form: 'sky', var:1}),
   ]
 ]
 
