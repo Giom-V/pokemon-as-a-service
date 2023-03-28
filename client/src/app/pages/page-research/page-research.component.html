@@ -6,7 +6,7 @@
   </p>
   <p>
     <strong>Research Level {{researchLevel}}</strong>
-    <mat-progress-spinner color="primary" [diameter]="18" mode="determinate" [value]="researchProgress" title="You are getting closer to the next level">
+    <mat-progress-spinner color="primary" [diameter]="20" mode="determinate" [value]="researchProgress" title="You are getting closer to the next level">
     </mat-progress-spinner>
   </p>
   <button mat-button *ngIf="research.length === 0" (click)="researchGet()" [disabled]="exec.researchGet">

@@ -22,7 +22,7 @@ export class PageResearchComponent implements OnInit, OnDestroy {
   }
 
   get researchProgress() {
-    return this.researchCompleted % 30 * 3.33
+    return (this.researchCompleted - 1) % 30 * 3.33
   }
 
   constructor(

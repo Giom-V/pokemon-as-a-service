@@ -14,7 +14,19 @@ import { F } from "../../shared/src/server-types";
 const fromEntries = require('object.fromentries');
 
 const db = salamander(admin.firestore())
-const MAX_QUESTS = 5
+// const MAX_QUESTS = 5
+
+function maxQuests(researchCompleted = 0) {
+  // As your level increases, you can take on more tasks in parallel
+  if (researchCompleted > 180) {
+    return 7
+  } else if (researchCompleted > 150) {
+    return 6
+  } else if (researchCompleted > 120) {
+    return 5
+  }
+  return 4
+}
 
 export const accomodateResearch = async (
   user: Users.Doc,
@@ -43,7 +55,7 @@ export const accomodateResearch = async (
   } else {
     // Copied code
     const researchCurrent = {}
-    for (let i = 0; i < MAX_QUESTS; i++) {
+    for (let i = 0; i < maxQuests(user.researchCompleted); i++) {
       const newResearchId = getNewResearch(user, researchCurrent)
       if (newResearchId) {
         researchCurrent[newResearchId] = 0 // Init
@@ -99,7 +111,7 @@ export const research_claim = functions.https.onCall(async (data: F.ResearchClai
     awardItem(user, prize)
  
     delete researchCurrent[researchId]
-    while (Object.keys(researchCurrent).length < MAX_QUESTS) {
+    while (Object.keys(researchCurrent).length < maxQuests(user.researchCompleted)) {
       const newResearchId = getNewResearch(user, researchCurrent)
       if (newResearchId) {
         researchCurrent[newResearchId] = 0 // Init
@@ -144,7 +156,7 @@ export const research_claim = functions.https.onCall(async (data: F.ResearchClai
 })
 
 const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: number}) => {
-  if (activeResearch && Object.keys(activeResearch).length >= MAX_QUESTS) {
+  if (activeResearch && Object.keys(activeResearch).length >= maxQuests(user.researchCompleted)) {
     return undefined // Max of 5 tasks at once
   }
   const availableResearch = fromEntries(Object.entries(ACTIVE_RESEARCH).filter(([, val]) => {
@@ -177,7 +189,7 @@ export const research_get = functions.https.onCall(async (data: F.ResearchGet.Re
         delete researchCurrent[key]
       }
       // Keep giving quests to fill out their list right away
-      while (Object.keys(researchCurrent).length < MAX_QUESTS) {
+      while (Object.keys(researchCurrent).length < maxQuests(user.researchCompleted)) {
         const newResearchId = getNewResearch(user, researchCurrent)
         if (newResearchId) {
           researchCurrent[newResearchId] = 0 // Init
@@ -188,7 +200,7 @@ export const research_get = functions.https.onCall(async (data: F.ResearchGet.Re
       }
     } else {
       researchCurrent = {}
-      for (let i = 0; i < MAX_QUESTS; i++) {
+      for (let i = 0; i < maxQuests(user.researchCompleted); i++) {
         const newResearchId = getNewResearch(user, researchCurrent)
         if (newResearchId) {
           researchCurrent[newResearchId] = 0 // Init

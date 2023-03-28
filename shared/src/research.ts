@@ -552,7 +552,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
       return simple === P.Mr_Mime
     }
   },
-  AIPOM: {
+  AIPOMTM: {
     title: 'Catch 5 Aipom',
     steps: 5,
     icon: Sprite.item('tm-Double Hit'),
@@ -1014,7 +1014,7 @@ export const QUEST_HISUI: Record<string, ResearchQuest> = {
     origin: 'gen8-pla',
     completedStep: completeForSimple(P.Shellos),
   },
-  AIPOM: {
+  AIPOMPLA: {
     title: 'Catch 6 Aipom',
     steps: 6,
     icon: Sprite.item('expcandys'),
