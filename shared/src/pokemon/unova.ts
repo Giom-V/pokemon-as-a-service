@@ -1393,6 +1393,7 @@ export const unovaBuilder = {
   'potw-554': ensurePkmnBuilder({
     species: 'Darumaka', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 37.5,
+    // needForm: false, syncableForms: ['galarian'],
     eggBase: 'potw-554', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-555',
     pokedex: `When its internal fire is burning, it cannot calm down and it runs around. When the fire diminishes, it falls asleep.`,
@@ -1414,7 +1415,7 @@ export const unovaBuilder = {
     ],
   }),
   'potw-555': ensurePkmnBuilder({
-    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'], needForm: 'ordinary',
+    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'/*, 'galarian', 'galarian_zen'*/], needForm: 'ordinary',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball', weight: 92.9,
     eggBase: 'potw-554', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its internal fire burns at 2,500° F, making enough power that it can destroy a dump truck with one punch.`,
@@ -1605,6 +1606,7 @@ export const unovaBuilder = {
   'potw-562': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 1.5,
+    // needForm: false, syncableForms: ['galarian'],
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 25,
     levelAt: 34, levelTo: 'potw-563',
     pokedex: `Each of them carries a mask that used to be its face when it was human. Sometimes they look at it and cry.`,
@@ -2895,6 +2897,7 @@ export const unovaBuilder = {
   'potw-618': ensurePkmnBuilder({
     species: 'Stunfisk', type1: 'Ground', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'], shiny: 'WILD', weight: 11,
+    // needForm: false, syncableForms: ['galarian'],
     eggBase: 'potw-618', eggGroup: ['Water 1', 'Amorphous'], eggCycles: 20,
     pokedex: `Its skin is very hard, so it is unhurt even if stepped on by sumo wrestlers. It smiles when transmitting electricity.`,
     hp: 109, attack: 66, defense: 84, spAttack: 81, spDefense: 99, speed: 32,

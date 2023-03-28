@@ -1813,7 +1813,7 @@ export const kantoBuilder = {
     defense: 35,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 4.2,
-    needForm: false, syncableForms: ['alolan'],
+    needForm: false, syncableForms: ['alolan'/*, 'galarian'*/],
   }),
   "potw-053": ensurePkmnBuilder({
     move: ["Slash"],
@@ -2683,6 +2683,7 @@ export const kantoBuilder = {
     levelAt: 40,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 30,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-078": ensurePkmnBuilder({
     species: "Rapidash",
@@ -2714,6 +2715,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Arceus Cup',],
     shiny: 'WILD', weight: 95,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-079": ensurePkmnBuilder({
     levelTo: "potw-080",
@@ -2753,6 +2755,7 @@ export const kantoBuilder = {
     type1: "Water",
     tiers: ['Tiny Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 36,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-080": ensurePkmnBuilder({
     defense: 110,
@@ -2791,6 +2794,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 78.5,
+    // needForm: false, syncableForms: ['galarian'],
     mega: {
       attack: 75, defense: 180, spAttack: 130, spDefense: 80, speed: 30, weight: 120,
       move: ['Scald', 'Psychic']
@@ -2895,6 +2899,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup'],
     shiny: 'WILD', weight: 15,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-084": ensurePkmnBuilder({
     move: ["Tri Attack", "Drill Peck"],
@@ -3810,6 +3815,7 @@ export const kantoBuilder = {
     eggGroup: ['Amorphous'],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Sky Cup'],
     shiny: 'WILD', weight: 9.5,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-111": ensurePkmnBuilder({
     attack: 85,
@@ -4222,6 +4228,7 @@ export const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 54.5,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-123": ensurePkmnBuilder({
     hp: 70,
@@ -4713,6 +4720,7 @@ export const kantoBuilder = {
     species: "Porygon",
     pokedex: "A Pokémon that consists entirely of programming code. Capable of moving freely in cyberspace.",
     type1: "Normal", eggBase: "potw-137", eggCycles: 20, eggGroup: ['Mineral'],
+    evolveTo: ['potw-233-brin'],
     move: ['Thunderbolt', 'Conversion'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Tri Attack', 
@@ -4739,6 +4747,7 @@ export const kantoBuilder = {
     species: "Porygon",
     pokedex: "A Pokémon that consists entirely of programming code. Capable of moving freely in cyberspace.",
     type1: "Normal", eggBase: "potw-137", eggCycles: 20, eggGroup: ['Mineral'],
+    evolveTo: ['potw-233-brin'],
     move: ['Ice Beam', 'Conversion 2'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Tri Attack', 
@@ -5009,6 +5018,7 @@ export const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup', 'Sky Cup'],
     shiny: 'WILD', rarity: 'LEGENDARY', weight: 55.4, eggCycles: -1,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-145": ensurePkmnBuilder({
     hp: 90, release: 'ultraball',
@@ -5040,6 +5050,7 @@ export const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup', 'Sky Cup'],
     shiny: 'WILD', rarity: 'LEGENDARY', weight: 52.6, eggCycles: -1,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-146": ensurePkmnBuilder({
     species: "Moltres", release: 'ultraball',
@@ -5071,6 +5082,7 @@ export const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup', 'Kalos Cup', 'Sky Cup'],
     shiny: 'WILD', rarity: 'LEGENDARY', weight: 60, eggCycles: -1,
+    // needForm: false, syncableForms: ['galarian'],
   }),
   "potw-147": ensurePkmnBuilder({
     spAttack: 50, release: 'greatball',

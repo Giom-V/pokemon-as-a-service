@@ -312,8 +312,8 @@ export const hoennBuilder = {
     shiny: 'WILD', weight: 37,
   }),
   'potw-263': ensurePkmnBuilder({
-    species: 'Zigzagoon',
-    type1: 'Normal',
+    species: 'Zigzagoon', type1: 'Normal',
+    // syncableForms: ['galarian'], needForm: false,
     pokedex: 'ZIGZAGOON restlessly wanders everywhere at all times. This POKéMON does so because it is very curious. It becomes interested in anything that it happens to see.',
     eggBase: 'potw-263', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-264',
@@ -340,8 +340,8 @@ export const hoennBuilder = {
     shiny: 'WILD', weight: 17.5,
   }),
   'potw-264': ensurePkmnBuilder({
-    species: 'Linoone',
-    type1: 'Normal',
+    species: 'Linoone', type1: 'Normal',
+    // syncableForms: ['galarian'], needForm: false,
     release: 'greatball',
     pokedex: 'LINOONE always runs full speed and only in straight lines. If facing an obstacle, it makes a right-angle turn to evade it. This POKéMON is very challenged by gently curving roads.',
     eggBase: 'potw-263', eggGroup: ['Field'], eggCycles: 15,

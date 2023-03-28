@@ -2851,6 +2851,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [['Dragon Claw'],
       ['Aura Sphere', 'Safeguard'],
+      ['Hex', 'Draco Meteor', 'Charge Beam', 'Thunder Wave'],
     ]
   }),
   'potw-487-altered': ensurePkmnBuilder({
@@ -2874,6 +2875,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [['Dragon Claw'],
       ['Aura Sphere', 'Safeguard'],
+      ['Hex', 'Draco Meteor', 'Charge Beam', 'Thunder Wave'],
     ]
   }),
   'potw-487-origin': ensurePkmnBuilder({
@@ -2897,6 +2899,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [['Outrage', 'Aura Sphere', 'Thunder Wave'],
       ['Aura Sphere', 'Calm Mind'],
+      ['Hex', 'Draco Meteor', 'Charge Beam', 'Thunder Wave'],
     ]
   }),
   'potw-488': ensurePkmnBuilder({
