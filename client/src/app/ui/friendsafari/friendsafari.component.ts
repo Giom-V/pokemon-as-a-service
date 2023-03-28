@@ -49,4 +49,8 @@ export class FriendSafariComponent implements OnInit {
     }
     return classes
   }
+
+  safariIcon(char: string) {
+    return `/images/sprites/icons/type-${FriendSafariTypes[char]}.svg`
+  }
 }
