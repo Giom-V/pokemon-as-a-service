@@ -59,13 +59,17 @@
 <mat-card class="cart" *ngIf="batch.length || inQuantityMode || inHoverMode">
   <div *ngIf="!inQuantityMode && !inHoverMode">
     <mat-chip *ngFor="let b of batch; index as i" (removed)="cartRemove(i)">
-      <sprite-item item="{{b.type}}"></sprite-item> x{{b.count}}
+      <sprite-item item="{{b.type}}"></sprite-item> ×{{b.count}}
       <button matChipRemove><mat-icon>cancel</mat-icon></button>
     </mat-chip>
   </div>
   <div *ngIf="!inQuantityMode && !inHoverMode && martMode === 'buy' && buyPrice">
     <strong>Buy for {{buyPrice}}</strong><sprite-item item="pokeball"></sprite-item>
     <button mat-button [disabled]="!buyEnabled || exec.confirm" (click)="confirm('buy')">Confirm Purchase</button>
+    <button mat-button [disabled]="!buyEnabled || exec.gpay" *ngIf="aprilFools" class="aprilFools" (click)="aprilFoolToast()">
+      <img src="https://www.gstatic.com/instantbuy/svg/refreshedgraphicaldesign/dark_gpay.svg" />
+      | Pay Using Card ****
+    </button>
   </div>
   <div *ngIf="!inQuantityMode && !inHoverMode && martMode === 'sell' && sellPrice">
     <strong>Sell for {{sellPrice}}</strong><sprite-item item="pokeball"></sprite-item>

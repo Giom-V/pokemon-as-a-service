@@ -80,6 +80,7 @@ export class PageMartComponent implements OnInit, OnDestroy {
 
   exec = {
     confirm: false,
+    gpay: false,
   }
 
   get buyPrice() {
@@ -105,6 +106,12 @@ export class PageMartComponent implements OnInit, OnDestroy {
       if (b.count > this.user.items[b.type]) return false
     }
     return true
+  }
+
+  get aprilFools() {
+    const d = new Date()
+    if (this.user?.ldap === 'fleker') return true
+    return d.getMonth() === 3 && d.getDate() === 1
   }
 
   constructor(
@@ -248,5 +255,13 @@ export class PageMartComponent implements OnInit, OnDestroy {
 
   tutorialClose() {
     this.tutorial!.nativeElement.close()
+  }
+
+  aprilFoolToast() {
+    this.exec.gpay = true
+    setTimeout(() => {
+      this.exec.gpay = false
+      this.snackbar.open('Error: INTERNAL', '', {duration: 5000})
+    }, 750)
   }
 }

@@ -136,6 +136,20 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     consumesItem: true,
     valid: (item) => {return item === 'upgrade'}
   },
+  [Potw(P.Porygon, {form: 'brin'})]: {
+    badge: Potw(P.Porygon2, {form: 'brin'}),
+    name1: 'Porygon',
+    name2: 'Porygon2',
+    consumesItem: true,
+    valid: (item) => {return item === 'upgrade'}
+  },
+  [Potw(P.Porygon, {form: 'page'})]: {
+    badge: Potw(P.Porygon2, {form: 'page'}),
+    name1: 'Porygon',
+    name2: 'Porygon2',
+    consumesItem: true,
+    valid: (item) => {return item === 'upgrade'}
+  },
   [P.Porygon2]: {
     badge: P.Porygon_Z,
     name1: 'Porygon2',

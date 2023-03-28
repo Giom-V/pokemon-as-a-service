@@ -80,3 +80,16 @@ sprite-item {
 dialog {
   max-width: 40em;
 }
+
+button.aprilFools {
+  background-color: black;
+}
+
+button.aprilFools[disabled] {
+  background-color: #999;
+}
+
+button.aprilFools img {
+  height: 18px;
+  vertical-align: middle;
+}
