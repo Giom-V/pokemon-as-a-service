@@ -132,7 +132,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
       const path = key.split('.')
       let keyValue = this.settings
       for (const p of path) {
-        if (keyValue[p]) {
+        if (keyValue[p] !== undefined) {
           keyValue = keyValue[p]
         }
       }
