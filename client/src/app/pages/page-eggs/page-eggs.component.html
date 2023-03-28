@@ -4,7 +4,7 @@
     Use the <a href="/multiplayer/daycare">Day Care</a> to collect eggs.
   </p>
   <p *ngIf="eggs.length > 0">Your eggs are sitting quietly.</p>
-  <div id='eggs'>
+  <div id='eggs' *ngIf="!isNext">
     <span *ngFor="let item of eggs">
       <button mat-button raised *ngIf="item.isHatching" class="egg hatching" (click)="hatch(item.species)">
         <img src="{{item.sprite}}" title="{{item.status}}" />
@@ -17,6 +17,22 @@
         {{item.status}}
       </span>
     </span>
+  </div>
+  <div *ngIf="isNext">
+    <div *ngFor="let entry of eggMap">
+      <strong>{{entry[0]}}</strong>
+      <br>
+      <span *ngFor="let item of entry[1]">
+        <button mat-button raised *ngIf="item.isHatching" class="egg hatching" (click)="hatch(item.species)">
+          <img src="{{item.sprite}}" title="{{item.status}}" />
+          <br>
+          It's about to hatch!
+        </button>
+        <span *ngIf="!item.isHatching" class="egg">
+          <img src="{{item.sprite}}" title="{{item.status}}" />
+        </span>
+      </span>
+    </div>
   </div>
 </collapsible-card>
 

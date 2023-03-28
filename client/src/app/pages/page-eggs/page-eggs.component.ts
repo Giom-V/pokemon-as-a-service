@@ -7,8 +7,16 @@ import {Users} from '../../../../../shared/src/server-types'
 import { Badge } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {F} from '../../../../../shared/src/server-types'
+import { EngagementService } from 'src/app/engagement.service';
 
 const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
+
+interface Egg {
+  sprite: string
+  isHatching: boolean
+  status: string
+  species: BadgeId
+}
 
 @Component({
   selector: 'app-page-eggs',
@@ -17,12 +25,9 @@ const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
 })
 export class PageEggsComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog?: ElementRef
-  eggs: {
-    sprite: string
-    isHatching: boolean
-    status: string
-    species: BadgeId
-  }[] = []
+  eggs: Egg[] = []
+  // Next
+  eggMap: [string, Egg[]][] = []
   firebaseListener: any
 
   // Hatch service
@@ -34,9 +39,14 @@ export class PageEggsComponent implements OnInit, OnDestroy {
   // Note: This will not be entirely correct in the case of Manaphy, but that's not too bad.
   defaultSprite = Sprite.egg('potw-001')
 
+  get isNext() {
+    return this.engager.isNextUi
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
+    private engager: EngagementService,
   ) {}
 
   ngOnInit(): void {
@@ -106,6 +116,16 @@ export class PageEggsComponent implements OnInit, OnDestroy {
         species: egg.species,
       }
     })
+
+    const eggMap: Record<string, Egg[]> = {}
+    for (const e of this.eggs) {
+      if (eggMap[e.status]) {
+        eggMap[e.status].push(e)
+      } else {
+        eggMap[e.status] = [e]
+      }
+    }
+    this.eggMap = Object.entries(eggMap)
   }
 
   async hatch(key: BadgeId) {
