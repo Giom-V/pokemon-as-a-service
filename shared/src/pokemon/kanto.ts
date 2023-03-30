@@ -115,7 +115,8 @@ export const kantoBuilder = {
       move: ['Energy Ball', 'Sludge Bomb'],
     },
     gmax: {
-      gmaxMove: 'G-Max Vine Lash'
+      gmaxMove: 'G-Max Vine Lash',
+      pokedex: `In battle, this Pokémon swings around two thick vines. If these vines slammed into a 10-story building, they could easily topple it.`
     },
   }),
   "potw-004": ensurePkmnBuilder({
@@ -236,6 +237,7 @@ export const kantoBuilder = {
     },
     gmax: {
       gmaxMove: 'G-Max Wildfire',
+      pokedex: `This colossal, flame-winged figure of a Charizard was brought about by Gigantamax energy.`
     },
   }),
   "potw-007": ensurePkmnBuilder({
@@ -348,6 +350,7 @@ export const kantoBuilder = {
     },
     gmax: {
       gmaxMove: 'G-Max Cannonade',
+      pokedex: `It's not very good at precision shooting. When attacking, it just fires its 31 cannons over and over and over.`,
     }
   }),
   "potw-010": ensurePkmnBuilder({
@@ -437,6 +440,10 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Sky Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 32,
+    gmax: {
+      gmaxMove: 'G-Max Befuddle',
+      pokedex: `Crystallized Gigantamax energy makes up this Pokémon's blindingly bright and highly toxic scales.`,
+    },
   }),
   "potw-013": ensurePkmnBuilder({
     pokedex: "Often found in forests, eating leaves. It has a sharp venomous stinger on its head.",
@@ -869,6 +876,10 @@ export const kantoBuilder = {
     shiny: 'WILD', weight: 6,
     needForm: false,
     syncableForms: ['belle', 'libre', 'phd', 'pop_star', 'rock_star', 'kantonian', 'hoennian', 'sinnohian', 'unovan', 'kalosian', 'alolan', 'galarian'],
+    gmax: {
+      gmaxMove: 'G-Max Volt Crash',
+      pokedex: `Its Gigantamax power expanded, forming its supersized body and towering tail.`
+    }
   }),
   "potw-026": ensurePkmnBuilder({
     eggBase: "potw-172", eggCycles: 10,
@@ -1814,6 +1825,10 @@ export const kantoBuilder = {
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 4.2,
     needForm: false, syncableForms: ['alolan'/*, 'galarian'*/],
+    gmax: {
+      gmaxMove: 'G-Max Gold Rush',
+      pokedex: `The pattern that has appeared on its giant coin is thought to be the key to unlocking the secrets of the Dynamax phenomenon.`
+    },
   }),
   "potw-053": ensurePkmnBuilder({
     move: ["Slash"],
@@ -2371,6 +2386,10 @@ export const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 130,
+    gmax: {
+      gmaxMove: 'G-Max Chi Strike',
+      pokedex: `The Gigantamax energy coursing through its arms makes its punches hit as hard as bomb blasts.`,
+    }
   }),
   "potw-069": ensurePkmnBuilder({
     type2: "Poison",
@@ -3280,6 +3299,10 @@ export const kantoBuilder = {
       attack: 65, defense: 80, spAttack: 170, spDefense: 95, speed: 130, weight: 40.5,
       move: ['Shadow Ball', 'Sludge Bomb'],
     },
+    gmax: {
+      gmaxMove: 'G-Max Terror',
+      pokedex: `Rumor has it that its gigantic mouth leads not into its body, filled with cursed energy, but instead directly to the afterlife.`,
+    }
   }),
   "potw-095": ensurePkmnBuilder({
     species: "Onix",
@@ -3451,7 +3474,11 @@ export const kantoBuilder = {
     species: "Kingler",
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup'],
     shiny: 'WILD', weight: 60,
-    pokedex: "The large pincer has 10000 hp of crushing power. However, its huge size makes it unwieldy to use."
+    pokedex: "The large pincer has 10000 hp of crushing power. However, its huge size makes it unwieldy to use.",
+    gmax: {
+      gmaxMove: 'G-Max Foam Burst',
+      pokedex: `The flow of Gigantamax energy has spurred this Pokémon's left pincer to grow to an enormous size. That claw can pulverize anything.`,
+    }
   }),
   "potw-100": ensurePkmnBuilder({
     species: "Voltorb",
@@ -4529,6 +4556,10 @@ export const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 220,
+    gmax: {
+      gmaxMove: 'G-Max Resonance',
+      pokedex: `Over 5,000 people can ride on its shell at once. And it's a very comfortable ride, without the slightest shaking or swaying.`,
+    },
   }),
   "potw-132": ensurePkmnBuilder({
     hp: 48,
@@ -4580,7 +4611,11 @@ export const kantoBuilder = {
     tiers: ['Tiny Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 6.5,
     levelAt: 0, levelTo: ['potw-470', 'potw-471'],
-    evolveTo: ['potw-134', 'potw-135', 'potw-136', 'potw-196', 'potw-197', 'potw-700']
+    evolveTo: ['potw-134', 'potw-135', 'potw-136', 'potw-196', 'potw-197', 'potw-700'],
+    gmax: {
+      gmaxMove: 'G-Max Cuddle',
+      pokedex: `Gigantamax energy upped the fluffiness of the fur around Eevee's neck. The fur will envelop a foe, capturing its body and captivating its mind.`
+    }
   }),
   "potw-134": ensurePkmnBuilder({
     move: ["Hydro Pump"],
@@ -4987,6 +5022,10 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 460,
+    gmax: {
+      gmaxMove: 'G-Max Replenish',
+      pokedex: `Gigantamax energy has affected stray seeds and even pebbles that got stuck to Snorlax, making them grow to a huge size.`,
+    },
   }),
   "potw-144": ensurePkmnBuilder({
     hp: 90, release: 'ultraball',
@@ -5292,6 +5331,7 @@ function getPikachuVariant(move: MoveId[], tiers: Tier[], novelMoves = true) {
   pika.evolveTo = undefined
   pika.eggGroup = undefined
   pika.eggBase = undefined
+  pika.gmax = undefined
   pika.move = move
   pika.tiers = tiers
   if (!novelMoves) {

@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {Region, regions} from '../../../../../shared/src/pokedex'
-import {Pokemon, Badge, MATCH_REQS} from '../../../../../shared/src/badge3'
+import {Pokemon, Badge, MATCH_REQS, Personality} from '../../../../../shared/src/badge3'
 import { PokemonGender, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { F } from '../../../../../shared/src/server-types';
 import * as Pkmn from '../../../../../shared/src/pokemon';
@@ -14,6 +14,7 @@ import { ITEMS, BerryId, ItemId } from '../../../../../shared/src/items-list';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { CATCH_CHARM_DPPT, CATCH_CHARM_RSE, CATCH_CHARM_XY } from '../../../../../shared/src/legendary-quests';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { EngagementService } from 'src/app/engagement.service';
 
 interface DexRegion {
   label: string
@@ -45,8 +46,7 @@ interface Gate {
   berrydex: boolean
 }
 
-const LAZY_LOAD_MS = 500
-const MAX_REGIONS = 7 // Alola
+const LAZY_LOAD_MS = 50
 
 @Component({
   selector: 'app-page-pokedex',
@@ -88,6 +88,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
   }
   loaded: boolean = false
   firebaseListener: any
+  maxRegions = 7 // Alola
   dialog = {
     title: '',
     sprite: '',
@@ -107,12 +108,16 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     private firebase: FirebaseService,
     private links: LinksService,
     private snackbar: MatSnackBar,
+    private engager: EngagementService,
   ) { }
 
   ngOnInit(): void {
     this.links.init().then(() => {
       this.variantsFr = this.links.templates!.variants
     })
+    if (this.engager.isNextUi) {
+      this.maxRegions = 10 // Galar + Unknown + Hisui
+    }
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user && !this.loaded) {
         this.loaded = true
@@ -142,7 +147,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
 
   async loadRegisteredDex() {
     await this.pullPokedexSprites()
-    this.registered = regions.slice(1, MAX_REGIONS+1).map(r => {
+    this.registered = regions.slice(1, this.maxRegions+1).map(r => {
       const sprites = this.getPokedexSprites(r.range, r.key)
       return {
         label: r.label,
@@ -154,13 +159,23 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     })
   }
 
+  // Code listed below is part of Chrome's effort to improve the UI thread
+  // While JS is still not multi-threaded, breaking up steps can help improve
+  // performance for operations like catching and hatching.
+  // See https://web.dev/optimize-long-tasks/ for future APIs.
+  private yieldToMain() {
+    return new Promise(resolve => {
+      setTimeout(resolve, 0);
+    });
+  }
+
   lazyLoad(event: MatTabChangeEvent) {
     console.debug('Load', event.index)
     switch (event.index) {
       case 1: // Living Dex
         if (this.living.length > 0) return // Already done
-        setTimeout(() => {
-          this.living = regions.slice(1, MAX_REGIONS+1).map(r => {
+        setTimeout(async () => {
+          const tasks = regions.slice(1, this.maxRegions+1).map(r => () => {
             const sprites = this.getSprites(r.range, 'living', this.userPokemon)
             return {
               label: r.label,
@@ -170,29 +185,73 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
               emoji: this.getRegionEmoji(r, sprites.filter(r => r.registered).length)
             }
           })
+          // Provide empty to start with
+          this.living = regions.slice(1, this.maxRegions+1).map(r => {
+            return {
+              label: r.label,
+              total: r.total,
+              count: 0,
+              sprites: [],
+              emoji: '',
+            }
+          })
+          this.living.push({
+            label: 'Forms',
+            total: 0,
+            count: 0,
+            sprites: [],
+            emoji: '',
+          })
+          this.living.push({
+            label: 'Mega Evolutions',
+            total: 0,
+            count: 0,
+            sprites: [],
+            emoji: '',
+          })
+          if (this.engager.isNextUi) {
+            this.living.push({
+              label: 'Gigantamax',
+              total: 0,
+              count: 0,
+              sprites: [],
+              emoji: '',
+            })
+          }
+          let livingIndex = 0
+          while (tasks.length > 0) {
+            const task = tasks.shift()
+            const res = task()
+            this.living[livingIndex++] = res
+            await this.yieldToMain()
+          }
 
           // Living Dex+
           const formSpritesSet = new Set<Sprite>()
           const keys = Object.keys(this.userPokemon) as PokemonId[]
           for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
-            if (badgeId.length > 8) continue; // Skip the potw-479-heat since it exists elsewhere
             const id = parseInt(badgeId.substring(5))
             let badge;
             if (pokemon.syncableForms) {
               for (const form of pokemon.syncableForms) {
                 badge = Pokemon(id, {form})
-                this.processVariantSprite(formSpritesSet, keys, badge)
+                this.processVariantSprite(formSpritesSet, keys, id, {form})
               }
+            }
+            if (id % 50 === 0) {
+              // Take a step back
+              await this.yieldToMain()
             }
           }
           const formSprites = [...formSpritesSet]
-          this.living.push({
+          this.living[livingIndex++] = {
             label: 'Forms',
             total: formSprites.length,
             count: formSprites.filter(r => r.registered).length,
             sprites: formSprites,
             emoji: '',
-          })
+          }
+          await this.yieldToMain()
 
           // Megas
           const megaSpritesSet = new Set<Sprite>()
@@ -239,21 +298,49 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
               const registered = items.includes(megastone)
               megaSpritesSet.add({ badge, registered, hold: 'charizarditey' })
             }
+            if (id % 50 === 0) {
+              // Take a step back
+              await this.yieldToMain()
+            }
           }
           const megaSprites = [...megaSpritesSet]
-          this.living.push({
+          this.living[livingIndex++] = {
             label: 'Mega Evolutions',
             total: megaSprites.length,
             count: megaSprites.filter(r => r.registered).length,
             sprites: megaSprites,
             emoji: '',
-          })
+          }
+          await this.yieldToMain()
+
+          // GMax
+          const gmaxSpritesSet = new Set<Sprite>()
+          for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+            const id = parseInt(badgeId.substring(5))
+            if (pokemon.gmax) {
+              const registered = Badge.quickMatch(id, {}, keys)
+              gmaxSpritesSet.add({ badge: Pokemon(id), registered, hold: 'maxmushroom' })
+            }
+            if (id % 50 === 0) {
+              // Take a step back
+              await this.yieldToMain()
+            }
+          }
+          const gmaxSprites = [...gmaxSpritesSet]
+          this.living[livingIndex++] = {
+            label: 'Gigantamax',
+            total: gmaxSprites.length,
+            count: gmaxSprites.filter(r => r.registered).length,
+            sprites: gmaxSprites,
+            emoji: '',
+          }
+          await this.yieldToMain()
         }, LAZY_LOAD_MS) // Jump to tab, then run.
         break;
       case 2: // Shiny Dex
         if (this.shiny.length > 0) return // Already done
-        setTimeout(() => {
-          this.shiny = regions.slice(1, MAX_REGIONS+1).map(r => {
+        setTimeout(async () => {
+          const tasks = regions.slice(1, this.maxRegions+1).map(r => () => {
             const sprites = this.getSprites(r.range, 'shiny', this.userPokemon)
             return {
               label: r.label,
@@ -263,29 +350,146 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
               emoji: this.getRegionEmoji(r, sprites.filter(r => r.registered).length)
             }
           })
+          // Provide empty to start with
+          this.shiny = regions.slice(1, this.maxRegions+1).map(r => {
+            return {
+              label: r.label,
+              total: r.total,
+              count: 0,
+              sprites: [],
+              emoji: '',
+            }
+          })
+          this.shiny.push({
+            label: 'Forms',
+            total: 0,
+            count: 0,
+            sprites: [],
+            emoji: '',
+          })
+          // this.shiny.push({
+          //   label: 'Mega Evolutions',
+          //   total: 0,
+          //   count: 0,
+          //   sprites: [],
+          //   emoji: '',
+          // })
+          let shinyIndex = 0
+          while (tasks.length > 0) {
+            const task = tasks.shift()
+            const res = task()
+            this.shiny[shinyIndex++] = res
+            await this.yieldToMain()
+          }
 
           // Living Dex+
           const formSpritesSet = new Set<Sprite>()
           const keys = Object.keys(this.userPokemon) as PokemonId[]
           for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
-            if (badgeId.length > 8) continue; // Skip the potw-479-heat since it exists elsewhere
             const id = parseInt(badgeId.substring(5))
             let badge;
             if (pokemon.syncableForms) {
               for (const form of pokemon.syncableForms) {
                 badge = Pokemon(id, {form, shiny: true})
-                this.processVariantSprite(formSpritesSet, keys, badge)
+                this.processVariantSprite(formSpritesSet, keys, id, {form, shiny: true})
               }
+            }
+            if (id % 50 === 0) {
+              // Take a step back
+              await this.yieldToMain()
             }
           }
           const formSprites = [...formSpritesSet]
-          this.shiny.push({
+          this.shiny[shinyIndex++] = {
             label: 'Forms',
             total: formSprites.length,
             count: formSprites.filter(r => r.registered).length,
             sprites: formSprites,
             emoji: '',
-          })
+          }
+          await this.yieldToMain()
+
+          // Megas
+          const megaSpritesSet = new Set<Sprite>()
+          const items = Object.keys(this.userItems) as ItemId[]
+          for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+            const id = parseInt(badgeId.substring(5))
+            if (id === 382) {
+              const badge = Pokemon(id, {shiny: true})
+              const registered = items.includes('blueorb') && Badge.quickMatch(id, {shiny: true}, keys)
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+              continue
+            }
+            if (id === 383) {
+              const badge = Pokemon(id, {shiny: true})
+              const registered = items.includes('redorb') && Badge.quickMatch(id, {shiny: true}, keys)
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+              continue
+            }
+            if (id === 384) {
+              const badge = Pokemon(id, {shiny: true})
+              const registered = items.includes('tm-Dragon Ascent') && Badge.quickMatch(id, {shiny: true}, keys)
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+              continue
+            }
+            // Any megastone will do
+            if (pokemon.mega) {
+              const megastone = `${pokemon.species.toLowerCase()}ite` as ItemId
+              // const badge = `${badgeId}-mega`
+              const badge = Pokemon(id, {shiny: true})
+              const registered = items.includes(megastone) && Badge.quickMatch(id, {shiny: true}, keys)
+              megaSpritesSet.add({ badge, registered, hold: 'venusaurite' })
+            }
+            if (pokemon.megax) {
+              const megastone = `${pokemon.species.toLowerCase()}itex` as ItemId
+              // const badge = `${badgeId}-megax`
+              const badge = Pokemon(id, {shiny: true})
+              const registered = items.includes(megastone) && Badge.quickMatch(id, {shiny: true}, keys)
+              megaSpritesSet.add({ badge, registered, hold: 'charizarditex' })
+            }
+            if (pokemon.megay) {
+              const megastone = `${pokemon.species.toLowerCase()}itey` as ItemId
+              // const badge = `${badgeId}-megay`
+              const badge = Pokemon(id, {shiny: true})
+              const registered = items.includes(megastone) && Badge.quickMatch(id, {shiny: true}, keys)
+              megaSpritesSet.add({ badge, registered, hold: 'charizarditey' })
+            }
+            if (id % 50 === 0) {
+              // Take a step back
+              await this.yieldToMain()
+            }
+          }
+          const megaSprites = [...megaSpritesSet]
+          this.shiny[shinyIndex++] = {
+            label: 'Mega Evolutions',
+            total: megaSprites.length,
+            count: megaSprites.filter(r => r.registered).length,
+            sprites: megaSprites,
+            emoji: '',
+          }
+          await this.yieldToMain()
+
+          // GMax
+          const gmaxSpritesSet = new Set<Sprite>()
+          for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+            const id = parseInt(badgeId.substring(5))
+            if (pokemon.gmax) {
+              const registered = Badge.quickMatch(id, {shiny: true}, keys)
+              gmaxSpritesSet.add({ badge: Pokemon(id, {shiny: true}), registered, hold: 'maxmushroom' })
+            }
+            if (id % 50 === 0) {
+              // Take a step back
+              await this.yieldToMain()
+            }
+          }
+          const gmaxSprites = [...gmaxSpritesSet]
+          this.shiny[shinyIndex++] = {
+            label: 'Gigantamax',
+            total: gmaxSprites.length,
+            count: gmaxSprites.filter(r => r.registered).length,
+            sprites: gmaxSprites,
+            emoji: '',
+          }
         }, LAZY_LOAD_MS)
         break;
       case 3: // Unown
@@ -303,8 +507,8 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
         break;
       case 4: // Variants
         if (this.variants.sprites.length > 0) return // Already done
-        setTimeout(() => {
-          const variantSprites = this.getVariantSprites(this.userPokemon)
+        setTimeout(async () => {
+          const variantSprites = await this.getVariantSprites(this.userPokemon)
           this.variants = {
             label: 'Variants',
             total: variantSprites.size,
@@ -389,10 +593,10 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
       let registered = false
       const badge = new Badge(Pokemon(i))
       if (filter === 'living') {
-        registered = Badge.match(Pokemon(i), keys, MATCH_REQS).match
+        registered = Badge.quickMatch(i, {}, keys)
       } else if (filter === 'shiny') {
         badge.personality.shiny = true
-        registered = Badge.match(Pokemon(i, {shiny: true}), keys, MATCH_REQS).match
+        registered = Badge.quickMatch(i, {shiny: true}, keys)
       }
       sprites.push({
         badge: badge.toString(),
@@ -410,52 +614,56 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
       const badge = Pokemon(201, {form})
       sprites.push({
         badge,
-        registered: Badge.match(badge, keys, MATCH_REQS).match
+        registered: Badge.quickMatch(201, {form}, keys)
       })
     })
     return sprites
   }
 
-  processVariantSprite(sprites: Set<Sprite>, keys: PokemonId[], badge: PokemonId) {
-    const registered = Badge.match(badge, keys, MATCH_REQS).match
-    sprites.add({badge, registered})
+  processVariantSprite(sprites: Set<Sprite>, keys: PokemonId[], id: number, personality: Partial<Personality>) {
+    const registered = Badge.quickMatch(id, personality, keys)
+    sprites.add({badge: Pokemon(id, personality), registered})
   }
 
-  getVariantSprites(pokemon: TPokemon) {
+  async getVariantSprites(pokemon: TPokemon) {
     const sprites: Set<Sprite> = new Set()
     const keys = Object.keys(pokemon) as PokemonId[]
 
     for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
       if (!pokemon.novelMoves || !pokemon.novelMoves.length) continue;
       // Skip var0 Pokémon
-      if (badgeId.length > 8) continue; // Skip the potw-479-heat since it exists elsewhere
       for (let i = 1; i < pokemon.novelMoves.length; i++) {
         const id = parseInt(badgeId.substring(5))
         let badge;
         if (pokemon.gender) {
           for (const gender of new Set(pokemon.gender)) {
             badge = Pokemon(id, {gender: gender as PokemonGender, variant: i})
-            this.processVariantSprite(sprites, keys, badge)
+            this.processVariantSprite(sprites, keys, id, {gender: gender as PokemonGender, variant: i})
             // badge = Pokemon(id, {gender: gender as PokemonGender, variant: i, shiny: true})
             // this.processVariantSprite(sprites, keys, badge)
           }
         } else if (pokemon.syncableForms) {
           badge = Pokemon(id, {variant: i}) // Empty-case
-          this.processVariantSprite(sprites, keys, badge)
+          this.processVariantSprite(sprites, keys, id, {variant: i})
           for (const form of pokemon.syncableForms) {
             badge = Pokemon(id, {form, variant: i})
             if (id === 479) {
               console.debug(badge)
             }
-            this.processVariantSprite(sprites, keys, badge)
+            this.processVariantSprite(sprites, keys, id, {form, variant: i})
             // badge = Pokemon(id, {form, variant: i, shiny: true})
             // this.processVariantSprite(sprites, keys, badge)
           }
         } else {
           badge = Pokemon(id, {variant: i})
-          this.processVariantSprite(sprites, keys, badge)
+          this.processVariantSprite(sprites, keys, id, {variant: i})
           // badge = Pokemon(id, {variant: i, shiny: true})
           // this.processVariantSprite(sprites, keys, badge)
+        }
+        // 6000pkmn -> ~80s, 75pkmn/s
+        if (id % 75 === 0) {
+          // Take a step back
+          await this.yieldToMain()
         }
       }
     }

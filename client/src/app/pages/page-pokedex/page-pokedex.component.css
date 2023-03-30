@@ -35,6 +35,14 @@ img:active {
   display: none;
 }
 
+#move-dex li, #berry-dex li {
+  display: block;
+}
+
+#berry-dex sprite-item {
+  vertical-align: middle;
+}
+
 span.berry[disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;

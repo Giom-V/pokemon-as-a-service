@@ -1793,6 +1793,10 @@ export const unovaBuilder = {
       ['Seed Bomb', 'Recycle'],
       ['Sludge Wave', 'Stomping Tantrum', 'Poison Gas']
     ],
+    gmax: {
+      gmaxMove: 'G-Max Malodor',
+      pokedex: `Due to Gigantamax energy, this Pokémon's toxic gas has become much thicker, congealing into masses shaped like discarded toys.`,
+    }
   }),
   'potw-570': ensurePkmnBuilder({
     species: 'Zorua', type1: 'Dark',

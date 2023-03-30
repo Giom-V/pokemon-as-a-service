@@ -705,4 +705,33 @@ export class Badge {
       result: matchedBadge ? matchedBadge.toString() : undefined,
     }
   }
+
+  private static matchPersonality(fields: Partial<Personality>, base: Personality) {
+    for (const [pk, pv] of Object.entries(fields)) {
+      if (base[pk] !== pv) {
+        return false
+      }
+    }
+    return true
+  }
+
+  /**
+   * Searches that a specific Pokemon exists based on search results and exits quickly.
+   * @param badge Badge to search for
+   * @param personality Optional badge properties
+   * @returns A boolean whether it was found or not in search space.
+   */
+  static quickMatch(pid: number, personality: Partial<Personality>, badgeList: PokemonId[]) {
+    const b64 = toBase64(pid.toString(16).toUpperCase())
+    for (const k of badgeList) {
+      const ks = k.split('#')
+      if (b64 === ks[0]) {
+        const badge = new Badge(k)
+        if (Badge.matchPersonality(personality, badge.personality)) {
+          return true
+        }
+      }
+    }
+    return false
+  }
 }

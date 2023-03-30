@@ -24,6 +24,7 @@ const validMegas = [
   P.Beedrill,
   P.Pidgeot,
   P.Alakazam,
+  P.Slowbro,
   P.Gengar,
   P.Kangaskhan,
   P.Pinsir,
@@ -49,6 +50,7 @@ const validMegas = [
   P.Camerupt,
   P.Altaria,
   P.Banette,
+  P.Absol,
   P.Glalie,
   P.Salamence,
   P.Metagross,
@@ -59,10 +61,46 @@ const validMegas = [
   P.Rayquaza,
   P.Lopunny,
   P.Garchomp,
+  P.Lucario,
   P.Abomasnow,
   P.Gallade,
   P.Audino,
   P.Diancie,
+]
+
+const validGmax = [
+  P.Venusaur,
+  P.Charizard,
+  P.Blastoise,
+  P.Butterfree,
+  P.Pikachu,
+  P.Meowth,
+  P.Machamp,
+  P.Gengar,
+  P.Kingler,
+  P.Lapras,
+  P.Eevee,
+  P.Snorlax,
+  P.Garbodor,
+  P.Melmetal,
+  // P.Rillaboom,
+  // P.Cinderace,
+  // P.Inteleon,
+  // P.Corviknight,
+  // P.Orbeetle,
+  // P.Drednaw,
+  // P.Coalossal,
+  // P.Flapple,
+  // P.Appletun,
+  // P.Sandaconda,
+  // P.Toxtricity,
+  // P.Centiskorch,
+  // P.Hatterene,
+  // P.Grimmsnarl,
+  // P.Alcremie,
+  // P.Copperajah,
+  // P.Duraludon,
+  // P.Urshifu,
 ]
 
 // See https://msikma.github.io/pokesprite/overview/dex-gen8.html for more icons
@@ -101,6 +139,7 @@ export class SpritePokemonComponent implements OnChanges {
     if (newv !== undefined && newv !== "") {
       const pkmnBadge = new Badge(newv)
       const megaPath = this.isMegaEvolution()
+      const gmaxPath = this.isGmax()
       if (megaPath) {
         const path = pkmnBadge.toSprite()
         if (validMegas.includes(path.replace('-shiny', ''))) {
@@ -117,6 +156,25 @@ export class SpritePokemonComponent implements OnChanges {
             this.src = pkmn(path + megaPath as any)
           }
           console.debug('Mega Sprite', path, megaPath, this.src)
+        } else {
+          this.src = pkmn(path)
+        }
+      } else if (gmaxPath) {
+        const path = pkmnBadge.toSprite()
+        if (validGmax.includes(path.replace('-shiny', ''))) {
+          /**
+           * Mega sprites have the `-mega` appended to the end.
+           * Examples:
+           *   'potw-003-mega'
+           *   'potw-003-shiny-mega'
+           *   'potw-006-megax'
+           */
+          if (path.includes('-shiny')) {
+            this.src = pkmn(path).replace('-shiny', gmaxPath + '-shiny')
+          } else {
+            this.src = pkmn(path + gmaxPath as any)
+          }
+          console.debug('Gmax Sprite', path, gmaxPath, this.src)
         } else {
           this.src = pkmn(path)
         }
@@ -159,6 +217,15 @@ export class SpritePokemonComponent implements OnChanges {
     }
     if (['redorb', 'blueorb', 'tm-Dragon Ascent'].includes(this.held)) {
       return '-mega'
+    }
+    return false
+  }
+
+  isGmax() {
+    if (this.held === 'maxmushroom' || this.held === 'maxhoney') {
+      // Let's assume people are using the right item
+      // This is for sprite rendering only, not having any backend effect
+      return '-gmax'
     }
     return false
   }

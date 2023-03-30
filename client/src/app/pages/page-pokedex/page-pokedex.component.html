@@ -28,6 +28,7 @@
         {{r.emoji}}
       </span>
       <br>
+      <mat-spinner *ngIf="r.sprites.length === 0"></mat-spinner>
       <div>
         <span *ngFor="let sprite of r.sprites">
           <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true" [held]="sprite.hold">
@@ -48,9 +49,10 @@
         {{r.emoji}}
       </span>
       <br>
+      <mat-spinner *ngIf="r.sprites.length === 0"></mat-spinner>
       <div>
         <span *ngFor="let sprite of r.sprites">
-          <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true">
+          <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" [dialog]="true" [held]="sprite.hold">
           </sprite-pokemon>
           <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" [dialog]="true" [uncaught]="true" class="uncaught">
           </sprite-pokemon>
@@ -104,7 +106,7 @@
   </mat-tab>
 
   <mat-tab label="Move Dex" *ngIf="gate.movedex">
-    <mat-card>
+    <mat-card id="move-dex">
       {{registeredMoves}}/{{moves.length}}
       <li *ngFor="let move of moves">
         <move-span move="{{move.name}}" [attr.disabled]="!move.registered"></move-span>
@@ -113,7 +115,7 @@
   </mat-tab>
 
   <mat-tab label="Berry Dex" *ngIf="gate.berrydex">
-    <mat-card>
+    <mat-card id="berry-dex">
       {{registeredBerries}}/{{berries.length}}
       <li *ngFor="let berry of berries">
         <sprite-item item="{{berry.name}}" [attr.disabled]="!berry.registered"></sprite-item>

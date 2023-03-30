@@ -1496,7 +1496,7 @@ export const hoennBuilder = {
     ],
     shiny: 'WILD', weight: 360,
     mega: {
-      type2: undefined,
+      type2: false,
       attack: 140, defense: 230, spAttack: 60, spDefense: 80, speed: 50, weight: 395,
       move: ['Iron Tail', 'Stone Edge'],
     },

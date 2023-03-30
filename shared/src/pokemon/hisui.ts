@@ -93,6 +93,7 @@ export const hisuiBuilder = {
     move: ['Leaf Blade', 'Close Combat'],
     moveTMs: []
   }),
+  // TODO: Add gender/form test for this one
   'potw-550-white_stripe': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', weight: 18,
@@ -180,7 +181,26 @@ export const hisuiBuilder = {
     move: ['Leaf Blade', 'Triple Arrows'],
     moveTMs: []
   }),
-  // TODO Dialga/Palkia Origin Forms
+  'potw-483-origin': ensurePkmnBuilder({
+    species: 'Dialga', type1: 'Steel', type2: 'Dragon', 
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    weight: 850,
+    eggGroup: [], eggCycles: -1,
+    pokedex: `Radiant light caused Dialga to take on a form bearing a striking resemblance to the creator Pokémon. Dialga now wields such colossal strength that one must conclude this is its true form.`,
+    hp: 100, attack: 100, defense: 120, spAttack: 150, spDefense: 120, speed: 90,
+    move: ['Flash Cannon', 'Roar of Time'],
+    moveTMs: []
+  }),
+  'potw-484-origin': ensurePkmnBuilder({
+    species: 'Palkia', type1: 'Water', type2: 'Dragon', 
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    weight: 660,
+    eggGroup: [], eggCycles: -1,
+    pokedex: `It soars across the sky in a form that greatly resembles the creator of all things. Perhaps this imitation of appearance is Palkia’s strategy for gaining Arceus’s powers.`,
+    hp: 90, attack: 100, defense: 100, spAttack: 150, spDefense: 120, speed: 120,
+    move: ['Hydro Pump', 'Spacial Rend'],
+    moveTMs: []
+  }),
   'potw-899': ensurePkmnBuilder({
     species: 'Wyrdeer', type1: 'Normal', type2: 'Psychic', 
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
@@ -221,6 +241,26 @@ export const hisuiBuilder = {
     move: ['Wave Crash', 'Shadow Ball'],
     moveTMs: []
   }),
+  'potw-902-male': ensurePkmnBuilder({
+    species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    weight: 110,
+    eggBase: 'potw-550-white_stripe', eggGroup: [], eggCycles: -1,
+    pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
+    hp: 120, attack: 112, defense: 65, spAttack: 80, spDefense: 75, speed: 78,
+    move: ['Wave Crash', 'Shadow Ball'],
+    moveTMs: []
+  }),
+  'potw-902-female': ensurePkmnBuilder({
+    species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    weight: 110,
+    eggBase: 'potw-550-white_stripe', eggGroup: [], eggCycles: -1,
+    pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
+    hp: 120, attack: 92, defense: 65, spAttack: 100, spDefense: 75, speed: 78,
+    move: ['Wave Crash', 'Shadow Ball'],
+    moveTMs: []
+  }),
   'potw-903': ensurePkmnBuilder({
     species: 'Sneasler', type1: 'Fighting', type2: 'Poison', 
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
@@ -248,6 +288,26 @@ export const hisuiBuilder = {
     eggGroup: [], eggCycles: -1,
     pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
     hp: 74, attack: 115, defense: 70, spAttack: 135, spDefense: 80, speed: 106,
+    move: ['Springtide Storm'],
+    moveTMs: []
+  }),
+  'potw-905-incarnate': ensurePkmnBuilder({
+    species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    weight: 48,
+    eggGroup: [], eggCycles: -1,
+    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
+    hp: 74, attack: 115, defense: 70, spAttack: 135, spDefense: 80, speed: 106,
+    move: ['Springtide Storm'],
+    moveTMs: []
+  }),
+  'potw-905-therian': ensurePkmnBuilder({
+    species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    weight: 48,
+    eggGroup: [], eggCycles: -1,
+    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
+    hp: 74, attack: 115, defense: 110, spAttack: 135, spDefense: 100, speed: 46,
     move: ['Springtide Storm'],
     moveTMs: []
   }),

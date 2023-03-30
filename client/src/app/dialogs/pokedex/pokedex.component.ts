@@ -106,7 +106,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
           forms: user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
           daycare: user.hiddenItemsFound.includes(CATCH_CHARM_BW),
           mega: user.items.megabracelet > 0,
-          gmax: true, // FIXME
+          gmax: user.ldap === "fleker", // FIXME
         }
         this.customTags = user.customTags
       }
@@ -195,10 +195,10 @@ export class PokedexDialog implements OnInit, OnDestroy {
         this.movesMegaY[i] = this.pokemon.megay.move[i]
       }
     }
-    // this.hasGmax = this.pokemon.gmax !== undefined
-    // if (this.hasGmax) {
-    //   this.movesGmax = getMaxMoveset(this.pokemon.move, this.pokemon.gmax.gmaxMove)
-    // }
+    this.hasGmax = this.pokemon.gmax !== undefined
+    if (this.hasGmax) {
+      this.movesGmax = getMaxMoveset(this.pokemon.move, this.pokemon.gmax.gmaxMove)
+    }
 
     this.tags = [...(this.badge.defaultTags || [])]
     if (this.badge.tags) {

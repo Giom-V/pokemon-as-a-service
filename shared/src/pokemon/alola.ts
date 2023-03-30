@@ -1903,7 +1903,7 @@ export const alolaBuilder = {
   'potw-800-dusk_mane': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', type2: 'Steel',
     tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 460, eggCycles: -1,
-    syncableForms: ['dusk_mane', 'dawn_wings', 'ultra_burst'], needForm: false,
+    needForm: false,
     pokedex: `This is its form while it is devouring the light of Solgaleo. It pounces on foes and then slashes them with the claws on its four limbs and back.`,
     hp: 97, attack: 157, defense: 127, spAttack: 113, spDefense: 109, speed: 77,
     move: ['Prismatic Laser', 'Sunsteel Strike'],
@@ -1920,7 +1920,7 @@ export const alolaBuilder = {
   'potw-800-dawn_wings': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', type2: 'Ghost',
     tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 350, eggCycles: -1,
-    syncableForms: ['dusk_mane', 'dawn_wings', 'ultra_burst'], needForm: false,
+    needForm: false,
     pokedex: `Lunala no longer has a will of its own. Now under the control of Necrozma, it continuously expels all of its energy.`,
     hp: 97, attack: 113, defense: 109, spAttack: 157, spDefense: 127, speed: 77,
     move: ['Prismatic Laser', 'Moongeist Beam'],
@@ -1937,7 +1937,7 @@ export const alolaBuilder = {
   'potw-800-ultra_burst': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', type2: 'Dragon',
     tiers: [], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 230, eggCycles: -1,
-    syncableForms: ['dusk_mane', 'dawn_wings', 'ultra_burst'], needForm: false,
+    needForm: false,
     pokedex: `This is its form when it has absorbed overwhelming light energy. It fires laser beams from all over its body.`,
     hp: 97, attack: 167, defense: 97, spAttack: 167, spDefense: 97, speed: 129,
     move: ['Photon Geyser', 'Dragon Pulse'],
@@ -2071,6 +2071,10 @@ export const alolaBuilder = {
     // novelMoves: [[],
     //   ['Thunder Punch']
     // ],
+    gmax: {
+      gmaxMove: 'G-Max Meltdown',
+      pokedex: `In a distant land, there are legends about a cyclopean giant. In fact, the giant was a Melmetal that was flooded with Gigantamax energy.`,
+    },
   }),
 }
 
@@ -2078,6 +2082,7 @@ const minior_meteors = ['blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_
 for (const x_meteor of minior_meteors) {
   alolaBuilder[`potw-774-${x_meteor}`] = {...alolaBuilder['potw-774']}
   alolaBuilder[`potw-774-${x_meteor}`].needForm = false
+  alolaBuilder[`potw-774-${x_meteor}`].syncableForms = undefined
 }
 
 const minior_cores = ['blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core']
@@ -2090,4 +2095,5 @@ for (const x_core of minior_cores) {
   alolaBuilder[`potw-774-${x_core}`].speed = 120
   alolaBuilder[`potw-774-${x_core}`].weight = 0.3
   alolaBuilder[`potw-774-${x_core}`].needForm = false
+  alolaBuilder[`potw-774-${x_core}`].syncableForms = undefined
 }

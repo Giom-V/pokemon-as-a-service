@@ -24,13 +24,15 @@ interface Mega {
   spAttack: number
   spDefense: number
   speed: number
-  type2?: Type
+  type2?: Type | false
   move: MoveId[]
   weight: number
+  pokedex?: string
 }
 
 interface Gigantamax {
   gmaxMove: MoveId
+  pokedex: string
 }
 
 export interface PokemonDocBuilder {
@@ -134,7 +136,10 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core', 
   'blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_meteor', 'red_meteor', 'violet_meteor', 'yellow_meteor', 
   'totem', 'alpha', 'noble', 'titan',
-  'galarian_zen', 'blaze_breed', 'aqua_breed', 'zero', 'hero', 'white_stripe',
+  'galarian_zen', 'gulping', 'gorging', 'amped', 'low_key', 'forgery', 'authentic', 'ice_face', 'noice_face',
+  'full_belly', 'hangry', 'hero_of_many_battles', 'crowned_sword', 'crowned_shield', 'eternamax',
+  'single_strike', 'rapid_strike', 'ice_rider', 'shadow_rider', 'dada',
+  'blaze_breed', 'aqua_breed', 'zero', 'hero', 'white_stripe',
   'two-segment', 'three-segment', 'family_of_three', 'family_of_four', 'curly', 'stretchy', 'droopy',
   'green_plumage', 'yellow_plumage', 'blue_plumage', 'white_plumage',
 ])

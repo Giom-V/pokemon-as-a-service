@@ -224,21 +224,9 @@
         <br>
         <strong>Mega {{pokemon.species}}</strong>
         <br>
-        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !'type2' in pokemon.mega">
-          {{pokemon.type1}}
-        </span>
-        <span *ngIf="pokemon.type2 && !'type2' in pokemon.mega">
-          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-          <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
-        </span>
-        <span *ngIf="pokemon.mega.type2">
-          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-          <span class="type {{pokemon.mega.type2}}">{{pokemon.mega.type2}}</span>
-        </span>
-        <span *ngIf="'type2' in pokemon.mega && !pokemon.mega.type2">
-          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-          <span class="type {{pokemon.mega.type2}}">{{pokemon.mega.type2}}</span>
-        </span>
+        <type-box [type]="pokemon.type1"></type-box>
+        <type-box [type]="pokemon.mega.type2" *ngIf="pokemon.mega.type2"></type-box>      
+        <type-box [type]="pokemon.type2" *ngIf="pokemon.mega.type2 === undefined && pokemon.type2"></type-box>
 
         <br><br>
 
@@ -357,11 +345,13 @@
 
     <mat-tab *ngIf="unlocked.gmax && hasGmax" label="Gigantamax">
       <!-- Actual item does not matter -->
-      <sprite-pokemon badge="{{badge.toString()}}" held="venusaurite" class="gmax"></sprite-pokemon>
+      <sprite-pokemon badge="{{badge.toString()}}" held="maxmushroom" class="gmax"></sprite-pokemon>
       <br>
       <strong>Gigantamax {{pokemon.species}}</strong>
       <br>
-
+      <span class="dex-entry">
+        {{pokemon.gmax.pokedex}}
+      </span>
       <br><br>
 
       <move-span *ngFor="let item of movesGmax" move="{{item}}">
