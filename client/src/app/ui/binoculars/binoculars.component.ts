@@ -39,6 +39,7 @@ const isDusk = (localDate: Spacetime) => {
   styleUrls: ['./binoculars.component.css']
 })
 export class BinocularsComponent implements OnInit {
+  @Input('forecast') forecast: WeatherType = 'Sunny'
   @Input('forecastIcon') forecastIcon = 'wb_sunny'
   balls = PokeballArr
   user?: Users.Doc
@@ -49,7 +50,9 @@ export class BinocularsComponent implements OnInit {
 
   get location(): Location {
     if (!this.user) return Globe['US-MTV']
-    return Globe[this.user.location]
+    const w = Globe[this.user.location]
+    w.forecast = this.forecast
+    return w
   }
 
   get landmark() {

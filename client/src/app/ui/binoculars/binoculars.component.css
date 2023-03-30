@@ -75,13 +75,13 @@ img.landmark.color.green_meteor {
   linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
     linear-gradient(var(--type-grass), var(--type-grass)) no-repeat;
 }
-img.landmark.color.indigo_core {
+img.landmark.color.indigo_meteor {
   border-color: var(--type-ghost);
   background: 
   linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
     linear-gradient(var(--type-ghost), var(--type-ghost)) no-repeat;
 }
-img.landmark.color.violet_core {
+img.landmark.color.violet_meteor {
   border-color: var(--type-poison);
   background: 
   linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
