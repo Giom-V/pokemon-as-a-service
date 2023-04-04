@@ -21,7 +21,7 @@ export interface Souvenir {
   /**
    * The number of this item that will be found.
    */
-  quantity: (weather: WeatherType) => number
+  quantity: (weather: WeatherType, item: SouvenirId) => number
 }
 
 /**
@@ -90,6 +90,18 @@ export const Souvenirs: Record<SouvenirContainerId, Souvenir> = {
       if (p < 0.85) return 'bottlecapspd'
       return 'bottlecapspe'
     },
-    quantity: () => 1,
+    quantity: (_, item) => {
+      const p = Math.random()
+      if (item === 'gimmighoulcoin') {
+        if (p < 0.01) return 75
+        if (p < 0.1) return 10
+        if (p < 0.3) return 6
+        if (p < 0.6) return 3
+        return 1
+      }
+      if (p < 0.01) return 3
+      if (p < 0.3) return 2
+      return 1
+    },
   },
 }

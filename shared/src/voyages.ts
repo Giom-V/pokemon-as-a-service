@@ -830,7 +830,7 @@ export const Voyages = {
   // Power Plant? Solar plant/wind turbines?
   - Togedemaru,
   // Great Lake? With Evergreens nearby? Mist?
-  - Basculin, Deerling, Seedot, Shroomish, Treecko, Aipom, Rufflet, Heatmor, Durant, Chespin, Wishiwashi, Dewpider, Fomantis,
+  - Basculin, Deerling, Seedot, Shroomish, Treecko, Aipom, Rufflet, Heatmor, Durant, Chespin, Wishiwashi, Dewpider, Fomantis, G-Ponyta
   // Bamboo Forest? Luminous Forest? Haunted Forest?
   - Pancham, Morelull, Oranguru, Passimian, Komala, Mimikyu, Drampa,
   // Carbon Roughlands? Rocky Peak? Hike? Stars? Abandoned Telescope? Observatory? (Rock, Fairy, Psychic)

@@ -39,7 +39,7 @@ export class PokearthComponent {
   ) {}
 
   load(): void {
-    if (this.hasLoaded) return;
+    // if (this.hasLoaded) return;
     const {L} = window
     window.travelQueue = []
     window.setTimeout(async () => {

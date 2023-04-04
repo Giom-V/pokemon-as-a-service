@@ -111,7 +111,7 @@ export class PageMartComponent implements OnInit, OnDestroy {
   get aprilFools() {
     const d = new Date()
     if (this.user?.ldap === 'fleker') return true
-    return d.getMonth() === 3 && d.getDate() === 1
+    return (d.getMonth() === 3 && d.getDate() === 1) || (d.getMonth() === 2 && d.getDate() === 31)
   }
 
   constructor(
