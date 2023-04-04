@@ -169,8 +169,11 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   holder.spDefense *= (mega.spDefense / pkmn.spDefense)
   holder.speed *= (mega.speed / pkmn.speed)
   holder.weight *= (mega.weight / pkmn.weight)
-  if ('type2' in mega) {
+  if (mega.type2 !== undefined && mega.type2 !== false) {
     holder.type2 = mega.type2
+  }
+  if (mega.type2 === false) {
+    holder.type2 = undefined
   }
   // Modify & replace first few move slots
   mega.move.forEach((moveId, index) => {
