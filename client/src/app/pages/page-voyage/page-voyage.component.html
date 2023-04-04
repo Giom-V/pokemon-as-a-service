@@ -62,29 +62,8 @@
   There is no voyage at this ID.
 </mat-card>
 
-<collapsible-card *ngIf="inVoyage && !voyageBadId">
-  <p title>
-    <sprite-item item="{{voyage?.rareitems[0][0]}}"></sprite-item>
-    {{voyage?.label}}
-  </p>
-  <span>{{voyage?.description}}</span>
-  <br><br><br>
-
-  <strong>Preferred Types:</strong>
-  <strong class="type {{voyage?.typePrimary}}">&nbsp;{{voyage?.typePrimary}}</strong>,
-  <em class="type {{voyage?.typeSecondary[0]}}">{{voyage?.typeSecondary[0]}}</em>,
-  <em class="type {{voyage?.typeSecondary[1]}}">{{voyage?.typeSecondary[1]}}</em>
-  <br>
-
-  <strong>Key Stat:&nbsp;</strong>
-  <span>{{voyage?.scoreStat.toUpperCase()}}</span>
-  <br>
-  <div>
-    <button mat-button (click)="expectDialog()">
-      What can I expect?
-    </button>
-  </div>
-</collapsible-card>
+<voyage-header *ngIf="inVoyage && !voyageBadId" [voyage]="voyage">
+</voyage-header>
 
 <!-- Creation phase -->
 <collapsible-card *ngIf="inVoyage && voyageDoc?.state === 0">
@@ -443,36 +422,6 @@
   <small>{{selectedVoyage?.description}}</small>
   <br><br><br>
   <button mat-button [disabled]="exec.confirmCreation" (click)="confirmCreation()">Let's Go!</button>
-</dialog>
-
-<dialog #expect>
-  <h2>{{voyage?.label}}</h2>
-  <sprite-pokemon *ngFor="let p of voyageListPkmn" badge="{{p}}" class="small"></sprite-pokemon>
-  <br>
-  <small>Pokémon you encounter above depends on your party.</small>
-  <br><br>
-
-  <sprite-pokemon *ngFor="let p of voyageListPkmn2" badge="{{p}}" class="small"></sprite-pokemon>
-  <br>
-  <small>Pokémon you encounter above depends on the location weather.</small>
-  <br><br>
-
-  <sprite-item *ngFor="let i of voyageListItems" item="{{i}}"></sprite-item>
-  <br>
-  <small>Items you'll find above depend on your party.</small>
-  <br><br>
-
-  <sprite-item *ngFor="let i of voyageListItems2" item="{{i}}"></sprite-item>
-  <br>
-  <small>These items above are rare.</small>
-  <br><br>
-
-  <sprite-pokemon *ngFor="let p of voyageListPkmn3" badge="{{p}}"></sprite-pokemon>
-  <br>
-  <small>The final raid Pokémon you encounter above depends on your party and potentially weather.</small>
-  <br><br>
-  <br><br>
-  <button mat-button (click)="close()">Close</button>
 </dialog>
 
 <dialog #error>

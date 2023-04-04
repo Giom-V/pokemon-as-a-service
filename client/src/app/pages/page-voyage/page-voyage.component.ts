@@ -38,7 +38,6 @@ interface PublicVoyage {
 })
 export class PageVoyageComponent implements OnInit, OnDestroy {
   @ViewChild('create') create?: ElementRef
-  @ViewChild('expect') expect?: ElementRef
   @ViewChild('error') error?: ElementRef
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
   processedVoyages = false
@@ -92,61 +91,6 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   get playerInVoyage() {
     if (!this.voyageDoc) return false
     return this.voyageDoc.playerList.includes(this.firebase.getUid())
-  }
-
-  get voyageListPkmn() {
-    if (!this.voyage) return []
-    const s = new Set()
-    this.voyage.pokemon.forEach(arr => {
-      arr.forEach(p => {
-        s.add(Badge.fromLegacy(p).toString())
-      })
-    })
-    return [...s]
-  }
-
-  get voyageListPkmn2() {
-    if (!this.voyage) return []
-    const s = new Set()
-    Object.values(this.voyage.weatherPokemon).forEach(arr => {
-      arr.forEach(p => {
-        s.add(Badge.fromLegacy(p).toString())
-      })
-    })
-    return [...s]
-  }
-
-  get voyageListPkmn3() {
-    if (!this.voyage) return []
-    const s = new Set()
-    this.voyage.bosses.forEach(arr => {
-      arr.forEach(p => {
-        s.add(Badge.fromLegacy(p).toString())
-      })
-    })
-    return [...s]
-  }
-
-  get voyageListItems() {
-    if (!this.voyage) return []
-    const s = new Set()
-    Object.values(this.voyage.items).forEach(arr => {
-      arr.forEach(i => {
-        s.add(i)
-      })
-    })
-    return [...s]
-  }
-
-  get voyageListItems2() {
-    if (!this.voyage) return []
-    const s = new Set()
-    Object.values(this.voyage.rareitems).forEach(arr => {
-      arr.forEach(i => {
-        s.add(i)
-      })
-    })
-    return [...s]
   }
 
   get battleInfo() {
@@ -393,10 +337,6 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     })
   }
 
-  expectDialog() {
-    this.expect.nativeElement.showModal()
-  }
-
   reportError(voyage: Voyage) {
     this.errorMsg = this.reasons[voyage.label] ?? 'No error found'
     this.error.nativeElement.showModal()
@@ -405,7 +345,6 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   /** Close all dialogs on this page. */
   close() {
     this.create.nativeElement.close()
-    this.expect.nativeElement.close()
     this.error.nativeElement.close()
   }
 

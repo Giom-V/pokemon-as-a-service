@@ -1,0 +1,64 @@
+<collapsible-card>
+  <div class="typebg {{voyage.typePrimary}}">
+    <h1 title>
+      <sprite-item item="{{voyage?.rareitems[0][0]}}"></sprite-item>
+      {{voyage?.label}}
+    </h1>
+    <span>{{voyage?.description}}</span>
+    <img class="icon" src="{{typeIcon(voyage.typePrimary)}}" />
+    <img class="icon icon2" src="{{typeIcon(voyage.typeSecondary[0])}}" />
+    <img class="icon icon3" src="{{typeIcon(voyage.typeSecondary[1])}}" />
+    <br><br><br>
+  
+    <strong>Preferred Types</strong>
+    <br>
+    <type-box [type]="voyage?.typePrimary"></type-box>
+    <br>
+    <type-box [type]="voyage?.typeSecondary[0]"></type-box>
+    <type-box [type]="voyage?.typeSecondary[1]"></type-box>
+    <br><br>
+  
+    <strong>Key Stat:&nbsp;</strong>
+    <span>{{voyage?.scoreStat.toUpperCase()}}</span>
+    <br>
+    <!-- <div>
+      <button mat-button (click)="expectDialog()">
+        What can I expect?
+      </button>
+    </div> -->
+  </div>
+</collapsible-card>
+
+<collapsible-card [collapsed]="true">
+  <h1 title>
+    <sprite-item item="gogoggles"></sprite-item>
+    What to expect
+  </h1>
+  <div class="typebg {{voyage.typePrimary}}">
+    <br><br>
+    <sprite-pokemon *ngFor="let p of pkmnRegular" badge="{{p[0]}}" class="animate {{p[1]}}"></sprite-pokemon>
+    <br>
+    <small>Pokémon you encounter above depends on your party.</small>
+    <br><br>
+
+    <sprite-pokemon *ngFor="let p of pkmnWeather" badge="{{p[0]}}" class="animate {{p[1]}}"></sprite-pokemon>
+    <br>
+    <small>Pokémon you encounter above depends on the location weather.</small>
+    <br><br>
+  
+    <sprite-item *ngFor="let i of voyageListItems" item="{{i}}"></sprite-item>
+    <br>
+    <small>Items you'll find above depend on your party.</small>
+    <br><br>
+
+    <sprite-item *ngFor="let i of voyageListItems2" item="{{i}}"></sprite-item>
+    <br>
+    <small>These items above are rare.</small>
+    <br><br>
+
+    <sprite-pokemon *ngFor="let p of voyageListPkmn3" badge="{{p}}" class="invalid"></sprite-pokemon>
+    <br>
+    <small>The final raid Pokémon you encounter above depends on your party and potentially weather.</small>
+    <br><br>
+  </div>
+</collapsible-card>
