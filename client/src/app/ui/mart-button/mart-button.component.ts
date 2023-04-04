@@ -114,6 +114,7 @@ export class MartButtonComponent implements OnInit, OnChanges {
             duration: 3000,
           })
         }
+        this.firebase.refreshUser()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000,
