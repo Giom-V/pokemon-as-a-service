@@ -492,6 +492,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Petal Blizzard', 'Aromatherapy'],
+      ['Psychic', 'Wish'],
     ],
   }),
   /* Defined as separate because it cannot evolve */
@@ -512,6 +513,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Petal Dance', 'Aromatherapy'],
+      ['Psychic', 'Wish'],
     ],
   }),
   'potw-671': ensurePkmnBuilder({
@@ -532,6 +534,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Petal Dance', 'Aromatherapy'],
+      ['Psychic', 'Grass Knot', 'Wish'],
     ],
   }),
   'potw-672': ensurePkmnBuilder({
@@ -648,7 +651,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Wild Charge', 'Cotton Guard'],
       ['Take Down', 'Iron Tail', 'Charm'],
-      // ['Odor Sleuth'],
+      ['Zen Headbutt', 'Odor Sleuth'],
     ],
   }),
   'potw-677': ensurePkmnBuilder({
@@ -906,6 +909,7 @@ export const kalosBuilder = {
       ['Rock Smash', 'Topsy-Turvy'],
       ['Peck', 'Psychic Terrain'],
       ['Liquidation', 'Camouflage'],
+      ['Brutal Swing', 'Rock Slide', 'Acupressure'],
     ],
   }),
   'potw-687': ensurePkmnBuilder({
@@ -928,6 +932,7 @@ export const kalosBuilder = {
       ['Superpower', 'Topsy-Turvy'],
       ['Pluck', 'Psychic Terrain'],
       ['Liquidation', 'Camouflage'],
+      ['Brutal Swing', 'Rock Slide', 'Acupressure'],
     ],
   }),
   'potw-688': ensurePkmnBuilder({
@@ -1313,12 +1318,14 @@ export const kalosBuilder = {
       ['Mega Drain', 'Protect'],
       ['Poison Tail', 'Acid Armor'],
       ['Weather Ball', 'Sunny Day'],
+      ['Sludge Wave', 'Substitute'],
     ],
   }),
   'potw-705': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Dragon', 
     tiers: ['Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 17.5,
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
+    syncableForms: ['hisuian'], needForm: false,
     levelAt: 50, levelTo: 'potw-706',
     pokedex: `It drives away opponents by excreting a  sticky liquid that can dissolve anything.  Its eyes devolved, so it can't see anything. `,
     hp: 68, attack: 75, defense: 53, spAttack: 83, spDefense: 113, speed: 60,
@@ -1334,12 +1341,14 @@ export const kalosBuilder = {
       ['Muddy Water', 'Protect'],
       ['Poison Tail', 'Acid Armor'],
       ['Weather Ball', 'Sunny Day'],
+      ['Sludge Wave', 'Substitute'],
     ],
   }),
   'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
     tiers: ['Traditional', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup'], shiny: 'WILD', release: 'ultraball', weight: 150.5,
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
+    syncableForms: ['hisuian'], needForm: false,
     pokedex: `This very friendly Dragon-type Pokémon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
     hp: 90, attack: 100, defense: 70, spAttack: 110, spDefense: 150, speed: 80,
     move: ['Dragon Pulse'],
@@ -1356,6 +1365,7 @@ export const kalosBuilder = {
       ['Muddy Water', 'Rain Dance'],
       ['Power Whip', 'Poison Tail', 'Acid Armor'],
       ['Weather Ball', 'Focus Blast', 'Sunny Day'],
+      ['Sludge Wave', 'Surf', 'Substitute'],
     ],
   }),
   'potw-707': ensurePkmnBuilder({
@@ -1848,6 +1858,8 @@ export const kalosBuilder = {
     mega: {
       attack: 160, defense: 110, spAttack: 160, spDefense: 110, speed: 110, weight: 27.8,
       move: ['Diamond Storm', 'Moonblast'],
+      // Use Y
+      pokedex: `It can instantly create many diamonds by compressing the carbon in the air between its hands.`,
     }
   }),
   'potw-720': ensurePkmnBuilder({

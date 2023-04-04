@@ -88,6 +88,8 @@ export const hoennBuilder = {
       attack: 110, defense: 75, spAttack: 145, spDefense: 85, speed: 145, weight: 55.2,
       type2: 'Dragon',
       move: ['Leaf Storm', 'Dragon Pulse'],
+      // Use Y
+      pokedex: `It agilely leaps about the jungle and uses the sharp leaves on its arms to strike its prey.`,
     },
   }),
   'potw-255': ensurePkmnBuilder({
@@ -174,6 +176,7 @@ export const hoennBuilder = {
     mega: {
       attack: 160, defense: 80, spAttack: 130, spDefense: 80, speed: 100, weight: 52,
       move: ['Flare Blitz', 'Sky Uppercut'],
+      pokedex: `When facing a tough foe, it looses flames from its wrists. Its powerful legs it jump clear over buildings.`,
     },
   }),
   'potw-258': ensurePkmnBuilder({
@@ -260,6 +263,7 @@ export const hoennBuilder = {
     mega: {
       attack: 150, defense: 110, spAttack: 95, spDefense: 110, speed: 70, weight: 102,
       move: ['Aqua Tail', 'High Horsepower'],
+      pokedex: `It can swim while towing a large ship. It bashes down foes with a swing of its thick arms.`,
     },
   }),
   'potw-261': ensurePkmnBuilder({
@@ -313,7 +317,7 @@ export const hoennBuilder = {
   }),
   'potw-263': ensurePkmnBuilder({
     species: 'Zigzagoon', type1: 'Normal',
-    // syncableForms: ['galarian'], needForm: false,
+    syncableForms: ['galarian'], needForm: false,
     pokedex: 'ZIGZAGOON restlessly wanders everywhere at all times. This POKéMON does so because it is very curious. It becomes interested in anything that it happens to see.',
     eggBase: 'potw-263', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-264',
@@ -341,7 +345,7 @@ export const hoennBuilder = {
   }),
   'potw-264': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Normal',
-    // syncableForms: ['galarian'], needForm: false,
+    syncableForms: ['galarian'], needForm: false,
     release: 'greatball',
     pokedex: 'LINOONE always runs full speed and only in straight lines. If facing an obstacle, it makes a right-angle turn to evade it. This POKéMON is very challenged by gently curving roads.',
     eggBase: 'potw-263', eggGroup: ['Field'], eggCycles: 15,
@@ -854,6 +858,8 @@ export const hoennBuilder = {
     mega: {
       attack: 85, defense: 65, spAttack: 165, spDefense: 135, speed: 100, weight: 48.4,
       move: ['Psychic', 'Hyper Voice_Pixelate'],
+      // Use Y
+      pokedex: `It has the power to predict the future. Its power peaks when it is protecting its Trainer.`
     },
   }),
   'potw-283': ensurePkmnBuilder({
@@ -1377,6 +1383,7 @@ export const hoennBuilder = {
     mega: {
       attack: 85, defense: 125, spAttack: 85, spDefense: 125, speed: 20, weight: 161,
       move: ['Foul Play', 'Shadow Claw'],
+      pokedex: `The jewel from its chest, which has grown gigantic due to the effects of Mega Evolution, can turn back any attack.`,
     },
   }),
   'potw-303': ensurePkmnBuilder({
@@ -1408,6 +1415,7 @@ export const hoennBuilder = {
     mega: {
       attack: 105, defense: 125, spAttack: 55, spDefense: 95, speed: 50, weight: 23.5,
       move: ['Iron Head', 'Play Rough'],
+      pokedex: `It has an extremely vicious disposition. It grips prey in its two sets of jaws and tears them apart with raw power.`,
     }
   }),
   'potw-304': ensurePkmnBuilder({
@@ -1499,6 +1507,8 @@ export const hoennBuilder = {
       type2: false,
       attack: 140, defense: 230, spAttack: 60, spDefense: 80, speed: 50, weight: 395,
       move: ['Iron Tail', 'Stone Edge'],
+      // Use Y
+      pokedex: `While seeking iron for food, it digs tunnels by breaking through bedrock with its steel horns.`,
     },
   }),
   'potw-307': ensurePkmnBuilder({
@@ -1558,6 +1568,8 @@ export const hoennBuilder = {
     mega: {
       attack: 100, defense: 85, spAttack: 80, spDefense: 85, speed: 100, weight: 31.5,
       move: ['Psycho Cut', 'High Jump Kick'],
+      // Use Y
+      pokedex: `Through yoga training, it gained the psychic power to predict its foe's next move.`,
     },
   }),
   'potw-309': ensurePkmnBuilder({
@@ -1611,6 +1623,7 @@ export const hoennBuilder = {
     mega: {
       attack: 75, defense: 80, spAttack: 135, spDefense: 80, speed: 135, weight: 44,
       move: ['Thunder'],
+      pokedex: `Mega Evolution fills its body with a tremendous amount of electricity, but it’s too much for Manectric to fully control.`,
     }
   }),
   'potw-311': ensurePkmnBuilder({
@@ -1846,7 +1859,8 @@ export const hoennBuilder = {
     shiny: 'WILD', weight: 88.8,
     mega: {
       attack: 140, defense: 70, spAttack: 110, spDefense: 65, speed: 105, weight: 130.3,
-      move: ['Liquidation', 'Night Slash']
+      move: ['Liquidation', 'Night Slash'],
+      pokedex: `The spines sprouting from its head are transformed fangs. If they’re injured or broken off, the spines will regenerate countless times.`,
     }
   }),
   'potw-320': ensurePkmnBuilder({
@@ -1951,6 +1965,8 @@ export const hoennBuilder = {
     mega: {
       attack: 120, defense: 100, spAttack: 145, spDefense: 105, speed: 20, weight: 320.5,
       move: ['Flamethrower', 'Earth Power'],
+      // Use Y
+      pokedex: `If angered, the humps on its back erupt in a shower of molten lava. It lives in the craters of volcanoes.`,
     },
   }),
   'potw-324': ensurePkmnBuilder({
@@ -2246,6 +2262,8 @@ export const hoennBuilder = {
       type2: 'Fairy',
       attack: 110, defense: 110, spAttack: 110, spDefense: 105, speed: 80, weight: 20.6,
       move: ['Dragon Pulse', 'Hyper Voice_Pixelate'],
+      // Use Y
+      pokedex: `On sunny days, it flies freely through the sky and blends into the clouds. It sings in a beautiful soprano.`,
     }
   }),
   'potw-335': ensurePkmnBuilder({
@@ -2848,6 +2866,7 @@ export const hoennBuilder = {
     mega: {
       attack: 165, defense: 75, spAttack: 93, spDefense: 83, speed: 75, weight: 13,
       move: ['Phantom Force'],
+      pokedex: `Extraordinary energy amplifies its cursing power to such an extent that it can’t help but curse its own Trainer.`,
     }
   }),
   'potw-355': ensurePkmnBuilder({
@@ -2985,6 +3004,7 @@ export const hoennBuilder = {
     mega: {
       attack: 150, defense: 60, spAttack: 115, spDefense: 60, speed: 115, weight: 49,
       move: ['Throat Chop'],
+      pokedex: `When this Pokémon whips the winglike fur on its back as though beating its wings, it sends an intimidating aura flying at its opponents.`,
     },
   }),
   'potw-360': ensurePkmnBuilder({
@@ -3082,6 +3102,7 @@ export const hoennBuilder = {
     mega: {
       attack: 120, defense: 80, spAttack: 120, spDefense: 80, speed: 100, weight: 350.2,
       move: ['Blizzard'],
+      pokedex: `The excess energy from Mega Evolution spilled over from its mouth, breaking its jaw. It spews endless blizzards.`,
     },
   }),
   'potw-363': ensurePkmnBuilder({
@@ -3362,7 +3383,8 @@ export const hoennBuilder = {
     shiny: 'WILD', weight: 102.6,
     mega: {
       attack: 145, defense: 130, spAttack: 120, spDefense: 90, speed: 120, weight: 112.6,
-      move: ['Dragon Rush', 'Double-Edge_Aerilate']
+      move: ['Dragon Rush', 'Double-Edge_Aerilate'],
+      pokedex: `Anyone standing in its path gets sliced right in two, while this Pokémon continues its flight without interruption.`,
     },
   }),
   'potw-374': ensurePkmnBuilder({
@@ -3441,6 +3463,7 @@ export const hoennBuilder = {
     mega: {
       attack: 145, defense: 150, spAttack: 105, spDefense: 115, speed: 110, weight: 942.9,
       move: ['Meteor Mash', 'Zen Headbutt'],
+      pokedex: `This form results from one Metagross, one Metang, and two Beldum linking up.`,
     }
   }),
   'potw-377': ensurePkmnBuilder({
@@ -3540,6 +3563,8 @@ export const hoennBuilder = {
     mega: {
       attack: 100, defense: 120, spAttack: 140, spDefense: 150, speed: 110, weight: 52,
       move: ['Dragon Pulse', 'Psychic'],
+      // Use Y
+      pokedex: `Its body is covered with a down that can refract light in such a way that it becomes invisible.`,
     }
   }),
   'potw-381': ensurePkmnBuilder({
@@ -3572,6 +3597,8 @@ export const hoennBuilder = {
     mega: {
       attack: 130, defense: 100, spAttack: 160, spDefense: 120, speed: 110, weight: 70,
       move: ['Dragon Pulse', 'Psychic'],
+      // Use Y
+      pokedex: `It understands human speech and is highly intelligent. It is a tender Pokémon that dislikes fighting.`,
     }
   }),
   'potw-382': ensurePkmnBuilder({
@@ -3600,7 +3627,9 @@ export const hoennBuilder = {
     ],
     mega: {
       attack: 150, defense: 90, spAttack: 180, spDefense: 160, speed: 90, weight: 430,
-      move: ['Origin Pulse']
+      move: ['Origin Pulse'],
+      // Use OR
+      pokedex: `Through Primal Reversion and with nature's full power, it will take back its true form. It can summon storms that cause the sea levels to rise.`,
     }
   }),
   'potw-383': ensurePkmnBuilder({
@@ -3631,6 +3660,8 @@ export const hoennBuilder = {
     mega: {
       attack: 180, defense: 160, spAttack: 150, spDefense: 90, speed: 90, weight: 999.7,
       move: ['Precipice Blades', 'Eruption'],
+      // Use AS
+      pokedex: `Through Primal Reversion and with nature's full power, it will take back its true form. It can cause magma to erupt and expand the landmass of the world.`,
     },
   }),
   'potw-384': ensurePkmnBuilder({
@@ -3660,7 +3691,9 @@ export const hoennBuilder = {
     ],
     mega: {
       attack: 180, defense: 100, spAttack: 180, spDefense: 100, speed: 115, weight: 392,
-      move: ['Dragon Pulse', 'Dragon Ascent']
+      move: ['Dragon Pulse', 'Dragon Ascent'],
+      // Use AS
+      pokedex: `It flies forever through the ozone layer, consuming meteoroids for sustenance. The many meteoroids in its body provide the energy it needs to Mega Evolve.`,
     }
   }),
   'potw-385': ensurePkmnBuilder({

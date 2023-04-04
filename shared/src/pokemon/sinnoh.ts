@@ -1234,7 +1234,8 @@ export const sinnohBuilder = {
     mega: {
       type2: 'Fighting',
       attack: 136, defense: 94, spAttack: 54, spDefense: 96, speed: 135, weight: 28.3,
-      move: ['Headbutt', 'High Jump Kick']
+      move: ['Headbutt', 'High Jump Kick'],
+      pokedex: `It swings its ears like whips and strikes its enemies with them. It has an intensely combative disposition.`,
     },
   }),
   'potw-429': ensurePkmnBuilder({
@@ -1665,6 +1666,7 @@ export const sinnohBuilder = {
     mega: {
       attack: 170, defense: 115, spAttack: 120, spDefense: 95, speed: 92, weight: 95,
       move: ['Dragon Rush', 'Stomping Tantrum'],
+      pokedex: `Excess energy melted its arms and wings, transforming them into giant scythes.`
     },
   }),
   'potw-446': ensurePkmnBuilder({
@@ -1750,6 +1752,7 @@ export const sinnohBuilder = {
     mega: {
       attack: 145, defense: 88, spAttack: 140, spDefense: 70, speed: 112, weight: 57.5,
       move: ['High Jump Kick', 'Meteor Mash'],
+      pokedex: `Black streaks all over its body show where its auras and the energy of Mega Evolution intermingled and raced through it.`,
     },
   }),
   'potw-449': ensurePkmnBuilder({
@@ -2050,6 +2053,8 @@ export const sinnohBuilder = {
     mega: {
       attack: 132, defense: 105, spAttack: 132, spDefense: 105, speed: 30, weight: 185,
       move: ['Blizzard', 'Wood Hammer'],
+      // Use Y
+      pokedex: `It lives a quiet life on mountains that are perpetually covered in snow. It hides itself by whipping up blizzards.`,
     },
   }),
   'potw-461': ensurePkmnBuilder({
@@ -2442,7 +2447,9 @@ export const sinnohBuilder = {
     ],
     mega: {
       attack: 165, defense: 95, spAttack: 65, spDefense: 115, speed: 110, weight: 56.4,
-      move: ['Psycho Cut', 'Close Combat']
+      move: ['Psycho Cut', 'Close Combat'],
+      // Use X
+      pokedex: `Because it can sense what its foe is thinking, its attacks burst out first, fast, and fierce.`
     },
   }),
   'potw-476': ensurePkmnBuilder({

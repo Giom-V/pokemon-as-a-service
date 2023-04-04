@@ -27,7 +27,7 @@ interface Mega {
   type2?: Type | false
   move: MoveId[]
   weight: number
-  pokedex?: string
+  pokedex: string
 }
 
 interface Gigantamax {

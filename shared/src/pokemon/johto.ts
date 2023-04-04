@@ -1037,9 +1037,10 @@ export const johtoBuilder = {
     tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 61.5,
     mega: {
-      attack: 95, defense: 105, spAttack: 165, spDefense: 110, speed: 45, weight: 61.5,
       type2: 'Dragon',
+      attack: 95, defense: 105, spAttack: 165, spDefense: 110, speed: 45, weight: 61.5,
       move: ['Thunder', 'Dragon Pulse'],
+      pokedex: `Excess energy from Mega Evolution stimulates its genes, and the wool it had lost grows in again.`,
     }
   }),
   "potw-182": ensurePkmnBuilder({
@@ -1936,6 +1937,8 @@ export const johtoBuilder = {
     mega: {
       attack: 125, defense: 230, spAttack: 55, spDefense: 95, speed: 30, weight: 740,
       move: ['Iron Tail', 'High Horsepower'],
+      // Use Y base description
+      pokedex: `It chews its way through boulders with its sturdy jaws. Its eyes can see in the darkness underground.`,
     }
   }),
   "potw-209": ensurePkmnBuilder({
@@ -2078,6 +2081,7 @@ export const johtoBuilder = {
     mega: {
       attack: 150, defense: 140, spAttack: 65, spDefense: 100, speed: 75, weight: 125,
       move: ['X-Scissor', 'Iron Head'],
+      pokedex: `The excess energy that bathes this Pokémon keeps it in constant danger of overflow. It can’t sustain a battle over long periods of time.`,
     }
   }),
   "potw-213": ensurePkmnBuilder({
@@ -2150,6 +2154,7 @@ export const johtoBuilder = {
     mega: {
       attack: 185, defense: 115, spAttack: 40, spDefense: 105, speed: 75, weight: 62.5,
       move: ['Megahorn', 'Reversal'],
+      pokedex: `It can grip things with its two horns and lift 500 times its own body weight.`,
     }
   }),
   "potw-215": ensurePkmnBuilder({
@@ -2662,6 +2667,7 @@ export const johtoBuilder = {
     mega: {
       attack: 90, defense: 90, spAttack: 140, spDefense: 90, speed: 115, weight: 49.5,
       move: ['Dark Pulse', 'Fire Blast'],
+      pokedex: `Its red claws and the tips of its tail are melting from high internal temperatures that are painful to Houndoom itself.`,
     },
   }),
   "potw-230": ensurePkmnBuilder({
@@ -3337,6 +3343,7 @@ export const johtoBuilder = {
     mega: {
       attack: 164, defense: 150, spAttack: 95, spDefense: 120, speed: 71, weight: 255,
       move: ['Stone Edge', 'Crunch'],
+      pokedex: `Due to the colossal power poured into it, this Pokémon’s back split right open. Its destructive instincts are the only thing keeping it moving.`,
     }
   }),
   "potw-249": ensurePkmnBuilder({
@@ -3423,6 +3430,7 @@ export const johtoBuilder = {
     ],
     novelMoves: [[],
       ['Aura Sphere', 'Earth Power'],
+      ['Future Sight', 'Grass Knot', 'Ancient Power', 'Leech Seed'],
     ],
     "spAttack": 100,
     "spDefense": 100,

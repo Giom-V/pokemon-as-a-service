@@ -113,6 +113,7 @@ export const kantoBuilder = {
     mega: {
       attack: 100, defense: 123, spAttack: 122, spDefense: 120, speed: 80, weight: 155.5,
       move: ['Energy Ball', 'Sludge Bomb'],
+      pokedex: `In order to support its flower, which has grown larger due to Mega Evolution, its back and legs have become stronger.`
     },
     gmax: {
       gmaxMove: 'G-Max Vine Lash',
@@ -230,10 +231,12 @@ export const kantoBuilder = {
       type2: 'Dragon', weight: 110.5,
       attack: 130, defense: 111, spAttack: 130, spDefense: 85, speed: 100,
       move: ['Fire Punch', 'Dragon Claw'],
+      pokedex: `The overwhelming power that fills its entire body causes it to turn black and creates intense blue flames.`
     },
     megay: {
       attack: 104, defense: 78, spAttack: 159, spDefense: 115, speed: 100, weight: 100.5,
-      move: ['Fire Blast', 'Air Slash']
+      move: ['Fire Blast', 'Air Slash'],
+      pokedex: `Its bond with its Trainer is the source of its power. It boasts speed and maneuverability greater than that of a jet fighter.`,
     },
     gmax: {
       gmaxMove: 'G-Max Wildfire',
@@ -346,7 +349,8 @@ export const kantoBuilder = {
     shiny: 'WILD', weight: 85.5,
     mega: {
       attack: 103, defense: 120, spAttack: 135, spDefense: 115, speed: 78, weight: 101.1,
-      move: ['Hydro Pump']
+      move: ['Hydro Pump'],
+      pokedex: `The cannon on its back is as powerful as a tank gun. Its tough legs and back enable it to withstand the recoil from firing the cannon.`,
     },
     gmax: {
       gmaxMove: 'G-Max Cannonade',
@@ -536,7 +540,8 @@ export const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup'],
     mega: {
       attack: 150, defense: 40, spAttack: 15, spDefense: 80, speed: 145, weight: 40.5,
-      move: ['X-Scissor', 'Poison Jab']
+      move: ['X-Scissor', 'Poison Jab'],
+      pokedex: `Its legs have become poison stingers. It stabs its prey repeatedly with the stingers on its limbs, dealing the final blow with the stinger on its rear.`,
     }
   }),
   "potw-016": ensurePkmnBuilder({
@@ -640,6 +645,7 @@ export const kantoBuilder = {
     mega: {
       attack: 80, defense: 80, spAttack: 135, spDefense: 80, speed: 121, weight: 50.5,
       move: ['Hurricane', 'Razor Wind'],
+      pokedex: `With its muscular strength now greatly increased, it can fly continuously for two weeks without resting.`,
     }
   }),
   "potw-019": ensurePkmnBuilder({
@@ -2283,6 +2289,7 @@ export const kantoBuilder = {
     mega: {
       attack: 50, defense: 65, spAttack: 175, spDefense: 105, speed: 150, weight: 48,
       move: ['Psychic'],
+      pokedex: `As a result of Mega Evolution, its power has been entirely converted into psychic energy, and it has lost all strength in its muscles.`,
     }
   }),
   "potw-066": ensurePkmnBuilder({
@@ -2702,7 +2709,7 @@ export const kantoBuilder = {
     levelAt: 40,
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 30,
-    // needForm: false, syncableForms: ['galarian'],
+    needForm: false, syncableForms: ['galarian'],
   }),
   "potw-078": ensurePkmnBuilder({
     species: "Rapidash",
@@ -2734,7 +2741,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Arceus Cup',],
     shiny: 'WILD', weight: 95,
-    // needForm: false, syncableForms: ['galarian'],
+    needForm: false, syncableForms: ['galarian'],
   }),
   "potw-079": ensurePkmnBuilder({
     levelTo: "potw-080",
@@ -2816,7 +2823,8 @@ export const kantoBuilder = {
     // needForm: false, syncableForms: ['galarian'],
     mega: {
       attack: 75, defense: 180, spAttack: 130, spDefense: 80, speed: 30, weight: 120,
-      move: ['Scald', 'Psychic']
+      move: ['Scald', 'Psychic'],
+      pokedex: `All the energy from Mega Evolution poured into the Shellder on its tail, leaving Slowpoke to be swallowed whole.`,
     },
   }),
   "potw-081": ensurePkmnBuilder({
@@ -3298,6 +3306,7 @@ export const kantoBuilder = {
     mega: {
       attack: 65, defense: 80, spAttack: 170, spDefense: 95, speed: 130, weight: 40.5,
       move: ['Shadow Ball', 'Sludge Bomb'],
+      pokedex: `Gengar’s relationships are warped. It has no interest in opponents unless it perceives them as prey.`,
     },
     gmax: {
       gmaxMove: 'G-Max Terror',
@@ -4025,7 +4034,8 @@ export const kantoBuilder = {
     shiny: 'WILD', weight: 80,
     mega: {
       attack: 125, defense: 100, spAttack: 60, spDefense: 100, speed: 100, weight: 100,
-      move: ['Mega Kick']
+      move: ['Mega Kick'],
+      pokedex: `Mega Kangaskhan’s strength derives from the mother’s happiness about her child’s growth. Watching it grow up keeps her spirits high.`,
     },
   }),
   "potw-116": ensurePkmnBuilder({
@@ -4255,7 +4265,7 @@ export const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 54.5,
-    // needForm: false, syncableForms: ['galarian'],
+    needForm: false, syncableForms: ['galarian'],
   }),
   "potw-123": ensurePkmnBuilder({
     hp: 70,
@@ -4420,7 +4430,8 @@ export const kantoBuilder = {
     mega: {
       attack: 155, defense: 120, spAttack: 65, spDefense: 90, speed: 105, weight: 59,
       type2: 'Flying',
-      move: ['X-Scissor', 'Double-Edge_Aerilate']
+      move: ['X-Scissor', 'Double-Edge_Aerilate'],
+      pokedex: `The influence of Mega Evolution leaves it in a state of constant excitement. It pierces enemies with its two large horns before shredding them.`,
     }
   }),
   "potw-128": ensurePkmnBuilder({
@@ -4520,6 +4531,7 @@ export const kantoBuilder = {
       attack: 155, defense: 109, spAttack: 70, spDefense: 130, speed: 81, weight: 305,
       type2: 'Dark',
       move: ['Aqua Tail', 'Crunch'],
+      pokedex: `Mega Evolution also affects its brain, leaving no other function except its destructive instinct to burn everything to cinders.`
     }
   }),
   "potw-131": ensurePkmnBuilder({
@@ -4984,6 +4996,7 @@ export const kantoBuilder = {
     mega: {
       attack: 135, defense: 85, spAttack: 70, spDefense: 95, speed: 150, weight: 174.2,
       move: ['Stone Edge', 'Sky Attack'],
+      pokedex: `Part of its body has become stone. Some scholars claim that this is Aerodactyl’s true appearance.`,
     }
   }),
   "potw-143": ensurePkmnBuilder({
@@ -5269,10 +5282,12 @@ export const kantoBuilder = {
       type2: 'Fighting',
       attack: 190, defense: 100, spAttack: 154, spDefense: 100, speed: 130, weight: 127,
       move: ['Psycho Cut', 'Submission'],
+      pokedex: `Psychic power has augmented its muscles. It has a grip strength of one ton and can sprint a hundred meters in two seconds flat!`,
     },
     megay: {
       attack: 150, defense: 70, spAttack: 194, spDefense: 120, speed: 140, weight: 33,
       move: ['Psystrike'],
+      pokedex: `Despite its diminished size, its mental power has grown phenomenally. With a mere thought, it can smash a skyscraper to smithereens.`,
     }
   }),
   "potw-151": ensurePkmnBuilder({

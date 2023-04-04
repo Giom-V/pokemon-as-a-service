@@ -24,7 +24,7 @@ export const galarBuilder = {
     moveTMs: []
   }),
   'potw-078-galarian': ensurePkmnBuilder({
-    species: 'Rapidcash', type1: 'Psychic', type2: 'Fairy',
+    species: 'Rapidash', type1: 'Psychic', type2: 'Fairy',
     tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
     weight: 95,
     eggBase: 'potw-077-galarian', eggGroup: ['Field'], eggCycles: 20,

@@ -880,6 +880,7 @@ export const unovaBuilder = {
       type2: 'Fairy',
       attack: 60, defense: 126, spAttack: 80, spDefense: 126, speed: 50, weight: 32,
       move: ['Hyper Voice', 'Dazzling Gleam'],
+      pokedex: `Using the feelers on its ears, it can tell how someone is feeling or when an egg might hatch.`,
     },
   }),
   'potw-532': ensurePkmnBuilder({
@@ -1393,7 +1394,7 @@ export const unovaBuilder = {
   'potw-554': ensurePkmnBuilder({
     species: 'Darumaka', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD', weight: 37.5,
-    // needForm: false, syncableForms: ['galarian'],
+    needForm: false, syncableForms: ['galarian'],
     eggBase: 'potw-554', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-555',
     pokedex: `When its internal fire is burning, it cannot calm down and it runs around. When the fire diminishes, it falls asleep.`,
@@ -1415,7 +1416,7 @@ export const unovaBuilder = {
     ],
   }),
   'potw-555': ensurePkmnBuilder({
-    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'/*, 'galarian', 'galarian_zen'*/], needForm: 'ordinary',
+    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen', 'galarian', 'galarian_zen'], needForm: 'ordinary',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball', weight: 92.9,
     eggBase: 'potw-554', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its internal fire burns at 2,500° F, making enough power that it can destroy a dump truck with one punch.`,
@@ -1802,6 +1803,7 @@ export const unovaBuilder = {
     species: 'Zorua', type1: 'Dark',
     tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'WILD', weight: 12.5,
     eggBase: 'potw-570', eggGroup: ['Field'], eggCycles: 25,
+    syncableForms: ['hisuian'], needForm: false,
     levelAt: 30, levelTo: 'potw-571',
     pokedex: `It changes into the forms of others to surprise them. Apparently, it often transforms into a silent child.`,
     hp: 40, attack: 65, defense: 40, spAttack: 80, spDefense: 40, speed: 65,
@@ -1825,6 +1827,7 @@ export const unovaBuilder = {
     species: 'Zoroark', type1: 'Dark',
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 81.1,
     eggBase: 'potw-570', eggGroup: ['Field'], eggCycles: 20,
+    syncableForms: ['hisuian'], needForm: false,
     pokedex: `Bonds between these Pokémon are very strong. It protects the safety of its pack by tricking its opponents.`,
     hp: 60, attack: 105, defense: 60, spAttack: 120, spDefense: 60, speed: 105,
     move: ['Night Daze'],
