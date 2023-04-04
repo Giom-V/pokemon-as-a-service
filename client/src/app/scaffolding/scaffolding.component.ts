@@ -26,7 +26,7 @@ import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map'
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
 import { BAZAAR, ITEMS } from '../../../../shared/src/items-list';
 import { MatDrawerMode } from '@angular/material/sidenav';
-import { Globe } from '../../../../shared/src/locations-list';
+import { Globe, Location, LocationId } from '../../../../shared/src/locations-list';
 import { Voyages } from '../../../../shared/src/voyages';
 import { Recipes } from '../../../../shared/src/crafting';
 import { EngagementService } from '../engagement.service';
@@ -57,6 +57,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('movedialog') movedialog?: ElementRef
   @ViewChild('dmove') dmove?: ElementRef
   @ViewChild('atoast') atoast?: ElementRef<HTMLDivElement>
+  @ViewChild('locationtitle') locationDialog?: ElementRef
   firestoreManual: boolean = false
   buddy?: PokemonId
   drawerOpen?: string = 'true'
@@ -78,6 +79,8 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   achievementEvents: AchievementEvent[] = []
   firebaseListener?: any
   engagement: EngagementService
+  lastUserLocation: LocationId
+  location: Location
 
   get questLabel() {
     const d = new Date()
@@ -139,6 +142,11 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.voyages = user.items['voyagepass'] > 0
 
         this.processBuddy(user)
+        if (this.lastUserLocation && this.lastUserLocation !== user.location) {
+          this.openLocationDialog()
+        }
+        this.lastUserLocation = user.location
+        this.location = Globe[user.location]
       } else {
         this.firestoreManual = false
       }
@@ -192,5 +200,18 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   async logout() {
     await this.firebase.logout()
     window.location.href = 'https://pokemon.com' // Bye
+  }
+
+  openLocationDialog() {
+    this.locationDialog.nativeElement.showModal()
+    this.locationDialog.nativeElement.classList.add('animate')
+    setTimeout(() => {
+      this.locationDialog.nativeElement.classList.add('animateout')
+      this.locationDialog.nativeElement.classList.remove('animate')
+      setTimeout(() => {
+        this.locationDialog.nativeElement.classList.remove('animateout')
+        this.locationDialog.nativeElement.close()
+      }, 0.7 * 1000)
+    }, 3.9 * 1000)
   }
 }

@@ -46,6 +46,14 @@ a.activebutton {
   font-weight: bold;
 }
 
+nav img.icon {
+  display: none;
+}
+
+nav.next img.icon {
+  display: initial;
+}
+
 nav.next a {
   /* Make these transparent so that hover fx do not push item */
   border-top: solid 1px #2196f300;
@@ -195,6 +203,10 @@ nav > a {
   margin-right: 8px;
 }
 
+dialog.movedex {
+  min-width: 40em;
+}
+
 @media (max-width: 600px) {
   .app-name {
     display: none;
@@ -204,7 +216,6 @@ nav > a {
 hr {
   opacity: 0.3;
 }
-
 
 @keyframes fadeout {
   0% {
@@ -222,5 +233,69 @@ hr {
   100% {
     opacity: 0;
     transform: translateX(220px);
+  }
+}
+
+/* FIXME: Move to button-location at some point */
+#locationtitle {
+  background: none;
+  box-shadow: none;
+}
+
+#locationtitle h1 {
+  border-bottom: solid 5px var(--type-normal);
+  text-align: center;
+  padding-bottom: 16px;
+  min-width: 360px;
+}
+
+#locationtitle > h1 > span {
+  opacity: 0;
+  display: inline-block;
+  margin-right: 24px;
+}
+
+#locationtitle.animate > h1 > span {
+  animation: location-fade-in 500ms 1 linear;
+  animation-delay: 200ms;
+  animation-fill-mode: forwards;
+}
+
+#locationtitle.animate > h1 > span#flag {
+  animation-delay: 700ms;
+}
+
+#locationtitle.animateout > h1 > span {
+  /* opacity: 1; */
+  animation-name: location-fade-out;
+  animation-duration: 600ms;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion) {
+  #locationtitle > h1 > span {
+    animation: none;
+  }
+}
+
+@keyframes location-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes location-fade-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px);
   }
 }
