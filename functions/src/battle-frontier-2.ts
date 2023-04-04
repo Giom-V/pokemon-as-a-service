@@ -1250,8 +1250,8 @@ async function matchup(
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
-      // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
-      // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
+      targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
+      moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
     const {buff, nerf} = statAdjustment[badge.personality.nature ?? 'Hardy']
     if (buff) {
@@ -1282,8 +1282,8 @@ async function matchup(
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
-      // targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
-      // moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
+      targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
+      moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
     }
     const {buff, nerf} = statAdjustment[badge.personality.nature ?? 'Hardy']
     if (buff) {
