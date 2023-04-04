@@ -227,7 +227,10 @@
         <type-box [type]="pokemon.type1"></type-box>
         <type-box [type]="pokemon.mega.type2" *ngIf="pokemon.mega.type2"></type-box>      
         <type-box [type]="pokemon.type2" *ngIf="pokemon.mega.type2 === undefined && pokemon.type2"></type-box>
-
+        <br>
+        <span class="dex-entry">
+          {{pokemon.mega.pokedex}}
+        </span>
         <br><br>
 
         <move-span *ngFor="let item of movesMega" move="{{item}}">
@@ -260,18 +263,13 @@
         <br>
         <strong>Mega {{pokemon.species}} X</strong>
         <br>
-        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.megax.type2">
-          {{pokemon.type1}}
+        <type-box [type]="pokemon.type1"></type-box>
+        <type-box [type]="pokemon.megax.type2" *ngIf="pokemon.megax.type2"></type-box>      
+        <type-box [type]="pokemon.type2" *ngIf="pokemon.megax.type2 === undefined && pokemon.type2"></type-box>
+        <br>
+        <span class="dex-entry">
+          {{pokemon.megax.pokedex}}
         </span>
-        <span *ngIf="pokemon.type2 && !pokemon.megax.type2">
-          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-          <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
-        </span>
-        <span *ngIf="pokemon.megax.type2">
-          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-          <span class="type {{pokemon.megax.type2}}">{{pokemon.megax.type2}}</span>
-        </span>
-
         <br><br>
 
         <move-span *ngFor="let item of movesMegaX" move="{{item}}">
@@ -304,18 +302,13 @@
         <br>
         <strong>Mega {{pokemon.species}} Y</strong>
         <br>
-        <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2 && !pokemon.megay.type2">
-          {{pokemon.type1}}
+        <type-box [type]="pokemon.type1"></type-box>
+        <type-box [type]="pokemon.megay.type2" *ngIf="pokemon.megay.type2"></type-box>      
+        <type-box [type]="pokemon.type2" *ngIf="pokemon.megay.type2 === undefined && pokemon.type2"></type-box>
+        <br>
+        <span class="dex-entry">
+          {{pokemon.megay.pokedex}}
         </span>
-        <span *ngIf="pokemon.type2 && !pokemon.megay.type2">
-          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-          <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
-        </span>
-        <span *ngIf="pokemon.megay.type2">
-          <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
-          <span class="type {{pokemon.megay.type2}}">{{pokemon.megay.type2}}</span>
-        </span>
-
         <br><br>
 
         <move-span *ngFor="let item of movesMegaY" move="{{item}}">
