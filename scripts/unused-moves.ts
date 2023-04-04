@@ -194,10 +194,17 @@ if (process.argv[2]) {
     const id = process.argv[2]
     const max = process.argv[3] === '-' ? 999 : process.argv[3]
     const pageSm = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`, {})
-    const textSm = await pageSm.text()
+    const htmlSm: string = await pageSm.text()
     const pageSwSh = await fetch(`https://serebii.net/pokedex-swsh/${id}.shtml`, {}) // Redirects to canon page
-    const textSwSh = await pageSwSh.text()
-    const text = textSm + textSwSh // Merge movesets together. Will be noisy.
+    const htmlSwSh: string = await pageSwSh.text()
+    const html = htmlSm + htmlSwSh
+    // console.log(html)
+    const moveCols = html.match(/<td rowspan="2" class="fooinfo"><a href="[\w\s-/.]+">[\w\s-]+<\/a>/g)
+    // console.log(moveCols)
+    const canonMoves = moveCols?.map(m => m.replace(/<td rowspan="2" class="fooinfo"><a href="[\w\s-/.]+">([\w\s-]+)(<br \/>)?<\/a>/, '$1'))
+      .filter(m => !m.startsWith('TM') && !m.startsWith('TR'))
+    // console.log(canonMoves)
+    if (!canonMoves) throw new Error('Cannot get any moves for id')
     for (let [move, number] of usedMap) {
       // Additional filtering here
       if(process.argv[4] === 'spread') {
@@ -237,7 +244,7 @@ if (process.argv[2]) {
         if (!var6.includes(move)) continue
       }
       if (number < max) {
-        if (text.includes(move)) {
+        if (canonMoves.includes(move)) {
           console.log(move, `(${number})`)
         }
       }
