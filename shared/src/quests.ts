@@ -323,7 +323,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['All around the world are colorful flowers. Closer inspection may reveal something even more.'],
   quest: L.ForageBag,
   item: 'foragebag',
-}, /*{
+}, {
   docId: ITEMFINDER,
   badge: 'potw-item-itemfinder',
   title: 'Scanning for buried treasure',
@@ -331,7 +331,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Alola has many beaches. Historical records tell of many treasures beneath them.'],
   quest: L.ItemFinder,
   item: 'itemfinder',
-}, {
+}, /*{
   docId: MELTANBOX,
   badge: 'potw-item-meltanbox',
   title: 'What is this thing? It looks like a placeholder!',
@@ -910,7 +910,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['What is the source of that mysterious ticking noise?'],
   encounter: P.Magearna,
   recyclable: true,
-},/*{
+}, {
   docId: L.NECROZMA_Z,
   quest: L.NecrozmaUltra,
   badge: 'necrozmaz',
@@ -934,7 +934,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_SM,
   hint: ['A mysterious inventor offers you a chance to bind to the moon.'],
   item: 'nlunarizer',
-}, */{
+}, {
   docId: L.NIHILEGO,
   quest: L.Nihilego,
   badge: 'nihilego',
@@ -970,7 +970,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something bright came out of the Ultra Wormhole!'],
   encounter: P.Xurkitree,
   recyclable: false,
-}, /*{
+}, {
   docId: L.CELESTEELA,
   quest: L.Celesteela,
   badge: 'celesteela',
@@ -997,7 +997,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something massive came out of the Ultra Wormhole!'],
   encounter: P.Guzzlord,
   recyclable: true,
-}, {
+},/* {
   docId: L.STAKATAKA,
   quest: L.Stakataka,
   badge: 'stakataka',
@@ -1089,14 +1089,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyShaymin',
-  badge: 'potw-492-shiny',
-  boss: Potw(P.Shaymin, {shiny: true, var: 1}),
-  title: 'Shiny Shaymin Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyCelebi2',
+  badge: 'potw-251-shiny',
+  boss: Potw(P.Celebi, {shiny: true, var: 2}),
+  title: 'Shiny Celebi Raids',
   count: 1_500_000,
-  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Shaymin raids.']
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Celebi raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{

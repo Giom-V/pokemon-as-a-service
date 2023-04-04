@@ -216,13 +216,14 @@ export function complexRequirePotw(badge: BadgeId, personality: Partial<Personal
   return (req: Requirements) => {
     for (const [k, v] of Object.entries(req.pokemon)) {
       const ks = k.split('#')
-      if (b64.includes(ks[0]) && v > 0) {
+      if (b64 === ks[0] && v > 0) {
         const badge = new Badge(k)
         for (const [pk, pv] of Object.entries(personality)) {
-          if (badge.personality[pk] === pv) {
-            return true
+          if (badge.personality[pk] !== pv) {
+            return false
           }
         }
+        return true
       }
     }
     return false
