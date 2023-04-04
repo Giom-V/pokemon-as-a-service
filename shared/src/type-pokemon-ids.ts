@@ -1616,3 +1616,195 @@ export const Zeraora = 807
 export const Meltan = 808
 // 809 potw-809
 export const Melmetal = 809
+// 810 potw-810
+export const Grookey = 810
+// 811 potw-811
+export const Thwackey = 811
+// 812 potw-812
+export const Rillaboom = 812
+// 813 potw-813
+export const Scorbunny = 813
+// 814 potw-814
+export const Raboot = 814
+// 815 potw-815
+export const Cinderace = 815
+// 816 potw-816
+export const Sobble = 816
+// 817 potw-817
+export const Drizzile = 817
+// 818 potw-818
+export const Inteleon = 818
+// 819 potw-819
+export const Skwovet = 819
+// 820 potw-820
+export const Greedent = 820
+// 821 potw-821
+export const Rookidee = 821
+// 822 potw-822
+export const Corvisquire = 822
+// 823 potw-823
+export const Corviknight = 823
+// 824 potw-824
+export const Blipbug = 824
+// 825 potw-825
+export const Dottler = 825
+// 826 potw-826
+export const Orbeetle = 826
+// 827 potw-827
+export const Nickit = 827
+// 828 potw-828
+export const Thievul = 828
+// 829 potw-829
+export const Gossifleur = 829
+// 830 potw-830
+export const Eldegoss = 830
+// 831 potw-831
+export const Wooloo = 831
+// 832 potw-832
+export const Dubwool = 832
+// 833 potw-833
+export const Chewtle = 833
+// 834 potw-834
+export const Drednaw = 834
+// 835 potw-835
+export const Yamper = 835
+// 836 potw-836
+export const Boltund = 836
+// 837 potw-837
+export const Rolycoly = 837
+// 838 potw-838
+export const Carkol = 838
+// 839 potw-839
+export const Coalossal = 839
+// 840 potw-840
+export const Applin = 840
+// 841 potw-841
+export const Flapple = 841
+// 842 potw-842
+export const Appletun = 842
+// 843 potw-843
+export const Silicobra = 843
+// 844 potw-844
+export const Sandaconda = 844
+// 845 potw-845
+export const Cramorant = 845
+// 846 potw-846
+export const Arrokuda = 846
+// 847 potw-847
+export const Barraskewda = 847
+// 848 potw-848
+export const Toxel = 848
+// 849 potw-849
+export const Toxtricity = 849
+// 850 potw-850
+export const Sizzlipede = 850
+// 851 potw-851
+export const Centiskorch = 851
+// 852 potw-852
+export const Clobbopus = 852
+// 853 potw-853
+export const Grapploct = 853
+// 854 potw-854
+export const Sinistea = 854
+// 855 potw-855
+export const Polteageist = 855
+// 856 potw-856
+export const Hatenna = 856
+// 857 potw-857
+export const Hattrem = 857
+// 858 potw-858
+export const Hatterene = 858
+// 859 potw-859
+export const Impidimp = 859
+// 860 potw-860
+export const Morgrem = 860
+// 861 potw-861
+export const Grimmsnarl = 861
+// 862 potw-862
+export const Obstagoon = 862
+// 863 potw-863
+export const Perrserker = 863
+// 864 potw-864
+export const Cursola = 864
+// 865 potw-865
+export const Sirfetchd = 865
+// 866 potw-866
+export const Mr_Rime = 866
+// 867 potw-867
+export const Runerigus = 867
+// 868 potw-868
+export const Milcery = 868
+// 869 potw-869
+export const Alcremie = 869
+// 870 potw-870
+export const Falinks = 870
+// 871 potw-871
+export const Pincurchin = 871
+// 872 potw-872
+export const Snom = 872
+// 873 potw-873
+export const Frosmoth = 873
+// 874 potw-874
+export const Stonjourner = 874
+// 875 potw-875
+export const Eiscue = 875
+// 876 potw-876
+export const Indeedee = 876
+// 877 potw-877
+export const Morpeko = 877
+// 878 potw-878
+export const Cufant = 878
+// 879 potw-879
+export const Copperajah = 879
+// 880 potw-880
+export const Dracozolt = 880
+// 881 potw-881
+export const Arctozolt = 881
+// 882 potw-882
+export const Dracovish = 882
+// 883 potw-883
+export const Arctovish = 883
+// 884 potw-884
+export const Duraludon = 884
+// 885 potw-885
+export const Dreepy = 885
+// 886 potw-886
+export const Drakloak = 886
+// 887 potw-887
+export const Dragapult = 887
+// 888 potw-888
+export const Zacian = 888
+// 889 potw-889
+export const Zamazenta = 889
+// 890 potw-890
+export const Eternatus = 890
+// 891 potw-891
+export const Kubfu = 891
+// 892 potw-892
+export const Urshifu = 892
+// 893 potw-893
+export const Zarude = 893
+// 894 potw-894
+export const Regieleki = 894
+// 895 potw-895
+export const Regidrago = 895
+// 896 potw-896
+export const Glastrier = 896
+// 897 potw-897
+export const Spectrier = 897
+// 898 potw-898
+export const Calyrex = 898
+// 899 potw-899
+export const Wyrdeer = 899
+// 900 potw-900
+export const Kleavor = 900
+// 901 potw-901
+export const Ursaluna = 901
+// 902 potw-902
+export const Basculegion = 902
+// 903 potw-903
+export const Sneasler = 903
+// 904 potw-904
+export const Overqwil = 904
+// 905 potw-905
+export const Enamorus = 905
