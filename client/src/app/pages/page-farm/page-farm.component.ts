@@ -24,12 +24,19 @@ interface Plot {
 }
 
 interface Harvest {
-  label: string[]
-  yield: string[]
-  weed: ItemId[]
-  weedLabel: string[]
-  pkmn: PokemonId[]
-  pkmnLabel: string[]
+  harvest: {
+    label: string
+    item: ItemId
+    yield: number
+  }[]
+  weeds: {
+    label: string
+    item: ItemId
+  }[]
+  pokemon: {
+    pkmn: PokemonId
+    species: string
+  }[]
 }
 
 // https://archives.bulbagarden.net/wiki/Category:Berry_plant_sprites
@@ -61,12 +68,9 @@ export class PageFarmComponent implements OnInit, OnDestroy {
   private user?: Users.Doc
   plots?: Plot[] = []
   harvestRes: Harvest = {
-    label: [],
-    yield: [],
-    pkmn: [],
-    pkmnLabel: [],
-    weed: [],
-    weedLabel: [],
+    harvest: [],
+    weeds: [],
+    pokemon: [],
   }
   exec = {
     expand: false
@@ -316,13 +320,20 @@ export class PageFarmComponent implements OnInit, OnDestroy {
         // the first. People may write scripts to run things quicker, but the
         // client only works one at a time.
         this.harvestRes = {
-          label: berry.map(b => ITEMS[b].label),
-          weed,
-          weedLabel: weed[0] ? weed.map(w => ITEMS[w].label) : [],
-          pkmn: species,
-          pkmnLabel: species[0] ? species.map(s => get(s)?.species) : [],
-          yield: berryYield.map(y => y.toLocaleString()),
-        }
+          harvest: berry.map((b, i) => ({
+            item: b,
+            yield: berryYield[i],
+            label: ITEMS[b].label,
+          })),
+          weeds: weed.map(w => ({
+            item: w,
+            label: ITEMS[w].label,
+          })),
+          pokemon: species.map(s => ({
+            pkmn: s,
+            species: new Badge(s).toLabel(),
+          })),
+        },
         this.firebase.refreshUser()
       } catch (e: any) {
         this.dialog!.nativeElement.close()
@@ -359,13 +370,20 @@ export class PageFarmComponent implements OnInit, OnDestroy {
         // the first. People may write scripts to run things quicker, but the
         // client only works one at a time.
         this.harvestRes = {
-          label,
-          weed,
-          weedLabel: weed ? weed.map(w => ITEMS[w]?.label) : [],
-          pkmn: species,
-          pkmnLabel: species ? species.map(s => new Badge(s).toLabel()) : [],
-          yield: bYield,
-        }
+          harvest: berry.map((b, i) => ({
+            item: b,
+            yield: berryYield[i],
+            label: ITEMS[b].label,
+          })),
+          weeds: weed.map(w => ({
+            item: w,
+            label: ITEMS[w].label,
+          })),
+          pokemon: species.map(s => ({
+            pkmn: s,
+            species: new Badge(s).toLabel(),
+          })),
+        },
         console.debug('HarvestRes -- All', this.harvestRes)
         this.dialog!.nativeElement.showModal()
         this.firebase.refreshUser()

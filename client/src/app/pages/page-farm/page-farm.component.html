@@ -58,44 +58,41 @@
 </div>
 
 <dialog #dialog>
-  <h1 *ngIf="harvestRes?.label.length === 1">
-    {{harvestRes.label}} Harvest
+  <h1 *ngIf="harvestRes?.harvest.length === 1">
+    <sprite-item [item]="harvestRes?.harvest[0].item"></sprite-item>{{harvestRes?.harvest[0].label}} Harvest
   </h1>
-  <h1 *ngIf="harvestRes?.label.length > 1">
+  <h1 *ngIf="harvestRes?.harvest.length > 1">
     You plucked some berries
   </h1>
-  <p *ngIf="harvestRes?.label.length === 1">
-    You received {{harvestRes.yield}} {{harvestRes?.label}} berries from the plot.
+  <p *ngIf="harvestRes?.harvest.length === 1">
+    You received {{harvestRes.harvest[0].yield}} {{harvestRes?.harvest[0].label}} berries from the plot.
   </p>
-  <p *ngIf="harvestRes?.label.length > 1">
+  <p *ngIf="harvestRes?.harvest.length > 1">
     You received:
   </p>
-  <ul *ngIf="harvestRes?.label.length > 1">
-    <li *ngFor="let label of harvestRes?.label; index as i">
-      {{label}} x{{harvestRes?.yield[i]}}
+  <ul *ngIf="harvestRes?.harvest.length > 1">
+    <li *ngFor="let h of harvestRes?.harvest">
+      <sprite-item [item]="h.item"></sprite-item>{{h.label}} ×{{h.yield}}
     </li>
   </ul>
-  <div *ngFor="let weed of harvestRes?.weed; index as i">
-    <p *ngIf="weed && i === 0">
-      <br>
-      There are some weeds growing. You pulled them out and obtained a
-      <strong>{{harvestRes?.weedLabel[i]}}</strong>.
-      <sprite-item item="{{weed}}"></sprite-item>
+  <div *ngFor="let weed of harvestRes?.weeds; index as i">
+    <p *ngIf="i === 0">You see some weeds sticking out of the ground. You pull them out and obtain a
+      <sprite-item item="{{weed.item}}"></sprite-item>
+      <strong>{{weed.label}}</strong>.
     </p>
     <p *ngIf="weed && i > 0">
-      You also found a
-      <strong>{{harvestRes?.weedLabel[i]}}</strong>.
-      <sprite-item item="{{weed}}"></sprite-item>
+      You also find a
+      <sprite-item item="{{weed.item}}"></sprite-item>
+      <strong>{{weed.label}}</strong>.
     </p>
   </div>
-  <div *ngFor="let pkmn of harvestRes?.pkmn; index as i">
+  <div *ngFor="let pkmn of harvestRes?.pokemon">
     <p *ngIf="pkmn">
-      <br><br>
-      A wild {{harvestRes?.pkmnLabel[i]}} was attracted to the berries. After seeing
+      <sprite-pokemon badge="{{pkmn.pkmn}}"></sprite-pokemon>
+      <br>
+      A wild {{pkmn.species}} was attracted to the berries. After seeing
       seeing you, it appears to be filled with excitement. It decides to stay
       with you.
-      <br><br>
-      <sprite-pokemon badge="{{pkmn}}"></sprite-pokemon>
     </p>
   </div>
 
