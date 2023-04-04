@@ -938,7 +938,12 @@ export const Movepool: Movepool = {
     power: 1.3, accuracy: 1, criticalHit: 1,
     aoe: 'Single Opponent',
     flavor: 'The user charges up a attack using energy in its cheeks. The type depends on its form.',
-    // TODO: Move type should be Form-dependent
+    onGetType: (caster) => {
+      if (caster.badge.personality.form === 'hangry') {
+        return 'Dark'
+      }
+      return 'Electric'
+    },
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 1),
   },
   'Aurora Beam': {
