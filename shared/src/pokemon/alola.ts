@@ -167,7 +167,7 @@ export const alolaBuilder = {
   }),
   'potw-050-alolan': ensurePkmnBuilder({
     species: 'Diglett', type1: 'Ground', type2: 'Steel',
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 1,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 1,
     levelAt: 26, levelTo: 'potw-051-alolan',
     eggBase: 'potw-050-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its head sports an altered form of whiskers made of metal. When in communication with its comrades, its whiskers wobble to and fro.`,
@@ -188,7 +188,7 @@ export const alolaBuilder = {
   }),
   'potw-051-alolan': ensurePkmnBuilder({
     species: 'Dugtrio', type1: 'Ground', type2: 'Steel',
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 66.6,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 66.6,
     eggBase: 'potw-050-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its head sports an altered form of whiskers made of metal. When in communication with its comrades, its whiskers wobble to and fro.`,
     hp: 35, attack: 100, defense: 60, spAttack: 50, spDefense: 70, speed: 110,
@@ -429,7 +429,7 @@ export const alolaBuilder = {
   }),
   'potw-722': ensurePkmnBuilder({
     species: 'Rowlet', type1: 'Grass', type2: 'Flying', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 1.5,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 1.5,
     eggBase: 'potw-722', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 17, levelTo: 'potw-723',
     pokedex: `This wary Pokémon uses photosynthesis to store up energy during the day, while becoming active at night.`,
@@ -450,7 +450,7 @@ export const alolaBuilder = {
   }),
   'potw-723': ensurePkmnBuilder({
     species: 'Dartrix', type1: 'Grass', type2: 'Flying', 
-    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 16,
+    tiers: ['Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 16,
     eggBase: 'potw-722', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 34, levelTo: 'potw-724',
     pokedex: `A bit of a dandy, it spends its free time preening its wings. Its preoccupation with any dirt on its plumage can leave it unable to battle.`,
@@ -471,7 +471,7 @@ export const alolaBuilder = {
   }),
   'potw-724': ensurePkmnBuilder({
     species: 'Decidueye', type1: 'Grass', type2: 'Ghost', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 36.6,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 36.6,
     eggBase: 'potw-722', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `It fires arrow quills from its wings with such precision, they can pierce a pebble at distances over a hundred yards.`,
     hp: 78, attack: 107, defense: 75, spAttack: 100, spDefense: 100, speed: 70,
@@ -492,7 +492,7 @@ export const alolaBuilder = {
   }),
   'potw-725': ensurePkmnBuilder({
     species: 'Litten', type1: 'Fire', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 4.3,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 4.3,
     eggBase: 'potw-725', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 17, levelTo: 'potw-726',
     pokedex: `While grooming itself, it builds up fur inside its stomach. It sets the fur alight and spews fiery attacks, which change based on how it coughs.`,
@@ -512,7 +512,7 @@ export const alolaBuilder = {
   }),
   'potw-726': ensurePkmnBuilder({
     species: 'Torracat', type1: 'Fire', 
-    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 25,
+    tiers: ['Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 25,
     eggBase: 'potw-725', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 34, levelTo: 'potw-727',
     pokedex: `At its throat, it bears a bell of fire. The bell rings brightly whenever this Pokémon spits fire.`,
@@ -533,7 +533,7 @@ export const alolaBuilder = {
   }),
   'potw-727': ensurePkmnBuilder({
     species: 'Incineroar', type1: 'Fire', type2: 'Dark', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 83,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 83,
     eggBase: 'potw-725', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `This Pokémon has a violent, selfish disposition. If it's not in the mood to listen, it will ignore its Trainer's orders with complete nonchalance.`,
     hp: 95, attack: 115, defense: 90, spAttack: 80, spDefense: 90, speed: 60,
@@ -555,7 +555,7 @@ export const alolaBuilder = {
   }),
   'potw-728': ensurePkmnBuilder({
     species: 'Popplio', type1: 'Water', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 7.5,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 7.5,
     eggBase: 'potw-728', eggGroup: ['Water 1'], eggCycles: 15,
     levelAt: 17, levelTo: 'potw-729',
     pokedex: `This Pokémon snorts body fluids from its nose, blowing balloons to smash into its foes. It's famous for being a hard worker.`,
@@ -576,7 +576,7 @@ export const alolaBuilder = {
   }),
   'potw-729': ensurePkmnBuilder({
     species: 'Brionne', type1: 'Water', 
-    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 17.5,
+    tiers: ['Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 17.5,
     eggBase: 'potw-728', eggGroup: ['Water 1'], eggCycles: 15,
     levelAt: 34, levelTo: 'potw-730',
     pokedex: `A skillful dancer, it creates a sequence of water balloons as it dances, and briskly bombards its enemies.`,
@@ -597,7 +597,7 @@ export const alolaBuilder = {
   }),
   'potw-730': ensurePkmnBuilder({
     species: 'Primarina', type1: 'Water', type2: 'Fairy', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 44,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 44,
     eggBase: 'potw-728', eggGroup: ['Water 1'], eggCycles: 15,
     pokedex: `It controls its water balloons with song. The melody is learned from others of its kind and is passed down from one generation to the next.`,
     hp: 80, attack: 74, defense: 74, spAttack: 126, spDefense: 116, speed: 60,
@@ -801,7 +801,7 @@ export const alolaBuilder = {
   }),
   'potw-741': ensurePkmnBuilder({
     species: 'Oricorio', type1: 'Fire', type2: 'Flying',
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 3.4,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.4,
     syncableForms: ['baile', 'pom_pom', 'pau', 'sensu'], needForm: true,
     eggBase: 'potw-741', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It beats its wings together to create fire. As it moves in the steps of its beautiful dance, it bathes opponents in intense flames.`,
@@ -820,7 +820,7 @@ export const alolaBuilder = {
   }),
   'potw-741-baile': ensurePkmnBuilder({
     species: 'Oricorio', type1: 'Fire', type2: 'Flying',
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 3.4,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.4,
     eggBase: 'potw-741', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It beats its wings together to create fire. As it moves in the steps of its beautiful dance, it bathes opponents in intense flames.`,
     hp: 75, attack: 70, defense: 70, spAttack: 98, spDefense: 70, speed: 93,
@@ -838,7 +838,7 @@ export const alolaBuilder = {
   }),
   'potw-741-pom_pom': ensurePkmnBuilder({
     species: 'Oricorio', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 3.4,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.4,
     eggBase: 'potw-741', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It creates an electric charge by rubbing its feathers together. It dances over to its enemies and delivers shocking electrical punches.`,
     hp: 75, attack: 70, defense: 70, spAttack: 98, spDefense: 70, speed: 93,
@@ -856,7 +856,7 @@ export const alolaBuilder = {
   }),
   'potw-741-pau': ensurePkmnBuilder({
     species: 'Oricorio', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 3.4,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.4,
     eggBase: 'potw-741', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `This Oricorio has sipped pink nectar. Its enemies’ hearts melt at the sight of its gently swaying hips.`,
     hp: 75, attack: 70, defense: 70, spAttack: 98, spDefense: 70, speed: 93,
@@ -874,7 +874,7 @@ export const alolaBuilder = {
   }),
   'potw-741-sensu': ensurePkmnBuilder({
     species: 'Oricorio', type1: 'Ghost', type2: 'Flying',
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 3.4,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.4,
     eggBase: 'potw-741', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It summons the dead with its dreamy dancing. From their malice, it draws power with which to curse its enemies.`,
     hp: 75, attack: 70, defense: 70, spAttack: 98, spDefense: 70, speed: 93,
@@ -892,7 +892,7 @@ export const alolaBuilder = {
   }),
   'potw-742': ensurePkmnBuilder({
     species: 'Cutiefly', type1: 'Bug', type2: 'Fairy', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 0.2,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 0.2,
     eggBase: 'potw-742', eggGroup: ['Bug'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-743',
     pokedex: `It feeds on the nectar and pollen of flowers. Because it's able to sense auras, it can identify which flowers are about to bloom.`,
@@ -911,7 +911,7 @@ export const alolaBuilder = {
   }),
   'potw-743': ensurePkmnBuilder({
     species: 'Ribombee', type1: 'Bug', type2: 'Fairy', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 0.5,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 0.5,
     eggBase: 'potw-742', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `It rolls up pollen into puffs. It makes many different varieties, some used as food and others used in battle.`,
     hp: 60, attack: 55, defense: 60, spAttack: 95, spDefense: 70, speed: 124,
@@ -1088,7 +1088,7 @@ export const alolaBuilder = {
   }),
   'potw-749': ensurePkmnBuilder({
     species: 'Mudbray', type1: 'Ground', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 110,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 110,
     eggBase: 'potw-749', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 30, levelTo: 'potw-750',
     pokedex: `The mud stuck to Mudbray's hooves enhances its grip and its powerful running gait.`,
@@ -1106,7 +1106,7 @@ export const alolaBuilder = {
   }),
   'potw-750': ensurePkmnBuilder({
     species: 'Mudsdale', type1: 'Ground', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 920,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 920,
     eggBase: 'potw-749', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It spits a mud that provides resistance to both wind and rain, so the walls of old houses were often coated with it.`,
     hp: 100, attack: 125, defense: 100, spAttack: 55, spDefense: 85, speed: 35,
@@ -1272,7 +1272,7 @@ export const alolaBuilder = {
 
   'potw-759': ensurePkmnBuilder({
     species: 'Stufful', type1: 'Normal', type2: 'Fighting', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 6.8,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 6.8,
     eggBase: 'potw-759', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 27, levelTo: 'potw-760',
     pokedex: `Despite its adorable appearance, when it gets angry and flails about, its arms and legs could knock a pro wrestler sprawling.`,
@@ -1291,7 +1291,7 @@ export const alolaBuilder = {
   }),
   'potw-760': ensurePkmnBuilder({
     species: 'Bewear', type1: 'Normal', type2: 'Fighting', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 135,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 135,
     eggBase: 'potw-759', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `This immensely dangerous Pokémon possesses overwhelming physical strength. Its habitat is generally off-limits.`,
     hp: 120, attack: 125, defense: 80, spAttack: 55, spDefense: 60, speed: 60,
