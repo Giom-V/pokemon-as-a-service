@@ -34,8 +34,6 @@ export class PageQuestsComponent implements OnInit, OnDestroy {
   pokedexQuests: Q.Quest[] = Q.POKEDEX_QUESTS
   legendaryQuests: Q.Quest[] = Q.LEGENDARY_ITEM_QUESTS
   globalQuests: Q.GlobalQuest[] = Q.GLOBAL_QUESTS
-  onepAchievements: Q.Medal[] = Q.ONEP_ACHIEVEMENTS
-  communityAchievements: Q.Medal[] = Q.COMMUNITY_ACHIEVEMENTS
   novelLocation?: NovelLocation
   /** Locale-Formatted number */
   globalQuestDonations: string = '-1';

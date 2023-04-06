@@ -1,7 +1,7 @@
 import { assert } from '@fleker/gents'
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
-import { LegendaryQuest, requireItem, requirePotw, requireType } from "./legendary-quests"
+import { LegendaryQuest, requireItem, requirePotw, requireType, simpleRequirePotwArr } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./items-list"
 import * as P from './type-pokemon'
@@ -142,7 +142,7 @@ export const Recipes = {
     output: 'heavyball',
     unlocked: {
       hints: [{
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Snorlax, P.Gyarados, P.Onix, P.Graveler, P.Dragonite,
           P.Ursaring, P.Mantine, P.Pupitar, P.Hariyama,
         ]),
@@ -159,7 +159,7 @@ export const Recipes = {
     output: 'lureball',
     unlocked: {
       hints: [{
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Goldeen, P.Magikarp, P.Totodile, P.Chinchou, P.Qwilfish,
           P.Corsola, P.Remoraid, P.Luvdisc
         ]),
@@ -176,7 +176,7 @@ export const Recipes = {
     output: 'friendball',
     unlocked: {
       hints: [{
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Golbat, P.Eevee, P.Chansey, P.Pikachu, P.Clefairy, P.Jigglypuff,
           P.Togetic, P.Marill,
         ]),
@@ -193,7 +193,7 @@ export const Recipes = {
     output: 'loveball',
     unlocked: {
       hints: [{
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Nidoran_F, P.Nidoran_M, P.Tauros, P.Chansey, P.Jynx,
           P.Nidorina, P.Nidorino, P.Miltank, P.Ralts, P.Snorunt,
         ]),
@@ -210,7 +210,7 @@ export const Recipes = {
     output: 'levelball',
     unlocked: {
       hints: [{
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Butterfree, P.Beedrill, P.Furret, P.Noctowl, P.Ledian,
           P.Ariados, P.Quagsire, P.Flaaffy, P.Linoone,
         ]),
@@ -227,7 +227,7 @@ export const Recipes = {
     output: 'fastball',
     unlocked: {
       hints: [{
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Dugtrio, P.Persian, P.Kadabra, P.Rapidash, P.Electrode,
           P.Scyther, P.Jumpluff, P.Sneasel, P.Grovyle,
         ]),
@@ -244,7 +244,7 @@ export const Recipes = {
     output: 'moonball',
     unlocked: {
       hints: [{
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Eevee, P.Nidorina, P.Nidorino, P.Clefairy, P.Jigglypuff,
           P.Murkrow, P.Sneasel, P.Houndour, P.Skitty,
         ]),
@@ -347,7 +347,7 @@ export const Recipes = {
         completed: requireType('Water', 30),
         msg: 'Catch many Water-type Pokémon.'
       }, {
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Staraptor, P.Crobat, P.Togekiss, P.Magnezone, P.Honchkrow, P.Gyarados,
         ]),
         msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
@@ -370,7 +370,7 @@ export const Recipes = {
         completed: requireType('Water', 75),
         msg: 'Catch many Water-type Pokémon.'
       }, {
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Staraptor, P.Crobat, P.Togekiss, P.Magnezone, P.Honchkrow, P.Gyarados,
         ]),
         msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
@@ -393,7 +393,7 @@ export const Recipes = {
         completed: requireType('Water', 151),
         msg: 'Catch many Water-type Pokémon.'
       }, {
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Staraptor, P.Crobat, P.Togekiss, P.Magnezone, P.Honchkrow, P.Gyarados,
         ]),
         msg: 'Do you know of the great Flying Pokémon that once traversed the historic Sinnoh region?'
@@ -416,7 +416,7 @@ export const Recipes = {
         completed: requireType('Bug', 75),
         msg: 'Catch many Bug-type Pokémon.'
       }, {
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Probopass, P.Bronzong, P.Golem, P.Avalugg, P.Garchomp, P.Sudowoodo, P.Glalie,
         ]),
         msg: 'Do you know of the great Pokémon that once lived beneath the historic Sinnoh region?'
@@ -439,7 +439,7 @@ export const Recipes = {
         completed: requireType('Bug', 151),
         msg: 'Catch many Bug-type Pokémon.'
       }, {
-        completed: requirePotw([
+        completed: simpleRequirePotwArr([
           P.Probopass, P.Bronzong, P.Golem, P.Avalugg, P.Garchomp, P.Sudowoodo, P.Glalie,
         ]),
         msg: 'Do you know of the great Pokémon that once lived beneath the historic Sinnoh region?'

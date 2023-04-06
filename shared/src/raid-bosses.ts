@@ -609,7 +609,7 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Regigigas, {var: 1}),
     condition: {
       hints: [{
-        completed: L.requirePotw([P.Regirock, P.Regice, P.Registeel]),
+        completed: L.simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel]),
         msg: 'Regigias only appears when you have the three primary golems.'
       }]
     }
@@ -1169,9 +1169,9 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
 const captureUnown: L.LegendaryQuest = {
   hints: [{
     completed: (r) => {
-      const {currentBadges} = r
+      const {badgeKeys} = r
       const unownSet = new Set<string>()
-      currentBadges.forEach(id => {
+      badgeKeys.forEach(id => {
         const badge = new TeamsBadge(id)
         const isUnown = badge.id === 201 // Unown
         if (isUnown) {

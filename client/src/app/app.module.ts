@@ -90,7 +90,8 @@ import { PageResearchComponent } from './pages/page-research/page-research.compo
 import { TypeBoxComponent } from './ui/type-box/type-box.component';
 import { PokearthComponent } from './ui/pokearth/pokearth.component';
 import { BinocularsComponent } from './ui/binoculars/binoculars.component';
-import { VoyageHeaderComponent } from './ui/voyage-header/voyage-header.component'
+import { VoyageHeaderComponent } from './ui/voyage-header/voyage-header.component';
+import { PageAchievementsComponent } from './pages/page-achievements/page-achievements.component'
 
 @NgModule({
   declarations: [
@@ -161,6 +162,7 @@ import { VoyageHeaderComponent } from './ui/voyage-header/voyage-header.componen
     PokearthComponent,
     BinocularsComponent,
     VoyageHeaderComponent,
+    PageAchievementsComponent,
   ],
   imports: [
     BrowserModule,

@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PageAboutComponent } from './pages/page-about/page-about.component';
+import { PageAchievementsComponent } from './pages/page-achievements/page-achievements.component';
 import { PageAdminComponent } from './pages/page-admin/page-admin.component';
 import { PageBagComponent } from './pages/page-bag/page-bag.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
@@ -50,6 +51,7 @@ const routes: Routes = [
   {path: 'multiplayer', children: [
     {path: 'battle', component: PageBattleComponent},
     {path: 'daycare', component: PageDaycareComponent},
+    {path: 'nursery', component: PageDaycareComponent},
     {path: 'gts', component: PageGtsComponent},
     {path: 'trade', component: PageTradeComponent},
     {path: 'raids', component: PageRaidComponent},
@@ -59,6 +61,7 @@ const routes: Routes = [
     {path: 'gamecorner', component: PageGamesComponent},
     {path: 'farm', component: PageFarmComponent},
     {path: 'quests', component: PageQuestsComponent},
+    {path: 'achievements', component: PageAchievementsComponent},
     {path: 'research', component: PageResearchComponent},
   ]},
   {path: 'profile', children: [

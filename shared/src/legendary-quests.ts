@@ -1,5 +1,5 @@
 import { Location } from "./locations-list";
-import { BadgeId, Type, types } from "./pokemon/types";
+import { BadgeId, PokemonId, Type, types } from "./pokemon/types";
 import * as I from './type-pokemon-ids'
 import * as P from './type-pokemon'
 import { ItemId } from './items-list'
@@ -133,8 +133,10 @@ const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 export interface Requirements {
   userJoinedDate: number // Timestamp
   location: Location
-  /** @deprecated */
-  currentBadges: BadgeId[]
+  badgeKeys: BadgeId[]
+  teamsBadges: [TeamsBadge, number][]
+  pokemonBadges: [Badge, number][]
+  pokemonKeys: PokemonId[]
   pokemon: TPokemon
   items: {[item in ItemId]?: number}
   hiddenItemsFound: string[]
@@ -187,9 +189,9 @@ export function haveCaught(count: number) {
 export function simpleRequirePotw(badge: BadgeId) {
   const b64 = toBase64(new TeamsBadge(badge).id.toString(16).toUpperCase())
   return (req: Requirements) => {
-    for (const [k, v] of Object.entries(req.pokemon)) {
+    for (const k of req.pokemonKeys) {
       const ks = k.split('#')
-      if (ks[0] === b64 && v > 0) return true
+      if (ks[0] === b64) return true
     }
     return false
   }
@@ -199,10 +201,10 @@ export function simpleRequirePotwArr(badge: BadgeId[]) {
   const b64 = badge.map(b => toBase64(new TeamsBadge(b).id.toString(16).toUpperCase()))
   const validArray = Array(badge.length).fill(false)
   return (req: Requirements) => {
-    for (const [k, v] of Object.entries(req.pokemon)) {
+    for (const k of req.pokemonKeys) {
       const ks = k.split('#')
       const i = b64.indexOf(ks[0])
-      if (i > -1 && v > 0) {
+      if (i > -1) {
         validArray[i] = true
       }
       if (validArray.every(x => x)) return true
@@ -212,46 +214,85 @@ export function simpleRequirePotwArr(badge: BadgeId[]) {
 }
 
 export function complexRequirePotw(badge: BadgeId, personality: Partial<Personality>) {
-  const b64 = toBase64(new TeamsBadge(badge).id.toString(16).toUpperCase())
+  const pid = new TeamsBadge(badge).id
   return (req: Requirements) => {
-    for (const [k, v] of Object.entries(req.pokemon)) {
-      const ks = k.split('#')
-      if (b64 === ks[0] && v > 0) {
-        const badge = new Badge(k)
-        for (const [pk, pv] of Object.entries(personality)) {
-          if (badge.personality[pk] !== pv) {
-            return false
-          }
-        }
-        return true
-      }
+    return Badge.quickMatch(pid, personality, Object.keys(req.pokemon) as PokemonId[])
+  }
+}
+
+type BidQuestFilter = (badge: BadgeId) => boolean | undefined;
+type LegacyQuestFilter = (badge: TeamsBadge) => boolean | undefined;
+type QuestFilter = (badge: Badge) => boolean | undefined;
+
+export function countForBid(filter: BidQuestFilter, total = 1) {
+  return (req: Requirements) => {
+    const tempArr = req.teamsBadges
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .filter(([key, _]) => filter(key.toString()))
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .map(([_, value]) => value)
+    let count = 0
+    for (const v of tempArr) {
+      count += v
+      if (count >= total) return true
     }
     return false
   }
 }
 
-export function requirePotw(badge: BadgeId[]) {
-  if (Array.isArray(badge)) {
-    return (req: Requirements) =>
-      badge.filter(i => TeamsBadge.match(i, req.currentBadges, MATCH_REQS).match).length === badge.length
-  }
-  return (req: Requirements) => TeamsBadge.match(badge, req.currentBadges, MATCH_REQS).match
-}
-
-export function requirePotwCount(badge: BadgeId[]) {
-  return (req: Requirements) =>
-    badge.filter(i => TeamsBadge.match(i, req.currentBadges, MATCH_REQS).match).length
-}
-
-export function requireMove(move: MoveId, count: number) {
+export function countForLegacy(filter: LegacyQuestFilter, total = 1) {
   return (req: Requirements) => {
-    const map = Object.entries(req.pokemon)
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .filter(([key, _]) => get(new Badge(key).toLegacyString())?.move.map(m => MoveTypeMap[m]!.name).includes(move))
+    const tempArr = req.teamsBadges
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .filter(([key, _]) => filter(key))
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([_, value]) => value)
-    if (map.length) {
-      return map.reduce((prev, curr) => prev + curr) >= count
+    let count = 0
+    for (const v of tempArr) {
+      count += v
+      if (count >= total) return true
+    }
+    return false
+  }
+}
+
+export function countFor(filter: QuestFilter, total = 1) {
+  return (req: Requirements) => {
+    const tempArr = req.pokemonBadges
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .filter(([key, _]) => filter(key))
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .map(([_, value]) => value)
+    let count = 0
+    for (const v of tempArr) {
+      count += v
+      if (count >= total) return true
+    }
+    return false
+  }
+}
+
+export function requirePotw(badges: [BadgeId, Partial<Personality>][]) {
+  return (req: Requirements) =>
+    badges.every(b => complexRequirePotw(b[0], b[1])(req))
+}
+
+export function requirePotwCount(badges: [BadgeId, Partial<Personality>][]) {
+  return (req: Requirements) =>
+    badges.filter(b => complexRequirePotw(b[0], b[1])(req)).length
+}
+
+export function requireMove(move: MoveId, total = 1) {
+  return (req: Requirements) => {
+    const tempArr = req.teamsBadges
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .filter(([key, _]) => get(key.toString())?.move.map(m => MoveTypeMap[m]!.name).includes(move))
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .map(([_, value]) => value)
+    let count = 0
+    for (const v of tempArr) {
+      count += v
+      if (count >= total) return true
     }
     return false
   }
@@ -613,10 +654,10 @@ export const ZygardeCube: LegendaryQuest = {
 
 export const Goggles: LegendaryQuest = {
   hints: [{
-    completed: (r) => r.currentBadges.filter(x => get(x)!.tiers?.includes('Emerald Cup')).length >= 211,
+    completed: countForBid(p => get(p)?.tiers?.includes('Emerald Cup'), 211),
     msg: 'Catch a dex worth of Pokémon.'
   }, {
-    completed: (r) => r.currentBadges.filter(x => new TeamsBadge(x).variant !== undefined).length >= 211,
+    completed: countFor(p => p.personality.variant !== undefined, 211),
     msg: 'Some Pokémon are "variants" and have different backgrounds. Catch a bunch to research different kinds.'
   }, {
     completed: requireItem(['sceptileite', 'blazikenite', 'swampertite']),
@@ -626,10 +667,7 @@ export const Goggles: LegendaryQuest = {
 
 for (let i = 0; i < 18; i++) {
   Goggles.hints.push({
-    completed: (r) => {
-      const c = countType(types[i])(r)
-      return c > 200
-    },
+    completed: requireType(types[i], 200),
     msg: `Gain experience catching at least 200 ${types[i]}-type Pokémon.`,
   })
 }
@@ -665,10 +703,10 @@ export const UnownReport: LegendaryQuest = {
 
 export const ZRing: LegendaryQuest = {
   hints: [{
-    completed: (r) => r.currentBadges.filter(x => get(x)!.tiers?.includes('Ultra Cup')).length >= 400,
+    completed: countForBid(p => get(p)?.tiers?.includes('Ultra Cup'), 400),
     msg: 'Catch a dex worth of "Ultra" Pokémon.'
   }, {
-    completed: (r) => r.currentBadges.filter(x => new TeamsBadge(x).variant !== undefined).length >= 400,
+    completed: countFor(p => p.personality.variant !== undefined, 400),
     msg: 'Some Pokémon are "variants" and have different backgrounds. Catch a bunch to research different kinds.'
   }]
 }
@@ -679,10 +717,7 @@ for (let i = 0; i < 18; i++) {
     //   const lookup = get(x)!
     //   return lookup.type1 === types[i] || lookup.type2 === types[i]
     // }).length > 40,
-    completed: (r) => {
-      const c = countType(types[i])(r)
-      return c > 40
-    },
+    completed: requireType(types[i], 40),
     msg: `Gain some experience with ${types[i]}-type Pokémon.`
   })
 }
@@ -841,7 +876,7 @@ export const Mew: LegendaryQuest = {
 
 export const captureGyarados: LegendaryQuest = {
   hints: [{
-    completed: (r) => r.currentBadges.filter(b => b.includes('shiny')).length > 0,
+    completed: countFor(b => b.personality.shiny),
     msg: 'Have you seen a Pokémon with unusual colors?'
   }, {
     completed: simpleRequirePotw(P.Pidgeotto),
@@ -1393,7 +1428,9 @@ export const captureGirantina: LegendaryQuest = {
     completed: requireItem('choicescarf'),
     msg: 'It may be cold on the other side, so you should choose something warm.'
   }, {
-    completed: requirePotw([P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash]),
+    completed: requirePotw([
+      [P.Rotom, {form: 'fan'}], [P.Rotom, {form: 'frost'}], [P.Rotom, {form: 'heat'}],
+      [P.Rotom, {form: 'mow'}], [P.Rotom, {form: 'wash'}]]),
     msg: 'Make sure you pack your appliances before leaving.'
   }, {
     completed: simpleRequirePotw(P.Cranidos),
@@ -1439,7 +1476,8 @@ export const captureRegigias: LegendaryQuest = {
     completed: simpleRequirePotwArr([P.Happiny, P.Bonsly, P.Mime_Jr, P.Mantyke]),
     msg: 'The entrance is too small. Maybe small or young Pokémon can slip inside.'
   }, {
-    completed: requirePotw([P.Wormadam_Plant, P.Wormadam_Sandy, P.Wormadam_Trash]),
+    completed: requirePotw([
+      [P.Wormadam, {form: 'plant'}], [P.Wormadam, {form: 'sandy'}], [P.Wormadam, {form: 'trash'}]]),
     msg: 'There are three possible paths, made of different materials, but all of them seem to have been left behind by a bug.'
   }]
 }
@@ -1456,8 +1494,8 @@ export const captureHeatran: LegendaryQuest = {
     msg: 'Elite Four member Aaron has an intimidating Vespiquen.'
   }, {
     completed: requirePotw([
-      Potw(P.Hippowdon, {gender: 'female'}),
-      Potw(P.Hippowdon, {gender: 'male'}),
+      [P.Hippowdon, {gender: 'female'}],
+      [P.Hippowdon, {gender: 'male'}],
     ]),
     msg: 'Elite Four member Bertha has a pair of relaxed Hippowdon.'
   }, {
@@ -1692,7 +1730,7 @@ export const captureLandorus: LegendaryQuest = {
     completed: (r) => r.location.forecast === 'Windy',
     msg: 'A strong wind is brewing.'
   }, {
-    completed: requirePotw([Potw(P.Unfezant, {gender: 'male'}), Potw(P.Unfezant, {gender: 'female'})]),
+    completed: requirePotw([[P.Unfezant, {gender: 'male'}], [P.Unfezant, {gender: 'female'}]]),
     msg: 'The male of this bird Pokémon has colorful plumes to attract its counterpart.'
   }, {
     completed: simpleRequirePotwArr([P.Excadrill, P.Seismitoad, P.Krookodile, P.Stunfisk, P.Golurk]),
@@ -1726,7 +1764,7 @@ export const captureVictini: LegendaryQuest = {
     completed: requireType('Fire', 151),
     msg: 'Victory requires a fiery spirit, necessitating experience with Fire-type Pokémon.'
   }, {
-    completed: requirePotw([P.Darmanitan, Potw(P.Darmanitan, {form: 'zen'})]),
+    completed: requirePotw([[P.Darmanitan, {}], [P.Darmanitan, {form: 'zen'}]]),
     msg: 'A winner needs to have a mix of fiery spirit and moments of zen.'
   }, {
     completed: simpleRequirePotwArr([P.Archeops, P.Carracosta]),
@@ -1882,7 +1920,7 @@ export const captureMeloletta: LegendaryQuest = {
     completed: complexRequirePotw(P.Jellicent, {gender: 'male'}),
     msg: 'The music creates strong vibrations, attracting the King of the Sea.',
   }, {
-    completed: requirePotw([Potw(P.Sawsbuck, {form: 'spring'}), Potw(P.Sawsbuck, {form: 'summer'})]),
+    completed: requirePotw([[P.Sawsbuck, {form: 'spring'}], [P.Sawsbuck, {form: 'summer'}]]),
     msg: 'The music attracts the attention of a deer Pokémon. Some are blooming flowers while others are fully green.'
   }, {
     completed: simpleRequirePotw(P.Gigalith),
@@ -1929,7 +1967,7 @@ export const captureGenesect: LegendaryQuest = {
     completed: complexRequirePotw(P.Jellicent, {gender: 'female'}),
     msg: 'This bright energy attracts a Queen of the Sea.',
   }, {
-    completed: requirePotw([Potw(P.Sawsbuck, {form: 'autumn'}), Potw(P.Sawsbuck, {form: 'winter'})]),
+    completed: requirePotw([[P.Sawsbuck, {form: 'autumn'}], [P.Sawsbuck, {form: 'winter'}]]),
     msg: 'These bursts spook deer Pokémon. One has red leaves while the other looks ready to head north.'
   }, {
     completed: simpleRequirePotw(P.Conkeldurr),
@@ -1987,24 +2025,24 @@ export const PokeballVivillon: LegendaryQuest = {
     msg: 'Have over 666 in wealth.'
   }, {
     completed: requirePotw([
-      Potw(P.Vivillon, {form: 'archipelago'}),
-      Potw(P.Vivillon, {form: 'continental'}),
-      Potw(P.Vivillon, {form: 'elegant'}),
-      Potw(P.Vivillon, {form: 'garden'}),
-      Potw(P.Vivillon, {form: 'highplains'}),
-      Potw(P.Vivillon, {form: 'icysnow'}),
-      Potw(P.Vivillon, {form: 'jungle'}),
-      Potw(P.Vivillon, {form: 'marine'}),
-      Potw(P.Vivillon, {form: 'meadow'}),
-      Potw(P.Vivillon, {form: 'modern'}),
-      Potw(P.Vivillon, {form: 'monsoon'}),
-      Potw(P.Vivillon, {form: 'ocean'}),
-      Potw(P.Vivillon, {form: 'polar'}),
-      Potw(P.Vivillon, {form: 'river'}),
-      Potw(P.Vivillon, {form: 'sandstorm'}),
-      Potw(P.Vivillon, {form: 'savanna'}),
-      Potw(P.Vivillon, {form: 'sun'}),
-      Potw(P.Vivillon, {form: 'tundra'}),
+      [P.Vivillon, {form: 'archipelago'}],
+      [P.Vivillon, {form: 'continental'}],
+      [P.Vivillon, {form: 'elegant'}],
+      [P.Vivillon, {form: 'garden'}],
+      [P.Vivillon, {form: 'highplains'}],
+      [P.Vivillon, {form: 'icysnow'}],
+      [P.Vivillon, {form: 'jungle'}],
+      [P.Vivillon, {form: 'marine'}],
+      [P.Vivillon, {form: 'meadow'}],
+      [P.Vivillon, {form: 'modern'}],
+      [P.Vivillon, {form: 'monsoon'}],
+      [P.Vivillon, {form: 'ocean'}],
+      [P.Vivillon, {form: 'polar'}],
+      [P.Vivillon, {form: 'river'}],
+      [P.Vivillon, {form: 'sandstorm'}],
+      [P.Vivillon, {form: 'savanna'}],
+      [P.Vivillon, {form: 'sun'}],
+      [P.Vivillon, {form: 'tundra'}],
     ]),
     msg: 'Catch Vivillon in its many forms.'
   }]
@@ -2111,10 +2149,10 @@ export const Yveltal: LegendaryQuest = {
 export const ZygardeCell: LegendaryQuest = {
   hints: [{
     completed: requirePotw([
-      Potw(P.Gourgeist, {form: 'small'}),
-      Potw(P.Gourgeist, {form: 'average'}),
-      Potw(P.Gourgeist, {form: 'large'}),
-      Potw(P.Gourgeist, {form: 'super'}),
+      [P.Gourgeist, {form: 'small'}],
+      [P.Gourgeist, {form: 'average'}],
+      [P.Gourgeist, {form: 'large'}],
+      [P.Gourgeist, {form: 'super'}],
     ]),
     msg: 'Have you seen this Pokémon? As it grows from a seed, it can come in four distinct sizes.'
   }, {
@@ -2192,11 +2230,11 @@ export const Hoopa: LegendaryQuest = {
     completed: simpleRequirePotw(P.Aurorus),
     msg: 'Have you seen this Pokémon? It once brightened the prehistoric lands of Kalos.'
   }, {
-    completed: requirePotw([
+    completed: requirePotw(
       // Dynamically pull in every form
-      ...get('potw-666')!.syncableForms!.map(form => Potw(P.Vivillon, {form}))
-    ]),
-    msg: 'Did you know that this Pokémon\'s form depends on where it is when it evolves?'
+      get('potw-666')!.syncableForms!.map(form => [P.Vivillon, {form}])
+    ),
+    msg: "Did you know that this Pokémon's form depends on where it is when it evolves?"
   }, {
     completed: complexRequirePotw(P.Florges, {form: 'orange'}),
     msg: 'Have you seen this Pokémon? It has a warm orange coloration that smells like a flower!'
@@ -2260,8 +2298,8 @@ export const Volcanion: LegendaryQuest = {
     msg: 'There are many Water-type Pokémon that live near the coasts of Kalos.'
   }, {
     completed: requirePotw([
-      P.Delphox, P.Talonflame,
-      Potw(P.Pyroar, {gender: 'female'}), Potw(P.Pyroar, {gender: 'male'}),
+      [P.Delphox, {}], [P.Talonflame, {}],
+      [P.Pyroar, {gender: 'female'}], [P.Pyroar, {gender: 'male'}],
     ]),
     msg: 'There are many Fire-type Pokémon that live in the warm inlands of Kalos.'
   }, {
@@ -2290,7 +2328,7 @@ export const Volcanion: LegendaryQuest = {
 
 export const TapuX: LegendaryQuest = {
   hints: [{
-    completed: (r) => r.currentBadges.filter(x => get(x)!.tiers?.includes('Ultra Cup')).length >= 400,
+    completed: countForBid(p => get(p)?.tiers?.includes('Ultra Cup'), 400),
     msg: 'Catch a dex worth of "Ultra" Pokémon.'
   }, {
     completed: (r) => r.location.terrain === 'Tropical',
@@ -2510,27 +2548,27 @@ export const NecrozmaUltra: LegendaryQuest = {
 export const Magearna: LegendaryQuest = {
   hints: [{
     completed: requirePotw([
-      Potw(P.Minior, {form: 'red_core'}),
-      Potw(P.Minior, {form: 'orange_core'}),
-      Potw(P.Minior, {form: 'yellow_core'}),
-      Potw(P.Minior, {form: 'green_core'}),
-      Potw(P.Minior, {form: 'blue_core'}),
-      Potw(P.Minior, {form: 'indigo_core'}),
-      Potw(P.Minior, {form: 'violet_core'}),
+      [P.Minior, {form: 'red_core'}],
+      [P.Minior, {form: 'orange_core'}],
+      [P.Minior, {form: 'yellow_core'}],
+      [P.Minior, {form: 'green_core'}],
+      [P.Minior, {form: 'blue_core'}],
+      [P.Minior, {form: 'indigo_core'}],
+      [P.Minior, {form: 'violet_core'}],
     ]),
-    msg: 'A Pokémon known as Minior comes in many colors.'
+    msg: 'A Pokémon known as Minior comes in many colors when cracked open.'
   }, {
     completed: requirePotw([
-      Potw(P.Raticate, {form: 'alolan'}),
-      Potw(P.Raichu, {form: 'alolan'}),
-      Potw(P.Sandslash, {form: 'alolan'}),
-      Potw(P.Ninetales, {form: 'alolan'}),
-      Potw(P.Dugtrio, {form: 'alolan'}),
-      Potw(P.Persian, {form: 'alolan'}),
-      Potw(P.Golem, {form: 'alolan'}),
-      Potw(P.Muk, {form: 'alolan'}),
-      Potw(P.Exeggutor, {form: 'alolan'}),
-      Potw(P.Marowak, {form: 'alolan'}),
+      [P.Raticate, {form: 'alolan'}],
+      [P.Raichu, {form: 'alolan'}],
+      [P.Sandslash, {form: 'alolan'}],
+      [P.Ninetales, {form: 'alolan'}],
+      [P.Dugtrio, {form: 'alolan'}],
+      [P.Persian, {form: 'alolan'}],
+      [P.Golem, {form: 'alolan'}],
+      [P.Muk, {form: 'alolan'}],
+      [P.Exeggutor, {form: 'alolan'}],
+      [P.Marowak, {form: 'alolan'}],
     ]),
     msg: 'Some Pokémon have a distinct form exclusively in the Alolan region.'
   }]
@@ -2549,10 +2587,11 @@ export const MagearnaPokeball: LegendaryQuest = {
     },
     msg: 'Have you worked on completing the PokéDex?'
   }, {
-    completed: (r) => r.currentBadges.filter(x => new TeamsBadge(x).variant !== undefined).length >= 807,
+    completed: countFor((x => x.personality.variant !== undefined), 807),
     msg: 'Some Pokémon are "variants" and have different backgrounds. Catch a bunch to research different kinds.'
   }, {
     completed: (r) => {
+      // FIXME use countFor method
       const valid = Object.entries(r.pokemon) 
         .filter(([key, count]) => new Badge(key).personality.shiny)
         .map(([key, count]) => count)
@@ -2584,13 +2623,23 @@ export const MagearnaPokeball: LegendaryQuest = {
 export const Zeraora: LegendaryQuest = {
   hints: [{
     completed: requirePotw([
-      P.Pichu, P.Pikachu, Potw(P.Raichu, {form: 'alolan'}),
-      P.Charjabug, P.Vikavolt, P.Magnemite, P.Magneton, P.Magnezone,
-      Potw(P.Oricorio, {form: 'pom_pom'}),
-      Potw(P.Geodude, {form: 'alolan'}), Potw(P.Graveler, {form: 'alolan'}), Potw(P.Golem, {form: 'alolan'}),
-      P.Jolteon, P.Mareep, P.Flaaffy, P.Ampharos, P.Chinchou, P.Lanturn,
-      P.Dedenne, P.Togedemaru, P.Electrike, P.Manectric, P.Elekid, P.Electabuzz,
-      P.Electivire, P.Tapu_Koko, P.Xurkitree,
+      [P.Pichu, {}],
+      [P.Pikachu, {}],
+      [P.Raichu, {form: 'alolan'}],
+      [P.Charjabug, {}],
+      [P.Vikavolt, {}],
+      [P.Magnemite, {}],
+      [P.Magneton, {}],
+      [P.Magnezone, {}],
+      [P.Oricorio, {form: 'pom_pom'}],
+      [P.Geodude, {form: 'alolan'}],
+      [P.Graveler, {form: 'alolan'}],
+      [P.Golem, {form: 'alolan'}],
+      [P.Jolteon, {}],
+      [P.Mareep, {}], [P.Flaaffy, {}], [P.Ampharos, {}],
+      [P.Chinchou, {}], [P.Lanturn, {}],
+      [P.Dedenne, {}], [P.Togedemaru, {}], [P.Electrike, {}], [P.Manectric, {}],
+      [P.Elekid, {}], [P.Electabuzz, {}], [P.Electivire, {}], [P.Tapu_Koko, {}], [P.Xurkitree, {}],
     ]),
     msg: 'There are many Electric-type Pokémon that call Alola their home.'
   }, {
@@ -2601,13 +2650,13 @@ export const Zeraora: LegendaryQuest = {
     msg: 'Have you encountered the Ultra Beasts from Ultra Space?'
   }, {
     completed: requirePotw([
-      Potw(P.Pikachu, {form: 'kantonian'}),
-      Potw(P.Pikachu, {form: 'hoennian'}),
-      Potw(P.Pikachu, {form: 'sinnohian'}),
-      Potw(P.Pikachu, {form: 'unovan'}),
-      Potw(P.Pikachu, {form: 'kalosian'}),
-      Potw(P.Pikachu, {form: 'alolan'}),
-      Potw(P.Pikachu, {form: 'galarian'}),
+      [P.Pikachu, {form: 'kantonian'}],
+      [P.Pikachu, {form: 'hoennian'}],
+      [P.Pikachu, {form: 'sinnohian'}],
+      [P.Pikachu, {form: 'unovan'}],
+      [P.Pikachu, {form: 'kalosian'}],
+      [P.Pikachu, {form: 'alolan'}],
+      [P.Pikachu, {form: 'galarian'}],
     ]),
     msg: "Have you ever seen a Pikachu wearing a hat? It's so cute! What hats might it be wearing?"
   }]
@@ -2710,7 +2759,7 @@ export const Stakataka: LegendaryQuest = {
 
 export const Blacephalon: LegendaryQuest = {
   hints: [...UltraBeast.hints, {
-    completed: simpleRequirePotw(P.Solgaleo),
+    completed: simpleRequirePotw(P.Lunala),
     msg: 'Catch a moon-flying Pokémon.'
   }, {
     completed: requireItem('zlunalium'),
@@ -2721,11 +2770,12 @@ export const Blacephalon: LegendaryQuest = {
 export const Meltan: LegendaryQuest = {
   hints: [{
     completed: requirePotw([
-      P.Magnemite, P.Magneton, P.Magnezone, Potw(P.Diglett, {form: 'alolan'}), Potw(P.Dugtrio, {form: 'alolan'}),
-      P.Mawile, P.Shieldon, P.Bastiodon, P.Probopass, P.Forretress, P.Skarmory,
-      P.Beldum, P.Metang, P.Metagross, P.Togedemaru, P.Pawniard, P.Bisharp,
-      P.Scizor, P.Lucario, P.Solgaleo, P.Stakataka, P.Celesteela, P.Kartana,
-      P.Magearna,
+      [P.Magnemite, {}], [P.Magneton, {}], [P.Magnezone, {}],
+      [P.Diglett, {form: 'alolan'}], [P.Dugtrio, {form: 'alolan'}],
+      [P.Mawile, {}], [P.Shieldon, {}], [P.Bastiodon, {}], [P.Probopass, {}], [P.Forretress, {}], [P.Skarmory, {}],
+      [P.Beldum, {}], [P.Metang, {}], [P.Metagross, {}], [P.Togedemaru, {}], [P.Pawniard, {}], [P.Bisharp, {}],
+      [P.Scizor, {}], [P.Lucario, {}], [P.Solgaleo, {}], [P.Stakataka, {}], [P.Celesteela, {}], [P.Kartana, {}],
+      [P.Magearna, {}],
     ]),
     msg: 'There are many Steel-type Pokémon that inhabit Alola. But is there one we are missing?'
   }, {

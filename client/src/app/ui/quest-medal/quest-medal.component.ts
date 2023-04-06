@@ -121,9 +121,14 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
   async updateQuest() {
     this.classList = ''
     this.src = quest(this.quest!.badge)
+    if (this.user?.hiddenItemsFound.includes(this.quest!.docId)) {
+      return // We already have it, no need to recompute
+    }
     if (this.quest!.gate) {
       if (!this.user?.hiddenItemsFound.includes(this!.quest!.gate)) {
         this.gated = true
+        return // Bail early -- we don't have it
+      } else {
       }
     }
     if (this.quest!.quest) {

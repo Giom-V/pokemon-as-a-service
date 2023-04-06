@@ -85,24 +85,6 @@
   </span>
 </mat-card>
 
-<mat-card>
-  <h2>Achievements</h2>
-  <p>These achievements don't get you anything, but go ahead and complete them all.</p>
-
-  <div>
-    <quest-medal *ngFor="let medal of onepAchievements" [medal]="medal">
-    </quest-medal>
-  </div>
-
-  <h3>Community Achievements</h3>
-  <p>Many community-created achievements can be found here.</p><br>
-
-  <div>
-    <quest-medal *ngFor="let medal of communityAchievements" [medal]="medal">
-    </quest-medal>
-  </div>
-</mat-card>
-
 <dialog #tutorial>
   <p>
     Over the course of playing the game, you will unlock a variety of quests
@@ -132,12 +114,6 @@
   <p>
     Global quests take advantage of the group dynamics by allowing everyone to
     contribute to a single goal that can be unlocked.
-  </p>
-  <p>
-    Achievements record your progress throughout the game.
-  </p>
-  <p>
-    Community achievements contain a mix of memes and inside jokes.
   </p>
   <button mat-button (click)="tutorialClose()">Close</button>
 </dialog>

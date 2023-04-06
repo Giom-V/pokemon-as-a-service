@@ -85,7 +85,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   get questLabel() {
     const d = new Date()
     if (d.getDate() === 1 && d.getMonth() === 3) return 'NFTs' // April Fools!
-    return 'Quests'
+    return 'Achievements'
   }
 
   constructor(

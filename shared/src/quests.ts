@@ -6,7 +6,7 @@ import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
 import { regions } from "./pokedex"
 import { ItemId, ITEMS } from "./items-list"
-import { Badge } from "./badge3"
+import { Badge, Personality } from "./badge3"
 import { calculateNetWorth } from "./events"
 import { Users } from "./server-types"
 import { MEGA_STONES, PLATES } from "./prizes"
@@ -1099,7 +1099,7 @@ export const GLOBAL_QUESTS: GlobalQuest[] = [{
   hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Celebi raids.']
 }]
 
-export const ONEP_ACHIEVEMENTS: Medal[] = [{
+export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-dex-kanto',
   title: `Oak's Evaluation`,
   condition: ({pokedex}) => {
@@ -1239,12 +1239,14 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: regions[7].total,
     sprite: 'potw-shiny-alola',
   }],
-}, {
+}]
+
+export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',
-  condition: ({currentBadges}) => {
+  condition: ({badgeKeys}) => {
     const unownSet = new Set<string>()
-    currentBadges.forEach(id => {
+    badgeKeys.forEach(id => {
       const badge = new TeamsBadge(id as BadgeId)
       const isUnown = badge.id === 201 // Unown
       if (isUnown) {
@@ -1727,49 +1729,49 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'catch-female',
   title: 'Feminine Collector',
   condition: L.requirePotwCount([
-    Potw(P.Ralts, {gender: 'female'}),
-    Potw(P.Kirlia, {gender: 'female'}),
-    Potw(P.Gardevoir, {gender: 'female'}),
-    Potw(P.Snorunt, {gender: 'female'}),
-    Potw(P.Starly, {gender: 'female'}),
-    Potw(P.Staravia, {gender: 'female'}),
-    Potw(P.Staraptor, {gender: 'female'}),
-    Potw(P.Bidoof, {gender: 'female'}),
-    Potw(P.Bibarel, {gender: 'female'}),
-    Potw(P.Kricketot, {gender: 'female'}),
-    Potw(P.Kricketune, {gender: 'female'}),
-    Potw(P.Shinx, {gender: 'female'}),
-    Potw(P.Luxio, {gender: 'female'}),
-    Potw(P.Burmy, {gender: 'female', form: 'trash'}),
-    Potw(P.Burmy, {gender: 'female', form: 'plant'}),
-    Potw(P.Burmy, {gender: 'female', form: 'sandy'}),
-    Potw(P.Wormadam, {gender: 'female', form: 'trash'}),
-    Potw(P.Wormadam, {gender: 'female', form: 'plant'}),
-    Potw(P.Wormadam, {gender: 'female', form: 'sandy'}),
-    Potw(P.Combee, {gender: 'female'}),
-    Potw(P.Vespiquen, {gender: 'female'}),
-    Potw(P.Pachirisu, {gender: 'female'}),
+    [P.Ralts, {gender: 'female'}],
+    [P.Kirlia, {gender: 'female'}],
+    [P.Gardevoir, {gender: 'female'}],
+    [P.Snorunt, {gender: 'female'}],
+    [P.Starly, {gender: 'female'}],
+    [P.Staravia, {gender: 'female'}],
+    [P.Staraptor, {gender: 'female'}],
+    [P.Bidoof, {gender: 'female'}],
+    [P.Bibarel, {gender: 'female'}],
+    [P.Kricketot, {gender: 'female'}],
+    [P.Kricketune, {gender: 'female'}],
+    [P.Shinx, {gender: 'female'}],
+    [P.Luxio, {gender: 'female'}],
+    [P.Burmy, {gender: 'female', form: 'trash'}],
+    [P.Burmy, {gender: 'female', form: 'plant'}],
+    [P.Burmy, {gender: 'female', form: 'sandy'}],
+    [P.Wormadam, {gender: 'female', form: 'trash'}],
+    [P.Wormadam, {gender: 'female', form: 'plant'}],
+    [P.Wormadam, {gender: 'female', form: 'sandy'}],
+    [P.Combee, {gender: 'female'}],
+    [P.Vespiquen, {gender: 'female'}],
+    [P.Pachirisu, {gender: 'female'}],
     // Potw(P.Ambipom, {gender: 'female'}),
-    Potw(P.Gible, {gender: 'female'}),
-    Potw(P.Gabite, {gender: 'female'}),
-    Potw(P.Garchomp, {gender: 'female'}),
-    Potw(P.Hippopotas, {gender: 'female'}),
-    Potw(P.Hippowdon, {gender: 'female'}),
-    Potw(P.Croagunk, {gender: 'female'}),
-    Potw(P.Toxicroak, {gender: 'female'}),
-    Potw(P.Finneon, {gender: 'female'}),
-    Potw(P.Lumineon, {gender: 'female'}),
-    Potw(P.Snover, {gender: 'female'}),
-    Potw(P.Abomasnow, {gender: 'female'}),
-    Potw(P.Froslass, {gender: 'female'}),
-    Potw(P.Pidove, {gender: 'female'}),
-    Potw(P.Tranquill, {gender: 'female'}),
-    Potw(P.Unfezant, {gender: 'female'}),
-    Potw(P.Frillish, {gender: 'female'}),
-    Potw(P.Jellicent, {gender: 'female'}),
-    Potw(P.Meowstic, {gender: 'female'}),
-    Potw(P.Pyroar, {gender: 'female'}),
-    Potw(P.Salazzle, {gender: 'female'}),
+    [P.Gible, {gender: 'female'}],
+    [P.Gabite, {gender: 'female'}],
+    [P.Garchomp, {gender: 'female'}],
+    [P.Hippopotas, {gender: 'female'}],
+    [P.Hippowdon, {gender: 'female'}],
+    [P.Croagunk, {gender: 'female'}],
+    [P.Toxicroak, {gender: 'female'}],
+    [P.Finneon, {gender: 'female'}],
+    [P.Lumineon, {gender: 'female'}],
+    [P.Snover, {gender: 'female'}],
+    [P.Abomasnow, {gender: 'female'}],
+    [P.Froslass, {gender: 'female'}],
+    [P.Pidove, {gender: 'female'}],
+    [P.Tranquill, {gender: 'female'}],
+    [P.Unfezant, {gender: 'female'}],
+    [P.Frillish, {gender: 'female'}],
+    [P.Jellicent, {gender: 'female'}],
+    [P.Meowstic, {gender: 'female'}],
+    [P.Pyroar, {gender: 'female'}],
+    [P.Salazzle, {gender: 'female'}],
   ]),
   hints: [{
     description: 'Catch all female Pokémon',
@@ -1780,46 +1782,46 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'catch-male',
   title: 'Masculine Collector',
   condition: L.requirePotwCount([
-    Potw(P.Ralts, {gender: 'male'}),
-    Potw(P.Kirlia, {gender: 'male'}),
-    Potw(P.Gardevoir, {gender: 'male'}),
-    Potw(P.Snorunt, {gender: 'male'}),
-    Potw(P.Glalie, {gender: 'male'}),
-    Potw(P.Starly, {gender: 'male'}),
-    Potw(P.Staravia, {gender: 'male'}),
-    Potw(P.Staraptor, {gender: 'male'}),
-    Potw(P.Bidoof, {gender: 'male'}),
-    Potw(P.Bibarel, {gender: 'male'}),
-    Potw(P.Kricketot, {gender: 'male'}),
-    Potw(P.Kricketune, {gender: 'male'}),
-    Potw(P.Shinx, {gender: 'male'}),
-    Potw(P.Luxio, {gender: 'male'}),
-    Potw(P.Burmy, {gender: 'male', form: 'trash'}),
-    Potw(P.Burmy, {gender: 'male', form: 'plant'}),
-    Potw(P.Burmy, {gender: 'male', form: 'sandy'}),
-    Potw(P.Mothim, {gender: 'male'}),
-    Potw(P.Combee, {gender: 'male'}),
-    Potw(P.Pachirisu, {gender: 'male'}),
+    [P.Ralts, {gender: 'male'}],
+    [P.Kirlia, {gender: 'male'}],
+    [P.Gardevoir, {gender: 'male'}],
+    [P.Snorunt, {gender: 'male'}],
+    [P.Glalie, {gender: 'male'}],
+    [P.Starly, {gender: 'male'}],
+    [P.Staravia, {gender: 'male'}],
+    [P.Staraptor, {gender: 'male'}],
+    [P.Bidoof, {gender: 'male'}],
+    [P.Bibarel, {gender: 'male'}],
+    [P.Kricketot, {gender: 'male'}],
+    [P.Kricketune, {gender: 'male'}],
+    [P.Shinx, {gender: 'male'}],
+    [P.Luxio, {gender: 'male'}],
+    [P.Burmy, {gender: 'male', form: 'trash'}],
+    [P.Burmy, {gender: 'male', form: 'plant'}],
+    [P.Burmy, {gender: 'male', form: 'sandy'}],
+    [P.Mothim, {gender: 'male'}],
+    [P.Combee, {gender: 'male'}],
+    [P.Pachirisu, {gender: 'male'}],
     // Potw(P.Ambipom, {gender: 'female'}),
-    Potw(P.Gible, {gender: 'male'}),
-    Potw(P.Gabite, {gender: 'male'}),
-    Potw(P.Garchomp, {gender: 'male'}),
-    Potw(P.Hippopotas, {gender: 'male'}),
-    Potw(P.Hippowdon, {gender: 'male'}),
-    Potw(P.Croagunk, {gender: 'male'}),
-    Potw(P.Toxicroak, {gender: 'male'}),
-    Potw(P.Finneon, {gender: 'male'}),
-    Potw(P.Lumineon, {gender: 'male'}),
-    Potw(P.Snover, {gender: 'male'}),
-    Potw(P.Abomasnow, {gender: 'male'}),
-    Potw(P.Gallade, {gender: 'male'}),
-    Potw(P.Pidove, {gender: 'male'}),
-    Potw(P.Tranquill, {gender: 'male'}),
-    Potw(P.Unfezant, {gender: 'male'}),
-    Potw(P.Frillish, {gender: 'male'}),
-    Potw(P.Jellicent, {gender: 'male'}),
-    Potw(P.Meowstic, {gender: 'male'}),
-    Potw(P.Pyroar, {gender: 'male'}),
+    [P.Gible, {gender: 'male'}],
+    [P.Gabite, {gender: 'male'}],
+    [P.Garchomp, {gender: 'male'}],
+    [P.Hippopotas, {gender: 'male'}],
+    [P.Hippowdon, {gender: 'male'}],
+    [P.Croagunk, {gender: 'male'}],
+    [P.Toxicroak, {gender: 'male'}],
+    [P.Finneon, {gender: 'male'}],
+    [P.Lumineon, {gender: 'male'}],
+    [P.Snover, {gender: 'male'}],
+    [P.Abomasnow, {gender: 'male'}],
+    [P.Gallade, {gender: 'male'}],
+    [P.Pidove, {gender: 'male'}],
+    [P.Tranquill, {gender: 'male'}],
+    [P.Unfezant, {gender: 'male'}],
+    [P.Frillish, {gender: 'male'}],
+    [P.Jellicent, {gender: 'male'}],
+    [P.Meowstic, {gender: 'male'}],
+    [P.Pyroar, {gender: 'male'}],
   ]),
   hints: [{
     description: 'Catch all male Pokémon',
@@ -1836,7 +1838,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([k, p]) => k.length === 8) // Base form
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .map(([k, _]) => k as BadgeId)
+    .map(([k, _]) => [k, {}] as [BadgeId, Partial<Personality>])
   ),
   hints: [{
     description: 'Catch every legendary Pokémon',
@@ -1855,10 +1857,11 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     Object.entries(datastore)
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([k, p]) => p.rarity === 'MYTHICAL')
+      // FIXME: This is not the right way to get base form
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .filter(([k, p]) => k.length === 8) // Base form
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      .map(([k, _]) => k as BadgeId)
+      .map(([k, _]) => [k, {}] as [BadgeId, Partial<Personality>])
   ),
   hints: [{
     description: 'Catch every mythical Pokémon',
@@ -1874,10 +1877,10 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'catch-deoxys',
   title: 'Meteorite Masher',
   condition: L.requirePotwCount([
-    Potw(P.Deoxys),
-    Potw(P.Deoxys, {form: 'speed'}),
-    Potw(P.Deoxys, {form: 'defense'}),
-    Potw(P.Deoxys, {form: 'attack'}),
+    [P.Deoxys, {}],
+    [P.Deoxys, {form: 'speed'}],
+    [P.Deoxys, {form: 'defense'}],
+    [P.Deoxys, {form: 'attack'}],
   ]),
   hints: [{
     description: 'Catch every form of Deoxys',
@@ -1888,12 +1891,12 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'catch-rotom',
   title: 'Sears Catalog',
   condition: L.requirePotwCount([
-    Potw(P.Rotom),
-    Potw(P.Rotom, {form: 'frost'}),
-    Potw(P.Rotom, {form: 'fan'}),
-    Potw(P.Rotom, {form: 'wash'}),
-    Potw(P.Rotom, {form: 'heat'}),
-    Potw(P.Rotom, {form: 'mow'}),
+    [P.Rotom, {}],
+    [P.Rotom, {form: 'frost'}],
+    [P.Rotom, {form: 'fan'}],
+    [P.Rotom, {form: 'wash'}],
+    [P.Rotom, {form: 'heat'}],
+    [P.Rotom, {form: 'mow'}],
   ]),
   hints: [{
     description: 'Catch every form of Rotom',
@@ -1904,14 +1907,14 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'catch-deering',
   title: 'Seasonal Achievement',
   condition: L.requirePotwCount([
-    Potw(P.Deerling, {form: 'spring'}),
-    Potw(P.Deerling, {form: 'summer'}),
-    Potw(P.Deerling, {form: 'autumn'}),
-    Potw(P.Deerling, {form: 'winter'}),
-    Potw(P.Sawsbuck, {form: 'spring'}),
-    Potw(P.Sawsbuck, {form: 'summer'}),
-    Potw(P.Sawsbuck, {form: 'autumn'}),
-    Potw(P.Sawsbuck, {form: 'winter'}),
+    [P.Deerling, {form: 'spring'}],
+    [P.Deerling, {form: 'summer'}],
+    [P.Deerling, {form: 'autumn'}],
+    [P.Deerling, {form: 'winter'}],
+    [P.Sawsbuck, {form: 'spring'}],
+    [P.Sawsbuck, {form: 'summer'}],
+    [P.Sawsbuck, {form: 'autumn'}],
+    [P.Sawsbuck, {form: 'winter'}],
   ]),
   hints: [{
     description: 'Catch every form of Deerling and Sawsbuck',
@@ -1921,9 +1924,9 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
 }, {
   badge: 'vivillon-fancy',
   title: 'Butterfly Garden',
-  condition: L.requirePotwCount([
-    ...get('potw-666')!.syncableForms!.map(form => Potw(P.Vivillon, {form}))
-  ]),
+  condition: L.requirePotwCount(
+    get('potw-666')!.syncableForms!.map(form => [P.Vivillon, {form}])
+  ),
   hints: [{
     description: 'Catch all Vivillon forms',
     count: 20,
@@ -1932,9 +1935,9 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
 }, {
   badge: 'pika-pika',
   title: 'The Electric Mouse Pokémon',
-  condition: L.requirePotwCount([
-    ...get('potw-025')!.syncableForms!.map(form => Potw(P.Pikachu, {form}))
-  ]),
+  condition: L.requirePotwCount(
+    get('potw-025')!.syncableForms!.map(form => [P.Pikachu, {form}])
+  ),
   hints: [{
     description: 'Catch every form of Pikachu',
     count: get('potw-025')!.syncableForms!.length,
@@ -2041,6 +2044,74 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'klawf-titan',
   }]
 }, {
+  badge: 'catch-champ',
+  title: 'Catching Champion',
+  condition: ({pokemon}) => Object.values(pokemon).reduce((p, c) => p + c),
+  hints: [{
+    description: 'Catch 50 Pokémon.',
+    count: 50,
+    sprite: 'potw-item-pokeball',
+  }, {
+    description: 'Catch 200 Pokémon.',
+    count: 200,
+    sprite: 'potw-item-greatball',
+  }, {
+    description: 'Catch 500 Pokémon.',
+    count: 500,
+    sprite: 'potw-item-ultraball',
+  }, {
+    description: 'Catch 1000 Pokémon.',
+    count: 1000,
+    sprite: 'potw-item-safariball',
+  }, {
+    description: 'Catch 2500 Pokémon.',
+    count: 2500,
+    sprite: 'potw-item-lureball',
+  }, {
+    description: 'Catch 5000 Pokémon.',
+    count: 5000,
+    sprite: 'potw-item-premierball',
+  }, {
+    description: 'Catch 10,000 Pokémon.',
+    count: 10000,
+    sprite: 'potw-item-cherishball',
+  }, {
+    description: 'Catch 25,000 Pokémon.',
+    count: 25000,
+    sprite: 'potw-item-masterball',
+  }]
+}, {
+  badge: 'forbes',
+  title: 'Player Income',
+  condition: (r) => calculateNetWorth(r as unknown as Users.Doc),
+  hints: [{
+    description: 'Collect 1,000 PokéBalls of wealth',
+    count: 1_000,
+    sprite: 'potw-item-stardust',
+  }, {
+    description: 'Collect 5,000 PokéBalls of wealth',
+    count: 5_000,
+    sprite: 'potw-item-starpiece',
+  }, {
+    description: 'Collect 10,000 PokéBalls of wealth',
+    count: 10_000,
+    sprite: 'potw-item-cometshard',
+  }, {
+    description: 'Collect 25,000 PokéBalls of wealth',
+    count: 25_000,
+    sprite: 'potw-item-nugget',
+  }, {
+    description: 'Collect 50,000 PokéBalls of wealth',
+    count: 50_000,
+    sprite: 'potw-item-relicstatue',
+  }, {
+    description: 'Collect 100,000 PokéBalls of wealth',
+    count: 100_000,
+    sprite: 'potw-item-reliccrown',
+  }, ]
+}]
+
+export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
   badge: 'type-fighting',
   title: 'Black Belt',
   condition: L.countType('Fighting'),
@@ -2546,73 +2617,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 2500,
     sprite: 'type-poison5',
   }], // No more after gen 5
-}, {
-  badge: 'catch-champ',
-  title: 'Catching Champion',
-  condition: ({currentBadges}) => currentBadges.length,
-  hints: [{
-    description: 'Catch 50 Pokémon.',
-    count: 50,
-    sprite: 'potw-item-pokeball',
-  }, {
-    description: 'Catch 200 Pokémon.',
-    count: 200,
-    sprite: 'potw-item-greatball',
-  }, {
-    description: 'Catch 500 Pokémon.',
-    count: 500,
-    sprite: 'potw-item-ultraball',
-  }, {
-    description: 'Catch 1000 Pokémon.',
-    count: 1000,
-    sprite: 'potw-item-safariball',
-  }, {
-    description: 'Catch 2500 Pokémon.',
-    count: 2500,
-    sprite: 'potw-item-lureball',
-  }, {
-    description: 'Catch 5000 Pokémon.',
-    count: 5000,
-    sprite: 'potw-item-premierball',
-  }, {
-    description: 'Catch 10,000 Pokémon.',
-    count: 10000,
-    sprite: 'potw-item-cherishball',
-  }, {
-    description: 'Catch 25,000 Pokémon.',
-    count: 25000,
-    sprite: 'potw-item-masterball',
-  }]
-}, {
-  badge: 'forbes',
-  title: 'Player Income',
-  condition: (r) => calculateNetWorth(r as unknown as Users.Doc),
-  hints: [{
-    description: 'Collect 1,000 PokéBalls of wealth',
-    count: 1_000,
-    sprite: 'potw-item-stardust',
-  }, {
-    description: 'Collect 5,000 PokéBalls of wealth',
-    count: 5_000,
-    sprite: 'potw-item-starpiece',
-  }, {
-    description: 'Collect 10,000 PokéBalls of wealth',
-    count: 10_000,
-    sprite: 'potw-item-cometshard',
-  }, {
-    description: 'Collect 25,000 PokéBalls of wealth',
-    count: 25_000,
-    sprite: 'potw-item-nugget',
-  }, {
-    description: 'Collect 50,000 PokéBalls of wealth',
-    count: 50_000,
-    sprite: 'potw-item-relicstatue',
-  }, {
-    description: 'Collect 100,000 PokéBalls of wealth',
-    count: 100_000,
-    sprite: 'potw-item-reliccrown',
-  }, ]
-}, ]
+}]
 
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-152',

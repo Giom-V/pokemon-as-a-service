@@ -7,7 +7,7 @@ import { Requirements } from '../../../../shared/src/legendary-quests';
 import { Globe } from '../../../../shared/src/locations-list';
 import { get } from '../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../shared/src/pokemon/types';
-import { COMMUNITY_ACHIEVEMENTS, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, Medal, ONEP_ACHIEVEMENTS, POKEDEX_QUESTS, Quest } from '../../../../shared/src/quests';
+import { CATCH_TYPE_ACHIEVEMENTS, COMMUNITY_ACHIEVEMENTS, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, Medal, ONEP_ACHIEVEMENTS, POKEDEX_ACHIEVEMENTS, POKEDEX_QUESTS, Quest } from '../../../../shared/src/quests';
 import { ACTIVE_RESEARCH } from '../../../../shared/src/research';
 import { Users } from '../../../../shared/src/server-types';
 import getQuestArgs from '../to-requirements';
@@ -189,7 +189,44 @@ export class AchievementsService {
     }
 
     // ONEP_ACHIEVEMENTS
+    for (const onep of POKEDEX_ACHIEVEMENTS) {
+      tasks.push((async () => {
+        const nextVal = onep.condition(r)
+        if (this.currentStats[onep.badge]) {
+          if (this.currentStats[onep.badge] < nextVal) {
+            const ns = this.getCurrentStage(onep, nextVal).nextStage
+            if (ns && ns.count) {
+              const nsc = ns.count
+              progress.push(`${onep.title}: (${nextVal}/${nsc})`)
+            } /*else { // Already done with this quest. No more progress can be made.
+              progress.push(`${onep.title}: (${nextVal})`)
+            }*/
+          }
+        }
+        this.currentStats[onep.badge] = nextVal
+      }))
+    }
+
+    // ONEP_ACHIEVEMENTS
     for (const onep of ONEP_ACHIEVEMENTS) {
+      tasks.push((async () => {
+        const nextVal = onep.condition(r)
+        if (this.currentStats[onep.badge]) {
+          if (this.currentStats[onep.badge] < nextVal) {
+            const ns = this.getCurrentStage(onep, nextVal).nextStage
+            if (ns && ns.count) {
+              const nsc = ns.count
+              progress.push(`${onep.title}: (${nextVal}/${nsc})`)
+            } /*else { // Already done with this quest. No more progress can be made.
+              progress.push(`${onep.title}: (${nextVal})`)
+            }*/
+          }
+        }
+        this.currentStats[onep.badge] = nextVal
+      }))
+    }
+
+    for (const onep of CATCH_TYPE_ACHIEVEMENTS) {
       tasks.push((async () => {
         const nextVal = onep.condition(r)
         if (this.currentStats[onep.badge]) {

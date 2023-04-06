@@ -1,6 +1,9 @@
 import { getAllPokemon } from "../../../shared/src/badge-inflate"
+import { TeamsBadge } from "../../../shared/src/badge2"
+import { Badge } from "../../../shared/src/badge3"
 import { Requirements } from "../../../shared/src/legendary-quests"
 import { Globe } from "../../../shared/src/locations-list"
+import { BadgeId, PokemonId } from "../../../shared/src/pokemon/types"
 import { Users } from "../../../shared/src/server-types"
 import { FirebaseService } from "./service/firebase.service"
 import { LocationService } from "./service/location.service"
@@ -17,9 +20,19 @@ export default async function getQuestArgs(user: Users.Doc, locations: LocationS
   const loc = await locations.getLocation(user.location)
   location = {...location, ...loc}
 
+  const pokemonKeys = Object.entries(user.pokemon).filter(([k, v]) => v > 0).map(([k, v]) => k) as PokemonId[]
+  const pokemonBadges = Object.entries(user.pokemon)
+    .filter(([k, v]) => v > 0)
+    .map(([k, v]) => [new Badge(k), v]) as [Badge, number][]
+  const teamsBadges = pokemonBadges
+    .map(([k, v]) => [new TeamsBadge(k.toLegacyString()), v]) as [TeamsBadge, number][]
+  const badgeKeys = teamsBadges.map(([k, v]) => k.toString())
   const questArgs: Requirements = {
     battleStadiumRecord: user.battleStadiumRecord,
-    currentBadges: getAllPokemon(user!),
+    teamsBadges,
+    badgeKeys,
+    pokemonBadges,
+    pokemonKeys,
     pokemon: user!.pokemon,
     hiddenItemsFound: user!.hiddenItemsFound,
     id: firebase.getUid(),
