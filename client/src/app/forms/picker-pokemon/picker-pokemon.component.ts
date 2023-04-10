@@ -175,6 +175,22 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
     }, 15)
   }
 
+  async cancelCel() {
+    window.setTimeout(async () => {
+      try {
+        this.cel.stop()
+        // Reset listings
+        window.requestAnimationFrame(() => {
+          this.filteredEntries = this.entries
+        })
+      } catch (e) {
+        throw e
+      } finally {
+        this.exec.runCel = false
+      }
+    }, 15)
+  }
+
   celDemo() {
     this.celDialog.open()
   }

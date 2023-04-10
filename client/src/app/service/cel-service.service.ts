@@ -4,6 +4,7 @@ import { Badge } from '../../../../shared/src/badge3';
 import { get, getAllPreEvolutions, getAllEvolutions } from '../../../../shared/src/pokemon';
 import { BadgeId, PokemonId } from '../../../../shared/src/pokemon/types';
 import { MoveTypeMap } from '../../../../shared/src/type-move-meta';
+import FamilyTree from '../../../../shared/src/type-pokemon-family';
 import { FirebaseService } from './firebase.service';
 
 type Entry = [PokemonId, number]
@@ -31,20 +32,6 @@ export class CelServiceService {
     //   console.error('This browser does not have a web worker. CEL is not supported.')
     // }
     // this.worker = new Worker('/assets/cel.js', {type: 'module'})
-  }
-
-  obtainFamily(seed: string, prev: string[], checked: Set<string>) {
-    const set = new Set<string>()
-    set.add(seed)
-    prev.forEach(p => set.add(p))
-    getAllPreEvolutions(seed as BadgeId).forEach(p => set.add(p))
-    getAllEvolutions(seed as BadgeId).forEach(p => set.add(p))
-    set.forEach(s => {
-      if (checked.has(s)) return
-      const depth = this.obtainFamily(s, [...set], set)
-      depth.forEach(d => set.add(d))
-    })
-    return set
   }
 
   // Code listed below is part of Chrome's effort to improve the UI thread
@@ -80,12 +67,8 @@ export class CelServiceService {
     if (badge.toString() === '8y#gfY_' as PokemonId) {
       console.log(badge, pkmn)
     }
-    
-    const family = [...this.obtainFamily(badge.toLegacyString(), [], new Set())]
-        .map(x => x.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')) // Unown fix
-    if (badge.toLegacyString() === 'potw-001' || badge.toLegacyString() === 'potw-002') {
-      console.debug('Family', badge.toLegacyString(), family)
-    }
+
+    const family = FamilyTree[pkmn.key] ?? []
 
     const bindings = {
       species: `"${species}"`,
@@ -164,7 +147,7 @@ export class CelServiceService {
       const task = tasks.shift()
       if (task.runId === this.runId) {
         await task.fn()
-        if (tasks.length % 50 === 0) {
+        if (tasks.length % 100 === 0) {
           await this.yieldToMain()
         }
       }

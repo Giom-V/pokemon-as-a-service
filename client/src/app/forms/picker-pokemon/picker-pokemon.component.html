@@ -1,8 +1,11 @@
 <input type="search" *ngIf="!useCel" placeholder="Filter" [(ngModel)]="filter" (input)="refilter()" />
 <input type="search" *ngIf="useCel" class="long" placeholder="Filter" [(ngModel)]="filter" />
 <span id="filter-ctx"></span>
-<button id="cel-help" *ngIf="useCel" (click)="runCel()" [disabled]="exec.runCel">
+<button *ngIf="useCel && !exec.runCel" (click)="runCel()">
   Run
+</button>
+<button *ngIf="useCel && exec.runCel" (click)="cancelCel()">
+  <mat-spinner diameter="13"></mat-spinner>
 </button>
 <button id="cel-help" *ngIf="useCel" (click)="celDemo()">
   Help
