@@ -110,7 +110,7 @@
         <span class="label">Quests</span>
     </a>
       <a routerLink="/base/achievements" routerLinkActive="activebutton">
-          <img class="icon" src="/images/sprites/icons/menu-quests.svg" />
+          <img class="icon" src="/images/sprites/icons/menu-achievements.svg" />
           <span class="label">{{questLabel}}</span>
       </a>
       <a routerLink="/base/research" routerLinkActive="activebutton">
@@ -168,7 +168,7 @@
       <li *ngFor="let event of achievementEvents">
         <sprite-item *ngIf="event.item" item="{{event.item}}"></sprite-item>
         <sprite-pokemon class="small" *ngIf="event.pokemon" badge="{{event.pokemon}}"></sprite-pokemon>
-        <span class="count" *ngIf="event.count">x{{event.count}}</span> 
+        <span class="count" *ngIf="event.count">×{{event.count}}</span> 
         <span class="label">{{event.label}}</span>
         <small *ngIf="event.new">{{event.description}}</small>
       </li>
@@ -187,9 +187,17 @@
     <dialog-items #ditem></dialog-items>
   </dialog>
   <dialog #locationtitle id="locationtitle">
-    <h1 *ngIf="location">
+    <h1 *ngIf="location" class="{{locationRegion}}">
       <span id="flag">{{location.flag}}</span>
       <span id="label">{{location.label}}</span>
     </h1>
+    <h2>
+      <mat-icon>
+        {{locationForecast}}
+      </mat-icon>
+      <span>
+        {{locationTime}}
+      </span>
+    </h2>
   </dialog>
 </mat-drawer-container>

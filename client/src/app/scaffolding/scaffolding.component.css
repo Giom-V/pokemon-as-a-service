@@ -38,6 +38,7 @@ mat-drawer.false strong, mat-drawer.false span.label {
 
 mat-drawer img {
   width: 18px;
+  height: 18px;
   vertical-align: middle;
   margin-right: 4px;
 }
@@ -255,13 +256,53 @@ hr {
   margin-right: 24px;
 }
 
+#locationtitle > h1.NorthAmerica {
+  border-bottom-color: var(--type-fire);
+}
+
+#locationtitle > h1.SouthAmerica {
+  border-bottom-color: var(--type-electric);
+}
+
+#locationtitle > h1.NorthEurope {
+  border-bottom-color: var(--type-bug);
+}
+
+#locationtitle > h1.Mediterranean {
+  border-bottom-color: var(--type-grass);
+}
+
+#locationtitle > h1.AfricaMiddleEast {
+  border-bottom-color: var(--type-ice);
+}
+
+#locationtitle > h1.Asia {
+  border-bottom-color: var(--type-water);
+}
+
+#locationtitle > h1.PacificIslands {
+  border-bottom-color: var(--type-psychic);
+}
+
+#locationtitle > h1.AustraliaNewZealand {
+  border-bottom-color: var(--type-ghost);
+}
+
+#locationtitle > h2 {
+  text-align: center;
+  margin-top: -40px;
+}
+
 #locationtitle.animate > h1 > span {
   animation: location-fade-in 500ms 1 linear;
   animation-delay: 200ms;
   animation-fill-mode: forwards;
 }
 
-#locationtitle.animate > h1 > span#flag {
+#locationtitle.animate > h2 {
+  opacity: 0;
+  animation: location-fade-in-bottom 500ms 1 linear;
+  animation-fill-mode: forwards;
   animation-delay: 700ms;
 }
 
@@ -272,8 +313,15 @@ hr {
   animation-fill-mode: forwards;
 }
 
+#locationtitle.animateout > h2 {
+  /* opacity: 1; */
+  animation-name: location-fade-out-bottom;
+  animation-duration: 600ms;
+  animation-fill-mode: forwards;
+}
+
 @media (prefers-reduced-motion) {
-  #locationtitle > h1 > span {
+  #locationtitle > h1, #locationtitle > h2 {
     animation: none;
   }
 }
@@ -289,6 +337,17 @@ hr {
   }
 }
 
+@keyframes location-fade-in-bottom {
+  0% {
+    opacity: 0;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(30px);
+  }
+}
+
 @keyframes location-fade-out {
   0% {
     opacity: 1;
@@ -297,5 +356,16 @@ hr {
   100% {
     opacity: 0;
     transform: translateY(30px);
+  }
+}
+
+@keyframes location-fade-out-bottom {
+  0% {
+    opacity: 1;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0px);
   }
 }

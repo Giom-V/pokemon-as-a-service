@@ -26,10 +26,12 @@ import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map'
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
 import { BAZAAR, ITEMS } from '../../../../shared/src/items-list';
 import { MatDrawerMode } from '@angular/material/sidenav';
-import { Globe, Location, LocationId } from '../../../../shared/src/locations-list';
+import { Globe, Location, LocationId, iconMap } from '../../../../shared/src/locations-list';
 import { Voyages } from '../../../../shared/src/voyages';
 import { Recipes } from '../../../../shared/src/crafting';
 import { EngagementService } from '../engagement.service';
+import spacetime, { Spacetime } from 'spacetime';
+import { LocationService } from '../service/location.service';
 
 interface Gate {
   kanto: boolean
@@ -81,6 +83,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   engagement: EngagementService
   lastUserLocation: LocationId
   location: Location
+  locationForecast: string = 'wb_sunny'
 
   get questLabel() {
     const d = new Date()
@@ -88,10 +91,23 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     return 'Achievements'
   }
 
+  get locationRegion() {
+    if (!this.location) return ''
+    return this.location.region.replace(/ /g, '').replace(/\//g, '')
+  }
+
+  get locationTime() {
+    if (!this.location) return ''
+    let loc = spacetime()
+    loc = loc.goto(this.location.timezone)
+    return loc.format('{time}') 
+  }
+
   constructor(
     private firebase: FirebaseService,
     private dialogs: ManagerService,
-    private achievements: AchievementsService, // Inject into framework
+    private achievements: AchievementsService,
+    private locations: LocationService,
     engagement: EngagementService,
   ) {
     this.engagement = engagement
@@ -127,7 +143,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       timeBoss: timeBoss,
     }
     this.firebase.init()
-    this.firebaseListener = this.firebase.subscribeUser(user => {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user) {
         this.firestoreManual = user.settings.disableRealtime
         this.gate.kanto = user.hiddenItemsFound.includes(CATCH_CHARM_RBY)
@@ -145,8 +161,13 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         if (this.lastUserLocation && this.lastUserLocation !== user.location) {
           this.openLocationDialog()
         }
+        if (!this.lastUserLocation && this.engagement.isNextUi) {
+          this.openLocationDialog()
+        }
         this.lastUserLocation = user.location
         this.location = Globe[user.location]
+        const forecast = await this.locations.getForecast(user.location)
+        this.locationForecast = iconMap[forecast]
       } else {
         this.firestoreManual = false
       }
@@ -211,7 +232,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       setTimeout(() => {
         this.locationDialog.nativeElement.classList.remove('animateout')
         this.locationDialog.nativeElement.close()
-      }, 0.7 * 1000)
-    }, 3.9 * 1000)
+      }, 0.6 * 1000)
+    }, 3.8 * 1000)
   }
 }
