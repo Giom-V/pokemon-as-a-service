@@ -337,7 +337,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
               if (hasItem(user, collector as ItemId)) {
                 const souvenirId = typeof souvenir.item === 'function' ? 
                   souvenir.item(user.location) : souvenir.item
-                const quantity = souvenir.quantity(location.forecast!)
+                const quantity = souvenir.quantity(location.forecast!, souvenirId)
                 souvenirPool[souvenirId] = quantity
               }
             }
@@ -376,6 +376,9 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         badge,
         holdItem,
         userWorth,
+        ditto: badge.id === 132 ? Badge.fromLegacy(randomItem(encounter.list)).toString() : undefined,
+        zorua: badge.id === 570 ? Badge.fromLegacy(randomItem(encounter.list)).toString() : undefined,
+        zoroark: badge.id === 571 ? Badge.fromLegacy(randomItem(encounter.list)).toString() : undefined,
         // For debug
         encounter,
         availablePokemon,

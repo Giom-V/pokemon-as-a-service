@@ -28,6 +28,10 @@ interface Catch {
   species?: string
   hold?: string
   entry?: string
+  size?: string
+  ditto?: PokemonId
+  zorua?: PokemonId
+  zoroark?: PokemonId
 }
 
 @Component({
@@ -218,6 +222,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
         this.catch = res.data
         this.catch.speciesId = badge.toString()
         this.catch.species = badge.toLabel()
+        this.catch.size = badge.size
         this.catch.hold = this.catch.holdItem ?
           ITEMS[this.catch.holdItem].label : undefined
         this.catch.entry = get(this.catch.selectedPokemon).pokedex

@@ -93,6 +93,7 @@ export const Souvenirs: Record<SouvenirContainerId, Souvenir> = {
     quantity: (_, item) => {
       const p = Math.random()
       if (item === 'gimmighoulcoin') {
+        if (p < 0.001) return 777
         if (p < 0.01) return 75
         if (p < 0.1) return 10
         if (p < 0.3) return 6

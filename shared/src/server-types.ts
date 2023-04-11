@@ -818,6 +818,10 @@ export namespace F {
       duplicates: boolean
       holdItem?: ItemId
       badge: PokemonId
+      /* Not the same Pkmn for UI effect */
+      ditto?: PokemonId
+      zorua?: PokemonId
+      zoroark?: PokemonId
       /** Quantity of existing balls remaining */
       balls: number
       /** user.lastLocations as of last throw */

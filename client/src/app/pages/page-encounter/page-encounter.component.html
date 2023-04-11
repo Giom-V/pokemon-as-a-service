@@ -227,11 +227,20 @@
     Threw a {{selectionLabel}} into the grass...
   </p>
   <p>
-    <sprite-pokemon badge="{{catch.speciesId}}" class="animate"></sprite-pokemon>
+    <sprite-pokemon *ngIf="!catch.ditto && !catch.zorua && !catch.zoroark" badge="{{catch.speciesId}}" class="animate"></sprite-pokemon>
+    <sprite-evolution *ngIf="catch.ditto" [from]="catch.ditto" [to]="catch.speciesId"></sprite-evolution>
+    <sprite-evolution *ngIf="catch.zorua" [from]="catch.zorua" [to]="catch.speciesId"></sprite-evolution>
+    <sprite-evolution *ngIf="catch.zoroark" [from]="catch.zoroark" [to]="catch.speciesId"></sprite-evolution>
     <br>
     You caught a wild <strong>{{catch.species}}</strong>!
     <br>
   </p>
+  <div *ngIf="catch.size === 'xxs'">
+    Wow it's very small!
+  </div>
+  <div *ngIf="catch.size === 'xxl'">
+    Wow it's very large!
+  </div>
   <div *ngIf="catch.holdItem">
     <sprite-item item="{{catch.holdItem}}"></sprite-item>
     <br>
