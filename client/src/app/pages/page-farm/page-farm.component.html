@@ -76,7 +76,8 @@
     </li>
   </ul>
   <div *ngFor="let weed of harvestRes?.weeds; index as i">
-    <p *ngIf="i === 0">You see some weeds sticking out of the ground. You pull them out and obtain a
+    <p *ngIf="i === 0">
+      You see some weeds sticking out of the ground. You pull them out and obtain a
       <sprite-item item="{{weed.item}}"></sprite-item>
       <strong>{{weed.label}}</strong>.
     </p>

@@ -364,8 +364,6 @@ export class PageFarmComponent implements OnInit, OnDestroy {
             yieldMap[b] = berryYield[i]
           }
         })
-        const label = Object.keys(yieldMap).map(b => ITEMS[b].label)
-        const bYield = Object.values(yieldMap).map(v => v.toLocaleString())
         // Although we can return an array of elements, the client only shows
         // the first. People may write scripts to run things quicker, but the
         // client only works one at a time.
@@ -373,17 +371,17 @@ export class PageFarmComponent implements OnInit, OnDestroy {
           harvest: berry.map((b, i) => ({
             item: b,
             yield: berryYield[i],
-            label: ITEMS[b].label,
+            label: ITEMS[b]?.label,
           })),
-          weeds: weed.map(w => ({
+          weeds: weed.filter(w => w).map(w => ({
             item: w,
-            label: ITEMS[w].label,
+            label: ITEMS[w]?.label,
           })),
           pokemon: species.map(s => ({
             pkmn: s,
             species: new Badge(s).toLabel(),
           })),
-        },
+        }
         console.debug('HarvestRes -- All', this.harvestRes)
         this.dialog!.nativeElement.showModal()
         this.firebase.refreshUser()

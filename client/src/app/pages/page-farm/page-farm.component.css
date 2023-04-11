@@ -41,3 +41,11 @@ div.plot {
   margin-left: 4px;
   margin-right: 4px;
 }
+
+dialog ul {
+  list-style: none;
+}
+
+dialog ul sprite-item {
+  vertical-align: middle;
+}
