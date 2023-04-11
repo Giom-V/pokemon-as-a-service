@@ -1037,7 +1037,10 @@ export const alolaBuilder = {
       'Whirlpool', 'Waterfall', 'Protect', 'Swagger', 'Hail', 
       'Rain Dance', 'Aqua Ring', 'Endeavor', 'Attract', 'Substitute', 
       'Soak', 'Mist', 'Confide', 'Tearful Look', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double-Edge', 'Aqua Ring'],
+    ],
   }),
   'potw-746-school': ensurePkmnBuilder({
     species: 'Wishiwashi', type1: 'Water', 
@@ -1052,7 +1055,10 @@ export const alolaBuilder = {
       'Whirlpool', 'Waterfall', 'Protect', 'Swagger', 'Hail', 
       'Rain Dance', 'Aqua Ring', 'Endeavor', 'Attract', 'Substitute', 
       'Soak', 'Mist', 'Confide', 'Tearful Look', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double-Edge', 'Beat Up', 'Aqua Ring'],
+    ],
   }),
   'potw-747': ensurePkmnBuilder({
     species: 'Mareanie', type1: 'Poison', type2: 'Water', 
@@ -1167,7 +1173,10 @@ export const alolaBuilder = {
       'Dual Chop', 'Nature Power', 'Weather Ball', 'Protect', 'Swagger', 
       'Swords Dance', 'Defog', 'Sunny Day', 'Safeguard', 'Ingrain', 
       'Attract', 'Substitute', 'Confide', 'Sweet Scent', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Fury Cutter', 'Growth'],
+    ],
   }),
   'potw-754': ensurePkmnBuilder({
     species: 'Lurantis', type1: 'Grass', 
@@ -1184,7 +1193,9 @@ export const alolaBuilder = {
       'Ingrain', 'Attract', 'Knock Off', 'Substitute', 'Confide', 
       'Sweet Scent', 'Laser Focus', 
     ],
-    // novelMoves: [[], ['Solar Blade', 'Sunny Day']]
+    novelMoves: [[],
+      ['Solar Blade', 'X-Scissor', 'Sunny Day']
+    ]
   }),
   'potw-755': ensurePkmnBuilder({
     species: 'Morelull', type1: 'Grass', type2: 'Fairy', 
@@ -1369,7 +1380,10 @@ export const alolaBuilder = {
       'Safeguard', 'Trick Room', 'Tailwind', 'Attract', 'Substitute', 
       'Leech Seed', 'Telekinesis', 'Endure', 'Grassy Terrain', 'Confide', 
       'Sweet Scent', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Petal Dance', 'Grassy Terrain']
+    ],
   }),
   'potw-765': ensurePkmnBuilder({
     species: 'Oranguru', type1: 'Normal', type2: 'Psychic', 
@@ -1403,7 +1417,10 @@ export const alolaBuilder = {
       'Bulk Up', 'Sunny Day', 'Rain Dance', 'Quick Attack', 'Endeavor', 
       'Attract', 'Knock Off', 'Substitute', 'Quick Guard', 'Work Up', 
       'Confide', 'Taunt', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Thrash', 'Bulk Up'],
+    ],
   }),
   'potw-767': ensurePkmnBuilder({
     species: 'Wimpod', type1: 'Bug', type2: 'Water', 

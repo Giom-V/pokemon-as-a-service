@@ -1408,6 +1408,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Feint Attack', "Forest's Curse"],
       ['Power-Up Punch', 'Bestow'],
+      [/* Seed Bomb */ 'Poison Jab', 'Will-O-Wisp']
     ],
   }),
   'potw-709': ensurePkmnBuilder({
@@ -1430,6 +1431,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Horn Leech', 'Feint Attack', "Forest's Curse"],
       ['Drain Punch', 'Bestow'],
+      ['Seed Bomb', 'Shadow Claw', 'Poison Jab', 'Will-O-Wisp'],
     ],
   }),
   'potw-710': ensurePkmnBuilder({
