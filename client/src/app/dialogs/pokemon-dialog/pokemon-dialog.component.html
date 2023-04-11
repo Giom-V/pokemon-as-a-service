@@ -10,7 +10,7 @@
     Run
   </button>
   <button *ngIf="useCel && exec.runCel" (click)="cancelCel()">
-    <mat-spinner diameter="16"></mat-spinner>
+    <mat-spinner diameter="13"></mat-spinner>
   </button>
   <button *ngIf="useCel && celError" (click)="clearCelError()" [title]="celError">
     ERR

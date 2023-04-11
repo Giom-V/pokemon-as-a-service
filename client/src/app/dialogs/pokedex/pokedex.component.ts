@@ -88,6 +88,16 @@ export class PokedexDialog implements OnInit, OnDestroy {
     return ''
   }
 
+  get badgeForm() {
+    if (!this.badge) return undefined
+    if (this.badge.personality.form) {
+      return this.badge.personality.form.split('_').map(f => {
+        return ' ' + f.substring(0,1).toUpperCase() + f.substring(1)
+      }).join('')
+    }
+    return undefined
+  }
+
   constructor(
     private firebase: FirebaseService,
     private dialogs: ManagerService,
@@ -119,6 +129,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
 
   openDex(pkmnId: PokemonId, canTag: boolean = false, uncaught: boolean = false) {
     this.badge = new Badge(pkmnId)
+    console.debug('Open badge', this.badge.personality?.form)
     this.canTag = canTag
     this.uncaught = uncaught
     const lookupId = this.badge.toLegacyString()

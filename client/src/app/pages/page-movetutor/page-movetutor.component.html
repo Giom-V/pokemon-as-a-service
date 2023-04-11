@@ -30,14 +30,27 @@
   <p>
     You can change a Pokémon's nature by feeding them a minty snack.
   </p>
-  <ul>
-    <li *ngFor="let mint of mints">
-      <sprite-item item="{{mint.key}}" *ngIf="mint.count > 0" (click)="useMint(mint.nature, mint.key)"></sprite-item>
-      <sprite-item item="{{mint.key}}" *ngIf="mint.count === 0"></sprite-item>
-      <span>×{{mint.count}}</span>
-      <small>&emsp;{{mint.description}}</small>
-    </li>
-  </ul>
+  <table>
+    <div *ngFor="let mint of mints">
+      <tr>
+      <td class="item">
+        <sprite-item item="{{mint.key}}" *ngIf="mint.count > 0" (click)="useMint(mint.nature, mint.key)"></sprite-item>
+        <sprite-item item="{{mint.key}}" *ngIf="mint.count === 0"></sprite-item>
+      </td>
+      <td class="count">
+        <span>×{{mint.count}}</span>
+      </td>
+      <td class="label">
+        <strong class="label">{{mint.label}}</strong>
+      </td>
+      </tr>
+      <tr>
+      <td colspan="3">
+        <small>&emsp;{{mint.description}}</small>
+      </td>
+      </tr>
+    </div>
+  </table>
 </collapsible-card>
 
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>

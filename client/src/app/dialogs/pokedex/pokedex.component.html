@@ -1,6 +1,9 @@
 <h1 mat-dialog-title *ngIf="pokemon" class="typebg {{pokemon.type1}}">
   {{pokemon.species}}
 </h1>
+<h2 *ngIf="badgeForm">
+  {{badgeForm}} form
+</h2>
 <div mat-dialog-content *ngIf="pokemon && uncaught !== true">
   <type-box [type]="pokemon.type1"></type-box>
   <type-box [type]="pokemon.type2"></type-box>

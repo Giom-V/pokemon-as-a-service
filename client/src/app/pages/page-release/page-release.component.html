@@ -42,13 +42,13 @@
     As you did, you found some treasure and placed it in your bag.
     <br><br>
     <div *ngIf="res.pokeball">
-      <sprite-item item="pokeball"></sprite-item> x{{res.pokeball}}
+      <sprite-item item="pokeball"></sprite-item> ×{{res.pokeball}}
     </div>
     <div *ngIf="res.greatball">
-      <sprite-item item="greatball"></sprite-item> x{{res.greatball}}<br>
+      <sprite-item item="greatball"></sprite-item> ×{{res.greatball}}<br>
     </div>
     <div *ngIf="res.ultraball">
-      <sprite-item item="ultraball"></sprite-item> x{{res.ultraball}}
+      <sprite-item item="ultraball"></sprite-item> ×{{res.ultraball}}
     </div>
     <button mat-button (click)="close()">
       Cheers

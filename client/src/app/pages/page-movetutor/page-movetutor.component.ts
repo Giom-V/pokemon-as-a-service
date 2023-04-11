@@ -39,6 +39,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
   }[]
   mints?: {
     key: ItemId
+    label: string
     count: number
     nature: Nature
     description: string
@@ -78,6 +79,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
           .filter(item => item.startsWith('mint'))
           .map(item => ({
             key: item as ItemId,
+            label: ITEMS[item].label,
             count: user.items[item] ?? 0,
             nature: item.substring(4, 5).toUpperCase() + item.substring(5) as Nature,
           })).map(item => ({

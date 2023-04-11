@@ -120,12 +120,12 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   dupCount(label: string) {
     if (!label || label === '') return 0
     if (this.entries.length === 0) return 0
-    const total = Object.values(this.entries)
+    const array = Object.values(this.entries)
       .filter(([k, _]) => new Badge(k).toLabel() === label)
       .map(([_, n]) => n)
       .filter(n => !isNaN(n))
-      .reduce((p, c) => p + c)
-    return total
+    if (!array || !array.length) return 0
+    return array.reduce((p, c) => p + c)
   }
 
   ngOnInit(): void {
