@@ -1634,6 +1634,48 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'magnolia8',
   }]
 }, {
+  badge: 'pokemon-journeys',
+  title: "Pokémon Journeys",
+  condition: (r) => r.voyagesCompleted,
+  hints: [{
+    // 3 voyages/day * 5 days/week
+    description: 'Complete 30 Voyages.',
+    count: 30,
+    sprite: 'badge1-kanto',
+  }, {
+    description: 'Complete 60 Voyages.',
+    count: 60,
+    sprite: 'badge1-johto',
+  }, {
+    description: 'Complete 120 Voyages.',
+    count: 120,
+    sprite: 'badge1-hoenn',
+  }, {
+    description: 'Complete 180 Voyages.',
+    count: 180,
+    sprite: 'badge1-sinnoh',
+  }, {
+    description: 'Complete 270 Voyages.',
+    count: 270,
+    sprite: 'badge1-unova',
+  }, {
+    description: 'Complete 360 Voyages.',
+    count: 360,
+    sprite: 'badge1-unova2',
+  }, {
+    description: 'Complete 480 Voyages.',
+    count: 480,
+    sprite: 'badge1-kalos',
+  }, {
+    description: 'Complete 600 Voyages.',
+    count: 600,
+    sprite: 'badge1-galar',
+  }, {
+    description: 'Complete 780 Voyages.',
+    count: 780,
+    sprite: 'badge1-paldea',
+  }]
+}, {
   badge: 'foodie',
   title: 'Foodie',
   condition: L.countItem([
@@ -1836,7 +1878,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .filter(([k, p]) => p.rarity === 'LEGENDARY')
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .filter(([k, p]) => k.length === 8) // Base form
+    .filter(([k, p]) => k.split('-').length === 2) // Base form
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(([k, _]) => [k, {}] as [BadgeId, Partial<Personality>])
   ),
@@ -1846,7 +1888,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .filter(([k, p]) => p.rarity === 'LEGENDARY')
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        .filter(([k, p]) => k.length === 8) // Base form
+        .filter(([k, p]) => k.split('-').length === 2) // Base form
         .length,
     sprite: 'potw-150-shiny',
   }]
@@ -1859,7 +1901,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
       .filter(([k, p]) => p.rarity === 'MYTHICAL')
       // FIXME: This is not the right way to get base form
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      .filter(([k, p]) => k.length === 8) // Base form
+      .filter(([k, p]) => k.split('-').length === 2) // Base form
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       .map(([k, _]) => [k, {}] as [BadgeId, Partial<Personality>])
   ),
@@ -1869,7 +1911,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .filter(([k, p]) => p.rarity === 'MYTHICAL')
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        .filter(([k, p]) => k.length === 8) // Base form
+        .filter(([k, p]) => k.split('-').length === 2) // Base form
         .length,
     sprite: 'potw-151-shiny',
   }]
