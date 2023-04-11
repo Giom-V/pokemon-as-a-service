@@ -6,7 +6,7 @@ import * as P from './type-pokemon'
 // and the whole thing is just a string.
 import { get } from "./pokemon"
 import asLiterals from "./as-literals"
-import { CATCH_CHARM_SM, Requirements } from './legendary-quests'
+import { CATCH_CHARM_GSC, CATCH_CHARM_SM, Requirements } from './legendary-quests'
 import { Nature } from './badge3'
 
 /**
@@ -98,6 +98,10 @@ interface CategoryAttributes {
   label: string
   /** See https://fonts.google.com/icons */
   icon: string
+  /** For laying out the UI */
+  categoryDescription?: string
+  /** For linking to another page */
+  categoryRoute?: string
   /** A quick way to disable new categories */
   active?: boolean
 }
@@ -106,78 +110,108 @@ export const categoryAttributes: Record<Category, CategoryAttributes> = {
   balls: {
     label: `PokéBalls`,
     icon: 'sports_baseball',
+    categoryDescription: 'Use Poké Balls to catch Pokémon',
+    categoryRoute: '/pokemon/catch'
   },
   items: {
     label: 'Other Items',
     icon: 'category',
+    categoryDescription: 'These items can have unique effects on some Pokémon.',
   },
   hold: {
     label: 'Hold Items',
     icon: 'back_hand',
+    categoryDescription: 'Let your Pokémon hold an item while trading and something special might happen.',
+    categoryRoute: '/multiplayer/gts'
   },
   treasure: {
     label: 'Treasure',
     icon: 'redeem',
+    categoryDescription: 'Rare items that can go for a high price at the Mart.',
+    categoryRoute: '/items/mart',
   },
   berry: {
     label: 'Berries',
     // icon: 'nutrition',
     icon: 'park',
+    categoryDescription: 'Berries can have a variety of effects on a Pokémon.',
   },
   battle: {
     label: 'Battle Items',
     // icon: 'swords',
     icon: 'sports_mma',
+    categoryDescription: 'Let your Pokémon hold an item while battling to gain an advantage',
+    categoryRoute: '/multiplayer/battle'
   },
   tms: {
     label: 'Technial Machines',
     icon: 'album',
+    categoryDescription: 'Let your Pokémon learn a new move during battles to gain an advantage.',
+    categoryRoute: '/multiplayer/battle',
   },
   trs: {
     label: 'Technical Records',
     icon: 'disc_full',
+    categoryDescription: 'Let your Pokémon use temporarily learn a new move in battle to get a one-time advantage.',
+    categoryRoute: '/multiplayer/battle',
   },
   key: {
     label: 'Key Items',
     icon: 'key',
+    categoryDescription: 'Items that are key.',
   },
   fertilizer: {
     label: 'Fertilizers',
     icon: 'compost',
+    categoryDescription: 'Fertilizers can be used on berry plots for varying effects.',
+    categoryRoute: '/base/farm'
   },
   fossil: {
     label: 'Fossils',
     // icon: 'skeleton',
     icon: 'pets',
+    categoryDescription: 'A rock containing a living creature from long ago. Can anything be done with it?',
   },
   material: {
     label: 'Crafting Materials',
     icon: 'handyman',
+    categoryDescription: 'Items that may be useful in crafting other items.',
+    categoryRoute: '/items/craft'
   },
   megastone: {
     label: 'Mega Stones',
     // icon: 'genetics',
     icon: 'stream',
+    categoryDescription: 'Items that a Pokémon can hold in battles to draw out their full power.',
+    categoryRoute: '/multiplayer/battle'
   },
   zcrystal: {
     label: 'Z-Crystals',
     icon: 'diamond',
+    categoryDescription: 'Items that a Pokémon can hold in battles to unleash an attack of devastating power.',
+    categoryRoute: '/multiplayer/battle'
   },
   cooking: {
     label: 'Cooking Items',
     // icon: 'cooking',
     icon: 'outdoor_grill',
     active: false,
+    categoryDescription: 'Items that may be useful in creating bait.',
+    categoryRoute: '/items/craft'
   },
   bait: {
     label: 'Bait',
     icon: 'lunch_dining',
     active: false,
+    categoryDescription: 'Items that may be uesful in encountering rare Pokémon.',
+    categoryRoute: '/pokemon/encounters'
   },
   terashard: {
     label: 'Tera Shards',
     icon: 'heart_broken',
     active: false,
+    categoryDescription: 'Items that a Pokémon can hold in battles to trigger terrastalization.',
+    categoryRoute: '/multiplayer/battle'
   },
   clothing: {
     label: 'Fashion',
@@ -642,27 +676,27 @@ const ITEMS_HOLD = {
     label: `King's Rock`,
     category: 'hold',
     description: 'An item to be held by a Pokémon. It increases the odds of flinching.',
-    buy: 24, sell: 21,
+    buy: 0, sell: 21,
     battle: true, 
   },
   metalcoat: {
     label: 'Metal Coat',
     category: 'hold',
     description: 'An item to be held by a Pokémon. It increases damage done by Steel-type attacks.',
-    buy: 24, sell: 21,
+    buy: 0, sell: 21,
     battle: true, 
   },
   dragonscale: {
     label: 'Dragon Scale',
     category: 'hold',
     description: 'A scaly item that is enjoyed by certain Pokémon.',
-    buy: 48, sell: 42,
+    buy: 0, sell: 42,
   },
   upgrade: {
     label: 'Upgrade',
     category: 'hold',
     description: 'A software update that is enjoyed by certain Pokémon.',
-    buy: 48, sell: 42,
+    buy: 0, sell: 42,
   },
   deepseatooth: {
     label: 'Deep Sea Tooth',
@@ -3635,6 +3669,29 @@ export const BAZAAR = {
     }, {
       name: 'competitionball',
       rate: 4
+    }]
+  }),
+  olivineport: assert<Bazaar>({
+    name: 'Olivine Port', icon: 'sailing',
+    isOpen: (_, __, r) => {
+      if (!r.hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'kingsrock',
+      rate: 24,
+    }, {
+      name: 'metalcoat',
+      rate: 24,
+    }, {
+      name: 'dragonscale',
+      rate: 48,
+    }, {
+      name: 'upgrade',
+      rate: 48,
     }]
   }),
   shellcollectorLow: assert<Bazaar>({

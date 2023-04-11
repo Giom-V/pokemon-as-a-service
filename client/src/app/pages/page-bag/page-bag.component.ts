@@ -22,8 +22,6 @@ interface Item {
   functional: 'functional' | ''
 }
 
-const categories = categoryKeys
-
 @Component({
   selector: 'app-page-bag',
   templateUrl: './page-bag.component.html',
@@ -41,6 +39,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
   /** Capture Gyroscope data for Inkay */
   gyroscope: any
   firebaseListener: any
+  categories = categoryKeys
   categoryAttributes = categoryAttributes
 
   constructor(
@@ -48,7 +47,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
     private links: LinksService,
     private snackbar: MatSnackBar,
   ) {
-    for (const c of categories) {
+    for (const c of this.categories) {
       this.bag[c] = []
     }
   }
@@ -58,11 +57,8 @@ export class PageBagComponent implements OnInit, OnDestroy {
       this.movesFr = this.links.templates!.moves
     })
     this.firebaseListener = this.firebase.subscribeUser(user => {
-      if (user && !this.loaded) {
-        this.loaded = true
-        // Reset our UI
-        // This will not auto-refresh
-        for (const c of categories) {
+      if (user) {
+        for (const c of this.categories) {
           this.bag[c] = []
         }
         // Now repull

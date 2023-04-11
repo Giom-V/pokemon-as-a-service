@@ -22,3 +22,12 @@ table.full {
 .topside {
   vertical-align: top;
 }
+
+span.material {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+span.material sprite-item {
+  vertical-align: middle;
+}

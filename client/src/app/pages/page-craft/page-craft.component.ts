@@ -7,6 +7,7 @@ import { Recipe, Recipes, RecipeId, RecipeCategory } from '../../../../../shared
 import { Requirements } from '../../../../../shared/src/legendary-quests';
 import { Users, F } from '../../../../../shared/src/server-types';
 import { ItemId, ITEMS } from '../../../../../shared/src/items-list';
+import { ObjectEntries } from '../../../../../shared/src/object-entries';
 
 @Component({
   selector: 'page-craft',
@@ -71,7 +72,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       if (!user) return
       this.user = user
       const args = await getQuestArgs(this.user, this.locations, this.firebase)
-      this.craftItems = Object.entries(this.user.items).filter(([k, n]) => ITEMS[k]?.category === 'material')
+      this.craftItems = ObjectEntries(this.user.items).filter(([k, n]) => ITEMS[k]?.category === 'material') as [string, number][]
       this.availableRecipes = {crafting: [], tmmachine: []}
       this.unavailableRecipes = {crafting: [], tmmachine: []}
       Object.entries(Recipes).forEach(([key, value]) => {

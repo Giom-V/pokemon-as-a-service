@@ -13,7 +13,7 @@
   object-fit: none;
 }
 
-collapsible-card i {
+collapsible-card em {
   font-size: small;
 }
 
@@ -23,10 +23,6 @@ collapsible-card i {
 
 .functional {
   cursor: pointer;
-}
-
-sprite-item {
-  vertical-align: bottom;
 }
 
 sprite-evolution {
@@ -40,4 +36,12 @@ dialog {
 
 span[title] mat-icon {
   vertical-align: middle;
+}
+
+td.icon {
+  width: 40px;
+}
+
+td.count {
+  text-align: right;
 }

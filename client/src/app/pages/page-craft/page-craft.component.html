@@ -3,8 +3,8 @@
   <div>
     <small>My Crafting Items</small>
     <br>
-    <span *ngFor="let item of craftItems">
-      <sprite-item item="{{item[0]}}"></sprite-item>x{{item[1]}}
+    <span *ngFor="let item of craftItems" class="material">
+      <sprite-item item="{{item[0]}}"></sprite-item>×{{item[1]}}
     </span>
   </div>
 </mat-card>
