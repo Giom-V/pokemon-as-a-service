@@ -53,7 +53,7 @@ const fertilizerYield: FertilizerYield = {
 
 type FertilizerEncounters = Record<FertilizerId, BadgeId[]>
 
-const fertilizerPokemon: FertilizerEncounters = {
+export const fertilizerPokemon: FertilizerEncounters = {
   // Attracts DPPt Grass-type Pokemon and others
   growthmulch: [
     P.Starly, P.Kricketot, P.Roselia, Potw(P.Burmy, {form: 'plant'}), P.Wurmple,
