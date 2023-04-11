@@ -553,7 +553,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
   })
 
   return {
-    species: badge,
+    species: badge.toString(),
     heartscale,
     novelMoves,
   }
@@ -661,7 +661,7 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
   })
 
   return {
-    species: badge,
+    species: badge.toString(),
     move,
     item,
   }

@@ -16,6 +16,7 @@ import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { F, notificationTypes, settingKeys } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge } from '../../shared/src/badge3';
+import { PokemonId } from '../../shared/src/pokemon/types';
 
 const db = salamander(admin.firestore())
 const auth = admin.auth()
@@ -221,9 +222,19 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
     console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
     return lastPokeball
   })()
+  const pokemonKeys = Object.entries(user.pokemon).filter(([k, v]) => v > 0).map(([k, v]) => k) as PokemonId[]
+  const pokemonBadges = Object.entries(user.pokemon)
+    .filter(([k, v]) => v > 0)
+    .map(([k, v]) => [new Badge(k), v]) as [Badge, number][]
+  const teamsBadges = pokemonBadges
+    .map(([k, v]) => [new TeamsBadge(k.toLegacyString()), v]) as [TeamsBadge, number][]
+  const badgeKeys = teamsBadges.map(([k, v]) => k.toString())
   const questArgs: Requirements = {
     battleStadiumRecord: user.battleStadiumRecord,
-    currentBadges: getAllPokemon(user),
+    teamsBadges,
+    badgeKeys,
+    pokemonBadges,
+    pokemonKeys,
     pokemon: user.pokemon!,
     hiddenItemsFound: user.hiddenItemsFound,
     id: '', // Don't need this
