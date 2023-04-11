@@ -1,8 +1,9 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { F } from '../../../../../shared/src/server-types';
+import { LEVEL_MAX } from '../../../../../shared/src/research';
 
 @Component({
   selector: 'app-page-research',
@@ -10,11 +11,13 @@ import { F } from '../../../../../shared/src/server-types';
   styleUrls: ['./page-research.component.css']
 })
 export class PageResearchComponent implements OnInit, OnDestroy {
+  @ViewChild('dlevel') dlevel?: ElementRef
   researchCompleted: number = -1
   research: [string, number][] = []
   exec = {
     researchGet: false
   }
+  LEVEL_MAX = LEVEL_MAX
   firebaseListener: any
 
   get researchLevel() {
@@ -36,6 +39,10 @@ export class PageResearchComponent implements OnInit, OnDestroy {
       if (user) {
         this.research = ObjectEntries(user.researchCurrent) as [string, number][]
         this.researchCompleted = user.researchCompleted
+        if (this.researchProgress === 0) {
+          // new level
+          this.dlevel.nativeElement.showModal()
+        }
       }
     })
   }
@@ -57,5 +64,9 @@ export class PageResearchComponent implements OnInit, OnDestroy {
         this.exec.researchGet = false
       }
     })
+  }
+
+  close() {
+    this.dlevel.nativeElement.close()
   }
 }

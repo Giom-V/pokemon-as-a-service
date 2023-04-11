@@ -17,3 +17,16 @@
       id="{{task[0]}}" [count]="task[1]"></research-task>
   </div>
 </mat-card>
+
+<dialog #dlevel>
+  <h1>You leveled up to {{researchLevel}}</h1>
+  <p *ngIf="researchLevel <= LEVEL_MAX">
+    Congratulations! You now have access to a greater pool of tasks.
+    You may also receive more tasks at once.
+  </p>
+  <p *ngIf="researchLevel > LEVEL_MAX">
+    Congratulations! You have been going above and beyond. You have
+    exceeded our expectations!
+  </p>
+  <button mat-button (click)="close()">Wow cool</button>
+</dialog>

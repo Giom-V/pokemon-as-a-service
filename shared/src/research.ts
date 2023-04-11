@@ -47,6 +47,9 @@ const LEVEL = {
   L7: 180,
 }
 
+// Quests only go up to this level
+export const LEVEL_MAX = 7
+
 const PRIZES_SIMPLE: ItemId[] = [
   'premierball'
 ]
