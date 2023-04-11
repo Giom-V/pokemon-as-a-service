@@ -5,26 +5,39 @@ admin.initializeApp();
 import test from 'ava'
 import { getAllPokemon } from '../badge-inflate';
 import { TeamsBadge } from '../badge2';
-import { Pokemon } from '../badge3';
+import { Badge, Pokemon } from '../badge3';
 import { toBase64 } from '../baseconv';
 import { Requirements, requirePotw, simpleRequirePotw, simpleRequirePotwArr, complexRequirePotw, requireType } from '../legendary-quests';
 import { Globe } from '../locations-list';
+import { PokemonId } from '../pokemon/types';
 import * as P from '../type-pokemon'
 import * as I from '../type-pokemon-ids'
 
 test('requirePokemon', t => {
+  const pokemon = {
+    [Pokemon(I.Bulbasaur)]: 1,
+    [Pokemon(I.Castform, {form: 'rainy'})]: 1,
+    [Pokemon(I.Shellos, {form: 'east_sea'})]: 1,
+    [Pokemon(I.Wormadam, {form: 'plant', gender: 'female', shiny: true})]: 1,
+    [Pokemon(I.Wormadam, {form: 'sandy', gender: 'female', variant: 2})]: 1,
+    [Pokemon(I.Wormadam, {form: 'trash'})]: 1,
+  }
+  const pokemonKeys = Object.entries(pokemon).filter(([k, v]) => v > 0).map(([k, v]) => k) as PokemonId[]
+  const pokemonBadges = Object.entries(pokemon)
+    .filter(([k, v]) => v > 0)
+    .map(([k, v]) => [new Badge(k), v]) as [Badge, number][]
+  const teamsBadges = pokemonBadges
+    .map(([k, v]) => [new TeamsBadge(k.toLegacyString()), v]) as [TeamsBadge, number][]
+  const badgeKeys = teamsBadges.map(([k, v]) => k.toString())
+
   const r: Requirements = {
     battleStadiumRecord: [0, 0, 0, 0],
     berryGrown: 0,
-    currentBadges: [],
-    pokemon: {
-      [Pokemon(I.Bulbasaur)]: 1,
-      [Pokemon(I.Castform, {form: 'rainy'})]: 1,
-      [Pokemon(I.Shellos, {form: 'east_sea'})]: 1,
-      [Pokemon(I.Wormadam, {form: 'plant', gender: 'female', shiny: true})]: 1,
-      [Pokemon(I.Wormadam, {form: 'sandy', gender: 'female', variant: 2})]: 1,
-      [Pokemon(I.Wormadam, {form: 'trash'})]: 1,
-    },
+    pokemon,
+    badgeKeys,
+    pokemonBadges,
+    pokemonKeys,
+    teamsBadges,
     hiddenItemsFound: [],
     id: '',
     items: {},
@@ -45,7 +58,6 @@ test('requirePokemon', t => {
     forms: 1,
     restorations: 1,
   }
-  r.currentBadges = getAllPokemon(r)
   t.true(simpleRequirePotw(P.Bulbasaur)(r))
   const ftt = 422
   t.log('potw-422', new TeamsBadge('potw-422').id, toBase64(ftt.toString(16).toUpperCase()))
@@ -53,10 +65,17 @@ test('requirePokemon', t => {
   t.true(simpleRequirePotw(P.Shellos)(r))
   t.true(simpleRequirePotw(P.Castform)(r))
   t.true(complexRequirePotw(P.Castform, {form: 'rainy'})(r))
-  t.true(requirePotw([P.Wormadam_Plant, P.Wormadam_Sandy, P.Wormadam_Trash])(r))
+  t.true(requirePotw([
+    [P.Wormadam, {form: 'plant'}],
+    [P.Wormadam, {form: 'sandy'}],
+    [P.Wormadam, {form: 'trash'}]
+  ])(r))
   t.true(requireType('Bug', 3)(r))
   
-  t.false(requirePotw([P.Bulbasaur, P.Caterpie])(r))
+  t.false(requirePotw([
+    [P.Bulbasaur, {}],
+    [P.Caterpie, {}],
+  ])(r))
   t.false(simpleRequirePotwArr([P.Castform, P.Chimecho])(r))
   t.false(complexRequirePotw(P.Castform, {form: 'snowy'})(r))
   t.false(requireType('Bug', 100)(r))
