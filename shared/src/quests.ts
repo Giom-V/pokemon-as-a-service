@@ -1015,7 +1015,25 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something funny came out of the Ultra Wormhole!'],
   encounter: P.Blacephalon,
   recyclable: true,
-}*/]
+}*/ {
+  docId: L.ZERAORA,
+  quest: L.Zeraora,
+  badge: 'zeraora',
+  title: 'The Power of Us',
+  gate: CATCH_CHARM_SM,
+  hint: ['Something raced by at the speed of lightning!'],
+  encounter: P.Zeraora,
+  recyclable: true,
+}, {
+  docId: L.MAGEARNA_POKEBALL,
+  quest: L.MagearnaPokeball,
+  badge: 'magearna2',
+  title: 'Clockwork PokéBall',
+  gate: CATCH_CHARM_SM,
+  hint: ['You have found an old mechanical object. Can you revive it?'],
+  encounter: Potw(P.Magearna, {form: 'original'}),
+  recyclable: true,
+}]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
   docId: CATCH_CHARM_RBY,

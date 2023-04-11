@@ -1025,7 +1025,7 @@ export const alolaBuilder = {
   }),
   'potw-746': ensurePkmnBuilder({
     species: 'Wishiwashi', type1: 'Water', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 0.3,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 0.3,
     syncableForms: ['school'], needForm: false,
     eggBase: 'potw-746', eggGroup: ['Water 2'], eggCycles: 15,
     pokedex: `When it's in trouble, its eyes moisten and begin to shine. The shining light attracts its comrades, and they stand together against their enemies.`,
@@ -1044,7 +1044,7 @@ export const alolaBuilder = {
   }),
   'potw-746-school': ensurePkmnBuilder({
     species: 'Wishiwashi', type1: 'Water', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 78.6,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 78.6,
     eggBase: 'potw-746', eggGroup: ['Water 2'], eggCycles: 15,
     pokedex: `When it's in trouble, its eyes moisten and begin to shine. The shining light attracts its comrades, and they stand together against their enemies.`,
     hp: 45, attack: 140, defense: 130, spAttack: 140, spDefense: 135, speed: 30,
@@ -1162,7 +1162,7 @@ export const alolaBuilder = {
   }),
   'potw-753': ensurePkmnBuilder({
     species: 'Fomantis', type1: 'Grass', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 1.5,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 1.5,
     eggBase: 'potw-753', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 34, levelTo: 'potw-754',
     pokedex: `During the day, it sleeps and soaks up light. When night falls, it walks around looking for a safer place to sleep.`,
@@ -1180,7 +1180,7 @@ export const alolaBuilder = {
   }),
   'potw-754': ensurePkmnBuilder({
     species: 'Lurantis', type1: 'Grass', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 18.5,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 18.5,
     eggBase: 'potw-753', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It requires a lot of effort to maintain Lurantis's vivid coloring, but some collectors enjoy this work and treat it as their hobby.`,
     hp: 70, attack: 105, defense: 90, spAttack: 80, spDefense: 90, speed: 45,
@@ -1368,7 +1368,7 @@ export const alolaBuilder = {
   }),
   'potw-764': ensurePkmnBuilder({
     species: 'Comfey', type1: 'Fairy', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 0.3,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 0.3,
     eggBase: 'potw-764', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It attaches flowers to its highly nutritious vine. This revitalizes the flowers, and they give off an aromatic scent.`,
     hp: 51, attack: 52, defense: 90, spAttack: 82, spDefense: 110, speed: 100,
@@ -1404,7 +1404,7 @@ export const alolaBuilder = {
   }),
   'potw-766': ensurePkmnBuilder({
     species: 'Passimian', type1: 'Fighting', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 82.8,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 82.8,
     eggBase: 'potw-766', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `They form groups of roughly 20 individuals. Their mutual bond is remarkable&#8212;they will never let down a comrade.`,
     hp: 100, attack: 120, defense: 90, spAttack: 40, spDefense: 60, speed: 80,

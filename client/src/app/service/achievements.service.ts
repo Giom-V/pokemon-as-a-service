@@ -156,6 +156,7 @@ export class AchievementsService {
     // QUESTS
     for (const lquest of KEY_ITEM_QUESTS) {
       if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
+      if (!this.user.hiddenItemsFound.includes(lquest.gate)) continue // Ignore
       tasks.push((async () => {
         const stats = await this.getCompletedSteps(lquest, r)
         if (this.currentStats[lquest.badge]) {
@@ -173,6 +174,7 @@ export class AchievementsService {
 
     for (const lquest of LEGENDARY_ITEM_QUESTS) {
       if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
+      if (!this.user.hiddenItemsFound.includes(lquest.gate)) continue // Ignore
       tasks.push((async () => {
         const stats = await this.getCompletedSteps(lquest, r)
         if (this.currentStats[lquest.badge]) {

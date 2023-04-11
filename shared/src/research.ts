@@ -768,26 +768,14 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
 }
 
 function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
-  const active = (() => {
-    const activeZCrystals: ItemId[] = [
-      'zfirium', 'zgrassium', 'zwaterium', 'zflyinium', 'znormalium',
-      'zbuginium', 'zrockium', 'zpoisonium', 'zgroundium', 'zfightinium',
-      'zpsychicium', 'zelectrium', 'zghostium', 'zicium', 'zfairium',
-      'zsteelium', 'zdarkinium', 'zdragonium',
-      'firememory', 'watermemory', 'grassmemory', 'flyingmemory',
-      'bugmemory', 'rockmemory', 'poisonmemory', 'groundmemory', 'fightingmemory',
-      'psychicmemory', 'electricmemory', 'ghostmemory', 'icememory',
-      'fairymemory', 'steelmemory', 'darkmemory', 'dragonmemory',
-    ]
-    return activeZCrystals.includes(item)
-  })()
+  const active = true
   return {
     title: `Catch ${steps} ${type}-Type Ultra Pokémon`,
     steps,
     icon: Sprite.item(item),
     prize: [item],
     level: LEVEL.L7,
-    active, // TODO
+    active,
     origin: 'gen7',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
@@ -800,13 +788,7 @@ function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {
 
 function specialZCrystalQuest(species: BadgeId[], item: ItemId, steps = 14): ResearchQuest {
   const label = species.map(s => Pkmn.get(s)!.species).join(', ')
-  const active = (() => {
-    const activeZCrystals: ItemId[] = [
-      'zaloraichium', 'zeevium', 'zpikanium',
-      'zdecidium', 'zprimarium', 'zincinium',
-    ]
-    return activeZCrystals.includes(item)
-  })()
+  const active = true
   return {
     title: `Catch ${steps} ${label}`,
     steps,

@@ -266,7 +266,7 @@ mat-spinner {
     display: none; /* Snowballs spawn but you don't know that */
   }
   img {
-    animation: none;
+    animation: none !important;
   }
 }
 
@@ -322,11 +322,11 @@ mat-spinner {
   10% {
     transform: rotate(-15deg);
   }
-  20% {
+  30% {
     transform: rotate(0deg);
   }
-  90% {
-    transform: rotate(0deg);
+  70% {
+    transform: rotate(15deg);
   }
   100% {
     transform: rotate(0deg);

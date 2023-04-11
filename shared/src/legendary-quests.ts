@@ -119,10 +119,12 @@ export const XURKITREE = 'LIGHTING'
 export const CELESTEELA = 'BLASTER'
 export const KARTANA = 'BLADE'
 export const GUZZLORD = 'GLUTTONY'
-export const STAKATAKA = 'BRICKBREK'
+export const STAKATAKA = 'BRICKBREAK'
 export const BLACEPHALON = 'MINDBLOWN'
 export const MAGEARNA = 'STEAMPUNK'
 export const MAGEARNA_POKEBALL = 'CLOCKWORK'
+export const ZERAORA = 'THEPOWEROFUS'
+export const MARSHADOW = 'MOVIE20'
 
 // Gen 8 IDs
 export const CRAFTING = 'CRAFTINGKIT'
@@ -2659,6 +2661,104 @@ export const Zeraora: LegendaryQuest = {
       [P.Pikachu, {form: 'galarian'}],
     ]),
     msg: "Have you ever seen a Pikachu wearing a hat? It's so cute! What hats might it be wearing?"
+  }, {
+    completed: requireItem([
+      'zaloraichium', 'zdecidium', 'zeevium', 'zincinium', 'zmarshadium', 'zmewnium', 'zpikanium',
+      'zpikashunium', 'zprimarium', 'zsnorlium', 'ztapunium',
+    ]),
+    msg: "Did you know some Z-Crystals can only be held by a specific Pokémon?"
+  }, {
+    completed: (r) => r.voyagesCompleted >= 100,
+    msg: "Go on more than 100 voyages."
+  }, {
+    completed: (r) => {
+      for (const [b, _] of r.pokemonBadges) {
+        if (b.personality.nature === 'Jolly') return true
+      }
+      return false
+    },
+    msg: 'You will need a Pokémon with a Jolly nature.',
+  }, {
+    completed: (r) => r.location.forecast === 'Thunderstorm',
+    msg: "Zeraora will appear where lightning strikes."
+  }]
+}
+
+export const Marshadow: LegendaryQuest = {
+  hints: [{
+    completed: requirePotw([
+      [P.Decidueye, {}],
+      [P.Gengar, {}],
+      [P.Drifblim, {}],
+      [P.Sableye, {}],
+      [P.Marowak, {form: 'alolan'}],
+      [P.Trevenant, {}],
+      [P.Golurk, {}],
+      [P.Oricorio, {form: 'sensu'}],
+      [P.Mimikyu, {}],
+      [P.Banette, {}],
+      [P.Jellicent, {gender: 'female'}],
+      [P.Jellicent, {gender: 'male'}],
+      [P.Froslass, {}],
+      [P.Dhelmise, {}],
+      [P.Mismagius, {}],
+      [P.Lunala, {}],
+    ]),
+    msg: 'There are many Ghost-type Pokémon that call Alola their home.'
+  }, {
+    completed: requirePotw([
+      [P.Hariyama, {}],
+      [P.Crabominable, {}],
+      [P.Primeape, {}],
+      [P.Hawlucha, {}],
+      [P.Machamp, {}],
+      [P.Poliwrath, {}],
+      [P.Bewear, {}],
+      [P.Passimian, {}],
+      [P.Pangoro, {}],
+      [P.Scrafty, {}],
+      [P.Mienshao, {}],
+      [P.Kommo_o, {}],
+      [P.Heracross, {}],
+      [P.Lucario, {}],
+      [P.Buzzwole, {}],
+      [P.Pheromosa, {}],
+    ]),
+    msg: 'There are many Fighting-type Pokémon that call Alola their home.'
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Ho_Oh
+    ]),
+    msg: 'Use a rainbow to conquer the darkness.'
+  }, {
+    completed: requirePotw([
+      [P.Pikachu, {form: 'kantonian'}],
+    ]),
+    msg: "Have you ever seen a Pikachu wearing a classic hat? It's so cute!"
+  }, {
+    completed: requireItem([
+      'zkommonium', 'zlunalium', 'zlycanium', 'zmimikium', 'zsolganium', 'zultranecrozium',
+    ]),
+    msg: "Did you know some Z-Crystals can only be held by a specific Pokémon?"
+  }, {
+    completed: requireItem([
+      'adrenalineorb',
+    ]),
+    msg: "When you enter a battle, your heart race quickens and you are filled with Adrenaline."
+  }, {
+    completed: (r) => {
+      for (const [b, _] of r.pokemonBadges) {
+        if (b.personality.nature === 'Adamant') return true
+      }
+      return false
+    },
+    msg: 'You will need a Pokémon with an Adamant nature.',
+  }, {
+    completed: requireItem('townmap'),
+    msg: "As you travel more and more, you may need a tool to help you track locations."
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] >= 300,
+    msg: "Achieve more than 300 victories in battle."
   }]
 }
 
