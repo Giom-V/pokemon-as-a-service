@@ -7,12 +7,12 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Winner: Litwick¹, Litwick², Litwick³, Litwick⁴  (Send: Chandelure², Litwick³, Lampent², Litwick⁴, Litwick², Lampent⁴, Litwick¹, Lampent³, Chandelure¹, Chandelure³, Chandelure⁴, Lampent¹)
+// Frillish¹ Male, Frillish¹ Female, Frillish² Male, Frillish² Female, Frillish³ Male, Frillish³ Female, Frillish⁴ Male, Frillish⁴ Female  (Send: Jellicent² Female, Frillish³ Female, Frillish⁴ Male, Frillish² Male, Frillish¹ Female, Jellicent¹ Female, Jellicent² Male, Frillish⁴ Female, Frillish³ Male, Frillish¹ Male, Jellicent¹ Male, Jellicent³ Male, Jellicent⁴ Female, Frillish² Female, Jellicent⁴ Male, Jellicent³ Female)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Litwick,
+  P.Frillish,
 ]
 
 /**
@@ -20,18 +20,14 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Litwick, {var: 1}),
-  Potw(P.Litwick, {var: 2}),
-  Potw(P.Litwick, {var: 3}),
-  Potw(P.Litwick, {var: 4}),
-  Potw(P.Lampent, {var: 1}),
-  Potw(P.Lampent, {var: 2}),
-  Potw(P.Lampent, {var: 3}),
-  Potw(P.Lampent, {var: 4}),
-  Potw(P.Chandelure, {var: 1}),
-  Potw(P.Chandelure, {var: 2}),
-  Potw(P.Chandelure, {var: 3}),
-  Potw(P.Chandelure, {var: 4}),
+  Potw(P.Frillish, {var: 1}),
+  Potw(P.Frillish, {var: 2}),
+  Potw(P.Frillish, {var: 3}),
+  Potw(P.Frillish, {var: 4}),
+  Potw(P.Jellicent, {var: 1}),
+  Potw(P.Jellicent, {var: 2}),
+  Potw(P.Jellicent, {var: 3}),
+  Potw(P.Jellicent, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
