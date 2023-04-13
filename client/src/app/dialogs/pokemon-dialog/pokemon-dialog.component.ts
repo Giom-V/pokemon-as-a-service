@@ -68,6 +68,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   flagPickerPro = false
   filter: string = ''
   _selection: SelectionInternal[] = []
+  celPct = 0
   readonly selection: Subject<PokemonId[]> = new Subject()
   readonly events: Subject<Event> = new Subject()
   exec = {
@@ -353,12 +354,21 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
     this.exec.runCel = true
     window.setTimeout(async () => {
       try {
-        const data = await this.cel.run(this.entries, this.filter)
+        this.filteredEntries = []
+        this.celPct = 0
+        const subscriber = await this.cel.runAndSubscribe(this.entries, this.filter)
+        subscriber.subscribe(event => {
+          if (event.pokemon) {
+            this.filteredEntries.push(event.pokemon)
+            // Reslice to a page
+            this.slice()
+          }
+          if (event.pct > this.celPct || event.pct === 0) {
+            this.celPct = Math.round(event.pct)
+          }
+        })
         // Save only if it worked
         window.localStorage.setItem(this.localStorageKey, this.filter)
-        this.filteredEntries = data as unknown as [PokemonId, number][]
-        // Reslice to a page
-        this.slice()
       } catch (e) {
         this.celError = e
       } finally {

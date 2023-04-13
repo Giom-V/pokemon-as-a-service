@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CelSpec, TextFormatter } from '@fleker/cel-js';
+import { Subject } from 'rxjs';
 import { Badge } from '../../../../shared/src/badge3';
 import { get, getAllPreEvolutions, getAllEvolutions } from '../../../../shared/src/pokemon';
 import { BadgeId, PokemonId } from '../../../../shared/src/pokemon/types';
@@ -12,6 +13,16 @@ type Entries = Entry[]
 interface Task {
   fn: (() => Promise<void>)
   runId: number
+}
+
+interface SubscriberTask {
+  fn: (() => Promise<Entry>)
+  runId: number
+}
+
+interface CelEvent {
+  pokemon?: Entry
+  pct: number
 }
 
 @Injectable({
@@ -129,7 +140,6 @@ export class CelServiceService {
     this.runId = Date.now()
     const celSpec = new CelSpec()
     const ast = celSpec.toAST(expr, {});
-    // console.log('family', 'potw-001', this.obtainFamily('potw-001', [], new Set()))
     const tasks: Task[] = []
     const filteredEntries = []
     
@@ -152,6 +162,7 @@ export class CelServiceService {
         }
       }
     }
+    console.debug('CEL done')
     return filteredEntries
     // this.worker.postMessage([inputEntries, celSearch])
     // return new Promise((res, rej) => {
@@ -165,6 +176,60 @@ export class CelServiceService {
     //     rej(err)
     //   }
     // })
+  }
+
+  async runAndSubscribe(inputEntries: Entries, expr: string) {
+    if (!expr || !expr.length) expr = 'true'
+    this.runId = Date.now()
+    const celSpec = new CelSpec()
+    const ast = celSpec.toAST(expr, {});
+    const tasks: SubscriberTask[] = []
+    
+    inputEntries.forEach(entry => {
+      tasks.push({
+        runId: this.runId,
+        fn: async () => {
+          if (this.filterEntry(entry, ast, celSpec)) {
+            return entry
+          }
+          return undefined
+        }
+      })
+    })
+
+    const subscriber = new Subject<CelEvent>()
+    const taskTotal = tasks.length
+    window.requestAnimationFrame(async () => {
+      while (tasks.length > 0) {
+        const task = tasks.shift()
+        if (task.runId === this.runId) {
+          const entry = await task.fn()
+          if (entry) {
+            const pct = (taskTotal - tasks.length) / taskTotal * 100
+            subscriber.next({
+              pokemon: entry,
+              pct,
+            })
+            console.debug('CEL at', pct)
+          }
+          if (tasks.length % 100 === 0) {
+            await this.yieldToMain()
+            const pct = (taskTotal - tasks.length) / taskTotal * 100
+            subscriber.next({
+              pokemon: undefined,
+              pct,
+            })
+            console.debug('CEL at', pct)
+          }
+        }
+      }
+      subscriber.next({
+        pokemon: undefined,
+        pct: 0,
+      })
+      console.debug('CEL done')
+    })
+    return subscriber
   }
 
   stop() {

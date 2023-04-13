@@ -34,6 +34,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   filter?: string = ''
   _count: number = 0
   _selection: SelectionInternal[] = []
+  celPct = 0
   exec = {
     runCel: false,
   }
@@ -165,8 +166,17 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
     window.localStorage.setItem(this.localStorageKey, this.filter)
     window.setTimeout(async () => {
       try {
-        const data = await this.cel.run(this.entries, this.filter)
-        this.filteredEntries = data as unknown as [PokemonId, number][]
+        this.filteredEntries = []
+        this.celPct = 0
+        const subscriber = await this.cel.runAndSubscribe(this.entries, this.filter)
+        subscriber.subscribe(event => {
+          if (event.pokemon) {
+            this.filteredEntries.push(event.pokemon)
+          }
+          if (event.pct > this.celPct || event.pct === 0) {
+            this.celPct = Math.round(event.pct)
+          }
+        })
       } catch(e) {
         throw e
       } finally {

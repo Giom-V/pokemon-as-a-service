@@ -12,6 +12,9 @@
 </button>
 {{count}}
 <br>
+<div *ngIf="useCel && celPct">
+  <mat-progress-bar mode="determinate" [value]="celPct" class="long"></mat-progress-bar>
+</div>
 <div *ngIf="multiple !== true">
   <span *ngFor="let entry of filteredEntries">
     <sprite-pokemon *ngFor="let i of array(entry[1])"
