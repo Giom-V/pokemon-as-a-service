@@ -59,7 +59,6 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('movedialog') movedialog?: ElementRef
   @ViewChild('dmove') dmove?: ElementRef
   @ViewChild('atoast') atoast?: ElementRef<HTMLDivElement>
-  @ViewChild('locationtitle') locationDialog?: ElementRef
   firestoreManual: boolean = false
   buddy?: PokemonId
   drawerOpen?: string = 'true'
@@ -89,18 +88,6 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     const d = new Date()
     if (d.getDate() === 1 && d.getMonth() === 3) return 'NFTs' // April Fools!
     return 'Achievements'
-  }
-
-  get locationRegion() {
-    if (!this.location) return ''
-    return this.location.region.replace(/ /g, '').replace(/\//g, '')
-  }
-
-  get locationTime() {
-    if (!this.location) return ''
-    let loc = spacetime()
-    loc = loc.goto(this.location.timezone)
-    return loc.format('{time}') 
   }
 
   constructor(
@@ -158,16 +145,6 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.voyages = user.items['voyagepass'] > 0
 
         this.processBuddy(user)
-        if (this.lastUserLocation && this.lastUserLocation !== user.location) {
-          this.openLocationDialog()
-        }
-        if (!this.lastUserLocation && this.engagement.isNextUi) {
-          this.openLocationDialog()
-        }
-        this.lastUserLocation = user.location
-        this.location = Globe[user.location]
-        const forecast = await this.locations.getForecast(user.location)
-        this.locationForecast = iconMap[forecast]
       } else {
         this.firestoreManual = false
       }
@@ -221,18 +198,5 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   async logout() {
     await this.firebase.logout()
     window.location.href = 'https://pokemon.com' // Bye
-  }
-
-  openLocationDialog() {
-    this.locationDialog.nativeElement.showModal()
-    this.locationDialog.nativeElement.classList.add('animate')
-    setTimeout(() => {
-      this.locationDialog.nativeElement.classList.add('animateout')
-      this.locationDialog.nativeElement.classList.remove('animate')
-      setTimeout(() => {
-        this.locationDialog.nativeElement.classList.remove('animateout')
-        this.locationDialog.nativeElement.close()
-      }, 0.6 * 1000)
-    }, 3.8 * 1000)
   }
 }

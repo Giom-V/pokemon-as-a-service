@@ -179,3 +179,18 @@
   <br><br>
   <button mat-button (click)="closeHelp()">Close</button>
 </dialog>
+
+<dialog #locationtitle id="locationtitle">
+  <h1 *ngIf="current" class="{{locationRegion}}">
+    <span id="flag">{{current.flag}}</span>
+    <span id="label">{{current.label}}</span>
+  </h1>
+  <h2>
+    <mat-icon>
+      {{forecastIcon}}
+    </mat-icon>
+    <span>
+      {{locationTime}}
+    </span>
+  </h2>
+</dialog>

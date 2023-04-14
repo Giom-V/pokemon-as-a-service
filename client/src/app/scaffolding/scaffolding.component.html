@@ -186,18 +186,4 @@
   <dialog #itemdialog>
     <dialog-items #ditem></dialog-items>
   </dialog>
-  <dialog #locationtitle id="locationtitle">
-    <h1 *ngIf="location" class="{{locationRegion}}">
-      <span id="flag">{{location.flag}}</span>
-      <span id="label">{{location.label}}</span>
-    </h1>
-    <h2>
-      <mat-icon>
-        {{locationForecast}}
-      </mat-icon>
-      <span>
-        {{locationTime}}
-      </span>
-    </h2>
-  </dialog>
 </mat-drawer-container>

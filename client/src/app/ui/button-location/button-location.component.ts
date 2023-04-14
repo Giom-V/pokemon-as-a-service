@@ -19,6 +19,7 @@ import { PokeballArr } from '../../../../../shared/src/type-item';
 import { pkmn } from '../../../../../shared/src/sprites';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokearthComponent } from '../pokearth/pokearth.component';
+import { EngagementService } from '../../engagement.service';
 
 declare var window: any
 
@@ -77,12 +78,14 @@ export class ButtonLocationComponent implements OnInit {
   @ViewChild('pokearth') dialogPokearth: ElementRef
   @ViewChild('emap') dialogEMap: ElementRef
   @ViewChild('earth') earth: PokearthComponent
+  @ViewChild('locationtitle') locationDialog?: ElementRef
   user?: Users.Doc
   pickFlag: boolean = false
   locationLabels = Object.values(Globe).map(l => l.label)
   forecast?: WeatherType
   forecastIcon: string = "wb_sunny"
 
+  lastUserLocation: LocationId
   current?: Location
   vivillon?: {
     sprite: string,
@@ -154,11 +157,24 @@ export class ButtonLocationComponent implements OnInit {
     return this.user.items.townmap > 0 || this.user.ldap === 'fleker'
   }
 
+  get locationRegion() {
+    if (!this.location) return ''
+    return this.location.region.replace(/ /g, '').replace(/\//g, '')
+  }
+
+  get locationTime() {
+    if (!this.location) return ''
+    let loc = spacetime()
+    loc = loc.goto(this.location.timezone)
+    return loc.format('{time}') 
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
     private links: LinksService,
     private snackbar: MatSnackBar,
+    private engagement: EngagementService,
   ) {}
 
   async ngOnInit() {
@@ -202,6 +218,7 @@ export class ButtonLocationComponent implements OnInit {
           return 'uncaught'
         })()
       }
+      this.showLocationBanner()
     })
 
     // We should fix this somehow
@@ -220,6 +237,16 @@ export class ButtonLocationComponent implements OnInit {
 
   close() {
     this.dialog!.nativeElement.close()
+  }
+
+  showLocationBanner() {
+    if (this.lastUserLocation && this.lastUserLocation !== this.user.location) {
+      this.openLocationDialog()
+    }
+    if (!this.lastUserLocation && this.engagement.isNextUi) {
+      this.openLocationDialog()
+    }
+    this.lastUserLocation = this.user.location
   }
 
   openEarth() {
@@ -338,5 +365,18 @@ export class ButtonLocationComponent implements OnInit {
 
   closeHelp() {
     this.dialogEMap.nativeElement.close()
+  }
+
+  openLocationDialog() {
+    this.locationDialog.nativeElement.showModal()
+    this.locationDialog.nativeElement.classList.add('animate')
+    setTimeout(() => {
+      this.locationDialog.nativeElement.classList.add('animateout')
+      this.locationDialog.nativeElement.classList.remove('animate')
+      setTimeout(() => {
+        this.locationDialog.nativeElement.classList.remove('animateout')
+        this.locationDialog.nativeElement.close()
+      }, 0.6 * 1000)
+    }, 3.8 * 1000)
   }
 }
