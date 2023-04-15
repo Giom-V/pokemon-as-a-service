@@ -3,7 +3,7 @@ import { Log, logDamage,
 } from './battle/types'
 import {PokemonDoc, PokemonId, Type} from '../../shared/src/pokemon/types'
 import { typeMatchup } from './battle/matchup'
-import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition } from './battle/movepool'
+import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition, APPLY_STATUS } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers'
 import { BattleStadium, Users } from './db-types'
@@ -17,12 +17,12 @@ import { TeamsBadge } from './../../shared/src/badge2';
 import * as Pkmn from './../../shared/src/pokemon'
 import { Location } from '../../shared/src/locations-list'
 import { getLocation } from './location'
-import { awardItem, calculateNetWorth, hasItem, hasPokemonFuzzy } from './users.utils'
+import { calculateNetWorth, hasItem, hasPokemonFuzzy } from './users.utils'
 import { SupportMoves, MoveId } from '../../shared/src/type-move-meta'
 import { salamander } from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
-import { StatusMap } from './battle/status'
+import { ConditionMap, StatusMap } from './battle/status'
 import { Rules } from '../../shared/src/battle-tiers'
 import { ITEMS, ItemId } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
@@ -85,6 +85,95 @@ function applyLightScreen(field: Field, prefix: Prefix) {
   return field.sides[invPrefix(prefix)].lightscreen
 }
 
+function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, party: Pokemon[]): Log {
+  const log = new Log()
+  const eligiblePartners = party.filter(p => !p.fainted && !getCondition(p, 'OnField'))
+  if (eligiblePartners.length === 0) {
+    // what if it's one of the last pkmn on the field?
+    // log.add('There are no Pokémon to switch for')
+    return log // No Pokemon in party to swap with.
+  }
+  removeCondition(pkmn, 'OnField')
+  pkmn.statBuffs = {
+    accuracy: 0,
+    attack: 0,
+    criticalHit: 0,
+    defense: 0,
+    evasiveness: 0,
+    spAttack: 0,
+    spDefense: 0,
+    speed: 0,
+  }
+  if (pkmn.fainted) {
+    log.add(`You did well, ${pkmn.species}. You deserve a long rest.`)
+  } else {
+    log.add(`Thanks, ${pkmn.species}.`)
+  }
+  const next = eligiblePartners[0]
+  APPLY_TEMP_STATUS(next, {...ConditionMap['OnField']})
+  const p = Math.random()
+  if (p < 0.33) {
+    log.add(`Let's go, ${next.species}!`)
+  } else if (p < 0.67) {
+    log.add(`I choose you, ${next.species}!`)
+  } else {
+    log.add(`I'm counting on you ${next.species}!`)
+  }
+  log.push(applyEntryHazards(field, prefix, next, party))
+  return log
+}
+
+function applyEntryHazards(field: Field, prefix: Prefix, pkmn: Pokemon, party: Pokemon[]): Log {
+  const log = new Log()
+  const side = field.sides[prefix]
+  // Note: Raid bosses appear on the field before entry hazards, so they do not
+  // get affected and thus we do not need to calculate separate damage ratios.
+  if (side.spikes && pkmn.type1 !== 'Flying' && pkmn.type2 !== 'Flying') {
+    const spikesRatio = [0, 0.125, 0.167, 0.25]
+    log.add(`A trap of sharp spikes dug into the ${pkmn.species}'s feet.`)
+    log.push(logDamage(pkmn, pkmn.totalHp * spikesRatio[side.spikes], true))
+  }
+  if (side.stickyWeb && pkmn.type1 !== 'Flying' && pkmn.type2 !== 'Flying') {
+    log.add('The sticky web slowed down the Pokémon')
+    pkmn.statBuffs.speed--
+  }
+  if (side.toxicSpikes) {
+    if (pkmn.type1 === 'Poison' && pkmn.type2 === 'Poison') {
+      field.sides[prefix].toxicSpikes = 0
+      log.add(`The toxic spikes were safely brushed aside.`)
+    } else if (pkmn.type1 !== 'Flying' && pkmn.type2 !== 'Flying') {
+      if (side.toxicSpikes === 1) {
+        log.push(APPLY_STATUS(pkmn, 'Poison', `${pkmn.species} was poisoned`))
+      } else {
+        log.push(APPLY_STATUS(pkmn, 'Poison', `${pkmn.species} was badly poisoned`))
+        log.push(APPLY_TEMP_STATUS(pkmn, {...ConditionMap['PoisonBad']}))
+      }
+    }
+  }
+  if (side.stealthRock) {
+    let srRatio = 8 * typeMatchup.Rock[pkmn.type1]
+    if (pkmn.type2) {
+      srRatio *= typeMatchup.Rock[pkmn.type2]
+    }
+    log.add("Pointed rocks dug into the Pokémon.")
+    log.push(logDamage(pkmn, pkmn.totalHp / srRatio, true))
+  }
+  if (side.sharpSteel) {
+    let srRatio = 8 * typeMatchup.Steel[pkmn.type1]
+    if (pkmn.type2) {
+      srRatio *= typeMatchup.Steel[pkmn.type2]
+    }
+    log.add("Bits of metal dug into the Pokémon.")
+    log.push(logDamage(pkmn, pkmn.totalHp / srRatio, true))
+  }
+  if (pkmn.currentHp <= 0) {
+    // It might require us to mark a Pokemon as fainted in a loop.
+    pkmn.fainted = true
+    log.push(switchOutPokemon(field, prefix, pkmn, party))
+  }
+  return log
+}
+
 interface AttackParams {
   caster: Pokemon,
   target: Pokemon,
@@ -132,7 +221,7 @@ export function attack(params: AttackParams): Log {
 
   let targetList: (Pokemon | undefined)[] = [target]
   if (move.aoe === 'Random Opponent') {
-    targetList[0] = randomItem(params.targets.filter(t => !t.fainted))
+    targetList[0] = randomItem(params.targets.filter(t => !t.fainted && getCondition(t, 'OnField')))
   } else if (move.aoe === 'All Opponents') {
     targetList = params.targets
   } else if (move.aoe === 'Nearby Opponents') {
@@ -421,7 +510,14 @@ export function attack(params: AttackParams): Log {
         target.fainted = true
         log.add(`${target.species} fainted!`)
       }
-  
+      if (getCondition(caster, 'SwitchOut')) {
+        // If 'SwitchOut' condition then replace player
+        log.push(switchOutPokemon(field, moveInput.prefix, moveInput.caster, moveInput.casters))
+      }
+      if (getCondition(target, 'SwitchOut')) {
+        // If 'SwitchOut' condition then replace player
+        log.push(switchOutPokemon(field, moveInput.targetPrefix, moveInput.target, moveInput.targets))
+      }
       // TODO: Will this be a problem for certain ally moves?
       if (targetAbility) {
         log.push(targetAbility.onMoveHit?.(caster, target, move))
@@ -508,7 +604,10 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
   log.target = targets[0]
   if (caster.currentHp <= 0) {
     // Fainted Pokémon cannot attack!
-    console.log('Fainted Pokémon cannot attack')
+    return log
+  }
+  if (!getCondition(caster, 'OnField')) {
+    // Pokémon can only use attacks if in battle!
     return log
   }
   const validTargets = targets.filter(target => target.currentHp > 0)
@@ -782,17 +881,29 @@ export interface SpeedAlignedAction {
   label: 'Your' | 'Opposing'
 }
 
+interface TurnParameters {
+  players: Pokemon[]
+  opponents: Pokemon[]
+  field: Field
+  turnCount: number
+  options?: BattleOptions
+  rules?: Rules
+}
+
 // The first element in each array will be the primary battler
-export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): TurnLog {
+export function turn(p: TurnParameters): TurnLog {
+  const {players, opponents, field, turnCount, options} = p
+  // Turn starts
   const log = new TurnLog()
 
-  // Turn starts
+  // Only include those in battle
   const battlers = [...players, ...opponents]
   battlers.sort(bySpeed)
   const speedAlignedActions: SpeedAlignedAction[] = []
 
   // Perform move selection first
   battlers.forEach(caster => {
+    if (!getCondition(caster, 'OnField')) return // Not in-battle!
     // Increment turns active
     if (caster.status) {
       caster.status.turnsActive++
@@ -938,12 +1049,12 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     }
     if (caster.status && caster.currentHp > 0) {
       // log.add(`[D] ${caster.species} has ${caster.status?.name}`)
-      log.push(caster.status.onTurnEnd?.(caster, caster.status))
+      log.push(caster.status.onTurnEnd?.(caster, caster.status, field))
     }
     console.log(caster.species, caster.conditions)
     if (caster.conditions && caster.currentHp > 0) {
       caster.conditions.forEach(condition => {
-        log.push(condition.onTurnEnd?.(caster, condition))
+        log.push(condition.onTurnEnd?.(caster, condition, field))
       })
     }
     // if (caster.ability) {
@@ -1032,6 +1143,7 @@ const MATCH_MAX_LENGTH = 30
 export function execute(
   players: Pokemon[], opponents: Pokemon[],
   options: BattleOptions, location: Location,
+  rules: Rules,
 ): ExecuteLog {
   const log = new ExecuteLog()
   if (options?.startMsg) {
@@ -1128,7 +1240,7 @@ export function execute(
   log.add!('==========')
 
   while (continueMatch && turnCount < MATCH_MAX_LENGTH) {
-    const turnLog = turn(players, opponents, field, turnCount, options)
+    const turnLog = turn({ players, opponents, field, turnCount, options, rules })
     log.push!(turnLog)
     log.add!('==========')
     console.log('Turn results', players, 'v', opponents)
@@ -1156,7 +1268,11 @@ export function execute(
         if (pokemon.currentHp <= 0 && !pokemon.fainted) {
           pokemon.fainted = true
         }
-        if (pokemon.fainted) opponentFaint++
+        if (pokemon.fainted) {
+          // Switch out opponent Pkmn for next one
+          log.push(switchOutPokemon(field, 'Opposing', pokemon, opponents))
+          opponentFaint++
+        }
       })
       if (opponentFaint >= opponents.length) {
         continueMatch = false
@@ -1170,7 +1286,11 @@ export function execute(
         if (pokemon.currentHp <= 0 && !pokemon.fainted) {
           pokemon.fainted = true
         }
-        if (pokemon.fainted) playerFaint++
+        if (pokemon.fainted) {
+          // Switch out player Pkmn for next one
+          log.push(switchOutPokemon(field, 'Your', pokemon, players))
+          playerFaint++
+        }
       })
       if (playerFaint >= players.length) {
         continueMatch = false
@@ -1262,6 +1382,9 @@ async function matchup(
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
+    if (index < rules.slots) {
+      pkmn.conditions = [{...ConditionMap.OnField}]
+    }
     return pkmn
   })
 
@@ -1294,9 +1417,12 @@ async function matchup(
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
+    if (index < rules.slots) {
+      pkmn.conditions = [{...ConditionMap.OnField}]
+    }
     return pkmn
   })
-  return execute(playerPokemon, opponentPokemon, undefined!, location)
+  return execute(playerPokemon, opponentPokemon, undefined!, location, rules)
 }
 
 interface BattleStadiumDoc {
@@ -1561,7 +1687,6 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     const userTransRef = await transaction.get(userRef)
     const user = userTransRef.data() as Users.Doc
     if (typeof prize === 'string') {
-      const {items} = user
       const netWorth = calculateNetWorth(user)
       // Improve prize output for newer users
       const prizeMultiplier = (() => {
@@ -1572,14 +1697,18 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       // Double the reward with an Amulet Coin
       if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
         if (prize) {
-          awardItem(user, prize as ItemId, 2 * prizeMultiplier)
+          await transaction.update(userTransRef.ref, {
+            [`items.${prize}`]: FieldValue.increment(2 * prizeMultiplier)
+          })
         }
       } else {
         if (prize) {
-          awardItem(user, prize as ItemId, 1 * prizeMultiplier)
+          await transaction.update(userTransRef.ref, {
+            [`items.${prize}`]: FieldValue.increment(prizeMultiplier)
+          })
         }
       }
-      await transaction.update(userTransRef.ref, { battleStadiumRecord, items })
+      await transaction.update(userTransRef.ref, { battleStadiumRecord })
     } else {
       // Prize is undefined, so just updated record
       await transaction.update(userTransRef.ref, { battleStadiumRecord })
@@ -1831,8 +1960,6 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
         const ref = dbx.collection('users').doc(uid)
         const userDoc = await transaction.get<Users.Doc>(ref)
         const user = userDoc.data()
-        awardItem(user, STADIUM_REWARDS.tm)
-        awardItem(user, STADIUM_REWARDS.tr)
         const labels = [
           ITEMS[STADIUM_REWARDS.tm].label,
           ITEMS[STADIUM_REWARDS.tr].label,
@@ -1845,7 +1972,8 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
           icon,
         })
         transaction.update<Users.Doc>(ref, {
-          items: user.items,
+          [`items.${STADIUM_REWARDS.tm}`]: FieldValue.increment(1),
+          [`items.${STADIUM_REWARDS.tr}`]: FieldValue.increment(1),
           notifications: user.notifications,
         })
       }))

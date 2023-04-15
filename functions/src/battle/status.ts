@@ -3,6 +3,7 @@ import { Status, logDamage, logHeal, Log, Pokemon } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 import { MoveId, SupportMoves } from "../../../shared/src/type-move-meta"
+import { typeMatchup } from './matchup'
 
 const nop = () => { return new Log()}
 
@@ -513,6 +514,42 @@ const RaidProtect = assert<Status>({
           log.add(`${target.species} lost its shield. Its defenses dropped.`)
         }
       }
+    }
+    return log
+  },
+  onTurnEnd: (caster, _, field) => {
+    // Give a reason for entry hazards to still matter in the course of a raid.
+    // This can be stacked to do a non-trivial amount of chip damage.
+    const raidField = field.sides.Opposing
+    const isFlying = caster.type1 === 'Flying' || caster.type2 === 'Flying'
+    const log = new Log()
+    if (raidField.spikes && !isFlying) {
+      log.add(`The gigantic raid boss stepped on spikes`)
+      log.push(logDamage(caster, raidField.spikes * 10, true))
+    }
+    if (raidField.stickyWeb && !isFlying) {
+      log.add(`The gigantic raid boss stepped on sticky webbing`)
+      log.push(logDamage(caster, 5, true))
+    }
+    if (raidField.toxicSpikes && caster.type1 !== 'Poison' && caster.type2 !== 'Poison' && !isFlying) {
+      log.add(`The gigantic raid boss stepped on poison spikes`)
+      log.push(logDamage(caster, raidField.toxicSpikes * 30, true))
+    }
+    if (raidField.stealthRock) {
+      let srDmg = typeMatchup.Rock[caster.type1]
+      if (caster.type2) {
+        srDmg *= typeMatchup.Rock[caster.type2]
+      }
+      log.add(`The gigantic raid boss crashed into pointed spikes`)
+      log.push(logDamage(caster, srDmg * 15, true))
+    }
+    if (raidField.sharpSteel) {
+      let srDmg = typeMatchup.Steel[caster.type1]
+      if (caster.type2) {
+        srDmg *= typeMatchup.Steel[caster.type2]
+      }
+      log.add(`The gigantic raid boss crashed into sharp steel`)
+      log.push(logDamage(caster, srDmg * 15, true))
     }
     return log
   }
@@ -1035,7 +1072,17 @@ const Octolocked = assert<Status>({
   },
 })
 
-// Applied to many moves as a specific marker
+// Applied to Pokémon to represent their on-field status as a specific marker
+const OnField = assert<Status>({
+  name: 'OnField', turnsActive: 0,
+})
+
+// A Pokémon with this condition will be replaced with the next healthy Pokémon
+const SwitchOut = assert<Status>({
+  name: 'SwitchOut', turnsActive: 0,
+})
+
+// Marked when a Pokémon cannot leave the field
 const TrappedInBattle = assert<Status>({
   name: 'TrappedInBattle', turnsActive: 0,
 })
@@ -1394,6 +1441,8 @@ export const ConditionMap = {
     },
   }),
   ShellTrapped,
+  OnField,
+  SwitchOut,
   TrappedInBattle,
   Raging,
   MaxGuard,

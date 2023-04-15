@@ -37,6 +37,10 @@ export interface Rules {
    */
   zmoves: boolean
   /**
+   * Whether Dynamax can be used in this format. Requires Dynamax Band.
+   */
+  dynamax?: boolean
+  /**
    * Max number of allowed wins, or 0 for no limit.
    */
   maxWins: number
@@ -132,7 +136,7 @@ const TraditionalPrizeList: PrizeList = [{
     ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS,
     ...Prizes.CRAFTING_MATERIALS, ...Prizes.APRICORNS,
     ...Prizes.MEGA_STONES, ...Prizes.FOSSILS,
-    ...Prizes.INCENSE, ...Prizes.RAIDS_3, ...Prizes.TREASURE_RELIC]
+    ...Prizes.INCENSE, ...Prizes.RAIDS_3, ...Prizes.TREASURE_RELIC,]
 }]
 
 const RedCupPrizeList: PrizeList = [{
@@ -527,6 +531,30 @@ const UltraCup: BattleTier = {
     maxWins: 0,
   },
   prizes: UltraCupPrizeList,
+}
+
+const GalarCup: BattleTier = {
+  label: 'Galarian Cup',
+  icon: 'battle-ultra.svg', // FIXME
+  rules: {
+    fieldSize: 2,
+    slots: 4,
+    mega: false, zmoves: false, dynamax: true,
+    maxWins: 0,
+  },
+  prizes: UltraCupPrizeList, // FIXME
+}
+
+const GalarDlcCup: BattleTier = {
+  label: 'Crown Cup',
+  icon: 'battle-ultra.svg', // FIXME
+  rules: {
+    fieldSize: 2,
+    slots: 4,
+    mega: false, zmoves: false, dynamax: true,
+    maxWins: 0,
+  },
+  prizes: UltraCupPrizeList, // FIXME
 }
 
 const ArceusCup: BattleTier = {

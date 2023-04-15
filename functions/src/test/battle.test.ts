@@ -9,7 +9,7 @@ admin.initializeApp({
 });
 
 import test from 'ava'
-import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority, moveSelection } from '../battle-frontier-2'
+import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority, moveSelection, BattleOptions, ExecuteLog, execute } from '../battle-frontier-2'
 import { Movepool, BUFF_STAT, getCondition } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
@@ -17,6 +17,8 @@ import { Pokemon, Field, MoveInput } from '../battle/types'
 import { Weathers } from '../battle/weather';
 import { ConditionMap } from '../battle/status';
 import { Badge } from '../../../shared/src/badge3';
+import { Globe } from '../../../shared/src/locations-list';
+import { Rules } from '../../../shared/src/battle-tiers';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
@@ -43,6 +45,7 @@ const MAGIKARP: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const GOLEM: Pokemon = {
@@ -71,6 +74,7 @@ const GOLEM: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const ELECTRODE: Pokemon = {
@@ -98,6 +102,7 @@ const ELECTRODE: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const CUBONE: Pokemon = {
@@ -125,6 +130,7 @@ const CUBONE: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const TYRANITAR: Pokemon = {
@@ -152,6 +158,7 @@ const TYRANITAR: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 
@@ -180,6 +187,7 @@ const TYRANITAR_V1: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const DRAGONITE: Pokemon = {
@@ -207,6 +215,7 @@ const DRAGONITE: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 
@@ -235,6 +244,7 @@ const K_RAICHU: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const A_RAICHU_V1: Pokemon = {
@@ -262,6 +272,7 @@ const A_RAICHU_V1: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const A_RAICHU_V4: Pokemon = {
@@ -289,6 +300,7 @@ const A_RAICHU_V4: Pokemon = {
     accuracy: 0, evasiveness: 0, criticalHit: 0,
   },
   weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
 }
 
 const FIELD_BAY: Field = {
@@ -343,6 +355,19 @@ const FIELD_BAY: Field = {
       toxicSpikes: 0,
     },
   },
+}
+
+const battleOptions: BattleOptions = {
+  pctLogs: [],
+}
+
+const battleRules: Rules = {
+  fieldSize: 2,
+  maxWins: 0,
+  slots: 1,
+  mega: false,
+  zmoves: false,
+  dynamax: false,
 }
 
 test('Critical Hits', t => {
@@ -539,11 +564,12 @@ test('Test attack flow - Move effect', t => {
   t.is(pkmn[1].species, 'Cubone')
   const stringShot = {...Movepool['String Shot']}
  
-  attack({
+  const log = attack({
     caster: cubone, casters: [cubone],
     target: electrode, targets: [electrode],
     move: stringShot, field: FIELD_BAY, prefix: 'Your',
   })
+  t.log(log)
   t.is(electrode.statBuffs.speed, -1, 'Electrode did not half speed')
   t.is(electrode.currentHp, electrode.totalHp, 'Electrode took damage from a non-damaging move')
   pkmn.sort(bySpeed)
@@ -671,7 +697,7 @@ test('Protection', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
 
-  magikarp.conditions = [{...ConditionMap.Protect}]
+  magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.Protect}]
   const log = attack({
     caster: golem, casters: [golem],
     target: magikarp, targets: [magikarp],
@@ -686,7 +712,7 @@ test('Protect works against status moves', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
 
-  magikarp.conditions = [{...ConditionMap.Protect}]
+  magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.Protect}]
   const log = attack({
     caster: golem, casters: [golem],
     target: magikarp, targets: [magikarp],
@@ -701,7 +727,7 @@ test('King Shield does not work against status moves', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
 
-  magikarp.conditions = [{...ConditionMap.ProtectKing}]
+  magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.ProtectKing}]
   const log = attack({
     caster: golem, casters: [golem],
     target: magikarp, targets: [magikarp],
@@ -716,12 +742,17 @@ test('Technical Record replacement', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movepool = [Movepool.Agility] // Force replace
-  magikarp.conditions = [{...ConditionMap.Encore}]
+  magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.Encore}]
   magikarp.totalHp = 10000 // Guarantee Magikarp doesn't faint
   magikarp.currentHp = 10000
   const golem = {...GOLEM}
 
-  const log = turn([magikarp], [golem], FIELD_BAY, 0)
+  const log = turn({
+    field: FIELD_BAY,
+    players: [magikarp],
+    opponents: [golem],
+    turnCount: 0,
+  })
   t.log(log)
   t.true(log.msg.includes('Your Magikarp used Agility'))
   // Verify that the move returns at the end of the turn
@@ -735,11 +766,16 @@ test('Technical Record plucked', t => {
   magikarp.heldItemKey = 'tr-Agility'
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movepool = [{...Movepool.Agility}] // Force replace
-  magikarp.conditions = [{...ConditionMap.Encore}]
+  magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.Encore}]
   const golem = {...GOLEM}
   golem.movepool = [{...Movepool.Pluck}]
 
-  const log = turn([magikarp], [golem], FIELD_BAY, 0)
+  const log = turn({
+    field: FIELD_BAY,
+    players: [magikarp],
+    opponents: [golem],
+    turnCount: 0,
+  })
   console.log(log.msg)
   t.true(log.msg.includes('Your Magikarp used Agility'))
   t.true(log.msg.includes(`Golem plucked the Magikarp's TR-025 Agility!`), log.msg.join('|'))
@@ -1114,7 +1150,7 @@ test('Substitute - Sound', t => {
   // Verify substitute works as expected
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  golem.conditions = [ConditionMap['Substituting']]
+  golem.conditions = [ConditionMap.OnField, ConditionMap['Substituting']]
   const move = {...Movepool['Snarl']}
   move.accuracy = Infinity
 
@@ -1147,7 +1183,7 @@ test('Item - Air Balloon', t => {
   golem.heldItem = Inventory.airballoon
   golem.heldItemConsumed = false
   golem.heldItemTotallyConsumed = false
-  golem.conditions = [ConditionMap['Float']]
+  golem.conditions = [ConditionMap.OnField, ConditionMap['Float']]
 
   const move = {...Movepool['Earthquake']}
   move.accuracy = Infinity
@@ -1176,7 +1212,7 @@ test('Item - EQ hits everyone but floaters', t => {
   const magikarp = {...MAGIKARP}
 
   const golem = {...GOLEM}
-  golem.conditions = [ConditionMap['Float']]
+  golem.conditions = [ConditionMap.OnField, ConditionMap['Float']]
 
   const move = {...Movepool['Earthquake']}
   move.accuracy = Infinity
@@ -1194,7 +1230,7 @@ test('Status - ProtectWide', t => {
   const magikarp = {...MAGIKARP}
 
   const golem = {...GOLEM}
-  golem.conditions = [ConditionMap['ProtectWide']]
+  golem.conditions = [ConditionMap.OnField, ConditionMap['ProtectWide']]
 
   const move = {...Movepool['Earthquake']}
   move.accuracy = Infinity
@@ -1222,7 +1258,7 @@ test('Status - Sleuthed and EyedUp', t => {
 
   const golem = {...GOLEM}
   golem.type1 = 'Ghost'
-  golem.conditions = [ConditionMap['Sleuthed']]
+  golem.conditions = [ConditionMap.OnField, ConditionMap['Sleuthed']]
   golem.totalHp = 100
   golem.currentHp = 100
 
@@ -1284,10 +1320,12 @@ test('Snowball', t => {
   const dragonite = {...DRAGONITE}
   dragonite.heldItemKey = 'snowball'
   dragonite.heldItem = Inventory.snowball
+  const iceFang = {...Movepool['Ice Fang']}
+  iceFang.accuracy = Infinity
   const log = attack({
     caster: tyranitar, casters: [tyranitar],
     target: dragonite, targets: [dragonite],
-    move: Movepool['Ice Fang'], field: FIELD_BAY, prefix: 'Your',
+    move: iceFang, field: FIELD_BAY, prefix: 'Your',
   })
   log.msg.includes('The snowball liked the ice')
   t.is(1, dragonite.statBuffs.attack, `Dragonite should be at +1: ${log.msg.join('|')}`)
@@ -1680,4 +1718,87 @@ test('Defog then Weather Ball', t => {
   }))
   t.log(log)
   t.pass('Did not crash')
+})
+
+test('Slots: After KO, get next Pokemon', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const tyranitar = {...TYRANITAR}
+  const magikarp = {...MAGIKARP}
+
+  // 1 slot each - No TTar
+  tyranitar.conditions = []
+  t.falsy(getCondition(tyranitar, 'OnField'))
+  magikarp.speed = aRaichu1.speed + 1 // Goes first
+  const fissure = {...Movepool['Fissure']}
+  fissure.accuracy = Infinity
+  magikarp.movepool = [fissure]
+  const location = Globe['US-MTV']
+  // lol, get rekt
+  const log = execute(
+    [aRaichu1, tyranitar], [magikarp],
+    battleOptions, location, battleRules
+  )
+  t.log(log)
+  t.is(log.msg[8], 'You did well, Raichu. You deserve a long rest.')
+  t.true(log.msg[9].includes('Tyranitar!'))
+  t.true(log.msg.includes('All your Pokémon fainted!'))
+})
+
+test('Slots: Entry hazards on switch out', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const tyranitar = {...TYRANITAR}
+  const magikarp = {...MAGIKARP}
+
+  // 1 slot each - No TTar
+  tyranitar.conditions = []
+  t.falsy(getCondition(tyranitar, 'OnField'))
+  aRaichu1.speed = 2
+  magikarp.speed = 1 // Goes second
+  const fissure = {...Movepool['Fissure']}
+  fissure.accuracy = Infinity
+  magikarp.movepool = [fissure, Movepool['Spikes']]
+  aRaichu1.movepool = [Movepool.Splash]
+  const location = Globe['US-MTV']
+  // should set spikes, then fissure, then ttar gets hurt
+  const log = execute(
+    [aRaichu1, tyranitar], [magikarp],
+    battleOptions, location, battleRules
+  )
+  t.log(log)
+  t.is(1, log.field.sides.Your.spikes)
+  t.is(log.msg[2], 'Spikes scattered on the field.')
+  t.true(log.msg[12].includes('Tyranitar!'))
+  t.is(log.msg[13], "A trap of sharp spikes dug into the Tyranitar's feet.")
+  t.is(log.msg[14], "Tyranitar: 100 -> 87")
+  t.true(log.msg.includes('All your Pokémon fainted!'))
+})
+
+test('Slots: Switch-out moves work unless trapped', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const tyranitar = {...TYRANITAR}
+  const magikarp = {...MAGIKARP}
+
+  // 1 slot each - No TTar
+  aRaichu1.conditions = [ConditionMap.OnField]
+  tyranitar.conditions = [ConditionMap.TrappedInBattle] // Doesn't apply until in-battle
+  t.falsy(getCondition(tyranitar, 'OnField'))
+  aRaichu1.speed = 2
+  magikarp.speed = 1 // Goes second
+  magikarp.movepool = [Movepool.Splash]
+  aRaichu1.movepool = [Movepool['Parting Shot']]
+  const voltSwitch = {...Movepool['Volt Switch']}
+  voltSwitch.power = 0.1 // To prevent quick faints
+  tyranitar.movepool = [voltSwitch]
+  const location = Globe['US-MTV']
+  // should set spikes, then fissure, then ttar gets hurt
+  const log = execute(
+    [aRaichu1, tyranitar], [magikarp],
+    battleOptions, location, battleRules
+  )
+  t.log(log)
+  t.is(log.msg[6], "Magikarp's spAttack fell")
+  t.is(log.msg[7], 'Raichu is getting out of Dodge!')
+  t.is(log.msg[8], 'Thanks, Raichu.')
+  t.true(log.msg[9].includes('Tyranitar!'))
+  t.false(log.msg.includes('needs a recharge'), 'Tyranitar should not leave')
 })

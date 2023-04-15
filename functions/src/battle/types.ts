@@ -275,7 +275,7 @@ export interface Status {
   /**
    * Logic to run at the end of each turn.
    */
-  onTurnEnd?:    (battler: Pokemon, status: Status) => Log
+  onTurnEnd?:    (battler: Pokemon, status: Status, field: Field) => Log
 }
 
 /**

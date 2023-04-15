@@ -732,7 +732,10 @@ export const Movepool: Movepool = {
     type: 'Steel',
     flavor: 'The target becomes tangled by the chain of an anchor.',
     aoe: 'Self',
-    onAfterMove: noop, // Can't flee, but there is no fleeing
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
   },
   'Ancient Power': {
     name: 'Ancient Power',
@@ -1366,6 +1369,17 @@ export const Movepool: Movepool = {
       return new Log()
     },
     onAfterMove: (inp) => Freeze(inp, 0.1),
+  },
+  'Block': {
+    name: 'Block', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Single Opponent',
+    flavor: 'The target tries to flee but the user blocks them with wide arms to trap them.',
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
   },
   'Blue Flare': {
     name: 'Blue Flare', type: 'Fire',
@@ -2418,10 +2432,20 @@ export const Movepool: Movepool = {
       field.sides[prefix].lightscreen = 0
       field.sides[prefix].reflect = 0
       field.sides[prefix].mist = 0
+      field.sides[prefix].spikes = 0
+      field.sides[prefix].toxicSpikes = 0
+      field.sides[prefix].stealthRock = false
+      field.sides[prefix].sharpSteel = false
+      field.sides[prefix].stickyWeb = false
 
       field.sides[targetPrefix].lightscreen = 0
       field.sides[targetPrefix].reflect = 0
       field.sides[targetPrefix].mist = 0
+      field.sides[targetPrefix].spikes = 0
+      field.sides[targetPrefix].toxicSpikes = 0
+      field.sides[targetPrefix].stealthRock = false
+      field.sides[targetPrefix].sharpSteel = false
+      field.sides[targetPrefix].stickyWeb = false
 
       field.terrain = undefined
 
@@ -3263,6 +3287,17 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  'Fairy Lock': {
+    name: 'Fairy Lock', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Everyone',
+    flavor: 'The user employs key-onic power to lock all Pokémon in the field.',
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
+  },
   'Fairy Wind': {
     name: 'Fairy Wind',
     accuracy: 1,
@@ -3694,6 +3729,20 @@ export const Movepool: Movepool = {
     flavor: 'The user releases a beam of consolidated flower power. Its special attack subsequently drops.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', -2)
+  },
+  'Flip Turn': {
+    name: 'Flip Turn', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 0.8,
+    flavor: 'The user charges forward and then says "eau revoir".',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      if (getCondition(inp.caster, 'TrappedInBattle')) {
+        return new Log()
+      }
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+        `${inp.caster.species} says "eau revoir"!`)
+    },
   },
   'Floral Healing': {
     name: 'Floral Healing', type: 'Fairy', aoe: 'Single Ally', recovery: true,
@@ -5153,6 +5202,7 @@ export const Movepool: Movepool = {
       const log = new Log()
       log.add(`${caster.species} dug roots into the earth`)
       APPLY_TEMP_STATUS(caster, ConditionMap.Ingrained)
+      APPLY_TEMP_STATUS(caster, ConditionMap.TrappedInBattle)
       return log
     }
   },
@@ -5811,6 +5861,17 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       return APPLY_TEMP_STATUS(caster, ConditionMap.MatUp,
         `${caster.species} threw up a protective layer.`)
+    }
+  },
+  'Mean Look': {
+    name: 'Mean Look', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Single Opponent',
+    flavor: 'The target gets the feeling it is being watched. It can run but it cannot hide.',
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
     }
   },
   'Meditate': {
@@ -6844,6 +6905,29 @@ export const Movepool: Movepool = {
       log.add(`${target.species} had its energy drained`)
       return log
     }
+  },
+  'Parting Shot': {
+    name: 'Parting Shot', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: 'The user curses the opponent and then leaves before things get serious.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({caster, move}) => {
+      move.type = 'Status'
+      if (getCondition(caster, 'TrappedInBattle')) {
+        move.failed = true
+        return new Log().add('But it failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(BUFF_STAT(inp.target, inp, 'attack', -1))
+      log.push(BUFF_STAT(inp.target, inp, 'spAttack', -1))
+      log.push(APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+        `${inp.caster.species} is getting out of Dodge!`))
+      return log
+    },
   },
   Payback: {
     name: 'Payback', type: 'Dark',
@@ -7972,6 +8056,25 @@ export const Movepool: Movepool = {
       }
       return new Log()
     }
+  },
+  'Roar': {
+    name: 'Roar', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: 'The user shouts so loudly that the opponent is scared away.',
+    aoe: 'Single Opponent', priority: -6,
+    onBeforeMove: ({target, move}) => {
+      move.type = 'Status'
+      if (getCondition(target, 'TrappedInBattle')) {
+        move.failed = true
+        return new Log().add('But it failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['SwitchOut']},
+        `${inp.target.species} is scared away!`)
+    },
   },
   'Roar of Time': {
     name: 'Roar of Time', type: 'Dragon',
@@ -9173,6 +9276,17 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Spider Web': {
+    name: 'Spider Web', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity, aoe: 'Single Opponent',
+    flavor: 'The target gets covered in sticky silk that leaves them unable to flee.',
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
+  },
   'Spike Cannon': {
     name: 'Spike Cannon',
     accuracy: 1,
@@ -9184,6 +9298,25 @@ export const Movepool: Movepool = {
     flavor: 'The user quickly fires darts from the spikes on its body.',
     aoe: 'Single Opponent',
     onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
+  },
+  Spikes: {
+    name: 'Spikes', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The user lays a layer of spikes on the opposing side of the field.',
+    onBeforeMove: ({move, field, targetPrefix}) => {
+      if (field.sides[targetPrefix].spikes >= 3) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      move.type = 'Status'
+      return new Log()
+    },
+    onAfterMoveOnce: ({field, targetPrefix}) => {
+      field.sides[targetPrefix].spikes++
+      return new Log().add(`Spikes scattered on the field.`)
+    }
   },
   'Spiky Shield': {
     name: 'Spiky Shield', type: 'Grass',
@@ -9213,7 +9346,10 @@ export const Movepool: Movepool = {
     type: 'Ghost',
     flavor: 'The user draws back an arrow with a ghastly spirit. The target is then hit and trapped in its place.',
     aoe: 'Single Opponent',
-    // Can't actually trap
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
   },
   Splash: {
     name: 'Splash',
@@ -9265,6 +9401,25 @@ export const Movepool: Movepool = {
     flavor: 'The user unleashes a fierce wind with emotional love and hate. The target attack drops after.',
     onAfterMove: (inp) => {
       return BUFF_STAT(inp.target, inp, 'attack', -1)
+    }
+  },
+  'Stealth Rock': {
+    name: 'Stealth Rock', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The user fires out sharp rocks onto the opposing side of the field.',
+    onBeforeMove: ({move, field, targetPrefix}) => {
+      if (field.sides[targetPrefix].stealthRock) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      move.type = 'Status'
+      return new Log()
+    },
+    onAfterMove: ({field, targetPrefix}) => {
+      field.sides[targetPrefix].stealthRock = true
+      return new Log().add('Pointed rocks landed on the field')
     }
   },
   'Steam Eruption': {
@@ -9328,6 +9483,25 @@ export const Movepool: Movepool = {
     flavor: 'The user flies past the target with reinforced wings.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => DefBuff(inp.caster, inp, 0.1)
+  },
+  'Sticky Web': {
+    name: 'Sticky Web', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    aoe: 'Single OpponentSelf',
+    flavor: 'The user shoots out a sticky webbing across the opposing side of the field.',
+    onBeforeMove: ({move, field, targetPrefix}) => {
+      if (field.sides[targetPrefix].stickyWeb) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      move.type = 'Status'
+      return new Log()
+    },
+    onAfterMove: ({field, targetPrefix}) => {
+      field.sides[targetPrefix].stickyWeb = true
+      return new Log().add('Long lines of webbing landed on the field')
+    }
   },
   Stomp: {
     name: 'Stomp',
@@ -9941,6 +10115,25 @@ export const Movepool: Movepool = {
       return APPLY_TEMP_STATUS(target, ConditionMap.FloatUnintentional, `${target.species} started floating`)
     }
   },
+  'Teleport': {
+    name: 'Teleport', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: "The user focuses their telekinetic energy and returns to its trainer's PokéBall.",
+    aoe: 'Self', priority: -6,
+    onBeforeMove: ({caster, move}) => {
+      move.type = 'Status'
+      if (getCondition(caster, 'TrappedInBattle')) {
+        move.failed = true
+        return new Log().add('But it failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+        `${inp.caster.species} noped out of there!`)
+    },
+  },
   'Terrain Pulse': {
     name: 'Terrain Pulse',
     accuracy: 1,
@@ -9990,9 +10183,12 @@ export const Movepool: Movepool = {
     name: 'Thousand Waves', type: 'Ground',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, power: 1.1, criticalHit: 1,
-    flavor: 'Seismic activity around the targets cause damage.',
+    flavor: 'Seismic activity around the targets cause damage. Pokémon caught in the shaking cannot flee.',
     aoe: 'Nearby Opponents',
-    // Pokemon cannot flee so the secondary effect is moot.
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
   },
   Thrash: {
     // Clone of Petal Dance
@@ -10198,6 +10394,25 @@ export const Movepool: Movepool = {
       }
       return log
     },
+  },
+  'Toxic Spikes': {
+    name: 'Toxic Spikes', type: 'Poison',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The user lays a layer of acidic spikes on the opposing side of the field.',
+    onBeforeMove: ({move, field, targetPrefix}) => {
+      if (field.sides[targetPrefix].toxicSpikes >= 2) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      move.type = 'Status'
+      return new Log()
+    },
+    onAfterMove: ({field, targetPrefix}) => {
+      field.sides[targetPrefix].toxicSpikes++
+      return new Log().add('Toxic spikes scattered on the field')
+    }
   },
   'Toxic Thread': {
     name: 'Toxic Thread',
@@ -10469,6 +10684,20 @@ export const Movepool: Movepool = {
       return msg
     }
   },
+  'U-Turn': {
+    name: 'U-Turn', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 0.9,
+    flavor: 'The user spins forward and then buzzes off.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      if (getCondition(inp.caster, 'TrappedInBattle')) {
+        return new Log()
+      }
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+        `${inp.caster.species} is buzzing off!`)
+    },
+  },
   'Vacuum Wave': {
     name: 'Vacuum Wave',
     accuracy: 1,
@@ -10555,6 +10784,20 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent', contact: true,
     power: 0.9, accuracy: Infinity, criticalHit: 1, priority: -1,
     flavor: 'The user attacks last, but never misses.',
+  },
+  'Volt Switch': {
+    name: 'Volt Switch', type: 'Electric',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    accuracy: 1, criticalHit: 1, power: 0.9,
+    flavor: 'The user thrusts voltage forward and then grounds out.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      if (getCondition(inp.caster, 'TrappedInBattle')) {
+        return new Log()
+      }
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+        `${inp.caster.species} needs a recharge!`)
+    },
   },
   'Volt Tackle': {
     name: 'Volt Tackle',
@@ -10762,6 +11005,25 @@ export const Movepool: Movepool = {
       }
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped in a watery vortex!`)
+    },
+  },
+  'Whirlwind': {
+    name: 'Whirlwind', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: 'The user blows so much wind out that the opponent is blown away.',
+    aoe: 'Single Opponent', priority: -6,
+    onBeforeMove: ({target, move}) => {
+      move.type = 'Status'
+      if (getCondition(target, 'TrappedInBattle')) {
+        move.failed = true
+        return new Log().add('But it failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['SwitchOut']},
+        `${inp.target.species} is blown away!`)
     },
   },
   'Wicked Blow': {

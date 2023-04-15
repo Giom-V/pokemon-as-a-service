@@ -15,12 +15,10 @@ export interface WeatherEvent {
   onTurnEnd?:      (battlers: Pokemon[]) => Log
 }
 
-type WeathersMapType = {[weather in WeatherType]: WeatherEvent}
-
 const RAID_DMG = 64
 const STD_DMG = 16
 
-export const Weathers: WeathersMapType = {
+export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
   Cloudy: {
     name: 'Cloudy',
     turnsActive: 0,
@@ -189,5 +187,23 @@ export const Weathers: WeathersMapType = {
       }
       return new Log()
     }
+  },
+  // Gen 9 Snow mechanics
+  Snowscape: {
+    name: 'Snowscape',
+    turnsActive: 0,
+    weatherBall: 'Ice',
+    onActivation: () => {
+      return new Log().add('Snow lightly drifts from the sky.')
+    },
+    onCasterMove: (_, target, move) => {
+      if (target.type1 === 'Ice' || target.type2 === 'Ice') {
+        // Boost Def by lowering the power of a move
+        if (move.defenseKey === 'defense') {
+          move.power /= 1.5
+        }
+      }
+      return new Log()
+    },
   },
 }
