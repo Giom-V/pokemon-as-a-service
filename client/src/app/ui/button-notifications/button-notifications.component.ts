@@ -4,6 +4,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Notification, F } from '../../../../../shared/src/server-types';
 
+declare var navigator: any;
+
 @Component({
   selector: 'button-notifications',
   templateUrl: './button-notifications.component.html',
@@ -42,19 +44,11 @@ export class ButtonNotificationsComponent implements OnInit {
       if (this.ackedNotificationCount > this.notifications.length) {
         this.ackedNotificationCount = this.notifications.length
       }
-      // Disable sending notifications in this manner
-      // Use FCMs instead.
-      // if (this.newNotifications) {
-      //   const lastNotif = user.notifications[user.notifications.length - 1]
-      //   const n = new Notification(lastNotif.msg, {
-      //     timestamp: lastNotif.timestamp,
-      //     icon: this.notificationIcon[lastNotif.cat],
-      //     tag: lastNotif.cat,
-      //   })
-      //   n.onclick = () => {
-      //     window.location.href = lastNotif.link
-      //   }
-      // }
+      // See https://www.w3.org/TR/badging/
+      if ('setAppBadge' in navigator) {
+        // Async process
+        (navigator.setAppBadge as Function)(this.notifications.length)
+      }
     })
   }
 

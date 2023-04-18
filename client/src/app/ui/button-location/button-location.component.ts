@@ -20,6 +20,7 @@ import { pkmn } from '../../../../../shared/src/sprites';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokearthComponent } from '../pokearth/pokearth.component';
 import { EngagementService } from '../../engagement.service';
+import { CATCH_CHARM_XY } from '../../../../../shared/src/legendary-quests';
 
 declare var window: any
 
@@ -149,12 +150,17 @@ export class ButtonLocationComponent implements OnInit {
 
   get hasGoggles() {
     if (!this.user) return false
-    return this.user.items.gogoggles > 0 || this.user.ldap === 'fleker'
+    return this.user.items.gogoggles > 0
+  }
+
+  get hasXyCharm() {
+    if (!this.user) return false
+    return this.user.hiddenItemsFound.includes(CATCH_CHARM_XY)
   }
 
   get hasTownMap() {
     if (!this.user) return false
-    return this.user.items.townmap > 0 || this.user.ldap === 'fleker'
+    return this.user.items.townmap > 0
   }
 
   get locationRegion() {
