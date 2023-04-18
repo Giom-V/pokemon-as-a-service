@@ -341,7 +341,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
  * @param otherBadge Pokemon being traded with this one, used for Shelmet/Karrablast.
  * @returns An object including an ItemEntry
  */
- export const swapNoCheck = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: PokemonId, item: ItemId | null, otherBadge: PokemonId | null) => {
+export const swapNoCheck = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: PokemonId, item: ItemId | null, otherBadge: PokemonId | null) => {
   let html = ''
   let itemEntry: any = undefined
 

@@ -5,16 +5,85 @@ import { ItemId } from "../../shared/src/items-list"
 import { WeatherType, LocationId } from "../../shared/src/locations-list"
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Tier } from "../../shared/src/battle-tiers"
-import { TPokemon } from "../../shared/src/badge-inflate";
-import { BerryPlot } from "../../shared/src/farming";
 import { Notification, NotificationValue } from "../../shared/src/server-types";
+import * as Server from "../../shared/src/server-types";
+import {FieldValue} from '@google-cloud/firestore'
 
-export type UserItems = {[key in ItemId]?: number}
+export function updateableUser(user: Users.Doc) {
+  return user as Users.DbDoc // Naive type transfer
+}
+
+export type BerryPlot = Server.BerryPlot
 
 export namespace Users {
   export type Items = {[item in ItemId]?: number}
 
-  export interface Doc {
+  export type Doc = Server.Users.Doc
+  export type Egg = Server.Users.Egg
+
+  // A version of Users.Doc which includes FieldValues
+  export type DbDocx = Server.Users.Doc & {
+    /**
+     * Map of Pokemon the user has available and how many of them.
+     */
+    pokemon: Partial<Record<PokemonId, number|FieldValue>>
+    /**
+     * Map of obtained items and their count.
+     */
+    items: Partial<Record<ItemId, number|FieldValue>>,
+    /**
+     * Array of active hidden items the user has fonud.
+     */
+    hiddenItemsFound: string[] | FieldValue
+    /**
+     * Record of current research tasks and their progress.
+     */
+    researchCurrent?: Record<string, number|FieldValue>
+    /**
+     * Count of research tasks completed.
+     */
+    researchCompleted?: number|FieldValue
+    /**
+     * Count of trainers the player has traded with in prviate trades.
+     */
+    trainersTraded?: number|FieldValue
+    /**
+     * Count of trades made in the GTS.
+     */
+    gtsTraded?: number|FieldValue
+    /**
+     * Active notifications for player
+     */
+    notifications?: Notification[]|FieldValue
+    /**
+     * Total number of berries planted.
+     */
+    berryGrown?: number|FieldValue
+    /**
+     * Count of number of times move tutor was used.
+     */
+    moveTutors: number|FieldValue
+    /**
+     * Count of items crafted.
+     */
+    itemsCrafted?: number|FieldValue
+    /**
+     * A 5-item reverse queue to store recent places traveled.
+     * This is used for Souvenirs, so will be updated in the catch function.
+     */
+    lastLocations?: LocationId[]|FieldValue
+    voyagesCompleted?: number|FieldValue
+    evolutionCount?: number|FieldValue
+    restorationCount?: number|FieldValue
+    formChangeCount?: number|FieldValue
+    // Custom moma badges that the user may have, which we need to sync
+    momaBadges?: string[]|FieldValue
+  }
+
+  /**
+   * Users doc but with FieldValues. Used for sets/updates.
+   */
+  export interface DbDoc {
     /**
      * Player battle record X-wins-losses-ties.
      * @deprecated
@@ -26,14 +95,9 @@ export namespace Users {
     battleStadiumRecord: number[]
     // battleStadiumRecord: [0, number, number, number]
     /**
-     * Array of captured Pokemon.
-     * @deprecated Use Pokemon map
-     */
-    currentBadges?: BadgeId[]
-    /**
      * Map of Pokemon the user has available and how many of them.
      */
-    pokemon: TPokemon
+    pokemon: Partial<Record<PokemonId, number>>
     /**
      * Map of obtained items and their count.
      */
@@ -41,7 +105,7 @@ export namespace Users {
     /**
      * Array of eggs currently being handled.
      */
-    eggs: EggDoc[]
+    eggs: Egg[]
     /**
      * Array of active hidden items the user has fonud.
      */
@@ -307,8 +371,8 @@ export namespace Lottery {
 
 export namespace RadioQuiz {
   export interface Doc {
-    correct: number
-    wrong: number
+    correct: number | FieldValue
+    wrong: number | FieldValue
   }
 }
 
@@ -331,75 +395,6 @@ export namespace Swarm {
      */
     users: string[]
   }
-}
-
-/**
- * @deprecated Use `Users.Doc`
- */
-export interface UserDoc {
-  battleBoxRecord?: number[] // Deprecated
-  battleStadiumRecord?: number[]
-  currentBadges: string[]
-  items: UserItems,
-  eggs: EggDoc[]
-  hiddenItemsFound: string[]
-  lastPokeball: Date | number
-  lastRaidDate?: number
-  raidRecord?: number[]
-  lastBattleStadiumDate?: number
-  lastDayCareDate?: number
-  location?: string // For locations
-  ldap: string
-  pokedex?: {
-    kanto: number
-    johto: number
-    hoenn: number
-    sinnoh: number
-    unova: number
-    kalos: number
-    alola: number
-    lost: number
-    galar: number
-  }
-  releasedBadges?: string[] // Deprecated
-  releasedTimes?: number[] // Deprecated
-  settings?: {
-    pokeindex: boolean
-    union: boolean
-    disableRealtime: boolean
-    disableSyncTeams: boolean
-  }
-  // For research
-  researchCurrent?: {[research: string]: number}
-  researchCompleted?: number
-  researchLastClaim?: number // Timestamp
-  // Related to private trades
-  trainersTraded?: number
-  // Notifications - v1
-  notifications?: Notification[]
-  // Berry Farming
-  /**
-   * Total number of berries planted.
-   */
-  berryGrown?: number
-  /**
-   * Total number of plots upgrades owned.
-   */
-  berryPlots?: number
-  /**
-   * Array of active berry plots.
-   */
-  berryPlanted?: BerryPlot[]
-  /**
-   * A counter of strikes this account has accumulated.
-   */
-  strikes?: number
-}
-
-export interface EggDoc {
-  hatch?: number
-  laid?: number
-  species: string
 }
 
 export interface ReleasedDoc {

@@ -1,3 +1,4 @@
+/* eslint-disable no-prototype-builtins */
 import { Users } from "./db-types"
 import { ITEMS, ItemId } from "../../shared/src/items-list"
 import { PokemonId } from "../../shared/src/pokemon/types"
@@ -27,7 +28,6 @@ export const hasItem = (user: Users.Doc, item: ItemId, count = 1) => {
 export const hasPokemon = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => {
   // Normalize to array
   const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
-  // Try mapping first
   let hasPkmn = false
   if (user.pokemon !== undefined) {
     hasPkmn = true
@@ -38,32 +38,6 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => 
       } else {
         hasPkmn = false
       }
-    }
-  }
-  // Try the map but now assume the older badge format :|
-  if (!hasPkmn && user.pokemon !== undefined) {
-    hasPkmn = true
-    const pmap = Object.fromEntries(
-      Object.entries({...user.pokemon})
-        .map(([key, value]) => [new Badge(key).toLegacyString(), value])
-    )
-    for (const p of pkmn) {
-      if (pmap[p] !== undefined && pmap[p] > 0) {
-        pmap[p]--
-      } else {
-        hasPkmn = false
-      }
-    }
-  }
-  if (!hasPkmn && user.currentBadges) {
-    hasPkmn = true // Be optimistic
-    // Check the array next
-    const parr = [...user.currentBadges!]
-    for (const p of pkmn) {
-      const i = parr.indexOf(new Badge(p).toLegacyString())
-      // return
-      if (i === -1) hasPkmn = false
-      parr.splice(i, 1) // Remove from array
     }
   }
   return hasPkmn
@@ -104,15 +78,8 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => 
 }
 
 /**
- * Verifies the user in question has the Pokemon. If there is an array provided,
- * it will check against every single Pokemon without replacement. Throws.
+ * @deprecated use FieldValue.increment where possible
  */
-export const hasPokemonOrThrows = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => {
-  if (!hasPokemon(user, fnPkmn)) {
-    throw new Error(`User does not have ${fnPkmn}.`)
-  }
-}
-
 export const awardItem = (user: Users.Doc, item: ItemId, count = 1) => {
   if (hasItem(user, item)) {
     user.items[item]! += count

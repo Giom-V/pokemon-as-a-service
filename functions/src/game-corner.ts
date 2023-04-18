@@ -387,7 +387,7 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
         const ref = db.collection('radioQuiz').doc(question)
         const doc = await ref.get<RadioQuiz.Doc>()
         if (doc.exists) {
-          await ref.update<RadioQuiz.Doc>({ correct: doc.data().correct + 1 })
+          await ref.update<RadioQuiz.Doc>({ correct: FieldValue.increment(1) })
         } else {
           await ref.set<RadioQuiz.Doc>({ correct: 1, wrong: 0 })
         }
@@ -434,7 +434,7 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
         const ref = db.collection('radioQuiz').doc(question)
         const doc = await ref.get<RadioQuiz.Doc>()
         if (doc.exists) {
-          await ref.update<RadioQuiz.Doc>({ correct: doc.data().correct + 1 })
+          await ref.update<RadioQuiz.Doc>({ correct: FieldValue.increment(1) })
         } else {
           await ref.set<RadioQuiz.Doc>({ correct: 1, wrong: 0 })
         }
@@ -461,7 +461,7 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
       const ref = db.collection('radioQuiz').doc(question)
       const doc = await ref.get<RadioQuiz.Doc>()
       if (doc.exists) {
-        await ref.update<RadioQuiz.Doc>({ wrong: doc.data().wrong + 1 })
+        await ref.update<RadioQuiz.Doc>({ wrong: FieldValue.increment(1) })
       } else {
         await ref.set<RadioQuiz.Doc>({ wrong: 1, correct: 0 })
       }

@@ -669,7 +669,7 @@ export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Re
       }
     }
 
-    t.update<Users.Doc>(userRef, {
+    t.update<Users.DbDoc>(userRef, {
       voyagesCompleted: user.voyagesCompleted,
       [`voyagesActive.${voyage.vid}`]: FieldValue.delete(),
       pokemon: user.pokemon,

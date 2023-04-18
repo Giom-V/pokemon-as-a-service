@@ -1,8 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import {
-  SQUIRTBOTTLE,
-  DEVONSCOPE,
   POKEDOLL,
   MAGNETTRAIN_PASS,
   DITTOS,
@@ -30,7 +28,7 @@ import { getLocation } from './location'
 import { Location } from '../../shared/src/locations-list'
 import { Questions } from '../../shared/src/radio-quiz'
 import { salamander, SalamanderRef, SalamanderSnapshot, SalamanderTxn } from '@fleker/salamander'
-import { DowsingHiddenItem, EggDoc, Users } from './db-types'
+import { DowsingHiddenItem, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { shinyRate } from './game-config'
 import {toRequirements} from './users'
@@ -155,7 +153,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
 const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)
-  let egg = data.egg
+  let egg = data.egg as BadgeId
 
   return await db.runTransaction(async (t) => {
     const user = await t.get<Users.Doc>(userRef)
@@ -167,7 +165,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
       egg = badge.toLegacyString()
     }
   
-    let eggs: EggDoc[] = []
+    let eggs: Users.Egg[] = []
     if (user.data().eggs && Array.isArray(user.data().eggs)) {
       eggs = user.data().eggs
     }
@@ -238,7 +236,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
         }
       }
     } else if (magnetTrainIds()[hiddenItem]) {
-      const cap = captureMagnetTrainPass(questArgs, hiddenItem, items)
+      const cap = captureMagnetTrainPass(questArgs, hiddenItem, items as unknown as Partial<Record<ItemId, number>>)
       if (cap) { return cap }
     } else if (sudowoodoArray().includes(hiddenItem)) {
       const cap = captureSudowoodo(user)
@@ -490,7 +488,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   })
 }
 
-function captureMagnetTrainPass(quest: L.Requirements, hiddenItem: string, items: Users.Items): OptCapt | void {
+function captureMagnetTrainPass(quest: L.Requirements, hiddenItem: string, items: Partial<Record<ItemId, number>>): OptCapt | void {
   const {hiddenItemsFound} = quest
   // Poké Doll/Magnet train pass
   if (!hiddenItemsFound.includes(POKEDOLL)) {
@@ -581,7 +579,7 @@ async function runHaircutShop(t: SalamanderTxn,
   }
 }
 
-async function runRadioQuiz(hiddenItem: string, items: Users.Items) {
+async function runRadioQuiz(hiddenItem: string, items: Partial<Record<ItemId, number>>) {
   let question;
   if (!('darkstone' in items) || items.darkstone! < 1) {
     question = Questions.filter(q => q.id === 'gen5.philosophy')[0]

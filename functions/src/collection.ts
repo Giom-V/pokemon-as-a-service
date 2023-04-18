@@ -7,7 +7,7 @@ import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate, HOLD_ITEMS_50 } f
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
 import * as Pkmn from '../../shared/src/pokemon'
-import { BadgeId, PokemonForm, PokemonId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
 import { LureArr, LureId } from '../../shared/src/type-item';
 import { getLocation } from './location';
@@ -72,7 +72,7 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
       // Already some factors like shiny and form are determined from breeding
       badge.personality.location = 'Hatched'
       addPokemon(user, badge)
-      const {researchCurrent} = await accomodateResearch(user as Users.Doc, badge.toLegacyString(), 'pokeball')
+      const {researchCurrent} = await accomodateResearch(user, badge.toLegacyString(), 'pokeball')
       await transaction.update(ref, { eggs, pokemon: user.pokemon, researchCurrent })
 
       // Add an item to the items-history collection for stats
@@ -131,7 +131,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       throw new functions.https.HttpsError('invalid-argument',
         'User does not exist');
     }
-    const user = doc.data() as Users.Doc
+    const user = doc.data()
     items = user.items
     const hiddenItemsFound = user.hiddenItemsFound
   
@@ -470,9 +470,9 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
 
-    const releasedLog = await t.get(ref.collection('adventureLog').doc('released'))
+    const releasedLog = await t.get<ReleasedDoc>(ref.collection('adventureLog').doc('released'))
     if (releasedLog.exists) {
-      const releasedDoc = releasedLog.data() as ReleasedDoc
+      const releasedDoc = releasedLog.data()
       const timeDiff = Date.now() - releasedDoc.releasedTime!
       const minutes = Math.ceil((RELEASE_DEADLINE - timeDiff) / (1000 * 60)) // MS -> Min
       if (timeDiff < RELEASE_DEADLINE) {
@@ -481,14 +481,13 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
       }
     }
 
-    const user = userDoc.data() as Users.Doc
+    const user = userDoc.data()
     if (data.pokemon) {
       try {
         const pokemonToRelease = data.pokemon.map(badge => Badge.fromLegacy(badge).toString())
         const receivedItems = genReleaseItems(user, pokemonToRelease)
         console.log('Release', userId, data.pokemon, receivedItems)
         await t.update(ref, {
-          currentBadges: user.currentBadges,
           pokemon: user.pokemon,
           items: user.items,
         })
@@ -513,7 +512,6 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
         }
       }
       await t.update(ref, {
-        currentBadges: user.currentBadges,
         pokemon: user.pokemon,
         items: user.items,
       })
@@ -700,7 +698,7 @@ export const tag = functions.https.onCall(async (data: F.Tag.Req, context): Prom
   const txn = await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(userRef)
-    const user = userDoc.data() as Users.Doc
+    const user = userDoc.data()
     if (!user.pokemon) {
       throw new functions.https.HttpsError('failed-precondition',
         'There is nobody here.')

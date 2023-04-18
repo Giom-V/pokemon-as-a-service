@@ -1756,6 +1756,7 @@ test('Slots: Entry hazards on switch out', t => {
   magikarp.speed = 1 // Goes second
   const fissure = {...Movepool['Fissure']}
   fissure.accuracy = Infinity
+  fissure.criticalHit = 0
   magikarp.movepool = [fissure, Movepool['Spikes']]
   aRaichu1.movepool = [Movepool.Splash]
   const location = Globe['US-MTV']

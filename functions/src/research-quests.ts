@@ -7,14 +7,14 @@ import * as functions from 'firebase-functions'
 import { randomItem } from "./utils";
 import { ItemId } from '../../shared/src/items-list';
 import { salamander } from "@fleker/salamander";
-import { awardItem } from "./users.utils";
 import { getLocation } from "./location";
 import { F } from "../../shared/src/server-types";
 // Shim until Node v12: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
 const fromEntries = require('object.fromentries');
+import {FieldValue} from '@google-cloud/firestore'
+import { awardItem } from "./users.utils";
 
 const db = salamander(admin.firestore())
-// const MAX_QUESTS = 5
 
 function maxQuests(researchCompleted = 0) {
   // As your level increases, you can take on more tasks in parallel
@@ -22,7 +22,7 @@ function maxQuests(researchCompleted = 0) {
     return 7
   } else if (researchCompleted > 150) {
     return 6
-  } else if (researchCompleted > 120) {
+  } else if (researchCompleted > 30) {
     return 5
   }
   return 4
@@ -155,7 +155,7 @@ export const research_claim = functions.https.onCall(async (data: F.ResearchClai
   return res
 })
 
-const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: number}) => {
+const getNewResearch = (user: Users.Doc, activeResearch: Record<string, number>) => {
   if (activeResearch && Object.keys(activeResearch).length >= maxQuests(user.researchCompleted)) {
     return undefined // Max of 5 tasks at once
   }

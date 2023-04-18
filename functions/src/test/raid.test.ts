@@ -60,6 +60,8 @@ const emptyUser = () => {
     settings: {
       disableRealtime: false, disableSyncTeams: false,
       pokeindex: false, theme: 'dark', union: false,
+      flagLocation2: false, flagSearch2: false,
+      flagTag: false, flagAchievementService: false,
       notification: {
         BATTLE_LEADERBOARD: {inapp: true, push: true},
         GTS_COMPLETE: {inapp: true, push: true},

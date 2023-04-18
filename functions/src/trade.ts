@@ -22,8 +22,8 @@ const FieldValue = admin.firestore.FieldValue;
 export const trade_room_create = functions.https.onCall(async (_, context): Promise<F.TradeRoomCreate.Res> => {
   const userId = context.auth!.uid
 
-  const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as Users.Doc
+  const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+  const user = userDoc.data()
 
   const tradeRoom: DbTradeRoom = {
     host: {
@@ -64,8 +64,8 @@ export const trade_room_join = functions.https.onCall(async (data: F.TradeRoomJo
       'You are yourself')
   }
 
-  const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as Users.Doc
+  const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+  const user = userDoc.data()
 
   room.player = {
     id: userId,
@@ -97,8 +97,8 @@ export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req,
     throw new functions.https.HttpsError('failed-precondition', 'You cannot trade a favorite Pokemon.')
   }
 
-  const roomDoc = await db.collection('trades').doc(roomId).get()
-  const room = roomDoc.data() as DbTradeRoom
+  const roomDoc = await db.collection('trades').doc(roomId).get<DbTradeRoom>()
+  const room = roomDoc.data()
   if (!room.active) {
     throw new functions.https.HttpsError('out-of-range',
       'This room is not available')
@@ -108,8 +108,8 @@ export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req,
       'You are yourself')
   }
 
-  const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as Users.Doc
+  const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+  const user = userDoc.data()
 
   if (species !== null) {
     const offerPkmn = Pkmn.get(badge.toLegacyString())
@@ -163,8 +163,8 @@ export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.
   const {roomId, confirmed} = data
 
   const roomRef = db.collection('trades').doc(roomId)
-  const roomDoc = await roomRef.get()
-  const room = roomDoc.data() as DbTradeRoom
+  const roomDoc = await roomRef.get<DbTradeRoom>()
+  const room = roomDoc.data()
   if (!room.active) {
     throw new functions.https.HttpsError('out-of-range',
       'This room is not available')
@@ -319,8 +319,8 @@ export const trade_close = functions.https.onCall(async (data: F.TradeClose.Req,
   const userId = context.auth!.uid
   const {roomId} = data
 
-  const roomDoc = await db.collection('trades').doc(roomId).get()
-  const room = roomDoc.data() as DbTradeRoom
+  const roomDoc = await db.collection('trades').doc(roomId).get<DbTradeRoom>()
+  const room = roomDoc.data()
   if (!room.active) {
     throw new functions.https.HttpsError('out-of-range',
       'This room is not available')

@@ -1,6 +1,7 @@
 import test from 'ava'
 import { Users } from '../db-types'
 import * as F from '../../../shared/src/farming'
+import {BerryPlot} from '../../../shared/src/server-types'
 import { Berry, ITEMS, FertilizerId } from '../../../shared/src/items-list'
 import * as Pkmn from '../../../shared/src/pokemon'
 
@@ -23,6 +24,8 @@ test('Checking plots', t => {
       pokeindex: false,
       theme: 'dark',
       union: false,
+      flagLocation2: false, flagSearch2: false,
+      flagTag: false, flagAchievementService: false,
       notification: {
         BATTLE_LEADERBOARD: {inapp: true, push: true},
         GTS_COMPLETE: {inapp: true, push: true},
@@ -85,7 +88,7 @@ test('Berry harvest time makes sense', t => {
 })
 
 test('isEmptyPlot', t => {
-  const berryPlots: (F.BerryPlot | undefined)[] = [
+  const berryPlots: (BerryPlot | undefined)[] = [
     undefined,
     {oran: 123},
     {},

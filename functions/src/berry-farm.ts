@@ -5,10 +5,10 @@ import {Berry, ITEMS, ItemId, BerryId, FertilizerId } from '../../shared/src/ite
 import { addPokemon, awardItem, hasItem } from './users.utils'
 import { Badge } from '../../shared/src/badge3'
 import { randomItem } from './utils'
-import {BerryPlot, getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
+import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
 import { salamander } from '@fleker/salamander'
 import { shinyRate } from './game-config'
-import { F } from '../../shared/src/server-types'
+import { F, BerryPlot } from '../../shared/src/server-types'
 import { accomodateResearch } from './research-quests'
 import { FOSSILS } from '../../shared/src/prizes'
 

@@ -121,6 +121,7 @@ export const gts_query = functions.https.onCall(async (data, context) => {
   }
   console.log('db.collection obtained')
 
+  // eslint-disable-next-line @typescript-eslint/ban-types
   const entryMap = querySnapshot.data() as Record<string, object>
   // Convert map to array
   const entries = Object.entries(entryMap).map(([id, entry]) => {
@@ -404,6 +405,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
   // Wrap the entire operation in a single transaction
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
+  // eslint-disable-next-line no-useless-catch
   try {
     const txnRes = await db.runTransaction(async (transaction) => {
       // Reset HTML output so that multiple transaction attempts
@@ -477,7 +479,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
 
       // Grant you a badge, remove the previous one
       try {
-        trainerVerify(merchant as Users.Doc, lookingForId, lookingForItem) // May throw if not valid
+        trainerVerify(merchant, lookingForId, lookingForItem) // May throw if not valid
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition', e)
       }
@@ -488,7 +490,7 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
       const sellerDoc = await transaction.get(sellerRef)
       const seller = sellerDoc.data() as Users.Doc
       try {
-        trainerVerify(seller as Users.Doc, speciesId, heldItem)
+        trainerVerify(seller, speciesId, heldItem)
       } catch(e) {
         // Update database
         await transaction.update(gtsRef, {
@@ -503,8 +505,8 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
       let merchantTradeNotes, sellerTradeNotes
       try {
         // Send `speciesId` from `seller` to `merchant`
-        merchantTradeNotes = swap(seller as Users.Doc, merchant as Users.Doc, merchantDoc.id, speciesId, heldItem, lookingForId)
-        sellerTradeNotes = swap(merchant as Users.Doc, seller as Users.Doc, sellerDoc.id, lookingForId, lookingForItem, speciesId)
+        merchantTradeNotes = swap(seller, merchant, merchantDoc.id, speciesId, heldItem, lookingForId)
+        sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, lookingForItem, speciesId)
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition', `Swap error ${e}`)
       }
@@ -543,7 +545,6 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
 
       console.log(`${tradeId} - Updating merchant badges with ${speciesId}`)
       await transaction.update(merchantRef, {
-        currentBadges: merchant.currentBadges,
         pokemon: merchant.pokemon,
         items: merchant.items,
         gtsTraded: FieldValue.increment(1),
@@ -552,7 +553,6 @@ export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, con
       // Perform transactions to update the database
       console.log(`${tradeId} - Updating seller badges with ${lookingForId}`)
       await transaction.update(sellerRef, {
-        currentBadges: seller.currentBadges,
         pokemon: seller.pokemon,
         items: seller.items,
         gtsTraded: FieldValue.increment(1),

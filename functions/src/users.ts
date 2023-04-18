@@ -69,6 +69,10 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
       disableSyncTeams: false,
       teamsSync: 'ALL',
       theme: 'default',
+      flagAchievementService: false,
+      flagLocation2: false,
+      flagSearch2: false,
+      flagTag: false,
       notification: {
         BATTLE_LEADERBOARD: {inapp: true, push: true},
         GTS_COMPLETE: {inapp: true, push: true},

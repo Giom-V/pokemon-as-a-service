@@ -6,6 +6,7 @@ import * as Pkmn from '../../shared/src/pokemon'
 import { randomItem } from './utils';
 import { ItemId } from '../../shared/src/items-list';
 import * as ST from '../../shared/src/server-types';
+import {Users} from './db-types';
 import * as DB from './db-types';
 import { addPokemon, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, DayCareEvolution, daycareEvolution } from './day-care.utils';
@@ -270,21 +271,21 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
   // Insert evolutions into user doc
   await db.runTransaction(async t => {
     const userDoc = await t.get(userRef)
-    const user = userDoc.data() as ST.Users.Doc
+    const user = userDoc.data() as Users.Doc
     for (const evo of evolutions) {
       if (!evo.useItemOutput) continue // No evo
       console.log(`Evolution ${evo.parent.toString()} -> ${evo.useItemOutput.output}`)
-      removePokemon(user as unknown as DB.Users.Doc, evo.parent)
+      removePokemon(user, evo.parent)
       const evolver = new Badge(evo.useItemOutput.output)
       evo.parent.id = evolver.id
       if (evolver.personality.form) {
         // Mainly only useful for Vivillon
         evo.parent.personality.form = evolver.personality.form
       }
-      addPokemon(user as unknown as DB.Users.Doc, evo.parent)
+      addPokemon(user, evo.parent)
       evo.useItemOutput.others?.forEach(badge => {
         console.log(`-- Also add ${badge}`)
-        addPokemon(user as unknown as DB.Users.Doc, new Badge(badge))
+        addPokemon(user, new Badge(badge))
       })
 
       if (user.evolutionCount) {

@@ -2,8 +2,7 @@ import test from 'ava'
 import { tradeEvolution, trainerVerify, swap } from '../gts.utils'
 import { Users } from '../db-types'
 import {Pokemon } from '../../../shared/src/badge3'
-import { getAllPokemon } from '../../../shared/src/badge-inflate'
-import { Bulbasaur, Graveler, Ivysaur, Machoke, Poliwhirl } from '../../../shared/src/type-pokemon-ids'
+import { Bulbasaur, Graveler, Ivysaur, Machoke, Poliwhirl, Charmeleon, Machamp, Golem, Politoed } from '../../../shared/src/type-pokemon-ids'
 import * as P from '../../../shared/src/type-pokemon'
 
 test('Evolutions map', t => {
@@ -50,33 +49,41 @@ test('Verify trainer data', t => {
       pokeball: 1,
       greatball: 0,
     }
-  } as Users.Doc
+  } as unknown as Users.Doc
   const bulbasaur = Pokemon(1)
   const ivysaur = Pokemon(2)
-  t.true(trainerVerify(trainer1 as Users.Doc, bulbasaur))
-  t.true(trainerVerify(trainer1 as Users.Doc, bulbasaur, 'pokeball'))
-  t.throws(() => trainerVerify(trainer1 as Users.Doc, ivysaur))
-  t.throws(() => trainerVerify(trainer1 as Users.Doc, bulbasaur, 'greatball'))
-  t.throws(() => trainerVerify(trainer1 as Users.Doc, bulbasaur, 'ultraball'))
+  t.true(trainerVerify(trainer1, bulbasaur))
+  t.true(trainerVerify(trainer1, bulbasaur, 'pokeball'))
+  t.throws(() => trainerVerify(trainer1, ivysaur))
+  t.throws(() => trainerVerify(trainer1, bulbasaur, 'greatball'))
+  t.throws(() => trainerVerify(trainer1, bulbasaur, 'ultraball'))
 })
 
 test('Swap', t => {
   const trainer1 = {
-    currentBadges: ['potw-001', 'potw-075', 'potw-061'],
+    pokemon: {
+      [Pokemon(Bulbasaur)]: 1,
+      [Pokemon(Graveler)]: 1,
+      [Pokemon(Poliwhirl)]: 1,
+    },
     items: {
       pokeball: 2,
       greatball: 0,
       kingsrock: 1,
     }
-  } as Users.Doc
+  } as unknown as Users.Doc
   const trainer2 = {
-    currentBadges: ['potw-002', 'potw-067', 'potw-005'],
+    pokemon: {
+      [Pokemon(Ivysaur)]: 1,
+      [Pokemon(Machoke)]: 1,
+      [Pokemon(Charmeleon)]: 1,
+    },
     items: {
       pokeball: 0,
       greatball: 2,
       kingsrock: 0,
     }
-  } as Users.Doc
+  } as unknown as Users.Doc
 
   // Simple trade
   const bulbasaur = Pokemon(Bulbasaur)
@@ -85,30 +92,70 @@ test('Swap', t => {
   const poliwhirl = Pokemon(Poliwhirl)
   const machoke = Pokemon(Machoke)
   swap(trainer1, trainer2, 'trainer2', bulbasaur, null, bulbasaur)
-  t.deepEqual(getAllPokemon(trainer1), ['potw-075', 'potw-061'])
-  t.deepEqual(getAllPokemon(trainer2), ['potw-002', 'potw-067', 'potw-005', 'potw-001'])
+  t.deepEqual(trainer1.pokemon, {
+    [Pokemon(Graveler)]: 1,
+    [Pokemon(Poliwhirl)]: 1,
+  })
+  t.deepEqual(trainer2.pokemon, {
+    [Pokemon(Ivysaur)]: 1,
+    [Pokemon(Machoke)]: 1,
+    [Pokemon(Charmeleon)]: 1,
+    [Pokemon(Bulbasaur)]: 1,
+  })
 
   swap(trainer2, trainer1, 'trainer1', ivysaur, null, bulbasaur)
-  t.deepEqual(getAllPokemon(trainer1), ['potw-075', 'potw-061', 'potw-002'])
-  t.deepEqual(getAllPokemon(trainer2), ['potw-067', 'potw-005', 'potw-001'])
+  t.deepEqual(trainer1.pokemon, {
+    [Pokemon(Graveler)]: 1,
+    [Pokemon(Poliwhirl)]: 1,
+    [Pokemon(Ivysaur)]: 1,
+  })
+  t.deepEqual(trainer2.pokemon, {
+    [Pokemon(Machoke)]: 1,
+    [Pokemon(Charmeleon)]: 1,
+    [Pokemon(Bulbasaur)]: 1
+  })
 
   // Trade items and basic trade evolutions
   swap(trainer1, trainer2, 'trainer2', graveler, 'pokeball', bulbasaur)
-  t.deepEqual(getAllPokemon(trainer1), ['potw-061', 'potw-002'])
+  t.deepEqual(trainer1.pokemon, {
+    [Pokemon(Poliwhirl)]: 1,
+    [Pokemon(Ivysaur)]: 1,
+  })
   t.is(trainer1.items.pokeball, 1)
   t.is(trainer2.items.pokeball, 1)
-  t.deepEqual(getAllPokemon(trainer2), ['potw-067', 'potw-005', 'potw-001', 'potw-076'])
+  t.deepEqual(trainer2.pokemon, {
+    [Pokemon(Machoke)]: 1,
+    [Pokemon(Charmeleon)]: 1,
+    [Pokemon(Bulbasaur)]: 1,
+    [Pokemon(Golem)]: 1,
+  })
 
   swap(trainer2, trainer1, 'trainer1', machoke, 'greatball', bulbasaur)
-  t.deepEqual(getAllPokemon(trainer1), ['potw-061', 'potw-002', 'potw-068'])
+  t.deepEqual(trainer1.pokemon, {
+    [Pokemon(Poliwhirl)]: 1,
+    [Pokemon(Ivysaur)]: 1,
+    [Pokemon(Machamp)]: 1,
+  })
   t.is(trainer1.items.greatball, 1)
   t.is(trainer2.items.greatball, 1)
-  t.deepEqual(getAllPokemon(trainer2), ['potw-005', 'potw-001', 'potw-076'])
+  t.deepEqual(trainer2.pokemon, {
+    [Pokemon(Charmeleon)]: 1,
+    [Pokemon(Bulbasaur)]: 1,
+    [Pokemon(Golem)]: 1,
+  })
 
   // Trade evolution that consumes item
   swap(trainer1, trainer2, 'trainer2', poliwhirl, 'kingsrock', bulbasaur)
-  t.deepEqual(getAllPokemon(trainer1), ['potw-002', 'potw-068'])
+  t.deepEqual(trainer1.pokemon, {
+    [Pokemon(Ivysaur)]: 1,
+    [Pokemon(Machamp)]: 1,
+  })
   t.is(trainer1.items.kingsrock, 0)
   t.is(trainer2.items.kingsrock, 0)
-  t.deepEqual(getAllPokemon(trainer2), ['potw-005', 'potw-001', 'potw-076', 'potw-186'])
+  t.deepEqual(trainer2.pokemon, {
+    [Pokemon(Charmeleon)]: 1,
+    [Pokemon(Bulbasaur)]: 1,
+    [Pokemon(Golem)]: 1,
+    [Pokemon(Politoed)]: 1,
+  })
 })

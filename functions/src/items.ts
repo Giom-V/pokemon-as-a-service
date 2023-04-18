@@ -191,7 +191,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
-    const user = doc.data() as Users.Doc
+    const user = doc.data()
     const {items, location} = user
 
     if (!hasPokemon(user, targetBadge.toOriginalString())) {
@@ -538,9 +538,8 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
     species.personality.variant = tutorId
     addPokemon(user, species)
 
-    t.update<Users.Doc>(ref, {
+    t.update<Users.DbDoc>(ref, {
       pokemon: user.pokemon,
-      currentBadges: user.currentBadges,
       items: user.items,
       moveTutors: admin.firestore.FieldValue.increment(1),
     })

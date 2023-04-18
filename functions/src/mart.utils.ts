@@ -1,7 +1,6 @@
-import { UserItems } from "./db-types"
 import { ItemId } from "./../../shared/src/items-list"
 
-export function getMaxItemsToBuy(playerItems: UserItems, item: ItemId, toBuy: number, maxItems?: number): number {
+export function getMaxItemsToBuy(playerItems: Partial<Record<ItemId, number>>, item: ItemId, toBuy: number, maxItems?: number): number {
   if (!maxItems) {
     return toBuy
   }

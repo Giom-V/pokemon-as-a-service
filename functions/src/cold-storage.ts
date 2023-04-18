@@ -154,7 +154,6 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       t.update(archiveDb, archive)
     }
     t.update(userDb, {
-      currentBadges: user.currentBadges,
       pokemon: user.pokemon,
     })
   })

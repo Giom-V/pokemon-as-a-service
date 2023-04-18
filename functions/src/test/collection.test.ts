@@ -22,6 +22,10 @@ const defaultValues: Users.Doc = {
     disableRealtime: false,
     disableSyncTeams: false,
     theme: 'default',
+    flagSearch2: false,
+    flagTag: false,
+    flagAchievementService: false,
+    flagLocation2: false,
     notification: {
       BATTLE_LEADERBOARD: {inapp: true, push: true},
       GTS_COMPLETE: {inapp: true, push: true},
@@ -50,7 +54,7 @@ const defaultValues: Users.Doc = {
 
 test('Gatekeeping Sinnoh', t => {
   const common = ENCOUNTERS['pokeball']!
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     eggs: [],
     hiddenItemsFound: [],
@@ -58,7 +62,7 @@ test('Gatekeeping Sinnoh', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const now = new Date()
   const location = Globe['US-CMH'] // Columbus is Forest
   const {list} = common(userDoc, now, location, 'List', {})
@@ -68,7 +72,7 @@ test('Gatekeeping Sinnoh', t => {
 
 test('Burmy-Sandy', t => {
   const common = ENCOUNTERS['pokeball']!
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     eggs: [],
     hiddenItemsFound: [CATCH_CHARM_RSE],
@@ -76,7 +80,7 @@ test('Burmy-Sandy', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const now = new Date()
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const {list} = common(userDoc, now, location, 'List', {})
@@ -85,7 +89,7 @@ test('Burmy-Sandy', t => {
 
 test('Duplicate behavior - Common', t => {
   const common = ENCOUNTERS['pokeball']!
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     pokemon: {
       [Pokemon(I.Caterpie)]: 1,
@@ -105,7 +109,7 @@ test('Duplicate behavior - Common', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const now = new Date()
   const location: Location = {...Globe['US-BLD'], forecast: 'Snow'} // Boulder is Mountainous
   const encounter = common(userDoc, now, location, 'List', {})
@@ -135,7 +139,7 @@ function setForm(id: BadgeId, form: PokemonForm) {
 
 test('Duplicate behavior - Uncommon', t => {
   const uncommon = ENCOUNTERS['greatball']!
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     pokemon: {
       [Pokemon(I.Basculin)]: 1,
@@ -149,7 +153,7 @@ test('Duplicate behavior - Uncommon', t => {
     ldap: 'nobody',
     battleBoxRecord: [],
     currentBadges: [],
-  }
+  } as unknown as Users.Doc
   const now = new Date()
   const location: Location = {...Globe['US-BLD'], forecast: 'Rain'} // Boulder is Mountainous
   const encounter = uncommon(userDoc, now, location, 'List', {})
@@ -195,7 +199,7 @@ test('Duplicate behavior - Uncommon', t => {
 
 test('Duplicate behavior in lures', t => {
   const trophygarden = ENCOUNTERS['trophygardenkey']
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     pokemon: {
       [Pokemon(I.Clefairy)]: 1,
@@ -209,7 +213,7 @@ test('Duplicate behavior in lures', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const now = new Date()
   const location: Location = {...Globe['US-BLD'], forecast: 'Snow'} // Boulder is Mountainous
   const encounter = trophygarden(userDoc, now, location, 'List', {})
@@ -223,7 +227,7 @@ test('Duplicate behavior in lures', t => {
 })
 
 test('AddIf', t => {
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     eggs: [],
     hiddenItemsFound: [],
@@ -231,7 +235,7 @@ test('AddIf', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const p = {user: userDoc as Users.Doc, location}
   t.deepEqual(addIf(P.Pidgey, {gate: 'LcyYjBeK4KAq1BkYgzlx'}, p), [])
@@ -243,7 +247,7 @@ test('AddIf', t => {
 })
 
 test('Unova', t => {
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     eggs: [],
     hiddenItemsFound: [],
@@ -253,7 +257,7 @@ test('Unova', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const p = {user: userDoc as Users.Doc, location}
   // Unova
@@ -265,7 +269,7 @@ test('Unova', t => {
 })
 
 test('Kalos', t => {
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     eggs: [],
     hiddenItemsFound: [],
@@ -277,7 +281,7 @@ test('Kalos', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const p = {user: userDoc as Users.Doc, location}
   t.deepEqual(addIf(P.Chespin, {item: ['venusaurite']}, p), [P.Chespin, P.Chespin])
@@ -286,7 +290,7 @@ test('Kalos', t => {
 })
 
 test('Alola', t => {
-  const userDoc: Users.Doc = {
+  const userDoc = {
     ...defaultValues,
     eggs: [],
     hiddenItemsFound: [],
@@ -296,7 +300,7 @@ test('Alola', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-  }
+  } as unknown as Users.Doc
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const tod = timeOfDay(location)
   const oppositeTod = (() => {
@@ -332,7 +336,7 @@ test('Release Pokemon', t => {
   })
 
   // Remove Venus
-  const items3 = genReleaseItems(userDoc, ['potw-003' as PokemonId, 'potw-003' as PokemonId])
+  const items3 = genReleaseItems(userDoc, ['3#Yf_4' as PokemonId, '3#Yf_4' as PokemonId])
   t.deepEqual(items3, ['ultraball', 'ultraball'])
   t.deepEqual(userDoc.pokemon, {
     ['1#Yf_4' as BadgeId]: 2,
@@ -348,11 +352,6 @@ test('Release Pokemon', t => {
 test('Release Pokemon via BankOperation[]', t => {
   const userDoc: Users.Doc = {
     ...defaultValues,
-    currentBadges: [
-      'potw-245-shiny' as BadgeId,
-      'potw-026' as BadgeId,
-      'potw-026' as BadgeId,
-    ],
     pokemon: {
       ['1#Yf_4' as BadgeId]: 3,
       ['3#Yf_4' as BadgeId]: 3,
