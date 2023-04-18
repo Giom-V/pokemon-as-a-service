@@ -96,6 +96,7 @@ export class BinocularsComponent implements OnInit {
 
   load() {
     this.availablePokemon = {}
+    const date = spacetime(Date.now(), Globe[this.user.location].timezone)
     for (const [key, methods] of Object.entries(ENCOUNTER_CONDITION)) {
       for (const method of methods) {
         // Same as encounter.ts
@@ -117,10 +118,10 @@ export class BinocularsComponent implements OnInit {
             return false
           }
           if (opts.time) {
-            if (opts.time === 'Dusk' && !isDusk(spacetime())) {
+            if (opts.time === 'Dusk' && !isDusk(date)) {
               return false
             }
-            if (opts.time !== timeOfDay(spacetime())) {
+            if (opts.time !== timeOfDay(date)) {
               return false
             }
           }
