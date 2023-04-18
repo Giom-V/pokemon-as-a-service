@@ -229,7 +229,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
         this.battleUi.afterMatch()
         setTimeout(() => {
           this.firebase.refreshUser()
-        }, 5000)
+        }, 1000)
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000,
