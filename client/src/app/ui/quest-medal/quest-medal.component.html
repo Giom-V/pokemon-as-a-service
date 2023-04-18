@@ -1,9 +1,11 @@
 <mat-spinner *ngIf="!loaded" diameter="40"></mat-spinner>
 
-<img src="{{src}}" (click)="open()" class="{{classList}}" *ngIf="!gated && loaded"
-    alt="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
-    title="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
-  />
+<span matBadge="!" [matBadgeHidden]="!questComplete" matBadgeOverlap="true" matBadgePosition="after">
+  <img src="{{src}}" (click)="open()" class="{{classList}}" *ngIf="!gated && loaded"
+      alt="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
+      title="Quest medal {{quest?.title}} {{medal?.title}} {{medalStage}}"
+    />
+</span>
 
 <dialog #dialog>
   <div *ngIf="medal">

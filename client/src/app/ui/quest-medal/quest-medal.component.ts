@@ -38,6 +38,7 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
   gated: boolean = false
   loaded = false
   firebaseListener?: any
+  questComplete = false
 
   subquest?: SubLQuest
 
@@ -157,6 +158,7 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
         this.classList = 'unfound'
         if (this.subquest?.completed) {
           this.classList = 'unfound animate'
+          this.questComplete = true
         }
       }
     }
