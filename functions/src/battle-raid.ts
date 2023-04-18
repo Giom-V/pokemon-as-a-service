@@ -662,7 +662,7 @@ async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId,
     targetingLogic: raidBattleSettings[rating].targetingLogic,
     pctLogs: [...raidBattleSettings[rating].pctLogs],
   }
-  return execute(playerPokemon, [opponentPokemon], options, location)
+  return execute(playerPokemon, [opponentPokemon], options, location, {fieldSize: -1, slots: -1, maxWins: 0, mega: true, zmoves: true})
 }
 
 function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>, userId: string, result: any, mult: number) {
@@ -724,7 +724,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     claimedBoss.personality.pokeball = 'premierball'
     claimedBoss.personality.location = raid.location
     addPokemon(user, claimedBoss)
-    const {researchCurrent} = await accomodateResearch(user as Users.Doc, claimedBoss.toLegacyString(), 'premierball')
+    const {researchCurrent} = await accomodateResearch(user, claimedBoss.toLegacyString(), 'premierball')
     const mandateClaim = raidBattleSettings[raid.rating].mandateClaim || claimedBoss.personality.shiny
     if (!mandateClaim) {
       await transaction.update(userDoc.ref, {
@@ -1137,7 +1137,7 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     claimedBoss.personality.pokeball = 'premierball'
     claimedBoss.personality.location = location
     addPokemon(user, claimedBoss)
-    const {researchCurrent} = await accomodateResearch(user as Users.Doc, claimedBoss.toLegacyString(), 'premierball')
+    const {researchCurrent} = await accomodateResearch(user, claimedBoss.toLegacyString(), 'premierball')
     let {raidActive} = user
     if (!raidActive) {
       raidActive = {}

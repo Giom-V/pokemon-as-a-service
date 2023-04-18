@@ -178,13 +178,13 @@ export const potentialPrizes: RaidPrizes[] = [
   [
     [...commonBerries, ...commonTreasure],
     [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos],
-    [...rareTreasure, ...tms, ...Prizes.HMS, ...bottleCaps],
+    [...rareTreasure, ...tms, ...Prizes.HMS, ...bottleCaps, ...Prizes.MINTS],
   ],
   /* 6-Star */
   [
     [...commonBerries, ...uncommonTreasure],
     [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
-    [...tms, ...Prizes.HMS, ...bottleCaps],
+    [...tms, ...Prizes.HMS, ...bottleCaps, ...Prizes.MINTS],
   ],
   /* 7-Star (Tiny) */
   [
@@ -197,7 +197,7 @@ export const potentialPrizes: RaidPrizes[] = [
     [...commonBerries, ...commonTreasure],
     [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos,
       ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD],
-    [...tms, ...rareTreasure, ...shards],
+    [...tms, ...rareTreasure, ...shards, ...Prizes.MINTS],
   ],
   /* 9-Star (Fossil) */
   [
@@ -209,6 +209,6 @@ export const potentialPrizes: RaidPrizes[] = [
   [
     [...commonBerries, ...uncommonTreasure],
     [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
-    [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES, ...shards],
+    [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES, ...shards, ...Prizes.MINTS],
   ],
 ]

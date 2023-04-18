@@ -387,7 +387,7 @@ export const kalosBuilder = {
   }),
   'potw-666': ensurePkmnBuilder({
     species: 'Vivillon', type1: 'Bug', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD', release: 'greatball', weight: 17,
+    tiers: ['Traditional', 'Kalos Cup', 'Sky Cup'], shiny: 'WILD', release: 'ultraball', weight: 17,
     syncableForms: [
       'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
       'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
@@ -472,6 +472,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Magical Leaf', 'Aromatherapy'],
+      ['Hidden Power_Psychic', 'Wish'],
     ],
   }),
   'potw-670': ensurePkmnBuilder({
@@ -498,7 +499,7 @@ export const kalosBuilder = {
   /* Defined as separate because it cannot evolve */
   'potw-670-eternal': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
-    tiers: [], shiny: 'FALSE', release: 'greatball', weight: 0.9,
+    tiers: [], shiny: 'FALSE', release: 'ultraball', weight: 0.9,
     eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
@@ -605,6 +606,7 @@ export const kalosBuilder = {
       ['Vital Throw', 'Crunch', 'Work Up'],
       ['Storm Throw', 'Bulk Up'],
       ['Gunk Shot', 'Helping Hand'],
+      ['Uproar', 'Focus Energy'],
     ],
   }),
   'potw-675': ensurePkmnBuilder({
@@ -629,6 +631,7 @@ export const kalosBuilder = {
       ['Hammer Arm', 'Thunder Punch', 'Taunt'],
       ['Darkest Lariat', 'Bullet Punch', 'Bulk Up'],
       ['Throat Chop', 'Gunk Shot', 'Helping Hand'],
+      ['Beat Up', 'Outrage', 'Focus Energy'],
     ],
   }),
   'potw-676': ensurePkmnBuilder({
@@ -674,6 +677,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Charge Beam', 'Light Screen'],
       ['Psybeam', 'Magical Leaf', 'Psychic Terrain'],
+      ['Signal Beam', 'Helping Hand'],
     ],
   }),
   'potw-678': ensurePkmnBuilder({
@@ -697,6 +701,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Thunderbolt', 'Light Screen'],
       ['Future Sight', 'Magical Leaf', 'Psychic Terrain'],
+      ['Signal Beam', 'Helping Hand'],
     ],
   }),
   'potw-679': ensurePkmnBuilder({
@@ -958,6 +963,7 @@ export const kalosBuilder = {
       ['Clamp', 'Cut', 'Shell Smash'],
       ['Razor Shell', 'Brick Break', 'Withdraw'],
       ['Liquidation', 'X-Scissor', 'Sand Attack'],
+      ['Beat Up', 'Water Sport'],
     ],
   }),
   'potw-689': ensurePkmnBuilder({
@@ -983,6 +989,7 @@ export const kalosBuilder = {
       ['Stone Edge', 'Skull Bash', 'Shell Smash'],
       ['Cross Chop', 'Withdraw'],
       ['Liquidation', 'Outrage', 'Sand Attack'],
+      ['Surf', 'Beat Up', 'Water Sport'],
     ],
   }),
   'potw-690': ensurePkmnBuilder({
@@ -1088,6 +1095,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Mud-Slap', 'Electrify'],
       ['Grass Knot', 'Eerie Impulse'],
+      ['Weather Ball', 'Sunny Day'],
     ],
   }),
   'potw-695': ensurePkmnBuilder({
@@ -1107,8 +1115,9 @@ export const kalosBuilder = {
       'Electric Terrain', 'Confide', 'Flash', 
     ],
     novelMoves: [[],
-      ['Razor Wind', 'Electrify'],
+      ['Fire Punch', 'Electrify'],
       ['Grass Knot', 'Eerie Impulse'],
+      ['Weather Ball', 'Sunny Day'],
       // Hidden Power_Ice
     ],
   }),
@@ -1254,6 +1263,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Acrobatics', 'X-Scissor', 'Swords Dance'],
       ['Brave Bird', 'Poison Jab', 'Feather Dance'],
+      ['Throat Chop', 'Tailwind'],
     ],
   }),
   'potw-702': ensurePkmnBuilder({
@@ -1386,6 +1396,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Foul Play', 'Crafty Shield'],
       ['Psyshock', 'Recycle'],
+      ['Iron Head', 'Power Gem', 'Metal Sound'],
     ],
   }),
   'potw-708': ensurePkmnBuilder({

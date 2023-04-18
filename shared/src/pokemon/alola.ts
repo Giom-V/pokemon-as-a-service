@@ -45,10 +45,32 @@ export const alolaBuilder = {
       ['Revenge', 'Focus Energy'],
     ],
   }),
+  'potw-020-totem': ensurePkmnBuilder({
+    species: 'Raticate', type1: 'Dark', type2: 'Normal',
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 25.5,
+    eggBase: 'potw-019-alolan', eggGroup: ['Field'], eggCycles: 15,
+    pokedex: `It forms a group of Rattata, which it assumes command of. Each group has its own territory, and disputes over food happen often.`,
+    hp: 75, attack: 71, defense: 80, spAttack: 40, spDefense: 80, speed: 77,
+    move: ['Crunch', 'Double-Edge'],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Bide', 
+      'Bubble Beam', 'Thunderbolt', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 
+      'Swift', 'Shock Wave', 'Facade', 'Shadow Claw', 'Charge Beam', 
+      'Sludge Wave', 'Giga Impact', 'Dark Pulse', 'Secret Power', 'Cut', 
+      'Strength', 'Rock Smash', 'Protect', 'Swagger', 'Defense Curl', 
+      'Mimic', 'Thunder Wave', 'Bulk Up', 'Swords Dance', 'Screech', 
+      'Captivate', 'Sunny Day', 'Rain Dance', 'Quick Attack', 'Embargo', 
+      'Switcheroo', 'Endeavor', 'Attract', 'Knock Off', 'Substitute', 
+      'Work Up', 'Endure', 'Confide', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Revenge', 'Focus Energy'],
+    ],
+  }),
   'potw-026-alolan': ensurePkmnBuilder({
     species: 'Raichu', type1: 'Electric', type2: 'Psychic',
     tiers: ['Traditional', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 21,
-    eggBase: 'potw-025', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
+    eggBase: 'potw-172', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `It only evolves to this form in the Alola region. According to researchers, its diet is one of the causes of this change.`,
     hp: 60, attack: 85, defense: 50, spAttack: 95, spDefense: 85, speed: 110,
     move: ['Thunderbolt', 'Psychic'],
@@ -377,7 +399,7 @@ export const alolaBuilder = {
   'potw-103-alolan': ensurePkmnBuilder({
     species: 'Exeggutor', type1: 'Grass', type2: 'Dragon',
     tiers: ['Traditional', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 415.6,
-    eggBase: 'potw-103', eggGroup: ['Grass'], eggCycles: 20,
+    eggBase: 'potw-102', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `Alola is the best environment for this Pokémon. Local people take pride in its appearance, saying this is how Exeggutor ought to look.`,
     hp: 95, attack: 105, defense: 85, spAttack: 125, spDefense: 75, speed: 45,
     move: ['Wood Hammer', 'Dragon Hammer'],
@@ -1062,7 +1084,7 @@ export const alolaBuilder = {
   }),
   'potw-747': ensurePkmnBuilder({
     species: 'Mareanie', type1: 'Poison', type2: 'Water', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 8,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 8,
     eggBase: 'potw-747', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 38, levelTo: 'potw-748',
     pokedex: `It plunges the poison spike on its head into its prey. When the prey has weakened, Mareanie deals the finishing blow with its 10 tentacles.`,
@@ -1074,11 +1096,14 @@ export const alolaBuilder = {
       'Swagger', 'Iron Defense', 'Hail', 'Rain Dance', 'Haze', 
       'Safeguard', 'Attract', 'Knock Off', 'Substitute', 'Wide Guard', 
       'Confide', 'Venom Drench', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Pin Missile', 'Venom Drench'],
+    ],
   }),
   'potw-748': ensurePkmnBuilder({
     species: 'Toxapex', type1: 'Poison', type2: 'Water', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 14.5,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 14.5,
     eggBase: 'potw-747', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `Toxapex crawls along the ocean floor on its 12 legs. It leaves a trail of Corsola bits scattered in its wake.`,
     hp: 50, attack: 63, defense: 152, spAttack: 53, spDefense: 142, speed: 35,
@@ -1090,7 +1115,9 @@ export const alolaBuilder = {
       'Haze', 'Safeguard', 'Attract', 'Knock Off', 'Substitute', 
       'Wide Guard', 'Confide', 'Venom Drench', 
     ],
-    // novelMoves: [[], ['Baneful Bunker']]
+    novelMoves: [[],
+      ['Spike Cannon', 'Baneful Bunker']
+    ]
   }),
   'potw-749': ensurePkmnBuilder({
     species: 'Mudbray', type1: 'Ground', 
@@ -1130,7 +1157,7 @@ export const alolaBuilder = {
   }),
   'potw-751': ensurePkmnBuilder({
     species: 'Dewpider', type1: 'Water', type2: 'Bug', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 4,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 4,
     eggBase: 'potw-751', eggGroup: ['Water 1'], eggCycles: 15,
     levelAt: 22, levelTo: 'potw-752',
     pokedex: `It crawls onto the land in search of food. Its water bubble allows it to breathe and protects its soft head.`,
@@ -1142,11 +1169,14 @@ export const alolaBuilder = {
       'Protect', 'Swagger', 'Iron Defense', 'Rain Dance', 'Aqua Ring', 
       'Attract', 'Substitute', 'Power Split', 'Wonder Room', 'Magic Room', 
       'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Bite', 'Water Sport'],
+    ],
   }),
   'potw-752': ensurePkmnBuilder({
     species: 'Araquanid', type1: 'Water', type2: 'Bug', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 82,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 82,
     eggBase: 'potw-751', eggGroup: ['Water 1'], eggCycles: 15,
     pokedex: `It delivers headbutts with the water bubble on its head. Small Pokémon get sucked into the bubble, where they drown.`,
     hp: 68, attack: 70, defense: 92, spAttack: 50, spDefense: 132, speed: 42,
@@ -1158,7 +1188,10 @@ export const alolaBuilder = {
       'Safeguard', 'Aqua Ring', 'Attract', 'Substitute', 'Wide Guard', 
       'Power Split', 'Wonder Room', 'Magic Room', 'Soak', 'Confide', 
       'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Leech Life', 'Crunch', 'Soak'],
+    ],
   }),
   'potw-753': ensurePkmnBuilder({
     species: 'Fomantis', type1: 'Grass', 
@@ -1321,7 +1354,7 @@ export const alolaBuilder = {
   }),
   'potw-761': ensurePkmnBuilder({
     species: 'Bounsweet', type1: 'Grass', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 3.2,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.2,
     eggBase: 'potw-761', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 18, levelTo: 'potw-762',
     pokedex: `A delectable aroma pours from its body. They are often swallowed whole by Toucannon lured by that wafting deliciousness.`,
@@ -1332,11 +1365,14 @@ export const alolaBuilder = {
       'Nature Power', 'Protect', 'Swagger', 'Sunny Day', 'Reflect', 
       'Light Screen', 'Safeguard', 'Charm', 'Acupressure', 'Endeavor', 
       'Attract', 'Substitute', 'Confide', 'Sweet Scent', 'Grass Whistle', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Endeavor', 'Sweet Scent']
+    ],
   }),
   'potw-762': ensurePkmnBuilder({
     species: 'Steenee', type1: 'Grass', 
-    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 8.2,
+    tiers: ['Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 8.2,
     eggBase: 'potw-761', eggGroup: ['Grass'], eggCycles: 20,
     evolveTo: ['potw-763'],
     pokedex: `The sepals on its head developed to protect its body. These are quite hard, so even if pecked by bird Pokémon, this Pok&#233;mon is totally fine.`,
@@ -1349,11 +1385,13 @@ export const alolaBuilder = {
       'Acupressure', 'Endeavor', 'Attract', 'Knock Off', 'Substitute', 
       'Confide', 'Sweet Scent', 'Grass Whistle', 
     ],
-    // novelMoves: [[], ['Double Slap']],
+    novelMoves: [[],
+      ['Double Slap', 'Sweet Scent'],
+    ],
   }),
   'potw-763': ensurePkmnBuilder({
     species: 'Tsareena', type1: 'Grass', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 21.4,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 21.4,
     eggBase: 'potw-761', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `Its long, striking legs aren't just for show but to be used to kick with skill. In victory, it shows off by kicking the defeated, laughing boisterously.`,
     hp: 72, attack: 120, defense: 98, spAttack: 50, spDefense: 98, speed: 72,
@@ -1364,7 +1402,10 @@ export const alolaBuilder = {
       'Captivate', 'Sunny Day', 'Reflect', 'Light Screen', 'Safeguard', 
       'Charm', 'Acupressure', 'Endeavor', 'Attract', 'Knock Off', 
       'Substitute', 'Confide', 'Sweet Scent', 'Grass Whistle', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['High Jump Kick', 'Teeter Dance'],
+    ],
   }),
   'potw-764': ensurePkmnBuilder({
     species: 'Comfey', type1: 'Fairy', 
@@ -1387,7 +1428,7 @@ export const alolaBuilder = {
   }),
   'potw-765': ensurePkmnBuilder({
     species: 'Oranguru', type1: 'Normal', type2: 'Psychic', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 76,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 76,
     eggBase: 'potw-765', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Known for its extreme intelligence, this Pokémon will look down on inexperienced Trainers, so it's best suited to veteran Trainers.`,
     hp: 90, attack: 60, defense: 80, spAttack: 90, spDefense: 110, speed: 60,
@@ -1400,6 +1441,9 @@ export const alolaBuilder = {
       'Light Screen', 'Safeguard', 'Embargo', 'Trick Room', 'Knock Off', 
       'Substitute', 'Wonder Room', 'Magic Room', 'Work Up', 'Telekinesis', 
       'Psychic Terrain', 'Confide', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Feint Attack', 'Trick Room'],
     ],
   }),
   'potw-766': ensurePkmnBuilder({
@@ -1472,7 +1516,7 @@ export const alolaBuilder = {
   'potw-770': ensurePkmnBuilder({
     species: 'Palossand', type1: 'Ghost', type2: 'Ground', 
     tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 250,
-    eggBase: 'potw-770', eggGroup: ['Amorphous'], eggCycles: 15,
+    eggBase: 'potw-769', eggGroup: ['Amorphous'], eggCycles: 15,
     pokedex: `Possessed people controlled by this Pokémon transformed its sand mound into a castle. As it evolved, its power to curse grew ever stronger.`,
     hp: 85, attack: 75, defense: 110, spAttack: 100, spDefense: 75, speed: 35,
     move: ['Earth Power', 'Shadow Ball'],
@@ -1553,7 +1597,7 @@ export const alolaBuilder = {
   }),
   'potw-775': ensurePkmnBuilder({
     species: 'Komala', type1: 'Normal', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 19.9,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 19.9,
     eggBase: 'potw-775', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It is born asleep, and it dies asleep. All its movements are apparently no more than the results of it tossing and turning in its dreams.`,
     hp: 65, attack: 115, defense: 65, spAttack: 75, spDefense: 95, speed: 65,
@@ -1564,7 +1608,10 @@ export const alolaBuilder = {
       'Protect', 'Swagger', 'Defense Curl', 'Bulk Up', 'Calm Mind', 
       'Swords Dance', 'Sunny Day', 'Charm', 'Wish', 'Endeavor', 
       'Attract', 'Knock Off', 'Substitute', 'Work Up', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Wood Hammer', 'Yawn'],
+    ],
   }),
   'potw-776': ensurePkmnBuilder({
     species: 'Turtonator', type1: 'Fire', type2: 'Dragon', 
@@ -1586,7 +1633,7 @@ export const alolaBuilder = {
   }),
   'potw-777': ensurePkmnBuilder({
     species: 'Togedemaru', type1: 'Electric', type2: 'Steel', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', weight: 3.3,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.3,
     eggBase: 'potw-777', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `The spiny fur on its back is normally at rest. When this Pokémon becomes agitated, its fur stands on end and stabs into its attackers.`,
     hp: 65, attack: 98, defense: 63, spAttack: 40, spDefense: 73, speed: 96,
@@ -1598,7 +1645,10 @@ export const alolaBuilder = {
       'Thunder Wave', 'Reflect', 'Tickle', 'Wish', 'Endeavor', 
       'Fake Out', 'Attract', 'Substitute', 'Work Up', 'Electric Terrain', 
       'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Fell Stinger', 'Spiky Shield'],
+    ],
   }),
   'potw-778': ensurePkmnBuilder({
     species: 'Mimikyu', type1: 'Ghost', type2: 'Fairy', 
@@ -1651,7 +1701,10 @@ export const alolaBuilder = {
       'Sunny Day', 'Rain Dance', 'Light Screen', 'Safeguard', 'Tailwind', 
       'Endeavor', 'Attract', 'Substitute', 'Work Up', 'Mist', 
       'Confide', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Extrasensory', 'Play Nice'],
+    ],
   }),
   'potw-781': ensurePkmnBuilder({
     species: 'Dhelmise', type1: 'Ghost', type2: 'Grass', 
