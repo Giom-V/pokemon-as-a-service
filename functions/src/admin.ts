@@ -143,7 +143,7 @@ async function syncBadgesToSheet(auth) {
         const badge = new B3.Badge(badgeId)
         badge.personality.gender = '' // No gender badges?
         const legacy = badge.toLegacyString()
-        const dbl = get(legacy).key
+        const dbl = get(legacy)!.key
         const isLegend = legendaries.includes(dbl)
         const sprite = badge.toSprite()
         if (validBadges.includes(badge.toSprite())) {
