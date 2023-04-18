@@ -6,18 +6,16 @@ import { HiddenItemDoc, UnownDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import * as P from './../../shared/src/type-pokemon'
-import { addPokemon, awardItem, calculateNetWorth, hasItem } from './users.utils'
+import { addPokemon, awardItem, calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from './../../shared/src/valid-badges';
-import { TeamsBadge, Potw } from './../../shared/src/badge2'
+import { Potw } from './../../shared/src/badge2'
 import {PokemonForm, PokemonId} from './../../shared/src/pokemon/types'
 import { optionallyRecycle } from './recycler';
 import * as B3 from './../../shared/src/badge3'
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { datastore, get } from '../../shared/src/pokemon';
-import { regions } from '../../shared/src/pokedex';
-import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 import tp from '../../shared/src/top-pokemon'
 import { sendNotification } from './notifications';
 import { isBerryHarvestable, parsePlot } from '../../shared/src/farming';
@@ -145,7 +143,8 @@ async function syncBadgesToSheet(auth) {
         const badge = new B3.Badge(badgeId)
         badge.personality.gender = '' // No gender badges?
         const legacy = badge.toLegacyString()
-        const isLegend = legendaries.includes(legacy)
+        const dbl = get(legacy).key
+        const isLegend = legendaries.includes(dbl)
         const sprite = badge.toSprite()
         if (validBadges.includes(badge.toSprite())) {
           if (settings) {
@@ -497,8 +496,9 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
   await forEveryUser(async (user, ref) => {
     const {ldap} = user
     let {hiddenItemsFound} = user
+    const {items} = user
     if (!hiddenItemsFound) return;
-    const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(user))
+    const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(user), items)
     hiddenItemsFound = recycleRes.hiddenItemsFound
     const needsUpdate = recycleRes.needsUpdate
 
@@ -508,7 +508,7 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
       try {
         await db.runTransaction(async t => {
           const userDoc = await t.get<Users.Doc>(ref)
-          const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()))
+          const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()), items)
           await ref.update<Users.Doc>({
             hiddenItemsFound: recycleRes.hiddenItemsFound
           })

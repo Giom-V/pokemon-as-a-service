@@ -219,6 +219,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Complete some tasks to impress Mr. Underground.'],
   quest: L.ExplorerKit,
   item: 'explorerkit',
+  recyclable: true,
 }, {
   docId: TROPHY_GARDEN,
   badge: 'trophygardenkey',
@@ -227,6 +228,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Mr. Backlot has a prized garden with many Pokémon. But the gate is locked!'],
   quest: L.TrophyGarden,
   item: 'trophygardenkey',
+  recyclable: true,
 }, {
   docId: SPIRITOMB,
   badge: 'potw-item-oddkeystone',
@@ -235,6 +237,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['You hear the sound of something wailing. Where is it coming from?'],
   quest: L.OddKeystone,
   item: 'oddkeystone',
+  recyclable: true,
 }, {
   docId: LEGENDARY_RAIDS,
   badge: 'potw-item-enigmastone',
@@ -243,6 +246,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['What is causing Legendary Pokémon to appear?'],
   quest: L.EnigmaStone,
   item: 'enigmastone',
+  recyclable: true,
 }, {
   docId: COLRESSMCHN,
   badge: 'potw-item-colressmchn',
@@ -251,6 +255,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['There are Pokémon in hidden places, everywhere. How do we find them to capture them?'],
   quest: L.ColressMchn,
   item: 'colressmchn',
+  recyclable: true,
 }, {
   docId: L.VOYAGEPASS,
   badge: 'potw-item-voyagepass',
@@ -259,6 +264,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['You are presented with the opportunity for travel.'],
   quest: L.VoyagePass,
   item: 'voyagepass',
+  recyclable: true,
 }, {
   docId: MEGABRACELET,
   badge: 'megabracelet',
@@ -267,6 +273,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Sycamore lives in the Kalos region and is an expert on mega evolution. Can you help with his research?'],
   quest: L.Megas,
   item: 'megabracelet',
+  recyclable: true,
 }, {
   docId: FRIENDSAFARI,
   badge: 'friendsafaripass',
@@ -275,6 +282,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['In the outskirts of the Kalos region there is a new safari zone.'],
   quest: L.FriendSafari,
   item: 'friendsafaripass',
+  recyclable: true,
 }, {
   docId: ZYGARDECUBE,
   badge: 'zygardecube',
@@ -283,6 +291,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Sycamore is looking to bequeath you with a new quest.'],
   quest: L.ZygardeCube,
   item: 'zygardecube',
+  recyclable: true,
 }, {
   docId: GOGGLES,
   badge: 'goggles',
@@ -291,6 +300,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['A rare pair of goggles are available for purchase. Can you prove you deserve them?'],
   quest: L.Goggles,
   item: 'gogoggles',
+  recyclable: true,
 }, {
   docId: ZRING,
   badge: 'potw-item-zpowerring',
@@ -299,6 +309,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Kukui lives in the Alola region and is an expert on Z-Moves. Can you help with his research?'],
   quest: L.ZRing,
   item: 'zpowerring',
+  recyclable: true,
 }, {
   docId: L.CRAFTING,
   badge: 'potw-item-craftingkit',
@@ -307,6 +318,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['You decide to study the history and crafting of the ancient Sinnoh region.'],
   quest: L.CraftingKit,
   item: 'craftingkit',
+  recyclable: true,
 }, {
   docId: ADRENALINE,
   badge: 'potw-item-adrenalineorb',
@@ -314,6 +326,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_SM,
   hint: ['Pokémon may call for help when they feel trapped. Can you catch those helper Pokémon as well?'],
   quest: L.AdrenalineOrb,
+  recyclable: true,
   item: 'adrenalineorb',
 }, {
   docId: FORAGEBAG,
@@ -323,6 +336,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['All around the world are colorful flowers. Closer inspection may reveal something even more.'],
   quest: L.ForageBag,
   item: 'foragebag',
+  recyclable: true,
 }, {
   docId: ITEMFINDER,
   badge: 'potw-item-itemfinder',
@@ -331,6 +345,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['Alola has many beaches. Historical records tell of many treasures beneath them.'],
   quest: L.ItemFinder,
   item: 'itemfinder',
+  recyclable: true,
 }, /*{
   docId: MELTANBOX,
   badge: 'potw-item-meltanbox',
@@ -339,6 +354,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['A small odd-looking thing is becoming more common. What is it exactly? How can you get one close enough?'],
   quest: L.Meltan,
   item: 'meltanbox',
+  recyclable: true,
 }, */]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
@@ -1082,7 +1098,7 @@ const CATCH_QUESTS: PokedexQuest[] = [{
   count: 29, region: 'kalos', shorthand: 'xy',
   hint: ['Professor Sycamore will award you this charm when you catch 29 or more Pokémon from Kalos.'],
   sprite: 'catchingcharm-xy',
-  modes: [],
+  modes: ['Vivillon icon in Location Picker'],
 }, {
   docId: CATCH_CHARM_SM,
   badge: 'potw-item-catchingcharm-sm',
