@@ -111,6 +111,10 @@ export namespace Users {
      */
     lastDayCareDate?: number
     /**
+     * Timestamp of last time user history was requested.
+     */
+    lastHistoryRequest?: number
+    /**
      * Count of the number of eggs created from daycare, public or private.
      */
     eggsLaid: number
@@ -147,7 +151,7 @@ export namespace Users {
     /**
      * Game settings
      */
-    settings: Partial<Record<SettingKey, boolean | Theme | NotificationValue>> & {
+    settings: Partial<Record<SettingKey, boolean | Theme | NotificationValue | string>> & {
       /**
        * Sort by Pokedex number instead of catch order.
        */
@@ -162,8 +166,13 @@ export namespace Users {
       disableRealtime: boolean
       /**
        * Do not sync badges to Teams page.
+       * @deprecated Use teamsSync field
        */
       disableSyncTeams: boolean
+      /**
+       * Specifies the syncing options to your Teams page.
+       */
+      teamsSync?: 'ALL' | 'SHINY' | 'LEGENDARY' | 'SHINY_LEGENDARY' | 'RARE' | 'FAVORITE' | 'NONE'
       /**
        * Theme value.
        */

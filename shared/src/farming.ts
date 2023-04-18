@@ -6,6 +6,7 @@ import { ItemId } from "./items-list"
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import randomItem from "./random-item"
+import { BerryPlot } from "./server-types"
 
 type FertilizerGrowth = Record<FertilizerId, (count: number) => number>
 
@@ -198,21 +199,6 @@ export function getHarvestTime(berry: ItemId, plantedTime: number, fertilizer?: 
 
 export function isBerryHarvestable(berry: ItemId, harvestTime: number, fertilizer?: ItemId) {
   return getHarvestTime(berry, harvestTime, fertilizer) <= Date.now()
-}
-
-// See db-types.ts
-export type BasicBerryPlot = {
-  /**
-   * Timestamp when berry was planted.
-   */
-  [berry in BerryId]?: number
-}
-
-export type BerryPlot = BasicBerryPlot & {
-  /**
-   * Item ID for attached fertilizer, if applicable.
-   */
-  fertilizer?: FertilizerId
 }
 
 export function parsePlot(berry?: BerryPlot) {

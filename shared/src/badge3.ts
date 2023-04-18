@@ -236,7 +236,7 @@ export function fromTags(tagArr: number[]) {
 }
 
 /**
- * Constructs serailized Pokemon badge.
+ * Constructs serialized Pokemon badge.
  * @param id Basic Badge ID for the Pokemon.
  * @param personality JSON representation of its personality.
  * @param defaultTags List of default tags

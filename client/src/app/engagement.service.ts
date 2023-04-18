@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BerryPlot, isBerryHarvestable, parsePlot } from '../../../shared/src/farming';
+import { isBerryHarvestable, parsePlot } from '../../../shared/src/farming';
 import { OVALCHARM } from '../../../shared/src/quests';
-import { Users } from '../../../shared/src/server-types';
+import { Users, BerryPlot } from '../../../shared/src/server-types';
 import { FirebaseService } from './service/firebase.service';
 
 export type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research' | 'release' | 'raid'

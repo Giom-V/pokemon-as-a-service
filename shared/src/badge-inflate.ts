@@ -16,6 +16,7 @@ export interface User {
  * Pokemon. This will be useful for more quickly supporting existing functions.
  * @param pkmn Map of Pokemon and their counts
  * @returns An array of your Pokemon badges, rolled out.
+ * @deprecated Move to using pokemon map only
  */
  export function inflate(pkmn?: TPokemon): PokemonId[] | undefined {
   if (!pkmn) return undefined
@@ -35,6 +36,7 @@ export interface User {
  * Obtains all user Pokemon in a single array regardless of field name.
  * @param user A User Doc object
  * @returns Merged array of badges in legacy format
+ * @deprecated Move to using pokemon map only
  */
 export function getAllPokemon(user: User, filter?: ((badge: PokemonId) => boolean)): BadgeId[] {
   const badges = [...user.currentBadges!]
@@ -53,6 +55,7 @@ export function getAllPokemon(user: User, filter?: ((badge: PokemonId) => boolea
  * @param arr Array of legacy badge IDs
  * @param map Existing map to merge with, optional.
  * @returns Map of new format badges
+ * @deprecated Move to using pokemon map only
  */
 export function arrayToMap(arr: BadgeId[], map: TPokemon = {}): TPokemon {
   arr.forEach(p => {
