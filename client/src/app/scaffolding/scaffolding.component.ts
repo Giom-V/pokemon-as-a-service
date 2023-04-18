@@ -32,6 +32,7 @@ import { Recipes } from '../../../../shared/src/crafting';
 import { EngagementService } from '../engagement.service';
 import spacetime, { Spacetime } from 'spacetime';
 import { LocationService } from '../service/location.service';
+import { MoveTypeMap, SupportMoves } from '../../../../shared/src/type-move-meta';
 
 interface Gate {
   kanto: boolean
@@ -122,6 +123,8 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     window['Globe'] = Globe
     window['Recipes'] = Recipes
     window['Voyages'] = Voyages
+    window['MoveTypeMap'] = MoveTypeMap
+    window['SupportMoves'] = SupportMoves
     window['bosses'] = {
       regionBoss: regionBoss,
       terrainBoss: terrainBoss,
