@@ -5,7 +5,7 @@ import { CATCH_CHARM_SM, LegendaryQuest, requireItem, requireMove, simpleRequire
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonId, Type } from "./pokemon/types";
-import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS } from "./prizes";
+import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS } from "./prizes";
 import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 
@@ -449,14 +449,14 @@ export const Voyages = {
     typePrimary: 'Grass', typeSecondary: ['Bug', 'Poison'], scoreStat: 'spAttack',
     buckets: [0, 181, 368, 550],
     items: [
-      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom', 'energyroot'],
-      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', /* battle mints, */'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom', 'energyroot'],
-      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'sitrus', 'leek', /* battle mints, */'luminousmoss', 'wiki', 'dazzlinghoney', 'heartygrains', 'kingsleaf', 'revivalherb'],
-      ['stickybarb', ...APRICORNS,'tinymushroom', 'bigmushroom', 'sitrus', 'leek', 'grassgem', 'buggem', 'poisongem', /* battle mints, */ 'heartygrains', 'kingsleaf', 'revivalherb'],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom', 'energyroot'],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'oran', 'luminousmoss', 'plumpbeans', 'sootfootroot', 'direshroom', 'energyroot'],
+      ['stickybarb', ...APRICORNS, 'tinymushroom', 'bigmushroom', 'sitrus', 'leek', ...MINTS, 'luminousmoss', 'wiki', 'dazzlinghoney', 'heartygrains', 'kingsleaf', 'revivalherb'],
+      ['stickybarb', ...APRICORNS,'tinymushroom', 'bigmushroom', 'sitrus', 'leek', 'grassgem', 'buggem', 'poisongem', ...MINTS, 'heartygrains', 'kingsleaf', 'revivalherb'],
     ],
     rareitems: [
-      ['sunstone', 'balmmushroom'],
-      ['balmmushroom', 'sunstone'],
+      ['sunstone', 'balmmushroom', ...MINTS],
+      ['balmmushroom', 'sunstone', ...MINTS],
       ['balmmushroom', 'sunstone', 'zgrassium'],
       ['balmmushroom', 'sunstone', 'meadowplate', 'insectplate', 'toxicplate', 'zgrassium', 'zbuginium', 'zpoisonium'],
     ],
