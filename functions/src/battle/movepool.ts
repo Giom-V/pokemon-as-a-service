@@ -1861,6 +1861,20 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => logDamage(inp.caster, inp.caster.totalHp / 2, true),
   },
+  'Circle Throw': {
+    name: 'Circle Throw', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.9, criticalHit: 1, power: 0.8,
+    flavor: 'The user grips the foe and throws them so hard they are switched out.',
+    aoe: 'Single Opponent', priority: -6, contact: true,
+    onAfterMove: (inp) => {
+      if (getCondition(inp.target, 'TrappedInBattle')) {
+        return new Log().add('But it failed...')
+      }
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['SwitchOut']},
+        `${inp.target.species} is tossed aside!`)
+    },
+  },
   Clamp: {
     name: 'Clamp', type: 'Water',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent', contact: true,
@@ -2837,6 +2851,20 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.2),
   },
+  'Dragon Tail': {
+    name: 'Dragon Tail', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.9, criticalHit: 1, power: 0.8,
+    flavor: 'The user thrusts its tail forward so much the target is knocked away.',
+    aoe: 'Single Opponent', priority: -6, contact: true,
+    onAfterMove: (inp) => {
+      if (getCondition(inp.target, 'TrappedInBattle')) {
+        return new Log().add('But it failed...')
+      }
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['SwitchOut']},
+        `${inp.target.species} is tailed away!`)
+    },
+  },
   'Drain Punch': {
     name: 'Drain Punch', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
@@ -3734,7 +3762,7 @@ export const Movepool: Movepool = {
     name: 'Flip Turn', type: 'Water',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 1, power: 0.8,
-    flavor: 'The user charges forward and then says "eau revoir".',
+    flavor: "The user charges forward and then says 'eau revoir'.",
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       if (getCondition(inp.caster, 'TrappedInBattle')) {
@@ -6236,6 +6264,30 @@ export const Movepool: Movepool = {
       return weatherDependentHeal(inp)
     }
   },
+  'Mortal Spin': {
+    name: 'Mortal Spin',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0.5,
+    type: 'Normal',
+    flavor: 'Items on the field are removed. Anyone struck is now poisoned by venomous crystals.',
+    aoe: 'Nearby Opponents', zMoveFx: 'AccBuff1',
+    onAfterMove: (inp) => {
+      const {field, prefix} = inp
+      const log = new Log()
+      log.add('The field was cleared.')
+
+      field.sides[prefix].spikes = 0
+      field.sides[prefix].toxicSpikes = 0
+      field.sides[prefix].stealthRock = false
+      field.sides[prefix].sharpSteel = false
+      field.sides[prefix].stickyWeb = false
+      log.push(Poison(inp, 1))
+      return log
+    }
+  },
   'Mountain Gale': {
     name: 'Mountain Gale', type: 'Ice',
     attackKey: 'attack', defenseKey: 'defense',
@@ -7824,6 +7876,30 @@ export const Movepool: Movepool = {
       const log = new Log()
       field.weather = {...Weathers.Rain}
       log.add('It started to rain.')
+      return log
+    }
+  },
+  'Rapid Spin': {
+    name: 'Rapid Spin',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0.7,
+    type: 'Normal',
+    flavor: 'Items on the field are removed.',
+    aoe: 'Single Opponent', zMoveFx: 'AccBuff1',
+    onAfterMove: (inp) => {
+      const {caster, field, prefix} = inp
+      const log = new Log()
+      log.add('The field was cleared.')
+
+      field.sides[prefix].spikes = 0
+      field.sides[prefix].toxicSpikes = 0
+      field.sides[prefix].stealthRock = false
+      field.sides[prefix].sharpSteel = false
+      field.sides[prefix].stickyWeb = false
+      log.push(BUFF_STAT(caster, inp, 'speed', 1))
       return log
     }
   },
@@ -9488,7 +9564,7 @@ export const Movepool: Movepool = {
     name: 'Sticky Web', type: 'Bug',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
-    aoe: 'Single OpponentSelf',
+    aoe: 'Single Opponent',
     flavor: 'The user shoots out a sticky webbing across the opposing side of the field.',
     onBeforeMove: ({move, field, targetPrefix}) => {
       if (field.sides[targetPrefix].stickyWeb) {
@@ -10334,6 +10410,31 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Tidy Up': {
+    name: 'Tidy Up',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0.7,
+    type: 'Normal',
+    flavor: 'Items on the field are removed. The user feels better having cleaned.',
+    aoe: 'Self', zMoveFx: 'AccBuff1',
+    onAfterMove: (inp) => {
+      const {caster, field, prefix} = inp
+      const log = new Log()
+      log.add('The field was cleared.')
+
+      field.sides[prefix].spikes = 0
+      field.sides[prefix].toxicSpikes = 0
+      field.sides[prefix].stealthRock = false
+      field.sides[prefix].sharpSteel = false
+      field.sides[prefix].stickyWeb = false
+      log.push(BUFF_STAT(caster, inp, 'attack', 1))
+      log.push(BUFF_STAT(caster, inp, 'speed', 1))
+      return log
+    }
+  },
   'Topsy-Turvy': {
     name: 'Topsy-Turvy', type: 'Dark',
     attackKey: 'attack', defenseKey: 'defense',
@@ -10684,8 +10785,8 @@ export const Movepool: Movepool = {
       return msg
     }
   },
-  'U-Turn': {
-    name: 'U-Turn', type: 'Bug',
+  'U-turn': {
+    name: 'U-turn', type: 'Bug',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 1, power: 0.9,
     flavor: 'The user spins forward and then buzzes off.',

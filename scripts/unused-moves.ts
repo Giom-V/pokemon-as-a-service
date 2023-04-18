@@ -87,7 +87,12 @@ const introducedGen8: MoveId[] = [
 ]
 
 // Moves added to PotW starting with 2.8.x
-const potwIntroducedGen8: MoveId[] = []
+const potwIntroducedGen8: MoveId[] = [
+  'Spikes', 'Toxic Spikes', 'Stealth Rock', 'Sticky Web', 'Whirlwind', 'Roar',
+  'Parting Shot', 'Mean Look', 'Block', 'Fairy Lock', 'Teleport', 'Spider Web',
+  'U-turn', 'Volt Switch', 'Flip Turn', 'Circle Throw', 'Dragon Tail',
+  'Rapid Spin', 'Tidy Up', 'Mortal Spin',
+]
 
 const var5: MoveId[] = [
   ...introducedGen6,
@@ -117,7 +122,8 @@ const introducedGen9: MoveId[] = [
   'Chilling Water', 'Hyper Drill', 'Twin Beam', 'Double Shock',
   'Armor Cannon', 'Bitter Blade', 'Ruination', 'Lumina Crash',
   'Blazing Torque', 'Wicked Torque', 'Combat Torque', 'Noxious Torque',
-  'Magical Torque', 'Hydro Steam', 'Psyblade',
+  'Magical Torque', 'Hydro Steam', 'Psyblade', 'Flip Turn',
+  'Tidy Up', 'Mortal Spin',
 ]
 const potwIntroducedGen9: MoveId[] = []
 
