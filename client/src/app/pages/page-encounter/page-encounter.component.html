@@ -46,6 +46,12 @@
       <sprite-item item="zygardecube" *ngIf="charms.zygardecube" class="{{souvenirClass}}"
         (click)="openDialog('zygarde')" role="button">
       </sprite-item>
+      <sprite-item item="foragebag" *ngIf="charms.foragebag" class="{{souvenirClass}}"
+        (click)="openDialog('foragebag')" role="button">
+      </sprite-item>
+      <sprite-item item="itemfinder" *ngIf="charms.itemfinder" class="{{souvenirClass}}"
+        (click)="openDialog('itemfinder')" role="button">
+      </sprite-item>
 
       <div>
         You are currently in <strong>{{location.label}}</strong>.
@@ -357,6 +363,75 @@
   </p>
   <p *ngIf="souvenirClass === 'disabled'">
     All of the cells has been collected from this area. Try traveling to someplace new.
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dforage>
+  <h1>Forage Bag</h1>
+  <p>
+    In some locations, particularly in flowery areas, you may collect colorful
+    nectar. These nectars can have an interesting effect on a particular
+    Pokémon.
+  </p>
+  <ul>
+    <li>
+      <sprite-item item="rednectar"></sprite-item> ×{{user?.items.rednectar}}
+    </li>
+    <li>
+      <sprite-item item="yellownectar"></sprite-item> ×{{user?.items.yellownectar}}
+    </li>
+    <li>
+      <sprite-item item="pinknectar"></sprite-item> ×{{user?.items.pinknectar}}
+    </li>
+    <li>
+      <sprite-item item="purplenectar"></sprite-item> ×{{user?.items.purplenectar}}
+    </li>
+  </ul>
+  <p *ngIf="souvenirClass === 'disabled'">
+    All of the nectar has been collected from this area. Try traveling to someplace new.
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #ditemfinder>
+  <h1>Item Finder</h1>
+  <p>
+    Once you hold the item finder, you may see it activate near some Pokémon.
+    All kinds of odd metal treasure can be found just below the ground.
+  </p>
+  <p>
+    Sometimes it activates near a small Pokémon holding a coin. It always flees
+    before you have a chance to catch it.
+  </p>
+  <ul>
+    <li>
+      <sprite-item item="bottlecaphp"></sprite-item> ×{{user?.items.bottlecaphp}}
+    </li>
+    <li>
+      <sprite-item item="bottlecapatk"></sprite-item> ×{{user?.items.bottlecapatk}}
+    </li>
+    <li>
+      <sprite-item item="bottlecapdef"></sprite-item> ×{{user?.items.bottlecapdef}}
+    </li>
+    <li>
+      <sprite-item item="bottlecapspa"></sprite-item> ×{{user?.items.bottlecapspa}}
+    </li>
+    <li>
+      <sprite-item item="bottlecapspd"></sprite-item> ×{{user?.items.bottlecapspd}}
+    </li>
+    <li>
+      <sprite-item item="bottlecapspe"></sprite-item> ×{{user?.items.bottlecapspe}}
+    </li>
+    <li>
+      <sprite-item item="strangesouvenir"></sprite-item> ×{{user?.items.strangesouvenir}}
+    </li>
+    <li>
+      <sprite-item item="gimmighoulcoin"></sprite-item> ×{{user?.items.gimmighoulcoin}}
+    </li>
+  </ul>
+  <p *ngIf="souvenirClass === 'disabled'">
+    The item finder has stopped beeping. Everything has been collected from this area. Try traveling to someplace new.
   </p>
   <button mat-button (click)="closeHelp()">Close</button>
 </dialog>

@@ -47,6 +47,8 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('dsoot') dialogSoot: ElementRef
   @ViewChild('dkeystone') dialogKeystone: ElementRef
   @ViewChild('dzygarde') dialogZygarde: ElementRef
+  @ViewChild('dforage') dialogForage: ElementRef
+  @ViewChild('ditemfinder') dialogItemFinder: ElementRef
   @ViewChild('tutorial') tutorial: ElementRef
   @ViewChild('fs') friendSafariSelector: FriendSafariComponent
   user?: Users.Doc
@@ -93,6 +95,8 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       unownreport: this.user.items.unownreport > 0,
       oddkeystone: this.user.items.oddkeystone > 0,
       zygardecube: this.user.items.zygardecube > 0,
+      foragebag: this.user.items.foragebag > 0,
+      itemfinder: this.user.items.itemfinder > 0,
     }
   }
 
@@ -182,6 +186,8 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       'soot': this.dialogSoot,
       'keystone': this.dialogKeystone,
       'zygarde': this.dialogZygarde,
+      'forage': this.dialogForage,
+      'itemfinder': this.dialogItemFinder,
     }
   }
 
