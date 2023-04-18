@@ -165,7 +165,7 @@ export class FirebaseService {
           // Update any related UI in client
           .then(_ => this.refreshUser())
       }
-      // this.userData = defaultUser
+      // this.userData = tomstep as unknown as Users.Doc
       this.userSubject.next(this.userData)
       if (data.settings.disableRealtime) {
         console.log('Unsubscribe from realtime updates')

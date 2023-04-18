@@ -34,6 +34,7 @@ export class AchievementsService {
   currentPokemon?: Partial<Record<string, number>>
   toast?: ElementRef<HTMLDivElement>
   events: AchievementEvent[]
+  requirements?: Requirements;
 
   constructor(
     private firebase: FirebaseService,
@@ -41,9 +42,9 @@ export class AchievementsService {
   ) {
     this.firebase.subscribeUser(async user => {
       if (!user) return
+      this.requirements = await getQuestArgs(this.user, this.locations, this.firebase)
       if (user.settings.flagAchievementService) return // Turn off
       this.user = user
-      const r = await getQuestArgs(this.user, this.locations, this.firebase)
       if (!this.currentItems) {
         this.currentItems = this.user.items
       }
@@ -52,7 +53,7 @@ export class AchievementsService {
       }
       const progress = []
 
-      await this.fetchProgress(this.user, r, progress)
+      await this.fetchProgress(this.user, this.requirements, progress)
       await this.fetchEvents(this.user, this.events)
 
       console.debug('Achievements Service', progress.length, progress)
