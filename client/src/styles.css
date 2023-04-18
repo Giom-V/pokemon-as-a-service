@@ -201,6 +201,7 @@ button[mat-button] {
   border-radius: 3px;
   text-transform: uppercase;
   transition: all 0.3s;
+  user-select: none;
 }
 
 button[mat-button]:hover {
@@ -501,6 +502,8 @@ img.right {
 dialog[open]::backdrop {
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(2px);
+  /** Does not work today */
+  transition: backdrop-filter .5s ease;
 }
 
 .mat-stepper-horizontal {
