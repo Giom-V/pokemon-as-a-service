@@ -21,6 +21,8 @@ test('requirePokemon', t => {
     [Pokemon(I.Wormadam, {form: 'plant', gender: 'female', shiny: true})]: 1,
     [Pokemon(I.Wormadam, {form: 'sandy', gender: 'female', variant: 2})]: 1,
     [Pokemon(I.Wormadam, {form: 'trash'})]: 1,
+    [Pokemon(I.Exeggutor, {form: 'alolan'})]: 1,
+    [Pokemon(I.Marowak, {})]: 1,
   }
   const pokemonKeys = Object.entries(pokemon).filter(([k, v]) => v > 0).map(([k, v]) => k) as PokemonId[]
   const pokemonBadges = Object.entries(pokemon)
@@ -65,6 +67,7 @@ test('requirePokemon', t => {
   t.true(simpleRequirePotw(P.Shellos)(r))
   t.true(simpleRequirePotw(P.Castform)(r))
   t.true(complexRequirePotw(P.Castform, {form: 'rainy'})(r))
+  t.true(complexRequirePotw(P.Exeggutor, {form: 'alolan'})(r))
   t.true(requirePotw([
     [P.Wormadam, {form: 'plant'}],
     [P.Wormadam, {form: 'sandy'}],
@@ -78,5 +81,6 @@ test('requirePokemon', t => {
   ])(r))
   t.false(simpleRequirePotwArr([P.Castform, P.Chimecho])(r))
   t.false(complexRequirePotw(P.Castform, {form: 'snowy'})(r))
+  t.false(complexRequirePotw(P.Marowak, {form: 'alolan'})(r))
   t.false(requireType('Bug', 100)(r))
 })

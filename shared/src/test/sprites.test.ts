@@ -114,13 +114,20 @@ test('Verify strange Pkmn cases', t => {
 
 test('Check all Pkmn', t => {
   const pkmn = Object.entries(datastore)
+  let checkFail = false
   pkmn.forEach(([key, p]) => {
     const badge = new TeamsBadge(key as BadgeId)
     const sprite = S.pkmn(key as BadgeId)
     badge.shiny = true
     const sprite2 = S.pkmn(badge.toSprite())
-    t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
-    t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
+    if (!fs.existsSync(`../${sprite}`)) {
+      checkFail = true
+      t.log(`Cannot find sprite ${sprite}`)
+    }
+    if (!fs.existsSync(`../${sprite2}`)) {
+      checkFail = true
+      t.log(`Cannot find sprite ${sprite2}`)
+    }
     if (p.gender) {
       p.gender.forEach(g => {
         badge.gender = g
@@ -128,8 +135,14 @@ test('Check all Pkmn', t => {
         const sprite = S.pkmn(badge.toString())
         badge.shiny = true
         const sprite2 = S.pkmn(badge.toString())
-        t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
-        t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
+        if (!fs.existsSync(`../${sprite}`)) {
+          checkFail = true
+          t.log(`Cannot find sprite ${sprite}`)
+        }
+        if (!fs.existsSync(`../${sprite2}`)) {
+          checkFail = true
+          t.log(`Cannot find sprite ${sprite2}`)
+        }
       })
     }
     if (p.syncableForms) {
@@ -140,8 +153,14 @@ test('Check all Pkmn', t => {
         const sprite = S.pkmn(badge.toString())
         badge.shiny = true
         const sprite2 = S.pkmn(badge.toString())
-        t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
-        t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
+        if (!fs.existsSync(`../${sprite}`)) {
+          checkFail = true
+          t.log(`Cannot find sprite ${sprite}`)
+        }
+        if (!fs.existsSync(`../${sprite2}`)) {
+          checkFail = true
+          t.log(`Cannot find sprite ${sprite2}`)
+        }
       })
     }
     if (p.mega) {
@@ -153,4 +172,5 @@ test('Check all Pkmn', t => {
       t.true(fs.existsSync(`../images/sprites/pokemon/${key}-gmax-shiny.png`), `Cannot find shiny sprite GMax ${p.species} ${key}-gmax-shiny.png`)
     }
   })
+  t.false(checkFail)
 })
