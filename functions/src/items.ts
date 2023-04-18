@@ -340,19 +340,22 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
   }
 }
 
-async function createRaidFromSlate(item: ItemId, user: Users.Doc, userId: string, t: SalamanderTxn, ref: SalamanderRef) {
+async function createRaidFromSlate(item: ItemId, user: Users.Doc, userId: string, t: SalamanderTxn, ref: SalamanderRef, slateSeed: number) {
   const boss = randomItem(slateItems[item]!)
   const badge = Badge.fromLegacy(boss)
   badge.personality.variant = randomVariant(Pkmn.get(boss)!)
   // Create Raid
   const location = await getLocation(user.location)
-  const newRaid = await db.collection('raids').add<DbRaid>({
+  const newRaidId = `slate-${userId}-${slateSeed}`
+  const newRaidRef = db.collection('raids').doc(newRaidId)
+  await newRaidRef.set<DbRaid>({
     boss: badge.toLegacyString(),
     host: userId,
     isPublic: false,
     location: user.location,
     locationLabel: Globe[user.location].label,
     locationWeather: location.forecast ?? 'Sunny',
+
     playerList: [userId],
     rating: 11,
     state: 0,
@@ -372,7 +375,7 @@ async function createRaidFromSlate(item: ItemId, user: Users.Doc, userId: string
   // Decrement slate from bag
   user.items[item]!--
   // Update user raidActive
-  user.raidActive![newRaid.id] = {
+  user.raidActive![newRaidId] = {
     boss,
     rating: 11,
     reason: 'Host',
@@ -392,13 +395,14 @@ async function createRaidFromSlate(item: ItemId, user: Users.Doc, userId: string
     name1: badge.toLabel(),
     name2: badge.toLabel(),
     changeType: 'RESTORED',
-    raidId: newRaid.id,
+    raidId: newRaidId,
   }
 }
 
 async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<F.UseItem.Res> {
   const {item} = data
   const itemDb = ITEMS[item]
+  const slateSeed = Date.now() // To only allow one slate raid to be created per-run
   if (!itemDb.direct) {
     throw new functions.https.HttpsError('failed-precondition', `${item} cannot be used like this`)
   }
@@ -421,7 +425,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
     }
 
     if (Object.keys(slateItems).includes(item)) {
-      return createRaidFromSlate(item, user, userId, t, ref)
+      return createRaidFromSlate(item, user, userId, t, ref, slateSeed)
     }
 
     // We can use it.
