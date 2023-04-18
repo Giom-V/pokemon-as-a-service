@@ -110,7 +110,7 @@ export const FriendSafariMap: FriendSafariMapping = {
   B: [P.Sableye, P.Absol, P.Liepard, P.Inkay], // Dark
   C: [P.Seadra, P.Swablu, P.Deino, P.Skrelp], // Dragon
   D: [P.Manectric, P.Luxio, P.Zebstrika, P.Galvantula], // Electric
-  E: [P.Clefairy, P.Floette, P.Carbink, P.Cottonee], // Fairy
+  E: [P.Clefairy, Potw(P.Floette, {form: 'white'}), P.Carbink, P.Cottonee], // Fairy
   F: [P.Makuhita, P.Breloom, P.Tyrogue, P.Croagunk], // Fighting
   G: [P.Vulpix, P.Braixen, P.Fletchinder, P.Houndour], // Fire
   H: [P.Tropius, P.Rufflet, P.Fletchinder, P.Hawlucha], // Flying

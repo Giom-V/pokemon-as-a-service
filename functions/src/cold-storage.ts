@@ -7,6 +7,7 @@ import * as B3 from '../../shared/src/badge3'
 import { Users } from './db-types';
 import { addPokemon, hasPokemon, removePokemon } from './users.utils';
 import { get } from '../../shared/src/pokemon';
+import * as A from './adventure-log'
 
 const db = salamander(admin.firestore())
 
@@ -129,6 +130,10 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       const bostr = badge3.toOriginalString()
       const bstr = badge3.toString()
       const bleg = badge3.toLegacyString()
+      await A.updatePokedex(t._raw, {
+        userId,
+        speciesId: bleg,
+      })
       // Look up OriginalString, convert to String
       const checkArr: PokemonId[] = Array(count).fill(bostr)
       if (!hasPokemon(user, checkArr)) {

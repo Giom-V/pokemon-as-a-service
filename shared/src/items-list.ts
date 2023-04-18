@@ -3042,6 +3042,11 @@ const ITEMS_KEY = {
     description: 'A high-tech version of the classic atlas. It provides you with a graphical layout of places in the world, along with several toggleable layers. View it in the location dialog.',
     buy: 0, sell: 0,
   }),
+  clearbell: assert<Item>({
+    label: 'Clear Bell', category: 'key',
+    description: 'A pretty bell. This should not be owned by anyone.',
+    buy: 0, sell: 0,
+  }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
