@@ -1765,6 +1765,21 @@ export const Movepool: Movepool = {
     },
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -2)
   },
+  'Ceaseless Edge': {
+    name: 'Ceaseless Edge',
+    accuracy: 0.9,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.85,
+    type: 'Dark',
+    flavor: 'The target is struck by a shell blade with tiny fractures. Sharp spikes are left behind afterwards.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      inp.field.sides[inp.targetPrefix].spikes = Math.min(inp.field.sides[inp.targetPrefix].spikes + 1, 3) as 1 | 2 | 3
+      return new Log().add('Sharp spikes fell on the field')
+    }
+  },
   Celebrate: {
     name: 'Celebrate', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Self',
@@ -1830,6 +1845,29 @@ export const Movepool: Movepool = {
     flavor: "The user sprays the target with ice water. The target's attack subsequently drops",
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -1)
+  },
+  'Chilly Reception': {
+    name: 'Chilly Reception', type: 'Ice',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: "The user tells a bad joke. Big ooph. Super cringe. They are so embarrassed they retreat.",
+    aoe: 'Self', priority: 0,
+    onBeforeMove: ({caster, move}) => {
+      move.type = 'Status'
+      if (getCondition(caster, 'TrappedInBattle')) {
+        move.failed = true
+        return new Log().add('But it failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+        `${inp.caster.species} is too embarassed to show its face!`))
+      inp.field.weather = {...Weathers['Snowscape']}
+      log.add('A light snow began falling.')
+      return log
+    },
   },
   'Chip Away': {
     name: 'Chip Away', type: 'Normal',
@@ -1976,6 +2014,20 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
       log.push(BUFF_STAT(inp.caster, inp, 'defense', 1))
       return log
+    }
+  },
+  'Collision Course': {
+    name: 'Collision Course', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.2, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user strikes like a large asteroid. Super-effective hits are much more effective.',
+    onBeforeMove: (inp) => {
+      const multiplier = typeMatchup['Fighting'][inp.target.type1] * typeMatchup['Fighting'][inp.target.type2 ?? inp.target.type1]
+      if (multiplier > 1) {
+        inp.move.power *= 1.5
+      }
+      return new Log()
     }
   },
   'Combat Torque': {
@@ -3113,6 +3165,20 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  'Electro Drift': {
+    name: 'Electro Drift', type: 'Electric',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.2, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user strikes like a swift robot. Super-effective hits are much more effective.',
+    onBeforeMove: (inp) => {
+      const multiplier = typeMatchup['Electric'][inp.target.type1] * typeMatchup['Electric'][inp.target.type2 ?? inp.target.type1]
+      if (multiplier > 1) {
+        inp.move.power *= 1.5
+      }
+      return new Log()
+    }
+  },
   Electroweb: {
     name: 'Electroweb',
     accuracy: 0.95,
@@ -3878,14 +3944,13 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
       console.log('Focus', caster.conditions)
-      const focusing = getCondition(caster, 'Focused')
+      const cantFocus = getCondition(caster, 'AlreadyHit')
       const log = new Log()
-      if (!focusing) {
+      if (cantFocus) {
         move.failed = true
-        return APPLY_TEMP_STATUS(caster, ConditionMap.Focused)
+        return new Log().add(`${caster.species} broke its concentration`)
       }
       log.add(`${caster.species} released its focus`)
-      removeCondition(caster, 'Focused')
       return log
     },
   },
@@ -4173,6 +4238,15 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: RECHARGE
   },
+  'Gigaton Hammer': {
+    name: 'Gigaton Hammer', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.8, criticalHit: 1, accuracy: 1,
+    flavor: 'The user slams a massive hammer down. Afterwards, its wrists will be sore and cannot use the same move again.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.HammerTime},
+      `${inp.caster} needs to put some ice on its wrists.`)
+  },
   'Glacial Lance': {
     name: 'Glacial Lance', type: 'Ice',
     attackKey: 'attack', defenseKey: 'defense',
@@ -4187,6 +4261,15 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with a frosty breath. This may lower the target\'s speed.',
     aoe: 'Nearby Opponents',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
+  },
+  'Glaive Rush': {
+    name: 'Glaive Rush', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.4, criticalHit: 1, accuracy: 1,
+    flavor: 'The user charges recklessly into the target. Afterwards, it will be highly vulnerable to counter-attacks.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.Glaiven},
+      `${inp.caster} is highly vulnerable.`)
   },
   'Glare': {
     name: 'Glare',
@@ -4796,6 +4879,16 @@ export const Movepool: Movepool = {
         return logHeal(target, 1)
       }
       return new Log()
+    }
+  },
+  'Hold Hands': {
+    name: 'Hold Hands', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 1, accuracy: Infinity, aoe: 'Single Ally',
+    flavor: 'The user holds hands with an ally.',
+    onBeforeMove: noop,
+    onAfterMove: ({caster, target}) => {
+      return new Log().add(`${caster.species} grabs onto ${target.species}'s hand. Cute.`)
     }
   },
   'Hone Claws': {
@@ -5463,6 +5556,18 @@ export const Movepool: Movepool = {
       return new Log()
     }
   },
+  'Last Respects': {
+    name: 'Last Respects', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.7, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user conjures the souls of its fainted allies to unleash more damage.',
+    onBeforeMove: (inp) => {
+      const faintedAllies = inp.casters.filter(c => c.fainted).length
+      inp.move.power += 0.5 * Math.min(faintedAllies, 5) // Cannot grow greater than 5 allies
+      return new Log()
+    },
+  },
   'Lava Plume': {
     name: 'Lava Plume',
     accuracy: 1,
@@ -5954,6 +6059,21 @@ export const Movepool: Movepool = {
     power: 1, criticalHit: 1, accuracy: 0.85,
     flavor: 'The target is hit by a punch with lots of energy.',
     aoe: 'Single Opponent', contact: true,
+  },
+  'Memento': {
+    name: 'Memento', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: 1,
+    flavor: 'The user faints but places a curse on the target that makes them weaker in battle.',
+    aoe: 'Single Opponent',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(BUFF_STAT(inp.target, inp, 'attack', -2))
+      log.push(BUFF_STAT(inp.target, inp, 'spAttack', -2))
+      log.push(logDamage(inp.caster, inp.caster.totalHp, true))
+      return log
+    }
   },
   'Metal Burst': {
     name: 'Metal Burst',
@@ -6876,6 +6996,44 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: BUFF_ALL
   },
+  'Order Up': {
+    name: 'Order Up', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user serves the target. If there is a Tatsugiri, the user gains sushi powers.',
+    onAfterMove: (inp) => {
+      const forms = {
+        curly: false,
+        droopy: false,
+        stretchy: false,
+      }
+      for (const c of inp.casters) {
+        // if (c.badge.id === Tatsugiri) {
+        //   if (c.badge.personality.form === 'curly') {
+        //     forms.curly = true
+        //   }
+        //   if (c.badge.personality.form === 'droopy') {
+        //     forms.droopy = true
+        //   }
+        //   if (c.badge.personality.form === 'stretchy') {
+        //     forms.stretchy = true
+        //   }
+        // }
+      }
+      const log = new Log()
+      if (forms.curly) {
+        log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
+      }
+      if (forms.droopy) {
+        log.push(BUFF_STAT(inp.caster, inp, 'defense', 1))
+      }
+      if (forms.stretchy) {
+        log.push(BUFF_STAT(inp.caster, inp, 'speed', 1))
+      }
+      return log
+    }
+  },
   'Origin Pulse': {
     name: 'Origin Pulse', type: 'Water',
     aoe: 'Nearby Opponents',
@@ -7781,6 +7939,20 @@ export const Movepool: Movepool = {
   'Rage': {
     name: 'Rage', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, power: 0.7, criticalHit: 1, aoe: 'Single Opponent', contact: true,
+    flavor: 'The user strikes with anger. The more it is hit, the angrier it gets.',
+    onBeforeMove: ({caster, move}) => {
+      const status = getCondition(caster, 'TimesHit')
+      if (status) {
+        const dmgBonus = Math.min(status.p!.rageFist ?? 0, 6)
+        move.power += 0.5 * dmgBonus
+      }
+      return new Log()
+    }
+  },
+  'Rage Fist': {
+    name: 'Rage Fist', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, power: 0.4, criticalHit: 1, aoe: 'Single Opponent', contact: true,
     flavor: 'The user strikes with anger. The more it is hit, the angrier it gets.',
     onAfterMove: (inp) => {
@@ -8244,6 +8416,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: RECHARGE,
   },
+  'Rolling Kick': {
+    name: 'Rolling Kick', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, accuracy: 0.85, criticalHit: 1,
+    flavor: 'The user charges with its legs stretched outwards. The target might flinch.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Flinch(inp, 0.3),
+  },
   Rollout: {
     name: 'Rollout',
     accuracy: 0.9,
@@ -8365,6 +8545,15 @@ export const Movepool: Movepool = {
     onAfterMoveOnce: ({caster}) => {
       return new Log().add(`${caster.species} covered itself and allies in a mystical veil`)
     },
+  },
+  'Salt Cure': {
+    name: 'Salt Cure', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.6, criticalHit: 1, accuracy: 1,
+    flavor: 'The user lays out the target and prepares them for salt curing. Water and Steel-type Pokémon are quite susceptible.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...ConditionMap.SaltCure},
+      `${inp.target} began salt curing.`)
   },
   'Sand Attack': {
     name: 'Sand Attack', type: 'Ground',
@@ -9145,6 +9334,23 @@ export const Movepool: Movepool = {
       return new Log()
     },
   },
+  'Snowscape': {
+    name: 'Snowscape',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Ice',
+    flavor: 'The user conjurs a snowstorm onto the field. This helps Ice-types in defending themselves in battle.',
+    aoe: 'Self', zMoveFx: 'SpdBuff1',
+    onAfterMove: ({field}) => {
+      const log = new Log()
+      field.weather = {...Weathers['Snowscape']}
+      log.add('A light snow began falling.')
+      return log
+    }
+  },
   Soak: {
     name: 'Soak', type: 'Water',
     attackKey: 'attack', defenseKey: 'defense',
@@ -9404,6 +9610,14 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, ConditionMap.ProtectSpiky,
       `${inp.caster.species} protected itself`)
   },
+  'Spin Out': {
+    name: 'Spin Out', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.2, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user rushes forward in a spinning tackle. They side-swipe the target and as a result loses speed.',
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', -2),
+  },
   'Spirit Break': {
     name: 'Spirit Break', type: 'Fairy',
     attackKey: 'attack', defenseKey: 'defense',
@@ -9425,6 +9639,32 @@ export const Movepool: Movepool = {
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
         `${target.species} is trapped in the battle.`)
+    }
+  },
+  'Spit Up': {
+    name: 'Spit Up', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.2, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user throws up its Stockpile upon the target.',
+    onBeforeMove: (inp) => {
+      const status = getCondition(inp.caster, 'Stockpiling')
+      if (!status) {
+        inp.move.failed = true
+        return new Log().add('There is no stockpile to release')
+      }
+      const {stockpile} = status.p!
+      inp.move.power += stockpile!
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      const status = getCondition(inp.caster, 'Stockpiling')!
+      const stockpile = status.p!.stockpile!
+      status.p!.stockpile = 0
+      const log = new Log()
+      log.push(BUFF_STAT(inp.caster, inp, 'defense', -stockpile))
+      log.push(BUFF_STAT(inp.caster, inp, 'spDefense', -stockpile))
+      return log
     }
   },
   Splash: {
@@ -9579,6 +9819,38 @@ export const Movepool: Movepool = {
       return new Log().add('Long lines of webbing landed on the field')
     }
   },
+  Stockpile: {
+    name: 'Stockpile', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self',
+    flavor: 'The user builds up its stocks. Its defenses rise as well.',
+    onBeforeMove: (inp) => {
+      const status = getCondition(inp.caster, 'Stockpiling')
+      if (status?.p?.stockpile !== undefined && status?.p?.stockpile >= 3) {
+        inp.move.failed = true
+        return new Log().add('The pile is as stocked as it is going to get.')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      const status = getCondition(inp.caster, 'Stockpiling')
+      let sp = 1
+      if (status) {
+        status.p!.stockpile! += 1
+        sp = status.p!.stockpile!
+      } else {
+        const stockpile = {...ConditionMap['Stockpiling']}
+        stockpile.p!.stockpile = 1
+        APPLY_TEMP_STATUS(inp.caster, stockpile)
+      }
+      const log = new Log()
+      log.add(`${inp.caster.species} is stockpiling ${sp}`)
+      log.push(BUFF_STAT(inp.caster, inp, 'defense', 1))
+      log.push(BUFF_STAT(inp.caster, inp, 'spDefense', 1))
+      return log
+    }
+  },
   Stomp: {
     name: 'Stomp',
     accuracy: 1,
@@ -9602,6 +9874,21 @@ export const Movepool: Movepool = {
         move.power *= 2
       }
       return new Log()
+    }
+  },
+  'Stone Axe': {
+    name: 'Stone Axe',
+    accuracy: 0.9,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.85,
+    type: 'Rock',
+    flavor: 'The target is struck by a fulcrum with a stone at the end. Stone splinters are left behind afterwards.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      inp.field.sides[inp.targetPrefix].stealthRock = true
+      return new Log().add('Stone splinters fell on the field')
     }
   },
   'Stone Edge': {
@@ -9824,6 +10111,24 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     contact: true,
   },
+  "Super Fang": {
+    name: "Super Fang", type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.01, accuracy: 0.9, criticalHit: 0,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user drives its sharp jaws into the target, delivering a halving blow.',
+    onBeforeMove: ({target, move}) => {
+      move.power = 0 // Zero out
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+        return new Log().add('The move failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: ({target}) => {
+      return logDamage(target, target.currentHp / 2)
+    }
+  },
   Superpower: {
     name: 'Superpower',
     accuracy: 1,
@@ -9894,6 +10199,32 @@ export const Movepool: Movepool = {
       const log = new Log()
       log.push(BUFF_STAT(inp.target, inp, 'attack', 2))
       log.push(Confuse(inp, 1))
+      return log
+    }
+  },
+  'Swallow': {
+    name: 'Swallow', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self', recovery: true,
+    flavor: 'The user swallows its Stockpile and heals itself.',
+    onBeforeMove: (inp) => {
+      const status = getCondition(inp.caster, 'Stockpiling')
+      if (!status) {
+        inp.move.failed = true
+        return new Log().add('There is no stockpile to swallow')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      const status = getCondition(inp.caster, 'Stockpiling')!
+      const stockpile = status.p!.stockpile!
+      status.p!.stockpile = 0
+      const log = new Log()
+      const ratio = [8, 4, 2, 1]
+      log.push(logHeal(inp.caster, inp.caster.totalHp / ratio[stockpile]))
+      log.push(BUFF_STAT(inp.caster, inp, 'defense', -stockpile))
+      log.push(BUFF_STAT(inp.caster, inp, 'spDefense', -stockpile))
       return log
     }
   },
@@ -10209,6 +10540,28 @@ export const Movepool: Movepool = {
       return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
         `${inp.caster.species} noped out of there!`)
     },
+  },
+  'Tera Blast': {
+    name: 'Tera Blast', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user draws upon tera crystals to launch a strong attack.',
+    onGetType: (caster) => {
+      const status = getCondition(caster, 'Terastalized')
+      if (status) {
+        return status.p!.type!
+      }
+      return 'Normal'
+    },
+    onBeforeMove: (inp) => {
+      if (inp.caster.attack > inp.caster.spAttack) {
+        // Swap
+        inp.move.attackKey = 'attack'
+        inp.move.defenseKey = 'defense'
+      }
+      return new Log()
+    }
   },
   'Terrain Pulse': {
     name: 'Terrain Pulse',

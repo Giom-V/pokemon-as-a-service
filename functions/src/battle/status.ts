@@ -226,6 +226,7 @@ const FloatUnintentional = assert<Status>({
   },
 })
 
+/** @deprecated */
 const Focused = assert<Status>({
   name: 'Focused',
   turnsActive: 0,
@@ -1096,6 +1097,86 @@ const Raging = assert<Status>({
   },
 })
 
+// Times hit for Rage Fist
+const TimesHit = assert<Status>({
+  name: 'TimesHit', turnsActive: 0,
+})
+
+const Stockpiling = assert<Status>({
+  name: 'Stockpiling', turnsActive: 0,
+})
+
+const Terastalized = assert<Status>({
+  name: 'Terastalized', turnsActive: 0,
+  onTargetMove: (inp) => {
+    const status = getCondition(inp.caster, 'Terastalized')
+    if (status) {
+      if (inp.move.type === status.p?.type) {
+        inp.move.power *= 1.5
+      }
+    }
+    return new Log()
+  },
+})
+
+const Glaiven = assert<Status>({
+  name: 'Glaiven', turnsActive: 0,
+  onTargetMove: (inp) => {
+    const status = getCondition(inp.caster, 'Glaiven')
+    if (status) {
+      inp.move.power *= 2 // Moves are twice as damaging
+      inp.move.accuracy = Infinity // And cannot miss
+    }
+    return new Log()
+  },
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive > 1) {
+      removeCondition(target, 'Glaiven')
+    }
+    return new Log()
+  }
+})
+
+const HammerTime = assert<Status>({
+  name: 'HammerTime', turnsActive: 0,
+  onTargetMove: (inp) => {
+    const status = getCondition(inp.caster, 'HammerTime')
+    if (status && inp.move.name === 'Gigaton Hammer') {
+      inp.move.failed = true
+      return new Log().add('Its wrists are still a bit wobbly. The move failed.')
+    }
+    return new Log()
+  },
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive > 1) {
+      removeCondition(target, 'HammerTime')
+    }
+    return new Log()
+  }
+})
+
+const SaltCure = assert<Status>({
+  name: 'SaltCure',
+  turnsActive: 0,
+  onTurnEnd: (target) => { 
+    const log = new Log()
+    log.add(`${target.species} is curing`)
+    let multiplier = 8
+    if (['Water', 'Steel'].includes(target.type1)) {
+      multiplier = 4
+    }
+    if (['Water', 'Steel'].includes(target.type2 ?? target.type1)) {
+      multiplier = 4
+    }
+    
+    if (getCondition(target, 'Raid')) {
+      multiplier *= 64
+    }
+    log.push(logDamage(target, target.totalHp / multiplier, true))
+    return log
+  },
+})
+
 export const StatusMap = {
   Asleep,
   Burn,
@@ -1446,6 +1527,12 @@ export const ConditionMap = {
   TrappedInBattle,
   Raging,
   MaxGuard,
+  Terastalized,
+  Glaiven,
+  HammerTime,
+  TimesHit,
+  Stockpiling,
+  SaltCure,
 }
 
 export type StatusId = keyof typeof StatusMap;

@@ -234,6 +234,9 @@ interface StatusField {
   Roost?: boolean
   Rest?: boolean
   caster?: Pokemon
+  type?: Type
+  rageFist?: number
+  stockpile?: number
 }
 
 /**

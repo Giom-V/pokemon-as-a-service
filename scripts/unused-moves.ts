@@ -84,6 +84,7 @@ const introducedGen8: MoveId[] = [
   'Victory Dance', 'Chloroblast', 'Mountain Gale', 'Barb Barrage', 'Shelter',
   'Esper Wing', 'Bitter Malice', 'Infernal Parade', 'Mystical Power',
   'Raging Fury', 'Triple Arrows', 'Lunar Blessing', 'Take Heart',
+  'Ceaseless Edge', 'Stone Axe',
 ]
 
 // Moves added to PotW starting with 2.8.x
@@ -91,7 +92,8 @@ const potwIntroducedGen8: MoveId[] = [
   'Spikes', 'Toxic Spikes', 'Stealth Rock', 'Sticky Web', 'Whirlwind', 'Roar',
   'Parting Shot', 'Mean Look', 'Block', 'Fairy Lock', 'Teleport', 'Spider Web',
   'U-turn', 'Volt Switch', 'Flip Turn', 'Circle Throw', 'Dragon Tail',
-  'Rapid Spin', 'Tidy Up', 'Mortal Spin',
+  'Rapid Spin', 'Memento', 'Rolling Kick', 'Super Fang',
+  'Stockpile', 'Spit Up', 'Swallow', 'Hold Hands',
 ]
 
 const var5: MoveId[] = [
@@ -123,7 +125,9 @@ const introducedGen9: MoveId[] = [
   'Armor Cannon', 'Bitter Blade', 'Ruination', 'Lumina Crash',
   'Blazing Torque', 'Wicked Torque', 'Combat Torque', 'Noxious Torque',
   'Magical Torque', 'Hydro Steam', 'Psyblade', 'Flip Turn',
-  'Tidy Up', 'Mortal Spin',
+  'Tidy Up', 'Mortal Spin', 'Snowscape', 'Chilly Reception',
+  'Collision Course', 'Electro Drift', 'Order Up', 'Last Respects'
+  'Spin Out', 'Salt Cure', 'Glaive Rush', 'Gigaton Hammer', 'Rage Fist',
 ]
 const potwIntroducedGen9: MoveId[] = []
 
