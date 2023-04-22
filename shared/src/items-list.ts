@@ -250,7 +250,7 @@ const RKS_MEMORY = (type: Type): Item => {
   return {
     label: `${type} Memory`,
     category: 'battle',
-    buy: 0, sell: 3,
+    buy: 0, sell: 6,
     description: `An item to be held by a specific Pokémon. It contains ${type}-type data and changes its type.`,
     battle: true,  }
 }
@@ -3090,6 +3090,8 @@ type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
   | 'Slime' | 'Feather' | 'Wool' | 'Pearl' | 'Gas' | 'Fluff' | 'Dust' | 'Needle'
   | 'Leaf' | 'Fragment' | 'Husk' | 'Tuft' | 'Screw' | 'Sparks' | 'Gem' | 'Tears'
   | 'Key' | 'Pollen' | 'Powder' | 'Rock' | 'Shell' | 'Scrap' | 'Sand' | 'Mud'
+  | 'Parcel' | 'Chip' | 'Thread' | 'Berries' | 'Eyelash' | 'Fang' | 'Juice'
+  | 'Spines' | 'Mucus'
 
 const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
   return assert<Item>({
@@ -3223,13 +3225,18 @@ const ITEMS_MATERIALS = {
   tmm_magikarp: PokemonMaterial('Magikarp', 'Scales'),
   tmm_dratini: PokemonMaterial('Dratini', 'Scales'),
   tmm_igglybuff: PokemonMaterial('Igglybuff', 'Fluff'),
+  tmm_hoppip: PokemonMaterial('Hoppip', 'Leaf'),
   tmm_mareep: PokemonMaterial('Mareep', 'Wool'),
   tmm_sunkern: PokemonMaterial('Sunkern', 'Leaf'),
   tmm_wooper: PokemonMaterial('Wooper', 'Slime'),
   tmm_pineco: PokemonMaterial('Pineco', 'Husk'),
+  tmm_qwilfish: PokemonMaterial('Qwilfish', 'Spines'),
   tmm_sneasel: PokemonMaterial('Sneasel', 'Claw'),
   teddiursaclaw: PokemonMaterial('Teddiursa', 'Claw'),
+  tmm_delibird: PokemonMaterial('Delibird', 'Parcel'),
+  tmm_houndour: PokemonMaterial('Houndour', 'Fang'),
   tmm_phanpy: PokemonMaterial('Phanpy', 'Nail'),
+  tmm_stantler: PokemonMaterial('Stantler', 'Hair'),
   tmm_slakoth: PokemonMaterial('Slakoth', 'Fur'),
   azurillfur: PokemonMaterial('Azurill', 'Fur'),
   tmm_meditite: PokemonMaterial('Meditite', 'Sweat'),
@@ -3240,21 +3247,32 @@ const ITEMS_MATERIALS = {
   tmm_spoink: PokemonMaterial('Spoink', 'Pearl'),
   tmm_cacnea: PokemonMaterial('Cacnea', 'Needle'),
   tmm_zangoose: PokemonMaterial('Zangoose', 'Claw'),
+  tmm_swablu: PokemonMaterial('Swablu', 'Fluff'),
   tmm_barboach: PokemonMaterial('Barboach', 'Slime'),
   tmm_tropius: PokemonMaterial('Tropius', 'Leaf'),
   tmm_shuppet: PokemonMaterial('Shuppet', 'Scrap'),
+  tmm_luvdisc: PokemonMaterial('Luvdisc', 'Scales'),
   tmm_starly: PokemonMaterial('Starly', 'Feather'),
   tmm_buizel: PokemonMaterial('Buizel', 'Fur'),
+  tmm_shellos: PokemonMaterial('Shellos', 'Mucus'),
+  tmm_pachirisu: PokemonMaterial('Buizel', 'Fur'),
   tmm_happiny: PokemonMaterial('Happiny', 'Dust'),
   tmm_bonsly: PokemonMaterial('Bonsly', 'Tears'),
   tmm_bronzor: PokemonMaterial('Bronzor', 'Fragment'),
   tmm_croagunk: PokemonMaterial('Croagunk', 'Poison'),
+  tmm_hippopotas: PokemonMaterial('Hippopotas', 'Sand'),
+  tmm_spiritomb: PokemonMaterial('Spiritomb', 'Fragment'),
   tmm_gible: PokemonMaterial('Gible', 'Scales'),
+  tmm_finneon: PokemonMaterial('Finneon', 'Scales'),
   tmm_riolu: PokemonMaterial('Riolu', 'Fur'),
+  tmm_snover: PokemonMaterial('Snover', 'Berries'),
+  tmm_basculin: PokemonMaterial('Basculin', 'Fang'),
   tmm_zorua: PokemonMaterial('Zorua', 'Fur'),
+  tmm_gothita: PokemonMaterial('Gothita', 'Eyelash'),
   tmm_foongus: PokemonMaterial('Foonguss', 'Spores'),
   tmm_cubchoo: PokemonMaterial('Cubchoo', 'Fur'),
   tmm_axew: PokemonMaterial('Axew', 'Scales'),
+  tmm_rufflet: PokemonMaterial('Rufflet', 'Feather'),
   tmm_larvesta: PokemonMaterial('Larvesta', 'Fuzz'),
   tmm_scatterbug: PokemonMaterial('Scatterbug', 'Powder'),
   tmm_fletchling: PokemonMaterial('Fletchling', 'Feather'),
@@ -3264,6 +3282,7 @@ const ITEMS_MATERIALS = {
   tmm_dedenne: PokemonMaterial('Dedenne', 'Fur'),
   tmm_klefki: PokemonMaterial('Klefki', 'Key'),
   tmm_goomy: PokemonMaterial('Goomy', 'Goo'),
+  tmm_noibat: PokemonMaterial('Noibat', 'Fur'),
   tmm_crabrawler: PokemonMaterial('Crabrawler', 'Shell'),
   tmm_oricorio: PokemonMaterial('Oricorio', 'Feather'),
   tmm_rockruff: PokemonMaterial('Rockruff', 'Rock'),
@@ -3274,6 +3293,21 @@ const ITEMS_MATERIALS = {
   tmm_sandyghast: PokemonMaterial('Sandyghast', 'Sand'),
   tmm_mudbray: PokemonMaterial('Mudbray', 'Mud'),
   tmm_salandit: PokemonMaterial('Salandit', 'Gas'),
+  tmm_skwovet: PokemonMaterial('Skwovet', 'Fur'),
+  tmm_rookidee: PokemonMaterial('Rookidee', 'Feather'),
+  tmm_chewtle: PokemonMaterial('Chewtle', 'Claw'),
+  tmm_rolycoly: PokemonMaterial('Rolycoly', 'Coal'),
+  tmm_snom: PokemonMaterial('Snom', 'Thread'),
+  tmm_silicobra: PokemonMaterial('Silicobra', 'Sand'),
+  tmm_arrokuda: PokemonMaterial('Arrokuda', 'Scales'),
+  tmm_applin: PokemonMaterial('Applin', 'Juice'),
+  tmm_toxel: PokemonMaterial('Toxel', 'Sparks'),
+  tmm_hatenna: PokemonMaterial('Hatenna', 'Dust'),
+  tmm_impidimp: PokemonMaterial('Impidimp', 'Hair'),
+  tmm_sinistea: PokemonMaterial('Sinistea', 'Chip'),
+  tmm_falinks: PokemonMaterial('Falinks', 'Sweat'),
+  tmm_pincurchin: PokemonMaterial('Pincurchin', 'Spines'),
+  tmm_indeedee: PokemonMaterial('Indeedee', 'Fur'),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
@@ -3281,7 +3315,7 @@ function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
   return {
     label: `${pkmn.species}ite${xy}`, category: 'megastone',
     description: `An odd stone which draws out the power of ${pkmn.species}.`,
-    battle: true,  buy: 0, sell: 10,
+    battle: true,  buy: 0, sell: 12,
     badge,
   }
 }
@@ -3341,7 +3375,7 @@ export type MegaStoneId = keyof typeof ITEMS_MEGA;
 function genZCrystal(label: string, type: Type): Item {
   return {
     battle: true, 
-    category: 'zcrystal', buy: 0, sell: 1, // Don't want these to be sold, but you may end up with many.
+    category: 'zcrystal', buy: 0, sell: 4, // Don't want these to be sold, but you may end up with many.
     label,
     description: `A Z-Crystal to be held by your Pokémon. It powers up a ${type}-type to great effect.`
   }
@@ -3350,7 +3384,7 @@ function genZCrystal(label: string, type: Type): Item {
 function genSpecialZCrystal(label: string, holder: string, functional?: boolean): Item {
   return {
     battle: true, 
-    category: 'zcrystal', buy: 0, sell: 3,
+    category: 'zcrystal', buy: 0, sell: 9,
     label, functional,
     description: `A Z-Crystal to be held by ${holder}. It powers up a move to devastating effect.`
   }
@@ -3399,7 +3433,7 @@ const ITEMS_ZCRYSTAL = {
 function Fossil(label: string, description = 'A fossil.'): Item {
   return {
      
-    category: 'fossil', buy: 0, sell: 0 /* TODO: 15 */,
+    category: 'fossil', buy: 0, sell: 15,
     label, description, direct: true,
   }
 }

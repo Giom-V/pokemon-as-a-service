@@ -1769,9 +1769,9 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
   // Add titans as quite rare encounters
   list.push(...addIf(Potw(P.Gumshoos, {form: 'totem'}), {count: 1, item: ['znormalium']}, p))
   list.push(...addIf(Potw(P.Raticate, {form: 'totem'}), {count: 1, item: ['zdarkinium']}, p))
-  // list.push(...addIf(Potw(P.Marowak, {form: 'totem'}), {count: 1, item: 'zfirium'}, p))
-  // list.push(...addIf(Potw(P.Araquanid, {form: 'totem'}), {count: 1, item: 'zwaterium'}, p))
-  // list.push(...addIf(Potw(P.Lurantis, {form: 'totem'}), {count: 1, item: 'zgrassium'}, p))
+  list.push(...addIf(Potw(P.Marowak, {form: 'totem'}), {count: 1, item: ['zfirium']}, p))
+  list.push(...addIf(Potw(P.Araquanid, {form: 'totem'}), {count: 1, item: ['zwaterium']}, p))
+  list.push(...addIf(Potw(P.Lurantis, {form: 'totem'}), {count: 1, item: ['zgrassium']}, p))
   // list.push(...addIf(Potw(P.Salazzle, {form: 'totem'}), {count: 1, item: 'zfirium'}, p))
   // list.push(...addIf(Potw(P.Vikavolt, {form: 'totem'}), {count: 1, item: 'zelectrium'}, p))
   // list.push(...addIf(Potw(P.Togedemaru, {form: 'totem'}), {count: 1, item: 'zelectrium'}, p))
@@ -1958,18 +1958,33 @@ const ENCOUNTERS_BEASTBALL = (user: Users.Doc, now: Date, location: Location, fo
   const list: BadgeId[] = []
   const nihilegoCondition = hasPokemonFuzzy(user, Pokemon(I.Nihilego))
   list.push(...addIf(P.Nihilego, {other: nihilegoCondition}, p))
+
   const xurkitreeCondition = hasPokemonFuzzy(user, Pokemon(I.Xurkitree))
   list.push(...addIf(P.Xurkitree, {other: xurkitreeCondition}, p))
+
   const pheramosaCondition = hasPokemonFuzzy(user, Pokemon(I.Pheromosa))
   list.push(...addIf(P.Pheromosa, {other: pheramosaCondition}, p))
+
   const buzzwoleCondition = hasPokemonFuzzy(user, Pokemon(I.Buzzwole))
   list.push(...addIf(P.Buzzwole, {other: buzzwoleCondition}, p))
+
   const celesteelaCondition = hasPokemonFuzzy(user, Pokemon(I.Celesteela))
   list.push(...addIf(P.Celesteela, {other: celesteelaCondition}, p))
+
   const kartanaCondition = hasPokemonFuzzy(user, Pokemon(I.Kartana))
   list.push(...addIf(P.Kartana, {other: kartanaCondition}, p))
+
   const guzzlordCondition = hasPokemonFuzzy(user, Pokemon(I.Guzzlord))
   list.push(...addIf(P.Guzzlord, {other: guzzlordCondition}, p))
+
+  const stakatakaCondition = hasPokemonFuzzy(user, Pokemon(I.Stakataka))
+  list.push(...addIf(P.Stakataka, {other: stakatakaCondition}, p))
+
+  const blacephalonCondition = hasPokemonFuzzy(user, Pokemon(I.Blacephalon))
+  list.push(...addIf(P.Blacephalon, {other: blacephalonCondition}, p))
+
+  const poipoleCondition = hasPokemonFuzzy(user, Pokemon(I.Poipole))
+  list.push(...addIf(P.Poipole, {other: poipoleCondition}, p))
 
   return {
     list,
@@ -2603,6 +2618,9 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Igglybuff]: ['tmm_igglybuff'],
   [P.Togepi]: ['leppa'],
   [P.Togetic]: ['leppa'],
+  [P.Hoppip]: ['tmm_hoppip'],
+  [P.Skiploom]: ['tmm_hoppip'],
+  [P.Jumpluff]: ['tmm_hoppip'],
   [P.Mareep]: ['tmm_mareep'],
   [P.Flaaffy]: ['tmm_mareep'],
   [P.Ampharos]: ['tmm_mareep'],
@@ -2624,16 +2642,21 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Gligar]: ['crunchysalt'],
   [P.Steelix]: ['ironchunk'],
   [P.Scizor]: ['ironchunk', 'tmm_scyther'],
+  [P.Qwilfish]: ['tmm_qwilfish'],
   [P.Sneasel]: ['tmm_sneasel'],
   [P.Heracross]: ['dazzlinghoney'],
   [P.Teddiursa]: ['dazzlinghoney', 'teddiursaclaw'],
   [P.Ursaring]: ['dazzlinghoney', 'teddiursaclaw'],
   [P.Swinub]: ['crunchysalt'],
   [P.Piloswine]: ['crunchysalt'],
+  [P.Delibird]: ['tmm_delibird'],
   [P.Mantine]: ['skytumblestone'],
+  [P.Houndour]: ['tmm_houndour'],
+  [P.Houndoom]: ['tmm_houndoom'],
   [P.Phanpy]: ['tmm_phanpy'],
   [P.Donphan]: ['tmm_phanpy'],
   [P.Porygon2]: ['skytumblestone'],
+  [P.Stantler]: ['tmm_stantler'],
   [P.Elekid]: ['cheri'],
   [P.Magby]: ['rawst'],
   [P.Blissey]: ['razz', 'ovalstone', 'tmm_happiny'],
@@ -2661,12 +2684,15 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Spoink]: ['tmm_spoink'],
   [P.Grumpig]: ['tmm_spoink'],
   [P.Zangoose]: ['tmm_zangoose'],
+  [P.Swablu]: ['tmm_swablu'],
+  [P.Altaria]: ['tmm_swablu'],
   [P.Barboach]: ['oran', 'tmm_barboach'],
   [P.Whiscash]: ['sitrus', 'tmm_barboach'],
   [P.Tropius]: ['tmm_tropius'],
   [P.Chimecho]: ['skytumblestone'],
   [P.Shuppet]: ['tmm_shuppet'],
   [P.Banette]: ['tmm_shuppet'],
+  [P.Luvdisc]: ['tmm_luvdisc'],
   [P.Glalie]: ['ironchunk'],
   [P.Spheal]: ['plumpbeans', 'expcandyxs'],
   [P.Sealeo]: ['plumpbeans', 'expcandym'],
@@ -2696,8 +2722,8 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Pachirisu]: ['oran'],
   [P.Cherubi]: ['lum'],
   [P.Cherrim]: ['lum', 'kingsleaf'],
-  [P.Shellos]: ['nanab'],
-  [P.Gastrodon]: ['pinap'],
+  [P.Shellos]: ['nanab', 'tmm_shellos'],
+  [P.Gastrodon]: ['pinap', 'tmm_shellos'],
   [P.Buizel]: ['tmm_buizel'],
   [P.Floatzel]: ['tmm_buizel'],
   [P.Ambipom]: ['nanab'],
@@ -2709,6 +2735,7 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Lopunny]: ['oran'],
   [P.Glameow]: ['cheri', 'casterfern'],
   [P.Purugly]: ['cheri', 'casterfern'],
+  [P.Pachirisu]: ['tmm_pachirisu'],
   [P.Honchkrow]: ['plumpbeans'],
   [P.Chingling]: ['skytumblestone'],
   [P.Stunky]: ['pecha'],
@@ -2723,17 +2750,21 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Gible]: ['crunchysalt', 'tmm_gible'],
   [P.Gabite]: ['crunchysalt', 'tmm_gible'],
   [P.Garchomp]: ['crunchysalt', 'tmm_gible'],
+  [P.Finneon]: ['tmm_finneon'],
+  [P.Lumineon]: ['tmm_finneon'],
   [P.Riolu]: ['ironchunk', 'tmm_riolu'],
   [P.Lucario]: ['ironchunk', 'tmm_riolu'],
+  [P.Hippopotas]: ['sootfootroot', 'tmm_hippopotas'],
+  [P.Hippowdon]: ['sootfootroot', 'tmm_hippopotas'],
+  [P.Spiritomb]: ['tmm_spiritomb'],
   [P.Carnivine]: ['casterfern'],
   [P.Skorupi]: ['blacktumblestone'],
   [P.Drapion]: ['blacktumblestone'],
   [P.Croagunk]: ['tumblestone', 'tmm_croagunk'],
   [P.Toxicroak]: ['tumblestone', 'tmm_croagunk'],
-  [P.Hippopotas]: ['sootfootroot'],
-  [P.Hippowdon]: ['sootfootroot'],
   [P.Mantyke]: ['skytumblestone'],
-  [P.Snover]: ['sootfootroot'],
+  [P.Snover]: ['sootfootroot', 'tmm_snover'],
+  [P.Abomasnow]: ['sootfootroot', 'tmm_snover'],
   [P.Leafeon]: ['razz'],
   [P.Glaceon]: ['razz'],
   [P.Rhyperior]: ['blacktumblestone'],
@@ -2752,8 +2783,12 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Rotom]: ['tumblestone'],
   [P.Samurott]: ['kingsleaf'], // Hisuian only
   [P.Lilligant]: ['kingsleaf'], // Hisuian only
+  [P.Basculin]: ['tmm_basculin'],
   [P.Zorua]: ['tmm_zorua'],
   [P.Zoroark]: ['tmm_zorua'],
+  [P.Gothita]: ['tmm_gothita'],
+  [P.Gothorita]: ['tmm_gothita'],
+  [P.Gothitelle]: ['tmm_gothita'],
   [P.Foongus]: ['tmm_foongus'],
   [P.Amoonguss]: ['tmm_foongus'],
   [P.Axew]: ['tmm_axew'],
@@ -2761,7 +2796,8 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Haxorus]: ['tmm_axew'],
   [P.Cubchoo]: ['tmm_cubchoo'],
   [P.Beartic]: ['tmm_cubchoo'],
-  [P.Rufflet]: ['sootfootroot'],
+  [P.Rufflet]: ['sootfootroot', 'tmm_rufflet'],
+  [P.Braviary]: ['tmm_rufflet'],
   [P.Sylveon]: ['razz'],
   [P.Bergmite]: ['crunchysalt'],
   [P.Avalugg]: ['crunchysalt'], // Hisuian only
@@ -2785,6 +2821,8 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Goomy]: ['springymushroom', 'tmm_goomy'],
   [P.Sliggoo]: ['springymushroom', 'tmm_goomy'], // Hisuian only
   [P.Goodra]: ['springymushroom', 'tmm_goomy'], // Hisuian only
+  [P.Noibat]: ['tmm_noibat'],
+  [P.Noivern]: ['tmm_noibat'],
   [P.Decidueye]: ['kingsleaf'], // Hisuian only
   [P.Meltan]: ['meltancandy'],
   [P.Crabrawler]: ['tmm_crabrawler'],
@@ -2805,5 +2843,40 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Mudsdale]: ['tmm_mudbray'],
   [P.Salandit]: ['tmm_salandit'],
   [P.Salazzle]: ['tmm_salandit'],
-  [P.Kleavor]: ['wood'],
+  [P.Skwovet]: ['tmm_skwovet'],
+  [P.Greedent]: ['tmm_skwovet'],
+  [P.Rookidee]: ['tmm_rookidee'],
+  [P.Corvisquire]: ['tmm_rookidee'],
+  [P.Corviknight]: ['tmm_rookidee'],
+  [P.Chewtle]: ['tmm_chewtle'],
+  [P.Drednaw]: ['tmm_chewtle'],
+  [P.Silicobra]: ['tmm_silicobra'],
+  [P.Sandaconda]: ['tmm_silicobra'],
+  [P.Rolycoly]: ['tmm_rolycoly'],
+  [P.Carkol]: ['tmm_rolycoly'],
+  [P.Coalossal]: ['tmm_rolycoly'],
+  [P.Arrokuda]: ['tmm_arrokuda'],
+  [P.Barraskewda]: ['tmm_arrokuda'],
+  [P.Applin]: ['tmm_applin'],
+  [P.Flapple]: ['tmm_applin'],
+  [P.Appletun]: ['tmm_applin'],
+  [P.Toxel]: ['tmm_toxel'],
+  [P.Toxtricity]: ['tmm_toxel'],
+  [P.Hatenna]: ['tmm_hatenna'],
+  [P.Hattrem]: ['tmm_hatenna'],
+  [P.Hatterene]: ['tmm_hatenna'],
+  [P.Impidimp]: ['tmm_impidimp'],
+  [P.Morgrem]: ['tmm_impidimp'],
+  [P.Grimmsnarl]: ['tmm_impidimp'],
+  [P.Sinistea]: ['tmm_sinistea'],
+  [P.Polteageist]: ['tmm_sinistea'],
+  [P.Falinks]: ['tmm_falinks'],
+  [P.Pincurchin]: ['tmm_pincurchin'],
+  [P.Indeedee]: ['tmm_indeedee'],
+  [P.Snom]: ['tmm_snom'],
+  [P.Frosmoth]: ['tmm_snom'],
+  [P.Kleavor]: ['wood', 'tmm_scyther'],
+  [P.Wyrdeer]: ['tmm_stantler'],
+  [P.Basculegion]: ['tmm_basculin'],
+  [P.Ursaluna]: ['teddiursaclaw'],
 }
