@@ -7,12 +7,12 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Frillish¹ Male, Frillish¹ Female, Frillish² Male, Frillish² Female, Frillish³ Male, Frillish³ Female, Frillish⁴ Male, Frillish⁴ Female  (Send: Jellicent² Female, Frillish³ Female, Frillish⁴ Male, Frillish² Male, Frillish¹ Female, Jellicent¹ Female, Jellicent² Male, Frillish⁴ Female, Frillish³ Male, Frillish¹ Male, Jellicent¹ Male, Jellicent³ Male, Jellicent⁴ Female, Frillish² Female, Jellicent⁴ Male, Jellicent³ Female)
+// Winner: Roggenrola¹, Roggenrola², Roggenrola³, Roggenrola⁴  (Send: Roggenrola², Gigalith¹, Boldore², Roggenrola¹, Boldore⁴, Gigalith³, Roggenrola⁴, Gigalith², Boldore¹, Boldore³, Gigalith⁴, Roggenrola³)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Frillish,
+  P.Roggenrola,
 ]
 
 /**
@@ -20,14 +20,18 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Frillish, {var: 1}),
-  Potw(P.Frillish, {var: 2}),
-  Potw(P.Frillish, {var: 3}),
-  Potw(P.Frillish, {var: 4}),
-  Potw(P.Jellicent, {var: 1}),
-  Potw(P.Jellicent, {var: 2}),
-  Potw(P.Jellicent, {var: 3}),
-  Potw(P.Jellicent, {var: 4}),
+  Potw(P.Roggenrola, {var: 1}),
+  Potw(P.Roggenrola, {var: 2}),
+  Potw(P.Roggenrola, {var: 3}),
+  Potw(P.Roggenrola, {var: 4}),
+  Potw(P.Boldore, {var: 1}),
+  Potw(P.Boldore, {var: 2}),
+  Potw(P.Boldore, {var: 3}),
+  Potw(P.Boldore, {var: 4}),
+  Potw(P.Gigalith, {var: 1}),
+  Potw(P.Gigalith, {var: 2}),
+  Potw(P.Gigalith, {var: 3}),
+  Potw(P.Gigalith, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -332,4 +336,12 @@ export const history: BadgeId[] = [
   Potw(P.Chandelure, {var: 2}),
   Potw(P.Chandelure, {var: 3}),
   Potw(P.Chandelure, {var: 4}),
+  Potw(P.Frillish, {var: 1}),
+  Potw(P.Frillish, {var: 2}),
+  Potw(P.Frillish, {var: 3}),
+  Potw(P.Frillish, {var: 4}),
+  Potw(P.Jellicent, {var: 1}),
+  Potw(P.Jellicent, {var: 2}),
+  Potw(P.Jellicent, {var: 3}),
+  Potw(P.Jellicent, {var: 4}),
 ]
