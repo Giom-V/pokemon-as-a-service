@@ -77,7 +77,7 @@ const boostType = (type: Type) => {
 
 const gem = (type: Type) => {
   return (caster, __, move) => {
-    if (move.type === type) {
+    if (move.type === type && move.power > 0) {
       move.power *= 1.3
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true

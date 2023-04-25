@@ -615,6 +615,7 @@ async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId,
       },
       targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
       moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],
+      conditions: [{...ConditionMap.OnField}],
     }
     const {buff, nerf} = statAdjustment[badge.personality.nature ?? 'Hardy']
     if (buff) {
@@ -646,7 +647,7 @@ async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId,
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
       accuracy: 0, evasiveness: 0, criticalHit: 1,
     },
-    conditions: [{...ConditionMap.Raid}],
+    conditions: [{...ConditionMap.Raid}, {...ConditionMap.OnField}],
   }
   // Raid bosses have no explicit size modifier
 
@@ -693,18 +694,22 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     const stdPrizes = raidBattleSettings[raid.rating].prizes
     // Make common ones more common
     const prizesArr = [
-      ...stdPrizes[0], ...stdPrizes[0], ...stdPrizes[1], ...stdPrizes[1],
+      ...stdPrizes[0], ...stdPrizes[0],
+      ...stdPrizes[1], ...stdPrizes[1],
       ...stdPrizes[2],
     ]
     const bossDb = Pkmn.get(raid.boss)!
     const cTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'common')
     const uTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'uncommon')
     const rTypePrizes = typePrizes([bossDb.type1, bossDb.type2], 'rare')
-    prizesArr.push(...cTypePrizes, ...cTypePrizes, ...uTypePrizes, ...rTypePrizes)
+    prizesArr.push(
+      ...cTypePrizes, ...cTypePrizes, ...cTypePrizes,
+      ...uTypePrizes, ...rTypePrizes)
     const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
     if (bossPrizes[simpleBoss] !== undefined) {
       const bprizes = (bossPrizes[simpleBoss]!)
-      prizesArr.push(...bprizes, ...bprizes, ...bprizes, ...bprizes)
+      // 5x
+      prizesArr.push(...bprizes, ...bprizes, ...bprizes, ...bprizes, ...bprizes)
     }
 
     for (let i = 0; i < numPrizes; i++) {
@@ -1238,6 +1243,7 @@ export const raid_list = functions.https.onCall(async (data, context) => {
   })
   // See b/273274962
   const toClaim2Docs = await db.collection('raids')
+    .where('result', '==', 1) // Won raid
     .where(`prizes.${userId}`, 'array-contains', 'Prize allocation failed: Manual claim')
     .limit(20)
     .get()

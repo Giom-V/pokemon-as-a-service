@@ -502,9 +502,19 @@ export function attack(params: AttackParams): Log {
           log.push(condition.onAfterTargetMove?.(moveInput))
         })
       }
-      // Mark as hit for moves like Alvalanche
+      // Mark as hit for moves like Avalanche
       if (!getCondition(target, 'Already Hit')) {
         APPLY_TEMP_STATUS(target, {...StatusMap['Already Hit']})
+      }
+      if (!getCondition(target, 'TimesHit')) {
+        const status = {...StatusMap['TimesHit']}
+        status.p.rageFist = 1
+        APPLY_TEMP_STATUS(target, status)
+      } else {
+        const status = getCondition(target, 'TimesHit')
+        if (status?.p?.rageFist !== undefined) {
+          status.p.rageFist++
+        }
       }
       if (target.currentHp <= 0) {
         target.fainted = true
