@@ -319,7 +319,16 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.CraftingKit,
   item: 'craftingkit',
   recyclable: true,
-}, {
+}, /*{
+  docId: TOWNMAP,
+  badge: 'potw-item-townmap',
+  title: 'Adding a Mini Map to the Game',
+  gate: CATCH_CHARM_XY,
+  hint: ['Once you have enough travel experience, you see ways it could be better.'],
+  quest: L.TownMap,
+  item: 'townmap',
+  recyclable: true,
+}, */{
   docId: ADRENALINE,
   badge: 'potw-item-adrenalineorb',
   title: 'Save our Ship!',
@@ -1013,7 +1022,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something massive came out of the Ultra Wormhole!'],
   encounter: P.Guzzlord,
   recyclable: true,
-},/* {
+}, {
   docId: L.STAKATAKA,
   quest: L.Stakataka,
   badge: 'stakataka',
@@ -1031,7 +1040,16 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something funny came out of the Ultra Wormhole!'],
   encounter: P.Blacephalon,
   recyclable: true,
-}*/ {
+}, {
+  docId: L.POIPOLE,
+  quest: L.Poipole,
+  badge: 'poipole',
+  title: 'The Poison Pin from the Ultra Wormhole',
+  gate: CATCH_CHARM_SM,
+  hint: ['You hear something small coming from the other side of an Ultra Wormhole. Can you draw it out?'],
+  encounter: P.Poipole,
+  recyclable: true,
+}, {
   docId: L.ZERAORA,
   quest: L.Zeraora,
   badge: 'zeraora',
@@ -1039,6 +1057,15 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_SM,
   hint: ['Something raced by at the speed of lightning!'],
   encounter: P.Zeraora,
+  recyclable: true,
+}, {
+  docId: L.MARSHADOW,
+  quest: L.Marshadow,
+  badge: 'marshadow',
+  title: 'The Gloomdweller in the Dark',
+  gate: CATCH_CHARM_SM,
+  hint: ['You feel something watching you. You look down to see two shadows! Can you draw out the shadow?'],
+  encounter: P.Marshadow,
   recyclable: true,
 }, {
   docId: L.MAGEARNA_POKEBALL,

@@ -2,8 +2,9 @@ import { Location } from "./locations-list";
 import { BadgeId, PokemonId, Type, types } from "./pokemon/types";
 import * as I from './type-pokemon-ids'
 import * as P from './type-pokemon'
+import * as Sw from './swarms'
 import { ItemId } from './items-list'
-import { TeamsBadge, MATCH_REQS, Potw } from "./badge2";
+import { TeamsBadge } from "./badge2";
 import { get } from "./pokemon";
 import { getAllPokemon, TPokemon } from "./badge-inflate";
 import { Badge, Personality } from "./badge3";
@@ -21,6 +22,7 @@ export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 export const CATCH_CHARM_BW = 'JUNIPER'
 export const CATCH_CHARM_XY = 'SYCAMORE'
 export const CATCH_CHARM_SM = 'KUKUI'
+export const CATCH_CHARM_SWSH = 'MAGNOLIA'
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
 
 /**
@@ -121,6 +123,7 @@ export const KARTANA = 'BLADE'
 export const GUZZLORD = 'GLUTTONY'
 export const STAKATAKA = 'BRICKBREAK'
 export const BLACEPHALON = 'MINDBLOWN'
+export const POIPOLE = 'TINYPOISONULTRABEAST'
 export const MAGEARNA = 'STEAMPUNK'
 export const MAGEARNA_POKEBALL = 'CLOCKWORK'
 export const ZERAORA = 'THEPOWEROFUS'
@@ -756,6 +759,58 @@ export const CraftingKit: LegendaryQuest = {
   }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
     msg: 'Crafting was a skill honed long ago in the Hisui region, which is today known as Sinnoh.'
+  }]
+}
+
+export const TownMap: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes('36NAlRfdNYXVi0Nh2Xvz'),
+    msg: 'Obtain the ability to travel around the world.',
+  }, {
+    completed: simpleRequirePotw(P.Paras),
+    msg: 'Have you seen this Pokémon in forests? Mushrooms grow on its back.'
+  }, {
+    completed: simpleRequirePotw(P.Meowth),
+    msg: 'Have you seen this Pokémon in cities? It has a slick coin on its head.'
+  }, {
+    completed: simpleRequirePotw(P.Poliwag),
+    msg: 'Have you seen this Pokémon in bays? It has a transparent belly.'
+  }, {
+    completed: simpleRequirePotw(P.Shellder),
+    msg: 'Have you seen this Pokémon on beaches? It likes to eat Slowpoke tails.'
+  }, {
+    completed: simpleRequirePotw(P.Seel),
+    msg: 'Have you seen this Pokémon on the open seas? Its fat helps it in colder climates.'
+  }, {
+    completed: simpleRequirePotw(P.Krabby),
+    msg: 'Have you seen this Pokémon along the Mediterranean? Its sharp pincers help in battle.'
+  }, {
+    completed: simpleRequirePotw(P.Magnemite),
+    msg: 'Have you seen this Pokémon on mountain trails? Its has a magnetic personality.'
+  }, {
+    completed: simpleRequirePotw(P.Goldeen),
+    msg: 'Have you seen this Pokémon when the tide is low? Its orange hues are magnificent when it swims.',
+  }, {
+    completed: simpleRequirePotw(P.Dratini),
+    msg: 'Have you seen this Pokémon? In the fog, during the day, you might encounter its molted skin instead.',
+  }, {
+    completed: simpleRequirePotw(P.Drifloon),
+    msg: 'Have you seen this Pokémon? On Fridays it will blow into your location.',
+  }, {
+    completed: simpleRequirePotw(P.Cubchoo),
+    msg: 'Have you seen this little bear? It likes to play near icy rocks.',
+  }, {
+    completed: simpleRequirePotw(P.Fletchling),
+    msg: 'Have you seen this little red bird? If you hold a particular Mega Stone, it may come out of hiding.',
+  }, {
+    completed: simpleRequirePotw(P.Yungoos),
+    msg: 'Have you seen this small bitey mongoose? If you hold a particular Z-Crystal, it may come out of hiding.',
+  }, {
+    completed: simpleRequirePotw(Sw.Swarms['North America']),
+    msg: 'Have you noticed that a particular Pokémon has appeared in a mass outbreak around Mountain View?'
+  }, {
+    completed: simpleRequirePotw(P.Vivillon),
+    msg: 'Have you seen this butterfly Pokémon? It has a wide variety of patterns.'
   }]
 }
 
@@ -2558,7 +2613,7 @@ export const Magearna: LegendaryQuest = {
       [P.Minior, {form: 'indigo_core'}],
       [P.Minior, {form: 'violet_core'}],
     ]),
-    msg: 'A Pokémon known as Minior comes in many colors when cracked open.'
+    msg: 'A Pokémon known as Minior comes in many colors when they are cracked open.'
   }, {
     completed: requirePotw([
       [P.Raticate, {form: 'alolan'}],
@@ -2864,6 +2919,19 @@ export const Blacephalon: LegendaryQuest = {
   }, {
     completed: requireItem('zlunalium'),
     msg: 'Obtain a Z-Crystal that can only be used by Lunala.'
+  }]
+}
+
+export const Poipole: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotw(P.Stakataka),
+    msg: 'Build a fort.'
+  }, {
+    completed: simpleRequirePotw(P.Blacephalon),
+    msg: 'Start clowing around.'
+  }, {
+    completed: requireItem(['zsolganium', 'zlunalium', 'zultranecrozium']),
+    msg: 'Gain the items needed to venture into Ultra Space.'
   }]
 }
 
