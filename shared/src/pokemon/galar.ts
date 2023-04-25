@@ -35,7 +35,7 @@ export const galarBuilder = {
   }),
   'potw-079-galarian': ensurePkmnBuilder({
     species: 'Slowpoke', type1: 'Psychic',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 36,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     evolveTo: ['potw-080-galarian', 'potw-199-galarian'],
@@ -46,7 +46,7 @@ export const galarBuilder = {
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Poison', type2: 'Psychic',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 70.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
@@ -88,7 +88,7 @@ export const galarBuilder = {
   }),
   'potw-144-galarian': ensurePkmnBuilder({
     species: 'Articuno', type1: 'Psychic', type2: 'Flying',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 50.9,
     eggGroup: [], eggCycles: 20,
     pokedex: `Its feather-like blades are composed of psychic energy and can shear through thick iron sheets as if they were paper.`,
@@ -98,7 +98,7 @@ export const galarBuilder = {
   }),
   'potw-145-galarian': ensurePkmnBuilder({
     species: 'Zapdos', type1: 'Fighting', type2: 'Flying',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 58.2,
     eggGroup: [], eggCycles: 20,
     pokedex: `When its feathers rub together, they produce a crackling sound like the zapping of electricity. That’s why this Pokémon is called Zapdos.`,
@@ -108,7 +108,7 @@ export const galarBuilder = {
   }),
   'potw-146-galarian': ensurePkmnBuilder({
     species: 'Moltres', type1: 'Dark', type2: 'Flying',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 66,
     eggGroup: [], eggCycles: 20,
     pokedex: `This Pokémon’s sinister, flame-like aura will consume the spirit of any creature it hits. Victims become burned-out shadows of themselves.`,
@@ -118,7 +118,7 @@ export const galarBuilder = {
   }),
   'potw-199-galarian': ensurePkmnBuilder({
     species: 'Slowking', type1: 'Poison', type2: 'Psychic',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 79.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A combination of toxins and the shock of evolving has increased Shellder’s intelligence to the point that Shellder now controls Slowking.`,

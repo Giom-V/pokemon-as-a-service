@@ -23,7 +23,7 @@ export const hisuiBuilder = {
     moveTMs: []
   }),
   'potw-100-hisuian': ensurePkmnBuilder({
-    species: 'Voltorn', type1: 'Electric', type2: 'Grass', 
+    species: 'Voltorb', type1: 'Electric', type2: 'Grass', 
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
     weight: 13, evolveTo: ['potw-101-hisuian'],
     eggBase: 'potw-100-hisuian', eggGroup: ['Mineral'], eggCycles: 20,
@@ -96,7 +96,8 @@ export const hisuiBuilder = {
   // TODO: Add gender/form test for this one
   'potw-550-white_stripe': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', weight: 18,
+    tiers: ['Traditional', 'Arceus Cup'], gender: ['male', 'female'],
+    shiny: 'FALSE', weight: 18,
     eggBase: 'potw-550', eggGroup: ['Water 2'], eggCycles: 40,
     pokedex: `Though it differs from other Basculin in several respects, including demeanor—this one is gentle—I have categorized it as a regional form given the vast array of shared qualities.`,
     hp: 70, attack: 92, defense: 65, spAttack: 80, spDefense: 55, speed: 98,
@@ -234,7 +235,7 @@ export const hisuiBuilder = {
   'potw-902': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
-    weight: 110,
+    weight: 110, gender: ['male', 'female'],
     eggBase: 'potw-550-white_stripe', eggGroup: [], eggCycles: -1,
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
     hp: 120, attack: 112, defense: 65, spAttack: 80, spDefense: 75, speed: 78,
@@ -283,6 +284,7 @@ export const hisuiBuilder = {
   }),
   'potw-905': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
+    syncableForms: ['incarnate', 'therian'], needForm: 'incarnate',
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
     weight: 48,
     eggGroup: [], eggCycles: -1,
