@@ -51,8 +51,19 @@
     <span *ngIf="!tiers[selectedTier].rules.zmoves">
       <br>Z-Moves are not allowed.
     </span>
+    <span *ngIf="tiers[selectedTier].rules.dynamax">
+      <br>Dynamaxing is allowed. Let your partner hold a Dynamax Band and it will Dynamax once in battle.
+    </span>
+    <span *ngIf="!tiers[selectedTier].rules.dynamax">
+      <br>Dynamaxing is not allowed.
+    </span>
     <span *ngIf="tiers[selectedTier].rules.maxWins">
-      <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} wins.
+      <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} total wins.
+    </span>
+    <span *ngIf="tiers[selectedTier].rules.slots > tiers[selectedTier].rules.fieldSize">
+      <br>While you will select {{tiers[selectedTier].rules.slots}} Pokémon,
+      only {{tiers[selectedTier].rules.fieldSize}} will be on the field at a time.
+      When one of your Pokémon faints, the next one sequentially will be sent out.
     </span>
     <br>
     <button mat-button (click)="openEligible()">View Eligible Pokémon</button>

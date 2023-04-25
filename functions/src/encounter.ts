@@ -2652,7 +2652,7 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Delibird]: ['tmm_delibird'],
   [P.Mantine]: ['skytumblestone'],
   [P.Houndour]: ['tmm_houndour'],
-  [P.Houndoom]: ['tmm_houndoom'],
+  [P.Houndoom]: ['tmm_houndour'],
   [P.Phanpy]: ['tmm_phanpy'],
   [P.Donphan]: ['tmm_phanpy'],
   [P.Porygon2]: ['skytumblestone'],

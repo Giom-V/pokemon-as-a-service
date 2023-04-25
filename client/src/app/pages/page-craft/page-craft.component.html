@@ -32,11 +32,29 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title><mat-icon>science</mat-icon> TM Machine</span>
-  <small>This machine is currently in beta and may change.</small>
+  <span title>TM Machine</span>
   <br>
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <strong>Available TMs</strong>
+  <ul>
+    <button mat-icon-button *ngFor="let recipe of availableRecipes.tmmachine" (click)="openCraftingDialog(recipe.output)">
+      <sprite-item item="{{recipe.output}}"></sprite-item>
+    </button>
+  </ul>
+  <strong>Unavailable TMs</strong>
+  <ul>
+    <button mat-icon-button *ngFor="let recipe of unavailableRecipes.tmmachine" (click)="reportError(recipe.output)">
+      <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
+    </button>
+  </ul>
+</collapsible-card>
+
+<collapsible-card *ngIf="false">
+  <span title><mat-icon>science</mat-icon> Cooking</span>
+  <small>Cooking is currently in pre-alpha and may change.</small>
+  <br>
+  <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
+  <strong>Available Recipes (But Literally)</strong>
   <ul>
     <button mat-icon-button *ngFor="let recipe of availableRecipes.tmmachine" (click)="openCraftingDialog(recipe.output)">
       <sprite-item item="{{recipe.output}}"></sprite-item>
