@@ -33,7 +33,7 @@ export const NatureDescription: Record<Nature, string> = {
   Modest: 'A Pokémon with a Modest nature has more special attack than physical attack. It strikes at slower individual opponents, but tends to sit back and help teammates.',
   Calm: 'A Pokémon with a Calm nature has more special defense than physical attack. It strikes at fast opponents with ease, but those moves tend to strike more than one target.',
   Naughty: 'A Pokémon with a Naughty nature has more attack than special defense. It strikes at weak opponents with high priority moves that have additional effects.',
-  Jolly: 'A Pokémon with a Naughty nature has more speed than special attack. It strikes at bulky opponents with high priority moves that have additional effects.',
+  Jolly: 'A Pokémon with a Jolly nature has more speed than special attack. It strikes at bulky opponents with high priority moves that have additional effects.',
 }
 
 export interface Personality {

@@ -126,7 +126,7 @@ const introducedGen9: MoveId[] = [
   'Blazing Torque', 'Wicked Torque', 'Combat Torque', 'Noxious Torque',
   'Magical Torque', 'Hydro Steam', 'Psyblade', 'Flip Turn',
   'Tidy Up', 'Mortal Spin', 'Snowscape', 'Chilly Reception',
-  'Collision Course', 'Electro Drift', 'Order Up', 'Last Respects'
+  'Collision Course', 'Electro Drift', 'Order Up', 'Last Respects',
   'Spin Out', 'Salt Cure', 'Glaive Rush', 'Gigaton Hammer', 'Rage Fist',
 ]
 const potwIntroducedGen9: MoveId[] = []

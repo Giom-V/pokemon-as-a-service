@@ -31,7 +31,7 @@ function getArray<T>(val: T[] | T | undefined): T[] {
     [val];
 }
 function assertIsBadgeId(val: string, source: string): asserts val is BadgeId {
-  if (datastoreBuilder[val] === undefined) {
+  if (datastoreBuilder[val] === undefined && val !== 'potw-555-ordinary') {
     throw new Error(`${val} is not a BadgeId in ${source}`);
   }
 }

@@ -2250,10 +2250,12 @@ const bosses = [
     Potw(P.Oranguru, {var:1}),
     Potw(P.Togedemaru, {var:1}),
     Potw(P.Tsareena, {var:1}),
-    Potw(P.Gardevoir, {var:0}),
-    Potw(P.Tyranitar, {var:0}),
-    Potw(P.Emolga, {var:0}),
-    Potw(P.Altaria, {var:0}),
+    Potw(P.Gardevoir, {var:4}),
+    Potw(P.Tyranitar, {var:2}),
+    Potw(P.Emolga, {var:1}),
+    Potw(P.Altaria, {var:3}),
+    Potw(P.Gourgeist, {var:2}),
+    Potw(P.Gourgeist, {var:2, form: 'large'}),
   ]
 ]
 
