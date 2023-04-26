@@ -186,11 +186,11 @@ export const raid_create = functions.https.onCall(async (data, context) => {
       const minCooldown = 1000 * 60 * 60 * 0.5 // 1/2 hour
       const minMinutes = Math.ceil((minCooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
       if (!hasWishingPieces) {
-        throw new functions.https.HttpsError('failed-precondition', 
+        throw new functions.https.HttpsError('failed-precondition',
           `You do not have enough wishing pieces to do this.`)
       }
       if (timeDiff < minCooldown) {
-        throw new functions.https.HttpsError('failed-precondition', 
+        throw new functions.https.HttpsError('failed-precondition',
           `You've been raiding far too much. Try again later: ${minMinutes} minutes difference.`)
       }
       // Wishing piece deduction behavior
@@ -286,12 +286,12 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish about a ${raid.rating}-star raid`)
     }
-  
+
     if (raid.host !== userId) {
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish when it is not your raid`)
     }
-  
+
     const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
     if (timestamp.toMillis() < Date.now() - expiryTime) {
       // await doc.ref.update({ state: EXPIRED })
@@ -572,7 +572,7 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             if (listIndex > -1) {
               list.splice(listIndex, 1)
               await publicDoc.ref.set({list})
-            } 
+            }
           }
 
           return raid.players![userId]
@@ -594,8 +594,7 @@ function buffRaidBoss(opponentPokemon, rating) {
 }
 
 // There is no Mega Evolution exception here.
-async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId, rating: number, location: Location): Promise<ExecuteLog> {
-
+export async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId, rating: number, location: Location): Promise<ExecuteLog> {
   const playerPokemon = players.map((badge, index) => {
     const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,

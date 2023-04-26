@@ -72,7 +72,7 @@ export const Recipes = {
     category: 'crafting',
     input: {
       tumblestone: 1,
-      apricorn: 1, 
+      apricorn: 1,
     },
     output: 'pokeball',
     unlocked: {
@@ -94,7 +94,7 @@ export const Recipes = {
       }, {
         completed: ({pokemon}) => {
           let sum = 0
-          for (const [key, value] of Object.entries(pokemon)) {
+          for (const [key, value] of Object.entries<number>(pokemon)) {
             const badge = new Badge(key)
             if (badge.personality.pokeball === 'greatball') {
               sum += value
@@ -121,7 +121,7 @@ export const Recipes = {
       }, {
         completed: ({pokemon}) => {
           let sum = 0
-          for (const [key, value] of Object.entries(pokemon)) {
+          for (const [key, value] of Object.entries<number>(pokemon)) {
             const badge = new Badge(key)
             if (badge.personality.pokeball === 'ultraball') {
               sum += value

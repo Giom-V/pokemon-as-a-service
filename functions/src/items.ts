@@ -201,7 +201,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
 
     if (!hasItem(user, item)) {
       console.error(`${item} is not available for this user`)
-      throw new functions.https.HttpsError('invalid-argument', 
+      throw new functions.https.HttpsError('invalid-argument',
         `Item ${item} cannot be found`);
     }
 
@@ -262,7 +262,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
       const evolutionCount = (() => {
         if (res.changeType !== 'EVO') {
           return user.evolutionCount ?? 0
-        } 
+        }
         if (user.evolutionCount) return ++user.evolutionCount
         return 1
       })()
@@ -270,7 +270,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
       const formChangeCount = (() => {
         if (res.changeType !== 'FORM') {
           return user.formChangeCount ?? 0
-        } 
+        }
         if (user.formChangeCount) return ++user.formChangeCount
         return 1
       })()
@@ -416,7 +416,7 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
 
     if (!hasItem(user, item)) {
       console.error(`${item} is not available for this user`)
-      throw new functions.https.HttpsError('invalid-argument', 
+      throw new functions.https.HttpsError('invalid-argument',
         `Item ${item} cannot be found`);
     }
 
@@ -691,7 +691,7 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
       craft: []
     }
 
-    for (const c of craft) {     
+    for (const c of craft) {
       const recipe = Recipes[c.item]
       const isValid = (() => {
         const quest = recipe.unlocked
@@ -710,7 +710,7 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
         throw new functions.https.HttpsError('failed-precondition',
           'You cannot craft that number of items')
       }
-      for (const [ingredient, count] of Object.entries(recipe.input)) {
+      for (const [ingredient, count] of Object.entries<number>(recipe.input)) {
         if (!hasItem(user, ingredient as ItemId, count * c.count)) {
           throw new functions.https.HttpsError('failed-precondition',
             `You cannot craft ${c.item}: ${ingredient} < ${count} * ${c.count}`)
@@ -721,7 +721,7 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
     // Now we know they are valid
     for (const c of craft) {
       const recipe = Recipes[c.item]
-      for (const [ingredient, count] of Object.entries(recipe.input)) {
+      for (const [ingredient, count] of Object.entries<number>(recipe.input)) {
         user.items[ingredient]! -= count * c.count
       }
       awardItem(user, recipe.output, c.count)

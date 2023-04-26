@@ -30,6 +30,7 @@
     "script": "sh -c './node_modules/.bin/tsc --downlevelIteration --skipLibCheck --lib es2019 --target ES5 scripts/${0}.ts && node scripts/${0}.js ${*:1}'"
   },
   "dependencies": {
+    "@fleker/salamander": "^1.0.2",
     "@polymer/app-layout": "^3.0.1",
     "@polymer/app-route": "^3.0.1",
     "@polymer/iron-flex-layout": "^3.0.1",
@@ -52,7 +53,9 @@
     "@polymer/paper-toggle-button": "^3.0.1",
     "@polymer/polymer": "^3.4.1",
     "@webcomponents/webcomponentsjs": "^2.0.0",
-    "cel-spec-js": "file:cel-spec-js-v1.0.0.tgz",
+    "firebase-functions": "^3.24.1",
+    "object.fromentries": "^2.0.6",
+    "promise.allsettled": "^1.0.6",
     "spacetime": "^6.16.1",
     "suncalc": "^1.8.0",
     "web-animations-js": "^2.3.1"
