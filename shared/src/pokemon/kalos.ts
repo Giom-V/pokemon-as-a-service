@@ -610,7 +610,7 @@ export const kalosBuilder = {
   }),
   'potw-675': ensurePkmnBuilder({
     species: 'Pangoro', type1: 'Fighting', type2: 'Dark', 
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 136,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 136,
     eggBase: 'potw-674', eggGroup: ['Field'], eggCycles: 25,
     pokedex: `Although it posses a violent temperament, it won't put up with bullying. It uses the leaf in its mouth to sense the movements of its enemies.`,
     hp: 95, attack: 124, defense: 78, spAttack: 69, spDefense: 71, speed: 58,
@@ -1224,7 +1224,7 @@ export const kalosBuilder = {
   }),
   'potw-700': ensurePkmnBuilder({
     species: 'Sylveon', type1: 'Fairy', 
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'pokeball', weight: 23.5,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'pokeball', weight: 23.5,
     eggBase: 'potw-133', eggGroup: ['Field'], eggCycles: 35,
     pokedex: `It sends a soothing aura from its ribbonlike feelers to calm fights.`,
     hp: 95, attack: 65, defense: 65, spAttack: 110, spDefense: 130, speed: 60,
@@ -1294,7 +1294,7 @@ export const kalosBuilder = {
   }),
   'potw-703': ensurePkmnBuilder({
     species: 'Carbink', type1: 'Rock', type2: 'Fairy',
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 5.7,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 5.7,
     eggBase: 'potw-703', eggGroup: ['Fairy'], eggCycles: 25,
     pokedex: `Born from the temperatures and pressures deep underground, it fires beams from the stone in its head.`,
     hp: 50, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 50,
@@ -1360,7 +1360,7 @@ export const kalosBuilder = {
   }),
   'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 150.5,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 150.5,
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     syncableForms: ['hisuian'], needForm: false,
     pokedex: `This very friendly Dragon-type Pokémon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
@@ -1384,7 +1384,7 @@ export const kalosBuilder = {
   }),
   'potw-707': ensurePkmnBuilder({
     species: 'Klefki', type1: 'Steel', type2: 'Fairy',
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 3,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 3,
     eggBase: 'potw-707', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `These key collectors threaten any attackers by fiercely jingling their keys at them.`,
     hp: 57, attack: 80, defense: 91, spAttack: 80, spDefense: 87, speed: 75,
@@ -1428,7 +1428,7 @@ export const kalosBuilder = {
   }),
   'potw-709': ensurePkmnBuilder({
     species: 'Trevenant', type1: 'Ghost', type2: 'Grass',
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 71,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 71,
     eggBase: 'potw-708', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It can control trees at will. It will trap people who harm the forest, so they can never leave.`,
     hp: 85, attack: 110, defense: 76, spAttack: 65, spDefense: 82, speed: 56,
@@ -1800,7 +1800,7 @@ export const kalosBuilder = {
   }),
   'potw-718-ten': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 33.5, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 33.5, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 54, attack: 100, defense: 71, spAttack: 61, spDefense: 85, speed: 115,
     move: ["Stomping Tantrum", 'Dragon Pulse'],
@@ -1819,7 +1819,7 @@ export const kalosBuilder = {
   }),
   'potw-718-fifty': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 305, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 305, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 108, attack: 100, defense: 121, spAttack: 81, spDefense: 95, speed: 95,
     move: ["Land's Wrath", 'Outrage'],

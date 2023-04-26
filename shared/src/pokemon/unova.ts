@@ -330,7 +330,7 @@ export const unovaBuilder = {
   }),
   'potw-508': ensurePkmnBuilder({
     species: 'Stoutland', type1: 'Normal',
-    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 61,
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 61,
     eggBase: 'potw-506', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `It rescues people stranded by blizzards in the mountains. Its shaggy fur shields it from the cold.`,
     hp: 85, attack: 100, defense: 90, spAttack: 45, spDefense: 90, speed: 80,
@@ -738,7 +738,7 @@ export const unovaBuilder = {
   }),
   'potw-526': ensurePkmnBuilder({
     species: 'Gigalith', type1: 'Rock',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 260,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 260,
     eggBase: 'potw-524', eggGroup: ['Mineral'], eggCycles: 15, release: 'ultraball',
     pokedex: `Compressing the energy from its internal core lets it fire off an attack capable of blowing away a mountain.`,
     hp: 85, attack: 135, defense: 130, spAttack: 60, spDefense: 70, speed: 25,
@@ -1231,7 +1231,7 @@ export const unovaBuilder = {
   }),
   'potw-547': ensurePkmnBuilder({
     species: 'Whimsicott', type1: 'Grass', type2: 'Fairy',
-    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 6.6,
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 6.6,
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'], eggCycles: 20,
     pokedex: `Like the wind, it can slip through any gap, no matter how small. It leaves balls of white fluff behind.`,
     hp: 60, attack: 67, defense: 85, spAttack: 77, spDefense: 75, speed: 116,
@@ -1277,7 +1277,7 @@ export const unovaBuilder = {
   }),
   'potw-549': ensurePkmnBuilder({
     species: 'Lilligant', type1: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 16.3,
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 16.3,
     syncableForms: ['hisuian'], needForm: false,
     eggBase: 'potw-548', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `Even veteran Trainers face a challenge in getting its beautiful flower to bloom. This Pokémon is popular with celebrities.`,
@@ -1371,7 +1371,7 @@ export const unovaBuilder = {
   }),
   'potw-553': ensurePkmnBuilder({
     species: 'Krookodile', type1: 'Ground', type2: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 96.3,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 96.3,
     eggBase: 'potw-551', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `They never allow prey to escape. Their jaws are so powerful, they can crush the body of an automobile.`,
     hp: 95, attack: 117, defense: 70, spAttack: 65, spDefense: 70, speed: 92,
@@ -1681,7 +1681,7 @@ export const unovaBuilder = {
   }),
   'potw-565': ensurePkmnBuilder({
     species: 'Carracosta', type1: 'Water', type2: 'Rock',
-    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 81,
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 81,
     eggBase: 'potw-564', eggGroup: ['Water 1', 'Water 3'], eggCycles: 30,
     pokedex: `They can live both in the ocean and on land. A slap from one of them is enough to open a hole in the bottom of a tanker.`,
     hp: 74, attack: 108, defense: 133, spAttack: 83, spDefense: 65, speed: 32,
@@ -1730,7 +1730,7 @@ export const unovaBuilder = {
   }),
   'potw-567': ensurePkmnBuilder({
     species: 'Archeops', type1: 'Rock', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 32,
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 32,
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'], eggCycles: 30,
     pokedex: `They are intelligent and will cooperate to catch prey. From the ground, they use a running start to take flight.`,
     hp: 75, attack: 140, defense: 65, spAttack: 112, spDefense: 65, speed: 110,
@@ -1777,7 +1777,7 @@ export const unovaBuilder = {
   }),
   'potw-569': ensurePkmnBuilder({
     species: 'Garbodor', type1: 'Poison',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 107.3,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 107.3,
     eggBase: 'potw-568', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `It clenches opponents with its left arm and finishes them off with foul-smelling poison gas belched from its mouth.`,
     hp: 80, attack: 95, defense: 82, spAttack: 60, spDefense: 82, speed: 75,
@@ -2134,7 +2134,7 @@ export const unovaBuilder = {
   }),
   'potw-584': ensurePkmnBuilder({
     species: 'Vanilluxe', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 57.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 57.5,
     eggBase: 'potw-582', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `Swallowing large amounts of water, they make snow clouds inside their bodies and attack their foes with violent blizzards.`,
     hp: 71, attack: 95, defense: 85, spAttack: 110, spDefense: 95, speed: 79,
@@ -2204,7 +2204,7 @@ export const unovaBuilder = {
   }),
   'potw-587': ensurePkmnBuilder({
     species: 'Emolga', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', weight: 5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'WILD', weight: 5,
     eggBase: 'potw-587', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `The energy made in its cheeks' electric pouches is stored inside its membrane and released while it is gliding.`,
     hp: 55, attack: 75, defense: 60, spAttack: 75, spDefense: 60, speed: 103,
@@ -2360,7 +2360,7 @@ export const unovaBuilder = {
   }),
   'potw-594': ensurePkmnBuilder({
     species: 'Alomomola', type1: 'Water',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'], shiny: 'WILD', weight: 31.6,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'], shiny: 'WILD', weight: 31.6,
     eggBase: 'potw-594', eggGroup: ['Water 1', 'Water 2'], eggCycles: 40,
     pokedex: `The special membrane enveloping Alomomola has the ability to heal wounds.`,
     hp: 165, attack: 75, defense: 80, spAttack: 40, spDefense: 45, speed: 65,
@@ -3142,7 +3142,7 @@ export const unovaBuilder = {
   }),
   'potw-628': ensurePkmnBuilder({
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 41,
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 41,
     syncableForms: ['hisuian'], needForm: false,
     eggBase: 'potw-627', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `They fight for their friends without any thought about danger to themselves. One can carry a car while flying.`,
@@ -3189,7 +3189,7 @@ export const unovaBuilder = {
   }),
   'potw-630': ensurePkmnBuilder({
     species: 'Mandibuzz', type1: 'Dark', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 39.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 39.5,
     eggBase: 'potw-629', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It makes a nest out of bones it finds. It grabs weakened prey in its talons and hauls it to its nest of bones.`,
     hp: 110, attack: 65, defense: 105, spAttack: 55, spDefense: 95, speed: 80,
@@ -3450,6 +3450,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Extrasensory', 'Hammer Arm', 'Rain Dance'],
+      ['Grass Knot', 'Hidden Power_Poison', 'Nasty Plot'],
     ],
   }),
   'potw-641-incarnate': ensurePkmnBuilder({
@@ -3469,6 +3470,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Extrasensory', 'Hammer Arm', 'Rain Dance'],
+      ['Grass Knot', 'Hidden Power_Poison', 'Nasty Plot']
     ],
   }),
   'potw-641-therian': ensurePkmnBuilder({
@@ -3487,7 +3489,8 @@ export const unovaBuilder = {
       'Knock Off', 'Substitute', 'Confide', 'Taunt', 
     ],
     novelMoves: [[],
-      ['Extrasensory', 'Dark Pulse', 'Nasty Plot'],
+      ['Extrasensory', 'Dark Pulse', 'Embargo'],
+      ['Grass Knot', 'Hidden Power_Poison', 'Nasty Plot']
     ],
   }),
   'potw-642': ensurePkmnBuilder({
@@ -3509,6 +3512,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Charge'],
+      ['Hidden Power_Ghost', 'Defog']
     ],
   }),
   'potw-642-incarnate': ensurePkmnBuilder({
@@ -3529,6 +3533,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Charge'],
+      ['Hidden Power_Ghost', 'Defog']
     ],
   }),
   'potw-642-therian': ensurePkmnBuilder({
@@ -3549,6 +3554,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dark Pulse', 'Nasty Plot'],
+      ['Hidden Power_Ghost', 'Defog']
     ],
   }),
   'potw-643': ensurePkmnBuilder({
@@ -3570,6 +3576,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Outrage', 'Extrasensory', 'Noble Roar'],
+      ['Earth Power', 'Helping Hand']
     ],
   }),
   'potw-644': ensurePkmnBuilder({
@@ -3592,6 +3599,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Outrage', 'Zen Headbutt', 'Noble Roar'],
+      ['Crunch', 'Helping Hand']
     ],
   }),
   'potw-645': ensurePkmnBuilder({
@@ -3613,6 +3621,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Sandstorm'],
+      ['Hidden Power_Flying', 'Gravity'],
     ],
   }),
   'potw-645-incarnate': ensurePkmnBuilder({
@@ -3633,6 +3642,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Sandstorm'],
+      ['Hidden Power_Flying', 'Gravity'],
     ],
   }),
   'potw-645-therian': ensurePkmnBuilder({
@@ -3653,6 +3663,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Swords Dance'],
+      ['Hidden Power_Flying', 'Gravity'],
     ],
   }),
   'potw-646': ensurePkmnBuilder({
@@ -3674,7 +3685,8 @@ export const unovaBuilder = {
       'Roost', 'Laser Focus', 
     ],
     novelMoves: [[],
-      ['Draco Meteor', 'Blizzard', 'Hyper Voice', 'Roost']
+      ['Draco Meteor', 'Blizzard', 'Hyper Voice', 'Roost'],
+      ['Outrage', 'Sheer Cold', 'Focus Blast', 'Helping Hand'],
     ],
   }),
   'potw-646-black': ensurePkmnBuilder({
@@ -3695,7 +3707,8 @@ export const unovaBuilder = {
       'Roost', 'Laser Focus', 
     ],
     novelMoves: [[],
-      ['Draco Meteor', 'Shadow Claw', 'Roost']
+      ['Outrage', 'Shadow Claw', 'Roost'],
+      ['Steel Wing', 'Helping Hand']
     ],
   }),
   'potw-646-white': ensurePkmnBuilder({
@@ -3716,7 +3729,8 @@ export const unovaBuilder = {
       'Roost', 'Laser Focus', 
     ],
     novelMoves: [[],
-      ['Draco Meteor', 'Shadow Ball', 'Roost']
+      ['Draco Meteor', 'Shadow Ball', 'Roost'],
+      ['Focus Blast', 'Helping Hand'],
     ],
   }),
   'potw-647': ensurePkmnBuilder({
