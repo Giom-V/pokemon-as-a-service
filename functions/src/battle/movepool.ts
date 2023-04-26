@@ -9841,7 +9841,7 @@ export const Movepool: Movepool = {
         sp = status.p!.stockpile!
       } else {
         const stockpile = {...ConditionMap['Stockpiling']}
-        stockpile.p!.stockpile = 1
+        stockpile.p = { stockpile: 1 }
         APPLY_TEMP_STATUS(inp.caster, stockpile)
       }
       const log = new Log()

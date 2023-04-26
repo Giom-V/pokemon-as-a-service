@@ -1100,10 +1100,16 @@ const Raging = assert<Status>({
 // Times hit for Rage Fist
 const TimesHit = assert<Status>({
   name: 'TimesHit', turnsActive: 0,
+  p: {
+    rageFist: 0,
+  }
 })
 
 const Stockpiling = assert<Status>({
   name: 'Stockpiling', turnsActive: 0,
+  p: {
+    stockpile: 0,
+  }
 })
 
 const Terastalized = assert<Status>({

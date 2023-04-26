@@ -504,16 +504,18 @@ export function attack(params: AttackParams): Log {
       }
       // Mark as hit for moves like Avalanche
       if (!getCondition(target, 'Already Hit')) {
-        APPLY_TEMP_STATUS(target, {...StatusMap['Already Hit']})
+        APPLY_TEMP_STATUS(target, {...ConditionMap['Already Hit']})
       }
       if (!getCondition(target, 'TimesHit')) {
-        const status = {...StatusMap['TimesHit']}
-        status.p.rageFist = 1
+        const status = {...ConditionMap['TimesHit']}
+        status.p = { rageFist: 1 }
         APPLY_TEMP_STATUS(target, status)
       } else {
-        const status = getCondition(target, 'TimesHit')
-        if (status?.p?.rageFist !== undefined) {
-          status.p.rageFist++
+        const status = getCondition(target, 'TimesHit')!
+        if (status.p === undefined) {
+          status.p = { rageFist: 1 }
+        } else {
+          status.p.rageFist!++
         }
       }
       if (target.currentHp <= 0) {
