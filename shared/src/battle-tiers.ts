@@ -11,6 +11,7 @@ export type Tier =
   'Kalos Cup' |
   'Tiny Cup' |
   'Sky Cup' |
+  'Alolan Cup' |
   'Ultra Cup' |
   // 'Dynamax Cup' |
   // 'Crown Cup' |
@@ -521,6 +522,19 @@ const SkyCup: BattleTier = {
   prizes: KalosCupPrizeList,
 }
 
+const AlolanCup: BattleTier = {
+  label: 'Alolan Cup',
+  icon: 'battle-alolan.svg',
+  rules: {
+    // Two Pkmn, switch out
+    fieldSize: 1,
+    slots: 2,
+    mega: false, zmoves: true,
+    maxWins: 0,
+  },
+  prizes: UltraCupPrizeList,
+}
+
 const UltraCup: BattleTier = {
   label: 'Ultra Cup',
   icon: 'battle-ultra.svg',
@@ -602,6 +616,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Plasma Cup': PlasmaCup,
   'Kalos Cup': KalosCup,
   'Sky Cup': SkyCup,
+  'Alolan Cup': AlolanCup,
   'Ultra Cup': UltraCup,
   'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
