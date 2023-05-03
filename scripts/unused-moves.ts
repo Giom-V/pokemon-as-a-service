@@ -149,6 +149,7 @@ function addMove(move) {
 
 const listOfMoves = Object.values(Movepool).map((x: Move) => x.name)
 const usedMap = new Map()
+listOfMoves.forEach(m => usedMap.set(m, 0))
 Object.values(pokemon.datastore).forEach(pokemon => {
     if (Array.isArray(pokemon.move)) {
         pokemon.move.forEach(move => {
@@ -194,6 +195,21 @@ if (!process.argv[2]) {
   }
 }
 
+const filterFn = {
+  'spread': (move: Move) => ['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(move.aoe),
+  'support': (move: Move) => move.power === 0,
+  'recover': (move: Move) => move.recovery,
+  'physical': (move: Move) => move.attackKey === 'attack' && move.power,
+  'special': (move: Move) => move.attackKey === 'spAttack' && move.power,
+  'mixed': (move: Move) => move.power,
+  'tutor3': (move: Move) => validMoveTutors3.includes(move.name as MoveId),
+  'var3': (move: Move) => validMoveTutors3.includes(move.name as MoveId),
+  'var4': (move: Move) => ['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(move.aoe) || move.recovery,
+  'var5': (move: Move) => var5.includes(move.name as MoveId),
+  'var6': (move: Move) => var6.includes(move.name as MoveId),
+  'var7': (move: Move) => var7.includes(move.name as MoveId),
+}
+
 // node unused-moves.js 123 10 spread
 //      ^ script name   ^   ^  ^________
 //                      pkmn max_count  filter
@@ -215,49 +231,22 @@ if (process.argv[2]) {
       .filter(m => !m.startsWith('TM') && !m.startsWith('TR'))
     // console.log(canonMoves)
     if (!canonMoves) throw new Error('Cannot get any moves for id')
+    const filters = process.argv[4].split(',')
     for (let [move, number] of usedMap) {
+      if (!Movepool[move] || move.startsWith('Max ') || Movepool[move].hide || Movepool[move].isZMove) {
+        // console.error('Move bad', move)
+        continue
+      }
       // Additional filtering here
-      if(process.argv[4] === 'spread') {
-        if (!['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)) {
-          continue
+      filters.forEach(f => {
+        if (filterFn[f](Movepool[move])) {
+          if (number < max) {
+            if (canonMoves.includes(move)) {
+              console.log(move, `(${number})`)
+            }
+          }
         }
-      }
-      if (process.argv[4] === 'support') {
-        if (Movepool[move].power) continue
-      }
-      if (process.argv[4] === 'recover') {
-        if (Movepool[move].recovery !== true) continue
-      }
-      if (process.argv[4] === 'physical') {
-        if (Movepool[move].attackKey !== 'attack' || !Movepool[move].power) continue
-      }
-      if (process.argv[4] === 'special') {
-        if (Movepool[move].attackKey !== 'spAttack') continue
-      }
-      if (process.argv[4] === 'mixed') {
-        if (!Movepool[move].power) continue
-      }
-      if (process.argv[4] === 'tutor3' || process.argv[4] === 'var3') {
-        if (!validMoveTutors3.includes(move)) continue
-      }
-      if (process.argv[4] === 'var4') {
-        if (!['Everyone', 'Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)
-          && Movepool[move].recovery !== true
-        ) {
-          continue
-        }
-      }
-      if (process.argv[4] === 'var5') {
-        if (!var5.includes(move)) continue
-      }
-      if (process.argv[4] === 'var6') {
-        if (!var6.includes(move)) continue
-      }
-      if (number < max) {
-        if (canonMoves.includes(move)) {
-          console.log(move, `(${number})`)
-        }
-      }
+      })
     }
   })()
 }

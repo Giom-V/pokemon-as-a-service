@@ -319,8 +319,8 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.CraftingKit,
   item: 'craftingkit',
   recyclable: true,
-}, /*{
-  docId: TOWNMAP,
+}, {
+  docId: L.TOWNMAP,
   badge: 'potw-item-townmap',
   title: 'Adding a Mini Map to the Game',
   gate: CATCH_CHARM_XY,
@@ -328,7 +328,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.TownMap,
   item: 'townmap',
   recyclable: true,
-}, */{
+}, {
   docId: ADRENALINE,
   badge: 'potw-item-adrenalineorb',
   title: 'Save our Ship!',

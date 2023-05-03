@@ -101,6 +101,7 @@ export const VOLCANION = 'STEAMENGINE'
 export const DIANCIE = 'CARBONJEWEL'
 export const HOOPA = 'ITSHOOPANING'
 export const PRISONBOTTLE = 'PANDORASBOX'
+export const TOWNMAP = 'THEMAP'
 
 // Gen 7 IDs
 export const TYPE_NULL = 'RKS_SYSTEM'

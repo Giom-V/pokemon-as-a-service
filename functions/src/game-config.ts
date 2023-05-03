@@ -10,6 +10,7 @@ export const MAIL_BADGES = {
   'potw-243': 'Raikou',
   'potw-244': 'Entei',
   'potw-245': 'Suicune',
+  'potw-246': 'Larvitar',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
