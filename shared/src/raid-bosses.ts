@@ -10,11 +10,11 @@ import { Users } from './server-types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Wailord,
+  P.Klefki,
 ]
 
 export const MONTH_THEME = {
-  label: "Poni Island",
+  label: "Google I/O: Electric & Steel-types",
 }
 
 /** These show up as specially marked in the Public Raids section. */
@@ -32,7 +32,7 @@ export const specialRaids: BadgeId[] = [
   Potw(P.Pikachu, {var: 1, form: 'alolan'}),
   Potw(P.Pikachu, {var: 1, form: 'galarian'}),
   /* Boosted shiny of the month */
-  Potw(P.Wailord, {var: 3}),
+  Potw(P.Klefki, {var: 4}),
 ]
 
 export interface RaidBoss {
@@ -269,14 +269,14 @@ const sinnohEgg2 = [{
 }]
 
 
-const spindaOfTheMonth = Potw(P.Spinda, {var: 3, form: 'g'})
-const pumpkabooForm = Potw(P.Pumpkaboo, {var: 2, form: 'large'})
-const pikachuForm = Potw(P.Pikachu, {var: 2, form: 'belle'})
-const vivillonForm = Potw(P.Vivillon, {var: 1, form: 'marine'})
+const spindaOfTheMonth = Potw(P.Spinda, {var: 3, form: 'h'})
+const pumpkabooForm = Potw(P.Pumpkaboo, {var: 2, form: 'super'})
+const pikachuForm = Potw(P.Pikachu, {var: 2, form: 'libre'})
+const vivillonForm = Potw(P.Vivillon, {var: 1, form: 'meadow'})
 // Y -> R -> O -> B -> W
-const florgesForm = Potw(P.Florges, {var: 2, form: 'blue'})
-const starterBossVar = 3
-const grandUndergroundVar = 1
+const florgesForm = Potw(P.Florges, {var: 2, form: 'white'})
+const starterBossVar = 4
+const grandUndergroundVar = 2
 const fossils12 = [{
   species: Potw(P.Kabuto, {var: 4})
 }, {
@@ -299,17 +299,19 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Popplio, {var: starterBossVar})
   }, {
-    species: Potw(P.Mienfoo, {var: 1})
+    species: Potw(P.Morelull, {var: 2})
   }, {
-    species: Potw(P.Corphish, {var: 1})
+    species: Potw(P.Paras, {var: 3})
   }, {
-    species: Potw(P.Relicanth, {var: 1})
+    species: Potw(P.Shroomish, {var: 2})
   }, {
-    species: Potw(P.Shellos, {var: 3})
+    species: Potw(P.Magnezone, {var: 3})
   }, {
-    species: Potw(P.Carvanha, {var: 1})
+    species: Potw(P.Mareep, {var: 4})
   }, {
-    species: Potw(P.Diglett, {var: 1, form: 'alolan'})
+    species: Potw(P.Shinx, {var: 3})
+  }, {
+    species: Potw(P.Geodude, {var: 1, form: 'alolan'})
   },
   ],
   /* 2-Star */
@@ -320,14 +322,16 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Brionne, {var: starterBossVar})
   }, {
-    species: Potw(P.Mudbray, {var: 1}),
+    species: Potw(P.Rockruff, {var: 2}),
   }, {
-    species: Potw(P.Roggenrola, {var: 1}),
+    species: Potw(P.Growlithe, {var: 1}),
   }, {
-    species: Potw(P.Stufful, {var: 1}),
+    species: Potw(P.Pyukumuku, {var: 2}),
   }, {
-    species: Potw(P.Snubbull, {var: 3}),
+    species: Potw(P.Clamperl, {var: 4}),
   }, {
+    species: Potw(P.Stunfisk, {var: 3}),
+},  {
     species: spindaOfTheMonth
   }, {
     species: pumpkabooForm
@@ -341,13 +345,15 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Primarina, {var: starterBossVar})
   }, {
-    species: Potw(P.Oricorio, {var: 1, form: 'pom_pom'})
+    species: Potw(P.Gumshoos, {var: 2})
   }, {
-    species: Potw(P.Oricorio, {var: 1, form: 'baile'})
+    species: Potw(P.Trumbeak, {var: 2})
   }, {
-    species: Potw(P.Oricorio, {var: 1, form: 'pau'})
+    species: Potw(P.Diglett, {var: 1, form: 'alolan'})
   }, {
-    species: Potw(P.Oricorio, {var: 1, form: 'sensu'})
+    species: Potw(P.Sandshrew, {var: 1, form: 'alolan'})
+  }, {
+    species: Potw(P.Zebstrika, {var: 2}),
   }, {
     species: spindaOfTheMonth
   }, {
@@ -356,39 +362,43 @@ export const standardBosses: RaidBoss[][] = [
   ],
   /* 4-Star */
   [{
-    species: Potw(P.Lopunny, {var: 4}),
+    species: Potw(P.Aggron, {var: 2}),
   }, {
-    species: Potw(P.Hypno, {var: 1})
+    species: Potw(P.Bruxish, {var: 1})
   }, {
-    species: Potw(P.Braviary, {var: 3})
+    species: Potw(P.Klinklang, {var: 1})
   }, {
-    species: Potw(P.Mandibuzz, {var: 3})
+    species: Potw(P.Electrode, {var: 3})
   }, {
-    species: Potw(P.Primeape, {var: 1})
+    species: Potw(P.Lanturn, {var: 3})
   }, {
-    species: Potw(P.Whiscash, {var: 2})
+    species: Potw(P.Excadrill, {var: 1})
   }, {
-    species: Potw(P.Ribombee, {var: 1})
+    species: Potw(P.Eelektross, {var: 2})
   }, {
-    species: Potw(P.Tropius, {var: 2}),
+    species: Potw(P.Carbink, {var: 4}),
   }, {
+    species: Potw(P.Furfrou, {var: 4, form: 'heart'}),
+}, {
     species: vivillonForm
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Wailord, {var: 3}),
+    species: Potw(P.Vikavolt, {var: 2}),
   }, {
-    species: Potw(P.Goodra, {var: 4}),
+    species: Potw(P.Togedemaru, {var: 2}),
   }, {
-    species: Potw(P.Malamar, {var: 4}),
+    species: Potw(P.Heliolisk, {var: 4}),
   }, {
-    species: Potw(P.Furfrou, {var: 3}),
+    species: Potw(P.Dedenne, {var: 4}),
   }, {
-    species: Potw(P.Azelf, {var: 2}),
+    species: Potw(P.Klefki, {var: 4}),
   }, {
-    species: Potw(P.Uxie, {var: 2}),
+    species: Potw(P.Regice, {var: 2}),
   }, {
-    species: Potw(P.Mesprit, {var: 2}),
+    species: Potw(P.Regirock, {var: 2}),
+  }, {
+    species: Potw(P.Registeel, {var: 2}),
   }, {
     species: florgesForm,
   },/* {
@@ -461,29 +471,29 @@ export const standardBosses: RaidBoss[][] = [
     species: Q.GLOBAL_QUESTS[0].boss,
   }],
   /* 7-Star */
-  [...tinyFire, ...johtoEgg1, {
+  [...tinyWater, ...johtoEgg2, {
     species: Potw(P.Pichu, {var: 1, form: 'spiky'})
   }],
   /* 8-Star */
   [
     {
       // Mega
-      species: Potw(P.Alakazam, {var: 1})
+      species: Potw(P.Gardevoir, {var: 1})
     },
     {
-      species: Potw(P.Gengar, {var: 1})
+      species: Potw(P.Heracross, {var: 4})
     },
     {
-      species: Potw(P.Banette, {var: 1})
+      species: Potw(P.Pinsir, {var: 4})
     },
     {
-      // Z-Normal
+      // Z-Bug
       // see https://serebii.net/sunmoon/alolapokedex.shtml
-      species: Potw(P.Fearow, {var: 1})
+      species: Potw(P.Butterfree, {var: 3})
     },
     {
-      // Z-Eevee
-      species: Potw(P.Eevee, {var: 1})
+      // Z-Kommo-o
+      species: Potw(P.Kommo_o, {var: 1})
     },
     ...Object.values(regionBoss)[0][3],
     ...Object.values(regionBoss)[1][3],
@@ -520,13 +530,13 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 10-Star */
   [{
-    species: Potw(P.Steelix, {var: 1}),
+    species: Potw(P.Audino, {var: 1}),
   }, {
-    species: Potw(P.Sableye, {var: 1})
+    species: Potw(P.Gallade, {var: 1})
   }, {
-    species: Potw(P.Beedrill, {var: 1})
+    species: Potw(P.Latias, {var: 1})
   }, {
-    species: Potw(P.Glalie, {var: 1})
+    species: Potw(P.Latios, {var: 1})
   }, {
     species: Potw(P.Mewtwo, {var: 3}),
     condition: {
@@ -765,6 +775,30 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
       }]
     },
+  }, {
+    species: Potw(P.Xurkitree, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
+        msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
+      }]
+    },
+  }, {
+    species: Potw(P.Celesteela, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
+        msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
+      }]
+    },
+  }, {
+    species: Potw(P.Kartana, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
+        msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
+      }]
+    },
   }],
 ]
 
@@ -772,18 +806,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Minccino, {var: 1})
+      species: Potw(P.Crabrawler, {var: 1})
     }],
     2: [{
-      species: Potw(P.Minccino, {var: 1})
+      species: Potw(P.Crabrawler, {var: 1})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Trubbish, {var: 1})
+      species: Potw(P.Salandit, {var: 1})
     }],
     2: [{
-      species: Potw(P.Trubbish, {var: 1})
+      species: Potw(P.Salandit, {var: 1})
     }]
   }
 }

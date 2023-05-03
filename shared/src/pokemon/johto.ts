@@ -508,7 +508,7 @@ export const johtoBuilder = {
     "defense": 50,
     "type1": "Bug",
     "species": "Ledian",
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Sky Cup'/*, 'Island Cup' */, 'Ultra Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 35.6,
     "pokedex": "In the daytime when it gets warm, it curls up inside a big leaf and drifts off into a deep slumber."
   }),
@@ -572,7 +572,7 @@ export const johtoBuilder = {
       ['Electroweb', 'Screech'],
       ['Acid', 'X-Scissor', 'Shadow Sneak', 'Toxic'],
     ],
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 33.5,
   }),
   "potw-169": ensurePkmnBuilder({
@@ -605,7 +605,7 @@ export const johtoBuilder = {
     eggGroup: ['Flying'],
     "type2": "Flying",
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */],
     shiny: 'WILD', weight: 75,
   }),
   "potw-170": ensurePkmnBuilder({
@@ -674,7 +674,7 @@ export const johtoBuilder = {
     "spAttack": 76,
     "spDefense": 76,
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
     shiny: 'WILD', weight: 22.5,
   }),
   "potw-172": ensurePkmnBuilder({
@@ -1171,7 +1171,7 @@ export const johtoBuilder = {
       ['Rock Slide', 'Earthquake', 'Fake Tears'],
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
     shiny: 'WILD', weight: 38,
   }),
   "potw-186": ensurePkmnBuilder({
@@ -1204,7 +1204,7 @@ export const johtoBuilder = {
     ],
     "speed": 70,
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */],
     shiny: 'WILD', weight: 33.9,
   }),
   "potw-187": ensurePkmnBuilder({
@@ -1538,7 +1538,7 @@ export const johtoBuilder = {
     "eggBase": "potw-133", eggCycles: 20,
     eggGroup: ['Field'],
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
     shiny: 'WILD', weight: 26.5,
   }),
   "potw-197": ensurePkmnBuilder({
@@ -1571,7 +1571,7 @@ export const johtoBuilder = {
     "hp": 95,
     "attack": 65,
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
     shiny: 'WILD', weight: 27,
   }),
   "potw-198": ensurePkmnBuilder({
@@ -1640,7 +1640,7 @@ export const johtoBuilder = {
     "defense": 80,
     "type1": "Water",
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */],
     shiny: 'WILD', weight: 79.5,
     needForm: false, syncableForms: ['galarian'],
   }),
@@ -2011,7 +2011,7 @@ export const johtoBuilder = {
     "hp": 90,
     "attack": 120,
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 48.7,
   }),
   "potw-211": ensurePkmnBuilder({
@@ -2078,7 +2078,7 @@ export const johtoBuilder = {
     "eggBase": "potw-123", eggCycles: 25,
     eggGroup: ['Bug'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */],
     shiny: 'WILD', weight: 118,
     mega: {
       attack: 150, defense: 140, spAttack: 65, spDefense: 100, speed: 75, weight: 125,
@@ -2435,7 +2435,7 @@ export const johtoBuilder = {
     "attack": 55,
     "defense": 95,
     "type1": "Water",
-    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 5,
     // needForm: false, syncableForms: ['galarian'],
   }),
@@ -2531,7 +2531,7 @@ export const johtoBuilder = {
     "defense": 45,
     "type1": "Ice",
     "species": "Delibird",
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
     shiny: 'WILD', weight: 16,
     "pokedex": "It always carries its food with it, wherever it goes. If attacked, it throws its food at the opponent."
   }),
@@ -2599,7 +2599,7 @@ export const johtoBuilder = {
     "defense": 140,
     "type1": "Steel",
     "species": "Skarmory",
-    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */],
     shiny: 'WILD', weight: 50.5,
   }),
   "potw-228": ensurePkmnBuilder({
@@ -2922,7 +2922,7 @@ export const johtoBuilder = {
     ],
     "spAttack": 20,
     "spDefense": 45,
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 58,
   }),
   "potw-236": ensurePkmnBuilder({
@@ -3111,7 +3111,7 @@ export const johtoBuilder = {
     "spDefense": 70,
     "hp": 95,
     "attack": 80,
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */],
     shiny: 'WILD', weight: 75.5,
   }),
   "potw-242": ensurePkmnBuilder({
@@ -3148,7 +3148,7 @@ export const johtoBuilder = {
     "eggBase": "potw-113", eggCycles: 40,
     eggGroup: ['Fairy'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Arceus Cup'/*, 'Island Cup' */, 'Ultra Cup'/*, 'Crown Cup' */],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */],
     shiny: 'WILD', weight: 46.8,
   }),
   "potw-243": ensurePkmnBuilder({

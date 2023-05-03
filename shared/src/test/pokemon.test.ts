@@ -89,7 +89,7 @@ test('Variants have four moves', t => {
     t.true(pkmn.move.length <= 4)
     if (!pkmn.novelMoves) continue
     for (let i = 0; i < pkmn.novelMoves.length; i++) {
-      t.log(`${key}-var${i}`)
+      // t.log(`${key}-var${i}`)
       const pkmn = Pkmn.get(`${key}-var${i}`)!
       t.true(pkmn.move.length <= 4, `${key}-var${i} has ${pkmn.move.length} moves! ${pkmn.move.join(', ')}`)
     }

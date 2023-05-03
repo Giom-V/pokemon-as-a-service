@@ -196,19 +196,19 @@ export const potentialPrizes: RaidPrizes[] = [
   [
     [...commonBerries, ...commonTreasure],
     [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos,
-      ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD],
+      ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD, 'dynamaxcandy'],
     [...tms, ...rareTreasure, ...shards, ...Prizes.MINTS],
   ],
   /* 9-Star (Fossil) */
   [
     [...commonBerries, ...commonTreasure, ...Prizes.EVO_STONES],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.FOSSILS],
+    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.FOSSILS, 'dynamaxcandy'],
     [...tms, ...rareTreasure, ...shards, ...Prizes.TREASURE_RELIC],
   ],
   /* 10-Star (Legendary) */
   [
     [...commonBerries, ...uncommonTreasure],
-    [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
+    [...uncommonBerries, ...rareTreasure, ...trs, ...evos, 'dynamaxcandy'],
     [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES, ...shards, ...Prizes.MINTS],
   ],
 ]
