@@ -555,6 +555,21 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
       return simple === P.Mr_Mime
     }
   },
+  // Compatibility with old name
+  AIPOM: {
+    title: 'Catch 5 Aipom',
+    steps: 5,
+    icon: Sprite.item('tm-Double Hit'),
+    prize: ['tm-Double Hit'],
+    level: LEVEL.L5,
+    active: true,
+    origin: 'gen4',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return simple === P.Aipom
+    }
+  },
   AIPOMTM: {
     title: 'Catch 5 Aipom',
     steps: 5,

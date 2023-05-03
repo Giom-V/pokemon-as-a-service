@@ -59,6 +59,7 @@ export const zMove = (move: Partial<Move>): Move => {
     move.aoe = 'Single Opponent'
   }
   move.hide = true
+  move.isZMove = true
   const mOBM = move.onBeforeMove
   const mOAM = move.onAfterMove
   move.onBeforeMove = (inp) => {
