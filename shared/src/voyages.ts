@@ -5,7 +5,7 @@ import { CATCH_CHARM_SM, LegendaryQuest, requireItem, requireMove, simpleRequire
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonId, Type } from "./pokemon/types";
-import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS } from "./prizes";
+import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS, BOTTLECAPS } from "./prizes";
 import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 
@@ -759,12 +759,12 @@ export const Voyages = {
     label: 'Ultra Wormhole',
     description: 'You see a giant portal in front of you. What happens when you step through?',
     typePrimary: 'Bug', typeSecondary: ['Steel', 'Ghost'], scoreStat: 'attack',
-    buckets: [0, 189, 385, 575], // TODO
+    buckets: [0, 189, 385, 575],
     items: [
       ['strangesouvenir', 'pokebeans', ...SEEDS],
       ['strangesouvenir', 'pokebeans', ...NECTARS],
       ['strangesouvenir', 'pokebeans', ...NECTARS],
-      ['strangesouvenir', 'pokebeans', 'bottlecaphp', ...NECTARS],
+      ['strangesouvenir', 'pokebeans', ...BOTTLECAPS, ...NECTARS],
     ],
     rareitems: [
       ['strangesouvenir', 'bottlecapgold', 'icestone'],
@@ -792,7 +792,7 @@ export const Voyages = {
     },
     bosses: [
       [Potw(P.Raticate, {form: 'alolan'}), Potw(P.Sandslash, {form: 'alolan'}), Potw(P.Ninetales, {form: 'alolan'}), Potw(P.Golem, {form: 'alolan'}), Potw(P.Muk, {form: 'alolan'}), Potw(P.Persian, {form: 'alolan'}), Potw(P.Dugtrio, {form: 'alolan'})],
-      [P.Cosmog],
+      [...Array(3).fill(P.Cosmog), P.Type_Null],
     ],
     unlocked: {
       hints: [{
