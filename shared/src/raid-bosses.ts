@@ -530,13 +530,13 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 10-Star */
   [{
-    species: Potw(P.Audino, {var: 1}),
+    species: Potw(P.Audino, {var: 2}),
   }, {
-    species: Potw(P.Gallade, {var: 1})
+    species: Potw(P.Gallade, {var: 3})
   }, {
-    species: Potw(P.Latias, {var: 1})
+    species: Potw(P.Latias, {var: 2})
   }, {
-    species: Potw(P.Latios, {var: 1})
+    species: Potw(P.Latios, {var: 2})
   }, {
     species: Potw(P.Mewtwo, {var: 3}),
     condition: {
@@ -1236,6 +1236,7 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Venusaur, {var: 1})]: 'venusaurite',
   [Potw(P.Charizard, {var: 1})]: 'charizarditex',
   [Potw(P.Blastoise, {var: 1})]: 'blastoiseite',
+  [Potw(P.Butterfree, {var: 3})]: 'zbugium',
   [Potw(P.Beedrill, {var: 1})]: 'beedrillite',
   [Potw(P.Pidgeot, {var: 2})]: 'pidgeotite',
   [Potw(P.Fearow, {var: 1})]: 'zflyinium',
@@ -1245,6 +1246,7 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Gengar, {var: 1})]: 'gengarite',
   [Potw(P.Kangaskhan, {var: 3})]: 'kangaskhanite',
   [Potw(P.Pinsir, {var: 1})]: 'pinsirite',
+  [Potw(P.Pinsir, {var: 4})]: 'pinsirite',
   [Potw(P.Gyarados, {var: 1})]: 'gyaradosite',
   [Potw(P.Eevee, {var: 1})]: 'zeevium',
   [Potw(P.Aerodactyl, {var: 1})]: 'aerodactylite',
@@ -1253,6 +1255,7 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Steelix, {var: 1})]: 'steelixite',
   [Potw(P.Scizor, {var: 1})]: 'scizorite',
   [Potw(P.Heracross, {var: 1})]: 'heracrossite',
+  [Potw(P.Heracross, {var: 4})]: 'heracrossite',
   [Potw(P.Houndoom, {var: 1})]: 'houndoomite',
   [Potw(P.Tyranitar, {var: 1})]: 'tyranitarite',
   [Potw(P.Sceptile, {var: 3})]: 'sceptileite',
@@ -1269,12 +1272,17 @@ export const bossHeldItem: Partial<Record<BadgeId, ItemId>> = {
   [Potw(P.Banette, {var: 1})]: 'banetteite',
   [Potw(P.Absol, {var: 1})]: 'absolite',
   [Potw(P.Glalie, {var: 1})]: 'glalieite',
+  [Potw(P.Latias, {var: 2})]: 'latiasite',
+  [Potw(P.Latios, {var: 2})]: 'latiosite',
   [Potw(P.Lopunny, {var: 2})]: 'lopunnyite',
   [Potw(P.Lucario, {var: 1})]: 'lucarioite',
   [Potw(P.Garchomp, {var: 1})]: 'garchompite',
   [Potw(P.Abomasnow, {var: 3})]: 'abomasnowite',
+  [Potw(P.Gallade, {var: 3})]: 'galladeite',
   [Potw(P.Stoutland, {var: 1})]: 'znormalium',
+  [Potw(P.Audino, {var: 2})]: 'audinoite',
   [Potw(P.Diancie, {var: 1})]: 'diancieite',
+  [Potw(P.Kommo_o, {var: 1})]: 'zkommonium',
 }
 
 export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
