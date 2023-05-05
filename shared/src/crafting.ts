@@ -1,13 +1,14 @@
 import { assert } from '@fleker/gents'
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
-import { LegendaryQuest, requireItem, requirePotw, requireType, simpleRequirePotwArr } from "./legendary-quests"
+import { CATCH_CHARM_SWSH, LegendaryQuest, requireItem, requirePotw, requireType, simpleRequirePotwArr } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./items-list"
 import * as P from './type-pokemon'
 import asLiterals from './as-literals'
+import { Type } from './pokemon/types'
 
-export const recipeCategoryKeys = asLiterals(['crafting', 'tmmachine'])
+export const recipeCategoryKeys = asLiterals(['crafting', 'tmmachine', 'bait'])
 export type RecipeCategory = keyof {[K in (typeof recipeCategoryKeys)[number]]: string}
 
 type CraftInput = Partial<Record<ItemId, number>>
@@ -63,6 +64,49 @@ function craftTr(tr: ItemId, inputs: CraftPair[]): Recipe {
         completed: requireItem(tr),
         msg: `Already be familiar with the move ${tr.substring(3)}.`
       }]
+    }
+  }
+}
+
+function craftCurry(input: Partial<Record<ItemId, number>>, output: ItemId, type: Type, label: string): Recipe {
+  return {
+    category: 'bait',
+    input,
+    output,
+    unlocked: {
+      hints: [{
+        completed: (r) => (r.items.campinggear ?? 0) > 0,
+        msg: 'You cannot make this item until you have a place to put the prepared meal.'
+      }, {
+        completed: (r) => r.researchCompleted >= 210,
+        msg: 'Professor Magnolia may provide you with a starting recipe.'
+      }, {
+        completed: requireType(type, 50),
+        msg: `${label} attract ${type}-type Pokémon. Are you familiar with them?`,
+      }]
+    }
+  }
+}
+
+function craftCurryRare(input: Partial<Record<ItemId, number>>, output: ItemId, kind: string, label: string): Recipe {
+  return {
+    category: 'bait',
+    input,
+    output,
+    unlocked: {
+      hints: [{
+        completed: (r) => (r.items.campinggear ?? 0) > 0,
+        msg: 'You cannot make this item until you have a place to put the prepared meal.'
+      }, {
+        completed: (r) => r.researchCompleted >= 210,
+        msg: 'Professor Magnolia may provide you with a starting recipe.'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Once you earn the trust of Professor Magnolia, she will give you more recipes.'
+      }, {
+        completed: (r) => r.itemsCrafted > 72,
+        msg: 'Once you have crafted enough items, you will gain the experience to craft more.'
+      },]
     }
   }
 }
@@ -633,6 +677,32 @@ export const Recipes = {
   'tr-083': craftTr('tr-Psychic Terrain', [['tmm_slowpoke', 3], ['tmm_indeedee', 3], ['tmm_drowzee', 3]]),
   'tr-088': craftTr('tr-Taunt', [['tmm_meowth', 3], ['tmm_sableye', 3], ['tmm_sneasel', 3]]),
   'tr-090': craftTr('tr-Fake Tears', [['tmm_bonsly', 3], ['teddiursaclaw', 3]]),
+  // CURRY: https://www.serebii.net/swordshield/currydex.shtml
+  c_spicysauage: craftCurry({sausages: 1, tanga: 3}, 'spicysausage', 'Fire', 'Spicy Sausages'),
+  c_dryjuicy: craftCurry({bobsfoodtin: 1, charti: 3}, 'dryjuicy', 'Water', 'Dry Juicy Curry'),
+  c_sweetrich: craftCurry({bachsfoodtin: 1, kasib: 3}, 'sweetrich', 'Fairy', 'Sweet Rich Curry'),
+  c_bitterbean: craftCurry({tinofbeans: 1, haban: 3}, 'bitterbean', 'Ground', 'Bitter Beans'),
+  c_sourtoast: craftCurry({bread: 1, colbur: 3}, 'sourtoast', 'Flying', 'Sour Toast'),
+  c_spicypasta: craftCurry({pasta: 1, babiri: 3}, 'spicypasta', 'Rock', 'Spicy Pasta'),
+  c_drymushroom: craftCurry({mixedmushrooms: 1, chilan: 3}, 'drymushroom', 'Poison', 'Dry Mushroom Curry'),
+  c_sweetsmokedtail: craftCurry({smokepoketail: 1, roseli: 3}, 'sweetsmokedtail', 'Psychic', 'Sweet Smoked-Tail Curry'),
+  c_bitterleek: craftCurry({largeleek: 1, ganlon: 3}, 'bitterleek', 'Fighting', 'Bitter Leek Curry'),
+  c_sourapple: craftCurry({fancyapple: 1, salac: 3}, 'sourapple', 'Dragon', 'Sour Apple Curry'),
+  c_spicybone: craftCurry({brittlebones: 1, cheri: 3}, 'spicybone', 'Ghost', 'Spicy Bone Curry'),
+  c_dryplentyofpotato: craftCurry({packofpotatoes: 1, chesto: 3}, 'dryplentyofpotato', 'Normal', 'Dry Plenty-of-Potato Curry'),
+  c_sweetherb: craftCurry({pungentroot: 1, pecha: 3}, 'sweetherb', 'Bug', 'Sweet Herb Medley Curry'),
+  c_bittersalad: craftCurry({saladmix: 1, rawst: 3}, 'bittersalad', 'Grass', 'Bitter Salad Curry'),
+  c_sourfriedfood: craftCurry({friedfood: 1, aspear: 3}, 'sourfriedfood', 'Electric', 'Sour Fried-Food'),
+  c_spicyboiledegg: craftCurry({boiledegg: 1, leppa: 3}, 'spicyboiledegg', 'Dark', 'Spicy Boiled-Egg'),
+  c_drytropical: craftCurry({fruitbunch: 1, oran: 3}, 'drytropical', 'Ice', 'Dry Tropical Curry'),
+  c_sweetcheesecovered: craftCurry({moomoocheese: 1, lum: 3}, 'sweetcheesecovered', 'Steel', 'Sweet Cheese-Covered Curry'),
+  c_bitterseasoned: craftCurryRare({spicemix: 1, sitrus: 5}, 'bitterseasoned', 'Bulky', 'Bitter Seasoned Curry'),
+  c_sourwhippedcream: craftCurryRare({freshcream: 1, persim: 5}, 'sourwhippedcream', 'Spongy', 'Sour Whipped-Cream Curry'),
+  c_spicydecorative: craftCurryRare({packagedcurry: 1, figy: 5}, 'spicydecorative', 'Fast', 'Spicy Decorative Curry'),
+  c_drycoconut: craftCurryRare({coconutmilk: 1, wiki: 5}, 'drycoconut', 'Wary', 'Dry Coconut Curry'),
+  c_sweetinstantnoodle: craftCurryRare({instantnoodles: 1, mago: 5}, 'sweetinstantnoodle', 'Magical', 'Sweet Instant Noodles'),
+  c_bitterburgersteak: craftCurryRare({precookedburger: 1, aguav: 5}, 'bitterburgersteak', 'Strong', 'Bitter Burger-Steak'),
+  c_gigantamax: craftCurryRare({gigantamix: 1, cheri: 1, chesto: 1, pecha: 1, rawst: 1, aspear: 1}, 'gigantamaxcurry', 'Dragon', 'Gigantamax Curry'),
 }
 
 export type RecipeId = keyof typeof Recipes

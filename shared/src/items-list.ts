@@ -85,6 +85,11 @@ export interface Souvenir extends Item {
   isSouvenir: boolean
 }
 
+export interface Bait extends Item {
+  /** Dividend rate by which the bait will be consumed. */
+  consumption: number
+}
+
 export const categoryKeys = asLiterals([
   'balls', 'items', 'hold', 'treasure', 'berry',
   'battle', 'tms', 'trs', 'key', 'fertilizer', 'fossil', 'material',
@@ -603,7 +608,7 @@ const ITEMS_TREASURE = {
   meltancandy: ({
     label: 'Meltan Candy', category: 'treasure',
     description: 'A colorful block of metal that Meltan might drop. You SHOULD NOT eat it.',
-    buy: 0, sell: 0,
+    buy: 0, sell: 0, functional: true,
   }),
   pokeshidoll: {
     label: 'Pokéshi Doll', category: 'treasure',
@@ -3047,6 +3052,11 @@ const ITEMS_KEY = {
     description: 'A pretty bell. This should not be owned by anyone.',
     buy: 0, sell: 0,
   }),
+  campinggear: assert<Item>({
+    label: 'Picnic Basket', category: 'key',
+    description: 'A woven basket that lets you hold picnic foods.',
+    buy: 0, sell: 0,
+  }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
@@ -3310,6 +3320,77 @@ const ITEMS_MATERIALS = {
   tmm_indeedee: PokemonMaterial('Indeedee', 'Fur'),
 }
 
+function GalarIngredient(label: string, suffix: string): Item {
+  return {
+    label, category: 'cooking',
+    description: `An item to use for making curry. ${suffix}`,
+    buy: 0, sell: 0 /* 2 */,
+  }
+}
+
+function GalarCurry(label: string, prefix: string, type: Type | string, longevity = false): Bait {
+  return {
+    label, category: 'bait',
+    description: `${prefix} When you place it out in the wild, a ${type} Pokémon may eat it.`,
+    buy: 0, sell: 0 /* 5 */,
+    consumption: longevity ? 3 : 2,
+  }
+}
+
+const ITEMS_INGREDIENTS = {
+  sausages: GalarIngredient('Sausages', 'Make sure to boil them first.'),
+  bobsfoodtin: GalarIngredient("Bob's Food Tin", 'A can of food. Who is Bob?'),
+  bachsfoodtin: GalarIngredient("Bach's Food Tin", 'A box of dried food. Who is Bach?'),
+  tinofbeans: GalarIngredient('Tin of Beans', 'An assortment of colorful beans.'),
+  bread: GalarIngredient('Bread', 'It is fresh and smells great.'),
+  pasta: GalarIngredient('Pasta', 'Long thin noodles.'),
+  mixedmushrooms: GalarIngredient('Mixed Mushrooms', 'A package of mushrooms that remind you of Pokémon.'),
+  smokepoketail: GalarIngredient('Smoke-Poke Tail', 'A thick jerky that tastes unbelievable.'),
+  largeleek: GalarIngredient('Large Leek', "Farfetch'd seem to like carrying these around."),
+  fancyapple: GalarIngredient('Fancy Apple', 'A clean, ripe apple. No worms are hiding inside.'),
+  brittlebones: GalarIngredient('Brittle Bones', 'Old bones with a bit of meat left on them.'),
+  packofpotatoes: GalarIngredient('Pack of Potatoes', 'Rough spuds that just came from the ground.'),
+  pungentroot: GalarIngredient('Pungent Root', 'A plant with a foul smell but can serve as a fine garnish.'),
+  saladmix: GalarIngredient('Salad Mix', 'A combination of greens.'),
+  friedfood: GalarIngredient('Fried Food', 'A package of food that has already been fried and gives a loud crunch.'),
+  boiledegg: GalarIngredient('Boiled Egg', 'This is a single hard-boiled egg.'),
+  fruitbunch: GalarIngredient('Fruit Bunch', 'A sweet fruit salad.'),
+  moomoocheese: GalarIngredient('Moomoo Cheese', 'A creamy cheese that melts easily.'),
+  spicemix: GalarIngredient('Spice Mix', 'A bottle of seasoning which draws out the flavor.'),
+  freshcream: GalarIngredient('Fresh Cream', 'A bottle of cream from the farm.'),
+  packagedcurry: GalarIngredient('Packaged Curry', 'A box of instant curry. Just add water.'),
+  coconutmilk: GalarIngredient('Coconut Milk', 'A box of milk that comes from a Pokémon in Alola.'),
+  instantnoodles: GalarIngredient('Instant Noodles', 'A packet of noodles that just require some boiling.'),
+  precookedburger: GalarIngredient('Precooked Burger', 'A patty of unspecified origins. It has been burned beyond recognition.'),
+  gigantamix: GalarIngredient('Gigantamix', 'A rare Galar ingredient that does some surprising things to meal.'),
+  // CURRIES: https://www.serebii.net/swordshield/currydex.shtml
+  spicysausage: GalarCurry('Spicy Sausage Curry', 'A spicy meal with a strong umami flavor.', 'Fire'),
+  dryjuicy: GalarCurry('Dry Juicy Curry', 'A paradoxically dry and oily flavor.', 'Water'),
+  sweetrich: GalarCurry('Sweet Rich Curry', 'It is unbearably sweet.', 'Fairy'),
+  bitterbean: GalarCurry('Bitter Bean Curry', 'The bitterness cancels out the flavor of the beans.', 'Ground'),
+  sourtoast: GalarCurry('Sour Toast Curry', 'Well-browned bread covered in a sour citrus jam.', 'Flying'),
+  spicypasta: GalarCurry('Spicy Pasta Curry', 'A pasta with a spicy tomato sauce.', 'Rock'),
+  drymushroom: GalarCurry('Dry Mushroom Curry', 'A mixture of mushrooms bring out a mild dry flavor', 'Poison'),
+  sweetsmokedtail: GalarCurry('Sweet Smoked-Tail Curry', 'A pleasant baked dish with a rich fragrant smell.', 'Psychic'),
+  bitterleek: GalarCurry('Bitter Leek Curry', 'A curry that draws out the natural bitterness of the leek.', 'Fighting'),
+  sourapple: GalarCurry('Sour Apple Curry', 'A curry that highlights a single sour red apple.', 'Dragon'),
+  spicybone: GalarCurry('Spicy Bone Curry', 'Old bones are covered in a spicy sauce to maximize flavor.', 'Ghost'),
+  dryplentyofpotato: GalarCurry('Plenty-of-Potato Curry', 'Baked potatoes covered in a thick dry curry roux.', 'Normal'),
+  sweetherb: GalarCurry('Sweet Herb Medley Curry', 'A mix of sweet winter herbs mix well together with a dressing.', 'Bug'),
+  bittersalad: GalarCurry('Bitter Salad Curry', 'Bitter greens are coverd in a mild dressing to make them edible.', 'Grass'),
+  sourfriedfood: GalarCurry('Sour Fried-Food Curry', 'Overcooked food brings out a sour greasy aftertaste.', 'Electric'),
+  spicyboiledegg: GalarCurry('Spicy Boiled-Egg Curry', 'Crack open the egg and taste a spicy filling inside.', 'Dark'),
+  drytropical: GalarCurry('Dry Tropical Curry', 'A dry seasoning compliments the otherwise sweet fruits.', 'Ice'),
+  sweetcheesecovered: GalarCurry('Sweet Cheese-Covered Curry', 'A sweet melted cheese blend covers the entire plate.', 'Steel'),
+  bitterseasoned: GalarCurry('Bitter Seasoned Curry', 'An otherwise plain curry covered in bitter spices.', 'Bulky', true),
+  sourwhippedcream: GalarCurry('Sour Whipped-Cream Curry', 'A sour cream whipped into a frenzy has a unique taste.', 'Spongy', true),
+  spicydecorative: GalarCurry('Spicy Decorative Curry', 'A cute pattern on top hides its very sour roux.', 'Fast', true),
+  drycoconut: GalarCurry('Dry Coconut Curry', 'Coconut milk is used to add a bit of sweetness to an otherwise dry roux.', 'Wary', true),
+  sweetinstantnoodle: GalarCurry('Sweet Instant-Noodle Curry', 'Instant noodles and their artifical flavoring are accented by a naturally sweet roux.', 'Magical', true),
+  bitterburgersteak: GalarCurry('Bitter Burger-Steak Curry', 'Overdone meats are blended together in a roux to make them edible.', 'Strong', true),
+  gigantamaxcurry: GalarCurry('Gigantamax Curry', 'A massive hunk of curry with overflowing umami flavor.', 'Dragon', true),
+}
+
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
   const pkmn = get(badge)!
   return {
@@ -3464,6 +3545,7 @@ export const ITEMS = {
   ...ITEMS_TRS,
   ...ITEMS_KEY,
   ...ITEMS_MATERIALS,
+  ...ITEMS_INGREDIENTS,
   ...ITEMS_MEGA,
   ...ITEMS_ZCRYSTAL,
   ...ITEMS_FOSSILS,

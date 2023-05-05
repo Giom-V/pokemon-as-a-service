@@ -1,16 +1,15 @@
-<mat-card>
+<collapsible-card>
+  <span title><mat-icon>handyman</mat-icon> My Crafting Items</span>
   With multiple items, you can turn them into one item. It's item-ception!
   <div>
-    <small>My Crafting Items</small>
-    <br>
     <span *ngFor="let item of craftItems" class="material">
       <sprite-item item="{{item[0]}}"></sprite-item>×{{item[1]}}
     </span>
   </div>
-</mat-card>
+</collapsible-card>
 
 <collapsible-card>
-  <span title>Available Recipes</span>
+  <span title><mat-icon>category</mat-icon> Crafting Bench</span>
   <small>Here is everything you can craft.</small>
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <ul>
@@ -18,12 +17,7 @@
       <sprite-item item="{{recipe.output}}"></sprite-item>
     </button>
   </ul>
-</collapsible-card>
-
-<collapsible-card>
-  <span title>Unavailable Recipes</span>
   <small>By playing the game, you'll unlock more recipes.</small>
-  <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <ul>
     <button mat-icon-button *ngFor="let recipe of unavailableRecipes.crafting" (click)="reportError(recipe.output)">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
@@ -32,7 +26,7 @@
 </collapsible-card>
 
 <collapsible-card>
-  <span title>TM Machine</span>
+  <span title><mat-icon>album</mat-icon> TM Machine</span>
   <br>
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <strong>Available TMs</strong>
@@ -49,20 +43,20 @@
   </ul>
 </collapsible-card>
 
-<collapsible-card *ngIf="false">
-  <span title><mat-icon>science</mat-icon> Cooking</span>
+<collapsible-card *ngIf="next">
+  <span title><mat-icon>science</mat-icon> Bait</span>
   <small>Cooking is currently in pre-alpha and may change.</small>
   <br>
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <strong>Available Recipes (But Literally)</strong>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of availableRecipes.tmmachine" (click)="openCraftingDialog(recipe.output)">
+    <button mat-icon-button *ngFor="let recipe of availableRecipes.bait" (click)="openCraftingDialog(recipe.output)">
       <sprite-item item="{{recipe.output}}"></sprite-item>
     </button>
   </ul>
-  <strong>Unavailable TMs</strong>
+  <strong>Unavailable Recipes</strong>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of unavailableRecipes.tmmachine" (click)="reportError(recipe.output)">
+    <button mat-icon-button *ngFor="let recipe of unavailableRecipes.bait" (click)="reportError(recipe.output)">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
     </button>
   </ul>

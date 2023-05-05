@@ -8,6 +8,7 @@ import { Requirements } from '../../../../../shared/src/legendary-quests';
 import { Users, F } from '../../../../../shared/src/server-types';
 import { ItemId, ITEMS } from '../../../../../shared/src/items-list';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
+import { EngagementService } from 'src/app/engagement.service';
 
 @Component({
   selector: 'page-craft',
@@ -21,10 +22,10 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   processedRecipes = false
   craftItems: [string, number][] = []
   availableRecipes: Record<RecipeCategory, Recipe[]> = {
-    crafting: [], tmmachine: []
+    crafting: [], tmmachine: [], bait: [],
   }
   unavailableRecipes: Record<RecipeCategory, Recipe[]> = {
-    crafting: [], tmmachine: []
+    crafting: [], tmmachine: [], bait: [],
   }
   selectedKey?: RecipeId
   selected?: Recipe
@@ -36,10 +37,15 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   }
   firebaseListener: any
 
+  get next() {
+    return this.engager.isNextUi
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
     private snackbar: MatSnackBar,
+    private engager: EngagementService,
   ) {}
 
   getInventoryCount(item: string) {
@@ -73,8 +79,8 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       this.user = user
       const args = await getQuestArgs(this.user, this.locations, this.firebase)
       this.craftItems = ObjectEntries(this.user.items).filter(([k, n]) => ITEMS[k]?.category === 'material') as [string, number][]
-      this.availableRecipes = {crafting: [], tmmachine: []}
-      this.unavailableRecipes = {crafting: [], tmmachine: []}
+      this.availableRecipes = {crafting: [], tmmachine: [], bait: []}
+      this.unavailableRecipes = {crafting: [], tmmachine: [], bait: []}
       Object.entries(Recipes).forEach(([key, value]) => {
         const available = this.isAvailable(value, args)
         if (available === true) {

@@ -79,8 +79,8 @@
     <button mat-button [disabled]="exec.confirm" (click)="confirm('toss')">Confirm Toss All</button>
   </div>
   <div *ngIf="inHoverMode">
-    {{selectedItemDb.label}}
     <sprite-item item="{{selectedItem}}"></sprite-item>
+    {{selectedItemDb.label}}
     <span *ngIf="martMode === 'buy'">
       {{selectedItemDb.buy}}
     </span>

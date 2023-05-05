@@ -75,7 +75,8 @@ export class PageMartComponent implements OnInit, OnDestroy {
     /*'hold', 'berry', 'fertilizer',*/'battle',
     /* 'tms', 'trs', 'material',*/
     'treasure',
-    /* 'megastone', 'zcrystal', */ 'fossil', 'key',
+    /* 'megastone', 'zcrystal', */ 'key',
+    'cooking', 'bait',
   ]
 
   exec = {
