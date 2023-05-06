@@ -25,6 +25,10 @@
     <span class="type {{metadata?.type}}">{{zmoveName}}</span>
     - Power {{zpower}}
   </div>
+
+  <div *ngIf="users" class="users">
+    <sprite-pokemon *ngFor="let u of users" [badge]="u.badge" [uncaught]="u.uncaught" [class.uncaught]="u.uncaught"></sprite-pokemon>
+  </div>
 </div>
 <ul mat-dialog-actions>
   <button mat-button cdkFocusInitial (click)="close()">Close</button>

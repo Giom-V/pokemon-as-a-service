@@ -1394,7 +1394,7 @@ async function matchup(
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
-    if (index < rules.slots) {
+    if (index < rules.fieldSize) {
       pkmn.conditions = [{...ConditionMap.OnField}]
     }
     return pkmn
@@ -1429,7 +1429,7 @@ async function matchup(
     }
     const size = badge.size
     pkmn.weight *= {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']
-    if (index < rules.slots) {
+    if (index < rules.fieldSize) {
       pkmn.conditions = [{...ConditionMap.OnField}]
     }
     return pkmn

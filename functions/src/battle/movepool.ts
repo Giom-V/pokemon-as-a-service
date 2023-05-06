@@ -6425,9 +6425,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.4,
     type: 'Ground',
-    flavor: 'The user throws mud at the target. Their speed drops.',
+    flavor: 'The user throws mud at the target. Their accuracy drops.',
     aoe: 'Single Opponent',
-    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
   },
   'Mud Bomb': {
     name: 'Mud Bomb',
@@ -6437,9 +6437,15 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Ground',
-    flavor: 'The user spits up a sphere of mud and whacks the target. Their speed may drop.',
+    flavor: 'The user spits up a sphere of mud and whacks the target. Their accuracy may drop.',
     aoe: 'Single Opponent',
-    onAfterMove: (inp) => SpeNerf(inp.target, inp, 0.25),
+    onAfterMove: (inp) => {
+      const p = Math.random()
+      if (p < 0.3) {
+        return BUFF_STAT(inp.target, inp, 'accuracy', -1)
+      }
+      return new Log()
+    },
   },
   'Mud Shot': {
     name: 'Mud Shot',
@@ -7954,12 +7960,14 @@ export const Movepool: Movepool = {
   'Rage Fist': {
     name: 'Rage Fist', type: 'Ghost',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: 1, power: 0.4, criticalHit: 1, aoe: 'Single Opponent', contact: true,
+    accuracy: 1, power: 0.7, criticalHit: 1, aoe: 'Single Opponent', contact: true,
     flavor: 'The user strikes with anger. The more it is hit, the angrier it gets.',
-    onAfterMove: (inp) => {
-      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.Raging},
-        `${inp.caster.species} is raging`)
-    }
+    onBeforeMove: (inp) => {
+      const timesHit = getCondition(inp.caster, 'TimesHit')
+      const rageFist = timesHit?.p?.rageFist ?? 0
+      inp.move.power = 0.7 + 0.5 * rageFist
+      return new Log()
+    },
   },
   'Rage Powder': {
     name: 'Rage Powder', type: 'Bug',
@@ -9041,7 +9049,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Bug',
-    flavor: "The user nips the target and skitters back. The target's special attack subsequently drops",
+    flavor: "The user nips the target and skitters back. The target's special attack subsequently drops.",
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -1)
   },
@@ -9504,7 +9512,6 @@ export const Movepool: Movepool = {
     }
   },
   'Spectral Thief': {
-    // Can't actually trap
     name: 'Spectral Thief', type: 'Ghost',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 1, power: 1.1,
@@ -11383,7 +11390,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 1,
     power: 0,
-    type: 'Ground',
+    type: 'Water',
     flavor: 'The user covers the field in puddles. Fire-type moves weaken.',
     aoe: 'Everyone', zMoveFx: 'SpDefBuff1',
     onBeforeMove: noop,

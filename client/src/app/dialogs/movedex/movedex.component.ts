@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
+import { MoveId, MoveTypeMap, MoveUsers } from '../../../../../shared/src/type-move-meta';
 import { ManagerService } from '../manager.service';
 import { zMovePower, zMoveMapping } from '../../../../../shared/src/zmoves'
 import { FirebaseService } from 'src/app/service/firebase.service';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { Badge } from '../../../../../shared/src/badge3';
 
 @Component({
   selector: 'dialog-movedex',
@@ -17,6 +19,10 @@ export class MovedexComponent {
   accuracy?: string
   showZMove = false
   firebaseListener: any
+  users: {
+    badge: PokemonId
+    uncaught: boolean
+  }[]
 
   get zpower() {
     const zpower = zMovePower(this.metadata?.power ?? 0)
@@ -61,6 +67,18 @@ export class MovedexComponent {
       if (user && user.items.zpowerring && !move.startsWith('G-Max') && !move.startsWith('Max ')) {
         this.showZMove = true
       }
+      const potentialUsers = MoveUsers[move] ?? []
+      this.users = []
+      const userPkmn = Object.keys(user.pokemon) as PokemonId[]
+      for (const p of potentialUsers) {
+        const pid = Badge.fromLegacy(p)
+        if (Badge.quickMatch(pid.id, {variant: pid.personality.variant, form: pid.personality.form}, userPkmn)) {
+          this.users.push({ badge: pid.toString(), uncaught: false })
+        } else {
+          this.users.push({ badge: pid.toString(), uncaught: true })
+        }
+      }
+      console.log(this.users)
     })
   }
 
