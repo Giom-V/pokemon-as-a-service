@@ -112,7 +112,7 @@ const Charged = assert<Status>({
 const Drowsy = assert<Status>({
   name: 'Drowsy', turnsActive: 0,
   onTurnEnd: (battler, status) => {
-    if (status.turnsActive >= 2) {
+    if (status.turnsActive >= 1) {
       removeCondition(battler, 'Drowsy')
       return APPLY_STATUS(battler, 'Asleep',
         `${battler.species} fell asleep`)
