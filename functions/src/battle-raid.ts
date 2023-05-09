@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import spacetime from 'spacetime'
+import {salamander} from '@fleker/salamander'
 
 import { randomItem } from './utils'
 import {BadgeId, PokemonDoc, PokemonId} from '../../shared/src/pokemon/types'
@@ -35,11 +36,12 @@ import { sendNotification } from './notifications'
 import { ITEMS } from '../../shared/src/items-list'
 import { item, pkmn } from '../../shared/src/sprites'
 import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
-import { Notification } from '../../shared/src/server-types'
+import { Notification, PublicRaidsDoc } from '../../shared/src/server-types'
 import { typePrizes } from '../../shared/src/raid-prizes'
 import { targetSelection, moveSelection, statAdjustment } from './battle/natures'
 
-const db = admin.firestore()
+const _db = admin.firestore()
+const db = salamander(_db)
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
 
@@ -234,8 +236,9 @@ export const raid_publicize = functions.https.onCall(async (data, context) => {
   await db.collection('raids').doc(raidId).update({isPublic: true})
 
   await db.runTransaction(async transaction => {
-    const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-    const {list} = publicDoc.data() as {list: any[]}
+    const publicRef = db.collection('raids').doc('_public')
+    const publicDoc = await transaction.get<PublicRaidsDoc>(publicRef)
+    const {list} = publicDoc.data()
 
     if (list.filter(entry => entry.id === raidId).length) {
       throw new functions.https.HttpsError('already-exists',
@@ -245,9 +248,10 @@ export const raid_publicize = functions.https.onCall(async (data, context) => {
     list.unshift({
       boss: raid.boss,
       id: raidId,
-      rating: raid.rating
+      rating: raid.rating,
+      players: raid.playerList.length,
     })
-    await transaction.update(publicDoc.ref, {list})
+    await transaction.update<PublicRaidsDoc>(publicRef, {list})
   })
 })
 
@@ -378,14 +382,15 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
 
   if (isPublic) {
     await db.runTransaction(async transaction => {
-      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-      const {list} = publicDoc.data() as {list: any[]}
+      const publicRef = db.collection('raids').doc('_public')
+      const publicDoc = await transaction.get<PublicRaidsDoc>(publicRef)
+      const {list} = publicDoc.data()
       const listIndex = list.findIndex(value => value.id === raidId)
       if (listIndex === -1) {
         console.error(`Cannot find public raid ${raidId} in list`)
       } else {
         list[listIndex].boss = newboss.species
-        await transaction.update(publicDoc.ref, {list})
+        await transaction.update<PublicRaidsDoc>(publicRef, {list})
       }
     })
   }
@@ -407,12 +412,13 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
  */
 async function closeRaid(raidId) {
   const transaction = db.runTransaction(async transaction => {
-    const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-    const {list} = publicDoc.data() as {list: any[]}
+    const publicRef = db.collection('raids').doc('_public')
+    const publicDoc = await transaction.get<PublicRaidsDoc>(publicRef)
+    const {list} = publicDoc.data()
     const listIndex = list.findIndex(value => value.id === raidId)
     if (listIndex > -1) {
       list.splice(listIndex, 1)
-      await transaction.update(publicDoc.ref, {list})
+      await transaction.update<PublicRaidsDoc>(publicRef, {list})
     }
   })
   await allSettled([transaction])
@@ -443,8 +449,10 @@ export const raid_select = functions.https.onCall(async (data, context) => {
 
   try {
     return await db.runTransaction(async t => {
-      const userDoc = await t.get(db.collection('users').doc(userId))
-      const raidDoc = await t.get(db.collection('raids').doc(raidId))
+      const userRef = db.collection('users').doc(userId)
+      const userDoc = await t.get(userRef)
+      const raidRef = db.collection('raids').doc(raidId)
+      const raidDoc = await t.get(raidRef)
 
       const raid  = raidDoc.data() as DbRaid
       const user = userDoc.data() as Users.Doc
@@ -465,10 +473,10 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             } else {
               items.raidpass = res.raidPrice
             }
-            t.update(userDoc.ref, {items})
+            t.update<Users.Doc>(userRef, {items})
           }
 
-          t.update(raidDoc.ref, {
+          t.update<DbRaid>(raidRef, {
             'players': raid.players,
             playerList,
             timestampLastUpdated: FieldValue.serverTimestamp()
@@ -477,12 +485,13 @@ export const raid_select = functions.https.onCall(async (data, context) => {
           if (raidBattleSettings[raid.rating].maxMembers === playerList.length && raid.isPublic) {
             // Re-add if necessary
             const publicDoc = await db.collection('raids').doc('_public').get()
-            const {list} = publicDoc.data() as {list: any[]}
+            const {list} = publicDoc.data() as PublicRaidsDoc
             if (!list.filter(entry => entry.id === raidId).length) {
               list.unshift({
                 boss: raid.boss,
                 id: raidId,
-                rating: raid.rating
+                rating: raid.rating,
+                players: playerList.length - 1,
               })
               await publicDoc.ref.set({list})
             }
@@ -558,8 +567,8 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             reason: 'Joined this raid',
           }
 
-          t.update(userDoc.ref, {items: user.items, raidActive})
-          t.update(raidDoc.ref, {
+          t.update<Users.Doc>(userRef, {items: user.items, raidActive})
+          t.update<DbRaid>(raidRef, {
             'players': raid.players,
             playerList: Object.keys(raid.players!),
             timestampLastUpdated: FieldValue.serverTimestamp()
@@ -567,12 +576,19 @@ export const raid_select = functions.https.onCall(async (data, context) => {
           if (raidBattleSettings[raid.rating].maxMembers === Object.keys(raid.players!).length && raid.isPublic) {
             // Remove
             const publicDoc = await db.collection('raids').doc('_public').get()
-            const {list} = publicDoc.data() as {list: any[]}
+            const {list} = publicDoc.data() as PublicRaidsDoc
             const listIndex = list.findIndex(entry => entry.id === raidId)
             if (listIndex > -1) {
               list.splice(listIndex, 1)
               await publicDoc.ref.set({list})
             }
+          } else if (raid.isPublic) {
+            // Update player count
+            const publicDoc = await db.collection('raids').doc('_public').get()
+            const {list} = publicDoc.data() as PublicRaidsDoc
+            const listIndex = list.findIndex(entry => entry.id === raidId)
+            list[listIndex].players = Object.keys(raid.players!).length
+            await publicDoc.ref.set({list})
           }
 
           return raid.players![userId]
@@ -669,16 +685,17 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
   // Do we do one prize per person? Do we add more based on difficulty?
   // Make prizes change for each person
   return db.runTransaction(async transaction => {
-    const userDoc = await transaction.get(db.collection('users').doc(userId))
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await transaction.get<Users.Doc>(userRef)
     if (!userDoc.exists) return Promise.resolve()
-    const user = userDoc.data() as Users.Doc
+    const user = userDoc.data()
     const {items, strikes} = user
     if (strikes) {
       return userId // Exit early without rewards or record change
     }
     let {raidRecord} = user
     // Get prizes
-    const netWorth = calculateNetWorth(user as Users.Doc)
+    const netWorth = calculateNetWorth(user)
     const netMult = (() => {
       if (netWorth < 100) return 3
       if (netWorth < 1000) return 2
@@ -714,7 +731,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     for (let i = 0; i < numPrizes; i++) {
       const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
-      awardItem(user as Users.Doc, prize)
+      awardItem(user, prize)
     }
     if (raidRecord) {
       raidRecord[1]++
@@ -731,7 +748,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     const {researchCurrent} = await accomodateResearch(user, claimedBoss.toLegacyString(), 'premierball')
     const mandateClaim = raidBattleSettings[raid.rating].mandateClaim || claimedBoss.personality.shiny
     if (!mandateClaim) {
-      await transaction.update(userDoc.ref, {
+      await transaction.update(userRef, {
         pokemon: user.pokemon,
         items,
         raidRecord,
@@ -762,7 +779,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
         link: `/multiplayer/raids?${raidId}`,
       })
     }
-    await transaction.update(userDoc.ref, {
+    await transaction.update(userRef, {
       notifications: user.notifications,
     })
     return userDoc.id
@@ -827,7 +844,8 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   // Mark as in-progress to prevent last-minute submissions
   try {
     await db.runTransaction(async transaction => {
-      const doc = await transaction.get(db.collection('raids').doc(raidId))
+      const raidRef = db.collection('raids').doc(raidId)
+      const doc = await transaction.get(raidRef)
       const raid = doc.data() as DbRaid
       if (raid.state === COMPLETED) {
         throw new functions.https.HttpsError('invalid-argument',
@@ -843,7 +861,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
         throw new functions.https.HttpsError('failed-precondition',
           'Players are still preparing. Give them a second.')
       }
-      await transaction.update(doc.ref, {
+      await transaction.update<DbRaid>(raidRef, {
         state: IN_PROGRESS,
         timestampLastUpdated: FieldValue.serverTimestamp()
       })
@@ -884,7 +902,8 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   // Mark as completed to prevent repeatedly running raid past this point
   try {
     await db.runTransaction(async transaction => {
-      const doc = await transaction.get(db.collection('raids').doc(raidId))
+      const raidRef = db.collection('raids').doc(raidId)
+      const doc = await transaction.get(raidRef)
       const raid = doc.data() as DbRaid
       if (raid.state === COMPLETED) {
         console.error(`${raidId} - Already completed`)
@@ -896,7 +915,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
         throw new functions.https.HttpsError('invalid-argument',
           'How did you get to this point? I am very confused.')
       }
-      await transaction.update(doc.ref, {state: COMPLETED, log: ''})
+      await transaction.update(raidRef, {state: COMPLETED, log: ''})
     })
   } catch (e) {
     console.error(`${raidId} - Cannot mark as completed: ${e}`)
@@ -931,12 +950,13 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
       // Only remove items if the item has been consumed
       if (item === undefined) return;
       itemConsumePromises.push(db.runTransaction(async transaction => {
-        const userDoc = await transaction.get(db.collection('users').doc(userId))
+        const userRef = db.collection('users').doc(userId)
+        const userDoc = await transaction.get<Users.Doc>(userRef)
         if (!userDoc.exists) return Promise.resolve()
-        const user = userDoc.data() as Users.Doc
+        const user = userDoc.data()
         const {items} = user
         items[item!]--
-        await transaction.update(userDoc.ref, {
+        await transaction.update<Users.Doc>(userRef, {
           items,
         })
       }))
@@ -954,9 +974,10 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   // Update adventure logs, notify users, remove active raid
   const adventureLogUpdates = playerIds.map(async (userId) => {
     await db.runTransaction(async t => {
-      const userDoc = await t.get(db.collection('users').doc(userId))
+      const userRef = db.collection('users').doc(userId)
+      const userDoc = await t.get<Users.Doc>(userRef)
       if (!userDoc.exists) return Promise.resolve()
-      const user = userDoc.data() as Users.Doc
+      const user = userDoc.data()
       let {raidActive} = user
       if (!raidActive) {
         raidActive = {}
@@ -964,7 +985,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
         delete raidActive[raidId]
       }
 
-      await t.update(userDoc.ref, {
+      await t.update<Users.Doc>(userRef, {
         raidActive,
       })
     })
@@ -1038,9 +1059,10 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
     try {
       for (const userId of playerIds) {
         await db.runTransaction(async transaction => {
-          const userDoc = await transaction.get(db.collection('users').doc(userId))
+          const userRef = db.collection('users').doc(userId)
+          const userDoc = await transaction.get<Users.Doc>(userRef)
           if (!userDoc.exists) return Promise.resolve()
-          const user = userDoc.data() as Users.Doc
+          const user = userDoc.data()
 
           let {raidRecord} = user
           if (raidRecord) {
@@ -1059,7 +1081,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
             link: `/multiplayer/raids?${raidId}`
           })
           console.log(`${raidId} - Update loss raid record for ${userId}`)
-          await transaction.update(userDoc.ref, {
+          await transaction.update<Users.Doc>(userRef, {
             raidRecord,
             notifications: user.notifications,
           })
@@ -1100,7 +1122,8 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId} = data
   const prizes = await db.runTransaction(async transaction => {
-    const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
+    const raidRef = db.collection('raids').doc(raidId)
+    const raidDoc = await transaction.get<DbRaid>(raidRef)
     const {boss, prizes, playerList, claimUsers, location} = raidDoc.data() as DbRaid
     if (!playerList.includes(userId)) {
       throw new functions.https.HttpsError('not-found',
@@ -1116,9 +1139,10 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     }
     const prizesToAllocate = prizes![userId].filter(p => !p.includes('Prize allocation failed'))
 
-    const userRef = await transaction.get(db.collection('users').doc(userId))
-    if (!userRef.exists) return Promise.resolve()
-    const user = userRef.data() as Users.Doc
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await transaction.get<Users.Doc>(userRef)
+    if (!userDoc.exists) return Promise.resolve()
+    const user = userDoc.data()
     const {items} = user
     let {raidRecord} = user
     // Get prizes
@@ -1148,7 +1172,7 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     } else {
       delete raidActive[raidId]
     }
-    await transaction.update(userRef.ref, {
+    await transaction.update<Users.Doc>(userRef, {
       pokemon: user.pokemon,
       items,
       raidRecord,
@@ -1158,13 +1182,13 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     // Mark that the prize has been given to prevent duplicate awards
     if (claimUsers) {
       const updatedClaimUsers = claimUsers.filter(id => id !== userId)
-      await transaction.update(raidDoc.ref, {
+      await transaction.update<DbRaid>(raidRef, {
         [`prizes.${userId}`]: prizesToAllocate,
         claimUsers: updatedClaimUsers
       })
     } else {
       // Fix in 3 days
-      await transaction.update(raidDoc.ref, {
+      await transaction.update<DbRaid>(raidRef, {
         [`prizes.${userId}`]: prizesToAllocate,
       })
     }
@@ -1323,7 +1347,7 @@ export const raid_dispense = functions.runWith(raidDispenseRuntime)
             icon: 'images/sprites/items/potw-item-wishingpiece.png',
           })
         }
-        transaction.update(ref._raw, {items, notifications: user.notifications})
+        transaction.update(ref, {items, notifications: user.notifications})
       })
     } catch (e) {
       console.info(`User ${ref.id} dispense error -- ${e}`)
@@ -1353,7 +1377,7 @@ export const getAdventureLog = async (userId: string) => {
   const raidSnapshot = await db.collection('raids')
       .where('playerList', 'array-contains', userId)
       .orderBy('timestamp', 'asc')
-      .get()
+      .get<DbRaid>()
   const raidSnapshotDocs = raidSnapshot.docs.map(
     doc => ({
       id: doc.id,
@@ -1373,12 +1397,12 @@ export const getAdventureLog = async (userId: string) => {
       } else {
         timestamp = (doc.timestamp as FirebaseFirestore.Timestamp).toMillis()
       }
-      await A.updateRaid(t, {
+      await A.updateRaid(t._raw, {
         userId,
         raid: {
           id: doc.id,
           boss: doc.boss as BadgeId,
-          result: doc.result,
+          result: doc.result!,
           host: doc.host,
           rating: doc.rating,
           time: timestamp,
@@ -1421,25 +1445,26 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
       .where('timestamp', '<', new Date(Date.now() - raidBattleSettings[i].expires))
       .where('state', '==', CREATED)
       .where('rating', '==', i)
-      .get()
+      .get<DbRaid>()
     console.log(`There are ${expiredRaids.docs.length} expired raids`)
     for (const doc of expiredRaids.docs) {
       console.log(`Expire raid ${doc.id}`)
-      const raid = doc.data() as DbRaid
+      const raid = doc.data()
       if (!raid.playerList) continue // Don't continue with bad raid
       // Return all of the user passes that they had put into it
       await allSettled(raid.playerList.map(async (userId) => {
         return await db.runTransaction(async transaction => {
-          const doc = await transaction.get(db.collection('users').doc(userId))
-          const user = doc.data() as Users.Doc
+          const ref = db.collection('users').doc(userId)
+          const doc = await transaction.get<Users.Doc>(ref)
+          const user = doc.data()
           const raidPrice = raidBattleSettings[raid.rating].cost
           if (user.raidActive && user.raidActive[doc.id]) {
             delete user.raidActive[doc.id]
           }
           console.log(`            ${doc.id} - ${userId}`)
           if (!user.strikes) {
-            await transaction.update(doc.ref, {
-              'items.raidpass': FieldValue.increment(raidPrice),
+            await transaction.update<any>(ref, {
+              ['items.raidpass']: FieldValue.increment(raidPrice),
               raidActive: user.raidActive,
             })
           }
@@ -1462,8 +1487,9 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
   }
 
   // Next cleanup public raids
-  const publicRaids = await db.collection('raids').doc('_public').get()
-  const {list} = publicRaids.data() as {list: any[]}
+  const publicRef = db.collection('raids').doc('_public')
+  const publicRaids = await publicRef.get<PublicRaidsDoc>()
+  const {list} = publicRaids.data()
   const staleRaids: string[] = []
   const listedRaids = list.map(raid => db.collection('raids').doc(raid.id).get())
   const raidDocs = await Promise.all(listedRaids)
@@ -1489,8 +1515,8 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
 
   try {
     await db.runTransaction(async transaction => {
-      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-      const {list} = publicDoc.data() as {list: any[]}
+      const publicDoc = await transaction.get<PublicRaidsDoc>(publicRef)
+      const {list} = publicDoc.data()
       for (const raidId of staleRaids) {
         // Iterate through all the invalid raids and prune them
         const listIndex = list.findIndex(value => value.id === raidId)
@@ -1499,7 +1525,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
         }
       }
       // Update our public list
-      await transaction.update(publicDoc.ref, {list})
+      await transaction.update<PublicRaidsDoc>(publicRef, {list})
     })
   } catch (e) {
     console.error('cannot prune public raid list', e)

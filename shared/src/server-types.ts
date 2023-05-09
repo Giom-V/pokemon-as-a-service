@@ -114,6 +114,8 @@ export namespace Users {
      * Timestamp of last time user history was requested.
      */
     lastHistoryRequest?: number
+    /** Timestamp of last game corner request, but as a date string. */
+    lastGameCorner?: string
     /**
      * Count of the number of eggs created from daycare, public or private.
      */
@@ -326,6 +328,19 @@ export type BerryPlot = BasicBerryPlot & {
    * Item ID for attached fertilizer, if applicable.
    */
   fertilizer?: ItemId
+}
+
+export interface PublicRaid {
+  /** Raid ID */
+  id: string
+  boss: BadgeId
+  rating: number
+  /** Number of players currently in raid. Compute max w/rating. */
+  players: number
+}
+
+export interface PublicRaidsDoc {
+  list: PublicRaid[]
 }
 
 export namespace F {
