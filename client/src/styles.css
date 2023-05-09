@@ -12,6 +12,7 @@ body {
   --card-background-color: white;
   --app-background-color: #eee;
   --button-bg: red;
+  --button-bg-secondary: #3E2723;
   --toolbar-color: #4285f4;
   --app-text-color: #636363;
   --menu-text-color: black;
@@ -59,6 +60,7 @@ body.dark {
   --toolbar-color: #212121;
   --link-color: #09f;
   --white-high-opacity: rgba(0, 0, 0, .7);
+  --button-bg-secondary: #212121;
 
   /* Type Colors */
   --type-fighting: #a1887f;
@@ -114,11 +116,12 @@ dialog {
   min-width: 300px;
 }
 
-dialog h1 {
-  /* font-size: 18pt; */
-  /* font-weight: normal; */
-  /* text-align: center; */
-  /* margin-top: -2px; */
+dialog h1.centered {
+  font-size: 18pt;
+  font-weight: normal;
+  text-align: center;
+  margin-top: -2px;
+  text-decoration: underline;
 }
 
 a {
@@ -202,6 +205,12 @@ button[mat-button] {
   text-transform: uppercase;
   transition: all 0.3s;
   user-select: none;
+}
+
+
+button[secondary] {
+  background-color: var(--button-bg-secondary);
+  border: solid 1px var(--button-text-color);
 }
 
 button[mat-button]:hover {
@@ -520,8 +529,9 @@ mat-slide-toggle {
 }
 
 @media (max-width: 600px) {
-  .mat-card {
+  mat-card {
     margin:2px;
+    margin-bottom: 16px;
   }
 }
 

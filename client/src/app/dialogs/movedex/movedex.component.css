@@ -18,3 +18,9 @@ h1 {
 div.users {
   width: 40em;
 }
+
+@media (max-width: 600px) {
+  div.users {
+    width: calc(100vw - 16px);
+  }
+}

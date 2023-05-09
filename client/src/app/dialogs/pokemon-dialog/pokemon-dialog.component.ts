@@ -356,7 +356,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
       try {
         this.filteredEntries = []
         this.celPct = 0
-        const subscriber = await this.cel.runAndSubscribe(this.entries, this.filter)
+        const subscriber = await this.cel.runAndSubscribe(this.predicatedEntries, this.filter)
         subscriber.subscribe(event => {
           if (event.pokemon) {
             this.filteredEntries.push(event.pokemon)

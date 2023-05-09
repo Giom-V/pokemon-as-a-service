@@ -1,5 +1,5 @@
 <dialog #tagger>
-  <h2>Tag {{this.species?.length}} Pokémon (ALPHA)</h2>
+  <h2>Tag {{this.species?.length}} Pokémon</h2>
   <small>
     You can use the following tags:
     <br>
@@ -35,9 +35,7 @@
     </mat-autocomplete>
   </mat-form-field>
   <br><br>
-  <button mat-button (click)="applyTags(true)" [disabled]="exec.applyTags">Set Tags</button>
-  <br>
+  <button mat-button (click)="applyTags(true)" [disabled]="exec.applyTags">Set {{tags.length}} Tags</button>
   <button mat-button (click)="clearTags()" [disabled]="exec.applyTags">Clear Tags</button>
-  <br>
-  <button mat-button (click)="close()">Nevermind</button>
+  <button mat-button secondary (click)="close()">Nevermind</button>
 </dialog>

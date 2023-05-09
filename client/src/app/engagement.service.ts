@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { isBerryHarvestable, parsePlot } from '../../../shared/src/farming';
+import { ObjectEntries } from '../../../shared/src/object-entries';
 import { OVALCHARM } from '../../../shared/src/quests';
 import { Users, BerryPlot } from '../../../shared/src/server-types';
 import { FirebaseService } from './service/firebase.service';
 
-export type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research' | 'release' | 'raid'
+export type Timeable = 'battle' | 'daycare' | 'research' | 'release' | 'raid' | 'gamecorner'
 
 @Injectable({
   providedIn: 'root'
@@ -12,13 +13,23 @@ export type Timeable = 'battle' | 'daycare' | 'privateDaycare' | 'research' | 'r
 export class EngagementService {
   user?: Users.Doc
   hasEggCharm: boolean = false
-  releaser?: any
+  releaser?: any;
+  timingMap: Record<string, number> = {};
+  timingArray: string[][] = [];
+
+  get isAdmin() {
+    return this.firebase.getUid() === 'veXJXuNwZ7RsUXV6tQqWjboQOy03'
+  }
 
   constructor(private firebase: FirebaseService) {
-    this.firebase.subscribeUser(user => {
+    this.firebase.subscribeUser(async user => {
       if (user) {
         this.user = user
         this.hasEggCharm = user.hiddenItemsFound.includes(OVALCHARM)
+        if (this.isAdmin) {
+          this.timingMap = await this.firebase.dbGet(['admin', 'cron'])
+          this.timingArray = this.buildTimingArray()
+        }
       }
     })
     this.firebase.subscribeAuth().subscribe(user => {
@@ -33,11 +44,11 @@ export class EngagementService {
     const privateDaycareTime = this.hasEggCharm ? 30 : 60
     return {
       battle: this.toUntil(60, this.user?.lastBattleStadiumDate, 'battle'),
-      daycare: this.toUntil(60, this.user?.lastDayCareDate, 'daycare'),
-      privateDaycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate, 'privateDaycare'),
+      daycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate, 'daycare'),
       research: this.toUntil(60, this.user?.researchLastClaim, 'research'),
       release: this.toUntil(60, this.releaser?.releasedTime, 'release'),
       raid: this.toUntil(30, this.user?.lastRaidDate, 'raid'),
+      gamecorner: this.toNextGameCorner(),
     }
   }
 
@@ -75,11 +86,34 @@ export class EngagementService {
     return Math.max(until, 0)
   }
 
+  toNextGameCorner() {
+    const lastGameCorner = (() => {
+      if (!this.user.lastGameCorner) {
+        return '2023-05-08'
+      }
+      return this.user.lastGameCorner
+    })()
+    const gcDate = new Date(lastGameCorner)
+    const nextDate = new Date(gcDate)
+    nextDate.setDate(nextDate.getDate() + 1)
+    const gcMs = nextDate.getTime() - Date.now()
+    const gcMin = this.toMinutes(gcMs)
+    return gcMin
+  }
+
   get isNextUi() {
     return [
       'localhost:4200',
       'next-pokemon-of-the-week.web.app',
       'next-pokemon-of-the-week.firebaseapp.com',
     ].includes(window.location.host)
+  }
+
+  buildTimingArray() {
+    if (this.timingMap) {
+      return ObjectEntries(this.timingMap)
+        .map(([a, b]) => [a, new Date(b as number).toString()])
+    }
+    return []
   }
 }
