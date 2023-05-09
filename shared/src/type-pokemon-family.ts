@@ -897,6 +897,7 @@ export default
   'potw-089-alolan': [ 'potw-089-alolan', 'potw-088-alolan' ],
   'potw-103-alolan': [ 'potw-103-alolan' ],
   'potw-105-alolan': [ 'potw-105-alolan' ],
+  'potw-105-totem': [ 'potw-105-totem' ],
   'potw-722': [ 'potw-722', 'potw-723', 'potw-724' ],
   'potw-723': [ 'potw-723', 'potw-722', 'potw-724' ],
   'potw-724': [ 'potw-724', 'potw-723', 'potw-722' ],
