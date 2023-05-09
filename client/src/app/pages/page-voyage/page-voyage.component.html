@@ -102,6 +102,8 @@
     </span>
   </p>
 
+  <voyages-meter [score]="score" [vid]="voyageDoc?.vid"></voyages-meter>
+
   <br>
   <table>
     <tr *ngFor="let item of playerArray">
@@ -134,6 +136,11 @@
     <br>
   </div>
 
+  <div style="display:none">
+    Score: {{score}}
+    <br>
+    Bucket: {{bucket}}
+  </div>
 
   <!-- Host can control legs -->
   <div>

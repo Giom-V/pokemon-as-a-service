@@ -11,7 +11,7 @@ import { Requirements } from '../../../../../shared/src/legendary-quests';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Users, F } from '../../../../../shared/src/server-types';
-import { Doc, Voyage, Voyages, VoyageId, Leg } from '../../../../../shared/src/voyages';
+import { Doc, Voyage, Voyages, VoyageId, Leg, getScore, getBucket } from '../../../../../shared/src/voyages';
 
 interface Participant {
   key: string
@@ -119,6 +119,17 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     const date = new Date(this.voyageDoc.started)
     date.setHours(date.getHours() + 22) // T+~1D
     return date.toString()
+  }
+
+  get score() {
+    if (!this.voyageDoc) return 0
+    const party = Object.values(this.voyageDoc.players).map(player => player.species)
+    return getScore(this.voyageDoc.vid, party)
+  }
+
+  get bucket() {
+    if (!this.score) return 0
+    return getBucket(this.voyage, this.score)
   }
 
   ngOnInit(): void {

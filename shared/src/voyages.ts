@@ -125,6 +125,13 @@ export function getScore(voyageId: VoyageId, party: PokemonId[]) {
   return score
 }
 
+export function getBucket(voyageDb: Voyage, voyageScore: number) {
+  if (voyageScore < voyageDb.buckets[1]) return 0
+  if (voyageScore < voyageDb.buckets[2]) return 1
+  if (voyageScore < voyageDb.buckets[3]) return 2
+  return 3 // Max
+}
+
 export const LegendaryBossConditions: Partial<Record<BadgeId, WeatherType>> = {
   [P.Thundurus]: 'Thunderstorm',
   [P.Landorus]: 'Sandstorm',

@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { salamander } from '@fleker/salamander'
 import { DbRaid, Users } from './db-types'
 import { F } from '../../shared/src/server-types'
-import { Doc, Voyages, State, Leg, getScore, Voyage, LegendaryBossConditions } from '../../shared/src/voyages'
+import { Doc, Voyages, State, Leg, getScore, getBucket, Voyage, LegendaryBossConditions } from '../../shared/src/voyages'
 import { toRequirements } from './users'
 import { getLocation } from './location'
 import { SHINY_CHARM } from '../../shared/src/quests'
@@ -27,8 +27,8 @@ const MAX_VOYAGES = 3 // While we're in testing
 
 export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!
-  return await db.runTransaction(async t => {
-    const userRef = db.collection('users').doc(uid)
+  const userRef = db.collection('users').doc(uid)
+  const {voyage} = await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     // 1. Verify the user can create this voyage.
@@ -73,26 +73,27 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
     if (!voyagesActive) {
       voyagesActive = {}
     }
-    if (voyagesActive[voyage.vid]) {
+    if (voyagesActive[voyage.vid as string]) {
       throw new functions.https.HttpsError('failed-precondition',
         'You already have a voyage scheduled here.')
     }
     if (Object.keys(voyagesActive).length >= MAX_VOYAGES) {
       throw new functions.https.HttpsError('out-of-range',
         `You are already in ${Object.keys(voyagesActive).length} voyages`)
-    }  
-
-    const doc = await db.collection('voyages').add<Doc>(voyage)
-
-    voyagesActive[voyage.vid] = doc.id
-
-    await t.update<Users.Doc>(userRef, {voyagesActive})
-
-    return {
-      voyage: data.voyage,
-      docId: doc.id,
     }
+
+    return {voyage}
   })
+
+  const doc = await db.collection('voyages').add<Doc>(voyage)
+  await userRef.update({
+    [`voyagesActive.${voyage.vid}`]: doc.id
+  })
+
+  return {
+    voyage: data.voyage,
+    docId: doc.id,
+  }
 })
 
 export const violatesSpeciesClause = (raid: Doc, userId: string, pkmn: PokemonId) => {
@@ -380,12 +381,7 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
     const party = Object.values(voyage.players).map(player => player.species)
     const voyageScore = getScore(voyage.vid, party)
     const voyageDb = Voyages[voyage.vid]
-    const bucket = (() => {
-      if (voyageScore < voyageDb.buckets[1]) return 0
-      if (voyageScore < voyageDb.buckets[2]) return 1
-      if (voyageScore < voyageDb.buckets[3]) return 2
-      return 3 // Max
-    })()
+    const bucket = getBucket(voyageDb, voyageScore)
     console.log(`Voyage ${voyageId} gets bucket ${bucket} with score ${voyageScore} for party ${party}`)
 
     // Execute every leg
