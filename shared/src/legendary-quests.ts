@@ -2931,7 +2931,7 @@ export const Poipole: LegendaryQuest = {
     completed: simpleRequirePotw(P.Blacephalon),
     msg: 'Start clowing around.'
   }, {
-    completed: requireItem(['zsolganium', 'zlunalium', 'zultranecrozium']),
+    completed: requireItem(['zsolganium', 'zlunalium']),
     msg: 'Gain the items needed to venture into Ultra Space.'
   }]
 }

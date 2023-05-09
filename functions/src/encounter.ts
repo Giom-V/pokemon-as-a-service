@@ -418,12 +418,13 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Litten, {gate: CATCH_CHARM_XY, item: ['zfirium']}, p))
   list.push(...addIf(P.Popplio, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
   list.push(...addIf(P.Pikipek, {gate: CATCH_CHARM_XY, item: ['zflyinium']}, p))
-  list.push(...addIf(P.Yungoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
+  list.push(...addIf(P.Yungoos, {gate: CATCH_CHARM_XY, item: ['znormalium'], time: 'Day'}, p))
   list.push(...addIf(P.Grubbin, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
   list.push(...addIf(P.Stufful, {gate: CATCH_CHARM_XY, item: ['zfightinium'], weather: 'Sunny'}, p))
   list.push(...addIf(P.Bounsweet, {gate: CATCH_CHARM_XY, terrain: 'Forest', item: ['zgrassium']}, p))
   list.push(...addIf(P.Wimpod, {gate: CATCH_CHARM_XY, weather: 'Fog', item: ['zbuginium']}, p))
   list.push(...addIf(P.Sandygast, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zghostium'], tide: 'Low Tide'}, p))
+  list.push(...addIf(P.Meltan, {gate: CATCH_CHARM_XY, item: ['meltanbox'], others: [p.user.lastLocations?.includes(p.user.location) ?? true]}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -720,7 +721,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Torracat, {gate: CATCH_CHARM_XY, item: ['zfirium']}, p))
   list.push(...addIf(P.Brionne, {gate: CATCH_CHARM_XY, item: ['zwaterium']}, p))
   list.push(...addIf(P.Trumbeak, {gate: CATCH_CHARM_XY, item: ['zflyinium'], weather: 'Windy'}, p))
-  list.push(...addIf(P.Gumshoos, {gate: CATCH_CHARM_XY, item: ['znormalium']}, p))
+  list.push(...addIf(P.Gumshoos, {gate: CATCH_CHARM_XY, item: ['znormalium'], time: 'Day'}, p))
   list.push(...addIf(P.Charjabug, {gate: CATCH_CHARM_XY, item: ['zbuginium']}, p))
   list.push(...addIf(P.Rockruff, {gate: CATCH_CHARM_XY, item: ['zrockium']}, p))
   list.push(...addIf(Potw(P.Oricorio, {form: 'baile'}), {gate: CATCH_CHARM_XY, item: ['zflyinium'], other: p.location.flower === 'red'}, p))
@@ -1767,15 +1768,15 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
   list.push(...addIf(Potw(P.Castform, {form: 'snowy'}), {count: 7, weather: 'Snow'}, p))
 
   // Add titans as quite rare encounters
-  list.push(...addIf(Potw(P.Gumshoos, {form: 'totem'}), {count: 1, item: ['znormalium']}, p))
-  list.push(...addIf(Potw(P.Raticate, {form: 'totem'}), {count: 1, item: ['zdarkinium']}, p))
+  list.push(...addIf(Potw(P.Gumshoos, {form: 'totem'}), {count: 1, item: ['znormalium'], time: 'Day'}, p))
+  list.push(...addIf(Potw(P.Raticate, {form: 'totem'}), {count: 1, item: ['zdarkinium'], time: 'Night'}, p))
   list.push(...addIf(Potw(P.Marowak, {form: 'totem'}), {count: 1, item: ['zfirium']}, p))
   list.push(...addIf(Potw(P.Araquanid, {form: 'totem'}), {count: 1, item: ['zwaterium']}, p))
   list.push(...addIf(Potw(P.Lurantis, {form: 'totem'}), {count: 1, item: ['zgrassium']}, p))
-  // list.push(...addIf(Potw(P.Salazzle, {form: 'totem'}), {count: 1, item: 'zfirium'}, p))
-  // list.push(...addIf(Potw(P.Vikavolt, {form: 'totem'}), {count: 1, item: 'zelectrium'}, p))
-  // list.push(...addIf(Potw(P.Togedemaru, {form: 'totem'}), {count: 1, item: 'zelectrium'}, p))
-  // list.push(...addIf(Potw(P.Mimikyu, {form: 'totem'}), {count: 1, item: 'zghostium'}, p))
+  list.push(...addIf(Potw(P.Salazzle, {form: 'totem'}), {count: 1, item: ['zfirium']}, p))
+  list.push(...addIf(Potw(P.Vikavolt, {form: 'totem'}), {count: 1, item: ['zelectrium']}, p))
+  list.push(...addIf(Potw(P.Togedemaru, {form: 'totem'}), {count: 1, item: ['zelectrium']}, p))
+  list.push(...addIf(Potw(P.Mimikyu, {form: 'totem'}), {count: 1, item: ['zghostium']}, p))
   // list.push(...addIf(Potw(P.Ribombee, {form: 'totem'}), {count: 1, item: 'zfairium'}, p))
   // list.push(...addIf(Potw(P.Kommo_o, {form: 'totem'}), {count: 1, item: 'zdragonium'}, p))
 
@@ -1791,7 +1792,7 @@ const ENCOUNTERS_ADRENALINE = (user: Users.Doc, now: Date, location: Location, f
         ]
         return randomItem(items)
       }
-      if (p < 0.33) {
+      if (p < 0.31) {
         // Other Alolan item
         const items: ItemId[] = [
           'electricseed', 'grassyseed', 'mistyseed', 'psychicseed',
@@ -2824,7 +2825,6 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Noibat]: ['tmm_noibat'],
   [P.Noivern]: ['tmm_noibat'],
   [P.Decidueye]: ['kingsleaf'], // Hisuian only
-  [P.Meltan]: ['meltancandy'],
   [P.Crabrawler]: ['tmm_crabrawler'],
   [P.Crabominable]: ['tmm_crabrawler'],
   [P.Oricorio]: ['tmm_oricorio'],
@@ -2843,6 +2843,7 @@ export const HOLD_ITEMS_50: HoldItemTable = {
   [P.Mudsdale]: ['tmm_mudbray'],
   [P.Salandit]: ['tmm_salandit'],
   [P.Salazzle]: ['tmm_salandit'],
+  [P.Meltan]: ['meltancandy'],
   [P.Skwovet]: ['tmm_skwovet'],
   [P.Greedent]: ['tmm_skwovet'],
   [P.Rookidee]: ['tmm_rookidee'],

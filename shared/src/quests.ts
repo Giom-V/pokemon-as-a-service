@@ -204,6 +204,15 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.SootSack,
   item: 'sootsack',
 }, {
+  docId: L.TOWNMAP,
+  badge: 'potw-item-townmap',
+  title: 'Adding a Mini Map to the Game',
+  gate: CATCH_CHARM_RSE,
+  hint: ['Once you have enough travel experience, you see ways it could be better.'],
+  quest: L.TownMap,
+  item: 'townmap',
+  recyclable: true,
+}, {
   docId: BANK_UNLOCK,
   badge: 'pokemonboxlink',
   title: 'Bank',
@@ -320,15 +329,6 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   item: 'craftingkit',
   recyclable: true,
 }, {
-  docId: L.TOWNMAP,
-  badge: 'potw-item-townmap',
-  title: 'Adding a Mini Map to the Game',
-  gate: CATCH_CHARM_XY,
-  hint: ['Once you have enough travel experience, you see ways it could be better.'],
-  quest: L.TownMap,
-  item: 'townmap',
-  recyclable: true,
-}, {
   docId: ADRENALINE,
   badge: 'potw-item-adrenalineorb',
   title: 'Save our Ship!',
@@ -355,7 +355,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.ItemFinder,
   item: 'itemfinder',
   recyclable: true,
-}, /*{
+}, {
   docId: MELTANBOX,
   badge: 'potw-item-meltanbox',
   title: 'What is this thing? It looks like a placeholder!',
@@ -364,7 +364,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.Meltan,
   item: 'meltanbox',
   recyclable: true,
-}, */]
+}]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,
@@ -1150,8 +1150,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyCelebi2',
   badge: 'potw-251-shiny',
   boss: Potw(P.Celebi, {shiny: true, var: 2}),

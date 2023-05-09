@@ -248,8 +248,10 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
       console.log(itemUsageParams)
       const res = useItem(itemUsageParams)
       console.log(res)
-      if (res.consumedItem) {
+      if (res.consumedItem === true) {
         items[item]!-- // Remove item from your bag
+      } else if (res.consumedItem > 1) {
+        items[item]! -= (res.consumedItem as number)
       }
       removePokemon(user, targetBadge)
       addPokemon(user, new Badge(res.output))
@@ -259,6 +261,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
         })
       }
 
+      // FIXME: Just use FieldValue.increment()
       const evolutionCount = (() => {
         if (res.changeType !== 'EVO') {
           return user.evolutionCount ?? 0

@@ -33,11 +33,18 @@ export type EvolutionEntryFunction = (hours: number, value: PokemonDoc) => Evolu
 
 type EvolutionMap = {[pkmnId in BadgeId]?: EvolutionEntry | EvolutionEntryFunction}
 
+interface AvailabilityUsable {
+  target: Badge
+  currentPokemon: TPokemon
+  hours: number
+  quantity: number
+}
+
 export interface Availability {
   pokemon: EvolutionMap
   filter: BadgeId[]
-  usable: (target: Badge, currentPokemon: TPokemon, hours: number) => boolean
-  consumes: (target: Badge) => boolean
+  usable: (params: AvailabilityUsable) => boolean
+  consumes: (target: Badge) => boolean | number
 }
 
 const friendshipList: BadgeId[] = [
@@ -45,7 +52,7 @@ const friendshipList: BadgeId[] = [
   B2.Potw(P.Cleffa), B2.Potw(P.Igglybuff), B2.Potw(P.Togepi), B2.Potw(P.Azurill),
   B2.Potw(P.Budew), B2.Potw(P.Chingling), B2.Potw(P.Munchlax), B2.Potw(P.Buneary),
   B2.Potw(P.Riolu), B2.Potw(P.Woobat), B2.Potw(P.Swadloon), B2.Potw(P.Meowth, {form: 'alolan'}),
-  B2.Potw(P.Type_Null), /* B2.Potw(P.Snom) */
+  B2.Potw(P.Type_Null), B2.Potw(P.Snom),
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -144,18 +151,18 @@ const friendshipPokemon: EvolutionMap = {
   [B2.Potw(P.Type_Null)]: {
     badge: B2.Potw(P.Silvally),
   },
-  // [B2.Potw(P.Snom)]: (hours) => {
-  //   if (hours > 6 && hours < 18) {
-  //     return {
-  //       badge: B2.Potw(P.Snom),
-  //       noop: true,
-  //     }
-  //   } else {
-  //     return {
-  //       badge: B2.Potw(P.Frosmoth),
-  //     }
-  //   }
-  // },
+  [B2.Potw(P.Snom)]: (hours) => {
+    if (hours > 6 && hours < 18) {
+      return {
+        badge: B2.Potw(P.Snom),
+        noop: true,
+      }
+    } else {
+      return {
+        badge: B2.Potw(P.Frosmoth),
+      }
+    }
+  },
 }
 
 const RotomFilter = [
@@ -705,7 +712,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Gallade),
       }
     },
-    usable: (target) => {
+    usable: ({target}) => {
       if (target.id === 361 && target.personality.gender === 'female') {
         return true
       }
@@ -795,8 +802,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   pomeg: {
     filter: friendshipList,
     pokemon: friendshipPokemon,
-    usable: (badge) => {
-      if (!badge.personality.affectionate) {
+    usable: ({target}) => {
+      if (!target.personality.affectionate) {
         // This Pokémon needs to spend more time with you
         return false
       }
@@ -807,8 +814,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   kelpsy: {
     filter: friendshipList,
     pokemon: friendshipPokemon,
-    usable: (badge) => {
-      if (!badge.personality.affectionate) {
+    usable: ({target}) => {
+      if (!target.personality.affectionate) {
         return false
       }
       return true
@@ -818,8 +825,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   grepa: {
     filter: friendshipList,
     pokemon: friendshipPokemon,
-    usable: (badge) => {
-      if (!badge.personality.affectionate) {
+    usable: ({target}) => {
+      if (!target.personality.affectionate) {
         return false
       }
       return true
@@ -829,8 +836,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   hondew: {
     filter: friendshipList,
     pokemon: friendshipPokemon,
-    usable: (badge) => {
-      if (!badge.personality.affectionate) {
+    usable: ({target}) => {
+      if (!target.personality.affectionate) {
         return false
       }
       return true
@@ -840,8 +847,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   qualot: {
     filter: friendshipList,
     pokemon: friendshipPokemon,
-    usable: (badge) => {
-      if (!badge.personality.affectionate) {
+    usable: ({target}) => {
+      if (!target.personality.affectionate) {
         return false
       }
       return true
@@ -851,8 +858,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   tamato: {
     filter: friendshipList,
     pokemon: friendshipPokemon,
-    usable: (badge) => {
-      if (!badge.personality.affectionate) {
+    usable: ({target}) => {
+      if (!target.personality.affectionate) {
         return false
       }
       return true
@@ -969,7 +976,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Weavile),
       }
     },
-    usable: (_, __, hours) => {
+    usable: ({hours}) => {
       // Do this at night
       return hours >= 18 || hours < 6
     },
@@ -984,7 +991,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Gliscor),
       }
     },
-    usable: (_, __, hours) => {
+    usable: ({hours}) => {
       // Do this at night
       return hours >= 18 || hours < 6
     },
@@ -999,7 +1006,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Chansey),
       }
     },
-    usable: (_, __, hours) => {
+    usable: ({hours}) => {
       // Do this at day
       return hours < 18 || hours >= 6
     },
@@ -1727,6 +1734,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => false,
   },
+  meltancandy: {
+    filter: [P.Meltan],
+    pokemon: {
+      [P.Meltan]: {
+        badge: B2.Potw(P.Melmetal),
+      }
+    },
+    usable: ({quantity}) => quantity >= 400,
+    consumes: () => 400,
+  },
   jubilifemuffin: {
     // TODO: Hisuian forms
     filter: [P.Quilava, P.Dewott, P.Petilil, P.Rufflet, P.Bergmite, P.Goomy, P.Dartrix],
@@ -1801,7 +1818,7 @@ export interface UseItemOutput {
   /**
    * Whether the provided item should be removed.
    */
-  consumedItem: boolean
+  consumedItem: boolean | number
   changeType: F.UseItem.ChangeType
 }
 
@@ -1835,7 +1852,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   // if (!B2.TeamsBadge.match(badge.toLegacyString(), filter, MATCH_FILTER).match) {
     throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()}: ${dbKey} ${filter}`)
   }
-  if (!availability.usable(badge, pokemon, hours)) {
+  if (!availability.usable({target: badge, currentPokemon: pokemon, hours, quantity: items[item]})) {
     throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()} at this time`)
   }
 

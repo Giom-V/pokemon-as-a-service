@@ -3019,7 +3019,7 @@ const ITEMS_KEY = {
   },
   nsolarizer: {
     label: 'N-Solarizer', category: 'key',
-    description: 'An odd gizmo that can fuse Necrozma with Lunala.',
+    description: 'An odd gizmo that can fuse Necrozma with Solgaleo.',
     buy: 0, sell: 0, functional: true,
   },
   itemfinder: assert<SouvenirContainer>({
@@ -3324,7 +3324,7 @@ function GalarIngredient(label: string, suffix: string): Item {
   return {
     label, category: 'cooking',
     description: `An item to use for making curry. ${suffix}`,
-    buy: 0, sell: 0 /* 2 */,
+    buy: 0, sell: 2,
   }
 }
 
@@ -3332,7 +3332,7 @@ function GalarCurry(label: string, prefix: string, type: Type | string, longevit
   return {
     label, category: 'bait',
     description: `${prefix} When you place it out in the wild, a ${type} Pokémon may eat it.`,
-    buy: 0, sell: 0 /* 5 */,
+    buy: 0, sell: longevity ? 20 : 16,
     consumption: longevity ? 3 : 2,
   }
 }
@@ -3364,31 +3364,31 @@ const ITEMS_INGREDIENTS = {
   precookedburger: GalarIngredient('Precooked Burger', 'A patty of unspecified origins. It has been burned beyond recognition.'),
   gigantamix: GalarIngredient('Gigantamix', 'A rare Galar ingredient that does some surprising things to meal.'),
   // CURRIES: https://www.serebii.net/swordshield/currydex.shtml
-  spicysausage: GalarCurry('Spicy Sausage Curry', 'A spicy meal with a strong umami flavor.', 'Fire'),
-  dryjuicy: GalarCurry('Dry Juicy Curry', 'A paradoxically dry and oily flavor.', 'Water'),
-  sweetrich: GalarCurry('Sweet Rich Curry', 'It is unbearably sweet.', 'Fairy'),
-  bitterbean: GalarCurry('Bitter Bean Curry', 'The bitterness cancels out the flavor of the beans.', 'Ground'),
-  sourtoast: GalarCurry('Sour Toast Curry', 'Well-browned bread covered in a sour citrus jam.', 'Flying'),
-  spicypasta: GalarCurry('Spicy Pasta Curry', 'A pasta with a spicy tomato sauce.', 'Rock'),
-  drymushroom: GalarCurry('Dry Mushroom Curry', 'A mixture of mushrooms bring out a mild dry flavor', 'Poison'),
-  sweetsmokedtail: GalarCurry('Sweet Smoked-Tail Curry', 'A pleasant baked dish with a rich fragrant smell.', 'Psychic'),
-  bitterleek: GalarCurry('Bitter Leek Curry', 'A curry that draws out the natural bitterness of the leek.', 'Fighting'),
-  sourapple: GalarCurry('Sour Apple Curry', 'A curry that highlights a single sour red apple.', 'Dragon'),
-  spicybone: GalarCurry('Spicy Bone Curry', 'Old bones are covered in a spicy sauce to maximize flavor.', 'Ghost'),
-  dryplentyofpotato: GalarCurry('Plenty-of-Potato Curry', 'Baked potatoes covered in a thick dry curry roux.', 'Normal'),
-  sweetherb: GalarCurry('Sweet Herb Medley Curry', 'A mix of sweet winter herbs mix well together with a dressing.', 'Bug'),
-  bittersalad: GalarCurry('Bitter Salad Curry', 'Bitter greens are coverd in a mild dressing to make them edible.', 'Grass'),
-  sourfriedfood: GalarCurry('Sour Fried-Food Curry', 'Overcooked food brings out a sour greasy aftertaste.', 'Electric'),
-  spicyboiledegg: GalarCurry('Spicy Boiled-Egg Curry', 'Crack open the egg and taste a spicy filling inside.', 'Dark'),
-  drytropical: GalarCurry('Dry Tropical Curry', 'A dry seasoning compliments the otherwise sweet fruits.', 'Ice'),
-  sweetcheesecovered: GalarCurry('Sweet Cheese-Covered Curry', 'A sweet melted cheese blend covers the entire plate.', 'Steel'),
-  bitterseasoned: GalarCurry('Bitter Seasoned Curry', 'An otherwise plain curry covered in bitter spices.', 'Bulky', true),
-  sourwhippedcream: GalarCurry('Sour Whipped-Cream Curry', 'A sour cream whipped into a frenzy has a unique taste.', 'Spongy', true),
-  spicydecorative: GalarCurry('Spicy Decorative Curry', 'A cute pattern on top hides its very sour roux.', 'Fast', true),
-  drycoconut: GalarCurry('Dry Coconut Curry', 'Coconut milk is used to add a bit of sweetness to an otherwise dry roux.', 'Wary', true),
-  sweetinstantnoodle: GalarCurry('Sweet Instant-Noodle Curry', 'Instant noodles and their artifical flavoring are accented by a naturally sweet roux.', 'Magical', true),
-  bitterburgersteak: GalarCurry('Bitter Burger-Steak Curry', 'Overdone meats are blended together in a roux to make them edible.', 'Strong', true),
-  gigantamaxcurry: GalarCurry('Gigantamax Curry', 'A massive hunk of curry with overflowing umami flavor.', 'Dragon', true),
+  curryspicysausage: GalarCurry('Spicy Sausage Curry', 'A spicy meal with a strong umami flavor.', 'Fire'),
+  currydryjuicy: GalarCurry('Dry Juicy Curry', 'A paradoxically dry and oily flavor.', 'Water'),
+  currysweetrich: GalarCurry('Sweet Rich Curry', 'It is unbearably sweet.', 'Fairy'),
+  currybitterbean: GalarCurry('Bitter Bean Curry', 'The bitterness cancels out the flavor of the beans.', 'Ground'),
+  currysourtoast: GalarCurry('Sour Toast Curry', 'Well-browned bread covered in a sour citrus jam.', 'Flying'),
+  curryspicypasta: GalarCurry('Spicy Pasta Curry', 'A pasta with a spicy tomato sauce.', 'Rock'),
+  currydrymushroom: GalarCurry('Dry Mushroom Curry', 'A mixture of mushrooms bring out a mild dry flavor', 'Poison'),
+  currysweetsmokedtail: GalarCurry('Sweet Smoked-Tail Curry', 'A pleasant baked dish with a rich fragrant smell.', 'Psychic'),
+  currybitterleek: GalarCurry('Bitter Leek Curry', 'A curry that draws out the natural bitterness of the leek.', 'Fighting'),
+  currysourapple: GalarCurry('Sour Apple Curry', 'A curry that highlights a single sour red apple.', 'Dragon'),
+  curryspicybone: GalarCurry('Spicy Bone Curry', 'Old bones are covered in a spicy sauce to maximize flavor.', 'Ghost'),
+  currydryplentyofpotato: GalarCurry('Plenty-of-Potato Curry', 'Baked potatoes covered in a thick dry curry roux.', 'Normal'),
+  currysweetherb: GalarCurry('Sweet Herb Medley Curry', 'A mix of sweet winter herbs mix well together with a dressing.', 'Bug'),
+  currybittersalad: GalarCurry('Bitter Salad Curry', 'Bitter greens are coverd in a mild dressing to make them edible.', 'Grass'),
+  currysourfriedfood: GalarCurry('Sour Fried-Food Curry', 'Overcooked food brings out a sour greasy aftertaste.', 'Electric'),
+  curryspicyboiledegg: GalarCurry('Spicy Boiled-Egg Curry', 'Crack open the egg and taste a spicy filling inside.', 'Dark'),
+  currydrytropical: GalarCurry('Dry Tropical Curry', 'A dry seasoning compliments the otherwise sweet fruits.', 'Ice'),
+  currysweetcheesecovered: GalarCurry('Sweet Cheese-Covered Curry', 'A sweet melted cheese blend covers the entire plate.', 'Steel'),
+  currybitterseasoned: GalarCurry('Bitter Seasoned Curry', 'An otherwise plain curry covered in bitter spices.', 'Bulky', true),
+  currysourwhippedcream: GalarCurry('Sour Whipped-Cream Curry', 'A sour cream whipped into a frenzy has a unique taste.', 'Spongy', true),
+  curryspicydecorative: GalarCurry('Spicy Decorative Curry', 'A cute pattern on top hides its very sour roux.', 'Fast', true),
+  currydrycoconut: GalarCurry('Dry Coconut Curry', 'Coconut milk is used to add a bit of sweetness to an otherwise dry roux.', 'Wary', true),
+  currysweetinstantnoodle: GalarCurry('Sweet Instant-Noodle Curry', 'Instant noodles and their artifical flavoring are accented by a naturally sweet roux.', 'Magical', true),
+  currybitterburgersteak: GalarCurry('Bitter Burger-Steak Curry', 'Overdone meats are blended together in a roux to make them edible.', 'Strong', true),
+  currygigantamax: GalarCurry('Gigantamax Curry', 'A massive hunk of curry with overflowing umami flavor.', 'Dragon', true),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
