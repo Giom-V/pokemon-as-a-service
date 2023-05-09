@@ -903,7 +903,13 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
 
   const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
-      let filterBadges = Object.keys(user.pokemon) as PokemonId[]
+      // Select a canonically-valid pkmn
+      let filterBadges = Object.keys(user.pokemon)
+        .filter(b => {
+          const badge = new Badge(b)
+          return badge.toString() === b && !violatesSpeciesClause(raid, userId, b)
+        }) as PokemonId[]
+
       if (raid.rating === 7) {
         filterBadges = filterBadges.filter(
           b => get(new Badge(b).toLegacyString())?.tiers?.includes('Tiny Cup')
@@ -912,6 +918,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
       if (!filterBadges.length) {
         throw new Error('You have no smol Pokémon.')
       }
+
       // Join raid quickly
       const buddy = (() => {
         for (const b of filterBadges) {
@@ -922,6 +929,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
         }
         return undefined
       })()
+
       if (buddy && filterBadges.includes(buddy)) return buddy
       return new Badge(filterBadges[0]).toString() // Convert to canonical string
     } else {
