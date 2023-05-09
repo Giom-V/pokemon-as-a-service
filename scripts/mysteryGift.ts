@@ -1,5 +1,5 @@
 // node mysteryGift.js [dry]
-const species = 246
+const species = 247
 ///
 const admin = require('firebase-admin');
 import {Badge, Pokemon} from '../shared/src/badge3'
@@ -32,11 +32,16 @@ db.settings(settings);
   const querySnapshot = await db.collection('users').get()
   console.log('.....')
 
+  // querySnapshot.docs.forEach(d => console.log(d.data().ldap, d.id))
+
+  // return
+
   for (const doc of querySnapshot.docs) {
     // console.log(doc.id);
-    if (doc.id.indexOf('npc') > -1) {
+    if (doc.id.startsWith('npc')) {
       // This is a virtual user, mostly used for testing and GTS
-      return;
+      console.log(`Skip NPC ${doc.id}`)
+      continue;
     }
     // doc.data() is never undefined for query doc snapshots
     const {ldap, settings, hiddenItemsFound} = doc.data();
@@ -65,8 +70,12 @@ db.settings(settings);
           // Occasionally spit out some text so we know it's working
           console.log('...')
         }
-        // console.log(`Updated ${ldap}`)
+        console.log(`Updated ${doc.id} ${ldap}`)
+      } else {
+        console.log(`Dry skip ${doc.id} ${ldap}`)
       }
+    } else {
+      console.log(`Skip ${doc.id} ${ldap}`)
     }
   }
 

@@ -250,7 +250,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
       const user = userDoc.data()
       awardItem(user, item)
       try {
-        await t.update<Users.Doc>(userRef, { items: user.items })
+        t.update<Users.Doc>(userRef, { items: user.items })
       } catch (e) {
         console.error(e)
         return {
@@ -258,6 +258,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
         }
       }
     }
+    t.update<Users.Doc>(userRef, { lastGameCorner: lottoDbId })
     return {html: ''}
   })
 

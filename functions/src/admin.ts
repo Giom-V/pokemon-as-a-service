@@ -559,7 +559,7 @@ export const admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onR
 
 // Run every Wednesday
 const adminForbesCronRuntime = {
-  timeoutSeconds: 60,
+  timeoutSeconds: 540,
   memory: '1GB'
 } as RuntimeOptions
 export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)

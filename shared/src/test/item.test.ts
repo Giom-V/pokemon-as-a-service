@@ -5,6 +5,7 @@ import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
 import { Item, ItemId, ITEMS } from '../items-list'
 import { Badge, Pokemon } from '../badge3'
+import { TPokemon } from '../badge-inflate'
 
 const gyroZ = 0 // Default
 
@@ -63,9 +64,10 @@ test('Gligar and razor fang', t => {
   const gligarStr = gligar.toLegacyString()
   const evolution = razorfang.pokemon[gligarStr] as EvolutionEntry
   const gliscorStr = new Badge(Pokemon(P.Gliscor)).toLegacyString()
+  const currentPokemon: TPokemon = {}
   t.is(evolution.badge, gliscorStr)
-  t.false(razorfang.usable(gligar, {}, 15))
-  t.true(razorfang.usable(gligar, {}, 18))
+  t.false(razorfang.usable({target: gligar, hours: 15, currentPokemon, quantity: 1}))
+  t.true(razorfang.usable({target: gligar, hours: 18, currentPokemon, quantity: 1}))
 })
 
 test('Use item fail precondition', t => {

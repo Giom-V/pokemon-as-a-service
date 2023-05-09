@@ -262,6 +262,18 @@ export const Events = {
       return date.month() === 3 && date.date() === 22
     }
   }),
+  'ARBOR_DAY': assert<Event>({
+    title: 'Arbor Day',
+    description: 'Celebrate the planting of trees!.',
+    frequentSpecies: [P.Bonsly],
+    encounterHoldItems: ['miracleseed'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 3 && date.date() === 28
+    }
+  }),
   'STARWARS_DAY': assert<Event>({
     title: 'Star Wars Day',
     description: 'May the Fourth be with you.',
@@ -283,7 +295,7 @@ export const Events = {
     shinyRate: 1.25,
     isActive: (user) => {
       const date = getLocalTime(user)
-      return date.month() === 4 && date.date() >= 11 && date.date() <= 12
+      return date.month() === 4 && date.date() >= 10 && date.date() <= 11
     }
   }),
   'SUMMER': assert<Event>({
