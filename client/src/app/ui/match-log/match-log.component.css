@@ -9,3 +9,10 @@ div {
   padding: 8px;
   width: 40em;
 }
+
+@media (max-width: 600px) {
+  div {
+    width: calc(100% - 16px);
+    line-height: 1.4em;
+  }
+}

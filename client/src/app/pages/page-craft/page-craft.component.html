@@ -63,7 +63,7 @@
 </collapsible-card>
 
 <dialog #crafting>
-  <h2>Crafting {{label(selected?.output)}}</h2>
+  <h1 class="centered">Crafting {{label(selected?.output)}}</h1>
   <span>You will need:</span>
   <table class="full">
     <tr *ngFor="let inp of selected?.input | keyvalue">
@@ -94,7 +94,7 @@
     </tr>
   </table>
   <br><br>
-  <button mat-button (click)="close()">Close</button>
+  <button mat-button secondary (click)="close()">Close</button>
 </dialog>
 
 <dialog #error>

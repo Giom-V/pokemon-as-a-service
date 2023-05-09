@@ -12,7 +12,7 @@ import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattleRaidComponent } from 'src/app/ui/battle-raid/battle-raid.component';
-import { Users, F } from '../../../../../shared/src/server-types';
+import { Users, F, PublicRaidsDoc } from '../../../../../shared/src/server-types';
 import { getAvailableBosses, bossPrizes, RaidBoss } from '../../../../../shared/src/raid-bosses';
 import { LocationService } from 'src/app/service/location.service';
 import { Globe, LocationId, iconMap } from '../../../../../shared/src/locations-list';
@@ -436,7 +436,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     })
 
     // Get public raids
-    const publicSearch = await this.firebase.dbGet(['raids', '_public'])
+    const publicSearch = await this.firebase.dbGet(['raids', '_public']) as PublicRaidsDoc
     const publicRaidMap = publicSearch.list.map(data => {
       // console.log(data.boss, RB.specialRaids.includes(data.boss), RB.specialRaids)
       return {
@@ -445,20 +445,22 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         boss: Badge.fromLegacy(data.boss).toString(),
         rating: data.rating,
         query: {[data.id]: undefined},
-        isSpecial: RB.specialRaids.includes(data.boss)
+        isSpecial: RB.specialRaids.includes(data.boss),
+        players: data.players ?? undefined,
+        playerMax: raidBattleSettings[data.rating].maxMembers
       }
     })
     this.publicRaids = publicRaidMap.filter(d => d.isSpecial)
       .sort((a, b) => {
         if (a.rating === b.rating) {
-          return a.boss - b.boss
+          return a.boss.localeCompare(b.boss)
         }
         return a.rating - b.rating // Sort by ID
       })
     this.publicRaids.push(...publicRaidMap.filter(d => !d.isSpecial)
       .sort((a, b) => {
         if (a.rating === b.rating) {
-          return a.boss - b.boss
+          return a.boss.localeCompare(b.boss)
         }
         return a.rating - b.rating // Sort by ID
       })

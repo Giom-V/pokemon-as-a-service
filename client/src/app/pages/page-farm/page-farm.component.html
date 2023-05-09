@@ -38,6 +38,14 @@
   <mat-icon>agriculture</mat-icon>
   Harvest All Ready
 </button>
+<button mat-button *ngIf="showMassPlant" (click)="plantAll()">
+  <mat-icon>park</mat-icon>
+  Plant {{plotsToPlant.length}} plots
+</button>
+<button mat-button *ngIf="showMassFertilize" (click)="fertilizeAll()">
+  <mat-icon>compost</mat-icon>
+  Fertilize {{plotsToFertilize.length}} plots
+</button>
 <div class="my-farm">
   <div class="plot" *ngFor="let plot of plots; index as i;">
     <button mat-button (click)="plant(i)" *ngIf="plot.empty" [disabled]="plot.exec">
@@ -52,16 +60,18 @@
       <button mat-button (click)="fertilize(i)" *ngIf="plot.canFertilize" [disabled]="plot.exec">
         Add Fertilizer
       </button>
-      <sprite-item item="{{plot.fertilizer}}" *ngIf="!plot.canFertilize"></sprite-item>
+      <button mat-icon-button *ngIf="!plot.canFertilize" (click)="openFertilizerDialog(plot.fertilizer)">
+        <sprite-item item="{{plot.fertilizer}}"></sprite-item>
+      </button>
     </div>
   </div>
 </div>
 
 <dialog #dialog>
-  <h1 *ngIf="harvestRes?.harvest.length === 1">
+  <h1 *ngIf="harvestRes?.harvest.length === 1" class="centered">
     <sprite-item [item]="harvestRes?.harvest[0].item"></sprite-item>{{harvestRes?.harvest[0].label}} Harvest
   </h1>
-  <h1 *ngIf="harvestRes?.harvest.length > 1">
+  <h1 *ngIf="harvestRes?.harvest.length > 1" class="centered">
     You plucked some berries
   </h1>
   <p *ngIf="harvestRes?.harvest.length === 1">
@@ -101,3 +111,8 @@
 </dialog>
 
 <dialog-items #items></dialog-items>
+<dialog #dfertilizer>
+  <widget-binoculars #binoculars [available]="binocularsList" class=""></widget-binoculars>
+  <br>
+  <button mat-button (click)="close()">OK</button>
+</dialog>

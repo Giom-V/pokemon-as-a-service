@@ -9,6 +9,7 @@ import { Badge, MATCH_FILTER, MATCH_REQS } from '../../../../../shared/src/badge
 import * as Club from '../../../../../shared/src/breeding-club'
 import {F} from '../../../../../shared/src/server-types'
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { get } from '../../../../../shared/src/pokemon';
 
 @Component({
   selector: 'app-page-daycare',
@@ -67,6 +68,15 @@ export class PageDaycareComponent implements AfterViewInit {
         this.exec.send = false
       }
     })
+  }
+
+  openPkmn() {
+    this.pokemon!.usePredicate(x => {
+      const db = get(new Badge(x).toLegacyString())
+      // Hide any non-breedable Pokemon
+      return db.eggBase !== undefined && db.eggCycles > 0
+    })
+    this.pokemon!.open()
   }
 
   openItems() {

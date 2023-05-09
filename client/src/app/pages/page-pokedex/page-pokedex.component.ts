@@ -632,8 +632,10 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
       if (!pokemon.novelMoves || !pokemon.novelMoves.length) continue;
       // Skip var0 Pokémon
+      const [potw, dexno, misc] = badgeId.split('-')
+      if (misc) continue; // Skip forms and genders since they'll be handled.
       for (let i = 1; i < pokemon.novelMoves.length; i++) {
-        const id = parseInt(badgeId.substring(5))
+        const id = parseInt(dexno)
         let badge;
         if (pokemon.gender) {
           for (const gender of new Set(pokemon.gender)) {
@@ -642,7 +644,8 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             // badge = Pokemon(id, {gender: gender as PokemonGender, variant: i, shiny: true})
             // this.processVariantSprite(sprites, keys, badge)
           }
-        } else if (pokemon.syncableForms) {
+        }
+        if (pokemon.syncableForms) {
           badge = Pokemon(id, {variant: i}) // Empty-case
           this.processVariantSprite(sprites, keys, id, {variant: i})
           for (const form of pokemon.syncableForms) {

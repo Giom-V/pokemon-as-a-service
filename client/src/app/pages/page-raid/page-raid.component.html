@@ -116,7 +116,7 @@
 <collapsible-card *ngIf="!raid">
   <span title>Raid Success Stats</span>
   <small>Calculated over the past week</small>
-  <table>
+  <table class="raid-stats">
     <thead>
       <tr>
         <td>1-Star</td>
@@ -175,7 +175,7 @@
     <br>
     <input [(ngModel)]="publicRaidFilter" placeholder="Search Badge ID, Label, or Stars" />
     <br><br><br>
-    <raid-card *ngFor="let item of filteredPublicRaids" [id]="item.id" [boss]="item.boss" [rating]="item.rating" [special]="item.isSpecial"
+    <raid-card *ngFor="let item of filteredPublicRaids" [id]="item.id" [boss]="item.boss" [rating]="item.rating" [special]="item.isSpecial" [players]="item.players + '/' + item.playerMax"
       (cancel)="clear($event)">
     </raid-card>
   </div>

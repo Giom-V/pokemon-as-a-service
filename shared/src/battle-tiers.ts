@@ -24,7 +24,7 @@ export interface Rules {
   /**
    * Number of Pokémon that each side must select.
    */
-  slots: number
+  partySize: number
   /**
    * Number of Pokémon on the field at one time. Used for AOE calculations.
    */
@@ -429,7 +429,7 @@ const Traditional: BattleTier = {
   label: 'Traditional',
   icon: 'menu-battle.svg',
   rules: {
-    slots: 1,
+    partySize: 1,
     fieldSize: 1,
     mega: false, zmoves: false,
     maxWins: 0,
@@ -442,7 +442,7 @@ const RedCup: BattleTier = {
   icon: 'battle-red.svg',
   rules: {
     fieldSize: 1,
-    slots: 1,
+    partySize: 1,
     mega: false, zmoves: false,
     maxWins: 0,
   },
@@ -454,7 +454,7 @@ const CrystalCup: BattleTier = {
   icon: 'battle-crystal.svg',
   rules: {
     fieldSize: 1,
-    slots: 1,
+    partySize: 1,
     mega: false, zmoves: false,
     maxWins: 0,
   },
@@ -466,7 +466,7 @@ const EmeraldCup: BattleTier = {
   icon: 'battle-emerald.svg',
   rules: {
     fieldSize: 2,
-    slots: 2,
+    partySize: 2,
     mega: false, zmoves: false,
     maxWins: 0,
   },
@@ -479,7 +479,7 @@ const PlatinumCup: BattleTier = {
   icon: 'battle-platinum.svg',
   rules: {
     fieldSize: 2,
-    slots: 2,
+    partySize: 2,
     mega: false, zmoves: false,
     maxWins: 0,
   },
@@ -491,7 +491,7 @@ const PlasmaCup: BattleTier = {
   icon: 'battle-plasma.svg',
   rules: {
     fieldSize: 3,
-    slots: 3,
+    partySize: 3,
     mega: false, zmoves: false,
     maxWins: 0,
   },
@@ -503,7 +503,7 @@ const KalosCup: BattleTier = {
   icon: 'battle-kalos.svg',
   rules: {
     fieldSize: 2,
-    slots: 2,
+    partySize: 2,
     mega: true, zmoves: false,
     maxWins: 0,
   },
@@ -515,7 +515,7 @@ const SkyCup: BattleTier = {
   icon: 'battle-sky.svg',
   rules: {
     fieldSize: 1,
-    slots: 1,
+    partySize: 1,
     mega: true, zmoves: false,
     maxWins: 0,
   },
@@ -528,7 +528,7 @@ const AlolanCup: BattleTier = {
   rules: {
     // Two Pkmn, switch out
     fieldSize: 1,
-    slots: 2,
+    partySize: 2,
     mega: false, zmoves: true,
     maxWins: 0,
   },
@@ -540,7 +540,7 @@ const UltraCup: BattleTier = {
   icon: 'battle-ultra.svg',
   rules: {
     fieldSize: 2,
-    slots: 2,
+    partySize: 2,
     mega: false, zmoves: true,
     maxWins: 0,
   },
@@ -552,7 +552,7 @@ const GalarCup: BattleTier = {
   icon: 'battle-ultra.svg', // FIXME
   rules: {
     fieldSize: 2,
-    slots: 4,
+    partySize: 4,
     mega: false, zmoves: false, dynamax: true,
     maxWins: 0,
   },
@@ -564,7 +564,7 @@ const GalarDlcCup: BattleTier = {
   icon: 'battle-ultra.svg', // FIXME
   rules: {
     fieldSize: 2,
-    slots: 4,
+    partySize: 4,
     mega: false, zmoves: false, dynamax: true,
     maxWins: 0,
   },
@@ -576,7 +576,7 @@ const ArceusCup: BattleTier = {
   icon: 'battle-arceus.svg',
   rules: {
     fieldSize: 1,
-    slots: 1,
+    partySize: 1,
     mega: false, zmoves: false,
     maxWins: 0,
   },
@@ -588,7 +588,7 @@ const TinyCup: BattleTier = {
   icon: 'battle-tiny.svg',
   rules: {
     fieldSize: 1,
-    slots: 1,
+    partySize: 1,
     mega: false, zmoves: false,
     maxWins: 0,
   },
@@ -600,7 +600,7 @@ const BeginnersCup: BattleTier = {
   icon: 'battle-beginner.svg',
   rules: {
     fieldSize: 1,
-    slots: 1,
+    partySize: 1,
     mega: false, zmoves: false,
     maxWins: 151,
   },

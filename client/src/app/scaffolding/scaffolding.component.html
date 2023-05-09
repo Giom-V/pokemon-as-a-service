@@ -65,7 +65,7 @@
         <span class="label">Day Care</span>
       </a>
       <a routerLink="/multiplayer/nursery" routerLinkActive="activebutton" *ngIf="gate.eggs && engagement.isNextUi">
-        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.privateDaycare > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.daycare > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
           <img class="icon" src="/images/sprites/icons/menu-daycare.svg" />
           <span class="label">Nursery</span>
         </span>
@@ -96,8 +96,10 @@
       <hr *ngIf="!engagement.isNextUi">
       <strong *ngIf="engagement.isNextUi">Secret Base</strong>
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">
-        <img class="icon" src="/images/sprites/icons/menu-games.svg" />
-        <span class="label">Game Corner</span>
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.gamecorner > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
+          <img class="icon" src="/images/sprites/icons/menu-games.svg" />
+          <span class="label">Game Corner</span>
+        </span>
       </a>
       <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.farm">
         <span [matBadge]="engagement.berriesToPlot" [matBadgeHidden]="engagement.berriesToPlot === 0" matBadgeOverlap="true" matBadgePosition="after">
@@ -129,9 +131,11 @@
         <img class="icon" src="/images/sprites/icons/menu-about.svg" />
         <span class="label">About</span>
       </a>
-      <a routerLink="/admin/" routerLinkActive="activebutton">
-        <img class="icon" src="/images/sprites/icons/menu-admin.svg" />
-        <span class="label">Admin</span>
+      <a routerLink="/admin/" routerLinkActive="activebutton" *ngIf="engagement.isAdmin">
+        <span matBadge="{{cronsViolatingSlo}}" [matBadgeHidden]="!cronsViolatingSlo">
+          <img class="icon" src="/images/sprites/icons/menu-admin.svg" />
+          <span class="label">Admin</span>
+        </span>
       </a>
     </nav>
   </mat-drawer>
@@ -146,7 +150,7 @@
       </button>
       <span class="app-name">Pokémon of the Week</span>
       <span class="example-spacer"></span>
-      <sprite-pokemon *ngIf="buddy" badge="{{buddy}}" class="small" [dialog]="true" [tag]="true">
+      <sprite-pokemon *ngIf="buddy" badge="{{buddy}}" class="small" [dialog]="true" [tag]="true" matBadge="{{buddyEmotion}}" matBadgeSize="small">
       </sprite-pokemon>
       <button-currency></button-currency>
       <button-timers></button-timers>

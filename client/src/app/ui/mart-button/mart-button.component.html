@@ -7,8 +7,8 @@
 </button>
 
 <dialog #dialog>
-  <h2 *ngIf="mode === 'buy'">Buy {{label}}</h2>
-  <h2 *ngIf="mode === 'sell'">Sell {{label}}</h2>
+  <h1 *ngIf="mode === 'buy'" class="centered">Buy {{label}}</h1>
+  <h1 *ngIf="mode === 'sell'" class="centered">Sell {{label}}</h1>
   <div>
     <sprite-item item="{{item}}"></sprite-item>
     <small>{{description}}</small>

@@ -5,6 +5,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import {Badge} from '../../../../../shared/src/badge3'
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import {F} from '../../../../../shared/src/server-types'
 
 @Component({
   selector: 'app-page-bank',
@@ -69,7 +70,7 @@ export class PageBankComponent implements OnInit {
     this.dialog!.nativeElement.showModal()
     this.exec.deposit = true
     window.requestAnimationFrame(async () => {
-      const operations = JSON.parse(this.operations!.nativeElement.value)
+      const operations: F.Bank.BankOperation = JSON.parse(this.operations!.nativeElement.value)
       const res = await this.firebase.exec('bank_deposit', { operations, box: this.boxNumber })
       const {notices} = res.data
       this.notices = notices
@@ -82,7 +83,7 @@ export class PageBankComponent implements OnInit {
     this.dialog!.nativeElement.showModal()
     this.exec.withdraw = true
     window.requestAnimationFrame(async () => {
-      const operations = JSON.parse(this.operations!.nativeElement.value)
+      const operations: F.Bank.BankOperation = JSON.parse(this.operations!.nativeElement.value)
       const res = await this.firebase.exec('bank_withdraw', { operations, box: this.boxNumber })
       const {notices} = res.data
       this.notices = notices
@@ -103,7 +104,7 @@ export class PageBankComponent implements OnInit {
       this.exec.deposit = false
       return
     }
-    this.pokemon = (() => {
+    const operations = (() => {
       const m: Partial<Record<PokemonId, number>> = {}
       for (const {species} of selection) {
         if (m[species]) {
@@ -112,10 +113,9 @@ export class PageBankComponent implements OnInit {
           m[species] = 1
         }
       }
-      return Object.entries(m) as [PokemonId, number][]
+      return Object.entries(m) as F.Bank.BankOperation[]
     })()
     window.requestAnimationFrame(async () => {
-      const operations = JSON.parse(this.operations!.nativeElement.value)
       const res = await this.firebase.exec('bank_deposit', { operations, box: this.boxNumber })
       const {notices} = res.data
       this.notices = notices

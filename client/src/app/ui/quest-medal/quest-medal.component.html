@@ -9,7 +9,7 @@
 
 <dialog #dialog>
   <div *ngIf="medal">
-    <h1>{{medal.title}} {{medalStage}}</h1>
+    <h1 class="centered">{{medal.title}} {{medalStage}}</h1>
     <p>
       {{stage?.description}}
       <br>
@@ -23,7 +23,7 @@
     </div>
   </div>
   <div *ngIf="quest">
-    <h1>{{quest.title}}</h1>
+    <h1 class="centered">{{quest.title}}</h1>
     <p>
       {{quest.hint[0]}}
     </p>

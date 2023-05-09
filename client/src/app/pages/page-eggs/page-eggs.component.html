@@ -19,6 +19,10 @@
     </span>
   </div>
   <div *ngIf="isNext">
+    <button mat-button *ngIf="toHatch >= 2" (click)="hatchAll()">
+      <mat-icon>egg</mat-icon>
+      Hatch {{toHatch}} eggs
+    </button>
     <div *ngFor="let entry of eggMap">
       <strong>{{entry[0]}}</strong>
       <br>

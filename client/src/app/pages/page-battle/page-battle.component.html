@@ -36,32 +36,23 @@
   </mat-radio-group>
   <br><br>
   <p>
-    For {{selectedTier}}, select {{tiers[selectedTier].rules.slots}} Pokémon.
+    For {{selectedTier}}, select {{tiers[selectedTier].rules.partySize}} Pokémon.
     <br>
     Only certain Pokémon are eligible.
     <span *ngIf="tiers[selectedTier].rules.mega">
       <br>Mega evolutions are allowed. Pair the appropriate mega stone to your Mega Bracelet.
     </span>
-    <span *ngIf="!tiers[selectedTier].rules.mega">
-      <br>Mega evolutions are not allowed.
-    </span>
     <span *ngIf="tiers[selectedTier].rules.zmoves">
       <br>Z-Moves are allowed. Pair a Z-Crystal to your Z-Power Ring to add the move to your moveset.
-    </span>
-    <span *ngIf="!tiers[selectedTier].rules.zmoves">
-      <br>Z-Moves are not allowed.
     </span>
     <span *ngIf="tiers[selectedTier].rules.dynamax">
       <br>Dynamaxing is allowed. Let your partner hold a Dynamax Candy and it will Dynamax once in battle.
     </span>
-    <span *ngIf="!tiers[selectedTier].rules.dynamax">
-      <br>Dynamaxing is not allowed.
-    </span>
     <span *ngIf="tiers[selectedTier].rules.maxWins">
       <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} total wins.
     </span>
-    <span *ngIf="tiers[selectedTier].rules.slots > tiers[selectedTier].rules.fieldSize">
-      <br>While you will select {{tiers[selectedTier].rules.slots}} Pokémon,
+    <span *ngIf="tiers[selectedTier].rules.partySize > tiers[selectedTier].rules.fieldSize">
+      <br>While you will select {{tiers[selectedTier].rules.partySize}} Pokémon,
       only {{tiers[selectedTier].rules.fieldSize}} will be on the field at a time.
       When one of your Pokémon faints, the next one sequentially will be sent out.
     </span>

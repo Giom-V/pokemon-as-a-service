@@ -12,12 +12,6 @@
   image-rendering: pixelated;
 }
 
-@media (min-width: 800px) {
-  .completed-boss {
-    margin-left: calc(50vw - 248px);
-  }
-}
-
 #match {
   width: calc(100% - 270px);
   display: inline-block;
@@ -236,6 +230,24 @@ sprite-pokemon.completed-boss {
   animation: recontrastboss 1s 1 linear;
   animation-delay: 2s;
   animation-fill-mode: forwards;
+}
+
+@media (max-width: 600px) {
+  #match {
+    width: 100%;
+    display: block;
+  }
+
+  #match-prize {
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+}
+
+@media (min-width: 800px) {
+  .completed-boss {
+    margin-left: calc(50vw - 248px);
+  }
 }
 
 @keyframes fadein {

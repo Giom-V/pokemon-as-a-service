@@ -5,7 +5,7 @@
 </button>
 
 <dialog #dialog>
-  <h1>Time Until:</h1>
+  <h1 class="centered">Time Until</h1>
   <table>
     <tbody>
       <tr>
@@ -61,6 +61,17 @@
         </td>
         <td>
           {{timeUntil.raid}} minutes
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img src="/images/sprites/icons/menu-games.svg" />
+        </td>
+        <td>
+          Draw Lottery Ticket
+        </td>
+        <td>
+          {{timeUntil.gamecorner}} minutes
         </td>
       </tr>
     </tbody>

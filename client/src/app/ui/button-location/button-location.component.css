@@ -275,6 +275,9 @@ img.icon.smol {
   text-align: center;
   padding-bottom: 16px;
   min-width: 360px;
+  font-size: 2em;
+  font-weight: bold;
+  margin-top: 0px;
 }
 
 #locationtitle > h1 > span {

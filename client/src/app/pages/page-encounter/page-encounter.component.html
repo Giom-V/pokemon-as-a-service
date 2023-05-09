@@ -52,6 +52,9 @@
       <sprite-item item="itemfinder" *ngIf="charms.itemfinder" class="{{souvenirClass}}"
         (click)="openDialog('itemfinder')" role="button">
       </sprite-item>
+      <sprite-item item="meltanbox" *ngIf="charms.meltanbox" class="{{souvenirClass}}"
+        (click)="openDialog('meltanbox')" role="button">
+      </sprite-item>
 
       <div>
         You are currently in <strong>{{location.label}}</strong>.
@@ -432,6 +435,18 @@
   </ul>
   <p *ngIf="souvenirClass === 'disabled'">
     The item finder has stopped beeping. Everything has been collected from this area. Try traveling to someplace new.
+  </p>
+  <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dmeltanbox>
+  <h1>Meltan Box</h1>
+  <p>
+    As you travel around you may find small Pokémon attracted to your Meltan Box.
+    Right now you have found <strong>{{user?.items.meltancandy}}</strong> Meltan Candy.
+  </p>
+  <p *ngIf="souvenirClass === 'disabled'">
+    All of the Meltan has been collected from this area. Try traveling to someplace new.
   </p>
   <button mat-button (click)="closeHelp()">Close</button>
 </dialog>

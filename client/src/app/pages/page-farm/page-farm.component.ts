@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Users, F } from '../../../../../shared/src/server-types';
-import {getHarvestTime, getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
+import {fertilizerPokemon, getHarvestTime, getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
 import * as Sprite from '../../../../../shared/src/sprites';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -10,6 +10,7 @@ import { ITEMS, BerryId, FertilizerId, ItemId } from '../../../../../shared/src/
 import { get } from '../../../../../shared/src/pokemon';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { Badge } from '../../../../../shared/src/badge3';
+import { BinocularsComponent } from 'src/app/ui/binoculars/binoculars.component';
 
 interface Plot {
   berry?: BerryId
@@ -64,6 +65,8 @@ const dancing: BerryId[] = [
 })
 export class PageFarmComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog?: ElementRef
+  @ViewChild('dfertilizer') fertilizerDialog?: ElementRef
+  @ViewChild('binoculars') binoculars?: BinocularsComponent
   @ViewChild('items') items?: DialogItemsComponent
   private user?: Users.Doc
   plots?: Plot[] = []
@@ -75,6 +78,7 @@ export class PageFarmComponent implements OnInit, OnDestroy {
   exec = {
     expand: false
   }
+  binocularsList: BadgeId[] = []
   firebaseListener: any
   
   get berryGrown() {
@@ -105,6 +109,34 @@ export class PageFarmComponent implements OnInit, OnDestroy {
     return this.plots
       .map((v, i) => v.ready ? i : -1)
       .filter(i => i > -1)
+  }
+
+  /**
+   * Returns an array of all plots that have no berries in them.
+   */
+  get plotsToPlant() {
+    if (!this.plots) return []
+    return this.plots
+      .map((v, i) => v.empty ? i : -1)
+      .filter(i => i > -1)
+  }
+
+  /**
+   * Returns an array of all plots that have berries but are not fertilized.
+   */
+  get plotsToFertilize() {
+    if (!this.plots) return []
+    return this.plots
+      .map((v, i) => v.canFertilize ? i : -1)
+      .filter(i => i > -1)
+  }
+
+  get showMassPlant() {
+    return this.plotsToPlant.length > 1 && this.plots.length >= 18
+  }
+
+  get showMassFertilize() {
+    return this.plotsToFertilize.length > 1 && this.plots.length >= 18
   }
 
   constructor(
@@ -323,17 +355,17 @@ export class PageFarmComponent implements OnInit, OnDestroy {
           harvest: berry.map((b, i) => ({
             item: b,
             yield: berryYield[i],
-            label: ITEMS[b].label,
+            label: ITEMS[b]?.label,
           })),
-          weeds: weed.map(w => ({
+          weeds: weed.filter(w => w).map(w => ({
             item: w,
-            label: ITEMS[w].label,
+            label: ITEMS[w]?.label,
           })),
           pokemon: species.map(s => ({
             pkmn: s,
             species: new Badge(s).toLabel(),
           })),
-        },
+        }
         this.firebase.refreshUser()
       } catch (e: any) {
         this.dialog!.nativeElement.close()
@@ -356,17 +388,6 @@ export class PageFarmComponent implements OnInit, OnDestroy {
           index: this.plotsReady
         })
         const {species, berry, berryYield, weed} = res.data
-        const yieldMap = {}
-        berry.forEach((b, i) => {
-          if (yieldMap[b]) {
-            yieldMap[b] += berryYield[i]
-          } else {
-            yieldMap[b] = berryYield[i]
-          }
-        })
-        // Although we can return an array of elements, the client only shows
-        // the first. People may write scripts to run things quicker, but the
-        // client only works one at a time.
         this.harvestRes = {
           harvest: berry.map((b, i) => ({
             item: b,
@@ -397,8 +418,101 @@ export class PageFarmComponent implements OnInit, OnDestroy {
     })
   }
 
+  plantAll() {
+    this.items!.open()
+    this.items!.max = 1 // Get one item, use for all
+    this.items!.filter('berry')
+    const subscription = this.items!.events.subscribe(async e => {
+      if (e === 'CLOSE') {
+        if (this.items!._selection.length) {
+          const selectedBerry = this.items!._selection[0].item as BerryId
+          // We can select multiple indexes here
+          // But we can only select one of each fertilizer (picker limitation)
+          const arrayLength = Math.min(this.user.items[selectedBerry], this.plotsToPlant.length)
+          const berry: BerryId[] = Array(arrayLength).fill(selectedBerry)
+          for (const i of this.plotsToPlant) {
+            this.plots[i].exec = true
+          }
+          window.requestAnimationFrame(async () => {
+            try {
+              this.items!.reset()
+              await this.firebase.exec<F.BerryPlant.Req, F.BerryPlant.Res>('berry_plant', {
+                berry,
+                index: this.plotsToPlant,
+              })
+              this.snackbar.open('You dropped the seeds in the empty holes.', '', {
+                duration: 3000,
+              })
+              this.firebase.refreshUser()
+            } catch (e: any) {
+              this.snackbar.open(e.message, '', {
+                duration: 5000,
+              })
+            } finally {
+              for (const i of this.plotsToPlant) {
+                this.plots[i].exec = false
+              }
+            }  
+          })
+        }
+        subscription.unsubscribe()
+      }
+    })
+  }
+
+  async fertilizeAll() {
+    this.items!.open()
+    this.items!.max = 1 // Get one item, use for all
+    this.items!.filter('fertilizer')
+    const subscription = this.items!.events.subscribe(async e => {
+      if (e === 'CLOSE') {
+        if (this.items!._selection.length) {
+          const selectedFertilizer = this.items!._selection[0].item as FertilizerId
+          // We can select multiple indexes here
+          // But we can only select one of each fertilizer (picker limitation)
+          const arrayLength = Math.min(this.user.items[selectedFertilizer], this.plotsToFertilize.length)
+          const fertilizer: FertilizerId[] = Array(arrayLength).fill(selectedFertilizer)
+          for (const i of this.plotsToFertilize) {
+            this.plots[i].exec = true
+          }
+          window.requestAnimationFrame(async () => {
+            try {
+              await this.firebase.exec<F.BerryFertilize.Req, F.BerryFertilize.Res>('berry_fertilize', {
+                fertilizer,
+                index: this.plotsToFertilize,
+              })
+              this.snackbar.open('You sprinkled the fertilizer on your plants.', '', {
+                duration: 3000,
+              })
+              this.firebase.refreshUser()
+            } catch (e: any) {
+              this.snackbar.open(e.message, '', {
+                duration: 5000,
+              })
+            } finally {
+              this.items!.reset()
+              for (const i of this.plotsToFertilize) {
+                this.plots[i].exec = false
+              }
+            }
+          })
+        }
+        subscription.unsubscribe()
+      }
+    })
+  }
+
+  openFertilizerDialog(fertilizer: FertilizerId) {
+    this.binocularsList = fertilizerPokemon[fertilizer] ?? []
+    this.binoculars.available = this.binocularsList
+    this.binoculars.selected = fertilizer
+    this.binoculars.load()
+    this.fertilizerDialog.nativeElement.showModal()
+  }
+
   close() {
     this.dialog!.nativeElement.close()
+    this.fertilizerDialog!.nativeElement.close()
     this.harvestRes = undefined
   }
 

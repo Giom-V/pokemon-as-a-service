@@ -41,6 +41,8 @@ const isDusk = (localDate: Spacetime) => {
 export class BinocularsComponent implements OnInit {
   @Input('forecast') forecast: WeatherType = 'Sunny'
   @Input('forecastIcon') forecastIcon = 'wb_sunny'
+  /** Override field. Otherwise go with pre-defined `availablePokemon` */
+  @Input('available') available?: BadgeId[]
   balls = PokeballArr
   user?: Users.Doc
   availablePokemon: Partial<Record<ItemId, BinocularPokemon[]>> = {}
@@ -95,6 +97,9 @@ export class BinocularsComponent implements OnInit {
   }
 
   load() {
+    if (this.available !== undefined) {
+      return this.loadPredefined()
+    }
     this.availablePokemon = {}
     const date = spacetime(Date.now(), Globe[this.user.location].timezone)
     for (const [key, methods] of Object.entries(ENCOUNTER_CONDITION)) {
@@ -161,5 +166,16 @@ export class BinocularsComponent implements OnInit {
         }
       }
     }
+  }
+
+  loadPredefined() {
+    this.availablePokemon = {[this.selected]: []}
+    this.available.forEach(key => {
+      console.debug(key)
+      this.availablePokemon[this.selected].push({
+        id: Badge.fromLegacy(key).toString(),
+        animation: randomItem(binocularAnimations),
+      })
+    })
   }
 }

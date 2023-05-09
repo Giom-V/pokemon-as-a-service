@@ -5,7 +5,7 @@
 </button>
 
 <dialog #list id="list">
-  <h1>Current Events</h1>
+  <h1 class="centered">Current Events</h1>
   <span *ngIf="activeEventsSize === 0">
     Nothing of note is happening now.
   </span>
@@ -20,14 +20,14 @@
       Suggest a new event
     </a>
   </small>
-  <br>
+  <br><br><br>
   <button mat-button (click)="closeList()">Close</button>
 </dialog>
 
 <dialog #details>
-  <h1>{{selected?.title}}</h1>
+  <h1 class="centered">{{selected?.title}}</h1>
   <span>{{selected?.description}}</span>
-  <br>
+  <br><br>
   <li *ngIf="selected?.frequentSpecies.length">
     Boosted rate of {{eventSpawns}} in the wild.
   </li>

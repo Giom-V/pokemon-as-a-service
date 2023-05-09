@@ -13,7 +13,7 @@
 </button>
 
 <dialog #dialog>
-  <h1>My Notifications</h1>
+  <h1 class="centered">My Notifications</h1>
   <small *ngIf="notifications.length === 0">
     You have no notifications.
   </small>
@@ -44,10 +44,10 @@
     </tr>
   </table>
 
-  <button mat-button (click)="close()">
-    Close
-  </button>
   <button mat-button (click)="clear()" *ngIf="notifications.length" [disabled]="exec">
     Clear All
+  </button>
+  <button mat-button secondary (click)="close()">
+    Close
   </button>
 </dialog>

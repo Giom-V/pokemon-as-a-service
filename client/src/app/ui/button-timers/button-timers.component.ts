@@ -5,7 +5,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { OVALCHARM } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 
-type Timeable = 'battle' | 'daycare' | 'research' | 'release' | 'raid'
+type Timeable = 'battle' | 'daycare' | 'research' | 'release' | 'raid' | 'gamecorner'
 
 const icons: Record<Timeable, string> = {
   battle: '/images/sprites/icons/menu-battle.svg',
@@ -13,6 +13,7 @@ const icons: Record<Timeable, string> = {
   research: '/images/sprites/icons/menu-research.svg',
   release: '/images/sprites/icons/menu-release.svg',
   raid: '/images/sprites/icons/menu-raid.svg',
+  gamecorner: '/images/sprites/icons/menu-games.svg',
 }
 
 @Component({
@@ -26,7 +27,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
   notify: boolean = false
   user?: Users.Doc
   notifications: Record<Timeable, boolean> = {
-    battle: false, daycare: false, research: false, release: false, raid: false,
+    battle: false, daycare: false, research: false, release: false, raid: false, gamecorner: false,
   }
   releaser?: any
 
@@ -38,6 +39,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
       research: this.toUntil(60, this.user?.researchLastClaim, 'research'),
       release: this.toUntil(60, this.releaser?.releasedTime, 'release'),
       raid: this.toUntil(30, this.user?.lastRaidDate, 'raid'),
+      gamecorner: this.toNextGameCorner(),
     }
   }
 
@@ -86,6 +88,35 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
       this.notifications[key] = false
     }
     return Math.max(until, 0)
+  }
+
+  toNextGameCorner() {
+    const lastGameCorner = (() => {
+      if (!this.user.lastGameCorner) {
+        return '2023-05-08'
+      }
+      return this.user.lastGameCorner
+    })()
+    const gcDate = new Date(lastGameCorner)
+    const nextDate = new Date(gcDate)
+    nextDate.setDate(nextDate.getDate() + 1)
+    const gcMs = nextDate.getTime() - Date.now()
+    const gcMin = this.toMinutes(gcMs)
+
+    if (gcMin <= 0) {
+      if (this.notify && !this.notifications.gamecorner) {
+        new Notification(`You can now use the Game Corner.`, {
+          timestamp: Date.now(),
+          icon: icons.gamecorner,
+          tag: 'timer',
+        })
+      }
+      this.notifications.gamecorner = true
+    } else {
+      this.notifications.gamecorner = false
+    }
+
+    return gcMin
   }
 
   show() {

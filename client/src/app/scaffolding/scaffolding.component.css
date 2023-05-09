@@ -60,6 +60,7 @@ nav.next a {
   border-top: solid 1px #2196f300;
   border-left: solid 1px #2196f300;
   border-bottom: solid 1px #2196f300;
+  transition: all 0.1s;
 }
 
 nav.next a.activebutton {
@@ -214,13 +215,16 @@ nav > a {
   margin-right: 8px;
 }
 
-dialog.movedex {
-  min-width: 40em;
-}
 
 @media (max-width: 600px) {
   .app-name {
     display: none;
+  }
+}
+
+@media (min-width: 800px) {
+  dialog.movedex {
+    min-width: 40em;
   }
 }
 

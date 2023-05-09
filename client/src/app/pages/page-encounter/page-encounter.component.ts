@@ -49,6 +49,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('dzygarde') dialogZygarde: ElementRef
   @ViewChild('dforage') dialogForage: ElementRef
   @ViewChild('ditemfinder') dialogItemFinder: ElementRef
+  @ViewChild('dmeltanox') dialogMeltanBox: ElementRef
   @ViewChild('tutorial') tutorial: ElementRef
   @ViewChild('fs') friendSafariSelector: FriendSafariComponent
   user?: Users.Doc
@@ -76,7 +77,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
         rby: false, gsc: false, rse: false, dppt: false, bw: false,
         shiny: false, swarm: false,
         backlot: false, friendsafari: false,
-        sootsack: false, unownreport: false, oddkeystone: false, zygardecube: false,
+        sootsack: false, unownreport: false, oddkeystone: false, zygardecube: false, meltanbox: false,
       }
     }
     return {
@@ -97,6 +98,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       zygardecube: this.user.items.zygardecube > 0,
       foragebag: this.user.items.foragebag > 0,
       itemfinder: this.user.items.itemfinder > 0,
+      meltanbox: this.user.items.meltanbox > 0,
     }
   }
 
@@ -188,6 +190,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       'zygarde': this.dialogZygarde,
       'forage': this.dialogForage,
       'itemfinder': this.dialogItemFinder,
+      'meltanbox': this.dialogMeltanBox,
     }
   }
 

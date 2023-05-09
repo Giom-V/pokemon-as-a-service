@@ -112,7 +112,7 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
 
   get maxItems() {
     const mult = this.isPractice ? 2 : 1
-    return BATTLE_TIERS[this.selectedTier].rules.slots * mult
+    return BATTLE_TIERS[this.selectedTier].rules.partySize * mult
   }
 
   constructor(

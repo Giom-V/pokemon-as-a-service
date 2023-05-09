@@ -20,11 +20,14 @@
     <sprite-pokemon *ngFor="let badge of availablePokemon[selected]" badge="{{badge.id}}" class="animate {{badge.animation}}"></sprite-pokemon>
   </div>
 </div>
-<div class="binoculars tabs">
+<div class="binoculars tabs" *ngIf="available === undefined">
   <sprite-item *ngFor="let item of balls" item="{{item}}" (click)="select(item)"></sprite-item>
 </div>
-<small>
+<small *ngIf="available === undefined">
   You can find some Pokémon through the binoculars.
   There may be others here that we don't know about!
+</small>
+<small *ngIf="available !== undefined">
+  You can find some Pokémon through the binoculars.
 </small>
   

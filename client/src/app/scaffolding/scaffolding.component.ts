@@ -33,6 +33,7 @@ import { EngagementService } from '../engagement.service';
 import spacetime, { Spacetime } from 'spacetime';
 import { LocationService } from '../service/location.service';
 import { MoveTypeMap, SupportMoves } from '../../../../shared/src/type-move-meta';
+import randomItem from '../../../../shared/src/random-item';
 
 interface Gate {
   kanto: boolean
@@ -62,6 +63,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('atoast') atoast?: ElementRef<HTMLDivElement>
   firestoreManual: boolean = false
   buddy?: PokemonId
+  buddyEmotion = ''
   drawerOpen?: string = 'true'
   drawerMode?: MatDrawerMode = 'side'
   drawerCollapsed = true
@@ -81,6 +83,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   achievementEvents: AchievementEvent[] = []
   firebaseListener?: any
   engagement: EngagementService
+  cronsViolatingSlo: number
   lastUserLocation: LocationId
   location: Location
   locationForecast: string = 'wb_sunny'
@@ -147,6 +150,9 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.craft = user.items['craftingkit'] > 0
         this.gate.voyages = user.items['voyagepass'] > 0
 
+        this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
+          .filter(([_, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)
+          .length
         this.processBuddy(user)
       } else {
         this.firestoreManual = false
@@ -188,6 +194,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       const b = new Badge(key)
       if (b.defaultTags?.includes('BUDDY')) {
         this.buddy = key
+        this.buddyEmotion = randomItem(['😀', '😁', '😆', '🙃', '😊', '🤨'])
         console.debug('You have a buddy!', key)
         return
       }

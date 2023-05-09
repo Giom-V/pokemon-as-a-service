@@ -42,9 +42,9 @@ export class AchievementsService {
   ) {
     this.firebase.subscribeUser(async user => {
       if (!user) return
+      this.user = user
       this.requirements = await getQuestArgs(this.user, this.locations, this.firebase)
       if (user.settings.flagAchievementService) return // Turn off
-      this.user = user
       if (!this.currentItems) {
         this.currentItems = this.user.items
       }

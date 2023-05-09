@@ -283,3 +283,10 @@ td > img.icon2 {
 td > img.icon:hover {
   opacity: 0.4;
 }
+
+@media (max-width: 600px) {
+  table.raid-stats {
+    display: block;
+    overflow-x: auto;
+  }
+}

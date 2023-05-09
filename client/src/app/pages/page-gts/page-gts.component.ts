@@ -298,10 +298,10 @@ export class PageGtsComponent implements OnInit, OnDestroy {
       const sortedSimples = Object.entries(simples)
         .sort((a, b) => (b[1] as number) - (a[1] as number))
       this.gtsLeaderboard.simplePokemonTrades = [...sortedSimples]
-        .map(entry => entry[0])
-        .map(bid => new TeamsBadge(bid).toLabel())
-        .filter(x => x) // Needs to be valid
-        .slice(0, 5)
+        .map(([bid, c]) => [new TeamsBadge(bid).toLabel(), Badge.fromLegacy(bid).toString(), c])
+        .filter(x => x[0]) // Needs to be valid
+        .slice(0, 10)
+      console.log(this.gtsLeaderboard.simplePokemonTrades)
     } catch (e) {
       console.error('Cannot fetch GTS leaderboard', e)
     }

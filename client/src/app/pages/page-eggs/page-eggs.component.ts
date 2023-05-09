@@ -43,6 +43,10 @@ export class PageEggsComponent implements OnInit, OnDestroy {
     return this.engager.isNextUi
   }
 
+  get toHatch() {
+    return this.eggs.filter(e => e.isHatching).length
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
@@ -143,6 +147,15 @@ export class PageEggsComponent implements OnInit, OnDestroy {
       this.dialog!.nativeElement.close()
       this.snackbar.open(e.message, '', {duration: 5000})
     }
+  }
+
+  /** Hatches every single egg at once, but separate dialogs */
+  hatchAll() {
+    this.eggs
+      .filter(e => e.isHatching)
+      .forEach(e => {
+        this.hatch(e.species)
+      })
   }
 
   close() {
