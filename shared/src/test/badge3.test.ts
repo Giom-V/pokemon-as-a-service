@@ -339,11 +339,24 @@ test('Handle unknown forms', t => {
 test('Nature parsing', t => {
   const badge = Badge.fromLegacy('potw-025')
   t.is(badge.personality.nature, 'Hardy', 'Hardy should be default')
-  badge.personality.nature = 'Bold'
-  const restring = badge.toString()
-  t.is(restring, 'p#10Yf_4')
-  const rebadge = new Badge(restring)
-  t.is(rebadge.personality.nature, 'Bold')
+
+  const naturesToTest = [
+    ['Hardy', 'p#Yf_4'],
+    ['Adamant', 'p#wYf_4'],
+    ['Bold', 'p#10Yf_4'],
+    ['Timid', 'p#1wYf_4'],
+    ['Modest', 'p#20Yf_4'],
+    ['Calm', 'p#2wYf_4'],
+    ['Naughty', 'p#30Yf_4'],
+    ['Jolly', 'p#3wYf_4'],
+  ]
+  for (const [nature, pokemonId] of naturesToTest) {
+    badge.personality.nature = nature as B.Nature
+    const restring = badge.toString()
+    t.is(restring, pokemonId)
+    const rebadge = new Badge(restring)
+    t.is(rebadge.personality.nature, nature)
+  }
 })
 
 test('Badge.create', t => {

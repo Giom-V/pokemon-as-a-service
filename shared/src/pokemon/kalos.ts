@@ -250,7 +250,7 @@ export const kalosBuilder = {
     eggBase: 'potw-659', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-660',
     pokedex: `They use their large ears to dig burrows.  They will dig the whole night through.`,
-    hp: 38, attack: 36, defense: 38, spAttack: 32, spDefense: 36, speed: 57,
+    hp: 38, attack: 36 * 2 /* Huge Power */, defense: 38, spAttack: 32, spDefense: 36, speed: 57,
     move: ['Quick Attack'],
     moveTMs: [
       'Snore', 'Dig', 'Earthquake', 'Mud-Slap', 'Rollout', 
@@ -264,6 +264,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Dig', 'Odor Sleuth'],
       ['Fire Punch', 'Rototiller'],
+      ['Gunk Shot', 'Spikes'],
     ],
   }),
   'potw-660': ensurePkmnBuilder({
@@ -271,7 +272,7 @@ export const kalosBuilder = {
     tiers: ['Traditional', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 42.4,
     eggBase: 'potw-659', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `With their powerful ears, they can heft boulders of a ton or more with ease. They can be a big help at construction sites.`,
-    hp: 85, attack: 56, defense: 77, spAttack: 50, spDefense: 77, speed: 78,
+    hp: 85, attack: 56 * 2 /* Huge Power */, defense: 77, spAttack: 50, spDefense: 77, speed: 78,
     move: ['Take Down', 'Bulldoze'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
@@ -286,6 +287,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Facade', 'Hammer Arm', 'Odor Sleuth'],
       ['Fire Punch', 'Rototiller'],
+      ['Gunk Shot', 'Spikes'],
     ],
   }),
   'potw-661': ensurePkmnBuilder({
@@ -429,6 +431,7 @@ export const kalosBuilder = {
       ['Crunch', 'Noble Roar'],
       ['Fire Spin', 'Solar Beam', 'Sunny Day'],
       ['Heat Wave', 'Hidden Power_Bug', 'Will-O-Wisp'],
+      ['Snarl', 'Uproar', 'Roar'],
     ],
   }),
   'potw-668': ensurePkmnBuilder({
@@ -450,8 +453,7 @@ export const kalosBuilder = {
       ['Crunch', 'Noble Roar'],
       ['Fire Spin', 'Solar Beam', 'Sunny Day'],
       ['Heat Wave', 'Hidden Power_Bug', 'Will-O-Wisp'],
-      // [],
-      // ['Snarl']
+      ['Snarl', 'Roar'],
     ],
   }),
   'potw-669': ensurePkmnBuilder({
@@ -678,6 +680,7 @@ export const kalosBuilder = {
       ['Charge Beam', 'Light Screen'],
       ['Psybeam', 'Magical Leaf', 'Psychic Terrain'],
       ['Signal Beam', 'Helping Hand'],
+      ['Disarming Voice', 'Miracle Eye'],
     ],
   }),
   'potw-678': ensurePkmnBuilder({
@@ -702,6 +705,7 @@ export const kalosBuilder = {
       ['Thunderbolt', 'Light Screen'],
       ['Future Sight', 'Magical Leaf', 'Psychic Terrain'],
       ['Signal Beam', 'Helping Hand'],
+      ['Disarming Voice', 'Miracle Eye'],
     ],
   }),
   'potw-679': ensurePkmnBuilder({
@@ -832,6 +836,7 @@ export const kalosBuilder = {
       ['Psywave', 'Charm'],
       ['Hidden Power_Grass', 'Misty Terrain'],
       ['Outrage', 'Sweet Kiss'],
+      ['Disarming Voice', 'Charge Beam', 'Aromatherapy'],
     ],
   }),
   'potw-683': ensurePkmnBuilder({
@@ -854,6 +859,7 @@ export const kalosBuilder = {
       ['Psychic', 'Aromatic Mist'],
       ['Energy Ball', 'Misty Terrain'],
       ['Outrage', 'Heal Pulse'],
+      ['Dazzling Gleam', 'Charge Beam', 'Aromatherapy'],
     ],
   }),
   'potw-684': ensurePkmnBuilder({
@@ -875,6 +881,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Energy Ball', 'Cotton Guard'],
       ['Hidden Power_Electric', 'Cotton Spore'],
+      ['Play Rough', 'Hidden Power_Fighting', 'Sticky Web'],
     ],
   }),
   'potw-685': ensurePkmnBuilder({
@@ -895,7 +902,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Energy Ball', 'Cotton Guard'],
       ['Thunder', 'Cotton Spore'],
-      // Belly Drum set
+      ['Play Rough', 'Drain Punch', 'Belly Drum'],
     ],
   }),
   'potw-686': ensurePkmnBuilder({

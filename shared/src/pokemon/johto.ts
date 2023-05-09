@@ -2437,7 +2437,7 @@ export const johtoBuilder = {
     "type1": "Water",
     tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 5,
-    // needForm: false, syncableForms: ['galarian'],
+    needForm: false, syncableForms: ['galarian'],
   }),
   "potw-223": ensurePkmnBuilder({
     "type1": "Water",

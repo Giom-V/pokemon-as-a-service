@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const alolaBuilder = {
   'potw-019-alolan': ensurePkmnBuilder({
     species: 'Rattata', type1: 'Dark', type2: 'Normal',
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 3.8,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 3.8,
     eggBase: 'potw-019-alolan', eggGroup: ['Field'], eggCycles: 15,
     levelTo: 'potw-020-alolan', levelAt: 20,
     pokedex: `With its incisors, it gnaws through doors and infiltrates people’s homes. Then, with a twitch of its whiskers, it steals whatever food it finds.`,
@@ -25,7 +25,7 @@ export const alolaBuilder = {
   }),
   'potw-020-alolan': ensurePkmnBuilder({
     species: 'Raticate', type1: 'Dark', type2: 'Normal',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 25.5,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 25.5,
     eggBase: 'potw-019-alolan', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `It forms a group of Rattata, which it assumes command of. Each group has its own territory, and disputes over food happen often.`,
     hp: 75, attack: 71, defense: 80, spAttack: 40, spDefense: 80, speed: 77,
@@ -47,7 +47,7 @@ export const alolaBuilder = {
   }),
   'potw-020-totem': ensurePkmnBuilder({
     species: 'Raticate', type1: 'Dark', type2: 'Normal',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 25.5,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 25.5,
     eggBase: 'potw-019-alolan', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `It forms a group of Rattata, which it assumes command of. Each group has its own territory, and disputes over food happen often.`,
     hp: 75, attack: 71, defense: 80, spAttack: 40, spDefense: 80, speed: 77,
@@ -97,7 +97,7 @@ export const alolaBuilder = {
   }),
   'potw-027-alolan': ensurePkmnBuilder({
     species: 'Sandshrew', type1: 'Ice', type2: 'Steel',
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 40,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 40,
     eggBase: 'potw-027-alolan', eggGroup: ['Field'], eggCycles: 20,
     levelTo: 'potw-028-alolan',
     pokedex: `It lives on snowy mountains. Its steel shell is very hard—so much so, it can’t roll its body up into a ball.`,
@@ -121,7 +121,7 @@ export const alolaBuilder = {
   }),
   'potw-028-alolan': ensurePkmnBuilder({
     species: 'Sandslash', type1: 'Ice', type2: 'Steel',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 55,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 55,
     eggBase: 'potw-027-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Fleeing a volcanic eruption, it settled on a snowy mountain. As it races through the snowfields, it sends up a spray of snow.`,
     hp: 75, attack: 100, defense: 120, spAttack: 25, spDefense: 65, speed: 65,
@@ -144,7 +144,7 @@ export const alolaBuilder = {
   }),
   'potw-037-alolan': ensurePkmnBuilder({
     species: 'Vulpix', type1: 'Ice',
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 9.9,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 9.9,
     eggBase: 'potw-037-alolan', eggGroup: ['Field'], eggCycles: 20,
     levelTo: 'potw-038-alolan',
     pokedex: `It exhales air colder than -58 degrees Fahrenheit. Elderly people in Alola call this Pokémon by an older name—Keokeo.`,
@@ -166,7 +166,7 @@ export const alolaBuilder = {
   }),
   'potw-038-alolan': ensurePkmnBuilder({
     species: 'Ninetales', type1: 'Ice', type2: 'Fairy',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 19.9,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 19.9,
     eggBase: 'potw-037-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It creates drops of ice in its coat and showers them over its enemies. Anyone who angers it will be frozen stiff in an instant.`,
     hp: 73, attack: 67, defense: 75, spAttack: 81, spDefense: 100, speed: 109,
@@ -231,7 +231,7 @@ export const alolaBuilder = {
   }),
   'potw-052-alolan': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Dark',
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 4.2,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 4.2,
     eggBase: 'potw-052-alolan', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-053-alolan'],
     pokedex: `This Pokémon was not originally found in Alola. Human actions caused a surge in their numbers, and they went feral. They’re prideful and crafty.`,
@@ -255,7 +255,7 @@ export const alolaBuilder = {
   }),
   'potw-053-alolan': ensurePkmnBuilder({
     species: 'Persian', type1: 'Dark',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 33,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 33,
     eggBase: 'potw-052-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its round face and smooth coat—softer than the most high-class velvet—have made this a very popular Pokémon in Alola.`,
     hp: 65, attack: 60, defense: 60, spAttack: 75, spDefense: 65, speed: 115,
@@ -278,7 +278,7 @@ export const alolaBuilder = {
   }),
   'potw-074-alolan': ensurePkmnBuilder({
     species: 'Geodude', type1: 'Rock', type2: 'Electric',
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 20.3,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 20.3,
     eggBase: 'potw-074-alolan', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 25, levelTo: 'potw-075-alolan',
     pokedex: `Its body is a magnetic stone. Iron sand attaches firmly to the portions of its body that are particularly magnetic.`,
@@ -302,7 +302,7 @@ export const alolaBuilder = {
   }),
   'potw-075-alolan': ensurePkmnBuilder({
     species: 'Graveler', type1: 'Rock', type2: 'Electric',
-    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 110,
+    tiers: ['Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 110,
     eggBase: 'potw-074-alolan', eggGroup: ['Mineral'], eggCycles: 15,
     evolveTo: ['potw-076-alolan'],
     pokedex: `Its preferred food is dravite. After it has eaten this mineral, crystals form inside the Pokémon, rising to the surface of part of its body.`,
@@ -327,7 +327,7 @@ export const alolaBuilder = {
   }),
   'potw-076-alolan': ensurePkmnBuilder({
     species: 'Golem', type1: 'Rock', type2: 'Electric',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 316,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 316,
     eggBase: 'potw-074-alolan', eggGroup: ['Mineral'], eggCycles: 15,
     pokedex: `It fires rocks charged with electricity. Even if the rock isn’t fired that accurately, just grazing an opponent will cause numbness and fainting.`,
     hp: 80, attack: 120, defense: 130, spAttack: 55, spDefense: 65, speed: 45,
@@ -352,7 +352,7 @@ export const alolaBuilder = {
   }),
   'potw-088-alolan': ensurePkmnBuilder({
     species: 'Grimer', type1: 'Poison', type2: 'Dark',
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 42,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 42,
     eggBase: 'potw-088-alolan', eggGroup: ['Amorphous'], eggCycles: 20,
     levelAt: 38, levelTo: 'potw-089-alolan',
     pokedex: `A Grimer, which had been brought in to solve a problem with garbage, developed over time into this form.`,
@@ -375,7 +375,7 @@ export const alolaBuilder = {
   }),
   'potw-089-alolan': ensurePkmnBuilder({
     species: 'Muk', type1: 'Poison', type2: 'Dark',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 52,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 52,
     eggBase: 'potw-088-alolan', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `The garbage it eats causes continuous chemical changes in its body, which produce its exceedingly vivid coloration.`,
     hp: 105, attack: 105, defense: 75, spAttack: 65, spDefense: 100, speed: 50,
@@ -423,6 +423,33 @@ export const alolaBuilder = {
   ],
   }),
   'potw-105-alolan': ensurePkmnBuilder({
+    species: 'Marowak', type1: 'Fire', type2: 'Ghost',
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 34,
+    eggBase: 'potw-104', eggGroup: ['Monster'], eggCycles: 20,
+    pokedex: `The bones it possesses were once its mother’s. Its mother’s regrets have become like a vengeful spirit protecting this Pokémon.`,
+    hp: 60, attack: 80, defense: 110, spAttack: 50, spDefense: 80, speed: 45,
+    move: ['Flame Wheel', 'Shadow Bone'],
+    moveTMs: [
+      'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 'Snore', 
+      'Double-Edge', 'Dig', 'Bide', 'Bubble Beam', 'Thunderbolt', 
+      'Fire Blast', 'Earthquake', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 
+      'Iron Tail', 'Icy Wind', 'Rock Tomb', 'Focus Punch', 'Facade', 
+      'Aerial Ace', 'Rock Slide', 'Stone Edge', 'Chip Away', 'Bulldoze', 
+      'Giga Impact', 'Dark Pulse', 'Secret Power', 'Ancient Power', 'Fire Spin', 
+      'Strength', 'Rock Smash', 'Protect', 'Swagger', 'Mimic', 
+      'Will-O-Wisp', 'Swords Dance', 'Iron Defense', 'Screech', 'Captivate', 
+      'Sandstorm', 'Sunny Day', 'Rain Dance', 'Belly Drum', 'Endeavor', 
+      'Attract', 'Knock Off', 'Substitute', 'Endure', 'Confide', 
+      'Laser Focus', 
+    ],
+    novelMoves: [[],
+        ['Flare Blitz', 'Hex', 'Stomping Tantrum', 'Will-O-Wisp'],
+        ['Thunder Punch', 'Iron Defense'],
+        ['Throat Chop', 'Belly Drum'],
+        ['Rock Slide', 'Focus Energy'],
+      ],
+  }),
+  'potw-105-totem': ensurePkmnBuilder({
     species: 'Marowak', type1: 'Fire', type2: 'Ghost',
     tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 34,
     eggBase: 'potw-104', eggGroup: ['Monster'], eggCycles: 20,
@@ -650,7 +677,7 @@ export const alolaBuilder = {
   }),
   'potw-731': ensurePkmnBuilder({
     species: 'Pikipek', type1: 'Normal', type2: 'Flying', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 1.2,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 1.2,
     eggBase: 'potw-731', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 14, levelTo: 'potw-732',
     pokedex: `It can peck at a rate of 16 times a second to drill holes in trees. It uses the holes for food storage and for nesting.`,
@@ -669,7 +696,7 @@ export const alolaBuilder = {
   }),
   'potw-732': ensurePkmnBuilder({
     species: 'Trumbeak', type1: 'Normal', type2: 'Flying', 
-    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 14.8,
+    tiers: ['Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 14.8,
     eggBase: 'potw-731', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 28, levelTo: 'potw-733',
     pokedex: `It eats berries and stores their seeds in its beak. When it encounters enemies or prey, it fires off all the seeds in a burst.`,
@@ -689,7 +716,7 @@ export const alolaBuilder = {
   }),
   'potw-733': ensurePkmnBuilder({
     species: 'Toucannon', type1: 'Normal', type2: 'Flying', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 26,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 26,
     eggBase: 'potw-731', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `When it battles, its beak heats up. The temperature can easily exceed 212 degrees Fahrenheit, causing severe burns when it hits.`,
     hp: 80, attack: 120, defense: 75, spAttack: 75, spDefense: 75, speed: 60,
@@ -708,7 +735,7 @@ export const alolaBuilder = {
   }),
   'potw-734': ensurePkmnBuilder({
     species: 'Yungoos', type1: 'Normal', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 6,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 6,
     eggBase: 'potw-734', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-735',
     pokedex: `With its sharp fangs, it will bite anything. It did not originally live in Alola but was imported from another region.`,
@@ -727,7 +754,7 @@ export const alolaBuilder = {
   }),
   'potw-735': ensurePkmnBuilder({
     species: 'Gumshoos', type1: 'Normal', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 14.2,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 14.2,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-734', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `When it finds a trace of its prey, it patiently stakes out the location...but it's always snoozing by nightfall.`,
@@ -747,7 +774,7 @@ export const alolaBuilder = {
   }),
   'potw-736': ensurePkmnBuilder({
     species: 'Grubbin', type1: 'Bug', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 4.4,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 4.4,
     eggBase: 'potw-736', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-737',
     pokedex: `Its strong jaw enables it to scrape trees and slurp out the sap. It normally lives underground.`,
@@ -766,7 +793,7 @@ export const alolaBuilder = {
   }),
   'potw-737': ensurePkmnBuilder({
     species: 'Charjabug', type1: 'Bug', type2: 'Electric', 
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 10.5,
+    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 10.5,
     eggBase: 'potw-736', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 0, levelTo: 'potw-738',
     pokedex: `Its body is capable of storing electricity. On camping trips, people are grateful to have one around.`,
@@ -785,7 +812,7 @@ export const alolaBuilder = {
   }),
   'potw-738': ensurePkmnBuilder({
     species: 'Vikavolt', type1: 'Bug', type2: 'Electric', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 45,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 45,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-736', eggGroup: ['Bug'], eggCycles: 15,
     pokedex: `It zips around, on sharp lookout for an opening. It concentrates electrical energy within its large jaws and uses it to zap its enemies.`,
@@ -806,7 +833,7 @@ export const alolaBuilder = {
   }),
   'potw-739': ensurePkmnBuilder({
     species: 'Crabrawler', type1: 'Fighting', 
-    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 7,
+    tiers: ['Tiny Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 7,
     eggBase: 'potw-739', eggGroup: ['Water 3'], eggCycles: 20,
     levelAt: 1, levelTo: 'potw-740',
     pokedex: `While guarding its weak points with its pincers, it looks for an opening and unleashes punches. When it loses, it foams at the mouth and faints.`,
@@ -827,7 +854,7 @@ export const alolaBuilder = {
   }),
   'potw-740': ensurePkmnBuilder({
     species: 'Crabominable', type1: 'Fighting', type2: 'Ice', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', release: 'greatball', weight: 180,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'greatball', weight: 180,
     eggBase: 'potw-739', eggGroup: ['Water 3'], eggCycles: 20,
     pokedex: `It aimed for the top but got lost and ended up on a snowy mountain. Being forced to endure the cold, this Pokémon evolved and grew fur.`,
     hp: 97, attack: 132, defense: 77, spAttack: 62, spDefense: 67, speed: 43,
@@ -977,7 +1004,7 @@ export const alolaBuilder = {
   }),
   'potw-744': ensurePkmnBuilder({
     species: 'Rockruff', type1: 'Rock', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'FALSE', weight: 9.2,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', weight: 9.2,
     eggBase: 'potw-744', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 25, levelTo: 'potw-745', // TODO: Form changes
     pokedex: `It's considered to be a good Pokémon for beginners because of its friendliness, but its disposition grows rougher as it grows up.`,
@@ -996,7 +1023,7 @@ export const alolaBuilder = {
   }),
   'potw-745': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 25,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 25,
     syncableForms: ['midday', 'midnight', 'dusk'], needForm: true,
     eggBase: 'potw-744', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Its quick movements confuse its enemies. Well equipped with claws and fangs, it also uses the sharp rocks in its mane as weapons.`,
@@ -1017,7 +1044,7 @@ export const alolaBuilder = {
   }),
   'potw-745-midday': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 25,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 25,
     eggBase: 'potw-744', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Its quick movements confuse its enemies. Well equipped with claws and fangs, it also uses the sharp rocks in its mane as weapons.`,
     hp: 75, attack: 115, defense: 65, spAttack: 55, spDefense: 65, speed: 112,
@@ -1037,7 +1064,7 @@ export const alolaBuilder = {
   }),
   'potw-745-midnight': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 25,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 25,
     eggBase: 'potw-744', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Its quick movements confuse its enemies. Well equipped with claws and fangs, it also uses the sharp rocks in its mane as weapons.`,
     hp: 75, attack: 115, defense: 75, spAttack: 55, spDefense: 75, speed: 82,
@@ -1057,7 +1084,7 @@ export const alolaBuilder = {
   }),
   'potw-745-dusk': ensurePkmnBuilder({
     species: 'Lycanroc', type1: 'Rock', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 25,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 25,
     eggBase: 'potw-744', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Its quick movements confuse its enemies. Well equipped with claws and fangs, it also uses the sharp rocks in its mane as weapons.`,
     hp: 75, attack: 117, defense: 65, spAttack: 55, spDefense: 65, speed: 110,
@@ -1264,7 +1291,7 @@ export const alolaBuilder = {
   }),
   'potw-755': ensurePkmnBuilder({
     species: 'Morelull', type1: 'Grass', type2: 'Fairy', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 1.5,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 1.5,
     eggBase: 'potw-755', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 24, levelTo: 'potw-756',
     pokedex: `It scatters spores that flicker and glow. Anyone seeing these lights falls into a deep slumber.`,
@@ -1284,7 +1311,7 @@ export const alolaBuilder = {
   }),
   'potw-756': ensurePkmnBuilder({
     species: 'Shiinotic', type1: 'Grass', type2: 'Fairy', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 11.5,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 11.5,
     eggBase: 'potw-755', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `Forests where Shiinotic live are treacherous to enter at night. People confused by its strange lights can never find their way home again.`,
     hp: 60, attack: 45, defense: 80, spAttack: 90, spDefense: 100, speed: 30,
@@ -1304,7 +1331,7 @@ export const alolaBuilder = {
   'potw-757': ensurePkmnBuilder({
     species: 'Salandit', type1: 'Poison', type2: 'Fire',
     gender: ['male', 'male', 'male', 'male', 'male', 'female'],
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 4.8,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 4.8,
     eggBase: 'potw-757', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `It burns its bodily fluids to create a poisonous gas. When its enemies become disoriented from inhaling the gas, it attacks them.`,
     hp: 48, attack: 44, defense: 40, spAttack: 71, spDefense: 40, speed: 77,
@@ -1321,7 +1348,7 @@ export const alolaBuilder = {
   }),
   'potw-757-female': ensurePkmnBuilder({
     species: 'Salandit', type1: 'Poison', type2: 'Fire',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 4.8,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 4.8,
     eggBase: 'potw-757', eggGroup: ['Monster'], eggCycles: 20,
     levelAt: 33, levelTo: 'potw-758',
     pokedex: `It burns its bodily fluids to create a poisonous gas. When its enemies become disoriented from inhaling the gas, it attacks them.`,
@@ -1339,7 +1366,7 @@ export const alolaBuilder = {
   }),
   'potw-758': ensurePkmnBuilder({
     species: 'Salazzle', type1: 'Poison', type2: 'Fire', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 22.2,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 22.2,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-757', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `For some reason, only females have been found. It creates a reverse harem of male Salandit that it lives with.`,
@@ -1511,7 +1538,7 @@ export const alolaBuilder = {
   }),
   'potw-767': ensurePkmnBuilder({
     species: 'Wimpod', type1: 'Bug', type2: 'Water', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 12,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 12,
     eggBase: 'potw-767', eggGroup: ['Bug'], eggCycles: 20,
     levelAt: 30, levelTo: 'potw-768',
     pokedex: `This Pokémon is a coward. As it desperately dashes off, the flailing of its many legs leaves a sparkling clean path in its wake.`,
@@ -1521,11 +1548,14 @@ export const alolaBuilder = {
       'Snore', 'Facade', 'Surf', 'Waterfall', 'Protect', 
       'Swagger', 'Hail', 'Rain Dance', 'Attract', 'Substitute', 
       'Wide Guard', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Metal Claw', 'Sand Attack'],
+    ],
   }),
   'potw-768': ensurePkmnBuilder({
     species: 'Golisopod', type1: 'Bug', type2: 'Water', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 108,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 108,
     eggBase: 'potw-767', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `With a flashing slash of its giant sharp claws, it cleaves seawater&#8212;or even air&#8212;right in two.`,
     hp: 75, attack: 125, defense: 140, spAttack: 60, spDefense: 90, speed: 40,
@@ -1538,11 +1568,14 @@ export const alolaBuilder = {
       'Bulk Up', 'Swords Dance', 'Iron Defense', 'Hail', 'Rain Dance', 
       'Endeavor', 'Attract', 'Knock Off', 'Substitute', 'Wide Guard', 
       'Confide', 'Taunt', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Liquidation', 'Metal Claw', 'Swords Dance']
+    ],
   }),
   'potw-769': ensurePkmnBuilder({
     species: 'Sandygast', type1: 'Ghost', type2: 'Ground', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'FALSE', weight: 70,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', weight: 70,
     eggBase: 'potw-769', eggGroup: ['Amorphous'], eggCycles: 15,
     levelAt: 42, levelTo: 'potw-770',
     pokedex: `Born from a sand mound playfully built by a child, this Pokémon embodies the grudges of the departed.`,
@@ -1554,11 +1587,15 @@ export const alolaBuilder = {
       'Ancient Power', 'Sand Tomb', 'Protect', 'Swagger', 'Hypnosis', 
       'Iron Defense', 'Amnesia', 'Sandstorm', 'Rock Polish', 'Attract', 
       'Substitute', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Absorb', 'Sandstorm'],
+      // ['Shore Up'],
+    ],
   }),
   'potw-770': ensurePkmnBuilder({
     species: 'Palossand', type1: 'Ghost', type2: 'Ground', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 250,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 250,
     eggBase: 'potw-769', eggGroup: ['Amorphous'], eggCycles: 15,
     pokedex: `Possessed people controlled by this Pokémon transformed its sand mound into a castle. As it evolved, its power to curse grew ever stronger.`,
     hp: 85, attack: 75, defense: 110, spAttack: 100, spDefense: 75, speed: 35,
@@ -1569,11 +1606,15 @@ export const alolaBuilder = {
       'Giga Impact', 'Ancient Power', 'Sand Tomb', 'Protect', 'Swagger', 
       'Hypnosis', 'Iron Defense', 'Amnesia', 'Sandstorm', 'Embargo', 
       'Rock Polish', 'Attract', 'Substitute', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Giga Drain', 'Sandstorm'],
+      // ['Shore Up'],
+    ],
   }),
   'potw-771': ensurePkmnBuilder({
     species: 'Pyukumuku', type1: 'Water', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 1.2,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 1.2,
     eggBase: 'potw-771', eggGroup: ['Water 1'], eggCycles: 15,
     pokedex: `It lives in shallow seas, such as areas near a beach. It can eject its internal organs, which it uses to engulf its prey or battle enemies.`,
     hp: 55, attack: 60, defense: 130, spAttack: 30, spDefense: 130, speed: 5,
@@ -1591,7 +1632,7 @@ export const alolaBuilder = {
   }),
   'potw-772': ensurePkmnBuilder({
     species: 'Type: Null', type1: 'Normal', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 120.5, eggCycles: -1, release: 'ultraball',
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 120.5, eggCycles: -1, release: 'ultraball',
     evolveTo: ['potw-773'],
     pokedex: `The heavy control mask it wears suppresses its intrinsic capabilities. This Pokémon has some hidden special power.`,
     hp: 95, attack: 95, defense: 95, spAttack: 95, spDefense: 95, speed: 59,
@@ -1609,7 +1650,7 @@ export const alolaBuilder = {
   }),
   'potw-773': ensurePkmnBuilder({
     species: 'Silvally', type1: 'Normal', // Types get modified in battle with 'X Memory'
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 100.5, eggCycles: -1, release: 'ultraball',
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 100.5, eggCycles: -1, release: 'ultraball',
     pokedex: `Its trust in its partner is what awakens it. This Pokémon is capable of changing its type, a flexibility that is well displayed in battle.`,
     hp: 95, attack: 95, defense: 95, spAttack: 95, spDefense: 95, speed: 95,
     move: ['Multi-Attack'],
@@ -1628,7 +1669,7 @@ export const alolaBuilder = {
   }),
   'potw-774': ensurePkmnBuilder({
     species: 'Minior', type1: 'Rock', type2: 'Flying',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 40,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 40,
     needForm: true,
     syncableForms: ['blue_core', 'green_core', 'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core', 'blue_meteor', 'green_meteor', 'indigo_meteor', 'orange_meteor', 'red_meteor', 'violet_meteor', 'yellow_meteor'],
     eggBase: 'potw-774', eggGroup: ['Mineral'], eggCycles: 25,
@@ -1643,7 +1684,10 @@ export const alolaBuilder = {
       'Confuse Ray', 'Calm Mind', 'Sandstorm', 'Reflect', 'Light Screen', 
       'Safeguard', 'Rock Polish', 'Endeavor', 'Attract', 'Substitute', 
       'Shell Smash', 'Autotomize', 'Telekinesis', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Iron Head', 'Stealth Rock'],
+    ],
   }),
   'potw-775': ensurePkmnBuilder({
     species: 'Komala', type1: 'Normal', 
@@ -1665,7 +1709,7 @@ export const alolaBuilder = {
   }),
   'potw-776': ensurePkmnBuilder({
     species: 'Turtonator', type1: 'Fire', type2: 'Dragon', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 212,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 212,
     eggBase: 'potw-776', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `The shell on its back is chemically unstable and explodes violently if struck. The hole in its stomach is its weak point.`,
     hp: 60, attack: 78, defense: 135, spAttack: 91, spDefense: 85, speed: 36,
@@ -1679,7 +1723,9 @@ export const alolaBuilder = {
       'Endeavor', 'Attract', 'Substitute', 'Wide Guard', 'Shell Smash', 
       'Work Up', 'Endure', 'Confide', 'Taunt', 
     ],
-    // novelMoves: [[], ['Shell Trap'],]
+    novelMoves: [[],
+      ['Overheat', 'Body Slam', 'Shell Trap'],
+    ]
   }),
   'potw-777': ensurePkmnBuilder({
     species: 'Togedemaru', type1: 'Electric', type2: 'Steel', 
@@ -1704,7 +1750,7 @@ export const alolaBuilder = {
   }),
   'potw-778': ensurePkmnBuilder({
     species: 'Mimikyu', type1: 'Ghost', type2: 'Fairy', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 0.7,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 0.7,
     eggBase: 'potw-778', eggGroup: ['Amorphous'], eggCycles: 20,
     syncableForms: ['totem'], needForm: false,
     pokedex: `Its actual appearance is unknown. A scholar who saw what was under its rag was overwhelmed by terror and died from the shock.`,
@@ -1718,11 +1764,14 @@ export const alolaBuilder = {
       'Safeguard', 'Embargo', 'Charm', 'Trick Room', 'Attract', 
       'Substitute', 'Hone Claws', 'Magic Room', 'Work Up', 'Telekinesis', 
       'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Wood Hammer', 'Charm'],
+    ],
   }),
   'potw-779': ensurePkmnBuilder({
     species: 'Bruxish', type1: 'Water', type2: 'Psychic', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'FALSE', weight: 19,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', weight: 19,
     eggBase: 'potw-779', eggGroup: ['Water 2'], eggCycles: 15,
     pokedex: `When it unleashes its psychic power from the protuberance on its head, the grating sound of grinding teeth echoes through the area.`,
     hp: 68, attack: 105, defense: 70, spAttack: 70, spDefense: 70, speed: 92,
@@ -1742,7 +1791,7 @@ export const alolaBuilder = {
   }),
   'potw-780': ensurePkmnBuilder({
     species: 'Drampa', type1: 'Normal', type2: 'Dragon', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 185,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 185,
     eggBase: 'potw-780', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `It has a compassionate personality, but if it is angered, it completely destroys its surroundings with its intense breath.`,
     hp: 78, attack: 60, defense: 85, spAttack: 135, spDefense: 91, speed: 36,
@@ -1764,7 +1813,7 @@ export const alolaBuilder = {
   }),
   'potw-781': ensurePkmnBuilder({
     species: 'Dhelmise', type1: 'Ghost', type2: 'Grass', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 210,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 210,
     eggBase: 'potw-781', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `Swinging its massive anchor, it can KO Wailord in a single blow. What appears to be green seaweed is actually its body.`,
     hp: 70, attack: 131, defense: 100, spAttack: 86, spDefense: 90, speed: 40,
@@ -1777,11 +1826,14 @@ export const alolaBuilder = {
       'Iron Defense', 'Metal Sound', 'Sunny Day', 'Rain Dance', 'Embargo', 
       'Switcheroo', 'Attract', 'Knock Off', 'Substitute', 'Telekinesis', 
       'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Anchor Shot', 'Switcheroo'],
+    ],
   }),
   'potw-782': ensurePkmnBuilder({
     species: 'Jangmo-o', type1: 'Dragon', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', weight: 29.7,
+    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', weight: 29.7,
     eggBase: 'potw-782', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 35, levelTo: 'potw-783',
     pokedex: `It expresses its feelings by smacking its scales. Metallic sounds echo through the tall mountains where Jangmo-o lives.`,
@@ -1801,7 +1853,7 @@ export const alolaBuilder = {
   }),
   'potw-783': ensurePkmnBuilder({
     species: 'Hakamo-o', type1: 'Dragon', type2: 'Fighting', 
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'greatball', weight: 47,
+    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 47,
     eggBase: 'potw-782', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 45, levelTo: 'potw-784',
     pokedex: `It leaps at its prey with a courageous shout. Its scaly punches tear its opponents to shreds.`,
@@ -1821,7 +1873,7 @@ export const alolaBuilder = {
   }),
   'potw-784': ensurePkmnBuilder({
     species: 'Kommo-o', type1: 'Dragon', type2: 'Fighting', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'FALSE', release: 'ultraball', weight: 78.2,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'SYNCABLE', release: 'ultraball', weight: 78.2,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-782', eggGroup: ['Dragon'], eggCycles: 20,
     pokedex: `When it spots enemies, it threatens them by jingling the scales on its tail. Weak opponents will crack and flee in panic.`,
