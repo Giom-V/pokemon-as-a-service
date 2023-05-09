@@ -1468,7 +1468,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         `Tier ${tier} does not seem to exist`)
   }
 
-  const SLICE = BATTLE_TIERS[tier].rules.slots
+  const SLICE = BATTLE_TIERS[tier].rules.partySize
 
   if (species.length < SLICE) {
     throw new functions.https.HttpsError('not-found',
