@@ -1135,9 +1135,17 @@ const ITEMS_OTHER = {
     description: 'A small kit including scissors and a beauty manual.',
     buy: 0, sell: 5, functional: true,
   },
-  blackaugurite: Placeholder({label: 'Black Augurite'}),
+  blackaugurite: {
+    label: 'Black Augurite', category: 'items',
+    description: 'A dark-colored mineral that a certain Pokémon finds very enticing.',
+    buy: 0, sell: 12, functional: true,
+  },
   linkingcord: Placeholder({label: 'Linking Cord'}),
-  peatblock: Placeholder({label: 'Peat Block'}),
+  peatblock: {
+    label: 'Peat Block', category: 'items',
+    description: 'A block of moss recovered at the bottom of a swamp. It seems to be glowing slightly. A certain Pokémon finds it very enticing when the moon is full.',
+    buy: 0, sell: 12, functional: true,
+  },
   abilitycapsule: {
     label: 'Ability Capsule', category: 'items',
     description: 'An item that brings out the ability of certain Pokémon.',
@@ -3513,9 +3521,15 @@ const ITEMS_ZCRYSTAL = {
 
 function Fossil(label: string, description = 'A fossil.'): Item {
   return {
-     
     category: 'fossil', buy: 0, sell: 15,
     label, description, direct: true,
+  }
+}
+
+function FossilGalar(label: string, description = 'A chunk of fossil.'): Item {
+  return {
+    category: 'fossil', buy: 0, sell: 7,
+    label, description, // Needs to be crafted into a real fossil.
   }
 }
 
@@ -3531,6 +3545,14 @@ export const ITEMS_FOSSILS = {
   plumefossil: Fossil('Plume Fossil', 'An old feather embedded in stone after millions of years of pressure below Unova.'),
   jawfossil: Fossil('Jaw Fossil', 'An old pair of dentures found in a Kalos archaeological site.'),
   sailfossil: Fossil('Sail Fossil', 'An ancient head plume found in a Kalos archaeological site.'),
+  birdfossil: FossilGalar('Fossilized Bird', 'The top of an ancient Pokémon who once soared the skies of Galar.'),
+  dinofossil: FossilGalar('Fossilized Dino', 'The bottom of an ancient Pokémon who once roamed the seas of Galar.'),
+  drakefossil: FossilGalar('Fossilized Drake', 'The bottom of an ancient Pokémon who roamed the lands of Galar.'),
+  fishfossil: FossilGalar('Fossilized Fish', 'The top of an ancient Pokémon who swam in the deep oceans surrounding Galar.'),
+  dzfossil: Fossil('DZ Fossil', 'Cara Liss has stuck the bird and drake fossil together. What will it become?'),
+  azfossil: Fossil('AZ Fossil', 'Cara Liss has stuck the fish and dino fossil together. What will it become?'),
+  dvfossil: Fossil('DV Fossil', 'Cara Liss has stuck the fish and drake fossil together. What will it become?'),
+  avfossil: Fossil('AV Fossil', 'Cara Liss has stuck the bird and dino fossil together. What will it become?'),
 }
 
 export const ITEMS = {

@@ -599,6 +599,74 @@ export const Recipes = {
       }]
     }
   }),
+  dzfossil: assert<Recipe>({
+    category: 'crafting',
+    input: {
+      drakefossil: 1,
+      birdfossil: 1,
+    },
+    output: 'dzfossil',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Obtain the SWSH Catching Charm'
+      }, {
+        completed: requireItem('explorerkit'),
+        msg: 'Obtain the Explorer Kit',
+      }]
+    }
+  }),
+  dvfossil: assert<Recipe>({
+    category: 'crafting',
+    input: {
+      drakefossil: 1,
+      fishfossil: 1,
+    },
+    output: 'dvfossil',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Obtain the SWSH Catching Charm'
+      }, {
+        completed: requireItem('explorerkit'),
+        msg: 'Obtain the Explorer Kit',
+      }]
+    }
+  }),
+  azfossil: assert<Recipe>({
+    category: 'crafting',
+    input: {
+      dinofossil: 1,
+      birdfossil: 1,
+    },
+    output: 'azfossil',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Obtain the SWSH Catching Charm'
+      }, {
+        completed: requireItem('explorerkit'),
+        msg: 'Obtain the Explorer Kit',
+      }]
+    }
+  }),
+  avfossil: assert<Recipe>({
+    category: 'crafting',
+    input: {
+      dinofossil: 1,
+      fishfossil: 1,
+    },
+    output: 'avfossil',
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Obtain the SWSH Catching Charm'
+      }, {
+        completed: requireItem('explorerkit'),
+        msg: 'Obtain the Explorer Kit',
+      }]
+    }
+  }),
   'tm-000': craftTm('tm-Hyper Beam', [['tmm_dratini', 8], ['tmm_goomy', 5], ['tmm_tauros', 3]]),
   'tm-001': craftTm('tm-Solar Beam', [['tmm_bounsweet', 5], ['tmm_tropius', 3], ['tmm_foongus', 3]]),
   'tm-002': craftTm('tm-Ice Punch', [['tmm_meditite', 3], ['tmm_cubchoo', 3]]),

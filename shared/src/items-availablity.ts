@@ -1,5 +1,5 @@
 import { Badge } from "./badge3";
-import { isDusk, Location, timeOfDay } from "./locations-list";
+import { getMoonPhase, isDusk, Location, timeOfDay } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc, PokemonForm, PokemonId } from "./pokemon/types";
 import { ItemId } from "./items-list";
@@ -1744,10 +1744,64 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: ({quantity}) => quantity >= 400,
     consumes: () => 400,
   },
+  dynamaxcandy: {
+    filter: [P.Koffing, P.Mime_Jr],
+    pokemon: {
+      [P.Koffing]: {
+        badge: B2.Potw(P.Weezing, {form: 'galarian'}),
+      },
+      [P.Mime_Jr]: {
+        badge: B2.Potw(P.Mr_Mime, {form: 'galarian'}),
+      }
+    },
+    usable: () => false, // FIXME
+    consumes: () => true,
+  },
+  blackaugurite: {
+    filter: [P.Scyther],
+    pokemon: {
+      [P.Scyther]: {
+        badge: B2.Potw(P.Kleavor),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  peatblock: {
+    filter: [P.Ursaring],
+    pokemon: {
+      [P.Ursaring]: {
+        badge: B2.Potw(P.Ursaluna),
+      }
+    },
+    usable: () => getMoonPhase() === 'Full Moon',
+    consumes: () => true,
+  },
   jubilifemuffin: {
-    // TODO: Hisuian forms
     filter: [P.Quilava, P.Dewott, P.Petilil, P.Rufflet, P.Bergmite, P.Goomy, P.Dartrix],
-    pokemon: {},
+    pokemon: {
+      [P.Quilava]: {
+        badge: B2.Potw(P.Typhlosion, {form: 'hisuian'}),
+      },
+      [P.Dewott]: {
+        badge: B2.Potw(P.Samurott, {form: 'hisuian'})
+      },
+      [P.Petilil]: {
+        badge: B2.Potw(P.Lilligant, {form: 'hisuian'})
+      },
+      [P.Rufflet]: {
+        badge: B2.Potw(P.Braviary, {form: 'hisuian'})
+      },
+      [P.Bergmite]: {
+        badge: B2.Potw(P.Avalugg, {form: 'hisuian'})
+      },
+      [P.Goomy]: {
+        badge: B2.Potw(P.Sliggoo, {form: 'hisuian'})
+      },
+      [P.Dartrix]: {
+        badge: B2.Potw(P.Decidueye, {form: 'hisuian'})
+      }
+    },
     usable: () => false,
     consumes: () => true,
   },
@@ -2199,6 +2253,10 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
   plumefossil: getFossilUsage(P.Archen, 'plumefossil'),
   jawfossil: getFossilUsage(P.Archen, 'jawfossil'),
   sailfossil: getFossilUsage(P.Archen, 'sailfossil'),
+  dzfossil: getFossilUsage(P.Dracozolt, 'dzfossil'),
+  dvfossil: getFossilUsage(P.Dracovish, 'dvfossil'),
+  azfossil: getFossilUsage(P.Arctozolt, 'azfossil'),
+  avfossil: getFossilUsage(P.Arctovish, 'avfossil'),
   oddkeystone: {
     isValid: (user) => (user.items.wisp ?? 0) >= 108,
     exchange: (user) => {
