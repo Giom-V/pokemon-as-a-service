@@ -43,10 +43,16 @@ test('Get item sprite correct with indirection', t => {
 
 test('Check all items', t => {
   const items = Object.keys(ITEMS)
+  let pass = true
   items.forEach(item => {
     const sprite = S.item(item as ItemId)
-    t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
+    const found = fs.existsSync(`../${sprite}`)
+    if (!found) {
+      pass = false
+      t.log(`Cannot find sprite ${sprite}`)
+    }
   })
+  t.true(pass)
 })
 
 test('Verify dancing berry sprites', t => {
