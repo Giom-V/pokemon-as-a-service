@@ -237,6 +237,7 @@ interface StatusField {
   type?: Type
   rageFist?: number
   stockpile?: number
+  criticalHits?: number
 }
 
 /**
@@ -451,7 +452,7 @@ export interface ILog {
  * Creates a new, empty Log object
  */
 export class Log implements ILog {
-  isDebug = false
+  isDebug = true
   msg: string[] = []
 
   add(text?: string) {

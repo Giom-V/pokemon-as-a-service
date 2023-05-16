@@ -587,8 +587,10 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             const publicDoc = await db.collection('raids').doc('_public').get()
             const {list} = publicDoc.data() as PublicRaidsDoc
             const listIndex = list.findIndex(entry => entry.id === raidId)
-            list[listIndex].players = Object.keys(raid.players!).length
-            await publicDoc.ref.set({list})
+            if (listIndex > -1) {
+              list[listIndex].players = Object.keys(raid.players!).length ?? 1
+              await publicDoc.ref.set({list})
+            }
           }
 
           return raid.players![userId]
@@ -678,7 +680,7 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
     targetingLogic: raidBattleSettings[rating].targetingLogic,
     pctLogs: [...raidBattleSettings[rating].pctLogs],
   }
-  return execute(playerPokemon, [opponentPokemon], options, location, {fieldSize: -1, slots: -1, maxWins: 0, mega: true, zmoves: true})
+  return execute(playerPokemon, [opponentPokemon], options, location, {fieldSize: -1, partySize: -1, maxWins: 0, mega: true, zmoves: true})
 }
 
 function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>, userId: string, result: any, mult: number) {

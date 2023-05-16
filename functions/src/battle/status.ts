@@ -1112,6 +1112,13 @@ const Stockpiling = assert<Status>({
   }
 })
 
+const CriticalHits = assert<Status>({
+  name: 'CriticalHits', turnsActive: 0,
+  p: {
+    criticalHits: 0,
+  }
+})
+
 const Terastalized = assert<Status>({
   name: 'Terastalized', turnsActive: 0,
   onTargetMove: (inp) => {
@@ -1539,6 +1546,7 @@ export const ConditionMap = {
   TimesHit,
   Stockpiling,
   SaltCure,
+  CriticalHits,
 }
 
 export type StatusId = keyof typeof StatusMap;

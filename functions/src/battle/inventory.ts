@@ -222,7 +222,7 @@ export function simpleZCrystal(type: Type): Item {
         caster.move.unshift(hasValidMove)
         caster.movepool.unshift(zMovepool)
         // FIXME: We will probably turn these off in the future, but will be useful during debugging.
-        return new Log().add(`${caster.species} added ${zMovepool.name} to its moveset`)
+        return new Log().add(`${caster.species} has learned ${zMovepool.name}`)
       } else {
         const zMoveLookup = zMoveMapping[type]
         const zMovepool = {...Movepool[zMoveLookup]}
@@ -231,7 +231,8 @@ export function simpleZCrystal(type: Type): Item {
         // It'll activate if possible
         caster.move.unshift(zMoveLookup)
         caster.movepool.unshift(zMovepool)
-        return new Log().add(`From move ${hasValidMove} (BP ${Movepool[hasValidMove].power})`).add(`${caster.species} added ${zMovepool.name} to its moveset`)
+        return new Log().add(`From move ${hasValidMove}m`)
+          .add(`${caster.species} has learned ${zMovepool.name}`)
       }
     }
   }
@@ -269,7 +270,7 @@ export function complexZCrystal(zLookup: MoveId): Item {
       // It'll activate if possible
       caster.move.unshift(zLookup)
       caster.movepool.unshift(zMovepool)
-      return new Log().add(`${caster.species} added ${zMovepool.name} to its moveset`)
+      return new Log().add(`${caster.species} has learned ${zMovepool.name}`)
     }
   }
 }

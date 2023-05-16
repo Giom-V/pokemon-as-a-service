@@ -4168,7 +4168,6 @@ export const Movepool: Movepool = {
     onAfterMove: ({target, caster, move}) => {
       const condition = {...ConditionMap['Future Seen']}
       const atkStat = caster.spAttack
-      const mult = 1
       const stab = (() => {
         if (caster.type1 === 'Psychic') return 1.5
         if (caster.type2 === 'Psychic') return 1.5
@@ -4176,7 +4175,7 @@ export const Movepool: Movepool = {
       })()
       const movePower = move.power
       const defStat = target.spDefense
-      const dmg = atkStat * mult * stab * movePower * 1 / defStat * 50
+      const dmg = atkStat * stab * movePower / defStat * 50
       condition.p = {dmg}
       return APPLY_TEMP_STATUS(target, condition, `${caster.species} foresaw an attack!`)
     },

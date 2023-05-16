@@ -300,6 +300,7 @@ export function attack(params: AttackParams): Log {
   // This might be verbose
   targetList.forEach(target => {
     if (!target) return
+    
     // Reset
     move.failed = false
     move.accuracy = originalAccuracy
@@ -433,6 +434,19 @@ export function attack(params: AttackParams): Log {
       let targetMovePower = move.power
       const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
       if (move.power > 0 && crit) {
+        // Count total number of critical hits conducted throughout the match
+        if (!getCondition(caster, 'CriticalHits')) {
+          const status = {...ConditionMap['CriticalHits']}
+          status.p = { criticalHits: 1 }
+          APPLY_TEMP_STATUS(caster, status)
+        } else {
+          const status = getCondition(caster, 'CriticalHits')!
+          if (status.p === undefined) {
+            status.p = { criticalHits: 1 }
+          } else {
+            status.p.criticalHits!++
+          }
+        }
         if (many) {
           log.add(`A critical hit on ${target.species}!`)
         } else {
@@ -999,8 +1013,8 @@ export function turn(p: TurnParameters): TurnLog {
         move: action.move,
         field,
         prefix: action.label,
-        casters: players,
-        targets: opponents,
+        casters: players.filter(c => getCondition(c, 'OnField')),
+        targets: opponents.filter(c => getCondition(c, 'OnField')),
       }
       log.debug(`${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
@@ -1014,8 +1028,8 @@ export function turn(p: TurnParameters): TurnLog {
         move: action.move,
         field,
         prefix: action.label,
-        casters: opponents,
-        targets: players,
+        casters: opponents.filter(c => getCondition(c, 'OnField')),
+        targets: players.filter(c => getCondition(c, 'OnField')),
       }
       log.debug(`${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
