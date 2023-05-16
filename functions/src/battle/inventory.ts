@@ -1840,6 +1840,7 @@ export const Inventory: Inventory = {
   zmimikium: complexZCrystal("Let's Snuggle Forever"),
   zsolganium: complexZCrystal('Searing Sunraze Smash'),
   zultranecrozium: complexZCrystal('Light That Burns the Sky'),
+  // FIXME: The rest
   dynamaxcandy: {
     onBattleStart: (caster) => {
       return new Log().add('Caster consumed Dynamax Candy')
@@ -1851,6 +1852,46 @@ export const Inventory: Inventory = {
     }
   },
   maxhoney: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  blunderpolicy: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  ejectpack: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  heavydutyboots: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  roomservice: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  throatspray: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  utilityumbrella: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  rustedsword: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
+  rustedshield: {
     onBattleStart: (caster) => {
       return new Log().add('Caster consumed Max Honey')
     }

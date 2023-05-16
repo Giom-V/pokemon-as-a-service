@@ -452,7 +452,7 @@ export interface ILog {
  * Creates a new, empty Log object
  */
 export class Log implements ILog {
-  isDebug = true
+  isDebug = false
   msg: string[] = []
 
   add(text?: string) {

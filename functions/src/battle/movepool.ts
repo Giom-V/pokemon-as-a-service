@@ -4161,8 +4161,12 @@ export const Movepool: Movepool = {
     power: 1.4, accuracy: 1, criticalHit: 0,
     flavor: 'The user foresees an attack of psychic energy.',
     aoe: 'Single Opponent',
-    onBeforeMove: ({move}) => {
+    onBeforeMove: ({move, target}) => {
       move.power = 0 // Do no damage this turn
+      if (getCondition(target, 'Future Seen')) {
+        move.failed = true
+        return new Log().add("This Pokémon's future has already been seen.")
+      }
       return new Log()
     },
     onAfterMove: ({target, caster, move}) => {
@@ -4173,11 +4177,15 @@ export const Movepool: Movepool = {
         if (caster.type2 === 'Psychic') return 1.5
         return 1
       })()
-      const movePower = move.power
+      const movePower = 1.4
       const defStat = target.spDefense
       const dmg = atkStat * stab * movePower / defStat * 50
+      const log = new Log()
+      log.debug(`Future sight DMG calculated as ${dmg}`)
+      log.debug(`${dmg} = (${atkStat} * ${stab} * ${movePower} / ${defStat} * 50)`)
       condition.p = {dmg}
-      return APPLY_TEMP_STATUS(target, condition, `${caster.species} foresaw an attack!`)
+      log.push(APPLY_TEMP_STATUS(target, condition, `${caster.species} foresaw an attack!`))
+      return log
     },
   },
   'Gear Grind': {

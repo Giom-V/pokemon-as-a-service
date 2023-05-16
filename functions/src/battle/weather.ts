@@ -2,6 +2,7 @@ import { Pokemon, Log, logDamage, Move, Field } from "./types";
 import { Type } from "../../../shared/src/pokemon/types";
 import { WeatherType } from "../../../shared/src/locations-list";
 import { Terrains } from "./terrain";
+import { getCondition } from "./movepool";
 
 const nop = () => { return new Log() }
 
@@ -41,6 +42,7 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
       const log = new Log()
       battlers.forEach(battler => {
         if (battler.heldItemKey === 'safetygoggles') return
+        if (!getCondition(battler, 'OnField')) return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice' && !battler.fainted) {
@@ -63,6 +65,7 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
       const log = new Log()
       battlers.forEach(battler => {
         if (battler.heldItemKey === 'safetygoggles') return
+        if (!getCondition(battler, 'OnField')) return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice' && !battler.fainted) {
@@ -147,6 +150,7 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
       const log = new Log()
       battlers.forEach(battler => {
         if (battler.heldItemKey === 'safetygoggles') return
+        if (!getCondition(battler, 'OnField')) return
         // Take 1/16 damage each turn
         const fraction = battler['raidBoss'] ? RAID_DMG : STD_DMG
         const isBattlerGround = battler.type1 === 'Ground' || battler.type2 === 'Ground'
