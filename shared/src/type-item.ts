@@ -209,6 +209,14 @@ export type BattleItemId =
   'dynamaxcandy' |
   'maxmushroom' |
   'maxhoney' |
+  'blunderpolicy' |
+  'ejectpack' |
+  'heavydutyboots' |
+  'roomservice' |
+  'throatspray' |
+  'utilityumbrella' |
+  'rustedsword' |
+  'rustedshield' |
   'redorb' |
   'blueorb' |
   'venusaurite' |
@@ -375,12 +383,20 @@ export type TmTrId =
   'tm-Dazzling Gleam' |
   'tm-Fly' |
   'tm-Dragon Rage' |
-  'tm-Dark Pulse' |
+  'tm-Leafage' |
+  'tm-Razor Shell' |
+  'tm-Flame Wheel' |
+  'tm-Body Press' |
+  'tm-Draining Kiss' |
+  'tm-Mud Shot' |
+  'tm-Beat Up' |
+  'tm-Twister' |
+  'tm-Payback' |
+  'tm-Icicle Spear' |
   'tm-Nature Power' |
   'tm-Secret Power' |
   'tm-Ancient Power' |
   'tm-Superpower' |
-  'tm-Weather Ball' |
   'tm-Fire Spin' |
   'tm-Sand Tomb' |
   'tm-Secret Sword' |
@@ -394,6 +410,10 @@ export type TmTrId =
   'tm-Rock Climb' |
   'tm-Waterfall' |
   'tm-Stomp' |
+  'tm-Barb Barrage' |
+  'tm-Psyshield Bash' |
+  'tm-Dark Pulse' |
+  'tm-Weather Ball' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |
