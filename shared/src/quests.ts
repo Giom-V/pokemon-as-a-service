@@ -1145,13 +1145,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 2 && // March (2)
-    legendaryDate.getUTCDate() <= 15 // March 15th
+  return legendaryDate.getUTCMonth() === 4 && // May (4)
+    legendaryDate.getUTCDate() <= 10 // May 10th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyCelebi2',
   badge: 'potw-251-shiny',
   boss: Potw(P.Celebi, {shiny: true, var: 2}),

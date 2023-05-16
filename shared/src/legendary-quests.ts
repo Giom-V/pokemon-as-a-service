@@ -545,11 +545,7 @@ export const EnigmaStone: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 151,
     msg: 'First obtain experience in raids.'
   }, {
-    completed: (r) => {
-      const badges = getAllPokemon(r as unknown as Users.Doc)
-      const legendary = badges.filter(x => get(x)?.rarity === 'LEGENDARY')
-      return legendary.length >= 30
-    },
+    completed: countForLegacy(x => get(x.toString())!.rarity === 'LEGENDARY', 30),
     msg: 'Are you able to handle legendary Pokémon?'
   }]
 }
@@ -719,10 +715,6 @@ export const ZRing: LegendaryQuest = {
 
 for (let i = 0; i < 18; i++) {
   ZRing.hints.push({
-    // completed: (r) => r.currentBadges.filter(x => {
-    //   const lookup = get(x)!
-    //   return lookup.type1 === types[i] || lookup.type2 === types[i]
-    // }).length > 40,
     completed: requireType(types[i], 40),
     msg: `Gain some experience with ${types[i]}-type Pokémon.`
   })
