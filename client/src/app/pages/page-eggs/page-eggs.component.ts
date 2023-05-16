@@ -8,6 +8,7 @@ import { Badge } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {F} from '../../../../../shared/src/server-types'
 import { EngagementService } from 'src/app/engagement.service';
+import { HttpsCallableResult } from 'firebase/functions';
 
 const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
 
@@ -31,7 +32,7 @@ export class PageEggsComponent implements OnInit, OnDestroy {
   firebaseListener: any
 
   // Hatch service
-  hatchSpecies?: PokemonId
+  hatchSpecies?: PokemonId[]
   hatchLabel: string = ''
   hatchStatus: 'before' | 'after' = 'before'
 
@@ -140,7 +141,7 @@ export class PageEggsComponent implements OnInit, OnDestroy {
       const res = await this.firebase.exec<F.Hatch.Req, F.Hatch.Res>('hatch', {key})
       const species = res.data.species
       this.hatchStatus = 'after'
-      this.hatchSpecies = Badge.fromLegacy(species).toString()
+      this.hatchSpecies = [Badge.fromLegacy(species).toString()]
       this.hatchLabel = Pkmn.get(species)!.species
       await this.firebase.refreshUser()
     } catch (e) {
@@ -150,12 +151,23 @@ export class PageEggsComponent implements OnInit, OnDestroy {
   }
 
   /** Hatches every single egg at once, but separate dialogs */
-  hatchAll() {
-    this.eggs
-      .filter(e => e.isHatching)
-      .forEach(e => {
-        this.hatch(e.species)
-      })
+  async hatchAll() {
+    const eggs = this.eggs.filter(e => e.isHatching)
+    this.dialog!.nativeElement.showModal()
+    this.hatchStatus = 'before'
+    try {
+      // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled
+      const responses = await Promise.allSettled(eggs.map(e => this.firebase.exec<F.Hatch.Req, F.Hatch.Res>('hatch', {key: e.species})))
+      const species: BadgeId[] = responses
+        .filter(r => r.status === 'fulfilled')
+        .map((r: PromiseFulfilledResult<HttpsCallableResult<F.Hatch.Res>>) => r.value.data.species)
+      this.hatchStatus = 'after'
+      this.hatchSpecies = species.map(s => Badge.fromLegacy(s).toString())
+      await this.firebase.refreshUser()
+    } catch (e) {
+      this.dialog!.nativeElement.close()
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
   close() {
