@@ -1022,7 +1022,8 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Water Pulse', 'Dragon Rage', 'Camouflage'],
       ['Scald', 'Focus Blast', 'Smokescreen'],
-      ['Gunk Shot', 'Hidden Power_Fighting', 'Venom Drench']
+      ['Gunk Shot', 'Hidden Power_Fighting', 'Venom Drench'],
+      ['Surf', 'Twister', 'Tail Whip'],
     ],
   }),
   'potw-691': ensurePkmnBuilder({
@@ -1043,7 +1044,8 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Water Pulse', 'Camouflage'],
       ['Focus Blast', 'Smokescreen'],
-      ['Gunk Shot', 'Outrage', 'Focus Blast', 'Toxic']
+      ['Gunk Shot', 'Outrage', 'Focus Blast', 'Toxic'],
+      ['Sludge Wave', 'Surf', 'Toxic Spikes'],
     ],
   }),
   'potw-692': ensurePkmnBuilder({
@@ -1065,6 +1067,7 @@ export const kalosBuilder = {
       ['Dragon Pulse', 'Charm'],
       ['Scald', 'Aura Sphere', 'Laser Focus'],
       ['Liquidation', 'Venoshock', 'Toxic'],
+      ['Surf', 'Sludge Wave', 'Heal Pulse'],
     ],
   }),
   'potw-693': ensurePkmnBuilder({
@@ -1086,6 +1089,7 @@ export const kalosBuilder = {
       ['Dark Pulse', 'Dragon Pulse', 'Heal Pulse'],
       ['Scald', 'Aura Sphere', 'Laser Focus'],
       ['Liquidation', 'Venoshock', 'Toxic'],
+      ['Muddy Water', 'Sludge Wave', 'Heal Pulse'],
     ],
   }),
   'potw-694': ensurePkmnBuilder({
@@ -1434,7 +1438,8 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Feint Attack', "Forest's Curse"],
       ['Power-Up Punch', 'Bestow'],
-      [/* Seed Bomb */ 'Poison Jab', 'Will-O-Wisp']
+      [/* Seed Bomb */ 'Poison Jab', 'Will-O-Wisp'],
+      ['Brutal Swing', 'Pain Split'],
     ],
   }),
   'potw-709': ensurePkmnBuilder({
@@ -1458,6 +1463,7 @@ export const kalosBuilder = {
       ['Horn Leech', 'Feint Attack', "Forest's Curse"],
       ['Drain Punch', 'Bestow'],
       ['Seed Bomb', 'Shadow Claw', 'Poison Jab', 'Will-O-Wisp'],
+      ['Brutal Swing', 'Pain Split'],
     ],
   }),
   'potw-710': ensurePkmnBuilder({
@@ -1682,7 +1688,7 @@ export const kalosBuilder = {
       ['Bite', 'Iron Defense'],
       ['Icicle Spear', 'Heavy Slam', 'Sharpen'],
       ['Iron Head', 'Aurora Veil'],
-      // ['Rock Slide', 'Wide Guard'],
+      ['Rock Slide', 'Wide Guard'],
     ],
   }),
   'potw-713': ensurePkmnBuilder({
@@ -1706,7 +1712,7 @@ export const kalosBuilder = {
       ['Crunch', 'Skull Bash', 'Iron Defense'],
       ['Icicle Spear', 'Heavy Slam', 'Sharpen'],
       ['Iron Head', 'Rapid Spin', 'Aurora Veil'],
-      // ['Rock Slide', 'Earthquake', 'Wide Guard'],
+      ['Rock Slide', 'Earthquake', 'Wide Guard'],
     ],
   }),
   'potw-714': ensurePkmnBuilder({
