@@ -605,11 +605,11 @@ const ITEMS_TREASURE = {
     description: 'The pollen from a yellow flower that a Pokémon loves. It smells citrusy.',
       buy: 0, sell: 0, isSouvenir: true, functional: true,
   }),
-  meltancandy: ({
+  meltancandy:{
     label: 'Meltan Candy', category: 'treasure',
     description: 'A colorful block of metal that Meltan might drop. You SHOULD NOT eat it.',
     buy: 0, sell: 0, functional: true,
-  }),
+  },
   pokeshidoll: {
     label: 'Pokéshi Doll', category: 'treasure',
     description: 'A piece of wood whittled down to resemble a Pokémon. People might be interested in buying it.',
@@ -673,6 +673,14 @@ const ITEMS_TREASURE = {
   slategiratina: Slate({
     label: 'Distortion Slate',
     description: 'An old slate from a world unlike our own'
+  }),
+  armorite: Treasure({
+    label: 'Armorite Ore',
+    description: 'Ore that comes from the northeastern region of Galar. Some collectors will pay a lot for it.'
+  }),
+  dynite: Treasure({
+    label: 'Dynite Ore',
+    description: 'Ore that comes from the southern region of Galar. Some collectors will pay a lot for it.'
   }),
 }
 
@@ -1170,6 +1178,76 @@ const ITEMS_OTHER = {
     label: 'Revival Herb', category: 'items',
     description: 'A bitter medicine that can only be uesd outside of battle. Pokémon do not like the taste.',
     buy: 0, sell: 3, functional: true,
+  },
+  sweetapple: {
+    label: 'Sweet Apple', category: 'items',
+    description: 'A sweet and nutritious fruit. When Applin nibbles on it, something unexpected happens.',
+    buy: 0, sell: 8, functional: true,
+  },
+  tartapple: {
+    label: 'Tart Apple', category: 'items',
+    description: 'A tart and mealy fruit. When Applin nibbles on it, something unexpected happens.',
+    buy: 0, sell: 8, functional: true,
+  },
+  chippedpot: {
+    label: 'Chipped Pot', category: 'items',
+    description: 'An antique pot in remarkable condition with a small chip in its side. A certain Pokémon may find it a suitable home',
+    buy: 0, sell: 24, functional: true,
+  },
+  crackedpot: {
+    label: 'Cracked Pot', category: 'items',
+    description: 'An antique pot with a sizable crack in its side. Still, a certain Pokémon may find it a suitable home',
+    buy: 0, sell: 16, functional: true,
+  },
+  sweetlove: {
+    label: 'Love Sweet', category: 'items',
+    description: 'A piece of sugary candy molded into a heart. When Milcery grabs it, things may spin out of control.',
+    buy: 0, sell: 4, functional: true,
+  },
+  sweetberry: {
+    label: 'Berry Sweet', category: 'items',
+    description: 'A piece of sugary candy molded into a blue berry. When Milcery grabs it, things may spin out of control.',
+    buy: 0, sell: 4, functional: true,
+  },
+  sweetclover: {
+    label: 'Clover Sweet', category: 'items',
+    description: 'A piece of sugary candy molded into a four-leaf clover. When Milcery grabs it, things may spin out of control.',
+    buy: 0, sell: 4, functional: true,
+  },
+  sweetflower: {
+    label: 'Flower Sweet', category: 'items',
+    description: 'A piece of sugary candy molded into a flower. When Milcery grabs it, things may spin out of control.',
+    buy: 0, sell: 4, functional: true,
+  },
+  sweetribbon: {
+    label: 'Ribbon Sweet', category: 'items',
+    description: 'A rare piece of sugary candy molded into a bow. When Milcery grabs it, things may spin out of control.',
+    buy: 0, sell: 6, functional: true,
+  },
+  sweetstar: {
+    label: 'Star Sweet', category: 'items',
+    description: 'A piece of sugary candy molded into a gold star. When Milcery grabs it, things may spin out of control.',
+    buy: 0, sell: 4, functional: true,
+  },
+  sweetstrawberry: {
+    label: 'Strawberry Sweet', category: 'items',
+    description: 'A piece of sugary candy molded into a strawberry. When Milcery grabs it, things may spin out of control.',
+    buy: 0, sell: 4, functional: true,
+  },
+  galaricatwig: {
+    label: 'Galarica Twig', category: 'items',
+    description: 'A small stick with a pretty flower at the end. They are fun to collect',
+    buy: 0, sell: 2,
+  },
+  galaricacuff: {
+    label: 'Galarica Cuff', category: 'items',
+    description: 'A bracelet made of flowers and twigs. When around the arm of a certain Pokémon, something unexpected happens.',
+    buy: 0, sell: 8, functional: true,
+  },
+  galaricawreath: {
+    label: 'Galarica Wreath', category: 'items',
+    description: 'A crown made of flowers and twigs. When on the head of a certain Pokémon, something unexpected happens.',
+    buy: 0, sell: 8, functional: true,
   },
 }
 
@@ -2074,7 +2152,7 @@ const ITEMS_BATTLE = {
   dynamaxcandy: {
     label: 'Dynamax Candy', category: 'battle',
     description: 'A sour candy. When consumed in battle, your Pokémon will instantly Dynamax.',
-    buy: 0, sell: 1, battle: true,
+    buy: 0, sell: 1, battle: true, functional: true,
   },
   maxmushroom: {
     label: 'Max Mushrooms', category: 'battle',
@@ -2085,6 +2163,46 @@ const ITEMS_BATTLE = {
     label: 'Max Honey', category: 'battle',
     description: 'A sweet and sticky liquid that some Pokémon really enjoy. When consumed in battle, that Pokémon will instantly Gigantamax.',
     buy: 0, sell: 15, battle: true,
+  },
+  blunderpolicy: {
+    label: 'Blunder Policy', category: 'battle',
+    description: 'You use a move and it misses. You can claim this insurance policy for a hefty buff.',
+    buy: 0, sell: 16, battle: true,
+  },
+  ejectpack: {
+    label: 'Eject Pack', category: 'battle',
+    description: 'You automatically are returned when your stats drop.',
+    buy: 0, sell: 16, battle: true,
+  },
+  heavydutyboots: {
+    label: 'Heavy-Duty Boots', category: 'battle',
+    description: 'Protects the wearer from entry hazards.',
+    buy: 0, sell: 16, battle: true,
+  },
+  roomservice: {
+    label: 'Room Service', category: 'battle',
+    description: 'Placeholder buff in Trick Room.',
+    buy: 0, sell: 16, battle: true,
+  },
+  throatspray: {
+    label: 'Throat Spray', category: 'battle',
+    description: 'A quick spray in the throat helps boost special attack after using a sound move.',
+    buy: 0, sell: 16, battle: true,
+  },
+  utilityumbrella: {
+    label: 'Utility Umbrella', category: 'battle',
+    description: 'Protects you from the harmful effects of weather.',
+    buy: 0, sell: 16, battle: true,
+  },
+  rustedsword: {
+    label: 'Rusted Sword', category: 'battle',
+    description: 'A sword from ancient times. It is too heavy for you to lift.',
+    buy: 0, sell: 0, battle: true,
+  },
+  rustedshield: {
+    label: 'Rusted Shield', category: 'battle',
+    description: 'A shield from ancient times. It is too heavy for you to lift.',
+    buy: 0, sell: 0, battle: true,
   },
 }
 
@@ -2366,6 +2484,36 @@ const ITEMS_TMS = {
     buy: 20, sell: 10,
   }),
   // Placeholder for Gen 8
+  [TX('tm', 'Leafage')]: genTm(81, 'Leafage', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Razor Shell')]: genTm(82, 'Razor Shell', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Flame Wheel')]: genTm(83, 'Flame Wheel', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Body Press')]: genTm(84, 'Body Press', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Draining Kiss')]: genTm(85, 'Draining Kiss', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Mud Shot')]: genTm(86, 'Mud Shot', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Beat Up')]: genTm(87, 'Beat Up', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Twister')]: genTm(88, 'Twister', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Payback')]: genTm(89, 'Payback', {
+    buy: 0, sell: 22,
+  }),
+  [TX('tm', 'Icicle Spear')]: genTm(90, 'Icicle Spear', {
+    buy: 0, sell: 22,
+  }),
   // 81 - Grass
   // 82 - Water
   // 83 - Fire
@@ -2376,25 +2524,19 @@ const ITEMS_TMS = {
   // 88 - Dragon
   // 89 - Ghost*
   // 90 - Ice*
-  [TX('tm', 'Dark Pulse')]: genTm(89, 'Dark Pulse', {
-    buy: 20, sell: 10,
-  }),
-  [TX('tm', 'Nature Power')]: genTm(90, 'Nature Power', {
+  [TX('tm', 'Nature Power')]: genTm(91, 'Nature Power', {
     buy: 20, sell: 10,
   }),
   // Gen 9 may fit in here.
-  [TX('tm', 'Secret Power')]: genTm(91, 'Secret Power', {
+  [TX('tm', 'Secret Power')]: genTm(92, 'Secret Power', {
     buy: 20, sell: 10,
   }),
-  [TX('tm', 'Ancient Power')]: genTm(92, 'Ancient Power', {
+  [TX('tm', 'Ancient Power')]: genTm(93, 'Ancient Power', {
     buy: 0, sell: 10,
     functional: true,
   }),
-  [TX('tm', 'Superpower')]: genTm(93, 'Superpower', {
+  [TX('tm', 'Superpower')]: genTm(94, 'Superpower', {
     buy: 20, sell: 10,
-  }),
-  [TX('tm', 'Weather Ball')]: genTm(94, 'Weather Ball', {
-    buy: 0, sell: 15,
   }),
   [TX('tm', 'Fire Spin')]: genTm(95, 'Fire Spin', {
     buy: 0, sell: 15,
@@ -2436,6 +2578,18 @@ const ITEMS_TMS = {
   }),
   [TX('tm', 'Stomp')]: genTm(107, 'Stomp', {
     buy: 14, sell: 7, functional: true,
+  }),
+  [TX('tm', 'Barb Barrage')]: genTm(108, 'Barb Barrage', {
+    buy: 0, sell: 16, functional: true,
+  }),
+  [TX('tm', 'Psyshield Bash')]: genTm(109, 'Psyshield Bash', {
+    buy: 0, sell: 16, functional: true,
+  }),
+  [TX('tm', 'Dark Pulse')]: genTm(110, 'Dark Pulse', {
+    buy: 20, sell: 10,
+  }),
+  [TX('tm', 'Weather Ball')]: genTm(111, 'Weather Ball', {
+    buy: 0, sell: 15,
   }),
 }
 
@@ -3063,6 +3217,26 @@ const ITEMS_KEY = {
   campinggear: assert<Item>({
     label: 'Picnic Basket', category: 'key',
     description: 'A woven basket that lets you hold picnic foods.',
+    buy: 0, sell: 0,
+  }),
+  reinsofunityglacier: assert<Item>({
+    label: 'Glacial Reins of Unity', category: 'key',
+    description: 'Reins for a mount that are crystal and cold to the touch. It binds Calyrex to Glastrier.',
+    buy: 0, sell: 0,
+  }),
+  reinsofunityspectral: assert<Item>({
+    label: 'Spectral Reins of Unity', category: 'key',
+    description: 'Reins for a mount that are a mesmerizingly dark purple. It binds Calyrex to Spectrier.',
+    buy: 0, sell: 0,
+  }),
+  carroticeroot: assert<Item>({
+    label: 'Iceroot Carrot', category: 'key',
+    description: 'A carrot that grows well in freezing climates. A certain Pokémon was known to enjoy them.',
+    buy: 0, sell: 0,
+  }),
+  carrotshaderoot: assert<Item>({
+    label: 'Shaderoot Carrot', category: 'key',
+    description: 'A carrot that grows well in the dark. A certain Pokémon was known to enjoy them.',
     buy: 0, sell: 0,
   }),
   // For integration with the page-encounter page

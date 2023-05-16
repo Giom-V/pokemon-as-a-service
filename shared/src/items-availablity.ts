@@ -1757,6 +1757,46 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => false, // FIXME
     consumes: () => true,
   },
+  sweetapple: {
+    filter: [P.Applin],
+    pokemon: {
+      [P.Applin]: {
+        badge: B2.Potw(P.Appletun),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  tartapple: {
+    filter: [P.Applin],
+    pokemon: {
+      [P.Applin]: {
+        badge: B2.Potw(P.Flapple),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  chippedpot: {
+    filter: [B2.Potw(P.Sinistea, {form: 'antique'})],
+    pokemon: {
+      [B2.Potw(P.Sinistea, {form: 'antique'})]: {
+        badge: B2.Potw(P.Polteageist, {form: 'antique'}),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  crackedpot: {
+    filter: [B2.Potw(P.Sinistea, {form: 'phony'})],
+    pokemon: {
+      [B2.Potw(P.Sinistea, {form: 'phony'})]: {
+        badge: B2.Potw(P.Polteageist, {form: 'phony'}),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
   blackaugurite: {
     filter: [P.Scyther],
     pokemon: {
@@ -1775,6 +1815,26 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       }
     },
     usable: () => getMoonPhase() === 'Full Moon',
+    consumes: () => true,
+  },
+  'tm-Barb Barrage': {
+    filter: [B2.Potw(P.Qwilfish, {form: 'hisuian'})],
+    pokemon: {
+      [B2.Potw(P.Qwilfish, {form: 'hisuian'})]: {
+        badge: B2.Potw(P.Overqwil),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'tm-Psyshield Bash': {
+    filter: [P.Stantler],
+    pokemon: {
+      [P.Stantler]: {
+        badge: B2.Potw(P.Wyrdeer),
+      }
+    },
+    usable: () => true,
     consumes: () => true,
   },
   jubilifemuffin: {
