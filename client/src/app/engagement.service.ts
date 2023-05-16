@@ -88,7 +88,7 @@ export class EngagementService {
 
   toNextGameCorner() {
     const lastGameCorner = (() => {
-      if (!this.user.lastGameCorner) {
+      if (!this.user || !this.user.lastGameCorner) {
         return '2023-05-08'
       }
       return this.user.lastGameCorner

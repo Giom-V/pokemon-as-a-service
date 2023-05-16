@@ -39,7 +39,10 @@ export interface User {
  * @deprecated Move to using pokemon map only
  */
 export function getAllPokemon(user: User, filter?: ((badge: PokemonId) => boolean)): BadgeId[] {
-  const badges = [...user.currentBadges!]
+  const badges: BadgeId[] = []
+  if ('currentBadges' in user) {
+    badges.push(...user.currentBadges!)
+  }
   if (user.pokemon) {
     let inflatedPkmn = inflate(user.pokemon)!
     if (filter) {
