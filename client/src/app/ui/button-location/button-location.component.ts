@@ -238,7 +238,9 @@ export class ButtonLocationComponent implements OnInit {
 
   show() {
     this.dialog!.nativeElement.showModal()
-    this.earth!.load()
+    if (this.earth) {
+      this.earth!.load()
+    }
   }
 
   close() {

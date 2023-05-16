@@ -270,6 +270,8 @@
     </span>
   </p>
 
+  <voyages-meter [score]="score" [vid]="voyageDoc?.vid"></voyages-meter>
+
   <br>
   <table>
     <tr *ngFor="let item of playerArray">
@@ -423,7 +425,7 @@
 </mat-card>
 
 <dialog #create>
-  <h2>Create a voyage</h2>
+  <h1 class="centered">Create a voyage</h1>
   <strong>{{selectedVoyage?.label}}</strong>
   <br>
   <small>{{selectedVoyage?.description}}</small>

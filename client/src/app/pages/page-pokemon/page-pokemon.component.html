@@ -29,7 +29,7 @@
   <button mat-button *ngIf="selectMultiple && selection.length" (click)="tag()">
     Assign Tag
   </button>
-  <br>
+  <br><br>
   <pokemon-picker #picker id="pokemon" *ngIf="!viewMap" [multiple]="selectMultiple">
   </pokemon-picker>
   <div id="pokemon-dedupe" *ngIf="viewMap">

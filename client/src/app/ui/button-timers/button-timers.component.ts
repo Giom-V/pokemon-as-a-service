@@ -92,7 +92,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
 
   toNextGameCorner() {
     const lastGameCorner = (() => {
-      if (!this.user.lastGameCorner) {
+      if (!this.user || !this.user.lastGameCorner) {
         return '2023-05-08'
       }
       return this.user.lastGameCorner
@@ -116,7 +116,7 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
       this.notifications.gamecorner = false
     }
 
-    return gcMin
+    return Math.max(gcMin, 0)
   }
 
   show() {

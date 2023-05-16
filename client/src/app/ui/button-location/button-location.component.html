@@ -10,7 +10,7 @@
     <small>{{user?.location}} &mdash; {{current?.timezone}}</small>
   </div>
 
-  <mat-tab-group *ngIf="hasTownMap && hasGoggles">
+  <mat-tab-group *ngIf="hasTownMap || hasGoggles">
     <mat-tab label="PokéEarth" *ngIf="hasTownMap">
       <widget-pokearth #earth *ngIf="hasTownMap"></widget-pokearth>
     </mat-tab>
@@ -107,13 +107,6 @@
     You see {{current.meteor}} shards.
   </i>
   <br>
-  <div *ngIf="hasGoggles && !hasTownMap">
-    <button mat-button (click)="openMap()">
-      <sprite-item item="gogoggles"></sprite-item>
-      Check Goggles
-    </button>
-    <br>
-  </div>
 
   <select *ngIf="!pickFlag" [(ngModel)]="nextLocation" (change)="travel()">
     <option *ngFor="let item of allLocations" [value]="item.id">

@@ -441,7 +441,7 @@
     <br>
   <pokemon-datalist filter="evolved" #voter></pokemon-datalist>
   <button mat-button raised (click)="raidVote()" [disabled]="exec.raidVote">Cast Vote</button>
-  <button mat-button raised (click)="closeBosses()">
+  <button mat-button secondary raised (click)="closeBosses()">
     Close
   </button>
 </dialog>
@@ -516,8 +516,8 @@
     Make this raid public? Once this is done, any player will be able to
     find this raid ID. You cannot take it back.
   </p>
-  <button mat-button (click)="raidPublishCancel()">Close</button>
   <button mat-button (click)="raidPublishConfirm()" [disabled]="exec.raidPublishConfirm">Make Public</button>
+  <button mat-button secondary (click)="raidPublishCancel()">Close</button>
 </dialog>
 
 <dialog #wish>
@@ -528,8 +528,8 @@
     This wil mark all players as unready and they may not be aware of this
     change.
   </p>
-  <button mat-button (click)="raidWishCancel()">Close</button>
   <button mat-button (click)="raidWishConfirm()" [disabled]="exec.raidWishConfirm">Cast Wishing Piece</button>
+  <button mat-button secondary (click)="raidWishCancel()">Close</button>
 </dialog>
 
 <dialog #wishselect>
@@ -548,15 +548,15 @@
     {{r.id}},
   </small> -->
   <br>
-  <button mat-button (click)="raidWishCancel()">Close</button>
   <button mat-button (click)="raidWishConfirm()" [disabled]="exec.raidWishConfirm">Cast Wishing Piece</button>
+  <button mat-button secondary (click)="raidWishCancel()">Close</button>
 </dialog>
 
 <dialog #start>
-  <h1>Begin Raid?</h1>
+  <h1 class="centered">Begin Raid?</h1>
   <p>
     {{raidPlayers}} / {{raidMax}} players have joined.
   </p>
-  <button mat-button (click)="raidStartCancel()">Cancel</button>
   <button mat-button (click)="raidStartConfirm()">Start</button>
+  <button mat-button secondary (click)="raidStartCancel()">Cancel</button>
 </dialog>
