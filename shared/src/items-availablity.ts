@@ -1478,6 +1478,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Thundurus, {form: 'therian'}),
       B2.Potw(P.Landorus, {form: 'incarnate'}),
       B2.Potw(P.Landorus, {form: 'therian'}),
+      B2.Potw(P.Enamorus),
+      B2.Potw(P.Enamorus, {form: 'incarnate'}),
+      B2.Potw(P.Enamorus, {form: 'therian'}),
     ],
     pokemon: {
       [B2.Potw(P.Thundurus)]: {
@@ -1514,6 +1517,18 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Landorus, {form: 'therian'})]: {
         badge: B2.Potw(P.Landorus, {form: 'incarnate'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Enamorus)]: {
+        badge: B2.Potw(P.Enamorus, {form: 'therian'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Enamorus, {form: 'incarnate'})]: {
+        badge: B2.Potw(P.Enamorus, {form: 'therian'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Enamorus, {form: 'therian'})]: {
+        badge: B2.Potw(P.Enamorus, {form: 'incarnate'}),
         changeForm: true,
       },
     },
