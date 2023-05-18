@@ -6,10 +6,14 @@
  *    node voyager.js buckets <primary-type> <secondary-type> <secondary-type> <score-stat>
  *    node voyager.js buckets-all # Computes buckets for every voyage in file
  *    node voyager.js novelty-check # Counts number of Pokemon appearances to minimize duplicates
+ *    node voyager.js count-types # Counts types used in voyages for balance
+ *    node voyager.js unused-pokemon # Lists base Pokemon who are not in any voyage
+ *    node voyager.js unused-bosses # Lists cool Pokemon who are not in any voyage boss list
  */
 
 import * as voyages from '../shared/src/voyages'
 import * as pokemon from '../shared/src/pokemon'
+import {types} from '../shared/src/pokemon/types'
 
 const {Voyages} = voyages
 
@@ -165,7 +169,22 @@ if (cmd === 'encounters') {
       console.log(`${key} ${value.species} - ${value.type1}/${value.type2}`)
     }
   }
-  // TODO: unused-bosses
+} else if (cmd === 'count-types') {
+  const mapPrimary: Record<string, number> = {}
+  const mapSecondary: Record<string, number> = {}
+  for (const t of types) {
+    mapPrimary[t] = 0
+    mapSecondary[t] = 0
+  }
+  for (const voyage of Object.values(Voyages)) {
+    const {typePrimary, typeSecondary} = voyage
+    mapPrimary[typePrimary]++
+    typeSecondary.forEach(type => {
+      mapSecondary[type]++
+    })
+  }
+  console.log('Primary', mapPrimary)
+  console.log('Secondary', mapSecondary)
 } else {
   console.log('Unknown command')
 }

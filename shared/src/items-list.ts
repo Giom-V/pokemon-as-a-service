@@ -1249,6 +1249,16 @@ const ITEMS_OTHER = {
     description: 'A crown made of flowers and twigs. When on the head of a certain Pokémon, something unexpected happens.',
     buy: 0, sell: 8, functional: true,
   },
+  scrollofdarkness: {
+    label: 'Scroll of Darkness', category: 'items',
+    description: 'A scroll written in a foreign script about the path of darkness. A certain Pokémon will enjoy reading it.',
+    buy: 0, sell: 25, functional: true,
+  },
+  scrollofwaters: {
+    label: 'Scroll of Waters', category: 'items',
+    description: 'A scroll written in a foreign script about the path of the sea. A certain Pokémon will enjoy reading it.',
+    buy: 0, sell: 25, functional: true,
+  },
 }
 
 const BERRY_SIMPLE = (label, description, battle = true): Berry => {
@@ -1846,6 +1856,12 @@ const ITEMS_BATTLE = {
   stoneplate: HELD_TYPE_ITEM('Stone Plate', 'Rock', 0),
   toxicplate: HELD_TYPE_ITEM('Toxic Plate', 'Poison', 0),
   zapplate: HELD_TYPE_ITEM('Zap Plate', 'Electric', 0),
+  legendplate: {
+    label: 'Legend Plate', category: 'battle',
+    description: 'A plate that radiates energy. When held by Arceus, it is able to attain its true potential.',
+    buy: 0, sell: 30,
+    battle: true,
+  },
   // Gen 5
   airballoon: {
     label: 'Air Balloon', category: 'battle',

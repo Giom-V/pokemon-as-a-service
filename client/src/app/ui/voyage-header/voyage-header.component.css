@@ -37,6 +37,50 @@ div.typebg {
   border: solid 1px var(--app-text-color);
 }
 
+.GRAND_UNDERGROUND {
+  --background-floor: url('/images/sprites/icons/voyage-grandunderground-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-grandunderground-wall.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-grandunderground-ceil.svg');
+}
+
+div.binoculars {
+  border: none;
+  border-radius: 0px;
+  text-align: center;
+}
+
+div.binoculars::before {
+  content: "";
+  filter: opacity(0.25);
+  /* top: 0; */
+  left: 17px;
+  width: calc(100% - 34px);
+  position: absolute;  
+}
+
+div.binoculars.floor::before {
+  background-image: var(--background-floor);
+  background-size: cover;
+  bottom: -1px;
+  height: 103px;
+}
+
+div.binoculars.wall::before {
+  background-image: var(--background-wall);
+  background-size: contain;
+  background-repeat-x: repeat;
+  bottom: 103px;
+  height: 66px;
+}
+
+div.binoculars.ceil::before {
+  background-image: var(--background-ceil);
+  background-size: contain;
+  background-repeat-x: repeat;
+  bottom: 169px;
+  height: 66px;
+}
+
 @media (prefers-reduced-motion) {
   sprite-item.animate {
     animation: none;

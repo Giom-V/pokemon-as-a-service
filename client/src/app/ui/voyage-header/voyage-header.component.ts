@@ -1,8 +1,9 @@
 import { Component, Input, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
-import { Voyage } from '../../../../../shared/src/voyages';
+import { Voyage, VoyageId } from '../../../../../shared/src/voyages';
 import { Badge } from '../../../../../shared/src/badge3';
 import { PokemonId, Type } from '../../../../../shared/src/pokemon/types';
 import randomItem from '../../../../../shared/src/random-item';
+import { ItemId } from '../../../../../shared/src/items-list';
 
 const binocularAnimations = [
   'hop1', 'hop2', 'hop3',
@@ -22,12 +23,27 @@ interface BinocularPokemon {
 })
 export class VoyageHeaderComponent implements AfterViewInit {
   @Input('voyage') voyage?: Voyage
+  @Input('vid') vid?: VoyageId
   @ViewChild('expect') expect?: ElementRef
   pkmnRegular: [PokemonId, string][]
   pkmnWeather: [PokemonId, string][]
+  pkmnBoss: PokemonId[] = []
+  itemsCommon: ItemId[] = []
+  itemsRare: ItemId[] = []
 
   ngAfterViewInit() {
+    if (this.voyage) {
+      this.load()
+    } else {
+      setTimeout(() => {
+        this.ngAfterViewInit()
+      }, 50)
+    }
+  }
+
+  load() {
     const regularMap: Partial<Record<PokemonId, string>> = {}
+
     this.voyage.pokemon.forEach(arr => {
       arr.forEach(p => {
         regularMap[Badge.fromLegacy(p).toString()] = randomItem(binocularAnimations)
@@ -43,6 +59,9 @@ export class VoyageHeaderComponent implements AfterViewInit {
 
     this.pkmnRegular = Object.entries(regularMap) as [PokemonId, string][]
     this.pkmnWeather = Object.entries(weatherMap) as [PokemonId, string][]
+    this.pkmnBoss = this.voyageListPkmn3 as PokemonId[]
+    this.itemsCommon = this.voyageListItems as ItemId[]
+    this.itemsRare = this.voyageListItems2 as ItemId[]
   }
 
   get voyageListPkmn3() {

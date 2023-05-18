@@ -62,7 +62,7 @@
   There is no voyage at this ID.
 </mat-card>
 
-<voyage-header *ngIf="inVoyage && !voyageBadId" [voyage]="voyage">
+<voyage-header *ngIf="inVoyage && !voyageBadId" [voyage]="voyage" [vid]="voyageDoc?.vid">
 </voyage-header>
 
 <!-- Creation phase -->
