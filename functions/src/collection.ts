@@ -633,20 +633,20 @@ export const swarm_vote = functions.https.onCall(async (data: F.SwarmVote.Req, c
   const ref = db.collection('test').doc(position)
   return await db.runTransaction(async t => {
     const swarmCurrentDoc = await t.get<Swarm.Doc>(ref)
-    const swarmCurrent = (() => {
+    const swarmCurrent: Swarm.Doc = (() => {
       const data = swarmCurrentDoc.data()
       if (data === undefined) {
         return {
-          users: [],
-          votes: {}
+          users: {},
+          votes: {},
         }
       }
       return data
     })()
     // Layout has region-votes and region-voters.
-    if (swarmCurrent.users.includes(uid)) {
+    if (uid in swarmCurrent.users) {
       throw new functions.https.HttpsError('already-exists',
-        'You already voted this cycle.')
+        `You already voted this cycle. Your vote was for ${swarmCurrent.users[uid]}.`)
     }
     const datastore = Pkmn.get(species)
     if (datastore === undefined) {
@@ -666,16 +666,11 @@ export const swarm_vote = functions.https.onCall(async (data: F.SwarmVote.Req, c
         `${species} is much too great.`)
     }
 
-    if (species in swarmCurrent.votes) {
-      swarmCurrent.votes[species]!++
-    } else {
-      swarmCurrent.votes[species] = 1
-    }
-
-    swarmCurrent.users.push(uid)
-
     if (swarmCurrentDoc.exists) {
-      await t.update<Swarm.Doc>(ref, swarmCurrent)
+      await t.update<Swarm.Doc>(ref, {
+        [`votes.${species}`]: FieldValue.increment(1),
+        [`users.${uid}`]: species
+      })
     } else {
       await t.set<Swarm.Doc>(ref, swarmCurrent)
     }

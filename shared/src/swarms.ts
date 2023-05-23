@@ -5,23 +5,25 @@ import * as P from './type-pokemon'
 
 /**
  * ```@markdown
- * potw-007 Squirtle (4)
- * potw-016 Pidgey (2)
  * potw-004 Charmander (2)
- * potw-129 Magikarp (2)
- * potw-063 Abra (2)
- * potw-001 Bulbasaur (2)
- * potw-127 Pinsir (1)
- * potw-025 Tauros (1)
+ * potw-116 Horsea (1)
+ * potw-631 Heatmor (1)
+ * potw-036 Clefable (1)
+ * potw-025 Pikachu (1)
+ * X potw-025-libre Pikachu (1)
+ * potw-129 Magikarp (1)
+ * potw-007 Squirtle (1)
+ * potw-074 Geodude (1)
+ * 20 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Pidgey,
-  'Asia': P.Bulbasaur,
-  'Australia / New Zealand': P.Charmander,
-  'Mediterranean': P.Squirtle,
-  'North America': P.Abra,
-  "North Europe": P.Pinsir,
-  "Pacific Islands": P.Magikarp,
-  "South America": P.Tauros,
+  'Africa / Middle East': P.Geodude,
+  'Asia': P.Squirtle,
+  'Australia / New Zealand': P.Squirtle,
+  'Mediterranean': P.Magikarp,
+  'North America': P.Clefairy,
+  "North Europe": P.Pikachu,
+  "Pacific Islands": P.Horsea,
+  "South America": P.Charmander,
 }
