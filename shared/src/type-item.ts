@@ -128,6 +128,7 @@ export type BattleItemId =
   'stoneplate' |
   'toxicplate' |
   'zapplate' |
+  'legendplate' |
   'airballoon' |
   'bindingband' |
   'eviolite' |

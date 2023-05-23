@@ -1261,12 +1261,12 @@ const ITEMS_OTHER = {
   },
 }
 
-const BERRY_SIMPLE = (label, description, battle = true): Berry => {
+const BERRY_SIMPLE = (label, description, battle = true, functional = false): Berry => {
   return {
     label, category: 'berry',
     description,
     buy: 8, sell: 4,
-    battle, 
+    battle, functional,
     growTime: 36, yield: {min: 4, max: 10},
   }
 }
@@ -1326,7 +1326,7 @@ const BERRY_TREASURE2 = (label, functional = false): Berry => {
 }
 
 const ITEMS_BERRIES = {
-  oran: BERRY_SIMPLE('Oran Berry', 'A berry that heals some health in a pinch.'),
+  oran: BERRY_SIMPLE('Oran Berry', 'A berry that heals some health in a pinch.', true, true),
   aspear: BERRY_SIMPLE('Aspear Berry', 'A berry that treats freezing when eaten.'),
   cheri: BERRY_SIMPLE('Cheri Berry', 'A berry that treats paralysis when eaten.'),
   rawst: BERRY_SIMPLE('Rawst Berry', 'A berry that treats burns when eaten.'),
@@ -1609,8 +1609,8 @@ const ITEMS_BATTLE = {
     label: 'Leftovers',
     category: 'battle',
     description: 'A small snack that periodically restores the health of a Pokémon',
-    buy: 24, sell: 12,
-    battle: true, 
+    buy: 20, sell: 10,
+    battle: true, functional: true,
   },
   quickclaw: {
     label: 'Quick Claw',
@@ -2282,7 +2282,7 @@ const ITEMS_TMS = {
     buy: 20, sell: 10,
   }),
   [TX('tm', 'Dive')]: genTm(9, 'Dive', {
-    buy: 20, sell: 10,
+    buy: 20, sell: 10, functional: true,
   }),
   [TX('tm', 'Dig')]: genTm(10, 'Dig', {
     buy: 20, sell: 10,
@@ -2499,7 +2499,6 @@ const ITEMS_TMS = {
   [TX('tm', 'Dragon Rage')]: genTm(80, 'Dragon Rage', {
     buy: 20, sell: 10,
   }),
-  // Placeholder for Gen 8
   [TX('tm', 'Leafage')]: genTm(81, 'Leafage', {
     buy: 0, sell: 22,
   }),
@@ -2530,16 +2529,6 @@ const ITEMS_TMS = {
   [TX('tm', 'Icicle Spear')]: genTm(90, 'Icicle Spear', {
     buy: 0, sell: 22,
   }),
-  // 81 - Grass
-  // 82 - Water
-  // 83 - Fire
-  // 84 - Fighting
-  // 85 - Fairy
-  // 86 - Rock
-  // 87 - Dark
-  // 88 - Dragon
-  // 89 - Ghost*
-  // 90 - Ice*
   [TX('tm', 'Nature Power')]: genTm(91, 'Nature Power', {
     buy: 20, sell: 10,
   }),
@@ -2572,7 +2561,7 @@ const ITEMS_TMS = {
     buy: 0, sell: 15,
   }),
   [TX('tm', 'Surf')]: genTm(100, 'Surf', {
-    buy: 20, sell: 10,
+    buy: 20, sell: 10, functional: true,
   }),
   [TX('tm', 'Cut')]: genTm(101, 'Cut', {
     buy: 20, sell: 10,
@@ -2581,7 +2570,7 @@ const ITEMS_TMS = {
     buy: 20, sell: 10,
   }),
   [TX('tm', 'Rock Smash')]: genTm(103, 'Rock Smash', {
-    buy: 20, sell: 10,
+    buy: 20, sell: 10, functional: true,
   }),
   [TX('tm', 'Whirlpool')]: genTm(104, 'Whirlpool', {
     buy: 20, sell: 10,
@@ -3238,12 +3227,12 @@ const ITEMS_KEY = {
   reinsofunityglacier: assert<Item>({
     label: 'Glacial Reins of Unity', category: 'key',
     description: 'Reins for a mount that are crystal and cold to the touch. It binds Calyrex to Glastrier.',
-    buy: 0, sell: 0,
+    buy: 0, sell: 0, functional: true,
   }),
   reinsofunityspectral: assert<Item>({
     label: 'Spectral Reins of Unity', category: 'key',
     description: 'Reins for a mount that are a mesmerizingly dark purple. It binds Calyrex to Spectrier.',
-    buy: 0, sell: 0,
+    buy: 0, sell: 0, functional: true,
   }),
   carroticeroot: assert<Item>({
     label: 'Iceroot Carrot', category: 'key',

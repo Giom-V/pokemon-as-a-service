@@ -1,4 +1,4 @@
-import { Badge } from "./badge3";
+import { Badge, Nature } from "./badge3";
 import { getMoonPhase, isDusk, Location, timeOfDay } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc, PokemonForm, PokemonId } from "./pokemon/types";
@@ -1152,6 +1152,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Castform),
       B2.Potw(P.Castform, {form: 'rainy'}),
       B2.Potw(P.Castform, {form: 'sunny'}),
+      B2.Potw(P.Eiscue, {form: 'noice_face'}),
     ],
     pokemon: {
       [B2.Potw(P.Castform)]: {
@@ -1164,6 +1165,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Castform, {form: 'sunny'})]: {
         badge: B2.Potw(P.Castform, {form: 'snowy'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Eiscue, {form: 'noice_face'})]: {
+        badge: B2.Potw(P.Eiscue, {form: 'ice_face'}),
         changeForm: true,
       },
     },
@@ -1191,6 +1196,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Necrozma, {form: 'dusk_mane'}),
       B2.Potw(P.Necrozma, {form: 'dawn_wings'}),
       B2.Potw(P.Necrozma, {form: 'ultra_burst'}),
+      B2.Potw(P.Cramorant, {form: 'gorging'}),
+      B2.Potw(P.Cramorant, {form: 'gulping'}),
+      B2.Potw(P.Calyrex, {form: 'ice_rider'}),
+      B2.Potw(P.Calyrex, {form: 'shadow_rider'}),
     ],
     pokemon: {
       [B2.Potw(P.Castform, {form: 'sunny'})]: {
@@ -1269,6 +1278,22 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Necrozma),
         changeForm: true,
       },
+      [B2.Potw(P.Cramorant, {form: 'gulping'})]: {
+        badge: B2.Potw(P.Cramorant),
+        changeForm: true,
+      },
+      [B2.Potw(P.Cramorant, {form: 'gorging'})]: {
+        badge: B2.Potw(P.Cramorant),
+        changeForm: true,
+      },
+      [B2.Potw(P.Calyrex, {form: 'ice_rider'})]: {
+        badge: B2.Potw(P.Calyrex),
+        changeForm: true,
+      },
+      [B2.Potw(P.Calyrex, {form: 'shadow_rider'})]: {
+        badge: B2.Potw(P.Calyrex),
+        changeForm: true,
+      },
     },
     usable: () => true,
     consumes: () => false,
@@ -1335,14 +1360,17 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tr-Taunt': {
-    filter: [P.Pancham],
+    filter: [P.Pancham, P.Grapploct],
     pokemon: {
       [P.Pancham]: {
         badge: P.Pangoro,
-      }
+      },
+      [P.Clobbopus]: {
+        badge: P.Grapploct,
+      },
     },
     usable: () => true,
-    consumes: () => false,
+    consumes: () => true,
   },
   'tr-Charm': {
     filter: [P.Eevee],
@@ -1352,7 +1380,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       }
     },
     usable: () => true,
-    consumes: () => false,
+    consumes: () => true,
   },
   'tr-Shell Smash': {
     filter: [...miniorFilter],
@@ -1812,6 +1840,123 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => true,
   },
+  'tm-Rock Smash': {
+    filter: [P.Eiscue, B2.Potw(P.Eiscue, {form: 'ice_face'})],
+    pokemon: {
+      [P.Eiscue]: {
+        badge: B2.Potw(P.Eiscue, {form: 'noice_face'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Eiscue, {form: 'ice_face'})]: {
+        badge: B2.Potw(P.Eiscue, {form: 'noice_face'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'tm-Dive': {
+    filter: [P.Cramorant, B2.Potw(P.Cramorant, {form: 'gorging'})],
+    pokemon: {
+      [P.Cramorant]: {
+        badge: B2.Potw(P.Cramorant, {form: 'gulping'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Cramorant, {form: 'gorging'})]: {
+        badge: B2.Potw(P.Cramorant, {form: 'gulping'}),
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'tm-Surf': {
+    filter: [P.Cramorant, B2.Potw(P.Cramorant, {form: 'gulping'})],
+    pokemon: {
+      [P.Cramorant]: {
+        badge: B2.Potw(P.Cramorant, {form: 'gorging'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Cramorant, {form: 'gulping'})]: {
+        badge: B2.Potw(P.Cramorant, {form: 'gorging'}),
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'leftovers': {
+    filter: [P.Morpeko, B2.Potw(P.Morpeko, {form: 'full_belly'})],
+    pokemon: {
+      [P.Morpeko]: {
+        badge: B2.Potw(P.Morpeko, {form: 'hangry'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Morpeko, {form: 'full_belly'})]: {
+        badge: B2.Potw(P.Morpeko, {form: 'hangry'}),
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'oran': {
+    filter: [P.Morpeko, B2.Potw(P.Morpeko, {form: 'hangry'})],
+    pokemon: {
+      [P.Morpeko]: {
+        badge: B2.Potw(P.Morpeko, {form: 'full_belly'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Morpeko, {form: 'hangry'})]: {
+        badge: B2.Potw(P.Morpeko, {form: 'full_belly'}),
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'scrollofdarkness': {
+    filter: [P.Kubfu],
+    pokemon: {
+      [P.Kubfu]: {
+        badge: B2.Potw(P.Urshifu, {form: 'single_strike'}),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'scrollofwaters': {
+    filter: [P.Kubfu],
+    pokemon: {
+      [P.Kubfu]: {
+        badge: B2.Potw(P.Urshifu, {form: 'rapid_strike'}),
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'reinsofunityglacier': {
+    filter: [P.Calyrex],
+    pokemon: {
+      [P.Calyrex]: {
+        badge: B2.Potw(P.Calyrex, {form: 'ice_rider'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'reinsofunityspectral': {
+    filter: [P.Calyrex],
+    pokemon: {
+      [P.Calyrex]: {
+        badge: B2.Potw(P.Calyrex, {form: 'shadow_rider'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
   blackaugurite: {
     filter: [P.Scyther],
     pokemon: {
@@ -2036,6 +2181,32 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     // If Crabrawler returns in S/V with a new evo method, we can adapt.
     if (badge.id === PI.Crabrawler && location.regice) {
       badge.id = PI.Crabominable
+      return {
+        consumedItem: true,
+        output: badge.toString(),
+        changeType: 'EVO',
+      }
+    }
+
+    // Toxel evo depends on its Nature
+    if (badge.id === PI.Toxel) {
+      const formMap: Record<Nature, PokemonForm> = {
+        Hardy: 'amped',
+        Adamant: 'amped',
+        Bold: 'low_key',
+        Timid: 'low_key',
+        Modest: 'low_key',
+        Calm: 'low_key',
+        Naughty: 'amped',
+        Jolly: 'amped',
+        Neutral: 'amped', // ?
+        Bashful: 'low_key',
+        Docile: 'amped',
+        Quirky: 'amped',
+        Serious: 'low_key',
+      }
+      badge.id = PI.Toxtricity
+      badge.personality.form = formMap[badge.personality.nature!]
       return {
         consumedItem: true,
         output: badge.toString(),

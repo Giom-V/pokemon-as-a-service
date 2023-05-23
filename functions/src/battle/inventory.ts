@@ -1896,6 +1896,11 @@ export const Inventory: Inventory = {
       return new Log().add('Caster consumed Max Honey')
     }
   },
+  legendplate: {
+    onBattleStart: (caster) => {
+      return new Log().add('Caster consumed Max Honey')
+    }
+  },
 }
 
 // Add in all TM/TRs
