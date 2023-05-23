@@ -1910,7 +1910,9 @@ export const alolaBuilder = {
       'Substitute', 'Work Up', 'Telekinesis', 'Electric Terrain', 'Confide', 
       'Taunt', 'Roost', 
     ],
-    // novelMoves: [[], ['Electric Terrain']]
+    novelMoves: [[],
+      ['Brave Bird', 'Electric Terrain']
+    ]
   }),
   'potw-786': ensurePkmnBuilder({
     species: 'Tapu Lele', type1: 'Psychic', type2: 'Fairy', 
@@ -1926,7 +1928,9 @@ export const alolaBuilder = {
       'Tickle', 'Safeguard', 'Substitute', 'Wonder Room', 'Magic Room', 
       'Telekinesis', 'Psychic Terrain', 'Confide', 'Sweet Scent', 'Taunt', 
     ],
-    // novelMoves: [[], ['Psychic Terrain']]
+    novelMoves: [[],
+      ['Grass Knot', 'Psychic Terrain']
+    ]
   }),
   'potw-787': ensurePkmnBuilder({
     species: 'Tapu Bulu', type1: 'Grass', type2: 'Fairy', 
@@ -1942,7 +1946,9 @@ export const alolaBuilder = {
       'Reflect', 'Light Screen', 'Safeguard', 'Substitute', 'Leech Seed', 
       'Work Up', 'Telekinesis', 'Grassy Terrain', 'Confide', 'Taunt', 
     ],
-    // novelMoves: [[], ['Grassy Terrain']]
+    novelMoves: [[],
+      ['Megahorn', 'Grassy Terrain']
+    ]
   }),
   'potw-788': ensurePkmnBuilder({
     species: 'Tapu Fini', type1: 'Water', type2: 'Fairy', 
@@ -1958,7 +1964,10 @@ export const alolaBuilder = {
       'Reflect', 'Light Screen', 'Haze', 'Safeguard', 'Aqua Ring', 
       'Knock Off', 'Substitute', 'Wonder Room', 'Magic Room', 'Soak', 
       'Telekinesis', 'Mist', 'Misty Terrain', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Blizzard', 'Misty Terrain'],
+    ],
   }),
   'potw-789': ensurePkmnBuilder({
     species: 'Cosmog', type1: 'Psychic', 
@@ -1968,6 +1977,9 @@ export const alolaBuilder = {
     hp: 43, attack: 29, defense: 31, spAttack: 29, spDefense: 31, speed: 37,
     move: ['Splash'],
     moveTMs: [],
+    // novelMoves: [[],
+    //   ['Teleport']
+    // ]
   }),
   'potw-790': ensurePkmnBuilder({
     species: 'Cosmoem', type1: 'Psychic', 
@@ -1976,7 +1988,10 @@ export const alolaBuilder = {
     pokedex: `Motionless as if dead, its body is faintly warm to the touch. In the distant past, it was called the cocoon of the stars.`,
     hp: 43, attack: 29, defense: 131, spAttack: 29, spDefense: 131, speed: 37,
     move: ['Cosmic Power'],
-    moveTMs: []
+    moveTMs: [],
+        // novelMoves: [[],
+    //   ['Teleport']
+    // ]
   }),
   'potw-791': ensurePkmnBuilder({
     species: 'Solgaleo', type1: 'Psychic', type2: 'Steel', 
@@ -2126,7 +2141,10 @@ export const alolaBuilder = {
       'Shadow Claw', 'Sludge Wave', 'Steamroller', 'Bulldoze', 'Dual Chop', 
       'Giga Impact', 'Dragon Rage', 'Dark Pulse', 'Protect', 'Draco Meteor', 
       'Iron Defense', 'Knock Off', 'Substitute', 'Wide Guard', 
-    ]
+    ],
+    novelMoves: [[],
+      // ['Hammer Arm', 'Iron Defense'],
+    ],
   }),
   'potw-800': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', 
@@ -2209,7 +2227,10 @@ export const alolaBuilder = {
       'Protect', 'Swagger', 'Defense Curl', 'Thunder Wave', 'Calm Mind', 
       'Iron Defense', 'Reflect', 'Light Screen', 'Embargo', 'Trick Room', 
       'Substitute', 'Shift Gear', 'Confide', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Aura Sphere', 'Heart Swap']
+    ],
   }),
   'potw-802': ensurePkmnBuilder({
     species: 'Marshadow', type1: 'Fighting', type2: 'Ghost', 
@@ -2265,7 +2286,10 @@ export const alolaBuilder = {
       'Iron Defense', 'Sandstorm', 'Reflect', 'Light Screen', 'Safeguard', 
       'Rock Polish', 'Trick Room', 'Substitute', 'Wide Guard', 'Wonder Room', 
       'Magic Room', 'Autotomize', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double-Edge', 'Autotomize']
+    ],
   }),
   'potw-806': ensurePkmnBuilder({
     species: 'Blacephalon', type1: 'Fire', type2: 'Ghost', 
@@ -2278,7 +2302,10 @@ export const alolaBuilder = {
       'Facade', 'Shadow Claw', 'Psyshock', 'Dark Pulse', 'Protect', 
       'Swagger', 'Will-O-Wisp', 'Calm Mind', 'Sunny Day', 'Light Screen', 
       'Knock Off', 'Substitute', 'Confide', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Psyshock', 'Switcheroo']
+    ],
   }),
   'potw-807': ensurePkmnBuilder({
     species: 'Zeraora', type1: 'Electric', 

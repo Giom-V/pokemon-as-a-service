@@ -799,6 +799,22 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
       }]
     },
+  }, {
+    species: Potw(P.Blacephalon, {var: 1}),
+    condition: {
+      hints: [{
+        completed: L.requireItem('zultranecrozium'),
+        msg: "Obtain Necroma's Z-Crystal."
+      }]
+    },
+  }, {
+    species: Potw(P.Stakataka, {var: 1}),
+    condition: {
+      hints: [{
+        completed: L.requireItem('zultranecrozium'),
+        msg: "Obtain Necroma's Z-Crystal."
+      }]
+    },
   }],
 ]
 
@@ -826,122 +842,122 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
     3: [{
-     species: Potw(P.Castform, {var: 2}),
+     species: Potw(P.Dratini, {var: 3}),
     }, {
-     species: Potw(P.Oranguru, {var: 1})
+     species: Potw(P.Shelmet, {var: 1})
     }],
     4: [{
-      species: Potw(P.Castform, {var: 2})
+      species: Potw(P.Dragonair, {var: 3})
     }, {
-      species: Potw(P.Oranguru, {var: 1})
+      species: Potw(P.Accelgor, {var: 1})
     }]
   },
   Fog: {
     3: [{
-     species: Potw(P.Spiritomb, {var: 4}), 
+     species: Potw(P.Golett, {var: 2}), 
     }, {
-     species: Potw(P.Kirlia, {var: 4})
+     species: Potw(P.Bagon, {var: 1})
     }],
     4: [{
-      species: Potw(P.Spiritomb, {var: 4})
+      species: Potw(P.Golurk, {var: 2})
     }, {
-      species: Potw(P.Gardevoir, {var: 4})
+      species: Potw(P.Shelgon, {var: 1})
     }]
   },
   'Heat Wave': {
     3: [{
-      species: Potw(P.Castform, {var: 2, form: 'sunny'})
+      species: Potw(P.Darumaka, {var: 2})
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'heat'})
+      species: Potw(P.Charmeleon, {var: 3})
     }],
     4: [{
-      species: Potw(P.Castform, {var: 2, form: 'sunny'})
+      species: Potw(P.Darmanitan, {var: 2, form: 'zen'})
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'heat'})
+      species: Potw(P.Charizard, {var: 3})
     }]
   },
   Rain: {
     3: [{
-      species: Potw(P.Castform, {var: 2, form: 'rainy'})
+      species: Potw(P.Finneon, {var: 3})
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'wash'})
+      species: Potw(P.Marshtomp, {var: 2})
     }],
     4: [{
-      species: Potw(P.Castform, {var: 2, form: 'rainy'})
+      species: Potw(P.Lumineon, {var: 3})
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'wash'})
+      species: Potw(P.Swampert, {var: 2})
     }]
   },
   Sandstorm: {
     3: [{
-      species: Potw(P.Doublade, {var: 3})
+      species: Potw(P.Shuckle, {var: 3})
     }, {
-      species: Potw(P.Pupitar, {var: 2})
+      species: Potw(P.Sudowoodo, {var: 4})
     }],
     4: [{
-      species: Potw(P.Aegislash, {var: 3, form: 'blade'})
+      species: Potw(P.Shuckle, {var: 3})
     }, {
-      species: Potw(P.Tyranitar, {var: 2})
+      species: Potw(P.Sudowoodo, {var: 4})
     }],
   },
   'Diamond Dust': {
     3: [{
-      species: Potw(P.Castform, {var: 2, form: 'snowy'}),
+      species: Potw(P.Bergmite, {var: 3}),
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'frost'})
+      species: Potw(P.Piloswine, {var: 3})
     }],
     4: [{
-      species: Potw(P.Castform, {var: 2, form: 'snowy'}),
+      species: Potw(P.Avalugg, {var: 3}),
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'frost'})
+      species: Potw(P.Mamoswine, {var: 3})
     }],
   },
   Snow: {
     3: [{
-      species: Potw(P.Castform, {var: 2, form: 'snowy'}),
+      species: Potw(P.Bergmite, {var: 3}),
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'frost'})
+      species: Potw(P.Piloswine, {var: 3})
     }],
     4: [{
-      species: Potw(P.Castform, {var: 2, form: 'snowy'}),
+      species: Potw(P.Avalugg, {var: 3}),
     }, {
-      species: Potw(P.Rotom, {var: 3, form: 'frost'})
+      species: Potw(P.Mamoswine, {var: 3})
     }],
   },
   Thunderstorm: {
     3: [{
-      species: Potw(P.Togedemaru, {var: 1}),
+      species: Potw(P.Electabuzz, {var: 1}),
     }, {
-      species: Potw(P.Emolga, {var: 1})
+      species: Potw(P.Pikachu, {var: 3})
     }],
     4: [{
-      species: Potw(P.Togedemaru, {var: 1})
+      species: Potw(P.Electivire, {var: 1})
     }, {
-      species: Potw(P.Emolga, {var: 1})
+      species: Potw(P.Raichu, {var: 3})
     }]
   },
   Sunny: {
     3: [{
-      species: Potw(P.Rotom, {var: 3, form: 'mow'})
+      species: Potw(P.Chimecho, {var: 1})
     }, {
-      species: Potw(P.Steenee, {var: 1})
+      species: Potw(P.Ivysaur, {var: 3})
     }],
     4: [{
-      species: Potw(P.Rotom, {var: 3, form: 'mow'})
+      species: Potw(P.Chimecho, {var: 1})
     }, {
-      species: Potw(P.Steenee, {var: 1})
+      species: Potw(P.Venusaur, {var: 3})
     }]
   },
   Windy: {
     3: [{
-      species: Potw(P.Rotom, {var: 3, form: 'fan'})
+      species: Potw(P.Dunsparce, {var: 2})
     }, {
-      species: Potw(P.Swablu, {var: 3})
+      species: Potw(P.Taillow, {var: 2})
     }],
     4: [{
-      species: Potw(P.Rotom, {var: 3, form: 'fan'})
+      species: Potw(P.Dunsparce, {var: 2})
     }, {
-      species: Potw(P.Altaria, {var: 3})
+      species: Potw(P.Swellow, {var: 2})
     }]
   },
 }
