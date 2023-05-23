@@ -38,12 +38,14 @@ interface MoveDex {
 interface BerryDex {
   name: string
   label: string
+  description?: string
   registered: boolean
 }
 
 interface Gate {
   movedex: boolean
   berrydex: boolean
+  currydex: boolean
 }
 
 const LAZY_LOAD_MS = 50
@@ -82,9 +84,13 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
   berries: BerryDex[] = Object.entries(ITEMS)
     .filter(([_, value]) => value.category === 'berry')
     .map(([key, v]) => ({name: key, registered: false, label: v.label}))
+  cooking: BerryDex[] = Object.entries(ITEMS)
+    .filter(([_, value]) => value.category === 'bait')
+    .map(([key, v]) => ({name: key, registered: false, label: v.label, description: v.description}))
   gate: Gate = {
     movedex: false,
     berrydex: false,
+    currydex: false,
   }
   loaded: boolean = false
   firebaseListener: any
@@ -102,6 +108,10 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
 
   get registeredBerries() {
     return this.berries.filter(m => m.registered).length
+  }
+
+  get registeredCooking() {
+    return this.cooking.filter(m => m.registered).length
   }
 
   constructor(
@@ -127,6 +137,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
         this.userItems = user.items as unknown as Record<ItemId, number>
         this.gate.movedex = user.hiddenItemsFound.includes(CATCH_CHARM_BW)
         this.gate.berrydex = user.berryGrown > 200
+        this.gate.currydex = user.ldap === 'fleker' // FIXME
       }
     })
   }
@@ -524,6 +535,9 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
       case 6: // Berries
         this.hasBerries()
         break;
+      case 7: // Cooking
+        this.hasCooking()
+        break;
     }
   }
 
@@ -693,6 +707,16 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
       const {name} = this.berries[i]
       if (this.userItems[name]) {
         this.berries[i].registered = true
+      }
+    }
+  }
+
+  hasCooking() {
+    if (!this.userItems) return
+    for (let i = 0; i < this.cooking.length; i++) {
+      const {name} = this.cooking[i]
+      if (this.userItems[name]) {
+        this.cooking[i].registered = true
       }
     }
   }

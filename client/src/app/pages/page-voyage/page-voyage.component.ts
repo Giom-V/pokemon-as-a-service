@@ -164,6 +164,7 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
           })
         }
       }
+      this.publicVoyages.sort((a, b) => a.label.localeCompare(b.label))
       this.processedPublicVoyages = true
     })
 

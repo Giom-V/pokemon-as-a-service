@@ -364,7 +364,7 @@ const battleOptions: BattleOptions = {
 const battleRules: Rules = {
   fieldSize: 2,
   maxWins: 0,
-  slots: 1,
+  partySize: 1,
   mega: false,
   zmoves: false,
   dynamax: false,

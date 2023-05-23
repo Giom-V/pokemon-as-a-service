@@ -6,7 +6,7 @@
 </collapsible-card>
 
 <mat-card *ngIf="!inVoyage">
-  <strong *ngIf="voyagesActive && availableVoyages.length">Active Voyages</strong>
+  <h2 *ngIf="voyagesActive && availableVoyages.length">My Active Voyages</h2>
   <ul>
     <p *ngFor="let voyage of allVoyages">
       <a *ngIf="voyagesActive[voyage.key]" href="/multiplayer/voyages?{{voyagesActive[voyage.key]}}">
@@ -38,7 +38,7 @@
   </ul>
 </mat-card>
 
-<mat-card *ngIf="!inVoyage">
+<collapsible-card *ngIf="!inVoyage">
   <span title><mat-icon>science</mat-icon>Public Voyages</span>
   <p>
     Players are reaching out to the public, including <em>you</em>, to join
@@ -56,7 +56,7 @@
       </a>
     </p>
   </ul>
-</mat-card>
+</collapsible-card>
 
 <mat-card *ngIf="inVoyage && voyageBadId">
   There is no voyage at this ID.

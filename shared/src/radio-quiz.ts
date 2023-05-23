@@ -245,4 +245,74 @@ export const Questions: RadioQuestion[] = [{
   question: 'What type is the move Flying Press?',
   options: ['Fighting', 'Flying', 'Both'],
   answer: 'Both',
+}, {
+  id: 'gen7.lycanroc',
+  question: 'Which is not a form of Lycanroc?',
+  options: ['Midday', 'Dusk', 'Midnight', 'Dawn'],
+  answer: 'Dawn',
+}, {
+  id: 'gen7.kartana',
+  question: 'The Pokémon known as Kartana is known as what?',
+  options: ['Mythical', 'Legendary', 'Ultra Beast'],
+  answer: 'Ultra Beast',
+}, {
+  id: 'gen7.komala',
+  question: 'What status condition does Komala exhibit?',
+  options: ['Sleep', 'Paralysis', 'Burn'],
+  answer: 'Sleep',
+}, {
+  id: 'gen7.sunflute',
+  question: 'When you play the Sun Flute, what does Cosmomen evolve into?',
+  options: ['Solgaleo', 'Lunala', 'Necrozma'],
+  answer: 'Solgaleo',
+}, {
+  id: 'gen7.nature',
+  question: 'What is a nature your Pokémon might have?',
+  options: ['Mopey', 'Adamant', 'Envigorated'],
+  answer: 'Adamant',
+}, {
+  id: 'gen7.grassy',
+  question: 'True or false: Damage from Earthquake is dampened on Grassy Terrain?',
+  options: ['True', 'False'],
+  answer: 'True',
+}, {
+  id: 'gen7.electric',
+  question: 'True or false: Pokémon can fall asleep on Electric Terrain?',
+  options: ['True', 'False'],
+  answer: 'False',
+}, {
+  id: 'gen7.aether',
+  question: 'What is the name of the shop that sells Beast Balls?',
+  options: ['Skull Island', 'Aether Foundation', 'Silph Corp'],
+  answer: 'Aether Foundation',
+}, {
+  id: 'gen7.weight',
+  question: 'What metric is used to calculate damage for Grass Knot?',
+  options: ['Weight', 'Speed', 'Dex number'],
+  answer: 'Weight',
+}, {
+  id: 'gen7.meanlook',
+  question: 'Which move will keep a Pokémon trapped in battle?',
+  options: ['Volt Switch', 'Stealth Rock', 'Mean Look', 'Pursuit'],
+  answer: 'Mean Look',
+}, {
+  id: 'gen7.mint',
+  question: 'What item should you use to give your Pikachu a Bold nature?',
+  options: ['Carbos', 'Bold Mint', 'Bold Protein Shake', 'Tomato Berry'],
+  answer: 'Bold Mint',
+}, {
+  id: 'gen7.souvenir',
+  question: 'Which of these items is not a souvenir that Pokémon may hold?',
+  options: ['Pink Nectar', 'Wisp', 'Red Shard'],
+  answer: 'Red Shard',
+}, {
+  id: 'gen7.meltan',
+  question: 'How do you evolve Meltan?',
+  options: ['Use 400 Meltan Candies', 'Use a Meltan Candy', 'Use a Rare Candy'],
+  answer: 'Use 400 Meltan Candies',
+}, {
+  id: 'gen7.oricorio',
+  question: 'Which is not a form of Oricorio?',
+  options: ['Baile', 'Tap', 'Sensu', 'Pom-Pom', ],
+  answer: 'Tap',
 }]

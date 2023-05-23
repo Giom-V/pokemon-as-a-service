@@ -35,11 +35,11 @@ img:active {
   display: none;
 }
 
-#move-dex li, #berry-dex li {
+#move-dex li, #berry-dex li, #cooking-dex li {
   display: block;
 }
 
-#berry-dex sprite-item {
+#berry-dex sprite-item, #cooking-dex sprite-item {
   vertical-align: middle;
 }
 
@@ -47,6 +47,13 @@ span.berry[disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
   text-decoration: line-through;
+}
+
+div.recipe[disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  display: inline-block;
 }
 
 dialog sprite-item {

@@ -125,10 +125,26 @@
       </li>
     </mat-card>
   </mat-tab>
+
+  <mat-tab label="Cooking Dex" *ngIf="gate.currydex">
+    <mat-card id="cooking-dex">
+      {{registeredCooking}}/{{cooking.length}}
+      <li *ngFor="let recipe of cooking">
+        <sprite-item item="{{recipe.name}}" [attr.disabled]="!recipe.registered"></sprite-item>
+        <div class="recipe" [attr.disabled]="!recipe.registered">
+          {{recipe.label}}
+          <br>
+          <small [attr.disabled]="!recipe.registered">
+            {{recipe.description}}
+          </small>
+        </div>
+      </li>
+    </mat-card>
+  </mat-tab>
 </mat-tab-group>
 
 <dialog #charmdialog>
-  <h2>You have obtained the {{dialog.title}}!</h2>
+  <h1 class="centered">You have obtained the {{dialog.title}}!</h1>
   <br>
   <sprite-item item="{{dialog.sprite}}"></sprite-item>
   <br>

@@ -1152,12 +1152,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyCelebi2',
-  badge: 'potw-251-shiny',
-  boss: Potw(P.Celebi, {shiny: true, var: 2}),
-  title: 'Shiny Celebi Raids',
+  dbKey: 'shinyMagearna1',
+  badge: 'potw-801-shiny',
+  boss: Potw(P.Magearna, {shiny: true, var: 1}),
+  title: 'Shiny Magearna Raids',
   count: 1_500_000,
-  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Celebi raids.']
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Magearna raids.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
@@ -1874,11 +1874,12 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     [P.Jellicent, {gender: 'female'}],
     [P.Meowstic, {gender: 'female'}],
     [P.Pyroar, {gender: 'female'}],
-    [P.Salazzle, {gender: 'female'}],
+    [P.Salazzle, {}],
+    // [P.Indeedee, {gender: 'female'}],
   ]),
   hints: [{
     description: 'Catch all female Pokémon',
-    count: 42,
+    count: 42, // 43
     sprite: 'female',
   }]
 }, {
@@ -1925,10 +1926,11 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     [P.Jellicent, {gender: 'male'}],
     [P.Meowstic, {gender: 'male'}],
     [P.Pyroar, {gender: 'male'}],
+    // [P.Indeedee, {gender: 'male'}],
   ]),
   hints: [{
     description: 'Catch all male Pokémon',
-    count: 39,
+    count: 39, // 40
     sprite: 'male',
   }]
 }, {

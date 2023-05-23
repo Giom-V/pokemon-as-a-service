@@ -144,23 +144,15 @@ export namespace RadioQuiz {
 }
 
 export namespace Swarm {
-  /**
-    * Collection of votes.
-    */
-  export type Doc = {   
+  export type Doc = {
     /**
      * Key-value pair of votes to count of votes.
      */
-    votes: {
-      /**
-       * Number of votes
-       */
-      [badge in BadgeId]?: number
-    }
+    votes: Partial<Record<BadgeId, number>>
     /**
      * Users who have voted in this cycle for this region.
      */
-    users: string[]
+    users: Record<string, BadgeId>
   }
 }
 
