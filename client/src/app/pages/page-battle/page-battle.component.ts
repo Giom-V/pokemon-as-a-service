@@ -8,7 +8,7 @@ import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { Badge } from '../../../../../shared/src/badge3';
-import { BATTLE_TIERS, Tier } from '../../../../../shared/src/battle-tiers';
+import { BATTLE_TIERS, Tier, canBeginnersCup } from '../../../../../shared/src/battle-tiers';
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
@@ -251,8 +251,9 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
     this.pokemon.usePredicate((x) => {
       const badge = new Badge(x)
       const lookupId = badge.toLegacyString()
-      return get(lookupId).tiers?.includes(this.selectedTier) ||
-        (this.selectedTier === 'Beginners Cup' && get(lookupId).tiers?.includes('Traditional'))
+      const db = get(lookupId)
+      return db.tiers?.includes(this.selectedTier) ||
+        (this.selectedTier === 'Beginners Cup' && canBeginnersCup(db))
     })
     this.pokemon.open()
   }
@@ -265,10 +266,15 @@ export class PageBattleComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   openEligible() {
-    const tierName = this.selectedTier === 'Beginners Cup' ? 'Traditional' : this.selectedTier
-    this.selectedTierEligible = Object.entries(datastore)
-      .filter(([k, v]) => v.tiers?.includes(tierName))
-      .map(([k, v]) => Badge.fromLegacy(k).toString())
+    if (this.selectedTier === 'Beginners Cup') {
+      this.selectedTierEligible = Object.entries(datastore)
+        .filter(([k, v]) => v.tiers?.includes('Traditional') && canBeginnersCup(v))
+        .map(([k, v]) => Badge.fromLegacy(k).toString())
+    } else {
+      this.selectedTierEligible = Object.entries(datastore)
+        .filter(([k, v]) => v.tiers?.includes(this.selectedTier))
+        .map(([k, v]) => Badge.fromLegacy(k).toString())
+    }
     this.tierEligible!.nativeElement.showModal()
   }
 

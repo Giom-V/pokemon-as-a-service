@@ -1,7 +1,5 @@
-import { Potw } from "./badge2"
-import { BadgeId, Type } from "./pokemon/types"
+import { Type } from "./pokemon/types"
 import { MoveId, MoveTypeMap } from "./type-move-meta"
-import * as P from './type-pokemon'
 
 /**
  * Simple implementation of getting Dynamax power
@@ -14,7 +12,8 @@ import * as P from './type-pokemon'
 export const maxMovePower = (power: number, accuracy: number) => {
   if (power === 0) return 0
   let dynamaxPower = power + 0.5
-  dynamaxPower -= (1 - accuracy)
+  // Ensure always-hit moves like Feint Attack don't break
+  dynamaxPower -= (1 - Math.min(accuracy, 1))
   return dynamaxPower
 }
 
@@ -35,8 +34,7 @@ export const maxMoveMapping: Record<Type, MoveId> = {
   'Fire': 'Max Flare',
   'Water': 'Max Geyser',
   'Grass': 'Max Overgrowth',
-  // 'Electric': 'Max Lightning',
-  'Electric': 'Max Overgrowth',
+  'Electric': 'Max Lightning',
   'Psychic': 'Max Mindstorm',
   'Ice': 'Max Hailstorm',
   'Dragon': 'Max Wyrmwind',
@@ -45,15 +43,15 @@ export const maxMoveMapping: Record<Type, MoveId> = {
   'Status': 'Splash', // Lol
 }
 
-export const getMaxMoveset = (moves: MoveId[], gmax?: MoveId) => {
-  const gmaxType = (() => {
+export function getMaxMoveset(moves: MoveId[], gmax?: MoveId) {
+  const gmaxType: Type | undefined = (() => {
     if (gmax) return MoveTypeMap[gmax].type
     return undefined
   })()
-  // FIXME: Status moves get mapped to canonical type move
   return moves.map(m => {
     const mp = MoveTypeMap[m]
-    if (gmaxType === mp.type) return gmax
-    return maxMoveMapping[mp.type]
-  })
+    if (mp.power === 0) return 'Max Guard' as MoveId
+    if (gmax && gmaxType === mp.type) return gmax as MoveId
+    return maxMoveMapping[mp.type] as MoveId
+  }) as MoveId[]
 }

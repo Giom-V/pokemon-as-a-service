@@ -1803,7 +1803,7 @@ export const kalosBuilder = {
   }),
   'potw-718': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 305, eggCycles: -1,
+    tiers: [], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 305, eggCycles: -1,
     syncableForms: ['ten', 'fifty', 'complete'], needForm: 'fifty',
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 108, attack: 100, defense: 121, spAttack: 81, spDefense: 95, speed: 95,
@@ -1824,7 +1824,7 @@ export const kalosBuilder = {
   }),
   'potw-718-ten': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 33.5, eggCycles: -1,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 33.5, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 54, attack: 100, defense: 71, spAttack: 61, spDefense: 85, speed: 115,
     move: ["Stomping Tantrum", 'Dragon Pulse'],
@@ -1864,7 +1864,7 @@ export const kalosBuilder = {
   }),
   'potw-718-complete': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground',
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 610, eggCycles: -1,
+    tiers: ['Traditional'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 610, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 216, attack: 100, defense: 121, spAttack: 91, spDefense: 95, speed: 85,
     move: ["Land's Wrath", 'Outrage'],

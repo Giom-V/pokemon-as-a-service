@@ -1,4 +1,5 @@
 import { ItemId } from './items-list'
+import { PokemonDoc } from './pokemon/types'
 import * as Prizes from './prizes'
 
 export type Tier =
@@ -350,6 +351,37 @@ const UltraCupPrizeList: PrizeList = [{
     ...Prizes.TYPE_SM_ITEMS, ...Prizes.Z_CRYSTALS, ...Prizes.MEMORIES],
 }]
 
+const GalarCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: 6,
+  items: ['greatball', ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: 24,
+  items: ['ultraball', ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE, ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.GALAR_INGREDIENTS, ...Prizes.TMS_SWSH],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.GALAR_INGREDIENTS,
+    ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.GALAR_INGREDIENTS,
+    ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH,
+  ],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.GALAR_INGREDIENTS,
+    ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH,
+    ...Prizes.TYPE_SWSH_ITEMS],
+}]
+
 const ArceusCupPrizeList: PrizeList = [{
   wins: -1,
   items: ['pokeball', 'stardust'],
@@ -387,7 +419,7 @@ const ArceusCupPrizeList: PrizeList = [{
     ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
     ...Prizes.TYPE_RSE_BERRY, ...Prizes.CRAFTING_MATERIALS,
     ...Prizes.EVO_STONES, ...Prizes.DPP_EVOS,
-    ...Prizes.PLATES],
+    ...Prizes.PLATES, ...Prizes.TMS_PLA],
 }]
 
 const TinyCupPrizeList: PrizeList = [{
@@ -605,6 +637,11 @@ const BeginnersCup: BattleTier = {
     maxWins: 151,
   },
   prizes: TinyCupPrizeList,
+}
+
+export const canBeginnersCup = (p: PokemonDoc) => {
+  return p.tiers?.includes('Traditional') &&
+    p.rarity !== 'LEGENDARY' && p.rarity !== 'MYTHICAL'
 }
 
 export const BATTLE_TIERS: Record<Tier, BattleTier> = {

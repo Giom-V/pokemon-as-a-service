@@ -156,6 +156,16 @@ export const TMS_SM: ItemId[] = [
   'tm-Zing Zap', 'tm-Phantom Force', 'tm-Dragon Pulse',
 ]
 
+export const TMS_SWSH: ItemId[] = [
+  'tm-Leafage', 'tm-Razor Shell', 'tm-Flame Wheel', 'tm-Body Press',
+  'tm-Draining Kiss', 'tm-Mud Shot', 'tm-Beat Up', 'tm-Twister',
+  'tm-Payback', 'tm-Icicle Spear',
+]
+
+export const TMS_PLA: ItemId[] = [
+  'tm-Barb Barrage', 'tm-Psyshield Bash',
+]
+
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
@@ -196,6 +206,10 @@ export const TRS_XY: ItemId[] = [
 
 export const TRS_SM: ItemId[] = [
   'tr-Speed Swap', 'tr-Tearful Look', 'tr-Aurora Veil',
+]
+
+export const TRS_SWSH: ItemId[] = [
+  'tr-Life Dew',
 ]
 
 export const TMS_ALL: ItemId[] = [
@@ -329,6 +343,26 @@ export const Z_CRYSTALS: ItemId[] = [
   'zelectrium', 'zicium', 'zghostium',
   'zfairium', 'zsteelium', 'zdarkinium',
   'zdragonium',
+]
+
+export const GALAR_INGREDIENTS: ItemId[] = [
+  'sausages', 'bobsfoodtin', 'bachsfoodtin', 'tinofbeans', 'bread',
+  'pasta', 'mixedmushrooms', 'smokepoketail', 'largeleek', 'fancyapple',
+  'brittlebones', 'packofpotatoes', 'pungentroot', 'saladmix',
+  'friedfood', 'boiledegg', 'fruitbunch', 'moomoocheese', 'spicemix',
+  'freshcream', 'packagedcurry', 'coconutmilk', 'instantnoodles',
+  'precookedburger',
+]
+
+export const SWEETS: ItemId[] = [
+  'sweetberry', 'sweetclover', 'sweetflower', 'sweetstar',
+  'sweetstrawberry', 'sweetlove', /* Ribbon Sweet is rarer */
+]
+
+export const TYPE_SWSH_ITEMS: ItemId[] = [
+  ...SWEETS, 'blunderpolicy', 'chippedpot', 'crackedpot', 'dynamaxcandy',
+  'ejectpack', 'heavydutyboots', 'roomservice', 'sweetapple', 'tartapple',
+  'throatspray', 'utilityumbrella', 'galaricatwig',
 ]
 
 /**

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { MoveId, MoveTypeMap, MoveUsers } from '../../../../../shared/src/type-move-meta';
 import { ManagerService } from '../manager.service';
 import { zMovePower, zMoveMapping } from '../../../../../shared/src/zmoves'
+import { maxMovePower, maxMoveMapping } from '../../../../../shared/src/dynamax'
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Badge } from '../../../../../shared/src/badge3';
@@ -18,6 +19,7 @@ export class MovedexComponent {
   metadata?: any
   accuracy?: string
   showZMove = false
+  showDynamax = false
   firebaseListener: any
   users: {
     badge: PokemonId
@@ -36,6 +38,36 @@ export class MovedexComponent {
     if (!this.metadata) return 'Z-Null'
     if (this.metadata.power === 0) return `Z-${this.metadata.name}`
     return zMoveMapping[this.metadata.type]
+  }
+
+  get zmoveFlavor() {
+    const m = this.zmoveName
+    if (MoveTypeMap[m]) {
+      return MoveTypeMap[m].flavor
+    }
+    return ''
+  }
+
+  get dynamaxPower() {
+    const zpower = maxMovePower(this.metadata?.power ?? 0, this.metadata?.accuracy ?? 1)
+    if (zpower) {
+      return Math.round(zpower * 100 - 20)
+    }
+    return 0
+  }
+
+  get dynamaxName() {
+    if (!this.metadata) return 'Max Null'
+    if (this.metadata.power === 0) return `Max Guard`
+    return maxMoveMapping[this.metadata.type]
+  }
+
+  get dynamaxFlavor() {
+    const m = this.dynamaxName
+    if (MoveTypeMap[m]) {
+      return MoveTypeMap[m].flavor
+    }
+    return ''
   }
 
   get moveIcon() {
@@ -64,9 +96,18 @@ export class MovedexComponent {
       `${Math.round(this.metadata.accuracy * 100)}%`
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (!user) return
-      if (user && user.items.zpowerring && !move.startsWith('G-Max') && !move.startsWith('Max ')) {
+      this.showZMove = false
+      this.showDynamax = false
+      if (user && user.items.zpowerring && !this.isDynamaxMove(move)) {
         this.showZMove = true
       }
+      if (user && user.items.dynamaxband && !this.isDynamaxMove(move)) {
+        this.showDynamax = true
+      }
+      if (user.ldap === 'fleker') {
+        this.showDynamax = true
+      }
+
       const potentialUsers = MoveUsers[move] ?? []
       this.users = []
       const userPkmn = Object.keys(user.pokemon) as PokemonId[]
@@ -80,6 +121,10 @@ export class MovedexComponent {
       }
       console.log(this.users)
     })
+  }
+
+  isDynamaxMove(name: string) {
+    return name.startsWith('G-Max') || name.startsWith('Max ')
   }
 
   close() {

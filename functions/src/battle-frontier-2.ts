@@ -1,11 +1,11 @@
 import { Log, logDamage,
-  Move, Pokemon, Field, statBuff, Prefix, MoveInput
+  Move, Pokemon, Field, statBuff, Prefix, MoveInput, logHeal
 } from './battle/types'
 import {PokemonDoc, PokemonId, Type} from '../../shared/src/pokemon/types'
 import { typeMatchup } from './battle/matchup'
 import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition, APPLY_STATUS } from './battle/movepool'
 import { Inventory } from './battle/inventory'
-import { BATTLE_TIERS } from '../../shared/src/battle-tiers'
+import { BATTLE_TIERS, canBeginnersCup } from '../../shared/src/battle-tiers'
 import { BattleStadium, Users } from './db-types'
 import { Weathers } from './battle/weather'
 import { BadgeId } from '../../shared/src/pokemon/types';
@@ -90,7 +90,6 @@ function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, party: Po
   const eligiblePartners = party.filter(p => !p.fainted && !getCondition(p, 'OnField'))
   if (eligiblePartners.length === 0) {
     // what if it's one of the last pkmn on the field?
-    // log.add('There are no Pokémon to switch for')
     return log // No Pokemon in party to swap with.
   }
   removeCondition(pkmn, 'OnField')
@@ -181,6 +180,7 @@ interface AttackParams {
   field: Field
   prefix: Prefix
   casters: Pokemon[]
+  casterParty: Pokemon[]
   targets: Pokemon[]
 }
 
@@ -538,11 +538,11 @@ export function attack(params: AttackParams): Log {
       }
       if (getCondition(caster, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
-        log.push(switchOutPokemon(field, moveInput.prefix, moveInput.caster, moveInput.casters))
+        log.push(switchOutPokemon(field, moveInput.prefix, moveInput.caster, params.casterParty))
       }
       if (getCondition(target, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
-        log.push(switchOutPokemon(field, moveInput.targetPrefix, moveInput.target, moveInput.targets))
+        log.push(switchOutPokemon(field, moveInput.targetPrefix, moveInput.target, params.casterParty))
       }
       // TODO: Will this be a problem for certain ally moves?
       if (targetAbility) {
@@ -1013,6 +1013,7 @@ export function turn(p: TurnParameters): TurnLog {
         move: action.move,
         field,
         prefix: action.label,
+        casterParty: players,
         casters: players.filter(c => getCondition(c, 'OnField')),
         targets: opponents.filter(c => getCondition(c, 'OnField')),
       }
@@ -1028,6 +1029,7 @@ export function turn(p: TurnParameters): TurnLog {
         move: action.move,
         field,
         prefix: action.label,
+        casterParty: opponents,
         casters: opponents.filter(c => getCondition(c, 'OnField')),
         targets: players.filter(c => getCondition(c, 'OnField')),
       }
@@ -1515,7 +1517,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       for (const pkmn of species) {
         const dblookup = Pkmn.get(pkmn.toLegacyString())!
         if (tier === 'Beginners Cup') {
-          if (dblookup.tiers && !dblookup.tiers.includes('Traditional')) {
+          if (dblookup.tiers && canBeginnersCup(dblookup)) {
             throw new functions.https.HttpsError('failed-precondition',
               `${pkmn} is not allowed to compete (Tier ${tier})`)
           }

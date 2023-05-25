@@ -24,6 +24,21 @@
     <br>
     <span class="type {{metadata?.type}}">{{zmoveName}}</span>
     - Power {{zpower}}
+    <br>
+    <small>
+      {{zmoveFlavor}}
+    </small>
+  </div>
+
+  <div *ngIf="showDynamax">
+    <strong>Dynamax Details</strong>
+    <br>
+    <span class="type {{metadata?.type}}">{{dynamaxName}}</span>
+    - Power {{dynamaxPower}}
+    <br>
+    <small>
+      {{dynamaxFlavor}}
+    </small>
   </div>
 
   <div *ngIf="users" class="users">

@@ -3,7 +3,6 @@ import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from ".
 import { ConditionMap } from "./status"
 import { BadgeId, Type } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../../../shared/src/type-move-meta"
-import { TeamsBadge } from "../../../shared/src/badge2"
 import * as P from '../../../shared/src/type-pokemon'
 import {BattleItemId} from '../../../shared/src/type-item'
 import { ITEMS } from "../../../shared/src/items-list"
@@ -13,6 +12,7 @@ import { typeMatchup } from "./matchup"
 import { get } from "../../../shared/src/pokemon"
 import { SupportMoves } from "../../../shared/src/type-move-meta"
 import { zMovePower, zMoveMapping, specialZMoveMapping } from "../../../shared/src/zmoves"
+import { maxMovePower, getMaxMoveset } from "../../../shared/src/dynamax"
 
 type Inventory = {
   [name in BattleItemId]: Item
@@ -1832,8 +1832,7 @@ export const Inventory: Inventory = {
   zpikashunium: complexZCrystal('10_000_000 Volt Thunderbolt'),
   zprimarium: complexZCrystal('Oceanic Operetta'),
   zsnorlium: complexZCrystal('Pulverizing Pancake'),
-  // ztapunium: complexZCrystal('Guardian of Alola'), // FIXME
-  ztapunium: complexZCrystal('Catastropika'),
+  ztapunium: complexZCrystal('Guardian of Alola'),
   zkommonium: complexZCrystal('Clangorous Soulblaze'),
   zlunalium: complexZCrystal('Menacing Moonraze Maelstrom'),
   zlycanium: complexZCrystal('Splintered Stormshards'),
@@ -1843,17 +1842,99 @@ export const Inventory: Inventory = {
   // FIXME: The rest
   dynamaxcandy: {
     onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Dynamax Candy')
+      // DYNAMAX!
+      const log = new Log()
+      log.add(`Come back for a minute, ${caster.species}`)
+      log.add(`${caster.species} consumed Dynamax Candy`)
+      log.add(`${caster.species} began growing!`)
+      const dyna = {...ConditionMap.Dynamaxed}
+      dyna.p = {
+        moves: caster.move,
+        movepool: caster.movepool,
+      }
+      const powers = caster.movepool.map(mp => {
+        return maxMovePower(mp.power, mp.accuracy)        
+      })
+      log.push(APPLY_TEMP_STATUS(caster, dyna, `${caster.species} dynamaxed!`))
+      caster.move = getMaxMoveset(caster.move)
+      caster.movepool = caster.move.map((m, i) => {
+        const mp = {...Movepool[m]}
+        mp.power = powers[i]
+        return mp
+      })
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.currentHp *= 2
+      caster.totalHp *= 2
+      return log
     }
   },
   maxmushroom: {
     onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Mushroom')
+      // GIGANTAMAX!
+      const log = new Log()
+      log.add(`Come back for a minute, ${caster.species}`)
+      const hasGmax = get(caster.badge.toLegacyString())?.gmax
+      if (!hasGmax) {
+        log.add(`${caster.species} does not like mushrooms`)
+        return log
+      }
+      log.add(`${caster.species} consumed Max Mushrooms`)
+      log.add(`${caster.species} began growing! Its form is changing!`)
+      const dyna = {...ConditionMap.Dynamaxed}
+      dyna.p = {
+        moves: caster.move,
+        movepool: caster.movepool,
+      }
+      const powers = caster.movepool.map(mp => {
+        return maxMovePower(mp.power, mp.accuracy)        
+      })
+      log.push(APPLY_TEMP_STATUS(caster, dyna, `${caster.species} gigantamaxed!`))
+      caster.move = getMaxMoveset(caster.move, hasGmax.gmaxMove)
+      caster.movepool = caster.move.map((m, i) => {
+        const mp = {...Movepool[m]}
+        mp.power = powers[i]
+        return mp
+      })
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.currentHp *= 2
+      caster.totalHp *= 2
+      return log
     }
   },
   maxhoney: {
     onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
+      // GIGANTAMAX!
+      const log = new Log()
+      log.add(`Come back for a minute, ${caster.species}`)
+      const hasGmax = get(caster.badge.toLegacyString())?.gmax
+      if (!hasGmax) {
+        log.add(`${caster.species} does not like the honey`)
+        return log
+      }
+      log.add(`${caster.species} consumed Max Honey`)
+      log.add(`${caster.species} began growing! Its form is changing!`)
+      const dyna = {...ConditionMap.Dynamaxed}
+      dyna.p = {
+        moves: caster.move,
+        movepool: caster.movepool,
+      }
+      const powers = caster.movepool.map(mp => {
+        return maxMovePower(mp.power, mp.accuracy)        
+      })
+      log.push(APPLY_TEMP_STATUS(caster, dyna, `${caster.species} gigantamaxed!`))
+      caster.move = getMaxMoveset(caster.move)
+      caster.movepool = caster.move.map((m, i) => {
+        const mp = {...Movepool[m]}
+        mp.power = powers[i]
+        return mp
+      })
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.currentHp *= 2
+      caster.totalHp *= 2
+      return log
     }
   },
   blunderpolicy: {

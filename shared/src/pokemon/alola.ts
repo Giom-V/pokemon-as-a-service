@@ -2248,7 +2248,7 @@ export const alolaBuilder = {
   }),
   'potw-803': ensurePkmnBuilder({
     species: 'Poipole', type1: 'Poison', 
-    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'ultraball', weight: 1.8, eggCycles: -1,
+    tiers: ['Ultra Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 1.8, eggCycles: -1,
     evolveTo: ['potw-804'],
     pokedex: `This Ultra Beast is well enough liked to be chosen as a first partner in its own world.`,
     hp: 67, attack: 73, defense: 67, spAttack: 73, spDefense: 67, speed: 73,
@@ -2260,7 +2260,7 @@ export const alolaBuilder = {
   }),
   'potw-804': ensurePkmnBuilder({
     species: 'Naganadel', type1: 'Poison', type2: 'Dragon', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', weight: 150, eggCycles: -1,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 150, eggCycles: -1,
     pokedex: `It stores hundreds of liters of poisonous liquid inside its body. It is one of the organisms known as UBs.`,
     hp: 73, attack: 73, defense: 73, spAttack: 127, spDefense: 73, speed: 121,
     move: ['Sludge Bomb', 'Dragon Pulse'],
@@ -2275,7 +2275,7 @@ export const alolaBuilder = {
   }),
   'potw-805': ensurePkmnBuilder({
     species: 'Stakataka', type1: 'Rock', type2: 'Steel', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', weight: 820, eggCycles: -1,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 820, eggCycles: -1,
     pokedex: `It appeared from an Ultra Wormhole. Each one appears to be made up of many life-forms stacked one on top of each other.`,
     hp: 61, attack: 131, defense: 211, spAttack: 53, spDefense: 101, speed: 13,
     move: ['Rock Blast', 'Iron Head'],
@@ -2293,7 +2293,7 @@ export const alolaBuilder = {
   }),
   'potw-806': ensurePkmnBuilder({
     species: 'Blacephalon', type1: 'Fire', type2: 'Ghost', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', weight: 13, eggCycles: -1,
+    tiers: ['Traditional', 'Ultra Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'LEGENDARY', weight: 13, eggCycles: -1,
     pokedex: `It slithers toward people. Then, without warning, it triggers the explosion of its own head. It's apparently one kind of Ultra Beast.`,
     hp: 53, attack: 127, defense: 53, spAttack: 151, spDefense: 79, speed: 107,
     move: ['Mind Blown', 'Shadow Ball'],

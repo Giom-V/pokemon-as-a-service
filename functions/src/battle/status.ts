@@ -988,7 +988,9 @@ const Dynamaxed = assert<Status>({
   onTurnEnd: (target, status) => {
     if (status.turnsActive >= 3) {
       removeCondition(target, 'Dynamaxed')
-      // TODO: Replace movepool
+      const {moves, movepool} = status.p!
+      target.move = moves!
+      target.movepool = movepool!
       return new Log().add(`${target.species} reverted to normal size`)
     }
     return new Log()

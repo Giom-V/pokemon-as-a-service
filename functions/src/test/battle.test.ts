@@ -13,12 +13,13 @@ import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction,
 import { Movepool, BUFF_STAT, getCondition } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
-import { Pokemon, Field, MoveInput } from '../battle/types'
+import { Pokemon, Field, MoveInput, Log } from '../battle/types'
 import { Weathers } from '../battle/weather';
 import { ConditionMap } from '../battle/status';
 import { Badge } from '../../../shared/src/badge3';
 import { Globe } from '../../../shared/src/locations-list';
 import { Rules } from '../../../shared/src/battle-tiers';
+import { maxMovePower } from '../../../shared/src/dynamax';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
@@ -303,6 +304,34 @@ const A_RAICHU_V4: Pokemon = {
   conditions: [ConditionMap.OnField],
 }
 
+const LAPRAS_V4: Pokemon = {
+  species: 'Lapras',
+  badge: Badge.fromLegacy('potw-131'),
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: ['Blizzard', 'Surf', 'Sing'],
+  movepool: [Movepool['Blizzard'], Movepool['Surf'], Movepool['Sing']],
+  fainted: false,
+  type1: 'Water', type2: 'Ice',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  moves: {lastMove: undefined},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
+  },
+  weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
+}
+
 const FIELD_BAY: Field = {
   naturePower: 'Normal',
   weather: Weathers.Sunny,
@@ -529,7 +558,7 @@ test('Test attack flow - Items', t => {
   t.is(tackle.power, 0.6)
   tackle.criticalHit = 0 // Prevent flaky critical hits
   const attackLog = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: tackle, field: FIELD_BAY, prefix: 'Your',
   })
@@ -545,7 +574,7 @@ test('Test attack flow - Items', t => {
   tackleTurn2.power = 0.6 // Reset
   tackleTurn2.criticalHit = 0
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: tackleTurn2, field: FIELD_BAY, prefix: 'Your',
   })
@@ -565,7 +594,7 @@ test('Test attack flow - Move effect', t => {
   const stringShot = {...Movepool['String Shot']}
  
   const log = attack({
-    caster: cubone, casters: [cubone],
+    caster: cubone, casters: [cubone], casterParty: [cubone],
     target: electrode, targets: [electrode],
     move: stringShot, field: FIELD_BAY, prefix: 'Your',
   })
@@ -583,7 +612,7 @@ test('Test attack flow - No effect', t => {
   const spark = {...Movepool.Spark}
 
   const log = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: spark, field: FIELD_BAY, prefix: 'Your',
   })
@@ -597,7 +626,7 @@ test('Test attack flow - Miss', t => {
   const noop = {...Movepool.Noop}
 
   const log = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: noop, field: FIELD_BAY, prefix: 'Your',
   })
@@ -634,7 +663,7 @@ test('Stat buffing and clamps', t => {
   BUFF_STAT(golem, placeholderInput, 'defense', -3)
   const waterfall = {...Movepool.Waterfall}
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: waterfall, field: FIELD_BAY, prefix: 'Your',
   })
@@ -650,7 +679,7 @@ test('Solar Beam instant', t => {
 
   const solarBeam = {...Movepool["Solar Beam"]}
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: solarBeam, field, prefix: 'Your',
   })
@@ -685,7 +714,7 @@ test('Weather - Delta Stream', t => {
   const field = {...FIELD_BAY}
   field.weather = {...Weathers['Windy']}
   const log = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: Movepool['Shock Wave'], field, prefix: 'Your',
   })
@@ -699,7 +728,7 @@ test('Protection', t => {
 
   magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.Protect}]
   const log = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: Movepool.Tackle, field: FIELD_BAY, prefix: 'Your',
   })
@@ -714,7 +743,7 @@ test('Protect works against status moves', t => {
 
   magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.Protect}]
   const log = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: Movepool.Spore, field: FIELD_BAY, prefix: 'Your',
   })
@@ -729,7 +758,7 @@ test('King Shield does not work against status moves', t => {
 
   magikarp.conditions = [ConditionMap.OnField, {...ConditionMap.ProtectKing}]
   const log = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: Movepool.Spore, field: FIELD_BAY, prefix: 'Your',
   })
@@ -795,7 +824,7 @@ test('Move - Knock Off', t => {
   knockOff.power = 0.75 // Reset
   knockOff.criticalHit = 0
   const log = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: knockOff, field: FIELD_BAY, prefix: 'Your',
   })
@@ -810,7 +839,7 @@ test('Move - Knock Off', t => {
   knockOff2.criticalHit = 0
   t.is(knockOff2.power, 0.75)
   const log2 = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: knockOff2, field: FIELD_BAY, prefix: 'Your',
   })
@@ -822,7 +851,7 @@ test('Move - Power Split', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: Movepool['Power Split'], field: FIELD_BAY, prefix: 'Your',
   })
@@ -839,7 +868,7 @@ test('Move - Sheer Cold', t => {
   magikarp.type1 = 'Water'
   magikarp.type2 = undefined
   t.log(attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   }))
@@ -849,7 +878,7 @@ test('Move - Sheer Cold', t => {
   magikarp.type2 = 'Ice'
   move.accuracy = 0.3
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -858,7 +887,7 @@ test('Move - Sheer Cold', t => {
   golem.type1 = 'Ice'
   move.accuracy = 0.3
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -875,7 +904,7 @@ test('Move - Nature Power', t => {
   move.accuracy = Infinity // Adjust to guarantee hit
 
   t.log(attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   }))
@@ -900,7 +929,7 @@ test('Move - Acupressure', t => {
   const move = {...Movepool.Acupressure}
 
   attack({
-    caster: magikarp, casters: [golem, magikarp],
+    caster: magikarp, casters: [golem, magikarp], casterParty: [golem, magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -911,7 +940,7 @@ test('Move - Acupressure', t => {
 
   // Should still work with a single party member
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -932,7 +961,7 @@ test('Move - Howl', t => {
   const move = {...Movepool.Howl}
 
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -955,7 +984,7 @@ test('Move - Techno Blast', t => {
   const move = {...Movepool['Techno Blast']}
 
   const log = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -974,7 +1003,7 @@ test('Move - Hyper Beam', t => {
   move.accuracy = Infinity
 
   const log = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -982,7 +1011,7 @@ test('Move - Hyper Beam', t => {
 
   // Verify that there is a recharge step
   log.push(attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   }))
@@ -997,7 +1026,7 @@ test('Move - Reflect Type', t => {
   const golem = {...GOLEM}
   const move = {...Movepool['Reflect Type']}
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1011,7 +1040,7 @@ test('Aoe - Self', t => {
   const move = {...Movepool['NoopAoeSelf']}
 
   const log = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1030,7 +1059,7 @@ test('Aoe - Nearby Opponents - Center', t => {
   move.criticalHit = Infinity
 
   const log = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: electrode, targets: [golem, electrode, cubone],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1050,7 +1079,7 @@ test('Aoe - Nearby Opponents - Left', t => {
   move.criticalHit = Infinity
 
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem, electrode, cubone],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1069,7 +1098,7 @@ test('Aoe - Everyone', t => {
   move.criticalHit = Infinity
 
   attack({
-    caster: magikarp, casters: [magikarp, golem],
+    caster: magikarp, casters: [magikarp, golem], casterParty: [magikarp, golem],
     target: cubone, targets: [electrode, cubone],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1093,7 +1122,7 @@ test('Aoe - Damage calc', t => {
 
   t.log('AOEDC', electrode.currentHp)
   const log = attack({
-    caster: magikarp, casters: [magikarp, golem],
+    caster: magikarp, casters: [magikarp, golem], casterParty: [magikarp, golem],
     target: electrode, targets: [electrode],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1109,7 +1138,7 @@ test('Aoe - Damage calc', t => {
   move2.power = 1.5
 
   log.push(attack({
-    caster: magikarp, casters: [magikarp, golem],
+    caster: magikarp, casters: [magikarp, golem], casterParty: [magikarp, golem],
     target: electrode, targets: [electrode],
     move: move2, field: FIELD_BAY, prefix: 'Your',
   }))
@@ -1129,14 +1158,14 @@ test('Substitute - Broke', t => {
 
   // Golem should set up sub first
   const log = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: {...Movepool.Substitute},
     field: FIELD_BAY, prefix: 'Your',
   })
   t.not(golem.currentHp, golem.totalHp, 'Golem took no penalty for using Substitute')
   log.push(attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   }))
@@ -1156,13 +1185,13 @@ test('Substitute - Sound', t => {
 
   // Golem should set up sub first
   const log = attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: {...Movepool.Substitute},
     field: FIELD_BAY, prefix: 'Your',
   })
   log.push(attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   }))
@@ -1189,7 +1218,7 @@ test('Item - Air Balloon', t => {
   move.accuracy = Infinity
 
   const log = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1197,7 +1226,7 @@ test('Item - Air Balloon', t => {
 
   const popMove = {...Movepool['Acid']}
   log.push(attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move: popMove, field: FIELD_BAY, prefix: 'Your',
   }))
@@ -1218,7 +1247,7 @@ test('Item - EQ hits everyone but floaters', t => {
   move.accuracy = Infinity
 
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem, magikarp],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1236,14 +1265,14 @@ test('Status - ProtectWide', t => {
   move.accuracy = Infinity
 
   attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
   t.is(golem.currentHp, golem.totalHp, 'No damage should be done')
 
   attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1266,7 +1295,7 @@ test('Status - Sleuthed and EyedUp', t => {
   move.accuracy = Infinity
 
   const log1 = attack({
-    caster: magikarp, casters: [magikarp],
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1278,7 +1307,7 @@ test('Status - Sleuthed and EyedUp', t => {
   move2.accuracy = Infinity
 
   attack({
-    caster: golem, casters: [golem],
+    caster: golem, casters: [golem], casterParty: [golem],
     target: magikarp, targets: [magikarp],
     move: move2, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1323,7 +1352,7 @@ test('Snowball', t => {
   const iceFang = {...Movepool['Ice Fang']}
   iceFang.accuracy = Infinity
   const log = attack({
-    caster: tyranitar, casters: [tyranitar],
+    caster: tyranitar, casters: [tyranitar], casterParty: [tyranitar],
     target: dragonite, targets: [dragonite],
     move: iceFang, field: FIELD_BAY, prefix: 'Your',
   })
@@ -1347,7 +1376,8 @@ test('Simple Z-Crystal activations', t => {
   tyranitar.heldItemKey = 'zdarkinium'
   tyranitar.heldItem = Inventory.zdarkinium
   const darkLog = tyranitar.heldItem!.onBattleStart!(tyranitar, tyranitar, false)
-  t.true(darkLog.msg.includes('Tyranitar added Black Hole Eclipse to its moveset'))
+  t.log(darkLog)
+  t.true(darkLog.msg.includes('Tyranitar has learned Black Hole Eclipse'))
   t.deepEqual(tyranitar.move, ['Black Hole Eclipse', 'Stone Edge', 'Feint Attack'], 'Move should be in first slot')
   t.is(tyranitar.movepool[0].name, 'Black Hole Eclipse')
   t.is(tyranitar.movepool[0].power, 1.8, `Black Hole power is ${tyranitar.movepool[0].power}//${Movepool['Feint Attack'].power}`)
@@ -1367,29 +1397,35 @@ test('Raichu Z-Crystal activations', t => {
   // Z-<Support>
   aRaichu1.heldItemKey = 'zdarkinium'
   aRaichu1.heldItem = Inventory.zdarkinium
+  aRaichu1.move = ['Thunderbolt', 'Psychic', 'Nasty Plot']
   const darkLog = aRaichu1.heldItem!.onBattleStart!(aRaichu1, aRaichu1, false)
-  t.true(darkLog.msg.includes("Raichu added Z-Nasty Plot to its moveset"))
+  t.log(darkLog)
+  t.true(darkLog.msg.includes("Raichu has learned Z-Nasty Plot"))
+  t.log('Z-Dark', aRaichu1.move)
   t.deepEqual(aRaichu1.move, ['Nasty Plot', 'Thunderbolt', 'Psychic', 'Nasty Plot'])
   t.is(aRaichu1.movepool[0].name, 'Z-Nasty Plot') // Nasty Plot maps to Z-Nasty Plot internally as `Z-NP` isn't a valid key.
 
   // A-Raichu & Raichu Crystal
   aRaichu1.heldItemKey = 'zaloraichium'
   aRaichu1.heldItem = Inventory.zaloraichium
+  aRaichu1.move = ['Nasty Plot', 'Thunderbolt', 'Psychic', 'Nasty Plot']
   const zRaiLog = aRaichu1.heldItem!.onBattleStart!(aRaichu1, aRaichu1, false)
-  t.log(aRaichu1, zRaiLog)
-  t.true(zRaiLog.msg.includes("Raichu added Stoked Sparksurfer to its moveset"))
+  t.log(aRaichu1)
+  t.log(zRaiLog)
+  t.true(zRaiLog.msg.includes("Raichu has learned Stoked Sparksurfer"))
   // Whoops we have the previous Z-move in there too. Doesn't make a big difference for this test though.
+  t.log('Alola', aRaichu1.move)
   t.deepEqual(aRaichu1.move, ['Stoked Sparksurfer', 'Nasty Plot', 'Thunderbolt', 'Psychic', 'Nasty Plot'])
   t.is(aRaichu1.movepool[0].name, 'Stoked Sparksurfer')
 
-  // TODO: A-Raichu4 & Raichu Crystal
+  // A-Raichu4 & Raichu Crystal
   aRaichu4.heldItemKey = 'zaloraichium'
   aRaichu4.heldItem = Inventory.zaloraichium
   const zRai4Log = aRaichu4.heldItem!.onBattleStart!(aRaichu4, aRaichu4, false)
   t.true(zRai4Log.msg.includes("Raichu's Z-Crystal failed to activate"))
   t.deepEqual(aRaichu4.move, ['Discharge', 'Psychic', 'Nasty Plot'])
 
-  // TODO: K-Raichu & Raichu Crystal
+  // K-Raichu & Raichu Crystal
   kRaichu.heldItemKey = 'zaloraichium'
   kRaichu.heldItem = Inventory.zaloraichium
   const zKRaiLog = kRaichu.heldItem!.onBattleStart!(kRaichu, kRaichu, false)
@@ -1408,7 +1444,7 @@ test('Damaging Z-Moves', t => {
 
   t.deepEqual(tyranitar.move, ['Black Hole Eclipse', 'Stone Edge', 'Feint Attack'], 'Move should be in first slot')
   const log = attack({
-    caster: tyranitar, casters: [tyranitar],
+    caster: tyranitar, casters: [tyranitar], casterParty: [tyranitar],
     target: dragonite, targets: [dragonite],
     move: tyranitar.movepool[0], field: FIELD_BAY, prefix: 'Your',
   })
@@ -1422,7 +1458,7 @@ test('Damaging Z-Moves', t => {
   dragonite.currentHp = 50
   dragonite.fainted = false
   const log2 = attack({
-    caster: tyranitar, casters: [tyranitar],
+    caster: tyranitar, casters: [tyranitar], casterParty: [tyranitar],
     target: dragonite, targets: [dragonite],
     move: Movepool['Stoked Sparksurfer'], field: FIELD_BAY, prefix: 'Your',
   })
@@ -1449,7 +1485,7 @@ test('Support Z-Moves', t => {
 
   // Use our modified Z-Nasty Plot
   const log = attack({
-    caster: aRaichu1, casters: [aRaichu1],
+    caster: aRaichu1, casters: [aRaichu1], casterParty: [aRaichu1],
     target: dragonite, targets: [dragonite],
     move: aRaichu1.movepool[0], field: FIELD_BAY, prefix: 'Your',
   })
@@ -1524,7 +1560,7 @@ test('Custom targeting - Follow Me, Spotlight, etc.', t => {
 
   // Spotlight is used on Tyranitar
   const log = attack({
-    caster: aRaichu1, casters: [aRaichu1],
+    caster: aRaichu1, casters: [aRaichu1], casterParty: [aRaichu1],
     target: tyranitar, targets: [dragonite, tyranitar],
     move: Movepool.Spotlight, field, prefix: 'Your',
   })
@@ -1534,7 +1570,7 @@ test('Custom targeting - Follow Me, Spotlight, etc.', t => {
   t.is(field.sides.Opposing.target?.species, 'Tyranitar')
   // Canonically the target is Dragonite
   log.push(attack({
-    caster: aRaichu1, casters: [aRaichu1],
+    caster: aRaichu1, casters: [aRaichu1], casterParty: [aRaichu1],
     target: dragonite, targets: [dragonite, tyranitar],
     move: Movepool.Thunderbolt, field, prefix: 'Your',
   }))
@@ -1546,7 +1582,7 @@ test('Custom targeting - Follow Me, Spotlight, etc.', t => {
   tyranitar.currentHp = 0
   tyranitar.fainted = true
   log.push(attack({
-    caster: aRaichu1, casters: [aRaichu1],
+    caster: aRaichu1, casters: [aRaichu1], casterParty: [aRaichu1],
     target: dragonite, targets: [dragonite, tyranitar],
     move: Movepool.Thunderbolt, field, prefix: 'Your',
   }))
@@ -1614,7 +1650,7 @@ test('Hidden Power works', t => {
 
   // Hidden Power is used on Tyranitar
   attack({
-    caster: aRaichu1, casters: [aRaichu1],
+    caster: aRaichu1, casters: [aRaichu1], casterParty: [aRaichu1],
     target: tyranitar, targets: [tyranitar],
     move: Movepool['Hidden Power'], field, prefix: 'Your',
   })
@@ -1692,7 +1728,7 @@ test('Amulet Coin is not eaten', t => {
   noop.power = 0
   noop.accuracy = Infinity
   const log = attack({
-    caster: tyranitar, casters: [tyranitar],
+    caster: tyranitar, casters: [tyranitar], casterParty: [tyranitar],
     target: aRaichu1, targets: [aRaichu1],
     move: noop, field, prefix: 'Your',
   })
@@ -1707,12 +1743,12 @@ test('Defog then Weather Ball', t => {
   const field = {...FIELD_BAY}
   field.weather = {...Weathers.Fog}
   const log = attack({
-    caster: tyranitar, casters: [tyranitar],
+    caster: tyranitar, casters: [tyranitar], casterParty: [tyranitar],
     target: aRaichu1, targets: [aRaichu1],
     move: {...Movepool.Defog}, field, prefix: 'Your',
   })
   log.push(attack({
-    caster: tyranitar, casters: [tyranitar],
+    caster: tyranitar, casters: [tyranitar], casterParty: [tyranitar],
     target: aRaichu1, targets: [aRaichu1],
     move: {...Movepool['Weather Ball']}, field, prefix: 'Your',
   }))
@@ -1781,6 +1817,7 @@ test('Slots: Switch-out moves work unless trapped', t => {
 
   // 1 slot each - No TTar
   aRaichu1.conditions = [ConditionMap.OnField]
+  tyranitar.fainted = false
   tyranitar.conditions = [ConditionMap.TrappedInBattle] // Doesn't apply until in-battle
   t.falsy(getCondition(tyranitar, 'OnField'))
   aRaichu1.speed = 2
@@ -1792,14 +1829,71 @@ test('Slots: Switch-out moves work unless trapped', t => {
   tyranitar.movepool = [voltSwitch]
   const location = Globe['US-MTV']
   // should set spikes, then fissure, then ttar gets hurt
-  const log = execute(
+  const log = new Log()
+  log.push(execute(
     [aRaichu1, tyranitar], [magikarp],
     battleOptions, location, battleRules
-  )
+  ))
   t.log(log)
   t.is(log.msg[6], "Magikarp's spAttack fell")
   t.is(log.msg[7], 'Raichu is getting out of Dodge!')
   t.is(log.msg[8], 'Thanks, Raichu.')
   t.true(log.msg[9].includes('Tyranitar!'))
   t.false(log.msg.includes('needs a recharge'), 'Tyranitar should not leave')
+})
+
+test('Dynamax Power', t => {
+  t.is(1.5, maxMovePower(1.2, 0.8)) // Stone Edge
+  t.is(1.3, maxMovePower(0.8, Infinity)) // Feint Attack
+  t.is(1.25, maxMovePower(0.75, 1)) // Fell Stinger
+  t.is(0, maxMovePower(0, Infinity)) // Splash
+})
+
+test('Dynamax', t => {
+  const tyranitar = {...TYRANITAR} // Base form
+  tyranitar.heldItemKey = 'dynamaxcandy'
+  tyranitar.heldItem = Inventory.dynamaxcandy
+  tyranitar.move = ['Stone Edge', 'Feint Attack']
+  t.deepEqual(tyranitar.move, ['Stone Edge', 'Feint Attack'], 'Confirm initial moves')
+
+  const maxLog = tyranitar.heldItem!.onBattleStart!(tyranitar, tyranitar, false)
+  t.true(maxLog.msg.includes("Tyranitar dynamaxed!"), 'Tyranitar should grow up')
+  t.deepEqual(tyranitar.move, ['Max Rockfall', 'Max Darkness'], 'Confirm DMax moves')
+  t.is(200, tyranitar.totalHp)
+  t.is(200, tyranitar.currentHp)
+  t.log(tyranitar.movepool)
+  t.is(1.5, tyranitar.movepool[0].power, `${tyranitar.movepool[0].name} should have different power`)
+  t.is(1.3, tyranitar.movepool[1].power, `${tyranitar.movepool[1].name} should have different power`)
+  t.is('Max Rockfall', tyranitar.movepool[0].name)
+
+  const cond = tyranitar.conditions!.find(c => c.name === 'Dynamaxed')
+  t.truthy(cond, 'Dynamaxed condition should exist')
+  t.deepEqual(cond!.p!.moves, ['Stone Edge', 'Feint Attack'], 'Confirm initial moves')
+})
+
+test('Gigantamax', t => {
+  const tyranitar = {...TYRANITAR} // Base form
+  // Gigantamax shouldn't work
+  tyranitar.heldItemKey = 'maxmushroom'
+  tyranitar.heldItem = Inventory.maxmushroom
+  tyranitar.move = ['Stone Edge', 'Feint Attack']
+  t.deepEqual(tyranitar.move, ['Stone Edge', 'Feint Attack'], 'Confirm initial moves')
+
+  const maxLog = tyranitar.heldItem!.onBattleStart!(tyranitar, tyranitar, false)
+  t.log(maxLog)
+  t.true(maxLog.msg.includes("Tyranitar does not like mushrooms"), 'Tyranitar has no GMax form')
+
+  const lapras = {...LAPRAS_V4} // Base form
+  // Gigantamax shouldn't work
+  lapras.heldItemKey = 'maxmushroom'
+  lapras.heldItem = Inventory.maxmushroom
+  t.deepEqual(lapras.move, ['Blizzard', 'Surf', 'Sing'], 'Confirm initial moves')
+
+  const gmaxLog = lapras.heldItem!.onBattleStart!(lapras, lapras, false)
+  t.log(gmaxLog)
+  t.log(lapras.movepool)
+  t.true(gmaxLog.msg.includes("Lapras gigantamaxed!"), 'Lapras has a GMax form')
+  t.is(1.5, lapras.movepool[0].power, `${lapras.movepool[0].name} should have different power`)
+  t.is(1.6, lapras.movepool[1].power, `${lapras.movepool[1].name} should have different power`)
+  t.deepEqual(lapras.move, ['G-Max Resonance', 'Max Geyser', 'Max Guard'], 'Confirm Gmax moves')
 })

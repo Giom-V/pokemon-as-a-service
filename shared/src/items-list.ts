@@ -1308,7 +1308,6 @@ const BERRY_TREASURE = (label): Berry => {
   return {
     label, category: 'berry',
     description: 'A rare berry.',
-     
     buy: 0, sell: 8,
     functional: false,
     growTime: 72, yield: {min: 2, max: 5},
@@ -2918,11 +2917,11 @@ const ITEMS_TRS = {
   }),
   [TX('tr', 'Double Team')]: genTr(99, 'Double Team', {
     buy: 0, sell: 7, functional: true,
-  }),/*
+  }),
   // Gen 8 moves
   [TX('tr', 'Life Dew')]: genTr(99, 'Life Dew',{
     buy: 0, sell: 5,
-  }),*/
+  }),
 }
 
 const ITEMS_KEY = {

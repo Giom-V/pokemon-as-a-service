@@ -238,6 +238,8 @@ interface StatusField {
   rageFist?: number
   stockpile?: number
   criticalHits?: number
+  moves?: MoveId[]
+  movepool?: Move[]
 }
 
 /**

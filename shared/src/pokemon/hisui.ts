@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const hisuiBuilder = {
   'potw-058-hisuian': ensurePkmnBuilder({
     species: 'Growlithe', type1: 'Fire', type2: 'Rock', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'FALSE',
     weight: 22.7,
     eggBase: 'potw-058-hisuian', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-059-hisuian'],
@@ -24,7 +24,7 @@ export const hisuiBuilder = {
   }),
   'potw-100-hisuian': ensurePkmnBuilder({
     species: 'Voltorb', type1: 'Electric', type2: 'Grass', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'FALSE',
     weight: 13, evolveTo: ['potw-101-hisuian'],
     eggBase: 'potw-100-hisuian', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `An enigmatic Pokémon that happens to bear a resemblance to a Poké Ball. When excited, it discharges the electric current it has stored in its belly, then lets out a great, uproarious laugh.`,
@@ -54,7 +54,7 @@ export const hisuiBuilder = {
   }),
   'potw-211-hisuian': ensurePkmnBuilder({
     species: 'Qwilfish', type1: 'Dark', type2: 'Poison', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'FALSE',
     weight: 3.9,
     eggBase: 'potw-211-hisuian', eggGroup: ['Water 2'], eggCycles: 20,
     evolveTo: ['potw-904'],
@@ -65,7 +65,7 @@ export const hisuiBuilder = {
   }),
   'potw-215-hisuian': ensurePkmnBuilder({
     species: 'Sneasel', type1: 'Fighting', type2: 'Poison', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'FALSE',
     weight: 27, evolveTo: ['potw-903'],
     eggBase: 'potw-215-hisuian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its sturdy, curved claws are ideal for traversing precipitous cliffs. From the tips of these claws drips a venom that infiltrates the nerves of any prey caught in Sneasel’s grasp.`,
@@ -96,7 +96,7 @@ export const hisuiBuilder = {
   // TODO: Add gender/form test for this one
   'potw-550-white_stripe': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
-    tiers: ['Traditional', 'Arceus Cup'], gender: ['male', 'female'],
+    tiers: ['Arceus Cup'], gender: ['male', 'female'],
     shiny: 'FALSE', weight: 18,
     eggBase: 'potw-550', eggGroup: ['Water 2'], eggCycles: 40,
     pokedex: `Though it differs from other Basculin in several respects, including demeanor—this one is gentle—I have categorized it as a regional form given the vast array of shared qualities.`,
@@ -114,7 +114,7 @@ export const hisuiBuilder = {
   }),
   'potw-570-hisuian': ensurePkmnBuilder({
     species: 'Zorua', type1: 'Normal', type2: 'Ghost', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'FALSE',
     weight: 12.5, levelAt: 30, levelTo: 'potw-571-hisuian',
     eggBase: 'potw-570-hisuian', eggGroup: ['Field'], eggCycles: 25,
     pokedex: `A once-departed soul, returned to life in Hisui. Derives power from resentment, which rises as energy atop its head and takes on the forms of foes. In this way, Zorua vents lingering malice.`,
@@ -144,7 +144,7 @@ export const hisuiBuilder = {
   }),
   'potw-705-hisuian': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'FALSE',
     weight: 68.5, evolveTo: ['potw-706-hisuian'],
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `A creature given to melancholy. I suspect its metallic shell developed as a result of the mucus on its skin reacting with the iron in Hisui’s water.`,
@@ -184,7 +184,7 @@ export const hisuiBuilder = {
   }),
   'potw-483-origin': ensurePkmnBuilder({
     species: 'Dialga', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 850,
     eggGroup: [], eggCycles: -1,
     pokedex: `Radiant light caused Dialga to take on a form bearing a striking resemblance to the creator Pokémon. Dialga now wields such colossal strength that one must conclude this is its true form.`,
@@ -194,7 +194,7 @@ export const hisuiBuilder = {
   }),
   'potw-484-origin': ensurePkmnBuilder({
     species: 'Palkia', type1: 'Water', type2: 'Dragon', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 660,
     eggGroup: [], eggCycles: -1,
     pokedex: `It soars across the sky in a form that greatly resembles the creator of all things. Perhaps this imitation of appearance is Palkia’s strategy for gaining Arceus’s powers.`,
@@ -234,7 +234,7 @@ export const hisuiBuilder = {
   }),
   'potw-902': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE',
     weight: 110, gender: ['male', 'female'],
     eggBase: 'potw-550-white_stripe', eggGroup: [], eggCycles: -1,
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
@@ -285,7 +285,7 @@ export const hisuiBuilder = {
   'potw-905': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
     syncableForms: ['incarnate', 'therian'], needForm: 'incarnate',
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 48,
     eggGroup: [], eggCycles: -1,
     pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
@@ -295,7 +295,7 @@ export const hisuiBuilder = {
   }),
   'potw-905-incarnate': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 48,
     eggGroup: [], eggCycles: -1,
     pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
@@ -305,7 +305,7 @@ export const hisuiBuilder = {
   }),
   'potw-905-therian': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 48,
     eggGroup: [], eggCycles: -1,
     pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
