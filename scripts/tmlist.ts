@@ -21,6 +21,46 @@ async function getTMsList(id) {
   return movesTM
 }
 
+async function getTMsListSwSh(rawName) {
+  const name = rawName.toLowerCase().replace(' ', '')
+  console.log(`https://serebii.net/pokedex-swsh/${name}/`)
+  const page = await fetch(`https://serebii.net/pokedex-swsh/${name}/`, {})
+  const text = await page.text()
+  const movesTM: string[] = []
+
+  // console.log(text)
+  validItems.forEach(([key, item]) => {
+    if (item.category === 'tms' || item.category === 'trs') {
+      const label = key.substring(3)
+      // <a href="...">MOVENAME</a>
+      if (text.includes(`>${label}<`)) {
+        movesTM.push(label)
+      }
+    }
+  })
+  return movesTM
+}
+
+async function getTMsListSv(rawName) {
+  const name = rawName.toLowerCase().replace(' ', '')
+  console.log(`https://serebii.net/pokedex-sv/${name}/`)
+  const page = await fetch(`https://serebii.net/pokedex-sv/${name}/`, {})
+  const text = await page.text()
+  const movesTM: string[] = []
+
+  // console.log(text)
+  validItems.forEach(([key, item]) => {
+    if (item.category === 'tms' || item.category === 'trs') {
+      const label = key.substring(3)
+      // <a href="...">MOVENAME</a>
+      if (text.includes(`>${label}<`)) {
+        movesTM.push(label)
+      }
+    }
+  })
+  return movesTM
+}
+
 async function getMoveTutors(id) {
   const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`, {})
   const text = await page.text()
@@ -54,6 +94,18 @@ function delay(ms) {
 
 const moveTmsRegex = (id) => new RegExp(`(potw-${id}['"]?:.*?moveTMs['"]?:).*?]`, 's');
 
+async function getTMsFor(id: number, pkmnObj: any) {
+  let tmlist: string[] = []
+  if (id < 810) {
+    tmlist = await getTMsList(id)
+  } else if (id < 899) {
+    tmlist = await getTMsListSwSh(pkmnObj[`potw-${id}`].species)
+  } else if (id < 1011) {
+    tmlist = await getTMsListSv(pkmnObj[`potw-${id}`].species)
+  }
+  return tmlist
+}
+
 (async () => {
   const res = await (async () => {
     if (process.argv[3] === 'tutor') {
@@ -64,20 +116,24 @@ const moveTmsRegex = (id) => new RegExp(`(potw-${id}['"]?:.*?moveTMs['"]?:).*?]`
     else if (process.argv[3] === 'replace') {
       // node tmlist.js 006 replace kanto
       const id = process.argv[2]
-      console.log(`Fetching and replacing TM/TR list for ${id}`)
-      const tmlist = await getTMsList(id)
       const region = process.argv[4]
-      const filepath = `./shared/src/pokemon/${region}.ts`
-      const pkmnData = fs.readFileSync(filepath, 'utf-8')
+      const filepath = `../functions/lib/shared/src/pokemon/${region}.js`
+      const datastore = require(filepath)
+      const pkmnObj = datastore[`${region}Builder`]
+
+      console.log(`Fetching and replacing TM/TR list for ${id}`)
+      const tmlist = await getTMsFor(parseInt(id), pkmnObj)
+      const sourcePath = `./shared/src/pokemon/${region}.ts`
+      const pkmnData = fs.readFileSync(sourcePath, 'utf-8')
       const newPkmnData = pkmnData.replace(moveTmsRegex(id), `$1 ${format(tmlist, '      ')}`)
       // console.log(newPkmnData)
-      fs.writeFileSync(filepath, newPkmnData)
+      fs.writeFileSync(sourcePath, newPkmnData)
       return tmlist
     }
     else if (process.argv[3] === 'replaceall') {
       // node tmlist.js 000 replaceall kanto
       const region = process.argv[4]
-      const filepath = `./functions/lib/shared/src/pokemon/${region}.js`
+      const filepath = `../functions/lib/shared/src/pokemon/${region}.js`
       const datastore = require(filepath)
       const pkmnObj = datastore[`${region}Builder`]
       const ids = Object.keys(pkmnObj).map(x => x.substring(5))
@@ -88,7 +144,7 @@ const moveTmsRegex = (id) => new RegExp(`(potw-${id}['"]?:.*?moveTMs['"]?:).*?]`
       for (const id of ids) {
         if (id.length > 3) console.log(`TODO: ${id}`)
         try {
-          const tmlist = await getTMsList(id)
+          const tmlist = getTMsFor(parseInt(id), pkmnObj)
           pkmnData = pkmnData.replace(moveTmsRegex(id), `$1 ${format(tmlist, '      ')}`)
           await delay(1000)
         } catch (e) {

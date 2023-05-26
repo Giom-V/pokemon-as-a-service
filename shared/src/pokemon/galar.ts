@@ -10,7 +10,18 @@ export const galarBuilder = {
     pokedex: `Living with a savage, seafaring people has toughened this Pokémon's body so much that parts of it have turned to iron.`,
     hp: 50, attack: 65, defense: 55, spAttack: 40, spDefense: 40, speed: 40,
     move: ['Metal Claw'],
-    moveTMs: []
+    moveTMs: [
+      'Dream Eater', 'Snore', 'Dig', 'Bide', 'Bubble Beam', 
+      'Thunderbolt', 'Zap Cannon', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 
+      'Swift', 'Shock Wave', 'Facade', 'Aerial Ace', 'Water Pulse', 
+      'Shadow Claw', 'Hyper Voice', 'Play Rough', 'Payback', 'Secret Power', 
+      'Cut', 'Dark Pulse', 'Protect', 'Swagger', 'Flatter', 
+      'Defense Curl', 'Mimic', 'Hypnosis', 'Nasty Plot', 'Amnesia', 
+      'Screech', 'Captivate', 'Sunny Day', 'Rain Dance', 'Embargo', 
+      'Charm', 'Fake Out', 'Attract', 'Knock Off', 'Substitute', 
+      'Hone Claws', 'Work Up', 'Endure', 'Confide', 'Flash', 
+      'Taunt', 'Odor Sleuth', 'Double Team', 
+    ],
   }),
   'potw-077-galarian': ensurePkmnBuilder({
     species: 'Ponyta', type1: 'Psychic',
@@ -21,7 +32,14 @@ export const galarBuilder = {
     pokedex: `Its small horn hides a healing power. With a few rubs from this Pokémon's horn, any slight wound you have will be healed.`,
     hp: 50, attack: 85, defense: 55, spAttack: 65, spDefense: 65, speed: 90,
     move: ['Confusion'],
-    moveTMs: []
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Double-Edge', 'Bide', 'Fire Blast', 
+      'Iron Tail', 'Swift', 'Overheat', 'Facade', 'Flame Wheel', 
+      'Secret Power', 'Fire Spin', 'Strength', 'Stomp', 'Protect', 
+      'Swagger', 'Mimic', 'Hypnosis', 'Will-O-Wisp', 'Agility', 
+      'Captivate', 'Sunny Day', 'Reflect', 'Quick Attack', 'Charm', 
+      'Attract', 'Substitute', 'Endure', 'Confide', 'Double Team', 
+    ],
   }),
   'potw-078-galarian': ensurePkmnBuilder({
     species: 'Rapidash', type1: 'Psychic', type2: 'Fairy',
@@ -31,7 +49,15 @@ export const galarBuilder = {
     pokedex: `Little can stand up to its psycho cut. Unleashed from this Pokémon's horn, the move will punch a hole right through a thick metal sheet.`,
     hp: 65, attack: 100, defense: 70, spAttack: 80, spDefense: 80, speed: 105,
     move: ['Psycho Cut', 'Dazzling Gleam'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Double-Edge', 'Bide', 
+      'Fire Blast', 'Iron Tail', 'Swift', 'Overheat', 'Facade', 
+      'Giga Impact', 'Flame Wheel', 'Secret Power', 'Fire Spin', 'Strength', 
+      'Stomp', 'Protect', 'Swagger', 'Mimic', 'Hypnosis', 
+      'Will-O-Wisp', 'Agility', 'Captivate', 'Sunny Day', 'Reflect', 
+      'Quick Attack', 'Charm', 'Attract', 'Substitute', 'Endure', 
+      'Confide', 'Double Team', 
+    ],
   }),
   'potw-079-galarian': ensurePkmnBuilder({
     species: 'Slowpoke', type1: 'Psychic',
@@ -42,7 +68,19 @@ export const galarBuilder = {
     pokedex: `Although this Pokémon is normally zoned out, its expression abruptly sharpens on occasion. The cause for this seems to lie in Slowpoke's diet.`,
     hp: 90, attack: 65, defense: 65, spAttack: 40, spDefense: 40, speed: 15,
     move: ['Confusion'],
-    moveTMs: []
+    moveTMs: [
+      'Dream Eater', 'Snore', 'Tri Attack', 'Dive', 'Dig', 
+      'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 
+      'Zap Cannon', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 
+      'Icy Wind', 'Swift', 'Facade', 'Water Pulse', 'Brine', 
+      'Bulldoze', 'Psyshock', 'Secret Power', 'Surf', 'Strength', 
+      'Rock Smash', 'Whirlpool', 'Stomp', 'Protect', 'Swagger', 
+      'Mimic', 'Thunder Wave', 'Calm Mind', 'Mud Sport', 'Amnesia', 
+      'Captivate', 'Hail', 'Sunny Day', 'Rain Dance', 'Reflect', 
+      'Light Screen', 'Safeguard', 'Belly Drum', 'Trick Room', 'Attract', 
+      'Substitute', 'Wonder Room', 'Telekinesis', 'Endure', 'Confide', 
+      'Flash', 'Double Team', 
+    ],
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Slowbro', type1: 'Poison', type2: 'Psychic',
@@ -52,7 +90,20 @@ export const galarBuilder = {
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
     hp: 50, attack: 65, defense: 55, spAttack: 40, spDefense: 40, speed: 40,
     move: ['Shell Side Arm', 'Psychic'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Ice Punch', 'Dream Eater', 'Snore', 'Tri Attack', 
+      'Dive', 'Dig', 'Bide', 'Bubble Beam', 'Psywave', 
+      'Fire Blast', 'Earthquake', 'Zap Cannon', 'Fury Cutter', 'Shadow Ball', 
+      'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Swift', 'Focus Punch', 
+      'Facade', 'Aerial Ace', 'Water Pulse', 'Brine', 'Bulldoze', 
+      'Psyshock', 'Giga Impact', 'Secret Power', 'Surf', 'Strength', 
+      'Rock Smash', 'Whirlpool', 'Stomp', 'Protect', 'Swagger', 
+      'Mimic', 'Thunder Wave', 'Calm Mind', 'Mud Sport', 'Iron Defense', 
+      'Amnesia', 'Captivate', 'Hail', 'Sunny Day', 'Rain Dance', 
+      'Reflect', 'Light Screen', 'Safeguard', 'Belly Drum', 'Trick Room', 
+      'Attract', 'Substitute', 'Wonder Room', 'Telekinesis', 'Endure', 
+      'Confide', 'Flash', 'Double Team', 
+    ],
   }),
   'potw-083-galarian': ensurePkmnBuilder({
     species: "Farfetch'd", type1: 'Fighting',
@@ -63,7 +114,15 @@ export const galarBuilder = {
     pokedex: `The Farfetch'd of the Galar region are brave warriors, and they wield thick, tough leeks in battle.`,
     hp: 52, attack: 95, defense: 55, spAttack: 58, spDefense: 62, speed: 55,
     move: ['Rock Smash'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Bide', 'Steel Wing', 'Mud-Slap', 'Fury Cutter', 
+      'Iron Tail', 'Swift', 'Facade', 'Aerial Ace', 'Fly', 
+      'Twister', 'Secret Power', 'Cut', 'Protect', 'Swagger', 
+      'Mimic', 'Swords Dance', 'Agility', 'Feather Dance', 'Captivate', 
+      'Defog', 'Sunny Day', 'Reflect', 'Quick Attack', 'Tailwind', 
+      'Attract', 'Knock Off', 'Substitute', 'Work Up', 'Endure', 
+      'Confide', 'Roost', 'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-110-galarian': ensurePkmnBuilder({
     species: 'Weezing', type1: 'Poison', type2: 'Fairy',
@@ -73,7 +132,16 @@ export const galarBuilder = {
     pokedex: `This Pokémon consumes particles that contaminate the air. Instead of leaving droppings, it expels clean air.`,
     hp: 65, attack: 90, defense: 120, spAttack: 85, spDefense: 70, speed: 60,
     move: ['Sludge Bomb', 'Strange Steam'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Bide', 'Thunderbolt', 'Sludge', 
+      'Psywave', 'Fire Blast', 'Zap Cannon', 'Rollout', 'Shadow Ball', 
+      'Shock Wave', 'Facade', 'Double Hit', 'Infestation', 'Giga Impact', 
+      'Payback', 'Secret Power', 'Dark Pulse', 'Protect', 'Swagger', 
+      'Mimic', 'Self-Destruct', 'Will-O-Wisp', 'Screech', 'Captivate', 
+      'Sunny Day', 'Rain Dance', 'Haze', 'Attract', 'Substitute', 
+      'Endure', 'Confide', 'Venom Drench', 'Flash', 'Taunt', 
+      'Double Team', 
+    ],
   }),
   'potw-122-galarian': ensurePkmnBuilder({
     species: 'Mr. Mime', type1: 'Ice', type2: 'Psychic',
@@ -84,7 +152,21 @@ export const galarBuilder = {
     pokedex: `Its talent is tap-dancing. It can also manipulate temperatures to create a floor of ice, which this Pokémon can kick up to use as a barrier.`,
     hp: 50, attack: 65, defense: 65, spAttack: 90, spDefense: 90, speed: 100,
     move: ['Freeze-Dry', 'Psybeam'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
+      'Dream Eater', 'Snore', 'Bide', 'Thunderbolt', 'Psywave', 
+      'Zap Cannon', 'Shadow Ball', 'Dynamic Punch', 'Icy Wind', 'Focus Punch', 
+      'Shock Wave', 'Facade', 'Aerial Ace', 'Charge Beam', 'Infestation', 
+      'Psyshock', 'Giga Impact', 'Dazzling Gleam', 'Payback', 'Secret Power', 
+      'Protect', 'Swagger', 'Mimic', 'Thunder Wave', 'Metronome', 
+      'Hypnosis', 'Confuse Ray', 'Calm Mind', 'Iron Defense', 'Nasty Plot', 
+      'Captivate', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen', 
+      'Tickle', 'Safeguard', 'Charm', 'Power Swap', 'Guard Swap', 
+      'Trick Room', 'Fake Out', 'Attract', 'Substitute', 'Wide Guard', 
+      'Quick Guard', 'Power Split', 'Wonder Room', 'Magic Room', 'Telekinesis', 
+      'Endure', 'Misty Terrain', 'Psychic Terrain', 'Confide', 'Flash', 
+      'Taunt', 'Double Team', 
+    ],
   }),
   'potw-144-galarian': ensurePkmnBuilder({
     species: 'Articuno', type1: 'Psychic', type2: 'Flying',
@@ -94,7 +176,16 @@ export const galarBuilder = {
     pokedex: `Its feather-like blades are composed of psychic energy and can shear through thick iron sheets as if they were paper.`,
     hp: 90, attack: 85, defense: 85, spAttack: 125, spDefense: 100, speed: 95,
     move: ['Freezing Glare', 'Hurricane'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Bide', 'Bubble Beam', 'Steel Wing', 
+      'Icy Wind', 'Swift', 'Facade', 'Aerial Ace', 'Water Pulse', 
+      'Ice Shard', 'Sky Drop', 'Frost Breath', 'Freeze-Dry', 'Giga Impact', 
+      'Fly', 'Twister', 'Secret Power', 'Ancient Power', 'Rock Smash', 
+      'Protect', 'Swagger', 'Mimic', 'Agility', 'Defog', 
+      'Hail', 'Sunny Day', 'Rain Dance', 'Sandstorm', 'Reflect', 
+      'Tailwind', 'Substitute', 'Endure', 'Mist', 'Confide', 
+      'Roost', 'Laser Focus', 'Aurora Veil', 'Double Team', 
+    ],
   }),
   'potw-145-galarian': ensurePkmnBuilder({
     species: 'Zapdos', type1: 'Fighting', type2: 'Flying',
@@ -104,7 +195,16 @@ export const galarBuilder = {
     pokedex: `When its feathers rub together, they produce a crackling sound like the zapping of electricity. That’s why this Pokémon is called Zapdos.`,
     hp: 90, attack: 125, defense: 90, spAttack: 85, spDefense: 90, speed: 100,
     move: ['Thunderous Kick', 'Drill Peck'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Bide', 'Thunderbolt', 'Zap Cannon', 
+      'Steel Wing', 'Swift', 'Shock Wave', 'Facade', 'Aerial Ace', 
+      'Charge Beam', 'Sky Drop', 'Giga Impact', 'Fly', 'Twister', 
+      'Secret Power', 'Ancient Power', 'Rock Smash', 'Protect', 'Swagger', 
+      'Mimic', 'Thunder Wave', 'Agility', 'Defog', 'Sunny Day', 
+      'Rain Dance', 'Sandstorm', 'Reflect', 'Light Screen', 'Tailwind', 
+      'Substitute', 'Endure', 'Confide', 'Flash', 'Roost', 
+      'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-146-galarian': ensurePkmnBuilder({
     species: 'Moltres', type1: 'Dark', type2: 'Flying',
@@ -114,7 +214,16 @@ export const galarBuilder = {
     pokedex: `This Pokémon’s sinister, flame-like aura will consume the spirit of any creature it hits. Victims become burned-out shadows of themselves.`,
     hp: 90, attack: 85, defense: 90, spAttack: 100, spDefense: 125, speed: 90,
     move: ['Fiery Wrath', 'Sky Attack'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Bide', 'Fire Blast', 
+      'Steel Wing', 'Swift', 'Overheat', 'Facade', 'Aerial Ace', 
+      'Sky Drop', 'Giga Impact', 'Burn Up', 'Fly', 'Twister', 
+      'Secret Power', 'Ancient Power', 'Fire Spin', 'Rock Smash', 'Protect', 
+      'Swagger', 'Mimic', 'Will-O-Wisp', 'Agility', 'Defog', 
+      'Sunny Day', 'Rain Dance', 'Sandstorm', 'Reflect', 'Safeguard', 
+      'Tailwind', 'Substitute', 'Endure', 'Confide', 'Roost', 
+      'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-199-galarian': ensurePkmnBuilder({
     species: 'Slowking', type1: 'Poison', type2: 'Psychic',
@@ -124,7 +233,19 @@ export const galarBuilder = {
     pokedex: `A combination of toxins and the shock of evolving has increased Shellder’s intelligence to the point that Shellder now controls Slowking.`,
     hp: 95, attack: 65, defense: 80, spAttack: 110, spDefense: 110, speed: 30,
     move: ['Acid', 'Eerie Spell'],
-    moveTMs: []
+    "moveTMs": [
+      'Hyper Beam', 'Ice Punch', 'Dream Eater', 'Snore', 'Dive', 
+      'Dig', 'Fire Blast', 'Earthquake', 'Zap Cannon', 'Fury Cutter', 
+      'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Swift', 
+      'Focus Punch', 'Facade', 'Water Pulse', 'Brine', 'Bulldoze', 
+      'Psyshock', 'Giga Impact', 'Secret Power', 'Surf', 'Strength', 
+      'Rock Smash', 'Whirlpool', 'Stomp', 'Protect', 'Swagger', 
+      'Mimic', 'Thunder Wave', 'Calm Mind', 'Mud Sport', 'Iron Defense', 
+      'Nasty Plot', 'Amnesia', 'Captivate', 'Hail', 'Sunny Day', 
+      'Rain Dance', 'Light Screen', 'Safeguard', 'Belly Drum', 'Trick Room', 
+      'Attract', 'Substitute', 'Wonder Room', 'Telekinesis', 'Endure', 
+      'Confide', 'Flash', 'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-222-galarian': ensurePkmnBuilder({
     species: 'Corsola', type1: 'Ghost',
@@ -135,7 +256,19 @@ export const galarBuilder = {
     pokedex: `Watch your step when wandering areas oceans once covered. What looks like a stone could be this Pokémon, and it will curse you if you kick it.`,
     hp: 60, attack: 55, defense: 100, spAttack: 65, spDefense: 100, speed: 30,
     move: ['Night Shade'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Bide', 'Bubble Beam', 'Earthquake', 
+      'Rollout', 'Shadow Ball', 'Icy Wind', 'Rock Tomb', 'Facade', 
+      'Water Pulse', 'Rock Slide', 'Stone Edge', 'Brine', 'Bulldoze', 
+      'Rock Blast', 'Head Smash', 'Liquidation', 'Icicle Spear', 'Nature Power', 
+      'Secret Power', 'Ancient Power', 'Surf', 'Strength', 'Rock Smash', 
+      'Whirlpool', 'Protect', 'Swagger', 'Defense Curl', 'Mimic', 
+      'Confuse Ray', 'Calm Mind', 'Iron Defense', 'Amnesia', 'Screech', 
+      'Captivate', 'Hail', 'Sunny Day', 'Rain Dance', 'Sandstorm', 
+      'Reflect', 'Light Screen', 'Safeguard', 'Aqua Ring', 'Ingrain', 
+      'Rock Polish', 'Endeavor', 'Attract', 'Substitute', 'Endure', 
+      'Mist', 'Confide', 'Double Team', 
+    ],
   }),
   'potw-263-galarian': ensurePkmnBuilder({
     species: 'Zigzagoon', type1: 'Dark', type2: 'Normal',
@@ -146,7 +279,17 @@ export const galarBuilder = {
     pokedex: `Its restlessness has it constantly running around. If it sees another Pokémon, it will purposely run into them in order to start a fight.`,
     hp: 38, attack: 30, defense: 41, spAttack: 30, spDefense: 41, speed: 60,
     move: ['Snarl', 'Tackle'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Thunderbolt', 'Mud-Slap', 'Fury Cutter', 
+      'Rollout', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 'Swift', 
+      'Shock Wave', 'Facade', 'Water Pulse', 'Charge Beam', 'Hyper Voice', 
+      'Secret Power', 'Surf', 'Cut', 'Rock Smash', 'Whirlpool', 
+      'Rock Climb', 'Protect', 'Swagger', 'Defense Curl', 'Mimic', 
+      'Thunder Wave', 'Mud Sport', 'Captivate', 'Sunny Day', 'Rain Dance', 
+      'Tickle', 'Belly Drum', 'Charm', 'Attract', 'Substitute', 
+      'Hone Claws', 'Work Up', 'Endure', 'Confide', 'Odor Sleuth', 
+      'Double Team', 
+    ],
   }),
   'potw-264-galarian': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Dark', type2: 'Normal',
@@ -157,7 +300,18 @@ export const galarBuilder = {
     pokedex: `It uses its long tongue to taunt opponents. Once the opposition is enraged, this Pokémon hurls itself at the opponent, tackling them forcefully.`,
     hp: 78, attack: 70, defense: 61, spAttack: 50, spDefense: 61, speed: 100,
     move: ['Night Slash', 'Take Down'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Thunderbolt', 
+      'Mud-Slap', 'Fury Cutter', 'Rollout', 'Shadow Ball', 'Iron Tail', 
+      'Icy Wind', 'Swift', 'Shock Wave', 'Facade', 'Water Pulse', 
+      'Shadow Claw', 'Charge Beam', 'Hyper Voice', 'Play Rough', 'Giga Impact', 
+      'Secret Power', 'Surf', 'Cut', 'Strength', 'Rock Smash', 
+      'Whirlpool', 'Rock Climb', 'Protect', 'Swagger', 'Defense Curl', 
+      'Mimic', 'Thunder Wave', 'Mud Sport', 'Captivate', 'Sunny Day', 
+      'Rain Dance', 'Tickle', 'Belly Drum', 'Charm', 'Switcheroo', 
+      'Attract', 'Substitute', 'Hone Claws', 'Work Up', 'Endure', 
+      'Confide', 'Odor Sleuth', 'Double Team', 
+    ],
   }),
   'potw-554-galarian': ensurePkmnBuilder({
     species: 'Darumaka', type1: 'Ice',
@@ -168,7 +322,14 @@ export const galarBuilder = {
     pokedex: `It lived in snowy areas for so long that its fire sac cooled off and atrophied. It now has an organ that generates cold instead.`,
     hp: 70, attack: 90, defense: 45, spAttack: 15, spDefense: 45, speed: 50,
     move: ['Ice Punch'],
-    moveTMs: []
+    moveTMs: [
+      'Solar Beam', 'Fire Punch', 'Snore', 'Dig', 'Fire Blast', 
+      'Rollout', 'Rock Tomb', 'Focus Punch', 'Overheat', 'Facade', 
+      'Extrasensory', 'Rock Slide', 'Flame Wheel', 'Secret Power', 'Superpower', 
+      'Strength', 'Rock Smash', 'Protect', 'Swagger', 'Will-O-Wisp', 
+      'Sunny Day', 'Belly Drum', 'Endeavor', 'Attract', 'Substitute', 
+      'Work Up', 'Endure', 'Confide', 'Taunt', 'Double Team', 
+    ],
   }),
   'potw-555-galarian': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice',
@@ -178,7 +339,16 @@ export const galarBuilder = {
     pokedex: `On days when blizzards blow through, it comes down to where people live. It stashes food in the snowball on its head, taking it home for later.`,
     hp: 105, attack: 140, defense: 55, spAttack: 30, spDefense: 55, speed: 95,
     move: ['Icicle Crash'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Fire Punch', 'Snore', 'Dig', 
+      'Fire Blast', 'Earthquake', 'Rollout', 'Rock Tomb', 'Focus Punch', 
+      'Overheat', 'Facade', 'Extrasensory', 'Rock Slide', 'Stone Edge', 
+      'Bulldoze', 'Giga Impact', 'Flame Wheel', 'Payback', 'Secret Power', 
+      'Superpower', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
+      'Will-O-Wisp', 'Bulk Up', 'Sunny Day', 'Belly Drum', 'Endeavor', 
+      'Attract', 'Substitute', 'Work Up', 'Endure', 'Confide', 
+      'Taunt', 'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-555-galarian_zen': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice', type2: 'Fire',
@@ -188,7 +358,16 @@ export const galarBuilder = {
     pokedex: `Anger has reignited its atrophied flame sac. This Pokémon spews fire everywhere as it rampages indiscriminately.`,
     hp: 105, attack: 160, defense: 55, spAttack: 30, spDefense: 55, speed: 135,
     move: ['Icicle Crash', 'Fire Punch'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Fire Punch', 'Snore', 'Dig', 
+      'Fire Blast', 'Earthquake', 'Rollout', 'Rock Tomb', 'Focus Punch', 
+      'Overheat', 'Facade', 'Extrasensory', 'Rock Slide', 'Stone Edge', 
+      'Bulldoze', 'Giga Impact', 'Flame Wheel', 'Payback', 'Secret Power', 
+      'Superpower', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
+      'Will-O-Wisp', 'Bulk Up', 'Sunny Day', 'Belly Drum', 'Endeavor', 
+      'Attract', 'Substitute', 'Work Up', 'Endure', 'Confide', 
+      'Taunt', 'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-562-galarian': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ground', type2: 'Ghost',
@@ -199,7 +378,15 @@ export const galarBuilder = {
     pokedex: `A clay slab with cursed engravings took possession of a Yamask. The slab is said to be absorbing the Yamask's dark power.`,
     hp: 38, attack: 55, defense: 85, spAttack: 30, spDefense: 65, speed: 30,
     move: ['Mud-Slap', 'Hex'],
-    moveTMs: []
+    moveTMs: [
+      'Dream Eater', 'Snore', 'Shadow Ball', 'Shock Wave', 'Facade', 
+      'Infestation', 'Payback', 'Secret Power', 'Dark Pulse', 'Protect', 
+      'Swagger', 'Will-O-Wisp', 'Calm Mind', 'Iron Defense', 'Nasty Plot', 
+      'Rain Dance', 'Haze', 'Safeguard', 'Embargo', 'Trick Room', 
+      'Attract', 'Knock Off', 'Substitute', 'Power Split', 'Guard Split', 
+      'Wonder Room', 'Telekinesis', 'Endure', 'Imprison', 'Confide', 
+      'Flash', 'Fake Tears', 'Double Team', 
+    ],
   }),
   'potw-618-galarian': ensurePkmnBuilder({
     species: 'Stunfisk', type1: 'Ground', type2: 'Steel',
@@ -209,7 +396,15 @@ export const galarBuilder = {
     pokedex: `Living in mud with a high iron content has given it a strong steel body.`,
     hp: 109, attack: 81, defense: 99, spAttack: 66, spDefense: 84, speed: 32,
     move: ['Mud Shot', 'Metal Claw'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Bide', 'Thunderbolt', 'Earthquake', 
+      'Mud-Slap', 'Rock Tomb', 'Shock Wave', 'Facade', 'Water Pulse', 
+      'Rock Slide', 'Stone Edge', 'Sludge Wave', 'Electroweb', 'Bulldoze', 
+      'Infestation', 'Spark', 'Mud Shot', 'Payback', 'Secret Power', 
+      'Surf', 'Protect', 'Swagger', 'Thunder Wave', 'Mud Sport', 
+      'Rain Dance', 'Sandstorm', 'Endeavor', 'Attract', 'Substitute', 
+      'Endure', 'Confide', 'Flash', 'Double Team', 
+    ],
   }),
   'potw-810': ensurePkmnBuilder({
     species: 'Grookey', type1: 'Grass',
@@ -220,7 +415,13 @@ export const galarBuilder = {
     pokedex: `When it uses its special stick to strike up a beat, the sound waves produced carry revitalizing energy to the plants and flowers in the area.`,
     hp: 50, attack: 65, defense: 50, spAttack: 40, spDefense: 40, speed: 65,
     move: ['Branch Poke'],
-    moveTMs: []
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Swift', 'Facade', 'Solar Blade', 
+      'Nature Power', 'Strength', 'Protect', 'Swords Dance', 'Screech', 
+      'Sunny Day', 'Endeavor', 'Fake Out', 'Attract', 'Knock Off', 
+      'Substitute', 'Leech Seed', 'Work Up', 'Endure', 'Grassy Terrain', 
+      'Taunt', 
+    ]
   }),
   'potw-811': ensurePkmnBuilder({
     species: 'Thwackey', type1: 'Grass',
@@ -231,7 +432,13 @@ export const galarBuilder = {
     pokedex: `The faster a Thwackey can beat out a rhythm with its two sticks, the more respect it wins from its peers.`,
     hp: 70, attack: 85, defense: 70, spAttack: 55, spDefense: 60, speed: 80,
     move: ['Wood Hammer'],
-    moveTMs: []
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Swift', 'Facade', 'Double Hit', 
+      'Solar Blade', 'Nature Power', 'Strength', 'Protect', 'Swords Dance', 
+      'Screech', 'Sunny Day', 'Endeavor', 'Fake Out', 'Attract', 
+      'Knock Off', 'Substitute', 'Leech Seed', 'Work Up', 'Endure', 
+      'Grassy Terrain', 'Taunt', 
+    ]
   }),
   'potw-812': ensurePkmnBuilder({
     species: 'Rillaboom', type1: 'Grass', 
@@ -241,7 +448,15 @@ export const galarBuilder = {
     pokedex: `By drumming, it taps into the power of its special tree stump. The roots of the stump follow its direction in battle.</tr><td class="fooy">Shield<td class="fooinfo">The one with the best drumming techniques becomes the boss of the troop. It has a gentle disposition and values harmony among its group.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/812-gi.png" loading="lazy" alt="Rillaboom Sprite" /><td class="foox">Sword<td class="fooinfo">Gigantamax energy has caused Rillaboom's stump to grow into a drum set that resembles a forest.</tr><td class="fooy">Shield<td class="fooinfo">Rillaboom has become one with its forest of drums and continues to lay down beats that shake all of Galar.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 100, attack: 125, defense: 90, spAttack: 60, spDefense: 70, speed: 85,
     move: ['Drum Beating'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Earthquake', 'Swift', 
+      'Facade', 'Leaf Storm', 'Hyper Voice', 'Bulldoze', 'Double Hit', 
+      'Giga Impact', 'Solar Blade', 'Body Press', 'Mud Shot', 'Nature Power', 
+      'Superpower', 'Strength', 'Protect', 'Bulk Up', 'Frenzy Plant', 
+      'Swords Dance', 'Screech', 'Sunny Day', 'Endeavor', 'Fake Out', 
+      'Attract', 'Knock Off', 'Substitute', 'Leech Seed', 'Work Up', 
+      'Endure', 'Grassy Terrain', 'Taunt', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Drum Solo',
       pokedex: `Gigantamax energy has caused Rillaboom's stump to grow into a drum set that resembles a forest.`
@@ -256,7 +471,12 @@ export const galarBuilder = {
     pokedex: `A warm-up of running around gets fire energy coursing through this Pokémon's body. Once that happens, it's ready to fight at full power.`,
     hp: 50, attack: 71, defense: 40, spAttack: 40, spDefense: 40, speed: 69,
     move: ['Ember'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Fire Blast', 'Swift', 'Overheat', 
+      'Facade', 'Mud Shot', 'Protect', 'Agility', 'Sunny Day', 
+      'Quick Attack', 'Attract', 'Substitute', 'Work Up', 'Endure', 
+      'Taunt', 
+    ]
   }),
   'potw-814': ensurePkmnBuilder({
     species: 'Raboot', type1: 'Fire',
@@ -267,7 +487,12 @@ export const galarBuilder = {
     pokedex: `Its thick and fluffy fur protects it from the cold and enables it to use hotter fire moves.`,
     hp: 65, attack: 86, defense: 60, spAttack: 55, spDefense: 60, speed: 94,
     move: ['Flame Charge'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Fire Blast', 'Swift', 'Overheat', 
+      'Facade', 'Mud Shot', 'Protect', 'Bulk Up', 'Agility', 
+      'Sunny Day', 'Quick Attack', 'Attract', 'Substitute', 'Work Up', 
+      'Endure', 'Taunt', 
+    ]
   }),
   'potw-815': ensurePkmnBuilder({
     species: 'Cinderace', type1: 'Fire', 
@@ -277,7 +502,13 @@ export const galarBuilder = {
     pokedex: `It juggles a pebble with its feet, turning it into a burning soccer ball. Its shots strike opponents hard and leave them scorched.</tr><td class="fooy">Shield<td class="fooinfo">It's skilled at both offense and defense, and it gets pumped up when cheered on. But if it starts showboating, it could put itself in a tough spot.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/815-gi.png" loading="lazy" alt="Cinderace Sprite" /><td class="foox">Sword<td class="fooinfo">Infused with Cinderace's fighting spirit, the gigantic Pyro Ball never misses its targets and completely roasts opponents.</tr><td class="fooy">Shield<td class="fooinfo">Gigantamax energy can sometimes cause the diameter of this Pokémon's fireball to exceed 300 feet.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 80, attack: 116, defense: 75, spAttack: 65, spDefense: 75, speed: 119,
     move: ['Pyro Ball'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Fire Punch', 'Snore', 'Double-Edge', 'Fire Blast', 
+      'Shadow Ball', 'Swift', 'Overheat', 'Facade', 'Giga Impact', 
+      'Mud Shot', 'Fire Spin', 'Protect', 'Bulk Up', 'Blast Burn', 
+      'Agility', 'Sunny Day', 'Quick Attack', 'Attract', 'Substitute', 
+      'Work Up', 'Endure', 'Taunt', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Fireball',
       pokedex: `Infused with Cinderace's fighting spirit, the gigantic Pyro Ball never misses its targets and completely roasts opponents.`,
@@ -292,7 +523,14 @@ export const galarBuilder = {
     pokedex: `When scared, this Pokémon cries. Its tears pack the chemical punch of 100 onions, and attackers won't be able to resist weeping.`,
     hp: 50, attack: 40, defense: 40, spAttack: 70, spDefense: 40, speed: 70,
     move: ['Water Gun'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dive', 'Swift', 'Facade', 'Water Pulse', 
+      'Ice Shard', 'Liquidation', 'Mud Shot', 'Surf', 'Whirlpool', 
+      'Weather Ball', 'Protect', 'Rain Dance', 'Reflect', 'Light Screen', 
+      'Haze', 'Safeguard', 'Aqua Ring', 'Attract', 'Substitute', 
+      'Soak', 'Work Up', 'Endure', 'Mist', 'Tearful Look', 
+      'Double Team', 
+    ]
   }),
   'potw-817': ensurePkmnBuilder({
     species: 'Drizzile', type1: 'Water',
@@ -303,7 +541,14 @@ export const galarBuilder = {
     pokedex: `A clever combatant, this Pokémon battles using water balloons created with moisture secreted from its palms.`,
     hp: 65, attack: 60, defense: 55, spAttack: 95, spDefense: 55, speed: 90,
     move: ['Liquidation'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dive', 'Swift', 'Facade', 'Water Pulse', 
+      'Ice Shard', 'Liquidation', 'Mud Shot', 'Surf', 'Whirlpool', 
+      'Weather Ball', 'Protect', 'Rain Dance', 'Reflect', 'Light Screen', 
+      'Haze', 'Safeguard', 'Aqua Ring', 'Attract', 'Substitute', 
+      'Soak', 'Work Up', 'Endure', 'Mist', 'Tearful Look', 
+      'Double Team', 
+    ]
   }),
   'potw-818': ensurePkmnBuilder({
     species: 'Inteleon', type1: 'Water', 
@@ -313,7 +558,9 @@ export const galarBuilder = {
     pokedex: `It has many hidden capabilities, such as fingertips that can shoot water and a membrane on its back that it can use to glide through the air.</tr><td class="fooy">Shield<td class="fooinfo">Its nictitating membranes let it pick out foes' weak points so it can precisely blast them with water that shoots from its fingertips at Mach 3.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/818-gi.png" loading="lazy" alt="Inteleon Sprite" /><td class="foox">Sword<td class="fooinfo">Gigantamax Inteleon's Water Gun move fires at Mach 7. As the Pokémon takes aim, it uses the crest on its head to gauge wind and temperature.</tr><td class="fooy">Shield<td class="fooinfo">It has excellent sniping skills. Shooting a berry rolling along over nine miles away is a piece of cake for this Pokémon.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 70, attack: 85, defense: 65, spAttack: 125, spDefense: 65, speed: 120,
     move: ['Snipe Shot'],
-    moveTMs: [],
+    moveTMs: [
+      
+    ],
     gmax: {
       gmaxMove: 'G-Max Hydrosnipe',
       pokedex: `Gigantamax Inteleon's Water Gun move fires at Mach 7. As the Pokémon takes aim, it uses the crest on its head to gauge wind and temperature.`,
@@ -328,7 +575,12 @@ export const galarBuilder = {
     pokedex: `Found throughout the Galar region, this Pokémon becomes uneasy if its cheeks are ever completely empty of berries.`,
     hp: 70, attack: 55, defense: 55, spAttack: 35, spDefense: 35, speed: 25,
     move: ['Tackle'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Rollout', 'Iron Tail', 'Facade', 
+      'Hyper Voice', 'Mud Shot', 'Payback', 'Protect', 'Defense Curl', 
+      'Amnesia', 'Belly Drum', 'Attract', 'Substitute', 'Endure', 
+      
+    ]
   }),
   'potw-820': ensurePkmnBuilder({
     species: 'Greedent', type1: 'Normal',
@@ -338,7 +590,13 @@ export const galarBuilder = {
     pokedex: `It stashes berries in its tail&#8212;so many berries that they fall out constantly. But this Pokémon is a bit slow-witted, so it doesn't notice the loss.`,
     hp: 120, attack: 95, defense: 95, spAttack: 55, spDefense: 75, speed: 20,
     move: ['Body Slam'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Rollout', 
+      'Iron Tail', 'Facade', 'Hyper Voice', 'Giga Impact', 'Body Press', 
+      'Mud Shot', 'Payback', 'Superpower', 'Protect', 'Defense Curl', 
+      'Swords Dance', 'Amnesia', 'Belly Drum', 'Attract', 'Substitute', 
+      'Endure', 
+    ]
   }),
   'potw-821': ensurePkmnBuilder({
     species: 'Rookidee', type1: 'Flying',
@@ -349,7 +607,13 @@ export const galarBuilder = {
     pokedex: `It will bravely challenge any opponent, no matter how powerful. This Pokémon benefits from every battle&#8212;even a defeat increases its strength a bit.`,
     hp: 38, attack: 47, defense: 35, spAttack: 33, spDefense: 35, speed: 57,
     move: ['Peck'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Swift', 'Facade', 'Power Trip', 'Fly', 
+      'Payback', 'Rock Smash', 'Protect', 'Swagger', 'Nasty Plot', 
+      'Agility', 'Defog', 'Tailwind', 'Attract', 'Substitute', 
+      'Hone Claws', 'Work Up', 'Endure', 'Taunt', 'Roost', 
+      'Fake Tears', 
+    ]
   }),
   'potw-822': ensurePkmnBuilder({
     species: 'Corvisquire', type1: 'Flying',
@@ -360,7 +624,13 @@ export const galarBuilder = {
     pokedex: `Smart enough to use tools in battle, these Pokémon have been seen picking up rocks and flinging them or using ropes to wrap up enemies.`,
     hp: 68, attack: 67, defense: 55, spAttack: 43, spDefense: 55, speed: 77,
     move: ['Drill Peck'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Swift', 'Facade', 'Power Trip', 'Fly', 
+      'Payback', 'Rock Smash', 'Protect', 'Swagger', 'Nasty Plot', 
+      'Agility', 'Defog', 'Tailwind', 'Attract', 'Substitute', 
+      'Hone Claws', 'Work Up', 'Endure', 'Taunt', 'Roost', 
+      'Fake Tears', 
+    ]
   }),
   'potw-823': ensurePkmnBuilder({
     species: 'Corviknight', type1: 'Flying', type2: 'Steel', 
@@ -370,7 +640,15 @@ export const galarBuilder = {
     pokedex: `This Pokémon reigns supreme in the skies of the Galar region. The black luster of its steel body could drive terror into the heart of any foe.</tr><td class="fooy">Shield<td class="fooinfo">With their great intellect and flying skills, these Pokémon very successfully act as the Galar region's airborne taxi service.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/823-gi.png" loading="lazy" alt="Corviknight Sprite" /><td class="foox">Sword<td class="fooinfo">Imbued with Gigantamax energy, its wings can whip up winds more forceful than any a hurricane could muster. The gusts blow everything away.</tr><td class="fooy">Shield<td class="fooinfo">The eight feathers on its back are called blade birds, and they can launch off its body to attack foes independently.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 98, attack: 87, defense: 105, spAttack: 53, spDefense: 85, speed: 67,
     move: ['Brave Bird', 'Steel Wing'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Steel Wing', 'Swift', 'Facade', 
+      'Flash Cannon', 'Giga Impact', 'Power Trip', 'Fly', 'Body Press', 
+      'Payback', 'Rock Smash', 'Protect', 'Swagger', 'Bulk Up', 
+      'Iron Defense', 'Nasty Plot', 'Agility', 'Screech', 'Metal Sound', 
+      'Defog', 'Reflect', 'Light Screen', 'Tailwind', 'Attract', 
+      'Substitute', 'Hone Claws', 'Work Up', 'Endure', 'Taunt', 
+      'Roost', 'Fake Tears', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Wind Rage',
       pokedex: `Imbued with Gigantamax energy, its wings can whip up winds more forceful than any a hurricane could muster. The gusts blow everything away.`,
@@ -385,7 +663,9 @@ export const galarBuilder = {
     pokedex: `A constant collector of information, this Pokémon is very smart. Very strong is what it isn't.`,
     hp: 25, attack: 20, defense: 20, spAttack: 25, spDefense: 45, speed: 45,
     move: ['Struggle Bug'],
-    moveTMs: []
+    moveTMs: [
+      'Infestation', 
+    ]
   }),
   'potw-825': ensurePkmnBuilder({
     species: 'Dottler', type1: 'Bug', type2: 'Psychic', 
@@ -396,7 +676,13 @@ export const galarBuilder = {
     pokedex: `It barely moves, but it's still alive. Hiding in its shell without food or water seems to have awakened its psychic powers.`,
     hp: 50, attack: 35, defense: 80, spAttack: 50, spDefense: 90, speed: 30,
     move: ['Struggle Bug', 'Confusion'],
-    moveTMs: []
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Shadow Ball', 'Facade', 'Infestation', 
+      'Psyshock', 'Body Press', 'Payback', 'Protect', 'Calm Mind', 
+      'Iron Defense', 'Reflect', 'Light Screen', 'Safeguard', 'Power Swap', 
+      'Guard Swap', 'Trick Room', 'Attract', 'Substitute', 'Wonder Room', 
+      'Magic Room', 'Endure', 'Imprison', 'Psychic Terrain', 
+    ]
   }),
   'potw-826': ensurePkmnBuilder({
     species: 'Orbeetle', type1: 'Bug', type2: 'Psychic', 
@@ -406,7 +692,14 @@ export const galarBuilder = {
     pokedex: `It's famous for its high level of intelligence, and the large size of its brain is proof that it also possesses immense psychic power.</tr><td class="fooy">Shield<td class="fooinfo">It emits psychic energy to observe and study what's around it&#8212;and what's around it can include things over six miles away.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/826-gi.png" loading="lazy" alt="Orbeetle Sprite" /><td class="foox">Sword<td class="fooinfo">Its brain has grown to a gargantuan size, as has the rest of its body. This Pokémon's intellect and psychic abilities are overpowering.</tr><td class="fooy">Shield<td class="fooinfo">If it were to utilize every last bit of its power, it could control the minds of every living being in its vicinity.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 60, attack: 45, defense: 110, spAttack: 80, spDefense: 120, speed: 90,
     move: ['Bug Buzz', 'Psychic'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Shadow Ball', 'Facade', 
+      'Infestation', 'Psyshock', 'Giga Impact', 'Body Press', 'Payback', 
+      'Protect', 'Hypnosis', 'Confuse Ray', 'Calm Mind', 'Iron Defense', 
+      'Agility', 'Reflect', 'Light Screen', 'Safeguard', 'Power Swap', 
+      'Guard Swap', 'Trick Room', 'Attract', 'Substitute', 'Wonder Room', 
+      'Magic Room', 'Endure', 'Imprison', 'Psychic Terrain', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Gravitas',
       pokedex: `Its brain has grown to a gargantuan size, as has the rest of its body. This Pokémon's intellect and psychic abilities are overpowering.`,
@@ -421,7 +714,13 @@ export const galarBuilder = {
     pokedex: `Aided by the soft pads on its feet, it silently raids the food stores of other Pokémon. It survives off its ill-gotten gains.`,
     hp: 40, attack: 28, defense: 28, spAttack: 47, spDefense: 52, speed: 50,
     move: ['Beat Up'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Swift', 'Facade', 'Play Rough', 
+      'Mud Shot', 'Beat Up', 'Protect', 'Nasty Plot', 'Agility', 
+      'Screech', 'Quick Attack', 'Attract', 'Knock Off', 'Substitute', 
+      'Hone Claws', 'Quick Guard', 'Endure', 'Taunt', 'Fake Tears', 
+      
+    ]
   }),
   'potw-828': ensurePkmnBuilder({
     species: 'Thievul', type1: 'Dark', 
@@ -431,7 +730,14 @@ export const galarBuilder = {
     pokedex: `It secretly marks potential targets with a scent. By following the scent, it stalks its targets and steals from them when they least expect it.`,
     hp: 70, attack: 58, defense: 58, spAttack: 87, spDefense: 92, speed: 90,
     move: ['Foul Play'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Shadow Ball', 'Swift', 
+      'Facade', 'Shadow Claw', 'Play Rough', 'Giga Impact', 'Mud Shot', 
+      'Beat Up', 'Dark Pulse', 'Protect', 'Nasty Plot', 'Agility', 
+      'Screech', 'Quick Attack', 'Attract', 'Knock Off', 'Substitute', 
+      'Hone Claws', 'Quick Guard', 'Endure', 'Taunt', 'Fake Tears', 
+      
+    ]
   }),
   'potw-829': ensurePkmnBuilder({
     species: 'Gossifleur', type1: 'Grass', 
@@ -442,7 +748,12 @@ export const galarBuilder = {
     pokedex: `It anchors itself in the ground with its single leg, then basks in the sun. After absorbing enough sunlight, its petals spread as it blooms brilliantly.`,
     hp: 40, attack: 40, defense: 60, spAttack: 40, spDefense: 60, speed: 10,
     move: ['Leaf Tornado'],
-    moveTMs: []
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Facade', 'Leaf Storm', 'Hyper Voice', 
+      'Leafage', 'Protect', 'Poison Powder', 'Sunny Day', 'Light Screen', 
+      'Charm', 'Attract', 'Substitute', 'Leech Seed', 'Endure', 
+      'Grassy Terrain', 'Sweet Scent', 
+    ]
   }),
   'potw-830': ensurePkmnBuilder({
     species: 'Eldegoss', type1: 'Grass', 
@@ -452,7 +763,13 @@ export const galarBuilder = {
     pokedex: `The seeds attached to its cotton fluff are full of nutrients. It spreads them on the wind so that plants and other Pokémon can benefit from them.`,
     hp: 60, attack: 50, defense: 90, spAttack: 80, spDefense: 120, speed: 60,
     move: ['Leaf Storm'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Facade', 'Leaf Storm', 
+      'Hyper Voice', 'Giga Impact', 'Leafage', 'Weather Ball', 'Protect', 
+      'Poison Powder', 'Cotton Spore', 'Sunny Day', 'Light Screen', 'Charm', 
+      'Attract', 'Substitute', 'Leech Seed', 'Cotton Guard', 'Endure', 
+      'Grassy Terrain', 'Sweet Scent', 
+    ]
   }),
   'potw-831': ensurePkmnBuilder({
     species: 'Wooloo', type1: 'Normal', 
@@ -463,7 +780,12 @@ export const galarBuilder = {
     pokedex: `Its curly fleece is such an effective cushion that this Pokémon could fall off a cliff and stand right back up at the bottom, unharmed.`,
     hp: 42, attack: 40, defense: 55, spAttack: 40, spDefense: 45, speed: 48,
     move: ['Tackle'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Facade', 'Payback', 'Stomp', 
+      'Protect', 'Swagger', 'Defense Curl', 'Thunder Wave', 'Agility', 
+      'Guard Swap', 'Attract', 'Substitute', 'Guard Split', 'Cotton Guard', 
+      'Endure', 
+    ]
   }),
   'potw-832': ensurePkmnBuilder({
     species: 'Dubwool', type1: 'Normal', 
@@ -473,7 +795,13 @@ export const galarBuilder = {
     pokedex: `Weave a carpet from its springy wool, and you end up with something closer to a trampoline. You'll start to bounce the moment you set foot on it.`,
     hp: 72, attack: 80, defense: 100, spAttack: 60, spDefense: 90, speed: 88,
     move: ['Double-Edge'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Facade', 'Giga Impact', 
+      'Body Press', 'Payback', 'Stomp', 'Protect', 'Swagger', 
+      'Defense Curl', 'Thunder Wave', 'Swords Dance', 'Agility', 'Guard Swap', 
+      'Attract', 'Substitute', 'Guard Split', 'Cotton Guard', 'Endure', 
+      
+    ]
   }),
   'potw-833': ensurePkmnBuilder({
     species: 'Chewtle', type1: 'Water', 
@@ -484,7 +812,11 @@ export const galarBuilder = {
     pokedex: `Apparently the itch of its teething impels it to snap its jaws at anything in front of it.`,
     hp: 50, attack: 64, defense: 50, spAttack: 38, spDefense: 38, speed: 44,
     move: ['Water Gun'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dive', 'Facade', 'Liquidation', 'Mud Shot', 
+      'Payback', 'Surf', 'Whirlpool', 'Protect', 'Rain Dance', 
+      'Attract', 'Substitute', 'Endure', 
+    ]
   }),
   'potw-834': ensurePkmnBuilder({
     species: 'Drednaw', type1: 'Water', type2: 'Rock', 
@@ -494,8 +826,16 @@ export const galarBuilder = {
     pokedex: `With jaws that can shear through steel rods, this highly aggressive Pokémon chomps down on its unfortunate prey.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon rapidly extends its retractable neck to sink its sharp fangs into distant enemies and take them down.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/834-gi.png" loading="lazy" alt="Drednaw Sprite" /><td class="foox">Sword<td class="fooinfo">It responded to Gigantamax energy by becoming bipedal. First it comes crashing down on foes, and then it finishes them off with its massive jaws.</tr><td class="fooy">Shield<td class="fooinfo">In the Galar region, there's a tale about this Pokémon chewing up a mountain and using the rubble to stop a flood.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 90, attack: 115, defense: 90, spAttack: 48, spDefense: 68, speed: 74,
     move: ['Liquidation', 'Rock Tomb'],
-    moveTMs: [],
-    // gmax: { FIXME
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dive', 'Dig', 'Earthquake', 
+      'Iron Tail', 'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 
+      'Bulldoze', 'Rock Blast', 'Head Smash', 'Giga Impact', 'Liquidation', 
+      'Razor Shell', 'Body Press', 'Mud Shot', 'Payback', 'Superpower', 
+      'Sand Tomb', 'Surf', 'Whirlpool', 'Waterfall', 'Protect', 
+      'Swords Dance', 'Iron Defense', 'Rain Dance', 'Sandstorm', 'Rock Polish', 
+      'Attract', 'Substitute', 'Endure', 
+    ],
+    // gmax: {
     //   gmaxMove: 'G-Max Stonesurge',
     //   pokedex: `It responded to Gigantamax energy by becoming bipedal. First it comes crashing down on foes, and then it finishes them off with its massive jaws.`,
     // },
@@ -509,7 +849,12 @@ export const galarBuilder = {
     pokedex: `This Pokémon is very popular as a herding dog in the Galar region. As it runs, it generates electricity from the base of its tail.`,
     hp: 59, attack: 45, defense: 50, spAttack: 40, spDefense: 50, speed: 26,
     move: ['Nuzzle'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Dig', 'Thunderbolt', 'Swift', 
+      'Facade', 'Nuzzle', 'Play Rough', 'Spark', 'Protect', 
+      'Thunder Wave', 'Charm', 'Attract', 'Substitute', 'Endure', 
+      
+    ]
   }),
   'potw-836': ensurePkmnBuilder({
     species: 'Boltund', type1: 'Electric', 
@@ -519,7 +864,13 @@ export const galarBuilder = {
     pokedex: `This Pokémon generates electricity and channels it into its legs to keep them going strong. Boltund can run nonstop for three full days.`,
     hp: 69, attack: 90, defense: 60, spAttack: 90, spDefense: 60, speed: 121,
     move: ['Wild Charge'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Thunderbolt', 
+      'Swift', 'Facade', 'Hyper Voice', 'Nuzzle', 'Play Rough', 
+      'Spark', 'Giga Impact', 'Protect', 'Thunder Wave', 'Bulk Up', 
+      'Agility', 'Charm', 'Attract', 'Substitute', 'Endure', 
+      'Electric Terrain', 
+    ]
   }),
   'potw-837': ensurePkmnBuilder({
     species: 'Rolycoly', type1: 'Rock', 
@@ -530,7 +881,13 @@ export const galarBuilder = {
     pokedex: `Most of its body has the same composition as coal. Fittingly, this Pokémon was first discovered in coal mines about 400 years ago.`,
     hp: 30, attack: 40, defense: 50, spAttack: 40, spDefense: 50, speed: 30,
     move: ['Smack Down'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Mud-Slap', 'Rock Tomb', 'Facade', 
+      'Rock Slide', 'Stone Edge', 'Rock Blast', 'Ancient Power', 'Sand Tomb', 
+      'Protect', 'Self-Destruct', 'Will-O-Wisp', 'Iron Defense', 'Sandstorm', 
+      'Reflect', 'Rock Polish', 'Attract', 'Substitute', 'Endure', 
+      
+    ]
   }),
   'potw-838': ensurePkmnBuilder({
     species: 'Carkol', type1: 'Rock', type2: 'Fire', 
@@ -541,7 +898,14 @@ export const galarBuilder = {
     pokedex: `It forms coal inside its body. Coal dropped by this Pokémon once helped fuel the lives of people in the Galar region.`,
     hp: 80, attack: 60, defense: 90, spAttack: 60, spDefense: 70, speed: 50,
     move: ['Rock Blast', 'Flame Charge'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Fire Blast', 'Mud-Slap', 'Rock Tomb', 
+      'Overheat', 'Facade', 'Rock Slide', 'Stone Edge', 'Rock Blast', 
+      'Burn Up', 'Body Press', 'Ancient Power', 'Fire Spin', 'Sand Tomb', 
+      'Protect', 'Self-Destruct', 'Will-O-Wisp', 'Iron Defense', 'Sandstorm', 
+      'Reflect', 'Rock Polish', 'Attract', 'Substitute', 'Endure', 
+      
+    ]
   }),
   'potw-839': ensurePkmnBuilder({
     species: 'Coalossal', type1: 'Rock', type2: 'Fire', 
@@ -551,7 +915,15 @@ export const galarBuilder = {
     pokedex: `It's usually peaceful, but the vandalism of mines enrages it. Offenders will be incinerated with flames that reach 2,700 degrees Fahrenheit.</tr><td class="fooy">Shield<td class="fooinfo">While it's engaged in battle, its mountain of coal will burn bright red, sending off sparks that scorch the surrounding area.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/839-gi.png" loading="lazy" alt="Coalossal Sprite" /><td class="foox">Sword<td class="fooinfo">Its body is a colossal stove. With Gigantamax energy stoking the fire, this Pokémon's flame burns hotter than 3,600 degrees Fahrenheit.</tr><td class="fooy">Shield<td class="fooinfo">When Galar was hit by a harsh cold wave, this Pokémon served as a giant heating stove and saved many lives.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 110, attack: 80, defense: 120, spAttack: 80, spDefense: 90, speed: 30,
     move: ['Heat Crash', 'Ancient Power'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Fire Punch', 'Snore', 'Dig', 
+      'Fire Blast', 'Earthquake', 'Mud-Slap', 'Rock Tomb', 'Overheat', 
+      'Facade', 'Rock Slide', 'Stone Edge', 'Bulldoze', 'Rock Blast', 
+      'Giga Impact', 'Burn Up', 'Body Press', 'Ancient Power', 'Fire Spin', 
+      'Sand Tomb', 'Protect', 'Self-Destruct', 'Will-O-Wisp', 'Iron Defense', 
+      'Sandstorm', 'Reflect', 'Rock Polish', 'Attract', 'Substitute', 
+      'Endure', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Volcalith',
       pokedex: `Its body is a colossal stove. With Gigantamax energy stoking the fire, this Pokémon's flame burns hotter than 3,600 degrees Fahrenheit.`
@@ -566,7 +938,9 @@ export const galarBuilder = {
     pokedex: `It spends its entire life inside an apple. It hides from its natural enemies, bird Pokémon, by pretending it's just an apple and nothing more.`,
     hp: 40, attack: 40, defense: 80, spAttack: 40, spDefense: 40, speed: 20,
     move: ['Astonish'],
-    moveTMs: []
+    moveTMs: [
+      'Rollout', 'Defense Curl', 'Draco Meteor', 'Attract', 
+    ]
   }),
   'potw-841': ensurePkmnBuilder({
     species: 'Flapple', type1: 'Grass', type2: 'Dragon', 
@@ -576,7 +950,13 @@ export const galarBuilder = {
     pokedex: `It ate a sour apple, and that induced its evolution. In its cheeks, it stores an acid capable of causing chemical burns.</tr><td class="fooy">Shield<td class="fooinfo">It flies on wings of apple skin and spits a powerful acid. It can also change its shape into that of an apple.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/841-gi.png" loading="lazy" alt="Flapple Sprite" /><td class="foox">Sword<td class="fooinfo">Under the influence of Gigantamax energy, it produces much more sweet nectar, and its shape has changed to resemble a giant apple.</tr><td class="fooy">Shield<td class="fooinfo">If it stretches its neck, the strong aroma of its nectar pours out. The scent is so sickeningly sweet that one whiff makes other Pokémon faint.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 70, attack: 110, defense: 80, spAttack: 95, spDefense: 60, speed: 70,
     move: ['Grav Apple', 'Dragon Rush'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Rollout', 'Dragon Breath', 
+      'Facade', 'Giga Impact', 'Dragon Pulse', 'Fly', 'Twister', 
+      'Protect', 'Defense Curl', 'Dragon Dance', 'Draco Meteor', 'Iron Defense', 
+      'Sunny Day', 'Attract', 'Substitute', 'Leech Seed', 'Endure', 
+      
+    ],
     gmax: {
       gmaxMove: 'G-Max Tartness',
       pokedex: `Under the influence of Gigantamax energy, it produces much more sweet nectar, and its shape has changed to resemble a giant apple.`,
@@ -590,7 +970,14 @@ export const galarBuilder = {
     pokedex: `Eating a sweet apple caused its evolution. A nectarous scent wafts from its body, luring in the bug Pokémon it preys on.</tr><td class="fooy">Shield<td class="fooinfo">Its body is covered in sweet nectar, and the skin on its back is especially yummy. Children used to have it as a snack.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/842-gi.png" loading="lazy" alt="Appletun Sprite" /><td class="foox">Sword<td class="fooinfo">It blasts its opponents with massive amounts of sweet, sticky nectar, drowning them under the deluge.</tr><td class="fooy">Shield<td class="fooinfo">Due to Gigantamax energy, this Pokémon's nectar has thickened. The increased viscosity lets the nectar absorb more damage than before.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 110, attack: 85, defense: 80, spAttack: 100, spDefense: 80, speed: 30,
     move: ['Apple Acid', 'Dragon Pulse'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Earthquake', 'Rollout', 
+      'Facade', 'Bulldoze', 'Giga Impact', 'Dragon Pulse', 'Body Press', 
+      'Payback', 'Superpower', 'Stomp', 'Protect', 'Defense Curl', 
+      'Draco Meteor', 'Iron Defense', 'Amnesia', 'Sunny Day', 'Reflect', 
+      'Light Screen', 'Safeguard', 'Attract', 'Substitute', 'Leech Seed', 
+      'Endure', 'Sweet Scent', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Sweetness',
       pokedex: `It blasts its opponents with massive amounts of sweet, sticky nectar, drowning them under the deluge.`,
@@ -605,7 +992,12 @@ export const galarBuilder = {
     pokedex: `As it digs, it swallows sand and stores it in its neck pouch. The pouch can hold more than 17 pounds of sand.`,
     hp: 52, attack: 57, defense: 75, spAttack: 35, spDefense: 50, speed: 46,
     move: ['Dig'],
-    moveTMs: [],
+    moveTMs: [
+      'Snore', 'Dig', 'Earthquake', 'Mud-Slap', 'Facade', 
+      'Bulldoze', 'Mud Shot', 'Sand Tomb', 'Protect', 'Screech', 
+      'Sandstorm', 'Attract', 'Substitute', 'Coil', 'Endure', 
+      
+    ],
   }),
   'potw-844': ensurePkmnBuilder({
     species: 'Sandaconda', type1: 'Ground', 
@@ -615,7 +1007,13 @@ export const galarBuilder = {
     pokedex: `When it contracts its body, over 220 pounds of sand sprays from its nose. If it ever runs out of sand, it becomes disheartened.</tr><td class="fooy">Shield<td class="fooinfo">Its unique style of coiling allows it to blast sand out of its sand sac more efficiently.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/844-gi.png" loading="lazy" alt="Sandaconda Sprite" /><td class="foox">Sword<td class="fooinfo">Its sand pouch has grown to tremendous proportions. More than 1,000,000 tons of sand now swirl around its body.</tr><td class="fooy">Shield<td class="fooinfo">Sand swirls around its body with such speed and power that it could pulverize a skyscraper.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 72, attack: 107, defense: 125, spAttack: 65, spDefense: 70, speed: 71,
     move: ['Sand Tomb'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Mud-Slap', 
+      'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 'Bulldoze', 
+      'Rock Blast', 'Giga Impact', 'Body Press', 'Mud Shot', 'Sand Tomb', 
+      'Protect', 'Iron Defense', 'Screech', 'Sandstorm', 'Attract', 
+      'Substitute', 'Coil', 'Endure', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Sandblast',
       pokedex: `Its sand pouch has grown to tremendous proportions. More than 1,000,000 tons of sand now swirl around its body.`,
@@ -630,7 +1028,14 @@ export const galarBuilder = {
     pokedex: `It's so strong that it can knock out some opponents in a single hit, but it also may forget what it's battling midfight.</tr><td class="fooy">Shield<td class="fooinfo">This hungry Pokémon swallows Arrokuda whole. Occasionally, it makes a mistake and tries to swallow a Pokémon other than its preferred prey.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/845-gu.png" loading="lazy" alt="Cramorant Sprite" /><td class="foox">Sword<td class="fooinfo">Cramorant's gluttony led it to try to swallow an Arrokuda whole, which in turn led to Cramorant getting an Arrokuda stuck in its throat.</tr><td class="fooy">Shield<td class="fooinfo">The slightest shock is sometimes enough to get this Pokémon to spit out the Arrokuda lodged in its throat.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/845-go.png" loading="lazy" alt="Cramorant Sprite" /><td class="foox">Sword<td class="fooinfo">This Cramorant has accidentally gotten a Pikachu lodged in its gullet. Cramorant is choking a little, but it isn't really bothered.</tr><td class="fooy">Shield<td class="fooinfo">The half-swallowed Pikachu is so startled that it isn't struggling yet, but it's still looking for a chance to strike back.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 70, attack: 85, defense: 55, spAttack: 85, spDefense: 95, speed: 85,
     move: ['Drill Peck', 'Hydro Pump'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dive', 'Steel Wing', 'Icy Wind', 
+      'Facade', 'Aerial Ace', 'Giga Impact', 'Liquidation', 'Fly', 
+      'Superpower', 'Surf', 'Whirlpool', 'Weather Ball', 'Protect', 
+      'Amnesia', 'Agility', 'Feather Dance', 'Defog', 'Rain Dance', 
+      'Aqua Ring', 'Attract', 'Substitute', 'Endure', 'Roost', 
+      
+    ]
   }),
   'potw-846': ensurePkmnBuilder({
     species: 'Arrokuda', type1: 'Water', 
@@ -641,7 +1046,12 @@ export const galarBuilder = {
     pokedex: `If it sees any movement around it, this Pokémon charges for it straightaway, leading with its sharply pointed jaw. It's very proud of that jaw.`,
     hp: 41, attack: 63, defense: 40, spAttack: 40, spDefense: 30, speed: 66,
     move: ['Aqua Jet'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Dive', 'Swift', 'Facade', 
+      'Close Combat', 'Liquidation', 'Whirlpool', 'Waterfall', 'Protect', 
+      'Agility', 'Rain Dance', 'Acupressure', 'Attract', 'Substitute', 
+      'Endure', 'Laser Focus', 
+    ]
   }),
   'potw-847': ensurePkmnBuilder({
     species: 'Barraskewda', type1: 'Water', 
@@ -651,7 +1061,13 @@ export const galarBuilder = {
     pokedex: `This Pokémon has a jaw that's as sharp as a spear and as strong as steel. Apparently Barraskewda's flesh is surprisingly tasty, too.`,
     hp: 61, attack: 123, defense: 60, spAttack: 60, spDefense: 50, speed: 136,
     move: ['Liquidation'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Dive', 'Swift', 
+      'Facade', 'Close Combat', 'Giga Impact', 'Liquidation', 'Surf', 
+      'Whirlpool', 'Waterfall', 'Protect', 'Agility', 'Rain Dance', 
+      'Acupressure', 'Attract', 'Substitute', 'Endure', 'Laser Focus', 
+      
+    ]
   }),
   'potw-848': ensurePkmnBuilder({
     species: 'Toxel', type1: 'Electric', type2: 'Poison', 
@@ -662,7 +1078,11 @@ export const galarBuilder = {
     pokedex: `It stores poison in an internal poison sac and secretes that poison through its skin. If you touch this Pokémon, a tingling sensation follows.`,
     hp: 40, attack: 38, defense: 35, spAttack: 54, spDefense: 35, speed: 40,
     move: ['Nuzzle', 'Acid'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Facade', 'Power-Up Punch', 'Nuzzle', 'Protect', 
+      'Metal Sound', 'Endeavor', 'Attract', 'Substitute', 'Endure', 
+      'Tearful Look', 
+    ]
   }),
   'potw-849': ensurePkmnBuilder({
     species: 'Toxtricity', type1: 'Electric', type2: 'Poison', 
@@ -672,7 +1092,14 @@ export const galarBuilder = {
     pokedex: `When this Pokémon sounds as if it's strumming a guitar, it's actually clawing at the protrusions on its chest to generate electricity.</tr><td class="fooy">Shield<td class="fooinfo">This short-tempered and aggressive Pokémon chugs stagnant water to absorb any toxins it might contain.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/849-l.png" loading="lazy" alt="Toxtricity Sprite" /><td class="foox">Sword<td class="fooinfo">Capable of generating 15,000 volts of electricity, this Pokémon looks down on all that would challenge it.</tr><td class="fooy">Shield<td class="fooinfo">It has an electrical organ on its chest. While generating electricity, it fills its surroundings with what sounds like the strumming of a bass guitar.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/849-gi.png" loading="lazy" alt="Toxtricity Sprite" /><td class="foox">Sword<td class="fooinfo">Its excessive electric energy is its weapon. This Pokémon can build up more electricity than any thundercloud.</tr><td class="fooy">Shield<td class="fooinfo">Out of control after its own poison penetrated its brain, it tears across the land in a rampage, contaminating the earth with toxic sweat.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 75, attack: 98, defense: 70, spAttack: 114, spDefense: 70, speed: 75,
     move: ['Overdrive', 'Acid Spray'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Thunderbolt', 
+      'Swift', 'Shock Wave', 'Facade', 'Hyper Voice', 'Sludge Wave', 
+      'Power-Up Punch', 'Nuzzle', 'Spark', 'Giga Impact', 'Payback', 
+      'Protect', 'Swagger', 'Thunder Wave', 'Screech', 'Metal Sound', 
+      'Endeavor', 'Attract', 'Substitute', 'Shift Gear', 'Endure', 
+      'Venom Drench', 'Taunt', 'Tearful Look', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Stun Shock',
       pokedex: `Its excessive electric energy is its weapon. This Pokémon can build up more electricity than any thundercloud.`,
@@ -687,7 +1114,11 @@ export const galarBuilder = {
     pokedex: `It stores flammable gas in its body and uses it to generate heat. The yellow sections on its belly get particularly hot.`,
     hp: 50, attack: 65, defense: 45, spAttack: 50, spDefense: 50, speed: 45,
     move: ['Ember', 'Bug Bite'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Rollout', 'Facade', 'Burn Up', 'Flame Wheel', 
+      'Fire Spin', 'Protect', 'Defense Curl', 'Sunny Day', 'Attract', 
+      'Knock Off', 'Substitute', 'Coil', 'Endure', 
+    ]
   }),
   'potw-851': ensurePkmnBuilder({
     species: 'Centiskorch', type1: 'Fire', type2: 'Bug', 
@@ -697,7 +1128,13 @@ export const galarBuilder = {
     pokedex: `When it heats up, its body temperature reaches about 1,500 degrees Fahrenheit. It lashes its body like a whip and launches itself at enemies.</tr><td class="fooy">Shield<td class="fooinfo">While its burning body is already dangerous on its own, this excessively hostile Pokémon also has large and very sharp fangs.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/851-gi.png" loading="lazy" alt="Centiskorch Sprite" /><td class="foox">Sword<td class="fooinfo">Gigantamax energy has evoked a rise in its body temperature, now reaching over 1,800 degrees Fahrenheit. Its heat waves incinerate its enemies.</tr><td class="fooy">Shield<td class="fooinfo">The heat that comes off a Gigantamax Centiskorch may destabilize air currents. Sometimes it can even cause storms.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 100, attack: 115, defense: 65, spAttack: 90, spDefense: 90, speed: 65,
     move: ['Fire Lash', 'Lunge'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Fire Blast', 'Rollout', 
+      'Overheat', 'Facade', 'Giga Impact', 'Burn Up', 'Flame Wheel', 
+      'Fire Spin', 'Protect', 'Defense Curl', 'Will-O-Wisp', 'Sunny Day', 
+      'Attract', 'Knock Off', 'Substitute', 'Coil', 'Endure', 
+      
+    ],
     gmax: {
       gmaxMove: 'G-Max Centiferno',
       pokedex: `Gigantamax energy has evoked a rise in its body temperature, now reaching over 1,800 degrees Fahrenheit. Its heat waves incinerate its enemies.`,
@@ -712,7 +1149,13 @@ export const galarBuilder = {
     pokedex: `It's very curious, but its means of investigating things is to try to punch them with its tentacles. The search for food is what brings it onto land.`,
     hp: 50, attack: 68, defense: 60, spAttack: 50, spDefense: 50, speed: 32,
     move: ['Rock Smash'],
-    moveTMs: []
+    moveTMs: [
+      'Ice Punch', 'Snore', 'Dive', 'Facade', 'Close Combat', 
+      'Brine', 'Power-Up Punch', 'Liquidation', 'Mud Shot', 'Payback', 
+      'Superpower', 'Rock Smash', 'Waterfall', 'Protect', 'Bulk Up', 
+      'Attract', 'Substitute', 'Soak', 'Work Up', 'Endure', 
+      'Taunt', 
+    ]
   }),
   'potw-853': ensurePkmnBuilder({
     species: 'Grapploct', type1: 'Fighting', 
@@ -722,7 +1165,14 @@ export const galarBuilder = {
     pokedex: `A body made up of nothing but muscle makes the grappling moves this Pokémon performs with its tentacles tremendously powerful.`,
     hp: 80, attack: 118, defense: 90, spAttack: 70, spDefense: 80, speed: 42,
     move: ['Reversal'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
+      'Facade', 'Close Combat', 'Brine', 'Power-Up Punch', 'Giga Impact', 
+      'Liquidation', 'Mud Shot', 'Payback', 'Superpower', 'Surf', 
+      'Rock Smash', 'Whirlpool', 'Waterfall', 'Protect', 'Bulk Up', 
+      'Attract', 'Substitute', 'Soak', 'Work Up', 'Endure', 
+      'Taunt', 
+    ]
   }),
   'potw-854': ensurePkmnBuilder({
     species: 'Sinistea', type1: 'Ghost', 
@@ -733,7 +1183,12 @@ export const galarBuilder = {
     pokedex: `This Pokémon is said to have been born when a lonely spirit possessed a cold, leftover cup of tea.</tr><td class="fooy">Shield<td class="fooinfo">The teacup in which this Pokémon makes its home is a famous piece of antique tableware. Many forgeries are in circulation.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/854.png" loading="lazy" alt="Sinistea Sprite" /><td class="foox">Sword<td class="fooinfo">The swirl pattern in this Pokémon's body is its weakness. If it gets stirred, the swirl loses its shape, and Sinistea gets dizzy.</tr><td class="fooy">Shield<td class="fooinfo">It absorbs the life-force of those who drink it. It waits patiently, but opportunities are fleeting&#8212; it tastes so bad that it gets spat out immediately.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 40, attack: 45, defense: 45, spAttack: 74, spDefense: 54, speed: 50,
     move: ['Astonish'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Mega Drain', 'Shadow Ball', 'Facade', 'Psyshock', 
+      'Phantom Force', 'Payback', 'Dark Pulse', 'Protect', 'Metronome', 
+      'Will-O-Wisp', 'Nasty Plot', 'Substitute', 'Wonder Room', 'Shell Smash', 
+      'Endure', 'Imprison', 
+    ]
   }),
   'potw-855': ensurePkmnBuilder({
     species: 'Polteageist', type1: 'Ghost', 
@@ -743,7 +1198,13 @@ export const galarBuilder = {
     pokedex: `This species lives in antique teapots. Most pots are forgeries, but on rare occasions, an authentic work is found.</tr><td class="fooy">Shield<td class="fooinfo">Leaving leftover black tea unattended is asking for this Pokémon to come along and pour itself into it, turning the tea into a new Polteageist.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/855.png" loading="lazy" alt="Polteageist Sprite" /><td class="foox">Sword<td class="fooinfo">Trainers Polteageist trusts will be allowed to experience its distinctive flavor and aroma firsthand by sampling just a tiny bit of its tea.</tr><td class="fooy">Shield<td class="fooinfo">When angered, it launches tea from its body at the offender's mouth. The tea causes strong chills if swallowed.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 60, attack: 65, defense: 65, spAttack: 134, spDefense: 114, speed: 70,
     move: ['Shadow Ball'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Mega Drain', 'Shadow Ball', 'Facade', 
+      'Psyshock', 'Giga Impact', 'Phantom Force', 'Payback', 'Dark Pulse', 
+      'Protect', 'Self-Destruct', 'Metronome', 'Will-O-Wisp', 'Nasty Plot', 
+      'Reflect', 'Light Screen', 'Substitute', 'Wonder Room', 'Shell Smash', 
+      'Endure', 'Imprison', 
+    ]
   }),
   'potw-856': ensurePkmnBuilder({
     species: 'Hatenna', type1: 'Psychic', 
@@ -754,7 +1215,12 @@ export const galarBuilder = {
     pokedex: `Via the protrusion on its head, it senses other creatures' emotions. If you don't have a calm disposition, it will never warm up to you.`,
     hp: 42, attack: 30, defense: 45, spAttack: 56, spDefense: 53, speed: 39,
     move: ['Confusion'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Facade', 'Nuzzle', 'Play Rough', 'Psyshock', 
+      'Dazzling Gleam', 'Draining Kiss', 'Dark Pulse', 'Protect', 'Thunder Wave', 
+      'Calm Mind', 'Light Screen', 'Safeguard', 'Charm', 'Attract', 
+      'Substitute', 'Endure', 'Imprison', 'Life Dew', 
+    ]
   }),
   'potw-857': ensurePkmnBuilder({
     species: 'Hattrem', type1: 'Psychic', 
@@ -765,7 +1231,13 @@ export const galarBuilder = {
     pokedex: `No matter who you are, if you bring strong emotions near this Pokémon, it will silence you violently.`,
     hp: 57, attack: 40, defense: 65, spAttack: 86, spDefense: 73, speed: 49,
     move: ['Psybeam'],
-    moveTMs: [], // Brutal Swing
+    moveTMs: [
+      'Snore', 'Facade', 'Nuzzle', 'Play Rough', 'Psyshock', 
+      'Dazzling Gleam', 'Draining Kiss', 'Dark Pulse', 'Protect', 'Thunder Wave', 
+      'Calm Mind', 'Light Screen', 'Safeguard', 'Charm', 'Attract', 
+      'Substitute', 'Endure', 'Imprison', 'Life Dew', 
+    ],
+    // Brutal Swing
   }),
   'potw-858': ensurePkmnBuilder({
     species: 'Hatterene', type1: 'Psychic', type2: 'Fairy', 
@@ -775,7 +1247,14 @@ export const galarBuilder = {
     pokedex: `It emits psychic power strong enough to cause headaches as a deterrent to the approach of others.</tr><td class="fooy">Shield<td class="fooinfo">If you're too loud around it, you risk being torn apart by the claws on its tentacle. This Pokémon is also known as the Forest Witch.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/858-gi.png" loading="lazy" alt="Hatterene Sprite" /><td class="foox">Sword<td class="fooinfo">This Pokémon can read the emotions of creatures over 30 miles away. The minute it senses hostility, it goes on the attack.</tr><td class="fooy">Shield<td class="fooinfo">Beams like lightning shoot down from its tentacles. It's known to some as the Raging Goddess.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 57, attack: 90, defense: 95, spAttack: 136, spDefense: 103, speed: 29,
     move: ['Psycho Cut', 'Dazzling Gleam'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Shadow Ball', 'Facade', 'Shadow Claw', 
+      'Nuzzle', 'Play Rough', 'Psyshock', 'Giga Impact', 'Dazzling Gleam', 
+      'Draining Kiss', 'Dark Pulse', 'Protect', 'Thunder Wave', 'Calm Mind', 
+      'Swords Dance', 'Light Screen', 'Safeguard', 'Charm', 'Power Swap', 
+      'Guard Swap', 'Trick Room', 'Attract', 'Substitute', 'Wonder Room', 
+      'Magic Room', 'Endure', 'Imprison', 'Life Dew', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Smite',
       pokedex: `This Pokémon can read the emotions of creatures over 30 miles away. The minute it senses hostility, it goes on the attack.`,
@@ -790,7 +1269,12 @@ export const galarBuilder = {
     pokedex: `Through its nose, it sucks in the emanations produced by people and Pokémon when they feel annoyed. It thrives off this negative energy.`,
     hp: 45, attack: 45, defense: 30, spAttack: 55, spDefense: 40, speed: 50,
     move: ['Foul Play', 'Play Rough'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Facade', 'Play Rough', 'Dazzling Gleam', 'Draining Kiss', 
+      'Dark Pulse', 'Protect', 'Swagger', 'Flatter', 'Thunder Wave', 
+      'Metronome', 'Nasty Plot', 'Fake Out', 'Attract', 'Substitute', 
+      'Endure', 'Confide', 'Taunt', 'Fake Tears', 
+    ]
   }),
   'potw-860': ensurePkmnBuilder({
     species: 'Morgrem', type1: 'Dark', type2: 'Fairy', 
@@ -801,7 +1285,13 @@ export const galarBuilder = {
     pokedex: `When it gets down on all fours as if to beg for forgiveness, it's trying to lure opponents in so that it can stab them with its spear-like hair.`,
     hp: 65, attack: 60, defense: 45, spAttack: 75, spDefense: 55, speed: 70,
     move: ['False Surrender', 'Play Rough'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Facade', 'Shadow Claw', 'Play Rough', 'Dazzling Gleam', 
+      'Draining Kiss', 'Dark Pulse', 'Protect', 'Swagger', 'Flatter', 
+      'Thunder Wave', 'Metronome', 'Nasty Plot', 'Reflect', 'Light Screen', 
+      'Fake Out', 'Attract', 'Substitute', 'Endure', 'Confide', 
+      'Taunt', 'Fake Tears', 
+    ]
   }),
   'potw-861': ensurePkmnBuilder({
     species: 'Grimmsnarl', type1: 'Dark', type2: 'Fairy', 
@@ -811,7 +1301,15 @@ export const galarBuilder = {
     pokedex: `With the hair wrapped around its body helping to enhance its muscles, this Pokémon can overwhelm even Machamp.</tr><td class="fooy">Shield<td class="fooinfo">Its hairs work like muscle fibers. When its hairs unfurl, they latch on to opponents, ensnaring them as tentacles would.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/861-gi.png" loading="lazy" alt="Grimmsnarl Sprite" /><td class="foox">Sword<td class="fooinfo">By transforming its leg hair, this Pokémon delivers power-packed drill kicks that can bore huge holes in Galar's terrain.</tr><td class="fooy">Shield<td class="fooinfo">Gigantamax energy has caused more hair to sprout all over its body. With the added strength, it can jump over the world's tallest building.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 95, attack: 120, defense: 65, spAttack: 95, spDefense: 75, speed: 60,
     move: ['False Surrender', 'Spirit Break'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
+      'Facade', 'Shadow Claw', 'Power-Up Punch', 'Play Rough', 'Giga Impact', 
+      'Dazzling Gleam', 'Body Press', 'Draining Kiss', 'Superpower', 'Dark Pulse', 
+      'Protect', 'Swagger', 'Flatter', 'Thunder Wave', 'Metronome', 
+      'Bulk Up', 'Nasty Plot', 'Reflect', 'Light Screen', 'Power Swap', 
+      'Fake Out', 'Attract', 'Substitute', 'Wonder Room', 'Endure', 
+      'Confide', 'Taunt', 'Fake Tears', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Snooze',
       pokedex: `By transforming its leg hair, this Pokémon delivers power-packed drill kicks that can bore huge holes in Galar's terrain.`,
@@ -825,7 +1323,16 @@ export const galarBuilder = {
     pokedex: `Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout&#8212;this move is known as Obstruct.`,
     hp: 93, attack: 90, defense: 101, spAttack: 60, spDefense: 81, speed: 95,
     move: ['Night Slash', 'Double-Edge'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
+      'Double-Edge', 'Dig', 'Thunderbolt', 'Shadow Ball', 'Iron Tail', 
+      'Icy Wind', 'Swift', 'Facade', 'Close Combat', 'Shadow Claw', 
+      'Hyper Voice', 'Giga Impact', 'Body Press', 'Mud Shot', 'Payback', 
+      'Surf', 'Whirlpool', 'Protect', 'Thunder Wave', 'Bulk Up', 
+      'Iron Defense', 'Screech', 'Sunny Day', 'Rain Dance', 'Switcheroo', 
+      'Attract', 'Knock Off', 'Substitute', 'Hone Claws', 'Quick Guard', 
+      'Work Up', 'Endure', 'Taunt', 'Fake Tears', 
+    ]
   }),
   'potw-863': ensurePkmnBuilder({
     species: 'Perrserker', type1: 'Steel', 
@@ -835,7 +1342,15 @@ export const galarBuilder = {
     pokedex: `What appears to be an iron helmet is actually hardened hair. This Pokémon lives for the thrill of battle.`,
     hp: 70, attack: 110, defense: 100, spAttack: 50, spDefense: 60, speed: 50,
     move: ['Iron Head'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Thunderbolt', 
+      'Shadow Ball', 'Iron Tail', 'Facade', 'Close Combat', 'Shadow Claw', 
+      'Hyper Voice', 'Play Rough', 'Giga Impact', 'Payback', 'Dark Pulse', 
+      'Protect', 'Swagger', 'Swords Dance', 'Iron Defense', 'Nasty Plot', 
+      'Amnesia', 'Screech', 'Metal Sound', 'Sunny Day', 'Rain Dance', 
+      'Fake Out', 'Attract', 'Substitute', 'Hone Claws', 'Work Up', 
+      'Endure', 'Taunt', 
+    ]
   }),
   'potw-864': ensurePkmnBuilder({
     species: 'Cursola', type1: 'Ghost', 
@@ -845,7 +1360,17 @@ export const galarBuilder = {
     pokedex: `Its shell is overflowing with its heightened otherworldly energy. The ectoplasm serves as protection for this Pokémon's core spirit.`,
     hp: 60, attack: 95, defense: 50, spAttack: 145, spDefense: 130, speed: 30,
     move: ['Night Shade'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Shadow Ball', 
+      'Icy Wind', 'Rock Tomb', 'Facade', 'Water Pulse', 'Rock Slide', 
+      'Stone Edge', 'Brine', 'Bulldoze', 'Rock Blast', 'Head Smash', 
+      'Giga Impact', 'Liquidation', 'Icicle Spear', 'Nature Power', 'Ancient Power', 
+      'Surf', 'Whirlpool', 'Protect', 'Self-Destruct', 'Will-O-Wisp', 
+      'Confuse Ray', 'Calm Mind', 'Iron Defense', 'Amnesia', 'Screech', 
+      'Hail', 'Sunny Day', 'Rain Dance', 'Sandstorm', 'Reflect', 
+      'Light Screen', 'Haze', 'Safeguard', 'Attract', 'Substitute', 
+      'Endure', 
+    ]
   }),
   'potw-865': ensurePkmnBuilder({
     species: "Sirfetch'd", type1: 'Fighting', 
@@ -855,7 +1380,13 @@ export const galarBuilder = {
     pokedex: `Only Farfetch'd that have survived many battles can attain this evolution. When this Pokémon's leek withers, it will retire from combat.`,
     hp: 62, attack: 135, defense: 95, spAttack: 68, spDefense: 82, speed: 65,
     move: ['Meteor Assault'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Steel Wing', 'Fury Cutter', 'Facade', 
+      'Close Combat', 'Solar Blade', 'Superpower', 'Rock Smash', 'Protect', 
+      'Swords Dance', 'Iron Defense', 'Defog', 'Sunny Day', 'Quick Attack', 
+      'Attract', 'Knock Off', 'Substitute', 'Quick Guard', 'Work Up', 
+      'Endure', 
+    ]
   }),
   'potw-866': ensurePkmnBuilder({
     species: 'Mr. Rime', type1: 'Ice', type2: 'Psychic', 
@@ -865,7 +1396,18 @@ export const galarBuilder = {
     pokedex: `It's highly skilled at tap-dancing. It waves its cane of ice in time with its graceful movements.`,
     hp: 80, attack: 85, defense: 75, spAttack: 110, spDefense: 100, speed: 70,
     move: ['Freeze-Dry', 'Psychic'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Snore', 'Thunderbolt', 
+      'Shadow Ball', 'Icy Wind', 'Facade', 'Ice Shard', 'Psyshock', 
+      'Freeze-Dry', 'Giga Impact', 'Dazzling Gleam', 'Payback', 'Icicle Spear', 
+      'Protect', 'Mimic', 'Thunder Wave', 'Metronome', 'Hypnosis', 
+      'Confuse Ray', 'Calm Mind', 'Iron Defense', 'Nasty Plot', 'Screech', 
+      'Hail', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen', 
+      'Tickle', 'Safeguard', 'Charm', 'Power Swap', 'Guard Swap', 
+      'Trick Room', 'Fake Out', 'Attract', 'Substitute', 'Power Split', 
+      'Wonder Room', 'Magic Room', 'Endure', 'Misty Terrain', 'Psychic Terrain', 
+      'Taunt', 'Fake Tears', 
+    ]
   }),
   'potw-867': ensurePkmnBuilder({
     species: 'Runerigus', type1: 'Ground', type2: 'Ghost', 
@@ -875,7 +1417,17 @@ export const galarBuilder = {
     pokedex: `A powerful curse was woven into an ancient painting. After absorbing the spirit of a Yamask, the painting began to move.`,
     hp: 58, attack: 95, defense: 145, spAttack: 50, spDefense: 105, speed: 30,
     move: ['Sand Tomb', 'Shadow Claw'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Earthquake', 'Shadow Ball', 'Rock Tomb', 
+      'Facade', 'Rock Slide', 'Stone Edge', 'Shadow Claw', 'Bulldoze', 
+      'Rock Blast', 'Giga Impact', 'Phantom Force', 'Dragon Pulse', 'Body Press', 
+      'Payback', 'Sand Tomb', 'Dark Pulse', 'Protect', 'Will-O-Wisp', 
+      'Calm Mind', 'Iron Defense', 'Nasty Plot', 'Amnesia', 'Rain Dance', 
+      'Sandstorm', 'Haze', 'Safeguard', 'Power Swap', 'Guard Swap', 
+      'Trick Room', 'Attract', 'Substitute', 'Power Split', 'Guard Split', 
+      'Wonder Room', 'Endure', 'Imprison', 'Taunt', 'Fake Tears', 
+      
+    ]
   }),
   'potw-868': ensurePkmnBuilder({
     species: 'Milcery', type1: 'Fairy', 
@@ -886,7 +1438,11 @@ export const galarBuilder = {
     pokedex: `This Pokémon was born from sweet-smelling particles in the air. Its body is made of cream.`,
     hp: 45, attack: 40, defense: 40, spAttack: 50, spDefense: 61, speed: 34,
     move: ['Draining Kiss'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Facade', 'Dazzling Gleam', 'Draining Kiss', 'Protect', 
+      'Charm', 'Attract', 'Substitute', 'Endure', 'Misty Terrain', 
+      'Sweet Scent', 
+    ]
   }),
   'potw-869': ensurePkmnBuilder({
     species: 'Alcremie', type1: 'Fairy', 
@@ -896,7 +1452,14 @@ export const galarBuilder = {
     pokedex: `When it trusts a Trainer, it will treat them to berries it's decorated with cream.</tr><td class="fooy">Shield<td class="fooinfo">When Alcremie is content, the cream it secretes from its hands becomes sweeter and richer.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-rc.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a sweet and tart flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a sweet and tart flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-mac.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on an aromatic flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream an aromatic flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-mic.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a refreshing flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a refreshing flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-lc.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a sour flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a sour flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-sc.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a salty flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a salty flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-rs.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a mixed flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a mixed flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-cs.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a bitter flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a bitter flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-ras.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a complex flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a complex flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-gi.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">Cream pours endlessly from this Pokémon's body. The cream stiffens when compressed by an impact. A harder impact results in harder cream.</tr><td class="fooy">Shield<td class="fooinfo">It launches swarms of missiles, each made of cream and loaded with 100,000 kilocalories. Get hit by one of these, and your head will swim.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 65, attack: 60, defense: 75, spAttack: 110, spDefense: 121, speed: 64,
     move: ['Dazzling Gleam'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Tri Attack', 'Facade', 
+      'Play Rough', 'Psyshock', 'Giga Impact', 'Dazzling Gleam', 'Draining Kiss', 
+      'Protect', 'Metronome', 'Calm Mind', 'Light Screen', 'Safeguard', 
+      'Charm', 'Attract', 'Substitute', 'Wonder Room', 'Magic Room', 
+      'Endure', 'Imprison', 'Misty Terrain', 'Sweet Scent', 'Fake Tears', 
+      
+    ],
     gmax: {
       gmaxMove: 'G-Max Finale',
       pokedex: `Cream pours endlessly from this Pokémon's body. The cream stiffens when compressed by an impact. A harder impact results in harder cream.`
@@ -910,7 +1473,12 @@ export const galarBuilder = {
     pokedex: `Five of them are troopers, and one is the brass. The brass's orders are absolute.`,
     hp: 65, attack: 100, defense: 100, spAttack: 70, spDefense: 60, speed: 75,
     move: ['Close Combat'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Rock Tomb', 'Facade', 'Rock Slide', 
+      'Close Combat', 'Giga Impact', 'Beat Up', 'Payback', 'Superpower', 
+      'Rock Smash', 'Protect', 'Bulk Up', 'Swords Dance', 'Iron Defense', 
+      'Agility', 'Screech', 'Substitute', 'Endure', 
+    ]
   }),
   'potw-871': ensurePkmnBuilder({
     species: 'Pincurchin', type1: 'Electric', 
@@ -920,7 +1488,13 @@ export const galarBuilder = {
     pokedex: `It feeds on seaweed, using its teeth to scrape it off rocks. Electric current flows from the tips of its spines.`,
     hp: 48, attack: 101, defense: 95, spAttack: 91, spDefense: 85, speed: 15,
     move: ['Zing Zap'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Bubble Beam', 'Thunderbolt', 'Facade', 'Brine', 
+      'Spark', 'Liquidation', 'Zing Zap', 'Payback', 'Surf', 
+      'Protect', 'Self-Destruct', 'Thunder Wave', 'Rain Dance', 'Acupressure', 
+      'Attract', 'Substitute', 'Endure', 'Electric Terrain', 'Venom Drench', 
+      
+    ]
   }),
   'potw-872': ensurePkmnBuilder({
     species: 'Snom', type1: 'Ice', type2: 'Bug', 
@@ -931,7 +1505,10 @@ export const galarBuilder = {
     pokedex: `It spits out thread imbued with a frigid sort of energy and uses it to tie its body to branches, disguising itself as an icicle while it sleeps.`,
     hp: 30, attack: 25, defense: 35, spAttack: 45, spDefense: 30, speed: 20,
     move: ['Powder Snow', 'Struggle Bug'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Icy Wind', 'Facade', 'Icicle Spear', 'Protect', 
+      'Attract', 'Substitute', 'Endure', 
+    ]
   }),
   'potw-873': ensurePkmnBuilder({
     species: 'Frosmoth', type1: 'Ice', type2: 'Bug', 
@@ -941,7 +1518,14 @@ export const galarBuilder = {
     pokedex: `Icy scales fall from its wings like snow as it flies over fields and mountains. The temperature of its wings is less than -290 degrees Fahrenheit.`,
     hp: 70, attack: 65, defense: 60, spAttack: 125, spDefense: 90, speed: 65,
     move: ['Blizzard', 'Bug Buzz'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Icy Wind', 'Facade', 'Infestation', 
+      'Play Rough', 'Giga Impact', 'Dazzling Gleam', 'Icicle Spear', 'Weather Ball', 
+      'Protect', 'Calm Mind', 'Feather Dance', 'Defog', 'Hail', 
+      'Reflect', 'Light Screen', 'Safeguard', 'Tailwind', 'Attract', 
+      'Substitute', 'Wide Guard', 'Endure', 'Mist', 'Imprison', 
+      'Aurora Veil', 
+    ]
   }),
   'potw-874': ensurePkmnBuilder({
     species: 'Stonjourner', type1: 'Rock', 
@@ -951,7 +1535,14 @@ export const galarBuilder = {
     pokedex: `It stands in grasslands, watching the sun's descent from zenith to horizon. This Pokémon has a talent for delivering dynamic kicks.`,
     hp: 100, attack: 125, defense: 135, spAttack: 20, spDefense: 20, speed: 70,
     move: ['Rock Slide'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Earthquake', 'Rock Tomb', 'Facade', 
+      'Rock Slide', 'Stone Edge', 'Bulldoze', 'Rock Blast', 'Giga Impact', 
+      'Body Press', 'Ancient Power', 'Superpower', 'Sand Tomb', 'Stomp', 
+      'Protect', 'Self-Destruct', 'Iron Defense', 'Sandstorm', 'Safeguard', 
+      'Rock Polish', 'Attract', 'Substitute', 'Wide Guard', 'Wonder Room', 
+      'Endure', 'Imprison', 
+    ]
   }),
   'potw-875': ensurePkmnBuilder({
     species: 'Eiscue', type1: 'Ice', 
@@ -961,7 +1552,14 @@ export const galarBuilder = {
     pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon keeps its heat-sensitive head cool with ice. It fishes for its food, dangling its single hair into the sea to lure in prey.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/875-n.png" loading="lazy" alt="Eiscue Sprite" /><td class="foox">Sword<td class="fooinfo">The ice covering this Pokémon's face has shattered, revealing a slightly worried expression that many people are enamored with.</tr><td class="fooy">Shield<td class="fooinfo">The hair on its head connects to the surface of its brain. When this Pokémon has something on its mind, its hair chills the air around it.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 75, attack: 80, defense: 110, spAttack: 65, spDefense: 90, speed: 50,
     move: ['Freeze-Dry'],
-    moveTMs: []
+    moveTMs: [
+      'Ice Punch', 'Snore', 'Double-Edge', 'Dive', 'Icy Wind', 
+      'Facade', 'Brine', 'Head Smash', 'Freeze-Dry', 'Liquidation', 
+      'Icicle Spear', 'Surf', 'Whirlpool', 'Waterfall', 'Weather Ball', 
+      'Protect', 'Iron Defense', 'Amnesia', 'Agility', 'Hail', 
+      'Reflect', 'Belly Drum', 'Aqua Ring', 'Attract', 'Substitute', 
+      'Soak', 'Endure', 'Mist', 'Aurora Veil', 
+    ]
   }),
   'potw-875-noice_face': ensurePkmnBuilder({
     species: 'Eiscue', type1: 'Ice', 
@@ -971,7 +1569,14 @@ export const galarBuilder = {
     pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon keeps its heat-sensitive head cool with ice. It fishes for its food, dangling its single hair into the sea to lure in prey.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/875-n.png" loading="lazy" alt="Eiscue Sprite" /><td class="foox">Sword<td class="fooinfo">The ice covering this Pokémon's face has shattered, revealing a slightly worried expression that many people are enamored with.</tr><td class="fooy">Shield<td class="fooinfo">The hair on its head connects to the surface of its brain. When this Pokémon has something on its mind, its hair chills the air around it.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 75, attack: 80, defense: 70, spAttack: 65, spDefense: 50, speed: 130,
     move: ['Freeze-Dry'],
-    moveTMs: []
+    moveTMs: [
+      'Ice Punch', 'Snore', 'Double-Edge', 'Dive', 'Icy Wind', 
+      'Facade', 'Brine', 'Head Smash', 'Freeze-Dry', 'Liquidation', 
+      'Icicle Spear', 'Surf', 'Whirlpool', 'Waterfall', 'Weather Ball', 
+      'Protect', 'Iron Defense', 'Amnesia', 'Agility', 'Hail', 
+      'Reflect', 'Belly Drum', 'Aqua Ring', 'Attract', 'Substitute', 
+      'Soak', 'Endure', 'Mist', 'Aurora Veil', 
+    ]
   }),
   'potw-876': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal', gender: ['female', 'male'],
@@ -981,7 +1586,15 @@ export const galarBuilder = {
     pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.</tr><td class="fooy">Shield<td class="fooinfo">Through its horns, it can pick up on the emotions of creatures around it. Positive emotions are the source of its strength.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/876-f.png" loading="lazy" alt="Indeedee Sprite" /><td class="foox">Sword<td class="fooinfo">These intelligent Pokémon touch horns with each other to share information between them.</tr><td class="fooy">Shield<td class="fooinfo">They diligently serve people and Pokémon so they can gather feelings of gratitude. The females are particularly good at babysitting.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 60, attack: 65, defense: 55, spAttack: 105, spDefense: 95, speed: 95,
     move: ['Stored Power', 'Tri Attack'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Tri Attack', 'Shadow Ball', 'Swift', 'Facade', 
+      'Extrasensory', 'Hyper Voice', 'Play Rough', 'Psyshock', 'Dazzling Gleam', 
+      'Draining Kiss', 'Protect', 'Metronome', 'Calm Mind', 'Reflect', 
+      'Light Screen', 'Safeguard', 'Power Swap', 'Guard Swap', 'Trick Room', 
+      'Fake Out', 'Attract', 'Substitute', 'Power Split', 'Guard Split', 
+      'Wonder Room', 'Magic Room', 'Endure', 'Imprison', 'Psychic Terrain', 
+      'Follow Me', 
+    ]
   }),
   'potw-876-male': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
@@ -991,7 +1604,15 @@ export const galarBuilder = {
     pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.</tr><td class="fooy">Shield<td class="fooinfo">Through its horns, it can pick up on the emotions of creatures around it. Positive emotions are the source of its strength.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/876-f.png" loading="lazy" alt="Indeedee Sprite" /><td class="foox">Sword<td class="fooinfo">These intelligent Pokémon touch horns with each other to share information between them.</tr><td class="fooy">Shield<td class="fooinfo">They diligently serve people and Pokémon so they can gather feelings of gratitude. The females are particularly good at babysitting.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 60, attack: 65, defense: 55, spAttack: 105, spDefense: 95, speed: 95,
     move: ['Stored Power', 'Tri Attack'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Tri Attack', 'Shadow Ball', 'Swift', 'Facade', 
+      'Extrasensory', 'Hyper Voice', 'Play Rough', 'Psyshock', 'Dazzling Gleam', 
+      'Draining Kiss', 'Protect', 'Metronome', 'Calm Mind', 'Reflect', 
+      'Light Screen', 'Safeguard', 'Power Swap', 'Guard Swap', 'Trick Room', 
+      'Fake Out', 'Attract', 'Substitute', 'Power Split', 'Guard Split', 
+      'Wonder Room', 'Magic Room', 'Endure', 'Imprison', 'Psychic Terrain', 
+      'Follow Me', 
+    ]
   }),
   'potw-876-female': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
@@ -1001,7 +1622,15 @@ export const galarBuilder = {
     pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.</tr><td class="fooy">Shield<td class="fooinfo">Through its horns, it can pick up on the emotions of creatures around it. Positive emotions are the source of its strength.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/876-f.png" loading="lazy" alt="Indeedee Sprite" /><td class="foox">Sword<td class="fooinfo">These intelligent Pokémon touch horns with each other to share information between them.</tr><td class="fooy">Shield<td class="fooinfo">They diligently serve people and Pokémon so they can gather feelings of gratitude. The females are particularly good at babysitting.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 70, attack: 55, defense: 65, spAttack: 95, spDefense: 105, speed: 85,
     move: ['Stored Power', 'Tri Attack'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Tri Attack', 'Shadow Ball', 'Swift', 'Facade', 
+      'Extrasensory', 'Hyper Voice', 'Play Rough', 'Psyshock', 'Dazzling Gleam', 
+      'Draining Kiss', 'Protect', 'Metronome', 'Calm Mind', 'Reflect', 
+      'Light Screen', 'Safeguard', 'Power Swap', 'Guard Swap', 'Trick Room', 
+      'Fake Out', 'Attract', 'Substitute', 'Power Split', 'Guard Split', 
+      'Wonder Room', 'Magic Room', 'Endure', 'Imprison', 'Psychic Terrain', 
+      'Follow Me', 
+    ]
   }),
   'potw-877': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
@@ -1011,7 +1640,14 @@ export const galarBuilder = {
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.</tr><td class="fooy">Shield<td class="fooinfo">It carries electrically roasted seeds with it as if they're precious treasures. No matter how much it eats, it always gets hungry again in short order.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/877-h.png" loading="lazy" alt="Morpeko Sprite" /><td class="foox">Sword<td class="fooinfo">Intense hunger drives it to extremes of violence, and the electricity in its cheek sacs has converted into a Dark-type energy.</tr><td class="fooy">Shield<td class="fooinfo">Hunger hormones affect its temperament. Until its hunger is appeased, it gets up to all manner of evil deeds.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 58, attack: 95, defense: 58, spAttack: 70, spDefense: 58, speed: 97,
     move: ['Aura Wheel', 'Crunch'],
-    moveTMs: []
+    moveTMs: [
+      'Thunder Punch', 'Snore', 'Thunderbolt', 'Swift', 'Facade', 
+      'Electroweb', 'Spark', 'Power Trip', 'Payback', 'Dark Pulse', 
+      'Protect', 'Swagger', 'Flatter', 'Thunder Wave', 'Nasty Plot', 
+      'Agility', 'Tickle', 'Quick Attack', 'Fake Out', 'Attract', 
+      'Substitute', 'Endure', 'Electric Terrain', 'Taunt', 'Fake Tears', 
+      
+    ]
   }),
   'potw-877-hangry': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
@@ -1021,7 +1657,14 @@ export const galarBuilder = {
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.</tr><td class="fooy">Shield<td class="fooinfo">It carries electrically roasted seeds with it as if they're precious treasures. No matter how much it eats, it always gets hungry again in short order.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/877-h.png" loading="lazy" alt="Morpeko Sprite" /><td class="foox">Sword<td class="fooinfo">Intense hunger drives it to extremes of violence, and the electricity in its cheek sacs has converted into a Dark-type energy.</tr><td class="fooy">Shield<td class="fooinfo">Hunger hormones affect its temperament. Until its hunger is appeased, it gets up to all manner of evil deeds.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 58, attack: 95, defense: 58, spAttack: 70, spDefense: 58, speed: 97,
     move: ['Aura Wheel', 'Crunch'],
-    moveTMs: []
+    moveTMs: [
+      'Thunder Punch', 'Snore', 'Thunderbolt', 'Swift', 'Facade', 
+      'Electroweb', 'Spark', 'Power Trip', 'Payback', 'Dark Pulse', 
+      'Protect', 'Swagger', 'Flatter', 'Thunder Wave', 'Nasty Plot', 
+      'Agility', 'Tickle', 'Quick Attack', 'Fake Out', 'Attract', 
+      'Substitute', 'Endure', 'Electric Terrain', 'Taunt', 'Fake Tears', 
+      
+    ]
   }),
   'potw-878': ensurePkmnBuilder({
     species: 'Cufant', type1: 'Steel', 
@@ -1032,7 +1675,14 @@ export const galarBuilder = {
     pokedex: `It digs up the ground with its trunk. It's also very strong, being able to carry loads of over five tons without any problem at all.`,
     hp: 72, attack: 80, defense: 49, spAttack: 40, spDefense: 49, speed: 40,
     move: ['Iron Head'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Dig', 'Rollout', 'Rock Tomb', 
+      'Facade', 'Rock Slide', 'Bulldoze', 'Rock Blast', 'Play Rough', 
+      'Body Press', 'Mud Shot', 'Superpower', 'Strength', 'Rock Smash', 
+      'Stomp', 'Protect', 'Swagger', 'Defense Curl', 'Iron Defense', 
+      'Screech', 'Attract', 'Substitute', 'Work Up', 'Endure', 
+      
+    ]
   }),
   'potw-879': ensurePkmnBuilder({
     species: 'Copperajah', type1: 'Steel', 
@@ -1042,7 +1692,15 @@ export const galarBuilder = {
     pokedex: `They came over from another region long ago and worked together with humans. Their green skin is resistant to water.</tr><td class="fooy">Shield<td class="fooinfo">These Pokémon live in herds. Their trunks have incredible grip strength, strong enough to crush giant rocks into powder.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/879-gi.png" loading="lazy" alt="Copperajah Sprite" /><td class="foox">Sword<td class="fooinfo">So much power is packed within its trunk that if it were to unleash that power, the resulting blast could level mountains and change the landscape.</tr><td class="fooy">Shield<td class="fooinfo">After this Pokémon has Gigantamaxed, its massive nose can utterly demolish large structures with a single smashing blow.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 122, attack: 130, defense: 69, spAttack: 80, spDefense: 69, speed: 30,
     move: ['Heavy Slam'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
+      'Rollout', 'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 
+      'Flash Cannon', 'Bulldoze', 'Rock Blast', 'Play Rough', 'Giga Impact', 
+      'Body Press', 'Mud Shot', 'Payback', 'Superpower', 'Strength', 
+      'Rock Smash', 'Stomp', 'Protect', 'Swagger', 'Defense Curl', 
+      'Iron Defense', 'Screech', 'Attract', 'Substitute', 'Work Up', 
+      'Endure', 'Taunt', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Steelsurge',
       pokedex: `So much power is packed within its trunk that if it were to unleash that power, the resulting blast could level mountains and change the landscape.`,
@@ -1056,7 +1714,14 @@ export const galarBuilder = {
     pokedex: `In ancient times, it was unbeatable thanks to its powerful lower body, but it went extinct anyway after it depleted all its plant-based food sources.`,
     hp: 90, attack: 100, defense: 90, spAttack: 80, spDefense: 70, speed: 75,
     move: ['Bolt Beak', 'Dragon Rush'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Thunder Punch', 'Snore', 'Thunderbolt', 'Fire Blast', 
+      'Earthquake', 'Iron Tail', 'Rock Tomb', 'Facade', 'Aerial Ace', 
+      'Rock Slide', 'Stone Edge', 'Bulldoze', 'Rock Blast', 'Giga Impact', 
+      'Dragon Pulse', 'Ancient Power', 'Fire Spin', 'Stomp', 'Protect', 
+      'Thunder Wave', 'Draco Meteor', 'Sunny Day', 'Rain Dance', 'Substitute', 
+      'Endure', 'Taunt', 
+    ]
   }),
   'potw-881': ensurePkmnBuilder({
     species: 'Arctozolt', type1: 'Electric', type2: 'Ice', 
@@ -1066,7 +1731,14 @@ export const galarBuilder = {
     pokedex: `The shaking of its freezing upper half is what generates its electricity. It has a hard time walking around.`,
     hp: 90, attack: 100, defense: 90, spAttack: 90, spDefense: 80, speed: 55,
     move: ['Bolt Beak', 'Freeze-Dry'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Thunder Punch', 'Snore', 'Thunderbolt', 'Iron Tail', 
+      'Icy Wind', 'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 
+      'Hyper Voice', 'Bulldoze', 'Rock Blast', 'Freeze-Dry', 'Giga Impact', 
+      'Payback', 'Icicle Spear', 'Ancient Power', 'Surf', 'Protect', 
+      'Thunder Wave', 'Hail', 'Rain Dance', 'Substitute', 'Endure', 
+      'Taunt', 
+    ]
   }),
   'potw-882': ensurePkmnBuilder({
     species: 'Dracovish', type1: 'Water', type2: 'Dragon', 
@@ -1076,7 +1748,14 @@ export const galarBuilder = {
     pokedex: `Powerful legs and jaws made it the apex predator of its time. Its own overhunting of its prey was what drove it to extinction.`,
     hp: 90, attack: 90, defense: 100, spAttack: 70, spDefense: 80, speed: 75,
     move: ['Fishious Rend', 'Dragon Rush'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dive', 'Earthquake', 'Dragon Breath', 
+      'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 'Brine', 
+      'Bulldoze', 'Rock Blast', 'Giga Impact', 'Liquidation', 'Dragon Pulse', 
+      'Ancient Power', 'Surf', 'Whirlpool', 'Waterfall', 'Stomp', 
+      'Protect', 'Draco Meteor', 'Rain Dance', 'Substitute', 'Endure', 
+      
+    ]
   }),
   'potw-883': ensurePkmnBuilder({
     species: 'Arctovish', type1: 'Water', type2: 'Ice', 
@@ -1086,7 +1765,14 @@ export const galarBuilder = {
     pokedex: `Though it's able to capture prey by freezing its surroundings, it has trouble eating the prey afterward because its mouth is on top of its head.`,
     hp: 90, attack: 90, defense: 100, spAttack: 80, spDefense: 90, speed: 55,
     move: ['Fishious Rend', 'Frost Breath'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dive', 'Icy Wind', 'Rock Tomb', 
+      'Facade', 'Rock Slide', 'Stone Edge', 'Brine', 'Rock Blast', 
+      'Freeze-Dry', 'Giga Impact', 'Liquidation', 'Icicle Spear', 'Ancient Power', 
+      'Surf', 'Whirlpool', 'Waterfall', 'Protect', 'Iron Defense', 
+      'Hail', 'Rain Dance', 'Substitute', 'Endure', 'Aurora Veil', 
+      
+    ]
   }),
   'potw-884': ensurePkmnBuilder({
     species: 'Duraludon', type1: 'Steel', type2: 'Dragon', 
@@ -1096,7 +1782,14 @@ export const galarBuilder = {
     pokedex: `Its body resembles polished metal, and it's both lightweight and strong. The only drawback is that it rusts easily.</tr><td class="fooy">Shield<td class="fooinfo">The special metal that composes its body is very light, so this Pokémon has considerable agility. It lives in caves because it dislikes the rain.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/884-gi.png" loading="lazy" alt="Duraludon Sprite" /><td class="foox">Sword<td class="fooinfo">It's grown to resemble a skyscraper. Parts of its towering body glow due to a profusion of energy.</tr><td class="fooy">Shield<td class="fooinfo">The hardness of its cells is exceptional, even among Steel types. It also has a body structure that's resistant to earthquakes.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
     hp: 70, attack: 95, defense: 115, spAttack: 120, spDefense: 50, speed: 85,
     move: ['Metal Burst', 'Dragon Claw'],
-    moveTMs: [],
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Thunderbolt', 'Rock Tomb', 
+      'Facade', 'Rock Slide', 'Stone Edge', 'Flash Cannon', 'Giga Impact', 
+      'Dragon Pulse', 'Body Press', 'Rock Smash', 'Dark Pulse', 'Protect', 
+      'Thunder Wave', 'Draco Meteor', 'Swords Dance', 'Iron Defense', 'Screech', 
+      'Metal Sound', 'Reflect', 'Light Screen', 'Attract', 'Substitute', 
+      'Hone Claws', 'Endure', 'Laser Focus', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Depletion',
       pokedex: `It's grown to resemble a skyscraper. Parts of its towering body glow due to a profusion of energy.`,
@@ -1111,7 +1804,11 @@ export const galarBuilder = {
     pokedex: `After being reborn as a ghost Pokémon, Dreepy wanders the areas it used to inhabit back when it was alive in prehistoric seas.`,
     hp: 28, attack: 60, defense: 30, spAttack: 40, spDefense: 30, speed: 82,
     move: [/* Dragon Tail,*/ 'Astonish'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Swift', 'Facade', 'Infestation', 'Protect', 
+      'Thunder Wave', 'Confuse Ray', 'Draco Meteor', 'Quick Attack', 'Attract', 
+      'Substitute', 'Endure', 'Double Team', 
+    ]
   }),
   'potw-886': ensurePkmnBuilder({
     species: 'Drakloak', type1: 'Dragon', type2: 'Ghost', 
@@ -1122,7 +1819,14 @@ export const galarBuilder = {
     pokedex: `It's capable of flying faster than 120 mph. It battles alongside Dreepy and dotes on them until they successfully evolve.`,
     hp: 68, attack: 80, defense: 50, spAttack: 60, spDefense: 50, speed: 102,
     move: ['Dragon Pulse', 'Hex'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Dive', 'Thunderbolt', 'Fire Blast', 
+      'Steel Wing', 'Shadow Ball', 'Swift', 'Facade', 'Brine', 
+      'Double Hit', 'Infestation', 'Phantom Force', 'Dragon Pulse', 'Beat Up', 
+      'Surf', 'Protect', 'Thunder Wave', 'Will-O-Wisp', 'Confuse Ray', 
+      'Dragon Dance', 'Draco Meteor', 'Agility', 'Quick Attack', 'Attract', 
+      'Substitute', 'Endure', 'Double Team', 
+    ]
   }),
   'potw-887': ensurePkmnBuilder({
     species: 'Dragapult', type1: 'Dragon', type2: 'Ghost', 
@@ -1132,7 +1836,16 @@ export const galarBuilder = {
     pokedex: `When it isn't battling, it keeps Dreepy in the holes on its horns. Once a fight starts, it launches the Dreepy like supersonic missiles.`,
     hp: 88, attack: 120, defense: 75, spAttack: 100, spDefense: 75, speed: 142,
     move: ['Dragon Darts', 'Phantom Force'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Tri Attack', 'Double-Edge', 
+      'Dive', 'Thunderbolt', 'Fire Blast', 'Steel Wing', 'Shadow Ball', 
+      'Dragon Breath', 'Swift', 'Facade', 'Brine', 'Double Hit', 
+      'Infestation', 'Giga Impact', 'Phantom Force', 'Dragon Pulse', 'Fly', 
+      'Beat Up', 'Surf', 'Protect', 'Thunder Wave', 'Will-O-Wisp', 
+      'Confuse Ray', 'Dragon Dance', 'Draco Meteor', 'Agility', 'Reflect', 
+      'Light Screen', 'Quick Attack', 'Attract', 'Substitute', 'Endure', 
+      'Double Team', 
+    ]
   }),
   'potw-888': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', 
@@ -1142,7 +1855,13 @@ export const galarBuilder = {
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon has slumbered for many years. Some say it's Zamazenta's elder sister&#8212;others say the two Pokémon are rivals.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/888-c.png" loading="lazy" alt="Zacian Sprite" /><td class="foox">Sword<td class="fooinfo">Now armed with a weapon it used in ancient times, this Pokémon needs only a single strike to fell even Gigantamax Pokémon.</tr><td class="fooy">Shield<td class="fooinfo">Able to cut down anything with a single strike, it became known as the Fairy King's Sword, and it inspired awe in friend and foe alike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 92, attack: 130, defense: 115, spAttack: 80, spDefense: 115, speed: 138,
     move: ['Moonblast'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Iron Tail', 'Swift', 
+      'Facade', 'Close Combat', 'Hyper Voice', 'Play Rough', 'Giga Impact', 
+      'Solar Blade', 'Protect', 'Swords Dance', 'Agility', 'Quick Attack', 
+      'Substitute', 'Quick Guard', 'Work Up', 'Endure', 'Imprison', 
+      'Laser Focus', 
+    ]
   }),
   'potw-888-crowned_sword': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', type2: 'Steel',
@@ -1152,7 +1871,13 @@ export const galarBuilder = {
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon has slumbered for many years. Some say it's Zamazenta's elder sister&#8212;others say the two Pokémon are rivals.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/888-c.png" loading="lazy" alt="Zacian Sprite" /><td class="foox">Sword<td class="fooinfo">Now armed with a weapon it used in ancient times, this Pokémon needs only a single strike to fell even Gigantamax Pokémon.</tr><td class="fooy">Shield<td class="fooinfo">Able to cut down anything with a single strike, it became known as the Fairy King's Sword, and it inspired awe in friend and foe alike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 92, attack: 170, defense: 115, spAttack: 80, spDefense: 115, speed: 148,
     move: ['Moonblast'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Iron Tail', 'Swift', 
+      'Facade', 'Close Combat', 'Hyper Voice', 'Play Rough', 'Giga Impact', 
+      'Solar Blade', 'Protect', 'Swords Dance', 'Agility', 'Quick Attack', 
+      'Substitute', 'Quick Guard', 'Work Up', 'Endure', 'Imprison', 
+      'Laser Focus', 
+    ]
   }),
   'potw-889': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting',
@@ -1162,7 +1887,14 @@ export const galarBuilder = {
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon slept for aeons while in the form of a statue. It was asleep for so long, people forgot that it ever existed.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/889-c.png" loading="lazy" alt="Zamazenta Sprite" /><td class="foox">Sword<td class="fooinfo">Its ability to deflect any attack led to it being known as the Fighting Master's Shield. It was feared and respected by all.</tr><td class="fooy">Shield<td class="fooinfo">Now that it's equipped with its shield, it can shrug off impressive blows, including the attacks of Dynamax Pokémon.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 92, attack: 130, defense: 115, spAttack: 80, spDefense: 115, speed: 138,
     move: ['Close Combat'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Dig', 'Iron Tail', 
+      'Swift', 'Facade', 'Close Combat', 'Flash Cannon', 'Hyper Voice', 
+      'Play Rough', 'Giga Impact', 'Dazzling Gleam', 'Payback', 'Protect', 
+      'Iron Defense', 'Agility', 'Reflect', 'Light Screen', 'Safeguard', 
+      'Quick Attack', 'Power Swap', 'Guard Swap', 'Substitute', 'Wide Guard', 
+      'Work Up', 'Endure', 'Imprison', 'Laser Focus', 
+    ]
   }),
   'potw-889-crowned_shield': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting', type2: 'Steel',
@@ -1172,7 +1904,14 @@ export const galarBuilder = {
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon slept for aeons while in the form of a statue. It was asleep for so long, people forgot that it ever existed.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/889-c.png" loading="lazy" alt="Zamazenta Sprite" /><td class="foox">Sword<td class="fooinfo">Its ability to deflect any attack led to it being known as the Fighting Master's Shield. It was feared and respected by all.</tr><td class="fooy">Shield<td class="fooinfo">Now that it's equipped with its shield, it can shrug off impressive blows, including the attacks of Dynamax Pokémon.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 92, attack: 130, defense: 145, spAttack: 80, spDefense: 145, speed: 128,
     move: ['Close Combat'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Dig', 'Iron Tail', 
+      'Swift', 'Facade', 'Close Combat', 'Flash Cannon', 'Hyper Voice', 
+      'Play Rough', 'Giga Impact', 'Dazzling Gleam', 'Payback', 'Protect', 
+      'Iron Defense', 'Agility', 'Reflect', 'Light Screen', 'Safeguard', 
+      'Quick Attack', 'Power Swap', 'Guard Swap', 'Substitute', 'Wide Guard', 
+      'Work Up', 'Endure', 'Imprison', 'Laser Focus', 
+    ]
   }),
   'potw-890': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
@@ -1182,7 +1921,13 @@ export const galarBuilder = {
     pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.</tr><td class="fooy">Shield<td class="fooinfo">It was inside a meteorite that fell 20,000 years ago. There seems to be a connection between this Pokémon and the Dynamax phenomenon.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/890-e.png" loading="lazy" alt="Eternatus Sprite" /><td class="foox">Sword<td class="fooinfo">As a result of Rose's meddling, Eternatus absorbed all the energy in the Galar region. It's now in a state of power overload.</tr><td class="fooy">Shield<td class="fooinfo">Infinite amounts of energy pour from this Pokémon's enlarged core, warping the surrounding space-time.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 140, attack: 85, defense: 95, spAttack: 145, spDefense: 95, speed: 130,
     move: ['Poison Tail', 'Dynamax Cannon'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Shadow Ball', 'Facade', 
+      'Flash Cannon', 'Sludge Wave', 'Giga Impact', 'Dragon Pulse', 'Fly', 
+      'Payback', 'Protect', 'Confuse Ray', 'Dragon Dance', 'Draco Meteor', 
+      'Agility', 'Screech', 'Reflect', 'Light Screen', 'Substitute', 
+      'Endure', 'Venom Drench', 
+    ]
   }),
   'potw-890-eternamax': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
@@ -1192,7 +1937,13 @@ export const galarBuilder = {
     pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.</tr><td class="fooy">Shield<td class="fooinfo">It was inside a meteorite that fell 20,000 years ago. There seems to be a connection between this Pokémon and the Dynamax phenomenon.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/890-e.png" loading="lazy" alt="Eternatus Sprite" /><td class="foox">Sword<td class="fooinfo">As a result of Rose's meddling, Eternatus absorbed all the energy in the Galar region. It's now in a state of power overload.</tr><td class="fooy">Shield<td class="fooinfo">Infinite amounts of energy pour from this Pokémon's enlarged core, warping the surrounding space-time.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 255, attack: 115, defense: 250, spAttack: 125, spDefense: 250, speed: 130,
     move: ['Poison Tail', 'Dynamax Cannon'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Shadow Ball', 'Facade', 
+      'Flash Cannon', 'Sludge Wave', 'Giga Impact', 'Dragon Pulse', 'Fly', 
+      'Payback', 'Protect', 'Confuse Ray', 'Dragon Dance', 'Draco Meteor', 
+      'Agility', 'Screech', 'Reflect', 'Light Screen', 'Substitute', 
+      'Endure', 'Venom Drench', 
+    ]
   }),
   'potw-891': ensurePkmnBuilder({
     species: 'Kubfu', type1: 'Fighting', 
@@ -1203,7 +1954,12 @@ export const galarBuilder = {
     pokedex: `Kubfu trains hard to perfect its moves. The moves it masters will determine which form it takes when it evolves.`,
     hp: 60, attack: 90, defense: 60, spAttack: 53, spDefense: 50, speed: 72,
     move: ['Rock Smash'],
-    moveTMs: []
+    moveTMs: [
+      'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Dig', 
+      'Dynamic Punch', 'Focus Punch', 'Facade', 'Aerial Ace', 'Close Combat', 
+      'Superpower', 'Rock Smash', 'Protect', 'Bulk Up', 'Attract', 
+      'Substitute', 'Work Up', 'Endure', 
+    ]
   }),
   'potw-892': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Dark',
@@ -1214,7 +1970,15 @@ export const galarBuilder = {
     pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.</tr><td class="fooy">Shield<td class="fooinfo">Inhabiting the mountains of a distant region, this Pokémon races across sheer cliffs, training its legs and refining its moves.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-r.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">It's believed that this Pokémon modeled its fighting style on the flow of a river&#8212;sometimes rapid, sometimes calm.</tr><td class="fooy">Shield<td class="fooinfo">This form of Urshifu is a strong believer in defeating foes by raining many blows down on them. Its strikes are nonstop, flowing like a river.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-gi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">People call it the embodiment of rage. It's said that this Pokémon's terrifying expression and shout will rid the world of malevolence.</tr><td class="fooy">Shield<td class="fooinfo">The energy released by this Pokémon's fists forms shock waves that can blow away Dynamax Pokémon in just one hit.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-rgi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">As it waits for the right moment to unleash its Gigantamax power, this Pokémon maintains a perfect one-legged stance. It won't even twitch.</tr><td class="fooy">Shield<td class="fooinfo">All it takes is a glare from this Pokémon to take the lives of those with evil in their hearts&#8212;or so they say.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 100, attack: 130, defense: 100, spAttack: 63, spDefense: 60, speed: 97,
     move: ['Close Combat', 'Wicked Blow'],
-    moveTMs: [],
+    moveTMs: [
+      'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Dive', 
+      'Dig', 'Dynamic Punch', 'Swift', 'Rock Tomb', 'Focus Punch', 
+      'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 'Close Combat', 
+      'Brine', 'Giga Impact', 'Liquidation', 'Body Press', 'Beat Up', 
+      'Payback', 'Superpower', 'Rock Smash', 'Whirlpool', 'Waterfall', 
+      'Dark Pulse', 'Protect', 'Bulk Up', 'Iron Defense', 'Rain Dance', 
+      'Attract', 'Substitute', 'Work Up', 'Endure', 'Taunt', 
+    ],
     gmax: {
       gmaxMove: 'G-Max One Blow',
       pokedex: `People call it the embodiment of rage. It's said that this Pokémon's terrifying expression and shout will rid the world of malevolence.`,
@@ -1228,7 +1992,15 @@ export const galarBuilder = {
     pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.</tr><td class="fooy">Shield<td class="fooinfo">Inhabiting the mountains of a distant region, this Pokémon races across sheer cliffs, training its legs and refining its moves.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-r.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">It's believed that this Pokémon modeled its fighting style on the flow of a river&#8212;sometimes rapid, sometimes calm.</tr><td class="fooy">Shield<td class="fooinfo">This form of Urshifu is a strong believer in defeating foes by raining many blows down on them. Its strikes are nonstop, flowing like a river.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-gi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">People call it the embodiment of rage. It's said that this Pokémon's terrifying expression and shout will rid the world of malevolence.</tr><td class="fooy">Shield<td class="fooinfo">The energy released by this Pokémon's fists forms shock waves that can blow away Dynamax Pokémon in just one hit.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-rgi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">As it waits for the right moment to unleash its Gigantamax power, this Pokémon maintains a perfect one-legged stance. It won't even twitch.</tr><td class="fooy">Shield<td class="fooinfo">All it takes is a glare from this Pokémon to take the lives of those with evil in their hearts&#8212;or so they say.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 100, attack: 130, defense: 100, spAttack: 63, spDefense: 60, speed: 97,
     move: ['Close Combat', 'Surging Strikes'],
-    moveTMs: [],
+    moveTMs: [
+      'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Dive', 
+      'Dig', 'Dynamic Punch', 'Swift', 'Rock Tomb', 'Focus Punch', 
+      'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 'Close Combat', 
+      'Brine', 'Giga Impact', 'Liquidation', 'Body Press', 'Beat Up', 
+      'Payback', 'Superpower', 'Rock Smash', 'Whirlpool', 'Waterfall', 
+      'Dark Pulse', 'Protect', 'Bulk Up', 'Iron Defense', 'Rain Dance', 
+      'Attract', 'Substitute', 'Work Up', 'Endure', 'Taunt', 
+    ],
     gmax: {
       gmaxMove: 'G-Max Rapid Flow',
       pokedex: `As it waits for the right moment to unleash its Gigantamax power, this Pokémon maintains a perfect one-legged stance. It won't even twitch.`,
@@ -1242,7 +2014,14 @@ export const galarBuilder = {
     pokedex: `Within dense forests, this Pokémon lives in a pack with others of its kind. It's incredibly aggressive, and the other Pokémon of the forest fear it.</tr><td class="fooy">Shield<td class="fooinfo">Once the vines on Zarude's body tear off, they become nutrients in the soil. This helps the plants of the forest grow.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/893-d.png" loading="lazy" alt="Zarude Sprite" /><td class="foox">Sword<td class="fooinfo">This Zarude left its pack to raise a human child. The cloth Zarude would wrap the child with has a comforting scent that calmed the child's crying.</tr><td class="fooy">Shield<td class="fooinfo">This Zarude's special strength stems from its love and care for an orphaned human child that the Pokémon has raised since the child's infancy.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 105, attack: 120, defense: 105, spAttack: 70, spDefense: 95, speed: 105,
     move: ['Darkest Lariat', 'Power Whip'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Dig', 'Iron Tail', 
+      'Swift', 'Rock Tomb', 'Facade', 'Rock Slide', 'Close Combat', 
+      'Hyper Voice', 'Giga Impact', 'Solar Blade', 'Mud Shot', 'Payback', 
+      'Superpower', 'Dark Pulse', 'Protect', 'Swagger', 'Bulk Up', 
+      'Nasty Plot', 'Sunny Day', 'Substitute', 'Endure', 'Grassy Terrain', 
+      'Taunt', 
+    ]
   }),
   'potw-894': ensurePkmnBuilder({
     species: 'Regieleki', type1: 'Electric', 
@@ -1252,7 +2031,13 @@ export const galarBuilder = {
     pokedex: `This Pokémon is a cluster of electrical energy. It's said that removing the rings on Regieleki's body will unleash the Pok&#233;mon's latent power.`,
     hp: 80, attack: 100, defense: 50, spAttack: 100, spDefense: 50, speed: 200,
     move: ['Thunder Cage'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Thunderbolt', 'Zap Cannon', 'Swift', 
+      'Shock Wave', 'Facade', 'Electroweb', 'Giga Impact', 'Ancient Power', 
+      'Protect', 'Self-Destruct', 'Thunder Wave', 'Agility', 'Screech', 
+      'Rain Dance', 'Reflect', 'Light Screen', 'Substitute', 'Endure', 
+      'Electric Terrain', 
+    ]
   }),
   'potw-895': ensurePkmnBuilder({
     species: 'Regidrago', type1: 'Dragon', 
@@ -1262,7 +2047,12 @@ export const galarBuilder = {
     pokedex: `An academic theory proposes that Regidrago's arms were once the head of an ancient dragon Pokémon. The theory remains unproven.`,
     hp: 200, attack: 100, defense: 50, spAttack: 100, spDefense: 50, speed: 80,
     move: ['Dragon Energy'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dragon Breath', 'Facade', 'Giga Impact', 
+      'Dragon Pulse', 'Twister', 'Ancient Power', 'Protect', 'Self-Destruct', 
+      'Dragon Dance', 'Draco Meteor', 'Reflect', 'Light Screen', 'Substitute', 
+      'Endure', 'Laser Focus', 
+    ]
   }),
   'potw-896': ensurePkmnBuilder({
     species: 'Glastrier', type1: 'Ice', 
@@ -1272,7 +2062,13 @@ export const galarBuilder = {
     pokedex: `Glastrier emits intense cold from its hooves. It's also a belligerent Pokémon&#8212;anything it wants, it takes by force.`,
     hp: 100, attack: 145, defense: 130, spAttack: 65, spDefense: 110, speed: 30,
     move: ['Icicle Crash'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Icy Wind', 'Facade', 
+      'Close Combat', 'Bulldoze', 'Giga Impact', 'Body Press', 'Mud Shot', 
+      'Payback', 'Icicle Spear', 'Superpower', 'Stomp', 'Protect', 
+      'Swords Dance', 'Iron Defense', 'Hail', 'Substitute', 'Endure', 
+      'Mist', 'Taunt', 
+    ]
   }),
   'potw-897': ensurePkmnBuilder({
     species: 'Spectrier', type1: 'Ghost', 
@@ -1282,7 +2078,13 @@ export const galarBuilder = {
     pokedex: `It probes its surroundings with all its senses save one&#8212;it doesn't use its sense of sight. Spectrier's kicks are said to separate soul from body.`,
     hp: 100, attack: 65, defense: 60, spAttack: 145, spDefense: 80, speed: 130,
     move: ['Astral Barrage'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Shadow Ball', 'Swift', 
+      'Facade', 'Bulldoze', 'Giga Impact', 'Phantom Force', 'Mud Shot', 
+      'Payback', 'Stomp', 'Dark Pulse', 'Protect', 'Will-O-Wisp', 
+      'Confuse Ray', 'Calm Mind', 'Nasty Plot', 'Agility', 'Haze', 
+      'Substitute', 'Endure', 'Taunt', 
+    ]
   }),
   'potw-898': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Grass',
@@ -1292,7 +2094,19 @@ export const galarBuilder = {
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.</tr><td class="fooy">Shield<td class="fooinfo">Calyrex is known in legend as a king that ruled over Galar in ancient times. It has the power to cause hearts to mend and plants to spring forth.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-i.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">According to lore, this Pok&#233;mon showed no mercy to those who got in its way, yet it would heal its opponents&#8217; wounds after battle.</tr><td class="fooy">Shield<td class="fooinfo">It&#8217;s said that this Pok&#233;mon once moved a large forest&#8212;and all the Pok&#233;mon living there&#8212;to a new location overnight.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-s.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">It&#8217;s said that Calyrex and a Pok&#233;mon that had bonded with it ran all across the Galar region to bring green to the wastelands.</tr><td class="fooy">Shield<td class="fooinfo">Legend says that by using its power to see all events from past to future, this Pok&#233;mon saved the creatures of a forest from a meteorite strike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 100, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
     move: ['Future Sight', 'Solar Beam'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Tri Attack', 'Double-Edge', 
+      'Mega Drain', 'Shadow Ball', 'Icy Wind', 'Swift', 'Facade', 
+      'Leaf Storm', 'Close Combat', 'Bulldoze', 'Psyshock', 'Giga Impact', 
+      'Solar Blade', 'Phantom Force', 'Body Press', 'Draining Kiss', 'Mud Shot', 
+      'Payback', 'Icicle Spear', 'Superpower', 'Stomp', 'Dark Pulse', 
+      'Protect', 'Metronome', 'Will-O-Wisp', 'Confuse Ray', 'Calm Mind', 
+      'Swords Dance', 'Iron Defense', 'Nasty Plot', 'Agility', 'Hail', 
+      'Sunny Day', 'Reflect', 'Light Screen', 'Haze', 'Safeguard', 
+      'Power Swap', 'Guard Swap', 'Trick Room', 'Substitute', 'Leech Seed', 
+      'Wonder Room', 'Magic Room', 'Endure', 'Mist', 'Imprison', 
+      'Grassy Terrain', 'Psychic Terrain', 'Taunt', 'Speed Swap', 'Life Dew', 
+    ]
   }),
   'potw-898-ice_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ice',
@@ -1302,7 +2116,19 @@ export const galarBuilder = {
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.</tr><td class="fooy">Shield<td class="fooinfo">Calyrex is known in legend as a king that ruled over Galar in ancient times. It has the power to cause hearts to mend and plants to spring forth.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-i.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">According to lore, this Pok&#233;mon showed no mercy to those who got in its way, yet it would heal its opponents&#8217; wounds after battle.</tr><td class="fooy">Shield<td class="fooinfo">It&#8217;s said that this Pok&#233;mon once moved a large forest&#8212;and all the Pok&#233;mon living there&#8212;to a new location overnight.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-s.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">It&#8217;s said that Calyrex and a Pok&#233;mon that had bonded with it ran all across the Galar region to bring green to the wastelands.</tr><td class="fooy">Shield<td class="fooinfo">Legend says that by using its power to see all events from past to future, this Pok&#233;mon saved the creatures of a forest from a meteorite strike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 100, attack: 165, defense: 133, spAttack: 85, spDefense: 130, speed: 50,
     move: ['Future Sight', 'Solar Beam'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Tri Attack', 'Double-Edge', 
+      'Mega Drain', 'Shadow Ball', 'Icy Wind', 'Swift', 'Facade', 
+      'Leaf Storm', 'Close Combat', 'Bulldoze', 'Psyshock', 'Giga Impact', 
+      'Solar Blade', 'Phantom Force', 'Body Press', 'Draining Kiss', 'Mud Shot', 
+      'Payback', 'Icicle Spear', 'Superpower', 'Stomp', 'Dark Pulse', 
+      'Protect', 'Metronome', 'Will-O-Wisp', 'Confuse Ray', 'Calm Mind', 
+      'Swords Dance', 'Iron Defense', 'Nasty Plot', 'Agility', 'Hail', 
+      'Sunny Day', 'Reflect', 'Light Screen', 'Haze', 'Safeguard', 
+      'Power Swap', 'Guard Swap', 'Trick Room', 'Substitute', 'Leech Seed', 
+      'Wonder Room', 'Magic Room', 'Endure', 'Mist', 'Imprison', 
+      'Grassy Terrain', 'Psychic Terrain', 'Taunt', 'Speed Swap', 'Life Dew', 
+    ]
   }),
   'potw-898-shadow_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ghost',
@@ -1312,6 +2138,18 @@ export const galarBuilder = {
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.</tr><td class="fooy">Shield<td class="fooinfo">Calyrex is known in legend as a king that ruled over Galar in ancient times. It has the power to cause hearts to mend and plants to spring forth.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-i.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">According to lore, this Pok&#233;mon showed no mercy to those who got in its way, yet it would heal its opponents&#8217; wounds after battle.</tr><td class="fooy">Shield<td class="fooinfo">It&#8217;s said that this Pok&#233;mon once moved a large forest&#8212;and all the Pok&#233;mon living there&#8212;to a new location overnight.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-s.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">It&#8217;s said that Calyrex and a Pok&#233;mon that had bonded with it ran all across the Galar region to bring green to the wastelands.</tr><td class="fooy">Shield<td class="fooinfo">Legend says that by using its power to see all events from past to future, this Pok&#233;mon saved the creatures of a forest from a meteorite strike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
     hp: 100, attack: 85, defense: 80, spAttack: 165, spDefense: 100, speed: 150,
     move: ['Future Sight', 'Solar Beam'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Tri Attack', 'Double-Edge', 
+      'Mega Drain', 'Shadow Ball', 'Icy Wind', 'Swift', 'Facade', 
+      'Leaf Storm', 'Close Combat', 'Bulldoze', 'Psyshock', 'Giga Impact', 
+      'Solar Blade', 'Phantom Force', 'Body Press', 'Draining Kiss', 'Mud Shot', 
+      'Payback', 'Icicle Spear', 'Superpower', 'Stomp', 'Dark Pulse', 
+      'Protect', 'Metronome', 'Will-O-Wisp', 'Confuse Ray', 'Calm Mind', 
+      'Swords Dance', 'Iron Defense', 'Nasty Plot', 'Agility', 'Hail', 
+      'Sunny Day', 'Reflect', 'Light Screen', 'Haze', 'Safeguard', 
+      'Power Swap', 'Guard Swap', 'Trick Room', 'Substitute', 'Leech Seed', 
+      'Wonder Room', 'Magic Room', 'Endure', 'Mist', 'Imprison', 
+      'Grassy Terrain', 'Psychic Terrain', 'Taunt', 'Speed Swap', 'Life Dew', 
+    ]
   }), 
 }

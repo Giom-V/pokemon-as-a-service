@@ -10,7 +10,15 @@ export const hisuiBuilder = {
     pokedex: `They patrol their territory in pairs. I believe the igneous rock components in the fur of this species are the result of volcanic activity in its habitat.`,
     hp: 60, attack: 75, defense: 45, spAttack: 65, spDefense: 50, speed: 55,
     move: ['Fire Fang', 'Rock Slide'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Double-Edge', 'Dig', 'Bide', 'Fire Blast', 
+      'Iron Tail', 'Dragon Breath', 'Swift', 'Overheat', 'Facade', 
+      'Aerial Ace', 'Close Combat', 'Play Rough', 'Burn Up', 'Dragon Rage', 
+      'Flame Wheel', 'Secret Power', 'Fire Spin', 'Strength', 'Rock Smash', 
+      'Protect', 'Swagger', 'Mimic', 'Will-O-Wisp', 'Agility', 
+      'Captivate', 'Sunny Day', 'Reflect', 'Safeguard', 'Attract', 
+      'Substitute', 'Endure', 'Confide', 'Odor Sleuth', 'Double Team', 
+    ],
   }),
   'potw-059-hisuian': ensurePkmnBuilder({
     species: 'Arcanine', type1: 'Fire', type2: 'Rock', 
@@ -20,7 +28,17 @@ export const hisuiBuilder = {
     pokedex: `Snaps at its foes with fangs cloaked in blazing flame. Despite its bulk, it deftly feints every which way, leading opponents on a deceptively merry chase as it all but dances around them.`,
     hp: 95, attack: 115, defense: 80, spAttack: 95, spDefense: 80, speed: 90,
     move: ['Raging Fury', 'Rock Slide'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Snore', 'Double-Edge', 'Dig', 
+      'Bide', 'Fire Blast', 'Iron Tail', 'Dragon Breath', 'Swift', 
+      'Overheat', 'Facade', 'Aerial Ace', 'Close Combat', 'Bulldoze', 
+      'Play Rough', 'Giga Impact', 'Burn Up', 'Dragon Pulse', 'Dragon Rage', 
+      'Flame Wheel', 'Secret Power', 'Superpower', 'Fire Spin', 'Strength', 
+      'Rock Smash', 'Protect', 'Swagger', 'Mimic', 'Will-O-Wisp', 
+      'Agility', 'Captivate', 'Sunny Day', 'Reflect', 'Safeguard', 
+      'Attract', 'Substitute', 'Endure', 'Confide', 'Odor Sleuth', 
+      'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-100-hisuian': ensurePkmnBuilder({
     species: 'Voltorb', type1: 'Electric', type2: 'Grass', 
@@ -30,7 +48,14 @@ export const hisuiBuilder = {
     pokedex: `An enigmatic Pokémon that happens to bear a resemblance to a Poké Ball. When excited, it discharges the electric current it has stored in its belly, then lets out a great, uproarious laugh.`,
     hp: 40, attack: 30, defense: 50, spAttack: 55, spDefense: 55, speed: 100,
     move: ['Spark', 'Energy Ball'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Bide', 'Thunderbolt', 'Zap Cannon', 'Rollout', 
+      'Swift', 'Shock Wave', 'Facade', 'Charge Beam', 'Spark', 
+      'Secret Power', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct', 
+      'Thunder Wave', 'Screech', 'Rain Dance', 'Reflect', 'Light Screen', 
+      'Substitute', 'Endure', 'Confide', 'Flash', 'Taunt', 
+      'Double Team', 
+    ],
   }),
   'potw-101-hisuian': ensurePkmnBuilder({
     species: 'Electrode', type1: 'Electric', type2: 'Grass', 
@@ -40,7 +65,14 @@ export const hisuiBuilder = {
     pokedex: `The tissue on the surface of its body is curiously similar in composition to an Apricorn. When irritated, this Pokémon lets loose an electric current equal to 20 lightning bolts.`,
     hp: 60, attack: 50, defense: 70, spAttack: 80, spDefense: 80, speed: 150,
     move: ['Thunderbolt', 'Chloroblast'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Bide', 'Thunderbolt', 'Zap Cannon', 
+      'Rollout', 'Swift', 'Shock Wave', 'Facade', 'Charge Beam', 
+      'Spark', 'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 
+      'Mimic', 'Self-Destruct', 'Thunder Wave', 'Screech', 'Rain Dance', 
+      'Reflect', 'Light Screen', 'Substitute', 'Telekinesis', 'Endure', 
+      'Confide', 'Flash', 'Taunt', 'Double Team', 
+    ],
   }),
   'potw-157-hisuian': ensurePkmnBuilder({
     species: 'Typhlosion', type1: 'Fire', type2: 'Ghost', 
@@ -50,7 +82,18 @@ export const hisuiBuilder = {
     pokedex: `Said to purify lost, forsaken souls with its flames and guide them to the afterlife. I believe its form has been influenced by the energy of the sacred mountain towering at Hisui’s center.`,
     hp: 73, attack: 84, defense: 78, spAttack: 119, spDefense: 85, speed: 95,
     move: ['Flamethrower', 'Infernal Parade'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
+      'Double-Edge', 'Dig', 'Fire Blast', 'Earthquake', 'Fury Cutter', 
+      'Rollout', 'Dynamic Punch', 'Iron Tail', 'Swift', 'Rock Tomb', 
+      'Focus Punch', 'Overheat', 'Facade', 'Aerial Ace', 'Extrasensory', 
+      'Rock Slide', 'Shadow Claw', 'Bulldoze', 'Giga Impact', 'Burn Up', 
+      'Flame Wheel', 'Nature Power', 'Secret Power', 'Cut', 'Strength', 
+      'Rock Smash', 'Protect', 'Swagger', 'Defense Curl', 'Mimic', 
+      'Will-O-Wisp', 'Blast Burn', 'Captivate', 'Sunny Day', 'Quick Attack', 
+      'Attract', 'Substitute', 'Work Up', 'Endure', 'Confide', 
+      'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-211-hisuian': ensurePkmnBuilder({
     species: 'Qwilfish', type1: 'Dark', type2: 'Poison', 
@@ -61,7 +104,15 @@ export const hisuiBuilder = {
     pokedex: `Fishers detest this troublesome Pokémon because it sprays poison from its spines, getting it everywhere. A different form of Qwilfish lives in other regions.`,
     hp: 65, attack: 95, defense: 85, spAttack: 55, spDefense: 55, speed: 85,
     move: ['Dark Pulse', 'Poison Jab'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dive', 'Bubble Beam', 'Rollout', 'Shadow Ball', 
+      'Icy Wind', 'Swift', 'Shock Wave', 'Facade', 'Water Pulse', 
+      'Brine', 'Sludge Wave', 'Liquidation', 'Payback', 'Secret Power', 
+      'Surf', 'Whirlpool', 'Waterfall', 'Protect', 'Swagger', 
+      'Defense Curl', 'Mimic', 'Thunder Wave', 'Swords Dance', 'Captivate', 
+      'Hail', 'Rain Dance', 'Haze', 'Attract', 'Substitute', 
+      'Endure', 'Confide', 'Taunt', 'Double Team', 
+    ],
   }),
   'potw-215-hisuian': ensurePkmnBuilder({
     species: 'Sneasel', type1: 'Fighting', type2: 'Poison', 
@@ -71,7 +122,18 @@ export const hisuiBuilder = {
     pokedex: `Its sturdy, curved claws are ideal for traversing precipitous cliffs. From the tips of these claws drips a venom that infiltrates the nerves of any prey caught in Sneasel’s grasp.`,
     hp: 55, attack: 95, defense: 55, spAttack: 35, spDefense: 75, speed: 115,
     move: ['Rock Smash', 'Poison Jab'],
-    moveTMs: []
+    moveTMs: [
+      'Ice Punch', 'Dream Eater', 'Snore', 'Dig', 'Fury Cutter', 
+      'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Swift', 
+      'Focus Punch', 'Facade', 'Aerial Ace', 'Shadow Claw', 'Ice Shard', 
+      'Double Hit', 'Beat Up', 'Payback', 'Secret Power', 'Surf', 
+      'Cut', 'Strength', 'Rock Smash', 'Whirlpool', 'Dark Pulse', 
+      'Protect', 'Swagger', 'Defense Curl', 'Mimic', 'Calm Mind', 
+      'Swords Dance', 'Agility', 'Screech', 'Captivate', 'Hail', 
+      'Sunny Day', 'Rain Dance', 'Reflect', 'Quick Attack', 'Embargo', 
+      'Fake Out', 'Attract', 'Knock Off', 'Substitute', 'Hone Claws', 
+      'Endure', 'Confide', 'Taunt', 'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-503-hisuian': ensurePkmnBuilder({
     species: 'Samurott', type1: 'Water', type2: 'Dark', 
@@ -80,8 +142,16 @@ export const hisuiBuilder = {
     eggBase: 'potw-501', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Hard of heart and deft of blade, this rare form of Samurott is a product of the Pokémon’s evolution in the region of Hisui. Its turbulent blows crash into foes like ceaseless pounding waves.    `,
     hp: 90, attack: 108, defense: 80, spAttack: 100, spDefense: 65, speed: 85,
-    move: ['Aqua Tail'/*, 'Ceaseless Edge*/],
-    moveTMs: []
+    move: ['Aqua Tail', 'Ceaseless Edge'],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dive', 'Dig', 'Fury Cutter', 
+      'Iron Tail', 'Icy Wind', 'Facade', 'Aerial Ace', 'Water Pulse', 
+      'Brine', 'Giga Impact', 'Liquidation', 'Razor Shell', 'Secret Power', 
+      'Superpower', 'Surf', 'Cut', 'Strength', 'Rock Smash', 
+      'Waterfall', 'Protect', 'Swagger', 'Hydro Cannon', 'Swords Dance', 
+      'Screech', 'Hail', 'Rain Dance', 'Attract', 'Knock Off', 
+      'Substitute', 'Work Up', 'Confide', 'Taunt', 'Double Team', 
+    ],
   }),
   'potw-549-hisuian': ensurePkmnBuilder({
     species: 'Lilligant', type1: 'Grass', type2: 'Fighting', 
@@ -91,7 +161,15 @@ export const hisuiBuilder = {
     pokedex: `I suspect that its well-developed legs are the result of a life spent on mountains covered in deep snow. The scent it exudes from its flower crown heartens those in proximity.`,
     hp: 70, attack: 105, defense: 75, spAttack: 50, spDefense: 75, speed: 105,
     move: ['Leaf Blade', 'Close Combat'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Bide', 
+      'Mega Drain', 'Facade', 'Leaf Storm', 'Petal Blizzard', 'Giga Impact', 
+      'Nature Power', 'Secret Power', 'Cut', 'Protect', 'Swagger', 
+      'Swords Dance', 'Sunny Day', 'Light Screen', 'Safeguard', 'Ingrain', 
+      'Charm', 'Attract', 'Substitute', 'Leech Seed', 'Endure', 
+      'Confide', 'Flash', 'Sweet Scent', 'Grass Whistle', 'Laser Focus', 
+      'Double Team', 
+    ],
   }),
   // TODO: Add gender/form test for this one
   'potw-550-white_stripe': ensurePkmnBuilder({
@@ -105,10 +183,10 @@ export const hisuiBuilder = {
     moveTMs: [
       'Snore', 'Double-Edge', 'Dive', 'Bubble Beam', 'Icy Wind', 
       'Swift', 'Facade', 'Brine', 'Chip Away', 'Head Smash', 
-      'Liquidation', 'Secret Power', 'Superpower', 'Surf', 'Cut', 
-      'Whirlpool', 'Waterfall', 'Protect', 'Swagger', 'Agility', 
-      'Hail', 'Rain Dance', 'Endeavor', 'Attract', 'Substitute', 
-      'Soak', 'Confide', 'Taunt', 
+      'Liquidation', 'Mud Shot', 'Secret Power', 'Superpower', 'Surf', 
+      'Cut', 'Whirlpool', 'Waterfall', 'Protect', 'Swagger', 
+      'Agility', 'Hail', 'Rain Dance', 'Endeavor', 'Attract', 
+      'Substitute', 'Soak', 'Confide', 'Taunt', 'Double Team', 
     ],
     novelMoves: [],
   }),
@@ -120,7 +198,14 @@ export const hisuiBuilder = {
     pokedex: `A once-departed soul, returned to life in Hisui. Derives power from resentment, which rises as energy atop its head and takes on the forms of foes. In this way, Zorua vents lingering malice.`,
     hp: 35, attack: 60, defense: 40, spAttack: 85, spDefense: 40, speed: 70,
     move: ['Swift', 'Bitter Malice'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Dig', 'Shadow Ball', 'Facade', 'Aerial Ace', 
+      'Extrasensory', 'Hyper Voice', 'Payback', 'Secret Power', 'Cut', 
+      'Dark Pulse', 'Protect', 'Swagger', 'Calm Mind', 'Swords Dance', 
+      'Nasty Plot', 'Agility', 'Captivate', 'Sunny Day', 'Rain Dance', 
+      'Embargo', 'Attract', 'Knock Off', 'Substitute', 'Hone Claws', 
+      'Imprison', 'Confide', 'Taunt', 'Fake Tears', 'Double Team', 
+    ],
   }),
   'potw-571-hisuian': ensurePkmnBuilder({
     species: 'Zoroark', type1: 'Normal', type2: 'Ghost', 
@@ -130,7 +215,15 @@ export const hisuiBuilder = {
     pokedex: `With its disheveled white fur, it looks like an embodiment of death. Heedless of its own safety, Zoroark attacks its nemeses with a bitter energy so intense, it lacerates Zoroark’s own body.`,
     hp: 55, attack: 100, defense: 60, spAttack: 125, spDefense: 60, speed: 110,
     move: ['Swift', 'Bitter Malice'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Shadow Ball', 'Facade', 
+      'Aerial Ace', 'Extrasensory', 'Shadow Claw', 'Hyper Voice', 'Giga Impact', 
+      'Payback', 'Secret Power', 'Cut', 'Rock Smash', 'Dark Pulse', 
+      'Protect', 'Swagger', 'Calm Mind', 'Swords Dance', 'Nasty Plot', 
+      'Agility', 'Captivate', 'Sunny Day', 'Rain Dance', 'Embargo', 
+      'Attract', 'Knock Off', 'Substitute', 'Hone Claws', 'Imprison', 
+      'Confide', 'Taunt', 'Fake Tears', 'Laser Focus', 'Double Team', 
+    ],
   }),
   'potw-628-hisuian': ensurePkmnBuilder({
     species: 'Braviary', type1: 'Psychic', type2: 'Flying', 
@@ -140,7 +233,15 @@ export const hisuiBuilder = {
     pokedex: `Screaming a bloodcurdling battle cry, this huge and ferocious bird Pokémon goes out on the hunt. It blasts lakes with shock waves, then scoops up any prey that float to the water’s surface.`,
     hp: 110, attack: 83, defense: 70, spAttack: 112, spDefense: 70, speed: 65,
     move: ['Esper Wing', 'Hurricane'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Steel Wing', 'Rock Tomb', 'Facade', 
+      'Aerial Ace', 'Rock Slide', 'Shadow Claw', 'Sky Drop', 'Giga Impact', 
+      'Fly', 'Secret Power', 'Superpower', 'Cut', 'Strength', 
+      'Rock Smash', 'Protect', 'Swagger', 'Bulk Up', 'Defog', 
+      'Sunny Day', 'Rain Dance', 'Tailwind', 'Attract', 'Substitute', 
+      'Hone Claws', 'Work Up', 'Confide', 'Roost', 'Laser Focus', 
+      'Double Team', 
+    ],
   }),
   'potw-705-hisuian': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Steel', type2: 'Dragon', 
@@ -150,7 +251,13 @@ export const hisuiBuilder = {
     pokedex: `A creature given to melancholy. I suspect its metallic shell developed as a result of the mucus on its skin reacting with the iron in Hisui’s water.`,
     hp: 110, attack: 83, defense: 70, spAttack: 112, spDefense: 70, speed: 65,
     move: ['Iron Head', 'Dragon Pulse'],
-    moveTMs: []
+    moveTMs: [
+      'Snore', 'Bide', 'Thunderbolt', 'Iron Tail', 'Dragon Breath', 
+      'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 'Sludge Wave', 
+      'Infestation', 'Dragon Pulse', 'Secret Power', 'Protect', 'Swagger', 
+      'Draco Meteor', 'Sunny Day', 'Rain Dance', 'Attract', 'Substitute', 
+      'Endure', 'Confide', 'Double Team', 
+    ],
   }),
   'potw-706-hisuian': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Steel', type2: 'Dragon', 
@@ -160,7 +267,16 @@ export const hisuiBuilder = {
     pokedex: `Able to freely control the hardness of its metallic shell. It loathes solitude and is extremely clingy—it will fume and run riot if those dearest to it ever leave its side.`,
     hp: 80, attack: 100, defense: 100, spAttack: 110, spDefense: 150, speed: 60,
     move: ['Iron Head', 'Dragon Pulse'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Bide', 
+      'Thunderbolt', 'Fire Blast', 'Earthquake', 'Iron Tail', 'Dragon Breath', 
+      'Focus Punch', 'Shock Wave', 'Facade', 'Water Pulse', 'Rock Slide', 
+      'Sludge Wave', 'Bulldoze', 'Infestation', 'Giga Impact', 'Dragon Pulse', 
+      'Secret Power', 'Superpower', 'Strength', 'Rock Smash', 'Protect', 
+      'Swagger', 'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 
+      'Attract', 'Substitute', 'Endure', 'Confide', 'Laser Focus', 
+      'Double Team', 
+    ],
   }),
   'potw-713-hisuian': ensurePkmnBuilder({
     species: 'Avalugg', type1: 'Ice', type2: 'Rock', 
@@ -170,7 +286,15 @@ export const hisuiBuilder = {
     pokedex: `The armor of ice covering its lower jaw puts steel to shame and can shatter rocks with ease. This Pokémon barrels along steep mountain paths, cleaving through the deep snow.`,
     hp: 95, attack: 127, defense: 184, spAttack: 34, spDefense: 36, speed: 38,
     move: ['Mountain Gale', 'Rock Slide'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Double-Edge', 'Earthquake', 'Icy Wind', 
+      'Rock Tomb', 'Facade', 'Water Pulse', 'Rock Slide', 'Stone Edge', 
+      'Flash Cannon', 'Bulldoze', 'Frost Breath', 'Giga Impact', 'Secret Power', 
+      'Superpower', 'Surf', 'Strength', 'Rock Smash', 'Protect', 
+      'Swagger', 'Iron Defense', 'Hail', 'Rain Dance', 'Safeguard', 
+      'Rock Polish', 'Attract', 'Substitute', 'Wide Guard', 'Mist', 
+      'Confide', 'Flash', 'Double Team', 
+    ],
   }),
   'potw-724-hisuian': ensurePkmnBuilder({
     species: 'Decidueye', type1: 'Grass', type2: 'Fighting', 
@@ -180,7 +304,15 @@ export const hisuiBuilder = {
     pokedex: `The air stored inside the rachises of Decidueye’s feathers insulates the Pokémon against Hisui’s extreme cold. This is firm proof that evolution can be influenced by environment.`,
     hp: 88, attack: 112, defense: 80, spAttack: 95, spDefense: 95, speed: 60,
     move: ['Leaf Blade', 'Triple Arrows'],
-    moveTMs: []
+    moveTMs: [
+      'Solar Beam', 'Snore', 'Steel Wing', 'Shadow Ball', 'Facade', 
+      'Leaf Storm', 'Shadow Claw', 'Giga Impact', 'Phantom Force', 'Leafage', 
+      'Nature Power', 'Protect', 'Swagger', 'Confuse Ray', 'Frenzy Plant', 
+      'Swords Dance', 'Nasty Plot', 'Feather Dance', 'Defog', 'Sunny Day', 
+      'Light Screen', 'Haze', 'Safeguard', 'Tailwind', 'Attract', 
+      'Substitute', 'Work Up', 'Confide', 'Roost', 'Laser Focus', 
+      'Double Team', 
+    ],
   }),
   'potw-483-origin': ensurePkmnBuilder({
     species: 'Dialga', type1: 'Steel', type2: 'Dragon', 
@@ -190,7 +322,17 @@ export const hisuiBuilder = {
     pokedex: `Radiant light caused Dialga to take on a form bearing a striking resemblance to the creator Pokémon. Dialga now wields such colossal strength that one must conclude this is its true form.`,
     hp: 100, attack: 100, defense: 120, spAttack: 150, spDefense: 120, speed: 90,
     move: ['Flash Cannon', 'Roar of Time'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Thunderbolt', 'Fire Blast', 'Earthquake', 
+      'Fury Cutter', 'Iron Tail', 'Dragon Breath', 'Swift', 'Rock Tomb', 
+      'Shock Wave', 'Overheat', 'Facade', 'Aerial Ace', 'Rock Slide', 
+      'Stone Edge', 'Shadow Claw', 'Flash Cannon', 'Hyper Voice', 'Bulldoze', 
+      'Giga Impact', 'Dragon Pulse', 'Twister', 'Secret Power', 'Ancient Power', 
+      'Cut', 'Strength', 'Rock Smash', 'Protect', 'Swagger', 
+      'Thunder Wave', 'Bulk Up', 'Draco Meteor', 'Iron Defense', 'Sunny Day', 
+      'Rain Dance', 'Sandstorm', 'Safeguard', 'Trick Room', 'Substitute', 
+      'Hone Claws', 'Endure', 'Confide', 'Flash', 'Double Team', 
+    ],
   }),
   'potw-484-origin': ensurePkmnBuilder({
     species: 'Palkia', type1: 'Water', type2: 'Dragon', 
@@ -200,7 +342,18 @@ export const hisuiBuilder = {
     pokedex: `It soars across the sky in a form that greatly resembles the creator of all things. Perhaps this imitation of appearance is Palkia’s strategy for gaining Arceus’s powers.`,
     hp: 90, attack: 100, defense: 100, spAttack: 150, spDefense: 120, speed: 120,
     move: ['Hydro Pump', 'Spacial Rend'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dive', 'Thunderbolt', 'Fire Blast', 
+      'Earthquake', 'Fury Cutter', 'Dragon Breath', 'Swift', 'Rock Tomb', 
+      'Focus Punch', 'Shock Wave', 'Facade', 'Aerial Ace', 'Water Pulse', 
+      'Rock Slide', 'Stone Edge', 'Brine', 'Shadow Claw', 'Hyper Voice', 
+      'Bulldoze', 'Giga Impact', 'Liquidation', 'Dragon Pulse', 'Twister', 
+      'Secret Power', 'Ancient Power', 'Surf', 'Cut', 'Strength', 
+      'Rock Smash', 'Whirlpool', 'Protect', 'Swagger', 'Thunder Wave', 
+      'Bulk Up', 'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 
+      'Sandstorm', 'Safeguard', 'Aqua Ring', 'Trick Room', 'Substitute', 
+      'Hone Claws', 'Endure', 'Confide', 'Double Team', 
+    ],
   }),
   'potw-899': ensurePkmnBuilder({
     species: 'Wyrdeer', type1: 'Normal', type2: 'Psychic', 
@@ -210,7 +363,14 @@ export const hisuiBuilder = {
     pokedex: `The black orbs shine with an uncanny light when the Pok&eacute;mon is erecting invisible barriers. The fur shed from its beard retains heat well and is a highly useful material for winter clothing.`,
     hp: 103, attack: 105, defense: 72, spAttack: 105, spDefense: 75, speed: 65,
     move: ['Double-Edge', 'Psyshield Bash'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Solar Beam', 'Double-Edge', 'Dig', 'Thunderbolt', 
+      'Earthquake', 'Shadow Ball', 'Swift', 'Facade', 'Extrasensory', 
+      'Charge Beam', 'Bulldoze', 'Psyshock', 'Giga Impact', 'Stomp', 
+      'Psyshield Bash', 'Protect', 'Thunder Wave', 'Hypnosis', 'Confuse Ray', 
+      'Calm Mind', 'Agility', 'Sunny Day', 'Rain Dance', 'Reflect', 
+      'Light Screen', 'Trick Room', 'Substitute', 'Endure', 'Imprison', 
+    ]
   }),
   'potw-900': ensurePkmnBuilder({
     species: 'Kleavor', type1: 'Bug', type2: 'Rock', 
@@ -219,8 +379,14 @@ export const hisuiBuilder = {
     eggBase: 'potw-123', eggGroup: [], eggCycles: -1,
     pokedex: `A violent creature that fells towering trees with its crude axes and shields itself with hard stone. If one should chance upon this Pok&eacute;mon in the wilds, one's only recourse is to flee.`,
     hp: 70, attack: 135, defense: 95, spAttack: 45, spDefense: 70, speed: 85,
-    move: ['X-Scissor'/*, 'Stone Axe' */],
-    moveTMs: []
+    move: ['X-Scissor', 'Stone Axe'],
+    moveTMs: [
+      'Hyper Beam', 'Fury Cutter', 'Swift', 'Rock Tomb', 'Facade', 
+      'Aerial Ace', 'Rock Slide', 'Stone Edge', 'Close Combat', 'Double Hit', 
+      'Rock Blast', 'Giga Impact', 'Protect', 'Swords Dance', 'Agility', 
+      'Defog', 'Sunny Day', 'Sandstorm', 'Light Screen', 'Quick Attack', 
+      'Tailwind', 'Substitute', 'Quick Guard', 'Endure', 'Double Team', 
+    ]
   }),
   'potw-901': ensurePkmnBuilder({
     species: 'Ursaluna', type1: 'Ground', type2: 'Normal', 
@@ -230,7 +396,16 @@ export const hisuiBuilder = {
     pokedex: `I believe it was Hisui's swampy terrain that gave Ursaluna its burly physique and newfound capacity to manipulate peat at will.`,
     hp: 130, attack: 140, defense: 105, spAttack: 45, spDefense: 80, speed: 50,
     move: ['Headlong Rush', 'Double-Edge'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
+      'Double-Edge', 'Dig', 'Earthquake', 'Fury Cutter', 'Swift', 
+      'Rock Tomb', 'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 
+      'Close Combat', 'Shadow Claw', 'Hyper Voice', 'Bulldoze', 'Play Rough', 
+      'Giga Impact', 'Body Press', 'Payback', 'Protect', 'Metronome', 
+      'Bulk Up', 'Swords Dance', 'Sunny Day', 'Rain Dance', 'Belly Drum', 
+      'Charm', 'Substitute', 'Endure', 'Sweet Scent', 'Taunt', 
+      'Fake Tears', 
+    ]
   }),
   'potw-902': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
@@ -240,7 +415,12 @@ export const hisuiBuilder = {
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
     hp: 120, attack: 112, defense: 65, spAttack: 80, spDefense: 75, speed: 78,
     move: ['Wave Crash', 'Shadow Ball'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Double-Edge', 'Shadow Ball', 'Icy Wind', 'Facade', 
+      'Water Pulse', 'Head Smash', 'Giga Impact', 'Liquidation', 'Phantom Force', 
+      'Mud Shot', 'Surf', 'Waterfall', 'Protect', 'Confuse Ray', 
+      'Agility', 'Rain Dance', 'Endeavor', 'Substitute', 'Soak', 
+    ]
   }),
   'potw-902-male': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
@@ -250,7 +430,12 @@ export const hisuiBuilder = {
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
     hp: 120, attack: 112, defense: 65, spAttack: 80, spDefense: 75, speed: 78,
     move: ['Wave Crash', 'Shadow Ball'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Double-Edge', 'Shadow Ball', 'Icy Wind', 'Facade', 
+      'Water Pulse', 'Head Smash', 'Giga Impact', 'Liquidation', 'Phantom Force', 
+      'Mud Shot', 'Surf', 'Waterfall', 'Protect', 'Confuse Ray', 
+      'Agility', 'Rain Dance', 'Endeavor', 'Substitute', 'Soak', 
+    ]
   }),
   'potw-902-female': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
@@ -260,7 +445,12 @@ export const hisuiBuilder = {
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
     hp: 120, attack: 92, defense: 65, spAttack: 100, spDefense: 75, speed: 78,
     move: ['Wave Crash', 'Shadow Ball'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Double-Edge', 'Shadow Ball', 'Icy Wind', 'Facade', 
+      'Water Pulse', 'Head Smash', 'Giga Impact', 'Liquidation', 'Phantom Force', 
+      'Mud Shot', 'Surf', 'Waterfall', 'Protect', 'Confuse Ray', 
+      'Agility', 'Rain Dance', 'Endeavor', 'Substitute', 'Soak', 
+    ]
   }),
   'potw-903': ensurePkmnBuilder({
     species: 'Sneasler', type1: 'Fighting', type2: 'Poison', 
@@ -270,7 +460,15 @@ export const hisuiBuilder = {
     pokedex: `Because of Sneasler's virulent poison and daunting physical prowess, no other species could hope to best it on the frozen highlands. Preferring solitude, this species does not form packs.`,
     hp: 80, attack: 130, defense: 60, spAttack: 40, spDefense: 80, speed: 120,
     move: ['Close Combat', 'Dire Claw'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Fire Punch', 'Dig', 'Shadow Ball', 'Swift', 
+      'Rock Tomb', 'Facade', 'Aerial Ace', 'Rock Slide', 'Close Combat', 
+      'Shadow Claw', 'Double Hit', 'Giga Impact', 'Rock Smash', 'Protect', 
+      'Bulk Up', 'Calm Mind', 'Swords Dance', 'Nasty Plot', 'Agility', 
+      'Screech', 'Sunny Day', 'Rain Dance', 'Quick Attack', 'Switcheroo', 
+      'Fake Out', 'Substitute', 'Hone Claws', 'Quick Guard', 'Endure', 
+      'Taunt', 
+    ]
   }),
   'potw-904': ensurePkmnBuilder({
     species: 'Overqwil', type1: 'Dark', type2: 'Poison', 
@@ -280,7 +478,13 @@ export const hisuiBuilder = {
     pokedex: `Its lancelike spikes and savage temperament have earned it the nickname &#8220;sea fiend.&#8221; It slurps up poison to nourish itself.`,
     hp: 85, attack: 115, defense: 95, spAttack: 65, spDefense: 65, speed: 85,
     move: ['Dark Pulse', 'Barb Barrage'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Bubble Beam', 'Shadow Ball', 'Icy Wind', 'Facade', 
+      'Water Pulse', 'Brine', 'Giga Impact', 'Liquidation', 'Mud Shot', 
+      'Surf', 'Waterfall', 'Barb Barrage', 'Dark Pulse', 'Protect', 
+      'Self-Destruct', 'Swords Dance', 'Agility', 'Rain Dance', 'Haze', 
+      'Acupressure', 'Substitute', 'Endure', 'Taunt', 
+    ]
   }),
   'potw-905': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
@@ -291,7 +495,13 @@ export const hisuiBuilder = {
     pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
     hp: 74, attack: 115, defense: 70, spAttack: 135, spDefense: 80, speed: 106,
     move: ['Springtide Storm'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Facade', 'Extrasensory', 'Play Rough', 'Giga Impact', 
+      'Dazzling Gleam', 'Fly', 'Draining Kiss', 'Twister', 'Superpower', 
+      'Protect', 'Flatter', 'Calm Mind', 'Iron Defense', 'Agility', 
+      'Sunny Day', 'Rain Dance', 'Tailwind', 'Substitute', 'Endure', 
+      'Imprison', 'Grassy Terrain', 'Misty Terrain', 'Taunt', 
+    ]
   }),
   'potw-905-incarnate': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
@@ -301,7 +511,13 @@ export const hisuiBuilder = {
     pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
     hp: 74, attack: 115, defense: 70, spAttack: 135, spDefense: 80, speed: 106,
     move: ['Springtide Storm'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Facade', 'Extrasensory', 'Play Rough', 'Giga Impact', 
+      'Dazzling Gleam', 'Fly', 'Draining Kiss', 'Twister', 'Superpower', 
+      'Protect', 'Flatter', 'Calm Mind', 'Iron Defense', 'Agility', 
+      'Sunny Day', 'Rain Dance', 'Tailwind', 'Substitute', 'Endure', 
+      'Imprison', 'Grassy Terrain', 'Misty Terrain', 'Taunt', 
+    ]
   }),
   'potw-905-therian': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 
@@ -311,6 +527,12 @@ export const hisuiBuilder = {
     pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
     hp: 74, attack: 115, defense: 110, spAttack: 135, spDefense: 100, speed: 46,
     move: ['Springtide Storm'],
-    moveTMs: []
+    moveTMs: [
+      'Hyper Beam', 'Facade', 'Extrasensory', 'Play Rough', 'Giga Impact', 
+      'Dazzling Gleam', 'Fly', 'Draining Kiss', 'Twister', 'Superpower', 
+      'Protect', 'Flatter', 'Calm Mind', 'Iron Defense', 'Agility', 
+      'Sunny Day', 'Rain Dance', 'Tailwind', 'Substitute', 'Endure', 
+      'Imprison', 'Grassy Terrain', 'Misty Terrain', 'Taunt', 
+    ]
   }),
 }
