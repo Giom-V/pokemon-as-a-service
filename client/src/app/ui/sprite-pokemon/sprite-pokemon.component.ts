@@ -83,24 +83,24 @@ const validGmax = [
   P.Snorlax,
   P.Garbodor,
   P.Melmetal,
-  // P.Rillaboom,
-  // P.Cinderace,
-  // P.Inteleon,
-  // P.Corviknight,
-  // P.Orbeetle,
-  // P.Drednaw,
-  // P.Coalossal,
-  // P.Flapple,
-  // P.Appletun,
-  // P.Sandaconda,
-  // P.Toxtricity,
-  // P.Centiskorch,
-  // P.Hatterene,
-  // P.Grimmsnarl,
-  // P.Alcremie,
-  // P.Copperajah,
-  // P.Duraludon,
-  // P.Urshifu,
+  P.Rillaboom,
+  P.Cinderace,
+  P.Inteleon,
+  P.Corviknight,
+  P.Orbeetle,
+  P.Drednaw,
+  P.Coalossal,
+  P.Flapple,
+  P.Appletun,
+  P.Sandaconda,
+  P.Toxtricity,
+  P.Centiskorch,
+  P.Hatterene,
+  P.Grimmsnarl,
+  P.Alcremie,
+  P.Copperajah,
+  P.Duraludon,
+  P.Urshifu,
 ]
 
 // See https://msikma.github.io/pokesprite/overview/dex-gen8.html for more icons
@@ -197,6 +197,9 @@ export class SpritePokemonComponent implements OnChanges {
         if (pkmnBadge.size) {
           clist.push(pkmnBadge.size)
         }
+        if (this.isDmax()) {
+          clist.push('dynamax')
+        }
         return clist.join(' ')
       })()
     } else {
@@ -217,6 +220,13 @@ export class SpritePokemonComponent implements OnChanges {
     }
     if (['redorb', 'blueorb', 'tm-Dragon Ascent'].includes(this.held)) {
       return '-mega'
+    }
+    return false
+  }
+
+  isDmax() {
+    if (['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(this.held)) {
+      return true
     }
     return false
   }
