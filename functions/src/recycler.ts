@@ -30,6 +30,7 @@ export function optionallyRecycle(hiddenItemsFound: string[], badges: BadgeId[],
     }
   }
   for (const [itemId, questId] of Object.entries(keyItemKeyMap)) {
+    if (!hiddenItemsFound.includes(questId!)) continue;
     if (items[itemId] === undefined || items[itemId] <= 0) {
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId!), 1)
