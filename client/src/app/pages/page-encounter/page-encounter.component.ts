@@ -32,6 +32,7 @@ interface Catch {
   ditto?: PokemonId
   zorua?: PokemonId
   zoroark?: PokemonId
+  baitEaten?: ItemId
 }
 
 @Component({
@@ -54,11 +55,13 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('fs') friendSafariSelector: FriendSafariComponent
   user?: Users.Doc
   balls: PokeballId[] = []
+  bait: ItemId[] = []
   _events?: string
   _season?: string
   _forecast?: WeatherType
   selected?: PokeballId
   selectionLabel?: string
+  selectedBait?: ItemId = undefined
   selectedLure?: LureId = undefined
   duplicates = false
   shouldRefreshUser = true
@@ -75,7 +78,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     if (!this.user) {
       return {
         rby: false, gsc: false, rse: false, dppt: false, bw: false,
-        shiny: false, swarm: false,
+        shiny: false, swarm: false, campinggear: false,
         backlot: false, friendsafari: false,
         sootsack: false, unownreport: false, oddkeystone: false, zygardecube: false, meltanbox: false,
       }
@@ -99,6 +102,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       foragebag: this.user.items.foragebag > 0,
       itemfinder: this.user.items.itemfinder > 0,
       meltanbox: this.user.items.meltanbox > 0,
+      campinggear: this.user.items.campinggear > 0 || this.user.ldap === 'fleker',
     }
   }
 
@@ -175,7 +179,11 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
           .filter(([_, value]) => value.category === 'balls')
           .filter(([key, _]) => this.user.items[key] && this.user.items[key] > 0)
           .map(([key, _]) => key as PokeballId)
-        console.log(this.balls)
+        this.bait = Object.entries(ITEMS)
+          .filter(([_, value]) => 'consumption' in value)
+          .filter(([key, _]) => this.user.items[key] && this.user.items[key] > 0)
+          .map(([key, _]) => key as ItemId)
+        console.debug(this.balls, this.bait)
       }
     })
   }
@@ -203,6 +211,10 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     this.selectionLabel = ITEMS[item].label
   }
 
+  selectBait(item?: ItemId) {
+    this.selectedBait = item
+  }
+
   async getUnownHint() {
     const locations = await this.locations.getAllForecasts()
     for (const [key, value] of Object.entries(locations)) {
@@ -226,7 +238,9 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
           duplicates: this.duplicates,
           lure: this.selectedLure,
           friendSafari: this.friendSafariSelector?.zones,
+          bait: this.selectedBait,
         })
+
         const badge = Badge.fromLegacy(res.data.selectedPokemon)
         this.catch = res.data
         this.catch.speciesId = badge.toString()
@@ -235,6 +249,8 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
         this.catch.hold = this.catch.holdItem ?
           ITEMS[this.catch.holdItem].label : undefined
         this.catch.entry = get(this.catch.selectedPokemon).pokedex
+        this.catch.baitEaten = res.data.bait?.remaining < this.user.items[res.data.bait?.item] ?
+          ITEMS[res.data.bait?.item].label : undefined 
         if (this.shouldRefreshUser) {
           this.firebase.refreshUser()
         }
@@ -280,7 +296,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
 
   toastUnown() {
     this.closeHelp()
-    this.snackbar.open(this.unownHint, 'Done', {})
+    this.snackbar.open(this.unownHint, 'Dismiss', {})
     this.snackbar._openedSnackBarRef.onAction().subscribe(() => {
       this.snackbar.dismiss()
     })
@@ -293,7 +309,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
 
   closeHelp() {
     for (const d of Object.values(this.dialogs)) {
-      d.nativeElement.close()
+      d?.nativeElement?.close()
     }
   }
 

@@ -104,11 +104,14 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
-  const {pokeball, duplicates, locationId, lure, friendSafari} = data
+  const {pokeball, duplicates, locationId, lure, friendSafari, bait} = data
   await gameConfigLoad()
   let items;
   // Get encounter table
   const group = (() => {
+    if (bait !== undefined) {
+      return ENCOUNTERS.campinggear
+    }
     if (lure) {
       // When using a lure, the 'pokeball' is meant to be fixed to one.
       // We can't just rely on the 'pokeball' field being passed.
@@ -141,7 +144,11 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     }
     if (lure && !hasItem(user, lure)) {
       throw new functions.https.HttpsError('out-of-range',
-        `No ${lure} found`);
+        `No lure ${lure} found`);
+    }
+    if (bait && !hasItem(user, bait)) {
+      throw new functions.https.HttpsError('out-of-range',
+        `No bait ${bait} found`);
     }
     if (lure === 'friendsafaripass') {
       if (friendSafari === undefined) {
@@ -178,6 +185,8 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     try {
       const encounter = group(user, now, location, 'List', {
         friendSafari: friendSafari ? friendSafari : '',
+        bait: bait ? bait : '',
+        pokeball: bait ? pokeball : '',
       })
       const availablePokemon = deduplicate(encounter, user.pokemon, duplicates, !!lure)
   
@@ -241,6 +250,16 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       // Remove current ball from inventory
       console.log(`Remove 1 ${pokeball}`);
       items[pokeball]--;
+
+      // Calculate bait removal
+      if (bait !== undefined) {
+        const p = Math.random()
+        const {consumption} = ITEMS[bait]
+        console.log('Bait', bait, 'consumption', consumption, 'p', p)
+        if (p < 1/consumption) {
+          items[bait]--
+        }
+      }
 
       const nw = calculateNetWorth(user)
       const HOLD_ITEM_POKEBALL = (() => {
@@ -385,6 +404,10 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         pokemon: user.pokemon,
         balls: items[pokeball],
         lastLocations: user.lastLocations,
+        bait: bait !== undefined ? {
+          item: bait,
+          remaining: items[bait],
+        } : undefined
       }
     } catch (e) {
       throw new functions.https.HttpsError('failed-precondition', `Cannot use ${pokeball}: ${e}`)
@@ -415,7 +438,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
 
   return {
     html, pokedex, selectedPokemon, duplicates, holdItem, badge: badge.toString(),
-    balls, lastLocations,
+    balls, lastLocations, bait: txnRes.bait,
     debug: {
       availablePokemon,
     }

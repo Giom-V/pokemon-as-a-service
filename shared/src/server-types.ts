@@ -827,6 +827,12 @@ export namespace F {
        * valid friendSafari field in user doc.
        */
       friendSafari?: string
+      /**
+       * A specific item that can be used as a 'bait' to help catch additional
+       * Pokémon.
+       * @see [Bait doc](https://docs.google.com/document/d/1aQ1lccf9nZpnP2sO_eoTfm7RAVX_AURX34QTgyr176M/edit)
+       */
+      bait?: ItemId
     }
 
     export interface Res {
@@ -850,6 +856,12 @@ export namespace F {
       balls: number
       /** user.lastLocations as of last throw */
       lastLocations: LocationId[]
+      /** Bait object if used in request */
+      bait?: {
+        item: ItemId
+        /** If less than what client has, note this in UI */
+        remaining: number
+      }
       debug: any
     }
   }

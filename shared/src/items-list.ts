@@ -88,6 +88,8 @@ export interface Souvenir extends Item {
 export interface Bait extends Item {
   /** Dividend rate by which the bait will be consumed. */
   consumption: number
+  /** Boosted shiny rate */
+  shiny?: number
 }
 
 export const categoryKeys = asLiterals([

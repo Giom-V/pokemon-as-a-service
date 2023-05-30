@@ -70,6 +70,14 @@
         <sprite-item *ngFor="let item of balls" item="{{item}}" (click)="select(item)"></sprite-item>
       </div>
 
+      <div *ngIf="charms.campinggear">
+        <small><mat-icon>science</mat-icon>Optionally select a bait</small>
+        <button mat-icon-button (click)="selectBait(undefined)">
+          <mat-icon>cancel</mat-icon>
+        </button>
+        <sprite-item class="vam" *ngFor="let item of bait" item="{{item}}" (click)="selectBait(item)"></sprite-item>
+      </div>
+
       <mat-slide-toggle [(ngModel)]="duplicates">
         Catch Pokémon you already have
       </mat-slide-toggle>
@@ -85,11 +93,12 @@
       </mat-slide-toggle>
       <br>
       <small>It's recommended to keep this on.</small>
-      <br>
+      <br><br><br>
 
       <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
         Throw
         <sprite-item item="{{selected}}"></sprite-item>
+        <sprite-item *ngIf="selectedBait" item="{{selectedBait}}"></sprite-item>
       </button>
       <br>
       <small *ngIf="selected">You have {{selectionCount}}.</small>
@@ -232,6 +241,9 @@
 </mat-card>
 
 <mat-card *ngIf="catch && !exec.throw">
+  <p *ngIf="catch.baitEaten">
+    Something is eating the {{catch.baitEaten}}.
+  </p>
   <p>
     Threw a {{selectionLabel}} into the grass...
   </p>

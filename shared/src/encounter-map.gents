@@ -1,5 +1,6 @@
 const {ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, HOLD_ITEMS_50} = require('../../functions/lib/functions/src/encounter')
 const { Globe } = require('../../functions/lib/shared/src/locations-list')
+const { ITEMS } = require('../../functions/lib/shared/src/items-list')
 const { fertilizerPokemon } = require('../../functions/lib/shared/src/farming')
 
 const pokemonMap = {}
@@ -41,7 +42,7 @@ for (const [fertilizer, parr] of Object.entries(fertilizerPokemon)) {
     const encounter = {
       pokemon,
       rarity: 1,
-      method: [`Farming with ${fertilizer}`],
+      method: [`Farming with ${ITEMS[fertilizer].label}`],
       item: fertilizer
     }
     if (pokemon in pokemonMap) {
