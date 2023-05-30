@@ -869,14 +869,14 @@ export const QUEST_ZCRYSTALS_MEMORIES: Record<string, ResearchQuest> = {
   ZPIKACHUCAP: specialZCrystalQuest([P.Pikachu], 'zpikashunium', 16),
   ZPRIMARINA: specialZCrystalQuest([P.Popplio, P.Brionne, P.Primarina], 'zprimarium'),
   ZSNORLAX: specialZCrystalQuest([P.Munchlax, P.Snorlax], 'zsnorlium'),
-  ZTAPU: specialZCrystalQuest([P.Cosmog], 'ztapunium', 21),
+  ZTAPU: specialZCrystalQuest([P.Cosmog], 'ztapunium', 10),
   // USUM Special Crystals
   ZKOMMO: specialZCrystalQuest([P.Jangmo_o, P.Hakamo_o, P.Kommo_o], 'zkommonium'),
   ZMIMIKYU: specialZCrystalQuest([P.Mimikyu], 'zmimikium'),
   ZLYCANROC: specialZCrystalQuest([P.Rockruff, P.Lycanroc], 'zlycanium'),
   ZLUNALA: specialZCrystalQuest([P.Cosmog], 'zlunalium', 7),
   ZSOLGALEO: specialZCrystalQuest([P.Cosmog], 'zsolganium', 7),
-  ZNECROZMA: specialZCrystalQuest([P.Cosmog], 'zultranecrozium'),
+  ZNECROZMA: specialZCrystalQuest([P.Cosmog], 'zultranecrozium', 14),
 }
 
 /**

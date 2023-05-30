@@ -1560,7 +1560,7 @@ export const Globe = {
   'US-MNK': assert<Location>({
     label:"Moncks Corner", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 130,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'modern',
-    latitude: 32.98, longitude: -90.59,
+    latitude: 33.06, longitude: -80.04,
     fact: "Ironically this city is in the center of its region",
     weatherSpring:{Fog:0.1,Cloudy:0.15,Rain:0.15},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.15,Cloudy:0.15,Rain:0.05,Fog:0.1},
