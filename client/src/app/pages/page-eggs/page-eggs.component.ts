@@ -150,7 +150,7 @@ export class PageEggsComponent implements OnInit, OnDestroy {
     }
   }
 
-  /** Hatches every single egg at once, but separate dialogs */
+  /** Hatches every single egg at once, but txn issues may mean some fail */
   async hatchAll() {
     const eggs = this.eggs.filter(e => e.isHatching)
     this.dialog!.nativeElement.showModal()
@@ -161,8 +161,11 @@ export class PageEggsComponent implements OnInit, OnDestroy {
       const species: BadgeId[] = responses
         .filter(r => r.status === 'fulfilled')
         .map((r: PromiseFulfilledResult<HttpsCallableResult<F.Hatch.Res>>) => r.value.data.species)
-      this.hatchStatus = 'after'
+      species.forEach(s => console.log(s))
       this.hatchSpecies = species.map(s => Badge.fromLegacy(s).toString())
+      this.hatchLabel = species.map(s => Badge.fromLegacy(s).toLabel()).join(', ')
+      console.log(this.hatchSpecies, this.hatchLabel)
+      this.hatchStatus = 'after'
       await this.firebase.refreshUser()
     } catch (e) {
       this.dialog!.nativeElement.close()

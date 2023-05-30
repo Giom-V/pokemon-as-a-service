@@ -47,10 +47,14 @@
     The egg is hatching...
   </div>
   <div *ngIf="hatchStatus === 'after'" class="center">
-    <sprite-pokemon *ngFor="let pkmn of hatchSpecies" class="animate" badge="{{hatchSpecies}}" [dialog]="true">
+    <sprite-pokemon *ngFor="let pkmn of hatchSpecies" class="animate" badge="{{pkmn}}" [dialog]="true">
     </sprite-pokemon>
     <div *ngIf="hatchSpecies.length === 1">
       Your egg hatched into {{hatchLabel}}!
+      <br><br>
+    </div>
+    <div *ngIf="hatchSpecies.length > 1">
+      Your eggs hatched into {{hatchLabel}}!
       <br><br>
     </div>
     <br><br><br>
