@@ -38,10 +38,12 @@ export class PageResearchComponent implements OnInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.research = ObjectEntries(user.researchCurrent) as [string, number][]
-        this.researchCompleted = user.researchCompleted
-        if (this.researchProgress === 0) {
-          // new level
-          this.dlevel.nativeElement.showModal()
+        if (this.researchCompleted !== user.researchCompleted) {
+          this.researchCompleted = user.researchCompleted
+          if (this.researchProgress === 0) {
+            // new level
+            this.dlevel.nativeElement.showModal()
+          }
         }
       }
     })

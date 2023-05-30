@@ -385,6 +385,6 @@ export class ButtonLocationComponent implements OnInit {
         this.locationDialog.nativeElement.classList.remove('animateout')
         this.locationDialog.nativeElement.close()
       }, 0.6 * 1000)
-    }, 3.8 * 1000)
+    }, 2.9 * 1000)
   }
 }

@@ -88,6 +88,7 @@ export class PageReleaseComponent implements AfterViewInit {
       this.dialogState = 'after'
       this.res = res.data.itemMap
       this.firebase.refreshUser()
+      this.selection = [] // Reset
     } catch (e: any) {
       this.dialog?.nativeElement.close()
       this.snackbar.open(e.message, '', {

@@ -210,7 +210,7 @@ export class CelServiceService {
               pokemon: entry,
               pct,
             })
-            console.debug('CEL at', pct)
+            // console.debug('CEL at', pct)
           }
           if (tasks.length % 100 === 0) {
             await this.yieldToMain()
@@ -219,7 +219,7 @@ export class CelServiceService {
               pokemon: undefined,
               pct,
             })
-            console.debug('CEL at', pct)
+            // console.debug('CEL at', pct)
           }
         }
       }
@@ -227,7 +227,7 @@ export class CelServiceService {
         pokemon: undefined,
         pct: 0,
       })
-      console.debug('CEL done')
+      // console.debug('CEL done')
     })
     return subscriber
   }
