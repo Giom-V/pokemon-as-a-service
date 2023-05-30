@@ -514,7 +514,8 @@ export type TmTrId =
   'tr-Tearful Look' |
   'tr-Aurora Veil' |
   'tr-Speed Swap' |
-  'tr-Double Team'
+  'tr-Double Team' |
+  'tr-Life Dew'
 export const PokeballArr = [
    'pokeball',
 'greatball',
