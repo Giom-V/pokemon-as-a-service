@@ -835,10 +835,10 @@ export const galarBuilder = {
       'Swords Dance', 'Iron Defense', 'Rain Dance', 'Sandstorm', 'Rock Polish', 
       'Attract', 'Substitute', 'Endure', 
     ],
-    // gmax: {
-    //   gmaxMove: 'G-Max Stonesurge',
-    //   pokedex: `It responded to Gigantamax energy by becoming bipedal. First it comes crashing down on foes, and then it finishes them off with its massive jaws.`,
-    // },
+    gmax: {
+      gmaxMove: 'G-Max Stonesurge',
+      pokedex: `It responded to Gigantamax energy by becoming bipedal. First it comes crashing down on foes, and then it finishes them off with its massive jaws.`,
+    },
   }),
   'potw-835': ensurePkmnBuilder({
     species: 'Yamper', type1: 'Electric', 
@@ -1180,7 +1180,7 @@ export const galarBuilder = {
     weight: 0.2, needForm: true, syncableForms: [...Array(9).fill('forgery'), 'authentic'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-855'],
-    pokedex: `This Pokémon is said to have been born when a lonely spirit possessed a cold, leftover cup of tea.</tr><td class="fooy">Shield<td class="fooinfo">The teacup in which this Pokémon makes its home is a famous piece of antique tableware. Many forgeries are in circulation.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/854.png" loading="lazy" alt="Sinistea Sprite" /><td class="foox">Sword<td class="fooinfo">The swirl pattern in this Pokémon's body is its weakness. If it gets stirred, the swirl loses its shape, and Sinistea gets dizzy.</tr><td class="fooy">Shield<td class="fooinfo">It absorbs the life-force of those who drink it. It waits patiently, but opportunities are fleeting&#8212; it tastes so bad that it gets spat out immediately.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `This Pokémon is said to have been born when a lonely spirit possessed a cold, leftover cup of tea.`,
     hp: 40, attack: 45, defense: 45, spAttack: 74, spDefense: 54, speed: 50,
     move: ['Astonish'],
     moveTMs: [
@@ -1195,7 +1195,7 @@ export const galarBuilder = {
     tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.4, needForm: true, syncableForms: [...Array(9).fill('forgery'), 'authentic'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
-    pokedex: `This species lives in antique teapots. Most pots are forgeries, but on rare occasions, an authentic work is found.</tr><td class="fooy">Shield<td class="fooinfo">Leaving leftover black tea unattended is asking for this Pokémon to come along and pour itself into it, turning the tea into a new Polteageist.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/855.png" loading="lazy" alt="Polteageist Sprite" /><td class="foox">Sword<td class="fooinfo">Trainers Polteageist trusts will be allowed to experience its distinctive flavor and aroma firsthand by sampling just a tiny bit of its tea.</tr><td class="fooy">Shield<td class="fooinfo">When angered, it launches tea from its body at the offender's mouth. The tea causes strong chills if swallowed.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `This species lives in antique teapots. Most pots are forgeries, but on rare occasions, an authentic work is found.`,
     hp: 60, attack: 65, defense: 65, spAttack: 134, spDefense: 114, speed: 70,
     move: ['Shadow Ball'],
     moveTMs: [

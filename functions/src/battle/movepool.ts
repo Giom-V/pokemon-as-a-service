@@ -12183,13 +12183,16 @@ export const Movepool: Movepool = {
     power: 1.3, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss discharges energy into the air with a whiff of ozone. Opposing moves will become weaker in power.',
-    onAfterMove: ({target, field}) => {
+    onAfterMoveOnce: ({field}) => {
       field.ions = true
+      return new Log()
+        .add('Ions scattered across the field.')
+    },
+    onAfterMove: ({target}) => {
       target.movepool.forEach(move => {
         move.power -= 0.1
       })
       return new Log()
-        .add('Ions scattered across the field.')
         .add(`${target.species} experienced a voltage drop.`)
     }
   },
@@ -12199,13 +12202,16 @@ export const Movepool: Movepool = {
     power: 1.3, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss raises itself onto an overlook. Its moves will become stronger in power. Mud will cover the field afterwards.',
-    onAfterMove: ({caster, field}) => {
+    onAfterMoveOnce: ({field}) => {
       field.mudSport = 2
+      return new Log()
+        .add('Mud covered the field.')
+    },
+    onAfterMove: ({caster}) => {
       caster.movepool.forEach(move => {
         move.power += 0.1
       })
       return new Log()
-        .add('Mud covered the field.')
         .add(`${caster.species} has the high ground now.`)
     }
   },
@@ -12622,6 +12628,18 @@ export const Movepool: Movepool = {
       }
       return log
     },
+  },
+  'G-Max Stonesurge': {
+    name: 'G-Max Stonesurge', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
+    flavor: 'The user thrusts a great burst of water at the foe. Spiky rocks scatter across the field aftewards.',
+    onAfterMove: (inp) => {
+      inp.field.sides[inp.targetPrefix].stealthRock = true
+      const l = new Log()
+      l.add('Sharp stones scatter on the field')
+      return l
+    }
   },
   'G-Max Volcalith': {
     name: 'G-Max Volcalith', type: 'Rock',

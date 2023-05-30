@@ -385,7 +385,17 @@ const Substituting = assert<Status>({
   name: 'Substituting',
   turnsActive: 0,
   onActivation: (caster) => {
-    caster['substituteHp'] = caster.totalHp / 4
+    // Bosses cannot set up more than 500HP in this way.
+    caster['substituteHp'] = Math.min(caster.totalHp / 4, 500)
+    return new Log()
+  },
+  onTargetMove: (inp) => {
+    if (!inp.move.sound && getCondition(inp.target, 'Substituting')) {
+      inp.move.failed = false // Need to repair damage later
+      return new Log()
+        .add('The substitute took the damage')
+    }
+    // Sound-based moves break through sub
     return new Log()
   },
   onAfterTargetMove: (inp) => {
@@ -398,15 +408,6 @@ const Substituting = assert<Status>({
       return log.add('The substitute broke')
     }
     return log
-  },
-  onTargetMove: (inp) => {
-    if (!inp.move.sound) {
-      inp.move.failed = false // Need to repair damage later
-      return new Log()
-        .add('The substitute took the damage')
-    }
-    // Sound-based moves break through sub
-    return new Log()
   },
 })
 

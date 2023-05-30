@@ -231,7 +231,7 @@ export function simpleZCrystal(type: Type): Item {
         // It'll activate if possible
         caster.move.unshift(zMoveLookup)
         caster.movepool.unshift(zMovepool)
-        return new Log().add(`From move ${hasValidMove}m`)
+        return new Log().add(`From move ${hasValidMove},`)
           .add(`${caster.species} has learned ${zMovepool.name}`)
       }
     }
