@@ -2791,7 +2791,6 @@ export const sinnohBuilder = {
       'Thunder Wave', 'Bulk Up', 'Draco Meteor', 'Iron Defense', 'Sunny Day', 
       'Rain Dance', 'Sandstorm', 'Safeguard', 'Trick Room', 'Substitute', 
       'Hone Claws', 'Endure', 'Confide', 'Flash', 'Double Team', 
-      
     ],
     novelMoves: [['Iron Tail', 'Megahorn', 'Earthquake'],
       ['Ice Beam', 'Magnet Rise'],

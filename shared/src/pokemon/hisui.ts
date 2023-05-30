@@ -315,7 +315,7 @@ export const hisuiBuilder = {
     ],
   }),
   'potw-483-origin': ensurePkmnBuilder({
-    species: 'Dialga', type1: 'Steel', type2: 'Dragon', 
+    species: 'Dialga', type1: 'Steel', type2: 'Dragon',
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 850,
     eggGroup: [], eggCycles: -1,
