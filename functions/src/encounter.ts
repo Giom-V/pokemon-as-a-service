@@ -3,7 +3,7 @@ import { TeamsBadge, MATCH_REQS, Potw } from '../../shared/src/badge2'
 import { season, Location, WeatherType, TerrainType, RegionType, TimeOfDay, timeOfDay, isDusk, Tides, LocationId, Globe, getTidesByLocation } from '../../shared/src/locations-list'
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc, PokemonForm, PokemonGender } from '../../shared/src/pokemon/types'
-import { CLEAR_BELL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW } from '../../shared/src/quests'
+import { CLEAR_BELL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_SM } from '../../shared/src/quests'
 import { LureId } from '../../shared/src/type-item'
 import { Bait, ItemId, PokeballId } from '../../shared/src/items-list'
 import * as I from '../../shared/src/type-pokemon-ids'
@@ -73,7 +73,7 @@ interface EncounterRule {
    */
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
     'vJHZReab8dpsCgz6ixJy' | 'drIVxbAeXnuVuWCYWTf5' |
-    'JUNIPER' | 'SYCAMORE'
+    'JUNIPER' | 'SYCAMORE' | 'KUKUI'
   /**
    * Weather effect that is required
    */
@@ -2287,6 +2287,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
   //     |___ [P.Vulpix, P.Charmander, ...]
   //
   // Then inflate this map below.
+  // FIXME: Add gate capability.
+  // FIXME: Wait what happens when Pokemon have several records?
   const baitBallPkmnMap: Partial<Record<ItemId, Partial<Record<PokeballId, BadgeId[]>>>> = {
     curryspicysausage: {
       pokeball: [
@@ -2323,21 +2325,139 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
       ultraball: [
         P.Mimikyu,
       ]
-    }
+    },
+    currybitterbean: {
+      pokeball: [
+        P.Swinub, P.Baltoy, P.Wooper, P.Diglett,
+        P.Drilbur, P.Trapinch,
+      ],
+      greatball: [
+        P.Mudbray, P.Golett, P.Palpitoad, P.Onix,
+        P.Barboach, P.Rhyhorn, P.Hippopotas, P.Larvitar,
+      ],
+      ultraball: [
+        P.Diggersby, P.Gastrodon,
+      ]
+    },
+    currysourtoast: {
+      pokeball: [
+        P.Hoothoot, P.Pidove, P.Wingull, P.Combee,
+      ],
+      greatball: [
+        P.Drifloon, P.Woobat, P.Togetic, P.Rufflet,
+        P.Vullaby, P.Sigilyph, P.Mantyke,
+      ],
+    },
+    curryspicypasta: {
+      pokeball: [
+        P.Dwebble, P.Roggenrola, P.Bonsly,
+      ],
+      greatball: [
+        P.Onix, P.Shuckle, P.Binacle, P.Rhyhorn,
+        P.Lunatone, P.Solrock, P.Larvitar,
+      ],
+    },
+    currydrymushroom: {
+      pokeball: [
+        P.Oddish, P.Budew, P.Stunky, P.Gastly,
+        P.Koffing, P.Skorupi,
+      ],
+      greatball: [
+        P.Gloom, P.Trubbish, P.Croagunk, P.Salandit,
+      ],
+    },
+    currysweetsmokedtail: {
+      pokeball: [
+        P.Baltoy, P.Munna, P.Natu, P.Ralts, P.Wynaut,
+        P.Gothita, P.Solosis, P.Mime_Jr,
+      ],
+      greatball: [
+        P.Bronzor, P.Kirlia, P.Woobat, P.Espurr,
+        P.Elgyem, P.Inkay, P.Sigilyph, P.Oranguru,
+        P.Lunatone, P.Solrock,
+      ]
+    },
+    currybitterleek: {
+      pokeball: [
+        P.Stufful, P.Tyrogue, P.Pancham, P.Machop,
+        P.Timburr, P.Scraggy, P.Riolu,
+      ],
+      greatball: [
+        P.Croagunk, P.Throh, P.Sawk, P.Hawlucha,
+        P.Passimian,
+      ],
+      ultraball: [
+        P.Hakamo_o,
+      ]
+    },
+    currysourapple: {
+      greatball: [
+        P.Deino, P.Axew, P.Goomy, P.Jangmo_o,
+      ],
+      ultraball: [
+        P.Noibat, P.Vibrava, P.Drampa, P.Turtonator,
+      ]
+    },
+    curryspicybone: {
+      pokeball: [
+        P.Duskull, P.Gastly, P.Litwick, P.Honedge,
+      ],
+      greatball: [
+        P.Golett, P.Pumpkaboo, P.Frillish, P.Drifloon,
+        P.Phantump,
+      ]
+    },
+    currydryplentyofpotato: {
+      pokeball: [
+        P.Hoothoot, P.Pidove, P.Bunnelby, P.Minccino,
+        P.Stufful, P.Eevee, P.Munchlax,
+      ],
+      greatball: [
+        P.Rufflet, P.Helioptile, P.Oranguru, P.Drampa,
+      ],
+    },
+    currysweetherb: {
+      pokeball: [
+        P.Caterpie, P.Grubbin, P.Combee, P.Cutiefly,
+        P.Wimpod,
+      ],
+      greatball: [
+        P.Joltik, P.Dwebble, P.Nincada, P.Dewpider, P.Shuckle,
+        P.Karrablast, P.Shelmet, P.Skorupi, P.Durant,
+      ]
+    },
+    currybittersalad: {
+      pokeball: [
+        P.Lotad, P.Seedot, P.Bounsweet, P.Oddish, P.Budew,
+      ],
+      greatball: [
+        P.Snover, P.Cherubi, P.Ferroseed, P.Pumpkaboo, P.Phantump,
+        P.Cottonee, P.Maractus, P.Morelull,
+      ],
+      ultraball: [
+        P.Dhelmise,
+      ]
+    },
   }
   // We need to file this twice
   // First, for the addIf backend impl
   // Second, for generating frontend listings
+  const gate = (() => {
+    if (bait.startsWith('curry')) {
+      return CATCH_CHARM_SM
+    }
+    return CATCH_CHARM_RSE
+  })()
   if (format === 'List') {
     const encounters = baitBallPkmnMap[bait][pokeball] ?? []
     for (const pkmn of encounters) {
-      list.push(...addIf(pkmn, {count: 1}, p))
+      list.push(...addIf(pkmn, {gate, count: 1}, p))
     }
   } else {
     for (const [bait, ballMap] of Object.entries(baitBallPkmnMap)) {
       for (const [ball, encounters] of Object.entries(ballMap)) {
         for (const pkmn of encounters) {
-          list.push(...addIf(pkmn, {bait: bait as ItemId, item: [ball as ItemId]}, p))
+          list.push(...addIf(pkmn, {gate, bait: bait as ItemId, item: [ball as ItemId]}, p))
         }
       }
     }
