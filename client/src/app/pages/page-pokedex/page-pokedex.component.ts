@@ -94,7 +94,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
   }
   loaded: boolean = false
   firebaseListener: any
-  maxRegions = 7 // Alola
+  maxRegions = 9 // Galar + Unknown
   dialog = {
     title: '',
     sprite: '',
@@ -220,15 +220,13 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             sprites: [],
             emoji: '',
           })
-          if (this.engager.isNextUi) {
-            this.living.push({
-              label: 'Gigantamax',
-              total: 0,
-              count: 0,
-              sprites: [],
-              emoji: '',
-            })
-          }
+          this.living.push({
+            label: 'Gigantamax',
+            total: 0,
+            count: 0,
+            sprites: [],
+            emoji: '',
+          })
           let livingIndex = 0
           while (tasks.length > 0) {
             const task = tasks.shift()

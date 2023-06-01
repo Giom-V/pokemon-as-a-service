@@ -251,7 +251,7 @@ export class ButtonLocationComponent implements OnInit {
     if (this.lastUserLocation && this.lastUserLocation !== this.user.location) {
       this.openLocationDialog()
     }
-    if (!this.lastUserLocation && this.engagement.isNextUi) {
+    if (!this.lastUserLocation) {
       this.openLocationDialog()
     }
     this.lastUserLocation = this.user.location

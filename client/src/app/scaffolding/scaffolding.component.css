@@ -43,19 +43,11 @@ mat-drawer img {
   margin-right: 4px;
 }
 
-a.activebutton {
-  font-weight: bold;
-}
-
 nav img.icon {
-  display: none;
-}
-
-nav.next img.icon {
   display: initial;
 }
 
-nav.next a {
+nav a {
   /* Make these transparent so that hover fx do not push item */
   border-top: solid 1px #2196f300;
   border-left: solid 1px #2196f300;
@@ -63,7 +55,7 @@ nav.next a {
   transition: all 0.1s;
 }
 
-nav.next a.activebutton {
+nav a.activebutton {
   background-color: var(--hexagon-bg-color);
   border-top: solid 1px #2196f3;
   border-left: solid 1px #2196f3;
@@ -73,7 +65,7 @@ nav.next a.activebutton {
   text-decoration: none !important;
 }
 
-nav.next a:hover {
+nav a:hover {
   /* background-color: var(--hexagon-bg-color); */
   border-top: solid 1px #2196f3;
   border-left: solid 1px #2196f3;

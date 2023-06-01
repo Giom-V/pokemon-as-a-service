@@ -41,6 +41,10 @@ export class PageCraftComponent implements OnInit, OnDestroy {
     return this.engager.isNextUi
   }
 
+  get canCook() {
+    return this.user.items.campinggear > 0
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,

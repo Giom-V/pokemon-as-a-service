@@ -1,8 +1,7 @@
 <mat-drawer-container class="example-container" autosize>
   <mat-drawer #drawer class="example-sidenav {{drawerCollapsed}}" [mode]="drawerMode" opened="{{drawerOpen}}">
-    <h1 *ngIf="!engagement.isNextUi">Menu</h1>
     <nav [class.next]="engagement.isNextUi">
-      <strong *ngIf="engagement.isNextUi">
+      <strong>
         Pokémon
       </strong>
       <a routerLink="/pokemon/collection" routerLinkActive="activebutton">
@@ -20,7 +19,7 @@
         <span class="label">Bank</span>
       </a>
       <a routerLink="/pokemon/release" routerLinkActive="activebutton">
-        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.release > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.release > 0" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
           <img class="icon" src="/images/sprites/icons/menu-release.svg" />
           <span class="label">Release</span>
         </span>
@@ -41,8 +40,7 @@
         <img class="icon" src="/images/sprites/icons/menu-tutor.svg" />
         <span class="label">Move Tutor</span>
       </a>
-      <hr *ngIf="!engagement.isNextUi">
-      <strong *ngIf="engagement.isNextUi">Items</strong>
+      <strong>Items</strong>
       <a routerLink="/items/bag" routerLinkActive="activebutton">
         <img class="icon" src="/images/sprites/icons/menu-bag.svg" />
         <span class="label">Bag</span>
@@ -59,15 +57,11 @@
         <img class="icon" src="/images/sprites/icons/menu-crafting.svg" />
         <span class="label">Crafting</span>
       </a>
-      <hr *ngIf="!engagement.isNextUi">
-      <strong *ngIf="engagement.isNextUi">Multiplayer</strong>
-      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton" *ngIf="gate.eggs && !engagement.isNextUi">
-        <span class="label">Day Care</span>
-      </a>
-      <a routerLink="/multiplayer/nursery" routerLinkActive="activebutton" *ngIf="gate.eggs && engagement.isNextUi">
-        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.daycare > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
+      <strong>Multiplayer</strong>
+      <a routerLink="/multiplayer/nursery" routerLinkActive="activebutton" *ngIf="gate.eggs">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.daycare > 0" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
           <img class="icon" src="/images/sprites/icons/menu-daycare.svg" />
-          <span class="label">Nursery</span>
+          <span class="label">Day Care</span>
         </span>
       </a>
       <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">
@@ -79,7 +73,7 @@
         <span class="label">Private Trading</span>
       </a>
       <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">
-        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.battle > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.battle > 0" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
           <img class="icon" src="/images/sprites/icons/menu-battle.svg" />
           <span class="label">Battle Stadium</span>
         </span>
@@ -93,10 +87,9 @@
         <span class="label">Voyages</span>
       </a>
       <!-- <a routerLink="/multiplayer/underground">Underground</a> -->
-      <hr *ngIf="!engagement.isNextUi">
-      <strong *ngIf="engagement.isNextUi">Secret Base</strong>
+      <strong>Secret Base</strong>
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">
-        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.gamecorner > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.gamecorner > 0" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
           <img class="icon" src="/images/sprites/icons/menu-games.svg" />
           <span class="label">Game Corner</span>
         </span>
@@ -116,13 +109,12 @@
           <span class="label">{{questLabel}}</span>
       </a>
       <a routerLink="/base/research" routerLinkActive="activebutton">
-        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.research > 0 || !engagement.isNextUi" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
+        <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.research > 0" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
           <img class="icon" src="/images/sprites/icons/menu-research.svg" />
           <span class="label">Research</span>
         </span>
       </a>
-      <hr *ngIf="!engagement.isNextUi">
-      <strong *ngIf="engagement.isNextUi">Account</strong>
+      <strong>Account</strong>
       <a routerLink="/profile/trainer" routerLinkActive="activebutton">
         <img class="icon" src="/images/sprites/icons/menu-trainer.svg" />
         <span class="label">Trainer Card</span>
@@ -142,10 +134,7 @@
 
   <div class="example-sidenav-content">
     <mat-toolbar class="{{pwaClass}}">
-      <button mat-icon-button aria-label="Menu icon" (click)="drawer.toggle()" *ngIf="!engagement.isNextUi">
-        <mat-icon>menu</mat-icon>
-      </button>
-      <button mat-icon-button aria-label="Menu icon" (click)="drawerCollapsed = !drawerCollapsed" *ngIf="engagement.isNextUi">
+      <button mat-icon-button aria-label="Menu icon" (click)="drawerCollapsed = !drawerCollapsed">
         <mat-icon>menu</mat-icon>
       </button>
       <span class="app-name">Pokémon of the Week</span>
