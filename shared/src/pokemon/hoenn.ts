@@ -508,7 +508,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Growth'],
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 2.6,
   }),
   'potw-271': ensurePkmnBuilder({
@@ -536,7 +536,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
     shiny: 'WILD', weight: 32.5,
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['GigantaCup'/* , 'Crown Cup' */],
   }),
   'potw-272': ensurePkmnBuilder({
     species: 'Ludicolo',
@@ -564,7 +564,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Growth'],
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 55,
   }),
   'potw-273': ensurePkmnBuilder({
@@ -590,7 +590,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Growth'],
       ['Razor Leaf', 'Synthesis'],
     ],
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 4,
   }),
   'potw-274': ensurePkmnBuilder({
@@ -618,7 +618,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Snarl', 'Rock Slide' ,'Synthesis'],
     ],
     shiny: 'WILD', weight: 28,
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['GigantaCup'/* , 'Crown Cup' */],
   }),
   'potw-275': ensurePkmnBuilder({
     species: 'Shiftry',
@@ -647,7 +647,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Growth'],
       ['Razor Leaf', 'Snarl', 'Rock Slide' ,'Synthesis'],
     ],
-    tiers: ['Traditional', 'Emerald Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 59.6,
   }),
   'potw-276': ensurePkmnBuilder({
@@ -724,14 +724,14 @@ export const hoennBuilder = {
       ['Liquidation', 'Gust', 'Mist'],
       ['Air Cutter', 'Uproar', 'Roost'],
     ],
-    tiers: ['Tiny Cup', 'Sky Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Sky Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 9.5,
   }),
   'potw-279': ensurePkmnBuilder({
     species: 'Pelipper',
     type1: 'Water', type2: 'Flying',
     release: 'greatball',
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'PELIPPER is a flying transporter that carries small POKéMON and eggs inside its massive bill. This POKéMON builds its nest on steep cliffs facing the sea.',
     eggBase: 'potw-278', eggGroup: ['Water 1', 'Flying'], eggCycles: 20,
     hp: 60, attack: 50, defense: 100, spAttack: 85, spDefense: 70, speed: 65,
@@ -781,7 +781,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Recycle'],
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
     ],
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 6.6,
   }),
   'potw-281': ensurePkmnBuilder({
@@ -812,7 +812,7 @@ export const hoennBuilder = {
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
     ],
     shiny: 'WILD', weight: 20.2,
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['GigantaCup'/* , 'Crown Cup' */],
   }),
   // To get a valid key when using Dawn Stone
   'potw-281-male': ensurePkmnBuilder({
@@ -843,13 +843,13 @@ export const hoennBuilder = {
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
     ],
     shiny: 'WILD', weight: 20.2,
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['GigantaCup'/* , 'Crown Cup' */],
   }),
   'potw-282': ensurePkmnBuilder({
     species: 'Gardevoir',
     type1: 'Psychic', type2: 'Fairy',
     release: 'ultraball', gender: ['male', 'female'],
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'GARDEVOIR has the ability to read the future. If it senses impending danger to its TRAINER, this POKéMON is said to unleash its psychokinetic energy at full power.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'], eggCycles: 20,
     hp: 68, attack: 65, defense: 65, spAttack: 125, spDefense: 115, speed: 80,
@@ -1088,13 +1088,13 @@ export const hoennBuilder = {
       ['Leech Life', 'Gust', 'Detect'],
       ['Hidden Power_Electric', 'Flash']
     ],
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 5.5,
   }),
   'potw-291': ensurePkmnBuilder({
     species: 'Ninjask',
     type1: 'Bug', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `NINJASK moves around at such a high speed that it cannot be seen, even while its crying can be clearly heard. For that reason, this POKéMON was long believed to be invisible.`,
     eggBase: 'potw-290', eggGroup: ['Bug'], eggCycles: 15,
     hp: 61, attack: 90, defense: 45, spAttack: 50, spDefense: 50, speed: 160,
@@ -1119,7 +1119,7 @@ export const hoennBuilder = {
   'potw-292': ensurePkmnBuilder({
     species: 'Shedinja',
     type1: 'Bug', type2: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `SHEDINJA's hard body doesn't move - not even a twitch. In fact, its body appears to be merely a hollow shell. It is believed that this POKéMON will steal the spirit of anyone peering into its hollow body from its back.`,
     eggBase: 'potw-290', eggGroup: ['Mineral'], eggCycles: 15,
     hp: 0.25, attack: 90, defense: 45, spAttack: 30, spDefense: 30, speed: 40,
@@ -1381,7 +1381,7 @@ export const hoennBuilder = {
   }),
   'potw-302': ensurePkmnBuilder({
     species: 'Sableye',
-    type1: 'Dark', type2: 'Ghost', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Dark', type2: 'Ghost', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'SABLEYE lead quiet lives deep inside caverns. They are feared, however, because these POKéMON are thought to steal the spirits of people when their eyes burn with a sinister glow in the darkness.',
     eggBase: 'potw-302', eggGroup: ['Human-Like'], eggCycles: 25,
     hp: 50, attack: 75, defense: 75, spAttack: 65, spDefense: 65, speed: 50,
@@ -1413,7 +1413,7 @@ export const hoennBuilder = {
   }),
   'potw-303': ensurePkmnBuilder({
     species: 'Mawile',
-    type1: 'Steel', type2: 'Fairy', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Steel', type2: 'Fairy', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `MAWILE's huge jaws are actually steel horns that have been transformed. Its docile-looking face serves to lull its foe into letting down its guard. When the foe least expects it, MAWILE chomps it with its gaping jaws.`,
     eggBase: 'potw-303', eggGroup: ['Field', 'Fairy'], eggCycles: 20,
     hp: 50, attack: 85, defense: 85, spAttack: 55, spDefense: 55, speed: 50,
@@ -1603,7 +1603,7 @@ export const hoennBuilder = {
   }),
   'potw-309': ensurePkmnBuilder({
     species: 'Electrike',
-    type1: 'Electric', tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Electric', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'ELECTRIKE stores electricity in its long body hair. This POKéMON stimulates its leg muscles with electric charges. These jolts of power give its legs explosive acceleration performance.',
     eggBase: 'potw-309', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 26, levelTo: 'potw-310',
@@ -1628,7 +1628,7 @@ export const hoennBuilder = {
   'potw-310': ensurePkmnBuilder({
     species: 'Manectric',
     type1: 'Electric',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'MANECTRIC is constantly discharging electricity from its mane. The sparks sometimes ignite forest fires. When it enters a battle, this POKéMON creates thunderclouds.',
     eggBase: 'potw-309', eggGroup: ['Field'], eggCycles: 20,
     hp: 70, attack: 75, defense: 60, spAttack: 105, spDefense: 60, speed: 105,
@@ -1764,7 +1764,7 @@ export const hoennBuilder = {
   'potw-315': ensurePkmnBuilder({
     species: 'Roselia',
     type1: 'Grass', type2: 'Poison',
-    tiers: ['Traditional', 'Emerald Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `ROSELIA shoots sharp thorns as projectiles at any opponent that tries to steal the flowers on its arms. The aroma of this POKéMON brings serenity to living things.`,
     eggBase: 'potw-315', eggGroup: ['Fairy', 'Grass'], levelTo: 'potw-407', eggCycles: 20,
     hp: 50, attack: 60, defense: 45, spAttack: 100, spDefense: 80, speed: 65,
@@ -1896,7 +1896,7 @@ export const hoennBuilder = {
   }),
   'potw-320': ensurePkmnBuilder({
     species: 'Wailmer',
-    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `WAILMER's nostrils are located above its eyes. This playful POKéMON loves to startle people by forcefully snorting out seawater it stores inside its body out of its nostrils.`,
     eggBase: 'potw-320', eggGroup: ['Field', 'Water 1'], eggCycles: 40,
     levelAt: 40, levelTo: 'potw-321',
@@ -1923,7 +1923,7 @@ export const hoennBuilder = {
   'potw-321': ensurePkmnBuilder({
     species: 'Wailord',
     type1: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `WAILORD is the largest of all identified POKéMON up to now. This giant POKéMON swims languorously in the vast open sea, eating massive amounts of food at once with its enormous mouth.`,
     eggBase: 'potw-320', eggGroup: ['Field', 'Water 1'], eggCycles: 40,
     hp: 170, attack: 90, defense: 45, spAttack: 90, spDefense: 45, speed: 60,
@@ -2006,7 +2006,7 @@ export const hoennBuilder = {
   'potw-324': ensurePkmnBuilder({
     species: 'Torkoal',
     type1: 'Fire',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `TORKOAL digs through mountains in search of coal. If it finds some, it fills hollow spaces on its shell with the coal and burns it. If it is attacked, this POKéMON spouts thick black smoke to beat a retreat.`,
     eggBase: 'potw-324', eggGroup: ['Field'], eggCycles: 20,
     hp: 70, attack: 85, defense: 140, spAttack: 85, spDefense: 70, speed: 20,
@@ -2115,7 +2115,7 @@ export const hoennBuilder = {
   }),
   'potw-328': ensurePkmnBuilder({
     species: 'Trapinch',
-    type1: 'Ground', tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Ground', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `TRAPINCH's nest is a sloped, bowl-like pit dug in sand. This POKéMON patiently waits for prey to tumble down the pit. Its giant jaws have enough strength to crush even boulders.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-329',
@@ -2141,7 +2141,7 @@ export const hoennBuilder = {
   'potw-329': ensurePkmnBuilder({
     species: 'Vibrava',
     type1: 'Ground', type2: 'Dragon', release: 'greatball',
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `To make prey faint, VIBRAVA generates ultrasonic waves by vigorously making its two wings vibrate. This POKéMON's ultrasonic waves are so powerful, they can bring on headaches in people.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'], eggCycles: 20,
     levelAt: 45, levelTo: 'potw-330',
@@ -2169,7 +2169,7 @@ export const hoennBuilder = {
   'potw-330': ensurePkmnBuilder({
     species: 'Flygon',
     type1: 'Ground', type2: 'Dragon', release: 'ultraball',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `FLYGON is nicknamed "the elemental spirit of the desert." Because its flapping wings whip up a cloud of sand, this POKéMON is always enveloped in a sandstorm while flying.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'], eggCycles: 20,
     hp: 80, attack: 100, defense: 80, spAttack: 80, spDefense: 80, speed: 100,
@@ -2365,7 +2365,7 @@ export const hoennBuilder = {
   'potw-337': ensurePkmnBuilder({
     species: 'Lunatone',
     type1: 'Rock', type2: 'Psychic',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `LUNATONE was discovered at a location where a meteorite fell. As a result, some people theorize that this POKéMON came from space. However, no one has been able to prove this theory so far.`,
     eggBase: 'potw-337', eggGroup: ['Mineral'], eggCycles: 25,
     hp: 70, attack: 55, defense: 65, spAttack: 95, spDefense: 85, speed: 70,
@@ -2392,7 +2392,7 @@ export const hoennBuilder = {
   'potw-338': ensurePkmnBuilder({
     species: 'Solrock',
     type1: 'Rock', type2: 'Psychic',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `SOLROCK is a new species of POKéMON that is said to have fallen from space. It floats in air and moves silently. In battle, this POKéMON releases intensely bright light.`,
     eggBase: 'potw-338', eggGroup: ['Mineral'], eggCycles: 25,
     hp: 70, attack: 95, defense: 85, spAttack: 55, spDefense: 65, speed: 70,
@@ -2419,7 +2419,7 @@ export const hoennBuilder = {
   }),
   'potw-339': ensurePkmnBuilder({
     species: 'Barboach',
-    type1: 'Water', type2: 'Ground', tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Water', type2: 'Ground', tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `BARBOACH's sensitive whiskers serve as a superb radar system. This POKéMON hides in mud, leaving only its two whiskers exposed while it waits for prey to come along.`,
     eggBase: 'potw-339', eggGroup: ['Water 2'], eggCycles: 20,
     levelAt: 30, levelTo: 'potw-340',
@@ -2446,7 +2446,7 @@ export const hoennBuilder = {
     species: 'Whiscash',
     type1: 'Water', type2: 'Ground',
     release: 'greatball',
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup','Ultra Cup', /*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `WHISCASH is extremely territorial. Just one of these POKéMON will claim a large pond as its exclusive territory. If a foe approaches it, it thrashes about and triggers a massive earthquake.`,
     eggBase: 'potw-339', eggGroup: ['Water 2'], eggCycles: 20,
     hp: 110, attack: 78, defense: 73, spAttack: 76, spDefense: 71, speed: 60,
@@ -2471,7 +2471,7 @@ export const hoennBuilder = {
   }),
   'potw-341': ensurePkmnBuilder({
     species: 'Corphish',
-    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `CORPHISH were originally foreign POKéMON that were imported as pets. They eventually turned up in the wild. This POKéMON is very hardy and has greatly increased its population.`,
     eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'], eggCycles: 15,
     levelAt: 30, levelTo: 'potw-342',
@@ -2499,7 +2499,7 @@ export const hoennBuilder = {
   'potw-342': ensurePkmnBuilder({
     species: 'Crawdaunt',
     type1: 'Water', type2: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `CRAWDAUNT has an extremely violent nature that compels it to challenge other living things to battle. Other life-forms refuse to live in ponds inhabited by this POKéMON, making them desolate places.`,
     eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'], eggCycles: 15,
     hp: 63, attack: 120, defense: 85, spAttack: 90, spDefense: 55, speed: 55,
@@ -2527,7 +2527,7 @@ export const hoennBuilder = {
   }),
   'potw-343': ensurePkmnBuilder({
     species: 'Baltoy',
-    type1: 'Ground', type2: 'Psychic', tiers: ['Tiny Cup', 'Sky Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Ground', type2: 'Psychic', tiers: ['Tiny Cup', 'Sky Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `BALTOY moves while spinning around on its one foot. Primitive wall paintings depicting this POKéMON living among people were discovered in some ancient ruins.`,
     eggBase: 'potw-343', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-344',
@@ -2555,7 +2555,7 @@ export const hoennBuilder = {
   'potw-344': ensurePkmnBuilder({
     species: 'Claydol',
     type1: 'Ground', type2: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Sky Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Sky Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `CLAYDOL are said to be dolls of mud made by primitive humans and brought to life by exposure to a mysterious ray. This POKéMON moves about while levitating.`,
     eggBase: 'potw-343', eggGroup: ['Mineral'], eggCycles: 20,
     hp: 60, attack: 70, defense: 105, spAttack: 70, spDefense: 120, speed: 70,
@@ -2684,7 +2684,7 @@ export const hoennBuilder = {
   }),
   'potw-349': ensurePkmnBuilder({
     species: 'Feebas',
-    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], levelTo: 'potw-350',
+    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], levelTo: 'potw-350',
     pokedex: `FEEBAS's fins are ragged and tattered from the start of its life. Because of its shoddy appearance, this POKéMON is largely ignored. It is capable of living in both the sea and in rivers.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'], eggCycles: 20,
     hp: 20, attack: 15, defense: 20, spAttack: 10, spDefense: 55, speed: 80,
@@ -2709,7 +2709,7 @@ export const hoennBuilder = {
   'potw-350': ensurePkmnBuilder({
     species: 'Milotic',
     type1: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `MILOTIC is said to be the most beautiful of all the POKéMON. It has the power to becalm such emotions as anger and hostility to quell bitter feuding.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'], eggCycles: 20,
     hp: 95, attack: 60, defense: 79, spAttack: 100, spDefense: 125, speed: 81,
@@ -2917,7 +2917,7 @@ export const hoennBuilder = {
   }),
   'potw-355': ensurePkmnBuilder({
     species: 'Duskull',
-    type1: 'Ghost', tiers: ['Tiny Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Ghost', tiers: ['Tiny Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `DUSKULL can pass through any wall no matter how thick it may be. Once this POKéMON chooses a target, it will doggedly pursue the intended victim until the break of dawn.`,
     eggBase: 'potw-355', eggGroup: ['Amorphous'], eggCycles: 25,
     levelAt: 37, levelTo: 'potw-356',
@@ -2942,7 +2942,7 @@ export const hoennBuilder = {
   }),
   'potw-356': ensurePkmnBuilder({
     species: 'Dusclops', type1: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: `DUSCLOPS's body is completely hollow - there is nothing at all inside. It is said that its body is like a black hole. This POKéMON will absorb anything into its body, but nothing will ever come back out.`,
     eggBase: 'potw-355', eggGroup: ['Amorphous'], eggCycles: 25, levelTo: 'potw-477',
     hp: 40, attack: 70, defense: 130, spAttack: 60, spDefense: 130, speed: 25,
@@ -3056,7 +3056,7 @@ export const hoennBuilder = {
   }),
   'potw-360': ensurePkmnBuilder({
     species: 'Wynaut',
-    type1: 'Psychic', tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Psychic', tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'WYNAUT can always be seen with a big, happy smile on its face. Look at its tail to determine if it is angry. When angered, this POKéMON will be slapping the ground with its tail.',
     hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
     levelAt: 15, levelTo: 'potw-202',
@@ -3074,7 +3074,7 @@ export const hoennBuilder = {
   }),
   'potw-361': ensurePkmnBuilder({
     species: 'Snorunt', gender: ['male', 'female'],
-    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'], eggCycles: 20,
@@ -3099,7 +3099,7 @@ export const hoennBuilder = {
   // To get a valid key when using Dawn Stone
   'potw-361-female': ensurePkmnBuilder({
     species: 'Snorunt',
-    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'], eggCycles: 20,
@@ -3124,7 +3124,7 @@ export const hoennBuilder = {
   'potw-362': ensurePkmnBuilder({
     species: 'Glalie', gender: ['male', 'female'],
     type1: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup',/*, 'Dynamax Cup', 'Crown Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'], eggCycles: 20,
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,

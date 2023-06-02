@@ -154,7 +154,7 @@ export const kantoBuilder = {
     speed: 65,
     eggBase: "potw-004", eggCycles: 20,
     eggGroup: ["Monster", "Dragon"],
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 8.5,
   }),
   "potw-005": ensurePkmnBuilder({
@@ -192,7 +192,7 @@ export const kantoBuilder = {
     levelAt: 36,
     release: 'greatball',
     shiny: 'WILD', weight: 19,
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['GigantaCup'/* , 'Crown Cup' */],
   }),
   "potw-006": ensurePkmnBuilder({
     pokedex: "Spits fire that is hot enough to melt boulders. Known to cause forest fires unintentionally.",
@@ -228,7 +228,7 @@ export const kantoBuilder = {
     defense: 78,
     type1: "Fire",
     species: "Charizard",
-    tiers: ['Traditional', 'Red Cup', 'Kalos Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD',
     release: 'ultraball', weight: 90.5,
     megax: {
@@ -386,7 +386,7 @@ export const kantoBuilder = {
     speed: 45,
     eggBase: "potw-010", eggCycles: 15,
     eggGroup: ['Bug'],
-    tiers: ['Traditional', 'Red Cup', 'Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 2.9,
   }),
   "potw-011": ensurePkmnBuilder({
@@ -415,7 +415,7 @@ export const kantoBuilder = {
     ],
     release: 'greatball',
     shiny: 'WILD', weight: 9.9,
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
   }),
   "potw-012": ensurePkmnBuilder({
     eggGroup: ['Bug'],
@@ -448,7 +448,7 @@ export const kantoBuilder = {
       ['Air Cutter', 'Swift', 'Roost']
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 32,
     gmax: {
       gmaxMove: 'G-Max Befuddle',
@@ -889,7 +889,7 @@ export const kantoBuilder = {
     eggBase: "potw-172", eggCycles: 10,
     eggGroup: ["Field", "Fairy"],
     evolveTo: ['potw-026', 'potw-026-alolan'],
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 6,
     needForm: false,
     syncableForms: ['belle', 'libre', 'phd', 'pop_star', 'rock_star', 'kantonian', 'hoennian', 'sinnohian', 'unovan', 'kalosian', 'alolan', 'galarian'],
@@ -932,7 +932,7 @@ export const kantoBuilder = {
     ],
     speed: 110,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 30,
     needForm: false,
     syncableForms: ['alolan'],
@@ -1254,7 +1254,7 @@ export const kantoBuilder = {
     type1: "Fairy",
     species: "Clefairy",
     levelTo: 'potw-036',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 7.5,
   }),
   "potw-036": ensurePkmnBuilder({
@@ -1292,7 +1292,7 @@ export const kantoBuilder = {
     ],
     speed: 60,
     eggBase: "potw-173", eggCycles: 10,
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 40,
   }),
   "potw-037": ensurePkmnBuilder({
@@ -1326,7 +1326,7 @@ export const kantoBuilder = {
     species: "Vulpix",
     release: 'greatball',
     levelTo: 'potw-038',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 9.9,
     needForm: false,
     syncableForms: ['alolan'],
@@ -1368,7 +1368,7 @@ export const kantoBuilder = {
     shiny: 'WILD', weight: 19.9,
     needForm: false,
     syncableForms: ['alolan'],
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Arceus Cup',/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Arceus Cup', 'GigantaCup'/* , 'Crown Cup' */],
   }),
   "potw-039": ensurePkmnBuilder({
     type2: "Fairy",
@@ -1542,7 +1542,7 @@ export const kantoBuilder = {
     eggBase: "potw-043", eggCycles: 20,
     eggGroup: ['Grass'],
     type2: "Poison",
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 5.4,
   }),
   "potw-044": ensurePkmnBuilder({
@@ -1577,7 +1577,7 @@ export const kantoBuilder = {
     levelTo: ['potw-045', 'potw-182'],
     release: 'greatball',
     shiny: 'WILD', weight: 8.6,
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['GigantaCup'/* , 'Crown Cup' */],
   }),
   "potw-045": ensurePkmnBuilder({
     speed: 50,
@@ -1609,7 +1609,7 @@ export const kantoBuilder = {
       ['Petal Blizzard', 'Acid', 'Dazzling Gleam', 'Moonlight'],
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 18.6,
   }),
   "potw-046": ensurePkmnBuilder({
@@ -1777,7 +1777,7 @@ export const kantoBuilder = {
     pokedex: "Lives about one yard underground where it feeds on plant roots. It sometimes appears above ground.",
     speed: 95,
     eggBase: "potw-050", eggCycles: 20,
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 0.8,
     needForm: false, syncableForms: ['alolan'],
   }),
@@ -1811,7 +1811,7 @@ export const kantoBuilder = {
     attack: 100,
     defense: 50,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 33.3,
     needForm: false, syncableForms: ['alolan'],
   }),
@@ -1889,7 +1889,7 @@ export const kantoBuilder = {
     eggBase: "potw-052", eggCycles: 20,
     eggGroup: ['Field'],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 32,
     needForm: false, syncableForms: ['alolan'],
   }),
@@ -2064,7 +2064,7 @@ export const kantoBuilder = {
     eggBase: "potw-058", eggCycles: 20,
     eggGroup: ['Field'],
     levelTo: 'potw-059',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 19,
     syncableForms: ['hisuian'], needForm: false,
   }),
@@ -2099,7 +2099,7 @@ export const kantoBuilder = {
     defense: 80,
     type1: "Fire",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 155,
     syncableForms: ['hisuian'], needForm: false,
   }),
@@ -2352,7 +2352,7 @@ export const kantoBuilder = {
     defense: 50,
     type1: "Fighting",
     levelTo: "potw-067",
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 19.5,
   }),
   "potw-067": ensurePkmnBuilder({
@@ -2388,7 +2388,7 @@ export const kantoBuilder = {
     levelTo: 'potw-068',
     release: 'greatball',
     shiny: 'WILD', weight: 70.5,
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
   }),
   "potw-068": ensurePkmnBuilder({
     eggGroup: ['Human-Like'],
@@ -2422,7 +2422,7 @@ export const kantoBuilder = {
     speed: 55,
     eggBase: "potw-066", eggCycles: 20,
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 130,
     gmax: {
       gmaxMove: 'G-Max Chi Strike',
@@ -2961,7 +2961,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup'],
     shiny: 'WILD', weight: 15,
-    // needForm: false, syncableForms: ['galarian'],
+    needForm: false, syncableForms: ['galarian'],
   }),
   "potw-084": ensurePkmnBuilder({
     move: ["Tri Attack", "Drill Peck"],
@@ -3199,7 +3199,7 @@ export const kantoBuilder = {
     speed: 40,
     eggBase: "potw-090", eggCycles: 20,
     levelTo: 'potw-091',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 4,
   }),
   "potw-091": ensurePkmnBuilder({
@@ -3234,7 +3234,7 @@ export const kantoBuilder = {
     attack: 95,
     defense: 180,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 132.5,
   }),
   "potw-092": ensurePkmnBuilder({
@@ -3270,7 +3270,7 @@ export const kantoBuilder = {
     eggBase: "potw-092", eggCycles: 20,
     eggGroup: ['Amorphous'],
     type2: "Poison",
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 0.1,
   }),
   "potw-093": ensurePkmnBuilder({
@@ -3305,7 +3305,7 @@ export const kantoBuilder = {
     speed: 95,
     eggBase: "potw-092", eggCycles: 20,
     levelTo: 'potw-094',
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     release: 'greatball',
     shiny: 'WILD', weight: 0.1,
   }),
@@ -3342,7 +3342,7 @@ export const kantoBuilder = {
     eggBase: "potw-092", eggCycles: 20,
     eggGroup: ['Amorphous'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 40.5,
     mega: {
       attack: 65, defense: 80, spAttack: 170, spDefense: 95, speed: 130, weight: 40.5,
@@ -3386,7 +3386,7 @@ export const kantoBuilder = {
     defense: 160,
     type1: "Rock",
     levelTo: 'potw-208',
-    tiers: ['Traditional', 'Red Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 210,
   }),
   "potw-096": ensurePkmnBuilder({
@@ -3491,7 +3491,7 @@ export const kantoBuilder = {
     ],
     spDefense: 25,
     spAttack: 25,
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 6.5,
   }),
   "potw-099": ensurePkmnBuilder({
@@ -3524,7 +3524,7 @@ export const kantoBuilder = {
     defense: 115,
     type1: "Water",
     species: "Kingler",
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 60,
     pokedex: "The large pincer has 10000 hp of crushing power. However, its huge size makes it unwieldy to use.",
     gmax: {
@@ -3768,7 +3768,7 @@ export const kantoBuilder = {
     type1: "Fighting",
     species: "Hitmonlee",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 49.8,
   }),
   "potw-107": ensurePkmnBuilder({
@@ -3801,7 +3801,7 @@ export const kantoBuilder = {
     eggBase: "potw-236", eggCycles: 25,
     eggGroup: ['Human-Like'],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 50.2,
   }),
   "potw-108": ensurePkmnBuilder({
@@ -3863,7 +3863,7 @@ export const kantoBuilder = {
     ],
     spDefense: 45,
     spAttack: 60,
-    tiers: ['Tiny Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 1,
   }),
   "potw-110": ensurePkmnBuilder({
@@ -3932,7 +3932,7 @@ export const kantoBuilder = {
     spDefense: 30,
     spAttack: 30,
     hp: 80,
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 115,
   }),
   "potw-112": ensurePkmnBuilder({
@@ -3970,7 +3970,7 @@ export const kantoBuilder = {
     speed: 40,
     eggBase: "potw-111", eggCycles: 20,
     release: 'greatball', levelTo: 'potw-464',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 120,
   }),
   "potw-113": ensurePkmnBuilder({
@@ -4180,7 +4180,7 @@ export const kantoBuilder = {
     type1: "Water",
     levelTo: "potw-119",
     species: "Goldeen",
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 15,
     pokedex: "Its tail fin billows like an elegant ballroom dress, giving it the nickname of the Water Queen."
   }),
@@ -4214,7 +4214,7 @@ export const kantoBuilder = {
     ],
     speed: 68,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 39,
   }),
   "potw-120": ensurePkmnBuilder({
@@ -4544,7 +4544,7 @@ export const kantoBuilder = {
     attack: 10,
     levelAt: 20,
     defense: 55,
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 10,
   }),
   "potw-130": ensurePkmnBuilder({
@@ -4579,7 +4579,7 @@ export const kantoBuilder = {
     type1: "Water",
     species: "Gyarados",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 235,
     pokedex: "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage.",
     mega: {
@@ -4621,7 +4621,7 @@ export const kantoBuilder = {
       ['Outrage', 'Ice Beam', 'Dragon Dance'],
       ['Surf', 'Hyper Voice', 'Refresh'],
     ],
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 220,
     gmax: {
       gmaxMove: 'G-Max Resonance',
@@ -4644,7 +4644,7 @@ export const kantoBuilder = {
     ],
     spAttack: 48,
     spDefense: 48,
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 4,
     novelMoves: [[], [], []] // var2
   }),
@@ -4675,7 +4675,7 @@ export const kantoBuilder = {
     speed: 55,
     eggBase: "potw-133", eggCycles: 35,
     eggGroup: ['Field'],
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 6.5,
     levelAt: 0, levelTo: ['potw-470', 'potw-471'],
     evolveTo: ['potw-134', 'potw-135', 'potw-136', 'potw-196', 'potw-197', 'potw-700'],
@@ -4715,7 +4715,7 @@ export const kantoBuilder = {
     eggBase: "potw-133", eggCycles: 35,
     eggGroup: ['Field'],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 29,
   }),
   "potw-135": ensurePkmnBuilder({
@@ -4749,7 +4749,7 @@ export const kantoBuilder = {
     ],
     speed: 130,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 24.5,
   }),
   "potw-136": ensurePkmnBuilder({
@@ -4782,7 +4782,7 @@ export const kantoBuilder = {
     type1: "Fire",
     species: "Flareon",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 55.1,
   }),
   "potw-137": ensurePkmnBuilder({
@@ -5093,7 +5093,7 @@ export const kantoBuilder = {
     eggBase: "potw-143", eggCycles: 40,
     eggGroup: ['Monster'],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */],
     shiny: 'WILD', weight: 460,
     gmax: {
       gmaxMove: 'G-Max Replenish',

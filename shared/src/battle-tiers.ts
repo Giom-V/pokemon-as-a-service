@@ -14,7 +14,7 @@ export type Tier =
   'Sky Cup' |
   'Alolan Cup' |
   'Ultra Cup' |
-  // 'Dynamax Cup' |
+  'GigantaCup' |
   // 'Crown Cup' |
   'Arceus Cup' |
   // 'Terastallize Cup' |
@@ -655,6 +655,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Sky Cup': SkyCup,
   'Alolan Cup': AlolanCup,
   'Ultra Cup': UltraCup,
+  'GigantaCup': GalarCup,
   'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,

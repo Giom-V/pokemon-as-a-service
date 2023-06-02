@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const galarBuilder = {
   'potw-052-galarian': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Steel',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 4.2,
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 28, levelTo: 'potw-863',
@@ -25,7 +25,7 @@ export const galarBuilder = {
   }),
   'potw-077-galarian': ensurePkmnBuilder({
     species: 'Ponyta', type1: 'Psychic',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 30,
     eggBase: 'potw-077-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 40, levelTo: 'potw-078-galarian',
@@ -43,7 +43,7 @@ export const galarBuilder = {
   }),
   'potw-078-galarian': ensurePkmnBuilder({
     species: 'Rapidash', type1: 'Psychic', type2: 'Fairy',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 95,
     eggBase: 'potw-077-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Little can stand up to its psycho cut. Unleashed from this Pokémon's horn, the move will punch a hole right through a thick metal sheet.`,
@@ -84,7 +84,7 @@ export const galarBuilder = {
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Slowbro', type1: 'Poison', type2: 'Psychic',
-    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 70.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
@@ -107,7 +107,7 @@ export const galarBuilder = {
   }),
   'potw-083-galarian': ensurePkmnBuilder({
     species: "Farfetch'd", type1: 'Fighting',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 42,
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     evolveTo: ['potw-865'],
@@ -126,7 +126,7 @@ export const galarBuilder = {
   }),
   'potw-110-galarian': ensurePkmnBuilder({
     species: 'Weezing', type1: 'Poison', type2: 'Fairy',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 16,
     eggBase: 'potw-109', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `This Pokémon consumes particles that contaminate the air. Instead of leaving droppings, it expels clean air.`,
@@ -145,7 +145,7 @@ export const galarBuilder = {
   }),
   'potw-122-galarian': ensurePkmnBuilder({
     species: 'Mr. Mime', type1: 'Ice', type2: 'Psychic',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 54.5,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     levelAt: 42, levelTo: 'potw-866',
@@ -170,7 +170,7 @@ export const galarBuilder = {
   }),
   'potw-144-galarian': ensurePkmnBuilder({
     species: 'Articuno', type1: 'Psychic', type2: 'Flying',
-    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 50.9,
     eggGroup: [], eggCycles: 20,
     pokedex: `Its feather-like blades are composed of psychic energy and can shear through thick iron sheets as if they were paper.`,
@@ -189,7 +189,7 @@ export const galarBuilder = {
   }),
   'potw-145-galarian': ensurePkmnBuilder({
     species: 'Zapdos', type1: 'Fighting', type2: 'Flying',
-    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 58.2,
     eggGroup: [], eggCycles: 20,
     pokedex: `When its feathers rub together, they produce a crackling sound like the zapping of electricity. That’s why this Pokémon is called Zapdos.`,
@@ -208,7 +208,7 @@ export const galarBuilder = {
   }),
   'potw-146-galarian': ensurePkmnBuilder({
     species: 'Moltres', type1: 'Dark', type2: 'Flying',
-    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 66,
     eggGroup: [], eggCycles: 20,
     pokedex: `This Pokémon’s sinister, flame-like aura will consume the spirit of any creature it hits. Victims become burned-out shadows of themselves.`,
@@ -227,7 +227,7 @@ export const galarBuilder = {
   }),
   'potw-199-galarian': ensurePkmnBuilder({
     species: 'Slowking', type1: 'Poison', type2: 'Psychic',
-    tiers: [/*, 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /*, 'Crown Cup' */], shiny: 'FALSE',
     weight: 79.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A combination of toxins and the shock of evolving has increased Shellder’s intelligence to the point that Shellder now controls Slowking.`,
@@ -249,7 +249,7 @@ export const galarBuilder = {
   }),
   'potw-222-galarian': ensurePkmnBuilder({
     species: 'Corsola', type1: 'Ghost',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.5,
     eggBase: 'potw-222-galarian', eggGroup: ['Water 1', 'Water 3'], eggCycles: 20,
     evolveTo: ['potw-864'],
@@ -272,7 +272,7 @@ export const galarBuilder = {
   }),
   'potw-263-galarian': ensurePkmnBuilder({
     species: 'Zigzagoon', type1: 'Dark', type2: 'Normal',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 17.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-264-galarian',
@@ -293,7 +293,7 @@ export const galarBuilder = {
   }),
   'potw-264-galarian': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Dark', type2: 'Normal',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 32.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-862',
@@ -315,7 +315,7 @@ export const galarBuilder = {
   }),
   'potw-554-galarian': ensurePkmnBuilder({
     species: 'Darumaka', type1: 'Ice',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 40,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-555-galarian'],
@@ -333,7 +333,7 @@ export const galarBuilder = {
   }),
   'potw-555-galarian': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 120,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `On days when blizzards blow through, it comes down to where people live. It stashes food in the snowball on its head, taking it home for later.`,
@@ -352,7 +352,7 @@ export const galarBuilder = {
   }),
   'potw-555-galarian_zen': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice', type2: 'Fire',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 120,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Anger has reignited its atrophied flame sac. This Pokémon spews fire everywhere as it rampages indiscriminately.`,
@@ -371,7 +371,7 @@ export const galarBuilder = {
   }),
   'potw-562-galarian': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ground', type2: 'Ghost',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 4.2,
     eggBase: 'potw-052-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-867'],
@@ -390,7 +390,7 @@ export const galarBuilder = {
   }),
   'potw-618-galarian': ensurePkmnBuilder({
     species: 'Stunfisk', type1: 'Ground', type2: 'Steel',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 20.5,
     eggBase: 'potw-618-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Living in mud with a high iron content has given it a strong steel body.`,
@@ -408,7 +408,7 @@ export const galarBuilder = {
   }),
   'potw-810': ensurePkmnBuilder({
     species: 'Grookey', type1: 'Grass',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 5,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-811',
@@ -425,7 +425,7 @@ export const galarBuilder = {
   }),
   'potw-811': ensurePkmnBuilder({
     species: 'Thwackey', type1: 'Grass',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 14,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-812',
@@ -442,10 +442,10 @@ export const galarBuilder = {
   }),
   'potw-812': ensurePkmnBuilder({
     species: 'Rillaboom', type1: 'Grass', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 90,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
-    pokedex: `By drumming, it taps into the power of its special tree stump. The roots of the stump follow its direction in battle.</tr><td class="fooy">Shield<td class="fooinfo">The one with the best drumming techniques becomes the boss of the troop. It has a gentle disposition and values harmony among its group.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/812-gi.png" loading="lazy" alt="Rillaboom Sprite" /><td class="foox">Sword<td class="fooinfo">Gigantamax energy has caused Rillaboom's stump to grow into a drum set that resembles a forest.</tr><td class="fooy">Shield<td class="fooinfo">Rillaboom has become one with its forest of drums and continues to lay down beats that shake all of Galar.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `By drumming, it taps into the power of its special tree stump. The roots of the stump follow its direction in battle.`,
     hp: 100, attack: 125, defense: 90, spAttack: 60, spDefense: 70, speed: 85,
     move: ['Drum Beating'],
     moveTMs: [
@@ -464,7 +464,7 @@ export const galarBuilder = {
   }),
   'potw-813': ensurePkmnBuilder({
     species: 'Scorbunny', type1: 'Fire',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 4,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-814',
@@ -480,7 +480,7 @@ export const galarBuilder = {
   }),
   'potw-814': ensurePkmnBuilder({
     species: 'Raboot', type1: 'Fire',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 9,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-815',
@@ -496,10 +496,10 @@ export const galarBuilder = {
   }),
   'potw-815': ensurePkmnBuilder({
     species: 'Cinderace', type1: 'Fire', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 33,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
-    pokedex: `It juggles a pebble with its feet, turning it into a burning soccer ball. Its shots strike opponents hard and leave them scorched.</tr><td class="fooy">Shield<td class="fooinfo">It's skilled at both offense and defense, and it gets pumped up when cheered on. But if it starts showboating, it could put itself in a tough spot.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/815-gi.png" loading="lazy" alt="Cinderace Sprite" /><td class="foox">Sword<td class="fooinfo">Infused with Cinderace's fighting spirit, the gigantic Pyro Ball never misses its targets and completely roasts opponents.</tr><td class="fooy">Shield<td class="fooinfo">Gigantamax energy can sometimes cause the diameter of this Pokémon's fireball to exceed 300 feet.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It juggles a pebble with its feet, turning it into a burning soccer ball. Its shots strike opponents hard and leave them scorched.`,
     hp: 80, attack: 116, defense: 75, spAttack: 65, spDefense: 75, speed: 119,
     move: ['Pyro Ball'],
     moveTMs: [
@@ -516,7 +516,7 @@ export const galarBuilder = {
   }),
   'potw-816': ensurePkmnBuilder({
     species: 'Sobble', type1: 'Water',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 4,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-817',
@@ -534,7 +534,7 @@ export const galarBuilder = {
   }),
   'potw-817': ensurePkmnBuilder({
     species: 'Drizzile', type1: 'Water',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 11,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-818',
@@ -552,10 +552,10 @@ export const galarBuilder = {
   }),
   'potw-818': ensurePkmnBuilder({
     species: 'Inteleon', type1: 'Water', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 45.2,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
-    pokedex: `It has many hidden capabilities, such as fingertips that can shoot water and a membrane on its back that it can use to glide through the air.</tr><td class="fooy">Shield<td class="fooinfo">Its nictitating membranes let it pick out foes' weak points so it can precisely blast them with water that shoots from its fingertips at Mach 3.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/818-gi.png" loading="lazy" alt="Inteleon Sprite" /><td class="foox">Sword<td class="fooinfo">Gigantamax Inteleon's Water Gun move fires at Mach 7. As the Pokémon takes aim, it uses the crest on its head to gauge wind and temperature.</tr><td class="fooy">Shield<td class="fooinfo">It has excellent sniping skills. Shooting a berry rolling along over nine miles away is a piece of cake for this Pokémon.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It has many hidden capabilities, such as fingertips that can shoot water and a membrane on its back that it can use to glide through the air.`,
     hp: 70, attack: 85, defense: 65, spAttack: 125, spDefense: 65, speed: 120,
     move: ['Snipe Shot'],
     moveTMs: [
@@ -568,7 +568,7 @@ export const galarBuilder = {
   }),
   'potw-819': ensurePkmnBuilder({
     species: 'Skwovet', type1: 'Normal',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 2.5,
     eggBase: 'potw-819', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 24, levelTo: 'potw-820',
@@ -584,7 +584,7 @@ export const galarBuilder = {
   }),
   'potw-820': ensurePkmnBuilder({
     species: 'Greedent', type1: 'Normal',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 6,
     eggBase: 'potw-819', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It stashes berries in its tail&#8212;so many berries that they fall out constantly. But this Pokémon is a bit slow-witted, so it doesn't notice the loss.`,
@@ -600,7 +600,7 @@ export const galarBuilder = {
   }),
   'potw-821': ensurePkmnBuilder({
     species: 'Rookidee', type1: 'Flying',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 1.8,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-822',
@@ -617,7 +617,7 @@ export const galarBuilder = {
   }),
   'potw-822': ensurePkmnBuilder({
     species: 'Corvisquire', type1: 'Flying',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 16,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 38, levelTo: 'potw-823',
@@ -634,10 +634,10 @@ export const galarBuilder = {
   }),
   'potw-823': ensurePkmnBuilder({
     species: 'Corviknight', type1: 'Flying', type2: 'Steel', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 75,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
-    pokedex: `This Pokémon reigns supreme in the skies of the Galar region. The black luster of its steel body could drive terror into the heart of any foe.</tr><td class="fooy">Shield<td class="fooinfo">With their great intellect and flying skills, these Pokémon very successfully act as the Galar region's airborne taxi service.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/823-gi.png" loading="lazy" alt="Corviknight Sprite" /><td class="foox">Sword<td class="fooinfo">Imbued with Gigantamax energy, its wings can whip up winds more forceful than any a hurricane could muster. The gusts blow everything away.</tr><td class="fooy">Shield<td class="fooinfo">The eight feathers on its back are called blade birds, and they can launch off its body to attack foes independently.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `This Pokémon reigns supreme in the skies of the Galar region. The black luster of its steel body could drive terror into the heart of any foe.`,
     hp: 98, attack: 87, defense: 105, spAttack: 53, spDefense: 85, speed: 67,
     move: ['Brave Bird', 'Steel Wing'],
     moveTMs: [
@@ -656,7 +656,7 @@ export const galarBuilder = {
   }),
   'potw-824': ensurePkmnBuilder({
     species: 'Blipbug', type1: 'Bug', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 8,
     eggBase: 'potw-824', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 10, levelTo: 'potw-825',
@@ -669,7 +669,7 @@ export const galarBuilder = {
   }),
   'potw-825': ensurePkmnBuilder({
     species: 'Dottler', type1: 'Bug', type2: 'Psychic', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 19.5,
     eggBase: 'potw-824', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 30, levelTo: 'potw-826',
@@ -686,10 +686,10 @@ export const galarBuilder = {
   }),
   'potw-826': ensurePkmnBuilder({
     species: 'Orbeetle', type1: 'Bug', type2: 'Psychic', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 40.8,
     eggBase: 'potw-824', eggGroup: ['Bug'], eggCycles: 15,
-    pokedex: `It's famous for its high level of intelligence, and the large size of its brain is proof that it also possesses immense psychic power.</tr><td class="fooy">Shield<td class="fooinfo">It emits psychic energy to observe and study what's around it&#8212;and what's around it can include things over six miles away.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/826-gi.png" loading="lazy" alt="Orbeetle Sprite" /><td class="foox">Sword<td class="fooinfo">Its brain has grown to a gargantuan size, as has the rest of its body. This Pokémon's intellect and psychic abilities are overpowering.</tr><td class="fooy">Shield<td class="fooinfo">If it were to utilize every last bit of its power, it could control the minds of every living being in its vicinity.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It's famous for its high level of intelligence, and the large size of its brain is proof that it also possesses immense psychic power.`,
     hp: 60, attack: 45, defense: 110, spAttack: 80, spDefense: 120, speed: 90,
     move: ['Bug Buzz', 'Psychic'],
     moveTMs: [
@@ -707,7 +707,7 @@ export const galarBuilder = {
   }),
   'potw-827': ensurePkmnBuilder({
     species: 'Nickit', type1: 'Dark', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 8.9,
     eggBase: 'potw-827', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-828',
@@ -724,7 +724,7 @@ export const galarBuilder = {
   }),
   'potw-828': ensurePkmnBuilder({
     species: 'Thievul', type1: 'Dark', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 19.9,
     eggBase: 'potw-827', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `It secretly marks potential targets with a scent. By following the scent, it stalks its targets and steals from them when they least expect it.`,
@@ -741,7 +741,7 @@ export const galarBuilder = {
   }),
   'potw-829': ensurePkmnBuilder({
     species: 'Gossifleur', type1: 'Grass', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 2.2,
     eggBase: 'potw-829', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-830',
@@ -757,7 +757,7 @@ export const galarBuilder = {
   }),
   'potw-830': ensurePkmnBuilder({
     species: 'Eldegoss', type1: 'Grass', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 2.5,
     eggBase: 'potw-829', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `The seeds attached to its cotton fluff are full of nutrients. It spreads them on the wind so that plants and other Pokémon can benefit from them.`,
@@ -773,7 +773,7 @@ export const galarBuilder = {
   }),
   'potw-831': ensurePkmnBuilder({
     species: 'Wooloo', type1: 'Normal', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 6,
     eggBase: 'potw-831', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 24, levelTo: 'potw-832',
@@ -789,7 +789,7 @@ export const galarBuilder = {
   }),
   'potw-832': ensurePkmnBuilder({
     species: 'Dubwool', type1: 'Normal', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 43,
     eggBase: 'potw-831', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Weave a carpet from its springy wool, and you end up with something closer to a trampoline. You'll start to bounce the moment you set foot on it.`,
@@ -805,7 +805,7 @@ export const galarBuilder = {
   }),
   'potw-833': ensurePkmnBuilder({
     species: 'Chewtle', type1: 'Water', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 8.5,
     eggBase: 'potw-833', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     levelAt: 22, levelTo: 'potw-834',
@@ -820,10 +820,10 @@ export const galarBuilder = {
   }),
   'potw-834': ensurePkmnBuilder({
     species: 'Drednaw', type1: 'Water', type2: 'Rock', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 115.5,
     eggBase: 'potw-833', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
-    pokedex: `With jaws that can shear through steel rods, this highly aggressive Pokémon chomps down on its unfortunate prey.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon rapidly extends its retractable neck to sink its sharp fangs into distant enemies and take them down.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/834-gi.png" loading="lazy" alt="Drednaw Sprite" /><td class="foox">Sword<td class="fooinfo">It responded to Gigantamax energy by becoming bipedal. First it comes crashing down on foes, and then it finishes them off with its massive jaws.</tr><td class="fooy">Shield<td class="fooinfo">In the Galar region, there's a tale about this Pokémon chewing up a mountain and using the rubble to stop a flood.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `With jaws that can shear through steel rods, this highly aggressive Pokémon chomps down on its unfortunate prey.`,
     hp: 90, attack: 115, defense: 90, spAttack: 48, spDefense: 68, speed: 74,
     move: ['Liquidation', 'Rock Tomb'],
     moveTMs: [
@@ -842,7 +842,7 @@ export const galarBuilder = {
   }),
   'potw-835': ensurePkmnBuilder({
     species: 'Yamper', type1: 'Electric', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 13.5,
     eggBase: 'potw-835', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-836',
@@ -858,7 +858,7 @@ export const galarBuilder = {
   }),
   'potw-836': ensurePkmnBuilder({
     species: 'Boltund', type1: 'Electric', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 34,
     eggBase: 'potw-835', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `This Pokémon generates electricity and channels it into its legs to keep them going strong. Boltund can run nonstop for three full days.`,
@@ -874,7 +874,7 @@ export const galarBuilder = {
   }),
   'potw-837': ensurePkmnBuilder({
     species: 'Rolycoly', type1: 'Rock', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 12,
     eggBase: 'potw-837', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-838',
@@ -891,7 +891,7 @@ export const galarBuilder = {
   }),
   'potw-838': ensurePkmnBuilder({
     species: 'Carkol', type1: 'Rock', type2: 'Fire', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 78,
     eggBase: 'potw-837', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 34, levelTo: 'potw-839',
@@ -909,10 +909,10 @@ export const galarBuilder = {
   }),
   'potw-839': ensurePkmnBuilder({
     species: 'Coalossal', type1: 'Rock', type2: 'Fire', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 310.5,
     eggBase: 'potw-837', eggGroup: ['Mineral'], eggCycles: 15,
-    pokedex: `It's usually peaceful, but the vandalism of mines enrages it. Offenders will be incinerated with flames that reach 2,700 degrees Fahrenheit.</tr><td class="fooy">Shield<td class="fooinfo">While it's engaged in battle, its mountain of coal will burn bright red, sending off sparks that scorch the surrounding area.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/839-gi.png" loading="lazy" alt="Coalossal Sprite" /><td class="foox">Sword<td class="fooinfo">Its body is a colossal stove. With Gigantamax energy stoking the fire, this Pokémon's flame burns hotter than 3,600 degrees Fahrenheit.</tr><td class="fooy">Shield<td class="fooinfo">When Galar was hit by a harsh cold wave, this Pokémon served as a giant heating stove and saved many lives.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It's usually peaceful, but the vandalism of mines enrages it. Offenders will be incinerated with flames that reach 2,700 degrees Fahrenheit.`,
     hp: 110, attack: 80, defense: 120, spAttack: 80, spDefense: 90, speed: 30,
     move: ['Heat Crash', 'Ancient Power'],
     moveTMs: [
@@ -931,7 +931,7 @@ export const galarBuilder = {
   }),
   'potw-840': ensurePkmnBuilder({
     species: 'Applin', type1: 'Grass', type2: 'Dragon', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.5,
     eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'], eggCycles: 20,
     evolveTo: ['potw-841', 'potw-842'],
@@ -944,10 +944,10 @@ export const galarBuilder = {
   }),
   'potw-841': ensurePkmnBuilder({
     species: 'Flapple', type1: 'Grass', type2: 'Dragon', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 1,
     eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'], eggCycles: 20,
-    pokedex: `It ate a sour apple, and that induced its evolution. In its cheeks, it stores an acid capable of causing chemical burns.</tr><td class="fooy">Shield<td class="fooinfo">It flies on wings of apple skin and spits a powerful acid. It can also change its shape into that of an apple.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/841-gi.png" loading="lazy" alt="Flapple Sprite" /><td class="foox">Sword<td class="fooinfo">Under the influence of Gigantamax energy, it produces much more sweet nectar, and its shape has changed to resemble a giant apple.</tr><td class="fooy">Shield<td class="fooinfo">If it stretches its neck, the strong aroma of its nectar pours out. The scent is so sickeningly sweet that one whiff makes other Pokémon faint.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It ate a sour apple, and that induced its evolution. In its cheeks, it stores an acid capable of causing chemical burns.`,
     hp: 70, attack: 110, defense: 80, spAttack: 95, spDefense: 60, speed: 70,
     move: ['Grav Apple', 'Dragon Rush'],
     moveTMs: [
@@ -964,10 +964,10 @@ export const galarBuilder = {
   }),
   'potw-842': ensurePkmnBuilder({
     species: 'Appletun', type1: 'Grass', type2: 'Dragon', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 13,
     eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'], eggCycles: 20,
-    pokedex: `Eating a sweet apple caused its evolution. A nectarous scent wafts from its body, luring in the bug Pokémon it preys on.</tr><td class="fooy">Shield<td class="fooinfo">Its body is covered in sweet nectar, and the skin on its back is especially yummy. Children used to have it as a snack.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/842-gi.png" loading="lazy" alt="Appletun Sprite" /><td class="foox">Sword<td class="fooinfo">It blasts its opponents with massive amounts of sweet, sticky nectar, drowning them under the deluge.</tr><td class="fooy">Shield<td class="fooinfo">Due to Gigantamax energy, this Pokémon's nectar has thickened. The increased viscosity lets the nectar absorb more damage than before.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `Eating a sweet apple caused its evolution. A nectarous scent wafts from its body, luring in the bug Pokémon it preys on.`,
     hp: 110, attack: 85, defense: 80, spAttack: 100, spDefense: 80, speed: 30,
     move: ['Apple Acid', 'Dragon Pulse'],
     moveTMs: [
@@ -985,7 +985,7 @@ export const galarBuilder = {
   }),
   'potw-843': ensurePkmnBuilder({
     species: 'Silicobra', type1: 'Ground', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 7.6,
     eggBase: 'potw-843', eggGroup: ['Field', 'Dragon'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-844',
@@ -1001,10 +1001,10 @@ export const galarBuilder = {
   }),
   'potw-844': ensurePkmnBuilder({
     species: 'Sandaconda', type1: 'Ground', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 65.5,
     eggBase: 'potw-843', eggGroup: ['Field', 'Dragon'], eggCycles: 20,
-    pokedex: `When it contracts its body, over 220 pounds of sand sprays from its nose. If it ever runs out of sand, it becomes disheartened.</tr><td class="fooy">Shield<td class="fooinfo">Its unique style of coiling allows it to blast sand out of its sand sac more efficiently.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/844-gi.png" loading="lazy" alt="Sandaconda Sprite" /><td class="foox">Sword<td class="fooinfo">Its sand pouch has grown to tremendous proportions. More than 1,000,000 tons of sand now swirl around its body.</tr><td class="fooy">Shield<td class="fooinfo">Sand swirls around its body with such speed and power that it could pulverize a skyscraper.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `When it contracts its body, over 220 pounds of sand sprays from its nose. If it ever runs out of sand, it becomes disheartened.`,
     hp: 72, attack: 107, defense: 125, spAttack: 65, spDefense: 70, speed: 71,
     move: ['Sand Tomb'],
     moveTMs: [
@@ -1021,11 +1021,11 @@ export const galarBuilder = {
   }),
   'potw-845': ensurePkmnBuilder({
     species: 'Cramorant', type1: 'Flying', type2: 'Water', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     syncableForms: ['gulping', 'gorging'], needForm: false,
     weight: 18,
     eggBase: 'potw-845', eggGroup: ['Water 1', 'Flying'], eggCycles: 20,
-    pokedex: `It's so strong that it can knock out some opponents in a single hit, but it also may forget what it's battling midfight.</tr><td class="fooy">Shield<td class="fooinfo">This hungry Pokémon swallows Arrokuda whole. Occasionally, it makes a mistake and tries to swallow a Pokémon other than its preferred prey.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/845-gu.png" loading="lazy" alt="Cramorant Sprite" /><td class="foox">Sword<td class="fooinfo">Cramorant's gluttony led it to try to swallow an Arrokuda whole, which in turn led to Cramorant getting an Arrokuda stuck in its throat.</tr><td class="fooy">Shield<td class="fooinfo">The slightest shock is sometimes enough to get this Pokémon to spit out the Arrokuda lodged in its throat.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/845-go.png" loading="lazy" alt="Cramorant Sprite" /><td class="foox">Sword<td class="fooinfo">This Cramorant has accidentally gotten a Pikachu lodged in its gullet. Cramorant is choking a little, but it isn't really bothered.</tr><td class="fooy">Shield<td class="fooinfo">The half-swallowed Pikachu is so startled that it isn't struggling yet, but it's still looking for a chance to strike back.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It's so strong that it can knock out some opponents in a single hit, but it also may forget what it's battling midfight.`,
     hp: 70, attack: 85, defense: 55, spAttack: 85, spDefense: 95, speed: 85,
     move: ['Drill Peck', 'Hydro Pump'],
     moveTMs: [
@@ -1039,7 +1039,7 @@ export const galarBuilder = {
   }),
   'potw-846': ensurePkmnBuilder({
     species: 'Arrokuda', type1: 'Water', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 1,
     eggBase: 'potw-846', eggGroup: [], eggCycles: 20,
     levelAt: 26, levelTo: 'potw-847',
@@ -1055,7 +1055,7 @@ export const galarBuilder = {
   }),
   'potw-847': ensurePkmnBuilder({
     species: 'Barraskewda', type1: 'Water', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 30,
     eggBase: 'potw-846', eggGroup: ['Water 2'], eggCycles: 20,
     pokedex: `This Pokémon has a jaw that's as sharp as a spear and as strong as steel. Apparently Barraskewda's flesh is surprisingly tasty, too.`,
@@ -1071,7 +1071,7 @@ export const galarBuilder = {
   }),
   'potw-848': ensurePkmnBuilder({
     species: 'Toxel', type1: 'Electric', type2: 'Poison', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 11,
     eggGroup: [], eggCycles: 25,
     evolveTo: ['potw-849'],
@@ -1086,10 +1086,10 @@ export const galarBuilder = {
   }),
   'potw-849': ensurePkmnBuilder({
     species: 'Toxtricity', type1: 'Electric', type2: 'Poison', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 40, syncableForms: ['amped', 'low_key'], needForm: true,
     eggBase: 'potw-848', eggGroup: ['Human-Like'], eggCycles: 25,
-    pokedex: `When this Pokémon sounds as if it's strumming a guitar, it's actually clawing at the protrusions on its chest to generate electricity.</tr><td class="fooy">Shield<td class="fooinfo">This short-tempered and aggressive Pokémon chugs stagnant water to absorb any toxins it might contain.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/849-l.png" loading="lazy" alt="Toxtricity Sprite" /><td class="foox">Sword<td class="fooinfo">Capable of generating 15,000 volts of electricity, this Pokémon looks down on all that would challenge it.</tr><td class="fooy">Shield<td class="fooinfo">It has an electrical organ on its chest. While generating electricity, it fills its surroundings with what sounds like the strumming of a bass guitar.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/849-gi.png" loading="lazy" alt="Toxtricity Sprite" /><td class="foox">Sword<td class="fooinfo">Its excessive electric energy is its weapon. This Pokémon can build up more electricity than any thundercloud.</tr><td class="fooy">Shield<td class="fooinfo">Out of control after its own poison penetrated its brain, it tears across the land in a rampage, contaminating the earth with toxic sweat.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `When this Pokémon sounds as if it's strumming a guitar, it's actually clawing at the protrusions on its chest to generate electricity.`,
     hp: 75, attack: 98, defense: 70, spAttack: 114, spDefense: 70, speed: 75,
     move: ['Overdrive', 'Acid Spray'],
     moveTMs: [
@@ -1107,7 +1107,7 @@ export const galarBuilder = {
   }),
   'potw-850': ensurePkmnBuilder({
     species: 'Sizzlipede', type1: 'Fire', type2: 'Bug', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 1,
     eggBase: 'potw-850', eggGroup: ['Bug'], eggCycles: 20,
     levelAt: 28, levelTo: 'potw-851',
@@ -1122,10 +1122,10 @@ export const galarBuilder = {
   }),
   'potw-851': ensurePkmnBuilder({
     species: 'Centiskorch', type1: 'Fire', type2: 'Bug', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 120,
     eggBase: 'potw-850', eggGroup: ['Bug'], eggCycles: 20,
-    pokedex: `When it heats up, its body temperature reaches about 1,500 degrees Fahrenheit. It lashes its body like a whip and launches itself at enemies.</tr><td class="fooy">Shield<td class="fooinfo">While its burning body is already dangerous on its own, this excessively hostile Pokémon also has large and very sharp fangs.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/851-gi.png" loading="lazy" alt="Centiskorch Sprite" /><td class="foox">Sword<td class="fooinfo">Gigantamax energy has evoked a rise in its body temperature, now reaching over 1,800 degrees Fahrenheit. Its heat waves incinerate its enemies.</tr><td class="fooy">Shield<td class="fooinfo">The heat that comes off a Gigantamax Centiskorch may destabilize air currents. Sometimes it can even cause storms.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `When it heats up, its body temperature reaches about 1,500 degrees Fahrenheit. It lashes its body like a whip and launches itself at enemies.`,
     hp: 100, attack: 115, defense: 65, spAttack: 90, spDefense: 90, speed: 65,
     move: ['Fire Lash', 'Lunge'],
     moveTMs: [
@@ -1142,7 +1142,7 @@ export const galarBuilder = {
   }),
   'potw-852': ensurePkmnBuilder({
     species: 'Clobbopus', type1: 'Fighting', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 4,
     eggBase: 'potw-852', eggGroup: ['Water 1', 'Human-Like'], eggCycles: 25,
     evolveTo: ['potw-853'],
@@ -1159,7 +1159,7 @@ export const galarBuilder = {
   }),
   'potw-853': ensurePkmnBuilder({
     species: 'Grapploct', type1: 'Fighting', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 39,
     eggBase: 'potw-852', eggGroup: ['Water 1', 'Human-Like'], eggCycles: 25,
     pokedex: `A body made up of nothing but muscle makes the grappling moves this Pokémon performs with its tentacles tremendously powerful.`,
@@ -1176,7 +1176,7 @@ export const galarBuilder = {
   }),
   'potw-854': ensurePkmnBuilder({
     species: 'Sinistea', type1: 'Ghost', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.2, needForm: true, syncableForms: [...Array(9).fill('forgery'), 'authentic'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-855'],
@@ -1192,7 +1192,7 @@ export const galarBuilder = {
   }),
   'potw-855': ensurePkmnBuilder({
     species: 'Polteageist', type1: 'Ghost', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.4, needForm: true, syncableForms: [...Array(9).fill('forgery'), 'authentic'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     pokedex: `This species lives in antique teapots. Most pots are forgeries, but on rare occasions, an authentic work is found.`,
@@ -1208,7 +1208,7 @@ export const galarBuilder = {
   }),
   'potw-856': ensurePkmnBuilder({
     species: 'Hatenna', type1: 'Psychic', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 3.4,
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-857',
@@ -1224,7 +1224,7 @@ export const galarBuilder = {
   }),
   'potw-857': ensurePkmnBuilder({
     species: 'Hattrem', type1: 'Psychic', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 4.8,
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
     levelAt: 42, levelTo: 'potw-858',
@@ -1241,10 +1241,10 @@ export const galarBuilder = {
   }),
   'potw-858': ensurePkmnBuilder({
     species: 'Hatterene', type1: 'Psychic', type2: 'Fairy', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 5.1,
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
-    pokedex: `It emits psychic power strong enough to cause headaches as a deterrent to the approach of others.</tr><td class="fooy">Shield<td class="fooinfo">If you're too loud around it, you risk being torn apart by the claws on its tentacle. This Pokémon is also known as the Forest Witch.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/858-gi.png" loading="lazy" alt="Hatterene Sprite" /><td class="foox">Sword<td class="fooinfo">This Pokémon can read the emotions of creatures over 30 miles away. The minute it senses hostility, it goes on the attack.</tr><td class="fooy">Shield<td class="fooinfo">Beams like lightning shoot down from its tentacles. It's known to some as the Raging Goddess.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It emits psychic power strong enough to cause headaches as a deterrent to the approach of others.`,
     hp: 57, attack: 90, defense: 95, spAttack: 136, spDefense: 103, speed: 29,
     move: ['Psycho Cut', 'Dazzling Gleam'],
     moveTMs: [
@@ -1262,7 +1262,7 @@ export const galarBuilder = {
   }),
   'potw-859': ensurePkmnBuilder({
     species: 'Impidimp', type1: 'Dark', type2: 'Fairy', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 5.5,
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-860',
@@ -1278,7 +1278,7 @@ export const galarBuilder = {
   }),
   'potw-860': ensurePkmnBuilder({
     species: 'Morgrem', type1: 'Dark', type2: 'Fairy', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 12.5,
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
     levelAt: 42, levelTo: 'potw-861',
@@ -1295,10 +1295,10 @@ export const galarBuilder = {
   }),
   'potw-861': ensurePkmnBuilder({
     species: 'Grimmsnarl', type1: 'Dark', type2: 'Fairy', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 61,
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
-    pokedex: `With the hair wrapped around its body helping to enhance its muscles, this Pokémon can overwhelm even Machamp.</tr><td class="fooy">Shield<td class="fooinfo">Its hairs work like muscle fibers. When its hairs unfurl, they latch on to opponents, ensnaring them as tentacles would.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/861-gi.png" loading="lazy" alt="Grimmsnarl Sprite" /><td class="foox">Sword<td class="fooinfo">By transforming its leg hair, this Pokémon delivers power-packed drill kicks that can bore huge holes in Galar's terrain.</tr><td class="fooy">Shield<td class="fooinfo">Gigantamax energy has caused more hair to sprout all over its body. With the added strength, it can jump over the world's tallest building.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `With the hair wrapped around its body helping to enhance its muscles, this Pokémon can overwhelm even Machamp.`,
     hp: 95, attack: 120, defense: 65, spAttack: 95, spDefense: 75, speed: 60,
     move: ['False Surrender', 'Spirit Break'],
     moveTMs: [
@@ -1317,7 +1317,7 @@ export const galarBuilder = {
   }),
   'potw-862': ensurePkmnBuilder({
     species: 'Obstagoon', type1: 'Dark', type2: 'Normal', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 46,
     eggBase: 'potw-263-galarian', eggGroup: [], eggCycles: 15,
     pokedex: `Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout&#8212;this move is known as Obstruct.`,
@@ -1336,7 +1336,7 @@ export const galarBuilder = {
   }),
   'potw-863': ensurePkmnBuilder({
     species: 'Perrserker', type1: 'Steel', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 28,
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `What appears to be an iron helmet is actually hardened hair. This Pokémon lives for the thrill of battle.`,
@@ -1354,7 +1354,7 @@ export const galarBuilder = {
   }),
   'potw-864': ensurePkmnBuilder({
     species: 'Cursola', type1: 'Ghost', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.4,
     eggBase: 'potw-222-galarian', eggGroup: ['Water 1', 'Water 3'], eggCycles: 20,
     pokedex: `Its shell is overflowing with its heightened otherworldly energy. The ectoplasm serves as protection for this Pokémon's core spirit.`,
@@ -1374,7 +1374,7 @@ export const galarBuilder = {
   }),
   'potw-865': ensurePkmnBuilder({
     species: "Sirfetch'd", type1: 'Fighting', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 117,
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     pokedex: `Only Farfetch'd that have survived many battles can attain this evolution. When this Pokémon's leek withers, it will retire from combat.`,
@@ -1390,7 +1390,7 @@ export const galarBuilder = {
   }),
   'potw-866': ensurePkmnBuilder({
     species: 'Mr. Rime', type1: 'Ice', type2: 'Psychic', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 58.2,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     pokedex: `It's highly skilled at tap-dancing. It waves its cane of ice in time with its graceful movements.`,
@@ -1411,7 +1411,7 @@ export const galarBuilder = {
   }),
   'potw-867': ensurePkmnBuilder({
     species: 'Runerigus', type1: 'Ground', type2: 'Ghost', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 66.6,
     eggBase: 'potw-562-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 25,
     pokedex: `A powerful curse was woven into an ancient painting. After absorbing the spirit of a Yamask, the painting began to move.`,
@@ -1431,7 +1431,7 @@ export const galarBuilder = {
   }),
   'potw-868': ensurePkmnBuilder({
     species: 'Milcery', type1: 'Fairy', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.3,
     eggBase: 'potw-868', eggGroup: ['Fairy', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-869'],
@@ -1446,10 +1446,10 @@ export const galarBuilder = {
   }),
   'potw-869': ensurePkmnBuilder({
     species: 'Alcremie', type1: 'Fairy', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.5,
     eggBase: 'potw-868', eggGroup: ['Fairy', 'Amorphous'], eggCycles: 20,
-    pokedex: `When it trusts a Trainer, it will treat them to berries it's decorated with cream.</tr><td class="fooy">Shield<td class="fooinfo">When Alcremie is content, the cream it secretes from its hands becomes sweeter and richer.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-rc.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a sweet and tart flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a sweet and tart flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-mac.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on an aromatic flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream an aromatic flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-mic.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a refreshing flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a refreshing flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-lc.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a sour flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a sour flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-sc.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a salty flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a salty flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-rs.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a mixed flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a mixed flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-cs.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a bitter flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a bitter flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-ras.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">The moment it evolved, it took on a complex flavor. This is because of the way its cells spontaneously shifted during evolution.</tr><td class="fooy">Shield<td class="fooinfo">The cells that compose its cream fluctuated suddenly during evolution, giving the cream a complex flavor.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/869-gi.png" loading="lazy" alt="Alcremie Sprite" /><td class="foox">Sword<td class="fooinfo">Cream pours endlessly from this Pokémon's body. The cream stiffens when compressed by an impact. A harder impact results in harder cream.</tr><td class="fooy">Shield<td class="fooinfo">It launches swarms of missiles, each made of cream and loaded with 100,000 kilocalories. Get hit by one of these, and your head will swim.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `When it trusts a Trainer, it will treat them to berries it's decorated with cream.`,
     hp: 65, attack: 60, defense: 75, spAttack: 110, spDefense: 121, speed: 64,
     move: ['Dazzling Gleam'],
     moveTMs: [
@@ -1467,7 +1467,7 @@ export const galarBuilder = {
   }),
   'potw-870': ensurePkmnBuilder({
     species: 'Falinks', type1: 'Fighting', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 62,
     eggBase: 'potw-870', eggGroup: ['Fairy', 'Mineral'], eggCycles: 25,
     pokedex: `Five of them are troopers, and one is the brass. The brass's orders are absolute.`,
@@ -1482,7 +1482,7 @@ export const galarBuilder = {
   }),
   'potw-871': ensurePkmnBuilder({
     species: 'Pincurchin', type1: 'Electric', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 1,
     eggBase: 'potw-871', eggGroup: ['Water 1', 'Amorphous'], eggCycles: 20,
     pokedex: `It feeds on seaweed, using its teeth to scrape it off rocks. Electric current flows from the tips of its spines.`,
@@ -1498,7 +1498,7 @@ export const galarBuilder = {
   }),
   'potw-872': ensurePkmnBuilder({
     species: 'Snom', type1: 'Ice', type2: 'Bug', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 3.8,
     eggBase: 'potw-872', eggGroup: ['Bug'], eggCycles: 20,
     evolveTo: ['potw-873'],
@@ -1512,7 +1512,7 @@ export const galarBuilder = {
   }),
   'potw-873': ensurePkmnBuilder({
     species: 'Frosmoth', type1: 'Ice', type2: 'Bug', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 42,
     eggBase: 'potw-872', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `Icy scales fall from its wings like snow as it flies over fields and mountains. The temperature of its wings is less than -290 degrees Fahrenheit.`,
@@ -1529,7 +1529,7 @@ export const galarBuilder = {
   }),
   'potw-874': ensurePkmnBuilder({
     species: 'Stonjourner', type1: 'Rock', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 520,
     eggBase: 'potw-874', eggGroup: ['Mineral'], eggCycles: 25,
     pokedex: `It stands in grasslands, watching the sun's descent from zenith to horizon. This Pokémon has a talent for delivering dynamic kicks.`,
@@ -1546,10 +1546,10 @@ export const galarBuilder = {
   }),
   'potw-875': ensurePkmnBuilder({
     species: 'Eiscue', type1: 'Ice', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 89, syncableForms: ['ice_face', 'noice_face'],
     eggBase: 'potw-875', eggGroup: ['Water 1', 'Field'], eggCycles: 25,
-    pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon keeps its heat-sensitive head cool with ice. It fishes for its food, dangling its single hair into the sea to lure in prey.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/875-n.png" loading="lazy" alt="Eiscue Sprite" /><td class="foox">Sword<td class="fooinfo">The ice covering this Pokémon's face has shattered, revealing a slightly worried expression that many people are enamored with.</tr><td class="fooy">Shield<td class="fooinfo">The hair on its head connects to the surface of its brain. When this Pokémon has something on its mind, its hair chills the air around it.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.`,
     hp: 75, attack: 80, defense: 110, spAttack: 65, spDefense: 90, speed: 50,
     move: ['Freeze-Dry'],
     moveTMs: [
@@ -1563,10 +1563,10 @@ export const galarBuilder = {
   }),
   'potw-875-noice_face': ensurePkmnBuilder({
     species: 'Eiscue', type1: 'Ice', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 89, syncableForms: ['ice_face', 'noice_face'],
     eggBase: 'potw-875', eggGroup: ['Water 1', 'Field'], eggCycles: 25,
-    pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon keeps its heat-sensitive head cool with ice. It fishes for its food, dangling its single hair into the sea to lure in prey.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/875-n.png" loading="lazy" alt="Eiscue Sprite" /><td class="foox">Sword<td class="fooinfo">The ice covering this Pokémon's face has shattered, revealing a slightly worried expression that many people are enamored with.</tr><td class="fooy">Shield<td class="fooinfo">The hair on its head connects to the surface of its brain. When this Pokémon has something on its mind, its hair chills the air around it.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.`,
     hp: 75, attack: 80, defense: 70, spAttack: 65, spDefense: 50, speed: 130,
     move: ['Freeze-Dry'],
     moveTMs: [
@@ -1580,10 +1580,10 @@ export const galarBuilder = {
   }),
   'potw-876': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal', gender: ['female', 'male'],
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
-    pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.</tr><td class="fooy">Shield<td class="fooinfo">Through its horns, it can pick up on the emotions of creatures around it. Positive emotions are the source of its strength.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/876-f.png" loading="lazy" alt="Indeedee Sprite" /><td class="foox">Sword<td class="fooinfo">These intelligent Pokémon touch horns with each other to share information between them.</tr><td class="fooy">Shield<td class="fooinfo">They diligently serve people and Pokémon so they can gather feelings of gratitude. The females are particularly good at babysitting.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.`,
     hp: 60, attack: 65, defense: 55, spAttack: 105, spDefense: 95, speed: 95,
     move: ['Stored Power', 'Tri Attack'],
     moveTMs: [
@@ -1598,10 +1598,10 @@ export const galarBuilder = {
   }),
   'potw-876-male': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
-    pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.</tr><td class="fooy">Shield<td class="fooinfo">Through its horns, it can pick up on the emotions of creatures around it. Positive emotions are the source of its strength.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/876-f.png" loading="lazy" alt="Indeedee Sprite" /><td class="foox">Sword<td class="fooinfo">These intelligent Pokémon touch horns with each other to share information between them.</tr><td class="fooy">Shield<td class="fooinfo">They diligently serve people and Pokémon so they can gather feelings of gratitude. The females are particularly good at babysitting.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.`,
     hp: 60, attack: 65, defense: 55, spAttack: 105, spDefense: 95, speed: 95,
     move: ['Stored Power', 'Tri Attack'],
     moveTMs: [
@@ -1616,10 +1616,10 @@ export const galarBuilder = {
   }),
   'potw-876-female': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
-    pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.</tr><td class="fooy">Shield<td class="fooinfo">Through its horns, it can pick up on the emotions of creatures around it. Positive emotions are the source of its strength.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/876-f.png" loading="lazy" alt="Indeedee Sprite" /><td class="foox">Sword<td class="fooinfo">These intelligent Pokémon touch horns with each other to share information between them.</tr><td class="fooy">Shield<td class="fooinfo">They diligently serve people and Pokémon so they can gather feelings of gratitude. The females are particularly good at babysitting.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.`,
     hp: 70, attack: 55, defense: 65, spAttack: 95, spDefense: 105, speed: 85,
     move: ['Stored Power', 'Tri Attack'],
     moveTMs: [
@@ -1634,10 +1634,10 @@ export const galarBuilder = {
   }),
   'potw-877': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 3, syncableForms: ['full_belly', 'hangry'], needForm: true,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
-    pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.</tr><td class="fooy">Shield<td class="fooinfo">It carries electrically roasted seeds with it as if they're precious treasures. No matter how much it eats, it always gets hungry again in short order.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/877-h.png" loading="lazy" alt="Morpeko Sprite" /><td class="foox">Sword<td class="fooinfo">Intense hunger drives it to extremes of violence, and the electricity in its cheek sacs has converted into a Dark-type energy.</tr><td class="fooy">Shield<td class="fooinfo">Hunger hormones affect its temperament. Until its hunger is appeased, it gets up to all manner of evil deeds.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
     hp: 58, attack: 95, defense: 58, spAttack: 70, spDefense: 58, speed: 97,
     move: ['Aura Wheel', 'Crunch'],
     moveTMs: [
@@ -1651,10 +1651,10 @@ export const galarBuilder = {
   }),
   'potw-877-hangry': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 3,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
-    pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.</tr><td class="fooy">Shield<td class="fooinfo">It carries electrically roasted seeds with it as if they're precious treasures. No matter how much it eats, it always gets hungry again in short order.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/877-h.png" loading="lazy" alt="Morpeko Sprite" /><td class="foox">Sword<td class="fooinfo">Intense hunger drives it to extremes of violence, and the electricity in its cheek sacs has converted into a Dark-type energy.</tr><td class="fooy">Shield<td class="fooinfo">Hunger hormones affect its temperament. Until its hunger is appeased, it gets up to all manner of evil deeds.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
     hp: 58, attack: 95, defense: 58, spAttack: 70, spDefense: 58, speed: 97,
     move: ['Aura Wheel', 'Crunch'],
     moveTMs: [
@@ -1668,7 +1668,7 @@ export const galarBuilder = {
   }),
   'potw-878': ensurePkmnBuilder({
     species: 'Cufant', type1: 'Steel', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 100,
     eggBase: 'potw-878', eggGroup: ['Field', 'Mineral'], eggCycles: 25,
     levelAt: 34, levelTo: 'potw-879',
@@ -1686,10 +1686,10 @@ export const galarBuilder = {
   }),
   'potw-879': ensurePkmnBuilder({
     species: 'Copperajah', type1: 'Steel', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 650,
     eggBase: 'potw-878', eggGroup: ['Field', 'Mineral'], eggCycles: 25,
-    pokedex: `They came over from another region long ago and worked together with humans. Their green skin is resistant to water.</tr><td class="fooy">Shield<td class="fooinfo">These Pokémon live in herds. Their trunks have incredible grip strength, strong enough to crush giant rocks into powder.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/879-gi.png" loading="lazy" alt="Copperajah Sprite" /><td class="foox">Sword<td class="fooinfo">So much power is packed within its trunk that if it were to unleash that power, the resulting blast could level mountains and change the landscape.</tr><td class="fooy">Shield<td class="fooinfo">After this Pokémon has Gigantamaxed, its massive nose can utterly demolish large structures with a single smashing blow.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `They came over from another region long ago and worked together with humans. Their green skin is resistant to water.`,
     hp: 122, attack: 130, defense: 69, spAttack: 80, spDefense: 69, speed: 30,
     move: ['Heavy Slam'],
     moveTMs: [
@@ -1708,7 +1708,7 @@ export const galarBuilder = {
   }),
   'potw-880': ensurePkmnBuilder({
     species: 'Dracozolt', type1: 'Electric', type2: 'Dragon', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 190,
     eggGroup: [], eggCycles: 35,
     pokedex: `In ancient times, it was unbeatable thanks to its powerful lower body, but it went extinct anyway after it depleted all its plant-based food sources.`,
@@ -1725,7 +1725,7 @@ export const galarBuilder = {
   }),
   'potw-881': ensurePkmnBuilder({
     species: 'Arctozolt', type1: 'Electric', type2: 'Ice', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 150,
     eggGroup: [], eggCycles: 35,
     pokedex: `The shaking of its freezing upper half is what generates its electricity. It has a hard time walking around.`,
@@ -1742,7 +1742,7 @@ export const galarBuilder = {
   }),
   'potw-882': ensurePkmnBuilder({
     species: 'Dracovish', type1: 'Water', type2: 'Dragon', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 215,
     eggGroup: [], eggCycles: 35,
     pokedex: `Powerful legs and jaws made it the apex predator of its time. Its own overhunting of its prey was what drove it to extinction.`,
@@ -1759,7 +1759,7 @@ export const galarBuilder = {
   }),
   'potw-883': ensurePkmnBuilder({
     species: 'Arctovish', type1: 'Water', type2: 'Ice', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 175,
     eggGroup: [], eggCycles: 35,
     pokedex: `Though it's able to capture prey by freezing its surroundings, it has trouble eating the prey afterward because its mouth is on top of its head.`,
@@ -1776,10 +1776,10 @@ export const galarBuilder = {
   }),
   'potw-884': ensurePkmnBuilder({
     species: 'Duraludon', type1: 'Steel', type2: 'Dragon', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 40,
     eggBase: 'potw-844', eggGroup: ['Mineral', 'Dragon'], eggCycles: 30,
-    pokedex: `Its body resembles polished metal, and it's both lightweight and strong. The only drawback is that it rusts easily.</tr><td class="fooy">Shield<td class="fooinfo">The special metal that composes its body is very light, so this Pokémon has considerable agility. It lives in caves because it dislikes the rain.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/884-gi.png" loading="lazy" alt="Duraludon Sprite" /><td class="foox">Sword<td class="fooinfo">It's grown to resemble a skyscraper. Parts of its towering body glow due to a profusion of energy.</tr><td class="fooy">Shield<td class="fooinfo">The hardness of its cells is exceptional, even among Steel types. It also has a body structure that's resistant to earthquakes.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `Its body resembles polished metal, and it's both lightweight and strong. The only drawback is that it rusts easily.`,
     hp: 70, attack: 95, defense: 115, spAttack: 120, spDefense: 50, speed: 85,
     move: ['Metal Burst', 'Dragon Claw'],
     moveTMs: [
@@ -1797,7 +1797,7 @@ export const galarBuilder = {
   }),
   'potw-885': ensurePkmnBuilder({
     species: 'Dreepy', type1: 'Dragon', type2: 'Ghost', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 2,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     levelAt: 50, levelTo: 'potw-886',
@@ -1812,7 +1812,7 @@ export const galarBuilder = {
   }),
   'potw-886': ensurePkmnBuilder({
     species: 'Drakloak', type1: 'Dragon', type2: 'Ghost', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 11,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     levelAt: 60, levelTo: 'potw-887',
@@ -1830,7 +1830,7 @@ export const galarBuilder = {
   }),
   'potw-887': ensurePkmnBuilder({
     species: 'Dragapult', type1: 'Dragon', type2: 'Ghost', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 50,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     pokedex: `When it isn't battling, it keeps Dreepy in the holes on its horns. Once a fight starts, it launches the Dreepy like supersonic missiles.`,
@@ -1849,10 +1849,10 @@ export const galarBuilder = {
   }),
   'potw-888': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 110, syncableForms: ['hero_of_many_battles', 'crowned_sword'], needForm: true,
     eggGroup: [], eggCycles: -1,
-    pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon has slumbered for many years. Some say it's Zamazenta's elder sister&#8212;others say the two Pokémon are rivals.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/888-c.png" loading="lazy" alt="Zacian Sprite" /><td class="foox">Sword<td class="fooinfo">Now armed with a weapon it used in ancient times, this Pokémon needs only a single strike to fell even Gigantamax Pokémon.</tr><td class="fooy">Shield<td class="fooinfo">Able to cut down anything with a single strike, it became known as the Fairy King's Sword, and it inspired awe in friend and foe alike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
     hp: 92, attack: 130, defense: 115, spAttack: 80, spDefense: 115, speed: 138,
     move: ['Moonblast'],
     moveTMs: [
@@ -1865,10 +1865,10 @@ export const galarBuilder = {
   }),
   'potw-888-crowned_sword': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', type2: 'Steel',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 110,
     eggGroup: [], eggCycles: -1,
-    pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon has slumbered for many years. Some say it's Zamazenta's elder sister&#8212;others say the two Pokémon are rivals.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/888-c.png" loading="lazy" alt="Zacian Sprite" /><td class="foox">Sword<td class="fooinfo">Now armed with a weapon it used in ancient times, this Pokémon needs only a single strike to fell even Gigantamax Pokémon.</tr><td class="fooy">Shield<td class="fooinfo">Able to cut down anything with a single strike, it became known as the Fairy King's Sword, and it inspired awe in friend and foe alike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
     hp: 92, attack: 170, defense: 115, spAttack: 80, spDefense: 115, speed: 148,
     move: ['Moonblast'],
     moveTMs: [
@@ -1881,10 +1881,10 @@ export const galarBuilder = {
   }),
   'potw-889': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 210, syncableForms: ['hero_of_many_battles', 'crowned_shield'], needForm: true,
     eggGroup: [], eggCycles: -1,
-    pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon slept for aeons while in the form of a statue. It was asleep for so long, people forgot that it ever existed.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/889-c.png" loading="lazy" alt="Zamazenta Sprite" /><td class="foox">Sword<td class="fooinfo">Its ability to deflect any attack led to it being known as the Fighting Master's Shield. It was feared and respected by all.</tr><td class="fooy">Shield<td class="fooinfo">Now that it's equipped with its shield, it can shrug off impressive blows, including the attacks of Dynamax Pokémon.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
     hp: 92, attack: 130, defense: 115, spAttack: 80, spDefense: 115, speed: 138,
     move: ['Close Combat'],
     moveTMs: [
@@ -1898,10 +1898,10 @@ export const galarBuilder = {
   }),
   'potw-889-crowned_shield': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting', type2: 'Steel',
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 210,
     eggGroup: [], eggCycles: -1,
-    pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.</tr><td class="fooy">Shield<td class="fooinfo">This Pokémon slept for aeons while in the form of a statue. It was asleep for so long, people forgot that it ever existed.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/889-c.png" loading="lazy" alt="Zamazenta Sprite" /><td class="foox">Sword<td class="fooinfo">Its ability to deflect any attack led to it being known as the Fighting Master's Shield. It was feared and respected by all.</tr><td class="fooy">Shield<td class="fooinfo">Now that it's equipped with its shield, it can shrug off impressive blows, including the attacks of Dynamax Pokémon.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
     hp: 92, attack: 130, defense: 145, spAttack: 80, spDefense: 145, speed: 128,
     move: ['Close Combat'],
     moveTMs: [
@@ -1915,10 +1915,10 @@ export const galarBuilder = {
   }),
   'potw-890': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 950, syncableForms: ['eternamax'], needForm: false,
     eggGroup: [], eggCycles: -1,
-    pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.</tr><td class="fooy">Shield<td class="fooinfo">It was inside a meteorite that fell 20,000 years ago. There seems to be a connection between this Pokémon and the Dynamax phenomenon.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/890-e.png" loading="lazy" alt="Eternatus Sprite" /><td class="foox">Sword<td class="fooinfo">As a result of Rose's meddling, Eternatus absorbed all the energy in the Galar region. It's now in a state of power overload.</tr><td class="fooy">Shield<td class="fooinfo">Infinite amounts of energy pour from this Pokémon's enlarged core, warping the surrounding space-time.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.`,
     hp: 140, attack: 85, defense: 95, spAttack: 145, spDefense: 95, speed: 130,
     move: ['Poison Tail', 'Dynamax Cannon'],
     moveTMs: [
@@ -1934,7 +1934,7 @@ export const galarBuilder = {
     tiers: [], shiny: 'FALSE',
     weight: 950,
     eggGroup: [], eggCycles: -1,
-    pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.</tr><td class="fooy">Shield<td class="fooinfo">It was inside a meteorite that fell 20,000 years ago. There seems to be a connection between this Pokémon and the Dynamax phenomenon.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/890-e.png" loading="lazy" alt="Eternatus Sprite" /><td class="foox">Sword<td class="fooinfo">As a result of Rose's meddling, Eternatus absorbed all the energy in the Galar region. It's now in a state of power overload.</tr><td class="fooy">Shield<td class="fooinfo">Infinite amounts of energy pour from this Pokémon's enlarged core, warping the surrounding space-time.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.`,
     hp: 255, attack: 115, defense: 250, spAttack: 125, spDefense: 250, speed: 130,
     move: ['Poison Tail', 'Dynamax Cannon'],
     moveTMs: [
@@ -1963,11 +1963,11 @@ export const galarBuilder = {
   }),
   'potw-892': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Dark',
-    tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     syncableForms: ['single_strike', 'rapid_strike'], needForm: true,
     weight: 105,
     eggGroup: [], eggCycles: -1,
-    pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.</tr><td class="fooy">Shield<td class="fooinfo">Inhabiting the mountains of a distant region, this Pokémon races across sheer cliffs, training its legs and refining its moves.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-r.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">It's believed that this Pokémon modeled its fighting style on the flow of a river&#8212;sometimes rapid, sometimes calm.</tr><td class="fooy">Shield<td class="fooinfo">This form of Urshifu is a strong believer in defeating foes by raining many blows down on them. Its strikes are nonstop, flowing like a river.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-gi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">People call it the embodiment of rage. It's said that this Pokémon's terrifying expression and shout will rid the world of malevolence.</tr><td class="fooy">Shield<td class="fooinfo">The energy released by this Pokémon's fists forms shock waves that can blow away Dynamax Pokémon in just one hit.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-rgi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">As it waits for the right moment to unleash its Gigantamax power, this Pokémon maintains a perfect one-legged stance. It won't even twitch.</tr><td class="fooy">Shield<td class="fooinfo">All it takes is a glare from this Pokémon to take the lives of those with evil in their hearts&#8212;or so they say.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.`,
     hp: 100, attack: 130, defense: 100, spAttack: 63, spDefense: 60, speed: 97,
     move: ['Close Combat', 'Wicked Blow'],
     moveTMs: [
@@ -1986,10 +1986,10 @@ export const galarBuilder = {
   }),
   'potw-892-rapid_strike': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Water',
-    tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 105,
     eggGroup: [], eggCycles: -1,
-    pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.</tr><td class="fooy">Shield<td class="fooinfo">Inhabiting the mountains of a distant region, this Pokémon races across sheer cliffs, training its legs and refining its moves.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-r.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">It's believed that this Pokémon modeled its fighting style on the flow of a river&#8212;sometimes rapid, sometimes calm.</tr><td class="fooy">Shield<td class="fooinfo">This form of Urshifu is a strong believer in defeating foes by raining many blows down on them. Its strikes are nonstop, flowing like a river.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-gi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">People call it the embodiment of rage. It's said that this Pokémon's terrifying expression and shout will rid the world of malevolence.</tr><td class="fooy">Shield<td class="fooinfo">The energy released by this Pokémon's fists forms shock waves that can blow away Dynamax Pokémon in just one hit.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/892-rgi.png" loading="lazy" alt="Urshifu Sprite" /><td class="foox">Sword<td class="fooinfo">As it waits for the right moment to unleash its Gigantamax power, this Pokémon maintains a perfect one-legged stance. It won't even twitch.</tr><td class="fooy">Shield<td class="fooinfo">All it takes is a glare from this Pokémon to take the lives of those with evil in their hearts&#8212;or so they say.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.`,
     hp: 100, attack: 130, defense: 100, spAttack: 63, spDefense: 60, speed: 97,
     move: ['Close Combat', 'Surging Strikes'],
     moveTMs: [
@@ -2008,10 +2008,10 @@ export const galarBuilder = {
   }),
   'potw-893': ensurePkmnBuilder({
     species: 'Zarude', type1: 'Dark', type2: 'Grass', 
-    tiers: [/* 'Galarian Cup', 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 70, syncableForms: ['dada'], needForm: false,
     eggGroup: [], eggCycles: -1,
-    pokedex: `Within dense forests, this Pokémon lives in a pack with others of its kind. It's incredibly aggressive, and the other Pokémon of the forest fear it.</tr><td class="fooy">Shield<td class="fooinfo">Once the vines on Zarude's body tear off, they become nutrients in the soil. This helps the plants of the forest grow.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/893-d.png" loading="lazy" alt="Zarude Sprite" /><td class="foox">Sword<td class="fooinfo">This Zarude left its pack to raise a human child. The cloth Zarude would wrap the child with has a comforting scent that calmed the child's crying.</tr><td class="fooy">Shield<td class="fooinfo">This Zarude's special strength stems from its love and care for an orphaned human child that the Pokémon has raised since the child's infancy.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `Within dense forests, this Pokémon lives in a pack with others of its kind. It's incredibly aggressive, and the other Pokémon of the forest fear it.`,
     hp: 105, attack: 120, defense: 105, spAttack: 70, spDefense: 95, speed: 105,
     move: ['Darkest Lariat', 'Power Whip'],
     moveTMs: [
@@ -2025,7 +2025,7 @@ export const galarBuilder = {
   }),
   'potw-894': ensurePkmnBuilder({
     species: 'Regieleki', type1: 'Electric', 
-    tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 145,
     eggGroup: [], eggCycles: -1,
     pokedex: `This Pokémon is a cluster of electrical energy. It's said that removing the rings on Regieleki's body will unleash the Pok&#233;mon's latent power.`,
@@ -2041,7 +2041,7 @@ export const galarBuilder = {
   }),
   'potw-895': ensurePkmnBuilder({
     species: 'Regidrago', type1: 'Dragon', 
-    tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 200,
     eggGroup: [], eggCycles: -1,
     pokedex: `An academic theory proposes that Regidrago's arms were once the head of an ancient dragon Pokémon. The theory remains unproven.`,
@@ -2056,7 +2056,7 @@ export const galarBuilder = {
   }),
   'potw-896': ensurePkmnBuilder({
     species: 'Glastrier', type1: 'Ice', 
-    tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 800,
     eggGroup: [], eggCycles: -1,
     pokedex: `Glastrier emits intense cold from its hooves. It's also a belligerent Pokémon&#8212;anything it wants, it takes by force.`,
@@ -2072,7 +2072,7 @@ export const galarBuilder = {
   }),
   'potw-897': ensurePkmnBuilder({
     species: 'Spectrier', type1: 'Ghost', 
-    tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 44.5,
     eggGroup: [], eggCycles: -1,
     pokedex: `It probes its surroundings with all its senses save one&#8212;it doesn't use its sense of sight. Spectrier's kicks are said to separate soul from body.`,
@@ -2088,10 +2088,10 @@ export const galarBuilder = {
   }),
   'potw-898': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Grass',
-    tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 53.6, syncableForms: ['ice_rider', 'shadow_rider'], needForm: false,
     eggGroup: [], eggCycles: -1,
-    pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.</tr><td class="fooy">Shield<td class="fooinfo">Calyrex is known in legend as a king that ruled over Galar in ancient times. It has the power to cause hearts to mend and plants to spring forth.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-i.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">According to lore, this Pok&#233;mon showed no mercy to those who got in its way, yet it would heal its opponents&#8217; wounds after battle.</tr><td class="fooy">Shield<td class="fooinfo">It&#8217;s said that this Pok&#233;mon once moved a large forest&#8212;and all the Pok&#233;mon living there&#8212;to a new location overnight.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-s.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">It&#8217;s said that Calyrex and a Pok&#233;mon that had bonded with it ran all across the Galar region to bring green to the wastelands.</tr><td class="fooy">Shield<td class="fooinfo">Legend says that by using its power to see all events from past to future, this Pok&#233;mon saved the creatures of a forest from a meteorite strike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
     hp: 100, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
     move: ['Future Sight', 'Solar Beam'],
     moveTMs: [
@@ -2113,7 +2113,7 @@ export const galarBuilder = {
     tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
     weight: 53.6, syncableForms: ['ice_rider', 'shadow_rider'], needForm: false,
     eggGroup: [], eggCycles: -1,
-    pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.</tr><td class="fooy">Shield<td class="fooinfo">Calyrex is known in legend as a king that ruled over Galar in ancient times. It has the power to cause hearts to mend and plants to spring forth.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-i.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">According to lore, this Pok&#233;mon showed no mercy to those who got in its way, yet it would heal its opponents&#8217; wounds after battle.</tr><td class="fooy">Shield<td class="fooinfo">It&#8217;s said that this Pok&#233;mon once moved a large forest&#8212;and all the Pok&#233;mon living there&#8212;to a new location overnight.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-s.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">It&#8217;s said that Calyrex and a Pok&#233;mon that had bonded with it ran all across the Galar region to bring green to the wastelands.</tr><td class="fooy">Shield<td class="fooinfo">Legend says that by using its power to see all events from past to future, this Pok&#233;mon saved the creatures of a forest from a meteorite strike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
     hp: 100, attack: 165, defense: 133, spAttack: 85, spDefense: 130, speed: 50,
     move: ['Future Sight', 'Solar Beam'],
     moveTMs: [
@@ -2135,7 +2135,7 @@ export const galarBuilder = {
     tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
     weight: 53.6, syncableForms: ['ice_rider', 'shadow_rider'], needForm: false,
     eggGroup: [], eggCycles: -1,
-    pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.</tr><td class="fooy">Shield<td class="fooinfo">Calyrex is known in legend as a king that ruled over Galar in ancient times. It has the power to cause hearts to mend and plants to spring forth.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-i.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">According to lore, this Pok&#233;mon showed no mercy to those who got in its way, yet it would heal its opponents&#8217; wounds after battle.</tr><td class="fooy">Shield<td class="fooinfo">It&#8217;s said that this Pok&#233;mon once moved a large forest&#8212;and all the Pok&#233;mon living there&#8212;to a new location overnight.</tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-swsh/icon/898-s.png" loading="lazy" alt="Calyrex Sprite" /><td class="foox">Sword<td class="fooinfo">It&#8217;s said that Calyrex and a Pok&#233;mon that had bonded with it ran all across the Galar region to bring green to the wastelands.</tr><td class="fooy">Shield<td class="fooinfo">Legend says that by using its power to see all events from past to future, this Pok&#233;mon saved the creatures of a forest from a meteorite strike.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a>`,
+    pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
     hp: 100, attack: 85, defense: 80, spAttack: 165, spDefense: 100, speed: 150,
     move: ['Future Sight', 'Solar Beam'],
     moveTMs: [

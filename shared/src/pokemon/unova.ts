@@ -355,7 +355,7 @@ export const unovaBuilder = {
   }),
   'potw-509': ensurePkmnBuilder({
     species: 'Purrloin', type1: 'Dark',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 10.1,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 10.1,
     eggBase: 'potw-509', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-510',
     pokedex: `They steal from people for fun, but their victims can't help but forgive them. Their deceptively cute act is perfect.`,
@@ -379,7 +379,7 @@ export const unovaBuilder = {
   }),
   'potw-510': ensurePkmnBuilder({
     species: 'Liepard', type1: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 37.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 37.5,
     eggBase: 'potw-509', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `These Pokémon vanish and appear unexpectedly. Many Trainers are drawn to their beautiful form and fur.`,
     hp: 64, attack: 88, defense: 50, spAttack: 88, spDefense: 50, speed: 106,
@@ -545,7 +545,7 @@ export const unovaBuilder = {
   }),
   'potw-517': ensurePkmnBuilder({
     species: 'Munna', type1: 'Psychic',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'], eggCycles: 10, levelTo: 'potw-518', weight: 23.3,
     pokedex: `Munna always float in the air. People whose dreams are eaten by them forget what the dreams had been about.`,
     hp: 76, attack: 25, defense: 45, spAttack: 67, spDefense: 55, speed: 24,
@@ -568,7 +568,7 @@ export const unovaBuilder = {
   }),
   'potw-518': ensurePkmnBuilder({
     species: 'Musharna', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 60.5,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 60.5,
     eggBase: 'potw-517', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `The mist emanating from their foreheads is packed with the dreams of people and Pokémon.`,
     hp: 116, attack: 55, defense: 85, spAttack: 107, spDefense: 95, speed: 29,
@@ -593,7 +593,7 @@ export const unovaBuilder = {
   'potw-519': ensurePkmnBuilder({
     species: 'Pidove', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 2.1,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 2.1,
     eggBase: 'potw-519', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 21, levelTo: 'potw-520',
     pokedex: `Each follows its Trainer's orders as best it can, but they sometimes fail to understand complicated commands.`,
@@ -615,7 +615,7 @@ export const unovaBuilder = {
   }),
   'potw-520': ensurePkmnBuilder({
     species: 'Tranquill', type1: 'Normal', type2: 'Flying',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 15,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 15,
     gender: ['male', 'female'],
     eggBase: 'potw-519', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 32, levelTo: 'potw-521',
@@ -639,7 +639,7 @@ export const unovaBuilder = {
   'potw-521': ensurePkmnBuilder({
     species: 'Unfezant', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
-    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 29,
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 29,
     eggBase: 'potw-519', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `Males swing their head plumage to threaten opponents. The females' flying abilities surpass those of the males.`,
     hp: 80, attack: 105, defense: 80, spAttack: 65, spDefense: 55, speed: 93,
@@ -705,7 +705,7 @@ export const unovaBuilder = {
   }),
   'potw-524': ensurePkmnBuilder({
     species: 'Roggenrola', type1: 'Rock',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 18,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 18,
     eggBase: 'potw-524', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 25, levelTo: 'potw-525',
     pokedex: `Its ear is hexagonal in shape. Compressed underground, its body is as hard as steel.`,
@@ -728,7 +728,7 @@ export const unovaBuilder = {
   }),
   'potw-525': ensurePkmnBuilder({
     species: 'Boldore', type1: 'Rock',
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 102,
+    tiers: ['Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 102,
     eggBase: 'potw-524', eggGroup: ['Mineral'], eggCycles: 15, levelTo: 'potw-526',
     pokedex: `When it overflows with power, the orange crystal on its body glows. It looks for underground water in caves.`,
     hp: 70, attack: 105, defense: 105, spAttack: 50, spDefense: 40, speed: 20,
@@ -750,7 +750,7 @@ export const unovaBuilder = {
   }),
   'potw-526': ensurePkmnBuilder({
     species: 'Gigalith', type1: 'Rock',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 260,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 260,
     eggBase: 'potw-524', eggGroup: ['Mineral'], eggCycles: 15, release: 'ultraball',
     pokedex: `Compressing the energy from its internal core lets it fire off an attack capable of blowing away a mountain.`,
     hp: 85, attack: 135, defense: 130, spAttack: 60, spDefense: 70, speed: 25,
@@ -773,7 +773,7 @@ export const unovaBuilder = {
   }),
   'potw-527': ensurePkmnBuilder({
     species: 'Woobat', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Tiny Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 2.1,
+    tiers: ['Tiny Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 2.1,
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'], eggCycles: 20, levelTo: 'potw-528',
     pokedex: `Its habitat is dark forests and caves. It emits ultrasonic waves from its nose to learn about its surroundings.`,
     hp: 55, attack: 45, defense: 43, spAttack: 55, spDefense: 43, speed: 72,
@@ -798,7 +798,7 @@ export const unovaBuilder = {
   }),
   'potw-528': ensurePkmnBuilder({
     species: 'Swoobat', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 10.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 10.5,
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'], eggCycles: 20,
     pokedex: `It emits sound waves of various frequencies from its nose, including some powerful enough to destroy rocks.`,
     hp: 67, attack: 57, defense: 55, spAttack: 77, spDefense: 55, speed: 114,
@@ -823,7 +823,7 @@ export const unovaBuilder = {
   }),
   'potw-529': ensurePkmnBuilder({
     species: 'Drilbur', type1: 'Ground',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 8.5,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 8.5,
     eggBase: 'potw-529', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 31, levelTo: 'potw-530',
     pokedex: `It can dig through the ground at a speed of 30 mph. It could give a car running aboveground a good race.`,
@@ -846,7 +846,7 @@ export const unovaBuilder = {
   }),
   'potw-530': ensurePkmnBuilder({
     species: 'Excadrill', type1: 'Ground', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 40.4,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 40.4,
     eggBase: 'potw-529', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It can help in tunnel construction. Its drill has evolved into steel strong enough to bore through iron plates.`,
     hp: 110 , attack: 135, defense: 60, spAttack: 50, spDefense: 65, speed: 88,
@@ -900,7 +900,7 @@ export const unovaBuilder = {
   }),
   'potw-532': ensurePkmnBuilder({
     species: 'Timburr', type1: 'Fighting',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 12.5,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 12.5,
     eggBase: 'potw-532', eggGroup: ['Human-Like'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-533',
     pokedex: `It fights by swinging a piece of lumber around. It is close to evolving when it can handle the lumber without difficulty.`,
@@ -924,7 +924,7 @@ export const unovaBuilder = {
   }),
   'potw-533': ensurePkmnBuilder({
     species: 'Gurdurr', type1: 'Fighting',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 40,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 40,
     eggBase: 'potw-532', eggGroup: ['Human-Like'], eggCycles: 20,
     levelTo: 'potw-534',
     pokedex: `This Pokémon is so muscular and strongly built that even a group of wrestlers could not make it budge an inch.`,
@@ -948,7 +948,7 @@ export const unovaBuilder = {
   }),
   'potw-534': ensurePkmnBuilder({
     species: 'Conkeldurr', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 87,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 87,
     eggBase: 'potw-532', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `It is thought that Conkeldurr taught humans how to make concrete more than 2,000 years ago.`,
     hp: 105, attack: 140, defense: 95, spAttack: 55, spDefense: 65, speed: 45,
@@ -972,7 +972,7 @@ export const unovaBuilder = {
   }),
   'potw-535': ensurePkmnBuilder({
     species: 'Tympole', type1: 'Water',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 4.5,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 4.5,
     eggBase: 'potw-535', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-536',
     pokedex: `They warn others of danger by vibrating their cheeks to create a high-pitched sound.`,
@@ -994,7 +994,7 @@ export const unovaBuilder = {
   }),
   'potw-536': ensurePkmnBuilder({
     species: 'Palpitoad', type1: 'Water', type2: 'Ground',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 17,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 17,
     eggBase: 'potw-535', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-537',
     pokedex: `When they vibrate the bumps on their heads, they can make waves in water or earthquake-like vibrations on land`,
@@ -1017,7 +1017,7 @@ export const unovaBuilder = {
   }),
   'potw-537': ensurePkmnBuilder({
     species: 'Seismitoad', type1: 'Water', type2: 'Ground',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 62,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 62,
     eggBase: 'potw-535', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `They shoot paralyzing liquid from their head bumps. They use vibration to hurt their opponents.`,
     hp: 105, attack: 85, defense: 75, spAttack: 85, spDefense: 75, speed: 74,
@@ -1041,7 +1041,7 @@ export const unovaBuilder = {
   }),
   'potw-538': ensurePkmnBuilder({
     species: 'Throh', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 55.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 55.5,
     eggBase: 'potw-538', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `When it tightens its belt, it becomes stronger. Wild Throh use vines to weave their own belts.`,
     hp: 120, attack: 100, defense: 85, spAttack: 30, spDefense: 85, speed: 45,
@@ -1064,7 +1064,7 @@ export const unovaBuilder = {
   }),
   'potw-539': ensurePkmnBuilder({
     species: 'Sawk', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 51,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 51,
     eggBase: 'potw-539', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `The sound of Sawk punching boulders and trees can be heard all the way from the mountains where they train.`,
     hp: 75, attack: 125, defense: 75, spAttack: 30, spDefense: 75, speed: 85,
@@ -1225,7 +1225,7 @@ export const unovaBuilder = {
   }),
   'potw-546': ensurePkmnBuilder({
     species: 'Cottonee', type1: 'Grass', type2: 'Fairy',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 0.6,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 0.6,
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'], eggCycles: 20,
     levelTo: 'potw-547',
     pokedex: `When attacked, it escapes by shooting cotton from its body. The cotton serves as a decoy to distract the attacker.`,
@@ -1249,7 +1249,7 @@ export const unovaBuilder = {
   }),
   'potw-547': ensurePkmnBuilder({
     species: 'Whimsicott', type1: 'Grass', type2: 'Fairy',
-    tiers: ['Traditional', 'Plasma Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 6.6,
+    tiers: ['Traditional', 'Plasma Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 6.6,
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'], eggCycles: 20,
     pokedex: `Like the wind, it can slip through any gap, no matter how small. It leaves balls of white fluff behind.`,
     hp: 60, attack: 67, defense: 85, spAttack: 77, spDefense: 75, speed: 116,
@@ -1320,7 +1320,7 @@ export const unovaBuilder = {
   'potw-550': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
     syncableForms: ['red_stripe', 'blue_stripe'], needForm: true,
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 18,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 18,
     eggBase: 'potw-550', eggGroup: ['Water 2'], eggCycles: 40,
     pokedex: `Red and blue Basculin get along so poorly, they'll start fighting instantly. These Pokémon are very hostile.`,
     hp: 70, attack: 92, defense: 65, spAttack: 80, spDefense: 55, speed: 98,
@@ -1486,7 +1486,7 @@ export const unovaBuilder = {
   }),
   'potw-556': ensurePkmnBuilder({
     species: 'Maractus', type1: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 28,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 28,
     eggBase: 'potw-556', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It uses an up-tempo song and dance to drive away the bird Pokémon that prey on its flower seeds.`,
     hp: 75, attack: 86, defense: 67, spAttack: 106, spDefense: 67, speed: 60,
@@ -1508,7 +1508,7 @@ export const unovaBuilder = {
   }),
   'potw-557': ensurePkmnBuilder({
     species: 'Dwebble', type1: 'Bug', type2: 'Rock',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 14.5,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 14.5,
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'], eggCycles: 20,
     levelAt: 34, levelTo: 'potw-558',
     pokedex: `This Pokémon can easily melt holes in hard rocks with a liquid secreted from its mouth.`,
@@ -1532,7 +1532,7 @@ export const unovaBuilder = {
   }),
   'potw-558': ensurePkmnBuilder({
     species: 'Crustle', type1: 'Bug', type2: 'Rock',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 200,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 200,
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'], eggCycles: 20,
     pokedex: `Competing for territory, Crustle fight viciously. The one whose boulder is broken is the loser of the battle.`,
     hp: 70, attack: 95, defense: 125, spAttack: 65, spDefense: 75, speed: 45,
@@ -1556,7 +1556,7 @@ export const unovaBuilder = {
   }),
   'potw-559': ensurePkmnBuilder({
     species: 'Scraggy', type1: 'Dark', type2: 'Fighting',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 11.8,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 11.8,
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'], eggCycles: 15,
     levelAt: 39, levelTo: 'potw-560',
     pokedex: `Its skin has a rubbery elasticity, so it can reduce damage by defensively pulling its skin up to its neck.`,
@@ -1581,7 +1581,7 @@ export const unovaBuilder = {
   }),
   'potw-560': ensurePkmnBuilder({
     species: 'Scrafty', type1: 'Dark', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 30,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 30,
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'], eggCycles: 15,
     pokedex: `Groups of them beat up anything that enters their territory. Each can spit acidic liquid from its mouth.`,
     hp: 65, attack: 90, defense: 115, spAttack: 45, spDefense: 115, speed: 58,
@@ -1606,7 +1606,7 @@ export const unovaBuilder = {
   }),
   'potw-561': ensurePkmnBuilder({
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 14,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 14,
     eggBase: 'potw-561', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `They never vary the route they fly, because their memories of guarding an ancient city remain steadfast.`,
     hp: 72, attack: 58, defense: 80, spAttack: 103, spDefense: 80, speed: 97,
@@ -1656,7 +1656,7 @@ export const unovaBuilder = {
   }),
   'potw-563': ensurePkmnBuilder({
     species: 'Cofagrigus', type1: 'Ghost',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 76.5,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 76.5,
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 25,
     pokedex: `It has been said that they swallow those who get too close and turn them into mummies. They like to eat gold nuggets.`,
     hp: 58, attack: 50, defense: 145, spAttack: 95, spDefense: 105, speed: 30,
@@ -1780,7 +1780,7 @@ export const unovaBuilder = {
   }),
   'potw-568': ensurePkmnBuilder({
     species: 'Trubbish', type1: 'Poison',
-    tiers: ['Traditional', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 31,
+    tiers: ['Traditional', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 31,
     eggBase: 'potw-568', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-569',
     pokedex: `Inhaling the gas they belch will make you sleep for a week. They prefer unsanitary places.`,
@@ -1802,7 +1802,7 @@ export const unovaBuilder = {
   }),
   'potw-569': ensurePkmnBuilder({
     species: 'Garbodor', type1: 'Poison',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 107.3,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 107.3,
     eggBase: 'potw-568', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `It clenches opponents with its left arm and finishes them off with foul-smelling poison gas belched from its mouth.`,
     hp: 80, attack: 95, defense: 82, spAttack: 60, spDefense: 82, speed: 75,
@@ -1876,7 +1876,7 @@ export const unovaBuilder = {
   }),
   'potw-572': ensurePkmnBuilder({
     species: 'Minccino', type1: 'Normal',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 5.8,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 5.8,
     eggBase: 'potw-572', eggGroup: ['Field'], eggCycles: 15,
     levelTo: 'potw-573',
     pokedex: `They greet one another by rubbing each other with their tails, which are always kept well groomed and clean.`,
@@ -1899,7 +1899,7 @@ export const unovaBuilder = {
   }),
   'potw-573': ensurePkmnBuilder({
     species: 'Cinccino', type1: 'Normal',
-    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 7.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 7.5,
     eggBase: 'potw-572', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Their white fur is coated in a special oil that makes it easy for them to deflect attacks.`,
     hp: 75, attack: 95, defense: 60, spAttack: 65, spDefense: 60, speed: 115,
@@ -1922,7 +1922,7 @@ export const unovaBuilder = {
   }),
   'potw-574': ensurePkmnBuilder({
     species: 'Gothita', type1: 'Psychic',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 5.8,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 5.8,
     eggBase: 'potw-574', eggGroup: ['Human-Like'], eggCycles: 20,
     levelAt: 31, levelTo: 'potw-575',
     pokedex: `Their ribbonlike feelers increase their psychic power. They are always staring at something.`,
@@ -1947,7 +1947,7 @@ export const unovaBuilder = {
   }),
   'potw-575': ensurePkmnBuilder({
     species: 'Gothorita', type1: 'Psychic',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 18,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 18,
     eggBase: 'potw-574', eggGroup: ['Human-Like'], eggCycles: 20,
     levelAt: 41, levelTo: 'potw-576',
     pokedex: `They use hypnosis to control people and Pokémon. Tales of Gothorita leading people astray are told in every corner.`,
@@ -1972,7 +1972,7 @@ export const unovaBuilder = {
   }),
   'potw-576': ensurePkmnBuilder({
     species: 'Gothitelle', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 44,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 44,
     eggBase: 'potw-574', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `Starry skies thousands of light-years away are visible in the space distorted by their intense psychic power.`,
     hp: 70, attack: 55, defense: 95, spAttack: 95, spDefense: 110, speed: 65,
@@ -1997,7 +1997,7 @@ export const unovaBuilder = {
   }),
   'potw-577': ensurePkmnBuilder({
     species: 'Solosis', type1: 'Psychic',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 1,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 1,
     eggBase: 'potw-577', eggGroup: ['Amorphous'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-578',
     pokedex: `They drive away attackers by unleashing psychic power. They can use telepathy to talk with others.`,
@@ -2022,7 +2022,7 @@ export const unovaBuilder = {
   }),
   'potw-578': ensurePkmnBuilder({
     species: 'Duosion', type1: 'Psychic',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 8,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 8,
     eggBase: 'potw-577', eggGroup: ['Amorphous'], eggCycles: 20,
     levelAt: 41, levelTo: 'potw-579',
     pokedex: `Since they have two divided brains, at times they suddenly try to take two different actions at once.`,
@@ -2047,7 +2047,7 @@ export const unovaBuilder = {
   }),
   'potw-579': ensurePkmnBuilder({
     species: 'Reuniclus', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 20.1,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 20.1,
     eggBase: 'potw-577', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `When Reuniclus shake hands, a network forms between their brains, increasing their psychic power.`,
     hp: 110, attack: 65, defense: 75, spAttack: 125, spDefense: 85, speed: 30,
@@ -2119,7 +2119,7 @@ export const unovaBuilder = {
   }),
   'potw-582': ensurePkmnBuilder({
     species: 'Vanillite', type1: 'Ice',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 5.7,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 5.7,
     eggBase: 'potw-582', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-583',
     pokedex: `The temperature of their breath is -58é F. They create snow crystals and make snow fall in the areas around them.`,
@@ -2141,7 +2141,7 @@ export const unovaBuilder = {
   }),
   'potw-583': ensurePkmnBuilder({
     species: 'Vanillish', type1: 'Ice',
-    tiers: ['Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 41,
+    tiers: ['Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 41,
     eggBase: 'potw-582', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 47, levelTo: 'potw-584',
     pokedex: `Snowy mountains are this Pokémon's habitat. During an ancient ice age, they moved to southern areas.`,
@@ -2163,7 +2163,7 @@ export const unovaBuilder = {
   }),
   'potw-584': ensurePkmnBuilder({
     species: 'Vanilluxe', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 57.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 57.5,
     eggBase: 'potw-582', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `Swallowing large amounts of water, they make snow clouds inside their bodies and attack their foes with violent blizzards.`,
     hp: 71, attack: 95, defense: 85, spAttack: 110, spDefense: 95, speed: 79,
@@ -2256,7 +2256,7 @@ export const unovaBuilder = {
   }),
   'potw-588': ensurePkmnBuilder({
     species: 'Karrablast', type1: 'Bug',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 5.9,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 5.9,
     eggBase: 'potw-588', eggGroup: ['Bug'], eggCycles: 15,
     levelTo: 'potw-589',
     pokedex: `These mysterious Pokémon evolve when they receive electrical stimulation while they are in the same place as Shelmet.`,
@@ -2278,7 +2278,7 @@ export const unovaBuilder = {
   }),
   'potw-589': ensurePkmnBuilder({
     species: 'Escavalier', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 33,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 33,
     eggBase: 'potw-588', eggGroup: ['Bug'], eggCycles: 15,
     pokedex: `They fly around at high speed, striking with their pointed spears. Even when in trouble, they face opponents bravely.`,
     hp: 70, attack: 135, defense: 105, spAttack: 60, spDefense: 105, speed: 20,
@@ -2344,7 +2344,7 @@ export const unovaBuilder = {
   }),
   'potw-592': ensurePkmnBuilder({
     species: 'Frillish', type1: 'Water', type2: 'Ghost', gender: ['male', 'female'],
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 33,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 33,
     eggBase: 'potw-592', eggGroup: ['Amorphous'], eggCycles: 20,
     levelAt: 40, levelTo: 'potw-593',
     pokedex: `With its thin, veil-like arms wrapped around the body of its opponent, it sinks to the ocean floor.`,
@@ -2369,7 +2369,7 @@ export const unovaBuilder = {
   'potw-593': ensurePkmnBuilder({
     species: 'Jellicent', type1: 'Water', type2: 'Ghost',
     gender: ['male', 'female'],
-    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 135,
+    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 135,
     eggBase: 'potw-592', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `The fate of the ships and crew that wander into Jellicent's habitat: all sunken, all lost, all vanished.`,
     hp: 100, attack: 60, defense: 70, spAttack: 85, spDefense: 105, speed: 60,
@@ -2415,7 +2415,7 @@ export const unovaBuilder = {
   }),
   'potw-595': ensurePkmnBuilder({
     species: 'Joltik', type1: 'Bug', type2: 'Electric',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 0.6,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 0.6,
     eggBase: 'potw-595', eggGroup: ['Bug'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-596',
     pokedex: `Joltik that live in cities have learned a technique for sucking electricity from the outlets in houses.`,
@@ -2437,7 +2437,7 @@ export const unovaBuilder = {
   }),
   'potw-596': ensurePkmnBuilder({
     species: 'Galvantula', type1: 'Bug', type2: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 14.3,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 14.3,
     eggBase: 'potw-595', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `When attacked, they create an electric barrier by spitting out many electrically charged threads.`,
     hp: 70, attack: 77, defense: 60, spAttack: 97, spDefense: 60, speed: 108,
@@ -2459,7 +2459,7 @@ export const unovaBuilder = {
   }),
   'potw-597': ensurePkmnBuilder({
     species: 'Ferroseed', type1: 'Grass', type2: 'Steel',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 18.8,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 18.8,
     eggBase: 'potw-597', eggGroup: ['Grass', 'Mineral'], eggCycles: 20,
     levelAt: 40, levelTo: 'potw-598',
     pokedex: `When threatened, it attacks by shooting a barrage of spikes, which gives it a chance to escape by rolling away.`,
@@ -2482,7 +2482,7 @@ export const unovaBuilder = {
   }),
   'potw-598': ensurePkmnBuilder({
     species: 'Ferrothorn', type1: 'Grass', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 110,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 110,
     eggBase: 'potw-597', eggGroup: ['Grass', 'Mineral'], eggCycles: 20,
     pokedex: `It fights by swinging around its three spiky feelers. A hit from these steel spikes can reduce a boulder to rubble.`,
     hp: 74, attack: 94, defense: 131, spAttack: 54, spDefense: 116, speed: 20,
@@ -2506,7 +2506,7 @@ export const unovaBuilder = {
   }),
   'potw-599': ensurePkmnBuilder({
     species: 'Klink', type1: 'Steel',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 21,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 21,
     eggBase: 'potw-599', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 38, levelTo: 'potw-600',
     pokedex: `The two minigears that mesh together are predetermined. Each will rebound from other minigears without meshing.`,
@@ -2528,7 +2528,7 @@ export const unovaBuilder = {
   }),
   'potw-600': ensurePkmnBuilder({
     species: 'Klang', type1: 'Steel',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 51,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 51,
     eggBase: 'potw-599', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 49, levelTo: 'potw-601',
     pokedex: `By changing the direction in which it rotates, it communicates its feelings to others. When angry, it rotates faster.`,
@@ -2550,7 +2550,7 @@ export const unovaBuilder = {
   }),
   'potw-601': ensurePkmnBuilder({
     species: 'Klinklang', type1: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 81,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 81,
     eggBase: 'potw-599', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `Its red core functions as an energy tank. It fires the charged energy through its spikes into an area.`,
     hp: 60, attack: 100, defense: 115, spAttack: 70, spDefense: 85, speed: 90,
@@ -2636,7 +2636,7 @@ export const unovaBuilder = {
   }),
   'potw-605': ensurePkmnBuilder({
     species: 'Elgyem', type1: 'Psychic',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 9,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 9,
     eggBase: 'potw-605', eggGroup: ['Human-Like'], eggCycles: 20,
     levelAt: 42, levelTo: 'potw-606',
     pokedex: `It uses its strong psychic power to squeeze its opponent's brain, causing unendurable headaches.`,
@@ -2661,7 +2661,7 @@ export const unovaBuilder = {
   }),
   'potw-606': ensurePkmnBuilder({
     species: 'Beheeyem', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 34.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 34.5,
     eggBase: 'potw-605', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `It can manipulate an opponent's memory. Apparently, it communicates by flashing its three different-colored fingers.`,
     hp: 75, attack: 75, defense: 75, spAttack: 125, spDefense: 95, speed: 40,
@@ -2686,7 +2686,7 @@ export const unovaBuilder = {
   }),
   'potw-607': ensurePkmnBuilder({
     species: 'Litwick', type1: 'Ghost', type2: 'Fire',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 3.1,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 3.1,
     eggBase: 'potw-607', eggGroup: ['Amorphous'], eggCycles: 20,
     levelAt: 41, levelTo: 'potw-608',
     pokedex: `Litwick shines a light that absorbs the life energy of people and Pokémon, which becomes the fuel that it burns.`,
@@ -2710,7 +2710,7 @@ export const unovaBuilder = {
   }),
   'potw-608': ensurePkmnBuilder({
     species: 'Lampent', type1: 'Ghost', type2: 'Fire',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 13,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 13,
     eggBase: 'potw-607', eggGroup: ['Amorphous'], eggCycles: 20, levelTo: 'potw-609',
     pokedex: `This ominous Pokémon is feared. Through cities it wanders, searching for the spirits of the fallen.`,
     hp: 60, attack: 40, defense: 60, spAttack: 95, spDefense: 60, speed: 55,
@@ -2733,7 +2733,7 @@ export const unovaBuilder = {
   }),
   'potw-609': ensurePkmnBuilder({
     species: 'Chandelure', type1: 'Ghost', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 34.3,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 34.3,
     eggBase: 'potw-607', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `It absorbs a spirit, which it then burns. By waving the flames on its arms, it puts its foes into a hypnotic trance.`,
     hp: 60, attack: 55, defense: 90, spAttack: 145, spDefense: 90, speed: 80,
@@ -2757,7 +2757,7 @@ export const unovaBuilder = {
   }),
   'potw-610': ensurePkmnBuilder({
     species: 'Axew', type1: 'Dragon',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 18,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 18,
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'], eggCycles: 40,
     levelAt: 38, levelTo: 'potw-611',
     pokedex: `They use their tusks to crush the berries they eat. Repeated regrowth makes their tusks strong and sharp.`,
@@ -2781,7 +2781,7 @@ export const unovaBuilder = {
   }),
   'potw-611': ensurePkmnBuilder({
     species: 'Fraxure', type1: 'Dragon',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 36,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 36,
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'], eggCycles: 40,
     levelAt: 48, levelTo: 'potw-612',
     pokedex: `Since a broken tusk will not grow back, they diligently sharpen their tusks on river rocks after they've been fighting.`,
@@ -2805,7 +2805,7 @@ export const unovaBuilder = {
   }),
   'potw-612': ensurePkmnBuilder({
     species: 'Haxorus', type1: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 105.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 105.5,
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'], eggCycles: 40,
     pokedex: `They are kind but can be relentless when defending territory. They challenge foes with tusks that can cut steel.`,
     hp: 76, attack: 147, defense: 90, spAttack: 60, spDefense: 70, speed: 97,
@@ -2829,7 +2829,7 @@ export const unovaBuilder = {
   }),
   'potw-613': ensurePkmnBuilder({
     species: 'Cubchoo', type1: 'Ice',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 8.5,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 8.5,
     eggBase: 'potw-613', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 37, levelTo: 'potw-614',
     pokedex: `When it is not feeling well, its mucus gets watery and the power of its Ice-type moves decreases.`,
@@ -2853,7 +2853,7 @@ export const unovaBuilder = {
   }),
   'potw-614': ensurePkmnBuilder({
     species: 'Beartic', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 260,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 260,
     eggBase: 'potw-613', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It can make its breath freeze at will. Very able in the water, it swims around in northern seas and catches prey.`,
     hp: 95, attack: 110, defense: 80, spAttack: 70, spDefense: 80, speed: 50,
@@ -2901,7 +2901,7 @@ export const unovaBuilder = {
   }),
   'potw-616': ensurePkmnBuilder({
     species: 'Shelmet', type1: 'Bug',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 7.7,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 7.7,
     eggBase: 'potw-616', eggGroup: ['Bug'], eggCycles: 15,
     levelTo: 'potw-617',
     pokedex: `When attacked, it defends itself by closing the lid of its shell. It can spit a sticky, poisonous liquid.`,
@@ -2922,7 +2922,7 @@ export const unovaBuilder = {
   }),
   'potw-617': ensurePkmnBuilder({
     species: 'Accelgor', type1: 'Bug',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 25.3,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 25.3,
     eggBase: 'potw-616', eggGroup: ['Bug'], eggCycles: 15,
     pokedex: `When its body dries out, it weakens. So, to prevent dehydration, it wraps itself in many layers of thin membrane.`,
     hp: 80, attack: 70, defense: 40, spAttack: 100, spDefense: 60, speed: 145,
@@ -3041,7 +3041,7 @@ export const unovaBuilder = {
   }),
   'potw-622': ensurePkmnBuilder({
     species: 'Golett', type1: 'Ground', type2: 'Ghost',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 92,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 92,
     eggBase: 'potw-622', eggGroup: ['Mineral'], eggCycles: 25,
     levelAt: 43, levelTo: 'potw-623',
     pokedex: `The energy that burns inside it enables it to move, but no one has yet been able to identify this energy.`,
@@ -3065,7 +3065,7 @@ export const unovaBuilder = {
   }),
   'potw-623': ensurePkmnBuilder({
     species: 'Golurk', type1: 'Ground', type2: 'Ghost',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 330,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 330,
     eggBase: 'potw-622', eggGroup: ['Mineral'], eggCycles: 25,
     pokedex: `It flies across the sky at Mach speeds. Removing the seal on its chest makes its internal energy go out of control.`,
     hp: 89, attack: 124, defense: 80, spAttack: 55, spDefense: 80, speed: 55,
@@ -3090,7 +3090,7 @@ export const unovaBuilder = {
   }),
   'potw-624': ensurePkmnBuilder({
     species: 'Pawniard', type1: 'Dark', type2: 'Steel',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 10.2,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 10.2,
     eggBase: 'potw-624', eggGroup: ['Human-Like'], eggCycles: 20,
     levelAt: 52, levelTo: 'potw-625',
     pokedex: `Blades comprise this Pokémon's entire body. If battling dulls the blades, it sharpens them on stones by the river.`,
@@ -3114,7 +3114,7 @@ export const unovaBuilder = {
   }),
   'potw-625': ensurePkmnBuilder({
     species: 'Bisharp', type1: 'Dark', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 70,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 70,
     eggBase: 'potw-624', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `It leads a group of Pawniard. It battles to become the boss, but will be driven from the group if it loses.`,
     hp: 65, attack: 125, defense: 100, spAttack: 60, spDefense: 70, speed: 70,
@@ -3161,7 +3161,7 @@ export const unovaBuilder = {
   }),
   'potw-627': ensurePkmnBuilder({
     species: 'Rufflet', type1: 'Normal', type2: 'Flying',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 10.5,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 10.5,
     eggBase: 'potw-627', eggGroup: ['Flying'], eggCycles: 20,
     levelAt: 54, levelTo: 'potw-628',
     pokedex: `They crush berries with their talons. They bravely stand up to any opponent, no matter how strong it is.`,
@@ -3184,7 +3184,7 @@ export const unovaBuilder = {
   }),
   'potw-628': ensurePkmnBuilder({
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 41,
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 41,
     syncableForms: ['hisuian'], needForm: false,
     eggBase: 'potw-627', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `They fight for their friends without any thought about danger to themselves. One can carry a car while flying.`,
@@ -3208,7 +3208,7 @@ export const unovaBuilder = {
   }),
   'potw-629': ensurePkmnBuilder({
     species: 'Vullaby', type1: 'Dark', type2: 'Flying',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 9,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 9,
     eggBase: 'potw-629', eggGroup: ['Flying'], eggCycles: 20,
     levelAt: 54, levelTo: 'potw-630',
     pokedex: `Its wings are too tiny to allow it to fly. As the time approaches for it to evolve, it discards the bones it was wearing.`,
@@ -3231,7 +3231,7 @@ export const unovaBuilder = {
   }),
   'potw-630': ensurePkmnBuilder({
     species: 'Mandibuzz', type1: 'Dark', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 39.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 39.5,
     eggBase: 'potw-629', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It makes a nest out of bones it finds. It grabs weakened prey in its talons and hauls it to its nest of bones.`,
     hp: 110, attack: 65, defense: 105, spAttack: 55, spDefense: 95, speed: 80,
@@ -3254,7 +3254,7 @@ export const unovaBuilder = {
   }),
   'potw-631': ensurePkmnBuilder({
     species: 'Heatmor', type1: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 58,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 58,
     eggBase: 'potw-631', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It breathes through a hole in its tail while it burns with an internal fire. Durant is its prey.`,
     hp: 85, attack: 97, defense: 66, spAttack: 105, spDefense: 66, speed: 65,
@@ -3278,7 +3278,7 @@ export const unovaBuilder = {
   }),
   'potw-632': ensurePkmnBuilder({
     species: 'Durant', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', weight: 33,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', weight: 33,
     eggBase: 'potw-632', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `They attack in groups, covering themselves in steel armor to protect themselves from Heatmor.`,
     hp: 58, attack: 109, defense: 112, spAttack: 48, spDefense: 48, speed: 109,
@@ -3301,7 +3301,7 @@ export const unovaBuilder = {
   }),
   'potw-633': ensurePkmnBuilder({
     species: 'Deino', type1: 'Dark', type2: 'Dragon',
-    tiers: ['Tiny Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 17.3,
+    tiers: ['Tiny Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 17.3,
     eggBase: 'potw-633', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 50, levelTo: 'potw-634',
     pokedex: `It tends to bite everything, and it is not a picky eater. Approaching it carelessly is dangerous.`,
@@ -3324,7 +3324,7 @@ export const unovaBuilder = {
   }),
   'potw-634': ensurePkmnBuilder({
     species: 'Zweilous', type1: 'Dark', type2: 'Dragon',
-    tiers: [/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 50,
+    tiers: [ 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'greatball', weight: 50,
     eggBase: 'potw-633', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 64, levelTo: 'potw-635',
     pokedex: `After it has eaten up all the food in its territory, it moves to another area. Its two heads do not get along.`,
@@ -3347,7 +3347,7 @@ export const unovaBuilder = {
   }),
   'potw-635': ensurePkmnBuilder({
     species: 'Hydreigon', type1: 'Dark', type2: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup'/*, 'Dynamax Cup', 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 160,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'WILD', release: 'ultraball', weight: 160,
     eggBase: 'potw-633', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `This brutal Pokémon travels the skies on its six wings. Anything that moves seems like a foe to it, triggering its attack.`,
     hp: 92, attack: 105, defense: 90, spAttack: 125, spDefense: 90, speed: 98,

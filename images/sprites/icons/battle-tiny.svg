@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
-  <path d="M 246.564 11.169 L 303.471 149.716 L 451.91 129.726 L 360.378 248.282 L 451.91 366.838 L 303.471 346.848 L 246.564 485.395 L 189.657 346.848 L 41.218 366.839 L 132.75 248.282 L 41.218 129.725 L 189.657 149.716 Z" style="stroke: rgb(0, 0, 0); fill: rgb(153, 153, 153);" bx:shape="star 246.564 248.282 237.113 237.113 0.48 6 1@ed1ba226"/>
-  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 20px;" cx="137.886" cy="188.574" rx="35.653" ry="35.653"/>
-  <ellipse style="stroke: rgb(0, 0, 0); fill: rgba(216, 216, 216, 0); stroke-width: 20px;" cx="357.603" cy="311.21" rx="35.438" ry="35.438"/>
+<svg viewBox="0 0 500 500" width="500" height="500" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+  <rect x="30.035" y="28.71" width="437.279" height="437.279" rx="8" ry="8" style="fill: rgba(216, 216, 216, 0); stroke: rgb(153, 153, 153); stroke-width: 20px;"/>
+  <path d="M 252.645 240.637 m -182.416 0 a 182.416 182.416 0 1 0 364.832 0 a 182.416 182.416 0 1 0 -364.832 0 Z M 252.645 240.637 m -109.45 0 a 109.45 109.45 0 0 1 218.9 0 a 109.45 109.45 0 0 1 -218.9 0 Z" style="stroke: rgb(0, 0, 0); fill: rgb(153, 153, 153);" bx:shape="ring 252.645 240.637 109.45 109.45 182.416 182.416 1@91363af2"/>
+  <path style="stroke: rgb(0, 0, 0); fill: rgb(153, 153, 153);" d="M 191.328 203.181 A 69.788 69.788 0 1 1 191.328 272.969 A 51.067 51.067 0 1 0 191.328 203.181 Z" bx:shape="crescent 251.766 238.075 69.788 300 0.7 1@ca5ef5f3"/>
 </svg>
