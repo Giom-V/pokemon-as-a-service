@@ -22,7 +22,7 @@ import { FirebaseService } from '../service/firebase.service';
 import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from '../../../../shared/src/raid-bosses';
 import { AchievementEvent, AchievementsService } from '../service/achievements.service';
 import { SHINY_LIST } from '../../../../shared/src/shiny';
-import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../../../shared/src/encounter-map';
+import { ENCOUNTER_MAP, ENCOUNTER_CONDITION, HOLD_ITEMS } from '../../../../shared/src/encounter-map';
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
 import { BAZAAR, ITEMS } from '../../../../shared/src/items-list';
 import { MatDrawerMode } from '@angular/material/sidenav';
@@ -120,6 +120,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     window['SHINY_LIST'] = SHINY_LIST
     window['HOLD_ITEMS'] = HOLD_ITEMS
     window['ENCOUNTER_MAP'] = ENCOUNTER_MAP
+    window['ENCOUNTER_CONDITION'] = ENCOUNTER_CONDITION
     window['ITEMS'] = ITEMS
     window['BAZAAR'] = BAZAAR
     window['FriendSafariMap'] = FriendSafariMap

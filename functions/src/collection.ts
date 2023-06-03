@@ -109,7 +109,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
   let items;
   // Get encounter table
   const group = (() => {
-    if (bait !== undefined) {
+    if (bait) {
       return ENCOUNTERS.campinggear
     }
     if (lure) {
@@ -252,7 +252,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       items[pokeball]--;
 
       // Calculate bait removal
-      if (bait !== undefined) {
+      if (bait) {
         const p = Math.random()
         const {consumption} = ITEMS[bait]
         console.log('Bait', bait, 'consumption', consumption, 'p', p)

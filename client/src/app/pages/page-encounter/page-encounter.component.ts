@@ -3,7 +3,8 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { ITEMS, ItemId, PokeballId } from '../../../../../shared/src/items-list';
 import { Swarms } from '../../../../../shared/src/swarms';
-import { Globe, WeatherType } from '../../../../../shared/src/locations-list';
+import { Globe, WeatherType, iconMap } from '../../../../../shared/src/locations-list';
+import { ENCOUNTER_CONDITION} from '../../../../../shared/src/encounter-map';
 import { get } from '../../../../../shared/src/pokemon';
 import { F } from '../../../../../shared/src/server-types';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK } from '../../../../../shared/src/quests';
@@ -17,6 +18,7 @@ import { FriendSafariMap, FriendSafariTypes } from '../../../../../shared/src/fr
 import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { FriendSafariComponent } from 'src/app/ui/friendsafari/friendsafari.component';
+import { BinocularsComponent } from 'src/app/ui/binoculars/binoculars.component';
 
 interface Catch {
   html: string
@@ -51,7 +53,9 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('dforage') dialogForage: ElementRef
   @ViewChild('ditemfinder') dialogItemFinder: ElementRef
   @ViewChild('dmeltanox') dialogMeltanBox: ElementRef
+  @ViewChild('dbait') dialogBait: ElementRef
   @ViewChild('tutorial') tutorial: ElementRef
+  @ViewChild('binoculars') binoculars?: BinocularsComponent
   @ViewChild('fs') friendSafariSelector: FriendSafariComponent
   user?: Users.Doc
   balls: PokeballId[] = []
@@ -72,6 +76,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     throw: false,
     swarmVote: false,
   }
+  binocularsList: BadgeId[] = []
   firebaseListener: any
 
   get charms() {
@@ -157,6 +162,11 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     return ''
   }
 
+  get hasGoggles() {
+    if (!this.user) return false
+    return this.user.items.gogoggles > 0
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
@@ -199,6 +209,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       'forage': this.dialogForage,
       'itemfinder': this.dialogItemFinder,
       'meltanbox': this.dialogMeltanBox,
+      'bait': this.dialogBait,
     }
   }
 
@@ -311,6 +322,30 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
     for (const d of Object.values(this.dialogs)) {
       d?.nativeElement?.close()
     }
+  }
+
+  checkBinoculars(pokeball: ItemId, bait: ItemId) {
+    this.binocularsList = []
+    Object.entries(ENCOUNTER_CONDITION).forEach(([key, encounters]) => {
+      encounters.forEach(encounter => {
+        if ('bait' in encounter.method) {
+          if (this.user.hiddenItemsFound.includes(encounter.method.gate)) {
+            if (encounter.method.item.includes(pokeball)) {
+              if (encounter.method.bait === bait) {
+                this.binocularsList.push(key as BadgeId)
+              }
+            }
+          }
+        }
+      })
+    })
+    console.log(pokeball, bait, this.binocularsList)
+    this.binoculars.available = this.binocularsList
+    this.binoculars.selected = bait
+    this.binoculars.forecast = this._forecast
+    this.binoculars.forecastIcon = iconMap[this._forecast]
+    this.binoculars.load()
+    this.dialogBait.nativeElement.showModal()
   }
 
   tutorialOpen() {

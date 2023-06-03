@@ -4,6 +4,7 @@ import { season, Location, WeatherType, TerrainType, RegionType, TimeOfDay, time
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc, PokemonForm, PokemonGender } from '../../shared/src/pokemon/types'
 import { CLEAR_BELL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_SM } from '../../shared/src/quests'
+import { CATCH_CHARM_SWSH } from '../../shared/src/legendary-quests'
 import { LureId } from '../../shared/src/type-item'
 import { Bait, ItemId, PokeballId } from '../../shared/src/items-list'
 import * as I from '../../shared/src/type-pokemon-ids'
@@ -67,13 +68,15 @@ export function deduplicate(
 
 const nop = () => ''
 
+type Gate = 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
+'vJHZReab8dpsCgz6ixJy' | 'drIVxbAeXnuVuWCYWTf5' |
+'JUNIPER' | 'SYCAMORE' | 'KUKUI' | 'MAGNOLIA'
+
 interface EncounterRule {
   /**
    * Need a catch charm
    */
-  gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
-    'vJHZReab8dpsCgz6ixJy' | 'drIVxbAeXnuVuWCYWTf5' |
-    'JUNIPER' | 'SYCAMORE' | 'KUKUI'
+  gate?: Gate
   /**
    * Weather effect that is required
    */
@@ -784,8 +787,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   // list.push(...addIf(P.Thwackey, {gate: CATCH_CHARM_SM, terrain: 'Gardens'}, p))
   // list.push(...addIf(P.Raboot, {gate: CATCH_CHARM_SM, terrain: 'Grasslands'}, p))
   // list.push(...addIf(P.Drizzile, {gate: CATCH_CHARM_SM, terrain: 'Bay'}, p))
-  // list.push(...addIf(P.Corvisquire, {gate: CATCH_CHARM_SM, terrain: 'Forest', time: 'Day'}, p))
-  // list.push(...addIf(P.Dottler, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', time: 'Night'}, p))
+  list.push(...addIf(P.Corvisquire, {gate: CATCH_CHARM_SM, terrain: 'Forest', time: 'Day'}, p))
+  list.push(...addIf(P.Dottler, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', time: 'Night'}, p))
   // list.push(...addIf(P.Thievul, {gate: CATCH_CHARM_SM, terrain: 'Rural', time: 'Night'}, p))
   // list.push(...addIf(P.Eldegoss, {gate: CATCH_CHARM_SM, weather: 'Sunny'}, p))
   // list.push(...addIf(P.Drednaw, {gate: CATCH_CHARM_SM, weather: 'Rain'}, p))
@@ -1029,8 +1032,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Golisopod, {gate: CATCH_CHARM_XY, weather: 'Fog', item: ['zbuginium']}, p))
 
   // Galar
-  // list.push(...addIf(P.Corviknight, {gate: CATCH_CHARM_SM, terrain: 'Forest', time: 'Day'}, p))
-  // list.push(...addIf(P.Orbeetle, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', time: 'Night'}, p))
+  list.push(...addIf(P.Corviknight, {gate: CATCH_CHARM_SM, terrain: 'Forest', time: 'Day'}, p))
+  list.push(...addIf(P.Orbeetle, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', time: 'Night'}, p))
   // list.push(...addIf(P.Dubwool, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', region: 'North Europe'}, p))
   // list.push(...addIf(P.Coalossal, {gate: CATCH_CHARM_SM, terrain: 'Mountain', weather: 'Heat Wave'}, p))
   // list.push(...addIf(P.Sandaconda, {gate: CATCH_CHARM_SM, terrain: 'Desert', weather: 'Sandstorm'}, p))
@@ -1209,7 +1212,7 @@ const ENCOUNTERS_BLACK_APRICORN = (user, _, location, format: EncounterParamForm
   list.push(...addIf(P.Hariyama, {gate: CATCH_CHARM_GSC}, p))
 
   // Galar
-  // list.push(...addIf(P.Stonjourner, {gate: CATCH_CHARM_SM}, p))
+  list.push(...addIf(P.Stonjourner, {gate: CATCH_CHARM_SM}, p))
 
   return {
     shinyMultipler: 1,
@@ -1236,8 +1239,8 @@ const ENCOUNTERS_RED_APRICORN = (user, _, location, format: EncounterParamFormat
   list.push(...addIf(P.Linoone, {gate: CATCH_CHARM_GSC}, p))
   
   // Galar
-  // list.push(...addIf(P.Skwovet, {gate: CATCH_CHARM_SM}, p))
-  // list.push(...addIf(P.Rookidee, {gate: CATCH_CHARM_SM}, p))
+  list.push(...addIf(P.Skwovet, {gate: CATCH_CHARM_SM}, p))
+  list.push(...addIf(P.Rookidee, {gate: CATCH_CHARM_SM}, p))
 
   return {
     shinyMultipler: 1,
@@ -2287,177 +2290,557 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
   //     |___ [P.Vulpix, P.Charmander, ...]
   //
   // Then inflate this map below.
-  // FIXME: Add gate capability.
-  // FIXME: Wait what happens when Pokemon have several records?
-  const baitBallPkmnMap: Partial<Record<ItemId, Partial<Record<PokeballId, BadgeId[]>>>> = {
+  const baitBallPkmnMap: Partial<Record<ItemId, Partial<Record<PokeballId, Partial<Record<Gate, BadgeId[]>>>>>> = {
     curryspicysausage: {
-      pokeball: [
-        // FIXME: Only doing pre-Gen 8 for now.
-        P.Vulpix, P.Growlithe, P.Litwick, P.Charmander,
-      ],
-      greatball: [
-        P.Torkoal, P.Heatmor, P.Turtonator
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Vulpix, P.Growlithe, P.Litwick, P.Charmander,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Rolycoly, P.Sizzlipede,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Torkoal, P.Heatmor, P.Turtonator
+        ] 
+      }
     },
     currydryjuicy: {
-      pokeball: [
-        P.Lotad, P.Wingull, P.Krabby, P.Wooper,
-        P.Corphish, P.Tympole, P.Magikarp, P.Goldeen,
-        P.Remoraid, P.Shellder, P.Chinchou, P.Barboach,
-        P.Wimpod, P.Qwilfish, P.Mareanie, P.Mantyke,
-      ],
-      greatball: [
-        P.Wailmer, P.Binacle, P.Basculin, P.Wishiwashi,
-        P.Pyukumuku, P.Frillish, P.Shellos,
-      ],
-      ultraball: [
-        P.Lapras, P.Feebas,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Lotad, P.Wingull, P.Krabby, P.Wooper,
+          P.Corphish, P.Tympole, P.Magikarp, P.Goldeen,
+          P.Remoraid, P.Shellder, P.Chinchou, P.Barboach,
+          P.Wimpod, P.Qwilfish, P.Mareanie, P.Mantyke,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Chewtle,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Wailmer, P.Binacle, P.Basculin, P.Wishiwashi,
+          P.Pyukumuku, P.Frillish, P.Shellos,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Cramorant, P.Arrokuda,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Lapras, P.Feebas,
+        ]
+      }
     },
     currysweetrich: {
-      pokeball: [
-        P.Cutiefly, P.Cleffa, P.Togepi, P.Mime_Jr,
-      ],
-      greatball: [
-        P.Swirlix, P.Spritzee, P.Cottonee, P.Mawile,
-        P.Morelull,
-      ],
-      ultraball: [
-        P.Mimikyu,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Cutiefly, P.Cleffa, P.Togepi, P.Mime_Jr,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Milcery,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Swirlix, P.Spritzee, P.Cottonee, P.Mawile,
+          P.Morelull,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Mimikyu,
+        ]
+      }
     },
     currybitterbean: {
-      pokeball: [
-        P.Swinub, P.Baltoy, P.Wooper, P.Diglett,
-        P.Drilbur, P.Trapinch,
-      ],
-      greatball: [
-        P.Mudbray, P.Golett, P.Palpitoad, P.Onix,
-        P.Barboach, P.Rhyhorn, P.Hippopotas, P.Larvitar,
-      ],
-      ultraball: [
-        P.Diggersby, P.Gastrodon,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Swinub, P.Baltoy, P.Wooper, P.Diglett,
+          P.Drilbur, P.Trapinch,
+        ],
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Mudbray, P.Golett, P.Palpitoad, P.Onix,
+          P.Barboach, P.Rhyhorn, P.Hippopotas, P.Larvitar,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Silicobra, Potw(P.Yamask, {form: 'galarian'}),
+          Potw(P.Stunfisk, {form: 'galarian'}),
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Diggersby, P.Gastrodon,
+        ]
+      }
     },
     currysourtoast: {
-      pokeball: [
-        P.Hoothoot, P.Pidove, P.Wingull, P.Combee,
-      ],
-      greatball: [
-        P.Drifloon, P.Woobat, P.Togetic, P.Rufflet,
-        P.Vullaby, P.Sigilyph, P.Mantyke,
-      ],
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Hoothoot, P.Pidove, P.Wingull, P.Combee,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Rookidee,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Drifloon, P.Woobat, P.Togetic, P.Rufflet,
+          P.Vullaby, P.Sigilyph, P.Mantyke,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Cramorant,
+        ]
+      },
     },
     curryspicypasta: {
-      pokeball: [
-        P.Dwebble, P.Roggenrola, P.Bonsly,
-      ],
-      greatball: [
-        P.Onix, P.Shuckle, P.Binacle, P.Rhyhorn,
-        P.Lunatone, P.Solrock, P.Larvitar,
-      ],
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Dwebble, P.Roggenrola, P.Bonsly,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Rolycoly,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Onix, P.Shuckle, P.Binacle, P.Rhyhorn,
+          P.Lunatone, P.Solrock, P.Larvitar,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Stonjourner,
+        ]
+      },
     },
     currydrymushroom: {
-      pokeball: [
-        P.Oddish, P.Budew, P.Stunky, P.Gastly,
-        P.Koffing, P.Skorupi,
-      ],
-      greatball: [
-        P.Gloom, P.Trubbish, P.Croagunk, P.Salandit,
-      ],
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Oddish, P.Budew, P.Stunky, P.Gastly,
+          P.Koffing, P.Skorupi,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Toxel,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Gloom, P.Trubbish, P.Croagunk, P.Salandit,
+        ]
+      },
     },
     currysweetsmokedtail: {
-      pokeball: [
-        P.Baltoy, P.Munna, P.Natu, P.Ralts, P.Wynaut,
-        P.Gothita, P.Solosis, P.Mime_Jr,
-      ],
-      greatball: [
-        P.Bronzor, P.Kirlia, P.Woobat, P.Espurr,
-        P.Elgyem, P.Inkay, P.Sigilyph, P.Oranguru,
-        P.Lunatone, P.Solrock,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Baltoy, P.Munna, P.Natu, P.Ralts, P.Wynaut,
+          P.Gothita, P.Solosis, P.Mime_Jr,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Hatenna,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Bronzor, P.Kirlia, P.Woobat, P.Espurr,
+          P.Elgyem, P.Inkay, P.Sigilyph, P.Oranguru,
+          P.Lunatone, P.Solrock,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Indeedee,
+        ]
+      }
     },
     currybitterleek: {
-      pokeball: [
-        P.Stufful, P.Tyrogue, P.Pancham, P.Machop,
-        P.Timburr, P.Scraggy, P.Riolu,
-      ],
-      greatball: [
-        P.Croagunk, P.Throh, P.Sawk, P.Hawlucha,
-        P.Passimian,
-      ],
-      ultraball: [
-        P.Hakamo_o,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Stufful, P.Tyrogue, P.Pancham, P.Machop,
+          P.Timburr, P.Scraggy, P.Riolu,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Croagunk, P.Throh, P.Sawk, P.Hawlucha,
+          P.Passimian,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Clobbopus, P.Falinks, Potw(P.Farfetchd, {form: 'galarian'})
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Hakamo_o,
+        ]
+      }
     },
     currysourapple: {
-      greatball: [
-        P.Deino, P.Axew, P.Goomy, P.Jangmo_o,
-      ],
-      ultraball: [
-        P.Noibat, P.Vibrava, P.Drampa, P.Turtonator,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Applin,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Deino, P.Axew, P.Goomy, P.Jangmo_o,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Dreepy,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Noibat, P.Vibrava, P.Drampa, P.Turtonator,
+        ]
+      }
     },
     curryspicybone: {
-      pokeball: [
-        P.Duskull, P.Gastly, P.Litwick, P.Honedge,
-      ],
-      greatball: [
-        P.Golett, P.Pumpkaboo, P.Frillish, P.Drifloon,
-        P.Phantump,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Duskull, P.Gastly, P.Litwick, P.Honedge,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Sinistea,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Golett, P.Pumpkaboo, P.Frillish, P.Drifloon,
+          P.Phantump,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Dreepy, Potw(P.Corsola, {form: 'galarian'}),
+          Potw(P.Yamask, {form: 'galarian'}),
+        ]
+      }
     },
     currydryplentyofpotato: {
-      pokeball: [
-        P.Hoothoot, P.Pidove, P.Bunnelby, P.Minccino,
-        P.Stufful, P.Eevee, P.Munchlax,
-      ],
-      greatball: [
-        P.Rufflet, P.Helioptile, P.Oranguru, P.Drampa,
-      ],
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Hoothoot, P.Pidove, P.Bunnelby, P.Minccino,
+          P.Stufful, P.Eevee, P.Munchlax,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Skwovet, P.Wooloo,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Rufflet, P.Helioptile, P.Oranguru, P.Drampa,
+        ]
+      },
     },
     currysweetherb: {
-      pokeball: [
-        P.Caterpie, P.Grubbin, P.Combee, P.Cutiefly,
-        P.Wimpod,
-      ],
-      greatball: [
-        P.Joltik, P.Dwebble, P.Nincada, P.Dewpider, P.Shuckle,
-        P.Karrablast, P.Shelmet, P.Skorupi, P.Durant,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Caterpie, P.Grubbin, P.Combee, P.Cutiefly,
+          P.Wimpod,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Blipbug, P.Sizzlipede,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Joltik, P.Dwebble, P.Nincada, P.Dewpider, P.Shuckle,
+          P.Karrablast, P.Shelmet, P.Skorupi, P.Durant,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Snom,
+        ]
+      }
     },
     currybittersalad: {
-      pokeball: [
-        P.Lotad, P.Seedot, P.Bounsweet, P.Oddish, P.Budew,
-      ],
-      greatball: [
-        P.Snover, P.Cherubi, P.Ferroseed, P.Pumpkaboo, P.Phantump,
-        P.Cottonee, P.Maractus, P.Morelull,
-      ],
-      ultraball: [
-        P.Dhelmise,
-      ]
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Lotad, P.Seedot, P.Bounsweet, P.Oddish, P.Budew,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Gossifleur, P.Applin,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Snover, P.Cherubi, P.Ferroseed, P.Pumpkaboo, P.Phantump,
+          P.Cottonee, P.Maractus, P.Morelull,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Dhelmise,
+        ]
+      }
     },
+    currysourfriedfood: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Electrike, P.Joltik, P.Pichu,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Yamper, P.Toxel,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Charjabug, P.Chinchou, P.Rotom,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Morpeko, P.Pincurchin,
+        ],
+      }
+    },
+    curryspicyboiledegg: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Purrloin, P.Stunky, P.Scraggy,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Nickit, Potw(P.Zigzagoon, {form: 'galarian'}),
+          P.Impidimp,
+        ],
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Nuzleaf, P.Pawniard, P.Vullaby, P.Inkay,
+          P.Sneasel, P.Sableye, P.Deino,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Morpeko,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Drapion,
+        ]
+      }
+    },
+    currydrytropical: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Vanillite, P.Swinub, P.Snorunt, P.Bergmite,
+        ],
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Snover, P.Cubchoo, P.Sneasel,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Snom, Potw(P.Mr_Mime, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}),
+          P.Eiscue,
+        ],
+      }
+    },
+    currysweetcheesecovered: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Klink, P.Honedge,
+        ],
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Bronzor, P.Ferroseed, P.Pawniard, P.Mawile,
+          P.Durant, P.Togedemaru,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          Potw(P.Meowth, {form: 'galarian'}), P.Cufant,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Excadrill,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Corviknight, Potw(P.Stunfisk, {form: 'galarian'}), P.Duraludon,
+        ],
+      }
+    },
+    // TODO: Those past Pangoro,
+    // Top Stat: Defense
+    currybitterseasoned: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Wingull, P.Dwebble, P.Klink, P.Bonsly,
+          P.Aron,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Rookidee, Potw(P.Zigzagoon, {form: 'galarian'}), P.Wooloo,
+          P.Rolycoly,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Shellder, P.Onix, P.Ferroseed, P.Pumpkaboo, P.Swirlix,
+          P.Scraggy, P.Shuckle, P.Wimpod, P.Binacle, P.Koffing,
+          P.Skorupi, P.Sableye, P.Mawile, P.Torkoal, P.Mareanie,
+          P.Hippopotas, P.Durant, P.Honedge, P.Bergmite, P.Jangmo_o,
+          P.Sandshrew, P.Slowpoke, P.Cubone, P.Tangela, P.Horsea,
+          P.Skarmory, P.Miltank, P.Klefki, P.Sandygast,
+          P.Relicanth,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Silicobra, Potw(P.Yamask, {form: 'galarian'}), P.Stonjourner,
+          Potw(P.Eiscue, {form: 'ice_face'}),
+        ]
+      }
+    },
+    // Top Stat: HP
+    currysourwhippedcream: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Hoothoot, P.Bunnelby, P.Minccino, P.Munna, P.Wooper, P.Drifloon,
+          P.Tympole, P.Wishiwashi, P.Wynaut, P.Cleffa, P.Munchlax,
+          P.Happiny, P.Whismur,
+          P.Spheal,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Skwovet, P.Applin,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Stunky, P.Spritzee, P.Chinchou, P.Barboach, P.Shellos, P.Throh,
+          P.Vullaby, P.Wailmer, P.Lapras,
+          P.Jigglypuff, P.Lickitung, P.Chansey, P.Kangaskhan, P.Marill,
+          P.Dunsparce, P.Foongus,
+          P.Audino,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          Potw(P.Stunfisk, {form: 'galarian'}),
+        ]
+      }
+    },
+    // Top Stat: Speed
+    curryspicydecorative: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Purrloin, P.Joltik, P.Electrike, P.Vulpix,
+          P.Snorunt, P.Nincada, P.Pichu, P.Shelmet,
+          P.Venipede, P.Fletchling,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Yamper,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Delibird, P.Diglett, P.Woobat, P.Noibat, P.Cutiefly, P.Espurr,
+          P.Salandit, P.Cottonee, P.Sneasel, P.Hawlucha,
+          P.Staryu, P.Tauros, P.Buneary, P.Emolga, P.Dedenne,
+          P.Electabuzz, P.Treecko,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Arrokuda, Potw(P.Ponyta, {form: 'galarian'}), P.Morpeko, P.Dreepy,
+        ]
+      }
+    },
+    // Top Stat: SpDef
+    currydrycoconut: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Lotad, P.Baltoy, P.Combee, P.Duskull, P.Gothita, P.Mantyke,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Blipbug, P.Nickit, P.Gossifleur,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Bronzor, P.Feebas, P.Pyukumuku, P.Eevee, P.Dewpider, P.Mimikyu,
+          P.Frillish, P.Cramorant, P.Morelull, P.Oranguru, P.Turtonator,
+          P.Goomy,
+          P.Tentacool, P.Skrelp, P.Comfey,
+          P.Swablu, P.Cryogonal, P.Carbink,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Milcery,
+        ]
+      }
+    },
+    // Top Stat: SpAtk
+    currysweetinstantnoodle: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Caterpie, P.Grubbin, P.Oddish, P.Budew, P.Vanillite, P.Natu,
+          P.Ralts, P.Gastly, P.Togepi, P.Solosis, P.Litwick, P.Riolu,
+          P.Toxel, P.Mime_Jr, P.Charmander,
+          P.Abra, P.Exeggcute,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Hatenna,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Snover, P.Cherubi, P.Elgyem, P.Maractus, P.Sigilyph, P.Heatmor,
+          P.Helioptile, P.Drampa, P.Lunatone, P.Rotom, P.Deino,
+          P.Psyduck, P.Magnemite, P.Petilil, P.Clauncher,
+          P.Jynx, P.Magmar,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          Potw(P.Corsola, {form: 'galarian'}), P.Sinistea, P.Indeedee, P.Snom,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SM]: [
+          P.Larvesta,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Duraludon,
+        ]
+      }
+    },
+    // Top Stat: Attack
+    currybitterburgersteak: {
+      pokeball: {
+        [CATCH_CHARM_SM]: [
+          P.Pidove, P.Seedot, P.Bounsweet, P.Growlithe, P.Swinub,
+          P.Mudbray, P.Golett, P.Stufful, P.Krabby, P.Corphish,
+          P.Ralts, P.Machop, P.Magikarp, P.Roggenrola, P.Timburr,
+          P.Karrablast, P.Cubchoo, P.Inkay,
+          P.Poliwag, P.Shinx, P.Lillipup, P.Sandile,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Chewtle, P.Impidimp,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SM]: [
+          P.Pancham, P.Goldeen, P.Remoraid, P.Basculin, P.Trubbish, P.Drilbur,
+          P.Croagunk, P.Pawniard, P.Sawk, P.Rhyhorn, P.Rufflet, P.Qwilfish,
+          P.Trapinch, P.Axew, P.Phantump, P.Passimian, P.Togedemaru,
+          P.Dhelmise, P.Solrock, P.Larvitar,
+          P.Scyther, P.Pinsir, P.Heracross, P.Carvanha, P.Zorua, P.Mienfoo,
+          P.Druddigon, P.Bouffalant, P.Rockruff, P.Fomantis,
+          P.Nidoran_F, P.Nidoran_M, P.Zubat, P.Dratini, P.Torchic, P.Mudkip,
+          P.Bagon, P.Beldum, P.Gible,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Sizzlipede, Potw(P.Meowth, {form: 'galarian'}),
+          Potw(P.Farfetchd, {form: 'galarian'}), P.Cufant, P.Falinks,
+          P.Clobbopus, P.Pincurchin, Potw(P.Darumaka, {form: 'galarian'}),
+        ]
+      }
+    },
+    // TBD
+    currygigantamax: {},
   }
   // We need to file this twice
   // First, for the addIf backend impl
   // Second, for generating frontend listings
-  const gate = (() => {
-    if (bait.startsWith('curry')) {
-      return CATCH_CHARM_SM
-    }
-    return CATCH_CHARM_RSE
-  })()
   if (format === 'List') {
-    const encounters = baitBallPkmnMap[bait][pokeball] ?? []
-    for (const pkmn of encounters) {
-      list.push(...addIf(pkmn, {gate, count: 1}, p))
+    const gateMap: Record<Gate, BadgeId[]> = baitBallPkmnMap[bait][pokeball] ?? {}
+    for (const [gate, encounters] of Object.entries(gateMap)) {
+      for (const pkmn of encounters) {
+        list.push(...addIf(pkmn, {gate: gate as Gate, count: 1}, p))
+      }
     }
   } else {
     for (const [bait, ballMap] of Object.entries(baitBallPkmnMap)) {
-      for (const [ball, encounters] of Object.entries(ballMap)) {
-        for (const pkmn of encounters) {
-          list.push(...addIf(pkmn, {gate, bait: bait as ItemId, item: [ball as ItemId]}, p))
+      for (const [ball, gateMap] of Object.entries(ballMap)) {
+        for (const [gate, encounters] of Object.entries(gateMap)) {
+          for (const pkmn of encounters) {
+            list.push(...addIf(pkmn, {gate: gate as Gate, bait: bait as ItemId, item: [ball as ItemId]}, p))
+          }
         }
       }
     }

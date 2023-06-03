@@ -70,12 +70,18 @@
         <sprite-item *ngFor="let item of balls" item="{{item}}" (click)="select(item)"></sprite-item>
       </div>
 
-      <div *ngIf="charms.campinggear">
+      <div *ngIf="charms.campinggear && selected">
         <small><mat-icon>science</mat-icon>Optionally select a bait</small>
         <button mat-icon-button (click)="selectBait(undefined)">
           <mat-icon>cancel</mat-icon>
         </button>
         <sprite-item class="vam" *ngFor="let item of bait" item="{{item}}" (click)="selectBait(item)"></sprite-item>
+        <div *ngIf="selectedBait">
+          <button mat-button *ngIf="hasGoggles" (click)="checkBinoculars(selected, selectedBait)">
+            <sprite-item item="gogoggles"></sprite-item>
+            Check Binoculars
+          </button>
+        </div>
       </div>
 
       <mat-slide-toggle [(ngModel)]="duplicates">
@@ -461,6 +467,12 @@
     All of the Meltan has been collected from this area. Try traveling to someplace new.
   </p>
   <button mat-button (click)="closeHelp()">Close</button>
+</dialog>
+
+<dialog #dbait>
+  <widget-binoculars #binoculars [available]="binocularsList" class=""></widget-binoculars>
+  <br>
+  <button mat-button (click)="closeHelp()">OK</button>
 </dialog>
 
 <dialog #tutorial>
