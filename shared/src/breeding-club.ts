@@ -7,12 +7,12 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Winner: Tirtouga¹, Tirtouga², Tirtouga², Tirtouga³ (Send: Carracosta², Carracosta³, Carracosta¹, Carracosta²)
+// Winner: Onix¹, Onix², Onix³, Onix⁴  (Send: Steelix², Steelix⁴, Steelix¹, Steelix³)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Tirtouga,
+  P.Onix,
 ]
 
 /**
@@ -20,12 +20,14 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Tirtouga, {var: 1}),
-  Potw(P.Tirtouga, {var: 2}),
-  Potw(P.Tirtouga, {var: 3}),
-  Potw(P.Carracosta, {var: 1}),
-  Potw(P.Carracosta, {var: 2}),
-  Potw(P.Carracosta, {var: 3}),
+  Potw(P.Onix, {var: 1}),
+  Potw(P.Onix, {var: 2}),
+  Potw(P.Onix, {var: 3}),
+  Potw(P.Onix, {var: 4}),
+  Potw(P.Steelix, {var: 1}),
+  Potw(P.Steelix, {var: 2}),
+  Potw(P.Steelix, {var: 3}),
+  Potw(P.Steelix, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -354,4 +356,10 @@ export const history: BadgeId[] = [
   Potw(P.Heatmor, {var: 2}),
   Potw(P.Heatmor, {var: 3}),
   Potw(P.Heatmor, {var: 4}),
+  Potw(P.Tirtouga, {var: 1}),
+  Potw(P.Tirtouga, {var: 2}),
+  Potw(P.Tirtouga, {var: 3}),
+  Potw(P.Carracosta, {var: 1}),
+  Potw(P.Carracosta, {var: 2}),
+  Potw(P.Carracosta, {var: 3}),
 ]
