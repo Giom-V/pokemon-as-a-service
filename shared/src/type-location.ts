@@ -1,159 +1,158 @@
-export const locationArray = ['Unknown',
-  'AE-DXB',
-  'AR-BUE',
-  'AT-VIE',
-  'AU-MEL',
-  'AU-SYD',
-  'BE-BRU',
-  'BE-GBL',
-  'BR-BHZ',
-  'BR-GRU',
-  'BR-PRA',
-  'BR-RIO',
-  'BR-SAO',
-  'CA-CAL',
-  'CA-MON',
-  'CA-OTT',
-  'CA-TOR',
-  'CA-VAN',
-  'CA-WAT',
-  'CA-YEG',
-  'CH-ZRH',
-  'CL-SCL',
-  'CN-GUA',
-  'CN-PEK',
-  'CN-SHA',
-  'CN-SZX',
-  'CO-BOG',
-  'CZ-PRG',
-  'DE-BER',
-  'DE-FRA',
-  'DE-HAM',
-  'DE-MUC',
-  'DK-AAR',
-  'DK-BLL',
-  'DK-CPH',
-  'EG-CAI',
-  'ES-MAD',
-  'ES-MLG',
-  'ES-REMOTE-GEN',
-  'FI-HEL',
-  'FI-LPP',
-  'FR-GNB',
-  'FR-PAR',
-  'FR-RNS',
-  'GH-ACC',
-  'GR-ATH',
-  'HK-HKG',
-  'HR-ZAG',
-  'HU-BUD',
-  'ID-CGK',
-  'IE-DUB',
-  'IL-HFA',
-  'IL-TLV',
-  'IN-BLR',
-  'IN-HYD',
-  'IT-MIL',
-  'IT-ROM',
-  'JP-FUK',
-  'JP-KIX',
-  'JP-NRT',
-  'JP-OSA',
-  'JP-TOK',
-  'KE-NBO',
-  'KR-ICN',
-  'KR-SEO',
-  'LT-VNO',
-  'MX-MEX',
-  'MY-KUL',
-  'NG-LAG',
-  'NL-GRQ',
-  'NO-OSL',
-  'NZ-AKL',
-  'NZ-WLG',
-  'PE-LIM',
-  'PH-CEB',
-  'PH-MNL',
-  'PH-QZT',
-  'PL-KRK',
-  'PL-WAW',
-  'PL-WRO',
-  'PT-LIS',
-  'RO-BUH',
-  'RU-MSK',
-  'SE-STO',
-  'SG-SIN',
-  'SK-BTS',
-  'TH-BKK',
-  'TR-IST',
-  'TW-CHG',
-  'TW-NTC',
-  'TW-TAO',
-  'TW-TNN',
-  'TW-TPE',
-  'TW-ZBC',
-  'UA-KIE',
-  'UK-CBG',
-  'UK-LON',
-  'UK-MAN',
-  'UK-OXF',
-  'US-ARB',
-  'US-AST',
-  'US-ATL',
-  'US-AUS',
-  'US-BEV',
-  'US-BLD',
-  'US-BNA',
-  'US-BOS',
-  'US-BOT',
-  'US-BVE',
-  'US-CAM',
-  'US-CBF',
-  'US-CHAP',
-  'US-CHD',
-  'US-CHI',
-  'US-CKV',
-  'US-CLT',
-  'US-CMH',
-  'US-CMH-NBY',
-  'US-DAL',
-  'US-DEN',
-  'US-DFW',
-  'US-DTW',
-  'US-HEN',
-  'US-IAD',
-  'US-IRV',
-  'US-KCI',
-  'US-KIR',
-  'US-LAX',
-  'US-LNR',
-  'US-MIA',
-  'US-MNK',
-  'US-MSN',
-  'US-MTV',
-  'US-NYC',
-  'US-PCT',
-  'US-PIT',
-  'US-PLV',
-  'US-PRY',
-  'US-PVU',
-  'US-RDU',
-  'US-RES',
-  'US-RMD',
-  'US-SAN',
-  'US-SAT',
-  'US-SBO',
-  'US-SEA',
-  'US-SFO',
-  'US-SLC',
-  'US-SVL',
-  'US-THN',
-  'US-UOS',
-  'US-WCK',
-  'US-WAS',
-  'US-WRJ',
-  'ZA-JNB'
-]
+export const locationArray = ['Unknown']
+locationArray[1] = "AE-DXB"
+locationArray[2] = "AR-BUE"
+locationArray[3] = "AT-VIE"
+locationArray[4] = "AU-MEL"
+locationArray[5] = "AU-SYD"
+locationArray[6] = "BE-BRU"
+locationArray[7] = "BE-GBL"
+locationArray[8] = "BR-BHZ"
+locationArray[9] = "BR-GRU"
+locationArray[10] = "BR-PRA"
+locationArray[11] = "BR-RIO"
+locationArray[12] = "BR-SAO"
+locationArray[13] = "CA-CAL"
+locationArray[14] = "CA-MON"
+locationArray[15] = "CA-OTT"
+locationArray[16] = "CA-TOR"
+locationArray[17] = "CA-VAN"
+locationArray[18] = "CA-WAT"
+locationArray[19] = "CA-YEG"
+locationArray[20] = "CH-ZRH"
+locationArray[21] = "CL-SCL"
+locationArray[22] = "CN-GUA"
+locationArray[23] = "CN-PEK"
+locationArray[24] = "CN-SHA"
+locationArray[25] = "CN-SZX"
+locationArray[26] = "CO-BOG"
+locationArray[27] = "CZ-PRG"
+locationArray[28] = "DE-BER"
+locationArray[29] = "DE-FRA"
+locationArray[30] = "DE-HAM"
+locationArray[31] = "DE-MUC"
+locationArray[32] = "DK-AAR"
+locationArray[33] = "DK-BLL"
+locationArray[34] = "DK-CPH"
+locationArray[35] = "EG-CAI"
+locationArray[36] = "ES-MAD"
+locationArray[37] = "ES-MLG"
+locationArray[38] = "ES-REMOTE-GEN"
+locationArray[39] = "FI-HEL"
+locationArray[40] = "FI-LPP"
+locationArray[41] = "FR-GNB"
+locationArray[42] = "FR-PAR"
+locationArray[43] = "FR-RNS"
+locationArray[44] = "GH-ACC"
+locationArray[45] = "GR-ATH"
+locationArray[46] = "HK-HKG"
+locationArray[47] = "HR-ZAG"
+locationArray[48] = "HU-BUD"
+locationArray[49] = "ID-CGK"
+locationArray[50] = "IE-DUB"
+locationArray[51] = "IL-HFA"
+locationArray[52] = "IL-TLV"
+locationArray[53] = "IN-BLR"
+locationArray[54] = "IN-HYD"
+locationArray[55] = "IT-MIL"
+locationArray[56] = "IT-ROM"
+locationArray[57] = "JP-FUK"
+locationArray[58] = "JP-KIX"
+locationArray[59] = "JP-NRT"
+locationArray[60] = "JP-OSA"
+locationArray[61] = "JP-TOK"
+locationArray[62] = "KE-NBO"
+locationArray[63] = "KR-ICN"
+locationArray[64] = "KR-SEO"
+locationArray[65] = "LT-VNO"
+locationArray[66] = "MX-MEX"
+locationArray[67] = "MY-KUL"
+locationArray[68] = "NG-LAG"
+locationArray[69] = "NL-GRQ"
+locationArray[70] = "NO-OSL"
+locationArray[71] = "NZ-AKL"
+locationArray[72] = "NZ-WLG"
+locationArray[73] = "PE-LIM"
+locationArray[74] = "PH-CEB"
+locationArray[75] = "PH-MNL"
+locationArray[76] = "PH-QZT"
+locationArray[77] = "PL-KRK"
+locationArray[78] = "PL-WAW"
+locationArray[79] = "PL-WRO"
+locationArray[80] = "PT-LIS"
+locationArray[81] = "RO-BUH"
+locationArray[82] = "RU-MSK"
+locationArray[83] = "SE-STO"
+locationArray[84] = "SG-SIN"
+locationArray[85] = "SK-BTS"
+locationArray[86] = "TH-BKK"
+locationArray[87] = "TR-IST"
+locationArray[88] = "TW-CHG"
+locationArray[89] = "TW-NTC"
+locationArray[90] = "TW-TAO"
+locationArray[91] = "TW-TNN"
+locationArray[92] = "TW-TPE"
+locationArray[93] = "TW-ZBC"
+locationArray[94] = "UA-KIE"
+locationArray[95] = "UK-CBG"
+locationArray[96] = "UK-LON"
+locationArray[97] = "UK-MAN"
+locationArray[98] = "UK-OXF"
+locationArray[99] = "US-ARB"
+locationArray[100] = "US-AST"
+locationArray[101] = "US-ATL"
+locationArray[102] = "US-AUS"
+locationArray[103] = "US-BEV"
+locationArray[104] = "US-BLD"
+locationArray[105] = "US-BNA"
+locationArray[106] = "US-BOS"
+locationArray[107] = "US-BOT"
+locationArray[108] = "US-BVE"
+locationArray[109] = "US-CAM"
+locationArray[110] = "US-CBF"
+locationArray[111] = "US-CHAP"
+locationArray[112] = "US-CHD"
+locationArray[113] = "US-CHI"
+locationArray[114] = "US-CKV"
+locationArray[115] = "US-CLT"
+locationArray[116] = "US-CMH"
+locationArray[117] = "US-CMH-NBY"
+locationArray[118] = "US-DAL"
+locationArray[119] = "US-DEN"
+locationArray[120] = "US-DFW"
+locationArray[121] = "US-DTW"
+locationArray[122] = "US-HEN"
+locationArray[123] = "US-IAD"
+locationArray[124] = "US-IRV"
+locationArray[125] = "US-KCI"
+locationArray[126] = "US-KIR"
+locationArray[127] = "US-LAX"
+locationArray[128] = "US-LNR"
+locationArray[129] = "US-MIA"
+locationArray[130] = "US-MNK"
+locationArray[131] = "US-MSN"
+locationArray[132] = "US-MTV"
+locationArray[133] = "US-NYC"
+locationArray[134] = "US-PCT"
+locationArray[135] = "US-PIT"
+locationArray[136] = "US-PLV"
+locationArray[137] = "US-PRY"
+locationArray[138] = "US-PVU"
+locationArray[139] = "US-RDU"
+locationArray[140] = "US-RES"
+locationArray[141] = "US-RMD"
+locationArray[142] = "US-SAN"
+locationArray[143] = "US-SAT"
+locationArray[144] = "US-SBO"
+locationArray[145] = "US-SEA"
+locationArray[146] = "US-SFO"
+locationArray[147] = "US-SLC"
+locationArray[148] = "US-SVL"
+locationArray[149] = "US-THN"
+locationArray[150] = "US-UOS"
+locationArray[151] = "US-WAS"
+locationArray[152] = "US-WRJ"
+locationArray[153] = "ZA-JNB"
+locationArray[156] = "US-WCK"
 locationArray[154] = 'Hatched'
 locationArray[155] = 'Restored'
 // const locationCount =  154

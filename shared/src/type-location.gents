@@ -5,9 +5,10 @@ const sortedLocales = Object.entries(Globe)
   .sort((a, b) => a[1].id - b[1].id)
   .map(([key]) => key)
 
-console.log('export const locationArray = [\'Unknown\',', )
-console.log(sortedLocales.map(item => `  '${item}'`).join(',\n'))
-console.log(']')
+console.log('export const locationArray = [\'Unknown\']')
+sortedLocales.forEach(l => {
+  console.log(`locationArray[${[Globe[l].id]}] = "${l}"`)
+})
 console.log("locationArray[154] = 'Hatched'")
 console.log("locationArray[155] = 'Restored'")
 

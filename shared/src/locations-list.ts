@@ -1778,7 +1778,7 @@ export const Globe = {
     weatherWinter:{Snow:0.025,Cloudy:0.2,Rain:0.15},
   }),
   'US-WCK': assert<Location>({
-    label:"Widow's Creek", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 150,
+    label:"Widow's Creek", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 156,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
     latitude: 34.91, longitude: -85.75,
     fact: "This city's name is partially shared with a spider.",
