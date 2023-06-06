@@ -1777,6 +1777,16 @@ export const Globe = {
     weatherAutumn:{Cloudy:0.1,'Heat Wave':0.05,Rain:0.125,Thunderstorm:0.075},
     weatherWinter:{Snow:0.025,Cloudy:0.2,Rain:0.15},
   }),
+  'US-WCK': assert<Location>({
+    label:"Widow's Creek", region:"North America", terrain:"Forest", flag: '🇺🇸', id: 150,
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
+    latitude: 34.91, longitude: -85.75,
+    fact: "This city's name is partially shared with a spider.",
+    weatherSpring:{Cloudy:0.25,Thunderstorm:0.075,Fog:0.05,Rain:0.125},
+    weatherSummer:{Cloudy:0.25,Thunderstorm:0.15,Fog:0.05,Rain:0.075,'Heat Wave':0.125},
+    weatherAutumn:{Cloudy:0.25,Rain:0.125,Thunderstorm:0.075,Fog:0.05},
+    weatherWinter:{Fog:0.075,Cloudy:0.25,Snow:0.05,Rain:0.175},
+  }),
   'US-WRJ': assert<Location>({
     label:"White River Junction", region:"North America", terrain:"Rural", flag: '🇺🇸', id: 152,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York', vivillon: 'polar',
