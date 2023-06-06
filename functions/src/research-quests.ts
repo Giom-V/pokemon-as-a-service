@@ -93,8 +93,9 @@ export const research_claim = functions.https.onCall(async (data: F.ResearchClai
         'You cannot complete a task you do not have')
     }
     if (researchCurrent[researchId] < research.steps) {
+      console.error('Less than error', researchId, researchCurrent, research)
       throw new functions.https.HttpsError('invalid-argument',
-        'You cannot complete a research task that is not completed')
+        `You cannot complete a research task that is not completed ${researchCurrent[researchId]}/${research.steps}`)
     }
     if (researchLastClaim && (Date.now() - researchLastClaim) < 1000 * 60 * 60 /* 1 Hour */) {
       throw new functions.https.HttpsError('out-of-range',
