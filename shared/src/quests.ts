@@ -38,6 +38,8 @@ export const ADRENALINE = 'ALOLA_SOS'
 export const FORAGEBAG = 'NECTARCOLLECTOR'
 export const ITEMFINDER = 'METALDETECTOR'
 export const MELTANBOX = 'MELTANBOX'
+export const DYNAMAXBAND = 'DYNAMAXING'
+export const CAMPINGGEAR = 'LETSALLMAKECURRY'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -364,7 +366,25 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.Meltan,
   item: 'meltanbox',
   recyclable: true,
-}]
+}, {
+  docId: DYNAMAXBAND,
+  badge: 'potw-item-dynamaxband',
+  title: 'A cloth from the Wishing Star',
+  gate: CATCH_CHARM_SM,
+  hint: ['You find a small rock from space. Will Professor Magnolia use it to create something for you?'],
+  quest: L.DynamaxBand,
+  item: 'dynamaxband',
+  recyclable: true,
+}/*, {
+  docId: CAMPINGGEAR,
+  badge: 'potw-item-campinggear',
+  title: 'Curry at the Pokémon Camp',
+  gate: CATCH_CHARM_SM,
+  hint: ['As you travel, you feel the pangs of hunger. Can you take a break and cook something?'],
+  quest: L.CampingGear,
+  item: 'campinggear',
+  recyclable: true,
+}*/]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,
@@ -1150,8 +1170,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyMagearna1',
   badge: 'potw-801-shiny',
   boss: Potw(P.Magearna, {shiny: true, var: 1}),

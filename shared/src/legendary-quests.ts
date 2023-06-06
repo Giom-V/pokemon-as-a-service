@@ -888,6 +888,32 @@ export const ItemFinder: LegendaryQuest = {
   }]
 }
 
+export const DynamaxBand: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.battleStadiumRecord[1] >= 50 && r.raidRecord[1] >= 50,
+    msg: 'Become a successful Pokémon battler against trainers and in raids.'
+  }, {
+    completed: (r) => r.itemsCrafted >= 15,
+    msg: 'Are you familiar with the curries crafted in the Galar region?'
+  }, {
+    completed: simpleRequirePotwArr([P.Rillaboom, P.Cinderace, P.Inteleon]),
+    msg: 'Are you familiar with the starter Pokémon of the Galar region?'
+  }]
+}
+
+export const CampingGear: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.battleStadiumRecord[1] >= 50 && r.raidRecord[1] >= 50,
+    msg: 'Become a successful Pokémon battler against trainers and in raids.'
+  }, {
+    completed: (r) => r.voyagesCompleted >= 15,
+    msg: 'As you travel on voyages, you may wish to collect more camping gear.'
+  }, {
+    completed: simpleRequirePotwArr([P.Rillaboom, P.Cinderace, P.Inteleon]),
+    msg: 'Are you familiar with the starter Pokémon of the Galar region?'
+  }]
+}
+
 export const Mewtwo: LegendaryQuest = {
   hints: [{
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
