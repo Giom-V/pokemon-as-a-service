@@ -247,7 +247,7 @@ const FurfrouFilter = [
   B2.Potw(P.Furfrou, {form: 'heart'}),
   B2.Potw(P.Furfrou, {form: 'star'}),
   B2.Potw(P.Furfrou, {form: 'diamond'}),
-  B2.Potw(P.Furfrou, {form: 'deputante'}),
+  B2.Potw(P.Furfrou, {form: 'debutante'}),
   B2.Potw(P.Furfrou, {form: 'matron'}),
   B2.Potw(P.Furfrou, {form: 'dandy'}),
   B2.Potw(P.Furfrou, {form: 'lareine'}),
@@ -282,10 +282,10 @@ const FurfrouMap = (form?: PokemonForm) => {
       changeForm: true,
       noop: form === 'diamond',
     },
-    [B2.Potw(P.Furfrou, {form: 'deputante'})]: {
+    [B2.Potw(P.Furfrou, {form: 'debutante'})]: {
       badge: B2.Potw(P.Furfrou, {form}),
       changeForm: true,
-      noop: form === 'deputante',
+      noop: form === 'debutante',
     },
     [B2.Potw(P.Furfrou, {form: 'matron'})]: {
       badge: B2.Potw(P.Furfrou, {form}),
@@ -1589,7 +1589,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   trimdeputante: {
     filter: FurfrouFilter,
-    pokemon: FurfrouMap('deputante'),
+    pokemon: FurfrouMap('debutante'),
     usable: () => true,
     consumes: () => true,
   },

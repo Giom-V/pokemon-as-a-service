@@ -2277,7 +2277,7 @@ export const Diancie: LegendaryQuest = {
     completed: complexRequirePotw(P.Furfrou, {form: 'diamond'}),
     msg: "This one's haircut reminds you of diamonds."
   }, {
-    completed: complexRequirePotw(P.Furfrou, {form: 'deputante'}),
+    completed: complexRequirePotw(P.Furfrou, {form: 'debutante'}),
     msg: "This one's haircut makes it look quite deputable."
   }, {
     completed: requireItem([
