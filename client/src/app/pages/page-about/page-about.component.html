@@ -41,4 +41,24 @@
     a <b>shiny Pokémon of your choice</b>. It will be a <i>var0</i>, and can have
     a custom legal movepool of your choice if it has not been defined already.
   </p>
+  <p>
+    <strong>File a Bug</strong>
+    <br>
+    If you have encountered a bug in the web app, you may still have errors in
+    the developer console.
+    <br>
+    <button mat-button (click)="showErrors()">Pull Client Errors</button>
+  </p>
 </mat-card>
+
+<dialog #errors>
+  <h1 class="centered">Errors</h1>
+  <br>
+  <code>
+    {{report}}
+  </code>
+  <button mat-icon-button (click)="copy()">
+    <mat-icon>content_copy</mat-icon>
+  </button>
+  <button mat-button (click)="close()">Close</button>
+</dialog>

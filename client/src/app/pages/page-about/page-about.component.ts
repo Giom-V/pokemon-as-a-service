@@ -1,5 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, ViewChild, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { LinksService } from 'src/app/links.service';
+import { FeedbackService } from 'src/app/service/feedback-service.service';
 
 @Component({
   selector: 'app-page-about',
@@ -36,7 +38,14 @@ export class PageAboutComponent implements OnInit {
     label: '#'
   }
 
-  constructor(private links: LinksService) { }
+  @ViewChild('errors') dErrors: ElementRef
+  report = ''
+
+  constructor(
+    private links: LinksService,
+    private feedback: FeedbackService,
+    private snackbar: MatSnackBar,
+  ) { }
 
   async ngOnInit() {
     await this.links.init()
@@ -44,5 +53,20 @@ export class PageAboutComponent implements OnInit {
     this.guide = this.links.guide!
     this.contact = this.links.contact!
     this.bugs = this.links.bugs!
+  }
+
+  showErrors() {
+    this.report = this.feedback.generateReport()
+    this.dErrors.nativeElement.showModal()
+  }
+
+  copy() {
+    navigator.clipboard.writeText(this.report)
+    this.close()
+    this.snackbar.open('Copied!', '', {duration: 3000})
+  }
+
+  close() {
+    this.dErrors.nativeElement.close()
   }
 }

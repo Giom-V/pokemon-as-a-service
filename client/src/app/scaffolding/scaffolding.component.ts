@@ -34,6 +34,7 @@ import spacetime, { Spacetime } from 'spacetime';
 import { LocationService } from '../service/location.service';
 import { MoveTypeMap, SupportMoves } from '../../../../shared/src/type-move-meta';
 import randomItem from '../../../../shared/src/random-item';
+import { FeedbackService } from '../service/feedback-service.service';
 
 interface Gate {
   kanto: boolean
@@ -100,6 +101,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     private achievements: AchievementsService,
     private locations: LocationService,
     engagement: EngagementService,
+    private feedback: FeedbackService,
   ) {
     this.engagement = engagement
   }
@@ -168,6 +170,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       this.drawerMode = 'over'
     }
     window.navigator.serviceWorker.register('/assets/cel.js')
+    this.feedback.bind(window)
   }
 
   ngOnDestroy() {
