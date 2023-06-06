@@ -45,10 +45,11 @@ const LEVEL = {
   L5: 120,
   L6: 150,
   L7: 180,
+  L8: 210,
 }
 
 // Quests only go up to this level
-export const LEVEL_MAX = 7
+export const LEVEL_MAX = 8
 
 const PRIZES_SIMPLE: ItemId[] = [
   'premierball'
@@ -879,6 +880,23 @@ export const QUEST_ZCRYSTALS_MEMORIES: Record<string, ResearchQuest> = {
   ZNECROZMA: specialZCrystalQuest([P.Cosmog], 'zultranecrozium', 14),
 }
 
+export const QUEST_GALAR: Record<string, ResearchQuest> = {
+  DYNAMAX_CANDY: {
+    title: `Catch 8 Galar Pokémon`,
+    steps: 8,
+    icon: Sprite.item('dynamaxcandy'),
+    prize: ['dynamaxcandy'],
+    level: LEVEL.L8,
+    active: true,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const db = Pkmn.get(capturedPokemon)!
+      return db.tiers?.includes('GigantaCup') || false
+    }
+  } 
+}
+
 /**
  * Quests related to Hisui or PLA
  * @see https://serebii.net/legendsarceus/requests.shtml
@@ -1319,4 +1337,5 @@ export const ACTIVE_RESEARCH = {
   ...QUEST_HISUI,
   ...QUEST_TRAVEL,
   ...QUEST_ZCRYSTALS_MEMORIES,
+  ...QUEST_GALAR,
 }

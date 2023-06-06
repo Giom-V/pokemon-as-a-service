@@ -149,10 +149,11 @@ export const locationArray = ['Unknown',
   'US-SVL',
   'US-THN',
   'US-UOS',
+  'US-WCK',
   'US-WAS',
   'US-WRJ',
   'ZA-JNB'
 ]
 locationArray[154] = 'Hatched'
 locationArray[155] = 'Restored'
-// const locationCount =  153
+// const locationCount =  154

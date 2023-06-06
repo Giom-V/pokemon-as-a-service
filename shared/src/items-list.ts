@@ -1111,7 +1111,7 @@ const ITEMS_OTHER = {
     buy: 0, sell: 5, functional: true,
   },
   trimdeputante: {
-    label: 'Deputante Grooming Kit', category: 'items',
+    label: 'Debutante Grooming Kit', category: 'items',
     description: 'A small kit including scissors, hair dye, and a beauty manual.',
     buy: 0, sell: 5, functional: true,
   },
@@ -3453,7 +3453,7 @@ const ITEMS_MATERIALS = {
   tmm_starly: PokemonMaterial('Starly', 'Feather'),
   tmm_buizel: PokemonMaterial('Buizel', 'Fur'),
   tmm_shellos: PokemonMaterial('Shellos', 'Mucus'),
-  tmm_pachirisu: PokemonMaterial('Buizel', 'Fur'),
+  tmm_pachirisu: PokemonMaterial('Pachirisu', 'Fur'),
   tmm_happiny: PokemonMaterial('Happiny', 'Dust'),
   tmm_bonsly: PokemonMaterial('Bonsly', 'Tears'),
   tmm_bronzor: PokemonMaterial('Bronzor', 'Fragment'),
