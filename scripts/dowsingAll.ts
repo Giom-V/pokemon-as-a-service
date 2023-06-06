@@ -13,20 +13,22 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '5cIsTSUUSekzQXxvYy95', // potw-encounter-egg          undefined
-  '7UllSz3YHA0RMWvC3obw', // potw-item-pinkapricorn          loveball
-  '9HAKobmltKQi0SvxjKb1', // potw-encounter-headbutt          potw-190
-  'F15spaoHey8QJ5T7PSc5', // potw-encounter-honey          potw-415-male
-  'IZtLbTNSHw1Q6QFNsFHR', // potw-location-cave          potw-302
-  'KHFazqLMWBQNoFos0qNB', // potw-npc-steven          potw-061
-  'RRmSgFPhLkHX6MWcMuho', // potw-npc-radio          undefined
-  'SMz6cnRdNXcL0zQQJsdQ', // potw-encounter-rocksmash          potw-557
-  'YlsdQvryX1j9nLrPxcat', // potw-item-pokeball          pokeball
-  'l7Z3NgWYihsahEwjeLyg', // potw-encounter-surfing          potw-226
-  's58mcwcowd6q5ReAbd4j', // potw-npc-haircutbros          undefined
-  'vGuC45Vxg75dY2WSkMSm', // potw-encounter-grass          potw-167
-  'vTWLU4qQftvoOkbHOCgT', // potw-encounter-fishing          potw-456
-  'zNYz0Fq3QtN9k89fJLN1', // potw-npc-steven          thunderstone
+  '0KtfomUQlzXbA5DwSL3w', // potw-encounter-fishing          potw-550-red_stripe
+  '8oRdpUhDD1mpvh57qUEU', // potw-encounter-grass          potw-170
+  'DeiATXigEWevEJ9ZOncx', // potw-item-blueapricorn          lureball
+  'F9mlilN1IaioDFHZUc7X', // potw-encounter-rocksmash          potw-688
+  'MtNVLqCZnvn5jLJ0bejv', // potw-npc-radio          undefined
+  'TlMsXeTmckzkhYIA818N', // potw-item-pokeball          pokeball
+  'UUXr80crr7FpIDr4m4vC', // potw-encounter-headbutt          potw-204
+  'byj786HM2Abse8UC65Fr', // potw-location-cave          potw-303
+  'dRSGioFpVfw80Ec2srml', // potw-encounter-egg          undefined
+  'dlTcyz9JL2Uk8Exs2VPm', // potw-npc-haircutbros          undefined
+  'moNxe55Qz892ORWQX5fY', // potw-encounter-honey          potw-420
+  'tTRVJXQ9ZIcH3ggMb4jf', // potw-encounter-surfing          potw-339
+  'tcLx8ArPzdAoXqR2PYxJ', // potw-npc-steven          sunstone
+  'unown-potw-249', // undefined          undefined
+  'unown-potw-250', // undefined          undefined
+  'wNeutLQ4Kh3kye5gj7V4', // potw-npc-steven          potw-079
 ];
 
 const APRICORN_BLACK = {
@@ -441,10 +443,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 250
+const seed = 251
 
 const active = [
-  DOWSE_GRASS('potw-170'), // One if by sea
+  DOWSE_GRASS('potw-177'), // Clairvoyant
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
@@ -458,27 +460,6 @@ const active = [
   DOWSE_HAIRCUTBROS(),
   DOWSE_RADIO(),
   DOWSE_STEVEN(seed),
-  {
-    id: '9209513792298287105',
-    badge: 'potw-encounter-egg1',
-    description: 'This egg was found! We have no idea where it came from.',
-    sprite: Sprite.egg('potw-001'), // any
-    egg: 'potw-810',
-  },
-  {
-    id: '2075811982543421441',
-    badge: 'potw-encounter-egg2',
-    description: 'This egg was found! We have no idea where it came from.',
-    sprite: Sprite.egg('potw-001'), // any
-    egg: 'potw-813',
-  },
-  {
-    id: '6462318019602284545',
-    badge: 'potw-encounter-egg3',
-    description: 'This egg was found! We have no idea where it came from.',
-    sprite: Sprite.egg('potw-001'), // any
-    egg: 'potw-816',
-  },
   // DOWSE_WEIRDTREE(),
   // DOWSE_NOTHING(),
   // FOSSIL_AMBER(),

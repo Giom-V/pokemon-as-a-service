@@ -59,7 +59,7 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
   @ViewChild('droppings') droppings: ElementRef<HTMLImageElement>
-  appVersion: string = 'v2.7.24'
+  appVersion: string = 'v2.8.0'
   needLogin: boolean = false
   selectedTip: string = '...'
   isLoaded = false
@@ -88,8 +88,8 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
     setInterval(() => {
       if (!this.isLoaded) {
         const fall = this.renderer.createElement('img')
-        fall.src = item('mysticwater')
-        fall.classList.add('ice')
+        fall.src = item('sweetapple')
+        fall.classList.add('dragon')
         fall.classList.add('small')
         fall.style.left = `${window.innerWidth * Math.random() - 120}px`
         this.renderer.appendChild(this.droppings.nativeElement, fall)

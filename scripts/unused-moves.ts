@@ -208,6 +208,7 @@ const filterFn = {
   'var5': (move: Move) => var5.includes(move.name as MoveId),
   'var6': (move: Move) => var6.includes(move.name as MoveId),
   'var7': (move: Move) => var7.includes(move.name as MoveId),
+  'any': () => true,
 }
 
 // node unused-moves.js 123 10 spread

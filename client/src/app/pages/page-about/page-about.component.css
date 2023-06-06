@@ -4,4 +4,5 @@ code {
   display: block;
   white-space: break-spaces;
   margin-bottom: 16px;
+  overflow-y: auto;
 }
