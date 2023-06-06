@@ -174,7 +174,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
       setTimeout(async () => {
         this.evo.to = this.selection
         this.evo.finishEvolution()
-        try { 
+        try {
           if (this.mode === Mode.Tutor3) {
             await this.firebase.exec<F.MoveTutor.Req, F.MoveTutor.Res>('move_tutor', { species: this.selection, tutorId: 3 })
             this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
@@ -182,8 +182,8 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
             await this.firebase.exec<F.UseTmTr.Req, F.UseTmTr.Res>('use_tmtr', { species: this.selection, item: this.tm })
             this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
           } else if (this.mode === Mode.Mint) {
-            await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_tmtr', { target: this.selection, item: this.mint })
-            this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
+            await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_item', { target: this.selection, item: this.mint })
+            this.snackbar.open(`${this.selectionLabel} consumed the mint!`, '', {duration: 3000})
           }
           this.firebase.refreshUser()
         } catch (e: any) {
