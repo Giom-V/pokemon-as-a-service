@@ -215,6 +215,9 @@ interface PokedexSet {
   kalos: Set<number>
   alola: Set<number>
   lost: Set<number>
+  galar: Set<number>
+  hisui: Set<number>
+  paldea: Set<number>
 }
 
 export function toRequirements(user: Users.Doc, location: Location): Requirements {
@@ -275,7 +278,10 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
     unova: new Set(),
     kalos: new Set(),
     alola: new Set(),
-    lost: new Set(),
+    lost: new Set(), // Meltan region
+    galar: new Set(),
+    hisui: new Set(),
+    paldea: new Set(),
   }
 
   const userRef = db.collection('users').doc(userId)
@@ -374,6 +380,9 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   const kalos = Array.from(pokemonSet.kalos)
   const alola = Array.from(pokemonSet.alola)
   const lost = Array.from(pokemonSet.lost)
+  const galar = Array.from(pokemonSet.galar)
+  const hisui = Array.from(pokemonSet.hisui)
+  const paldea = Array.from(pokemonSet.paldea)
 
   const pokedex = {
     kanto: kanto.length,
@@ -383,7 +392,10 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
     unova: unova.length,
     kalos: kalos.length,
     alola: alola.length,
-    lost: lost.length
+    lost: lost.length,
+    galar: galar.length,
+    hisui: hisui.length,
+    paldea: paldea.length,
   }
 
   // Update user stats
@@ -472,7 +484,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   const alDocs = await A.adventureLogNumber(userId, 'pokedex')
 
   return {
-    kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost,
+    kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost, galar, hisui, paldea,
     charmsAdded,
     charmsRemoved,
     // debug values
