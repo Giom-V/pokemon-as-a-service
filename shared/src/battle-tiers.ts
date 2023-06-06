@@ -382,6 +382,39 @@ const GalarCupPrizeList: PrizeList = [{
     ...Prizes.TYPE_SWSH_ITEMS],
 }]
 
+const GalarDlcCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: 6,
+  items: ['greatball', ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: 24,
+  items: ['ultraball', ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE, ...Prizes.GALAR_INGREDIENTS],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.GALAR_INGREDIENTS, ...Prizes.TMS_SWSH],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.GALAR_INGREDIENTS,
+    ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.GALAR_INGREDIENTS,
+    ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH,
+  ],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.GALAR_INGREDIENTS,
+    ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH,
+    ...Prizes.TYPE_SWSH_ITEMS,
+    'armorite', 'dynite', 'dynamaxcandy', 'galaricatwig', ...Prizes.MINTS,
+  ],
+}]
+
 const ArceusCupPrizeList: PrizeList = [{
   wins: -1,
   items: ['pokeball', 'stardust'],
@@ -581,26 +614,26 @@ const UltraCup: BattleTier = {
 
 const GalarCup: BattleTier = {
   label: 'Galarian Cup',
-  icon: 'battle-ultra.svg', // FIXME
+  icon: 'battle-galar.svg', // FIXME
   rules: {
     fieldSize: 2,
     partySize: 4,
     mega: false, zmoves: false, dynamax: true,
     maxWins: 0,
   },
-  prizes: UltraCupPrizeList, // FIXME
+  prizes: GalarCupPrizeList,
 }
 
 const GalarDlcCup: BattleTier = {
   label: 'Crown Cup',
-  icon: 'battle-ultra.svg', // FIXME
+  icon: 'battle-galardlc.svg', // FIXME
   rules: {
     fieldSize: 2,
     partySize: 4,
     mega: false, zmoves: false, dynamax: true,
     maxWins: 0,
   },
-  prizes: UltraCupPrizeList, // FIXME
+  prizes: GalarDlcCupPrizeList,
 }
 
 const ArceusCup: BattleTier = {
@@ -656,6 +689,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Alolan Cup': AlolanCup,
   'Ultra Cup': UltraCup,
   'GigantaCup': GalarCup,
+  // 'Crown Cup': GalarDlcCup,
   'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,
