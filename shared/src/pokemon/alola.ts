@@ -997,7 +997,8 @@ export const alolaBuilder = {
       'Double Team', 
     ],
     novelMoves: [[],
-      ['Silver Wind', 'Energy Ball', 'Aromatherapy']
+      ['Silver Wind', 'Energy Ball', 'Aromatherapy'],
+      ['Magical Leaf', 'Powder'],
     ],
   }),
   'potw-743': ensurePkmnBuilder({
@@ -1017,7 +1018,8 @@ export const alolaBuilder = {
       'Roost', 'Speed Swap', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Pollen Puff_Damage', 'Energy Ball', 'Quiver Dance']
+      ['Pollen Puff_Damage', 'Energy Ball', 'Quiver Dance'],
+      ['Magical Leaf', 'Powder'],
     ],
   }),
   'potw-744': ensurePkmnBuilder({
@@ -1084,7 +1086,7 @@ export const alolaBuilder = {
     species: 'Lycanroc', type1: 'Rock', 
     tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 25,
     eggBase: 'potw-744', eggGroup: ['Field'], eggCycles: 15,
-    pokedex: `Its quick movements confuse its enemies. Well equipped with claws and fangs, it also uses the sharp rocks in its mane as weapons.`,
+    pokedex: `The more intimidating the opponent it faces, the more this Pokémon’s blood boils. It will attack with no regard for its own safety.`,
     hp: 75, attack: 115, defense: 75, spAttack: 55, spDefense: 75, speed: 82,
     move: ['Accelerock'],
     moveTMs: [
@@ -1104,7 +1106,7 @@ export const alolaBuilder = {
     species: 'Lycanroc', type1: 'Rock', 
     tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Crown Cup' */], shiny: 'SYNCABLE', release: 'greatball', weight: 25,
     eggBase: 'potw-744', eggGroup: ['Field'], eggCycles: 15,
-    pokedex: `Its quick movements confuse its enemies. Well equipped with claws and fangs, it also uses the sharp rocks in its mane as weapons.`,
+    pokedex: `Bathed in the setting sun of evening, Lycanroc has undergone a special kind of evolution. An intense fighting spirit underlies its calmness.`,
     hp: 75, attack: 117, defense: 65, spAttack: 55, spDefense: 65, speed: 110,
     move: ['Accelerock'],
     moveTMs: [
@@ -1138,13 +1140,14 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Double-Edge', 'Aqua Ring'],
+      ['Brine', 'Mud Shot', 'Tearful Look'],
     ],
   }),
   'potw-746-school': ensurePkmnBuilder({
     species: 'Wishiwashi', type1: 'Water', 
     tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'SYNCABLE', weight: 78.6,
     eggBase: 'potw-746', eggGroup: ['Water 2'], eggCycles: 15,
-    pokedex: `When it's in trouble, its eyes moisten and begin to shine. The shining light attracts its comrades, and they stand together against their enemies.`,
+    pokedex: `Weak Wishiwashi school together to concentrate their power. Their united force makes them the demon of the sea, feared near and far.`,
     hp: 45, attack: 140, defense: 130, spAttack: 140, spDefense: 135, speed: 30,
     move: ['Aqua Tail'],
     moveTMs: [
@@ -1157,6 +1160,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Double-Edge', 'Beat Up', 'Aqua Ring'],
+      ['Scald', 'Mud Shot', 'Iron Tail', 'Growl'],
     ],
   }),
   'potw-747': ensurePkmnBuilder({
@@ -1214,6 +1218,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Double Kick', 'Rototiller'],
+      ['Sand Tomb', 'Lash Out', 'Roar'],
     ],
   }),
   'potw-750': ensurePkmnBuilder({
@@ -1232,6 +1237,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Superpower', 'Iron Defense'],
+      ['Lash Out', 'Roar'],
     ],
   }),
   'potw-751': ensurePkmnBuilder({
@@ -1251,6 +1257,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Bite', 'Water Sport'],
+      ['Bug Bite', 'Poison Jab', 'Spider Web'],
     ],
   }),
   'potw-752': ensurePkmnBuilder({
@@ -1271,6 +1278,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Leech Life', 'Crunch', 'Soak'],
+      ['X-Scissor', 'Poison Jab', 'Spider Web'],
     ],
   }),
   'potw-753': ensurePkmnBuilder({
@@ -1428,7 +1436,8 @@ export const alolaBuilder = {
       'Taunt', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Brutal Swing', 'Baby-Doll Eyes']
+      ['Brutal Swing', 'Baby-Doll Eyes'],
+      ['Mega Punch', 'Stomping Tantrum', 'Leer'],
     ],
   }),
   'potw-760': ensurePkmnBuilder({
@@ -1449,6 +1458,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Bind', 'Brutal Swing', 'Baby-Doll Eyes'],
+      ['Mega Punch', 'High Horsepower', 'Leer'],
     ],
   }),
   'potw-761': ensurePkmnBuilder({
@@ -1467,7 +1477,8 @@ export const alolaBuilder = {
       'Double Team', 
     ],
     novelMoves: [[],
-      ['Endeavor', 'Sweet Scent']
+      ['Endeavor', 'Sweet Scent'],
+      ['Rapid Spin', 'Aromatic Mist'],
     ],
   }),
   'potw-762': ensurePkmnBuilder({
@@ -1488,6 +1499,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Double Slap', 'Sweet Scent'],
+      ['Low Kick', 'Aromatic Mist'],
     ],
   }),
   'potw-763': ensurePkmnBuilder({
@@ -1507,6 +1519,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['High Jump Kick', 'Teeter Dance'],
+      ['Mega Kick', 'Play Rough', 'Aromatic Mist'],
     ],
   }),
   'potw-764': ensurePkmnBuilder({
@@ -1664,6 +1677,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Counter', 'Purify'], 
       ['Mirror Coat', 'Toxic'],
+      ['Memento'],
     ],
   }),
   'potw-772': ensurePkmnBuilder({

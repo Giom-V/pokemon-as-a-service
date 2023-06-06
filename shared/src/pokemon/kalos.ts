@@ -265,6 +265,7 @@ export const kalosBuilder = {
       ['Dig', 'Odor Sleuth'],
       ['Fire Punch', 'Rototiller'],
       ['Gunk Shot', 'Spikes'],
+      ['Bulldoze', 'Brutal Swing', 'Recycle'],
     ],
   }),
   'potw-660': ensurePkmnBuilder({
@@ -289,6 +290,7 @@ export const kalosBuilder = {
       ['Facade', 'Hammer Arm', 'Odor Sleuth'],
       ['Fire Punch', 'Rototiller'],
       ['Gunk Shot', 'Spikes'],
+      ['Earthquake', 'Brutal Swing', 'Recycle'],
     ],
   }),
   'potw-661': ensurePkmnBuilder({
@@ -885,6 +887,7 @@ export const kalosBuilder = {
       ['Energy Ball', 'Cotton Guard'],
       ['Hidden Power_Electric', 'Cotton Spore'],
       ['Play Rough', 'Hidden Power_Fighting', 'Sticky Web'],
+      ['Surf', 'Aromatherapy'],
     ],
   }),
   'potw-685': ensurePkmnBuilder({
@@ -907,6 +910,7 @@ export const kalosBuilder = {
       ['Energy Ball', 'Cotton Guard'],
       ['Thunder', 'Cotton Spore'],
       ['Play Rough', 'Drain Punch', 'Belly Drum'],
+      ['Surf', 'Aromatherapy'],
     ],
   }),
   'potw-686': ensurePkmnBuilder({
@@ -1294,6 +1298,7 @@ export const kalosBuilder = {
       ['Acrobatics', 'X-Scissor', 'Swords Dance'],
       ['Brave Bird', 'Poison Jab', 'Feather Dance'],
       ['Throat Chop', 'Tailwind'],
+      ['Rock Slide', 'Roost'],
     ],
   }),
   'potw-702': ensurePkmnBuilder({
@@ -1501,6 +1506,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-710-small': ensurePkmnBuilder({
@@ -1522,6 +1528,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-710-average': ensurePkmnBuilder({
@@ -1543,6 +1550,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-710-large': ensurePkmnBuilder({
@@ -1564,6 +1572,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-710-super': ensurePkmnBuilder({
@@ -1585,6 +1594,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-711': ensurePkmnBuilder({
@@ -1606,6 +1616,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-711-small': ensurePkmnBuilder({
@@ -1626,6 +1637,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-711-average': ensurePkmnBuilder({
@@ -1646,6 +1658,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-711-large': ensurePkmnBuilder({
@@ -1666,6 +1679,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-711-super': ensurePkmnBuilder({
@@ -1686,6 +1700,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
+      ['Gunk Shot', 'Pain Split'],
     ],
   }),
   'potw-712': ensurePkmnBuilder({
