@@ -568,6 +568,10 @@ export const raid_select = functions.https.onCall(async (data, context) => {
           }
 
           t.update<Users.Doc>(userRef, {items: user.items, raidActive})
+          if (Object.keys(raid.players!).length === 5 && raid.rating === 11) {
+            throw new functions.https.HttpsError('failed-precondition',
+              'Check for voyage raid failed. There are 5 players for this raid.')
+          }
           t.update<DbRaid>(raidRef, {
             'players': raid.players,
             playerList: Object.keys(raid.players!),

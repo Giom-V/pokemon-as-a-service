@@ -7433,7 +7433,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 1,
     power: 1,
-    type: 'Rock',
+    type: 'Normal',
     flavor: 'The user gathers its friends to launch a combo attack.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({move}) => HIT_MANY(move, 0.4, 1, 10),

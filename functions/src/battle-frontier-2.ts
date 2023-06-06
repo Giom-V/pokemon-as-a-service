@@ -223,7 +223,7 @@ export function attack(params: AttackParams): Log {
   if (move.aoe === 'Random Opponent') {
     targetList[0] = randomItem(params.targets.filter(t => !t.fainted && getCondition(t, 'OnField')))
   } else if (move.aoe === 'All Opponents') {
-    targetList = params.targets
+    targetList = params.targets.filter(t => !t.fainted && getCondition(t, 'OnField'))
   } else if (move.aoe === 'Nearby Opponents') {
     const indexOfOpponent = params.targets.indexOf(target)
     if (indexOfOpponent <= -1) {
