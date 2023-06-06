@@ -457,7 +457,9 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
             if (!hiddenItemsFound.includes(hiddenItemId)) {
               hiddenItemsFound.push(hiddenItemId)
               const awardedUnown = Potw(P.Unown, {form: form as PokemonForm})
-              addPokemon(user, B3.Badge.fromLegacy(awardedUnown))
+              const awardedUnownBadge = B3.Badge.create(awardedUnown)
+              awardedUnownBadge.personality.pokeball = 'cherishball'
+              addPokemon(user, awardedUnownBadge)
               console.info(`Update ${userDoc.id}`)
               // These accounts are crashing the cron.
               // They are seeing Firebase index issues.
