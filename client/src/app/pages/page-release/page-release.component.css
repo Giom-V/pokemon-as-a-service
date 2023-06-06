@@ -23,6 +23,10 @@ dialog {
   max-width: 40em;
 }
 
+dialog sprite-item {
+  vertical-align: middle;
+}
+
 sprite-item.animate {
   animation: rotation 0.5s infinite linear;
 }

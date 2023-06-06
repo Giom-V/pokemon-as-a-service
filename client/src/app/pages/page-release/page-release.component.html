@@ -30,8 +30,16 @@
     <p>
       {{releaseText}}
     </p>
-    <button mat-button (click)="close()">Cancel</button>
-    <button mat-button (click)="release()">Confirm Release</button>
+    <span *ngIf="releaseShiny">including {{releaseShiny}} shinies</span>
+    <span *ngIf="releaseShinyVar">including {{releaseShinyVar}} shiny variants</span>
+    <span *ngIf="releaseEvent">including {{releaseEvent}} event Pokémon</span>
+    <br>
+    <mat-slide-toggle [(ngModel)]="confirmSwitch" *ngIf="releaseShiny || releaseShinyVar || releaseEvent">
+      I understand
+    </mat-slide-toggle>
+    <br>
+    <button mat-button secondary (click)="close()">Cancel</button>
+    <button mat-button [disabled]="!confirmSwitch" (click)="release()">Confirm Release</button>
   </div>
   <div *ngIf="dialogState === 'intermediate'">
     <sprite-item item="pokeball" class="animate"></sprite-item>

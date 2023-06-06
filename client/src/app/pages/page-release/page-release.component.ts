@@ -23,6 +23,8 @@ export class PageReleaseComponent implements AfterViewInit {
   releaseSpecies: number = 0
   releaseShiny: number = 0
   releaseShinyVar: number = 0
+  releaseEvent: number = 0
+  confirmSwitch = true
   res: {
     pokeball: number
     greatball: number
@@ -58,13 +60,21 @@ export class PageReleaseComponent implements AfterViewInit {
       this.releaseSpecies = this.selection.length
       this.releaseShiny = 0
       this.releaseShinyVar = 0
+      this.releaseEvent = 0
+      this.confirmSwitch = true
+
       this.selection.forEach(selection => {
         const badge = new Badge(selection)
         if (badge.personality.shiny) {
           this.releaseShiny++
+          this.confirmSwitch = false
           if (badge.personality.variant) {
             this.releaseShinyVar++
           }
+        }
+        if (badge.personality.pokeball === 'cherishball') {
+          this.confirmSwitch = false
+          this.releaseEvent++
         }
       })
     })
