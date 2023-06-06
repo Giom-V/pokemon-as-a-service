@@ -25,3 +25,15 @@ img.unfound {
 img.gated {
   display: none;
 }
+
+div.verified {
+  text-align: center;
+}
+
+small.unknown {
+  opacity: 0.7;
+}
+
+h1 img {
+  vertical-align: middle;
+}

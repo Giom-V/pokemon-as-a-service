@@ -17,6 +17,9 @@ interface SubMedal {
 interface SubLQuest {
   completedHints: string[]
   uncompletedHint?: string
+  remainingHints: any[]
+  /** Percent complete, 0-100. */
+  pct: number
   completed: boolean
 }
 
@@ -138,9 +141,14 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
       this.subquest = {
         completed: true,
         completedHints: [],
+        remainingHints: [],
+        pct: 0,
       }
       this.quest!.quest.hints.forEach(hint => {
-        if (!this.subquest?.completed) return
+        if (!this.subquest?.completed) {
+          // Push empty object
+          this.subquest.remainingHints.push('')
+        }
         if (hint.completed(questArgs)) {
           this.subquest?.completedHints.push(hint.msg)
         } else {
@@ -148,6 +156,7 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
           this.subquest.uncompletedHint = hint.msg
         }
       })
+      this.subquest.pct = Math.round(100 * this.subquest.completedHints.length / this.quest!.quest.hints.length)
     }
     if ('boss' in this.quest!) {
       if (this.quest.docId !== 'available') {
