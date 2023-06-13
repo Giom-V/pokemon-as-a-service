@@ -78,7 +78,7 @@ export async function getLocation(locId = 'US-MTV'): Promise<Location> {
     const locationDoc = await db.collection('locations').doc(locId).get()
     const location = locationDoc.data() as Location
     locationCache.forecasts[locId] = {
-      forecast: location.forecast!,
+      forecast: location.forecast ?? 'Sunny',
       feebas: location.feebas,
       registeel: location.registeel,
       regirock: location.regirock,
@@ -91,7 +91,7 @@ export async function getLocation(locId = 'US-MTV'): Promise<Location> {
   const forecasts = forecastsDoc.data() as Record<string, Record<"forecast", WeatherType>>
   for (const [lid, value] of Object.entries(forecasts)) {
     locationCache.forecasts[lid] = {
-      forecast: value.forecast,
+      forecast: value.forecast ?? 'Sunny',
       readDoc: false,
     }
   }
@@ -99,7 +99,7 @@ export async function getLocation(locId = 'US-MTV'): Promise<Location> {
   const locationDoc = await db.collection('locations').doc(locId).get()
   const location = locationDoc.data() as Location
   locationCache.forecasts[locId] = {
-    forecast: location.forecast!,
+    forecast: location.forecast ?? 'Sunny',
     feebas: location.feebas,
     registeel: location.registeel,
     regirock: location.regirock,
@@ -180,18 +180,31 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const unownForm = randomItem(get('potw-201')!.syncableForms!)
   console.log(`You will find Unown ${unownForm} in ${unownLocation}`)
 
-  locationMap[feebasLocation].feebas = true
-  locationMap[registeelLocation].registeel = true
+  if (feebasLocation) {
+    locationMap[feebasLocation].feebas = true
+  }
+  if (registeelLocation) {
+    locationMap[registeelLocation].registeel = true
+  }
   if (regirockLocation) {
     locationMap[regirockLocation].regirock = true
   }
-  locationMap[regiceLocation].regice = true
+  if (regiceLocation) {
+    locationMap[regiceLocation].regice = true
+  }
   locationMap[unownLocation].unown = unownForm
 
   for (const [locId, locData] of Object.entries(locationMap)) {
+    console.log('Location Map:', locId)
     // Apply additional logic for niche events
     // Update document
-    const {forecast} = locData as {forecast: WeatherType}
+    const forecast = (() => {
+      if ('forecast' in (locData as any)) {
+        return (locData as any).forecast
+      }
+      // New locations may not have a pre-determined forecast
+      return 'Sunny'
+    })()
 
     locationCache.forecasts[locId].forecast = forecast
     locationCache.forecasts[locId].feebas = locId === feebasLocation,
@@ -203,19 +216,49 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     locationCache.forecasts[locId].readDoc = true
 
     locationDocPromises.push(
-      db.collection('locations').doc(locId).update({
-        forecast,
-        feebas: locId === feebasLocation,
-        registeel: locId === registeelLocation,
-        regirock: locId === regirockLocation,
-        regice: locId === regiceLocation,
-        unown: locId === unownLocation ? unownForm : null,
+      // eslint-disable-next-line no-async-promise-executor
+      new Promise(async (res, rej) => {
+        const ref = db.collection('locations').doc(locId)
+        console.log(`Try to get doc locations/${locId}`, forecast)
+        const document = await ref.get()
+        if (document.exists) {
+          console.log(`Update doc locations/${locId}`)
+          await ref.update({
+            forecast,
+            feebas: locId === feebasLocation,
+            registeel: locId === registeelLocation,
+            regirock: locId === regirockLocation,
+            regice: locId === regiceLocation,
+            unown: locId === unownLocation ? unownForm : null,
+          })
+          res(locId)
+        } else {
+          console.log(`Set doc locations/${locId}`)
+          await ref.set({
+            forecast,
+            feebas: locId === feebasLocation,
+            registeel: locId === registeelLocation,
+            regirock: locId === regirockLocation,
+            regice: locId === regiceLocation,
+            unown: locId === unownLocation ? unownForm : null,
+          })
+          res(locId)
+        }
       })
     )
   }
-  await Promise.all(locationDocPromises)
+  try {
+    await Promise.all(locationDocPromises)
+  } catch (e) {
+    console.error('Cannot update all of the locations', e)
+    throw new functions.https.HttpsError('cancelled', e)
+  }
   // Update forecast in a single doc for cache purposes
   await db.collection('locations').doc('_forecasts').set(locationMap)
+  // Report to admin console
+  await db.collection('admin').doc('cron').update({
+    locationCron: Date.now()
+  })
   locationCache.lastDay = lastDayTimestamp() // Complete
 })
 
