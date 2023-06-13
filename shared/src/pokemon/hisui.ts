@@ -360,7 +360,7 @@ export const hisuiBuilder = {
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
     weight: 95.1,
     eggBase: 'potw-234', eggGroup: [], eggCycles: -1,
-    pokedex: `The black orbs shine with an uncanny light when the Pok&eacute;mon is erecting invisible barriers. The fur shed from its beard retains heat well and is a highly useful material for winter clothing.`,
+    pokedex: `The black orbs shine with an uncanny light when the Pokémon is erecting invisible barriers. The fur shed from its beard retains heat well and is a highly useful material for winter clothing.`,
     hp: 103, attack: 105, defense: 72, spAttack: 105, spDefense: 75, speed: 65,
     move: ['Double-Edge', 'Psyshield Bash'],
     moveTMs: [
@@ -377,7 +377,7 @@ export const hisuiBuilder = {
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
     weight: 89,
     eggBase: 'potw-123', eggGroup: [], eggCycles: -1,
-    pokedex: `A violent creature that fells towering trees with its crude axes and shields itself with hard stone. If one should chance upon this Pok&eacute;mon in the wilds, one's only recourse is to flee.`,
+    pokedex: `A violent creature that fells towering trees with its crude axes and shields itself with hard stone. If one should chance upon this Pokémon in the wilds, one's only recourse is to flee.`,
     hp: 70, attack: 135, defense: 95, spAttack: 45, spDefense: 70, speed: 85,
     move: ['X-Scissor', 'Stone Axe'],
     moveTMs: [
@@ -475,7 +475,7 @@ export const hisuiBuilder = {
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
     weight: 60.5,
     eggBase: 'potw-211-hisuian', eggGroup: [], eggCycles: -1,
-    pokedex: `Its lancelike spikes and savage temperament have earned it the nickname &#8220;sea fiend.&#8221; It slurps up poison to nourish itself.`,
+    pokedex: `Its lancelike spikes and savage temperament have earned it the nickname "sea fiend." It slurps up poison to nourish itself.`,
     hp: 85, attack: 115, defense: 95, spAttack: 65, spDefense: 65, speed: 85,
     move: ['Dark Pulse', 'Barb Barrage'],
     moveTMs: [
@@ -492,7 +492,7 @@ export const hisuiBuilder = {
     tiers: [], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 48,
     eggGroup: [], eggCycles: -1,
-    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
+    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pokémon's love gives rise to the budding of fresh life across Hisui.`,
     hp: 74, attack: 115, defense: 70, spAttack: 135, spDefense: 80, speed: 106,
     move: ['Springtide Storm'],
     moveTMs: [
@@ -508,7 +508,7 @@ export const hisuiBuilder = {
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 48,
     eggGroup: [], eggCycles: -1,
-    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
+    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pokémon's love gives rise to the budding of fresh life across Hisui.`,
     hp: 74, attack: 115, defense: 70, spAttack: 135, spDefense: 80, speed: 106,
     move: ['Springtide Storm'],
     moveTMs: [
@@ -524,7 +524,7 @@ export const hisuiBuilder = {
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
     weight: 48,
     eggGroup: [], eggCycles: -1,
-    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pok&eacute;mon's love gives rise to the budding of fresh life across Hisui.</tr><tr><td class="cen" rowspan="1" width="32"><img src="/pokedex-swsh/icon/905-s.png" loading="lazy" alt="Enamorus Sprite" /><td class="fooeevee">Legends: Arceus<td class="fooinfo">A different guise from its feminine humanoid form. From the clouds, it descends upon those who treat any form of life with disrespect and metes out wrathful, ruthless punishment.</tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2><td class="fooblack" align="center" width="30%"><a href="#legendsattacks">Level Up</a><td class="fooblack" align="center" width="30%"><a href="#moveshop">Move Shop</a><td class="fooblack" align="center" width="30%"><a href="#research">Research Tasks</a>`,
+    pokedex: `When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pokémon's love gives rise to the budding of fresh life across Hisui.`,
     hp: 74, attack: 115, defense: 110, spAttack: 135, spDefense: 100, speed: 46,
     move: ['Springtide Storm'],
     moveTMs: [

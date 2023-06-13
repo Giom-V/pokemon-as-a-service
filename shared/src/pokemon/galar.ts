@@ -2111,7 +2111,7 @@ export const galarBuilder = {
   'potw-898-ice_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ice',
     tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
-    weight: 53.6, syncableForms: ['ice_rider', 'shadow_rider'], needForm: false,
+    weight: 53.6,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
     hp: 100, attack: 165, defense: 133, spAttack: 85, spDefense: 130, speed: 50,
@@ -2133,7 +2133,7 @@ export const galarBuilder = {
   'potw-898-shadow_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ghost',
     tiers: [/* 'Crown Cup' */], shiny: 'FALSE',
-    weight: 53.6, syncableForms: ['ice_rider', 'shadow_rider'], needForm: false,
+    weight: 53.6,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
     hp: 100, attack: 85, defense: 80, spAttack: 165, spDefense: 100, speed: 150,
