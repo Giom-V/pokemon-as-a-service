@@ -476,8 +476,27 @@ export const raid_select = functions.https.onCall(async (data, context) => {
             t.update<Users.Doc>(userRef, {items})
           }
 
+          if (raid.host === userId) {
+            // Let's re-select a host
+            raid.host = randomItem(playerList)
+            const newHostRef = db.collection('users').doc(raid.host)
+            const newHostDoc = await newHostRef.get<Users.Doc>()
+            const newHost = newHostDoc.data()
+            sendNotification(newHost, {
+              title: `You are now hosting a ${raid.rating}-Star Raid`,
+              category: 'RAID_RESET',
+              body: 'Visit the raids page to start the raid',
+              link: `/raids?${raidId}`,
+              icon: pkmn(raid.boss),
+            })
+            t.update<Users.Doc>(newHostRef, {
+              notifications: newHost.notifications,
+            })
+          }
+
           t.update<DbRaid>(raidRef, {
             'players': raid.players,
+            host: raid.host,
             playerList,
             timestampLastUpdated: FieldValue.serverTimestamp()
           })
@@ -1538,28 +1557,33 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
   }
 
   // Run through all almost raids, reminder
-  const nearExpiredRaids = await db.collection('raids')
-    .where('timestamp', '<', new Date(Date.now() - NEAR_EXPIRY_TIME))
-    .where('timestamp', '>', new Date(Date.now() - EXPIRY_TIME))
-    .where('state', '==', CREATED)
-    .get()
-  console.log(`There are ${nearExpiredRaids.docs.length} near-expired raids`)
-  for (const doc of nearExpiredRaids.docs) {
-    console.log(`Reminder for raid ${doc.id}`)
-    const raid = doc.data() as DbRaid
-    if (!raid.playerList) continue // Don't continue with bad raid
-    const hostDoc = await db.collection('users').doc(raid.host).get()
-    const hostData = hostDoc.data() as Users.Doc
-    sendNotification(hostData, {
-      title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} will expire soon`,
-      body: 'This pending raid has about one day left, so run it.',
-      category: 'RAID_EXPIRE', // FIXME
-      icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
-      link: `/multiplayer/raids?${doc.id}`,
-    })
-    await hostDoc.ref.update({
-      notifications: hostData.notifications,
-    })
+  for (let i = 1; i < raidBattleSettings.length; i++) {
+    const nearExpiryTime = new Date(Date.now() - raidBattleSettings[i].expires + 1000 * 60 * 60 * 24)
+    const expiryTime = new Date(Date.now() - raidBattleSettings[i].expires)
+    const nearExpiredRaids = await db.collection('raids')
+      .where('timestamp', '<', nearExpiryTime)
+      .where('timestamp', '>', expiryTime)
+      .where('rating', '==', i)
+      .where('state', '==', CREATED)
+      .get()
+    console.log(`There are ${nearExpiredRaids.docs.length} near-expired raids`)
+    for (const doc of nearExpiredRaids.docs) {
+      console.log(`Reminder for raid ${doc.id}`)
+      const raid = doc.data() as DbRaid
+      if (!raid.playerList) continue // Don't continue with bad raid
+      const hostDoc = await db.collection('users').doc(raid.host).get()
+      const hostData = hostDoc.data() as Users.Doc
+      sendNotification(hostData, {
+        title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} will expire soon`,
+        body: 'This pending raid has about one day left, so run it.',
+        category: 'RAID_EXPIRE', // FIXME
+        icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+        link: `/multiplayer/raids?${doc.id}`,
+      })
+      await hostDoc.ref.update({
+        notifications: hostData.notifications,
+      })
+    }
   }
 
   const stalledRaids = await db.collection('raids')
