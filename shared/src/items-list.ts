@@ -3221,8 +3221,8 @@ const ITEMS_KEY = {
     buy: 0, sell: 0,
   }),
   campinggear: assert<Item>({
-    label: 'Picnic Basket', category: 'key',
-    description: 'A woven basket that lets you hold picnic foods.',
+    label: 'Camping Gear', category: 'key',
+    description: 'A woven basket that lets you hold food and cooking equipment.',
     buy: 0, sell: 0,
   }),
   reinsofunityglacier: assert<Item>({

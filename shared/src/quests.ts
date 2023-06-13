@@ -375,7 +375,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.DynamaxBand,
   item: 'dynamaxband',
   recyclable: true,
-}/*, {
+}, {
   docId: CAMPINGGEAR,
   badge: 'potw-item-campinggear',
   title: 'Curry at the Pokémon Camp',
@@ -384,7 +384,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.CampingGear,
   item: 'campinggear',
   recyclable: true,
-}*/]
+}]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,

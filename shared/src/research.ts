@@ -878,6 +878,26 @@ export const QUEST_ZCRYSTALS_MEMORIES: Record<string, ResearchQuest> = {
   ZLUNALA: specialZCrystalQuest([P.Cosmog], 'zlunalium', 7),
   ZSOLGALEO: specialZCrystalQuest([P.Cosmog], 'zsolganium', 7),
   ZNECROZMA: specialZCrystalQuest([P.Cosmog], 'zultranecrozium', 14),
+  MELTANCANDY: zcrystalQuest('meltancandy', 'Steel', 1),
+}
+
+function curryQuest(item: ItemId, type: Type, steps = 8): ResearchQuest {
+  const active = true
+  return {
+    title: `Catch ${steps} ${type}-Type GigantaCup Pokémon`,
+    steps,
+    icon: Sprite.item(item),
+    prize: [item],
+    level: LEVEL.L8,
+    active,
+    origin: 'gen8',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const db = Pkmn.get(capturedPokemon)!
+      if (db.type1 !== type && db.type2 !== type) return false
+      return db.tiers?.includes('GigantaCup') || false
+    }
+  }
 }
 
 export const QUEST_GALAR: Record<string, ResearchQuest> = {
@@ -894,7 +914,25 @@ export const QUEST_GALAR: Record<string, ResearchQuest> = {
       const db = Pkmn.get(capturedPokemon)!
       return db.tiers?.includes('GigantaCup') || false
     }
-  } 
+  },
+  CURRYFIRE: curryQuest('sausages', 'Fire'),
+  CURRYWATER: curryQuest('bobsfoodtin', 'Water'),
+  CURRYFAIRY: curryQuest('bachsfoodtin', 'Fairy'),
+  CURRYGROUND: curryQuest('tinofbeans', 'Ground'),
+  CURRYFLYING: curryQuest('bread', 'Flying'),
+  CURRYROCK: curryQuest('pasta', 'Rock'),
+  CURRYPOISON: curryQuest('mixedmushrooms', 'Poison'),
+  CURRYPSYCHIC: curryQuest('smokepoketail', 'Psychic'),
+  CURRYFIGHTING: curryQuest('largeleek', 'Fighting'),
+  CURRYDRAGON: curryQuest('fancyapple', 'Dragon'),
+  CURRYGHOST: curryQuest('brittlebones', 'Ghost'),
+  CURRYNORMAL: curryQuest('packofpotatoes', 'Normal'),
+  CURRYBUG: curryQuest('pungentroot', 'Bug'),
+  CURRYGRASS: curryQuest('saladmix', 'Grass'),
+  CURRYELECTRIC: curryQuest('friedfood', 'Electric'),
+  CURRYDARK: curryQuest('boiledegg', 'Dark'),
+  CURRYICE: curryQuest('fruitbunch', 'Ice'),
+  CURRYSTEEL: curryQuest('moomoocheese', 'Steel'),
 }
 
 /**
