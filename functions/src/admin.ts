@@ -19,6 +19,7 @@ import { datastore, get } from '../../shared/src/pokemon';
 import tp from '../../shared/src/top-pokemon'
 import { sendNotification } from './notifications';
 import { isBerryHarvestable, parsePlot } from '../../shared/src/farming';
+import { pkmn } from '../../shared/src/sprites';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -466,9 +467,18 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
               if ([
                 'lfIHP8QAnwRRiJ0mA36goKx6f3J3',
               ].includes(userDoc.id)) continue
+
+              await sendNotification(user, {
+                title: 'You have received a rare Pokémon',
+                category: 'PLAYER_EVENT',
+                icon: pkmn(awardedUnownBadge.toSprite()),
+                body: `An ${awardedUnownBadge.toLabel()} was deposited in your PC`,
+                link: `/pokemon/collection`,
+              })
               db.collection('users').doc(userDoc.id).update<Users.Doc>({
                 pokemon: user.pokemon,
-                hiddenItemsFound
+                hiddenItemsFound,
+                notifications: user.notifications,
               })
             }
           }
