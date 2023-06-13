@@ -26,6 +26,7 @@ import randomItem from '../../shared/src/random-item';
 import * as S from '../../shared/src/server-types';
 import {F} from '../../shared/src/server-types';
 import {PokeballId} from '../../shared/src/items-list';
+import * as A from './adventure-log'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -74,6 +75,10 @@ export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): 
       addPokemon(user, badge)
       const {researchCurrent} = await accomodateResearch(user, badge.toLegacyString(), 'pokeball')
       await transaction.update(ref, { eggs, pokemon: user.pokemon, researchCurrent })
+      await A.updatePokedex(transaction._raw, {
+        userId,
+        speciesId: badge.toLegacyString(),
+      })
 
       // Add an item to the items-history collection for stats
       await db.collection('items-history').add({
@@ -386,6 +391,10 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
           items,
           researchCurrent,
         })
+        await A.updatePokedex(transaction._raw, {
+          userId,
+          speciesId: badge.toLegacyString(),
+        })
       } catch (e) {
         throw new functions.https.HttpsError('internal', e)
       }
@@ -529,6 +538,10 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
         try {
           const badge = id.startsWith('potw-') ? Badge.fromLegacy(id).toString() : id as PokemonId
           receivedItems.push(...v2Release(user, badge, count))
+          await A.updatePokedex(t._raw, {
+            userId,
+            speciesId: new Badge(badge).toLegacyString(),
+          })
         } catch (e) {
           throw new functions.https.HttpsError('cancelled',
             `Error in v2Release: ${e}`)

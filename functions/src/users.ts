@@ -214,7 +214,7 @@ interface PokedexSet {
   unova: Set<number>
   kalos: Set<number>
   alola: Set<number>
-  lost: Set<number>
+  unknown: Set<number>
   galar: Set<number>
   hisui: Set<number>
   paldea: Set<number>
@@ -278,7 +278,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
     unova: new Set(),
     kalos: new Set(),
     alola: new Set(),
-    lost: new Set(), // Meltan region
+    unknown: new Set(), // Meltan region
     galar: new Set(),
     hisui: new Set(),
     paldea: new Set(),
@@ -372,6 +372,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
 
   console.log(userId, pokemonSet)
 
+  const SHINY_CHARM_REGION_COUNTER = 6 // Kalos
   const kanto = Array.from(pokemonSet.kanto)
   const johto = Array.from(pokemonSet.johto)
   const hoenn = Array.from(pokemonSet.hoenn)
@@ -379,7 +380,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   const unova = Array.from(pokemonSet.unova)
   const kalos = Array.from(pokemonSet.kalos)
   const alola = Array.from(pokemonSet.alola)
-  const lost = Array.from(pokemonSet.lost)
+  const unknown = Array.from(pokemonSet.unknown)
   const galar = Array.from(pokemonSet.galar)
   const hisui = Array.from(pokemonSet.hisui)
   const paldea = Array.from(pokemonSet.paldea)
@@ -392,7 +393,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
     unova: unova.length,
     kalos: kalos.length,
     alola: alola.length,
-    lost: lost.length,
+    unknown: unknown.length,
     galar: galar.length,
     hisui: hisui.length,
     paldea: paldea.length,
@@ -406,7 +407,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
       const user = await transaction.get<Users.Doc>(userRef)
       const {ldap, hiddenItemsFound, momaBadges, pokemon} = user.data()
       const getShinyCharm = (() => {
-        for (let i = 1; i <= 6; i++) { // Up to Kalos
+        for (let i = 1; i <= SHINY_CHARM_REGION_COUNTER; i++) {
           const {key, total} = regions[i]
           if (pokedex[key] !== total) return false
         }
@@ -484,7 +485,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   const alDocs = await A.adventureLogNumber(userId, 'pokedex')
 
   return {
-    kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost, galar, hisui, paldea,
+    kanto, johto, hoenn, sinnoh, unova, kalos, alola, unknown, galar, hisui, paldea,
     charmsAdded,
     charmsRemoved,
     // debug values
