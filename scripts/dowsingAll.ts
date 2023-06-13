@@ -13,22 +13,23 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '0KtfomUQlzXbA5DwSL3w', // potw-encounter-fishing          potw-550-red_stripe
-  '8oRdpUhDD1mpvh57qUEU', // potw-encounter-grass          potw-170
-  'DeiATXigEWevEJ9ZOncx', // potw-item-blueapricorn          lureball
-  'F9mlilN1IaioDFHZUc7X', // potw-encounter-rocksmash          potw-688
-  'MtNVLqCZnvn5jLJ0bejv', // potw-npc-radio          undefined
-  'TlMsXeTmckzkhYIA818N', // potw-item-pokeball          pokeball
-  'UUXr80crr7FpIDr4m4vC', // potw-encounter-headbutt          potw-204
-  'byj786HM2Abse8UC65Fr', // potw-location-cave          potw-303
-  'dRSGioFpVfw80Ec2srml', // potw-encounter-egg          undefined
-  'dlTcyz9JL2Uk8Exs2VPm', // potw-npc-haircutbros          undefined
-  'moNxe55Qz892ORWQX5fY', // potw-encounter-honey          potw-420
-  'tTRVJXQ9ZIcH3ggMb4jf', // potw-encounter-surfing          potw-339
-  'tcLx8ArPzdAoXqR2PYxJ', // potw-npc-steven          sunstone
-  'unown-potw-249', // undefined          undefined
-  'unown-potw-250', // undefined          undefined
-  'wNeutLQ4Kh3kye5gj7V4', // potw-npc-steven          potw-079
+  '1fFaEqC7lbJkplBjrLH4', // potw-encounter-honey          potw-446
+  '3oFaUgA1HmDsjEmJb2AK', // potw-item-yellowapricorn          moonball
+  '4o0V9o8YI80MV4DCsT07', // potw-encounter-egg2          undefined
+  '7rvq5MRBQl2vfldDOzNQ', // potw-encounter-egg1          undefined
+  '9YVzJLEXfpWhE7XhZxLk', // potw-encounter-headbutt          potw-214
+  'ATZ8tuIevSxdivAI1Ava', // potw-encounter-egg3          undefined
+  'E1JQhQ2tWm7G3kQ8qZsn', // potw-location-cave          potw-527
+  'UCcZzUFsQnaiA8CPYLTQ', // potw-encounter-rocksmash          potw-767
+  'Yni99kDqBvgVHX4EKiJk', // potw-encounter-grass          potw-177
+  'abpBvNXOFPL2vlVSYwsy', // potw-encounter-egg          undefined
+  'bFSVjjRXQ61c4QsH67ID', // potw-npc-haircutbros          undefined
+  'fEGV8OzhHTXQzs9CMgh5', // potw-npc-radio          undefined
+  'mU3FH2iQ0rwZO4690pnz', // potw-encounter-surfing          potw-341
+  'mzdcruxETY4Q6AomhYDk', // potw-encounter-fishing          potw-550-blue_stripe
+  'nrVyMmX1aGpO7MEEZKuH', // potw-item-pokeball          pokeball
+  'rDm0hLFfwjed8dHF69q5', // potw-npc-steven          potw-095
+  'xUdmKJAx29s7ekxp50Cp', // potw-npc-steven          moonstone
 ];
 
 const APRICORN_BLACK = {
@@ -443,10 +444,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 251
+const seed = 252
 
 const active = [
-  DOWSE_GRASS('potw-177'), // Clairvoyant
+  DOWSE_GRASS('potw-179'), // Count of me
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),

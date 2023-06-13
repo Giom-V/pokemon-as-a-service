@@ -252,7 +252,8 @@ export class ButtonLocationComponent implements OnInit {
       this.openLocationDialog()
     }
     if (!this.lastUserLocation) {
-      this.openLocationDialog()
+      // Startup
+      // this.openLocationDialog() // <- People didn't like this.
     }
     this.lastUserLocation = this.user.location
   }

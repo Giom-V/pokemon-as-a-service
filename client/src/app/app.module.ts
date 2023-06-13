@@ -92,7 +92,9 @@ import { PokearthComponent } from './ui/pokearth/pokearth.component';
 import { BinocularsComponent } from './ui/binoculars/binoculars.component';
 import { VoyageHeaderComponent } from './ui/voyage-header/voyage-header.component';
 import { PageAchievementsComponent } from './pages/page-achievements/page-achievements.component';
-import { VoyagesMeterComponent } from './ui/voyages-meter/voyages-meter.component'
+import { VoyagesMeterComponent } from './ui/voyages-meter/voyages-meter.component';
+import { PageChatbotComponent } from './page-chatbot/page-chatbot.component';
+import { PrideFlagComponent } from './ui/pride-flag/pride-flag.component'
 
 @NgModule({
   declarations: [
@@ -165,6 +167,8 @@ import { VoyagesMeterComponent } from './ui/voyages-meter/voyages-meter.componen
     VoyageHeaderComponent,
     PageAchievementsComponent,
     VoyagesMeterComponent,
+    PageChatbotComponent,
+    PrideFlagComponent,
   ],
   imports: [
     BrowserModule,
