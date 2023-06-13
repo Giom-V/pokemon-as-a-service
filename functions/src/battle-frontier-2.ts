@@ -1371,6 +1371,9 @@ export function renderItemInert(rules: Rules, item?: ItemId) {
   if (category === 'zcrystal' && !rules.zmoves) {
     return true
   }
+  if (['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(item) && !rules.dynamax) {
+    return true
+  }
   // We can use this for Z-Crystals in the future.
   return false
 }
@@ -1544,6 +1547,10 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         if (ITEMS[item].category === 'zcrystal' && !hasItem(userData, 'zpowerring')) {
           throw new functions.https.HttpsError('failed-precondition',
             `You don't have the Z-Power Ring.`)
+        }
+        if (['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(item) && !hasItem(userData, 'dynamaxband')) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You don't have the Dynamax Band.`)
         }
       })
       const maxWins = BATTLE_TIERS[tier].rules.maxWins

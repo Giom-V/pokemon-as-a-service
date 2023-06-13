@@ -13,6 +13,7 @@ import { get } from "../../../shared/src/pokemon"
 import { SupportMoves } from "../../../shared/src/type-move-meta"
 import { zMovePower, zMoveMapping, specialZMoveMapping } from "../../../shared/src/zmoves"
 import { maxMovePower, getMaxMoveset } from "../../../shared/src/dynamax"
+import { TeamsBadge } from '../../../shared/src/badge2'
 
 type Inventory = {
   [name in BattleItemId]: Item
@@ -251,6 +252,22 @@ export function complexZCrystal(zLookup: MoveId): Item {
         return new Log().add(`${caster.species}'s Z-Crystal has no logic. This is a bug.`)
       }
       // How will this handle standard v Alolan Raichu?
+      const isValidHolder = (() => {
+        for (const h of entry.holder) {
+          const holder = new TeamsBadge(h)
+          if (caster.badge.id === holder.id) {
+            return true
+          }
+          if (!holder.form || holder.form === caster.badge.personality.form) {
+            return true
+          }
+        }
+        return true
+      })()
+
+      if (!isValidHolder) {
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
+      }
       if (entry.holder.filter(x => x === caster.badge.toLegacyString()).length === 0) {
         return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
       }
