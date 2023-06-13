@@ -89,8 +89,8 @@
     Don't go on this voyage
   </button>
 
-  <button *ngIf="isHost" mat-button (click)="publishVoyage()" [disabled]="exec.publishVoyage">
-    <mat-icon>science</mat-icon>Make voyage public
+  <button *ngIf="isHost && !voyageDoc?.isPublic" mat-button (click)="publishVoyage()" [disabled]="exec.publishVoyage">
+    Make voyage public
   </button>
 
   <p *ngIf="playerInVoyage">
@@ -103,6 +103,10 @@
   </p>
 
   <voyages-meter [score]="score" [vid]="voyageDoc?.vid"></voyages-meter>
+
+  <br>
+  <span *ngIf="!isHost">Hosted by {{voyageDoc?.players[voyageDoc?.host]?.ldap}}@</span>
+  <span *ngIf="isHost">You are the host!</span>
 
   <br>
   <table>
