@@ -1,6 +1,9 @@
 <mat-drawer-container class="example-container" autosize>
   <mat-drawer #drawer class="example-sidenav {{drawerCollapsed}}" [mode]="drawerMode" opened="{{drawerOpen}}">
     <nav [class.next]="engagement.isNextUi">
+      <mat-icon (click)="drawerCollapsed = !drawerCollapsed" class="drawer-x">
+        close
+      </mat-icon>
       <strong>
         Pokémon
       </strong>

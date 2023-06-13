@@ -207,10 +207,24 @@ nav > a {
   margin-right: 8px;
 }
 
+.drawer-x {
+  display: none;
+}
 
 @media (max-width: 600px) {
   .app-name {
     display: none;
+  }
+
+  .mat-drawer.true {
+    width: 100px;
+    position: initial;
+    visibility: initial !important;
+    display: initial !important;
+  }
+
+  .drawer-x {
+    display: block;
   }
 }
 
