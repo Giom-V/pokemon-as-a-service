@@ -23,6 +23,10 @@ export class ResearchTaskComponent implements OnInit {
   }
 
   get isComplete() {
+    if (!this.research) {
+      console.error(`Research with ID "${this.researchId}" is not found`)
+      return false
+    }
     return this.research.steps <= this.researchCount
   }
 
