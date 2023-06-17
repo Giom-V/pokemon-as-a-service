@@ -703,6 +703,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Growl'],
       ['Flame Charge', 'Tailwind'],
+      ['Gunk Shot', 'Defog'],
     ]
   }),
   'potw-732': ensurePkmnBuilder({
@@ -723,6 +724,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Bullet Seed', 'Screech'],
       ['Flame Charge', 'Tailwind'],
+      ['Gunk Shot', 'Defog'],
     ],
   }),
   'potw-733': ensurePkmnBuilder({
@@ -742,6 +744,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Rock Blast', 'Feather Dance'],
       ['Flame Charge', 'Tailwind'],
+      ['Gunk Shot', 'Screech'],
     ],
   }),
   'potw-734': ensurePkmnBuilder({
@@ -1180,6 +1183,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Pin Missile', 'Venom Drench'],
+      ['Venoshock', 'Hex', 'Toxic Spikes'],
     ],
   }),
   'potw-748': ensurePkmnBuilder({
@@ -1198,7 +1202,8 @@ export const alolaBuilder = {
       
     ],
     novelMoves: [[],
-      ['Spike Cannon', 'Baneful Bunker']
+      ['Spike Cannon', 'Baneful Bunker'],
+      ['Venoshock', 'Hex', 'Toxic Spikes'],
     ]
   }),
   'potw-749': ensurePkmnBuilder({
@@ -1764,6 +1769,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Wood Hammer', 'Yawn'],
+      ['Stockpile', 'Low Sweep', 'Swallow', 'Spit Up'],
     ],
   }),
   'potw-776': ensurePkmnBuilder({

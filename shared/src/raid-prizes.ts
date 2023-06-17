@@ -11,14 +11,6 @@ const uncommonBerries = [
   ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_TREASURE_BERRY,
 ]
 
-const tms = [
-  // ...Prizes.TMS_ALL
-]
-
-const trs = [
-  // ...Prizes.TRS_ALL
-]
-
 const commonTreasure = [
   ...Prizes.RAIDS_1
 ]
@@ -29,18 +21,6 @@ const uncommonTreasure = [
 
 const rareTreasure = [
   ...Prizes.TREASURE_RARE, ...Prizes.RAIDS_3
-]
-
-const commonBalls = [
-  ...Prizes.BALLS_C, ...Prizes.BALLS_D
-]
-
-const commonItems = [
-  // ...Prizes.TYPE_ITEMS,
-]
-
-const evos = [
-  // ...Prizes.DPP_EVOS, ...Prizes.EVO_STONES,
 ]
 
 const bottleCaps: ItemId[] = [
@@ -55,24 +35,24 @@ const trmsByType = (type: Type, cat: 'tms' | 'trs') => {
 }
 
 const commonMap: Record<Type, ItemId[]> = {
-  Bug: ['silverpowder'],
-  Normal: ['silkscarf'],
-  Fighting: ['blackbelt'],
-  Flying: ['sharpbeak'],
-  Fire: ['charcoal', 'rednectar'],
-  Poison: ['poisonbarb'],
-  Fairy: ['silkscarf', 'mistyseed'],
-  Ghost: ['spelltag', 'purplenectar'],
-  Psychic: ['twistedspoon', 'pinknectar', 'psychicseed'],
-  Dark: ['blackglasses'],
-  Dragon: ['dragonfang'],
-  Steel: ['metalcoat'],
-  Water: ['mysticwater', 'shoalshell', 'luminousmoss'],
-  Grass: ['miracleseed', 'grassyseed'],
-  Ice: ['nevermeltice', 'snowball'],
-  Electric: ['magnet', 'yellownectar', 'electricseed'],
-  Ground: ['softsand', 'soot'],
-  Rock: ['hardstone', 'shoalsalt'],
+  Bug: ['silverpowder', 'pungentroot'],
+  Normal: ['silkscarf', 'packofpotatoes'],
+  Fighting: ['blackbelt', 'largeleek'],
+  Flying: ['sharpbeak', 'bread'],
+  Fire: ['charcoal', 'rednectar', 'sausages'],
+  Poison: ['poisonbarb', 'mixedmushrooms'],
+  Fairy: ['silkscarf', 'mistyseed', 'bachsfoodtin'],
+  Ghost: ['spelltag', 'purplenectar', 'brittlebones'],
+  Psychic: ['twistedspoon', 'pinknectar', 'psychicseed', 'smokepoketail'],
+  Dark: ['blackglasses', 'boiledegg'],
+  Dragon: ['dragonfang', 'fancyapple'],
+  Steel: ['metalcoat', 'moomoocheese'],
+  Water: ['mysticwater', 'shoalshell', 'luminousmoss', 'bobsfoodtin'],
+  Grass: ['miracleseed', 'grassyseed', 'saladmix'],
+  Ice: ['nevermeltice', 'snowball', 'fruitbunch'],
+  Electric: ['magnet', 'yellownectar', 'electricseed', 'friedfood'],
+  Ground: ['softsand', 'soot', 'tinofbeans'],
+  Rock: ['hardstone', 'shoalsalt', 'pasta'],
   Status: [],
 }
 
@@ -152,63 +132,63 @@ export const potentialPrizes: RaidPrizes[] = [
   [['pokeball'], ['pokeball'], ['pokeball']],
   /* 1-Star */
   [
-    [...commonBerries, ...commonTreasure, ...commonBalls],
-    [...uncommonBerries, ...uncommonTreasure, ...trs],
-    [...rareTreasure, ...tms],
+    [...commonBerries, ...commonTreasure],
+    [...uncommonBerries, ...uncommonTreasure],
+    [...rareTreasure],
   ],
   /* 2-Star */
   [
-    [...commonBerries, ...commonTreasure, ...commonBalls, ...commonItems],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...Prizes.EVO_STONES],
-    [...rareTreasure, ...tms],
+    [...commonBerries, ...commonTreasure],
+    [...uncommonBerries, ...uncommonTreasure, ...Prizes.EVO_STONES],
+    [...rareTreasure],
   ],
   /* 3-Star */
   [
-    [...commonBerries, ...commonTreasure, ...commonBalls, ...commonItems],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...Prizes.EVO_STONES],
-    [...rareTreasure, ...tms],
+    [...commonBerries, ...commonTreasure],
+    [...uncommonBerries, ...uncommonTreasure, ...Prizes.EVO_STONES],
+    [...rareTreasure],
   ],
   /* 4-Star */
   [
-    [...commonBerries, ...commonTreasure, ...commonBalls, ...commonItems],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos],
-    [...rareTreasure, ...tms],
+    [...commonBerries, ...commonTreasure],
+    [...uncommonBerries, ...uncommonTreasure],
+    [...rareTreasure],
   ],
   /* 5-Star */
   [
     [...commonBerries, ...commonTreasure],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos],
-    [...rareTreasure, ...tms, ...Prizes.HMS, ...bottleCaps, ...Prizes.MINTS],
+    [...uncommonBerries, ...uncommonTreasure],
+    [...rareTreasure, ...Prizes.HMS, ...bottleCaps, ...Prizes.MINTS],
   ],
   /* 6-Star */
   [
     [...commonBerries, ...uncommonTreasure],
-    [...uncommonBerries, ...rareTreasure, ...trs, ...evos],
-    [...tms, ...Prizes.HMS, ...bottleCaps, ...Prizes.MINTS],
+    [...uncommonBerries, ...rareTreasure],
+    [...Prizes.HMS, ...bottleCaps, ...Prizes.MINTS],
   ],
   /* 7-Star (Tiny) */
   [
     [...commonBerries, ...commonTreasure],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.INCENSE],
-    [...tms, ...rareTreasure],
+    [...uncommonBerries, ...uncommonTreasure, ...Prizes.INCENSE],
+    [...rareTreasure],
   ],
   /* 8-Star (Expert) */
   [
     [...commonBerries, ...commonTreasure],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos,
+    [...uncommonBerries, ...uncommonTreasure,
       ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_BW_HOLD, 'dynamaxcandy'],
-    [...tms, ...rareTreasure, ...shards, ...Prizes.MINTS],
+    [...rareTreasure, ...shards, ...Prizes.MINTS],
   ],
   /* 9-Star (Fossil) */
   [
     [...commonBerries, ...commonTreasure, ...Prizes.EVO_STONES],
-    [...uncommonBerries, ...uncommonTreasure, ...trs, ...evos, ...Prizes.FOSSILS, 'dynamaxcandy'],
-    [...tms, ...rareTreasure, ...shards, ...Prizes.TREASURE_RELIC],
+    [...uncommonBerries, ...uncommonTreasure, ...Prizes.FOSSILS],
+    [...rareTreasure, ...shards, ...Prizes.TREASURE_RELIC],
   ],
   /* 10-Star (Legendary) */
   [
     [...commonBerries, ...uncommonTreasure],
-    [...uncommonBerries, ...rareTreasure, ...trs, ...evos, 'dynamaxcandy'],
-    [...tms, ...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES, ...shards, ...Prizes.MINTS],
+    [...uncommonBerries, ...rareTreasure, 'dynamaxcandy'],
+    [...Prizes.TREASURE_RELIC, ...Prizes.MEGA_STONES, ...shards, ...Prizes.MINTS],
   ],
 ]

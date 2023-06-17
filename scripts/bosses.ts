@@ -2490,6 +2490,22 @@ export const bosses = [
     Potw(P.Lapras, {var:4}),
     Potw(P.Maractus, {var:2}),
     Potw(P.Galvantula, {var:1}),
+    Potw(P.Butterfree, {var:4}),
+    Potw(P.Klinklang, {var:2}),
+    Potw(P.Noctowl, {var:3}),
+    Potw(P.Braviary, {var:4}),
+    Potw(P.Cinccino, {var:2}),
+    Potw(P.Crawdaunt, {var:4}),
+    Potw(P.Toxapex, {var:2}),
+    Potw(P.Kingler, {var:4}),
+    Potw(P.Crustle, {var:2}),
+    Potw(P.Golurk, {var:3}),
+    Potw(P.Xatu, {var:3}),
+    Potw(P.Komala, {var:2}),
+    Potw(P.Toucannon, {var:3}),
+    Potw(P.Exeggutor, {var:1, form: 'alolan'}),
+    Potw(P.Mamoswine, {var:4}),
+    Potw(P.Mandibuzz, {var:1}),
   ]
 ]
 

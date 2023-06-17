@@ -587,7 +587,7 @@ export const galarBuilder = {
     tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 6,
     eggBase: 'potw-819', eggGroup: ['Field'], eggCycles: 20,
-    pokedex: `It stashes berries in its tail&#8212;so many berries that they fall out constantly. But this Pokémon is a bit slow-witted, so it doesn't notice the loss.`,
+    pokedex: `It stashes berries in its tail—so many berries that they fall out constantly. But this Pokémon is a bit slow-witted, so it doesn't notice the loss.`,
     hp: 120, attack: 95, defense: 95, spAttack: 55, spDefense: 75, speed: 20,
     move: ['Body Slam'],
     moveTMs: [
@@ -604,7 +604,7 @@ export const galarBuilder = {
     weight: 1.8,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-822',
-    pokedex: `It will bravely challenge any opponent, no matter how powerful. This Pokémon benefits from every battle&#8212;even a defeat increases its strength a bit.`,
+    pokedex: `It will bravely challenge any opponent, no matter how powerful. This Pokémon benefits from every battle—even a defeat increases its strength a bit.`,
     hp: 38, attack: 47, defense: 35, spAttack: 33, spDefense: 35, speed: 57,
     move: ['Peck'],
     moveTMs: [
@@ -1320,7 +1320,7 @@ export const galarBuilder = {
     tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 46,
     eggBase: 'potw-263-galarian', eggGroup: [], eggCycles: 15,
-    pokedex: `Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout&#8212;this move is known as Obstruct.`,
+    pokedex: `Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout—this move is known as Obstruct.`,
     hp: 93, attack: 90, defense: 101, spAttack: 60, spDefense: 81, speed: 95,
     move: ['Night Slash', 'Double-Edge'],
     moveTMs: [
@@ -2059,7 +2059,7 @@ export const galarBuilder = {
     tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 800,
     eggGroup: [], eggCycles: -1,
-    pokedex: `Glastrier emits intense cold from its hooves. It's also a belligerent Pokémon&#8212;anything it wants, it takes by force.`,
+    pokedex: `Glastrier emits intense cold from its hooves. It's also a belligerent Pokémon—anything it wants, it takes by force.`,
     hp: 100, attack: 145, defense: 130, spAttack: 65, spDefense: 110, speed: 30,
     move: ['Icicle Crash'],
     moveTMs: [
@@ -2075,7 +2075,7 @@ export const galarBuilder = {
     tiers: ['Traditional', /* 'Crown Cup' */], shiny: 'FALSE',
     weight: 44.5,
     eggGroup: [], eggCycles: -1,
-    pokedex: `It probes its surroundings with all its senses save one&#8212;it doesn't use its sense of sight. Spectrier's kicks are said to separate soul from body.`,
+    pokedex: `It probes its surroundings with all its senses save one—it doesn't use its sense of sight. Spectrier's kicks are said to separate soul from body.`,
     hp: 100, attack: 65, defense: 60, spAttack: 145, spDefense: 80, speed: 130,
     move: ['Astral Barrage'],
     moveTMs: [
