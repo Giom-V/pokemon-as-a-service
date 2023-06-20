@@ -444,10 +444,10 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Sobble, {gate: CATCH_CHARM_SM, terrain: 'Bay'}, p))
   list.push(...addIf(P.Gossifleur, {gate: CATCH_CHARM_SM, terrain: 'Gardens', time: 'Day'}, p))
   list.push(...addIf(P.Chewtle, {gate: CATCH_CHARM_SM, weather: 'Rain'}, p))
-  // list.push(...addIf(P.Yamper, {gate: CATCH_CHARM_SM, terrain: 'Urban'}, p))
+  list.push(...addIf(P.Yamper, {gate: CATCH_CHARM_SM, terrain: 'Urban'}, p))
   // list.push(...addIf(P.Applin, {gate: CATCH_CHARM_SM, terrain: 'Rainforest', weather: 'Heat Wave'}, p))
   // list.push(...addIf(P.Toxel, {gate: CATCH_CHARM_SM, weather: 'Thunderstorm', time: 'Night'}, p))
-  // list.push(...addIf(P.Silicobra, {gate: CATCH_CHARM_SM, terrain: 'Desert'}, p))
+  list.push(...addIf(P.Silicobra, {gate: CATCH_CHARM_SM, terrain: 'Desert'}, p))
   // list.push(...addIf(P.Sinistea, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Fog'}, p))
   // list.push(...addIf(P.Milcery, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Sunny', time: 'Day'}, p))
 
@@ -792,8 +792,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Thievul, {gate: CATCH_CHARM_SM, terrain: 'Rural', time: 'Night'}, p))
   list.push(...addIf(P.Eldegoss, {gate: CATCH_CHARM_SM, weather: 'Sunny'}, p))
   list.push(...addIf(P.Drednaw, {gate: CATCH_CHARM_SM, weather: 'Rain'}, p))
-  // list.push(...addIf(P.Boltund, {gate: CATCH_CHARM_SM, weather: 'Thunderstorm', terrain: 'Urban'}, p))
-  // list.push(...addIf(P.Carkol, {gate: CATCH_CHARM_SM, weather: 'Heat Wave', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Boltund, {gate: CATCH_CHARM_SM, weather: 'Thunderstorm', terrain: 'Urban'}, p))
+  list.push(...addIf(P.Carkol, {gate: CATCH_CHARM_SM, weather: 'Heat Wave', terrain: 'Mountain'}, p))
   // list.push(...addIf(P.Clobbopus, {gate: CATCH_CHARM_SM, weather: 'Cloudy', terrain: 'Bay'}, p))
   // list.push(...addIf(P.Hattrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
   // list.push(...addIf(P.Morgrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
@@ -1035,9 +1035,9 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Corviknight, {gate: CATCH_CHARM_SM, terrain: 'Forest', time: 'Day'}, p))
   list.push(...addIf(P.Orbeetle, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', time: 'Night'}, p))
   list.push(...addIf(P.Dubwool, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', region: 'North Europe'}, p))
-  // list.push(...addIf(P.Coalossal, {gate: CATCH_CHARM_SM, terrain: 'Mountain', weather: 'Heat Wave'}, p))
-  // list.push(...addIf(P.Sandaconda, {gate: CATCH_CHARM_SM, terrain: 'Desert', weather: 'Sandstorm'}, p))
-  // list.push(...addIf(P.Barraskewda, {gate: CATCH_CHARM_SM, terrain: 'Bay', weather: 'Rain'}, p))
+  list.push(...addIf(P.Coalossal, {gate: CATCH_CHARM_SM, terrain: 'Mountain', weather: 'Heat Wave'}, p))
+  list.push(...addIf(P.Sandaconda, {gate: CATCH_CHARM_SM, terrain: 'Desert', weather: 'Sandstorm'}, p))
+  list.push(...addIf(P.Barraskewda, {gate: CATCH_CHARM_SM, terrain: 'Bay', weather: 'Rain'}, p))
   // list.push(...addIf(P.Centiskorch, {gate: CATCH_CHARM_SM, terrain: 'Rainforest', weather: 'Heat Wave'}, p))
   // list.push(...addIf(P.Hatterene, {gate: CATCH_CHARM_SM, terrain: 'Forest', weather: 'Fog'}, p))
   // list.push(...addIf(P.Grimmsnarl, {gate: CATCH_CHARM_SM, terrain: 'Forest', weather: 'Fog'}, p))
@@ -1296,7 +1296,7 @@ const ENCOUNTERS_BLUE_APRICORN = (user, _, location, format: EncounterParamForma
   list.push(...addIf(P.Luvdisc, {gate: CATCH_CHARM_GSC}, p))
   list.push(...addIf(P.Luvdisc, {count: 20, event: 'VALENTINES_DAY'}, p))
 
-  // list.push(...addIf(P.Arrokuda, {gate: CATCH_CHARM_SM}, p))
+  list.push(...addIf(P.Arrokuda, {gate: CATCH_CHARM_SM}, p))
 
   return {
     shinyMultipler: 1,
@@ -1528,7 +1528,7 @@ const ENCOUNTERS_DUSK = (user, now: Date, location: Location, format: EncounterP
   list.push(...addIf(P.Spiritomb, {gate: CATCH_CHARM_RSE, region: 'Asia'}, p))
   
   // Galar
-  // list.push(...addIf(P.Rolycoly, {gate: CATCH_CHARM_SM, terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Rolycoly, {gate: CATCH_CHARM_SM, terrain: 'Mountain'}, p))
 
   return {
     shinyMultipler: 1.5,
@@ -2297,7 +2297,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Vulpix, P.Growlithe, P.Litwick, P.Charmander,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Rolycoly, P.Sizzlipede,
+          // P.Rolycoly, P.Sizzlipede,
         ]
       },
       greatball: {
@@ -2315,7 +2315,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Wimpod, P.Qwilfish, P.Mareanie, P.Mantyke,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Chewtle,
+          // P.Chewtle,
         ]
       },
       greatball: {
@@ -2324,7 +2324,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Pyukumuku, P.Frillish, P.Shellos,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Cramorant, P.Arrokuda,
+          // P.Cramorant, P.Arrokuda,
         ]
       },
       ultraball: {
@@ -2339,7 +2339,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Cutiefly, P.Cleffa, P.Togepi, P.Mime_Jr,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Milcery,
+          // P.Milcery,
         ]
       },
       greatball: {
@@ -2367,8 +2367,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Barboach, P.Rhyhorn, P.Hippopotas, P.Larvitar,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Silicobra, Potw(P.Yamask, {form: 'galarian'}),
-          Potw(P.Stunfisk, {form: 'galarian'}),
+          // P.Silicobra, Potw(P.Yamask, {form: 'galarian'}),
+          // Potw(P.Stunfisk, {form: 'galarian'}),
         ]
       },
       ultraball: {
@@ -2383,7 +2383,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Hoothoot, P.Pidove, P.Wingull, P.Combee,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Rookidee,
+          // P.Rookidee,
         ]
       },
       greatball: {
@@ -2392,7 +2392,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Vullaby, P.Sigilyph, P.Mantyke,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Cramorant,
+          // P.Cramorant,
         ]
       },
     },
@@ -2402,7 +2402,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Dwebble, P.Roggenrola, P.Bonsly,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Rolycoly,
+          // P.Rolycoly,
         ]
       },
       greatball: {
@@ -2411,7 +2411,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Lunatone, P.Solrock, P.Larvitar,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Stonjourner,
+          // P.Stonjourner,
         ]
       },
     },
@@ -2422,7 +2422,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Koffing, P.Skorupi,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Toxel,
+          // P.Toxel,
         ]
       },
       greatball: {
@@ -2438,7 +2438,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Gothita, P.Solosis, P.Mime_Jr,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Hatenna,
+          // P.Hatenna,
         ]
       },
       greatball: {
@@ -2448,7 +2448,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Lunatone, P.Solrock,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Indeedee,
+          // P.Indeedee,
         ]
       }
     },
@@ -2465,7 +2465,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Passimian,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Clobbopus, P.Falinks, Potw(P.Farfetchd, {form: 'galarian'})
+          // P.Clobbopus, P.Falinks, Potw(P.Farfetchd, {form: 'galarian'})
         ]
       },
       ultraball: {
@@ -2477,7 +2477,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
     currysourapple: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
-          P.Applin,
+          // P.Applin,
         ]
       },
       greatball: {
@@ -2485,7 +2485,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Deino, P.Axew, P.Goomy, P.Jangmo_o,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Dreepy,
+          // P.Dreepy,
         ]
       },
       ultraball: {
@@ -2500,7 +2500,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Duskull, P.Gastly, P.Litwick, P.Honedge,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Sinistea,
+          // P.Sinistea,
         ]
       },
       greatball: {
@@ -2509,8 +2509,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Phantump,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Dreepy, Potw(P.Corsola, {form: 'galarian'}),
-          Potw(P.Yamask, {form: 'galarian'}),
+          // P.Dreepy, Potw(P.Corsola, {form: 'galarian'}),
+          // Potw(P.Yamask, {form: 'galarian'}),
         ]
       }
     },
@@ -2521,7 +2521,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Stufful, P.Eevee, P.Munchlax,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Skwovet, P.Wooloo,
+          // P.Skwovet, P.Wooloo,
         ]
       },
       greatball: {
@@ -2537,7 +2537,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Wimpod,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Blipbug, P.Sizzlipede,
+          // P.Blipbug, P.Sizzlipede,
         ]
       },
       greatball: {
@@ -2546,7 +2546,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Karrablast, P.Shelmet, P.Skorupi, P.Durant,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Snom,
+          // P.Snom,
         ]
       }
     },
@@ -2556,7 +2556,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Lotad, P.Seedot, P.Bounsweet, P.Oddish, P.Budew,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Gossifleur, P.Applin,
+          // P.Gossifleur, P.Applin,
         ]
       },
       greatball: {
@@ -2577,7 +2577,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Electrike, P.Joltik, P.Pichu,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Yamper, P.Toxel,
+          // P.Yamper, P.Toxel,
         ]
       },
       greatball: {
@@ -2585,7 +2585,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Charjabug, P.Chinchou, P.Rotom,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Morpeko, P.Pincurchin,
+          // P.Morpeko, P.Pincurchin,
         ],
       }
     },
@@ -2595,8 +2595,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Purrloin, P.Stunky, P.Scraggy,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Nickit, Potw(P.Zigzagoon, {form: 'galarian'}),
-          P.Impidimp,
+          // P.Nickit, Potw(P.Zigzagoon, {form: 'galarian'}),
+          // P.Impidimp,
         ],
       },
       greatball: {
@@ -2605,7 +2605,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Sneasel, P.Sableye, P.Deino,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Morpeko,
+          // P.Morpeko,
         ]
       },
       ultraball: {
@@ -2625,8 +2625,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Snover, P.Cubchoo, P.Sneasel,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Snom, Potw(P.Mr_Mime, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}),
-          P.Eiscue,
+          // P.Snom, Potw(P.Mr_Mime, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}),
+          // P.Eiscue,
         ],
       }
     },
@@ -2642,7 +2642,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Durant, P.Togedemaru,
         ],
         [CATCH_CHARM_SWSH]: [
-          Potw(P.Meowth, {form: 'galarian'}), P.Cufant,
+          // Potw(P.Meowth, {form: 'galarian'}), P.Cufant,
         ]
       },
       ultraball: {
@@ -2650,7 +2650,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Excadrill,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Corviknight, Potw(P.Stunfisk, {form: 'galarian'}), P.Duraludon,
+          // P.Corviknight, Potw(P.Stunfisk, {form: 'galarian'}), P.Duraludon,
         ],
       }
     },
@@ -2663,8 +2663,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Aron,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Rookidee, Potw(P.Zigzagoon, {form: 'galarian'}), P.Wooloo,
-          P.Rolycoly,
+          // P.Rookidee, Potw(P.Zigzagoon, {form: 'galarian'}), P.Wooloo,
+          // P.Rolycoly,
         ]
       },
       greatball: {
@@ -2678,8 +2678,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Relicanth,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Silicobra, Potw(P.Yamask, {form: 'galarian'}), P.Stonjourner,
-          Potw(P.Eiscue, {form: 'ice_face'}),
+          // P.Silicobra, Potw(P.Yamask, {form: 'galarian'}), P.Stonjourner,
+          // Potw(P.Eiscue, {form: 'ice_face'}),
         ]
       }
     },
@@ -2693,7 +2693,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Spheal,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Skwovet, P.Applin,
+          // P.Skwovet, P.Applin,
         ]
       },
       greatball: {
@@ -2705,7 +2705,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Audino,
         ],
         [CATCH_CHARM_SWSH]: [
-          Potw(P.Stunfisk, {form: 'galarian'}),
+          // Potw(P.Stunfisk, {form: 'galarian'}),
         ]
       }
     },
@@ -2718,7 +2718,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Venipede, P.Fletchling,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Yamper,
+          // P.Yamper,
         ]
       },
       greatball: {
@@ -2729,7 +2729,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Electabuzz, P.Treecko,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Arrokuda, Potw(P.Ponyta, {form: 'galarian'}), P.Morpeko, P.Dreepy,
+          // P.Arrokuda, Potw(P.Ponyta, {form: 'galarian'}), P.Morpeko, P.Dreepy,
         ]
       }
     },
@@ -2740,7 +2740,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Lotad, P.Baltoy, P.Combee, P.Duskull, P.Gothita, P.Mantyke,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Blipbug, P.Nickit, P.Gossifleur,
+          // P.Blipbug, P.Nickit, P.Gossifleur,
         ]
       },
       greatball: {
@@ -2752,7 +2752,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Swablu, P.Cryogonal, P.Carbink,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Milcery,
+          // P.Milcery,
         ]
       }
     },
@@ -2766,7 +2766,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Abra, P.Exeggcute,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Hatenna,
+          // P.Hatenna,
         ]
       },
       greatball: {
@@ -2777,7 +2777,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Jynx, P.Magmar,
         ],
         [CATCH_CHARM_SWSH]: [
-          Potw(P.Corsola, {form: 'galarian'}), P.Sinistea, P.Indeedee, P.Snom,
+          // Potw(P.Corsola, {form: 'galarian'}), P.Sinistea, P.Indeedee, P.Snom,
         ]
       },
       ultraball: {
@@ -2785,7 +2785,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Larvesta,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Duraludon,
+          // P.Duraludon,
         ]
       }
     },
@@ -2800,7 +2800,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Poliwag, P.Shinx, P.Lillipup, P.Sandile,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Chewtle, P.Impidimp,
+          // P.Chewtle, P.Impidimp,
         ]
       },
       greatball: {
@@ -2815,9 +2815,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Bagon, P.Beldum, P.Gible,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Sizzlipede, Potw(P.Meowth, {form: 'galarian'}),
-          Potw(P.Farfetchd, {form: 'galarian'}), P.Cufant, P.Falinks,
-          P.Clobbopus, P.Pincurchin, Potw(P.Darumaka, {form: 'galarian'}),
+          // P.Sizzlipede, Potw(P.Meowth, {form: 'galarian'}),
+          // Potw(P.Farfetchd, {form: 'galarian'}), P.Cufant, P.Falinks,
+          // P.Clobbopus, P.Pincurchin, Potw(P.Darumaka, {form: 'galarian'}),
         ]
       }
     },
@@ -3267,7 +3267,7 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Turtonator]: ['charcoal'],
   [P.Togedemaru]: ['electricseed'],
   [P.Mimikyu]: ['chesto'],
-  [P.Bruxish]: ['razorfang'],
+  [P.Bruxish]: ['razorfang', 'goldteeth'],
   [P.Drampa]: ['persim'],
   [P.Jangmo_o]: ['razorclaw'],
   [P.Hakamo_o]: ['razorclaw'],
@@ -3275,11 +3275,14 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Greedent]: ['sitrus'],
   [P.Dottler]: ['psychicseed'],
   [P.Orbeetle]: ['psychicseed'],
+  [P.Applin]: ['tartapple', 'sweetapple'],
   [P.Sirfetchd]: ['leek'],
   [P.Snom]: ['snowball'],
   [P.Cufant]: ['laggingtail'],
   [P.Copperajah]: ['laggingtail'],
   [P.Kleavor]: ['wood'],
+  // [P.Toedschool]: ['tinymushroom'],
+  // [P.Toedscreul]: ['bigmushroom'],
   // [P.Great_Tusk]: ['boosterenergy'],
   // [P.Brute_Bonnet]: ['boosterenergy'],
   // [P.Sandy_Shocks]: ['boosterenergy'],
@@ -3294,8 +3297,6 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   // [P.Iron_Thorns]: ['boosterenergy'],
   // [P.Iron_Bundle]: ['boosterenergy'],
   // [P.Iron_Valiant]: ['boosterenergy'],
-  // [P.Toedschool]: ['tinymushroom'],
-  // [P.Toedscreul]: ['bigmushroom'],
 }
 
 /** 15% chance of finding an item. These items tend to be more common or topical. */

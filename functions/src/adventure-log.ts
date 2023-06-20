@@ -269,6 +269,22 @@ export async function updatePokedex(
   })
 }
 
+/**
+ * A version of updatePokedex that writes only (or crashes) without any reads
+ * or meta-doc interaction.
+ */
+export async function updateOnlyPokedex(
+  t: FirebaseFirestore.Transaction,
+  opts: PokedexOptions
+) {
+  const {userId, speciesId} = opts
+  console.debug(`Update Pokédex: ${JSON.stringify(opts)}`)
+  const ref = db.collection('users').doc(userId).collection('adventureLog').doc('pokedex0')
+  await t.update(ref, {
+    badges: FieldValue.arrayUnion(new TeamsBadge(speciesId).toSimple())
+  })
+}
+
 export async function readPokedex(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.pokedex.slice(0, opts.limit || metadata.pokedex.length)
