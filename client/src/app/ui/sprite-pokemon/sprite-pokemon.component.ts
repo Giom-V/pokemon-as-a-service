@@ -5,6 +5,7 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types'
 import {Badge} from '../../../../../shared/src/badge3'
 import {pkmn} from '../../../../../shared/src/sprites'
 import * as P from '../../../../../shared/src/type-pokemon'
+import * as I from '../../../../../shared/src/type-pokemon-ids'
 import { PokedexDialog } from 'src/app/dialogs/pokedex/pokedex.component';
 import { ManagerService } from 'src/app/dialogs/manager.service';
 import { ElementRef } from '@angular/core';
@@ -178,6 +179,12 @@ export class SpritePokemonComponent implements OnChanges {
         } else {
           this.src = pkmn(path)
         }
+      } else if (pkmnBadge.id === I.Zacian && this.held === 'rustedsword') {
+        pkmnBadge.personality.form = 'crowned_sword'
+        this.src = pkmn(pkmnBadge.toSprite())
+      } else if (pkmnBadge.id === I.Zamazenta && this.held === 'rustedshield') {
+        pkmnBadge.personality.form = 'crowned_shield'
+        this.src = pkmn(pkmnBadge.toSprite())
       } else {
         this.src = pkmn(pkmnBadge.toSprite())
       }

@@ -1,7 +1,7 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT, zMove } from "./movepool"
 import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
 import { ConditionMap } from "./status"
-import { BadgeId, Type } from "../../../shared/src/pokemon/types"
+import { BadgeId, Type, types } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../../../shared/src/type-move-meta"
 import * as P from '../../../shared/src/type-pokemon'
 import {BattleItemId} from '../../../shared/src/type-item'
@@ -70,14 +70,14 @@ const itemTechnicalRecord = (move: MoveId) => {
 }
 
 const boostType = (type: Type) => {
-  return (_, __, move) => {
+  return ({move}) => {
     if (move.type === type) move.power *= 1.2
     return new Log()
   }
 }
 
 const gem = (type: Type) => {
-  return (caster, __, move) => {
+  return ({caster, move}) => {
     if (move.type === type && move.power > 0) {
       move.power *= 1.3
       caster.heldItemConsumed = true
@@ -256,20 +256,16 @@ export function complexZCrystal(zLookup: MoveId): Item {
         for (const h of entry.holder) {
           const holder = new TeamsBadge(h)
           if (caster.badge.id === holder.id) {
-            return true
-          }
-          if (!holder.form || holder.form === caster.badge.personality.form) {
-            return true
+            if (!holder.form || holder.form === caster.badge.personality.form) {
+              return true
+            }
           }
         }
-        return true
+        return false
       })()
 
       if (!isValidHolder) {
-        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
-      }
-      if (entry.holder.filter(x => x === caster.badge.toLegacyString()).length === 0) {
-        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate (debug:reason 1)`)
       }
       const hasValidMove = (() => {
         for (let i = 0; i < caster.move.length; i++) {
@@ -280,7 +276,7 @@ export function complexZCrystal(zLookup: MoveId): Item {
         return -1
       })()
       if (hasValidMove === -1) {
-        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate (debug:reason 2)`)
       }
       const zMovepool = {...Movepool[zLookup]}
       // Add to the first slot of the Pokemon's move.
@@ -675,7 +671,7 @@ export const Inventory: Inventory = {
     },
   },
   kingsrock: {
-    onCasterMove: (_, target) => {
+    onCasterMove: ({target}) => {
       if (Math.random() < 0.1) {
         // Activate flinch
         APPLY_TEMP_STATUS(target, ConditionMap.Flinch)
@@ -684,7 +680,7 @@ export const Inventory: Inventory = {
     },
   },
   leek: {
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: ({caster, move}) => {
       // Boosts critical-hit ratio for these birds
       if (caster.species === `Farfetch'd` ||
           caster.species === `Sirfetch'd`) {
@@ -703,7 +699,7 @@ export const Inventory: Inventory = {
     },
   },
   lifeorb: {
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: ({caster, move}) => {
       if (getCondition(caster, 'Raid')) return new Log()
       move.power *= 1.3
       return new Log()
@@ -723,7 +719,7 @@ export const Inventory: Inventory = {
     },
   },
   luckypunch: {
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: ({caster, move}) => {
       if (caster.species === 'Chansey') {
         // Doubles Chansey's critical-hit ratio
         move.criticalHit *= 3
@@ -742,7 +738,7 @@ export const Inventory: Inventory = {
     },
   },
   scopelens: {
-    onCasterMove: (_, __, move) => {
+    onCasterMove: ({move}) => {
       move.criticalHit *= 2
       return new Log()
     },
@@ -765,7 +761,7 @@ export const Inventory: Inventory = {
     }
   },
   souldew: {
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: ({caster, move}) => {
       // Increases Psychic/Dragon type moves
       if (caster.species === 'Latias' || caster.species === 'Latios') {
         if (move.type === 'Dragon' || move.type === 'Psychic') {
@@ -826,7 +822,7 @@ export const Inventory: Inventory = {
     onCasterMove: boostType('Water'),
   },
   razorfang: {
-    onCasterMove: (_, target) => {
+    onCasterMove: ({target}) => {
       if (Math.random() < 0.1) {
         // Activate flinch
         APPLY_TEMP_STATUS(target, ConditionMap.Flinch)
@@ -835,13 +831,13 @@ export const Inventory: Inventory = {
     },
   },
   razorclaw: {
-    onCasterMove: (_, __, move) => {
+    onCasterMove: ({move}) => {
       move.criticalHit *= 2
       return new Log()
     },
   },
   widelens: {
-    onCasterMove: (_, __, move) => {
+    onCasterMove: ({move}) => {
       move.accuracy *= 1.1
       return new Log()
     },
@@ -904,7 +900,7 @@ export const Inventory: Inventory = {
     },
   },
   expertbelt: {
-    onCasterMove: (caster, target, move) => {
+    onCasterMove: ({target, move}) => {
       const typeEffective = typeMultiplier(target, move.type)
       if (typeEffective.mult > 1) {
         move.power *= 1.2
@@ -985,7 +981,7 @@ export const Inventory: Inventory = {
     },
   },
   adamantorb: {
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: ({caster, move}) => {
       if (caster.species === 'Dialga') {
         if (move.type === 'Steel' || move.type === 'Dragon') {
           move.power *= 1.2
@@ -995,7 +991,7 @@ export const Inventory: Inventory = {
     },
   },
   griseousorb: {
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: ({caster, move}) => {
       if (caster.species === 'Girantina') {
         if (move.type === 'Ghost' || move.type === 'Dragon') {
           move.power *= 1.2
@@ -1005,7 +1001,7 @@ export const Inventory: Inventory = {
     },
   },
   lustrousorb: {
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: ({caster, move}) => {
       if (caster.species === 'Palkia') {
         if (move.type === 'Water' || move.type === 'Dragon') {
           move.power *= 1.2
@@ -1728,7 +1724,7 @@ export const Inventory: Inventory = {
     }
   },
   protectivepads: {
-    onCasterMove: (_, __, move) => {
+    onCasterMove: ({move}) => {
       move.contact = false // Always override
       return new Log()
     }
@@ -1955,48 +1951,114 @@ export const Inventory: Inventory = {
     }
   },
   blunderpolicy: {
-    onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
+    onMiss: (inp) => {
+      const log = new Log()
+      log.add(`${inp.caster.species} handed in their Blunder Policy`)
+      log.push(BUFF_STAT(inp.caster, inp, 'speed', 2))
+      return log
     }
   },
   ejectpack: {
-    onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
+    onAfterTargetMove: (inp) => {
+      const {caster} = inp
+      // Check whether caster stats were lowered.
+      let switchOut = false
+      const log = new Log()
+      for (const v of Object.values(caster.statBuffs)) {
+        if (v < 0) {
+          switchOut = true
+        }
+      }
+      if (switchOut) {
+        log.add(`${caster.species}'s Eject Pack activated`)
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        log.push(APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+          `${caster.species} is nope-ing out of here!`))
+      }
+      return log
     }
   },
-  heavydutyboots: {
-    onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
-    }
-  },
+  heavydutyboots: {}, // See applyEntryHazards
   roomservice: {
-    onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
+    onAfterTargetMove: (inp) => {
+      const log = new Log()
+      if (inp.field.trickRoom) {
+        log.add(`${inp.caster.species} called for Room Service`)
+        log.add(`* ding ding *`)
+        log.push(BUFF_STAT(inp.caster, inp, 'speed', -1))
+        inp.caster.heldItemConsumed = true
+        inp.caster.heldItemTotallyConsumed = true
+      }
+      return log
     }
   },
   throatspray: {
-    onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
-    }
+    onCasterMove: (inp) => {
+      const log = new Log()
+      if (inp.move.sound) {
+        log.add(`${inp.caster.species} took a shot of Throat Spray`)
+        log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 1))
+        inp.caster.heldItemConsumed = true
+        inp.caster.heldItemTotallyConsumed = true
+      }
+      return log
+    },
   },
-  utilityumbrella: {
-    onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
-    }
-  },
+  utilityumbrella: {}, // See weather.ts
   rustedsword: {
     onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
+      if (caster.species !== 'Zacian') {
+        return new Log()
+      }
+      const log = new Log()
+      log.add('Zacian picked up the Rusted Sword')
+      log.add('Zacian is transforming!')
+      // Apply stat changes
+      caster.attack *= 170/130
+      caster.speed *= 148/138
+      log.add(`Zacian's Intrepid Sword activated`)
+      caster.statBuffs.attack++
+      return log
     }
   },
   rustedshield: {
     onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
+      if (caster.species !== 'Zamazenta') {
+        return new Log()
+      }
+      const log = new Log()
+      log.add('Zamazenta picked up the Rusted Shield')
+      log.add('Zamazenta is transforming!')
+      // Apply stat changes
+      caster.defense *= 145/115
+      caster.spDefense *= 145/115
+      caster.speed *= 128/138
+      log.add(`Zamazenta's Dauntless Shield activated`)
+      caster.statBuffs.defense++
+      return log
     }
   },
   legendplate: {
-    onBattleStart: (caster) => {
-      return new Log().add('Caster consumed Max Honey')
+    onBattleStart: (caster, target) => {
+      const log = new Log()
+      if (caster.species !== 'Arceus') {
+        return log
+      }
+      // Compute ideal type to use
+      let idealMultiplier = 0
+      let idealType: Type = 'Normal'
+      for (let i = 0; i < 18; i++) {
+        const {mult} = typeMultiplier(target, types[i])
+        if (mult > idealMultiplier) {
+          idealType = types[i]
+          idealMultiplier = mult
+        }
+      }
+      caster.type1 = idealType
+      log.add(`Arceus drew upon the power of the Legend Plate!`)
+      log.add(`Arceus became ${idealType}-type!`)
+      return log
     }
   },
 }

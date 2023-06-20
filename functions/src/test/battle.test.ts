@@ -411,7 +411,17 @@ test('Critical Hits', t => {
   t.is(razorLeafCrit.chance, 0.125)
 
   const razorLeafScope = {...Movepool['Razor Leaf']}
-  Inventory.scopelens!.onCasterMove!(MAGIKARP, MAGIKARP, razorLeafScope, false)
+  
+  Inventory.scopelens!.onCasterMove!({
+    caster: MAGIKARP,
+    target: MAGIKARP,
+    casters: [MAGIKARP],
+    targets: [MAGIKARP],
+    field: FIELD_BAY,
+    move: razorLeafScope,
+    prefix: 'Your',
+    targetPrefix: 'Opposing',
+  }, false)
   const scopeCrit = criticalHit(CUBONE, razorLeafScope)
   t.is(scopeCrit.chance, 1)
 
@@ -421,7 +431,16 @@ test('Critical Hits', t => {
   t.is(superluckCrit.chance, 1)
 
   const razorLeafLuckScope = {...Movepool['Razor Leaf']}
-  Inventory.scopelens!.onCasterMove!(MAGIKARP, MAGIKARP, razorLeafLuckScope, false)
+  Inventory.scopelens!.onCasterMove!({
+    caster: MAGIKARP,
+    target: MAGIKARP,
+    casters: [MAGIKARP],
+    targets: [MAGIKARP],
+    field: FIELD_BAY,
+    move: razorLeafScope,
+    prefix: 'Your',
+    targetPrefix: 'Opposing',
+  }, false)
   AbilityDex.SuperLuck.onMoveUsed?.(MAGIKARP, razorLeafLuckScope)
   const superluckScopeCrit = criticalHit(CUBONE, razorLeafLuckScope)
   t.is(superluckScopeCrit.chance, 1)

@@ -124,6 +124,9 @@ function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, party: Po
 
 function applyEntryHazards(field: Field, prefix: Prefix, pkmn: Pokemon, party: Pokemon[]): Log {
   const log = new Log()
+  if (pkmn.heldItemKey === 'heavydutyboots' && !pkmn.heldItemConsumed) {
+    return log // Skip all entry hazards 
+  }
   const side = field.sides[prefix]
   // Note: Raid bosses appear on the field before entry hazards, so they do not
   // get affected and thus we do not need to calculate separate damage ratios.
@@ -259,7 +262,7 @@ export function attack(params: AttackParams): Log {
   }
 
   if (casterItem && !caster.heldItemConsumed && !field.magicRoom) {
-    log.push(casterItem.onCasterMove?.(caster, target, move, caster.heldItemConsumed))
+    log.push(casterItem.onCasterMove?.(moveInput, caster.heldItemConsumed))
   }
   if (field.weather) {
     log.push(field.weather.onCasterMove?.(caster, target, move))
@@ -405,10 +408,16 @@ export function attack(params: AttackParams): Log {
           if (move.onMiss) {
             log.push(move.onMiss(moveInput))
           }
+          if (caster.heldItem?.onMiss) {
+            log.push(caster.heldItem.onMiss(moveInput))
+          }
         } else {
           log.add('The attack missed!')
           if (move.onMiss) {
             log.push(move.onMiss(moveInput))
+          }
+          if (caster.heldItem?.onMiss) {
+            log.push(caster.heldItem.onMiss(moveInput))
           }
         }
         return

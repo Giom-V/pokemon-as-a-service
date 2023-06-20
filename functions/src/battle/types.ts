@@ -209,7 +209,7 @@ export interface Item {
   /**
    * Logic to run right before you use a move.
    */
-  onCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
+  onCasterMove?:  (input: MoveInput, consumed: boolean) => Log
   /**
    * Logic to run right before a move will hit you.
    */
@@ -222,6 +222,10 @@ export interface Item {
    * Logic to run right after a move hits you.
    */
   onAfterTargetMove?:  (input: MoveInput, consumed: boolean, damage: number) => Log
+  /**
+   * Logic to run if the move misses the target.
+   */
+  onMiss?: (input: MoveInput) => Log
   /**
    * Logic to run at the end of each turn.
    */

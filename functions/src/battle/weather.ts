@@ -83,7 +83,10 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
     onActivation: () => {
       return new Log().add('It is bright and sunny.')
     },
-    onCasterMove: (_, __, move) => {
+    onCasterMove: (caster, __, move) => {
+      if (caster.heldItemKey === 'utilityumbrella' && !caster.heldItemConsumed) {
+        return nop()
+      }
       if (move.type === 'Fire') {
         // Boost Fire power by 1.5x
         move.power *= 1.5
@@ -102,7 +105,10 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
       return new Log()
         .add('It has started to rain.')
     },
-    onCasterMove: (_, __, move) => {
+    onCasterMove: (caster, __, move) => {
+      if (caster.heldItemKey === 'utilityumbrella' && !caster.heldItemConsumed) {
+        return nop()
+      }
       if (move.type === 'Water') {
         move.power *= 1.5
       } else if (move.type === 'Fire') {
@@ -121,7 +127,10 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
         .add('It has started to rain.')
         .add('A surge of electrictiy covered the field.')
     },
-    onCasterMove: (_, __, move) => {
+    onCasterMove: (caster, __, move) => {
+      if (caster.heldItemKey === 'utilityumbrella' && !caster.heldItemConsumed) {
+        return nop()
+      }
       if (move.type === 'Water') {
         move.power *= 1.5
       } else if (move.type === 'Fire') {

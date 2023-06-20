@@ -362,17 +362,17 @@ const POWER_BY_HP = (input: MoveInput) => {
   return new Log()
 }
 
-const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string) => {
-  if (target.heldItem && !target.heldItemConsumed) {
+const FORCE_CONSUME = (inp: MoveInput, msg: string) => {
+  if (inp.target.heldItem && !inp.target.heldItemConsumed) {
     // Nom nom
-    target.heldItem.onCasterMove?.(caster, target, move, false)
-    target.heldItem.onTargetMove?.(caster, target, move, false)
-    target.heldItemConsumed = true
-    const itemLookup = ITEMS[target.heldItemKey!]
-    const hiLabel = itemLookup.label ?? target.heldItemKey
-    const log = new Log().add(`${caster.species} ${msg} ${target.species}'s ${hiLabel}!`)
+    inp.target.heldItem.onCasterMove?.(inp, false)
+    inp.target.heldItem.onTargetMove?.(inp.caster, inp.target, inp.move, false)
+    inp.target.heldItemConsumed = true
+    const itemLookup = ITEMS[inp.target.heldItemKey!]
+    const hiLabel = itemLookup.label ?? inp.target.heldItemKey
+    const log = new Log().add(`${inp.caster.species} ${msg} ${inp.target.species}'s ${hiLabel}!`)
     if (itemLookup.category !== 'berry') {
-      log.add(`${caster.species} spit the ${hiLabel} back out, as it is not actually food.`)
+      log.add(`${inp.caster.species} spit the ${hiLabel} back out, as it is not actually food.`)
       log.add(`That's really gross.`)
       log.add(`Looks like it will need a deep clean. Better not use it for the rest of the battle.`)
     }
@@ -1599,8 +1599,8 @@ export const Movepool: Movepool = {
     type: 'Bug',
     flavor: 'The user eats the target\'s held item.',
     aoe: 'Single Opponent', contact: true,
-    onAfterMove: ({caster, target, move}) => {
-      return FORCE_CONSUME(caster, target, move, 'ate the')
+    onAfterMove: (inp) => {
+      return FORCE_CONSUME(inp, 'ate the')
     }
   },
   'Bug Buzz': {
@@ -5511,11 +5511,8 @@ export const Movepool: Movepool = {
       }
       return log
     },
-    onAfterMove: ({caster, target, move}) => {
-      if (target.heldItem && !target.heldItemConsumed) {
-        return FORCE_CONSUME(caster, target, move, 'knocked off')
-      }
-      return nop()
+    onAfterMove: (inp) => {
+      return FORCE_CONSUME(inp, 'knocked off')
     }
   },
   'Kowtow Cleave': {
@@ -7303,8 +7300,8 @@ export const Movepool: Movepool = {
     type: 'Flying',
     flavor: 'The user swoops down and plucks an item from the target.',
     aoe: 'Single Opponent', contact: true,
-    onAfterMove: ({caster, target, move}) => {
-      return FORCE_CONSUME(caster, target, move, 'plucked the')
+    onAfterMove: (inp) => {
+      return FORCE_CONSUME(inp, 'plucked the')
     }
   },
   'Poison Fang': {
