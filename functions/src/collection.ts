@@ -26,7 +26,9 @@ import randomItem from '../../shared/src/random-item';
 import * as S from '../../shared/src/server-types';
 import {F} from '../../shared/src/server-types';
 import {PokeballId} from '../../shared/src/items-list';
+import {item} from '../../shared/src/sprites';
 import * as A from './adventure-log'
+import { sendNotification } from './notifications';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -244,6 +246,9 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       if (lure !== undefined && LureArr.includes(lure)) {
         // All Lure Pokemon are going to be a variant
         badge.personality.variant = randomVariant(dbPkmn)
+      }
+      if (pokeball === 'luxuryball') {
+        badge.personality.affectionate = true
       }
       badge.personality.pokeball = pokeball
       badge.personality.location = locationId || user.location
@@ -538,7 +543,7 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
         try {
           const badge = id.startsWith('potw-') ? Badge.fromLegacy(id).toString() : id as PokemonId
           receivedItems.push(...v2Release(user, badge, count))
-          await A.updatePokedex(t._raw, {
+          await A.updateOnlyPokedex(t._raw, {
             userId,
             speciesId: new Badge(badge).toLegacyString(),
           })
@@ -715,6 +720,29 @@ export const swarm_vote = functions.https.onCall(async (data: F.SwarmVote.Req, c
       data,
     }
   })
+})
+
+export const swarm_notify = functions.firestore.document('test/swarm').onUpdate(async (change) => {
+  const {before, after} = change
+  if (Object.keys(after.data().users).length === 0) {
+    // Reset
+    const users = Object.keys(before.data().users)
+    for (const u of users) {
+      const userRef = db.collection('users').doc(u)
+      const userDoc = await userRef.get<Users.Doc>()
+      const user = userDoc.data()
+      sendNotification(user, {
+        category: 'GAME_EVENT',
+        title: 'Mass Outbreaks have changed!',
+        body: `Pokémon migrations have changed. Explore the world to see what's new.`,
+        link: '/pokemon/catch',
+        icon: Sprite.item('pokeball'),
+      })
+      await userRef.update({
+        notifications: user.notifications
+      })
+    }
+  }
 })
 
 export const tag = functions.https.onCall(async (data: F.Tag.Req, context): Promise<F.Tag.Res> => {

@@ -5,25 +5,24 @@ import * as P from './type-pokemon'
 
 /**
  * ```@markdown
- * potw-004 Charmander (2)
- * potw-155 Cyndaquil (2)
- * potw-041 Zubat (1)
- * potw-131 Lapras (1)
- * potw-058 Growlithe (1)
- * potw-039 Jigglypuff (1)
- * potw-072 Tentacool (1)
- * potw-393 Piplup (1)
- * undefined votes in total
- * ^ the data structure was updated last time and I didn't update the script
+ * potw-116 Horsea (2)
+ * potw-010 Caterpie (2)
+ * potw-252 Treecko (2)
+ * potw-239 Elekid (1)
+ * potw-063 Abra (1)
+ * potw-782 Jangmo-o (1)
+ * potw-016 Pidgey (1)
+ * potw-759 Stufful (1)
+ * 25 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Cyndaquil,
-  'Asia': P.Charmander,
-  'Australia / New Zealand': P.Zubat,
-  'Mediterranean': P.Lapras,
-  'North America': P.Growlithe,
-  "North Europe": P.Jigglypuff,
-  "Pacific Islands": P.Piplup,
-  "South America": P.Tentacool,
+  'Africa / Middle East': P.Caterpie,
+  'Asia': P.Abra,
+  'Australia / New Zealand': P.Stufful,
+  'Mediterranean': P.Horsea,
+  'North America': P.Elekid,
+  "North Europe": P.Pidgey,
+  "Pacific Islands": P.Jangmo_o,
+  "South America": P.Treecko,
 }

@@ -47,7 +47,7 @@ async function main() {
     console.log(p, pkmn.species, `(${vmap.get(p)})`)
   })
 
-  console.log(`${users.length} votes in total`)
+  console.log(`${Object.keys(users).length} votes in total`)
 }
 
 (async function() {
@@ -57,7 +57,7 @@ async function main() {
       // node swarm-results.js reset
       const db = admin.firestore()
       await db.collection('test').doc(getDocId()).set({
-        users: [],
+        users: {},
         votes: {}
       })
       console.log('Reset votes')

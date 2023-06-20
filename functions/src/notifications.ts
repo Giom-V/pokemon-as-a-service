@@ -28,6 +28,9 @@ export function sendNotification(user: Users.Doc, details: Notification) {
     cat: details.category,
     icon: details.icon,
   }
+  if (!user.settings?.notification?.[details.category]) {
+    return // Bail
+  }
   const sendInAppNotification = user.settings?.notification?.[details.category].inapp ?? true
   const sendFcmNotification = user.settings?.notification?.[details.category].push ?? true
   // Inline update of user.notifications.
