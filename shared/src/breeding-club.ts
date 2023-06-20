@@ -7,12 +7,12 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Winner: Onix¹, Onix², Onix³, Onix⁴  (Send: Steelix², Steelix⁴, Steelix¹, Steelix³)
+// Winner: Croagunk¹ Male, Croagunk¹ Female, Croagunk² Male, Croagunk² Female, Croagunk³ Male, Croagunk³ Female, Croagunk⁴ Male, Croagunk⁴ Female  (Send: Croagunk² Female, Croagunk³ Female, Toxicroak² Female, Toxicroak³ Female, Croagunk² Male, Toxicroak¹ Male, Croagunk³ Male, Croagunk⁴ Male, Toxicroak³ Male, Croagunk¹ Male, Croagunk⁴ Female, Toxicroak⁴ Female, Croagunk¹ Female, Toxicroak¹ Female, Toxicroak² Male, Toxicroak⁴ Male)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Onix,
+  P.Croagunk,
 ]
 
 /**
@@ -20,14 +20,14 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Onix, {var: 1}),
-  Potw(P.Onix, {var: 2}),
-  Potw(P.Onix, {var: 3}),
-  Potw(P.Onix, {var: 4}),
-  Potw(P.Steelix, {var: 1}),
-  Potw(P.Steelix, {var: 2}),
-  Potw(P.Steelix, {var: 3}),
-  Potw(P.Steelix, {var: 4}),
+  Potw(P.Croagunk, {var: 1}),
+  Potw(P.Croagunk, {var: 2}),
+  Potw(P.Croagunk, {var: 3}),
+  Potw(P.Croagunk, {var: 4}),
+  Potw(P.Toxicroak, {var: 1}),
+  Potw(P.Toxicroak, {var: 2}),
+  Potw(P.Toxicroak, {var: 3}),
+  Potw(P.Toxicroak, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -362,4 +362,12 @@ export const history: BadgeId[] = [
   Potw(P.Carracosta, {var: 1}),
   Potw(P.Carracosta, {var: 2}),
   Potw(P.Carracosta, {var: 3}),
+  Potw(P.Onix, {var: 1}),
+  Potw(P.Onix, {var: 2}),
+  Potw(P.Onix, {var: 3}),
+  Potw(P.Onix, {var: 4}),
+  Potw(P.Steelix, {var: 1}),
+  Potw(P.Steelix, {var: 2}),
+  Potw(P.Steelix, {var: 3}),
+  Potw(P.Steelix, {var: 4}),
 ]
