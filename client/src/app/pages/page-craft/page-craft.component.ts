@@ -10,6 +10,10 @@ import { ItemId, ITEMS } from '../../../../../shared/src/items-list';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { EngagementService } from 'src/app/engagement.service';
 
+interface RecipeUI extends Recipe {
+  label: string
+}
+
 @Component({
   selector: 'page-craft',
   templateUrl: './page-craft.component.html',
@@ -21,10 +25,10 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   user: Users.Doc
   processedRecipes = false
   craftItems: [string, number][] = []
-  availableRecipes: Record<RecipeCategory, Recipe[]> = {
+  availableRecipes: Record<RecipeCategory, RecipeUI[]> = {
     crafting: [], tmmachine: [], bait: [],
   }
-  unavailableRecipes: Record<RecipeCategory, Recipe[]> = {
+  unavailableRecipes: Record<RecipeCategory, RecipeUI[]> = {
     crafting: [], tmmachine: [], bait: [],
   }
   selectedKey?: RecipeId
@@ -86,11 +90,12 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       this.availableRecipes = {crafting: [], tmmachine: [], bait: []}
       this.unavailableRecipes = {crafting: [], tmmachine: [], bait: []}
       Object.entries(Recipes).forEach(([key, value]) => {
+        (value as RecipeUI).label = ITEMS[value.output].label
         const available = this.isAvailable(value, args)
         if (available === true) {
-          this.availableRecipes[value.category].push(value)
+          this.availableRecipes[value.category].push(value as RecipeUI)
         } else {
-          this.unavailableRecipes[value.category].push(value)
+          this.unavailableRecipes[value.category].push(value as RecipeUI)
           this.reasons[value.output] = available // Returns unlock msg 
         }
       })

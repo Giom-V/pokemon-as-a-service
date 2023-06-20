@@ -31,14 +31,16 @@
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <strong>Available TMs</strong>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of availableRecipes.tmmachine" (click)="openCraftingDialog(recipe.output)">
+    <button mat-button *ngFor="let recipe of availableRecipes.tmmachine" (click)="openCraftingDialog(recipe.output)">
       <sprite-item item="{{recipe.output}}"></sprite-item>
+      {{recipe.label}}
     </button>
   </ul>
   <strong>Unavailable TMs</strong>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of unavailableRecipes.tmmachine" (click)="reportError(recipe.output)">
+    <button mat-button *ngFor="let recipe of unavailableRecipes.tmmachine" (click)="reportError(recipe.output)" disabled>
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
+      {{recipe.label}}
     </button>
   </ul>
 </collapsible-card>
