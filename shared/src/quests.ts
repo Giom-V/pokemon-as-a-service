@@ -2169,43 +2169,6 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'klawf-titan',
   }]
 }, {
-  badge: 'catch-champ',
-  title: 'Catching Champion',
-  condition: ({pokemon}) => Object.values(pokemon).reduce((p, c) => p + c),
-  hints: [{
-    description: 'Catch 50 Pokémon.',
-    count: 50,
-    sprite: 'potw-item-pokeball',
-  }, {
-    description: 'Catch 200 Pokémon.',
-    count: 200,
-    sprite: 'potw-item-greatball',
-  }, {
-    description: 'Catch 500 Pokémon.',
-    count: 500,
-    sprite: 'potw-item-ultraball',
-  }, {
-    description: 'Catch 1000 Pokémon.',
-    count: 1000,
-    sprite: 'potw-item-safariball',
-  }, {
-    description: 'Catch 2500 Pokémon.',
-    count: 2500,
-    sprite: 'potw-item-lureball',
-  }, {
-    description: 'Catch 5000 Pokémon.',
-    count: 5000,
-    sprite: 'potw-item-premierball',
-  }, {
-    description: 'Catch 10,000 Pokémon.',
-    count: 10000,
-    sprite: 'potw-item-cherishball',
-  }, {
-    description: 'Catch 25,000 Pokémon.',
-    count: 25000,
-    sprite: 'potw-item-masterball',
-  }]
-}, {
   badge: 'forbes',
   title: 'Player Income',
   condition: (r) => calculateNetWorth(r as unknown as Users.Doc),
@@ -2742,6 +2705,43 @@ export const CATCH_TYPE_ACHIEVEMENTS: Medal[] = [{
     count: 2500,
     sprite: 'type-poison5',
   }], // No more after gen 5
+}, {
+  badge: 'catch-champ',
+  title: 'Catching Champion',
+  condition: ({pokemon}) => Object.values(pokemon).reduce((p, c) => p + c),
+  hints: [{
+    description: 'Catch 50 Pokémon.',
+    count: 50,
+    sprite: 'potw-item-pokeball',
+  }, {
+    description: 'Catch 200 Pokémon.',
+    count: 200,
+    sprite: 'potw-item-greatball',
+  }, {
+    description: 'Catch 500 Pokémon.',
+    count: 500,
+    sprite: 'potw-item-ultraball',
+  }, {
+    description: 'Catch 1000 Pokémon.',
+    count: 1000,
+    sprite: 'potw-item-safariball',
+  }, {
+    description: 'Catch 2500 Pokémon.',
+    count: 2500,
+    sprite: 'potw-item-lureball',
+  }, {
+    description: 'Catch 5000 Pokémon.',
+    count: 5000,
+    sprite: 'potw-item-premierball',
+  }, {
+    description: 'Catch 10,000 Pokémon.',
+    count: 10000,
+    sprite: 'potw-item-cherishball',
+  }, {
+    description: 'Catch 25,000 Pokémon.',
+    count: 25000,
+    sprite: 'potw-item-masterball',
+  }]
 }]
 
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{

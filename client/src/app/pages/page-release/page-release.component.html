@@ -30,9 +30,11 @@
     <p>
       {{releaseText}}
     </p>
-    <span *ngIf="releaseShiny">including {{releaseShiny}} shinies</span>
-    <span *ngIf="releaseShinyVar">including {{releaseShinyVar}} shiny variants</span>
-    <span *ngIf="releaseEvent">including {{releaseEvent}} event Pokémon</span>
+    <ul>
+      <li *ngIf="releaseShiny">Including {{releaseShiny}} shinies</li>
+      <li *ngIf="releaseShinyVar">Including {{releaseShinyVar}} shiny variants</li>
+      <li *ngIf="releaseEvent">including {{releaseEvent}} event Pokémon</li>
+    </ul>
     <br>
     <mat-slide-toggle [(ngModel)]="confirmSwitch" *ngIf="releaseShiny || releaseShinyVar || releaseEvent">
       I understand

@@ -226,8 +226,8 @@ sprite-pokemon.battler.n23 {
 
 sprite-pokemon.completed-boss {
   filter: contrast(0);
-  transform: translateY(-50px);
-  animation: recontrastboss 1s 1 linear;
+  transform: translateY(-60px) scale(0.5);
+  animation: recontrastboss 1.25s 1 linear;
   animation-delay: 2s;
   animation-fill-mode: forwards;
 }
@@ -273,10 +273,32 @@ sprite-pokemon.completed-boss {
 @keyframes recontrastboss {
   0% {
     filter: contrast(0);
-    transform: translateY(-50px);
+    transform: translateY(-60px) rotate(0deg) scale(0.5);
+  }
+  70% {
+    filter: contrast(1);
+    transform: rotate(0deg) scale(1);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+  85% {
+    transform: rotate(-10deg);
+  }
+  88% {
+    transform: rotate(0deg);
+  }
+  91% {
+    transform: rotate(-10deg);
+  }
+  94% {
+    transform: rotate(0deg);
+  }
+  97% {
+    transform: rotate(-10deg);
   }
   100% {
     filter: contrast(1);
-    transform: translateY(0px);
+    transform: translateY(0px) rotate(0deg) scale(1);
   }
 }

@@ -2208,7 +2208,7 @@ const ITEMS_BATTLE = {
   },
   utilityumbrella: {
     label: 'Utility Umbrella', category: 'battle',
-    description: 'Protects you from the harmful effects of weather.',
+    description: 'Protects the holder from the effects of rain and harsh sunlight.',
     buy: 0, sell: 16, battle: true,
   },
   rustedsword: {

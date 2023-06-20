@@ -1069,8 +1069,8 @@ export const Voyages = {
   //   items: [
   //     ['tartapple', 'sweetapple', ...MINTS, /*...CURRY_INGREDIENTS, ...SWEETS*/],
   //     ['tartapple', 'sweetapple', ...MINTS, /*...CURRY_INGREDIENTS, ...SWEETS*/],
-  //     ['tartapple', 'sweetapple', ...MINTS, /*...CURRY_INGREDIENTS, ...SWEETS*/],
-  //     ['tartapple', 'sweetapple', ...MINTS, /*...CURRY_INGREDIENTS, ...SWEETS*/],
+  //     ['tartapple', 'sweetapple', ...MINTS, 'dynamaxcandy', /*...CURRY_INGREDIENTS, ...SWEETS*/],
+  //     ['tartapple', 'sweetapple', ...MINTS, 'dynamaxcandy', /*...CURRY_INGREDIENTS, ...SWEETS*/],
   //   ],
   //   rareitems: [
   //     ['maxmushroom', 'wishingpiece'],
@@ -1098,7 +1098,7 @@ export const Voyages = {
   //   },
   //   bosses: [
   //     [Potw(P.Weezing, {form: 'galarian'}), Potw(P.Mr_Mime, {form: 'galarian'}), P.Greedent],
-  //     [Potw(P.Articuno, {form: 'galarian'}), Potw(P.Zapdos, {form: 'galarian'}), Potw(P.Moltres, {form: 'galarian'})],
+  //     [P.Mr_Rime, Potw(P.Articuno, {form: 'galarian'}), Potw(P.Zapdos, {form: 'galarian'}), Potw(P.Moltres, {form: 'galarian'})],
   //   ],
   //   unlocked: {
   //     hints: [{

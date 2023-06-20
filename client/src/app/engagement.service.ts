@@ -55,6 +55,7 @@ export class EngagementService {
   get eggsToHatch(): number {
     if (!this.user) return 0
     if (!this.user.eggs) return 0
+    if (!Array.isArray(this.user.eggs)) return 0
     return this.user.eggs.filter(egg => {
       // Don't support `egg.laid`
       if (egg.hatch) {
