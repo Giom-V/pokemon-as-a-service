@@ -362,6 +362,10 @@
     Claim Prizes
   </button>
   <div *ngIf="!raid.log">
+    <sprite-pokemon class="classified" [badge]="boss"></sprite-pokemon>
+    <br>
+    <sprite-pokemon *ngFor="let item of playerArray" class="small" badge="{{item.species}}"></sprite-pokemon>
+    <br><br><br>
     The battle is in progress...
   </div>
   <match-log [log]="raid.log" *ngIf="raid.log">
