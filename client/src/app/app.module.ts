@@ -95,6 +95,8 @@ import { PageAchievementsComponent } from './pages/page-achievements/page-achiev
 import { VoyagesMeterComponent } from './ui/voyages-meter/voyages-meter.component';
 import { PageChatbotComponent } from './page-chatbot/page-chatbot.component';
 import { PrideFlagComponent } from './ui/pride-flag/pride-flag.component'
+import {MatTooltipModule} from '@angular/material/tooltip';
+import {MatMenuModule} from '@angular/material/menu';
 
 @NgModule({
   declarations: [
@@ -193,6 +195,8 @@ import { PrideFlagComponent } from './ui/pride-flag/pride-flag.component'
     MatTabsModule,
     MatToolbarModule,
     ReactiveFormsModule,
+    MatTooltipModule,
+    MatMenuModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: environment.production,
       // Register the ServiceWorker as soon as the application is stable

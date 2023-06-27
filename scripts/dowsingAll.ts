@@ -13,22 +13,20 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '9jUqbssSxQ5KQwpEZKZi', // potw-npc-steven          leafstone
-  '9mmdFnPovLdQh0pd26ou', // potw-item-pokeball          pokeball
-  'BRKRWpuFH1lzjNYp0FU2', // potw-encounter-honey          potw-190
-  'DjjB36t9pd1Re2b9RIpA', // potw-encounter-grass          potw-179
-  'NcqA7gkAG11QgKof8RLL', // potw-encounter-headbutt          potw-012
-  'OyGHB7qkcr15ewMXSixp', // potw-npc-haircutbros          undefined
-  'WKAEGLJHQRAhCjYV8YW7', // potw-npc-steven          potw-113
-  'cbX7SQpOHqXMlkOO5OqL', // potw-npc-radio          undefined
-  'etIeiPATT5VMqGKGWob8', // potw-encounter-rocksmash          potw-074
-  'hGJnktpuCRH25uRlGelL', // potw-encounter-egg          undefined
-  'j0XWbFdedHF2aMGrJ78k', // potw-location-cave          potw-041
-  'nOw1XA5OL9cptCsHuOmK', // potw-encounter-egg2          undefined
-  'qoyz9vDi0fPXK0nhp9vx', // potw-encounter-fishing          potw-746
-  'rGpjHuwgYt0AwO2KCnuw', // potw-encounter-egg1          undefined
-  'tpQtqgNsbDEtevtnbLPk', // potw-item-whiteapricorn          fastball
-  'vwM6jdc4l9qIhWpPZk4g', // potw-encounter-surfing          potw-072
+  '5IVIntyL5MEZ1Sy8UBPT', // potw-encounter-rocksmash          potw-098
+  '84OGb4klTHZ4BfmBvv8V', // potw-encounter-grass          potw-183
+  'Dotn84HqLHHIBif1R2Oz', // potw-encounter-fishing          potw-116
+  'FR4mjUjTbmaKkQmn5Zgs', // potw-npc-haircutbros          undefined
+  'KaPgld5Epx9IdgZDRIc6', // potw-location-cave          potw-042
+  'L8yl0B4RMHKxQ4TnNMP9', // potw-npc-radio          undefined
+  'd3g90fppELQTwlTHcMUs', // potw-encounter-headbutt          potw-015
+  'fVGSS5HyvlwZfyuT5UGZ', // potw-item-pokeball          pokeball
+  'fechXJwbcByOW84xLUj7', // potw-npc-steven          potw-117
+  'gSzm5szrmofUPrinhn99', // potw-encounter-honey          potw-214
+  'kBwEZEBiuzRLjiarSguM', // potw-npc-steven          firestone
+  'plAKfZQCHt3XcUmACoiM', // potw-encounter-egg          undefined
+  'wUI3ye3r018a58iWuAmh', // potw-item-greenapricorn          friendball
+  'xoQpt5mow0tlDgsGKT2J', // potw-encounter-surfing          potw-073
 ];
 
 const APRICORN_BLACK = {
@@ -443,10 +441,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 253
+const seed = 254
 
 const active = [
-  DOWSE_GRASS('potw-183'), // Pikablu
+  DOWSE_GRASS('potw-185'), // Trulywoodo
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
