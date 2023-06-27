@@ -293,19 +293,25 @@ const adminDispenseCron = {
 } as RuntimeOptions
 export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async () => {
   // Function has 1 GB memory, so can hold a limited number of users at a time
-  await forEveryUser(['items.pokeball', '<', 1000], async (_, ref) => {
+  await forEveryUser(['items.pokeball', '<', 200], async (_, ref) => {
     try {
       await db.runTransaction(async t => {
         const doc = await t.get<Users.Doc>(ref)
         const user = doc.data()
-        awardItem(user, 'pokeball', 5)
+        t.update<Users.DbDoc>(ref, {
+          'items.pokeball': FieldValue.increment(5),
+        })
         if (calculateNetWorth(user) < 1000) {
           // Additional booster for new players
-          awardItem(user, 'greatball', 3)
+          t.update<Users.DbDoc>(ref, {
+            'items.greatball': FieldValue.increment(3)
+          })
         }
         if (calculateNetWorth(user) < 100) {
           // Additional booster for new players
-          awardItem(user, 'ultraball', 3)
+          t.update<Users.DbDoc>(ref, {
+            'items.ultraball': FieldValue.increment(3)
+          })
         }
         sendNotification(user, {
           category: 'ITEM_DISPENSE',
@@ -315,7 +321,6 @@ export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.s
           icon: 'images/sprites/items/potw-item-pokeball.png',
         })
         t.update<Users.Doc>(ref, {
-          items: user.items,
           notifications: user.notifications,
         })
       })

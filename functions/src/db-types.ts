@@ -31,6 +31,9 @@ export namespace Users {
      * Map of obtained items and their count.
      */
     items: Partial<Record<ItemId, number|FieldValue>>,
+    'items.pokeball': FieldValue,
+    'items.greatball': FieldValue,
+    'items.ultraball': FieldValue,
     /**
      * Array of active hidden items the user has fonud.
      */
