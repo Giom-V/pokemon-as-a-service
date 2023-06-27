@@ -30,6 +30,14 @@ export class ButtonNotificationsComponent implements OnInit {
     return this.notifications.length - this.ackedNotificationCount
   }
 
+  get tooltip() {
+    // Do a 'peek' effect
+    if (!this.invNotifications) return 'No Notifications'
+    if (!this.invNotifications.length) return 'No Notifications'
+
+    return this.invNotifications[0].msg
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,

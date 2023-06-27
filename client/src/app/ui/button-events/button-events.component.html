@@ -1,6 +1,7 @@
 <button mat-icon-button aria-label="Events" (click)="show()"
     matBadge="{{activeEventsSize}}" [matBadgeHidden]="hideBadge"
-    matBadgeOverlap="true" matBadgePosition="below after">
+    matBadgeOverlap="true" matBadgePosition="below after"
+    matTooltip="{{tooltip}}" matTooltipHideDelay="100">
   <mat-icon>today</mat-icon>
 </button>
 

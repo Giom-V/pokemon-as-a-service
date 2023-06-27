@@ -1,6 +1,7 @@
 <button mat-icon-button aria-label="Timer" (click)="show()"
     matBadge="{{counter}}" [matBadgeHidden]="counter === 0"
-    matBadgeOverlap="true" matBadgePosition="below after">
+    matBadgeOverlap="true" matBadgePosition="below after"
+    matTooltip="{{tooltip}}" matTooltipHideDelay="100">
   <mat-icon>timer</mat-icon>
 </button>
 

@@ -1,6 +1,7 @@
 <button mat-icon-button aria-label="Notifications" (click)="showNotifications()"
     matBadge="{{notifications.length}}" [matBadgeHidden]="notifications.length === 0"
-    matBadgeOverlap="true" matBadgePosition="below after">
+    matBadgeOverlap="true" matBadgePosition="below after"
+    matTooltip="{{tooltip}}" matTooltipHideDelay="100">
   <mat-icon *ngIf="notifications.length === 0">
     notifications_none
   </mat-icon>

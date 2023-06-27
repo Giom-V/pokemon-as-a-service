@@ -175,6 +175,13 @@ export class ButtonLocationComponent implements OnInit {
     return loc.format('{time}') 
   }
 
+  get tooltip() {
+    if (!this.location) return '???'
+    if (!this.user) return '???'
+
+    return `${this.location.label} | ${this.locationTime}`
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,

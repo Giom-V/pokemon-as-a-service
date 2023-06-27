@@ -47,6 +47,16 @@ export class ButtonTimersComponent implements OnInit, AfterViewInit {
     return Object.values(this.timeUntil).filter(x => x === 0).length
   }
 
+  get tooltip(): string {
+    const list: string[] = []
+    for (const [key, value] of Object.entries(this.timeUntil)) {
+      if (value === 0) {
+        list.push(key)
+      }
+    }
+    return list.join(', ')
+  }
+
   constructor(private firebase: FirebaseService) {}
 
   ngOnInit(): void {

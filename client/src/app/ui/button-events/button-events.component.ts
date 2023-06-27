@@ -49,6 +49,13 @@ export class ButtonEventsComponent implements OnInit {
     return undefined
   }
 
+  get tooltip(): string {
+    if (this.activeEvents.length === 0) {
+      return 'Nothing'
+    }
+    return this.activeEvents.map(x => x.title).join(', ')
+  }
+
   constructor(
     private firebase: FirebaseService,
     private links: LinksService,
