@@ -32,18 +32,29 @@ td#grid {
   width: 320px;
 }
 
+div#grid-inner {
+  height: 280px;
+}
+
 td#details {
-  width: 100px;
+  width: 140px;
   word-break: break-word;
 }
 
-#details img {
-  margin-left: 18px;
+#details img.sprite {
+  margin-left: 38px;
   margin-top: 4px;
   image-rendering: pixelated;
 }
 
-#hoverStats {
+img.icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+#hexagon {
+  margin-left: 38px;
   width: 60px;
 }
 

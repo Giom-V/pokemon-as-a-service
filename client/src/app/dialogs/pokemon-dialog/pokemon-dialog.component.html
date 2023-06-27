@@ -27,13 +27,15 @@
   <table>
     <tr>
       <td id="grid">
-        <span *ngFor="let entry of filterPageBadges">
-          <sprite-pokemon *ngFor="let i of array(entry[1]); index as n"
-            (click)="handle(entry[0], n)"
-            badge="{{entry[0]}}" class="{{spriteClass(entry[0], n)}}"
-            (mouseover)="hover(entry[0])">
-          </sprite-pokemon>
-        </span>
+        <div id="grid-inner">
+          <span *ngFor="let entry of filterPageBadges">
+            <sprite-pokemon *ngFor="let i of array(entry[1]); index as n"
+              (click)="handle(entry[0], n)"
+              badge="{{entry[0]}}" class="{{spriteClass(entry[0], n)}}"
+              (mouseover)="hover(entry[0])">
+            </sprite-pokemon>
+          </span>
+        </div>
         <mat-paginator #paginator [length]="count"
           [pageSize]="30"
           [showFirstLastButtons]="true"
@@ -43,14 +45,22 @@
         </mat-paginator>
       </td>
       <td id="details" class="typebg {{hoverSelect.t1}}">
-        <img src="{{hoverSelect.img}}" width="64" />
+        <img src="{{hoverSelect.img}}" width="64" class="sprite" />
         <br>
         <div class="hovername">
+          <sprite-item item="{{hoverSelect.ball}}" class="tiny"></sprite-item>
           {{hoverSelect.name}}
         </div>
-        <sprite-item item="{{hoverSelect.ball}}" class="tiny" *ngIf="flagPickerPro"></sprite-item>
         <br>
-        <small>{{hoverSelect.type}}</small>
+        <small>
+          <span *ngFor="let m of hoverSelect.type; last as isLast">
+            <img src="/images/sprites/icons/type-{{m}}.svg" class="icon" />
+            {{m}}
+            <span *ngIf="!isLast">/</span>
+          </span>
+        </small>
+        <br>
+        <small>{{hoverSelect.nature}} Nature</small>
         <br><br>
         <stats-hexagon id="hexagon" hp="{{hoverSelect.hp}}" attack="{{hoverSelect.attack}}"
             defense="{{hoverSelect.defense}}" spattack="{{hoverSelect.spAttack}}"
@@ -58,7 +68,10 @@
         </stats-hexagon>
         <br>
         <small id="moveset">
-        - {{hoverSelect.moves}}
+          <div *ngFor="let m of hoverSelect.moves">
+            <img src="/images/sprites/icons/type-{{m.type}}.svg" class="icon" />
+            {{m.name}}
+          </div>
         </small>
         <br>
         <small *ngIf="flagPickerPro">

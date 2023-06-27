@@ -12,6 +12,7 @@ import { AfterViewInit } from '@angular/core';
 import { CelServiceService } from 'src/app/service/cel-service.service';
 import { CelDialogComponent } from '../cel-dialog/cel-dialog.component';
 import { get } from '../../../../../shared/src/pokemon';
+import { MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 
 interface SelectionInternal {
   species: PokemonId
@@ -31,17 +32,18 @@ function getHover() {
     name: '',
     img: '',
     t1: '',
-    type: '',
+    type: [],
     hp: '0',
     attack: '0',
     defense: '0',
     spAttack: '0',
     spDefense: '0',
     speed: '0',
-    moves: '',
+    moves: [],
     key: '',
     ball: '',
     location: '',
+    nature: '',
   }
 }
 
@@ -174,17 +176,27 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
       name: badge.toLabel()!,
       img: Sprite.pkmn(badge.toSprite()),
       t1: pokemon.type1,
-      type: `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`,
+      type: [pokemon.type1],
       hp: pokemon.hp.toString(),
       attack: pokemon.attack.toString(),
       defense: pokemon.defense.toString(),
       spAttack: pokemon.spAttack.toString(),
       spDefense: pokemon.spDefense.toString(),
       speed: pokemon.speed.toString(),
-      moves: [...pokemon.move].join('\n- '),
+      moves: [...pokemon.move].map(m => {
+        const meta = MoveTypeMap[m]
+        return {
+          name: meta.name,
+          type: meta.type,
+        }
+      }),
       key: id,
       ball: badge.personality.pokeball,
       location: badge.personality.location,
+      nature: badge.personality.nature,
+    }
+    if (pokemon.type2) {
+      this.hoverSelect.type[1] = pokemon.type2
     }
   }
 

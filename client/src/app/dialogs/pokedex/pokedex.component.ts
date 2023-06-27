@@ -19,6 +19,7 @@ import { MatMenuTrigger } from '@angular/material/menu';
 import { ItemAvailability } from '../../../../../shared/src/items-availablity';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { F } from '../../../../../shared/src/server-types';
+import { BATTLE_TIERS } from '../../../../../shared/src/battle-tiers';
 
 
 export interface PokedexData {
@@ -81,6 +82,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
   firebaseListener?: any
   natureDescription?: string
   weight: number = -1
+  battleTiers = BATTLE_TIERS
   actionMenu = {
     open: false,
     exec: false,

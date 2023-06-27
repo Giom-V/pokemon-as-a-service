@@ -89,9 +89,10 @@
       <div *ngIf="unlocked.tiers">
         <strong>Battle Stadium Cups</strong>
         <br>
-        <span *ngFor="let item of pokemon.tiers">
-          - {{item}}<br>
-        </span>
+        <div *ngFor="let item of pokemon.tiers">
+          <img *ngIf="battleTiers[item].icon" src="/images/sprites/icons/{{battleTiers[item].icon}}" class="icon" />
+          {{item}}
+        </div>
       </div>
 
       <br><br>
