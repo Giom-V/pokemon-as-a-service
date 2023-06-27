@@ -1,8 +1,9 @@
 import { assert } from '@fleker/gents'
 import { Status, logDamage, logHeal, Log, Pokemon } from "./types"
-import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
-import { randomItem } from "../utils"
-import { MoveId, SupportMoves } from "../../../shared/src/type-move-meta"
+import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, Movepool } from "./movepool"
+import { getCondition, removeCondition } from './conditions'
+import randomItem from "../random-item"
+import { MoveId, SupportMoves } from "../type-move-meta"
 import { typeMatchup } from './matchup'
 
 const nop = () => { return new Log()}

@@ -1,5 +1,5 @@
-import { Type } from "../../../shared/src/pokemon/types"
-import { getCondition, removeCondition } from "./movepool"
+import { Type } from '../pokemon/types'
+import { getCondition, removeCondition } from "./conditions"
 import { Log, logHeal, Move, Pokemon } from "./types"
 
 export interface TerrainEvent {

@@ -9,13 +9,15 @@ admin.initializeApp({
 });
 
 import test from 'ava'
-import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority, moveSelection, BattleOptions, ExecuteLog, execute } from '../battle-frontier-2'
-import { Movepool, BUFF_STAT, getCondition } from '../battle/movepool';
+import { criticalHit, bySpeed, attack, turn, SpeedAlignedAction, byPriority, moveSelection, BattleOptions, ExecuteLog, execute } from '../battle-frontier-2'
+import {typeMultiplier} from '../../../shared/src/battle/typeMultiplier'
+import { Movepool, BUFF_STAT } from '../../../shared/src/battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
-import { Pokemon, Field, MoveInput, Log } from '../battle/types'
-import { Weathers } from '../battle/weather';
-import { ConditionMap } from '../battle/status';
+import { Pokemon, Field, MoveInput, Log } from '../../../shared/src/battle/types'
+import { getCondition } from '../../../shared/src/battle/conditions';
+import { Weathers } from '../../../shared/src/battle/weather';
+import { ConditionMap } from '../../../shared/src/battle/status';
 import { Badge } from '../../../shared/src/badge3';
 import { Globe } from '../../../shared/src/locations-list';
 import { Rules } from '../../../shared/src/battle-tiers';
@@ -432,7 +434,7 @@ test('Critical Hits', t => {
 
   const razorLeafLuckScope = {...Movepool['Razor Leaf']}
   Inventory.scopelens!.onCasterMove!({
-    caster: MAGIKARP,
+        caster: MAGIKARP,
     target: MAGIKARP,
     casters: [MAGIKARP],
     targets: [MAGIKARP],

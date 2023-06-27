@@ -2,7 +2,7 @@ import { Pokemon, Log, logDamage, Move, Field } from "./types";
 import { Type } from "../../../shared/src/pokemon/types";
 import { WeatherType } from "../../../shared/src/locations-list";
 import { Terrains } from "./terrain";
-import { getCondition } from "./movepool";
+import { getCondition } from "./conditions";
 
 const nop = () => { return new Log() }
 

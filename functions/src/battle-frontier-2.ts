@@ -1,13 +1,12 @@
-import { Log, logDamage,
-  Move, Pokemon, Field, statBuff, Prefix, MoveInput, logHeal
-} from './battle/types'
-import {PokemonDoc, PokemonId, Type} from '../../shared/src/pokemon/types'
-import { typeMatchup } from './battle/matchup'
-import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition, APPLY_STATUS } from './battle/movepool'
+import { Log, logDamage, Move, Pokemon, Field, statBuff, Prefix, MoveInput } from '../../shared/src/battle/types'
+import {PokemonDoc, PokemonId} from '../../shared/src/pokemon/types'
+import { typeMatchup } from '../../shared/src/battle/matchup'
+import { Movepool, APPLY_TEMP_STATUS, APPLY_STATUS } from '../../shared/src/battle/movepool'
+import { getCondition, removeCondition } from '../../shared/src/battle/conditions'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS, canBeginnersCup } from '../../shared/src/battle-tiers'
 import { BattleStadium, Users } from './db-types'
-import { Weathers } from './battle/weather'
+import { Weathers } from '../../shared/src/battle/weather'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { STADIUM_REWARDS } from './game-config'
 import * as functions from 'firebase-functions'
@@ -22,15 +21,16 @@ import { SupportMoves, MoveId } from '../../shared/src/type-move-meta'
 import { salamander } from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
-import { ConditionMap, StatusMap } from './battle/status'
+import { ConditionMap, StatusMap } from '../../shared/src/battle/status'
 import { Rules } from '../../shared/src/battle-tiers'
 import { ITEMS, ItemId } from '../../shared/src/items-list'
 import { Badge } from '../../shared/src/badge3'
 import { F } from '../../shared/src/server-types'
 import { raidBattleSettings } from './battle-raid.utils'
-import { TargetSelection, MoveSelection as MoveSelectionFn, targetSelection, statAdjustment } from './battle/natures'
+import { TargetSelection, MoveSelection as MoveSelectionFn, targetSelection, statAdjustment } from '../../shared/src/battle/natures'
 import { sendNotification } from './notifications'
 import { item } from '../../shared/src/sprites'
+import { typeMultiplier, TypeMultiplier } from '../../shared/src/battle/typeMultiplier'
 
 class CriticalHit extends Log {
   crit: boolean
@@ -45,29 +45,6 @@ export const criticalHit = (caster: Pokemon, move: Move): CriticalHit => {
   const log = new CriticalHit()
   log.crit = Math.random() < chance
   log.chance = chance
-  return log
-}
-
-class TypeMultiplier extends Log {
-  mult: number
-}
-export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
-  const log = new TypeMultiplier()
-  log.mult = 1
-  if (!target) return log
-  let mult = typeMatchup[type][target.type1]
-  if (target.type2) {
-    mult *= typeMatchup[type][target.type2]
-  }
-
-  log.mult = mult
-  if (mult > 1) {
-    return log.add(`It's super effective!`)
-  } else if (mult === 0) {
-    return log.add(`It had no effect on ${target.species}...`)
-  } else if (mult < 1) {
-    return log.add(`It's not very effective...`)
-  }
   return log
 }
 

@@ -1,11 +1,12 @@
-import randomItem from "../../../shared/src/random-item"
-import { SupportMoves, MoveId } from "../../../shared/src/type-move-meta"
-import { typeMultiplier } from "../battle-frontier-2"
-import { getCondition, Movepool } from "./movepool"
+import randomItem from "../random-item"
+import { SupportMoves, MoveId } from "../type-move-meta"
+import { typeMultiplier } from "./typeMultiplier"
+import { Movepool } from "./movepool"
+import { getCondition } from './conditions'
 import { Move, Pokemon, Stat, Field } from "./types"
-import { Nature } from '../../../shared/src/badge3'
+import { Nature } from '../badge3'
 import { typeMatchup } from "./matchup"
-
+ 
 export type TargetSelection = (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
 export type MoveSelection = (self: Pokemon, target: Pokemon, field: Field, turnCount: number, inTurnCount: number) => Move | undefined
 

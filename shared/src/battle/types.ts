@@ -1,12 +1,13 @@
-import { Type, PokemonDoc } from "../../../shared/src/pokemon/types"
+import { Type, PokemonDoc } from "../pokemon/types"
 import { TargetSelection, MoveSelection } from "./natures"
 import { WeatherEvent } from "./weather"
-import { TerrainType } from "../../../shared/src/locations-list"
-import { getCondition, ZMoveStatus } from "./movepool"
-import { MoveId } from "../../../shared/src/type-move-meta"
+import { TerrainType } from "../locations-list"
+import { getCondition } from "./conditions"
+import { ZMoveStatus } from "./zmoves"
+import { MoveId } from "../type-move-meta"
 import { TerrainEvent } from "./terrain"
-import { ItemId } from "../../../shared/src/items-list"
-import { Badge } from "../../../shared/src/badge3"
+import { ItemId } from "../items-list"
+import { Badge } from "../badge3"
 
 export interface Pokemon extends PokemonDoc {
   badge: Badge

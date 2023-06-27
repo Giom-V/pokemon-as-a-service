@@ -1,12 +1,13 @@
-import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT, zMove } from "./movepool"
-import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
-import { ConditionMap } from "./status"
+import { Movepool, APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, zMove } from "../../../shared/src/battle/movepool"
+import { getCondition, removeCondition } from "../../../shared/src/battle/conditions"
+import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "../../../shared/src/battle/types"
+import { ConditionMap } from "../../../shared/src/battle/status"
 import { BadgeId, Type, types } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../../../shared/src/type-move-meta"
 import * as P from '../../../shared/src/type-pokemon'
 import {BattleItemId} from '../../../shared/src/type-item'
 import { ITEMS } from "../../../shared/src/items-list"
-import { typeMultiplier } from "../battle-frontier-2"
+import { typeMultiplier } from "../../../shared/src/battle/typeMultiplier"
 import { randomItem } from "../utils"
 import { typeMatchup } from "./matchup"
 import { get } from "../../../shared/src/pokemon"
