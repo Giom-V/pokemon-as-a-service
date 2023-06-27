@@ -96,3 +96,7 @@ dialog {
 #details stats-hexagon {
   margin-left: 19px;
 }
+
+mat-icon {
+  overflow: visible;
+}
