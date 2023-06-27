@@ -7,7 +7,7 @@ import { pkmn } from '../../../../../shared/src/sprites';
 import { MoveId } from '../../../../../shared/src/type-move-meta';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import {ENCOUNTER_MAP, HOLD_ITEMS} from '../../../../../shared/src/encounter-map'
-import { ItemId, PokeballId } from '../../../../../shared/src/items-list';
+import { ITEMS, ItemId, PokeballId } from '../../../../../shared/src/items-list';
 import { ManagerService } from '../manager.service';
 import { Globe } from '../../../../../shared/src/locations-list';
 import { OnInit } from '@angular/core';
@@ -15,6 +15,11 @@ import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CAT
 import { TagComponent } from '../tag/tag.component';
 import { Users } from '../../../../../shared/src/server-types';
 import { getMaxMoveset } from '../../../../../shared/src/dynamax';
+import { MatMenuTrigger } from '@angular/material/menu';
+import { ItemAvailability } from '../../../../../shared/src/items-availablity';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { F } from '../../../../../shared/src/server-types';
+
 
 export interface PokedexData {
   badge: PokemonId
@@ -27,11 +32,12 @@ export interface PokedexData {
 })
 export class PokedexDialog implements OnInit, OnDestroy {
   @ViewChild('tagger') tagger?: TagComponent
+  @ViewChild(MatMenuTrigger) trigger: MatMenuTrigger
   user?: Users.Doc
   badge?: Badge
   canTag: boolean = false
   uncaught: boolean = false
-  pokemon?: PokemonDoc
+  pokemon?: PokemonDoc & { key: string }
   eggGroup: string[]
   eggBase: string[]
   key?: BadgeId
@@ -75,6 +81,11 @@ export class PokedexDialog implements OnInit, OnDestroy {
   firebaseListener?: any
   natureDescription?: string
   weight: number = -1
+  actionMenu = {
+    open: false,
+    exec: false,
+    useItem: [],
+  }
 
   get caughtLocation() {
     const location = this.badge.personality.location
@@ -101,6 +112,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
   constructor(
     private firebase: FirebaseService,
     private dialogs: ManagerService,
+    private snackbar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
@@ -241,6 +253,18 @@ export class PokedexDialog implements OnInit, OnDestroy {
       this.novelSize = undefined // Clear out
     }
     this.natureDescription = NatureDescription[this.badge.personality.nature]
+
+    // Compute actions
+    // We don't know here whether the item will be actually useable, but we can use the filters
+    this.actionMenu.useItem = []
+    for (const [key, value] of Object.entries(ItemAvailability)) {
+      if (value.filter.includes(this.pokemon.key as any)) {
+        this.actionMenu.useItem.push({
+          item: key,
+          label: ITEMS[key].label,
+        })
+      }
+    }
   }
 
   close() {
@@ -265,5 +289,71 @@ export class PokedexDialog implements OnInit, OnDestroy {
     alert('Removed tag')
     this.close()
     this.firebase.refreshUser()
+  }
+
+  async actionTutor() {
+    this.actionMenu.exec = true
+    try {
+      await this.firebase.exec<F.MoveTutor.Req, F.MoveTutor.Res>('move_tutor', {
+        species: this.badge.toString(), tutorId: 3
+      })
+      this.close()
+      this.snackbar.open(`Your ${this.badge.toLabel()} has learned novel moves.`, '', {duration: 3000})
+    } catch (e) {
+      this.close()
+      this.snackbar.open(e, '', { duration: 5000 })
+    } finally {
+      this.actionMenu.exec = false
+    }
+  }
+
+  async actionDelete() {
+    this.actionMenu.exec = true
+
+    try {
+      await this.firebase.exec<F.MoveDeleter.Req, F.MoveDeleter.Res>('move_tutor', {
+        species: this.badge.toString()
+      })
+      this.close()
+      this.snackbar.open(`Your ${this.badge.toLabel()} has lost its novel moves.`, '', {duration: 3000})
+    } catch (e) {
+      this.close()
+      this.snackbar.open(e, '', { duration: 5000 })
+    } finally {
+      this.actionMenu.exec = false
+    }
+  }
+
+  async actionUseItem(item: ItemId) {
+    // Note: This isn't perfect since the underlying widget doesn't exist
+    this.actionMenu.exec = true
+    try {
+      const res = await this.firebase.exec<F.UseItem.Req, F.UseItem.Res>('use_item', {
+        item,
+        target: this.badge.toString(),
+        hours: new Date().getHours(),
+        gyroZ: 0, // FIXME
+      })
+      this.close()
+      switch (res.data.changeType) {
+        case 'EVO': {
+          this.snackbar.open(`Your Pokémon evolved into ${new Badge(res.data.species).toLabel()}`, '', { duration: 5000 })
+          break;
+        }
+        case 'FORM': {
+          this.snackbar.open(`Your Pokémon changed into ${new Badge(res.data.species).toLabel()}`, '', { duration: 5000 })
+          break;
+        }
+        case 'RESTORED': {
+          this.snackbar.open(`Your Pokémon was restored into ${new Badge(res.data.species).toLabel()}`, '', { duration: 5000 })
+          break;
+        }
+      }
+    } catch (e) {
+      this.close()
+      this.snackbar.open(e, '', { duration: 5000 })
+    } finally {
+      this.actionMenu.exec = false
+    }
   }
 }
