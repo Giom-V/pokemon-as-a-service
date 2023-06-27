@@ -49,6 +49,7 @@ export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 export const CATCH_CHARM_BW = 'JUNIPER'
 export const CATCH_CHARM_XY = 'SYCAMORE'
 export const CATCH_CHARM_SM = 'KUKUI'
+export const CATCH_CHARM_SWSH = 'MAGNOLIA'
 
 export interface Quest {
   docId: string
@@ -1154,6 +1155,14 @@ const CATCH_QUESTS: PokedexQuest[] = [{
   hint: ['Professor Kukui will award you this charm when you catch 34 or more Pokémon from Alola.'],
   sprite: 'catchingcharm-sm',
   modes: ['New Voyages', 'New Bazaar stalls'],
+}, {
+  docId: CATCH_CHARM_SWSH,
+  badge: 'potw-item-catchingcharm-swsh',
+  title: 'Galar Catching Charm',
+  count: 36, region: 'galar', shorthand: 'swsh',
+  hint: ['Professor Magnolia will award you this charm when you catch 36 or more Pokémon from Galar.'],
+  sprite: 'catchingcharm-swsh',
+  modes: ['New Voyages', 'New Bazaar stalls'],
 }]
 
 export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
@@ -1172,12 +1181,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyMagearna1',
-  badge: 'potw-801-shiny',
-  boss: Potw(P.Magearna, {shiny: true, var: 1}),
-  title: 'Shiny Magearna Raids',
+  dbKey: 'shinyMarshadow1',
+  badge: 'potw-802-shiny',
+  boss: Potw(P.Marshadow, {shiny: true, var: 1}),
+  title: 'Shiny Marshadow Raids',
   count: 1_500_000,
-  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Magearna raids.']
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Marshadow raids.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
