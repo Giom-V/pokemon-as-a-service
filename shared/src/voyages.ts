@@ -194,7 +194,7 @@ export const Voyages = {
     label: 'Dynamic Volcano',
     description: 'Your adventure takes you to a boiling trail to the top of an active volcano.',
     typePrimary: 'Fire', typeSecondary: ['Dragon', 'Steel'], scoreStat: 'hp',
-    buckets: [0, 155, 314, 470],
+    buckets: [0, 156, 318, 475],
     items: [
       ['lavacookie', ...RAIDS_1, 'tumblestone', 'hardstone', 'charcoal', 'ironchunk', 'soot'],
       ['lavacookie', ...RAIDS_1, 'tumblestone', 'blacktumblestone', 'skytumblestone', 'hardstone', 'charcoal', 'ironchunk', 'soot'],
@@ -246,7 +246,7 @@ export const Voyages = {
     label: 'Gargantuan Mountain',
     description: 'You are at the base of a tall mountain. Its peak scratches the clouds above.',
     typePrimary: 'Fighting', typeSecondary: ['Rock', 'Ice'], scoreStat: 'attack',
-    buckets: [0, 193, 391, 585],
+    buckets: [0, 195, 396, 592],
     items: [
       ['tumblestone', 'ironchunk', 'starpiece', 'blacktumblestone', 'skytumblestone', 'swordcap', 'springymushroom', 'sandradish', 'crunchysalt'],
       ['tumblestone', 'ironchunk', 'starpiece', 'blacktumblestone', 'skytumblestone', 'swordcap', 'springymushroom', 'sandradish', 'crunchysalt'],
@@ -506,7 +506,7 @@ export const Voyages = {
     label: 'Frozen Falls',
     description: 'You find yourself at the base of a waterfall in a frozen tundra',
     typePrimary: 'Ice', typeSecondary: ['Water', 'Ground'], scoreStat: 'spAttack',
-    buckets: [0, 207, 422, 630],
+    buckets: [0, 171, 348, 520],
     items: [
       ['nevermeltice', 'snowball', 'ironchunk', 'swordcap', 'sandradish', 'crunchysalt'],
       ['nevermeltice', 'snowball', 'ironchunk', 'swordcap', 'sandradish', 'crunchysalt'],
@@ -558,7 +558,7 @@ export const Voyages = {
     label: 'Underwater Trench',
     description: 'You find yourself at the deepest part of the ocean.',
     typePrimary: 'Water', typeSecondary: ['Dark', 'Grass'], scoreStat: 'spDefense',
-    buckets: [0, 186, 378, 565],
+    buckets: [0, 200, 408, 609],
     items: [
       ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
       ['deepseatooth', 'deepseascale', 'pearl', 'yellowshard', 'blueshard', 'redshard', 'greenshard', 'shoalshell', 'shoalsalt'],
@@ -575,8 +575,8 @@ export const Voyages = {
       [P.Clamperl, P.Carvanha, P.Corsola, P.Seel, P.Magikarp, P.Wailmer],
       [P.Clamperl, P.Carvanha, P.Corsola, P.Seel, P.Goldeen, P.Wailmer],
       [P.Clamperl, P.Carvanha, P.Binacle, P.Clauncher, P.Finneon, P.Wailmer],
-      [P.Remoraid, P.Barboach, P.Binacle, P.Clauncher, P.Feebas, Potw(P.Basculin, {form: 'red_stripe'}), Potw(P.Basculin, {form: 'blue_stripe'})],
-    ], // TODO: Dhelmise
+      [P.Dhelmise, P.Remoraid, P.Barboach, P.Binacle, P.Clauncher, P.Feebas, Potw(P.Basculin, {form: 'red_stripe'}), Potw(P.Basculin, {form: 'blue_stripe'})],
+    ],
     weatherPokemon: {
       Cloudy: [P.Inkay],
       'Diamond Dust': [P.Shellder],
@@ -714,7 +714,7 @@ export const Voyages = {
     label: 'Dense Rainforest',
     description: 'You find yourself hiding under the canopy of a giant tree.',
     typePrimary: 'Bug', typeSecondary: ['Poison', 'Grass'], scoreStat: 'speed',
-    buckets: [0, 193, 392, 586],
+    buckets: [0, 198, 402, 601],
     items: [
       [...APRICORNS, 'oran', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'bigroot', 'direshroom', 'energyroot'],
       [...APRICORNS, 'apricorn', 'sitrus', 'wood', 'casterfern', 'whiteherb', 'powerherb', 'mentalherb', 'direshroom', 'energyroot'],
@@ -811,59 +811,59 @@ export const Voyages = {
       }]
     }
   }),
-  // BUTTERFLY_GARDENS: assert<Voyage>({
-  //   label: 'Butterfly Gardens',
-  //   description: 'You are immersed in the bright, colorful flowers of the botanical gardens. What kinds of things can you smell?',
-  //   typePrimary: 'Fairy', typeSecondary: ['Bug', 'Grass'], scoreStat: 'hp',
-  //   buckets: [0, 0, 0, 0],
-  //   items: [
-  //     [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
-  //     [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
-  //     [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
-  //     [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
-  //   ],
-  //   rareitems: [
-  //     ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone'],
-  //     ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone'],
-  //     ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone', 'zfairium'],
-  //     ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone', 'zbuginium', 'zfairium', 'zgrassium'],
-  //   ],
-  //   pokemon: [
-  //     [P.Caterpie, P.Weedle, P.Bellsprout, P.Budew, P.Cutiefly],
-  //     [P.Metapod, P.Kakuna, P.Bellsprout, P.Roselia, P.Flabébé, P.Cutiefly],
-  //     [P.Metapod, P.Kakuna, P.Scatterbug, P.Bellsprout, P.Roselia, P.Happiny, P.Flabébé, P.Cutiefly, P.Oricorio],
-  //     [P.Metapod, P.Kakuna, P.Spewpa, P.Weepinbell, P.Lickitung, P.Chansey, P.Flabébé, P.Cutiefly, P.Oricorio],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Heracross],
-  //     'Diamond Dust': [P.Snom],
-  //     Fog: [P.Cottonee],
-  //     'Heat Wave': [P.Cherubi],
-  //     Rain: [P.Marill],
-  //     Sandstorm: [P.Bonsly],
-  //     Snow: [P.Snom],
-  //     Sunny: [P.Bounsweet],
-  //     Thunderstorm: [P.Joltik],
-  //     Windy: [P.Hoppip],
-  //   },
-  //   bosses: [
-  //     [P.Bellossom, P.Blissey, P.Roserade, P.Florges],
-  //     [
-  //       'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
-  //       'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
-  //       'sandstorm', 'savanna', 'sun', 'tundra',
-  //     ].map((form: PokemonForm) => Potw(P.Vivillon, {form})),
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
-  //       msg: 'Are you familiar with the starter Pokémon of Galar?'
-  //     }, {
-  //       completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
-  //       msg: 'Become an expert on the Pokémon of Galar.'
-  //     }]
-  //   }
-  // }),
+  BUTTERFLY_GARDENS: assert<Voyage>({
+    label: 'Butterfly Gardens',
+    description: 'You are immersed in the bright, colorful flowers of the botanical gardens. What kinds of things can you smell?',
+    typePrimary: 'Fairy', typeSecondary: ['Bug', 'Grass'], scoreStat: 'hp',
+    buckets: [0, 170, 345, 516],
+    items: [
+      [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
+      [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
+      [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
+      [...SEEDS, ...NECTARS, 'silverpowder', 'miracleseed', 'honey', 'sweetapple', 'tartapple', 'galaricatwig', /* ...SWEETS*/],
+    ],
+    rareitems: [
+      ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone'],
+      ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone'],
+      ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone', 'zfairium'],
+      ['sweetribbon', 'bottlecapgold', 'shinystone', 'leafstone', 'zbuginium', 'zfairium', 'zgrassium'],
+    ],
+    pokemon: [
+      [P.Caterpie, P.Weedle, P.Bellsprout, P.Budew, P.Cutiefly],
+      [P.Metapod, P.Kakuna, P.Bellsprout, P.Roselia, P.Flabébé, P.Cutiefly],
+      [P.Metapod, P.Kakuna, P.Scatterbug, P.Bellsprout, P.Roselia, P.Happiny, P.Flabébé, P.Cutiefly, P.Oricorio],
+      [P.Metapod, P.Kakuna, P.Spewpa, P.Weepinbell, P.Lickitung, P.Chansey, P.Flabébé, P.Cutiefly, P.Oricorio],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Heracross],
+      'Diamond Dust': [P.Snom],
+      Fog: [P.Cottonee],
+      'Heat Wave': [P.Cherubi],
+      Rain: [P.Marill],
+      Sandstorm: [P.Bonsly],
+      Snow: [P.Snom],
+      Sunny: [P.Bounsweet],
+      Thunderstorm: [P.Joltik],
+      Windy: [P.Hoppip],
+    },
+    bosses: [
+      [P.Bellossom, P.Blissey, P.Roserade, P.Florges],
+      [
+        'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
+        'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
+        'sandstorm', 'savanna', 'sun', 'tundra',
+      ].map((form: PokemonForm) => Potw(P.Vivillon, {form})),
+    ],
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
+        msg: 'Are you familiar with the starter Pokémon of Galar?'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Become an expert on the Pokémon of Galar.'
+      }]
+    }
+  }),
   // PEATSWAMP: assert<Voyage>({
   //   label: 'Peat Swamp',
   //   description: 'Wade through a thick muck as you venture deeper into the bog. What might be lurking around your feet?',
@@ -913,55 +913,55 @@ export const Voyages = {
   //     }]
   //   }
   // }),
-  // CARBON_OBSERVATORY: assert<Voyage>({
-  //   label: 'Carbon Observatory',
-  //   description: 'In an isolated region of black mountains, you walk up the trail to a scientific laboratory. What things can you spot through the telescope?',
-  //   typePrimary: 'Psychic', typeSecondary: ['Dark', 'Rock'], scoreStat: 'defense',
-  //   buckets: [0, 0, 0, 0],
-  //   items: [
-  //     ['ironchunk', 'stardust'],
-  //     ['ironchunk', 'stardust'],
-  //     ['ironchunk', 'stardust'],
-  //     ['ironchunk', 'stardust', 'starpiece'],
-  //   ],
-  //   rareitems: [
-  //     ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
-  //     ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
-  //     ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
-  //     ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
-  //   ],
-  //   pokemon: [
-  //     [P.Stufful, P.Lunatone, P.Solrock, P.Cleffa, P.Elgyem, P.Salandit, P.Rockruff, P.Blipbug, P.Staryu],
-  //     [P.Stufful, P.Lunatone, P.Solrock, P.Clefairy, P.Elgyem, P.Salandit, P.Rockruff, P.Dottler, P.Staryu],
-  //     [P.Stufful, P.Lunatone, P.Solrock, P.Clefairy, P.Elgyem, P.Salandit, P.Rockruff, P.Dottler, P.Staryu, P.Sableye],
-  //     [P.Stufful, P.Lunatone, P.Solrock, P.Clefairy, P.Carbink, P.Salandit, P.Rockruff, P.Dottler, P.Staryu, P.Sableye],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Minior],
-  //     'Diamond Dust': [Potw(P.Minior, {form: 'violet_core'})],
-  //     Fog: [Potw(P.Minior, {form: 'indigo_core'})],
-  //     'Heat Wave': [Potw(P.Minior, {form: 'red_core'})],
-  //     Rain: [Potw(P.Minior, {form: 'blue_core'})],
-  //     Sandstorm: [Potw(P.Minior, {form: 'orange_core'})],
-  //     Snow: [Potw(P.Minior, {form: 'violet_core'})],
-  //     Sunny: [Potw(P.Minior, {form: 'green_core'})],
-  //     Thunderstorm: [Potw(P.Minior, {form: 'yellow_core'})],
-  //     Windy: [Potw(P.Minior, {form: 'indigo_core'})],
-  //   },
-  //   bosses: [
-  //     [P.Orbeetle, P.Dusknoir, P.Magnezone, P.Scyther],
-  //     [P.Kubfu],
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
-  //       msg: 'Are you familiar with the starter Pokémon of Galar?'
-  //     }, {
-  //       completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
-  //       msg: 'Become an expert on the Pokémon of Galar.'
-  //     }]
-  //   }
-  // }),
+  CARBON_OBSERVATORY: assert<Voyage>({
+    label: 'Carbon Observatory',
+    description: 'In an isolated region of black mountains, you walk up the trail to a scientific laboratory. What things can you spot through the telescope?',
+    typePrimary: 'Psychic', typeSecondary: ['Dark', 'Rock'], scoreStat: 'defense',
+    buckets: [0, 171, 349, 521],
+    items: [
+      ['ironchunk', 'stardust', 'soot', 'hardstone'],
+      ['ironchunk', 'stardust', 'soot', 'hardstone'],
+      ['ironchunk', 'stardust', 'soot', 'hardstone'],
+      ['ironchunk', 'stardust', 'starpiece', 'soot', 'hardstone'],
+    ],
+    rareitems: [
+      ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
+      ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
+      ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
+      ['blackaugurite', 'cometshard', 'upgrade', 'dubiousdisc', 'waterstone', 'reapercloth', 'blackglasses', 'widelens'],
+    ],
+    pokemon: [
+      [P.Stufful, P.Lunatone, P.Solrock, P.Cleffa, P.Elgyem, P.Salandit, P.Rockruff, P.Blipbug, P.Staryu],
+      [P.Stufful, P.Lunatone, P.Solrock, P.Clefairy, P.Elgyem, P.Salandit, P.Rockruff, P.Dottler, P.Staryu],
+      [P.Stufful, P.Lunatone, P.Solrock, P.Clefairy, P.Elgyem, P.Salandit, P.Rockruff, P.Dottler, P.Staryu, P.Sableye],
+      [P.Stufful, P.Lunatone, P.Solrock, P.Clefairy, P.Carbink, P.Salandit, P.Rockruff, P.Dottler, P.Staryu, P.Sableye],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Minior],
+      'Diamond Dust': [Potw(P.Minior, {form: 'violet_core'})],
+      Fog: [Potw(P.Minior, {form: 'indigo_core'})],
+      'Heat Wave': [Potw(P.Minior, {form: 'red_core'})],
+      Rain: [Potw(P.Minior, {form: 'blue_core'})],
+      Sandstorm: [Potw(P.Minior, {form: 'orange_core'})],
+      Snow: [Potw(P.Minior, {form: 'violet_core'})],
+      Sunny: [Potw(P.Minior, {form: 'green_core'})],
+      Thunderstorm: [Potw(P.Minior, {form: 'yellow_core'})],
+      Windy: [Potw(P.Minior, {form: 'indigo_core'})],
+    },
+    bosses: [
+      [P.Orbeetle, P.Dusknoir, P.Magnezone, P.Scyther],
+      [P.Kubfu],
+    ],
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
+        msg: 'Are you familiar with the starter Pokémon of Galar?'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Become an expert on the Pokémon of Galar.'
+      }]
+    }
+  }),
   // MISTYWOODS: assert<Voyage>({
   //   label: 'Misty Woods',
   //   description: 'Evergreens tower overhead as you make your way towards a great lake. Yet why is this fog growing thicker with each passing step?',
