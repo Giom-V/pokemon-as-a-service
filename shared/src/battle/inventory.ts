@@ -1,20 +1,20 @@
-import { Movepool, APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, zMove } from "../../../shared/src/battle/movepool"
-import { getCondition, removeCondition } from "../../../shared/src/battle/conditions"
-import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "../../../shared/src/battle/types"
-import { ConditionMap } from "../../../shared/src/battle/status"
-import { BadgeId, Type, types } from "../../../shared/src/pokemon/types"
-import { MoveId } from "../../../shared/src/type-move-meta"
-import * as P from '../../../shared/src/type-pokemon'
-import {BattleItemId} from '../../../shared/src/type-item'
-import { ITEMS } from "../../../shared/src/items-list"
-import { typeMultiplier } from "../../../shared/src/battle/typeMultiplier"
-import { randomItem } from "../utils"
+import { Movepool, APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, zMove } from "./movepool"
+import { getCondition, removeCondition } from "./conditions"
+import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
+import { ConditionMap } from "./status"
+import { BadgeId, Type, types } from "../pokemon/types"
+import { MoveId } from "../type-move-meta"
+import * as P from '../type-pokemon'
+import {BattleItemId} from '../type-item'
+import { ITEMS } from "../items-list"
+import { typeMultiplier } from "./typeMultiplier"
+import randomItem from "../random-item"
 import { typeMatchup } from "./matchup"
-import { get } from "../../../shared/src/pokemon"
-import { SupportMoves } from "../../../shared/src/type-move-meta"
-import { zMovePower, zMoveMapping, specialZMoveMapping } from "../../../shared/src/zmoves"
-import { maxMovePower, getMaxMoveset } from "../../../shared/src/dynamax"
-import { TeamsBadge } from '../../../shared/src/badge2'
+import { get } from "../pokemon"
+import { SupportMoves } from "../type-move-meta"
+import { zMovePower, zMoveMapping, specialZMoveMapping } from "../zmoves"
+import { maxMovePower, getMaxMoveset } from "../dynamax"
+import { TeamsBadge } from '../badge2'
 
 type Inventory = {
   [name in BattleItemId]: Item

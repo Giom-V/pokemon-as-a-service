@@ -9,11 +9,12 @@ admin.initializeApp({
 });
 
 import test from 'ava'
-import { criticalHit, bySpeed, attack, turn, SpeedAlignedAction, byPriority, moveSelection, BattleOptions, ExecuteLog, execute } from '../battle-frontier-2'
+import { bySpeed, attack, turn, SpeedAlignedAction, byPriority, moveSelection, BattleOptions, execute } from '../battle-frontier-2'
+import {criticalHit} from '../../../shared/src/battle/battle-controller'
 import {typeMultiplier} from '../../../shared/src/battle/typeMultiplier'
 import { Movepool, BUFF_STAT } from '../../../shared/src/battle/movepool';
-import { Inventory } from '../battle/inventory';
-import { AbilityDex } from '../battle/ability';
+import { Inventory } from '../../../shared/src/battle/inventory';
+import { AbilityDex } from '../../../shared/src/battle/ability';
 import { Pokemon, Field, MoveInput, Log } from '../../../shared/src/battle/types'
 import { getCondition } from '../../../shared/src/battle/conditions';
 import { Weathers } from '../../../shared/src/battle/weather';
@@ -428,7 +429,16 @@ test('Critical Hits', t => {
   t.is(scopeCrit.chance, 1)
 
   const razorLeafLuck = {...Movepool['Razor Leaf']}
-  AbilityDex.SuperLuck.onMoveUsed?.(MAGIKARP, razorLeafLuck)
+  AbilityDex.SuperLuck.onCasterMove?.({
+    caster: MAGIKARP,
+    target: MAGIKARP,
+    casters: [MAGIKARP],
+    targets: [MAGIKARP],
+    field: FIELD_BAY,
+    move: razorLeafScope,
+    prefix: 'Your',
+    targetPrefix: 'Opposing',
+  })
   const superluckCrit = criticalHit(CUBONE, razorLeafLuck)
   t.is(superluckCrit.chance, 1)
 
@@ -443,7 +453,16 @@ test('Critical Hits', t => {
     prefix: 'Your',
     targetPrefix: 'Opposing',
   }, false)
-  AbilityDex.SuperLuck.onMoveUsed?.(MAGIKARP, razorLeafLuckScope)
+  AbilityDex.SuperLuck.onCasterMove?.({
+    caster: MAGIKARP,
+    target: MAGIKARP,
+    casters: [MAGIKARP],
+    targets: [MAGIKARP],
+    field: FIELD_BAY,
+    move: razorLeafScope,
+    prefix: 'Your',
+    targetPrefix: 'Opposing',
+  })
   const superluckScopeCrit = criticalHit(CUBONE, razorLeafLuckScope)
   t.is(superluckScopeCrit.chance, 1)
 })

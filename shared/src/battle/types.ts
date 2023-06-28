@@ -290,14 +290,16 @@ export interface Status {
 }
 
 /**
- * Represents an ability innate to a Pokemon. This isn't implemented.
+ * Represents an ability considered innate to a Pokemon.
+ * This isn't implemented.
  */
 export interface Ability {
   name: string
   turn: number
   onBattleStart?: (caster: Pokemon, target: Pokemon) => Log
-  onMoveUsed?:    (caster: Pokemon, move: Move) => Log
-  onMoveHit?:     (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onCasterMove?:  (input: MoveInput) => Log
+  onTargetMove?:  (input: MoveInput) => Log
+  onMoveHit?:     (caster: Pokemon, target: Pokemon, input: MoveInput) => Log
   onTurnEnd?:     (caster: Pokemon) => Log
   onItemUsed?:    (caster: Pokemon, item: Item) => Log
 }
