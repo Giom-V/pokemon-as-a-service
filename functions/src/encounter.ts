@@ -795,8 +795,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Boltund, {gate: CATCH_CHARM_SM, weather: 'Thunderstorm', terrain: 'Urban'}, p))
   list.push(...addIf(P.Carkol, {gate: CATCH_CHARM_SM, weather: 'Heat Wave', terrain: 'Mountain'}, p))
   list.push(...addIf(P.Clobbopus, {gate: CATCH_CHARM_SM, weather: 'Cloudy', terrain: 'Bay'}, p))
-  // list.push(...addIf(P.Hattrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
-  // list.push(...addIf(P.Morgrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
+  list.push(...addIf(P.Hattrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
+  list.push(...addIf(P.Morgrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
   // list.push(...addIf(P.Falinks, {gate: CATCH_CHARM_SM, time: 'Day', region: 'North Europe'}, p))
   // list.push(...addIf(P.Morpeko, {gate: CATCH_CHARM_SM, terrain: 'Grasslands'}, p))
   // list.push(...addIf(P.Pincurchin, {gate: CATCH_CHARM_SM, time: 'Night', region: 'Mediterranean'}, p))
@@ -1039,8 +1039,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Sandaconda, {gate: CATCH_CHARM_SM, terrain: 'Desert', weather: 'Sandstorm'}, p))
   list.push(...addIf(P.Barraskewda, {gate: CATCH_CHARM_SM, terrain: 'Bay', weather: 'Rain'}, p))
   list.push(...addIf(P.Centiskorch, {gate: CATCH_CHARM_SM, terrain: 'Rainforest', weather: 'Heat Wave'}, p))
-  // list.push(...addIf(P.Hatterene, {gate: CATCH_CHARM_SM, terrain: 'Forest', weather: 'Fog'}, p))
-  // list.push(...addIf(P.Grimmsnarl, {gate: CATCH_CHARM_SM, terrain: 'Forest', weather: 'Fog'}, p))
+  list.push(...addIf(P.Hatterene, {gate: CATCH_CHARM_SM, terrain: 'Forest', weather: 'Fog'}, p))
+  list.push(...addIf(P.Grimmsnarl, {gate: CATCH_CHARM_SM, terrain: 'Forest', weather: 'Fog'}, p))
   list.push(...addIf(P.Copperajah, {gate: CATCH_CHARM_SM, region: 'Asia', terrain: 'Grasslands'}, p))
   // list.push(...addIf(P.Duraludon, {gate: CATCH_CHARM_SM, terrain: 'Mountain', weather: 'Thunderstorm'}, p))
   // list.push(...addIf(P.Drakloak, {gate: CATCH_CHARM_SM, weather: 'Fog'}, p))
@@ -1162,7 +1162,7 @@ const ENCOUNTERS_WHITE_APRICORN = (user, _, location, format: EncounterParamForm
   list.push(...addIf(P.Grovyle, {gate: CATCH_CHARM_GSC}, p))
 
   // Galar
-  // list.push(...addIf(P.Eiscue, {gate: CATCH_CHARM_SM}, p))
+  list.push(...addIf(P.Eiscue, {gate: CATCH_CHARM_SM}, p))
 
   return {
     shinyMultipler: 1,
@@ -1322,8 +1322,8 @@ const ENCOUNTERS_YELLOW_APRICORN = (user, _, location, format: EncounterParamFor
 
   // Hoenn
   list.push(...addIf(P.Skitty, {gate: CATCH_CHARM_GSC}, p))
-  // list.push(...addIf(P.Hatenna, {gate: CATCH_CHARM_SM, terrain: 'Forest'}, p)) // There is no 'Heal Ball'
-  // list.push(...addIf(P.Impidimp, {gate: CATCH_CHARM_SM, terrain: 'Forest'}, p))
+  list.push(...addIf(P.Hatenna, {gate: CATCH_CHARM_SM, terrain: 'Forest'}, p)) // There is no 'Heal Ball'
+  list.push(...addIf(P.Impidimp, {gate: CATCH_CHARM_SM, terrain: 'Forest'}, p))
 
   return {
     shinyMultipler: 1,
@@ -2439,7 +2439,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Gothita, P.Solosis, P.Mime_Jr,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Hatenna,
+          P.Hatenna,
         ]
       },
       greatball: {
@@ -2627,7 +2627,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
         [CATCH_CHARM_SWSH]: [
           // P.Snom, Potw(P.Mr_Mime, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}),
-          // P.Eiscue,
+          P.Eiscue,
         ],
       }
     },
@@ -2656,7 +2656,6 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
       }
     },
-    // TODO: Those past Pangoro,
     // Top Stat: Defense
     currybitterseasoned: {
       pokeball: {
@@ -2681,7 +2680,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
         [CATCH_CHARM_SWSH]: [
           // P.Silicobra, Potw(P.Yamask, {form: 'galarian'}), P.Stonjourner,
-          // Potw(P.Eiscue, {form: 'ice_face'}),
+          Potw(P.Eiscue, {form: 'ice_face'}),
         ]
       }
     },
@@ -2768,8 +2767,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Abra, P.Exeggcute,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Toxel,
-          // P.Hatenna,
+          P.Toxel, P.Hatenna,
         ]
       },
       greatball: {
