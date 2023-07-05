@@ -13,14 +13,16 @@
   <small>Here is everything you can craft.</small>
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of availableRecipes.crafting" (click)="openCraftingDialog(recipe.output)">
+    <button mat-button *ngFor="let recipe of availableRecipes.crafting" (click)="openCraftingDialog(recipe.output)">
       <sprite-item item="{{recipe.output}}"></sprite-item>
+      {{recipe.label}}
     </button>
   </ul>
   <small>By playing the game, you'll unlock more recipes.</small>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of unavailableRecipes.crafting" (click)="reportError(recipe.output)">
+    <button mat-button *ngFor="let recipe of unavailableRecipes.crafting" (click)="reportError(recipe.output)">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
+      {{recipe.label}}
     </button>
   </ul>
 </collapsible-card>
@@ -38,7 +40,7 @@
   </ul>
   <strong>Unavailable TMs</strong>
   <ul>
-    <button mat-button *ngFor="let recipe of unavailableRecipes.tmmachine" (click)="reportError(recipe.output)" disabled>
+    <button mat-button *ngFor="let recipe of unavailableRecipes.tmmachine" (click)="reportError(recipe.output)">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
       {{recipe.label}}
     </button>
@@ -47,19 +49,21 @@
 
 <collapsible-card *ngIf="canCook">
   <span title><mat-icon>science</mat-icon> Bait</span>
-  <small>Cooking is currently in pre-alpha and may change.</small>
+  <small>Cooking is still in development and may change.</small>
   <br>
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <strong>Available Recipes (But Literally)</strong>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of availableRecipes.bait" (click)="openCraftingDialog(recipe.output)">
+    <button mat-button *ngFor="let recipe of availableRecipes.bait" (click)="openCraftingDialog(recipe.output)">
       <sprite-item item="{{recipe.output}}"></sprite-item>
+      {{recipe.label}}
     </button>
   </ul>
   <strong>Unavailable Recipes</strong>
   <ul>
-    <button mat-icon-button *ngFor="let recipe of unavailableRecipes.bait" (click)="reportError(recipe.output)">
+    <button mat-button *ngFor="let recipe of unavailableRecipes.bait" (click)="reportError(recipe.output)">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
+      {{recipe.label}}
     </button>
   </ul>
 </collapsible-card>

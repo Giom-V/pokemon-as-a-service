@@ -435,6 +435,7 @@
   <small>{{selectedVoyage?.description}}</small>
   <br><br><br>
   <button mat-button [disabled]="exec.confirmCreation" (click)="confirmCreation()">Let's Go!</button>
+  <button mat-button secondary (click)="close()">Nevermind</button>
 </dialog>
 
 <dialog #error>
