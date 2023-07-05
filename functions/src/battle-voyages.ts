@@ -230,6 +230,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
     }
 
     try {
+      const voyageId = data.voyageId
       const res = await voyageSelectPreconditionCheck(voyage, user, uid, species)
       if (res.state === 'LEAVE') {
         // Leave room
@@ -244,6 +245,18 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
         t.update<Users.Doc>(ref, {
           [`voyagesActive.${voyage.vid}`]: FieldValue.delete(),
         })
+
+
+        if (4 === playerList.length && voyage.isPublic) {
+          // Re-add if necessary
+          const publicDoc = await db.collection('voyages').doc('_public').get()
+          const {entries} = publicDoc.data() as PublicVoyages
+          if (!(voyageId in entries)) {
+            await publicDoc.ref.update({
+              [`entries.${voyageId}`]: voyage.vid
+            })
+          }
+        }
 
         if (voyage.players![uid]) {
           return 'ok'
@@ -284,6 +297,19 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
           playerList: Object.keys(voyage.players!),
           // timestampLastUpdated: Date.now(),
         })
+
+        if (4 === Object.keys(voyage.players!).length && voyage.isPublic) {
+          // Remove
+          const publicDoc = await db.collection('voyages').doc('_public').get()
+          const {entries} = publicDoc.data() as PublicVoyages
+          if (voyageId in entries) {
+            await publicDoc.ref.update({
+              [`entries.${voyageId}`]: FieldValue.delete()
+            })
+          }
+        } else if (voyage.isPublic) {
+          // Update player count is not available
+        }
 
         return voyage.players![uid]
       }
