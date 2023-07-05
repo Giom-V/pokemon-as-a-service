@@ -20,6 +20,9 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
+  Potw(P.Pyukumuku, {var: 1}),
+  Potw(P.Pyukumuku, {var: 2}),
+  Potw(P.Pyukumuku, {var: 3}),
 ]
 
 export const history: BadgeId[] = [
