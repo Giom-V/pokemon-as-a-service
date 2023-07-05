@@ -2,8 +2,8 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import * as Badgex from './../../shared/src/badge'
 import * as Utils from './utils'
-import { typeMatchup } from './battle/matchup';
-import { Movepool } from './battle/movepool';
+import { typeMatchup } from './../../shared/src/battle/matchup';
+import { Movepool } from './../../shared/src/battle/movepool';
 import { BATTLE_TIERS } from './../../shared/src/battle-tiers';
 import { PokemonDoc } from './../../shared/src/pokemon/types'
 import * as Pkmn from './../../shared/src/pokemon'

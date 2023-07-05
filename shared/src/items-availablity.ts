@@ -1360,7 +1360,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tr-Taunt': {
-    filter: [P.Pancham, P.Grapploct],
+    filter: [P.Pancham, P.Clobbopus],
     pokemon: {
       [P.Pancham]: {
         badge: P.Pangoro,
@@ -2101,6 +2101,7 @@ const locationSpecificPokemon: BadgeId[] = [
   B2.Potw(P.Nosepass), 
   B2.Potw(P.Eevee),
   B2.Potw(P.Charjabug),
+  B2.Potw(P.Toxel),
 ]
 // Make a specific list here so that something like 'ragecandybar' doesn't get
 // identified as 'candy'.

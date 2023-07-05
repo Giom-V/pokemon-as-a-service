@@ -1,9 +1,9 @@
 import { Badge } from "../../shared/src/badge3"
 import { DbRaid, Users } from './db-types'
-import { Pokemon } from "./battle/types"
-import { TargetSelection, MoveSelection } from "./battle/natures"
+import { Pokemon } from "../../shared/src/battle/types"
+import { TargetSelection, MoveSelection } from "../../shared/src/battle/natures"
 import { randomItem } from "./utils"
-import { Movepool } from "./battle/movepool"
+import { Movepool } from "../../shared/src/battle/movepool"
 import { isQuestComplete } from "../../shared/src/quests"
 import { ItemId, ITEMS } from "../../shared/src/items-list"
 import { calculateNetWorth, hasItem, hasPokemonFuzzy } from "./users.utils"
