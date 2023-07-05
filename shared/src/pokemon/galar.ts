@@ -1074,7 +1074,7 @@ export const galarBuilder = {
     tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 11,
     eggGroup: [], eggCycles: 25,
-    evolveTo: ['potw-849'],
+    evolveTo: ['potw-849'], levelAt: 30,
     pokedex: `It stores poison in an internal poison sac and secretes that poison through its skin. If you touch this Pokémon, a tingling sensation follows.`,
     hp: 40, attack: 38, defense: 35, spAttack: 54, spDefense: 35, speed: 40,
     move: ['Nuzzle', 'Acid'],

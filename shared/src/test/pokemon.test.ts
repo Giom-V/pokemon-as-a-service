@@ -116,7 +116,10 @@ test('Support moves that are status', t => {
     'Zen Headbutt',
     'Shadow Claw',
     'Magic Room',
-  ])
+    'Breaking Swipe',
+    'Surf',
+    'Recover',
+  ], 'Latias should only know these moves. If more are added, include them here.')
 })
 
 test('var0 get novel moves', t => {

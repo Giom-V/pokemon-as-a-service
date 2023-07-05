@@ -3613,6 +3613,7 @@ export const hoennBuilder = {
       ['Energy Ball', 'Calm Mind'],
       ['Dragon Pulse', 'Thunder', 'Thunder Wave'],
       ['Draco Meteor', 'Zen Headbutt', 'Shadow Claw', 'Magic Room'],
+      ['Breaking Swipe', 'Surf', 'Recover'],
     ],
     mega: {
       attack: 100, defense: 120, spAttack: 140, spDefense: 150, speed: 110, weight: 52,
@@ -3646,7 +3647,8 @@ export const hoennBuilder = {
     novelMoves: [['Draco Meteor', 'Mud-Slap', 'Calm Mind'],
       ['Thunderbolt', 'Calm Mind'],
       ['Dragon Pulse', 'Shadow Ball', 'Safeguard'],
-      ['Draco Meteor', 'Zen Headbutt', 'Steel Wing', 'Wonder Room']
+      ['Draco Meteor', 'Zen Headbutt', 'Steel Wing', 'Wonder Room'],
+      ['Breaking Swipe', 'Surf', 'Heal Pulse']
     ],
     mega: {
       attack: 130, defense: 100, spAttack: 160, spDefense: 120, speed: 110, weight: 70,
@@ -3676,7 +3678,7 @@ export const hoennBuilder = {
     novelMoves: [['Blizzard', 'Signal Beam', 'Hail',],
       ['Muddy Water', 'Sheer Cold', 'Thunder', 'Rain Dance'],
       ['Hydro Pump', 'Ice Beam', 'Ancient Power', 'Calm Mind'],
-      // ['Liquidation', 'Iron Head', 'Signal Beam', 'Aqua Ring'],
+      ['Liquidation', 'Iron Head', 'Signal Beam', 'Aqua Ring'],
       // ['Earthquake', 'Rock Slide', 'Safeguard'],
     ],
     mega: {
@@ -3709,7 +3711,7 @@ export const hoennBuilder = {
     novelMoves: [['Rollout', 'Solar Beam', 'Brick Break'],
       ['Eruption', 'Fissure', 'Solar Beam', 'Sunny Day'],
       ['Hammer Arm', 'Aerial Ace', 'Bulk Up'],
-      // ['Earth Power', 'Iron Head', 'Stone Edge', 'Hone Claws'],
+      ['Earth Power', 'Iron Head', 'Stone Edge', 'Hone Claws'],
       // ['Lava Plume', 'Rock Slide', 'Safeguard'],
     ],
     mega: {

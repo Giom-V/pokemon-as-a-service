@@ -21,6 +21,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Assurance', 'Reversal', 'Focus Energy'],
+      ['Fury Swipes', 'Dig', 'Laser Focus']
     ],
   }),
   'potw-020-alolan': ensurePkmnBuilder({
@@ -44,6 +45,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Revenge', 'Focus Energy'],
+      ['Stockpile', 'Spit Up', 'Swallow'],
     ],
   }),
   'potw-020-totem': ensurePkmnBuilder({
@@ -67,6 +69,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Revenge', 'Focus Energy'],
+      ['Stockpile', 'Spit Up', 'Swallow'],
     ],
   }),
   'potw-026-alolan': ensurePkmnBuilder({
@@ -1184,6 +1187,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Pin Missile', 'Venom Drench'],
       ['Venoshock', 'Hex', 'Toxic Spikes'],
+      ['Gunk Shot', 'Icy Wind', 'Wide Guard'],
     ],
   }),
   'potw-748': ensurePkmnBuilder({
@@ -1204,6 +1208,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Spike Cannon', 'Baneful Bunker'],
       ['Venoshock', 'Hex', 'Toxic Spikes'],
+      ['Gunk Shot', 'Icy Wind', 'Wide Guard'],
     ]
   }),
   'potw-749': ensurePkmnBuilder({
@@ -1405,7 +1410,8 @@ export const alolaBuilder = {
       'Sweet Scent', 'Taunt', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Dragon Rage', 'Poison Gas']
+      ['Dragon Rage', 'Poison Gas'],
+      ['Flame Burst', 'Swift', 'Endeavor'],
     ],
   }),
   'potw-758': ensurePkmnBuilder({
@@ -1424,7 +1430,8 @@ export const alolaBuilder = {
       'Venom Drench', 'Sweet Scent', 'Taunt', 'Laser Focus', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Dragon Pulse', 'Captivate']
+      ['Dragon Pulse', 'Captivate'],
+      ['Swift', 'Toxic'],
     ]
   }),
 
@@ -1547,7 +1554,8 @@ export const alolaBuilder = {
       'Confide', 'Sweet Scent', 'Taunt', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Petal Dance', 'Grassy Terrain']
+      ['Petal Dance', 'Grassy Terrain'],
+      ['Echoed Voice', 'Helping Hand'],
     ],
   }),
   'potw-765': ensurePkmnBuilder({
@@ -1609,6 +1617,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Metal Claw', 'Sand Attack'],
+      ['Frustration', 'Harden'],
     ],
   }),
   'potw-768': ensurePkmnBuilder({
@@ -1629,7 +1638,8 @@ export const alolaBuilder = {
       'Double Team', 
     ],
     novelMoves: [[],
-      ['Liquidation', 'Metal Claw', 'Swords Dance']
+      ['Liquidation', 'Metal Claw', 'Swords Dance'],
+      ['Drill Run', 'Bulk Up'],
     ],
   }),
   'potw-769': ensurePkmnBuilder({
@@ -1649,6 +1659,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Absorb', 'Sandstorm'],
+      ['Brine', 'Stealth Rock'],
       // ['Shore Up'],
     ],
   }),
@@ -1658,7 +1669,7 @@ export const alolaBuilder = {
     eggBase: 'potw-769', eggGroup: ['Amorphous'], eggCycles: 15,
     pokedex: `Possessed people controlled by this Pokémon transformed its sand mound into a castle. As it evolved, its power to curse grew ever stronger.`,
     hp: 85, attack: 75, defense: 110, spAttack: 100, spDefense: 75, speed: 35,
-    move: ['Earth Power', 'Shadow Ball'],
+    move: ['Shadow Ball', 'Earth Power'],
     moveTMs: [
       'Snore', 'Mega Drain', 'Earthquake', 'Shadow Ball', 'Rock Tomb', 
       'Facade', 'Rock Slide', 'Stone Edge', 'Bulldoze', 'Infestation', 
@@ -1669,6 +1680,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Giga Drain', 'Sandstorm'],
+      ['Brine', 'Stealth Rock'],
       // ['Shore Up'],
     ],
   }),
@@ -1918,6 +1930,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Headbutt', 'Dragon Dance'],
+      ['Dragon Tail', 'Flamethrower', 'Autotomize'],
     ],
   }),
   'potw-783': ensurePkmnBuilder({
@@ -1939,6 +1952,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Headbutt', 'Dragon Dance'],
+      ['Dragon Tail', 'Drain Punch', 'Flamethrower', 'Autotomize'],
     ],
   }),
   'potw-784': ensurePkmnBuilder({
@@ -1963,6 +1977,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Hyper Voice', 'Dragon Dance'],
+      ['Outrage', 'Close Combat', 'Flamethrower', 'Autotomize'],
     ],
   }),
   'potw-785': ensurePkmnBuilder({
