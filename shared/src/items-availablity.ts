@@ -2025,6 +2025,103 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => false,
     consumes: () => true,
   },
+  sweetstrawberry: {
+    filter: [P.Milcery],
+    pokemon: {
+      [P.Milcery]: {
+        // Should follow custom logic
+        badge: B2.Potw(P.Alcremie, {form: 'strawberry_vanilla_cream'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  sweetberry: {
+    filter: [P.Milcery],
+    pokemon: {
+      [P.Milcery]: {
+        // Should follow custom logic
+        badge: B2.Potw(P.Alcremie, {form: 'berry_vanilla_cream'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  sweetlove: {
+    filter: [P.Milcery],
+    pokemon: {
+      [P.Milcery]: {
+        // Should follow custom logic
+        badge: B2.Potw(P.Alcremie, {form: 'love_vanilla_cream'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  sweetstar: {
+    filter: [P.Milcery],
+    pokemon: {
+      [P.Milcery]: {
+        // Should follow custom logic
+        badge: B2.Potw(P.Alcremie, {form: 'star_vanilla_cream'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  sweetclover: {
+    filter: [P.Milcery],
+    pokemon: {
+      [P.Milcery]: {
+        // Should follow custom logic
+        badge: B2.Potw(P.Alcremie, {form: 'clover_vanilla_cream'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  sweetflower: {
+    filter: [P.Milcery],
+    pokemon: {
+      [P.Milcery]: {
+        // Should follow custom logic
+        badge: B2.Potw(P.Alcremie, {form: 'flower_vanilla_cream'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  sweetribbon: {
+    filter: [P.Milcery],
+    pokemon: {
+      [P.Milcery]: {
+        // Should follow custom logic
+        badge: B2.Potw(P.Alcremie, {form: 'ribbon_vanilla_cream'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  galaricacuff: {
+    filter: [B2.Potw(P.Slowpoke, {form: 'galarian'})],
+    pokemon: {
+      [B2.Potw(P.Slowpoke, {form: 'galarian'})]: {
+        badge: B2.Potw(P.Slowbro, {form: 'galarian'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  galaricawreath: {
+    filter: [B2.Potw(P.Slowpoke, {form: 'galarian'})],
+    pokemon: {
+      [B2.Potw(P.Slowpoke, {form: 'galarian'})]: {
+        badge: B2.Potw(P.Slowking, {form: 'galarian'})
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
     filter: getPokemonLevel(12),
@@ -2069,6 +2166,14 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
 }
 
+export type UserSpin = 'QUICK_CLOCKWISE' | 'QUICK_ANTICLOCKWISE' |
+  'SLOW_CLOCKWISE' | 'SLOW_COUNTERCLOCKWISE'
+
+export type MilcerySpin = 'QUICK_CLOCKWISE_DAY' | 'QUICK_ANTICLOCKWISE_DAY' |
+  'SLOW_CLOCKWISE_DAY' | 'SLOW_ANTICLOCKWISE_DAY' |
+  'QUICK_CLOCKWISE_NIGHT' | 'QUICK_ANTICLOCKWISE_NIGHT' |
+  'SLOW_CLOCKWISE_NIGHT' | 'SLOW_ANTICLOCKWISE_NIGHT' | 'SLOW_ANTICLOCKWISE_DUSK'
+
 export interface ItemUsageParams {
   target: PokemonId,
   item: ItemId
@@ -2078,6 +2183,7 @@ export interface ItemUsageParams {
   items: Record<ItemId, number>
   /** Gyroscopic sensor data for Z-axis. For Inkay. */
   gyroZ: number
+  spin?: UserSpin
 }
 
 export interface UseItemOutput {
@@ -2101,12 +2207,17 @@ const locationSpecificPokemon: BadgeId[] = [
   B2.Potw(P.Nosepass), 
   B2.Potw(P.Eevee),
   B2.Potw(P.Charjabug),
-  B2.Potw(P.Toxel),
+  B2.Potw(P.Crabrawler),
 ]
 // Make a specific list here so that something like 'ragecandybar' doesn't get
 // identified as 'candy'.
 const evolutionCandy: ItemId[] = [
   'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy'
+]
+
+const milcerySweets: ItemId[] = [
+  'sweetstrawberry', 'sweetberry', 'sweetlove', 'sweetstar', 'sweetclover',
+  'sweetflower', 'sweetribbon'
 ]
 
 export function useItem(params: ItemUsageParams): UseItemOutput {
@@ -2182,32 +2293,6 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     // If Crabrawler returns in S/V with a new evo method, we can adapt.
     if (badge.id === PI.Crabrawler && location.regice) {
       badge.id = PI.Crabominable
-      return {
-        consumedItem: true,
-        output: badge.toString(),
-        changeType: 'EVO',
-      }
-    }
-
-    // Toxel evo depends on its Nature
-    if (badge.id === PI.Toxel) {
-      const formMap: Record<Nature, PokemonForm> = {
-        Hardy: 'amped',
-        Adamant: 'amped',
-        Bold: 'low_key',
-        Timid: 'low_key',
-        Modest: 'low_key',
-        Calm: 'low_key',
-        Naughty: 'amped',
-        Jolly: 'amped',
-        Neutral: 'amped', // ?
-        Bashful: 'low_key',
-        Docile: 'amped',
-        Quirky: 'amped',
-        Serious: 'low_key',
-      }
-      badge.id = PI.Toxtricity
-      badge.personality.form = formMap[badge.personality.nature!]
       return {
         consumedItem: true,
         output: badge.toString(),
@@ -2341,6 +2426,93 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     } else {
       badge.personality.form = 'midnight'
     }
+    return {
+      consumedItem: true,
+      output: badge.toString(),
+      changeType: 'EVO',
+    }
+  }
+
+  if (evolutionCandy.includes(item) && badge.id === PI.Toxel) {
+    // Toxel evo depends on its Nature
+    const formMap: Record<Nature, PokemonForm> = {
+      Hardy: 'amped',
+      Adamant: 'amped',
+      Bold: 'low_key',
+      Timid: 'low_key',
+      Modest: 'low_key',
+      Calm: 'low_key',
+      Naughty: 'amped',
+      Jolly: 'amped',
+      Neutral: 'amped', // ?
+      Bashful: 'low_key',
+      Docile: 'amped',
+      Quirky: 'amped',
+      Serious: 'low_key',
+    }
+    badge.id = PI.Toxtricity
+    badge.personality.form = formMap[badge.personality.nature!]
+    return {
+      consumedItem: true,
+      output: badge.toString(),
+      changeType: 'EVO',
+    }
+  }
+
+  if (milcerySweets.includes(item) && badge.id === PI.Milcery) {
+    const milcerySpin: MilcerySpin = (() => {
+      if (isDusk(location) && params.spin === 'SLOW_COUNTERCLOCKWISE') {
+        return 'SLOW_ANTICLOCKWISE_DUSK'
+      }
+      if (timeOfDay(location) === 'Day') {
+        if (params.spin === 'QUICK_CLOCKWISE') {
+          return 'QUICK_CLOCKWISE_DAY'
+        } else if (params.spin === 'QUICK_ANTICLOCKWISE') {
+          return 'QUICK_ANTICLOCKWISE_DAY'
+        } else if (params.spin === 'SLOW_CLOCKWISE') {
+          return 'SLOW_CLOCKWISE_DAY'
+        } else if (params.spin === 'SLOW_COUNTERCLOCKWISE') {
+          return 'SLOW_ANTICLOCKWISE_DAY'
+        }
+      } else {
+        if (params.spin === 'QUICK_CLOCKWISE') {
+          return 'QUICK_CLOCKWISE_NIGHT'
+        } else if (params.spin === 'QUICK_ANTICLOCKWISE') {
+          return 'QUICK_ANTICLOCKWISE_NIGHT'
+        } else if (params.spin === 'SLOW_CLOCKWISE') {
+          return 'SLOW_CLOCKWISE_NIGHT'
+        } else if (params.spin === 'SLOW_COUNTERCLOCKWISE') {
+          return 'SLOW_ANTICLOCKWISE_NIGHT'
+        }
+      }
+      throw new Error(`Cannot find valid spin for input ${params.spin}`)
+    })()
+
+    const spinFormCream: Record<MilcerySpin, string> = {
+      QUICK_CLOCKWISE_DAY: 'vanilla_cream',
+      QUICK_ANTICLOCKWISE_DAY: 'ruby_cream',
+      SLOW_CLOCKWISE_DAY: 'caramel_swirl',
+      SLOW_ANTICLOCKWISE_DAY: 'ruby_swirl',
+      QUICK_CLOCKWISE_NIGHT: 'matcha_cream',
+      QUICK_ANTICLOCKWISE_NIGHT: 'salted_cream',
+      SLOW_CLOCKWISE_NIGHT: 'lemon_cream',
+      SLOW_ANTICLOCKWISE_NIGHT: 'mint_cream',
+      SLOW_ANTICLOCKWISE_DUSK: 'rainbow_swirl',
+    }
+
+    const sweetForm: Partial<Record<ItemId, string>> = {
+      sweetstrawberry: 'strawberry_',
+      sweetberry: 'berry_',
+      sweetlove: 'love_',
+      sweetstar: 'star_',
+      sweetclover: 'clover_',
+      sweetflower: 'flower_',
+      sweetribbon: 'ribbon_',
+    }
+
+    const alcremieForm = `${sweetForm[params.item]}${spinFormCream[milcerySpin]}` as PokemonForm
+    badge.id = PI.Alcremie
+    badge.personality.form = alcremieForm
     return {
       consumedItem: true,
       output: badge.toString(),
@@ -2488,6 +2660,11 @@ function getFossilUsage(species: BadgeId, item: ItemId): DirectUsage {
   }
 }
 
+const slateUsage = {
+  isValid: () => true,
+  exchange: () => { throw new Error('Implementation should occur inline') },
+}
+
 export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
   helixfossil: getFossilUsage(P.Omanyte, 'helixfossil'),
   domefossil: getFossilUsage(P.Kabuto, 'domefossil'),
@@ -2537,48 +2714,15 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
       return {badge, items}
     }
   },
-  slategb: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slatemewtwo: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slategbc: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slategba: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slaters: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slatelugia: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slatehooh: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slatekyogre: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slategroudon: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slaterayquaza: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
-  slategiratina: {
-    isValid: () => false,
-    exchange: () => { throw new Error('Not ready yet') },
-  },
+  slategb: slateUsage,
+  slatemewtwo: slateUsage,
+  slategbc: slateUsage,
+  slategba: slateUsage,
+  slaters: slateUsage,
+  slatelugia: slateUsage,
+  slatehooh: slateUsage,
+  slatekyogre: slateUsage,
+  slategroudon: slateUsage,
+  slaterayquaza: slateUsage,
+  slategiratina: slateUsage,
 }
