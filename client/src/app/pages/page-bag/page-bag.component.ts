@@ -3,16 +3,20 @@ import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { ITEMS, ItemId, categoryKeys, categoryAttributes, Category } from '../../../../../shared/src/items-list';
 import { ItemEntries } from '../../../../../shared/src/item-entries';
-import * as Quests from '../../../../../shared/src/quests'
-import * as Sprite from '../../../../../shared/src/sprites'
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
-import { Availability, DirectMap, ItemAvailability } from '../../../../../shared/src/items-availablity';
+import { Availability, DirectMap, ItemAvailability, UserSpin } from '../../../../../shared/src/items-availablity';
 import { Badge, MATCH_FILTER } from '../../../../../shared/src/badge3';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ElementRef } from '@angular/core';
 import { F } from '../../../../../shared/src/server-types';
+import { Subject } from 'rxjs';
 
 declare var window;
+
+const milcerySweets: ItemId[] = [
+  'sweetribbon', 'sweetstar', 'sweetstrawberry', 'sweetberry',
+  'sweetlove', 'sweetclover', 'sweetflower',
+]
 
 interface Item {
   key: string
@@ -30,6 +34,7 @@ interface Item {
 export class PageBagComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('tutorial') tutorial: ElementRef
+  @ViewChild('spin') dialogSpin: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
   loaded: boolean = false
@@ -41,6 +46,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
   firebaseListener: any
   categories = categoryKeys
   categoryAttributes = categoryAttributes
+  spinSubject: Subject<UserSpin> = new Subject()
 
   constructor(
     private firebase: FirebaseService,
@@ -125,7 +131,29 @@ export class PageBagComponent implements OnInit, OnDestroy {
     }
   }
 
-  useViaPicker(itemId: ItemId, availability: Availability) {
+  confirmMilcerySpin(spin: string) {
+    this.spinSubject.next(spin as UserSpin)
+  }
+
+  pickMilcerySpin(): Promise<UserSpin> {
+    this.dialogSpin.nativeElement.showModal()
+    return new Promise((res, rej) => {
+      const sub = this.spinSubject.subscribe({
+        next: (spin) => {
+          sub.unsubscribe()
+          res(spin)
+        }
+      })
+    })
+  }
+
+  async useViaPicker(itemId: ItemId, availability: Availability) {
+    let spin = undefined
+    if (milcerySweets.includes(itemId)) {
+      spin = await this.pickMilcerySpin()
+      this.dialogSpin.nativeElement.close()
+      console.debug('Selected sweet/spin/hrs', itemId, spin, new Date().getHours())
+    }
     const filter = availability.filter.map(potw => Badge.fromLegacy(potw).toString())
     this.pokemon.usePredicate(x => {
       const {match} = Badge.match(x, filter, MATCH_FILTER)
@@ -153,6 +181,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
               target: this.pokemon._selection[0].species,
               hours: new Date().getHours(),
               gyroZ: this.gyroscope ? this.gyroscope.z : 0,
+              spin,
             })
             this.itemUse = res.data
             if (res.data.changeType === 'EVO') {
@@ -218,6 +247,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
 
   close() {
     this.dialog.nativeElement!.close()
+    this.dialogSpin.nativeElement!.close()
   }
 
   tutorialOpen(event: Event) {

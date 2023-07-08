@@ -2167,7 +2167,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
 }
 
 export type UserSpin = 'QUICK_CLOCKWISE' | 'QUICK_ANTICLOCKWISE' |
-  'SLOW_CLOCKWISE' | 'SLOW_COUNTERCLOCKWISE'
+  'SLOW_CLOCKWISE' | 'SLOW_ANTICLOCKWISE'
 
 export type MilcerySpin = 'QUICK_CLOCKWISE_DAY' | 'QUICK_ANTICLOCKWISE_DAY' |
   'SLOW_CLOCKWISE_DAY' | 'SLOW_ANTICLOCKWISE_DAY' |
@@ -2461,7 +2461,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
 
   if (milcerySweets.includes(item) && badge.id === PI.Milcery) {
     const milcerySpin: MilcerySpin = (() => {
-      if (isDusk(location) && params.spin === 'SLOW_COUNTERCLOCKWISE') {
+      if (isDusk(location) && params.spin === 'SLOW_ANTICLOCKWISE') {
         return 'SLOW_ANTICLOCKWISE_DUSK'
       }
       if (timeOfDay(location) === 'Day') {
@@ -2471,7 +2471,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
           return 'QUICK_ANTICLOCKWISE_DAY'
         } else if (params.spin === 'SLOW_CLOCKWISE') {
           return 'SLOW_CLOCKWISE_DAY'
-        } else if (params.spin === 'SLOW_COUNTERCLOCKWISE') {
+        } else if (params.spin === 'SLOW_ANTICLOCKWISE') {
           return 'SLOW_ANTICLOCKWISE_DAY'
         }
       } else {
@@ -2481,7 +2481,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
           return 'QUICK_ANTICLOCKWISE_NIGHT'
         } else if (params.spin === 'SLOW_CLOCKWISE') {
           return 'SLOW_CLOCKWISE_NIGHT'
-        } else if (params.spin === 'SLOW_COUNTERCLOCKWISE') {
+        } else if (params.spin === 'SLOW_ANTICLOCKWISE') {
           return 'SLOW_ANTICLOCKWISE_NIGHT'
         }
       }
@@ -2675,8 +2675,8 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
   armorfossil: getFossilUsage(P.Shieldon, 'armorfossil'),
   coverfossil: getFossilUsage(P.Tirtouga, 'coverfossil'),
   plumefossil: getFossilUsage(P.Archen, 'plumefossil'),
-  jawfossil: getFossilUsage(P.Archen, 'jawfossil'),
-  sailfossil: getFossilUsage(P.Archen, 'sailfossil'),
+  jawfossil: getFossilUsage(P.Tyrunt, 'jawfossil'),
+  sailfossil: getFossilUsage(P.Amaura, 'sailfossil'),
   dzfossil: getFossilUsage(P.Dracozolt, 'dzfossil'),
   dvfossil: getFossilUsage(P.Dracovish, 'dvfossil'),
   azfossil: getFossilUsage(P.Arctozolt, 'azfossil'),

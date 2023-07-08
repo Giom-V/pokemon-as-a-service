@@ -60,6 +60,34 @@
   <button mat-button (click)="close()" [disabled]="!itemUse?.species">Cool Beans</button>
 </dialog>
 
+<dialog #spin>
+  <h1 class="centered">Spin Around</h1>
+  <strong>Select a spin</strong>
+  <br>
+  <button mat-button (click)="confirmMilcerySpin('QUICK_CLOCKWISE')">
+    <mat-icon>autorenew</mat-icon>
+    Clockwise Quickly
+  </button>
+  <br>
+  <button mat-button (click)="confirmMilcerySpin('QUICK_ANTICLOCKWISE')">
+    <mat-icon>sync</mat-icon>
+    Counterclockwise Quickly
+  </button>
+  <br>
+  <button mat-button (click)="confirmMilcerySpin('SLOW_CLOCKWISE')">
+    <mat-icon>rotate_right</mat-icon>
+    Clockwise Slowly
+  </button>
+  <br>
+  <button mat-button (click)="confirmMilcerySpin('SLOW_ANTICLOCKWISE')">
+    <mat-icon>rotate_left</mat-icon>
+    Counterclockwise Slowly
+  </button>
+  <br>
+  <br><br>
+  <button mat-button secondary (click)="close()">Cancel</button>
+</dialog>
+
 <dialog #tutorial>
   <p>
     Welcome there! Throughout your adventure you'll find a variety of items.
