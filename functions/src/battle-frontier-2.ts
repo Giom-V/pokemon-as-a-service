@@ -15,7 +15,7 @@ import { TeamsBadge } from './../../shared/src/badge2';
 import * as Pkmn from './../../shared/src/pokemon'
 import { Location } from '../../shared/src/locations-list'
 import { getLocation } from './location'
-import { calculateNetWorth, hasItem, hasPokemonFuzzy } from './users.utils'
+import { addPokemon, calculateNetWorth, hasItem, hasPokemonFuzzy, removePokemon } from './users.utils'
 import { SupportMoves, MoveId } from '../../shared/src/type-move-meta'
 import { salamander } from '@fleker/salamander'
 import { RuntimeOptions } from 'firebase-functions'
@@ -30,7 +30,8 @@ import { TargetSelection, MoveSelection as MoveSelectionFn, targetSelection, sta
 import { sendNotification } from './notifications'
 import { item } from '../../shared/src/sprites'
 import { typeMultiplier, TypeMultiplier } from '../../shared/src/battle/typeMultiplier'
-import {criticalHit, CriticalHit, invPrefix, applyReflect, applyLightScreen, switchOutPokemon} from '../../shared/src/battle/battle-controller'
+import {criticalHit, CriticalHit, invPrefix, applyReflect, applyLightScreen, switchOutPokemon, endOfGame, SortablePokemon, SpeedAlignedAction, bySpeed, byPriority} from '../../shared/src/battle/battle-controller'
+import * as PI from '../../shared/src/type-pokemon-ids'
 
 interface AttackParams {
   caster: Pokemon,
@@ -41,6 +42,7 @@ interface AttackParams {
   casters: Pokemon[]
   casterParty: Pokemon[]
   targets: Pokemon[]
+  targetParty: Pokemon[]
 }
 
 export function attack(params: AttackParams): Log {
@@ -407,7 +409,7 @@ export function attack(params: AttackParams): Log {
       }
       if (getCondition(target, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
-        log.push(switchOutPokemon(field, moveInput.targetPrefix, moveInput.target, params.casterParty))
+        log.push(switchOutPokemon(field, moveInput.targetPrefix, moveInput.target, params.targetParty))
       }
       // TODO: Will this be a problem for certain ally moves?
       if (targetAbility) {
@@ -419,68 +421,6 @@ export function attack(params: AttackParams): Log {
   }
 
   return log
-}
-
-const QUICK_CLAW_ACTIVATION_RATE = 0.2
-
-interface SortablePokemon extends Pokemon {
-  field?: Field
-  prefix?: Prefix
-}
-
-export function bySpeed(pkmn1: SortablePokemon, pkmn2: SortablePokemon) {
-  // Quick Claw logic
-  const pkmn1QuickClawActivated =
-    (pkmn1.heldItem !== undefined &&
-    pkmn1.heldItemKey === 'quickclaw' &&
-    !pkmn1.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
-  const pkmn2QuickClawActivated =
-    (pkmn2.heldItem !== undefined &&
-    pkmn2.heldItemKey === 'quickclaw' &&
-    !pkmn2.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
-  if (pkmn1QuickClawActivated && !pkmn2QuickClawActivated) {
-    return -1
-  }
-  if (!pkmn1QuickClawActivated && pkmn2QuickClawActivated) {
-    return 1
-  }
-
-  const speed = (pkmn: SortablePokemon) => {
-    if (pkmn.field) {
-      return pkmn.speed *
-        statBuff(pkmn.statBuffs.speed) *
-        // Double speed in a Tailwind
-        (pkmn.field.sides[pkmn.prefix!].tailwind ? 2 : 1) *
-        // 75% speed reduction w/ Grass & Water Pledge
-        (pkmn.field.sides[pkmn.prefix!].marsh ? 0.25 : 1)
-    }
-    return pkmn.speed * statBuff(pkmn.statBuffs.speed)
-  }
-
-  // Nominal behavior
-  const pkmn1Speed = speed(pkmn1)
-  const pkmn2Speed = speed(pkmn2)
-  if (pkmn2Speed === pkmn1Speed) return Math.random() < 0.5 ? 1 : -1
-  if (!pkmn1.field?.trickRoom) {
-    // Normal
-    return (pkmn2Speed || 50) - (pkmn1Speed || 50)
-  } else {
-    return (pkmn1Speed || 50) - (pkmn2Speed || 50)
-  }
-}
-
-// Sort at a higher level than just Pokémon speed. Factor the 'priority' of a move
-// in as well.
-export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAction) {
-  const p1 = action1.move?.priority ?? 0
-  const p2 = action2.move?.priority ?? 0
-  if (p1 > p2) {
-    return -1
-  } else if (p1 < p2) {
-    return 1
-  } else {
-    return bySpeed(action1.caster, action2.caster)
-  }
 }
 
 class MoveSelection extends Log {
@@ -753,24 +693,11 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
   return log
 }
 
-// Targets here are the Pokémon being attacked, checking that they fainted
-function endOfGame(targets: Pokemon[]) {
-  return targets.filter(target => target.currentHp > 0).length === 0
-}
-
 class TurnLog extends Log {
   /**
    * Who won?
    */
   matchEnd?: 'opponent' | 'player'
-}
-
-export interface SpeedAlignedAction {
-  caster: SortablePokemon
-  target: SortablePokemon
-  targets: Pokemon[]
-  move: Move
-  label: 'Your' | 'Opposing'
 }
 
 interface TurnParameters {
@@ -805,6 +732,7 @@ export function turn(p: TurnParameters): TurnLog {
         condition.turnsActive++
       })
     }
+    // const moveSelection = caster.moveLogic
 
     // Perform move selection
     caster['field'] = field
@@ -882,6 +810,7 @@ export function turn(p: TurnParameters): TurnLog {
         casterParty: players,
         casters: players.filter(c => getCondition(c, 'OnField')),
         targets: opponents.filter(c => getCondition(c, 'OnField')),
+        targetParty: opponents,
       }
       log.debug(`${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
@@ -898,6 +827,7 @@ export function turn(p: TurnParameters): TurnLog {
         casterParty: opponents,
         casters: opponents.filter(c => getCondition(c, 'OnField')),
         targets: players.filter(c => getCondition(c, 'OnField')),
+        targetParty: opponents,
       }
       log.debug(`${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
@@ -1021,6 +951,7 @@ export class ExecuteLog extends Log {
   opponentHps: number[]
   result: MatchResult
   field: Field
+  players: Pokemon[]
 }
 
 export interface BattleOptions {
@@ -1213,6 +1144,7 @@ export function execute(
     }
   })
   log.field = field
+  log.players = players
   return log
 }
 
@@ -1587,6 +1519,50 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     // const userTransRef = await transaction.get<Users.Doc>(userRef._raw)
     const userTransRef = await transaction.get(userRef)
     const user = userTransRef.data() as Users.Doc
+
+    // Handle in-battle evolutions
+    // G-Farfetch'd -> Sirfetch'd
+    const gFarfetchdEvo = match.players.filter(p => {
+      const {badge} = p
+      if (badge.id !== PI.Farfetchd || badge.personality.form !== 'galarian') {
+        return false
+      }
+      const crits = getCondition(p, 'CriticalHits')
+      if (!crits) return false
+      if (crits!.p!.criticalHits! < 3) return false
+      return true
+    })
+    for (const gFarfetchd of gFarfetchdEvo) {
+      const {badge} = gFarfetchd
+      removePokemon(user, badge)
+      badge.id = PI.Sirfetchd
+      badge.personality.form = undefined
+      addPokemon(user, badge)
+      await transaction.update(userTransRef.ref, { pokemon: user.pokemon })
+      match.add("What's this? Your Farfetch'd is evolving!")
+      match.add("Wow! Your Farfetch'd evolved into Sirfetch'd!")
+    }
+
+    // G-Yamask -> Runegrigus
+    const gYamaskEvo = match.players.filter(p => {
+      const {badge} = p
+      if (badge.id !== PI.Yamask || badge.personality.form !== 'galarian') {
+        return false
+      }
+      if (p.currentHp + 49 > p.totalHp) return false
+      return true
+    })
+    for (const gYamask of gYamaskEvo) {
+      const {badge} = gYamask
+      removePokemon(user, badge)
+      badge.id = PI.Runerigus
+      badge.personality.form = undefined
+      addPokemon(user, badge)
+      await transaction.update(userTransRef.ref, { pokemon: user.pokemon })
+      match.add("What's this? Your Yamask is evolving!")
+      match.add("Wow! Your Yamask evolved into Runegrigus!")
+    }
+
     if (typeof prize === 'string') {
       const netWorth = calculateNetWorth(user)
       // Improve prize output for newer users

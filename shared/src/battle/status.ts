@@ -80,11 +80,15 @@ const AlreadyHit = assert<Status>({
 const Bound = assert<Status>({
   name: 'Bound',
   turnsActive: 0,
-  onTurnEnd: (target, status) => { 
+  onActivation: (battler) => {
+    return APPLY_TEMP_STATUS(battler, {...ConditionMap['TrappedInBattle']}, '')
+  },
+  onTurnEnd: (target, status) => {
     const log = new Log()
     const turnsActive = status.p?.longer ? 7 : 4
     if (status.turnsActive === turnsActive && Math.random() < 0.5 || status.turnsActive > turnsActive) {
       removeCondition(target, 'Bound')
+      removeCondition(target, 'TrappedInBattle')
       log.add(`${target.species} became unbound`)
       return log
     }
@@ -1090,6 +1094,30 @@ const SwitchOut = assert<Status>({
 // Marked when a Pokémon cannot leave the field
 const TrappedInBattle = assert<Status>({
   name: 'TrappedInBattle', turnsActive: 0,
+  onActivation: (battler) => {
+    const log = new Log()
+    if (battler.type1 === 'Ghost' || battler.type2 === 'Ghost') {
+      log.add('Ghost-type Pokémon cannot be trapped')
+      removeCondition(battler, 'TrappedInBattle')
+      return log
+    }
+    if (battler.heldItemKey === 'shedshell') {
+      log.add(`${battler.species}'s Shed Shell activated`)
+      removeCondition(battler, 'TrappedInBattle')
+      return log
+    }
+    if (battler.heldItemKey === 'smokeball') {
+      log.add(`${battler.species}'s Smoke Ball activated`)
+      removeCondition(battler, 'TrappedInBattle')
+      return log
+    }
+    if (battler.heldItemKey === 'pokedoll') {
+      log.add(`${battler.species} tossed the PokéDoll to enable a quick getaway`)
+      removeCondition(battler, 'TrappedInBattle')
+      return log
+    }
+    return log
+  }
 })
 
 const Raging = assert<Status>({
@@ -1554,4 +1582,5 @@ export const ConditionMap = {
 }
 
 export type StatusId = keyof typeof StatusMap;
-export type ConditionId = keyof typeof ConditionMap
+// export type ConditionId = keyof typeof ConditionMap
+export type ConditionId = string // fixme

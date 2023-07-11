@@ -6,8 +6,9 @@ import * as P from './type-pokemon'
 // and the whole thing is just a string.
 import { get } from "./pokemon"
 import asLiterals from "./as-literals"
-import { CATCH_CHARM_GSC, CATCH_CHARM_SM, Requirements } from './legendary-quests'
+import { CATCH_CHARM_GSC, CATCH_CHARM_SM, CATCH_CHARM_SWSH, Requirements } from './legendary-quests'
 import { Nature } from './badge3'
+import { GALAR_INGREDIENTS, SWEETS, MINTS } from './prizes'
 
 /**
  * Represents an item, something in the player inventory.
@@ -2186,6 +2187,16 @@ const ITEMS_BATTLE = {
     description: 'You use a move and it misses. You can claim this insurance policy for a hefty buff.',
     buy: 0, sell: 16, battle: true,
   },
+  redcard: {
+    label: 'Red Card', category: 'battle',
+    description: 'A monocolor playing card with specific properties. When raised in a battle, the offending Pokémon must return.',
+    buy: 0, sell: 16, battle: true,
+  },
+  ejectbutton: {
+    label: 'Eject Button', category: 'battle',
+    description: 'You automatically are returned when struck by an attack.',
+    buy: 0, sell: 16, battle: true,
+  },
   ejectpack: {
     label: 'Eject Pack', category: 'battle',
     description: 'You automatically are returned when your stats drop.',
@@ -2220,6 +2231,21 @@ const ITEMS_BATTLE = {
     label: 'Rusted Shield', category: 'battle',
     description: 'A shield from ancient times. It is too heavy for you to lift.',
     buy: 0, sell: 0, battle: true,
+  },
+  shedshell: {
+    label: 'Shed Shell', category: 'battle',
+    description: 'What appears to be the sticky remains of molting. If held by a Pokémon, it will be immune from trapping in battle.',
+    buy: 0, sell: 4, battle: true,
+  },
+  pokedoll: {
+    label: 'PokéDoll', category: 'battle',
+    description: 'A fun and chewable toy. If held by a Pokémon, it will be immune from trapping in battle.',
+    buy: 0, sell: 4, battle: true,
+  },
+  smokeball: {
+    label: 'Smoke Ball', category: 'battle',
+    description: 'A ball full of smoke. If held by a Pokémon, it will be immune from trapping in battle.',
+    buy: 0, sell: 4, battle: true,
   },
 }
 
@@ -3281,6 +3307,16 @@ const ITEMS_KEY = {
     category: 'key', description: '',
       buy: 0, sell: 0,
   },
+  'catchingcharm-swsh': {
+    label: 'SwSh Catching Charm',
+    category: 'key', description: '',
+      buy: 0, sell: 0,
+  },
+  'catchingcharm-sv': {
+    label: 'SV Catching Charm',
+    category: 'key', description: '',
+      buy: 0, sell: 0,
+  },
 }
 
 type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
@@ -3762,9 +3798,17 @@ export const BAZAAR_SOLDOUT = 2
 
 export const currencies = asLiterals(['pokeball', 'heartscale', 'redshard', 'greenshard',
   'blueshard', 'yellowshard', 'shoalsalt', 'shoalshell', 'reliccopper',
-  'relicsilver', 'relicgold', 'soot', 'mysteriousshards', 'mysteriousshardl'])
+  'relicsilver', 'relicgold', 'soot', 'mysteriousshards', 'mysteriousshardl',
+  'armorite', 'dynite', 'galaricatwig'])
 
 export type Currency = keyof {[K in (typeof currencies)[number]]: string}
+
+type BazaarItems = {
+  name: ItemId
+  rate: number
+}[]
+
+type BazaarFn = () => BazaarItems;
 
 interface Bazaar {
   name: string
@@ -3774,10 +3818,7 @@ interface Bazaar {
   /** Material Icon */
   icon?: string
   currency: Currency,
-  items: {
-    name: ItemId
-    rate: number
-  }[]
+  items: BazaarItems | BazaarFn
 }
 
 const generalMoveTutors: {name: ItemId, rate: number}[] = [{
@@ -4508,6 +4549,12 @@ export const BAZAAR = {
       name: 'assaultvest',
       rate: 3,
     }, {
+      name: 'ejectbutton',
+      rate: 3,
+    }, {
+      name: 'redcard',
+      rate: 3,
+    }, {
       name: 'abilitycapsule',
       rate: 4,
     }]
@@ -4701,6 +4748,146 @@ export const BAZAAR = {
       name: 'slategiratina',
       rate: 1
     },]
+  }),
+  galarica: assert<Bazaar>({
+    name: 'Galarica Weaver', icon: 'grass',
+    isOpen: (_, __, r) => {
+      if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'galaricatwig',
+    items: [{
+      name: 'galaricacuff',
+      rate: 8,
+    }, {
+      name: 'galaricawreath',
+      rate: 15,
+    }]
+  }),
+  // https://bulbapedia.bulbagarden.net/wiki/Stow-on-Side#Bargain_shop
+  stowonside: assert<Bazaar>({
+    name: 'Stow-On-Side Trading Post', icon: 'brush',
+    isOpen: (_, __, r) => {
+      if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'pokeball',
+    items: (() => {
+      const timestamp = new Date()
+      const dailyOptions: ItemId[] = [
+        'blunderpolicy', 'chippedpot', 'ejectpack', 'heavydutyboots',
+        'roomservice', 'throatspray', 'utilityumbrella',
+      ]
+      const treasure = dailyOptions[timestamp.getUTCDate() % dailyOptions.length]
+      return [{
+        name: treasure as ItemId,
+        rate: 4,
+      }, {
+        name: 'bindingband',
+        rate: 7, // 1 cheaper
+      }, {
+        name: 'protectivepads',
+        rate: 10,
+      }, {
+        name: 'crackedpot',
+        rate: 24,
+      }, {
+        name: 'focusband',
+        rate: 16, // 2 cheaper
+      }, {
+        name: 'metronome',
+        rate: 16,
+      }, {
+        name: 'protector',
+        rate: 16,
+      }, {
+        name: 'razorclaw',
+        rate: 16,
+      }, {
+        name: 'reapercloth',
+        rate: 16,
+      }, {
+        name: 'ringtarget',
+        rate: 16,
+      }, {
+        name: 'quickclaw',
+        rate: 20, // 4 cheaper
+      }] as BazaarItems
+    })()
+  }),
+  armorite: assert<Bazaar>({
+    name: 'Isle of Armor Vending', icon: 'shield',
+    isOpen: (_, __, r) => {
+      if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'armorite',
+    items: (() => {
+      const primaryList = GALAR_INGREDIENTS.slice(0, 18).map(name => ({ name, rate: 3 }))
+      const secondaryList = GALAR_INGREDIENTS.slice(18).map(name => ({ name, rate: 4 }))
+      return [...primaryList, ...secondaryList]
+    })()
+  }),
+  dynite: assert<Bazaar>({
+    name: 'Freezington Convenience', icon: 'ac_unit',
+    isOpen: (_, __, r) => {
+      if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'dynite',
+    items: (() => {
+      const sweetList = SWEETS.map(name => ({ name, rate: 4 }))
+      const mintList = MINTS.map(name => ({ name, rate: 8 }))
+      return [...sweetList, ...mintList]
+    })()
+  }),
+  ginkgo: assert<Bazaar>({
+    name: "Ginter Trades", icon: 'brush',
+    isOpen: (_, __, r) => {
+      if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'pokeball',
+    items: (() => {
+      const timestamp = new Date()
+      const dailyOptions: ItemId[] = [
+        'ovalstone', 'shinystone', 'duskstone', 'dawnstone', 'metalcoat',
+        'upgrade', 'blackaugurite', 'dubiousdisc', 'magmarizer', 'electirizer',
+        'protector', 'razorclaw', 'razorfang', 'reapercloth', 'peatblock',
+        'brokenmower', 'brokenwasher', 'brokenmicrowave', 'brokenfridge', 'brokenfan',
+      ]
+      const treasure = dailyOptions[timestamp.getUTCDate() % dailyOptions.length]
+      // TODO: Sell cake bases
+      return [{
+        name: treasure as ItemId,
+        rate: 15,
+      }, {
+        name: 'leadenball',
+        rate: 7,
+      }, {
+        name: 'gigatonball',
+        rate: 15,
+      }, {
+        name: 'featherball',
+        rate: 5,
+      }, {
+        name: 'wingball',
+        rate: 8,
+      }, {
+        name: 'jetball',
+        rate: 16,
+      }] as BazaarItems
+    })()
   }),
 }
 

@@ -1853,7 +1853,6 @@ export const Inventory: Inventory = {
   zmimikium: complexZCrystal("Let's Snuggle Forever"),
   zsolganium: complexZCrystal('Searing Sunraze Smash'),
   zultranecrozium: complexZCrystal('Light That Burns the Sky'),
-  // FIXME: The rest
   dynamaxcandy: {
     onBattleStart: (caster) => {
       // DYNAMAX!
@@ -1980,6 +1979,36 @@ export const Inventory: Inventory = {
       return log
     }
   },
+  ejectbutton: {
+    onAfterTargetMove: (inp) => {
+      const {caster} = inp
+      // Check whether caster took damage.
+      const log = new Log()
+      if (inp.damage && inp.damage > 0) {
+        log.add(`${caster.species}'s Eject Button activated`)
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        log.push(APPLY_TEMP_STATUS(inp.caster, {...ConditionMap['SwitchOut']},
+          `${caster.species} is nope-ing out of here!`))
+      }
+      return log
+    }
+  },
+  redcard: {
+    onAfterTargetMove: (inp) => {
+      const {caster} = inp
+      // Check whether caster took damage.
+      const log = new Log()
+      if (inp.damage && inp.damage > 0) {
+        log.add(`${caster.species}'s Red Card was raised`)
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        log.push(APPLY_TEMP_STATUS(inp.target, {...ConditionMap['SwitchOut']},
+          `${inp.target.species} is sent to a timeout!`))
+      }
+      return log
+    }
+  },
   heavydutyboots: {}, // See applyEntryHazards
   roomservice: {
     onAfterTargetMove: (inp) => {
@@ -2062,6 +2091,9 @@ export const Inventory: Inventory = {
       return log
     }
   },
+  shedshell: {}, // See TrappedInBattle
+  smokeball: {}, // See TrappedInBattle
+  pokedoll: {}, // See TrappedInBattle
 }
 
 // Add in all TM/TRs

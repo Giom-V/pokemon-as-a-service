@@ -27,7 +27,8 @@ export const TYPE_ITEMS_B: ItemId[] = [
 
 export const TYPE_GSC_HOLD: ItemId[] = [
   'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
-  'thickclub', 'leek', 'metalpowder', 'lightball', 'quickpowder',
+  'thickclub', 'leek', 'metalpowder', 'lightball', 'quickpowder', 'smokeball',
+  'pokedoll',
 ]
 
 export const TYPE_GSC_BERRY: ItemId[] = [
@@ -61,7 +62,7 @@ export const TYPE_TREASURE_BERRY: ItemId[] = [
 export const TYPE_DPPT_HOLD: ItemId[] = [
   'scopelens', 'widelens', 'lifeorb', 'toxicorb', 'flameorb', 'choiceband',
   'choicescarf', 'choicespecs', 'blacksludge', 'expertbelt', 'metronome',
-  'laggingtail', 'bigroot', 'lightclay', 'gripclaw',
+  'laggingtail', 'bigroot', 'lightclay', 'gripclaw', 'shedshell',
 ]
 
 export const TYPE_BW_HOLD: ItemId[] = [
@@ -69,6 +70,7 @@ export const TYPE_BW_HOLD: ItemId[] = [
   'cleverwing', 'swiftwing', 'eviolite', 'absorbbulb', 'cellbattery',
   'bindingband', 'ringtarget', 'floatstone',
   'firegem', 'watergem', 'electricgem', 'icegem',
+  'ejectbutton', 'redcard',
 ]
 
 export const TYPE_XY_ITEMS: ItemId[] = [

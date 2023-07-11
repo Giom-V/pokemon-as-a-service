@@ -9641,6 +9641,18 @@ export const Movepool: Movepool = {
     type: 'Grass',
     flavor: 'The user emits an aromatic pollen that puts the target to sleep.',
     aoe: 'Single Opponent', zMoveFx: 'ResetStat',
+    onBeforeMove: (inp) => {
+      const l = new Log()
+      if (inp.target.heldItemKey === 'safetygoggles') {
+        inp.move.failed = true
+        l.add('It failed...')
+      }
+      if (inp.target.type1 === 'Grass' || inp.target.type2 === 'Grass') {
+        inp.move.failed = true
+        l.add('It failed...')
+      }
+      return l
+    },
     onAfterMove: (inp) => Sleep(inp, 1),
   },
   'Spotlight': {

@@ -211,6 +211,8 @@ export type BattleItemId =
   'maxmushroom' |
   'maxhoney' |
   'blunderpolicy' |
+  'redcard' |
+  'ejectbutton' |
   'ejectpack' |
   'heavydutyboots' |
   'roomservice' |
@@ -218,6 +220,9 @@ export type BattleItemId =
   'utilityumbrella' |
   'rustedsword' |
   'rustedshield' |
+  'shedshell' |
+  'pokedoll' |
+  'smokeball' |
   'redorb' |
   'blueorb' |
   'venusaurite' |

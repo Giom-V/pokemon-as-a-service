@@ -2,7 +2,17 @@ import { getCondition, removeCondition } from "./conditions"
 import { typeMatchup } from "./matchup"
 import { APPLY_TEMP_STATUS, APPLY_STATUS } from "./movepool"
 import { ConditionMap } from "./status"
-import { Field, Log, Move, Pokemon, Prefix, logDamage } from "./types"
+import { Field, Log, Move, Pokemon, Prefix, logDamage, statBuff } from "./types"
+
+type BattlePosition = 'PRIMARY' | 'SECONDARY'
+
+export interface SpeedAlignedAction {
+  caster: SortablePokemon
+  target: SortablePokemon
+  targets: Pokemon[]
+  move: Move
+  label: 'Your' | 'Opposing'
+}
 
 export class CriticalHit extends Log {
   crit: boolean
@@ -32,6 +42,73 @@ export function applyReflect(field: Field, prefix: Prefix) {
 export function applyLightScreen(field: Field, prefix: Prefix) {
   if (!field) return false // This should never happen
   return field.sides[invPrefix(prefix)].lightscreen
+}
+
+const QUICK_CLAW_ACTIVATION_RATE = 0.2
+
+export interface SortablePokemon extends Pokemon {
+  field?: Field
+  prefix?: Prefix
+}
+
+export function bySpeed(pkmn1: SortablePokemon, pkmn2: SortablePokemon) {
+  // Quick Claw logic
+  const pkmn1QuickClawActivated =
+    (pkmn1.heldItem !== undefined &&
+    pkmn1.heldItemKey === 'quickclaw' &&
+    !pkmn1.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
+  const pkmn2QuickClawActivated =
+    (pkmn2.heldItem !== undefined &&
+    pkmn2.heldItemKey === 'quickclaw' &&
+    !pkmn2.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
+  if (pkmn1QuickClawActivated && !pkmn2QuickClawActivated) {
+    return -1
+  }
+  if (!pkmn1QuickClawActivated && pkmn2QuickClawActivated) {
+    return 1
+  }
+
+  const speed = (pkmn: SortablePokemon) => {
+    if (pkmn.field) {
+      return pkmn.speed *
+        statBuff(pkmn.statBuffs.speed) *
+        // Double speed in a Tailwind
+        (pkmn.field.sides[pkmn.prefix!].tailwind ? 2 : 1) *
+        // 75% speed reduction w/ Grass & Water Pledge
+        (pkmn.field.sides[pkmn.prefix!].marsh ? 0.25 : 1)
+    }
+    return pkmn.speed * statBuff(pkmn.statBuffs.speed)
+  }
+
+  // Nominal behavior
+  const pkmn1Speed = speed(pkmn1)
+  const pkmn2Speed = speed(pkmn2)
+  if (pkmn2Speed === pkmn1Speed) return Math.random() < 0.5 ? 1 : -1
+  if (!pkmn1.field?.trickRoom) {
+    // Normal
+    return (pkmn2Speed || 50) - (pkmn1Speed || 50)
+  } else {
+    return (pkmn1Speed || 50) - (pkmn2Speed || 50)
+  }
+}
+
+// Sort at a higher level than just Pokémon speed. Factor the 'priority' of a move
+// in as well.
+export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAction) {
+  const p1 = action1.move?.priority ?? 0
+  const p2 = action2.move?.priority ?? 0
+  if (p1 > p2) {
+    return -1
+  } else if (p1 < p2) {
+    return 1
+  } else {
+    return bySpeed(action1.caster, action2.caster)
+  }
+}
+
+// Targets here are the Pokémon being attacked, checking that they fainted
+export function endOfGame(targets: Pokemon[]) {
+  return targets.filter(target => target.currentHp > 0).length === 0
 }
 
 export function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, party: Pokemon[]): Log {

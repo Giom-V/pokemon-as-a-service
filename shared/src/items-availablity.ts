@@ -2520,6 +2520,20 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     }
   }
 
+  if (evolutionCandy.includes(item) && badge.id === PI.Linoone && badge.personality.form === 'galarian') {
+    // Check the weather
+    if (timeOfDay(location) !== 'Night') {
+      throw new Error(`Item ${item} cannot be used in this location ${location.label} today`)
+    }
+    badge.id = PI.Obstagoon
+    badge.personality.form = undefined // Reset form
+    return {
+      consumedItem: true,
+      output: badge.toString(),
+      changeType: 'EVO',
+    }
+  }
+
   if (badge.personality.form === 'spiky') {
     // Make sure we cannot evolve the Spiky-Eared Pichu.
     throw new Error(`Pichu cannot be evolved.`)
