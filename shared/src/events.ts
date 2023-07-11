@@ -298,6 +298,34 @@ export const Events = {
       return date.month() === 4 && date.date() >= 10 && date.date() <= 11
     }
   }),
+  'MOTHERS_DAY': assert<Event>({
+    title: "Mother's Day",
+    description: "Celebrate the Queens in your life.",
+    frequentSpecies: [P.Nidoqueen],
+    encounterHoldItems: ['pearl'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.day() === 0 && // Sunday
+        date.month() === 4 && // May
+        date.date() > 7 && date.date() <= 14 // 2nd Sunday
+    }
+  }),
+  'FATHERS_DAY': assert<Event>({
+    title: "Father's Day",
+    description: "Celebrate the Kings in your life.",
+    frequentSpecies: [P.Nidoking],
+    encounterHoldItems: ['stardust'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.day() === 0 && // Sunday
+        date.month() === 5 && // June
+        date.date() > 7 && date.date() <= 14 // 2nd Sunday
+    }
+  }),
   'SUMMER': assert<Event>({
     title: 'Summer Solstice',
     description: 'In the northern hemisphere, we have reached peak summer.',

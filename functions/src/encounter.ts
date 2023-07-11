@@ -445,11 +445,11 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Gossifleur, {gate: CATCH_CHARM_SM, terrain: 'Gardens', time: 'Day'}, p))
   list.push(...addIf(P.Chewtle, {gate: CATCH_CHARM_SM, weather: 'Rain'}, p))
   list.push(...addIf(P.Yamper, {gate: CATCH_CHARM_SM, terrain: 'Urban'}, p))
-  // list.push(...addIf(P.Applin, {gate: CATCH_CHARM_SM, terrain: 'Rainforest', weather: 'Heat Wave'}, p))
+  list.push(...addIf(P.Applin, {gate: CATCH_CHARM_SM, terrain: 'Rainforest', weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Toxel, {gate: CATCH_CHARM_SM, weather: 'Thunderstorm', time: 'Night'}, p))
   list.push(...addIf(P.Silicobra, {gate: CATCH_CHARM_SM, terrain: 'Desert'}, p))
-  // list.push(...addIf(P.Sinistea, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Fog'}, p))
-  // list.push(...addIf(P.Milcery, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Sunny', time: 'Day'}, p))
+  list.push(...addIf(P.Sinistea, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Fog', time: 'Night'}, p))
+  list.push(...addIf(P.Milcery, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Sunny', time: 'Day'}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -798,9 +798,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Hattrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
   list.push(...addIf(P.Morgrem, {gate: CATCH_CHARM_SM, weather: 'Fog', terrain: 'Forest'}, p))
   // list.push(...addIf(P.Falinks, {gate: CATCH_CHARM_SM, time: 'Day', region: 'North Europe'}, p))
-  // list.push(...addIf(P.Morpeko, {gate: CATCH_CHARM_SM, terrain: 'Grasslands'}, p))
+  list.push(...addIf(Potw(P.Morpeko, {form: 'hangry'}), {gate: CATCH_CHARM_SM, terrain: 'Grasslands'}, p))
   // list.push(...addIf(P.Pincurchin, {gate: CATCH_CHARM_SM, time: 'Night', region: 'Mediterranean'}, p))
-  // list.push(...addIf(P.Pincurchin, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', region: 'Asia'}, p))
   // list.push(...addIf(P.Dreepy, {gate: CATCH_CHARM_SM, weather: 'Fog'}, p))
 
   return {
@@ -867,6 +866,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Lapras, {event: 'HAPPY_FRIDAY'}, p))
   list.push(...addIf(P.Ditto, {weather: 'Diamond Dust'}, p))
   list.push(...addIf(P.Dragonite, {terrain: 'Oceanic', weather: 'Fog'}, p))
+  list.push(...addIf(P.Nidoqueen, {event: 'MOTHERS_DAY', count: 10}, p))
+  list.push(...addIf(P.Nidoking, {event: 'FATHERS_DAY', count: 10}, p))
 
   // Johto
   list.push(...addIf(P.Meganium, {gate: CATCH_CHARM_RBY, count: 1}, p))
@@ -874,7 +875,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Feraligatr, {gate: CATCH_CHARM_RBY, count: 1}, p))
   list.push(...addIf(P.Lanturn, {gate: CATCH_CHARM_RBY, region: 'Pacific Islands'}, p))
   list.push(...addIf(P.Ampharos, {gate: CATCH_CHARM_RBY, count: 1, weather: 'Thunderstorm', terrain: 'Grasslands'}, p))
-  list.push(...addIf(P.Sunflora, {event: 'AUTUMN'}, p))
+  list.push(...addIf(P.Sunflora, {event: 'AUTUMN', count: 10}, p))
   list.push(...addIf(P.Slowking, {gate: CATCH_CHARM_RSE, event: 'THREE_KINGS', count: 10}, p))
   list.push(...addIf(P.Misdreavus, {gate: CATCH_CHARM_RBY, terrain: 'Rural', time: 'Night'}, p))
   list.push(...addIf(P.Wobbuffet, {gate: CATCH_CHARM_RBY, count: 1}, p))
@@ -916,7 +917,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Zangoose, {gate: CATCH_CHARM_GSC, count: 1, other: simpleBadges.includes(P.Seviper)}, p))
   list.push(...addIf(P.Cacturne, {gate: CATCH_CHARM_GSC, terrain: 'Desert'}, p))
   list.push(...addIf(P.Altaria, {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
-  // list.push(...addIf(P.Crawdaunt, {event: 'LOBSTER', count: 5}, p))
+  list.push(...addIf(P.Crawdaunt, {event: 'LOBSTER', count: 5}, p))
   list.push(...addIf(P.Solrock, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Spring'}, p))
   list.push(...addIf(P.Solrock, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Summer'}, p))
   list.push(...addIf(P.Lunatone, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Autumn'}, p))
@@ -1044,8 +1045,6 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Copperajah, {gate: CATCH_CHARM_SM, region: 'Asia', terrain: 'Grasslands'}, p))
   // list.push(...addIf(P.Duraludon, {gate: CATCH_CHARM_SM, terrain: 'Mountain', weather: 'Thunderstorm'}, p))
   // list.push(...addIf(P.Drakloak, {gate: CATCH_CHARM_SM, weather: 'Fog'}, p))
-  list.push(...addIf(P.Pincurchin, {gate: CATCH_CHARM_SM, terrain: 'Grasslands', region: 'Asia'}, p))
-
 
   return {
     shinyMultipler: 1,
@@ -2340,7 +2339,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Cutiefly, P.Cleffa, P.Togepi, P.Mime_Jr,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Milcery,
+          P.Milcery,
         ]
       },
       greatball: {
@@ -2478,7 +2477,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
     currysourapple: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
-          // P.Applin,
+          P.Applin,
         ]
       },
       greatball: {
@@ -2501,7 +2500,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Duskull, P.Gastly, P.Litwick, P.Honedge,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Sinistea,
+          P.Sinistea,
         ]
       },
       greatball: {
@@ -2557,7 +2556,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Lotad, P.Seedot, P.Bounsweet, P.Oddish, P.Budew,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Gossifleur, P.Applin,
+          P.Gossifleur, P.Applin,
         ]
       },
       greatball: {
@@ -2586,7 +2585,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Charjabug, P.Chinchou, P.Rotom,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Morpeko, P.Pincurchin,
+          P.Morpeko,
+          // P.Pincurchin,
         ],
       }
     },
@@ -2597,7 +2597,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
         [CATCH_CHARM_SWSH]: [
           // P.Nickit, Potw(P.Zigzagoon, {form: 'galarian'}),
-          // P.Impidimp,
+          P.Impidimp,
         ],
       },
       greatball: {
@@ -2606,7 +2606,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Sneasel, P.Sableye, P.Deino,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Morpeko,
+          P.Morpeko,
         ]
       },
       ultraball: {
@@ -2694,7 +2694,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Spheal,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Skwovet, P.Applin,
+          P.Skwovet, P.Applin,
         ]
       },
       greatball: {
@@ -2741,7 +2741,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Lotad, P.Baltoy, P.Combee, P.Duskull, P.Gothita, P.Mantyke,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Blipbug, P.Nickit, P.Gossifleur,
+          P.Blipbug, P.Nickit, P.Gossifleur,
         ]
       },
       greatball: {
@@ -2753,7 +2753,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Swablu, P.Cryogonal, P.Carbink,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Milcery,
+          P.Milcery,
         ]
       }
     },
@@ -2778,7 +2778,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Jynx, P.Magmar,
         ],
         [CATCH_CHARM_SWSH]: [
-          // Potw(P.Corsola, {form: 'galarian'}), P.Sinistea,
+          // Potw(P.Corsola, {form: 'galarian'}),
+          P.Sinistea,
           P.Indeedee,
           //P.Snom,
         ]
@@ -2996,6 +2997,7 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Clefable]: ['starpiece'],
   [P.Paras]: ['bigmushroom'],
   [P.Parasect]: ['bigmushroom'],
+  [P.Venomoth]: ['shedshell'],
   [P.Dugtrio]: ['softsand'],
   [P.Mankey]: ['payapa'],
   [P.Primeape]: ['payapa'],
@@ -3029,6 +3031,8 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Hitmonlee]: ['protein'],
   [P.Hitmonchan]: ['iron'],
   [P.Lickitung]: ['casterfern'],
+  [P.Koffing]: ['smokeball'],
+  [P.Weezing]: ['smokeball'],
   [P.Chansey]: ['luckypunch', 'ovalstone'],
   [P.Horsea]: ['dragonscale'],
   [P.Seadra]: ['dragonscale'],
@@ -3085,8 +3089,8 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Mightyena]: ['pecha'],
   [P.Zigzagoon]: ['oran'],
   [P.Linoone]: ['sitrus'],
-  [P.Beautifly]: ['silverpowder'],
-  [P.Dustox]: ['silverpowder'],
+  [P.Beautifly]: ['silverpowder', 'shedshell'],
+  [P.Dustox]: ['silverpowder', 'shedshell'],
   [P.Lotad]: ['mentalherb'],
   [P.Lombre]: ['mentalherb'],
   [P.Ludicolo]: ['mentalherb'],
@@ -3120,6 +3124,7 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Sharpedo]: ['deepseatooth'],
   [P.Spoink]: ['tanga'],
   [P.Grumpig]:['tanga'],
+  [P.Seviper]: ['shedshell'],
   [P.Spinda]: ['chesto'],
   [P.Trapinch]: ['softsand'],
   [P.Flygon]: ['softsand'],
@@ -3216,8 +3221,8 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Maractus]: ['miracleseed'],
   [P.Dwebble]: ['rarebone'],
   [P.Crustle]: ['rarebone'],
-  // [P.Scraggy]: 'shedshell',
-  // [P.Scrafty]: 'shedshell',
+  [P.Scraggy]: ['shedshell'],
+  [P.Scrafty]: ['shedshell'],
   [P.Yamask]: ['spelltag'],
   [P.Cofagrigus]: ['spelltag'],
   [P.Trubbish]: ['blacksludge'],
@@ -3237,8 +3242,8 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Pancham]: ['mentalherb'],
   [P.Pangoro]: ['mentalherb'],
   [P.Hawlucha]: ['kingsrock'],
-  // [P.Goomy]: 'shedshell',
-  // [P.Sliggoo]: 'shedshell',
+  [P.Goomy]: ['shedshell'],
+  [P.Sliggoo]: ['shedshell'],
   [P.Pikipek]: ['oran'],
   [P.Trumbeak]: ['sitrus'],
   [P.Toucannon]: ['rawst'],
@@ -3261,8 +3266,8 @@ export const HOLD_ITEMS_5: HoldItemTable = {
   [P.Lurantis]: ['miracleseed'],
   [P.Morelull]: ['bigmushroom'],
   [P.Shiinotic]: ['bigmushroom'],
-  // [P.Salandit]: ['smokeball'],
-  // [P.Salazzle]: ['smokeball'],
+  [P.Salandit]: ['smokeball'],
+  [P.Salazzle]: ['smokeball'],
   [P.Bounsweet]: ['grassyseed'],
   [P.Steenee]: ['grassyseed'],
   [P.Comfey]: ['mistyseed'],

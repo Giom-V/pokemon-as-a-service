@@ -379,7 +379,7 @@ const GalarCupPrizeList: PrizeList = [{
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.GALAR_INGREDIENTS,
     ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH,
-    ...Prizes.TYPE_SWSH_ITEMS],
+    ...Prizes.TYPE_SWSH_ITEMS, 'birdfossil', 'dinofossil', 'drakefossil', 'fishfossil'],
 }]
 
 const GalarDlcCupPrizeList: PrizeList = [{
@@ -410,7 +410,7 @@ const GalarDlcCupPrizeList: PrizeList = [{
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.GALAR_INGREDIENTS,
     ...Prizes.TMS_SWSH, ...Prizes.TRS_SWSH,
-    ...Prizes.TYPE_SWSH_ITEMS,
+    ...Prizes.TYPE_SWSH_ITEMS, 'birdfossil', 'dinofossil', 'drakefossil', 'fishfossil',
     'armorite', 'dynite', 'dynamaxcandy', 'galaricatwig', ...Prizes.MINTS,
   ],
 }]
