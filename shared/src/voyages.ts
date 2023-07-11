@@ -5,7 +5,7 @@ import { CATCH_CHARM_SM, CATCH_CHARM_SWSH, LegendaryQuest, requireItem, requireM
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonForm, PokemonId, Type } from "./pokemon/types";
-import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS, BOTTLECAPS } from "./prizes";
+import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS, BOTTLECAPS, SWEETS, GALAR_INGREDIENTS } from "./prizes";
 import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 
@@ -962,55 +962,55 @@ export const Voyages = {
       }]
     }
   }),
-  // MISTYWOODS: assert<Voyage>({
-  //   label: 'Misty Woods',
-  //   description: 'Evergreens tower overhead as you make your way towards a great lake. Yet why is this fog growing thicker with each passing step?',
-  //   typePrimary: 'Normal', typeSecondary: ['Psychic', 'Fairy'], scoreStat: 'spAttack',
-  //   buckets: [0, 0, 0, 0],
-  //   items: [
-  //     ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
-  //     ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
-  //     ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
-  //     ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
-  //   ],
-  //   rareitems: [
-  //     ['galaricawreath', 'galaricacuff'],
-  //     ['galaricawreath', 'galaricacuff'],
-  //     ['galaricawreath', 'galaricacuff', 'maxmushroom'],
-  //     ['galaricawreath', 'galaricacuff', 'maxmushroom', 'maxhoney'],
-  //   ],
-  //   pokemon: [
-  //     [P.Hatenna, P.Impidimp, P.Deerling, P.Seedot, P.Basculin, P.Aipom, P.Dewpider, P.Fomantis, P.Treecko],
-  //     [P.Hatenna, P.Impidimp, P.Deerling, P.Seedot, P.Basculin, P.Aipom, P.Dewpider, P.Fomantis, P.Treecko],
-  //     [P.Hatenna, P.Impidimp, P.Deerling, P.Shroomish, P.Basculin, P.Aipom, P.Dewpider, P.Fomantis, P.Treecko],
-  //     [P.Hatenna, P.Impidimp, Potw(P.Ponyta, {form: 'galarian'}), P.Shroomish, P.Basculin, P.Aipom, P.Dewpider, P.Lurantis, P.Grovyle],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Durant],
-  //     'Diamond Dust': [P.Cubchoo],
-  //     Fog: [P.Zorua],
-  //     'Heat Wave': [P.Heatmor],
-  //     Rain: [P.Wishiwashi],
-  //     Sandstorm: [P.Kecleon],
-  //     Snow: [P.Cubchoo],
-  //     Sunny: [P.Chespin],
-  //     Thunderstorm: [P.Dedenne],
-  //     Windy: [P.Rufflet],
-  //   },
-  //   bosses: [
-  //     [P.Shiinotic, P.Hatterene, P.Grimmsnarl, P.Sawsbuck],
-  //     [P.Zacian, P.Zamazenta, Potw(P.Rapidash, {form: 'galarian'})],
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
-  //       msg: 'Are you familiar with the starter Pokémon of Galar?'
-  //     }, {
-  //       completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
-  //       msg: 'Become an expert on the Pokémon of Galar.'
-  //     }]
-  //   }
-  // }),
+  MISTYWOODS: assert<Voyage>({
+    label: 'Misty Woods',
+    description: 'Evergreens tower overhead as you make your way towards a great lake. Yet why is this fog growing thicker with each passing step?',
+    typePrimary: 'Normal', typeSecondary: ['Psychic', 'Fairy'], scoreStat: 'spAttack',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
+      ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
+      ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
+      ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
+    ],
+    rareitems: [
+      ['galaricacuff', ...MINTS],
+      ['galaricacuff', ...MINTS],
+      ['galaricacuff', 'maxmushroom', ...MINTS],
+      ['galaricacuff', 'maxmushroom', 'maxhoney', ...MINTS],
+    ],
+    pokemon: [
+      [P.Hatenna, P.Impidimp, P.Deerling, P.Seedot, P.Basculin, P.Aipom, P.Dewpider, P.Fomantis, P.Treecko],
+      [P.Hatenna, P.Impidimp, P.Deerling, P.Seedot, P.Basculin, P.Aipom, P.Dewpider, P.Fomantis, P.Treecko],
+      [P.Hatenna, P.Impidimp, P.Deerling, P.Shroomish, P.Basculin, P.Aipom, P.Dewpider, P.Fomantis, P.Treecko],
+      [P.Hatenna, P.Impidimp, Potw(P.Ponyta, {form: 'galarian'}), P.Shroomish, P.Basculin, P.Aipom, P.Dewpider, P.Lurantis, P.Grovyle],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Durant],
+      'Diamond Dust': [P.Cubchoo],
+      Fog: [P.Zorua],
+      'Heat Wave': [P.Heatmor],
+      Rain: [P.Wishiwashi],
+      Sandstorm: [P.Kecleon],
+      Snow: [P.Cubchoo],
+      Sunny: [P.Chespin],
+      Thunderstorm: [P.Dedenne],
+      Windy: [P.Rufflet],
+    },
+    bosses: [
+      [P.Shiinotic, P.Hatterene, P.Grimmsnarl, P.Sawsbuck],
+      [P.Zacian, P.Zamazenta, Potw(P.Rapidash, {form: 'galarian'})],
+    ],
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
+        msg: 'Are you familiar with the starter Pokémon of Galar?'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Become an expert on the Pokémon of Galar.'
+      }]
+    }
+  }),
   // SPACETIMEDISTORTION: assert<Voyage>({
   //   label: 'Space-Time Distortion',
   //   description: 'As you walk along, you are suddenly enveloped in a dome of growing energy. What will happen once the energy reaches its peak?',
@@ -1061,55 +1061,55 @@ export const Voyages = {
   //     }]
   //   }
   // }),
-  // GALARIANCROSSINGS: assert<Voyage>({
-  //   label: 'Galarian Crossings',
-  //   description: 'You find yourself staring out at the horizon of the vast Wild Area. Where will you go first?',
-  //   typePrimary: 'Fairy', typeSecondary: ['Steel', 'Fighting'], scoreStat: 'speed',
-  //   buckets: [0, 0, 0, 0],
-  //   items: [
-  //     ['tartapple', 'sweetapple', ...MINTS, /*...CURRY_INGREDIENTS, ...SWEETS*/],
-  //     ['tartapple', 'sweetapple', ...MINTS, /*...CURRY_INGREDIENTS, ...SWEETS*/],
-  //     ['tartapple', 'sweetapple', ...MINTS, 'dynamaxcandy', /*...CURRY_INGREDIENTS, ...SWEETS*/],
-  //     ['tartapple', 'sweetapple', ...MINTS, 'dynamaxcandy', /*...CURRY_INGREDIENTS, ...SWEETS*/],
-  //   ],
-  //   rareitems: [
-  //     ['maxmushroom', 'wishingpiece'],
-  //     ['maxmushroom', 'maxhoney', 'wishingpiece'],
-  //     ['maxmushroom', 'maxhoney', 'wishingpiece'],
-  //     ['maxmushroom', 'maxhoney', 'wishingpiece'],
-  //   ],
-  //   pokemon: [
-  //     [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'})],
-  //     [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Slowpoke, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}), Potw(P.Yamask, {form: 'galarian'})],
-  //     [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Slowpoke, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}), Potw(P.Yamask, {form: 'galarian'}), Potw(P.Stunfisk, {form: 'galarian'})],
-  //     [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Slowpoke, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Corsola, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}), Potw(P.Yamask, {form: 'galarian'}), Potw(P.Stunfisk, {form: 'galarian'})],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Nickit],
-  //     'Diamond Dust': [P.Eiscue],
-  //     Fog: [P.Dottler],
-  //     'Heat Wave': [P.Carkol],
-  //     Rain: [P.Chewtle],
-  //     Sandstorm: [P.Stonjourner],
-  //     Snow: [P.Eiscue],
-  //     Sunny: [P.Gossifleur],
-  //     Thunderstorm: [P.Yamper],
-  //     Windy: [P.Rookidee],
-  //   },
-  //   bosses: [
-  //     [Potw(P.Weezing, {form: 'galarian'}), Potw(P.Mr_Mime, {form: 'galarian'}), P.Greedent],
-  //     [P.Mr_Rime, Potw(P.Articuno, {form: 'galarian'}), Potw(P.Zapdos, {form: 'galarian'}), Potw(P.Moltres, {form: 'galarian'})],
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
-  //       msg: 'Are you familiar with the starter Pokémon of Galar?'
-  //     }, {
-  //       completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
-  //       msg: 'Become an expert on the Pokémon of Galar.'
-  //     }]
-  //   }
-  // }),
+  GALARIANCROSSINGS: assert<Voyage>({
+    label: 'Galarian Crossings',
+    description: 'You find yourself staring out at the horizon of the vast Wild Area. Where will you go first?',
+    typePrimary: 'Fairy', typeSecondary: ['Steel', 'Fighting'], scoreStat: 'speed',
+    buckets: [0, 0, 0, 0],
+    items: [
+      ['tartapple', 'sweetapple', ...MINTS, ...GALAR_INGREDIENTS, ...SWEETS],
+      ['tartapple', 'sweetapple', ...MINTS, ...GALAR_INGREDIENTS, ...SWEETS],
+      ['tartapple', 'sweetapple', ...MINTS, 'dynamaxcandy', 'birdfossil', ...GALAR_INGREDIENTS, ...SWEETS],
+      ['tartapple', 'sweetapple', ...MINTS, 'dynamaxcandy', 'fishfossil', ...GALAR_INGREDIENTS, ...SWEETS],
+    ],
+    rareitems: [
+      ['maxmushroom', 'wishingpiece', 'crackedpot'],
+      ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'crackedpot'],
+      ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'chippedpot', 'crackedpot'],
+      ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'chippedpot', 'crackedpot'],
+    ],
+    pokemon: [
+      [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'})],
+      [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Slowpoke, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}), Potw(P.Yamask, {form: 'galarian'})],
+      [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Slowpoke, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}), Potw(P.Yamask, {form: 'galarian'}), Potw(P.Stunfisk, {form: 'galarian'})],
+      [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Slowpoke, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Corsola, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}), Potw(P.Yamask, {form: 'galarian'}), Potw(P.Stunfisk, {form: 'galarian'})],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Nickit],
+      'Diamond Dust': [P.Eiscue],
+      Fog: [P.Dottler],
+      'Heat Wave': [P.Carkol],
+      Rain: [P.Chewtle],
+      Sandstorm: [P.Stonjourner],
+      Snow: [P.Eiscue],
+      Sunny: [P.Gossifleur],
+      Thunderstorm: [P.Yamper],
+      Windy: [P.Rookidee],
+    },
+    bosses: [
+      [Potw(P.Weezing, {form: 'galarian'}), Potw(P.Mr_Mime, {form: 'galarian'}), P.Greedent],
+      [P.Mr_Rime, Potw(P.Articuno, {form: 'galarian'}), Potw(P.Zapdos, {form: 'galarian'}), Potw(P.Moltres, {form: 'galarian'})],
+    ],
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
+        msg: 'Are you familiar with the starter Pokémon of Galar?'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Become an expert on the Pokémon of Galar.'
+      }]
+    }
+  }),
   /**
   // Desert/Rural area?
   - Sandshrew, Cyndaquil, Phanpy, Electrike, Trapinch, Cacnea, Zangoose, Gible, Hippopotas, Skorupi, Maractus, Dwebble, Vullaby,
