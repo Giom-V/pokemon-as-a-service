@@ -15,7 +15,7 @@ li {
 }
 
 sprite-item {
-  vertical-align: bottom;
+  vertical-align: middle;
 }
 
 @media (display-mode: window-controls-overlay) {

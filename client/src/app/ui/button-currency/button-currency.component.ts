@@ -2,7 +2,7 @@ import { ElementRef } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { calculateNetWorth } from '../../../../../shared/src/events';
-import { currencies, Currency } from '../../../../../shared/src/items-list';
+import { currencies, Currency, ItemId, ITEMS } from '../../../../../shared/src/items-list';
 
 @Component({
   selector: 'button-currency',
@@ -27,6 +27,9 @@ export class ButtonCurrencyComponent implements OnInit {
     soot: undefined,
     mysteriousshards: undefined,
     mysteriousshardl: undefined,
+    armorite: undefined,
+    dynite: undefined,
+    galaricatwig: undefined,
   }
   currencyData: any[] = []
 
@@ -41,6 +44,10 @@ export class ButtonCurrencyComponent implements OnInit {
       })
       this.currencyData = Object.entries(this.userCurrency)
     })
+  }
+
+  labelFor(item: ItemId) {
+    return ITEMS[item].label
   }
 
   show() {

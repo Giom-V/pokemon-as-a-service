@@ -6,12 +6,19 @@
 <dialog #dialog>
   <h1 class="centered">My Wealth</h1>
 
-  <ul>
-    <li *ngFor="let currency of currencyData">
-      <sprite-item item="{{currency[0]}}"></sprite-item>
-      ×{{currency[1].toLocaleString()}}
-    </li>
-  </ul>
+  <table>
+    <tr *ngFor="let currency of currencyData">
+      <td>
+        <sprite-item item="{{currency[0]}}"></sprite-item>
+      </td>
+      <td>
+        ×{{currency[1].toLocaleString()}}
+      </td>
+      <td>
+        {{labelFor(currency[0])}}
+      </td>
+    </tr>
+  </table>
 
   <strong>Total Wealth:</strong> {{totalWealth.toLocaleString()}}
   <br><br>
