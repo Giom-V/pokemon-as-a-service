@@ -252,7 +252,7 @@ export const galarBuilder = {
     tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 0.5,
     eggBase: 'potw-222-galarian', eggGroup: ['Water 1', 'Water 3'], eggCycles: 20,
-    evolveTo: ['potw-864'],
+    levelTo: 'potw-864', levelAt: 38,
     pokedex: `Watch your step when wandering areas oceans once covered. What looks like a stone could be this Pokémon, and it will curse you if you kick it.`,
     hp: 60, attack: 55, defense: 100, spAttack: 65, spDefense: 100, speed: 30,
     move: ['Night Shade'],

@@ -213,7 +213,8 @@ export const alolaBuilder = {
       'Work Up', 'Endure', 'Confide', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Astonish', 'Sand Attack']
+      ['Astonish', 'Sand Attack'],
+      ['Scratch', 'Stealth Rock'],
     ],
   }),
   'potw-051-alolan': ensurePkmnBuilder({
@@ -234,7 +235,8 @@ export const alolaBuilder = {
       'Hone Claws', 'Work Up', 'Endure', 'Confide', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Sand Tomb', 'Shadow Claw', 'Rototiller'] 
+      ['Sand Tomb', 'Shadow Claw', 'Rototiller'],
+      ['Natural Gift', 'Stealth Rock'],
     ],
   }),
   'potw-052-alolan': ensurePkmnBuilder({
@@ -809,6 +811,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Dig', 'String Shot'],
       ['Volt Switch', 'Hidden Power_Grass', 'Sticky Web'],
+      ['Signal Beam', 'Vise Grip', 'Harden'],
     ],
   }),
   'potw-737': ensurePkmnBuilder({
@@ -829,6 +832,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Dig', 'Charge'],
       ['Volt Switch', 'Energy Ball', 'Sticky Web'],
+      ['Signal Beam', 'Vise Grip', 'Eerie Impulse']
     ]
   }),
   'potw-738': ensurePkmnBuilder({
@@ -851,6 +855,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Zap Cannon', 'Air Slash', 'Charge'],
       ['Volt Switch', 'Energy Ball', 'Sticky Web'],
+      ['Signal Beam', 'Fly', 'Eerie Impulse']
     ],
   }),
   'potw-739': ensurePkmnBuilder({
@@ -1045,6 +1050,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Bite', 'Sand Attack'],
       ['Psychic Fangs', 'Howl'],
+      ['Iron Head', 'Leer'],
     ],
   }),
   'potw-745': ensurePkmnBuilder({
@@ -1066,6 +1072,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Crunch', 'Taunt'],
       ['Psychic Fangs', 'Howl'],
+      ['Iron Head', 'Roar'],
     ],
   }),
   'potw-745-midday': ensurePkmnBuilder({
@@ -1086,6 +1093,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Crunch', 'Taunt'],
       ['Psychic Fangs', 'Howl'],
+      ['Iron Head', 'Roar'],
     ],
   }),
   'potw-745-midnight': ensurePkmnBuilder({
@@ -1106,6 +1114,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Counter', 'Taunt'],
       ['Lash Out', 'Howl'],
+      ['Outrage', 'Roar'],
     ],
   }),
   'potw-745-dusk': ensurePkmnBuilder({
@@ -1126,6 +1135,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Thrash', 'Taunt'],
       ['Mega Kick', 'Stealth Rock'],
+      ['Zen Headbutt', 'Happy Hour']
     ],
   }),
   'potw-746': ensurePkmnBuilder({
@@ -1309,6 +1319,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Fury Cutter', 'Growth'],
       ['Bullet Seed', 'Poison Jab', 'Sweet Scent'],
+      ['Seed Bomb', 'Weather Ball', 'Ingrain'],
     ],
   }),
   'potw-754': ensurePkmnBuilder({
@@ -1331,6 +1342,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Solar Blade', 'X-Scissor', 'Sunny Day'],
       ['Cross Poison', 'Sweet Scent'],
+      ['Seed Bomb', 'Weather Ball', 'Ingrain'],
     ]
   }),
   'potw-755': ensurePkmnBuilder({
@@ -1578,6 +1590,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Feint Attack', 'Trick Room'],
       ['Focus Blast', 'Trick'],
+      ['Zen Headbutt', 'Bulldoze', 'Block']
     ],
   }),
   'potw-766': ensurePkmnBuilder({
@@ -1600,6 +1613,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Thrash', 'Bulk Up'],
       ['Seismic Toss', 'Feint', 'Bestow'],
+      ['Seed Bomb', 'Gunk Shot', 'Block'],
     ],
   }),
   'potw-767': ensurePkmnBuilder({

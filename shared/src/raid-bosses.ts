@@ -1066,206 +1066,206 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
 export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
     2: [{
-      species: Potw(P.Inkay, {var: 1})
+      species: Potw(P.Wailmer, {var: 4})
     }, {
-      species: Potw(P.Remoraid, {var: 4})
+      species: Potw(P.Carvanha, {var: 4})
     }],
     3: [{
-      species: Potw(P.Inkay, {var: 1})
+      species: Potw(P.Wailmer, {var: 4})
     }, {
-      species: Potw(P.Remoraid, {var: 4})
+      species: Potw(P.Carvanha, {var: 4})
     }],
     4: [{
-      species: Potw(P.Malamar, {var: 1})
+      species: Potw(P.Wailord, {var: 4})
     }, {
-      species: Potw(P.Octillery, {var: 4})
+      species: Potw(P.Sharpedo, {var: 4})
     }]
   },
   Beach: {
     2: [{
-      species: Potw(P.Binacle, {var: 1})
+      species: Potw(P.Psyduck, {var: 2})
     }, {
-      species: Potw(P.Wingull, {var: 2})
+      species: Potw(P.Scraggy, {var: 3})
     }],
     3: [{
-      species: Potw(P.Binacle, {var: 1})
+      species: Potw(P.Psyduck, {var: 2})
     }, {
-      species: Potw(P.Wingull, {var: 2})
+      species: Potw(P.Scraggy, {var: 3})
     }],
     4: [{
-      species: Potw(P.Barbaracle, {var: 1})
+      species: Potw(P.Golduck, {var: 2})
     }, {
-      species: Potw(P.Pelipper, {var: 2})
+      species: Potw(P.Scrafty, {var: 3})
     }]
   },
   Mountain: {
     2: [{
-      species: Potw(P.Solrock, {var: 1})
+      species: Potw(P.Druddigon, {var: 1})
     }, {
-      species: Potw(P.Lunatone, {var: 1})
+      species: Potw(P.Skarmory, {var: 4})
     }],
     3: [{
-      species: Potw(P.Solrock, {var: 1})
+      species: Potw(P.Druddigon, {var: 1})
     }, {
-      species: Potw(P.Lunatone, {var: 1})
+      species: Potw(P.Skarmory, {var: 4})
     }],
     4: [{
-      species: Potw(P.Solrock, {var: 1})
+      species: Potw(P.Druddigon, {var: 1})
     }, {
-      species: Potw(P.Lunatone, {var: 1})
+      species: Potw(P.Skarmory, {var: 4})
     }],
   },
   Tropical: {
     2: [{
-      species: Potw(P.Mantyke, {var: 2})
+      species: Potw(P.Pinsir, {var: 1})
     }, {
-      species: Potw(P.Corsola, {var: 2})
+      species: Potw(P.Heracross, {var: 1})
     }],
     3: [{
-      species: Potw(P.Mantyke, {var: 2})
+      species: Potw(P.Pinsir, {var: 1})
     }, {
-      species: Potw(P.Corsola, {var: 2})
+      species: Potw(P.Heracross, {var: 1})
     }],
     4: [{
-      species: Potw(P.Mantine, {var: 2})
+      species: Potw(P.Pinsir, {var: 1})
     }, {
-      species: Potw(P.Corsola, {var: 2})
+      species: Potw(P.Heracross, {var: 1})
     }],
   },
   Rural: {
     2: [{
-      species: Potw(P.Skorupi, {var: 1})
+      species: Potw(P.Ralts, {var: 1})
     }, {
-      species: Potw(P.Joltik, {var: 1})
+      species: Potw(P.Miltank, {var: 1})
     }],
     3: [{
-      species: Potw(P.Skorupi, {var: 1})
+      species: Potw(P.Kirlia, {var: 1})
     }, {
-      species: Potw(P.Joltik, {var: 1})
+      species: Potw(P.Miltank, {var: 1})
     }],
     4: [{
-      species: Potw(P.Drapion, {var: 1})
+      species: Potw(P.Gallade, {var: 1})
     }, {
-      species: Potw(P.Galvantula, {var: 1})
+      species: Potw(P.Miltank, {var: 1})
     }],
   },
   Desert: {
     2: [{
-      species: Potw(P.Maractus, {var: 2})
+      species: Potw(P.Diglett, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Wooper, {var: 1})
+      species: Potw(P.Sandshrew, {var: 1})
     }],
     3: [{
-      species: Potw(P.Maractus, {var: 2})
+      species: Potw(P.Diglett, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Wooper, {var: 1})
+      species: Potw(P.Sandshrew, {var: 1})
     }],
     4: [{
-      species: Potw(P.Maractus, {var: 2})
+      species: Potw(P.Dugtrio, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Quagsire, {var: 1})
+      species: Potw(P.Sandslash, {var: 1})
     }],
   },
   Grasslands: {
     2: [{
-      species: Potw(P.Passimian, {var: 2})
+      species: Potw(P.Fomantis, {var: 3})
     }, {
-      species: Potw(P.Growlithe, {var: 4})
+      species: Potw(P.Dunsparce, {var: 1})
     }],
     3: [{
-      species: Potw(P.Passimian, {var: 2})
+      species: Potw(P.Fomantis, {var: 3})
     }, {
-      species: Potw(P.Growlithe, {var: 4})
+      species: Potw(P.Dunsparce, {var: 1})
     }],
     4: [{
-      species: Potw(P.Passimian, {var: 2})
+      species: Potw(P.Lurantis, {var: 3})
     }, {
-      species: Potw(P.Arcanine, {var: 4})
+      species: Potw(P.Dunsparce, {var: 1})
     }],
   },
   Gardens: {
     2: [{
-      species: Potw(P.Drampa, {var: 2})
+      species: Potw(P.Grubbin, {var: 3})
     }, {
-      species: Potw(P.Budew, {var: 3})
+      species: Potw(P.Torkoal, {var: 1})
     }],
     3: [{
-      species: Potw(P.Drampa, {var: 2})
+      species: Potw(P.Charjabug, {var: 3})
     }, {
-      species: Potw(P.Roselia, {var: 3})
+      species: Potw(P.Torkoal, {var: 1})
     }],
     4: [{
-      species: Potw(P.Drampa, {var: 2})
+      species: Potw(P.Vikavolt, {var: 3})
     }, {
-      species: Potw(P.Roserade, {var: 3})
+      species: Potw(P.Torkoal, {var: 1})
     }]
   },
   Forest: {
     2: [{
-      species: Potw(P.Oranguru, {var: 2})
+      species: Potw(P.Rockruff, {var: 3})
     }, {
-      species: Potw(P.Phantump, {var: 1})
+      species: Potw(P.Emolga, {var: 3})
     }],
     3: [{
-      species: Potw(P.Oranguru, {var: 2})
+      species: Potw(P.Rockruff, {var: 3})
     }, {
-      species: Potw(P.Phantump, {var: 1})
+      species: Potw(P.Emolga, {var: 3})
     }],
     4: [{
-      species: Potw(P.Oranguru, {var: 2})
+      species: Potw(P.Lycanroc, {var: 3, form: 'midday'})
     }, {
-      species: Potw(P.Trevenant, {var: 1})
+      species: Potw(P.Emolga, {var: 3})
     }],
   },
   Urban: {
     2: [{
-      species: Potw(P.Litwick, {var: 3})
+      species: Potw(P.Pawniard, {var: 2})
     }, {
-      species: Potw(P.Machop, {var: 2})
+      species: Potw(P.Abra, {var: 2})
     }],
     3: [{
-      species: Potw(P.Lampent, {var: 3})
+      species: Potw(P.Pawniard, {var: 2})
     }, {
-      species: Potw(P.Machoke, {var: 2})
+      species: Potw(P.Kadabra, {var: 2})
     }],
     4: [{
-      species: Potw(P.Chandelure, {var: 3})
+      species: Potw(P.Bisharp, {var: 2})
     }, {
-      species: Potw(P.Machamp, {var: 2})
+      species: Potw(P.Alakazam, {var: 2})
     }]
   },
   Rainforest: {
     2: [{
-      species: Potw(P.Morelull, {var: 3})
+      species: Potw(P.Oranguru, {var: 3})
     }, {
-      species: Potw(P.Fomantis, {var: 2})
+      species: Potw(P.Passimian, {var: 3})
     }],
     3: [{
-      species: Potw(P.Morelull, {var: 3})
+      species: Potw(P.Oranguru, {var: 3})
     }, {
-      species: Potw(P.Fomantis, {var: 2})
+      species: Potw(P.Passimian, {var: 3})
     }],
     4: [{
-      species: Potw(P.Shiinotic, {var: 3})
+      species: Potw(P.Oranguru, {var: 3})
     }, {
-      species: Potw(P.Lurantis, {var: 2})
+      species: Potw(P.Passimian, {var: 3})
     }],
   },
   Oceanic: {
     2: [{
-      species: Potw(P.Wailmer, {var: 2})
+      species: Potw(P.Magikarp, {var: 2})
     }, {
-      species: Potw(P.Lapras, {var: 4})
+      species: Potw(P.Tentacool, {var: 2})
     }],
     3: [{
-      species: Potw(P.Wailmer, {var: 2})
+      species: Potw(P.Magikarp, {var: 2})
     }, {
-      species: Potw(P.Lapras, {var: 4})
+      species: Potw(P.Tentacool, {var: 2})
     }],
     4: [{
-      species: Potw(P.Wailord, {var: 2})
+      species: Potw(P.Gyarados, {var: 2})
     }, {
-      species: Potw(P.Lapras, {var: 4})
+      species: Potw(P.Tentacruel, {var: 2})
     }],
   }
 }
