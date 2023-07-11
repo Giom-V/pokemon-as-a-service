@@ -11,6 +11,7 @@ import { TPokemon } from "./badge-inflate";
 import { MoveId } from "./type-move-meta";
 import { RecipeId } from "./crafting";
 import { Leg, VoyageId } from "./voyages";
+import { UserSpin } from "./items-availablity";
 import asLiterals from "./as-literals";
 
 export const settingKeys = asLiterals([
@@ -872,6 +873,7 @@ export namespace F {
       target: PokemonId,
       hours: number
       gyroZ: number
+      spin?: UserSpin
     }
 
     export interface Directly {

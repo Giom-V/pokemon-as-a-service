@@ -235,7 +235,7 @@ button[mat-button][disabled] {
 }
 
 button[mat-icon-button] {
-  color: var(--button-text-color);
+  color: var(--app-text-color);
 }
 
 .bug {
