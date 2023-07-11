@@ -138,11 +138,6 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
         this.flagPickerPro = user.settings.flagPickerPro === true
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
         this.usePredicate(() => true)
-        if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
-          // Pre-load filter
-          this.filter = window.localStorage.getItem(this.localStorageKey)
-          this.runCel()
-        }
         if (localStorage.getItem('pokemon-dialog.component.duplicate')) {
           this.duplicate = localStorage.getItem('pokemon-dialog.component.duplicate') === 'true'
         }
@@ -158,6 +153,12 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
 
   open() {
     this.dialog!.nativeElement.showModal()
+
+    if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
+      // Pre-load filter
+      this.filter = window.localStorage.getItem(this.localStorageKey)
+      this.runCel()
+    }
   }
 
   close() {

@@ -47,12 +47,20 @@ export class PageBazaarComponent implements OnInit, OnDestroy {
     const requirements = await getQuestArgs(this.user!, this.locations, this.firebase)
     const bazaarItems = Object.entries(BAZAAR)
       .filter(([_, merchant]) => !merchant.isOpen(Date.now(), this.items!, requirements))
-    this.merchants = bazaarItems.map(b => ({
-      key: b[0],
-      currency: b[1].currency,
-      icon: b[1].icon,
-      items: b[1].items.map(i => i.name),
-      name: b[1].name
-    }))
+    this.merchants = bazaarItems.map(b => {
+      const items = (() => {
+        if (typeof b[1].items === 'function') {
+          return b[1].items()
+        }
+        return b[1].items
+      })()
+      return {
+        key: b[0],
+        currency: b[1].currency,
+        icon: b[1].icon,
+        items: items.map(i => i.name),
+        name: b[1].name
+      }
+    })
   }
 }

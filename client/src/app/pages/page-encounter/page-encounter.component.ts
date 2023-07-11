@@ -7,7 +7,7 @@ import { Globe, WeatherType, iconMap } from '../../../../../shared/src/locations
 import { ENCOUNTER_CONDITION} from '../../../../../shared/src/encounter-map';
 import { get } from '../../../../../shared/src/pokemon';
 import { F } from '../../../../../shared/src/server-types';
-import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK } from '../../../../../shared/src/quests';
+import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK, CATCH_CHARM_SM, CATCH_CHARM_XY, CATCH_CHARM_SWSH } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 import { SHINY_LIST } from '../../../../../shared/src/shiny';
 import { LureId } from '../../../../../shared/src/type-item';
@@ -82,7 +82,7 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   get charms() {
     if (!this.user) {
       return {
-        rby: false, gsc: false, rse: false, dppt: false, bw: false,
+        rby: false, gsc: false, rse: false, dppt: false, bw: false, xy: false, sm: false, swsh: false,
         shiny: false, swarm: false, campinggear: false,
         backlot: false, friendsafari: false,
         sootsack: false, unownreport: false, oddkeystone: false, zygardecube: false, meltanbox: false,
@@ -94,6 +94,9 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       rse: this.user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
       dppt: this.user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
       bw: this.user.hiddenItemsFound.includes(CATCH_CHARM_BW),
+      xy: this.user.hiddenItemsFound.includes(CATCH_CHARM_XY),
+      sm: this.user.hiddenItemsFound.includes(CATCH_CHARM_SM),
+      swsh: this.user.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
       shiny: this.user.hiddenItemsFound.includes(SHINY_CHARM),
       swarm: this.user.hiddenItemsFound.includes(SWARMS_UNLOCK),
       backlot: this.user.items.trophygardenkey > 0,
