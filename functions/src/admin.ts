@@ -523,13 +523,25 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
     // but it allow for data consistency
     if (needsUpdate) {
       try {
-        await db.runTransaction(async t => {
-          const userDoc = await t.get<Users.Doc>(ref)
-          const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()), items)
-          await ref.update<Users.Doc>({
-            hiddenItemsFound: recycleRes.hiddenItemsFound
-          })
+        console.info(`Ref ${ref.id} (${ldap}) needs update`)
+        console.log('    - fetch')
+        const userDoc = await ref.get<Users.Doc>()
+        const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()), items)
+        console.log('    - get hif')
+        await ref.update<Users.Doc>({
+          hiddenItemsFound: recycleRes.hiddenItemsFound
         })
+        console.log('    - complete update')
+        // await db.runTransaction(async t => {
+        //   console.log('    - fetch')
+        //   const userDoc = await t.get<Users.Doc>(ref)
+        //   const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()), items)
+        //   console.log('    - get hif')
+        //   await ref.update<Users.Doc>({
+        //     hiddenItemsFound: recycleRes.hiddenItemsFound
+        //   })
+        //   console.log('    - complete update')
+        // })
       } catch (e) {
         console.error(`Cannot recycle for ${ldap}: ${e}`)
       }
