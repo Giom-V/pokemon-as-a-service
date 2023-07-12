@@ -103,6 +103,12 @@
   <button mat-button secondary (click)="close()">Close</button>
 </dialog>
 
+<dialog #animation>
+  <sprite-crafting #animationcraft></sprite-crafting>
+  <br>
+  <mat-progress-spinner width="24"></mat-progress-spinner>
+</dialog>
+
 <dialog #error>
   {{errorMsg}}
   <br><br>

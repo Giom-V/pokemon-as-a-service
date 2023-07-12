@@ -97,6 +97,7 @@ import { PageChatbotComponent } from './page-chatbot/page-chatbot.component';
 import { PrideFlagComponent } from './ui/pride-flag/pride-flag.component'
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {MatMenuModule} from '@angular/material/menu';
+import { SpriteCraftingComponent } from './ui/sprite-crafting/sprite-crafting.component';
 
 @NgModule({
   declarations: [
@@ -171,6 +172,7 @@ import {MatMenuModule} from '@angular/material/menu';
     VoyagesMeterComponent,
     PageChatbotComponent,
     PrideFlagComponent,
+    SpriteCraftingComponent,
   ],
   imports: [
     BrowserModule,

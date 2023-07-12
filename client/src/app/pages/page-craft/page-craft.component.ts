@@ -9,6 +9,7 @@ import { Users, F } from '../../../../../shared/src/server-types';
 import { ItemId, ITEMS } from '../../../../../shared/src/items-list';
 import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { EngagementService } from 'src/app/engagement.service';
+import { SpriteCraftingComponent } from 'src/app/ui/sprite-crafting/sprite-crafting.component';
 
 interface RecipeUI extends Recipe {
   label: string
@@ -21,6 +22,8 @@ interface RecipeUI extends Recipe {
 })
 export class PageCraftComponent implements OnInit, OnDestroy {
   @ViewChild('crafting') crafting?: ElementRef
+  @ViewChild('animation') animation?: ElementRef
+  @ViewChild('animationcraft') animationCrafting?: SpriteCraftingComponent
   @ViewChild('error') error?: ElementRef
   user: Users.Doc
   processedRecipes = false
@@ -121,6 +124,10 @@ export class PageCraftComponent implements OnInit, OnDestroy {
 
   async craft() {
     this.exec.craft = true
+    this.animation.nativeElement.showModal()
+    this.animationCrafting.input = Object.keys(this.selected.input) as ItemId[]
+    this.animationCrafting.output = this.selected.output
+    this.animationCrafting.startCrafting()
     window.requestAnimationFrame(async () => {
       try {
         const res = await this.firebase.exec<F.CraftItem.Req, F.CraftItem.Res>('craft_item', {
@@ -129,13 +136,17 @@ export class PageCraftComponent implements OnInit, OnDestroy {
             count: this.craftCount,
           }]
         })
-        this.snackbar.open(`You have crafted ${this.craftCount} ${this.selected.output}`, '', { duration: 5000 })
+        this.animationCrafting.finishCrafting()
         this.firebase.refreshUser()
+        setTimeout(() => {
+          this.snackbar.open(`You have crafted ${this.craftCount} ${this.selected.output}`, '', { duration: 5000 })
+          this.close()
+        }, 1000)
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
+        this.close()
       } finally {
         this.exec.craft = false
-        this.close()
       }
     })    
   }
@@ -148,6 +159,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   /** Close all dialogs on this page. */
   close() {
     this.crafting.nativeElement.close()
+    this.animation.nativeElement.close()
     this.error.nativeElement.close()
   }
 }
