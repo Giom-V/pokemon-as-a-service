@@ -1262,6 +1262,97 @@ const ITEMS_OTHER = {
     description: 'A scroll written in a foreign script about the path of the sea. A certain Pokémon will enjoy reading it.',
     buy: 0, sell: 25, functional: true,
   },
+  // TODO: Flip names
+  poffinspicy: {
+    label: 'Spicy Poffin',
+    category: 'items',
+    description: 'A poffin blended with spices that give it a red coloration.',
+    buy: 0, sell: 5,
+  },
+  poffindry: {
+    label: 'Dry Poffin',
+    category: 'items',
+    description: 'A poffin blended with blue herbs that appear to suck the water out of your mouth.',
+    buy: 0, sell: 5,
+  },
+  poffinsweet: {
+    label: 'Sweet Poffin',
+    category: 'items',
+    description: 'A poffin covered in a pink frosting which is almost too sweet to bear.',
+    buy: 0, sell: 5,
+  },
+  poffinbitter: {
+    label: 'Bitter Poffin',
+    category: 'items',
+    description: 'A poffin mixed with green herbs and kale for some reason. It is really bitter.',
+    buy: 0, sell: 5,
+  },
+  poffinsour: {
+    label: 'Sour Poffin',
+    category: 'items',
+    description: "A poffin served with yellow lemon zest. You can't help puckering up after a taste.",
+    buy: 0, sell: 5,
+  },
+  cakemushroom: {
+    label: 'Mushroom Cake',
+    category: 'items',
+    description: 'A cake from a historic recipe. Its mushroomy texture attracts certain Pokémon.',
+    buy: 0, sell: 8,
+  },
+  cakehoney: {
+    label: 'Honey Cake',
+    category: 'items',
+    description: 'A cake from a historic recipe. Its honey flavor attracts certain Pokémon.',
+    buy: 0, sell: 8,
+  },
+  cakegrain: {
+    label: 'Grain Cake',
+    category: 'items',
+    description: 'A cake from a historic recipe. Its grainy texture attracts certain Pokémon.',
+    buy: 0, sell: 8,
+  },
+  cakebean: {
+    label: 'Bean Cake',
+    category: 'items',
+    description: 'A cake from a historic recipe. Its beany scent attracts certain Pokémon.',
+    buy: 0, sell: 8,
+  },
+  cakesalt: {
+    label: 'Salt Cake',
+    category: 'items',
+    description: 'A cake from a historic recipe. Its salty flavor attracts certain Pokémon.',
+    buy: 0, sell: 8,
+  },
+  pokepuffsweet: {
+    label: 'Sweet PokéPuff',
+    category: 'items',
+    description: 'A baked pastry covered in pink frosting to give it extra sweetness.',
+    buy: 0, sell: 8,
+  },
+  pokepuffmint: {
+    label: 'Mint PokéPuff',
+    category: 'items',
+    description: 'A baked pastry covered in a minty green cream to draw out the fresh flavor.',
+    buy: 0, sell: 8,
+  },
+  pokepuffcitrus: {
+    label: 'Citrus PokéPuff',
+    category: 'items',
+    description: 'A baked pastry covered in orange juice to draw out the tangy flavor.',
+    buy: 0, sell: 8,
+  },
+  pokepuffmocha: {
+    label: 'Mocha PokéPuff',
+    category: 'items',
+    description: 'A baked pastry covered in a brown mocha flavor to draw out the flavor.',
+    buy: 0, sell: 8,
+  },
+  pokepuffspice: {
+    label: 'Spicy PokéPuff',
+    category: 'items',
+    description: 'A baked pastry with black pepper on top to draw out a spicy flavor.',
+    buy: 0, sell: 8,
+  },
 }
 
 const BERRY_SIMPLE = (label, description, battle = true, functional = false): Berry => {

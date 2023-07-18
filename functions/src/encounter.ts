@@ -450,6 +450,9 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Silicobra, {gate: CATCH_CHARM_SM, terrain: 'Desert'}, p))
   list.push(...addIf(P.Sinistea, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Fog', time: 'Night'}, p))
   list.push(...addIf(P.Milcery, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Sunny', time: 'Day'}, p))
+  // IOA
+  list.push(...addIf(Potw(P.Diglett, {form: 'alolan'}), {gate: CATCH_CHARM_SM, item: ['itemfinder'], others: [p.user.lastLocations?.includes(p.user.location) ?? true]}, p))
+  list.push(...addIf(Potw(P.Slowpoke, {form: 'galarian'}), {gate: CATCH_CHARM_SM, item: ['galaricatwig'], terrain: 'Beach'}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -801,6 +804,20 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(Potw(P.Morpeko, {form: 'hangry'}), {gate: CATCH_CHARM_SM, terrain: 'Grasslands'}, p))
   // list.push(...addIf(P.Pincurchin, {gate: CATCH_CHARM_SM, time: 'Night', region: 'Mediterranean'}, p))
   // list.push(...addIf(P.Dreepy, {gate: CATCH_CHARM_SM, weather: 'Fog'}, p))
+  for (const l of ['UK-CBG', 'UK-LON', 'UK-MAN', 'UK-OXF']) {
+    const location = l as LocationId
+    list.push(...addIf(Potw(P.Meowth, {form: 'galarian'}), {gate: CATCH_CHARM_SM, weather: 'Thunderstorm', location}, p))
+    list.push(...addIf(Potw(P.Ponyta, {form: 'galarian'}), {gate: CATCH_CHARM_SM, weather: 'Fog', location, terrain: 'Grasslands'}, p))
+    list.push(...addIf(Potw(P.Slowpoke, {form: 'galarian'}), {gate: CATCH_CHARM_SM, weather: 'Rain', location, terrain: 'Grasslands'}, p))
+    list.push(...addIf(Potw(P.Farfetchd, {form: 'galarian'}), {gate: CATCH_CHARM_SM, weather: 'Cloudy', location}, p))
+    list.push(...addIf(Potw(P.Weezing, {form: 'galarian'}), {gate: CATCH_CHARM_SM, weather: 'Fog', location, terrain: 'Urban'}, p))
+    list.push(...addIf(Potw(P.Mr_Mime, {form: 'galarian'}), {gate: CATCH_CHARM_SM, weather: 'Snow', location, terrain: 'Urban'}, p))
+    list.push(...addIf(Potw(P.Corsola, {form: 'galarian'}), {gate: CATCH_CHARM_SM, location, terrain: 'Urban', time: 'Night'}, p))
+    list.push(...addIf(Potw(P.Zigzagoon, {form: 'galarian'}), {gate: CATCH_CHARM_SM, location, terrain: 'Grasslands', time: 'Night'}, p))
+    list.push(...addIf(Potw(P.Darumaka, {form: 'galarian'}), {gate: CATCH_CHARM_SM, location, weather: 'Snow'}, p))
+    list.push(...addIf(Potw(P.Yamask, {form: 'galarian'}), {gate: CATCH_CHARM_SM, location, terrain: 'Grasslands', time: 'Night'}, p))
+    list.push(...addIf(Potw(P.Stunfisk, {form: 'galarian'}), {gate: CATCH_CHARM_SM, location, terrain: 'Grasslands', weather: 'Thunderstorm'}, p))
+  }
 
   return {
     shinyMultipler: 1,
@@ -1183,7 +1200,7 @@ const ENCOUNTERS_GREEN_APRICORN = (user, _, location, format: EncounterParamForm
   list.push(...addIf(P.Jigglypuff, {count: 1}, p))
   list.push(...addIf(P.Togetic, {count: 1}, p))
   list.push(...addIf(P.Marill, {count: 1}, p))
-  // list.push(...addIf(P.Snom, {gate: CATCH_CHARM_SM, weather: 'Snow'}, p))
+  list.push(...addIf(P.Snom, {gate: CATCH_CHARM_SM, weather: 'Snow'}, p))
 
   return {
     shinyMultipler: 1,
@@ -1426,7 +1443,7 @@ const ENCOUNTERS_LUXURY = (user, _, location, format: EncounterParamFormat = 'Li
   list.push(...addIf(P.Pikachu, {count: 1}, p))
   list.push(...addIf(P.Clefairy, {count: 1}, p))
   list.push(...addIf(P.Marill, {count: 1}, p))
-  // list.push(...addIf(P.Snom, {gate: CATCH_CHARM_SM, weather: 'Snow'}, p))
+  list.push(...addIf(P.Snom, {gate: CATCH_CHARM_SM, weather: 'Snow'}, p))
 
   return {
     shinyMultipler: 1,
@@ -2509,8 +2526,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Phantump,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Dreepy, Potw(P.Corsola, {form: 'galarian'}),
-          // Potw(P.Yamask, {form: 'galarian'}),
+          // P.Dreepy,
+          Potw(P.Corsola, {form: 'galarian'}), Potw(P.Yamask, {form: 'galarian'}),
         ]
       }
     },
@@ -2546,7 +2563,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Karrablast, P.Shelmet, P.Skorupi, P.Durant,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Snom,
+          P.Snom,
         ]
       }
     },
@@ -2596,7 +2613,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Purrloin, P.Stunky, P.Scraggy,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Nickit, Potw(P.Zigzagoon, {form: 'galarian'}),
+          P.Nickit, Potw(P.Zigzagoon, {form: 'galarian'}),
           P.Impidimp,
         ],
       },
@@ -2626,7 +2643,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Snover, P.Cubchoo, P.Sneasel,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Snom, Potw(P.Mr_Mime, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}),
+          P.Snom, Potw(P.Mr_Mime, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'}),
           P.Eiscue,
         ],
       }
@@ -2643,7 +2660,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Durant, P.Togedemaru,
         ],
         [CATCH_CHARM_SWSH]: [
-          // Potw(P.Meowth, {form: 'galarian'}),
+          Potw(P.Meowth, {form: 'galarian'}),
           P.Cufant,
         ]
       },
@@ -2652,7 +2669,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Excadrill,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Corviknight, Potw(P.Stunfisk, {form: 'galarian'}), P.Duraludon,
+          P.Corviknight, Potw(P.Stunfisk, {form: 'galarian'}), P.Duraludon,
         ],
       }
     },
@@ -2664,8 +2681,8 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Aron,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Rookidee, Potw(P.Zigzagoon, {form: 'galarian'}), P.Wooloo,
-          // P.Rolycoly,
+          P.Rookidee, Potw(P.Zigzagoon, {form: 'galarian'}), P.Wooloo,
+          P.Rolycoly,
         ]
       },
       greatball: {
@@ -2679,7 +2696,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Relicanth,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Silicobra, Potw(P.Yamask, {form: 'galarian'}), P.Stonjourner,
+          P.Silicobra, Potw(P.Yamask, {form: 'galarian'}), P.Stonjourner,
           Potw(P.Eiscue, {form: 'ice_face'}),
         ]
       }
@@ -2706,7 +2723,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Audino,
         ],
         [CATCH_CHARM_SWSH]: [
-          // Potw(P.Stunfisk, {form: 'galarian'}),
+          Potw(P.Stunfisk, {form: 'galarian'}),
         ]
       }
     },
@@ -2719,7 +2736,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Venipede, P.Fletchling,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Yamper,
+          P.Yamper,
         ]
       },
       greatball: {
@@ -2730,7 +2747,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Electabuzz, P.Treecko,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Arrokuda, Potw(P.Ponyta, {form: 'galarian'}), P.Morpeko, P.Dreepy,
+          P.Arrokuda, Potw(P.Ponyta, {form: 'galarian'}),
+          //P.Morpeko,
+          //P.Dreepy,
         ]
       }
     },
@@ -2778,10 +2797,10 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Jynx, P.Magmar,
         ],
         [CATCH_CHARM_SWSH]: [
-          // Potw(P.Corsola, {form: 'galarian'}),
+          Potw(P.Corsola, {form: 'galarian'}),
           P.Sinistea,
           P.Indeedee,
-          //P.Snom,
+          P.Snom,
         ]
       },
       ultraball: {
@@ -2804,7 +2823,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Poliwag, P.Shinx, P.Lillipup, P.Sandile,
         ],
         [CATCH_CHARM_SWSH]: [
-          // P.Chewtle, P.Impidimp,
+          P.Chewtle, P.Impidimp,
         ]
       },
       greatball: {
@@ -2819,16 +2838,571 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Bagon, P.Beldum, P.Gible,
         ],
         [CATCH_CHARM_SWSH]: [
-          P.Sizzlipede, // Potw(P.Meowth, {form: 'galarian'}),
-          // Potw(P.Farfetchd, {form: 'galarian'}),
+          P.Sizzlipede, Potw(P.Meowth, {form: 'galarian'}),
+          Potw(P.Farfetchd, {form: 'galarian'}),
           P.Cufant,// P.Falinks,
           P.Clobbopus,
-          //P.Pincurchin, Potw(P.Darumaka, {form: 'galarian'}),
+          //P.Pincurchin,
+          Potw(P.Darumaka, {form: 'galarian'}),
         ]
       }
     },
     // TBD
     currygigantamax: {},
+    /*
+    redpokeblock: {
+      pokeball: {
+        [CATCH_CHARM_RBY]: [
+          P.Charmander, P.Paras, P.Krabby, P.Voltorb, P.Goldeen, P.Magikarp,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Ledyba, P.Slugma, P.Magby
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Torchic, P.Wurmple, P.Carvanha, P.Corphish,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_RBY]: [
+          P.Charmeleon, P.Parasect, P.Seaking,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Ledian, P.Ariados, P.Yanma, P.Delibird,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Combusken, P.Medicham, P.Solrock, Potw(P.Castform, {form: sunny}),
+        ],
+      },
+      ultraball: {
+        [CATCH_CHARM_RBY]: [
+          P.Charizard, P.Vileplume, P.Kingler, P.Electrode, P.Jynx, P.Magmar,
+          P.Flareon,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Magcargo, P.Octillery,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Blaziken, P.Camerupt, P.Crawdaunt,
+        ]
+      }
+    },
+    bluepokeblock: {
+      pokeball: {
+        [CATCH_CHARM_RBY]: [
+          P.Squirtle, P.Nidoran_F, P.Oddish, P.Poliwag, P.Tentacool, P.Horsea,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Totodile, P.Chinchou, P.Marill, P.Wooper, P.Phanpy,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Mudkip, P.Taillow, P.Surskit, P.Azurill, P.Meditite, P.Wailmer,
+          P.Swablu, P.Wynaut, P.Spheal, P.Clamperl,
+        ],
+      },
+      greatball: {
+        [CATCH_CHARM_RBY]: [
+          P.Wartortle, P.Nidorina, P.Gloom, P.Poliwhirl, P.Seadra, P.Dratini,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Croconaw, P.Azumarill, P.Quagsire,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Marshtomp, P.Swellow, P.Masquerain, Potw(P.Castform, {form: 'rainy'}),
+          P.Sealeo, P.Bagon, P.Beldum, P.Loudred,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_RBY]: [
+          P.Blastoise, P.Nidoqueen, P.Golduck, P.Tentacruel, P.Tangela,
+          P.Gyarados, P.Lapras, P.Vaporeon, P.Dragonair,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Feraligatr, P.Lanturn, P.Wobbuffet, P.Heracross,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Swampert, P.Exploud, P.Sharpedo, P.Wailord, P.Altaria, P.Whiscash,
+          P.Chimecho, P.Walrein, P.Metang,
+        ]
+      }
+    },
+    greenpokeblock: {
+      pokeball: {
+        [CATCH_CHARM_RBY]: [
+          P.Bulbasaur, P.Caterpie, P.Bellsprout,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Chikorita, P.Spinarak, P.Natu,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Treecko, P.Lotad, P.Electrike, P.Gulpin, P.Cacnea,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_RBY]: [
+          P.Ivysaur, P.Metapod, P.Weepinbell,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Bayleef, P.Xatu, P.Skiploom, P.Larvitar,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Grovyle, P.Lombre, P.Breloom, P.Roselia, P.Kecleon,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_RBY]: [
+          P.Venusaur, P.Victreebel, P.Scyther,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Meganium,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Sceptile, P.Dustox, P.Ludicolo, P.Vibrava, P.Cacturne, P.Tropius,
+        ]
+      }
+    },
+    pinkpokeblock: {
+      pokeball: {
+        [CATCH_CHARM_RBY]: [
+          P.Clefairy, P.Jigglypuff, P.Slowpoke, P.Exeggcute,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Cleffa, P.Igglybuff, P.Hoppip, P.Snubbull, P.Smoochum,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Whismur, P.Skitty, P.Luvdisc,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_GSC]: [
+          P.Flaaffy, P.Corsola,
+        ],
+      },
+      ultraball: {
+        [CATCH_CHARM_RBY]: [
+          P.Clefable, P.Wigglytuff, P.Slowbro, P.Lickitung, P.Chansey,
+          P.Mr_Mime,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Miltank,
+        ]
+      }
+    },
+    yellowpokeblock: {
+      pokeball: {
+        [CATCH_CHARM_RBY]: [
+          P.Sandshrew, P.Meowth, P.Psyduck, P.Ponyta, P.Drowzee,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Cyndaquil, P.Pichu, P.Sunkern, P.Elekid,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Makuhita, P.Plusle, P.Minun, P.Numel,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_RBY]: [
+          P.Kakuna, P.Pikachu, P.Hypno,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Quilava, P.Girafarig, P.Dunsparce, P.Shuckle,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Pelipper, P.Lunatone,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_RBY]: [
+          P.Beedrill, P.Raichu, P.Sandslash, P.Ninetales, P.Persian,
+          P.Rapidash, P.Exeggutor, P.Electabuzz, P.Jolteon,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Typhlosion, P.Ampharos, P.Sunflora,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Beautifly, P.Ninjask, P.Manectric,
+        ]
+      }
+    },
+    spicypoffin: {
+      pokeball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Magikarp, P.Chimchar, P.Kricketot, P.Wurmple, P.Cherubi,
+          P.Goldeen, P.Magby,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Monferno, P.Kricketune, P.Seaking, P.Medicham, P.Yanma,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Infernape, P.Octillery,
+          P.Flareon, P.Magmar,
+        ]
+      }
+    },
+    drypoffin: {
+      pokeball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Piplup, P.Shinx, P.Zubat, P.Glameow, P.Bronzor, P.Meditite,
+          P.Wooper, P.Azurill, P.Marill, P.Remoraid, P.Finneon, P.Tentacool,
+          P.Mantyke, P.Swablu,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Prinplup, P.Luxio, P.Golbat, P.Gible, P.Munchlax, P.Riolu,
+          P.Quagsire, P.Skorupi, P.Croagunk, P.Nosepass, P.Tangela,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Empoleon, P.Luxray, P.Gyarados, P.Golduck, P.Heracross,
+          P.Purugly, P.Whiscash, P.Chimecho, P.Bronzong, P.Gabite,
+          P.Azumarill, P.Toxicroak, P.Lumineon, P.Mantine, P.Vaporeon,
+          P.Altaria,
+        ]
+      }
+    },
+    sweetpoffin: {
+      pokeball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Cleffa, Potw(P.Shellos, {form: 'west_sea'}), P.Happiny, P.Mime_Jr,
+        ],
+      },
+      greatball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Clefairy, P.Cascoon,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_DPPT]: [
+          Potw(P.Gastrodon, {form: 'west_sea'}), P.Cherrim, P.Medicham,
+          P.Mr_Mime, P.Chansey, P.Clefable, P.Lickitung, P.Porygon,
+        ]
+      }
+    },
+    bitterpoffin: {
+      pokeball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Turtwig, P.Budew, Potw(P.Burmy, {form: 'plant'}), P.Ralts,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Grotle, P.Roselia, Potw(P.Wormadam, {form: 'plant'}), P.Kirlia,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Torterra, P.Roserade, P.Dustox, P.Carnivine, P.Gardevoir,
+          P.Gallade, P.Leafeon, P.Tropius, P.Scyther,
+        ]
+      }
+    },
+    sourpoffin: {
+      pokeball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Pichu, P.Abra, P.Psyduck, P.Combee, P.Chingling, P.Ponyta,
+          P.Elekid, P.Snorunt,
+        ],
+      },
+      greatball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Kadabra, P.Pikachu, P.Girafarig,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Mothim, P.Vespiquen, P.Beautifly, P.Raichu, P.Rapidash, P.Pelipper,
+          P.Jolteon, P.Electabuzz,
+        ]
+      }
+    },
+    mushroomcake: {
+      pokeball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Cyndaquil, P.Oshawott, P.Bidoof, P.Shinx, P.Wurmple, P.Ponyta,
+          P.Eevee, P.Drifloon, P.Kricketot, P.Buizel, P.Burmy, P.Paras,
+          P.Pichu, P.Abra, P.Chimchar, P.Buneary, P.Cherubi, P.Psyduck,
+          P.Combee, P.Mime_Jr, P.Aipom, P.Shellos, P.Budew, P.Petilil,
+          P.Ralts, P.Hippopotas, P.Stunky, P.Teddiursa, P.Turtwig, P.Gastly,
+          P.Spheal, Potw(P.Growlithe, {form: 'hisuian'}), P.Machop, P.Glameow,
+          P.Duskull, P.Piplup, P.Vulpix, P.Magby, P.Elekid, P.Chingling,
+          P.Swinub, P.Snover,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Quilava, P.Bibarel, P.Luxio, P.Silcoon, P.Cascoon, P.Kricketune,
+          P.Stantler, P.Parasect, P.Pikachu, P.Kadabra, P.Monferno, P.Roselia,
+          P.Tangela, P.Croagunk, P.Skorupi, P.Kirlia, P.Yanma, P.Pachirisu,
+          P.Rhyhorn, P.Grotle, P.Haunter, P.Sealeo, P.Machoke, P.Dusclops,
+          P.Prinplup, P.Gligar, P.Rotom, P.Misdreavus,
+          Potw(P.Sneasel, {form: 'hisuian'}), P.Piloswine,
+          Potw(P.Zorua, {form: 'hisuian'}), P.Riolu, P.Dewott,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SWSH]: [
+          Potw(P.Typhlosion, {form: 'hisuian'}), P.Luxray, P.Rapidash,
+          Potw(P.Samurott, {form: 'hisuian'}), P.Beautifly, P.Dustox,
+          P.Vaporeon, P.Flareon, P.Jolteon, P.Drifblim, P.Floatzel, P.Wormadam,
+          P.Mothim, P.Raichu, P.Infernape, P.Cherrim, P.Golduck, P.Vespiquen,
+          P.Heracross, P.Mime_Jr, P.Electabuzz, P.Magmar, P.Gastrodon,
+          P.Roserade, P.Gardevoir, P.Gallade, P.Carnivine, P.Toxicroak,
+          P.Ursaring, P.Hippowdon, P.Skuntank, P.Rhydon, P.Torterra, P.Walrein,
+          P.Drapion, P.Purugly, P.Empoleon, P.Ninetales, P.Chimecho,
+          P.Abomasnow,
+        ]
+      }
+    },
+    honeycake: {
+      pokeball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Rowlet, P.Starly, P.Wurmple, P.Zubat, P.Kricketot, P.Pichu,
+          P.Munchlax, P.Burmy, P.Abra, P.Chimchar, P.Buneary, P.Cherubi,
+          P.Combee, P.Mime_Jr, P.Happiny, P.Budew, P.Ralts, P.Togepi,
+          P.Turtwig, P.Machop, P.Magby, P.Elekid, P.Cleffa, P.Snorunt,
+          P.Bergmite,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Dartrix, P.Staravia, P.Silcoon, P.Cascoon, P.Golbat, P.Kricketune,
+          P.Parasect, P.Pikachu, P.Kadabra, P.Roselia, P.Yanma, P.Kirlia,
+          P.Pachirisu, P.Rhyhorn, P.Togetic, P.Grotle, P.Murkrow, P.Skorupi,
+          P.Machoke, P.Chatot, P.Gligar, P.Gible, P.Clefairy, P.Snover,
+          P.Rufflet, P.Riolu,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SWSH]: [
+          Potw(P.Decidueye, {form: 'hisuian'}), P.Staraptor, P.Wormadam,
+          Potw(P.Avalugg, {form: 'hisuian'}), P.Beautifly, P.Dustox,
+          P.Mothim, P.Snorlax, P.Raichu, P.Infernape, P.Scyther, P.Cherrim,
+          P.Vespiquen, P.Scyther, P.Heracross, P.Mr_Mime, P.Chansey,
+          P.Roserade, P.Gabite, P.Rhydon, P.Toxicroak, P.Lickitung,
+          P.Torterra, P.Drapion, P.Magmar, P.Electabuzz, P.Glalie, P.Abomasnow,
+          Potw(P.Braviary, {form: 'hisuian'}),
+        ]
+      }
+    },
+    graincake: {
+      pokeball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Rowlet, P.Cyndaquil, P.Oshawott, P.Bidoof, P.Starly, P.Shinx,
+          P.Wurmple, P.Ponyta, P.Eevee, P.Zubat, P.Kricketot, P.Buizel,
+          P.Burmy, P.Munchlax, P.Paras, P.Pichu, P.Abra, P.Chimchar, P.Combee,
+          P.Mime_Jr, P.Aipom, P.Magikarp, P.Shellos,
+          Potw(P.Qwilfish, {form: 'hisuian'}), P.Barboach, P.Croagunk, P.Ralts,
+          P.Hippopotas, P.Stunky, P.Teddiursa, P.Togepi, P.Turtwig, P.Spheal,
+          P.Remoraid, Potw(P.Growlithe, {form: 'hisuian'}), P.Glameow,
+          P.Machop, P.Piplup, P.Mantyke, P.Vulpix, P.Tentacool, P.Finneon,
+          P.Magby, P.Elekid, P.Swinub, P.Bergmite,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Dartrix, P.Quilava, P.Dewott, P.Bibarel, P.Staravia, P.Cascoon,
+          P.Silcoon, P.Luxio, P.Golbat, P.Kricketune, P.Stantler, P.Parasect,
+          P.Pikachu, P.Kadabra, P.Monferno, P.Kirlia, P.Pachirisu, P.Yanma,
+          P.Rhyhorn, P.Togetic, P.Grotle, P.Murkrow, P.Sealeo, P.Skorupi,
+          P.Machoke, P.Chatot, P.Prinplup,
+          Potw(P.Basculin, {form: 'white_stripe'}), P.Gligar, P.Gible,
+          Potw(P.Sneasel, {form: 'hisuian'}), P.Piloswine, P.Rufflet,
+          Potw(P.Zorua, {form: 'hisuian'})
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SWSH]: [
+          Potw(P.Decidueye, {form: 'hisuian'}), P.Staraptor, P.Luxray,
+          Potw(P.Typhlosion, {form: 'hisuian'}), P.Beautifly, P.Dustox,
+          Potw(P.Samurott, {form: 'hisuian'}), P.Rapidash,
+          P.Vaporeon, P.Flareon, P.Jolteon, P.Floatzel, P.Snorlax, P.Raichu,
+          P.Infernape, P.Scyther, P.Golduck, P.Vespiquen, P.Heracross,
+          P.Mr_Mime, P.Electabuzz, P.Magmar, P.Gyarados, P.Gastrodon,
+          P.Whiscash, P.Toxicroak, P.Gardevoir, P.Gallade, P.Hippowdon,
+          P.Drapion, P.Skuntank, P.Rhydon, P.Ursaring, P.Lickitung, P.Torterra,
+          P.Octillery, P.Walrein, P.Purugly, P.Empoleon, P.Mantine,
+          P.Ninetales, P.Tentacruel, P.Lumineon, P.Gabite, P.Abomasnow,
+          Potw(P.Avalugg, {form: 'hisuian'}), Potw(P.Braviary, {form: 'hisuian'}),
+        ]
+      }
+    },
+    beancake: {
+      pokeball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Rowlet, P.Cyndaquil, P.Oshawott, P.Bidoof, P.Starly, P.Shinx,
+          P.Wurmple, P.Ponyta, P.Eevee, P.Zubat, P.Kricketot, P.Buizel,
+          P.Burmy, P.Munchlax, P.Paras, P.Pichu, P.Abra, P.Chimchar, P.Combee,
+          P.Mime_Jr, P.Aipom, P.Magikarp, P.Shellos,
+          Potw(P.Qwilfish, {form: 'hisuian'}), P.Barboach, P.Croagunk, P.Ralts,
+          P.Hippopotas, P.Stunky, P.Teddiursa, P.Togepi, P.Turtwig, P.Spheal,
+          P.Remoraid, Potw(P.Growlithe, {form: 'hisuian'}), P.Glameow,
+          P.Machop, P.Piplup, P.Mantyke, P.Vulpix, P.Tentacool, P.Finneon,
+          P.Magby, P.Elekid, P.Swinub, P.Bergmite, P.Chingling, P.Drifloon,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Dartrix, P.Quilava, P.Dewott, P.Bibarel, P.Staravia, P.Cascoon,
+          P.Silcoon, P.Luxio, P.Golbat, P.Kricketune, P.Stantler, P.Parasect,
+          P.Pikachu, P.Kadabra, P.Monferno, P.Kirlia, P.Pachirisu, P.Yanma,
+          P.Rhyhorn, P.Togetic, P.Grotle, P.Murkrow, P.Sealeo, P.Skorupi,
+          P.Machoke, P.Chatot, P.Prinplup,
+          Potw(P.Basculin, {form: 'white_stripe'}), P.Gligar, P.Gible,
+          Potw(P.Sneasel, {form: 'hisuian'}), P.Piloswine, P.Rufflet,
+          Potw(P.Zorua, {form: 'hisuian'}), P.Rotom,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SWSH]: [
+          Potw(P.Decidueye, {form: 'hisuian'}), P.Staraptor, P.Luxray,
+          Potw(P.Typhlosion, {form: 'hisuian'}), P.Beautifly, P.Dustox,
+          Potw(P.Samurott, {form: 'hisuian'}), P.Rapidash,
+          P.Vaporeon, P.Flareon, P.Jolteon, P.Floatzel, P.Snorlax, P.Raichu,
+          P.Infernape, P.Scyther, P.Golduck, P.Vespiquen, P.Heracross,
+          P.Mr_Mime, P.Electabuzz, P.Magmar, P.Gyarados, P.Gastrodon,
+          P.Whiscash, P.Toxicroak, P.Gardevoir, P.Gallade, P.Hippowdon,
+          P.Drapion, P.Skuntank, P.Rhydon, P.Ursaring, P.Lickitung, P.Torterra,
+          P.Octillery, P.Walrein, P.Purugly, P.Empoleon, P.Mantine,
+          P.Ninetales, P.Tentacruel, P.Lumineon, P.Gabite, P.Abomasnow,
+          P.Chimecho, P.Drifblim,
+          Potw(P.Avalugg, {form: 'hisuian'}), Potw(P.Braviary, {form: 'hisuian'}),
+        ]
+      }
+    },
+    saltcake: {
+      pokeball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Geodude, P.Paras, P.Cherubi, P.Budew, P.Petilil, P.Bonsly,
+          P.Turtwig, P.Magnemite, P.Bronzor, P.Snover,
+          Potw(P.Voltorb, {form: 'hisuian'}), P.Snorunt, P.Bergmite,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Graveler, P.Parasect, P.Roselia, P.Tangela, P.Onix, P.Sudowoodo,
+          P.Grotle, P.Magneton, P.Nosepass,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_SWSH]: [
+          P.Cherrim, P.Roserade, P.Torterra, P.Porygon, P.Bronzong, P.Glalie,
+          Potw(P.Avalugg, {form: 'hisuian'}), P.Abomasnow,
+        ]
+      }
+    },
+    pokepuffsweet: { // Pink
+      pokeball: {
+        [CATCH_CHARM_XY]: [
+          Potw(P.Burmy, {form: 'trash'}), P.Skitty, P.Hoppip, P.Whismur,
+          P.Luvdisc, P.Snubbull, P.Nidoran_M, P.Mime_Jr, P.Slowpoke,
+          P.Exeggcute, P.Shelmet, P.Smoochum, P.Igglybuff,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_XY]: [
+          P.Audino, P.Spritzee, P.Swirlix, P.Nidorino, P.Flaaffy,
+          P.Corsola, P.Gligar, P.Jigglypuff, P.Ditto,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_XY]: [
+          P.Nidoking, P.Mime_Jr, P.Miltank, P.Slowbro, P.Alomomola,
+          P.Lickitung,
+        ]
+      }
+    },
+    pokepuffmint: { // Green
+      pokeball: {
+        [CATCH_CHARM_XY]: [
+          P.Caterpie, Potw(P.Burmy, {form: 'plant'}), P.Ralts, P.Budew,
+          P.Bulbasaur, P.Gulpin, P.Electrike, P.Solosis, P.Lotad,
+          P.Spinarak,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_XY]: [
+          P.Pansage, P.Kirlia, P.Roselia, P.Ivysaur, P.Kecleon, P.Skiploom,
+          P.Duosion, P.Lombre, Potw(P.Basculin, {form: 'blue_stripe'}),
+          P.Trubbish, P.Larvitar,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_XY]: [
+          P.Simisage, P.Venusaur, P.Reuniclus, P.Carnivine,
+        ]
+      }
+    },
+    pokepuffcitrus: { // Orange
+      pokeball: {
+        [CATCH_CHARM_XY]: [
+          P.Fennekin, Potw(P.Flabébé, {form: 'orange'}), P.Ledyba,
+          P.Charmander, P.Trapinch, P.Buizel,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_XY]: [
+          P.Braixen, Potw(P.Floette, {form: 'orange'}), P.Charmeleon,
+          P.Solrock, P.Dwebble, P.Dedenne,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_XY]: [
+          P.Delphox, P.Charizard, P.Crustle, P.Floatzel, P.Rotom,
+        ]
+      }
+    },
+    pokepuffmocha: { // Brown
+      pokeball: {
+        [CATCH_CHARM_XY]: [
+          P.Chespin, P.Bunnelby, P.Zigzagoon, P.Pidgey, P.Weedle, P.Bidoof,
+          Potw(P.Burmy, {form: 'sandy'}), P.Litleo, P.Skiddo, P.Sentret,
+          P.Sandile, P.Hippopotas, P.Diglett, P.Geodude, P.Patrat,
+          P.Swinub, P.Timburr, P.Sandshrew, P.Spearow, P.Hoothoot,
+          P.Bonsly, P.Teddiursa,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_XY]: [
+          P.Quilladin, P.Diggersby, P.Linoone, P.Pidgeotto, P.Bibarel,
+          P.Doduo, P.Furret, P.Dwebble, P.Skrelp, P.Staryu, P.Relicanth,
+          P.Krokorok, P.Cubone, P.Eevee, P.Graveler, P.Phantump,
+          P.Piloswine, P.Gurdurr, P.Fearow, P.Noctowl, P.Sudowoodo,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_XY]: [
+          P.Chesnaught, P.Pidgeot, P.Pyroar, P.Gogoat, P.Dodrio,
+          P.Crustle, P.Dragalge, P.Hippowdon, P.Marowak, P.Kangaskhan,
+          P.Tauros, P.Pinsir, P.Dugtrio, P.Stunfisk, P.Sandslash,
+          P.Ursaring,
+        ]
+      }
+    },
+    pokepuffspice: { // Black
+      pokeball: {
+        [CATCH_CHARM_XY]: [
+          P.Froakie, P.Scatterbug, P.Pancham, P.Poochyena, P.Gothita,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_XY]: [
+          P.Frogadier, P.Seviper, P.Houndour, P.Mightyena, P.Pawniard,
+          P.Murkrow, P.Zorua, P.Gothorita, P.Deino,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_XY]: [
+          P.Greninja, P.Pangoro, P.Houndoom, P.Aggron, P.Zoroark, P.Gothitelle,
+          P.Zweilous,
+        ]
+      }
+    }
+    */
   }
   // We need to file this twice
   // First, for the addIf backend impl
