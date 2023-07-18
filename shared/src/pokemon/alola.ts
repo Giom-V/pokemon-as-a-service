@@ -877,6 +877,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Crabhammer', 'Iron Defense'],
+      ['Dizzy Punch', 'Leer'],
     ]
   }),
   'potw-740': ensurePkmnBuilder({
@@ -898,6 +899,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Ice Hammer', 'Crabhammer', 'Iron Defense'],
+      ['Avalanche', 'Drain Punch', 'Thunder Punch', 'Block']
     ]
   }),
   'potw-741': ensurePkmnBuilder({
@@ -917,6 +919,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Hidden Power_Rock', 'Tailwind'],
+      ['Hurricane', 'Reversal', 'Teeter Dance'],
     ]
   }),
   'potw-741-baile': ensurePkmnBuilder({
@@ -935,6 +938,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Hidden Power_Rock', 'Tailwind'],
+      ['Hurricane', 'Reversal', 'Teeter Dance'],
     ]
   }),
   'potw-741-pom_pom': ensurePkmnBuilder({
@@ -953,6 +957,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Hidden Power_Rock', 'Tailwind'],
+      ['Hurricane', 'Reversal', 'Teeter Dance'],
     ]
   }),
   'potw-741-pau': ensurePkmnBuilder({
@@ -971,6 +976,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Hidden Power_Rock', 'Tailwind'],
+      ['Hurricane', 'Reversal', 'Teeter Dance'],
     ]
   }),
   'potw-741-sensu': ensurePkmnBuilder({
@@ -989,6 +995,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Hidden Power_Rock', 'Tailwind'],
+      ['Hurricane', 'Reversal', 'Teeter Dance'],
     ]
   }),
   'potw-742': ensurePkmnBuilder({
@@ -1010,6 +1017,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Silver Wind', 'Energy Ball', 'Aromatherapy'],
       ['Magical Leaf', 'Powder'],
+      ['Signal Beam', 'Absorb', 'Pollen Puff_Heal'],
     ],
   }),
   'potw-743': ensurePkmnBuilder({
@@ -1031,6 +1039,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Pollen Puff_Damage', 'Energy Ball', 'Quiver Dance'],
       ['Magical Leaf', 'Powder'],
+      ['Signal Beam', 'Psychic', 'Pollen Puff_Heal'],
     ],
   }),
   'potw-744': ensurePkmnBuilder({
@@ -1817,6 +1826,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Overheat', 'Body Slam', 'Shell Trap'],
+      ['Heat Crash', 'Dragon Tail', 'Lash Out', 'Shell Smash'],
     ]
   }),
   'potw-777': ensurePkmnBuilder({
@@ -1859,6 +1869,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Wood Hammer', 'Charm'],
+      ['Shadow Sneak', 'Frustration', 'Trick']
     ],
   }),
   'potw-779': ensurePkmnBuilder({
@@ -1878,7 +1889,8 @@ export const alolaBuilder = {
       'Confide', 'Taunt', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Crunch', 'Screech']
+      ['Crunch', 'Screech'],
+      ['Aqua Jet', 'Poison Fang', 'Magic Room'],
     ],
   }),
   'potw-780': ensurePkmnBuilder({
@@ -1903,6 +1915,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Extrasensory', 'Play Nice'],
       ['Razor Wind', 'Grass Knot', 'Roar'],
+      ['Hurricane', 'Rain Dance']
     ],
   }),
   'potw-781': ensurePkmnBuilder({
@@ -1923,6 +1936,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Anchor Shot', 'Switcheroo'],
+      ['Assurance', 'Metal Sound'],
     ],
   }),
   'potw-782': ensurePkmnBuilder({

@@ -735,6 +735,7 @@ export const kalosBuilder = {
       ['Fury Cutter', 'Autotomize'],
       ['Night Slash', 'Power Trick'],
       ['Iron Head', 'Cut', 'Metal Sound'],
+      ['Brutal Swing', 'Wide Guard'],
     ],
   }),
   'potw-680': ensurePkmnBuilder({
@@ -753,11 +754,12 @@ export const kalosBuilder = {
       'Substitute', 'Wide Guard', 'Autotomize', 'Confide', 'Laser Focus', 
       'Double Team', 
     ],
-  novelMoves: [[],
-    ['Fury Cutter', 'Autotomize'],
-    ['Night Slash', 'Power Trick'],
-    ['Iron Head', 'Reversal', 'Swords Dance'],
-  ],
+    novelMoves: [[],
+      ['Fury Cutter', 'Autotomize'],
+      ['Night Slash', 'Power Trick'],
+      ['Iron Head', 'Reversal', 'Swords Dance'],
+      ['Brutal Swing', 'Wide Guard'],
+    ],
   }),
   'potw-681': ensurePkmnBuilder({
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
@@ -780,6 +782,7 @@ export const kalosBuilder = {
       ['Sacred Sword', "King's Shield"],
       ['Solar Blade', 'Sunny Day'],
       ['Iron Head', 'Psycho Cut', 'Swords Dance'],
+      ['Brutal Swing', 'Wide Guard'],
     ]
   }),
   'potw-681-blade': ensurePkmnBuilder({
@@ -802,6 +805,7 @@ export const kalosBuilder = {
       ['Sacred Sword', "King's Shield"],
       ['Solar Blade', 'Sunny Day'],
       ['Iron Head', 'Psycho Cut', 'Swords Dance'],
+      ['Brutal Swing', 'Wide Guard'],
     ]
   }),
   'potw-681-shield': ensurePkmnBuilder({
@@ -818,6 +822,7 @@ export const kalosBuilder = {
       ['Sacred Sword', "King's Shield"],
       ['Magnet Rise', 'Metal Sound'],
       ['Iron Head', 'Psycho Cut', 'Swords Dance'],
+      ['Brutal Swing', 'Wide Guard'],
     ]
   }),
   'potw-682': ensurePkmnBuilder({
