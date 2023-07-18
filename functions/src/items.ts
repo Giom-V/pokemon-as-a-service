@@ -504,7 +504,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
     throw new functions.https.HttpsError('failed-precondition', `Please send PokemonId format--found BadgeId format`)
   }
 
-  const {badge, heartscale, novelMoves} = await db.runTransaction(async (t) => {
+  const {badge, heartscale, armorite, novelMoves} = await db.runTransaction(async (t) => {
     const species = new Badge(data.species)
     const ref = db.collection('users').doc(uid)
     const userDoc = await t.get<Users.Doc>(ref)
@@ -529,18 +529,27 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
         `This move tutor is not available for ${species.toString()}.`)
     }
 
-    if (tutorId !== 3) {
+    if (![3, 6].includes(tutorId)) {
       throw new functions.https.HttpsError('failed-precondition',
         `Not a valid Move Tutor ${tutorId}.`)
     }
 
-    // Requires 1 Heart Scales
-    if (!hasItem(user, 'heartscale', 1)) {
-      throw new functions.https.HttpsError('failed-precondition',
-        'User does not have enough Heart Scales.')
+    if (tutorId === 3) {
+      // Requires 1 Heart Scale
+      if (!hasItem(user, 'heartscale', 1)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          'User does not have enough Heart Scales.')
+      }
+      user.items.heartscale! -= 1 // Deduct
     }
-
-    user.items.heartscale! -= 1 // Deduct
+    if (tutorId === 6) {
+      // Requires 1 Armorite Ore
+      if (!hasItem(user, 'armorite', 1)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          'User does not have enough Armorite Ore.')
+      }
+      user.items.armorite! -= 1 // Deduct
+    }
     removePokemon(user, species)
     species.personality.variant = tutorId
     addPokemon(user, species)
@@ -554,6 +563,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
     return {
       badge: species,
       heartscale: user.items.heartscale!,
+      armorite: user.items.armorite!,
       novelMoves: Pkmn.get(species.toLegacyString())!.novelMoves![tutorId],
     }
   })
@@ -561,6 +571,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
   return {
     species: badge.toString(),
     heartscale,
+    armorite,
     novelMoves,
   }
 })

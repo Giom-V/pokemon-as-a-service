@@ -17,6 +17,7 @@ enum Mode {
   TM = 1,
   Mint = 2,
   Tutor3 = 3,
+  Tutor6 = 6,
 }
 
 @Component({
@@ -45,6 +46,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
     description: string
   }[]
   heartScales: number = -1
+  armorite: number = -1
   selection?: PokemonId
   selectionLabel?: string
   selectionVar?: number
@@ -57,6 +59,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
     confirm: false
   }
   firebaseListener: any
+  isMoveTutor6Enabled = false
 
   constructor(
     private firebase: FirebaseService,
@@ -67,6 +70,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.heartScales = user.items.heartscale || 0
+        this.armorite = user.items.armorite || 0
         this.tms = Object.keys(user.items).sort()
           .filter(item => ITEMS[item]?.category === 'tms')
           .filter(item => user.items[item] > 0)
@@ -87,6 +91,9 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
             description: NatureDescription[item.nature],
           }))
         console.log(this.mints)
+        if (user.ldap === 'fleker') {
+          this.isMoveTutor6Enabled = true
+        }
       }
     })
 
@@ -120,15 +127,13 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
 
   useTutor(tutor: number) {
     this.mode = tutor
-    if (this.mode === Mode.Tutor3) {
-      this.pokemon.usePredicate((x) => {
-        const badge = new Badge(x)
-        if (badge.personality.variant === 3) return false
-        const str = badge.toLegacyString()
-        const pkmn = get(str)
-        return pkmn.novelMoves && pkmn.novelMoves.length >= 4
-      })
-    }
+    this.pokemon.usePredicate((x) => {
+      const badge = new Badge(x)
+      if (badge.personality.variant === tutor) return false
+      const str = badge.toLegacyString()
+      const pkmn = get(str)
+      return pkmn.novelMoves && pkmn.novelMoves.length >= (tutor + 1)
+    })
     this.pokemon.open()
   }
 

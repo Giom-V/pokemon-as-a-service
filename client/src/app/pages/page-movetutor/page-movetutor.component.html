@@ -1,4 +1,4 @@
-<mat-card>
+<mat-card *ngIf="!isMoveTutor6Enabled">
   <h1>Move Tutor</h1>
   <p>
     The <strong>Move Tutor</strong> can teach your Pokémon new moves in
@@ -6,6 +6,28 @@
   </p>
   <div>
     <button mat-button (click)="useTutor(3)"><mat-icon>launch</mat-icon>Select Pokémon</button>
+  </div>
+</mat-card>
+
+<mat-card *ngIf="isMoveTutor6Enabled">
+  <h1>Battle Frontier Move Tutor</h1>
+  <p>
+    The <strong>Move Tutor</strong> can teach your Pokémon new moves in
+    exchange for <strong>1 Heart Scale</strong>. You have {{heartScales}} heart scales.
+  </p>
+  <div>
+    <button mat-button (click)="useTutor(3)"><mat-icon>launch</mat-icon>Select Pokémon</button>
+  </div>
+</mat-card>
+
+<mat-card *ngIf="isMoveTutor6Enabled">
+  <h1>Isle of Armor Move Tutor</h1>
+  <p>
+    The <strong>Move Tutor</strong> can teach your Pokémon new moves in
+    exchange for <strong>1 Armorite Ore</strong>. You have {{armorite}} pieces of Armorite ore.
+  </p>
+  <div>
+    <button mat-button (click)="useTutor(6)"><mat-icon>launch</mat-icon>Select Pokémon</button>
   </div>
 </mat-card>
 
