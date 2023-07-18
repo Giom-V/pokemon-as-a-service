@@ -601,13 +601,14 @@ export namespace F {
 
   export namespace MoveTutor {
     export interface Req {
-      tutorId: 3
+      tutorId: 3 | 6
       species: BadgeId | PokemonId
     }
 
     export interface Res {
       species: PokemonId
       heartscale: number
+      armorite: number
       novelMoves: string[]
     }
   }

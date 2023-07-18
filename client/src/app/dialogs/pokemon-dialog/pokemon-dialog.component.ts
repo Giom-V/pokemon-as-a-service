@@ -163,6 +163,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
 
   close() {
     this.dialog!.nativeElement.close()
+    this.cancelCel() // Stop if we haven't already
     if (this._selection.length === 0) {
       // Clear all
       this.reset()

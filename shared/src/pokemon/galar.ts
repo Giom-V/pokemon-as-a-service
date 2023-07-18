@@ -1822,8 +1822,8 @@ export const galarBuilder = {
     ]
   }),
   'potw-886': ensurePkmnBuilder({
-    species: 'Drakloak', type1: 'Dragon', type2: 'Ghost', 
-    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
+    species: 'Drakloak', type1: 'Dragon', type2: 'Ghost',
+    tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE', release: 'greatball',
     weight: 11,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     levelAt: 60, levelTo: 'potw-887',
@@ -1841,7 +1841,7 @@ export const galarBuilder = {
   }),
   'potw-887': ensurePkmnBuilder({
     species: 'Dragapult', type1: 'Dragon', type2: 'Ghost', 
-    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE', release: 'ultraball',
     weight: 50,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     pokedex: `When it isn't battling, it keeps Dreepy in the holes on its horns. Once a fight starts, it launches the Dreepy like supersonic missiles.`,
