@@ -266,7 +266,7 @@ export function complexZCrystal(zLookup: MoveId): Item {
       })()
 
       if (!isValidHolder) {
-        return new Log().add(`${caster.species}'s Z-Crystal failed to activate (debug:reason 1)`)
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
       }
       const hasValidMove = (() => {
         for (let i = 0; i < caster.move.length; i++) {
@@ -277,7 +277,7 @@ export function complexZCrystal(zLookup: MoveId): Item {
         return -1
       })()
       if (hasValidMove === -1) {
-        return new Log().add(`${caster.species}'s Z-Crystal failed to activate (debug:reason 2)`)
+        return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
       }
       const zMovepool = {...Movepool[zLookup]}
       // Add to the first slot of the Pokemon's move.

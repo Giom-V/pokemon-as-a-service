@@ -444,7 +444,7 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
   }
   const validTargets = targets.filter(target => target.currentHp > 0)
   if (validTargets.length === 0) {
-    console.log('No valid targets')
+    // console.log('No valid targets')
     return log
   }
 
@@ -679,7 +679,7 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
         bestMult = multUnderTest
       }
     })
-    console.log('Best move', bestMult, bestMove)
+    // console.log('Best move', bestMult, bestMove)
     if (bestMult === 0) {
       // If all of a Pokémon's moves are not
       // available, provide some sort of default.
@@ -875,7 +875,7 @@ export function turn(p: TurnParameters): TurnLog {
       // log.add(`[D] ${caster.species} has ${caster.status?.name}`)
       log.push(caster.status.onTurnEnd?.(caster, caster.status, field))
     }
-    console.log(caster.species, caster.conditions)
+    // console.log(caster.species, caster.conditions)
     if (caster.conditions && caster.currentHp > 0) {
       caster.conditions.forEach(condition => {
         log.push(condition.onTurnEnd?.(caster, condition, field))
@@ -951,7 +951,12 @@ export class ExecuteLog extends Log {
   opponentHps: number[]
   result: MatchResult
   field: Field
-  players: Pokemon[]
+  players: {
+    badge: Badge
+    currentHp: number
+    totalHp: number
+    criticalHits: number
+  }[]
 }
 
 export interface BattleOptions {
@@ -1068,7 +1073,7 @@ export function execute(
     const turnLog = turn({ players, opponents, field, turnCount, options, rules })
     log.push!(turnLog)
     log.add!('==========')
-    console.log('Turn results', players, 'v', opponents)
+    // console.log('Turn results', players, 'v', opponents)
     let playerFaint = 0
     let opponentFaint = 0
 
@@ -1144,7 +1149,20 @@ export function execute(
     }
   })
   log.field = field
-  log.players = players
+  log.players = players.map(p => {
+    const criticalHits = (() => {
+      const crits = getCondition(p, 'CriticalHits')
+      if (!crits) return 0
+      if (!crits.p) return 0
+      return crits.p.criticalHits ?? 0
+    })()
+    return {
+      badge: p.badge,
+      currentHp: p.currentHp,
+      totalHp: p.totalHp,
+      criticalHits,
+    }
+  })
   return log
 }
 
@@ -1422,14 +1440,17 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   // Slice species
   const inBattleSpecies: Badge[] = species.slice(0, SLICE)
   const opponentSpecies: Badge[] = opponent.slice(0, SLICE).map(x => x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x))
-  console.error(`await matchup(`, inBattleSpecies, species, opponentSpecies)
+  console.info(`await matchup(`, inBattleSpecies, species, opponentSpecies)
   const match = await matchup(
     inBattleSpecies, heldItems,
     opponentSpecies, oppoHeldItems,
     locationDoc, BATTLE_TIERS[tier].rules,
   )
-  console.log('Match result', match.msg)
+  console.warn('Match result', match.msg)
+  console.warn('+ match msg')
+  console.warn('- practice')
   if (practice) {
+    console.log('- practice')
     return {
       match,
       species: inBattleSpecies.map(x => x.toLegacyString()),
@@ -1444,7 +1465,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     }
   }
 
+  console.warn('- bsr check')
   if (!battleStadiumRecord) {
+    console.warn('- not bsr')
     // Need to generate this value first
     battleStadiumRecord = [0, 0, 0, 0]
     const userBattleBoxRecord = await db.collection('battleStadium')
@@ -1455,8 +1478,11 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       const data = battle.data()
       battleStadiumRecord[data.result]++
     }
+    console.warn('+ not bsr')
   }
+  console.warn('- update bsr')
   battleStadiumRecord[match.result]++
+  console.warn('+ update bsr')
   // Create a new match DB entry
   const battleEntry: BattleStadiumDoc = {
     userId,
@@ -1469,6 +1495,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     result: match.result
   }
   const battleRef = await db.collection('battleStadium').add(battleEntry)
+  console.warn('+ add battleEntry')
 
   if (match.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
@@ -1483,6 +1510,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       await transaction.update(user.ref, { items })
     })
   }
+  console.warn('+ consume items')
 
   const prize: ItemId | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
@@ -1505,7 +1533,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       for (const prizeTier of prizeTierList) {
         if (userWins >= prizeTier.wins) {
           const userPrize = randomItem(prizeTier.items)
-          console.log(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
+          console.warn(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
           awardedPrize = userPrize
         }
       }
@@ -1514,6 +1542,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
 
     return undefined
   })()
+  console.warn('+ finish prize calc')
 
   await db.runTransaction(async (transaction) => {
     // const userTransRef = await transaction.get<Users.Doc>(userRef._raw)
@@ -1522,14 +1551,13 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
 
     // Handle in-battle evolutions
     // G-Farfetch'd -> Sirfetch'd
+    console.warn('- process evos')
     const gFarfetchdEvo = match.players.filter(p => {
-      const {badge} = p
+      const {badge, criticalHits} = p
       if (badge.id !== PI.Farfetchd || badge.personality.form !== 'galarian') {
         return false
       }
-      const crits = getCondition(p, 'CriticalHits')
-      if (!crits) return false
-      if (crits!.p!.criticalHits! < 3) return false
+      if (criticalHits < 3) return false
       return true
     })
     for (const gFarfetchd of gFarfetchdEvo) {
@@ -1562,7 +1590,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       match.add("What's this? Your Yamask is evolving!")
       match.add("Wow! Your Yamask evolved into Runegrigus!")
     }
+    console.warn('+ process evos')
 
+    console.warn('- add prize')
     if (typeof prize === 'string') {
       const netWorth = calculateNetWorth(user)
       // Improve prize output for newer users
@@ -1590,7 +1620,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       // Prize is undefined, so just updated record
       await transaction.update(userTransRef.ref, { battleStadiumRecord })
     }
+    console.warn('+ add prize')
   })
+  /*
   try {
     battleEntry['docId'] = battleRef.id
     // FieldValue.serverTimestamp() cannot be used inside of an array.
@@ -1603,7 +1635,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   } catch (e) {
     console.warn('Battle Stadium - User does not have an adventure log', e)
   }
+  */
   // Present value & log to user
+  console.warn('- gen res')
   const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
   const returnedPrize: ItemId | undefined = (() => {
     if (typeof prize === 'string') {
@@ -1611,6 +1645,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     }
     return undefined
   })()
+  console.warn('+ gen res')
   return {
     match,
     species: species.map(x => x.toLegacyString()),
@@ -1763,11 +1798,9 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
   const leaderboard: BattleStadium.Leaderboard = {}
+  console.log(`Obtaining all the battles taking place after ${new Date(min).toISOString()}`)
 
   for (const tier of Object.keys(BATTLE_TIERS)) {
-    console.log(`Obtaining all the battles taking place after ` + 
-    `${new Date(min).toISOString()}`)
-
     const battleSnapshot = await db.collection('battleStadium')
       .where('timestamp', '>', new Date(min))
       .where('tier', '==', tier)
@@ -1833,9 +1866,9 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
 
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
-      tmPromises.push(dbx.runTransaction(async transaction => {
+      tmPromises.push(new Promise(async (res, rej) => {
         const ref = dbx.collection('users').doc(uid)
-        const userDoc = await transaction.get<Users.Doc>(ref)
+        const userDoc = await ref.get<Users.Doc>()
         const user = userDoc.data()
         const labels = [
           ITEMS[STADIUM_REWARDS.tm].label,
@@ -1848,11 +1881,12 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
           link: '',
           icon,
         })
-        transaction.update<Users.Doc>(ref, {
+        await ref.update<Users.Doc>({
           [`items.${STADIUM_REWARDS.tm}`]: FieldValue.increment(1),
           [`items.${STADIUM_REWARDS.tr}`]: FieldValue.increment(1),
           notifications: user.notifications,
         })
+        res(1)
       }))
     })
     // If one transaction fails, don't takedown the whole leaderboard
