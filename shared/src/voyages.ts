@@ -999,7 +999,8 @@ export const Voyages = {
     },
     bosses: [
       [P.Shiinotic, P.Hatterene, P.Grimmsnarl, P.Sawsbuck],
-      [P.Zacian, P.Zamazenta, Potw(P.Rapidash, {form: 'galarian'})],
+      // [P.Zacian, P.Zamazenta, Potw(P.Rapidash, {form: 'galarian'})], // TODO: These should be the boring ones
+      [Potw(P.Rapidash, {form: 'galarian'})],
     ],
     unlocked: {
       hints: [{
