@@ -1,7 +1,7 @@
 import { assert } from '@fleker/gents'
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
-import { CATCH_CHARM_SWSH, LegendaryQuest, requireItem, requirePotw, requireType, simpleRequirePotwArr } from "./legendary-quests"
+import { CATCH_CHARM_DPPT, CATCH_CHARM_SWSH, CATCH_CHARM_XY, LegendaryQuest, requireItem, requirePotw, requireType, simpleRequirePotwArr } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./items-list"
 import * as P from './type-pokemon'
@@ -107,6 +107,40 @@ function craftCurryRare(input: Partial<Record<ItemId, number>>, output: ItemId, 
         completed: (r) => r.itemsCrafted > 72,
         msg: 'Once you have crafted enough items, you will gain the experience to craft more.'
       },]
+    }
+  }
+}
+
+function craftPoffin(input: Partial<Record<ItemId, number>>, output: ItemId): Recipe {
+  return {
+    category: 'bait',
+    input,
+    output,
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+        msg: 'Professor Rowan will give you a recipe once he believes you are ready.'
+      }, {
+        completed: (r) => r.researchCompleted >= 120,
+        msg: 'Professor Rowan may provide you with a starting recipe.'
+      }]
+    }
+  }
+}
+
+function craftPokepuff(input: Partial<Record<ItemId, number>>, output: ItemId): Recipe {
+  return {
+    category: 'bait',
+    input,
+    output,
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_XY),
+        msg: 'Professor Sycamore will give you a recipe once he believes you are ready.'
+      }, {
+        completed: (r) => r.researchCompleted >= 180,
+        msg: 'Professor Sycamore may provide you with a starting recipe.'
+      }]
     }
   }
 }
@@ -771,6 +805,21 @@ export const Recipes = {
   c_sweetinstantnoodle: craftCurryRare({instantnoodles: 1, mago: 5}, 'currysweetinstantnoodle', 'Magical', 'Sweet Instant Noodles'),
   c_bitterburgersteak: craftCurryRare({precookedburger: 1, aguav: 5}, 'currybitterburgersteak', 'Strong', 'Bitter Burger-Steak'),
   c_gigantamax: craftCurryRare({gigantamix: 1, cheri: 1, chesto: 1, pecha: 1, rawst: 1, aspear: 1}, 'currygigantamax', 'Dragon', 'Gigantamax Curry'),
+  poffinspicy: craftPoffin({cheri: 3, spelon: 1}, 'poffinspicy'),
+  poffindry: craftPoffin({chesto: 3, micle: 1}, 'poffindry'),
+  poffinsweet: craftPoffin({pecha: 3, cutsap: 1}, 'poffinsweet'),
+  poffinbitter: craftPoffin({rawst: 3, jaboca: 1}, 'poffinbitter'),
+  poffinsour: craftPoffin({aspear: 3, rowap: 1}, 'poffinsour'),
+  // Cherry on top, cuteness, pink color
+  pokepuffsweet: craftPokepuff({cheri: 1, magost: 1, nanab: 2}, 'pokepuffsweet'),
+  // Charti on top, cleverness, green color
+  pokepuffmint: craftPokepuff({charti: 1, watmel: 1, wepear: 2}, 'pokepuffmint'),
+  // Sitrus on top, toughness, yellow color
+  pokepuffcitrus: craftPokepuff({pinap: 2, nomel: 1, sitrus: 1}, 'pokepuffcitrus'),
+  // Coolness, lansat on top, red/brown color
+  pokepuffmocha: craftPokepuff({lansat: 1, spelon: 1, razz: 2}, 'pokepuffmocha'),
+  // Petaya on top, dark/blue color
+  pokepuffspice: craftPokepuff({petaya: 1, bluk: 2, belue: 1}, 'pokepuffspice'),
 }
 
 export type RecipeId = keyof typeof Recipes

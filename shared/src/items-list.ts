@@ -1262,7 +1262,6 @@ const ITEMS_OTHER = {
     description: 'A scroll written in a foreign script about the path of the sea. A certain Pokémon will enjoy reading it.',
     buy: 0, sell: 25, functional: true,
   },
-  // TODO: Flip names
   poffinspicy: {
     label: 'Spicy Poffin',
     category: 'items',
@@ -4962,6 +4961,9 @@ export const BAZAAR = {
       return [{
         name: treasure as ItemId,
         rate: 15,
+      }, {
+        name: 'cakelurebase',
+        rate: 2,
       }, {
         name: 'leadenball',
         rate: 7,
