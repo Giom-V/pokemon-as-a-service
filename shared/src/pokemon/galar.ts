@@ -373,7 +373,7 @@ export const galarBuilder = {
     species: 'Yamask', type1: 'Ground', type2: 'Ghost',
     tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
     weight: 4.2,
-    eggBase: 'potw-052-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
+    eggBase: 'potw-562-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-867'],
     pokedex: `A clay slab with cursed engravings took possession of a Yamask. The slab is said to be absorbing the Yamask's dark power.`,
     hp: 38, attack: 55, defense: 85, spAttack: 30, spDefense: 65, speed: 30,
@@ -1177,7 +1177,7 @@ export const galarBuilder = {
   'potw-854': ensurePkmnBuilder({
     species: 'Sinistea', type1: 'Ghost', 
     tiers: ['GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
-    weight: 0.2, needForm: true, syncableForms: [...Array(9).fill('forgery'), 'authentic'],
+    weight: 0.2, needForm: true, syncableForms: [...Array(9).fill('phony'), 'antique'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-855'],
     pokedex: `This Pokémon is said to have been born when a lonely spirit possessed a cold, leftover cup of tea.`,
@@ -1193,7 +1193,7 @@ export const galarBuilder = {
   'potw-855': ensurePkmnBuilder({
     species: 'Polteageist', type1: 'Ghost', 
     tiers: ['Traditional', 'GigantaCup'/* , 'Crown Cup' */], shiny: 'FALSE',
-    weight: 0.4, needForm: true, syncableForms: [...Array(9).fill('forgery'), 'authentic'],
+    weight: 0.4, needForm: true, syncableForms: [...Array(9).fill('phony'), 'antique'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     pokedex: `This species lives in antique teapots. Most pots are forgeries, but on rare occasions, an authentic work is found.`,
     hp: 60, attack: 65, defense: 65, spAttack: 134, spDefense: 114, speed: 70,

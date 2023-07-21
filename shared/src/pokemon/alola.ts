@@ -169,6 +169,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Aurora Beam', 'Extrasensory', 'Confuse Ray'],
+      ['Aqua Tail', 'Tail Whip'],
     ],
   }),
   'potw-038-alolan': ensurePkmnBuilder({
@@ -192,7 +193,10 @@ export const alolaBuilder = {
       'Double Team', 
     ],
     novelMoves: [[],
-      ['Extrasensory', 'Nasty Plot']
+      ['Extrasensory', 'Nasty Plot'],
+      ['Aqua Tail', 'Howl'],
+      // ['Sheer Cold'],
+      // ['Blizzard', 'Hail'],
     ],
   }),
   'potw-050-alolan': ensurePkmnBuilder({
