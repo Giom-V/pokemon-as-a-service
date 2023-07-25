@@ -191,9 +191,9 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
     onActivation: () => {
       return new Log().add('A strong wind blows across the field.')
     },
-    onCasterMove: (caster, _, move) => {
+    onCasterMove: (caster, target, move) => {
       if (['Electric', 'Ice', 'Rock'].includes(move.type)) {
-        if ([caster.type1, caster.type2].includes('Flying')) {
+        if ([target.type1, target.type2].includes('Flying')) {
           move.power /= 2
           return new Log().add('A strong headwind weakens the attack.')
         }

@@ -23,11 +23,13 @@
         <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
         <sprite-pokemon class="n{{i}} battler" [animate]="true" badge="{{item.species}}" held="{{item.item || 'oran'}}" [dialog]="true">
         </sprite-pokemon>
+        <sprite-item [item]="item.item"></sprite-item>
       </div>
       <div *ngIf="!item.mine">
         <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
         <sprite-pokemon class="n{{i}} battler" [animate]="true" badge="{{item.species}}" held="{{item.item || 'oran'}}" [dialog]="true">
         </sprite-pokemon>
+        <sprite-item [item]="item.item"></sprite-item>
       </div>
     </div>
   </div>

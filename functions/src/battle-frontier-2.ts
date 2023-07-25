@@ -30,7 +30,7 @@ import { TargetSelection, MoveSelection as MoveSelectionFn, targetSelection, sta
 import { sendNotification } from './notifications'
 import { item } from '../../shared/src/sprites'
 import { typeMultiplier, TypeMultiplier } from '../../shared/src/battle/typeMultiplier'
-import {criticalHit, CriticalHit, invPrefix, applyReflect, applyLightScreen, switchOutPokemon, endOfGame, SortablePokemon, SpeedAlignedAction, bySpeed, byPriority} from '../../shared/src/battle/battle-controller'
+import {criticalHit, CriticalHit, invPrefix, applyReflect, applyLightScreen, switchOutPokemon, endOfGame, SortablePokemon, SpeedAlignedAction, bySpeed, byPriority, renderItemInert} from '../../shared/src/battle/battle-controller'
 import * as PI from '../../shared/src/type-pokemon-ids'
 
 interface AttackParams {
@@ -442,7 +442,7 @@ export function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Poke
     // Pokémon can only use attacks if in battle!
     return log
   }
-  const validTargets = targets.filter(target => target.currentHp > 0)
+  const validTargets = targets.filter(target => target.currentHp > 0 && getCondition(target, 'OnField'))
   if (validTargets.length === 0) {
     // console.log('No valid targets')
     return log
@@ -1169,30 +1169,6 @@ export function execute(
 // const db = salamander(admin.firestore())
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
-
-/**
- * Determines if a particular item is considered legal in this tier.
- * If true, this item is disabled for the match.
- *
- * @param rules Rules for this battle format
- * @param item The item ID being held
- * @returns Return true if item should not be used
- */
-export function renderItemInert(rules: Rules, item?: ItemId) {
-  if (!item) return false
-  const {category} = ITEMS[item]
-  if (category === 'megastone' && !rules.mega) {
-    return true
-  }
-  if (category === 'zcrystal' && !rules.zmoves) {
-    return true
-  }
-  if (['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(item) && !rules.dynamax) {
-    return true
-  }
-  // We can use this for Z-Crystals in the future.
-  return false
-}
 
 async function matchup(
   players: Badge[], heldItems: ItemId[],

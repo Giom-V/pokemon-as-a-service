@@ -1,3 +1,5 @@
+import { Rules } from "../battle-tiers"
+import { ItemId, ITEMS } from "../items-list"
 import { getCondition, removeCondition } from "./conditions"
 import { typeMatchup } from "./matchup"
 import { APPLY_TEMP_STATUS, APPLY_STATUS } from "./movepool"
@@ -200,4 +202,28 @@ function applyEntryHazards(field: Field, prefix: Prefix, pkmn: Pokemon, party: P
     log.push(switchOutPokemon(field, prefix, pkmn, party))
   }
   return log
+}
+
+/**
+ * Determines if a particular item is considered legal in this tier.
+ * If true, this item is disabled for the match.
+ *
+ * @param rules Rules for this battle format
+ * @param item The item ID being held
+ * @returns Return true if item should not be used
+ */
+export function renderItemInert(rules: Rules, item?: ItemId) {
+  if (!item) return false
+  const {category} = ITEMS[item]
+  if (category === 'megastone' && !rules.mega) {
+    return true
+  }
+  if (category === 'zcrystal' && !rules.zmoves) {
+    return true
+  }
+  if (['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(item) && !rules.dynamax) {
+    return true
+  }
+  // We can use this for Z-Crystals in the future.
+  return false
 }
