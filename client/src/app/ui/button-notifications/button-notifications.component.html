@@ -39,7 +39,9 @@
       </td>
       <td class="notification-close">
         <button mat-icon-button (click)="clear(item)" [disabled]="exec">
-          <mat-icon>close</mat-icon>
+          <mat-icon *ngIf="!exec">close</mat-icon>
+          <mat-spinner *ngIf="exec" [diameter]="12">
+          </mat-spinner>
         </button>
       </td>
     </tr>
