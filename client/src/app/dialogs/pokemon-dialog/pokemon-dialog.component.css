@@ -20,8 +20,9 @@ iron-list div {
   background-color: rgba(0, 0, 0, 0.5)
 }
 
-table {
+pokemon-picker {
   height: 280px;
+  display: block;
 }
 
 tr {
@@ -29,7 +30,7 @@ tr {
 }
 
 td#grid {
-  width: 320px;
+  width: 300px;
 }
 
 div#grid-inner {
@@ -39,12 +40,6 @@ div#grid-inner {
 td#details {
   width: 140px;
   word-break: break-word;
-}
-
-#details img.sprite {
-  margin-left: 38px;
-  margin-top: 4px;
-  image-rendering: pixelated;
 }
 
 img.icon {
@@ -84,17 +79,6 @@ dialog {
   display: block;
   height: 5em;
   padding-left: 2px;
-}
-
-#details {
-  border-radius: 12px;
-  border-bottom-right-radius: 0px;
-  border-top-right-radius: 0px;
-  padding-left: 4px;
-}
-
-#details stats-hexagon {
-  margin-left: 19px;
 }
 
 mat-icon {

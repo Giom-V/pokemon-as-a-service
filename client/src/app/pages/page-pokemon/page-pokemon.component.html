@@ -30,7 +30,7 @@
     Assign Tag
   </button>
   <br><br>
-  <pokemon-picker #picker id="pokemon" *ngIf="!viewMap" [multiple]="selectMultiple">
+  <pokemon-picker #picker id="pokemon" *ngIf="!viewMap" [multiple]="selectMultiple" [pageSize]="900">
   </pokemon-picker>
   <div id="pokemon-dedupe" *ngIf="viewMap">
     <table>

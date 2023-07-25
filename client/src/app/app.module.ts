@@ -98,6 +98,7 @@ import { PrideFlagComponent } from './ui/pride-flag/pride-flag.component'
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {MatMenuModule} from '@angular/material/menu';
 import { SpriteCraftingComponent } from './ui/sprite-crafting/sprite-crafting.component';
+import { InfoCardComponent } from './ui/info-card/info-card.component';
 
 @NgModule({
   declarations: [
@@ -173,6 +174,7 @@ import { SpriteCraftingComponent } from './ui/sprite-crafting/sprite-crafting.co
     PageChatbotComponent,
     PrideFlagComponent,
     SpriteCraftingComponent,
+    InfoCardComponent,
   ],
   imports: [
     BrowserModule,
