@@ -438,11 +438,12 @@ test('Critical Hits', t => {
     casters: [MAGIKARP],
     targets: [MAGIKARP],
     field: FIELD_BAY,
-    move: razorLeafScope,
+    move: razorLeafLuck,
     prefix: 'Your',
     targetPrefix: 'Opposing',
   })
   const superluckCrit = criticalHit(CUBONE, razorLeafLuck)
+  t.is(razorLeafLuck.criticalHit, 4, `Got ${razorLeafLuck.criticalHit}`)
   t.is(superluckCrit.chance, 1)
 
   const razorLeafLuckScope = {...Movepool['Razor Leaf']}
@@ -462,7 +463,7 @@ test('Critical Hits', t => {
     casters: [MAGIKARP],
     targets: [MAGIKARP],
     field: FIELD_BAY,
-    move: razorLeafScope,
+    move: razorLeafLuckScope,
     prefix: 'Your',
     targetPrefix: 'Opposing',
   })

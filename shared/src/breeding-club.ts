@@ -7,7 +7,8 @@ import { Potw } from './badge2'
 import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
-// Winner: Shieldon¹, Shieldon², Shieldon³, Shieldon⁴, Rhyhorn², Rhyhorn⁴, Rhyhorn³  (Send: Bastiodon³, Shieldon⁴, Shieldon², Shieldon¹, Rhyperior², Bastiodon², Bastiodon⁴, Shieldon³, Bastiodon¹, Rhyperior⁴)
+// eslint-disable-next-line no-irregular-whitespace
+// Winner: Shieldon¹, Shieldon², Shieldon³, Shieldon⁴, Rhyhorn², Rhyhorn⁴, Rhyhorn³ (Send: Bastiodon³, Shieldon⁴, Shieldon², Shieldon¹, Rhyperior², Bastiodon², Bastiodon⁴, Shieldon³, Bastiodon¹, Rhyperior⁴)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */

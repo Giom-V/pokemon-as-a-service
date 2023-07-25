@@ -2660,7 +2660,7 @@ export const bosses = [
     Potw(P.Magnezone, {var:2}),
     Potw(P.Raichu, {var:1}),
     Potw(P.Tauros, {var:2}),
-    Potw(P.Yanmega, {var:3}),
+    Potw(P.Yanmega, {var:1}),
     Potw(P.Braviary, {var:1}),
     Potw(P.Pelipper, {var:4}),
     Potw(P.Marshadow, {var:1}),
