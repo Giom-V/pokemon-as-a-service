@@ -280,10 +280,10 @@ sprite-pokemon.completed-boss {
     transform: rotate(0deg) scale(1);
   }
   75% {
-    transform: rotate(10deg) translateY(-20px);
+    transform: rotate(3deg) translateY(-20px);
   }
   85% {
-    transform: rotate(0deg) translateY(30px);
+    transform: rotate(-3deg) translateY(30px);
   }
   87% {
     transform: rotate(0deg) translateY(0px);
@@ -296,12 +296,6 @@ sprite-pokemon.completed-boss {
   }
   93% {
     transform: rotate(0deg) translateY(-30px);
-  }
-  95% {
-    transform: rotate(-5deg) translateY(0px);
-  }
-  97% {
-    transform: rotate(-5deg) translateY(-30px);
   }
   100% {
     filter: contrast(1);
