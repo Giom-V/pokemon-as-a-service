@@ -941,7 +941,9 @@ export const Inventory: Inventory = {
             return new Log()
       }
       if (!caster.status) {
-        return APPLY_STATUS(caster, 'Poison', `${caster.species} poisoned themselves!`)
+        const log = APPLY_STATUS(caster, 'Poison', `${caster.species} poisoned themselves!`)
+        log.push(APPLY_TEMP_STATUS(caster, ConditionMap.PoisonBad, `${caster.species} was badly poisoned`))
+        return log
       }
       return new Log()
     },
