@@ -242,6 +242,7 @@ async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<
       location: userLocation,
       hours,
       gyroZ: data.gyroZ,
+      spin: data.spin,
     }
 
     try {
