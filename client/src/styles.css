@@ -95,6 +95,19 @@ body.dark .mdc-tab__text-label {
   color: var(--app-text-color) !important;
 }
 
+body.dark .mat-mdc-paginator-icon {
+  fill: var(--app-text-color) !important;
+}
+
+body.dark button[mat-icon-button]:hover .mat-mdc-paginator-icon {
+  background-color: var(--white-high-opacity);
+}
+
+body.dark button[mat-icon-button][disabled] .mat-mdc-paginator-icon {
+  /* fill: blue !important; */
+  opacity: 0.5;
+}
+
 /** Only for SVG icons **/
 .leaflet-marker-icon.icon {
   background-color: var(--hexagon-bg-color);
@@ -533,6 +546,15 @@ mat-slide-toggle {
     margin:2px;
     margin-bottom: 16px;
   }
+}
+
+.mat-mdc-paginator-range-label {
+  margin: 0px !important;
+  font-size: 8pt;
+}
+
+dialog .mat-mdc-paginator-range-label {
+  width: 86px;
 }
 
 /* Copy & Paste mat-chip styles. They do not seem to load in localhost. */

@@ -14,13 +14,15 @@
   <mat-spinner *ngIf="!processedRecipes"></mat-spinner>
   <ul>
     <button mat-button *ngFor="let recipe of availableRecipes.crafting" (click)="openCraftingDialog(recipe.output)">
-      <sprite-item item="{{recipe.output}}"></sprite-item>
+      <sprite-item item="{{recipe.output}}" [class.unavailable]="!recipe.hasItems"></sprite-item>
       {{recipe.label}}
     </button>
   </ul>
   <small>By playing the game, you'll unlock more recipes.</small>
   <ul>
-    <button mat-button *ngFor="let recipe of unavailableRecipes.crafting" (click)="reportError(recipe.output)">
+    <button mat-button *ngFor="let recipe of unavailableRecipes.crafting"
+        (click)="reportError(recipe.output)"
+        matTooltip="{{recipe.reason}}" matTooltipHideDelay="100">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
       {{recipe.label}}
     </button>
@@ -34,13 +36,15 @@
   <strong>Available TMs</strong>
   <ul>
     <button mat-button *ngFor="let recipe of availableRecipes.tmmachine" (click)="openCraftingDialog(recipe.output)">
-      <sprite-item item="{{recipe.output}}"></sprite-item>
+      <sprite-item item="{{recipe.output}}" [class.unavailable]="!recipe.hasItems"></sprite-item>
       {{recipe.label}}
     </button>
   </ul>
   <strong>Unavailable TMs</strong>
   <ul>
-    <button mat-button *ngFor="let recipe of unavailableRecipes.tmmachine" (click)="reportError(recipe.output)">
+    <button mat-button *ngFor="let recipe of unavailableRecipes.tmmachine"
+        (click)="reportError(recipe.output)"
+        matTooltip="{{recipe.reason}}" matTooltipHideDelay="100">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
       {{recipe.label}}
     </button>
@@ -55,13 +59,15 @@
   <strong>Available Recipes (But Literally)</strong>
   <ul>
     <button mat-button *ngFor="let recipe of availableRecipes.bait" (click)="openCraftingDialog(recipe.output)">
-      <sprite-item item="{{recipe.output}}"></sprite-item>
+      <sprite-item item="{{recipe.output}}" [class.unavailable]="!recipe.hasItems"></sprite-item>
       {{recipe.label}}
     </button>
   </ul>
   <strong>Unavailable Recipes</strong>
   <ul>
-    <button mat-button *ngFor="let recipe of unavailableRecipes.bait" (click)="reportError(recipe.output)">
+    <button mat-button *ngFor="let recipe of unavailableRecipes.bait"
+        (click)="reportError(recipe.output)"
+        matTooltip="{{recipe.reason}}" matTooltipHideDelay="100">
       <sprite-item item="{{recipe.output}}" class="unavailable"></sprite-item>
       {{recipe.label}}
     </button>
@@ -70,6 +76,10 @@
 
 <dialog #crafting>
   <h1 class="centered">Crafting {{label(selected?.output)}}</h1>
+  <small>
+    {{selected?.description}}
+  </small>
+  <br><br>
   <span>You will need:</span>
   <table class="full">
     <tr *ngFor="let inp of selected?.input | keyvalue">
@@ -106,7 +116,7 @@
 <dialog #animation>
   <sprite-crafting #animationcraft></sprite-crafting>
   <br>
-  <mat-progress-spinner width="24"></mat-progress-spinner>
+  <mat-spinner [diameter]="24"></mat-spinner>
 </dialog>
 
 <dialog #error>

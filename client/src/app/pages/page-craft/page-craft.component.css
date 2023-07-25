@@ -6,8 +6,12 @@ dialog li sprite-item {
   vertical-align: bottom; 
 }
 
+button:has(sprite-item.unavailable) {
+  text-decoration: line-through;
+}
+
 sprite-item.unavailable {
-  filter: grayscale(1);
+  filter: contrast(0);
   opacity: 0.5;
 }
 

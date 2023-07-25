@@ -3645,7 +3645,7 @@ function GalarIngredient(label: string, suffix: string): Item {
 function GalarCurry(label: string, prefix: string, type: Type | string, longevity = false): Bait {
   return {
     label, category: 'bait',
-    description: `${prefix} When you place it out in the wild, a ${type} Pokémon may eat it.`,
+    description: `${prefix} When you place it out in the wild, ${type}-type Pokémon may eat it.`,
     buy: 0, sell: longevity ? 20 : 16,
     consumption: longevity ? 3 : 2,
   }

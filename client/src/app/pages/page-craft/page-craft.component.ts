@@ -12,7 +12,11 @@ import { EngagementService } from 'src/app/engagement.service';
 import { SpriteCraftingComponent } from 'src/app/ui/sprite-crafting/sprite-crafting.component';
 
 interface RecipeUI extends Recipe {
+  key: string
   label: string
+  description: string
+  reason: string | boolean
+  hasItems: boolean
 }
 
 @Component({
@@ -35,7 +39,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
     crafting: [], tmmachine: [], bait: [],
   }
   selectedKey?: RecipeId
-  selected?: Recipe
+  selected?: RecipeUI
   reasons: Partial<Record<ItemId, string>> = {}
   errorMsg: string = ''
   craftCount: number = 1
@@ -93,12 +97,28 @@ export class PageCraftComponent implements OnInit, OnDestroy {
       this.availableRecipes = {crafting: [], tmmachine: [], bait: []}
       this.unavailableRecipes = {crafting: [], tmmachine: [], bait: []}
       Object.entries(Recipes).forEach(([key, value]) => {
-        (value as RecipeUI).label = ITEMS[value.output].label
+        const hasItems = (() => {
+          const inputs = Object.entries(value.input)
+          for (const i of inputs) {
+            if (this.user.items[i[0]] === undefined || this.user.items[i[0]] < i[1]) {
+              return false
+            }
+          }
+          return true
+        })()
         const available = this.isAvailable(value, args)
+        const uiValue: RecipeUI = {
+          ...value,
+          key,
+          label: ITEMS[value.output].label,
+          description: ITEMS[value.output].description,
+          reason: available,
+          hasItems,
+        }
         if (available === true) {
-          this.availableRecipes[value.category].push(value as RecipeUI)
+          this.availableRecipes[value.category].push(uiValue)
         } else {
-          this.unavailableRecipes[value.category].push(value as RecipeUI)
+          this.unavailableRecipes[value.category].push(uiValue)
           this.reasons[value.output] = available // Returns unlock msg 
         }
       })
@@ -111,10 +131,17 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   }
 
   openCraftingDialog(item: ItemId) {
-    const recipe = Object.entries(Recipes).find(([key, value]) => value.output === item)
-    this.selectedKey = recipe[0] as RecipeId
-    this.selected = recipe[1]
-    this.crafting.nativeElement.showModal()
+    for (const [category, recipes] of Object.entries(this.availableRecipes)) {
+      for (const recipe of recipes) {
+        if (recipe.output === item) {
+          this.selectedKey = recipe.key as RecipeId
+          this.selected = recipe
+          this.crafting.nativeElement.showModal()
+          return
+        }
+      }
+    }
+    this.snackbar.open(`Cannot find recipe for ${item}`, '', { duration: 5000 })
   }
   
   reportError(item: ItemId) {
@@ -137,10 +164,10 @@ export class PageCraftComponent implements OnInit, OnDestroy {
           }]
         })
         this.animationCrafting.finishCrafting()
-        this.firebase.refreshUser()
         setTimeout(() => {
-          this.snackbar.open(`You have crafted ${this.craftCount} ${this.selected.output}`, '', { duration: 5000 })
+          this.snackbar.open(`You have crafted ${this.craftCount} ${this.selected.label}`, '', { duration: 5000 })
           this.close()
+          this.firebase.refreshUser()
         }, 1000)
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
