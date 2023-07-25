@@ -71,6 +71,14 @@ export class AchievementsService {
         this.toast.nativeElement.title = body // Show all
         this.toast.nativeElement.classList.add('show')
         clearTimeout(this.timer) // Cancel previous hides
+        this.toast.nativeElement.addEventListener('mouseover', () => {
+          clearTimeout(this.timer)
+        })
+        this.toast.nativeElement.addEventListener('mouseout', () => {
+          this.timer = setTimeout(() => {
+            this.toast.nativeElement.classList.remove('show')
+          }, 3000)
+        })
         this.timer = setTimeout(() => {
           this.toast.nativeElement.classList.remove('show')
         }, 9000)

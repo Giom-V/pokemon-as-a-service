@@ -35,6 +35,17 @@ import { LocationService } from '../service/location.service';
 import { MoveTypeMap, SupportMoves } from '../../../../shared/src/type-move-meta';
 import randomItem from '../../../../shared/src/random-item';
 import { FeedbackService } from '../service/feedback-service.service';
+import * as BNatures from '../../../../shared/src/battle/natures'
+import * as BMovepool from '../../../../shared/src/battle/movepool'
+import * as BController from '../../../../shared/src/battle/battle-controller'
+import * as BConditions from '../../../../shared/src/battle/conditions'
+import * as BInventory from '../../../../shared/src/battle/inventory'
+import * as BMatchup from '../../../../shared/src/battle/matchup'
+import * as BStatus from '../../../../shared/src/battle/status'
+import * as BTerrain from '../../../../shared/src/battle/terrain'
+import * as BType from '../../../../shared/src/battle/typeMultiplier'
+import * as BWeather from '../../../../shared/src/battle/weather'
+import * as BTypes from '../../../../shared/src/battle/types'
 
 interface Gate {
   kanto: boolean
@@ -137,6 +148,19 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       standardBosses: standardBosses,
       forecastBoss: forecastBoss,
       timeBoss: timeBoss,
+    }
+    window['battle'] = {
+      natures: BNatures,
+      movepool: BMovepool,
+      controller: BController,
+      conditions: BConditions,
+      inventory: BInventory,
+      matchup: BMatchup,
+      status: BStatus,
+      terrain: BType,
+      typeMultiplier: BType,
+      weather: BWeather,
+      types: BTypes,
     }
     this.firebase.init()
     this.firebaseListener = this.firebase.subscribeUser(async user => {

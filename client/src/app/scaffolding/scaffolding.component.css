@@ -142,7 +142,7 @@ nav > a {
 }
 
 .achievement-toast {
-  position: absolute;
+  position: fixed;
   top: -50px;
   left: 16px;
   background: var(--card-background-color);
@@ -157,12 +157,18 @@ nav > a {
   z-index: 3;
 }
 
+@media (min-width: 800px) {
+  .achievement-toast {
+    left: 270px;
+  }
+}
+
 .achievement-toast.show {
   top: 10px;
 }
 
 .achievement-event {
-  position: absolute;
+  position: fixed;
   top: 60px;
   right: 16px;
   padding-left: 16px;
