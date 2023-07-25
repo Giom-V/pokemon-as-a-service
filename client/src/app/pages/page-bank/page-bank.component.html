@@ -12,7 +12,7 @@
   </span>
 </collapsible-card>
 
-<collapsible-card [collapsed]="true">
+<collapsible-card>
   <span title>Deposit via Picker</span>
   <p>
     A UI-friendly option
@@ -44,8 +44,14 @@
     <mat-icon>list</mat-icon>
     List Pokémon in bank
   </button>
-  <br>
-  <strong>Withdraw and Deposit</strong>
+</collapsible-card>
+
+<collapsible-card [collapsed]="true">
+  <span title>Manual Withdraw and Deposit</span>
+  <p>
+    You can now use pickers to deposit and withdraw Pokémon directly. Doing so
+    manually will remain possible, but is discouraged.
+  </p>
   <p style="display:none">
     Please wait ~30s after each operation just to ensure data consistency.
     This problem is undergoing investigation.

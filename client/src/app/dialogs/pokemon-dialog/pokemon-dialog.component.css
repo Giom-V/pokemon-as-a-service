@@ -21,8 +21,11 @@ iron-list div {
 }
 
 pokemon-picker {
-  height: 280px;
   display: block;
+}
+
+pokemon-picker, info-card {
+  height: 400px;
 }
 
 tr {
@@ -62,10 +65,6 @@ input {
   color: var(--app-text-color);
 }
 
-.long {
-  width: calc(100% - 200px);
-}
-
 dialog {
   min-height: 513px;
   padding-right: 0px;
@@ -83,4 +82,10 @@ dialog {
 
 mat-icon {
   overflow: visible;
+}
+
+@media (min-width: 800px) {
+  td#details {
+    width: 200px;
+  }
 }

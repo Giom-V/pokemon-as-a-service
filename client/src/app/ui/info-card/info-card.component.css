@@ -20,3 +20,9 @@ img.icon {
   height: 18px;
   vertical-align: middle;
 }
+
+#moveset {
+  display: block;
+  padding-top: 8px;
+  height: 5em;
+}

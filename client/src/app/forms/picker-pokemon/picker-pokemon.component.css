@@ -4,5 +4,18 @@
 }
 
 .long {
-  width: calc(100% - 200px);
+  width: calc(100% - 150px);
+}
+
+small#moveset {
+  white-space: pre-line;
+}
+
+input {
+  background: var(--input-bg);
+  color: var(--app-text-color);
+}
+
+#grid-inner {
+  height: 240px;
 }

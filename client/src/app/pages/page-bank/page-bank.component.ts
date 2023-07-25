@@ -56,8 +56,28 @@ export class PageBankComponent implements OnInit {
     window.requestAnimationFrame(async () => {
       const res = await this.firebase.exec('bank_list', {box: this.boxNumber})
       const {pokemon, notices} = res.data
-      this.notices = notices
-      this.pokemon = ObjectEntries(pokemon) as [PokemonId, number][]
+      this.pokemonPicker.picker.customEntries = pokemon
+      this.close()
+      this.pokemonPicker.picker.reload()
+      this.pokemonPicker.open()
+      const sub = this.pokemonPicker.events.subscribe(event => {
+        if (event === 'CLOSE') {
+          if (this.pokemonPicker._selection.length) {
+            const operations = this.pokemonPicker._selection.map(s => ([s.species, 1])) as unknown as F.Bank.BankOperation
+            console.debug('Withdraw', this.pokemonPicker._selection.length, operations)
+            window.requestAnimationFrame(async () => {
+              this.dialog!.nativeElement.showModal()
+              const res = await this.firebase.exec('bank_withdraw', { operations, box: this.boxNumber })
+              const {notices} = res.data
+              this.notices = notices
+              this.pokemon = []
+              this.exec.withdraw = false
+              this.pokemonPicker.reset()
+            })
+          }
+          sub.unsubscribe()
+        }
+      })
       this.exec.list = false
     })
   }
@@ -93,6 +113,8 @@ export class PageBankComponent implements OnInit {
   }
 
   selectPkmn() {
+    this.pokemonPicker.picker.customEntries = undefined
+    this.pokemonPicker.picker.reload()
     this.pokemonPicker.open()
   }
 
@@ -121,6 +143,8 @@ export class PageBankComponent implements OnInit {
       this.notices = notices
       this.pokemon = []
       this.exec.deposit = false
+      this.pokemonPicker.reset()
+      this.firebase.refreshUser()
     })
   }
 }

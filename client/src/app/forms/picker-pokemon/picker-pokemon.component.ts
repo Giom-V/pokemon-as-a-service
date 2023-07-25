@@ -13,6 +13,7 @@ import { MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { ManagerService } from 'src/app/dialogs/manager.service';
 import { HoverSelection } from 'src/app/ui/info-card/info-card.component';
+import { Users } from '../../../../../shared/src/server-types';
 
 export interface SelectionInternal {
   species: PokemonId
@@ -31,6 +32,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   @Input('filterdefault') filterDefault = ''
   @Input('filtercel') filterCel = ''
   @Input('pageSize') pageSize = 30
+  @Input('entries') customEntries: Partial<Record<PokemonId, number>> = {}
   @ViewChild('cel') celDialog: CelDialogComponent
   @ViewChild('paginator') paginator?: MatPaginator
   @Output('peek') peek: EventEmitter<HoverSelection|undefined> = new EventEmitter()
@@ -51,6 +53,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   _count: number = 0
   _selection: SelectionInternal[] = []
   celPct = 0
+  user?: Users.Doc
   exec = {
     runCel: false,
   }
@@ -114,11 +117,11 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
           this.runCel() // FIXME
         }
         this.flagPickerPro = user.settings.flagPickerPro === true
-        this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
-        this.usePredicate(() => true)
         if (localStorage.getItem('pokemon-picker.component.duplicate')) {
           this.duplicate = localStorage.getItem('pokemon-picker.component.duplicate') === 'true'
         }
+        this.user = user
+        this.reload()
       } else {
         this.entries = []
       }
@@ -127,6 +130,18 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.firebaseListener?.unsubscribe()
+  }
+
+  reload() {
+    if (!this.customEntries) {
+      this.entries = PokemonEntries(this.user.pokemon!) as [PokemonId, number][]
+    } else {
+      this.entries = PokemonEntries(this.customEntries) as [PokemonId, number][]
+    }
+    this.usePredicate(() => true)
+    if (this.useCel) {
+      this.runCel() // FIXME
+    }
   }
 
   hover(id: string) {
