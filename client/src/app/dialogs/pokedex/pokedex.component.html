@@ -122,10 +122,10 @@
         <button mat-button *ngIf="actionMenu.open && canTag" (click)="openTagModal()" [disabled]="actionMenu.exec">
           Tag
         </button>
-        <button mat-button *ngIf="actionMenu.open && badge?.personality?.variant > 0" (click)="actionTutor()" [disabled]="actionMenu.exec">
+        <button mat-button *ngIf="actionMenu.open && badge?.personality?.variant > 0" (click)="actionDelete()" [disabled]="actionMenu.exec">
           Move Deleter
         </button>
-        <button mat-button *ngIf="actionMenu.open && badge?.personality?.variant === undefined" (click)="actionDelete()" [disabled]="actionMenu.exec">
+        <button mat-button *ngIf="actionMenu.open && badge?.personality?.variant === undefined" (click)="actionTutor()" [disabled]="actionMenu.exec">
           Move Tutor
         </button>
         <button mat-button *ngFor="let item of actionMenu.useItem" (click)="actionUseItem(item.item)" [disabled]="actionMenu.exec">
