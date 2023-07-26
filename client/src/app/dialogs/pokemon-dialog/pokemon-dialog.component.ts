@@ -32,7 +32,6 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   duplicate = false
   _selection: SelectionInternal[] = []
   celPct = 0
-  readonly selection: Subject<PokemonId[]> = new Subject()
   readonly events: Subject<Event> = new Subject()
   hoverSelect: HoverSelection;
   exec = {
@@ -42,6 +41,11 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
 
   get selectedLabel() {
     return this._selection.map(x => new Badge(x.species).toLabel())
+  }
+
+  get selection() {
+    if (this.picker) return this.picker.selection
+    return undefined
   }
 
   constructor(

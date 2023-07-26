@@ -32,7 +32,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   @Input('filterdefault') filterDefault = ''
   @Input('filtercel') filterCel = ''
   @Input('pageSize') pageSize = 30
-  @Input('entries') customEntries: Partial<Record<PokemonId, number>> = {}
+  @Input('entries') customEntries?: Partial<Record<PokemonId, number>> = undefined
   @ViewChild('cel') celDialog: CelDialogComponent
   @ViewChild('paginator') paginator?: MatPaginator
   @Output('peek') peek: EventEmitter<HoverSelection|undefined> = new EventEmitter()

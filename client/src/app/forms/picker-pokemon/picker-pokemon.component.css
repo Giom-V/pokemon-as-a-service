@@ -17,5 +17,6 @@ input {
 }
 
 #grid-inner {
-  height: 240px;
+  /* Useful but problem on main page */
+  /* height: 240px; */
 }
