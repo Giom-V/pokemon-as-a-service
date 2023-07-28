@@ -157,7 +157,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       inventory: BInventory,
       matchup: BMatchup,
       status: BStatus,
-      terrain: BType,
+      terrain: BTerrain,
       typeMultiplier: BType,
       weather: BWeather,
       types: BTypes,
