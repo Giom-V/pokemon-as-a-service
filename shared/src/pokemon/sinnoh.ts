@@ -2720,7 +2720,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Psyshock', 'Water Pulse', 'Shadow Ball', 'Nasty Plot'],
-      ['Future Sight', 'Giga Drain', 'Drain Punch', 'Psychic Terrain']
+      ['Future Sight', 'Giga Drain', 'Drain Punch', 'Psychic Terrain'],
+      ['Zen Headbutt', 'Ice Punch', 'U-turn', 'Yawn'],
     ]
   }),
   'potw-481': ensurePkmnBuilder({
@@ -2745,6 +2746,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Psyshock', 'Energy Ball', 'Charge Beam', 'Nasty Plot'],
       ['Future Sight', 'Ice Punch', 'Thunder Punch', 'Psychic Terrain'],
+      ['Zen Headbutt', 'Fire Punch', 'U-turn', 'Lucky Chant'],
     ],
   }),
   'potw-482': ensurePkmnBuilder({
@@ -2770,6 +2772,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Psyshock', 'Flamethrower', 'Signal Beam', 'Nasty Plot'],
       ['Future Sight', 'Explosion', 'Assurance', 'Psychic Terrain'],
+      ['Zen Headbutt', 'Thunder Punch', 'U-turn', 'Stealth Rock']
     ],
   }),
   'potw-483': ensurePkmnBuilder({
@@ -2795,6 +2798,7 @@ export const sinnohBuilder = {
     novelMoves: [['Iron Tail', 'Megahorn', 'Earthquake'],
       ['Ice Beam', 'Magnet Rise'],
       ['Power Gem', 'Flash'],
+      ['Earth Power', 'Trick Room'],
     ]
   }),
   'potw-484': ensurePkmnBuilder({
@@ -2821,6 +2825,7 @@ export const sinnohBuilder = {
     novelMoves: [['Dragon Pulse', 'Surf', 'Aura Sphere', 'Earth Power'],
       ['Power Gem', 'Aqua Ring'],
       ['Hydro Pump', 'Ice Beam', 'Gravity'],
+      ['Earth Power', 'Rain Dance'],
     ]
   }),
   'potw-485': ensurePkmnBuilder({
@@ -2844,7 +2849,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Stone Edge', 'Metal Sound'],
       ['Dark Pulse', 'Will-O-Wisp'],
-      // ['Heat Wave', 'Earth Power', 'Double Team'],
+      ['Heat Wave', 'Earth Power', 'Double Team'],
       // ['Lava Plume', 'Earthquake', 'Charm'],
     ],
   }),
@@ -2895,6 +2900,7 @@ export const sinnohBuilder = {
     novelMoves: [['Dragon Claw'],
       ['Aura Sphere', 'Safeguard'],
       ['Hex', 'Draco Meteor', 'Charge Beam', 'Thunder Wave'],
+      ['Outrage', 'Earth Power', 'Gravity']
     ]
   }),
   'potw-487-altered': ensurePkmnBuilder({
@@ -2920,6 +2926,7 @@ export const sinnohBuilder = {
     novelMoves: [['Dragon Claw'],
       ['Aura Sphere', 'Safeguard'],
       ['Hex', 'Draco Meteor', 'Charge Beam', 'Thunder Wave'],
+      ['Outrage', 'Earth Power', 'Gravity'],
     ]
   }),
   'potw-487-origin': ensurePkmnBuilder({
@@ -2945,6 +2952,7 @@ export const sinnohBuilder = {
     novelMoves: [['Outrage', 'Aura Sphere', 'Thunder Wave'],
       ['Aura Sphere', 'Calm Mind'],
       ['Hex', 'Draco Meteor', 'Charge Beam', 'Thunder Wave'],
+      ['Outrage', 'Earth Power', 'Pain Split']
     ]
   }),
   'potw-488': ensurePkmnBuilder({
@@ -2966,7 +2974,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Aurora Beam', 'Moonblast', 'Moonlight'],
-      ['Psycho Cut', 'Grass Knot', 'Trick Room', 'Magic Room']
+      ['Psycho Cut', 'Grass Knot', 'Trick Room', 'Magic Room'],
+      ['Zen Headbutt', 'Signal Beam', 'Lunar Blessing'],
     ],
   }),
   'potw-489': ensurePkmnBuilder({
@@ -2988,7 +2997,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Whirlpool', 'Ice Beam', 'Mud-Slap', 'Aqua Ring'],
-      ['Ancient Power', 'Grass Knot', 'Rain Dance']
+      ['Ancient Power', 'Grass Knot', 'Rain Dance'],
+      ['Liquidation', 'Zen Headbutt', 'Signal Beam', 'Take Heart'],
     ],
   }),
   'potw-490': ensurePkmnBuilder({
@@ -3034,6 +3044,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Sludge Bomb', 'Psychic'],
+      ['Night Shade', 'Focus Blast'],
+      ['Throat Chop', 'Dream Eater'],
     ],
   }),
   'potw-492': ensurePkmnBuilder({

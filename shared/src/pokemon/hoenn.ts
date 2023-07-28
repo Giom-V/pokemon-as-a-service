@@ -3538,6 +3538,7 @@ export const hoennBuilder = {
     novelMoves: [['Dig', 'Thunder Punch', 'Ice Punch'],
       ['Ice Punch', 'Thunder Punch', 'Sandstorm'],
       ['Heavy Slam', 'Drain Punch', 'Thunder Wave'],
+      ['Iron Head', 'Seismic Toss', 'Stealth Rock'],
     ],
   }),
   'potw-378': ensurePkmnBuilder({
@@ -3561,6 +3562,7 @@ export const hoennBuilder = {
     novelMoves: [['Ancient Power', 'Mud-Slap', 'Thunderbolt'],
       ['Earthquake', 'Hail'],
       ['Frost Breath', 'Charge Beam', 'Focus Blast', 'Aurora Veil'],
+      ['Signal Beam', 'Hyper Beam', 'Amnesia'],
     ],
   }),
   'potw-379': ensurePkmnBuilder({
@@ -3583,7 +3585,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [['Thunder Punch', 'Rock Tomb', 'Counter'],
       ['Zap Cannon', 'Earthquake', 'Sandstorm'],
-      ['Stomping Tantrum', 'Hammer Arm', 'Magnet Rise']
+      ['Stomping Tantrum', 'Hammer Arm', 'Magnet Rise'],
+      ['Ice Punch', 'Body Press', 'Iron Defense']
     ],
   }),
   'potw-380': ensurePkmnBuilder({
