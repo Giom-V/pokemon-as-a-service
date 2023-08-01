@@ -3877,7 +3877,6 @@ export const Movepool: Movepool = {
     flavor: 'The user takes a turn to focus. If they can stay focused, this attack does a lot of damage.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
-      console.log('Focus', caster.conditions)
       const cantFocus = getCondition(caster, 'AlreadyHit')
       const log = new Log()
       if (cantFocus) {

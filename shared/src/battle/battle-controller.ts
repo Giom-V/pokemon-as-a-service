@@ -2,11 +2,91 @@ import { Rules } from "../battle-tiers"
 import { ItemId, ITEMS } from "../items-list"
 import { getCondition, removeCondition } from "./conditions"
 import { typeMatchup } from "./matchup"
-import { APPLY_TEMP_STATUS, APPLY_STATUS } from "./movepool"
+import { APPLY_TEMP_STATUS, APPLY_STATUS, Movepool } from "./movepool"
 import { ConditionMap } from "./status"
 import { Field, Log, Move, Pokemon, Prefix, logDamage, statBuff } from "./types"
+import { moveSelection, TargetSelection, MoveSelection } from "./natures"
 
-type BattlePosition = 'PRIMARY' | 'SECONDARY'
+export interface BattleOptions {
+  opponentMoves?: (self: Pokemon) => number
+  startMsg?: string
+  lossMsg?: string
+  victoryMsg?: string
+  targetingLogic?: TargetSelection
+  moveLogic?: MoveSelection
+  pctLogs: Array<Array<number | string>>
+}
+
+export class CasterTurnMove extends Log {
+  move: Move
+  target: Pokemon
+}
+export type BattlePosition = 'PRIMARY' | 'SECONDARY'
+export function getCasterTurnMove(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: Prefix, turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
+    CasterTurnMove {
+  const log = new CasterTurnMove()
+  log.move = Movepool.Noop
+  log.target = targets[0]
+  if (caster.currentHp <= 0) {
+    // Fainted Pokémon cannot attack!
+    return log
+  }
+  if (!getCondition(caster, 'OnField')) {
+    // Pokémon can only use attacks if in battle!
+    return log
+  }
+  const validTargets = targets.filter(target => target.currentHp > 0 && getCondition(target, 'OnField'))
+  if (validTargets.length === 0) {
+    // console.log('No valid targets')
+    return log
+  }
+
+  const target = (() => {
+    if (options && options.targetingLogic) {
+      const dynamicTarget = options.targetingLogic(caster, turnCount, validTargets)
+      if (dynamicTarget === undefined) {
+        // This should not happen.
+        console.warn(`Dynamic target for boss ${caster.species} undefined`)
+        return validTargets[0]
+      }
+      return dynamicTarget
+    }
+    if (caster.targetingLogic) {
+      const dynamicTarget = caster.targetingLogic(caster, turnCount, validTargets)
+      if (dynamicTarget === undefined) {
+        // This should not happen.
+        console.warn(`Dynamic target for caster ${caster.species} undefined`)
+        return validTargets[0]
+      }
+      return dynamicTarget
+    }
+    return validTargets[0]
+  })()
+
+  const move: Move = (() => {
+    // Custom move logic for opponents
+    if (options?.moveLogic && prefix === 'Opposing') {
+      const logicalMove = options.moveLogic(caster, target, field, turnCount, inTurnCount)
+      if (logicalMove) {
+        // Otherwise use the default move logic
+        return logicalMove
+      }
+    }
+    if (caster.moveLogic) {
+      const logicalMove = caster.moveLogic(caster, target, field, turnCount, inTurnCount)
+      if (logicalMove) {
+        // Otherwise use the default move logic
+        return logicalMove
+      }
+    }
+    const defaultMove = moveSelection.Neutral(caster, target, field, turnCount, inTurnCount)
+    return defaultMove || Movepool.noop
+  })()
+
+  log.move = move
+  log.target = target
+  return log
+}
 
 export interface SpeedAlignedAction {
   caster: SortablePokemon
