@@ -955,41 +955,41 @@ const ITEMS_OTHER = {
     buy: 0, sell: 10,
     functional: true,
   },
-  bluepokeblock: {
+  bluepokeblock: assert<Bait>({
     label: 'Blue PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances beauty.',
     buy: 0, sell: 5,
-    functional: true,
-  },
-  greenpokeblock: {
+    functional: true, consumption: 1,
+  }),
+  greenpokeblock: assert<Bait>({
     label: 'Green PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances cleverness.',
     buy: 0, sell: 5,
-    functional: true,
-  },
-  pinkpokeblock: {
+    functional: true, consumption: 1,
+  }),
+  pinkpokeblock: assert<Bait>({
     label: 'Pink PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances cuteness.',
     buy: 0, sell: 5,
-    functional: true,
-  },
-  redpokeblock: {
+    functional: true, consumption: 1,
+  }),
+  redpokeblock: assert<Bait>({
     label: 'Red PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances coolness.',
     buy: 0, sell: 5,
-    functional: true,
-  },
-  yellowpokeblock: {
+    functional: true, consumption: 1,
+  }),
+  yellowpokeblock: assert<Bait>({
     label: 'Yellow PokéBlock',
     category: 'items',
     description: 'A fruit snack that enhances toughness.',
     buy: 0, sell: 5,
-    functional: true,
-  },
+    functional: true, consumption: 1,
+  }),
   carbos: {
     label: 'Carbos',
     category: 'items',
@@ -1261,36 +1261,6 @@ const ITEMS_OTHER = {
     label: 'Scroll of Waters', category: 'items',
     description: 'A scroll written in a foreign script about the path of the sea. A certain Pokémon will enjoy reading it.',
     buy: 0, sell: 25, functional: true,
-  },
-  poffinspicy: {
-    label: 'Spicy Poffin',
-    category: 'items',
-    description: 'A poffin blended with spices that give it a red coloration.',
-    buy: 0, sell: 5,
-  },
-  poffindry: {
-    label: 'Dry Poffin',
-    category: 'items',
-    description: 'A poffin blended with blue herbs that appear to suck the water out of your mouth.',
-    buy: 0, sell: 5,
-  },
-  poffinsweet: {
-    label: 'Sweet Poffin',
-    category: 'items',
-    description: 'A poffin covered in a pink frosting which is almost too sweet to bear.',
-    buy: 0, sell: 5,
-  },
-  poffinbitter: {
-    label: 'Bitter Poffin',
-    category: 'items',
-    description: 'A poffin mixed with green herbs and kale for some reason. It is really bitter.',
-    buy: 0, sell: 5,
-  },
-  poffinsour: {
-    label: 'Sour Poffin',
-    category: 'items',
-    description: "A poffin served with yellow lemon zest. You can't help puckering up after a taste.",
-    buy: 0, sell: 5,
   },
   cakemushroom: {
     label: 'Mushroom Cake',
@@ -3656,7 +3626,42 @@ function GalarCurry(label: string, prefix: string, type: Type | string, longevit
   }
 }
 
+function Poffin(label: string, description: string): Bait {
+  return {
+    label, category: 'bait',
+    description,
+    buy: 0, sell: 5, consumption: 2,
+  }
+}
+
+function HisuiCake(label: string, sensory: string): Bait {
+  return {
+    label, category: 'bait',
+    description: `A cake from a historic recipe. Its ${sensory} attracts certain Pokémon.`,
+    buy: 0, sell: 8, consumption: 4,
+  }
+}
+
+function PokePuff(label: string, suffix: string): Bait {
+  return {
+    label, category: 'bait',
+    description: `A baked pastry covered in ${suffix}.`,
+    buy: 0, sell: 8, consumption: 4,
+  }
+}
+
 const ITEMS_INGREDIENTS = {
+  // POFFINS
+  poffinspicy: Poffin('Spicy Poffin',
+    'A poffin blended with spices that give it a red coloration.'),
+  poffindry: Poffin('Dry Poffin',
+    'A poffin blended with blue herbs that appear to suck the water out of your mouth.'),
+  poffinsweet: Poffin('Sweet Poffin',
+    'A poffin covered in a pink frosting which is almost too sweet to bear.'),
+  poffinbitter: Poffin('Bitter Poffin',
+    'A poffin mixed with green herbs and kale for some reason. It is really bitter.'),
+  poffinsour: Poffin('Sour Poffin',
+    "A poffin served with yellow lemon zest. You can't help puckering up after a taste."),
   sausages: GalarIngredient('Sausages', 'Make sure to boil them first.'),
   bobsfoodtin: GalarIngredient("Bob's Food Tin", 'A can of food. Who is Bob?'),
   bachsfoodtin: GalarIngredient("Bach's Food Tin", 'A box of dried food. Who is Bach?'),
