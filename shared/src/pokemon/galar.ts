@@ -1697,7 +1697,7 @@ export const galarBuilder = {
   }),
   'potw-879': ensurePkmnBuilder({
     species: 'Copperajah', type1: 'Steel', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
     weight: 650,
     eggBase: 'potw-878', eggGroup: ['Field', 'Mineral'], eggCycles: 25,
     pokedex: `They came over from another region long ago and worked together with humans. Their green skin is resistant to water.`,
@@ -1719,7 +1719,7 @@ export const galarBuilder = {
   }),
   'potw-880': ensurePkmnBuilder({
     species: 'Dracozolt', type1: 'Electric', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
     weight: 190,
     eggGroup: [], eggCycles: 35,
     pokedex: `In ancient times, it was unbeatable thanks to its powerful lower body, but it went extinct anyway after it depleted all its plant-based food sources.`,
@@ -1736,7 +1736,7 @@ export const galarBuilder = {
   }),
   'potw-881': ensurePkmnBuilder({
     species: 'Arctozolt', type1: 'Electric', type2: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
     weight: 150,
     eggGroup: [], eggCycles: 35,
     pokedex: `The shaking of its freezing upper half is what generates its electricity. It has a hard time walking around.`,
@@ -1753,7 +1753,7 @@ export const galarBuilder = {
   }),
   'potw-882': ensurePkmnBuilder({
     species: 'Dracovish', type1: 'Water', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
     weight: 215,
     eggGroup: [], eggCycles: 35,
     pokedex: `Powerful legs and jaws made it the apex predator of its time. Its own overhunting of its prey was what drove it to extinction.`,
@@ -1770,7 +1770,7 @@ export const galarBuilder = {
   }),
   'potw-883': ensurePkmnBuilder({
     species: 'Arctovish', type1: 'Water', type2: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
     weight: 175,
     eggGroup: [], eggCycles: 35,
     pokedex: `Though it's able to capture prey by freezing its surroundings, it has trouble eating the prey afterward because its mouth is on top of its head.`,
@@ -1787,9 +1787,9 @@ export const galarBuilder = {
   }),
   'potw-884': ensurePkmnBuilder({
     species: 'Duraludon', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
     weight: 40,
-    eggBase: 'potw-844', eggGroup: ['Mineral', 'Dragon'], eggCycles: 30,
+    eggBase: 'potw-884', eggGroup: ['Mineral', 'Dragon'], eggCycles: 30,
     pokedex: `Its body resembles polished metal, and it's both lightweight and strong. The only drawback is that it rusts easily.`,
     hp: 70, attack: 95, defense: 115, spAttack: 120, spDefense: 50, speed: 85,
     move: ['Metal Burst', 'Dragon Claw'],

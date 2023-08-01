@@ -1179,7 +1179,7 @@ export const unovaBuilder = {
   }),
   'potw-544': ensurePkmnBuilder({
     species: 'Whirlipede', type1: 'Bug', type2: 'Poison',
-    tiers: [, 'Crown Cup'], shiny: 'WILD', weight: 58.5,
+    tiers: ['Crown Cup'], shiny: 'WILD', weight: 58.5,
     eggBase: 'potw-543', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 30, levelTo: 'potw-545',
     pokedex: `Protected by a hard shell, it spins its body like a wheel and crashes furiously into its enemies.`,

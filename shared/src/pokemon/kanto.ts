@@ -74,7 +74,7 @@ export const kantoBuilder = {
     levelTo: "potw-003",
     release: 'greatball',
     shiny: 'WILD', weight: 13,
-    tiers: [, 'Crown Cup'],
+    tiers: ['Crown Cup'],
   }),
   "potw-003": ensurePkmnBuilder({
     type2: "Poison",
@@ -314,7 +314,7 @@ export const kantoBuilder = {
     pokedex: "Often hides in water to stalk unwary prey. For swimming fast, it moves its ears to maintain balance.",
     speed: 58,
     eggBase: "potw-007", eggCycles: 20,
-    release: 'greatball', tiers: [, 'Crown Cup'],
+    release: 'greatball', tiers: ['Crown Cup'],
     shiny: 'WILD', weight: 22.5,
   }),
   "potw-009": ensurePkmnBuilder({
@@ -1076,7 +1076,7 @@ export const kantoBuilder = {
     levelTo: 'potw-031',
     shiny: 'WILD', weight: 20,
     pokedex: "The female's horn develops slowly. Prefers physical attacks such as clawing and biting.",
-    tiers: [, 'Crown Cup'],
+    tiers: ['Crown Cup'],
   }),
   "potw-031": ensurePkmnBuilder({
     attack: 92,
@@ -1179,7 +1179,7 @@ export const kantoBuilder = {
     levelTo: 'potw-034',
     shiny: 'WILD', weight: 19.5,
     pokedex: "An aggressive Pokémon that is quick to attack. The horn on its head secretes a powerful venom.",
-    tiers: [, 'Crown Cup'],
+    tiers: ['Crown Cup'],
   }),
   "potw-034": ensurePkmnBuilder({
     speed: 85,

@@ -558,12 +558,14 @@ export type LureId =
   'trophygardenkey' |
   'colressmchn' |
   'friendsafaripass' |
-  'adrenalineorb'
+  'adrenalineorb' |
+  'rotombike'
 export const LureArr = [
    'trophygardenkey',
 'colressmchn',
 'friendsafaripass',
-'adrenalineorb'
+'adrenalineorb',
+'rotombike'
 ]
 export type SouvenirId =
   'strangesouvenir' |

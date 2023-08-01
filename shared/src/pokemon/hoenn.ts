@@ -1169,7 +1169,7 @@ export const hoennBuilder = {
   'potw-294': ensurePkmnBuilder({
     species: 'Loudred',
     type1: 'Normal',
-    release: 'greatball', tiers: [, 'Crown Cup'],
+    release: 'greatball', tiers: ['Crown Cup'],
     pokedex: `LOUDRED's bellowing can completely decimate a wood-frame house. It uses its voice to punish its foes. This POKéMON's round ears serve as loudspeakers.`,
     eggBase: 'potw-293', eggGroup: ['Monster', 'Field'], eggCycles: 20,
     levelAt: 40, levelTo: 'potw-295',
@@ -1474,7 +1474,7 @@ export const hoennBuilder = {
   'potw-305': ensurePkmnBuilder({
     species: 'Lairon',
     type1: 'Steel', type2: 'Rock',
-    release: 'greatball', tiers: [, 'Crown Cup'],
+    release: 'greatball', tiers: ['Crown Cup'],
     pokedex: 'LAIRON tempers its steel body by drinking highly nutritious mineral springwater until it is bloated. This POKéMON makes its nest close to springs of delicious water.',
     eggBase: 'potw-304', eggGroup: ['Monster'], eggCycles: 35,
     levelAt: 42, levelTo: 'potw-306',
@@ -3180,7 +3180,7 @@ export const hoennBuilder = {
   'potw-364': ensurePkmnBuilder({
     species: 'Sealeo',
     type1: 'Ice', type2: 'Water',
-    release: 'greatball', tiers: [, 'Crown Cup'],
+    release: 'greatball', tiers: ['Crown Cup'],
     pokedex: 'SEALEO has the habit of always juggling on the tip of its nose anything it sees for the first time. This POKéMON occasionally entertains itself by balancing and rolling a SPHEAL on its nose.',
     eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 44, levelTo: 'potw-365',
@@ -3206,7 +3206,7 @@ export const hoennBuilder = {
   'potw-365': ensurePkmnBuilder({
     species: 'Walrein',
     type1: 'Ice', type2: 'Water',
-    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup', 'Arceus Cup',, 'Crown Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup', 'Arceus Cup', 'Crown Cup'],
     pokedex: 'WALREIN\'s two massively developed tusks can totally shatter blocks of ice weighing ten tons with one blow. This POKéMON\'s thick coat of blubber insulates it from subzero temperatures.',
     eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     hp: 110, attack: 80, defense: 90, spAttack: 95, spDefense: 90, speed: 65,
@@ -3460,7 +3460,7 @@ export const hoennBuilder = {
   }),
   'potw-375': ensurePkmnBuilder({
     species: 'Metang',
-    type1: 'Steel', type2: 'Psychic', tiers: ['Ultra Cup', , 'Crown Cup'],
+    type1: 'Steel', type2: 'Psychic', tiers: ['Ultra Cup', 'Crown Cup'],
     pokedex: `When two BELDUM fuse together, METANG is formed. The brains of the BELDUM are joined by a magnetic nervous system. By linking its brains magnetically, this POKéMON generates strong psychokinetic power.`,
     eggBase: 'potw-374', eggGroup: ['Mineral'], eggCycles: 40,
     levelAt: 45, levelTo: 'potw-376', release: 'greatball',

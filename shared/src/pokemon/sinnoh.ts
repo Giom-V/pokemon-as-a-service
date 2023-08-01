@@ -430,7 +430,7 @@ export const sinnohBuilder = {
   }),
   'potw-404': ensurePkmnBuilder({
     species: 'Luxio',
-    gender: ['male', 'female'], tiers: [, 'Crown Cup'],
+    gender: ['male', 'female'], tiers: ['Crown Cup'],
     type1: 'Electric', shiny: 'WILD', weight: 30.5,
     pokedex: `Its claws loose electricity with enough amperage to cause fainting. They live in small groups.`,
     eggBase: 'potw-403', eggGroup: ['Field'], eggCycles: 20,
@@ -456,7 +456,7 @@ export const sinnohBuilder = {
     species: 'Luxray',
     gender: ['male', 'female'],
     type1: 'Electric',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',, 'Crown Cup'], shiny: 'WILD', weight: 42,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Crown Cup'], shiny: 'WILD', weight: 42,
     pokedex: `It has eyes that can see through anything. It spots and captures prey hiding behind objects.`,
     eggBase: 'potw-403', eggGroup: ['Field'], eggCycles: 20,
     hp: 80, attack: 120, defense: 79, spAttack: 95, spDefense: 79, speed: 70,
@@ -1582,7 +1582,7 @@ export const sinnohBuilder = {
   'potw-442': ensurePkmnBuilder({
     species: 'Spiritomb',
     type1: 'Ghost', type2: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',, 'Crown Cup'], shiny: 'WILD', weight: 108,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Crown Cup'], shiny: 'WILD', weight: 108,
     pokedex: `A Pokémon that was formed by 108 spirits. It is bound to a fissure in an odd keystone.`,
     eggBase: 'potw-442', eggGroup: ['Amorphous'], eggCycles: 30,
     hp: 50, attack: 92, defense: 108, spAttack: 92, spDefense: 108, speed: 35,
@@ -2191,7 +2191,7 @@ export const sinnohBuilder = {
   'potw-465': ensurePkmnBuilder({
     species: 'Tangrowth',
     type1: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup',, 'Crown Cup'], shiny: 'WILD', weight: 128.6,
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Crown Cup'], shiny: 'WILD', weight: 128.6,
     pokedex: `It ensnares prey by extending arms made of vines. Losing arms to predators does not trouble it.`,
     eggBase: 'potw-114', eggGroup: ['Grass'], eggCycles: 20,
     hp: 100, attack: 100, defense: 125, spAttack: 110, spDefense: 50, speed: 50,
