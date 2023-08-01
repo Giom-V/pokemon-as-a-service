@@ -40,6 +40,7 @@ export const ITEMFINDER = 'METALDETECTOR'
 export const MELTANBOX = 'MELTANBOX'
 export const DYNAMAXBAND = 'DYNAMAXING'
 export const CAMPINGGEAR = 'LETSALLMAKECURRY'
+export const ROTOMBIKE = 'SPARKLINGWHITETURBOBIKE'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -62,7 +63,7 @@ export interface Quest {
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
     'DX_DNA_RNA_SPACE' | 'vJHZReab8dpsCgz6ixJy' |
-    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER' | 'SYCAMORE' | 'KUKUI',
+    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER' | 'SYCAMORE' | 'KUKUI' | 'MAGNOLIA',
   completion?: string
 }
 
@@ -384,6 +385,15 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['As you travel, you feel the pangs of hunger. Can you take a break and cook something?'],
   quest: L.CampingGear,
   item: 'campinggear',
+  recyclable: true,
+}, {
+  docId: ROTOMBIKE,
+  badge: 'potw-item-rotombike',
+  title: 'Bike across Galar',
+  gate: CATCH_CHARM_SWSH,
+  hint: [`You may want to travel across the Wild Area. However, it is much too big to just walk. You'll need better transportation.`],
+  quest: L.RotomBike,
+  item: 'rotombike',
   recyclable: true,
 }]
 
@@ -1097,6 +1107,35 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You have found an old mechanical object. Can you revive it?'],
   encounter: Potw(P.Magearna, {form: 'original'}),
   recyclable: true,
+}, {
+  docId: L.ZACIAN,
+  quest: L.Zacian,
+  badge: 'zacian',
+  title: 'The Crowned Sword',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['In the forest, you see a flash of cyan and hear a loud howl.'],
+  encounter: P.Zacian,
+  item: 'rustedsword',
+  recyclable: true,
+}, {
+  docId: L.ZAMAZENTA,
+  quest: L.Zamazenta,
+  badge: 'zamazenta',
+  title: 'The Crowned Shield',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['In the forest, you see a flash of magenta and hear a loud howl.'],
+  encounter: P.Zamazenta,
+  item: 'rustedshield',
+  recyclable: true,
+}, {
+  docId: L.ETERNATUS,
+  quest: L.Eternatus,
+  badge: 'eternatus',
+  title: `Rose's Plan for Unlimited Power`,
+  gate: CATCH_CHARM_SWSH,
+  hint: ['At the top of Macro Cosmos, Chairman Rose has been nuturing a rare Pokémon.'],
+  encounter: P.Eternatus,
+  recyclable: true,
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
@@ -1181,12 +1220,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyMarshadow1',
-  badge: 'potw-802-shiny',
-  boss: Potw(P.Marshadow, {shiny: true, var: 1}),
-  title: 'Shiny Marshadow Raids',
+  dbKey: 'shinyZeraora1',
+  badge: 'potw-807-shiny',
+  boss: Potw(P.Zeraora, {shiny: true, var: 1}),
+  title: 'Shiny Zeraora Raids',
   count: 1_500_000,
-  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Marshadow raids.']
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Zeraora raids.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{

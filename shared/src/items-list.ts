@@ -3326,6 +3326,11 @@ const ITEMS_KEY = {
     description: 'A piece of fabric wrapped around your arm. A small meteorite is placed inside. It allows your Pokémon to dynamax.',
     buy: 0, sell: 0,
   }),
+  rotombike: assert<Lure>({
+    label: 'Rotom Bike', category: 'key',
+    description: 'A bike combined with the power of Rotom. It makes it easy to traverse the Wild Area of Galar to catch Pokémon.',
+    buy: 0, sell: 0, isLure: true,
+  }),
   townmap: assert<Item>({
     label: 'Town Map', category: 'key',
     description: 'A high-tech version of the classic atlas. It provides you with a graphical layout of places in the world, along with several toggleable layers. View it in the location dialog.',

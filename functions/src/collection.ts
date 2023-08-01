@@ -104,6 +104,7 @@ const lureBallMapping: Record<LureId, PokeballId[]> = {
   friendsafaripass: ['safariball'],
   colressmchn: ['ultraball'],
   adrenalineorb: ['quickball'],
+  rotombike: ['duskbull'],
 }
 
 exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res> => {
@@ -219,7 +220,7 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         }
         return 1
       })()
-      const isEventPkmn = activeEvents
+      const isEventPkmn = activeEvents 
         .filter(ev => ev.frequentSpecies.includes(selectedPokemon))
         .length
       const shiny = shinyRate('throw', hiddenItemsFound) *

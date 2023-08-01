@@ -196,6 +196,32 @@
       <small *ngIf="selected">You have {{selectionCount}}.</small>
 
     </mat-tab>
+    <mat-tab label="Wild Area" *ngIf="charms.wildarea">
+      <p>
+        The <strong>Rotom Bike</strong> makes it easy to traverse the Wild Area of Galar and catch strong Pokémon.
+      </p>
+
+      <sprite-item item="duskball" (click)="select('duskball')"></sprite-item>
+      <br><br>
+
+      <mat-slide-toggle [(ngModel)]="duplicates">
+        Catch Pokémon you already have
+      </mat-slide-toggle>
+      <br>
+      <small><em>
+        Note: If you haven't caught both male/female of a species, you will
+        continue to catch them even with this option turned off.
+      </em></small>
+      <br>
+
+      <button mat-button raised *ngIf="selected" (click)="throw()" [disabled]="exec.throw">
+        Throw
+        <sprite-item item="{{selected}}"></sprite-item>
+      </button>
+      <br>
+      <small *ngIf="selected">You have {{selectionCount}}.</small>
+
+    </mat-tab>
     <mat-tab label="Friend Safari" *ngIf="!charms.friendsafari">
       <strong>The Friend Safari is under construction</strong>
       <br>

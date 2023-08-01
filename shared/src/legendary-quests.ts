@@ -132,6 +132,9 @@ export const MARSHADOW = 'MOVIE20'
 
 // Gen 8 IDs
 export const CRAFTING = 'CRAFTINGKIT'
+export const ZACIAN = 'THECROWNEDSWORD'
+export const ZAMAZENTA = 'THECROWNEDSHIELD'
+export const ETERNATUS = 'ETERNALPOWER'
 
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
@@ -911,6 +914,47 @@ export const CampingGear: LegendaryQuest = {
   }, {
     completed: simpleRequirePotwArr([P.Rillaboom, P.Cinderace, P.Inteleon]),
     msg: 'Are you familiar with the starter Pokémon of the Galar region?'
+  }]
+}
+
+/**
+ * SwSh Catching Charm
+Antique Polteageist
+Phony Polteageist
+Toxtricity Amped/Low-Key
+Galarian Weezing
+Craft a “curry”
+Go on a voyage to “Galar”
+X battle victories
+ */
+export const RotomBike: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+    msg: 'When you earn the trust of Professor Magnolia, she may chat with you about the Wild Area.'
+  }, {
+    completed: simpleRequirePotw(P.Polteageist),
+    msg: 'Have you caught the Ghost-type Pokémon which lives in a teapot?'
+  }, {
+    completed: complexRequirePotw(P.Polteageist, {form: 'antique'}),
+    msg: 'Some Polteageist have refined taste and only prefer specific teapots.'
+  }, {
+    completed: complexRequirePotw(P.Toxtricity, {form: 'amped'}),
+    msg: 'Have you caught a Toxtricity? They can be really amped up.'
+  }, {
+    completed: complexRequirePotw(P.Toxtricity, {form: 'low_key'}),
+    msg: 'Have you caught a Toxtricity? They can be really chill.'
+  }, {
+    completed: complexRequirePotw(P.Weezing, {form: 'galarian'}),
+    msg: 'Have you caught a Weezing? Some like to clean smoggy air.'
+  }, {
+    completed: (r) => r.itemsCrafted > 60,
+    msg: 'Have you tried crafting different forms of curry? They may attract rare Pokémon.'
+  }, {
+    completed: (r) => r.voyagesCompleted >= 60,
+    msg: 'Have you taken a voyage across Galar?'
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] >= 200,
+    msg: 'There are many strong Pokémon in the Wild Area. Are you prepared to win in battles?'
   }]
 }
 
@@ -2974,5 +3018,121 @@ export const Meltan: LegendaryQuest = {
   }, {
     completed: requireItem('zsteelium'),
     msg: 'It might be interested in seeing your Z-Power ring.'
+  }]
+}
+
+/**
+ * Have TM084/86
+Catch Galarian Weezing
+Version exclusives:
+GMax-Machamp, Sirfetch’d, Pinsir, Omastar, Ho-Oh, Shiftry, Mawile, Solrock,
+Salamence, Latios, Groudon, Dialga, Red Basculin, G-Darmanitan, Scrafty,
+Gothitelle, Braviary, Hydreigon, Tornadus, Reshiram, Slurpuff,
+Clawitzer, Xerneas, Passimian, Turtonator, Kommo-O, Solageo,
+GMax-Coalossal, GMax-Flapple, Stonjourner, Indeedee-M
+ */
+export const Zacian: LegendaryQuest = {
+  hints: [{
+    completed: requireItem(['tm-Body Press', 'tm-Mud Shot']),
+    msg: 'Have you battled against the gym leaders Bea and Gordie?'
+  }, {
+    completed: simpleRequirePotw(P.Machamp),
+    msg: 'When this Pokémon Gigantamaxes, it can use a devastating G-Max Chi Strike.',
+  }, {
+    completed: simpleRequirePotw(P.Coalossal),
+    msg: 'When this Pokémon Gigantamaxes, it can use a devastating G-Max Volcalith.',
+  }, {
+    completed: simpleRequirePotw(P.Flapple),
+    msg: 'When this Pokémon Gigantamaxes, it can use a devastating G-Max Tartness.',
+  }, {
+    completed: simpleRequirePotw(P.Stonjourner),
+    msg: 'Have you seen this Pokémon? It watches the sunset with stone-like stoicism.',
+  }, {
+    completed: complexRequirePotw(P.Indeedee, {gender: 'male'}),
+    msg: 'Have you seen this Pokémon? It can serve as valets for others, using its horns to detect emotions.',
+  }, {
+    completed: complexRequirePotw(P.Weezing, {form: 'galarian'}),
+    msg: 'Have you seen this Pokémon? It likes to consume toxic gasses in the air.',
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Pinsir, P.Omastar, P.Shiftry, P.Mawile, P.Solrock, P.Salamence,
+      P.Scrafty, P.Gothitelle, P.Braviary, P.Hydreigon, P.Slurpuff,
+      P.Clawitzer, P.Passimian, P.Turtonator, P.Kommo_o,
+    ]),
+    msg: 'Have you seen rare Pokémon of Galar? Some may only be drawn to the blade.'
+  }]
+}
+
+/**
+ * Have TM089/90
+Catch Galarian Darmanitan
+Version Exclusives:
+GMax-Gengar,
+G-Rapidash, GMax-Lapras, Kabutops, Heracross, Cursola, Tyranitar, Lugia,
+Ludicolo, Sableye, Lunatone, Latias, Kyogre, Garchomp, Toxicroak,
+Palkia, Blue Basculin, Reuniclus, Mandibuzz, Thundurus, Zekrom,
+Aromatisse, Dragalge, Goodra, Yveltal, Oranguru, Drampa, Lunala,
+GMax-Appletun, Eiscue, Indeedee-F
+ */
+export const Zamazenta: LegendaryQuest = {
+  hints: [{
+    completed: requireItem(['tm-Payback', 'tm-Icicle Spear']),
+    msg: 'Have you battled against the gym leaders Allister and Melony?'
+  }, {
+    completed: simpleRequirePotw(P.Gengar),
+    msg: 'When this Pokémon Gigantamaxes, it can use a devastating G-Max Terror.',
+  }, {
+    completed: simpleRequirePotw(P.Lapras),
+    msg: 'When this Pokémon Gigantamaxes, it can use a devastating G-Max Resonance.',
+  }, {
+    completed: simpleRequirePotw(P.Appletun),
+    msg: 'When this Pokémon Gigantamaxes, it can use a devastating G-Max Sweetness.',
+  }, {
+    completed: simpleRequirePotw(P.Eiscue),
+    msg: 'Have you seen this Pokémon? Its icy head can shatter.',
+  }, {
+    completed: complexRequirePotw(P.Indeedee, {gender: 'female'}),
+    msg: 'Have you seen this Pokémon? It is good at babysitting while it shares information with friends using its horns.',
+  }, {
+    completed: complexRequirePotw(P.Darmanitan, {form: 'galarian'}),
+    msg: 'Have you seen this Pokémon? It has a large snowball on its head.',
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Heracross, P.Kabutops, P.Ludicolo, P.Sableye, P.Lunatone, P.Garchomp,
+      P.Toxicroak, P.Reuniclus, P.Mandibuzz, P.Goodra, P.Aromatisse,
+      P.Dragalge, P.Oranguru, P.Drampa, P.Tyranitar,
+    ]),
+    msg: 'Have you seen rare Pokémon of Galar? Some may only be drawn to the shield.'
+  }]
+}
+
+/**
+ * Have the regional form evolutions: Obstagoon, Perrserker, Cursola, Sirfetch’d, Mr. Rime, Runegrigus
+Catch the four fossil Pokemon
+Catch Galarian Stunfisk
+Catch Zamazenta & Zacian
+ */
+export const Eternatus: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotwArr([
+      P.Obstagoon, P.Perrserker, P.Cursola, P.Sirfetchd, P.Mr_Rime, P.Runerigus
+    ]),
+    msg: 'Some Pokémon, originally discovered in other regions, have unique evolutions in the Galar region.'
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Dracovish, P.Arctozolt, P.Arctovish, P.Dracozolt,
+    ]),
+    msg: 'Cara Liss says some Pokémon can be caught by revolving a pair of fossils.'
+  }, {
+    completed: complexRequirePotw(P.Stunfisk, {form: 'galarian'}),
+    msg: `Have you seen this Pokémon? If you step on the wrong spot, it'll snap you up.`
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] > 200,
+    msg: `Before you can battle Eternatus, you'll have to prove your strength as a trainer.`
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Zacian, P.Zamazenta,
+    ]),
+    msg: `Before you can catch Eternatus, you'll need the partnership of the ancient heroes.`
   }]
 }
