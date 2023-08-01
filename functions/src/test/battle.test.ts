@@ -9,8 +9,8 @@ admin.initializeApp({
 });
 
 import test from 'ava'
-import { attack, turn, BattleOptions, execute, moveSelection } from '../battle-frontier-2'
-import {criticalHit, SpeedAlignedAction, byPriority, bySpeed} from '../../../shared/src/battle/battle-controller'
+import { attack, turn, execute } from '../battle-frontier-2'
+import {criticalHit, SpeedAlignedAction, byPriority, bySpeed, getCasterTurnMove, BattleOptions} from '../../../shared/src/battle/battle-controller'
 import {typeMultiplier} from '../../../shared/src/battle/typeMultiplier'
 import { Movepool, BUFF_STAT } from '../../../shared/src/battle/movepool';
 import { Inventory } from '../../../shared/src/battle/inventory';
@@ -1384,7 +1384,7 @@ test('Gengarite fails on non-Gengar', t => {
 test('Move selection', t => {
   const tyranitar = {...TYRANITAR_V1}
   const dragonite = {...DRAGONITE}
-  const {move} = moveSelection(tyranitar, [tyranitar], [dragonite], 'PRIMARY', 'Your', 0, 0, FIELD_BAY)
+  const {move} = getCasterTurnMove(tyranitar, [tyranitar], [dragonite], 'PRIMARY', 'Your', 0, 0, FIELD_BAY)
   t.is(move.name, 'Ice Fang')
 })
 

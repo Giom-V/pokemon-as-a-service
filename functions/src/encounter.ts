@@ -2866,7 +2866,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Ledian, P.Ariados, P.Yanma, P.Delibird,
         ],
         [CATCH_CHARM_RSE]: [
-          P.Combusken, P.Medicham, P.Solrock, Potw(P.Castform, {form: sunny}),
+          P.Combusken, P.Medicham, P.Solrock, Potw(P.Castform, {form: 'sunny'}),
         ],
       },
       ultraball: {
@@ -3019,7 +3019,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    spicypoffin: {
+    poffinspicy: {
       pokeball: {
         [CATCH_CHARM_DPPT]: [
           P.Magikarp, P.Chimchar, P.Kricketot, P.Wurmple, P.Cherubi,
@@ -3038,7 +3038,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    drypoffin: {
+    poffindry: {
       pokeball: {
         [CATCH_CHARM_DPPT]: [
           P.Piplup, P.Shinx, P.Zubat, P.Glameow, P.Bronzor, P.Meditite,
@@ -3061,7 +3061,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    sweetpoffin: {
+    poffinsweet: {
       pokeball: {
         [CATCH_CHARM_DPPT]: [
           P.Cleffa, Potw(P.Shellos, {form: 'west_sea'}), P.Happiny, P.Mime_Jr,
@@ -3079,7 +3079,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    bitterpoffin: {
+    poffinbitter: {
       pokeball: {
         [CATCH_CHARM_DPPT]: [
           P.Turtwig, P.Budew, Potw(P.Burmy, {form: 'plant'}), P.Ralts,
@@ -3097,7 +3097,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    sourpoffin: {
+    poffinsour: {
       pokeball: {
         [CATCH_CHARM_DPPT]: [
           P.Pichu, P.Abra, P.Psyduck, P.Combee, P.Chingling, P.Ponyta,
@@ -3550,6 +3550,7 @@ export const ENCOUNTERS: EncounterTable = {
   colressmchn: ENCOUNTERS_HIDDENGROTTO,
   adrenalineorb: ENCOUNTERS_ADRENALINE,
   campinggear: ENCOUNTERS_BAIT,
+  rotombike: ENCOUNTERS_WILDAREA,
 }
 
 type HoldItemTable = Partial<Record<BadgeId, ItemId[]>>

@@ -104,7 +104,7 @@ const lureBallMapping: Record<LureId, PokeballId[]> = {
   friendsafaripass: ['safariball'],
   colressmchn: ['ultraball'],
   adrenalineorb: ['quickball'],
-  rotombike: ['duskbull'],
+  rotombike: ['duskball'],
 }
 
 exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res> => {
