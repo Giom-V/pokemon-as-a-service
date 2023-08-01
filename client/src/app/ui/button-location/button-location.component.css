@@ -52,6 +52,10 @@ img.uncaught {
   opacity: 0.6;
 }
 
+i {
+  white-space: normal;
+}
+
 /* PROJECT BINOCULAR */
 dialog {
   max-width: 40em;

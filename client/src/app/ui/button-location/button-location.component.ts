@@ -182,6 +182,12 @@ export class ButtonLocationComponent implements OnInit {
     return `${this.location.label} | ${this.locationTime}`
   }
 
+  get currentMeteor() {
+    if (!this.current) return undefined
+    if (!this.current.meteor) return undefined
+    return this.current.meteor.replace('_', ' ')
+  }
+
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
