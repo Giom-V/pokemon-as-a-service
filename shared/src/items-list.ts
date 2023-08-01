@@ -203,14 +203,14 @@ export const categoryAttributes: Record<Category, CategoryAttributes> = {
     label: 'Cooking Items',
     // icon: 'cooking',
     icon: 'outdoor_grill',
-    active: false,
+    active: true,
     categoryDescription: 'Items that may be useful in creating bait.',
     categoryRoute: '/items/craft'
   },
   bait: {
     label: 'Bait',
     icon: 'lunch_dining',
-    active: false,
+    active: true,
     categoryDescription: 'Items that may be uesful in encountering rare Pokémon.',
     categoryRoute: '/pokemon/encounters'
   },
@@ -3662,6 +3662,7 @@ const ITEMS_INGREDIENTS = {
     'A poffin mixed with green herbs and kale for some reason. It is really bitter.'),
   poffinsour: Poffin('Sour Poffin',
     "A poffin served with yellow lemon zest. You can't help puckering up after a taste."),
+  // Galar ingredients
   sausages: GalarIngredient('Sausages', 'Make sure to boil them first.'),
   bobsfoodtin: GalarIngredient("Bob's Food Tin", 'A can of food. Who is Bob?'),
   bachsfoodtin: GalarIngredient("Bach's Food Tin", 'A box of dried food. Who is Bach?'),
