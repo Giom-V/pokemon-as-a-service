@@ -11,11 +11,11 @@ import { Badge } from '../../../../../shared/src/badge3';
 })
 export class BattlePlayersComponent implements OnInit, OnChanges {
   @Input('tier') tier: string /* BattleTier */
-  @Input('players') players: PokemonId[]
+  @Input('players') players: (PokemonId | string)[]
   playerPokeballs: ItemId[]
   @Input('playeritems') playerItems: ItemId[] = []
   @Input('playerhps') playerHps: number[] = []
-  @Input('opponents') opponents: PokemonId[] = []
+  @Input('opponents') opponents: (PokemonId | string)[] = []
   opponentPokeballs: ItemId[]
   @Input('opponentitems') opponentItems: ItemId[] = []
   @Input('opponenthps') opponentHps: number[] = []
@@ -33,7 +33,6 @@ export class BattlePlayersComponent implements OnInit, OnChanges {
         this.playerPokeballs = Array(slots).fill('pokeball')
       }
     }
-    console.log('bp', this.players, this.playerHps)
   }
 
   beforeMatch() {
@@ -47,7 +46,6 @@ export class BattlePlayersComponent implements OnInit, OnChanges {
 
     this.playerHps = Array(slots).fill(1)
     this.opponentHps = Array(slots).fill(1)
-    console.log(this.playerItems, this.opponentItems)
   }
 
   afterMatch() {
@@ -61,7 +59,6 @@ export class BattlePlayersComponent implements OnInit, OnChanges {
     if (!this.opponentItems) {
       this.opponentItems = Array(slots).fill('oran')
     }
-    console.log(this.playerItems, this.opponentItems)
 
   }
 }
