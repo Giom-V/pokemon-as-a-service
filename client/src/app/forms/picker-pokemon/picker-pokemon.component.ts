@@ -33,6 +33,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   @Input('filtercel') filterCel = ''
   @Input('pageSize') pageSize = 30
   @Input('entries') customEntries?: Partial<Record<PokemonId, number>> = undefined
+  @Input('xlong') xlong = false
   @ViewChild('cel') celDialog: CelDialogComponent
   @ViewChild('paginator') paginator?: MatPaginator
   @Output('peek') peek: EventEmitter<HoverSelection|undefined> = new EventEmitter()
@@ -113,15 +114,14 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.useCel = user.settings.flagSearch2
-        if (this.useCel) {
-          this.runCel() // FIXME
-        }
         this.flagPickerPro = user.settings.flagPickerPro === true
         if (localStorage.getItem('pokemon-picker.component.duplicate')) {
           this.duplicate = localStorage.getItem('pokemon-picker.component.duplicate') === 'true'
         }
         this.user = user
+        console.debug('init Pokemon Picker')
         this.reload()
+        this.usePredicate(() => true)
       } else {
         this.entries = []
       }
@@ -138,9 +138,14 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
     } else {
       this.entries = PokemonEntries(this.customEntries) as [PokemonId, number][]
     }
-    this.usePredicate(() => true)
-    if (this.useCel) {
+    if (this.useCel && window.localStorage.getItem(this.localStorageKey)) {
+      // Pre-load filter
+      this.filter = window.localStorage.getItem(this.localStorageKey)
+      this.runCel()
+    } else if (this.useCel) {
       this.runCel() // FIXME
+    } else {
+      this.refilter()
     }
   }
 
@@ -252,6 +257,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
     this.predicatedEntries = this.entries.filter(([p, _]) => {
       return fn(p)
     })
+    console.debug('Predicated filters', this.predicatedEntries.length)
     this.refilter()
   }
 
@@ -259,7 +265,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
    * General non-CEL filter
    */
   refilter() {
-    this.filteredEntries = this.entries.filter(([p, _]) => {
+    this.filteredEntries = this.predicatedEntries.filter(([p, _]) => {
       if (!this.filter) return true
       const badge = new Badge(p)
       const db = get(badge.toLegacyString())
@@ -288,6 +294,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
       }
       return true
     })
+    this.slice({pageIndex: 0, length: 1, pageSize: 1})
   }
 
   /**
@@ -295,7 +302,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
    * make it fit in the 30-entry page of the dialog
    * @param event Event or pseudo-event that occurs when paginator is clicked.
    */
-    slice(event: PageEvent = {pageIndex: 0, length: 1, pageSize: 1}) {
+  slice(event: PageEvent = {pageIndex: 0, length: 1, pageSize: 1}) {
       const pageIndex = event.pageIndex
       const min = pageIndex * this.pageSize // eg. 0
       const max = (pageIndex + 1) * this.pageSize // eg. 30
@@ -344,7 +351,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
         }
       }
       this.filterPageBadges = Object.entries(map) as [PokemonId, number][]
-    }
+  }
 
   resetDuplicate() {
     // Jump back to start.

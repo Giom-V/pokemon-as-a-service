@@ -20,9 +20,6 @@
 <collapsible-card>
   <span title>My Pokémon <mat-icon (click)="tutorialOpen($event)">help</mat-icon></span>
   <p>Your Pokémon are resting peacefully in the PC.</p>
-  <mat-slide-toggle [(ngModel)]="viewMap" (click)="updateSettings()">
-    De-Duplicate View
-  </mat-slide-toggle>
   <mat-slide-toggle *ngIf="enableTag" [(ngModel)]="selectMultiple">Select Multiple</mat-slide-toggle>
   <span *ngIf="selectMultiple">&emsp;Selected {{selection.length}}</span>
   <span *ngIf="selectMultiple" (click)="reset()">&emsp;×</span>
@@ -32,21 +29,6 @@
   <br><br>
   <pokemon-picker #picker id="pokemon" *ngIf="!viewMap" [multiple]="selectMultiple" [pageSize]="900">
   </pokemon-picker>
-  <div id="pokemon-dedupe" *ngIf="viewMap">
-    <table>
-    <tr *ngFor="let entry of pokemon">
-      <td>
-        <sprite-pokemon badge="{{entry[0]}}" [dialog]="true" [tag]="true"></sprite-pokemon>
-      </td>
-      <td>
-        ×{{entry[1]}}
-      </td>
-      <td>
-        {{getLabel(entry[0])}}
-      </td>
-    </tr>
-    </table>
-  </div>
   <br>
 </collapsible-card>
 

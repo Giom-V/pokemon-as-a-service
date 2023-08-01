@@ -70,12 +70,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   open() {
     this.dialog!.nativeElement.showModal()
     this._selection = this.picker._selection
-
-    if (this.picker.useCel && window.localStorage.getItem(this.picker.localStorageKey)) {
-      // Pre-load filter
-      this.picker.filter = window.localStorage.getItem(this.picker.localStorageKey)
-      this.picker.runCel()
-    }
+    this.picker.reload()
   }
 
   close() {
@@ -110,6 +105,7 @@ export class PokemonDialogComponent implements OnInit, OnDestroy {
   }
 
   usePredicate(fn: Predicate) {
+    console.debug('Request filter', fn)
     this.picker.usePredicate(fn)
   }
 

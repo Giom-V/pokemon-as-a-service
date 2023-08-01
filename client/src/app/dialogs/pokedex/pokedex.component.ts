@@ -147,10 +147,12 @@ export class PokedexDialog implements OnInit, OnDestroy {
     this.canTag = canTag
     this.uncaught = uncaught
     const lookupId = this.badge.toLegacyString()
+    console.debug('lookupId', lookupId)
     this.pokemon = Pkmn.get(lookupId)!
     const size = this.badge.size
     this.weight = Math.round(this.pokemon.weight * 10 * {xxs: 0.8, xxl: 1.2, n: 1}[size ?? 'n']) / 10
     this.key = (this.pokemon as any)['key'] as BadgeId
+    console.debug('pkmn key', this.key)
     if (Array.isArray(this.pokemon.eggBase)) {
       this.eggBase = [...this.pokemon.eggBase]
     } else {
@@ -260,6 +262,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
     // We don't know here whether the item will be actually useable, but we can use the filters
     this.actionMenu.useItem = []
     for (const [key, value] of Object.entries(ItemAvailability)) {
+      console.debug(key, value, this.pokemon.key, value.filter.includes(this.pokemon.key as any))
       if (value.filter.includes(this.pokemon.key as any)) {
         this.actionMenu.useItem.push({
           item: key,
@@ -313,7 +316,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
     this.actionMenu.exec = true
 
     try {
-      await this.firebase.exec<F.MoveDeleter.Req, F.MoveDeleter.Res>('move_tutor', {
+      await this.firebase.exec<F.MoveDeleter.Req, F.MoveDeleter.Res>('move_deleter', {
         species: this.badge.toString()
       })
       this.close()

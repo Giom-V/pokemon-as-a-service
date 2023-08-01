@@ -7,7 +7,9 @@
   <table>
     <tr>
       <td id="grid">
-        <pokemon-picker #picker [pageSize]="35" [multiple]="true" (peek)="peek($event)" (toggledup)="toggleDup($event)"></pokemon-picker>
+        <pokemon-picker #picker [pageSize]="35" [multiple]="true"
+            (peek)="peek($event)" (toggledup)="toggleDup($event)"
+            [xlong]="true"></pokemon-picker>
       </td>
       <td id="details">
         <info-card #info [hover]="hoverSelect" [flagPickerPro]="flagPickerPro" [duplicate]="duplicate"></info-card>

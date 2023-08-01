@@ -1,5 +1,8 @@
 <input type="search" *ngIf="!useCel" placeholder="Filter" [(ngModel)]="filter" (input)="refilter()" />
-<input type="search" *ngIf="useCel" class="long" placeholder="Filter" [(ngModel)]="filter" />
+<input type="search" *ngIf="useCel" class="long" [class.xlong]="xlong" placeholder="Filter" [(ngModel)]="filter" />
+<div *ngIf="useCel && celPct && xlong">
+  <mat-progress-bar mode="determinate" [value]="celPct" class="xlong"></mat-progress-bar>
+</div>
 <button *ngIf="useCel && !exec.runCel" (click)="runCel()">
   Run
 </button>
@@ -13,7 +16,7 @@
   Help
 </button>
 {{countLabel}}
-<div *ngIf="useCel && celPct">
+<div *ngIf="useCel && celPct && !xlong">
   <mat-progress-bar mode="determinate" [value]="celPct" class="long"></mat-progress-bar>
 </div>
 <mat-slide-toggle [(ngModel)]="duplicate" (click)="resetDuplicate()">Duplicates</mat-slide-toggle>
