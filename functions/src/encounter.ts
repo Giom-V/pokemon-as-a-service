@@ -2846,7 +2846,6 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
     },
     // TBD
     currygigantamax: {},
-    /*
     redpokeblock: {
       pokeball: {
         [CATCH_CHARM_RBY]: [
@@ -3117,6 +3116,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
+    /*
     mushroomcake: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
