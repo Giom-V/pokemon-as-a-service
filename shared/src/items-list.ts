@@ -1195,7 +1195,7 @@ const ITEMS_OTHER = {
   chippedpot: {
     label: 'Chipped Pot', category: 'items',
     description: 'An antique pot in remarkable condition with a small chip in its side. A certain Pokémon may find it a suitable home',
-    buy: 0, sell: 24, functional: true,
+    buy: 0, sell: 16, functional: true,
   },
   crackedpot: {
     label: 'Cracked Pot', category: 'items',
@@ -1261,66 +1261,6 @@ const ITEMS_OTHER = {
     label: 'Scroll of Waters', category: 'items',
     description: 'A scroll written in a foreign script about the path of the sea. A certain Pokémon will enjoy reading it.',
     buy: 0, sell: 25, functional: true,
-  },
-  cakemushroom: {
-    label: 'Mushroom Cake',
-    category: 'items',
-    description: 'A cake from a historic recipe. Its mushroomy texture attracts certain Pokémon.',
-    buy: 0, sell: 8,
-  },
-  cakehoney: {
-    label: 'Honey Cake',
-    category: 'items',
-    description: 'A cake from a historic recipe. Its honey flavor attracts certain Pokémon.',
-    buy: 0, sell: 8,
-  },
-  cakegrain: {
-    label: 'Grain Cake',
-    category: 'items',
-    description: 'A cake from a historic recipe. Its grainy texture attracts certain Pokémon.',
-    buy: 0, sell: 8,
-  },
-  cakebean: {
-    label: 'Bean Cake',
-    category: 'items',
-    description: 'A cake from a historic recipe. Its beany scent attracts certain Pokémon.',
-    buy: 0, sell: 8,
-  },
-  cakesalt: {
-    label: 'Salt Cake',
-    category: 'items',
-    description: 'A cake from a historic recipe. Its salty flavor attracts certain Pokémon.',
-    buy: 0, sell: 8,
-  },
-  pokepuffsweet: {
-    label: 'Sweet PokéPuff',
-    category: 'items',
-    description: 'A baked pastry covered in pink frosting to give it extra sweetness.',
-    buy: 0, sell: 8,
-  },
-  pokepuffmint: {
-    label: 'Mint PokéPuff',
-    category: 'items',
-    description: 'A baked pastry covered in a minty green cream to draw out the fresh flavor.',
-    buy: 0, sell: 8,
-  },
-  pokepuffcitrus: {
-    label: 'Citrus PokéPuff',
-    category: 'items',
-    description: 'A baked pastry covered in orange juice to draw out the tangy flavor.',
-    buy: 0, sell: 8,
-  },
-  pokepuffmocha: {
-    label: 'Mocha PokéPuff',
-    category: 'items',
-    description: 'A baked pastry covered in a brown mocha flavor to draw out the flavor.',
-    buy: 0, sell: 8,
-  },
-  pokepuffspice: {
-    label: 'Spicy PokéPuff',
-    category: 'items',
-    description: 'A baked pastry with black pepper on top to draw out a spicy flavor.',
-    buy: 0, sell: 8,
   },
 }
 
@@ -3662,6 +3602,12 @@ const ITEMS_INGREDIENTS = {
     'A poffin mixed with green herbs and kale for some reason. It is really bitter.'),
   poffinsour: Poffin('Sour Poffin',
     "A poffin served with yellow lemon zest. You can't help puckering up after a taste."),
+  // POKEPUFFS
+  pokepuffsweet: PokePuff('Sweet PokéPuff', 'pink frosting to give it extra sweetness'),
+  pokepuffmint: PokePuff('Mint PokéPuff', 'a minty green cream to draw out the fresh flavor'),
+  pokepuffcitrus: PokePuff('Citrus PokéPuff', 'orange juice to draw out the tangy flavor'),
+  pokepuffmocha: PokePuff('Mocha PokéPuff', 'a brown mocha flavor to draw out the flavor'),
+  pokepuffspice: PokePuff('Spicy PokéPuff', 'black pepper icing on top to draw out a spicy flavor'),
   // Galar ingredients
   sausages: GalarIngredient('Sausages', 'Make sure to boil them first.'),
   bobsfoodtin: GalarIngredient("Bob's Food Tin", 'A can of food. Who is Bob?'),
@@ -3714,6 +3660,12 @@ const ITEMS_INGREDIENTS = {
   currysweetinstantnoodle: GalarCurry('Sweet Instant-Noodle Curry', 'Instant noodles and their artifical flavoring are accented by a naturally sweet roux.', 'Magical', true),
   currybitterburgersteak: GalarCurry('Bitter Burger-Steak Curry', 'Overdone meats are blended together in a roux to make them edible.', 'Strong', true),
   currygigantamax: GalarCurry('Gigantamax Curry', 'A massive hunk of curry with overflowing umami flavor.', 'Dragon', true),
+  // HISUI CAKES
+  cakemushroom: HisuiCake('Mushroom Cake', 'mushroomy texture'),
+  cakehoney: HisuiCake('Honey Cake', 'honey flavor'),
+  cakegrain: HisuiCake('Grain Cake', 'grainy texture'),
+  cakebean: HisuiCake('Bean Cake', 'beany scent'),
+  cakesalt: HisuiCake('Salt Cake', 'salty flavor'),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
@@ -4886,7 +4838,7 @@ export const BAZAAR = {
       const treasure = dailyOptions[timestamp.getUTCDate() % dailyOptions.length]
       return [{
         name: treasure as ItemId,
-        rate: 4,
+        rate: 17, // One more than sale price
       }, {
         name: 'bindingband',
         rate: 7, // 1 cheaper
@@ -4926,7 +4878,7 @@ export const BAZAAR = {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
         return BAZAAR_CLOSED
       }
-      return BAZAAR_CLOSED
+      return BAZAAR_OPEN
     },
     currency: 'armorite',
     items: (() => {
@@ -4941,7 +4893,7 @@ export const BAZAAR = {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
         return BAZAAR_CLOSED
       }
-      return BAZAAR_CLOSED
+      return BAZAAR_OPEN
     },
     currency: 'dynite',
     items: (() => {
