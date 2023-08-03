@@ -8,12 +8,12 @@ import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
 // eslint-disable-next-line no-irregular-whitespace
-// Winner: Shieldon¹, Shieldon², Shieldon³, Shieldon⁴, Rhyhorn², Rhyhorn⁴, Rhyhorn³ (Send: Bastiodon³, Shieldon⁴, Shieldon², Shieldon¹, Rhyperior², Bastiodon², Bastiodon⁴, Shieldon³, Bastiodon¹, Rhyperior⁴)
+// Winner: Meowth¹, Litten²  (Send: Meowth¹, Incineroar²)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Shieldon, P.Rhyhorn,
+  P.Meowth, P.Litten,
 ]
 
 /**
@@ -21,16 +21,8 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Shieldon, {var: 1}),
-  Potw(P.Shieldon, {var: 2}),
-  Potw(P.Shieldon, {var: 3}),
-  Potw(P.Shieldon, {var: 4}),
-  Potw(P.Bastiodon, {var: 1}),
-  Potw(P.Bastiodon, {var: 2}),
-  Potw(P.Bastiodon, {var: 3}),
-  Potw(P.Bastiodon, {var: 4}),
-  Potw(P.Rhyperior, {var: 2}),
-  Potw(P.Rhyperior, {var: 4}),
+  Potw(P.Meowth, {var: 1}),
+  Potw(P.Incineroar, {var: 2}),
 ]
 
 export const history: BadgeId[] = [
@@ -384,4 +376,14 @@ export const history: BadgeId[] = [
   Potw(P.Pyukumuku, {var: 1}),
   Potw(P.Pyukumuku, {var: 2}),
   Potw(P.Pyukumuku, {var: 3}),
+  Potw(P.Shieldon, {var: 1}),
+  Potw(P.Shieldon, {var: 2}),
+  Potw(P.Shieldon, {var: 3}),
+  Potw(P.Shieldon, {var: 4}),
+  Potw(P.Bastiodon, {var: 1}),
+  Potw(P.Bastiodon, {var: 2}),
+  Potw(P.Bastiodon, {var: 3}),
+  Potw(P.Bastiodon, {var: 4}),
+  Potw(P.Rhyperior, {var: 2}),
+  Potw(P.Rhyperior, {var: 4}),
 ]
