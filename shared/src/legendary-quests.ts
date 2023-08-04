@@ -135,6 +135,16 @@ export const CRAFTING = 'CRAFTINGKIT'
 export const ZACIAN = 'THECROWNEDSWORD'
 export const ZAMAZENTA = 'THECROWNEDSHIELD'
 export const ETERNATUS = 'ETERNALPOWER'
+export const KUBFU = 'FIGHTERFROMTHEEAST'
+export const URSHIFUWATER = 'WATERTOWERSCROLL'
+export const URSHIFUDARK = 'DARKTOWERSCROLL'
+export const ZARUDE = 'SECRETSOFTHEJUNGLE'
+export const REGIELEKI = 'SPLITDECISIONLEFT'
+export const REGIDRAGO = 'SPLITDECISIONRIGHT'
+export const GLASTRIER = 'ICYCARROTHORSEY'
+export const SPECTRIER = 'SHADOWCARROTHORSEY'
+export const CALYREX = 'KINGWITHBIGHEAD'
+
 
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
@@ -3134,5 +3144,249 @@ export const Eternatus: LegendaryQuest = {
       P.Zacian, P.Zamazenta,
     ]),
     msg: `Before you can catch Eternatus, you'll need the partnership of the ancient heroes.`
+  }]
+}
+
+/**
+ * Have Galarian Slowbro
+Have Max Honey
+Catch 100 Fighting-type Pokemon
+ */
+export const Kubfu: LegendaryQuest = {
+  hints: [{
+    completed: complexRequirePotw(P.Slowbro, {form: 'galarian'}),
+    msg: 'Slowpoke has a distinct form on the Isle of Armor. What happens when you give it a Galarica cuff?'
+  }, {
+    completed: requireItem('maxhoney'),
+    msg: 'A Kubfu is nearby, but you will need to get something sweet to lure it.'
+  }, {
+    completed: requireType('Fighting', 200),
+    msg: 'Kubfu is a Fighting-type Pokémon. It may come closer if it has some friends.'
+  }]
+}
+
+/**
+ * Have Celebi
+Have other forest Pokemon
+Have all baby Pokemon
+ */
+export const Zarude: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotw(P.Celebi),
+    msg: 'It is rumored that Zarude live in the same forest as Celebi.'
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Butterfree, P.Oddish, P.Diglett, P.Exeggcute, P.Pinsir, P.Hoothoot,
+      P.Wooper, P.Mantine, P.Lotad, P.Seedot, P.Ninjask, P.Mawile, P.Flygon,
+      P.Budew, P.Combee, P.Cherubi, P.Drifloon, P.Stunky, P.Bonsly, P.Munchlax,
+      P.Pidove, P.Roggenrola, P.Drilbur, P.Cottonee, P.Dwebble, P.Foongus,
+      P.Rufflet, P.Spritzee, P.Goomy, P.Grubbin, P.Mudbray, P.Morelull,
+      P.Salazzle, P.Skwovet, P.Wooloo, P.Cramorant, P.Arrokuda,
+    ]),
+    msg: 'Catch the Pokémon of the forest where Zarude resides.'
+  }, {
+    completed: complexRequirePotw(P.Cramorant, {form: 'gulping'}),
+    msg: 'Catch a Cramorant who has a fish in its mouth.'
+  }, {
+    completed: complexRequirePotw(P.Cramorant, {form: 'gorging'}),
+    msg: 'Catch a Cramorant who has a Pikachu in its mouth.'
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Igglybuff, P.Cleffa, P.Pichu, P.Togepi, P.Magby, P.Elekid, P.Smoochum,
+      P.Wynaut, P.Azurill, P.Toxel
+    ]),
+    msg: 'Zarude is said to be a good parent to baby Pokémon.'
+  }]
+}
+
+/**
+Scroll of Water
+Have Kubfu
+Have 50 exp candies XL
+Catch 300 Water-type Pokemon
+ */
+export const UrshifuWater: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotw(P.Kubfu),
+    msg: 'Have a Kubfu that is eager to train.'
+  }, {
+    completed: requireItem('expcandyxl', 50),
+    msg: 'Have a lot of experience candy so that Kubfu can level up.'
+  }, {
+    completed: requireType('Water', 300),
+    msg: 'To obtain the Scroll of Water, demonstrate experience in Water-type Pokémon.'
+  }]
+}
+
+/**
+ * Scroll of Darkness
+Have Kubfu
+Have 50 exp candies XL
+Catch 300 Dark-type Pokemon
+ */
+export const UrshifuDark: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotw(P.Kubfu),
+    msg: 'Have a Kubfu that is eager to train.'
+  }, {
+    completed: requireItem('expcandyxl', 50),
+    msg: 'Have a lot of experience candy so that Kubfu can level up.'
+  }, {
+    completed: requireType('Dark', 300),
+    msg: 'To obtain the Scroll of Water, demonstrate experience in Water-type Pokémon.'
+  }]
+}
+
+/**
+ * TMs 81, 83, 85, 87
+Catch Eternatus
+ */
+export const Glastrier: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('tm-Leafage'),
+    msg: 'Earn a reward from Gym Leader Milo.'
+  }, {
+    completed: requireItem('tm-Flame Wheel'),
+    msg: 'Earn a reward from Gym Leader Kabu.'
+  }, {
+    completed: requireItem('tm-Draining Kiss'),
+    msg: 'Earn a reward from Gym Leader Opal.'
+  }, {
+    completed: requireItem('tm-Beat Up'),
+    msg: 'Earn a reward from Gym Leader Piers.'
+  }, {
+    completed: simpleRequirePotw(P.Poipole),
+    msg: 'Catch a small purple Pokémon that came out of the Ultra Wormhole.'
+  }, {
+    completed: simpleRequirePotw(P.Eternatus),
+    msg: 'Complete the mission at Macro Cosmos.'
+  }, {
+    completed: simpleRequirePotwArr([P.Frosmoth, P.Eiscue, P.Arctozolt, P.Arctovish]),
+    msg: 'Catch the Ice-type Pokémon of Galar.'
+  }, {
+    completed: complexRequirePotw(P.Slowking, {form: 'galarian'}),
+    msg: 'Slowpoke has a distinct form in the Crown Tundra. What happens when you give it a Galarica wreath?'
+  }]
+}
+
+/**
+ * TMs 82, 84, 86, 88
+Catch Eternatus
+Every Ice-type: Frosmoth, Eiscue, Arctozolt, Arctovish,
+ */
+export const Spectrier: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('tm-Razor Shell'),
+    msg: 'Earn a reward from Gym Leader Nessa.'
+  }, {
+    completed: requireItem('tm-Body Press'),
+    msg: 'Earn a reward from Gym Leader Bea.'
+  }, {
+    completed: requireItem('tm-Mud Shot'),
+    msg: 'Earn a reward from Gym Leader Gordie.'
+  }, {
+    completed: requireItem('tm-Twister'),
+    msg: 'Earn a reward from Gym Leader Raihan.'
+  }, {
+    completed: simpleRequirePotw(P.Poipole),
+    msg: 'Catch a small purple Pokémon that came out of the Ultra Wormhole.'
+  }, {
+    completed: simpleRequirePotw(P.Eternatus),
+    msg: 'Complete the mission at Macro Cosmos.'
+  }, {
+    // Cursola, Runegrigus, Dragapult
+    completed: simpleRequirePotwArr([P.Cursola, P.Runerigus, P.Dragapult]),
+    msg: 'Catch the Ghost-type Pokémon of Galar.'
+  }, {
+    completed: complexRequirePotw(P.Slowking, {form: 'galarian'}),
+    msg: 'Slowpoke has a distinct form in the Crown Tundra. What happens when you give it a Galarica wreath?'
+  }]
+}
+
+/**
+ * Calyrex
+Every form of Alcremie
+Catch Galarian Rapidash, Slowbro, Slowking
+Catch Eternatus, Regieleki, Regidrago
+ */
+export const Calyrex: LegendaryQuest = {
+  hints: [{
+    completed: complexRequirePotw(P.Rapidash, {form: 'galarian'}),
+    msg: `Have you found the "Unique Horn" Pokémon?`
+  }, {
+    completed: (r) => {
+      return complexRequirePotw(P.Slowbro, {form: 'galarian'})(r) &&
+        complexRequirePotw(P.Slowking, {form: 'galarian'})(r)
+    },
+    msg: 'Slowpoke has a Galarian form! What happens when it evolves?'
+  }, {
+    completed: simpleRequirePotw(P.Eternatus),
+    msg: 'Complete the mission at Macro Cosmos.'
+  }, {
+    completed: simpleRequirePotwArr([P.Glastrier, P.Spectrier]),
+    msg: 'A king is nothing without their trusty steed.'
+  }, {
+    completed: simpleRequirePotwArr([P.Regieleki, P.Regidrago]),
+    msg: 'Have you explored all the rare Pokémon which live in the Crown Tundra?'
+  }]
+}
+
+/**
+ * Regidrago
+All 3 Regis & Eternatus
+Have every Dragon Galarian Pokémon: Flapple, Appleton, Dracozolt, Arctozolt, Dracovishm Duraludon, Dragapult
+Max Mushrooms
+ */
+export const Regidrago: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel]),
+    msg: 'Are you familiar with the legendary golems of Hoenn?'
+  }, {
+    completed: simpleRequirePotw(P.Eternatus),
+    msg: 'Complete the mission at Macro Cosmos.'
+  }, {
+    completed: simpleRequirePotwArr([P.Flapple, P.Appletun, P.Dracozolt, P.Arctozolt, P.Dracovish, P.Duraludon, P.Dragapult]),
+    msg: 'Are you familiar with the Dragon-type Pokémon of Galar?'
+  }, {
+    completed: requireItem('maxmushroom'),
+    msg: 'Do you have mushrooms that can cause Pokémon to Gigantamax?'
+  }, {
+    completed: (r) => {
+      return !simpleRequirePotw(P.Regieleki)(r)
+    },
+    msg: 'You arrive at the Split Decisi-Ruins. Which path do you take?'
+  }]
+}
+
+/**
+ * Regieleki
+All 3 Regis & Eternatus
+Have every Electric Galarian Pokémon: Boltund, Toxtricity (both forms), Morpeko (both forms), Dracozolt
+Max Honey
+ */
+export const Regieleki: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel]),
+    msg: 'Are you familiar with the legendary golems of Hoenn?'
+  }, {
+    completed: simpleRequirePotw(P.Eternatus),
+    msg: 'Complete the mission at Macro Cosmos.'
+  }, {
+    completed: simpleRequirePotwArr([P.Boltund, P.Toxtricity, P.Morpeko, P.Dracozolt]),
+    msg: 'Are you familiar with the Electric-type Pokémon of Galar?'
+  }, {
+    completed: (r) => {
+      return complexRequirePotw(P.Toxtricity, {form: 'amped'})(r) &&
+        complexRequirePotw(P.Toxtricity, {form: 'low_key'})(r)
+    },
+    msg: 'Did you know Toxtricity has two distinct forms based on its nature?'
+  }, {
+    completed: requireItem('maxhoney'),
+    msg: 'Do you have honey that can cause Pokémon to Gigantamax?'
+  }, {
+    completed: (r) => {
+      return !simpleRequirePotw(P.Regidrago)(r)
+    },
+    msg: 'You arrive at the Split Decisi-Ruins. Which path do you take?'
   }]
 }
