@@ -1163,6 +1163,10 @@ export default
   'potw-905': [ 'potw-905' ],
   'potw-905-incarnate': [ 'potw-905-incarnate' ],
   'potw-905-therian': [ 'potw-905-therian' ],
-  'potw-999': [ 'potw-999' ],
-  'potw-1000': [ 'potw-1000' ]
+  'potw-906': [ 'potw-906' ],
+  'potw-999': [ 'potw-999', 'potw-1000', 'potw-999-chest', 'potw-999-roaming' ],
+  'potw-999-chest': [ 'potw-999-chest', 'potw-1000', 'potw-999', 'potw-999-roaming' ],
+  'potw-999-roaming': [ 'potw-999-roaming', 'potw-1000', 'potw-999', 'potw-999-chest' ],
+  'potw-1000': [ 'potw-1000', 'potw-999', 'potw-999-chest', 'potw-999-roaming' ],
+  'potw-1099': [ 'potw-1099' ]
 }
