@@ -2668,6 +2668,7 @@ export const bosses = [
     Potw(P.Magcargo, {var:3}),
   ],
   [
+    // August '23
     Potw(P.Slowking, {var:1}),
     Potw(P.Chesnaught, {var:2}),
     Potw(P.Delphox, {var:2}),
@@ -2786,6 +2787,7 @@ export const bosses = [
     Potw(P.Komala, {var:3}),
     Potw(P.Pyukumuku, {var:4}),
     Potw(P.Dhelmise, {var:3}),
+    Potw(P.Victini, {var:1}),
   ]
 ]
 

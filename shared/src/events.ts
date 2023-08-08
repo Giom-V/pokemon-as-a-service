@@ -312,6 +312,19 @@ export const Events = {
         date.date() > 7 && date.date() <= 14 // 2nd Sunday
     }
   }),
+  'WINE_DAY': assert<Event>({
+    title: "International Wine Day",
+    description: "A glass of fermented fruit juice can make for a cozy way to spend the day.",
+    frequentSpecies: [P.Shuckle],
+    encounterHoldItems: ['grepa'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 4 && // May
+        date.date() === 25 // May 25th
+    }
+  }),
   'FATHERS_DAY': assert<Event>({
     title: "Father's Day",
     description: "Celebrate the Kings in your life.",
@@ -353,6 +366,20 @@ export const Events = {
         && date.date() < 21 && date.date() >= 14 /* Third Sunday */
     }
   }),
+  'INTERN_DAY': assert<Event>({
+    title: 'International Intern Day',
+    description: "If you're an intern, way to go!",
+    frequentSpecies: [P.Azurill],
+    encounterHoldItems: ['lavacookie'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      // America celebrates National Intern Day on the last Thursday in July.
+      const date = getLocalTime(user)
+      return date.month() === 6 && date.day() === 5 /* Thursday */
+        && date.date() < 28 && date.date() >= 21 /* Fourth Thursday */
+    }
+  }),
   'POTW_ANNIVERSARY': assert<Event>({
     title: 'Pokémon of the Week Anniversary',
     description: 'Several years ago this game started. Wow, how things have changed.',
@@ -365,7 +392,7 @@ export const Events = {
     isActive: (user) => {
       const date = getLocalTime(user)
       return date.month() === 7 && date.day() === 3 /* August & Wednesday */
-        && date.date() < 17 && date.date() >= 10 /* Second Wed */
+        && date.date() < 14 && date.date() >= 7 /* Second Wed */
     }
   }),
   'YOUTH_DAY': assert<Event>({

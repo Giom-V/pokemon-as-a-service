@@ -10,7 +10,7 @@ import { Users } from './server-types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Slowking,
+  P.Slowking, P.Victini,
 ]
 
 export const MONTH_THEME = {
@@ -33,6 +33,7 @@ export const specialRaids: BadgeId[] = [
   Potw(P.Pikachu, {var: 1, form: 'galarian'}),
   /* Boosted shiny of the month */
   Potw(P.Slowking, {var: 1}),
+  Potw(P.Victini, {var: 1}),
 ]
 
 export interface RaidBoss {
@@ -403,7 +404,9 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Registeel, {var: 3}),
   }, {
     species: florgesForm,
-  },/* {
+  },{
+    species: Potw(P.Victini, {var: 1}),
+  }, /* {
     species: Potw(P.Mewtwo, {var: 1}),
     condition: {
       hints: [{

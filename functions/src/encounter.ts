@@ -305,6 +305,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Pineco, {gate: CATCH_CHARM_RBY, region: 'North America'}, p))
   list.push(...addIf(P.Gligar, {gate: CATCH_CHARM_RBY, weather: 'Sandstorm'}, p))
   list.push(...addIf(P.Snubbull, {gate: CATCH_CHARM_RBY, count: 1, terrain: 'Urban'}, p))
+  list.push(...addIf(P.Shuckle, {event: 'WINE_DAY', count: 20}, p))
   list.push(...addIf(P.Teddiursa, {gate: CATCH_CHARM_RBY, count: 1, terrain: 'Forest'}, p))
   list.push(...addIf(P.Slugma, {gate: CATCH_CHARM_RBY, count: 1, weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Swinub, {gate: CATCH_CHARM_RBY, count: 1, weather: 'Snow'}, p))
@@ -340,6 +341,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Snorunt, {gate: CATCH_CHARM_GSC, weather: 'Snow'}, p))
   list.push(...addIf(P.Spheal, {gate: CATCH_CHARM_GSC, terrain: 'Bay'}, p))
   list.push(...addIf(P.Spheal, {gate: CATCH_CHARM_GSC, terrain: 'Beach'}, p))
+  list.push(...addIf(P.Azurill, {event: 'INTERN_DAY', count: 20}, p))
 
   // Sinnoh
   list.push(...addIf(P.Turtwig, {gate: CATCH_CHARM_RSE, other: p.location.mossyRock === true}, p))
@@ -1119,6 +1121,10 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
 
   // Galar
   list.push(...addIf(P.Dragapult, {gate: CATCH_CHARM_SM, weather: 'Fog'}, p))
+  // const galarianBirds = hasPokemonFuzzy(user, Pokemon(I.Slowking, {form: 'galarian'}))
+  // list.push(...addIf(Potw(P.Articuno, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
+  // list.push(...addIf(Potw(P.Zapdos, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
+  // list.push(...addIf(Potw(P.Moltres, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
 
   return {
     shinyMultipler: 1,
@@ -3291,7 +3297,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           Potw(P.Avalugg, {form: 'hisuian'}), P.Abomasnow,
         ]
       }
-    },
+    },*/
     pokepuffsweet: { // Pink
       pokeball: {
         [CATCH_CHARM_XY]: [
@@ -3399,7 +3405,6 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     }
-    */
   }
   // We need to file this twice
   // First, for the addIf backend impl
