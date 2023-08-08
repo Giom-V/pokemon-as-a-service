@@ -778,7 +778,8 @@ const Protect = assert<Status>({
   },
   onTargetMove: ({target, move}) => {
     if (!getCondition(target, 'Protect')) return new Log()
-    if (move.power > 0 || move.aoe === 'Single Opponent') {
+    if (move.power > 0 ||
+        ['Single Opponent', 'Nearby Opponents', 'Everyone', 'All Opponents'].includes(move.aoe)) {
       move.failed = true // Move fails
       return new Log().add(`${target.species} protected itself!`)
     }
