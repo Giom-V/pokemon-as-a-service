@@ -1,0 +1,27 @@
+<mat-card *ngIf="chatEnabled">
+  <h1 class="centered">
+    <img src="/images/sprites/quests/oak.png" />
+    Professor Oak
+  </h1>
+  <small>
+    This is an experimental chatbot using PaLM. Responses may not be canonical or trustworthy. Chats get cleared when this page refreshes.
+  </small>
+  <div *ngFor="let chat of chats" class="chats">
+    <p *ngIf="chat.state === 'done'" [class]="chat.who">
+      {{chat.msg}}
+    </p>
+    <p *ngIf="chat.state === 'pending'" [class]="chat.who">
+      <mat-icon>cloud_upload</mat-icon>
+    </p>
+    <p *ngIf="chat.state === 'texting'" [class]="chat.who">
+      <mat-icon>pending</mat-icon>
+    </p>
+  </div>
+
+  <div>
+    <input class="prompt" [(ngModel)]="prompt" />
+    <button mat-icon-button (click)="sendPrompt()" [disabled]="chatInTransit">
+      <mat-icon>send</mat-icon>
+    </button>
+  </div>
+</mat-card>

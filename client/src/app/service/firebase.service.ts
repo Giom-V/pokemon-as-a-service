@@ -165,7 +165,7 @@ export class FirebaseService {
           // Update any related UI in client
           .then(_ => this.refreshUser())
       }
-      // this.userData = tomstep as unknown as Users.Doc
+      // this.userData = jay as unknown as Users.Doc
       this.userSubject.next(this.userData)
       if (data.settings.disableRealtime) {
         console.log('Unsubscribe from realtime updates')
@@ -252,6 +252,10 @@ export class FirebaseService {
 
   getUid() {
     return this.auth.currentUser?.uid
+  }
+
+  getMyChatRef(chatId = 'alpha') {
+    return collection(this.db!, 'users', this.user!.uid, 'chats', chatId, 'messages')
   }
 
   /* For scripting compat */

@@ -28,6 +28,7 @@ import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.componen
 import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
 import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component';
+import { PageChatbotComponent } from './page-chatbot/page-chatbot.component';
 
 const routes: Routes = [
   {path: '', component: PagePokemonComponent},
@@ -87,6 +88,7 @@ const routes: Routes = [
   {path: 'raids', component: PageRaidComponent},
   {path: 'trade', component: PageTradeComponent},
   {path: 'sandbox', component: PageSandboxComponent},
+  {path: 'chat', component: PageChatbotComponent},
   // {path: '**'}, // 404
 ];
 
