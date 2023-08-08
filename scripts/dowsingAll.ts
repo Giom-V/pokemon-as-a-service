@@ -14,24 +14,20 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '2TUkBHVj0oklJ4QiGkke', // potw-npc-steven          leafstone
-  '2l4rY5J0chJUjIm9ifQM', // potw-item-yellowapricorn          moonball
-  '4bVleXZISq9kQWYW7VHt', // potw-encounter-fishing          potw-318
-  'CV1aoHnXFkWAmsYddH2E', // potw-location-cave          potw-302
-  'FId2Z44OWzpw0cF9uOUJ', // potw-encounter-grass          potw-193
-  'OLcYPhPJdkH8MNiRAoAJ', // potw-encounter-headbutt          potw-819
-  'TqU9RqsAWmKLm7wIHlSK', // potw-encounter-rocksmash          potw-767
-  'W66q0rjGttjEGfomG9Ut', // potw-item-pokeball          pokeball
-  'ZJUpYQYG44M2NnIrezfU', // potw-encounter-surfing          potw-341
-  'c2jTmhx4YNVkObKsA5he', // potw-encounter-egg          undefined
-  'rYMcIX5cb6AJiQyvVpQD', // potw-npc-steven          potw-079
-  'riLIsIz9mC09JYWRxHhM', // potw-npc-radio          undefined
-  'unown-potw-255', // undefined          undefined
-  'unown-potw-256', // undefined          undefined
-  'unown-potw-257', // undefined          undefined
-  'unown-potw-258', // undefined          undefined
-  'vepkfJ4xo0KPpNIiIzEo', // potw-encounter-honey          potw-446
-  'zlqZt0WwlTefUkqzdGI4', // potw-npc-haircutbros          undefined
+  '2u7tFEiBkzhVT1ntOIa1', // potw-item-pokeball          pokeball
+  '9OYyrNEHCX4uM0XU9kG7', // potw-encounter-surfing          potw-072
+  'Dt9PeRP64YKVKFbnRkkk', // potw-npc-steven          potw-095
+  'Ez1ejpDzQCzujZePvAXB', // potw-npc-radio          undefined
+  'LrgraUFpsBeKDySUawKc', // potw-location-cave          potw-303
+  'RbLg9mRhQCLHKg0VIU3A', // potw-item-whiteapricorn          fastball
+  'W40VZt4FffzY1n8krDby', // potw-encounter-egg          undefined
+  'WBQx9Q0bEcMQ97594Arh', // potw-npc-steven          firestone
+  'dBIhGnp8I6H8rzwLXrrG', // potw-encounter-honey          potw-190
+  'f8qP7S0hSgvOKexsiHVH', // potw-encounter-fishing          potw-339
+  'hnPlcvUHNYJTIIUanvLH', // potw-encounter-headbutt          potw-012
+  'ipV0O50qAi8KqdvA7k6B', // potw-encounter-grass          potw-194
+  'tEgYALd8tVVrQcUc4BdC', // potw-encounter-rocksmash          potw-618-galarian
+  'zQIx7AFQC1jz9iEnp4Jb', // potw-npc-haircutbros          undefined
 ];
 
 const APRICORN_BLACK = {
@@ -102,14 +98,14 @@ const DOWSE_GRASS = (encounter) => {
 
 const DOWSE_FISHING = (seed) => {
   const options = [
-    'potw-116', // Horsea
-    'potw-118', // Goldeen
-    'potw-120', // Staryu
-    'potw-129', // Magikarp
-    'potw-223', // Remoraid
-    'potw-318', // Carvanha
-    'potw-339', // Barboach
-    'potw-456', // Finneon
+    P.Horsea,
+    P.Goldeen,
+    P.Staryu,
+    P.Magikarp,
+    P.Remoraid,
+    P.Carvanha,
+    P.Barboach,
+    P.Finneon,
     'potw-550-red_stripe', // Basculin-Red
     'potw-550-blue_stripe', // Basculin-Blue
     P.Wishiwashi,
@@ -126,14 +122,14 @@ const DOWSE_FISHING = (seed) => {
 
 const DOWSE_ROCKSMASH = (seed) => {
   const options = [
-    'potw-074', // Geodude
-    'potw-098', // Krabby
-    'potw-206', // Dunsparce
-    'potw-213', // Shuckle
-    'potw-222', // Corsola
-    'potw-524', // Roggenrola
-    'potw-557', // Dwebble
-    'potw-688', // Binacle
+    P.Geodude,
+    P.Krabby,
+    P.Dunsparce,
+    P.Shuckle,
+    P.Corsola,
+    P.Roggenrola,
+    P.Dwebble,
+    P.Binacle,
     P.Wimpod,
     Potw(P.Stunfisk, {form: 'galarian'}),
   ]
@@ -149,13 +145,13 @@ const DOWSE_ROCKSMASH = (seed) => {
 
 const DOWSE_SURFING = (seed) => {
   const options = [
-    'potw-072', // Tentacool
-    'potw-073', // Tentacruel
-    'potw-131', // Lapras
-    'potw-194', // Wooper
-    'potw-226', // Mantine
-    'potw-339', // Barboach
-    'potw-341', // Corphish
+    P.Tentacool,
+    P.Lapras,
+    P.Wooper,
+    P.Mantine,
+    P.Wingull,
+    P.Barboach,
+    P.Corphish
   ]
   const encounter = options[seed % options.length]
   return {
@@ -169,15 +165,15 @@ const DOWSE_SURFING = (seed) => {
 
 const DOWSE_CAVE = (seed) => {
   const options = [
-    'potw-041', // Zubat
-    'potw-042', // Golbat
-    'potw-050', // Diglett
-    'potw-075', // Graveler
-    'potw-218', // Slugma
-    'potw-220', // Swinub
-    'potw-302', // Sableye
-    'potw-303', // Mawile
-    'potw-527', // Woobat
+    P.Zubat,
+    P.Golbat,
+    P.Diglett,
+    P.Graveler,
+    P.Slugma,
+    P.Swinub,
+    P.Sableye,
+    P.Mawile,
+    P.Woobat,
   ]
   const encounter = options[seed % options.length]
   return {
@@ -191,13 +187,13 @@ const DOWSE_CAVE = (seed) => {
 
 const DOWSE_HEADBUTT = (seed) => {
   const options = [
-    'potw-012', // Butterfree
-    'potw-015', // Beedrill
-    'potw-102', // Exeggcute
-    'potw-190', // Aipom
-    'potw-204', // Pineco
-    'potw-214', // Heracross
-    Potw(P.Skwovet),
+    P.Butterfree,
+    P.Beedrill,
+    P.Exeggcute,
+    P.Aipom,
+    P.Pineco,
+    P.Heracross,
+    P.Skwovet,
   ]
   const encounter = options[seed % options.length]
   return {
@@ -211,16 +207,16 @@ const DOWSE_HEADBUTT = (seed) => {
 
 const DOWSE_EGG = (seed) => {
   const options = [
-    'potw-172', // Pichu
-    'potw-173', // Cleffa
-    'potw-174', // Igglybuff
-    'potw-175', // Togepi
-    'potw-236', // Tyrogue
-    'potw-238', // Smoochum
-    'potw-239', // Elekid
-    'potw-240', // Magby
-    'potw-298', // Azurill
-    'potw-360', // Wynaut
+    P.Pichu,
+    P.Cleffa,
+    P.Igglybuff,
+    P.Togepi,
+    P.Tyrogue,
+    P.Smoochum,
+    P.Elekid,
+    P.Magby,
+    P.Azurill,
+    P.Wynaut,
   ]
   const egg = options[seed % options.length]
   return {
@@ -234,13 +230,13 @@ const DOWSE_EGG = (seed) => {
 
 const DOWSE_HONEY = (seed) => {
   const options = [
-    'potw-190',
-    'potw-214',
-    'potw-412-plant-male',
-    'potw-412-plant-female',
-    'potw-415-male',
-    'potw-420',
-    'potw-446',
+    P.Aipom,
+    P.Heracross,
+    Potw(P.Burmy, {form: 'plant', gender: 'female'}),
+    Potw(P.Burmy, {form: 'plant', gender: 'male'}),
+    Potw(P.Combee, {gender: 'male'}),
+    P.Cherubi,
+    P.Munchlax,
   ]
   const encounter = options[seed % options.length]
   return {
@@ -286,7 +282,7 @@ const DOWSE_NOTHING = () => ({
   description: 'You see nothing in front of you.',
   badge: 'potw-encounter-nothing',
   sprite: Sprite.quest('potw-encounter-nothing'),
-  encounter: 'potw-352'
+  encounter: P.Kecleon,
 })
 
 const DOWSE_ART = () => ({
@@ -294,7 +290,7 @@ const DOWSE_ART = () => ({
   description: 'You see nothing in front of you.',
   badge: 'potw-235',
   sprite: Sprite.quest('potw-encounter-nothing'),
-  encounter: 'potw-235'
+  encounter: P.Smeargle,
 })
 
 const DOWSE_HAIRCUTBROS = () => ({
@@ -332,14 +328,14 @@ const DOWSE_STEVEN = (seed) => {
 
 const DOWSE_MAGNETTRAIN = (seed) => {
   const encounters = [
-    'potw-042', // Golbat
-    'potw-061', // Poliwhirl
-    'potw-079', // Slowpoke
-    'potw-095', // Onix
-    'potw-113', // Chansey
-    'potw-117', // Seadra*
-    'potw-123', // Scyther
-    'potw-137', // Porygon
+    P.Golbat,
+    P.Poliwhirl,
+    P.Slowpoke,
+    P.Onix,
+    P.Chansey,
+    P.Seadra,
+    P.Scyther,
+    P.Porygon,
   ]
   const encounter = encounters[seed % encounters.length]
   const items = [
@@ -448,10 +444,10 @@ const FOSSIL_SAIL = () => ({
   encounter: 'potw-698',
 })
 
-const seed = 259
+const seed = 260
 
 const active = [
-  DOWSE_GRASS('potw-194'), // whoop
+  DOWSE_GRASS(P.Murkrow),
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
