@@ -29,6 +29,7 @@ export class PageCraftComponent implements OnInit, OnDestroy {
   @ViewChild('animation') animation?: ElementRef
   @ViewChild('animationcraft') animationCrafting?: SpriteCraftingComponent
   @ViewChild('error') error?: ElementRef
+  craftTotal = 0
   user: Users.Doc
   processedRecipes = false
   craftItems: [string, number][] = []
@@ -92,6 +93,8 @@ export class PageCraftComponent implements OnInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (!user) return
       this.user = user
+      this.craftTotal = this.user.itemsCrafted
+
       const args = await getQuestArgs(this.user, this.locations, this.firebase)
       this.craftItems = ObjectEntries(this.user.items).filter(([k, n]) => ITEMS[k]?.category === 'material') as [string, number][]
       this.availableRecipes = {crafting: [], tmmachine: [], bait: []}
