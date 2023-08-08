@@ -727,6 +727,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [
       B2.Potw(P.Sandshrew, {form: 'alolan'}),
       B2.Potw(P.Vulpix, {form: 'alolan'}),
+      B2.Potw(P.Darumaka, {form: 'galarian'}),
     ],
     pokemon: {
       [B2.Potw(P.Sandshrew, {form: 'alolan'})]: {
@@ -734,6 +735,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Vulpix, {form: 'alolan'})]: {
         badge: B2.Potw(P.Ninetales, {form: 'alolan'})
+      },
+      [B2.Potw(P.Darumaka, {form: 'galarian'})]: {
+        badge: B2.Potw(P.Darmanitan, {form: 'galarian'})
       },
     },
     usable: () => true,
