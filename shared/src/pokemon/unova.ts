@@ -446,6 +446,7 @@ export const unovaBuilder = {
       ['Rock Tomb', 'Tickle'],
       ['Throat Chop', 'Recycle'],
       ['Rock Slide', 'Disarming Voice', 'Synthesis'],
+      // Grass Pledge
     ],
   }),
   'potw-513': ensurePkmnBuilder({

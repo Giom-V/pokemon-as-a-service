@@ -1,4 +1,4 @@
-import { Location } from "./locations-list";
+import { Location, season } from "./locations-list";
 import { BadgeId, PokemonId, Type, types } from "./pokemon/types";
 import * as I from './type-pokemon-ids'
 import * as P from './type-pokemon'
@@ -3233,7 +3233,7 @@ export const UrshifuDark: LegendaryQuest = {
     msg: 'Have a lot of experience candy so that Kubfu can level up.'
   }, {
     completed: requireType('Dark', 300),
-    msg: 'To obtain the Scroll of Water, demonstrate experience in Water-type Pokémon.'
+    msg: 'To obtain the Scroll of Dark, demonstrate experience in Dark-type Pokémon.'
   }]
 }
 
@@ -3354,7 +3354,7 @@ export const Regidrago: LegendaryQuest = {
     completed: (r) => {
       return !simpleRequirePotw(P.Regieleki)(r)
     },
-    msg: 'You arrive at the Split Decisi-Ruins. Which path do you take?'
+    msg: 'You arrive at the Split Decision-Ruins. Which path do you take?'
   }]
 }
 
@@ -3387,6 +3387,104 @@ export const Regieleki: LegendaryQuest = {
     completed: (r) => {
       return !simpleRequirePotw(P.Regidrago)(r)
     },
-    msg: 'You arrive at the Split Decisi-Ruins. Which path do you take?'
+    msg: 'You arrive at the Split Decision-Ruins. Which path do you take?'
+  }]
+}
+
+/**
+ * Shiny Ponyta (PLA)
+Caught Kleavor
+Caught Kantonian & Galarian Ponyta
+Catch Ponyta-var1, var2, var3, var4
+Have item Pokeshi Doll
+ */
+export const PlaPony: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotw(P.Kleavor),
+    msg: 'Have you caught the noble Pokémon that lives in the woods?'
+  }, {
+    completed: simpleRequirePotw(P.Ponyta),
+    msg: 'Have you ever caught the fiery horse Pokémon?'
+  }, {
+    completed: complexRequirePotw(P.Ponyta, {form: 'galarian'}),
+    msg: 'Have you ever caught the unique horn Pokémon?'
+  }, {
+    completed: (r) => {
+      return complexRequirePotw(P.Ponyta, {variant: 1})(r) &&
+        complexRequirePotw(P.Ponyta, {variant: 2})(r) &&
+        complexRequirePotw(P.Ponyta, {variant: 3})(r) &&
+        complexRequirePotw(P.Ponyta, {variant: 4})(r)
+    },
+    msg: 'Ponyta may have a handful of unique moves from variants'
+  }, {
+    completed: requireItem('pokeshidoll'),
+    msg: 'Ponyta may approach you if you have a friendly doll to play with.'
+  }]
+}
+
+/**
+ * Enamorus
+Have all 3 other genies
+Season: Spring or Summer
+Have the reveal glass
+Windy
+Something about berries
+Have all the other new evolutions: Kleavor, Ursaluna, Overqwil, Basculegion, Wyrdeer, Sneaseler
+ */
+export const Enamorus: LegendaryQuest = {
+  hints: [{
+    completed: simpleRequirePotwArr([P.Thundurus, P.Tornadus, P.Landorus]),
+    msg: 'Are you familiar with the djinns of legend?'
+  }, {
+    completed: (r) => {
+      const now = season(r.location, new Date())
+      return ['Spring', 'Summer'].includes(now) && r.location.forecast === 'Windy'
+    },
+    msg: 'There is a Pokémon who represents the spring winds.'
+  }, {
+    completed: requireItem('revealglass'),
+    msg: 'Legends speak of a legendary mirror who can change the form of certain Pokémon'
+  }, {
+    completed: (r) => r.berryGrown >= 500,
+    msg: 'Enamorus is said to arrive with the beginning of planting season. Have you planted many berries?'
+  }, {
+    completed: simpleRequirePotwArr([P.Kleavor, P.Ursaluna, P.Basculegion, P.Sneasler, P.Wyrdeer, P.Overqwil]),
+    msg: 'There are certain Pokémon evolutions who are only known to have come from the Hisui region.'
+  }]
+}
+
+/**
+ * - Hisui Starters
+ * - Hisui Nobles
+ * - Adamant/Lustrous Orb
+ * - Gresious Orb
+ * - Battle/Raids
+ */
+export const LegendsPlate: LegendaryQuest = {
+  hints: [{
+    completed: (r) => {
+      return complexRequirePotw(P.Decidueye, {form: 'hisuian'})(r) &&
+        complexRequirePotw(P.Typhlosion, {form: 'hisuian'})(r) &&
+        complexRequirePotw(P.Samurott, {form: 'hisuian'})(r)
+    },
+    msg: 'Legends state that when certain starter Pokémon are in the Hisui region they will evolve into distinct forms.'
+  }, {
+    completed: (r) => {
+      return complexRequirePotw(P.Kleavor, {})(r) &&
+        complexRequirePotw(P.Lilligant, {form: 'hisuian'})(r) &&
+        complexRequirePotw(P.Arcanine, {form: 'hisuian'})(r) &&
+        complexRequirePotw(P.Electrode, {form: 'hisuian'})(r) &&
+        complexRequirePotw(P.Avalugg, {form: 'hisuian'})(r)
+    },
+    msg: 'Legends speak of the noble Pokémon who once guarded the lands of Hisui.'
+  }, {
+    completed: requireItem(['adamantorb', 'lustrousorb']),
+    msg: 'Legends include drawings of items that reveal the true forms of Dialga and Palkia.'
+  }, {
+    completed: requireItem('griseousorb'),
+    msg: 'Legends include drawings of items that reveal the true form of Giratina.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 250 && r.battleStadiumRecord[1] >= 250,
+    msg: 'The mythical Pokémon Arceus shall not appear until you prove yourself in battle.'
   }]
 }

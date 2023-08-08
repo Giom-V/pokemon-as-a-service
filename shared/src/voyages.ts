@@ -1076,8 +1076,8 @@ export const Voyages = {
     rareitems: [
       ['maxmushroom', 'wishingpiece', 'crackedpot'],
       ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'crackedpot'],
-      ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'chippedpot', 'crackedpot'],
-      ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'chippedpot', 'crackedpot'],
+      ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'chippedpot', 'crackedpot', 'dynite', 'armorite'],
+      ['maxmushroom', 'maxhoney', 'wishingpiece', 'dinofossil', 'drakefossil', 'chippedpot', 'crackedpot', 'dynite', 'armorite'],
     ],
     pokemon: [
       [Potw(P.Meowth, {form: 'galarian'}), Potw(P.Farfetchd, {form: 'galarian'}), Potw(P.Zigzagoon, {form: 'galarian'}), Potw(P.Darumaka, {form: 'galarian'})],

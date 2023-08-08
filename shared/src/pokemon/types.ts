@@ -150,7 +150,7 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'single_strike', 'rapid_strike', 'ice_rider', 'shadow_rider', 'dada',
   'blaze_breed', 'aqua_breed', 'zero', 'hero', 'white_stripe',
   'two-segment', 'three-segment', 'family_of_three', 'family_of_four', 'curly', 'stretchy', 'droopy',
-  'green_plumage', 'yellow_plumage', 'blue_plumage', 'white_plumage',
+  'green_plumage', 'yellow_plumage', 'blue_plumage', 'white_plumage', 'chest', 'wandering',
   // https://www.serebii.net/magikarpjump/magikarp.shtml
   'skelly', 'orange_and_white_calico', 'orange,_white,_and_black_calico', 'white_and_orange_calico',
   'orange_and_gold_calico', 'orange_two-tone', 'orange_orca', 'orange_dapples',
