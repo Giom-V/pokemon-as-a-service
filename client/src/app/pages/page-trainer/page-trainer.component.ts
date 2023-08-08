@@ -66,6 +66,11 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
       `-${this.user.raidRecord[3]}`
   }
 
+  get voyageCount() {
+    if (!this.user) return undefined
+    return this.user.voyagesCompleted ?? 0
+  }
+
   get docSize() {
     return Math.ceil(JSON.stringify(this.user || {}).length / 1024)
   }

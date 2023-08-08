@@ -103,6 +103,11 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     return out
   }
 
+  get voyageCount() {
+    if (!this.user) return undefined
+    return this.user.voyagesCompleted ?? 0
+  }
+
   get voyagesActive() {
     if (!this.user) return {}
     return this.user.voyagesActive ?? {}

@@ -7,6 +7,9 @@
 
 <mat-card *ngIf="!inVoyage">
   <h2 *ngIf="voyagesActive && availableVoyages.length">My Active Voyages</h2>
+  <span *ngIf="voyageCount">
+    You have been on <strong>{{voyageCount}} voyages</strong> in total.
+  </span>
   <ul>
     <p *ngFor="let voyage of allVoyages">
       <a *ngIf="voyagesActive[voyage.key]" href="/multiplayer/voyages?{{voyagesActive[voyage.key]}}">

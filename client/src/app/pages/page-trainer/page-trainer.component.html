@@ -36,6 +36,13 @@
     </strong>
   </span>
   <br>
+  <span *ngIf="voyageCount">
+    Voyages Traveled:
+    <strong>
+      {{voyageCount}}
+    </strong>
+  </span>
+  <br>
   <span>
     Trainer doc size: ~{{docSize}} KB ({{docPercent}}% of limit)
   </span>
