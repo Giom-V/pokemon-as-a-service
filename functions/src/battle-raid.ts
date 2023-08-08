@@ -18,7 +18,6 @@ import { Inventory } from './../../shared/src/battle/inventory';
 import {Pokemon} from './../../shared/src/battle/types'
 import { ConditionMap } from './../../shared/src/battle/status';
 import { targetSelection, moveSelection, statAdjustment } from './../../shared/src/battle/natures'
-import {execute, ExecuteLog} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
 import { getLocation } from './location';
@@ -39,7 +38,7 @@ import { item, pkmn } from '../../shared/src/sprites'
 import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
 import { Notification, PublicRaidsDoc } from '../../shared/src/server-types'
 import { typePrizes } from '../../shared/src/raid-prizes'
-import {BattleOptions} from '../../shared/src/battle/battle-controller'
+import {BattleOptions, execute, ExecuteLog} from '../../shared/src/battle/battle-controller'
 
 const _db = admin.firestore()
 const db = salamander(_db)

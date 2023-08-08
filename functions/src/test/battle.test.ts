@@ -9,8 +9,7 @@ admin.initializeApp({
 });
 
 import test from 'ava'
-import { attack, turn, execute } from '../battle-frontier-2'
-import {criticalHit, SpeedAlignedAction, byPriority, bySpeed, getCasterTurnMove, BattleOptions} from '../../../shared/src/battle/battle-controller'
+import {criticalHit, SpeedAlignedAction, byPriority, bySpeed, getCasterTurnMove, BattleOptions, attack, turn, execute} from '../../../shared/src/battle/battle-controller'
 import {typeMultiplier} from '../../../shared/src/battle/typeMultiplier'
 import { Movepool, BUFF_STAT } from '../../../shared/src/battle/movepool';
 import { Inventory } from '../../../shared/src/battle/inventory';
@@ -762,8 +761,8 @@ test('Weather - Delta Stream', t => {
     target: magikarp, targets: [magikarp], targetParty: [magikarp],
     move: Movepool['Shock Wave'], field, prefix: 'Your',
   })
-  t.false(log.msg.includes(`A strong headwind weakens the attack.`))
-
+  t.log(log)
+  t.true(log.msg.includes(`A strong headwind weakens the attack.`))
 })
 
 test('Protection', t => {
@@ -1837,20 +1836,26 @@ test('Slots: Entry hazards on switch out', t => {
   const fissure = {...Movepool['Fissure']}
   fissure.accuracy = Infinity
   fissure.criticalHit = 0
+  magikarp.move = ['Fissure', 'Spikes']
   magikarp.movepool = [fissure, Movepool['Spikes']]
+  aRaichu1.move = ['Splash']
   aRaichu1.movepool = [Movepool.Splash]
+  aRaichu1.conditions = [ConditionMap['OnField']]
+  t.truthy(getCondition(aRaichu1, 'OnField'))
   const location = Globe['US-MTV']
   // should set spikes, then fissure, then ttar gets hurt
   const log = execute(
     [aRaichu1, tyranitar], [magikarp],
     battleOptions, location, battleRules
   )
+  t.log(magikarp)
+  t.log(aRaichu1)
   t.log(log)
   t.is(1, log.field.sides.Your.spikes)
   t.is(log.msg[2], 'Spikes scattered on the field.')
-  t.true(log.msg[12].includes('Tyranitar!'))
-  t.is(log.msg[13], "A trap of sharp spikes dug into the Tyranitar's feet.")
-  t.is(log.msg[14], "Tyranitar: 100 -> 87")
+  t.true(log.msg[16].includes('Tyranitar!'))
+  t.is(log.msg[17], "A trap of sharp spikes dug into the Tyranitar's feet.")
+  t.is(log.msg[18], "Tyranitar: 100 -> 87")
   t.true(log.msg.includes('All your Pokémon fainted!'))
 })
 
@@ -1940,4 +1945,29 @@ test('Gigantamax', t => {
   t.is(1.5, lapras.movepool[0].power, `${lapras.movepool[0].name} should have different power`)
   t.is(1.6, lapras.movepool[1].power, `${lapras.movepool[1].name} should have different power`)
   t.deepEqual(lapras.move, ['G-Max Resonance', 'Max Geyser', 'Max Guard'], 'Confirm Gmax moves')
+})
+
+test('Dark Void should not penetrate Detect', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const tyranitar = {...TYRANITAR}
+  const field = {...FIELD_BAY}
+  field.weather = {...Weathers.Sunny}
+  const log = attack({
+    caster: tyranitar, casters: [tyranitar], casterParty: [tyranitar],
+    target: aRaichu1, targets: [aRaichu1], targetParty: [aRaichu1],
+    move: {...Movepool.Detect}, field, prefix: 'Your',
+  })
+  t.truthy(getCondition(tyranitar, 'Protect'), 'Tyranitar should be protecting itself')
+
+  const darkVoid = {...Movepool['Dark Void']}
+  darkVoid.accuracy = Infinity // Ensure it hits
+  log.push(attack({
+    caster: aRaichu1, casters: [aRaichu1], casterParty: [aRaichu1],
+    target: tyranitar, targets: [tyranitar], targetParty: [tyranitar],
+    move: darkVoid, field, prefix: 'Your',
+  }))
+  t.true(darkVoid.failed, 'Dark Void should have failed')
+  t.falsy(tyranitar.status, 'Tyranitar should not have a status condition')
+  t.log(log)
+  t.pass('Did not crash')
 })
