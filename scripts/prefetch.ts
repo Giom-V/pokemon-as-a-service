@@ -3,7 +3,7 @@
 import fetch from 'node-fetch'
 const { exec } = require('child_process')
 
-type Gen = 'bw' | 'xy' | 'sm' | 'usum' | 'swsh' | 'pla'
+type Gen = 'bw' | 'xy' | 'sm' | 'usum' | 'swsh' | 'pla' | 'sv'
 
 function parseSpecies(html: string, gen: Gen) {
   if (gen === 'bw') {
@@ -22,6 +22,9 @@ function parseSpecies(html: string, gen: Gen) {
     const reg = new RegExp('fooinfo">(.*)<')
     return reg.exec(html)![1]
   } else if (gen === 'pla') {
+    const reg = new RegExp('fooinfo">(.*)<')
+    return reg.exec(html)![1]
+  } else if (gen === 'sv') {
     const reg = new RegExp('fooinfo">(.*)<')
     return reg.exec(html)![1]
   } 
@@ -58,6 +61,13 @@ function parseEggGroup(html: string, gen: Gen) {
     return `'${reg.exec(html)![1]}'`
   } else if (gen === 'pla') {
     const reg = new RegExp('sm/egg/.*.shtml">(.*)</a>')
+    const exec = reg.exec(html)
+    if (exec === null) {
+      return ''
+    }
+    return `'${reg.exec(html)![1]}'`
+  } else if (gen === 'sv') {
+    const reg = new RegExp('sv/egg/.*.shtml">(.*)</a>')
     const exec = reg.exec(html)
     if (exec === null) {
       return ''
@@ -105,6 +115,10 @@ function parsePokedex(html: string, gen: Gen) {
     const reg = new RegExp('<td class="fooeevee"(?: colspan="2")?>Legends: Arceus</td>[\s\r\t\n.]*<td class="fooinfo">(.*)</td>')
     const regres = reg.exec(html)!
     return regres[1].replace('&#233;', 'é')
+  } else if (gen === 'sv') {
+    const reg = new RegExp('<td class="scarlet"(?: colspan="2")?>Scarlet</td>[\s\r\t\n.]*<td class="fooinfo">(.*)</td>')
+    const regres = reg.exec(html)!
+    return regres[1].replace('&#233;', 'é').replace(/&eacute;/g, "é").replace('</td>', '')
   }
 }
 
@@ -168,6 +182,20 @@ function parseStats(html: string, gen: Gen) {
     ]
     return `hp: ${stats[1]}, attack: ${stats[2]}, defense: ${stats[3]}, spAttack: ${stats[4]}, spDefense: ${stats[5]}, speed: ${stats[6]},`
   } else if (gen === 'pla') {
+    const html2 = html.replace(/\n/g, ' ')
+    const reg = new RegExp('Base Stats - Total:(.*)', 's')
+    const html3 = reg.exec(html2)![1].split('<td align="center" class="fooinfo">')
+    const stats = [
+      html3[0].replace(/<\/td>.*/s, ''),
+      html3[1].replace(/<\/td>.*/s, ''),
+      html3[2].replace(/<\/td>.*/s, ''),
+      html3[3].replace(/<\/td>.*/s, ''),
+      html3[4].replace(/<\/td>.*/s, ''),
+      html3[5].replace(/<\/td>.*/s, ''),
+      html3[6].replace(/<\/td>.*/s, ''),
+    ]
+    return `hp: ${stats[1]}, attack: ${stats[2]}, defense: ${stats[3]}, spAttack: ${stats[4]}, spDefense: ${stats[5]}, speed: ${stats[6]},`
+  } else if (gen === 'sv') {
     const html2 = html.replace(/\n/g, ' ')
     const reg = new RegExp('Base Stats - Total:(.*)', 's')
     const html3 = reg.exec(html2)![1].split('<td align="center" class="fooinfo">')
@@ -251,6 +279,19 @@ function parseTypes(html, gen) {
         out += `type${typeNo++}: '${titleCase}', `
       }
     }
+  } else if (gen === 'sv') {
+    const reg = new RegExp('<td class="cen">(.*)</td>')
+    const links = reg.exec(html)![1].split('<a')
+    // console.log(links)
+    let typeNo = 1
+    const reg2 = new RegExp('sv/(.+).shtml">')
+    for (const link of links) {
+      const types = reg2.exec(link)
+      if (types !== null) {
+        const titleCase = types[1].substr(0, 1).toUpperCase() + types[1].substr(1)
+        out += `type${typeNo++}: '${titleCase}', `
+      }
+    }
   }
   return out
 }
@@ -285,7 +326,28 @@ function parseDetails(html: string, gen: Gen) {
       eggCycles: -1,
       weight: -1,
     }
-  }
+  } else if (gen === 'sv') {
+    const cells = html.split('<td class="fooinfo">')
+    const eggCell = cells[9]
+    const stepNumber = parseInt(eggCell.replace(',', ''))
+    const eggCycles = {
+      1280: 5,
+      2560: 10,
+      3840: 15,
+      5120: 20,
+      6400: 25,
+      7680: 30,
+      8960: 35,
+      10240: 40,
+    }[stepNumber] ?? -1
+    const weightReg = html.match(/([\d.]+)kg<\/td>/)
+    // console.log(weightReg?.[1])
+    const weight = parseFloat(weightReg![1])
+    return {
+      eggCycles,
+      weight,
+    }
+  } 
   return {
     eggCycles: -1,
     weight: -1,
@@ -300,6 +362,7 @@ async function getPrelimInfo(id: string, gen, name?: string) {
   const link = (() => {
     if (gen === 'swsh') return `https://serebii.net/pokedex-${genPath}/${name}/`
     if (gen === 'pla') return `https://serebii.net/pokedex-swsh/${name}/`
+    if (gen === 'sv') return `https://serebii.net/pokedex-sv/${name}/`
     return `https://serebii.net/pokedex-${genPath}/${id}.shtml` 
   })()
   const page = await fetch(link, {})
@@ -315,6 +378,9 @@ async function getPrelimInfo(id: string, gen, name?: string) {
     }
     if (gen === 'pla') {
       return "'Traditional', 'Arceus Cup'"
+    }
+    if (gen === 'sv') {
+      return "/* 'SV Cup', 'SV DLC Cup' */"
     }
   })()
   const {eggCycles, weight} = parseDetails(text, gen)
@@ -335,6 +401,6 @@ async function getPrelimInfo(id: string, gen, name?: string) {
 }
 
 (async () => {
-  // node prefetch.js 650 xy
+  // node prefetch.js 650 xy [name]
   return await getPrelimInfo(process.argv[2], process.argv[3], process.argv[4])
 })()
