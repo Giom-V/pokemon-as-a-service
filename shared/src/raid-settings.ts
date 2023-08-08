@@ -2,6 +2,12 @@ import { SHINY_CHARM } from "./quests"
 import { ItemId } from "./items-list"
 import { potentialPrizes } from "./raid-prizes"
 import { requireItem, Requirements } from "./legendary-quests"
+import { Type } from "./pokemon/types"
+import { MoveId } from "./type-move-meta"
+import { Movepool } from './battle/movepool'
+import { Pokemon } from "./battle/types"
+import randomItem from './random-item'
+import { TargetSelection, MoveSelection } from "../../shared/src/battle/natures"
 
 /**
  * Start within ~3 days!
@@ -9,6 +15,32 @@ import { requireItem, Requirements } from "./legendary-quests"
 export const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3.25
 export const EXPIRY_TIME_11S = 1000 * 60 * 60 * 24 * 7.25
 export const NEAR_EXPIRY_TIME = 1000 * 60 * 60 * 24 * 2
+
+/**
+ * Some raid bosses can select a custom raid move based on their
+ * types. This is like them having Z-Moves.
+ */
+const typedRaidMoves: Record<Type, MoveId> = {
+  Bug: 'Raid Swarm',
+  Normal: 'Raid Normalize',
+  Fighting: 'Raid Sprint',
+  Flying: 'Raid Headwinds',
+  Fire: 'Raid Boil',
+  Poison: 'Raid Haze',
+  Fairy: 'Raid Sparkle',
+  Ghost: 'Raid Shadow',
+  Psychic: 'Raid Mind Read',
+  Dark: 'Raid Thief',
+  Dragon: 'Raid Rebirth',
+  Steel: 'Raid Smelt',
+  Water: 'Raid Rogue Wave',
+  Grass: 'Raid Shroom Burst',
+  Ice: 'Raid Supercool',
+  Electric: 'Raid Voltage Drop',
+  Ground: 'Raid High Ground',
+  Rock: 'Raid Vetrification',
+  Status: 'Raid Heal',
+}
 
 export interface SharedRaidSetting {
   maxMembers: number
@@ -35,6 +67,10 @@ export interface SharedRaidSetting {
   canWish: boolean
   /** Total number of MS for this raid to exist before closing. */
   expires: number
+  buff: (opponent: Pokemon) => void
+  moves: (self: Pokemon) => number
+  targetingLogic: TargetSelection
+  moveLogic: MoveSelection
 }
 
 export const raidBattleSettings: SharedRaidSetting[] = [
@@ -47,6 +83,11 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 0,
     canWish: true,
     expires: EXPIRY_TIME,
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    buff: () => {},
+    moves: () => 1,
+    moveLogic: () => undefined,
+    targetingLogic: (_, __, targets) => randomItem(targets),
   },
   // 1-Star
   {
@@ -57,6 +98,51 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 4,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 7
+      opponent.currentHp *= 7
+      opponent.attack *= 3.25
+      opponent.spAttack *= 3.25
+      opponent.defense *= 3
+      opponent.spDefense *= 3
+      opponent.speed *= 2
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (_, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        const prob = Math.random()
+        if (prob < 0.5) {
+          return {...Movepool['Raid Protect']}
+        }
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Sword']}
+        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Shield']}
+        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
+          return {...Movepool['Raid Heal']}
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
   },
   // 2-Star
   {
@@ -67,6 +153,55 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 4,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 14
+      opponent.currentHp *= 14
+      opponent.attack *= 3.75
+      opponent.spAttack *= 3.75
+      opponent.defense *= 4.5
+      opponent.spDefense *= 4.5
+      opponent.speed *= 2.25
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        // Be more aggressive
+        return 4
+      }
+      if (self.currentHp / self.totalHp < 0.25) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (_, __, ___,  turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        const prob = Math.random()
+        if (prob < 0.8) {
+          return {...Movepool['Raid Protect']}
+        }
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Sword']}
+        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Shield']}
+        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
+          return {...Movepool['Raid Heal']}
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
   },
   // 3-Star
   {
@@ -77,6 +212,62 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 5,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 20
+      opponent.currentHp *= 20
+      opponent.attack *= 3.75
+      opponent.spAttack *= 3.75
+      opponent.defense *= 6
+      opponent.spDefense *= 6
+      opponent.speed *= 2.5
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        // Be more aggressive
+        return 4
+      }
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
   },
   // 4-Star
   {
@@ -87,6 +278,61 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 5,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 21.75
+      opponent.currentHp *= 21.75
+      opponent.attack *= 4
+      opponent.spAttack *= 4
+      opponent.defense *= 5.25
+      opponent.spDefense *= 5.25
+      opponent.speed *= 2.75
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        return 4
+      }
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 4
+      }
+      return 3
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
   },
   // 5-Star
   {
@@ -97,6 +343,66 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 5,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 24.75
+      opponent.currentHp *= 24.75
+      opponent.attack *= 4
+      opponent.spAttack *= 4
+      opponent.defense *= 5.5
+      opponent.spDefense *= 5.5
+      opponent.speed *= 3
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.33) {
+        // Be more aggressive
+        return 4
+      }
+      return 4
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          } else if (prob < 0.4) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.45) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          } else if (prob < 0.325) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.35) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
   },
   // 6-Star
   {
@@ -107,6 +413,66 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 6,
     canWish: false,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 22
+      opponent.currentHp *= 22
+      opponent.attack *= 4
+      opponent.spAttack *= 4
+      opponent.defense *= 6.75
+      opponent.spDefense *= 6.75
+      opponent.speed *= 3
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.15) {
+        // Be more aggressive
+        return 5
+      }
+      return 4
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          } else if (prob < 0.4) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.45) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          } else if (prob < 0.325) {
+            return {...Movepool[typedRaidMoves[self.type1]]}
+          } else if (prob < 0.35) {
+            return {...Movepool[typedRaidMoves[self.type2 ?? self.type1]]}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
   },
   // 7-Star (Tiny Raids)
   {
@@ -121,6 +487,57 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 5,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 5.75
+      opponent.currentHp *= 5.75
+      opponent.attack *= 2
+      opponent.spAttack *= 2
+      opponent.defense *= 3.25
+      opponent.spDefense *= 3.25
+      opponent.speed *= 3
+    },
+    moves: (self) => {
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0 && Math.random() < 0.5) {
+        // 50% odds
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.125) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
   },
   // 8-Star (Expert Raids)
   {
@@ -135,6 +552,62 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 6,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 8
+      opponent.currentHp *= 8
+      opponent.attack *= 3
+      opponent.spAttack *= 3
+      opponent.defense *= 4.25
+      opponent.spDefense *= 4.25
+      opponent.speed *= 3
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp < 100) {
+        return 4
+      }
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 4
+      }
+      return 3
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
   },
   // 9-Star (Grand Underground Raids)
   {
@@ -149,6 +622,68 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 6,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 6.5
+      opponent.currentHp *= 6.5
+      opponent.attack *= 3
+      opponent.spAttack *= 3
+      opponent.defense *= 4
+      opponent.spDefense *= 4
+      opponent.speed *= 2
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.1) {
+        return 4
+      } else if (pct < 0.67) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.33) {
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
   },
   // 10-Star (Legendary Raids)
   {
@@ -163,6 +698,68 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 7,
     canWish: true,
     expires: EXPIRY_TIME,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 6
+      opponent.currentHp *= 6
+      opponent.attack *= 3
+      opponent.spAttack *= 3
+      opponent.defense *= 2.25
+      opponent.spDefense *= 2.25
+      opponent.speed *= 2
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.33) {
+        return 3
+      } else if (pct < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.33) {
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
   },
   // 11-Star (Voyage Raids)
   {
@@ -174,5 +771,67 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizeCount: 7,
     canWish: false,
     expires: EXPIRY_TIME_11S,
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 4.5
+      opponent.currentHp *= 4.5
+      opponent.attack *= 2.75
+      opponent.spAttack *= 2.75
+      opponent.defense *= 2
+      opponent.spDefense *= 2
+      opponent.speed *= 1.5
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.33) {
+        return 3
+      } else if (pct < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.33) {
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
   },
 ]
