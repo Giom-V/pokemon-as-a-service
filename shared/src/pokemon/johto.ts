@@ -1485,7 +1485,7 @@ export const johtoBuilder = {
     "speed": 15,
     "eggBase": "potw-194", eggCycles: 20,
     tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'],
-    shiny: 'WILD', weight: 8.5,
+    shiny: 'WILD', weight: 8.5, syncableForms: ['paldean'], needForm: false,
   }),
   "potw-195": ensurePkmnBuilder({
     "speed": 35,
@@ -1780,7 +1780,8 @@ export const johtoBuilder = {
     "species": "Girafarig",
     tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup'],
     shiny: 'WILD', weight: 41.5,
-    "pokedex": "When it is in danger, its tail uses some sort of mysterious powers to drive away the enemy."
+    "pokedex": "When it is in danger, its tail uses some sort of mysterious powers to drive away the enemy.",
+    evolveTo: ['potw-981'],
   }),
   "potw-204": ensurePkmnBuilder({
     "levelAt": 31,
@@ -1882,7 +1883,7 @@ export const johtoBuilder = {
     "eggBase": "potw-206", eggCycles: 20,
     eggGroup: ['Field'],
     tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup', 'Crown Cup'],
-    shiny: 'WILD', weight: 14,
+    shiny: 'WILD', weight: 14, evolveTo: ['potw-982'],
   }),
   "potw-207": ensurePkmnBuilder({
     "move": ["Sand Tomb", "Wing Attack"],

@@ -2033,7 +2033,7 @@ export const kantoBuilder = {
     defense: 60,
     type1: "Fighting",
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Alolan Cup', 'Ultra Cup'],
-    shiny: 'WILD', weight: 32,
+    shiny: 'WILD', weight: 32, evolveTo: ['potw-979'],
   }),
   "potw-058": ensurePkmnBuilder({
     move: ['Flamethrower'],
@@ -4519,6 +4519,7 @@ export const kantoBuilder = {
     eggGroup: ['Field'],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup'],
     shiny: 'WILD', weight: 88.4,
+    syncableForms: ['combat_breed', 'blaze_breed', 'aqua_breed'], needForm: false,
   }),
   "potw-129": ensurePkmnBuilder({
     type1: "Water",
