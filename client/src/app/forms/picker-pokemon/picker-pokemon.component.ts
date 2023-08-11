@@ -157,12 +157,12 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
       img: Sprite.pkmn(badge.toSprite()),
       t1: pokemon.type1,
       type: [pokemon.type1],
-      hp: pokemon.hp.toString(),
-      attack: pokemon.attack.toString(),
-      defense: pokemon.defense.toString(),
-      spAttack: pokemon.spAttack.toString(),
-      spDefense: pokemon.spDefense.toString(),
-      speed: pokemon.speed.toString(),
+      hp: pokemon.hp,
+      attack: pokemon.attack,
+      defense: pokemon.defense,
+      spAttack: pokemon.spAttack,
+      spDefense: pokemon.spDefense,
+      speed: pokemon.speed,
       moves: [...pokemon.move].map(m => {
         const meta = MoveTypeMap[m]
         return {

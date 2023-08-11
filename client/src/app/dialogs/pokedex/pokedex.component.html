@@ -1,6 +1,6 @@
-<h1 mat-dialog-title *ngIf="pokemon" class="typebg {{pokemon.type1}}">
+<typed-dialog-header *ngIf="pokemon" [type]="pokemon.type1">
   {{pokemon.species}}
-</h1>
+</typed-dialog-header>
 <h2 *ngIf="badgeForm">
   {{badgeForm}} form
 </h2>
@@ -59,9 +59,10 @@
           </td>
           <td class="padding-left">
             <stats-hexagon
-                  hp="{{pokemon.hp}}" attack="{{pokemon.attack}}"
-                  defense="{{pokemon.defense}}" spattack="{{pokemon.spAttack}}"
-                  spdefense="{{pokemon.spDefense}}" speed="{{pokemon.speed}}">
+                  [hp]="pokemon.hp" [attack]="pokemon.attack"
+                  [defense]="pokemon.defense" [spattack]="pokemon.spAttack"
+                  [spdefense]="pokemon.spDefense" [speed]="pokemon.speed"
+                  [nature]="badge?.personality?.nature">
             </stats-hexagon>
           </td>
           <td>
@@ -279,9 +280,10 @@
         </move-span>
 
         <stats-hexagon
-              hp="{{pokemon.hp}}" attack="{{pokemon.mega.attack}}"
-              defense="{{pokemon.mega.defense}}" spattack="{{pokemon.mega.spAttack}}"
-              spdefense="{{pokemon.mega.spDefense}}" speed="{{pokemon.mega.speed}}">
+              [hp]="pokemon.hp" [attack]="pokemon.mega.attack"
+              [defense]="pokemon.mega.defense" [spattack]="pokemon.mega.spAttack"
+              [spdefense]="pokemon.mega.spDefense" [speed]="pokemon.mega.speed"
+              [nature]="badge?.personality?.nature">
         </stats-hexagon>
 
         <br><br>
@@ -318,9 +320,10 @@
         </move-span>
 
         <stats-hexagon
-              hp="{{pokemon.hp}}" attack="{{pokemon.megax.attack}}"
-              defense="{{pokemon.megax.defense}}" spattack="{{pokemon.megax.spAttack}}"
-              spdefense="{{pokemon.megax.spDefense}}" speed="{{pokemon.megax.speed}}">
+              [hp]="pokemon.hp" [attack]="pokemon.megax.attack"
+              [defense]="pokemon.megax.defense" [spattack]="pokemon.megax.spAttack"
+              [spdefense]="pokemon.megax.spDefense" [speed]="pokemon.megax.speed"
+              [nature]="badge?.personality?.nature">
         </stats-hexagon>
 
         <br><br>
@@ -357,9 +360,10 @@
         </move-span>
 
         <stats-hexagon
-              hp="{{pokemon.hp}}" attack="{{pokemon.megay.attack}}"
-              defense="{{pokemon.megay.defense}}" spattack="{{pokemon.megay.spAttack}}"
-              spdefense="{{pokemon.megay.spDefense}}" speed="{{pokemon.megay.speed}}">
+              [hp]="pokemon.hp" [attack]="pokemon.megay.attack"
+              [defense]="pokemon.megay.defense" [spattack]="pokemon.megay.spAttack"
+              [spdefense]="pokemon.megay.spDefense" [speed]="pokemon.megay.speed"
+              [nature]="badge?.personality?.nature">
         </stats-hexagon>
 
         <br><br>

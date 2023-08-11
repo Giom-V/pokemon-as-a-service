@@ -18,9 +18,10 @@
     <small>
       <strong>{{hover.nature}}</strong> Nature</small>
     <br><br>
-    <stats-hexagon id="hexagon" hp="{{hover.hp}}" attack="{{hover.attack}}"
-        defense="{{hover.defense}}" spattack="{{hover.spAttack}}"
-        spdefense="{{hover.spDefense}}" speed="{{hover.speed}}">
+    <stats-hexagon id="hexagon" [hp]="hover.hp" [attack]="hover.attack"
+        [defense]="hover.defense" [spattack]="hover.spAttack"
+        [spdefense]="hover.spDefense" [speed]="hover.speed"
+        [nature]="hover.nature">
     </stats-hexagon>
     <br>
     <small id="moveset">

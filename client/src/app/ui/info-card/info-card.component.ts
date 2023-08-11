@@ -10,12 +10,12 @@ export interface HoverSelection {
   img: string
   t1: string
   type: Type[]
-  hp: string
-  attack: string
-  defense: string
-  spAttack: string
-  spDefense: string
-  speed: string
+  hp: number
+  attack: number
+  defense: number
+  spAttack: number
+  spDefense: number
+  speed: number
   moves: {
     name: string
     type: Type
@@ -23,7 +23,7 @@ export interface HoverSelection {
   key: string
   ball: string
   location: string
-  nature: string
+  nature: Nature
 }
 
 @Component({
@@ -47,17 +47,17 @@ export class InfoCardComponent {
       img: '',
       t1: '',
       type: [],
-      hp: '0',
-      attack: '0',
-      defense: '0',
-      spAttack: '0',
-      spDefense: '0',
-      speed: '0',
+      hp: 0,
+      attack: 0,
+      defense: 0,
+      spAttack: 0,
+      spDefense: 0,
+      speed: 0,
       moves: [],
       key: '',
       ball: '',
       location: '',
-      nature: '',
+      nature: 'Hardy',
     }
   }
 

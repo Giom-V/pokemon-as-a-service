@@ -99,6 +99,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import {MatMenuModule} from '@angular/material/menu';
 import { SpriteCraftingComponent } from './ui/sprite-crafting/sprite-crafting.component';
 import { InfoCardComponent } from './ui/info-card/info-card.component';
+import { TypedDialogHeaderComponent } from './ui/typed-dialog-header/typed-dialog-header.component';
 
 @NgModule({
   declarations: [
@@ -175,6 +176,7 @@ import { InfoCardComponent } from './ui/info-card/info-card.component';
     PrideFlagComponent,
     SpriteCraftingComponent,
     InfoCardComponent,
+    TypedDialogHeaderComponent,
   ],
   imports: [
     BrowserModule,
