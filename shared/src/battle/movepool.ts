@@ -10694,13 +10694,13 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const log = new Log()
       removeCondition(inp.caster, 'PoisonBad')
-      if (inp.caster.status!.name === 'Burn') {
+      if (inp.caster.status?.name === 'Burn') {
         log.add(`${inp.caster.species} is no longer burned`)
       }
-      if (inp.caster.status!.name === 'Paralyzed') {
+      if (inp.caster.status?.name === 'Paralyzed') {
         log.add(`${inp.caster.species} is no longer paralyzed`)
       }
-      if (inp.caster.status!.name === 'Poison') {
+      if (inp.caster.status?.name === 'Poison') {
         log.add(`${inp.caster.species} is no longer poisoned`)
       }
       inp.caster.status = undefined
