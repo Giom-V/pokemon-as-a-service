@@ -1801,7 +1801,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Mr_Mime, {form: 'galarian'}),
       }
     },
-    usable: () => false, // FIXME
+    usable: () => true,
     consumes: () => true,
   },
   sweetapple: {
@@ -2026,7 +2026,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Decidueye, {form: 'hisuian'})
       }
     },
-    usable: () => false,
+    usable: () => false, // FIXME
     consumes: () => true,
   },
   sweetstrawberry: {
