@@ -1114,7 +1114,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'The Crowned Sword',
   gate: CATCH_CHARM_SWSH,
   hint: ['In the forest, you see a flash of cyan and hear a loud howl.'],
-  encounter: P.Zacian,
+  encounter: Potw(P.Zacian, {form: 'hero_of_many_battles'}),
   item: 'rustedsword',
   recyclable: true,
 }, {
@@ -1124,7 +1124,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'The Crowned Shield',
   gate: CATCH_CHARM_SWSH,
   hint: ['In the forest, you see a flash of magenta and hear a loud howl.'],
-  encounter: P.Zamazenta,
+  encounter: Potw(P.Zamazenta, {form: 'hero_of_many_battles'}),
   item: 'rustedshield',
   recyclable: true,
 }, {
@@ -1189,6 +1189,35 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_SWSH,
   hint: ['From an old journal, you hear about a rare Pokémon living in the depths of the ruins.'],
   encounter: P.Regidrago,
+  recyclable: true,
+}, {
+  docId: L.GLASTRIER,
+  quest: L.Glastrier,
+  badge: 'glastrier',
+  title: 'The Ice Horse of the Crown Tundra',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['The people of Freezington speak of a horse with a chilling neigh'],
+  encounter: P.Glastrier,
+  recyclable: true,
+  item: 'reinsofunityglacier',
+}, {
+  docId: L.SPECTRIER,
+  quest: L.Spectrier,
+  badge: 'spectrier',
+  title: 'The Nightmare Horse of the Crown Tundra',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['The people of Freezington speak of a horse with a grim neigh'],
+  encounter: P.Spectrier,
+  recyclable: true,
+  item: 'reinsofunityspectral',
+}, {
+  docId: L.CALYREX,
+  quest: L.Calyrex,
+  badge: 'calyrex',
+  title: 'The High King with the Crown',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['In the town of Freezington, an ancient memorial is dedicated to a strange Pokémon.'],
+  encounter: P.Calyrex,
   recyclable: true,
 }]
 
@@ -1267,13 +1296,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 6 && // July (6)
-    legendaryDate.getUTCDate() <= 12 // July 12th
+  return legendaryDate.getUTCMonth() === 6 && // August (7)
+    legendaryDate.getUTCDate() <= 17 // August 17th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyZeraora1',
   badge: 'potw-807-shiny',
   boss: Potw(P.Zeraora, {shiny: true, var: 1}),
@@ -2175,8 +2204,8 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   title: 'Shiny Living Dex',
   condition: (r) => {
     const valid = Object.entries(r.pokemon) 
-      .filter(([key, count]) => new Badge(key).personality.shiny)
-      .map(([key, count]) => count)
+      .filter(([key]) => new Badge(key).personality.shiny)
+      .map(([, count]) => count)
     if (valid.length) return valid.reduce((pre, curr) => pre + curr)
     return 0
   },
@@ -2214,8 +2243,8 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   title: 'Honey, I shrunk the Pokémon',
   condition: (r) => {
     const valid = Object.entries(r.pokemon) 
-      .filter(([key, count]) => new Badge(key).size === 'xxs')
-      .map(([key, count]) => count)
+      .filter(([key]) => new Badge(key).size === 'xxs')
+      .map(([, count]) => count)
     if (valid.length) return valid.reduce((pre, curr) => pre + curr)
     return 0
   },
@@ -2229,8 +2258,8 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   title: 'Honey, I grew the Pokémon',
   condition: (r) => {
     const valid = Object.entries(r.pokemon) 
-      .filter(([key, count]) => new Badge(key).size === 'xxl')
-      .map(([key, count]) => count)
+      .filter(([key]) => new Badge(key).size === 'xxl')
+      .map(([, count]) => count)
     if (valid.length) return valid.reduce((pre, curr) => pre + curr)
     return 0
   },
@@ -2244,8 +2273,8 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   title: 'Pokémon Giants',
   condition: (r) => {
     const valid = Object.entries(r.pokemon) 
-      .filter(([key, count]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
-      .map(([key, count]) => count)
+      .filter(([key]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
+      .map(([, count]) => count)
     if (valid.length) return valid.reduce((pre, curr) => pre + curr)
     return 0
   },
