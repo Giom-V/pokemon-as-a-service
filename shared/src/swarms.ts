@@ -5,24 +5,24 @@ import * as P from './type-pokemon'
 
 /**
  * ```@markdown
- * potw-001 Bulbasaur (2)
- * potw-004 Charmander (2)
- * potw-682 Spritzee (1)
- * potw-161 Sentret (1)
- * potw-884 Duraludon (1)
- * potw-779 Bruxish (1)
- * potw-010 Caterpie (1)
- * potw-037-alolan Vulpix (1)
- * 26 votes in total
+ * - potw-010 Caterpie (2)
+ * - potw-133 Eevee (2)
+ * - potw-001 Bulbasaur (2)
+ * - potw-218 Slugma (1)
+ * - potw-814 Raboot (1)
+ * - potw-007 Squirtle (1)
+ * - potw-393 Piplup (1)
+ * - potw-036 Clefable (1)
+ * **24** votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Bulbasaur,
-  'Asia': P.Charmander,
-  'Australia / New Zealand': P.Spritzee,
-  'Mediterranean': P.Bruxish,
-  'North America': P.Duraludon,
-  "North Europe": P.Sentret,
-  "Pacific Islands": Potw(P.Vulpix, {form: 'alolan'}),
-  "South America": P.Caterpie,
+  'Africa / Middle East': P.Slugma,
+  'Asia': P.Eevee,
+  'Australia / New Zealand': P.Bulbasaur,
+  'Mediterranean': P.Squirtle,
+  'North America': P.Scorbunny,
+  "North Europe": P.Caterpie,
+  "Pacific Islands": P.Clefairy,
+  "South America": P.Piplup,
 }
