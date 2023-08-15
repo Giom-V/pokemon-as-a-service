@@ -1,7 +1,7 @@
 import { assert } from '@fleker/gents'
 import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
-import { CATCH_CHARM_DPPT, CATCH_CHARM_SWSH, CATCH_CHARM_XY, LegendaryQuest, requireItem, requirePotw, requireType, simpleRequirePotwArr } from "./legendary-quests"
+import { CATCH_CHARM_DPPT, CATCH_CHARM_SWSH, CATCH_CHARM_XY, LegendaryQuest, requireItem, requireType, simpleRequirePotwArr } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./items-list"
 import * as P from './type-pokemon'
@@ -140,6 +140,26 @@ function craftPokepuff(input: Partial<Record<ItemId, number>>, output: ItemId): 
       }, {
         completed: (r) => r.researchCompleted >= 180,
         msg: 'Professor Sycamore may provide you with a starting recipe.'
+      }]
+    }
+  }
+}
+
+function craftHisuiCake(input: ItemId, output: ItemId): Recipe {
+  return {
+    category: 'bait',
+    input: {
+      [input]: 1,
+      cakelurebase: 1,
+    },
+    output,
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Professor Magnola speaks of the ancient Hisui region.'
+      }, {
+        completed: requireItem('legendplate'),
+        msg: 'Until you uncover the ultimate power of the legendary Pokémon Arceus, these recipes will be a mystery.'
       }]
     }
   }
@@ -820,6 +840,11 @@ export const Recipes = {
   pokepuffmocha: craftPokepuff({lansat: 1, spelon: 1, razz: 2}, 'pokepuffmocha'),
   // Petaya on top, dark/blue color
   pokepuffspice: craftPokepuff({petaya: 1, bluk: 2, belue: 1}, 'pokepuffspice'),
+  cakebean: craftHisuiCake('plumpbeans', 'cakebean'),
+  cakegrain: craftHisuiCake('heartygrains', 'cakegrain'),
+  cakehoney: craftHisuiCake('dazzlinghoney', 'cakehoney'),
+  cakemushroom: craftHisuiCake('springymushroom', 'cakemushroom'),
+  cakesalt: craftHisuiCake('crunchysalt', 'cakesalt'),
 }
 
 export type RecipeId = keyof typeof Recipes
