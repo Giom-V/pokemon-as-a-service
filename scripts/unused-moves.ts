@@ -94,6 +94,9 @@ const potwIntroducedGen8: MoveId[] = [
   'U-turn', 'Volt Switch', 'Flip Turn', 'Circle Throw', 'Dragon Tail',
   'Rapid Spin', 'Memento', 'Rolling Kick', 'Super Fang',
   'Stockpile', 'Spit Up', 'Swallow', 'Hold Hands',
+  // 'Disable', 'Mirror Move', 'Thief', 'Lock-On', 'Mind Reader',
+  // 'Encore', 'Nightmare', 'Curse', 'Covet', 'Copycat',
+  // 'Heal Block', 'Sucker Punch',
 ]
 
 const var5: MoveId[] = [

@@ -23,16 +23,9 @@ export interface Pokemon extends PokemonDoc {
    * Temporary conditions that are not considered major status effects, like
    * Flinch.
    */
-  conditions?: Status[]
+  conditions: Status[]
   movepool: Move[]
   fainted: boolean
-  moves: {
-    /**
-     * Used to track last move it was hit by, for Counter & Mirror Coat
-     * @deprecated We should move this to Conditions
-     */
-    lastMove?: MoveId
-  }
   statBuffs: Record<Stat, number>
   targetingLogic?: TargetSelection,
   moveLogic?: MoveSelection,
@@ -243,6 +236,7 @@ interface StatusField {
   rageFist?: number
   stockpile?: number
   criticalHits?: number
+  selectedMove?: Move
   moves?: MoveId[]
   movepool?: Move[]
 }
@@ -515,6 +509,7 @@ export const logHeal = (target: Pokemon, damage: number) => {
   const heal = -damage
   const log = new Log()
   if (target.fainted) return log // Don't beat a dead horse
+  if (getCondition(target, 'HealBlocked')) return log
   const hpCurrent = Math.floor(target.currentHp)
   target.currentHp = Math.min(Math.max(Math.floor(target.currentHp - heal), 0), target.totalHp)
   log.add(`${target.species}: ${hpCurrent} -> ${target.currentHp}`)

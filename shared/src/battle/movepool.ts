@@ -1992,17 +1992,17 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (input) => {
       const {caster, move, target} = input
-      if (!caster.moves.lastMove) {
-        return new Log()
+      const lastMoveCondition = getCondition(caster, 'LastDamage')
+      if (!lastMoveCondition) {
+        move.failed = true
+        return new Log().add('Nothing happened')
       }
-      const hp = caster['metalBurstLastHp'] || caster.totalHp
-      const delta = hp - caster.currentHp
+      const delta = lastMoveCondition.p!.dmg!
       if (delta < 0) {
         // Healed
         move.failed = true
         return new Log().add('Nothing happened')
       }
-      caster['metalBurstLastHp'] = caster.currentHp
       return applyStaticDamage(target, delta * 1.5, input)
     },
     onBeforeMove: ({move}) => {
@@ -2081,9 +2081,10 @@ export const Movepool: Movepool = {
     zMoveFx: 'Heal',
     onBeforeMove: noop,
     onAfterMove: ({caster, target, move}) => {
-      if (target.moves.lastMove) {
-        const lastMove = target.moves.lastMove
-        const lastMoveType = Movepool[lastMove].type
+      const targetLastMove = getCondition(target, 'LastMove')
+      if (targetLastMove) {
+        const lastMove = targetLastMove.p!.selectedMove!
+        const lastMoveType = lastMove.type
         const types: Type[] = ['Bug', 'Dark', 'Dragon', 'Ground', 'Fighting', 'Fire', 'Ice', 'Steel',
           'Grass', 'Psychic', 'Fairy', 'Flying', 'Water', 'Ghost', 'Rock',
           'Poison', 'Electric']
@@ -2122,6 +2123,39 @@ export const Movepool: Movepool = {
       return new Log().add(`It failed...`)
     }
   },
+  'Copycat': {
+    name: 'Copycat', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The user counters the target by using the same exact move.',
+    onBeforeMove: (input) => {
+      const log = new Log()
+      const {move} = input
+      const updatedMoveCondition = getCondition(input.target, 'LastMove')
+      if (!updatedMoveCondition) {
+        input.move.failed = true
+        return new Log().add('There were moves to copy')
+      }
+      const updatedMove = updatedMoveCondition.p!.selectedMove!
+      move.name = updatedMove.name
+      log.add(`Copycat became ${move.name}!`)
+      if (move.accuracy !== Infinity) {
+        // Keep perfect accuracy for tests/Lock-On
+        move.accuracy = updatedMove.accuracy
+      }
+      move.attackKey = updatedMove.attackKey
+      move.defenseKey = updatedMove.defenseKey
+      move.criticalHit = updatedMove.criticalHit
+      move.power = updatedMove.power
+      move.type = updatedMove.type
+      move.aoe = updatedMove.aoe
+      move.onAfterMove = updatedMove.onAfterMove
+      log.push(updatedMove.onBeforeMove?.(input))
+      return log
+    },
+    onAfterMove: nop,
+  },
   'Core Enforcer': {
     name: 'Core Enforcer',
     accuracy: 1,
@@ -2130,7 +2164,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.2,
     type: 'Dragon',
-    flavor: "The power of many is condensed into one incredible strike. Oh dear it's quite strong.",
+    flavor: "The power of many is condensed into one incredible strike. Oh my, it's quite strong.",
     aoe: 'Single Opponent',
     // No secondary move effect
   },
@@ -2201,22 +2235,22 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (input) => {
       const {caster, move, target} = input
-      if (!caster.moves.lastMove) {
-        return new Log()
+      const lastMoveCondition = getCondition(caster, 'LastDamage')
+      if (!lastMoveCondition) {
+        move.failed = true
+        return new Log().add('Nothing happened')
       }
-      const lastMove = Movepool[caster.moves.lastMove]
+      const lastMove = lastMoveCondition.p!.selectedMove!
       if (lastMove.attackKey === 'spAttack') {
         move.failed = true
         return new Log().add('Nothing happened')
       }
-      const hp = caster['counterLastHp'] || caster.totalHp
-      const delta = hp - caster.currentHp
+      const delta = lastMoveCondition.p!.dmg
       if (delta < 0) {
         // Healed
         move.failed = true
         return new Log().add('Nothing happened')
       }
-      caster['counterLastHp'] = caster.currentHp
       return applyStaticDamage(target, delta * 2, input)
     },
     onBeforeMove: ({move}) => {
@@ -2235,6 +2269,30 @@ export const Movepool: Movepool = {
       field.sides.Your = {...field.sides.Opposing}
       field.sides.Opposing = {...yourSide}
       return new Log().add('The sides of the field swapped')
+    }
+  },
+  'Covet': {
+    name: 'Covet', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user nonchalantly walks forward to steal whatever the opponent is holding.',
+    onAfterMove: (inp) => {
+      if (inp.caster.heldItem) {
+        return new Log() // can't steal something else
+      }
+      if (!inp.target.heldItem) {
+        return new Log() // can't steal nothing
+      }
+      if (inp.caster.heldItemConsumed) {
+        return new Log() // can't steal used item
+      }
+      inp.caster.heldItem = inp.target.heldItem
+      inp.caster.heldItemKey = inp.target.heldItemKey
+      inp.caster.heldItemConsumed = inp.target.heldItemConsumed
+      inp.caster.heldItemTotallyConsumed = false // Won't remove it from your bag
+      const {label} = ITEMS[inp.target.heldItemKey!]
+      return new Log().add(`${inp.prefix} ${inp.caster.species} stole ${inp.target.species}'s ${label}`)
     }
   },
   Crabhammer: {
@@ -2321,6 +2379,26 @@ export const Movepool: Movepool = {
       move.power = Math.max(1.5 * (target.currentHp / target.totalHp), 0.2)
       return new Log()
     },
+  },
+  'Curse': {
+    name: 'Curse', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent', zMoveFx: 'AtkBuff1',
+    flavor: "Raises physical stats while dropping speed. This move works differently on Ghost-type Pokémon.",
+    onAfterMove: (inp) => {
+      const log = new Log()
+      if (inp.caster.type1 === 'Ghost' || inp.caster.type2 === 'Ghost') {
+        log.push(logDamage(inp.caster, inp.caster.totalHp / 2, true))
+        log.push(APPLY_TEMP_STATUS(inp.target, {...ConditionMap['Cursed']},
+          `A ghastly curse was placed upon ${inp.target.species}`))
+      } else {
+        log.push(BUFF_STAT(inp.caster, inp, 'speed', -1))
+        log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
+        log.push(BUFF_STAT(inp.caster, inp, 'defense', 1))
+      }
+      return log
+    }
   },
   Cut: {
     name: 'Cut', type: 'Normal',
@@ -2522,6 +2600,38 @@ export const Movepool: Movepool = {
         return Sleep(inp, 1)
       }
       return new Log()
+    }
+  },
+  'Disable': {
+    name: 'Disable', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The use of telekinetic power disables the last move that the opponent used.',
+    onBeforeMove: (inp) => {
+      inp.move.type = 'Status'
+      const targetMove = getCondition(inp.target, 'LastMove')
+      if (!targetMove) {
+        inp.move.failed = true
+        return new Log().add('It failed...')
+      }
+      if (!targetMove.p?.selectedMove) {
+        inp.move.failed = true
+        return new Log().add('It failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      const targetMoveCondition = getCondition(inp.target, 'LastMove')
+      const targetMove = targetMoveCondition!.p!.selectedMove!
+      const mIndex = inp.target.movepool.findIndex(m => m.name === targetMove.name)
+      if (mIndex === -1) {
+        inp.move.failed = true
+        return new Log().add('It failed...')
+      }
+      inp.target.move.splice(mIndex, 1)
+      inp.target.movepool.splice(mIndex, 1)
+      return new Log().add(`${inp.prefix} ${inp.target.species}'s ${targetMove.name} was disabled`)
     }
   },
   'Disarming Voice': {
@@ -3156,6 +3266,38 @@ export const Movepool: Movepool = {
     flavor: 'The user exhales a small flame. It might burn the target.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Burn(inp, 0.1),
+  },
+  Encore: {
+    name: 'Encore', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The user stirs up a large round of applause. The opponent must keep using the same move until the applause stops.',
+    onBeforeMove: (inp) => {
+      const lastMoveCondition = getCondition(inp.target, 'LastMove')
+      if (!lastMoveCondition) {
+        inp.move.failed = true
+        return new Log().add('There is nothing to encore...')
+      }
+      inp.move.type = 'Status'
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      const lastMoveCondition = getCondition(inp.target, 'LastMove')
+      const {selectedMove} = lastMoveCondition!.p!
+      const moves = inp.target.move
+      const movepool = inp.target.movepool
+      const encore = {...ConditionMap['Encoring']}
+      encore.p = { moves, movepool }
+      const mIndex = inp.target.movepool.findIndex(m => m.name === selectedMove.name)
+      if (mIndex === -1) {
+        inp.move.failed = true
+        return new Log().add('The move could not be encored')
+      }
+      inp.target.move.splice(mIndex, 1)
+      inp.target.movepool.splice(mIndex, 1)
+      return new Log().add(`${inp.target.species} has received an encore`)
+    }
   },
   Endeavor: {
     name: 'Endeavor',
@@ -4101,7 +4243,7 @@ export const Movepool: Movepool = {
       }
       return new Log()
     },
-    onAfterMove: ({target, caster, move}) => {
+    onAfterMove: ({target, caster}) => {
       const condition = {...ConditionMap['Future Seen']}
       const atkStat = caster.spAttack
       const stab = (() => {
@@ -4618,6 +4760,18 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Heal Block': {
+    name: 'Heal Block', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    aoe: 'Nearby Opponents', zMoveFx: 'SpAtkBuff2',
+    flavor: 'Casts a mystical spell which prevents affected targets from any healing.',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['HealBlocked']},
+        `${inp.target.species} has been blocked from healing`)
+    }
+  },
   'Heal Order': {
     name: 'Heal Order',
     accuracy: Infinity,
@@ -4764,7 +4918,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'The user strikes with a mysterious power. Even the type of the move might change!',
     aoe: 'Single Opponent',
-    onGetType: (caster, __, move) => {
+    onGetType: (caster) => {
       if (!caster['hiddenPowerType']) {
         caster['hiddenPowerType'] = randomItem([
           'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
@@ -5675,6 +5829,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => DefNerf(inp.target, inp, 0.2),
   },
+  'Lock-On': {
+    name: 'Lock-On', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self', zMoveFx: 'SpdBuff1',
+    flavor: 'The user takes aim carefully. Its next move will always hit.',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.GuaranteedHit},
+        `${inp.caster.species} has acquired a lock.`)
+    }
+  },
   'Lovely Kiss': {
     name: 'Lovely Kiss', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Single Opponent',
@@ -5743,13 +5909,13 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const log = new Log()
       removeCondition(inp.caster, 'PoisonBad')
-      if (inp.caster.status!.name === 'Burn') {
+      if (inp.caster.status?.name === 'Burn') {
         log.add(`${inp.caster.species} is no longer burned`)
       }
-      if (inp.caster.status!.name === 'Paralyzed') {
+      if (inp.caster.status?.name === 'Paralyzed') {
         log.add(`${inp.caster.species} is no longer paralyzed`)
       }
-      if (inp.caster.status!.name === 'Poison') {
+      if (inp.caster.status?.name === 'Poison') {
         log.add(`${inp.caster.species} is no longer poisoned`)
       }
       inp.caster.status = undefined
@@ -6024,17 +6190,17 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (input) => {
       const {caster, move, target} = input
-      if (!caster.moves.lastMove) {
-        return new Log()
+      const lastMoveCondition = getCondition(caster, 'LastDamage')
+      if (!lastMoveCondition) {
+        move.failed = true
+        return new Log().add('Nothing happened')
       }
-      const hp = caster['metalBurstLastHp'] || caster.totalHp
-      const delta = hp - caster.currentHp
+      const delta = lastMoveCondition.p!.dmg!
       if (delta < 0) {
         // Healed
         move.failed = true
         return new Log().add('Nothing happened')
       }
-      caster['metalBurstLastHp'] = caster.currentHp
       return applyStaticDamage(target, delta * 1.5, input)
     },
     onBeforeMove: ({move}) => {
@@ -6155,6 +6321,18 @@ export const Movepool: Movepool = {
       return logDamage(inp.caster, inp.caster.totalHp / 2, true)
     }
   },
+  'Mind Reader': {
+    name: 'Mind Reader', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self', zMoveFx: 'SpAtkBuff1',
+    flavor: 'The user reads the opponent so that its next attack will always hit.',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.GuaranteedHit},
+        `${inp.caster.species} has tracked the opponent's movement.`)
+    }
+  },
   Minimize: {
     name: 'Minimize', type: 'Normal', aoe: 'Self',
     attackKey: 'attack', defenseKey: 'defense',
@@ -6190,28 +6368,61 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (input) => {
       const {caster, target, move} = input
-      if (!caster.moves.lastMove) {
-        return new Log()
+      const lastMoveCondition = getCondition(caster, 'LastDamage')
+      if (!lastMoveCondition) {
+        move.failed = true
+        return new Log().add('Nothing happened')
       }
-      const lastMove = Movepool[caster.moves.lastMove]
+      const lastMove = lastMoveCondition.p!.selectedMove!
       if (lastMove.attackKey === 'attack') {
         move.failed = true
         return new Log().add('Nothing happened')
       }
-      const hp = caster['mirrorCoatLastHp'] || caster.totalHp
-      const delta = hp - caster.currentHp
+      const delta = lastMoveCondition.p!.dmg!
       if (delta < 0) {
         // Healed
         move.failed = true
         return new Log().add('Nothing happened')
       }
-      caster['mirrorCoatLastHp'] = caster.currentHp
       return applyStaticDamage(target, delta * 2, input)
     },
     onBeforeMove: ({move}) => {
       move.power = 0
       return nop()
     },
+  },
+  'Mirror Move': {
+    name: 'Mirror Move', type: 'Flying',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: 'The user counters the target by using the same exact move.',
+    onBeforeMove: (input) => {
+      const log = new Log()
+      const {move} = input
+      const updatedMoveCondition = getCondition(input.target, 'LastMove')
+      if (!updatedMoveCondition) {
+        input.move.failed = true
+        return new Log().add('There were moves to mirror')
+      }
+      const updatedMove = updatedMoveCondition.p!.selectedMove!
+      move.name = updatedMove.name
+      log.add(`Mirror Move became ${move.name}!`)
+      if (move.accuracy !== Infinity) {
+        // Keep perfect accuracy for tests/Lock-On
+        move.accuracy = updatedMove.accuracy
+      }
+      move.attackKey = updatedMove.attackKey
+      move.defenseKey = updatedMove.defenseKey
+      move.criticalHit = updatedMove.criticalHit
+      move.power = updatedMove.power
+      move.type = updatedMove.type
+      move.aoe = updatedMove.aoe
+      move.onAfterMove = updatedMove.onAfterMove
+      log.push(updatedMove.onBeforeMove?.(input))
+      return log
+    },
+    onAfterMove: nop,
   },
   'Mirror Shot': {
     name: 'Mirror Shot', type: 'Steel',
@@ -6771,6 +6982,24 @@ export const Movepool: Movepool = {
       return new Log()
     }
   },
+  'Nightmare': {
+    name: 'Nightmare', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    aoe: 'Single Opponent',
+    flavor: "Places a bad dream in the sleeping target's head. It will damage them for several turns.",
+    onBeforeMove: (inp) => {
+      if (inp.target.status?.name !== 'Asleep') {
+        inp.move.failed = true
+        return new Log().add('It failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['Nightmaring']},
+        `${inp.target.species} started having a nightmare`)
+    }
+  },
   'Night Shade': {
     name: 'Night Shade',
     accuracy: 1,
@@ -6951,7 +7180,7 @@ export const Movepool: Movepool = {
         droopy: false,
         stretchy: false,
       }
-      for (const c of inp.casters) {
+      // for (const c of inp.casters) {
         // if (c.badge.id === Tatsugiri) {
         //   if (c.badge.personality.form === 'curly') {
         //     forms.curly = true
@@ -6963,7 +7192,7 @@ export const Movepool: Movepool = {
         //     forms.stretchy = true
         //   }
         // }
-      }
+      // }
       const log = new Log()
       if (forms.curly) {
         log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
@@ -7439,7 +7668,7 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     flavor: 'The user swaps its attack and defense stats.',
     aoe: 'Self',
-    onAfterMove: ({caster, target}) => {
+    onAfterMove: ({caster}) => {
       const casterAtk = caster.attack
       caster.attack = caster.defense
       caster.defense = casterAtk
@@ -10038,6 +10267,22 @@ export const Movepool: Movepool = {
       return log
     },
   },
+  'Sucker Punch': {
+    name: 'Sucker Punch', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.9, accuracy: 1, criticalHit: 1, priority: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'Before the target gets to make an attack, the user strikes first.',
+    onBeforeMove: (inp) => {
+      const targetMoveCondition = getCondition(inp.target, 'NextMove')
+      const move = targetMoveCondition.p!.selectedMove!
+      if (move.power === 0) {
+        inp.move.failed = true
+        return new Log().add('But it failed...')
+      }
+      return new Log()
+    }
+  },
   'Sunny Day': {
     name: 'Sunny Day',
     accuracy: Infinity,
@@ -10544,6 +10789,30 @@ export const Movepool: Movepool = {
       }
       return new Log()
     },
+  },
+  'Thief': {
+    name: 'Thief', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'The user rushes forward to steal whatever the opponent is holding.',
+    onAfterMove: (inp) => {
+      if (inp.caster.heldItem) {
+        return new Log() // can't steal something else
+      }
+      if (!inp.target.heldItem) {
+        return new Log() // can't steal nothing
+      }
+      if (inp.caster.heldItemConsumed) {
+        return new Log() // can't steal used item
+      }
+      inp.caster.heldItem = inp.target.heldItem
+      inp.caster.heldItemKey = inp.target.heldItemKey
+      inp.caster.heldItemConsumed = inp.target.heldItemConsumed
+      inp.caster.heldItemTotallyConsumed = false // Won't remove it from your bag
+      const {label} = ITEMS[inp.target.heldItemKey!]
+      return new Log().add(`${inp.prefix} ${inp.caster.species} stole ${inp.target.species}'s ${label}`)
+    }
   },
   'Thousand Arrows': {
     name: 'Thousand Arrows', type: 'Ground',

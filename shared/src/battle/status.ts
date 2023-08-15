@@ -1152,6 +1152,96 @@ const CriticalHits = assert<Status>({
   }
 })
 
+const LastMove = assert<Status>({
+  name: 'LastMove', turnsActive: 0,
+  p: {
+    selectedMove: undefined,
+  }
+})
+
+const LastDamage = assert<Status>({
+  name: 'LastDamage', turnsActive: 0,
+  p: {
+    selectedMove: undefined,
+  }
+})
+
+const NextMove = assert<Status>({
+  name: 'NextMove', turnsActive: 0,
+  p: {
+    selectedMove: undefined,
+  }
+})
+
+const GuaranteedHit = assert<Status>({
+  name: 'GuaranteedHit', turnsActive: 0,
+  onTargetMove: (inp) => {
+    const status = getCondition(inp.caster, 'GuranteedHit')
+    if (status) {
+      inp.move.accuracy = Infinity
+    }
+    return new Log()
+  },
+  onTurnEnd: (caster, status) => {
+    if (status.turnsActive > 2) {
+      removeCondition(caster, 'GuranteedHit')
+    }
+    return new Log()
+  }
+})
+
+const Encoring = assert<Status>({
+  name: 'Encoring', turnsActive: 0,
+  onTurnEnd: (caster, status) => {
+    if (status.turnsActive >= 3) {
+      const {moves, movepool} = status.p!
+      removeCondition(caster, 'Encoring')
+      caster.move = moves!
+      caster.movepool = movepool!
+      return new Log().add(`${caster.species} finished their encore`)
+    }
+    return new Log()
+  }
+})
+
+const Nightmaring = assert<Status>({
+  name: 'Nightmaring',
+  turnsActive: 0,
+  onTurnEnd: (target) => {
+    const log = new Log()
+    if (target.status?.name === 'Asleep') {
+      log.add(`${target.species} is having a nightmare`)
+      if (getCondition(target, 'Raid')) {
+        log.push(logDamage(target, target.totalHp / 64, true))
+      } else {
+        log.push(logDamage(target, target.totalHp / 4, true))
+      }
+    } else {
+      removeCondition(target, 'Nightmaring')
+    }
+    return log
+  },
+})
+
+const Cursed = assert<Status>({
+  name: 'Cursed',
+  turnsActive: 0,
+  onTurnEnd: (target) => {
+    const log = new Log()
+    log.add(`${target.species} is struck by the power of the curse`)
+    if (getCondition(target, 'Raid')) {
+      log.push(logDamage(target, target.totalHp / 64, true))
+    } else {
+      log.push(logDamage(target, target.totalHp / 4, true))
+    }
+    return log
+  },
+})
+
+const HealBlocked = assert<Status>({
+  name: 'HealBlocked', turnsActive: 0,
+})
+
 const Terastalized = assert<Status>({
   name: 'Terastalized', turnsActive: 0,
   onTargetMove: (inp) => {
@@ -1580,6 +1670,14 @@ export const ConditionMap = {
   Stockpiling,
   SaltCure,
   CriticalHits,
+  LastMove,
+  LastDamage,
+  NextMove,
+  GuaranteedHit,
+  Encoring,
+  Nightmaring,
+  Cursed,
+  HealBlocked,
 }
 
 export type StatusId = keyof typeof StatusMap;

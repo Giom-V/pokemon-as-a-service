@@ -94,6 +94,18 @@ export function getCasterTurnMove(caster: Pokemon, casters: Pokemon[], targets: 
 
   log.move = move
   log.target = target
+
+  // Preload the selected move, which may be used for moves such as
+  // 'Sucker Punch'
+  const condition = getCondition(caster, 'NextMove')
+  if (!condition) {
+    const nextMove = {...ConditionMap['NextMove']}
+    nextMove.p = {selectedMove: move}
+    caster.conditions.push(nextMove)
+  } else {
+    condition.p = {selectedMove: move}
+  }
+
   return log
 }
 
@@ -439,7 +451,7 @@ export function attack(params: AttackParams): Log {
 
   const statusLog = new Log()
   const tempStatusLog = new Log();
-  const effectArray: any[] = []
+  const effectArray: {accuracy: number, failed: boolean}[] = []
   const originalAccuracy = move.accuracy
   // This might be verbose
   targetList.forEach(target => {
@@ -629,7 +641,17 @@ export function attack(params: AttackParams): Log {
       adjustedDmg = Math.min(dmg, target.currentHp)
       if (move.power > 0) {
         log.push(logDamage(target, adjustedDmg))
-        target.moves.lastMove = move.name as MoveId
+        // Now that the move successfully occurred, update this to be the
+        // caster's last-used move that dealt damage. This may be used for
+        // counterattacks such as 'Counter'.
+        const condition = getCondition(caster, 'LastDamage')
+        if (!condition) {
+          const lastDamage = {...ConditionMap['LastDamage']}
+          lastDamage.p = {selectedMove: move, dmg: adjustedDmg}
+          caster.conditions.push(lastDamage)
+        } else {
+          condition.p = {selectedMove: move, dmg: adjustedDmg}
+        }
       }
       moveInput.damage = adjustedDmg
   
@@ -700,6 +722,18 @@ export function attack(params: AttackParams): Log {
     })
     log.push(statusLog)
     log.push(tempStatusLog)
+  }
+
+  // Now that the move successfully occurred, update this to be the caster's
+  // last-used move. This may be used for counterattacks such as 'Disable'
+  // and 'Encore'.
+  const condition = getCondition(caster, 'LastMove')
+  if (!condition) {
+    const lastMove = {...ConditionMap['LastMove']}
+    lastMove.p = {selectedMove: move}
+    caster.conditions.push(lastMove)
+  } else {
+    condition.p = {selectedMove: move}
   }
 
   return log
@@ -1185,7 +1219,7 @@ export async function matchup(
       heldItemKey: heldItems[index] as ItemId,
       heldItemConsumed: renderItemInert(rules, heldItems[index] as ItemId),
       heldItemTotallyConsumed: false,
-      moves: {lastMove: undefined},
+      conditions: [],
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -1220,7 +1254,7 @@ export async function matchup(
       heldItemKey: oppoHeld[index] as ItemId,
       heldItemConsumed: renderItemInert(rules, oppoHeld[index] as ItemId),
       heldItemTotallyConsumed: false,
-      moves: {lastMove: undefined},
+      conditions: [],
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,

@@ -673,7 +673,6 @@ const naughtyMoveSelection: MoveSelection = (caster, target, field, turnCount, i
   const secondaryMoves = caster.movepool
       .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
   const hasSupportMoves = secondaryMoves.length > 0
-  const isInDanger = caster.currentHp / caster.totalHp < 0.33
 
   // Secondary move logic
   if (hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
