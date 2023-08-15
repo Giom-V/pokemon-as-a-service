@@ -12,7 +12,7 @@
     </td>
     <td class="central">
       <img src="/images/sprites/icons/menu-pokeball.svg" />
-      <hr>
+      <hr [style.width]="barwidth" [style.marginLeft]="marginleft">
     </td>
     <td class="right">
       <div *ngFor="let specie of opponents; index as i">

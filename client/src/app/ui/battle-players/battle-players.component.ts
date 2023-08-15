@@ -22,6 +22,18 @@ export class BattlePlayersComponent implements OnInit, OnChanges {
 
   constructor() { }
 
+  get barwidth() {
+    if (!this.tier) return '0px'
+    const slots = BATTLE_TIERS[this.tier].rules.partySize
+    return `${slots*80}px`
+  }
+  
+  get marginleft() {
+    if (!this.tier) return '0px'
+    const slots = BATTLE_TIERS[this.tier].rules.partySize
+    return `${(slots-1)*-40}px`
+  }
+
   ngOnInit(): void {
   }
 
