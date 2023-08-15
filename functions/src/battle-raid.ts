@@ -648,7 +648,6 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
       heldItemKey: heldItems[index] as ItemId,
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
-      moves: {lastMove: undefined},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -682,7 +681,6 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
     heldItemKey: bossHeldItemKey,
     heldItemConsumed: false,
     heldItemTotallyConsumed: false,
-    moves: {lastMove: undefined},
     statBuffs: {
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
       accuracy: 0, evasiveness: 0, criticalHit: 1,

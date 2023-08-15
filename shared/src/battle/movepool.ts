@@ -2284,7 +2284,7 @@ export const Movepool: Movepool = {
         move.failed = true
         return new Log().add('Nothing happened')
       }
-      const delta = lastMoveCondition.p!.dmg
+      const delta = lastMoveCondition.p!.dmg!
       if (delta < 0) {
         // Healed
         move.failed = true
@@ -3335,7 +3335,7 @@ export const Movepool: Movepool = {
     },
     onAfterMove: (inp) => {
       const lastMoveCondition = getCondition(inp.target, 'LastMove')
-      const {selectedMove} = lastMoveCondition!.p!
+      const selectedMove = lastMoveCondition!.p!.selectedMove!
       const moves = inp.target.move
       const movepool = inp.target.movepool
       const encore = {...ConditionMap['Encoring']}
@@ -10373,6 +10373,10 @@ export const Movepool: Movepool = {
     flavor: 'Before the target gets to make an attack, the user strikes first.',
     onBeforeMove: (inp) => {
       const targetMoveCondition = getCondition(inp.target, 'NextMove')
+      if (!targetMoveCondition) {
+        inp.move.failed = true
+        return new Log().add('But it failed...')
+      }
       const move = targetMoveCondition.p!.selectedMove!
       if (move.power === 0) {
         inp.move.failed = true

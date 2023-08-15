@@ -45,7 +45,6 @@ const MAGIKARP: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -74,7 +73,6 @@ const GOLEM: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -102,7 +100,6 @@ const ELECTRODE: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -130,7 +127,6 @@ const CUBONE: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -158,7 +154,6 @@ const TYRANITAR: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -187,7 +182,6 @@ const TYRANITAR_V1: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -215,7 +209,6 @@ const DRAGONITE: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -244,7 +237,6 @@ const K_RAICHU: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -272,7 +264,6 @@ const A_RAICHU_V1: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -300,7 +291,6 @@ const A_RAICHU_V4: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
@@ -328,7 +318,6 @@ const LAPRAS_V4: Pokemon = {
   shiny: 'FALSE',
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0, criticalHit: 0,
