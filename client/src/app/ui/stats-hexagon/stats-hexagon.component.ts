@@ -21,6 +21,15 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
   @Input('speed') speed = 0
   @Input('nature') nature: Nature = 'Hardy'
   @ViewChild('hexagon') hexagon?: ElementRef<HTMLCanvasElement>
+  originalStats = {
+    hp: 0,
+    attack: 0,
+    defense: 0,
+    spattack: 0,
+    spdefense: 0,
+    speed: 0,
+  }
+  previousEvents: any[] = []
   statsLabel: string = ''
 
   constructor() { }
@@ -34,6 +43,16 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
 
   ngAfterViewInit() {
     this.rebuildHexagon()
+  }
+
+  adjustedStat(nature: Nature, stat: string, value: number) {
+    const adj = statAdjustment[nature]
+    if (adj.buff === stat) {
+      return Math.floor(value*1.1)
+    } else if (adj.nerf === stat) {
+      return Math.floor(value*0.9)
+    }
+    return value
   }
 
   textColor(nature: Nature, stat: string) {
@@ -50,19 +69,67 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
   }
 
   textStat(nature: Nature, stat: string, value: number) {
-    const adj = statAdjustment[nature]
-    if (adj.buff === stat) {
-      return Math.floor(value*1.1).toString()
-    } else if (adj.nerf === stat) {
-      return Math.floor(value*0.9).toString()
-    }
-    return value.toString()
+    const val = this.adjustedStat(nature, stat, value)
+    return val.toString()
   }
 
   rebuildHexagon() {
     if (!this.hexagon) return
     const ctx = this.hexagon!.nativeElement.getContext('2d')
     if (ctx === null) return
+    this.previousEvents.forEach(x => {
+      clearTimeout(x)
+    })
+    this.previousEvents = []
+
+    const finalStats = {
+      hp: this.adjustedStat(this.nature, 'hp', this.hp),
+      attack: this.adjustedStat(this.nature, 'attack', this.attack),
+      defense: this.adjustedStat(this.nature, 'defense', this.defense),
+      spattack: this.adjustedStat(this.nature, 'spAttack', this.spattack),
+      spdefense: this.adjustedStat(this.nature, 'spDefense', this.spdefense),
+      speed: this.adjustedStat(this.nature, 'speed', this.speed),
+    }
+
+    // 17ms/frame => 289ms transition (17 iterations)
+    const frames = 10
+    for (let i = 0; i < frames; i++) {
+      // Compute diffs to animate the hexagon over each 'frame'
+      const statDelta = {
+        hp: (this.hp - this.originalStats.hp) / frames,
+        attack: (this.attack - this.originalStats.attack) / frames,
+        defense: (this.defense - this.originalStats.defense) / frames,
+        spattack: (this.spattack - this.originalStats.spattack) / frames,
+        spdefense: (this.spdefense - this.originalStats.spdefense) / frames,
+        speed: (this.speed - this.originalStats.speed) / frames,
+      }
+      this.previousEvents.push(setTimeout(() => {
+        this.drawHexagon({
+          hp: this.originalStats.hp + statDelta.hp * i,
+          attack: this.originalStats.attack + statDelta.attack * i,
+          defense: this.originalStats.defense + statDelta.defense * i,
+          spattack: this.originalStats.hp + statDelta.spattack * i,
+          spdefense: this.originalStats.spdefense + statDelta.spdefense * i,
+          speed: this.originalStats.speed + statDelta.speed * i,
+        })
+      }, i * 17, this))
+    }
+    this.previousEvents.push(setTimeout(() => {
+      // Update our original stats for the next transition
+      this.originalStats = {...finalStats}
+      this.drawHexagon({
+        hp: this.originalStats.hp,
+        attack: this.originalStats.attack,
+        defense: this.originalStats.defense,
+        spattack: this.originalStats.hp,
+        spdefense: this.originalStats.spdefense,
+        speed: this.originalStats.speed,
+      })
+    }, 17 * frames + 17, this))
+  }
+
+  drawHexagon(values: { hp: number, attack: number, defense: number, spattack: number, spdefense: number, speed: number}) {
+    const ctx = this.hexagon!.nativeElement.getContext('2d')!
     // Clear
     ctx.clearRect(0, 0, 75, 75);
 
@@ -109,12 +176,12 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
     const divisor = 130
     const mult = 20
     const multStr = 30
-    const hpp = Math.min(multStr * (this.hp/divisor), multStr)
-    const attackp = Math.min(mult * (this.attack/divisor), mult)
-    const defensep = Math.min(mult * (this.defense/divisor), mult)
-    const spAttackp = Math.min(mult * (this.spattack/divisor), mult)
-    const spDefensep = Math.min(mult * (this.spdefense/divisor), mult)
-    const speedp = Math.min(multStr * (this.speed/divisor), multStr)
+    const hpp = Math.min(multStr * (values.hp/divisor), multStr)
+    const attackp = Math.min(mult * (values.attack/divisor), mult)
+    const defensep = Math.min(mult * (values.defense/divisor), mult)
+    const spAttackp = Math.min(mult * (values.spattack/divisor), mult)
+    const spDefensep = Math.min(mult * (values.spdefense/divisor), mult)
+    const speedp = Math.min(multStr * (values.speed/divisor), multStr)
     ctx.fillStyle = '#09f';
     ctx.beginPath();
     ctx.moveTo(32, 35 - hpp);
