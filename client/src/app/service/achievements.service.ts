@@ -290,21 +290,18 @@ export class AchievementsService {
         events.push({ item: key as ItemId, label: db.label, description: db.description, count: value, new: true })
       }
     }
-    // events.push({ item: 'pokeball', label: 'Poke Ball', description: 'Hide this in the future', count: 0, new: true })
-    // events.push({ item: 'greatball', label: 'Poke Ball', description: 'Hide this in the future', count: 0, new: true })
-    // events.push({ item: 'ultraball', label: 'Poke Ball', description: 'Hide this in the future', count: 0, new: true })
     this.currentItems = user.items
 
-    // for (const [key, value] of Object.entries(user.pokemon)) {
-    //   const badge = new Badge(key)
-    //   const db = get(badge.toLegacyString())
-    //   if (!db) continue
-    //   if (this.currentPokemon[key] && this.currentPokemon[key] < value) {
-    //     events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'sent to your boxes'})
-    //   } else if (!(key in this.currentPokemon)) {
-    //     events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Added to your Pokédex', new: true })
-    //   }
-    // }
-    // this.currentPokemon = user.pokemon
+    for (const [key, value] of Object.entries(user.pokemon)) {
+      const badge = new Badge(key)
+      const db = get(badge.toLegacyString())
+      if (!db) continue
+      if (this.currentPokemon[key] && this.currentPokemon[key] < value) {
+        events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Sent to your boxes', new: true})
+      } else if (!(key in this.currentPokemon)) {
+        events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Added to your Pokédex', new: true })
+      }
+    }
+    this.currentPokemon = user.pokemon
   }
 }
