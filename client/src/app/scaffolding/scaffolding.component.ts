@@ -46,6 +46,7 @@ import * as BTerrain from '../../../../shared/src/battle/terrain'
 import * as BType from '../../../../shared/src/battle/typeMultiplier'
 import * as BWeather from '../../../../shared/src/battle/weather'
 import * as BTypes from '../../../../shared/src/battle/types'
+import { raidBattleSettings } from '../../../../shared/src/raid-settings'
 
 interface Gate {
   kanto: boolean
@@ -161,6 +162,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       typeMultiplier: BType,
       weather: BWeather,
       types: BTypes,
+      raids: raidBattleSettings,
     }
     this.firebase.init()
     this.firebaseListener = this.firebase.subscribeUser(async user => {
