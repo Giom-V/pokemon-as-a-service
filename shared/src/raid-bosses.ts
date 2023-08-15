@@ -5,7 +5,9 @@ import { ItemId } from './items-list'
 import { TeamsBadge, Potw } from './badge2'
 import * as Q from './quests'
 import { BadgeId, PokemonForm } from './pokemon/types'
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Events } from './events'
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Users } from './server-types'
 
 // Mark species as 4x likely to be shiny
@@ -45,144 +47,143 @@ export interface RaidBoss {
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Potw(P.Honedge, {var: 4})
+      species: Potw(P.Grimer, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Rockruff, {var: 3})
+      species: Potw(P.Weedle, {var: 3})
     }],
     2: [{
-      species: Potw(P.Honedge, {var: 4})
+      species: Potw(P.Grimer, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Rockruff, {var: 3})
+      species: Potw(P.Kakuna, {var: 3})
     }],
     3: [{
-      species: Potw(P.Doublade, {var: 4})
+      species: Potw(P.Beedrill, {var: 3})
     }, {
-      species: Potw(P.Lycanroc, {var: 3, form: 'midday'})
-    }, {
-      species: Potw(P.Lycanroc, {var: 3, form: 'midnight'})
+      species: Potw(P.Muk, {var: 2, form: 'alolan'})
     }]
   },
   'South America': {
     1: [{
-      species: Potw(P.Cutiefly, {var: 3})
+      species: Potw(P.Geodude, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Castform, {var: 3})
+      species: Potw(P.Pansage, {var: 2})
     }],
     2: [{
-      species: Potw(P.Cutiefly, {var: 3})
+      species: Potw(P.Graveler, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Castform, {var: 3})
+      species: Potw(P.Pansage, {var: 2})
     }],
     3: [{
-      species: Potw(P.Ribombee, {var: 3})
+      species: Potw(P.Golem, {var: 2, form: 'alolan'})
     }, {
-      species: Potw(P.Castform, {var: 3})
+      species: Potw(P.Simisage, {var: 2})
     }]
   },
   'North Europe': {
     1: [{
-      species: Potw(P.Roggenrola, {var: 2})
+      species: Potw(P.Pansear, {var: 1})
     }, {
-      species: Potw(P.Crabrawler, {var: 2})
+      species: Potw(P.Ditto, {var: 3})
     }],
     2: [{
-      species: Potw(P.Roggenrola, {var: 2})
+      species: Potw(P.Pansear, {var: 1})
     }, {
-      species: Potw(P.Crabrawler, {var: 2})
+      species: Potw(P.Ditto, {var: 3})
     }],
     3: [{
-      species: Potw(P.Boldore, {var: 2})
+      species: Potw(P.Simisear, {var: 1})
     }, {
-      species: Potw(P.Crabrawler, {var: 2})
+      species: Potw(P.Ditto, {var: 3})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Potw(P.Goldeen, {var: 4})
+      species: Potw(P.Ducklett, {var: 2})
     }, {
-      species: Potw(P.Dhelmise, {var: 2})
+      species: Potw(P.Scatterbug, {var: 2})
     }],
     2: [{
-      species: Potw(P.Goldeen, {var: 4})
+      species: Potw(P.Ducklett, {var: 2})
     }, {
-      species: Potw(P.Dhelmise, {var: 2})
+      species: Potw(P.Spewpa, {var: 2})
     }],
     3: [{
-      species: Potw(P.Seaking, {var: 4})
+      species: Potw(P.Swanna, {var: 2})
     }, {
-      species: Potw(P.Dhelmise, {var: 2})
+      species: Potw(P.Vivillon, {var: 2, form: 'marine'})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Potw(P.Drampa, {var: 3})
+      species: Potw(P.Passimian, {var: 3})
     }, {
-      species: Potw(P.Cubone, {var: 3})
+      species: Potw(P.Oranguru, {var: 3})
     }],
     2: [{
-      species: Potw(P.Drampa, {var: 3})
+      species: Potw(P.Passimian, {var: 3})
     }, {
-      species: Potw(P.Cubone, {var: 3})
+      species: Potw(P.Oranguru, {var: 3})
     }],
     3: [{
-      species: Potw(P.Drampa, {var: 3})
+      species: Potw(P.Passimian, {var: 3})
     }, {
-      species: Potw(P.Marowak, {var: 3})
+      species: Potw(P.Oranguru, {var: 3})
     }]
   },
   'Asia': {
     1: [{
-      species: Potw(P.Bruxish, {var: 2})
+      species: Potw(P.Makuhita, {var: 2})
     }, {
-      species: Potw(P.Mimikyu, {var: 2})
+      species: Potw(P.Panpour, {var: 1})
     }],
     2: [{
-      species: Potw(P.Bruxish, {var: 2})
+      species: Potw(P.Makuhita, {var: 2})
     }, {
-      species: Potw(P.Mimikyu, {var: 2})
+      species: Potw(P.Panpour, {var: 1})
     }],
     3: [{
-      species: Potw(P.Bruxish, {var: 2})
+      species: Potw(P.Hariyama, {var: 2})
     }, {
-      species: Potw(P.Mimikyu, {var: 2})
+      species: Potw(P.Simipour, {var: 1})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Potw(P.Oricorio, {form: 'pom_pom', var: 2})
+      species: Potw(P.Jangmo_o, {var: 3})
     }, {
-      species: Potw(P.Turtonator, {var:2})
+      species: Potw(P.Bellsprout, {var:1})
     }],
     2: [{
-      species: Potw(P.Oricorio, {form: 'pom_pom', var: 2})
+      species: Potw(P.Jangmo_o, {var: 3})
     }, {
-      species: Potw(P.Turtonator, {var:2})
+      species: Potw(P.Weepinbell, {var:1})
     }],
     3: [{
-      species: Potw(P.Oricorio, {form: 'pom_pom', var: 2})
+      species: Potw(P.Hakamo_o, {var: 3})
     }, {
-      species: Potw(P.Turtonator, {var:2})
+      species: Potw(P.Victreebel, {var:1})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Potw(P.Kangaskhan, {var: 4})
+      species: Potw(P.Farfetchd, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Bergmite, {var: 4})
+      species: Potw(P.Patrat, {var: 2})
     }],
     2: [{
-      species: Potw(P.Kangaskhan, {var: 4})
+      species: Potw(P.Farfetchd, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Bergmite, {var: 4})
+      species: Potw(P.Patrat, {var: 2})
     }],
     3: [{
-      species: Potw(P.Kangaskhan, {var: 4})
+      species: Potw(P.Farfetchd, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Avalugg, {var: 4})
+      species: Potw(P.Watchog, {var: 2})
     }]
   },
 }
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const tinyGrass = [{
   species: Potw(P.Bulbasaur, {var: 1}),
 }, {
@@ -197,6 +198,7 @@ const tinyGrass = [{
   species: Potw(P.Chespin, {var: 1}),
 }]
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const tinyFire = [{
   species: Potw(P.Charmander, {var: 1}),
 }, {
@@ -211,6 +213,7 @@ const tinyFire = [{
   species: Potw(P.Fennekin, {var: 1}),
 }]
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const tinyWater = [{
   species: Potw(P.Squirtle, {var: 1}),
 }, {
@@ -225,6 +228,7 @@ const tinyWater = [{
   species: Potw(P.Froakie, {var: 1}),
 }]
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const johtoEgg1 = [{
   species: Potw(P.Pichu, {var: 4}),
 }, {
@@ -235,6 +239,7 @@ const johtoEgg1 = [{
   species: Potw(P.Togepi, {var: 4}),
 }]
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const johtoEgg2 = [{
   species: Potw(P.Elekid, {var: 1}),
 }, {
@@ -245,12 +250,14 @@ const johtoEgg2 = [{
   species: Potw(P.Tyrogue, {var: 1}),
 }]
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const hoennEgg = [{
   species: Potw(P.Wynaut, {var: 1}),
 }, {
   species: Potw(P.Azurill, {var: 1}),
 }]
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const sinnohEgg1 = [{
   species: Potw(P.Munchlax, {var: 1}),
 }, {
@@ -261,6 +268,7 @@ const sinnohEgg1 = [{
   species: Potw(P.Happiny, {var: 1}),
 }]
 
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const sinnohEgg2 = [{
   species: Potw(P.Riolu, {var: 1}),
 }, {
@@ -280,6 +288,7 @@ const vivillonForm = Potw(P.Vivillon, {var: 1, form: 'ocean'})
 const florgesForm = Potw(P.Florges, {var: 2, form: 'orange'})
 const starterBossVar = 2
 const grandUndergroundVar = 1
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const fossils12 = [{
   species: Potw(P.Kabuto, {var: 4})
 }, {
@@ -404,8 +413,6 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Registeel, {var: 3}),
   }, {
     species: florgesForm,
-  },{
-    species: Potw(P.Victini, {var: 1}),
   }, /* {
     species: Potw(P.Mewtwo, {var: 1}),
     condition: {
@@ -1683,6 +1690,8 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Probopass]: ['chople', 'shuca'],
   [P.Magnezone]: ['magnet', 'tmm_magnemite', 'shuca'],
   [P.Rotom]: ['oldgateau'],
+  [P.Dialga]: ['adamantorb'],
+  [P.Palkia]: ['lustrousorb'],
   [P.Shaymin]: ['yache', 'mintadamant', 'mintcalm', 'mintbold', 'minthardy', 'mintjolly', 'mintmodest', 'mintnaughty', 'minttimid'],
   [P.Serperior]: ['miracleseed'],
   [P.Emboar]: ['charcoal'],

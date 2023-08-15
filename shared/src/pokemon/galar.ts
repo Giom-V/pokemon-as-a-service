@@ -123,6 +123,9 @@ export const galarBuilder = {
       'Attract', 'Knock Off', 'Substitute', 'Work Up', 'Endure', 
       'Confide', 'Roost', 'Laser Focus', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Leaf Blade', 'Detect'],
+    ],
   }),
   'potw-110-galarian': ensurePkmnBuilder({
     species: 'Weezing', type1: 'Poison', type2: 'Fairy',
@@ -1386,7 +1389,10 @@ export const galarBuilder = {
       'Swords Dance', 'Iron Defense', 'Defog', 'Sunny Day', 'Quick Attack', 
       'Attract', 'Knock Off', 'Substitute', 'Quick Guard', 'Work Up', 
       'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Leaf Blade', 'Brave Bird', 'Iron Defense'],
+    ],
   }),
   'potw-866': ensurePkmnBuilder({
     species: 'Mr. Rime', type1: 'Ice', type2: 'Psychic', 
@@ -1558,7 +1564,7 @@ export const galarBuilder = {
   'potw-875': ensurePkmnBuilder({
     species: 'Eiscue', type1: 'Ice', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
-    weight: 89, syncableForms: ['ice_face', 'noice_face'],
+    weight: 89, syncableForms: ['ice_face', 'noice_face'], needForm: true,
     eggBase: 'potw-875', eggGroup: ['Water 1', 'Field'], eggCycles: 25,
     pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.`,
     hp: 75, attack: 80, defense: 110, spAttack: 65, spDefense: 90, speed: 50,
@@ -1860,8 +1866,8 @@ export const galarBuilder = {
   }),
   'potw-888': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
-    weight: 110, syncableForms: ['hero_of_many_battles', 'crowned_sword'], needForm: true,
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    weight: 110, syncableForms: ['hero_of_many_battles', 'crowned_sword'], needForm: 'hero_of_many_battles',
     eggGroup: [], eggCycles: -1,
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
     hp: 92, attack: 130, defense: 115, spAttack: 80, spDefense: 115, speed: 138,
@@ -1876,7 +1882,7 @@ export const galarBuilder = {
   }),
   'potw-888-crowned_sword': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 110,
     eggGroup: [], eggCycles: -1,
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
@@ -1892,8 +1898,8 @@ export const galarBuilder = {
   }),
   'potw-889': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
-    weight: 210, syncableForms: ['hero_of_many_battles', 'crowned_shield'], needForm: true,
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    weight: 210, syncableForms: ['hero_of_many_battles', 'crowned_shield'], needForm: 'hero_of_many_battles',
     eggGroup: [], eggCycles: -1,
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
     hp: 92, attack: 130, defense: 115, spAttack: 80, spDefense: 115, speed: 138,
@@ -1909,7 +1915,7 @@ export const galarBuilder = {
   }),
   'potw-889-crowned_shield': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 210,
     eggGroup: [], eggCycles: -1,
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
@@ -1926,7 +1932,7 @@ export const galarBuilder = {
   }),
   'potw-890': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 950, syncableForms: ['eternamax'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.`,
@@ -1942,7 +1948,7 @@ export const galarBuilder = {
   }),
   'potw-890-eternamax': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE', release: 'ultraball',
     weight: 950,
     eggGroup: [], eggCycles: -1,
     pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.`,
@@ -1958,7 +1964,7 @@ export const galarBuilder = {
   }),
   'potw-891': ensurePkmnBuilder({
     species: 'Kubfu', type1: 'Fighting', 
-    tiers: ['Crown Cup'], shiny: 'FALSE',
+    tiers: ['Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 12,
     eggGroup: [], eggCycles: -1,
     evolveTo: ['potw-892'],
@@ -1974,7 +1980,7 @@ export const galarBuilder = {
   }),
   'potw-892': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Dark',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     syncableForms: ['single_strike', 'rapid_strike'], needForm: true,
     weight: 105,
     eggGroup: [], eggCycles: -1,
@@ -1997,7 +2003,7 @@ export const galarBuilder = {
   }),
   'potw-892-rapid_strike': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Water',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 105,
     eggGroup: [], eggCycles: -1,
     pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.`,
@@ -2019,7 +2025,7 @@ export const galarBuilder = {
   }),
   'potw-893': ensurePkmnBuilder({
     species: 'Zarude', type1: 'Dark', type2: 'Grass', 
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 70, syncableForms: ['dada'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `Within dense forests, this Pokémon lives in a pack with others of its kind. It's incredibly aggressive, and the other Pokémon of the forest fear it.`,
@@ -2036,7 +2042,7 @@ export const galarBuilder = {
   }),
   'potw-894': ensurePkmnBuilder({
     species: 'Regieleki', type1: 'Electric', 
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 145,
     eggGroup: [], eggCycles: -1,
     pokedex: `This Pokémon is a cluster of electrical energy. It's said that removing the rings on Regieleki's body will unleash the Pok&#233;mon's latent power.`,
@@ -2052,7 +2058,7 @@ export const galarBuilder = {
   }),
   'potw-895': ensurePkmnBuilder({
     species: 'Regidrago', type1: 'Dragon', 
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 200,
     eggGroup: [], eggCycles: -1,
     pokedex: `An academic theory proposes that Regidrago's arms were once the head of an ancient dragon Pokémon. The theory remains unproven.`,
@@ -2067,7 +2073,7 @@ export const galarBuilder = {
   }),
   'potw-896': ensurePkmnBuilder({
     species: 'Glastrier', type1: 'Ice', 
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 800,
     eggGroup: [], eggCycles: -1,
     pokedex: `Glastrier emits intense cold from its hooves. It's also a belligerent Pokémon—anything it wants, it takes by force.`,
@@ -2083,7 +2089,7 @@ export const galarBuilder = {
   }),
   'potw-897': ensurePkmnBuilder({
     species: 'Spectrier', type1: 'Ghost', 
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 44.5,
     eggGroup: [], eggCycles: -1,
     pokedex: `It probes its surroundings with all its senses save one—it doesn't use its sense of sight. Spectrier's kicks are said to separate soul from body.`,
@@ -2099,7 +2105,7 @@ export const galarBuilder = {
   }),
   'potw-898': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Grass',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 53.6, syncableForms: ['ice_rider', 'shadow_rider'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
@@ -2121,7 +2127,7 @@ export const galarBuilder = {
   }),
   'potw-898-ice_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ice',
-    tiers: ['Crown Cup'], shiny: 'FALSE',
+    tiers: ['Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 53.6,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
@@ -2143,7 +2149,7 @@ export const galarBuilder = {
   }),
   'potw-898-shadow_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ghost',
-    tiers: ['Crown Cup'], shiny: 'FALSE',
+    tiers: ['Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 53.6,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,

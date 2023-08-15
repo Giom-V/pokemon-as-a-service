@@ -890,17 +890,16 @@ export const paldeaBuilder = {
     move: ['Hyper Drill'],
     moveTMs: []
   }),
-  // 'potw-983': ensurePkmnBuilder({
-  //   species: 'Kingambit', type1: 'Dark', type2: 'Steel', 
-  //   tiers: [/* 'SV Cup', 'SV DLC Cup' */], shiny: 'FALSE',
-  //   weight: 120,
-  //   eggBase: FIXME, eggGroup: ['Human-like'], eggCycles: 10,
-  //   levelAt: 'FIXME', levelTo: 'FIXME',
-  //   pokedex: `Only a Bisharp that stands above all others in its vast army can evolve into Kingambit.`,
-  //   hp: 100, attack: 135, defense: 120, spAttack: 60, spDefense: 85, speed: 50,
-  //   move: ['FIXME'],
-  //   moveTMs: []
-  // }),
+  'potw-983': ensurePkmnBuilder({
+    species: 'Kingambit', type1: 'Dark', type2: 'Steel', 
+    tiers: [/* 'SV Cup', 'SV DLC Cup' */], shiny: 'FALSE',
+    weight: 120,
+    eggBase: 'potw-624', eggGroup: ['Human-Like'], eggCycles: 10,
+    pokedex: `Only a Bisharp that stands above all others in its vast army can evolve into Kingambit.`,
+    hp: 100, attack: 135, defense: 120, spAttack: 60, spDefense: 85, speed: 50,
+    move: ['Kowtow Cleave', 'Iron Head'],
+    moveTMs: []
+  }),
   // 'potw-984': ensurePkmnBuilder({
   //   species: 'Great Tusk', type1: 'Ground', type2: 'Fighting', 
   //   tiers: [/* 'SV Cup', 'SV DLC Cup' */], shiny: 'FALSE',

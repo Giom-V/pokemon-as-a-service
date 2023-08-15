@@ -4647,7 +4647,7 @@ export const kantoBuilder = {
     spDefense: 48,
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'],
     shiny: 'WILD', weight: 4,
-    novelMoves: [[], [], []] // var2
+    novelMoves: [[], [], [], [], []] // var4
   }),
   "potw-133": ensurePkmnBuilder({
     move: ["Return"],

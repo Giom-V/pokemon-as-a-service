@@ -29,9 +29,9 @@ const bottleCaps: ItemId[] = [
 
 const trmsByType = (type: Type, cat: 'tms' | 'trs') => {
   return Object.entries(ITEMS)
-    .filter(([k, i]) => i.category === cat)
-    .filter(([k, i]) => MoveTypeMap[k.substring(3) as MoveId].type === type)
-    .map(([k, i]) => k) as ItemId[]
+    .filter(([, i]) => i.category === cat)
+    .filter(([k]) => MoveTypeMap[k.substring(3) as MoveId].type === type)
+    .map(([k]) => k) as ItemId[]
 }
 
 const commonMap: Record<Type, ItemId[]> = {

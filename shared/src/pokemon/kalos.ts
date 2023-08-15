@@ -374,6 +374,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Stun Spore'],
+      ['Rage Powder'],
     ],
   }),
   'potw-665': ensurePkmnBuilder({
@@ -390,6 +391,7 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Stun Spore'],
+      ['Rage Powder'],
     ],
   }),
   'potw-666': ensurePkmnBuilder({
@@ -414,7 +416,8 @@ export const kalosBuilder = {
       
     ],
     novelMoves: [[],
-      ['Draining Kiss', 'Powder']
+      ['Draining Kiss', 'Powder'],
+      ['Giga Drain', 'Quiver Dance'],
     ],
   }),
   'potw-667': ensurePkmnBuilder({
@@ -1904,6 +1907,7 @@ export const kalosBuilder = {
   novelMoves: [['Rock Slide', 'Iron Tail'],
     ['Thousand Arrows', 'Dragon Tail', 'Retaliate', 'Camouflage'],
     ['Thousand Waves', 'Extreme Speed', 'Coil'],
+    // ['Core Enforcer'],
   ]
 
   }),
@@ -1925,6 +1929,7 @@ export const kalosBuilder = {
   novelMoves: [['Rock Slide', 'Iron Tail'],
     ['Thousand Arrows', 'Dragon Tail', 'Retaliate', 'Camouflage'],
     ['Thousand Waves', 'Extreme Speed', 'Coil'],
+    // ['Core Enforcer'],
   ]
 
   }),

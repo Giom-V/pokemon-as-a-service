@@ -316,7 +316,8 @@ export const alolaBuilder = {
       'Wide Guard', 'Autotomize', 'Endure', 'Confide', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Fire Punch', 'Rock Polish']
+      ['Fire Punch', 'Rock Polish'],
+      ['Seismic Toss', 'Charge'],
     ],
   }),
   'potw-075-alolan': ensurePkmnBuilder({
@@ -342,7 +343,8 @@ export const alolaBuilder = {
     ],
     // Self-Destruct_Galvanize
     novelMoves: [[],
-      ['Double-Edge_Galvanize', 'Fire Punch', 'Rock Polish']
+      ['Double-Edge_Galvanize', 'Fire Punch', 'Rock Polish'],
+      ['Brick Break', 'Charge'],
     ],
   }),
   'potw-076-alolan': ensurePkmnBuilder({
@@ -366,8 +368,8 @@ export const alolaBuilder = {
       'Autotomize', 'Endure', 'Confide', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Heavy Slam', 'Rock Polish']
-      // Steamroller
+      ['Heavy Slam', 'Rock Polish'],
+      ['Steamroller', 'Charge'],
     ],
   }),
   'potw-088-alolan': ensurePkmnBuilder({
@@ -391,6 +393,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Power-Up Punch', 'Minimize'],
+      ['Shadow Punch', 'Poison Gas'],
     ],
   }),
   'potw-089-alolan': ensurePkmnBuilder({
@@ -414,6 +417,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Power-Up Punch', 'Venom Drench'],
+      ['Shadow Punch', 'Poison Gas'],
     ],
   }),
   'potw-103-alolan': ensurePkmnBuilder({
@@ -1639,14 +1643,15 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Feint Attack', 'Trick Room'],
       ['Focus Blast', 'Trick'],
-      ['Zen Headbutt', 'Bulldoze', 'Block']
+      ['Zen Headbutt', 'Bulldoze', 'Block'],
+      ['Brutal Swing', 'Pain Split']
     ],
   }),
   'potw-766': ensurePkmnBuilder({
     species: 'Passimian', type1: 'Fighting', 
     tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 82.8,
     eggBase: 'potw-766', eggGroup: ['Field'], eggCycles: 20,
-    pokedex: `They form groups of roughly 20 individuals. Their mutual bond is remarkable&#8212;they will never let down a comrade.`,
+    pokedex: `They form groups of roughly 20 individuals. Their mutual bond is remarkable—they will never let down a comrade.`,
     hp: 100, attack: 120, defense: 90, spAttack: 40, spDefense: 60, speed: 80,
     move: ['Reversal'],
     moveTMs: [
@@ -1663,6 +1668,7 @@ export const alolaBuilder = {
       ['Thrash', 'Bulk Up'],
       ['Seismic Toss', 'Feint', 'Bestow'],
       ['Seed Bomb', 'Gunk Shot', 'Block'],
+      ['Beat Up', 'Leer'],
     ],
   }),
   'potw-767': ensurePkmnBuilder({
@@ -1688,7 +1694,7 @@ export const alolaBuilder = {
     species: 'Golisopod', type1: 'Bug', type2: 'Water', 
     tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball', weight: 108,
     eggBase: 'potw-767', eggGroup: ['Bug'], eggCycles: 20,
-    pokedex: `With a flashing slash of its giant sharp claws, it cleaves seawater&#8212;or even air&#8212;right in two.`,
+    pokedex: `With a flashing slash of its giant sharp claws, it cleaves seawater—or even air—right in two.`,
     hp: 75, attack: 125, defense: 140, spAttack: 60, spDefense: 90, speed: 40,
     move: ['First Impression', 'Razor Shell'],
     moveTMs: [
@@ -2007,6 +2013,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Headbutt', 'Dragon Dance'],
       ['Dragon Tail', 'Flamethrower', 'Autotomize'],
+      ['Iron Head', 'Noble Roar'],
     ],
   }),
   'potw-783': ensurePkmnBuilder({
@@ -2029,6 +2036,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Headbutt', 'Dragon Dance'],
       ['Dragon Tail', 'Drain Punch', 'Flamethrower', 'Autotomize'],
+      ['Iron Head', 'Noble Roar'],
     ],
   }),
   'potw-784': ensurePkmnBuilder({
@@ -2054,6 +2062,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Hyper Voice', 'Dragon Dance'],
       ['Outrage', 'Close Combat', 'Flamethrower', 'Autotomize'],
+      ['Iron Head', 'Noble Roar'],
     ],
   }),
   'potw-785': ensurePkmnBuilder({

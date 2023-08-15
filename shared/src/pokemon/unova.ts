@@ -1,10 +1,10 @@
-import { BadgeId, ensurePkmnBuilder, } from './types'
+import { ensurePkmnBuilder, } from './types'
 
 export const unovaBuilder = {
   'potw-494': ensurePkmnBuilder({
     species: 'Victini', type1: 'Psychic', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'],
-    release: 'ultraball', shiny: 'FALSE', rarity: 'MYTHICAL', weight: 4, eggCycles: -1,
+    release: 'ultraball', shiny: 'WILD', rarity: 'MYTHICAL', weight: 4, eggCycles: -1,
     pokedex: `This Pokémon brings victory. It is said that Trainers with Victini always win, regardless of the type of encounter.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: ['Psyshock', 'Searing Shot'],
@@ -3116,7 +3116,7 @@ export const unovaBuilder = {
   'potw-625': ensurePkmnBuilder({
     species: 'Bisharp', type1: 'Dark', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball', weight: 70,
-    eggBase: 'potw-624', eggGroup: ['Human-Like'], eggCycles: 20,
+    eggBase: 'potw-624', eggGroup: ['Human-Like'], eggCycles: 20, evolveTo: ['potw-983'],
     pokedex: `It leads a group of Pawniard. It battles to become the boss, but will be driven from the group if it loses.`,
     hp: 65, attack: 125, defense: 100, spAttack: 60, spDefense: 70, speed: 70,
     move: ['Night Slash', 'Iron Head'],
@@ -3128,7 +3128,6 @@ export const unovaBuilder = {
       'Iron Defense', 'Metal Sound', 'Rain Dance', 'Sandstorm', 'Embargo', 
       'Rock Polish', 'Attract', 'Knock Off', 'Substitute', 'Hone Claws', 
       'Quick Guard', 'Confide', 'Taunt', 'Laser Focus', 'Double Team', 
-      
     ],
     novelMoves: [[],
       ['Metal Burst', 'Psycho Cut', 'Swords Dance'],
