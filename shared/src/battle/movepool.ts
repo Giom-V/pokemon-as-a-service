@@ -11444,6 +11444,28 @@ export const Movepool: Movepool = {
     },
     onAfterMove: (inp) => Flinch(inp, 0.2),
   },
+  // https://twitter.com/NintendoAmerica/status/1691174113338101760
+  'Upper Hand': {
+    name: 'Upper Hand', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.6, /* FIXME */ accuracy: 1, criticalHit: 1, priority: 2,
+    aoe: 'Single Opponent', contact: true,
+    flavor: 'Before the target gets to make a priority attack, the user strikes first.',
+    onBeforeMove: (inp) => {
+      const targetMoveCondition = getCondition(inp.target, 'NextMove')
+      if (!targetMoveCondition) {
+        inp.move.failed = true
+        return new Log().add('But it failed...')
+      }
+      const move = targetMoveCondition.p!.selectedMove!
+      if ((move.priority ?? 0) <= 0) {
+        inp.move.failed = true
+        return new Log().add('But it failed...')
+      }
+      return new Log()
+    },
+    onAfterMove: (i) => Flinch(i, 1),
+  },
   Uproar: {
     name: 'Uproar',
     accuracy: 1,

@@ -94,10 +94,10 @@ const potwIntroducedGen8: MoveId[] = [
   'U-turn', 'Volt Switch', 'Flip Turn', 'Circle Throw', 'Dragon Tail',
   'Rapid Spin', 'Memento', 'Rolling Kick', 'Super Fang',
   'Stockpile', 'Spit Up', 'Swallow', 'Hold Hands',
-  // 'Disable', 'Mirror Move', 'Thief', 'Lock-On', 'Mind Reader',
-  // 'Encore', 'Nightmare', 'Curse', 'Covet', 'Copycat',
-  // 'Heal Block', 'Sucker Punch', 'Destiny Bond', 'Grudge',
-  // 'Round', 'Ally Switch', 'Psych Up',
+  'Disable', 'Mirror Move', 'Thief', 'Lock-On', 'Mind Reader',
+  'Encore', 'Nightmare', 'Curse', 'Covet', 'Copycat',
+  'Heal Block', 'Sucker Punch', 'Destiny Bond', 'Grudge',
+  'Round', 'Ally Switch', 'Psych Up',
 ]
 
 const var5: MoveId[] = [
@@ -132,6 +132,8 @@ const introducedGen9: MoveId[] = [
   'Tidy Up', 'Mortal Spin', 'Snowscape', 'Chilly Reception',
   'Collision Course', 'Electro Drift', 'Order Up', 'Last Respects',
   'Spin Out', 'Salt Cure', 'Glaive Rush', 'Gigaton Hammer', 'Rage Fist',
+  // DLC
+  // 'Upper Hand',
 ]
 const potwIntroducedGen9: MoveId[] = []
 

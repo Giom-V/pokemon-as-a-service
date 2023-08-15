@@ -107,7 +107,7 @@ export const galarBuilder = {
   }),
   'potw-083-galarian': ensurePkmnBuilder({
     species: "Farfetch'd", type1: 'Fighting',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 42,
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     evolveTo: ['potw-865'],
@@ -1377,7 +1377,7 @@ export const galarBuilder = {
   }),
   'potw-865': ensurePkmnBuilder({
     species: "Sirfetch'd", type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 117,
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     pokedex: `Only Farfetch'd that have survived many battles can attain this evolution. When this Pokémon's leek withers, it will retire from combat.`,

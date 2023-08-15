@@ -1821,7 +1821,7 @@ export const kalosBuilder = {
       'Endeavor', 'Substitute', 'Wonder Room', 'Misty Terrain', 'Confide', 
       'Flash', 'Laser Focus', 'Double Team', 
     ],
-    novelMoves: [[],
+    novelMoves: [['Thunder', 'Focus Blast'],
       ['Horn Leech', 'Night Slash'],
       ['Megahorn', 'Roar'],
     ],
