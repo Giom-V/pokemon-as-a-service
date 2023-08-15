@@ -395,8 +395,20 @@ export const Events = {
         && date.date() < 14 && date.date() >= 7 /* Second Wed */
     }
   }),
+  'ELEPHANT_DAY': assert<Event>({
+    title: 'World Elephant Day',
+    description: 'These animals always make me smile. They really tickle my ivories.',
+    frequentSpecies: [P.Phanpy],
+    encounterHoldItems: ['razorfang'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // August 12th
+      return date.month() === 7 && date.date() === 12
+    }
+  }),
   'YOUTH_DAY': assert<Event>({
-    title: 'Youth Day',
+    title: 'International Youth Day',
     description: 'Kids have it easy. Wow I wish I was still a kid so I could play Pokémon instead of working.',
     frequentSpecies: [P.Cleffa, P.Togepi, P.Pichu, P.Igglybuff],
     encounterHoldItems: ['expcandyxs', 'expcandys'],

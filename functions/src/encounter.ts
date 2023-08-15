@@ -314,6 +314,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Delibird, {other: now.getMonth() === 11}, p))
   list.push(...addIf(P.Houndour, {gate: CATCH_CHARM_RBY, count: 1, time: 'Night'}, p))
   list.push(...addIf(P.Phanpy, {gate: CATCH_CHARM_RBY, count: 1, terrain: 'Rural'}, p))
+  list.push(...addIf(P.Phanpy, {event: 'ELEPHANT_DAY', count: 20}, p))
   list.push(...addIf(P.Stantler, {gate: CATCH_CHARM_RBY, terrain: 'Forest'}, p))
   
   // Hoenn
@@ -1121,10 +1122,10 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
 
   // Galar
   list.push(...addIf(P.Dragapult, {gate: CATCH_CHARM_SM, weather: 'Fog'}, p))
-  // const galarianBirds = hasPokemonFuzzy(user, Pokemon(I.Slowking, {form: 'galarian'}))
-  // list.push(...addIf(Potw(P.Articuno, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
-  // list.push(...addIf(Potw(P.Zapdos, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
-  // list.push(...addIf(Potw(P.Moltres, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
+  const galarianBirds = hasPokemonFuzzy(user, Pokemon(I.Slowking, {form: 'galarian'}))
+  list.push(...addIf(Potw(P.Articuno, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
+  list.push(...addIf(Potw(P.Zapdos, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
+  list.push(...addIf(Potw(P.Moltres, {form: 'galarian'}), {gate: CATCH_CHARM_SM, other: galarianBirds}, p))
 
   return {
     shinyMultipler: 1,
