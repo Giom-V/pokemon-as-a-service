@@ -1255,6 +1255,48 @@ const Terastalized = assert<Status>({
   },
 })
 
+const DestinyBonded = assert<Status>({
+  name: 'DestinyBonded', turnsActive: 0,
+  onAfterTargetMove: (inp) => {
+    const log = new Log()
+    if (inp.caster.currentHp <= 0) {
+      // Target fained
+      if (getCondition(inp.caster, 'DestinyBonded') && !getCondition(inp.target, 'Raid')) {
+        log.add('The Destiny Bond must come true. You cannot avoid your fate.')
+        log.push(logDamage(inp.target, inp.target.totalHp, true))
+        removeCondition(inp.caster, 'DestinyBonded')
+      }
+    }
+    return log
+  }
+})
+
+const Begrudged = assert<Status>({
+  name: 'Begrudged', turnsActive: 0,
+  onAfterTargetMove: (inp) => {
+    const log = new Log()
+    if (inp.target.currentHp <= 0) {
+      // Target fained
+      if (getCondition(inp.caster, 'Begrudged')) {
+        log.add('The grudge has reached its zenith!')
+        removeCondition(inp.caster, 'Begrudged')
+        // "Disable" logic
+        const targetMoveCondition = getCondition(inp.target, 'LastMove')
+        const targetMove = targetMoveCondition!.p!.selectedMove!
+        const mIndex = inp.target.movepool.findIndex(m => m.name === targetMove.name)
+        if (mIndex === -1) {
+          inp.move.failed = true
+          return log.add('It failed...')
+        }
+        inp.target.move.splice(mIndex, 1)
+        inp.target.movepool.splice(mIndex, 1)
+        log.add(`${inp.prefix} ${inp.target.species}'s ${targetMove.name} was disabled`)
+      }
+    }
+    return log
+  }
+})
+
 const Glaiven = assert<Status>({
   name: 'Glaiven', turnsActive: 0,
   onTargetMove: (inp) => {
@@ -1678,6 +1720,8 @@ export const ConditionMap = {
   Nightmaring,
   Cursed,
   HealBlocked,
+  DestinyBonded,
+  Begrudged,
 }
 
 export type StatusId = keyof typeof StatusMap;

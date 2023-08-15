@@ -11,6 +11,7 @@ import { getCondition, removeCondition } from './conditions'
 import * as T from './terrain'
 import { ZMoveEffects } from './zmoves'
 import { typeMatchup } from "./matchup"
+import { TREASURE_RARE } from "../prizes"
 
 type Movepool = {
   [K: string]: Move
@@ -643,6 +644,44 @@ export const Movepool: Movepool = {
     flavor: 'Slices of air are hit by the opponent. It may cause a flich.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Flinch(inp, 0.3)
+  },
+  // Note: Since target selection specifies the Pokemon themselves instead of
+  // slots, this won't really matter in the vast majority of moves where it
+  // might have an effect in the main series.
+  'Ally Switch': {
+    name: 'Ally Switch', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self',
+    flavor: 'Using a teleportative power, this Pokémon switches spots with an ally.',
+    onBeforeMove: (inp) => {
+      if (inp.casters.length <= 1) {
+        inp.move.failed = true
+        return new Log().add('You cannot switch with yourself...')
+      }
+      inp.move.type = 'Status'
+      return new Log()
+    },
+    onAfterMove: (inp) => {
+      // This has a possibility to get a false positive
+      const casterIndex = inp.casters.findIndex(c => c.badge.toString() === inp.caster.badge.toString())
+      if (casterIndex === -1) {
+        return new Log().add('Something went wrong...')
+      }
+      if (casterIndex === 0 || casterIndex === 1) {
+        // Switch to 1
+        const casterTemp = inp.casters[0]
+        inp.casters[0] = inp.casters[1]
+        inp.casters[1] = casterTemp
+        return new Log().add(`${inp.prefix} ${inp.casters[0].species} and ${inp.casters[1].species} swapped`)
+      }
+
+      // Switch to spot 0
+      const casterTemp = inp.casters[casterIndex]
+      inp.casters[casterIndex] = inp.casters[0]
+      inp.casters[0] = casterTemp
+      return new Log().add(`${inp.prefix} ${inp.casters[0].species} and ${inp.casters[casterIndex].species} swapped`)
+    }
   },
   Amnesia: {
     name: 'Amnesia',
@@ -2539,6 +2578,18 @@ export const Movepool: Movepool = {
         field.weather = {...Weathers.Sunny}
       }
       return log
+    }
+  },
+  'Destiny Bond': {
+    name: 'Destiny Bond', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self', zMoveFx: 'Spotlight',
+    flavor: `The user puts a curse on itself. If it happens to get KO'd, so does the target.`,
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.DestinyBonded},
+        `${inp.prefix} ${inp.caster.species} placed a curse upon itself.`)
     }
   },
   Detect: {
@@ -4509,6 +4560,18 @@ export const Movepool: Movepool = {
         log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
       }
       return log
+    }
+  },
+  'Grudge': {
+    name: 'Grudge', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self', zMoveFx: 'Spotlight',
+    flavor: `The user puts a curse on itself. If it happens to get KO'd, the target's attack becomes disabled.`,
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.Begrudged},
+        `${inp.prefix} ${inp.caster.species} placed a curse upon itself.`)
     }
   },
   'Guard Split': {
@@ -7969,6 +8032,20 @@ export const Movepool: Movepool = {
       return new Log().add(`${caster.species} transferred its ${target.status?.name} to ${target.species}`)
     }
   },
+  'Psych Up': {
+    name: 'Psych Up', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    zMoveFx: 'Heal', aoe: 'Single Opponent',
+    flavor: 'The user pumps itself up to start the battle. It copies the stat changes of its target.',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      for (const [key, val] of Object.entries(inp.target.statBuffs)) {
+        inp.caster.statBuffs[key] = val
+      }
+      return new Log().add(`${inp.prefix} ${inp.caster.species} synced the stat changes of ${inp.targetPrefix} ${inp.target.species}`)
+    }
+  },
   'Psyshield Bash': {
     name: 'Psyshield Bash', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
@@ -8652,6 +8729,27 @@ export const Movepool: Movepool = {
       }
       return log
     },
+  },
+  Round: {
+    name: 'Round', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.8, accuracy: 1, criticalHit: 1,
+    aoe: 'Everyone', sound: true,
+    flavor: 'The user strikes with a round of music. If others join after, their damage increases.',
+    onBeforeMove: ({field, move}) => {
+      if (field.round) {
+        move.power *= 2
+      }
+      return new Log()
+    },
+    onAfterMove: ({field}) => {
+      if (!field.round) {
+        field.round = true
+        return new Log().add('A round has started')
+      } else {
+        return new Log().add('The round continues')
+      }
+    }
   },
   "Ruination": {
     name: "Ruination", type: 'Dark',

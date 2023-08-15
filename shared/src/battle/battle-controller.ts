@@ -956,7 +956,8 @@ export function turn(p: TurnParameters): TurnLog {
   if (field.magicRoom) {
     field.magicRoom--
   }
-  field.ions = false;
+  field.ions = false
+  field.round = false;
   ['Your', 'Opposing'].forEach(side => {
     // Decrement number params
     const numberParams = ['reflect', 'lightscreen', 'mist', 'tailwind', 'marsh', 'firefield', 'rainbow']

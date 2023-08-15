@@ -417,6 +417,10 @@ export interface Field {
    */
   ions: boolean
   /**
+   * Whether a round of music has started.
+   */
+  round?: boolean
+  /**
    * The conditions that exist on a part of the battle field.
    */
   sides: {

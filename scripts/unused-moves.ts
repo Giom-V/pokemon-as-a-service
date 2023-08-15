@@ -96,7 +96,8 @@ const potwIntroducedGen8: MoveId[] = [
   'Stockpile', 'Spit Up', 'Swallow', 'Hold Hands',
   // 'Disable', 'Mirror Move', 'Thief', 'Lock-On', 'Mind Reader',
   // 'Encore', 'Nightmare', 'Curse', 'Covet', 'Copycat',
-  // 'Heal Block', 'Sucker Punch',
+  // 'Heal Block', 'Sucker Punch', 'Destiny Bond', 'Grudge',
+  // 'Round', 'Ally Switch', 'Psych Up',
 ]
 
 const var5: MoveId[] = [
