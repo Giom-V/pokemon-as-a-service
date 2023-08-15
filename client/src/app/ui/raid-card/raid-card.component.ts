@@ -29,6 +29,10 @@ export class RaidCardComponent {
     return ''
   }
 
+  get routerQuery() {
+    return { [this.id]: '' }
+  }
+
   sendClear() {
     this.cancelEmitter.emit(this.id)
   }

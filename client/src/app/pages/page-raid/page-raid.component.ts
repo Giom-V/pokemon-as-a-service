@@ -21,6 +21,7 @@ import {raidBattleSettings} from '../../../../../shared/src/raid-settings'
 import { potentialPrizes, allTypePrizes } from '../../../../../shared/src/raid-prizes';
 import getQuestArgs from 'src/app/to-requirements';
 import randomItem from '../../../../../shared/src/random-item';
+import { Event, NavigationEnd, Router } from '@angular/router';
 
 interface Raid {
   state: number
@@ -232,28 +233,33 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,
     private locationService: LocationService,
-  ) { }
+    private router: Router
+  ) {
+    this.router.events.subscribe((event: Event) => {
+      if (event instanceof NavigationEnd) {
+        if (this.raidId) {
+          console.log('listen to ', this.raidId)
+          this.listenToRaid()
+        }
+    
+        this.firebase.subscribeAuth().subscribe(user => {
+          if (user && this.publicRaids.length === 0) {
+            this.populateRaidsList()
+          }
+        })
+    
+        if (!this.raidId) {
+          this.loadStats() // Is async
+        }
+      }
+    })
+  }
 
   ngOnInit(): void {
     console.log(RB.regionBoss)
     this.firebaseListener = this.firebase.subscribeUser(user => {
       this.user = user
     })
-
-    if (this.raidId) {
-      console.log('listen to ', this.raidId)
-      this.listenToRaid()
-    }
-
-    this.firebase.subscribeAuth().subscribe(user => {
-      if (user && this.publicRaids.length === 0) {
-        this.populateRaidsList()
-      }
-    })
-
-    if (!this.raidId) {
-      this.loadStats() // Is async
-    }
   }
 
   ngOnDestroy() {

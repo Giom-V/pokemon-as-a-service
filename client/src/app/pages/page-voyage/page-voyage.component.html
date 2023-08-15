@@ -12,7 +12,7 @@
   </span>
   <ul>
     <p *ngFor="let voyage of allVoyages">
-      <a *ngIf="voyagesActive[voyage.key]" href="/multiplayer/voyages?{{voyagesActive[voyage.key]}}">
+      <a *ngIf="voyagesActive[voyage.key]" [routerLink]="['/multiplayer', 'voyages']" [queryParams]="routerQuery(voyagesActive[voyage.key])">
         <sprite-item item="{{voyage.rareitems[0][0]}}"></sprite-item>
         {{voyage.label}}
       </a>
@@ -53,7 +53,7 @@
   <mat-spinner *ngIf="!processedPublicVoyages"></mat-spinner>
   <ul>
     <p *ngFor="let voyage of publicVoyages">
-      <a *ngIf="voyage.key" href="/multiplayer/voyages?{{voyage.key}}">
+      <a *ngIf="voyage.key"[routerLink]="['/multiplayer', 'voyages']" [queryParams]="routerQuery(voyage.key)">
         <sprite-item item="{{voyage.item}}"></sprite-item>
         {{voyage.label}}
       </a>
@@ -74,7 +74,7 @@
 
   <span>The forecast is currently calling for <strong>{{voyageDoc?.weather}}</strong>.</span>
   <br>
-  <a href="/multiplayer/voyages">Return to list</a>
+  <a [routerLink]="['/multiplayer', 'voyages']">Return to list</a>
   <br><br>
 
   <!-- TODO: Share with teammates -->
@@ -265,7 +265,7 @@
   </span>
   <br>
   <br>
-  <a href="/multiplayer/voyages">Return to list</a>
+  <a [routerLink]="['/multiplayer', 'voyages']">Return to list</a>
   <br><br>
 
   <p *ngIf="playerInVoyage">
@@ -424,11 +424,11 @@
   </div>
 
   <br><br>
-  <a class="reward raid" href="/multiplayer/raids?{{voyageDoc.raidId}}">
+  <a class="reward raid" [routerLink]="['/multiplayer', 'raids']" [queryParams]="routerQuery(voyageDoc.raidId)">
     A raid battle has been discovered at the end!
   </a>
   <br><br>
-  <a href="/multiplayer/voyages">Return</a>
+  <a [routerLink]="['/multiplayer', 'voyages']">Return</a>
 </mat-card>
 
 <dialog #create>

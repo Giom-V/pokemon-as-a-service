@@ -12,6 +12,7 @@ import { ObjectEntries } from '../../../../../shared/src/object-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Users, F } from '../../../../../shared/src/server-types';
 import { Doc, Voyage, Voyages, VoyageId, Leg, getScore, getBucket } from '../../../../../shared/src/voyages';
+import { Event, NavigationEnd, Router } from '@angular/router';
 
 interface Participant {
   key: string
@@ -72,7 +73,20 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,
     private locations: LocationService,
-  ) { }
+    private router: Router,
+  ) {
+    this.router.events.subscribe((event: Event) => {
+      if (event instanceof NavigationEnd) {
+        if (this.voyageId) {
+          console.log('listen to ', this.voyageId)
+          this.inVoyage = true
+          this.listenToVoyage()
+        } else {
+          this.inVoyage = false
+        }
+      }
+    })
+  }
 
   get voyageId() {
     if (!window.location.search) return undefined
@@ -137,6 +151,11 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     return getBucket(this.voyage, this.score)
   }
 
+  /** Obtains query object for routerLink */
+  routerQuery(id: string) {
+    return { [id]: '' }
+  }
+
   ngOnInit(): void {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (!user) return
@@ -172,12 +191,6 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
       this.publicVoyages.sort((a, b) => a.label.localeCompare(b.label))
       this.processedPublicVoyages = true
     })
-
-    if (this.voyageId) {
-      console.log('listen to ', this.voyageId)
-      this.inVoyage = true
-      this.listenToVoyage()
-    }
   }
 
   ngOnDestroy() {
