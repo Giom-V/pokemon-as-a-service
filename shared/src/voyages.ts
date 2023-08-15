@@ -966,7 +966,7 @@ export const Voyages = {
     label: 'Misty Woods',
     description: 'Evergreens tower overhead as you make your way towards a great lake. Yet why is this fog growing thicker with each passing step?',
     typePrimary: 'Normal', typeSecondary: ['Psychic', 'Fairy'], scoreStat: 'spAttack',
-    buckets: [0, 0, 0, 0],
+    buckets: [0, 180, 367, 548],
     items: [
       ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
       ['luminousmoss', ...SEEDS, 'tartapple', 'sweetapple', 'galaricatwig'],
@@ -1066,7 +1066,7 @@ export const Voyages = {
     label: 'Galarian Crossings',
     description: 'You find yourself staring out at the horizon of the vast Wild Area. Where will you go first?',
     typePrimary: 'Fairy', typeSecondary: ['Steel', 'Fighting'], scoreStat: 'speed',
-    buckets: [0, 0, 0, 0],
+    buckets: [0, 168, 341, 510],
     items: [
       ['tartapple', 'sweetapple', ...MINTS, ...GALAR_INGREDIENTS, ...SWEETS],
       ['tartapple', 'sweetapple', ...MINTS, ...GALAR_INGREDIENTS, ...SWEETS],
