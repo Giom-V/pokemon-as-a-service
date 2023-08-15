@@ -1,6 +1,6 @@
 import { Badge } from "./badge3"
 import { Potw } from './badge2'
-import { Berry, ITEMS, BerryId, FertilizerId } from "./items-list"
+import { Berry, ITEMS, FertilizerId } from "./items-list"
 import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./items-list"
 import * as Pkmn from './pokemon'

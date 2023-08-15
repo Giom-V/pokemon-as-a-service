@@ -3,7 +3,6 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { getAllPokemon } from '../badge-inflate';
 import { TeamsBadge } from '../badge2';
 import { Badge, Pokemon } from '../badge3';
 import { toBase64 } from '../baseconv';
@@ -24,13 +23,13 @@ test('requirePokemon', t => {
     [Pokemon(I.Exeggutor, {form: 'alolan'})]: 1,
     [Pokemon(I.Marowak, {})]: 1,
   }
-  const pokemonKeys = Object.entries(pokemon).filter(([k, v]) => v > 0).map(([k, v]) => k) as PokemonId[]
+  const pokemonKeys = Object.entries(pokemon).filter(([, v]) => v > 0).map(([k]) => k) as PokemonId[]
   const pokemonBadges = Object.entries(pokemon)
-    .filter(([k, v]) => v > 0)
+    .filter(([, v]) => v > 0)
     .map(([k, v]) => [new Badge(k), v]) as [Badge, number][]
   const teamsBadges = pokemonBadges
     .map(([k, v]) => [new TeamsBadge(k.toLegacyString()), v]) as [TeamsBadge, number][]
-  const badgeKeys = teamsBadges.map(([k, v]) => k.toString())
+  const badgeKeys = teamsBadges.map(([k]) => k.toString())
 
   const r: Requirements = {
     battleStadiumRecord: [0, 0, 0, 0],

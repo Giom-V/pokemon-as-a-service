@@ -6,7 +6,7 @@ import * as Sw from './swarms'
 import { ItemId } from './items-list'
 import { TeamsBadge } from "./badge2";
 import { get } from "./pokemon";
-import { getAllPokemon, TPokemon } from "./badge-inflate";
+import { TPokemon } from "./badge-inflate";
 import { Badge, Personality } from "./badge3";
 import { Users } from "./server-types";
 import { FriendSafariMap } from "./friend-safari";
@@ -2465,8 +2465,8 @@ export const TapuX: LegendaryQuest = {
     msg: 'Alola is a Tropical location.'
   }, {
     completed: (r) => Object.entries(r.pokemon) 
-      .filter(([key, count]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
-      .map(([key, count]) => count)
+      .filter(([key]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
+      .map(([, count]) => count)
       .length > 0,
     msg: 'Alola is known for having larger-than-normal Totem Pokémon. Catch one.'
   }, {
@@ -2723,24 +2723,24 @@ export const MagearnaPokeball: LegendaryQuest = {
     completed: (r) => {
       // FIXME use countFor method
       const valid = Object.entries(r.pokemon) 
-        .filter(([key, count]) => new Badge(key).personality.shiny)
-        .map(([key, count]) => count)
+        .filter(([key]) => new Badge(key).personality.shiny)
+        .map(([, count]) => count)
       return valid.length > 81
     },
     msg: 'Some Pokémon have alternate colors. Try finding more of them.'
   }, {
     completed: (r) => {
       const valid = Object.entries(r.pokemon) 
-        .filter(([key, count]) => new Badge(key).personality.gender)
-        .map(([key, count]) => count)
+        .filter(([key]) => new Badge(key).personality.gender)
+        .map(([, count]) => count)
       return valid.length > 81
     },
     msg: 'Some Pokémon have distinct genders. Try finding more of them.'
   }, {
     completed: (r) => {
       const valid = Object.entries(r.pokemon) 
-        .filter(([key, count]) => new Badge(key).personality.form)
-        .map(([key, count]) => count)
+        .filter(([key]) => new Badge(key).personality.form)
+        .map(([, count]) => count)
       return valid.length > 81
     },
     msg: 'Some Pokémon have distinct forms. Try finding more of them.'
@@ -2800,7 +2800,7 @@ export const Zeraora: LegendaryQuest = {
     msg: "Go on more than 100 voyages."
   }, {
     completed: (r) => {
-      for (const [b, _] of r.pokemonBadges) {
+      for (const [b] of r.pokemonBadges) {
         if (b.personality.nature === 'Jolly') return true
       }
       return false
@@ -2875,7 +2875,7 @@ export const Marshadow: LegendaryQuest = {
     msg: "When you enter a battle, your heart race quickens and you are filled with Adrenaline."
   }, {
     completed: (r) => {
-      for (const [b, _] of r.pokemonBadges) {
+      for (const [b] of r.pokemonBadges) {
         if (b.personality.nature === 'Adamant') return true
       }
       return false
