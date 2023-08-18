@@ -144,7 +144,9 @@ export const REGIDRAGO = 'SPLITDECISIONRIGHT'
 export const GLASTRIER = 'ICYCARROTHORSEY'
 export const SPECTRIER = 'SHADOWCARROTHORSEY'
 export const CALYREX = 'KINGWITHBIGHEAD'
-
+export const PLAPONY = 'PECULIARPONYTA'
+export const ENAMORUS = 'HERALDOFSPRING'
+export const LEGENDSPLATE = 'LEGENDSARCEUSPLATE'
 
 const oneDayAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).getTime()
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()

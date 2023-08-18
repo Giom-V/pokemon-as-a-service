@@ -1219,6 +1219,33 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['In the town of Freezington, an ancient memorial is dedicated to a strange Pokémon.'],
   encounter: P.Calyrex,
   recyclable: true,
+}, {
+  docId: L.PLAPONY,
+  quest: L.PlaPony,
+  badge: 'plaponyta',
+  title: 'A Peculiar Ponyta',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['A villager named Yota remarks about a strange Ponyta in the Horseshoe Plains.'],
+  encounter: Potw(P.Ponyta, {shiny: true}),
+  recyclable: true,
+}, {
+  docId: L.ENAMORUS,
+  quest: L.Enamorus,
+  badge: 'enamorus',
+  title: 'Herald of Spring',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['A classy woman notes that there is a fourth incarnate of nature.'],
+  encounter: Potw(P.Enamorus, {form: 'incarnate'}),
+  recyclable: true,
+}, {
+  docId: L.LEGENDSPLATE,
+  quest: L.LegendsPlate,
+  badge: 'legendsplate',
+  title: 'The Plate of Legends',
+  gate: CATCH_CHARM_SWSH,
+  hint: ['Arceus is highly revered, but up to this point its true power has not been unveiled.'],
+  item: 'legendplate',
+  recyclable: true,
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
@@ -1301,8 +1328,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyZeraora1',
   badge: 'potw-807-shiny',
   boss: Potw(P.Zeraora, {shiny: true, var: 1}),
@@ -2285,17 +2312,17 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'potw-735-totem',
   }, {
     // Plus Alphas
-    description: 'Catch 25 Giant Pokémon', // TODO #
+    description: 'Catch 30 Giant Pokémon', // TODO +19 in Obsidian Fieldlands
     count: 25,
     sprite: 'garchomp-alpha',
   }, {
     // Plus Nobles
-    description: 'Catch 30 Giant Pokémon',
+    description: 'Catch 35 Giant Pokémon',
     count: 30,
     sprite: 'kleavor-noble',
   }, {
     // Plus Titans
-    description: 'Catch 35 Giant Pokémon',
+    description: 'Catch 40 Giant Pokémon',
     count: 35,
     sprite: 'klawf-titan',
   }]
