@@ -25,7 +25,7 @@ export const galarBuilder = {
   }),
   'potw-077-galarian': ensurePkmnBuilder({
     species: 'Ponyta', type1: 'Psychic',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 30,
     eggBase: 'potw-077-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 40, levelTo: 'potw-078-galarian',
@@ -40,10 +40,13 @@ export const galarBuilder = {
       'Captivate', 'Sunny Day', 'Reflect', 'Quick Attack', 'Charm', 
       'Attract', 'Substitute', 'Endure', 'Confide', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Stomp', 'Heal Pulse'],
+    ],
   }),
   'potw-078-galarian': ensurePkmnBuilder({
     species: 'Rapidash', type1: 'Psychic', type2: 'Fairy',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 95,
     eggBase: 'potw-077-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Little can stand up to its psycho cut. Unleashed from this Pokémon's horn, the move will punch a hole right through a thick metal sheet.`,
@@ -57,6 +60,9 @@ export const galarBuilder = {
       'Will-O-Wisp', 'Agility', 'Captivate', 'Sunny Day', 'Reflect', 
       'Quick Attack', 'Charm', 'Attract', 'Substitute', 'Endure', 
       'Confide', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Megahorn', 'Heal Pulse'],
     ],
   }),
   'potw-079-galarian': ensurePkmnBuilder({
@@ -145,6 +151,9 @@ export const galarBuilder = {
       'Endure', 'Confide', 'Venom Drench', 'Flash', 'Taunt', 
       'Double Team', 
     ],
+    novelMoves: [[],
+      ['Double Hit', 'Will-O-Wisp'],
+    ],
   }),
   'potw-122-galarian': ensurePkmnBuilder({
     species: 'Mr. Mime', type1: 'Ice', type2: 'Psychic',
@@ -169,6 +178,9 @@ export const galarBuilder = {
       'Quick Guard', 'Power Split', 'Wonder Room', 'Magic Room', 'Telekinesis', 
       'Endure', 'Misty Terrain', 'Psychic Terrain', 'Confide', 'Flash', 
       'Taunt', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Sucker Punch', 'Psychic Terrain'],
     ],
   }),
   'potw-144-galarian': ensurePkmnBuilder({
@@ -272,6 +284,9 @@ export const galarBuilder = {
       'Rock Polish', 'Endeavor', 'Attract', 'Substitute', 'Endure', 
       'Mist', 'Confide', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Power Gem', 'Grudge']
+    ],
   }),
   'potw-263-galarian': ensurePkmnBuilder({
     species: 'Zigzagoon', type1: 'Dark', type2: 'Normal',
@@ -333,6 +348,9 @@ export const galarBuilder = {
       'Sunny Day', 'Belly Drum', 'Endeavor', 'Attract', 'Substitute', 
       'Work Up', 'Endure', 'Confide', 'Taunt', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Thrash', 'Belly Drum'],
+    ],
   }),
   'potw-555-galarian': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice',
@@ -351,6 +369,9 @@ export const galarBuilder = {
       'Will-O-Wisp', 'Bulk Up', 'Sunny Day', 'Belly Drum', 'Endeavor', 
       'Attract', 'Substitute', 'Work Up', 'Endure', 'Confide', 
       'Taunt', 'Laser Focus', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Superpower', 'Belly Drum'],
     ],
   }),
   'potw-555-galarian_zen': ensurePkmnBuilder({
@@ -371,6 +392,9 @@ export const galarBuilder = {
       'Attract', 'Substitute', 'Work Up', 'Endure', 'Confide', 
       'Taunt', 'Laser Focus', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Superpower', 'Belly Drum'],
+    ],
   }),
   'potw-562-galarian': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ground', type2: 'Ghost',
@@ -388,7 +412,10 @@ export const galarBuilder = {
       'Rain Dance', 'Haze', 'Safeguard', 'Embargo', 'Trick Room', 
       'Attract', 'Knock Off', 'Substitute', 'Power Split', 'Guard Split', 
       'Wonder Room', 'Telekinesis', 'Endure', 'Imprison', 'Confide', 
-      'Flash', 'Fake Tears', 'Double Team', 
+      'Flash', 'Fake Tears', 'Double Team',
+    ],
+    novelMoves: [[],
+      ['Slam', 'Crafty Shield'],
     ],
   }),
   'potw-618-galarian': ensurePkmnBuilder({
@@ -1373,7 +1400,10 @@ export const galarBuilder = {
       'Hail', 'Sunny Day', 'Rain Dance', 'Sandstorm', 'Reflect', 
       'Light Screen', 'Haze', 'Safeguard', 'Attract', 'Substitute', 
       'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem', 'Strength Sap'],
+    ],
   }),
   'potw-865': ensurePkmnBuilder({
     species: "Sirfetch'd", type1: 'Fighting', 
@@ -1413,7 +1443,10 @@ export const galarBuilder = {
       'Trick Room', 'Fake Out', 'Attract', 'Substitute', 'Power Split', 
       'Wonder Room', 'Magic Room', 'Endure', 'Misty Terrain', 'Psychic Terrain', 
       'Taunt', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Shadow Ball', 'Psychic Terrain'],
+    ],
   }),
   'potw-867': ensurePkmnBuilder({
     species: 'Runerigus', type1: 'Ground', type2: 'Ghost', 
@@ -1432,8 +1465,10 @@ export const galarBuilder = {
       'Sandstorm', 'Haze', 'Safeguard', 'Power Swap', 'Guard Swap', 
       'Trick Room', 'Attract', 'Substitute', 'Power Split', 'Guard Split', 
       'Wonder Room', 'Endure', 'Imprison', 'Taunt', 'Fake Tears', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Slam', 'Crafty Shield'],
+    ],
   }),
   'potw-868': ensurePkmnBuilder({
     species: 'Milcery', type1: 'Fairy', 

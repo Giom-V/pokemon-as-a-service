@@ -1207,6 +1207,14 @@ export const paldeaBuilder = {
   //   move: ['Grav Apple'],
   //   moveTMs: [],
   // }),
+  'potw-1098': ensurePkmnBuilder({
+    species: 'Poltchageist', type1: 'Grass', type2: 'Ghost',
+    shiny: 'FALSE', weight: 999, eggCycles: 40,
+    pokedex: `Matcha Pokémon`,
+    hp: 1, attack: 1, defense: 1, spAttack: 1, spDefense: 1, speed: 1,
+    move: ['Giga Drain'],
+    moveTMs: [],
+  }),
   'potw-1099': ensurePkmnBuilder({
     species: 'Dripplin', type1: 'Grass', type2: 'Dragon',
     shiny: 'SYNCABLE', weight: 999, eggCycles: 40,

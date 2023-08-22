@@ -1834,6 +1834,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Iron Head', 'Stealth Rock'],
+      ['U-turn', 'Cosmic Power'],
     ],
   }),
   'potw-775': ensurePkmnBuilder({
@@ -1968,7 +1969,8 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Extrasensory', 'Play Nice'],
       ['Razor Wind', 'Grass Knot', 'Roar'],
-      ['Hurricane', 'Rain Dance']
+      ['Hurricane', 'Rain Dance'],
+      ['Breaking Swipe', 'Snarl', 'Helping Hand'],
     ],
   }),
   'potw-781': ensurePkmnBuilder({

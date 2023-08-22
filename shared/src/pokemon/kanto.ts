@@ -1508,9 +1508,10 @@ export const kantoBuilder = {
       ['Air Cutter', 'Uproar', 'Roost'],
     ],
     speed: 90,
-    levelTo: 'potw-169',
+    evolveTo: ['potw-169'],
     tiers: ['Traditional', 'Red Cup', 'Sky Cup', 'Ultra Cup', 'Crown Cup'],
     shiny: 'WILD', weight: 55,
+    syncableForms: ['alpha'], needForm: false,
   }),
   "potw-043": ensurePkmnBuilder({
     move: ["Razor Leaf", "Sludge"],
@@ -1680,6 +1681,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup'],
     shiny: 'WILD', weight: 29.5,
+    syncableForms: ['alpha'], needForm: false,
   }),
   "potw-048": ensurePkmnBuilder({
     pokedex: "Lives in the shadows of tall trees where it eats insects. It is attracted by light at night.",
@@ -2318,7 +2320,8 @@ export const kantoBuilder = {
       attack: 50, defense: 65, spAttack: 175, spDefense: 105, speed: 150, weight: 48,
       move: ['Psychic'],
       pokedex: `As a result of Mega Evolution, its power has been entirely converted into psychic energy, and it has lost all strength in its muscles.`,
-    }
+    },
+    syncableForms: ['alpha'], needForm: false,
   }),
   "potw-066": ensurePkmnBuilder({
     species: "Machop",

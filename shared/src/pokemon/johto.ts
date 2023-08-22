@@ -614,6 +614,7 @@ export const johtoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup'],
     shiny: 'WILD', weight: 75,
+    syncableForms: ['alpha'], needForm: false,
   }),
   "potw-170": ensurePkmnBuilder({
     "defense": 38,

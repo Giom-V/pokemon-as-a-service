@@ -983,122 +983,122 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
     3: [{
-     species: Potw(P.Frillish, {var: 2}),
+     species: Potw(P.Ponyta, {var: 1, form: 'galarian'}),
     }, {
-     species: Potw(P.Mienfoo, {var: 2})
+     species: Potw(P.Poochyena, {var: 1})
     }],
     4: [{
-      species: Potw(P.Jellicent, {var: 2})
+      species: Potw(P.Rapidash, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Mienshao, {var: 2})
+      species: Potw(P.Mightyena, {var: 1})
     }]
   },
   Fog: {
     3: [{
-     species: Potw(P.Zorua, {var: 1}), 
+     species: Potw(P.Koffing, {var: 1}), 
     }, {
-     species: Potw(P.Kirlia, {var: 2})
+     species: Potw(P.Venonat, {var: 1})
     }],
     4: [{
-      species: Potw(P.Zoroark, {var: 1})
+      species: Potw(P.Weezing, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Gardevoir, {var: 2})
+      species: Potw(P.Venomoth, {var: 1})
     }]
   },
   'Heat Wave': {
     3: [{
-      species: Potw(P.Petilil, {var: 1})
+      species: Potw(P.Darumaka, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Larvesta, {var: 2})
+      species: Potw(P.Swadloon, {var: 2})
     }],
     4: [{
-      species: Potw(P.Lilligant, {var: 1})
+      species: Potw(P.Darmanitan, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Volcarona, {var: 2})
+      species: Potw(P.Leavanny, {var: 2})
     }]
   },
   Rain: {
     3: [{
-      species: Potw(P.Barboach, {var: 1})
+      species: Potw(P.Corsola, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Poliwhirl, {var: 4})
+      species: Potw(P.Sunkern, {var: 2})
     }],
     4: [{
-      species: Potw(P.Whiscash, {var: 1})
+      species: Potw(P.Cursola, {var: 1})
     }, {
-      species: Potw(P.Politoed, {var: 4})
+      species: Potw(P.Sunflora, {var: 2})
     }]
   },
   Sandstorm: {
     3: [{
-      species: Potw(P.Krokorok, {var: 3})
+      species: Potw(P.Archen, {var: 1})
     }, {
-      species: Potw(P.Slugma, {var: 3})
+      species: Potw(P.Yamask, {var: 1, form: 'galarian'})
     }],
     4: [{
-      species: Potw(P.Krookodile, {var: 3})
+      species: Potw(P.Archeops, {var: 1})
     }, {
-      species: Potw(P.Magcargo, {var: 3})
+      species: Potw(P.Yamask, {var: 1, form: 'galarian'})
     }],
   },
   'Diamond Dust': {
     3: [{
-      species: Potw(P.Herdier, {var: 2}),
+      species: Potw(P.Mr_Mime, {var: 1, form: 'galarian'}),
     }, {
-      species: Potw(Potw(P.Vulpix, {form: 'alolan'}), {var: 2})
+      species: Potw(P.Tirtouga, {var: 1})
     }],
     4: [{
-      species: Potw(P.Stoutland, {var: 2}),
+      species: Potw(P.Mr_Mime, {var: 1, form: 'galarian'}),
     }, {
-      species: Potw(Potw(P.Ninetales, {form: 'alolan'}), {var: 2})
+      species: Potw(P.Carracosta, {var: 1})
     }],
   },
   Snow: {
     3: [{
-      species: Potw(P.Herdier, {var: 2}),
+      species: Potw(P.Mr_Mime, {var: 1, form: 'galarian'}),
     }, {
-      species: Potw(Potw(P.Vulpix, {form: 'alolan'}), {var: 2})
+      species: Potw(P.Tirtouga, {var: 2})
     }],
     4: [{
-      species: Potw(P.Stoutland, {var: 2}),
+      species: Potw(P.Mr_Mime, {var: 1, form: 'galarian'}),
     }, {
-      species: Potw(Potw(P.Ninetales, {form: 'alolan'}), {var: 2})
+      species: Potw(P.Carracosta, {var: 2})
     }],
   },
   Thunderstorm: {
     3: [{
-      species: Potw(P.Magneton, {var: 2}),
+      species: Potw(P.Plusle, {var: 2}),
     }, {
-      species: Potw(P.Pikachu, {var: 1})
+      species: Potw(P.Minun, {var: 2})
     }],
     4: [{
-      species: Potw(P.Magnezone, {var: 2})
+      species: Potw(P.Plusle, {var: 2})
     }, {
-      species: Potw(P.Raichu, {var: 1})
+      species: Potw(P.Minun, {var: 2})
     }]
   },
   Sunny: {
     3: [{
-      species: Potw(P.Tauros, {var: 2})
+      species: Potw(P.Drampa, {var: 4})
     }, {
-      species: Potw(P.Yanma, {var: 1})
+      species: Potw(P.Weepinbell, {var: 1})
     }],
     4: [{
-      species: Potw(P.Tauros, {var: 2})
+      species: Potw(P.Drampa, {var: 4})
     }, {
-      species: Potw(P.Yanmega, {var: 1})
+      species: Potw(P.Victreebel, {var: 1})
     }]
   },
   Windy: {
     3: [{
-      species: Potw(P.Wingull, {var: 4})
+      species: Potw(P.Minior, {var: 2})
     }, {
-      species: Potw(P.Rufflet, {var: 1})
+      species: Potw(P.Skiploom, {var: 1})
     }],
     4: [{
-      species: Potw(P.Pelipper, {var: 4})
+      species: Potw(P.Minior, {var: 2})
     }, {
-      species: Potw(P.Braviary, {var: 1})
+      species: Potw(P.Jumpluff, {var: 1})
     }]
   },
 }
@@ -1355,7 +1355,8 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
 }
 
 /**
- * Requirement to catch 28 Unown to join Unown raids. They can be of any form.
+ * Requirement to catch a Pokemon starting with every letter. They can be of
+ * any form.
  */
 const captureUnown: L.LegendaryQuest = {
   hints: [{
@@ -1364,14 +1365,12 @@ const captureUnown: L.LegendaryQuest = {
       const unownSet = new Set<string>()
       badgeKeys.forEach(id => {
         const badge = new TeamsBadge(id)
-        const isUnown = badge.id === 201 // Unown
-        if (isUnown) {
-          unownSet.add(badge.form)
-        }
+        const title = badge.toLabel()!
+        unownSet.add(title.substring(0, 1))
       })
-      return unownSet.size >= 28
+      return unownSet.size >= 26
     },
-    msg: 'The quick fox jumps over the lazy dog?!'
+    msg: 'Pokémon come in all shapes and names. Can you find one starting with every letter?'
   }]
 }
 
