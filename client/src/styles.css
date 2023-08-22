@@ -499,6 +499,66 @@ linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
   linear-gradient(var(--type-water), var(--type-water)) no-repeat;
 }
 
+.VAST_OCEAN {
+  --background-floor: url('/images/sprites/icons/voyage-vastocean-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-vastocean-floor.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-vastocean-wall.svg');
+}
+
+.DYNAMIC_VOLCANO {
+  --background-floor: url('/images/sprites/icons/voyage-dynamicvolcano-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-dynamicvolcano-floor.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-dynamicvolcano-ceil.svg');
+}
+
+.GRAND_UNDERGROUND {
+  --background-floor: url('/images/sprites/icons/voyage-grandunderground-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-grandunderground-wall.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-grandunderground-ceil.svg');
+}
+
+.ULTRA_WORMHOLE {
+  --background-floor: url('/images/sprites/icons/voyage-ultrawormhole.floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-ultrawormhole.floor.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-ultrawormhole-ceil.svg');
+}
+
+.BUTTERFLY_GARDENS {
+  --background-floor: url('/images/sprites/icons/voyage-butterflygardens-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-butterflygardens-floor.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-butterflygardens-ceil.svg');
+}
+
+.CARBON_OBSERVATORY {
+  --background-floor: url('/images/sprites/icons/voyage-carbonobservatory-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-carbonobservatory-wall.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-carbonobservatory-ceil.svg');
+}
+
+.ABANDONED_TUNNEL {
+  --background-floor: url('/images/sprites/icons/voyage-abandonedtunnel-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-abandonedtunnel-floor.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-abandonedtunnel-ceil.svg');
+}
+
+.LUSH_ISLAND {
+  --background-floor: url('/images/sprites/icons/voyage-lushisland-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-lushisland-floor.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-lushisland-ceil.svg');
+}
+
+.GALARIANCROSSINGS {
+  --background-floor: url('/images/sprites/icons/voyage-galariancrossings-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-galariancrossings-floor.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-galariancrossings-ceil.svg');
+}
+
+.MISTYWOODS {
+  --background-floor: url('/images/sprites/icons/voyage-mistywoods-floor.svg');
+  --background-wall: url('/images/sprites/icons/voyage-mistywoods-wall.svg');
+  --background-ceil: url('/images/sprites/icons/voyage-mistywoods-ceil.svg');
+}
+
 dialog {
   background: var(--app-background-color);
   color: var(--app-text-color);

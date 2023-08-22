@@ -37,12 +37,6 @@ div.typebg {
   border: solid 1px var(--app-text-color);
 }
 
-.GRAND_UNDERGROUND {
-  --background-floor: url('/images/sprites/icons/voyage-grandunderground-floor.svg');
-  --background-wall: url('/images/sprites/icons/voyage-grandunderground-wall.svg');
-  --background-ceil: url('/images/sprites/icons/voyage-grandunderground-ceil.svg');
-}
-
 div.binoculars {
   border: none;
   border-radius: 0px;
@@ -60,7 +54,8 @@ div.binoculars::before {
 
 div.binoculars.floor::before {
   background-image: var(--background-floor);
-  background-size: cover;
+  background-size: contain;
+  background-repeat-x: repeat;
   bottom: -1px;
   height: 103px;
 }

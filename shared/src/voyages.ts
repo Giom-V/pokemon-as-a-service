@@ -66,6 +66,8 @@ export interface Doc {
   prizes: Prize[]
   /** Raids Firebase ID */
   raidId?: string
+  /** When raid is available, this is the ID. */
+  raidBoss?: PokemonId
   /** Whether it has already been marked as public. */
   isPublic?: boolean
 }
@@ -864,55 +866,58 @@ export const Voyages = {
       }]
     }
   }),
-  // PEATSWAMP: assert<Voyage>({
-  //   label: 'Peat Swamp',
-  //   description: 'Wade through a thick muck as you venture deeper into the bog. What might be lurking around your feet?',
-  //   typePrimary: 'Poison', typeSecondary: ['Ground', 'Water'], scoreStat: 'attack',
-  //   buckets: [0, 0, 0, 0],
-  //   items: [
-  //     ['poisonbarb', 'stickybarb'],
-  //     ['poisonbarb', 'stickybarb'],
-  //     ['poisonbarb', 'stickybarb'],
-  //     ['poisonbarb', 'stickybarb'],
-  //   ],
-  //   rareitems: [
-  //     ['peatblock', 'kingsrock', 'nugget', 'rarebone', 'waterstone'],
-  //     ['peatblock', 'kingsrock', 'nugget', 'rarebone', 'waterstone'],
-  //     ['peatblock', 'kingsrock', 'bignugget', 'rarebone', 'waterstone'],
-  //     ['peatblock', 'kingsrock', 'bignugget', 'rarebone', 'waterstone'],
-  //   ],
-  //   pokemon: [
-  //     [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwag, P.Totodile, P.Mudkip, P.Bidoof, P.Croagunk],
-  //     [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwag, P.Totodile, P.Mudkip, P.Bidoof, P.Croagunk],
-  //     [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwag, P.Totodile, P.Mudkip, P.Bidoof, P.Croagunk],
-  //     [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwhirl, P.Croconaw, P.Marshtomp, P.Bidoof, P.Toxicroak],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Dunsparce],
-  //     'Diamond Dust': [P.Bergmite],
-  //     Fog: [P.Stunky],
-  //     'Heat Wave': [P.Carnivine],
-  //     Rain: [P.Tympole],
-  //     Sandstorm: [P.Shuckle],
-  //     Snow: [P.Bergmite],
-  //     Sunny: [P.Pineco],
-  //     Thunderstorm: [P.Stunfisk],
-  //     Windy: [P.Venomoth],
-  //   },
-  //   bosses: [
-  //     [P.Bibarel, P.Arbok, P.Amoonguss],
-  //     [P.Seismitoad, P.Poliwrath, P.Politoed],
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
-  //       msg: 'Are you familiar with the starter Pokémon of Galar?'
-  //     }, {
-  //       completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
-  //       msg: 'Become an expert on the Pokémon of Galar.'
-  //     }]
-  //   }
-  // }),
+  PEATSWAMP: assert<Voyage>({
+    label: 'Peat Swamp',
+    description: 'Wade through a thick muck as you venture deeper into the bog. What might be lurking around your feet?',
+    typePrimary: 'Poison', typeSecondary: ['Ground', 'Water'], scoreStat: 'attack',
+    buckets: [0, 158, 322, 481],
+    items: [
+      ['poisonbarb', 'stickybarb'],
+      ['poisonbarb', 'stickybarb'],
+      ['poisonbarb', 'stickybarb'],
+      ['poisonbarb', 'stickybarb'],
+    ],
+    rareitems: [
+      ['peatblock', 'kingsrock', 'nugget', 'rarebone', 'waterstone'],
+      ['peatblock', 'kingsrock', 'nugget', 'rarebone', 'waterstone'],
+      ['peatblock', 'kingsrock', 'bignugget', 'rarebone', 'waterstone'],
+      ['peatblock', 'kingsrock', 'bignugget', 'rarebone', 'waterstone'],
+    ],
+    pokemon: [
+      [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwag, P.Totodile, P.Mudkip, P.Bidoof, P.Croagunk],
+      [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwag, P.Totodile, P.Mudkip, P.Bidoof, P.Croagunk],
+      [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwag, P.Totodile, P.Mudkip, P.Bidoof, P.Croagunk],
+      [P.Ekans, P.Teddiursa, P.Grimer, P.Poliwhirl, P.Croconaw, P.Marshtomp, P.Bidoof, P.Toxicroak],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Dunsparce],
+      'Diamond Dust': [P.Bergmite],
+      Fog: [P.Stunky],
+      'Heat Wave': [P.Carnivine],
+      Rain: [P.Tympole],
+      Sandstorm: [P.Shuckle],
+      Snow: [P.Bergmite],
+      Sunny: [P.Pineco],
+      Thunderstorm: [P.Stunfisk],
+      Windy: [P.Venomoth],
+    },
+    bosses: [
+      [P.Bibarel, P.Arbok, P.Amoonguss],
+      [P.Seismitoad, P.Poliwrath, P.Politoed],
+    ],
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
+        msg: 'Are you familiar with the starter Pokémon of Galar?'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Become an expert on the Pokémon of Galar.'
+      }, {
+        completed: requireItem('legendplate'),
+        msg: 'Become an expert on the Pokémon of Hisui.'
+      }]
+    }
+  }),
   CARBON_OBSERVATORY: assert<Voyage>({
     label: 'Carbon Observatory',
     description: 'In an isolated region of black mountains, you walk up the trail to a scientific laboratory. What things can you spot through the telescope?',
@@ -1012,56 +1017,64 @@ export const Voyages = {
       }]
     }
   }),
-  // SPACETIMEDISTORTION: assert<Voyage>({
-  //   label: 'Space-Time Distortion',
-  //   description: 'As you walk along, you are suddenly enveloped in a dome of growing energy. What will happen once the energy reaches its peak?',
-  //   typePrimary: 'Dark', typeSecondary: ['Fighting', 'Electric'], scoreStat: 'spDefense',
-  //   buckets: [0, 0, 0, 0],
-  //   items: [
-  //     ['redshard', 'blueshard', 'greenshard', 'stardust', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
-  //     ['redshard', 'blueshard', 'greenshard', 'stardust', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
-  //     ['redshard', 'blueshard', 'greenshard', 'stardust', 'razorclaw', 'razorfang', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
-  //     ['redshard', 'blueshard', 'greenshard', 'starpiece', 'razorclaw', 'razorfang', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
-  //   ],
-  //   rareitems: [
-  //     ['legendplate', 'nugget', 'upgrade', 'metalcoat', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
-  //     ['legendplate', 'nugget', 'upgrade', 'metalcoat', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
-  //     ['legendplate', 'nugget', 'cometshard', 'dubiousdisc', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
-  //     ['legendplate', 'bignugget', 'cometshard', 'dubiousdisc', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
-  //   ],
-  //   pokemon: [
-  //     [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), P.Eevee],
-  //     [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), Potw(P.Zorua, {form: 'hisuian'}), P.Eevee],
-  //     [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), Potw(P.Zorua, {form: 'hisuian'}), Potw(P.Sneasel, {form: 'hisuian'}), Potw(P.Basculin, {form: 'white_stripe'}), P.Stantler, P.Ursaring],
-  //     [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), Potw(P.Zorua, {form: 'hisuian'}), Potw(P.Sneasel, {form: 'hisuian'}), Potw(P.Basculin, {form: 'white_stripe'}), P.Cranidos, P.Shieldon],
-  //   ],
-  //   weatherPokemon: {
-  //     Cloudy: [P.Rowlet],
-  //     'Diamond Dust': [P.Bergmite],
-  //     Fog: [P.Cyndaquil],
-  //     'Heat Wave': [P.Petilil],
-  //     Rain: [P.Oshawott],
-  //     Sandstorm: [P.Goomy],
-  //     Snow: [P.Bergmite],
-  //     Sunny: [P.Scyther],
-  //     Thunderstorm: [P.Magnemite],
-  //     Windy: [P.Rufflet],
-  //   },
-  //   bosses: [
-  //     [P.Porygon_Z, P.Rampardos, P.Bastiodon, Potw(P.Sliggoo, {form: 'hisuian'})],
-  //     // TODO: Alphas/Nobles
-  //     [Potw(P.Decidueye, {form: 'hisuian'}), Potw(P.Typhlosion, {form: 'hisuian'}), Potw(P.Samurott, {form: 'hisuian'})],
-  //   ],
-  //   unlocked: {
-  //     hints: [{
-  //       completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
-  //       msg: 'Are you familiar with the starter Pokémon of Galar?'
-  //     }, {
-  //       completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
-  //       msg: 'Become an expert on the Pokémon of Galar.'
-  //     }]
-  //   }
-  // }),
+  SPACETIMEDISTORTION: assert<Voyage>({
+    label: 'Space-Time Distortion',
+    description: 'As you walk along, you are suddenly enveloped in a dome of growing energy. What will happen once the energy reaches its peak?',
+    typePrimary: 'Dark', typeSecondary: ['Fighting', 'Electric'], scoreStat: 'spDefense',
+    buckets: [0, 169, 343, 513],
+    items: [
+      ['redshard', 'blueshard', 'greenshard', 'stardust', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
+      ['redshard', 'blueshard', 'greenshard', 'stardust', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
+      ['redshard', 'blueshard', 'greenshard', 'stardust', 'razorclaw', 'razorfang', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
+      ['redshard', 'blueshard', 'greenshard', 'starpiece', 'razorclaw', 'razorfang', 'heartygrains', 'hopo', 'razz', 'casterfern', 'direshroom', 'swordcap'],
+    ],
+    rareitems: [
+      ['seedofmastery', 'nugget', 'upgrade', 'metalcoat', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
+      ['seedofmastery', 'nugget', 'upgrade', 'metalcoat', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
+      ['seedofmastery', 'nugget', 'cometshard', 'dubiousdisc', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
+      ['seedofmastery', 'bignugget', 'cometshard', 'dubiousdisc', 'electirizer', 'magmarizer', 'protector', 'reapercloth', 'leafstone'],
+    ],
+    pokemon: [
+      [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), P.Eevee],
+      [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), Potw(P.Zorua, {form: 'hisuian'}), P.Eevee],
+      [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), Potw(P.Zorua, {form: 'hisuian'}), Potw(P.Sneasel, {form: 'hisuian'}), Potw(P.Basculin, {form: 'white_stripe'}), P.Stantler, P.Ursaring],
+      [Potw(P.Voltorb, {form: 'hisuian'}), Potw(P.Growlithe, {form: 'hisuian'}), Potw(P.Qwilfish, {form: 'hisuian'}), Potw(P.Zorua, {form: 'hisuian'}), Potw(P.Sneasel, {form: 'hisuian'}), Potw(P.Basculin, {form: 'white_stripe'}), P.Cranidos, P.Shieldon],
+    ],
+    weatherPokemon: {
+      Cloudy: [P.Rowlet],
+      'Diamond Dust': [P.Bergmite],
+      Fog: [P.Cyndaquil],
+      'Heat Wave': [P.Petilil],
+      Rain: [P.Oshawott],
+      Sandstorm: [P.Goomy],
+      Snow: [P.Bergmite],
+      Sunny: [P.Scyther],
+      Thunderstorm: [P.Magnemite],
+      Windy: [P.Rufflet],
+    },
+    bosses: [
+      [
+        P.Porygon_Z, P.Rampardos, P.Bastiodon, Potw(P.Sliggoo, {form: 'hisuian'}),
+        Potw(P.Golbat, {form: 'alpha'}), Potw(P.Parasect, {form: 'alpha'}),
+      ],
+      [
+        Potw(P.Decidueye, {form: 'hisuian'}), Potw(P.Typhlosion, {form: 'hisuian'}), Potw(P.Samurott, {form: 'hisuian'}),
+        Potw(P.Alakazam, {form: 'alpha'}),
+      ],
+    ],
+    unlocked: {
+      hints: [{
+        completed: simpleRequirePotwArr([P.Grookey, P.Scorbunny, P.Sobble]),
+        msg: 'Are you familiar with the starter Pokémon of Galar?'
+      }, {
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Become an expert on the Pokémon of Galar.'
+      }, {
+        completed: requireItem('legendplate'),
+        msg: 'Become an expert on the Pokémon of Hisui.'
+      }]
+    }
+  }),
   GALARIANCROSSINGS: assert<Voyage>({
     label: 'Galarian Crossings',
     description: 'You find yourself staring out at the horizon of the vast Wild Area. Where will you go first?',

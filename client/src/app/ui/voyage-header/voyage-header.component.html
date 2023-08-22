@@ -44,7 +44,7 @@
     The specific Pokémon and items found will depend on your party.
   </small>
 
-  <div class="container {{vid}} typebg {{voyage?.typePrimary}}">
+  <div class="container {{vid}} typebg {{voyage?.typePrimary}} {{voyage?.typeSecondary[1].toLowerCase()}}">
     <div class="binoculars ceil typebg {{voyage?.typeSecondary[0]}}">
       <sprite-pokemon *ngFor="let p of pkmnBoss" badge="{{p}}" class="invalid"></sprite-pokemon>
     </div>

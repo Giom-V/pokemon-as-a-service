@@ -40,70 +40,116 @@ table.reward {
   width: 100%;
 }
 
-td.reward {
+.reward-step {
   opacity: 0;
   animation: appear 1s 1 linear;
   animation-fill-mode: forwards;
-  width: 33%;
+  height: 60px;
+  /** Override in bottom case **/
+  background-image: var(--background-wall);
+  background-size: contain;
+  background-repeat-x: repeat;
 }
 
-td.reward sprite-item, td.reward sprite-pokemon {
+.reward-step sprite-item, .reward-step sprite-pokemon {
   opacity: 0;
   animation: appear_contrast 1s 1 linear;
   animation-fill-mode: forwards;
 }
 
-td.reward.n0 {
+.reward-step.n0 {
   animation-delay: 1s;
+  background-image: var(--background-floor);
 }
 
-td.reward.n0 sprite-item, td.reward.n0 sprite-pokemon {
+.reward-step.n0 sprite-item, .reward-step.n0 sprite-pokemon {
   animation-delay: 1.5s;
 }
 
-td.reward.n1 {
+.reward-step.n1 {
   animation-delay: 3s;
 }
 
-td.reward.n1 sprite-item, td.reward.n1 sprite-pokemon {
+.reward-step.n1 sprite-item, .reward-step.n1 sprite-pokemon {
   animation-delay: 3.5s;
 }
 
-td.reward.n2 {
+.reward-step.n2 {
   animation-delay: 5s;
 }
 
-td.reward.n2 sprite-item, td.reward.n2 sprite-pokemon {
+.reward-step.n2 sprite-item, .reward-step.n2 sprite-pokemon {
   animation-delay: 5.5s;
 }
 
-td.reward.n3 {
+.reward-step.n3 {
   animation-delay: 7s;
 }
 
-td.reward.n3 sprite-item, td.reward.n3 sprite-pokemon {
+.reward-step.n3 sprite-item, .reward-step.n3 sprite-pokemon {
   animation-delay: 7.5s;
 }
 
-td.reward.n4 {
-  animation-delay: 9s;
+.reward-step.n4 {
+  animation-delay: 8s;
+  background-image: var(--background-ceil);
+  background-repeat: no-repeat;
 }
 
-td.reward.n4 sprite-item, td.reward.n4 sprite-pokemon {
-  animation-delay: 9.5s;
+.reward-step.n4 sprite-item, .reward-step.n4 sprite-pokemon {
+  animation-delay: 8.5s;
   text-align: center;
 }
 
-sprite-pokemon.reward {
-  animation: travel 8s 1 linear;
-  animation-fill-mode: forwards;
+.reward-step mat-icon {
+  vertical-align: super;
 }
 
-a.reward.raid {
+.reward div.ceil {
+  height: 200px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+sprite-pokemon.reward-player {
+  animation: travel 8s 1 linear;
+  animation-fill-mode: forwards;
+  position: absolute;
+  left: calc(50% - 160px);
+  border: solid 1px var(--type-fire);
+  z-index: 2;
+  margin-top: 0px;
+}
+
+sprite-item.invalid {
+  filter: contrast(0);
+}
+
+.reward {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: space-evenly;
+  /* Border */
+  border: solid 2px var(--app-text-color);
+  border-radius: 8px;
+  padding-bottom: 8px;
+}
+
+.reward-step-ctr {
+
+}
+
+a.raid {
   opacity: 0;
   animation: appear 1s 1 linear;
   animation-delay: 8s;
   animation-fill-mode: forwards;
+  /* Reset */
+  color: var(--app-text-color);
+  text-decoration: none;
 }
 
 @keyframes appear {
@@ -132,41 +178,58 @@ a.reward.raid {
   }
 }
 
-/* Over Ns */
+/* Over 8s */
 @keyframes travel {
   0% {
-    margin-left: 0px;
+    margin-top: 0px;
   }
 
   /* After 1s */
-  17% {
-    margin-left: 16%;
+  12% {
+    margin-top: -60px;
   }
 
-  33% {
-    margin-left: 16%;
+  25% {
+    margin-top: -60px;
   }
 
   /* After 3s */
-  48% {
-    margin-left: 50%;
+  37% {
+    margin-top: -120px;
   }
 
-  63% {
-    margin-left: 50%;
+  50% {
+    margin-top: -120px;
   }
 
   /* After 5s */
-  70% {
-    margin-left: 83%;
+  62% {
+    margin-top: -180px;
   }
 
-  92% {
-    margin-left: 83%;
+  75% {
+    margin-top: -180px;
+    left: calc(50% - 160px);
+  }
+
+  87% {
+    margin-top: -200px;
+    left: calc(50% - 140px);
+  }
+
+  90% {
+    margin-top: -180px;
+    left: calc(50% - 120px);
+  }
+
+  93% {
+    margin-top: -180px;
+    left: calc(50% - 120px);
   }
 
   /* To end */
   100% {
-    margin-left: calc(100% - 16px);
+    margin-top: -240px;
+    left: calc(50% - 40px);
   }
 }

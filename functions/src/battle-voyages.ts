@@ -493,6 +493,7 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
     })
     console.log(`Voyage ${voyageId} - VS ${boss} at ${raidId}`)
     voyage.raidId = raidId
+    voyage.raidBoss = raidBadge.toString()
 
     // Update our voyage
     voyage.state = State.COMPLETE
