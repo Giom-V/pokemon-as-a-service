@@ -1177,5 +1177,6 @@ export default
   'potw-999-chest': [ 'potw-999-chest', 'potw-1000', 'potw-999', 'potw-999-roaming' ],
   'potw-999-roaming': [ 'potw-999-roaming', 'potw-1000', 'potw-999', 'potw-999-chest' ],
   'potw-1000': [ 'potw-1000', 'potw-999', 'potw-999-chest', 'potw-999-roaming' ],
+  'potw-1098': [ 'potw-1098' ],
   'potw-1099': [ 'potw-1099' ]
 }
