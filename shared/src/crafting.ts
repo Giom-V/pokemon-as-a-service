@@ -7,6 +7,7 @@ import { ItemId } from "./items-list"
 import * as P from './type-pokemon'
 import asLiterals from './as-literals'
 import { Type } from './pokemon/types'
+import { get } from './pokemon'
 
 export const recipeCategoryKeys = asLiterals(['crafting', 'tmmachine', 'bait'])
 export type RecipeCategory = keyof {[K in (typeof recipeCategoryKeys)[number]]: string}
@@ -104,9 +105,35 @@ function craftCurryRare(input: Partial<Record<ItemId, number>>, output: ItemId, 
         completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
         msg: 'Once you earn the trust of Professor Magnolia, she will give you more recipes.'
       }, {
-        completed: (r) => r.itemsCrafted > 72,
+        completed: (r) => r.itemsCrafted > 72, // 18*4
         msg: 'Once you have crafted enough items, you will gain the experience to craft more.'
-      },]
+      }, {
+        completed: (r) => {
+          const kindStat = {
+            'Bulky': 'defense',
+            'Spongy': 'hp',
+            'Fast': 'speed',
+            'Wary': 'spDefense',
+            'Magical': 'spAttack',
+            'Strong': 'attack'
+          }
+          const stat = kindStat[kind]
+          let c = 0
+          for (const [key, value] of Object.entries(r.pokemon)) {
+            const badge = new Badge(key)
+            const db = get(badge.toLegacyString())
+            if (!db) return false
+            if (db[stat] >= 100) {
+              c += value
+            }
+            if (c >= 50) {
+              return true // exit early
+            }
+          }
+          return false
+        },
+        msg: `The ${label} can attack ${kind} Pokémon. Do you have familarity with them?`
+      }]
     }
   }
 }
