@@ -633,6 +633,11 @@ const ITEMS_TREASURE = {
     description: 'A large mysterious shard with a fascinating glow.',
     sell: 0,
   }),
+  seedofmastery: Treasure({
+    label: 'Seed of Mastery',
+    description: `A rare seed from the Hisui region. You can't do much with it, but sells well among collectors.`,
+    sell: 15,
+  }),
   slategb: Slate({
     label: 'Kantonian Slate',
     description: 'An old slate sealed with three colors'
@@ -1794,7 +1799,7 @@ const ITEMS_BATTLE = {
     category: 'battle',
     description: 'A crystalline orb that should be held by Dialga to boost its power.',
     buy: 0, sell: 0,
-    battle: true, 
+    battle: true, functional: true, 
   },
   griseousorb: {
     label: 'Griseous Orb',
@@ -1809,7 +1814,7 @@ const ITEMS_BATTLE = {
     category: 'battle',
     description: 'A smooth orb that should be held by Palkia to boost its power.',
     buy: 0, sell: 0,
-    battle: true, 
+    battle: true, functional: true,
   },
   lightclay: {
     label: 'Light Clay', category: 'battle',
@@ -4906,7 +4911,7 @@ export const BAZAAR = {
     name: "Ginter Trades", icon: 'brush',
     isOpen: (_, __, r) => {
       if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
-        return BAZAAR_CLOSED
+        return BAZAAR_OPEN
       }
       return BAZAAR_CLOSED
     },
@@ -4920,7 +4925,6 @@ export const BAZAAR = {
         'brokenmower', 'brokenwasher', 'brokenmicrowave', 'brokenfridge', 'brokenfan',
       ]
       const treasure = dailyOptions[timestamp.getUTCDate() % dailyOptions.length]
-      // TODO: Sell cake bases
       return [{
         name: treasure as ItemId,
         rate: 15,

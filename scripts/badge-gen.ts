@@ -168,8 +168,22 @@ echo "
       // 'potw-869-strawberry_matcha_cream',
       // 'potw-869-strawberry_ruby_cream',
       // 'potw-869-strawberry_vanilla_cream',
-      'potw-869-ribbon_ruby_cream',
-      'potw-869-star_caramel_swirl',
+      // 'potw-869-ribbon_ruby_cream',
+      // 'potw-869-star_caramel_swirl',
+      // 'potw-110-galarian-shiny',
+      // 'potw-869-berry_lemon_cream',
+      // 'potw-869-berry_mint_cream',
+      // 'potw-869-berry_salted_cream',
+      // 'potw-869-flower_ruby_swirl',
+      // 'potw-869-love_caramel_swirl',
+      // 'potw-869-star_salted_cream',
+      // 'potw-890',
+      // 'potw-894',
+      'potw-869-clover_lemon_cream',
+      'potw-869-clover_mint_cream',
+      'potw-869-clover_salted_cream',
+      'potw-869-love_mint_cream',
+
     ]
 
     for (const y of x) {
