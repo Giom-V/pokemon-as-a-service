@@ -695,6 +695,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Foongus, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.mossyRock === true}, p))
   list.push(...addIf(Potw(P.Basculin, {form: 'red_stripe'}), {gate: CATCH_CHARM_DPPT, weather: 'Rain', region: 'North America'}, p))
   list.push(...addIf(Potw(P.Basculin, {form: 'blue_stripe'}), {gate: CATCH_CHARM_DPPT, weather: 'Rain', region: 'Mediterranean'}, p))
+  list.push(...addIf(Potw(P.Basculin, {form: 'white_stripe'}), {gate: CATCH_CHARM_SWSH, region: 'Asia', tide: 'High Tide', terrain: 'Rural'}, p))
   list.push(...addIf(P.Throh, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Beach'}, p))
   list.push(...addIf(P.Sawk, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Beach'}, p))
   list.push(...addIf(P.Mienfoo, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Urban'}, p))
@@ -3123,8 +3124,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    /*
-    mushroomcake: {
+    cakemushroom: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
           P.Cyndaquil, P.Oshawott, P.Bidoof, P.Shinx, P.Wurmple, P.Ponyta,
@@ -3162,7 +3162,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    honeycake: {
+    cakehoney: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
           P.Rowlet, P.Starly, P.Wurmple, P.Zubat, P.Kricketot, P.Pichu,
@@ -3193,7 +3193,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    graincake: {
+    cakegrain: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
           P.Rowlet, P.Cyndaquil, P.Oshawott, P.Bidoof, P.Starly, P.Shinx,
@@ -3235,7 +3235,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    beancake: {
+    cakebean: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
           P.Rowlet, P.Cyndaquil, P.Oshawott, P.Bidoof, P.Starly, P.Shinx,
@@ -3278,7 +3278,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    saltcake: {
+    cakesalt: {
       pokeball: {
         [CATCH_CHARM_SWSH]: [
           P.Geodude, P.Paras, P.Cherubi, P.Budew, P.Petilil, P.Bonsly,
@@ -3298,7 +3298,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           Potw(P.Avalugg, {form: 'hisuian'}), P.Abomasnow,
         ]
       }
-    },*/
+    },
     pokepuffsweet: { // Pink
       pokeball: {
         [CATCH_CHARM_XY]: [

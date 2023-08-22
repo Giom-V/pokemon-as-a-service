@@ -345,6 +345,28 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       match.add("What's this? Your Yamask is evolving!")
       match.add("Wow! Your Yamask evolved into Runegrigus!")
     }
+
+    // H-Basculin -> Basculegion
+    const hBasculinEvo = match.players.filter(p => {
+      const {badge} = p
+      if (badge.id !== PI.Basculin || badge.personality.form !== 'white_stripe') {
+        return false
+      }
+      // Take (294/2) damage
+      if (p.currentHp + 147 > p.totalHp) return false
+      return true
+    })
+    for (const hBasculin of hBasculinEvo) {
+      const {badge} = hBasculin
+      removePokemon(user, badge)
+      badge.id = PI.Basculegion
+      // but keep its gender
+      badge.personality.form = undefined
+      addPokemon(user, badge)
+      await transaction.update(userTransRef.ref, { pokemon: user.pokemon })
+      match.add("What's this? Your Basculin is evolving!")
+      match.add("Wow! Your Basculin evolved into Basculegion!")
+    }
     console.warn('+ process evos')
 
     console.warn('- add prize')

@@ -1185,6 +1185,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Castform, {form: 'rainy'}),
       B2.Potw(P.Castform, {form: 'snowy'}),
       B2.Potw(P.Cherrim, {form: 'sunshine'}),
+      B2.Potw(P.Dialga, {form: 'origin'}),
+      B2.Potw(P.Palkia, {form: 'origin'}),
       B2.Potw(P.Giratina, {form: 'origin'}),
       B2.Potw(P.Shaymin, {form: 'sky'}),
       B2.Potw(P.Meloetta, {form: 'pirouette'}),
@@ -1220,6 +1222,14 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Cherrim, {form: 'sunshine'})]: {
         badge: B2.Potw(P.Cherrim, {form: 'overcast'}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Dialga, {form: 'origin'})]: {
+        badge: B2.Potw(P.Dialga, {}),
+        changeForm: true,
+      },
+      [B2.Potw(P.Palkia, {form: 'origin'})]: {
+        badge: B2.Potw(P.Palkia, {}),
         changeForm: true,
       },
       [B2.Potw(P.Giratina, {form: 'origin'})]: {
@@ -1401,6 +1411,32 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Wishiwashi, {form: 'school'}),
         changeForm: true,
       }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  adamantorb: {
+    filter: [
+      B2.Potw(P.Dialga),
+    ],
+    pokemon: {
+      [B2.Potw(P.Dialga)]: {
+        badge: B2.Potw(P.Dialga, {form: 'origin'}),
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  lustrousorb: {
+    filter: [
+      B2.Potw(P.Palkia),
+    ],
+    pokemon: {
+      [B2.Potw(P.Palkia)]: {
+        badge: B2.Potw(P.Palkia, {form: 'origin'}),
+        changeForm: true,
+      },
     },
     usable: () => true,
     consumes: () => false,
@@ -2026,7 +2062,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: B2.Potw(P.Decidueye, {form: 'hisuian'})
       }
     },
-    usable: () => false, // FIXME
+    usable: () => true,
     consumes: () => true,
   },
   sweetstrawberry: {
