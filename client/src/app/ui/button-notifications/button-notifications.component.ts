@@ -3,6 +3,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Notification, F } from '../../../../../shared/src/server-types';
+import { Router } from '@angular/router';
 
 declare var navigator: any;
 
@@ -41,6 +42,7 @@ export class ButtonNotificationsComponent implements OnInit {
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
+    private readonly router: Router
   ) {}
 
   ngOnInit(): void {
@@ -122,5 +124,10 @@ export class ButtonNotificationsComponent implements OnInit {
         this.close()
       }
     }
+  }
+
+  async launch(item?: Notification) {
+    await this.clear(item)
+    this.router.navigateByUrl(item.link)
   }
 }

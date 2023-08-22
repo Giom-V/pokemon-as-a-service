@@ -145,17 +145,17 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
         pct: 0,
       }
       this.quest!.quest.hints.forEach(hint => {
-        if (!this.subquest?.completed) {
-          // Push empty object
-          this.subquest.remainingHints.push('')
-        }
-        if (hint.completed(questArgs)) {
+        if (hint.completed(questArgs) && this.subquest.completed) {
           this.subquest?.completedHints.push(hint.msg)
-        } else {
+        } else if (this.subquest.completed) {
           this.subquest.completed = false
           this.subquest.uncompletedHint = hint.msg
         }
       })
+      for (let i = this.subquest?.completedHints.length; i < this.quest!.quest.hints.length - 1; i++) {
+        // Push empty object
+        this.subquest.remainingHints.push('')
+      }
       this.subquest.pct = Math.round(100 * this.subquest.completedHints.length / this.quest!.quest.hints.length)
     }
     if ('boss' in this.quest!) {

@@ -299,7 +299,8 @@ export class AchievementsService {
       if (this.currentPokemon[key] && this.currentPokemon[key] < value) {
         events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Sent to your boxes', new: true})
       } else if (!(key in this.currentPokemon)) {
-        events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Added to your Pokédex', new: true })
+        events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Sent to your boxes', new: true})
+        // events.push({ pokemon: key as PokemonId, label: badge.toLabel(), description: 'Added to your Pokédex', new: true })
       }
     }
     this.currentPokemon = user.pokemon
