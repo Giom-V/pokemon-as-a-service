@@ -2,7 +2,6 @@ const functions = require('firebase-functions');
 const admin = require('firebase-admin');
 // Initialize Firebase
 admin.initializeApp(functions.config().firebase);
-// const storage = admin.storage().bucket()
 const db = admin.firestore()
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
@@ -10,17 +9,11 @@ db.settings(settings);
 import * as admins from './admin'
 const stats = require('./stats')
 // Read-only
-export const admin_sync_cron = admins.admin_sync_cron
-// Read-only
 export const admin_stats_cron = stats.admin_stats_cron
 // Modifies `items` via txn
 export const admin_dispense_cron = admins.admin_dispense_cron
-// Modifies `pokemon` via txn
-export const admin_unown_cron = admins.admin_unown_cron
 // Modifies `hiddenItemsFound` via txn
 export const admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
-// Read-only and disabled
-export const admin_shiny_charm_cron = admins.admin_shiny_charm_cron
 // Read-only
 export const admin_forbes_cron = admins.admin_forbes_cron
 // Modifies to `hiddenItemsFound`
@@ -152,3 +145,9 @@ export const voyage_start2 = voyages.voyage_start
 export const voyage_completion_cron = voyages.voyage_completion_cron
 export const voyage_claim2 = voyages.voyage_claim
 export const voyage_publicize = voyages.voyage_publicize
+
+import * as google from './google-tasks'
+// Modifies `pokemon` via txn
+export const admin_unown_cron = google.admin_unown_cron
+// Read-only
+export const admin_sync_cron = google.admin_sync_cron
