@@ -13,7 +13,6 @@ import { PokemonDoc } from "../pokemon/types"
 import { Weathers } from "./weather"
 import randomItem from '../random-item'
 import { typeMultiplier, TypeMultiplier } from "./typeMultiplier"
-import {MoveId} from '../type-move-meta'
 import {Location} from '../locations-list'
 
 export interface BattleOptions {

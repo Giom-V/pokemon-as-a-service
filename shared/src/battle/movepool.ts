@@ -11,7 +11,6 @@ import { getCondition, removeCondition } from './conditions'
 import * as T from './terrain'
 import { ZMoveEffects } from './zmoves'
 import { typeMatchup } from "./matchup"
-import { TREASURE_RARE } from "../prizes"
 
 type Movepool = {
   [K: string]: Move

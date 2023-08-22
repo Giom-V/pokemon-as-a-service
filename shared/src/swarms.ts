@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { Potw } from "./badge2";
 import { RegionType } from "./locations-list";
 import { BadgeId } from "./pokemon/types";

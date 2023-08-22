@@ -1222,7 +1222,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.PLAPONY,
   quest: L.PlaPony,
-  badge: 'plaponyta',
+  badge: 'plapony',
   title: 'A Peculiar Ponyta',
   gate: CATCH_CHARM_SWSH,
   hint: ['A villager named Yota remarks about a strange Ponyta in the Horseshoe Plains.'],
