@@ -108,7 +108,7 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
           hp: this.originalStats.hp + statDelta.hp * i,
           attack: this.originalStats.attack + statDelta.attack * i,
           defense: this.originalStats.defense + statDelta.defense * i,
-          spattack: this.originalStats.hp + statDelta.spattack * i,
+          spattack: this.originalStats.spattack + statDelta.spattack * i,
           spdefense: this.originalStats.spdefense + statDelta.spdefense * i,
           speed: this.originalStats.speed + statDelta.speed * i,
         })
@@ -121,7 +121,7 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
         hp: this.originalStats.hp,
         attack: this.originalStats.attack,
         defense: this.originalStats.defense,
-        spattack: this.originalStats.hp,
+        spattack: this.originalStats.spattack,
         spdefense: this.originalStats.spdefense,
         speed: this.originalStats.speed,
       })
@@ -154,7 +154,7 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
 
     ctx.fillStyle = this.textColor(this.nature, 'attack')
     ctx.fillText("ATK", 57, 15)
-    ctx.fillText(this.textStat(this.nature, 'attack', this.hp), 57, 22)
+    ctx.fillText(this.textStat(this.nature, 'attack', this.attack), 57, 22)
 
     ctx.fillStyle = this.textColor(this.nature, 'defense')
     ctx.fillText("DEF", 57, 48)
