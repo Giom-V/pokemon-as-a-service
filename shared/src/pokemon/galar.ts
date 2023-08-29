@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const galarBuilder = {
   'potw-052-galarian': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Steel',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 4.2,
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 28, levelTo: 'potw-863',
@@ -21,6 +21,9 @@ export const galarBuilder = {
       'Charm', 'Fake Out', 'Attract', 'Knock Off', 'Substitute', 
       'Hone Claws', 'Work Up', 'Endure', 'Confide', 'Flash', 
       'Taunt', 'Odor Sleuth', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Pay Day', 'Metal Sound'],
     ],
   }),
   'potw-077-galarian': ensurePkmnBuilder({
@@ -67,7 +70,7 @@ export const galarBuilder = {
   }),
   'potw-079-galarian': ensurePkmnBuilder({
     species: 'Slowpoke', type1: 'Psychic',
-    tiers: ['Crown Cup'], shiny: 'FALSE',
+    tiers: ['Crown Cup'], shiny: 'SYNCABLE',
     weight: 36,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     evolveTo: ['potw-080-galarian', 'potw-199-galarian'],
@@ -90,7 +93,7 @@ export const galarBuilder = {
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Slowbro', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'SYNCABLE', release: 'greatball',
     weight: 70.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
@@ -135,7 +138,7 @@ export const galarBuilder = {
   }),
   'potw-110-galarian': ensurePkmnBuilder({
     species: 'Weezing', type1: 'Poison', type2: 'Fairy',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 16,
     eggBase: 'potw-109', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `This Pokémon consumes particles that contaminate the air. Instead of leaving droppings, it expels clean air.`,
@@ -157,7 +160,7 @@ export const galarBuilder = {
   }),
   'potw-122-galarian': ensurePkmnBuilder({
     species: 'Mr. Mime', type1: 'Ice', type2: 'Psychic',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 54.5,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     levelAt: 42, levelTo: 'potw-866',
@@ -185,7 +188,7 @@ export const galarBuilder = {
   }),
   'potw-144-galarian': ensurePkmnBuilder({
     species: 'Articuno', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 50.9,
     eggGroup: [], eggCycles: 20,
     pokedex: `Its feather-like blades are composed of psychic energy and can shear through thick iron sheets as if they were paper.`,
@@ -204,7 +207,7 @@ export const galarBuilder = {
   }),
   'potw-145-galarian': ensurePkmnBuilder({
     species: 'Zapdos', type1: 'Fighting', type2: 'Flying',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 58.2,
     eggGroup: [], eggCycles: 20,
     pokedex: `When its feathers rub together, they produce a crackling sound like the zapping of electricity. That’s why this Pokémon is called Zapdos.`,
@@ -223,7 +226,7 @@ export const galarBuilder = {
   }),
   'potw-146-galarian': ensurePkmnBuilder({
     species: 'Moltres', type1: 'Dark', type2: 'Flying',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 66,
     eggGroup: [], eggCycles: 20,
     pokedex: `This Pokémon’s sinister, flame-like aura will consume the spirit of any creature it hits. Victims become burned-out shadows of themselves.`,
@@ -242,7 +245,7 @@ export const galarBuilder = {
   }),
   'potw-199-galarian': ensurePkmnBuilder({
     species: 'Slowking', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'SYNCABLE', release: 'greatball',
     weight: 79.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A combination of toxins and the shock of evolving has increased Shellder’s intelligence to the point that Shellder now controls Slowking.`,
@@ -264,7 +267,7 @@ export const galarBuilder = {
   }),
   'potw-222-galarian': ensurePkmnBuilder({
     species: 'Corsola', type1: 'Ghost',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 0.5,
     eggBase: 'potw-222-galarian', eggGroup: ['Water 1', 'Water 3'], eggCycles: 20,
     levelTo: 'potw-864', levelAt: 38,
@@ -290,7 +293,7 @@ export const galarBuilder = {
   }),
   'potw-263-galarian': ensurePkmnBuilder({
     species: 'Zigzagoon', type1: 'Dark', type2: 'Normal',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 17.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-264-galarian',
@@ -311,7 +314,7 @@ export const galarBuilder = {
   }),
   'potw-264-galarian': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Dark', type2: 'Normal',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 32.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-862',
@@ -333,7 +336,7 @@ export const galarBuilder = {
   }),
   'potw-554-galarian': ensurePkmnBuilder({
     species: 'Darumaka', type1: 'Ice',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 40,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-555-galarian'],
@@ -354,7 +357,7 @@ export const galarBuilder = {
   }),
   'potw-555-galarian': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 120,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `On days when blizzards blow through, it comes down to where people live. It stashes food in the snowball on its head, taking it home for later.`,
@@ -376,7 +379,7 @@ export const galarBuilder = {
   }),
   'potw-555-galarian_zen': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice', type2: 'Fire',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 120,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Anger has reignited its atrophied flame sac. This Pokémon spews fire everywhere as it rampages indiscriminately.`,
@@ -398,7 +401,7 @@ export const galarBuilder = {
   }),
   'potw-562-galarian': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ground', type2: 'Ghost',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 4.2,
     eggBase: 'potw-562-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-867'],
@@ -420,7 +423,7 @@ export const galarBuilder = {
   }),
   'potw-618-galarian': ensurePkmnBuilder({
     species: 'Stunfisk', type1: 'Ground', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
     weight: 20.5,
     eggBase: 'potw-618-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Living in mud with a high iron content has given it a strong steel body.`,
@@ -438,7 +441,7 @@ export const galarBuilder = {
   }),
   'potw-810': ensurePkmnBuilder({
     species: 'Grookey', type1: 'Grass',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 5,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-811',
@@ -451,11 +454,14 @@ export const galarBuilder = {
       'Sunny Day', 'Endeavor', 'Fake Out', 'Attract', 'Knock Off', 
       'Substitute', 'Leech Seed', 'Work Up', 'Endure', 'Grassy Terrain', 
       'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Uproar', 'Noble Roar'],
+    ],
   }),
   'potw-811': ensurePkmnBuilder({
     species: 'Thwackey', type1: 'Grass',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 14,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-812',
@@ -468,11 +474,14 @@ export const galarBuilder = {
       'Screech', 'Sunny Day', 'Endeavor', 'Fake Out', 'Attract', 
       'Knock Off', 'Substitute', 'Leech Seed', 'Work Up', 'Endure', 
       'Grassy Terrain', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Uproar', 'Noble Roar'],
+    ],
   }),
   'potw-812': ensurePkmnBuilder({
     species: 'Rillaboom', type1: 'Grass', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 90,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     pokedex: `By drumming, it taps into the power of its special tree stump. The roots of the stump follow its direction in battle.`,
@@ -487,6 +496,9 @@ export const galarBuilder = {
       'Attract', 'Knock Off', 'Substitute', 'Leech Seed', 'Work Up', 
       'Endure', 'Grassy Terrain', 'Taunt', 
     ],
+    novelMoves: [[],
+      ['Boomburst', 'Noble Roar'],
+    ],
     gmax: {
       gmaxMove: 'G-Max Drum Solo',
       pokedex: `Gigantamax energy has caused Rillaboom's stump to grow into a drum set that resembles a forest.`
@@ -494,7 +506,7 @@ export const galarBuilder = {
   }),
   'potw-813': ensurePkmnBuilder({
     species: 'Scorbunny', type1: 'Fire',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 4,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-814',
@@ -506,11 +518,14 @@ export const galarBuilder = {
       'Facade', 'Mud Shot', 'Protect', 'Agility', 'Sunny Day', 
       'Quick Attack', 'Attract', 'Substitute', 'Work Up', 'Endure', 
       'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double Kick', 'Agility'],
+    ],
   }),
   'potw-814': ensurePkmnBuilder({
     species: 'Raboot', type1: 'Fire',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 9,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-815',
@@ -522,11 +537,14 @@ export const galarBuilder = {
       'Facade', 'Mud Shot', 'Protect', 'Bulk Up', 'Agility', 
       'Sunny Day', 'Quick Attack', 'Attract', 'Substitute', 'Work Up', 
       'Endure', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double Kick', 'Agility'],
+    ],
   }),
   'potw-815': ensurePkmnBuilder({
     species: 'Cinderace', type1: 'Fire', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 33,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     pokedex: `It juggles a pebble with its feet, turning it into a burning soccer ball. Its shots strike opponents hard and leave them scorched.`,
@@ -539,6 +557,9 @@ export const galarBuilder = {
       'Agility', 'Sunny Day', 'Quick Attack', 'Attract', 'Substitute', 
       'Work Up', 'Endure', 'Taunt', 
     ],
+    novelMoves: [[],
+      ['Bounce', 'Court Change'],
+    ],
     gmax: {
       gmaxMove: 'G-Max Fireball',
       pokedex: `Infused with Cinderace's fighting spirit, the gigantic Pyro Ball never misses its targets and completely roasts opponents.`,
@@ -546,7 +567,7 @@ export const galarBuilder = {
   }),
   'potw-816': ensurePkmnBuilder({
     species: 'Sobble', type1: 'Water',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 4,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-817',
@@ -560,11 +581,14 @@ export const galarBuilder = {
       'Haze', 'Safeguard', 'Aqua Ring', 'Attract', 'Substitute', 
       'Soak', 'Work Up', 'Endure', 'Mist', 'Tearful Look', 
       'Double Team', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Acrobatics', 'Tearful Look'],
+    ],
   }),
   'potw-817': ensurePkmnBuilder({
     species: 'Drizzile', type1: 'Water',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 11,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-818',
@@ -578,18 +602,29 @@ export const galarBuilder = {
       'Haze', 'Safeguard', 'Aqua Ring', 'Attract', 'Substitute', 
       'Soak', 'Work Up', 'Endure', 'Mist', 'Tearful Look', 
       'Double Team', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Acrobatics', 'Tearful Look'],
+    ],
   }),
   'potw-818': ensurePkmnBuilder({
     species: 'Inteleon', type1: 'Water', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 45.2,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     pokedex: `It has many hidden capabilities, such as fingertips that can shoot water and a membrane on its back that it can use to glide through the air.`,
     hp: 70, attack: 85, defense: 65, spAttack: 125, spDefense: 65, speed: 120,
     move: ['Snipe Shot'],
     moveTMs: [
-      
+      'Snore', 'Dive', 'Swift', 'Facade', 'Water Pulse', 
+      'Ice Shard', 'Liquidation', 'Mud Shot', 'Surf', 'Whirlpool', 
+      'Weather Ball', 'Protect', 'Rain Dance', 'Reflect', 'Light Screen', 
+      'Haze', 'Safeguard', 'Aqua Ring', 'Attract', 'Substitute', 
+      'Soak', 'Work Up', 'Endure', 'Mist', 'Tearful Look', 
+      'Double Team', 
+    ],
+    novelMoves: [[],
+      ['U-turn', 'Rain Dance'],
     ],
     gmax: {
       gmaxMove: 'G-Max Hydrosnipe',
@@ -598,7 +633,7 @@ export const galarBuilder = {
   }),
   'potw-819': ensurePkmnBuilder({
     species: 'Skwovet', type1: 'Normal',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 2.5,
     eggBase: 'potw-819', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 24, levelTo: 'potw-820',
@@ -614,7 +649,7 @@ export const galarBuilder = {
   }),
   'potw-820': ensurePkmnBuilder({
     species: 'Greedent', type1: 'Normal',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 6,
     eggBase: 'potw-819', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It stashes berries in its tail—so many berries that they fall out constantly. But this Pokémon is a bit slow-witted, so it doesn't notice the loss.`,
@@ -630,7 +665,7 @@ export const galarBuilder = {
   }),
   'potw-821': ensurePkmnBuilder({
     species: 'Rookidee', type1: 'Flying',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 1.8,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-822',
@@ -647,7 +682,7 @@ export const galarBuilder = {
   }),
   'potw-822': ensurePkmnBuilder({
     species: 'Corvisquire', type1: 'Flying',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 16,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 38, levelTo: 'potw-823',
@@ -664,7 +699,7 @@ export const galarBuilder = {
   }),
   'potw-823': ensurePkmnBuilder({
     species: 'Corviknight', type1: 'Flying', type2: 'Steel', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 75,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `This Pokémon reigns supreme in the skies of the Galar region. The black luster of its steel body could drive terror into the heart of any foe.`,
@@ -686,7 +721,7 @@ export const galarBuilder = {
   }),
   'potw-824': ensurePkmnBuilder({
     species: 'Blipbug', type1: 'Bug', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 8,
     eggBase: 'potw-824', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 10, levelTo: 'potw-825',
@@ -699,7 +734,7 @@ export const galarBuilder = {
   }),
   'potw-825': ensurePkmnBuilder({
     species: 'Dottler', type1: 'Bug', type2: 'Psychic', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 19.5,
     eggBase: 'potw-824', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 30, levelTo: 'potw-826',
@@ -716,7 +751,7 @@ export const galarBuilder = {
   }),
   'potw-826': ensurePkmnBuilder({
     species: 'Orbeetle', type1: 'Bug', type2: 'Psychic', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 40.8,
     eggBase: 'potw-824', eggGroup: ['Bug'], eggCycles: 15,
     pokedex: `It's famous for its high level of intelligence, and the large size of its brain is proof that it also possesses immense psychic power.`,
@@ -737,7 +772,7 @@ export const galarBuilder = {
   }),
   'potw-827': ensurePkmnBuilder({
     species: 'Nickit', type1: 'Dark', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 8.9,
     eggBase: 'potw-827', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-828',
@@ -754,7 +789,7 @@ export const galarBuilder = {
   }),
   'potw-828': ensurePkmnBuilder({
     species: 'Thievul', type1: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 19.9,
     eggBase: 'potw-827', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `It secretly marks potential targets with a scent. By following the scent, it stalks its targets and steals from them when they least expect it.`,
@@ -771,7 +806,7 @@ export const galarBuilder = {
   }),
   'potw-829': ensurePkmnBuilder({
     species: 'Gossifleur', type1: 'Grass', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 2.2,
     eggBase: 'potw-829', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-830',
@@ -787,7 +822,7 @@ export const galarBuilder = {
   }),
   'potw-830': ensurePkmnBuilder({
     species: 'Eldegoss', type1: 'Grass', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 2.5,
     eggBase: 'potw-829', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `The seeds attached to its cotton fluff are full of nutrients. It spreads them on the wind so that plants and other Pokémon can benefit from them.`,
@@ -803,7 +838,7 @@ export const galarBuilder = {
   }),
   'potw-831': ensurePkmnBuilder({
     species: 'Wooloo', type1: 'Normal', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 6,
     eggBase: 'potw-831', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 24, levelTo: 'potw-832',
@@ -819,7 +854,7 @@ export const galarBuilder = {
   }),
   'potw-832': ensurePkmnBuilder({
     species: 'Dubwool', type1: 'Normal', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 43,
     eggBase: 'potw-831', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Weave a carpet from its springy wool, and you end up with something closer to a trampoline. You'll start to bounce the moment you set foot on it.`,
@@ -835,7 +870,7 @@ export const galarBuilder = {
   }),
   'potw-833': ensurePkmnBuilder({
     species: 'Chewtle', type1: 'Water', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 8.5,
     eggBase: 'potw-833', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     levelAt: 22, levelTo: 'potw-834',
@@ -850,7 +885,7 @@ export const galarBuilder = {
   }),
   'potw-834': ensurePkmnBuilder({
     species: 'Drednaw', type1: 'Water', type2: 'Rock', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 115.5,
     eggBase: 'potw-833', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `With jaws that can shear through steel rods, this highly aggressive Pokémon chomps down on its unfortunate prey.`,
@@ -872,7 +907,7 @@ export const galarBuilder = {
   }),
   'potw-835': ensurePkmnBuilder({
     species: 'Yamper', type1: 'Electric', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 13.5,
     eggBase: 'potw-835', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-836',
@@ -888,7 +923,7 @@ export const galarBuilder = {
   }),
   'potw-836': ensurePkmnBuilder({
     species: 'Boltund', type1: 'Electric', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 34,
     eggBase: 'potw-835', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `This Pokémon generates electricity and channels it into its legs to keep them going strong. Boltund can run nonstop for three full days.`,
@@ -904,7 +939,7 @@ export const galarBuilder = {
   }),
   'potw-837': ensurePkmnBuilder({
     species: 'Rolycoly', type1: 'Rock', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 12,
     eggBase: 'potw-837', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-838',
@@ -921,7 +956,7 @@ export const galarBuilder = {
   }),
   'potw-838': ensurePkmnBuilder({
     species: 'Carkol', type1: 'Rock', type2: 'Fire', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 78,
     eggBase: 'potw-837', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 34, levelTo: 'potw-839',
@@ -939,7 +974,7 @@ export const galarBuilder = {
   }),
   'potw-839': ensurePkmnBuilder({
     species: 'Coalossal', type1: 'Rock', type2: 'Fire', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 310.5,
     eggBase: 'potw-837', eggGroup: ['Mineral'], eggCycles: 15,
     pokedex: `It's usually peaceful, but the vandalism of mines enrages it. Offenders will be incinerated with flames that reach 2,700 degrees Fahrenheit.`,
@@ -961,7 +996,7 @@ export const galarBuilder = {
   }),
   'potw-840': ensurePkmnBuilder({
     species: 'Applin', type1: 'Grass', type2: 'Dragon', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.5,
     eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'], eggCycles: 20,
     evolveTo: ['potw-841', 'potw-842'],
@@ -974,7 +1009,7 @@ export const galarBuilder = {
   }),
   'potw-841': ensurePkmnBuilder({
     species: 'Flapple', type1: 'Grass', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 1,
     eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'], eggCycles: 20,
     pokedex: `It ate a sour apple, and that induced its evolution. In its cheeks, it stores an acid capable of causing chemical burns.`,
@@ -994,7 +1029,7 @@ export const galarBuilder = {
   }),
   'potw-842': ensurePkmnBuilder({
     species: 'Appletun', type1: 'Grass', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 13,
     eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'], eggCycles: 20,
     pokedex: `Eating a sweet apple caused its evolution. A nectarous scent wafts from its body, luring in the bug Pokémon it preys on.`,
@@ -1015,7 +1050,7 @@ export const galarBuilder = {
   }),
   'potw-843': ensurePkmnBuilder({
     species: 'Silicobra', type1: 'Ground', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 7.6,
     eggBase: 'potw-843', eggGroup: ['Field', 'Dragon'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-844',
@@ -1031,7 +1066,7 @@ export const galarBuilder = {
   }),
   'potw-844': ensurePkmnBuilder({
     species: 'Sandaconda', type1: 'Ground', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 65.5,
     eggBase: 'potw-843', eggGroup: ['Field', 'Dragon'], eggCycles: 20,
     pokedex: `When it contracts its body, over 220 pounds of sand sprays from its nose. If it ever runs out of sand, it becomes disheartened.`,
@@ -1051,7 +1086,7 @@ export const galarBuilder = {
   }),
   'potw-845': ensurePkmnBuilder({
     species: 'Cramorant', type1: 'Flying', type2: 'Water', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     syncableForms: ['gulping', 'gorging'], needForm: false,
     weight: 18,
     eggBase: 'potw-845', eggGroup: ['Water 1', 'Flying'], eggCycles: 20,
@@ -1069,7 +1104,7 @@ export const galarBuilder = {
   }),
   'potw-846': ensurePkmnBuilder({
     species: 'Arrokuda', type1: 'Water', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 1,
     eggBase: 'potw-846', eggGroup: [], eggCycles: 20,
     levelAt: 26, levelTo: 'potw-847',
@@ -1085,7 +1120,7 @@ export const galarBuilder = {
   }),
   'potw-847': ensurePkmnBuilder({
     species: 'Barraskewda', type1: 'Water', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 30,
     eggBase: 'potw-846', eggGroup: ['Water 2'], eggCycles: 20,
     pokedex: `This Pokémon has a jaw that's as sharp as a spear and as strong as steel. Apparently Barraskewda's flesh is surprisingly tasty, too.`,
@@ -1101,7 +1136,7 @@ export const galarBuilder = {
   }),
   'potw-848': ensurePkmnBuilder({
     species: 'Toxel', type1: 'Electric', type2: 'Poison', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 11,
     eggGroup: [], eggCycles: 25,
     evolveTo: ['potw-849'], levelAt: 30,
@@ -1116,7 +1151,7 @@ export const galarBuilder = {
   }),
   'potw-849': ensurePkmnBuilder({
     species: 'Toxtricity', type1: 'Electric', type2: 'Poison', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 40, syncableForms: ['amped', 'low_key'], needForm: true,
     eggBase: 'potw-848', eggGroup: ['Human-Like'], eggCycles: 25,
     pokedex: `When this Pokémon sounds as if it's strumming a guitar, it's actually clawing at the protrusions on its chest to generate electricity.`,
@@ -1137,7 +1172,7 @@ export const galarBuilder = {
   }),
   'potw-850': ensurePkmnBuilder({
     species: 'Sizzlipede', type1: 'Fire', type2: 'Bug', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 1,
     eggBase: 'potw-850', eggGroup: ['Bug'], eggCycles: 20,
     levelAt: 28, levelTo: 'potw-851',
@@ -1152,7 +1187,7 @@ export const galarBuilder = {
   }),
   'potw-851': ensurePkmnBuilder({
     species: 'Centiskorch', type1: 'Fire', type2: 'Bug', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 120,
     eggBase: 'potw-850', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `When it heats up, its body temperature reaches about 1,500 degrees Fahrenheit. It lashes its body like a whip and launches itself at enemies.`,
@@ -1172,7 +1207,7 @@ export const galarBuilder = {
   }),
   'potw-852': ensurePkmnBuilder({
     species: 'Clobbopus', type1: 'Fighting', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 4,
     eggBase: 'potw-852', eggGroup: ['Water 1', 'Human-Like'], eggCycles: 25,
     evolveTo: ['potw-853'],
@@ -1189,7 +1224,7 @@ export const galarBuilder = {
   }),
   'potw-853': ensurePkmnBuilder({
     species: 'Grapploct', type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 39,
     eggBase: 'potw-852', eggGroup: ['Water 1', 'Human-Like'], eggCycles: 25,
     pokedex: `A body made up of nothing but muscle makes the grappling moves this Pokémon performs with its tentacles tremendously powerful.`,
@@ -1206,7 +1241,7 @@ export const galarBuilder = {
   }),
   'potw-854': ensurePkmnBuilder({
     species: 'Sinistea', type1: 'Ghost', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.2, needForm: true, syncableForms: [...Array(9).fill('phony'), 'antique'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-855'],
@@ -1222,7 +1257,7 @@ export const galarBuilder = {
   }),
   'potw-855': ensurePkmnBuilder({
     species: 'Polteageist', type1: 'Ghost', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.4, needForm: true, syncableForms: [...Array(9).fill('phony'), 'antique'],
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     pokedex: `This species lives in antique teapots. Most pots are forgeries, but on rare occasions, an authentic work is found.`,
@@ -1238,7 +1273,7 @@ export const galarBuilder = {
   }),
   'potw-856': ensurePkmnBuilder({
     species: 'Hatenna', type1: 'Psychic', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 3.4,
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-857',
@@ -1254,7 +1289,7 @@ export const galarBuilder = {
   }),
   'potw-857': ensurePkmnBuilder({
     species: 'Hattrem', type1: 'Psychic', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 4.8,
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
     levelAt: 42, levelTo: 'potw-858',
@@ -1271,7 +1306,7 @@ export const galarBuilder = {
   }),
   'potw-858': ensurePkmnBuilder({
     species: 'Hatterene', type1: 'Psychic', type2: 'Fairy', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 5.1,
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It emits psychic power strong enough to cause headaches as a deterrent to the approach of others.`,
@@ -1292,7 +1327,7 @@ export const galarBuilder = {
   }),
   'potw-859': ensurePkmnBuilder({
     species: 'Impidimp', type1: 'Dark', type2: 'Fairy', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 5.5,
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-860',
@@ -1308,7 +1343,7 @@ export const galarBuilder = {
   }),
   'potw-860': ensurePkmnBuilder({
     species: 'Morgrem', type1: 'Dark', type2: 'Fairy', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 12.5,
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
     levelAt: 42, levelTo: 'potw-861',
@@ -1325,7 +1360,7 @@ export const galarBuilder = {
   }),
   'potw-861': ensurePkmnBuilder({
     species: 'Grimmsnarl', type1: 'Dark', type2: 'Fairy', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 61,
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
     pokedex: `With the hair wrapped around its body helping to enhance its muscles, this Pokémon can overwhelm even Machamp.`,
@@ -1347,7 +1382,7 @@ export const galarBuilder = {
   }),
   'potw-862': ensurePkmnBuilder({
     species: 'Obstagoon', type1: 'Dark', type2: 'Normal', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 46,
     eggBase: 'potw-263-galarian', eggGroup: [], eggCycles: 15,
     pokedex: `Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout—this move is known as Obstruct.`,
@@ -1366,7 +1401,7 @@ export const galarBuilder = {
   }),
   'potw-863': ensurePkmnBuilder({
     species: 'Perrserker', type1: 'Steel', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 28,
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `What appears to be an iron helmet is actually hardened hair. This Pokémon lives for the thrill of battle.`,
@@ -1380,11 +1415,14 @@ export const galarBuilder = {
       'Amnesia', 'Screech', 'Metal Sound', 'Sunny Day', 'Rain Dance', 
       'Fake Out', 'Attract', 'Substitute', 'Hone Claws', 'Work Up', 
       'Endure', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Fake Out', 'Metal Sound'],
+    ],
   }),
   'potw-864': ensurePkmnBuilder({
     species: 'Cursola', type1: 'Ghost', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.4,
     eggBase: 'potw-222-galarian', eggGroup: ['Water 1', 'Water 3'], eggCycles: 20,
     pokedex: `Its shell is overflowing with its heightened otherworldly energy. The ectoplasm serves as protection for this Pokémon's core spirit.`,
@@ -1426,7 +1464,7 @@ export const galarBuilder = {
   }),
   'potw-866': ensurePkmnBuilder({
     species: 'Mr. Rime', type1: 'Ice', type2: 'Psychic', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 58.2,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     pokedex: `It's highly skilled at tap-dancing. It waves its cane of ice in time with its graceful movements.`,
@@ -1450,7 +1488,7 @@ export const galarBuilder = {
   }),
   'potw-867': ensurePkmnBuilder({
     species: 'Runerigus', type1: 'Ground', type2: 'Ghost', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 66.6,
     eggBase: 'potw-562-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 25,
     pokedex: `A powerful curse was woven into an ancient painting. After absorbing the spirit of a Yamask, the painting began to move.`,
@@ -1472,7 +1510,7 @@ export const galarBuilder = {
   }),
   'potw-868': ensurePkmnBuilder({
     species: 'Milcery', type1: 'Fairy', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.3,
     eggBase: 'potw-868', eggGroup: ['Fairy', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-869'],
@@ -1487,7 +1525,7 @@ export const galarBuilder = {
   }),
   'potw-869': ensurePkmnBuilder({
     species: 'Alcremie', type1: 'Fairy', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.5,
     needForm: true, syncableForms: [
       'strawberry_vanilla_cream', 'berry_vanilla_cream', 'love_vanilla_cream', 'star_vanilla_cream', 'clover_vanilla_cream', 'flower_vanilla_cream', 'ribbon_vanilla_cream',
@@ -1519,7 +1557,7 @@ export const galarBuilder = {
   }),
   'potw-870': ensurePkmnBuilder({
     species: 'Falinks', type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 62,
     eggBase: 'potw-870', eggGroup: ['Fairy', 'Mineral'], eggCycles: 25,
     pokedex: `Five of them are troopers, and one is the brass. The brass's orders are absolute.`,
@@ -1534,7 +1572,7 @@ export const galarBuilder = {
   }),
   'potw-871': ensurePkmnBuilder({
     species: 'Pincurchin', type1: 'Electric', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 1,
     eggBase: 'potw-871', eggGroup: ['Water 1', 'Amorphous'], eggCycles: 20,
     pokedex: `It feeds on seaweed, using its teeth to scrape it off rocks. Electric current flows from the tips of its spines.`,
@@ -1550,7 +1588,7 @@ export const galarBuilder = {
   }),
   'potw-872': ensurePkmnBuilder({
     species: 'Snom', type1: 'Ice', type2: 'Bug', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 3.8,
     eggBase: 'potw-872', eggGroup: ['Bug'], eggCycles: 20,
     evolveTo: ['potw-873'],
@@ -1564,7 +1602,7 @@ export const galarBuilder = {
   }),
   'potw-873': ensurePkmnBuilder({
     species: 'Frosmoth', type1: 'Ice', type2: 'Bug', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 42,
     eggBase: 'potw-872', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `Icy scales fall from its wings like snow as it flies over fields and mountains. The temperature of its wings is less than -290 degrees Fahrenheit.`,
@@ -1581,7 +1619,7 @@ export const galarBuilder = {
   }),
   'potw-874': ensurePkmnBuilder({
     species: 'Stonjourner', type1: 'Rock', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 520,
     eggBase: 'potw-874', eggGroup: ['Mineral'], eggCycles: 25,
     pokedex: `It stands in grasslands, watching the sun's descent from zenith to horizon. This Pokémon has a talent for delivering dynamic kicks.`,
@@ -1598,7 +1636,7 @@ export const galarBuilder = {
   }),
   'potw-875': ensurePkmnBuilder({
     species: 'Eiscue', type1: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 89, syncableForms: ['ice_face', 'noice_face'], needForm: true,
     eggBase: 'potw-875', eggGroup: ['Water 1', 'Field'], eggCycles: 25,
     pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.`,
@@ -1615,7 +1653,7 @@ export const galarBuilder = {
   }),
   'potw-875-noice_face': ensurePkmnBuilder({
     species: 'Eiscue', type1: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 89, syncableForms: ['ice_face', 'noice_face'],
     eggBase: 'potw-875', eggGroup: ['Water 1', 'Field'], eggCycles: 25,
     pokedex: `It drifted in on the flow of ocean waters from a frigid place. It keeps its head iced constantly to make sure it stays nice and cold.`,
@@ -1632,7 +1670,7 @@ export const galarBuilder = {
   }),
   'potw-876': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal', gender: ['female', 'male'],
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
     pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.`,
@@ -1650,7 +1688,7 @@ export const galarBuilder = {
   }),
   'potw-876-male': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
     pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.`,
@@ -1668,7 +1706,7 @@ export const galarBuilder = {
   }),
   'potw-876-female': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
     pokedex: `These intelligent Pokémon touch horns with each other to share information between them.`,
@@ -1686,7 +1724,7 @@ export const galarBuilder = {
   }),
   'potw-877': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 3, syncableForms: ['full_belly', 'hangry'], needForm: true,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
@@ -1703,7 +1741,7 @@ export const galarBuilder = {
   }),
   'potw-877-hangry': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 3,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
@@ -1720,7 +1758,7 @@ export const galarBuilder = {
   }),
   'potw-878': ensurePkmnBuilder({
     species: 'Cufant', type1: 'Steel', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 100,
     eggBase: 'potw-878', eggGroup: ['Field', 'Mineral'], eggCycles: 25,
     levelAt: 34, levelTo: 'potw-879',
@@ -1738,7 +1776,7 @@ export const galarBuilder = {
   }),
   'potw-879': ensurePkmnBuilder({
     species: 'Copperajah', type1: 'Steel', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 650,
     eggBase: 'potw-878', eggGroup: ['Field', 'Mineral'], eggCycles: 25,
     pokedex: `They came over from another region long ago and worked together with humans. Their green skin is resistant to water.`,
@@ -1760,7 +1798,7 @@ export const galarBuilder = {
   }),
   'potw-880': ensurePkmnBuilder({
     species: 'Dracozolt', type1: 'Electric', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 190,
     eggGroup: [], eggCycles: 35,
     pokedex: `In ancient times, it was unbeatable thanks to its powerful lower body, but it went extinct anyway after it depleted all its plant-based food sources.`,
@@ -1777,7 +1815,7 @@ export const galarBuilder = {
   }),
   'potw-881': ensurePkmnBuilder({
     species: 'Arctozolt', type1: 'Electric', type2: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 150,
     eggGroup: [], eggCycles: 35,
     pokedex: `The shaking of its freezing upper half is what generates its electricity. It has a hard time walking around.`,
@@ -1794,7 +1832,7 @@ export const galarBuilder = {
   }),
   'potw-882': ensurePkmnBuilder({
     species: 'Dracovish', type1: 'Water', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 215,
     eggGroup: [], eggCycles: 35,
     pokedex: `Powerful legs and jaws made it the apex predator of its time. Its own overhunting of its prey was what drove it to extinction.`,
@@ -1811,7 +1849,7 @@ export const galarBuilder = {
   }),
   'potw-883': ensurePkmnBuilder({
     species: 'Arctovish', type1: 'Water', type2: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 175,
     eggGroup: [], eggCycles: 35,
     pokedex: `Though it's able to capture prey by freezing its surroundings, it has trouble eating the prey afterward because its mouth is on top of its head.`,
@@ -1828,7 +1866,7 @@ export const galarBuilder = {
   }),
   'potw-884': ensurePkmnBuilder({
     species: 'Duraludon', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 40,
     eggBase: 'potw-884', eggGroup: ['Mineral', 'Dragon'], eggCycles: 30,
     pokedex: `Its body resembles polished metal, and it's both lightweight and strong. The only drawback is that it rusts easily.`,
@@ -1849,7 +1887,7 @@ export const galarBuilder = {
   }),
   'potw-885': ensurePkmnBuilder({
     species: 'Dreepy', type1: 'Dragon', type2: 'Ghost', 
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 2,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     levelAt: 50, levelTo: 'potw-886',
@@ -1864,7 +1902,7 @@ export const galarBuilder = {
   }),
   'potw-886': ensurePkmnBuilder({
     species: 'Drakloak', type1: 'Dragon', type2: 'Ghost',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 11,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     levelAt: 60, levelTo: 'potw-887',
@@ -1882,7 +1920,7 @@ export const galarBuilder = {
   }),
   'potw-887': ensurePkmnBuilder({
     species: 'Dragapult', type1: 'Dragon', type2: 'Ghost', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'ultraball',
     weight: 50,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     pokedex: `When it isn't battling, it keeps Dreepy in the holes on its horns. Once a fight starts, it launches the Dreepy like supersonic missiles.`,

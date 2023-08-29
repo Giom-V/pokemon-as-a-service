@@ -246,7 +246,7 @@ export const hisuiBuilder = {
   'potw-705-hisuian': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Steel', type2: 'Dragon', 
     tiers: ['Arceus Cup'], shiny: 'FALSE',
-    weight: 68.5, evolveTo: ['potw-706-hisuian'],
+    weight: 68.5, levelAt: 50, levelTo: ['potw-706-hisuian'],
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `A creature given to melancholy. I suspect its metallic shell developed as a result of the mucus on its skin reacting with the iron in Hisui’s water.`,
     hp: 110, attack: 83, defense: 70, spAttack: 112, spDefense: 70, speed: 65,

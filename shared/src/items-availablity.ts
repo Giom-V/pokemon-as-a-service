@@ -491,6 +491,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [
       B2.Potw(P.Vulpix),
       B2.Potw(P.Growlithe),
+      B2.Potw(P.Growlithe, {form: 'hisuian'}),
       B2.Potw(P.Eevee),
       B2.Potw(P.Pansear),
     ],
@@ -500,6 +501,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Growlithe)]: {
         badge: B2.Potw(P.Arcanine),
+      },
+      [B2.Potw(P.Growlithe, {form: 'hisuian'})]: {
+        badge: B2.Potw(P.Arcanine, {form: 'hisuian'}),
       },
       [B2.Potw(P.Eevee)]: {
         badge: B2.Potw(P.Flareon)
@@ -518,6 +522,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       B2.Potw(P.Exeggcute),
       B2.Potw(P.Nuzleaf),
       B2.Potw(P.Pansage),
+      B2.Potw(P.Voltorb, {form: 'hisuian'}),
     ],
     pokemon: {
       [B2.Potw(P.Gloom)]: {
@@ -534,6 +539,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Pansage)]: {
         badge: B2.Potw(P.Simisage),
+      },
+      [B2.Potw(P.Voltorb, {form: 'hisuian'})]: {
+        badge: B2.Potw(P.Electrode, {form: 'hisuian'}),
       }
     },
     usable: () => true,
@@ -1685,6 +1693,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   abilitycapsule: {
     filter: [
       P.Darmanitan, B2.Potw(P.Darmanitan, {form: 'zen'}),
+      B2.Potw(P.Darmanitan, {form: 'galarian'}),
+      B2.Potw(P.Darmanitan, {form: 'galarian_zen'}),
       P.Greninja, B2.Potw(P.Greninja, {form: 'ash'}),
       P.Zygarde, B2.Potw(P.Zygarde, {form: 'ten'}),
       B2.Potw(P.Zygarde, {form: 'fifty'}),
@@ -1697,6 +1707,15 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [B2.Potw(P.Darmanitan, {form: 'zen'})]: {
         badge: P.Darmanitan,
+        changeForm: true,
+      },
+      [B2.Potw(P.Darmanitan, {form: 'galarian'})]: {
+        badge: B2.Potw(P.Darmanitan, {form: 'galarian_zen'}),
+        changeForm: true,
+      },
+
+      [B2.Potw(P.Darmanitan, {form: 'galarian_zen'})]: {
+        badge: B2.Potw(P.Darmanitan, {form: 'galarian'}),
         changeForm: true,
       },
       [P.Greninja]: {
