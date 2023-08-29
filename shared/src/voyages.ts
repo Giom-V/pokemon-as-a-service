@@ -913,8 +913,8 @@ export const Voyages = {
         completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
         msg: 'Become an expert on the Pokémon of Galar.'
       }, {
-        completed: requireItem('legendplate'),
-        msg: 'Become an expert on the Pokémon of Hisui.'
+        completed: simpleRequirePotw(P.Calyrex),
+        msg: 'Become an expert on the legendary Pokémon of the Crown Tundra.'
       }]
     }
   }),
@@ -1004,8 +1004,11 @@ export const Voyages = {
     },
     bosses: [
       [P.Shiinotic, P.Hatterene, P.Grimmsnarl, P.Sawsbuck],
-      // [P.Zacian, P.Zamazenta, Potw(P.Rapidash, {form: 'galarian'})], // TODO: These should be the boring ones
-      [Potw(P.Rapidash, {form: 'galarian'})],
+      [
+        // Make these two a bit harder to find
+        P.Zacian, P.Zamazenta,
+        ...Array(5).fill(Potw(P.Rapidash, {form: 'galarian'})),
+      ],
     ],
     unlocked: {
       hints: [{
@@ -1070,8 +1073,8 @@ export const Voyages = {
         completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
         msg: 'Become an expert on the Pokémon of Galar.'
       }, {
-        completed: requireItem('legendplate'),
-        msg: 'Become an expert on the Pokémon of Hisui.'
+        completed: simpleRequirePotw(P.Calyrex),
+        msg: 'Become an expert on the legendary Pokémon of the Crown Tundra.'
       }]
     }
   }),
