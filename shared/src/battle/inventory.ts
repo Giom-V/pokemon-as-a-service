@@ -214,6 +214,9 @@ export function simpleZCrystal(type: Type): Item {
         }
         return undefined
       })()
+      if (caster.heldItemConsumed) {
+        return new Log().add('ZMoves are not supported in this format.')
+      }
       if (!hasValidMove) {
         return new Log().add(`${caster.species}'s Z-Crystal failed to activate`)
       }
@@ -251,6 +254,9 @@ export function complexZCrystal(zLookup: MoveId): Item {
       const entry = specialZMoveMapping[zLookup]
       if (entry === undefined) {
         return new Log().add(`${caster.species}'s Z-Crystal has no logic. This is a bug.`)
+      }
+      if (caster.heldItemConsumed) {
+        return new Log().add('ZMoves are not supported in this format.')
       }
       // How will this handle standard v Alolan Raichu?
       const isValidHolder = (() => {
@@ -1858,6 +1864,9 @@ export const Inventory: Inventory = {
   dynamaxcandy: {
     onBattleStart: (caster) => {
       // DYNAMAX!
+      if (caster.heldItemConsumed) {
+        return new Log().add('Dynamax is not supported in this format.')
+      }
       const log = new Log()
       log.add(`Come back for a minute, ${caster.species}`)
       log.add(`${caster.species} consumed Dynamax Candy`)
@@ -1887,6 +1896,9 @@ export const Inventory: Inventory = {
   maxmushroom: {
     onBattleStart: (caster) => {
       // GIGANTAMAX!
+      if (caster.heldItemConsumed) {
+        return new Log().add('Gigantamax is not supported in this format.')
+      }
       const log = new Log()
       log.add(`Come back for a minute, ${caster.species}`)
       const hasGmax = get(caster.badge.toLegacyString())?.gmax
@@ -1921,6 +1933,9 @@ export const Inventory: Inventory = {
   maxhoney: {
     onBattleStart: (caster) => {
       // GIGANTAMAX!
+      if (caster.heldItemConsumed) {
+        return new Log().add('Gigantamax is not supported in this format.')
+      }
       const log = new Log()
       log.add(`Come back for a minute, ${caster.species}`)
       const hasGmax = get(caster.badge.toLegacyString())?.gmax

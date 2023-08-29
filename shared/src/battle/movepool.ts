@@ -2681,6 +2681,10 @@ export const Movepool: Movepool = {
       }
       inp.target.move.splice(mIndex, 1)
       inp.target.movepool.splice(mIndex, 1)
+      if (inp.target.move.length === 0) {
+        inp.target.move = ['Struggle']
+        inp.target.movepool = [{...Movepool.Struggle}]
+      }
       return new Log().add(`${inp.prefix} ${inp.target.species}'s ${targetMove.name} was disabled`)
     }
   },
@@ -3344,8 +3348,6 @@ export const Movepool: Movepool = {
         inp.move.failed = true
         return new Log().add('The move could not be encored')
       }
-      inp.target.move.splice(mIndex, 1)
-      inp.target.movepool.splice(mIndex, 1)
       return new Log().add(`${inp.target.species} has received an encore`)
     }
   },
