@@ -32,7 +32,7 @@ import { DowsingHiddenItem, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { shinyRate } from './game-config'
 import {toRequirements} from './users'
-import { addPokemon, hasItem } from './users.utils'
+import { addPokemon, awardItem, hasItem } from './users.utils'
 import { Potw } from '../../shared/src/badge2'
 import { F } from '../../shared/src/server-types'
 
@@ -48,6 +48,7 @@ interface DowsePokemonDoc {
   active: boolean
   noShare?: boolean
   encounter: string
+  item?: string
 }
 
 interface DowseEggDoc {
@@ -69,6 +70,7 @@ export const dowse = functions.https.onCall(async (data, context) => {
       active: true,
       encounter: isLegendaryQuest[0].encounter!,
       noShare: false,
+      item: isLegendaryQuest[0].item, // or undefined
     }
     console.log('Short circuit', isLegendaryQuest[0].encounter)
     return await foundPokemon(userId, dowse, hiddenItem)
@@ -255,11 +257,14 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
     addPokemon(user, badge)
     hiddenItemsFound.push(hiddenItem)
+    if (data.item) {
+      user.items[data.item] = !user.items[data.item] ? 1 : user.items[data.item]! + 1;
+    }
     // Perform DB transaction
     await t.update<Users.Doc>(userRef, {
       pokemon: user.pokemon,
       hiddenItemsFound,
-      items
+      items: user.items,
     })
     return {
       species: badge.toLegacyString(),
