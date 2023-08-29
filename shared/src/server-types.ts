@@ -196,6 +196,8 @@ export namespace Users {
        * Feature flag to DISABLE the Achievements Service popup
        */
       flagAchievementService: boolean
+      /** See https://developer.chrome.com/en/blog/introducing-scheduler-yield-origin-trial/ */
+      flagSchedulerYield?: boolean
       notification: NotificationValue,
     }
     /**
@@ -478,6 +480,7 @@ export namespace F {
     export interface Res {
       matchCountMax: number
       bestTicket: string
+      bestTicketArray: number[]
       iterations: number
       ticket: string
       /** @deprecated */

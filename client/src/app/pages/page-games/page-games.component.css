@@ -32,11 +32,11 @@ paper-button[disabled] {
 }
 
 .p4 {
-  animation-delay: 3s;
+  animation-delay: 4.5s;
 }
 
 .p5 {
-  animation-delay: 3s;
+  animation-delay: 4.5s;
 }
 
 @keyframes fadein {

@@ -19,8 +19,10 @@
   <div *ngIf="lottery">
     <p class="p0">Today's lucky numbers are <strong>{{lottery?.ticket}}</strong>.</p>
     <p class="p1">{{iterations}}</p>
-    <p class="p2">You drew <strong>{{lottery?.bestTicket}}</strong>.</p>
-    <p class="p3">Let's see if you have a match...</p>
+    <p class="p1">Let's see if you have a match...</p>
+    <p class="p0">
+      <lotto-draw [ticket]="lottery?.bestTicketArray"></lotto-draw>
+    </p>
     <p class="p4" *ngIf="lottery?.item">
       <sprite-item item="{{lottery?.item}}"></sprite-item>
     </p>

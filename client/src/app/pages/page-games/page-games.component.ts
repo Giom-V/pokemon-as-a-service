@@ -4,12 +4,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { F } from '../../../../../shared/src/server-types';
 
-interface LotteryOut {
-  matchCountMax: number
-  bestTicket: string
-  ticket: string
-  iterations: number
-  item?: ItemId
+type LotteryOut = F.DrawLotto.Res & {
   prizeLabel?: string
 }
 
@@ -57,7 +52,9 @@ export class PageGamesComponent implements OnInit {
       if (this.lottery!.item) {
         this.lottery!.prizeLabel = ITEMS[this.lottery!.item].label
       }
-      this.firebase.refreshUser()
+      setTimeout(() => {
+        this.firebase.refreshUser()
+      }, 4500)
     } catch (e: any) {
       this.snackbar.open(e.message, '', {
         duration: 5000,

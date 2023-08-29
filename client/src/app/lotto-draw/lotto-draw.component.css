@@ -1,0 +1,19 @@
+.digit {
+  display: inline-block;
+  font-weight: bold;
+  margin-left: 8px;
+  border-radius: 100%;
+  width: 20px;
+  text-align: center;
+  padding: 3px;
+}
+
+.digit.undetermined {
+  border: solid 2px var(--app-text-color);
+}
+
+.digit.final {
+  border: solid 2px #00000000; /* Transparent */
+  background-color: var(--type-fire);
+  color: var(--app-text-color);
+}

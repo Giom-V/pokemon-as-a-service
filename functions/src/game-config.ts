@@ -9,7 +9,8 @@ export const MAIL_BADGES = {
   'potw-259': 'Marshtomp',
   'potw-260': 'Swampert',
   'potw-261': 'Poochyena',
-  'potw-262': 'Mightyena'
+  'potw-262': 'Mightyena',
+  'potw-263': 'Zigzagoon',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {

@@ -100,6 +100,7 @@ import {MatMenuModule} from '@angular/material/menu';
 import { SpriteCraftingComponent } from './ui/sprite-crafting/sprite-crafting.component';
 import { InfoCardComponent } from './ui/info-card/info-card.component';
 import { TypedDialogHeaderComponent } from './ui/typed-dialog-header/typed-dialog-header.component';
+import { LottoDrawComponent } from './lotto-draw/lotto-draw.component';
 
 @NgModule({
   declarations: [
@@ -177,6 +178,7 @@ import { TypedDialogHeaderComponent } from './ui/typed-dialog-header/typed-dialo
     SpriteCraftingComponent,
     InfoCardComponent,
     TypedDialogHeaderComponent,
+    LottoDrawComponent,
   ],
   imports: [
     BrowserModule,

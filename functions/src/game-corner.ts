@@ -85,10 +85,13 @@ function match(input, lotto) {
 
 function getUserLotto() {
   let ticket = ''
+  let ticketArray: number[] = []
   for (let i = 0; i < LOTTO_SIZE; i++) {
-    ticket += `${Math.floor(Math.random() * LOTTO_MAX + 1)} `
+    const drawnDigit = Math.floor(Math.random() * LOTTO_MAX + 1)
+    ticket += `${drawnDigit} `
+    ticketArray.push(drawnDigit)
   }
-  return ticket
+  return {ticket, ticketArray}
 }
 
 async function getUniqueUserTrades(userId): Promise<Set<string>> {
@@ -123,7 +126,8 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
   const {ticket, lottoDoc, lottoRef} = await db.runTransaction(async t => {
     const lottoRef = db.collection('lottery').doc(lottoDbId)
     const lottoDoc = await t.get<Lottery.Doc>(lottoRef)
-    let ticket = getUserLotto()
+    const userLotto = getUserLotto()
+    let ticket = userLotto.ticket
     let grandPrizes = 0
     if (lottoDoc.exists) {
       const {draws} = lottoDoc.data()
@@ -139,14 +143,16 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
 
   let matchCountMax = -1 // This way, we always grab the first ticket
   let bestTicket = ''
+  let bestTicketArray = Array(6)
 
   const iterations = await getTicketDraws(userId)
   for (let i = 0; i < iterations; i++) {
     const userLotto = getUserLotto()
-    const matchCount = match(userLotto, ticket)
+    const matchCount = match(userLotto.ticket, ticket)
     if (matchCount > matchCountMax) {
       matchCountMax = matchCount
-      bestTicket = userLotto
+      bestTicket = userLotto.ticket
+      bestTicketArray = userLotto.ticketArray
     }
   }
 
@@ -269,6 +275,7 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
   return {
     matchCountMax,
     bestTicket,
+    bestTicketArray,
     iterations,
     ticket,
     html,
