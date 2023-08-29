@@ -43,42 +43,57 @@
 
   <!-- Radio -->
   <div *ngIf="dowseType === 5">
-    <em>Welcome to the radio show! Here's a question for all our listeners out there!</em>
+    <em>
+      This is Buena, coming to you live from Goldenrod City. Here's a question
+      for all our listeners. If you know the answer, call in and you may be
+      able to win a valuable prize.·
+    </em>
     <br>
-    {{res.api.question}}
-    <span *ngFor="let ans of res.api.options, index as i">
+    <p class="radio-question">
+      {{res.api.question}}
+    </p>
+    <span *ngFor="let ans of res.api.options, index as i" class="radio-option">
       <input type="radio" name="answer" value="{{ans}}" id="ans{{i}}" [(ngModel)]="answer" />
       <label for="ans{{i}}">{{ans}}</label>
       &emsp;
     </span>
     <br><br>
     <button mat-button raised (click)="submitAnswer(res.api.question)" [disabled]="exec.submitAnswer">
-      Submit
+      <mat-icon>radio</mat-icon>
+      Submit Answer
     </button>
   </div>
 
-    <!-- Radio Answer -->
-    <div *ngIf="dowseType === 6">
-      <em>Welcome to the radio show! Here's a question for all our listeners out there!</em>
-      <!-- res.api.question,res.api.options,res.api.id-->
-      <br>
+  <!-- Radio Answer -->
+  <div *ngIf="dowseType === 6">
+    <em>
+      This is Buena, coming to you live from Goldenrod City. Here's a question
+      for all our listeners. If you know the answer, call in and you may be
+      able to win a valuable prize.
+    </em>
+    <br>
+    <p class="radio-question">
       {{res.api.question}}
-      <span *ngIf="res.api.prize">
-        <!-- We won prize -->
-        <em>
-          Correct! Here is a <strong>{{res.api.label}}</strong>.
-          I hope to see you play again next week.
-        </em>
-        <img src="{{res.api.sprite}}" />
-      </span>
-      <span *ngIf="!res.api.prize">
-        <!-- Lost prize -->
-        <em>
-          Sorry, that was the wrong answer! That's all the time we have this
-          week. Try again next time.
-        </em>
-      </span>
+    </p>
+    <div *ngIf="res.api.prize">
+      <!-- We won prize -->
+      <em>
+        Correct! You've won a <strong>{{res.api.label}}</strong>.
+      </em>
+      <img src="{{res.api.sprite}}" />
+      <br>
+      <em>
+        I hope to see you play again next week.
+      </em>  
     </div>
+    <div *ngIf="!res.api.prize">
+      <!-- Lost prize -->
+      <em>
+        Sorry, that was the wrong answer! That's all the time we have this
+        week. Try again next time.
+      </em>
+    </div>
+  </div>
 
   <!-- Pkmn -->
   <div *ngIf="dowseType === 7">
