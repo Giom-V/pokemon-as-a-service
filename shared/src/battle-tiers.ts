@@ -613,8 +613,8 @@ const UltraCup: BattleTier = {
 }
 
 const GalarCup: BattleTier = {
-  label: 'Galarian Cup',
-  icon: 'battle-galar.svg', // FIXME
+  label: 'GigantaCup',
+  icon: 'battle-galar.svg',
   rules: {
     fieldSize: 2,
     partySize: 4,
@@ -626,7 +626,7 @@ const GalarCup: BattleTier = {
 
 const GalarDlcCup: BattleTier = {
   label: 'Crown Cup',
-  icon: 'battle-galardlc.svg', // FIXME
+  icon: 'battle-galardlc.svg',
   rules: {
     fieldSize: 2,
     partySize: 4,
