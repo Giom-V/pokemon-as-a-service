@@ -1147,7 +1147,7 @@ export default
   'potw-571-hisuian': [ 'potw-571-hisuian', 'potw-570-hisuian' ],
   'potw-628-hisuian': [ 'potw-628-hisuian' ],
   'potw-705-hisuian': [ 'potw-705-hisuian', 'potw-706-hisuian' ],
-  'potw-706-hisuian': [ 'potw-706-hisuian', 'potw-705-hisuian' ],
+  'potw-706-hisuian': [ 'potw-706-hisuian' ],
   'potw-713-hisuian': [ 'potw-713-hisuian' ],
   'potw-724-hisuian': [ 'potw-724-hisuian' ],
   'potw-483-origin': [ 'potw-483-origin' ],
