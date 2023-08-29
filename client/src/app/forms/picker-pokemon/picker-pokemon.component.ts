@@ -40,6 +40,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   @Output('toggledup') toggleDup: EventEmitter<boolean> = new EventEmitter()
   readonly selection: Subject<PokemonId[]> = new Subject()
   useCel = false
+  useSchedulerYield = false
   celError = ''
   duplicate = true
   entries: [PokemonId, number][] = []
@@ -114,6 +115,10 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
         this.useCel = user.settings.flagSearch2
+        this.useSchedulerYield = user.settings.flagSchedulerYield
+        if (this.useSchedulerYield) {
+          console.debug('Will get data from scheduler yield')
+        }
         this.flagPickerPro = user.settings.flagPickerPro === true
         if (localStorage.getItem('pokemon-picker.component.duplicate')) {
           this.duplicate = localStorage.getItem('pokemon-picker.component.duplicate') === 'true'

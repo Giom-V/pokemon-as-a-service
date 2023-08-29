@@ -151,6 +151,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
         if (key === 'theme') {
           this.updateTheme()
         }
+        await this.firebase.refreshUser()
       } catch (e: any) {
         this.snackbar.open(e.message, '', {
           duration: 5000,

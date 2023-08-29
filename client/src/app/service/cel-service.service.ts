@@ -25,24 +25,28 @@ interface CelEvent {
   pct: number
 }
 
+declare var window: {
+  scheduler: {
+    yield: Function
+  },
+  requestAnimationFrame: Function,
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class CelServiceService {
-  // worker: Worker
   customTags: string[] = []
-  runId: number = -1
+  schedulerYield = false
+  runId = -1
 
   constructor(private firebase: FirebaseService) {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.customTags = user.customTags ?? []
+        this.schedulerYield = user.settings.flagSchedulerYield
       }
     })
-    // if (!window.Worker) {
-    //   console.error('This browser does not have a web worker. CEL is not supported.')
-    // }
-    // this.worker = new Worker('/assets/cel.js', {type: 'module'})
   }
 
   // Code listed below is part of Chrome's effort to improve the UI thread
@@ -50,6 +54,10 @@ export class CelServiceService {
   // performance for operations like catching and hatching.
   // See https://web.dev/optimize-long-tasks/ for future APIs.
   private yieldToMain() {
+    if (this.schedulerYield && 'scheduler' in window && 'yield' in window.scheduler) {
+      console.debug('using scheduler yield to perform a yield operation')
+      return window.scheduler.yield()
+    }
     return new Promise(resolve => {
       setTimeout(resolve, 0);
     });
@@ -164,18 +172,6 @@ export class CelServiceService {
     }
     console.debug('CEL done')
     return filteredEntries
-    // this.worker.postMessage([inputEntries, celSearch])
-    // return new Promise((res, rej) => {
-    //   this.worker.onmessage = (data) => {
-    //     res(data)
-    //   }
-    //   this.worker.onerror = (err) => {
-    //     rej(err)
-    //   }
-    //   this.worker.onmessageerror = (err) => {
-    //     rej(err)
-    //   }
-    // })
   }
 
   async runAndSubscribe(inputEntries: Entries, expr: string) {
@@ -183,6 +179,11 @@ export class CelServiceService {
     this.runId = Date.now()
     const celSpec = new CelSpec()
     const ast = celSpec.toAST(expr, {});
+    return this.schedulerYield ? this.execWithScheduler(ast, celSpec, inputEntries)
+        : this.execWithTasks(ast, celSpec, inputEntries)
+  }
+
+  async execWithTasks(ast: any, celSpec: CelSpec, inputEntries: Entries) {
     const tasks: SubscriberTask[] = []
     
     inputEntries.forEach(entry => {
@@ -211,14 +212,13 @@ export class CelServiceService {
               pct,
             })
             // console.debug('CEL at', pct)
-          }
-          if (tasks.length % 100 === 0) {
-            await this.yieldToMain()
+          } else if (tasks.length % 100 === 0) {
             const pct = (taskTotal - tasks.length) / taskTotal * 100
             subscriber.next({
               pokemon: undefined,
               pct,
             })
+            await this.yieldToMain()
             // console.debug('CEL at', pct)
           }
         }
@@ -228,6 +228,45 @@ export class CelServiceService {
         pct: 0,
       })
       // console.debug('CEL done')
+    })
+    return subscriber
+  }
+
+  async execWithScheduler(ast: any, celSpec: CelSpec, inputEntries: Entries) {
+    const subscriber = new Subject<CelEvent>()
+    let taskId = 0
+    const taskTotal = inputEntries.length
+    const runId = this.runId
+
+    window.requestAnimationFrame(async () => {
+      for (const entry of inputEntries) {
+        if (runId === this.runId) {
+          const match = this.filterEntry(entry, ast, celSpec)
+          if (match) {
+            const pct = taskId / taskTotal * 100
+            subscriber.next({
+              pokemon: entry,
+              pct,
+            })
+            // console.debug('Scheduler Match', pct, entry[0])
+            // await this.yieldToMain()
+          }
+          if (++taskId % 100 === 0) {
+            const pct = taskId / taskTotal * 100
+            subscriber.next({
+              pokemon: undefined,
+              pct,
+            })
+            console.debug('Scheduler Modul', pct)
+            await this.yieldToMain()
+          }
+        }
+      }
+
+      subscriber.next({
+        pokemon: undefined,
+        pct: 0,
+      })
     })
     return subscriber
   }
