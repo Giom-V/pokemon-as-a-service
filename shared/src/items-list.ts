@@ -638,6 +638,16 @@ const ITEMS_TREASURE = {
     description: `A rare seed from the Hisui region. You can't do much with it, but sells well among collectors.`,
     sell: 15,
   }),
+  tinybambooshoot: Treasure({
+    label: 'Tiny Bamboo Shoot',
+    description: 'A rare shoot from a bamboo plant. It is valuable amongst gourmands.',
+    sell: 6,
+  }),
+  bigbambooshoot: Treasure({
+    label: 'Big Bamboo Shoot',
+    description: 'A large shoot from a bamboo plant. It is valuable amongst gourmands.',
+    sell: 12,
+  }),
   slategb: Slate({
     label: 'Kantonian Slate',
     description: 'An old slate sealed with three colors'
@@ -1267,6 +1277,21 @@ const ITEMS_OTHER = {
     description: 'A scroll written in a foreign script about the path of the sea. A certain Pokémon will enjoy reading it.',
     buy: 0, sell: 25, functional: true,
   },
+  leaderscrest: {
+    label: "Leader's Crest", category: 'items',
+    description: 'A rusted blade signaling ones prestige. Bisharp are eager to obtain one.',
+    buy: 0, sell: 10,
+  },
+  auspiciousarmor: {
+    label: 'Auspicious Armor', category: 'items',
+    description: 'The armor once worn by an auspicious hero. A certain Pokémon is eager to don it.',
+    buy: 0, sell: 6,
+  },
+  maliciousarmor: {
+    label: 'Malicious Armor', category: 'items',
+    description: 'The armor once worn by a malicious antagonist. A certain Pokémon is eager to don it.',
+    buy: 0, sell: 6,
+  }
 }
 
 const BERRY_SIMPLE = (label, description, battle = true, functional = false): Berry => {
@@ -2251,6 +2276,41 @@ const ITEMS_BATTLE = {
     label: 'Smoke Ball', category: 'battle',
     description: 'A ball full of smoke. If held by a Pokémon, it will be immune from trapping in battle.',
     buy: 0, sell: 4, battle: true,
+  },
+  boosterenergy: {
+    label: 'Booster Energy', category: 'battle',
+    description: 'A capsule containing a strange energy that only certain Pokémon can use. It will boost them in battle.',
+    buy: 0, sell: 9, battle: true,
+  },
+  abilityshield: {
+    label: 'Ability Shield', category: 'battle',
+    description: "A shield that draws out a Pokémon's innate power. It protects that power from changing.",
+    buy: 0, sell: 0, battle: true,
+  },
+  clearamulet: {
+    label: 'Clear Amulet', category: 'battle',
+    description: 'When held, any moves that lower its stats will cause those stats to return to normal.',
+    buy: 0, sell: 9, battle: true,
+  },
+  mirrorherb: {
+    label: 'Mirror Herb', category: 'battle',
+    description: 'When an opponent raises their stats, this Pokémon will consume the herb and reflect those changes.',
+    buy: 0, sell: 3, battle: true,
+  },
+  punchingglove: {
+    label: 'Punching Glove', category: 'battle',
+    description: "Punching moves will be powered up when wearing these gloves. Additionally, they won't make direct contact with the foe.",
+    buy: 0, sell: 9, battle: true,
+  },
+  covertcloak: {
+    label: 'Covert Cloak', category: 'battle',
+    description: 'Prevents a move, after damage, from having additional effects.',
+    buy: 0, sell: 9, battle: true,
+  },
+  loadeddice: {
+    label: 'Loaded Dice', category: 'battle',
+    description: 'For multi-use moves, this gives the user a bit of luck and will hit more times.',
+    buy: 0, sell: 9, battle: true,
   },
 }
 
@@ -3281,6 +3341,21 @@ const ITEMS_KEY = {
     description: 'A carrot that grows well in the dark. A certain Pokémon was known to enjoy them.',
     buy: 0, sell: 0,
   }),
+  teraorb: assert<Item>({
+    label: 'Tera Orb', category: 'key',
+    description: 'An orb that contains power from an unknown source. When paired with a Tera Crystal, your Pokémon will terastalize.',
+    buy: 0, sell: 0,
+  }),
+  scarletbook: assert<Item>({
+    label: 'Scarlet Book', category: 'key',
+    description: 'A book covered in scarlet letting. It appears to document legends of old.',
+    buy: 0, sell: 0,
+  }),
+  violetbook: assert<Item>({
+    label: 'Violet Book', category: 'key',
+    description: 'A book covered in violet letting. It appears to document predictions of the future.',
+    buy: 0, sell: 0,
+  }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
@@ -3595,6 +3670,15 @@ function PokePuff(label: string, suffix: string): Bait {
   }
 }
 
+function PaldeaIngredient(item: Partial<Item>): Item {
+  return {
+    category: 'cooking',
+    buy: 0, sell: 3,
+    description: 'An ingredient that can fit in a sandwich.',
+    ...item,
+  }
+}
+
 const ITEMS_INGREDIENTS = {
   // POFFINS
   poffinspicy: Poffin('Spicy Poffin',
@@ -3671,6 +3755,23 @@ const ITEMS_INGREDIENTS = {
   cakegrain: HisuiCake('Grain Cake', 'grainy texture'),
   cakebean: HisuiCake('Bean Cake', 'beany scent'),
   cakesalt: HisuiCake('Salt Cake', 'salty flavor'),
+  // PALDEA SANDWICH INGREDIENTS: https://serebii.net/scarletviolet/sandwich.shtml
+  svibaguette: PaldeaIngredient({ label: 'Baguette' }),
+  svcmayonnaise: PaldeaIngredient({ label: 'Mayonnaise' }),
+  svcketchup: PaldeaIngredient({ label: 'Ketchup' }),
+  svcmustard: PaldeaIngredient({ label: 'Mustard' }),
+  svcbutter: PaldeaIngredient({ label: 'Butter' }),
+  svcpeanutbutter: PaldeaIngredient({ label: 'Peanut Butter' }),
+  svcchilisauce: PaldeaIngredient({ label: 'Chili Sauce' }),
+  svcsalt: PaldeaIngredient({ label: 'Salt' }),
+  svcpepper: PaldeaIngredient({ label: 'Pepper' }),
+  svcyogurt: PaldeaIngredient({ label: 'Yogurt' }),
+  svcwhippedcream: PaldeaIngredient({ label: 'Whipped Cream' }),
+  svccreamcheese: PaldeaIngredient({ label: 'Cream Cheese' }),
+  svcjam: PaldeaIngredient({ label: 'Jam' }),
+  svcmarmalade: PaldeaIngredient({ label: 'Marmalade' }),
+  svcoliveoil: PaldeaIngredient({ label: 'Olive Oil' }),
+  svcvinegar: PaldeaIngredient({ label: 'Vinegar' }),
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
@@ -3793,6 +3894,36 @@ const ITEMS_ZCRYSTAL = {
   zultranecrozium: genSpecialZCrystal('Ultranecrozium Z', 'Necrozma', true),
 }
 
+function teraShard(type: Type): Item {
+  return {
+    battle: true,
+    category: 'terashard', buy: 0, sell: 3,
+    label: `${type} Tera Shard`,
+    description: `A jewel shard with a coloration reminding you of the ${type}-type. When held by a Pokémon, they will terastalize.`,
+  }
+}
+
+const ITEMS_TERA = {
+  teranormal: teraShard('Normal'),
+  terafire: teraShard('Fire'),
+  terawater: teraShard('Water'),
+  teraelectric: teraShard('Electric'),
+  teragrass: teraShard('Grass'),
+  teraice: teraShard('Ice'),
+  terafighting: teraShard('Fighting'),
+  terapoison: teraShard('Poison'),
+  teraground: teraShard('Ground'),
+  teraflying: teraShard('Flying'),
+  terapsychic: teraShard('Psychic'),
+  terabug: teraShard('Bug'),
+  terarock: teraShard('Rock'),
+  teraghost: teraShard('Ghost'),
+  teradragon: teraShard('Dragon'),
+  teradark: teraShard('Dark'),
+  terasteel: teraShard('Steel'),
+  terafairy: teraShard('Fairy'),
+}
+
 function Fossil(label: string, description = 'A fossil.'): Item {
   return {
     category: 'fossil', buy: 0, sell: 15,
@@ -3845,6 +3976,7 @@ export const ITEMS = {
   ...ITEMS_MEGA,
   ...ITEMS_ZCRYSTAL,
   ...ITEMS_FOSSILS,
+  ...ITEMS_TERA,
 };
 
 /** A representation of every item. However, TMs and TRs while spelled correctly are overrepresented. */
