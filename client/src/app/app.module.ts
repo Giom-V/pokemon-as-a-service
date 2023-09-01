@@ -101,6 +101,7 @@ import { SpriteCraftingComponent } from './ui/sprite-crafting/sprite-crafting.co
 import { InfoCardComponent } from './ui/info-card/info-card.component';
 import { TypedDialogHeaderComponent } from './ui/typed-dialog-header/typed-dialog-header.component';
 import { LottoDrawComponent } from './lotto-draw/lotto-draw.component';
+import { ConstellationComponent } from './ui/constellation/constellation.component';
 
 @NgModule({
   declarations: [
@@ -179,6 +180,7 @@ import { LottoDrawComponent } from './lotto-draw/lotto-draw.component';
     InfoCardComponent,
     TypedDialogHeaderComponent,
     LottoDrawComponent,
+    ConstellationComponent,
   ],
   imports: [
     BrowserModule,

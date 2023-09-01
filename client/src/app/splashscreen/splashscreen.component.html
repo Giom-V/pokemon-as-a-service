@@ -2,38 +2,37 @@
   <div id="bar"></div>
   <div class="sky">
     <h1>Pokémon of the Week</h1>
-    <h2>Five years strong!</h2>
-
     <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
       Login to Start
     </button>
+    <app-constellation></app-constellation>
     <br>
-    <img class="animate-soar" src='/images/sprites/pokemon/potw-898.png' />
-    <img class="animate electric" src='/images/sprites/pokemon/potw-894.png' />
-    <img class="animate dragon" src='/images/sprites/pokemon/potw-895.png' />
-    <h3 class="version">{{appVersion}}</h3>
+    <!-- <img class="animate-soar" src='/images/sprites/pokemon/potw-898.png' /> -->
+    <img class="animate fairy legend1" src='/images/sprites/pokemon/potw-905-incarnate.png' />
+    <img class="animate fairy legend2" src='/images/sprites/pokemon/potw-905-therian.png' />
   </div>
   <div class="ground">
-    <img class="ambient steel" src='/images/sprites/pokemon/potw-812.png'>
-    <img class="ambient ice d1" src='/images/sprites/pokemon/potw-079-galarian.png'>
-    <img class="ambient steel d2" src='/images/sprites/pokemon/potw-815.png'>
-    <img class="ambient ice d1" src='/images/sprites/pokemon/potw-079-galarian.png'>
-    <img class="ambient steel" src='/images/sprites/pokemon/potw-818.png'>
+    <img class="ambient steel" src='/images/sprites/pokemon/potw-157-hisuian.png'>
+    <img class="ambient ice d1" src='/images/sprites/pokemon/potw-058-hisuian.png'>
+    <img class="ambient steel d2" src='/images/sprites/pokemon/potw-503-hisuian.png'>
+    <img class="ambient ice d1" src='/images/sprites/pokemon/potw-100-hisuian.png'>
+    <img class="ambient steel" src='/images/sprites/pokemon/potw-724-hisuian.png'>
     <br>
-    <img class="animate-shake" src="/images/sprites/pokemon/potw-885.png" />
-    <img class="animate-shake d1" src="/images/sprites/pokemon/potw-878.png" />
-    <img class="animate-shake d2" src="/images/sprites/pokemon/potw-873.png" />
-    <img class="animate-shake d1" src="/images/sprites/pokemon/potw-878.png" />
-    <img class="animate-shake" src="/images/sprites/pokemon/potw-885.png" />
+    <img class="animate-shake" src="/images/sprites/pokemon/potw-211-hisuian.png" />
+    <img class="animate-shake d1" src="/images/sprites/pokemon/potw-550-white_stripe.png" />
+    <img class="animate-shake d2" src="/images/sprites/pokemon/potw-570-hisuian.png" />
+    <img class="animate-shake d1" src="/images/sprites/pokemon/potw-550-white_stripe.png" />
+    <img class="animate-shake" src="/images/sprites/pokemon/potw-211-hisuian.png" />
     <br>
-    <img class='small' src='/images/sprites/items/potw-item-galaricawreath.png'>
-    <img class='small' src='/images/sprites/items/potw-item-rotombike.png'>
-    <img class='small' src='/images/sprites/items/potw-item-poffinspicy.png'>
+    <img class='small' src='/images/sprites/items/potw-item-seedofmastery.png'>
+    <img class='small' src='/images/sprites/items/potw-item-legendplate.png'>
+    <img class='small' src='/images/sprites/items/potw-item-jubilifemuffin.png'>
   </div>
   <br>
 
   <br>
   <div #droppings class="droppings"></div>
+  <h3 class="version">{{appVersion}}</h3>
   <h3 class="tip">
     <em>Did you know?</em>
     <br>
