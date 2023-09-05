@@ -95,7 +95,9 @@ export class CelServiceService {
       shiny: `${badge.personality.shiny}`,
       affectionate: `${badge.personality.affectionate}`,
       // FIXME Hack for Unown
-      form: `'${badge.personality.form?.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')}'`,
+      form: badge.personality.form ? 
+        `'${badge.personality.form?.replace(/[?]/, 'Question').replace(/[!]/, 'Exclamation')}'`
+        : `''`,
       gender: `'${badge.personality.gender}'`,
       moves: Array.isArray(pkmn.move) ?
         `[${pkmn.move.map(m => `"${MoveTypeMap[m].name}", `).join('')}]` :
@@ -123,19 +125,24 @@ export class CelServiceService {
     const bindingsAst = (() => {
       if (!bindings) return {}
       const tf = new TextFormatter({}, bindings)
-      let res = {}
+      let res = {
+        form: {
+          string_value: ''
+        }, // Just as default
+      }
       for (const [key, entry] of Object.entries(bindings)) {
         const entryAst = celSpec.toAST(`${entry}`)
         try {
           const entryCel = tf.format(entryAst)
           res[key] = entryCel
         } catch (e) {
-          console.error(`Cannot CEL bind ${key} as ${entry} at ${badge.toString()}: ${e}`)
+          console.error(`Cannot CEL bind ${key} as ${entry} at ${badge.toString()}: ${e}`, res, entryAst, ast)
         }
       }
       return res
     })()
     const tf = new TextFormatter({}, bindingsAst)
+    // console.debug(bindings, bindingsAst, ast)
     const cel = tf.format(ast) as any
     if (cel.bool_value) {
       return true
