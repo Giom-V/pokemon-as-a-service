@@ -690,7 +690,7 @@ export const Globe = {
   'FR-RNS': assert<Location>({
     label:"Rennes", region:"North Europe", terrain:"Gardens", flag: '🇫🇷', id: 43,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'meadow', flower: 'orange',
-    latitude: 48.12, longitude: 1.68,
+    latitude: 48.13, longitude: -1.63,
     fact: "This city has a prestigious art school that ironically teaches painting in more colors than 'Red'.",
     weatherSpring:{Thunderstorm:0.025,Rain:0.1,Cloudy:0.2, Snow: 0.01},
     weatherSummer:{Rain:0.05,Thunderstorm:0.1,Cloudy:0.2,'Heat Wave':0.05},
