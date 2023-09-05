@@ -441,6 +441,20 @@ export const Events = {
       return date.month() === 8 && date.date() === 15
     }
   }),
+  'MONTREAL_PROTOCOL': assert<Event>({
+    title: 'Montreal Protocol Anniversary',
+    description: 'The Montreal Protocols were signed on this day in 1987, providing a path forward to ending the depletion of the ozone layer.',
+    frequentSpecies: [],
+    encounterHoldItems: ['smokeball'],
+    other: [
+      'Galarian Weezing can be found in Ultra Balls.'
+    ],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 8 && date.date() === 16
+    }
+  }),
   'PIRATE_DAY': assert<Event>({
     title: 'Talk Like a Pirate Day',
     description: 'Arr matey.',
