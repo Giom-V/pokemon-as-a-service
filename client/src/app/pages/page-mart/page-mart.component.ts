@@ -52,7 +52,7 @@ export class PageMartComponent implements OnInit, OnDestroy {
   ]
   sellCategories: Category[] = [
     'balls', 'items', 'hold', 'berry', 'fertilizer', 'battle', 'tms', 'trs',
-    'material', 'treasure', 'megastone', 'zcrystal',
+    'material', 'treasure', 'megastone', 'zcrystal', 'cooking', 'bait', 'terashard',
   ]
 
   flagMart3 = false

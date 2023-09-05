@@ -90,6 +90,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
     simplePokemonTrades: [],
   }
   flagPickerPro = false
+  pkmn: PokemonId[] = []
   firebaseListener: any
 
   get count() {
@@ -155,6 +156,7 @@ export class PageGtsComponent implements OnInit, OnDestroy {
         this.userPokemon = user.pokemon
         this.userItems = user.items
         this.flagPickerPro = user.settings.flagPickerPro === true
+        this.pkmn = []
       }
     })
     this.fetchGtsLeaderboard() // Async
@@ -313,12 +315,14 @@ export class PageGtsComponent implements OnInit, OnDestroy {
   }
 
   refilter() {
-    const pkmn = inflate(this.userPokemon)
+    if (!this.pkmn || !this.pkmn.length) {
+      this.pkmn = inflate(this.userPokemon)
+    }
     // Give time for UI animtaion to happen
     window.requestAnimationFrame(() => {
       this.filterListings = this.publicListings.filter(listing => {
-        const seekingMatch = Badge.match(listing.lookingForId, pkmn, MATCH_GTS)
-        const offerMatch = Badge.match(listing.speciesId, pkmn, MATCH_GTS)
+        const seekingMatch = Badge.match(listing.lookingForId, this.pkmn, MATCH_GTS)
+        const offerMatch = Badge.match(listing.speciesId, this.pkmn, MATCH_GTS)
         if (!!this.filter.offers &&
             !listing.species.toLowerCase().includes(this.filter.offers.toLowerCase())) {
           return false
