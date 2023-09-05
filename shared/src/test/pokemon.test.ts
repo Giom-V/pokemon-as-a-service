@@ -252,3 +252,19 @@ test('Duplicate novel moves are not TM-able', t => {
   }
   t.pass()
 })
+
+test('Dex entries are properly encoded', t => {
+  for (const key of Object.keys(Pkmn.datastore)) {
+    const pkmn = Pkmn.get(key)!
+    if (pkmn.pokedex.includes('&#233;')) {
+      t.fail(`Pokédex error at ${pkmn.species} (${key}): Includes &#233; -- should be é.`)
+    }
+    if (pkmn.pokedex.includes('é F')) {
+      t.fail(`Pokédex error at ${pkmn.species} (${key}): Includes é F -- should be °`)
+    }
+    if (pkmn.pokedex.includes('</tr>')) {
+      t.fail(`Pokédex error at ${pkmn.species} (${key}): Includes </tr>`)
+    }
+  }
+  t.pass()
+})
