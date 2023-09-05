@@ -687,6 +687,12 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
     },
     conditions: [{...ConditionMap.Raid}, {...ConditionMap.OnField}],
   }
+  if (opponent.includes('-totem')) {
+    opponentPokemon.conditions.push({...ConditionMap.RaidTotem})
+  }
+  if (opponent.includes('-alpha')) {
+    opponentPokemon.conditions.push({...ConditionMap.RaidAlpha})
+  }
   // Raid bosses have no explicit size modifier
 
   // Buff Raid Boss

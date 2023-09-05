@@ -1565,7 +1565,7 @@ export const alolaBuilder = {
     tiers: ['Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball', weight: 8.2,
     eggBase: 'potw-761', eggGroup: ['Grass'], eggCycles: 20,
     evolveTo: ['potw-763'],
-    pokedex: `The sepals on its head developed to protect its body. These are quite hard, so even if pecked by bird Pokémon, this Pok&#233;mon is totally fine.`,
+    pokedex: `The sepals on its head developed to protect its body. These are quite hard, so even if pecked by bird Pokémon, this Pokémon is totally fine.`,
     hp: 52, attack: 40, defense: 48, spAttack: 40, spDefense: 48, speed: 62,
     move: ['Razor Leaf'],
     moveTMs: [
@@ -1923,6 +1923,7 @@ export const alolaBuilder = {
       ['Wood Hammer', 'Charm'],
       ['Shadow Sneak', 'Frustration', 'Trick'],
       ['Gunk Shot', 'Baby-Doll Eyes'],
+      ['Dazzling Gleam', 'Beat Up', 'Pain Split']
     ],
   }),
   'potw-779': ensurePkmnBuilder({
@@ -2084,7 +2085,8 @@ export const alolaBuilder = {
       'Taunt', 'Roost', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Brave Bird', 'Electric Terrain']
+      ['Brave Bird', 'Electric Terrain'],
+      ['Wild Charge', 'Mirror Move', 'Eerie Impulse'],
     ]
   }),
   'potw-786': ensurePkmnBuilder({
@@ -2103,7 +2105,8 @@ export const alolaBuilder = {
       'Taunt', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Grass Knot', 'Psychic Terrain']
+      ['Grass Knot', 'Psychic Terrain'],
+      ['Stored Power', 'Focus Blast', 'Psych Up']
     ]
   }),
   'potw-787': ensurePkmnBuilder({
@@ -2122,7 +2125,8 @@ export const alolaBuilder = {
       'Confide', 'Taunt', 
     ],
     novelMoves: [[],
-      ['Megahorn', 'Grassy Terrain']
+      ['Megahorn', 'Grassy Terrain'],
+      ['Wood Hammer', 'Darkest Lariat', 'Mean Look'],
     ]
   }),
   'potw-788': ensurePkmnBuilder({
@@ -2143,6 +2147,7 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Blizzard', 'Misty Terrain'],
+      ['Scald', 'Smart Strike', 'Psych Up'],
     ],
   }),
   'potw-789': ensurePkmnBuilder({
@@ -2360,7 +2365,10 @@ export const alolaBuilder = {
       'Iron Defense', 'Reflect', 'Light Screen', 'Embargo', 'Rock Polish', 
       'Trick Room', 'Knock Off', 'Substitute', 'Autotomize', 'Telekinesis', 
       'Confide', 'Double Team', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem', 'Charge Beam', 'Stealth Rock'],
+    ],
   }),
   'potw-800-dusk_mane': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', type2: 'Steel',
@@ -2378,7 +2386,10 @@ export const alolaBuilder = {
       'Iron Defense', 'Reflect', 'Light Screen', 'Embargo', 'Rock Polish', 
       'Trick Room', 'Knock Off', 'Substitute', 'Autotomize', 'Telekinesis', 
       'Confide', 'Double Team', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem', 'Stealth Rock'],
+    ],
   }),
   'potw-800-dawn_wings': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', type2: 'Ghost',
@@ -2396,7 +2407,10 @@ export const alolaBuilder = {
       'Iron Defense', 'Reflect', 'Light Screen', 'Embargo', 'Rock Polish', 
       'Trick Room', 'Knock Off', 'Substitute', 'Autotomize', 'Telekinesis', 
       'Confide', 'Double Team', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem', 'Stealth Rock'],
+    ],
   }),
   'potw-800-ultra_burst': ensurePkmnBuilder({
     species: 'Necrozma', type1: 'Psychic', type2: 'Dragon',
@@ -2414,7 +2428,10 @@ export const alolaBuilder = {
       'Iron Defense', 'Reflect', 'Light Screen', 'Embargo', 'Rock Polish', 
       'Trick Room', 'Knock Off', 'Substitute', 'Autotomize', 'Telekinesis', 
       'Confide', 'Double Team', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem', 'Stealth Rock'],
+    ],
   }),
   'potw-801': ensurePkmnBuilder({
     species: 'Magearna', type1: 'Steel', type2: 'Fairy', 

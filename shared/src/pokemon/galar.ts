@@ -2118,7 +2118,7 @@ export const galarBuilder = {
     tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 145,
     eggGroup: [], eggCycles: -1,
-    pokedex: `This Pokémon is a cluster of electrical energy. It's said that removing the rings on Regieleki's body will unleash the Pok&#233;mon's latent power.`,
+    pokedex: `This Pokémon is a cluster of electrical energy. It's said that removing the rings on Regieleki's body will unleash the Pokémon's latent power.`,
     hp: 80, attack: 100, defense: 50, spAttack: 100, spDefense: 50, speed: 200,
     move: ['Thunder Cage'],
     moveTMs: [

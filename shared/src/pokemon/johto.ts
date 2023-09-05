@@ -3206,7 +3206,7 @@ export const johtoBuilder = {
       ["Shadow Ball", "Snarl"], // var1
       ['Extrasensory', 'Hidden Power'],
       ['Iron Head', 'Crunch', 'Rain Dance'],
-      // ['Extreme Speed'],
+      ['Discharge', 'Snarl', 'Extreme Speed', 'Helping Hand'],
     ],
     tiers: ['Traditional', 'Crystal Cup'],
     shiny: 'WILD', rarity: 'LEGENDARY', weight: 178, eggCycles: -1,
@@ -3236,7 +3236,7 @@ export const johtoBuilder = {
       ["Shadow Ball", "Extrasensory"], // var1
       ['Snarl', 'Hidden Power'],
       ['Flare Blitz', 'Iron Head', 'Stone Edge', 'Will-O-Wisp'],
-      // ['Extreme Speed'],
+      ['Lava Plume', 'Snarl', 'Extreme Speed', 'Helping Hand'],
     ],
     tiers: ['Traditional', 'Crystal Cup'],
     shiny: 'WILD', rarity: 'LEGENDARY', weight: 198, eggCycles: -1,
@@ -3266,7 +3266,7 @@ export const johtoBuilder = {
       ["Shadow Ball", "Aurora Beam"], // var1
       ['Signal Beam', 'Hidden Power'],
       ['Iron Head', 'Extrasensory', 'Mist'],
-      // ['Extreme Speed'],
+      ['Surf', 'Extreme Speed', 'Snarl', 'Helping Hand'],
     ],
     tiers: ['Traditional', 'Crystal Cup'],
     shiny: 'WILD', rarity: 'LEGENDARY', weight: 187, eggCycles: -1,
@@ -3413,6 +3413,7 @@ export const johtoBuilder = {
       ['Hydro Pump', 'Signal Beam'],
       ['Dragon Rush', 'Tailwind'],
       ['Earth Power', 'Whirlwind'],
+      ['Air Cutter', 'Blizzard', 'Curse'],
     ],
     tiers: ['Traditional', 'Crystal Cup', 'Sky Cup'],
     shiny: 'SYNCABLE', rarity: 'LEGENDARY', weight: 216, eggCycles: -1,
@@ -3440,6 +3441,7 @@ export const johtoBuilder = {
       ['Earthquake', 'Iron Head'],
       ['Zen Headbutt', 'Tailwind'],
       ['Iron Head', 'Whirlwind'],
+      ['Heat Wave', 'Air Cutter', 'Hyper Voice', 'Curse'],
     ],
     "spAttack": 110,
     "spDefense": 154,

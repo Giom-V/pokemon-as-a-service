@@ -1320,7 +1320,7 @@ export const unovaBuilder = {
   }),
   'potw-550': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
-    syncableForms: ['red_stripe', 'blue_stripe'], needForm: true,
+    syncableForms: ['red_stripe', 'blue_stripe', 'white_stripe'], needForm: true,
     tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 18,
     eggBase: 'potw-550', eggGroup: ['Water 2'], eggCycles: 40,
     pokedex: `Red and blue Basculin get along so poorly, they'll start fighting instantly. These Pokémon are very hostile.`,
@@ -2123,7 +2123,7 @@ export const unovaBuilder = {
     tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 5.7,
     eggBase: 'potw-582', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-583',
-    pokedex: `The temperature of their breath is -58é F. They create snow crystals and make snow fall in the areas around them.`,
+    pokedex: `The temperature of their breath is -58°F. They create snow crystals and make snow fall in the areas around them.`,
     hp: 36, attack: 50, defense: 50, spAttack: 65, spDefense: 60, speed: 44,
     move: ['Icy Wind'],
     moveTMs: [

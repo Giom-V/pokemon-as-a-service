@@ -1355,6 +1355,47 @@ const SaltCure = assert<Status>({
   },
 })
 
+const RaidTotem = assert<Status>({
+  name: 'RaidTotem',
+  turnsActive: 0,
+  onTurnStart: (status, battler) => {
+    const log = new Log()
+    if (status.turnsActive === 0) {
+      log.add(`The opposing ${battler.species} unleashed its power`)
+      battler.statBuffs.attack++
+      battler.statBuffs.spAttack++
+      log.add(`The opposing ${battler.species}'s attack rose.`)
+      log.add(`The opposing ${battler.species}'s special attack rose.`)
+      log.add("Yikes, this looks like a problem.")
+    }
+    return log
+  }
+})
+
+const RaidAlpha = assert<Status>({
+  name: 'RaidAlpha',
+  turnsActive: 0,
+  onTurnStart: (status, battler) => {
+    const log = new Log()
+    if (status.turnsActive === 0) {
+      log.add(`The opposing ${battler.species} unleashed its power`)
+      battler.statBuffs.attack++
+      battler.statBuffs.spAttack++
+      log.add(`The opposing ${battler.species}'s attack rose.`)
+      log.add(`The opposing ${battler.species}'s special attack rose.`)
+      if (battler.attack > battler.spAttack) {
+        battler.statBuffs.attack++
+        log.add(`The opposing ${battler.species}'s attack rose again.`)
+      } else {
+        battler.statBuffs.spAttack++
+        log.add(`The opposing ${battler.species}'s special attack rose again.`)
+      }
+      log.add("Yikes, this looks like a problem.")
+    }
+    return log
+  }
+})
+
 export const StatusMap = {
   Asleep,
   Burn,
@@ -1722,6 +1763,8 @@ export const ConditionMap = {
   HealBlocked,
   DestinyBonded,
   Begrudged,
+  RaidTotem,
+  RaidAlpha,
 }
 
 export type StatusId = keyof typeof StatusMap;

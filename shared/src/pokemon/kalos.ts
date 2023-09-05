@@ -484,6 +484,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Magical Leaf', 'Aromatherapy'],
       ['Hidden Power_Psychic', 'Wish'],
+      ['Seed Bomb', 'Flower Shield'],
     ],
   }),
   'potw-670': ensurePkmnBuilder({
@@ -505,6 +506,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Petal Blizzard', 'Aromatherapy'],
       ['Psychic', 'Wish'],
+      ['Seed Bomb', 'Flower Shield'],
     ],
   }),
   /* Defined as separate because it cannot evolve */
@@ -525,6 +527,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Petal Dance', 'Aromatherapy'],
       ['Psychic', 'Wish'],
+      ['Seed Bomb', 'Flower Shield'],
     ],
   }),
   'potw-671': ensurePkmnBuilder({
@@ -546,6 +549,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Petal Dance', 'Aromatherapy'],
       ['Psychic', 'Grass Knot', 'Wish'],
+      ['Seed Bomb', 'Flower Shield'],
     ],
   }),
   'potw-672': ensurePkmnBuilder({

@@ -885,7 +885,7 @@ export const paldeaBuilder = {
     syncableForms: [...Array(99).fill('two_segment'), 'three_segment'], needForm: true,
     weight: 47.4,
     eggBase: 'potw-206', eggGroup: ['Field'], eggCycles: 20,
-    pokedex: `This Pokémon uses its hard tail to make its nest by boring holes into bedrock deep underground. The nest can reach lengths of over six miles.</tr><td class="violet">Violet</td><td class="fooinfo">It drives enemies out of its nest by sucking in enough air to fill its long, narrow lungs, then releasing the air in an intense blast.</td></tr><tr><td class="cen" rowspan="2" width="32"><img src="/pokedex-sv/icon/new/982-t.png" loading="lazy" alt="Dudunsparce Sprite" /></td><td class="scarlet">Scarlet</td><td class="fooinfo">The gentle Dudunsparce will put Pokémon that wander into its nest onto its back and carry them to the entrance.</td></tr><td class="violet">Violet</td><td class="fooinfo">A recent study uncovered that the number of segments a Dudunsparce's body has is determined by the Pokémon's genes.</td></tr></table><br /><br /><table class="anctab" align="center"><tr><td class="fooblack" width="10%"><h2>Attacks</h2></td><td class="fooblack" align="center" width="30%"><a href="#attacks">Level Up</a></td><td class="fooblack" align="center" width="30%"><a href="#tmhm">TM & HM</a></td><td class="fooblack" align="center" width="30%"><a href="#egg">Egg Moves</a>`,
+    pokedex: `This Pokémon uses its hard tail to make its nest by boring holes into bedrock deep underground. The nest can reach lengths of over six miles.`,
     hp: 125, attack: 100, defense: 80, spAttack: 85, spDefense: 75, speed: 55,
     move: ['Hyper Drill'],
     moveTMs: []
@@ -1224,3 +1224,7 @@ export const paldeaBuilder = {
     moveTMs: [],
   }),
 }
+
+paldeaBuilder['potw-982-three_segment'] = {...paldeaBuilder['potw-982']}
+paldeaBuilder['potw-982-three_segment'].pokedex = `The gentle Dudunsparce will put Pokémon that wander into its nest onto its back and carry them to the entrance.`
+
