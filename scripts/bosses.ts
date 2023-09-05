@@ -2887,6 +2887,7 @@ export const bosses = [
     Potw(P.Mesprit, {var: 3}),
     Potw(P.Azelf, {var: 3}),
     Potw(P.Uxie, {var: 3}),
+    Potw(P.Florges, {var: 3}),
     Potw(P.Florges, {var: 3, form: 'blue'}),
     Potw(P.Articuno, {var: 1}),
     Potw(P.Zapdos, {var: 1}),

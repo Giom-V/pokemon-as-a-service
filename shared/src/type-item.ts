@@ -223,6 +223,13 @@ export type BattleItemId =
   'shedshell' |
   'pokedoll' |
   'smokeball' |
+  'boosterenergy' |
+  'abilityshield' |
+  'clearamulet' |
+  'mirrorherb' |
+  'punchingglove' |
+  'covertcloak' |
+  'loadeddice' |
   'redorb' |
   'blueorb' |
   'venusaurite' |
@@ -306,7 +313,25 @@ export type BattleItemId =
   'zlycanium' |
   'zmimikium' |
   'zsolganium' |
-  'zultranecrozium'
+  'zultranecrozium' |
+  'teranormal' |
+  'terafire' |
+  'terawater' |
+  'teraelectric' |
+  'teragrass' |
+  'teraice' |
+  'terafighting' |
+  'terapoison' |
+  'teraground' |
+  'teraflying' |
+  'terapsychic' |
+  'terabug' |
+  'terarock' |
+  'teraghost' |
+  'teradragon' |
+  'teradark' |
+  'terasteel' |
+  'terafairy'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
