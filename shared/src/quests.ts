@@ -1330,12 +1330,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyZeraora1',
-  badge: 'potw-807-shiny',
-  boss: Potw(P.Zeraora, {shiny: true, var: 1}),
-  title: 'Shiny Zeraora Raids',
+  dbKey: 'shinyMeltan1',
+  badge: 'potw-808-shiny',
+  boss: Potw(P.Meltan, {shiny: true, var: 1}),
+  title: 'Shiny Meltan Raids',
   count: 1_500_000,
-  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Zeraora raids.']
+  hint: ['A global pot of 1,500,000 Poké Balls will unlock a day of shiny Meltan raids.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
