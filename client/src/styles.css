@@ -575,6 +575,7 @@ body.dark dialog {
 img.icon {
   width: 28px;
   height: 28px;
+  filter: brightness(0); /* Make it black */
 }
 
 img.right {
