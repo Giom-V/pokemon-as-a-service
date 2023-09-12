@@ -10,6 +10,7 @@ const DRAW_START = 1000
 })
 export class LottoDrawComponent implements AfterViewInit {
   @Input('ticket') ticket?: number[]
+  @Input('winner') winner?: number[]
   display: boolean[] = Array(6).fill(0)
   rng: number[] = Array(6).fill(0)
 

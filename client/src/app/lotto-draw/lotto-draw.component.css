@@ -15,5 +15,11 @@
 .digit.final {
   border: solid 2px #00000000; /* Transparent */
   background-color: var(--type-fire);
-  color: var(--app-text-color);
+  color: white;
+}
+
+.digit.final-match {
+  border: solid 2px #00000000; /* Transparent */
+  background-color: var(--type-grass);
+  color: white;
 }

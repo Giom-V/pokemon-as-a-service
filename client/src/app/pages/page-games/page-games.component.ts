@@ -6,6 +6,7 @@ import { F } from '../../../../../shared/src/server-types';
 
 type LotteryOut = F.DrawLotto.Res & {
   prizeLabel?: string
+  ticketArray?: number[]
 }
 
 const MAX_DRAWS = 50
@@ -51,6 +52,7 @@ export class PageGamesComponent implements OnInit {
       this.lottery = res.data
       if (this.lottery!.item) {
         this.lottery!.prizeLabel = ITEMS[this.lottery!.item].label
+        this.lottery!.ticketArray = this.lottery.ticket.split(' ').map(x => Number(x))
       }
       setTimeout(() => {
         this.firebase.refreshUser()

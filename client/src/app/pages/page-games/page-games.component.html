@@ -21,7 +21,7 @@
     <p class="p1">{{iterations}}</p>
     <p class="p1">Let's see if you have a match...</p>
     <p class="p0">
-      <lotto-draw [ticket]="lottery?.bestTicketArray"></lotto-draw>
+      <lotto-draw [ticket]="lottery?.bestTicketArray" [winner]="lottery?.ticketArray"></lotto-draw>
     </p>
     <p class="p4" *ngIf="lottery?.item">
       <sprite-item item="{{lottery?.item}}"></sprite-item>
