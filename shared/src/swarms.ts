@@ -6,25 +6,24 @@ import * as P from './type-pokemon'
 
 /**
  * ```@markdown
- * - potw-001 Bulbasaur (4)
- * - potw-025 Pikachu (2)
- * - potw-744 Rockruff (1)
- * - potw-303 Mawile (1)
- * - potw-129 Magikarp (1)
- * - potw-436 Bronzor (1)
- * - potw-007 Squirtle (1)
- * - potw-199-galarian Slowking (1) <- no
- * - potw-656 Froakie (1)
- * **24** votes in total
+ * potw-001 Bulbasaur (2)
+ * potw-116 Horsea (2)
+ * potw-133 Eevee (2)
+ * potw-610 Axew (1)
+ * potw-010 Caterpie (1)
+ * potw-575 Gothorita (1)
+ * potw-050 Diglett (1)
+ * potw-025-alolan Pikachu (1)
+ * **30** votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Squirtle,
-  'Asia': P.Pikachu,
-  'Australia / New Zealand': P.Rockruff,
-  'Mediterranean': P.Magikarp,
-  'North America': P.Mawile,
-  "North Europe": P.Bronzor,
-  "Pacific Islands": P.Froakie,
-  "South America": P.Bulbasaur,
+  'Africa / Middle East': P.Bulbasaur,
+  'Asia': P.Gothorita,
+  'Australia / New Zealand': P.Eevee,
+  'Mediterranean': P.Horsea,
+  'North America': P.Caterpie,
+  "North Europe": P.Diglett,
+  "Pacific Islands": Potw(P.Pikachu, {form: 'alolan'}),
+  "South America": P.Axew,
 }
