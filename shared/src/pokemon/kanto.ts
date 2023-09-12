@@ -2103,7 +2103,7 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'],
     shiny: 'WILD', weight: 155,
-    syncableForms: ['hisuian'], needForm: false,
+    syncableForms: ['hisuian', 'noble'], needForm: false,
   }),
   "potw-060": ensurePkmnBuilder({
     pokedex: "Its newly grown legs prevent it from running. It appears to prefer swimming than trying to stand.",
@@ -3597,7 +3597,7 @@ export const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Arceus Cup',],
     shiny: 'WILD', weight: 66.6,
-    syncableForms: ['hisuian'], needForm: false,
+    syncableForms: ['hisuian', 'noble'], needForm: false,
   }),
   "potw-102": ensurePkmnBuilder({
     eggGroup: ['Grass'],

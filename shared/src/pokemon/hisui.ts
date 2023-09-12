@@ -392,7 +392,7 @@ export const hisuiBuilder = {
   'potw-900': ensurePkmnBuilder({
     species: 'Kleavor', type1: 'Bug', type2: 'Rock', 
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
-    weight: 89,
+    weight: 89, syncableForms: ['noble'], needForm: false,
     eggBase: 'potw-123', eggGroup: [], eggCycles: -1,
     pokedex: `A violent creature that fells towering trees with its crude axes and shields itself with hard stone. If one should chance upon this Pokémon in the wilds, one's only recourse is to flee.`,
     hp: 70, attack: 135, defense: 95, spAttack: 45, spDefense: 70, speed: 85,

@@ -1742,7 +1742,7 @@ export const kalosBuilder = {
     species: 'Avalugg', type1: 'Ice',
     tiers: ['Traditional', 'Kalos Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball', weight: 505,
     eggBase: 'potw-712', eggGroup: ['Monster'], eggCycles: 20,
-    syncableForms: ['hisuian'], needForm: false,
+    syncableForms: ['hisuian', 'noble'], needForm: false,
     pokedex: `Its ice-covered body is as hard as steel. Its cumbersome frame crushes anything that stands in its way.`,
     hp: 95, attack: 117, defense: 184, spAttack: 44, spDefense: 46, speed: 28,
     move: ['Avalanche'],

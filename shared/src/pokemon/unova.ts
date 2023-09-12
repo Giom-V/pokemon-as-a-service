@@ -1297,7 +1297,7 @@ export const unovaBuilder = {
   'potw-549': ensurePkmnBuilder({
     species: 'Lilligant', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup'], shiny: 'WILD', release: 'greatball', weight: 16.3,
-    syncableForms: ['hisuian'], needForm: false,
+    syncableForms: ['hisuian', 'noble'], needForm: false,
     eggBase: 'potw-548', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `Even veteran Trainers face a challenge in getting its beautiful flower to bloom. This Pokémon is popular with celebrities.`,
     hp: 70, attack: 60, defense: 75, spAttack: 110, spDefense: 75, speed: 90,
