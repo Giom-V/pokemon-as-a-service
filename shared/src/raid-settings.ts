@@ -553,12 +553,12 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 8
-      opponent.currentHp *= 8
+      opponent.totalHp *= 6
+      opponent.currentHp *= 6
       opponent.attack *= 3
       opponent.spAttack *= 3
-      opponent.defense *= 4.25
-      opponent.spDefense *= 4.25
+      opponent.defense *= 3.75
+      opponent.spDefense *= 3.75
       opponent.speed *= 3
     },
     moves: (self: Pokemon) => {

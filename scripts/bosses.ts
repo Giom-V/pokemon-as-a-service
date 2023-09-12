@@ -2938,6 +2938,7 @@ export const bosses = [
     Potw(P.Pachirisu, {var:1}),
     Potw(P.Tangrowth, {var:4}),
     Potw(P.Lumineon, {var:4}),
+    Potw(P.Kleavor, {var:1}),
     Potw(P.Basculegion, {var:1}),
     Potw(P.Basculegion, {var:1, gender: 'female'}),
     Potw(P.Basculegion, {var:1, gender: 'male'}),

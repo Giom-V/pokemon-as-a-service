@@ -523,6 +523,11 @@ export const standardBosses: RaidBoss[][] = [
       // see https://www.serebii.net/legendsarceus/alphapokemon.shtml
       species: Potw(P.Crobat, {var: 1, form: 'alpha'})
     },
+    {
+      // Nobles
+      // see https://www.serebii.net/legendsarceus/noblepokemon.shtml
+      species: Potw(P.Kleavor, {var: 1, form: 'noble'})
+    },
     ...Object.values(regionBoss)[0][3],
     ...Object.values(regionBoss)[1][3],
     ...Object.values(regionBoss)[2][3],
@@ -1854,8 +1859,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Flapple]: ['tmm_applin'],
   [P.Appletun]: ['tmm_applin'],
   [P.Toxel]: ['tmm_toxel'],
-  // [P.Toxtricity]: ['tmm_toxel', 'throatspray'],
-  [P.Toxtricity]: ['tmm_toxel'],
+  [P.Toxtricity]: ['tmm_toxel', 'throatspray'],
   [P.Hatenna]: ['tmm_hatenna'],
   [P.Hattrem]: ['tmm_hatenna'],
   [P.Hatterene]: ['tmm_hatenna'],
