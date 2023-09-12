@@ -8,12 +8,12 @@ import { BadgeId } from './pokemon/types'
 import * as P from './type-pokemon'
 
 // eslint-disable-next-line no-irregular-whitespace
-// Winner: Mareanie¹, Mareanie³, Mareanie⁴, Mareanie²
+// Winner: Kabuto², Kabuto³, Kabuto⁴  (Send: Kabutops³, Kabutops², Kabutops⁴)
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Mareanie,
+  P.Kabuto,
 ]
 
 /**
@@ -21,10 +21,9 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Mareanie, {var: 1}),
-  Potw(P.Mareanie, {var: 2}),
-  Potw(P.Mareanie, {var: 3}),
-  Potw(P.Mareanie, {var: 4}),
+  Potw(P.Kabutops, {var: 2}),
+  Potw(P.Kabutops, {var: 3}),
+  Potw(P.Kabutops, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -394,4 +393,8 @@ export const history: BadgeId[] = [
   Potw(P.Lucario, {var: 2}),
   Potw(P.Lucario, {var: 3}),
   Potw(P.Lucario, {var: 4}),
+  Potw(P.Mareanie, {var: 1}),
+  Potw(P.Mareanie, {var: 2}),
+  Potw(P.Mareanie, {var: 3}),
+  Potw(P.Mareanie, {var: 4}),
 ]
