@@ -8,6 +8,7 @@ import { Movepool } from './battle/movepool'
 import { Pokemon } from "./battle/types"
 import randomItem from './random-item'
 import { TargetSelection, MoveSelection } from "../../shared/src/battle/natures"
+import { ConditionMap } from "./battle/status"
 
 /**
  * Start within ~3 days!
@@ -20,7 +21,7 @@ export const NEAR_EXPIRY_TIME = 1000 * 60 * 60 * 24 * 2
  * Some raid bosses can select a custom raid move based on their
  * types. This is like them having Z-Moves.
  */
-const typedRaidMoves: Record<Type, MoveId> = {
+export const typedRaidMoves: Record<Type, MoveId> = {
   Bug: 'Raid Swarm',
   Normal: 'Raid Normalize',
   Fighting: 'Raid Sprint',
@@ -99,13 +100,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 7
-      opponent.currentHp *= 7
-      opponent.attack *= 3.25
-      opponent.spAttack *= 3.25
-      opponent.defense *= 3
-      opponent.spDefense *= 3
-      opponent.speed *= 2
+      opponent.conditions.push({...ConditionMap['Raid1']})
     },
     moves: (self: Pokemon) => {
       if (self.currentHp / self.totalHp < 0.5) {
@@ -154,13 +149,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 14
-      opponent.currentHp *= 14
-      opponent.attack *= 3.75
-      opponent.spAttack *= 3.75
-      opponent.defense *= 4.5
-      opponent.spDefense *= 4.5
-      opponent.speed *= 2.25
+      opponent.conditions.push({...ConditionMap['Raid2']})
     },
     moves: (self: Pokemon) => {
       if (self.currentHp < 100) {
@@ -213,13 +202,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 20
-      opponent.currentHp *= 20
-      opponent.attack *= 3.75
-      opponent.spAttack *= 3.75
-      opponent.defense *= 6
-      opponent.spDefense *= 6
-      opponent.speed *= 2.5
+      opponent.conditions.push({...ConditionMap['Raid3']})
     },
     moves: (self: Pokemon) => {
       if (self.currentHp < 100) {
@@ -279,13 +262,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 21.75
-      opponent.currentHp *= 21.75
-      opponent.attack *= 4
-      opponent.spAttack *= 4
-      opponent.defense *= 5.25
-      opponent.spDefense *= 5.25
-      opponent.speed *= 2.75
+      opponent.conditions.push({...ConditionMap['Raid4']})
     },
     moves: (self: Pokemon) => {
       if (self.currentHp < 100) {
@@ -344,13 +321,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 24.75
-      opponent.currentHp *= 24.75
-      opponent.attack *= 4
-      opponent.spAttack *= 4
-      opponent.defense *= 5.5
-      opponent.spDefense *= 5.5
-      opponent.speed *= 3
+      opponent.conditions.push({...ConditionMap['Raid5']})
     },
     moves: (self: Pokemon) => {
       if (self.currentHp / self.totalHp < 0.33) {
@@ -414,13 +385,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: false,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 22
-      opponent.currentHp *= 22
-      opponent.attack *= 4
-      opponent.spAttack *= 4
-      opponent.defense *= 6.75
-      opponent.spDefense *= 6.75
-      opponent.speed *= 3
+      opponent.conditions.push({...ConditionMap['Raid6']})
     },
     moves: (self: Pokemon) => {
       if (self.currentHp / self.totalHp < 0.15) {
@@ -488,13 +453,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 5.75
-      opponent.currentHp *= 5.75
-      opponent.attack *= 2
-      opponent.spAttack *= 2
-      opponent.defense *= 3.25
-      opponent.spDefense *= 3.25
-      opponent.speed *= 3
+      opponent.conditions.push({...ConditionMap['Raid7']})
     },
     moves: (self) => {
       if (self.currentHp / self.totalHp < 0.5) {
@@ -553,13 +512,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 6
-      opponent.currentHp *= 6
-      opponent.attack *= 3
-      opponent.spAttack *= 3
-      opponent.defense *= 3.75
-      opponent.spDefense *= 3.75
-      opponent.speed *= 3
+      opponent.conditions.push({...ConditionMap['Raid8']})
     },
     moves: (self: Pokemon) => {
       if (self.currentHp < 100) {
@@ -623,13 +576,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 6.5
-      opponent.currentHp *= 6.5
-      opponent.attack *= 3
-      opponent.spAttack *= 3
-      opponent.defense *= 4
-      opponent.spDefense *= 4
-      opponent.speed *= 2
+      opponent.conditions.push({...ConditionMap['Raid9']})
     },
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
@@ -699,13 +646,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: true,
     expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 6
-      opponent.currentHp *= 6
-      opponent.attack *= 3
-      opponent.spAttack *= 3
-      opponent.defense *= 2.25
-      opponent.spDefense *= 2.25
-      opponent.speed *= 2
+      opponent.conditions.push({...ConditionMap['Raid10']})
     },
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
@@ -772,13 +713,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     canWish: false,
     expires: EXPIRY_TIME_11S,
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 4.5
-      opponent.currentHp *= 4.5
-      opponent.attack *= 2.75
-      opponent.spAttack *= 2.75
-      opponent.defense *= 2
-      opponent.spDefense *= 2
-      opponent.speed *= 1.5
+      opponent.conditions.push({...ConditionMap['Raid11']})
     },
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp

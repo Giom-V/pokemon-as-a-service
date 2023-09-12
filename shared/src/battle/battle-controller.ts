@@ -1201,12 +1201,8 @@ export function execute(
   return log
 }
 
-export async function matchup(
-  players: Badge[], heldItems: ItemId[],
-  opponents: Badge[], oppoHeld: ItemId[],
-  location: Location, rules: Rules,
-): Promise<ExecuteLog> {
-
+export function buildMatchup(players: Badge[], heldItems: ItemId[],
+    opponents: Badge[], oppoHeld: ItemId[], rules: Rules) {
   const playerPokemon = players.map((badge, index) => {
     const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
@@ -1276,5 +1272,14 @@ export async function matchup(
     }
     return pkmn
   })
+  return {playerPokemon, opponentPokemon}
+}
+
+export async function matchup(
+  players: Badge[], heldItems: ItemId[],
+  opponents: Badge[], oppoHeld: ItemId[],
+  location: Location, rules: Rules,
+): Promise<ExecuteLog> {
+  const {playerPokemon, opponentPokemon} = buildMatchup(players, heldItems, opponents, oppoHeld, rules)
   return execute(playerPokemon, opponentPokemon, undefined!, location, rules)
 }

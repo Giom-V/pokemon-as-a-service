@@ -1396,6 +1396,52 @@ const RaidAlpha = assert<Status>({
   }
 })
 
+const RaidNoble = assert<Status>({
+  name: 'RaidNoble',
+  turnsActive: 0,
+  onTurnStart: (status, battler) => {
+    const log = new Log()
+    if (status.turnsActive === 0) {
+      log.add(`The opposing ${battler.species} unleashed its power`)
+      battler.statBuffs.attack++
+      battler.statBuffs.spAttack++
+      log.add(`The opposing ${battler.species}'s attack rose.`)
+      log.add(`The opposing ${battler.species}'s special attack rose.`)
+      if (battler.attack > battler.spAttack) {
+        battler.statBuffs.attack++
+        log.add(`The opposing ${battler.species}'s attack rose again.`)
+      } else {
+        battler.statBuffs.spAttack++
+        log.add(`The opposing ${battler.species}'s special attack rose again.`)
+      }
+      log.add("Yikes, this looks like a problem.")
+    }
+    return log
+  }
+})
+
+const RaidDifficulty = (rating: number, hp: number, attacks: number, defenses: number, speed: number) => {
+  return assert<Status>({
+    name: `Raid${rating}`,
+    turnsActive: 0,
+    onTurnStart: (status, battler) => {
+      const log = new Log()
+      if (status.turnsActive === 0) {
+        log.add(`The opposing ${battler.species} released its raid-iant power`)
+        battler.totalHp *= hp
+        battler.currentHp *= hp
+        battler.attack *= attacks
+        battler.defense *= defenses
+        battler.spAttack *= attacks
+        battler.spDefense *= defenses
+        battler.speed *= speed
+        log.add("The raid boss looks formidable.")
+      }
+      return log
+    }
+  })
+}
+
 export const StatusMap = {
   Asleep,
   Burn,
@@ -1765,6 +1811,18 @@ export const ConditionMap = {
   Begrudged,
   RaidTotem,
   RaidAlpha,
+  RaidNoble,
+  Raid1:  RaidDifficulty(1,  5,     3.25, 3,    2),
+  Raid2:  RaidDifficulty(2,  14,    3.75, 4.5,  2.25),
+  Raid3:  RaidDifficulty(3,  21.75, 4,    4.5,  2.5),
+  Raid4:  RaidDifficulty(4,  22.25, 4,    5.25, 2.75),
+  Raid5:  RaidDifficulty(5,  24.75, 4,    5.5,  2.25),
+  Raid6:  RaidDifficulty(6,  24,    4,    6.75, 3),
+  Raid7:  RaidDifficulty(7,  6.25,  2,    3.5, 3),
+  Raid8:  RaidDifficulty(8,  6,     3,    3.75, 3),
+  Raid9:  RaidDifficulty(9,  6.5,   3,    4,    2),
+  Raid10: RaidDifficulty(10, 6,     3,    2.25, 2),
+  Raid11: RaidDifficulty(11, 4.5,   2.75, 2,    1.5),
 }
 
 export type StatusId = keyof typeof StatusMap;
