@@ -136,6 +136,10 @@
         <img class="icon" src="/images/sprites/icons/menu-pokegear.svg" />
         <span class="label">PokéGear</span>
       </a>
+      <a routerLink="/multiplayer/battlesim/" routerLinkActive="activebutton" *ngIf="engagement.isNextUi">
+        <!-- <img class="icon" src="/images/sprites/icons/menu-battle.svg" /> -->
+        <span class="label"><mat-icon>science</mat-icon>Battle Simulator</span>
+      </a>
     </nav>
   </mat-drawer>
 

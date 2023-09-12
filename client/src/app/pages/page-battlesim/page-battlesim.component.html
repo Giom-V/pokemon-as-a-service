@@ -1,0 +1,87 @@
+<mat-card>
+  <p>
+    This is an experimental version of the battle system which runs entirely in the client.
+  </p>
+  <p>
+    At the moment it does the bare minimum. Please let me know what you want to
+    see prioritized. Feel free to send patches as well.
+  </p>
+</mat-card>
+
+<mat-card *ngIf="state === 1">
+  <h2>Start a battle</h2>
+  <p>
+    To start, enter a comma-separated list of Pokemon IDs for both the players and opponents.
+  </p>
+  Players:
+  <input type="text" placeholder="1#Yf_4" [(ngModel)]="players"   />
+  Hold Items:
+  <input type="text" placeholder="leftovers" disabled />
+  <hr>
+  Opponents:
+  <input type="text" placeholder="4#Yf_4" [(ngModel)]="opponents" />
+  Hold Items:
+  <input type="text" placeholder="stickybarb" disabled />
+  <hr>
+  Field Initial Conditions:
+  <input type="text" placeholder="Weather" disabled />
+  <input type="text" placeholder="Optional Terrain" disabled />
+  <br><br>
+  <button mat-button (click)="enterBattle()">
+    Enter Battle
+  </button>
+</mat-card>
+
+<mat-card *ngIf="state >= 2">
+  <h2>Running a battle</h2>
+  <p>
+    You can execute each side of the battle as you see fit.
+  </p>
+  <strong>Turn {{turnNo}}</strong>
+  <battle-players #battleui></battle-players>
+  <br>
+
+  <div *ngIf="state === 2">
+    <div *ngIf="actionNo < (playerPokemon.length + opponentPokemon.length)">
+      <strong>Pick actions for each Pokémon (Action {{actionNo}} / {{playerPokemon.length + opponentPokemon.length}})</strong>
+      <br>
+      <strong>{{getActionTitle(actionNo)}}</strong>
+      <br>
+      <button mat-button *ngFor="let m of getActions(actionNo)" (click)="selectAction(actionNo, m)" [class.preferred]="preferredAction(actionNo, m)">
+        {{m}}
+      </button>
+      <br>
+      <input type="text" [(ngModel)]="customMove" />
+      <button mat-button (click)="selectAction(actionNo, customMove)">Use Custom Move</button>
+      <br>
+      <strong>{{getActionSubject(actionNo).species}}</strong>:
+      <span>
+        {{getActionSubject(actionNo).currentHp}}
+        /
+        {{getActionSubject(actionNo).totalHp}}
+      </span>
+      <span>
+        {{getActionSubject(actionNo).status?.name}}
+      </span>
+      <span *ngFor="let c of getActionSubject(actionNo).conditions">
+        {{c.name}}
+      </span>
+    </div>
+    <br>
+    <button mat-button (click)="executeTurn()" [disabled]="actionNo < (playerPokemon.length + opponentPokemon.length)">
+      Execute Turn
+    </button>
+  </div>
+
+  <div *ngIf="state === 3">
+    <p>The match has ended.</p>
+
+    <button mat-button (click)="reset()">
+      Start a new battle
+    </button>
+  </div>
+
+  <strong>Battle Log</strong>
+  <match-log [log]="log?.msg?.join('\n')">
+  </match-log>
+</mat-card>

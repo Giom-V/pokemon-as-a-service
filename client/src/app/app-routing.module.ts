@@ -29,6 +29,7 @@ import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
 import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component';
 import { PageChatbotComponent } from './page-chatbot/page-chatbot.component';
+import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.component';
 
 const routes: Routes = [
   {path: '', component: PagePokemonComponent},
@@ -51,6 +52,7 @@ const routes: Routes = [
   ]},
   {path: 'multiplayer', children: [
     {path: 'battle', component: PageBattleComponent},
+    {path: 'battlesim', component: PageBattlesimComponent},
     {path: 'daycare', component: PageDaycareComponent},
     {path: 'nursery', component: PageDaycareComponent},
     {path: 'gts', component: PageGtsComponent},

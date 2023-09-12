@@ -102,6 +102,7 @@ import { InfoCardComponent } from './ui/info-card/info-card.component';
 import { TypedDialogHeaderComponent } from './ui/typed-dialog-header/typed-dialog-header.component';
 import { LottoDrawComponent } from './lotto-draw/lotto-draw.component';
 import { ConstellationComponent } from './ui/constellation/constellation.component';
+import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.component';
 
 @NgModule({
   declarations: [
@@ -181,6 +182,7 @@ import { ConstellationComponent } from './ui/constellation/constellation.compone
     TypedDialogHeaderComponent,
     LottoDrawComponent,
     ConstellationComponent,
+    PageBattlesimComponent,
   ],
   imports: [
     BrowserModule,

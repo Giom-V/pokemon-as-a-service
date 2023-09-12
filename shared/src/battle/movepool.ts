@@ -6414,6 +6414,7 @@ export const Movepool: Movepool = {
     power: 0, accuracy: 1, criticalHit: 0,
     flavor: 'The power of a magic eye allows Dark-types to be hit by Psychic-type moves.',
     aoe: 'Single Opponent', zMoveFx: 'SpAtkBuff1',
+    onBeforeMove: noop,
     onAfterMove: (inp) => {
       return APPLY_TEMP_STATUS(inp.target, ConditionMap.EyedUp,
         `${inp.target.species} is seen!`)
