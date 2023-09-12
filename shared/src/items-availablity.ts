@@ -982,15 +982,25 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   razorclaw: {
     filter: [
       B2.Potw(P.Sneasel),
+      B2.Potw(P.Sneasel, {form: 'hisuian'}),
     ],
     pokemon: {
       [B2.Potw(P.Sneasel)]: {
         badge: B2.Potw(P.Weavile),
-      }
+      },
+      [B2.Potw(P.Sneasel, {form: 'hisuian'})]: {
+        badge: B2.Potw(P.Sneasler),
+      },
     },
-    usable: ({hours}) => {
-      // Do this at night
-      return hours >= 18 || hours < 6
+    usable: ({hours, target}) => {
+      if (target.personality.form === undefined) {
+        // Do this at night
+        return hours >= 18 || hours < 6
+      } else if (target.personality.form === 'hisuian') {
+        // Do this during day
+        return hours < 18 || hours >= 6
+      }
+      return false
     },
     consumes: () => true,
   },
