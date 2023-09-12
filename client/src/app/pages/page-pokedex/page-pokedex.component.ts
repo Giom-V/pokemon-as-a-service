@@ -126,7 +126,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
       this.variantsFr = this.links.templates!.variants
     })
     if (this.engager.isNextUi) {
-      this.maxRegions = 10 // Galar + Unknown + Hisui
+      this.maxRegions = 11 // Paldea + Unknown + Hisui
     }
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user && !this.loaded) {
