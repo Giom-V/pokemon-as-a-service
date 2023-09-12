@@ -171,7 +171,6 @@ export const hisuiBuilder = {
       'Double Team', 
     ],
   }),
-  // TODO: Add gender/form test for this one
   'potw-550-white_stripe': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
     tiers: ['Arceus Cup'], gender: ['male', 'female'],
@@ -188,7 +187,9 @@ export const hisuiBuilder = {
       'Agility', 'Hail', 'Rain Dance', 'Endeavor', 'Attract', 
       'Substitute', 'Soak', 'Confide', 'Taunt', 'Double Team', 
     ],
-    novelMoves: [],
+    novelMoves: [[],
+      ['Wave Crash', 'Scary Face'],
+    ],
   }),
   'potw-570-hisuian': ensurePkmnBuilder({
     species: 'Zorua', type1: 'Normal', type2: 'Ghost', 
@@ -333,6 +334,11 @@ export const hisuiBuilder = {
       'Rain Dance', 'Sandstorm', 'Safeguard', 'Trick Room', 'Substitute', 
       'Hone Claws', 'Endure', 'Confide', 'Flash', 'Double Team', 
     ],
+    novelMoves: [['Iron Tail', 'Megahorn', 'Earthquake'],
+      ['Ice Beam', 'Magnet Rise'],
+      ['Power Gem', 'Flash'],
+      ['Earth Power', 'Trick Room'],
+    ]
   }),
   'potw-484-origin': ensurePkmnBuilder({
     species: 'Palkia', type1: 'Water', type2: 'Dragon', 
@@ -354,6 +360,11 @@ export const hisuiBuilder = {
       'Sandstorm', 'Safeguard', 'Aqua Ring', 'Trick Room', 'Substitute', 
       'Hone Claws', 'Endure', 'Confide', 'Double Team', 
     ],
+    novelMoves: [['Dragon Pulse', 'Surf', 'Aura Sphere', 'Earth Power'],
+      ['Power Gem', 'Aqua Ring'],
+      ['Hydro Pump', 'Ice Beam', 'Gravity'],
+      ['Earth Power', 'Rain Dance'],
+    ]
   }),
   'potw-899': ensurePkmnBuilder({
     species: 'Wyrdeer', type1: 'Normal', type2: 'Psychic', 
@@ -370,7 +381,13 @@ export const hisuiBuilder = {
       'Psyshield Bash', 'Protect', 'Thunder Wave', 'Hypnosis', 'Confuse Ray', 
       'Calm Mind', 'Agility', 'Sunny Day', 'Rain Dance', 'Reflect', 
       'Light Screen', 'Trick Room', 'Substitute', 'Endure', 'Imprison', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Body Slam', 'Wild Charge', 'Sand Attack'],
+      ['Take Down', 'High Jump Kick', 'Confuse Ray'],
+      ['Zen Headbutt', 'Hypnosis'],
+      ['Swift', 'Megahorn', 'Flash'],
+    ],
   }),
   'potw-900': ensurePkmnBuilder({
     species: 'Kleavor', type1: 'Bug', type2: 'Rock', 
@@ -386,7 +403,13 @@ export const hisuiBuilder = {
       'Rock Blast', 'Giga Impact', 'Protect', 'Swords Dance', 'Agility', 
       'Defog', 'Sunny Day', 'Sandstorm', 'Light Screen', 'Quick Attack', 
       'Tailwind', 'Substitute', 'Quick Guard', 'Endure', 'Double Team', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Night Slash', 'Focus Energy'],
+      ['Quick Attack', 'Tailwind'],
+      ['Vacuum Wave', 'Swords Dance'],
+      ['Skull Bash', 'Roost'],
+    ],
   }),
   'potw-901': ensurePkmnBuilder({
     species: 'Ursaluna', type1: 'Ground', type2: 'Normal', 
@@ -405,7 +428,13 @@ export const hisuiBuilder = {
       'Bulk Up', 'Swords Dance', 'Sunny Day', 'Rain Dance', 'Belly Drum', 
       'Charm', 'Substitute', 'Endure', 'Sweet Scent', 'Taunt', 
       'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Bulk Up'],
+      ['Play Rough', 'Belly Drum'],
+      ['Ice Punch', 'Scary Face'],
+      ['Earthquake', 'Sweet Scent'],
+    ],
   }),
   'potw-902': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
@@ -420,7 +449,10 @@ export const hisuiBuilder = {
       'Water Pulse', 'Head Smash', 'Giga Impact', 'Liquidation', 'Phantom Force', 
       'Mud Shot', 'Surf', 'Waterfall', 'Protect', 'Confuse Ray', 
       'Agility', 'Rain Dance', 'Endeavor', 'Substitute', 'Soak', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Phantom Force', 'Crunch', 'Scary Face']
+    ],
   }),
   'potw-902-male': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
@@ -435,7 +467,10 @@ export const hisuiBuilder = {
       'Water Pulse', 'Head Smash', 'Giga Impact', 'Liquidation', 'Phantom Force', 
       'Mud Shot', 'Surf', 'Waterfall', 'Protect', 'Confuse Ray', 
       'Agility', 'Rain Dance', 'Endeavor', 'Substitute', 'Soak', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Phantom Force', 'Crunch', 'Scary Face']
+    ],
   }),
   'potw-902-female': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
@@ -450,7 +485,10 @@ export const hisuiBuilder = {
       'Water Pulse', 'Head Smash', 'Giga Impact', 'Liquidation', 'Phantom Force', 
       'Mud Shot', 'Surf', 'Waterfall', 'Protect', 'Confuse Ray', 
       'Agility', 'Rain Dance', 'Endeavor', 'Substitute', 'Soak', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Phantom Force', 'Crunch', 'Scary Face']
+    ],
   }),
   'potw-903': ensurePkmnBuilder({
     species: 'Sneasler', type1: 'Fighting', type2: 'Poison', 
