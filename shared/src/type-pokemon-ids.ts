@@ -1808,3 +1808,213 @@ export const Sneasler = 903
 export const Overqwil = 904
 // 905 potw-905
 export const Enamorus = 905
+// 906 potw-906
+export const Sprigatito = 906
+// 907 potw-907
+export const Floragato = 907
+// 908 potw-908
+export const Meowscarada = 908
+// 909 potw-909
+export const Fuecoco = 909
+// 910 potw-910
+export const Crocalor = 910
+// 911 potw-911
+export const Skeledirge = 911
+// 912 potw-912
+export const Quaxly = 912
+// 913 potw-913
+export const Quaxwell = 913
+// 914 potw-914
+export const Quaquaval = 914
+// 915 potw-915
+export const Lechonk = 915
+// 916 potw-916
+export const Oinkologne = 916
+// 917 potw-917
+export const Tarountula = 917
+// 918 potw-918
+export const Spidops = 918
+// 919 potw-919
+export const Nymble = 919
+// 920 potw-920
+export const Lokix = 920
+// 921 potw-921
+export const Pawmi = 921
+// 922 potw-922
+export const Pawmo = 922
+// 923 potw-923
+export const Pawmot = 923
+// 924 potw-924
+export const Tandemaus = 924
+// 925 potw-925
+export const Maushold = 925
+// 926 potw-926
+export const Fidough = 926
+// 927 potw-927
+export const Dachsbun = 927
+// 928 potw-928
+export const Smoliv = 928
+// 929 potw-929
+export const Dolliv = 929
+// 930 potw-930
+export const Arboliva = 930
+// 931 potw-931
+export const Squawkabilly = 931
+// 932 potw-932
+export const Nacli = 932
+// 933 potw-933
+export const Naclstack = 933
+// 934 potw-934
+export const Garganacl = 934
+// 935 potw-935
+export const Charcadet = 935
+// 936 potw-936
+export const Armarouge = 936
+// 937 potw-937
+export const Ceruledge = 937
+// 938 potw-938
+export const Tadbulb = 938
+// 939 potw-939
+export const Bellibolt = 939
+// 940 potw-940
+export const Wattrel = 940
+// 941 potw-941
+export const Kilowattrel = 941
+// 942 potw-942
+export const Maschiff = 942
+// 943 potw-943
+export const Mabosstiff = 943
+// 944 potw-944
+export const Shroodle = 944
+// 945 potw-945
+export const Grafaiai = 945
+// 946 potw-946
+export const Bramblin = 946
+// 947 potw-947
+export const Brambleghast = 947
+// 948 potw-948
+export const Toedscool = 948
+// 949 potw-949
+export const Toedscruel = 949
+// 950 potw-950
+export const Klawf = 950
+// 951 potw-951
+export const Capsakid = 951
+// 952 potw-952
+export const Scovillain = 952
+// 953 potw-953
+export const Rellor = 953
+// 954 potw-954
+export const Rabsca = 954
+// 955 potw-955
+export const Flittle = 955
+// 956 potw-956
+export const Espathra = 956
+// 957 potw-957
+export const Tinkatink = 957
+// 958 potw-958
+export const Tinkatuff = 958
+// 959 potw-959
+export const Tinkaton = 959
+// 960 potw-960
+export const Wiglett = 960
+// 961 potw-961
+export const Wugtrio = 961
+// 962 potw-962
+export const Bombirdier = 962
+// 963 potw-963
+export const Finizen = 963
+// 964 potw-964
+export const Palafin = 964
+// 965 potw-965
+export const Varoom = 965
+// 966 potw-966
+export const Revavroom = 966
+// 967 potw-967
+export const Cyclizar = 967
+// 968 potw-968
+export const Orthworm = 968
+// 969 potw-969
+export const Glimmet = 969
+// 970 potw-970
+export const Glimmora = 970
+// 971 potw-971
+export const Greavard = 971
+// 972 potw-972
+export const Houndstone = 972
+// 973 potw-973
+export const Flamigo = 973
+// 974 potw-974
+export const Cetoddle = 974
+// 975 potw-975
+export const Cetitan = 975
+// 976 potw-976
+export const Veluza = 976
+// 977 potw-977
+export const Dondozo = 977
+// 978 potw-978
+export const Tatsugiri = 978
+// 979 potw-979
+export const Annihilape = 979
+// 980 potw-980
+export const Clodsire = 980
+// 981 potw-981
+export const Farigiraf = 981
+// 982 potw-982
+export const Dudunsparce = 982
+// 983 potw-983
+export const Kingambit = 983
+// 984 potw-984
+export const Great_Tusk = 984
+// 985 potw-985
+export const Scream_Tail = 985
+// 986 potw-986
+export const Brute_Bonnet = 986
+// 987 potw-987
+export const Flutter_Mane = 987
+// 988 potw-988
+export const Slither_Wing = 988
+// 989 potw-989
+export const Sandy_Shocks = 989
+// 990 potw-990
+export const Iron_Treads = 990
+// 991 potw-991
+export const Iron_Bundle = 991
+// 992 potw-992
+export const Iron_Hands = 992
+// 993 potw-993
+export const Iron_Jugulis = 993
+// 994 potw-994
+export const Iron_Moth = 994
+// 995 potw-995
+export const Iron_Thorns = 995
+// 996 potw-996
+export const Frigibax = 996
+// 997 potw-997
+export const Arctibax = 997
+// 998 potw-998
+export const Baxcalibur = 998
+// 999 potw-999
+export const Gimmighoul = 999
+// 1000 potw-1000
+export const Gholdengo = 1000
+// 1001 potw-1001
+export const Wo_Chien = 1001
+// 1002 potw-1002
+export const Chien_Pao = 1002
+// 1003 potw-1003
+export const Ting_Lu = 1003
+// 1004 potw-1004
+export const Chi_Yu = 1004
+// 1005 potw-1005
+export const Roaring_Moon = 1005
+// 1006 potw-1006
+export const Iron_Valiant = 1006
+// 1007 potw-1007
+export const Koraidon = 1007
+// 1008 potw-1008
+export const Miraidon = 1008
+// 1009 potw-1009
+export const Walking_Wake = 1009
+// 1010 potw-1010
+export const Iron_Leaves = 1010
