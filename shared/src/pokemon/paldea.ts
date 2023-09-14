@@ -1062,6 +1062,7 @@ export const paldeaBuilder = {
   'potw-999': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
     shiny: 'FALSE', weight: 3.8, syncableForms: ['chest', 'roaming'], needForm: 'chest',
+    tiers: [/* 'SV Cup', 'SV DLC Cup' */],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.`,
     hp: 45, attack: 30, defense: 70, spAttack: 75, spDefense: 70, speed: 10,
@@ -1071,6 +1072,7 @@ export const paldeaBuilder = {
   'potw-999-chest': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
     shiny: 'FALSE', weight: 3.8,
+    tiers: [/* 'SV Cup', 'SV DLC Cup' */],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.`,
     hp: 45, attack: 30, defense: 70, spAttack: 75, spDefense: 70, speed: 10,
@@ -1079,7 +1081,8 @@ export const paldeaBuilder = {
   }),
   'potw-999-roaming': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
-    shiny: 'FALSE', weight: 3.8, 
+    shiny: 'FALSE', weight: 3.8,
+    tiers: [/* 'SV Cup', 'SV DLC Cup' */],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born from passion that seeped into a coin. It wanders, apparently seeking to return to the treasure chest it once inhabited.`,
     hp: 45, attack: 30, defense: 25, spAttack: 75, spDefense: 45, speed: 80,
@@ -1178,7 +1181,8 @@ export const paldeaBuilder = {
   'potw-1009': ensurePkmnBuilder({
     species: 'Walking Wake', type1: 'Water', type2: 'Dragon',
     shiny: 'SYNCABLE', weight: 280, eggCycles: 40,
-    pokedex: `Supersweet Syrup`,
+    tiers: [/* 'SV DLC Cup' */],
+    pokedex: `An unusual Pokémon of unknown origins.`,
     hp: 99, attack: 83, defense: 91, spAttack: 125, spDefense: 83, speed: 109,
     move: ['Hydro Steam', 'Dragon Pulse'],
     moveTMs: [],
@@ -1186,26 +1190,105 @@ export const paldeaBuilder = {
   'potw-1010': ensurePkmnBuilder({
     species: 'Iron Leaves', type1: 'Grass', type2: 'Psychic',
     shiny: 'SYNCABLE', weight: 125, eggCycles: 40,
-    pokedex: `Supersweet Syrup`,
+    tiers: [/* 'SV DLC Cup' */],
+    pokedex: `An unusual Pokémon of unknown origins.`,
     hp: 90, attack: 130, defense: 88, spAttack: 70, spDefense: 108, speed: 104,
     move: ['Solar Blade', 'Psyblade'],
     moveTMs: [],
   }),
-  'potw-1098': ensurePkmnBuilder({
-    species: 'Poltchageist', type1: 'Grass', type2: 'Ghost',
-    shiny: 'FALSE', weight: 999, eggCycles: 40,
-    pokedex: `Matcha Pokémon`,
-    hp: 1, attack: 1, defense: 1, spAttack: 1, spDefense: 1, speed: 1,
-    move: ['Giga Drain'],
+  'potw-1011': ensurePkmnBuilder({
+    species: 'Dripplin', type1: 'Grass', type2: 'Dragon',
+    shiny: 'SYNCABLE', weight: 4.4, eggCycles: 20, eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'],
+    tiers: [/* 'SV DLC Cup' */],
+    pokedex: `Dipplin is two creatures in one Pokémon. Its evolution was triggered by a special apple grown only in one place.`,
+    hp: 80, attack: 80, defense: 110, spAttack: 95, spDefense: 80, speed: 40,
+    move: ['Grav Apple'],
+    // move: ['Syrup Bomb', 'Dragon Pulse'],
     moveTMs: [],
   }),
-  'potw-1099': ensurePkmnBuilder({
-    species: 'Dripplin', type1: 'Grass', type2: 'Dragon',
-    shiny: 'SYNCABLE', weight: 999, eggCycles: 40,
-    pokedex: `Supersweet Syrup`,
-    hp: 1, attack: 1, defense: 1, spAttack: 1, spDefense: 1, speed: 1,
-    move: ['Grav Apple'],
+  'potw-1012': ensurePkmnBuilder({
+    species: 'Poltchageist', type1: 'Grass', type2: 'Ghost',
+    shiny: 'FALSE', weight: 1.1, eggCycles: 20, eggBase: 'potw-1012', eggGroup: ['Mineral', 'Amorphous'],
+    tiers: [/* 'SV DLC Cup' */],
+    syncableForms: [...Array(99).fill('counterfeit'), 'masterpiece'], needForm: true, evolveTo: ['potw-1013'],
+    pokedex: `Supposedly, the regrets of a tea ceremony master who died before perfecting his craft lingered in some matcha and became a Pokémon.`,
+    hp: 40, attack: 45, defense: 45, spAttack: 74, spDefense: 54, speed: 50,
+    move: ['Mega Drain', 'Hex'],
     moveTMs: [],
+  }),
+  'potw-1013': ensurePkmnBuilder({
+    species: 'Sinistcha', type1: 'Grass', type2: 'Ghost',
+    shiny: 'FALSE', weight: 2.2, eggCycles: 20, eggBase: 'potw-1012', eggGroup: ['Mineral', 'Amorphous'],
+    tiers: [/* 'SV DLC Cup' */],
+    syncableForms: [...Array(99).fill('unremarkable'), 'masterpiece'], needForm: true, evolveTo: ['potw-1013'],
+    pokedex: `It pretends to be tea, trying to fool people into drinking it so it can drain their life-force. Its ruse is generally unsuccessful.`,
+    hp: 71, attack: 60, defense: 106, spAttack: 121, spDefense: 80, speed: 70,
+    // move: ['atcha Gotcha', 'Shadow Ball'],
+    move: ['Leaf Storm', 'Shadow Ball'],
+    moveTMs: [],
+  }),
+  'potw-1014': ensurePkmnBuilder({
+    species: 'Okidogi', type1: 'Poison', type2: 'Fighting',
+    shiny: 'FALSE', weight: 92, eggCycles: 40,
+    tiers: [/* 'SV DLC Cup' */],
+    pokedex: `After all its muscles were stimulated by the toxic chain around its neck, Okidogi transformed and gained a powerful physique.`,
+    hp: 88, attack: 128, defense: 115, spAttack: 58, spDefense: 86, speed: 80,
+    move: ['Poison Jab', 'Force Palm'],
+    moveTMs: [],
+  }),
+  'potw-1015': ensurePkmnBuilder({
+    species: 'Monkidori', type1: 'Poison', type2: 'Psychic',
+    shiny: 'FALSE', weight: 12.2, eggCycles: 40,
+    tiers: [/* 'SV DLC Cup' */],
+    pokedex: `The chain is made from toxins that enhance capabilities. It stimulated Munkidori's brain and caused the Pokémon's psychic powers to bloom.`,
+    hp: 88, attack: 75, defense: 66, spAttack: 130, spDefense: 90, speed: 106,
+    move: ['Sludge Wave', 'Future Sight'],
+    moveTMs: [],
+  }),
+  'potw-1016': ensurePkmnBuilder({
+    species: 'Fezandipiti', type1: 'Poison', type2: 'Fairy',
+    shiny: 'FALSE', weight: 30.1, eggCycles: 40,
+    tiers: [/* 'SV DLC Cup' */],
+    pokedex: `Fezandipiti owes its beautiful looks and lovely voice to the toxic stimulants emanating from the chain wrapped around its body.`,
+    hp: 88, attack: 91, defense: 82, spAttack: 70, spDefense: 125, speed: 99,
+    move: ['Cross Poison', 'Moonblast'],
+    moveTMs: [],
+  }),
+  'potw-1017': ensurePkmnBuilder({
+    species: 'Ogerpon', type1: 'Grass',
+    shiny: 'FALSE', weight: 39.8, eggCycles: 40,
+    tiers: [/* 'SV DLC Cup' */],
+    pokedex: `This Pokémon's type changes based on which mask it's wearing. It confounds its enemies with nimble movements and kicks.`,
+    hp: 80, attack: 120, defense: 84, spAttack: 60, spDefense: 96, speed: 110,
+    // move: ['Ivy Cudgel'],
+    move: ['Vine Whip'],
+    moveTMs: [],
+  }),
+  'potw-901-blood_moon': ensurePkmnBuilder({
+    species: 'Ursaluna', type1: 'Ground', type2: 'Normal', 
+    tiers: ['Traditional' /* 'SV DLC Cup' */], shiny: 'FALSE',
+    weight: 290,
+    eggBase: 'potw-216', eggGroup: ['Field'], eggCycles: 20,
+    pokedex: `It crossed the sea and drifted ashore in a new land. Surviving in this place led it to take on a unique appearance and gain special powers.`,
+    hp: 113, attack: 70, defense: 120, spAttack: 135, spDefense: 65, speed: 52,
+    // move: ['Earth Power', 'Blood Moon'],
+    move: ['Earth Power', 'Double-Edge'],
+    moveTMs: [
+      'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
+      'Double-Edge', 'Dig', 'Earthquake', 'Fury Cutter', 'Swift', 
+      'Rock Tomb', 'Facade', 'Aerial Ace', 'Rock Slide', 'Stone Edge', 
+      'Close Combat', 'Shadow Claw', 'Hyper Voice', 'Bulldoze', 'Play Rough', 
+      'Giga Impact', 'Body Press', 'Payback', 'Protect', 'Metronome', 
+      'Bulk Up', 'Swords Dance', 'Sunny Day', 'Rain Dance', 'Belly Drum', 
+      'Charm', 'Substitute', 'Endure', 'Sweet Scent', 'Taunt', 
+      'Fake Tears', 
+    ],
+    novelMoves: [[],
+      ['Focus Blast', 'Calm Mind'],
+      ['Moonblast', 'Belly Drum'],
+      ['Vacuum Wave', 'Scary Face'],
+      ['Snarl', 'Substitute'],
+    ],
   }),
 }
 
@@ -1214,4 +1297,10 @@ paldeaBuilder['potw-925-family_of_three'].pokedex = `They build huge nests with 
 
 paldeaBuilder['potw-982-three_segment'] = {...paldeaBuilder['potw-982']}
 paldeaBuilder['potw-982-three_segment'].pokedex = `The gentle Dudunsparce will put Pokémon that wander into its nest onto its back and carry them to the entrance.`
+
+paldeaBuilder['potw-1012-masterpiece'] = {...paldeaBuilder['potw-1012']}
+paldeaBuilder['potw-1012-masterpiece'].pokedex = `It sprinkles some of its powdery body onto food and drains the life-force from those who so much as lick it.`
+
+paldeaBuilder['potw-1013-masterpiece'] = {...paldeaBuilder['potw-1013']}
+paldeaBuilder['potw-1013-masterpiece'].pokedex = `It lives inside a superb teacup that was crafted by a potter of great renown. Collectors positively adore this Pokémon.`
 

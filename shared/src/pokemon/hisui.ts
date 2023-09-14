@@ -19,6 +19,9 @@ export const hisuiBuilder = {
       'Captivate', 'Sunny Day', 'Reflect', 'Safeguard', 'Attract', 
       'Substitute', 'Endure', 'Confide', 'Odor Sleuth', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Crunch', 'Howl'],
+    ],
   }),
   'potw-059-hisuian': ensurePkmnBuilder({
     species: 'Arcanine', type1: 'Fire', type2: 'Rock', 
@@ -38,6 +41,9 @@ export const hisuiBuilder = {
       'Agility', 'Captivate', 'Sunny Day', 'Reflect', 'Safeguard', 
       'Attract', 'Substitute', 'Endure', 'Confide', 'Odor Sleuth', 
       'Laser Focus', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Reversal', 'Howl'],
     ],
   }),
   'potw-100-hisuian': ensurePkmnBuilder({
@@ -113,6 +119,9 @@ export const hisuiBuilder = {
       'Hail', 'Rain Dance', 'Haze', 'Attract', 'Substitute', 
       'Endure', 'Confide', 'Taunt', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Aqua Tail', 'Spikes']
+    ],
   }),
   'potw-215-hisuian': ensurePkmnBuilder({
     species: 'Sneasel', type1: 'Fighting', type2: 'Poison', 
@@ -133,6 +142,9 @@ export const hisuiBuilder = {
       'Sunny Day', 'Rain Dance', 'Reflect', 'Quick Attack', 'Embargo', 
       'Fake Out', 'Attract', 'Knock Off', 'Substitute', 'Hone Claws', 
       'Endure', 'Confide', 'Taunt', 'Laser Focus', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Quick Attack', 'Swords Dance'],
     ],
   }),
   'potw-503-hisuian': ensurePkmnBuilder({
@@ -259,6 +271,12 @@ export const hisuiBuilder = {
       'Draco Meteor', 'Sunny Day', 'Rain Dance', 'Attract', 'Substitute', 
       'Endure', 'Confide', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Muddy Water', 'Protect'],
+      ['Poison Tail', 'Shelter'],
+      ['Weather Ball', 'Rain Dance'],
+      ['Sludge Wave', 'Substitute'],
+    ],
   }),
   'potw-706-hisuian': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Steel', type2: 'Dragon', 
@@ -277,6 +295,12 @@ export const hisuiBuilder = {
       'Swagger', 'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 
       'Attract', 'Substitute', 'Endure', 'Confide', 'Laser Focus', 
       'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Muddy Water', 'Protect'],
+      ['Power Whip', 'Shelter'],
+      ['Weather Ball', 'Rain Dance'],
+      ['Sludge Wave', 'Substitute'],
     ],
   }),
   'potw-713-hisuian': ensurePkmnBuilder({
@@ -414,8 +438,9 @@ export const hisuiBuilder = {
   'potw-901': ensurePkmnBuilder({
     species: 'Ursaluna', type1: 'Ground', type2: 'Normal', 
     tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    syncableForms: ['blood_moon'], needForm: false,
     weight: 290,
-    eggBase: 'potw-216', eggGroup: [], eggCycles: -1,
+    eggBase: 'potw-216', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `I believe it was Hisui's swampy terrain that gave Ursaluna its burly physique and newfound capacity to manipulate peat at will.`,
     hp: 130, attack: 140, defense: 105, spAttack: 45, spDefense: 80, speed: 50,
     move: ['Headlong Rush', 'Double-Edge'],
@@ -506,7 +531,10 @@ export const hisuiBuilder = {
       'Screech', 'Sunny Day', 'Rain Dance', 'Quick Attack', 'Switcheroo', 
       'Fake Out', 'Substitute', 'Hone Claws', 'Quick Guard', 'Endure', 
       'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Quick Attack', 'Swords Dance'],
+    ],
   }),
   'potw-904': ensurePkmnBuilder({
     species: 'Overqwil', type1: 'Dark', type2: 'Poison', 
@@ -522,7 +550,10 @@ export const hisuiBuilder = {
       'Surf', 'Waterfall', 'Barb Barrage', 'Dark Pulse', 'Protect', 
       'Self-Destruct', 'Swords Dance', 'Agility', 'Rain Dance', 'Haze', 
       'Acupressure', 'Substitute', 'Endure', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Aqua Tail', 'Toxic Spikes'],
+    ],
   }),
   'potw-905': ensurePkmnBuilder({
     species: 'Enamorus', type1: 'Fairy', type2: 'Flying', 

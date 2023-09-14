@@ -644,8 +644,10 @@ export const galarBuilder = {
       'Snore', 'Dig', 'Rollout', 'Iron Tail', 'Facade', 
       'Hyper Voice', 'Mud Shot', 'Payback', 'Protect', 'Defense Curl', 
       'Amnesia', 'Belly Drum', 'Attract', 'Substitute', 'Endure', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Bullet Seed', 'Stuff Cheeks'],
+    ],
   }),
   'potw-820': ensurePkmnBuilder({
     species: 'Greedent', type1: 'Normal',
@@ -661,7 +663,10 @@ export const galarBuilder = {
       'Mud Shot', 'Payback', 'Superpower', 'Protect', 'Defense Curl', 
       'Swords Dance', 'Amnesia', 'Belly Drum', 'Attract', 'Substitute', 
       'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Bullet Seed', 'Covet'],
+    ],
   }),
   'potw-821': ensurePkmnBuilder({
     species: 'Rookidee', type1: 'Flying',
@@ -678,7 +683,11 @@ export const galarBuilder = {
       'Agility', 'Defog', 'Tailwind', 'Attract', 'Substitute', 
       'Hone Claws', 'Work Up', 'Endure', 'Taunt', 'Roost', 
       'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Trip', 'Hone Claws'],
+      // ['Revenge', 'Scary Face'],
+    ],
   }),
   'potw-822': ensurePkmnBuilder({
     species: 'Corvisquire', type1: 'Flying',
@@ -695,7 +704,11 @@ export const galarBuilder = {
       'Agility', 'Defog', 'Tailwind', 'Attract', 'Substitute', 
       'Hone Claws', 'Work Up', 'Endure', 'Taunt', 'Roost', 
       'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Trip', 'Hone Claws'],
+      // ['Revenge', 'Scary Face'],
+    ],
   }),
   'potw-823': ensurePkmnBuilder({
     species: 'Corviknight', type1: 'Flying', type2: 'Steel', 
@@ -713,6 +726,10 @@ export const galarBuilder = {
       'Defog', 'Reflect', 'Light Screen', 'Tailwind', 'Attract', 
       'Substitute', 'Hone Claws', 'Work Up', 'Endure', 'Taunt', 
       'Roost', 'Fake Tears', 
+    ],
+    novelMoves: [[],
+      ['Power Trip', 'Hone Claws'],
+      // ['Body Press', 'Iron Defense'],
     ],
     gmax: {
       gmaxMove: 'G-Max Wind Rage',
@@ -784,8 +801,10 @@ export const galarBuilder = {
       'Mud Shot', 'Beat Up', 'Protect', 'Nasty Plot', 'Agility', 
       'Screech', 'Quick Attack', 'Attract', 'Knock Off', 'Substitute', 
       'Hone Claws', 'Quick Guard', 'Endure', 'Taunt', 'Fake Tears', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Tail Slap', 'Tail Whip']
+    ],
   }),
   'potw-828': ensurePkmnBuilder({
     species: 'Thievul', type1: 'Dark', 
@@ -801,8 +820,10 @@ export const galarBuilder = {
       'Beat Up', 'Dark Pulse', 'Protect', 'Nasty Plot', 'Agility', 
       'Screech', 'Quick Attack', 'Attract', 'Knock Off', 'Substitute', 
       'Hone Claws', 'Quick Guard', 'Endure', 'Taunt', 'Fake Tears', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Tail Slap', 'Parting Shot'],
+    ],
   }),
   'potw-829': ensurePkmnBuilder({
     species: 'Gossifleur', type1: 'Grass', 
@@ -818,7 +839,10 @@ export const galarBuilder = {
       'Leafage', 'Protect', 'Poison Powder', 'Sunny Day', 'Light Screen', 
       'Charm', 'Attract', 'Substitute', 'Leech Seed', 'Endure', 
       'Grassy Terrain', 'Sweet Scent', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Round', 'Sing'],
+    ],
   }),
   'potw-830': ensurePkmnBuilder({
     species: 'Eldegoss', type1: 'Grass', 
@@ -834,7 +858,10 @@ export const galarBuilder = {
       'Poison Powder', 'Cotton Spore', 'Sunny Day', 'Light Screen', 'Charm', 
       'Attract', 'Substitute', 'Leech Seed', 'Cotton Guard', 'Endure', 
       'Grassy Terrain', 'Sweet Scent', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hyper Voice', 'Cotton Spore'],
+    ],
   }),
   'potw-831': ensurePkmnBuilder({
     species: 'Wooloo', type1: 'Normal', 
@@ -850,7 +877,10 @@ export const galarBuilder = {
       'Protect', 'Swagger', 'Defense Curl', 'Thunder Wave', 'Agility', 
       'Guard Swap', 'Attract', 'Substitute', 'Guard Split', 'Cotton Guard', 
       'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double Kick', 'Cotton Guard'],
+    ],
   }),
   'potw-832': ensurePkmnBuilder({
     species: 'Dubwool', type1: 'Normal', 
@@ -865,8 +895,10 @@ export const galarBuilder = {
       'Body Press', 'Payback', 'Stomp', 'Protect', 'Swagger', 
       'Defense Curl', 'Thunder Wave', 'Swords Dance', 'Agility', 'Guard Swap', 
       'Attract', 'Substitute', 'Guard Split', 'Cotton Guard', 'Endure', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Reversal', 'Cotton Guard'],
+    ],
   }),
   'potw-833': ensurePkmnBuilder({
     species: 'Chewtle', type1: 'Water', 
@@ -881,7 +913,10 @@ export const galarBuilder = {
       'Snore', 'Dive', 'Facade', 'Liquidation', 'Mud Shot', 
       'Payback', 'Surf', 'Whirlpool', 'Protect', 'Rain Dance', 
       'Attract', 'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Jaw Lock', 'Protect'],
+    ],
   }),
   'potw-834': ensurePkmnBuilder({
     species: 'Drednaw', type1: 'Water', type2: 'Rock', 
@@ -899,6 +934,9 @@ export const galarBuilder = {
       'Sand Tomb', 'Surf', 'Whirlpool', 'Waterfall', 'Protect', 
       'Swords Dance', 'Iron Defense', 'Rain Dance', 'Sandstorm', 'Rock Polish', 
       'Attract', 'Substitute', 'Endure', 
+    ],
+    novelMoves: [[],
+      ['Head Smash', 'Jaw Lock', 'Protect'],
     ],
     gmax: {
       gmaxMove: 'G-Max Stonesurge',
@@ -999,7 +1037,7 @@ export const galarBuilder = {
     tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.5,
     eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'], eggCycles: 20,
-    evolveTo: ['potw-841', 'potw-842'],
+    evolveTo: ['potw-841', 'potw-842', 'potw-1011'],
     pokedex: `It spends its entire life inside an apple. It hides from its natural enemies, bird Pokémon, by pretending it's just an apple and nothing more.`,
     hp: 40, attack: 40, defense: 80, spAttack: 40, spDefense: 40, speed: 20,
     move: ['Astonish'],
@@ -1183,6 +1221,9 @@ export const galarBuilder = {
       'Snore', 'Rollout', 'Facade', 'Burn Up', 'Flame Wheel', 
       'Fire Spin', 'Protect', 'Defense Curl', 'Sunny Day', 'Attract', 
       'Knock Off', 'Substitute', 'Coil', 'Endure', 
+    ],
+    novelMoves: [[],
+      ['Slam', 'Smokescreen'],
     ]
   }),
   'potw-851': ensurePkmnBuilder({
@@ -1198,7 +1239,9 @@ export const galarBuilder = {
       'Overheat', 'Facade', 'Giga Impact', 'Burn Up', 'Flame Wheel', 
       'Fire Spin', 'Protect', 'Defense Curl', 'Will-O-Wisp', 'Sunny Day', 
       'Attract', 'Knock Off', 'Substitute', 'Coil', 'Endure', 
-      
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Smokescreen'],
     ],
     gmax: {
       gmaxMove: 'G-Max Centiferno',

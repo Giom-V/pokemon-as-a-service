@@ -9,7 +9,7 @@ import {TPokemon} from '../../../../../shared/src/badge-inflate';
 import {ObjectEntries} from '../../../../../shared/src/object-entries';
 import { LinksService } from 'src/app/links.service';
 import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
-import { CATCH_CHARM_BW, CATCH_CHARM_GSC, CATCH_CHARM_RBY, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, PokedexQuest, POKEDEX_QUESTS, SHINY_CHARM } from '../../../../../shared/src/quests';
+import { CATCH_CHARM_BW, CATCH_CHARM_GSC, CATCH_CHARM_RBY, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, PokedexQuest, POKEDEX_QUESTS, SHINY_CHARM, CAMPINGGEAR } from '../../../../../shared/src/quests';
 import { ITEMS, BerryId, ItemId } from '../../../../../shared/src/items-list';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { CATCH_CHARM_DPPT, CATCH_CHARM_RSE, CATCH_CHARM_XY } from '../../../../../shared/src/legendary-quests';
@@ -94,7 +94,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
   }
   loaded: boolean = false
   firebaseListener: any
-  maxRegions = 9 // Galar + Unknown
+  maxRegions = 10 // Galar + Hisui + Unknown
   dialog = {
     title: '',
     sprite: '',
@@ -137,7 +137,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
         this.userItems = user.items as unknown as Record<ItemId, number>
         this.gate.movedex = user.hiddenItemsFound.includes(CATCH_CHARM_BW)
         this.gate.berrydex = user.berryGrown > 200
-        this.gate.currydex = user.ldap === 'fleker' // FIXME
+        this.gate.currydex = user.hiddenItemsFound.includes(CAMPINGGEAR)
       }
     })
   }
