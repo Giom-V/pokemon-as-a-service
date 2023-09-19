@@ -9,11 +9,12 @@ export const MAIL_BADGES = {
   'potw-263': 'Zigzagoon',
   'potw-264': 'Linoone',
   'potw-265': 'Wurmple',
+  'potw-266': 'Silcoon',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Icicle Spear',
-  tr: 'tr-Tickle',
+  tm: 'tm-Leafage',
+  tr: 'tr-Haze',
 }
 
 export const adminIds = [

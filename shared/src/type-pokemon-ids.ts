@@ -2018,3 +2018,17 @@ export const Miraidon = 1008
 export const Walking_Wake = 1009
 // 1010 potw-1010
 export const Iron_Leaves = 1010
+// 1011 potw-1011
+// undefined
+// 1012 potw-1012
+// undefined
+// 1013 potw-1013
+// undefined
+// 1014 potw-1014
+// undefined
+// 1015 potw-1015
+// undefined
+// 1016 potw-1016
+// undefined
+// 1017 potw-1017
+// undefined
