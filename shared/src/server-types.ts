@@ -142,6 +142,8 @@ export namespace Users {
       alola: number
       lost: number
       galar: number
+      hisui: number
+      paldea: number
     }
     /**
      * @deprecated

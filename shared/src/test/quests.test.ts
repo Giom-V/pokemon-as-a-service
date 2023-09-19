@@ -48,7 +48,7 @@ test('requirePokemon', t => {
     userJoinedDate: -1,
     totalTrades: 5+10,
     pokedex: {
-      kanto: 1, johto: 1, hoenn: 1, sinnoh: 1, unova: 1, kalos: 1, alola: 1,
+      kanto: 1, johto: 1, hoenn: 1, sinnoh: 1, unova: 1, kalos: 1, alola: 1, galar: 1, hisui: 1, paldea: 1,
     },
     eggsLaid: 0,
     moveTutors: 0,

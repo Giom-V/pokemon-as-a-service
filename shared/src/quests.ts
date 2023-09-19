@@ -1323,13 +1323,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 7 && // August (7)
-    legendaryDate.getUTCDate() <= 17 // August 17th
+  return legendaryDate.getUTCMonth() === 8 && // September (8)
+    legendaryDate.getUTCDate() <= 21 // September 21st
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyMeltan1',
   badge: 'potw-808-shiny',
   boss: Potw(P.Meltan, {shiny: true, var: 1}),
@@ -1414,6 +1414,28 @@ export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
     description: 'Professor Kukui wants you to find all the Pokémon in Alola',
     count: regions[7].total,
     sprite: 'potw-dex-alola',
+  }],
+}, {
+  badge: 'potw-dex-galar',
+  title: `Magnolia's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.galar
+  },
+  hints: [{
+    description: 'Professor Magnolia wants you to find all the Pokémon in Galar',
+    count: regions[9].total, // + Unknown
+    sprite: 'potw-dex-galar',
+  }],
+}, {
+  badge: 'potw-dex-hisui',
+  title: `Laverton's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.hisui
+  },
+  hints: [{
+    description: 'Professor Laverton wants you to find all the Pokémon in Hisui',
+    count: regions[10].total, // + Unknown
+    sprite: 'potw-dex-hisui',
   }],
 }, {
   badge: 'potw-shiny-kanto',

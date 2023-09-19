@@ -175,6 +175,9 @@ export interface Requirements {
     unova: number
     kalos: number
     alola: number
+    galar: number
+    hisui: number
+    paldea: number
   }
   eggsLaid: number
   moveTutors: number
@@ -187,8 +190,12 @@ export interface Requirements {
 }
 
 export interface Task {
+  /** Function to run to evaluate if the task is complete */
   completed: (r: Requirements) => boolean | Promise<boolean>
+  /** Message presented to the user */
   msg: string
+  /** Machine-focused explanation of how to complete task */
+  spoiler?: string
 }
 
 export interface LegendaryQuest {
@@ -976,16 +983,20 @@ export const Mewtwo: LegendaryQuest = {
     msg: ONE_WEEK_ERR
   }, {
     completed: simpleRequirePotw(P.Onix),
-    msg: 'Have you battled the Gym Leader Brock? He has a powerful Onix.'
+    msg: 'Have you battled the Gym Leader Brock? He has a powerful Onix.',
+    spoiler: 'Catch an Onix',
   }, {
     completed: simpleRequirePotw(P.Starmie),
-    msg: 'Have you battled the Gym Leader Misty? She has a strong Starmie.'
+    msg: 'Have you battled the Gym Leader Misty? She has a strong Starmie.',
+    spoiler: 'Catch a Starmie',
   }, {
     completed: simpleRequirePotw(P.Raichu),
-    msg: 'Have you battled the Gym Leader Lt. Surge? He has a capable Raichu.'
+    msg: 'Have you battled the Gym Leader Lt. Surge? He has a capable Raichu.',
+    spoiler: 'Catch a Raichu',
   }, {
     completed: simpleRequirePotw(P.Vileplume),
-    msg: 'Have you battled the Gym Leader Erika? She has an intimidating Vileplume.'
+    msg: 'Have you battled the Gym Leader Erika? She has an intimidating Vileplume.',
+    spoiler: 'Catch a Vileplume'
   }]
 }
 
@@ -1009,31 +1020,40 @@ export const Mew: LegendaryQuest = {
 export const captureGyarados: LegendaryQuest = {
   hints: [{
     completed: countFor(b => b.personality.shiny),
-    msg: 'Have you seen a Pokémon with unusual colors?'
+    msg: 'Have you seen a Pokémon with unusual colors?',
+    spoiler: 'Catch a shiny Pokemon'
   }, {
     completed: simpleRequirePotw(P.Pidgeotto),
-    msg: `Falkner of Violet City has an impressive Pidgeotto.`
+    msg: `Falkner of Violet City has an impressive Pidgeotto.`,
+    spoiler: 'Catch a Pidgeotto'
   }, {
     completed: simpleRequirePotw(P.Scyther),
-    msg: `Bugsy of Azalea Town has a formidable Scyther.`
+    msg: `Bugsy of Azalea Town has a formidable Scyther.`,
+    spoiler: 'Catch a Scyther',
   }, {
     completed: simpleRequirePotw(P.Miltank),
-    msg: `Whitney of Goldenrod City has a scary Miltank.`
+    msg: `Whitney of Goldenrod City has a scary Miltank.`,
+    spoiler: 'Catch a Miltank'
   }, {
     completed: simpleRequirePotw(P.Gengar),
-    msg: `Morty of Ecruteak City has a spooky Gengar.`
+    msg: `Morty of Ecruteak City has a spooky Gengar.`,
+    spoiler: 'Catch a Gengar',
   }, {
     completed: simpleRequirePotw(P.Poliwrath),
     msg: `Chuck of Cianwood City has a strong Poliwrath.`,
+    spoiler: 'Catch a Poliwrath',
   }, {
     completed: simpleRequirePotw(P.Steelix),
-    msg: `Jasmine of Olivine City has a polished Steelix.`
+    msg: `Jasmine of Olivine City has a polished Steelix.`,
+    spoiler: 'Catch a Steelix',
   }, {
     completed: simpleRequirePotw(P.Piloswine),
-    msg: `Pryce of Mahogany Town has a cold-hearted Piloswine.`
+    msg: `Pryce of Mahogany Town has a cold-hearted Piloswine.`,
+    spoiler: 'Catch a Piloswine',
   }, {
     completed: simpleRequirePotw(P.Kingdra),
-    msg: `Clair of Blackthorn City has an intimidating Kingdra.`
+    msg: `Clair of Blackthorn City has an intimidating Kingdra.`,
+    spoiler: 'Catch a Kingdra',
   }]
 }
 
@@ -2262,6 +2282,7 @@ export const Yveltal: LegendaryQuest = {
     msg: 'Have you seen this Pokémon? It has a powerful throw with its red hands!'
   }, {
     completed: simpleRequirePotw(P.Aromatisse),
+    // what pokemon has a pleasant aroma and beak-like face?
     msg: 'Have you seen this Pokémon? It has a pleasant aroma and a beak-like face!'
   }, {
     completed: simpleRequirePotw(P.Dragalge),
