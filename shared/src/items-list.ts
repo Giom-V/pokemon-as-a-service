@@ -3341,6 +3341,11 @@ const ITEMS_KEY = {
     description: 'A carrot that grows well in the dark. A certain Pokémon was known to enjoy them.',
     buy: 0, sell: 0,
   }),
+  voyagecharm: assert<Item>({
+    label: 'Voyage Charm', category: 'key',
+    description: 'A hidden treasure uncovered in the depths of a voyage. It marks your expertise and serves as an indication you can handle more.',
+    buy: 0, sell: 0,
+  }),
   teraorb: assert<Item>({
     label: 'Tera Orb', category: 'key',
     description: 'An orb that contains power from an unknown source. When paired with a Tera Crystal, your Pokémon will terastalize.',
@@ -3820,9 +3825,9 @@ const ITEMS_INGREDIENTS = {
   svikiwi: PaldeaIngredient({ label: 'Kiwi', description: 'Pieces of kiwi can give a sandwich a tart and sweet flavor.' }),
   svipineapple: PaldeaIngredient({ label: 'Pineapple', description: 'A tart citrus fruit which comes from a tropical region.' }),
   svijalapeno: PaldeaIngredient({ label: 'Jalapeno', description: 'A pepper with an intense amount of spiciness.' }),
-  svihorseradish: PaldeaCondiment({ label: 'Horseradish', description: "A condiment with an intense spicy flavor. It isn't for everyone." }),
-  svicurrypowder: PaldeaCondiment({ label: 'Curry Powder', description: 'A powder made from dried herbs which gives it a potent spiciness. Be careful.' }),
-  sviwasabi: PaldeaCondiment({ label: 'Wasabi', description: 'A condiment that is as spicy as horseradish but has superior flavor.' }),
+  svchorseradish: PaldeaCondiment({ label: 'Horseradish', description: "A condiment with an intense spicy flavor. It isn't for everyone." }),
+  svccurrypowder: PaldeaCondiment({ label: 'Curry Powder', description: 'A powder made from dried herbs which gives it a potent spiciness. Be careful.' }),
+  svcwasabi: PaldeaCondiment({ label: 'Wasabi', description: 'A condiment that is as spicy as horseradish but has superior flavor.' }),
   sviwatercress: PaldeaIngredient({ label: 'Watercress', description: "A highly bitter herb that only needs a few sprigs to give sandwiches a distinct flavor. It isn't for everyone." }),
   svibasil: PaldeaIngredient({ label: 'Basil', description: 'A bitter herb that only needs a few sprigs to give sandwiches a distinct flavor. It pairs well with tomatoes.' }),
 }
@@ -5095,7 +5100,7 @@ export const BAZAAR = {
   ginkgo: assert<Bazaar>({
     name: "Ginter Trades", icon: 'brush',
     isOpen: (_, __, r) => {
-      if (!r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
+      if (r.hiddenItemsFound.includes(CATCH_CHARM_SWSH)) {
         return BAZAAR_OPEN
       }
       return BAZAAR_CLOSED
