@@ -1090,6 +1090,11 @@ export function execute(
       // NOTE: Will hardcoding to index 0 backfire at some point?
       log.push!(pkmn.heldItem.onBattleStart?.(pkmn, opponents[0], false))
     }
+    if (pkmn.conditions) {
+      pkmn.conditions.forEach(condition => {
+        log.push(condition.onBattleStart?.(pkmn))
+      })
+    }
   }
   for (const pkmn of opponents) {
     if (pkmn.ability) {
@@ -1099,6 +1104,11 @@ export function execute(
     }
     if (pkmn.heldItem) {
       log.push!(pkmn.heldItem.onBattleStart?.(pkmn, players[0], false))
+    }
+    if (pkmn.conditions) {
+      pkmn.conditions.forEach(condition => {
+        log.push(condition.onBattleStart?.(pkmn))
+      })
     }
   }
 

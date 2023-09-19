@@ -2111,6 +2111,31 @@ export const Inventory: Inventory = {
   shedshell: {}, // See TrappedInBattle
   smokeball: {}, // See TrappedInBattle
   pokedoll: {}, // See TrappedInBattle
+  teranormal: {},
+  terafire: {},
+  teraelectric: {},
+  terawater: {},
+  teragrass: {},
+  terabug: {},
+  teraflying: {},
+  terafighting: {},
+  terapoison: {},
+  teraground: {},
+  terarock: {},
+  teradragon: {},
+  teraghost: {},
+  terapsychic: {},
+  teradark: {},
+  terasteel: {},
+  terafairy: {},
+  teraice: {},
+  boosterenergy: {},
+  abilityshield: {},
+  clearamulet: {},
+  mirrorherb: {},
+  loadeddice: {},
+  punchingglove: {},
+  covertcloak: {},
 }
 
 // Add in all TM/TRs

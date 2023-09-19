@@ -265,6 +265,8 @@ export interface Status {
    * Logic to run when the status effect is removed.
    */
   onDeactivation?: (battler: Pokemon) => Log
+  /** Logic to run at the start of a battle. */
+  onBattleStart?: (battler: Pokemon) => Log
   /**
    * Logic to run at the start of each turn.
    */
