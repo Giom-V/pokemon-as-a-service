@@ -59,7 +59,7 @@
       </p>
       <mat-progress-spinner color="primary" [diameter]="20" mode="determinate" [value]="subquest.pct" title="You are getting closer to the next level">
       </mat-progress-spinner>
-      <a *ngIf="classList.includes('unfound') && subquest.completed" href="/dowsing?{{quest.docId}}">
+      <a *ngIf="classList.includes('unfound') && subquest.completed" [routerLink]="['/dowsing']" [queryParams]="routerQuery">
         <button mat-button>
           <mat-icon>redeem</mat-icon>
           You have completed every task!

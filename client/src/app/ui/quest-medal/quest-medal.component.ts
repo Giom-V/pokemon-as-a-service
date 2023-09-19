@@ -172,4 +172,8 @@ export class QuestMedalComponent implements OnInit, OnDestroy {
       }
     }
   }
+
+  get routerQuery() {
+    return { [this.quest.docId]: '' }
+  }
 }
