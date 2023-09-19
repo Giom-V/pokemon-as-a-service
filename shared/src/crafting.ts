@@ -115,7 +115,8 @@ function craftCurryRare(input: Partial<Record<ItemId, number>>, output: ItemId, 
             'Fast': 'speed',
             'Wary': 'spDefense',
             'Magical': 'spAttack',
-            'Strong': 'attack'
+            'Strong': 'attack',
+            'Gigantamax': 'hp',
           }
           const stat = kindStat[kind]
           let c = 0
@@ -851,7 +852,7 @@ export const Recipes = {
   c_drycoconut: craftCurryRare({coconutmilk: 1, wiki: 5}, 'currydrycoconut', 'Wary', 'Dry Coconut Curry'),
   c_sweetinstantnoodle: craftCurryRare({instantnoodles: 1, mago: 5}, 'currysweetinstantnoodle', 'Magical', 'Sweet Instant Noodles'),
   c_bitterburgersteak: craftCurryRare({precookedburger: 1, aguav: 5}, 'currybitterburgersteak', 'Strong', 'Bitter Burger-Steak'),
-  c_gigantamax: craftCurryRare({gigantamix: 1, cheri: 1, chesto: 1, pecha: 1, rawst: 1, aspear: 1}, 'currygigantamax', 'Dragon', 'Gigantamax Curry'),
+  c_gigantamax: craftCurryRare({gigantamix: 1, cheri: 1, chesto: 1, pecha: 1, rawst: 1, aspear: 1}, 'currygigantamax', 'Gigantamax', 'Gigantamax Curry'),
   poffinspicy: craftPoffin({cheri: 3, spelon: 1}, 'poffinspicy'),
   poffindry: craftPoffin({chesto: 3, micle: 1}, 'poffindry'),
   poffinsweet: craftPoffin({pecha: 3, cutsap: 1}, 'poffinsweet'),

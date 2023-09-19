@@ -2853,8 +2853,48 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ]
       }
     },
-    // TBD
-    currygigantamax: {},
+    // https://www.serebii.net/swordshield/gigantamax.shtml
+    currygigantamax: {
+      pokeball: {
+        [CATCH_CHARM_RBY]: [
+          P.Bulbasaur, P.Charmander, P.Squirtle, P.Caterpie, P.Meowth,
+          P.Machop, P.Gastly, P.Eevee,
+        ],
+        [CATCH_CHARM_GSC]: [
+          P.Pichu,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Grookey, P.Scorbunny, P.Sobble, P.Rookidee, P.Blipbug, P.Chewtle,
+          P.Applin, P.Toxel, P.Hattenna, P.Impidimp, P.Rolycoly,
+        ]
+      },
+      greatball: {
+        [CATCH_CHARM_RBY]: [
+          P.Ivysaur, P.Charmeleon, P.Wartortle, P.Metapod, P.Machoke,
+          P.Haunter, P.Pikachu, P.Krabby,
+        ],
+        [CATCH_CHARM_DPPT]: [ P.Munchlax ],
+        [CATCH_CHARM_BW]: [ P.Trubbish ],
+        [CATCH_CHARM_SWSH]: [
+          P.Thwackey, P.Raboot, P.Drizzile, P.Corvisquire, P.Dottler,
+          P.Hattrem, P.Mogrem, P.Carkol, P.Sizzlipede, P.Milcery, P.Cufant,
+        ]
+      },
+      ultraball: {
+        [CATCH_CHARM_RBY]: [
+          P.Venusar, P.Charizard, P.Blastoise, P.Butterfree, P.Machamp,
+          P.Gengar, P.Kingler, P.Lapras, P.Snorlax,
+        ],
+        [CATCH_CHARM_BW]: [
+          P.Garbodor,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Rillaboom, P.Cinderace, P.Inteleon, P.Corviknight, P.Orbeetle,
+          P.Drednaw, P.Coalossal, P.Sandaconda, P.Toxtricity, P.Centiskorch,
+          P.Hatterene, P.Grimmsnarl, P.Copperajah, P.Duraludon,
+        ]
+      },
+    },
     redpokeblock: {
       pokeball: {
         [CATCH_CHARM_RBY]: [
