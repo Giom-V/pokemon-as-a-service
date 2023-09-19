@@ -23,7 +23,7 @@ import { matchup, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-c
 import * as PI from '../../shared/src/type-pokemon-ids'
 
 
-// const db = salamander(admin.firestore())
+// const db = salamander(admin.firestore())hj
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
@@ -36,6 +36,74 @@ interface BattleStadiumDoc {
   docId?: string
   heldItems: ItemId[]
   tier: string
+}
+
+const handleInBattleEvolution = async (t: admin.firestore.Transaction, user: Users.Doc, userTransRef: admin.firestore.DocumentSnapshot<admin.firestore.DocumentData>, match: ExecuteLog) => {
+  // Handle in-battle evolutions
+  // G-Farfetch'd -> Sirfetch'd
+  console.warn('- process evos')
+  const gFarfetchdEvo = match.players.filter(p => {
+    const {badge, criticalHits} = p
+    if (badge.id !== PI.Farfetchd || badge.personality.form !== 'galarian') {
+      return false
+    }
+    if (criticalHits < 3) return false
+    return true
+  })
+  for (const gFarfetchd of gFarfetchdEvo) {
+    const {badge} = gFarfetchd
+    removePokemon(user, badge)
+    badge.id = PI.Sirfetchd
+    badge.personality.form = undefined
+    addPokemon(user, badge)
+    await t.update(userTransRef.ref, { pokemon: user.pokemon })
+    match.add("What's this? Your Farfetch'd is evolving!")
+    match.add("Wow! Your Farfetch'd evolved into Sirfetch'd!")
+  }
+
+  // G-Yamask -> Runegrigus
+  const gYamaskEvo = match.players.filter(p => {
+    const {badge} = p
+    if (badge.id !== PI.Yamask || badge.personality.form !== 'galarian') {
+      return false
+    }
+    if (p.currentHp + 49 > p.totalHp) return false
+    return true
+  })
+  for (const gYamask of gYamaskEvo) {
+    const {badge} = gYamask
+    removePokemon(user, badge)
+    badge.id = PI.Runerigus
+    badge.personality.form = undefined
+    addPokemon(user, badge)
+    await t.update(userTransRef.ref, { pokemon: user.pokemon })
+    match.add("What's this? Your Yamask is evolving!")
+    match.add("Wow! Your Yamask evolved into Runegrigus!")
+  }
+
+  // H-Basculin -> Basculegion
+  const hBasculinEvo = match.players.filter(p => {
+    const {badge} = p
+    if (badge.id !== PI.Basculin || badge.personality.form !== 'white_stripe') {
+      return false
+    }
+    // Take (294/2) damage
+    if (p.currentHp + 147 > p.totalHp) return false
+    return true
+  })
+  for (const hBasculin of hBasculinEvo) {
+    const {badge} = hBasculin
+    removePokemon(user, badge)
+    badge.id = PI.Basculegion
+    // but keep its gender
+    badge.personality.form = undefined
+    addPokemon(user, badge)
+    await t.update(userTransRef.ref, { pokemon: user.pokemon })
+    match.add("What's this? Your Basculin is evolving!")
+    match.add("Wow! Your Basculin evolved into Basculegion!")
+  }
+  console.warn('+ process evos')
+  return 'ok'
 }
 
 const battleStadiumOptions = {
@@ -304,70 +372,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     const userTransRef = await transaction.get(userRef)
     const user = userTransRef.data() as Users.Doc
 
-    // Handle in-battle evolutions
-    // G-Farfetch'd -> Sirfetch'd
-    console.warn('- process evos')
-    const gFarfetchdEvo = match.players.filter(p => {
-      const {badge, criticalHits} = p
-      if (badge.id !== PI.Farfetchd || badge.personality.form !== 'galarian') {
-        return false
-      }
-      if (criticalHits < 3) return false
-      return true
-    })
-    for (const gFarfetchd of gFarfetchdEvo) {
-      const {badge} = gFarfetchd
-      removePokemon(user, badge)
-      badge.id = PI.Sirfetchd
-      badge.personality.form = undefined
-      addPokemon(user, badge)
-      await transaction.update(userTransRef.ref, { pokemon: user.pokemon })
-      match.add("What's this? Your Farfetch'd is evolving!")
-      match.add("Wow! Your Farfetch'd evolved into Sirfetch'd!")
-    }
-
-    // G-Yamask -> Runegrigus
-    const gYamaskEvo = match.players.filter(p => {
-      const {badge} = p
-      if (badge.id !== PI.Yamask || badge.personality.form !== 'galarian') {
-        return false
-      }
-      if (p.currentHp + 49 > p.totalHp) return false
-      return true
-    })
-    for (const gYamask of gYamaskEvo) {
-      const {badge} = gYamask
-      removePokemon(user, badge)
-      badge.id = PI.Runerigus
-      badge.personality.form = undefined
-      addPokemon(user, badge)
-      await transaction.update(userTransRef.ref, { pokemon: user.pokemon })
-      match.add("What's this? Your Yamask is evolving!")
-      match.add("Wow! Your Yamask evolved into Runegrigus!")
-    }
-
-    // H-Basculin -> Basculegion
-    const hBasculinEvo = match.players.filter(p => {
-      const {badge} = p
-      if (badge.id !== PI.Basculin || badge.personality.form !== 'white_stripe') {
-        return false
-      }
-      // Take (294/2) damage
-      if (p.currentHp + 147 > p.totalHp) return false
-      return true
-    })
-    for (const hBasculin of hBasculinEvo) {
-      const {badge} = hBasculin
-      removePokemon(user, badge)
-      badge.id = PI.Basculegion
-      // but keep its gender
-      badge.personality.form = undefined
-      addPokemon(user, badge)
-      await transaction.update(userTransRef.ref, { pokemon: user.pokemon })
-      match.add("What's this? Your Basculin is evolving!")
-      match.add("Wow! Your Basculin evolved into Basculegion!")
-    }
-    console.warn('+ process evos')
+    await handleInBattleEvolution(transaction, user, userTransRef, match)
 
     console.warn('- add prize')
     if (typeof prize === 'string') {
