@@ -13,10 +13,11 @@ import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
-import { F, notificationTypes, settingKeys } from '../../shared/src/server-types';
+import { F } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge } from '../../shared/src/badge3';
 import { PokemonId } from '../../shared/src/pokemon/types';
+import { obtainUsernameFromEmail, verifyUserEmail } from './google-tasks'
 
 const db = salamander(admin.firestore())
 const auth = admin.auth()
@@ -25,7 +26,7 @@ require("firebase-functions/lib/logger/compat") // Log compat
 export const create_user_auto = functions.auth.user().onCreate(async (user) => {
   const userId = user.uid
   const email = user.email
-  if (!email || !email.includes('@google.com')) {
+  if (!verifyUserEmail(email)) {
     console.error(`User ${userId} is trying to create an account with ${email}.`)
     // Bye
     await admin.auth().deleteUser(userId)
@@ -56,7 +57,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
       masterball: 0,
       stardust: 3,
     },
-    ldap: email.substring(0, email.indexOf('@google.com')),
+    ldap: obtainUsernameFromEmail(email),
     currentBadges: [],
     lastPokeball: Date.now(),
     hiddenItemsFound: [],
@@ -727,7 +728,7 @@ export const user_sync_ldap = functions.https.onCall(async (data: Record<string,
   if (!email) {
     throw new functions.https.HttpsError('not-found', `Syncing user account has no email`)
   }
-  const ldap = email!.substring(0, email!.indexOf('@google.com'))
+  const ldap = obtainUsernameFromEmail(email)
   if (ldap !== user.ldap) {
     console.log('Sync LDAP')
     await userRef.update<Users.Doc>({

@@ -22,6 +22,7 @@ import { potentialPrizes, allTypePrizes } from '../../../../../shared/src/raid-p
 import getQuestArgs from 'src/app/to-requirements';
 import randomItem from '../../../../../shared/src/random-item';
 import { Event, NavigationEnd, Router } from '@angular/router';
+import * as Config from '../../../../../shared/src/google-config';
 
 interface Raid {
   state: number
@@ -139,6 +140,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   resultClass = 'secret'
   prizes?: ItemId[]
   ITEMS = ITEMS
+  Config = Config
 
   RB = RB
   bossList = (arr) => {

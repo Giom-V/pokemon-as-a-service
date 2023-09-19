@@ -449,3 +449,41 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
   })
   return 'Synced Unown\n' + output
 })
+
+export const verifyUserEmail = (email?: string) => {
+  return email && email.includes('@google.com')
+}
+
+export const obtainUsernameFromEmail = (email?: string) => {
+  if (!email) throw new Error('Cannot parse undefined email')
+  return email.substring(0, email.indexOf('@google.com'))
+}
+
+export const aboutInfo = {
+  bugs: {
+    url: 'https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511',
+    label: 'Buganizer component'
+  },
+  contact: {
+    email: 'felker+pokemonoftheweek@google.com',
+    label: 'Googler Nick',
+    chatmisc: 'https://mail.google.com/chat/u/0/#chat/space/AAAAY8kfga8',
+    chatraid: 'https://mail.google.com/chat/u/0/#chat/space/AAAA9pHq-00',
+  },
+  guide: {
+    url: 'https://sites.google.com/corp/google.com/pokemon-lets-google/'
+  },
+  mailing: {
+    url: 'http://g/pokemon-of-the-week'
+  },
+  templates: {
+    location: 'https://b.corp.google.com/issues/new?component=554511&template=1397489',
+    variants: 'https://b.corp.google.com/issues/new?component=554511&template=1505676',
+    moves: 'https://b.corp.google.com/issues/new?component=554511&template=1505883',
+    achievements: 'https://b.corp.google.com/issues/new?component=554511&template=1505547',
+    events: 'https://b.corp.google.com/issues/new?component=554511&template=1663185',
+  },
+  quests: {
+    Chonkorita: 'http://go/chonkorita',
+  }
+}

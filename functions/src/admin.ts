@@ -10,6 +10,7 @@ import { optionallyRecycle } from './recycler';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { sendNotification } from './notifications';
 import { isBerryHarvestable, parsePlot } from '../../shared/src/farming';
+import { aboutInfo } from './google-tasks'
 
 const db = salamander(admin.firestore())
 
@@ -233,34 +234,7 @@ export const about_info = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('not-found', '')
   }
 
-  return {
-    bugs: {
-      url: 'https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511',
-      label: 'Buganizer component'
-    },
-    contact: {
-      email: 'felker+pokemonoftheweek@google.com',
-      label: 'Googler Nick',
-      chatmisc: 'https://mail.google.com/chat/u/0/#chat/space/AAAAY8kfga8',
-      chatraid: 'https://mail.google.com/chat/u/0/#chat/space/AAAA9pHq-00',
-    },
-    guide: {
-      url: 'https://sites.google.com/corp/google.com/pokemon-lets-google/'
-    },
-    mailing: {
-      url: 'http://g/pokemon-of-the-week'
-    },
-    templates: {
-      location: 'https://b.corp.google.com/issues/new?component=554511&template=1397489',
-      variants: 'https://b.corp.google.com/issues/new?component=554511&template=1505676',
-      moves: 'https://b.corp.google.com/issues/new?component=554511&template=1505883',
-      achievements: 'https://b.corp.google.com/issues/new?component=554511&template=1505547',
-      events: 'https://b.corp.google.com/issues/new?component=554511&template=1663185',
-    },
-    quests: {
-      Chonkorita: 'http://go/chonkorita',
-    }
-  }
+  return aboutInfo
 })
 
 type IterativeCallback = (user: Users.Doc, ref: SalamanderRef) => void
