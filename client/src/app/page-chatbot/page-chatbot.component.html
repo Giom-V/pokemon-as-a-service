@@ -1,8 +1,20 @@
 <mat-card *ngIf="chatEnabled">
-  <h1 class="centered">
-    <img src="/images/sprites/quests/oak.png" />
-    Professor Oak
-  </h1>
+  <mat-tab-group (selectedTabChange)="updatePrompt($event)">
+    <mat-tab label="Oak">
+      <h1 class="centered">
+        <img src="/images/sprites/quests/oak.png" />
+        Professor Oak
+      </h1>
+      <em>An expert on Kanto</em>
+    </mat-tab>
+    <mat-tab label="Magnolia" *ngIf="engagement.isNextUi">
+      <h1 class="centered">
+        <img src="/images/sprites/quests/magnolia8.png" />
+        Professor Magnolia
+      </h1>
+      <em>An expert on quests</em>
+    </mat-tab>
+  </mat-tab-group>
   <small>
     This is an experimental chatbot using PaLM. Responses may not be canonical or trustworthy. Chats get cleared when this page refreshes.
   </small>
