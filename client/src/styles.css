@@ -108,14 +108,6 @@ body.dark button[mat-icon-button][disabled] .mat-mdc-paginator-icon {
   opacity: 0.5;
 }
 
-/** Only for SVG icons **/
-.leaflet-marker-icon.icon {
-  background-color: var(--hexagon-bg-color);
-  border: solid 1px var(--hexagon-text-color);
-  border-radius: 30px;
-  padding: 7px !important;
-}
-
 mat-paginator {
   background-color: var(--card-background-color) !important;
   color: var(--app-text-color) !important;
@@ -576,6 +568,18 @@ img.icon {
   width: 28px;
   height: 28px;
   filter: brightness(0); /* Make it black */
+}
+
+img.icon.leaflet-marker-icon {
+  filter: initial;
+}
+
+/** Only for SVG icons **/
+.leaflet-marker-icon.icon {
+  background-color: var(--hexagon-bg-color);
+  border: solid 1px var(--hexagon-text-color);
+  border-radius: 30px;
+  padding: 7px !important;
 }
 
 img.right {

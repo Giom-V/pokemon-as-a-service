@@ -13,13 +13,16 @@
 }
 
 .digit.final {
-  border: solid 2px #00000000; /* Transparent */
-  background-color: var(--type-fire);
+  border: solid 2px var(--type-fire);
+  /* Get darker background for contrast like `typebg` */
+  background: linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+    linear-gradient(var(--type-fire), var(--type-fire)) no-repeat;
   color: white;
 }
 
 .digit.final-match {
-  border: solid 2px #00000000; /* Transparent */
-  background-color: var(--type-grass);
+  border: solid 2px var(--type-grass); /* Transparent */
+  background: linear-gradient(var(--white-high-opacity), var(--white-high-opacity)) no-repeat,
+    linear-gradient(var(--type-grass), var(--type-grass)) no-repeat;
   color: white;
 }
