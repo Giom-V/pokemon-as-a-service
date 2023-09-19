@@ -1,17 +1,22 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { AttackParams, ExecuteLog, SpeedAlignedAction, attack, buildMatchup, byPriority, endOfGame } from '../../../../../shared/src/battle/battle-controller';
-import { Badge } from '../../../../../shared/src/badge3';
+import { Badge, Nature } from '../../../../../shared/src/badge3';
 import { Log, Pokemon, logDamage, Field } from '../../../../../shared/src/battle/types';
 import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players.component';
 import randomItem from '../../../../../shared/src/random-item';
 import { getCondition } from '../../../../../shared/src/battle/conditions';
 import { Weathers } from '../../../../../shared/src/battle/weather';
 import { Movepool } from '../../../../../shared/src/battle/movepool';
+import {pokemonForms} from '../../../../../shared/src/pokemon/types'
+import { ItemId } from '../../../../../shared/src/items-list';
+import { ConditionMap } from '../../../../../shared/src/battle/status';
 
 const STATE_SETUP = 1
 const STATE_MATCH = 2
 const STATE_OVER = 3
+
+type Side = 'player' | 'opponent'
 
 @Component({
   selector: 'page-battlesim',
@@ -20,22 +25,57 @@ const STATE_OVER = 3
 })
 export class PageBattlesimComponent {
   @ViewChild('battleui') battleUi?: BattlePlayersComponent
+  @ViewChild('pokemonbuilder') pokemonBuilder?: ElementRef
   state = STATE_SETUP
-  players = ''
-  opponents = ''
+  players: PokemonId[] = []
+  playerItems: ItemId[] = []
+  playerConditions: string[] = []
   playerPokemon: Pokemon[] = []
+  opponents: PokemonId[] = []
+  opponentItems: ItemId[] = []
   opponentPokemon: Pokemon[] = []
+  opponentConditions: string[] = []
   turnNo = 1
   actionNo = 1
   log?: Log
   actions: SpeedAlignedAction[] = []
   field?: Field
   customMove?: string
+  // Builder
+  builder = {
+    id: 'potw-001',
+    form: undefined,
+    variant: undefined,
+    gender: '',
+    shiny: false,
+    nature: 'Hardy',
+    item: undefined,
+    conditions: '',
+  }
+  builderMode: Side = 'player'
+
+  get builderBadge() {
+    if (this.builder && this.builder.id) {
+      const b = Badge.fromLegacy(this.builder.id)
+      b.personality.form = this.builder.form
+      b.personality.variant = this.builder.variant
+      b.personality.gender = this.builder.gender as any
+      b.personality.shiny = this.builder.shiny
+      b.personality.nature = this.builder.nature as Nature ?? 'Hardy'
+      return b
+    }
+    return new Badge('1#Yf_4')
+  }
+
+  get builderSprite() {
+    return this.builderBadge.toString()
+  }
+  availablePokemonFormList = pokemonForms
 
   enterBattle() {
     // battle-raid.ts => matchup
-    const playerBadges = this.players.split(',').map(p => new Badge(p.trim()))
-    const opponentBadges = this.opponents.split(',').map(p => new Badge(p.trim()))
+    const playerBadges = this.players.map(p => new Badge(p.trim()))
+    const opponentBadges = this.opponents.map(p => new Badge(p.trim()))
     const {playerPokemon, opponentPokemon} = buildMatchup(playerBadges, [], opponentBadges, [], {
       fieldSize: 1, // FIXME
       partySize: 1,
@@ -46,6 +86,22 @@ export class PageBattlesimComponent {
     })
     this.playerPokemon = playerPokemon
     this.opponentPokemon = opponentPokemon
+
+    this.playerPokemon.forEach((p, i) => {
+      const cl = this.playerConditions[i].split(',')
+      for (const con of cl) {
+        const condition = {...ConditionMap[con.trim()]}
+        p.conditions.push(condition)
+      }
+    })
+    this.opponentPokemon.forEach((p, i) => {
+      const cl = this.opponentConditions[i].split(',')
+      for (const con of cl) {
+        const condition = {...ConditionMap[con.trim()]}
+        p.conditions.push(condition)
+      }
+    })
+
     this.field = {
       naturePower: 'Grass',
       weather: Weathers.Cloudy,
@@ -115,6 +171,7 @@ export class PageBattlesimComponent {
       this.battleUi.opponentHps = playerBadges.map(_ => 1)
       this.log = new Log()
       this.log.isDebug = true // Enable debugging
+      this.executeStart()
     })
   }
 
@@ -152,6 +209,33 @@ export class PageBattlesimComponent {
 
   preferredAction(index, move) {
     return false // TODO
+  }
+
+  executeStart() {
+    // TODO weather
+    // this.log.push!(weather.onActivation?.([...this.playerPokemon, ...this.opponentPokemon], field))
+
+    for (const pkmn of this.playerPokemon) {
+      if (pkmn.heldItem) {
+        // NOTE: Will hardcoding to index 0 backfire at some point?
+        this.log.push!(pkmn.heldItem.onBattleStart?.(pkmn, this.opponentPokemon[0], false))
+      }
+      if (pkmn.conditions) {
+        pkmn.conditions.forEach(condition => {
+          this.log.push(condition.onBattleStart?.(pkmn))
+        })
+      }
+    }
+    for (const pkmn of this.opponentPokemon) {
+      if (pkmn.heldItem) {
+        this.log.push!(pkmn.heldItem.onBattleStart?.(pkmn, this.playerPokemon[0], false))
+      }
+      if (pkmn.conditions) {
+        pkmn.conditions.forEach(condition => {
+          this.log.push(condition.onBattleStart?.(pkmn))
+        })
+      }
+    } 
   }
 
   executeTurn() {
@@ -350,5 +434,49 @@ export class PageBattlesimComponent {
 
   reset() {
     this.state = STATE_SETUP
+  }
+
+  openBuilder(group: Side) {
+    this.builderMode = group
+    this.builder = {
+      id: 'potw-001',
+      form: undefined,
+      variant: undefined,
+      gender: '',
+      shiny: false,
+      nature: 'Hardy',
+      item: undefined,
+      conditions: '',
+    }
+    this.pokemonBuilder.nativeElement.showModal()
+  }
+
+  saveBuilder() {
+    if (this.builderMode === 'player') {
+      this.players.push(this.builderBadge.toString())
+      this.playerItems.push(this.builder.item)
+      this.playerConditions.push(this.builder.conditions)
+    } else {
+      this.opponents.push(this.builderBadge.toString())
+      this.opponentItems.push(this.builder.item)
+      this.opponentConditions.push(this.builder.conditions)
+    }
+    this.closeDialog()
+  }
+
+  closeDialog() {
+    this.pokemonBuilder.nativeElement.close()
+  }
+
+  deleteBattler(group: Side, index: number) {
+    if (group === 'player') {
+      this.players.splice(index, 1)
+      this.playerItems.splice(index, 1)
+      this.playerConditions.splice(index, 1)
+    } else {
+      this.opponents.splice(index, 1)
+      this.opponentItems.splice(index, 1)
+      this.opponentConditions.splice(index, 1)
+    }
   }
 }

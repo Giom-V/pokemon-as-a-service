@@ -11,23 +11,57 @@
 <mat-card *ngIf="state === 1">
   <h2>Start a battle</h2>
   <p>
-    To start, enter a comma-separated list of Pokemon IDs for both the players and opponents.
+    To start, define the player and opponents.
   </p>
   Players:
-  <input type="text" placeholder="1#Yf_4" [(ngModel)]="players"   />
-  Hold Items:
-  <input type="text" placeholder="leftovers" disabled />
+  <div *ngFor="let p of players; index as i" class="battler">
+    <sprite-pokemon [badge]="p"></sprite-pokemon>
+    <br>
+    <sprite-item [item]="playerItems[i]"></sprite-item>
+    <br>
+    <button mat-button (click)="deleteBattler('player', i)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+  <div>
+    <button mat-button (click)="openBuilder('player')">
+      <mat-icon>
+        add_circle
+      </mat-icon>
+      Add New
+    </button>
+  </div>
+
   <hr>
+
   Opponents:
-  <input type="text" placeholder="4#Yf_4" [(ngModel)]="opponents" />
-  Hold Items:
-  <input type="text" placeholder="stickybarb" disabled />
+  <div *ngFor="let p of opponents; index as i" class="battler">
+    <sprite-pokemon [badge]="p"></sprite-pokemon>
+    <br>
+    <sprite-item [item]="opponentItems[i]"></sprite-item>
+    <br>
+    <button mat-button (click)="deleteBattler('opponent', i)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+  <div>
+    <button mat-button (click)="openBuilder('opponent')">
+      <mat-icon>
+        add_circle
+      </mat-icon>
+      Add New
+    </button>
+  </div>
+
   <hr>
   Field Initial Conditions:
   <input type="text" placeholder="Weather" disabled />
   <input type="text" placeholder="Optional Terrain" disabled />
   <br><br>
   <button mat-button (click)="enterBattle()">
+    <mat-icon>
+      sports_mma
+    </mat-icon>
     Enter Battle
   </button>
 </mat-card>
@@ -85,3 +119,73 @@
   <match-log [log]="log?.msg?.join('\n')">
   </match-log>
 </mat-card>
+
+<dialog #pokemonbuilder>
+  <sprite-pokemon [badge]="builderSprite"></sprite-pokemon>
+  <br>
+  <pokemon-datalist filter="simple" [(ngModel)]="builder.id" name="_" ngDefaultControl></pokemon-datalist>
+  <input placeholder="Optional form" type="search" list="formlist"
+    name="_" ngDefaultControl
+    [(ngModel)]="builder.form" />
+  <input placeholder="Optional variant" type="search" list="varlist"
+    name="_" ngDefaultControl
+    [(ngModel)]="builder.variant" />
+  <input placeholder="Optional gender" type="search" list="genderlist"
+    name="_" ngDefaultControl
+    [(ngModel)]="builder.gender" />
+  <input placeholder="Nature" type="search" list="naturelist"
+    name="_" ngDefaultControl
+    [(ngModel)]="builder.nature" />
+  <mat-slide-toggle class="shiny" [(ngModel)]="builder.shiny" name="_" ngDefaultControl>
+    Shiny
+  </mat-slide-toggle>
+  <br><br>
+  Include an item:
+  <items-datalist [(ngModel)]="builder.item" name="_" ngDefaultControl></items-datalist>
+  <br><br>
+
+  <input placeholder="Starting conditions, comma-separated"
+    name="_" ngDefaultControl
+    [(ngModel)]="builder.conditions" />
+
+  <datalist id="formlist">
+    <option *ngFor="let item of availablePokemonFormList" value="{{item}}">
+      {{item}}
+    </option>
+  </datalist>
+
+  <datalist id="varlist">
+    <option value="">Any</option>
+    <option value="0">var0</option>
+    <option value="1">var1</option>
+    <option value="2">var2</option>
+    <option value="3">var3</option>
+    <option value="4">var4</option>
+  </datalist>
+
+  <datalist id="genderlist">
+    <option value="">Any</option>
+    <option value="female">Female</option>
+    <option value="male">Male</option>
+  </datalist>
+
+  <datalist id="naturelist">
+    <option value="Hardy">  Hardy</option>
+    <option value="Adamant">Adamant</option>
+    <option value="Bold">   Bold</option>
+    <option value="Timid">  Timid</option>
+    <option value="Modest"> Modest</option>
+    <option value="Calm">   Calm</option>
+    <option value="Naughty">Naughty</option>
+    <option value="Jolly">  Jolly</option>
+  </datalist>
+
+  <br><br><br>
+  <button mat-button secondary (click)="closeDialog()">
+    Cancel
+  </button>
+
+  <button mat-button (click)="saveBuilder()">
+    Save
+  </button>
+</dialog>
