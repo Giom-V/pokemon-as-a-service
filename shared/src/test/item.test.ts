@@ -6,6 +6,7 @@ import { Globe } from '../locations-list'
 import { Item, ItemId, ITEMS } from '../items-list'
 import { Badge, Pokemon } from '../badge3'
 import { TPokemon } from '../badge-inflate'
+import { Recipes } from '../crafting'
 
 const gyroZ = 0 // Default
 
@@ -657,5 +658,20 @@ test('Verify DirectMap keys are marked as direct', t => {
     if ('direct' in entry && entry.direct) {
       t.true(key in DirectMap, `Item ${key} is marked as direct but has no DirectMap entry`)
     }
+  }
+})
+
+test('Every cooking ingredient is used in at least one crafting recipe', t => {
+  const craftingComponents = Object.entries(ITEMS)
+    .filter(([, i]) => i.category === 'cooking' || i.category === 'crafting')
+  for (const [key] of craftingComponents) {
+    let craftUseful = false
+    for (const recipe of Object.values(Recipes)) {
+      const recipeCallsFor = Object.keys(recipe.input)
+      if (recipeCallsFor.includes(key)) {
+        craftUseful = true
+      }
+    }
+    t.true(craftUseful, `Item ${key} is not used anywhere`)
   }
 })
