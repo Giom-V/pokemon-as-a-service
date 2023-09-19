@@ -1210,7 +1210,7 @@ export const paldeaBuilder = {
     species: 'Poltchageist', type1: 'Grass', type2: 'Ghost',
     shiny: 'FALSE', weight: 1.1, eggCycles: 20, eggBase: 'potw-1012', eggGroup: ['Mineral', 'Amorphous'],
     tiers: [/* 'SV DLC Cup' */],
-    syncableForms: [...Array(99).fill('counterfeit'), 'masterpiece'], needForm: true, evolveTo: ['potw-1013'],
+    syncableForms: [...Array(99).fill('counterfeit'), 'artisan'], needForm: true, evolveTo: ['potw-1013'],
     pokedex: `Supposedly, the regrets of a tea ceremony master who died before perfecting his craft lingered in some matcha and became a Pokémon.`,
     hp: 40, attack: 45, defense: 45, spAttack: 74, spDefense: 54, speed: 50,
     move: ['Mega Drain', 'Hex'],
@@ -1298,8 +1298,8 @@ paldeaBuilder['potw-925-family_of_three'].pokedex = `They build huge nests with 
 paldeaBuilder['potw-982-three_segment'] = {...paldeaBuilder['potw-982']}
 paldeaBuilder['potw-982-three_segment'].pokedex = `The gentle Dudunsparce will put Pokémon that wander into its nest onto its back and carry them to the entrance.`
 
-paldeaBuilder['potw-1012-masterpiece'] = {...paldeaBuilder['potw-1012']}
-paldeaBuilder['potw-1012-masterpiece'].pokedex = `It sprinkles some of its powdery body onto food and drains the life-force from those who so much as lick it.`
+paldeaBuilder['potw-1012-artisan'] = {...paldeaBuilder['potw-1012']}
+paldeaBuilder['potw-1012-artisan'].pokedex = `It sprinkles some of its powdery body onto food and drains the life-force from those who so much as lick it.`
 
 paldeaBuilder['potw-1013-masterpiece'] = {...paldeaBuilder['potw-1013']}
 paldeaBuilder['potw-1013-masterpiece'].pokedex = `It lives inside a superb teacup that was crafted by a potter of great renown. Collectors positively adore this Pokémon.`

@@ -2942,6 +2942,23 @@ export const bosses = [
     Potw(P.Basculegion, {var:1}),
     Potw(P.Basculegion, {var:1, gender: 'female'}),
     Potw(P.Basculegion, {var:1, gender: 'male'}),
+    Potw(P.Vaporeon, {var:1}),
+    Potw(P.Jolteon, {var:1}),
+    Potw(P.Flareon, {var:1}),
+    Potw(P.Espeon, {var:1}),
+    Potw(P.Umbreon, {var:1}),
+    Potw(P.Leafeon, {var:1}),
+    Potw(P.Glaceon, {var:1}),
+    Potw(P.Sylveon, {var:1}),
+    Potw(P.Eldegoss, {var:1}),
+    Potw(P.Wormadam, {var:3}),
+    Potw(P.Wormadam, {var:3, form: 'plant'}),
+    Potw(P.Wormadam, {var:3, form: 'trash'}),
+    Potw(P.Wormadam, {var:3, form: 'sandy'}),
+    Potw(P.Greedent, {var:1}),
+    Potw(P.Overqwil, {var:1}),
+    Potw(P.Honchkrow, {var:1}),
+    Potw(P.Thievul, {var:1}),
   ]
 ]
 
