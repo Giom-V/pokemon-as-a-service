@@ -1324,7 +1324,7 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
   return legendaryDate.getUTCMonth() === 8 && // September (8)
-    legendaryDate.getUTCDate() <= 21 // September 21st
+    legendaryDate.getUTCDate() <= 22 // September 22nd
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{

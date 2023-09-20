@@ -2865,7 +2865,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
         [CATCH_CHARM_SWSH]: [
           P.Grookey, P.Scorbunny, P.Sobble, P.Rookidee, P.Blipbug, P.Chewtle,
-          P.Applin, P.Toxel, P.Hattenna, P.Impidimp, P.Rolycoly,
+          P.Applin, P.Toxel, P.Hatenna, P.Impidimp, P.Rolycoly,
         ]
       },
       greatball: {
@@ -2877,12 +2877,12 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_BW]: [ P.Trubbish ],
         [CATCH_CHARM_SWSH]: [
           P.Thwackey, P.Raboot, P.Drizzile, P.Corvisquire, P.Dottler,
-          P.Hattrem, P.Mogrem, P.Carkol, P.Sizzlipede, P.Milcery, P.Cufant,
+          P.Hattrem, P.Morgrem, P.Carkol, P.Sizzlipede, P.Milcery, P.Cufant,
         ]
       },
       ultraball: {
         [CATCH_CHARM_RBY]: [
-          P.Venusar, P.Charizard, P.Blastoise, P.Butterfree, P.Machamp,
+          P.Venusaur, P.Charizard, P.Blastoise, P.Butterfree, P.Machamp,
           P.Gengar, P.Kingler, P.Lapras, P.Snorlax,
         ],
         [CATCH_CHARM_BW]: [
