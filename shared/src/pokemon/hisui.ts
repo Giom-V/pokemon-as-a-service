@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const hisuiBuilder = {
   'potw-058-hisuian': ensurePkmnBuilder({
     species: 'Growlithe', type1: 'Fire', type2: 'Rock', 
-    tiers: ['Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'WILD',
     weight: 22.7,
     eggBase: 'potw-058-hisuian', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-059-hisuian'],
@@ -25,7 +25,7 @@ export const hisuiBuilder = {
   }),
   'potw-059-hisuian': ensurePkmnBuilder({
     species: 'Arcanine', type1: 'Fire', type2: 'Rock', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 168,
     eggBase: 'potw-058-hisuian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Snaps at its foes with fangs cloaked in blazing flame. Despite its bulk, it deftly feints every which way, leading opponents on a deceptively merry chase as it all but dances around them.`,
@@ -48,7 +48,7 @@ export const hisuiBuilder = {
   }),
   'potw-100-hisuian': ensurePkmnBuilder({
     species: 'Voltorb', type1: 'Electric', type2: 'Grass', 
-    tiers: ['Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'WILD',
     weight: 13, evolveTo: ['potw-101-hisuian'],
     eggBase: 'potw-100-hisuian', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `An enigmatic Pokémon that happens to bear a resemblance to a Poké Ball. When excited, it discharges the electric current it has stored in its belly, then lets out a great, uproarious laugh.`,
@@ -65,7 +65,7 @@ export const hisuiBuilder = {
   }),
   'potw-101-hisuian': ensurePkmnBuilder({
     species: 'Electrode', type1: 'Electric', type2: 'Grass', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 71,
     eggBase: 'potw-100-hisuian', eggGroup: ['Mineral'], eggCycles: 20,
     pokedex: `The tissue on the surface of its body is curiously similar in composition to an Apricorn. When irritated, this Pokémon lets loose an electric current equal to 20 lightning bolts.`,
@@ -82,7 +82,7 @@ export const hisuiBuilder = {
   }),
   'potw-157-hisuian': ensurePkmnBuilder({
     species: 'Typhlosion', type1: 'Fire', type2: 'Ghost', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 69.8,
     eggBase: 'potw-155', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Said to purify lost, forsaken souls with its flames and guide them to the afterlife. I believe its form has been influenced by the energy of the sacred mountain towering at Hisui’s center.`,
@@ -100,10 +100,16 @@ export const hisuiBuilder = {
       'Attract', 'Substitute', 'Work Up', 'Endure', 'Confide', 
       'Laser Focus', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Rollout', 'Calm Mind'],
+      ['Blast Burn', 'Extrasensory', 'Will-O-Wisp'],
+      ['Fire Pledge', 'Throat Chop', 'Captivate'],
+      ['Eruption', 'Swift', 'Double Team'],
+    ],
   }),
   'potw-211-hisuian': ensurePkmnBuilder({
     species: 'Qwilfish', type1: 'Dark', type2: 'Poison', 
-    tiers: ['Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'WILD',
     weight: 3.9,
     eggBase: 'potw-211-hisuian', eggGroup: ['Water 2'], eggCycles: 20,
     evolveTo: ['potw-904'],
@@ -125,7 +131,7 @@ export const hisuiBuilder = {
   }),
   'potw-215-hisuian': ensurePkmnBuilder({
     species: 'Sneasel', type1: 'Fighting', type2: 'Poison', 
-    tiers: ['Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'WILD',
     weight: 27, evolveTo: ['potw-903'],
     eggBase: 'potw-215-hisuian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its sturdy, curved claws are ideal for traversing precipitous cliffs. From the tips of these claws drips a venom that infiltrates the nerves of any prey caught in Sneasel’s grasp.`,
@@ -149,7 +155,7 @@ export const hisuiBuilder = {
   }),
   'potw-503-hisuian': ensurePkmnBuilder({
     species: 'Samurott', type1: 'Water', type2: 'Dark', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 58.2,
     eggBase: 'potw-501', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Hard of heart and deft of blade, this rare form of Samurott is a product of the Pokémon’s evolution in the region of Hisui. Its turbulent blows crash into foes like ceaseless pounding waves.    `,
@@ -164,10 +170,16 @@ export const hisuiBuilder = {
       'Screech', 'Hail', 'Rain Dance', 'Attract', 'Knock Off', 
       'Substitute', 'Work Up', 'Confide', 'Taunt', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Ice Beam', 'Focus Energy'],
+      ['Megahorn', 'Swords Dance'],
+      ['Hydro Cannon', 'Air Slash', 'Screech'],
+      ['Surf', 'Hidden Power_Ground', 'Taunt'],
+    ],
   }),
   'potw-549-hisuian': ensurePkmnBuilder({
     species: 'Lilligant', type1: 'Grass', type2: 'Fighting', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 19.2,
     eggBase: 'potw-548', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `I suspect that its well-developed legs are the result of a life spent on mountains covered in deep snow. The scent it exudes from its flower crown heartens those in proximity.`,
@@ -186,7 +198,8 @@ export const hisuiBuilder = {
   'potw-550-white_stripe': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
     tiers: ['Arceus Cup'], gender: ['male', 'female'],
-    shiny: 'FALSE', weight: 18,
+    shiny: 'WILD', weight: 18,
+    evolveTo: ['potw-902'],
     eggBase: 'potw-550', eggGroup: ['Water 2'], eggCycles: 40,
     pokedex: `Though it differs from other Basculin in several respects, including demeanor—this one is gentle—I have categorized it as a regional form given the vast array of shared qualities.`,
     hp: 70, attack: 92, defense: 65, spAttack: 80, spDefense: 55, speed: 98,
@@ -205,7 +218,7 @@ export const hisuiBuilder = {
   }),
   'potw-570-hisuian': ensurePkmnBuilder({
     species: 'Zorua', type1: 'Normal', type2: 'Ghost', 
-    tiers: ['Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'WILD',
     weight: 12.5, levelAt: 30, levelTo: 'potw-571-hisuian',
     eggBase: 'potw-570-hisuian', eggGroup: ['Field'], eggCycles: 25,
     pokedex: `A once-departed soul, returned to life in Hisui. Derives power from resentment, which rises as energy atop its head and takes on the forms of foes. In this way, Zorua vents lingering malice.`,
@@ -222,7 +235,7 @@ export const hisuiBuilder = {
   }),
   'potw-571-hisuian': ensurePkmnBuilder({
     species: 'Zoroark', type1: 'Normal', type2: 'Ghost', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 73,
     eggBase: 'potw-570-hisuian', eggGroup: ['Field'], eggCycles: 25,
     pokedex: `With its disheveled white fur, it looks like an embodiment of death. Heedless of its own safety, Zoroark attacks its nemeses with a bitter energy so intense, it lacerates Zoroark’s own body.`,
@@ -240,7 +253,7 @@ export const hisuiBuilder = {
   }),
   'potw-628-hisuian': ensurePkmnBuilder({
     species: 'Braviary', type1: 'Psychic', type2: 'Flying', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 43.4,
     eggBase: 'potw-627', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `Screaming a bloodcurdling battle cry, this huge and ferocious bird Pokémon goes out on the hunt. It blasts lakes with shock waves, then scoops up any prey that float to the water’s surface.`,
@@ -258,7 +271,7 @@ export const hisuiBuilder = {
   }),
   'potw-705-hisuian': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Arceus Cup'], shiny: 'WILD',
     weight: 68.5, levelAt: 50, levelTo: ['potw-706-hisuian'],
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `A creature given to melancholy. I suspect its metallic shell developed as a result of the mucus on its skin reacting with the iron in Hisui’s water.`,
@@ -280,7 +293,7 @@ export const hisuiBuilder = {
   }),
   'potw-706-hisuian': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 334.1,
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `Able to freely control the hardness of its metallic shell. It loathes solitude and is extremely clingy—it will fume and run riot if those dearest to it ever leave its side.`,
@@ -305,7 +318,7 @@ export const hisuiBuilder = {
   }),
   'potw-713-hisuian': ensurePkmnBuilder({
     species: 'Avalugg', type1: 'Ice', type2: 'Rock', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 262.4,
     eggBase: 'potw-712', eggGroup: ['Monster', 'Mineral'], eggCycles: 20,
     pokedex: `The armor of ice covering its lower jaw puts steel to shame and can shatter rocks with ease. This Pokémon barrels along steep mountain paths, cleaving through the deep snow.`,
@@ -323,7 +336,7 @@ export const hisuiBuilder = {
   }),
   'potw-724-hisuian': ensurePkmnBuilder({
     species: 'Decidueye', type1: 'Grass', type2: 'Fighting', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 37,
     eggBase: 'potw-723', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `The air stored inside the rachises of Decidueye’s feathers insulates the Pokémon against Hisui’s extreme cold. This is firm proof that evolution can be influenced by environment.`,
@@ -338,10 +351,16 @@ export const hisuiBuilder = {
       'Substitute', 'Work Up', 'Confide', 'Roost', 'Laser Focus', 
       'Double Team', 
     ],
+    novelMoves: [[],
+      ['Brave Bird', 'Roost'],
+      ['Frenzy Plant', 'Steel Wing', 'Grassy Terrain'],
+      ['Seed Bomb', 'Hidden Power_Ice', 'Defog'],
+      ['Swift', 'Bulk Up'],
+    ],
   }),
   'potw-483-origin': ensurePkmnBuilder({
     species: 'Dialga', type1: 'Steel', type2: 'Dragon',
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'SYNCABLE', rarity: 'LEGENDARY',
     weight: 850,
     eggGroup: [], eggCycles: -1,
     pokedex: `Radiant light caused Dialga to take on a form bearing a striking resemblance to the creator Pokémon. Dialga now wields such colossal strength that one must conclude this is its true form.`,
@@ -366,7 +385,7 @@ export const hisuiBuilder = {
   }),
   'potw-484-origin': ensurePkmnBuilder({
     species: 'Palkia', type1: 'Water', type2: 'Dragon', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE', rarity: 'LEGENDARY',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'SYNCABLE', rarity: 'LEGENDARY',
     weight: 660,
     eggGroup: [], eggCycles: -1,
     pokedex: `It soars across the sky in a form that greatly resembles the creator of all things. Perhaps this imitation of appearance is Palkia’s strategy for gaining Arceus’s powers.`,
@@ -392,7 +411,7 @@ export const hisuiBuilder = {
   }),
   'potw-899': ensurePkmnBuilder({
     species: 'Wyrdeer', type1: 'Normal', type2: 'Psychic', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 95.1,
     eggBase: 'potw-234', eggGroup: [], eggCycles: -1,
     pokedex: `The black orbs shine with an uncanny light when the Pokémon is erecting invisible barriers. The fur shed from its beard retains heat well and is a highly useful material for winter clothing.`,
@@ -415,7 +434,7 @@ export const hisuiBuilder = {
   }),
   'potw-900': ensurePkmnBuilder({
     species: 'Kleavor', type1: 'Bug', type2: 'Rock', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 89, syncableForms: ['noble'], needForm: false,
     eggBase: 'potw-123', eggGroup: [], eggCycles: -1,
     pokedex: `A violent creature that fells towering trees with its crude axes and shields itself with hard stone. If one should chance upon this Pokémon in the wilds, one's only recourse is to flee.`,
@@ -437,7 +456,7 @@ export const hisuiBuilder = {
   }),
   'potw-901': ensurePkmnBuilder({
     species: 'Ursaluna', type1: 'Ground', type2: 'Normal', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     syncableForms: ['blood_moon'], needForm: false,
     weight: 290,
     eggBase: 'potw-216', eggGroup: ['Field'], eggCycles: 20,
@@ -463,7 +482,7 @@ export const hisuiBuilder = {
   }),
   'potw-902': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     weight: 110, gender: ['male', 'female'],
     eggBase: 'potw-550-white_stripe', eggGroup: [], eggCycles: -1,
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
@@ -481,7 +500,7 @@ export const hisuiBuilder = {
   }),
   'potw-902-male': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 110,
     eggBase: 'potw-550-white_stripe', eggGroup: [], eggCycles: -1,
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
@@ -499,7 +518,7 @@ export const hisuiBuilder = {
   }),
   'potw-902-female': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 110,
     eggBase: 'potw-550-white_stripe', eggGroup: [], eggCycles: -1,
     pokedex: `Clads itself in the souls of comrades that perished before fulfilling their goals of journeying upstream. No other species throughout all Hisui's rivers is Basculegion's equal.`,
@@ -517,7 +536,7 @@ export const hisuiBuilder = {
   }),
   'potw-903': ensurePkmnBuilder({
     species: 'Sneasler', type1: 'Fighting', type2: 'Poison', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 43,
     eggBase: 'potw-215-hisuian', eggGroup: [], eggCycles: -1,
     pokedex: `Because of Sneasler's virulent poison and daunting physical prowess, no other species could hope to best it on the frozen highlands. Preferring solitude, this species does not form packs.`,
@@ -538,7 +557,7 @@ export const hisuiBuilder = {
   }),
   'potw-904': ensurePkmnBuilder({
     species: 'Overqwil', type1: 'Dark', type2: 'Poison', 
-    tiers: ['Traditional', 'Arceus Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Arceus Cup'], shiny: 'WILD',
     weight: 60.5,
     eggBase: 'potw-211-hisuian', eggGroup: [], eggCycles: -1,
     pokedex: `Its lancelike spikes and savage temperament have earned it the nickname "sea fiend." It slurps up poison to nourish itself.`,
