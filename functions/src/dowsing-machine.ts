@@ -515,8 +515,7 @@ function captureSudowoodo(user: Users.Doc): OptCapt | void {
     // You do not have a squirt bottle
     return {
       species: Potw(P.Sudowoodo),
-      html: `<img src="${Sprite.badge('potw-encounter-weirdtree')}" /><br>` +
-        'You see a tree in front of you.'
+      html: 'You see a tree in front of you.'
     }
   }
 }
@@ -527,8 +526,7 @@ function captureKecleon(user: Users.Doc): OptCapt | void {
     // You do not have a devon scope
     return {
       species: Potw(P.Kecleon),
-      html: `<img src="${Sprite.badge('potw-encounter-nothing')}" /><br>` +
-        'You see nothing front of you. It is blocking your path.'
+      html: 'You see nothing front of you. It is blocking your path.'
     }
   }
 }

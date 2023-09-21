@@ -85,9 +85,6 @@ export const tag_manage = pokemon.tag_manage
 const daycare = require('./day-care')
 exports.daycare = daycare.daycare
 
-const assistant = require('./assistant')
-exports.assistantFulfillment = assistant.fulfillment
-
 import * as users from './users'
 exports.create_user_auto = users.create_user_auto
 exports.settings = users.settings
