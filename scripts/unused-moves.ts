@@ -98,6 +98,7 @@ const potwIntroducedGen8: MoveId[] = [
   'Encore', 'Nightmare', 'Curse', 'Covet', 'Copycat',
   'Heal Block', 'Sucker Punch', 'Destiny Bond', 'Grudge',
   'Round', 'Ally Switch', 'Psych Up',
+  // 'Blood Moon', 'Syrup Bomb', 'Matcha Gotcha', 'Ivy Cudgel',
 ]
 
 const var5: MoveId[] = [

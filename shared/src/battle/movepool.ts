@@ -1353,6 +1353,15 @@ export const Movepool: Movepool = {
         `${target.species} is trapped in the battle.`)
     }
   },
+  'Blood Moon': {
+    name: 'Blood Moon', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.6, criticalHit: 1, accuracy: 1,
+    flavor: 'The user drawns upon the magnificient power of the full moon to deal devastating damage. This move cannot be used twice in succession.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.BloodMooning},
+      `${inp.caster} needs to take a pause.`)
+  },
   'Blue Flare': {
     name: 'Blue Flare', type: 'Fire',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -5532,13 +5541,47 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => DefNerf(inp.target, inp, 0.3),
   },
+  'Ivy Cudgel': {
+    name: 'Ivy Cudgel',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 1.2,
+    type: 'Grass',
+    flavor: 'An ivy-wrapped cudgel strikes the foe with ferocity. The type of this move depends on the mask being worn.',
+    aoe: 'Single Opponent',
+    onGetType: (caster) => {
+      // if (!caster.heldItemKey) return 'Grass'
+      // return (() => {
+      //   switch (caster.heldItemKey) {
+      //     // case 'ogerponwellspring': {
+      //     //   return 'Water'
+      //     // }
+      //     // case 'ogerponhearthflame': {
+      //     //   return 'Fire'
+      //     // }
+      //     // case 'ogerponcornerstone': {
+      //     //   return 'Rock'
+      //     // }
+      //     default: {
+      //       return 'Grass'
+      //     }
+      //   }
+      // })()
+      return 'Grass'
+    },
+  },
   'Jaw Lock': {
     name: 'Jaw Lock', type: 'Dark',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1, criticalHit: 1, accuracy: 1,
     aoe: 'Single Opponent', contact: true,
     flavor: 'The user bites down quite hard on the opponent, keeping them both in the match.',
-    // This effect is not applicable
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
   },
   'Jet Punch': {
     name: 'Jet Punch',
@@ -6162,6 +6205,25 @@ export const Movepool: Movepool = {
       return APPLY_TEMP_STATUS(caster, ConditionMap.MatUp,
         `${caster.species} threw up a protective layer.`)
     }
+  },
+  'Matcha Gotcha': {
+    name: 'Matcha Gotcha',
+    accuracy: 0.9,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Grass',
+    flavor: 'Piping hot tea is fired out in all directions, potentially leaving a burn. The user recovers HP based on those injured.',
+    aoe: 'All Opponents',
+    onAfterMove: (inp) => {
+      const {caster, damage} = inp
+      const log = new Log()
+      log.add(`${caster.species} restored energy from the spilled tea`)
+      log.push(logHeal(caster, (damage ?? 0) / 2))
+      log.push(Burn(inp, 0.2))
+      return log
+    },
   },
   'Mean Look': {
     name: 'Mean Look', type: 'Normal',
@@ -10489,6 +10551,21 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       return weatherDependentHeal(inp)
     }
+  },
+  'Syrup Bomb': {
+    name: 'Syrup Bomb',
+    accuracy: 0.85,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Grass',
+    flavor: 'Sticky caramel is unleashed at the opponent. As long as they are stuck in syrup, they lose speed each turn.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['Syruped']},
+        `${inp.target.species} got sticky`)
+    },
   },
   Swagger: {
     name: 'Swagger',

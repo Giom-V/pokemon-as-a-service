@@ -1333,6 +1333,24 @@ const HammerTime = assert<Status>({
   }
 })
 
+const BloodMooning = assert<Status>({
+  name: 'BloodMooning', turnsActive: 0,
+  onTargetMove: (inp) => {
+    const status = getCondition(inp.caster, 'BloodMooning')
+    if (status && inp.move.name === 'Blood Moon') {
+      inp.move.failed = true
+      return new Log().add('The move failed.')
+    }
+    return new Log()
+  },
+  onTurnEnd: (target, status) => {
+    if (status.turnsActive > 1) {
+      removeCondition(target, 'BloodMooning')
+    }
+    return new Log()
+  }
+})
+
 const SaltCure = assert<Status>({
   name: 'SaltCure',
   turnsActive: 0,
@@ -1351,6 +1369,24 @@ const SaltCure = assert<Status>({
       multiplier *= 64
     }
     log.push(logDamage(target, target.totalHp / multiplier, true))
+    return log
+  },
+})
+
+const Syruped = assert<Status>({
+  name: 'Syruped',
+  turnsActive: 0,
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    const turnsActive = 3
+    if (status.turnsActive === turnsActive) {
+      removeCondition(target, 'Syruped')
+      log.add(`${target.species} got out of the syrup`)
+      return log
+    }
+    log.add(`${target.species} is still stuck in sticky syrup!`)
+    target.speed = Math.max(target.speed - 1, -6)
+    log.add(`${target.species}'s speed dropped`)
     return log
   },
 })
@@ -1787,6 +1823,7 @@ export const ConditionMap = {
   Terastalized,
   Glaiven,
   HammerTime,
+  BloodMooning,
   TimesHit,
   Stockpiling,
   SaltCure,
@@ -1801,6 +1838,7 @@ export const ConditionMap = {
   HealBlocked,
   DestinyBonded,
   Begrudged,
+  Syruped,
   RaidTotem,
   RaidAlpha,
   RaidNoble,
