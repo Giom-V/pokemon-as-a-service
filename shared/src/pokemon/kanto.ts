@@ -5334,6 +5334,7 @@ export const kantoBuilder = {
       ['Focus Blast', 'Thunder', 'Shadow Ball'],
       ['Psystrike', 'Fire Blast', 'Charge Beam', 'Barrier'],
       ['Signal Beam', 'Aura Sphere', 'Gravity'],
+      ['Brutal Swing', 'Blizzard', 'Life Dew']
     ],
     spDefense: 90,
     spAttack: 154,

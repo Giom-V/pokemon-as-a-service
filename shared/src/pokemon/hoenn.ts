@@ -2109,7 +2109,7 @@ export const hoennBuilder = {
       ['Thunder Punch', 'Hypnosis'],
       ['Fire Punch', 'Fake Tears'],
       ['Ice Punch', 'Recycle'],
-      // ['Teeter Dance'],
+      ['Hyper Voice', 'Rock Slide', 'Teeter Dance'],
     ],
     shiny: 'WILD', weight: 5,
   }),

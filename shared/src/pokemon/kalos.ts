@@ -1519,6 +1519,7 @@ export const kalosBuilder = {
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Rock Slide', 'Synthesis'],
     ],
   }),
   'potw-710-small': ensurePkmnBuilder({
@@ -1541,6 +1542,7 @@ export const kalosBuilder = {
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Rock Slide', 'Synthesis'],
     ],
   }),
   'potw-710-average': ensurePkmnBuilder({
@@ -1563,6 +1565,7 @@ export const kalosBuilder = {
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Rock Slide', 'Synthesis'],
     ],
   }),
   'potw-710-large': ensurePkmnBuilder({
@@ -1585,6 +1588,7 @@ export const kalosBuilder = {
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Rock Slide', 'Synthesis'],
     ],
   }),
   'potw-710-super': ensurePkmnBuilder({
@@ -1607,6 +1611,7 @@ export const kalosBuilder = {
       ['Rock Smash', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Explosion', 'Synthesis'],
     ],
   }),
   'potw-711': ensurePkmnBuilder({
@@ -1629,6 +1634,7 @@ export const kalosBuilder = {
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Brutal Swing', 'Synthesis'],
     ],
   }),
   'potw-711-small': ensurePkmnBuilder({
@@ -1650,6 +1656,7 @@ export const kalosBuilder = {
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Brutal Swing', 'Synthesis'],
     ],
   }),
   'potw-711-average': ensurePkmnBuilder({
@@ -1671,6 +1678,7 @@ export const kalosBuilder = {
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Brutal Swing', 'Synthesis'],
     ],
   }),
   'potw-711-large': ensurePkmnBuilder({
@@ -1692,6 +1700,7 @@ export const kalosBuilder = {
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Brutal Swing', 'Synthesis'],
     ],
   }),
   'potw-711-super': ensurePkmnBuilder({
@@ -1713,6 +1722,7 @@ export const kalosBuilder = {
       ['Rock Slide', 'Trick-or-Treat'],
       ['Shadow Sneak', 'Foul Play', 'Bestow'],
       ['Gunk Shot', 'Pain Split'],
+      ['Razor Leaf', 'Explosion', 'Synthesis'],
     ],
   }),
   'potw-712': ensurePkmnBuilder({

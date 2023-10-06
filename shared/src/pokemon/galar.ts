@@ -45,6 +45,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Stomp', 'Heal Pulse'],
+      ['Pay Day', 'Misty Terrain'],
     ],
   }),
   'potw-078-galarian': ensurePkmnBuilder({
@@ -66,6 +67,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Megahorn', 'Heal Pulse'],
+      ['Horn Drill', 'Misty Terrain'],
     ],
   }),
   'potw-079-galarian': ensurePkmnBuilder({
@@ -457,6 +459,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Uproar', 'Noble Roar'],
+      ['Brutal Swing', 'Grassy Terrain'],
     ],
   }),
   'potw-811': ensurePkmnBuilder({
@@ -477,6 +480,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Uproar', 'Noble Roar'],
+      ['Brutal Swing', 'Grassy Terrain'],
     ],
   }),
   'potw-812': ensurePkmnBuilder({
@@ -498,6 +502,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Boomburst', 'Noble Roar'],
+      ['Darkest Lariat', 'Grassy Terrain'],
     ],
     gmax: {
       gmaxMove: 'G-Max Drum Solo',
@@ -521,6 +526,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Double Kick', 'Agility'],
+      ['Assurance', 'Sand Attack'],
     ],
   }),
   'potw-814': ensurePkmnBuilder({
@@ -540,6 +546,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Double Kick', 'Agility'],
+      ['Sucker Punch', 'Sand Attack'],
     ],
   }),
   'potw-815': ensurePkmnBuilder({
@@ -559,6 +566,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Bounce', 'Court Change'],
+      ['Blaze Kick', 'Sucker Punch', 'Sand Attack'],
     ],
     gmax: {
       gmaxMove: 'G-Max Fireball',
@@ -584,6 +592,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Acrobatics', 'Tearful Look'],
+      ['Mud Shot', 'Soak'],
     ],
   }),
   'potw-817': ensurePkmnBuilder({
@@ -605,6 +614,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Acrobatics', 'Tearful Look'],
+      ['Mud Shot', 'Soak'],
     ],
   }),
   'potw-818': ensurePkmnBuilder({
@@ -625,6 +635,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['U-turn', 'Rain Dance'],
+      ['Mud Shot', 'Soak'],
     ],
     gmax: {
       gmaxMove: 'G-Max Hydrosnipe',
@@ -1137,8 +1148,11 @@ export const galarBuilder = {
       'Superpower', 'Surf', 'Whirlpool', 'Weather Ball', 'Protect', 
       'Amnesia', 'Agility', 'Feather Dance', 'Defog', 'Rain Dance', 
       'Aqua Ring', 'Attract', 'Substitute', 'Endure', 'Roost', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Belch', 'Amnesia'],
+      ['Stockpile', 'Spit Up'],
+    ],
   }),
   'potw-846': ensurePkmnBuilder({
     species: 'Arrokuda', type1: 'Water', 
@@ -1185,7 +1199,10 @@ export const galarBuilder = {
       'Snore', 'Facade', 'Power-Up Punch', 'Nuzzle', 'Protect', 
       'Metal Sound', 'Endeavor', 'Attract', 'Substitute', 'Endure', 
       'Tearful Look', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Flail', 'Tearful Look'],
+    ],
   }),
   'potw-849': ensurePkmnBuilder({
     species: 'Toxtricity', type1: 'Electric', type2: 'Poison', 
@@ -1202,6 +1219,9 @@ export const galarBuilder = {
       'Protect', 'Swagger', 'Thunder Wave', 'Screech', 'Metal Sound', 
       'Endeavor', 'Attract', 'Substitute', 'Shift Gear', 'Endure', 
       'Venom Drench', 'Taunt', 'Tearful Look', 
+    ],
+    novelMoves: [[],
+      ['Boomburst', 'Shift Gear'],
     ],
     gmax: {
       gmaxMove: 'G-Max Stun Shock',
@@ -1779,8 +1799,10 @@ export const galarBuilder = {
       'Protect', 'Swagger', 'Flatter', 'Thunder Wave', 'Nasty Plot', 
       'Agility', 'Tickle', 'Quick Attack', 'Fake Out', 'Attract', 
       'Substitute', 'Endure', 'Electric Terrain', 'Taunt', 'Fake Tears', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Bullet Seed', 'Flatter'],
+    ],
   }),
   'potw-877-hangry': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
@@ -1796,8 +1818,10 @@ export const galarBuilder = {
       'Protect', 'Swagger', 'Flatter', 'Thunder Wave', 'Nasty Plot', 
       'Agility', 'Tickle', 'Quick Attack', 'Fake Out', 'Attract', 
       'Substitute', 'Endure', 'Electric Terrain', 'Taunt', 'Fake Tears', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Bullet Seed', 'Flatter'],
+    ],
   }),
   'potw-878': ensurePkmnBuilder({
     species: 'Cufant', type1: 'Steel', 
@@ -1982,7 +2006,7 @@ export const galarBuilder = {
   }),
   'potw-888': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 110, syncableForms: ['hero_of_many_battles', 'crowned_sword'], needForm: 'hero_of_many_battles',
     eggGroup: [], eggCycles: -1,
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
@@ -1998,7 +2022,7 @@ export const galarBuilder = {
   }),
   'potw-888-crowned_sword': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 110,
     eggGroup: [], eggCycles: -1,
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
@@ -2014,7 +2038,7 @@ export const galarBuilder = {
   }),
   'potw-889': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 210, syncableForms: ['hero_of_many_battles', 'crowned_shield'], needForm: 'hero_of_many_battles',
     eggGroup: [], eggCycles: -1,
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
@@ -2031,7 +2055,7 @@ export const galarBuilder = {
   }),
   'potw-889-crowned_shield': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 210,
     eggGroup: [], eggCycles: -1,
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
@@ -2141,7 +2165,7 @@ export const galarBuilder = {
   }),
   'potw-893': ensurePkmnBuilder({
     species: 'Zarude', type1: 'Dark', type2: 'Grass', 
-    tiers: ['Traditional', 'Crown Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 70, syncableForms: ['dada'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `Within dense forests, this Pokémon lives in a pack with others of its kind. It's incredibly aggressive, and the other Pokémon of the forest fear it.`,
@@ -2154,7 +2178,10 @@ export const galarBuilder = {
       'Superpower', 'Dark Pulse', 'Protect', 'Swagger', 'Bulk Up', 
       'Nasty Plot', 'Sunny Day', 'Substitute', 'Endure', 'Grassy Terrain', 
       'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Jungle Healing'],
+    ],
   }),
   'potw-894': ensurePkmnBuilder({
     species: 'Regieleki', type1: 'Electric', 
