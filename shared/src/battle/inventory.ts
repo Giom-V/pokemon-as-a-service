@@ -652,7 +652,7 @@ export const Inventory: Inventory = {
   },
   /* OTHER HELD ITEMS */
   amuletcoin: {
-    onAfterCasterMove: (inp) => {
+    onAfterCasterMoveOnce: (inp) => {
       // There's no access to field at start of match.
       inp.field.sides[inp.prefix].goldCoins = true
       return new Log()
@@ -711,7 +711,7 @@ export const Inventory: Inventory = {
       move.power *= 1.3
       return new Log()
     },
-    onAfterCasterMove: ({caster}) => {
+    onAfterCasterMoveOnce: ({caster}) => {
       return logDamage(caster, caster.totalHp / 10, true)
     },
   },
@@ -760,10 +760,9 @@ export const Inventory: Inventory = {
       return new Log()
     },
   },
-  quickclaw: {
-      },
+  quickclaw: {},
   shellbell: {
-    onAfterCasterMove: ({caster}, _, damage: number) => {
+    onAfterCasterMoveOnce: ({caster}, _, damage: number) => {
       return logHeal(caster, damage / 8)
     }
   },

@@ -719,6 +719,10 @@ export function attack(params: AttackParams): Log {
         log.push(targetAbility.onMoveHit?.(caster, target, moveInput))
       }
     })
+    // Will this be a problem for certain ally moves?
+    if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMoveOnce && !field.magicRoom) {
+      log.push(casterItem.onAfterCasterMoveOnce(moveInput, caster.heldItemConsumed, adjustedDmg))
+    }
     log.push(statusLog)
     log.push(tempStatusLog)
   }

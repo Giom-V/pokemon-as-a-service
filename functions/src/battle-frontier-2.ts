@@ -19,7 +19,7 @@ import { F } from '../../shared/src/server-types'
 import { raidBattleSettings } from './battle-raid.utils'
 import { sendNotification } from './notifications'
 import { item } from '../../shared/src/sprites'
-import { matchup, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-controller'
+import { matchup, ExecuteLog, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-controller'
 import * as PI from '../../shared/src/type-pokemon-ids'
 
 
