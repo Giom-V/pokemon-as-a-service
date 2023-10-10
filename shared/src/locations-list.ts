@@ -1737,6 +1737,16 @@ export const Globe = {
     weatherAutumn:{Cloudy:0.175,Thunderstorm:0.025,Rain:0.125,Snow:0.025,Fog:0.2, Windy: 0.05},
     weatherWinter:{"Diamond Dust":0.005,Rain:0.05,Cloudy:0.2,Fog:0.2,Snow:0.2, Windy: 0.05}
   }),
+  'US-SJC': assert<Location>({
+    label: 'San Jose', region: 'North America', terrain: 'Urban', flag: '🇺🇸', id: 157,
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 33.34, longitude: -121.89,
+    fact: 'The first radio broadcasting station was placed in this city.',
+    weatherSpring:{Thunderstorm:0.05,Rain:0.025,Cloudy:0.125,'Heat Wave':0.05},
+    weatherSummer:{Cloudy:0.1,Rain:0.01,Thunderstorm:0.06,'Heat Wave':0.075},
+    weatherAutumn:{Rain:0.025,'Heat Wave':0.05,Cloudy:0.1},
+    weatherWinter:{Thunderstorm:0.075,Rain:0.05,Cloudy:0.1},
+  }),
   'US-SVL': assert<Location>({
     label:"Sunnyvale", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 148,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
