@@ -238,7 +238,11 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
           voyage: vid
         })
         const docId = res.data.docId
-        window.location.search = docId
+        this.router.navigate(['/multiplayer/voyages'], {
+          queryParams: {
+            [docId]: docId,
+          }
+        })
       } catch (e) {
         this.snackbar.open(e, '', { duration: 5000 })
       } finally {

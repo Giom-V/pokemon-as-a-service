@@ -9,6 +9,7 @@ import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import dowseBadges from '../../../../../shared/src/dowsing-badges';
 import { GtsTradeComponent } from 'src/app/ui/gts-trade/gts-trade.component';
+import { Event, NavigationEnd, Router } from '@angular/router';
 
 interface TradeOffer {
   id?: string
@@ -48,32 +49,32 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
-    if (window.location.search) {
-      this.roomId = window.location.search
-        .replace('web%2Btrade:', '')
-        .replace('//', '')
-        .replace('?', '')
-        .replace('=', '')
-      this.hostOrJoin(this.roomId)
-    } else {
-      this.firebase.subscribeUser(user => {
-        if (user) {
-          this.firebase.dbSearch('trades', {
-            ops: [
-              ['host.id', '==', this.firebase.getUid()],
-              ['active', '==', true]
-            ]
-          }, (snapshot) => {
-            const docs = snapshot.docs
-            this.activeTradeRooms = docs.map(doc => [doc.id, doc.data()])
-            console.log(`Found ${docs.length} open trade rooms`, this.activeTradeRooms)
-          })
+    this.router.events.subscribe((event: Event) => {
+      if (event instanceof NavigationEnd) {
+        if (this.roomId) {
+          this.hostOrJoin(this.roomId)
         }
-      })
-    }
+
+        this.firebase.subscribeUser(user => {
+          if (user) {
+            this.firebase.dbSearch('trades', {
+              ops: [
+                ['host.id', '==', this.firebase.getUid()],
+                ['active', '==', true]
+              ]
+            }, (snapshot) => {
+              const docs = snapshot.docs
+              this.activeTradeRooms = docs.map(doc => [doc.id, doc.data()])
+              console.log(`Found ${docs.length} open trade rooms`, this.activeTradeRooms)
+            })
+          }
+        })
+      }
+    })
   }
 
   ngAfterViewInit(): void {
@@ -109,7 +110,11 @@ export class PageTradeComponent implements OnInit, AfterViewInit {
         const res = await this.firebase.exec('trade_room_create')
         const {roomId} = res.data
         this.roomId = roomId
-        window.location.search = roomId
+        this.router.navigate(['/multiplayer/trade'], {
+          queryParams: {
+            [roomId]: roomId,
+          }
+        })
         console.log(res.data)
       } catch (e: any) {
         this.snackbar.open(e.message, '', {duration: 5000})

@@ -565,7 +565,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
       try {
         const res = await this.firebase.exec('raid_create', {rating})
         const {raidId} = res.data
-        window.location.search = raidId
+        this.router.navigate(['/raids'], {
+          queryParams: {
+            [raidId]: raidId,
+          }
+        })
       } catch (e: any) {
         this.snackbar.open(e.message, '', {duration: 5000})
       } finally {
