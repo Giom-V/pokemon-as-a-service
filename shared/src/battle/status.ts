@@ -1399,8 +1399,10 @@ const RaidTotem = assert<Status>({
     log.add(`The opposing ${battler.species} unleashed its power`)
     battler.statBuffs.attack++
     battler.statBuffs.spAttack++
+    battler.statBuffs.speed++
     log.add(`The opposing ${battler.species}'s attack rose.`)
     log.add(`The opposing ${battler.species}'s special attack rose.`)
+    log.add(`The opposing ${battler.species}'s speed rose.`)
     log.add("Yikes, this looks like a problem.")
     return log
   }
