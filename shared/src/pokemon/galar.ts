@@ -1438,6 +1438,10 @@ export const galarBuilder = {
       'Fake Out', 'Attract', 'Substitute', 'Wonder Room', 'Endure', 
       'Confide', 'Taunt', 'Fake Tears', 
     ],
+    novelMoves: [[],
+      // ['Reflect'],
+      // ['Light Screen'],
+    ],
     gmax: {
       gmaxMove: 'G-Max Snooze',
       pokedex: `By transforming its leg hair, this Pokémon delivers power-packed drill kicks that can bore huge holes in Galar's terrain.`,

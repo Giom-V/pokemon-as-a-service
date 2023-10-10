@@ -46,8 +46,7 @@ export const paldeaBuilder = {
     eggBase: 'potw-216', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It crossed the sea and drifted ashore in a new land. Surviving in this place led it to take on a unique appearance and gain special powers.`,
     hp: 113, attack: 70, defense: 120, spAttack: 135, spDefense: 65, speed: 52,
-    // move: ['Earth Power', 'Blood Moon'],
-    move: ['Earth Power', 'Double-Edge'],
+    move: ['Earth Power', 'Blood Moon'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Double-Edge', 'Dig', 'Earthquake', 'Fury Cutter', 'Swift', 
@@ -1228,8 +1227,7 @@ export const paldeaBuilder = {
     tiers: [/* 'SV DLC Cup' */],
     pokedex: `Dipplin is two creatures in one Pokémon. Its evolution was triggered by a special apple grown only in one place.`,
     hp: 80, attack: 80, defense: 110, spAttack: 95, spDefense: 80, speed: 40,
-    move: ['Grav Apple'],
-    // move: ['Syrup Bomb', 'Dragon Pulse'],
+    move: ['Syrup Bomb', 'Dragon Pulse'],
     moveTMs: [],
   }),
   'potw-1012': ensurePkmnBuilder({
@@ -1249,8 +1247,7 @@ export const paldeaBuilder = {
     syncableForms: [...Array(30).fill('unremarkable'), 'masterpiece'], needForm: true, evolveTo: ['potw-1013'],
     pokedex: `It pretends to be tea, trying to fool people into drinking it so it can drain their life-force. Its ruse is generally unsuccessful.`,
     hp: 71, attack: 60, defense: 106, spAttack: 121, spDefense: 80, speed: 70,
-    // move: ['atcha Gotcha', 'Shadow Ball'],
-    move: ['Leaf Storm', 'Shadow Ball'],
+    move: ['Matcha Gotcha', 'Shadow Ball'],
     moveTMs: [],
   }),
   'potw-1014': ensurePkmnBuilder({
@@ -1286,8 +1283,7 @@ export const paldeaBuilder = {
     tiers: [/* 'SV DLC Cup' */],
     pokedex: `This Pokémon's type changes based on which mask it's wearing. It confounds its enemies with nimble movements and kicks.`,
     hp: 80, attack: 120, defense: 84, spAttack: 60, spDefense: 96, speed: 110,
-    // move: ['Ivy Cudgel'],
-    move: ['Vine Whip'],
+    move: ['Ivy Cudgel'],
     moveTMs: [],
   }),
   'potw-1096': ensurePkmnBuilder({
@@ -1296,7 +1292,6 @@ export const paldeaBuilder = {
     tiers: [/* 'SV DLC Cup' */],
     pokedex: `This Pokémon's type changes based on which mask it's wearing. It confounds its enemies with nimble movements and kicks.`,
     hp: 80, attack: 120, defense: 84, spAttack: 60, spDefense: 96, speed: 110,
-    // move: ['Ivy Cudgel'],
     move: ['Vine Whip'],
     moveTMs: [],
   }),
@@ -1332,6 +1327,7 @@ export const paldeaBuilder = {
   }),
 }
 
+// Alternate forms are mostly clones of the original
 paldeaBuilder['potw-925-family_of_three'] = {...paldeaBuilder['potw-925']}
 paldeaBuilder['potw-925-family_of_three'].pokedex = `They build huge nests with many rooms that are used for different purposes, such as eating and sleeping.`
 
