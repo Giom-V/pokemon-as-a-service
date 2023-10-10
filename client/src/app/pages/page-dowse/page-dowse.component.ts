@@ -167,6 +167,7 @@ export class PageDowseComponent implements OnInit, OnDestroy {
           }
         }
       }
+      this.firebase.refreshUser()
     } catch (e: any) {
       this.dowseType = DowseType.ERROR
       this.textRes = e.message
@@ -185,6 +186,7 @@ export class PageDowseComponent implements OnInit, OnDestroy {
         })
         this.res.api = res.data
         this.dowseType = DowseType.RADIO_ANS
+        this.firebase.refreshUser()
       } catch (e: any) {
         this.dowseType = DowseType.ERROR
         this.textRes = e.message
