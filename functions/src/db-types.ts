@@ -79,8 +79,9 @@ export namespace Users {
     evolutionCount?: number|FieldValue
     restorationCount?: number|FieldValue
     formChangeCount?: number|FieldValue
-    // Custom moma badges that the user may have, which we need to sync
-    momaBadges?: string[]|FieldValue
+    // Custom badges that the user may have, which we need to sync
+    customBadges?: string[]|FieldValue
+    wonderTradeCount?: number|FieldValue
   }
 }
 

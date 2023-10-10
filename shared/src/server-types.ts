@@ -297,8 +297,12 @@ export namespace Users {
       researchCompleted: number
       currentBadgesLength: number
     }
-    // Custom moma badges that the user may have, which we need to sync
-    momaBadges?: string[]
+    /** Custom badges that the user may have, which we need to sync */
+    customBadges?: string[]
+    /** Metric for number of wonder trades made by player. */
+    lastWonderTrade?: number
+    /** Total number of wonder trades made by player. */
+    wonderTradeCount?: number
   }
 }
 
@@ -346,6 +350,23 @@ export interface PublicRaid {
 
 export interface PublicRaidsDoc {
   list: PublicRaid[]
+}
+
+export enum WonderTradeStatus {
+  UNKNOWN = 0,
+  ACTIVE = 1,
+  COMPLETED = 2,
+  DEACTIVATED = 3,
+}
+
+/**
+ * This represents a DB entry for Wonder Trade.
+ */
+export interface WonderTradeEntry {
+  userId: string
+  species: PokemonId
+  timestamp: number
+  state: WonderTradeStatus
 }
 
 export namespace F {
@@ -1044,6 +1065,16 @@ export namespace F {
       voyageId: string
       /** Raids are created at the end of a voyage. This is the link to that voyage. */
       raidId: string
+    }
+  }
+
+  export namespace WonderTradeUpload {
+    export interface Req {
+      species: PokemonId
+    }
+
+    export interface Res {
+      ok: 'ok'
     }
   }
 }

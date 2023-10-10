@@ -143,6 +143,10 @@ export const voyage_completion_cron = voyages.voyage_completion_cron
 export const voyage_claim2 = voyages.voyage_claim
 export const voyage_publicize = voyages.voyage_publicize
 
+import * as wonderTrade from './wonder-trade'
+export const wonder_trade_upload = wonderTrade.wonder_trade_upload
+export const wonder_trade_cron = wonderTrade.wonder_trade_cron
+
 import * as google from './google-tasks'
 // Modifies `pokemon` via txn
 export const admin_unown_cron = google.admin_unown_cron

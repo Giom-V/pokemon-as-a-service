@@ -5,7 +5,8 @@ import { OVALCHARM } from '../../../shared/src/quests';
 import { Users, BerryPlot } from '../../../shared/src/server-types';
 import { FirebaseService } from './service/firebase.service';
 
-export type Timeable = 'battle' | 'daycare' | 'research' | 'release' | 'raid' | 'gamecorner'
+export type Timeable = 'battle' | 'daycare' | 'research' |
+  'release' | 'raid' | 'gamecorner' | 'wondertrade'
 
 @Injectable({
   providedIn: 'root'
@@ -49,6 +50,7 @@ export class EngagementService {
       release: this.toUntil(60, this.releaser?.releasedTime, 'release'),
       raid: this.toUntil(30, this.user?.lastRaidDate, 'raid'),
       gamecorner: this.toNextGameCorner(),
+      wondertrade: this.toUntil(60 * 23, this.user?.lastWonderTrade, 'wondertrade'),
     }
   }
 
