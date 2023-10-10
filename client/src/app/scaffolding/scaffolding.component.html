@@ -86,12 +86,16 @@
         </span>
       </a>
       <a routerLink="/multiplayer/raids" routerLinkActive="activebutton" *ngIf="gate.raids">
-        <img class="icon" src="/images/sprites/icons/menu-raids.svg" />
-        <span class="label">Raids</span>
+        <span matBadge="{{completedUnclaimedRaids}}" [matBadgeHidden]="completedUnclaimedRaids === 0" matBadgeOverlap="true" matBadgePosition="after">
+          <img class="icon" src="/images/sprites/icons/menu-raids.svg" />
+          <span class="label">Raids</span>
+          </span>
       </a>
       <a routerLink="/multiplayer/voyages" routerLinkActive="activebutton" *ngIf="gate.voyages">
-        <img class="icon" src="/images/sprites/icons/menu-voyages.svg" />
-        <span class="label">Voyages</span>
+        <span matBadge="{{completedUnclaimedVoyages}}" [matBadgeHidden]="completedUnclaimedVoyages === 0" matBadgeOverlap="true" matBadgePosition="after">
+          <img class="icon" src="/images/sprites/icons/menu-voyages.svg" />
+          <span class="label">Voyages</span>
+        </span>
       </a>
       <!-- <a routerLink="/multiplayer/underground">Underground</a> -->
       <strong>Secret Base</strong>

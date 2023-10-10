@@ -100,6 +100,8 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   lastUserLocation: LocationId
   location: Location
   locationForecast: string = 'wb_sunny'
+  completedUnclaimedRaids = 0
+  completedUnclaimedVoyages = 0
 
   get questLabel() {
     const d = new Date()
@@ -191,6 +193,12 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
           .filter(([_, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)
           .length
         this.processBuddy(user)
+        this.completedUnclaimedRaids = user.notifications ?
+          user.notifications.filter(n => n.cat === 'RAID_CLAIM').length
+          : 0
+        this.completedUnclaimedVoyages = user.notifications ?
+          user.notifications.filter(n => n.cat === 'VOYAGE_COMPLETE').length
+          : 0
       } else {
         this.firestoreManual = false
       }
