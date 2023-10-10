@@ -35,6 +35,8 @@ export class AchievementsService {
   toast?: ElementRef<HTMLDivElement>
   events: AchievementEvent[]
   requirements?: Requirements;
+  completedUnclaimedQuests = 0
+  completedUnclaimedResearch = 0
 
   constructor(
     private firebase: FirebaseService,
@@ -148,11 +150,12 @@ export class AchievementsService {
   private async fetchProgress(user: Users.Doc, r: Requirements, progress: string[]) {
     const tasks: (() => Promise<void>)[] = []
     // RESEARCH
+    this.completedUnclaimedResearch = 0
     for (const [research, steps] of Object.entries(this.user.researchCurrent)) {
       const rquest = ACTIVE_RESEARCH[research]
       if (this.currentStats[research]) {
         if (this.currentStats[research] < steps) {
-          if (steps === rquest.steps) {
+          if (steps >= rquest.steps) {
             progress.push(`${rquest.title}: Completed!`)
           } else {
             progress.push(`${rquest.title}: (${steps}/${rquest.steps})`)
@@ -160,9 +163,13 @@ export class AchievementsService {
         }
       }
       this.currentStats[research] = steps
+      if (steps >= rquest.steps) {
+        this.completedUnclaimedResearch++
+      }
     }
 
     // QUESTS
+    this.completedUnclaimedQuests = 0
     for (const lquest of KEY_ITEM_QUESTS) {
       if (this.user.hiddenItemsFound.includes(lquest.docId)) continue // Already done
       if (!this.user.hiddenItemsFound.includes(lquest.gate)) continue // Ignore
@@ -178,6 +185,9 @@ export class AchievementsService {
           }
         }
         this.currentStats[lquest.badge] = stats.steps
+        if (stats.completed) {
+          this.completedUnclaimedQuests++
+        }
       }))
     }
 
@@ -196,6 +206,9 @@ export class AchievementsService {
           }
         }
         this.currentStats[lquest.badge] = stats.steps
+        if (stats.completed) {
+          this.completedUnclaimedQuests++
+        }
       }))
     }
 

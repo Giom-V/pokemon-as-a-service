@@ -107,6 +107,14 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     return 'Achievements'
   }
 
+  get completedUnclaimedQuests() {
+    return this.achievements.completedUnclaimedQuests
+  }
+
+  get completedUnclaimedResearch() {
+    return this.achievements.completedUnclaimedResearch
+  }
+
   constructor(
     private firebase: FirebaseService,
     private dialogs: ManagerService,
