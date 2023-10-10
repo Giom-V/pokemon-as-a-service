@@ -22,8 +22,6 @@ export class PagePokemonComponent implements OnDestroy {
   selectMultiple: boolean = false
   enableTag = false
   customTags?: string[] = []
-  view: 'array' | 'map' = 'array'
-  viewMap: boolean = false
   pokemon: [PokemonId, number][] = []
   locationBroken = false
   abnormalBadges: Badge[] = []
@@ -63,14 +61,6 @@ export class PagePokemonComponent implements OnDestroy {
           }
         }
         // Quick compute sum
-        const sum = this.pokemon.map(([_, value]) => value).reduce((prev, curr) => prev + curr)
-        if (sum > 5_000 && localStorage['page-pokemon.viewMap'] !== 'false') {
-          // For people with a LOT of Pokemon, just don't bother inflating them
-          this.viewMap = true
-        }
-        if (localStorage['page-pokemon.viewMap'] === 'true') {
-          this.viewMap = true
-        }
         this.customTags = user.customTags
         // Open tutorial
         if (Object.keys(user.pokemon).length <= 3) {
@@ -89,12 +79,6 @@ export class PagePokemonComponent implements OnDestroy {
 
   getLabel(pkmn: PokemonId) {
     return new Badge(pkmn).toLabel()
-  }
-
-  updateSettings() {
-    setTimeout(() => {
-      localStorage['page-pokemon.viewMap'] = this.viewMap
-    }, 33)
   }
 
   tag() {
