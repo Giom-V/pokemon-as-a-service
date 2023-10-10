@@ -193,6 +193,24 @@ function craftHisuiCake(input: ItemId, output: ItemId): Recipe {
   }
 }
 
+function craftPaldeanSandwich(ingredients: ItemId[], output: ItemId): Recipe {
+  const input: Partial<Record<ItemId, number>> = {}
+  ingredients.forEach(i => {
+    input[i] = 1
+  })
+  return {
+    category: 'bait',
+    input,
+    output,
+    unlocked: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+        msg: 'Professor Magnola speaks of the ancient Hisui region.'
+      }]
+    }
+  }
+}
+
 export const Recipes = {
   pokeball: assert<Recipe>({
     category: 'crafting',
@@ -765,6 +783,7 @@ export const Recipes = {
   'tm-027': craftTm('tm-Icy Wind', [['tmm_snom', 3], ['tmm_snover', 3]]),
   'tm-030': craftTm('tm-Swift', [['tmm_fletchling', 3]]),
   // 'tm-031': craftTm('tm-Rock Tomb', [['rockruffrock', 3], ['klawfclaw', 3]]),
+  'tm-032': craftTm('tm-Focus Punch', [['tmm_timburr', 3], ['tmm_jangmoo', 3]]),
   // 'tm-034': craftTm('tm-Overheat', [['tmm_litleo', 5], ['tmm_numel', 3], ['capsakidseed', 3]]),
   // 'tm-035': craftTm('tm-Facade', [['tmm_komala', 3], ['tinkatinkhair', 3], ['stantlerhair', 3]]),
   'tm-036': craftTm('tm-Aerial Ace', [['tmm_starly', 3], ['tmm_fletchling', 3]]),
@@ -783,14 +802,18 @@ export const Recipes = {
   'tm-067': craftTm('tm-Psyshock', [['tmm_meditite', 3], ['tmm_spoink', 3], ['tmm_drowzee', 3]]),
   'tm-070': craftTm('tm-Giga Impact', [['tmm_tauros', 8], ['tmm_zangoose', 5], ['tmm_slakoth', 3]]),
   // 'tm-072': craftTm('tm-Liquidation', [['tmm_arrokuda', 3], ['wiglettsand', 3], ['tmm_buizel', 3]]),
+  'tm-074': craftTm('tm-Solar Blade', [['tmm_seedot', 4], ['tmm_sewaddle', 2]]),
   // 'tm-076': craftTm('tm-Phantom Force', [['tmm_sinistea', 5], ['shuppetscrap', 3], ['greavardwax', 3]]),
   // 'tm-077': craftTm('tm-Dragon Pulse', [['tmm_goomy', 5], ['swablufluff', 3], ['tatsugiriscales', 3]]),
   // 'tm-078': craftTm('tm-Dazzling Gleam', [['hatennadust', 3], ['swablufluff', 3], ['fidoughfur', 3]]),
   // 'tm-079': craftTm('tm-Fly', [['squawkabillyfeathre', 3], ['bombirdierfeather', 3], ['ruffletfeather', 3]]),
+  'tm-090': craftTm('tm-Icicle Spear', [['tmm_swinub', 3], ['tmm_snorunt', 3]]),
   'tm-095': craftTm('tm-Fire Spin', [['tmm_growlithe', 3], ['tmm_torkoal', 3]]),
+  'tm-096': craftTm('tm-Sand Tomb', [['tmm_sandshrew', 3], ['tmm_diglett', 2]]),
   // 'tm-100': craftTm('tm-Surf', [['finneonscales', 5], ['finizenmucus', 3], ['wiglettsand', 3]]),
   'tm-106': craftTm('tm-Waterfall', [['tmm_magikarp', 5], ['tmm_basculin', 3], ['tmm_arrokuda', 3]]),
   'tm-110': craftTm('tm-Dark Pulse', [['tmm_zorua', 3], ['tmm_impidimp', 3], ['tmm_spiritomb', 3]]),
+  'tm-111': craftTm('tm-Weather Ball', [['tmm_vulpix', 3], ['tmm_petilil', 3]]),
   // 'tr-001': craftTr('tr-Protect', [['lechonkhair', 3], ['tmm_scatterbug', 3]]),
   // 'tr-007': craftTr('tr-Thunder Wave', [['tmm_mareep', 3], ['pawmifur', 3]]),
   'tr-008': craftTr('tr-Metronome', [['tmm_igglybuff', 3], ['tmm_happiny', 3]]),
@@ -814,10 +837,12 @@ export const Recipes = {
   'tr-035': craftTr('tr-Sandstorm', [['tmm_hippopotas', 3], ['tmm_silicobra', 3], ['tmm_sandyghast', 3]]),
   // 'tr-036': craftTr('tr-Reflect', [['tmm_drowzee', 3], ['flittledown', 3]]),
   'tr-037': craftTr('tr-Light Screen', [['tmm_magnemite', 3], ['tmm_voltorb', 3]]),
+  'tr-039': craftTr('tr-Haze', [['tmm_feebas', 2]]),
   'tr-046': craftTr('tr-Charm', [['azurillfur', 3], ['teddiursaclaw', 3]]),
   'tr-052': craftTr('tr-Switcheroo', [['tmm_shuppet', 3], ['tmm_sableye', 3], ['tmm_sinistea', 3]]),
   'tr-053': craftTr('tr-Trick Room', [['tmm_hatenna', 3], ['tmm_bronzor', 3], ['tmm_gothita', 3]]),
   // 'tr-054': craftTr('tr-Tailwind', [['ruffletfeather', 3], ['rookideefeather', 3], ['bombirdierfeather', 3]]),
+  'tr-059': craftTr('tr-Knock Off', [['tmm_corphish', 4], ['tmm_seedot', 4]]),
   'tr-060': craftTr('tr-Substitute', [['tmm_mimikyu', 3], ['azurillfur', 3], ['tmm_falinks', 3]]),
   'tr-077': craftTr('tr-Endure', [['tmm_scatterbug', 3]]),
   'tr-079': craftTr('tr-Imprison', [['tmm_bronzor', 3], ['tmm_zorua', 3]]),

@@ -9,6 +9,7 @@ import asLiterals from "./as-literals"
 import { CATCH_CHARM_GSC, CATCH_CHARM_SM, CATCH_CHARM_SWSH, Requirements } from './legendary-quests'
 import { Nature } from './badge3'
 import { GALAR_INGREDIENTS, SWEETS, MINTS } from './prizes'
+import { Pokemon } from './badge'
 
 /**
  * Represents an item, something in the player inventory.
@@ -1291,7 +1292,22 @@ const ITEMS_OTHER = {
     label: 'Malicious Armor', category: 'items',
     description: 'The armor once worn by a malicious antagonist. A certain Pokémon is eager to don it.',
     buy: 0, sell: 6,
-  }
+  },
+  syrupyapple: {
+    label: 'Syrupy Apple', category: 'items',
+    description: 'An apple oozing in caramel. Be careful when picking up! A certain Pokémon is eager to eat it.',
+    buy: 0, sell: 3,
+  },
+  teacupunremarkable: {
+    label: 'Unremarkable Teacup', category: 'items',
+    description: 'A rudimentary teacup mass produced and sold around the world. Tea, or a certain Pokémon, can go inside.',
+    buy: 0, sell: 4,
+  },
+  teacupmasterpiece: {
+    label: 'Masterpiece Teacup', category: 'items',
+    description: 'A well-crafted artisnal teacup which is one-of-a-kind. Tea, or a certain Pokémon, can go inside.',
+    buy: 0, sell: 9,
+  },
 }
 
 const BERRY_SIMPLE = (label, description, battle = true, functional = false): Berry => {
@@ -1465,97 +1481,81 @@ const ITEMS_FERTILIZER = {
     label: 'Growth Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time and yield',
     buy: 3, sell: 1,
-     
   }),
   dampmulch: assert<Item>({
     label: 'Damp Mulch', category: 'fertilizer',
     description: 'A mulch that increases growth time and yield',
     buy: 3, sell: 1,
-     
   }),
   stablemulch: assert<Item>({
     label: 'Stable Mulch', category: 'fertilizer',
     description: 'A mulch that removes the chance of mutations',
     buy: 3, sell: 1,
-     
   }),
   gooeymulch: assert<Item>({
     label: 'Gooey Mulch', category: 'fertilizer',
     description: 'A mulch that slightly increases mutation rate and yield',
     buy: 3, sell: 1,
-     
   }),
   amazemulch: assert<Item>({
     label: 'Amaze Mulch', category: 'fertilizer',
     description: 'A mulch that doubles the chance of mutation',
     buy: 3, sell: 1,
-     
   }),
   boostmulch: assert<Item>({
     label: 'Boost Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time',
     buy: 3, sell: 1,
-     
   }),
   richmulch: assert<Item>({
     label: 'Rich Mulch', category: 'fertilizer',
     description: 'A mulch that increases yield',
     buy: 3, sell: 1,
-     
   }),
   surprisemulch: assert<Item>({
     label: 'Surprise Mulch', category: 'fertilizer',
     description: 'A mulch that guarantees mutations',
     buy: 3, sell: 1,
-     
   }),
   honey: assert<Item>({
     label: 'Sweet Honey', category: 'fertilizer',
     description: 'A mulch that triples the chance of mutations',
     buy: 3, sell: 1,
-     
   }),
   apricorncompost: assert<Item>({
     label: 'Apricorn Compost', category: 'fertilizer',
     description: 'A nutty compost that decreases the time and increases the yield for Apricorns',
     buy: 3, sell: 1,
-     
   }),
   featheredmulch: assert<Item>({
     label: 'Feathered Mulch', category: 'fertilizer',
     description: 'A mulch that seems to have loose feathers. It increases growth time and yield.',
     buy: 3, sell: 1,
-     
   }),
   classicmulch: assert<Item>({
     label: 'Classic Mulch', category: 'fertilizer',
     description: 'A mulch that smells unpleasant. It decreases growth time.',
     buy: 3, sell: 1,
-     
   }),
   pokesnack: assert<Item>({
     label: 'Poké Snack', category: 'fertilizer',
     description: 'Shreds of food that increase yield slightly.',
     buy: 3, sell: 1,
-     
   }),
   berrymulch: assert<Item>({
     label: 'Berry Mulch', category: 'fertilizer',
     description: 'A mulch made from berries that increases yield slightly.',
     buy: 3, sell: 1,
-     
   }),
   pokebeans: assert<Item>({
     label: 'Beans', category: 'fertilizer',
     description: 'A mulch made of ground-up beans. It decreases growth time.',
     buy: 3, sell: 1,
-     
   }),
   curryfertilizer: assert<Item>({
     label: 'Curry Fertilizer', category: 'fertilizer',
     description: 'A fertilizer made from the remnants of a Galarian dish. It increases growth yield.',
     buy: 3, sell: 1,
-     
   }),
 }
 
@@ -2312,6 +2312,46 @@ const ITEMS_BATTLE = {
     description: 'For multi-use moves, this gives the user a bit of luck and will hit more times.',
     buy: 0, sell: 9, battle: true,
   },
+  fairyfeather: {
+    label: 'Fairy Feather', category: 'battle',
+    description: 'A feather which glistens in the light. When held, Fairy-type moves get boosted.',
+    buy: 0, sell: 6, battle: true,
+  },
+  mochimuscle: {
+    label: 'Muscle Mochi', category: 'battle',
+    description: 'A Pokémon will consume this mochi at the start of a battle. Its Attack stat will be temporarily raised.',
+    buy: 0, sell: 2, battle: true,
+  },
+  mochiresist: {
+    label: 'Resist Mochi', category: 'battle',
+    description: 'A Pokémon will consume this mochi at the start of a battle. Its Defense stat will be temporarily raised.',
+    buy: 0, sell: 2, battle: true,
+  },
+  mochigenius: {
+    label: 'Genius Mochi', category: 'battle',
+    description: 'A Pokémon will consume this mochi at the start of a battle. Its Special Attack stat will be temporarily raised.',
+    buy: 0, sell: 2, battle: true,
+  },
+  mochiclever: {
+    label: 'Clever Mochi', category: 'battle',
+    description: 'A Pokémon will consume this mochi at the start of a battle. Its Special Defense stat will be temporarily raised.',
+    buy: 0, sell: 2, battle: true,
+  },
+  mochiswift: {
+    label: 'Swift Mochi', category: 'battle',
+    description: 'A Pokémon will consume this mochi at the start of a battle. Its Speed stat will be temporarily raised.',
+    buy: 0, sell: 2, battle: true,
+  },
+  mochihealth: {
+    label: 'Health Mochi', category: 'battle',
+    description: 'A Pokémon will consume this mochi in a pinch to boost its health.',
+    buy: 0, sell: 2, battle: true,
+  },
+  mochifreshstart: {
+    label: 'Fresh-Start Mochi', category: 'battle',
+    description: 'A Pokémon will consume this mochi on the start of its second turn. Its stat changes will be reset.',
+    buy: 0, sell: 2, battle: true,
+  },
 }
 
 /**
@@ -3021,128 +3061,120 @@ const ITEMS_KEY = {
   squirtbottle: {
     label: 'Squirtbottle', category: 'key',
     description: 'A watering can shaped like a familiar Pokémon.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   devonscope: {
     label: 'Devon Scope', category: 'key',
     description: 'A high-tech lens from the Devon Corporation. It can see things invisible to the eye.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   berrypouch: {
     label: 'Berry Pouch', category: 'key',
     description: 'A small bag to store berry seeds to plant.',
-     
     buy: 0, sell: 0,
   },
   brokenmicrowave: {
     label: 'Broken Microwave', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenfan: {
     label: 'Broken Fan', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenfridge: {
     label: 'Broken Refrigerator', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenwasher: {
     label: 'Broken Washer', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenmower: {
     label: 'Broken Lawn Mower', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-     
     buy: 0, sell: 2,
     functional: true,
   },
   brokenlight: {
     label: 'Broken Lightbulb', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
-     
     buy: 0, sell: 1,
     functional: true,
   },
   unownreport: {
     label: 'Unown Report', category: 'key',
     description: 'An academic paper full of letters, but they are not quite letters...',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   gracidea: {
     label: 'Gracidea Flower', category: 'key',
     description: 'A pleasant smelling flower. A certain Pokémon likes it.',
-     
     buy: 0, sell: 1,
     functional: true,
   },
   darkstone: {
     label: 'Dark Stone', category: 'key',
     description: 'A dark stone.',
-      buy: 0, sell: 1,
+    buy: 0, sell: 1,
     functional: false,
   },
   lightstone: {
     label: 'Light Stone', category: 'key',
     description: 'A light stone.',
-      buy: 0, sell: 1,
+    buy: 0, sell: 1,
     functional: false,
   },
   dnasplicerblack: {
     label: 'DNA Splicers (Black)', category: 'key',
     description: 'An item that splices DNA between Kyurem and Zekrom.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
     functional: true,
   },
   dnasplicerwhite: {
     label: 'DNA Splicers (White)', category: 'key',
     description: 'An item that splices DNA between Kyurem and Reshiram.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
     functional: true,
   },
   revealglass: {
     label: 'Reveal Glass', category: 'key',
     description: 'A mirror that points to another world.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
     functional: true,
   },
   zygardecube: assert<SouvenirContainer>({
     label: 'Zygarde Cube', category: 'key',
     description: 'A box that holds strange lifeforms.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
     direct: true, isSouvenirContainer: true,
   }),
   ovalcharm: {
     label: 'Oval Charm', category: 'key',
     description: 'A charm that grants you special permissions in the day care.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   rotoencounter: {
     label: 'Swarms Charm', category: 'key',
     description: 'An upgrade to the Pokédex that lets you find swarms of Pokémon.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   megabracelet: {
     label: 'Mega Bracelet', category: 'key',
     description: `A bracelet with a stone embedded inside. It can help unlock a Pokémon's power.`,
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   pokemonboxlink: {
     label: 'Bank Account', category: 'key',
     description: 'A valid account for the Pokémon Bank.',
-      buy: 0, sell: 0,
+    buy: 0, sell: 0,
   },
   redorb: {
     label: 'Red Orb', category: 'key',
@@ -3361,6 +3393,26 @@ const ITEMS_KEY = {
     description: 'A book covered in violet letting. It appears to document predictions of the future.',
     buy: 0, sell: 0,
   }),
+  maskteal: {
+    label: 'Teal Mask', category: 'key',
+    description: 'A mask which may be held by Ogerpon during fights. Nothing changes when held.',
+    buy: 0, sell: 0, battle: true,
+  },
+  maskcornerstone: {
+    label: 'Cornerstone Mask', category: 'key',
+    description: 'A mask which may be held by Ogerpon in battle. It is made of Rock-type Tera Shards.',
+    buy: 0, sell: 0, battle: true,
+  },
+  maskhearthflame: {
+    label: 'Hearthflame Mask', category: 'key',
+    description: 'A mask which may be held by Ogerpon in battle. It is made of Fire-type Tera Shards.',
+    buy: 0, sell: 0, battle: true,
+  },
+  maskwellspring: {
+    label: 'Wellspring Mask', category: 'key',
+    description: 'A mask which may be held by Ogerpon in battle. It is made of Water-type Tera Shards.',
+    buy: 0, sell: 0, battle: true,
+  },
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
@@ -3415,7 +3467,8 @@ type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
   | 'Leaf' | 'Fragment' | 'Husk' | 'Tuft' | 'Screw' | 'Sparks' | 'Gem' | 'Tears'
   | 'Key' | 'Pollen' | 'Powder' | 'Rock' | 'Shell' | 'Scrap' | 'Sand' | 'Mud'
   | 'Parcel' | 'Chip' | 'Thread' | 'Berries' | 'Eyelash' | 'Fang' | 'Juice'
-  | 'Spines' | 'Mucus'
+  | 'Spines' | 'Mucus' | 'Stem' | 'Soot' | 'Wax' | 'Tarnish' | 'Seed'
+  | 'Salt' | 'Flaps' | 'Down' | 'Whisker'
 
 const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
   return assert<Item>({
@@ -3535,6 +3588,8 @@ const ITEMS_MATERIALS = {
   poppod: Placeholder({label: 'Pop Pod'}),
   vivichoke: Placeholder({label: 'Vivichoke'}),
   // TM Machine
+  tmm_sandshrew: PokemonMaterial('Sandshrew', 'Claw'),
+  tmm_vulpix: PokemonMaterial('Vulpix', 'Fur'),
   tmm_diglett: PokemonMaterial('Diglett', 'Dirt'),
   tmm_meowth: PokemonMaterial('Meowth', 'Fur'),
   tmm_growlithe: PokemonMaterial('Growlithe', 'Fur'),
@@ -3557,10 +3612,12 @@ const ITEMS_MATERIALS = {
   tmm_qwilfish: PokemonMaterial('Qwilfish', 'Spines'),
   tmm_sneasel: PokemonMaterial('Sneasel', 'Claw'),
   teddiursaclaw: PokemonMaterial('Teddiursa', 'Claw'),
+  tmm_swinub: PokemonMaterial('Swinub', 'Hair'),
   tmm_delibird: PokemonMaterial('Delibird', 'Parcel'),
   tmm_houndour: PokemonMaterial('Houndour', 'Fang'),
   tmm_phanpy: PokemonMaterial('Phanpy', 'Nail'),
   tmm_stantler: PokemonMaterial('Stantler', 'Hair'),
+  tmm_seedot: PokemonMaterial('Seedot', 'Stem'),
   tmm_slakoth: PokemonMaterial('Slakoth', 'Fur'),
   azurillfur: PokemonMaterial('Azurill', 'Fur'),
   tmm_meditite: PokemonMaterial('Meditite', 'Sweat'),
@@ -3572,10 +3629,13 @@ const ITEMS_MATERIALS = {
   tmm_cacnea: PokemonMaterial('Cacnea', 'Needle'),
   tmm_zangoose: PokemonMaterial('Zangoose', 'Claw'),
   tmm_swablu: PokemonMaterial('Swablu', 'Fluff'),
+  tmm_corphish: PokemonMaterial('Corphish', 'Shell'),
   tmm_barboach: PokemonMaterial('Barboach', 'Slime'),
   tmm_tropius: PokemonMaterial('Tropius', 'Leaf'),
+  tmm_feebas: PokemonMaterial('Feebas', 'Scales'),
   tmm_shuppet: PokemonMaterial('Shuppet', 'Scrap'),
   tmm_luvdisc: PokemonMaterial('Luvdisc', 'Scales'),
+  tmm_snorunt: PokemonMaterial('Snorunt', 'Fur'),
   tmm_starly: PokemonMaterial('Starly', 'Feather'),
   tmm_buizel: PokemonMaterial('Buizel', 'Fur'),
   tmm_shellos: PokemonMaterial('Shellos', 'Mucus'),
@@ -3590,6 +3650,9 @@ const ITEMS_MATERIALS = {
   tmm_finneon: PokemonMaterial('Finneon', 'Scales'),
   tmm_riolu: PokemonMaterial('Riolu', 'Fur'),
   tmm_snover: PokemonMaterial('Snover', 'Berries'),
+  tmm_sewaddle: PokemonMaterial('Sewaddle', 'Leaf'),
+  tmm_timburr: PokemonMaterial('Timburr', 'Sweat'),
+  tmm_petilil: PokemonMaterial('Petilil', 'Leaf'),
   tmm_basculin: PokemonMaterial('Basculin', 'Fang'),
   tmm_zorua: PokemonMaterial('Zorua', 'Fur'),
   tmm_gothita: PokemonMaterial('Gothita', 'Eyelash'),
@@ -3617,6 +3680,7 @@ const ITEMS_MATERIALS = {
   tmm_sandyghast: PokemonMaterial('Sandyghast', 'Sand'),
   tmm_mudbray: PokemonMaterial('Mudbray', 'Mud'),
   tmm_salandit: PokemonMaterial('Salandit', 'Gas'),
+  tmm_jangmoo: PokemonMaterial('Jangmo-o', 'Scales'),
   tmm_skwovet: PokemonMaterial('Skwovet', 'Fur'),
   tmm_rookidee: PokemonMaterial('Rookidee', 'Feather'),
   tmm_chewtle: PokemonMaterial('Chewtle', 'Claw'),
@@ -3632,6 +3696,28 @@ const ITEMS_MATERIALS = {
   tmm_falinks: PokemonMaterial('Falinks', 'Sweat'),
   tmm_pincurchin: PokemonMaterial('Pincurchin', 'Spines'),
   tmm_indeedee: PokemonMaterial('Indeedee', 'Fur'),
+  tmm_lechonk: PokemonMaterial('Lechonk', 'Hair'),
+  tmm_pawmi: PokemonMaterial('Pawmi', 'Hair'),
+  tmm_wattrel: PokemonMaterial('Wattrel', 'Feather'),
+  tmm_charcadet: PokemonMaterial('Charcadet', 'Soot'),
+  tmm_greavard: PokemonMaterial('Greavard', 'Wax'),
+  tmm_orthworm: PokemonMaterial('Orthworm', 'Tarnish'),
+  tmm_tadbulb: PokemonMaterial('Tadbulb', 'Mucus'),
+  tmm_capsakid: PokemonMaterial('Capsakid', 'Seed'),
+  tmm_klawf: PokemonMaterial('Klawf', 'Claw'),
+  tmm_tinkatink: PokemonMaterial('Tinkatink', 'Hair'),
+  tmm_nacli: PokemonMaterial('Nacli', 'Salt'),
+  tmm_toedscool: PokemonMaterial('Toedscool', 'Flaps'),
+  tmm_tandemaus: PokemonMaterial('Tandemaus', 'Fur'),
+  tmm_fidough: PokemonMaterial('Fidough', 'Fur'),
+  tmm_wiglett: PokemonMaterial('Wiglett', 'Sand'),
+  tmm_squawkabilly: PokemonMaterial('Squawkabilly', 'Feather'),
+  tmm_finizen: PokemonMaterial('Finizen', 'Mucus'),
+  tmm_flittle: PokemonMaterial('Flittle', 'Down'),
+  tmm_bombirdier: PokemonMaterial('Bombirdier', 'Feather'),
+  tmm_tatsugiri: PokemonMaterial('Tatsugiri', 'Scales'),
+  tmm_dondozo: PokemonMaterial('Dondozo', 'Whisker'),
+  tmm_frigibax: PokemonMaterial('Frigibax', 'Scales'),
 }
 
 function GalarIngredient(label: string, suffix: string): Item {
