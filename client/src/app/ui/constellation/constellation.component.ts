@@ -15,7 +15,7 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit() {
     let frame = 0
     this.flicker = setInterval(() => {
-      this.drawConstellationArceus(++frame)
+      this.drawConstellationPumpkaboo(++frame)
     }, 150)
   }
 
@@ -42,6 +42,75 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.fill()
   }
 
+  drawConstellationPumpkaboo(frame: number) {
+    if (!this.canvas) return
+    const ctx = this.canvas!.nativeElement.getContext('2d')
+    if (ctx === null) return    
+
+    ctx.clearRect(0, 0, 480, 480)
+    ctx.strokeStyle = '#ffffff'
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+    ctx.moveTo(190, 51)
+    ctx.lineTo(217, 72)
+    ctx.lineTo(239, 39)
+    ctx.lineTo(209, 13)
+    ctx.lineTo(153, 50)
+    ctx.lineTo(184, 130)
+    ctx.lineTo(142, 94)
+    ctx.moveTo(184, 130)
+    ctx.lineTo(258, 102)
+    ctx.moveTo(142, 94)
+    ctx.lineTo(114, 175)
+    ctx.lineTo(24, 170)
+    ctx.lineTo(68, 270)
+    ctx.lineTo(63, 324)
+    ctx.lineTo(136, 391)
+    ctx.lineTo(168, 376)
+    ctx.lineTo(213, 393)
+    ctx.lineTo(302, 344)
+    ctx.lineTo(317, 282)
+    ctx.lineTo(375, 172)
+    ctx.lineTo(261, 168)
+    ctx.lineTo(258, 102)
+    // Mouth
+    ctx.moveTo(141, 209)
+    ctx.lineTo(159, 195)
+    ctx.lineTo(182, 211)
+    ctx.stroke()
+    ctx.closePath()
+
+    this.star(ctx, 190, 51, 1, frame)
+    this.star(ctx, 217, 72, 3, frame)
+    this.star(ctx, 239, 39, 5, frame)
+    this.star(ctx, 209, 13, 7, frame)
+    this.star(ctx, 153, 50, 9, frame)
+    this.star(ctx, 184, 130, 2, frame)
+    this.star(ctx, 142, 94, 4, frame)
+    this.star(ctx, 258, 102, 6, frame)
+    this.star(ctx, 114, 175, 8, frame)
+    this.star(ctx, 24, 170, 1, frame)
+    this.star(ctx, 68, 270, 3, frame)
+    this.star(ctx, 63, 324, 5, frame)
+    this.star(ctx, 136, 391, 7, frame)
+    this.star(ctx, 168, 376, 9, frame)
+    this.star(ctx, 213, 393, 2, frame)
+    this.star(ctx, 302, 344, 4, frame)
+    this.star(ctx, 317, 282, 6, frame)
+    this.star(ctx, 375, 172, 8, frame)
+    this.star(ctx, 261, 168, 1, frame)
+    this.star(ctx, 258, 102, 3, frame)
+    // And eyes/body
+    this.star(ctx, 146, 174, 5, frame)
+    this.star(ctx, 201, 181, 7, frame)
+    this.star(ctx, 99, 309, 9, frame)
+    this.star(ctx, 225, 315, 2, frame)
+    // And mouth
+    this.star(ctx, 141, 209, 4, frame)
+    this.star(ctx, 159, 195, 6, frame)
+    this.star(ctx, 182, 211, 8, frame)
+  }
+
   drawConstellationArceus(frame: number) {
     if (!this.canvas) return
     const ctx = this.canvas!.nativeElement.getContext('2d')
@@ -51,6 +120,7 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.strokeStyle = '#ffffff'
     ctx.fillStyle = '#ffffff'
     ctx.beginPath()
+
     ctx.moveTo(298, 21)
     ctx.lineTo(235, 45)
     ctx.lineTo(174, 120)
