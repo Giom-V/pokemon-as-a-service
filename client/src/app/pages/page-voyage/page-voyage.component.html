@@ -47,13 +47,10 @@
 </mat-card>
 
 <collapsible-card *ngIf="!inVoyage">
-  <span title><mat-icon>science</mat-icon>Public Voyages</span>
+  <span title>Public Voyages</span>
   <p>
     Players are reaching out to the public, including <em>you</em>, to join
     their voyage.
-  </p>
-  <p>
-    This feature is still in development. Please report bugs.
   </p>
   <mat-spinner *ngIf="!processedPublicVoyages"></mat-spinner>
   <ul>

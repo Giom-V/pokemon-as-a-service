@@ -230,8 +230,20 @@ export type BattleItemId =
   'punchingglove' |
   'covertcloak' |
   'loadeddice' |
+  'fairyfeather' |
+  'mochimuscle' |
+  'mochiresist' |
+  'mochigenius' |
+  'mochiclever' |
+  'mochiswift' |
+  'mochihealth' |
+  'mochifreshstart' |
   'redorb' |
   'blueorb' |
+  'maskteal' |
+  'maskcornerstone' |
+  'maskhearthflame' |
+  'maskwellspring' |
   'venusaurite' |
   'charizarditex' |
   'charizarditey' |

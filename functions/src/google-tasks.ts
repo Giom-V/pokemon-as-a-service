@@ -114,7 +114,7 @@ async function syncBadgesToSheet(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, momaBadges, settings, pokemon} = doc.data() as Users.Doc
+      const {ldap, customBadges, settings, pokemon} = doc.data() as Users.Doc
       if (!pokemon) return // Player has no Pokemon!
       const badges = Object.entries(pokemon)
         .filter(([, c]) => c > 0)
@@ -166,7 +166,7 @@ async function syncBadgesToSheet(auth) {
       }
 
       // Add special badges for completing the Pokédex
-      momaBadges?.forEach(m => ldapList.add(m))
+      customBadges?.forEach(m => ldapList.add(m))
       /*
  
       */

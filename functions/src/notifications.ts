@@ -17,6 +17,7 @@ export interface Notification {
 }
 
 export function sendNotification(user: Users.Doc, details: Notification) {
+  if (!user) return // Bail
   if (!user.notifications) {
     user.notifications = []
   }

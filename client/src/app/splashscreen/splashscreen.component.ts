@@ -76,9 +76,9 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
       console.log(`Need login: ${this.needLogin}`)
       if (res.user) {
         setTimeout(() => {
-          // this.opacitySplash = '0'
+          this.opacitySplash = '0'
           setTimeout(() => {
-            // this.showSplash = 'none'
+            this.showSplash = 'none'
             this.isLoaded = true
           }, 500)
         }, 500)

@@ -2019,16 +2019,16 @@ export const Walking_Wake = 1009
 // 1010 potw-1010
 export const Iron_Leaves = 1010
 // 1011 potw-1011
-// undefined
+export const Dripplin = 1011
 // 1012 potw-1012
-// undefined
+export const Poltchageist = 1012
 // 1013 potw-1013
-// undefined
+export const Sinistcha = 1013
 // 1014 potw-1014
-// undefined
+export const Okidogi = 1014
 // 1015 potw-1015
-// undefined
+export const Monkidori = 1015
 // 1016 potw-1016
-// undefined
+export const Fezandipiti = 1016
 // 1017 potw-1017
-// undefined
+export const Ogerpon = 1017

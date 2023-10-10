@@ -3781,6 +3781,15 @@ function PaldeaIngredient(item: Partial<Item>): Item {
   }
 }
 
+function PaldeaSandwich(label: string, item: Partial<Item>): Item {
+  return {
+    label, category: 'bait',
+    description: 'A sandwich made of common ingredients, seasoned to perfection. Wild Pokémon may enjoy eating it.',
+    buy: 0, sell: 7,
+    ...item,
+  }
+}
+
 const ITEMS_INGREDIENTS = {
   // POFFINS
   poffinspicy: Poffin('Spicy Poffin',
@@ -3916,6 +3925,8 @@ const ITEMS_INGREDIENTS = {
   svcwasabi: PaldeaCondiment({ label: 'Wasabi', description: 'A condiment that is as spicy as horseradish but has superior flavor.' }),
   sviwatercress: PaldeaIngredient({ label: 'Watercress', description: "A highly bitter herb that only needs a few sprigs to give sandwiches a distinct flavor. It isn't for everyone." }),
   svibasil: PaldeaIngredient({ label: 'Basil', description: 'A bitter herb that only needs a few sprigs to give sandwiches a distinct flavor. It pairs well with tomatoes.' }),
+  // SV Sandwiches
+  // svsjambon: PaldeaSandwich('Jambon-Beurre', { description: 'A sandwich made with ham and butter, simple yet tasty.' })
 }
 
 function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {

@@ -348,6 +348,9 @@ export const Inventory: Inventory = {
   twistedspoon: {
     onCasterMove: boostType('Psychic')
   },
+  fairyfeather: {
+    onCasterMove: boostType('Fairy')
+  },
   /* BERRIES */
   pomeg: {},
   kelpsy: {},
@@ -2135,6 +2138,17 @@ export const Inventory: Inventory = {
   loadeddice: {},
   punchingglove: {},
   covertcloak: {},
+  mochimuscle: {},
+  mochiresist: {},
+  mochigenius: {},
+  mochiclever: {},
+  mochiswift: {},
+  mochihealth: {},
+  mochifreshstart: {},
+  maskteal: {},
+  maskcornerstone: {},
+  maskhearthflame: {},
+  maskwellspring: {},
 }
 
 // Add in all TM/TRs

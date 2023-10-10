@@ -406,7 +406,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   try {
     await db.runTransaction(async transaction => {
       const user = await transaction.get<Users.Doc>(userRef)
-      const {ldap, hiddenItemsFound, momaBadges, pokemon} = user.data()
+      const {ldap, hiddenItemsFound, customBadges, pokemon} = user.data()
       const getShinyCharm = (() => {
         for (let i = 1; i <= SHINY_CHARM_REGION_COUNTER; i++) {
           const {key, total} = regions[i]
@@ -443,24 +443,24 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
         }
       }
 
-      const updatedMomaBadges = momaBadges ?? []
+      const updatedCustomBadges = customBadges ?? []
       for (let i = 1; i <= regions.length; i++) {
         const r = regions[i]
         if (!r) continue
         if (pokedex && pokedex[r.key] >= r.total) {
-          updatedMomaBadges.push(`potw-dex-${r.key}`)
+          updatedCustomBadges.push(`potw-dex-${r.key}`)
         } else {
-          const dexIndex = updatedMomaBadges.indexOf(`potw-dex-${r.key}`)
+          const dexIndex = updatedCustomBadges.indexOf(`potw-dex-${r.key}`)
           if (dexIndex > -1) {
-            updatedMomaBadges.splice(dexIndex, 1)
+            updatedCustomBadges.splice(dexIndex, 1)
           }
         }
         if (registerShinyRegion(r)({ pokemon } as Requirements) === r.total) {
-          updatedMomaBadges.push(`potw-shiny-${r.key}`)
+          updatedCustomBadges.push(`potw-shiny-${r.key}`)
         } else {
-          const dexIndex = updatedMomaBadges.indexOf(`potw-shiny-${r.key}`)
+          const dexIndex = updatedCustomBadges.indexOf(`potw-shiny-${r.key}`)
           if (dexIndex > -1) {
-            updatedMomaBadges.splice(dexIndex, 1)
+            updatedCustomBadges.splice(dexIndex, 1)
           }
         }
       }
@@ -470,7 +470,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
       await transaction.update(userRef, {
         hiddenItemsFound,
         pokedex,
-        momaBadges: updatedMomaBadges,
+        customBadges: updatedCustomBadges,
       })
       console.log(`${userId} - Updated DB entry`)
     })

@@ -45,7 +45,7 @@ export function deduplicate(
   if (duplicates) return encounters.list
 
   const badges: ReadonlySet<BadgeId> = new Set(
-    inflate(pokemon)!.map(p => {
+    Object.keys(pokemon)!.map(p => {
       const b = new Badge(p)
       if (isLure) {
         b.personality.variant = undefined

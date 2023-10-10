@@ -1062,9 +1062,9 @@ export default
   'potw-837': [ 'potw-837', 'potw-838', 'potw-839' ],
   'potw-838': [ 'potw-838', 'potw-837', 'potw-839' ],
   'potw-839': [ 'potw-839', 'potw-838', 'potw-837' ],
-  'potw-840': [ 'potw-840', 'potw-841', 'potw-842' ],
-  'potw-841': [ 'potw-841', 'potw-840', 'potw-842' ],
-  'potw-842': [ 'potw-842', 'potw-840', 'potw-841' ],
+  'potw-840': [ 'potw-840', 'potw-841', 'potw-842', 'potw-1011' ],
+  'potw-841': [ 'potw-841', 'potw-840', 'potw-842', 'potw-1011' ],
+  'potw-842': [ 'potw-842', 'potw-840', 'potw-841', 'potw-1011' ],
   'potw-843': [ 'potw-843', 'potw-844' ],
   'potw-844': [ 'potw-844', 'potw-843' ],
   'potw-845': [ 'potw-845' ],
@@ -1142,7 +1142,7 @@ export default
   'potw-215-hisuian': [ 'potw-215-hisuian', 'potw-903' ],
   'potw-503-hisuian': [ 'potw-503-hisuian' ],
   'potw-549-hisuian': [ 'potw-549-hisuian' ],
-  'potw-550-white_stripe': [ 'potw-550-white_stripe' ],
+  'potw-550-white_stripe': [ 'potw-550-white_stripe', 'potw-902' ],
   'potw-570-hisuian': [ 'potw-570-hisuian', 'potw-571-hisuian' ],
   'potw-571-hisuian': [ 'potw-571-hisuian', 'potw-570-hisuian' ],
   'potw-628-hisuian': [ 'potw-628-hisuian' ],
@@ -1155,7 +1155,7 @@ export default
   'potw-899': [ 'potw-899' ],
   'potw-900': [ 'potw-900' ],
   'potw-901': [ 'potw-901' ],
-  'potw-902': [ 'potw-902' ],
+  'potw-902': [ 'potw-902', 'potw-550-white_stripe' ],
   'potw-902-male': [ 'potw-902-male' ],
   'potw-902-female': [ 'potw-902-female' ],
   'potw-903': [ 'potw-903', 'potw-215-hisuian' ],
@@ -1167,6 +1167,7 @@ export default
   'potw-128-blaze_breed': [ 'potw-128-blaze_breed' ],
   'potw-128-aqua_breed': [ 'potw-128-aqua_breed' ],
   'potw-194-paldean': [ 'potw-194-paldean', 'potw-980' ],
+  'potw-901-blood_moon': [ 'potw-901-blood_moon' ],
   'potw-906': [ 'potw-906' ],
   'potw-907': [ 'potw-907', 'potw-908' ],
   'potw-908': [ 'potw-908', 'potw-907' ],
@@ -1276,8 +1277,39 @@ export default
   'potw-1008': [ 'potw-1008' ],
   'potw-1009': [ 'potw-1009' ],
   'potw-1010': [ 'potw-1010' ],
+  'potw-1011': [ 'potw-1011', 'potw-840', 'potw-841', 'potw-842' ],
+  'potw-1012': [
+    'potw-1012',
+    'potw-1013',
+    'potw-1012-artisan',
+    'potw-1013-masterpiece'
+  ],
+  'potw-1013': [
+    'potw-1013',
+    'potw-1012',
+    'potw-1012-artisan',
+    'potw-1013-masterpiece'
+  ],
+  'potw-1014': [ 'potw-1014' ],
+  'potw-1015': [ 'potw-1015' ],
+  'potw-1016': [ 'potw-1016' ],
+  'potw-1017': [ 'potw-1017' ],
+  'potw-1096': [ 'potw-1096' ],
+  'potw-1097': [ 'potw-1097' ],
   'potw-1098': [ 'potw-1098' ],
   'potw-1099': [ 'potw-1099' ],
   'potw-925-family_of_three': [ 'potw-925-family_of_three' ],
-  'potw-982-three_segment': [ 'potw-982-three_segment' ]
+  'potw-982-three_segment': [ 'potw-982-three_segment' ],
+  'potw-1012-artisan': [
+    'potw-1012-artisan',
+    'potw-1013',
+    'potw-1012',
+    'potw-1013-masterpiece'
+  ],
+  'potw-1013-masterpiece': [
+    'potw-1013-masterpiece',
+    'potw-1013',
+    'potw-1012',
+    'potw-1012-artisan'
+  ]
 }
