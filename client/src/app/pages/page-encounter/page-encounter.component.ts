@@ -9,7 +9,6 @@ import { get } from '../../../../../shared/src/pokemon';
 import { F } from '../../../../../shared/src/server-types';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK, CATCH_CHARM_SM, CATCH_CHARM_XY, CATCH_CHARM_SWSH } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
-import { SHINY_LIST } from '../../../../../shared/src/shiny';
 import { LureId } from '../../../../../shared/src/gen/type-item';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -112,10 +111,6 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
       meltanbox: this.user.items.meltanbox > 0,
       campinggear: this.user.items.campinggear > 0 || this.user.ldap === 'fleker',
     }
-  }
-
-  get shinys() {
-    return SHINY_LIST.length
   }
 
   get currentSwarming() {

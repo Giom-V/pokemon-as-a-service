@@ -19,7 +19,6 @@ import { ManagerService } from '../dialogs/manager.service';
 import { FirebaseService } from '../service/firebase.service';
 import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from '../../../../shared/src/raid-bosses';
 import { AchievementEvent, AchievementsService } from '../service/achievements.service';
-import { SHINY_LIST } from '../../../../shared/src/shiny';
 import { ENCOUNTER_MAP, ENCOUNTER_CONDITION, HOLD_ITEMS } from '../../../../shared/src/gen/encounter-map';
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
 import { BAZAAR, ITEMS } from '../../../../shared/src/items-list';
@@ -138,7 +137,6 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     window['LEGENDARY_ITEM_QUESTS'] = LEGENDARY_ITEM_QUESTS
     window['ONEP_ACHIEVEMENTS'] = ONEP_ACHIEVEMENTS
     window['COMMUNITY_ACHIEVEMENTS'] = COMMUNITY_ACHIEVEMENTS
-    window['SHINY_LIST'] = SHINY_LIST
     window['HOLD_ITEMS'] = HOLD_ITEMS
     window['ENCOUNTER_MAP'] = ENCOUNTER_MAP
     window['ENCOUNTER_CONDITION'] = ENCOUNTER_CONDITION
