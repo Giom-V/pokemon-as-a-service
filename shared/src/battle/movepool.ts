@@ -5552,24 +5552,23 @@ export const Movepool: Movepool = {
     flavor: 'An ivy-wrapped cudgel strikes the foe with ferocity. The type of this move depends on the mask being worn.',
     aoe: 'Single Opponent',
     onGetType: (caster) => {
-      // if (!caster.heldItemKey) return 'Grass'
-      // return (() => {
-      //   switch (caster.heldItemKey) {
-      //     // case 'ogerponwellspring': {
-      //     //   return 'Water'
-      //     // }
-      //     // case 'ogerponhearthflame': {
-      //     //   return 'Fire'
-      //     // }
-      //     // case 'ogerponcornerstone': {
-      //     //   return 'Rock'
-      //     // }
-      //     default: {
-      //       return 'Grass'
-      //     }
-      //   }
-      // })()
-      return 'Grass'
+      if (!caster.heldItemKey) return 'Grass'
+      return (() => {
+        switch (caster.heldItemKey) {
+          case 'maskwellspring': {
+            return 'Water'
+          }
+          case 'maskhearthflame': {
+            return 'Fire'
+          }
+          case 'maskcornerstone': {
+            return 'Rock'
+          }
+          default: {
+            return 'Grass'
+          }
+        }
+      })()
     },
   },
   'Jaw Lock': {
