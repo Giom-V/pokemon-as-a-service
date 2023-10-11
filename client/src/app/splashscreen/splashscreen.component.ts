@@ -1,6 +1,5 @@
 import { ElementRef, HostBinding, Renderer2, ViewChild } from '@angular/core';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { img, item } from '../../../../shared/src/sprites';
 import { FirebaseService } from '../service/firebase.service';
 
 const tips = [
@@ -84,17 +83,6 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
         }, 500)
       }
     })
-
-    setInterval(() => {
-      if (!this.isLoaded) {
-        // const fall = this.renderer.createElement('img')
-        // fall.src = item('pokepuffsweet')
-        // fall.classList.add('dragon')
-        // fall.classList.add('small')
-        // fall.style.left = `${window.innerWidth * Math.random() - 120}px`
-        // this.renderer.appendChild(this.droppings.nativeElement, fall)
-      }
-    }, 17)
   }
 
   async login() {

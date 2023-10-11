@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FirebaseService } from '../service/firebase.service';
 import { addDoc, onSnapshot } from 'firebase/firestore';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { datastore, kanto } from '../../../../shared/src/pokemon';
+import { kanto } from '../../../../shared/src/pokemon';
 import { MatTabChangeEvent } from '@angular/material/tabs';
 import { KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS } from '../../../../shared/src/quests';
 import { EngagementService } from '../engagement.service';
@@ -30,6 +30,7 @@ export interface Message {
   response?: string;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const jsonTable = (data: Record<string, any>[], fields: string[]) => {
   let out = '| '
   for (const f of fields) {
@@ -238,7 +239,8 @@ export class PageChatbotComponent implements OnInit {
           state: 'pending',
           who: 'chat',
         })
-        const unsub = onSnapshot(ref, {
+        // const unsub = onSnapshot(ref, {
+        onSnapshot(ref, {
           next: (snap) => {
             const d = snap.data()
             console.debug(d)

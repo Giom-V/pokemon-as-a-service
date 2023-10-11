@@ -14,6 +14,7 @@ export type Timeable = 'battle' | 'daycare' | 'research' |
 export class EngagementService {
   user?: Users.Doc
   hasEggCharm: boolean = false
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   releaser?: any;
   timingMap: Record<string, number> = {};
   timingArray: string[][] = [];
@@ -44,13 +45,13 @@ export class EngagementService {
   get timeUntil(): Record<Timeable, number> {
     const privateDaycareTime = this.hasEggCharm ? 30 : 60
     return {
-      battle: this.toUntil(60, this.user?.lastBattleStadiumDate, 'battle'),
-      daycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate, 'daycare'),
-      research: this.toUntil(60, this.user?.researchLastClaim, 'research'),
-      release: this.toUntil(60, this.releaser?.releasedTime, 'release'),
-      raid: this.toUntil(30, this.user?.lastRaidDate, 'raid'),
+      battle: this.toUntil(60, this.user?.lastBattleStadiumDate),
+      daycare: this.toUntil(privateDaycareTime, this.user?.lastDayCareDate),
+      research: this.toUntil(60, this.user?.researchLastClaim),
+      release: this.toUntil(60, this.releaser?.releasedTime),
+      raid: this.toUntil(30, this.user?.lastRaidDate),
       gamecorner: this.toNextGameCorner(),
-      wondertrade: this.toUntil(60 * 23, this.user?.lastWonderTrade, 'wondertrade'),
+      wondertrade: this.toUntil(60 * 23, this.user?.lastWonderTrade),
     }
   }
 
@@ -84,7 +85,7 @@ export class EngagementService {
     return Math.floor(ms / 1000 / 60)
   }
   
-  toUntil(num: number, field: number, key: Timeable) {
+  toUntil(num: number, field: number) {
     const now = Date.now()
     const until = num - this.toMinutes(now - field || 0)
     return Math.max(until, 0)

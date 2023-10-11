@@ -1,8 +1,8 @@
 import config from './firebase.config'
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference, Query, DocumentData, DocumentSnapshot, QuerySnapshot, query, where, WhereFilterOp, getDocs, collection, limit } from 'firebase/firestore'
-import {getAuth, Auth, User, signOut, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signInWithRedirect} from 'firebase/auth'
+import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference, DocumentData, DocumentSnapshot, QuerySnapshot, query, where, WhereFilterOp, getDocs, collection, limit } from 'firebase/firestore'
+import {getAuth, Auth, User, signOut, GoogleAuthProvider, onAuthStateChanged, signInWithRedirect} from 'firebase/auth'
 import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
 import { getFunctions, Functions, httpsCallable, HttpsCallableResult, HttpsCallableOptions } from "firebase/functions";
@@ -18,12 +18,14 @@ type Snapshot = (snapshot: DocumentSnapshot<DocumentData>) => void
 type QueryCallback = (snapshot: QuerySnapshot<DocumentData>) => void
 
 interface Querying {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ops: [string, WhereFilterOp, any][]
   max?: number
 }
 
 const vapidKey = 'BPijse_h4bJXlMuwHQIKE1wmJSR_71HlKUI_-Ii2CK3Hban8_HuJnYHW9QL9-jcBcoDXiVMxGvpjri3I9MU52GY'
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const defaultUser: Users.Doc = {
   items: {
     pokeball: 10,
@@ -163,7 +165,7 @@ export class FirebaseService {
         // In parallel
         this.exec('user_sync_ldap', {})
           // Update any related UI in client
-          .then(_ => this.refreshUser())
+          .then(() => this.refreshUser())
       }
       // this.userData = jay as unknown as Users.Doc
       this.userSubject.next(this.userData)
@@ -202,8 +204,7 @@ export class FirebaseService {
   async login() {
     const provider = new GoogleAuthProvider();
     try {
-      const res = await signInWithRedirect(this.auth!, provider)
-      // console.log('Obtained', res.user.email)
+      await signInWithRedirect(this.auth!, provider)
     } catch (err) {
       console.error(err)
     }
@@ -214,9 +215,10 @@ export class FirebaseService {
       await signOut(this.auth!)
     } catch(error) {
       console.error('Cannot logout', error)
-    };
+    }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async exec<T = any, U = any>(rpc: string, data: T = undefined, rpcParams: HttpsCallableOptions = {}): Promise<HttpsCallableResult<U>> {
     const caller = httpsCallable(this._functions!, rpc, rpcParams)
     return (await caller(data)) as unknown as HttpsCallableResult<U>

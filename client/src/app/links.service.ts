@@ -37,7 +37,8 @@ export class LinksService {
   async init() {
     if (this.bugs === undefined) {
       const res = await this.firebase.exec('about_info', {})
-      console.log('Links service initiated')
+      console.debug('Links service initiated')
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const {data} = res as any
       this.bugs = data.bugs
       this.contact = data.contact

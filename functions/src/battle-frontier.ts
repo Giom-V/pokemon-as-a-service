@@ -65,6 +65,8 @@ exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) =
   })
 })
 
+const RESULT_PLAYER_VICTORY = 1
+
 // Run at midnight every Wednesday
 exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async () => {
   const today = new Date()

@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { CelSpec, TextFormatter } from '@fleker/cel-js';
 import { Subject } from 'rxjs';
 import { Badge } from '../../../../shared/src/badge3';
-import { get, getAllPreEvolutions, getAllEvolutions } from '../../../../shared/src/pokemon';
-import { BadgeId, PokemonId } from '../../../../shared/src/pokemon/types';
+import { get } from '../../../../shared/src/pokemon';
+import { PokemonId } from '../../../../shared/src/pokemon/types';
 import { MoveTypeMap } from '../../../../shared/src/gen/type-move-meta';
 import FamilyTree from '../../../../shared/src/gen/type-pokemon-family';
 import { FirebaseService } from './firebase.service';
@@ -25,10 +25,12 @@ interface CelEvent {
   pct: number
 }
 
-declare var window: {
+declare let window: {
   scheduler: {
+    // eslint-disable-next-line @typescript-eslint/ban-types
     yield: Function
   },
+  // eslint-disable-next-line @typescript-eslint/ban-types
   requestAnimationFrame: Function,
 }
 
@@ -63,6 +65,7 @@ export class CelServiceService {
     });
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   filterEntry(entry: Entry, ast: any, celSpec: CelSpec): boolean {
     // Create CEL-compatible bindings
     const badge = new Badge(entry[0])
@@ -125,7 +128,7 @@ export class CelServiceService {
     const bindingsAst = (() => {
       if (!bindings) return {}
       const tf = new TextFormatter({}, bindings)
-      let res = {
+      const res = {
         form: {
           string_value: ''
         }, // Just as default
@@ -142,7 +145,7 @@ export class CelServiceService {
       return res
     })()
     const tf = new TextFormatter({}, bindingsAst)
-    // console.debug(bindings, bindingsAst, ast)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const cel = tf.format(ast) as any
     if (cel.bool_value) {
       return true
@@ -190,6 +193,7 @@ export class CelServiceService {
         : this.execWithTasks(ast, celSpec, inputEntries)
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async execWithTasks(ast: any, celSpec: CelSpec, inputEntries: Entries) {
     const tasks: SubscriberTask[] = []
     
@@ -239,6 +243,7 @@ export class CelServiceService {
     return subscriber
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async execWithScheduler(ast: any, celSpec: CelSpec, inputEntries: Entries) {
     const subscriber = new Subject<CelEvent>()
     let taskId = 0

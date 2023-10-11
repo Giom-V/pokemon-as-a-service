@@ -90,6 +90,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     voyages: false,
   }
   achievementEvents: AchievementEvent[] = []
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   firebaseListener?: any
   engagement: EngagementService
   cronsViolatingSlo: number
@@ -185,7 +186,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.voyages = user.items['voyagepass'] > 0
 
         this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
-          .filter(([_, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)
+          .filter(([, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)
           .length
         this.processBuddy(user)
         this.completedUnclaimedRaids = user.notifications ?
@@ -231,7 +232,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
    */
   processBuddy(user: Users.Doc) {
     this.buddy = undefined
-    for (const [key, _] of PokemonEntries(user.pokemon)) {
+    for (const [key] of PokemonEntries(user.pokemon)) {
       const b = new Badge(key)
       if (b.defaultTags?.includes('BUDDY')) {
         this.buddy = key

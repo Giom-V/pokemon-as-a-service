@@ -1,13 +1,10 @@
 import { ElementRef, Injectable } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { getAllPokemon } from '../../../../shared/src/badge-inflate';
 import { Badge } from '../../../../shared/src/badge3';
 import { ItemId, ITEMS } from '../../../../shared/src/items-list';
 import { Requirements } from '../../../../shared/src/legendary-quests';
-import { Globe } from '../../../../shared/src/locations-list';
 import { get } from '../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../shared/src/pokemon/types';
-import { CATCH_TYPE_ACHIEVEMENTS, COMMUNITY_ACHIEVEMENTS, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, Medal, ONEP_ACHIEVEMENTS, POKEDEX_ACHIEVEMENTS, POKEDEX_QUESTS, Quest } from '../../../../shared/src/quests';
+import { CATCH_TYPE_ACHIEVEMENTS, COMMUNITY_ACHIEVEMENTS, KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS, Medal, ONEP_ACHIEVEMENTS, POKEDEX_ACHIEVEMENTS, Quest } from '../../../../shared/src/quests';
 import { ACTIVE_RESEARCH } from '../../../../shared/src/research';
 import { Users } from '../../../../shared/src/server-types';
 import getQuestArgs from '../to-requirements';
@@ -27,6 +24,7 @@ export type AchievementEvent = {
   providedIn: 'root'
 })
 export class AchievementsService {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   timer: any
   user: Users.Doc
   currentStats: Record<string, number> = {}

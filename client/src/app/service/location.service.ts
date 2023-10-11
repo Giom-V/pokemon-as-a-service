@@ -37,18 +37,10 @@ export class LocationService {
     const res = await this.firbase.exec('location_list')
     const {locations, season, events} = res.data
     this.locationCache.forecasts = locations
-    if (false) {
-      Object.entries(this.locationCache.forecasts).forEach(([key, v]) => {
-        if (v.feebas) console.log('Feebas', key)
-        if (v.regice) console.log('Regice', key)
-        if (v.regirock) console.log('Regirock', key)
-        if (v.registeel) console.log('Registeel', key)
-      })
-    }
     this.locationCache.season = season
     this.locationCache.eventsString = Object.entries(events)
-      .filter(([k, v]) => v)
-      .map(([k, v]) => k)
+      .filter(([, v]) => v)
+      .map(([k]) => k)
       .join(', ')
     this.locationCache.lastDay = lastDayTimestamp()
   }

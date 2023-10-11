@@ -8,8 +8,10 @@ import { MoveId } from '../../../../shared/src/gen/type-move-meta';
   providedIn: 'root'
 })
 export class ManagerService {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private dialogDexWrapper?: ElementRef<any>
   private dialogDex?: PokedexDialog
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private dialogMoveWrapper?: ElementRef<any>
   private dialogMove?: MovedexComponent
 

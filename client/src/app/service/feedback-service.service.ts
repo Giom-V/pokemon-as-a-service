@@ -4,13 +4,16 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class FeedbackService {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   sessionErrors: any[] = []
 
   constructor() { }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   bind(window: any) {
     this.sessionErrors = []
     const _error = window.console.error
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     window.console.error = function(...args: any) {
       this.sessionErrors.push(args)
       _error.apply(this, args)
