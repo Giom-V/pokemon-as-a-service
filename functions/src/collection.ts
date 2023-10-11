@@ -29,6 +29,7 @@ import {PokeballId} from '../../shared/src/items-list';
 import {item} from '../../shared/src/sprites';
 import * as A from './adventure-log'
 import { sendNotification } from './notifications';
+import isDemo from '../../shared/src/platform/isDemo'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -176,6 +177,13 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     if (duplicates && JSON.stringify(user).length > 500 * 1024) {
       throw new functions.https.HttpsError('out-of-range',
         'You have caught so many Pokémon, we are worried about them becoming endangered!')
+    }
+    if (isDemo) {
+      const countUserCaughtPkmn = Object.values(user.pokemon).reduce((p, c) => p + c)
+      if (countUserCaughtPkmn > 250) {
+        throw new functions.https.HttpsError('out-of-range',
+          'You cannot catch any more Pokemon in demo mode')
+      }
     }
 
     const location = await (async () => {
