@@ -11,7 +11,6 @@ import { getLocation } from "./location";
 import { F } from "../../shared/src/server-types";
 // Shim until Node v12: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
 const fromEntries = require('object.fromentries');
-import {FieldValue} from '@google-cloud/firestore'
 import { awardItem } from "./users.utils";
 
 const db = salamander(admin.firestore())
@@ -143,6 +142,7 @@ export const research_claim = functions.https.onCall(async (data: F.ResearchClai
       [researchId]: [Date.now()]
     })
   } else {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any 
     const adventureData: any = adventureLog.data()
     const researchData = adventureData[researchId] as number[]
     if (researchData) {

@@ -110,6 +110,7 @@ export interface BattleBoxLogObject {
  * @param max Maximum number of cached values per Firestore document
  * @param defVal Default value for a new category adventure log document
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function getRef(t: FirebaseFirestore.Transaction, adventureLog: FirebaseFirestore.CollectionReference, metadata: DocMeta, arr: string, cnt: string, max: number, defVal: any) {
   const array = metadata[arr] || [] // 'gts' => ['gts0', 'gts1']
   const count = metadata[cnt] || 0  // 'countGts' = 1433
@@ -228,6 +229,7 @@ export async function readGts(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.gts.slice(0, opts.limit || metadata.gts.length)
   // Read each doc
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()
@@ -289,6 +291,7 @@ export async function readPokedex(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.pokedex.slice(0, opts.limit || metadata.pokedex.length)
   // Read each doc
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()
@@ -345,6 +348,7 @@ export async function readBattleBox(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.battlebox.slice(0, opts.limit || metadata.battlebox.length)
   // Read each doc
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()
@@ -434,6 +438,7 @@ export async function readRaid(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.raids.slice(0, opts.limit || metadata.battlebox.length)
   // Read each doc
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()

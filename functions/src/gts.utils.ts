@@ -339,6 +339,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
  */
 export const swapNoCheck = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: PokemonId, item: ItemId | null, otherBadge: PokemonId | null) => {
   let html = ''
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let itemEntry: any = undefined
 
   const swapBadge = new Badge(badge)

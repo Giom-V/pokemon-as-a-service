@@ -217,8 +217,9 @@ export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.
       const dataP = swapNoCheck(host, player, room.player!.id, hostOffer, room.host!.offerItem, playerOffer)
       const dataH = swapNoCheck(player, host, room.host.id, playerOffer, room.player!.offerItem, hostOffer);
 
-      (host as any).trainersTraded = FieldValue.increment(1);
-      (player as any).trainersTraded = FieldValue.increment(1);
+  
+      (host as Users.DbDoc).trainersTraded = FieldValue.increment(1);
+      (player as Users.DbDoc).trainersTraded = FieldValue.increment(1);
 
       host.friendSafari = updateFriendSafari(host.friendSafari || '', room.player!.id)
       player.friendSafari = updateFriendSafari(player.friendSafari || '', room.host!.id)

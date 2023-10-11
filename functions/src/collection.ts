@@ -575,6 +575,7 @@ export const release = functions.https.onCall(async (data: F.Release.Req, contex
   const releasedLog = await db.collection('users').doc(userId).
     collection('adventureLog')
     .doc('released')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .get<any>()
   const uniqueReleases = new Set()
   const pokemon = data.pokemon || [] // FIXME for new format
@@ -762,7 +763,7 @@ export const tag = functions.https.onCall(async (data: F.Tag.Req, context): Prom
       'There is nothing to do.')
   }
 
-  const txn = await db.runTransaction(async t => {
+  await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()

@@ -120,7 +120,7 @@ export const settings = functions.https.onCall(async (data: F.Settings.Req, cont
     }
     if (setting.startsWith('notification')) {
       console.log('Modify notifications:', setting)
-      const [_, notificationType, notificationMethod] = setting.split('.')
+      const [, notificationType, notificationMethod] = setting.split('.')
       console.log('Modify notifications part 2:', notificationType, notificationMethod)
       await usersRef.update({
         [`settings.notification.${notificationType}.${notificationMethod}`]: data[setting]
@@ -165,8 +165,10 @@ export const user_dowsing = functions.https.onCall(async (_, context): Promise<F
 
   const hiddenItems = await db.collection('hiddenItems')
     .where('active', '==', true)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .get<any>()
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const itemsFound: any[] = []
 
   hiddenItems.forEach(snapshot => {
@@ -230,13 +232,13 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
     console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
     return lastPokeball
   })()
-  const pokemonKeys = Object.entries(user.pokemon).filter(([k, v]) => v > 0).map(([k, v]) => k) as PokemonId[]
+  const pokemonKeys = Object.entries(user.pokemon).filter(([, v]) => v > 0).map(([k]) => k) as PokemonId[]
   const pokemonBadges = Object.entries(user.pokemon)
-    .filter(([k, v]) => v > 0)
+    .filter(([, v]) => v > 0)
     .map(([k, v]) => [new Badge(k), v]) as [Badge, number][]
   const teamsBadges = pokemonBadges
     .map(([k, v]) => [new TeamsBadge(k.toLegacyString()), v]) as [TeamsBadge, number][]
-  const badgeKeys = teamsBadges.map(([k, v]) => k.toString())
+  const badgeKeys = teamsBadges.map(([k]) => k.toString())
   const questArgs: Requirements = {
     battleStadiumRecord: user.battleStadiumRecord,
     teamsBadges,
@@ -303,6 +305,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   const releasedDoc = await db.collection('users').doc(userId)
     .collection('adventureLog')
     .doc('released')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .get<any>()
 
   if (releasedDoc.exists) {
@@ -316,6 +319,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
 
   console.log(`${userId} - Releases tracked`)
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const badgesArrs: any[] = await readPokedex(userId, {limit: 2})
   if (Array.isArray(badgesArrs)) {
     badgesArrs.forEach(badgesArr => {
@@ -332,8 +336,10 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
     .doc(userId)
     .collection('adventureLog')
     .doc('itemHistory')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .get<any>()
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let itemsUsedArray: any[] = []
   if (itemsUsed.exists && itemsUsed.data().upToDate) {
     itemsUsedArray = itemsUsed.data().items
@@ -585,6 +591,7 @@ export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, c
       }
     } else if (action === 'REMOVE') {
       if (user.fcm) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         t.update<any>(ref, {
           fcm: FieldValue.arrayRemove(token)
         })
@@ -594,6 +601,7 @@ export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, c
       }
     } else if (action === 'PUSH') {
       if (user.fcm) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         t.update<any>(ref, {
           fcm: FieldValue.arrayUnion(token)
         })

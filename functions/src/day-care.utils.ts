@@ -159,6 +159,7 @@ function willEvolve(levelAt?: number): boolean {
 
 export interface DayCareEvolution {
   html: string
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   debug: any
   parent: Badge
   useItemOutput?: UseItemOutput
@@ -211,6 +212,7 @@ export function daycareEvolution(parent: Badge, heldItem: ItemId, user: Users.Do
         pokemon: user.pokemon || {},
         hours,
         item: 'rarecandy', // We already guarantee evo, so just go with it
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         items: user.items as any,
         location: userLocation,
         target: parent.toString(),

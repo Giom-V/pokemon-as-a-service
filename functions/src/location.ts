@@ -137,6 +137,7 @@ const genForecast = (stats: {[weather: string]: number}): WeatherType => {
 export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(async () => {
   // Get all locations
   const locations = Object.entries(Globe)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const locationDocPromises: Promise<any>[] = []
   const locationMap = {}
 
@@ -199,7 +200,9 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     // Apply additional logic for niche events
     // Update document
     const forecast = (() => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       if ('forecast' in (locData as any)) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return (locData as any).forecast
       }
       // New locations may not have a pre-determined forecast
@@ -217,7 +220,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
 
     locationDocPromises.push(
       // eslint-disable-next-line no-async-promise-executor
-      new Promise(async (res, rej) => {
+      new Promise(async (res) => {
         const ref = db.collection('locations').doc(locId)
         console.log(`Try to get doc locations/${locId}`, forecast)
         const document = await ref.get()

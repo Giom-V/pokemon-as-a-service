@@ -108,7 +108,9 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       throw new functions.https.HttpsError('failed-precondition',
         'data.operations needs to be an arrray')
     }
-    for (let [badge, count] of data.operations) {
+    for (const op of data.operations) {
+      let badge = op[0]
+      const count = op[1]
       if (typeof count !== 'number') {
         throw new functions.https.HttpsError('failed-precondition',
           'Nice try')
@@ -191,7 +193,9 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       throw new functions.https.HttpsError('failed-precondition',
         'data.operations needs to be an arrray')
     }
-    for (let [badge, count] of data.operations) {
+    for (const op of data.operations) {
+      let badge = op[0]
+      const count = op[1]
       if (typeof count !== 'number') {
         throw new functions.https.HttpsError('failed-precondition',
           'Nice try')

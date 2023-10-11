@@ -15,7 +15,7 @@ import spacetime from 'spacetime'
 import { Swarms } from '../../shared/src/platform/swarms'
 import { SWARMS_UNLOCK } from '../../shared/src/quests'
 import { hasPokemonFuzzy } from './users.utils'
-import {getAllPokemon, inflate, TPokemon} from '../../shared/src/badge-inflate'
+import {getAllPokemon, TPokemon} from '../../shared/src/badge-inflate'
 import { Pokemon, Badge } from '../../shared/src/badge3'
 import { Azelf, Mesprit, Uxie } from '../../shared/src/gen/type-pokemon-ids'
 import { ITEMS } from '../../shared/src/items-list'
@@ -29,12 +29,6 @@ import { NECTARS } from '../../shared/src/prizes'
 function setGender(id: BadgeId, gender: PokemonGender) {
   const badge = new TeamsBadge(id);
   badge.gender = gender;
-  return badge.toString();
-}
-
-function setForm(id: BadgeId, form: PokemonForm) {
-  const badge = new TeamsBadge(id);
-  badge.form = form;
   return badge.toString();
 }
 

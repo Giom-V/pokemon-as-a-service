@@ -22,7 +22,6 @@ import { Badge } from '../../../shared/src/badge3';
 import { Globe } from '../../../shared/src/locations-list';
 import { Rules } from '../../../shared/src/battle-tiers';
 import { maxMovePower } from '../../../shared/src/dynamax';
-import * as Natures from '../../../shared/src/battle/natures';
 
 // const moveSelection = Natures.moveSelection.Hardy
 

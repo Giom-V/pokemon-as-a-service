@@ -14,7 +14,7 @@ export const middleware = (res) => {
   res.set('Access-Control-Allow-Methods', 'POST')
 }
 
-export function randomItem<T extends any>(array: T[]) {
+export function randomItem<T>(array: T[]) {
   return array[Math.floor(array.length * Math.random())]
 }
 

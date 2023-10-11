@@ -266,6 +266,7 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
   const AFTER = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7);
   console.log('AFTER', AFTER)
 
+  // eslint-disable-next-line no-useless-catch
   try {
     await authorizeLegacy(require('./sheets-credentials.json'), async auth => {
       const sheets = google.sheets({version: 'v4', auth});

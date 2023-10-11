@@ -35,7 +35,7 @@ import { accomodateResearch } from './research-quests'
 import { sendNotification } from './notifications'
 import { ITEMS } from '../../shared/src/items-list'
 import { item, pkmn } from '../../shared/src/sprites'
-import { EXPIRY_TIME, NEAR_EXPIRY_TIME } from '../../shared/src/raid-settings'
+import { EXPIRY_TIME } from '../../shared/src/raid-settings'
 import { Notification, PublicRaidsDoc } from '../../shared/src/server-types'
 import { typePrizes } from '../../shared/src/raid-prizes'
 import {BattleOptions, execute, ExecuteLog} from '../../shared/src/battle/battle-controller'
@@ -714,6 +714,7 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
   return execute(playerPokemon, [opponentPokemon], options, location, {fieldSize: -1, partySize: -1, maxWins: 0, mega: true, zmoves: true})
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>, userId: string, result: any, mult: number) {
   // Do we do one prize per person? Do we add more based on difficulty?
   // Make prizes change for each person
@@ -982,6 +983,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
       .filter(key => !raid.players![key].tank),
   ]
   // If this runs multiple times we can lose too many items
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const itemConsumePromises: any[] = []
   if (result.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
@@ -1281,6 +1283,7 @@ export const raid_tank = functions.https.onCall(async (data, context) => {
 export const raid_list = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   // Do a list query with the smallest number of document reads
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const raids: Record<string, any> = {}
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
@@ -1510,7 +1513,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
           }
           console.log(`            ${doc.id} - ${userId}`)
           if (!user.strikes) {
-            await transaction.update<any>(ref, {
+            await transaction.update<Users.DbDoc>(ref, {
               ['items.raidpass']: FieldValue.increment(raidPrice),
               raidActive: user.raidActive,
             })

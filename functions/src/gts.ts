@@ -103,6 +103,7 @@ export const gts_query = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('not-found', 'Not found')
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const queryEntries: any[] = []
 
   let querySnapshot
@@ -629,7 +630,7 @@ async function invalidateUncompletedTrades() {
   for (const doc of docs) {
     // Mark as completed and as stale
     console.log('iut', doc.id)
-    const {speciesId, lookingForId} = doc.data() as GtsEntry
+    const {speciesId} = doc.data() as GtsEntry
     if (speciesId.startsWith('potw')) {
       // Oh geez this is very old
       await db.runTransaction(async (transaction) => {

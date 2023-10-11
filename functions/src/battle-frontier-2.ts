@@ -643,12 +643,14 @@ export const battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLe
     }
 
     // For each top weekly player, reward them with TM and TR
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const tmPromises: any[] = []
     const icon = item(STADIUM_REWARDS.tm)
 
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
-      tmPromises.push(new Promise(async (res, rej) => {
+      // eslint-disable-next-line no-async-promise-executor
+      tmPromises.push(new Promise(async (res) => {
         const ref = dbx.collection('users').doc(uid)
         const userDoc = await ref.get<Users.Doc>()
         const user = userDoc.data()

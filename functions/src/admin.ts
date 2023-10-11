@@ -127,6 +127,7 @@ const adminForbesCronRuntime = {
 export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const priceList: any[] = []
   await forEveryUser((user, ref) => {
     const {ldap, items} = user
@@ -193,6 +194,7 @@ export const admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').on
         const alRef = ref
           .collection('adventureLog')
           .doc('hiddenItemsFound')
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const adventureLog = await transaction.get<any>(alRef)
 
         user.hiddenItemsFound = hiddenItemsFound
@@ -202,11 +204,13 @@ export const admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').on
         // Post into adventure log
         if (createNewAdventureLog) {
           // Set
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           await transaction.set<any>(alRef, {
             hiddenItemsFound: hiddenItemsArchive
           })
         } else {
           // Update
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           await transaction.update<any>(alRef, {
             hiddenItemsFound: FieldValue.arrayUnion(...hiddenItemsArchive)
           })
@@ -245,12 +249,15 @@ type IterativeCallback = (user: Users.Doc, ref: SalamanderRef) => void
  *
  * @param callback Logic to run on a subset of users
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function forEveryUser(callback: IterativeCallback | any[], altCallback?: IterativeCallback) {
   const rdb = db._raw
   const LIMIT = 150
   let lastDoc: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>
+  // eslint-disable-next-line no-constant-condition
   while (true) {
     const query = (() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
       let q = rdb.collection('users') as any
       if (Array.isArray(callback)) {
         // Limit our query before advancing

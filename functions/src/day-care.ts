@@ -98,18 +98,6 @@ export async function getDayCareHistory(userId) {
   if (userCollection.exists) {
     return { daycare: userCollection.data()!.daycare }
   }
-
-  const daycareCollection = await db.collection('dayCare')
-    .where('userId', '==', userId)
-    .orderBy('timestamp', 'asc')
-    .get()
-
-  const entries = daycareCollection.docs.map(doc => doc.data()) as DayCareDoc[]
-
-  // const daycare = genAdventureLog(entries)
-
-  // Update db
-  // await userCollection.ref.set({ daycare })
   return { }
 }
 

@@ -78,6 +78,7 @@ async function syncBadgesToSheet(auth) {
   const defaultBadges = defaultBadgesArray.join(';;')
 
   // Read all the data from Firestore to populate CSV
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const csv: any[] = [];
   const letsGooglePlayers = new Set();
 
@@ -240,6 +241,7 @@ async function syncBadgesToSheet(auth) {
       resolve(0)
     });
   }).then(async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const data: any[] = [];
     data.push({
       range: 'Sheet1!A2:E',
@@ -253,6 +255,7 @@ async function syncBadgesToSheet(auth) {
     };
 
     const spreadsheetId = '11SNTsdTFwKniZexs6BoDEFC3WANfzByTKbHNiwwzQrk';
+    // eslint-disable-next-line no-async-promise-executor
     await new Promise(async (res) => {
       await sheets.spreadsheets.values.batchUpdate({
         spreadsheetId,
@@ -317,6 +320,7 @@ async function getLdapsAndLetter(gmail, subject) {
       // Get the LDAP
       const from = message.payload.headers.filter(header => header.name === "From")[0].value
       const ldap = from.match(/([a-z]*)@/)[1]
+      // eslint-disable-next-line no-extra-boolean-cast
       if (!!ldap) {
         console.log(ldap, ':', letter, subject)
         // Set the LDAP to the letter

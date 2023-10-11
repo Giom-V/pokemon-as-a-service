@@ -32,7 +32,7 @@ import { DowsingHiddenItem, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { shinyRate } from './platform/game-config'
 import {toRequirements} from './users'
-import { addPokemon, awardItem, hasItem } from './users.utils'
+import { addPokemon, hasItem } from './users.utils'
 import { Potw } from '../../shared/src/badge2'
 import { F } from '../../shared/src/server-types'
 
@@ -616,12 +616,14 @@ export const quest_donate = functions.https.onCall(async (data: F.QuestDonate.Re
   // Get our global counter
   const res = await db.runTransaction(async t => {
     const globalRef = db.collection('test').doc('global')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const globalDoc = await t.get<any>(globalRef)
     const userRef = db.collection('users').doc(userId)
     const user = await t.get<Users.Doc>(userRef)
     let current = 0
     let list: string[] = []
     if (!globalDoc.exists || globalDoc.data()[dbKey] === undefined) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       await t.set<any>(globalRef, {
         [dbKey]: 0,
         [leaderboard]: []

@@ -1,10 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import * as Utils from './utils'
-import { typeMatchup } from './../../shared/src/battle/matchup';
-import { Movepool } from './../../shared/src/battle/movepool';
-import { BATTLE_TIERS } from './../../shared/src/battle-tiers';
-import { PokemonDoc } from './../../shared/src/pokemon/types'
+import * as Utils from './utils' 
 import * as Pkmn from './../../shared/src/pokemon'
 import { Users } from './db-types';
 
@@ -19,171 +15,7 @@ interface BattleBoxEntry {
   docId?: string
 }
 
-function calculateMultipler(pkmn1, pkmn2, debug) {
-  let targetMultiplier = typeMatchup[pkmn1.type1][pkmn2.type1]
-  if (pkmn2.type2) {
-    targetMultiplier *= typeMatchup[pkmn1.type1][pkmn2.type2] 
-  }
-
-  let trainerMultiplier = typeMatchup[pkmn2.type1][pkmn1.type1]
-  if (pkmn1.type2) {
-    trainerMultiplier *= typeMatchup[pkmn2.type1][pkmn1.type2]
-  }
-
-  return {
-    targetMultiplier, trainerMultiplier
-  }
-}
-
-/*
- * Assume each move will have a base power of 100, with 1.5x STAB
- */
-function calculateDamage(pkmn1, pkmn2, debug) {
-  let targetDamage;
-  const {trainerMultiplier, targetMultiplier} = calculateMultipler(pkmn1, pkmn2, debug)
-  if (debug) console.log(pkmn1.type1, pkmn1.type2, pkmn2.type1, pkmn2.type2, targetMultiplier)
-  if (pkmn1.spAttack > pkmn1.attack) {
-    targetDamage = (pkmn1.spAttack * targetMultiplier / pkmn2.spDefense) * 150
-  } else {    
-    targetDamage = (pkmn1.attack * targetMultiplier / pkmn2.defense) * 150
-  }
-
-  let trainerDamage;
-  if (debug) console.log(pkmn1.type1, pkmn1.type2, pkmn2.type1, pkmn2.type2, trainerMultiplier)
-  if (pkmn2.spAttack > pkmn2.attack) {
-    trainerDamage = (pkmn2.spAttack * trainerMultiplier / pkmn1.spDefense) * 150
-  } else {    
-    trainerDamage = (pkmn2.attack * trainerMultiplier / pkmn1.defense) * 150
-  }
-  
-  if (debug) console.log(pkmn1.species, targetDamage, pkmn2.species, trainerDamage)
-  return {
-    targetDamage,
-    trainerDamage
-  }
-}
-
-function printEffectiveness(multipler) {
-  if (multipler > 1) return 'It\'s super effective!\n'
-  else if (multipler == 0) return 'It has no effect...\n'
-  else if (multipler < 1) return 'It\'s not very effective...\n'
-  return ''
-}
-
-function printMatchLog(pkmn1, pkmn2, turn, hp, damage) {
-  const {targetMultiplier, trainerMultiplier} = calculateMultipler(pkmn1, pkmn2, true)
-  let matchLog = ''
-  if (turn == 0) {
-    const label = (() => {
-      if (Movepool[pkmn1.move]) return Movepool[pkmn1.move].name
-      return pkmn1.move
-    })()
-    matchLog += `Your ${pkmn1.species} used ${label}!\n`
-    matchLog += printEffectiveness(targetMultiplier)
-    matchLog += `Opposing ${pkmn2.species}: ${Math.round(hp)} -> ${Math.max(Math.round(hp - damage), 0)}!\n`
-  } else {
-    const label = (() => {
-      if (Movepool[pkmn2.move]) return Movepool[pkmn2.move].name
-      return pkmn2.move
-    })()
-    matchLog += `Opposing ${pkmn2.species} used ${label}!\n`
-    matchLog += printEffectiveness(trainerMultiplier)
-    matchLog += `Your ${pkmn1.species}: ${Math.round(hp)} -> ${Math.max(Math.round(hp - damage), 0)}!\n`
-  }
-  matchLog += '\n'
-  return matchLog
-}
-
-const RESULT_PLAYER_VICTORY = 1
-const RESULT_OPPONENT_VICTORY = 2
-const RESULT_MATCH_STALEMATE = 3
-
-function matchup(pkmn1: PokemonDoc, pkmn2: PokemonDoc) {
-  // Pick first move
-  // if (Array.isArray(pkmn1.move)) pkmn1.move = pkmn1.move[0]
-  // if (Array.isArray(pkmn2.move)) pkmn2.move = pkmn2.move[0]
-  const {targetDamage, trainerDamage} = calculateDamage(pkmn1, pkmn2, false)
-  let matchLog = `- (Turn 1) ----------\n`
-
-  let trainerHp = pkmn1.hp * 4
-  let targetHp = pkmn2.hp * 4
-  let turns = 1
-  while (trainerHp > 0 && targetHp > 0 && turns < 20) {
-    // Keep attacking until one Pokemon faints
-    let playerGoesFirst = pkmn1.speed >= pkmn2.speed
-    if (pkmn1.speed === pkmn2.speed) {
-      // Random decision in the case of a speed tie
-      playerGoesFirst = Math.random() > 0.5
-    }
-    if (playerGoesFirst) {
-      matchLog += printMatchLog(pkmn1, pkmn2, 0, targetHp, targetDamage)
-      targetHp -= targetDamage
-
-      if (targetHp <= 0) {
-        matchLog += 'You win\n'
-        return {
-          matchResult: RESULT_PLAYER_VICTORY,
-          matchLog,
-          trainerHp: trainerHp / (pkmn1.hp * 4),
-          targetHp: targetHp / (pkmn2.hp * 4),
-        }
-      }
-
-      matchLog += printMatchLog(pkmn1, pkmn2, 1, trainerHp, trainerDamage)
-      trainerHp -= trainerDamage
-      if (trainerHp <= 0) {
-        matchLog += 'Opponent wins\n'
-        return {
-          matchResult: RESULT_OPPONENT_VICTORY,
-          matchLog,
-          trainerHp: trainerHp / (pkmn1.hp * 4),
-          targetHp: targetHp / (pkmn2.hp * 4),
-        }
-      }
-    } else {
-      matchLog += 'The opponent moved first!\n'
-      matchLog += printMatchLog(pkmn1, pkmn2, 1, trainerHp, trainerDamage)
-      trainerHp -= trainerDamage
-      
-      if (trainerHp <= 0) {
-        matchLog += 'Opponent wins\n'
-        return {
-          matchResult: RESULT_OPPONENT_VICTORY,
-          matchLog,
-          trainerHp: trainerHp / (pkmn1.hp * 4),
-          targetHp: targetHp / (pkmn2.hp * 4),
-        }
-      }
-      
-      matchLog += printMatchLog(pkmn1, pkmn2, 0, targetHp, targetDamage)
-      targetHp -= targetDamage
-      if (targetHp <= 0) {
-        matchLog += 'You win\n'
-        return {
-          matchResult: RESULT_PLAYER_VICTORY,
-          matchLog,
-          trainerHp: trainerHp / (pkmn1.hp * 4),
-          targetHp: targetHp / (pkmn2.hp * 4),
-        }
-      }
-    }
-    turns++ // After 20 turns, we call a stalemate.
-    // End of turn
-    matchLog += `- (Turn ${turns}) ----------\n`
-  }
-  
-  matchLog += 'Stalemate! The match ends in a tie.\n'
-  return {
-    matchResult: RESULT_MATCH_STALEMATE,
-    matchLog,
-    trainerHp: trainerHp / (pkmn1.hp * 4),
-    targetHp: targetHp / (pkmn2.hp * 4),
-  }
-}
-
-const validPokemon = BATTLE_TIERS.Traditional
-
-exports.battle_box = functions.https.onCall(async (data, context) => {
+exports.battle_box = functions.https.onCall(async () => {
   throw new functions.https.HttpsError('failed-precondition',
     'The Battle Box has been closed and taped up.')
 })
@@ -233,11 +65,8 @@ exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) =
   })
 })
 
-// Potentially expensive operation: O(2*N). Call sparingly.
-const allSettled = require('promise.allsettled')
-
 // Run at midnight every Wednesday
-exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async (_) => {
+exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async () => {
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
 

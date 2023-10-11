@@ -45,6 +45,7 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
   // Design it to be a single doc
   // Primarily used for Pokédex registration
   //   also includes some historical information
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const adventureLogSet = new Set<any>()
   const timestamps: number[] = []
   docs.forEach(doc => {
@@ -437,10 +438,12 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
       throw new functions.https.HttpsError('unimplemented',
         `There should be an implementation for ${item} but there is not. Please file a bug.`)
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (!directUsage.isValid(user as any)) {
       throw new functions.https.HttpsError('invalid-argument',
         `Using ${item} is declared invalid for whatever reason`)
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const {items, badge} = directUsage.exchange(user as any)
     const dbpk = Pkmn.get(badge.toLegacyString())!
     if (dbpk.shiny === 'WILD') {

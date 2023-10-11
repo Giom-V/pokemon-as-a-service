@@ -85,7 +85,7 @@ function match(input, lotto) {
 
 function getUserLotto() {
   let ticket = ''
-  let ticketArray: number[] = []
+  const ticketArray: number[] = []
   for (let i = 0; i < LOTTO_SIZE; i++) {
     const drawnDigit = Math.floor(Math.random() * LOTTO_MAX + 1)
     ticket += `${drawnDigit} `
@@ -128,11 +128,9 @@ export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, c
     const lottoDoc = await t.get<Lottery.Doc>(lottoRef)
     const userLotto = getUserLotto()
     let ticket = userLotto.ticket
-    let grandPrizes = 0
     if (lottoDoc.exists) {
       const {draws} = lottoDoc.data()
       ticket = lottoDoc.data().ticket
-      grandPrizes = lottoDoc.data().grandPrizes
       if (draws.includes(userId)) {
         throw new functions.https.HttpsError('permission-denied',
           'You already drew a ticket today')
