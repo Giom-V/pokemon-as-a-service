@@ -7,7 +7,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { Badge } from '../../../../../shared/src/badge3';
 import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
-import dowseBadges from '../../../../../shared/src/dowsing-badges';
+import dowseBadges from '../../../../../shared/src/platform/dowsing-badges';
 import { GtsTradeComponent } from 'src/app/ui/gts-trade/gts-trade.component';
 import { Event, NavigationEnd, Router } from '@angular/router';
 

@@ -6,7 +6,7 @@ import { Weathers } from "./weather"
 import { TerrainType, } from "../../../shared/src/locations-list"
 import { Type, types } from "../../../shared/src/pokemon/types"
 import { ITEMS, ItemId, BerryId } from "../../../shared/src/items-list"
-import { MoveId } from '../../../shared/src/type-move-meta'
+import { MoveId } from '../../../shared/src/gen/type-move-meta'
 import { getCondition, removeCondition } from './conditions'
 import * as T from './terrain'
 import { ZMoveEffects } from './zmoves'

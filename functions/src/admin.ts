@@ -10,7 +10,7 @@ import { optionallyRecycle } from './recycler';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { sendNotification } from './notifications';
 import { isBerryHarvestable, parsePlot } from '../../shared/src/farming';
-import { aboutInfo } from './google-tasks'
+import { aboutInfo } from './vendor/google-tasks'
 
 const db = salamander(admin.firestore())
 

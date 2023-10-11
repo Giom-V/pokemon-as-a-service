@@ -3,15 +3,14 @@ import { getCondition, removeCondition } from "./conditions"
 import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move, MoveInput } from "./types"
 import { ConditionMap } from "./status"
 import { BadgeId, Type, types } from "../pokemon/types"
-import { MoveId } from "../type-move-meta"
-import * as P from '../type-pokemon'
-import {BattleItemId} from '../type-item'
+import { MoveId, SupportMoves } from "../gen/type-move-meta"
+import * as P from '../gen/type-pokemon'
+import {BattleItemId} from '../gen/type-item'
 import { ITEMS } from "../items-list"
 import { typeMultiplier } from "./typeMultiplier"
 import randomItem from "../random-item"
 import { typeMatchup } from "./matchup"
 import { get } from "../pokemon"
-import { SupportMoves } from "../type-move-meta"
 import { zMovePower, zMoveMapping, specialZMoveMapping } from "../zmoves"
 import { maxMovePower, getMaxMoveset } from "../dynamax"
 import { TeamsBadge } from '../badge2'

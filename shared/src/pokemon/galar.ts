@@ -92,6 +92,9 @@ export const galarBuilder = {
       'Substitute', 'Wonder Room', 'Telekinesis', 'Endure', 'Confide', 
       'Flash', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Water Pulse', 'Psych Up'],
+    ],
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Slowbro', type1: 'Poison', type2: 'Psychic',
@@ -99,7 +102,7 @@ export const galarBuilder = {
     weight: 70.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
-    hp: 50, attack: 65, defense: 55, spAttack: 40, spDefense: 40, speed: 40,
+    hp: 95, attack: 100, defense: 95, spAttack: 100, spDefense: 70, speed: 30,
     move: ['Shell Side Arm', 'Psychic'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Dream Eater', 'Snore', 'Tri Attack', 
@@ -114,6 +117,9 @@ export const galarBuilder = {
       'Reflect', 'Light Screen', 'Safeguard', 'Belly Drum', 'Trick Room', 
       'Attract', 'Substitute', 'Wonder Room', 'Telekinesis', 'Endure', 
       'Confide', 'Flash', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Water Pulse', 'Psych Up'],
     ],
   }),
   'potw-083-galarian': ensurePkmnBuilder({
@@ -266,6 +272,9 @@ export const galarBuilder = {
       'Attract', 'Substitute', 'Wonder Room', 'Telekinesis', 'Endure', 
       'Confide', 'Flash', 'Laser Focus', 'Double Team', 
     ],
+    novelMoves: [[],
+      ['Water Pulse', 'Psych Up'],
+    ],
   }),
   'potw-222-galarian': ensurePkmnBuilder({
     species: 'Corsola', type1: 'Ghost',
@@ -313,6 +322,9 @@ export const galarBuilder = {
       'Hone Claws', 'Work Up', 'Endure', 'Confide', 'Odor Sleuth', 
       'Double Team', 
     ],
+    novelMoves: [[],
+      ['Counter', 'Baby-Doll Eyes'],
+    ],
   }),
   'potw-264-galarian': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Dark', type2: 'Normal',
@@ -334,6 +346,9 @@ export const galarBuilder = {
       'Rain Dance', 'Tickle', 'Belly Drum', 'Charm', 'Switcheroo', 
       'Attract', 'Substitute', 'Hone Claws', 'Work Up', 'Endure', 
       'Confide', 'Odor Sleuth', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Counter', 'Taunt'],
     ],
   }),
   'potw-554-galarian': ensurePkmnBuilder({
@@ -439,6 +454,10 @@ export const galarBuilder = {
       'Surf', 'Protect', 'Swagger', 'Thunder Wave', 'Mud Sport', 
       'Rain Dance', 'Sandstorm', 'Endeavor', 'Attract', 'Substitute', 
       'Endure', 'Confide', 'Flash', 'Double Team', 
+    ],
+    novelMoves: [[],
+      ['Snap Trap', 'Metal Sound'],
+      ['Fissure', 'Sand Attack'],
     ],
   }),
   'potw-810': ensurePkmnBuilder({
@@ -758,7 +777,10 @@ export const galarBuilder = {
     move: ['Struggle Bug'],
     moveTMs: [
       'Infestation', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Supersonic'],
+    ],
   }),
   'potw-825': ensurePkmnBuilder({
     species: 'Dottler', type1: 'Bug', type2: 'Psychic', 
@@ -775,7 +797,10 @@ export const galarBuilder = {
       'Iron Defense', 'Reflect', 'Light Screen', 'Safeguard', 'Power Swap', 
       'Guard Swap', 'Trick Room', 'Attract', 'Substitute', 'Wonder Room', 
       'Magic Room', 'Endure', 'Imprison', 'Psychic Terrain', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Energy Ball', 'Supersonic']
+    ],
   }),
   'potw-826': ensurePkmnBuilder({
     species: 'Orbeetle', type1: 'Bug', type2: 'Psychic', 
@@ -792,6 +817,9 @@ export const galarBuilder = {
       'Agility', 'Reflect', 'Light Screen', 'Safeguard', 'Power Swap', 
       'Guard Swap', 'Trick Room', 'Attract', 'Substitute', 'Wonder Room', 
       'Magic Room', 'Endure', 'Imprison', 'Psychic Terrain', 
+    ],
+    novelMoves: [[],
+      ['Giga Drain', 'Confuse Ray'],
     ],
     gmax: {
       gmaxMove: 'G-Max Gravitas',
@@ -1168,7 +1196,10 @@ export const galarBuilder = {
       'Close Combat', 'Liquidation', 'Whirlpool', 'Waterfall', 'Protect', 
       'Agility', 'Rain Dance', 'Acupressure', 'Attract', 'Substitute', 
       'Endure', 'Laser Focus', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Peck', 'Laser Focus'],
+    ],
   }),
   'potw-847': ensurePkmnBuilder({
     species: 'Barraskewda', type1: 'Water', 
@@ -1183,8 +1214,10 @@ export const galarBuilder = {
       'Facade', 'Close Combat', 'Giga Impact', 'Liquidation', 'Surf', 
       'Whirlpool', 'Waterfall', 'Protect', 'Agility', 'Rain Dance', 
       'Acupressure', 'Attract', 'Substitute', 'Endure', 'Laser Focus', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Laser Focus'],
+    ],
   }),
   'potw-848': ensurePkmnBuilder({
     species: 'Toxel', type1: 'Electric', type2: 'Poison', 
@@ -1348,7 +1381,10 @@ export const galarBuilder = {
       'Dazzling Gleam', 'Draining Kiss', 'Dark Pulse', 'Protect', 'Thunder Wave', 
       'Calm Mind', 'Light Screen', 'Safeguard', 'Charm', 'Attract', 
       'Substitute', 'Endure', 'Imprison', 'Life Dew', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Magical Leaf', 'Calm Mind'],
+    ],
   }),
   'potw-857': ensurePkmnBuilder({
     species: 'Hattrem', type1: 'Psychic', 
@@ -1365,7 +1401,9 @@ export const galarBuilder = {
       'Calm Mind', 'Light Screen', 'Safeguard', 'Charm', 'Attract', 
       'Substitute', 'Endure', 'Imprison', 'Life Dew', 
     ],
-    // Brutal Swing
+    novelMoves: [[],
+      ['Magical Leaf', 'Brutal Swing', 'Calm Mind'],
+    ],
   }),
   'potw-858': ensurePkmnBuilder({
     species: 'Hatterene', type1: 'Psychic', type2: 'Fairy', 
@@ -1382,6 +1420,9 @@ export const galarBuilder = {
       'Swords Dance', 'Light Screen', 'Safeguard', 'Charm', 'Power Swap', 
       'Guard Swap', 'Trick Room', 'Attract', 'Substitute', 'Wonder Room', 
       'Magic Room', 'Endure', 'Imprison', 'Life Dew', 
+    ],
+    novelMoves: [[],
+      ['Magical Leaf', 'Magic Powder'],
     ],
     gmax: {
       gmaxMove: 'G-Max Smite',
@@ -1402,7 +1443,10 @@ export const galarBuilder = {
       'Dark Pulse', 'Protect', 'Swagger', 'Flatter', 'Thunder Wave', 
       'Metronome', 'Nasty Plot', 'Fake Out', 'Attract', 'Substitute', 
       'Endure', 'Confide', 'Taunt', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Revenge', 'Reflect'],
+    ],
   }),
   'potw-860': ensurePkmnBuilder({
     species: 'Morgrem', type1: 'Dark', type2: 'Fairy', 
@@ -1419,7 +1463,10 @@ export const galarBuilder = {
       'Thunder Wave', 'Metronome', 'Nasty Plot', 'Reflect', 'Light Screen', 
       'Fake Out', 'Attract', 'Substitute', 'Endure', 'Confide', 
       'Taunt', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Drain Punch', 'Reflect'],
+    ],
   }),
   'potw-861': ensurePkmnBuilder({
     species: 'Grimmsnarl', type1: 'Dark', type2: 'Fairy', 
@@ -1439,7 +1486,7 @@ export const galarBuilder = {
       'Confide', 'Taunt', 'Fake Tears', 
     ],
     novelMoves: [[],
-      // ['Reflect'],
+      ['Hammer Arm', 'Reflect'],
       // ['Light Screen'],
     ],
     gmax: {
@@ -1464,7 +1511,10 @@ export const galarBuilder = {
       'Iron Defense', 'Screech', 'Sunny Day', 'Rain Dance', 'Switcheroo', 
       'Attract', 'Knock Off', 'Substitute', 'Hone Claws', 'Quick Guard', 
       'Work Up', 'Endure', 'Taunt', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Counter', 'Obstruct']
+    ],
   }),
   'potw-863': ensurePkmnBuilder({
     species: 'Perrserker', type1: 'Steel', 
@@ -1635,7 +1685,11 @@ export const galarBuilder = {
       'Close Combat', 'Giga Impact', 'Beat Up', 'Payback', 'Superpower', 
       'Rock Smash', 'Protect', 'Bulk Up', 'Swords Dance', 'Iron Defense', 
       'Agility', 'Screech', 'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Megahorn', 'No Retreat'],
+      ['First Impression', 'Iron Defense'],
+    ],
   }),
   'potw-871': ensurePkmnBuilder({
     species: 'Pincurchin', type1: 'Electric', 

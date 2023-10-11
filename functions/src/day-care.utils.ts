@@ -2,10 +2,10 @@ import { TeamsBadge, MATCH_REQS } from "../../shared/src/badge2"
 import { EggGroup, Type } from "../../shared/src/pokemon/types"
 import { SHINY_LIST } from "../../shared/src/shiny"
 import { randomItem } from "./utils"
-import * as Club from '../../shared/src/breeding-club';
+import * as Club from '../../shared/src/platform/breeding-club';
 import * as Pkmn from '../../shared/src/pokemon'
-import * as P from '../../shared/src/type-pokemon'
-import { MoveId } from "../../shared/src/type-move-meta";
+import * as P from '../../shared/src/gen/type-pokemon'
+import { MoveId } from "../../shared/src/gen/type-move-meta";
 import { ItemId } from "../../shared/src/items-list";
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Badge } from "../../shared/src/badge3";

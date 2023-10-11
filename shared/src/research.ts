@@ -4,7 +4,7 @@
  * Maybe one day have specially timed research (one week)
  * Maybe one day have advanced research based on number completed
  */
-import * as P from './type-pokemon'
+import * as P from './gen/type-pokemon'
 import * as Pkmn from './pokemon'
 import * as Sprite from './sprites'
 import {regions} from './pokedex'
@@ -12,7 +12,7 @@ import { ItemId } from "./items-list";
 import { BadgeId, Type } from "./pokemon/types";
 import { TeamsBadge } from "./badge2";
 import { getTidesByLocation, Location, timeOfDay } from './locations-list';
-import { weekly } from './weekly';
+import { weekly } from './platform/weekly';
 
 export type ResearchOrigin = 'gen2' | 'gen3' | 'gen4' | 'gen5' | 'gen6' | 'gen7' |
   'gen8' | 'gen8-pla'

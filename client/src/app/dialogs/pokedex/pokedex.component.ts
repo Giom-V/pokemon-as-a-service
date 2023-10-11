@@ -4,9 +4,9 @@ import { BadgeId, PokemonDoc, PokemonId } from '../../../../../shared/src/pokemo
 import * as Pkmn from '../../../../../shared/src/pokemon';
 import { Badge, MATCH_REQS, NatureDescription } from '../../../../../shared/src/badge3';
 import { pkmn } from '../../../../../shared/src/sprites';
-import { MoveId } from '../../../../../shared/src/type-move-meta';
+import { MoveId } from '../../../../../shared/src/gen/type-move-meta';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import {ENCOUNTER_MAP, HOLD_ITEMS} from '../../../../../shared/src/encounter-map'
+import {ENCOUNTER_MAP, HOLD_ITEMS} from '../../../../../shared/src/gen/encounter-map'
 import { ITEMS, ItemId, PokeballId } from '../../../../../shared/src/items-list';
 import { ManagerService } from '../manager.service';
 import { Globe } from '../../../../../shared/src/locations-list';

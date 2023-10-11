@@ -1,19 +1,18 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge, Nature } from '../../shared/src/badge3';
-import * as Sprite from '../../shared/src/sprites';
 import {DirectMap, getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
 import * as Pkmn from '../../shared/src/pokemon'
 import { DbRaid, Users } from './db-types';
 import { salamander, SalamanderRef, SalamanderTxn } from '@fleker/salamander';
 import { addPokemon, awardItem, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { ITEMS, ItemId } from '../../shared/src/items-list';
-import { MoveId } from '../../shared/src/type-move-meta';
-import { shinyRate } from './game-config';
+import { MoveId } from '../../shared/src/gen/type-move-meta';
+import { shinyRate } from './platform/game-config';
 import { accomodateResearch } from './research-quests';
 import spacetime from 'spacetime';
 import {F} from '../../shared/src/server-types'
-import * as P from '../../shared/src/type-pokemon'
+import * as P from '../../shared/src/gen/type-pokemon'
 import { Recipes } from '../../shared/src/crafting';
 import { toRequirements } from './users';
 import { getLocation } from './location';

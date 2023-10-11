@@ -1,18 +1,9 @@
 import { ElementRef, OnDestroy } from '@angular/core';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import * as Pkmn from '../../../../../shared/src/pokemon';
-import * as Sprite from '../../../../../shared/src/sprites';
-import { Badge, DEFAULT_TAGS, MATCH_GTS, Tag } from '../../../../../shared/src/badge3';
+import { Badge } from '../../../../../shared/src/badge3';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Subject } from 'rxjs';
-import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { AfterViewInit } from '@angular/core';
-import { CelServiceService } from 'src/app/service/cel-service.service';
-import { CelDialogComponent } from '../cel-dialog/cel-dialog.component';
-import { get } from '../../../../../shared/src/pokemon';
-import { MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 import { Predicate, SelectionInternal, PickerPokemonComponent } from 'src/app/forms/picker-pokemon/picker-pokemon.component';
 import { HoverSelection } from 'src/app/ui/info-card/info-card.component';
 

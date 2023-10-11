@@ -1,12 +1,12 @@
 import randomItem from "../random-item"
-import { SupportMoves, MoveId } from "../type-move-meta"
+import { SupportMoves, MoveId } from "../gen/type-move-meta"
 import { typeMultiplier } from "./typeMultiplier"
 import { Movepool } from "./movepool"
 import { getCondition } from './conditions'
 import { Move, Pokemon, Stat, Field } from "./types"
 import { Nature } from '../badge3'
 import { typeMatchup } from "./matchup"
- 
+
 export type TargetSelection = (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
 export type MoveSelection = (self: Pokemon, target: Pokemon, field: Field, turnCount: number, inTurnCount: number) => Move | undefined
 

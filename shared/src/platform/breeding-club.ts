@@ -3,9 +3,9 @@
  * (see pokemon-daycare.js)
  */
 
-import { Potw } from './badge2'
-import { BadgeId } from './pokemon/types'
-import * as P from './type-pokemon'
+import { Potw } from '../badge2'
+import { BadgeId } from '../pokemon/types'
+import * as P from '../gen/type-pokemon'
 
 // eslint-disable-next-line no-irregular-whitespace
 // Winner: Kabuto², Kabuto³, Kabuto⁴  (Send: Kabutops³, Kabutops², Kabutops⁴)

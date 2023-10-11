@@ -1,8 +1,8 @@
 import { Location, season } from "./locations-list";
 import { BadgeId, PokemonId, Type, types } from "./pokemon/types";
-import * as I from './type-pokemon-ids'
-import * as P from './type-pokemon'
-import * as Sw from './swarms'
+import * as I from './gen/type-pokemon-ids'
+import * as P from './gen/type-pokemon'
+import * as Sw from './platform/swarms'
 import { ItemId } from './items-list'
 import { TeamsBadge } from "./badge2";
 import { get } from "./pokemon";
@@ -11,7 +11,7 @@ import { Badge, Personality } from "./badge3";
 import { Users } from "./server-types";
 import { FriendSafariMap } from "./friend-safari";
 import { Region } from "./pokedex";
-import { MoveId, MoveTypeMap } from "./type-move-meta";
+import { MoveId, MoveTypeMap } from "./gen/type-move-meta";
 import { calculateNetWorth } from "./events";
 import { MEGA_STONES, MEMORIES, Z_CRYSTALS } from "./prizes";
 import { toBase64 } from "./baseconv";

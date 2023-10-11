@@ -1,4 +1,4 @@
-import * as P from './type-pokemon'
+import * as P from './gen/type-pokemon'
 import { WeatherType, RegionType, TerrainType, Location, getTidesByLocation, getMoonPhase, timeOfDay } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './items-list'
@@ -46,138 +46,138 @@ export interface RaidBoss {
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Blipbug, {var: 1})
     }, {
-      species: Potw(P.Gossifleur, {var: 1})
+      species: Potw(P.Throh, {var: 1})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Dottler, {var: 1})
     }, {
-      species: Potw(P.Gossifleur, {var: 1})
+      species: Potw(P.Throh, {var: 1})
     }],
     3: [{
-      species: Potw(P.Jolteon, {var: 1})
+      species: Potw(P.Orbeetle, {var: 1})
     }, {
-      species: Potw(P.Eldegoss, {var: 1})
+      species: Potw(P.Throh, {var: 1})
     }]
   },
   'South America': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Arrokuda, {var: 1})
     }, {
-      species: Potw(P.Burmy, {var: 3, form: 'plant'})
+      species: Potw(P.Sawk, {var: 1})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Arrokuda, {var: 1})
     }, {
-      species: Potw(P.Burmy, {var: 3, form: 'plant'})
+      species: Potw(P.Sawk, {var: 1})
     }],
     3: [{
-      species: Potw(P.Flareon, {var: 1})
+      species: Potw(P.Barraskewda, {var: 1})
     }, {
-      species: Potw(P.Wormadam, {var: 3, form: 'plant'})
+      species: Potw(P.Sawk, {var: 1})
     }]
   },
   'North Europe': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Impidimp, {var: 1})
     }, {
-      species: Potw(P.Skwovet, {var: 1})
+      species: Potw(P.Surskit, {var: 3})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Morgrem, {var: 1})
     }, {
-      species: Potw(P.Skwovet, {var: 1})
+      species: Potw(P.Surskit, {var: 3})
     }],
     3: [{
-      species: Potw(P.Leafeon, {var: 1})
+      species: Potw(P.Grimmsnarl, {var: 1})
     }, {
-      species: Potw(P.Greedent, {var: 1})
+      species: Potw(P.Masquerain, {var: 3})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Falinks, {var: 1})
     }, {
-      species: Potw(P.Qwilfish, {var: 1, form: 'hisuian'})
+      species: Potw(P.Luvdisc, {var:3})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Falinks, {var: 1})
     }, {
-      species: Potw(P.Qwilfish, {var: 1, form: 'hisuian'})
+      species: Potw(P.Luvdisc, {var:3})
     }],
     3: [{
-      species: Potw(P.Vaporeon, {var: 1})
+      species: Potw(P.Falinks, {var: 1})
     }, {
-      species: Potw(P.Qwilfish, {var: 1, form: 'hisuian'})
+      species: Potw(P.Luvdisc, {var:3})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Zigzagoon, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Murkrow, {var: 1})
+      species: Potw(P.Skitty, {var: 1})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Linoone, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Murkrow, {var: 1})
+      species: Potw(P.Skitty, {var: 1})
     }],
     3: [{
-      species: Potw(P.Umbreon, {var: 1})
+      species: Potw(P.Obstagoon, {var: 1})
     }, {
-      species: Potw(P.Honchkrow, {var: 1})
+      species: Potw(P.Delcatty, {var: 1})
     }]
   },
   'Asia': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Hatenna, {var: 1})
     }, {
-      species: Potw(P.Burmy, {var: 3, form: 'trash'})
+      species: Potw(P.Wynaut, {var: 2})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Hattrem, {var: 1})
     }, {
-      species: Potw(P.Burmy, {var: 3, form: 'trash'})
+      species: Potw(P.Wobbuffet, {var: 2})
     }],
     3: [{
-      species: Potw(P.Espeon, {var: 1})
+      species: Potw(P.Hatterene, {var: 1})
     }, {
-      species: Potw(P.Wormadam, {var: 3, form: 'trash'})
+      species: Potw(P.Wobbuffet, {var: 2})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Heatmor, {var: 3})
     }, {
-      species: Potw(P.Burmy, {var:3, form: 'sandy'})
+      species: Potw(P.Slowpoke, {var:1, form: 'galarian'})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Heatmor, {var: 3})
     }, {
-      species: Potw(P.Burmy, {var:3, form: 'sandy'})
+      species: Potw(P.Slowpoke, {var:1, form: 'galarian'})
     }],
     3: [{
-      species: Potw(P.Sylveon, {var: 1})
+      species: Potw(P.Heatmor, {var: 3})
     }, {
-      species: Potw(P.Wormadam, {var:3, form: 'sandy'})
+      species: Potw(P.Slowpoke, {var:1, form: 'galarian'})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Stunfisk, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Nickit, {var: 1})
+      species: Potw(P.Skiddo, {var: 1})
     }],
     2: [{
-      species: Potw(P.Eevee, {var: 1})
+      species: Potw(P.Stunfisk, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Nickit, {var: 1})
+      species: Potw(P.Skiddo, {var: 1})
     }],
     3: [{
-      species: Potw(P.Glaceon, {var: 1})
+      species: Potw(P.Stunfisk, {var: 1, form: 'galarian'})
     }, {
-      species: Potw(P.Thievul, {var: 1})
+      species: Potw(P.Gogoat, {var: 1})
     }]
   },
 }
@@ -1554,8 +1554,8 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Weepinbell]: ['leafstone'],
   [P.Graveler]: ['pewtercrunchies', 'passho', 'rindo'],
   [P.Golem]: ['pewtercrunchies', 'passho', 'rindo'],
-  [P.Slowpoke]: ['tmm_slowpoke'],
-  [P.Slowbro]: ['slowbroite', 'tmm_slowpoke'],
+  [P.Slowpoke]: ['tmm_slowpoke', 'galaricatwig'],
+  [P.Slowbro]: ['slowbroite', 'tmm_slowpoke', 'galaricatwig'],
   [P.Magnemite]: ['tmm_magnemite', 'magnet'],
   [P.Magneton]: ['tmm_magnemite', 'magnet'],
   [P.Farfetchd]: ['leek'],
@@ -1625,7 +1625,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Umbreon]: ['moonstone'],
   [P.Murkrow]: ['duskstone'],
   [P.Misdreavus]: ['duskstone'],
-  [P.Slowking]: ['kingsrock', 'tmm_slowpoke'],
+  [P.Slowking]: ['kingsrock', 'tmm_slowpoke', 'galaricatwig'],
   [P.Pineco]: ['tmm_pineco'],
   [P.Forretress]: ['occa', 'tmm_pineco'],
   [P.Gligar]: ['yache'],
@@ -1921,7 +1921,7 @@ export const bossPrizes: Partial<Record<BadgeId, ItemId[]>> = {
   [P.Kleavor]: ['tmm_scyther'],
   [P.Wyrdeer]: ['tmm_stantler'],
   [P.Basculegion]: ['tmm_basculin'],
-  [P.Ursaluna]: ['teddiursaclaw'],
+  [P.Ursaluna]: ['teddiursaclaw', 'peatblock'],
   [P.Overqwil]: ['tmm_qwilfish', 'poisonbarb'],
   [P.Lechonk]: ['tmm_lechonk'],
   [P.Oinkologne]: ['tmm_lechonk'],

@@ -1,6 +1,6 @@
 import { TeamsBadge, Potw } from "./badge2"
-import * as P from './type-pokemon'
-import * as I from './type-pokemon-ids'
+import * as P from './gen/type-pokemon'
+import * as I from './gen/type-pokemon-ids'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"

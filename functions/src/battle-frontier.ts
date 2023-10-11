@@ -1,13 +1,11 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import * as Badgex from './../../shared/src/badge'
 import * as Utils from './utils'
 import { typeMatchup } from './../../shared/src/battle/matchup';
 import { Movepool } from './../../shared/src/battle/movepool';
 import { BATTLE_TIERS } from './../../shared/src/battle-tiers';
 import { PokemonDoc } from './../../shared/src/pokemon/types'
 import * as Pkmn from './../../shared/src/pokemon'
-import { RuntimeOptions } from 'firebase-functions';
 import { Users } from './db-types';
 
 const db = admin.firestore()
@@ -237,46 +235,6 @@ exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) =
 
 // Potentially expensive operation: O(2*N). Call sparingly.
 const allSettled = require('promise.allsettled')
-const battleBoxCaterpieRuntime = {
-  timeoutSeconds: 120,
-  memory: '1GB'
-} as RuntimeOptions
-exports.battle_box_caterpie = functions.runWith(battleBoxCaterpieRuntime)
-    .https.onRequest(async (req, res) => {
-  Utils.middleware(res)
-  const dbx = admin.firestore()
-  const allUsers = await dbx.collection('users').get()
-  console.log('Analyzing', allUsers.docs.length, 'entries')
-  const userPromises: any[] = []
-  for (const user of allUsers.docs) {
-    const promise = (async () => {
-      const history = await user.ref.collection('adventureLog').doc('battleBox').get()
-      let comboCount = 0
-      let maxCount = 0
-      for (const battle of history.data()!.docs) {
-        if (Badgex.Badge.toBadge(battle.species).id === 10) { // Caterpie
-          comboCount++
-          if (comboCount > maxCount) {
-            maxCount = comboCount
-          }
-        } else {
-          comboCount = 0
-        }
-      }
-      if (maxCount >= 256) { // Caterpie achievement
-        console.log(user.data().ldap, maxCount)
-        return user.data().ldap
-      }
-    })()
-    userPromises.push(promise)
-  }
-  const results = await allSettled(userPromises)
-  const filteredResults = results
-    .filter(x => x.status === 'fulfilled')
-    .map(x => x.value)
-  console.log('Narrowed to', filteredResults.length, 'entries')
-  res.status(200).send(filteredResults.join('\n'))
-})
 
 // Run at midnight every Wednesday
 exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async (_) => {

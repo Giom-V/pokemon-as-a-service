@@ -6,7 +6,7 @@ import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-d
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { TeamsBadge } from '../../../../../shared/src/badge2';
 import { Badge, MATCH_FILTER, MATCH_REQS } from '../../../../../shared/src/badge3';
-import * as Club from '../../../../../shared/src/breeding-club'
+import * as Club from '../../../../../shared/src/platform/breeding-club'
 import {F} from '../../../../../shared/src/server-types'
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { get } from '../../../../../shared/src/pokemon';

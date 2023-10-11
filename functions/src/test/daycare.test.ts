@@ -5,8 +5,8 @@ admin.initializeApp();
 import test from 'ava'
 import { TeamsBadge, Potw } from './../../../shared/src/badge2';
 import { compatibleEggGroup, getEggMoveVariation, daycareItems, generateEgg, canBeShiny } from '../day-care.utils'
-import * as P from './../../../shared/src/type-pokemon'
-import { babyProduced } from './../../../shared/src/breeding-club';
+import * as P from './../../../shared/src/gen/type-pokemon'
+import { babyProduced } from './../../../shared/src/platform/breeding-club';
 
 test('Test one mother and one father egg group', t => {
   const result = compatibleEggGroup('Monster', 'Monster')

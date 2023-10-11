@@ -9,7 +9,7 @@ import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
 import { get } from '../../../../../shared/src/pokemon';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import {getEligiblePokemonForMove, getVariantForMove} from '../../../../../shared/src/items-availablity'
-import { MoveId } from '../../../../../shared/src/type-move-meta';
+import { MoveId } from '../../../../../shared/src/gen/type-move-meta';
 import { F } from '../../../../../shared/src/server-types';
 import { EvolutionComponent } from 'src/app/ui/evolution/evolution.component';
 

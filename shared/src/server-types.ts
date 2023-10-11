@@ -1,14 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-namespace */
 import { PokemonId } from "./pokemon/types"
-import { LureId } from "./type-item"
+import { LureId } from "./gen/type-item"
 import { BerryId, FertilizerId, ItemId, PokeballId } from "./items-list"
 import { Location, TerrainType, WeatherType } from "./locations-list"
 import { BadgeId } from './pokemon/types';
 import { Tier } from "./battle-tiers"
 import { LocationId } from "./locations-list";
 import { TPokemon } from "./badge-inflate";
-import { MoveId } from "./type-move-meta";
+import { MoveId } from "./gen/type-move-meta";
 import { RecipeId } from "./crafting";
 import { Leg, VoyageId } from "./voyages";
 import { UserSpin } from "./items-availablity";

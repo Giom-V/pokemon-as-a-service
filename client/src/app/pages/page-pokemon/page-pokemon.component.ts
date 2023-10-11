@@ -4,7 +4,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Badge } from '../../../../../shared/src/badge3';
-import { weekly } from '../../../../../shared/src/weekly';
+import { weekly } from '../../../../../shared/src/platform/weekly';
 import { TagComponent } from 'src/app/dialogs/tag/tag.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { F } from '../../../../../shared/src/server-types';

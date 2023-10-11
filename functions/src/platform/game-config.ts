@@ -1,6 +1,6 @@
-import { SHINY_CHARM } from '../../shared/src/quests';
-import { ItemId } from '../../shared/src/items-list';
-import { weeklyId } from '../../shared/src/weekly';
+import { SHINY_CHARM } from '../../../shared/src/quests';
+import { ItemId } from '../../../shared/src/items-list';
+import { weeklyId } from '../../../shared/src/platform/weekly';
 
 export const GROUP_BADGE_ID = weeklyId
 

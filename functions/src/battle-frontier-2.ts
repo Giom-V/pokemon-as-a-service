@@ -2,7 +2,7 @@ import { PokemonId} from '../../shared/src/pokemon/types'
 import { BATTLE_TIERS, canBeginnersCup } from '../../shared/src/battle-tiers'
 import { BattleStadium, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
-import { STADIUM_REWARDS } from './game-config'
+import { STADIUM_REWARDS } from './platform/game-config'
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
@@ -20,7 +20,7 @@ import { raidBattleSettings } from './battle-raid.utils'
 import { sendNotification } from './notifications'
 import { item } from '../../shared/src/sprites'
 import { matchup, ExecuteLog, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-controller'
-import * as PI from '../../shared/src/type-pokemon-ids'
+import * as PI from '../../shared/src/gen/type-pokemon-ids'
 
 
 // const db = salamander(admin.firestore())hj

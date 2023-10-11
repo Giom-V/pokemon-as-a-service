@@ -1,7 +1,7 @@
 import { Potw } from "./badge2"
 import { BadgeId, Type } from "./pokemon/types"
-import { MoveId } from "./type-move-meta"
-import * as P from './type-pokemon'
+import { MoveId } from "./gen/type-move-meta"
+import * as P from './gen/type-pokemon'
 
 /**
  * Simple implementation of getting Z-Move power

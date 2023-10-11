@@ -9,7 +9,7 @@ import { CelDialogComponent } from 'src/app/dialogs/cel-dialog/cel-dialog.compon
 import { get } from '../../../../../shared/src/pokemon';
 import * as Pkmn from '../../../../../shared/src/pokemon';
 import * as Sprite from '../../../../../shared/src/sprites';
-import { MoveTypeMap } from '../../../../../shared/src/type-move-meta';
+import { MoveTypeMap } from '../../../../../shared/src/gen/type-move-meta';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { ManagerService } from 'src/app/dialogs/manager.service';
 import { HoverSelection } from 'src/app/ui/info-card/info-card.component';

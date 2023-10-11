@@ -1,7 +1,7 @@
 import {assert} from '@fleker/gents'
 import { BadgeId, Type } from "./pokemon/types"
-import { MoveId, MoveTypeMap } from "./type-move-meta"
-import * as P from './type-pokemon'
+import { MoveId, MoveTypeMap } from "./gen/type-move-meta"
+import * as P from './gen/type-pokemon'
 // If I just use the second entry, it uses the key: string
 // and the whole thing is just a string.
 import { get } from "./pokemon"
@@ -9,7 +9,6 @@ import asLiterals from "./as-literals"
 import { CATCH_CHARM_GSC, CATCH_CHARM_SM, CATCH_CHARM_SWSH, Requirements } from './legendary-quests'
 import { Nature } from './badge3'
 import { GALAR_INGREDIENTS, SWEETS, MINTS } from './prizes'
-import { Pokemon } from './badge'
 
 /**
  * Represents an item, something in the player inventory.

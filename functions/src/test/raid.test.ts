@@ -10,7 +10,7 @@ admin.initializeApp({
 import test from 'ava'
 import { Pokemon, Badge } from '../../../shared/src/badge3';
 import { BadgeId } from '../../../shared/src/pokemon/types';
-import { Bulbasaur } from '../../../shared/src/type-pokemon-ids';
+import { Bulbasaur } from '../../../shared/src/gen/type-pokemon-ids';
 import {violatesSpeciesClause, violatesRoomSize, raidSelectPreconditionCheck, CREATED} from '../battle-raid.utils'
 import { DbRaid, Users } from '../db-types'
 

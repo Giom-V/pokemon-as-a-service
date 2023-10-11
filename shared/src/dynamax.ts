@@ -1,5 +1,5 @@
 import { Type } from "./pokemon/types"
-import { MoveId, MoveTypeMap } from "./type-move-meta"
+import { MoveId, MoveTypeMap } from "./gen/type-move-meta"
 
 /**
  * Simple implementation of getting Dynamax power

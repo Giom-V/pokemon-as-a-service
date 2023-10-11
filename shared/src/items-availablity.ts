@@ -3,16 +3,15 @@ import { getMoonPhase, isDusk, Location, timeOfDay } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc, PokemonForm, PokemonId } from "./pokemon/types";
 import { ItemId } from "./items-list";
-import * as P from './type-pokemon'
-import * as PI from './type-pokemon-ids'
+import * as P from './gen/type-pokemon'
+import * as PI from './gen/type-pokemon-ids'
 import * as Pkmn from './pokemon'
-import { MoveId } from "./type-move-meta";
+import { MoveId } from "./gen/type-move-meta";
 import randomItem from "./random-item";
 import * as B2 from './badge2'
 import { TPokemon } from "./badge-inflate";
-import { Users } from "./server-types";
+import { F, Users } from "./server-types";
 import { randomVariant } from "./farming";
-import {F} from './server-types'
 
 export interface EvolutionEntry {
   /**

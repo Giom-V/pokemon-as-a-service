@@ -7,7 +7,7 @@
 
 import { Globe, LocationId, WeatherType } from "./locations-list";
 import randomItem from "./random-item";
-import { SouvenirContainerId, SouvenirId } from "./type-item";
+import { SouvenirContainerId, SouvenirId } from "./gen/type-item";
 
 /**
  * A representation of a souvenir, some atomic item that can be collected as

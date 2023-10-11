@@ -12,7 +12,7 @@ import { Location } from '../../shared/src/locations-list'
 import {
   SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE,
 } from '../../shared/src/quests';
-import { isAdmin } from './game-config'
+import { isAdmin } from './platform/game-config'
 import { Movepool } from './../../shared/src/battle/movepool';
 import { Inventory } from './../../shared/src/battle/inventory';
 import {Pokemon} from './../../shared/src/battle/types'

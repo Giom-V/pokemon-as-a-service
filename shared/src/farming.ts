@@ -4,7 +4,7 @@ import { Berry, ITEMS, FertilizerId } from "./items-list"
 import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./items-list"
 import * as Pkmn from './pokemon'
-import * as P from './type-pokemon'
+import * as P from './gen/type-pokemon'
 import randomItem from "./random-item"
 import { BerryPlot } from "./server-types"
 

@@ -1,7 +1,7 @@
 import asLiterals from "../as-literals"
 import { Tier } from "../battle-tiers"
 import { CanBeShiny } from "../shiny"
-import { MoveId } from "../type-move-meta"
+import { MoveId } from "../gen/type-move-meta"
 import {datastoreBuilder} from '../pokemon'
 
 export const types = asLiterals([

@@ -13,7 +13,7 @@ import { toRequirements } from "./users"
 import { PokemonId, Type } from "../../shared/src/pokemon/types"
 import { EXPIRY_TIME, raidBattleSettings as sharedSettings, SharedRaidSetting } from "../../shared/src/raid-settings"
 import { get } from "../../shared/src/pokemon"
-import { MoveId } from "../../shared/src/type-move-meta"
+import { MoveId } from "../../shared/src/gen/type-move-meta"
 
 // STATES
 export const CREATED = 0

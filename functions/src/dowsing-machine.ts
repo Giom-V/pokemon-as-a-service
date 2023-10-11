@@ -22,7 +22,7 @@ import * as Pkmn from '../../shared/src/pokemon'
 import { SHINY_LIST } from '../../shared/src/shiny';
 import { Badge } from '../../shared/src/badge3';
 import { ITEMS, ItemId } from '../../shared/src/items-list'
-import * as P from '../../shared/src/type-pokemon'
+import * as P from '../../shared/src/gen/type-pokemon'
 import { OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from '../../shared/src/locations-list'
@@ -30,7 +30,7 @@ import { Questions } from '../../shared/src/radio-quiz'
 import { salamander, SalamanderRef, SalamanderSnapshot, SalamanderTxn } from '@fleker/salamander'
 import { DowsingHiddenItem, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
-import { shinyRate } from './game-config'
+import { shinyRate } from './platform/game-config'
 import {toRequirements} from './users'
 import { addPokemon, awardItem, hasItem } from './users.utils'
 import { Potw } from '../../shared/src/badge2'

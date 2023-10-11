@@ -27,7 +27,6 @@ exports.battle_box_history = battleFrontier.battle_box_history
 exports.battle_box_leaderboard = battleFrontier.battle_box_leaderboard
 // Read-only
 exports.battle_box_leaderboard_cron = battleFrontier.battle_box_leaderboard_cron
-exports.battle_box_caterpie = battleFrontier.battle_box_caterpie
 
 const battleStadium = require('./battle-frontier-2')
 exports.battle_stadium = battleStadium.battle_stadium
@@ -147,7 +146,7 @@ import * as wonderTrade from './wonder-trade'
 export const wonder_trade_upload = wonderTrade.wonder_trade_upload
 export const wonder_trade_cron = wonderTrade.wonder_trade_cron
 
-import * as google from './google-tasks'
+import * as google from './vendor/google-tasks'
 // Modifies `pokemon` via txn
 export const admin_unown_cron = google.admin_unown_cron
 // Read-only

@@ -22,7 +22,7 @@ import { potentialPrizes, allTypePrizes } from '../../../../../shared/src/raid-p
 import getQuestArgs from 'src/app/to-requirements';
 import randomItem from '../../../../../shared/src/random-item';
 import { Event, NavigationEnd, Router } from '@angular/router';
-import * as Config from '../../../../../shared/src/google-config';
+import * as Config from '../../../../../shared/src/vendor/google-config';
 
 interface Raid {
   state: number

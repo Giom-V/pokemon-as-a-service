@@ -4,8 +4,8 @@ import { Component, Input } from '@angular/core';
 import { PokemonId } from '../../../../../shared/src/pokemon/types'
 import {Badge} from '../../../../../shared/src/badge3'
 import {pkmn} from '../../../../../shared/src/sprites'
-import * as P from '../../../../../shared/src/type-pokemon'
-import * as I from '../../../../../shared/src/type-pokemon-ids'
+import * as P from '../../../../../shared/src/gen/type-pokemon'
+import * as I from '../../../../../shared/src/gen/type-pokemon-ids'
 import { PokedexDialog } from 'src/app/dialogs/pokedex/pokedex.component';
 import { ManagerService } from 'src/app/dialogs/manager.service';
 import { ElementRef } from '@angular/core';

@@ -1,7 +1,7 @@
 import { ItemId, ITEMS } from './items-list';
 import { Type } from './pokemon/types';
 import * as Prizes from './prizes'
-import { MoveId, MoveTypeMap } from './type-move-meta';
+import { MoveId, MoveTypeMap } from './gen/type-move-meta';
 
 const commonBerries = [
   ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TYPE_RSE_BERRY

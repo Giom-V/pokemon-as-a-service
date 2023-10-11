@@ -10,13 +10,13 @@ import {Users} from './db-types';
 import * as DB from './db-types';
 import { addPokemon, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, panchamMethod, compatibleEggGroup, DayCareEvolution, daycareEvolution } from './day-care.utils';
-import {babyProduced} from '../../shared/src/breeding-club'
+import {babyProduced} from '../../shared/src/platform/breeding-club'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
-import { shinyRate } from './game-config';
-import { Ditto } from '../../shared/src/type-pokemon-ids';
+import { shinyRate } from './platform/game-config';
+import { Ditto } from '../../shared/src/gen/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
-import * as I from '../../shared/src/type-pokemon-ids';
+import * as I from '../../shared/src/gen/type-pokemon-ids';
 import { getLocation } from './location';
 
 const db = admin.firestore()

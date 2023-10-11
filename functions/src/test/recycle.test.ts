@@ -3,7 +3,7 @@ import { optionallyRecycle } from '../recycler'
 import { Potw } from '../../../shared/src/badge2'
 import { AZELF, SHAYMIN, UXIE } from '../../../shared/src/legendary-quests'
 import { BadgeId } from '../../../shared/src/pokemon/types'
-import * as P from '../../../shared/src/type-pokemon'
+import * as P from '../../../shared/src/gen/type-pokemon'
 import { ItemId } from '../../../shared/src/items-list'
 
 const items: Partial<Record<ItemId, number>> = {

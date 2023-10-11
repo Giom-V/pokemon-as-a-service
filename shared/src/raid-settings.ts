@@ -3,7 +3,7 @@ import { ItemId } from "./items-list"
 import { potentialPrizes } from "./raid-prizes"
 import { requireItem, Requirements } from "./legendary-quests"
 import { Type } from "./pokemon/types"
-import { MoveId } from "./type-move-meta"
+import { MoveId } from "./gen/type-move-meta"
 import { Movepool } from './battle/movepool'
 import { Pokemon } from "./battle/types"
 import randomItem from './random-item'

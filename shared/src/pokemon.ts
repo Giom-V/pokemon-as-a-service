@@ -1,5 +1,5 @@
 import { TeamsBadge } from "./badge2"
-import { MoveTypeMap, SupportMoves } from "./type-move-meta"
+import { MoveTypeMap, SupportMoves } from "./gen/type-move-meta"
 import { BadgeId, PokemonDoc, PokemonDocBuilder } from "./pokemon/types"
 import { kantoBuilder } from "./pokemon/kanto"
 import { johtoBuilder } from "./pokemon/johto"

@@ -1,6 +1,6 @@
 import { TeamsBadge } from './badge2';
 import { BadgeId } from './pokemon/types';
-import { MoveId, MoveTypeMap } from './type-move-meta';
+import { MoveId, MoveTypeMap } from './gen/type-move-meta';
 import { ITEMS, ItemId } from './items-list';
 
 export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'

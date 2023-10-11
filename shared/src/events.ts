@@ -1,11 +1,9 @@
 import { assert } from '@fleker/gents'
 import { BadgeId } from "./pokemon/types";
 import { Users } from "./server-types";
-import * as P from './type-pokemon'
+import * as P from './gen/type-pokemon'
 import { getLocalTime } from "./locations-list";
 import { ITEMS, ItemId } from "./items-list";
-import { parents } from "./breeding-club";
-import { TeamsBadge } from "./badge2";
 
 export interface Event {
   /** Title of the event */
@@ -96,20 +94,6 @@ export const Events = {
     frequentSpecies: [],
     isActive: (user) => {
       return calculateNetWorth(user) < 10_000
-    }
-  }),
-  'BREEDING_CLUB': assert<Event>({
-    title: 'Breeding Club',
-    description: `The Breeding Club is accepting certain Pokémon. Sending one of these Pokémon to the public daycare may increase the likelihood of a shiny!`,
-    encounterHoldItems: [],
-    frequentSpecies: [],
-    other: [
-      ...parents!.map(x => new TeamsBadge(x).toLabel()!),
-    ],
-    shinyRate: 1,
-    isActive: () => {
-      return false
-      // return parents.length > 0
     }
   }),
   'FRIDAY_THIRTEEN': assert<Event>({

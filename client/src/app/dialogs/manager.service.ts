@@ -2,7 +2,7 @@ import { ElementRef } from '@angular/core';
 import { Injectable } from '@angular/core';
 import { PokedexData, PokedexDialog } from './pokedex/pokedex.component';
 import { MovedexComponent } from './movedex/movedex.component';
-import { MoveId } from '../../../../shared/src/type-move-meta';
+import { MoveId } from '../../../../shared/src/gen/type-move-meta';
 
 @Injectable({
   providedIn: 'root'

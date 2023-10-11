@@ -1,5 +1,5 @@
 import { Tier } from '../battle-tiers'
-import { MoveId } from '../type-move-meta'
+import { MoveId } from '../gen/type-move-meta'
 import { ensurePkmnBuilder } from './types'
 
 export const kantoBuilder = {
@@ -3124,7 +3124,7 @@ export const kantoBuilder = {
       'Imprison', 'Confide', 'Taunt', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Shadow Punch'],
+      ['Shadow Punch', 'Harden'],
       ['Dynamic Punch', 'Screech'],
       ['Gunk Shot', 'Rock Slide', 'Poison Gas'],
       ['Snarl', 'Sludge Wave', 'Pain Split'],
@@ -3161,7 +3161,7 @@ export const kantoBuilder = {
       'Imprison', 'Confide', 'Venom Drench', 'Taunt', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Shadow Punch'],
+      ['Shadow Punch', 'Venom Drench'],
       ['Dynamic Punch', 'Screech'],
       ['Gunk Shot', 'Rock Slide', 'Poison Gas'],
       ['Snarl', 'Sludge Wave', 'Pain Split'],

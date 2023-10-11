@@ -1,18 +1,18 @@
 import * as functions from 'firebase-functions'
-import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { HiddenItemDoc, UnownDoc, Users } from './db-types';
+import { GROUP_BADGE_ID, MAIL_BADGES } from '../platform/game-config';
+import { HiddenItemDoc, UnownDoc, Users } from '../db-types';
 import { google } from 'googleapis';
-import * as P from './../../shared/src/type-pokemon'
-import { addPokemon } from './users.utils'
+import * as P from './../../../shared/src/gen/type-pokemon'
+import { addPokemon } from '../users.utils'
 import { RuntimeOptions } from 'firebase-functions';
-import { getValidBadges } from './../../shared/src/valid-badges';
-import { Potw } from './../../shared/src/badge2'
-import {PokemonForm, PokemonId} from './../../shared/src/pokemon/types'
-import * as B3 from './../../shared/src/badge3'
-import { datastore, get } from '../../shared/src/pokemon';
-import tp from '../../shared/src/top-pokemon'
-import { sendNotification } from './notifications';
-import { pkmn } from '../../shared/src/sprites';
+import { getValidBadges } from '../../../shared/src/valid-badges';
+import { Potw } from '../../../shared/src/badge2'
+import {PokemonForm, PokemonId} from '../../../shared/src/pokemon/types'
+import * as B3 from '../../../shared/src/badge3'
+import { datastore, get } from '../../../shared/src/pokemon';
+import tp from '../../../shared/src/gen/top-pokemon'
+import { sendNotification } from '../notifications';
+import { pkmn } from '../../../shared/src/sprites';
 import {salamander} from '@fleker/salamander'
 
 const admin = require('firebase-admin')

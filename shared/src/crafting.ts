@@ -4,7 +4,7 @@ import { calculateNetWorth } from "./events"
 import { CATCH_CHARM_DPPT, CATCH_CHARM_SWSH, CATCH_CHARM_XY, LegendaryQuest, requireItem, requireType, simpleRequirePotwArr } from "./legendary-quests"
 import { Users } from "./server-types"
 import { ItemId } from "./items-list"
-import * as P from './type-pokemon'
+import * as P from './gen/type-pokemon'
 import asLiterals from './as-literals'
 import { Type } from './pokemon/types'
 import { get } from './pokemon'
@@ -204,8 +204,8 @@ function craftPaldeanSandwich(ingredients: ItemId[], output: ItemId): Recipe {
     output,
     unlocked: {
       hints: [{
-        completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
-        msg: 'Professor Magnola speaks of the ancient Hisui region.'
+        completed: (r) => false,
+        msg: 'Requires TODO SV Catching Charm.'
       }]
     }
   }
@@ -898,6 +898,8 @@ export const Recipes = {
   cakehoney: craftHisuiCake('dazzlinghoney', 'cakehoney'),
   cakemushroom: craftHisuiCake('springymushroom', 'cakemushroom'),
   cakesalt: craftHisuiCake('crunchysalt', 'cakesalt'),
+  // Unavailable
+  // sandwichjambon: craftPaldeanSandwich(['sviham', 'svcbutter', 'svibaguette'], 'svsjambon '),
 }
 
 export type RecipeId = keyof typeof Recipes

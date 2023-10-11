@@ -1,4 +1,4 @@
-import * as P from './type-pokemon'
+import * as P from './gen/type-pokemon'
 import { BadgeId, PokemonDoc } from './pokemon/types'
 import {kanto, johto, hoenn, sinnoh, unova} from './pokemon';
 

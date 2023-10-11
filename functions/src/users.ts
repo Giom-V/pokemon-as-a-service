@@ -17,7 +17,7 @@ import { F } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge } from '../../shared/src/badge3';
 import { PokemonId } from '../../shared/src/pokemon/types';
-import { obtainUsernameFromEmail, verifyUserEmail } from './google-tasks'
+import { obtainUsernameFromEmail, verifyUserEmail } from './vendor/google-tasks'
 
 const db = salamander(admin.firestore())
 const auth = admin.auth()

@@ -2,13 +2,13 @@ import { Component, Input, OnInit } from '@angular/core';
 import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, LocationId, Tides, WeatherType, iconMap, RegionType } from '../../../../../shared/src/locations-list';
 import { ItemId, PokeballId } from '../../../../../shared/src/items-list';
 import { BadgeId, PokemonForm, PokemonId } from '../../../../../shared/src/pokemon/types';
-import { ENCOUNTER_CONDITION } from '../../../../../shared/src/encounter-map';
+import { ENCOUNTER_CONDITION } from '../../../../../shared/src/gen/encounter-map';
 import { F, Users } from '../../../../../shared/src/server-types';
 import { Badge } from '../../../../../shared/src/badge3';
 import randomItem from '../../../../../shared/src/random-item';
 import { Events } from '../../../../../shared/src/events';
 import spacetime, { Spacetime } from 'spacetime';
-import { PokeballArr } from '../../../../../shared/src/type-item';
+import { PokeballArr } from '../../../../../shared/src/gen/type-item';
 import { FirebaseService } from 'src/app/service/firebase.service';
 
 interface BinocularPokemon {

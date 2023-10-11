@@ -4,7 +4,7 @@ import { BadgeId, PokemonForm, PokemonId } from '../../../../../shared/src/pokem
 import spacetime, { Spacetime } from 'spacetime';
 import { pkmn } from '../../../../../shared/src/sprites';
 import { get } from '../../../../../shared/src/pokemon';
-import { Swarms } from '../../../../../shared/src/swarms';
+import { Swarms } from '../../../../../shared/src/platform/swarms';
 import { LocationService } from 'src/app/service/location.service';
 
 declare var window: {

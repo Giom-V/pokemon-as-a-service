@@ -1,6 +1,6 @@
 import { Potw } from './badge2'
 import { BadgeId, Type } from './pokemon/types'
-import * as P from './type-pokemon'
+import * as P from './gen/type-pokemon'
 
 type FriendSafariMapping = Record<string, BadgeId[]>
 

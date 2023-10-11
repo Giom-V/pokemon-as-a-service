@@ -11,13 +11,11 @@ import { BadgeId, PokemonForm, PokemonId } from '../../../../../shared/src/pokem
 import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
 import randomItem from '../../../../../shared/src/random-item';
 import { F, Users } from '../../../../../shared/src/server-types';
-import { Swarms } from '../../../../../shared/src/swarms';
-import { ENCOUNTER_CONDITION } from '../../../../../shared/src/encounter-map';
+import { Swarms } from '../../../../../shared/src/platform/swarms';
+import { ENCOUNTER_CONDITION } from '../../../../../shared/src/gen/encounter-map';
 import { ItemId, PokeballId } from '../../../../../shared/src/items-list';
 import { Events } from '../../../../../shared/src/events';
-import { PokeballArr } from '../../../../../shared/src/type-item';
-import { pkmn } from '../../../../../shared/src/sprites';
-import { get } from '../../../../../shared/src/pokemon';
+import { PokeballArr } from '../../../../../shared/src/gen/type-item';
 import { PokearthComponent } from '../pokearth/pokearth.component';
 import { EngagementService } from '../../engagement.service';
 import { CATCH_CHARM_XY } from '../../../../../shared/src/legendary-quests';

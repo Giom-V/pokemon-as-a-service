@@ -369,6 +369,9 @@ test('Badge.create', t => {
   const burmy = Badge.create(P.Burmy)
   t.truthy(burmy.personality.gender)
   t.truthy(burmy.personality.form)
+
+  const basculinWhite = Badge.create('potw-550-white_stripe')
+  t.not(basculinWhite.personality.gender, '', 'Basculin White Stripe needs a gender')
 })
 
 test('Badge sizes', t => {

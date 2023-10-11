@@ -1,7 +1,7 @@
 import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { RuntimeOptions } from 'firebase-functions'
-import {authorizeLegacy} from './google-tasks'
+import {authorizeLegacy} from './vendor/google-tasks'
 import { google } from 'googleapis';
 import { SHINY_LIST_ALL } from '../../shared/src/shiny';
 import { getAllPokemon } from '../../shared/src/badge-inflate';

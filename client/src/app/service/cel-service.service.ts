@@ -4,8 +4,8 @@ import { Subject } from 'rxjs';
 import { Badge } from '../../../../shared/src/badge3';
 import { get, getAllPreEvolutions, getAllEvolutions } from '../../../../shared/src/pokemon';
 import { BadgeId, PokemonId } from '../../../../shared/src/pokemon/types';
-import { MoveTypeMap } from '../../../../shared/src/type-move-meta';
-import FamilyTree from '../../../../shared/src/type-pokemon-family';
+import { MoveTypeMap } from '../../../../shared/src/gen/type-move-meta';
+import FamilyTree from '../../../../shared/src/gen/type-pokemon-family';
 import { FirebaseService } from './firebase.service';
 
 type Entry = [PokemonId, number]

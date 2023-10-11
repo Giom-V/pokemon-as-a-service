@@ -9,16 +9,16 @@ import { gameConfigLoad } from './dowsing-badge';
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
-import { LureArr, LureId } from '../../shared/src/type-item';
+import { LureArr, LureId } from '../../shared/src/gen/type-item';
 import { getLocation } from './location';
 import { ITEMS, ItemId } from '../../shared/src/items-list';
 import { addPokemon, awardItem, calculateNetWorth, hasItem, hasPokemon, removePokemon } from './users.utils';
 import { Globe } from '../../shared/src/locations-list';
 import { POKEDOLL } from '../../shared/src/quests';
 import { salamander } from '@fleker/salamander';
-import { Swarms } from '../../shared/src/swarms';
+import { Swarms } from '../../shared/src/platform/swarms';
 import { randomVariant } from '../../shared/src/farming';
-import { shinyRate } from './game-config';
+import { shinyRate } from './platform/game-config';
 import { genReleaseItems, v2Release } from './collection.utils';
 import { Events } from '../../shared/src/events';
 import { Souvenirs } from '../../shared/src/souvenirs';
@@ -26,7 +26,6 @@ import randomItem from '../../shared/src/random-item';
 import * as S from '../../shared/src/server-types';
 import {F} from '../../shared/src/server-types';
 import {PokeballId} from '../../shared/src/items-list';
-import {item} from '../../shared/src/sprites';
 import * as A from './adventure-log'
 import { sendNotification } from './notifications';
 import isDemo from '../../shared/src/platform/isDemo'

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MoveId, MoveTypeMap, MoveUsers } from '../../../../../shared/src/type-move-meta';
+import { MoveId, MoveTypeMap, MoveUsers } from '../../../../../shared/src/gen/type-move-meta';
 import { ManagerService } from '../manager.service';
 import { zMovePower, zMoveMapping } from '../../../../../shared/src/zmoves'
 import { maxMovePower, maxMoveMapping } from '../../../../../shared/src/dynamax'
