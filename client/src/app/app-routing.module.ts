@@ -28,7 +28,7 @@ import { PageSandboxComponent } from './pages/page-sandbox/page-sandbox.componen
 import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
 import { PageVoyageComponent } from './pages/page-voyage/page-voyage.component';
-import { PageChatbotComponent } from './page-chatbot/page-chatbot.component';
+import { PageChatbotComponent } from './pages/page-chatbot/page-chatbot.component';
 import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.component';
 
 const routes: Routes = [

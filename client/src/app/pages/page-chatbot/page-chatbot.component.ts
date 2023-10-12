@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FirebaseService } from '../service/firebase.service';
+import { FirebaseService } from '../../service/firebase.service';
 import { addDoc, onSnapshot } from 'firebase/firestore';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { kanto } from '../../../../shared/src/pokemon';
+import { kanto } from '../../../../../shared/src/pokemon';
 import { MatTabChangeEvent } from '@angular/material/tabs';
-import { KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS } from '../../../../shared/src/quests';
-import { EngagementService } from '../engagement.service';
+import { KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS } from '../../../../../shared/src/quests';
+import { EngagementService } from '../../engagement.service';
 
 interface Chat {
   who: 'me' | 'chat'
