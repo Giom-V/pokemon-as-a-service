@@ -41,6 +41,13 @@ const user: Users.Doc = {
   moveTutors: 0,
   eggsLaid: 0,
   pokemon: {},
+  pokedex: {
+    kanto: 0, johto: 0, hoenn: 0, sinnoh: 0,
+    unova: 0, kalos: 0, alola: 0, galar: 0,
+    hisui: 0, paldea: 0, lost: 0,
+  },
+  researchCurrent: {},
+  researchCompleted: 0,
 }
 
 test('User wealth general', t => {

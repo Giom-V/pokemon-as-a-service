@@ -19,7 +19,6 @@ import {
 import * as Utils from './utils'
 import * as Sprite from '../../shared/src/sprites'
 import * as Pkmn from '../../shared/src/pokemon'
-import { SHINY_LIST } from '../../shared/src/shiny';
 import { Badge } from '../../shared/src/badge3';
 import { ITEMS, ItemId } from '../../shared/src/items-list'
 import * as P from '../../shared/src/gen/type-pokemon'
@@ -160,7 +159,8 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   return await db.runTransaction(async (t) => {
     const user = await t.get<Users.Doc>(userRef)
     const {hiddenItemsFound} = user.data()
-    if (SHINY_LIST.includes(egg) && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
+    const canBeShiny = Pkmn.get(egg)?.shiny === 'WILD'
+    if (canBeShiny && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
       // It is shiny!!
       const badge = Badge.fromLegacy(egg)
       badge.personality.shiny = true

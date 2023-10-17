@@ -3,7 +3,6 @@ import * as functions from 'firebase-functions'
 import { RuntimeOptions } from 'firebase-functions'
 import {authorizeLegacy} from './vendor/google-tasks'
 import { google } from 'googleapis';
-import { SHINY_LIST_ALL } from '../../shared/src/shiny';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { Users } from './db-types';
 
@@ -385,11 +384,6 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
           range: 'Shiny Pokemon!A1:BL',
           values: [[
             undefined,
-            ...SHINY_LIST_ALL.map(item =>
-              (pokemonStats.get(`${item}-shiny`) || 0) +
-              (pokemonStats.get(`${item}-shiny-var1`) || 0) +
-              (pokemonStats.get(`${item}-shiny-var2`) || 0)
-            )
           ]]
         }
       })

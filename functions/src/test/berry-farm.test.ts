@@ -41,6 +41,13 @@ test('Checking plots', t => {
     },
     strikes: 0,
     pokemon: {},
+    pokedex: {
+      kanto: 0, johto: 0, hoenn: 0, sinnoh: 0,
+      unova: 0, kalos: 0, alola: 0, galar: 0,
+      hisui: 0, paldea: 0, lost: 0,
+    },
+    researchCurrent: {},
+    researchCompleted: 0,
   } as Users.Doc
   t.is(12, F.getTotalPlots(user.berryPlots))
   t.is(200, F.getNextPlotCost(user.berryPlots))

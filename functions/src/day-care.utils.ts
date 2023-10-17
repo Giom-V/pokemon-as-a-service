@@ -1,6 +1,5 @@
 import { TeamsBadge, MATCH_REQS } from "../../shared/src/badge2"
 import { EggGroup, Type } from "../../shared/src/pokemon/types"
-import { SHINY_LIST } from "../../shared/src/shiny"
 import { randomItem } from "./utils"
 import * as Club from '../../shared/src/platform/breeding-club';
 import * as Pkmn from '../../shared/src/pokemon'
@@ -123,10 +122,10 @@ export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: B
 }
 
 export function canBeShiny(egg: BadgeId) {
-  const inShinyList = TeamsBadge.match(new TeamsBadge(egg).toSimple(), SHINY_LIST, MATCH_REQS)
+  const inShinyList = Pkmn.get(egg)?.shiny === 'WILD'
   const inClubList = TeamsBadge.match(new TeamsBadge(egg).toSimple(), Club.babyProduced, MATCH_REQS)
   return {
-    list: inShinyList.match || inClubList.match,
+    list: inShinyList || inClubList.match,
     club: inClubList.match,
   }
 }

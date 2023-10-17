@@ -1,5 +1,4 @@
 import { datastore } from "./pokemon"
-import { SHINY_LIST_ALL } from "./shiny"
 
 /*
  * Creates an array of all valid badge IDs
@@ -7,9 +6,6 @@ import { SHINY_LIST_ALL } from "./shiny"
  */
 export function getValidBadges() {
  const validBadges = new Set()
- SHINY_LIST_ALL.map(simple => `${simple}-shiny`).forEach(badge => {
-   validBadges.add(badge)
- })
 
  for (const [key, value] of Object.entries(datastore)) {
    if (value.syncableForms) {
