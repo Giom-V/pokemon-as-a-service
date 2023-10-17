@@ -50,9 +50,9 @@ export class PageGamesComponent implements OnInit {
       this.exec.drawTicket = true
       const res = await this.firebase.exec<F.DrawLotto.Req, F.DrawLotto.Res>('draw_lotto')
       this.lottery = res.data
+      this.lottery!.ticketArray = this.lottery.ticket.split(' ').map(x => Number(x))
       if (this.lottery!.item) {
         this.lottery!.prizeLabel = ITEMS[this.lottery!.item].label
-        this.lottery!.ticketArray = this.lottery.ticket.split(' ').map(x => Number(x))
       }
       setTimeout(() => {
         this.firebase.refreshUser()
@@ -63,5 +63,4 @@ export class PageGamesComponent implements OnInit {
       })
     }
   }
-
 }
