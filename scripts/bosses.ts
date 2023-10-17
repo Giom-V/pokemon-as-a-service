@@ -2983,7 +2983,7 @@ export const bosses = [
     Potw(P.Melmetal, {var:1}),
   ],
   [
-     // September 2023
+     // October 2023
      Potw(P.Rillaboom, {var: 2}),
      Potw(P.Cinderace, {var: 2}),
      Potw(P.Inteleon, {var: 2}),
@@ -3086,6 +3086,23 @@ export const bosses = [
      Potw(P.Basculegion, {var: 1}),
      Potw(P.Basculegion, {var: 1, gender: 'female'}),
      Potw(P.Basculegion, {var: 1, gender: 'male'}),
+     Potw(P.Orbeetle, {var: 1}),
+     Potw(P.Throh, {var: 1}),
+     Potw(P.Sawk, {var: 1}),
+     Potw(P.Barraskewda, {var: 1}),
+     Potw(P.Grimmsnarl, {var: 1}),
+     Potw(P.Masquerain, {var: 3}),
+     Potw(P.Luvdisc, {var: 3}),
+     Potw(P.Falinks, {var: 1}),
+     Potw(P.Obstagoon, {var: 1}),
+     Potw(P.Delcatty, {var: 1}),
+     Potw(P.Hatterene, {var: 1}),
+     Potw(P.Wobbuffet, {var: 2}),
+     Potw(P.Slowbro, {var: 1, form: 'galarian'}),
+     Potw(P.Slowking, {var: 1, form: 'galarian'}),
+     Potw(P.Heatmor, {var: 3}),
+     Potw(P.Stunfisk, {var: 1, form: 'galarian'}),
+     Potw(P.Gogoat, {var: 1}),
   ]
 ]
 
