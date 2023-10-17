@@ -742,7 +742,7 @@ export const swarm_notify = functions.firestore.document('test/swarm').onUpdate(
       const user = userDoc.data()
       sendNotification(user, {
         category: 'GAME_EVENT',
-        title: 'Mass Outbreaks have changed!',
+        title: 'Mass Outbreaks of Pokémon have changed!',
         body: `Pokémon migrations have changed. Explore the world to see what's new.`,
         link: '/pokemon/catch',
         icon: Sprite.item('pokeball'),
