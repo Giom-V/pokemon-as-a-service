@@ -109,6 +109,7 @@ export const wonder_trade_cron = functions.pubsub.schedule('30 */8 * * *').onRun
 
   // Shuffle all of these
   const tradesToComplete = activeTrades.docs
+  console.log(`Wonder Trade start for ${tradesToComplete.length} trades`)
   shuffle(tradesToComplete)
 
   // Execute trades two at a time.
@@ -128,9 +129,11 @@ export const wonder_trade_cron = functions.pubsub.schedule('30 */8 * * *').onRun
         const playerB = playerBDoc.data()
         const badgeA = new Badge(tradeA.species)
         const badgeB = new Badge(tradeB.species)
-        swapNoCheck(playerA, playerB, tradeB.userId, tradeA.species, null, tradeB.species)
-        swapNoCheck(playerB, playerA, tradeA.userId, tradeB.species, null, tradeA.species)
-
+        console.log(`Swap:`)
+        console.log(`    ${tradesToComplete[i].id} & ${tradesToComplete[i+1].id}`)
+        console.log(`    ${tradeA.species} & ${tradeB.species}`)
+        swapNoCheck(playerA, playerB, tradeB.userId, tradeA.species, null, tradeB.species, false)
+        swapNoCheck(playerB, playerA, tradeA.userId, tradeB.species, null, tradeA.species, false)
         // Create notifications
         const notificationA: Notification = {
           category: 'GTS_COMPLETE',
@@ -148,6 +151,7 @@ export const wonder_trade_cron = functions.pubsub.schedule('30 */8 * * *').onRun
         }
 
         try {
+          console.log('    Send notifications to players')
           await sendNotification(playerA, notificationA)
           await sendNotification(playerB, notificationB)
         } catch (e) {
@@ -165,9 +169,12 @@ export const wonder_trade_cron = functions.pubsub.schedule('30 */8 * * *').onRun
           pokemon: playerB.pokemon,
           notifications: playerB.notifications,
         })
+
+        console.log('    Update player docs')
       })
 
       // Assume transaction succeeded, discard these trades
+      console.log('    Mark trades as completed')
       await tradesToComplete[i].ref.update({
         status: WonderTradeStatus.COMPLETED,
       })
@@ -177,5 +184,6 @@ export const wonder_trade_cron = functions.pubsub.schedule('30 */8 * * *').onRun
     }
   }
 
+  console.log('Wonder trade operation complete')
   return `Wonder trade: ${tradesToComplete.length}`
 })

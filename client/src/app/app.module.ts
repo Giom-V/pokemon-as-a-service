@@ -103,6 +103,7 @@ import { TypedDialogHeaderComponent } from './ui/typed-dialog-header/typed-dialo
 import { LottoDrawComponent } from './ui/lotto-draw/lotto-draw.component';
 import { ConstellationComponent } from './ui/constellation/constellation.component';
 import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.component';
+import { PageWondertradeComponent } from './pages/page-wondertrade/page-wondertrade.component';
 
 @NgModule({
   declarations: [
@@ -183,6 +184,7 @@ import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.co
     LottoDrawComponent,
     ConstellationComponent,
     PageBattlesimComponent,
+    PageWondertradeComponent,
   ],
   imports: [
     BrowserModule,
