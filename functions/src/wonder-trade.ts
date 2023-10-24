@@ -35,7 +35,7 @@ function shuffle<T>(array: T[]) {
 function checkWonderTradeTimer(lastWonderTrade?: number) {
   if (!lastWonderTrade) return true
   const now = Date.now()
-  if (now - lastWonderTrade < 1000 * 60 * 60 * 23) {
+  if (now - lastWonderTrade > 1000 * 60 * 60 * 23) {
     return true
   }
 
@@ -138,14 +138,14 @@ export const wonder_trade_cron = functions.pubsub.schedule('30 */8 * * *').onRun
         const notificationA: Notification = {
           category: 'GTS_COMPLETE',
           title: `Your ${badgeA.toLabel()} was traded to a random trainer`,
-          body: `You said good-bye to your ${badgeA.toLabel()}. You have received a ${badgeB.toLabel()}`,
+          body: `You said good-bye to your ${badgeA.toLabel()}. You have received a ${badgeB.toLabel()}.`,
           link: '/multiplayer/wonder',
           icon: Sprite.pkmn(badgeA.toSprite())
         }
         const notificationB: Notification = {
           category: 'GTS_COMPLETE',
           title: `Your ${badgeB.toLabel()} was traded to a random trainer`,
-          body: `You said good-bye to your ${badgeB.toLabel()}. You have received a ${badgeA.toLabel()}`,
+          body: `You said good-bye to your ${badgeB.toLabel()}. You have received a ${badgeA.toLabel()}.`,
           link: '/multiplayer/wonder',
           icon: Sprite.pkmn(badgeB.toSprite())
         }
