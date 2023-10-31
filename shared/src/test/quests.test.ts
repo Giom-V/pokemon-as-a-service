@@ -9,8 +9,8 @@ import { toBase64 } from '../baseconv';
 import { Requirements, requirePotw, simpleRequirePotw, simpleRequirePotwArr, complexRequirePotw, requireType } from '../legendary-quests';
 import { Globe } from '../locations-list';
 import { PokemonId } from '../pokemon/types';
-import * as P from '../type-pokemon'
-import * as I from '../type-pokemon-ids'
+import * as P from '../gen/type-pokemon'
+import * as I from '../gen/type-pokemon-ids'
 
 test('requirePokemon', t => {
   const pokemon = {

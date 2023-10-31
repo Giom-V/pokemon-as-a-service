@@ -1,6 +1,6 @@
 import test from 'ava'
 import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel, getVariantForMove, getEligiblePokemonForMove, DirectMap } from '../items-availablity'
-import * as P from '../type-pokemon-ids'
+import * as P from '../gen/type-pokemon-ids'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
 import { Item, ItemId, ITEMS } from '../items-list'

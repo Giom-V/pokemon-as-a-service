@@ -1,7 +1,7 @@
 import test from 'ava'
 import { TeamsBadge, MATCH_SIMPLE, MATCH_REQS, MATCH_FILTER, Potw } from '../badge2'
 import { BadgeId } from '../pokemon/types'
-import * as P from '../type-pokemon'
+import * as P from '../gen/type-pokemon'
 
 const expected = {
   'potw-001': {id: 1},

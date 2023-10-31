@@ -6,7 +6,7 @@ import { toBase16 } from '../baseconv'
 import { PokemonId } from '../pokemon/types'
 import { LocationId } from '../locations-list'
 import { get } from '../pokemon'
-import * as P from '../type-pokemon'
+import * as P from '../gen/type-pokemon'
 
 const BASCULIN = 550
 const SNORUNT =  361

@@ -3,9 +3,9 @@ import { ITEMS } from '../items-list'
 import { Potw } from '../badge2'
 import { Item, MegaStone } from '../items-list'
 import * as Pkmn from '../pokemon'
-import * as P from '../type-pokemon'
+import * as P from '../gen/type-pokemon'
 import { getValidBadges } from '../valid-badges'
-import { MoveTypeMap, SupportMoves } from '../type-move-meta'
+import { MoveTypeMap, SupportMoves } from '../gen/type-move-meta'
 
 test('Get', t => {
   const chespin = Pkmn.get('potw-650')!
