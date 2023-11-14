@@ -1,5 +1,5 @@
 // node mysteryGift.js [dry]
-const species = 274
+const species = 275
 ///
 const admin = require('firebase-admin');
 import {Badge, Pokemon} from '../shared/src/badge3'
