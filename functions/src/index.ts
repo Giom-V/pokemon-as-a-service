@@ -1,10 +1,15 @@
-const functions = require('firebase-functions');
-const admin = require('firebase-admin');
+import * as functions from 'firebase-functions'
+import * as admin from 'firebase-admin'
 // Initialize Firebase
-admin.initializeApp(functions.config().firebase);
-const db = admin.firestore()
-const settings = {timestampsInSnapshots: true};
-db.settings(settings);
+// admin.initializeApp(functions.config().firebase);
+// admin.initializeApp();
+// https://github.com/firebase/firebase-admin-node/issues/2111
+// if (!admin.apps.length) {
+  admin.initializeApp();
+  const db = admin.firestore()
+  const settings = {timestampsInSnapshots: true};
+  db.settings(settings);
+// }
 
 import * as admins from './admin'
 const stats = require('./stats')
@@ -151,3 +156,6 @@ import * as google from './vendor/google-tasks'
 export const admin_unown_cron = google.admin_unown_cron
 // Read-only
 export const admin_sync_cron = google.admin_sync_cron
+
+import * as assistant from './assistant'
+export const chatbot2 = assistant.chatbot
