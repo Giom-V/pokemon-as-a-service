@@ -104,6 +104,7 @@ import { LottoDrawComponent } from './ui/lotto-draw/lotto-draw.component';
 import { ConstellationComponent } from './ui/constellation/constellation.component';
 import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.component';
 import { PageWondertradeComponent } from './pages/page-wondertrade/page-wondertrade.component';
+import {MarkdownModule} from 'ngx-markdown'
 
 @NgModule({
   declarations: [
@@ -211,6 +212,7 @@ import { PageWondertradeComponent } from './pages/page-wondertrade/page-wondertr
     ReactiveFormsModule,
     MatTooltipModule,
     MatMenuModule,
+    MarkdownModule.forRoot(),
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: environment.production,
       // Register the ServiceWorker as soon as the application is stable
