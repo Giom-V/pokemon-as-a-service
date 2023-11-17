@@ -1,12 +1,3 @@
-// Initialize Firebase
-const admin = require('firebase-admin');
-// Initialize Firebase
-admin.initializeApp({
-  credential: admin.credential.cert(require('../fb-credentials.json')),
-  databaseURL: "https://pokemon-of-the-week.firebaseio.com",
-  storageBucket: "pokemon-of-the-week.appspot.com",
-});
-
 import test from 'ava'
 import { Pokemon, Badge } from '../../../shared/src/badge3';
 import { BadgeId } from '../../../shared/src/pokemon/types';

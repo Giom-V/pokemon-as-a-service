@@ -1,7 +1,3 @@
-// Initialize Firebase
-const admin = require('firebase-admin');
-admin.initializeApp();
-
 import test from 'ava'
 import { TeamsBadge, Potw } from './../../../shared/src/badge2';
 import { compatibleEggGroup, getEggMoveVariation, daycareItems, generateEgg, canBeShiny } from '../day-care.utils'
