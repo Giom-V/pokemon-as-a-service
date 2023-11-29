@@ -107,7 +107,7 @@ YOU: { "action": "queryMatch", "path": ["moves"], "field": ["name"], "value": "S
 `
 
 interface FetchResponse {
-  action: 'exactMatch' | 'noMatch' | 'queryMatch'
+  action: 'noMatch' | 'queryMatch'
 }
 
 type QueryMatch = FetchResponse & {

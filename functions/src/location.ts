@@ -8,18 +8,6 @@ import { Swarms } from '../../shared/src/platform/swarms'
 import { get } from '../../shared/src/pokemon'
 import { PokemonForm } from '../../shared/src/pokemon/types'
 
-// Initialize Firebase -- DO NOT DO IN PROD
-/*
-try {
-  const cred = require('./fb-credentials.json')
-  admin.initializeApp({
-    credential: admin.credential.cert(cred),
-    databaseURL: "https://pokemon-of-the-week.firebaseio.com",
-    storageBucket: "pokemon-of-the-week.appspot.com",
-  });
-} catch (e) {}
-*/
-
 const db = admin.firestore()
 
 const DAY = 1000 * 60 * 60 * 24

@@ -22,6 +22,7 @@ import { RuntimeOptions } from 'firebase-functions';
 import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
 import { getLocation } from './location';
 import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses, bossHeldItem } from '../../shared/src/raid-bosses';
+import { MONTH_THEME, timeBoss, standardBosses, forecastBoss, regionBoss, terrainBoss } from '../../shared/src/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth, addPokemon } from './users.utils';
 import { ItemId } from '../../shared/src/items-list';
 import { timeOfDay } from './location.utils';
@@ -216,8 +217,18 @@ export const raid_create = functions.https.onCall(async (data, context) => {
 
   return {
     raidId: raidId.id,
-    boss
-  }
+    boss,
+    debug: {
+      terrainBoss,
+      regionBoss,
+      standardBosses,
+      forecastBoss,
+      timeBoss,
+      MONTH_THEME,
+      BOOSTED_SHINY,
+      bossHeldItem,
+    }
+  } as any
 })
 
 export const raid_publicize = functions.https.onCall(async (data, context) => {
