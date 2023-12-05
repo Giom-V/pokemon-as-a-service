@@ -91,6 +91,7 @@ export const KYUREM_BLACK = 'BLACKDRAGON'
 export const KYUREM_WHITE = 'WHITEDRAGON'
 export const THERIAN = 'LOOKING_GLASS'
 export const VOYAGEPASS = 'VOYAGES'
+export const VOYAGECHARM = 'FULLPASSPORT'
 
 // Gen 6 IDs
 export const VIVILLON = 'POKEBALLFLY'
@@ -856,6 +857,25 @@ export const VoyagePass: LegendaryQuest = {
   }, {
     completed: (r) => r.berryGrown > 100,
     msg: 'You will obtain many items. Some may be ready to be planted in the ground.'
+  }]
+}
+
+export const VoyageCharm: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SWSH),
+    msg: 'As you complete your PokéDex, you may find ways to unlock additional voyages.'
+  }, {
+    completed: (r) => r.researchCompleted > 240,
+    msg: 'Complete tasks for professors.'
+  }, {
+    completed: (r) => r.raidRecord[1] > 240,
+    msg: 'You need to prove yourself as a victor of many raids.'
+  }, {
+    completed: (r) => r.voyagesCompleted > 180, // 3/day * 30days/mo * 2 mo
+    msg: 'Voyages can be long an arduous, but once you do enough of them you become equipped to do them.'
+  }, {
+    completed: (r) => simpleRequirePotwArr([P.Wyrdeer, P.Ursaluna, P.Braviary, P.Sneasler, P.Basculegion]),
+    msg: 'Legends say that in the old land of Hisui people would go on voyages by traveling on their Pokémon.'
   }]
 }
 

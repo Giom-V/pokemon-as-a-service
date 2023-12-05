@@ -151,6 +151,12 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
     return getBucket(this.voyage, this.score)
   }
 
+  get voyageMaxLabel() {
+    if (!user) return 'three'
+    if (!user.items.voyageCharm) return 'three'
+    return 'six'
+  }
+
   /** Obtains query object for routerLink */
   routerQuery(id: string) {
     return { [id]: '' }

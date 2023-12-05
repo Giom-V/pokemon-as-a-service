@@ -279,6 +279,15 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   item: 'voyagepass',
   recyclable: true,
 }, {
+  docId: L.VOYAGECHARM,
+  badge: 'potw-item-voyagecharm',
+  title: 'World Traveler',
+  gate: CATCH_CHARM_BW,
+  hint: ['With the wind at your back, you will demonstrate your worldly experience.'],
+  quest: L.VoyageCharm,
+  item: 'voyagecharm',
+  recyclable: true,
+}, {
   docId: MEGABRACELET,
   badge: 'megabracelet',
   title: 'Unlock the power of Mega Evolution',

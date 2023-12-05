@@ -102,9 +102,9 @@ export interface Voyage {
 }
 
 export const getMaxVoyages = (user: Users.Doc) => {
-  // if (user.items['voyagecharm'] && user.items['voyagecharm'] > 0) {
-  //   return 6
-  // }
+  if (user.items['voyagecharm'] && user.items['voyagecharm'] > 0) {
+    return 6
+  }
   return 3
 }
 
