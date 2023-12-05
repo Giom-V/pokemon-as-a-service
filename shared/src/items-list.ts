@@ -1280,7 +1280,7 @@ const ITEMS_OTHER = {
   leaderscrest: {
     label: "Leader's Crest", category: 'items',
     description: 'A rusted blade signaling ones prestige. Bisharp are eager to obtain one.',
-    buy: 0, sell: 10,
+    buy: 0, sell: 10, functional: true,
   },
   auspiciousarmor: {
     label: 'Auspicious Armor', category: 'items',

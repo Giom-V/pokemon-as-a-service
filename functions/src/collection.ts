@@ -749,6 +749,7 @@ export const swarm_notify = functions.firestore.document('test/swarm').onUpdate(
       const userRef = db.collection('users').doc(u)
       const userDoc = await userRef.get<Users.Doc>()
       const user = userDoc.data()
+      if (!user.notifications) continue
       sendNotification(user, {
         category: 'GAME_EVENT',
         title: 'Mass Outbreaks of Pokémon have changed!',

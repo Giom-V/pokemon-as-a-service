@@ -152,8 +152,8 @@ export class PageVoyageComponent implements OnInit, OnDestroy {
   }
 
   get voyageMaxLabel() {
-    if (!user) return 'three'
-    if (!user.items.voyageCharm) return 'three'
+    if (!this.user) return 'three'
+    if (!this.user.items.voyagecharm) return 'three'
     return 'six'
   }
 
