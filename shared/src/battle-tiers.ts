@@ -17,7 +17,7 @@ export type Tier =
   'GigantaCup' |
   'Crown Cup' |
   'Arceus Cup' |
-  // 'Terastallize Cup' |
+  'Terastallize Cup' |
   // 'Treasure Cup' |
   'Beginners Cup'
 
@@ -722,6 +722,18 @@ const ArceusCup: BattleTier = {
   prizes: ArceusCupPrizeList,
 }
 
+const TerastallizeCup: BattleTier = {
+  label: 'Terastallize Cup',
+  icon: 'battle-.svg',
+  rules: {
+    fieldSize: 1,
+    partySize: 3,
+    mega: false, zmoves: false,
+    maxWins: 0, tera: true,
+  },
+  prizes: TeraCupPrizeList,
+}
+
 const TinyCup: BattleTier = {
   label: 'Tiny Cup',
   icon: 'battle-tiny.svg',
@@ -765,6 +777,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'GigantaCup': GalarCup,
   'Crown Cup': GalarDlcCup,
   'Arceus Cup': ArceusCup,
+  'Terastallize Cup': TerastallizeCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,
 }
