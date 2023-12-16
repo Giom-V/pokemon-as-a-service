@@ -154,13 +154,14 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'blood_moon', 'counterfeit', 'unremarkable', 'artisan', 'masterpiece', 'wellspring', 'hearthflame', 'cornerstone',
   // https://www.serebii.net/magikarpjump/magikarp.shtml
   'skelly', 'orange_and_white_calico', 'orange,_white,_and_black_calico', 'white_and_orange_calico',
-  'orange_and_gold_calico', 'orange_two-tone', 'orange_orca', 'orange_dapples',
-  'pink_two-tone', 'pink_orca', 'pink_dapples', 'gray_bubbles', 'gray_diamonds', 'gray_patches',
+  'orange_and_gold_calico', 'orange_two_tone', 'orange_orca', 'orange_dapples',
+  'pink_two_tone', 'pink_orca', 'pink_dapples', 'gray_bubbles', 'gray_diamonds', 'gray_patches',
   'purple_bubbles', 'purple_diamonds', 'purple_patches',
   'apricot_tiger', 'apricot_zebra', 'apricot_stripes',
   'brown_tiger', 'brown_zebra', 'brown_stripes', 'orange_forehead', 'orange_mask',
   'black_forehead', 'black_mask', 'saucy_blue',
   'blue_raindrop', 'violet_blue', 'violet_raindrop', 'gold',
+  'terastal', 'stellar',
 ])
 
 export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}
