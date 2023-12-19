@@ -41,7 +41,7 @@ export async function authorizeLegacy(credentials, callback) {
   const oAuth2Client = new google.auth.OAuth2(
       client_id, client_secret, redirect_uris[0]);
   // Get new token
-  const token = require('../../token.json')
+  const token = require('../../../token.json')
   oAuth2Client.setCredentials(token)
   return await callback(oAuth2Client)
 }
@@ -53,7 +53,7 @@ export async function authorizeLegacy(credentials, callback) {
  * @param {getEventsCallback} callback The callback for the authorized client.
  */
 async function getNewToken(oAuth2Client) {
-  const token = require('../../token.json')
+  const token = require('../../../token.json')
   oAuth2Client.setCredentials(token)
   await syncBadgesToSheet(oAuth2Client)
 }
@@ -275,7 +275,7 @@ const adminSyncCron = {
   memory: '1GB'
 } as RuntimeOptions
 export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async () => {
-  await authorize(require('../../sheets-credentials.json'));
+  await authorize(require('../../../sheets-credentials.json'));
   await db.collection('admin').doc('cron').update({
     adminSyncCron: Date.now()
   })
@@ -366,13 +366,13 @@ async function getLdapsAndLetter(gmail, subject) {
 export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async () => {
   const {google} = require('googleapis')
 
-  const credentials = require('../../mail-credentials.json')
+  const credentials = require('../../../mail-credentials.json')
   const auth = new google.auth.OAuth2(
     credentials.clientId,
     credentials.clientSecret,
     "urn:ietf:wg:oauth:2.0:oob"
   )
-  auth.setCredentials(require('../../mail-2-credentials.json'))
+  auth.setCredentials(require('../../../mail-2-credentials.json'))
   const gmail = google.gmail({version: 'v1', auth})
 
   let output = ''
