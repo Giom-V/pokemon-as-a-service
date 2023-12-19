@@ -3,7 +3,7 @@ cd shared
 yarn build
 cd ..
 yarn build:functions
-./node_modules/.bin/gents ./shared/src
+./node_modules/.bin/gents ./shared/src/gen
 cd shared
 yarn build
 cd ..

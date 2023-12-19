@@ -240,6 +240,7 @@ export type BattleItemId =
   'mochifreshstart' |
   'redorb' |
   'blueorb' |
+  'teraorb' |
   'maskteal' |
   'maskcornerstone' |
   'maskhearthflame' |
@@ -344,7 +345,8 @@ export type BattleItemId =
   'teradragon' |
   'teradark' |
   'terasteel' |
-  'terafairy'
+  'terafairy' |
+  'terastellar'
 export type TmTrId =
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
