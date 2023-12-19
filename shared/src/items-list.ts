@@ -3501,7 +3501,7 @@ type PokemonMaterialType = 'Claw' | 'Fur' | 'Goo' | 'Hair' | 'Scales' | 'Sweat'
   | 'Parcel' | 'Chip' | 'Thread' | 'Berries' | 'Eyelash' | 'Fang' | 'Juice'
   | 'Spines' | 'Mucus' | 'Stem' | 'Soot' | 'Wax' | 'Tarnish' | 'Seed'
   | 'Salt' | 'Flaps' | 'Down' | 'Whisker' | 'Cream' | 'Flower' | 'Ink' | 'Gel'
-  | 'Shard' | 'Mane Hair' | 'Spike' | 'Paint' | 'Teardrop' | 'Stinger'
+  | 'Shard' | 'Mane Hair' | 'Spike' | 'Paint' | 'Teardrop' | 'Stinger' | 'Bauble'
 
 const PokemonMaterial = (species: string, component: PokemonMaterialType): Item => {
   return assert<Item>({
@@ -3652,6 +3652,7 @@ const ITEMS_MATERIALS = {
   tmm_mareep: PokemonMaterial('Mareep', 'Wool'),
   tmm_sunkern: PokemonMaterial('Sunkern', 'Leaf'),
   tmm_wooper: PokemonMaterial('Wooper', 'Slime'),
+  tmm_murkrow: PokemonMaterial('Murkrow', 'Bauble'),
   tmm_pineco: PokemonMaterial('Pineco', 'Husk'),
   tmm_snubbull: PokemonMaterial('Snubbull', 'Hair'),
   tmm_qwilfish: PokemonMaterial('Qwilfish', 'Spines'),
@@ -3693,7 +3694,7 @@ const ITEMS_MATERIALS = {
   tmm_starly: PokemonMaterial('Starly', 'Feather'),
   tmm_buizel: PokemonMaterial('Buizel', 'Fur'),
   tmm_cranidos: PokemonMaterial('Cranidos', 'Spike'),
-  tmm_sheildon: PokemonMaterial('Sheildon', 'Claw'),
+  tmm_shieldon: PokemonMaterial('Shieldon', 'Claw'),
   tmm_shellos: PokemonMaterial('Shellos', 'Mucus'),
   tmm_pachirisu: PokemonMaterial('Pachirisu', 'Fur'),
   tmm_happiny: PokemonMaterial('Happiny', 'Dust'),
