@@ -5732,7 +5732,7 @@ export const Movepool: Movepool = {
           move.type = plateToMove[caster.heldItemKey!]!
         }
       }
-      return move.type
+      return caster.type1
     },
   },
   'Jump Kick': {

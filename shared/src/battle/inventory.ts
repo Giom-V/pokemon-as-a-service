@@ -2126,21 +2126,60 @@ export const Inventory: Inventory = {
     },
   },
   legendplate: {
-    onBattleStart: (caster, target) => {
+    onCasterMove: ({caster, target}) => {
       const log = new Log()
       if (caster.species !== 'Arceus') {
         return log
       }
       // Compute ideal type to use
-      let idealMultiplier = 0
-      let idealType: Type = 'Normal'
+      const attackX2: Type[] = []
+      const attackX4: Type[] = []
+      const defendX2: Type[] = []
+      const defendX4: Type[] = []
       for (let i = 0; i < 18; i++) {
         const {mult} = typeMultiplier(target, types[i])
-        if (mult > idealMultiplier) {
-          idealType = types[i]
-          idealMultiplier = mult
+        if (mult === 4) {
+          attackX4.push(types[i])
+        } else if (mult === 2) {
+          attackX2.push(types[i])
         }
       }
+      for (let i = 0; i < 18; i++) {
+        const {mult} = typeMultiplier(target, types[i])
+        if (mult === 4) {
+          attackX4.push(types[i])
+        } else if (mult === 2) {
+          attackX2.push(types[i])
+        }
+      }
+      for (let i = 0; i < 18; i++) {
+        caster.type1 = types[i]
+        const {mult} = typeMultiplier(caster, target.type1)
+        if (mult === 0.5) {
+          defendX2.push(types[i])
+        } else if (mult === 0.25) {
+          defendX4.push(types[i])
+        }
+      }
+      const idealType = (() => {
+        if (attackX4.length) {
+          if (defendX4.length) {
+            return defendX4[0]
+          } else if (defendX2.length) {
+            return defendX2[0]
+          }
+          return attackX4[0]
+        }
+        if (attackX2.length) {
+          if (defendX4.length) {
+            return defendX4[0]
+          } else if (defendX2.length) {
+            return defendX2[0]
+          }
+          return attackX2[0]
+        }
+        return 'Normal'
+      })()
       caster.type1 = idealType
       log.add(`Arceus drew upon the power of the Legend Plate!`)
       log.add(`Arceus became ${idealType}-type!`)
