@@ -106,7 +106,7 @@ echo "
         email: 'sheets-badge-updater@prod.google.com'
       }
     }
-    name: '${name}'
+    name: '${name.replace(/,/g, '')}'
     url: '${url}'
     description: '${description}'
     compliance_status: API_OWNER_COMPLIANCE_RECORDED
@@ -142,54 +142,19 @@ echo "
 (async () => {
   try {
     const x: string[] = [
-      'potw-042-alpha-shiny',
-      'potw-058-hisuian-shiny',
-      'potw-059-noble',
-      'potw-059-noble-shiny',
-      'potw-065-alpha-shiny',
-      'potw-079-galarian-shiny',
-      'potw-101-hisuian-shiny',
-      'potw-101-noble',
-      'potw-101-noble-shiny',
-      'potw-144-galarian-shiny',
-      'potw-145-galarian-shiny',
-      'potw-264-galarian-shiny',
-      'potw-549-noble',
-      'potw-555-galarian-shiny',
-      'potw-562-galarian-shiny',
-      'potw-570-hisuian-shiny',
-      'potw-571-hisuian-shiny',
-      'potw-741-pom_pom-shiny',
-      'potw-774-indigo_meteor-shiny',
-      'potw-774-orange_core-shiny',
-      'potw-774-violet_meteor-shiny',
-      'potw-845-gulping-shiny',
-      'potw-869-berry_lemon_cream-shiny',
-      'potw-869-berry_matcha_cream-shiny',
-      'potw-869-berry_mint_cream-shiny',
-      'potw-869-berry_ruby_cream-shiny',
-      'potw-869-berry_ruby_swirl-shiny',
-      'potw-869-berry_salted_cream-shiny',
-      'potw-869-clover_caramel_swirl-shiny',
-      'potw-869-clover_lemon_cream-shiny',
-      'potw-869-clover_rainbow_swirl-shiny',
-      'potw-869-clover_ruby_cream-shiny',
-      'potw-869-clover_ruby_swirl-shiny',
-      'potw-869-clover_salted_cream-shiny',
-      'potw-869-flower_ruby_cream-shiny',
-      'potw-869-flower_vanilla_cream-shiny',
-      'potw-869-star_ruby_cream-shiny',
-      'potw-869-strawberry_mint_cream-shiny',
-      'potw-869-strawberry_ruby_cream-shiny',
-      'potw-869-strawberry_ruby_swirl-shiny',
-      'potw-889-hero_of_many_battles-shiny',
-      'potw-898-ice_rider',
-      'potw-898-ice_rider-shiny',
-      'potw-898-shadow_rider-shiny',
-      'potw-979',
-      'potw-981',
-      'potw-982-two_segment',
-      'potw-982-two_segment-shiny',
+      // 'potw-129-orange_white_and_black_calico',
+      // 'potw-129-orange_and_gold_calico',
+      // 'potw-129-orange_and_white_calico',
+      // 'potw-129-orange_orca',
+      // 'potw-129-orange_two_tone',
+      // 'potw-129-skelly',
+      // 'potw-129-white_and_orange_calico',
+      // 'potw-869-flower_matcha_cream-shiny',
+      // 'potw-869-flower_salted_cream-shiny',
+      // 'potw-869-star_matcha_cream-shiny',
+      // 'potw-129-orange,_white,_and_black_calico',
+      'potw-129-orange_dapples',
+      'potw-129-white_and_orange_calico',
     ]
 
     for (const y of x) {
