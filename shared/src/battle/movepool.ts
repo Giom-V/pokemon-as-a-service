@@ -11147,6 +11147,19 @@ export const Movepool: Movepool = {
       return new Log()
     }
   },
+  'Tera Starstorm': {
+    name: 'Tera Starstorm', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.4, accuracy: 1, criticalHit: 1,
+    aoe: 'Single Opponent',
+    flavor: 'The user draws upon crystalline power to bombard the target. In a Stellar form, this attack strikes more opponents.',
+    onBeforeMove: (inp) => {
+      if (inp.caster.badge.personality.form === 'stellar') {
+        inp.move.aoe = 'All Opponents'
+      }
+      return new Log()
+    }
+  },
   'Terrain Pulse': {
     name: 'Terrain Pulse',
     accuracy: 1,

@@ -101,29 +101,6 @@ const potwIntroducedGen8: MoveId[] = [
   'Round', 'Ally Switch', 'Psych Up',
 ]
 
-const var5: MoveId[] = [
-  ...introducedGen6,
-  ...hiddenMoves,
-  ...introducedGen7,
-  ...potwIntroducedGen7,
-  ...introducedGen8,
-  ...potwIntroducedGen8,
-]
-
-// Move Tutor 6
-const var6: MoveId[] = [
-  'Expanding Force', 'Steel Roller', 'Scale Shot', 'Meteor Beam',
-  'Misty Explosion', 'Grassy Glide', 'Rising Voltage', 'Terrain Pulse',
-  'Skitter Smack', 'Burning Jealousy', 'Lash Out', 'Poltergeist',
-  'Corrosive Gas', 'Coaching', 'Triple Axel', 'Dual Wingbeat',
-  'Scorching Sands',
-  // PLA
-  'Power Shift',
-  // SV
-  // 'Temper Flare', 'Alluring Voice', 'Dragon Cheer', 'Hard Press',
-  // 'Supercell Slam', 'Psychic Noise', 'Upper Hand',
-]
-
 const introducedGen9: MoveId[] = [
   'Comeuppance', 'Flower Trick', 'Aqua Step', 'Aqua Cutter', 'Axe Kick',
   'Silk Trap', 'Jet Punch', 'Spicy Extract', 'Population Bomb',
@@ -138,10 +115,39 @@ const introducedGen9: MoveId[] = [
   'Spin Out', 'Salt Cure', 'Glaive Rush', 'Gigaton Hammer', 'Rage Fist',
   // DLC
   'Blood Moon', 'Syrup Bomb', 'Matcha Gotcha', 'Ivy Cudgel',
-  // 'Upper Hand',
+  // DLC2
+  'Electro Shot', 'Tera Starstorm', 'Fickle Beam', 'Burning Bulwark',
+  'Thunderclap', 'Mighty Cleave', 'Tachyon Cutter', 'Hard Press',
+  'Dragon Cheer', 'Alluring Voice', 'Temper Flare', 'Supercell Slam',
+  'Psychic Noise', 'Upper Hand', 'Malignant Chain',
 ]
 
 const potwIntroducedGen9: MoveId[] = []
+
+const var5: MoveId[] = [
+  ...introducedGen6,
+  ...hiddenMoves,
+  ...introducedGen7,
+  ...potwIntroducedGen7,
+  ...introducedGen8,
+  ...potwIntroducedGen8,
+  ...introducedGen9,
+  ...potwIntroducedGen9,
+]
+
+// Move Tutor 6
+const var6: MoveId[] = [
+  'Expanding Force', 'Steel Roller', 'Scale Shot', 'Meteor Beam',
+  'Misty Explosion', 'Grassy Glide', 'Rising Voltage', 'Terrain Pulse',
+  'Skitter Smack', 'Burning Jealousy', 'Lash Out', 'Poltergeist',
+  'Corrosive Gas', 'Coaching', 'Triple Axel', 'Dual Wingbeat',
+  'Scorching Sands', 'Flip Turn',
+  // PLA
+  'Power Shift',
+  // SV
+  'Temper Flare', 'Alluring Voice', 'Dragon Cheer', 'Hard Press',
+  'Supercell Slam', 'Psychic Noise', 'Upper Hand',
+]
 
 // ??
 const var7: MoveId[] = [
