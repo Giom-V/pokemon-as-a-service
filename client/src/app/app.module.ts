@@ -105,6 +105,7 @@ import { ConstellationComponent } from './ui/constellation/constellation.compone
 import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.component';
 import { PageWondertradeComponent } from './pages/page-wondertrade/page-wondertrade.component';
 import {MarkdownModule} from 'ngx-markdown'
+import { HttpClientModule } from "@angular/common/http";
 
 @NgModule({
   declarations: [
@@ -213,6 +214,7 @@ import {MarkdownModule} from 'ngx-markdown'
     MatTooltipModule,
     MatMenuModule,
     MarkdownModule.forRoot(),
+    HttpClientModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: environment.production,
       // Register the ServiceWorker as soon as the application is stable
