@@ -142,36 +142,10 @@ echo "
 (async () => {
   try {
     const x: string[] = [
-      // 'potw-042-alpha',
-      // 'potw-129-apricot_tiger',
-      // 'potw-129-apricot_zebra',
-      // 'potw-129-blue_raindrop',
-      // 'potw-129-brown_stripes',
-      // 'potw-129-gray_bubbles',
-      // 'potw-129-gray_diamonds',
-      // 'potw-129-gray_patches',
-      // 'potw-129-orange_mask',
-      // 'potw-129-pink_two_tone',
-      // 'potw-129-violet_blue',
-      // 'potw-129-violet_raindrop',
-      // 'potw-129-apricot_stripes',
-      // 'potw-129-black_mask',
-      // 'potw-129-brown_tiger',
-      // 'potw-129-brown_zebra',
-      // 'potw-129-orange_forehead',
-      // 'potw-129-pink_dapples',
-      // 'potw-129-pink_orca',
-      // 'potw-129-purple_bubbles',
-      // 'potw-129-purple_diamonds',
-      // 'potw-129-purple_patches',
-      // 'potw-129-saucy_blue',
-      // 'potw-869-clover_matcha_cream-shiny',
-      // 'potw-869-clover_mint_cream-shiny',
-      // 'potw-869-love_rainbow_swirl-shiny',
-      // 'potw-869-star_rainbow_swirl-shiny',
-      'potw-713-noble',
-      'potw-713-noble-shiny',
-      'potw-855-antique-shiny',
+      // 'potw-869-love_caramel_swirl-shiny',
+      // 'potw-869-strawberry_caramel_swirl-shiny',
+      // 'potw-129-black_forehead',
+      'potw-869-star_ruby_swirl-shiny'
     ]
 
     for (const y of x) {
