@@ -145,7 +145,17 @@ echo "
       // 'potw-869-love_caramel_swirl-shiny',
       // 'potw-869-strawberry_caramel_swirl-shiny',
       // 'potw-129-black_forehead',
-      'potw-869-star_ruby_swirl-shiny'
+      // 'potw-869-star_ruby_swirl-shiny'
+      // 'potw-078-alpha',
+      // 'potw-076-alpha',
+      // 'potw-128-combat_breed',
+      // 'potw-129-alpha-shiny',
+      // 'potw-212-alpha',
+      // 'potw-869-love_lemon_cream-shiny',
+      // 'potw-869-strawberry_lemon_cream-shiny',
+      // 'potw-869-strawberry_salted_cream-shiny',
+      // 'potw-905-incarnate-shiny',
+      'potw-194-paldean',
     ]
 
     for (const y of x) {
