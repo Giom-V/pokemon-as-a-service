@@ -10,6 +10,7 @@ import { Potw } from '../../../shared/src/badge2'
 import {PokemonForm, PokemonId} from '../../../shared/src/pokemon/types'
 import * as B3 from '../../../shared/src/badge3'
 import { datastore, get } from '../../../shared/src/pokemon';
+import { myPokemon } from '../../../shared/src/badge-inflate';
 import tp from '../../../shared/src/gen/top-pokemon'
 import { sendNotification } from '../notifications';
 import { pkmn } from '../../../shared/src/sprites';
@@ -117,7 +118,7 @@ async function syncBadgesToSheet(auth) {
       // doc.data() is never undefined for query doc snapshots
       const {ldap, customBadges, settings, pokemon} = doc.data() as Users.Doc
       if (!pokemon) return // Player has no Pokemon!
-      const badges = Object.entries(pokemon)
+      const badges = [...myPokemon(pokemon)]
         .filter(([, c]) => c > 0)
         .map(([key]) => key) as PokemonId[]
       letsGooglePlayers.add(`${ldap}@google.com`);
