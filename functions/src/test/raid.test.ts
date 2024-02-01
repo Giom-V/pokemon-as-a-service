@@ -1,7 +1,16 @@
+// Keep this for running test
+// Initialize Firebase
+const admin = require('firebase-admin');
+// Initialize Firebase
+admin.initializeApp({
+  credential: admin.credential.cert(require('../fb-credentials.json')),
+  databaseURL: "https://pokemon-of-the-week.firebaseio.com",
+  storageBucket: "pokemon-of-the-week.appspot.com",
+});
+
 import test from 'ava'
-import { Pokemon, Badge } from '../../../shared/src/badge3';
+import { Pokemon, Badge, fromPersonality } from '../../../shared/src/badge3';
 import { BadgeId } from '../../../shared/src/pokemon/types';
-import { Bulbasaur } from '../../../shared/src/gen/type-pokemon-ids';
 import {violatesSpeciesClause, violatesRoomSize, raidSelectPreconditionCheck, CREATED} from '../battle-raid.utils'
 import { DbRaid, Users } from '../db-types'
 
@@ -68,7 +77,16 @@ const emptyUser = () => {
     },
     strikes: 0,
     pokemon: {
-      [Pokemon(Bulbasaur)]: 1,
+      // Basic forms of Bulbasaur, Charmander, Squirtle
+      '1': {
+        [fromPersonality({pokeball: 'pokeball', location: 'US-MTV', shiny: false, affectionate: false, gender: ''}, 1)]: 1
+      },
+      '4': {
+        [fromPersonality({pokeball: 'pokeball', location: 'US-MTV', shiny: false, affectionate: false, gender: ''}, 4)]: 1
+      },
+      '7': {
+        [fromPersonality({pokeball: 'pokeball', location: 'US-MTV', shiny: false, affectionate: false, gender: ''}, 7)]: 1
+      }
     },
     pokedex: {
       kanto: 0, johto: 0, hoenn: 0, sinnoh: 0,

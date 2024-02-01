@@ -20,8 +20,8 @@ import { PokemonId } from '../../shared/src/pokemon/types';
 import { obtainUsernameFromEmail, verifyUserEmail } from './vendor/google-tasks'
 
 const db = salamander(admin.firestore())
-const auth = admin.auth()
-require("firebase-functions/lib/logger/compat") // Log compat
+// const auth = admin.auth()
+// require("firebase-functions/lib/logger/compat") // Log compat
 
 export const create_user_auto = functions.auth.user().onCreate(async (user) => {
   const userId = user.uid
