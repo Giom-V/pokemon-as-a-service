@@ -4,6 +4,7 @@ div.border {
   border-radius: 100px;
   height: 16px;
   width: 160px;
+  background-color: var(--app-text-color);
 }
 
 div.border.check {

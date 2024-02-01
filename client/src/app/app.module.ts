@@ -106,6 +106,8 @@ import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.co
 import { PageWondertradeComponent } from './pages/page-wondertrade/page-wondertrade.component';
 import {MarkdownModule} from 'ngx-markdown'
 import { HttpClientModule } from "@angular/common/http";
+import { TeraTypeBoxComponent } from './ui/tera-type-box/tera-type-box.component';
+import { PokeballSpinnerComponent } from './ui/pokeball-spinner/pokeball-spinner.component';
 
 @NgModule({
   declarations: [
@@ -187,6 +189,8 @@ import { HttpClientModule } from "@angular/common/http";
     ConstellationComponent,
     PageBattlesimComponent,
     PageWondertradeComponent,
+    TeraTypeBoxComponent,
+    PokeballSpinnerComponent,
   ],
   imports: [
     BrowserModule,
