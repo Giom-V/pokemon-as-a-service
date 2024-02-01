@@ -155,7 +155,12 @@ echo "
       // 'potw-869-strawberry_lemon_cream-shiny',
       // 'potw-869-strawberry_salted_cream-shiny',
       // 'potw-905-incarnate-shiny',
-      'potw-194-paldean',
+      // 'potw-194-paldean',
+      // 'potw-075-alpha',
+      // 'potw-130-alpha-shiny',
+      // 'potw-143-alpha',
+      // 'potw-980',
+      'potw-078-alpha-shiny',
     ]
 
     for (const y of x) {

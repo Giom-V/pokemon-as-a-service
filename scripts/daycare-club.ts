@@ -6,7 +6,7 @@ import {
   ItemResponse
 } from '../functions/src/day-care.utils';
 import { BadgeId, PokemonForm } from '../shared/src/pokemon/types';
-import {Badge, IBadge} from '../shared/src/badge';
+import {TeamsBadge, IBadge} from '../shared/src/badge2';
 import {datastore as pokedex, get as getPokemon} from '../shared/src/pokemon';
 import {PokemonGender} from '../shared/src/pokemon/types';
 import * as path from 'path';
@@ -14,7 +14,7 @@ import * as csv from 'fast-csv';
 import * as fs from 'fs';
 import * as mkdirp from 'mkdirp';
 import { ITEMS, ItemId } from '../shared/src/items-list';
-import * as daycareClub from '../shared/src/breeding-club';
+import * as daycareClub from '../shared/src/platform/breeding-club';
 
 console.log('Do not forget to switch to Node 12 or higher.')
 
@@ -61,7 +61,7 @@ export const enumerateBadges = (badge: IBadge, variations: Partial<BadgeVariatio
     ids: [badge.id],
     forms: [badge.form],
     genders: [badge.gender],
-    variants: [badge.variant],
+    variants: [badge.var],
     shininess: [badge.shiny],
     ...variations
   };
@@ -78,7 +78,7 @@ export const getAllParentIds = () => [...Object.entries(pokedex)].flatMap(([id, 
   // The undiscovered group can't breed with anything, so eliminate them from consideration.
   if (data.eggGroup?.includes('Undiscovered')) return [];
 
-  const badge = Badge.toBadge(id);
+  const badge = new TeamsBadge(id);
   // Consider all forms (though I'm not sure if this affects breeding).
   const forms = data.syncableForms ?? [badge.form];
   // Consider all genders (though I'm not sure if this affects breeding).
@@ -86,7 +86,7 @@ export const getAllParentIds = () => [...Object.entries(pokedex)].flatMap(([id, 
   // Consider all non-variant and variant parents (except var 0).
   const variants = [undefined, ...(data.novelMoves ?? []).map((_, i) => i).slice(1)];
   // Enumerate all combinations of form, gender, and variant.
-  return enumerateBadges(badge, {...forms, genders, variants}).map(badge => Badge.toString(badge));
+  return enumerateBadges(badge, {...forms, genders, variants}).map(badge => TeamsBadge.fromJson(badge).toString());
 });
 
 /** Gets a list of items that affect the given father's breeding outcome. */
@@ -125,14 +125,14 @@ export const getPossibleChildren = (
       return [];
     }
     const variantBadge = {
-      ...Badge.toBadge(eggId),
+      ...new TeamsBadge(eggId),
       variant
     };
     // Enumerate children over all items we could hold.
     return [{item: null, result: {speciesId: null}}, ...items].map(({item, result}) => {
       const eggPokemon = getPokemon(result.speciesId || eggId);
       const eggBadge = {
-        ...(result.speciesId ? Badge.toBadge(result.speciesId) : variantBadge),
+        ...(result.speciesId ? new TeamsBadge(result.speciesId) : variantBadge),
         form: variantBadge.form,
         variant: variantBadge.variant
       };
@@ -194,7 +194,7 @@ const addToPool = (breedingTable: BreedingTable, pool: Pool, parent: string) => 
       ...breedingTable.get(parent)!.get(poolParent)!.values() ?? [],
       ...breedingTable.get(poolParent)!.get(parent)!.values() ?? [],
     ].flat()
-        .map(badge => Badge.toString(badge))
+        .map(badge => TeamsBadge.fromJson(badge).toString())
         .forEach(child => pool.children.add(child));
   }
   return pool;
@@ -266,7 +266,7 @@ export const filterTable = (breedingTable: BreedingTable, predicate: Predicate<B
 
 // Interestingness
 /** Predicate that checks whether the given badge is a variant. */
-export const isVariant: Predicate<IBadge> = (badge: IBadge) => badge.variant != undefined;
+export const isVariant: Predicate<IBadge> = (badge: IBadge) => badge.var != undefined;
 
 // array
 /** Shuffles an array. */
@@ -348,22 +348,22 @@ const getPoolWithRandomChild = (
  * children.
  */
 const trimPool = (breedingTable: BreedingTable, pool: Pool, keep: string[], size: number): Pool => {
-  const childSpecies = shuffle(new Set([...pool.children].map(id => Badge.toSimpleString(id))));
-  const keepSpecies = new Set(shuffle(keep).slice(0, size).map(id => Badge.toSimpleString(id)));
+  const childSpecies = shuffle(new Set([...pool.children].map(id => new TeamsBadge(id).toSimple())));
+  const keepSpecies = new Set(shuffle(keep).slice(0, size).map(id => new TeamsBadge(id).toSimple()));
   while (keepSpecies.size < Math.min(size, childSpecies.length)) {
     keepSpecies.add(childSpecies.pop()!);
   }
   const children =
-      new Set([...pool.children].filter(id => keepSpecies.has(Badge.toSimpleString(id))));
+      new Set([...pool.children].filter(id => keepSpecies.has(new TeamsBadge(id).toSimple())));
   const parents = new Set<string>();
   for (const parent of shuffle(pool.parents)) {
     if ([parent, ...parents].every(otherParent =>
         [...breedingTable.get(parent)!.get(otherParent)!.values()]
             .some(children => children.every(id =>
-                keepSpecies.has(Badge.toSimpleString(Badge.toString(id))))) &&
+                keepSpecies.has(new TeamsBadge(TeamsBadge.fromJson(id).toString()).toSimple()))) &&
         [...breedingTable.get(otherParent)!.get(parent)!.values()]
             .some(children => children.every(id =>
-                keepSpecies.has(Badge.toSimpleString(Badge.toString(id))))))) {
+                keepSpecies.has(new TeamsBadge(TeamsBadge.fromJson(id).toString()).toSimple()))))) {
       parents.add(parent);
     }
   }
@@ -380,7 +380,7 @@ const explain = (breedingTable: BreedingTable, pool: Pool) => {
         sendMap.set(father, sendMap.get(father) ?? new Map());
         sendMap.get(father)!.set(item, sendMap.get(father)!.get(item) ?? new Set());
         itemTable.get(item)!.forEach(child => sendMap.get(father)!.get(item)!
-            .add(Badge.toString(child)));
+            .add(TeamsBadge.fromJson(child).toString()));
       }
     }
   }
@@ -388,10 +388,10 @@ const explain = (breedingTable: BreedingTable, pool: Pool) => {
   for (const father of [...sendMap.keys()].sort(compareBy(father => father))) {
     for (const item of
         [...sendMap.get(father)!.keys()].sort(compareBy(item => item || '', 'asc'))) {
-      message.push(`Send ${Badge.toLabel(father)} (${father}) with ${item ?? 'everstone'} for:\\n${
+      message.push(`Send ${new TeamsBadge(father).toLabel()} (${father}) with ${item ?? 'everstone'} for:\\n${
         [...sendMap.get(father)!.get(item)!]
             .sort(compareBy(child => child, 'asc'))
-            .map(child => `  ${Badge.toLabel(child)} (${child})`)
+            .map(child => `  ${new TeamsBadge(child).toLabel()} (${child})`)
             .join('\\n')
       }`);
     }
@@ -401,9 +401,9 @@ const explain = (breedingTable: BreedingTable, pool: Pool) => {
 
 /** Checks if te given pool statisfies the requested id. */
 const satisfyRequest = (pool: Pool, requestedId: string): string | null => {
-  const requestedBadge = Badge.toBadge(requestedId);
+  const requestedBadge = new TeamsBadge(requestedId);
   return shuffle([...pool.children].filter(child => {
-    const childBadge = Badge.toBadge(child);
+    const childBadge = new TeamsBadge(child);
     // A matching id and variant is all we need to satisfy.
     // Gender, form, and shininess are all random.
     return childBadge.id === requestedBadge.id &&
@@ -446,7 +446,7 @@ const getRequestedRecommendations = (
               parents: new Set([mother, father]),
               children: new Set([...itemTable.values(), ...reverseItemTable.values()]
                   .flat()
-                  .map(badge => Badge.toString(badge)))
+                  .map(badge => TeamsBadge.fromJson(badge).toString()))
             };
             if ([...pool.children].every(child => !recommendedChildren.has(child)) &&
                 satisfyRequest(pool, requestedId)) {
@@ -513,17 +513,17 @@ export const isInterestingPair = (check: {child: Predicate<IBadge>}): Predicate<
 /** Predicate that checks whether the given badge is a current or past raid. */
 export const getIsCurrentOrPastRaid =
     (historicalRaids: BadgeId[]): Predicate<IBadge> =>
-        (badge: IBadge) => historicalRaids.includes(Badge.toString(badge));
+        (badge: IBadge) => historicalRaids.includes(TeamsBadge.fromJson(badge).toString());
 
 /** Predicate that checks whether the given badge is a current or past daycare club choice. */
 export const getIsCurrentOrPastDaycare =
     (historicalDaycare: BadgeId[]): Predicate<IBadge> =>
-        (badge: IBadge) => historicalDaycare.includes(Badge.toString(badge));
+        (badge: IBadge) => historicalDaycare.includes(TeamsBadge.fromJson(badge).toString());
 
 /** Gets the egg bases for the given ID while preserving the variant. */
 export const getVariantBases = (id: string) => [getPokemon(id)?.eggBase ?? [id]]
     .flat()
-    .map(base => Badge.toString({...Badge.toBadge(base), variant: Badge.toBadge(id).variant}))
+    .map(base => TeamsBadge.fromJson({...new TeamsBadge(base).toJson(), var: new TeamsBadge(id).variant}).toString())
 
 /** Gets the set of currently available raid bosses. */
 // const getCurrentRaids = () => [...new Set<BadgeId>([
@@ -560,7 +560,7 @@ const getCurrentDaycareClub = () => {
     }
   }
   // Filter to just the ones boosted by daycare club.
-  return new Set([...children].map(badge => Badge.toString(badge) as string)
+  return new Set([...children].map(badge => TeamsBadge.fromJson(badge).toString() as string)
       .filter(child => daycareClub.babyProduced.some(baby => child.includes(baby))));
 };
 
@@ -582,13 +582,13 @@ export const saveTSV = async <R>(
 });
 
 /** Format a list of ids to be outputted in TSV. */
-const formatIds = (ids: string[]) => ids.map(id => `${Badge.toLabel(id)} (${id})`).join('\\n');
+const formatIds = (ids: string[]) => ids.map(id => `${new TeamsBadge(id).toLabel()} (${id})`).join('\\n');
 
 /** Formats the text to be copy/pasted into the poll. */
 const formatPollText = (children: string[], parents: string[]) => `${
-  children.map(id => Badge.toLabel(id)).join(', ')
+  children.map(id => new TeamsBadge(id).toLabel()).join(', ')
 }\u00A0\u00A0(Send: ${
-  parents.map(id => Badge.toLabel(id)).join(', ')
+  parents.map(id => new TeamsBadge(id).toLabel()).join(', ')
 })`;
 
 /** Saves a set of daycare recommendations to a TSV file. */
@@ -614,7 +614,7 @@ const saveBreedingTable = async (filename: string, breedingTable: BreedingTable)
                 mother: formatIds([mother]),
                 father: formatIds([father]),
                 item: ITEMS[item ?? 'everstone'].label,
-                children: formatIds(children.map(child => Badge.toString(child)))
+                children: formatIds(children.map(child => TeamsBadge.fromJson(child).toString()))
               })))));
 };
 
