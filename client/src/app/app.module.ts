@@ -229,9 +229,9 @@ import { PokeballSpinnerComponent } from './ui/pokeball-spinner/pokeball-spinner
   providers:  [
     {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
  ],
-  entryComponents: [
-    PokedexDialog,
-  ],
+  // entryComponents: [
+  //   PokedexDialog,
+  // ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
