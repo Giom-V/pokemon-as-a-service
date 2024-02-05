@@ -400,6 +400,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Stun Spore'],
       ['Rage Powder'],
+      ['Electroweb', 'Harden'],
     ],
   }),
   'potw-665': ensurePkmnBuilder({
@@ -417,6 +418,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Stun Spore'],
       ['Rage Powder'],
+      ['Electroweb', 'Harden'],
     ],
   }),
   'potw-666': ensurePkmnBuilder({
@@ -444,6 +446,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Draining Kiss', 'Powder'],
       ['Giga Drain', 'Quiver Dance'],
+      ['Air Cutter', 'Electroweb', 'Psych Up'],
     ],
   }),
   'potw-667': ensurePkmnBuilder({
@@ -539,6 +542,7 @@ export const kalosBuilder = {
       ['Petal Blizzard', 'Aromatherapy'],
       ['Psychic', 'Wish'],
       ['Seed Bomb', 'Flower Shield'],
+      ['Razor Leaf', 'Dazzling Gleam', 'Heal Bell']
     ],
   }),
   /* Defined as separate because it cannot evolve */
@@ -560,6 +564,7 @@ export const kalosBuilder = {
       ['Petal Dance', 'Aromatherapy'],
       ['Psychic', 'Wish'],
       ['Seed Bomb', 'Flower Shield'],
+      ['Petal Blizzard', 'Dazzling Gleam', 'Heal Bell']
     ],
   }),
   'potw-671': ensurePkmnBuilder({
@@ -584,6 +589,7 @@ export const kalosBuilder = {
       ['Petal Dance', 'Aromatherapy'],
       ['Psychic', 'Grass Knot', 'Wish'],
       ['Seed Bomb', 'Flower Shield'],
+      ['Petal Blizzard', 'Dazzling Gleam', 'Heal Bell']
     ],
   }),
   'potw-672': ensurePkmnBuilder({
@@ -1869,7 +1875,7 @@ export const kalosBuilder = {
     novelMoves: [['Thunder', 'Focus Blast'],
       ['Horn Leech', 'Night Slash'],
       ['Megahorn', 'Roar'],
-      [],
+      ['Zen Headbutt', 'Ingrain'],
       ['Dazzling Gleam', 'Outrage', 'Heal Pulse'],
     ],
   }),
@@ -1892,7 +1898,7 @@ export const kalosBuilder = {
     novelMoves: [[],
       ['Focus Blast', 'Taunt'],
       ['Payback', 'Block'],
-      [],
+      ['Heat Wave', 'Tailwind'],
       ['Rock Slide', 'Snarl', 'Roost'],
     ],
   }),

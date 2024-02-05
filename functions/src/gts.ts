@@ -268,6 +268,7 @@ interface GtsUploadParams {
 }
 
 export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, context) => {
+  throw new functions.https.HttpsError('cancelled', 'Temporarily down ahead of data migration.')
   const userId = context.auth!.uid
   const {heldItem, lookingForItem} = data
   if (data.speciesId.startsWith('potw-')) {
@@ -294,7 +295,7 @@ export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, c
       `Pokémon ${lookingForId} does not exist`)
   }
 
-  if (speciesId.personality.form && !pokemonForms.includes(speciesId.personality.form)) {
+  if (speciesId.personality.form && !pokemonForms.includes(speciesId.personality.form!)) {
     throw new functions.https.HttpsError('invalid-argument', `Seeking Pokémon ${lookingForId} cannot exist`)
   }
 

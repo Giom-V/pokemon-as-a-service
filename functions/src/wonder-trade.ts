@@ -43,6 +43,8 @@ function checkWonderTradeTimer(lastWonderTrade?: number) {
 }
 
 export const wonder_trade_upload = functions.https.onCall(async (data: F.WonderTradeUpload.Req, context): Promise<F.WonderTradeUpload.Res> => {
+  throw new functions.https.HttpsError('cancelled', 'Temporarily down ahead of data migration.')
+
   const userId = context.auth!.uid
 
   const {species} = data

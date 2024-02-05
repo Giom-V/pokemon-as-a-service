@@ -122,6 +122,7 @@ const introducedGen9: MoveId[] = [
   'Psychic Noise', 'Upper Hand', 'Malignant Chain',
 ]
 
+// Moves added to PotW starting with 3.9.x
 const potwIntroducedGen9: MoveId[] = []
 
 const var5: MoveId[] = [

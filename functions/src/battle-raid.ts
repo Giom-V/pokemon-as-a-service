@@ -65,6 +65,40 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
   }
 }
 
+const teraShardTypes: Partial<Record<ItemId, Type>> = {
+  'teranormal': 'Normal',
+  'terafire': 'Fire',
+  'terawater': 'Water',
+  'teraelectric': 'Electric',
+  'teraground': 'Ground',
+  'terarock': 'Rock',
+  'teradragon': 'Dragon',
+  'teraflying': 'Flying',
+  'terafairy': 'Fairy',
+  'terabug': 'Bug',
+  'terapsychic': 'Psychic',
+  'teraghost': 'Ghost',
+  'terapoison': 'Poison',
+  'teragrass': 'Grass',
+  'teradark': 'Dark',
+  'terasteel': 'Steel',
+  'terafighting': 'Fighting',
+  'teraice': 'Ice',
+}
+
+const claimRaidBoss = (species: BadgeId, location: LocationId, holding: ItemId) => {
+  const badge = Badge.create(species)
+  badge.personality.pokeball = 'premierball'
+  badge.personality.location = location
+  if (holding === 'maxmushroom' || holding === 'maxhoney') {
+    badge.personality.gmax = true
+  }
+  if (teraShardTypes[holding] !== undefined) {
+    badge.personality.teraType = teraShardTypes[holding]
+  }
+  badge.personality.isOwner = true
+}
+
 const checkShiny = (raid) => {
   const db = Pkmn.get(raid.boss)!
   if (db.shiny === 'FALSE') return 0 // Never be shiny
@@ -85,6 +119,8 @@ const checkShiny = (raid) => {
 }
 
 export const raid_create = functions.https.onCall(async (data, context) => {
+  throw new functions.https.HttpsError('cancelled', 'Temporarily down ahead of data migration.')
+
   const host = context.auth!.uid
   const {rating} = data
 
@@ -209,7 +245,7 @@ export const raid_create = functions.https.onCall(async (data, context) => {
 
   const raidId = await db.collection('raids').add(entry)
 
-  raidActive[raidId.id] = {
+  raidActive![raidId.id] = {
     boss: boss.species as BadgeId,
     rating,
     reason: 'Created raid'
@@ -814,9 +850,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
 
     // Player then captures the Pokémon
-    const claimedBoss = Badge.create(raid.boss)
-    claimedBoss.personality.pokeball = 'premierball'
-    claimedBoss.personality.location = raid.location
+    const claimedBoss = claimRaidBoss(raid.boss, raid.location. raid.bossHeldItem)
     if (isDemo) {
       const countUserCaughtPkmn = [...myPokemon(user.pokemon)]
         .map(([, v]) => v)
@@ -1211,7 +1245,7 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
   const prizes = await db.runTransaction(async transaction => {
     const raidRef = db.collection('raids').doc(raidId)
     const raidDoc = await transaction.get<DbRaid>(raidRef)
-    const {boss, prizes, playerList, claimUsers, location} = raidDoc.data() as DbRaid
+    const {boss, bossHeldItem, prizes, playerList, claimUsers, location} = raidDoc.data() as DbRaid
     if (!playerList.includes(userId)) {
       throw new functions.https.HttpsError('not-found',
         'You cannot claim prizes')
@@ -1248,9 +1282,7 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokémon
-    const claimedBoss = Badge.create(boss as BadgeId)
-    claimedBoss.personality.pokeball = 'premierball'
-    claimedBoss.personality.location = location
+    const claimedBoss = claimRaidBoss(boss as BadgeId, location. bossHeldItem)
     if (isDemo) {
       const countUserCaughtPkmn = [...myPokemon(user.pokemon)]
         .map(([, v]) => v)

@@ -350,6 +350,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Counter', 'Baby-Doll Eyes'],
       ['Frustration', 'Pin Missile', 'Parting Shot'],
+      ['Gunk Shot', 'Throat Chop', 'Scary Face'],    
     ],
   }),
   'potw-264-galarian': ensurePkmnBuilder({
@@ -376,6 +377,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Counter', 'Taunt'],
       ['Frustration', 'Pin Missile', 'Parting Shot'],
+      ['Gunk Shot', 'Throat Chop', 'Scary Face'],    
     ],
   }),
   'potw-554-galarian': ensurePkmnBuilder({
@@ -737,6 +739,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Bullet Seed', 'Stuff Cheeks'],
       ['Tail Slap', 'Gyro Ball', 'Defense Curl'],
+      ['Seed Bomb', 'Tail Whip'],
     ],
   }),
   'potw-820': ensurePkmnBuilder({
@@ -758,6 +761,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Bullet Seed', 'Covet'],
       ['Super Fang', 'Gyro Ball', 'Belly Drum'],
+      ['Seed Bomb', 'Stuff Cheeks'],
     ],
   }),
   'potw-821': ensurePkmnBuilder({
@@ -911,6 +915,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Tail Slap', 'Tail Whip'],
       ['Mud Shot', 'Howl'],
+      ['Throat Chop', 'Taunt'],
     ],
   }),
   'potw-828': ensurePkmnBuilder({
@@ -932,6 +937,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Tail Slap', 'Parting Shot'],
       ['Mud Shot', 'Howl'],
+      ['Throat Chop', 'Taunt'],
     ],
   }),
   'potw-829': ensurePkmnBuilder({
@@ -1126,6 +1132,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Rapid Spin', 'Smokescreen'],
       ['Heavy Slam', 'Harden'],
+      ['Earth Power', 'Stealth Rock'],
     ],
   }),
   'potw-838': ensurePkmnBuilder({
@@ -1148,6 +1155,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Rapid Spin', 'Smokescreen'],
       ['Heavy Slam', 'Iron Defense'],
+      ['Earth Power', 'Stealth Rock'],
     ],
   }),
   'potw-839': ensurePkmnBuilder({
@@ -1170,6 +1178,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Rapid Spin', 'Tar Shot'],
       ['Heavy Slam', 'Iron Defense'],
+      ['Power Gem', 'Earth Power', 'Stealth Rock'],
     ],
     gmax: {
       gmaxMove: 'G-Max Volcalith',
@@ -1263,6 +1272,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Wrap', 'Minimize'],
       ['Poison Tail', 'Sandstorm'],
+      ['Iron Head', 'Stealth Rock']
     ],
   }),
   'potw-844': ensurePkmnBuilder({
@@ -1283,6 +1293,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Slam', 'Coil'],
       ['Drill Run', 'Poison Tail', 'Sandstorm'],
+      ['Outrage', 'Stealth Rock']
     ],
     gmax: {
       gmaxMove: 'G-Max Sandblast',
@@ -1331,6 +1342,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Peck', 'Laser Focus'],
       ['Drill Run', 'Acupressure'],
+      ['Throat Chop', 'Rain Dance'],
     ],
   }),
   'potw-847': ensurePkmnBuilder({
@@ -1351,6 +1363,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Crunch', 'Laser Focus'],
       ['Drill Run', 'Acupressure'],
+      ['Throat Chop', 'Rain Dance'],
     ],
   }),
   'potw-848': ensurePkmnBuilder({
@@ -1505,6 +1518,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Mega Drain', 'Withdraw'],
       ['Dark Pulse', 'Strength Sap'],
+      ['Signal Beam', 'Trick'],
     ],
   }),
   'potw-855': ensurePkmnBuilder({
@@ -1526,6 +1540,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Giga Drain', 'Shell Smash'],
       ['Dark Pulse', 'Strength Sap'],
+      ['Signal Beam', 'Trick'],
     ],
   }),
   'potw-856': ensurePkmnBuilder({
@@ -1548,6 +1563,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Magical Leaf', 'Calm Mind'],
       ['Mystical Fire', 'Psychic Terrain'],
+      ['Zen Headbutt', 'Dark Pulse', 'Life Dew'],
     ],
   }),
   'potw-857': ensurePkmnBuilder({
@@ -1570,6 +1586,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Magical Leaf', 'Brutal Swing', 'Calm Mind'],
       ['Mystical Fire', 'Psychic Terrain'],
+      ['Zen Headbutt', 'Dark Pulse', 'Life Dew'],
     ],
   }),
   'potw-858': ensurePkmnBuilder({
@@ -1593,6 +1610,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Magical Leaf', 'Magic Powder'],
       ['Mystical Fire', 'Psychic Terrain'],
+      ['Zen Headbutt', 'Dark Pulse', 'Misty Terrain'],
     ],
     gmax: {
       gmaxMove: 'G-Max Smite',
@@ -1618,6 +1636,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Revenge', 'Reflect'],
       ['Leech Life', 'Light Screen'],
+      ['Ice Punch', 'Flatter'],
     ],
   }),
   'potw-860': ensurePkmnBuilder({
@@ -1640,6 +1659,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Drain Punch', 'Reflect'],
       ['Leech Life', 'Light Screen'],
+      ['Ice Punch', 'Flatter'],
     ],
   }),
   'potw-861': ensurePkmnBuilder({
@@ -1663,6 +1683,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Hammer Arm', 'Reflect'],
       ['Power Whip', 'Light Screen'],
+      ['Ice Punch', 'Parting Shot'],
     ],
     gmax: {
       gmaxMove: 'G-Max Snooze',
@@ -1690,6 +1711,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Counter', 'Obstruct'],
       ['Cross Chop', 'Parting Shot'],
+      ['Ice Punch', 'Throat Chop', 'Scary Face'],
     ],
   }),
   'potw-863': ensurePkmnBuilder({
@@ -1829,6 +1851,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Magical Leaf', 'Aromatic Mist'],
+      ['Mystical Fire', 'Sweet Kiss'],
     ],
   }),
   'potw-869': ensurePkmnBuilder({
@@ -1860,6 +1883,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Magical Leaf', 'Decorate'],
+      ['Mystical Fire', 'Sweet Kiss'],
     ],
     gmax: {
       gmaxMove: 'G-Max Finale',
@@ -1885,6 +1909,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Megahorn', 'No Retreat'],
       ['First Impression', 'Iron Defense'],
+      ['Iron Head', 'Coaching'],
     ],
   }),
   'potw-871': ensurePkmnBuilder({
@@ -1906,6 +1931,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Poison Jab', 'Acupressure'],
       ['Pin Missile', 'Toxic Spikes'],
+      ['Liquidation', 'Spikes'],
     ],
   }),
   'potw-872': ensurePkmnBuilder({
@@ -2032,6 +2058,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Magical Leaf', 'Calm Mind'],
       ['Mystical Fire', 'Ally Switch'],
+      ['Signal Beam', 'Psychic Terrain'],
     ],
   }),
   'potw-876-male': ensurePkmnBuilder({
@@ -2054,6 +2081,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Magical Leaf', 'Calm Mind'],
       ['Mystical Fire', 'Ally Switch'],
+      ['Signal Beam', 'Psychic Terrain'],
     ],
   }),
   'potw-876-female': ensurePkmnBuilder({
@@ -2076,6 +2104,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Magical Leaf', 'Calm Mind'],
       ['Mystical Fire', 'Trick Room'],
+      ['Signal Beam', 'Play Nice'],
     ],
   }),
   'potw-877': ensurePkmnBuilder({
@@ -2098,6 +2127,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Bullet Seed', 'Flatter'],
       ['Ice Fang', 'Electric Terrain'],
+      ['Outrage', 'Tickle'],
     ],
   }),
   'potw-877-hangry': ensurePkmnBuilder({
@@ -2118,6 +2148,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Bullet Seed', 'Flatter'],
       ['Ice Fang', 'Electric Terrain'],
+      ['Outrage', 'Parting Shot'],
     ],
   }),
   'potw-878': ensurePkmnBuilder({
@@ -2356,7 +2387,8 @@ export const galarBuilder = {
       'Misty Terrain', 
     ],
     novelMoves: [[],
-      ['Sacred Sword', 'Swords Dance']
+      ['Sacred Sword', 'Swords Dance'],
+      ['Psychic Fangs', 'Helping Hand'],
     ],
   }),
   'potw-888-crowned_sword': ensurePkmnBuilder({
@@ -2375,7 +2407,8 @@ export const galarBuilder = {
       'Laser Focus', 
     ],
     novelMoves: [[],
-      ['Sacred Sword', 'Swords Dance']
+      ['Sacred Sword', 'Swords Dance'],
+      ['Psychic Fangs', 'Helping Hand'],
     ],
   }),
   'potw-889': ensurePkmnBuilder({
@@ -2398,6 +2431,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Moonblast', 'Wide Guard'],
+      ['Psychic Fangs', 'Helping Hand'],
     ],
   }),
   'potw-889-crowned_shield': ensurePkmnBuilder({
@@ -2418,6 +2452,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Moonblast', 'Wide Guard'],
+      ['Psychic Fangs', 'Helping Hand'],
     ],
   }),
   'potw-890': ensurePkmnBuilder({
@@ -2437,7 +2472,8 @@ export const galarBuilder = {
       'Rain Dance', 
     ],
     novelMoves: [[],
-      ['Venoshock', 'Flamethrower', 'Cosmic Power']
+      ['Venoshock', 'Flamethrower', 'Cosmic Power'],
+      ['Eternabeam', 'Meteor Beam', 'Toxic Spikes'],
     ],
   }),
   'potw-890-eternamax': ensurePkmnBuilder({
@@ -2456,7 +2492,8 @@ export const galarBuilder = {
       'Endure', 'Venom Drench', 
     ],
     novelMoves: [[],
-      ['Venoshock', 'Flamethrower', 'Cosmic Power']
+      ['Venoshock', 'Flamethrower', 'Cosmic Power'],
+      ['Eternabeam', 'Meteor Beam', 'Toxic Spikes'],
     ],
   }),
   'potw-891': ensurePkmnBuilder({
@@ -2477,6 +2514,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Aerial Ace', 'Focus Energy'],
+      ['Low Kick', 'Acrobatics', 'Leer'],
     ],
   }),
   'potw-892': ensurePkmnBuilder({
@@ -2501,6 +2539,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Iron Head', 'Bulk Up'],
+      ['Brick Break', 'Poison Jab', 'Coaching'],
     ],
     gmax: {
       gmaxMove: 'G-Max One Blow',
@@ -2526,6 +2565,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Iron Head', 'Bulk Up'],
+      ['Brick Break', 'Poison Jab', 'Coaching'],
     ],
     gmax: {
       gmaxMove: 'G-Max Rapid Flow',
@@ -2571,6 +2611,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Zap Cannon', 'Extreme Speed', 'Lock-On'],
       ['Rapid Spin', 'Ancient Power', 'Magnet Rise'],
+      ['Electroweb', 'Swift', 'Eerie Impulse'],
     ],
   }),
   'potw-895': ensurePkmnBuilder({
@@ -2590,6 +2631,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Hammer Arm', 'Crunch', 'Focus Energy'],
       ['Vise Grip', 'Fire Fang', 'Dragon Dance'],
+      ['Earth Power', 'Reflect', 'Light Screen'],
     ],
   }),
   'potw-896': ensurePkmnBuilder({
@@ -2608,7 +2650,8 @@ export const galarBuilder = {
       'Mist', 'Taunt', 'Trailblaze', 
     ],
     novelMoves: [[],
-      ['Thrash', 'Double Kick', 'Swords Dance']
+      ['Thrash', 'Double Kick', 'Swords Dance'],
+      ['Close Combat', 'Stomping Tantrum', 'Iron Defense'],
     ],
   }),
   'potw-897': ensurePkmnBuilder({
@@ -2628,6 +2671,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Snarl', 'Mud Shot', 'Nasty Plot'],
+      ['Psychic', 'Stomping Tantrum', 'Amnesia'],
     ],
   }),
   'potw-898': ensurePkmnBuilder({
