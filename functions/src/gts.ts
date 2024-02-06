@@ -268,7 +268,6 @@ interface GtsUploadParams {
 }
 
 export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, context) => {
-  throw new functions.https.HttpsError('cancelled', 'Temporarily down ahead of data migration.')
   const userId = context.auth!.uid
   const {heldItem, lookingForItem} = data
   if (data.speciesId.startsWith('potw-')) {

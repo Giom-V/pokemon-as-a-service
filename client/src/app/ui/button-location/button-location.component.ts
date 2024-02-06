@@ -6,6 +6,7 @@ import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { Badge } from '../../../../../shared/src/badge3';
+import { myPokemon } from '../../../../../shared/src/badge-inflate';
 import { getMoonPhase, getTides, Globe, Location, MoonPhase, season, LocationId, Tides, WeatherType, iconMap, RegionType } from '../../../../../shared/src/locations-list';
 import { BadgeId, PokemonForm, PokemonId } from '../../../../../shared/src/pokemon/types';
 import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
@@ -225,7 +226,7 @@ export class ButtonLocationComponent implements OnInit {
       this.vivillon = {
         sprite: VivillonMap[this.current.vivillon],
         caught: (() => {
-          for (const [k, v] of Object.entries(this.user.pokemon)) {
+          for (const [k, v] of myPokemon(this.user.pokemon)) {
             const badge = new Badge(k)
             if (badge.id !== 666) continue;
             if (badge.personality.form === this.current.vivillon) {

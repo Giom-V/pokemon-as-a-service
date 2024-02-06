@@ -25,7 +25,6 @@ const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
 
 export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
-  throw new functions.https.HttpsError('cancelled', 'Temporarily down ahead of data migration.')
   const {uid} = context.auth!
   const userRef = db.collection('users').doc(uid)
   const {voyage} = await db.runTransaction(async t => {

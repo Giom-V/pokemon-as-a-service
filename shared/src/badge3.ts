@@ -177,7 +177,7 @@ export function toPersonality(personality64: string, id: number): Personality {
 export function fromPersonality(personality: Personality, id: number): string {
   const pkmn = Pkmn.get(`potw-${id}`)
   if (!pkmn) throw new Error(`No Pokemon exists potw-${id}`)
-
+  if (!personality) throw new Error(`No personality exists potw-${id}`)
   // Byte 1
   const byte1 = (() => {
     const natureIndex = NatureArr.indexOf(personality.nature || 'Hardy')

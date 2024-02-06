@@ -4,11 +4,11 @@ import spacetime from 'spacetime'
 import {salamander} from '@fleker/salamander'
 
 import { randomItem } from './utils'
-import {BadgeId, PokemonDoc, PokemonId} from '../../shared/src/pokemon/types'
+import {BadgeId, PokemonDoc, PokemonId, Type} from '../../shared/src/pokemon/types'
 import * as Pkmn from '../../shared/src/pokemon'
 import {Badge} from '../../shared/src/badge3'
 import { DbRaid, Users } from './db-types';
-import { Location } from '../../shared/src/locations-list'
+import { Location, LocationId } from '../../shared/src/locations-list'
 import {
   SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE,
 } from '../../shared/src/quests';
@@ -86,7 +86,7 @@ const teraShardTypes: Partial<Record<ItemId, Type>> = {
   'teraice': 'Ice',
 }
 
-const claimRaidBoss = (species: BadgeId, location: LocationId, holding: ItemId) => {
+const claimRaidBoss = (species: BadgeId, location: LocationId, holding: ItemId = 'lum') => {
   const badge = Badge.create(species)
   badge.personality.pokeball = 'premierball'
   badge.personality.location = location
@@ -97,6 +97,7 @@ const claimRaidBoss = (species: BadgeId, location: LocationId, holding: ItemId) 
     badge.personality.teraType = teraShardTypes[holding]
   }
   badge.personality.isOwner = true
+  return badge
 }
 
 const checkShiny = (raid) => {
@@ -119,8 +120,6 @@ const checkShiny = (raid) => {
 }
 
 export const raid_create = functions.https.onCall(async (data, context) => {
-  throw new functions.https.HttpsError('cancelled', 'Temporarily down ahead of data migration.')
-
   const host = context.auth!.uid
   const {rating} = data
 
@@ -850,7 +849,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
 
     // Player then captures the Pokémon
-    const claimedBoss = claimRaidBoss(raid.boss, raid.location. raid.bossHeldItem)
+    const claimedBoss = claimRaidBoss(raid.boss, raid.location, raid.bossHeldItem)
     if (isDemo) {
       const countUserCaughtPkmn = [...myPokemon(user.pokemon)]
         .map(([, v]) => v)
@@ -1282,7 +1281,7 @@ export const raid_claim = functions.https.onCall(async (data, context) => {
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokémon
-    const claimedBoss = claimRaidBoss(boss as BadgeId, location. bossHeldItem)
+    const claimedBoss = claimRaidBoss(boss as BadgeId, location, bossHeldItem)
     if (isDemo) {
       const countUserCaughtPkmn = [...myPokemon(user.pokemon)]
         .map(([, v]) => v)
