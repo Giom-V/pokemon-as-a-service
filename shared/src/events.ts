@@ -86,7 +86,9 @@ export const Events = {
     shinyRate: 1,
     isActive: (user) => {
       const dow = getLocalTime(user).day()
-      return dow === 2 || dow === 4
+      const hour = getLocalTime(user).hour()
+      // Tuesday and Thursday, between the peak hours of 10am and 4pm, local
+      return (dow === 2 || dow === 4) && (hour >= 10 && hour <= 16)
     }
   }),
   'HAPPY_FRIDAY': assert<Event>({
