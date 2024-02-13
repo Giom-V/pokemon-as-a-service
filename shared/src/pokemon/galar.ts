@@ -783,6 +783,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Power Trip', 'Hone Claws'],
       ['Revenge', 'Scary Face'],
+      ['Air Cutter', 'U-turn', 'Leer'],
     ],
   }),
   'potw-822': ensurePkmnBuilder({
@@ -804,6 +805,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Power Trip', 'Hone Claws'],
       ['Revenge', 'Scary Face'],
+      ['Air Cutter', 'U-turn', 'Bulk Up'],
     ],
   }),
   'potw-823': ensurePkmnBuilder({
@@ -827,6 +829,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Power Trip', 'Hone Claws'],
       ['Body Press', 'Iron Defense'],
+      ['Iron Head', 'U-turn', 'Bulk Up'],
     ],
     gmax: {
       gmaxMove: 'G-Max Wind Rage',
@@ -848,6 +851,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Supersonic'],
       ['Sticky Web'],
+      ['Infestation']
     ],
   }),
   'potw-825': ensurePkmnBuilder({
@@ -869,6 +873,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Energy Ball', 'Supersonic'],
       ['Shadow Ball', 'Sticky Web'],
+      ['Signal Beam', 'Solar Beam', 'Psychic Terrain'],
     ],
   }),
   'potw-826': ensurePkmnBuilder({
@@ -890,6 +895,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Giga Drain', 'Confuse Ray'],
       ['Shadow Ball', 'Sticky Web'],
+      ['Signal Beam', 'Solar Beam', 'Psychic Terrain'],
     ],
     gmax: {
       gmaxMove: 'G-Max Gravitas',
@@ -1044,6 +1050,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Jaw Lock', 'Protect'],
       ['Revenge', 'Rain Dance'],
+      ['Throat Chop', 'Shell Smash'],
     ],
   }),
   'potw-834': ensurePkmnBuilder({
@@ -1067,6 +1074,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Head Smash', 'Jaw Lock', 'Protect'],
       ['Revenge', 'Stealth Rock'],
+      ['Throat Chop', 'Shell Smash'],
     ],
     gmax: {
       gmaxMove: 'G-Max Stonesurge',
@@ -1091,6 +1099,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Bite', 'Charge'],
       ['Thunder Fang', 'Fire Fang', 'Roar'],
+      ['Throat Chop', 'Sand Attack'],
     ],
   }),
   'potw-836': ensurePkmnBuilder({
@@ -1111,6 +1120,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Crunch', 'Electrify'],
       ['Electro Ball', 'Fire Fang', 'Roar'],
+      ['Throat Chop', 'Electric Terrain'],
     ],
   }),
   'potw-837': ensurePkmnBuilder({
@@ -1321,6 +1331,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Belch', 'Amnesia'],
       ['Stockpile', 'Spit Up'],
+      ['Air Cutter', 'Throat Chop', 'Feather Dance'],
     ],
   }),
   'potw-846': ensurePkmnBuilder({
@@ -1383,6 +1394,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Flail', 'Tearful Look'],
       ['Belch', 'Round', 'Growl'],
+      ['Throat Chop', 'Venom Drench'],
     ],
   }),
   'potw-849': ensurePkmnBuilder({
@@ -1406,6 +1418,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Boomburst', 'Shift Gear'],
       ['Snarl', 'Metal Sound'],
+      ['Throat Chop', 'Venom Drench'],
     ],
     gmax: {
       gmaxMove: 'G-Max Stun Shock',
@@ -1950,6 +1963,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Facade', 'Endure'],
       ['Fairy Wind', 'Rest'],
+      ['Protect'],
     ],
   }),
   'potw-873': ensurePkmnBuilder({
@@ -1970,7 +1984,8 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Air Slash', 'Quiver Dance'],
-      ['Hurricane', 'Stun Spore']
+      ['Hurricane', 'Stun Spore'],
+      ['Weather Ball', 'Hail'],
     ],
   }),
   'potw-874': ensurePkmnBuilder({
@@ -2219,6 +2234,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Aerial Ace', 'Charge'],
+      ['Fire Fang', 'Thunder Wave'],
     ],
   }),
   'potw-881': ensurePkmnBuilder({
@@ -2239,6 +2255,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Icicle Crash', 'Pluck', 'Charge'],
+      ['Ice Fang', 'Thunder Wave'],
     ],
   }),
   'potw-882': ensurePkmnBuilder({
@@ -2259,6 +2276,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Super Fang', 'Protect'],
+      ['Psychic Fangs', 'Rain Dance'],
     ],
   }),
   'potw-883': ensurePkmnBuilder({
@@ -2279,12 +2297,13 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Icicle Crash', 'Super Fang', 'Protect'],
+      ['Psychic Fangs', 'Rain Dance'],
     ],
   }),
   'potw-884': ensurePkmnBuilder({
     species: 'Duraludon', type1: 'Steel', type2: 'Dragon', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
-    weight: 40,
+    weight: 40, evolveTo: ['potw-1018'],
     eggBase: 'potw-884', eggGroup: ['Mineral', 'Dragon'], eggCycles: 30,
     pokedex: `Its body resembles polished metal, and it's both lightweight and strong. The only drawback is that it rusts easily.`,
     hp: 70, attack: 95, defense: 115, spAttack: 120, spDefense: 50, speed: 85,
@@ -2299,6 +2318,7 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Flash Cannon', 'Body Press', 'Iron Defense'],
+      ['Steel Beam', 'Thunderbolt', 'Metal Sound'],
     ],
     gmax: {
       gmaxMove: 'G-Max Depletion',
