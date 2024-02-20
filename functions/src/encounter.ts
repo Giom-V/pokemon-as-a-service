@@ -495,6 +495,9 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Lechonk, {gate: CATCH_CHARM_SWSH, item: ['teranormal'], terrain: 'Rural', weather: 'Sunny', time: 'Day'}, p))
   list.push(...addIf(P.Tarountula, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Forest'}, p))
   list.push(...addIf(P.Nymble, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Rural'}, p))
+  list.push(...addIf(P.Pawmi, {gate: CATCH_CHARM_SWSH, item: ['teraelectric'], terrain: 'Grasslands', weather: 'Thunderstorm'}, p))
+  list.push(...addIf(P.Fidough, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Urban', time: 'Day', weather: 'Sunny'}, p))
+  list.push(...addIf(P.Tandemaus, {gate: CATCH_CHARM_SWSH, item: ['teranormal'], terrain: 'Grasslands', weather: 'Cloudy'}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -879,6 +882,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Oinkologne, {gate: CATCH_CHARM_SWSH, item: ['teranormal'], terrain: 'Rural', weather: 'Sunny', time: 'Day'}, p))
   list.push(...addIf(P.Spidops, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Forest', time: 'Night'}, p))
   list.push(...addIf(P.Lokix, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Rural', time: 'Night'}, p))
+  list.push(...addIf(P.Pawmo, {gate: CATCH_CHARM_SWSH, item: ['teraelectric'], terrain: 'Grasslands', time: 'Day', weather: 'Thunderstorm'}, p))
 
   return {
     shinyMultipler: 1,
@@ -1134,6 +1138,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Meowscarada, {gate: CATCH_CHARM_SWSH, item: ['teragrass'], terrain: 'Forest', weather: 'Sunny'}, p))
   list.push(...addIf(P.Skeledirge, {gate: CATCH_CHARM_SWSH, item: ['terafire'], terrain: 'Mountain', weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Quaquaval, {gate: CATCH_CHARM_SWSH, item: ['terawater'], terrain: 'Bay', weather: 'Rain'}, p))
+  list.push(...addIf(P.Dachsbun, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Urban', time: 'Day', weather: 'Sunny'}, p))
 
   return {
     shinyMultipler: 1,
