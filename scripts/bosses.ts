@@ -3121,6 +3121,7 @@ export const bosses = [
     Potw(P.Coalossal, {var: 1}),
     Potw(P.Pyroar, {var: 1}),
     Potw(P.Polteageist, {var: 1}),
+    Potw(P.Polteageist, {var: 1, form: 'antique'}),
     Potw(P.Qwilfish, {var: 4}),
     Potw(P.Sandaconda, {var: 1}),
     Potw(P.Sigilyph, {var: 2}),
@@ -3406,6 +3407,7 @@ export const bosses = [
     Potw(P.Falinks, {var: 2}),
     Potw(P.Blaziken, {var: 2}),
     Potw(P.Polteageist, {var: 2}),
+    Potw(P.Polteageist, {var: 2, form: 'antique'}),
     Potw(P.Serperior, {var: 3}),
     Potw(P.Corviknight, {var: 2}),
     Potw(P.Emboar, {var: 3}),
@@ -3741,6 +3743,24 @@ export const bosses = [
     Potw(P.Relicanth, {var:2}),
     Potw(P.Altaria, {var:2}),
     Potw(P.Raticate, {var:4, form: 'alolan'}),
+    Potw(P.Crobat, {var:2}),
+    Potw(P.Castform, {var:4}),
+    Potw(P.Castform, {var:4, form: 'sunny'}),
+    Potw(P.Castform, {var:4, form: 'rainy'}),
+    Potw(P.Castform, {var:4, form: 'snowy'}),
+    Potw(P.Chimecho, {var:3}),
+    Potw(P.Oranguru, {var:1}),
+    Potw(P.Exeggutor, {var:3, form: 'alolan'}),
+    Potw(P.Goodra, {var:3, form: 'hisuian'}),
+    Potw(P.Ursaluna, {var:3}),
+    Potw(P.Aggron, {var:4}),
+    Potw(P.Cryogonal, {var:1}),
+    Potw(P.Electivire, {var:2}),
+    Potw(P.Accelgor, {var:3}),
+    Potw(P.Cherrim, {var:4}),
+    Potw(P.Audino, {var:4}),
+    Potw(P.Salamence, {var:4}),
+    Potw(P.Staraptor, {var:4}),
   ]
 ]
 
@@ -3751,7 +3771,8 @@ const formsToIgnore = [
   'ash', 'therian', 'attack', 'defense', 'speed',
   'sunny', 'rainy', 'snowy', 'zen', 'black', 'white',
   'ten', 'fifty', 'complete', 'hangry', 'blade', 'shield',
-  'origin',
+  'origin', 'sunshine', 'gulping', 'gorging', 'antique', 'phony',
+  'altered',
 ]
 
 function getEvolvedBossesOnly() {
