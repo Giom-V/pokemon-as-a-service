@@ -887,7 +887,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Spidops, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Forest', time: 'Night'}, p))
   list.push(...addIf(P.Lokix, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Rural', time: 'Night'}, p))
   list.push(...addIf(P.Pawmo, {gate: CATCH_CHARM_SWSH, item: ['teraelectric'], terrain: 'Grasslands', time: 'Day', weather: 'Thunderstorm'}, p))
-  list.push(...addIf(P.Doliv, {gate: CATCH_CHARM_SWSH, item: ['teragrass'], terrain: 'Rural', weather: 'Sunny', time: 'Day'}, p))
+  list.push(...addIf(P.Dolliv, {gate: CATCH_CHARM_SWSH, item: ['teragrass'], terrain: 'Rural', weather: 'Sunny', time: 'Day'}, p))
   list.push(...addIf(P.Naclstack, {gate: CATCH_CHARM_SWSH, item: ['terarock'], terrain: 'Mountain', weather: 'Heat Wave'}, p))
 
   return {
@@ -3574,7 +3574,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Indeedee,
         ],
         // [CATCH_CHARM_SV]: [
-        //   P.Oinkolonge, P.Doliv, P.Squawkabilly, P.Grafaiai, P.Cyclizar,
+        //   P.Oinkolonge, P.Dolliv, P.Squawkabilly, P.Grafaiai, P.Cyclizar,
         // ]
       },
       ultraball: {
