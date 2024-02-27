@@ -106,14 +106,108 @@ export const addPokemon = (user: NewPokemonMap, pkmn: Badge, count = 1) => {
   }
 }
 
+async function migrateUserDataInOneGo() {
+  await forEveryUser(async (ref, user, uid, txn) => {
+    // const ldap = 'fleker'
+    // const user = await getData(ldap)
+    console.log(uid)
+    if (!user) throw new Error('No data for user exists. How did that happen?')
+    const {pokemon, settings} = user
+    if (!pokemon) return console.error(`User ${uid} has no Pokemon`)
+    if (settings && !settings.union) {
+      return console.info(`User ${uid} has no mystery gift`)
+    }
+    if (uid==='6MjOEyK0V7Z4r7Lq0C7SzFvzyPU2') return
+    if (uid==='dShL7GAG6tczjYzBBCZAcx7nHW13') return
+    if (uid==='M3dmf4MbbteUi7rw7rtEIqEXcOn1') return
+    if (uid==='wLhPkx9mDAf6e9VDHBRiXVFmmeP2') return
+    if (uid==='qCZ5pFS7DYYPiCxtqxMUYeJjcj43') return
+    if (uid==='FrqT1kXxAwRzrYCuyXaF1PChqPu2') return
+    if (uid==='SQCAt4dKZoWbxTaw6luSU6uHYwN2') return
+    if (uid==='6py6qZaDB1YiyhWKcqsKoV78KRC3') return
+    if (uid==='9cUMHsVna9cs34nDdBqOBVcKtFI2') return
+    if (uid==='GKtcQfWaVbcfK1imgImAvmBzPGJ3') return
+    if (typeof Object.values(pokemon)[0] !== 'number') {
+      return console.info(`User ${uid} already double-mapped`)
+    }
+    console.log(`User ${uid} has ${Object.keys(pokemon).length} distinct pkmn`)
+    const newPokemonMap: NewPokemonMap = {}
+    for (const [key, value] of Object.entries(pokemon)) {
+      addPokemon(newPokemonMap, Badge.from2023(key), value as number)
+    }
+    // console.log(newPokemonMap)
+    // console.log(`    Estimated size of Pokemon Map: ${JSON.stringify(pokemon).length} bytes`)
+    // console.log(`    Estimated size of new map:     ${JSON.stringify(newPokemonMap).length} bytes`)
+    // 80568/83786 = 0.961592
+    // await updateData(ldap, { pokemon: newPokemonMap })
+    txn.update(ref, { pokemon: newPokemonMap })
+    // await ref.update({ pokemon: newPokemonMap })
+  })
+}
+
+async function whoHasCorruptedData() {
+  const corruptedSet = new Set()
+  await forEveryUser(async (ref, user, uid, txn) => {
+    // const ldap = 'fleker'
+    // const user = await getData(ldap)
+    console.log(uid)
+    if (!user) throw new Error('No data for user exists. How did that happen?')
+    const {pokemon, ldap, settings} = user
+    if (!pokemon) return console.error(`User ${uid} has no Pokemon`)
+
+    for (const [key, value] of Object.entries(pokemon)) {
+      if (typeof value === 'number') {
+        corruptedSet.add(ldap)
+        console.log(`${ldap}: > ${key}: ${value}`)
+      }
+    }
+  })
+  console.log([...corruptedSet])
+  console.log([...corruptedSet].length)
+}
+
 async function main() {
   await forEveryUser(async (ref, user, uid, txn) => {
     // const ldap = 'fleker'
     // const user = await getData(ldap)
     console.log(uid)
     if (!user) throw new Error('No data for user exists. How did that happen?')
-    const {pokemon} = user
+    const {pokemon, settings} = user
     if (!pokemon) return console.error(`User ${uid} has no Pokemon`)
+    if (settings && !settings.union) {
+      return console.info(`User ${uid} has no mystery gift`)
+    }
+    if (uid==='6MjOEyK0V7Z4r7Lq0C7SzFvzyPU2') return
+    if (uid==='dShL7GAG6tczjYzBBCZAcx7nHW13') return
+    if (uid==='M3dmf4MbbteUi7rw7rtEIqEXcOn1') return
+    if (uid==='wLhPkx9mDAf6e9VDHBRiXVFmmeP2') return
+    if (uid==='qCZ5pFS7DYYPiCxtqxMUYeJjcj43') return //5
+    if (uid==='FrqT1kXxAwRzrYCuyXaF1PChqPu2') return
+    if (uid==='SQCAt4dKZoWbxTaw6luSU6uHYwN2') return
+    if (uid==='6py6qZaDB1YiyhWKcqsKoV78KRC3') return
+    if (uid==='9cUMHsVna9cs34nDdBqOBVcKtFI2') return
+    if (uid==='GKtcQfWaVbcfK1imgImAvmBzPGJ3') return
+    if (uid==='NX6dK17HvWUv0uDtlEWdPPmmIHG3') return // 10
+    if (uid==='m2KAovHKhkQKOPbW3D3pwFOMB6A3') return
+    if (uid==='mlUwnCiDEcZTNvbfdaZuljJX56m2') return
+    if (uid==='bIJbcMvEX1UfWT5SZV33ONsLCTz2') return
+    if (uid==='xNRH8fkmSmfE4vgSHoIzlbzCyKh1') return
+    if (uid==='nB0BgDVYOYMZC4n1l72BJw3qRLM2') return // 15
+    if (uid==='Isp0R9NkD6Qrrd72TKqNnjd6cUn2') return
+    if (uid==='ZKAjQ8y0isTMqEFA64zmEiNuRw42') return
+    if (uid==='d9MnVsboIQe7LiNKDNQVc6SMTn02') return
+    if (uid==='5OeRo9EGBqaTt9gd32tGw225ZgI2') return
+    if (uid==='Z0y68LEGQJhm4q9DixwfRkRp4243') return
+    if (uid==='XCGQngMoDNbodP19EmDvyI42VjB3') return
+    if (uid==='4wkhqcxfAhdJvPxcf5vwvAZKW2v2') return
+    if (uid==='OEPlhBWfyHcc5VhLq8f8M1vXXpB3') return
+    if (uid==='hX0stdDyg9cObDgO7pIgYBBDJy22') return
+    if (uid==='m6Ke9GlJWOdR65k5e7T1TrxVg4d2') return
+    if (uid==='oH6DZlhQrVgOpQMiTP8pThQUrIv2') return
+    if (uid==='zOtc4jrv9CdoHV0JqwGinDSKKo73') return
+    if (typeof Object.values(pokemon)[0] !== 'number') {
+      return console.info(`User ${uid} already double-mapped`)
+    }
     console.log(`User ${uid} has ${Object.keys(pokemon).length} distinct pkmn`)
     const newPokemonMap: NewPokemonMap = {}
     for (const [key, value] of Object.entries(pokemon)) {
