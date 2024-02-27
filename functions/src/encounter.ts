@@ -498,6 +498,10 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Pawmi, {gate: CATCH_CHARM_SWSH, item: ['teraelectric'], terrain: 'Grasslands', weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Fidough, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Urban', time: 'Day', weather: 'Sunny'}, p))
   list.push(...addIf(P.Tandemaus, {gate: CATCH_CHARM_SWSH, item: ['teranormal'], terrain: 'Grasslands', weather: 'Cloudy'}, p))
+  list.push(...addIf(P.Smoliv, {gate: CATCH_CHARM_SWSH, item: ['teragrass'], terrain: 'Rural', weather: 'Sunny', time: 'Day'}, p))
+  list.push(...addIf(P.Nacli, {gate: CATCH_CHARM_SWSH, item: ['terarock'], terrain: 'Mountain', weather: 'Heat Wave'}, p))
+  list.push(...addIf(P.Shroodle, {gate: CATCH_CHARM_SWSH, item: ['terapoison'], terrain: 'Grasslands', time: 'Night'}, p))
+  list.push(...addIf(P.Shroodle, {gate: CATCH_CHARM_SWSH, item: ['terapoison'], terrain: 'Rainforest', time: 'Night'}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -883,6 +887,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Spidops, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Forest', time: 'Night'}, p))
   list.push(...addIf(P.Lokix, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Rural', time: 'Night'}, p))
   list.push(...addIf(P.Pawmo, {gate: CATCH_CHARM_SWSH, item: ['teraelectric'], terrain: 'Grasslands', time: 'Day', weather: 'Thunderstorm'}, p))
+  list.push(...addIf(P.Doliv, {gate: CATCH_CHARM_SWSH, item: ['teragrass'], terrain: 'Rural', weather: 'Sunny', time: 'Day'}, p))
+  list.push(...addIf(P.Naclstack, {gate: CATCH_CHARM_SWSH, item: ['terarock'], terrain: 'Mountain', weather: 'Heat Wave'}, p))
 
   return {
     shinyMultipler: 1,
@@ -1139,7 +1145,9 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Skeledirge, {gate: CATCH_CHARM_SWSH, item: ['terafire'], terrain: 'Mountain', weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Quaquaval, {gate: CATCH_CHARM_SWSH, item: ['terawater'], terrain: 'Bay', weather: 'Rain'}, p))
   list.push(...addIf(P.Dachsbun, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Urban', time: 'Day', weather: 'Sunny'}, p))
-
+  list.push(...addIf(P.Arboliva, {gate: CATCH_CHARM_SWSH, item: ['teragrass'], terrain: 'Rural', weather: 'Sunny', time: 'Day'}, p))
+  list.push(...addIf(P.Garganacl, {gate: CATCH_CHARM_SWSH, item: ['terarock'], terrain: 'Mountain', weather: 'Heat Wave'}, p))
+  list.push(...addIf(P.Grafaiai, {gate: CATCH_CHARM_SWSH, item: ['terapoison'], terrain: 'Rainforest', time: 'Night'}, p))
   return {
     shinyMultipler: 1,
     list,
