@@ -896,7 +896,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Naclstack, {gate: CATCH_CHARM_SWSH, item: ['terarock'], terrain: 'Mountain', weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Kilowattrel, {gate: CATCH_CHARM_SWSH, item: ['teraflying'], terrain: 'Beach', time: 'Day', weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Kilowattrel, {gate: CATCH_CHARM_SWSH, item: ['teraflying'], terrain: 'Beach', time: 'Day', weather: 'Windy'}, p))
-  list.push(...addIf(P.Esparthra, {gate: CATCH_CHARM_SWSH, item: ['terapsychic'], terrain: 'Grasslands', weather: 'Cloudy'}, p))
+  list.push(...addIf(P.Espathra, {gate: CATCH_CHARM_SWSH, item: ['terapsychic'], terrain: 'Grasslands', weather: 'Cloudy'}, p))
 
   return {
     shinyMultipler: 1,
