@@ -1920,7 +1920,7 @@ export const kalosBuilder = {
       'Double Team', 'Swift', 'Payback', 'Endure', 
     ],
     novelMoves: [['Rock Slide', 'Iron Tail'],
-      ['Thousand Arrows', 'Dragon Tail', 'Retaliate', 'Camouflage'],
+      ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Core Enforcer', 'Zen Headbutt', 'Sandstorm'],
       ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
@@ -1934,7 +1934,7 @@ export const kalosBuilder = {
     move: ["Stomping Tantrum", 'Dragon Pulse'],
     moveTMs: [],
     novelMoves: [['Rock Slide', 'Iron Tail'], 
-      ['Thousand Arrows', 'Dragon Tail', 'Retaliate', 'Camouflage'],
+      ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Zen Headbutt', 'Sandstorm'],
       ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
@@ -1948,7 +1948,7 @@ export const kalosBuilder = {
     move: ["Land's Wrath", 'Outrage'],
     moveTMs: [],
     novelMoves: [['Rock Slide', 'Iron Tail'],
-      ['Thousand Arrows', 'Dragon Tail', 'Retaliate', 'Camouflage'],
+      ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Core Enforcer', 'Zen Headbutt', 'Dragon Dance'],
       ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
@@ -1962,7 +1962,7 @@ export const kalosBuilder = {
     move: ["Land's Wrath", 'Outrage'],
     moveTMs: [],
     novelMoves: [['Rock Slide', 'Iron Tail'],
-      ['Thousand Arrows', 'Dragon Tail', 'Retaliate', 'Camouflage'],
+      ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Core Enforcer', 'Zen Headbutt', 'Dragon Dance'],
       ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
