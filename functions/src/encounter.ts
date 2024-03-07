@@ -507,6 +507,9 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Wattrel, {gate: CATCH_CHARM_SWSH, item: ['teraflying'], terrain: 'Beach', time: 'Day', weather: 'Windy'}, p))
   list.push(...addIf(P.Wiglett, {gate: CATCH_CHARM_SWSH, item: ['terawater'], terrain: 'Beach', time: 'Day', weather: 'Sunny'}, p))
   list.push(...addIf(P.Flittle, {gate: CATCH_CHARM_SWSH, item: ['terapsychic'], terrain: 'Grasslands', weather: 'Cloudy'}, p))
+  list.push(...addIf(P.Bramblin, {gate: CATCH_CHARM_SWSH, item: ['teraghost'], terrain: 'Desert', weather: 'Sunny', time: 'Night'}, p))
+  list.push(...addIf(P.Rellor, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Desert', weather: 'Sunny', time: 'Day'}, p))
+  list.push(...addIf(P.Tinkatink, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Grasslands'}, p))
 
   // Swarms
   if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
@@ -897,6 +900,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Kilowattrel, {gate: CATCH_CHARM_SWSH, item: ['teraflying'], terrain: 'Beach', time: 'Day', weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Kilowattrel, {gate: CATCH_CHARM_SWSH, item: ['teraflying'], terrain: 'Beach', time: 'Day', weather: 'Windy'}, p))
   list.push(...addIf(P.Espathra, {gate: CATCH_CHARM_SWSH, item: ['terapsychic'], terrain: 'Grasslands', weather: 'Cloudy'}, p))
+  list.push(...addIf(P.Tinkatuff, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Grasslands'}, p))
+  list.push(...addIf(P.Klawf, {gate: CATCH_CHARM_SWSH, item: ['terarock'], terrain: 'Mountain', time: 'Day'}, p))
 
   return {
     shinyMultipler: 1,
@@ -1158,6 +1163,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Grafaiai, {gate: CATCH_CHARM_SWSH, item: ['terapoison'], terrain: 'Rainforest', time: 'Night'}, p))
   list.push(...addIf(P.Mabosstiff, {gate: CATCH_CHARM_SWSH, item: ['teradark'], terrain: 'Rural', time: 'Night', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Wugtrio, {gate: CATCH_CHARM_SWSH, item: ['terawater'], terrain: 'Beach', time: 'Day', weather: 'Sunny'}, p))
+  list.push(...addIf(P.Tinkaton, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Grasslands'}, p))
 
   return {
     shinyMultipler: 1,
