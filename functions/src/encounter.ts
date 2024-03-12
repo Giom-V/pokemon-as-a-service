@@ -1116,6 +1116,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Barbaracle, {gate: CATCH_CHARM_BW, item: ['sharpedoite'], terrain: 'Beach'}, p))
   list.push(...addIf(P.Carbink, {gate: CATCH_CHARM_BW, item: ['steelixite'], terrain: 'Mountain'}, p))
   list.push(...addIf(P.Noibat, {gate: CATCH_CHARM_BW, item: ['altariaite'], weather: 'Windy'}, p))
+  list.push(...addIf(P.Sylveon, {event: 'TRANSDAY'}, p))
 
   // Alola
   list.push(...addIf(P.Decidueye, {gate: CATCH_CHARM_XY, item: ['zgrassium']}, p))
