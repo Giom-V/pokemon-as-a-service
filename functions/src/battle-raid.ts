@@ -835,6 +835,9 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       // 5x
       prizesArr.push(...bprizes, ...bprizes, ...bprizes, ...bprizes, ...bprizes)
     }
+    if (raid.bossHeldItem) {
+      prizesArr.push(...Array(5).fill(raid.bossHeldItem))
+    }
 
     for (let i = 0; i < numPrizes; i++) {
       const prize = randomItem(prizesArr) || 'pokeball'
