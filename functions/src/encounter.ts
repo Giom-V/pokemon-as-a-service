@@ -483,6 +483,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Silicobra, {gate: CATCH_CHARM_SM, terrain: 'Desert'}, p))
   list.push(...addIf(P.Sinistea, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Fog', time: 'Night'}, p))
   list.push(...addIf(P.Milcery, {gate: CATCH_CHARM_SM, terrain: 'Urban', weather: 'Sunny', time: 'Day'}, p))
+  list.push(...addIf(P.Applin, {event: 'PIDAY', count: 20}, p))
   // IOA
   list.push(...addIf(Potw(P.Diglett, {form: 'alolan'}), {gate: CATCH_CHARM_SWSH, item: ['itemfinder'], others: [p.user.lastLocations?.includes(p.user.location) ?? true]}, p))
   list.push(...addIf(Potw(P.Slowpoke, {form: 'galarian'}), {gate: CATCH_CHARM_SWSH, item: ['galaricatwig'], terrain: 'Beach'}, p))
@@ -1149,6 +1150,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Duraludon, {gate: CATCH_CHARM_SM, terrain: 'Mountain', weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Drakloak, {gate: CATCH_CHARM_SM, weather: 'Fog'}, p))
   list.push(...addIf(Potw(P.Weezing, {form: 'galarian'}), {count: 10, event: 'MONTREAL_PROTOCOL'}, p))
+  list.push(...addIf(P.Appletun, {event: 'PIDAY'}, p))
   
   // Paldea
   list.push(...addIf(Potw(P.Tauros, {form: 'combat_breed'}), {gate: CATCH_CHARM_SWSH, item: ['teraorb'], location: 'ES-MLG'}, p))
