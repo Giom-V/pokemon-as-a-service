@@ -1916,7 +1916,7 @@ export const Inventory: Inventory = {
       }
       if (caster.badge.personality.gmax) {
         // We can actually gigantamax here
-        return Inventory.maxmushroom.onEnterBattle(caster)
+        return Inventory.maxmushroom.onEnterBattle!(caster)
       }
       const log = new Log()
       log.add(`Come back for a minute, ${caster.species}`)
