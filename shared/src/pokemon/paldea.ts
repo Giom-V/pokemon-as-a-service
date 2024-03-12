@@ -811,7 +811,7 @@ export const paldeaBuilder = {
   'potw-950': ensurePkmnBuilder({
     species: 'Klawf', type1: 'Rock', 
     tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
-    weight: 79,
+    weight: 79, syncableForms: ['titan'],
     eggBase: 'potw-950', eggGroup: ['Water 3'], eggCycles: 35,
     pokedex: `Klawf hangs upside-down from cliffs, waiting for prey. But Klawf can't remain in this position for long because its blood rushes to its head.`,
     hp: 70, attack: 100, defense: 115, spAttack: 35, spDefense: 55, speed: 75,
@@ -822,8 +822,10 @@ export const paldeaBuilder = {
       'Giga Impact', 'Mud Shot', 'Trailblaze', 'Rock Smash', 'Ancient Power', 
       'Protect', 'Swords Dance', 'Iron Defense', 'Sunny Day', 'Rain Dance', 
       'Sandstorm', 'Endeavor', 'Knock Off', 'Substitute', 'Endure', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['X-Scissor', 'Swords Dance'],
+    ],
   }),
   'potw-951': ensurePkmnBuilder({
     species: 'Capsakid', type1: 'Grass', 
@@ -1088,7 +1090,10 @@ export const paldeaBuilder = {
       'Bulldoze', 'Protect', 'Swagger', 'Self-Destruct', 'Iron Defense', 
       'Screech', 'Metal Sound', 'Sunny Day', 'Rain Dance', 'Sandstorm', 
       'Haze', 'Substitute', 'Endure', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Uproar', 'Taunt'],
+    ],
   }),
   'potw-966': ensurePkmnBuilder({
     species: 'Revavroom', type1: 'Steel', type2: 'Poison', 
@@ -1145,7 +1150,7 @@ export const paldeaBuilder = {
       'Substitute', 'Coil', 'Endure', 
     ],
     novelMoves: [[],
-      // ['Dig', 'Shed Tail']  
+      // ['Dig', 'Shed Tail']
     ],
   }),
   'potw-969': ensurePkmnBuilder({
@@ -1690,6 +1695,9 @@ export const paldeaBuilder = {
     hp: 45, attack: 30, defense: 70, spAttack: 75, spDefense: 70, speed: 10,
     move: ['Astonish'],
     moveTMs: [],
+    novelMoves: [[],
+      ['Tackle', 'Protect'],
+    ],
   }),
   'potw-999-roaming': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
@@ -1700,6 +1708,9 @@ export const paldeaBuilder = {
     hp: 45, attack: 30, defense: 25, spAttack: 75, spDefense: 45, speed: 80,
     move: ['Astonish'],
     moveTMs: [],
+    novelMoves: [[],
+      ['Tackle', 'Confuse Ray']
+    ],
   }),
   'potw-1000': ensurePkmnBuilder({
     species: 'Gholdengo', type1: 'Steel', type2: 'Ghost', 
@@ -1713,8 +1724,10 @@ export const paldeaBuilder = {
       'Flash Cannon', 'Charge Beam', 'Psyshock', 'Giga Impact', 'Dazzling Gleam', 
       'Protect', 'Thunder Wave', 'Confuse Ray', 'Nasty Plot', 'Metal Sound', 
       'Sandstorm', 'Reflect', 'Light Screen', 'Substitute', 'Endure', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem', 'Nasty Plot'],
+    ],
   }),
   'potw-1001': ensurePkmnBuilder({
     species: 'Wo-Chien', type1: 'Dark', type2: 'Grass', 

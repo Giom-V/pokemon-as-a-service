@@ -22,6 +22,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Crunch', 'Howl'],
       ['Return', 'Stealth Rock'],
+      ['Outrage', 'Will-O-Wisp'],
     ],
   }),
   'potw-059-hisuian': ensurePkmnBuilder({
@@ -46,6 +47,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Reversal', 'Howl'],
       ['Extreme Speed', 'Stealth Rock'],
+      ['Outrage', 'Will-O-Wisp'],
     ],
   }),
   'potw-100-hisuian': ensurePkmnBuilder({
@@ -66,7 +68,8 @@ export const hisuiBuilder = {
     ],
     novelMoves: [[],
       ['Ice Ball', 'Thunder Wave'],
-      ['Gyro Ball', 'Grassy Terrain']
+      ['Gyro Ball', 'Grassy Terrain'],
+      ['Electroweb', 'Signal Beam', 'Stun Spore'],
     ],
   }),
   'potw-101-hisuian': ensurePkmnBuilder({
@@ -87,7 +90,8 @@ export const hisuiBuilder = {
     ],
     novelMoves: [[],
       ['Ice Ball', 'Thunder Wave'],
-      ['Gyro Ball', 'Grassy Terrain']
+      ['Gyro Ball', 'Grassy Terrain'],
+      ['Electroweb', 'Signal Beam', 'Stun Spore'],
     ],
   }),
   'potw-157-hisuian': ensurePkmnBuilder({
@@ -254,6 +258,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Snarl', 'Nasty Plot'],
       ['Shadow Sneak', 'Foul Play', 'Curse'],
+      ['Throat Chop', 'Happy Hour'],
     ],
   }),
   'potw-571-hisuian': ensurePkmnBuilder({
@@ -276,6 +281,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Extrasensory', 'Nasty Plot'],
       ['Dark Pulse', 'Curse'],
+      ['Throat Chop', 'Snowscape'],
     ],
   }),
   'potw-628-hisuian': ensurePkmnBuilder({

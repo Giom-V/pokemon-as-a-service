@@ -26,6 +26,7 @@ export const galarBuilder = {
       ['Pay Day', 'Metal Sound'],
       ['Lash Out', 'Swords Dance'],
       ['Seed Bomb', 'Fake Tears'],
+      ['Uproar', 'Growl'],
     ],
   }),
   'potw-077-galarian': ensurePkmnBuilder({
@@ -101,6 +102,8 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Water Pulse', 'Psych Up'],
       ['Ice Fang', 'Light Screen'],
+      ['Weather Ball', 'Sunny Day'],
+      ['Acid', 'Slack Off'],
     ],
   }),
   'potw-080-galarian': ensurePkmnBuilder({
@@ -128,6 +131,8 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Water Pulse', 'Psych Up'],
       ['Avalanche', 'Light Screen'],
+      ['Zen Headbutt', 'Snowscape'],
+      ['Sludge Wave', 'Muddy Water', 'Slack Off'],
     ],
   }),
   'potw-083-galarian': ensurePkmnBuilder({
@@ -207,6 +212,7 @@ export const galarBuilder = {
       ['Sucker Punch', 'Psychic Terrain'],
       ['Grass Knot', 'Teeter Dance'],
       ['Zen Headbutt', 'Thunderbolt', 'Magic Room'],
+      ['Blizzard', 'Dazzling Gleam', 'Slack Off'],
     ],
   }),
   'potw-144-galarian': ensurePkmnBuilder({
@@ -302,6 +308,8 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Water Pulse', 'Psych Up'],
       ['Blizzard', 'Reflect'],
+      ['Gunk Shot', 'Snowscape'],
+      ['Muddy Water', 'Sludge Wave', 'Heal Pulse'],
     ],
   }),
   'potw-222-galarian': ensurePkmnBuilder({
@@ -479,6 +487,7 @@ export const galarBuilder = {
       ['Slam', 'Crafty Shield'],
       ['Rock Tomb', 'Curse'],
       ['Zen Headbutt', 'Destiny Bond'],
+      ['Earthquake', 'Brutal Swing', 'Wonder Room'],
     ],
   }),
   'potw-618-galarian': ensurePkmnBuilder({
@@ -1506,6 +1515,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Octazooka', 'Taunt'],
       ['Dig', 'Topsy-Turvy'],
+      ['Ice Punch', 'Work Up'],
     ],
   }),
   'potw-853': ensurePkmnBuilder({
@@ -1527,6 +1537,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Octazooka', 'Octolock'],
       ['Stomping Tantrum', 'Topsy-Turvy'],
+      ['Ice Punch', 'Coaching'],
     ],
   }),
   'potw-854': ensurePkmnBuilder({
@@ -1767,6 +1778,7 @@ export const galarBuilder = {
       ['Fake Out', 'Metal Sound'],
       ['Lash Out', 'Swords Dance'],
       ['Seed Bomb', 'Pay Day', 'Stealth Rock'],
+      ['Hyper Voice', 'Helping Hand'],
     ],
   }),
   'potw-864': ensurePkmnBuilder({
@@ -1840,6 +1852,7 @@ export const galarBuilder = {
       ['Shadow Ball', 'Psychic Terrain'],
       ['Grass Knot', 'Teeter Dance'],
       ['Zen Headbutt', 'Thunderbolt', 'Magic Room'],
+      ['Blizzard', 'Dazzling Gleam', 'Slack Off'],
     ],
   }),
   'potw-867': ensurePkmnBuilder({
@@ -1865,6 +1878,7 @@ export const galarBuilder = {
       ['Slam', 'Crafty Shield'],
       ['Stone Edge', 'Curse'],
       ['Zen Headbutt', 'Destiny Bond'],
+      ['Earthquake', 'Brutal Swing', 'Wonder Room'],
     ],
   }),
   'potw-868': ensurePkmnBuilder({
