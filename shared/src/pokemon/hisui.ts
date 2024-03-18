@@ -143,6 +143,7 @@ export const hisuiBuilder = {
       ['Aqua Tail', 'Spikes'],
       ['Ice Ball', 'Minimize'],
       ['Throat Chop', 'Gunk Shot', 'Acupressure'],
+      ['Sludge Wave', 'Surf', 'Haze'],
     ],
   }),
   'potw-215-hisuian': ensurePkmnBuilder({
@@ -169,6 +170,7 @@ export const hisuiBuilder = {
       ['Quick Attack', 'Swords Dance'],
       ['Shadow Claw', 'Focus Energy'],
       ['Vacuum Wave', 'Gunk Shot', 'Hone Claws'],
+      ['Rock Slide', 'Coaching'],
     ],
   }),
   'potw-503-hisuian': ensurePkmnBuilder({
@@ -543,6 +545,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Phantom Force', 'Crunch', 'Scary Face'],
       ['Psychic Fangs', 'Taunt'],
+      ['Liquidation', 'Head Smash', 'Pain Split'],
       /// Head Smash
       // Last Respects
     ],
@@ -564,6 +567,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Phantom Force', 'Crunch', 'Scary Face'],
       ['Psychic Fangs', 'Taunt'],
+      ['Liquidation', 'Head Smash', 'Pain Split'],
     ],
   }),
   'potw-902-female': ensurePkmnBuilder({
@@ -583,6 +587,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Phantom Force', 'Crunch', 'Scary Face'],
       ['Ice Fang', 'Taunt'],
+      ['Liquidation', 'Head Smash', 'Snowscape'],
     ],
   }),
   'potw-903': ensurePkmnBuilder({
@@ -606,6 +611,7 @@ export const hisuiBuilder = {
       ['Quick Attack', 'Swords Dance'],
       ['Shadow Claw', 'Focus Energy'],
       ['Vacuum Wave', 'Gunk Shot', 'Toxic Spikes'],
+      ['Rock Slide', 'Coaching'],
     ],
   }),
   'potw-904': ensurePkmnBuilder({
@@ -627,6 +633,7 @@ export const hisuiBuilder = {
       ['Aqua Tail', 'Toxic Spikes'],
       ['Ice Ball', 'Spikes'],
       ['Throat Chop', 'Gunk Shot', 'Acupressure'],
+      ['Sludge Wave', 'Surf', 'Haze'],
     ],
   }),
   'potw-905': ensurePkmnBuilder({
