@@ -20,7 +20,7 @@ import { ItemAvailability } from '../../../../../shared/src/items-availablity';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { F } from '../../../../../shared/src/server-types';
 import { BATTLE_TIERS } from '../../../../../shared/src/battle-tiers';
-import { myPokemon } from '../../../../../shared/src/badge-inflate';
+import { RibbonMarksTable } from '../../../../../shared/src/ribbon-marks';
 
 
 export interface PokedexData {
@@ -90,6 +90,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
     exec: false,
     useItem: [],
   }
+  RibbonsMarksTable = RibbonMarksTable
 
   get caughtLocation() {
     const location = this.badge.personality.location
@@ -133,7 +134,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
           daycare: user.hiddenItemsFound.includes(CATCH_CHARM_BW),
           mega: user.items.megabracelet > 0,
           gmax: user.items.dynamaxband > 0,
-          tera: user.items.teraorb > 0 || true,
+          tera: user.items.teraorb > 0,
         }
         this.customTags = user.customTags
       }
@@ -239,7 +240,7 @@ export class PokedexDialog implements OnInit, OnDestroy {
     }
 
     const {pokemon} = this.user
-    const badgeSet: Set<PokemonId> = new Set([...myPokemon(pokemon)].map(([k]) => k) as PokemonId[])
+    const badgeSet: Set<PokemonId> = new Set(Object.keys(pokemon) as PokemonId[])
     const allCaughtForms = []
     // Need to find the simplest form, but then reconvert that to a canonical badge
     const simple = Badge.fromLegacy(this.badge.toSimple()).toString()
