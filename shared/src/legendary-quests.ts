@@ -1134,6 +1134,9 @@ export const WoChien: LegendaryQuest = {
     ]),
     msg: 'There are many Grass-type Pokémon which call Paldea their home. Have you caught them all?'
   }, {
+    completed: complexRequirePotw(P.Squawkabilly, {form: 'green_plumage'}),
+    msg: 'Have you caught this Flying-type Pokémon? It has bright green feathers!'
+  }, {
     completed: requireItem('teragrass', 10),
     msg: 'Have you been collecting tera shards of the Grass-type?'
   }, {
@@ -1150,6 +1153,9 @@ export const ChienPao: LegendaryQuest = {
       P.Glaceon, P.Weavile,
     ]),
     msg: 'There are many Ice-type Pokémon which call Paldea their home. Have you caught them all?'
+  }, {
+    completed: complexRequirePotw(P.Squawkabilly, {form: 'blue_plumage'}),
+    msg: 'Have you caught this Flying-type Pokémon? It has sky blue feathers!'
   }, {
     completed: requireItem('teraice', 10),
     msg: 'Have you been collecting tera shards of the Ice-type?'
@@ -1168,6 +1174,9 @@ export const TingLu: LegendaryQuest = {
     ]),
     msg: 'There are many Ground-type Pokémon which call Paldea their home. Have you caught them all?'
   }, {
+    completed: complexRequirePotw(P.Squawkabilly, {form: 'yellow_plumage'}),
+    msg: 'Have you caught this Flying-type Pokémon? It has stunning yellow feathers!'
+  }, {
     completed: requireItem('teraground', 10),
     msg: 'Have you been collecting tera shards of the Ground-type?'
   }, {
@@ -1181,6 +1190,9 @@ export const ChiYu: LegendaryQuest = {
     completed: simpleRequirePotwArr([
     ]),
     msg: 'There are many Fire-type Pokémon which call Paldea their home. Have you caught them all?'
+  }, {
+    completed: complexRequirePotw(P.Squawkabilly, {form: 'white_plumage'}),
+    msg: 'Have you caught this Flying-type Pokémon? It has blinding white feathers!'
   }, {
     completed: requireItem('terafire', 10),
     msg: 'Have you been collecting tera shards of the Fire-type?'
