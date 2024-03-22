@@ -2386,6 +2386,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Quick Attack', 'Helping Hand'],
       ['Sucker Punch', 'Curse'],
+      ['Infestation', 'Double Team'],
     ],
   }),
   'potw-886': ensurePkmnBuilder({
@@ -2409,6 +2410,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Double-Edge', 'Helping Hand'],
       ['Sucker Punch', 'Curse'],
+      ['Outrage', 'U-turn', 'Grudge'],
     ],
   }),
   'potw-887': ensurePkmnBuilder({
@@ -2432,6 +2434,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Draco Meteor', 'Sucker Punch', 'Helping Hand'],
       ['Psychic Fangs', 'Curse'],
+      ['Outrage', 'U-turn', 'Grudge'],
     ],
   }),
   'potw-888': ensurePkmnBuilder({

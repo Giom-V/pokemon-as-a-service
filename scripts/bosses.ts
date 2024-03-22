@@ -3887,6 +3887,7 @@ export const bosses = [
     Potw(P.Glaceon, {var:4}),
     Potw(P.Mismagius, {var:3}),
     Potw(P.Golduck, {var:4}),
+    Potw(P.Lilligant, {var:3, form: 'hisuian'}),
     Potw(P.Avalugg, {var:3, form: 'hisuian'}),
     Potw(P.Sudowoodo, {var:2}),
     Potw(P.Eiscue, {var:3}),
@@ -3907,7 +3908,7 @@ const formsToIgnore = [
   'ten', 'fifty', 'complete', 'hangry', 'blade', 'shield',
   'origin', 'sunshine', 'gulping', 'gorging', 'antique', 'phony',
   'altered', 'incarnate', 'dusk_mane', 'dawn_wings', 'ultra_burst',
-  'eternal', 'page', 'brin',
+  'eternal', 'page', 'brin', 'noice_face',
 ]
 
 function getEvolvedBossesOnly() {

@@ -217,6 +217,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Drain Punch', 'Aerial Ace', 'Victory Dance'],
       ['Axe Kick', 'Poison Jab', 'Sleep Powder'],
+      ['Vacuum Wave', 'Acrobatics', 'Sunny Day'],
     ],
   }),
   'potw-550-white_stripe': ensurePkmnBuilder({
@@ -239,6 +240,7 @@ export const hisuiBuilder = {
     novelMoves: [[],
       ['Wave Crash', 'Scary Face'],
       ['Assurance', 'Taunt'],
+      ['Liquidation', 'Head Smash', 'Rain Dance'],
     ],
   }),
   'potw-570-hisuian': ensurePkmnBuilder({
