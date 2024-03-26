@@ -1306,12 +1306,12 @@ const ITEMS_OTHER = {
   auspiciousarmor: {
     label: 'Auspicious Armor', category: 'items',
     description: 'The armor once worn by an auspicious hero. A certain Pokémon is eager to don it.',
-    buy: 0, sell: 6,
+    buy: 0, sell: 6, functional: true,
   },
   maliciousarmor: {
     label: 'Malicious Armor', category: 'items',
     description: 'The armor once worn by a malicious antagonist. A certain Pokémon is eager to don it.',
-    buy: 0, sell: 6,
+    buy: 0, sell: 6, functional: true,
   },
   syrupyapple: {
     label: 'Syrupy Apple', category: 'items',
@@ -1326,7 +1326,7 @@ const ITEMS_OTHER = {
   teacupmasterpiece: {
     label: 'Masterpiece Teacup', category: 'items',
     description: 'A well-crafted artisnal teacup which is one-of-a-kind. Tea, or a certain Pokémon, can go inside.',
-    buy: 0, sell: 9,
+    buy: 0, sell: 17,
   },
   metalalloy: {
     label: 'Metal Alloy', category: 'items',
