@@ -3896,6 +3896,8 @@ export const bosses = [
     Potw(P.Basculegion, {var:3, gender:'female'}),
     Potw(P.Appletun, {var:3}),
     Potw(P.Flapple, {var:3}),
+    Potw(P.Toxicroak, {var:3}),
+    Potw(P.Drapion, {var:3}),
   ]
 ]
 
