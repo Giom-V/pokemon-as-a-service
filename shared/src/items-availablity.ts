@@ -2228,6 +2228,26 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => true,
   },
+  'auspiciousarmor': {
+    filter: [P.Charcadet],
+    pokemon: {
+      [P.Charcadet]: {
+        badge: P.Armarouge,
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
+  'maliciousarmor': {
+    filter: [P.Charcadet],
+    pokemon: {
+      [P.Charcadet]: {
+        badge: P.Charcadet,
+      }
+    },
+    usable: () => true,
+    consumes: () => true,
+  },
   'leaderscrest': {
     filter: [P.Bisharp],
     pokemon: {
