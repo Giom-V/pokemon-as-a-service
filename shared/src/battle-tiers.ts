@@ -19,6 +19,7 @@ export type Tier =
   'Arceus Cup' |
   'Terastallize Cup' |
   // 'Treasure Cup' |
+  // 'Lumiose Cup' |
   'Beginners Cup'
 
 export interface Rules {

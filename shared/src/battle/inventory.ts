@@ -1937,6 +1937,7 @@ export const Inventory: Inventory = {
         mp.power = powers[i]
         return mp
       })
+      log.add(`${caster.species} learned ${caster.move.join(', ')}`)
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.currentHp *= 2
@@ -2140,6 +2141,13 @@ export const Inventory: Inventory = {
   berserkgene: {
     // Right now only applies to Eternatus as a secret way to activate its Eternamax form
     onBattleStart: (caster) => {
+      // if (caster.species === 'Snorlax') {
+      //   caster.defense *= 0.5
+      //   caster.spDefense *= 0.5
+      //   caster.currentHp *= 0.5
+      //   caster.totalHp *= 0.5
+      //   return new Log()
+      // }
       if (caster.species !== 'Eternatus') {
         return new Log()
       }

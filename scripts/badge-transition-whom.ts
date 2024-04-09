@@ -4,6 +4,7 @@ const admin = require('firebase-admin');
 import * as admints from 'firebase-admin'
 
 import {FieldValue} from '@google-cloud/firestore'
+import { myPokemon } from "../shared/src/badge-inflate";
 
 // const FieldValue = admin.firestore.FieldValue;
 
@@ -143,10 +144,67 @@ async function fixCorruptedData() {
   console.log([...corruptedSet].length)
 }
 
-async function fixBanks() {
+async function fixUserCorruptedData(uid: string) {
+  // const ldap = 'fleker'
+  const userRef = await db.collection('users').doc(uid)
+  const userDoc = await userRef.get()
+  const user = userDoc.data()
+  if (!user) throw new Error('No data for user exists. How did that happen?')
+  const {pokemon, ldap} = user
+  if (!pokemon) return console.error(`User ${uid} has no Pokemon`)
+  const newPokemonMap: NewPokemonMap = {}
+  let needsUpdate = false
+
+  for (const [key, value] of Object.entries(pokemon)) {
+    if (typeof value === 'number') {
+      needsUpdate = true
+      addPokemon(newPokemonMap, Badge.from2023(key), value as number)
+      newPokemonMap[`pokemon.${key}`] = admin.firestore.FieldValue.delete()
+      // newPokemonMap[key] = undefined
+    }
+  }
+  if (needsUpdate) {
+    console.log(newPokemonMap)
+    userRef.update(newPokemonMap)
+  }
+}
+
+async function fixTrailingDollarPkmn() {
+  const corruptedSet = new Set()
+  await forEveryUser(async (ref, user, uid, txn) => {
+    // const ldap = 'fleker'
+    // const user = await getData(ldap)
+    console.log(uid)
+    if (!user) throw new Error('No data for user exists. How did that happen?')
+    const {pokemon, ldap} = user
+    if (!pokemon) return console.error(`User ${uid} has no Pokemon`)
+    const newPokemonMap: NewPokemonMap = {}
+    let needsUpdate = false
+
+    for (const [key, value] of [...myPokemon(pokemon)]) {
+      if (key.endsWith('$')) {
+        corruptedSet.add(ldap)
+        needsUpdate = true
+        const badge = new Badge(key)
+        addPokemon(newPokemonMap, badge, value as number)
+        const f = badge.fragments
+        newPokemonMap[`pokemon.${f[0]}.${f[1]}$`] = admin.firestore.FieldValue.delete()
+        // newPokemonMap[key] = undefined
+      }
+    }
+    if (needsUpdate) {
+      console.log(newPokemonMap)
+      txn.update(ref, newPokemonMap)
+    }
+  })
+  console.log([...corruptedSet])
+  console.log([...corruptedSet].length)
+}
+
+async function fixBanks(doc = 'pokemon') {
   await forEveryUser(async (ref: admints.firestore.DocumentReference<admints.firestore.DocumentData>, _, uid, txn) => {
     // if (uid !== 'veXJXuNwZ7RsUXV6tQqWjboQOy03') return
-    const userBank = ref.collection('archive').doc('pokemon')
+    const userBank = ref.collection('archive').doc(doc)
     const bank = await userBank.get()
     // const ldap = 'fleker'
     // const user = await getData(ldap)
@@ -175,7 +233,7 @@ async function fixBanks() {
 }
 
 async function main() {
-  await fixBanks()
+  await fixBanks('pokemon1')
 }
 
 main()
