@@ -626,6 +626,10 @@ export type SouvenirId =
   'rednectar' |
   'yellownectar' |
   'gimmighoulcoin' |
+  'ruinousstakenw' |
+  'ruinousstakene' |
+  'ruinousstakese' |
+  'ruinousstakesw' |
   'bottlecaphp' |
   'bottlecapatk' |
   'bottlecapdef' |
@@ -638,4 +642,5 @@ export type SouvenirContainerId =
   'oddkeystone' |
   'sootsack' |
   'foragebag' |
-  'itemfinder'
+  'itemfinder' |
+  'teraorb'
