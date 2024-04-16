@@ -85,15 +85,15 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
     // but it allow for data consistency
     if (needsUpdate) {
       try {
-        console.info(`Ref ${ref.id} (${ldap}) needs update`)
-        console.log('    - fetch')
+        // console.info(`Ref ${ref.id} (${ldap}) needs update`)
+        // console.log('    - fetch')
         const userDoc = await ref.get<Users.Doc>()
         const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()), items)
-        console.log('    - get hif')
+        // console.log('    - get hif')
         await ref.update<Users.Doc>({
           hiddenItemsFound: recycleRes.hiddenItemsFound
         })
-        console.log('    - complete update')
+        // console.log('    - complete update')
         // await db.runTransaction(async t => {
         //   console.log('    - fetch')
         //   const userDoc = await t.get<Users.Doc>(ref)
@@ -107,7 +107,7 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
       } catch (e) {
         console.error(`Cannot recycle for ${ldap}: ${e}`)
       }
-      console.info(`Ref ${ref.id} (${ldap}) updated`)
+      // console.info(`Ref ${ref.id} (${ldap}) updated`)
       recycles++
     }
   })
@@ -153,7 +153,11 @@ export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
 })
 
 // Run every Wednesday
-export const admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
+const adminHiddenCronRuntime = {
+  timeoutSeconds: 540,
+  memory: '1GB'
+} as RuntimeOptions
+export const admin_hidden_id_cleanup = functions.runWith(adminHiddenCronRuntime).pubsub.schedule('0 0 * * 3').onRun(async() => {
   // This function will read in every hidden ID for every user. It will see if that ID should
   // be archived (mystery != true || active != true) and will remove from the user's main doc
   // to an adventure log
