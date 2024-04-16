@@ -88,7 +88,7 @@ async function syncBadgesToSheet(auth) {
     .map(([key]) => key)
 
   // Function has limited memory, so hold a limited number of users at a time
-  const LIMIT = 300
+  const LIMIT = 450
   let lastDoc
   // eslint-disable-next-line no-constant-condition
   while (true) {
@@ -162,8 +162,6 @@ async function syncBadgesToSheet(auth) {
               ldapList.add(sprite)
             } // else teamsSync === 'NONE' which we don't need logic to handle.
           }
-        } else if (badge.id < 649) {
-          console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
       }
 
@@ -273,7 +271,7 @@ async function syncBadgesToSheet(auth) {
 // Run every day roughly
 const adminSyncCron = {
   timeoutSeconds: 540,
-  memory: '1GB'
+  memory: '2GB'
 } as RuntimeOptions
 export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async () => {
   await authorize(require('../../../sheets-credentials.json'));
