@@ -201,7 +201,7 @@
     <input type="search" [(ngModel)]="omniSearch"
         (input)="omniFilter()" placeholder="Search for anything" />
     <ul>
-      <li *ngFor="let res of omniRes">
+      <li *ngFor="let res of omniRes" routerLink="{{res.url}}" (click)="omniNavigate()">
         <a routerLink="{{res.url}}">
           {{res.label}}
         </a>
