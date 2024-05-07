@@ -635,7 +635,7 @@ export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, c
 
 const userHistory = {
   timeoutSeconds: 540,
-  memory: '1GB'
+  memory: '2GB'
 } as RuntimeOptions
 export const user_history = functions.runWith(userHistory).https.onCall(async (data: F.UserHistory.Req, context): Promise<F.UserHistory.Res> => {
   const userId = context.auth!.uid
@@ -645,7 +645,7 @@ export const user_history = functions.runWith(userHistory).https.onCall(async (d
     const ref = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
-    if (user.lastHistoryRequest && user.lastHistoryRequest > Date.now() - oneWeek) {
+    if (user.lastHistoryRequest && user.lastHistoryRequest > (Date.now() - oneWeek)) {
       throw new functions.https.HttpsError('out-of-range',
         'Please wait longer to request history again. This operation is expensive in the backend.')
     }
@@ -725,7 +725,7 @@ export const user_history = functions.runWith(userHistory).https.onCall(async (d
       return stadiumSnapshot.docs.map(doc => doc.data())
     })()
 
-    return assert<F.UserHistory.Res>({
+    const data = assert<F.UserHistory.Res>({
       lastHistory,
       user,
       historyBattleBox,
@@ -736,6 +736,18 @@ export const user_history = functions.runWith(userHistory).https.onCall(async (d
       historyItemUsage,
       historyDaycare,
     })
+    console.log(`Found ${JSON.stringify(data).length} bytes`)
+
+    // Save a file
+    const bucket = admin.storage().bucket()
+    const filename = `userrequests/${userId}-${Date.now()}-${Math.random()}`
+    await bucket.file(filename).save(JSON.stringify(data), {})
+    // Available for the next 15m
+    const [url] = await bucket.file(filename).getSignedUrl({version: 'v4', action: 'read', expires: Date.now() + 1000 * 60 * 15})
+    return {
+      lastHistory,
+      downloadUrl: url,
+    }
   })
 })
 
