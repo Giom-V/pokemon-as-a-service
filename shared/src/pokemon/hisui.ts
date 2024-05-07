@@ -469,6 +469,7 @@ export const hisuiBuilder = {
     species: 'Wyrdeer', type1: 'Normal', type2: 'Psychic', 
     tiers: ['Traditional', 'Arceus Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
     weight: 95.1, release: 'greatball',
+    needForm: false, syncableForms: ['alpha'],
     eggBase: 'potw-234', eggGroup: [], eggCycles: -1,
     pokedex: `The black orbs shine with an uncanny light when the Pokémon is erecting invisible barriers. The fur shed from its beard retains heat well and is a highly useful material for winter clothing.`,
     hp: 103, attack: 105, defense: 72, spAttack: 105, spDefense: 75, speed: 65,

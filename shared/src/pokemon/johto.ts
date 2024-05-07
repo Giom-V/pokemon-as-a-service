@@ -3031,6 +3031,7 @@ export const johtoBuilder = {
     "speed": 85,
     tiers: ['Traditional', 'Crystal Cup', 'Arceus Cup','Terastallize Cup'],
     shiny: 'WILD', weight: 71.2,
+    needForm: false, syncableForms: ['alpha'],
   }),
   "potw-235": ensurePkmnBuilder({
     "hp": 55,
@@ -3290,6 +3291,7 @@ export const johtoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup'],
     shiny: 'WILD', weight: 46.8,
+    needForm: false, syncableForms: ['alpha'],
   }),
   "potw-243": ensurePkmnBuilder({
     "species": "Raikou", release: 'ultraball',
