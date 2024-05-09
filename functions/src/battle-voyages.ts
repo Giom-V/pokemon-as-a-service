@@ -452,6 +452,7 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
     pushCustomItems(leg, voyageDb, prizes)
   } else {
     // Not implemented
+    console.error(`Player is in unexpected leg ${leg}`)
   }
   return {
     prizes,
