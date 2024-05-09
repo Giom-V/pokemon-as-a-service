@@ -302,7 +302,6 @@ export const sinnohBuilder = {
     species: 'Staraptor', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Terastallize Cup'],
-    needForm: false, syncableForms:['alpha'],
     shiny: 'WILD', weight: 24.9,
     pokedex: `It has a savage nature. It will courageously challenge foes that are much larger.`,
     eggBase: 'potw-396', eggGroup: ['Flying'], eggCycles: 15,
@@ -384,7 +383,6 @@ export const sinnohBuilder = {
     gender: ['male', 'female'],
     type1: 'Bug',
     tiers: ['Tiny Cup', 'Terastallize Cup'], shiny: 'WILD', weight: 2.2,
-    needForm: false, syncableForms:['alpha'],
     pokedex: `It shakes its head back to front, causing its antennae to hit each other and sound like a xylophone.`,
     eggBase: 'potw-401', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 10, levelTo: 'potw-402',
@@ -483,7 +481,6 @@ export const sinnohBuilder = {
     gender: ['male', 'female'],
     type1: 'Electric',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Crown Cup', 'Terastallize Cup'], shiny: 'WILD', weight: 42,
-    needForm: false, syncableForms:['alpha'],
     pokedex: `It has eyes that can see through anything. It spots and captures prey hiding behind objects.`,
     eggBase: 'potw-403', eggGroup: ['Field'], eggCycles: 20,
     hp: 80, attack: 120, defense: 79, spAttack: 95, spDefense: 79, speed: 70,
@@ -3200,6 +3197,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
+      ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
     ],
   }),
   'potw-492-land': ensurePkmnBuilder({
@@ -3220,6 +3218,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
+      ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
     ],
   }),
   'potw-492-sky': ensurePkmnBuilder({
@@ -3240,6 +3239,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Dazzling Gleam', 'Aromatherapy'],
+      ['Grass Knot', 'Hidden Power_Rock', 'Sweet Kiss'],
     ],
   }),
   'potw-493': ensurePkmnBuilder({
