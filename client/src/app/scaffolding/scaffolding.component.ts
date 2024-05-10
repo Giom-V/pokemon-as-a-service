@@ -378,12 +378,6 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
 
   omniFilter() {
     // Here's our initial collection of search results
-    // Notes to change in the future:
-    //  Add sprite/icon
-    //  Improve dynamism. Put all bazaar labels into Bazaar keywords
-    //  Add a subtitle for things like Pokemon IDs
-    //  Use keyboard to navigate results
-    //  Add a keyboard option to navigation to quick-jump to pages
     window.requestAnimationFrame(() => {
       this.omniRes = this.keyboard.runSearch(this.omniSearch)
     })
