@@ -143,10 +143,26 @@ echo "
   try {
     const x: string[] = [
       // 'potw-990',
-      'potw-214-alpha',
-      'potw-214-alpha-shiny',
-      'potw-968-titan',
-      'potw-984',
+      // 'potw-214-alpha',
+      // 'potw-214-alpha-shiny',
+      // 'potw-968-titan',
+      // 'potw-984',
+      // 'potw-212-alpha-shiny',
+      // 'potw-128-blaze_breed',
+      // 'potw-948',
+      // 'potw-949',
+      // 'potw-1006',
+      'potw-1009',
+      'potw-985',
+      'potw-986',
+      'potw-987',
+      'potw-988',
+      'potw-989',
+      'potw-991',
+      'potw-992',
+      'potw-993',
+      'potw-994',
+      'potw-995',
     ]
 
     for (const y of x) {
