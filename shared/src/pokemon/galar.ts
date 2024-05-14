@@ -1278,7 +1278,7 @@ export const galarBuilder = {
       ['Wing Attack', 'Dragon Dance'],
       ['Sucker Punch', 'Growth'],
       ['Outrage', 'U-turn', 'Leech Seed'],
-      ['Recycle'],
+      ['Dual Wingbeat', 'Twister', 'Recycle'],
     ],
     gmax: {
       gmaxMove: 'G-Max Tartness',
@@ -1306,7 +1306,7 @@ export const galarBuilder = {
       ['Headbutt', 'Curse'],
       ['Draco Meteor', 'High Horsepower', 'Growth'],
       ['Seed Bomb', 'Iron Head', 'Grassy Terrain'],
-      ['Recycle'],
+      ['Earthquake', 'Recycle'],
     ],
     gmax: {
       gmaxMove: 'G-Max Sweetness',
@@ -2112,10 +2112,12 @@ export const galarBuilder = {
       'Water Pulse', 'Giga Impact', 'Chilling Water', 'Ice Spinner', 'Feather Dance', 
       'Rain Dance', 
     ],
+    /* Ice Face */
     novelMoves: [[],
       ['Surf', 'Amnesia'],
       ['Avalanche', 'Body Slam', 'Aurora Veil'],
       ['Iron Head', 'Feather Dance'],
+      ['Blizzard', 'Zen Headbutt', 'Rest'],
     ],
   }),
   'potw-875-noice_face': ensurePkmnBuilder({
@@ -2138,6 +2140,7 @@ export const galarBuilder = {
       ['Surf', 'Amnesia'],
       ['Avalanche', 'Body Slam', 'Hail'],
       ['Iron Head', 'Belly Drum'],
+      ['Blizzard', 'Zen Headbutt', 'Snowscape'],
     ],
   }),
   'potw-876': ensurePkmnBuilder({
@@ -2280,6 +2283,7 @@ export const galarBuilder = {
       ['High Horsepower', 'Iron Defense'],
       ['Smack Down', 'Screech'],
       ['Zen Headbutt', 'Iron Head', 'Stealth Rock'],
+      ['Brutal Swing', 'Growl'],
     ],
   }),
   'potw-879': ensurePkmnBuilder({
@@ -2304,6 +2308,7 @@ export const galarBuilder = {
       ['High Horsepower', 'Iron Defense'],
       ['Heat Crash', 'Screech'],
       ['Outrage', 'Iron Head', 'Stealth Rock'],
+      ['Earthquake', 'Brutal Swing', 'Whirlwind'],
     ],
     gmax: {
       gmaxMove: 'G-Max Steelsurge',

@@ -23,6 +23,7 @@ export const hisuiBuilder = {
       ['Crunch', 'Howl'],
       ['Return', 'Stealth Rock'],
       ['Outrage', 'Will-O-Wisp'],
+      ['Snarl', 'Morning Sun'],
     ],
   }),
   'potw-059-hisuian': ensurePkmnBuilder({
@@ -48,6 +49,7 @@ export const hisuiBuilder = {
       ['Reversal', 'Howl'],
       ['Extreme Speed', 'Stealth Rock'],
       ['Outrage', 'Will-O-Wisp'],
+      ['Snarl', 'Heat Wave', 'Morning Sun'],
     ],
   }),
   'potw-100-hisuian': ensurePkmnBuilder({
@@ -220,6 +222,7 @@ export const hisuiBuilder = {
       ['Drain Punch', 'Aerial Ace', 'Victory Dance'],
       ['Axe Kick', 'Poison Jab', 'Sleep Powder'],
       ['Vacuum Wave', 'Acrobatics', 'Sunny Day'],
+      ['Petal Blizzard', 'Metronome', 'Aromatherapy'],
     ],
   }),
   'potw-550-white_stripe': ensurePkmnBuilder({

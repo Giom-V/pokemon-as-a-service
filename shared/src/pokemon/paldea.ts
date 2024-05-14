@@ -18,7 +18,7 @@ export const paldeaBuilder = {
   }),
   'potw-128-blaze_breed': ensurePkmnBuilder({
     species: 'Tauros', type1: 'Fighting', type2: 'Fire',
-    tiers: ['Traditional', 'Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 85, eggBase: 'potw-128-blaze_breed', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `When heated by fire energy, its horns can get hotter than 1,800 degrees Fahrenheit. Those gored by them will suffer both wounds and burns.`,
     hp: 75, attack: 110, defense: 105, spAttack: 30, spDefense: 70, speed: 100,
@@ -30,7 +30,7 @@ export const paldeaBuilder = {
   }),
   'potw-128-aqua_breed': ensurePkmnBuilder({
     species: 'Tauros', type1: 'Fighting', type2: 'Water',
-    tiers: ['Traditional', 'Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 110, eggBase: 'potw-128-aqua_breed', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `This Pokémon blasts water from holes on the tips of its horns—the high-pressure jets pierce right through Tauros’s enemies.`,
     hp: 75, attack: 110, defense: 105, spAttack: 30, spDefense: 70, speed: 100,
@@ -42,7 +42,7 @@ export const paldeaBuilder = {
   }),
   'potw-194-paldean': ensurePkmnBuilder({
     species: 'Wooper', type1: 'Poison', type2: 'Ground', 
-    tiers: ['Tiny Cup', 'Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Tiny Cup', 'Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 11,
     eggBase: 'potw-194-paldean', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-980',
@@ -701,7 +701,7 @@ export const paldeaBuilder = {
   }),
   'potw-938': ensurePkmnBuilder({
     species: 'Tadbulb', type1: 'Electric', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 0.4,
     eggBase: 'potw-938', eggGroup: ['Water 1'], eggCycles: 10,
     evolveTo: ['potw-939'],
@@ -721,7 +721,7 @@ export const paldeaBuilder = {
   }),
   'potw-939': ensurePkmnBuilder({
     species: 'Bellibolt', type1: 'Electric', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 113,
     eggBase: 'potw-938', eggGroup: ['Water 1'], eggCycles: 10,
     pokedex: `When this Pokémon expands and contracts its wobbly body, the belly-button dynamo in its stomach produces a huge amount of electricity.`,
@@ -740,7 +740,7 @@ export const paldeaBuilder = {
   }),
   'potw-940': ensurePkmnBuilder({
     species: 'Wattrel', type1: 'Electric', type2: 'Flying', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 3.6,
     eggBase: 'potw-940', eggGroup: ['Water 1'], eggCycles: 10,
     levelAt: 25, levelTo: 'potw-941',
@@ -753,11 +753,14 @@ export const paldeaBuilder = {
       'Protect', 'Thunder Wave', 'Agility', 'Feather Dance', 'Quick Attack', 
       'Tailwind', 'Endeavor', 'Substitute', 'Endure', 'Electric Terrain', 
       'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Uproar', 'Growl'],
+    ],
   }),
   'potw-941': ensurePkmnBuilder({
     species: 'Kilowattrel', type1: 'Electric', type2: 'Flying', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 38.6,
     eggBase: 'potw-940', eggGroup: ['Water 1'], eggCycles: 10,
     pokedex: `Kilowattrel inflates its throat sac to amplify its electricity. By riding the wind, this Pokémon can fly over 430 miles in a day.`,
@@ -769,11 +772,14 @@ export const paldeaBuilder = {
       'Volt Switch', 'Weather Ball', 'Protect', 'Thunder Wave', 'Agility', 
       'Feather Dance', 'Quick Attack', 'Tailwind', 'Endeavor', 'Substitute', 
       'Endure', 'Electric Terrain', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Uproar', 'Agility'],
+    ],
   }),
   'potw-942': ensurePkmnBuilder({
     species: 'Maschiff', type1: 'Dark', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 16,
     eggBase: 'potw-942', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-943',
@@ -785,11 +791,14 @@ export const paldeaBuilder = {
       'Trailblaze', 'Dark Pulse', 'Protect', 'Swagger', 'Sunny Day', 
       'Rain Dance', 'Charm', 'Endeavor', 'Substitute', 'Hone Claws', 
       'Endure', 'Taunt', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Lick', 'Roar'],
+    ],
   }),
   'potw-943': ensurePkmnBuilder({
     species: 'Mabosstiff', type1: 'Dark', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 61,
     eggBase: 'potw-942', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `This Pokémon can store energy in its large dewlap. Mabosstiff unleashes this energy all at once to blow away enemies.`,
@@ -801,7 +810,10 @@ export const paldeaBuilder = {
       'Protect', 'Swagger', 'Sunny Day', 'Rain Dance', 'Charm', 
       'Endeavor', 'Substitute', 'Hone Claws', 'Endure', 'Taunt', 
       'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Jaw Lock', 'Reversal', 'Swagger'],
+    ],
   }),
   'potw-944': ensurePkmnBuilder({
     species: 'Shroodle', type1: 'Poison', type2: 'Normal', 
@@ -844,7 +856,7 @@ export const paldeaBuilder = {
   }),
   'potw-946': ensurePkmnBuilder({
     species: 'Bramblin', type1: 'Grass', type2: 'Ghost', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 0.6,
     eggBase: 'potw-946', eggGroup: ['Grass'], eggCycles: 10,
     levelTo: ['potw-947'], levelAt: 1, // Special condition
@@ -863,7 +875,7 @@ export const paldeaBuilder = {
   }),
   'potw-947': ensurePkmnBuilder({
     species: 'Brambleghast', type1: 'Grass', type2: 'Ghost', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 6,
     eggBase: 'potw-946', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `It will open the branches of its head to envelop its prey. Once it absorbs all the life energy it needs, it expels the prey and discards it.`,
@@ -881,7 +893,7 @@ export const paldeaBuilder = {
   }),
   'potw-948': ensurePkmnBuilder({
     species: 'Toedscool', type1: 'Ground', type2: 'Grass', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 33,
     eggBase: 'potw-948', eggGroup: ['Grass'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-949',
@@ -894,12 +906,14 @@ export const paldeaBuilder = {
       'Poison Powder', 'Confuse Ray', 'Screech', 'Rain Dance', 'Reflect', 
       'Light Screen', 'Tickle', 'Acupressure', 'Trick Room', 'Knock Off', 
       'Substitute', 'Leech Seed', 'Endure', 'Grassy Terrain', 'Taunt', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Hex', 'Stun Spore'],
+    ],
   }),
   'potw-949': ensurePkmnBuilder({
     species: 'Toedscruel', type1: 'Ground', type2: 'Grass', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 58,
     eggBase: 'potw-948', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `These Pokémon gather into groups and form colonies deep within forests. They absolutely hate it when strangers approach.`,
@@ -912,7 +926,10 @@ export const paldeaBuilder = {
       'Rain Dance', 'Reflect', 'Light Screen', 'Tickle', 'Acupressure', 
       'Trick Room', 'Knock Off', 'Substitute', 'Leech Seed', 'Endure', 
       'Grassy Terrain', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hex', 'Spore'],
+    ],
   }),
   'potw-950': ensurePkmnBuilder({
     species: 'Klawf', type1: 'Rock', 
@@ -935,7 +952,7 @@ export const paldeaBuilder = {
   }),
   'potw-951': ensurePkmnBuilder({
     species: 'Capsakid', type1: 'Grass', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 3,
     eggBase: 'potw-951', eggGroup: ['Grass'], eggCycles: 10,
     evolveTo: ['potw-952'],
@@ -946,12 +963,14 @@ export const paldeaBuilder = {
       'Solar Beam', 'Rollout', 'Facade', 'Leaf Storm', 'Leafage', 
       'Trailblaze', 'Protect', 'Sunny Day', 'Sandstorm', 'Ingrain', 
       'Endeavor', 'Substitute', 'Leech Seed', 'Endure', 'Grassy Terrain', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Headbutt', 'Growth'],
+    ],
   }),
   'potw-952': ensurePkmnBuilder({
     species: 'Scovillain', type1: 'Grass', type2: 'Fire', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 15,
     eggBase: 'potw-951', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `The red head converts spicy chemicals into fire energy and blasts the surrounding area with a super spicy stream of flame.`,
@@ -970,7 +989,7 @@ export const paldeaBuilder = {
   }),
   'potw-953': ensurePkmnBuilder({
     species: 'Rellor', type1: 'Bug', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 1,
     eggBase: 'potw-953', eggGroup: ['Bug'], eggCycles: 10,
     levelTo: ['potw-954'], levelAt: 1, // Special condition
@@ -981,11 +1000,14 @@ export const paldeaBuilder = {
       'Dig', 'Mud-Slap', 'Rollout', 'Rock Tomb', 'Facade', 
       'Mud Shot', 'Pounce', 'Weather Ball', 'Protect', 'Defense Curl', 
       'Iron Defense', 'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rollout', 'Defense Curl'],
+    ],
   }),
   'potw-954': ensurePkmnBuilder({
     species: 'Rabsca', type1: 'Bug', type2: 'Psychic', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 3.5,
     eggBase: 'potw-953', eggGroup: ['Bug'], eggCycles: 10,
     pokedex: `The body that supports the ball barely moves. Therefore, it is thought that the true body of this Pokémon is actually inside the ball.`,
@@ -1001,12 +1023,13 @@ export const paldeaBuilder = {
       'Imprison', 'Psychic Terrain', 'Speed Swap', 
     ],
     novelMoves: [[],
+      ['Rollout', 'Speed Swap'],
       // ['Revival Blessing'],
     ],
   }),
   'potw-955': ensurePkmnBuilder({
     species: 'Flittle', type1: 'Psychic', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 1.5,
     eggBase: 'potw-955', eggGroup: ['Flying'], eggCycles: 10,
     levelAt: 35, levelTo: 'potw-956',
@@ -1019,11 +1042,14 @@ export const paldeaBuilder = {
       'Sunny Day', 'Rain Dance', 'Sandstorm', 'Reflect', 'Light Screen', 
       'Quick Attack', 'Trick Room', 'Substitute', 'Endure', 'Psychic Terrain', 
       'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Peck', 'Baby-Doll Eyes'],
+    ],
   }),
   'potw-956': ensurePkmnBuilder({
     species: 'Espathra', type1: 'Psychic', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 90,
     eggBase: 'potw-955', eggGroup: ['Flying'], eggCycles: 10,
     pokedex: `It immobilizes opponents by bathing them in psychic power from its large eyes. Despite its appearance, it has a vicious temperament.`,
@@ -1036,12 +1062,14 @@ export const paldeaBuilder = {
       'Confuse Ray', 'Calm Mind', 'Agility', 'Feather Dance', 'Sunny Day', 
       'Rain Dance', 'Sandstorm', 'Reflect', 'Light Screen', 'Quick Attack', 
       'Trick Room', 'Substitute', 'Endure', 'Psychic Terrain', 'Roost', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Pluck', 'Baby-Doll Eyes'],
+    ],
   }),
   'potw-957': ensurePkmnBuilder({
     species: 'Tinkatink', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 8.9,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     levelAt: 24, levelTo: 'potw-958',
@@ -1054,11 +1082,14 @@ export const paldeaBuilder = {
       'Flatter', 'Thunder Wave', 'Metronome', 'Swords Dance', 'Metal Sound', 
       'Reflect', 'Light Screen', 'Endeavor', 'Fake Out', 'Knock Off', 
       'Substitute', 'Endure', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rock Smash', 'Baby-Doll Eyes'],
+    ],
   }),
   'potw-958': ensurePkmnBuilder({
     species: 'Tinkatuff', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 59.1,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     levelAt: 38, levelTo: 'potw-959',
@@ -1071,11 +1102,14 @@ export const paldeaBuilder = {
       'Flatter', 'Thunder Wave', 'Metronome', 'Swords Dance', 'Metal Sound', 
       'Reflect', 'Light Screen', 'Endeavor', 'Fake Out', 'Knock Off', 
       'Substitute', 'Endure', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Slam', 'Sweet Kiss'],
+    ],
   }),
   'potw-959': ensurePkmnBuilder({
     species: 'Tinkaton', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 112.8,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     pokedex: `This intelligent Pokémon has a very daring disposition. It knocks rocks into the sky with its hammer, aiming for flying Corviknight.`,
@@ -1087,11 +1121,14 @@ export const paldeaBuilder = {
       'Protect', 'Flatter', 'Thunder Wave', 'Metronome', 'Swords Dance', 
       'Metal Sound', 'Reflect', 'Light Screen', 'Endeavor', 'Fake Out', 
       'Knock Off', 'Substitute', 'Endure', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Skitter Smack', 'Fake Out'],
+    ],
   }),
   'potw-960': ensurePkmnBuilder({
     species: 'Wiglett', type1: 'Water', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 1.8,
     eggBase: 'potw-960', eggGroup: ['Water 3'], eggCycles: 10,
     levelAt: 26, levelTo: 'potw-961',
@@ -1103,11 +1140,14 @@ export const paldeaBuilder = {
       'Bulldoze', 'Liquidation', 'Mud Shot', 'Chilling Water', 'Surf', 
       'Whirlpool', 'Protect', 'Agility', 'Rain Dance', 'Sandstorm', 
       'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dig', 'Sand Attack'],
+    ],
   }),
   'potw-961': ensurePkmnBuilder({
     species: 'Wugtrio', type1: 'Water', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 5.4,
     eggBase: 'potw-960', eggGroup: ['Water 3'], eggCycles: 10,
     pokedex: `It has a vicious temperament, contrary to what its appearance may suggest. It wraps its long bodies around prey, then drags the prey into its den.`,
@@ -1118,11 +1158,14 @@ export const paldeaBuilder = {
       'Water Pulse', 'Bulldoze', 'Giga Impact', 'Liquidation', 'Mud Shot', 
       'Chilling Water', 'Surf', 'Whirlpool', 'Protect', 'Agility', 
       'Rain Dance', 'Sandstorm', 'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Sucker Punch', 'Sand Attack'],
+    ],
   }),
   'potw-962': ensurePkmnBuilder({
     species: 'Bombirdier', type1: 'Flying', type2: 'Dark', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 42.9, syncableForms: ['titan'], needForm: false,
     eggBase: 'potw-962', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It gathers things up in an apron made from shed feathers added to the Pokémon's chest feathers, then drops those things from high places for fun.`,
@@ -1187,7 +1230,7 @@ export const paldeaBuilder = {
   }),
   'potw-965': ensurePkmnBuilder({
     species: 'Varoom', type1: 'Steel', type2: 'Poison', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 35,
     eggBase: 'potw-965', eggGroup: ['Mineral'], eggCycles: 10,
     levelAt: 40, levelTo: 'potw-966',
@@ -1206,7 +1249,7 @@ export const paldeaBuilder = {
   }),
   'potw-966': ensurePkmnBuilder({
     species: 'Revavroom', type1: 'Steel', type2: 'Poison', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 120,
     eggBase: 'potw-965', eggGroup: ['Mineral'], eggCycles: 10,
     pokedex: `It creates a gas out of poison and minerals from rocks. It then detonates the gas in its cylinders&#8212; now numbering eight&#8212;to generate energy.`,
@@ -1225,7 +1268,7 @@ export const paldeaBuilder = {
   }),
   'potw-967': ensurePkmnBuilder({
     species: 'Cyclizar', type1: 'Dragon', type2: 'Normal', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 63,
     eggBase: 'potw-967', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Apparently Cyclizar has been allowing people to ride on its back since ancient times. Depictions of this have been found in 10,000-year-old murals.`,
@@ -1245,7 +1288,7 @@ export const paldeaBuilder = {
   }),
   'potw-968': ensurePkmnBuilder({
     species: 'Orthworm', type1: 'Steel', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 310, needForm: false, syncableForms: ['titan'],
     eggBase: 'potw-968', eggGroup: ['Field'], eggCycles: 35,
     pokedex: `When attacked, this Pokémon will wield the tendrils on its body like fists and pelt the opponent with a storm of punches.`,
@@ -1304,7 +1347,7 @@ export const paldeaBuilder = {
   }),
   'potw-971': ensurePkmnBuilder({
     species: 'Greavard', type1: 'Ghost', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 35,
     eggBase: 'potw-971', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-972', // TODO: Only at night
@@ -1316,11 +1359,14 @@ export const paldeaBuilder = {
       'Bulldoze', 'Play Rough', 'Phantom Force', 'Mud Shot', 'Protect', 
       'Confuse Ray', 'Sunny Day', 'Rain Dance', 'Sandstorm', 'Charm', 
       'Endeavor', 'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dig', 'Roar'],
+    ],
   }),
   'potw-972': ensurePkmnBuilder({
     species: 'Houndstone', type1: 'Ghost', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 15,
     eggBase: 'potw-971', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `Houndstone spends most of its time sleeping in graveyards. Among all the dog Pokémon, this one is most loyal to its master.`,
@@ -1332,11 +1378,14 @@ export const paldeaBuilder = {
       'Body Press', 'Mud Shot', 'Protect', 'Will-O-Wisp', 'Confuse Ray', 
       'Sunny Day', 'Rain Dance', 'Sandstorm', 'Charm', 'Endeavor', 
       'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Play Rough', 'Charm'],
+    ],
   }),
   'potw-973': ensurePkmnBuilder({
     species: 'Flamigo', type1: 'Flying', type2: 'Fighting', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 37,
     eggBase: 'potw-973', eggGroup: ['Flying'], eggCycles: 10,
     pokedex: `This Pokémon apparently ties the base of its neck into a knot so that energy stored in its belly does not escape from its beak.`,
@@ -1348,8 +1397,10 @@ export const paldeaBuilder = {
       'Chilling Water', 'Protect', 'Bulk Up', 'Swords Dance', 'Agility', 
       'Feather Dance', 'Tailwind', 'Endeavor', 'Substitute', 'Wide Guard', 
       'Quick Guard', 'Endure', 'Taunt', 'Roost', 'Double Team', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Payback', 'Copycat'],
+    ],
   }),
   'potw-974': ensurePkmnBuilder({
     species: 'Cetoddle', type1: 'Ice', 
@@ -1386,7 +1437,7 @@ export const paldeaBuilder = {
   }),
   'potw-976': ensurePkmnBuilder({
     species: 'Veluza', type1: 'Water', type2: 'Psychic', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 90,
     eggBase: 'potw-976', eggGroup: ['Water 2'], eggCycles: 10,
     pokedex: `When Veluza discards unnecessary flesh, its mind becomes honed and its psychic power increases. The spare flesh has a mild but delicious flavor.`,
@@ -1459,7 +1510,7 @@ export const paldeaBuilder = {
   }),
   'potw-980': ensurePkmnBuilder({
     species: 'Clodsire', type1: 'Poison', type2: 'Ground', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 223,
     eggBase: 'potw-194-paldean', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     pokedex: `When attacked, this Pokémon will retaliate by sticking thick spines out from its body. It's a risky move that puts everything on the line.`,
@@ -1552,7 +1603,7 @@ export const paldeaBuilder = {
   }),
   'potw-984': ensurePkmnBuilder({
     species: 'Great Tusk', type1: 'Ground', type2: 'Fighting', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 320,
     eggGroup: [], eggCycles: 25,
     pokedex: `Sightings of this Pokémon have occurred in recent years. The name Great Tusk was taken from a creature listed in a certain book.`,
@@ -1657,7 +1708,7 @@ export const paldeaBuilder = {
   }),
   'potw-990': ensurePkmnBuilder({
     species: 'Iron Treads', type1: 'Ground', type2: 'Steel', 
-    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'FALSE',
+    tiers: ['Terastallize Cup' /*, 'SV DLC Cup' */], shiny: 'SYNCABLE',
     weight: 240,
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon closely resembles a scientific weapon that a paranormal magazine claimed was sent to this planet by aliens.`,
