@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const galarBuilder = {
   'potw-052-galarian': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Steel',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 4.2,
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 28, levelTo: 'potw-863',
@@ -31,7 +31,7 @@ export const galarBuilder = {
   }),
   'potw-077-galarian': ensurePkmnBuilder({
     species: 'Ponyta', type1: 'Psychic',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 30,
     eggBase: 'potw-077-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 40, levelTo: 'potw-078-galarian',
@@ -55,7 +55,7 @@ export const galarBuilder = {
   }),
   'potw-078-galarian': ensurePkmnBuilder({
     species: 'Rapidash', type1: 'Psychic', type2: 'Fairy',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 95,
     eggBase: 'potw-077-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Little can stand up to its psycho cut. Unleashed from this Pokémon's horn, the move will punch a hole right through a thick metal sheet.`,
@@ -79,7 +79,7 @@ export const galarBuilder = {
   }),
   'potw-079-galarian': ensurePkmnBuilder({
     species: 'Slowpoke', type1: 'Psychic',
-    tiers: ['Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE',
+    tiers: ['Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
     weight: 36,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     evolveTo: ['potw-080-galarian', 'potw-199-galarian'],
@@ -108,7 +108,7 @@ export const galarBuilder = {
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Slowbro', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'greatball',
+    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball',
     weight: 70.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
@@ -137,7 +137,7 @@ export const galarBuilder = {
   }),
   'potw-083-galarian': ensurePkmnBuilder({
     species: "Farfetch'd", type1: 'Fighting',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 42,
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     evolveTo: ['potw-865'],
@@ -162,7 +162,7 @@ export const galarBuilder = {
   }),
   'potw-110-galarian': ensurePkmnBuilder({
     species: 'Weezing', type1: 'Poison', type2: 'Fairy',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
     weight: 16,
     eggBase: 'potw-109', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `This Pokémon consumes particles that contaminate the air. Instead of leaving droppings, it expels clean air.`,
@@ -187,7 +187,7 @@ export const galarBuilder = {
   }),
   'potw-122-galarian': ensurePkmnBuilder({
     species: 'Mr. Mime', type1: 'Ice', type2: 'Psychic',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 54.5,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     levelAt: 42, levelTo: 'potw-866',
@@ -287,7 +287,7 @@ export const galarBuilder = {
   }),
   'potw-199-galarian': ensurePkmnBuilder({
     species: 'Slowking', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'greatball',
+    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball',
     weight: 79.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A combination of toxins and the shock of evolving has increased Shellder’s intelligence to the point that Shellder now controls Slowking.`,
@@ -315,7 +315,7 @@ export const galarBuilder = {
   }),
   'potw-222-galarian': ensurePkmnBuilder({
     species: 'Corsola', type1: 'Ghost',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 0.5,
     eggBase: 'potw-222-galarian', eggGroup: ['Water 1', 'Water 3'], eggCycles: 20,
     levelTo: 'potw-864', levelAt: 38,
@@ -344,7 +344,7 @@ export const galarBuilder = {
   }),
   'potw-263-galarian': ensurePkmnBuilder({
     species: 'Zigzagoon', type1: 'Dark', type2: 'Normal',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 17.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-264-galarian',
@@ -371,7 +371,7 @@ export const galarBuilder = {
   }),
   'potw-264-galarian': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Dark', type2: 'Normal',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 32.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-862',
@@ -399,7 +399,7 @@ export const galarBuilder = {
   }),
   'potw-554-galarian': ensurePkmnBuilder({
     species: 'Darumaka', type1: 'Ice',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 40,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-555-galarian'],
@@ -423,7 +423,7 @@ export const galarBuilder = {
   }),
   'potw-555-galarian': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 120,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `On days when blizzards blow through, it comes down to where people live. It stashes food in the snowball on its head, taking it home for later.`,
@@ -448,7 +448,7 @@ export const galarBuilder = {
   }),
   'potw-555-galarian_zen': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Ice', type2: 'Fire',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 120,
     eggBase: 'potw-554-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Anger has reignited its atrophied flame sac. This Pokémon spews fire everywhere as it rampages indiscriminately.`,
@@ -473,7 +473,7 @@ export const galarBuilder = {
   }),
   'potw-562-galarian': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ground', type2: 'Ghost',
-    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 4.2,
     eggBase: 'potw-562-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-867'],
@@ -498,7 +498,7 @@ export const galarBuilder = {
   }),
   'potw-618-galarian': ensurePkmnBuilder({
     species: 'Stunfisk', type1: 'Ground', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 20.5,
     eggBase: 'potw-618-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Living in mud with a high iron content has given it a strong steel body.`,
@@ -1852,7 +1852,7 @@ export const galarBuilder = {
   }),
   'potw-865': ensurePkmnBuilder({
     species: "Sirfetch'd", type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 117, release: 'greatball',
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     pokedex: `Only Farfetch'd that have survived many battles can attain this evolution. When this Pokémon's leek withers, it will retire from combat.`,
