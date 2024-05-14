@@ -2291,7 +2291,7 @@ const ENCOUNTERS_AREAZERO = (user: Users.Doc, now: Date, location: Location, for
   list.push(...addIf(P.Sandy_Shocks, {count: 3, terrain: 'Mountain', item: ['scarletbook']}, p))
   list.push(...addIf(P.Roaring_Moon, {count: 1, terrain: 'Mountain', item: ['scarletbook']}, p))
   const walking = hasPokemonFuzzy(user, Pokemon(I.Walking_Wake))
-  list.push(...addIf(P.Walking_Wake, {count: 1, item: ['scarletbook'], other: [walking]}, p))
+  list.push(...addIf(P.Walking_Wake, {count: 1, item: ['scarletbook'], other: walking}, p))
 
   list.push(...addIf(P.Iron_Treads, {count: 3, terrain: 'Desert', item: ['violetbook']}, p))
   list.push(...addIf(P.Iron_Bundle, {count: 3, terrain: 'Grasslands', item: ['violetbook']}, p))
@@ -2301,7 +2301,7 @@ const ENCOUNTERS_AREAZERO = (user: Users.Doc, now: Date, location: Location, for
   list.push(...addIf(P.Iron_Thorns, {count: 3, terrain: 'Mountain', item: ['violetbook']}, p))
   list.push(...addIf(P.Iron_Valiant, {count: 1, terrain: 'Mountain', item: ['violetbook']}, p))
   const leaves = hasPokemonFuzzy(user, Pokemon(I.Iron_Leaves))
-  list.push(...addIf(P.Iron_Leaves, {count: 1, item: ['violetbook'], other: [leaves]}, p))
+  list.push(...addIf(P.Iron_Leaves, {count: 1, item: ['violetbook'], other: leaves}, p))
 
   return {
     list,
