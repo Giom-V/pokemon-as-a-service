@@ -79,7 +79,7 @@ export const galarBuilder = {
   }),
   'potw-079-galarian': ensurePkmnBuilder({
     species: 'Slowpoke', type1: 'Psychic',
-    tiers: ['Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 36,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     evolveTo: ['potw-080-galarian', 'potw-199-galarian'],
@@ -108,7 +108,7 @@ export const galarBuilder = {
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Slowbro', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
     weight: 70.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
@@ -162,7 +162,7 @@ export const galarBuilder = {
   }),
   'potw-110-galarian': ensurePkmnBuilder({
     species: 'Weezing', type1: 'Poison', type2: 'Fairy',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 16,
     eggBase: 'potw-109', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `This Pokémon consumes particles that contaminate the air. Instead of leaving droppings, it expels clean air.`,
@@ -218,7 +218,7 @@ export const galarBuilder = {
   }),
   'potw-144-galarian': ensurePkmnBuilder({
     species: 'Articuno', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 50.9,
     eggGroup: [], eggCycles: 20,
     pokedex: `Its feather-like blades are composed of psychic energy and can shear through thick iron sheets as if they were paper.`,
@@ -241,7 +241,7 @@ export const galarBuilder = {
   }),
   'potw-145-galarian': ensurePkmnBuilder({
     species: 'Zapdos', type1: 'Fighting', type2: 'Flying',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 58.2,
     eggGroup: [], eggCycles: 20,
     pokedex: `When its feathers rub together, they produce a crackling sound like the zapping of electricity. That’s why this Pokémon is called Zapdos.`,
@@ -264,7 +264,7 @@ export const galarBuilder = {
   }),
   'potw-146-galarian': ensurePkmnBuilder({
     species: 'Moltres', type1: 'Dark', type2: 'Flying',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 66,
     eggGroup: [], eggCycles: 20,
     pokedex: `This Pokémon’s sinister, flame-like aura will consume the spirit of any creature it hits. Victims become burned-out shadows of themselves.`,
@@ -287,7 +287,7 @@ export const galarBuilder = {
   }),
   'potw-199-galarian': ensurePkmnBuilder({
     species: 'Slowking', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
     weight: 79.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A combination of toxins and the shock of evolving has increased Shellder’s intelligence to the point that Shellder now controls Slowking.`,
@@ -522,7 +522,7 @@ export const galarBuilder = {
   }),
   'potw-810': ensurePkmnBuilder({
     species: 'Grookey', type1: 'Grass',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 5,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-811',
@@ -545,7 +545,7 @@ export const galarBuilder = {
   }),
   'potw-811': ensurePkmnBuilder({
     species: 'Thwackey', type1: 'Grass',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 14,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-812',
@@ -569,7 +569,7 @@ export const galarBuilder = {
   }),
   'potw-812': ensurePkmnBuilder({
     species: 'Rillaboom', type1: 'Grass', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 90,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     pokedex: `By drumming, it taps into the power of its special tree stump. The roots of the stump follow its direction in battle.`,
@@ -598,7 +598,7 @@ export const galarBuilder = {
   }),
   'potw-813': ensurePkmnBuilder({
     species: 'Scorbunny', type1: 'Fire',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 4,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-814',
@@ -620,7 +620,7 @@ export const galarBuilder = {
   }),
   'potw-814': ensurePkmnBuilder({
     species: 'Raboot', type1: 'Fire',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 9,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-815',
@@ -643,7 +643,7 @@ export const galarBuilder = {
   }),
   'potw-815': ensurePkmnBuilder({
     species: 'Cinderace', type1: 'Fire', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 33,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     pokedex: `It juggles a pebble with its feet, turning it into a burning soccer ball. Its shots strike opponents hard and leave them scorched.`,
@@ -670,7 +670,7 @@ export const galarBuilder = {
   }),
   'potw-816': ensurePkmnBuilder({
     species: 'Sobble', type1: 'Water',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 4,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-817',
@@ -694,7 +694,7 @@ export const galarBuilder = {
   }),
   'potw-817': ensurePkmnBuilder({
     species: 'Drizzile', type1: 'Water',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 11,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-818',
@@ -718,7 +718,7 @@ export const galarBuilder = {
   }),
   'potw-818': ensurePkmnBuilder({
     species: 'Inteleon', type1: 'Water', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 45.2,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     pokedex: `It has many hidden capabilities, such as fingertips that can shoot water and a membrane on its back that it can use to glide through the air.`,
@@ -1363,7 +1363,7 @@ export const galarBuilder = {
   }),
   'potw-845': ensurePkmnBuilder({
     species: 'Cramorant', type1: 'Flying', type2: 'Water', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     syncableForms: ['gulping', 'gorging'], needForm: false,
     weight: 18,
     eggBase: 'potw-845', eggGroup: ['Water 1', 'Flying'], eggCycles: 20,
@@ -2217,7 +2217,7 @@ export const galarBuilder = {
   }),
   'potw-877': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 3, syncableForms: ['full_belly', 'hangry'], needForm: true,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
@@ -2241,7 +2241,7 @@ export const galarBuilder = {
   }),
   'potw-877-hangry': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 3,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
@@ -2502,7 +2502,7 @@ export const galarBuilder = {
   }),
   'potw-888': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 110, syncableForms: ['hero_of_many_battles', 'crowned_sword'], needForm: 'hero_of_many_battles',
     eggGroup: [], eggCycles: -1,
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
@@ -2524,7 +2524,7 @@ export const galarBuilder = {
   }),
   'potw-888-crowned_sword': ensurePkmnBuilder({
     species: 'Zacian', type1: 'Fairy', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 110,
     eggGroup: [], eggCycles: -1,
     pokedex: `Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.`,
@@ -2545,7 +2545,7 @@ export const galarBuilder = {
   }),
   'potw-889': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 210, syncableForms: ['hero_of_many_battles', 'crowned_shield'], needForm: 'hero_of_many_battles',
     eggGroup: [], eggCycles: -1,
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
@@ -2569,7 +2569,7 @@ export const galarBuilder = {
   }),
   'potw-889-crowned_shield': ensurePkmnBuilder({
     species: 'Zamazenta', type1: 'Fighting', type2: 'Steel',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 210,
     eggGroup: [], eggCycles: -1,
     pokedex: `In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.`,
@@ -2591,7 +2591,7 @@ export const galarBuilder = {
   }),
   'potw-890': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 950, syncableForms: ['eternamax'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.`,
@@ -2634,7 +2634,7 @@ export const galarBuilder = {
   }),
   'potw-891': ensurePkmnBuilder({
     species: 'Kubfu', type1: 'Fighting', 
-    tiers: ['Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 12,
     eggGroup: [], eggCycles: -1,
     evolveTo: ['potw-892'],
@@ -2656,7 +2656,7 @@ export const galarBuilder = {
   }),
   'potw-892': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Dark',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
     syncableForms: ['single_strike', 'rapid_strike'], needForm: true,
     weight: 105,
     eggGroup: [], eggCycles: -1,
@@ -2686,7 +2686,7 @@ export const galarBuilder = {
   }),
   'potw-892-rapid_strike': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Water',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
     weight: 105,
     eggGroup: [], eggCycles: -1,
     pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.`,
@@ -2713,7 +2713,7 @@ export const galarBuilder = {
   }),
   'potw-893': ensurePkmnBuilder({
     species: 'Zarude', type1: 'Dark', type2: 'Grass', 
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 70, syncableForms: ['dada'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `Within dense forests, this Pokémon lives in a pack with others of its kind. It's incredibly aggressive, and the other Pokémon of the forest fear it.`,
@@ -2734,7 +2734,7 @@ export const galarBuilder = {
   }),
   'potw-894': ensurePkmnBuilder({
     species: 'Regieleki', type1: 'Electric', 
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 145,
     eggGroup: [], eggCycles: -1,
     pokedex: `This Pokémon is a cluster of electrical energy. It's said that removing the rings on Regieleki's body will unleash the Pokémon's latent power.`,
@@ -2756,7 +2756,7 @@ export const galarBuilder = {
   }),
   'potw-895': ensurePkmnBuilder({
     species: 'Regidrago', type1: 'Dragon', 
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 200,
     eggGroup: [], eggCycles: -1,
     pokedex: `An academic theory proposes that Regidrago's arms were once the head of an ancient dragon Pokémon. The theory remains unproven.`,
@@ -2777,7 +2777,7 @@ export const galarBuilder = {
   }),
   'potw-896': ensurePkmnBuilder({
     species: 'Glastrier', type1: 'Ice', 
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 800,
     eggGroup: [], eggCycles: -1,
     pokedex: `Glastrier emits intense cold from its hooves. It's also a belligerent Pokémon—anything it wants, it takes by force.`,
@@ -2798,7 +2798,7 @@ export const galarBuilder = {
   }),
   'potw-897': ensurePkmnBuilder({
     species: 'Spectrier', type1: 'Ghost', 
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 44.5,
     eggGroup: [], eggCycles: -1,
     pokedex: `It probes its surroundings with all its senses save one—it doesn't use its sense of sight. Spectrier's kicks are said to separate soul from body.`,
@@ -2819,7 +2819,7 @@ export const galarBuilder = {
   }),
   'potw-898': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Grass',
-    tiers: ['Traditional', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 53.6, syncableForms: ['ice_rider', 'shadow_rider'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
@@ -2845,7 +2845,7 @@ export const galarBuilder = {
   }),
   'potw-898-ice_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ice',
-    tiers: ['Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 53.6,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,
@@ -2858,7 +2858,7 @@ export const galarBuilder = {
   }),
   'potw-898-shadow_rider': ensurePkmnBuilder({
     species: 'Calyrex', type1: 'Psychic', type2: 'Ghost',
-    tiers: ['Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 53.6,
     eggGroup: [], eggCycles: -1,
     pokedex: `Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.`,

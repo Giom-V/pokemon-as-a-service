@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const kalosBuilder = {
   'potw-650': ensurePkmnBuilder({
     species: 'Chespin', type1: 'Grass', 
-    tiers: ['Tiny Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 9,
+    tiers: ['Tiny Cup', 'Treasure Cup'], shiny: 'WILD', weight: 9,
     eggBase: 'potw-650', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-651',
     pokedex: `The quills on its head are usually soft. When it flexes them, the points become so hard and sharp that they can pierce rock.`,
@@ -31,7 +31,7 @@ export const kalosBuilder = {
   }),
   'potw-651': ensurePkmnBuilder({
     species: 'Quilladin', type1: 'Grass', 
-    tiers: [/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 29,
+    tiers: [, 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 29,
     eggBase: 'potw-650', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-652',
     pokedex: `It relies on its sturdy shell to deflect predators' attacks. It counterattacks with its sharp quills.`,
@@ -59,7 +59,7 @@ export const kalosBuilder = {
   }),
   'potw-652': ensurePkmnBuilder({
     species: 'Chesnaught', type1: 'Grass', type2: 'Fighting', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'ultraball', weight: 90,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 90,
     eggBase: 'potw-650', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its Tackle is forceful enough to flip a 50-ton tank. It shields its allies from danger with its own body.`,
     hp: 88, attack: 107, defense: 122, spAttack: 74, spDefense: 75, speed: 64,
@@ -88,7 +88,7 @@ export const kalosBuilder = {
   }),
   'potw-653': ensurePkmnBuilder({
     species: 'Fennekin', type1: 'Fire', 
-    tiers: ['Tiny Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 9.4,
+    tiers: ['Tiny Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 9.4,
     eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-654',
     pokedex: `Eating a twig fills it with energy,  and its roomy ears give vent to air  hotter than 390 degrees Fahrenheit.`,
@@ -113,7 +113,7 @@ export const kalosBuilder = {
   }),
   'potw-654': ensurePkmnBuilder({
     species: 'Braixen', type1: 'Fire', 
-    tiers: [/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'ultraball', weight: 14.5,
+    tiers: [, 'Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 14.5,
     eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-655',
     pokedex: `It has a twig stuck in its tail. With  friction from its tail fur, it sets the  twig on fire and launches into battle.`,
@@ -139,7 +139,7 @@ export const kalosBuilder = {
   }),
   'potw-655': ensurePkmnBuilder({
     species: 'Delphox', type1: 'Fire', type2: 'Psychic', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'ultraball', weight: 39,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 39,
     eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It gazes into the flame at the tip of its branch to achieve a focused state, which allows it to see into the future.`,
     hp: 75, attack: 69, defense: 72, spAttack: 114, spDefense: 100, speed: 104,
@@ -166,7 +166,7 @@ export const kalosBuilder = {
   }),
   'potw-656': ensurePkmnBuilder({
     species: 'Froakie', type1: 'Water', 
-    tiers: ['Tiny Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 7,
+    tiers: ['Tiny Cup', 'Treasure Cup'], shiny: 'WILD', weight: 7,
     eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-657',
     pokedex: `It secretes flexible bubbles from its chest and back. The bubbles reduce the damage it would otherwise take when attacked.`,
@@ -191,7 +191,7 @@ export const kalosBuilder = {
   }),
   'potw-657': ensurePkmnBuilder({
     species: 'Frogadier', type1: 'Water', 
-    tiers: [/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 10.9,
+    tiers: [, 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 10.9,
     eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-658',
     pokedex: `It can throw bubble-covered pebbles with precise control, hitting empty cans up to a hundred feet away.`,
@@ -216,7 +216,7 @@ export const kalosBuilder = {
   }),
   'potw-658': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'ultraball', weight: 40,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 40,
     syncableForms: ['ash'], needForm: false,
     eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `It creates throwing stars out of compressed water. When it spins them and throws them at high speed, these stars can split metal in two.`,
@@ -1538,7 +1538,7 @@ export const kalosBuilder = {
   }),
   'potw-708': ensurePkmnBuilder({
     species: 'Phantump', type1: 'Ghost', type2: 'Grass',
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'pokeball', weight: 7,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'pokeball', weight: 7,
     eggBase: 'potw-708', eggGroup: ['Grass'], eggCycles: 20,
     levelTo: 'potw-709',
     pokedex: `These Pokémon are created when spirits possess rotten tree stumps. They prefer to live in abandoned forests.`,
@@ -1563,7 +1563,7 @@ export const kalosBuilder = {
   }),
   'potw-709': ensurePkmnBuilder({
     species: 'Trevenant', type1: 'Ghost', type2: 'Grass',
-    tiers: ['Traditional', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 71,
+    tiers: ['Traditional', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 71,
     eggBase: 'potw-708', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It can control trees at will. It will trap people who harm the forest, so they can never leave.`,
     hp: 85, attack: 110, defense: 76, spAttack: 65, spDefense: 82, speed: 56,
@@ -1970,7 +1970,7 @@ export const kalosBuilder = {
   }),
   'potw-719': ensurePkmnBuilder({
     species: 'Diancie', type1: 'Rock', type2: 'Fairy',
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 8.8, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 8.8, eggCycles: -1,
     pokedex: `A sudden transformation of Carbink, its pink, glimmering body is said to be the loveliest sight in the whole world.`,
     hp: 50, attack: 100, defense: 150, spAttack: 100, spDefense: 150, speed: 50,
     move: ['Diamond Storm', 'Moonblast'],
@@ -1998,7 +1998,7 @@ export const kalosBuilder = {
   }),
   'potw-720': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9, eggCycles: -1,
     syncableForms: ['confined', 'unbound'], needForm: 'confined',
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 110, defense: 60, spAttack: 150, spDefense: 130, speed: 70,
@@ -2021,7 +2021,7 @@ export const kalosBuilder = {
   }),
   'potw-720-confined': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 9, eggCycles: -1,
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 110, defense: 60, spAttack: 150, spDefense: 130, speed: 70,
     move: ['Hyperspace Hole', 'Shadow Ball'],
@@ -2032,7 +2032,7 @@ export const kalosBuilder = {
   }),
   'potw-720-unbound': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Dark',
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 490, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 490, eggCycles: -1,
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 160, defense: 60, spAttack: 170, spDefense: 130, speed: 80,
     move: ['Hyperspace Hole', 'Hyperspace Fury'],
@@ -2043,7 +2043,7 @@ export const kalosBuilder = {
   }),
   'potw-721': ensurePkmnBuilder({
     species: 'Volcanion', type1: 'Fire', type2: 'Water',
-    tiers: ['Traditional', 'Kalos Cup'/*, 'SV DLC Cup'*/], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 195, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 195, eggCycles: -1,
     pokedex: `It expels its internal steam from the arms on its back. It has enough power to blow away a mountain.`,
     hp: 80, attack: 110, defense: 120, spAttack: 130, spDefense: 90, speed: 70,
     move: ['Overheat', 'Steam Eruption'],

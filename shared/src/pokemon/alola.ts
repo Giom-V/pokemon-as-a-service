@@ -80,7 +80,7 @@ export const alolaBuilder = {
   }),
   'potw-026-alolan': ensurePkmnBuilder({
     species: 'Raichu', type1: 'Electric', type2: 'Psychic',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 21,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 21,
     eggBase: 'potw-172', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `It only evolves to this form in the Alola region. According to researchers, its diet is one of the causes of this change.`,
     hp: 60, attack: 85, defense: 50, spAttack: 95, spDefense: 85, speed: 110,
@@ -108,7 +108,7 @@ export const alolaBuilder = {
   }),
   'potw-027-alolan': ensurePkmnBuilder({
     species: 'Sandshrew', type1: 'Ice', type2: 'Steel',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 40,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 40,
     eggBase: 'potw-027-alolan', eggGroup: ['Field'], eggCycles: 20,
     levelTo: 'potw-028-alolan',
     pokedex: `It lives on snowy mountains. Its steel shell is very hard—so much so, it can’t roll its body up into a ball.`,
@@ -135,7 +135,7 @@ export const alolaBuilder = {
   }),
   'potw-028-alolan': ensurePkmnBuilder({
     species: 'Sandslash', type1: 'Ice', type2: 'Steel',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 55,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 55,
     eggBase: 'potw-027-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Fleeing a volcanic eruption, it settled on a snowy mountain. As it races through the snowfields, it sends up a spray of snow.`,
     hp: 75, attack: 100, defense: 120, spAttack: 25, spDefense: 65, speed: 65,
@@ -162,7 +162,7 @@ export const alolaBuilder = {
   }),
   'potw-037-alolan': ensurePkmnBuilder({
     species: 'Vulpix', type1: 'Ice',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 9.9,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 9.9,
     eggBase: 'potw-037-alolan', eggGroup: ['Field'], eggCycles: 20,
     levelTo: 'potw-038-alolan',
     pokedex: `It exhales air colder than -58 degrees Fahrenheit. Elderly people in Alola call this Pokémon by an older name—Keokeo.`,
@@ -188,7 +188,7 @@ export const alolaBuilder = {
   }),
   'potw-038-alolan': ensurePkmnBuilder({
     species: 'Ninetales', type1: 'Ice', type2: 'Fairy',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 19.9,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 19.9,
     eggBase: 'potw-037-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It creates drops of ice in its coat and showers them over its enemies. Anyone who angers it will be frozen stiff in an instant.`,
     hp: 73, attack: 67, defense: 75, spAttack: 81, spDefense: 100, speed: 109,
@@ -215,7 +215,7 @@ export const alolaBuilder = {
   }),
   'potw-050-alolan': ensurePkmnBuilder({
     species: 'Diglett', type1: 'Ground', type2: 'Steel',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 1,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 1,
     levelAt: 26, levelTo: 'potw-051-alolan',
     eggBase: 'potw-050-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its head sports an altered form of whiskers made of metal. When in communication with its comrades, its whiskers wobble to and fro.`,
@@ -239,7 +239,7 @@ export const alolaBuilder = {
   }),
   'potw-051-alolan': ensurePkmnBuilder({
     species: 'Dugtrio', type1: 'Ground', type2: 'Steel',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 66.6,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 66.6,
     eggBase: 'potw-050-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its head sports an altered form of whiskers made of metal. When in communication with its comrades, its whiskers wobble to and fro.`,
     hp: 35, attack: 100, defense: 60, spAttack: 50, spDefense: 70, speed: 110,
@@ -263,7 +263,7 @@ export const alolaBuilder = {
   }),
   'potw-052-alolan': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Dark',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 4.2,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 4.2,
     eggBase: 'potw-052-alolan', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-053-alolan'],
     pokedex: `This Pokémon was not originally found in Alola. Human actions caused a surge in their numbers, and they went feral. They’re prideful and crafty.`,
@@ -290,7 +290,7 @@ export const alolaBuilder = {
   }),
   'potw-053-alolan': ensurePkmnBuilder({
     species: 'Persian', type1: 'Dark',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 33,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 33,
     eggBase: 'potw-052-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its round face and smooth coat—softer than the most high-class velvet—have made this a very popular Pokémon in Alola.`,
     hp: 65, attack: 60, defense: 60, spAttack: 75, spDefense: 65, speed: 115,
@@ -317,7 +317,7 @@ export const alolaBuilder = {
   }),
   'potw-074-alolan': ensurePkmnBuilder({
     species: 'Geodude', type1: 'Rock', type2: 'Electric',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 20.3,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 20.3,
     eggBase: 'potw-074-alolan', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 25, levelTo: 'potw-075-alolan',
     pokedex: `Its body is a magnetic stone. Iron sand attaches firmly to the portions of its body that are particularly magnetic.`,
@@ -344,7 +344,7 @@ export const alolaBuilder = {
   }),
   'potw-075-alolan': ensurePkmnBuilder({
     species: 'Graveler', type1: 'Rock', type2: 'Electric',
-    tiers: ['Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 110,
+    tiers: ['Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 110,
     eggBase: 'potw-074-alolan', eggGroup: ['Mineral'], eggCycles: 15,
     evolveTo: ['potw-076-alolan'],
     pokedex: `Its preferred food is dravite. After it has eaten this mineral, crystals form inside the Pokémon, rising to the surface of part of its body.`,
@@ -373,7 +373,7 @@ export const alolaBuilder = {
   }),
   'potw-076-alolan': ensurePkmnBuilder({
     species: 'Golem', type1: 'Rock', type2: 'Electric',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 316,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 316,
     eggBase: 'potw-074-alolan', eggGroup: ['Mineral'], eggCycles: 15,
     pokedex: `It fires rocks charged with electricity. Even if the rock isn’t fired that accurately, just grazing an opponent will cause numbness and fainting.`,
     hp: 80, attack: 120, defense: 130, spAttack: 55, spDefense: 65, speed: 45,
@@ -400,7 +400,7 @@ export const alolaBuilder = {
   }),
   'potw-088-alolan': ensurePkmnBuilder({
     species: 'Grimer', type1: 'Poison', type2: 'Dark',
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 42,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 42,
     eggBase: 'potw-088-alolan', eggGroup: ['Amorphous'], eggCycles: 20,
     levelAt: 38, levelTo: 'potw-089-alolan',
     pokedex: `A Grimer, which had been brought in to solve a problem with garbage, developed over time into this form.`,
@@ -426,7 +426,7 @@ export const alolaBuilder = {
   }),
   'potw-089-alolan': ensurePkmnBuilder({
     species: 'Muk', type1: 'Poison', type2: 'Dark',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 52,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 52,
     eggBase: 'potw-088-alolan', eggGroup: ['Amorphous'], eggCycles: 20,
     pokedex: `The garbage it eats causes continuous chemical changes in its body, which produce its exceedingly vivid coloration.`,
     hp: 105, attack: 105, defense: 75, spAttack: 65, spDefense: 100, speed: 50,
@@ -532,7 +532,7 @@ export const alolaBuilder = {
   }),
   'potw-722': ensurePkmnBuilder({
     species: 'Rowlet', type1: 'Grass', type2: 'Flying', 
-    tiers: ['Tiny Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 1.5,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 1.5,
     eggBase: 'potw-722', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 17, levelTo: 'potw-723',
     pokedex: `This wary Pokémon uses photosynthesis to store up energy during the day, while becoming active at night.`,
@@ -556,7 +556,7 @@ export const alolaBuilder = {
   }),
   'potw-723': ensurePkmnBuilder({
     species: 'Dartrix', type1: 'Grass', type2: 'Flying', 
-    tiers: ['Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 16,
+    tiers: ['Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 16,
     eggBase: 'potw-722', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 34, levelTo: 'potw-724',
     pokedex: `A bit of a dandy, it spends its free time preening its wings. Its preoccupation with any dirt on its plumage can leave it unable to battle.`,
@@ -580,7 +580,7 @@ export const alolaBuilder = {
   }),
   'potw-724': ensurePkmnBuilder({
     species: 'Decidueye', type1: 'Grass', type2: 'Ghost', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 36.6,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 36.6,
     syncableForms: ['hisuian'], needForm: false,
     eggBase: 'potw-722', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `It fires arrow quills from its wings with such precision, they can pierce a pebble at distances over a hundred yards.`,
@@ -868,7 +868,7 @@ export const alolaBuilder = {
   }),
   'potw-736': ensurePkmnBuilder({
     species: 'Grubbin', type1: 'Bug', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 4.4,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', weight: 4.4,
     eggBase: 'potw-736', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-737',
     pokedex: `Its strong jaw enables it to scrape trees and slurp out the sap. It normally lives underground.`,
@@ -891,7 +891,7 @@ export const alolaBuilder = {
   }),
   'potw-737': ensurePkmnBuilder({
     species: 'Charjabug', type1: 'Bug', type2: 'Electric', 
-    tiers: ['Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 10.5,
+    tiers: ['Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 10.5,
     eggBase: 'potw-736', eggGroup: ['Bug'], eggCycles: 15,
     levelAt: 0, levelTo: 'potw-738',
     pokedex: `Its body is capable of storing electricity. On camping trips, people are grateful to have one around.`,
@@ -914,7 +914,7 @@ export const alolaBuilder = {
   }),
   'potw-738': ensurePkmnBuilder({
     species: 'Vikavolt', type1: 'Bug', type2: 'Electric', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 45,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 45,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-736', eggGroup: ['Bug'], eggCycles: 15,
     pokedex: `It zips around, on sharp lookout for an opening. It concentrates electrical energy within its large jaws and uses it to zap its enemies.`,
@@ -1099,7 +1099,7 @@ export const alolaBuilder = {
   }),
   'potw-742': ensurePkmnBuilder({
     species: 'Cutiefly', type1: 'Bug', type2: 'Fairy', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 0.2,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', weight: 0.2,
     eggBase: 'potw-742', eggGroup: ['Bug'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-743',
     pokedex: `It feeds on the nectar and pollen of flowers. Because it's able to sense auras, it can identify which flowers are about to bloom.`,
@@ -1124,7 +1124,7 @@ export const alolaBuilder = {
   }),
   'potw-743': ensurePkmnBuilder({
     species: 'Ribombee', type1: 'Bug', type2: 'Fairy', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 0.5,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 0.5,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-742', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `It rolls up pollen into puffs. It makes many different varieties, some used as food and others used in battle.`,
@@ -2170,7 +2170,7 @@ export const alolaBuilder = {
   }),
   'potw-782': ensurePkmnBuilder({
     species: 'Jangmo-o', type1: 'Dragon', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', weight: 29.7,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', weight: 29.7,
     eggBase: 'potw-782', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 35, levelTo: 'potw-783',
     pokedex: `It expresses its feelings by smacking its scales. Metallic sounds echo through the tall mountains where Jangmo-o lives.`,
@@ -2194,7 +2194,7 @@ export const alolaBuilder = {
   }),
   'potw-783': ensurePkmnBuilder({
     species: 'Hakamo-o', type1: 'Dragon', type2: 'Fighting', 
-    tiers: ['Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 47,
+    tiers: ['Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 47,
     eggBase: 'potw-782', eggGroup: ['Dragon'], eggCycles: 40,
     levelAt: 45, levelTo: 'potw-784',
     pokedex: `It leaps at its prey with a courageous shout. Its scaly punches tear its opponents to shreds.`,
@@ -2219,7 +2219,7 @@ export const alolaBuilder = {
   }),
   'potw-784': ensurePkmnBuilder({
     species: 'Kommo-o', type1: 'Dragon', type2: 'Fighting', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], shiny: 'WILD', release: 'ultraball', weight: 78.2,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 78.2,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-782', eggGroup: ['Dragon'], eggCycles: 20,
     pokedex: `When it spots enemies, it threatens them by jingling the scales on its tail. Weak opponents will crack and flee in panic.`,
@@ -2670,7 +2670,7 @@ export const alolaBuilder = {
   'potw-801': ensurePkmnBuilder({
     species: 'Magearna', type1: 'Steel', type2: 'Fairy', 
     syncableForms: ['original'], needForm: false,
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 80.5, eggCycles: -1,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 80.5, eggCycles: -1,
     pokedex: `This artificial Pokémon, constructed more than 500 years ago, can understand human speech but cannot itself speak.`,
     hp: 80, attack: 95, defense: 115, spAttack: 130, spDefense: 115, speed: 65,
     move: ['Flash Cannon', 'Fleur Cannon'],

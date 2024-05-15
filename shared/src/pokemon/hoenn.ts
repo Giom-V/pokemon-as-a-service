@@ -301,7 +301,7 @@ export const hoennBuilder = {
       ['Throat Chop', 'Body Slam', 'Howl'],
       ['Snarl', 'Uproar', 'Odor Sleuth'],
     ],
-    tiers: ['Tiny Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Tiny Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 13.6,
   }),
   'potw-262': ensurePkmnBuilder({
@@ -328,7 +328,7 @@ export const hoennBuilder = {
       ['Throat Chop', 'Body Slam', 'Howl'],
       ['Snarl', 'Hyper Voice', 'Odor Sleuth'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 37,
   }),
   'potw-263': ensurePkmnBuilder({
@@ -524,7 +524,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Growth'],
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 2.6,
   }),
   'potw-271': ensurePkmnBuilder({
@@ -553,7 +553,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
     shiny: 'WILD', weight: 32.5,
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'],
   }),
   'potw-272': ensurePkmnBuilder({
     species: 'Ludicolo',
@@ -583,7 +583,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Growth'],
       ['Razor Leaf', 'Muddy Water', 'Sweet Scent'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 55,
   }),
   'potw-273': ensurePkmnBuilder({
@@ -610,7 +610,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Growth'],
       ['Razor Leaf', 'Synthesis'],
     ],
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 4,
   }),
   'potw-274': ensurePkmnBuilder({
@@ -640,7 +640,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Snarl', 'Rock Slide' ,'Synthesis'],
     ],
     shiny: 'WILD', weight: 28,
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'],
   }),
   'potw-275': ensurePkmnBuilder({
     species: 'Shiftry',
@@ -672,7 +672,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Growth'],
       ['Razor Leaf', 'Snarl', 'Rock Slide' ,'Synthesis'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 59.6,
   }),
   'potw-276': ensurePkmnBuilder({
@@ -1338,7 +1338,7 @@ export const hoennBuilder = {
   }),
   'potw-299': ensurePkmnBuilder({
     species: 'Nosepass',
-    type1: 'Rock', tiers: ['Traditional', 'Emerald Cup', 'Ultra Cup'/*, 'SV DLC Cup'*/],
+    type1: 'Rock', tiers: ['Traditional', 'Emerald Cup', 'Ultra Cup', 'Treasure Cup'],
     pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
     eggBase: 'potw-299', eggGroup: ['Mineral'], eggCycles: 20,
     levelAt: 0, levelTo: 'potw-476',
@@ -1755,7 +1755,7 @@ export const hoennBuilder = {
   'potw-313': ensurePkmnBuilder({
     species: 'Volbeat',
     type1: 'Bug',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Treasure Cup'],
     pokedex: `With the arrival of night, VOLBEAT emits light from its tail. It communicates with others by adjusting the intensity and flashing of its light. This POKéMON is attracted by the sweet aroma of ILLUMISE.`,
     eggBase: ['potw-313', 'potw-314'], eggGroup: ['Bug', 'Human-Like'], eggCycles: 15,
     hp: 65, attack: 73, defense: 55, spAttack: 47, spDefense: 75, speed: 85,
@@ -1783,7 +1783,7 @@ export const hoennBuilder = {
   'potw-314': ensurePkmnBuilder({
     species: 'Illumise',
     type1: 'Bug',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Treasure Cup'],
     pokedex: `ILLUMISE attracts a swarm of VOLBEAT using a sweet fragrance. Once the VOLBEAT have gathered, this POKéMON leads the lit-up swarm in drawing geometric designs on the canvas of the night sky.`,
     eggBase: ['potw-313', 'potw-314'], eggGroup: ['Bug', 'Human-Like'], eggCycles: 15,
     hp: 65, attack: 47, defense: 55, spAttack: 73, spDefense: 75, speed: 85,
@@ -2547,7 +2547,7 @@ export const hoennBuilder = {
   }),
   'potw-341': ensurePkmnBuilder({
     species: 'Corphish',
-    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     pokedex: `CORPHISH were originally foreign POKéMON that were imported as pets. They eventually turned up in the wild. This POKéMON is very hardy and has greatly increased its population.`,
     eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'], eggCycles: 15,
     levelAt: 30, levelTo: 'potw-342',
@@ -2576,7 +2576,7 @@ export const hoennBuilder = {
   'potw-342': ensurePkmnBuilder({
     species: 'Crawdaunt',
     type1: 'Water', type2: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     pokedex: `CRAWDAUNT has an extremely violent nature that compels it to challenge other living things to battle. Other life-forms refuse to live in ponds inhabited by this POKéMON, making them desolate places.`,
     eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'], eggCycles: 15,
     hp: 63, attack: 120, defense: 85, spAttack: 90, spDefense: 55, speed: 55,
@@ -2767,7 +2767,7 @@ export const hoennBuilder = {
   }),
   'potw-349': ensurePkmnBuilder({
     species: 'Feebas',
-    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/], levelTo: 'potw-350',
+    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], levelTo: 'potw-350',
     pokedex: `FEEBAS's fins are ragged and tattered from the start of its life. Because of its shoddy appearance, this POKéMON is largely ignored. It is capable of living in both the sea and in rivers.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'], eggCycles: 20,
     hp: 20, attack: 15, defense: 20, spAttack: 10, spDefense: 55, speed: 80,
@@ -2793,7 +2793,7 @@ export const hoennBuilder = {
   'potw-350': ensurePkmnBuilder({
     species: 'Milotic',
     type1: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     pokedex: `MILOTIC is said to be the most beautiful of all the POKéMON. It has the power to becalm such emotions as anger and hostility to quell bitter feuding.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'], eggCycles: 20,
     hp: 95, attack: 60, defense: 79, spAttack: 100, spDefense: 125, speed: 81,
@@ -2980,7 +2980,7 @@ export const hoennBuilder = {
   }),
   'potw-355': ensurePkmnBuilder({
     species: 'Duskull',
-    type1: 'Ghost', tiers: ['Tiny Cup', 'Sky Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    type1: 'Ghost', tiers: ['Tiny Cup', 'Sky Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     pokedex: `DUSKULL can pass through any wall no matter how thick it may be. Once this POKéMON chooses a target, it will doggedly pursue the intended victim until the break of dawn.`,
     eggBase: 'potw-355', eggGroup: ['Amorphous'], eggCycles: 25,
     levelAt: 37, levelTo: 'potw-356',
@@ -3005,7 +3005,7 @@ export const hoennBuilder = {
   }),
   'potw-356': ensurePkmnBuilder({
     species: 'Dusclops', type1: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'GigantaCup', 'Crown Cup'/*, 'SV DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'],
     pokedex: `DUSCLOPS's body is completely hollow - there is nothing at all inside. It is said that its body is like a black hole. This POKéMON will absorb anything into its body, but nothing will ever come back out.`,
     eggBase: 'potw-355', eggGroup: ['Amorphous'], eggCycles: 25, levelTo: 'potw-477',
     hp: 40, attack: 70, defense: 130, spAttack: 60, spDefense: 130, speed: 25,
@@ -3061,7 +3061,7 @@ export const hoennBuilder = {
   'potw-358': ensurePkmnBuilder({
     species: 'Chimecho',
     type1: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup'/*, 'SV DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Treasure Cup'],
     pokedex: `CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.`,
     eggBase: 'potw-358', eggGroup: ['Amorphous'], eggCycles: 25,
     hp: 65, attack: 50, defense: 70, spAttack: 95, spDefense: 80, speed: 65,
@@ -3742,7 +3742,7 @@ export const hoennBuilder = {
     species: 'Kyogre',
     type1: 'Water',
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 352, eggCycles: -1,
-    tiers: ['Traditional', 'Emerald Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Treasure Cup'],
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
     move: ['Water Spout'],
@@ -3773,7 +3773,7 @@ export const hoennBuilder = {
     species: 'Groudon',
     type1: 'Ground',
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 950, eggCycles: -1,
-    tiers: ['Traditional', 'Emerald Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Treasure Cup'],
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
     move: ['Earthquake'],
@@ -3808,7 +3808,7 @@ export const hoennBuilder = {
      species: 'Rayquaza',
      type1: 'Dragon', type2: 'Flying',
      shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 206.5, eggCycles: -1,
-     tiers: ['Traditional', 'Emerald Cup', 'Sky Cup'/*, 'SV DLC Cup'*/],
+     tiers: ['Traditional', 'Emerald Cup', 'Sky Cup', 'Treasure Cup'],
      pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
      hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
      move: ['Outrage', 'Air Slash'],
@@ -3842,7 +3842,7 @@ export const hoennBuilder = {
     species: 'Jirachi',
     type1: 'Steel', type2: 'Psychic',
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 1.1, eggCycles: -1,
-    tiers: ['Traditional', 'Emerald Cup'/*, 'SV DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Treasure Cup'],
     pokedex: `A legend states that JIRACHI will make true any wish that is written on notes attached to its head when it awakens. If this POKéMON senses danger, it will fight without awakening.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: ['Meteor Mash', 'Psychic'],
