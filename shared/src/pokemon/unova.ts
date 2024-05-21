@@ -201,7 +201,7 @@ export const unovaBuilder = {
   }),
   'potw-502': ensurePkmnBuilder({
     species: 'Dewott', type1: 'Water',
-    tiers: [, 'Treasure Cup'], shiny: 'WILD', weight: 24.5,
+    tiers: ['Treasure Cup'], shiny: 'WILD', weight: 24.5,
     eggBase: 'potw-501', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-503',
     pokedex: `Strict training is how it learns its flowing double-scalchop technique.`,
@@ -1148,7 +1148,7 @@ export const unovaBuilder = {
   }),
   'potw-541': ensurePkmnBuilder({
     species: 'Swadloon', type1: 'Bug', type2: 'Grass',
-    tiers: [, 'Treasure Cup'], shiny: 'WILD', weight: 7.3,
+    tiers: ['Treasure Cup'], shiny: 'WILD', weight: 7.3,
     eggBase: 'potw-540', eggGroup: ['Bug'], eggCycles: 15, levelTo: 'potw-542',
     pokedex: `Forests where Swadloon live have superb foliage because the nutrients they make from fallen leaves nourish the plant life.`,
     hp: 55, attack: 63, defense: 90, spAttack: 50, spDefense: 80, speed: 42,

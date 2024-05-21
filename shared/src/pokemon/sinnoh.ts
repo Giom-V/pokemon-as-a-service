@@ -30,7 +30,7 @@ export const sinnohBuilder = {
   'potw-388': ensurePkmnBuilder({
     species: 'Grotle', type1: 'Grass',
     release: 'greatball', shiny: 'WILD', weight: 97,
-    tiers: [, 'Treasure Cup'],
+    tiers: ['Treasure Cup'],
     pokedex: `It lives along water in forests. In the daytime, it leaves the forest to sunbathe its treed shell.`,
     eggBase: 'potw-387', eggGroup: ['Monster', 'Grass'], eggCycles: 20,
     levelTo: 'potw-389', levelAt: 32,
@@ -111,7 +111,7 @@ export const sinnohBuilder = {
   'potw-391': ensurePkmnBuilder({
     species: 'Monferno', type1: 'Fire', type2: 'Fighting',
     release: 'greatball', shiny: 'WILD', weight: 22,
-    tiers: [, 'Treasure Cup'],
+    tiers: ['Treasure Cup'],
     pokedex: `To intimidate attackers, it stretches the fire on its tail to make itself appear bigger.`,
     eggBase: 'potw-390', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-392',
@@ -196,7 +196,7 @@ export const sinnohBuilder = {
   'potw-394': ensurePkmnBuilder({
     species: 'Prinplup', type1: 'Water',
     release: 'greatball', shiny: 'WILD', weight: 23,
-    tiers: [, 'Treasure Cup'],
+    tiers: ['Treasure Cup'],
     pokedex: `It lives alone, away from others. Apparently, every one of them believes it is the most important.`,
     eggBase: 'potw-393', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-395',

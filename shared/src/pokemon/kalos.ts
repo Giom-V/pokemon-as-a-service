@@ -31,7 +31,7 @@ export const kalosBuilder = {
   }),
   'potw-651': ensurePkmnBuilder({
     species: 'Quilladin', type1: 'Grass', 
-    tiers: [, 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 29,
+    tiers: ['Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 29,
     eggBase: 'potw-650', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-652',
     pokedex: `It relies on its sturdy shell to deflect predators' attacks. It counterattacks with its sharp quills.`,
@@ -113,7 +113,7 @@ export const kalosBuilder = {
   }),
   'potw-654': ensurePkmnBuilder({
     species: 'Braixen', type1: 'Fire', 
-    tiers: [, 'Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 14.5,
+    tiers: ['Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 14.5,
     eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-655',
     pokedex: `It has a twig stuck in its tail. With  friction from its tail fur, it sets the  twig on fire and launches into battle.`,
@@ -191,7 +191,7 @@ export const kalosBuilder = {
   }),
   'potw-657': ensurePkmnBuilder({
     species: 'Frogadier', type1: 'Water', 
-    tiers: [, 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 10.9,
+    tiers: ['Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 10.9,
     eggBase: 'potw-656', eggGroup: ['Water 1'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-658',
     pokedex: `It can throw bubble-covered pebbles with precise control, hitting empty cans up to a hundred feet away.`,

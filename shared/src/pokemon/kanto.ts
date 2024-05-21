@@ -2561,7 +2561,7 @@ export const kantoBuilder = {
     pokedex: "It spits out PoisonPowder to immobilize the enemy and then finishes it with a spray of Acid.",
     speed: 55,
     shiny: 'WILD', weight: 6.4,
-    tiers: [, 'Treasure Cup'],
+    tiers: ['Treasure Cup'],
   }),
   "potw-071": ensurePkmnBuilder({
     eggBase: "potw-069", eggCycles: 20,
@@ -2745,7 +2745,7 @@ export const kantoBuilder = {
     levelTo: 'potw-076',
     release: 'greatball',
     shiny: 'WILD', weight: 105,
-    needForm: false, syncableForms: ['alolan', 'alpha'], tiers: [, 'Treasure Cup'],
+    needForm: false, syncableForms: ['alolan', 'alpha'], tiers: ['Treasure Cup'],
   }),
   "potw-076": ensurePkmnBuilder({
     species: "Golem",

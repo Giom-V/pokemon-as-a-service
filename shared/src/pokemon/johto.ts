@@ -172,7 +172,7 @@ export const johtoBuilder = {
     ],
     release: 'greatball',
     shiny: 'WILD', weight: 19,
-    tiers: [, 'Treasure Cup'],
+    tiers: ['Treasure Cup'],
   }),
   "potw-157": ensurePkmnBuilder({
     "eggBase": "potw-155", eggCycles: 20,
