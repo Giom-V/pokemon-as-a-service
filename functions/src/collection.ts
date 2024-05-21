@@ -479,7 +479,8 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
   // }
 
   return {
-    html, pokedex, selectedPokemon, duplicates, holdItem, holdItemQuantity,
+    html, pokedex, selectedPokemon, duplicates, holdItem,
+    holdItemQuantity: holdItem ? holdItemQuantity : undefined,
     badge: badge.toString(),
     balls, lastLocations, bait: txnRes.bait,
     debug: {
