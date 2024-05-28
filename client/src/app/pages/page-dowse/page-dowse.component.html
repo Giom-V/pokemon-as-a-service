@@ -10,7 +10,7 @@
   <div *ngIf="dowseType === 1">
     You found a wild {{res.label}}! Looks like it wants to stay with you.
     <br>
-    <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
+    <sprite-pokemon class="animate" badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
   </div>
 
   <!-- Egg -->
@@ -30,7 +30,7 @@
 
   <!-- Legendary -->
   <div *ngIf="dowseType === 4">
-    <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
+    <sprite-pokemon class="animate" badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
     <br><br>
     <span *ngIf="res.text">
       {{res.text}}
@@ -99,7 +99,7 @@
   <div *ngIf="dowseType === 7">
     You found a wild {{res.label}}! Looks like it wants to stay with you.
     <br>
-    <sprite-pokemon badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
+    <sprite-pokemon class="animate" badge="{{res.species}}" [dialog]="true"></sprite-pokemon>
     <br>
     It is holding a an item!
     <sprite-item item="{{res.api.item}}"></sprite-item>
