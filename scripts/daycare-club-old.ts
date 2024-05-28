@@ -581,6 +581,19 @@ export const saveTSV = async <R>(
   stream.end();
 });
 
+export const saveJSON = async<R>(
+  filename: string,
+  data: Serialized<R>[]
+) => new Promise((resolve, reject) => {
+  mkdirp.sync(path.dirname(filename));
+  const jsonData = JSON.stringify(data)
+  const stream = fs.createWriteStream(filename)
+  stream.on('error', reject)
+      .on('finish', resolve);
+  stream.write(jsonData)
+  stream.end();
+})
+
 /** Format a list of ids to be outputted in TSV. */
 const formatIds = (ids: string[]) => ids.map(id => `${Badge.toLabel(id)} (${id})`).join('\\n');
 
@@ -595,7 +608,7 @@ const formatPollText = (children: string[], parents: string[]) => `${
 const saveRecommendations = async (
   filename: string,
   recommendations: Map<InterestingCategory, Recommendation[]>) => {
-    await saveTSV(filename, [...recommendations.values()].flat()
+    await saveJSON(filename, [...recommendations.values()].flat()
         .map(({reason, parents, children, how}) => ({
           reason,
           parents: formatIds([...parents]),
@@ -627,13 +640,13 @@ const saveOptions = async (filename: string, options: Pool[]) => {
 };
 
 /* Execution */
-const MAX_CHILDREN_PER_POOL = 2;
+const MAX_CHILDREN_PER_POOL = 3;
 
 /** The directory for our script to output results to. */
 export const OUTPUT_DIRECTORY = path.join(__dirname, 'daycareclub');
 
 /** The output file to dump our compiled list of recommended options. */
-const RECOMMENDED_OPTIONS_FILE = path.join(OUTPUT_DIRECTORY, 'recommended-options.tsv');
+const RECOMMENDED_OPTIONS_FILE = path.join(OUTPUT_DIRECTORY, 'recommended-options.json');
 
 /** The output file to dump the list of all possible daycare pairings. */
 const ALL_PAIRINGS_FILE = path.join(OUTPUT_DIRECTORY, 'all-daycare-pairings.tsv');
