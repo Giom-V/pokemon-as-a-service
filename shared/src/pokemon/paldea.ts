@@ -441,7 +441,7 @@ export const paldeaBuilder = {
   }),
   'potw-924': ensurePkmnBuilder({
     species: 'Tandemaus', type1: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 1.8,
     eggBase: 'potw-924', eggGroup: ['Field'], eggCycles: 5,
     levelAt: 25, levelTo: 'potw-925',
@@ -461,7 +461,7 @@ export const paldeaBuilder = {
   }),
   'potw-925': ensurePkmnBuilder({
     species: 'Maushold', type1: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 2.8, syncableForms: ['family_of_four', 'family_of_three'], needForm: true,
     eggBase: 'potw-924', eggGroup: ['Field'], eggCycles: 5,
     pokedex: `The two little ones just appeared one day. The group might be a family of related Pokémon, but nobody knows for sure.`,
@@ -514,7 +514,7 @@ export const paldeaBuilder = {
   }),
   'potw-928': ensurePkmnBuilder({
     species: 'Smoliv', type1: 'Grass', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 6.5,
     eggBase: 'potw-928', eggGroup: ['Grass'], eggCycles: 10,
     levelAt: 25, levelTo: 'potw-929',
@@ -533,7 +533,7 @@ export const paldeaBuilder = {
   }),
   'potw-929': ensurePkmnBuilder({
     species: 'Dolliv', type1: 'Grass', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 11.9,
     eggBase: 'potw-928', eggGroup: ['Grass'], eggCycles: 10,
     levelAt: 35, levelTo: 'potw-930',
@@ -552,7 +552,7 @@ export const paldeaBuilder = {
   }),
   'potw-930': ensurePkmnBuilder({
     species: 'Arboliva', type1: 'Grass', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 48.2,
     eggBase: 'potw-928', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `This calm Pokémon is very compassionate. It will share its delicious, nutrient-rich oil with weakened Pokémon.`,
@@ -574,7 +574,7 @@ export const paldeaBuilder = {
   }),
   'potw-931': ensurePkmnBuilder({
     species: 'Squawkabilly', type1: 'Normal', type2: 'Flying', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     syncableForms: ['green_plumage', 'white_plumage', 'blue_plumage', 'yellow_plumage'], needForm: true,
     weight: 2.4,
     eggBase: 'potw-931', eggGroup: ['Flying'], eggCycles: 15,
@@ -594,7 +594,7 @@ export const paldeaBuilder = {
   }),
   'potw-932': ensurePkmnBuilder({
     species: 'Nacli', type1: 'Rock', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 16,
     eggBase: 'potw-932', eggGroup: ['Mineral'], eggCycles: 10,
     levelAt: 24, levelTo: 'potw-933',
@@ -613,7 +613,7 @@ export const paldeaBuilder = {
   }),
   'potw-933': ensurePkmnBuilder({
     species: 'Naclstack', type1: 'Rock', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 105,
     eggBase: 'potw-932', eggGroup: ['Mineral'], eggCycles: 10,
     levelAt: 38, levelTo: 'potw-934',
@@ -633,7 +633,7 @@ export const paldeaBuilder = {
   }),
   'potw-934': ensurePkmnBuilder({
     species: 'Garganacl', type1: 'Rock', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 240,
     eggBase: 'potw-932', eggGroup: ['Mineral'], eggCycles: 10,
     pokedex: `Garganacl will rub its fingertips together and sprinkle injured Pokémon with salt. Even severe wounds will promptly heal afterward.`,
@@ -701,7 +701,7 @@ export const paldeaBuilder = {
   }),
   'potw-938': ensurePkmnBuilder({
     species: 'Tadbulb', type1: 'Electric', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 0.4,
     eggBase: 'potw-938', eggGroup: ['Water 1'], eggCycles: 10,
     evolveTo: ['potw-939'],
@@ -721,7 +721,7 @@ export const paldeaBuilder = {
   }),
   'potw-939': ensurePkmnBuilder({
     species: 'Bellibolt', type1: 'Electric', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 113,
     eggBase: 'potw-938', eggGroup: ['Water 1'], eggCycles: 10,
     pokedex: `When this Pokémon expands and contracts its wobbly body, the belly-button dynamo in its stomach produces a huge amount of electricity.`,
@@ -740,7 +740,7 @@ export const paldeaBuilder = {
   }),
   'potw-940': ensurePkmnBuilder({
     species: 'Wattrel', type1: 'Electric', type2: 'Flying', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 3.6,
     eggBase: 'potw-940', eggGroup: ['Water 1'], eggCycles: 10,
     levelAt: 25, levelTo: 'potw-941',
@@ -760,7 +760,7 @@ export const paldeaBuilder = {
   }),
   'potw-941': ensurePkmnBuilder({
     species: 'Kilowattrel', type1: 'Electric', type2: 'Flying', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 38.6,
     eggBase: 'potw-940', eggGroup: ['Water 1'], eggCycles: 10,
     pokedex: `Kilowattrel inflates its throat sac to amplify its electricity. By riding the wind, this Pokémon can fly over 430 miles in a day.`,
@@ -817,7 +817,7 @@ export const paldeaBuilder = {
   }),
   'potw-944': ensurePkmnBuilder({
     species: 'Shroodle', type1: 'Poison', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 0.7,
     eggBase: 'potw-944', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 28, levelTo: 'potw-945',
@@ -837,7 +837,7 @@ export const paldeaBuilder = {
   }),
   'potw-945': ensurePkmnBuilder({
     species: 'Grafaiai', type1: 'Poison', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 27.2,
     eggBase: 'potw-944', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `The color of the poisonous saliva depends on what the Pokémon eats. Grafaiai covers its fingers in its saliva and draws patterns on trees in forests.`,
@@ -933,7 +933,7 @@ export const paldeaBuilder = {
   }),
   'potw-950': ensurePkmnBuilder({
     species: 'Klawf', type1: 'Rock', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 79, syncableForms: ['titan'], needForm: false,
     eggBase: 'potw-950', eggGroup: ['Water 3'], eggCycles: 35,
     pokedex: `Klawf hangs upside-down from cliffs, waiting for prey. But Klawf can't remain in this position for long because its blood rushes to its head.`,
@@ -1128,7 +1128,7 @@ export const paldeaBuilder = {
   }),
   'potw-960': ensurePkmnBuilder({
     species: 'Wiglett', type1: 'Water', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 1.8,
     eggBase: 'potw-960', eggGroup: ['Water 3'], eggCycles: 10,
     levelAt: 26, levelTo: 'potw-961',
@@ -1147,7 +1147,7 @@ export const paldeaBuilder = {
   }),
   'potw-961': ensurePkmnBuilder({
     species: 'Wugtrio', type1: 'Water', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 5.4,
     eggBase: 'potw-960', eggGroup: ['Water 3'], eggCycles: 10,
     pokedex: `It has a vicious temperament, contrary to what its appearance may suggest. It wraps its long bodies around prey, then drags the prey into its den.`,
@@ -1230,7 +1230,7 @@ export const paldeaBuilder = {
   }),
   'potw-965': ensurePkmnBuilder({
     species: 'Varoom', type1: 'Steel', type2: 'Poison', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 35,
     eggBase: 'potw-965', eggGroup: ['Mineral'], eggCycles: 10,
     levelAt: 40, levelTo: 'potw-966',
@@ -1249,7 +1249,7 @@ export const paldeaBuilder = {
   }),
   'potw-966': ensurePkmnBuilder({
     species: 'Revavroom', type1: 'Steel', type2: 'Poison', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 120,
     eggBase: 'potw-965', eggGroup: ['Mineral'], eggCycles: 10,
     pokedex: `It creates a gas out of poison and minerals from rocks. It then detonates the gas in its cylinders&#8212; now numbering eight&#8212;to generate energy.`,
@@ -1486,7 +1486,7 @@ export const paldeaBuilder = {
   }),
   'potw-979': ensurePkmnBuilder({
     species: 'Annihilape', type1: 'Fighting', type2: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 56,
     eggBase: 'potw-056', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `When its anger rose beyond a critical point, this Pokémon gained power that is unfettered by the limits of its physical body.`,
@@ -1510,7 +1510,7 @@ export const paldeaBuilder = {
   }),
   'potw-980': ensurePkmnBuilder({
     species: 'Clodsire', type1: 'Poison', type2: 'Ground', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 223,
     eggBase: 'potw-194-paldean', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     pokedex: `When attacked, this Pokémon will retaliate by sticking thick spines out from its body. It's a risky move that puts everything on the line.`,
@@ -1530,7 +1530,7 @@ export const paldeaBuilder = {
   }),
   'potw-981': ensurePkmnBuilder({
     species: 'Farigiraf', type1: 'Normal', type2: 'Psychic', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 160,
     eggBase: 'potw-203', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Now that the brain waves from the head and tail are synced up, the psychic power of this Pokémon is 10 times stronger than Girafarig's.`,
@@ -1555,7 +1555,7 @@ export const paldeaBuilder = {
   }),
   'potw-982': ensurePkmnBuilder({
     species: 'Dudunsparce', type1: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     syncableForms: ['two_segment', 'three_segment'], needForm: true,
     weight: 47.4,
     eggBase: 'potw-206', eggGroup: ['Field'], eggCycles: 20,
@@ -1581,7 +1581,7 @@ export const paldeaBuilder = {
   }),
   'potw-983': ensurePkmnBuilder({
     species: 'Kingambit', type1: 'Dark', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 120,
     eggBase: 'potw-624', eggGroup: ['Human-Like'], eggCycles: 10,
     pokedex: `Only a Bisharp that stands above all others in its vast army can evolve into Kingambit.`,
