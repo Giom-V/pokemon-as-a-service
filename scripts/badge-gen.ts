@@ -145,8 +145,9 @@ echo "
       // 'potw-128-blaze_breed-shiny',
       // 'potw-1005',
       // 'potw-1007',
-      'potw-1008',
-      'potw-128-aqua_breed-shiny'
+      // 'potw-1008',
+      // 'potw-128-aqua_breed-shiny'
+      'potw-1000',
     ]
 
     for (const y of x) {
