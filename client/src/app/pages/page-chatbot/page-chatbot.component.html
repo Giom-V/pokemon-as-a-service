@@ -57,9 +57,6 @@
       <em>An expert from Galar. Ask her about quests.</em>
     </mat-tab>
   </mat-tab-group>
-  <small>
-    This is an experimental chatbot using Gemini Flash. Responses may not be canonical or trustworthy. Chats get cleared when this page changes.
-  </small>
   <div *ngFor="let chat of chats" class="chats">
     <markdown ngPreserveWhitespaces [data]="chat.msg" *ngIf="chat.state === 'done'" [class]="chat.who">
     </markdown>
@@ -67,7 +64,7 @@
       <mat-icon>thumb_down</mat-icon>
     </button>
     <p *ngIf="chat.state === 'pending'" [class]="chat.who">
-      <mat-icon>cloud_upload</mat-icon>
+      <text-indicator></text-indicator>
     </p>
     <p *ngIf="chat.state === 'texting'" [class]="chat.who">
       <mat-icon>pending</mat-icon>
@@ -80,4 +77,7 @@
       <mat-icon>send</mat-icon>
     </button>
   </div>
+  <small>
+    This is an experimental chatbot using Gemini Flash. Responses may not be canonical or trustworthy. Chats get cleared when this page changes.
+  </small>
 </mat-card>
