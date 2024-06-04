@@ -401,6 +401,7 @@ export const kalosBuilder = {
       ['Stun Spore'],
       ['Rage Powder'],
       ['Electroweb', 'Harden'],
+      ['Swift', 'Safeguard'],
     ],
   }),
   'potw-665': ensurePkmnBuilder({
@@ -419,6 +420,7 @@ export const kalosBuilder = {
       ['Stun Spore'],
       ['Rage Powder'],
       ['Electroweb', 'Harden'],
+      ['Swift', 'Safeguard'],
     ],
   }),
   'potw-666': ensurePkmnBuilder({
@@ -447,6 +449,7 @@ export const kalosBuilder = {
       ['Draining Kiss', 'Powder'],
       ['Giga Drain', 'Quiver Dance'],
       ['Air Cutter', 'Electroweb', 'Psych Up'],
+      ['Swift', 'Roost'],
     ],
   }),
   'potw-667': ensurePkmnBuilder({

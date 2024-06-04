@@ -1943,6 +1943,7 @@ export const galarBuilder = {
       ['Magical Leaf', 'Aromatic Mist'],
       ['Mystical Fire', 'Sweet Kiss'],
       ['Signal Beam', 'Baby-Doll Eyes'],
+      ['Disarming Voice', 'Round', 'Recover'],
     ],
   }),
   'potw-869': ensurePkmnBuilder({
@@ -1976,6 +1977,7 @@ export const galarBuilder = {
       ['Magical Leaf', 'Decorate'],
       ['Mystical Fire', 'Sweet Kiss'],
       ['Signal Beam', 'Baby-Doll Eyes'],
+      ['Dazzling Gleam', 'Round', 'Recover'],
     ],
     gmax: {
       gmaxMove: 'G-Max Finale',
@@ -2423,6 +2425,7 @@ export const galarBuilder = {
       ['Flash Cannon', 'Body Press', 'Iron Defense'],
       ['Steel Beam', 'Thunderbolt', 'Metal Sound'],
       ['Iron Head', 'Dark Pulse', 'Stealth Rock'],
+      ['Breaking Swipe', 'Rock Slide', 'Roar'],
     ],
     gmax: {
       gmaxMove: 'G-Max Depletion',
@@ -2520,6 +2523,7 @@ export const galarBuilder = {
       ['Sacred Sword', 'Swords Dance'],
       ['Psychic Fangs', 'Helping Hand'],
       ['Iron Head', 'Noble Roar'],
+      ['Brutal Swing', 'Focus Energy'],
     ],
   }),
   'potw-888-crowned_sword': ensurePkmnBuilder({
@@ -2541,6 +2545,7 @@ export const galarBuilder = {
       ['Sacred Sword', 'Swords Dance'],
       ['Psychic Fangs', 'Helping Hand'],
       ['Zen Headbutt', 'Noble Roar'],
+      ['Brutal Swing', 'Focus Energy'],
     ],
   }),
   'potw-889': ensurePkmnBuilder({
@@ -2565,6 +2570,7 @@ export const galarBuilder = {
       ['Moonblast', 'Wide Guard'],
       ['Psychic Fangs', 'Helping Hand'],
       ['Iron Head', 'Noble Roar'],
+      ['Snarl', 'Coaching'],
     ],
   }),
   'potw-889-crowned_shield': ensurePkmnBuilder({
@@ -2587,6 +2593,7 @@ export const galarBuilder = {
       ['Moonblast', 'Wide Guard'],
       ['Psychic Fangs', 'Helping Hand'],
       ['Zen Headbutt', 'Noble Roar'],
+      ['Snarl', 'Coaching'],
     ],
   }),
   'potw-890': ensurePkmnBuilder({
@@ -2609,6 +2616,7 @@ export const galarBuilder = {
       ['Venoshock', 'Flamethrower', 'Cosmic Power'],
       ['Eternabeam', 'Meteor Beam', 'Toxic Spikes'],
       ['Gunk Shot', 'Shadow Ball', 'Venom Drench'],
+      ['Sludge Wave', 'Brutal Swing', 'Gravity'],
     ],
   }),
   'potw-890-eternamax': ensurePkmnBuilder({
@@ -2630,6 +2638,7 @@ export const galarBuilder = {
       ['Venoshock', 'Flamethrower', 'Cosmic Power'],
       ['Eternabeam', 'Meteor Beam', 'Toxic Spikes'],
       ['Gunk Shot', 'Shadow Ball', 'Venom Drench'],
+      ['Sludge Wave', 'Brutal Swing', 'Gravity'],
     ],
   }),
   'potw-891': ensurePkmnBuilder({
@@ -2794,6 +2803,7 @@ export const galarBuilder = {
       ['Thrash', 'Double Kick', 'Swords Dance'],
       ['Close Combat', 'Stomping Tantrum', 'Iron Defense'],
       ['Outrage', 'Throat Chop', 'Snowscape'],
+      ['Snarl', 'Blizzard', 'Rest'],
     ],
   }),
   'potw-897': ensurePkmnBuilder({
@@ -2815,6 +2825,7 @@ export const galarBuilder = {
       ['Snarl', 'Mud Shot', 'Nasty Plot'],
       ['Psychic', 'Stomping Tantrum', 'Amnesia'],
       ['Signal Beam', 'Power Gem', 'Pain Split'],
+      ['Snarl', 'Uproar', 'Rest'],
     ],
   }),
   'potw-898': ensurePkmnBuilder({
