@@ -4098,7 +4098,7 @@ export const RagingBolt: LegendaryQuest = {
     completed: requireItem('teraelectric', 50),
     msg: 'Have you collected these tera shards? They seem to be associated with the Electric-type.',
   }, {
-    completed: requireItem('terastellar', 10)
+    completed: requireItem('terastellar', 10),
     msg: 'Have you collected these tera shards? They do not seem to be associated with any known type.'
   }, {
     completed: requireItem('scarletbook'),
@@ -4132,7 +4132,7 @@ export const GougingFire: LegendaryQuest = {
     completed: requireItem('terafire', 50),
     msg: 'Have you collected these tera shards? They seem to be associated with the Fire-type.',
   }, {
-    completed: requireItem('terastellar', 10)
+    completed: requireItem('terastellar', 10),
     msg: 'Have you collected these tera shards? They do not seem to be associated with any known type.'
   }, {
     completed: requireItem('scarletbook'),
@@ -4166,7 +4166,7 @@ export const IronCrown: LegendaryQuest = {
     completed: requireItem('terasteel', 50),
     msg: 'Have you collected these tera shards? They seem to be associated with the Steel-type.',
   }, {
-    completed: requireItem('terastellar', 10)
+    completed: requireItem('terastellar', 10),
     msg: 'Have you collected these tera shards? They do not seem to be associated with any known type.'
   }, {
     completed: requireItem('violetbook'),
@@ -4200,7 +4200,7 @@ export const IronBoulder: LegendaryQuest = {
     completed: requireItem('terarock', 50),
     msg: 'Have you collected these tera shards? They seem to be associated with the Rock-type.',
   }, {
-    completed: requireItem('terastellar', 10)
+    completed: requireItem('terastellar', 10),
     msg: 'Have you collected these tera shards? They do not seem to be associated with any known type.'
   }, {
     completed: requireItem('violetbook'),

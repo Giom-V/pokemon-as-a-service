@@ -25,7 +25,7 @@
     "mystery": "node mysteryGift.js",
     "dowse": "node dowsingAll.js list",
     "dowse:deploy": "node dowsingAll.js",
-    "mailing-list": "expn -a pokemon-of-the-week > pokemon-of-the-week.csv",
+    "mailing-list": "expn pokemon-of-the-week -a > pokemon-of-the-week.csv",
     "daycare": "./node_modules/.bin/tsc --downlevelIteration --lib es2019 --target ES5 scripts/daycare-club.ts && node scripts/daycare-club.js",
     "script": "sh -c './node_modules/.bin/tsc --downlevelIteration --skipLibCheck --lib es2019 --target ES5 scripts/${0}.ts && node --max-old-space-size=8192 scripts/${0}.js ${*:1}'",
     "rescript": "sh -c 'node scripts/${0}.js ${*:1}'"
