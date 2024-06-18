@@ -2337,6 +2337,7 @@ export const galarBuilder = {
       ['Aerial Ace', 'Charge'],
       ['Fire Fang', 'Thunder Wave'],
       ['Outrage', 'Sunny Day'],
+      ['Discharge', 'Breaking Swipe', 'Brutal Swing', 'Rest'],
     ],
   }),
   'potw-881': ensurePkmnBuilder({
