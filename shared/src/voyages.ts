@@ -5,7 +5,7 @@ import { CATCH_CHARM_SM, CATCH_CHARM_SV, CATCH_CHARM_SWSH, LegendaryQuest, requi
 import { WeatherType } from "./locations-list";
 import { get } from "./pokemon";
 import { BadgeId, PokemonForm, PokemonId, Type } from "./pokemon/types";
-import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS, BOTTLECAPS, SWEETS, GALAR_INGREDIENTS, TERA_SHARDS, TYPE_XY_ITEMS } from "./prizes";
+import { APRICORNS, RAIDS_1, RAIDS_2, SEEDS, NECTARS, MINTS, MOCHI, BOTTLECAPS, SWEETS, GALAR_INGREDIENTS, TERA_SHARDS, TYPE_XY_ITEMS } from "./prizes";
 import { ItemId } from "./items-list";
 import * as P from './gen/type-pokemon'
 import { Users } from './server-types'
@@ -1583,10 +1583,10 @@ export const Voyages = {
     typePrimary: 'Grass', typeSecondary: ['Flying', 'Ground'], scoreStat: 'attack',
     buckets: [0, 190, 385, 576], map: kitakamiMap,
     items: [
-      [...TERA_SHARDS, 'expcandyxs', 'expcandys', 'tartapple', 'sweetapple', 'energyroot'],
-      [...TERA_SHARDS, 'expcandyxs', 'expcandys', 'expcandym', 'tartapple', 'sweetapple', 'teacupunremarkable', 'syrupyapple'],
-      [...TERA_SHARDS, 'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'tartapple', 'sweetapple', 'rarebone', 'teacupunremarkable', 'syrupyapple', 'leaderscrest'],
-      [...TERA_SHARDS, 'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarebone', 'teacupmasterpiece', 'syrupyapple', 'leaderscrest'],
+      [...TERA_SHARDS, ...MOCHI, 'expcandyxs', 'expcandys', 'tartapple', 'sweetapple', 'energyroot'],
+      [...TERA_SHARDS, ...MOCHI, 'expcandyxs', 'expcandys', 'expcandym', 'tartapple', 'sweetapple', 'teacupunremarkable', 'syrupyapple'],
+      [...TERA_SHARDS, ...MOCHI, 'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'tartapple', 'sweetapple', 'rarebone', 'teacupunremarkable', 'syrupyapple', 'leaderscrest'],
+      [...TERA_SHARDS, ...MOCHI, 'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarebone', 'teacupmasterpiece', 'syrupyapple', 'leaderscrest'],
     ],
     rareitems: [['teacupmasterpiece'],['teacupmasterpiece'],['teacupmasterpiece'],['teacupmasterpiece']],
     pokemon: [[], [], [], []],
