@@ -4312,6 +4312,7 @@ export const bosses = [
     Potw(P.Dondozo, {var:1,form:'titan'}),
     Potw(P.Dracozolt, {var:4}),
     Potw(P.Oinkologne, {var:2}),
+    Potw(P.Oinkologne, {var:2, gender:'female'}),
     Potw(P.Stunfisk, {var:4}),
     Potw(P.Palafin, {var:1}),
     Potw(P.Swanna, {var:1}),
@@ -4353,6 +4354,24 @@ export const bosses = [
     Potw(P.Illumise, {var:1}),
     Potw(P.Vanilluxe, {var:1}),
     Potw(P.Cryogonal, {var:2}),
+    Potw(P.Sigilyph, {var:3}),
+    Potw(P.Delibird, {var:2}),
+    Potw(P.Mimikyu, {var:1}),
+    Potw(P.Banette, {var:2}),
+    Potw(P.Typhlosion, {var:4}),
+    Potw(P.Ninetales, {var:3}),
+    Potw(P.Samurott, {var:4}),
+    Potw(P.Crawdaunt, {var:3}),
+    Potw(P.Brambleghast, {var:2}),
+    Potw(P.Mawile, {var:4}),
+    Potw(P.Castform, {var:1}),
+    Potw(P.Glaceon, {var:2}),
+    Potw(P.Bellibolt, {var:2}),
+    Potw(P.Electrode, {var:1}),
+    Potw(P.Farfetchd, {var:4}),
+    Potw(P.Gogoat, {var:2}),
+    Potw(P.Decidueye, {var:4}),
+    Potw(P.Fearow, {var:2}),
   ]
 ]
 
@@ -4367,7 +4386,7 @@ const formsToIgnore = [
   'altered', 'incarnate', 'dusk_mane', 'dawn_wings', 'ultra_burst',
   'eternal', 'page', 'brin', 'noice_face', 'three_segment',
   'crowned_sword', 'crowned_shield', 'eternamax', 'hangry',
-  'family_of_three', 'family_of_four',
+  'family_of_three', 'family_of_four', 'hero',
 ]
 
 function getEvolvedBossesOnly() {
