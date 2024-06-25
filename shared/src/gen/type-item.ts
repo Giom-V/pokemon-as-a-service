@@ -468,6 +468,7 @@ export type TmTrId =
   'tm-Sand Tomb' |
   'tm-Secret Sword' |
   'tm-Relic Song' |
+  'tm-Flip Turn' |
   'tr-String Shot' |
   'tr-Protect' |
   'tr-Swagger' |

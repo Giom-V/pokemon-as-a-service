@@ -1312,12 +1312,14 @@ export default
   'potw-1012': [
     'potw-1012',
     'potw-1013',
+    'potw-1012-counterfeit',
     'potw-1012-artisan',
     'potw-1013-masterpiece'
   ],
   'potw-1013': [
     'potw-1013',
     'potw-1012',
+    'potw-1012-counterfeit',
     'potw-1012-artisan',
     'potw-1013-masterpiece'
   ],
@@ -1337,16 +1339,25 @@ export default
   'potw-1025': [ 'potw-1025' ],
   'potw-925-family_of_three': [ 'potw-925-family_of_three' ],
   'potw-982-three_segment': [ 'potw-982-three_segment' ],
+  'potw-1012-counterfeit': [
+    'potw-1012-counterfeit',
+    'potw-1013',
+    'potw-1012',
+    'potw-1012-artisan',
+    'potw-1013-masterpiece'
+  ],
   'potw-1012-artisan': [
     'potw-1012-artisan',
     'potw-1013',
     'potw-1012',
+    'potw-1012-counterfeit',
     'potw-1013-masterpiece'
   ],
   'potw-1013-masterpiece': [
     'potw-1013-masterpiece',
     'potw-1013',
     'potw-1012',
+    'potw-1012-counterfeit',
     'potw-1012-artisan'
   ]
 }

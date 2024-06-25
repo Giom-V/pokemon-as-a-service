@@ -142,26 +142,12 @@ echo "
 (async () => {
   try {
     const x: string[] = [
-      // 'potw-128-blaze_breed-shiny',
-      // 'potw-1005',
-      // 'potw-1007',
-      // 'potw-1008',
-      // 'potw-128-aqua_breed-shiny'
-      // 'potw-1000',
-      // 'potw-1001',
-      // 'potw-1002',
-      // 'potw-1003',
-      // 'potw-1004',
-      // 'potw-1012-counterfeit',
-      // 'potw-925-family_of_three',
-      // 'potw-080-galarian-shiny',
-      // 'potw-1010',
-      // 'potw-234-alpha',
-      // 'potw-234-alpha-shiny',
-      // 'potw-901-blood_moon',
-      // 'potw-977-titan',
-      // 'potw-982-three_segment-shiny',
-      'potw-900-alpha-shiny',
+      // 'potw-1013-unremarkable',
+      // 'potw-925-family_of_four-shiny',
+      'potw-1012-artisan',
+      'potw-1012-counterfeit-shiny',
+      'potw-1013-masterpiece',
+      'potw-1013-unremarkable-shiny',
     ]
 
     for (const y of x) {
