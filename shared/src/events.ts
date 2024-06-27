@@ -76,17 +76,32 @@ export const Events = {
   }),
   'SOLAR_ECLIPSE': assert<Event>({
     title: 'Solar Eclipse',
-    description: 'The moon is in charge now.',
+    description: 'Step aside sun. The moon is in charge now.',
     encounterHoldItems: ['starpiece'],
     frequentSpecies: [P.Lunatone],
     other: [
       'Lycanroc may appear in Ultra Balls',
       'A legendary Pokémon may be found in the wild!',
+      'A legendary Pokémon may be found in 5-Star Raids!',
     ],
-    shinyRate: 1,
+    shinyRate: 1.1,
     isActive: (user) => {
       const {location} = user
-      return isEclipse(Globe[location])
+      return isEclipse(Globe[location ?? 'US-MTV'])
+    }
+  }),
+  'METEOR_SHOWER': assert<Event>({
+    title: 'Meteor Shower',
+    description: 'Look up to the skies. Stars are shooting across in vivid colors.',
+    encounterHoldItems: ['starpiece'],
+    frequentSpecies: [P.Minior],
+    other: [
+      'A mythical Pokémon may be found in 5-Star Raids!'
+    ],
+    shinyRate: 1.1,
+    isActive: (user) => {
+      const {location} = user
+      return isEclipse(Globe[location ?? 'US-MTV'])
     }
   }),
   'BUG_CATCHING': assert<Event>({

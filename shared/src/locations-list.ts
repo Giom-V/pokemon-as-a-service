@@ -314,28 +314,34 @@ export function isLocationMassiveOutbreak(location: Location, forecast?: Weather
  * In this game, a solar eclipse will occur every full moon but in different
  * locations. Technically this isn't how it happens in real life, but can lead
  * to different and interesting gameplay.
- * 
- * When there is a full moon, then the latitude also needs to be computed. The
- * latitude decade combined with a synthetic timing metric determines if the
- * eclipse can be spotted in that location.
  *
- * As there are huge gaps in land, like the oceans, it's possible eclipses may
- * not occur in any given month. In PotW, latitudes techincally just go between
- * -41 and 61 (decades -5 to 6).
- * 
- * Also, an eclipse needs to happen during the day or you wouldn't notice it
- * in the first place lol.
+ * When there is a full moon, the location that is currently 'high noon' will
+ * experience an eclipse. This means the eclipse will travel across the world,
+ * activating short-term bonuses.
  */
 export function isEclipse(location: Location): boolean {
-  if (timeOfDay(location) !== 'Day') return false
-  const lonDecade = Math.floor(location.longitude / 10)
   let st = spacetime()
   st = st.goto(location.timezone)
-  const year = st.year()
-  const month = st.month()
-  const eclipsePeriod = (year - 1) * 12 + month
-  const eclipseOverflow = eclipsePeriod % 36 // Divided into 36 longitude decades
-  return lonDecade === eclipseOverflow
+  const moon = SunCalc.getMoonIllumination(st.date())
+  if (moon < 0.47 || moon > 0.53) return false // Not absolute full moon
+  if (st.hour() !== 12) return false // Not high noon
+  if (st.minute() > 30) return false // Too far past noon
+  return true // Oh boy! Exciting!
+}
+
+/**
+ * In this game, a meteor occurs at 10pm-12am in each location during
+ * the third-phase of the moon. During this period, Minior will shoot
+ * across the sky and will land in different locations based on the
+ * region.
+ */
+export function isMeteorShower(location: Location): boolean {
+  let st = spacetime()
+  st = st.goto(location.timezone)
+  const moon = SunCalc.getMoonIllumination(st.date())
+  if (moon < 0.72 || moon > 0.78) return false // Not third-phase moon
+  if (st.hour() < 20) return false // Not 10pm
+  return true // Oh boy! Exciting!
 }
 
 export const Globe = {

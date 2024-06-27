@@ -1,6 +1,6 @@
 import { Users } from './db-types'
 import { TeamsBadge, MATCH_REQS, Potw } from '../../shared/src/badge2'
-import { season, Location, WeatherType, TerrainType, RegionType, TimeOfDay, timeOfDay, isDusk, Tides, LocationId, Globe, getTidesByLocation, isLocationMassiveOutbreak, isEclipse } from '../../shared/src/locations-list'
+import { season, Location, WeatherType, TerrainType, RegionType, TimeOfDay, timeOfDay, isDusk, Tides, LocationId, Globe, getTidesByLocation, isLocationMassiveOutbreak, isEclipse, isMeteorShower } from '../../shared/src/locations-list'
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc, PokemonForm, PokemonGender } from '../../shared/src/pokemon/types'
 import { CLEAR_BELL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_SM, CATCH_CHARM_SV } from '../../shared/src/quests'
@@ -487,7 +487,14 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Wimpod, {gate: CATCH_CHARM_XY, weather: 'Fog', item: ['zbuginium']}, p))
   list.push(...addIf(P.Sandygast, {gate: CATCH_CHARM_XY, terrain: 'Beach', item: ['zghostium'], tide: 'Low Tide'}, p))
   list.push(...addIf(P.Meltan, {gate: CATCH_CHARM_XY, item: ['meltanbox'], others: [p.user.lastLocations?.includes(p.user.location) ?? true]}, p))
-
+  list.push(...addIf(Potw(P.Minior, {form: 'blue_core'}), {gate: CATCH_CHARM_XY, region: 'North America', event: 'METEOR_SHOWER'}, p))
+  list.push(...addIf(Potw(P.Minior, {form: 'green_core'}), {gate: CATCH_CHARM_XY, region: 'North Europe', event: 'METEOR_SHOWER'}, p))
+  list.push(...addIf(Potw(P.Minior, {form: 'indigo_core'}), {gate: CATCH_CHARM_XY, region: 'South America', event: 'METEOR_SHOWER'}, p))
+  list.push(...addIf(Potw(P.Minior, {form: 'red_core'}), {gate: CATCH_CHARM_XY, region: 'Africa / Middle East', event: 'METEOR_SHOWER'}, p))
+  list.push(...addIf(Potw(P.Minior, {form: 'orange_core'}), {gate: CATCH_CHARM_XY, region: 'Mediterranean', event: 'METEOR_SHOWER'}, p))
+  list.push(...addIf(Potw(P.Minior, {form: 'yellow_core'}), {gate: CATCH_CHARM_XY, region: 'Pacific Islands', event: 'METEOR_SHOWER'}, p))
+  list.push(...addIf(Potw(P.Minior, {form: 'yellow_core'}), {gate: CATCH_CHARM_XY, region: 'Australia / New Zealand', event: 'METEOR_SHOWER'}, p))
+  list.push(...addIf(Potw(P.Minior, {form: 'violet_core'}), {gate: CATCH_CHARM_XY, region: 'Asia', event: 'METEOR_SHOWER'}, p))
   // Galar
   list.push(...addIf(P.Grookey, {gate: CATCH_CHARM_SM, terrain: 'Gardens'}, p))
   list.push(...addIf(P.Scorbunny, {gate: CATCH_CHARM_SM, terrain: 'Grasslands'}, p))
