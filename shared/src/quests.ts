@@ -1591,18 +1591,18 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
   return legendaryDate.getUTCMonth() === 5 && // June (5)
-    legendaryDate.getUTCDate() <= 28 // June 28th
+    legendaryDate.getUTCDate() <= 30 // June 30th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'ogerpon1',
-  badge: 'potw-1017-shiny',
-  boss: Potw(P.Ogerpon, {shiny: true, var: 1}),
-  title: 'Mightiest Shiny Ogerpon',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'paradoxes1',
+  badge: 'potw-1020',
+  boss: Potw(P.Gouging_Fire, {shiny: true, var: 1}),
+  title: 'Mightiest Shiny Gouging Fire & Raging Bolt',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against a shiny Ogerpon.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Gouging Fire and Raging Bolt.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{

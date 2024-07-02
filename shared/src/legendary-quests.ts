@@ -2849,7 +2849,7 @@ export const TapuLele: LegendaryQuest = {
     msg: "Obtain a TM in which the user strikes the opponent with water."
   }, {
     completed: requireItem('tm-Burn Up'),
-    msg: "Obtain a TM in whichthe user from a Fire-type to something else."
+    msg: "Obtain a TM in which the user from a Fire-type to something else."
   }, {
     completed: requireItem('tm-Solar Blade'),
     msg: "Obtain a TM in which the user slashes with solar energy."
