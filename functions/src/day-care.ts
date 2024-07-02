@@ -430,7 +430,8 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     // Create an egg
     const egg: EggDoc = {
       hatch: Date.now() / 1000 + WEEK_S,
-      species: eggSpecies
+      species: eggSpecies,
+      badgeId: Badge.fromLegacy(eggSpecies).toString(),
     }
     // choose one item for egg hatch time
     if (specials.hatchTime) {
