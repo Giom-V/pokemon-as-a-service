@@ -971,7 +971,7 @@ export const johtoBuilder = {
     "eggBase": "potw-177", eggCycles: 20,
     eggGroup: ['Flying'],
     tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Sky Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'],
-    shiny: 'WILD', weight: 15,
+    shiny: 'WILD', weight: 15, release: 'greatball',
   }),
   "potw-179": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],

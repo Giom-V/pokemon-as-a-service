@@ -3272,6 +3272,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [['Dark Pulse', 'Rock Slide', 'Thunderbolt'],
       ['Blizzard', 'Thunder', 'Fire Blast'],
+      ['Meteor Beam', 'Steel Beam', 'Signal Beam'],
     ],
   })
 }

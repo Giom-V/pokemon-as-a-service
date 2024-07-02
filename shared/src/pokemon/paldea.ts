@@ -101,6 +101,7 @@ export const paldeaBuilder = {
       ['Slash', 'Hone Claws'],
       ['Sucker Punch', 'Helping Hand'],
       ['Grass Pledge', 'Acrobatics', 'Tail Whip'],
+      ['Disarming Voice', 'Fake Tears'],
     ],
   }),
   'potw-907': ensurePkmnBuilder({
@@ -123,6 +124,7 @@ export const paldeaBuilder = {
       ['Slash', 'Hone Claws'],
       ['Sucker Punch', 'Leech Seed'],
       ['Grass Pledge', 'Acrobatics', 'Tail Whip'],
+      ['Disarming Voice', 'Fake Tears'],
     ],
   }),
   'potw-908': ensurePkmnBuilder({
@@ -146,6 +148,7 @@ export const paldeaBuilder = {
       ['Play Rough', 'Grassy Terrain'],
       ['Low Sweep', 'Trick'],
       ['Frenzy Plant', 'Throat Chop', 'Power Gem', 'Toxic Spikes'],
+      ['Petal Blizzard', 'Disarming Voice', 'Fake Tears'],
     ],
   }),
   'potw-909': ensurePkmnBuilder({
@@ -166,6 +169,7 @@ export const paldeaBuilder = {
       ['Snarl', 'Yawn'],
       ['Disarming Voice', 'Helping Hand'],
       ['Fire Pledge', 'Seed Bomb', 'Will-O-Wisp'],
+      ['Uproar', 'Slack Off'],
     ],
   }),
   'potw-910': ensurePkmnBuilder({
@@ -186,6 +190,7 @@ export const paldeaBuilder = {
       ['Snarl', 'Roar'],
       ['Belch', 'Curse'],
       ['Fire Pledge', 'Seed Bomb', 'Will-O-Wisp'],
+      ['Uproar', 'Slack Off'],
     ],
   }),
   'potw-911': ensurePkmnBuilder({
@@ -203,9 +208,10 @@ export const paldeaBuilder = {
       'Blast Burn', 'Sunny Day', 'Substitute', 'Endure', 'Imprison', 
     ],
     novelMoves: [[],
-      ['Snarl', 'Will-O-Wisp'],
+      ['Snarl', 'Roar'],
       ['Belch', 'Curse'],
       ['Blast Burn', 'Seed Bomb', 'Will-O-Wisp'],
+      ['Heat Wave', 'Hyper Voice', 'Slack Off'],
     ],
   }),
   'potw-912': ensurePkmnBuilder({
@@ -226,6 +232,7 @@ export const paldeaBuilder = {
       ['Wing Attack', 'Work Up'],
       ['Rapid Spin', 'Helping Hand'],
       ['Water Pledge', 'Air Cutter', 'Psych Up'],
+      ['Disarming Voice', 'Roost'],
     ],
   }),
   'potw-913': ensurePkmnBuilder({
@@ -247,6 +254,7 @@ export const paldeaBuilder = {
       ['Acrobatics', 'Work Up'],
       ['Low Sweep', 'Misty Terrain'],
       ['Water Pledge', 'Air Cutter', 'Psych Up'],
+      ['Disarming Voice', 'Roost'],
     ],
   }),
   'potw-914': ensurePkmnBuilder({
@@ -269,6 +277,7 @@ export const paldeaBuilder = {
       ['Acrobatics', 'Feather Dance'],
       ['U-turn', 'Misty Terrain'],
       ['Hydro Cannon', 'Air Cutter', 'Psych Up'],
+      ['Surf', 'Disarming Voice', 'Roost'],
     ],
   }),
   'potw-915': ensurePkmnBuilder({
@@ -832,6 +841,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Lick', 'Roar'],
+      ['Fire Fang', 'Fake Tears'],
     ],
   }),
   'potw-943': ensurePkmnBuilder({
@@ -851,6 +861,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Jaw Lock', 'Reversal', 'Swagger'],
+      ['Fire Fang', 'Fake Tears'],
     ],
   }),
   'potw-944': ensurePkmnBuilder({
@@ -988,6 +999,8 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['X-Scissor', 'Swords Dance'],
+      ['Vise Grip', 'Block'],
+      // ['Guillotine', 'Iron Defense'],
     ],
   }),
   'potw-951': ensurePkmnBuilder({
@@ -1085,6 +1098,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Peck', 'Baby-Doll Eyes'],
+      ['Psybeam', 'Uproar', 'Trick'],
     ],
   }),
   'potw-956': ensurePkmnBuilder({
@@ -1105,6 +1119,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Pluck', 'Baby-Doll Eyes'],
+      ['Energy Ball', 'Trick'],
     ],
   }),
   'potw-957': ensurePkmnBuilder({
@@ -1411,6 +1426,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Dig', 'Roar'],
+      ['Shadow Sneak', 'Psychic Fangs', 'Disable'],
     ],
   }),
   'potw-972': ensurePkmnBuilder({
@@ -1430,6 +1446,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Play Rough', 'Charm'],
+      ['Psychic Fangs', 'Destiny Bond'],
     ],
   }),
   'potw-973': ensurePkmnBuilder({
@@ -1505,7 +1522,8 @@ export const paldeaBuilder = {
       'Psychic Terrain', 
     ],
     novelMoves: [[],
-      ['Crunch', 'Fillet Away']
+      ['Crunch', 'Fillet Away'],
+      ['Drill Run', 'Psychic Terrain'],
     ],
   }),
   'potw-977': ensurePkmnBuilder({
@@ -1664,7 +1682,7 @@ export const paldeaBuilder = {
   }),
   'potw-984': ensurePkmnBuilder({
     species: 'Great Tusk', type1: 'Ground', type2: 'Fighting', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 320,
     eggGroup: [], eggCycles: 25,
     pokedex: `Sightings of this Pokémon have occurred in recent years. The name Great Tusk was taken from a creature listed in a certain book.`,
@@ -1684,7 +1702,7 @@ export const paldeaBuilder = {
   }),
   'potw-985': ensurePkmnBuilder({
     species: 'Scream Tail', type1: 'Fairy', type2: 'Psychic', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 8,
     eggGroup: [], eggCycles: 25,
     pokedex: `There has been only one reported sighting of this Pokémon. It resembles a mysterious creature depicted in an old expedition journal.`,
@@ -1706,7 +1724,7 @@ export const paldeaBuilder = {
   }),
   'potw-986': ensurePkmnBuilder({
     species: 'Brute Bonnet', type1: 'Grass', type2: 'Dark', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 21,
     eggGroup: [], eggCycles: 25,
     pokedex: `It is possible that the creature listed as Brute Bonnet in a certain book could actually be this Pokémon.`,
@@ -1717,7 +1735,10 @@ export const paldeaBuilder = {
       'Leaf Storm', 'Close Combat', 'Giga Impact', 'Body Press', 'Payback', 
       'Trailblaze', 'Dark Pulse', 'Protect', 'Confuse Ray', 'Sunny Day', 
       'Ingrain', 'Substitute', 'Endure', 'Grassy Terrain', 'Taunt',
-    ]
+    ],
+    novelMoves: [[],
+      ['Clear Smog', 'Rage Powder'],
+    ],
   }),
   'potw-987': ensurePkmnBuilder({
     species: 'Flutter Mane', type1: 'Ghost', type2: 'Fairy', 
@@ -1734,7 +1755,11 @@ export const paldeaBuilder = {
       'Confuse Ray', 'Calm Mind', 'Sunny Day', 'Charm', 'Trick Room', 
       'Wish', 'Substitute', 'Endure', 'Imprison', 'Misty Terrain', 
       'Taunt', 'Fake Tears', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem', 'Wish'],
+      // ['Mystical Fire', 'Confuse Ray'],
+    ],
   }),
   'potw-988': ensurePkmnBuilder({
     species: 'Slither Wing', type1: 'Bug', type2: 'Fighting', 
@@ -1749,8 +1774,10 @@ export const paldeaBuilder = {
       'Close Combat', 'Giga Impact', 'Body Press', 'Trailblaze', 'Stomp', 
       'Superpower', 'Protect', 'Will-O-Wisp', 'Poison Powder', 'Bulk Up', 
       'Sunny Day', 'Rain Dance', 'Sandstorm', 'Substitute', 'Endure', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Flame Charge', 'Poison Powder'],
+    ],
   }),
   'potw-989': ensurePkmnBuilder({
     species: 'Sandy Shocks', type1: 'Electric', type2: 'Ground', 
@@ -1767,11 +1794,14 @@ export const paldeaBuilder = {
       'Volt Switch', 'Sand Tomb', 'Protect', 'Thunder Wave', 'Iron Defense', 
       'Screech', 'Metal Sound', 'Sunny Day', 'Sandstorm', 'Reflect', 
       'Light Screen', 'Substitute', 'Endure', 'Electric Terrain', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Heavy Slam', 'Metal Sound'],
+    ],
   }),
   'potw-990': ensurePkmnBuilder({
     species: 'Iron Treads', type1: 'Ground', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 240,
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon closely resembles a scientific weapon that a paranormal magazine claimed was sent to this planet by aliens.`,
@@ -1786,11 +1816,12 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Megahorn', 'Electric Terrain'],
+      // var3 should all have E-Terrain/S-Day
     ],
   }),
   'potw-991': ensurePkmnBuilder({
     species: 'Iron Bundle', type1: 'Ice', type2: 'Water', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 11,
     eggGroup: [], eggCycles: 25,
     pokedex: `Its shape is similar to a robot featured in a paranormal magazine article. The robot was said to have been created by an ancient civilization.`,
@@ -1808,7 +1839,7 @@ export const paldeaBuilder = {
   }),
   'potw-992': ensurePkmnBuilder({
     species: 'Iron Hands', type1: 'Fighting', type2: 'Electric', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 380.7,
     eggGroup: [], eggCycles: 25,
     pokedex: `It is very similar to a cyborg covered exclusively by a paranormal magazine. The cyborg was said to be the modified form of a certain athlete.`,
@@ -1840,8 +1871,10 @@ export const paldeaBuilder = {
       'Giga Impact', 'Dragon Pulse', 'Fly', 'Dark Pulse', 'Protect', 
       'Metal Sound', 'Sunny Day', 'Rain Dance', 'Tailwind', 'Knock Off', 
       'Substitute', 'Work Up', 'Endure', 'Electric Terrain', 'Taunt', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Dragon Pulse', 'Roar'],
+    ],
   }),
   'potw-994': ensurePkmnBuilder({
     species: 'Iron Moth', type1: 'Fire', type2: 'Poison', 
@@ -1857,7 +1890,10 @@ export const paldeaBuilder = {
       'Dazzling Gleam', 'Pounce', 'Fire Spin', 'Protect', 'Confuse Ray', 
       'Agility', 'Screech', 'Metal Sound', 'Sunny Day', 'Light Screen', 
       'Substitute', 'Endure', 'Electric Terrain', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Bug Buzz', 'Metal Sound'],
+    ],
   }),
   'potw-995': ensurePkmnBuilder({
     species: 'Iron Thorns', type1: 'Rock', type2: 'Electric', 
@@ -1875,7 +1911,10 @@ export const paldeaBuilder = {
       'Sand Tomb', 'Protect', 'Thunder Wave', 'Dragon Dance', 'Swords Dance', 
       'Iron Defense', 'Screech', 'Sunny Day', 'Rain Dance', 'Sandstorm', 
       'Substitute', 'Endure', 'Electric Terrain', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Fang', 'Sandstorm'],
+    ],
   }),
   'potw-996': ensurePkmnBuilder({
     species: 'Frigibax', type1: 'Dragon', type2: 'Ice', 
@@ -1934,7 +1973,7 @@ export const paldeaBuilder = {
   }),
   'potw-999': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
-    shiny: 'FALSE', weight: 3.8, syncableForms: ['chest', 'roaming'], needForm: 'chest',
+    shiny: 'SYNCABLE', weight: 3.8, syncableForms: ['chest', 'roaming'], needForm: 'chest',
     tiers: [],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.`,
@@ -1953,7 +1992,7 @@ export const paldeaBuilder = {
   }),
   'potw-999-chest': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
-    shiny: 'FALSE', weight: 3.8,
+    shiny: 'SYNCABLE', weight: 3.8,
     tiers: ['Terastallize Cup', 'Treasure Cup'],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.`,
@@ -1969,7 +2008,7 @@ export const paldeaBuilder = {
   }),
   'potw-999-roaming': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
-    shiny: 'FALSE', weight: 3.8,
+    shiny: 'SYNCABLE', weight: 3.8,
     tiers: ['Terastallize Cup', 'Treasure Cup'],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born from passion that seeped into a coin. It wanders, apparently seeking to return to the treasure chest it once inhabited.`,
@@ -2018,7 +2057,10 @@ export const paldeaBuilder = {
       'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen', 'Tickle', 
       'Ingrain', 'Knock Off', 'Substitute', 'Leech Seed', 'Endure', 
       'Grassy Terrain', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Body Press', 'Charm'], // Tablets of Ruin
+    ],
   }),
   'potw-1002': ensurePkmnBuilder({
     species: 'Chien-Pao', type1: 'Dark', type2: 'Ice', 
@@ -2033,6 +2075,9 @@ export const paldeaBuilder = {
       'Giga Impact', 'Payback', 'Ice Spinner', 'Dark Pulse', 'Protect', 
       'Swords Dance', 'Rain Dance', 'Haze', 'Substitute', 'Endure', 
       'Mist', 'Taunt', 
+    ],
+    novelMoves: [[],
+      ['Sacred Sword', 'Screech'], // Sword of Ruin
     ]
   }),
   'potw-1003': ensurePkmnBuilder({
@@ -2049,7 +2094,10 @@ export const paldeaBuilder = {
       'Giga Impact', 'Body Press', 'Mud Shot', 'Payback', 'Stomp', 
       'Dark Pulse', 'Sand Tomb', 'Protect', 'Sunny Day', 'Sandstorm', 
       'Substitute', 'Endure', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Eerie Impulse'], // Vessel of Ruin
+    ],
   }),
   'potw-1004': ensurePkmnBuilder({
     species: 'Chi-Yu', type1: 'Dark', type2: 'Fire', 
@@ -2064,8 +2112,10 @@ export const paldeaBuilder = {
       'Flame Wheel', 'Payback', 'Dark Pulse', 'Fire Spin', 'Protect', 
       'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Nasty Plot', 'Sunny Day', 
       'Reflect', 'Light Screen', 'Substitute', 'Endure', 'Taunt', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Bounce', 'Fake Tears'], // Beads of Ruin
+    ],
   }),
   'potw-1005': ensurePkmnBuilder({
     species: 'Roaring Moon', type1: 'Dragon', type2: 'Dark', 
@@ -2082,7 +2132,10 @@ export const paldeaBuilder = {
       'Body Press', 'Dark Pulse', 'Fire Spin', 'Protect', 'Dragon Dance', 
       'Draco Meteor', 'Sunny Day', 'Tailwind', 'Knock Off', 'Substitute', 
       'Endure', 'Taunt', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Flamethrower', 'Dragon Dance'],
+    ],
   }),
   'potw-1006': ensurePkmnBuilder({
     species: 'Iron Valiant', type1: 'Fairy', type2: 'Fighting', 
@@ -2101,8 +2154,10 @@ export const paldeaBuilder = {
       'Agility', 'Reflect', 'Light Screen', 'Trick Room', 'Knock Off', 
       'Substitute', 'Wide Guard', 'Quick Guard', 'Endure', 'Imprison', 
       'Electric Terrain', 'Misty Terrain', 'Psychic Terrain', 'Taunt', 'Double Team', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Leaf Blade', 'Wide Guard'],
+    ],
   }),
   'potw-1007': ensurePkmnBuilder({
     species: 'Koraidon', type1: 'Fighting', type2: 'Dragon', 

@@ -237,6 +237,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Ancient Power', 'Trick Room'],
       ['Sheer Cold', 'Hypnosis'],
+      ['Weather Ball', 'Psycho Shift']
     ],
   }),
   'potw-145-galarian': ensurePkmnBuilder({
@@ -260,6 +261,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Ancient Power', 'Detect'],
       ['Wild Charge', 'Quick Guard'],
+      ['Weather Ball', 'Whirlwind'],
     ],
   }),
   'potw-146-galarian': ensurePkmnBuilder({
@@ -283,6 +285,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Ancient Power', 'Nasty Plot'],
       ['Solar Beam', 'Sunny Day'],
+      ['Weather Ball', 'Curse'],
     ],
   }),
   'potw-199-galarian': ensurePkmnBuilder({
@@ -1600,7 +1603,7 @@ export const galarBuilder = {
   'potw-855': ensurePkmnBuilder({
     species: 'Polteageist', type1: 'Ghost', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 0.4, needForm: true, syncableForms: [...Array(9).fill('phony'), 'antique'],
+    weight: 0.4, needForm: true, syncableForms: [...Array(9).fill('phony'), 'antique'], release: 'greatball',
     eggBase: 'potw-854', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     pokedex: `This species lives in antique teapots. Most pots are forgeries, but on rare occasions, an authentic work is found.`,
     hp: 60, attack: 65, defense: 65, spAttack: 134, spDefense: 114, speed: 70,
@@ -1671,7 +1674,7 @@ export const galarBuilder = {
   'potw-858': ensurePkmnBuilder({
     species: 'Hatterene', type1: 'Psychic', type2: 'Fairy', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 5.1,
+    weight: 5.1, release: 'greatball',
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It emits psychic power strong enough to cause headaches as a deterrent to the approach of others.`,
     hp: 57, attack: 90, defense: 95, spAttack: 136, spDefense: 103, speed: 29,
@@ -1747,7 +1750,7 @@ export const galarBuilder = {
   'potw-861': ensurePkmnBuilder({
     species: 'Grimmsnarl', type1: 'Dark', type2: 'Fairy', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 61,
+    weight: 61, release: 'greatball',
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
     pokedex: `With the hair wrapped around its body helping to enhance its muscles, this Pokémon can overwhelm even Machamp.`,
     hp: 95, attack: 120, defense: 65, spAttack: 95, spDefense: 75, speed: 60,
@@ -1776,7 +1779,7 @@ export const galarBuilder = {
   'potw-862': ensurePkmnBuilder({
     species: 'Obstagoon', type1: 'Dark', type2: 'Normal', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
-    weight: 46,
+    weight: 46, release: 'greatball',
     eggBase: 'potw-263-galarian', eggGroup: [], eggCycles: 15,
     pokedex: `Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout—this move is known as Obstruct.`,
     hp: 93, attack: 90, defense: 101, spAttack: 60, spDefense: 81, speed: 95,
@@ -1801,7 +1804,7 @@ export const galarBuilder = {
   'potw-863': ensurePkmnBuilder({
     species: 'Perrserker', type1: 'Steel', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
-    weight: 28,
+    weight: 28, release: 'greatball',
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `What appears to be an iron helmet is actually hardened hair. This Pokémon lives for the thrill of battle.`,
     hp: 70, attack: 110, defense: 100, spAttack: 50, spDefense: 60, speed: 50,
@@ -1827,7 +1830,7 @@ export const galarBuilder = {
   'potw-864': ensurePkmnBuilder({
     species: 'Cursola', type1: 'Ghost', 
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
-    weight: 0.4,
+    weight: 0.4, release: 'greatball',
     eggBase: 'potw-222-galarian', eggGroup: ['Water 1', 'Water 3'], eggCycles: 20,
     pokedex: `Its shell is overflowing with its heightened otherworldly energy. The ectoplasm serves as protection for this Pokémon's core spirit.`,
     hp: 60, attack: 95, defense: 50, spAttack: 145, spDefense: 130, speed: 30,
@@ -2360,6 +2363,7 @@ export const galarBuilder = {
       ['Icicle Crash', 'Pluck', 'Charge'],
       ['Ice Fang', 'Thunder Wave'],
       ['Iron Head', 'Sunny Day'],
+      ['Discharge', 'Blizzard', 'Hyper Voice', 'Rest'],
     ],
   }),
   'potw-882': ensurePkmnBuilder({
@@ -2376,12 +2380,12 @@ export const galarBuilder = {
       'Bulldoze', 'Rock Blast', 'Giga Impact', 'Liquidation', 'Dragon Pulse', 
       'Surf', 'Whirlpool', 'Waterfall', 'Stomp', 'Ancient Power', 
       'Protect', 'Draco Meteor', 'Rain Dance', 'Substitute', 'Endure', 
-      
     ],
     novelMoves: [[],
       ['Super Fang', 'Protect'],
       ['Psychic Fangs', 'Rain Dance'],
       ['Outrage', 'Rest'],
+      ['Brutal Swing', 'Endure'],
     ],
   }),
   'potw-883': ensurePkmnBuilder({
@@ -2404,6 +2408,7 @@ export const galarBuilder = {
       ['Icicle Crash', 'Super Fang', 'Protect'],
       ['Psychic Fangs', 'Rain Dance'],
       ['Iron Head', 'Rest'],
+      ['Surf', 'Blizzard', 'Rock Slide', 'Aurora Veil'],
     ],
   }),
   'potw-884': ensurePkmnBuilder({
