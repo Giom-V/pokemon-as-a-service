@@ -3,6 +3,14 @@ import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild } fro
 const STAR_SMALL = 3
 const STAR_LARGE = 6
 
+interface Star {
+  x: number
+  y: number
+  length: number
+  speed: number
+  opacity: 1
+}
+
 @Component({
   selector: 'app-constellation',
   templateUrl: './constellation.component.html',
@@ -12,12 +20,43 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
   @Input('uid') uid?: string
   @ViewChild('canvas') canvas: ElementRef<HTMLCanvasElement>
   flicker?: any
+  shootingStars: Star[] = []
 
   ngAfterViewInit() {
     let frame = 0
+    this.shootingStars.push({
+      x: 400,
+      y: 0,
+      length: 30,
+      speed: 12,
+      opacity: 1,
+    }, {
+      x: 300,
+      y: -200,
+      length: 34,
+      speed: 14,
+      opacity: 1,
+    }, {
+      x: 500,
+      y: -170,
+      length: 28,
+      speed: 10,
+      opacity: 1,
+    })
     this.flicker = setInterval(() => {
       this.drawConstellationTurtonator(++frame)
-      this.dotUserStars(this.uid)
+      this.dotUserStars(this.uid, frame)
+      for (let i = 0; i < this.shootingStars.length; i++) {
+        const star = this.shootingStars[i]
+        this.drawShootingStar(star);
+        star.x -= star.speed
+        star.y += star.speed;
+        star.opacity -= 0.01; // Fade out
+
+        if (star.opacity <= 0 || star.y > 480) {
+          // We're done
+        }
+      }
     }, 140)
   }
 
@@ -48,7 +87,7 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
    * Add stars in the background of the constellation based on the user ID.
    * Every user will have a slightly different constellation.
    */
-  dotUserStars(uid: string = '') {
+  dotUserStars(uid: string = '', frame: number) {
     let row = 0
     let col = 0
     // Firebase UIDs have 64 possibilities
@@ -57,12 +96,23 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     const ctx = this.canvas!.nativeElement.getContext('2d')
     if (ctx === null) return
 
+    let opacity = '9F'
+    if (frame < 15) {
+      opacity = [
+        '09', '0F', '19', '1F',
+        '29', '2F', '39', '3F',
+        '49', '4F', '59', '5F',
+        '6F', '7F', '8F',
+      ][frame]
+    }
+
     for (const char of uid) {
       // Iterate through each character
       const offset = firebaseUids.indexOf(char)
       const radius = offset % 3 + 1
-      ctx.fillStyle = '#ffffff99'
-      ctx.strokeStyle = '#ffffff99'
+
+      ctx.fillStyle = `#ffffff${opacity}`
+      ctx.strokeStyle = `#ffffff${opacity}`
       ctx.beginPath()
       ctx.ellipse(Math.min(col * 64 + offset, 477), row * 120 + offset * 2, radius, radius, 0, 0, 360)
       ctx.closePath()
@@ -79,6 +129,19 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
         col++
       }
     }
+  }
+
+  drawShootingStar(star: Star) {
+    if (!this.canvas) return
+    const ctx = this.canvas!.nativeElement.getContext('2d')
+    if (ctx === null) return
+
+    ctx.beginPath();
+    ctx.moveTo(star.x, star.y);
+    ctx.lineTo(star.x + star.length, star.y - star.length); 
+    ctx.strokeStyle = `rgba(255, 255, 255, ${star.opacity})`;
+    // White with varying opacity
+    ctx.stroke();
   }
 
   drawConstellationTurtonator(frame: number) {
