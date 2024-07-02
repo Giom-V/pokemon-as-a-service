@@ -12,34 +12,31 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Girafarig,
+  P.Larvitar,
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
  *
-Slowpoke¹, Slowpoke², Slowpoke³  (Send: Slowpoke³, Slowpoke¹, Slowbro³, Slowbro², Slowpoke², Slowking², Slowking¹, Slowking³, Slowbro¹) (2)
-Nidoran♂¹, Nidoran♀¹, Nidoran♂², Nidoran♀², Nidoran♂³, Nidoran♀³, Nidoran♂⁴, Nidoran♀⁴  (Send: Nidorino⁴, Nidoran♂², Nidorino², Nidoran♂⁴, Nidoran♂¹, Nidoran♂³, Nidorino³, Nidorino¹) (2)
-439 (1)
-potw-453 Croagunk (1)
-Nickit¹, Nickit²  (Send: Nickit¹, Thievul¹, Thievul², Nickit²) (1)
-Pichu, Pichu¹, Cleffa, Cleffa¹, Cleffa²  (Send: Clefairy², Clefable², Clefairy, Raichu¹, Raichu Alolan¹, Clefairy¹, Pikachu¹, Raichu, Clefable, Clefable¹, Raichu Alolan, Pikachu) (1)
-Bounsweet¹, Bounsweet², Bounsweet³, Bounsweet⁴, Gossifleur³, Gossifleur⁴  (Send: Steenee², Steenee¹, Bounsweet¹, Bounsweet², Eldegoss³, Steenee⁴, Bounsweet³, Steenee³, Gossifleur³, Bounsweet⁴) (1)
-Tauros¹, Tauros², Tauros⁴, Snubbull³, Snubbull²  (Send: Tauros², Tauros¹, Granbull³, Tauros³, Tauros⁴) (1)
----
-Rotom¹, Rotom², Rotom³, Rotom⁴  (Send: Rotom Heat¹, Rotom⁴, Rotom Heat², Rotom², Rotom Mow², Rotom Mow⁴, Rotom Mow³, Rotom Wash⁴, Rotom¹, Rotom Frost⁴, Rotom Fan², Rotom Wash², Rotom Heat⁴, Rotom Wash¹, Rotom Frost³, Rotom Fan³, Rotom Frost¹, Rotom Heat³, Rotom Frost², Rotom Mow¹, Rotom Fan¹, Rotom Fan⁴, Rotom Wash³, Rotom³) (1)
+Larvitar¹, Larvitar², Larvitar³, Larvitar⁴  (Send: Larvitar³, Pupitar², Tyranitar², Larvitar⁴, Pupitar⁴, Tyranitar³, Larvitar², Pupitar³, Larvitar¹, Pupitar¹, Tyranitar¹, Tyranitar⁴) (2)
+Wailmer¹, Wailmer², Wailmer³, Wailmer⁴  (Send: Wailord³, Wailmer³, Wailord¹, Wailord², Wailord⁴, Wailmer², Wailmer⁴, Wailmer¹) (1)
+Bidoof¹ Male, Bidoof¹ Female, Bidoof² Male, Bidoof² Female, Bidoof³ Male, Bidoof³ Female, Bidoof⁴ Male, Bidoof⁴ Female  (Send: Bibarel² Female, Bidoof¹ Female, Bidoof² Male, Bibarel⁴ Female, Bibarel⁴ Male, Bibarel³ Female, Bibarel³ Male, Bidoof² Female, Bidoof³ Female, Bidoof⁴ Male, Bibarel¹ Male, Bidoof⁴ Female, Bidoof³ Male, Bibarel¹ Female, Bidoof¹ Male, Bibarel² Male) (1)
+potw-696-var1 Tyrunt (1)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Slowpoke, {var: 1}),
-  Potw(P.Slowpoke, {var: 2}),
-  Potw(P.Slowpoke, {var: 3}),
-  Potw(P.Slowbro, {var: 1}),
-  Potw(P.Slowbro, {var: 2}),
-  Potw(P.Slowbro, {var: 3}),
-  Potw(P.Slowking, {var: 1}),
-  Potw(P.Slowking, {var: 2}),
-  Potw(P.Slowking, {var: 3}),
+  Potw(P.Larvitar, {var: 1}),
+  Potw(P.Larvitar, {var: 2}),
+  Potw(P.Larvitar, {var: 3}),
+  Potw(P.Larvitar, {var: 4}),
+  Potw(P.Pupitar, {var: 1}),
+  Potw(P.Pupitar, {var: 2}),
+  Potw(P.Pupitar, {var: 3}),
+  Potw(P.Pupitar, {var: 4}),
+  Potw(P.Tyranitar, {var: 1}),
+  Potw(P.Tyranitar, {var: 2}),
+  Potw(P.Tyranitar, {var: 3}),
+  Potw(P.Tyranitar, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -486,4 +483,13 @@ export const history: BadgeId[] = [
   Potw(P.Electrode, {var: 2, form: 'hisuian'}),
   Potw(P.Electrode, {var: 3, form: 'hisuian'}),
   Potw(P.Electrode, {var: 4, form: 'hisuian'}),
+  Potw(P.Slowpoke, {var: 1}),
+  Potw(P.Slowpoke, {var: 2}),
+  Potw(P.Slowpoke, {var: 3}),
+  Potw(P.Slowbro, {var: 1}),
+  Potw(P.Slowbro, {var: 2}),
+  Potw(P.Slowbro, {var: 3}),
+  Potw(P.Slowking, {var: 1}),
+  Potw(P.Slowking, {var: 2}),
+  Potw(P.Slowking, {var: 3}),
 ]
