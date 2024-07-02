@@ -568,10 +568,10 @@ export class Badge {
    * ie. 'Charmander the Sociable'.
    * This is similar to `toLabel` but omits some details.
    */
-  toBattleTitle() {
+  toBattleTitle(): string {
     const dbRes = Pkmn.get(`potw-${this.id}`)
     if (!dbRes) {
-      return undefined
+      return 'Missingno'
     }
     let res = dbRes.species
     if (this.ribbons?.length) {

@@ -340,7 +340,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
               if (hostedPkmn.id === I.Finizen) {
                 hostedPkmn.id = I.Palafin
               }
-              return hostedPkmn
+              return hostedPkmn.toSprite()
             })()
             try {
               sendNotification(host, {
@@ -348,7 +348,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
                 category: 'PLAYER_EVENT',
                 body: 'Every player in the voyage has been marked as ready',
                 link: `/multiplayer/voyages?${voyageId}`,
-                icon: pkmn(icon).toSprite(),
+                icon: pkmn(icon),
               })
             } catch (e) {
               console.error(`Could not send ready notification to ${host.ldap}`)

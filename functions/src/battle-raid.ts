@@ -755,7 +755,7 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
   const opponentPokemon: Pokemon = {
     ...Pkmn.get(opponent)!,
     badge: Badge.fromLegacy(opponent),
-    title: badge.toBattleTitle(),
+    title: Badge.fromLegacy(opponent).toBattleTitle(),
     fainted: false,
     totalHp: (data.hp || 50) * 4,
     currentHp: (data.hp || 50) * 4,
