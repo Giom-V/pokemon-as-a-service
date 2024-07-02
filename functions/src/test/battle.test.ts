@@ -18,6 +18,7 @@ import { maxMovePower } from '../../../shared/src/dynamax';
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
   badge: Badge.fromLegacy('potw-129'),
+  title: 'Magikarp',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -45,6 +46,7 @@ const MAGIKARP: Pokemon = {
 const GOLEM: Pokemon = {
   species: 'Golem',
   badge: Badge.fromLegacy('potw-076'),
+  title: 'Golem',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -73,6 +75,7 @@ const GOLEM: Pokemon = {
 const ELECTRODE: Pokemon = {
   species: 'Electrode',
   badge: Badge.fromLegacy('potw-101'),
+  title: 'Electrode',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -100,6 +103,7 @@ const ELECTRODE: Pokemon = {
 const CUBONE: Pokemon = {
   species: 'Cubone',
   badge: Badge.fromLegacy('potw-104'),
+  title: 'Cubone',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -127,6 +131,7 @@ const CUBONE: Pokemon = {
 const TYRANITAR: Pokemon = {
   species: 'Tyranitar',
   badge: Badge.fromLegacy('potw-248'),
+  title: 'Tyranitar',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -155,6 +160,7 @@ const TYRANITAR: Pokemon = {
 const TYRANITAR_V1: Pokemon = {
   species: 'Tyranitar',
   badge: Badge.fromLegacy('potw-248'),
+  title: 'Tyranitar',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -182,6 +188,7 @@ const TYRANITAR_V1: Pokemon = {
 const DRAGONITE: Pokemon = {
   species: 'Dragonite',
   badge: Badge.fromLegacy('potw-149'),
+  title: 'Dragonite',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -210,6 +217,7 @@ const DRAGONITE: Pokemon = {
 const K_RAICHU: Pokemon = {
   species: 'Raichu',
   badge: Badge.fromLegacy('potw-026'),
+  title: 'Raichu',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -237,6 +245,7 @@ const K_RAICHU: Pokemon = {
 const A_RAICHU_V1: Pokemon = {
   species: 'Raichu',
   badge: Badge.fromLegacy('potw-026-alolan'),
+  title: 'Raichu',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -264,6 +273,7 @@ const A_RAICHU_V1: Pokemon = {
 const A_RAICHU_V4: Pokemon = {
   species: 'Raichu',
   badge: Badge.fromLegacy('potw-026-alolan'),
+  title: 'Raichu',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
@@ -291,6 +301,7 @@ const A_RAICHU_V4: Pokemon = {
 const LAPRAS_V4: Pokemon = {
   species: 'Lapras',
   badge: Badge.fromLegacy('potw-131'),
+  title: 'Lapras',
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
