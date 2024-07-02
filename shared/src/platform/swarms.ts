@@ -53,7 +53,7 @@ export const Swarms: Record<RegionType, BadgeId> = {
   'Asia': P.Charmander,
   'Australia / New Zealand': P.Houndour,
   'Mediterranean': Potw(P.Corsola,{form:'galarian'}),
-  'North America': P.Flabebe,
+  'North America': P.Flabébé,
   "North Europe": P.Abra,
   "Pacific Islands":P.Emolga,
   "South America":P.Glimmet,
