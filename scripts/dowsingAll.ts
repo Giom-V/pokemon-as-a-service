@@ -14,25 +14,20 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '601XVNfQONcVD20DL1oF', // potw-location-cave          potw-757
-  '7CIElIPjaKV5J6x4bX2J', // potw-npc-haircutbros          undefined
-  'SQmHl9nDFXGcX0SZ6SNx', // potw-encounter-headbutt          potw-012
-  'WK4S6RznnYlk9yGFj5xm', // potw-item-blueapricorn          lureball
-  'aBSYinel4YTMV2f3AUXY', // potw-npc-radio          undefined
-  'aXnOEG3Ol3S8psgsbgHq', // potw-encounter-honey          potw-420
-  'atrlT6SBKAs2cOPmqRG6', // potw-encounter-grass          potw-280
-  'e07Fa6AOurQl7xmgCayo', // potw-encounter-rocksmash          potw-618-galarian
-  'fyVI9foQrKm4KcHH9K5B', // potw-encounter-surfing          potw-339
-  'gPRHmvIIHGZdfGDSRkF0', // potw-npc-steven          leafstone
-  'jySKz4x793dc0pYKXZhf', // potw-npc-steven          potw-079
-  'mEgfaWYLr1Q1SobZVW2W', // potw-item-pokeball          pokeball
-  'svrRr66OjRKsRsZYY6yc', // potw-encounter-fishing          potw-456
-  'unown-potw-299', // undefined          undefined
-  'unown-potw-300', // undefined          undefined
-  'unown-potw-301', // undefined          undefined
-  'unown-potw-302', // undefined          undefined
-  'unown-potw-303', // undefined          undefined
-  'vWQhDFVE84tL1Sd5jp2b', // potw-encounter-egg          undefined
+  '2R5P3UsewfIew3NmoUXN', // potw-encounter-grass          potw-283
+  '9WF8V2Hh0TWuZLxRqjYl', // potw-encounter-rocksmash          potw-932
+  'CkuwJSWzZae2rsBL4aic', // potw-encounter-honey          potw-446
+  'RhtHwi0DZkS31vQElWoL', // potw-encounter-surfing          potw-341
+  'XZxVNYI0wRBd4qy9sDYR', // potw-encounter-egg          undefined
+  'XbKdIo0DiMfOWLBq28qB', // potw-npc-steven          firestone
+  'YYa11Os9yQjzDoR4ZT0M', // potw-location-cave          potw-969
+  'dPXxUaChxbRBLJx9Bhca', // potw-npc-steven          potw-095
+  'dVwyDgt9s1QMwEQ6TpM9', // potw-item-pokeball          pokeball
+  'fdkwoZSGoeN7XDJs4Fiu', // potw-encounter-fishing          potw-550-red_stripe
+  'in6HwA3kN1bWr8swf02t', // potw-npc-haircutbros          undefined
+  'pe6jZKtBmgszDJukCWvr', // potw-item-yellowapricorn          moonball
+  'tRjO3CvptXE8lAZuH6tc', // potw-encounter-headbutt          potw-015
+  'tsVoVLproGK2VcqwwaL1', // potw-npc-radio          undefined
 ];
 
 const APRICORN_BLACK = {

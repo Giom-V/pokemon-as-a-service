@@ -23,7 +23,7 @@ import { ENCOUNTER_MAP, ENCOUNTER_CONDITION, HOLD_ITEMS } from '../../../../shar
 import { FriendSafariMap } from '../../../../shared/src/friend-safari';
 import { BAZAAR, ITEMS } from '../../../../shared/src/items-list';
 import { MatDrawerMode } from '@angular/material/sidenav';
-import { Globe, Location, LocationId } from '../../../../shared/src/locations-list';
+import { Globe, Location, LocationId, getTides, getTidesByLocation, isLocationMassiveOutbreak, isEclipse, isMeteorShower } from '../../../../shared/src/locations-list';
 import { Voyages } from '../../../../shared/src/voyages';
 import { Recipes } from '../../../../shared/src/crafting';
 import { EngagementService } from '../engagement.service';
@@ -187,6 +187,13 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       raids: raidBattleSettings,
     }
     window['myPokemon'] = myPokemon
+    window['locationFunctions'] = {
+      getTides,
+      getTidesByLocation,
+      isLocationMassiveOutbreak,
+      isEclipse,
+      isMeteorShower,
+    }
     this.firebase.init()
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user) {

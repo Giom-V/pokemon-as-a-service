@@ -44,7 +44,7 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
       opacity: 1,
     })
     this.flicker = setInterval(() => {
-      this.drawConstellationTurtonator(++frame)
+      this.drawConstellationClefable(++frame)
       this.dotUserStars(this.uid, frame)
       for (let i = 0; i < this.shootingStars.length; i++) {
         const star = this.shootingStars[i]
@@ -142,6 +142,67 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.strokeStyle = `rgba(255, 255, 255, ${star.opacity})`;
     // White with varying opacity
     ctx.stroke();
+  }
+
+  drawConstellationClefable(frame: number) {
+    if (!this.canvas) return
+    const ctx = this.canvas!.nativeElement.getContext('2d')
+    if (ctx === null) return
+
+    ctx.clearRect(0, 0, 480, 480)
+    ctx.strokeStyle = '#ffffff'
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+    
+    ctx.moveTo(69, 28)
+    ctx.lineTo(141,152)
+    ctx.lineTo(45,96)
+    ctx.lineTo(125,179)
+    ctx.lineTo(26,152)
+    ctx.lineTo(113,212)
+    ctx.lineTo(38,221)
+    ctx.lineTo(102,245)
+    ctx.lineTo(99,342)
+    ctx.lineTo(143,440)
+    ctx.lineTo(175,445)
+    ctx.lineTo(198,395)
+    ctx.lineTo(237,398)
+    ctx.lineTo(248,443)
+    ctx.lineTo(298,442)
+    ctx.lineTo(345,347)
+    ctx.lineTo(345,269)
+    ctx.lineTo(424,261)
+    ctx.lineTo(348, 240)
+    ctx.lineTo(449,206)
+    ctx.lineTo(344,211)
+    ctx.lineTo(439,144)
+    ctx.lineTo(333,180)
+    ctx.lineTo(442,79)
+    ctx.lineTo(300,102)
+    ctx.lineTo(241,69)
+    ctx.lineTo(192,92)
+    ctx.lineTo(69,28)
+
+    ctx.stroke()
+    ctx.closePath()
+
+    this.star(ctx,205, 174, 1, frame)
+    this.star(ctx,254, 179, 1, frame)
+    // this.star(ctx,210, 200, 4, frame)
+    // this.star(ctx,250, 200, 4, frame)
+    this.star(ctx,38, 221, 3, frame)
+    this.star(ctx,99, 342, 5, frame)
+    this.star(ctx,175, 445, 7, frame)
+    this.star(ctx,424, 261, 2, frame)
+    this.star(ctx,449, 206, 4, frame)
+    this.star(ctx,439, 144, 6, frame)
+    this.star(ctx,248, 443, 8, frame)
+    this.star(ctx,26, 152, 1, frame)
+    this.star(ctx,38, 221, 3, frame)
+    this.star(ctx,45, 96, 5, frame)
+    this.star(ctx,69, 28, 7, frame)
+    this.star(ctx,345, 347, 2, frame)
+    this.star(ctx,442,79, 4, frame)
   }
 
   drawConstellationTurtonator(frame: number) {

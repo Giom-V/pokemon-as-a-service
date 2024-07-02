@@ -144,10 +144,13 @@ echo "
     const x: string[] = [
       // 'potw-1013-unremarkable',
       // 'potw-925-family_of_four-shiny',
-      'potw-1012-artisan',
-      'potw-1012-counterfeit-shiny',
-      'potw-1013-masterpiece',
-      'potw-1013-unremarkable-shiny',
+      // 'potw-1012-artisan',
+      // 'potw-1012-counterfeit-shiny',
+      // 'potw-1013-masterpiece',
+      // 'potw-1013-unremarkable-shiny',
+      'potw-899-alpha',
+      'potw-977-titan-shiny',
+      'potw-978-curly-shiny',
     ]
 
     for (const y of x) {
