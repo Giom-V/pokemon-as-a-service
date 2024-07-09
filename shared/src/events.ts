@@ -2,7 +2,7 @@ import { assert } from '@fleker/gents'
 import { BadgeId } from "./pokemon/types";
 import { Users } from "./server-types";
 import * as P from './gen/type-pokemon'
-import { Globe, getLocalTime, getMoonPhase, isEclipse } from "./locations-list";
+import { Globe, getLocalTime, getMoonPhase, Location, isEclipse, isMeteorShower } from "./locations-list";
 import { ITEMS, ItemId } from "./items-list";
 
 export interface Event {
@@ -87,7 +87,11 @@ export const Events = {
     shinyRate: 1.1,
     isActive: (user) => {
       const {location} = user
-      return isEclipse(Globe[location ?? 'US-MTV'])
+      console.log('se.ia', user.location)
+      if (typeof user.location === 'string') {
+        return isEclipse(Globe[location ?? 'US-MTV'])
+      }
+      return isEclipse(location as unknown as Location)
     }
   }),
   'METEOR_SHOWER': assert<Event>({
@@ -101,7 +105,11 @@ export const Events = {
     shinyRate: 1.1,
     isActive: (user) => {
       const {location} = user
-      return isEclipse(Globe[location ?? 'US-MTV'])
+      console.log('se.ia', user.location)
+      if (typeof user.location === 'string') {
+        return isMeteorShower(Globe[location ?? 'US-MTV'])
+      }
+      return isMeteorShower(location as unknown as Location)
     }
   }),
   'BUG_CATCHING': assert<Event>({

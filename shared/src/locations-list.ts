@@ -320,6 +320,7 @@ export function isLocationMassiveOutbreak(location: Location, forecast?: Weather
  * activating short-term bonuses.
  */
 export function isEclipse(location: Location): boolean {
+  console.log('ie', location)
   let st = spacetime()
   st = st.goto(location.timezone)
   const moon = SunCalc.getMoonIllumination(st.date())
