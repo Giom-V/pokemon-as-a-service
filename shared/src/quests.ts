@@ -1479,15 +1479,6 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   encounter: Potw(P.Iron_Crown),
   recyclable: true,
 }, {
-  docId: L.IRONCROWN,
-  quest: L.IronCrown,
-  badge: 'potw-1023',
-  title: 'The Paradox Beast of Mind and Metal',
-  gate: CATCH_CHARM_SV,
-  hint: ['Rumors suggest your adventures in Area Zero have not yet ended, and a new beast has appeared.'],
-  encounter: Potw(P.Iron_Crown),
-  recyclable: true,
-}, {
   docId: L.TERAPAGOS,
   quest: L.Terapagos,
   badge: 'potw-1024',
@@ -1595,8 +1586,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'paradoxes1',
   badge: 'potw-1020',
   boss: Potw(P.Gouging_Fire, {shiny: true, var: 1}),

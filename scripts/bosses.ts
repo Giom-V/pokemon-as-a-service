@@ -4502,6 +4502,8 @@ export const bosses = [
     Potw(P.Rapidash, {var:1,form:'galarian'}),
     Potw(P.Kilowattrel, {var:2}),
     Potw(P.Sharpedo, {var:1}),
+    Potw(P.Gouging_Fire, {var:1}),
+    Potw(P.Raging_Bolt, {var:1}),
   ]
 ]
 

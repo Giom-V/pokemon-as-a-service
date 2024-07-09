@@ -24,6 +24,8 @@ export const MONTH_THEME = {
 export const specialRaids: BadgeId[] = [
   /* 6-Star mythical shiny boss */
   Q.GLOBAL_QUESTS[0].boss,
+  Potw(P.Raging_Bolt, {var: 1}),
+  Potw(P.Gouging_Fire, {var: 1}),
   /* 5-Star event boss */
   Potw(P.Mewtwo, {var: 1}),
   /* 5-Star event boss */
@@ -500,8 +502,12 @@ export const standardBosses: RaidBoss[][] = [
     }
   }],
   /* 6-Star */
-  [{
+  [/*{
     species: Q.GLOBAL_QUESTS[0].boss,
+  },*/{
+    species: Potw(P.Gouging_Fire, {shiny: true, var:1}),
+  }, {
+    species: Potw(P.Raging_Bolt, {shiny: true, var:1}),
   }],
   /* 7-Star */
   [...tinyFire, ...johtoEgg1, {
