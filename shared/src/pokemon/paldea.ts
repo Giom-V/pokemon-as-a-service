@@ -1073,6 +1073,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Rollout', 'Defense Curl'],
+      ['Thief', 'Cosmic Power'],
     ],
   }),
   'potw-954': ensurePkmnBuilder({
@@ -1094,6 +1095,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Rollout', 'Speed Swap'],
+      ['Future Sight', 'Electro Ball', 'Cosmic Power'],
       // ['Revival Blessing'],
     ],
   }),
@@ -1157,6 +1159,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Rock Smash', 'Baby-Doll Eyes'],
+      ['Foul Play', 'Stealth Rock'],
     ],
   }),
   'potw-958': ensurePkmnBuilder({
@@ -1177,6 +1180,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Slam', 'Sweet Kiss'],
+      ['Foul Play', 'Stealth Rock'],
     ],
   }),
   'potw-959': ensurePkmnBuilder({
@@ -1196,6 +1200,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Skitter Smack', 'Fake Out'],
+      ['Ice Hammer', 'Stealth Rock'],
     ],
   }),
   'potw-960': ensurePkmnBuilder({
@@ -1407,6 +1412,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Self-Destruct', 'Spikes'],
+      ['Energy Ball', 'Spiky Shield'],
     ],
   }),
   'potw-970': ensurePkmnBuilder({
@@ -1427,6 +1433,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Self-Destruct', 'Toxic Spikes'],
+      ['Energy Ball', 'Spiky Shield'],
     ],
   }),
   'potw-971': ensurePkmnBuilder({

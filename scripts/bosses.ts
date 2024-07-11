@@ -4504,6 +4504,22 @@ export const bosses = [
     Potw(P.Sharpedo, {var:1}),
     Potw(P.Gouging_Fire, {var:1}),
     Potw(P.Raging_Bolt, {var:1}),
+    Potw(P.Lilligant, {var:2}),
+    Potw(P.Ribombee, {var:2}),
+    Potw(P.Braviary, {var:2}),
+    Potw(P.Shiinotic, {var:2}),
+    Potw(P.Glimmora, {var:2}),
+    Potw(P.Mr_Mime, {var:3}),
+    Potw(P.Togekiss, {var:2}),
+    Potw(P.Rabsca, {var:2}),
+    Potw(P.Tinkaton, {var:2}),
+    Potw(P.Oranguru, {var:2}),
+    Potw(P.Trevenant, {var:3}),
+    Potw(P.Klefki, {var:3}),
+    Potw(P.Tsareena, {var:2}),
+    Potw(P.Comfey, {var:1}),
+    Potw(P.Heatmor, {var:1}),
+    Potw(P.Swoobat, {var:1}),
   ]
 ]
 
