@@ -12879,7 +12879,9 @@ export const Movepool: Movepool = {
     },
     onAfterMove: ({target}) => {
       target.movepool.forEach(move => {
-        move.power -= 0.1
+        if (move.power > 0.1) {
+          move.power -= 0.1
+        }
       })
       return new Log()
         .add(`${target.species} experienced a voltage drop.`)
@@ -13107,7 +13109,7 @@ export const Movepool: Movepool = {
   'Max Ooze': {
     name: 'Max Ooze', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user unleashes a Toxic max move. This causes ally special attack to rise.',
     onAfterMove: (inp) => {
       const log = new Log()
@@ -13120,7 +13122,7 @@ export const Movepool: Movepool = {
   'Max Flutterby': {
     name: 'Max Flutterby', type: 'Bug',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user unleashes a Buggy max move. This causes opponent special attacks to fall.',
     onAfterMove: (inp) => {
       const log = new Log()
@@ -13133,7 +13135,7 @@ export const Movepool: Movepool = {
   'Max Quake': {
     name: 'Max Quake', type: 'Ground',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user unleashes an Earthy max move. This causes ally special defenses to rise.',
     onAfterMove: (inp) => {
       const log = new Log()
@@ -13146,7 +13148,7 @@ export const Movepool: Movepool = {
   'Max Darkness': {
     name: 'Max Darkness', type: 'Dark',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user unleashes a Dark max move. This causes opponent special defenses to fall.',
     onAfterMove: (inp) => {
       const log = new Log()
@@ -13160,7 +13162,7 @@ export const Movepool: Movepool = {
   'G-Max Vine Lash': {
     name: 'G-Max Vine Lash', type: 'Grass',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user lashes foes with massive vines. These vines stay on the field for several turns, continuing to damage the opponent.',
     onAfterMove: (inp) => {
       if (inp.target.type1 === 'Grass' || inp.target.type2 === 'Grass') {
@@ -13173,7 +13175,7 @@ export const Movepool: Movepool = {
   'G-Max Wildfire': {
     name: 'G-Max Wildfire', type: 'Fire',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user lashes foes with overwhelming heat. These flames stay on the field for several turns, continuing to damage the opponent.',
     onAfterMove: (inp) => {
       if (inp.target.type1 === 'Fire' || inp.target.type2 === 'Fire') {
@@ -13186,7 +13188,7 @@ export const Movepool: Movepool = {
   'G-Max Cannonade': {
     name: 'G-Max Cannonade', type: 'Water',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user lashes foes with torrents of water. This water stays on the field for several turns, continuing to damage the opponent.',
     onAfterMove: (inp) => {
       if (inp.target.type1 === 'Water' || inp.target.type2 === 'Water') {
@@ -13199,7 +13201,7 @@ export const Movepool: Movepool = {
   'G-Max Befuddle': {
     name: 'G-Max Befuddle', type: 'Bug',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user strikes with a flurry of pollen. All opponents become poisoned, paralyzed, or fall asleep.',
     onAfterMove: (inp) => {
       const p = Math.random()
@@ -13215,14 +13217,14 @@ export const Movepool: Movepool = {
   'G-Max Volt Crash': {
     name: 'G-Max Volt Crash', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user strikes a massive bolt of lightning. All opponents become paralyzed.',
     onAfterMove: (inp) => Paralyze(inp, 1),
   },
   'G-Max Gold Rush': {
     name: 'G-Max Gold Rush', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user befuddles the opponents with a rush of coinage. All opponents become confused.',
     onAfterMove: (inp) => {
       inp.field.sides[inp.prefix].goldCoins = true
@@ -13232,7 +13234,7 @@ export const Movepool: Movepool = {
   'G-Max Chi Strike': {
     name: 'G-Max Chi Strike', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user strikes with deep focus. All allies see their critical hits become more likely.',
     onAfterMove: (inp) => {
       return BUFF_STAT(inp.caster, inp, 'criticalHit', 1)
@@ -13251,7 +13253,7 @@ export const Movepool: Movepool = {
   'G-Max Foam Burst': {
     name: 'G-Max Foam Burst', type: 'Water',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user covers opponents in thick seafoam. All opponents see their speed drop a lot.',
     onAfterMove: (inp) => {
       return BUFF_STAT(inp.target, inp, 'speed', -2)
@@ -13260,7 +13262,7 @@ export const Movepool: Movepool = {
   'G-Max Resonance': {
     name: 'G-Max Resonance', type: 'Ice',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user emits a wondrous song. A veil of energy reduces damage from foes.',
     onAfterMove: (inp) => {
       inp.field.sides[inp.prefix].reflect = 5
@@ -13271,7 +13273,7 @@ export const Movepool: Movepool = {
   'G-Max Cuddle': {
     name: 'G-Max Cuddle', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user wraps its warm, fluffy body around the opponents. They will become infatuated.',
     onAfterMove: (inp) => {
       return APPLY_TEMP_STATUS(inp.target, {...ConditionMap.Infatuated},
@@ -13281,7 +13283,7 @@ export const Movepool: Movepool = {
   'G-Max Replenish': {
     name: 'G-Max Replenish', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user strikes with natural forces. Berries might grow back as well.',
     onAfterMove: (inp) => {
       if (Math.random() < 0.5) {
@@ -13295,14 +13297,14 @@ export const Movepool: Movepool = {
   'G-Max Malodor': {
     name: 'G-Max Malodor', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     flavor: 'The user strikes with a surge of sludge. All opponents become poisoned.',
     onAfterMove: (inp) => Poison(inp, 1),
   },
   'G-Max Meltdown': {
     name: 'G-Max Meltdown', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'All Opponents',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Single Opponent',
     // MSG uses Torment but that doesn't apply here.
     flavor: 'The user wraps strikes with liquid metal from its own body. Opponents become taunted.',
     onAfterMove: (inp) => {
