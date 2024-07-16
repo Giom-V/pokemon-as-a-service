@@ -59,3 +59,9 @@ div.recipe[disabled="true"] {
 dialog sprite-item {
   margin-left: 150px;
 }
+
+.dexImg {
+  opacity: 0.5;
+  float: right;
+  margin-top: -30px;
+}

@@ -9,6 +9,9 @@
         {{r.count}}/{{r.total}}
         {{r.emoji}}
       </span>
+      <div style="float:right;">
+        <img [src]="r.dexImg" class="dexImg" />
+      </div>
       <br>
       <div>
         <span *ngFor="let sprite of r.sprites">
@@ -29,6 +32,9 @@
         {{r.count}}/{{r.total}}
         {{r.emoji}}
       </span>
+      <div style="float:right;">
+        <img [src]="r.dexImg" class="dexImg" />
+      </div>
       <br>
       <pokeball-spinner *ngIf="r.sprites.length === 0"></pokeball-spinner>
       <div>
@@ -50,6 +56,9 @@
         {{r.count}}/{{r.total}}
         {{r.emoji}}
       </span>
+      <div style="float:right;">
+        <img *ngIf="r.dexImg !== '#'" [src]="r.dexImg" class="dexImg" />
+      </div>
       <br>
       <pokeball-spinner *ngIf="r.sprites.length === 0"></pokeball-spinner>
       <div>
@@ -70,6 +79,9 @@
         <b>{{unown.label}} Pokédex</b>
         {{unown.count}}/{{unown.total}}
       </span>
+      <div style="float:right;">
+        <img [src]="unown.dexImg" class="dexImg" />
+      </div>
       <br>
       <div>
         <span *ngFor="let sprite of unown.sprites">

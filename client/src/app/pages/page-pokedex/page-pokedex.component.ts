@@ -16,6 +16,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { EngagementService } from 'src/app/engagement.service';
 
 interface DexRegion {
+  dexImg: string
   label: string
   total: number
   count: number
@@ -66,6 +67,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     sprites: [],
     total: 0,
     emoji: '',
+    dexImg: '#',
   }
   variants: DexRegion = {
     count: -1,
@@ -73,6 +75,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     sprites: [],
     total: 0,
     emoji: '',
+    dexImg: '#',
   }
   variantsFr: string = ''
   userPokemon?: TPokemon
@@ -162,6 +165,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
     this.registered = regions.slice(1, this.maxRegions+1).map(r => {
       const sprites = this.getPokedexSprites(r.range, r.key)
       return {
+        dexImg: `/images/sprites/quests/potw-dex-${r.key}.png`,
         label: r.label,
         total: r.total,
         count: sprites.filter(r => r.registered).length,
@@ -198,6 +202,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           const tasks = regions.slice(1, this.maxRegions+1).map(r => () => {
             const sprites = this.getSprites(r.range, 'living', this.userPokemon)
             return {
+              dexImg: `/images/sprites/quests/potw-dex-${r.key}.png`,
               label: r.label,
               total: r.total,
               count: sprites.filter(r => r.registered).length,
@@ -208,6 +213,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           // Provide empty to start with
           this.living = regions.slice(1, this.maxRegions+1).map(r => {
             return {
+              dexImg: `/images/sprites/quests/potw-dex-${r.key}.png`,
               label: r.label,
               total: r.total,
               count: 0,
@@ -216,6 +222,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             }
           })
           this.living.push({
+            dexImg: '#',
             label: 'Forms',
             total: 0,
             count: 0,
@@ -223,6 +230,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             emoji: '',
           })
           this.living.push({
+            dexImg: '#',
             label: 'Mega Evolutions',
             total: 0,
             count: 0,
@@ -230,6 +238,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             emoji: '',
           })
           this.living.push({
+            dexImg: '#',
             label: 'Gigantamax',
             total: 0,
             count: 0,
@@ -266,6 +275,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             }
             const formSprites = [...formSpritesSet]
             this.living[livingIndex++] = {
+              dexImg: '#',
               label: `${label} Forms`,
               total: formSprites.length,
               count: formSprites.filter(r => r.registered).length,
@@ -295,6 +305,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           }
           const formSprites = [...formSpritesSet]
           this.living[livingIndex++] = {
+            dexImg: '#',
             label: 'Forms',
             total: formSprites.length,
             count: formSprites.filter(r => r.registered).length,
@@ -355,6 +366,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           }
           const megaSprites = [...megaSpritesSet]
           this.living[livingIndex++] = {
+            dexImg: '#',
             label: 'Mega Evolutions',
             total: megaSprites.length,
             count: megaSprites.filter(r => r.registered).length,
@@ -378,6 +390,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           }
           const gmaxSprites = [...gmaxSpritesSet]
           this.living[livingIndex++] = {
+            dexImg: '#',
             label: 'Gigantamax',
             total: gmaxSprites.length,
             count: gmaxSprites.filter(r => r.registered).length,
@@ -393,6 +406,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           const tasks = regions.slice(1, this.maxRegions+1).map(r => () => {
             const sprites = this.getSprites(r.range, 'shiny', this.userPokemon)
             return {
+              dexImg: `/images/sprites/quests/potw-shiny-${r.key}.png`,
               label: r.label,
               total: r.total,
               count: sprites.filter(r => r.registered).length,
@@ -403,6 +417,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           // Provide empty to start with
           this.shiny = regions.slice(1, this.maxRegions+1).map(r => {
             return {
+              dexImg: `/images/sprites/quests/potw-shiny-${r.key}.png`,
               label: r.label,
               total: r.total,
               count: 0,
@@ -411,6 +426,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             }
           })
           this.shiny.push({
+            dexImg: '#',
             label: 'Forms',
             total: 0,
             count: 0,
@@ -453,6 +469,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
             }
             const formSprites = [...formSpritesSet]
             this.shiny[shinyIndex++] = {
+              dexImg: `#`,
               label: `${label} Forms`,
               total: formSprites.length,
               count: formSprites.filter(r => r.registered).length,
@@ -482,6 +499,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           }
           const formSprites = [...formSpritesSet]
           this.shiny[shinyIndex++] = {
+            dexImg: `#`,
             label: 'Forms',
             total: formSprites.length,
             count: formSprites.filter(r => r.registered).length,
@@ -542,6 +560,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           }
           const megaSprites = [...megaSpritesSet]
           this.shiny[shinyIndex++] = {
+            dexImg: `#`,
             label: 'Mega Evolutions',
             total: megaSprites.length,
             count: megaSprites.filter(r => r.registered).length,
@@ -565,6 +584,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
           }
           const gmaxSprites = [...gmaxSpritesSet]
           this.shiny[shinyIndex++] = {
+            dexImg: `#`,
             label: 'Gigantamax',
             total: gmaxSprites.length,
             count: gmaxSprites.filter(r => r.registered).length,
@@ -578,6 +598,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
         setTimeout(() => {
           const unownSprites = this.getUnownSprites(this.userPokemon)
           this.unown = {
+            dexImg: `/images/sprites/quests/unownreport.png`,
             label: 'Unown',
             total: 28,
             count: unownSprites.filter(r => r.registered).length,
@@ -591,6 +612,7 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
         setTimeout(async () => {
           const variantSprites = await this.getVariantSprites(this.userPokemon)
           this.variants = {
+            dexImg: `#`,
             label: 'Variants',
             total: variantSprites.size,
             count: [...variantSprites].filter(r => r.registered).length,
