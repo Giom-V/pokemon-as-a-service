@@ -967,14 +967,19 @@ export const Inventory: Inventory = {
     onTurnEnd: (caster) => {
       const divisor = (() => {
         if (getCondition(caster, 'Raid')) {
-          return 32
+          return 48
         }
         return 16
       })()
+      const log = new Log()
       if (caster.type1 === 'Poison' || caster.type2 === 'Poison') {
-        return logHeal(caster, caster.totalHp / divisor)
+        log.add(`${caster.title} was hurt by the Black Sludge. Ew...`)
+        log.push(logHeal(caster, caster.totalHp / divisor))
+      } else {
+        log.add(`${caster.title} was healed by the Black Sludge. Yummy...`)
+        log.push(logDamage(caster, caster.totalHp / divisor, true))
       }
-      return logDamage(caster, caster.totalHp / divisor, true)
+      return log
     },
   },
   flameorb: {
