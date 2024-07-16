@@ -12,31 +12,29 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Larvitar,
+  P.Porygon,
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
  *
-Larvitar¹, Larvitar², Larvitar³, Larvitar⁴  (Send: Larvitar³, Pupitar², Tyranitar², Larvitar⁴, Pupitar⁴, Tyranitar³, Larvitar², Pupitar³, Larvitar¹, Pupitar¹, Tyranitar¹, Tyranitar⁴) (2)
-Wailmer¹, Wailmer², Wailmer³, Wailmer⁴  (Send: Wailord³, Wailmer³, Wailord¹, Wailord², Wailord⁴, Wailmer², Wailmer⁴, Wailmer¹) (1)
-Bidoof¹ Male, Bidoof¹ Female, Bidoof² Male, Bidoof² Female, Bidoof³ Male, Bidoof³ Female, Bidoof⁴ Male, Bidoof⁴ Female  (Send: Bibarel² Female, Bidoof¹ Female, Bidoof² Male, Bibarel⁴ Female, Bibarel⁴ Male, Bibarel³ Female, Bibarel³ Male, Bidoof² Female, Bidoof³ Female, Bidoof⁴ Male, Bibarel¹ Male, Bidoof⁴ Female, Bidoof³ Male, Bibarel¹ Female, Bidoof¹ Male, Bibarel² Male) (1)
-potw-696-var1 Tyrunt (1)
+Bombirdier¹  (Send: Bombirdier¹) (1)
+Porygon¹, Porygon², Porygon³  (Send: Porygon2 Brin², Porygon2 Page², Porygon2 Page¹, Porygon¹, Porygon2¹, Porygon², Porygon-Z¹, Porygon2 Page³, Porygon2³, Porygon³, Porygon2 Brin³, Porygon-Z², Porygon2², Porygon2 Brin¹, Porygon-Z³) (1)
+Mudkip², Mudkip³  (Send: Swampert³, Marshtomp³, Marshtomp⁴, Swampert², Mudkip², Marshtomp², Mudkip³, Swampert⁴, Mudkip⁴) (1)
+Chansey¹, Happiny¹, Chansey², Happiny²  (Send: Blissey¹, Blissey², Chansey², Chansey¹) (1)
+Mr ([object Object])
  */
 export const parents: BadgeId[] = [
-  Potw(P.Larvitar, {var: 1}),
-  Potw(P.Larvitar, {var: 2}),
-  Potw(P.Larvitar, {var: 3}),
-  Potw(P.Larvitar, {var: 4}),
-  Potw(P.Pupitar, {var: 1}),
-  Potw(P.Pupitar, {var: 2}),
-  Potw(P.Pupitar, {var: 3}),
-  Potw(P.Pupitar, {var: 4}),
-  Potw(P.Tyranitar, {var: 1}),
-  Potw(P.Tyranitar, {var: 2}),
-  Potw(P.Tyranitar, {var: 3}),
-  Potw(P.Tyranitar, {var: 4}),
+  Potw(P.Porygon, {var: 1}),
+  Potw(P.Porygon, {var: 2}),
+  Potw(P.Porygon, {var: 3}),
+  Potw(P.Porygon2, {var: 1}),
+  Potw(P.Porygon2, {var: 2}),
+  Potw(P.Porygon2, {var: 3}),
+  Potw(P.Porygon_Z, {var: 1}),
+  Potw(P.Porygon_Z, {var: 2}),
+  Potw(P.Porygon_Z, {var: 3}),
 ]
 
 export const history: BadgeId[] = [
@@ -492,4 +490,16 @@ export const history: BadgeId[] = [
   Potw(P.Slowking, {var: 1}),
   Potw(P.Slowking, {var: 2}),
   Potw(P.Slowking, {var: 3}),
+  Potw(P.Larvitar, {var: 1}),
+  Potw(P.Larvitar, {var: 2}),
+  Potw(P.Larvitar, {var: 3}),
+  Potw(P.Larvitar, {var: 4}),
+  Potw(P.Pupitar, {var: 1}),
+  Potw(P.Pupitar, {var: 2}),
+  Potw(P.Pupitar, {var: 3}),
+  Potw(P.Pupitar, {var: 4}),
+  Potw(P.Tyranitar, {var: 1}),
+  Potw(P.Tyranitar, {var: 2}),
+  Potw(P.Tyranitar, {var: 3}),
+  Potw(P.Tyranitar, {var: 4}),
 ]
