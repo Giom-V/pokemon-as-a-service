@@ -195,7 +195,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
   if (standardBosses[raid.rating]) {
     for (const boss of standardBosses[raid.rating]) {
       if (boss.condition) {
-        conditionalBosses[boss.species] = boss.condition
+        conditionalBosses[boss.species] = boss.joinCondition
       }
     }
   }

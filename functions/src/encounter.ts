@@ -295,6 +295,10 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Seel, {terrain: 'Oceanic'}, p))
   list.push(...addIf(P.Grimer, {terrain: 'Urban'}, p))
   list.push(...addIf(P.Krabby, {region: 'Mediterranean'}, p))
+  list.push(...addIf(P.Ekans, {count: 20, event: 'SNEK'}, p))
+  list.push(...addIf(P.Onix, {count: 20, event: 'SNEK'}, p))
+  list.push(...addIf(P.Seviper, {count: 20, event: 'SNEK'}, p))
+  list.push(...addIf(P.Silicobra, {count: 20, event: 'SNEK'}, p))
 
   // Magikarp
   list.push(...addIf(Potw(P.Magikarp, {form: 'skelly'}), {tide: 'High Tide', weather: 'Sunny', item: ['gyaradosite']}, p))

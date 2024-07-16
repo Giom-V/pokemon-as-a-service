@@ -470,6 +470,18 @@ export const Events = {
         && date.date() < 21 && date.date() >= 14 /* Third Sunday */
     }
   }),
+  'SNEK': assert<Event>({
+    title: 'World Snake Day',
+    description: 'Today celebate those critters with no legs.',
+    frequentSpecies: [P.Ekans, P.Seviper, P.Onix, P.Silicobra],
+    encounterHoldItems: ['shedshell'],
+    other: ['Dudunsparce may appear in raids'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 6 && date.date() === 16 /* July 16 */
+    }
+  }),
   'INTERN_DAY': assert<Event>({
     title: 'International Intern Day',
     description: "If you're an intern, way to go!",

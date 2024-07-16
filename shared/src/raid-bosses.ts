@@ -46,7 +46,10 @@ export const specialRaids: BadgeId[] = [
 export interface RaidBoss {
   species: BadgeId
   heldItem?: ItemId
+  /** Condition to create the raid */
   condition?: L.LegendaryQuest
+  /** Condition to join the raid */
+  joinCondition?: L.LegendaryQuest
 }
 
 // 1-3*
@@ -419,7 +422,7 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Ting_Lu, {var:1}),
   }, {
     species: florgesForm,
-  }, /*{
+  }, {
     species: Potw(P.Mewtwo, {var: 1}),
     condition: {
       hints: [{
@@ -484,7 +487,7 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'This raid cannot be created today'
       }]
     }
-  },*/ {
+  }, {
     species: Potw(P.Necrozma, {var: 1}),
     condition: {
       hints: [{
@@ -498,6 +501,14 @@ export const standardBosses: RaidBoss[][] = [
       hints: [{
         completed: (r) => Events['METEOR_SHOWER'].isActive(r as unknown as Users.Doc),
         msg: 'This raid can only be created during a meteor shower'
+      }]
+    }
+  }, {
+    species: Potw(P.Dudunsparce, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => Events['SNEK'].isActive(r as unknown as Users.Doc),
+        msg: 'This raid can only be created during World Snake Day'
       }]
     }
   }],
@@ -638,7 +649,7 @@ export const standardBosses: RaidBoss[][] = [
   /* 10-Star */
   [{
     species: Potw(P.Mewtwo, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes('RDYwoV8ZGOpBSdrp7vUc'),
         msg: 'Complete the Mew quest first.'
@@ -652,7 +663,7 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Moltres, {var: 3}),
   }, {
     species: Potw(P.Raikou, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Thunderstorm',
         msg: 'Raikou only appears in thunderstorms.'
@@ -660,7 +671,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Entei, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Heat Wave',
         msg: 'Entei only appears in heat waves.'
@@ -668,7 +679,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Suicune, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Rain',
         msg: 'Suicune only appears in heavy rains.'
@@ -676,7 +687,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Lugia, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Oceanic',
         msg: 'Lugia only appears in Oceanic locations.'
@@ -687,7 +698,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Ho_Oh, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Grasslands',
         msg: 'Ho-Oh only appears in Grassland locations.'
@@ -698,7 +709,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Latias, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain == 'Tropical',
         msg: 'Latias only appears in tropical locations.'
@@ -706,7 +717,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Latios, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain == 'Tropical',
         msg: 'Latios only appears in tropical locations.'
@@ -714,7 +725,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Kyogre, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Rain',
         msg: 'Kyogre only appears in the midst of a torrential downpour.'
@@ -722,7 +733,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Groudon, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Heat Wave',
         msg: 'Groudon only appears when the sun is intense.'
@@ -730,7 +741,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Rayquaza, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Windy',
         msg: 'Rayquaza only comes down during strong winds.'
@@ -738,7 +749,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Heatran, {var:3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Heat Wave',
         msg: 'Heatran only appears in areas of extreme heat.'
@@ -746,7 +757,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Regigigas, {var:3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel]),
         msg: 'Regigigas only appears when you have the three primary golems.'
@@ -754,7 +765,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Phione, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => getTidesByLocation(r.location) === 'High Tide',
         msg: 'Phione only appears during high tides.'
@@ -762,7 +773,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Cresselia, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: () => getMoonPhase().includes('Crescent'),
         msg: 'Cresselia only appears during the crescent moon.'
@@ -770,7 +781,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Darkrai, {var: 2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => getMoonPhase().includes('New Moon') && timeOfDay(r.location) === 'Night' && r.hiddenItemsFound.includes('PdRaCqqYpkh12XD6dQn1'),
         msg: 'Darkrai only appears in pitch dark.'
@@ -778,7 +789,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Dialga, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Mountain',
         msg: 'Dialga only appears in Mountainous locations.'
@@ -789,7 +800,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Palkia, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Mountain',
         msg: 'Palkia only appears in Mountainous locations.'
@@ -800,7 +811,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Regice, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.regice === true,
         msg: 'Regice only appears in one location a day.'
@@ -808,7 +819,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Regirock, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.regirock === true,
         msg: 'Regirock only appears in one location a day.'
@@ -816,7 +827,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Registeel, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.registeel === true,
         msg: 'Registeel only appears in one location a day.'
@@ -824,7 +835,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Azelf, {var: 3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain == 'Bay',
         msg: 'Azelf only appears in the bay.'
@@ -832,7 +843,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Mesprit, {var:3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain == 'Bay',
         msg: 'Mesprit only appears in the bay.'
@@ -840,7 +851,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Uxie, {var:3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain == 'Bay',
         msg: 'Uxie only appears in the bay.'
@@ -848,7 +859,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Giratina, {var:3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain == 'Mountain' && timeOfDay(r.location) === 'Night',
         msg: 'Giratina only appears in mountains at night.'
@@ -856,7 +867,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Thundurus, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Windy',
         msg: 'Thundurus only appears in windy locations.'
@@ -864,7 +875,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Tornadus, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Windy',
         msg: 'Tornadus only appears in windy locations.'
@@ -872,7 +883,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Landorus, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Windy',
         msg: 'Landorus only appears in windy locations.'
@@ -880,7 +891,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Virizion, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Forest',
         msg: 'Virizion only appears in forest locations.'
@@ -888,7 +899,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Terrakion, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Rural',
         msg: 'Terrakion only appears in rural locations.'
@@ -896,7 +907,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Cobalion, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Mountain',
         msg: 'Cobalion only appears in mountainous locations.'
@@ -904,7 +915,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Zekrom, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Thunderstorm',
         msg: 'Zekrom only appears during thunderstorms.'
@@ -912,7 +923,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Reshiram, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.forecast === 'Heat Wave',
         msg: 'Reshiram only appears during heat waves.'
@@ -920,7 +931,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Kyurem, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem(['dnasplicerblack', 'dnasplicerwhite']),
         msg: 'Kyurem will not appear until you have obtained DNA splicers.'
@@ -928,7 +939,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Xerneas, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.items.zygardecube !== undefined && r.items.zygardecube > 0,
         msg: 'Requires the Zygarde Cube.'
@@ -936,7 +947,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Yveltal, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.items.zygardecube !== undefined && r.items.zygardecube > 0,
         msg: 'Requires the Zygarde Cube.'
@@ -944,7 +955,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Zygarde, {var:1, form: 'ten'}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.items.zygardecube !== undefined && r.items.zygardecube > 0,
         msg: 'Requires the Zygarde Cube.'
@@ -952,7 +963,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Tapu_Koko, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
         msg: 'Tapu Koko only appears in tropical locations.'
@@ -960,7 +971,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Tapu_Bulu, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
         msg: 'Tapu Bulu only appears in tropical locations.'
@@ -968,7 +979,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Tapu_Fini, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
         msg: 'Tapu Fini only appears in tropical locations.'
@@ -976,7 +987,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Tapu_Lele, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
         msg: 'Tapu Lele only appears in tropical locations.'
@@ -984,7 +995,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Nihilego, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
@@ -992,7 +1003,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Buzzwole, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
@@ -1000,7 +1011,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Pheromosa, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
@@ -1008,7 +1019,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Xurkitree, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
@@ -1016,7 +1027,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Celesteela, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
@@ -1024,7 +1035,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Kartana, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
@@ -1032,7 +1043,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Guzzlord, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
         msg: 'You must prove your catching skills in Alola before you will be allowed to join this raid.'
@@ -1040,7 +1051,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Blacephalon, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
         msg: "Obtain Necrozma's Z-Crystal."
@@ -1048,7 +1059,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Stakataka, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
         msg: "Obtain Necrozma's Z-Crystal."
@@ -1056,7 +1067,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Poipole, {var:2}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
         msg: "Obtain Necrozma's Z-Crystal."
@@ -1064,7 +1075,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Cosmog, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('zsolganium'),
         msg: "Obtain Solgaleo's Z-Crystal."
@@ -1075,7 +1086,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Necrozma, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
         msg: "Obtain Necrozma's Z-Crystal."
@@ -1083,7 +1094,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Type_Null, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
         msg: "To battle Type: Null you must obtain the ultimate power of Necrozma."
@@ -1091,7 +1102,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Meltan, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('meltanbox'),
         msg: "Meltan will only appear if attracted by a mysterious box."
@@ -1100,7 +1111,7 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Zacian, {var:4}),
     heldItem: 'rustedsword',
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('rustedsword'),
         msg: "Zacian will only appear if drawn by the Rusted Sword."
@@ -1109,7 +1120,7 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Zamazenta, {var:4}),
     heldItem: 'rustedshield',
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('rustedshield'),
         msg: "Zamazenta will only appear if drawn by the Rusted Shield."
@@ -1118,7 +1129,7 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Eternatus, {var:4}),
     heldItem: 'berserkgene',
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('rustedsword'),
         msg: "Eternatus will only appear if drawn by the Rusted Sword."
@@ -1126,7 +1137,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Kubfu, {var:3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(KUBFU),
         msg: "Kubfu only appears to trainers who have proven themselves already."
@@ -1134,7 +1145,7 @@ export const standardBosses: RaidBoss[][] = [
     },
   }, {
     species: Potw(P.Regieleki, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel, P.Regieleki, P.Regidrago]),
         msg: 'Regieleki only appears when you have all the golems.'
@@ -1142,7 +1153,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Regidrago, {var:1}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel, P.Regieleki, P.Regidrago]),
         msg: 'Regidrago only appears when you have all the golems.'
@@ -1150,7 +1161,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Glastrier, {var:4}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Calyrex),
         msg: 'Glastrier only appears when you have befriended its rider.'
@@ -1158,7 +1169,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Spectrier, {var:4}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Calyrex),
         msg: 'Spectrier only appears when you have befriended its rider.'
@@ -1166,7 +1177,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Enamorus, {var:3}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.requireItem('legendplate'),
         msg: 'Enamorus will only appear when the player has the plate of legends.'
@@ -1174,7 +1185,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Articuno, {var:3, form: 'galarian'}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Articuno),
         msg: 'Do you know what an Articuno looks like?'
@@ -1185,7 +1196,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Zapdos, {var:3, form: 'galarian'}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Zapdos),
         msg: 'Do you know what an Zapdos looks like?'
@@ -1196,7 +1207,7 @@ export const standardBosses: RaidBoss[][] = [
     }
   }, {
     species: Potw(P.Moltres, {var:3, form: 'galarian'}),
-    condition: {
+    joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Moltres),
         msg: 'Do you know what an Moltres looks like?'
@@ -1584,13 +1595,13 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
     }]
   }
   const filterBosses = allBosses.filter(boss => {
-    if (!boss.condition) {
+    if (!boss.condition && !boss.joinCondition) {
       return true
     }
     if (questArgs === undefined) {
       return false
     }
-    const {hints} = boss.condition
+    const {hints} = boss.condition || boss.joinCondition
     for (const hint of hints) {
       const hintCompleted = hint.completed(questArgs) as boolean
       if (!hintCompleted) {
