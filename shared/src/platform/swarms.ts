@@ -7,56 +7,43 @@ import * as P from '../gen/type-pokemon'
 /**
  * ```@markdown
 potw-025 Pikachu (4)
-potw-004 Charmander (3)
-potw-669 Flabébé (2)
-potw-063 Abra (2)
-potw-969 Glimmet (2)
-potw-228 Houndour (1)
-potw-587 Emolga (1)
-potw-864-galarian Cursola (1)
+potw-132 Ditto (2)
+potw-079-galarian Slowpoke (2)
+potw-116 Horsea (2)
+potw-932 Nacli (1)
+potw-021 Spearow (1)
+potw-495 Snivy (1)
+potw-024 Arbok (1)
 ---
-potw-019 Rattata (1)
-potw-864 Cursola (1)
-potw-749 Mudbray (1)
-potw-443 Gible (1)
-potw-855 Polteageist (1)
-potw-129 Magikarp (1)
-potw-077 Ponyta (1)
-potw-172 Pichu (1)
-potw-280 Ralts (1)
-potw-155 Cyndaquil (1)
-potw-060 Poliwag (1)
-potw-040 Wigglytuff (1)
-potw-184 Azumarill (1)
-potw-016 Pidgey (1)
-potw-084 Doduo (1)
-potw-032 Nidoran♂ (1)
-potw-778 Mimikyu (1)
-potw-722 Rowlet (1)
-potw-447 Riolu (1)
-potw-861 Grimmsnarl (1)
-potw-025-rock_star Pikachu (1)
-potw-908 Meowscarada (1)
-potw-177 Natu (1)
-potw-001 Bulbasaur (1)
-potw-862 Obstagoon (1)
-potw-236 Tyrogue (1)
-potw-158 Totodile (1)
-potw-132 Ditto (1)
-potw-831 Wooloo (1)
-potw-172-spiky Pichu (1)
-46 votes in total
+potw-007 Squirtle (1)
+potw-524 Roggenrola (1)
+potw-849 Toxtricity (1)
+potw-004 Charmander (1)
+potw-320 Wailmer (1)
+potw-027-alolan Sandshrew (1)
+potw-622 Golett (1)
+potw-133 Eevee (1)
+potw-554-galarian Darumaka (1)
+potw-339 Barboach (1)
+potw-458 Mantyke (1)
+potw-131 Lapras (1)
+potw-843 Silicobra (1)
+potw-999-roaming Gimmighoul (1)
+potw-669 Flabébé (1)
+potw-025-pop_star Pikachu (1)
+potw-325 Spoink (1)
+31 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Pikachu,
-  'Asia': P.Charmander,
-  'Australia / New Zealand': P.Houndour,
-  'Mediterranean': Potw(P.Corsola,{form:'galarian'}),
-  'North America': P.Flabébé,
-  "North Europe": P.Abra,
-  "Pacific Islands":P.Emolga,
-  "South America":P.Glimmet,
+  'Africa / Middle East': P.Ekans,
+  'Asia': Potw(P.Slowpoke, {form: 'galarian'}),
+  'Australia / New Zealand': P.Nacli,
+  'Mediterranean': P.Horsea,
+  'North America': P.Snivy,
+  "North Europe": P.Pikachu,
+  "Pacific Islands": P.Spearow,
+  "South America": P.Squirtle,
 }
 
 /**
@@ -72,14 +59,14 @@ export const Swarms: Record<RegionType, BadgeId> = {
  * minutes before and after half-past a particular hour.
  */
 export const MassiveOutbreaks: Record<WeatherType, BadgeId> = {
-  Cloudy: P.Sinistea,
-  'Diamond Dust': P.Marill,
-  Snow: P.Marill,
-  Fog: P.Ralts,
-  'Heat Wave': P.Cyndaquil,
-  Rain: P.Poliwag,
-  Sandstorm: P.Gible,
-  Thunderstorm: P.Riolu,
-  Windy: P.Pidgey,
+  Cloudy: P.Spoink,
+  'Diamond Dust': Potw(P.Sandshrew, {form:'alolan'}),
+  Snow: Potw(P.Sandshrew, {form:'alolan'}),
+  Fog: P.Roggenrola,
+  'Heat Wave': P.Charmander,
+  Rain: P.Mantyke,
+  Sandstorm: P.Silicobra,
+  Thunderstorm: P.Toxel,
+  Windy: P.Flabébé,
   Sunny: P.Ditto // No-op
 }
