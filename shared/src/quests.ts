@@ -1581,19 +1581,19 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 5 && // June (5)
-    legendaryDate.getUTCDate() <= 30 // June 30th
+  return legendaryDate.getUTCMonth() === 6 && // July (6)
+    legendaryDate.getUTCDate() <= 12 // July 12th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'paradoxes1',
-  badge: 'potw-1020',
-  boss: Potw(P.Gouging_Fire, {shiny: true, var: 1}),
-  title: 'Mightiest Shiny Gouging Fire & Raging Bolt',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'paradoxes2',
+  badge: 'potw-1022',
+  boss: Potw(P.Iron_Boulder, {shiny: true, var: 1}),
+  title: 'Mightiest Shiny Iron Boulder & Iron Crown',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Gouging Fire and Raging Bolt.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Iron Boulder & Iron Crown.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
