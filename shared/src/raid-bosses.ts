@@ -1601,7 +1601,7 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
     if (questArgs === undefined) {
       return false
     }
-    const {hints} = boss.condition || boss.joinCondition
+    const {hints} = boss.condition || boss.joinCondition!
     for (const hint of hints) {
       const hintCompleted = hint.completed(questArgs) as boolean
       if (!hintCompleted) {
