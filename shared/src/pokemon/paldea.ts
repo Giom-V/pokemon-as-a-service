@@ -2554,6 +2554,9 @@ paldeaBuilder['potw-1024-stellar'].moveTMs = paldeaBuilder['potw-1024'].moveTMs
 paldeaBuilder['potw-925-family_of_three'] = {...paldeaBuilder['potw-925']}
 paldeaBuilder['potw-925-family_of_three'].pokedex = `They build huge nests with many rooms that are used for different purposes, such as eating and sleeping.`
 
+// Create separate entries for Palafin so that we get the right form-change entry.
+paldeaBuilder['potw-964-zero'] = {...paldeaBuilder['potw-964']}
+
 paldeaBuilder['potw-982-three_segment'] = {...paldeaBuilder['potw-982']}
 paldeaBuilder['potw-982-three_segment'].pokedex = `The gentle Dudunsparce will put Pokémon that wander into its nest onto its back and carry them to the entrance.`
 
