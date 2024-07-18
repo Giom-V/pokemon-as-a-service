@@ -511,6 +511,23 @@ export const standardBosses: RaidBoss[][] = [
         msg: 'This raid can only be created during World Snake Day'
       }]
     }
+  }, {
+    species: Potw(P.Raikou, {var: 1}),
+    condition: {
+      hints: [{
+        completed: (r) => Events['TIGER'].isActive(r as unknown as Users.Doc),
+        msg: 'This raid can only be created during World Tiger Day'
+      }]
+    }
+  }, {
+    species: Potw(P.Copperajah, {var: 1}),
+    heldItem: 'maxmushroom',
+    condition: {
+      hints: [{
+        completed: (r) => Events['ELEPHANT_DAY'].isActive(r as unknown as Users.Doc),
+        msg: 'This raid can only be created during World Elephant Day'
+      }]
+    }
   }],
   /* 6-Star */
   [/*{

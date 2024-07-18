@@ -496,6 +496,18 @@ export const Events = {
         && date.date() < 28 && date.date() >= 21 /* Fourth Thursday */
     }
   }),
+  'TIGER': assert<Event>({
+    title: 'World Tiger Day',
+    description: 'Today celebate those great cats.',
+    frequentSpecies: [P.Luxray, P.Purugly],
+    encounterHoldItems: ['quickclaw'],
+    other: ['Raikou may appear in raids'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 6 && date.date() === 29 /* July 29 */
+    }
+  }),
   'POTW_ANNIVERSARY': assert<Event>({
     title: 'Pokémon of the Week Anniversary',
     description: 'Several years ago this game started. Wow, how things have changed.',
@@ -511,10 +523,22 @@ export const Events = {
         && date.date() < 14 && date.date() >= 7 /* Second Wed */
     }
   }),
+  'LION': assert<Event>({
+    title: 'World Lion Day',
+    description: 'Today let us celebrate these big cats.',
+    frequentSpecies: [P.Litleo],
+    encounterHoldItems: ['razorclaw'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // August 10th
+      return date.month() === 7 && date.date() === 10
+    }
+  }),
   'ELEPHANT_DAY': assert<Event>({
     title: 'World Elephant Day',
     description: 'These animals always make me smile. They really tickle my ivories.',
-    frequentSpecies: [P.Phanpy],
+    frequentSpecies: [P.Phanpy, P.Cufant],
     encounterHoldItems: ['razorfang'],
     shinyRate: 1,
     isActive: (user) => {
@@ -680,7 +704,18 @@ export const Events = {
         && date.date() >= 21 && date.date() < 28
     }
   }),
-  'WINTER': assert<Event>({
+  'SOIL': assert<Event>({
+    title: 'World Soil Day',
+    description: 'It turns out dirt is more valuable than just dirt.',
+    frequentSpecies: [P.Mudbray],
+    encounterHoldItems: ['growthmulch'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // December 5th
+      return date.month() === 11 && date.date() === 5
+    }
+  }),  'WINTER': assert<Event>({
     title: 'Winter Solstice',
     description: 'We have reached peak Winter.',
     frequentSpecies: [P.Snover],
