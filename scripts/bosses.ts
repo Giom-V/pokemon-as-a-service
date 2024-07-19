@@ -3368,7 +3368,7 @@ export const bosses = [
     Potw(P.Bellossom, {var: 4}),
     Potw(P.Zebstrika, {var: 3}),
     Potw(P.Toucannon, {var: 1}),
-    Potw(P.Lapras, {var:21}),
+    Potw(P.Lapras, {var:2}),
     Potw(P.Vivillon, {var: 1, form: 'savanna'}),
     Potw(P.Duraludon, {var: 1}),
     Potw(P.Terrakion, {var: 4}),
@@ -4520,6 +4520,24 @@ export const bosses = [
     Potw(P.Comfey, {var:1}),
     Potw(P.Heatmor, {var:1}),
     Potw(P.Swoobat, {var:1}),
+    Potw(P.Sawsbuck, {var:2}),
+    Potw(P.Umbreon, {var:3}),
+    Potw(P.Espeon, {var:3}),
+    Potw(P.Chandelure, {var:1}),
+    Potw(P.Tauros, {var:2,form:'blaze_breed'}),
+    Potw(P.Tauros, {var:2,form:'aqua_breed'}),
+    Potw(P.Salazzle, {var:1}),
+    Potw(P.Azumarill, {var:2}),
+    Potw(P.Klawf, {var:2}),
+    Potw(P.Durant, {var:1}),
+    Potw(P.Cetitan, {var:2}),
+    Potw(P.Lapras, {var:3}),
+    Potw(P.Tatsugiri, {var:2}),
+    Potw(P.Dedenne, {var:3}),
+    Potw(P.Cyclizar, {var:2}),
+    Potw(P.Whimsicott, {var:1}),
+    Potw(P.Kricketune, {var:2}),
+    Potw(P.Ledian, {var:1}),
   ]
 ]
 
@@ -4534,7 +4552,7 @@ const formsToIgnore = [
   'altered', 'incarnate', 'dusk_mane', 'dawn_wings', 'ultra_burst',
   'eternal', 'page', 'brin', 'noice_face', 'three_segment',
   'crowned_sword', 'crowned_shield', 'eternamax', 'hangry',
-  'family_of_three', 'family_of_four', 'hero',
+  'family_of_three', 'family_of_four', 'hero', 'zero',
 ]
 
 function getEvolvedBossesOnly() {

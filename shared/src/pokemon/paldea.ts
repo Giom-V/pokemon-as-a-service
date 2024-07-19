@@ -27,6 +27,7 @@ export const paldeaBuilder = {
     moveTMs: [],
     novelMoves: [[],
       ['Close Combat', 'Trailblaze', 'Work Up'],
+      ['Flare Blitz', 'Rage', 'Focus Energy'],
     ],
   }),
   'potw-128-aqua_breed': ensurePkmnBuilder({
@@ -39,6 +40,7 @@ export const paldeaBuilder = {
     moveTMs: [],
     novelMoves: [[],
       ['Close Combat', 'Trailblaze', 'Work Up'],
+      ['Wave Crash', 'Skull Bash', 'Focus Energy'],
     ],
   }),
   'potw-194-paldean': ensurePkmnBuilder({
@@ -1372,7 +1374,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['U-turn', 'Shift Gear'],
-      ['Shed Tail'],
+      ['Dragon Tail', 'Power Whip', 'Shed Tail'],
     ],
   }),
   'potw-968': ensurePkmnBuilder({
@@ -1513,6 +1515,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Flail', 'Growl'],
+      ['Stomping Tantrum', 'Snowscape'],
     ],
   }),
   'potw-975': ensurePkmnBuilder({
@@ -1533,6 +1536,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Body Slam', 'Amnesia'],
+      ['Heavy Slam', 'Snowscape'],
     ],
   }),
   'potw-976': ensurePkmnBuilder({
@@ -1588,6 +1592,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Mirror Coat', 'Helping Hand'],
+      ['Draco Meteor', 'Chilling Water', 'Lunge', 'Nasty Plot'],
     ],
   }),
   'potw-979': ensurePkmnBuilder({
