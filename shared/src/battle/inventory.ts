@@ -1395,7 +1395,7 @@ export const Inventory: Inventory = {
       // Remove support moves
       const movepool: Move[] = []
       for (let i = 0; i < caster.movepool.length; i++) {
-        if (!SupportMoves.includes(caster.movepool[i].name as MoveId)) {
+        if (!SupportMoves.has(caster.movepool[i].name as MoveId)) {
           movepool.push(caster.movepool[i])
         }
       }

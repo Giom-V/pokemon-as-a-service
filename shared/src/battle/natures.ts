@@ -406,9 +406,9 @@ const getJollyPower = (caster, target, field, move) => {
  */
 const defaultMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
   const secondaryMoves = caster.movepool
-      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => SupportMoves.has(m.name as MoveId) && !m.recovery)
   const hasSupportMoves = secondaryMoves.length > 0
   const healingMoves = secondaryMoves.filter(x => x.recovery)
   const isRaidBoss = getCondition(caster, 'Raid')
@@ -462,9 +462,9 @@ const defaultMoveSelection: MoveSelection = (caster, target, field, turnCount, i
 /** First turn use status move if on self or ally. Else use best move (no accuracy check) */
 const adamantMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
   const secondaryMoves = caster.movepool
-      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => SupportMoves.has(m.name as MoveId) && !m.recovery)
       .filter(m => ['All Allies', 'Single Ally', 'Self'].includes(m.aoe))
   const hasSupportMoves = secondaryMoves.length > 0
   const isRaidBoss = getCondition(caster, 'Raid')
@@ -501,7 +501,7 @@ const adamantMoveSelection: MoveSelection = (caster, target, field, turnCount, i
 /** Uses the move with highest power regardless of accuracy. Never uses status moves. */
 const boldMoveSelection: MoveSelection = (caster, target, field) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
 
   // Locked-in moves
   const lockInMove = getLockedInMove(caster)
@@ -528,9 +528,9 @@ const boldMoveSelection: MoveSelection = (caster, target, field) => {
 /** Uses status first turn. Status every other turn when in danger. Recovery when allies in danger. Higher accuracy, single opponent. */
 const timidMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
   const secondaryMoves = caster.movepool
-      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => SupportMoves.has(m.name as MoveId) && !m.recovery)
   const hasSupportMoves = secondaryMoves.length > 0
   const healingMoves = secondaryMoves.filter(x => x.recovery)
   const isInDanger = caster.currentHp / caster.totalHp < 0.33
@@ -578,9 +578,9 @@ const timidMoveSelection: MoveSelection = (caster, target, field, turnCount, inT
 /** Uses status first turn. Use recovery moves when it or allies in danger. Prioritize single target, non-contact, non-sound moves. */
 const modestMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
   const secondaryMoves = caster.movepool
-      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => SupportMoves.has(m.name as MoveId) && !m.recovery)
   const hasSupportMoves = secondaryMoves.length > 0
   const healingMoves = secondaryMoves.filter(x => x.recovery)
   const isInDanger = caster.currentHp / caster.totalHp < 0.33
@@ -626,9 +626,9 @@ const modestMoveSelection: MoveSelection = (caster, target, field, turnCount, in
 /** Uses status regularly. Prioritize large AOE moves. */
 const calmMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
   const secondaryMoves = caster.movepool
-      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => SupportMoves.has(m.name as MoveId) && !m.recovery)
   const hasSupportMoves = secondaryMoves.length > 0
   const isInDanger = caster.currentHp / caster.totalHp < 0.33
 
@@ -669,9 +669,9 @@ const calmMoveSelection: MoveSelection = (caster, target, field, turnCount, inTu
 /** Uses status first turn. Then go for high priority, large AOE moves with before/after effects. */
 const naughtyMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
   const secondaryMoves = caster.movepool
-      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => SupportMoves.has(m.name as MoveId) && !m.recovery)
   const hasSupportMoves = secondaryMoves.length > 0
 
   // Secondary move logic
@@ -706,9 +706,9 @@ const naughtyMoveSelection: MoveSelection = (caster, target, field, turnCount, i
 /** Uses status first turn (if on target). Recovery moves when in danger. Then go for high priority, small AOE moves with before/after effects. */
 const jollyMoveSelection: MoveSelection = (caster, target, field, turnCount, inTurnCount) => {
   const damageMoves = caster.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
   const secondaryMoves = caster.movepool
-      .filter(m => SupportMoves.includes(m.name as MoveId) && !m.recovery)
+      .filter(m => SupportMoves.has(m.name as MoveId) && !m.recovery)
   const hasSupportMoves = secondaryMoves.length > 0
   const healingMoves = secondaryMoves.filter(x => x.recovery)
   const isInDanger = caster.currentHp / caster.totalHp < 0.33

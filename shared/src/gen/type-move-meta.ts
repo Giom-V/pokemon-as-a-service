@@ -947,7 +947,7 @@ export const MoveTypeMap = {
    "Hidden Power_Status": { name: "Hidden Power", type: 'Status' as Type, attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
 }
 
-export const SupportMoves: MoveId[] = [
+export const SupportMoves: Set<MoveId> = new Set([
    "Acid Armor",
    "Acupressure",
    "Agility",
@@ -1246,7 +1246,7 @@ export const SupportMoves: MoveId[] = [
    "G-Max One Blow",
    "G-Max Rapid Flow",
    "Thunder Wave_Normalize",
-]
+])
 export type MoveId = keyof typeof MoveTypeMap
 export const MoveUsers = {
    "Razor Leaf": ['potw-001','potw-002','potw-043','potw-044-var4','potw-069-var4','potw-070','potw-070-var4','potw-071-var4','potw-083-var4','potw-152','potw-153','potw-191','potw-192','potw-270-var4','potw-271-var4','potw-272-var4','potw-273-var4','potw-274-var4','potw-275-var4','potw-315-var4','potw-357','potw-387','potw-388','potw-389-var4','potw-406-var4','potw-413-var4','potw-413-plant-var4','potw-455-var4','potw-459','potw-470-var4','potw-540','potw-541','potw-546','potw-547-var4','potw-669-var4','potw-670-var4','potw-672','potw-673-var4','potw-710-var4','potw-710-small-var4','potw-710-average-var4','potw-710-large-var4','potw-710-super-var4','potw-711-var4','potw-711-small-var4','potw-711-average-var4','potw-711-large-var4','potw-711-super-var4','potw-722-var4','potw-723','potw-753-var4','potw-761','potw-762','potw-798-var4','potw-810-var4','potw-811-var4','potw-812-var4','potw-829-var4','potw-830-var4'],

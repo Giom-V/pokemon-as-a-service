@@ -56,7 +56,7 @@ test('Replace moves in variant', t => {
   t.log(unfezant4.novelMoves![4])
   let moveArray = ['Return', 'Sky Attack']
   unfezant4.novelMoves![4].forEach(move => {
-    if (SupportMoves.includes(move)) {
+    if (SupportMoves.has(move)) {
       // This is a support move, add there instead
       moveArray.push(move)
     } else {

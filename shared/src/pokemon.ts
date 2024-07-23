@@ -107,7 +107,7 @@ export const get = (id: string): (GottenPokemon | undefined) => {
   if (badge.variant !== undefined) {
     if (baseDoc.novelMoves && baseDoc.novelMoves[badge.variant]) {
       baseDoc.novelMoves[badge.variant].forEach(move => {
-        if (SupportMoves.includes(move)) {
+        if (SupportMoves.has(move)) {
           // This is a support move, add there instead
           moveArray.push(move)
         } else {

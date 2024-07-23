@@ -32,22 +32,24 @@ export interface Pokemon extends PokemonDoc {
   moveLogic?: MoveSelection,
 }
 
+const _statBuffMap = {
+  [-6]: .25,
+  [-5]: .28,
+  [-4]: .33,
+  [-3]: .4,
+  [-2]: .5,
+  [-1]: .66,
+  0: 1,
+  1: 1.5,
+  2: 2,
+  3: 2.5,
+  4: 3,
+  5: 3.5,
+  6: 4,
+}
+
 export const statBuff = (counter: number) => {
-  return {
-    [-6]: .25,
-    [-5]: .28,
-    [-4]: .33,
-    [-3]: .4,
-    [-2]: .5,
-    [-1]: .66,
-    0: 1,
-    1: 1.5,
-    2: 2,
-    3: 2.5,
-    4: 3,
-    5: 3.5,
-    6: 4,
-  }[counter] || 1
+  return _statBuffMap[counter] || 1
 }
 
 export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed' | 'evasiveness' | 'accuracy' | 'criticalHit'

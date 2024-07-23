@@ -368,7 +368,7 @@ const Taunted = assert<Status>({
   // we just won't have any support moves ever.
   onActivation: (target) => {
     target.movepool = target.movepool
-      .filter(m => !SupportMoves.includes(m.name as MoveId))
+      .filter(m => !SupportMoves.has(m.name as MoveId))
     return new Log()
   },
   onTargetMove: (inp) => {
