@@ -315,6 +315,10 @@ td > mat-icon.icon:hover {
   container-name: raidhead;
 }
 
+sprite-pokemon.hide {
+  filter: brightness(0.5);
+}
+
 /** Is 1260px normally */
 @container raidhead (max-width: 600px) {
   mat-icon.icon {

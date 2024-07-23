@@ -148,9 +148,16 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     // return arr
     //   .map(boss => Badge.fromLegacy(boss.species).toLabel() + (boss.condition ? "*" : ""))
     //   .join(', ')
-    const bosses = new Set<PokemonId>()
-    arr.map(boss => Badge.fromLegacy(boss.species).toString())
-      .forEach(b => bosses.add(b))
+    const bosses = new Set<{
+      id: PokemonId
+      condition: boolean
+    }>()
+    arr.forEach(boss => {
+      const b = Badge.fromLegacy(boss.species).toString()
+      bosses.add({ 
+        id: b,
+        condition: boss.condition !== undefined || boss.joinCondition !== undefined,
+      })})
     return [...bosses]
   }
   iconMap = iconMap

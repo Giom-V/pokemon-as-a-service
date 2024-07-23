@@ -394,40 +394,40 @@
     <strong>Standard (Changes first week of each month)</strong><br>
     <em>Based on {{MONTH_THEME.label}}</em><br>
     <strong>☆</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[1])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[1])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[1])}} -->
     <br><br>
     <strong>☆☆</strong>
     <br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[2])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[2])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[2])}} -->
     <br><br>
     <strong>☆☆☆</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[3])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[3])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[3])}} -->
     <br><br>
     <strong>☆☆☆☆</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[4])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[4])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[4])}} -->
     <br><br>
     <strong>☆☆☆☆☆</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[5])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[5])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[5])}} -->
     <br><br>
     <strong>Tiny Raid</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[7])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[7])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[7])}} -->
     <br>
     <br><strong>Expert Raid</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[8])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[8])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[8])}} -->
     <br><br>
     <strong>Grand Underground Raid</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[9])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[9])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[9])}} -->
     <br><br>
     <strong>Legendary Raid (Most have special conditions)</strong><br>
-    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[10])" [badge]="b"></sprite-pokemon>
+    <sprite-pokemon *ngFor="let b of bossList(RB.standardBosses[10])" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <!-- {{bossList(RB.standardBosses[10])}} -->
     <br><br>
     <strong>Time of Day (1-2☆) (Changes first week of each month)</strong>
