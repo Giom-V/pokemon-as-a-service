@@ -20,6 +20,11 @@
   --color-bar-num1: var(--type-poison);
   --color-bar-num2: var(--type-rock);
   --color-bar-num3: var(--type-steel);
+  clip-path: xywh(0 0 100% 100%);
+}
+
+:host(.clear) {
+  clip-path: xywh(0 0 100% 0);
 }
 
 h1 {

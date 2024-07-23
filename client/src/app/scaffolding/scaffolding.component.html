@@ -191,7 +191,9 @@
     </ul>
   </div>
   <!-- Here is our page content -->
-  <router-outlet></router-outlet>
+  <div [@routeAnimations]="getRouteAnimationData()">
+    <router-outlet></router-outlet>
+  </div>
   <!-- Here are our dialogs -->
   <dialog #omnisearch class="omnisearch">
     <input type="search" [(ngModel)]="omniSearch" class="omnisearchinput"

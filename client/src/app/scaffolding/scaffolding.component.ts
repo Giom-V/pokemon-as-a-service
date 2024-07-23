@@ -6,6 +6,7 @@
 import { AfterViewInit, OnDestroy } from '@angular/core';
 import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
+import { ChildrenOutletContexts } from '@angular/router'
 import { Badge } from '../../../../shared/src/badge3';
 import { datastore, get } from '../../../../shared/src/pokemon';
 import { babyProduced } from '../../../../shared/src/platform/breeding-club';
@@ -47,6 +48,7 @@ import { raidBattleSettings } from '../../../../shared/src/raid-settings'
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from "@angular/platform-browser";
 import { myPokemon } from '../../../../shared/src/badge-inflate';
+import { slideInAnimation } from '../ui/animations';
 
 declare var window: any;
 
@@ -67,7 +69,8 @@ interface Gate {
 @Component({
   selector: 'app-scaffolding',
   templateUrl: './scaffolding.component.html',
-  styleUrls: ['./scaffolding.component.css']
+  styleUrls: ['./scaffolding.component.css'],
+  animations: [slideInAnimation],
 })
 export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('drawer') drawer?: ElementRef
@@ -135,6 +138,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     private iconRegistry: MatIconRegistry,
     private domSanitizer: DomSanitizer,
     private keyboard: KeyboardService,
+    private contexts: ChildrenOutletContexts,
   ) {
     this.engagement = engagement
     this.loadCustomIcons()
@@ -407,5 +411,10 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
       window.setDarkMode(dark)
     }
+  }
+
+  getRouteAnimationData() {
+    // console.log('grad', this.contexts.getContext('primary')?.route)
+    return this.contexts.getContext('primary')?.route?.snapshot?.data?.['animation'];
   }
 }

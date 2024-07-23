@@ -58,9 +58,10 @@ const tips = [
 export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.opacity') opacitySplash = '1'
   @HostBinding('style.display') showSplash = 'block'
+  @HostBinding('class.clear') clear = false
   @ViewChild('droppings') droppings: ElementRef<HTMLImageElement>
-  appVersion: string = 'v3.9.21'
-  appPubDate: string = '2024-07-17'
+  appVersion: string = 'v3.9.22'
+  appPubDate: string = '2024-07-24'
   uid?: string
   needLogin: boolean = false
   selectedTip: string = '...'
@@ -80,12 +81,13 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
       console.log(`Need login: ${this.needLogin}`)
       if (res.user) {
         setTimeout(() => {
-          this.opacitySplash = '0'
+          // this.opacitySplash = '0'
+          this.clear = true
           setTimeout(() => {
             this.showSplash = 'none'
             this.isLoaded = true
           }, 500)
-        }, 500)
+        }, 1000)
       }
     })
   }
