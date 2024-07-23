@@ -1338,6 +1338,7 @@ export default
   'potw-1024-stellar': [ 'potw-1024-stellar' ],
   'potw-1025': [ 'potw-1025' ],
   'potw-925-family_of_three': [ 'potw-925-family_of_three' ],
+  'potw-964-zero': [ 'potw-964-zero' ],
   'potw-982-three_segment': [ 'potw-982-three_segment' ],
   'potw-1012-counterfeit': [
     'potw-1012-counterfeit',
