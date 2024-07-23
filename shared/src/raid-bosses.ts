@@ -533,9 +533,9 @@ export const standardBosses: RaidBoss[][] = [
   [/*{
     species: Q.GLOBAL_QUESTS[0].boss,
   },*/{
-    species: Potw(P.Gouging_Fire, {shiny: true, var:1}),
+    species: Potw(P.Iron_Crown, {shiny: true, var:1}),
   }, {
-    species: Potw(P.Raging_Bolt, {shiny: true, var:1}),
+    species: Potw(P.Iron_Boulder, {shiny: true, var:1}),
   }],
   /* 7-Star */
   [...tinyFire, ...johtoEgg1, {

@@ -1582,12 +1582,12 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
   return legendaryDate.getUTCMonth() === 6 && // July (6)
-    legendaryDate.getUTCDate() <= 12 // July 12th
+    legendaryDate.getUTCDate() <= 26 // July 26th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'paradoxes2',
   badge: 'potw-1022',
   boss: Potw(P.Iron_Boulder, {shiny: true, var: 1}),
