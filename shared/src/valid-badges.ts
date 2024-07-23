@@ -22,8 +22,9 @@ export function getValidBadges() {
    }
  }
 
- for (let i = 1; i <= 1010; i++) {
+ for (let i = 1; i <= 1025; i++) {
    validBadges.add(`potw-${i.toString().padStart(3, '0')}`)
+   validBadges.add(`potw-${i.toString().padStart(3, '0')}-shiny`)
  }
  return [...validBadges]
 }
