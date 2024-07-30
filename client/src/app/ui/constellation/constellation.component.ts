@@ -19,6 +19,7 @@ interface Star {
 export class ConstellationComponent implements AfterViewInit, OnDestroy {
   @Input('uid') uid?: string
   @ViewChild('canvas') canvas: ElementRef<HTMLCanvasElement>
+  @ViewChild('flickers') flickers: ElementRef<HTMLDivElement>
   flicker?: any
   shootingStars: Star[] = []
 
@@ -43,6 +44,7 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
       speed: 10,
       opacity: 1,
     })
+    this.drawStarsClefable()
     this.flicker = setInterval(() => {
       this.drawConstellationClefable(++frame)
       this.dotUserStars(this.uid, frame)
@@ -53,34 +55,45 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
         star.y += star.speed;
         star.opacity -= 0.01; // Fade out
 
-        if (star.opacity <= 0 || star.y > 480) {
+        // if (star.opacity <= 0 || star.y > 480) {
           // We're done
-        }
+        // }
       }
-    }, 140)
+    }, 67)
   }
 
   ngOnDestroy(): void {
     clearInterval(this.flicker)
   }
 
-  getRadius(offset: number, frame: number) {
-    const modulus = (STAR_LARGE - STAR_SMALL)
-    const mod2 = modulus * 2
-    const starFrame = (offset + frame) % mod2
-    if (starFrame > modulus) {
-      return STAR_LARGE - ((offset + frame) % modulus)
-    } else {
-      return STAR_SMALL + starFrame
-    }
-  }
+  // getRadius(offset: number, frame: number) {
+  //   const modulus = (STAR_LARGE - STAR_SMALL)
+  //   const mod2 = modulus * 2
+  //   const starFrame = (offset + frame) % mod2
+  //   if (starFrame > modulus) {
+  //     return STAR_LARGE - ((offset + frame) % modulus)
+  //   } else {
+  //     return STAR_SMALL + starFrame
+  //   }
+  // }
 
-  star(ctx: CanvasRenderingContext2D, x: number, y: number, offset: number, frame: number) {
-    const rad = this.getRadius(offset, frame)
-    ctx.beginPath()
-    ctx.ellipse(x, y, rad, rad, 0, 0, 360)
-    ctx.closePath()
-    ctx.fill()
+  star(x: number, y: number, offset: number) {
+    // const rad = this.getRadius(offset, frame)
+    const star = document.createElement('div')
+    star.classList.add('star')
+    star.style.top = `${x}px`
+    star.style.left = `${y}px`
+    star.style.position = 'relative'
+    star.style.backgroundColor = '#ccc'
+    star.style.width = '9px'
+    star.style.height = '9px'
+    star.style.borderRadius = '100%'
+    star.style.animation = '1000ms infinite forwards flicker'
+    this.flickers!.nativeElement.appendChild(star)
+    // ctx.beginPath()
+    // ctx.ellipse(x, y, 3, 3, 0, 0, 360)
+    // ctx.closePath()
+    // ctx.fill()
   }
 
   /**
@@ -144,6 +157,24 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.stroke();
   }
 
+  drawStarsClefable() {
+    this.star(205, 174, 1)
+    this.star(254, 179, 1)
+    this.star(38, 221, 3)
+    this.star(99, 342, 5)
+    this.star(175, 445, 7)
+    this.star(424, 261, 2)
+    this.star(449, 206, 4)
+    this.star(439, 144, 6)
+    this.star(248, 443, 8)
+    this.star(26, 152, 1)
+    this.star(38, 221, 3)
+    this.star(45, 96, 5)
+    this.star(69, 28, 7)
+    this.star(345, 347, 2)
+    this.star(442,79, 4)
+  }
+
   drawConstellationClefable(frame: number) {
     if (!this.canvas) return
     const ctx = this.canvas!.nativeElement.getContext('2d')
@@ -185,24 +216,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
 
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx,205, 174, 1, frame)
-    this.star(ctx,254, 179, 1, frame)
-    // this.star(ctx,210, 200, 4, frame)
-    // this.star(ctx,250, 200, 4, frame)
-    this.star(ctx,38, 221, 3, frame)
-    this.star(ctx,99, 342, 5, frame)
-    this.star(ctx,175, 445, 7, frame)
-    this.star(ctx,424, 261, 2, frame)
-    this.star(ctx,449, 206, 4, frame)
-    this.star(ctx,439, 144, 6, frame)
-    this.star(ctx,248, 443, 8, frame)
-    this.star(ctx,26, 152, 1, frame)
-    this.star(ctx,38, 221, 3, frame)
-    this.star(ctx,45, 96, 5, frame)
-    this.star(ctx,69, 28, 7, frame)
-    this.star(ctx,345, 347, 2, frame)
-    this.star(ctx,442,79, 4, frame)
   }
 
   drawConstellationTurtonator(frame: number) {
@@ -269,17 +282,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
 
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 185, 54, 1, frame)
-    this.star(ctx, 49, 69, 3, frame)
-    this.star(ctx, 27, 162, 5, frame)
-    this.star(ctx, 4, 294, 7, frame)
-    this.star(ctx, 95, 351, 9, frame)
-    this.star(ctx, 174, 376, 2, frame)
-    this.star(ctx, 257, 288, 4, frame)
-    this.star(ctx, 268, 134, 6, frame)
-    // this.star(ctx, 348, 86, 8, frame)
-    // this.star(ctx, 396, 95, 1, frame)
   }
 
   drawConstellationTyranitar(frame: number) {
@@ -350,17 +352,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.lineTo(109,235)
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 115, 46, 1, frame)
-    this.star(ctx, 26, 225, 1, frame)
-    this.star(ctx, 35, 233, 1, frame)
-    this.star(ctx, 140, 452, 1, frame)
-    this.star(ctx, 150, 460, 1, frame)
-    this.star(ctx, 170, 462, 1, frame)
-    this.star(ctx, 177, 473, 1, frame)
-    this.star(ctx, 219, 475, 1, frame)
-    // this.star(ctx, , 1, frame)
-    // this.star(ctx, 115, 46, 1, frame)
   }
 
   drawConstellationHeracross(frame: number) {
@@ -452,23 +443,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.lineTo(190, 81)
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 190, 81, 1, frame)
-    this.star(ctx, 168, 21, 3, frame)
-    this.star(ctx, 238, 22, 5, frame)
-    this.star(ctx, 155, 139, 7, frame)
-    this.star(ctx, 52, 374, 9, frame)
-    this.star(ctx, 40, 384, 2, frame)
-    this.star(ctx, 129, 414, 4, frame)
-    this.star(ctx, 406, 453, 6, frame)
-    this.star(ctx, 396, 412, 8, frame)
-    this.star(ctx, 418, 417, 1, frame)
-    this.star(ctx, 257, 387, 3, frame)
-    this.star(ctx, 214, 369, 5, frame)
-    this.star(ctx, 308, 378, 7, frame)
-    this.star(ctx, 364, 319, 9, frame)
-    this.star(ctx, 166, 320, 2, frame)
-    this.star(ctx, 283, 125, 4, frame)
   }
 
   drawConstellationPidgey(frame: number) {
@@ -529,28 +503,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.lineTo(161, 3)
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 106, 92, 1, frame)
-    this.star(ctx, 161, 3, 3, frame)
-    this.star(ctx, 63, 89, 5, frame)
-    this.star(ctx, 28, 109, 7, frame)
-    this.star(ctx, 63, 139, 2, frame)
-    this.star(ctx, 44, 317, 4, frame)
-    this.star(ctx, 47, 164, 9, frame)
-    this.star(ctx, 153, 388, 6, frame)
-    this.star(ctx, 115, 404, 8, frame)
-    this.star(ctx, 94, 442, 1, frame)
-    this.star(ctx, 120, 465, 3, frame)
-    this.star(ctx, 154, 475, 5, frame)
-    this.star(ctx, 287, 441, 7, frame)
-    this.star(ctx, 283, 378, 9, frame)
-    this.star(ctx, 345, 402, 2, frame)
-    this.star(ctx, 347, 313, 4, frame)
-    this.star(ctx, 454, 266, 6, frame)
-    this.star(ctx, 394, 228, 8, frame)
-    this.star(ctx, 232, 95, 1, frame)
-    this.star(ctx, 194, 61, 3, frame)
-    this.star(ctx, 190, 22, 5, frame)
   }
 
   drawConstellationLuvdisc(frame: number) {
@@ -597,24 +549,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.lineTo(237, 187)
     ctx.stroke()
     ctx.closePath()
-
-    // Lil dot
-    this.star(ctx, 263, 263, 1, frame)
-    this.star(ctx, 289, 9, 3, frame)
-    this.star(ctx, 219, 53, 5, frame)
-    this.star(ctx, 167, 165, 7, frame)
-    this.star(ctx, 146, 224, 9, frame)
-    this.star(ctx, 118, 255, 2, frame)
-    this.star(ctx, 151, 250, 4, frame)
-    this.star(ctx, 143, 296, 6, frame)
-    this.star(ctx, 171, 354, 8, frame)
-    this.star(ctx, 223, 452, 1, frame)
-    this.star(ctx, 283, 472, 3, frame)
-    this.star(ctx, 346, 421, 5, frame)
-    this.star(ctx, 350, 312, 7, frame)
-    this.star(ctx, 337, 247, 9, frame)
-    this.star(ctx, 353, 196, 2, frame)
-    this.star(ctx, 363, 79, 4, frame)
   }
 
   drawConstellationCalyrex(frame: number) {
@@ -665,47 +599,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.lineTo(208, 8)
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 208, 8, 1, frame)
-    this.star(ctx, 190, 31, 3, frame)
-    this.star(ctx, 208, 52, 5, frame)
-    this.star(ctx, 193, 68, 7, frame)
-    this.star(ctx, 148, 81, 9, frame)
-    this.star(ctx, 126, 108, 2, frame)
-    this.star(ctx, 43, 158, 4, frame)
-    this.star(ctx, 56, 236, 6, frame)
-    this.star(ctx, 97, 279, 8, frame)
-    this.star(ctx, 72, 274, 1, frame)
-    this.star(ctx, 47, 254, 3, frame)
-    this.star(ctx, 57, 286, 5, frame)
-    this.star(ctx, 118, 324, 7, frame)
-    this.star(ctx, 172, 329, 9, frame)
-    this.star(ctx, 157, 347, 2, frame)
-    this.star(ctx, 160, 378, 4, frame)
-    this.star(ctx, 189, 385, 6, frame)
-    this.star(ctx, 196, 395, 8, frame)
-    this.star(ctx, 216, 395, 1, frame)
-    this.star(ctx, 225, 385, 3, frame)
-    this.star(ctx, 243, 378, 5, frame)
-    this.star(ctx, 259, 347, 7, frame)
-    this.star(ctx, 240, 324, 9, frame)
-    this.star(ctx, 298, 320, 2, frame)
-    this.star(ctx, 360, 279, 4, frame)
-    this.star(ctx, 372, 254, 6, frame)
-    this.star(ctx, 346, 272, 8, frame)
-    this.star(ctx, 308, 291, 1, frame)
-    this.star(ctx, 361, 239, 3, frame)
-    this.star(ctx, 381, 177, 5, frame)
-    this.star(ctx, 356, 130, 7, frame)
-    this.star(ctx, 292, 107, 9, frame)
-    this.star(ctx, 270, 83, 2, frame)
-    this.star(ctx, 224, 68, 4, frame)
-    this.star(ctx, 208, 52, 6, frame)
-    this.star(ctx, 228, 31, 8, frame)
-    this.star(ctx, 208, 8, 1, frame)
-    this.star(ctx, 183, 360, 3, frame)
-    this.star(ctx, 183, 360, 5, frame)
-    this.star(ctx, 235, 360, 7, frame)
   }
 
   drawConstellationEternatus(frame: number) {
@@ -751,32 +644,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
 
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 300, 260, 1, frame)
-    this.star(ctx, 391, 164, 3, frame)
-    this.star(ctx, 255, 233, 5, frame)
-    this.star(ctx, 228, 212, 7, frame)
-    this.star(ctx, 132, 89, 2, frame)
-    this.star(ctx, 183, 229, 4, frame)
-    this.star(ctx, 17, 224, 6, frame)
-    this.star(ctx, 160, 261, 8, frame)
-    this.star(ctx, 153, 293, 1, frame)
-    this.star(ctx, 32, 356, 3, frame)
-    this.star(ctx, 162, 329, 5, frame)
-    this.star(ctx, 184, 324, 7, frame)
-    this.star(ctx, 196, 350, 2, frame)
-    this.star(ctx, 211, 330, 4, frame)
-    this.star(ctx, 266, 340, 6, frame)
-    this.star(ctx, 372, 428, 8, frame)
-    this.star(ctx, 289, 315, 1, frame)
-    this.star(ctx, 304, 303, 3, frame)
-    this.star(ctx, 459, 366, 5, frame)
-    this.star(ctx, 422, 253, 7, frame)
-    this.star(ctx, 248, 198, 2, frame)
-    this.star(ctx, 454, 213, 4, frame)
-    this.star(ctx, 427, 236, 6, frame)
-    this.star(ctx, 373, 244, 8, frame)
-    this.star(ctx, 334, 240, 1, frame)
   }
 
   drawConstellationPumpkaboo(frame: number) {
@@ -816,36 +683,6 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.lineTo(182, 211)
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 190, 51, 1, frame)
-    this.star(ctx, 217, 72, 3, frame)
-    this.star(ctx, 239, 39, 5, frame)
-    this.star(ctx, 209, 13, 7, frame)
-    this.star(ctx, 153, 50, 9, frame)
-    this.star(ctx, 184, 130, 2, frame)
-    this.star(ctx, 142, 94, 4, frame)
-    this.star(ctx, 258, 102, 6, frame)
-    this.star(ctx, 114, 175, 8, frame)
-    this.star(ctx, 24, 170, 1, frame)
-    this.star(ctx, 68, 270, 3, frame)
-    this.star(ctx, 63, 324, 5, frame)
-    this.star(ctx, 136, 391, 7, frame)
-    this.star(ctx, 168, 376, 9, frame)
-    this.star(ctx, 213, 393, 2, frame)
-    this.star(ctx, 302, 344, 4, frame)
-    this.star(ctx, 317, 282, 6, frame)
-    this.star(ctx, 375, 172, 8, frame)
-    this.star(ctx, 261, 168, 1, frame)
-    this.star(ctx, 258, 102, 3, frame)
-    // And eyes/body
-    this.star(ctx, 146, 174, 5, frame)
-    this.star(ctx, 201, 181, 7, frame)
-    this.star(ctx, 99, 309, 9, frame)
-    this.star(ctx, 225, 315, 2, frame)
-    // And mouth
-    this.star(ctx, 141, 209, 4, frame)
-    this.star(ctx, 159, 195, 6, frame)
-    this.star(ctx, 182, 211, 8, frame)
   }
 
   drawConstellationArceus(frame: number) {
@@ -893,30 +730,5 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.lineTo(405, 238)
     ctx.stroke()
     ctx.closePath()
-
-    this.star(ctx, 298, 21, 1, frame)
-    this.star(ctx, 235, 45, 3, frame)
-    this.star(ctx, 174, 120, 5, frame)
-    this.star(ctx, 173, 79, 7, frame)
-    this.star(ctx, 146, 76, 9, frame)
-    this.star(ctx, 133, 130, 2, frame)
-    this.star(ctx, 185, 148, 4, frame)
-    this.star(ctx, 156, 211, 6, frame)
-    this.star(ctx, 118, 263, 8, frame)
-    this.star(ctx, 71, 316, 1, frame)
-    this.star(ctx, 169, 400, 3, frame)
-    this.star(ctx, 89, 381, 5, frame)
-    this.star(ctx, 197, 260, 7, frame)
-    this.star(ctx, 223, 275, 9, frame)
-    this.star(ctx, 241, 212, 1, frame)
-    this.star(ctx, 300, 227, 3, frame)
-    this.star(ctx, 191, 344, 5, frame)
-    this.star(ctx, 258, 368, 7, frame)
-    this.star(ctx, 272, 289, 9, frame)
-    this.star(ctx, 222, 455, 2, frame)
-    this.star(ctx, 336, 344, 4, frame)
-    this.star(ctx, 272, 289, 6, frame)
-    this.star(ctx, 405, 238, 8, frame)
-    this.star(ctx, 265, 469, 1, frame)
   }
 }

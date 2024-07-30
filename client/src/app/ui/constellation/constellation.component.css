@@ -1,3 +1,11 @@
 :host {
   display: block;
 }
+
+div {
+  width: 480px;
+  height: 480px;
+  margin-top: -493px;
+  margin-left: auto;
+  margin-right: auto;
+}
