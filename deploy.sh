@@ -9,7 +9,7 @@ firebase deploy --only functions:gts_query,functions:gts_history,functions:gts_u
 firebase deploy --only functions:use_item,functions:move_tutor,functions:move_deleter,functions:use_tmtr,functions:craft_item,functions:train_pokemon
 firebase deploy --only functions:location_cron,functions:location_list
 firebase deploy --only functions:exchange,functions:exchange_bazaar,functions:exchange_inverse
-firebase deploy --only functions:hatch,functions:throw,functions:release,functions:swarm_vote,functions:swarm_notify,functions:tag,functions:tag_manage
+firebase deploy --only functions:hatch,functions:throw,functions:release,functions:swarm_vote,functions:swarm_notify,functions:daycare_notify,functions:tag,functions:tag_manage
 firebase deploy --only functions:daycare,functions:create_user_auto,functions:settings,functions:npc,functions:user_dowsing,functions:user_pokedex,functions:user_adventurelog_clear,functions:user_location,functions:notifications_clear,functions:fcm_manage,functions:user_history,functions:user_sync_ldap
 firebase deploy --only functions:raid_create,functions:raid_select,functions:raid_start,functions:raid_claim,functions:raid_wish,functions:raid_dispense,functions:raid_publicize,functions:raid_list,functions:raid_history,functions:raid_public_remove,functions:raid_tank,functions:raid_active_clear
 firebase deploy --only functions:research_claim,functions:research_get
@@ -19,4 +19,4 @@ firebase deploy --only functions:bank_list,functions:bank_deposit,functions:bank
 firebase deploy --only functions:voyage_create,functions:voyage_select,functions:voyage_path,functions:voyage_start2,functions:voyage_completion_cron,functions:voyage_claim2,functions:voyage_publicize
 firebase deploy --only functions:wonder_trade_upload,functions:wonder_trade_cron
 firebase deploy --only functions:admin_unown_cron,functions:admin_sync_cron
-firebase deploy --only functions:chatbot2
+firebase deploy --only functions:chatbot2,functions:chatbot_report
