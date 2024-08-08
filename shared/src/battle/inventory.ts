@@ -973,10 +973,10 @@ export const Inventory: Inventory = {
       })()
       const log = new Log()
       if (caster.type1 === 'Poison' || caster.type2 === 'Poison') {
-        log.add(`${caster.title} was hurt by the Black Sludge. Ew...`)
+        log.add(`${caster.title} was healed by the Black Sludge. Yummy...`)
         log.push(logHeal(caster, caster.totalHp / divisor))
       } else {
-        log.add(`${caster.title} was healed by the Black Sludge. Yummy...`)
+        log.add(`${caster.title} was hurt by the Black Sludge. Ew...`)
         log.push(logDamage(caster, caster.totalHp / divisor, true))
       }
       return log
