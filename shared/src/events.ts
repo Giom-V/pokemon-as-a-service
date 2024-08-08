@@ -523,6 +523,18 @@ export const Events = {
         && date.date() < 14 && date.date() >= 7 /* Second Wed */
     }
   }),
+  'MOCHI': assert<Event>({
+    title: 'National Mochi Day',
+    description: 'M̶̧̝̻̫̪͈̜̬͑̊̽̾̿̚Ó̶͚̹̳͎̺̙̜̜̆C̷̡̛̹̗̩͓̜̔̊͑̍̾̾̉̓H̵̯̑̐̈́͆̄̿͋̾I̶̝̦̠͉̝̰͎͖̻͑̐̓̇ ̶͉̪̭̬̘̩̠͐͗̍̓̇̇̿̍̚M̸̥͔̼͍̺̳͖͓͌̍͋O̸̙̹͖͂̈́̄̈́̀̌̕C̷͚̱͓̈͗͊͆̑H̷̭̊̿Í̷̧͔̙̻̟̻͔͎̿͊́̀̚͝ ̵̡̝̖͍̋̇̽̋̈̃́̉͘M̵̖̹͉̩̣͛͂̿͌̃̂̈́͌̕Ò̷̙̯͊̈͊͗Ç̸̧̺̓̈́͌H̸͙̔̂̀́̽͌̔Ḭ̴̬̥̄̊̐̍͠',
+    frequentSpecies: [],
+    encounterHoldItems: ['mochimuscle', 'mochiresist', 'mochigenius', 'mochiclever', 'mochiswift', 'mochihealth'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // August 8th
+      return date.month() === 7 && date.date() === 8
+    }
+  }),
   'LION': assert<Event>({
     title: 'World Lion Day',
     description: 'Today let us celebrate these big cats.',
