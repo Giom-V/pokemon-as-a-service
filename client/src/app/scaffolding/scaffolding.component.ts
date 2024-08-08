@@ -246,7 +246,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       this.drawerMode = 'over'
     }
     window.navigator.serviceWorker.register('/assets/cel.js')
-    this.feedback.bind(window)
+    // this.feedback.bind(window)
   }
 
   ngOnDestroy() {

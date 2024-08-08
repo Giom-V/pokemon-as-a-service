@@ -60,8 +60,8 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.display') showSplash = 'block'
   @HostBinding('class.clear') clear = false
   @ViewChild('droppings') droppings: ElementRef<HTMLImageElement>
-  appVersion: string = 'v3.9.23'
-  appPubDate: string = '2024-07-31'
+  appVersion: string = 'v3.9.24'
+  appPubDate: string = '2024-08-07'
   uid?: string
   needLogin: boolean = false
   selectedTip: string = '...'
@@ -76,12 +76,10 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     this.firebase.subscribeAuth().subscribe(res => {
       this.needLogin = !res || !res.user
-      // this.needLogin = true
       this.uid = res?.user?.uid
       console.log(`Need login: ${this.needLogin}`)
       if (res.user) {
         setTimeout(() => {
-          // this.opacitySplash = '0'
           this.clear = true
           setTimeout(() => {
             this.showSplash = 'none'
