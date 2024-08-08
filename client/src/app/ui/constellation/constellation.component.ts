@@ -44,9 +44,9 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
       speed: 10,
       opacity: 1,
     })
-    this.drawStarsClefable()
+    this.drawStarsDusknoir()
     this.flicker = setInterval(() => {
-      this.drawConstellationClefable(++frame)
+      this.drawConstellationDusknoir(++frame)
       this.dotUserStars(this.uid, frame)
       for (let i = 0; i < this.shootingStars.length; i++) {
         const star = this.shootingStars[i]
@@ -78,22 +78,21 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
   // }
 
   star(x: number, y: number, offset: number) {
-    // const rad = this.getRadius(offset, frame)
     const star = document.createElement('div')
     star.classList.add('star')
-    star.style.top = `${x}px`
-    star.style.left = `${y}px`
-    star.style.position = 'relative'
+    star.style.top = `${y}px`
+    star.style.left = `${x}px`
+    star.style.position = 'absolute'
     star.style.backgroundColor = '#ccc'
     star.style.width = '9px'
     star.style.height = '9px'
+    // Offset the star's own sizing
+    // star.style.marginRight = '-6px'
+    // star.style.marginBottom = '-6px'
     star.style.borderRadius = '100%'
     star.style.animation = '1000ms infinite forwards flicker'
+    star.style.animationDelay = `${offset}00ms`
     this.flickers!.nativeElement.appendChild(star)
-    // ctx.beginPath()
-    // ctx.ellipse(x, y, 3, 3, 0, 0, 360)
-    // ctx.closePath()
-    // ctx.fill()
   }
 
   /**
@@ -155,6 +154,125 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.strokeStyle = `rgba(255, 255, 255, ${star.opacity})`;
     // White with varying opacity
     ctx.stroke();
+  }
+
+  drawStarsDusknoir() {
+    this.star(246, 196, 1)
+
+    this.star(221, 80, 3)
+    this.star(194, 92, 3)
+    this.star(212, 100, 3)
+    this.star(208, 111, 5)
+    this.star(197, 113, 5)
+    this.star(196, 145, 5)
+    this.star(144, 117, 5)
+    this.star(143, 128, 7)
+    this.star(124, 131, 7)
+    this.star(138, 174, 7)
+    this.star(122, 193, 9)
+    this.star(33, 307, 9)
+    this.star(43, 387, 9)
+    this.star(82, 347, 2)
+    this.star(65, 307, 2)
+    this.star(112, 323, 2)
+    this.star(110, 282, 4)
+    this.star(135, 323, 4)
+    this.star(121, 333, 4)
+    this.star(159, 381, 6)
+    this.star(134, 387, 6)
+    this.star(199, 397, 6)
+    this.star(189, 377, 8)
+    this.star(247, 368, 8)
+    this.star(230, 341, 8)
+    this.star(286, 281, 1)
+    this.star(282, 233, 1)
+    this.star(348, 282, 1)
+    this.star(361, 301, 3)
+    this.star(377, 270, 3)
+    this.star(412, 281, 3)
+    this.star(436, 298, 5)
+    this.star(419, 269, 5)
+    this.star(452, 261, 5)
+    this.star(414, 249, 7)
+    this.star(450, 228, 7)
+    this.star(401, 236, 7)
+    this.star(421, 199, 9)
+    this.star(390, 216, 9)
+    this.star(296, 183, 9)
+    this.star(314, 168, 2)
+    this.star(298, 147, 2)
+    this.star(318, 137, 2)
+    this.star(287, 109, 4)
+    this.star(276, 127, 4)
+    this.star(255, 117, 4)
+    this.star(239, 103, 6)
+    this.star(231, 95, 6)
+    this.star(244, 89, 6)
+  }
+
+  drawConstellationDusknoir(frame: number) {
+    if (!this.canvas) return
+    const ctx = this.canvas!.nativeElement.getContext('2d')
+    if (ctx === null) return
+
+    ctx.clearRect(0, 0, 480, 480)
+    ctx.strokeStyle = '#ffffff'
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+
+    ctx.moveTo(221, 80)
+    ctx.lineTo(194, 92)
+    ctx.lineTo(212, 100)
+    ctx.lineTo(208, 111)
+    ctx.lineTo(197, 113)
+    ctx.lineTo(196, 145)
+    ctx.lineTo(144, 117)
+    ctx.lineTo(143, 128)
+    ctx.lineTo(124, 131)
+    ctx.lineTo(138, 174)
+    ctx.lineTo(122, 193)
+    ctx.lineTo(33, 307)
+    ctx.lineTo(43, 387)
+    ctx.lineTo(82, 347)
+    ctx.lineTo(65, 307)
+    ctx.lineTo(112, 323)
+    ctx.lineTo(110, 282)
+    ctx.lineTo(135, 323)
+    ctx.lineTo(121, 333)
+    ctx.lineTo(159, 381)
+    ctx.lineTo(134, 387)
+    ctx.lineTo(199, 397)
+    ctx.lineTo(189, 377)
+    ctx.lineTo(247, 368)
+    ctx.lineTo(230, 341)
+    ctx.lineTo(286, 281)
+    ctx.lineTo(282, 233)
+    ctx.lineTo(348, 282)
+    ctx.lineTo(361, 301)
+    ctx.lineTo(377, 270)
+    ctx.lineTo(412, 281)
+    ctx.lineTo(436, 298)
+    ctx.lineTo(419, 269)
+    ctx.lineTo(452, 261)
+    ctx.lineTo(414, 249)
+    ctx.lineTo(450, 228)
+    ctx.lineTo(401, 236)
+    ctx.lineTo(421, 199)
+    ctx.lineTo(390, 216)
+    ctx.lineTo(296, 183)
+    ctx.lineTo(314, 168)
+    ctx.lineTo(298, 147)
+    ctx.lineTo(318, 137)
+    ctx.lineTo(287, 109)
+    ctx.lineTo(276, 127)
+    ctx.lineTo(255, 117)
+    ctx.lineTo(239, 103)
+    ctx.lineTo(231, 95)
+    ctx.lineTo(244, 89)
+    ctx.lineTo(221, 80)
+
+    ctx.stroke()
+    ctx.closePath()
   }
 
   drawStarsClefable() {
