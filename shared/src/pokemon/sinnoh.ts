@@ -405,7 +405,7 @@ export const sinnohBuilder = {
     type1: 'Bug',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 25.5,
     pokedex: `It crosses its knifelike arms in front of its chest when it cries. It can compose melodies ad lib.`,
-    eggBase: 'potw-401', eggGroup: ['Bug'], eggCycles: 15,
+    eggBase: 'potw-401', eggGroup: ['Bug'], eggCycles: 15, syncableForms: ['alpha'], needForm: false,
     hp: 77, attack: 85, defense: 51, spAttack: 55, spDefense: 51, speed: 65,
     move: ['X-Scissor'],
     moveTMs: [

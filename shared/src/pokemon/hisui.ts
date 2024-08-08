@@ -670,6 +670,7 @@ export const hisuiBuilder = {
       ['Extrasensory', 'Calm Mind'],
       ['Focus Blast', 'Earth Power', 'Tailwind'],
       ['Weather Ball', 'Hurricane', 'Rain Dance'],
+      ['Misty Explosion', 'Outrage', 'Uproar', 'Misty Terrain'],
     ],
   }),
   'potw-905-incarnate': ensurePkmnBuilder({
@@ -691,6 +692,7 @@ export const hisuiBuilder = {
       ['Extrasensory', 'Calm Mind'],
       ['Focus Blast', 'Earth Power', 'Tailwind'],
       ['Weather Ball', 'Hurricane', 'Rain Dance'],
+      ['Misty Explosion', 'Outrage', 'Uproar', 'Misty Terrain'],
     ],
   }),
   'potw-905-therian': ensurePkmnBuilder({
@@ -712,6 +714,7 @@ export const hisuiBuilder = {
       ['Extrasensory', 'Calm Mind'],
       ['Focus Blast', 'Earth Power', 'Tailwind'],
       ['Weather Ball', 'Hurricane', 'Rain Dance'],
+      ['Misty Explosion', 'Outrage', 'Uproar', 'Misty Terrain'],
     ],
   }),
 }

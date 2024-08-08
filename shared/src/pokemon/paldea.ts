@@ -1282,6 +1282,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Double Hit', 'Supersonic'],
+      ['Counter', 'Helping Hand'],
     ],
   }),
   'potw-964': ensurePkmnBuilder({
@@ -1302,6 +1303,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Double Hit', 'Supersonic'],
+      ['Wave Crash', 'Drain Punch', 'Bulk Up'],
       // Wave Crash
     ],
   }),
@@ -1316,6 +1318,7 @@ export const paldeaBuilder = {
     moveTMs: [],
     novelMoves: [[],
       ['Focus Punch', 'Charm'],
+      ['Wave Crash', 'Acrobatics', 'Bulk Up'],
     ],
   }),
   'potw-965': ensurePkmnBuilder({
@@ -1335,6 +1338,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Uproar', 'Taunt'],
+      ['Assurance', 'Parting Shot'],
     ],
   }),
   'potw-966': ensurePkmnBuilder({
@@ -1354,6 +1358,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Uproar', 'Shift Gear'],
+      ['Assurance', 'Toxic Spikes'],
     ],
   }),
   'potw-967': ensurePkmnBuilder({
@@ -1556,6 +1561,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Crunch', 'Fillet Away'],
       ['Drill Run', 'Psychic Terrain'],
+      ['Zen Headbutt', 'Ice Fang', 'Snowscape'],
     ],
   }),
   'potw-977': ensurePkmnBuilder({
@@ -2194,7 +2200,7 @@ export const paldeaBuilder = {
   }),
   'potw-1007': ensurePkmnBuilder({
     species: 'Koraidon', type1: 'Fighting', type2: 'Dragon', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'FALSE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
     weight: 303, release: 'ultraball', rarity: 'LEGENDARY',
     eggGroup: [], eggCycles: 25,
     pokedex: `This seems to be the Winged King mentioned in an old expedition journal. It was said to have split the land with its bare fists.`,
@@ -2207,11 +2213,14 @@ export const paldeaBuilder = {
       'Mud Shot', 'Rock Smash', 'Ancient Power', 'Fire Spin', 'Protect', 
       'Bulk Up', 'Draco Meteor', 'Swords Dance', 'Agility', 'Screech', 
       'Sunny Day', 'Substitute', 'Endure', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Flare Blitz', 'Sunny Day'],
+    ],
   }),
   'potw-1008': ensurePkmnBuilder({
     species: 'Miraidon', type1: 'Electric', type2: 'Dragon', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'FALSE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
     weight: 240, release: 'ultraball', rarity: 'LEGENDARY',
     eggGroup: [], eggCycles: 25,
     pokedex: `Much remains unknown about this creature. It resembles Cyclizar, but it is far more ruthless and powerful.`,
@@ -2224,7 +2233,10 @@ export const paldeaBuilder = {
       'Confuse Ray', 'Calm Mind', 'Draco Meteor', 'Swords Dance', 'Agility', 
       'Metal Sound', 'Reflect', 'Light Screen', 'Substitute', 'Endure', 
       'Electric Terrain', 'Taunt', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Overheat', 'Electric Terrain'],
+    ],
   }),
   'potw-1009': ensurePkmnBuilder({
     species: 'Walking Wake', type1: 'Water', type2: 'Dragon',
@@ -2276,6 +2288,9 @@ export const paldeaBuilder = {
       'Leaf Storm', 'Double Hit', 'Infestation', 'Giga Impact', 'Dragon Pulse', 
       'Pounce', 'Protect', 'Defense Curl', 'Draco Meteor', 'Sunny Day', 
       'Reflect', 'Substitute', 'Endure', 'Grassy Terrain', 'Sweet Scent', 
+    ],
+    novelMoves: [[],
+      ['Double Hit', 'Substitute'],
     ],
   }),
   'potw-1012': ensurePkmnBuilder({
@@ -2374,7 +2389,7 @@ export const paldeaBuilder = {
   }),
   'potw-1017': ensurePkmnBuilder({
     species: 'Ogerpon', type1: 'Grass',
-    shiny: 'FALSE', weight: 39.8, eggCycles: 40, release: 'ultraball', rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', weight: 39.8, eggCycles: 40, release: 'ultraball', rarity: 'LEGENDARY',
     tiers: ['Treasure Cup'],
     pokedex: `This Pokémon's type changes based on which mask it's wearing. It confounds its enemies with nimble movements and kicks.`,
     hp: 80, attack: 120, defense: 84, spAttack: 60, spDefense: 96, speed: 110,
@@ -2418,7 +2433,7 @@ export const paldeaBuilder = {
     tiers: ['Treasure Cup'],
     pokedex: `Seven syrpents live inside an apple made of syrup. The syrpent in the center is the commander.`,
     hp: 80, attack: 120, defense: 84, spAttack: 60, spDefense: 96, speed: 110,
-    move: ['Syrup Bomb', 'Fickle Beam', 'Dragon Cheer'],
+    move: ['Syrup Bomb', 'Fickle Beam'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Double-Edge', 'Earthquake', 'Rollout', 
       'Dragon Breath', 'Facade', 'Leaf Storm', 'Double Hit', 'Infestation', 
@@ -2426,10 +2441,13 @@ export const paldeaBuilder = {
       'Defense Curl', 'Draco Meteor', 'Nasty Plot', 'Sunny Day', 'Rain Dance', 
       'Reflect', 'Substitute', 'Endure', 'Grassy Terrain', 'Sweet Scent', 
     ],
+    novelMoves: [[],
+      ['Pounce', 'Dragon Cheer'],
+    ],
   }),
   'potw-1020': ensurePkmnBuilder({
     species: 'Gouging Fire', type1: 'Fire', type2: 'Dragon',
-    shiny: 'FALSE', weight: 590, eggCycles: 40, release: 'ultraball',
+    shiny: 'SYNCABLE', weight: 590, eggCycles: 40, release: 'ultraball',
     tiers: ['Treasure Cup'],
     pokedex: `There are scant few reports of this creature being sighted. One short video shows it rampaging and spouting pillars of flame.`,
     hp: 105, attack: 115, defense: 121, spAttack: 65, spDefense: 93, speed: 91,
@@ -2447,7 +2465,7 @@ export const paldeaBuilder = {
   }),
   'potw-1021': ensurePkmnBuilder({
     species: 'Raging Bolt', type1: 'Electric', type2: 'Dragon',
-    shiny: 'FALSE', weight: 480, eggCycles: 40, release: 'ultraball',
+    shiny: 'SYNCABLE', weight: 480, eggCycles: 40, release: 'ultraball',
     tiers: ['Treasure Cup'],
     pokedex: `It's said to incinerate everything around it with lightning launched from its fur. Very little is known about this creature.`,
     hp: 125, attack: 73, defense: 91, spAttack: 137, spDefense: 89, speed: 75,
@@ -2466,7 +2484,7 @@ export const paldeaBuilder = {
   }),
   'potw-1022': ensurePkmnBuilder({
     species: 'Iron Boulder', type1: 'Rock', type2: 'Psychic',
-    shiny: 'FALSE', weight: 162.5, eggCycles: 40, release: 'ultraball',
+    shiny: 'SYNCABLE', weight: 162.5, eggCycles: 40, release: 'ultraball',
     tiers: ['Treasure Cup'],
     pokedex: `It resembles a Pokémon described in a dubious magazine as a Terrakion that had been modified by an evil organization.`,
     hp: 90, attack: 120, defense: 80, spAttack: 68, spDefense: 108, speed: 124,
@@ -2484,7 +2502,7 @@ export const paldeaBuilder = {
   }),
   'potw-1023': ensurePkmnBuilder({
     species: 'Iron Crown', type1: 'Steel', type2: 'Psychic',
-    shiny: 'FALSE', weight: 156, eggCycles: 40, release: 'ultraball',
+    shiny: 'SYNCABLE', weight: 156, eggCycles: 40, release: 'ultraball',
     tiers: ['Treasure Cup'],
     pokedex: `It resembles a mysterious object introduced in a paranormal magazine as a cutting-edge weapon shaped like a Cobalion.`,
     hp: 90, attack: 72, defense: 100, spAttack: 122, spDefense: 108, speed: 98,
@@ -2501,7 +2519,7 @@ export const paldeaBuilder = {
   }),
   'potw-1024': ensurePkmnBuilder({
     species: 'Terapagos', type1: 'Normal',
-    shiny: 'FALSE', weight: 6.5, eggCycles: 40, rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', weight: 6.5, eggCycles: 40, rarity: 'LEGENDARY',
     syncableForms: ['terastal', 'stellar'], needForm: false, release: 'ultraball',
     tiers: ['Treasure Cup'],
     pokedex: `Terapagos protects itself using its power to transform energy into hard crystals. This Pokémon is the source of the Terastal phenomenon.`,
@@ -2521,7 +2539,7 @@ export const paldeaBuilder = {
   }),
   'potw-1024-terastal': ensurePkmnBuilder({
     species: 'Terapagos', type1: 'Normal',
-    shiny: 'FALSE', weight: 16, eggCycles: 40, rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', weight: 16, eggCycles: 40, rarity: 'LEGENDARY',
     tiers: ['Treasure Cup'], release: 'ultraball',
     pokedex: `Upon sensing danger, it prepares itself for battle by creating a sturdy shell of crystallized Terastal energy.`,
     hp: 95, attack: 95, defense: 110, spAttack: 105, spDefense: 110, speed: 85,
@@ -2533,7 +2551,7 @@ export const paldeaBuilder = {
   }),
   'potw-1024-stellar': ensurePkmnBuilder({
     species: 'Terapagos', type1: 'Normal',
-    shiny: 'FALSE', weight: 77, eggCycles: 40, rarity: 'LEGENDARY',
+    shiny: 'SYNCABLE', weight: 77, eggCycles: 40, rarity: 'LEGENDARY',
     tiers: ['Treasure Cup'], release: 'ultraball',
     pokedex: `In this form, Terapagos resembles the world as the ancients saw it, and its Terastal energy is abnormally amplified.`,
     hp: 160, attack: 105, defense: 110, spAttack: 130, spDefense: 110, speed: 85,
@@ -2545,7 +2563,7 @@ export const paldeaBuilder = {
   }),
   'potw-1025': ensurePkmnBuilder({
     species: 'Pecharunt', type1: 'Poison', type2: 'Ghost',
-    shiny: 'FALSE', weight: 0.3, eggCycles: 40, rarity: 'MYTHICAL',
+    shiny: 'SYNCABLE', weight: 0.3, eggCycles: 40, rarity: 'MYTHICAL',
     tiers: ['Treasure Cup'], release: 'ultraball',
     pokedex: `It feeds others toxic mochi that draw out desires and capabilities. Those who eat the mochi fall under Pecharunt's control, chained to its will.`,
     hp: 88, attack: 88, defense: 160, spAttack: 88, spDefense: 88, speed: 88,
@@ -2554,6 +2572,9 @@ export const paldeaBuilder = {
       'Rollout', 'Shadow Ball', 'Sludge Wave', 'Phantom Force', 'Protect', 
       'Defense Curl', 'Nasty Plot', 'Substitute', 'Endure', 'Imprison', 
       'Fake Tears', 
+    ],
+    novelMoves: [[],
+      ['Foul Play', 'Toxic'],
     ],
   }),
 }

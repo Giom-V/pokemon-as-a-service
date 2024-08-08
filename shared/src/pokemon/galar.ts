@@ -237,7 +237,8 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Ancient Power', 'Trick Room'],
       ['Sheer Cold', 'Hypnosis'],
-      ['Weather Ball', 'Psycho Shift']
+      ['Weather Ball', 'Psycho Shift'],
+      ['Psychic Noise', 'Air Cutter', 'Blizzard', 'Recover'],
     ],
   }),
   'potw-145-galarian': ensurePkmnBuilder({
@@ -262,6 +263,7 @@ export const galarBuilder = {
       ['Ancient Power', 'Detect'],
       ['Wild Charge', 'Quick Guard'],
       ['Weather Ball', 'Whirlwind'],
+      ['Discharge', 'Air Cutter', 'Roost'],
     ],
   }),
   'potw-146-galarian': ensurePkmnBuilder({
@@ -286,6 +288,7 @@ export const galarBuilder = {
       ['Ancient Power', 'Nasty Plot'],
       ['Solar Beam', 'Sunny Day'],
       ['Weather Ball', 'Curse'],
+      ['Snarl', 'Burning Jealousy', 'Air Cutter', 'Pain Split'],
     ],
   }),
   'potw-199-galarian': ensurePkmnBuilder({
@@ -2604,7 +2607,7 @@ export const galarBuilder = {
   }),
   'potw-890': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 950, syncableForms: ['eternamax'], needForm: false,
     eggGroup: [], eggCycles: -1,
     pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.`,
@@ -2627,7 +2630,7 @@ export const galarBuilder = {
   }),
   'potw-890-eternamax': ensurePkmnBuilder({
     species: 'Eternatus', type1: 'Poison', type2: 'Dragon', 
-    tiers: [], shiny: 'FALSE', release: 'ultraball',
+    tiers: [], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 950,
     eggGroup: [], eggCycles: -1,
     pokedex: `The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.`,
@@ -2649,7 +2652,7 @@ export const galarBuilder = {
   }),
   'potw-891': ensurePkmnBuilder({
     species: 'Kubfu', type1: 'Fighting', 
-    tiers: ['Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 12,
     eggGroup: [], eggCycles: -1,
     evolveTo: ['potw-892'],
@@ -2667,11 +2670,12 @@ export const galarBuilder = {
       ['Aerial Ace', 'Focus Energy'],
       ['Low Kick', 'Acrobatics', 'Leer'],
       ['Ice Punch', 'Thunder Punch', 'Bulk Up'],
+      ['U-turn', 'Coaching'],
     ],
   }),
   'potw-892': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Dark',
-    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     syncableForms: ['single_strike', 'rapid_strike'], needForm: true,
     weight: 105,
     eggGroup: [], eggCycles: -1,
@@ -2693,6 +2697,7 @@ export const galarBuilder = {
       ['Iron Head', 'Bulk Up'],
       ['Brick Break', 'Poison Jab', 'Coaching'],
       ['Liquidation', 'Bulk Up'],
+      ['Rock Slide', 'Rest'],
     ],
     gmax: {
       gmaxMove: 'G-Max One Blow',
@@ -2701,7 +2706,7 @@ export const galarBuilder = {
   }),
   'potw-892-rapid_strike': ensurePkmnBuilder({
     species: 'Urshifu', type1: 'Fighting', type2: 'Water',
-    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     weight: 105,
     eggGroup: [], eggCycles: -1,
     pokedex: `This form of Urshifu is a strong believer in the one-hit KO. Its strategy is to leap in close to foes and land a devastating blow with a hardened fist.`,
@@ -2720,6 +2725,7 @@ export const galarBuilder = {
       ['Iron Head', 'Bulk Up'],
       ['Brick Break', 'Poison Jab', 'Coaching'],
       ['Throat Chop', 'Bulk Up'],
+      ['Rock Slide', 'Rest'],
     ],
     gmax: {
       gmaxMove: 'G-Max Rapid Flow',
