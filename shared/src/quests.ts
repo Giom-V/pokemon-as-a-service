@@ -1586,14 +1586,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'paradoxes2',
-  badge: 'potw-1022',
-  boss: Potw(P.Iron_Boulder, {shiny: true, var: 1}),
-  title: 'Mightiest Shiny Iron Boulder & Iron Crown',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'pecharunt1',
+  badge: 'potw-1025',
+  boss: Potw(P.Pecharunt, {shiny: true, var: 1}),
+  title: 'Mightiest Pecharunt',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Iron Boulder & Iron Crown.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Pecharunt.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
