@@ -34,6 +34,7 @@ export const settingKeys = asLiterals([
   'notification',
   'flagSelectList',
   'flagKeyboard',
+  'flagSoundFx',
 ])
 
 export type SettingKey = keyof {[K in (typeof settingKeys)[number]]: string}
