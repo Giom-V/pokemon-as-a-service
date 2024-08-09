@@ -1736,7 +1736,8 @@ export const paldeaBuilder = {
       'Endeavor', 'Knock Off', 'Substitute', 'Endure', 'Taunt', 
     ],
     novelMoves: [[],
-      ['Megahorn', 'Sunny Day']
+      ['Megahorn', 'Sunny Day'],
+      ['Heavy Slam', 'Roar'],
     ],
   }),
   'potw-985': ensurePkmnBuilder({
@@ -1758,6 +1759,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Boomburst', 'Wish'],
+      ['Psychic Noise', 'Thunder Fang', 'Disable'],
       // ['Boomburst', 'Perish Song'],
     ],
   }),
@@ -1777,6 +1779,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Clear Smog', 'Rage Powder'],
+      ['Thief', 'Thrash', 'Spore'],
     ],
   }),
   'potw-987': ensurePkmnBuilder({
@@ -1855,6 +1858,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Megahorn', 'Electric Terrain'],
+      ['Wild Charge', 'Metal Sound'],
       // var3 should all have E-Terrain/S-Day
     ],
   }),
@@ -1874,6 +1878,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Drill Peck', 'Aurora Veil'],
+      ['Chilling Water', 'Swift', 'Snowscape'],
     ],
   }),
   'potw-992': ensurePkmnBuilder({
@@ -1894,6 +1899,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Heavy Slam', 'Belly Drum'],
+      ['Fake Out', 'Whirlwind'],
     ],
   }),
   'potw-993': ensurePkmnBuilder({
