@@ -1027,7 +1027,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   console.log(`${raidId} - Preconditions complete`)
   const location = await getLocation(raid.location)
   location.forecast = raid.locationWeather // Static weather
-  const result = await matchup(players, playerItems, raid.boss, raid.bossHeldItem, raid.extraMoves, raid.rating, location)
+  const result = await matchup(players, playerItems, raid.boss, raid.bossHeldItem, raid.bossExtraMoves, raid.rating, location)
   console.log(`${raidId} - Match complete`)
 
   // Mark as completed to prevent repeatedly running raid past this point

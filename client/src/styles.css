@@ -683,7 +683,7 @@ dialog .mat-mdc-paginator-range-label {
 /** For constellation */
 @keyframes flicker {
   0% {
-    filter: drop-shadow(0px 0px 5px #ccc);
+    filter: drop-shadow(0px 0px 6px #ccc);
   }
   
   50% {
@@ -691,7 +691,7 @@ dialog .mat-mdc-paginator-range-label {
   }
 
   100% {
-    filter: drop-shadow(0px 0px 5px #ccc);
+    filter: drop-shadow(0px 0px 6px #ccc);
   }
 }
 

@@ -1,8 +1,8 @@
-const title = 'Ogerpon is now appearing Raids'
+const title = 'Iron Crown is now appearing Raids'
 const body = 'You can now create a 6-Star raid'
 const domain = 'https://pokemon-of-the-week.firebaseapp.com'
 const link = `${domain}/raids`
-const icon = `${domain}/images/quests/potw-1017-shiny.png`
+const icon = `${domain}/images/quests/potw-1023-shiny.png`
 
 import * as admin from 'firebase-admin'
 import * as S from '../shared/src/server-types'
@@ -78,20 +78,30 @@ async function forEveryUser(cb, lastDoc = undefined) {
     }
 
     if (sendInAppNotification !== false) {
-      user.notifications.push(dbNotification)
-      await txn.update(ref, { notifications: user.notifications })
+      if (JSON.stringify(user).length < 1_000_000) {
+        user.notifications.push(dbNotification)
+        try {
+          await txn.update(ref, { notifications: user.notifications })
+        } catch (e) {
+          console.error('    > error updating DB')
+        }
+      }
     }
     
     if (user.fcm && user.fcm.length && sendFcmNotification !== false) {
-      console.info(`User ${user.ldap} has fcm ${user.fcm} for notification ${title}`)
-      return admin.messaging().sendToDevice(user.fcm, {
-        notification: {
-          title,
-          tag: 'GAME_EVENT',
-          icon,
-          body,
-        }
-      })
+      console.info(`User ${user.ldap} has fcm x${user.fcm?.length} for notification ${title}`)
+      try {
+        await admin.messaging().sendToDevice(user.fcm, {
+          notification: {
+            title,
+            tag: 'GAME_EVENT',
+            icon,
+            body,
+          }
+        })
+      } catch (e) {
+        console.error(`    > error sending notification`)
+      }
     }
   })
 })()
