@@ -1581,13 +1581,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 6 && // July (6)
-    legendaryDate.getUTCDate() <= 26 // July 26th
+  return legendaryDate.getUTCMonth() === 6 && // August (7)
+    legendaryDate.getUTCDate() <= 16 // August 16th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'pecharunt1',
   badge: 'potw-1025',
   boss: Potw(P.Pecharunt, {shiny: true, var: 1}),

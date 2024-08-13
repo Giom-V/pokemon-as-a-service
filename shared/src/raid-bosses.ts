@@ -25,8 +25,6 @@ export const MONTH_THEME = {
 export const specialRaids: BadgeId[] = [
   /* 6-Star mythical shiny boss */
   Q.GLOBAL_QUESTS[0].boss,
-  Potw(P.Raging_Bolt, {var: 1}),
-  Potw(P.Gouging_Fire, {var: 1}),
   /* 5-Star event boss */
   Potw(P.Mewtwo, {var: 1}),
   /* 5-Star event boss */
@@ -38,10 +36,10 @@ export const specialRaids: BadgeId[] = [
   Potw(P.Pikachu, {var: 1, form: 'alolan'}),
   Potw(P.Pikachu, {var: 1, form: 'galarian'}),
   /* Boosted shiny of the month */
-  Potw(P.Dusknoir, {var: 1}),
-  Potw(P.Dusknoir, {var: 2}),
-  Potw(P.Dusknoir, {var: 3}),
-  Potw(P.Dusknoir, {var: 4}),
+  Potw(BOOSTED_SHINY[0], {var: 1}),
+  Potw(BOOSTED_SHINY[0], {var: 2}),
+  Potw(BOOSTED_SHINY[0], {var: 3}),
+  Potw(BOOSTED_SHINY[0], {var: 4}),
 ]
 
 export interface RaidBoss {
@@ -534,12 +532,8 @@ export const standardBosses: RaidBoss[][] = [
     }
   }],
   /* 6-Star */
-  [/*{
+  [{
     species: Q.GLOBAL_QUESTS[0].boss,
-  },*/{
-    species: Potw(P.Iron_Crown, {shiny: true, var:1}),
-  }, {
-    species: Potw(P.Iron_Boulder, {shiny: true, var:1}),
   }],
   /* 7-Star */
   [...tinyWater, ...johtoEgg2, {
