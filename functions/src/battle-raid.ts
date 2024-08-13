@@ -43,6 +43,7 @@ import {BattleOptions, execute, ExecuteLog} from '../../shared/src/battle/battle
 import isDemo from '../../shared/src/platform/isDemo'
 import { myPokemon } from '../../shared/src/badge-inflate'
 import { assignMarks } from '../../shared/src/ribbon-marks'
+import { MoveId } from '../../shared/src/gen/type-move-meta'
 
 const _db = admin.firestore()
 const db = salamander(_db)
@@ -62,6 +63,7 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
   const badge = Badge.create(simpleBoss.species)
   return {
     heldItem: simpleBoss.heldItem,
+    extraMoves: simpleBoss.extraMoves,
     species: badge.toLegacyString(),
   }
 }
@@ -194,6 +196,7 @@ export const raid_create = functions.https.onCall(async (data, context) => {
     rating,
     boss: boss.species,
     bossHeldItem: boss.heldItem ?? 'lum',
+    bossExtraMoves: boss.extraMoves ?? [],
     location: hostLocation,
     locationLabel: location.label,
     locationWeather: location.forecast!,
@@ -413,6 +416,7 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
     await transaction.update<DbRaid>(raidRef, {
       boss: newboss.species,
       bossHeldItem: newboss.heldItem ?? 'lum',
+      bossExtraMoves: newboss.extraMoves ?? [],
       players: raid.players,
       timestampLastUpdated: FieldValue.serverTimestamp(),
       wishes: wishes + 1,
@@ -717,7 +721,7 @@ function buffRaidBoss(opponentPokemon, rating) {
 }
 
 // There is no Mega Evolution exception here.
-export async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId, bossHeldItemKey: ItemId = 'lum', rating: number, location: Location): Promise<ExecuteLog> {
+export async function matchup(players: Badge[], heldItems: ItemId[], opponent: BadgeId, bossHeldItemKey: ItemId = 'lum', bossExtraMoves: MoveId[] = [], rating: number, location: Location): Promise<ExecuteLog> {
   const playerPokemon = players.map((badge, index) => {
     const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
@@ -752,8 +756,9 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
   })
 
   const data = {...Pkmn.get(opponent)} as PokemonDoc
+  data.move.push(...bossExtraMoves)
   const opponentPokemon: Pokemon = {
-    ...Pkmn.get(opponent)!,
+    ...data,
     badge: Badge.fromLegacy(opponent),
     title: Badge.fromLegacy(opponent).toBattleTitle(),
     fainted: false,
@@ -1022,7 +1027,7 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   console.log(`${raidId} - Preconditions complete`)
   const location = await getLocation(raid.location)
   location.forecast = raid.locationWeather // Static weather
-  const result = await matchup(players, playerItems, raid.boss, raid.bossHeldItem, raid.rating, location)
+  const result = await matchup(players, playerItems, raid.boss, raid.bossHeldItem, raid.extraMoves, raid.rating, location)
   console.log(`${raidId} - Match complete`)
 
   // Mark as completed to prevent repeatedly running raid past this point

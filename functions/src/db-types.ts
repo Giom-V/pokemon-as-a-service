@@ -8,6 +8,7 @@ import { Tier } from "../../shared/src/battle-tiers"
 import { Notification } from "../../shared/src/server-types";
 import * as Server from "../../shared/src/server-types";
 import {FieldValue} from '@google-cloud/firestore'
+import { MoveId } from '../../shared/src/gen/type-move-meta'
 
 export function updateableUser(user: Users.Doc) {
   return user as Users.DbDoc // Naive type transfer
@@ -252,6 +253,7 @@ export interface DbRaid {
   timestampLastUpdated: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
   boss: BadgeId
   bossHeldItem?: ItemId
+  bossExtraMoves?: MoveId[]
   rating: number
   result?: number
   location: LocationId

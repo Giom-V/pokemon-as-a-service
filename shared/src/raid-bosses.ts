@@ -10,6 +10,7 @@ import { Events } from './events'
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Users } from './server-types'
 import {KUBFU} from './legendary-quests'
+import { MoveId } from '../../shared/src/gen/type-move-meta'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
@@ -46,7 +47,7 @@ export const specialRaids: BadgeId[] = [
 export interface RaidBoss {
   species: BadgeId
   heldItem?: ItemId
-  // extraMoves?: MoveId[]
+  extraMoves?: MoveId[]
   /** Condition to create the raid */
   condition?: L.LegendaryQuest
   /** Condition to join the raid */
@@ -419,8 +420,10 @@ export const standardBosses: RaidBoss[][] = [
     species: Potw(P.Absol, {var:2}),
   }, {
     species: Potw(P.Koraidon, {var:1}),
+    extraMoves: ['Giga Impact'],
   }, {
     species: Potw(P.Miraidon, {var:1}),
+    extraMoves: ['Hyper Beam'],
   }, {
     species: florgesForm,
   }, {
