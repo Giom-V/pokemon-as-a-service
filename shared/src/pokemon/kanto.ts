@@ -5564,7 +5564,8 @@ export const kantoBuilder = {
     ],
     novelMoves: [['Psyshock', 'Thunderbolt', 'Ice Beam', 'Double Team'],
       ['Flamethrower', 'Thunderbolt', 'Ice Beam'],
-      ['Psyshock', 'Aura Sphere', 'Fissure', 'Transform']
+      ['Psyshock', 'Aura Sphere', 'Fissure', 'Transform'],
+      ['Zen Headbutt', 'Vacuum Wave', 'Power Gem', 'Ally Switch'],
     ],
     spDefense: 100,
     spAttack: 100,

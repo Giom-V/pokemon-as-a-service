@@ -21,6 +21,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['V-create', 'Stored Power', 'Wild Charge', 'Work Up'],
+      ['Blaze Kick', 'Grass Knot', 'Focus Energy'],
+      ['Zen Headbutt', 'Signal Beam', 'Embargo'],
     ],
   }),
   'potw-495': ensurePkmnBuilder({
@@ -3984,6 +3986,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Scald', 'Aura Sphere', 'Air Slash', 'Calm Mind'],
+      ['Air Slash', 'Coaching'],
+      ['Vacuum Wave', 'Icy Wind', 'Reflect'],
     ]
   }),
   'potw-647-ordinary': ensurePkmnBuilder({
@@ -4004,6 +4008,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Scald', 'Aura Sphere', 'Air Slash', 'Calm Mind'],
+      ['Air Slash', 'Coaching'],
+      ['Vacuum Wave', 'Icy Wind', 'Reflect'],
     ]
   }),
   'potw-647-resolute': ensurePkmnBuilder({
@@ -4024,6 +4030,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Scald', 'Air Slash', 'Calm Mind'],
+      ['Air Slash', 'Coaching'],
+      ['Vacuum Wave', 'Icy Wind', 'Reflect'],
     ]
   }),
   'potw-648': ensurePkmnBuilder({
@@ -4049,6 +4057,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Echoed Voice', 'Sing'],
+      ['Grass Knot', 'Teeter Dance'],
+      ['Zen Headbutt', 'Signal Beam', 'Heal Bell'],
     ],
   }),
   'potw-648-aria': ensurePkmnBuilder({
@@ -4072,6 +4082,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Echoed Voice', 'Dazzling Gleam', 'Sing'],
+      ['Grass Knot', 'Teeter Dance'],
+      ['Zen Headbutt', 'Signal Beam', 'Heal Bell'],
     ],
   }),
   'potw-648-pirouette': ensurePkmnBuilder({
@@ -4095,6 +4107,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Power-Up Punch', 'Stone Edge', 'Sing'],
+      ['Grass Knot', 'Teeter Dance'],
+      ['Zen Headbutt', 'Heal Bell'],
     ],
   }),
   'potw-649': ensurePkmnBuilder({
@@ -4115,7 +4129,9 @@ export const unovaBuilder = {
       'Double Team', 'Swift', 'Endure', 
     ],
     novelMoves: [['Iron Head', 'X-Scissor', 'Ice Beam'],
-      ['Magnet Bomb', 'Hidden Power_Ground', 'Double Team']
+      ['Magnet Bomb', 'Hidden Power_Ground', 'Double Team'],
+      ['Tri Attack', 'Fell Stinger', 'Metal Sound'],
+      ['Gunk Shot', 'Iron Head', 'Lock-On'],
     ]
   }),
 }

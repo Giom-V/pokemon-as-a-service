@@ -3863,6 +3863,7 @@ export const hoennBuilder = {
     novelMoves: [['Iron Head', 'Zen Headbutt', 'Water Pulse', 'Dynamic Punch'],
       ['Doom Desire', 'Water Pulse', 'Cosmic Power'],
       ['Steel Beam', 'Meteor Beam', 'Life Dew'],
+      ['Zen Headbutt', 'Signal Beam', 'Ally Switch'],
     ],
   }),
   'potw-386': ensurePkmnBuilder({
@@ -3890,6 +3891,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Charge Beam', 'Flash Cannon', 'Light Screen'],
       ['Aerial Ace', 'Ice Punch', 'Reflect'],
+      ['Zen Headbutt', 'Signal Beam', 'Ally Switch'],
     ],
   }),
   'potw-386-attack': ensurePkmnBuilder({
@@ -3903,6 +3905,7 @@ export const hoennBuilder = {
     novelMoves: [['Thunder', 'Ice Beam', 'Superpower'],
       ['Focus Blast', 'Charge Beam', 'Nasty Plot'],
       ['Ice Punch', 'Thunder Punch', 'Swords Dance'],
+      ['Zen Headbutt', 'Throat Chop', 'Psychic Terrain'],
     ],
   }),
   'potw-386-defense': ensurePkmnBuilder({
@@ -3915,7 +3918,8 @@ export const hoennBuilder = {
     moveTMs: [],
     novelMoves: [[],
       ['Energy Ball'],
-      ['Knock Off', 'Light Screen', 'Iron Defense']
+      ['Knock Off', 'Light Screen', 'Iron Defense'],
+      ['Zen Headbutt', 'Ice Punch', 'Teleport'],
     ],
   }),
   'potw-386-speed': ensurePkmnBuilder({
@@ -3929,6 +3933,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Thunderbolt'],
       ['Icy Wind', 'Rock Tomb', 'Agility'],
+      ['Zen Headbutt', 'Signal Beam', 'Toxic Spikes'],
     ],
   }),
 }

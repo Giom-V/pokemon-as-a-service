@@ -3198,6 +3198,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
+      ['Earth Power', 'Sleep Powder'],
+      ['Celebrate'],
     ],
   }),
   'potw-492-land': ensurePkmnBuilder({
@@ -3219,6 +3221,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
+      ['Earth Power', 'Sleep Powder'],
+      ['Celebrate'],
     ],
   }),
   'potw-492-sky': ensurePkmnBuilder({
@@ -3240,6 +3244,8 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Dazzling Gleam', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Sweet Kiss'],
+      ['Air Cutter', 'Sleep Powder'],
+      ['Lucky Chant'],
     ],
   }),
   'potw-493': ensurePkmnBuilder({
@@ -3273,6 +3279,7 @@ export const sinnohBuilder = {
     novelMoves: [['Dark Pulse', 'Rock Slide', 'Thunderbolt'],
       ['Blizzard', 'Thunder', 'Fire Blast'],
       ['Meteor Beam', 'Steel Beam', 'Signal Beam'],
+      ['Power Gem', 'Earth Power', 'Cosmic Power'],
     ],
   })
 }

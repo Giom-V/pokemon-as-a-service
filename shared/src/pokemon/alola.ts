@@ -2687,7 +2687,9 @@ export const alolaBuilder = {
       'Misty Terrain', 
     ],
     novelMoves: [[],
-      ['Aura Sphere', 'Heart Swap']
+      ['Aura Sphere', 'Heart Swap'],
+      ['Steel Beam', 'Grass Knot', 'Shift Gear'],
+      ['Electroweb', 'Heal Bell'],
     ],
   }),
   'potw-802': ensurePkmnBuilder({
@@ -2706,7 +2708,9 @@ export const alolaBuilder = {
       'Agility', 'Endure', 
     ],
     novelMoves: [[],
-      ['Close Combat', 'Laser Focus'],
+      ['Close Combat', 'Thunder Punch', 'Laser Focus'],
+      ['Blaze Kick', 'Bulk Up'],
+      ['Throat Chop', 'Will-O-Wisp'],
     ],
   }),
   'potw-803': ensurePkmnBuilder({
@@ -2810,6 +2814,8 @@ export const alolaBuilder = {
     ],
     novelMoves: [[],
       ['Power-Up Punch', 'Slash', 'Hone Claws'],
+      ['Pay Day', 'Blaze Kick', 'Charge'],
+      ['Outrage', 'Throat Chop', 'Electric Terrain'],
     ],
   }),
   // Stick these into alola.ts rather than create a separate file for just two entries.

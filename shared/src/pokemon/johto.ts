@@ -3597,6 +3597,8 @@ export const johtoBuilder = {
     novelMoves: [[],
       ['Aura Sphere', 'Earth Power'],
       ['Future Sight', 'Grass Knot', 'Ancient Power', 'Leech Seed'],
+      ['Seed Bomb', 'Signal Beam', 'Heal Block'],
+      ['Dazzling Gleam', 'Life Dew'],
     ],
     "spAttack": 100,
     "spDefense": 100,

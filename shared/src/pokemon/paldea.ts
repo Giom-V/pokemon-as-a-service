@@ -2285,7 +2285,7 @@ export const paldeaBuilder = {
   'potw-1011': ensurePkmnBuilder({
     species: 'Dipplin', type1: 'Grass', type2: 'Dragon',
     shiny: 'SYNCABLE', weight: 4.4, eggCycles: 20, eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'],
-    tiers: ['Treasure Cup'],
+    tiers: ['Treasure Cup'], evolveTo: ['potw-1019'],
     pokedex: `Dipplin is two creatures in one Pokémon. Its evolution was triggered by a special apple grown only in one place.`,
     hp: 80, attack: 80, defense: 110, spAttack: 95, spDefense: 80, speed: 40,
     move: ['Syrup Bomb', 'Dragon Pulse'],

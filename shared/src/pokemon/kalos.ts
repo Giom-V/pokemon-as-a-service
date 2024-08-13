@@ -1991,6 +1991,8 @@ export const kalosBuilder = {
     ],
     novelMoves: [['Play Rough', 'Flash Cannon', 'Reflect'],
       ['Psychic', 'Magnet Rise'],
+      ['Misty Explosion', 'Mystical Fire', 'Misty Terrain'],
+      ['Earth Power', 'Sharpen'],
     ],
     mega: {
       attack: 160, defense: 110, spAttack: 160, spDefense: 110, speed: 110, weight: 27.8,
@@ -2020,6 +2022,8 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Drain Punch', 'Magic Room'],
+      ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
+      ['Gunk Shot', 'Gravity'],
     ],
   }),
   'potw-720-confined': ensurePkmnBuilder({
@@ -2031,6 +2035,8 @@ export const kalosBuilder = {
     moveTMs: [],
     novelMoves: [[],
       ['Drain Punch', 'Magic Room'],
+      ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
+      ['Gunk Shot', 'Gravity'],
     ],
   }),
   'potw-720-unbound': ensurePkmnBuilder({
@@ -2042,6 +2048,8 @@ export const kalosBuilder = {
     moveTMs: [],
     novelMoves: [[],
       ['Fire Punch', 'Magic Room'],
+      ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
+      ['Throat Chop', 'Gunk Shot', 'Gravity'],
     ],
   }),
   'potw-721': ensurePkmnBuilder({
@@ -2063,6 +2071,8 @@ export const kalosBuilder = {
     ],
     novelMoves: [[],
       ['Solar Beam', 'Sunny Day'],
+      ['Focus Blast', 'Defog'],
+      ['Weather Ball', 'Rain Dance'],
     ],
   }),
 }
