@@ -12,7 +12,7 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Porygon,
+  P.Dwebble,
 ]
 
 /**
@@ -26,15 +26,14 @@ Chansey¹, Happiny¹, Chansey², Happiny²  (Send: Blissey¹, Blissey², Chansey
 Mr ([object Object])
  */
 export const parents: BadgeId[] = [
-  Potw(P.Porygon, {var: 1}),
-  Potw(P.Porygon, {var: 2}),
-  Potw(P.Porygon, {var: 3}),
-  Potw(P.Porygon2, {var: 1}),
-  Potw(P.Porygon2, {var: 2}),
-  Potw(P.Porygon2, {var: 3}),
-  Potw(P.Porygon_Z, {var: 1}),
-  Potw(P.Porygon_Z, {var: 2}),
-  Potw(P.Porygon_Z, {var: 3}),
+  Potw(P.Dwebble, {var: 1}),
+  Potw(P.Dwebble, {var: 2}),
+  Potw(P.Dwebble, {var: 3}),
+  Potw(P.Dwebble, {var: 4}),
+  Potw(P.Crustle, {var: 1}),
+  Potw(P.Crustle, {var: 2}),
+  Potw(P.Crustle, {var: 3}),
+  Potw(P.Crustle, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -502,4 +501,13 @@ export const history: BadgeId[] = [
   Potw(P.Tyranitar, {var: 2}),
   Potw(P.Tyranitar, {var: 3}),
   Potw(P.Tyranitar, {var: 4}),
+  Potw(P.Porygon, {var: 1}),
+  Potw(P.Porygon, {var: 2}),
+  Potw(P.Porygon, {var: 3}),
+  Potw(P.Porygon2, {var: 1}),
+  Potw(P.Porygon2, {var: 2}),
+  Potw(P.Porygon2, {var: 3}),
+  Potw(P.Porygon_Z, {var: 1}),
+  Potw(P.Porygon_Z, {var: 2}),
+  Potw(P.Porygon_Z, {var: 3}),
 ]
