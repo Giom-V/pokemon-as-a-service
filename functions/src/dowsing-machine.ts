@@ -133,22 +133,43 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
     if (hiddenItemsFound && hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
         'There was something here before, but you have picked it up.');
-    } else {
-      hiddenItemsFound.push(hiddenItem);
-      items[item] = !items[item] ? 1 : items[item]! + 1;
-      t.update<Users.Doc>(userRef, {
-        hiddenItemsFound,
-        items
-      })
-      const label = ITEMS[item].label
-      return {
-        found: 'item',
-        item,
-        label,
-        html: `You found a <strong>${label}</strong>! The <strong>${label}</strong> was placed in your bag.
-          <br><br>
-          <sprite-item item="${item}"></sprite-item>`
+    }
+
+    const locationDoc = await (async () => {
+      if (location) {
+        return await getLocation(location)
       }
+      return await getLocation('US-MTV')
+    })() as Location
+
+    const questArgs = toRequirements(user, locationDoc)
+
+    // Conditional capture
+    const isQuest = Q.KEY_ITEMS_QUESTS.find(q => q.docId === hiddenItem)
+    if (isQuest) {
+      const {hints} = isQuest.quest!
+      for (const hint of hints) {
+        const hintCompleted = await hint.completed(questArgs)
+        if (!hintCompleted) {
+          throw new functions.https.HttpsError('failed-precondition', hint.msg)
+        }
+      }
+    }
+
+    hiddenItemsFound.push(hiddenItem);
+    items[item] = !items[item] ? 1 : items[item]! + 1;
+    t.update<Users.Doc>(userRef, {
+      hiddenItemsFound,
+      items
+    })
+    const label = ITEMS[item].label
+    return {
+      found: 'item',
+      item,
+      label,
+      html: `You found a <strong>${label}</strong>! The <strong>${label}</strong> was placed in your bag.
+        <br><br>
+        <sprite-item item="${item}"></sprite-item>`
     }
   })
 }
