@@ -429,6 +429,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Quick Attack', 'Growl'],
+      ['Mach Punch', 'Sweet Kiss'],
     ],
   }),
   'potw-922': ensurePkmnBuilder({
@@ -449,6 +450,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Dig', 'Thunder Wave'],
+      ['Crunch', 'Sweet Kiss'],
     ],
   }),
   'potw-923': ensurePkmnBuilder({
@@ -471,6 +473,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Wild Charge', 'Ice Punch', 'Thunder Wave'],
+      ['Metal Claw', 'Coaching'],
       // ['Revival Blessing'],
     ],
   }),
@@ -533,6 +536,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Lick', 'Work Up'],
+      ['Psychic Fangs', 'Sweet Scent'],
     ],
   }),
   'potw-927': ensurePkmnBuilder({
@@ -552,6 +556,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Crunch', 'Charm'],
+      ['Psychic Fangs', 'Baby-Doll Eyes'],
     ],
   }),
   'potw-928': ensurePkmnBuilder({
@@ -715,6 +720,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Night Shade', 'Will-O-Wisp'],
+      ['Clear Smog', 'Destiny Bond'],
     ],
   }),
   'potw-936': ensurePkmnBuilder({
@@ -734,6 +740,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Clear Smog', 'Calm Mind'],
+      ['Meteor Beam', 'Helping Hand'],
     ],
   }),
   'potw-937': ensurePkmnBuilder({
@@ -753,6 +760,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Psycho Cut', 'Swords Dance'],
+      ['X-Scissor', 'Helping Hand'],
     ],
   }),
   'potw-938': ensurePkmnBuilder({
@@ -1398,7 +1406,8 @@ export const paldeaBuilder = {
       'Substitute', 'Coil', 'Endure', 
     ],
     novelMoves: [[],
-      ['Dig', 'Shed Tail']
+      ['Dig', 'Shed Tail'],
+      ['Wrap', 'Smack Down', 'Spikes'],
     ],
   }),
   'potw-969': ensurePkmnBuilder({
@@ -1580,6 +1589,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Order Up', 'Rain Dance'],
+      ['Avalanche', 'Curse'],
     ],
   }),
   'potw-978': ensurePkmnBuilder({
