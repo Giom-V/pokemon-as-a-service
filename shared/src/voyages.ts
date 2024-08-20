@@ -148,6 +148,11 @@ const stdMap: Map = {
 
 const areaZeroMap: Map = {
   [Leg.ITEM]: [
+    new MapPoint(Leg.ITEM, [
+      new MapPoint(Leg.ITEM, []),
+      new MapPoint(Leg.FIELDS, []),
+      new MapPoint(Leg.WATERFALL, [])
+    ]),
     new MapPoint(Leg.FIELDS, [
       new MapPoint(Leg.ITEM, []), 
       new MapPoint(Leg.CLIFFS, []),
@@ -158,11 +163,6 @@ const areaZeroMap: Map = {
       new MapPoint(Leg.CLIFFS, []),
       new MapPoint(Leg.CAVERN, []),
     ]),
-    new MapPoint(Leg.ITEM, [
-      new MapPoint(Leg.ITEM, []),
-      new MapPoint(Leg.FIELDS, []),
-      new MapPoint(Leg.WATERFALL, [])
-    ])
   ],
   [Leg.CLIFFS]: [
     new MapPoint(Leg.FIELDS, [
