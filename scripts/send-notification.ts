@@ -1,8 +1,8 @@
-const title = 'Iron Crown is now appearing Raids'
+const title = 'Pecharunt is now appearing Raids'
 const body = 'You can now create a 6-Star raid'
 const domain = 'https://pokemon-of-the-week.firebaseapp.com'
 const link = `${domain}/raids`
-const icon = `${domain}/images/quests/potw-1023-shiny.png`
+const icon = `${domain}/images/quests/potw-1025-shiny.png`
 
 import * as admin from 'firebase-admin'
 import * as S from '../shared/src/server-types'
