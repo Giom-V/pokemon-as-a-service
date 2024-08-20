@@ -129,7 +129,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
 
   return await db.runTransaction(async (t) => {
     const user = await t.get<Users.Doc>(userRef)
-    const {items, hiddenItemsFound} = user.data();
+    const {items, hiddenItemsFound, location} = user.data();
     if (hiddenItemsFound && hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
         'There was something here before, but you have picked it up.');
@@ -145,7 +145,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
     const questArgs = toRequirements(user, locationDoc)
 
     // Conditional capture
-    const isQuest = Q.KEY_ITEMS_QUESTS.find(q => q.docId === hiddenItem)
+    const isQuest = Q.KEY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
     if (isQuest) {
       const {hints} = isQuest.quest!
       for (const hint of hints) {
