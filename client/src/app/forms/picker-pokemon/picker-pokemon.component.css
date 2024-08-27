@@ -20,13 +20,13 @@ input {
   color: var(--app-text-color);
 }
 
-span:has(sprite-pokemon) {
-  /* Fix to max size */
-  /* width: 44px;
-  height: 44px; */
+table {
+  width: 100%;
 }
 
 #grid-inner {
-  /* Useful but problem on main page */
-  /* height: 240px; */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min-content, 44px));
+  grid-row-gap: 4px;
+  grid-column-gap: 4px;
 }
