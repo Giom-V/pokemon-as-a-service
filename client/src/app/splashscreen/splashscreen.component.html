@@ -2,11 +2,11 @@
   <div id="bar"></div>
   <div class="sky">
     <h1>Pokémon of the Week</h1>
+    <app-constellation uid="{{uid}}"></app-constellation>
     <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
       <mat-icon>login</mat-icon>
       Login to Start
     </button>
-    <app-constellation uid="{{uid}}"></app-constellation>
     <br>
     <!-- <img class="sihouette" src='/images/sprites/pokemon/potw-898.png' /> -->
     <img class="animate dragon legend1" src='/images/sprites/pokemon/potw-1007.png' />
