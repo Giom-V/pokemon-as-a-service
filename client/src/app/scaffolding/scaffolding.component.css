@@ -54,8 +54,10 @@ nav mat-icon {
 nav a {
   /* Make these transparent so that hover fx do not push item */
   border-top: solid 1px #2196f300;
-  border-left: solid 1px #2196f300;
   border-bottom: solid 1px #2196f300;
+  border-left: solid 1px #9999997f;
+  padding-left: 0px;
+  background-color: #2196f300;
   transition: all 0.1s;
 }
 
@@ -70,13 +72,14 @@ nav a.activebutton {
 }
 
 nav a:hover {
-  /* background-color: var(--hexagon-bg-color); */
+  background-color: rgba(var(--hexagon-bg-color-rgb), 0.1);
   border-top: solid 1px #2196f3;
   border-left: solid 1px #2196f3;
   border-bottom: solid 1px #2196f3;
   border-top-left-radius: 16px;
   border-bottom-left-radius: 16px;
   text-decoration: none !important;
+  padding-left: 20px;
 }
 
 mat-toolbar {
