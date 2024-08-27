@@ -446,6 +446,10 @@ export interface Field {
   sides: {
     [key in Prefix]: SideField
   }
+  /**
+   * The number of Pokemon that can appear on each side.
+   */
+  size: number
 }
 
 /**

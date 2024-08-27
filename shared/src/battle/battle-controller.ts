@@ -236,6 +236,11 @@ export function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, pa
   } else {
     log.add(`Thanks, ${pkmn.title}.`)
   }
+  // Double-check that we should be sending out a new Pkmn
+  const onFieldPkmn = party.filter(p => !p.fainted && getCondition(p, 'OnField'))
+  if (onFieldPkmn.length >= field.size) {
+    return log // No more Pokemon should be sent out.
+  }
   const next = eligiblePartners[0]
   APPLY_TEMP_STATUS(next, {...ConditionMap['OnField']})
   const p = Math.random()
@@ -297,7 +302,7 @@ function applyEntryHazards(field: Field, prefix: Prefix, pkmn: Pokemon, party: P
     log.add("Bits of metal dug into the Pokémon.")
     log.push(logDamage(pkmn, pkmn.totalHp / srRatio, true))
   }
-  if (pkmn.currentHp <= 0) {
+  if (pkmn.currentHp <= 0 && !pkmn.fainted) {
     // It might require us to mark a Pokemon as fainted in a loop.
     pkmn.fainted = true
     log.push(switchOutPokemon(field, prefix, pkmn, party))
@@ -1040,6 +1045,7 @@ export function execute(
     magicRoom: 0,
     wonderRoom: 0,
     ions: false,
+    size: rules.fieldSize,
     sides: {
       Your: {
         reflect: 0,
