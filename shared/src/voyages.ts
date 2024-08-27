@@ -1714,7 +1714,7 @@ export const Voyages = {
         P.Chikorita, P.Heracross, P.Pichu,
         P.Cleffa, P.Igglybuff, P.Growlithe, P.Slowpoke, P.Mr_Mime,
         P.Ditto, P.Eevee, P.Squirtle, P.Totodile, P.Bonsly, P.Spheal,
-        P.Comfey,
+        P.Comfey, P.Wooper,
       ],
       [Leg.TAUPEHOLLOW]: [
         P.Ekans, P.Gastly, P.Houndour, P.Sableye, P.Gulpin, P.Shuppet,
@@ -1731,7 +1731,7 @@ export const Voyages = {
       ]
     },
     bosses: [
-      [P.Snorlax, P.Dedenne],
+      [P.Snorlax, P.Dedenne, P.Cramorant],
       [P.Raikou, P.Entei, P.Suicune],
     ],
     unlocked: {

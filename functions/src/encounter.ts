@@ -4833,7 +4833,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Squirtle, P.Psyduck,
         ],
         [CATCH_CHARM_GSC]: [
-          P.Totodile,
+          P.Totodile, P.Wooper,
         ],
       },
       greatball: {
@@ -4841,7 +4841,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Wartortle,
         ],
         [CATCH_CHARM_GSC]: [
-          P.Croconaw,
+          P.Croconaw, P.Quagsire,
         ],
       },
       ultraball: {
