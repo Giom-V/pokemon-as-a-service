@@ -2208,7 +2208,7 @@ export const johtoBuilder = {
       'Guard Split', 'Shell Smash', 'Endure', 'Confide', 'Flash', 
       'Sweet Scent', 'Double Team', 'Mud Shot', 'Iron Defense', 
     ],
-    novelMoves: [[],
+    novelMoves: [['Power Trick', 'Mud-Slap', 'Rollout', 'Infestation'],
       ['Earthquake'],
       ['Stone Edge', 'Gyro Ball', 'Power Trick'],
       ['Earth Power', 'Acupressure'],
