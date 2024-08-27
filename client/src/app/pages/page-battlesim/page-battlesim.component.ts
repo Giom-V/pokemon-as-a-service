@@ -111,6 +111,7 @@ export class PageBattlesimComponent {
       magicRoom: 0,
       wonderRoom: 0,
       ions: false,
+      size: 1, // see fieldSize above
       sides: {
         Your: {
           reflect: 0,
