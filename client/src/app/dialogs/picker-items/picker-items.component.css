@@ -28,6 +28,7 @@ sprite-item:active {
 input {
   background: var(--input-bg);
   color: var(--app-text-color);
+  width: 25em;
 }
 
 #bag-list {
@@ -35,10 +36,27 @@ input {
   height: 300px;
 }
 
-dialog {
-  max-width: 40em;
-}
-
 sprite-item {
   vertical-align: middle;
+}
+
+#item-grid {
+  max-width: calc(50em - 48px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min-content, 31px));
+  grid-row-gap: 2px;
+  grid-column-gap: 2px;
+  overflow-x: hidden;
+  /* This helps keep the bottom UI in view, but it shows there's a lot of UI to clean up */
+  max-height: calc(100vh - 454px);
+}
+
+dialog {
+  max-width: 50em;
+}
+
+@media (max-width: 600px) {
+  dialog {
+    max-width: 40em;
+  }
 }

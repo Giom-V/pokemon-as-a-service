@@ -1,5 +1,5 @@
 <dialog #dialog>
-  <h1>My Bag</h1>
+  <h3>My Bag</h3>
   <input type="search" placeholder="Filter"
     [(ngModel)]="search" (input)="filter(search)" />
   <br><br>
@@ -8,9 +8,11 @@
      <mat-icon>{{categoryAttributes[c].icon}}</mat-icon>
   </button>
   <br>
-  <sprite-item *ngFor="let item of filterBag; index as i" item="{{item}}"
-    (mouseover)="hover(item)" (click)="click(item, i)">
-  </sprite-item>
+  <div id="item-grid">
+    <sprite-item *ngFor="let item of filterBag; index as i" item="{{item}}"
+      (mouseover)="hover(item)" (click)="click(item, i)">
+    </sprite-item>
+  </div>
   <br><br>
   <div *ngIf="hoverTxt">
     <sprite-item item="{{hoverTxt?.item}}"></sprite-item>
