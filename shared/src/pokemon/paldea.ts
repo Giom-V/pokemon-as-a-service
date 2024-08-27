@@ -56,6 +56,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Poison Jab', 'Slam', 'Yawn'],
       ['Low Kick', 'Curse'],
+      ['Iron Head', 'Spikes'],
     ],
   }),
   'potw-901-blood_moon': ensurePkmnBuilder({
@@ -300,6 +301,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Disarming Voice', 'Covet'],
       ['Bullet Seed', 'Stuff Cheeks'],
+      ['Zen Headbutt', 'Curse'],
     ],
   }),
   // https://serebii.net/pokedex-sv/oinkologne/
@@ -320,6 +322,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Dig', 'Work Up'],
       ['High Horsepower', 'Stuff Cheeks'],
+      ['Zen Headbutt', 'Curse'],
     ],
   }),
   'potw-916-female': ensurePkmnBuilder({
@@ -334,6 +337,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Dig', 'Work Up'],
       ['Lash Out', 'Stuff Cheeks'],
+      ['Iron Head', 'Curse'],
     ],
   }),
   'potw-917': ensurePkmnBuilder({
@@ -353,6 +357,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Circle Throw', 'String Shot'],
       ['Counter', 'Sticky Web'],
+      ['Throat Chop', 'Memento'],
     ],
   }),
   'potw-918': ensurePkmnBuilder({
@@ -372,6 +377,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Circle Throw', 'Silk Trap'],
       ['First Impression', 'Brick Break', 'Sticky Web'],
+      ['Throat Chop', 'Toxic Spikes'],
     ],
   }),
   'potw-919': ensurePkmnBuilder({
@@ -944,6 +950,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Rollout', 'Defense Curl'],
       ['Rapid Spin', 'Strength Sap'],
+      ['Seed Bomb', 'Thief', 'Spikes'],
     ],
   }),
   'potw-947': ensurePkmnBuilder({
@@ -963,6 +970,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Rollout', 'Curse'],
       ['Pounce', 'Disable'],
+      ['Seed Bomb', 'Thief', 'Spikes'],
     ],
   }),
   'potw-948': ensurePkmnBuilder({
@@ -1654,6 +1662,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Megahorn', 'Amnesia'],
       ['Low Kick', 'Curse'],
+      ['Gunk Shot', 'Iron Head', 'Toxic Spikes'],
     ],
   }),
   'potw-981': ensurePkmnBuilder({
@@ -1987,6 +1996,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Bite', 'Focus Energy'],
+      ['Body Slam', 'Leer'],
     ],
   }),
   'potw-997': ensurePkmnBuilder({
@@ -2005,6 +2015,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Crunch', 'Focus Energy'],
+      ['Body Slam', 'Leer'],
     ],
   }),
   'potw-998': ensurePkmnBuilder({
@@ -2024,6 +2035,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Crunch', 'Snowscape'],
+      ['High Horsepower', 'Leer'],
     ],
   }),
   'potw-999': ensurePkmnBuilder({
@@ -2325,6 +2337,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Foul Play', 'Rage Powder'],
+      ['Night Shade', 'Scald', 'Withdraw'],
     ],
   }),
   'potw-1013': ensurePkmnBuilder({
@@ -2343,6 +2356,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Foul Play', 'Rage Powder'],
+      ['Scald', 'Life Dew'],
     ],
   }),
   'potw-1014': ensurePkmnBuilder({
