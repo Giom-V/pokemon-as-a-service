@@ -63,6 +63,11 @@ interface ValidRaid {
   label: string
 }
 
+interface AvailableBoss {
+  id: PokemonId
+  condition: boolean
+}
+
 function flatten(obj:  {[key: string]: {[rating: number]: RaidBoss[]}}) {
   return Object.values(obj)
     .map(x => Object.values(x))
@@ -160,6 +165,18 @@ export class PageRaidComponent implements OnDestroy, OnInit {
       })})
     return [...bosses]
   }
+  standardBossList = {
+    1: this.bossList(RB.standardBosses[1]),
+    2: this.bossList(RB.standardBosses[2]),
+    3: this.bossList(RB.standardBosses[3]),
+    4: this.bossList(RB.standardBosses[4]),
+    5: this.bossList(RB.standardBosses[5]),
+    6: this.bossList(RB.standardBosses[6]),
+    7: this.bossList(RB.standardBosses[7]),
+    8: this.bossList(RB.standardBosses[8]),
+    9: this.bossList(RB.standardBosses[9]),
+    10: this.bossList(RB.standardBosses[10]),
+  }
   iconMap = iconMap
 
   exec = {
@@ -176,6 +193,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
   }
 
   firebaseListener: any
+  raidListeners: any[] = []
 
   get raidId() {
     if (!window.location.search) return undefined
@@ -286,10 +304,18 @@ export class PageRaidComponent implements OnDestroy, OnInit {
 
   ngOnDestroy() {
     this.firebaseListener?.unsubscribe()
+    this.unlisten()
+  }
+
+  unlisten() {
+    this.raidListeners.forEach(l => {
+      l.unsubscribe()
+    })
   }
 
   listenToRaid() {
-    this.firebase.dbListen(['raids', this.raidId], (doc => {
+    this.unlisten()
+    const listener = this.firebase.dbListen(['raids', this.raidId], (doc => {
       if (!doc.exists()) {
         this.raidBadId = true
         this.raid = undefined
@@ -428,6 +454,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         console.warn('Raid has expired')
       }
     }))
+    this.raidListeners.push(listener)
   }
 
   async populateRaidsList() {
