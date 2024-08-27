@@ -58,6 +58,8 @@ nav a {
   border-left: solid 1px #9999997f;
   padding-left: 0px;
   background-color: #2196f300;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
   transition: all 0.1s;
 }
 

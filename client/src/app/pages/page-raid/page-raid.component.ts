@@ -309,7 +309,9 @@ export class PageRaidComponent implements OnDestroy, OnInit {
 
   unlisten() {
     this.raidListeners.forEach(l => {
-      l.unsubscribe()
+      try {
+        l.unsubscribe()
+      } catch (e) {}
     })
   }
 

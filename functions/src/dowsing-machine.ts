@@ -142,7 +142,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs = toRequirements(user, locationDoc)
+    const questArgs = toRequirements(user.data(), locationDoc)
 
     // Conditional capture
     const isQuest = Q.KEY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
