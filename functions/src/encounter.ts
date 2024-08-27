@@ -730,6 +730,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Sealeo, {gate: CATCH_CHARM_GSC, terrain: 'Beach'}, p))
   list.push(...addIf(P.Bagon, {gate: CATCH_CHARM_GSC, terrain: 'Mountain'}, p))
   list.push(...addIf(P.Beldum, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm'}, p))
+  list.push(...addIf(P.Tropius, {event: 'BANANA', count: 10}, p))
 
   // Sinnoh
   list.push(...addIf(P.Grotle, {gate: CATCH_CHARM_RSE, other: p.location.mossyRock === true}, p))

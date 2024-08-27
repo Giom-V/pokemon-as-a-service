@@ -570,6 +570,18 @@ export const Events = {
       return date.month() === 7 && date.date() === 12
     }
   }),
+  'BANANA': assert<Event>({
+    title: 'Banana Lovers Day',
+    description: 'This holiday is bananas.',
+    frequentSpecies: [P.Tropius],
+    encounterHoldItems: ['nanab'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // August 27th
+      return date.month() === 7 && date.date() === 27
+    }
+  }),
   'VULTURE_AWARENESS': assert<Event>({
     title: 'Vulture Awareness Day',
     description: 'Acknowledge the vultures in our lives.',
