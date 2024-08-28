@@ -90,8 +90,8 @@ export const wonder_trade_upload = functions.https.onCall(async (data: F.WonderT
       lastWonderTrade: Date.now(),
       pokemon: user.pokemon,
     })
-    await t.create(db.collection('wonderTrades'), entry)
   })
+  await db.collection('wonderTrades').add(entry)
 
   return {
     ok: 'ok'

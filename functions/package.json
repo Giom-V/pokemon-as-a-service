@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "@fleker/gents": "^1.1.1",
-    "@fleker/salamander": "^1.0.2",
+    "@fleker/salamander": "^1.0.3",
     "@google-cloud/storage": "^4.3.1",
     "@google/generative-ai": "^0.11.4",
     "@ungap/structured-clone": "^1.2.0",
