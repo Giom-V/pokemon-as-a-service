@@ -47,6 +47,7 @@ const LEVEL = {
   L7: 180,
   L8: 210,
   L9: 270, // +60 for +PLA
+  L9_5: 330, // SV-DLC 
 }
 
 // Quests only go up to this level
@@ -654,6 +655,91 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
       return [P.Girafarig].includes(simple)
+    }
+  },
+  KINGAMBIT: {
+    title: 'Catch 3 Bisharp',
+    steps: 3,
+    icon: Sprite.item('leaderscrest'),
+    prize: ['leaderscrest'],
+    level: LEVEL.L9,
+    active: true,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return [P.Bisharp].includes(simple)
+    }
+  },
+  GHOLDENGO: {
+    title: 'Catch 30 Ghost-type Treasure Pokémon',
+    steps: 30,
+    icon: Sprite.item('gimmighoulbill'),
+    prize: ['gimmighoulbill'],
+    level: LEVEL.L9,
+    active: true,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const db = Pkmn.get(capturedPokemon)!
+      return (db.tiers?.includes('Treasure Cup') || false) &&
+        (db.type1 === 'Ghost' || db.type2 === 'Ghost')
+    }
+  },
+  DIPPLIN: {
+    title: 'Catch 9 Applin',
+    steps: 9,
+    icon: Sprite.item('syrupyapple'),
+    prize: ['syrupyapple'],
+    level: LEVEL.L9_5,
+    active: true,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return [P.Applin].includes(simple)
+    }
+  },
+  SINISTCHA: {
+    title: 'Catch 9 Polteageist',
+    steps: 9,
+    icon: Sprite.item('teacupunremarkable'),
+    prize: ['teacupunremarkable'],
+    level: LEVEL.L9_5,
+    active: true,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return [P.Poltchageist].includes(simple)
+    }
+  },
+  ARCHALUDON: {
+    title: 'Catch 9 Duraludon',
+    steps: 9,
+    icon: Sprite.item('metalalloy'),
+    prize: ['metalalloy'],
+    level: LEVEL.L9_5,
+    active: true,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return [P.Duraludon].includes(simple)
+    }
+  },
+  HYDRAPPLE: {
+    title: 'Catch 18 Applin or Dipplin',
+    steps: 18,
+    icon: Sprite.item('tr-Dragon Cheer'),
+    prize: ['tr-Dragon Cheer'],
+    level: LEVEL.L9_5,
+    active: true,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return [P.Applin, P.Dipplin].includes(simple)
     }
   },
   HALLOWEEN21: {
@@ -1297,7 +1383,7 @@ export const QUEST_TERA: Record<string, ResearchQuest> = {
     steps: 18,
     icon: Sprite.item('terastellar'),
     prize: ['terastellar'],
-    level: LEVEL.L9,
+    level: LEVEL.L9_5,
     active: true,
     origin: 'gen9',
     completedStep: ({capturedPokemon}) => {
