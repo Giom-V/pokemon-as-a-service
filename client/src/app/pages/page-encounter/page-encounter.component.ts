@@ -56,6 +56,8 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
   @ViewChild('tutorial') tutorial: ElementRef
   @ViewChild('binoculars') binoculars?: BinocularsComponent
   @ViewChild('fs') friendSafariSelector: FriendSafariComponent
+  @ViewChild('sfx_throw') sfxThrow: HTMLAudioElement
+  @ViewChild('sfx_catch') sfxCatch: HTMLAudioElement
   user?: Users.Doc
   balls: PokeballId[] = []
   bait: ItemId[] = []
@@ -254,6 +256,9 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
 
   async throw() {
     this.exec.throw = true
+    if (this.user.settings.flagSoundFx) {
+      this.sfxThrow.play()
+    }
     window.requestAnimationFrame(async () => {
       try {
         const res = await this.firebase.exec<F.Throw.Req, F.Throw.Res>('throw', {
@@ -279,6 +284,9 @@ export class PageEncounterComponent implements OnInit, OnDestroy, AfterViewInit 
         }
         this.user.items[this.selected] = res.data.balls
         this.user.lastLocations = res.data.lastLocations
+        if (this.user.settings.flagSoundFx) {
+          this.sfxCatch.play()
+        }
       } catch (e: any) {
         this.snackbar.open(e.message, '', { duration: 5000 })
       } finally {

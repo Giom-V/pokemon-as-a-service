@@ -78,6 +78,10 @@ sprite-item.vam {
   margin-right: 8px;
 }
 
+audio {
+  display: none;
+}
+
 @font-face {
   font-family: 'Unown';
   src: url('/unown.ttf');
