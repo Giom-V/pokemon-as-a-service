@@ -502,6 +502,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Super Fang', 'Bullet Seed', 'Baby-Doll Eyes'],
       ['Thief', 'Copycat'],
+      ['Seed Bomb', 'Helping Hand'],
     ],
   }),
   'potw-925': ensurePkmnBuilder({
@@ -523,6 +524,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Beat Up', 'Charm'],
       ['Bullet Seed', 'Copycat'],
+      ['Seed Bomb', 'Helping Hand'],
     ],
   }),
   'potw-926': ensurePkmnBuilder({
@@ -647,6 +649,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Reversal', 'Swagger'],
       ['Brave Bird', 'Pounce', 'Parting Shot'],
+      ['Air Cutter', 'U-turn', 'Flatter'],
     ],
   }),
   'potw-932': ensurePkmnBuilder({
@@ -1762,7 +1765,7 @@ export const paldeaBuilder = {
   'potw-985': ensurePkmnBuilder({
     species: 'Scream Tail', type1: 'Fairy', type2: 'Psychic', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 8,
+    weight: 8, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `There has been only one reported sighting of this Pokémon. It resembles a mysterious creature depicted in an old expedition journal.`,
     hp: 115, attack: 65, defense: 99, spAttack: 65, spDefense: 115, speed: 111,
@@ -1785,7 +1788,7 @@ export const paldeaBuilder = {
   'potw-986': ensurePkmnBuilder({
     species: 'Brute Bonnet', type1: 'Grass', type2: 'Dark', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 21,
+    weight: 21, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It is possible that the creature listed as Brute Bonnet in a certain book could actually be this Pokémon.`,
     hp: 111, attack: 127, defense: 99, spAttack: 79, spDefense: 99, speed: 55,
@@ -1804,7 +1807,7 @@ export const paldeaBuilder = {
   'potw-987': ensurePkmnBuilder({
     species: 'Flutter Mane', type1: 'Ghost', type2: 'Fairy', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
-    weight: 4,
+    weight: 4, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon has characteristics similar to those of Flutter Mane, a creature mentioned in a certain book.`,
     hp: 55, attack: 55, defense: 55, spAttack: 135, spDefense: 135, speed: 135,
@@ -1819,13 +1822,13 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Power Gem', 'Wish'],
-      // ['Mystical Fire', 'Confuse Ray'],
+      ['Mystical Fire', 'Confuse Ray'],
     ],
   }),
   'potw-988': ensurePkmnBuilder({
     species: 'Slither Wing', type1: 'Bug', type2: 'Fighting', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
-    weight: 92,
+    weight: 92, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `This mysterious Pokémon has some similarities to a creature that an old book introduced as Slither Wing.`,
     hp: 85, attack: 135, defense: 79, spAttack: 85, spDefense: 105, speed: 81,
@@ -1838,12 +1841,13 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Flame Charge', 'Poison Powder'],
-    ],
+      ['Heat Crash', 'Whirlwind'],
+    ]
   }),
   'potw-989': ensurePkmnBuilder({
     species: 'Sandy Shocks', type1: 'Electric', type2: 'Ground', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
-    weight: 60,
+    weight: 60, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `No records exist of this Pokémon being caught. Data is lacking, but the Pokémon's traits match up with a creature shown in an expedition journal.`,
     hp: 85, attack: 81, defense: 97, spAttack: 121, spDefense: 85, speed: 101,
@@ -1863,7 +1867,7 @@ export const paldeaBuilder = {
   'potw-990': ensurePkmnBuilder({
     species: 'Iron Treads', type1: 'Ground', type2: 'Steel', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 240,
+    weight: 240, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon closely resembles a scientific weapon that a paranormal magazine claimed was sent to this planet by aliens.`,
     hp: 90, attack: 112, defense: 120, spAttack: 72, spDefense: 70, speed: 106,
@@ -1884,7 +1888,7 @@ export const paldeaBuilder = {
   'potw-991': ensurePkmnBuilder({
     species: 'Iron Bundle', type1: 'Ice', type2: 'Water', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 11,
+    weight: 11, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `Its shape is similar to a robot featured in a paranormal magazine article. The robot was said to have been created by an ancient civilization.`,
     hp: 56, attack: 80, defense: 114, spAttack: 124, spDefense: 60, speed: 136,
@@ -1903,7 +1907,7 @@ export const paldeaBuilder = {
   'potw-992': ensurePkmnBuilder({
     species: 'Iron Hands', type1: 'Fighting', type2: 'Electric', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 380.7,
+    weight: 380.7, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It is very similar to a cyborg covered exclusively by a paranormal magazine. The cyborg was said to be the modified form of a certain athlete.`,
     hp: 154, attack: 140, defense: 108, spAttack: 50, spDefense: 68, speed: 50,
@@ -1924,7 +1928,7 @@ export const paldeaBuilder = {
   'potw-993': ensurePkmnBuilder({
     species: 'Iron Jugulis', type1: 'Dark', type2: 'Flying', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
-    weight: 111,
+    weight: 111, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It resembles a certain Pokémon introduced in a paranormal magazine, described as the offspring of a Hydreigon that fell in love with a robot.`,
     hp: 94, attack: 80, defense: 86, spAttack: 122, spDefense: 80, speed: 108,
@@ -1943,7 +1947,7 @@ export const paldeaBuilder = {
   'potw-994': ensurePkmnBuilder({
     species: 'Iron Moth', type1: 'Fire', type2: 'Poison', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
-    weight: 36,
+    weight: 36, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon resembles an unknown object described in a paranormal magazine as a UFO sent to observe humanity.`,
     hp: 80, attack: 70, defense: 60, spAttack: 140, spDefense: 110, speed: 110,
@@ -1957,12 +1961,13 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Bug Buzz', 'Metal Sound'],
+      ['Acid Spray', 'Meteor Beam', 'Whirlwind'],
     ],
   }),
   'potw-995': ensurePkmnBuilder({
     species: 'Iron Thorns', type1: 'Rock', type2: 'Electric', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
-    weight: 303,
+    weight: 303, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It has some similarities to a Pokémon introduced in a dubious magazine as a Tyranitar from one billion years into the future.`,
     hp: 100, attack: 134, defense: 110, spAttack: 70, spDefense: 84, speed: 72,
@@ -2002,7 +2007,7 @@ export const paldeaBuilder = {
   'potw-997': ensurePkmnBuilder({
     species: 'Arctibax', type1: 'Dragon', type2: 'Ice', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 30,
+    weight: 30, release: 'greatball',
     eggBase: 'potw-996', eggGroup: ['Dragon'], eggCycles: 20,
     levelAt: 54, levelTo: 'potw-998',
     pokedex: `Arctibax freezes the air around it, protecting its face with an ice mask and turning its dorsal fin into a blade of ice.`,
@@ -2021,7 +2026,7 @@ export const paldeaBuilder = {
   'potw-998': ensurePkmnBuilder({
     species: 'Baxcalibur', type1: 'Dragon', type2: 'Ice', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 210,
+    weight: 210, release: 'greatball',
     eggBase: 'potw-996', eggGroup: ['Dragon'], eggCycles: 20,
     pokedex: `This Pokémon blasts cryogenic air out from its mouth. This air can instantly freeze even liquid-hot lava.`,
     hp: 115, attack: 145, defense: 92, spAttack: 75, spDefense: 86, speed: 87,
@@ -2127,6 +2132,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Body Press', 'Charm'], // Tablets of Ruin
+      ['Hex', 'Mean Look']
     ],
   }),
   'potw-1002': ensurePkmnBuilder({
@@ -2145,6 +2151,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Sacred Sword', 'Screech'], // Sword of Ruin
+      ['Psychic Fangs', 'Snowscape'],
     ]
   }),
   'potw-1003': ensurePkmnBuilder({
@@ -2164,6 +2171,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Rock Slide', 'Eerie Impulse'], // Vessel of Ruin
+      ['Heavy Slam', 'Whirlwind'],
     ],
   }),
   'potw-1004': ensurePkmnBuilder({
@@ -2182,6 +2190,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Bounce', 'Fake Tears'], // Beads of Ruin
+      ['Psychic', 'Mean Look'],
     ],
   }),
   'potw-1005': ensurePkmnBuilder({
@@ -2244,6 +2253,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Flare Blitz', 'Sunny Day'],
+      ['Dragon Cheer', 'Heavy Slam'],
     ],
   }),
   'potw-1008': ensurePkmnBuilder({
@@ -2264,6 +2274,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Overheat', 'Electric Terrain'],
+      ['Dragon Cheer', 'Flash Cannon'],
     ],
   }),
   'potw-1009': ensurePkmnBuilder({

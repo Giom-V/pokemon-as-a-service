@@ -575,7 +575,7 @@ export const galarBuilder = {
   }),
   'potw-812': ensurePkmnBuilder({
     species: 'Rillaboom', type1: 'Grass', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
     weight: 90,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     pokedex: `By drumming, it taps into the power of its special tree stump. The roots of the stump follow its direction in battle.`,
@@ -649,7 +649,7 @@ export const galarBuilder = {
   }),
   'potw-815': ensurePkmnBuilder({
     species: 'Cinderace', type1: 'Fire', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
     weight: 33,
     eggBase: 'potw-813', eggGroup: ['Field', 'Human-Like'], eggCycles: 20,
     pokedex: `It juggles a pebble with its feet, turning it into a burning soccer ball. Its shots strike opponents hard and leave them scorched.`,
@@ -724,7 +724,7 @@ export const galarBuilder = {
   }),
   'potw-818': ensurePkmnBuilder({
     species: 'Inteleon', type1: 'Water', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
     weight: 45.2,
     eggBase: 'potw-816', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     pokedex: `It has many hidden capabilities, such as fingertips that can shoot water and a membrane on its back that it can use to glide through the air.`,
