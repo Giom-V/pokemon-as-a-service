@@ -396,6 +396,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Astonish', 'Leer'],
       ['Trailblaze', 'Agility'],
+      ['First Impression', 'Double Kick', 'Signal Beam'],
     ],
   }),
   'potw-920': ensurePkmnBuilder({
@@ -415,6 +416,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Axe Kick', 'Screech'],
       ['Trailblaze', 'Swords Dance'],
+      ['First Impression', 'Bounce', 'Signal Beam'],
     ]
   }),
   'potw-921': ensurePkmnBuilder({
@@ -791,6 +793,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Mud Shot', 'Charge'],
       ['Parabolic Charge', 'Flash'],
+      ['Weather Ball', 'Soak'],
     ],
   }),
   'potw-939': ensurePkmnBuilder({
@@ -811,6 +814,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Sucker Punch', 'Charge'],
       ['Parabolic Charge', 'Acid Spray', 'Eerie Impulse'],
+      ['Weather Ball', 'Rain Dance'],
     ],
   }),
   'potw-940': ensurePkmnBuilder({
@@ -872,6 +876,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Lick', 'Roar'],
       ['Fire Fang', 'Fake Tears'],
+      ['Headbutt', 'Leer'],
     ],
   }),
   'potw-943': ensurePkmnBuilder({
@@ -892,6 +897,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Jaw Lock', 'Reversal', 'Swagger'],
       ['Fire Fang', 'Fake Tears'],
+      ['Body Slam', 'Hone Claws'],
     ],
   }),
   'potw-944': ensurePkmnBuilder({
@@ -1036,7 +1042,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['X-Scissor', 'Swords Dance'],
       ['Vise Grip', 'Block'],
-      // ['Guillotine', 'Iron Defense'],
+      ['Guillotine', 'Iron Defense'],
     ],
   }),
   'potw-951': ensurePkmnBuilder({
@@ -1095,6 +1101,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Rollout', 'Defense Curl'],
       ['Thief', 'Cosmic Power'],
+      ['Gunk Shot', 'Sand Attack'],
     ],
   }),
   'potw-954': ensurePkmnBuilder({
@@ -1117,6 +1124,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Rollout', 'Speed Swap'],
       ['Future Sight', 'Electro Ball', 'Cosmic Power'],
+      ['Gunk Shot', 'Sand Attack'],
       // ['Revival Blessing'],
     ],
   }),
@@ -1139,6 +1147,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Peck', 'Baby-Doll Eyes'],
       ['Psybeam', 'Uproar', 'Trick'],
+      ['Zen Headbutt', 'Seed Bomb', 'Psychic Terrain'],
     ],
   }),
   'potw-956': ensurePkmnBuilder({
@@ -1160,6 +1169,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Pluck', 'Baby-Doll Eyes'],
       ['Energy Ball', 'Trick'],
+      ['Seed Bomb', 'Psychic Terrain'],
     ],
   }),
   'potw-957': ensurePkmnBuilder({
@@ -1181,6 +1191,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Rock Smash', 'Baby-Doll Eyes'],
       ['Foul Play', 'Stealth Rock'],
+      ['Iron Head', 'Metronome', 'Metal Sound'],
     ],
   }),
   'potw-958': ensurePkmnBuilder({
@@ -1202,6 +1213,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Slam', 'Sweet Kiss'],
       ['Foul Play', 'Stealth Rock'],
+      ['Iron Head', 'Metronome', 'Metal Sound'],
     ],
   }),
   'potw-959': ensurePkmnBuilder({
@@ -1222,6 +1234,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Skitter Smack', 'Fake Out'],
       ['Ice Hammer', 'Stealth Rock'],
+      ['Iron Head', 'Stone Edge', 'Metal Sound'],
     ],
   }),
   'potw-960': ensurePkmnBuilder({
@@ -1242,6 +1255,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Dig', 'Sand Attack'],
       ['Foul Play', 'Rain Dance'],
+      ['Throat Chop', 'Rain Dance'],
     ],
   }),
   'potw-961': ensurePkmnBuilder({
@@ -1261,6 +1275,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Sucker Punch', 'Sand Attack'],
       ['Foul Play', 'Rain Dance'],
+      ['Throat Chop', 'Rain Dance'],
     ],
   }),
   'potw-962': ensurePkmnBuilder({
@@ -1399,6 +1414,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['U-turn', 'Shift Gear'],
       ['Dragon Tail', 'Power Whip', 'Shed Tail'],
+      ['Outrage', 'Iron Head', 'Taunt'],
     ],
   }),
   'potw-968': ensurePkmnBuilder({
@@ -1481,6 +1497,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Dig', 'Roar'],
       ['Shadow Sneak', 'Psychic Fangs', 'Disable'],
+      ['Gunk Shot', 'Yawn'],
     ],
   }),
   'potw-972': ensurePkmnBuilder({
@@ -1501,6 +1518,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Play Rough', 'Charm'],
       ['Psychic Fangs', 'Destiny Bond'],
+      ['Gunk Shot', 'Yawn'],
     ],
   }),
   'potw-973': ensurePkmnBuilder({
@@ -1620,6 +1638,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Mirror Coat', 'Helping Hand'],
       ['Draco Meteor', 'Chilling Water', 'Lunge', 'Nasty Plot'],
+      ['Outrage', 'Hyper Beam', 'Soak'],
     ],
   }),
   'potw-979': ensurePkmnBuilder({
