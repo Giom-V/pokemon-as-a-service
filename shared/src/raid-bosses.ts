@@ -13,6 +13,7 @@ import {KUBFU} from './legendary-quests'
 import { MoveId } from '../../shared/src/gen/type-move-meta'
 
 // Mark species as 4x likely to be shiny
+// See https://www.serebii.net/pokemon/jigglypuff/
 export const BOOSTED_SHINY: BadgeId[] = [
   P.Jigglypuff,
 ]
@@ -413,7 +414,7 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Noivern, {var:4}),
   }, {
-    species: Potw(P.Wigglytuff, {var:4}),
+    species: Potw(P.Jigglypuff, {var:4}),
   }, {
     species: Potw(P.Exploud, {var:4}),
   }, {
