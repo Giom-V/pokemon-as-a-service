@@ -15,11 +15,11 @@
   opacity: 1;
   transition: all 0.6s;
 
-  --color-bg-sides: var(--type-fire);
-  --color-bg-middl: var(--type-electric);
-  --color-bar-num1: var(--type-dragon);
-  --color-bar-num2: var(--type-ghost);
-  --color-bar-num3: var(--type-dark);
+  --color-bg-sides: var(--type-normal);
+  --color-bg-middl: var(--type-dark);
+  --color-bar-num1: var(--type-grass);
+  --color-bar-num2: var(--type-fire);
+  --color-bar-num3: var(--type-water);
   clip-path: xywh(0 0 100% 100%);
 }
 
@@ -29,13 +29,13 @@
 
 h1 {
   background: linear-gradient(0.25turn,
-    var(--type-steel),
-    var(--type-ghost),
-    var(--type-rock),
+    var(--type-bug),
+    var(--type-fairy),
+    var(--type-ice),
     var(--type-dark),
-    var(--type-rock),
-    var(--type-ghost),
-    var(--type-steel)
+    var(--type-ice),
+    var(--type-fairy),
+    var(--type-bug)
   );
   border: solid 3px var(--color-bg-sides);
   margin-top: 12px;

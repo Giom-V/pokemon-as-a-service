@@ -44,9 +44,9 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
       speed: 10,
       opacity: 1,
     })
-    this.drawStarsDusknoir()
+    this.drawStarsJigglypuff()
     this.flicker = setInterval(() => {
-      this.drawConstellationDusknoir(++frame)
+      this.drawConstellationJigglypuff(++frame)
       this.dotUserStars(this.uid, frame)
       for (let i = 0; i < this.shootingStars.length; i++) {
         const star = this.shootingStars[i]
@@ -154,6 +154,68 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.strokeStyle = `rgba(255, 255, 255, ${star.opacity})`;
     // White with varying opacity
     ctx.stroke();
+  }
+
+  drawStarsJigglypuff() {
+    this.star(281, 84, 1)
+    this.star(215, 92, 3)
+    this.star(133, 37, 5)
+    this.star(101, 151, 7)
+    this.star(64, 271, 9)
+    this.star(25, 279, 2)
+    this.star(78, 321, 4)
+    this.star(111, 372, 6)
+    this.star(73, 413, 8)
+    this.star(153, 401, 1)
+    this.star(212, 415, 3)
+    this.star(336, 434, 5)
+    this.star(314, 394, 7)
+    this.star(384, 268, 9)
+    this.star(455, 181, 2)
+    this.star(348, 150, 4)
+
+    this.star(146, 219, 6)
+    this.star(299, 271, 6)
+  }
+
+  drawConstellationJigglypuff(frame: number) {
+    if (!this.canvas) return
+    const ctx = this.canvas!.nativeElement.getContext('2d')
+    if (ctx === null) return
+
+    ctx.clearRect(0, 0, 480, 480)
+    ctx.strokeStyle = '#ffffff'
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+
+    ctx.moveTo(281, 84)
+    ctx.lineTo(215, 92)
+    ctx.lineTo(133, 37)
+    ctx.lineTo(101, 151)
+    ctx.lineTo(64, 271)
+    ctx.lineTo(25, 279)
+    ctx.lineTo(78, 321)
+    ctx.lineTo(111, 372)
+    ctx.lineTo(73, 413)
+    ctx.lineTo(153, 401)
+    ctx.lineTo(212, 415)
+    ctx.lineTo(336, 434)
+    ctx.lineTo(314, 394)
+    ctx.lineTo(384, 268)
+    ctx.lineTo(455, 181)
+    ctx.lineTo(348, 150)
+    ctx.lineTo(281, 84)
+    ctx.lineTo(177, 189)
+    ctx.lineTo(219, 232)
+    ctx.lineTo(268, 201)
+    ctx.lineTo(255, 179)
+
+    ctx.moveTo(174, 280)
+    ctx.lineTo(197, 300)
+    ctx.lineTo(221, 297)
+
+    ctx.stroke()
+    ctx.closePath()
   }
 
   drawStarsDusknoir() {
