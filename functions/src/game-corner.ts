@@ -10,60 +10,11 @@ import { Lottery, RadioQuiz, Users } from './db-types';
 import { awardItem } from './users.utils';
 import * as RQ from '../../shared/src/radio-quiz'
 import { salamander } from '@fleker/salamander'
+import {lotteryPrizesMap} from './lottery-prizes'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
 const Utils = require('./utils')
-
-// All of thse are items
-const lotteryPrizesMap: {[matches: number]: ItemId[]} = {
-  2: [
-    'lureball',
-    'heavyball',
-    'moonball',
-    'levelball',
-    'fastball',
-    'loveball',
-    'friendball',
-    'competitionball',
-    'safariball',
-  ],
-  3: [
-    'pearl',
-    'nugget',
-    'bigmushroom',
-    'seaincense',
-    'laxincense',
-    'rockincense',
-    'oddincense',
-    'waveincense',
-    'pureincense',
-    'fullincense',
-    'luckincense',
-  ],
-  4: [
-    'thunderstone',
-    'firestone',
-    'waterstone',
-    'moonstone',
-    'leafstone',
-    'sunstone',
-    'duskstone',
-    'shinystone',
-  ],
-  5: [
-    'kingsrock',
-    'metalcoat',
-    'dragonscale',
-    'upgrade',
-    'rarecandy',
-    'strangesouvenir',
-  ],
-  6: [
-    // 'strangesouvenir',
-    'masterball',
-  ]
-}
 
 const LOTTO_SIZE = 6 // Draw LOTTO_SIZE numbers
 const LOTTO_MAX = 9 // Numbers 1 - LOTTO_MAX
