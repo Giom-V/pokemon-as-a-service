@@ -180,7 +180,7 @@ export const getPityCount = (user: Users.Doc) => {
   const bossLength = 10 // Hardcode for now
   const wealth = calculateNetWorth(user)
   const threshold = Math.floor(bossLength * (1 + Math.max(0, Math.log10(1 + wealth) - 3)))
-  return Math.min(threshold, 30) // No more than 30 wishing pieces
+  return Math.min(threshold, 15) // No more than 15 wishing pieces
 }
 
 /**
