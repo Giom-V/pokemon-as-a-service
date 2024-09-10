@@ -54,7 +54,7 @@ export function getCasterTurnMove(caster: Pokemon, casters: Pokemon[], targets: 
       const dynamicTarget = options.targetingLogic(caster, turnCount, validTargets)
       if (dynamicTarget === undefined) {
         // This should not happen.
-        console.warn(`Dynamic target for boss ${caster.title} undefined`)
+        // console.warn(`Dynamic target for boss ${caster.title} undefined`)
         return validTargets[0]
       }
       return dynamicTarget
@@ -63,7 +63,7 @@ export function getCasterTurnMove(caster: Pokemon, casters: Pokemon[], targets: 
       const dynamicTarget = caster.targetingLogic(caster, turnCount, validTargets)
       if (dynamicTarget === undefined) {
         // This should not happen.
-        console.warn(`Dynamic target for caster ${caster.title} undefined`)
+        // console.warn(`Dynamic target for caster ${caster.title} undefined`)
         return validTargets[0]
       }
       return dynamicTarget
