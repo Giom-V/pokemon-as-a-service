@@ -45,7 +45,7 @@ export const Swarms: Record<RegionType, BadgeId> = {
   'North America': P.Riolu,
   "North Europe": P.Scatterbug,
   "Pacific Islands": Potw(P.Magikarp, {form:'skelly'}),
-  "South America": P.Brambleghast,
+  "South America": P.Bramblin,
 }
 
 /**
