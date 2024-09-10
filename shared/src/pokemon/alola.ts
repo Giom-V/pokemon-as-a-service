@@ -653,7 +653,7 @@ export const alolaBuilder = {
   }),
   'potw-727': ensurePkmnBuilder({
     species: 'Incineroar', type1: 'Fire', type2: 'Dark', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 83,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 83,
     eggBase: 'potw-725', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `This Pokémon has a violent, selfish disposition. If it's not in the mood to listen, it will ignore its Trainer's orders with complete nonchalance.`,
     hp: 95, attack: 115, defense: 90, spAttack: 80, spDefense: 90, speed: 60,
@@ -797,7 +797,7 @@ export const alolaBuilder = {
   }),
   'potw-733': ensurePkmnBuilder({
     species: 'Toucannon', type1: 'Normal', type2: 'Flying', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 26,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 26,
     eggBase: 'potw-731', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `When it battles, its beak heats up. The temperature can easily exceed 212 degrees Fahrenheit, causing severe burns when it hits.`,
     hp: 80, attack: 120, defense: 75, spAttack: 75, spDefense: 75, speed: 60,
@@ -939,7 +939,7 @@ export const alolaBuilder = {
   }),
   'potw-739': ensurePkmnBuilder({
     species: 'Crabrawler', type1: 'Fighting', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 7,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 7,
     eggBase: 'potw-739', eggGroup: ['Water 3'], eggCycles: 20,
     levelAt: 1, levelTo: 'potw-740',
     pokedex: `While guarding its weak points with its pincers, it looks for an opening and unleashes punches. When it loses, it foams at the mouth and faints.`,
@@ -1124,7 +1124,7 @@ export const alolaBuilder = {
   }),
   'potw-743': ensurePkmnBuilder({
     species: 'Ribombee', type1: 'Bug', type2: 'Fairy', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 0.5,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 0.5,
     syncableForms: ['totem'], needForm: false,
     eggBase: 'potw-742', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `It rolls up pollen into puffs. It makes many different varieties, some used as food and others used in battle.`,
@@ -1404,7 +1404,7 @@ export const alolaBuilder = {
   }),
   'potw-751': ensurePkmnBuilder({
     species: 'Dewpider', type1: 'Water', type2: 'Bug', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 4,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 4,
     eggBase: 'potw-751', eggGroup: ['Water 1'], eggCycles: 15,
     levelAt: 22, levelTo: 'potw-752',
     pokedex: `It crawls onto the land in search of food. Its water bubble allows it to breathe and protects its soft head.`,
@@ -1546,7 +1546,7 @@ export const alolaBuilder = {
   'potw-757': ensurePkmnBuilder({
     species: 'Salandit', type1: 'Poison', type2: 'Fire',
     gender: ['male', 'male', 'male', 'male', 'male', 'female'],
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 4.8,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 4.8,
     eggBase: 'potw-757', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `It burns its bodily fluids to create a poisonous gas. When its enemies become disoriented from inhaling the gas, it attacks them.`,
     hp: 48, attack: 44, defense: 40, spAttack: 71, spDefense: 40, speed: 77,
@@ -1569,7 +1569,7 @@ export const alolaBuilder = {
   }),
   'potw-757-female': ensurePkmnBuilder({
     species: 'Salandit', type1: 'Poison', type2: 'Fire',
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 4.8,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 4.8,
     eggBase: 'potw-757', eggGroup: ['Monster'], eggCycles: 20,
     levelAt: 33, levelTo: 'potw-758',
     pokedex: `It burns its bodily fluids to create a poisonous gas. When its enemies become disoriented from inhaling the gas, it attacks them.`,
@@ -1664,7 +1664,7 @@ export const alolaBuilder = {
   }),
   'potw-761': ensurePkmnBuilder({
     species: 'Bounsweet', type1: 'Grass', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 3.2,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 3.2,
     eggBase: 'potw-761', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 18, levelTo: 'potw-762',
     pokedex: `A delectable aroma pours from its body. They are often swallowed whole by Toucannon lured by that wafting deliciousness.`,
@@ -1855,7 +1855,7 @@ export const alolaBuilder = {
   }),
   'potw-769': ensurePkmnBuilder({
     species: 'Sandygast', type1: 'Ghost', type2: 'Ground', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 70,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 70,
     eggBase: 'potw-769', eggGroup: ['Amorphous'], eggCycles: 15,
     levelAt: 42, levelTo: 'potw-770',
     pokedex: `Born from a sand mound playfully built by a child, this Pokémon embodies the grudges of the departed.`,
@@ -1945,7 +1945,7 @@ export const alolaBuilder = {
   }),
   'potw-773': ensurePkmnBuilder({
     species: 'Silvally', type1: 'Normal', // Types get modified in battle with 'X Memory'
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 100.5, eggCycles: -1, release: 'ultraball',
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 100.5, eggCycles: -1, release: 'ultraball',
     pokedex: `Its trust in its partner is what awakens it. This Pokémon is capable of changing its type, a flexibility that is well displayed in battle.`,
     hp: 95, attack: 95, defense: 95, spAttack: 95, spDefense: 95, speed: 95,
     move: ['Multi-Attack'],
@@ -2294,7 +2294,7 @@ export const alolaBuilder = {
   }),
   'potw-787': ensurePkmnBuilder({
     species: 'Tapu Bulu', type1: 'Grass', type2: 'Fairy', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 45.5, eggCycles: -1,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Prime Cup' */], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 45.5, eggCycles: -1,
     pokedex: `It pulls large trees up by the roots and swings them around. It causes vegetation to grow, and then it absorbs energy from the growth.`,
     hp: 70, attack: 130, defense: 115, spAttack: 85, spDefense: 95, speed: 75,
     move: ['Horn Leech', "Nature's Madness"],
@@ -2509,7 +2509,7 @@ export const alolaBuilder = {
   }),
   'potw-797': ensurePkmnBuilder({
     species: 'Celesteela', type1: 'Steel', type2: 'Flying', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 999.9, eggCycles: -1,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 999.9, eggCycles: -1,
     pokedex: `It appeared from the Ultra Wormhole. Witnesses observed it flying across the sky at high speed.`,
     hp: 97, attack: 101, defense: 103, spAttack: 107, spDefense: 101, speed: 61,
     move: ['Flash Cannon', 'Air Slash'],
@@ -2839,7 +2839,7 @@ export const alolaBuilder = {
   }),
   'potw-809': ensurePkmnBuilder({
     species: 'Melmetal', type1: 'Steel', 
-    tiers: ['Traditional'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 800, eggCycles: -1,
+    tiers: ['Traditional'/*, 'Prime Cup' */], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 800, eggCycles: -1,
     pokedex: `It electrifies its claws and tears its opponents apart with them. Even if they dodge its attack, they'll be electrocuted by the flying sparks.`,
     hp: 135, attack: 143, defense: 143, spAttack: 80, spDefense: 65, speed: 34,
     move: ['Double Iron Bash'],
