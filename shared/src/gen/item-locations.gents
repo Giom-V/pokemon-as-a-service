@@ -1,0 +1,170 @@
+/**
+ * @fileoverview Generator for Pokémon constants
+ */
+// const admin = require('firebase-admin')
+// admin.initializeApp({
+//   credential: admin.credential.cert(require('../../../functions/src/fb-credentials.json')),
+//   databaseURL: "https://pokemon-of-the-week.firebaseio.com",
+//   storageBucket: "pokemon-of-the-week.appspot.com",
+// });
+
+const {ITEMS, BAZAAR} = require('../../../functions/lib/shared/src/items-list')
+const {BATTLE_TIERS} = require('../../../functions/lib/shared/src/battle-tiers')
+const {allTypePrizes, potentialPrizes} = require('../../../functions/lib/shared/src/raid-prizes')
+const {bossPrizes} = require('../../../functions/lib/shared/src/raid-bosses')
+const {LEGENDARY_ITEM_QUESTS, KEY_ITEM_QUESTS} = require('../../../functions/lib/shared/src/quests')
+const {lotteryPrizesMap} = require('../../../functions/lib/functions/src/lottery-prizes')
+// const {commonWeeds, rareWeeds} = require('../../../functions/lib/functions/src/berry-farm')
+const {ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, HOLD_ITEMS_50} = require('../../../functions/lib/functions/src/encounter')
+const { get } = require('../../../functions/lib/shared/src/pokemon')
+const { Voyages } = require('../../../functions/lib/shared/src/voyages')
+
+const itemsMap = {}
+
+function addItem(key, reason) {
+  if (itemsMap[key]) {
+    itemsMap[key].push(reason)
+  } else {
+    itemsMap[key] = [reason]
+  }
+}
+
+// Items you can buy in the General Mart
+for (const [key, val] of Object.entries(ITEMS)) {
+  if (val.buy > 0) {
+    addItem(key, `Buy in the Mart for ${val.buy} PokéBalls`)
+  }
+  if (val.isSouvenir) {
+    addItem(key, 'Can be found as a souvenir')
+  }
+}
+
+// Items you can buy in Bazaar stalls
+for (const [key, val] of Object.entries(BAZAAR)) {
+  for (const item of val.items) {
+    addItem(item.name, `Buy from ${val.name} for ${item.rate} ${val.currency}`)
+  }
+}
+
+// Items you can win from the Game Corner lottery
+for (const [tier, items] of Object.entries(lotteryPrizesMap)) {
+  for (const i of items) {
+    addItem(i, `Receive ${tier} matching numbers from the Lottery`)
+  }
+}
+
+// Items you can win from the Battle Stadium
+for (const [tier, val] of Object.entries(BATTLE_TIERS)) {
+  const {label, prizes} = val
+  const biggestPrizeTier = prizes[prizes.length - 1].items
+  for (const item of biggestPrizeTier) {
+    addItem(item, `Prize from ${label} battle`)
+  }
+}
+
+// Items you can win from raids
+for (const [tier, prizesArr] of Object.entries(potentialPrizes)) {
+  const prizeSet = new Set()
+  for (const prizeTier of prizesArr) {
+    for (const item of prizeTier) {
+      prizeSet.add(item)
+    }
+  }
+  for (const item of [...prizeSet]) {
+    addItem(item, `Found as a prize from raids`)
+  }
+}
+
+for (const item of allTypePrizes) {
+  addItem(item, `Found as a prize from raids of a specific Type`)
+}
+
+// Specific raid boss prizes
+for (const [pkmn, prizeList] of Object.entries(bossPrizes)) {
+  const species = get(pkmn).species
+  for (const item of prizeList) {
+    addItem(item, `Found as a prize from raids against ${species}`)
+  }
+}
+
+// Items you can get from Voyages
+for (const [vid, voyage] of Object.entries(Voyages)) {
+  const voyageI = new Set()
+  const voyageR = new Set()
+  const voyageL = new Set()
+  for (const itemList of voyage.items) {
+    for (const item of itemList) {
+      voyageI.add(item)
+    }
+  }
+  for (const itemList of voyage.rareitems) {
+    for (const item of itemList) {
+      voyageR.add(item)
+    }
+  }
+  if (voyage.legItems) {
+    for (const [leg, itemList] of Object.entries(voyage.legItems)) {
+      for (const item of itemList) {
+        voyageL.add(item)
+      }
+    }
+  }
+  for (const item of [...voyageI]) {
+    addItem(item, `Found on the ${voyage.label} Voyage`)
+  }
+  for (const item of [...voyageR]) {
+    addItem(item, `Found rarely on the ${voyage.label} Voyage`)
+  }
+  for (const item of [...voyageL]) {
+    addItem(item, `Found in specific places on the ${voyage.label} Voyage`)
+  }
+}
+
+// Items you can get from wild hold items
+const holdItems = {
+  rarely: HOLD_ITEMS_5,
+  occasionally: HOLD_ITEMS_15,
+  commonly: HOLD_ITEMS_50,
+}
+for (const [label, list] of Object.entries(holdItems)) {
+  for (const [pkmn, items] of Object.entries(list)) {
+    for (const item of items) {
+      const species = get(pkmn).species
+      addItem(item, `Found ${label} on ${species} in the wild`)
+    }
+  }
+}
+
+// const weeds = {
+//   rarely: rareWeeds,
+//   sometimes: commonWeeds
+// }
+
+// // Items you may get as weeds
+// for (const [label, list] of Object.entries(weeds)) {
+//   for (const item of list) {
+//     addItem(item, `Found ${label} in the ground when harvesting plants`)
+  // }
+// }
+
+// TODO Add Research
+
+// Found as a reward for quests
+for (const quest of KEY_ITEM_QUESTS) {
+  if (quest.item) {
+    addItem(quest.item, `Complete the quest "${quest.title}"`)
+  }
+}
+for (const quest of LEGENDARY_ITEM_QUESTS) {
+  if (quest.item) {
+    addItem(quest.item, `Complete the quest "${quest.title}"`)
+  }
+}
+
+// Put it all together
+console.log('export const itemsMap = {')
+for (const [key, val] of Object.entries(itemsMap)) {
+  console.log(`"${key}": ${JSON.stringify(val)},`)
+}
+
+console.log('}')
