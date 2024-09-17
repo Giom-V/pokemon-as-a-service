@@ -37,6 +37,11 @@
             {{item.description}}
           </small>
         </td>
+        <td>
+          <button mat-icon-button (click)="openItemLocationAlert(item.key)" aria-label="Open item location alert">
+            <mat-icon>location_on</mat-icon>
+          </button>
+        </td>
         <td *ngIf="key === 'tms' || key === 'trs'">
           <button mat-icon-button (click)="openMoveDialog(item.key)" aria-label="Open move dialog">
             <mat-icon>open_in_browser</mat-icon>

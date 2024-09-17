@@ -13,6 +13,7 @@ import { Subject } from 'rxjs';
 import { ManagerService } from 'src/app/dialogs/manager.service';
 import { MoveId } from '../../../../../shared/src/gen/type-move-meta';
 import { Gyroscope } from '../../service/w3c-generic-sensor';
+import { itemsMap } from '../../../../../shared/src/gen/item-locations';
 
 declare var window;
 
@@ -267,5 +268,9 @@ export class PageBagComponent implements OnInit, OnDestroy {
 
   tutorialClose() {
     this.tutorial!.nativeElement.close()
+  }
+
+  openItemLocationAlert(itemId: string) {
+    alert(itemsMap[itemId]?.join('\n'))
   }
 }
