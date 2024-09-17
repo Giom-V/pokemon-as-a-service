@@ -887,7 +887,7 @@ export const paldeaBuilder = {
   }),
   'potw-942': ensurePkmnBuilder({
     species: 'Maschiff', type1: 'Dark', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 16,
     eggBase: 'potw-942', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-943',
@@ -908,7 +908,7 @@ export const paldeaBuilder = {
   }),
   'potw-943': ensurePkmnBuilder({
     species: 'Mabosstiff', type1: 'Dark', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 61,
     eggBase: 'potw-942', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `This Pokémon can store energy in its large dewlap. Mabosstiff unleashes this energy all at once to blow away enemies.`,
@@ -972,7 +972,7 @@ export const paldeaBuilder = {
   }),
   'potw-946': ensurePkmnBuilder({
     species: 'Bramblin', type1: 'Grass', type2: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 0.6,
     eggBase: 'potw-946', eggGroup: ['Grass'], eggCycles: 10,
     levelTo: ['potw-947'], levelAt: 1, // Special condition
@@ -993,7 +993,7 @@ export const paldeaBuilder = {
   }),
   'potw-947': ensurePkmnBuilder({
     species: 'Brambleghast', type1: 'Grass', type2: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
     weight: 6, release: 'greatball',
     eggBase: 'potw-946', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `It will open the branches of its head to envelop its prey. Once it absorbs all the life energy it needs, it expels the prey and discards it.`,
@@ -1013,7 +1013,7 @@ export const paldeaBuilder = {
   }),
   'potw-948': ensurePkmnBuilder({
     species: 'Toedscool', type1: 'Ground', type2: 'Grass', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 33,
     eggBase: 'potw-948', eggGroup: ['Grass'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-949',
@@ -1036,7 +1036,7 @@ export const paldeaBuilder = {
   }),
   'potw-949': ensurePkmnBuilder({
     species: 'Toedscruel', type1: 'Ground', type2: 'Grass', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 58,
     eggBase: 'potw-948', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `These Pokémon gather into groups and form colonies deep within forests. They absolutely hate it when strangers approach.`,
@@ -1080,7 +1080,7 @@ export const paldeaBuilder = {
   }),
   'potw-951': ensurePkmnBuilder({
     species: 'Capsakid', type1: 'Grass', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 3,
     eggBase: 'potw-951', eggGroup: ['Grass'], eggCycles: 10,
     evolveTo: ['potw-952'],
@@ -1100,7 +1100,7 @@ export const paldeaBuilder = {
   }),
   'potw-952': ensurePkmnBuilder({
     species: 'Scovillain', type1: 'Grass', type2: 'Fire', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 15,
     eggBase: 'potw-951', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `The red head converts spicy chemicals into fire energy and blasts the surrounding area with a super spicy stream of flame.`,
@@ -1121,7 +1121,7 @@ export const paldeaBuilder = {
   }),
   'potw-953': ensurePkmnBuilder({
     species: 'Rellor', type1: 'Bug', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
     weight: 1,
     eggBase: 'potw-953', eggGroup: ['Bug'], eggCycles: 10,
     levelTo: ['potw-954'], levelAt: 1, // Special condition
@@ -1141,7 +1141,7 @@ export const paldeaBuilder = {
   }),
   'potw-954': ensurePkmnBuilder({
     species: 'Rabsca', type1: 'Bug', type2: 'Psychic', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 3.5,release: 'greatball',
     eggBase: 'potw-953', eggGroup: ['Bug'], eggCycles: 10,
     pokedex: `The body that supports the ball barely moves. Therefore, it is thought that the true body of this Pokémon is actually inside the ball.`,
@@ -1165,7 +1165,7 @@ export const paldeaBuilder = {
   }),
   'potw-955': ensurePkmnBuilder({
     species: 'Flittle', type1: 'Psychic', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 1.5,
     eggBase: 'potw-955', eggGroup: ['Flying'], eggCycles: 10,
     levelAt: 35, levelTo: 'potw-956',
@@ -1188,7 +1188,7 @@ export const paldeaBuilder = {
   }),
   'potw-956': ensurePkmnBuilder({
     species: 'Espathra', type1: 'Psychic', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 90,
     eggBase: 'potw-955', eggGroup: ['Flying'], eggCycles: 10,
     pokedex: `It immobilizes opponents by bathing them in psychic power from its large eyes. Despite its appearance, it has a vicious temperament.`,
@@ -1211,7 +1211,7 @@ export const paldeaBuilder = {
   }),
   'potw-957': ensurePkmnBuilder({
     species: 'Tinkatink', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 8.9,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     levelAt: 24, levelTo: 'potw-958',
@@ -1233,7 +1233,7 @@ export const paldeaBuilder = {
   }),
   'potw-958': ensurePkmnBuilder({
     species: 'Tinkatuff', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 59.1,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     levelAt: 38, levelTo: 'potw-959',
@@ -1255,7 +1255,7 @@ export const paldeaBuilder = {
   }),
   'potw-959': ensurePkmnBuilder({
     species: 'Tinkaton', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 112.8,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     pokedex: `This intelligent Pokémon has a very daring disposition. It knocks rocks into the sky with its hammer, aiming for flying Corviknight.`,
@@ -1317,7 +1317,7 @@ export const paldeaBuilder = {
   }),
   'potw-962': ensurePkmnBuilder({
     species: 'Bombirdier', type1: 'Flying', type2: 'Dark', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 42.9, syncableForms: ['titan'], needForm: false,
     eggBase: 'potw-962', eggGroup: ['Flying'], eggCycles: 20,
     pokedex: `It gathers things up in an apron made from shed feathers added to the Pokémon's chest feathers, then drops those things from high places for fun.`,
@@ -1436,7 +1436,7 @@ export const paldeaBuilder = {
   }),
   'potw-967': ensurePkmnBuilder({
     species: 'Cyclizar', type1: 'Dragon', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
     weight: 63,
     eggBase: 'potw-967', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Apparently Cyclizar has been allowing people to ride on its back since ancient times. Depictions of this have been found in 10,000-year-old murals.`,
@@ -1458,7 +1458,7 @@ export const paldeaBuilder = {
   }),
   'potw-968': ensurePkmnBuilder({
     species: 'Orthworm', type1: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 310, needForm: false, syncableForms: ['titan'],
     eggBase: 'potw-968', eggGroup: ['Field'], eggCycles: 35,
     pokedex: `When attacked, this Pokémon will wield the tendrils on its body like fists and pelt the opponent with a storm of punches.`,
@@ -1478,7 +1478,7 @@ export const paldeaBuilder = {
   }),
   'potw-969': ensurePkmnBuilder({
     species: 'Glimmet', type1: 'Rock', type2: 'Poison', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 8,
     eggBase: 'potw-969', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 35, levelTo: 'potw-970',
@@ -1500,7 +1500,7 @@ export const paldeaBuilder = {
   }),
   'potw-970': ensurePkmnBuilder({
     species: 'Glimmora', type1: 'Rock', type2: 'Poison', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 45,
     eggBase: 'potw-969', eggGroup: ['Mineral'], eggCycles: 15,
     pokedex: `When this Pokémon detects danger, it will open up its crystalline petals and fire beams from its conical body.`,
@@ -1522,7 +1522,7 @@ export const paldeaBuilder = {
   }),
   'potw-971': ensurePkmnBuilder({
     species: 'Greavard', type1: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
     weight: 35,
     eggBase: 'potw-971', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-972', // TODO: Only at night
@@ -1543,7 +1543,7 @@ export const paldeaBuilder = {
   }),
   'potw-972': ensurePkmnBuilder({
     species: 'Houndstone', type1: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 15,
     eggBase: 'potw-971', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `Houndstone spends most of its time sleeping in graveyards. Among all the dog Pokémon, this one is most loyal to its master.`,
@@ -1564,7 +1564,7 @@ export const paldeaBuilder = {
   }),
   'potw-973': ensurePkmnBuilder({
     species: 'Flamigo', type1: 'Flying', type2: 'Fighting', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 37,
     eggBase: 'potw-973', eggGroup: ['Flying'], eggCycles: 10,
     pokedex: `This Pokémon apparently ties the base of its neck into a knot so that energy stored in its belly does not escape from its beak.`,
@@ -1628,7 +1628,7 @@ export const paldeaBuilder = {
   }),
   'potw-976': ensurePkmnBuilder({
     species: 'Veluza', type1: 'Water', type2: 'Psychic', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 90,
     eggBase: 'potw-976', eggGroup: ['Water 2'], eggCycles: 10,
     pokedex: `When Veluza discards unnecessary flesh, its mind becomes honed and its psychic power increases. The spare flesh has a mild but delicious flavor.`,
@@ -1870,7 +1870,7 @@ export const paldeaBuilder = {
   }),
   'potw-987': ensurePkmnBuilder({
     species: 'Flutter Mane', type1: 'Ghost', type2: 'Fairy', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 4, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon has characteristics similar to those of Flutter Mane, a creature mentioned in a certain book.`,
@@ -1891,7 +1891,7 @@ export const paldeaBuilder = {
   }),
   'potw-988': ensurePkmnBuilder({
     species: 'Slither Wing', type1: 'Bug', type2: 'Fighting', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 92, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `This mysterious Pokémon has some similarities to a creature that an old book introduced as Slither Wing.`,
@@ -1910,7 +1910,7 @@ export const paldeaBuilder = {
   }),
   'potw-989': ensurePkmnBuilder({
     species: 'Sandy Shocks', type1: 'Electric', type2: 'Ground', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 60, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `No records exist of this Pokémon being caught. Data is lacking, but the Pokémon's traits match up with a creature shown in an expedition journal.`,
@@ -1991,7 +1991,7 @@ export const paldeaBuilder = {
   }),
   'potw-993': ensurePkmnBuilder({
     species: 'Iron Jugulis', type1: 'Dark', type2: 'Flying', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 111, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It resembles a certain Pokémon introduced in a paranormal magazine, described as the offspring of a Hydreigon that fell in love with a robot.`,
@@ -2010,7 +2010,7 @@ export const paldeaBuilder = {
   }),
   'potw-994': ensurePkmnBuilder({
     species: 'Iron Moth', type1: 'Fire', type2: 'Poison', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 36, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon resembles an unknown object described in a paranormal magazine as a UFO sent to observe humanity.`,
@@ -2030,7 +2030,7 @@ export const paldeaBuilder = {
   }),
   'potw-995': ensurePkmnBuilder({
     species: 'Iron Thorns', type1: 'Rock', type2: 'Electric', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 303, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It has some similarities to a Pokémon introduced in a dubious magazine as a Tyranitar from one billion years into the future.`,
@@ -2381,7 +2381,7 @@ export const paldeaBuilder = {
   }),
   'potw-1011': ensurePkmnBuilder({
     species: 'Dipplin', type1: 'Grass', type2: 'Dragon',
-    shiny: 'SYNCABLE', weight: 4.4, eggCycles: 20, eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'],
+    shiny: 'WILD', weight: 4.4, eggCycles: 20, eggBase: 'potw-840', eggGroup: ['Grass', 'Dragon'],
     tiers: ['Treasure Cup'], evolveTo: ['potw-1019'],
     pokedex: `Dipplin is two creatures in one Pokémon. Its evolution was triggered by a special apple grown only in one place.`,
     hp: 80, attack: 80, defense: 110, spAttack: 95, spDefense: 80, speed: 40,
