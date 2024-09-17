@@ -594,6 +594,17 @@ export const Events = {
       return date.month() === 8 && date.date() <= 7 && date.day() === 6
     }
   }),
+  'DOLPHIN_DAY': assert<Event>({
+    title: 'World Dolphin Day',
+    description: 'Dolphins are friendly to you if they like you, much like people.',
+    frequentSpecies: [P.Finizen],
+    encounterHoldItems: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 8 && date.date() === 12
+    }
+  }),
   'SOFTWARE_FREEDOM_DAY': assert<Event>({
     title: 'Software Freedom Day',
     description: 'What does it mean for software to be free? Free as in beer, or as in speech? Let us celebrate the free software underpinning global infrastructure.',

@@ -543,6 +543,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Rellor, {gate: CATCH_CHARM_SWSH, item: ['terabug'], terrain: 'Desert', weather: 'Sunny', time: 'Day'}, p))
   list.push(...addIf(P.Tinkatink, {gate: CATCH_CHARM_SWSH, item: ['terafairy'], terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Finizen, {gate: CATCH_CHARM_SWSH, item: ['terawater'], terrain: 'Oceanic'}, p))
+  list.push(...addIf(P.Finizen, {gate: CATCH_CHARM_SWSH, event: 'DOLPHIN_DAY'}, p))
   list.push(...addIf(P.Flamigo, {gate: CATCH_CHARM_SWSH, item: ['terafighting'], terrain: 'Bay', weather: 'Windy'}, p))
   list.push(...addIf(P.Charcadet, {gate: CATCH_CHARM_SWSH, item: ['terafire'], terrain: 'Rainforest', weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Tadbulb, {gate: CATCH_CHARM_SWSH, item: ['teraelectric'], terrain: 'Bay', weather: 'Thunderstorm'}, p))
