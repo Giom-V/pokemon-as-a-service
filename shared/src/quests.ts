@@ -1579,15 +1579,17 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
   hint: ['You will receive this charm when you have registered every Pokémon in your Pokédex.']
 }]
 
+const SEPTEMBER = 8
+
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 7 && // August (7)
-    legendaryDate.getUTCDate() <= 16 // August 16th
+  return legendaryDate.getUTCMonth() === SEPTEMBER
+    legendaryDate.getUTCDate() <= 20 // September 20th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'terapagos1',
   badge: 'potw-1024',
   boss: Potw(P.Terapagos, {shiny: true, var: 1}),
