@@ -87,7 +87,7 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
 /**
  * Occur 3x in the items pool to increase odds of one of these being selected.
  */
-const commonWeeds: ItemId[] = [
+export const commonWeeds: ItemId[] = [
   // Interesting items
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
@@ -104,9 +104,9 @@ const commonWeeds: ItemId[] = [
 /**
  * Occur 1x in the items pool.
  */
-const rareWeeds: ItemId[] = [
+export const rareWeeds: ItemId[] = [
   ...FOSSILS,
-  /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
+  'tartapple', 'sweetapple', 'galaricatwig',
 ]
 
 /**
