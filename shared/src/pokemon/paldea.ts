@@ -1360,7 +1360,7 @@ export const paldeaBuilder = {
   }),
   'potw-964': ensurePkmnBuilder({
     species: 'Palafin', type1: 'Water', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
     weight: 97.4, syncableForms: ['zero', 'hero'], needForm: 'zero',
     eggBase: 'potw-963', eggGroup: ['Field', 'Water 2'], eggCycles: 20,
     pokedex: `This Pokémon changes its appearance if it hears its allies calling for help. Palafin will never show anybody its moment of transformation.`,
@@ -1382,7 +1382,7 @@ export const paldeaBuilder = {
   }),
   'potw-964-hero': ensurePkmnBuilder({
     species: 'Palafin', type1: 'Water', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
     weight: 97.4, syncableForms: ['zero', 'hero'], needForm: 'zero',
     eggBase: 'potw-963', eggGroup: ['Field', 'Water 2'], eggCycles: 20,
     pokedex: `This Pokémon’s ancient genes have awakened. It is now so extraordinarily strong that it can easily lift a cruise ship with one fin.`,
@@ -2419,7 +2419,7 @@ export const paldeaBuilder = {
   }),
   'potw-1013': ensurePkmnBuilder({
     species: 'Sinistcha', type1: 'Grass', type2: 'Ghost',
-    shiny: 'WILD', weight: 2.2, eggCycles: 20, eggBase: 'potw-1012', eggGroup: ['Mineral', 'Amorphous'],
+    shiny: 'WILD', weight: 2.2, release:'greatball', eggCycles: 20, eggBase: 'potw-1012', eggGroup: ['Mineral', 'Amorphous'],
     tiers: ['Treasure Cup'/*, 'Prime Cup' */],
     syncableForms: [...Array(30).fill('unremarkable'), 'masterpiece'], needForm: true, evolveTo: ['potw-1013'],
     pokedex: `It pretends to be tea, trying to fool people into drinking it so it can drain their life-force. Its ruse is generally unsuccessful.`,

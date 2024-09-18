@@ -12,7 +12,7 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Tepig,
+  P.Grookey,
 ]
 
 /**
@@ -22,14 +22,8 @@ export const babyProduced: BadgeId[] = [
 Tepig¹, Tepig², Tepig³, Tepig⁴  (Send: Tepig³, Pignite⁴, Pignite¹, Tepig², Tepig¹, Pignite³, Pignite², Tepig⁴) (1)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Tepig, {var: 1}),
-  Potw(P.Tepig, {var: 2}),
-  Potw(P.Tepig, {var: 3}),
-  Potw(P.Tepig, {var: 4}),
-  Potw(P.Pignite, {var: 1}),
-  Potw(P.Pignite, {var: 2}),
-  Potw(P.Pignite, {var: 3}),
-  Potw(P.Pignite, {var: 4}),
+  Potw(P.Rillaboom, {var: 3}),
+  Potw(P.Rillaboom, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -514,4 +508,12 @@ export const history: BadgeId[] = [
   Potw(P.Crustle, {var: 2}),
   Potw(P.Crustle, {var: 3}),
   Potw(P.Crustle, {var: 4}),
+  Potw(P.Tepig, {var: 1}),
+  Potw(P.Tepig, {var: 2}),
+  Potw(P.Tepig, {var: 3}),
+  Potw(P.Tepig, {var: 4}),
+  Potw(P.Pignite, {var: 1}),
+  Potw(P.Pignite, {var: 2}),
+  Potw(P.Pignite, {var: 3}),
+  Potw(P.Pignite, {var: 4}),
 ]
