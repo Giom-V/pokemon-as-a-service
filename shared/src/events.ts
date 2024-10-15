@@ -666,6 +666,17 @@ export const Events = {
       return date.month() === 8 && date.date() === 25
     }
   }),
+  'EGGDAY': assert<Event>({
+    title: 'World Egg Day',
+    description: 'Let us consider the versatility of the mighty yet fragile egg.',
+    frequentSpecies: [P.Happiny],
+    encounterHoldItems: ['boiledegg', 'sviegg'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 9 && date.date() === 11
+    }
+  }),
   'MOLE_DAY': assert<Event>({
     title: 'Mole Day',
     description: "From dawn til dusk, chemists celebrate Avogadro's number.",
@@ -750,7 +761,8 @@ export const Events = {
       // December 5th
       return date.month() === 11 && date.date() === 5
     }
-  }),  'WINTER': assert<Event>({
+  }),
+  'WINTER': assert<Event>({
     title: 'Winter Solstice',
     description: 'We have reached peak Winter.',
     frequentSpecies: [P.Snover],
