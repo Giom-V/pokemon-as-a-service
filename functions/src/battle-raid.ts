@@ -44,6 +44,7 @@ import isDemo from '../../shared/src/platform/isDemo'
 import { myPokemon } from '../../shared/src/badge-inflate'
 import { assignMarks } from '../../shared/src/ribbon-marks'
 import { MoveId } from '../../shared/src/gen/type-move-meta'
+import {F} from '../../shared/src/server-types'
 
 const _db = admin.firestore()
 const db = salamander(_db)
@@ -485,8 +486,11 @@ async function closeRaid(raidId) {
   await allSettled([transaction])
 }
 
-export const raid_select = functions.https.onCall(async (data, context) => {
+export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req, context): Promise<F.RaidSelect.Res> => {
   const userId = context.auth!.uid
+  if (!('species' in data)) {
+    throw new functions.https.HttpsError('failed-precondition', 'Please sent a PlayerSelect right now')
+  }
   const {item, raidId} = data
   const dataSpecies: BadgeId | PokemonId | 'null' | 'first' = data.species
 

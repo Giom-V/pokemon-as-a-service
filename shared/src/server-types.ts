@@ -332,6 +332,8 @@ export namespace Users {
     lastWonderTrade?: number
     /** Total number of wonder trades made by player. */
     wonderTradeCount?: number
+    auctionsSold?: number
+    auctionsBought?: number
   }
 }
 
@@ -398,7 +400,82 @@ export interface WonderTradeEntry {
   state: WonderTradeStatus
 }
 
+export enum AuctionState {
+  CREATED = 0,
+  COMPLETED = 1,
+  REMOVED = 2,
+}
+
+// /auctions/<id>
+export interface AuctionListing {
+  userId: string
+  timestamp: number
+  timestampEnd: number
+  state: AuctionState // (0: CREATED, 1: COMPLETED)
+  item: ItemId
+  startingBid: number
+  finalBid?: number
+  userBuyerId?: string
+  count: number
+}
+
+// /auctions/_public
+export interface PublicAuction {
+  [id: string]: {
+    timestampEnd: number
+    currentBid: number
+    item: ItemId
+    count: number
+  }
+}
+
+interface Chamber {
+  species: PokemonId[]
+  center: PokemonId
+  timestampReady: number
+}
+
+// /purification/<user-id>
+interface PurificationChamber {
+  chambers: Chamber[]
+}
+
 export namespace F {
+  // Call auction_bid
+  namespace AuctionBid {
+    interface Req {
+      auctionId: string
+      newBid: number
+    }
+
+    interface Res {
+      auctionId: string
+      currentBid: number
+    }
+  }
+
+  export namespace AuctionCreate {
+    export interface Req {
+      item: ItemId
+      startingBid: number
+      count: number
+    }
+  
+    export interface Res {
+      auctionId: string
+    }
+  }
+
+  namespace AuctionRemove {
+    interface Req {
+      auctionId: string
+    }
+  
+    interface Res {
+      ok: 'ok'
+    }
+  }  
+
   export namespace Bank {
     export type BankOperation = [BadgeId | PokemonId, number]
   }
@@ -708,6 +785,36 @@ export namespace F {
     export type Res = Notification[]
   }
 
+  // function purification_update
+  namespace PurificationUpdate {
+    type Req = {
+      species: PokemonId
+      index: number
+      setOrRemove: boolean
+      confirmWithdrawl?: boolean
+    } | {
+      center: PokemonId
+      setOrRemove: boolean
+    }
+
+    interface Res {
+      chamber: Chamber
+      chamberIndex: number
+      warning?: string
+    }
+  }
+
+
+  // function purification_purchase
+  namespace PurificationPurchase {
+    interface Req {}
+
+    interface Res {
+      pokeballs: number
+      totalChambers: number
+    }
+  }
+
   export namespace QuestDonate {
     export interface Req {
       donations: number
@@ -748,6 +855,31 @@ export namespace F {
         string: string
       }
     }
+  }
+
+  export namespace RaidSelect {
+    export interface PlayerSelect {
+      raidId: string
+      species: 'null' | 'first' | PokemonId
+      item?: ItemId
+      ready: boolean
+    }
+
+    export interface RecommendSelect {
+      slotIndex: number
+      raidId: string
+      recommendedSpecies: BadgeId[] // Array cannot be more than ten entries
+      recommendedItem?: ItemId
+      ready: true
+    }
+
+    export interface StringSelect {
+      raidPlayers: string[]
+    }
+
+    export type Req = PlayerSelect | RecommendSelect | StringSelect
+
+    export type Res = string
   }
 
   export namespace ResearchClaim {
