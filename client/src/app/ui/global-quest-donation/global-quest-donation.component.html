@@ -5,7 +5,7 @@
 
 <dialog #dialog>
   <h1 class="centered">Global Quest Donations</h1>
-  <button mat-button *ngIf="!donationList" (click)="getCurrentDonations()">
+  <button mat-button *ngIf="!donationList" (click)="getCurrentDonations()" [disabled]="exec.showCurrentDonations">
     Show current donations
   </button>
 
@@ -19,10 +19,10 @@
 
   <br><br>
 
-  <button mat-button (click)="donate()">
+  <button mat-button (click)="donate()" [disabled]="exec.donate">
     Make Open Donation
   </button>
-  <button mat-button (click)="donateAnon()">
+  <button mat-button (click)="donateAnon()" [disabled]="exec.donate">
     Make Anonymous Donation
   </button>
   <button mat-button secondary (click)="close()">Close</button>

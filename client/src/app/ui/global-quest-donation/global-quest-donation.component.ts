@@ -16,6 +16,10 @@ export class GlobalQuestDonationComponent implements OnInit {
   donationList?: string[]
   currentDonations: string = ''
   _rawDonationList?: string[]
+  exec = {
+    showCurrentDonations: false,
+    donate: false,
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -36,51 +40,66 @@ export class GlobalQuestDonationComponent implements OnInit {
     }
   }
 
-  async getCurrentDonations() {
-    try {
-      const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
-        donations: 0,
-        anonymous: true,
-      })
-      this.donations = 1
-      this._rawDonationList = res.data.list
-      this.generateDonationList()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    }
+  getCurrentDonations() {
+    this.exec.showCurrentDonations = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
+          donations: 0,
+          anonymous: true,
+        })
+        this.donations = 1
+        this._rawDonationList = res.data.list
+        this.generateDonationList()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.showCurrentDonations = false
+      }
+    })
   }
 
   async donate() {
-    try {
-      const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
-        donations: this.donations,
-      })
-      this.donations = 1
-      this._rawDonationList = res.data.list
-      this.generateDonationList()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    }
+    this.exec.donate = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
+          donations: this.donations,
+        })
+        this.donations = 1
+        this._rawDonationList = res.data.list
+        this.generateDonationList()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.donate = false
+      }
+    })
   }
 
   async donateAnon() {
-    try {
-      const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
-        donations: this.donations,
-        anonymous: true,
-      })
-      this.donations = 1
-      this._rawDonationList = res.data.list
-      this.generateDonationList()
-    } catch (e: any) {
-      this.snackbar.open(e.message, '', {
-        duration: 5000,
-      })
-    }
+    this.exec.donate = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec<F.QuestDonate.Req, F.QuestDonate.Res>('quest_donate', {
+          donations: this.donations,
+          anonymous: true,
+        })
+        this.donations = 1
+        this._rawDonationList = res.data.list
+        this.generateDonationList()
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.donate = false
+      }
+    })
   }
 
   open() {
@@ -97,10 +116,11 @@ export class GlobalQuestDonationComponent implements OnInit {
     let i = 0
     this._rawDonationList!.forEach(donation => {
       const [ldap, value] = donation.split(' - ')
+      console.log(ldap, value, parseInt(value))
       if (parseInt(value) > 0) {
         if (ldap === 'Anonymous') {
           // Don't group all these together
-          map[`Anonymous ${i}`] = Number(value)
+          map[`Anonymous ${i++}`] = Number(value)
         } else {
           if (map[ldap]) {
             map[ldap] += Number(value)

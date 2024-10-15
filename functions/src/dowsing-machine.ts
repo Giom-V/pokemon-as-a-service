@@ -671,12 +671,13 @@ export const quest_donate = functions.https.onCall(async (data: F.QuestDonate.Re
       throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
     }
     const total = quest.count
-    if (current > total) {
+    if (current >= total) {
       throw new functions.https.HttpsError('invalid-argument', 'The goal has already been met!')
     }
-    if (donations > 0) {
+    const toDonate = Math.min(total - current, donations)
+
+    if (toDonate > 0) {
       // Only update DB if there is something to update
-      const toDonate = Math.min(total - current, donations)
       items.pokeball! -= toDonate
       if (isNaN(items.pokeball!)) {
         throw new functions.https.HttpsError('aborted', 'NaN, ending function call early')
