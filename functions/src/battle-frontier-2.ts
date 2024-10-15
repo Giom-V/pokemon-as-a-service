@@ -205,7 +205,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         }
       }
       // Update transaction
-      await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
+      // await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
     }
     return userData
   })
@@ -324,21 +324,6 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   const battleRef = await db.collection('battleStadium').add(battleEntry)
   console.warn('+ add battleEntry')
 
-  if (match.playerHeldItemsConsumed.length) {
-    // Remove these items from the player's bag
-    await db.runTransaction(async (transaction) => {
-      const user = await transaction.get(userRef)
-      // const user = await transaction.get<Users.Doc>(userRef._raw)
-      const {items} = user.data()!
-      match.playerHeldItemsConsumed.forEach(item => {
-        if (item === undefined) return;
-        items[item]--
-      })
-      await transaction.update(user.ref, { items })
-    })
-  }
-  console.warn('+ consume items')
-
   const prize: ItemId | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
       if (BATTLE_TIERS[tier].keyItemPrizes) {
@@ -372,9 +357,35 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   console.warn('+ finish prize calc')
 
   await db.runTransaction(async (transaction) => {
-    // const userTransRef = await transaction.get<Users.Doc>(userRef._raw)
     const userTransRef = await transaction.get(userRef)
     const user = userTransRef.data() as Users.Doc
+
+    // Check the last time for the player
+    const {lastBattleStadiumDate} = user
+    const cooldown = 60 * 60 * 1000 // 1 Hour
+    if (!practice) {
+      if (lastBattleStadiumDate) {
+        const timeDiff = Date.now() - lastBattleStadiumDate
+        const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
+        if (timeDiff < cooldown) {
+          throw new functions.https.HttpsError('failed-precondition', 
+            `You've been playing too much. Try again later: ${minutes} minutes difference.`)
+        }
+        await transaction.update(userTransRef.ref, {lastBattleStadiumDate: Date.now()})
+      }
+    }
+
+    if (match.playerHeldItemsConsumed.length) {
+      // Remove these items from the player's bag
+      const {items} = user
+      match.playerHeldItemsConsumed.forEach(item => {
+        if (item === undefined) return;
+        items[item]--
+      })
+      await transaction.update(userTransRef.ref, { items })
+    }
+    console.warn('+ consume items')
+  
 
     await handleInBattleEvolution(transaction, user, userTransRef, match)
 
