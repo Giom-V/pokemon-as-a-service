@@ -111,9 +111,25 @@
   <button mat-button (click)="tutorialClose()">Close</button>
 </dialog>
 
-<dialog #itemdex>
-  <sprite-item [item]="selectedItem?.item"></sprite-item>
-  <h1>{{ selectedItem?.db.label }}</h1>
+<dialog #itemdex class="itemdex">
+  <table>
+    <tr>
+      <td>
+        <sprite-item [item]="selectedItem?.item"></sprite-item>
+      </td>
+      <td>
+        <h1>{{ selectedItem?.db.label }}</h1>
+      </td>
+      <td>
+        <div *ngIf="selectedItem?.db.buy">
+          Purchase: {{selectedItem?.db.buy}}
+        </div>
+        <div *ngIf="selectedItem?.db.sell">
+          Sell: {{selectedItem?.db.sell}}
+        </div>
+      </td>
+    </tr>
+  </table>
   <p>
     {{ selectedItem?.db.description }}
   </p>

@@ -45,3 +45,22 @@ td.icon {
 td.count {
   text-align: right;
 }
+
+dialog.itemdex table {
+  width: 100%;
+}
+
+dialog.itemdex sprite-item {
+  margin-right: 8px;
+}
+
+dialog.itemdex td > div {
+  text-align: end;
+}
+
+dialog.itemdex sprite-item ::ng-deep img {
+  width: 48px;
+  height: 48px;
+  object-fit: unset;
+  image-rendering: pixelated;
+}

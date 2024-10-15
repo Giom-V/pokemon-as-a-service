@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { LinksService } from 'src/app/links.service';
 import { FirebaseService, FirebaseListener } from 'src/app/service/firebase.service';
-import { ITEMS, ItemId, categoryKeys, categoryAttributes, Category } from '../../../../../shared/src/items-list';
+import { ITEMS, Item, ItemId, categoryKeys, categoryAttributes, Category } from '../../../../../shared/src/items-list';
 import { ItemEntries } from '../../../../../shared/src/item-entries';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { Availability, DirectMap, ItemAvailability, UserSpin } from '../../../../../shared/src/items-availablity';
@@ -22,7 +22,7 @@ const milcerySweets: ItemId[] = [
   'sweetlove', 'sweetclover', 'sweetflower',
 ]
 
-interface Item {
+interface ItemEntry {
   key: string
   label: string
   count: number
@@ -49,7 +49,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
   loaded: boolean = false
-  bag: Partial<Record<Category, Item[]>> = {}
+  bag: Partial<Record<Category, ItemEntry[]>> = {}
   itemUse?: F.UseItem.Res
   action: string
   selectedItem?: SelectedItem

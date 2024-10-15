@@ -7,6 +7,7 @@ import * as Pkmn from './pokemon'
 import * as P from './gen/type-pokemon'
 import randomItem from "./random-item"
 import { BerryPlot } from "./server-types"
+import { FOSSILS } from './prizes'
 
 type FertilizerGrowth = Record<FertilizerId, (count: number) => number>
 
@@ -268,3 +269,28 @@ export function getFertilizerPokemon(fertilizer?: FertilizerId) {
   badge.personality.variant = randomVariant(entry)
   return badge
 }
+
+/**
+ * Occur 3x in the items pool to increase odds of one of these being selected.
+ */
+export const commonWeeds: ItemId[] = [
+  // Interesting items
+  'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
+  'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
+  'powerherb', 'whiteherb', 'mentalherb', 'luminousmoss', 'bigroot',
+  // Terrain seeds
+  'electricseed', 'grassyseed', 'psychicseed', 'mistyseed',
+  // Crafting materials
+  'casterfern', 'direshroom', 'sootfootroot', 'heartygrains', 'swordcap',
+  'plumpbeans', 'springymushroom', 'sandradish', 'kingsleaf',
+  // Frustration plants
+  'energyroot', 'revivalherb',
+]
+
+/**
+ * Occur 1x in the items pool.
+ */
+export const rareWeeds: ItemId[] = [
+  ...FOSSILS,
+  'tartapple', 'sweetapple', 'galaricatwig',
+]

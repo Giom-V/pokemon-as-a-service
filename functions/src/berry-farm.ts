@@ -5,12 +5,11 @@ import {Berry, ITEMS, ItemId, BerryId, FertilizerId } from '../../shared/src/ite
 import { addPokemon, awardItem, hasItem } from './users.utils'
 import { Badge } from '../../shared/src/badge3'
 import { randomItem } from './utils'
-import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
+import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon, commonWeeds, rareWeeds} from '../../shared/src/farming'
 import { salamander } from '@fleker/salamander'
 import { shinyRate } from './platform/game-config'
 import { F, BerryPlot } from '../../shared/src/server-types'
 import { accomodateResearch } from './research-quests'
-import { FOSSILS } from '../../shared/src/prizes'
 import { assignMarks } from '../../shared/src/ribbon-marks'
 import { getForecast } from './location'
 
@@ -83,31 +82,6 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
   }
   return bCenter.item 
 }
-
-/**
- * Occur 3x in the items pool to increase odds of one of these being selected.
- */
-export const commonWeeds: ItemId[] = [
-  // Interesting items
-  'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
-  'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
-  'powerherb', 'whiteherb', 'mentalherb', 'luminousmoss', 'bigroot',
-  // Terrain seeds
-  'electricseed', 'grassyseed', 'psychicseed', 'mistyseed',
-  // Crafting materials
-  'casterfern', 'direshroom', 'sootfootroot', 'heartygrains', 'swordcap',
-  'plumpbeans', 'springymushroom', 'sandradish', 'kingsleaf',
-  // Frustration plants
-  'energyroot', 'revivalherb',
-]
-
-/**
- * Occur 1x in the items pool.
- */
-export const rareWeeds: ItemId[] = [
-  ...FOSSILS,
-  'tartapple', 'sweetapple', 'galaricatwig',
-]
 
 /**
  * The canonical pool of what you may get from picking berries.

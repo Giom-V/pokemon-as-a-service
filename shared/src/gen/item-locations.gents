@@ -14,10 +14,11 @@ const {allTypePrizes, potentialPrizes} = require('../../../functions/lib/shared/
 const {bossPrizes} = require('../../../functions/lib/shared/src/raid-bosses')
 const {LEGENDARY_ITEM_QUESTS, KEY_ITEM_QUESTS} = require('../../../functions/lib/shared/src/quests')
 const {lotteryPrizesMap} = require('../../../functions/lib/functions/src/lottery-prizes')
-// const {commonWeeds, rareWeeds} = require('../../../functions/lib/functions/src/berry-farm')
 const {ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, HOLD_ITEMS_50} = require('../../../functions/lib/functions/src/encounter')
 const { get } = require('../../../functions/lib/shared/src/pokemon')
 const { Voyages } = require('../../../functions/lib/shared/src/voyages')
+const { ACTIVE_RESEARCH } = require('../../../functions/lib/shared/src/research')
+const { commonWeeds, rareWeeds } = require('../../../functions/lib/shared/src/farming')
 
 const itemsMap = {}
 
@@ -135,19 +136,22 @@ for (const [label, list] of Object.entries(holdItems)) {
   }
 }
 
-// const weeds = {
-//   rarely: rareWeeds,
-//   sometimes: commonWeeds
-// }
+const weeds = {
+  rarely: rareWeeds,
+  sometimes: commonWeeds
+}
 
-// // Items you may get as weeds
-// for (const [label, list] of Object.entries(weeds)) {
-//   for (const item of list) {
-//     addItem(item, `Found ${label} in the ground when harvesting plants`)
-  // }
-// }
+// Items you may get as weeds
+for (const [label, list] of Object.entries(weeds)) {
+  for (const item of list) {
+    addItem(item, `Found ${label} in the ground when harvesting plants`)
+  }
+}
 
-// TODO Add Research
+for (const research of Object.values(ACTIVE_RESEARCH)) {
+  const item = research.prize[0]
+  addItem(item, 'Reward for research task')
+}
 
 // Found as a reward for quests
 for (const quest of KEY_ITEM_QUESTS) {
