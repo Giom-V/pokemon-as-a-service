@@ -36,7 +36,7 @@ const Burn = assert<Status>({
     const log = new Log()
     log.add(`${target.species} was damaged by the burn`)
     if (getCondition(target, 'Raid')) {
-      log.push(logDamage(target, target.totalHp / 32, true))
+      log.push(logDamage(target, target.totalHp / 64, true))
     } else {
       log.push(logDamage(target, target.totalHp / 16, true))
     }
@@ -94,7 +94,7 @@ const Bound = assert<Status>({
     }
     log.add(`${target.species} took some damage from the trap`)
     if (getCondition(target, 'Raid')) {
-      log.push(logDamage(target, target.totalHp / 48, true))
+      log.push(logDamage(target, target.totalHp / 64, true))
     } else {
       log.push(logDamage(target, target.totalHp / 16, true))
     }
@@ -161,7 +161,7 @@ const FireTrap = assert<Status>({
     const log = new Log()
     log.add(`${target.species} was damaged by the magma`)
     if (getCondition(target, 'Raid')) {
-      log.push(logDamage(target, target.totalHp / 32, true))
+      log.push(logDamage(target, target.totalHp / 64, true))
     } else {
       log.push(logDamage(target, target.totalHp / 16, true))
     }
@@ -630,7 +630,7 @@ const ProtectSpiky = assert<Status>({
       move.failed = true // Move fails
       log.add(`${target.species} protected itself!`)
       if (move.contact) {
-        const ratio = getCondition(caster, 'Raid') ? 32 : 8
+        const ratio = getCondition(caster, 'Raid') ? 64 : 8
         log.push(logDamage(caster, caster.totalHp / ratio, true))
       }
     }
@@ -833,7 +833,7 @@ const Powdered = assert<Status>({
   onTargetMove: ({caster, move}) => {
     if (move.type !== 'Fire') return new Log()
     const ratio = (() => {
-      if (getCondition(caster, 'Raid')) return 32
+      if (getCondition(caster, 'Raid')) return 64
       return 4
     })()
     const log = new Log()
@@ -868,7 +868,7 @@ const PoisonBad = assert<Status>({
     log.add(`${target.species} took more damage from the severe poison`)
     if (getCondition(target, 'Raid')) {
       // Cannot do more than 300 points of damage in this way.
-      const damage = Math.min(target.totalHp / 48 * status.turnsActive, 300)
+      const damage = Math.min(target.totalHp / 64 * status.turnsActive, 300)
       log.push(logDamage(target, damage, true))
     } else {
       log.push(logDamage(target, target.totalHp / 16 * status.turnsActive, true))
@@ -1588,7 +1588,7 @@ export const StatusMap = {
       const log = new Log()
       log.add(`${target.species} took some damage from poison`)
       if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 32, true))
+        log.push(logDamage(target, target.totalHp / 64, true))
       } else {
         log.push(logDamage(target, target.totalHp / 16, true))
       }

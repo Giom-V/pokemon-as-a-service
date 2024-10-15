@@ -6236,7 +6236,8 @@ export const Movepool: Movepool = {
     power: 1.2, accuracy: 0.75, criticalHit: 1,
     flavor: 'Hot lava traps the target.',
     aoe: 'Single Opponent',
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, ConditionMap['Fire Trap'])
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, ConditionMap['Fire Trap'],
+      `${inp.target.species} has been caught in a storm of hot lava.`)
   },
   'Magnet Bomb': {
     name: 'Magnet Bomb', type: 'Steel',
