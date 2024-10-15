@@ -110,7 +110,7 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
       // console.info(`Ref ${ref.id} (${ldap}) updated`)
       recycles++
     }
-  })
+  }, 900)
   
   console.log(`OK, recycled for ${recycles} users`)
   await db.collection('admin').doc('cron').update({
@@ -254,9 +254,8 @@ type IterativeCallback = (user: Users.Doc, ref: SalamanderRef) => void
  * @param callback Logic to run on a subset of users
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export async function forEveryUser(callback: IterativeCallback | any[], altCallback?: IterativeCallback) {
+export async function forEveryUser(callback: IterativeCallback | any[], altCallback?: IterativeCallback, LIMIT = 450) {
   const rdb = db._raw
-  const LIMIT = 450
   let lastDoc: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>
   // eslint-disable-next-line no-constant-condition
   while (true) {

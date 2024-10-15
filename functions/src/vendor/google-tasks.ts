@@ -123,12 +123,16 @@ async function syncBadgesToSheet(auth) {
         .map(([key]) => key) as PokemonId[]
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
-      db.collection('backups')
-        .doc(new Date().toDateString())
-        .collection('users')
-        .doc(doc.id)
-        .set<Users.Doc>(doc.data() as Users.Doc)
-      // Check settings
+      try {
+        db.collection('backups')
+          .doc(new Date().toDateString())
+          .collection('users')
+          .doc(doc.id)
+          .set<Users.Doc>(doc.data() as Users.Doc)
+      } catch (e) {
+        console.error(`Cannot backup user ${doc.id}`, e)
+      }
+        // Check settings
       // if (settings && settings.disableSyncTeams) {
       //   // User said explicitly to turn off this feature
       //   return
