@@ -336,6 +336,7 @@ const FIELD_BAY: Field = {
   wonderRoom: 0,
   magicRoom: 0,
   ions: false,
+  size: 1,
   sides: {
     Opposing: {
       lightscreen: 0,
@@ -1546,6 +1547,7 @@ test('Custom targeting - Follow Me, Spotlight, etc.', t => {
     wonderRoom: 0,
     magicRoom: 0,
     ions: false,
+    size: 2,
     sides: {
       Opposing: {
         lightscreen: 0,
@@ -1636,6 +1638,7 @@ test('Hidden Power works', t => {
     wonderRoom: 0,
     magicRoom: 0,
     ions: false,
+    size: 1,
     sides: {
       Opposing: {
         lightscreen: 0,
@@ -1712,6 +1715,7 @@ test('Amulet Coin is not eaten', t => {
     wonderRoom: 0,
     magicRoom: 0,
     ions: false,
+    size: 1,
     sides: {
       Opposing: {
         lightscreen: 0,
