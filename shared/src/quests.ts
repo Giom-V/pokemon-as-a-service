@@ -1583,19 +1583,19 @@ const SEPTEMBER = 8
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === SEPTEMBER
+  return legendaryDate.getUTCMonth() === SEPTEMBER &&
     legendaryDate.getUTCDate() <= 20 // September 20th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'terapagos1',
-  badge: 'potw-1024',
-  boss: Potw(P.Terapagos, {shiny: true, var: 1}),
-  title: 'Mightiest Terapagos',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'arceus2',
+  badge: 'potw-493-shiny',
+  boss: Potw(P.Arceus, {shiny: true, var: 2}),
+  title: 'Mightiest Arceus',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Terapagos.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Arceus.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
