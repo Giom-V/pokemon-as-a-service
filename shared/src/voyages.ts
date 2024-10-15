@@ -34,6 +34,7 @@ export enum Leg {
   TAUPEHOLLOW = 24,
   SNOWDROP = 25,
   LAPIS = 26,
+  GOLDPOWER = 27,
   /** For Area Zero */
   CAVERN = 31,
   CLIFFS = 32,
@@ -75,6 +76,7 @@ export const LegLabels: Record<Leg, string> = {
   [Leg.TAUPEHOLLOW]: 'Visit Taupe Hollow',
   [Leg.SNOWDROP]: 'Visit Snowdrop Tundra',
   [Leg.LAPIS]: 'Visit Lapis Lakeside',
+  [Leg.GOLDPOWER]: 'Visit Old Gold Power Plant',
   [Leg.CAVERN]: 'Check Deep Cavern',
   [Leg.CLIFFS]: 'Check Tall Cliffs',
   [Leg.FIELDS]: 'Check Grassy Fields',
@@ -342,7 +344,7 @@ const sleepCruiseMap: Map = {
     new MapPoint(Leg.SNOWDROP, [
       new MapPoint(Leg.GREENGRASSBERRY, []),
       new MapPoint(Leg.LAPIS, []),
-      // We can put a sixth one here
+      new MapPoint(Leg.GOLDPOWER, []),
     ]),
   ],
 }
@@ -1728,10 +1730,14 @@ export const Voyages = {
       [Leg.LAPIS]: [
         P.Mankey, P.Dratini, P.Chikorita, P.Ralts, P.Dedenne,
         P.Stufful,
+      ],
+      [Leg.GOLDPOWER]: [
+        P.Grubbin, P.Sprigatito, P.Fuecoco, P.Quaxly, P.Drifloon,
+        P.Shinx, P.Aron,
       ]
     },
     bosses: [
-      [P.Snorlax, P.Dedenne, P.Cramorant],
+      [P.Snorlax, P.Comfey, P.Dedenne, P.Cramorant],
       [P.Raikou, P.Entei, P.Suicune],
     ],
     unlocked: {

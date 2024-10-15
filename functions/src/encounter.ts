@@ -4790,6 +4790,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_RSE]: [
           P.Spheal,
         ],
+        [CATCH_CHARM_DPPT]: [
+          P.Snover,
+        ]
       },
       greatball: {
         [CATCH_CHARM_RSE]: [
@@ -4800,6 +4803,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_RSE]: [
           P.Walrein,
         ],
+        [CATCH_CHARM_DPPT]: [
+          P.Abomasnow,
+        ]
       }
     },
     // Normal/Fairy
@@ -4819,6 +4825,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_RSE]: [
           P.Vigoroth,
         ],
+        [CATCH_CHARM_SM]: [
+          P.Comfey,
+        ]
       },
       ultraball: {
         [CATCH_CHARM_RBY]: [
@@ -4838,6 +4847,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Totodile, P.Wooper,
         ],
+        [CATCH_CHARM_SV]: [
+          P.Quaxly,
+        ],
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
@@ -4845,6 +4857,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
         [CATCH_CHARM_GSC]: [
           P.Croconaw, P.Quagsire,
+        ],
+        [CATCH_CHARM_SV]: [
+          P.Quaxwell,
         ],
       },
       ultraball: {
@@ -4865,12 +4880,23 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_DPPT]: [
           P.Riolu,
         ],
+        [CATCH_CHARM_SM]: [
+          P.Stufful,
+        ]
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
           P.Primeape,
         ]
       },
+      ultraball: {
+        [CATCH_CHARM_SV]: [
+          P.Quaquaval,
+        ],
+        [CATCH_CHARM_SM]: [
+          P.Bewear,
+        ]
+      }
     },
     // Ghost
     sleepsbeanham: {
@@ -4881,6 +4907,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_RSE]: [
           P.Shuppet,
         ],
+        [CATCH_CHARM_DPPT]: [
+          P.Drifloon,
+        ]
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
@@ -4890,6 +4919,11 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
           P.Banette,
         ],
       },
+      ultraball: {
+        [CATCH_CHARM_DPPT]: [
+          P.Drifblim,
+        ]
+      }
     },
     // Grass
     sleepstomato: {
@@ -4900,6 +4934,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Chikorita,
         ],
+        [CATCH_CHARM_SV]: [
+          P.Sprigatito,
+        ]
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
@@ -4908,6 +4945,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Bayleef,
         ],
+        [CATCH_CHARM_SV]: [
+          P.Floragato
+        ]
       },
       ultraball: {
         [CATCH_CHARM_RBY]: [
@@ -4916,6 +4956,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Meganium,
         ],
+        [CATCH_CHARM_SV]: [
+          P.Meowscarada,
+        ]
       }
     },
     // Electric
@@ -4927,6 +4970,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Mareep,
         ],
+        [CATCH_CHARM_DPPT]: [
+          P.Shinx,
+        ]
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
@@ -4935,11 +4981,20 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Flaaffy,
         ],
+        [CATCH_CHARM_DPPT]: [
+          P.Luxio
+        ],
+        [CATCH_CHARM_XY]: [
+          P.Dedenne,
+        ]
       },
       ultraball: {
         [CATCH_CHARM_GSC]: [
           P.Ampharos,
-        ]
+        ],
+        [CATCH_CHARM_DPPT]: [
+          P.Luxray,
+        ],
       }
     },
     // Bug
@@ -4947,11 +5002,17 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
       pokeball: {
         [CATCH_CHARM_RBY]: [
           P.Caterpie,
+        ],
+        [CATCH_CHARM_SM]: [
+          P.Grubbin,
         ]
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
           P.Metapod,
+        ],
+        [CATCH_CHARM_SM]: [
+          P.Charjabug,
         ]
       },
       ultraball: {
@@ -4961,17 +5022,23 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Heracross,
         ],
+        [CATCH_CHARM_SM]: [
+          P.Vikavolt,
+        ]
       }
     },
     // Fire
     sleepsginger: {
       pokeball: {
         [CATCH_CHARM_RBY]: [
-          P.Charmander,
+          P.Charmander, P.Vulpix,
         ],
         [CATCH_CHARM_GSC]: [
           P.Cyndaquil,
         ],
+        [CATCH_CHARM_SV]: [
+          P.Fuecoco,
+        ]
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
@@ -4980,6 +5047,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_GSC]: [
           P.Quilava,
         ],
+        [CATCH_CHARM_SV]: [
+          P.Crocalor,
+        ],
       },
       ultraball: {
         [CATCH_CHARM_RBY]: [
@@ -4987,6 +5057,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
         [CATCH_CHARM_GSC]: [
           P.Typhlosion,
+        ],
+        [CATCH_CHARM_SV]: [
+          P.Skeledirge,
         ],
       }
     },
@@ -5004,6 +5077,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_RBY]: [
           P.Doduo,
         ]
+        [CATCH_CHARM_SWSH]: [
+          P.Cramorant,
+        ]
       },
       ultraball: {
         [CATCH_CHARM_RBY]: [
@@ -5016,13 +5092,24 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
       pokeball: {
         [CATCH_CHARM_RBY]: [
           P.Magnemite,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Aron,
         ]
       },
       greatball: {
         [CATCH_CHARM_RBY]: [
           P.Magneton,
+        ],
+        [CATCH_CHARM_RSE]: [
+          P.Lairon,
         ]
       },
+      ultraball: {
+        [CATCH_CHARM_RSE]: [
+          P.Aggron,
+        ]
+      }
     },
     // Dark
     sleepsninja: {
