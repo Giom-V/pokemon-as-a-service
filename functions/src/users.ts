@@ -464,24 +464,23 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
         }
       }
 
-      const updatedCustomBadges = customBadges ?? []
+      const updatedCustomBadges = new Set()
+      customBadges?.forEach(v => updatedCustomBadges.add(v))
       for (let i = 1; i <= regions.length; i++) {
         const r = regions[i]
         if (!r) continue
         if (pokedex && pokedex[r.key] >= r.total) {
-          updatedCustomBadges.push(`potw-dex-${r.key}`)
+          updatedCustomBadges.add(`potw-dex-${r.key}`)
         } else {
-          const dexIndex = updatedCustomBadges.indexOf(`potw-dex-${r.key}`)
-          if (dexIndex > -1) {
-            updatedCustomBadges.splice(dexIndex, 1)
+          if (updatedCustomBadges.has(`potw-dex-${r.key}`)) {
+            updatedCustomBadges.delete(`potw-dex-${r.key}`)
           }
         }
         if (registerShinyRegion(r)({ pokemon } as Requirements) === r.total) {
-          updatedCustomBadges.push(`potw-shiny-${r.key}`)
+          updatedCustomBadges.add(`potw-shiny-${r.key}`)
         } else {
-          const dexIndex = updatedCustomBadges.indexOf(`potw-shiny-${r.key}`)
-          if (dexIndex > -1) {
-            updatedCustomBadges.splice(dexIndex, 1)
+          if (updatedCustomBadges.has(`potw-shiny-${r.key}`)) {
+            updatedCustomBadges.delete(`potw-shiny-${r.key}`)
           }
         }
       }
