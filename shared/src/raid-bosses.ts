@@ -15,11 +15,11 @@ import { MoveId } from '../../shared/src/gen/type-move-meta'
 // Mark species as 4x likely to be shiny
 // See https://www.serebii.net/pokemon/jigglypuff/
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Jigglypuff,
+  P.Drednaw,
 ]
 
 export const MONTH_THEME = {
-  label: "Sound",
+  label: "Stellar Crown TCG Set",
 }
 
 /** These show up as specially marked in the Public Raids section. */
