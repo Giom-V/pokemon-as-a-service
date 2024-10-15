@@ -690,6 +690,18 @@ export const Events = {
         && date.hour() >= 6 && date.hour() <= 18
     }
   }),
+  'CATDAY': assert<Event>({
+    title: 'National Cat Day',
+    description: 'Are you aware of cats? You are now.',
+    frequentSpecies: [P.Meowth],
+    encounterHoldItems: ['tmm_tandemaus'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // October 29
+      return date.month() === 9 && date.date() === 29
+    }
+  }),
   'HALLOWEEN': assert<Event>({
     title: 'Halloween',
     description: 'On this eve, our connection to the ghost world becomes eerily close.',

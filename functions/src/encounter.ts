@@ -300,6 +300,9 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Seviper, {count: 20, event: 'SNEK'}, p))
   list.push(...addIf(P.Silicobra, {count: 20, event: 'SNEK'}, p))
   list.push(...addIf(P.Happiny, {count: 20, event: 'EGGDAY'}, p))
+  list.push(...addIf(P.Meowth, {count: 7, event: 'CATDAY'}, p))
+  list.push(...addIf(Potw(P.Meowth,{form:'alolan'}), {count: 7, event: 'CATDAY'}, p))
+  list.push(...addIf(Potw(P.Meowth,{form:'galarian'}), {count: 7, event: 'CATDAY'}, p))
 
   // Magikarp
   list.push(...addIf(Potw(P.Magikarp, {form: 'skelly'}), {tide: 'High Tide', weather: 'Sunny', item: ['gyaradosite']}, p))
@@ -5076,7 +5079,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
       greatball: {
         [CATCH_CHARM_RBY]: [
           P.Doduo,
-        ]
+        ],
         [CATCH_CHARM_SWSH]: [
           P.Cramorant,
         ]
