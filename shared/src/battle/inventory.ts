@@ -1145,8 +1145,9 @@ export const Inventory: Inventory = {
       return new Log()
         .push(APPLY_TEMP_STATUS(caster, ConditionMap.Float))
     },
-    onAfterTargetMove: ({caster}) => {
+    onAfterTargetMove: ({caster, move}) => {
       if (caster.heldItemConsumed) return new Log()
+      if (move.power === 0) return new Log()
       removeCondition(caster, 'Float')
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
