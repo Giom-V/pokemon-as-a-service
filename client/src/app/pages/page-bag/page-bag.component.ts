@@ -30,6 +30,12 @@ interface Item {
   functional: 'functional' | ''
 }
 
+interface SelectedItem {
+  item: ItemId
+  db: Item
+  locations: string[]
+}
+
 @Component({
   selector: 'app-page-bag',
   templateUrl: './page-bag.component.html',
@@ -39,12 +45,14 @@ export class PageBagComponent implements OnInit, OnDestroy {
   @ViewChild('dialog') dialog: ElementRef
   @ViewChild('tutorial') tutorial: ElementRef
   @ViewChild('spin') dialogSpin: ElementRef
+  @ViewChild('itemdex') itemdex: ElementRef
   @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
   loaded: boolean = false
   bag: Partial<Record<Category, Item[]>> = {}
   itemUse?: F.UseItem.Res
   action: string
+  selectedItem?: SelectedItem
   /** Capture Gyroscope data for Inkay */
   gyroscope: Gyroscope
   firebaseListener: FirebaseListener
@@ -259,6 +267,7 @@ export class PageBagComponent implements OnInit, OnDestroy {
   close() {
     this.dialog.nativeElement!.close()
     this.dialogSpin.nativeElement!.close()
+    this.itemdex.nativeElement!.close()
   }
 
   tutorialOpen(event: Event) {
@@ -271,6 +280,11 @@ export class PageBagComponent implements OnInit, OnDestroy {
   }
 
   openItemLocationAlert(itemId: string) {
-    alert(itemsMap[itemId]?.join('\n'))
+    this.selectedItem = {
+      item: itemId as ItemId,
+      db: ITEMS[itemId],
+      locations: itemsMap[itemId] ?? ['No idea']
+    }
+    this.itemdex.nativeElement!.showModal()
   }
 }

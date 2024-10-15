@@ -110,3 +110,18 @@
   </p>
   <button mat-button (click)="tutorialClose()">Close</button>
 </dialog>
+
+<dialog #itemdex>
+  <sprite-item [item]="selectedItem?.item"></sprite-item>
+  <h1>{{ selectedItem?.db.label }}</h1>
+  <p>
+    {{ selectedItem?.db.description }}
+  </p>
+  <strong>How to get</strong>
+  <ul>
+    <li *ngFor="let l of selectedItem?.locations">
+      {{ l }}
+    </li>
+  </ul>
+  <button mat-button secondary (click)="close()">Close</button>
+</dialog>
