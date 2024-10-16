@@ -50,8 +50,10 @@ export interface PokemonDocBuilder {
   move: MoveId[]
   moveTMs: MoveId[]
   moveAll?: MoveId[]
-  // For variations
+  /** For variations */
   novelMoves?: MoveId[][]
+  /** Shadow-type moves */
+  shadowMoves?: MoveId[]
   abilities?: [AbilityId, AbilityId, AbilityId, AbilityId]
   // Day Care
   eggBase?: string | string[]
