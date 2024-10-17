@@ -49,6 +49,7 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from "@angular/platform-browser";
 import { myPokemon } from '../../../../shared/src/badge-inflate';
 import { slideInAnimation } from '../ui/animations';
+import stringToPokemon from '../../../../shared/src/string-pokemon';
 
 declare var window: any;
 
@@ -198,6 +199,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       isEclipse,
       isMeteorShower,
     }
+    window['stringToPokemon'] = stringToPokemon
     this.firebase.init()
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user) {
