@@ -123,14 +123,18 @@ async function syncBadgesToSheet(auth) {
         .map(([key]) => key) as PokemonId[]
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
-      try {
-        db.collection('backups')
-          .doc(new Date().toDateString())
-          .collection('users')
-          .doc(doc.id)
-          .set<Users.Doc>(doc.data() as Users.Doc)
-      } catch (e) {
-        console.error(`Cannot backup user ${doc.id}`, e)
+      if (JSON.stringify(doc.data()).length < 1_000_000) {
+        try {
+          db.collection('backups')
+            .doc(new Date().toDateString())
+            .collection('users')
+            .doc(doc.id)
+            .set<Users.Doc>(doc.data() as Users.Doc)
+        } catch (e) {
+          console.error(`Cannot backup user ${doc.id}`, e)
+        }
+      } else {
+        console.error(`Cannot backup user ${doc.id}: too much data`)
       }
         // Check settings
       // if (settings && settings.disableSyncTeams) {
