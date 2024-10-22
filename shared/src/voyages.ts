@@ -507,23 +507,27 @@ export function getScore(voyageId: VoyageId, party: PokemonId[]) {
   const voyage = Voyages[voyageId]
   for (const pkmn of party) {
     const badge = new Badge(pkmn)
-    const badgeId = badge.toLegacyString()
-    const db = get(badgeId)!
-    const types = [db.type1, db.type2 ?? undefined]
-    if (types.includes(voyage.typePrimary)) {
-      score += db[voyage.scoreStat]
-    } else if (types.includes(voyage.typeSecondary[0])) {
-      score += 0.67 * db[voyage.scoreStat]
-    } else if (types.includes(voyage.typeSecondary[1])) {
-      score += 0.67 * db[voyage.scoreStat]
-    } else {
-      score += 0.33 * db[voyage.scoreStat]
-    }
-    if (badge.personality.shiny) {
-      score += 10
-    }
-    if (badge.personality.variant) {
-      score += 10
+    try {
+      const badgeId = badge.toLegacyString()
+      const db = get(badgeId)!
+      const types = [db.type1, db.type2 ?? undefined]
+      if (types.includes(voyage.typePrimary)) {
+        score += db[voyage.scoreStat]
+      } else if (types.includes(voyage.typeSecondary[0])) {
+        score += 0.67 * db[voyage.scoreStat]
+      } else if (types.includes(voyage.typeSecondary[1])) {
+        score += 0.67 * db[voyage.scoreStat]
+      } else {
+        score += 0.33 * db[voyage.scoreStat]
+      }
+      if (badge.personality.shiny) {
+        score += 10
+      }
+      if (badge.personality.variant) {
+        score += 10
+      }
+    } catch (e) {
+      console.error(e) // Keep score at 0
     }
   }
   return score

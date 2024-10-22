@@ -35,7 +35,8 @@ function stringToBadge(label: string): [BadgeId, ItemId] {
   const [_, name, var1, var2, item] = regRes
   console.debug(label, name, var1, var2, item)
   const nameSplit = name.split(' ') // This will break in very specific cases
-  const basePkmn: [string, PokemonDoc] | null = Object.entries(datastore).find(x => x[1].species === nameSplit[0])
+  const basePkmn: [string, PokemonDoc] | null =
+    Object.entries(datastore).find(x => x[1].species === nameSplit[0])
   if (!basePkmn) {
     throw Error(`Cannot find Pokemon ${nameSplit[0]}`)
   }

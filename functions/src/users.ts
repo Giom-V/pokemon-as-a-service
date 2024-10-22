@@ -490,7 +490,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
       await transaction.update(userRef, {
         hiddenItemsFound,
         pokedex,
-        customBadges: updatedCustomBadges,
+        customBadges: [...updatedCustomBadges],
       })
       console.log(`${userId} - Updated DB entry`)
     })
