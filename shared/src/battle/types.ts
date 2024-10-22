@@ -174,6 +174,7 @@ export interface Move {
    * These should not appear in the Movedex.
    */
   isZMove?: boolean
+  isDynamax?: boolean
   /**
    * Logic to run which should just return the type.
    * This should be implemented in contexts where the move's type may change.

@@ -188,15 +188,19 @@ const itemFieldModifier = (caster, field, move) => {
  * @param moveType Type of the move being used
  * @returns Multiplier of boosts
  */
-const conditionsModifier = (target, mult, moveType) => {
-  if (getCondition(target, 'Grounded') && moveType === 'Ground' && mult === 0) {
+const conditionsModifier = (target, mult, move: Move) => {
+  if (getCondition(target, 'Grounded') && move.type === 'Ground' && mult === 0) {
     // Can be hit by ground moves.
     return 1
   }
-  if (getCondition(target, 'Float') && moveType === 'Ground') {
+  if (getCondition(target, 'Float') && move.type === 'Ground') {
     return 0
   }
-  if (getCondition(target, 'FloatUnintentional') && moveType === 'Ground') {
+  if (getCondition(target, 'FloatUnintentional') && move.type === 'Ground') {
+    return 0
+  }
+  // Don't let high-powered moves get watered down by a Raid Protect
+  if (getCondition(target, 'RaidProtect') && (move.isZMove || move.isDynamax)) {
     return 0
   }
   return 1
@@ -211,6 +215,7 @@ const getNetPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -219,7 +224,7 @@ const getNetPower = (caster, target, field, move) => {
   const accuracy = Math.min(move.accuracy, 1.01)
   const power = Math.min(move.power, 5)
   return mult * power * accuracy * stabMult
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
@@ -231,6 +236,7 @@ const getTotalPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -238,7 +244,7 @@ const getTotalPower = (caster, target, field, move) => {
   }
   const power = Math.min(move.power, 5)
   return mult * power * stabMult
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
@@ -251,6 +257,7 @@ const getRatioPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -259,7 +266,7 @@ const getRatioPower = (caster, target, field, move) => {
   const ratioPower = caster[move.attackKey] / target[move.defenseKey]
   const power = Math.min(move.power, 5)
   return mult * power * stabMult * ratioPower
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
@@ -270,6 +277,7 @@ const getTimidPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -279,7 +287,7 @@ const getTimidPower = (caster, target, field, move) => {
   const power = Math.min(move.power, 5)
   const targetMult = move.aoe === 'Single Opponent' ? 2 : 1
   return mult * power * accuracy * stabMult * targetMult
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
@@ -290,6 +298,7 @@ const getModestPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -305,7 +314,7 @@ const getModestPower = (caster, target, field, move) => {
     return mult
   })()
   return mult * power * accuracy * stabMult * targetMult * moveMetaMult
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
@@ -316,6 +325,7 @@ const getCalmPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -330,7 +340,7 @@ const getCalmPower = (caster, target, field, move) => {
     return 1 
   })()
   return mult * power * accuracy * stabMult * targetMult
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
@@ -341,6 +351,7 @@ const getNaughtyPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -362,7 +373,7 @@ const getNaughtyPower = (caster, target, field, move) => {
     return mult
   })()
   return mult * power * accuracy * stabMult * targetMult * moveMetaMult
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
@@ -373,6 +384,7 @@ const getJollyPower = (caster, target, field, move) => {
     if (move.onGetType) return move.onGetType(caster, field, move)
     return move.type
   })()
+  move.type = moveType
   const {mult} = typeMultiplier(target, moveType)
   let stabMult = 1
   if (moveType === caster.type1 || moveType === caster.type2) {
@@ -392,7 +404,7 @@ const getJollyPower = (caster, target, field, move) => {
     return mult
   })()
   return mult * power * accuracy * stabMult * targetMult * moveMetaMult
-    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, moveType)
+    * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
 
 /**
