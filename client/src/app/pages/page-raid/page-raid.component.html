@@ -298,9 +298,11 @@
       </td>
       <td class="col-species">
         <sprite-pokemon badge="{{item.species}}" [dialog]="true"></sprite-pokemon>
+        <sprite-pokemon *ngIf="!item.species" class="reco" badge="{{item.recommendedSpecies}}" [dialog]="true"></sprite-pokemon>
       </td>
       <td class="col-item">
         <sprite-item *ngIf="item.item" item="{{item.item}}"></sprite-item>
+        <sprite-item *ngIf="item.recommendedItem" class="reco" item="{{item.recommendedItem}}"></sprite-item>
       </td>
     </tr>
   </table>

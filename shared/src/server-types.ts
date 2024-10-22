@@ -807,7 +807,7 @@ export namespace F {
 
   // function purification_purchase
   namespace PurificationPurchase {
-    interface Req {}
+    // interface Req {}
 
     interface Res {
       pokeballs: number
@@ -863,17 +863,19 @@ export namespace F {
       species: 'null' | 'first' | PokemonId
       item?: ItemId
       ready: boolean
+      slotIndex?: number
     }
 
     export interface RecommendSelect {
-      slotIndex: number
       raidId: string
+      slotIndex: number
       recommendedSpecies: BadgeId[] // Array cannot be more than ten entries
       recommendedItem?: ItemId
       ready: true
     }
 
     export interface StringSelect {
+      raidId: string
       raidPlayers: string[]
     }
 

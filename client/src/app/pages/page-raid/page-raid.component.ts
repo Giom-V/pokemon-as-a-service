@@ -56,6 +56,8 @@ interface Participant {
   item?: ItemId
   hp?: number
   mine?: boolean
+  recommendedSpecies?: PokemonId
+  recommendedItem?: ItemId
 }
 
 interface ValidRaid {
@@ -364,6 +366,9 @@ export class PageRaidComponent implements OnDestroy, OnInit {
           species: player.species.startsWith('potw-') ?
             Badge.fromLegacy(player.species).toString() :
             new Badge(player.species).toString(),
+          recommendedSpecies: player.recommendedSpecies ?
+            Badge.fromLegacy(player.recommendedSpecies[0]).toString() : undefined,
+          recommendedItem: player.recommendedItem
         }))
         this.hosting = uid === data.host
 

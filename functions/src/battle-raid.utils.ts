@@ -140,6 +140,7 @@ export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: Pokemo
   let seen = false;
   for (const [uid, player] of Object.entries(raid.players??{})) {
     if (userId === uid) continue;
+    if (player.species === undefined) return true
     const badge = player.species.startsWith('potw-') 
                 ? Badge.fromLegacy(player.species)
                 : new Badge(player.species)
@@ -155,13 +156,14 @@ export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: Pokemo
 /**
  * Set the room size as a function of rating.
  */
-export const violatesRoomSize = (raid: DbRaid, userId: string) => {
+export const violatesRoomSize = (raid: DbRaid, userId: string, select: F.RaidSelect.PlayerSelect) => {
   const raidPlus2 = (raid.timestamp as FirebaseFirestore.Timestamp).toMillis() + 1000 * 60 * 60 * 24 * 2
   if (raid.host === userId) return false
   if (raid.players === undefined) return false
   if (raid.players[userId] !== undefined) return false
+  const canonicalPlayerList = raid.playerList.filter(x => !x.startsWith('$'))
   const roomSize = (() => {
-    if (raid.playerList.includes(raid.host)) {
+    if (canonicalPlayerList.includes(raid.host)) {
       // Enable last slot
       return raidBattleSettings[raid.rating].maxMembers
     } else if (Date.now() > raidPlus2) {
@@ -172,7 +174,8 @@ export const violatesRoomSize = (raid: DbRaid, userId: string) => {
       return raidBattleSettings[raid.rating].maxMembers - 1
     }
   })()
-  if (raid.playerList.length >= roomSize) return true
+  if (canonicalPlayerList.length < roomSize && select.slotIndex) return true
+  if (canonicalPlayerList.length >= roomSize) return true
   return false
 }
 

@@ -319,6 +319,14 @@ sprite-pokemon.hide {
   filter: brightness(0.5);
 }
 
+sprite-pokemon.reco {
+  filter: brightness(0.5);
+}
+
+sprite-item.reco {
+  filter: brightness(0.5);
+}
+
 /** Is 1260px normally */
 @container raidhead (max-width: 600px) {
   mat-icon.icon {

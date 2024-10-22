@@ -486,10 +486,51 @@ async function closeRaid(raidId) {
   await allSettled([transaction])
 }
 
+async function handleRaidSelectRecommendation(data: F.RaidSelect.RecommendSelect): Promise<F.RaidSelect.Res> {
+  const {raidId, ready, recommendedSpecies, recommendedItem} = data
+  if (recommendedSpecies.length > 10) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'The recommendation array cannot be larger than ten')
+  }
+  if (recommendedItem && ITEMS[recommendedItem] === undefined) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'The recommended item does not exist')
+  }
+  return await db.runTransaction(async t => {
+    const raidRef = db.collection('raids').doc(raidId)
+    const raidDoc = await t.get(raidRef)
+
+    const raid = raidDoc.data() as DbRaid
+    const selectedSlot = raid.playerList[data.slotIndex]
+    if (selectedSlot !== undefined && !selectedSlot.startsWith('$')) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'There is already a player in this slot')
+    }
+    // A player ID cannot contain a dollar sign, so this is safe
+    const virtualPlayerId = `$${raid.playerList.length}`
+    raid.playerList[data.slotIndex] = virtualPlayerId
+    if (raid.players === undefined) {
+      raid.players = {}
+    }
+    raid.players[virtualPlayerId] = {
+      recommendedSpecies,
+      recommendedItem,
+      ready,
+    }
+    t.update(raidRef, raid)
+    return 'recommend ok'
+  })
+}
+
 export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req, context): Promise<F.RaidSelect.Res> => {
   const userId = context.auth!.uid
+  if ('recommendedSpecies' in data) {
+    // This is a RecommendSelect
+    return handleRaidSelectRecommendation(data)
+  }
   if (!('species' in data)) {
-    throw new functions.https.HttpsError('failed-precondition', 'Please sent a PlayerSelect right now')
+    throw new functions.https.HttpsError('failed-precondition',
+      'Please sent a PlayerSelect')
   }
   const {item, raidId} = data
   const dataSpecies: BadgeId | PokemonId | 'null' | 'first' = data.species
@@ -519,7 +560,7 @@ export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req,
       const raidRef = db.collection('raids').doc(raidId)
       const raidDoc = await t.get(raidRef)
 
-      const raid  = raidDoc.data() as DbRaid
+      const raid = raidDoc.data() as DbRaid
       const user = userDoc.data() as Users.Doc
 
       // Pass precondition check or throw
@@ -622,22 +663,41 @@ export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req,
             }
             return new Badge(res.speciesToJoin).toString()
           })()
-          if (item) {
-            /*if (ITEMS[item].category === 'megastone') {
-              raid.players![userId] = {
-                species: (`${speciesToJoin!}-mega` as BadgeId),
-                item, ready, ldap: user.ldap,
-              }
-            } else {*/
+          // Check slot
+          if (data.slotIndex) {
+            const speciesLeg = new Badge(res.speciesToJoin).toLegacyString()
+            const slotLdap = raid.playerList[data.slotIndex]
+            if (!slotLdap.startsWith('$')) {
+              throw new functions.https.HttpsError('failed-precondition',
+                `Cannot join using this slot index`)
+            }
+            if (!raid.players[slotLdap].recommendedSpecies.includes(speciesLeg)) {
+              throw new functions.https.HttpsError('failed-precondition',
+                `Your selected Pkmn does not fit recommendation`)
+            }
+            raid.players[slotLdap] = undefined
+            if (item) {
               raid.players![userId] = {
                 species: speciesToJoin!,
                 item, ready, ldap: user.ldap,
               }
-            // }
+            } else {
+              raid.players![userId] = {
+                species: speciesToJoin!,
+                ready, ldap: user.ldap,
+              }
+            }
           } else {
-            raid.players![userId] = {
-              species: speciesToJoin!,
-              ready, ldap: user.ldap,
+            if (item) {
+                raid.players![userId] = {
+                  species: speciesToJoin!,
+                  item, ready, ldap: user.ldap,
+                }
+            } else {
+              raid.players![userId] = {
+                species: speciesToJoin!,
+                ready, ldap: user.ldap,
+              }
             }
           }
 
