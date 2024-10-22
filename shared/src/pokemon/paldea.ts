@@ -365,6 +365,7 @@ export const paldeaBuilder = {
       ['Circle Throw', 'String Shot'],
       ['Counter', 'Sticky Web'],
       ['Throat Chop', 'Memento'],
+      ['Poison Jab', 'Rest'],
     ],
   }),
   'potw-918': ensurePkmnBuilder({
@@ -385,6 +386,7 @@ export const paldeaBuilder = {
       ['Circle Throw', 'Silk Trap'],
       ['First Impression', 'Brick Break', 'Sticky Web'],
       ['Throat Chop', 'Toxic Spikes'],
+      ['Poison Jab', 'Pain Split'],
     ],
   }),
   'potw-919': ensurePkmnBuilder({
@@ -820,6 +822,7 @@ export const paldeaBuilder = {
       ['Mud Shot', 'Charge'],
       ['Parabolic Charge', 'Flash'],
       ['Weather Ball', 'Soak'],
+      ['Discharge', 'Muddy Water', 'Confuse Ray'],
     ],
   }),
   'potw-939': ensurePkmnBuilder({
@@ -841,6 +844,7 @@ export const paldeaBuilder = {
       ['Sucker Punch', 'Charge'],
       ['Parabolic Charge', 'Acid Spray', 'Eerie Impulse'],
       ['Weather Ball', 'Rain Dance'],
+      ['Discharge', 'Muddy Water', 'Confuse Ray'],
     ],
   }),
   'potw-940': ensurePkmnBuilder({
@@ -1359,6 +1363,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Double Hit', 'Supersonic'],
       ['Counter', 'Helping Hand'],
+      ['Zen Headbutt', 'Encore']
     ],
   }),
   'potw-964': ensurePkmnBuilder({
@@ -1380,7 +1385,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Double Hit', 'Supersonic'],
       ['Wave Crash', 'Drain Punch', 'Bulk Up'],
-      // Wave Crash
+      ['Zen Headbutt', 'Focus Energy'],
     ],
   }),
   'potw-964-hero': ensurePkmnBuilder({
@@ -1395,6 +1400,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Focus Punch', 'Charm'],
       ['Wave Crash', 'Acrobatics', 'Bulk Up'],
+      ['Zen Headbutt', 'Focus Energy'],
     ],
   }),
   'potw-965': ensurePkmnBuilder({
@@ -2077,6 +2083,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Bite', 'Focus Energy'],
       ['Body Slam', 'Leer'],
+      ['Outrage', 'Aqua Tail', 'Swords Dance'],
     ],
   }),
   'potw-997': ensurePkmnBuilder({
@@ -2096,6 +2103,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Crunch', 'Focus Energy'],
       ['Body Slam', 'Leer'],
+      ['Outrage', 'Aqua Tail', 'Swords Dance'],
     ],
   }),
   'potw-998': ensurePkmnBuilder({
@@ -2116,6 +2124,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Crunch', 'Snowscape'],
       ['High Horsepower', 'Leer'],
+      ['Iron Head', 'Swords Dance'],
     ],
   }),
   'potw-999': ensurePkmnBuilder({

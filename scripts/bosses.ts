@@ -13,7 +13,6 @@
 import {Potw, TeamsBadge} from '../shared/src/badge2'
 import * as P from '../shared/src/gen/type-pokemon'
 import {datastore, get} from '../shared/src/pokemon'
-import { BadgeId } from '../shared/src/pokemon/types'
 
 const dates = [
   'Jul 21',
@@ -4121,7 +4120,7 @@ export const bosses = [
     Potw(P.Blastoise, {var:3}),
     Potw(P.Leavanny, {var:4}),
     Potw(P.Kommo_o, {var:4}),
-    Potw(P.Raticate, {var:1,form:'totem'}),
+    Potw(P.Raticate, {var:2,form:'totem'}),
     Potw(P.Runerigus, {var:1}),
     Potw(P.Heracross, {var:1, form: 'alpha'}),
     Potw(P.Electrode, {var:2, form: 'noble'}),
@@ -4671,7 +4670,7 @@ export const bosses = [
     Potw(P.Skarmory, {var:3}),
     Potw(P.Iron_Jugulis, {var:1}),
     Potw(P.Escavalier, {var:4}),
-    Potw(P.Flutter_Mane, {var:1}),
+    Potw(P.Flutter_Mane, {var:2}),
     Potw(P.Kecleon, {var:2}),
     Potw(P.Scream_Tail, {var:2}),
     Potw(P.Raticate, {var:2}),
@@ -4960,6 +4959,25 @@ export const bosses = [
     Potw(P.Iron_Thorns, {var:2}),
     Potw(P.Dondozo, {var:3,form:'titan'}),
     Potw(P.Dracozolt, {var:1}),
+    Potw(P.Garbodor, {var:1}),
+    Potw(P.Venomoth, {var:3}),
+    Potw(P.Dustox, {var:1}),
+    Potw(P.Oricorio, {var:2, form: 'sensu'}),
+    Potw(P.Oricorio, {var:2}),
+    Potw(P.Spidops, {var:4}),
+    Potw(P.Simisage, {var:1}),
+    Potw(P.Palafin, {var:3}),
+    Potw(P.Rotom, {var:1, form: 'wash'}),
+    Potw(P.Hippowdon, {var:4}),
+    Potw(P.Aerodactyl, {var:3}),
+    Potw(P.Baxcalibur, {var:3}),
+    Potw(P.Rotom, {var:1, form:'frost'}),
+    Potw(P.Bellibolt, {var:4}),
+    Potw(P.Pachirisu, {var:2}),
+    Potw(P.Lickilicky, {var:4}),
+    Potw(P.Sudowoodo, {var:4}),
+    Potw(P.Corviknight, {var:1}),
+    Potw(P.Beautifly, {var:3}),
   ]
 ]
 
