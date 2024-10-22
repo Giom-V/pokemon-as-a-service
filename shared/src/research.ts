@@ -701,7 +701,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     }
   },
   SINISTCHA: {
-    title: 'Catch 9 Polteageist',
+    title: 'Catch 9 Poltchageist',
     steps: 9,
     icon: Sprite.item('teacupunremarkable'),
     prize: ['teacupunremarkable'],
