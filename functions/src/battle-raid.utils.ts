@@ -140,7 +140,7 @@ export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: Pokemo
   let seen = false;
   for (const [uid, player] of Object.entries(raid.players??{})) {
     if (userId === uid) continue;
-    if (player.species === undefined) return true
+    if (player.species === undefined) continue
     const badge = player.species.startsWith('potw-') 
                 ? Badge.fromLegacy(player.species)
                 : new Badge(player.species)
