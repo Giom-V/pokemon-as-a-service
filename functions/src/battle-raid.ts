@@ -486,7 +486,7 @@ async function closeRaid(raidId) {
   await allSettled([transaction])
 }
 
-async function handleRaidSelectRecommendation(data: F.RaidSelect.RecommendSelect): Promise<F.RaidSelect.Res> {
+async function handleRaidSelectRecommendation(data: F.RaidSelect.RecommendSelect, userId: string): Promise<F.RaidSelect.Res> {
   const {raidId, ready, recommendedSpecies, recommendedItem} = data
   if (recommendedSpecies.length > 10) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -501,10 +501,21 @@ async function handleRaidSelectRecommendation(data: F.RaidSelect.RecommendSelect
     const raidDoc = await t.get(raidRef)
 
     const raid = raidDoc.data() as DbRaid
+    if (raid.host !== userId) {
+      throw new functions.https.HttpsError('unauthenticated',
+        'Only the raid host can do this action')
+    }
     const selectedSlot = raid.playerList[data.slotIndex]
     if (selectedSlot !== undefined && !selectedSlot.startsWith('$')) {
       throw new functions.https.HttpsError('failed-precondition',
         'There is already a player in this slot')
+    }
+    for (const rec of recommendedSpecies) {
+      const p = get(rec)
+      if (p === undefined) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `Recommendation ${rec} is not a valid Pokémon`)
+      }
     }
     // A player ID cannot contain a dollar sign, so this is safe
     const virtualPlayerId = `$${raid.playerList.length}`
@@ -526,7 +537,7 @@ export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req,
   const userId = context.auth!.uid
   if ('recommendedSpecies' in data) {
     // This is a RecommendSelect
-    return handleRaidSelectRecommendation(data)
+    return handleRaidSelectRecommendation(data, userId)
   }
   if (!('species' in data)) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -565,7 +576,7 @@ export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req,
 
       // Pass precondition check or throw
       try {
-        const res = await raidSelectPreconditionCheck(raid, user, userId, species, item)
+        const res = await raidSelectPreconditionCheck(raid, user, userId, data)
         console.log('3', species, res.state)
         if (res.state === 'LEAVE') {
           // Leave room
@@ -632,7 +643,7 @@ export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req,
           const playerList = Object.keys(raid.players!)
           raid.playerList = playerList
 
-          if (violatesRoomSize(raid, userId)) {
+          if (violatesRoomSize(raid, userId, data)) {
             if (raid.isPublic) {
               // At this point we should remove from the public list
               await closeRaid(raidId)
@@ -671,11 +682,14 @@ export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req,
               throw new functions.https.HttpsError('failed-precondition',
                 `Cannot join using this slot index`)
             }
-            if (!raid.players[slotLdap].recommendedSpecies.includes(speciesLeg)) {
-              throw new functions.https.HttpsError('failed-precondition',
-                `Your selected Pkmn does not fit recommendation`)
+            if (raid.players !== undefined) {
+              if (!raid.players[slotLdap]?.recommendedSpecies?.includes(speciesLeg)) {
+                throw new functions.https.HttpsError('failed-precondition',
+                  `Your selected Pkmn does not fit recommendation`)
+              }
+  
+              delete raid.players[slotLdap]
             }
-            raid.players[slotLdap] = undefined
             if (item) {
               raid.players![userId] = {
                 species: speciesToJoin!,
@@ -1071,11 +1085,11 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
     ...Object.keys(raid.players!).sort()
       .filter(key => raid.players![key].tank)
       .map(key => raid.players![key].species)
-      .map(key => key.startsWith('potw-') ? Badge.fromLegacy(key) : new Badge(key)),
+      .map(key => key!.startsWith('potw-') ? Badge.fromLegacy(key!) : new Badge(key)),
       ...Object.keys(raid.players!).sort()
       .filter(key => !raid.players![key].tank)
       .map(key => raid.players![key].species)
-      .map(key => key.startsWith('potw-') ? Badge.fromLegacy(key) : new Badge(key)),
+      .map(key => key!.startsWith('potw-') ? Badge.fromLegacy(key!) : new Badge(key)),
   ]
 
   const playerItems: ItemId[] = [

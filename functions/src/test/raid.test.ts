@@ -13,6 +13,7 @@ import { Pokemon, Badge, fromPersonality } from '../../../shared/src/badge3';
 import { BadgeId } from '../../../shared/src/pokemon/types';
 import {violatesSpeciesClause, violatesRoomSize, raidSelectPreconditionCheck, CREATED} from '../battle-raid.utils'
 import { DbRaid, Users } from '../db-types'
+import { F } from '../../../shared/src/server-types';
 
 // Placeholders,
 const boss = 'potw-130'
@@ -99,6 +100,12 @@ const emptyUser = () => {
   return user
 }
 
+const select: F.RaidSelect.PlayerSelect = {
+  raidId: '123',
+  species: 'null',
+  ready: false,
+}
+
 test('Species Clause - Novel Pkmn', t => {
   const raid = emptyRaid()
   t.false(violatesSpeciesClause(raid, 'user123', Badge.fromLegacy('potw-001').toString()))
@@ -175,14 +182,14 @@ test('Species Clause - Form Pkmn', t => {
 
 test('Room Size - First Player', t => {
   const raid = emptyRaid()
-  t.false(violatesRoomSize(raid, 'user123'))
+  t.false(violatesRoomSize(raid, 'user123', select))
 })
 
 test('Room Size - Too many players', t => {
   const raid = emptyRaid()
   raid.players = {} // Make non-undefined for testing
   raid.playerList = ['user123', 'user456', 'user789', 'userABC']
-  t.true(violatesRoomSize(raid, 'userDEF'))
+  t.true(violatesRoomSize(raid, 'userDEF', select))
 })
 
 test('Room Size - Too many players sans host', t => {
@@ -190,7 +197,7 @@ test('Room Size - Too many players sans host', t => {
   raid.host = 'user123'
   raid.players = {} // Make non-undefined for testing
   raid.playerList = ['user456', 'user789', 'userABC']
-  t.true(violatesRoomSize(raid, 'userDEF'))
+  t.true(violatesRoomSize(raid, 'userDEF', select))
 })
 
 test('Room Size - Too many players but there is the host', t => {
@@ -198,27 +205,27 @@ test('Room Size - Too many players but there is the host', t => {
   raid.host = 'user123'
   raid.players = {} // Make non-undefined for testing
   raid.playerList = ['user123', 'user456', 'user789']
-  t.false(violatesRoomSize(raid, 'userABC'))
+  t.false(violatesRoomSize(raid, 'userABC', select))
 })
 
 test('Room Size - Update selection', t => {
   const raid = emptyRaid()
   raid.playerList = ['user123', 'user456', 'user789', 'userABC']
-  t.false(violatesRoomSize(raid, 'userABC'))
+  t.false(violatesRoomSize(raid, 'userABC', select))
 })
 
 test('Room Size - Host updates selection', t => {
   const raid = emptyRaid()
   raid.host = 'user123'
   raid.playerList = ['user123', 'user456', 'user789', 'userABC']
-  t.false(violatesRoomSize(raid, 'user123'))
+  t.false(violatesRoomSize(raid, 'user123', select))
 })
 
 test('Room Size - Host joins', t => {
   const raid = emptyRaid()
   raid.host = 'user123'
   raid.playerList = ['user456', 'user789', 'userABC']
-  t.false(violatesRoomSize(raid, 'user123'))
+  t.false(violatesRoomSize(raid, 'user123', select))
 })
 
 test('Leave raid - User not in raid', async t => {
@@ -245,7 +252,7 @@ test('Leave raid - User not in raid', async t => {
   const user = emptyUser()
   user.ldap = 'user123'
   await t.throwsAsync(async () => {
-    await raidSelectPreconditionCheck(raid, user, 'userBCD', 'null')
+    await raidSelectPreconditionCheck(raid, user, 'userBCD', select)
   })
 })
 
@@ -272,7 +279,7 @@ test.skip('Leave raid - User is host', async t => {
   raid.playerList = ['user456', 'user789', 'userABC']
   const user = emptyUser()
   user.ldap = 'user123'
-  const res = await raidSelectPreconditionCheck(raid, user, 'user123', 'null')
+  const res = await raidSelectPreconditionCheck(raid, user, 'user123', select)
   t.is(res.state, 'LEAVE')
 })
 
@@ -301,8 +308,13 @@ test('Leave raid - User partially in raid', async t => {
   raid.playerList = ['user456', 'user789', 'userBCD']
   const user = emptyUser()
   user.ldap = 'user123'
+  const select: F.RaidSelect.PlayerSelect = {
+    raidId: 'raid123',
+    species: 'null',
+    ready: false,
+  }
   await t.throwsAsync(async () => {
-    await raidSelectPreconditionCheck(raid, user, 'userBCD', 'null')
+    await raidSelectPreconditionCheck(raid, user, 'userBCD', select)
   })
 })
 
@@ -328,7 +340,6 @@ test('Precondition', async t => {
   const user = emptyUser()
 
   await t.throwsAsync(async () => {
-    await raidSelectPreconditionCheck(raid, user, 'nobody-else',
-      Badge.fromLegacy('potw-001').toString())
+    await raidSelectPreconditionCheck(raid, user, 'nobody-else', select)
   })
 })

@@ -282,10 +282,13 @@
     {{raidPlayers}} / {{raidMax}} players have joined.
   </p>
   <br>
+  <pokemon-dialog #pokemon [max]="1" show="false"></pokemon-dialog>
   <table class="raid-players">
     <tr *ngFor="let item of playerArray">
-      <td class="col-tank">
+      <td>
         <span *ngIf="item.ready">✔️</span>
+      </td>
+      <td class="col-tank">
         <button class="tank" *ngIf="item.tank" (click)="tank(item.key, false)" [disabled]="exec.tank" title="Player has high position">
           🥇
         </button>
@@ -294,15 +297,25 @@
         </button>
       </td>
       <td class="col-ldap">
-        <small class="uppercase">{{item.ldap}}&#64;</small>
+        <small *ngIf="item.species" class="uppercase">{{item.ldap}}&#64;</small>
+        <small *ngIf="!item.species" class="uppercase">
+          <em>
+            Recommended
+          </em>
+        </small>
       </td>
       <td class="col-species">
-        <sprite-pokemon badge="{{item.species}}" [dialog]="true"></sprite-pokemon>
+        <sprite-pokemon *ngIf="item.species" badge="{{item.species}}" [dialog]="true"></sprite-pokemon>
         <sprite-pokemon *ngIf="!item.species" class="reco" badge="{{item.recommendedSpecies}}" [dialog]="true"></sprite-pokemon>
       </td>
       <td class="col-item">
         <sprite-item *ngIf="item.item" item="{{item.item}}"></sprite-item>
         <sprite-item *ngIf="item.recommendedItem" class="reco" item="{{item.recommendedItem}}"></sprite-item>
+      </td>
+      <td *ngIf="!item.species && item.recommendedSpecies" style="padding-top:20px">
+        <button mat-button [disabled]="exec.raidJoin" (click)="raidJoinReco(item)">
+          Join here
+        </button>
       </td>
     </tr>
   </table>
@@ -336,7 +349,9 @@
     </small>
     <br>
     <div>
-      <pokemon-dialog #pokemon [max]="1"></pokemon-dialog>
+      <button mat-button (click)="selectPkmn()">
+        <mat-icon>launch</mat-icon>Select Pokémon
+      </button>
       <button mat-button raised (click)="openItems()"><mat-icon>business_center</mat-icon>Select Item</button>
     </div>
     <dialog-items #items [multiuse]="false" [max]="1"></dialog-items>

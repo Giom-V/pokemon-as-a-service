@@ -58,6 +58,7 @@ interface Participant {
   mine?: boolean
   recommendedSpecies?: PokemonId
   recommendedItem?: ItemId
+  recommendedSpeciesRaw: BadgeId[]
 }
 
 interface ValidRaid {
@@ -363,12 +364,13 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         this.playerArray = ObjectEntries(data.players).map(([key, player]) => ({
           ...player,
           key,
-          species: player.species.startsWith('potw-') ?
+          species: player.species ? (player.species.startsWith('potw-') ?
             Badge.fromLegacy(player.species).toString() :
-            new Badge(player.species).toString(),
+            new Badge(player.species).toString()) : undefined,
           recommendedSpecies: player.recommendedSpecies ?
             Badge.fromLegacy(player.recommendedSpecies[0]).toString() : undefined,
-          recommendedItem: player.recommendedItem
+          recommendedItem: player.recommendedItem,
+          recommendedSpeciesRaw: player.recommendedSpecies
         }))
         this.hosting = uid === data.host
 
@@ -678,6 +680,11 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     })
   }
 
+  selectPkmn() {
+    this.pokemon.reset()
+    this.pokemon.open()
+  }
+
   async raidJoin() {
     this.exec.raidJoin = true
     window.requestAnimationFrame(async () => {
@@ -692,6 +699,39 @@ export class PageRaidComponent implements OnDestroy, OnInit {
         this.snackbar.open(e.message, '', {duration: 5000})
       } finally {
         this.exec.raidJoin = false
+      }
+    })
+  }
+
+  async raidJoinReco(item: Participant) {
+    // For right now, we're only going to look at the first one
+    // Try to automatically find the Pokémon
+    this.exec.raidJoin = true
+    console.log(this.pokemon)
+    this.pokemon.usePredicate(p => new Badge(p).toLegacyString() === item.recommendedSpeciesRaw[0])
+    this.pokemon.open()
+    const listener = this.pokemon.events.subscribe(async event => {
+      if (event === 'CLOSE') {
+        listener.unsubscribe()
+        if (this.pokemon._selection.length === 1) {
+          // We're going for it!
+          const res = this.pokemon._selection[0]
+          try {
+            await this.firebase.exec('raid_select', {
+              raidId: this.raidId,
+              ready: true,
+              item: item.recommendedItem,
+              // TODO: Make sure this replaces that slot
+              species: res.species,
+            })
+          } catch (e: any) {
+            this.snackbar.open(e.message, '', {duration: 5000})
+          } finally {
+            this.exec.raidJoin = false
+          }
+        } else {
+          this.exec.raidJoin = false
+        }
       }
     })
   }

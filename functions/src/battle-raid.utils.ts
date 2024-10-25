@@ -10,6 +10,7 @@ import { toRequirements } from "./users"
 import { PokemonId } from "../../shared/src/pokemon/types"
 import { raidBattleSettings as sharedSettings, SharedRaidSetting } from "../../shared/src/raid-settings"
 import { get } from "../../shared/src/pokemon"
+import { F } from "../../shared/src/server-types"
 
 // STATES
 export const CREATED = 0
@@ -191,8 +192,9 @@ export const getPityCount = (user: Users.Doc) => {
  * @param raid The raid the user is trying to join
  * @param user The user who is trying to join the raid
  */
-export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc, userId: string, species: PokemonId | 'null' | 'first', item?: ItemId) {
+export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc, userId: string, select: F.RaidSelect.PlayerSelect) {
   const raidPrice = raidBattleSettings[raid.rating].cost
+  const {species, item} = select
 
   const conditionalBosses = {}
   if (standardBosses[raid.rating]) {
@@ -236,7 +238,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     return {state: 'LEAVE', raidPrice}
   }
 
-  if (violatesRoomSize(raid, userId)) {
+  if (violatesRoomSize(raid, userId, select)) {
     throw new Error(`Precheck: The raid cannot handle any more players`)
   }
 

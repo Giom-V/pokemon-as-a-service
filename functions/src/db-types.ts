@@ -84,6 +84,8 @@ export namespace Users {
     // Custom badges that the user may have, which we need to sync
     customBadges?: string[]|FieldValue
     wonderTradeCount?: number|FieldValue
+    auctionsSold?: number|FieldValue
+    auctionsBought?: number|FieldValue
   }
 }
 
@@ -241,11 +243,14 @@ export interface DbRaid {
   host: string
   players?: {
     [userId: string]: {
-      ldap: string
-      species: BadgeId | PokemonId
+      ldap?: string
+      species?: BadgeId | PokemonId
       ready: boolean
       item?: ItemId
       tank?: boolean
+      recommendedSpecies?: BadgeId[]
+      recommendedItem?: ItemId
+      recommendedTank?: boolean
     }
   },
   playerList: string[],
