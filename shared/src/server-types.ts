@@ -413,10 +413,12 @@ export interface AuctionListing {
   timestampEnd: number
   state: AuctionState // (0: CREATED, 1: COMPLETED)
   item: ItemId
+  count: number
   startingBid: number
+  /** The number of bids for this listing. Could be useful to know. */
+  bids: number
   finalBid?: number
   userBuyerId?: string
-  count: number
 }
 
 // /auctions/_public
@@ -424,8 +426,8 @@ export interface PublicAuction {
   [id: string]: {
     timestampEnd: number
     currentBid: number
-    item: ItemId
-    count: number
+    label: string
+    bids: number
   }
 }
 
@@ -442,13 +444,13 @@ interface PurificationChamber {
 
 export namespace F {
   // Call auction_bid
-  namespace AuctionBid {
-    interface Req {
+  export namespace AuctionBid {
+    export interface Req {
       auctionId: string
       newBid: number
     }
 
-    interface Res {
+    export interface Res {
       auctionId: string
       currentBid: number
     }
