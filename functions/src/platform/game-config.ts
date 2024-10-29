@@ -14,11 +14,12 @@ export const MAIL_BADGES = {
   'potw-322': 'Numel',
   'potw-323': 'Camerupt',
   'potw-324': 'Torkoal',
+  'potw-325': 'Spoink',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Volt Switch',
-  tr: 'tr-Shell Smash',
+  tm: 'tm-Chilling Water',
+  tr: 'tr-Shift Gear',
 }
 
 export const adminIds = [
