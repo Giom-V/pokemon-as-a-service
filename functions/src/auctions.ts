@@ -22,11 +22,14 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
       throw new functions.https.HttpsError('failed-precondition',
         `Item ${item} does not exist`)
     }
+    if (ITEMS[item].category === 'key') {
+      throw new functions.https.HttpsError('failed-precondition',
+        `Cannot auction off key item ${item}`)
+    }
     if (user.items[item] === undefined || user.items[item]! < count) {
       throw new functions.https.HttpsError('failed-precondition',
         `You do not have enough ${item} to sell`)
     }
-    // TODO: Cannot auction key items
     // TODO: Some auctions cost a fee
     if (!user.hiddenItemsFound.includes(CATCH_CHARM_SV)) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -49,6 +52,7 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
     item,
     count,
     startingBid,
+    finalBid: startingBid,
     bids: 0,
   }
   const auctionDoc = await db.collection('auctions').add(auctionListing)
@@ -64,14 +68,46 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
 export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req, context): Promise<F.AuctionBid.Res> => {
   const userId = context.auth!.uid
 
-  // Verify user is eligible to do this
-  // - Is bid higher
-  // - Is auction still active
-  // - Cannot bid on your own items
-  // - Does user have enough pokeballs
-  // Update bid
+  await db.runTransaction(async t => {
+    const userRef = db.collection('users').doc(userId)
+    const userDoc = await t.get<Users.Doc>(userRef)
+    const user = userDoc.data()
 
-  // Update public doc
+    const auctionRef = db.collection('auctions').doc(data.auctionId)
+    const auctionDoc = await t.get<AuctionListing>(auctionRef)
+    const auction = auctionDoc.data()
+
+    // Verify user is eligible to do this
+    // - Is bid higher
+    if (auction.finalBid > data.newBid) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `Your bid must be higher than ${auction.finalBid}`)
+    }
+    // - Cannot bid on your own items
+    if (auction.userId === userId) {
+      throw new functions.https.HttpsError('failed-precondition',
+      `You cannot place a bid on your own item`)
+    }
+    // - Is auction still active
+    if (auction.state != AuctionState.CREATED) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot place a bid on this listing. It is not open.`)
+    }
+    // - Does user have enough pokeballs
+    if (data.newBid > user.item.pokeball) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You do not have enough PokéBalls for this listing ${data.newBid}`)
+    }
+
+    // Update bid
+    auction.finalBid = data.newBid
+    auction.userBuyerId = userId
+    auction.bids++
+    await t.update(auctionRef, auction)
+
+    // Update public doc
+    await rebuildAuctionCatalog(data.auctionId, auction)
+  })
 })
 
 export const auction_remove = functions.https.onCall(async (data, context) => {
