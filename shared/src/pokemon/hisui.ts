@@ -718,3 +718,9 @@ export const hisuiBuilder = {
     ],
   }),
 }
+
+// Noble forms need to be connected to their Hisuian forms
+hisuiBuilder['potw-059-noble'] = {...hisuiBuilder['potw-059-hisuian']}
+hisuiBuilder['potw-101-noble'] = {...hisuiBuilder['potw-101-hisuian']}
+hisuiBuilder['potw-549-noble'] = {...hisuiBuilder['potw-549-hisuian']}
+hisuiBuilder['potw-713-noble'] = {...hisuiBuilder['potw-713-hisuian']}
