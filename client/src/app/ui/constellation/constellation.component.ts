@@ -44,9 +44,9 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
       speed: 10,
       opacity: 1,
     })
-    this.drawStarsJigglypuff()
+    this.drawStarsExeggutor()
     this.flicker = setInterval(() => {
-      this.drawConstellationJigglypuff(++frame)
+      this.drawConstellationExeggutor()
       this.dotUserStars(this.uid, frame)
       for (let i = 0; i < this.shootingStars.length; i++) {
         const star = this.shootingStars[i]
@@ -156,6 +156,90 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     ctx.stroke();
   }
 
+  drawStarsExeggutor() {
+    this.star(191, 100, 1)
+    this.star(213, 91, 3)
+    this.star(228, 92, 5)
+    this.star(234, 99, 7)
+    this.star(269, 106, 9)
+  }
+
+  drawConstellationExeggutor() {
+    if (!this.canvas) return
+    const ctx = this.canvas!.nativeElement.getContext('2d')
+    if (ctx === null) return
+
+    ctx.clearRect(0, 0, 480, 480)
+    ctx.strokeStyle = '#ffffff'
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+
+    ctx.moveTo(208, 0)
+    ctx.lineTo(220, 53)
+    ctx.lineTo(153, 8)
+    ctx.lineTo(207, 65)
+    ctx.lineTo(128, 48)
+    ctx.lineTo(187, 71)
+    ctx.lineTo(146, 71)
+    ctx.lineTo(175, 78)
+    ctx.lineTo(114, 118)
+    ctx.lineTo(181, 95)
+    ctx.lineTo(139, 154)
+    ctx.lineTo(184, 120)
+    ctx.lineTo(181, 156)
+    ctx.lineTo(201, 132)
+    ctx.lineTo(212, 149)
+    ctx.lineTo(212, 350)
+    ctx.lineTo(200, 404)
+    ctx.lineTo(196, 419)
+    ctx.lineTo(190, 438)
+    ctx.lineTo(193, 453)
+    ctx.lineTo(181, 471)
+    ctx.lineTo(219, 469)
+    ctx.lineTo(217, 445)
+    ctx.lineTo(234, 448)
+    ctx.lineTo(233, 470)
+    ctx.lineTo(266, 471)
+    ctx.lineTo(260, 444)
+    ctx.lineTo(300, 430)
+    ctx.lineTo(320, 405)
+    ctx.lineTo(335, 410)
+    ctx.lineTo(343, 392)
+    ctx.lineTo(328, 378) //
+    ctx.lineTo(358, 370)
+    ctx.lineTo(342, 364)
+    ctx.lineTo(328, 378)
+    ctx.lineTo(308, 369)
+    ctx.lineTo(297, 383)
+    ctx.lineTo(328, 378)
+    ctx.lineTo(294, 414)
+    ctx.lineTo(260, 417)
+    ctx.lineTo(239, 354)
+    ctx.lineTo(234, 151)
+    ctx.lineTo(247, 131)
+    ctx.lineTo(269, 157)
+    ctx.lineTo(268, 127)
+    ctx.lineTo(287, 143)
+    ctx.lineTo(273, 115)
+    ctx.lineTo(269, 103)
+    ctx.lineTo(324, 127)
+    ctx.lineTo(292, 93)
+    ctx.lineTo(260, 88)
+    ctx.lineTo(347, 84)
+    ctx.lineTo(303, 59)
+    ctx.lineTo(271, 63)
+    ctx.lineTo(301, 50)
+    ctx.lineTo(260, 58)
+    ctx.lineTo(323, 31)
+    ctx.lineTo(237, 55)
+    ctx.lineTo(257, 27)
+    ctx.lineTo(231, 56)
+    ctx.lineTo(208, 0)
+
+    ctx.stroke()
+    ctx.closePath()
+  }
+
   drawStarsJigglypuff() {
     this.star(281, 84, 1)
     this.star(215, 92, 3)
@@ -178,7 +262,7 @@ export class ConstellationComponent implements AfterViewInit, OnDestroy {
     this.star(299, 271, 6)
   }
 
-  drawConstellationJigglypuff(frame: number) {
+  drawConstellationJigglypuff() {
     if (!this.canvas) return
     const ctx = this.canvas!.nativeElement.getContext('2d')
     if (ctx === null) return
