@@ -110,7 +110,7 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
       // console.info(`Ref ${ref.id} (${ldap}) updated`)
       recycles++
     }
-  }, 900)
+  })
   
   console.log(`OK, recycled for ${recycles} users`)
   await db.collection('admin').doc('cron').update({

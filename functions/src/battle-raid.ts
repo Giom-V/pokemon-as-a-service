@@ -511,7 +511,7 @@ async function handleRaidSelectRecommendation(data: F.RaidSelect.RecommendSelect
         'There is already a player in this slot')
     }
     for (const rec of recommendedSpecies) {
-      const p = get(rec)
+      const p = Pkmn.get(rec)
       if (p === undefined) {
         throw new functions.https.HttpsError('failed-precondition',
           `Recommendation ${rec} is not a valid Pokémon`)
