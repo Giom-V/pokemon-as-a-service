@@ -417,7 +417,7 @@ export interface AuctionListing {
   startingBid: number
   /** The number of bids for this listing. Could be useful to know. */
   bids: number
-  finalBid?: number
+  finalBid: number
   userBuyerId?: string
 }
 

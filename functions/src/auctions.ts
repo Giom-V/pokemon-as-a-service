@@ -94,7 +94,7 @@ export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req,
         `You cannot place a bid on this listing. It is not open.`)
     }
     // - Does user have enough pokeballs
-    if (data.newBid > user.item.pokeball) {
+    if (user.items.pokeball === undefined || data.newBid > user.items.pokeball) {
       throw new functions.https.HttpsError('failed-precondition',
         `You do not have enough PokéBalls for this listing ${data.newBid}`)
     }
@@ -108,6 +108,11 @@ export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req,
     // Update public doc
     await rebuildAuctionCatalog(data.auctionId, auction)
   })
+
+  return {
+    auctionId: data.auctionId,
+    currentBid: data.newBid,
+  }
 })
 
 export const auction_remove = functions.https.onCall(async (data, context) => {
@@ -132,5 +137,5 @@ async function rebuildAuctionCatalog(id?: string, listing?: AuctionListing) {
   // TODO: Rebuild the entire DB
 }
 
-const auction_cron = async () {}
+const auction_cron = async () => {}
 
