@@ -450,6 +450,7 @@ export const paldeaBuilder = {
       ['Quick Attack', 'Growl'],
       ['Mach Punch', 'Sweet Kiss'],
       ['Seed Bomb', 'Celebrate'],
+      ['Discharge', 'Swift', 'Helping Hand'],
     ],
   }),
   'potw-922': ensurePkmnBuilder({
@@ -472,6 +473,7 @@ export const paldeaBuilder = {
       ['Dig', 'Thunder Wave'],
       ['Crunch', 'Sweet Kiss'],
       ['Seed Bomb', 'Electric Terrain'],
+      ['Discharge', 'Swift', 'Helping Hand'],
     ],
   }),
   'potw-923': ensurePkmnBuilder({
@@ -496,6 +498,7 @@ export const paldeaBuilder = {
       ['Wild Charge', 'Ice Punch', 'Thunder Wave'],
       ['Metal Claw', 'Coaching'],
       ['Seed Bomb', 'Electric Terrain'],
+      ['Discharge', 'Swift',],
       // ['Revival Blessing'],
     ],
   }),
@@ -758,6 +761,7 @@ export const paldeaBuilder = {
       ['Night Shade', 'Will-O-Wisp'],
       ['Clear Smog', 'Destiny Bond'],
       ['Heat Wave', 'Take Down', 'Celebrate'],
+      ['Lava Plume', 'Helping Hand'],
     ],
   }),
   'potw-936': ensurePkmnBuilder({
@@ -779,6 +783,7 @@ export const paldeaBuilder = {
       ['Clear Smog', 'Calm Mind'],
       ['Meteor Beam', 'Helping Hand'],
       ['Heat Wave', 'Weather Ball', 'Disable'],
+      ['Lava Plume', 'Aura Sphere', 'Wide Guard'],
     ],
   }),
   'potw-937': ensurePkmnBuilder({
@@ -800,6 +805,7 @@ export const paldeaBuilder = {
       ['Psycho Cut', 'Swords Dance'],
       ['X-Scissor', 'Helping Hand'],
       ['Heat Wave', 'Vacuum Wave', 'Destiny Bond'],
+      ['Lava Plume', 'Dragon Claw', 'Leer'],
     ],
   }),
   'potw-938': ensurePkmnBuilder({
@@ -867,6 +873,7 @@ export const paldeaBuilder = {
       ['Uproar', 'Growl'],
       ['U-turn', 'Eerie Impulse'],
       ['Electroweb', 'Weather Ball', 'Rain Dance'],
+      ['Quick Attack', 'Air Cutter', 'Roost'],
     ],
   }),
   'potw-941': ensurePkmnBuilder({
@@ -888,6 +895,7 @@ export const paldeaBuilder = {
       ['Uproar', 'Agility'],
       ['Charge Beam', 'U-turn', 'Eerie Impulse'],
       ['Electroweb', 'Weather Ball', 'Rain Dance'],
+      ['Take Down', 'Air Cutter', 'Roost'],
     ],
   }),
   'potw-942': ensurePkmnBuilder({
@@ -1144,6 +1152,7 @@ export const paldeaBuilder = {
       ['Rollout', 'Defense Curl'],
       ['Thief', 'Cosmic Power'],
       ['Gunk Shot', 'Sand Attack'],
+      ['Dig', 'Recover']
     ],
   }),
   'potw-954': ensurePkmnBuilder({
@@ -1167,7 +1176,7 @@ export const paldeaBuilder = {
       ['Rollout', 'Speed Swap'],
       ['Future Sight', 'Electro Ball', 'Cosmic Power'],
       ['Gunk Shot', 'Sand Attack'],
-      // ['Revival Blessing'],
+      ['Psychic Noise', 'Dazzling Gleam', /*'Revival Blessing'*/],
     ],
   }),
   'potw-955': ensurePkmnBuilder({
@@ -1594,6 +1603,7 @@ export const paldeaBuilder = {
       ['Payback', 'Copycat'],
       ['Lunge', 'Psych Up'],
       ['Liquidation', 'Feather Dance'],
+      ['Air Cutter', 'Throat Chop', 'Wide Guard'],
     ],
   }),
   'potw-974': ensurePkmnBuilder({
@@ -1615,6 +1625,7 @@ export const paldeaBuilder = {
       ['Flail', 'Growl'],
       ['Stomping Tantrum', 'Snowscape'],
       ['Ice Punch', 'Liquidation', 'Curse'],
+      ['Powder Snow', 'Bulldoze', 'Growl'],
     ],
   }),
   'potw-975': ensurePkmnBuilder({
@@ -1637,6 +1648,7 @@ export const paldeaBuilder = {
       ['Body Slam', 'Amnesia'],
       ['Heavy Slam', 'Snowscape'],
       ['Liquidation', 'Curse'],
+      ['Blizzard', 'Earthquake', 'Rest'],
     ],
   }),
   'potw-976': ensurePkmnBuilder({
@@ -1698,6 +1710,7 @@ export const paldeaBuilder = {
       ['Mirror Coat', 'Helping Hand'],
       ['Draco Meteor', 'Chilling Water', 'Lunge', 'Nasty Plot'],
       ['Outrage', 'Hyper Beam', 'Soak'],
+      ['Muddy Water', 'Icy Wind', 'Dragon Cheer'],
     ],
   }),
   'potw-979': ensurePkmnBuilder({
@@ -1839,6 +1852,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Megahorn', 'Sunny Day'],
       ['Heavy Slam', 'Roar'],
+      ['Earth Power', 'Throat Chop', 'Scary Face'],
     ],
   }),
   'potw-985': ensurePkmnBuilder({
@@ -1962,6 +1976,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Megahorn', 'Electric Terrain'],
       ['Wild Charge', 'Metal Sound'],
+      ['Earth Power', 'Zen Headbutt', 'Scary Face'],
       // var3 should all have E-Terrain/S-Day
     ],
   }),
@@ -2216,7 +2231,8 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Body Press', 'Charm'], // Tablets of Ruin
-      ['Hex', 'Mean Look']
+      ['Hex', 'Mean Look'],
+      ['Seed Bomb', 'Zen Headbutt', 'Stun Spore'],
     ],
   }),
   'potw-1002': ensurePkmnBuilder({
@@ -2236,6 +2252,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Sacred Sword', 'Screech'], // Sword of Ruin
       ['Psychic Fangs', 'Snowscape'],
+      ['Throat Chop', 'Acrobatics', 'Swords Dance'],
     ]
   }),
   'potw-1003': ensurePkmnBuilder({
@@ -2256,6 +2273,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Rock Slide', 'Eerie Impulse'], // Vessel of Ruin
       ['Heavy Slam', 'Whirlwind'],
+      ['Earth Power', 'Zen Headbutt', 'Spikes'],
     ],
   }),
   'potw-1004': ensurePkmnBuilder({
@@ -2275,6 +2293,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Bounce', 'Fake Tears'], // Beads of Ruin
       ['Psychic', 'Mean Look'],
+      ['Heat Wave', 'Zen Headbutt', 'Will-O-Wisp'],
     ],
   }),
   'potw-1005': ensurePkmnBuilder({
@@ -2338,6 +2357,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Flare Blitz', 'Sunny Day'],
       ['Dragon Cheer', 'Heavy Slam'],
+      ['Iron Head', 'Roar'],
     ],
   }),
   'potw-1008': ensurePkmnBuilder({
@@ -2359,6 +2379,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Overheat', 'Electric Terrain'],
       ['Dragon Cheer', 'Flash Cannon'],
+      ['Zen Headbutt', 'Eerie Impulse'],
     ],
   }),
   'potw-1009': ensurePkmnBuilder({
@@ -2591,6 +2612,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Flare Blitz', 'Crush Claw', 'Burning Bulwark'],
+      ['Dragon Tail', 'Smart Strike', 'Morning Sun'],
       // var3 is Sunny Day
     ],
   }),
@@ -2648,6 +2670,7 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Sacred Sword', 'Electric Terrain'],
+      ['Steel Beam', 'Focus Blast', 'Quick Guard'],
     ],
   }),
   'potw-1024': ensurePkmnBuilder({
