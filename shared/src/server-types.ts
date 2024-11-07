@@ -468,12 +468,12 @@ export namespace F {
     }
   }
 
-  namespace AuctionRemove {
-    interface Req {
+  export namespace AuctionRemove {
+    export interface Req {
       auctionId: string
     }
   
-    interface Res {
+    export interface Res {
       ok: 'ok'
     }
   }  

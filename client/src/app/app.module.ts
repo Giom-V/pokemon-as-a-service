@@ -110,6 +110,7 @@ import { TeraTypeBoxComponent } from './ui/tera-type-box/tera-type-box.component
 import { PokeballSpinnerComponent } from './ui/pokeball-spinner/pokeball-spinner.component';
 import { TextIndicatorComponent } from './ui/text-indicator/text-indicator.component';
 import { PokegearCompanionComponent } from './ui/pokegear-companion/pokegear-companion.component';
+import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.component';
 
 @NgModule({
   declarations: [
@@ -195,6 +196,7 @@ import { PokegearCompanionComponent } from './ui/pokegear-companion/pokegear-com
     PokeballSpinnerComponent,
     TextIndicatorComponent,
     PokegearCompanionComponent,
+    PageAuctionsComponent,
   ],
   imports: [
     BrowserModule,

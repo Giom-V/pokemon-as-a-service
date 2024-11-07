@@ -65,6 +65,8 @@ interface Gate {
   raids: boolean
   craft: boolean
   voyages: boolean
+  auctions: boolean
+  pwt: boolean
 }
 
 @Component({
@@ -101,6 +103,8 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     raids: false,
     craft: false,
     voyages: false,
+    auctions: false,
+    pwt: false,
   }
   achievementEvents: AchievementEvent[] = []
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -215,6 +219,8 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
         this.gate.craft = user.items['craftingkit'] > 0
         this.gate.voyages = user.items['voyagepass'] > 0
+        this.gate.auctions = this.engagement.isNextUi
+        this.gate.pwt = this.engagement.isNextUi
 
         this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
           .filter(([, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)

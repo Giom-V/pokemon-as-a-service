@@ -4,6 +4,9 @@ import {F, Users, AuctionListing, AuctionState, PublicAuction} from '../../share
 import {CATCH_CHARM_SV} from '../../shared/src/quests'
 import {ITEMS} from '../../shared/src/items-list'
 import {salamander} from '@fleker/salamander'
+import {FieldValue} from '@google-cloud/firestore'
+import { sendNotification } from './notifications'
+import { item } from '../../shared/src/sprites'
 
 const _db = admin.firestore()
 const db = salamander(_db)
@@ -30,7 +33,19 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
       throw new functions.https.HttpsError('failed-precondition',
         `You do not have enough ${item} to sell`)
     }
-    // TODO: Some auctions cost a fee
+    // If the item has a sell value, they will be allowed to start the bid at a
+    // lower value. However, they will then have to pay to post a listing of
+    // (sell price + 1). Players may do this for charitable reasons, but this
+    // shouldn’t be used as a way to resell items to the store for a profit.
+    if (ITEMS[item].sell > startingBid) {
+      const listingCost = ITEMS[item].sell + 1
+      if (user.items.pokeball! < listingCost) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You must pay ${listingCost} to list this, which you do not have`)
+      }
+      user.items.pokeball! -= listingCost
+    }
+
     if (!user.hiddenItemsFound.includes(CATCH_CHARM_SV)) {
       throw new functions.https.HttpsError('failed-precondition',
         'You have not unlocked this feature yet')
@@ -98,6 +113,10 @@ export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req,
       throw new functions.https.HttpsError('failed-precondition',
         `You do not have enough PokéBalls for this listing ${data.newBid}`)
     }
+    if (!user.hiddenItemsFound.includes(CATCH_CHARM_SV)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You have not unlocked this feature yet')
+    }
 
     // Update bid
     auction.finalBid = data.newBid
@@ -115,27 +134,173 @@ export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req,
   }
 })
 
-export const auction_remove = functions.https.onCall(async (data, context) => {
+export const auction_remove = functions.https.onCall(async (data: F.AuctionRemove.Req, context): Promise<F.AuctionRemove.Res> => {
+  const userId = context.auth!.uid
 
+  await db.runTransaction(async t => {
+    const auctionRef = db.collection('auctions').doc(data.auctionId)
+    const auctionDoc = await t.get<AuctionListing>(auctionRef)
+    const auction = auctionDoc.data()
+
+    // Only the owner can delete an auction
+    if (auction.userId !== userId) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You are not allowed to remove this auction listing')
+    }
+    // Only active auctions can be deleted
+    if (auction.state !== AuctionState.CREATED) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You cannot remove a non-active listing')
+    }
+
+    auction.state = AuctionState.REMOVED
+    await t.update(auctionRef, auction)
+
+    // Update public doc
+    const pubRef = db.collection('auctions').doc('_public')
+    const pubDoc = await t.get<any>(pubRef)
+    const pub = pubDoc.data()
+    pub[data.auctionId] = FieldValue.delete()
+    await t.update(pubRef, pub)
+  })
+
+  return { ok: 'ok' }
 })
 
-async function rebuildAuctionCatalog(id?: string, listing?: AuctionListing) {
-  if (id !== undefined && listing !== undefined) {
-    return await db.runTransaction(async t => {
-      const pubRef = db.collection('auctions').doc('_public')
-      const pubDoc = await t.get<PublicAuction>(pubRef)
-      const pub = pubDoc.data()
-      pub[id] = {
-        timestampEnd: listing.timestampEnd,
-        currentBid: listing.finalBid ?? listing.startingBid,
-        label: `${ITEMS[listing.item]} ×${listing.count}`,
-        bids: listing.bids,
-      }
-      await t.update(pubRef, pub)
-    })
-  }
-  // TODO: Rebuild the entire DB
+async function rebuildAuctionCatalog(id: string, listing: AuctionListing) {
+  return await db.runTransaction(async t => {
+    const pubRef = db.collection('auctions').doc('_public')
+    const pubDoc = await t.get<PublicAuction>(pubRef)
+    const pub = pubDoc.data()
+    pub[id] = {
+      timestampEnd: listing.timestampEnd,
+      currentBid: listing.finalBid ?? listing.startingBid,
+      label: `${ITEMS[listing.item]} ×${listing.count}`,
+      bids: listing.bids,
+    }
+    await t.update(pubRef, pub)
+  })
 }
 
-const auction_cron = async () => {}
+// Run at the 30th minute of every hour, just like voyages
+export const auction_cron = functions.pubsub.schedule('30 * * * *').onRun(async () => {
+  // 1. Query all valid auctions
+  const auctionsToComplete = await db.collection('auctions')
+    .where('state', '==', AuctionState.CREATED)
+    .where('timestampEnd', '<', Date.now())
+    .get<AuctionListing>()
+  const auctions = auctionsToComplete.docs
+  const promises: Promise<unknown>[] = []
 
+  // 2. If auctions have buyer, do transaction
+  for (const auction of auctions) {
+    const auctionData = auction.data()
+    if (!auctionData.userBuyerId) continue
+
+    promises.push(db.runTransaction(async t => {
+      const buyerRef = db.collection('users').doc(auctionData.userBuyerId!)
+      const buyerDoc = await t.get<Users.Doc>(buyerRef)
+      const buyer = buyerDoc.data()
+  
+      const sellerRef = db.collection('users').doc(auctionData.userId)
+      const sellerDoc = await t.get<Users.Doc>(sellerRef)
+      const seller = sellerDoc.data()
+  
+      // Move PokeBalls from _Buyer_ to _Seller_
+      seller.items.pokeball! += auctionData.finalBid
+      buyer.items.pokeball! -= auctionData.finalBid
+      if (buyer.items[auctionData.item]) {
+        buyer.items[auctionData.item]! += auctionData.count
+      } else {
+        buyer.items[auctionData.item] = auctionData.count
+      }
+      seller.auctionsSold = seller.auctionsSold ? seller.auctionsSold + 1 : 1
+      buyer.auctionsBought = buyer.auctionsBought ? buyer.auctionsBought + 1 : 1
+  
+      // Close auction
+      const auctionRef = db.collection('auctions').doc(auction.id)
+      await t.update<AuctionListing>(auctionRef, { state: AuctionState.COMPLETED })
+
+      // Send Notifications
+      const label = ITEMS[auctionData.item].label
+      try {
+        sendNotification(buyer, {
+          title: `You've won the ${label} Auction!`,
+          category: 'PLAYER_EVENT',
+          body: `${label} x${auctionData.count} have been placed in your bag`,
+          link: `/multiplayer/auctions`,
+          icon: item(auctionData.item),
+        })
+      } catch (e) {
+        console.error(`Could not send ready notification to ${buyer.ldap}`)
+      }
+      t.update<Users.Doc>(buyerRef, {
+        notifications: buyer.notifications,
+      })
+
+      try {
+        sendNotification(seller, {
+          title: `Your ${label} auction has completed`,
+          category: 'PLAYER_EVENT',
+          body: `The highest bidder was for ${auctionData.finalBid}. They've been deposited in your account.`,
+          link: `/multiplayer/auctions`,
+          icon: item(auctionData.item),
+        })
+      } catch (e) {
+        console.error(`Could not send ready notification to ${buyer.ldap}`)
+      }
+      t.update<Users.Doc>(sellerRef, {
+        notifications: seller.notifications,
+      })
+    }))
+  }
+
+  // 3. If auctions do not have buyer, issue refund
+  for (const auction of auctions) {
+    const auctionData = auction.data()
+    if (auctionData.userBuyerId) continue
+
+    promises.push(db.runTransaction(async t => { 
+      const sellerRef = db.collection('users').doc(auctionData.userId)
+      const sellerDoc = await t.get<Users.Doc>(sellerRef)
+      const seller = sellerDoc.data()
+  
+      seller.items[auctionData.item]! += auctionData.count
+  
+      // Close auction
+      const auctionRef = db.collection('auctions').doc(auction.id)
+      await t.update<AuctionListing>(auctionRef, { state: AuctionState.COMPLETED })
+
+      // Send Notification
+      try {
+        const label = ITEMS[auctionData.item].label
+        sendNotification(seller, {
+          title: `Your ${label} auction has expired`,
+          category: 'PLAYER_EVENT',
+          body: `Sorry, nobody placed a bid on it. As such, it's been returned to you.`,
+          link: `/multiplayer/auctions`,
+          icon: item(auctionData.item),
+        })
+      } catch (e) {
+        console.error(`Could not send ready notification to ${seller.ldap}`)
+      }
+      t.update<Users.Doc>(sellerRef, {
+        notifications: seller.notifications,
+      })
+    }))
+  }
+
+  // 4. Update auction catalog
+  promises.push(db.runTransaction(async t => {
+    const pubRef = db.collection('auctions').doc('_public')
+    const pubDoc = await t.get<any>(pubRef)
+    const pub = pubDoc.data()
+    for (const auction of auctions) {
+      pub[auction.id] = FieldValue.delete()
+    }
+    await t.update(pubRef, pub)    
+  }))
+
+  // 5. Settle everything
+  await Promise.allSettled(promises)
+})
