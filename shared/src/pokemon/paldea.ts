@@ -1111,6 +1111,7 @@ export const paldeaBuilder = {
       ['Headbutt', 'Growth'],
       ['Grass Knot', 'Super Fang', 'Ingrain'],
       ['Zen Headbutt', 'Rage Powder'],
+      ['Razor Leaf', 'Leer'],
     ],
   }),
   'potw-952': ensurePkmnBuilder({
@@ -1132,6 +1133,7 @@ export const paldeaBuilder = {
       ['Super Fang', 'Spicy Extract'],
       ['Grass Knot', 'Stomping Tantrum', 'Ingrain'],
       ['Zen Headbutt', 'Seed Bomb', 'Rage Powder'],
+      ['Razor Leaf', 'Burning Jealousy', 'Grassy Terrain'],
     ],
   }),
   'potw-953': ensurePkmnBuilder({
@@ -1516,6 +1518,7 @@ export const paldeaBuilder = {
       ['Self-Destruct', 'Spikes'],
       ['Energy Ball', 'Spiky Shield'],
       ['Earth Power', 'Acid Armor'],
+      ['Sludge Wave', 'Dazzling Gleam', 'Toxic'],
     ],
   }),
   'potw-970': ensurePkmnBuilder({
@@ -1538,6 +1541,7 @@ export const paldeaBuilder = {
       ['Self-Destruct', 'Toxic Spikes'],
       ['Energy Ball', 'Spiky Shield'],
       ['Earth Power', 'Acid Armor'],
+      ['Rock Slide', 'Sludge Wave', 'Dazzling Gleam', 'Toxic'],
     ],
   }),
   'potw-971': ensurePkmnBuilder({
