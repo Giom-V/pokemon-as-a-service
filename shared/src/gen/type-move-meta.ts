@@ -445,7 +445,7 @@ export const MoveTypeMap = {
    "Moongeist Beam": { name: "Moongeist Beam", type: 'Ghost' as Type, attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user attacks with a ray formed by lunar energy." },
    "Moonlight": { name: "Moonlight", type: 'Fairy' as Type, attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user repairs damage with moonlight. The amount healed depends on the sun's strength." },
    "Morning Sun": { name: "Morning Sun", type: 'Normal' as Type, attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user repairs damage with sunlight. The amount healed depends on the sun's strength." },
-   "Mortal Spin": { name: "Mortal Spin", type: 'Normal' as Type, attackKey: 'attack', power: 0.5, accuracy: 1, flavor: "Items on the field are removed. Anyone struck is now poisoned by venomous crystals." },
+   "Mortal Spin": { name: "Mortal Spin", type: 'Poison' as Type, attackKey: 'attack', power: 0.5, accuracy: 1, flavor: "Items on the field are removed. Anyone struck is now poisoned by venomous crystals." },
    "Mountain Gale": { name: "Mountain Gale", type: 'Ice' as Type, attackKey: 'attack', power: 1.2, accuracy: 0.85, flavor: "The user draws upon the mountain permafrost to strike the opponent with ice. The target might flinch." },
    "Mud-Slap": { name: "Mud-Slap", type: 'Ground' as Type, attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The user throws mud at the target. Their accuracy drops." },
    "Mud Bomb": { name: "Mud Bomb", type: 'Ground' as Type, attackKey: 'spAttack', power: 1.1, accuracy: 0.85, flavor: "The user spits up a sphere of mud and whacks the target. Their accuracy may drop." },

@@ -6808,11 +6808,11 @@ export const Movepool: Movepool = {
     accuracy: 1,
     attackKey: 'attack',
     defenseKey: 'defense',
-    criticalHit: 0,
+    criticalHit: 1,
     power: 0.5,
-    type: 'Normal',
+    type: 'Poison',
     flavor: 'Items on the field are removed. Anyone struck is now poisoned by venomous crystals.',
-    aoe: 'Nearby Opponents', zMoveFx: 'AccBuff1',
+    aoe: 'Nearby Opponents', zMoveFx: 'AccBuff1', contact: true,
     onAfterMove: (inp) => {
       const {field, prefix} = inp
       const log = new Log()
@@ -6824,6 +6824,8 @@ export const Movepool: Movepool = {
       field.sides[prefix].sharpSteel = false
       field.sides[prefix].stickyWeb = false
       log.push(Poison(inp, 1))
+      removeCondition(inp.caster, 'Seeded')
+      removeCondition(inp.caster, 'Bound')
       return log
     }
   },
