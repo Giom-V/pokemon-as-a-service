@@ -60,8 +60,8 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.display') showSplash = 'block'
   @HostBinding('class.clear') clear = false
   @ViewChild('droppings') droppings: ElementRef<HTMLImageElement>
-  appVersion: string = 'v3.9.35'
-  appPubDate: string = '2024-11-06'
+  appVersion: string = 'v3.9.36'
+  appPubDate: string = '2024-11-13'
   uid?: string
   needLogin: boolean = false
   selectedTip: string = '...'
@@ -80,10 +80,10 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
       console.log(`Need login: ${this.needLogin}`)
       if (res.user) {
         setTimeout(() => {
-          // this.clear = true
+          this.clear = true
           setTimeout(() => {
-            // this.showSplash = 'none'
-            // this.isLoaded = true
+            this.showSplash = 'none'
+            this.isLoaded = true
           }, 500)
         }, 1000)
       }
