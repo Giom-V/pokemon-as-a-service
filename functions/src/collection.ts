@@ -122,7 +122,7 @@ const lureBallMapping: Record<LureId, PokeballId[]> = {
   glimmeringcharm: ['dreamball'],
 }
 
-exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res> => {
+exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res | F.Throw.DebugRes> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -221,6 +221,10 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
         pokeball: bait ? pokeball : '',
       })
       const availablePokemon = deduplicate(encounter, user.pokemon, duplicates, !!lure)
+      if (data.debug?.uid) {
+        // DEBUG STATE: Print available Pokemon
+        return {availablePokemon}
+      }
   
       if (availablePokemon.length === 0) {
         throw new functions.https.HttpsError('out-of-range',
@@ -456,6 +460,14 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
     }
   })
   const {selectedPokemon, badge, holdItem, holdItemQuantity, availablePokemon, balls, lastLocations} = txnRes
+  if (data.debug?.uid) {
+    // Bail without full response
+    return {
+      debug: {
+        availablePokemon
+      }
+    }
+  }
   const url = Sprite.pkmn(selectedPokemon)
   const details = await Utils.getPokemonDetails(selectedPokemon)
   let html = `<img src="${url}" /><br>

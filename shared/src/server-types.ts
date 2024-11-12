@@ -996,6 +996,16 @@ export namespace F {
        * @see [Bait doc](https://docs.google.com/document/d/1aQ1lccf9nZpnP2sO_eoTfm7RAVX_AURX34QTgyr176M/edit)
        */
       bait?: ItemId
+      /**
+       * To help debug this function, particularly the encounter pools, one
+       * is able to pass in debug settings in order to quickly exit the
+       * function with a debug response. If this value is present, the function
+       * is in a _debug state_ and a Pokemon won't actually be caught nor
+       * will any resources be used up.
+       */
+      debug?: {
+        uid: string
+      }
     }
 
     export interface Res {
@@ -1026,6 +1036,10 @@ export namespace F {
         /** If less than what client has, note this in UI */
         remaining: number
       }
+      debug: any
+    }
+
+    export interface DebugRes {
       debug: any
     }
   }
