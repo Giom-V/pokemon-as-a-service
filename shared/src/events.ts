@@ -720,7 +720,7 @@ export const Events = {
     title: 'World Kindness Day',
     description: 'Can we just have one day where people are kind to each other?',
     frequentSpecies: [],
-    encounterHoldItems: ['tr-Helping Hand'],
+    encounterHoldItems: ['tr-Power Split'],
     other: [
       'Togetic may appear in Great Balls',
       'Togekiss may appear in Ultra Balls',
