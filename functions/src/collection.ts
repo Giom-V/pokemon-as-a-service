@@ -151,7 +151,10 @@ exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promi
       `Category of Pokémon ${pokeball} is invalid`);
   }
   const txnRes = await db.runTransaction(async (transaction) => {
-    const ref = db.collection('users').doc(userId)
+    // We can inject a debug point here.
+    // This will also cause the function to exit early before modifying the
+    // user doc.
+    const ref = db.collection('users').doc(data.debug?.uid ?? userId)
     const doc = await transaction.get<Users.Doc>(ref)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
