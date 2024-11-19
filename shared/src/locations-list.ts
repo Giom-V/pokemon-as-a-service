@@ -1871,7 +1871,7 @@ export const Globe = {
   'US-SJC': assert<Location>({
     label: 'San Jose', region: 'North America', terrain: 'Urban', flag: '🇺🇸', id: 157,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
-    latitude: 33.34, longitude: -121.89,
+    latitude: 32.20, longitude: -121.53,
     fact: 'The first radio broadcasting station was placed in this city.',
     weatherSpring:{Thunderstorm:0.05,Rain:0.025,Cloudy:0.125,'Heat Wave':0.05},
     weatherSummer:{Cloudy:0.1,Rain:0.01,Thunderstorm:0.06,'Heat Wave':0.075},
