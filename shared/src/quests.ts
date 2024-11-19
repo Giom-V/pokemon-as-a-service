@@ -1591,12 +1591,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'arceus2',
-  badge: 'potw-493-shiny',
-  boss: Potw(P.Arceus, {shiny: true, var: 2}),
-  title: 'Mightiest Arceus',
+  dbKey: 'victini2',
+  badge: 'potw-494-shiny',
+  boss: Potw(P.Victini, {shiny: true, var: 2}),
+  title: 'Mightiest Victini',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Arceus.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Victini.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
