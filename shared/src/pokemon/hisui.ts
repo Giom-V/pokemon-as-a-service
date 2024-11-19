@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const hisuiBuilder = {
   'potw-058-hisuian': ensurePkmnBuilder({
     species: 'Growlithe', type1: 'Fire', type2: 'Rock', 
-    tiers: ['Arceus Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'Arceus Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 22.7,
     eggBase: 'potw-058-hisuian', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-059-hisuian'],
