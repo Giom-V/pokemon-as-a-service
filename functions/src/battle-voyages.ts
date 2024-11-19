@@ -29,7 +29,7 @@ const FieldValue = admin.firestore.FieldValue
 export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!
   const userRef = db.collection('users').doc(uid)
-  const {voyage} = await db.runTransaction(async t => {
+  const {docId} = await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     // 1. Verify the user can create this voyage.
@@ -93,17 +93,18 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
         `You are already in ${Object.keys(voyagesActive).length} voyages`)
     }
 
-    return {voyage}
-  })
+    const doc = await db.collection('voyages').add<Doc>(voyage)
 
-  const doc = await db.collection('voyages').add<Doc>(voyage)
-  await userRef.update({
-    [`voyagesActive.${voyage.vid}`]: doc.id
+    await t.update(userRef, {
+      [`voyagesActive.${voyage.vid}`]: doc.id
+    })
+
+    return {docId: doc.id}
   })
 
   return {
     voyage: data.voyage,
-    docId: doc.id,
+    docId,
   }
 })
 
