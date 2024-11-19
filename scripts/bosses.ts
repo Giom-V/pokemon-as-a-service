@@ -4671,7 +4671,7 @@ export const bosses = [
     Potw(P.Rapidash, {var:2}),
     Potw(P.Great_Tusk, {var:2}),
     Potw(P.Skarmory, {var:3}),
-    Potw(P.Iron_Jugulis, {var:1}),
+    Potw(P.Iron_Jugulis, {var:2}),
     Potw(P.Escavalier, {var:4}),
     Potw(P.Flutter_Mane, {var:2}),
     Potw(P.Kecleon, {var:2}),
@@ -4981,8 +4981,10 @@ export const bosses = [
     Potw(P.Sudowoodo, {var:4}),
     Potw(P.Corviknight, {var:1}),
     Potw(P.Beautifly, {var:3}),
+    Potw(P.Muk, {var:1, form:'alolan'}),
   ],
   [
+    // Nov 2024
     Potw(P.Arceus, {var:2}),
     Potw(P.Skeledirge, {var:2}),
     Potw(P.Quaquaval, {var:1}),
@@ -5113,6 +5115,26 @@ export const bosses = [
     Potw(P.Vivillon, {var:3}),
     Potw(P.Braviary, {var:4}),
     Potw(P.Dhelmise, {var:3}),
+    Potw(P.Maushold, {var:4}),
+    Potw(P.Sneasler, {var:1}),
+    Potw(P.Squawkabilly, {var:4}),
+    Potw(P.Volcarona, {var:1}),
+    Potw(P.Pawmot, {var:4}),
+    Potw(P.Cofagrigus, {var:3}),
+    Potw(P.Arboliva, {var:4}),
+    Potw(P.Snorlax, {var:4}),
+    Potw(P.Grafaiai, {var:4}),
+    Potw(P.Rotom, {var:4}),
+    Potw(P.Mabosstiff, {var:4}),
+    Potw(P.Indeedee, {var:1}),
+    Potw(P.Wugtrio, {var:4}),
+    Potw(P.Bronzong, {var:3}),
+    Potw(P.Tinkaton, {var:4}),
+    Potw(P.Bouffalant, {var:4}),
+    Potw(P.Tauros, {var:4, form:'combat_breed'}),
+    Potw(P.Tauros, {var:4, form:'blaze_breed'}),
+    Potw(P.Tauros, {var:4, form:'aqua_breed'}),
+    Potw(P.Klawf, {var:4}),
   ]
 ]
 
@@ -5128,7 +5150,10 @@ const formsToIgnore = [
   'eternal', 'page', 'brin', 'noice_face', 'three_segment',
   'crowned_sword', 'crowned_shield', 'eternamax', 'hangry',
   'family_of_three', 'family_of_four', 'hero', 'zero',
-  'terastal', 'stellar',
+  'terastal', 'stellar', 'ordinary', 'resolute', 'aria', 'pirouette',
+  'confined', 'unbound', 'ice_rider', 'shadow_rider',
+  'indigo_core', 'orange_core', 'red_core', 'violet_core', 'yellow_core',
+  'green_core', 'blue_core', 'land', 'sky', 'galarian_zen', 'school',
 ]
 
 function getEvolvedBossesOnly() {
@@ -5259,7 +5284,7 @@ if (pid === 'never') {
     'Squirtle', 'Totodile', 'Mudkip', 'Piplup', 'Wynaut',
     'Azurill', 'Oshawott', 'Froakie', 'Combee', 'Drowzee',
     'Dunsparce', 'Girafarig', 'Duraludon', 'Ursaring', 'Stantler',
-    'Pichu',
+    'Pichu', 'Primeape', 'Bisharp', 'Salandit', 'Meltan',
   ]
 
   const getFor = (month) => {
@@ -5267,7 +5292,9 @@ if (pid === 'never') {
     for (const [key, value] of Object.entries(bossMap)) {
       if (value === month) {
         const db = get(key)!
+        const bstr = new TeamsBadge(key)
         if (skipSpecies.includes(db.species)) continue
+        if (formsToIgnore.includes(bstr.form)) continue
         console.log(`${db.species} (${db.type1}/${db.type2}) [${key}]`)
       }
     }

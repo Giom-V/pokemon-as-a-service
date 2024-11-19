@@ -5566,6 +5566,7 @@ export const kantoBuilder = {
       ['Flamethrower', 'Thunderbolt', 'Ice Beam'],
       ['Psyshock', 'Aura Sphere', 'Fissure', 'Transform'],
       ['Zen Headbutt', 'Vacuum Wave', 'Power Gem', 'Ally Switch'],
+      ['Psychic Noise', 'Misty Explosion', 'Breaking Swipe', 'Life Dew'],
     ],
     spDefense: 100,
     spAttack: 100,

@@ -2037,7 +2037,7 @@ export const alolaBuilder = {
     novelMoves: [[],
       ['Overheat', 'Body Slam', 'Shell Trap'],
       ['Heat Crash', 'Dragon Tail', 'Lash Out', 'Shell Smash'],
-      ['Iron Head', 'Wide Guard'],
+      ['Iron Head', 'Block'],
       ['Brutal Swing', 'Outrage', 'Heat Wave', 'Wide Guard'],
     ]
   }),

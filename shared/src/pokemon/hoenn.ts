@@ -3865,6 +3865,7 @@ export const hoennBuilder = {
       ['Doom Desire', 'Water Pulse', 'Cosmic Power'],
       ['Steel Beam', 'Meteor Beam', 'Life Dew'],
       ['Zen Headbutt', 'Signal Beam', 'Ally Switch'],
+      ['Psychic Noise', 'Dazzling Gleam', 'Refresh'],
     ],
   }),
   'potw-386': ensurePkmnBuilder({
@@ -3893,6 +3894,7 @@ export const hoennBuilder = {
       ['Charge Beam', 'Flash Cannon', 'Light Screen'],
       ['Aerial Ace', 'Ice Punch', 'Reflect'],
       ['Zen Headbutt', 'Signal Beam', 'Ally Switch'],
+      ['Psychic Noise', 'Brutal Swing', 'Rock Slide', 'Recover'],
     ],
   }),
   'potw-386-attack': ensurePkmnBuilder({
@@ -3907,6 +3909,7 @@ export const hoennBuilder = {
       ['Focus Blast', 'Charge Beam', 'Nasty Plot'],
       ['Ice Punch', 'Thunder Punch', 'Swords Dance'],
       ['Zen Headbutt', 'Throat Chop', 'Psychic Terrain'],
+      ['Psychic Noise', 'Brutal Swing', 'Rock Slide', 'Pain Split'],
     ],
   }),
   'potw-386-defense': ensurePkmnBuilder({
@@ -3921,6 +3924,7 @@ export const hoennBuilder = {
       ['Energy Ball'],
       ['Knock Off', 'Light Screen', 'Iron Defense'],
       ['Zen Headbutt', 'Ice Punch', 'Teleport'],
+      ['Psychic Noise', 'Brutal Swing', 'Rock Slide', 'Recover'],
     ],
   }),
   'potw-386-speed': ensurePkmnBuilder({
@@ -3935,6 +3939,7 @@ export const hoennBuilder = {
       ['Thunderbolt'],
       ['Icy Wind', 'Rock Tomb', 'Agility'],
       ['Zen Headbutt', 'Signal Beam', 'Toxic Spikes'],
+      ['Psychic Noise', 'Brutal Swing', 'Rock Slide', 'Recycle'],
     ],
   }),
 }

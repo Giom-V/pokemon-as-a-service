@@ -57,138 +57,138 @@ export interface RaidBoss {
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Potw(P.Bramblin, {var:4})
+      species: Potw(P.Tandemaus, {var:4})
     }, {
-      species: Potw(P.Stunky, {var:2})
+      species: Potw(P.Sneasel, {var:1,form:'hisuian'})
     }],
     2: [{
-      species: Potw(P.Bramblin, {var:4})
+      species: Potw(P.Tandemaus, {var:4})
     }, {
-      species: Potw(P.Stunky, {var:2})
+      species: Potw(P.Sneasel, {var:1,form:'hisuian'})
     }],
     3: [{
-      species: Potw(P.Bramblin, {var:4})
+      species: Potw(P.Tandemaus, {var:4})
     }, {
-      species: Potw(P.Skuntank, {var:2})
+      species: Potw(P.Sneasler, {var:1})
     }]
   },
   'South America': {
     1: [{
-      species: Potw(P.Cyclizar, {var:4})
+      species: Potw(P.Squawkabilly, {var:4,form:'yellow_plumage'})
     }, {
-      species: Potw(P.Minior, {var:2, form:'green_core'})
+      species: Potw(P.Larvesta, {var:1})
     }],
     2: [{
-      species: Potw(P.Cyclizar, {var:4})
+      species: Potw(P.Squawkabilly, {var:4,form:'yellow_plumage'})
     }, {
-      species: Potw(P.Minior, {var:2, form:'green_core'})
+      species: Potw(P.Larvesta, {var:1})
     }],
     3: [{
-      species: Potw(P.Cyclizar, {var:4})
+      species: Potw(P.Squawkabilly, {var:4,form:'yellow_plumage'})
     }, {
-      species: Potw(P.Minior, {var:2, form:'green_core'})
+      species: Potw(P.Larvesta, {var:1})
     }]
   },
   'North Europe': {
     1: [{
-      species: Potw(P.Wooper, {var: 4, form:'paldean'})
+      species: Potw(P.Pawmi, {var: 4})
     }, {
-      species: Potw(P.Falinks, {var:1})
+      species: Potw(P.Yamask, {var:3})
     }],
     2: [{
-      species: Potw(P.Wooper, {var: 4, form:'paldean'})
+      species: Potw(P.Pawmo, {var: 4})
     }, {
-      species: Potw(P.Falinks, {var:1})
+      species: Potw(P.Yamask, {var:3})
     }],
     3: [{
-      species: Potw(P.Clodsire, {var: 4})
+      species: Potw(P.Pawmo, {var: 4})
     }, {
-      species: Potw(P.Falinks, {var:1})
+      species: Potw(P.Cofagrigus, {var:3})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Potw(P.Dondozo, {var: 3})
+      species: Potw(P.Smoliv, {var: 4})
     }, {
-      species: Potw(P.Remoraid, {var:3})
+      species: Potw(P.Munchlax, {var:4})
     }],
     2: [{
-      species: Potw(P.Dondozo, {var: 3})
+      species: Potw(P.Dolliv, {var: 4})
     }, {
-      species: Potw(P.Remoraid, {var:3})
+      species: Potw(P.Snorlax, {var:4})
     }],
     3: [{
-      species: Potw(P.Dondozo, {var: 3})
+      species: Potw(P.Arboliva, {var: 4})
     }, {
-      species: Potw(P.Octillery, {var:3})
+      species: Potw(P.Snorlax, {var:4})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Potw(P.Greavard, {var: 4})
+      species: Potw(P.Shroodle, {var: 4})
     }, {
-      species: Potw(P.Minior, {var: 2, form:'blue_core'})
+      species: Potw(P.Rotom, {var:4})
     }],
     2: [{
-      species: Potw(P.Greavard, {var: 4})
+      species: Potw(P.Shroodle, {var: 4})
     }, {
-      species: Potw(P.Minior, {var: 2, form:'blue_core'})
+      species: Potw(P.Rotom, {var:4})
     }],
     3: [{
-      species: Potw(P.Houndstone, {var: 4})
+      species: Potw(P.Grafaiai, {var: 4})
     }, {
-      species: Potw(P.Minior, {var: 2, form:'blue_core'})
+      species: Potw(P.Rotom, {var:4})
     }]
   },
   'Asia': {
     1: [{
-      species: Potw(P.Poltchageist, {var: 3})
+      species: Potw(P.Maschiff, {var: 4})
     }, {
-      species: Potw(P.Eevee, {var: 3})
+      species: Potw(P.Indeedee, {var: 1})
     }],
     2: [{
-      species: Potw(P.Poltchageist, {var: 3})
+      species: Potw(P.Maschiff, {var: 4})
     }, {
-      species: Potw(P.Eevee, {var: 3})
+      species: Potw(P.Indeedee, {var: 1})
     }],
     3: [{
-      species: Potw(P.Poltchageist, {var: 3})
+      species: Potw(P.Mabosstiff, {var: 4})
     }, {
-      species: Potw(P.Vaporeon, {var: 3})
+      species: Potw(P.Indeedee, {var: 1})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Potw(P.Mantyke, {var:2})
+      species: Potw(P.Wiglett, {var:4})
     }, {
-      species: Potw(P.Eevee, {var:3})
+      species: Potw(P.Bronzor, {var:3})
     }],
     2: [{
-      species: Potw(P.Mantine, {var:2})
+      species: Potw(P.Wiglett, {var:4})
     }, {
-      species: Potw(P.Eevee, {var:3})
+      species: Potw(P.Bronzor, {var:3})
     }],
     3: [{
-      species: Potw(P.Mantine, {var:2})
+      species: Potw(P.Wugtrio, {var:4})
     }, {
-      species: Potw(P.Flareon, {var:3})
+      species: Potw(P.Bronzong, {var:3})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Potw(P.Orthworm, {var:3})
+      species: Potw(P.Tinkatink, {var:4})
     }, {
-      species: Potw(P.Relicanth, {var:3})
+      species: Potw(P.Bouffalant, {var:4})
     }],
     2: [{
-      species: Potw(P.Orthworm, {var:3})
+      species: Potw(P.Tinkatuff, {var:4})
     }, {
-      species: Potw(P.Relicanth, {var:3})
+      species: Potw(P.Bouffalant, {var:4})
     }],
     3: [{
-      species: Potw(P.Orthworm, {var:3})
+      species: Potw(P.Tinkaton, {var:4})
     }, {
-      species: Potw(P.Relicanth, {var:3})
+      species: Potw(P.Bouffalant, {var:4})
     }]
   },
 }
@@ -1424,7 +1424,7 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
 }
 
 // 2-4*
-export let terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
+export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
     2: [{
       species: Potw(P.Sigilyph, {var:4})
@@ -1628,216 +1628,6 @@ export let terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} =
     }, {
       species: Potw(P.Dhelmise, {var:3})
     }],
-  }
-}
-
-if (Date.now() > 1728446400000) {
-  // October 9+
-  terrainBoss = {
-    Bay: {
-      2: [{
-        species: Potw(P.Finneon, {var:3})
-      }, {
-        species: Potw(P.Shellos, {var: 2,form:'west_sea'})
-      }],
-      3: [{
-        species: Potw(P.Finneon, {var:3})
-      }, {
-        species: Potw(P.Shellos, {var: 2,form:'west_sea'})
-      }],
-      4: [{
-        species: Potw(P.Lumineon, {var:3})
-      }, {
-        species: Potw(P.Gastrodon, {var: 2,form:'west_sea'})
-      }]
-    },
-    Beach: {
-      2: [{
-        species: Potw(P.Marill, {var:1})
-      }, {
-        species: Potw(P.Slowpoke, {var: 3})
-      }],
-      3: [{
-        species: Potw(P.Marill, {var:1})
-      }, {
-        species: Potw(P.Slowpoke, {var: 3})
-      }],
-      4: [{
-        species: Potw(P.Azumarill, {var:1})
-      }, {
-        species: Potw(P.Slowking, {var: 3})
-      }]
-    },
-    Mountain: {
-      2: [{
-        species: Potw(P.Crabrawler, {var:3})
-      }, {
-        species: Potw(P.Riolu, {var:2})
-      }],
-      3: [{
-        species: Potw(P.Crabrawler, {var:3})
-      }, {
-        species: Potw(P.Riolu, {var:2})
-      }],
-      4: [{
-        species: Potw(P.Crabominable, {var:3})
-      }, {
-        species: Potw(P.Lucario, {var:2})
-      }],
-    },
-    Tropical: {
-      2: [{
-        species: Potw(P.Comfey, {var:2})
-      }, {
-        species: Potw(P.Gulpin, {var:3})
-      }],
-      3: [{
-        species: Potw(P.Comfey, {var:2})
-      }, {
-        species: Potw(P.Gulpin, {var:3})
-      }],
-      4: [{
-        species: Potw(P.Comfey, {var:2})
-      }, {
-        species: Potw(P.Swalot, {var:3})
-      }],
-    },
-    Rural: {
-      2: [{
-        species: Potw(P.Charcadet, {var:3})
-      }, {
-        species: Potw(P.Meditite, {var:4})
-      }],
-      3: [{
-        species: Potw(P.Charcadet, {var:3})
-      }, {
-        species: Potw(P.Meditite, {var:4})
-      }],
-      4: [{
-        species: Potw(P.Charcadet, {var:3})
-      }, {
-        species: Potw(P.Medicham, {var:4})
-      }],
-    },
-    Desert: {
-      2: [{
-        species: Potw(P.Flittle, {var:4})
-      }, {
-        species: Potw(P.Rhyhorn, {var:2})
-      }],
-      3: [{
-        species: Potw(P.Flittle, {var: 4})
-      }, {
-        species: Potw(P.Rhydon, {var:2})
-      }],
-      4: [{
-        species: Potw(P.Espathra, {var: 4})
-      }, {
-        species: Potw(P.Rhyperior, {var:2})
-      }],
-    },
-    Grasslands: {
-      2: [{
-        species: Potw(P.Fidough, {var:3})
-      }, {
-        species: Potw(P.Drifloon, {var:4})
-      }],
-      3: [{
-        species: Potw(P.Fidough, {var:3})
-      }, {
-        species: Potw(P.Drifloon, {var:4})
-      }],
-      4: [{
-        species: Potw(P.Dachsbun, {var:3})
-      }, {
-        species: Potw(P.Drifblim, {var:4})
-      }],
-    },
-    Gardens: {
-      2: [{
-        species: Potw(P.Toedscool, {var:4})
-      }, {
-        species: Potw(P.Milcery, {var:1})
-      }],
-      3: [{
-        species: Potw(P.Toedscool, {var:4})
-      }, {
-        species: Potw(P.Milcery, {var:1})
-      }],
-      4: [{
-        species: Potw(P.Toedscruel, {var:4})
-      }, {
-        species: Potw(P.Alcremie, {var:1})
-      }],
-    },
-    Forest: {
-      2: [{
-        species: Potw(P.Nymble, {var:4})
-      }, {
-        species: Potw(P.Pancham, {var:4})
-      }],
-      3: [{
-        species: Potw(P.Nymble, {var:4})
-      }, {
-        species: Potw(P.Pancham, {var:4})
-      }],
-      4: [{
-        species: Potw(P.Lokix, {var:4})
-      }, {
-        species: Potw(P.Pangoro, {var:4})
-      }],
-    },
-    Urban: {
-      2: [{
-        species: Potw(P.Togedemaru, {var:2})
-      }, {
-        species: Potw(P.Yamask, {var:1})
-      }],
-      3: [{
-        species: Potw(P.Togedemaru, {var:2})
-      }, {
-        species: Potw(P.Yamask, {var:1})
-      }],
-      4: [{
-        species: Potw(P.Togedemaru, {var:2})
-      }, {
-        species: Potw(P.Cofagrigus, {var:1})
-      }]
-    },
-    Rainforest: {
-      2: [{
-        species: Potw(P.Carnivine, {var:2})
-      }, {
-        species: Potw(P.Joltik, {var:4})
-      }],
-      3: [{
-        species: Potw(P.Carnivine, {var:2})
-      }, {
-        species: Potw(P.Joltik, {var:4})
-      }],
-      4: [{
-        species: Potw(P.Carnivine, {var:2})
-      }, {
-        species: Potw(P.Galvantula, {var:4})
-      }],
-    },
-    Oceanic: {
-      2: [{
-        species: Potw(P.Veluza, {var: 3})
-      }, {
-        species: Potw(P.Lapras, {var:1})
-      }],
-      3: [{
-        species: Potw(P.Veluza, {var: 3})
-      }, {
-        species: Potw(P.Lapras, {var:1})
-      }],
-      4: [{
-        species: Potw(P.Veluza, {var: 3})
-      }, {
-        species: Potw(P.Lapras, {var:1})
-      }],
-    }
   }
 }
 

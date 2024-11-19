@@ -3149,6 +3149,7 @@ export const sinnohBuilder = {
       ['Hydro Pump', 'Mud-Slap', 'Blizzard', 'Tail Glow'],
       ['Psychic', 'Grass Knot', 'Scald', 'Heart Swap'],
       ['Liquidation', 'Signal Beam', 'Shadow Ball', 'Take Heart'],
+      ['Surf', 'Disarming Voice', 'Blizzard', 'Heal Bell'],
     ]
   }),
   'potw-491': ensurePkmnBuilder({
@@ -3201,7 +3202,7 @@ export const sinnohBuilder = {
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
       ['Earth Power', 'Sleep Powder'],
-      ['Celebrate'],
+      ['Petal Blizzard', 'Dazzling Gleam', 'Celebrate'],
     ],
   }),
   'potw-492-land': ensurePkmnBuilder({
@@ -3212,19 +3213,12 @@ export const sinnohBuilder = {
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: ['Seed Flare'],
-    moveTMs: [
-      'Hyper Beam', 'Solar Beam', 'Snore', 'Swift', 'Facade', 
-      'Leaf Storm', 'Giga Impact', 'Dazzling Gleam', 'Nature Power', 'Secret Power', 
-      'Protect', 'Swagger', 'Defense Curl', 'Swords Dance', 'Sunny Day', 
-      'Safeguard', 'Quick Attack', 'Tailwind', 'Endeavor', 'Substitute', 
-      'Leech Seed', 'Endure', 'Confide', 'Flash', 'Sweet Scent', 
-      'Grass Whistle', 'Laser Focus', 'Double Team', 
-    ],
+    moveTMs: [],
     novelMoves: [[],
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
       ['Earth Power', 'Sleep Powder'],
-      ['Celebrate'],
+      ['Petal Blizzard', 'Dazzling Gleam', 'Celebrate'],
     ],
   }),
   'potw-492-sky': ensurePkmnBuilder({
@@ -3235,19 +3229,12 @@ export const sinnohBuilder = {
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 103, defense: 75, spAttack: 120, spDefense: 75, speed: 127,
     move: ['Seed Flare', 'Air Slash'],
-    moveTMs: [
-      'Hyper Beam', 'Solar Beam', 'Snore', 'Swift', 'Facade', 
-      'Leaf Storm', 'Giga Impact', 'Dazzling Gleam', 'Nature Power', 'Secret Power', 
-      'Protect', 'Swagger', 'Defense Curl', 'Swords Dance', 'Sunny Day', 
-      'Safeguard', 'Quick Attack', 'Tailwind', 'Endeavor', 'Substitute', 
-      'Leech Seed', 'Endure', 'Confide', 'Flash', 'Sweet Scent', 
-      'Grass Whistle', 'Laser Focus', 'Double Team', 
-    ],
+    moveTMs: [],
     novelMoves: [[],
       ['Dazzling Gleam', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Sweet Kiss'],
       ['Air Cutter', 'Sleep Powder'],
-      ['Lucky Chant'],
+      ['Petal Blizzard', 'Air Cutter', 'Dazzling Gleam', 'Celebrate'],
     ],
   }),
   'potw-493': ensurePkmnBuilder({
@@ -3282,6 +3269,10 @@ export const sinnohBuilder = {
       ['Blizzard', 'Thunder', 'Fire Blast'],
       ['Meteor Beam', 'Steel Beam', 'Signal Beam'],
       ['Power Gem', 'Earth Power', 'Cosmic Power'],
+      ['Hyper Voice', 'Blizzard', 'Outrage', 'Recover'],
     ],
   })
 }
+
+sinnohBuilder['potw-492-land'].moveTMs = sinnohBuilder['potw-492'].moveTMs
+sinnohBuilder['potw-492-sky'].moveTMs = sinnohBuilder['potw-492'].moveTMs
