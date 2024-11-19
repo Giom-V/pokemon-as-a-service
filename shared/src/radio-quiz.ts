@@ -262,7 +262,7 @@ export const Questions: RadioQuestion[] = [{
   answer: 'Sleep',
 }, {
   id: 'gen7.sunflute',
-  question: 'When you play the Sun Flute, what does Cosmomen evolve into?',
+  question: 'When you play the Sun Flute, what does Cosmoem evolve into?',
   options: ['Solgaleo', 'Lunala', 'Necrozma'],
   answer: 'Solgaleo',
 }, {
