@@ -1140,6 +1140,10 @@ export const Inventory: Inventory = {
     onBattleStart: arceusType('Electric'),
     onCasterMove: boostType('Electric')
   },
+  blankplate: {
+    onBattleStart: arceusType('Normal'),
+    onCasterMove: boostType('Normal')
+  },
   airballoon: {
     onBattleStart: (caster) => {
       return new Log()

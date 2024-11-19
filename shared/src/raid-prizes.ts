@@ -84,7 +84,7 @@ const uncommonMap: Record<Type, ItemId[]> = {
 
 const rareMap: Record<Type, ItemId[]> = {
   Bug: ['insectplate', 'zbuginium', 'bugmemory', 'terabug'],
-  Normal: ['pixieplate','znormalium', 'normalgem', 'teranormal'],
+  Normal: ['blankplate','znormalium', 'normalgem', 'teranormal'],
   Fighting: ['fistplate','zfightinium', 'fightingmemory', 'terafighting'],
   Flying: ['skyplate','zflyinium', 'flyingmemory', 'teraflying'],
   Fire: ['flameplate','zfirium', 'firememory', 'terafire'],

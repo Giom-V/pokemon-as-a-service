@@ -1917,6 +1917,7 @@ const ITEMS_BATTLE = {
   stoneplate: HELD_TYPE_ITEM('Stone Plate', 'Rock', 0),
   toxicplate: HELD_TYPE_ITEM('Toxic Plate', 'Poison', 0),
   zapplate: HELD_TYPE_ITEM('Zap Plate', 'Electric', 0),
+  blankplate: HELD_TYPE_ITEM('Blank Plate', 'Normal', 0),
   legendplate: {
     label: 'Legend Plate', category: 'battle',
     description: 'A plate that radiates energy. When held by Arceus, it is able to attain its true potential.',
