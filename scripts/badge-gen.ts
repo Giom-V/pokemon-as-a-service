@@ -142,9 +142,7 @@ echo "
 (async () => {
   try {
     const x: string[] = [
-      // 'potw-419-alpha',
-      // 'potw-419-alpha-shiny',
-      'potw-952-shiny',
+      'potw-925-family_of_three-shiny',
     ]
 
     for (const y of x) {
