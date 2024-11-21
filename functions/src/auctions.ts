@@ -16,6 +16,16 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
 
   // Verify user item
   const {item, startingBid, count} = data
+
+  if (count < 1) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You need to sell at least one item')
+  }
+  if (startingBid < 1) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You need a bid to be at least 1')
+  }
+
   await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(userRef)
@@ -38,7 +48,7 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
     // (sell price + 1). Players may do this for charitable reasons, but this
     // shouldn’t be used as a way to resell items to the store for a profit.
     if (ITEMS[item].sell > startingBid) {
-      const listingCost = ITEMS[item].sell + 1
+      const listingCost = ITEMS[item].sell * count + 1 - startingBid
       if (user.items.pokeball! < listingCost) {
         throw new functions.https.HttpsError('failed-precondition',
           `You must pay ${listingCost} to list this, which you do not have`)
@@ -175,7 +185,8 @@ async function rebuildAuctionCatalog(id: string, listing: AuctionListing) {
     pub[id] = {
       timestampEnd: listing.timestampEnd,
       currentBid: listing.finalBid ?? listing.startingBid,
-      label: `${ITEMS[listing.item]} ×${listing.count}`,
+      item: listing.item.
+      count: listing.count,
       bids: listing.bids,
     }
     await t.update(pubRef, pub)

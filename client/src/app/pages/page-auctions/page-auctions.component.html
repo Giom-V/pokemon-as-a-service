@@ -7,10 +7,71 @@
   <strong>Create a bid</strong>
 
   <p>You can select an item, a quantity, and starting bid.</p>
+
+  <div>
+    <button mat-button raised (click)="openItems()">
+      <mat-icon>business_center</mat-icon>
+      Select Item
+    </button>
+    <br>
+    <strong>How many do you want to auction?</strong>
+    <br>
+    <input type="number" [(ngModel)]="bidQuantity" />
+    <br>
+    <br>
+    <strong>What is your starting bid?</strong>
+    <br>
+    <input type="number" [(ngModel)]="bidStart" />
+    <br>
+    <span class="bid-message">{{bidMessage}}</span>
+    <br>
+    <br>
+    <button mat-button raised (click)="createBid()" [disabled]="disableBidReady || exec.createBid">
+      <mat-icon>upload</mat-icon>
+      <sprite-item *ngIf="bidItem" [item]="bidItem"></sprite-item>
+      x
+      {{bidQuantity}}
+      Create Bid
+    </button>
+  </div>
 </mat-card>
 
-<mat-card>
-  <button mat-button>
+<mat-card *ngIf="!loadedAuctions">
+  <button mat-button [disabled]="exec.loadAuctions" (click)="loadAuctions()">
     Load Live Auctions
   </button>
+  <pokeball-spinner [diameter]="64" *ngIf="exec.loadAuctions"></pokeball-spinner>
 </mat-card>
+
+<div *ngIf="loadedAuctions" class="listing-ctr">
+  <div *ngFor="let a of listings" class="listing">
+    <sprite-item [item]="a[1].item" class="hero"></sprite-item>
+    <span class="label">
+      {{a[1].label}}
+    </span>
+    <span class="bids">
+      <span class="dot">
+        {{a[1].bids}}
+      </span>
+      Bids |
+    </span>
+    <span class="current">
+      Currently at
+      <span class="dot">
+        {{a[1].currentBid}}
+      </span>
+      <sprite-item item="pokeball" class="pkball"></sprite-item>
+    </span>
+    <span class="ends">
+      Ends in 
+      {{
+        endsIn(a[1].timestampEnd)
+      }}
+    </span>
+    <button mat-button raised class="bid" [disabled]="exec.placeBid" (click)="placeBid(a[0])">
+      Place a bid
+    </button>
+  </div>
+</div>
+
+<dialog-items #items [multiuse]="false" [max]="1"></dialog-items>

@@ -162,3 +162,9 @@ export const admin_sync_cron = google.admin_sync_cron
 import * as assistant from './assistant'
 export const chatbot2 = assistant.chatbot
 export const chatbot_report = assistant.chatbot_report
+
+import * as auctions from './auctions'
+export const auction_create = auctions.auction_create
+export const auction_bid = auctions.auction_bid
+export const auction_remove = auctions.auction_remove
+export const auction_cron = auctions.auction_cron

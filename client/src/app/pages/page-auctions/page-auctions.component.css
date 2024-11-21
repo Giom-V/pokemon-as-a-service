@@ -1,0 +1,71 @@
+input[type="number"] {
+  width: 4em;
+}
+
+.bid-message {
+  font-size: small;
+}
+
+.listing-ctr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min-content, 240px));
+  grid-row-gap: 16px;
+  grid-column-gap: 16px;
+  overflow-x: hidden;
+
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.listing {
+  text-align: center;
+  background: var(--card-background-color);
+  border: solid 1px var(--app-text-color);
+  border-radius: 4px;
+  width: 240px;
+}
+
+.listing sprite-item.hero {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 32px;
+}
+
+.listing .label {
+  display: block;
+  font-weight: bold;
+}
+
+.listing .pkball {
+  vertical-align: sub;
+}
+
+.listing .pkball::ng-deep img {
+  height: 17px;
+  width: 17px;
+  object-fit: scale-down;
+}
+
+.listing .bids, .listing .current, .listing .ends {
+  font-size: small;
+}
+
+.listing .ends {
+  background-color: var(--type-fire);
+  border-radius: 4px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+  width: 12em;
+}
+
+.dot {
+  font-weight: bold;
+  border-bottom: dotted 1px var(--hexagon-text-color);
+}
