@@ -2751,6 +2751,9 @@ export const galarBuilder = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Jungle Healing'],
+      ['Stomping Tantrum', 'Roar'],
+      ['Seed Bomb', 'Iron Tail', 'Grassy Terrain'],
+      ['Petal Blizzard', 'Brutal Swing', 'Hyper Voice', 'Synthesis'],
     ],
   }),
   'potw-894': ensurePkmnBuilder({

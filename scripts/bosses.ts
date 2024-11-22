@@ -5135,6 +5135,20 @@ export const bosses = [
     Potw(P.Tauros, {var:4, form:'blaze_breed'}),
     Potw(P.Tauros, {var:4, form:'aqua_breed'}),
     Potw(P.Klawf, {var:4}),
+    Potw(P.Cursola, {var:1}),
+    Potw(P.Weezing, {var:1,form:'galarian'}),
+    Potw(P.Leafeon, {var:2}),
+    Potw(P.Whiscash, {var:2}),
+    Potw(P.Perrserker, {var:1}),
+    Potw(P.Frosmoth, {var:1}),
+    Potw(P.Floatzel, {var:2}),
+    Potw(P.Luxray, {var:3}),
+    Potw(P.Ferrothorn, {var:1}),
+    Potw(P.Bibarel, {var:2}),
+    Potw(P.Tangrowth, {var:2}),
+    Potw(P.Cramorant, {var:1}),
+    Potw(P.Mothim, {var:1}),
+    Potw(P.Vespiquen, {var:4}),
   ]
 ]
 
