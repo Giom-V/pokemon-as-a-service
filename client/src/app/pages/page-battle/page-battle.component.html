@@ -85,6 +85,7 @@
   <span title *ngIf="isLastLeaderboard">Hall of Fame</span>
   <span *ngIf="!leaderboardData">
     Reading data from server...
+    <pokeball-spinner [diameter]="16"></pokeball-spinner>
   </span>
   <table *ngIf="leaderboardCurr">
     <thead *ngIf="!isLastLeaderboard">

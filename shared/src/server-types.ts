@@ -426,8 +426,10 @@ export interface PublicAuction {
   [id: string]: {
     timestampEnd: number
     currentBid: number
-    label: string
+    item: ItemId
+    count: number
     bids: number
+    label?: string
   }
 }
 
