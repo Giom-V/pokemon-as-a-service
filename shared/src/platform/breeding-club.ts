@@ -12,24 +12,22 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Abra,
+  P.Glimmet,
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
- *
- * Abra¹, Abra², Abra³, Abra⁴  (Send: Kadabra², Kadabra¹, Kadabra⁴, Alakazam⁴, Alakazam², Kadabra³, Alakazam³, Alakazam¹) (4)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Kadabra, {var: 1}),
-  Potw(P.Kadabra, {var: 2}),
-  Potw(P.Kadabra, {var: 3}),
-  Potw(P.Kadabra, {var: 4}),
-  Potw(P.Alakazam, {var: 1}),
-  Potw(P.Alakazam, {var: 2}),
-  Potw(P.Alakazam, {var: 3}),
-  Potw(P.Alakazam, {var: 4}),
+  Potw(P.Glimmet, {var: 1}),
+  Potw(P.Glimmet, {var: 2}),
+  Potw(P.Glimmet, {var: 3}),
+  Potw(P.Glimmet, {var: 4}),
+  Potw(P.Glimmora, {var: 1}),
+  Potw(P.Glimmora, {var: 2}),
+  Potw(P.Glimmora, {var: 3}),
+  Potw(P.Glimmora, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -527,4 +525,12 @@ export const history: BadgeId[] = [
   Potw(P.Armarouge, {var: 1}),
   Potw(P.Armarouge, {var: 2}),
   Potw(P.Armarouge, {var: 3}),
+  Potw(P.Kadabra, {var: 1}),
+  Potw(P.Kadabra, {var: 2}),
+  Potw(P.Kadabra, {var: 3}),
+  Potw(P.Kadabra, {var: 4}),
+  Potw(P.Alakazam, {var: 1}),
+  Potw(P.Alakazam, {var: 2}),
+  Potw(P.Alakazam, {var: 3}),
+  Potw(P.Alakazam, {var: 4}),
 ]
