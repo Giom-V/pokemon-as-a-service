@@ -3471,6 +3471,11 @@ const ITEMS_KEY = {
     description: 'An item raid bosses may hold which draws out a great deal of power. Held by a trainer, it is useless.',
     buy: 0, sell: 1, battle: true,
   },
+  auctionspass: {
+    label: 'Auction Hall Pass', category: 'key',
+    description: 'A pass awarded only to skilled trainers. It allows one into the Auction Hall of Port Marinada or its affiliates.',
+    buy: 0, sell: 0,
+  },
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',

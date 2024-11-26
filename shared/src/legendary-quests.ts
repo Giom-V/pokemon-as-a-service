@@ -1159,6 +1159,27 @@ export const GlimmeringCharm: LegendaryQuest = {
   }]
 }
 
+export const AuctionsPass: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_SV),
+    msg: 'Have you met with Professor Sada of Paldea?'
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Veluza, P.Wugtrio, P.Crabominable
+    ]),
+    msg: 'Have you met Kofu? He is a gym leader with some formidable Pokémon.'
+  }, {
+    completed: requireItem(['terawater'], 9),
+    msg: 'Kofu is a Water-type gym leader. He uses terastallization in battle.'
+  }, {
+    completed: requireItem(['souldew']),
+    msg: 'Oh you have the Soul Dew! I have heard there is a market that sells rare items like that.'
+  }, {
+    completed: (r) => calculateNetWorth(r as unknown as Users.Doc) >= 50_000,
+    msg: 'Before you are able to visit the auction, you should make sure you have saved up.'
+  }]
+}
+
 export const RuinousTreasures: Task[] = [{
   completed: simpleRequirePotw(P.Gholdengo),
   msg: 'Are you familiar with the Pokémon of pure treasure?'
