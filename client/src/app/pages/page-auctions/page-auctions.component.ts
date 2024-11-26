@@ -89,6 +89,10 @@ export class PageAuctionsComponent implements AfterViewInit, OnInit {
     return `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
   }
 
+  isActive(end: number) {
+    return end > Date.now()
+  }
+
   createBid() {
     this.exec.createBid = true
     window.requestAnimationFrame(async () => {

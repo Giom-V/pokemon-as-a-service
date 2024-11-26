@@ -68,7 +68,9 @@
         endsIn(a[1].timestampEnd)
       }}
     </span>
-    <button mat-button raised class="bid" [disabled]="exec.placeBid" (click)="placeBid(a[0])">
+    <button mat-button raised class="bid"
+        [disabled]="exec.placeBid || isActive(a[1].timestampEnd)" 
+        (click)="placeBid(a[0])">
       Place a bid
     </button>
   </div>
