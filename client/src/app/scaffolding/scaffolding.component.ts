@@ -219,7 +219,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.raids = user.hiddenItemsFound.includes(POKEDOLL)
         this.gate.craft = user.items['craftingkit'] > 0
         this.gate.voyages = user.items['voyagepass'] > 0
-        this.gate.auctions = this.engagement.isNextUi
+        this.gate.auctions = this.engagement.isNextUi || user.items['auctionspass'] > 0
         this.gate.pwt = this.engagement.isNextUi
 
         this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
@@ -322,6 +322,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       'menu-about': 'images/sprites/icons/menu-about.svg',
       'menu-achievements': 'images/sprites/icons/menu-achievements.svg',
       'menu-admin': 'images/sprites/icons/menu-admin.svg',
+      'menu-auctions': 'images/sprites/icons/menu-auctions.svg',
       'menu-bag': 'images/sprites/icons/menu-bag.svg',
       'menu-bank': 'images/sprites/icons/menu-bank.svg',
       'menu-battle': 'images/sprites/icons/menu-battle2.svg',
