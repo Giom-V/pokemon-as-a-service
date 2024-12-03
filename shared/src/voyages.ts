@@ -1729,7 +1729,7 @@ export const Voyages = {
         P.Onix, P.Larvitar, P.Vulpix,
       ],
       [Leg.SNOWDROP]: [
-        P.Bellsprout, P.Delibird, P.Absol, P.Snover, P.Riolu
+        P.Bellsprout, P.Delibird, P.Absol, P.Snover, P.Riolu, P.Sneasel,
       ],
       [Leg.LAPIS]: [
         P.Mankey, P.Dratini, P.Chikorita, P.Ralts, P.Dedenne,

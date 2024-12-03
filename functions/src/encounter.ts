@@ -5118,7 +5118,7 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
     sleepsninja: {
       greatball: {
         [CATCH_CHARM_GSC]: [
-          P.Houndour,
+          P.Houndour, P.Sneasel,
         ],
         [CATCH_CHARM_RSE]: [
           P.Sableye,
@@ -5131,6 +5131,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_RSE]: [
           P.Absol,
         ],
+        [CATCH_CHARM_DPPT]: [
+          P.Weavile,
+        ]
       }
     },
     // Ground/Rock
