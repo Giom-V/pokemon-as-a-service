@@ -1581,16 +1581,17 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 const SEPTEMBER = 8
 const NOVEMBER = 10
+const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === NOVEMBER &&
-    legendaryDate.getUTCDate() <= 8 // November 8th
+  return legendaryDate.getUTCMonth() === DECEMBER &&
+    legendaryDate.getUTCDate() <= 6 // November 6th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'victini2',
   badge: 'potw-494-shiny',
   boss: Potw(P.Victini, {shiny: true, var: 2}),
