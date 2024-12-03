@@ -3202,7 +3202,7 @@ export const sinnohBuilder = {
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
       ['Earth Power', 'Sleep Powder'],
-      ['Petal Blizzard', 'Dazzling Gleam', 'Celebrate'],
+      ['Petal Blizzard', 'Disarming Voice', 'Celebrate'],
     ],
   }),
   'potw-492-land': ensurePkmnBuilder({
@@ -3218,7 +3218,7 @@ export const sinnohBuilder = {
       ['Dazzling Gleam', 'Nature Power', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Natural Gift', 'Sweet Kiss'],
       ['Earth Power', 'Sleep Powder'],
-      ['Petal Blizzard', 'Dazzling Gleam', 'Celebrate'],
+      ['Petal Blizzard', 'Disarming Voice', 'Celebrate'],
     ],
   }),
   'potw-492-sky': ensurePkmnBuilder({
@@ -3234,7 +3234,7 @@ export const sinnohBuilder = {
       ['Dazzling Gleam', 'Aromatherapy'],
       ['Grass Knot', 'Hidden Power_Rock', 'Sweet Kiss'],
       ['Air Cutter', 'Sleep Powder'],
-      ['Petal Blizzard', 'Air Cutter', 'Dazzling Gleam', 'Celebrate'],
+      ['Petal Blizzard', 'Air Cutter', 'Disarming Voice', 'Celebrate'],
     ],
   }),
   'potw-493': ensurePkmnBuilder({
