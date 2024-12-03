@@ -17,6 +17,14 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
   // Verify user item
   const {item, startingBid, count} = data
 
+  if (!Number.isInteger(count)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You need to sell at least one item')
+  }
+  if (!Number.isInteger(startingBid)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You need to sell at least one item')
+  }
   if (count < 1) {
     throw new functions.https.HttpsError('failed-precondition',
       'You need to sell at least one item')
@@ -31,7 +39,7 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
     const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
 
-    if (!item || ITEMS[item] === undefined) {
+    if (!item || Object.hasOwn(ITEMS, item) === undefined) {
       throw new functions.https.HttpsError('failed-precondition',
         `Item ${item} does not exist`)
     }
@@ -103,6 +111,10 @@ export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req,
     const auction = auctionDoc.data()
 
     // Verify user is eligible to do this
+    if (!Number.isInteger(data.newBid)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `Your bid must be higher than ${auction.finalBid}`)
+    }
     // - Is bid higher
     if (auction.finalBid > data.newBid) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -185,7 +197,7 @@ async function rebuildAuctionCatalog(id: string, listing: AuctionListing) {
     pub[id] = {
       timestampEnd: listing.timestampEnd,
       currentBid: listing.finalBid ?? listing.startingBid,
-      item: listing.item.
+      item: listing.item,
       count: listing.count,
       bids: listing.bids,
     }
