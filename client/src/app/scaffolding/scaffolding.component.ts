@@ -316,6 +316,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       'battle-arceus': 'images/sprites/icons/battle-arceus.svg',
       'battle-paldea': 'images/sprites/icons/battle-paldea.svg',
       'battle-paldeadlc': 'images/sprites/icons/battle-paldeadlc.svg',
+      'battle-prime': 'images/sprites/icons/battle-prime.svg',
       'battle-tiny': 'images/sprites/icons/battle-tiny.svg',
       'battle-beginner': 'images/sprites/icons/battle-beginner.svg',
       // Menu Icons
@@ -388,6 +389,9 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       'type-Steel': 'images/sprites/icons/type-Steel.svg',
       'type-Fairy': 'images/sprites/icons/type-Fairy.svg',
       'gmax': 'images/sprites/icons/gmax.svg',
+      // Misc
+      'delibird-face': 'images/sprites/icons/delibird-face.svg',
+      'delibird-full': 'images/sprites/icons/delibird-full.svg',
     }
     for (const [name, url] of Object.entries(icons)) {
       // console.debug('    > icon register', name)
