@@ -7135,17 +7135,19 @@ export const Movepool: Movepool = {
         maranga: 100,
         hopo: 80, // non-canon
       }
+      const log = new Log()
       if (berryToPower[caster.heldItemKey]) {
         // Normalize from map
-        move.power = berryToPower[caster.heldItemKey] / 100 - 20
+        move.power = (berryToPower[caster.heldItemKey] - 20) / 100
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
-        return new Log().add(`${caster.species} swallowed its ${caster.heldItemKey} berry.`)
+        log.add(`${caster.species} swallowed its ${caster.heldItemKey} berry.`)
+        return log
       }
       move.failed = true
-      return new Log()
+      log.add(`The ${caster.species} cannot eat the ${caster.heldItemKey}`)
+      return log
     },
-    onAfterMove: nop,
   },
   'Nature Power': {
     name: 'Nature Power',
@@ -7209,12 +7211,11 @@ export const Movepool: Movepool = {
       log.push(updatedMove.onBeforeMove?.(input))
       return log
     },
-    onAfterMove: nop,
   },
   "Nature's Madness": {
     name: "Nature's Madness", type: 'Fairy',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 0.01, accuracy: 1, criticalHit: 0,
+    power: 1, accuracy: 1, criticalHit: 0,
     aoe: 'Single Opponent',
     flavor: 'The power of nature is called upon in order to deal a halving blow to the target.',
     onBeforeMove: ({target, move}) => {
@@ -8976,7 +8977,7 @@ export const Movepool: Movepool = {
   "Ruination": {
     name: "Ruination", type: 'Dark',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.01, accuracy: 1, criticalHit: 0,
+    power: 1, accuracy: 1, criticalHit: 0,
     aoe: 'Single Opponent',
     flavor: 'The power of ruin is called upon in order to deal a halving blow to the target.',
     onBeforeMove: ({target, move}) => {
@@ -10670,7 +10671,7 @@ export const Movepool: Movepool = {
   "Super Fang": {
     name: "Super Fang", type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.01, accuracy: 0.9, criticalHit: 0,
+    power: 1, accuracy: 0.9, criticalHit: 0,
     aoe: 'Single Opponent', contact: true,
     flavor: 'The user drives its sharp jaws into the target, delivering a halving blow.',
     onBeforeMove: ({target, move}) => {
