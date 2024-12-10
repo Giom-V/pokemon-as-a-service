@@ -32,12 +32,6 @@ function setGender(id: BadgeId, gender: PokemonGender) {
   return badge.toString();
 }
 
-function setForm(id: BadgeId, form: PokemonForm) {
-  const badge = new TeamsBadge(id);
-  badge.form = form;
-  return badge.toString();
-}
-
 export function deduplicate(
   encounters: Encounter, pokemon: TPokemon, duplicates: boolean, isLure = false
 ) {
@@ -60,18 +54,15 @@ export function deduplicate(
       return genders.some((gender) => !badges.has(setGender(id, gender)))
     }
     // No point in waiting for a formless Basculin since it cannot exist
-    // if (db?.needForm) {
-    //   for (const f of db!.syncableForms!) {
-    //     if (badges.has(setForm(id, f))) {
-    //       return false
-    //     } else {
-    //       return true
-    //     }
-    //   }
     if (!db?.needForm && !badges.has(badge.toString())) {
-        return true;
+      return true
     }
-    return false;
+    // If the selection is <East> Shellos and I don't have it, make it available
+    // If the selection is <null> Shellos this test case is skipped
+    if (db?.needForm && badge.form !== undefined && !badges.has(badge.toString())) {
+      return true
+    }
+    return false
   })
 }
 
