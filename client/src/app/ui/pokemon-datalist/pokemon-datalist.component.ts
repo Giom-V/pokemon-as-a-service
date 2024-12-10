@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { Subject } from 'rxjs';
 import { TeamsBadge } from '../../../../../shared/src/badge2';
 import { Badge } from '../../../../../shared/src/badge3';
@@ -6,6 +6,8 @@ import * as Pkmn from '../../../../../shared/src/pokemon'
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as P from '../../../../../shared/src/gen/type-pokemon';
 import daycare from '../../../../../shared/src/platform/recommended-options.json'
+import { Users } from '../../../../../shared/src/server-types';
+import { FirebaseService } from '../../service/firebase.service';
 
 /**
  * A filter will produce a subset of all Pokémon IDs
@@ -34,26 +36,40 @@ interface Listener {
   templateUrl: './pokemon-datalist.component.html',
   styleUrls: ['./pokemon-datalist.component.css']
 })
-export class PokemonDatalistComponent implements OnInit {
+export class PokemonDatalistComponent implements OnInit, OnDestroy {
   @Input('filter') filter?: Filter
   availablePokemonList: {
-    id: string
+    id: string // TeamsBadge
+    badge?: string // Badge3
     label: string
   }[] = []
   map: Record<string, string> = {}
   _value: string = ''
   listener: Subject<Listener> = new Subject()
 
+  // For the select experiment
+  user?: Users.Doc
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  firebaseListener?: any
+
   get value() {
     return this._value
   }
 
-  constructor() {}
+  get useExperiment() {
+    return this.user?.settings?.flagSelectList === true
+  }
+
+  constructor(private firebase: FirebaseService) {}
 
   ngOnInit(): void {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
+      this.user = user
+    })
+
     const listobj = []
     if (this.filter === 'daycare') {
-      this.availablePokemonList = recommendedOptionsTmp.map(x => ({ id: x, label: x }))
+      this.availablePokemonList = recommendedOptionsTmp.map(x => ({ id: x, badge: undefined, label: x }))
       return
     }
     const entries = (() => {
@@ -71,18 +87,20 @@ export class PokemonDatalistComponent implements OnInit {
       return allEntries
     })()
     entries.forEach(([id, data]) => {
-      const badge = new TeamsBadge(id)
+      const badge = Badge.fromLegacy(id)
       this.map[badge.toLabel()] = id
       listobj.push({
-        id,
+        id: badge.toLegacyString(),
+        badge: badge.toString(),
         label: badge.toLabel()
       })
 
       if (this.filter === undefined) {
-        badge.shiny = true
+        badge.personality.shiny = true
         this.map[badge.toLabel()] = badge.toString()
         listobj.push({
-          id: badge.toString(),
+          id: badge.toLegacyString(),
+          badge: badge.toString(),
           label: badge.toLabel()
         })
       }
@@ -90,15 +108,22 @@ export class PokemonDatalistComponent implements OnInit {
     this.availablePokemonList = listobj
   }
 
+  ngOnDestroy() {
+    this.firebaseListener?.unsubscribe()
+  }
+
   toId(label) {
     return this.map[label]
   }
 
   update() {
-    const badge = Badge.fromLegacy(this.value)
-    this.listener.next({
-      id: badge.toString(),
-      label: badge.toLabel(),
+    window.requestAnimationFrame(() => {
+      const badge = Badge.fromLegacy(this.value)
+      this.listener.next({
+        id: badge.toString(),
+        label: badge.toLabel(),
+      })
+      console.debug(`Selected ${this.value}`)
     })
   }
 }

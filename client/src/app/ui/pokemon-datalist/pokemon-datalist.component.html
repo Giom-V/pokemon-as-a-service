@@ -1,8 +1,18 @@
 <input type="search" list="_pkmn_list" placeholder="Select a Pokémon"
-  [(ngModel)]="_value" (input)="update()" />
+  [(ngModel)]="_value" (input)="update()" *ngIf="!useExperiment"/>
 
-<datalist id="_pkmn_list">
+<datalist id="_pkmn_list" *ngIf="!useExperiment">
   <option *ngFor="let item of availablePokemonList" [value]="item.id">
     {{item.label}}
   </option>
 </datalist>
+
+<select *ngIf="useExperiment" [(ngModel)]="_value" (input)="update()">
+  <option *ngFor="let item of availablePokemonList" [value]="item.id">
+    <sprite-pokemon [badge]="item.badge" *ngIf="item.badge"></sprite-pokemon>
+    {{item.label}}
+  </option>
+</select>
+<small *ngIf="useExperiment">
+  You are seeing this because you have flagSelectList enabled.
+</small>
