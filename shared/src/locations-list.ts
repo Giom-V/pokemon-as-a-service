@@ -320,11 +320,10 @@ export function isLocationMassiveOutbreak(location: Location, forecast?: Weather
  * activating short-term bonuses.
  */
 export function isEclipse(location: Location): boolean {
-  console.log('ie', location)
   let st = spacetime()
   st = st.goto(location.timezone)
-  const moon = SunCalc.getMoonIllumination(st.date())
-  if (moon < 0.47 || moon > 0.53) return false // Not absolute full moon
+  const {phase} = SunCalc.getMoonIllumination(st.date())
+  if (phase < 0.47 || phase > 0.53) return false // Not absolute full moon
   if (st.hour() !== 12) return false // Not high noon
   if (st.minute() > 30) return false // Too far past noon
   return true // Oh boy! Exciting!
@@ -339,8 +338,8 @@ export function isEclipse(location: Location): boolean {
 export function isMeteorShower(location: Location): boolean {
   let st = spacetime()
   st = st.goto(location.timezone)
-  const moon = SunCalc.getMoonIllumination(st.date())
-  if (moon < 0.72 || moon > 0.78) return false // Not third-phase moon
+  const {phase} = SunCalc.getMoonIllumination(st.date())
+  if (phase < 0.72 || phase > 0.78) return false // Not third-phase moon
   if (st.hour() < 20) return false // Not 10pm
   return true // Oh boy! Exciting!
 }

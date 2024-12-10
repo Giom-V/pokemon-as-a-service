@@ -87,7 +87,6 @@ export const Events = {
     shinyRate: 1.1,
     isActive: (user) => {
       const {location} = user
-      console.log('se.ia', user.location)
       if (typeof user.location === 'string') {
         return isEclipse(Globe[location ?? 'US-MTV'])
       }
