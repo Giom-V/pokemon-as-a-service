@@ -116,7 +116,7 @@ export const paldeaBuilder = {
   }),
   'potw-907': ensurePkmnBuilder({
     species: 'Floragato', type1: 'Grass', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 12.2,
     eggBase: 'potw-906', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 36, levelTo: 'potw-908',
@@ -205,7 +205,7 @@ export const paldeaBuilder = {
   }),
   'potw-911': ensurePkmnBuilder({
     species: 'Skeledirge', type1: 'Fire', type2: 'Ghost', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 326.5,
     eggBase: 'potw-909', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `The fiery bird changes shape when Skeledirge sings. Rumor has it that the bird was born when the fireball on Skeledirge's head gained a soul.`,
@@ -394,7 +394,7 @@ export const paldeaBuilder = {
   }),
   'potw-919': ensurePkmnBuilder({
     species: 'Nymble', type1: 'Bug', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 1,
     eggBase: 'potw-919', eggGroup: ['Bug'], eggCycles: 10,
     levelAt: 24, levelTo: 'potw-920',
@@ -619,7 +619,7 @@ export const paldeaBuilder = {
   }),
   'potw-929': ensurePkmnBuilder({
     species: 'Dolliv', type1: 'Grass', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 11.9,
     eggBase: 'potw-928', eggGroup: ['Grass'], eggCycles: 10,
     levelAt: 35, levelTo: 'potw-930',
@@ -796,7 +796,7 @@ export const paldeaBuilder = {
   }),
   'potw-937': ensurePkmnBuilder({
     species: 'Ceruledge', type1: 'Fire', type2: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 62,
     eggBase: 'potw-935', eggGroup: ['Human-Like'], eggCycles: 15,
     pokedex: `The fiery blades on its arms burn fiercely with the lingering resentment of a sword wielder who fell before accomplishing their goal.`,
@@ -886,7 +886,7 @@ export const paldeaBuilder = {
   }),
   'potw-941': ensurePkmnBuilder({
     species: 'Kilowattrel', type1: 'Electric', type2: 'Flying', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 38.6,
     eggBase: 'potw-940', eggGroup: ['Water 1'], eggCycles: 10,
     pokedex: `Kilowattrel inflates its throat sac to amplify its electricity. By riding the wind, this Pokémon can fly over 430 miles in a day.`,
@@ -1019,7 +1019,7 @@ export const paldeaBuilder = {
   }),
   'potw-947': ensurePkmnBuilder({
     species: 'Brambleghast', type1: 'Grass', type2: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 6, release: 'greatball',
     eggBase: 'potw-946', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `It will open the branches of its head to envelop its prey. Once it absorbs all the life energy it needs, it expels the prey and discards it.`,
@@ -1151,7 +1151,7 @@ export const paldeaBuilder = {
   }),
   'potw-953': ensurePkmnBuilder({
     species: 'Rellor', type1: 'Bug', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 1,
     eggBase: 'potw-953', eggGroup: ['Bug'], eggCycles: 10,
     levelTo: ['potw-954'], levelAt: 1, // Special condition
@@ -1479,7 +1479,7 @@ export const paldeaBuilder = {
   }),
   'potw-967': ensurePkmnBuilder({
     species: 'Cyclizar', type1: 'Dragon', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 63,
     eggBase: 'potw-967', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Apparently Cyclizar has been allowing people to ride on its back since ancient times. Depictions of this have been found in 10,000-year-old murals.`,
@@ -1570,7 +1570,7 @@ export const paldeaBuilder = {
   }),
   'potw-971': ensurePkmnBuilder({
     species: 'Greavard', type1: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 35,
     eggBase: 'potw-971', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-972', // TODO: Only at night
@@ -1702,7 +1702,7 @@ export const paldeaBuilder = {
   }),
   'potw-977': ensurePkmnBuilder({
     species: 'Dondozo', type1: 'Water', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 220, syncableForms: ['titan'], needForm: false,
     eggBase: 'potw-977', eggGroup: ['Water 2'], eggCycles: 20,
     pokedex: `This Pokémon is a glutton, but it's bad at getting food. It teams up with a Tatsugiri to catch prey.`,
@@ -1842,7 +1842,7 @@ export const paldeaBuilder = {
   }),
   'potw-983': ensurePkmnBuilder({
     species: 'Kingambit', type1: 'Dark', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 120,
     eggBase: 'potw-624', eggGroup: ['Human-Like'], eggCycles: 10,
     pokedex: `Only a Bisharp that stands above all others in its vast army can evolve into Kingambit.`,
@@ -2018,7 +2018,7 @@ export const paldeaBuilder = {
   }),
   'potw-991': ensurePkmnBuilder({
     species: 'Iron Bundle', type1: 'Ice', type2: 'Water', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 11, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `Its shape is similar to a robot featured in a paranormal magazine article. The robot was said to have been created by an ancient civilization.`,
@@ -2147,7 +2147,7 @@ export const paldeaBuilder = {
   }),
   'potw-997': ensurePkmnBuilder({
     species: 'Arctibax', type1: 'Dragon', type2: 'Ice', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 30, release: 'greatball',
     eggBase: 'potw-996', eggGroup: ['Dragon'], eggCycles: 20,
     levelAt: 54, levelTo: 'potw-998',
@@ -2433,7 +2433,7 @@ export const paldeaBuilder = {
   'potw-1009': ensurePkmnBuilder({
     species: 'Walking Wake', type1: 'Water', type2: 'Dragon',
     shiny: 'SYNCABLE', weight: 280, eggCycles: 40, release: 'ultraball',
-    tiers: ['Treasure Cup'/*, 'Prime Cup' */],
+    tiers: ['Treasure Cup', 'Prime Cup'],
     pokedex: `This ferocious creature is shrouded in mystery. It’s named after an aquatic monster mentioned in an old expedition journal.`,
     hp: 99, attack: 83, defense: 91, spAttack: 125, spDefense: 83, speed: 109,
     move: ['Hydro Steam', 'Dragon Pulse'],
@@ -2514,7 +2514,7 @@ export const paldeaBuilder = {
   'potw-1013': ensurePkmnBuilder({
     species: 'Sinistcha', type1: 'Grass', type2: 'Ghost',
     shiny: 'WILD', weight: 2.2, release:'greatball', eggCycles: 20, eggBase: 'potw-1012', eggGroup: ['Mineral', 'Amorphous'],
-    tiers: ['Treasure Cup'/*, 'Prime Cup' */],
+    tiers: ['Treasure Cup', 'Prime Cup'],
     syncableForms: [...Array(30).fill('unremarkable'), 'masterpiece'], needForm: true, evolveTo: ['potw-1013'],
     pokedex: `It pretends to be tea, trying to fool people into drinking it so it can drain their life-force. Its ruse is generally unsuccessful.`,
     hp: 71, attack: 60, defense: 106, spAttack: 121, spDefense: 80, speed: 70,
@@ -2633,7 +2633,7 @@ export const paldeaBuilder = {
   'potw-1019': ensurePkmnBuilder({
     species: 'Hydrapple', type1: 'Grass', type2: 'Dragon',
     shiny: 'WILD', weight: 93, eggCycles: 20, eggGroup: ['Grass', 'Dragon'], release: 'ultraball',
-    tiers: ['Treasure Cup'/*, 'Prime Cup' */],
+    tiers: ['Treasure Cup', 'Prime Cup'],
     pokedex: `Seven syrpents live inside an apple made of syrup. The syrpent in the center is the commander.`,
     hp: 80, attack: 120, defense: 84, spAttack: 60, spDefense: 96, speed: 110,
     move: ['Syrup Bomb', 'Fickle Beam'],
@@ -2673,7 +2673,7 @@ export const paldeaBuilder = {
   'potw-1021': ensurePkmnBuilder({
     species: 'Raging Bolt', type1: 'Electric', type2: 'Dragon',
     shiny: 'SYNCABLE', weight: 480, eggCycles: 40, release: 'ultraball',
-    tiers: ['Treasure Cup'/*, 'Prime Cup' */],
+    tiers: ['Treasure Cup', 'Prime Cup'],
     pokedex: `It's said to incinerate everything around it with lightning launched from its fur. Very little is known about this creature.`,
     hp: 125, attack: 73, defense: 91, spAttack: 137, spDefense: 89, speed: 75,
     move: ['Thunderclap', 'Dragon Hammer'],

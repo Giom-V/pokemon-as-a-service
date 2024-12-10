@@ -165,6 +165,7 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'black_forehead', 'black_mask', 'saucy_blue',
   'blue_raindrop', 'violet_blue', 'violet_raindrop', 'gold',
   'terastal', 'stellar',
+  'illumina',
 ])
 
 export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}

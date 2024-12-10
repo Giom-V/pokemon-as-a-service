@@ -551,7 +551,7 @@ export const galarBuilder = {
   }),
   'potw-811': ensurePkmnBuilder({
     species: 'Thwackey', type1: 'Grass',
-    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 14,
     eggBase: 'potw-810', eggGroup: ['Field', 'Grass'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-812',
@@ -798,7 +798,7 @@ export const galarBuilder = {
   }),
   'potw-821': ensurePkmnBuilder({
     species: 'Rookidee', type1: 'Flying',
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 1.8,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-822',
@@ -844,7 +844,7 @@ export const galarBuilder = {
   }),
   'potw-823': ensurePkmnBuilder({
     species: 'Corviknight', type1: 'Flying', type2: 'Steel', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 75,
     eggBase: 'potw-821', eggGroup: ['Flying'], eggCycles: 15,
     pokedex: `This Pokémon reigns supreme in the skies of the Galar region. The black luster of its steel body could drive terror into the heart of any foe.`,
@@ -942,7 +942,7 @@ export const galarBuilder = {
   }),
   'potw-827': ensurePkmnBuilder({
     species: 'Nickit', type1: 'Dark', 
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 8.9,
     eggBase: 'potw-827', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-828',
@@ -988,7 +988,7 @@ export const galarBuilder = {
   }),
   'potw-829': ensurePkmnBuilder({
     species: 'Gossifleur', type1: 'Grass', 
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 2.2,
     eggBase: 'potw-829', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-830',
@@ -1218,7 +1218,7 @@ export const galarBuilder = {
   }),
   'potw-839': ensurePkmnBuilder({
     species: 'Coalossal', type1: 'Rock', type2: 'Fire', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 310.5,
     eggBase: 'potw-837', eggGroup: ['Mineral'], eggCycles: 15,
     pokedex: `It's usually peaceful, but the vandalism of mines enrages it. Offenders will be incinerated with flames that reach 2,700 degrees Fahrenheit.`,
@@ -1559,7 +1559,7 @@ export const galarBuilder = {
   }),
   'potw-853': ensurePkmnBuilder({
     species: 'Grapploct', type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 39,
     eggBase: 'potw-852', eggGroup: ['Water 1', 'Human-Like'], eggCycles: 25,
     pokedex: `A body made up of nothing but muscle makes the grappling moves this Pokémon performs with its tentacles tremendously powerful.`,
@@ -1652,7 +1652,7 @@ export const galarBuilder = {
   }),
   'potw-857': ensurePkmnBuilder({
     species: 'Hattrem', type1: 'Psychic', 
-    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 4.8,
     eggBase: 'potw-856', eggGroup: ['Fairy'], eggCycles: 20,
     levelAt: 42, levelTo: 'potw-858',
@@ -1705,7 +1705,7 @@ export const galarBuilder = {
   }),
   'potw-859': ensurePkmnBuilder({
     species: 'Impidimp', type1: 'Dark', type2: 'Fairy', 
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 5.5,
     eggBase: 'potw-859', eggGroup: ['Fairy', 'Human-Like'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-860',
@@ -1806,7 +1806,7 @@ export const galarBuilder = {
   }),
   'potw-863': ensurePkmnBuilder({
     species: 'Perrserker', type1: 'Steel', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 28, release: 'greatball',
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `What appears to be an iron helmet is actually hardened hair. This Pokémon lives for the thrill of battle.`,
@@ -2225,7 +2225,7 @@ export const galarBuilder = {
   }),
   'potw-877': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 3, syncableForms: ['full_belly', 'hangry'], needForm: true,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
@@ -2249,7 +2249,7 @@ export const galarBuilder = {
   }),
   'potw-877-hangry': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
     weight: 3,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,
@@ -2348,7 +2348,7 @@ export const galarBuilder = {
   }),
   'potw-881': ensurePkmnBuilder({
     species: 'Arctozolt', type1: 'Electric', type2: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball',
     weight: 150,
     eggGroup: [], eggCycles: 35,
     pokedex: `The shaking of its freezing upper half is what generates its electricity. It has a hard time walking around.`,
@@ -2393,7 +2393,7 @@ export const galarBuilder = {
   }),
   'potw-883': ensurePkmnBuilder({
     species: 'Arctovish', type1: 'Water', type2: 'Ice', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball',
     weight: 175,
     eggGroup: [], eggCycles: 35,
     pokedex: `Though it's able to capture prey by freezing its surroundings, it has trouble eating the prey afterward because its mouth is on top of its head.`,
@@ -2489,7 +2489,7 @@ export const galarBuilder = {
   }),
   'potw-887': ensurePkmnBuilder({
     species: 'Dragapult', type1: 'Dragon', type2: 'Ghost', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', release: 'ultraball',
     weight: 50,
     eggBase: 'potw-885', eggGroup: ['Amorphous', 'Dragon'], eggCycles: 40,
     pokedex: `When it isn't battling, it keeps Dreepy in the holes on its horns. Once a fight starts, it launches the Dreepy like supersonic missiles.`,

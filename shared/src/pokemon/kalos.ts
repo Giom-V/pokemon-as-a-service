@@ -88,7 +88,7 @@ export const kalosBuilder = {
   }),
   'potw-653': ensurePkmnBuilder({
     species: 'Fennekin', type1: 'Fire', 
-    tiers: ['Tiny Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 9.4,
+    tiers: ['Tiny Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 9.4,
     eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-654',
     pokedex: `Eating a twig fills it with energy,  and its roomy ears give vent to air  hotter than 390 degrees Fahrenheit.`,
@@ -266,7 +266,7 @@ export const kalosBuilder = {
   }),
   'potw-659': ensurePkmnBuilder({
     species: 'Bunnelby', type1: 'Normal', 
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 5,
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD', weight: 5,
     eggBase: 'potw-659', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 20, levelTo: 'potw-660',
     pokedex: `They use their large ears to dig burrows.  They will dig the whole night through.`,
@@ -317,7 +317,7 @@ export const kalosBuilder = {
   }),
   'potw-661': ensurePkmnBuilder({
     species: 'Fletchling', type1: 'Normal', type2: 'Flying', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', weight: 1.7,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', weight: 1.7,
     eggBase: 'potw-661', eggGroup: ['Flying'], eggCycles: 15,
     levelAt: 17, levelTo: 'potw-662',
     pokedex: `These friendly Pokémon send signals to one another with beautiful chirps and tail-feather movements.`,
@@ -623,7 +623,7 @@ export const kalosBuilder = {
   }),
   'potw-673': ensurePkmnBuilder({
     species: 'Gogoat', type1: 'Grass', 
-    tiers: ['Traditional', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 91,
+    tiers: ['Traditional', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 91,
     eggBase: 'potw-672', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It can tell how its Trainer is feeling by subtle shifts in the grip on its horns. This empathic sense lets them run as if one being.`,
     hp: 123, attack: 100, defense: 62, spAttack: 97, spDefense: 81, speed: 68,
@@ -724,7 +724,7 @@ export const kalosBuilder = {
   }),
   'potw-677': ensurePkmnBuilder({
     species: 'Espurr', type1: 'Psychic', 
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD', gender: ['female', 'male'], weight: 3.5,
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD', gender: ['female', 'male'], weight: 3.5,
     eggBase: 'potw-677', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 25, levelTo: 'potw-678',
     pokedex: `The organ that emits its intense psychic power is sheltered by its ears to keep power from leaking out.`,
@@ -914,7 +914,7 @@ export const kalosBuilder = {
   }),
   'potw-683': ensurePkmnBuilder({
     species: 'Aromatisse', type1: 'Fairy', 
-    tiers: ['Traditional', 'Kalos Cup', 'GigantaCup', 'Crown Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 15.5,
+    tiers: ['Traditional', 'Kalos Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 15.5,
     eggBase: 'potw-682', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It devises various scents, pleasant and unpleasant, and emits scents that its enemies dislike in order to gain an edge in battle.`,
     hp: 101, attack: 72, defense: 72, spAttack: 99, spDefense: 89, speed: 29,
@@ -1117,7 +1117,7 @@ export const kalosBuilder = {
   }),
   'potw-691': ensurePkmnBuilder({
     species: 'Dragalge', type1: 'Poison', type2: 'Dragon',
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 81.5,
+    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 81.5,
     eggBase: 'potw-690', eggGroup: ['Water 1'], eggCycles: 20,
     pokedex: `Their poison is strong enough to eat through the hull of a tanker, and they spit it indiscriminately at anything that enters their territory.`,
     hp: 65, attack: 75, defense: 90, spAttack: 97, spDefense: 123, speed: 44,
@@ -1367,7 +1367,7 @@ export const kalosBuilder = {
   }),
   'potw-701': ensurePkmnBuilder({
     species: 'Hawlucha', type1: 'Fighting', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 21.5,
+    tiers: ['Traditional', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 21.5,
     eggBase: 'potw-701', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `Although its body is small, its proficient fighting skills enable it to keep up with big bruisers like Machamp and Hariyama.`,
     hp: 78, attack: 92, defense: 75, spAttack: 74, spDefense: 63, speed: 118,
@@ -1566,7 +1566,7 @@ export const kalosBuilder = {
   }),
   'potw-709': ensurePkmnBuilder({
     species: 'Trevenant', type1: 'Ghost', type2: 'Grass',
-    tiers: ['Traditional', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'WILD', release: 'greatball', weight: 71,
+    tiers: ['Traditional', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 71,
     eggBase: 'potw-708', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It can control trees at will. It will trap people who harm the forest, so they can never leave.`,
     hp: 85, attack: 110, defense: 76, spAttack: 65, spDefense: 82, speed: 56,
@@ -1973,7 +1973,7 @@ export const kalosBuilder = {
   }),
   'potw-719': ensurePkmnBuilder({
     species: 'Diancie', type1: 'Rock', type2: 'Fairy',
-    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup'/*, 'Prime Cup' */], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 8.8, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'FALSE', release: 'ultraball', rarity: 'MYTHICAL', weight: 8.8, eggCycles: -1,
     pokedex: `A sudden transformation of Carbink, its pink, glimmering body is said to be the loveliest sight in the whole world.`,
     hp: 50, attack: 100, defense: 150, spAttack: 100, spDefense: 150, speed: 50,
     move: ['Diamond Storm', 'Moonblast'],
