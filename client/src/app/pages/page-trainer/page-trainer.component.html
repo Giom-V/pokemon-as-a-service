@@ -1,7 +1,7 @@
 <mat-card *ngIf="yir && enableYir" class="typebg Ice">
   <h1>Pokémon Wrapped</h1>
   <button mat-button (click)="launchYir()">
-    <mat-icon>calendar_month</mat-icon>
+    <mat-icon svgIcon="delibird-face"></mat-icon>
     Check out your Pokémon Wrapped
   </button>
 </mat-card>
@@ -275,30 +275,29 @@
       <sprite-item item="{{yir?.battleItem}}"></sprite-item>
       <p>
         There have been a lot of changes to the battle system this year,
-        including Natures and switch outs.
+        with a whole new badge structure enabling Marks, tera types,
+        and technically abilities.
       </p>
       <p *ngIf="yir?.battleWins > 0">
         Wow you've been battling a lot this year! You have won
         {{this.user?.battleStadiumRecord[1] - yir!.battleWins}}
         matches.
       </p>
-      <p *ngIf="yir?.battleItem === 'dynamaxband'">
-        With the Dynamax Band, you are now able to Dynamax or even Gigantamax
-        your Pokémon! I'm sure you've had some epic battles this year.
+      <p *ngIf="yir?.battleItem === 'maskteal'">
+        With the Teal Mask, your Ogerpon dons an impressive form in battle.
       </p>
-      <p *ngIf="yir?.battleItem === 'zpowerring'">
-        You have received the Z-Power Ring. You must've launched incredibly
-        powerful Z-Moves against your opponents.
+      <p *ngIf="yir?.battleItem === 'teraorb'">
+        With the Tera Orb, you can terastallize your Pokémon in battle! Have
+        you had fun with all the various crowns?
       </p>
-      <p *ngIf="yir?.battleItem === 'sausages'">
-        You even won Sausages after one match. Did you have a tasty curry
-        to celebrate?
+      <p *ngIf="yir?.battleItem === 'ruinousstakenw'">
+        You found a strangely glowing stake. Have you found the ruinous Pokémon?
       </p>
-      <p *ngIf="yir?.battleItem === 'throatspray'">
-        You even won Throat Spray after one match. Did you shout with joy?
+      <p *ngIf="yir?.battleItem === 'auspiciousarmor'">
+        You found ancient armor worn by an auspicious hero. Have you found a Pokémon who will don it?
       </p>
-      <p *ngIf="yir?.battleItem === 'dynamaxcandy'">
-        You even won a Dynamax Candy after one match. Did you have a giant battle?
+      <p *ngIf="yir?.battleItem === 'gimmighoulcoin'">
+        You found a Gimmighoul Coin. What happens when you collect 999 of them?
       </p>
       <sprite-pokemon *ngIf="yir?.rb" badge="{{yir?.rb?.sprite}}"></sprite-pokemon>
       <br>
@@ -313,7 +312,8 @@
       </p>
       <p *ngIf="yir?.rb">
         Remember when you battled against that {{yir?.rb?.label}}?
-        You and a bunch of friends had to work together. That was awesome.
+        You and a bunch of friends had to work together to catch it. With its
+        special mark, you now have the Mightiest of them all.
       </p>
       <p>
         Fun fact: There have been over 1000 different raid bosses this year.
@@ -329,15 +329,15 @@
       <img src="{{yir?.egg}}">
       <p *ngIf="yir?.eggsLaid">
         You have gone to the Day Care a lot this year. {{this.user?.eggsLaid - yir?.eggsLaid}} eggs
-        were laid in 2023.
+        were laid in 2024.
       </p>
       <sprite-item item="ovalcharm" *ngIf="yir?.ovalcharm"></sprite-item>
       <p *ngIf="yir?.ovalcharm">
         It probably helps that you have the Oval Charm.
       </p>
       <p>
-        Fun Fact: Meditite & Elekid were the first Pokémon to be voted in the
-        Breeding Club this year. Since then, the club has updated 23 times.
+        Oranguru was the first Pokémon to be voted in the
+        Breeding Club this year. Since then, the club has updated 16 times.
         Thanks to all your votes!
       </p>
       <div>
@@ -368,8 +368,8 @@
         crafting. {{this.user?.itemsCrafted - yir?.itemsCrafted}} items have been crafted
         this year.
       </p>
-      <p *ngIf="!yir?.curry">
-        If you feel hungry, try making curry. Many wild Pokémon will enjoy
+      <p *ngIf="!yir?.sandwich">
+        If you feel hungry, try making sandwiches. Many wild Pokémon will enjoy
         thme too.
       </p>
       <p *ngIf="yir?.alcremie">
@@ -406,7 +406,7 @@
         year you have tutored your Pokémon {{this.user?.moveTutors - yir?.moveTutors}} times.
       </p>
       <p>
-        Have you had a chance to chat with Professor Oak?
+        Have you had a chance to chat with Professor Sada?
       </p>
       <div>
         <button mat-button matStepperPrevious>Back</button>
@@ -416,14 +416,14 @@
     <mat-step>
       <b>Catching Pokémon</b>
       <br>
-      <sprite-pokemon badge="{{yir?.pkmnTop?.sprite}}"></sprite-pokemon>
-      <sprite-item item="{{yir?.pkmnTop?.ball}}"></sprite-item>
+      <sprite-pokemon badge="{{yir?.pkmnTop[0]?.sprite}}"></sprite-pokemon>
+      <sprite-item item="{{yir?.pkmnTop[0]?.ball}}"></sprite-item>
       <br>
       <p>
         Incredible job this year, you've caught
         {{yir?.pkmnCaught - yir?.currentBadgesLength}} Pokémon,
         not including those stored in Bank. That includes catching
-        {{yir?.pkmnTop?.label}} in {{yir?.pkmnTop?.location}}.
+        {{yir?.pkmnTop[0]?.label}} in {{yir?.pkmnTop[0]?.location}}.
       </p>
       <p *ngIf="this.user?.formChangeCount">
         They didn't just sit in a box somewhere. You have been active.
@@ -445,7 +445,7 @@
           zones in the Friend Safari.
         </span>
         <span *ngIf="this.user?.wonderTradeCount">
-          Additionally, you've used the new Wonder Trade feature
+          Additionally, you've used the Wonder Trade feature
           {{this.user?.wonderTradeCount}} times.
         </span>
       </p>
@@ -453,7 +453,14 @@
         <span *ngIf="yir?.newDex">
           You finally finished the {{yir?.newDex}} PokéDex this year. Way to go!
         </span>
-        <span *ngIf="this.user?.pokedex.galar === 89">
+        <span *ngIf="this.user?.pokedex.paldea === 120">
+          You not only unlocked Paldea this year, but caught all of the Pokémon!
+        </span>
+        <span *ngIf="this.user?.pokedex.paldea < 120">
+          You not only unlocked Paldea this year, but caught
+          {{this.user?.pokedex.paldea}}
+          of the Pokémon there! You're so close!
+        </span>        <span *ngIf="this.user?.pokedex.galar === 89">
           You not only unlocked Galar this year, but caught all of the Pokémon!
         </span>
         <span *ngIf="this.user?.pokedex.galar < 89">
@@ -461,10 +468,10 @@
           {{this.user?.pokedex.galar}}
           of the Pokémon there! You're so close!
         </span>
-        <span *ngIf="this.user?.pokedex.paldea">
-          Pokémon from the Paldea region are just being discovered, but you've
-          already managed to catch {{this.user?.pokedex.paldea}} of them.
-        </span>
+      </p>
+      <p>
+        <sprite-pokemon *ngFor="let t of yir.pkmnTop" [badge]="t.sprite">
+        </sprite-pokemon>
       </p>
       <div>
         <button mat-button matStepperPrevious>Back</button>
@@ -474,31 +481,37 @@
     <mat-step>
       <b>New Features</b>
       <br>
-      <sprite-pokemon badge="cG#Yf_4"></sprite-pokemon>
-      <sprite-pokemon badge="cJ#Yf_4"></sprite-pokemon>
-      <sprite-pokemon badge="cM#Yf_4"></sprite-pokemon>
+      <sprite-pokemon badge="ea#3MfUga"></sprite-pokemon>
+      &emsp;
+      <sprite-pokemon badge="ed#3MfUga"></sprite-pokemon>
+      &emsp;
+      <sprite-pokemon badge="eh#3MfUga"></sprite-pokemon>
       <p>
         There have been many new features launched throughout the year.
-        The biggest one has been Professor Oak as a chatbot through the
-        PokéGear. It's a new feature that I hope to improve over time.
+        Auctions, terastallization, and more give you a lot more to do.
+        Additionally, the UI has been improved a lot. Global search, ItemDex,
+        and other pieces of polish make the game easier to use for beginners
+        and experienced players.
       </p>
       <p>
-        Also noteworthy is the shutdown of the legacy site. This new UI has
-        improved significantly since its inception.
+        The PokéGear has seen a large improvement in its UI and with
+        more context and more contacts. Using LLMs in a video game is
+        an active area of research, and I hope to find more opportunities
+        in the next year to integrate AI and gameplay.
       </p>
       <p>
-        The launch of an <a href="https://github.com/fleker/pokemon-as-a-service">
+        The continued update of an <a href="https://github.com/fleker/pokemon-as-a-service">
           open-source version
         </a>
         will let the game expand to new domains.
       </p>
       <p>
-        Many Pokémon have been added from the Alola, Galar, and Hisui regions.
-        We're very close to catching them all!
+        Many Pokémon have been added from the Paldea regions.
+        Today you can actually catch them all!
       </p>
       <p>
-        New game features have made catching Pokémon more depth than before
-        including bait, Wonder Trade, multiple sizes, and more!
+        New game features have made gameplay more exciting, giving you more
+        opportunities to play.
       </p>
       <p *ngIf="this.user?.voyagesCompleted">
         Many game modes have seen more content added over time.
@@ -506,9 +519,8 @@
         voyages over the last year.
       </p>
       <p>
-        In the next year, expect to see even more Pokémon. There is one more
-        region to go.
-        <br>
+        Next year we'll see the release of Pokémon Legends Z-A, with a
+        lot of news as we inch closer to the franchise's 30th anniversary.
         I'm excited for the future.
       </p>
       <div>
@@ -519,12 +531,16 @@
     <mat-step>
       <b>That's a wrap!</b>
       <br>
-      <sprite-pokemon badge="e2#Yf_4"></sprite-pokemon>
+      <sprite-pokemon badge="g0#3MfUga"></sprite-pokemon>
       <p>
         Wow it's been a busy year for all of us.
         I realize that being able to play a Pokémon game at work, with your
         coworkers, is something really special. I appreciate all your
         feedback and help to keep this going on. -Nick
+      </p>
+      <p>
+        As we head into 202<strong class="var5 teaser">5</strong>, I believe this game
+        is just getting started.
       </p>
       <div>
         <button mat-button matStepperPrevious>Back</button>

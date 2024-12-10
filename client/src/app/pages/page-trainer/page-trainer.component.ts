@@ -39,7 +39,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   }
   firebaseListener: any
   yir?: any;
-  enableYir = false
+  enableYir = true
 
   constructor(
     private firebase: FirebaseService,
@@ -279,42 +279,52 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
    * - PokéGear
    */
   computeYir() {
-    const pkmnKeys = Object.keys(this.user.pokemon) as PokemonId[]
+    const pkmnKeys = inflate(this.user.pokemon)
+    const battleItems = [
+      'maskteal',
+      'teraorb',
+      'ruinousstakenw',
+      'auspiciousarmor',
+      'gimmighoulcoin',
+      'loadeddice',
+      'punchingglove',
+      'expcandyxs'
+    ]
     this.yir = {
-      ...this.user.yearInReview22,
+      ...this.user.yearInReview23,
       battleItem: (() => {
-        if (this.user.items.dynamaxband) {
-          return 'dynamaxband'
-        } else if (this.user.items.zpowerring) {
-          return 'zpowerring'
-        } else if (this.user.items.sausages) {
-          return 'sausages'
-        } else if (this.user.items.throatspray) {
-          return 'throatspray'
-        } else if (this.user.items.dynamaxcandy) {
-          return 'dynamaxcandy'
+        for (const i of battleItems) {
+          console.debug(i, this.user.items[i])
+          if (this.user.items[i]) return i
         }
         return undefined
       })(),
       mega: this.user.items.megabracelet,
       zring: this.user.items.zpowerring,
       dmax: this.user.items.dynamaxband,
+      tera: this.user.items.teraorb,
       rb: (() => {
-        if (Badge.match('7I#YL_4', pkmnKeys, MATCH_REQS)) {
-          return {sprite: '7I#YL_4', label: 'Shiny Shaymin'}
-        } else if (Badge.match('cx#YL_4', pkmnKeys, MATCH_REQS)) {
-          return {sprite: 'cx#YL_4', label: 'Shiny Magearna'}
-        } else if (Badge.match('cy#YL_4', pkmnKeys, MATCH_REQS)) {
-          return {sprite: 'cy#YL_4', label: 'Shiny Marshadow'}
-        } else if (Badge.match('cD#YL_4', pkmnKeys, MATCH_REQS)) {
-          return {sprite: 'cD#YL_4', label: 'Shiny Zeraora'}
-        } else if (Badge.match('cE#YL_4', pkmnKeys, MATCH_REQS)) {
-          return {sprite: 'cE#YL_4', label: 'Shiny Meltan'}
-          // Or evolved to Melmetal
-        } else if (Badge.match('cF#YL_4', pkmnKeys, MATCH_REQS)) {
-          return {sprite: 'cE#YL_4', label: 'Shiny Meltan'}
-        } else if (Badge.match('dZ#YL_4', pkmnKeys, MATCH_REQS)) {
-          return {sprite: 'dZ#YL_4', label: 'Shiny Zarude'}
+        const globalBosses = [
+          ['61', 'Shiny Jirachi'],
+          ['7G', 'Shiny Manaphy'],
+          ['62', 'Shiny Deoxys'],
+          ['7H', 'Shiny Darkrai'],
+          ['7I', 'Shiny Shaymin'],
+          ['fS', 'Okidogi'],
+          ['fT', 'Munkidori'],
+          ['fU', 'Fezandipiti'],
+          ['fV', 'Shiny Ogerpon'],
+          ['g1', 'Pecharunt'],
+          ['g0', 'Terapagos'],
+          ['a8', 'Shiny Meloetta'],
+          ['a7', 'Shiny Keldeo'],
+          ['7J', 'Shiny Arceus'],
+          ['7K', 'Shiny Victini'],
+        ]
+        for (const b of globalBosses) {
+          if (Badge.match(`${b[0]}#3MfUhq`, pkmnKeys, MATCH_REQS)) {
+            return {sprite: `${b[0]}#3OfUhG`, label: b[1], pkmnKeys, MATCH_REQS}
+          }
         }
         return undefined
       })(),
@@ -349,13 +359,24 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
         }
         return false
       })(),
+      sandwich: (() => {
+        for (const k of Object.keys(this.user.items)) {
+          if (k.startsWith('svs')) {
+            const i = ITEMS[k]
+            if (i.consumption !== undefined) {
+              return true
+            }
+          }
+        }
+        return false
+      })(),
       alcremie: (() => {
         for (const k of Object.keys(this.user.pokemon)) {
           if (k.startsWith('dB')) return true
         }
         return false
       })(),
-      oak: quest('birch3'),
+      oak: quest('face-sada'),
       zcrystals: (() => {
         const cry = ['zgrassium', 'zfirium', 'zwaterium', 'zflyinium', 'znormalium']
         for (const c of cry) {
@@ -369,38 +390,42 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
         const topPkmn = pkmnKeys.sort((a, b) =>
           yirCalculate(b) - yirCalculate(a))
         console.log(topPkmn)
-        const top = new Badge(topPkmn[0])
-        return {
-          sprite: top.toString(),
-          ball: top.personality.pokeball,
-          label: top.toLabel(),
-          location: Globe[top.personality.location]?.label,
-        }
+        return topPkmn.slice(0, 14).map(t => {
+          const top = new Badge(t)
+          return {
+            sprite: top.toString(),
+            ball: top.personality.pokeball,
+            label: top.toLabel(),
+            location: Globe[top.personality.location]?.label,
+          }
+        })
       })(),
       newDex: (() => {
         const {pokedex} = this.user
-        if (pokedex.galar === 89 && this.user.yearInReview22?.pokedex.galar < 89) {
+        if (pokedex.paldea === 120 && this.user.yearInReview23?.pokedex.paldea < 120) {
+          return 'Galar'
+        }if (pokedex.galar === 89 && this.user.yearInReview23?.pokedex.galar < 89) {
           return 'Galar'
         }
-        if (pokedex.alola === 86 && this.user.yearInReview22?.pokedex.alola < 86) {
+        if (pokedex.alola === 86 && this.user.yearInReview23?.pokedex.alola < 86) {
           return 'Alola'
         }
-        if (pokedex.kalos === 72 && this.user.yearInReview22?.pokedex.kalos < 72) {
+        if (pokedex.kalos === 72 && this.user.yearInReview23?.pokedex.kalos < 72) {
           return 'Kalos'
         }
-        if (pokedex.unova === 156 && this.user.yearInReview22?.pokedex.unova < 156) {
+        if (pokedex.unova === 156 && this.user.yearInReview23?.pokedex.unova < 156) {
           return 'Unova'
         }
-        if (pokedex.sinnoh === 107 && this.user.yearInReview22?.pokedex.sinnoh < 107) {
+        if (pokedex.sinnoh === 107 && this.user.yearInReview23?.pokedex.sinnoh < 107) {
           return 'Sinnoh'
         }
-        if (pokedex.hoenn === 135 && this.user.yearInReview22?.pokedex.hoenn < 135) {
+        if (pokedex.hoenn === 135 && this.user.yearInReview23?.pokedex.hoenn < 135) {
           return 'Hoenn'
         }
-        if (pokedex.johto === 100 && this.user.yearInReview22?.pokedex.johto < 100) {
+        if (pokedex.johto === 100 && this.user.yearInReview23?.pokedex.johto < 100) {
           return 'Johto'
         }
-        if (pokedex.kanto === 151 && this.user.yearInReview22?.pokedex.kanto < 151) {
+        if (pokedex.kanto === 151 && this.user.yearInReview23?.pokedex.kanto < 151) {
           return 'Kanto'
         }
         return undefined

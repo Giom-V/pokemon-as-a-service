@@ -903,6 +903,8 @@ export class Badge {
         return
       }
 
+      if (bp === undefined) return
+
       if (checkForm && bp.form !== form) {
         return
       }

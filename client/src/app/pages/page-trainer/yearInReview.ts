@@ -20,8 +20,8 @@ export function yirCalculate(pkmn: PokemonId) {
   if (badge.personality.form) {
     score += 15
   }
-  if (['totem', 'alpha', 'titan'].includes(badge.personality.form)) {
-    score += 5
+  if (['totem', 'alpha', 'titan', 'noble'].includes(badge.personality.form)) {
+    score += 10
   }
   if (badge.personality.variant) {
     score += 10
@@ -34,6 +34,13 @@ export function yirCalculate(pkmn: PokemonId) {
   }
   if (badge.personality.location === 'US-MTV') {
     score -= 2
+  }
+  if (badge.ribbons?.length) {
+    score += 10
+    if (badge.ribbons.includes('👑')) {
+      // Mightiest
+      score += 15
+    }
   }
   const db = get(badge.toLegacyString())
   if (db.rarity === 'LEGENDARY') {
