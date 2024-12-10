@@ -46,6 +46,7 @@ export const TERAORB = 'PKMNCHAMPIONNEMONA'
 export const SCARLETBOOK = 'PROFESSORSADARESEARCH'
 export const VIOLETBOOK = 'PROFESSORTURORESEARCH'
 export const GLIMMERINGCHARM = 'ENTERAREAZERO'
+export const AUCTIONS = 'PROJECTEBAY'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -441,11 +442,20 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: GLIMMERINGCHARM,
   badge: 'potw-item-glimmeringcharm',
-  title: "The hunt for treasure continues",
+  title: "The Hunt for Treasure Continues",
   gate: CATCH_CHARM_SV,
   hint: [`Your treasure hunt takes you to the depths of Paldea's large crater.`],
   quest: L.GlimmeringCharm,
   item: 'glimmeringcharm',
+  recyclable: true,
+}, {
+  docId: AUCTIONS,
+  badge: 'potw-item-glimmeringcharm',
+  title: "The Hunt for Treasure, Next Chapter",
+  gate: CATCH_CHARM_SV,
+  hint: [`Your treasure hunt takes you to a grand Auction House.`],
+  quest: L.AuctionsPass,
+  item: 'auctionspass',
   recyclable: true,
 }]
 
