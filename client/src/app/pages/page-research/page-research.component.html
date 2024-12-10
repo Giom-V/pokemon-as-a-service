@@ -14,7 +14,7 @@
   </button>
   <div>
     <research-task *ngFor="let task of research"
-      id="{{task[0]}}" [count]="task[1]"></research-task>
+      id="{{task[0]}}" [count]="task[1]" (onComplete)="onComplete()"></research-task>
   </div>
 </mat-card>
 

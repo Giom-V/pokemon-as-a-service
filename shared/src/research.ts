@@ -1357,6 +1357,24 @@ function cadetQuest(item: ItemId, type: Type): ResearchQuest {
   }
 }
 
+function treasureQuest(item: ItemId, type: Type, steps = 9, active = true): ResearchQuest {
+  return {
+    title: `Catch ${steps} ${type}-Type Treasured Pokémon`,
+    steps,
+    icon: Sprite.item(item),
+    prize: [item],
+    level: LEVEL.L9_5,
+    active,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const db = Pkmn.get(capturedPokemon)!
+      if (db.type1 !== type && db.type2 !== type) return false
+      return db.tiers?.includes('Treasure Cup') || false
+    }
+  }
+}
+
 export const QUEST_TERA: Record<string, ResearchQuest> = {
   TERA_NORMAL: teraQuest('teranormal', 'Normal'),
   TERA_FIRE: teraQuest('terafire', 'Fire'),
@@ -1391,7 +1409,19 @@ export const QUEST_TERA: Record<string, ResearchQuest> = {
       const db = Pkmn.get(capturedPokemon)!
       return db.tiers?.includes('Treasure Cup') || false
     }
-  }
+  },
+  MOCHI_HP: treasureQuest('mochihealth', 'Ice'),
+  MOCHI_ATK: treasureQuest('mochimuscle', 'Poison'),
+  MOCHI_DEF: treasureQuest('mochiresist', 'Dark'),
+  MOCHI_SPA: treasureQuest('mochigenius', 'Ghost'),
+  MOCHI_SPD: treasureQuest('mochiclever', 'Electric'),
+  MOCHI_SPE: treasureQuest('mochiswift', 'Bug'),
+  MOCHI_RES: treasureQuest('mochifreshstart', 'Normal'),
+  SVHMSWEET: treasureQuest('svhmsweet', 'Fairy', 30),
+  SVHMSALTY: treasureQuest('svhmsalty', 'Rock', 30),
+  SVHMSOUR: treasureQuest('svhmsour', 'Dragon', 30),
+  SVHMBITTER: treasureQuest('svhmbitter', 'Grass', 30),
+  SVHMSPICY: treasureQuest('svhmspicy', 'Fire', 30),
 }
 
 export const QUEST_TRAVEL: Record<string, ResearchQuest> = {

@@ -40,10 +40,6 @@ export class PageResearchComponent implements OnInit, OnDestroy {
         this.research = ObjectEntries(user.researchCurrent) as [string, number][]
         if (this.researchCompleted !== user.researchCompleted) {
           this.researchCompleted = user.researchCompleted
-          if (this.researchProgress === 0) {
-            // new level
-            this.dlevel.nativeElement.showModal()
-          }
         }
       }
     })
@@ -58,14 +54,24 @@ export class PageResearchComponent implements OnInit, OnDestroy {
     window.requestAnimationFrame(async () => {
       try {
         await this.firebase.exec<F.ResearchGet.Req, F.ResearchGet.Res>('research_get')
-        this.snackbar.open('Here are five tasks. Thanks for helping!', '',
-          {duration: 3000})
+        this.snackbar.open('Here are five tasks. Thanks for helping!', '', {duration: 3000})
       } catch (e: any) {
         this.snackbar.open(e.message, '', {duration: 5000})
       } finally {
         this.exec.researchGet = false
       }
     })
+  }
+
+  onComplete() {
+    // Wait a sec for FB to reload data
+    // If it takes longer then we miss the congrats
+    setTimeout(() => {
+      if (this.researchProgress === 0) {
+        // new level
+        this.dlevel.nativeElement.showModal()
+      }
+    }, 1000)
   }
 
   close() {
