@@ -45,6 +45,7 @@ import { myPokemon } from '../../shared/src/badge-inflate'
 import { assignMarks } from '../../shared/src/ribbon-marks'
 import { MoveId } from '../../shared/src/gen/type-move-meta'
 import {F} from '../../shared/src/server-types'
+import stringToBadge from '../../shared/src/string-pokemon'
 
 const _db = admin.firestore()
 const db = salamander(_db)
@@ -122,6 +123,9 @@ const checkShiny = (raid) => {
     }
     return 256
   })()
+  if (raid.rating === 1) {
+    return 6/raidDefault
+  }
   if (raid.shinyCharm) {
     return 3/raidDefault
   }
@@ -533,11 +537,55 @@ async function handleRaidSelectRecommendation(data: F.RaidSelect.RecommendSelect
   })
 }
 
+async function handleStringSelectRecommendation(data: F.RaidSelect.StringSelect, userId: string): Promise<F.RaidSelect.Res> {
+  const {raidId, raidPlayers} = data
+  if (raidPlayers.length > 10) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'The recommendation array cannot be larger than ten')
+  }
+  let recommendations: [BadgeId, ItemId?][] = []
+  try {
+    recommendations = raidPlayers.map(x => stringToBadge(x))
+  } catch (e) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `Cannot process string-array: ${e}`)
+  }
+  return await db.runTransaction(async t => {
+    const raidRef = db.collection('raids').doc(raidId)
+    const raidDoc = await t.get(raidRef)
+
+    const raid = raidDoc.data() as DbRaid
+    if (raid.host !== userId) {
+      throw new functions.https.HttpsError('unauthenticated',
+        'Only the raid host can do this action')
+    }
+    for (const [recommendedSpecies, recommendedItem] of recommendations) {
+      // A player ID cannot contain a dollar sign, so this is safe
+      const virtualPlayerId = `$${raid.playerList.length}`
+      raid.playerList.push(virtualPlayerId)
+      if (raid.players === undefined) {
+        raid.players = {}
+      }
+      raid.players[virtualPlayerId] = {
+        recommendedSpecies: [recommendedSpecies],
+        recommendedItem,
+        ready: false,
+      }
+    }
+    t.update(raidRef, raid)
+    return 'recommend ok'
+  })
+}
+
 export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req, context): Promise<F.RaidSelect.Res> => {
   const userId = context.auth!.uid
   if ('recommendedSpecies' in data) {
     // This is a RecommendSelect
     return handleRaidSelectRecommendation(data, userId)
+  }
+  if ('raidPlayers' in data) {
+    // This is a StringSelect
+    return handleStringSelectRecommendation(data, userId)
   }
   if (!('species' in data)) {
     throw new functions.https.HttpsError('failed-precondition',
