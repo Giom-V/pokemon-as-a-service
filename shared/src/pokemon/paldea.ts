@@ -68,7 +68,7 @@ export const paldeaBuilder = {
   }),
   'potw-901-blood_moon': ensurePkmnBuilder({
     species: 'Ursaluna', type1: 'Ground', type2: 'Normal', 
-    tiers: ['Traditional', 'Treasure Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Treasure Cup'], shiny: 'SYNCABLE',
     weight: 290, release: 'ultraball',
     eggBase: 'potw-216', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `It crossed the sea and drifted ashore in a new land. Surviving in this place led it to take on a unique appearance and gain special powers.`,
