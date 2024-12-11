@@ -70,8 +70,8 @@
     </span>
     <button mat-button raised class="bid"
         [disabled]="exec.placeBid || !isActive(a[1].timestampEnd)" 
-        (click)="placeBid(a[0])">
-      Place a bid
+        (click)="placeBid(a[0], a[1].currentBid + 1)">
+      Place a bid (+1)
     </button>
   </div>
 </div>

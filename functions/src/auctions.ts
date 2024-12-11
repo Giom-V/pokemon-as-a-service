@@ -39,7 +39,8 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
     const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
 
-    if (!item || Object.hasOwn(ITEMS, item) === undefined) {
+    // if (!item || Object.hasOwn(ITEMS, item) === undefined) {
+    if (!item || ITEMS[item] === undefined || ITEMS[item].category === undefined) {
       throw new functions.https.HttpsError('failed-precondition',
         `Item ${item} does not exist`)
     }
@@ -138,6 +139,10 @@ export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req,
     if (!user.hiddenItemsFound.includes(CATCH_CHARM_SV)) {
       throw new functions.https.HttpsError('failed-precondition',
         'You have not unlocked this feature yet')
+    }
+    if (auction.userBuyerId === userId) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You are already the top buyer for this item')
     }
 
     // Update bid
@@ -321,7 +326,7 @@ export const auction_cron = functions.pubsub.schedule('30 * * * *').onRun(async 
     for (const auction of auctions) {
       pub[auction.id] = FieldValue.delete()
     }
-    await t.update(pubRef, pub)    
+    await t.update(pubRef, pub)
   }))
 
   // 5. Settle everything

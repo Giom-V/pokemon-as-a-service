@@ -131,11 +131,16 @@ export class PageAuctionsComponent implements AfterViewInit, OnInit {
     })
   }
 
-  placeBid(bidId: string) {
+  placeBid(auctionId: string, newBid: number) {
     this.exec.placeBid = true
     window.requestAnimationFrame(async () => {
       try {
-        alert('Place a bid!')
+        const res = await this.firebase.exec<F.AuctionBid.Req, F.AuctionBid.Res>('auction_bid', {
+          auctionId,
+          newBid,
+        })
+        this.snackbar.open('The current bid was risen!', '', {duration: 5000})
+        this.listings.find(x => x[0] === auctionId)[1].currentBid = res.data.currentBid
       } catch (e) {
         this.snackbar.open(e.message, '', {duration: 5000})
       } finally {
