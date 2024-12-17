@@ -6,37 +6,39 @@ import * as P from '../gen/type-pokemon'
 
 /**
  * ```@markdown
-potw-978 Tatsugiri (2)
-potw-931 Squawkabilly (2)
-potw-741 Oricorio (1)
-potw-004 Charmander (1)
-potw-447 Riolu (1)
-potw-868 Milcery (1)
-potw-370 Luvdisc (1)
-potw-079 Slowpoke (1)
+potw-102 Exeggcute (2)
+potw-679 Honedge (1)
+potw-866 Mr. Rime (1)
+potw-072 Tentacool (1)
+potw-333 Swablu (1)
+potw-622 Golett (1)
+potw-746 Wishiwashi (1)
+potw-495 Snivy (1)
 ---
-potw-779 Bruxish (1)
-potw-824 Blipbug (1)
-potw-271 Lombre (1)
-potw-676 Furfrou (1)
-potw-039 Jigglypuff (1)
-potw-129-orange_and_white_calico Magikarp (1)
-potw-363 Spheal (1)
+potw-025 Pikachu (1)
+potw-875 Eiscue (1)
+potw-232 Donphan (1)
+potw-035 Clefairy (1)
+potw-194 Wooper (1)
+potw-054 Psyduck (1)
+potw-081 Magnemite (1)
+potw-101 Electrode (1)
+potw-116 Horsea (1)
+potw-843 Silicobra (1)
 potw-010 Caterpie (1)
-potw-263-galarian Zigzagoon (1)
-potw-132 Ditto (1)
-20 votes in total
+potw-214 Heracross (1)
+21 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Charmander,
-  'Asia': P.Riolu,
-  'Australia / New Zealand': P.Slowpoke,
-  'Mediterranean': P.Tatsugiri,
-  'North America': P.Luvdisc,
-  "North Europe": P.Milcery,
-  "Pacific Islands": P.Oricorio,
-  "South America": P.Squawkabilly,
+  'Africa / Middle East': P.Swablu,
+  'Asia': P.Golett,
+  'Australia / New Zealand': P.Snivy,
+  'Mediterranean': P.Wishiwashi,
+  'North America': P.Mime_Jr,
+  "North Europe": P.Honedge,
+  "Pacific Islands": P.Exeggcute,
+  "South America": P.Tentacool,
 }
 
 /**
@@ -52,14 +54,14 @@ export const Swarms: Record<RegionType, BadgeId> = {
  * minutes before and after half-past a particular hour.
  */
 export const MassiveOutbreaks: Record<WeatherType, BadgeId> = {
-  Cloudy: P.Jigglypuff,
-  'Diamond Dust': P.Spheal,
-  Snow: P.Spheal,
-  Fog: P.Furfrou,
-  'Heat Wave': P.Blipbug,
-  Rain: P.Lotad,
-  Sandstorm: Potw(P.Zigzagoon, {form:'galarian'}),
-  Thunderstorm: P.Bruxish,
-  Windy: P.Caterpie,
+  Cloudy: P.Wooper,
+  'Diamond Dust': P.Psyduck,
+  Snow: P.Psyduck,
+  Fog: P.Clefairy,
+  'Heat Wave': P.Phanpy,
+  Rain: P.Horsea,
+  Sandstorm: P.Silicobra,
+  Thunderstorm: P.Magnemite,
+  Windy: P.Eiscue,
   Sunny: P.Ditto // No-op
 }
