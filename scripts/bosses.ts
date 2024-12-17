@@ -5306,6 +5306,7 @@ export const bosses = [
     Potw(P.Sawk, {var:4}),
     Potw(P.Throh, {var:4}),
     Potw(P.Victini, {var:2}),
+    Potw(P.Keldeo, {var:2}),
   ]
 ]
 
