@@ -60,8 +60,8 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
   @HostBinding('style.display') showSplash = 'block'
   @HostBinding('class.clear') clear = false
   @ViewChild('droppings') droppings: ElementRef<HTMLImageElement>
-  appVersion: string = 'v3.9.40'
-  appPubDate: string = '2024-12-11'
+  appVersion: string = 'v3.9.41'
+  appPubDate: string = '2024-12-18'
   uid?: string
   needLogin: boolean = false
   selectedTip: string = '...'

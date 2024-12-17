@@ -1596,18 +1596,18 @@ const DECEMBER = 11
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
   return legendaryDate.getUTCMonth() === DECEMBER &&
-    legendaryDate.getUTCDate() <= 6 // November 6th
+    legendaryDate.getUTCDate() <= 18 // December 18th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   docId: 'available',
   // docId: 'unavailable',
-  dbKey: 'victini2',
-  badge: 'potw-494-shiny',
-  boss: Potw(P.Victini, {shiny: true, var: 2}),
-  title: 'Mightiest Victini',
-  count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day where you battle in raids against shiny Victini.']
+  dbKey: 'keldeo2',
+  badge: 'potw-647-shiny',
+  boss: Potw(P.Keldeo, {shiny: true, var: 2}),
+  title: 'Mightiest Keldeo',
+  count: 1,
+  hint: ['A global pot of 1 Poké Ball (yes, just one!) will unlock a day where you battle in raids against shiny Keldeo.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{

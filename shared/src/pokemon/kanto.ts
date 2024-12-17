@@ -621,7 +621,7 @@ export const kantoBuilder = {
     levelTo: "potw-018",
     species: "Pidgeotto",
     release: 'greatball',
-    tiers: [, 'Prime Cup'],
+    tiers: ['Prime Cup'],
     shiny: 'WILD', weight: 30,
     pokedex: "Very protective of its sprawling territorial area, this Pokémon will fiercely peck at any intruder."
   }),
@@ -1474,7 +1474,7 @@ export const kantoBuilder = {
     eggBase: "potw-174", eggCycles: 10,
     eggGroup: ['Fairy'],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
-    shiny: 'WILD', weight: 12,
+    shiny: 'WILD', weight: 12, release: 'greatball',
   }),
   "potw-041": ensurePkmnBuilder({
     move: ["Poison Fang", "Wing Attack"],

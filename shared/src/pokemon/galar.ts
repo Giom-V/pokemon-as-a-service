@@ -1880,7 +1880,7 @@ export const galarBuilder = {
   }),
   'potw-866': ensurePkmnBuilder({
     species: 'Mr. Rime', type1: 'Ice', type2: 'Psychic', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball',
     weight: 58.2,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     pokedex: `It's highly skilled at tap-dancing. It waves its cane of ice in time with its graceful movements.`,

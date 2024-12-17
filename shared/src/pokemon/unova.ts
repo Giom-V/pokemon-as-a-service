@@ -126,7 +126,7 @@ export const unovaBuilder = {
   }),
   'potw-499': ensurePkmnBuilder({
     species: 'Pignite', type1: 'Fire', type2: 'Fighting',
-    tiers: [, 'Prime Cup'], shiny: 'WILD', weight: 55.5,
+    tiers: ['Prime Cup'], shiny: 'WILD', weight: 55.5,
     eggBase: 'potw-498', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-500',
     pokedex: `When its internal fire flares up, its movements grow sharper and faster. When in trouble, it emits smoke.`,
