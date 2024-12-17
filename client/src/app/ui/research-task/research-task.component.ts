@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, Output, OnInit, EventEmitter } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
@@ -13,6 +13,7 @@ import {F} from '../../../../../shared/src/server-types'
 export class ResearchTaskComponent implements OnInit {
   @Input('id') researchId: string
   @Input('count') researchCount: number
+  @Output('onComplete') onComplete: EventEmitter<boolean> = new EventEmitter()
   exec = {
     claim: false,
     remove: false,
@@ -47,6 +48,7 @@ export class ResearchTaskComponent implements OnInit {
         const {label} = ITEMS[prize]
         this.firebase.refreshUser()
         this.snackbar.open(`You have received a ${label}`, '', {duration: 3000})
+        this.onComplete.emit(true)
       } catch (e: any) {
         this.snackbar.open(e.message, '', {duration: 5000})
       } finally {
