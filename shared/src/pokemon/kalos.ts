@@ -1862,7 +1862,9 @@ export const kalosBuilder = {
   }),
   'potw-716': ensurePkmnBuilder({
     species: 'Xerneas', type1: 'Fairy', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 215, eggCycles: -1,
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY',
+    weight: 215, eggCycles: -1,
+    syncableForms: ['illumina'], needForm: false,
     pokedex: `Legends say it can share eternal life. It slept for a thousand years in the form of a tree before its revival.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Moonblast', 'Geomancy'],

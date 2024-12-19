@@ -1267,7 +1267,7 @@ export const alolaBuilder = {
   'potw-746': ensurePkmnBuilder({
     species: 'Wishiwashi', type1: 'Water', 
     tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 0.3,
-    syncableForms: ['school'], needForm: false,
+    syncableForms: ['school', 'illumina'], needForm: false,
     eggBase: 'potw-746', eggGroup: ['Water 2'], eggCycles: 15,
     pokedex: `When it's in trouble, its eyes moisten and begin to shine. The shining light attracts its comrades, and they stand together against their enemies.`,
     hp: 45, attack: 20, defense: 20, spAttack: 25, spDefense: 25, speed: 40,

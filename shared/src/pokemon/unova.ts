@@ -3530,6 +3530,7 @@ export const unovaBuilder = {
     species: 'Volcarona', type1: 'Bug', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 46,
     eggBase: 'potw-636', eggGroup: ['Bug'], eggCycles: 40,
+    syncableForms: ['illumina'], needForm: false,
     pokedex: `When volcanic ash darkened the atmosphere, it is said that Volcarona's fire provided a replacement for the sun.`,
     hp: 85, attack: 60, defense: 65, spAttack: 135, spDefense: 105, speed: 100,
     move: ['Bug Buzz', 'Fiery Dance'],

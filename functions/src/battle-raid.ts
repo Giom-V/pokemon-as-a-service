@@ -910,6 +910,9 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
   if (opponent.includes('-noble')) {
     opponentPokemon.conditions.push({...ConditionMap.RaidNoble})
   }
+  if (opponent.includes('-illumina')) {
+    opponentPokemon.conditions.push({...ConditionMap.RaidIllumina})
+  }
   // Raid bosses have no explicit size modifier
 
   // Buff Raid Boss

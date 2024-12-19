@@ -1526,6 +1526,21 @@ const RaidNoble = assert<Status>({
   }
 })
 
+const RaidIllumina = assert<Status>({
+  name: 'RaidIllumina',
+  turnsActive: 0,
+  onBattleStart: (battler) => {
+    const log = new Log()
+    log.add(`The opposing ${battler.species} became sheathed in a protective light`)
+    battler.statBuffs.defense += 2
+    battler.statBuffs.spDefense += 2
+    log.add(`The opposing ${battler.species}'s defense rose sharply.`)
+    log.add(`The opposing ${battler.species}'s special defense rose sharply.`)
+    log.add("Yikes, this looks like a problem.")
+    return log
+  }
+})
+
 const RaidDifficulty = (rating: number, hp: number, attacks: number, defenses: number, speed: number) => {
   return assert<Status>({
     name: `Raid${rating}`,

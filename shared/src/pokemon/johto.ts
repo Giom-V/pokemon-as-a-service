@@ -105,6 +105,7 @@ export const johtoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Crystal Cup'],
     shiny: 'WILD', weight: 100.5,
+    syncableForms: ['illumina'], needForm: false,
   }),
   "potw-155": ensurePkmnBuilder({
     "eggBase": "potw-155", eggCycles: 20,
@@ -2032,7 +2033,8 @@ export const johtoBuilder = {
       move: ['Iron Tail', 'High Horsepower'],
       // Use Y base description
       pokedex: `It chews its way through boulders with its sturdy jaws. Its eyes can see in the darkness underground.`,
-    }
+    },
+    syncableForms: ['illumina'], needForm: false,
   }),
   "potw-209": ensurePkmnBuilder({
     "move": ["Play Rough"],

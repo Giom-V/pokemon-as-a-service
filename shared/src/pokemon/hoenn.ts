@@ -2817,7 +2817,7 @@ export const hoennBuilder = {
       ['Iron Head', 'Coil'],
       ['Surf', 'Disarming Voice', 'Refresh'],
     ],
-    shiny: 'WILD', weight: 162,
+    shiny: 'WILD', weight: 162, syncableForms: ['illumina'], needForm: false,
   }),
   'potw-351': ensurePkmnBuilder({
     species: 'Castform',
