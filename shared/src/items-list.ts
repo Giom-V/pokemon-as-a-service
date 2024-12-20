@@ -4518,7 +4518,7 @@ export const BAZAAR = {
         // The weekend
         return BAZAAR_CLOSED
       }
-      if (now.getDate() % 3 !== 0) {
+      if (now.getUTCDate() % 3 !== 0) {
         // Appears every three days otherwise
         return BAZAAR_CLOSED
       }
