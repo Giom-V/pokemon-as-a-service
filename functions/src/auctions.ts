@@ -264,6 +264,8 @@ export const auction_cron = functions.pubsub.schedule('30 * * * *').onRun(async 
       }
       t.update<Users.Doc>(buyerRef, {
         notifications: buyer.notifications,
+        auctionsBought: buyer.auctionsBought,
+        items: buyer.items,
       })
 
       try {
@@ -279,6 +281,8 @@ export const auction_cron = functions.pubsub.schedule('30 * * * *').onRun(async 
       }
       t.update<Users.Doc>(sellerRef, {
         notifications: seller.notifications,
+        auctionsSold: seller.auctionsSold,
+        items: seller.items,
       })
     }))
   }
@@ -314,6 +318,7 @@ export const auction_cron = functions.pubsub.schedule('30 * * * *').onRun(async 
       }
       t.update<Users.Doc>(sellerRef, {
         notifications: seller.notifications,
+        items: seller.items,
       })
     }))
   }
