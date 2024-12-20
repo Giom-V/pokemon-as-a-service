@@ -7,7 +7,7 @@ import { Pokemon } from './badge3'
 export type PwtTrainer =
   // Kanto
   //   > Gym Leaders
-  'Brock' | 'Misty' | 'Lt. Surge'/* | 'Erika' | 'Sabrina' | 'Koga' | 'Blaine' |
+  'Brock' | 'Misty' | 'Lt. Surge' | 'Erika' | 'Sabrina'/* | 'Koga'*/ | 'Blaine' /* |
   'Giovanni'*/
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
@@ -21,13 +21,13 @@ export const defaultPrizes: ItemId[] = [
   'heartscale', 'reliccopper', 'tinybambooshoot',
 ]
 
-interface PwtDialog {
+export interface PwtDialog {
   intro: string
   victory: string
   defeat: string
 }
 
-interface PwtSelection {
+export interface PwtSelection {
   trainerClass: PwtTrainerClass[]
   requirement?: string /** Hidden Item ID */
 }
@@ -64,6 +64,21 @@ export const PwtDialogs: TPwtDialog = {
     intro: 'Are you ready for an electrifying match?',
     victory: 'You need a power up!',
     defeat: "I'm shocked by your power."
+  },
+  'Erika': {
+    intro: 'I hope you are ready for a great fight.',
+    victory: "Looks like there's some pollen in your eyes.",
+    defeat: "You've really bloomed throughout this fight.",
+  },
+  'Sabrina': {
+    intro: "I can sense you're nervous about this match.",
+    victory: "Your mind is full of anxiety.",
+    defeat: "You managed to outwit me!",
+  },
+  'Blaine': {
+    intro: "Are you ready for a boiling match?",
+    victory: "Wow you're hot-headed!",
+    defeat: "I'm all burned out."
   }
 }
 
@@ -81,6 +96,18 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   'Lt. Surge': {
+    trainerClass: ['GYM_LEADER', 'KANTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  'Erika': {
+    trainerClass: ['GYM_LEADER', 'KANTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  'Sabrina': {
+    trainerClass: ['GYM_LEADER', 'KANTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  'Blaine': {
     trainerClass: ['GYM_LEADER', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   }
@@ -258,6 +285,162 @@ export const PwtBattles: TPwtBattle = {
     prizes: {
       // TODO PokeGear ID
       item: ['magnet', 'tm-Thunderbolt'],
+    }
+  },
+  'Erika': {
+    allPokemon: [{
+      species: Pokemon(P.Victreebel),
+      heldItem: 'kelpsy',
+    }, {
+      species: Pokemon(P.Tangela),
+      heldItem: 'lum',
+    }, {
+      species: Pokemon(P.Vileplume),
+      heldItem: 'grassgem',
+    }, {
+      species: Pokemon(P.Shiftry),
+    }, {
+      species: Pokemon(P.Jumpluff),
+    }, {
+      species: Pokemon(P.Bellossom),
+      heldItem: 'sitrus',
+    }, {
+      species: Pokemon(P.Tangrowth),
+      heldItem: 'liechi',
+    }, {
+      species: Pokemon(P.Roserade),
+      heldItem: 'blacksludge',
+    }, {
+      species: Pokemon(P.Venusaur),
+      heldItem: 'sitrus'
+    }, {
+      species: Pokemon(P.Exeggutor),
+      heldItem: 'tanga',
+    }, {
+      species: Pokemon(P.Cradily),
+      heldItem: 'blacksludge',
+    }, {
+      species: Pokemon(P.Abomasnow),
+      heldItem: 'focusband',
+    }, {
+      species: Pokemon(P.Whimsicott),
+      heldItem: 'mentalherb',
+    }, {
+      species: Pokemon(P.Lilligant),
+      heldItem: 'occa',
+    }, {
+      species: Pokemon(P.Parasect),
+      heldItem: 'miracleseed',
+    }, {
+      species: Pokemon(P.Leafeon), // From anime
+    }, {
+      species: Pokemon(P.Comfey), // From Masters EX
+    }],
+    prizes: {
+      // TODO PokeGear ID
+      item: ['miracleseed', 'tm-Mega Drain']
+    }
+  },
+  'Sabrina': {
+    allPokemon: [{
+      species: Pokemon(P.Kadabra),
+      heldItem: 'eviolite',
+    }, {
+      species: Pokemon(P.Mr_Mime),
+      heldItem: 'kasib',
+    }, {
+      species: Pokemon(P.Venomoth),
+    }, {
+      species: Pokemon(P.Alakazam),
+      heldItem: 'twistedspoon',
+    }, {
+      species: Pokemon(P.Espeon),
+      heldItem: 'petaya',
+    }, {
+      species: Pokemon(P.Mr_Mime),
+    }, {
+      species: Pokemon(P.Jynx),
+      heldItem: 'salac',
+    }, {
+      species: Pokemon(P.Wobbuffet),
+    }, {
+      species: Pokemon(P.Gallade),
+      heldItem: 'sitrus',
+    }, {
+      species: Pokemon(P.Hypno),
+      heldItem: 'sitrus',
+    }, {
+      species: Pokemon(P.Slowking),
+      heldItem: 'ganlon',
+    }, {
+      species: Pokemon(P.Metagross),
+      heldItem: 'expertbelt'
+    }, {
+      species: Pokemon(P.Exeggutor),
+      heldItem: 'tanga',
+    }, {
+      species: Pokemon(P.Sigilyph),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Slowbro),
+    }, {
+      species: Pokemon(P.Swoobat),
+    }, {
+      species: Pokemon(P.Haunter),
+      heldItem: 'eviolite',
+    }],
+    prizes: {
+      // TODO PokeGear ID
+      item: ['twistedspoon', 'tm-Psywave']
+    }
+  },
+  'Blaine': {
+    allPokemon: [{
+      species: Pokemon(P.Rapidash),
+      heldItem: 'shuca',
+    }, {
+      species: Pokemon(P.Arcanine),
+      heldItem: 'liechi',
+    }, {
+      species: Pokemon(P.Magcargo),
+      heldItem: 'whiteherb',
+    }, {
+      species: Pokemon(P.Magmar),
+      heldItem: 'whiteherb',
+    }, {
+      species: Pokemon(P.Torkoal)
+    }, {
+      species: Pokemon(P.Camerupt),
+    }, {
+      species: Pokemon(P.Houndoom),
+    }, {
+      species: Pokemon(P.Magmortar),
+      heldItem: 'petaya',
+    }, {
+      species: Pokemon(P.Charizard),
+      heldItem: 'dragongem',
+    }, {
+      species: Pokemon(P.Flareon),
+      heldItem: 'salac',
+    }, {
+      species: Pokemon(P.Ninetales),
+      heldItem: 'charti',
+    }, {
+      species: Pokemon(P.Rotom, {form:'heat'}),
+      heldItem: 'flameorb',
+    }, {
+      species: Pokemon(P.Rhydon), // Anime
+      heldItem: 'eviolite',
+    }, {
+      species: Pokemon(P.Entei), // ADventures
+      heldItem: 'charcoal',
+    }, {
+      species: Pokemon(P.Kangaskhan), // TCG
+      heldItem: 'choiceband',
+    }],
+    prizes: {
+      // TODO PokeGear ID
+      item: ['twistedspoon', 'tm-Psywave']
     }
   }
 }

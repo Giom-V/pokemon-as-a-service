@@ -13,6 +13,7 @@ import { RecipeId } from "./crafting";
 import { Leg, VoyageId } from "./voyages";
 import { UserSpin } from "./items-availablity";
 import asLiterals from "./as-literals";
+import {PwtTrainer, PwtTrainerClass, PwtDialog} from "./pwt";
 
 export const settingKeys = asLiterals([
   'union',
@@ -509,6 +510,22 @@ export namespace F {
 
   export namespace Bank {
     export type BankOperation = [BadgeId | PokemonId, number]
+  }
+
+  // Function battle_pwt
+  export namespace BattlePwt {
+    export interface Req {
+      category: PwtTrainerClass
+      species?: (BadgeId | PokemonId)[]
+      heldItems?: ItemId[]
+      docId?: string
+    }
+
+    export interface Res {
+      pwt: PwtTrainer
+      battleStadiumDoc: string
+      dialogs: PwtDialog 
+    }
   }
 
   export namespace BattleStadium {
