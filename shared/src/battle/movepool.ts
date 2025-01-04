@@ -4869,6 +4869,7 @@ export const Movepool: Movepool = {
       caster.statBuffs.speed = 0
       caster.statBuffs.accuracy = 0
       caster.statBuffs.evasiveness = 0
+      caster.statBuffs.criticalHit = 0
 
       target.statBuffs.attack = 0
       target.statBuffs.defense = 0
@@ -4877,6 +4878,7 @@ export const Movepool: Movepool = {
       target.statBuffs.speed = 0
       target.statBuffs.accuracy = 0
       target.statBuffs.evasiveness = 0
+      target.statBuffs.criticalHit = 0
 
       const log = new Log()
       log.add(`The stat changes of ${caster.species} and ${target.species} were reset`)
