@@ -1506,7 +1506,7 @@ export const QUEST_TRAVEL: Record<string, ResearchQuest> = {
     completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'Africa / Middle East',
   },
   CATCH_NE: {
-    title: 'Catch 5 Pokémon in Europe',
+    title: 'Catch 5 Pokémon in North Europe',
     steps: 5,
     icon: Sprite.item('shaloursable'),
     prize: ['shaloursable'],
