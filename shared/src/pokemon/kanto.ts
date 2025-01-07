@@ -948,7 +948,7 @@ export const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 30,
     needForm: false,
-    syncableForms: ['alolan'],
+    syncableForms: ['alolan', 'alpha'],
   }),
   "potw-027": ensurePkmnBuilder({
     eggGroup: ['Field'],

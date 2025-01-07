@@ -15,11 +15,11 @@ import { MoveId } from '../../shared/src/gen/type-move-meta'
 // Mark species as 4x likely to be shiny
 // See https://www.serebii.net/pokemon/jigglypuff/
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Glaceon,
+  P.Umbreon,
 ]
 
 export const MONTH_THEME = {
-  label: "Thank you, 2024",
+  label: "Prismatic Evolutions",
 }
 
 /** These show up as specially marked in the Public Raids section. */
@@ -290,14 +290,14 @@ const sinnohEgg2 = [{
 }]
 
 
-const spindaOfTheMonth = Potw(P.Spinda, {var: 1, form: 'c'})
-const pumpkabooForm = Potw(P.Pumpkaboo, {var:3, form: 'large'})
-const pikachuForm = Potw(P.Pikachu, {var:1, form: 'alolan'})
-const vivillonForm = Potw(P.Vivillon, {var: 2, form: 'modern'})
+const spindaOfTheMonth = Potw(P.Spinda, {var: 1, form: 'd'})
+const pumpkabooForm = Potw(P.Pumpkaboo, {var:3, form: 'super'})
+const pikachuForm = Potw(P.Pikachu, {var:1, form: 'galarian'})
+const vivillonForm = Potw(P.Vivillon, {var: 2, form: 'monsoon'})
 // Y -> R -> O -> B -> W
-const florgesForm = Potw(P.Florges, {var:2, form: 'blue'})
+const florgesForm = Potw(P.Florges, {var:2, form: 'white'})
 const starterBossVar = 1
-const grandUndergroundVar = 1
+const grandUndergroundVar = 2
 /* eslint-disable @typescript-eslint/no-unused-vars */
 const fossils12 = [{
   species: Potw(P.Kabuto, {var: 4})
@@ -315,44 +315,44 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Potw(P.Chikorita, {var:4})
+    species: Potw(P.Morpeko, {var:1})
   }, {
-    species: Potw(P.Totodile, {var:4})
+    species: Potw(P.Heatmor, {var:2})
   }, {
-    species: Potw(P.Cyndaquil, {var:1}),
+    species: Potw(P.Fletchling, {var:4}),
   }, {
-    species: Potw(P.Gimmighoul, {var:2,form:'roaming'})
+    species: Potw(P.Litleo, {var:4})
   }, {
-    species: Potw(P.Swirlix, {var:2})
+    species: Potw(P.Togedemaru, {var:3})
   }, {
-    species: Potw(P.Spritzee, {var:1}),
+    species: Potw(P.Dhelmise, {var:4}),
   }, {
-    species: Potw(P.Vanillite, {var:2})
+    species: Potw(P.Impidimp, {var:2})
   }, {
-    species: Potw(P.Snover, {var:4})
+    species: Potw(P.Cufant, {var:2})
   }, {
-    species: Potw(P.Sinistea, {var:1})
+    species: Potw(P.Kecleon, {var:4})
   }, {
-    species: Potw(P.Stunfisk, {var:1, form: 'galarian'})
+    species: Potw(P.Slowpoke, {var:1, form: 'galarian'})
   },
   ],
   /* 2-Star */
   [{
-    species: Potw(P.Bayleef, {var:4})
+    species: Potw(P.Skwovet, {var:1})
   }, {
-    species: Potw(P.Croconaw, {var:4})
+    species: Potw(P.Toedscool, {var:1})
   }, {
-    species: Potw(P.Quilava, {var:1}),
+    species: Potw(P.Nymble, {var:1}),
   }, {
-    species: Potw(P.Frigibax, {var:4})
+    species: Potw(P.Dunsparce, {var:1})
   }, {
-    species: Potw(P.Darumaka, {var:4})
+    species: Potw(P.Squawkabilly, {var:1})
   }, {
-    species: Potw(P.Farfetchd, {var:2,form:'galarian'}),
+    species: Potw(P.Bramblin, {var:1}),
   }, {
-    species: Potw(P.Nidorino, {var:4})
+    species: Potw(P.Rellor, {var:1})
   }, {
-    species: Potw(P.Nidorina, {var:4})
+    species: Potw(P.Wiglett, {var:1})
   }, {
     species: spindaOfTheMonth
   }, {
@@ -361,21 +361,21 @@ export const standardBosses: RaidBoss[][] = [
   ],
   /* 3-Star */
   [{
-    species: Potw(P.Meganium, {var:4})
+    species: Potw(P.Rillaboom, {var:2})
   }, {
-    species: Potw(P.Feraligatr, {var:4})
+    species: Potw(P.Blaziken, {var:3})
   }, {
-    species: Potw(P.Typhlosion, {var:1, form:'hisuian'}),
+    species: Potw(P.Froslass, {var:3}),
   }, {
-    species: Potw(P.Bisharp, {var:4})
+    species: Potw(P.Noivern, {var:3})
   }, {
-    species: Potw(P.Primeape, {var:1})
+    species: Potw(P.Dipplin, {var:4})
   }, {
-    species: Potw(P.Raichu, {var:2,form:'alolan'}),
+    species: Potw(P.Finizen, {var:1}),
   }, {
-    species: Potw(P.Rapidash, {var:2,form:'galarian'})
+    species: Potw(P.Poltchageist, {var:1})
   }, {
-    species: Potw(P.Sandslash, {var:3})
+    species: Potw(P.Drampa, {var:3})
   }, {
     species: spindaOfTheMonth
   }, {
@@ -384,44 +384,43 @@ export const standardBosses: RaidBoss[][] = [
   ],
   /* 4-Star */
   [{
-    species: Potw(P.Sandy_Shocks, {var:3})
+    species: Potw(P.Clodsire, {var:1})
   }, {
-    species: Potw(P.Iron_Bundle, {var:3})
+    species: Potw(P.Lucario, {var:4})
   }, {
-    species: Potw(P.Shiftry, {var:3}),
+    species: Potw(P.Tyranitar, {var:4}),
   }, {
-    species: Potw(P.Mamoswine, {var:1})
+    species: Potw(P.Amoonguss, {var:4})
   }, {
-    species: Potw(P.Glaceon, {var:3})
+    species: Potw(P.Mimikyu, {var:3})
   }, {
-    species: Potw(P.Snorlax, {var:3}),
+    species: Potw(P.Alcremie, {var:2}),
   }, {
-    species: Potw(P.Slowking, {var:2,form:'galarian'})
+    species: Potw(P.Snorlax, {var:1})
   }, {
-    species: Potw(P.Clefable, {var:2})
+    species: Potw(P.Ursaluna, {var:1})
   }, {
-    species: Potw(P.Hariyama, {var:1})
+    species: Potw(P.Garchomp, {var:2})
   }, {
     species: vivillonForm
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Genesect, {var:2}),
-    heldItem: 'chilldrive',
+    species: Potw(P.Vaporeon, {var:1}),
   }, {
-    species: Potw(P.Avalugg, {var:4,form:'noble'})
+    species: Potw(P.Flareon, {var:1}),
   }, {
-    species: Potw(P.Decidueye, {var:1,form:'hisuian'}),
+    species: Potw(P.Jolteon, {var:1}),
   }, {
-    species: Potw(P.Samurott, {var:1,form:'hisuian'}),
+    species: Potw(P.Umbreon, {var:2}),
   }, {
-    species: Potw(P.Walking_Wake, {var:2})
+    species: Potw(P.Espeon, {var:2}),
   }, {
-    species: Potw(P.Iron_Leaves, {var:2}),
+    species: Potw(P.Glaceon, {var:3}),
   }, {
-    species: Potw(P.Raticate, {var:3,form:'totem'})
+    species: Potw(P.Sylveon, {var:3}),
   }, {
-    species: Potw(P.Marowak, {var:3,form:'totem'})
+    species: Potw(P.Leafeon, {var:3}),
   }, {
     species: florgesForm,
   }, {
@@ -536,95 +535,96 @@ export const standardBosses: RaidBoss[][] = [
     species: Q.GLOBAL_QUESTS[0].boss,
   }],
   /* 7-Star */
-  [...tinyGrass, ...johtoEgg1, {
-    species: Potw(P.Pichu, {var: 3, form: 'spiky'})
+  [...tinyFire, ...johtoEgg2, {
+    species: Potw(P.Pichu, {var: 4, form: 'spiky'})
   }, {
-    species: Potw(P.Pawniard, {var:4})
+    species: Potw(P.Pawniard, {var:1})
   }, {
-    species: Potw(P.Frigibax, {var:4})
+    species: Potw(P.Vanillish, {var:1})
   }, {
-    species: Potw(P.Lechonk, {var:2})
+    species: Potw(P.Snover, {var:1})
   }, {
-    species: Potw(P.Smoochum, {var:4})
+    species: Potw(P.Spritzee, {var:1})
   }, {
-    species: Potw(P.Gimmighoul, {var:2, form: 'chest'})
+    species: Potw(P.Gimmighoul, {var:3, form: 'chest'})
   }, {
-    species: Potw(P.Magikarp, {var:1, form: 'pink_dapples'})
+    species: Potw(P.Magikarp, {var:1, form: 'gray_bubbles'})
   }],
   /* 8-Star */
   [
     {
       // Mega
-      species: Potw(P.Lucario, {var:3}),
-      heldItem: 'lucarioite',
+      species: Potw(P.Abomasnow, {var:1}),
+      heldItem: 'abomasnowite',
     },
     {
-      species: Potw(P.Medicham, {var:2}),
-      heldItem: 'medichamite',
-    },
-    {
-      species: Potw(P.Garchomp, {var:3}),
-      heldItem: 'garchompite',
+      species: Potw(P.Kangaskhan, {var:1}),
+      heldItem: 'kangaskhanite',
     },
     {
       // see https://serebii.net/sunmoon/alolapokedex.shtml
-      species: Potw(P.Persian, {var:2,form:'alolan'}),
-      heldItem: 'zdarkinium',
+      species: Potw(P.Bruxish, {var:3}),
+      heldItem: 'zpsychicium',
     },
     {
       // Special Z-Move
-      species: Potw(P.Pikachu, {var:1}),
-      heldItem: 'zpikanium',
+      species: Potw(P.Eevee, {var:1}),
+      heldItem: 'zeevium',
     },
     {
       // Totem
       // see https://bulbapedia.bulbagarden.net/wiki/Totem_Pok%C3%A9mon
-      species: Potw(P.Vikavolt, {var: 2, form: 'totem'})
+      species: Potw(P.Togedemaru, {var: 2, form: 'totem'})
     },
     {
       // DMax
-      species: Potw(P.Ursaluna, {var:3,form:'blood_moon'}),
+      species: Potw(P.Basculegion, {var:3}),
       heldItem: 'dynamaxcandy',
     },
     {
       // GMax
       // see https://bulbapedia.bulbagarden.net/wiki/Gigantamax
-      species: Potw(P.Eevee, {var:1}),
+      species: Potw(P.Snorlax, {var:1}),
       heldItem: 'maxmushroom',
     },
     {
       // Alphas
       // see https://www.serebii.net/legendsarceus/alphapokemon.shtml
-      species: Potw(P.Lopunny, {var: 1, form: 'alpha'}),
+      species: Potw(P.Raichu, {var: 1, form: 'alpha'}),
     },
     {
       // Nobles
       // see https://www.serebii.net/legendsarceus/noblepokemon.shtml
-      species: Potw(P.Kleavor, {var:4, form: 'noble'})
+      species: Potw(P.Lilligant, {var:4, form: 'noble'})
     },
     {
       // Tera Type
-      species: Potw(P.Bellibolt, {var:1}),
-      heldItem: 'terawater',
+      species: Potw(P.Ursaring, {var:1}),
+      heldItem: 'teraflying',
     },
     {
       // Starmobile
-      species: Potw(P.Revavroom, {var:2}),
-      heldItem: 'terafighting',
+      species: Potw(P.Revavroom, {var:3}),
+      heldItem: 'teradark',
     },
     {
       // Scarlet Paradox
-      species: Potw(P.Roaring_Moon, {var:2}),
+      species: Potw(P.Scream_Tail, {var:4}),
       heldItem: 'boosterenergy',
     },
     {
       // Violet Paradox
-      species: Potw(P.Iron_Valiant, {var:2}),
+      species: Potw(P.Iron_Bundle, {var:4}),
       heldItem: 'boosterenergy',
     },
     {
       // Titan
-      species: Potw(P.Bombirdier, {var:3, form: 'titan'}),
+      species: Potw(P.Orthworm, {var:3, form: 'titan'}),
+    },
+    {
+      // Illumina
+      species: Potw(P.Meganium, {var:1, form: 'illumina'}),
+      heldItem: 'brightpowder',
     },
     ...Object.values(regionBoss)[0][3],
     ...Object.values(regionBoss)[1][3],
@@ -953,7 +953,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Xerneas, {var:3}),
+    species: Potw(P.Xerneas, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.items.zygardecube !== undefined && r.items.zygardecube > 0,
@@ -961,7 +961,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Yveltal, {var:3}),
+    species: Potw(P.Yveltal, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.items.zygardecube !== undefined && r.items.zygardecube > 0,
@@ -969,7 +969,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Zygarde, {var:3, form: 'ten'}),
+    species: Potw(P.Zygarde, {var:4, form: 'ten'}),
     joinCondition: {
       hints: [{
         completed: (r) => r.items.zygardecube !== undefined && r.items.zygardecube > 0,
@@ -977,7 +977,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Tapu_Koko, {var:3}),
+    species: Potw(P.Tapu_Koko, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
@@ -985,7 +985,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Tapu_Bulu, {var:3}),
+    species: Potw(P.Tapu_Bulu, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
@@ -993,7 +993,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Tapu_Fini, {var:3}),
+    species: Potw(P.Tapu_Fini, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
@@ -1001,7 +1001,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Tapu_Lele, {var:3}),
+    species: Potw(P.Tapu_Lele, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.location.terrain === 'Tropical',
@@ -1009,7 +1009,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Nihilego, {var:4}),
+    species: Potw(P.Nihilego, {var:1}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
@@ -1017,7 +1017,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Buzzwole, {var:4}),
+    species: Potw(P.Buzzwole, {var:1}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
@@ -1025,7 +1025,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Pheromosa, {var:4}),
+    species: Potw(P.Pheromosa, {var:1}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
@@ -1033,7 +1033,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Xurkitree, {var:4}),
+    species: Potw(P.Xurkitree, {var:1}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
@@ -1041,7 +1041,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Celesteela, {var:4}),
+    species: Potw(P.Celesteela, {var:1}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
@@ -1049,7 +1049,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Kartana, {var:4}),
+    species: Potw(P.Kartana, {var:1}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
@@ -1057,7 +1057,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Guzzlord, {var:4}),
+    species: Potw(P.Guzzlord, {var:1}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CATCH_CHARM_SM),
@@ -1065,7 +1065,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Blacephalon, {var:4}),
+    species: Potw(P.Blacephalon, {var:1}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
@@ -1073,7 +1073,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Stakataka, {var:4}),
+    species: Potw(P.Stakataka, {var:1}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
@@ -1081,7 +1081,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Poipole, {var:4}),
+    species: Potw(P.Poipole, {var:1}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
@@ -1089,7 +1089,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Cosmog, {var:3}),
+    species: Potw(P.Cosmog, {var:4}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('zsolganium'),
@@ -1100,7 +1100,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Necrozma, {var:3}),
+    species: Potw(P.Necrozma, {var:4}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
@@ -1108,7 +1108,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Type_Null, {var:3}),
+    species: Potw(P.Type_Null, {var:4}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('zultranecrozium'),
@@ -1116,7 +1116,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Meltan, {var:3}),
+    species: Potw(P.Meltan, {var:4}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('meltanbox'),
@@ -1124,7 +1124,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Zacian, {var:2}),
+    species: Potw(P.Zacian, {var:3}),
     heldItem: 'rustedsword',
     joinCondition: {
       hints: [{
@@ -1133,7 +1133,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Zamazenta, {var:2}),
+    species: Potw(P.Zamazenta, {var:3}),
     heldItem: 'rustedshield',
     joinCondition: {
       hints: [{
@@ -1142,7 +1142,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Eternatus, {var:2}),
+    species: Potw(P.Eternatus, {var:3}),
     heldItem: 'berserkgene',
     joinCondition: {
       hints: [{
@@ -1151,7 +1151,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Kubfu, {var:1}),
+    species: Potw(P.Kubfu, {var:2}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(KUBFU),
@@ -1159,7 +1159,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
-    species: Potw(P.Regieleki, {var:3}),
+    species: Potw(P.Regieleki, {var:4}),
     joinCondition: {
       hints: [{
         completed: L.simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel, P.Regieleki, P.Regidrago]),
@@ -1167,7 +1167,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Regidrago, {var:3}),
+    species: Potw(P.Regidrago, {var:4}),
     joinCondition: {
       hints: [{
         completed: L.simpleRequirePotwArr([P.Regirock, P.Regice, P.Registeel, P.Regieleki, P.Regidrago]),
@@ -1175,7 +1175,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Glastrier, {var:2}),
+    species: Potw(P.Glastrier, {var:3}),
     joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Calyrex),
@@ -1183,7 +1183,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Spectrier, {var:2}),
+    species: Potw(P.Spectrier, {var:3}),
     joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Calyrex),
@@ -1191,7 +1191,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Enamorus, {var:1}),
+    species: Potw(P.Enamorus, {var:2}),
     joinCondition: {
       hints: [{
         completed: L.requireItem('legendplate'),
@@ -1199,7 +1199,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Articuno, {var:1, form: 'galarian'}),
+    species: Potw(P.Articuno, {var:2, form: 'galarian'}),
     joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Articuno),
@@ -1210,7 +1210,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Zapdos, {var:1, form: 'galarian'}),
+    species: Potw(P.Zapdos, {var:2, form: 'galarian'}),
     joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Zapdos),
@@ -1221,7 +1221,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Moltres, {var:1, form: 'galarian'}),
+    species: Potw(P.Moltres, {var:2, form: 'galarian'}),
     joinCondition: {
       hints: [{
         completed: L.simpleRequirePotw(P.Moltres),
@@ -1232,7 +1232,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Koraidon, {var:3}),
+    species: Potw(P.Koraidon, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.KORAIDON),
@@ -1240,7 +1240,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Miraidon, {var:3}),
+    species: Potw(P.Miraidon, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.MIRAIDON),
@@ -1248,7 +1248,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Wo_Chien, {var:3}),
+    species: Potw(P.Wo_Chien, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.WOCHIEN),
@@ -1256,7 +1256,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Chien_Pao, {var:3}),
+    species: Potw(P.Chien_Pao, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CHIENPAO),
@@ -1264,7 +1264,7 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Ting_Lu, {var:3}),
+    species: Potw(P.Ting_Lu, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.TINGLU),
@@ -1272,11 +1272,27 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
-    species: Potw(P.Chi_Yu, {var:3}),
+    species: Potw(P.Chi_Yu, {var:4}),
     joinCondition: {
       hints: [{
         completed: (r) => r.hiddenItemsFound.includes(L.CHIYU),
         msg: 'Find the Beads of Ruin first.'
+      }]
+    }
+  }, {
+    species: Potw(P.Walking_Wake, {var:3}),
+    joinCondition: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(L.TERAPAGOS),
+        msg: 'Find the Hidden Treasure of Area Zero first.'
+      }]
+    }
+  }, {
+    species: Potw(P.Iron_Leaves, {var:3}),
+    joinCondition: {
+      hints: [{
+        completed: (r) => r.hiddenItemsFound.includes(L.TERAPAGOS),
+        msg: 'Find the Hidden Treasure of Area Zero first.'
       }]
     }
   }],
@@ -1286,18 +1302,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Sawk, {var:4})
+      species: Potw(P.Aipom, {var:4})
     }],
     2: [{
-      species: Potw(P.Sawk, {var:4})
+      species: Potw(P.Aipom, {var:4})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Throh, {var:4})
+      species: Potw(P.Nosepass, {var:4})
     }],
     2: [{
-      species: Potw(P.Throh, {var:4})
+      species: Potw(P.Nosepass, {var:4})
     }]
   }
 }
@@ -1430,206 +1446,206 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
 export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
     2: [{
-      species: Potw(P.Flamigo, {var:4})
+      species: Potw(P.Tatsugiri, {var:1})
     }, {
-      species: Potw(P.Sobble, {var: 1})
+      species: Potw(P.Zigzagoon, {var: 3})
     }],
     3: [{
-      species: Potw(P.Flamigo, {var:4})
+      species: Potw(P.Tatsugiri, {var:1})
     }, {
-      species: Potw(P.Drizzile, {var: 1})
+      species: Potw(P.Linoone, {var: 3})
     }],
     4: [{
-      species: Potw(P.Flamigo, {var:4})
+      species: Potw(P.Tatsugiri, {var:1})
     }, {
-      species: Potw(P.Inteleon, {var: 1})
+      species: Potw(P.Linoone, {var: 3})
     }]
   },
   Beach: {
     2: [{
-      species: Potw(P.Dondozo, {var:4})
+      species: Potw(P.Marill, {var:4})
     }, {
-      species: Potw(P.Rotom, {var: 3, form:'wash'})
+      species: Potw(P.Wingull, {var: 2})
     }],
     3: [{
-      species: Potw(P.Dondozo, {var:4})
+      species: Potw(P.Marill, {var:4})
     }, {
-      species: Potw(P.Rotom, {var: 3, form:'wash'})
+      species: Potw(P.Wingull, {var: 2})
     }],
     4: [{
-      species: Potw(P.Dondozo, {var:4})
+      species: Potw(P.Azumarill, {var:4})
     }, {
-      species: Potw(P.Rotom, {var: 3, form:'wash'})
+      species: Potw(P.Pelipper, {var: 2})
     }]
   },
   Mountain: {
     2: [{
-      species: Potw(P.Numel, {var:4})
+      species: Potw(P.Duraludon, {var:1})
     }, {
-      species: Potw(P.Diglett, {var:1})
+      species: Potw(P.Snorunt, {var:3})
     }],
     3: [{
-      species: Potw(P.Numel, {var:4})
+      species: Potw(P.Duraludon, {var:1})
     }, {
-      species: Potw(P.Diglett, {var:1})
+      species: Potw(P.Snorunt, {var:3})
     }],
     4: [{
-      species: Potw(P.Camerupt, {var:4})
+      species: Potw(P.Duraludon, {var:1})
     }, {
-      species: Potw(P.Dugtrio, {var:1})
+      species: Potw(P.Glalie, {var:3})
     }],
   },
   Tropical: {
     2: [{
-      species: Potw(P.Lotad, {var:3})
+      species: Potw(P.Exeggcute, {var:2})
     }, {
-      species: Potw(P.Oricorio, {var:4,form:'pau'})
+      species: Potw(P.Croagunk, {var:4})
     }],
     3: [{
-      species: Potw(P.Lombre, {var:3})
+      species: Potw(P.Exeggcute, {var:2})
     }, {
-      species: Potw(P.Oricorio, {var:4,form:'pau'})
+      species: Potw(P.Croagunk, {var:4})
     }],
     4: [{
-      species: Potw(P.Ludicolo, {var:3})
+      species: Potw(P.Exeggutor, {var:2})
     }, {
-      species: Potw(P.Oricorio, {var:4,form:'pau'})
+      species: Potw(P.Toxicroak, {var:4})
     }],
   },
   Rural: {
     2: [{
-      species: Potw(P.Varoom, {var:3})
+      species: Potw(P.Miltank, {var:2})
     }, {
-      species: Potw(P.Paras, {var:1})
+      species: Potw(P.Pinsir, {var:4})
     }],
     3: [{
-      species: Potw(P.Varoom, {var:3})
+      species: Potw(P.Miltank, {var:2})
     }, {
-      species: Potw(P.Paras, {var:1})
+      species: Potw(P.Pinsir, {var:4})
     }],
     4: [{
-      species: Potw(P.Revavroom, {var:3})
+      species: Potw(P.Miltank, {var:2})
     }, {
-      species: Potw(P.Parasect, {var:1})
+      species: Potw(P.Pinsir, {var:4})
     }],
   },
   Desert: {
     2: [{
-      species: Potw(P.Orthworm, {var:4})
+      species: Potw(P.Torkoal, {var:2})
     }, {
-      species: Potw(P.Honedge, {var:3})
+      species: Potw(P.Hippopotas, {var:2})
     }],
     3: [{
-      species: Potw(P.Orthworm, {var: 4})
+      species: Potw(P.Torkoal, {var: 2})
     }, {
-      species: Potw(P.Doublade, {var:3})
+      species: Potw(P.Hippopotas, {var:2})
     }],
     4: [{
-      species: Potw(P.Orthworm, {var: 4})
+      species: Potw(P.Torkoal, {var: 2})
     }, {
-      species: Potw(P.Aegislash, {var:3})
+      species: Potw(P.Hippowdon, {var:2})
     }],
   },
   Grasslands: {
     2: [{
-      species: Potw(P.Poltchageist, {var:4})
+      species: Potw(P.Stufful, {var:3})
     }, {
-      species: Potw(P.Oricorio, {var:4,form:'sensu'})
+      species: Potw(P.Cyclizar, {var:2})
     }],
     3: [{
-      species: Potw(P.Poltchageist, {var:4})
+      species: Potw(P.Stufful, {var:3})
     }, {
-      species: Potw(P.Oricorio, {var:4,form:'sensu'})
+      species: Potw(P.Cyclizar, {var:2})
     }],
     4: [{
-      species: Potw(P.Poltchageist, {var:4})
+      species: Potw(P.Bewear, {var:3})
     }, {
-      species: Potw(P.Oricorio, {var:4,form:'sensu'})
+      species: Potw(P.Cyclizar, {var:2})
     }],
   },
   Gardens: {
     2: [{
-      species: Potw(P.Applin, {var:3})
+      species: Potw(P.Oddish, {var:2})
     }, {
-      species: Potw(P.Indeedee, {var:2})
+      species: Potw(P.Petilil, {var:3})
     }],
     3: [{
-      species: Potw(P.Applin, {var:3})
+      species: Potw(P.Gloom, {var:2})
     }, {
-      species: Potw(P.Indeedee, {var:2})
+      species: Potw(P.Petilil, {var:3})
     }],
     4: [{
-      species: Potw(P.Dipplin, {var:3})
+      species: Potw(P.Vileplume, {var:2})
     }, {
-      species: Potw(P.Indeedee, {var:2})
+      species: Potw(P.Lilligant, {var:3})
     }],
   },
   Forest: {
     2: [{
-      species: Potw(P.Gastly, {var:2})
+      species: Potw(P.Abra, {var:2})
     }, {
-      species: Potw(P.Snivy, {var: 4})
+      species: Potw(P.Durant, {var: 2})
     }],
     3: [{
-      species: Potw(P.Haunter, {var:2})
+      species: Potw(P.Kadabra, {var:2})
     }, {
-      species: Potw(P.Servine, {var: 4})
+      species: Potw(P.Durant, {var: 2})
     }],
     4: [{
-      species: Potw(P.Gengar, {var:2})
+      species: Potw(P.Alakazam, {var:2})
     }, {
-      species: Potw(P.Serperior, {var: 4})
+      species: Potw(P.Durant, {var: 2})
     }],
   },
   Urban: {
     2: [{
-      species: Potw(P.Fidough, {var:4})
+      species: Potw(P.Furfrou, {var:3})
     }, {
-      species: Potw(P.Rotom, {var:3,form:'heat'})
+      species: Potw(P.Houndour, {var:2})
     }],
     3: [{
-      species: Potw(P.Fidough, {var:4})
+      species: Potw(P.Furfrou, {var:3})
     }, {
-      species: Potw(P.Rotom, {var:3,form:'heat'})
+      species: Potw(P.Houndour, {var:2})
     }],
     4: [{
-      species: Potw(P.Dachsbun, {var:4})
+      species: Potw(P.Furfrou, {var:3})
     }, {
-      species: Potw(P.Rotom, {var:3,form:'heat'})
+      species: Potw(P.Houndoom, {var:2})
     }]
   },
   Rainforest: {
     2: [{
-      species: Potw(P.Charcadet, {var:4})
+      species: Potw(P.Tropius, {var:3})
     }, {
-      species: Potw(P.Treecko, {var:1})
+      species: Potw(P.Larvesta, {var:2})
     }],
     3: [{
-      species: Potw(P.Charcadet, {var:4})
+      species: Potw(P.Tropius, {var:3})
     }, {
-      species: Potw(P.Grovyle, {var:1})
+      species: Potw(P.Larvesta, {var:2})
     }],
     4: [{
-      species: Potw(P.Armarouge, {var:4})
+      species: Potw(P.Tropius, {var:3})
     }, {
-      species: Potw(P.Sceptile, {var:1})
+      species: Potw(P.Volcarona, {var:2})
     }],
   },
   Oceanic: {
     2: [{
-      species: Potw(P.Finizen, {var: 4})
+      species: Potw(P.Cramorant, {var: 2})
     }, {
-      species: Potw(P.Feebas, {var:2})
+      species: Potw(P.Chatot, {var:3})
     }],
     3: [{
-      species: Potw(P.Finizen, {var: 4})
+      species: Potw(P.Cramorant, {var: 2})
     }, {
-      species: Potw(P.Feebas, {var:2})
+      species: Potw(P.Chatot, {var:3})
     }],
     4: [{
-      species: Potw(P.Palafin, {var: 4,form:'zero'})
+      species: Potw(P.Cramorant, {var: 2})
     }, {
-      species: Potw(P.Milotic, {var:2})
+      species: Potw(P.Chatot, {var:3})
     }],
   }
 }
