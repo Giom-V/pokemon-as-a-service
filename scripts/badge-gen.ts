@@ -144,7 +144,8 @@ echo "
     const x: string[] = [
       // 'potw-999-roaming-shiny',
       // 'potw-428-alpha',
-      'potw-428-alpha-shiny',
+      // 'potw-428-alpha-shiny',
+      'potw-1024-terastal',
     ]
 
     for (const y of x) {

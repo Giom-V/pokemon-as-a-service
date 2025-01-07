@@ -1600,14 +1600,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'keldeo2',
-  badge: 'potw-647-shiny',
-  boss: Potw(P.Keldeo, {shiny: true, var: 2}),
-  title: 'Mightiest Keldeo',
-  count: 1,
-  hint: ['A global pot of 1 Poké Ball (yes, just one!) will unlock a day where you battle in raids against shiny Keldeo.']
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'meloetta2',
+  badge: 'potw-648-shiny',
+  boss: Potw(P.Meloetta, {shiny: true, var: 2}),
+  title: 'Mightiest Meloetta',
+  count: 1_000_000,
+  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against shiny Meloetta.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
