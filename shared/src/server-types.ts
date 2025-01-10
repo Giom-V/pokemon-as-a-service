@@ -516,7 +516,7 @@ export namespace F {
   export namespace BattlePwt {
     export interface Req {
       category: PwtTrainerClass
-      species?: (BadgeId | PokemonId)[]
+      species?: PokemonId[]
       heldItems?: ItemId[]
       docId?: string
     }
@@ -524,7 +524,7 @@ export namespace F {
     export interface Res {
       pwt: PwtTrainer
       battleStadiumDoc: string
-      dialogs: PwtDialog 
+      dialogs: PwtDialog
     }
   }
 

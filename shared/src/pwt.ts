@@ -440,7 +440,7 @@ export const PwtBattles: TPwtBattle = {
     }],
     prizes: {
       // TODO PokeGear ID
-      item: ['twistedspoon', 'tm-Psywave']
+      item: ['charcoal', 'tm-Fire Blast']
     }
   }
 }

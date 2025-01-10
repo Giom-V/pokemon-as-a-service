@@ -997,6 +997,7 @@ export function turn(p: TurnParameters): TurnLog {
   return log
 }
 
+export const RESULT_NOT_STARTED = 0
 export const RESULT_PLAYER_VICTORY = 1
 export const RESULT_OPPONENT_VICTORY = 2
 export const RESULT_MATCH_STALEMATE = 3
