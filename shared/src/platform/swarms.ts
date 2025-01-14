@@ -6,39 +6,55 @@ import * as P from '../gen/type-pokemon'
 
 /**
  * ```@markdown
+potw-025 Pikachu (4)
 potw-102 Exeggcute (2)
+potw-010 Caterpie (2)
+potw-054 Psyduck (2)
 potw-679 Honedge (1)
 potw-866 Mr. Rime (1)
 potw-072 Tentacool (1)
 potw-333 Swablu (1)
+---
 potw-622 Golett (1)
 potw-746 Wishiwashi (1)
 potw-495 Snivy (1)
----
-potw-025 Pikachu (1)
 potw-875 Eiscue (1)
 potw-232 Donphan (1)
 potw-035 Clefairy (1)
 potw-194 Wooper (1)
-potw-054 Psyduck (1)
 potw-081 Magnemite (1)
 potw-101 Electrode (1)
 potw-116 Horsea (1)
 potw-843 Silicobra (1)
-potw-010 Caterpie (1)
 potw-214 Heracross (1)
-21 votes in total
+potw-058-hisuian Growlithe (1)
+potw-266 Silcoon (1)
+potw-443 Gible (1)
+potw-868 Milcery (1)
+potw-074-alolan Geodude (1)
+potw-129-skelly Magikarp (1)
+potw-029 Nidoran♀ (1)
+potw-261 Poochyena (1)
+potw-129 Magikarp (1)
+potw-255 Torchic (1)
+potw-001 Bulbasaur (1)
+potw-007 Squirtle (1)
+potw-194-paldean Wooper (1)
+potw-058 Growlithe (1)
+potw-848 Toxel (1)
+potw-038-alolan Ninetales (1)
+42 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Swablu,
-  'Asia': P.Golett,
-  'Australia / New Zealand': P.Snivy,
-  'Mediterranean': P.Wishiwashi,
-  'North America': P.Mime_Jr,
-  "North Europe": P.Honedge,
-  "Pacific Islands": P.Exeggcute,
-  "South America": P.Tentacool,
+  'Africa / Middle East': P.Pikachu,
+  'Asia': P.Tentacool,
+  'Australia / New Zealand': P.Honedge,
+  'Mediterranean': P.Psyduck,
+  'North America': P.Caterpie,
+  "North Europe": P.Exeggcute,
+  "Pacific Islands": P.Swablu,
+  "South America": P.Mime_Jr,
 }
 
 /**
@@ -54,14 +70,14 @@ export const Swarms: Record<RegionType, BadgeId> = {
  * minutes before and after half-past a particular hour.
  */
 export const MassiveOutbreaks: Record<WeatherType, BadgeId> = {
-  Cloudy: P.Wooper,
-  'Diamond Dust': P.Psyduck,
-  Snow: P.Psyduck,
-  Fog: P.Clefairy,
-  'Heat Wave': P.Phanpy,
+  Cloudy: P.Wurmple,
+  'Diamond Dust': P.Magnemite,
+  Snow: P.Magnemite,
+  Fog: P.Milcery,
+  'Heat Wave': P.Torchic,
   Rain: P.Horsea,
-  Sandstorm: P.Silicobra,
-  Thunderstorm: P.Magnemite,
-  Windy: P.Eiscue,
+  Sandstorm: P.Gible,
+  Thunderstorm: Potw(P.Geodude, {form:'alolan'}),
+  Windy: P.Snivy,
   Sunny: P.Ditto // No-op
 }

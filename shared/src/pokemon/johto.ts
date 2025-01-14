@@ -2899,7 +2899,7 @@ export const johtoBuilder = {
     "type1": "Ground",
     "species": "Donphan",
     tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Terastallize Cup', 'Treasure Cup'],
-    shiny: 'WILD', weight: 120,
+    shiny: 'WILD', weight: 120, release: 'greatball',
   }),
   "potw-233": ensurePkmnBuilder({
     "move": ["Tri Attack"],

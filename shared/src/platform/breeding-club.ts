@@ -13,7 +13,7 @@ import * as P from '../gen/type-pokemon'
  * Pidgey¹, Pidgey², Pidgey³, Pidgey⁴, Murkrow¹, Murkrow³, Murkrow², Murkrow⁴  (Send: Honchkrow², Pidgeot², Honchkrow⁴, Honchkrow¹, Pidgeot⁴, Pidgeot¹, Murkrow¹, Pidgeot³, Murkrow³, Murkrow², Murkrow⁴, Honchkrow³) (1)
  */
 export const babyProduced: BadgeId[] = [
-  P.Pidgey, P.Murkrow
+  P.Shellos, P.Skrelp
 ]
 
 /**
@@ -21,18 +21,11 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Pidgeot, {var: 1}),
-  Potw(P.Pidgeot, {var: 2}),
-  Potw(P.Pidgeot, {var: 3}),
-  Potw(P.Pidgeot, {var: 4}),
-  Potw(P.Murkrow, {var: 1}),
-  Potw(P.Murkrow, {var: 2}),
-  Potw(P.Murkrow, {var: 3}),
-  Potw(P.Murkrow, {var: 4}),
-  Potw(P.Honchkrow, {var: 1}),
-  Potw(P.Honchkrow, {var: 2}),
-  Potw(P.Honchkrow, {var: 3}),
-  Potw(P.Honchkrow, {var: 4}),
+  Potw(P.Shellos, {var: 1}),
+  Potw(P.Shellos, {var: 2}),
+  Potw(P.Shellos, {var: 3}),
+  Potw(P.Shellos, {var: 4}),
+  Potw(P.Dragalge, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -546,4 +539,16 @@ export const history: BadgeId[] = [
   Potw(P.Glimmora, {var: 2}),
   Potw(P.Glimmora, {var: 3}),
   Potw(P.Glimmora, {var: 4}),
+  Potw(P.Pidgeot, {var: 1}),
+  Potw(P.Pidgeot, {var: 2}),
+  Potw(P.Pidgeot, {var: 3}),
+  Potw(P.Pidgeot, {var: 4}),
+  Potw(P.Murkrow, {var: 1}),
+  Potw(P.Murkrow, {var: 2}),
+  Potw(P.Murkrow, {var: 3}),
+  Potw(P.Murkrow, {var: 4}),
+  Potw(P.Honchkrow, {var: 1}),
+  Potw(P.Honchkrow, {var: 2}),
+  Potw(P.Honchkrow, {var: 3}),
+  Potw(P.Honchkrow, {var: 4}),
 ]
