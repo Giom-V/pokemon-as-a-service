@@ -5311,6 +5311,7 @@ export const bosses = [
   ],
   [
     // January 2025
+    //#region Current Month
     Potw(P.Xerneas, {var:4}),
     Potw(P.Yveltal, {var:4}),
     Potw(P.Zygarde, {var:4}),
@@ -5441,7 +5442,25 @@ export const bosses = [
     Potw(P.Volcarona, {var:2}),
     Potw(P.Cramorant, {var:2}),
     Potw(P.Chatot, {var:3}),
+    Potw(P.Calyrex, {var:2}),
+    Potw(P.Arctovish, {var:1}),
     Potw(P.Meganium, {var:1,form:'illumina'}),
+    Potw(P.Roserade, {var:1}),
+    Potw(P.Noctowl, {var:1}),
+    Potw(P.Whimsicott, {var:1}),
+    Potw(P.Metagross, {var:1}),
+    Potw(P.Bronzong, {var:1}),
+    Potw(P.Garbodor, {var:1}),
+    Potw(P.Audino, {var:1}),
+    Potw(P.Bouffalant, {var:1}),
+    Potw(P.Cinccino, {var:1}),
+    Potw(P.Seaking, {var:1}),
+    Potw(P.Zoroark, {var:1}),
+    Potw(P.Excadrill, {var:1}),
+    Potw(P.Xatu, {var:1}),
+    Potw(P.Breloom, {var:1}),
+    Potw(P.Dusknoir, {var:1}),
+    Potw(P.Relicanth, {var:1}),
   ],
 ]
 

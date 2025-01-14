@@ -53,145 +53,147 @@ export interface RaidBoss {
   joinCondition?: L.LegendaryQuest
 }
 
+//#region Regional Bosses
 // 1-3*
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Potw(P.Iron_Treads, {var:4})
+      species: Potw(P.Budew, {var:2})
     }, {
-      species: Potw(P.Shieldon, {var:2})
+      species: Potw(P.Hoothoot, {var:3})
     }],
     2: [{
-      species: Potw(P.Iron_Treads, {var:4})
+      species: Potw(P.Roselia, {var:2})
     }, {
-      species: Potw(P.Shieldon, {var:2})
+      species: Potw(P.Hoothoot, {var:3})
     }],
     3: [{
-      species: Potw(P.Iron_Treads, {var:4})
+      species: Potw(P.Roserade, {var:2})
     }, {
-      species: Potw(P.Bastiodon, {var:2})
+      species: Potw(P.Noctowl, {var:3})
     }]
   },
   'South America': {
     1: [{
-      species: Potw(P.Great_Tusk, {var:4})
+      species: Potw(P.Cottonee, {var:2})
     }, {
-      species: Potw(P.Cranidos, {var:2})
+      species: Potw(P.Beldum, {var:4})
     }],
     2: [{
-      species: Potw(P.Great_Tusk, {var:4})
+      species: Potw(P.Cottonee, {var:2})
     }, {
-      species: Potw(P.Cranidos, {var:2})
+      species: Potw(P.Beldum, {var:4})
     }],
     3: [{
-      species: Potw(P.Great_Tusk, {var:4})
+      species: Potw(P.Whimsicott, {var:2})
     }, {
-      species: Potw(P.Rampardos, {var:2})
+      species: Potw(P.Metang, {var:4})
     }]
   },
   'North Europe': {
     1: [{
-      species: Potw(P.Sentret, {var: 4})
+      species: Potw(P.Bronzor, {var: 2})
     }, {
-      species: Potw(P.Wooper, {var:3})
+      species: Potw(P.Trubbish, {var:3})
     }],
     2: [{
-      species: Potw(P.Sentret, {var: 4})
+      species: Potw(P.Bronzor, {var: 2})
     }, {
-      species: Potw(P.Wooper, {var:3})
+      species: Potw(P.Trubbish, {var:3})
     }],
     3: [{
-      species: Potw(P.Furret, {var: 4})
+      species: Potw(P.Bronzong, {var: 2})
     }, {
-      species: Potw(P.Quagsire, {var:3})
+      species: Potw(P.Garbodor, {var:3})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Potw(P.Geodude, {var: 2})
+      species: Potw(P.Audino, {var: 3})
     }, {
-      species: Potw(P.Oricorio, {var:4, form:'baile'})
+      species: Potw(P.Bouffalant, {var:1})
     }],
     2: [{
-      species: Potw(P.Graveler, {var: 2})
+      species: Potw(P.Audino, {var: 3})
     }, {
-      species: Potw(P.Oricorio, {var:4, form:'baile'})
+      species: Potw(P.Bouffalant, {var:1})
     }],
     3: [{
-      species: Potw(P.Golem, {var: 2})
+      species: Potw(P.Audino, {var: 3})
     }, {
-      species: Potw(P.Oricorio, {var:4, form:'baile'})
+      species: Potw(P.Bouffalant, {var:1})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Potw(P.Tyrogue, {var: 3})
+      species: Potw(P.Minccino, {var: 2})
     }, {
-      species: Potw(P.Onix, {var:3})
+      species: Potw(P.Zorua, {var:3})
     }],
     2: [{
-      species: Potw(P.Hitmonlee, {var: 3})
+      species: Potw(P.Minccino, {var: 2})
     }, {
-      species: Potw(P.Onix, {var:3})
+      species: Potw(P.Zorua, {var:3})
     }],
     3: [{
-      species: Potw(P.Hitmonlee, {var: 3})
+      species: Potw(P.Cinccino, {var: 2})
     }, {
-      species: Potw(P.Steelix, {var:3})
+      species: Potw(P.Zoroark, {var:3})
     }]
   },
   'Asia': {
     1: [{
-      species: Potw(P.Tyrogue, {var: 3})
+      species: Potw(P.Goldeen, {var: 2})
     }, {
-      species: Potw(P.Oricorio, {var: 4,form:'pau'})
+      species: Potw(P.Drilbur, {var: 2})
     }],
     2: [{
-      species: Potw(P.Hitmonchan, {var: 3})
+      species: Potw(P.Goldeen, {var: 2})
     }, {
-      species: Potw(P.Oricorio, {var: 4,form:'pau'})
+      species: Potw(P.Drilbur, {var: 2})
     }],
     3: [{
-      species: Potw(P.Hitmonchan, {var: 3})
+      species: Potw(P.Seaking, {var: 2})
     }, {
-      species: Potw(P.Oricorio, {var: 4,form:'pau'})
+      species: Potw(P.Excadrill, {var: 2})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Potw(P.Magikarp, {var:1,form:'orange_forehead'})
+      species: Potw(P.Natu, {var:2})
     }, {
-      species: Potw(P.Qwilfish, {var:1})
+      species: Potw(P.Shroomish, {var:3})
     }],
     2: [{
-      species: Potw(P.Magikarp, {var:1,form:'orange_forehead'})
+      species: Potw(P.Natu, {var:2})
     }, {
-      species: Potw(P.Qwilfish, {var:1})
+      species: Potw(P.Shroomish, {var:3})
     }],
     3: [{
-      species: Potw(P.Magikarp, {var:1,form:'orange_forehead'})
+      species: Potw(P.Xatu, {var:2})
     }, {
-      species: Potw(P.Overqwil, {var:1})
+      species: Potw(P.Breloom, {var:3})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Potw(P.Bellsprout, {var:2})
+      species: Potw(P.Duskull, {var:1})
     }, {
-      species: Potw(P.Gible, {var:3})
+      species: Potw(P.Relicanth, {var:1})
     }],
     2: [{
-      species: Potw(P.Weepinbell, {var:2})
+      species: Potw(P.Dusclops, {var:1})
     }, {
-      species: Potw(P.Gabite, {var:3})
+      species: Potw(P.Relicanth, {var:1})
     }],
     3: [{
-      species: Potw(P.Victreebel, {var:2})
+      species: Potw(P.Dusknoir, {var:1})
     }, {
-      species: Potw(P.Garchomp, {var:3})
+      species: Potw(P.Relicanth, {var:1})
     }]
   },
 }
+//#endregion
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 const tinyGrass = [{
@@ -290,6 +292,7 @@ const sinnohEgg2 = [{
 }]
 
 
+//#region Standard Bosses
 const spindaOfTheMonth = Potw(P.Spinda, {var: 1, form: 'd'})
 const pumpkabooForm = Potw(P.Pumpkaboo, {var:3, form: 'super'})
 const pikachuForm = Potw(P.Pikachu, {var:1, form: 'galarian'})
@@ -659,7 +662,7 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Potw(P.Aurorus, {var: grandUndergroundVar})
   }, {
-    species: Potw(P.Arctozolt, {var:1})
+    species: Potw(P.Arctovish, {var:1})
   }],
   /* 10-Star */
   [{
@@ -1191,6 +1194,17 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }, {
+    species: Potw(P.Calyrex, {var:2}),
+    joinCondition: {
+      hints: [{
+        completed: L.simpleRequirePotw(P.Calyrex),
+        msg: 'Catch one Calyrex.'
+      }, {
+        completed: L.requireItem(['reinsofunityglacier', 'reinsofunityspectral']),
+        msg: 'Obtain the reins of unity.'
+      }]
+    }
+  }, {
     species: Potw(P.Enamorus, {var:2}),
     joinCondition: {
       hints: [{
@@ -1297,7 +1311,9 @@ export const standardBosses: RaidBoss[][] = [
     }
   }],
 ]
+//#endregion
 
+//#region Time Boss
 // 1-2*
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
@@ -1317,7 +1333,9 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
     }]
   }
 }
+//#endregion
 
+//#region Weather Boss
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
@@ -1441,7 +1459,9 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
     }]
   },
 }
+//#endregion
 
+//#region Terrain Boss
 // 2-4*
 export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
@@ -1649,6 +1669,7 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
     }],
   }
 }
+//#endregion
 
 export const getAvailableBosses = (rating: number, location: Location, charms: string[], questArgs?: L.Requirements, tod?: 'Day' | 'Night'): RaidBoss[] => {
   const allBosses = [...standardBosses[rating]]
