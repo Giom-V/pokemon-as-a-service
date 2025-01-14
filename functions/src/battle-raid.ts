@@ -166,7 +166,7 @@ export const raid_create = functions.https.onCall(async (data, context) => {
   const hostLocation = hostData.location || 'US-MTV'
   const location = await getLocation(hostLocation)
   // Check eligibility
-  const questArgs: Requirements = toRequirements(hostData, location)
+  const questArgs: Requirements = toRequirements(host, hostData, location)
   if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible!(questArgs)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You are ineligible to create a ${rating}-star raid`)
@@ -398,7 +398,7 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
     const location = await getLocation(hostLocation)
     location.forecast = locationWeather // Static weather
     // Check eligibility
-    const questArgs: Requirements = toRequirements(hostData, location)
+    const questArgs: Requirements = toRequirements(userId, hostData, location)
 
     const newboss = (() => {
       let nextBoss: RaidBoss = {

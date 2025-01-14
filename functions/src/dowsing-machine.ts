@@ -142,7 +142,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs = toRequirements(user.data(), locationDoc)
+    const questArgs = toRequirements(userId, user.data(), locationDoc)
 
     // Conditional capture
     const isQuest = Q.KEY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
@@ -259,7 +259,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs = toRequirements(user, locationDoc)
+    const questArgs = toRequirements(userId, user, locationDoc)
 
     // Conditional capture
     const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
@@ -485,7 +485,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs = toRequirements(user, locationDoc)
+    const questArgs = toRequirements(userId, user, locationDoc)
 
     // Conditional capture
     const isQuest = Q.KEY_ITEM_QUESTS.find(q => q.docId === hiddenItem)

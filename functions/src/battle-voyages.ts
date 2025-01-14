@@ -35,7 +35,7 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
     // 1. Verify the user can create this voyage.
     const selectedVoyage = Voyages[data.voyage]
     const location = await getLocation(user.location)
-    const requirements = await toRequirements(user, location)
+    const requirements = await toRequirements(uid, user, location)
     // First verify primary condition
     if (!user.items['voyagepass']) {
       throw new functions.https.HttpsError('failed-precondition', 'Player requires the Voyage Pass')
@@ -233,7 +233,7 @@ export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.
     // 1. Verify the user can create this voyage.
     const selectedVoyage = Voyages[voyage.vid]
     const location = await getLocation(user.location)
-    const requirements = await toRequirements(user, location)
+    const requirements = await toRequirements(uid, user, location)
     // First verify primary condition
     if (!user.items['voyagepass']) {
       throw new functions.https.HttpsError('failed-precondition', 'Player requires the Voyage Pass')

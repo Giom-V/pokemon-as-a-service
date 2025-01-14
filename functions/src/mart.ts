@@ -160,7 +160,7 @@ export const exchange_bazaar = functions.https.onCall(async (data: F.ExchangeBaz
 
     const {items} = doc.data()!
 
-    const requirements = toRequirements(doc.data(), Globe[doc.data().location])
+    const requirements = toRequirements(userId, doc.data(), Globe[doc.data().location])
     const openState = BAZAAR[bazaarId].isOpen(Date.now(), items as Record<string, number>, requirements)
     if (openState === BAZAAR_CLOSED) {
       throw new functions.https.HttpsError('invalid-argument',

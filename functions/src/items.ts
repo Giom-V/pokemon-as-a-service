@@ -724,7 +724,7 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
     const userDoc = await t.get<Users.Doc>(ref)
     const user = userDoc.data()
     const location = await getLocation(user.location || 'US-MTV')
-    const requirements = toRequirements(user, location)
+    const requirements = toRequirements(uid, user, location)
     const res: F.CraftItem.Res = {
       craft: []
     }

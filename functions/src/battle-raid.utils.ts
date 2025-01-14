@@ -220,7 +220,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
   if (species !== 'null' && conditionalBosses[raid.boss]) {
     // Check eligibility
     const location = await getLocation(raid.location)
-    const questArgs = toRequirements(user, location)
+    const questArgs = toRequirements(userId, user, location)
     const conditionalErr = isQuestComplete(conditionalBosses[raid.boss], questArgs)
     if (conditionalErr !== true && raid.rating !== 10) {
       // For Legendary Raids, allow eligible players to join

@@ -237,7 +237,7 @@ interface PokedexSet {
   paldea: Set<number>
 }
 
-export function toRequirements(user: Users.Doc, location: Location): Requirements {
+export function toRequirements(uid: string, user: Users.Doc, location: Location): Requirements {
   const {lastPokeball} = user
   const userJoin = (() => {
     if (lastPokeball['toMillis']) {
@@ -262,7 +262,7 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
     pokemonKeys,
     pokemon: user.pokemon!,
     hiddenItemsFound: user.hiddenItemsFound,
-    id: user.ldap, // Don't need this*
+    id: uid,
     items: user.items,
     location,
     raidRecord: user.raidRecord,
