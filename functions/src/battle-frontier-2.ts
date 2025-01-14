@@ -22,7 +22,7 @@ import { item } from '../../shared/src/sprites'
 import { matchup, ExecuteLog, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-controller'
 import * as PI from '../../shared/src/gen/type-pokemon-ids'
 import {PwtSelections, PwtTrainer, PwtSelection, PwtBattles, PwtDialogs} from '../../shared/src/pwt'
-
+import * as Prizes from '../../shared/src/prizes'
 
 // const db = salamander(admin.firestore())hj
 const db = admin.firestore()
@@ -628,12 +628,30 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       result: match.result,
     })
 
+    const trainer = PwtBattles[battle.pwt!]
     // Come up with a prize(?)
     const prize = (() => {
       if (match.result !== RESULT_PLAYER_VICTORY) {
         return undefined
       }
-      
+      const res = {}
+      if (trainer.prizes.pokegearId) {
+        // TODO
+        res.pokegearId = trainer.prizes.pokegearId
+      } else if (trainer.prizes.shadowPokemon) {
+        const newPkmn = randomItem(trainer.prizes.shadowPokemon)
+        // TODO
+        res.shadowPokemon = newPkmn
+      }
+      const prizePool = [...Prizes.TREASURE]
+      if (trainer.prizes.item) {
+        trainer.prizes.item.forEach(i => {
+          prizePool.push(...Array(3).fill(i))
+        })
+      }
+      const prize = randomItem(prizePool)
+      res.prize = prize
+      return res
     })()
 
     return 1
