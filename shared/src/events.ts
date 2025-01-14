@@ -4,6 +4,7 @@ import { Users } from "./server-types";
 import * as P from './gen/type-pokemon'
 import { Globe, getLocalTime, getMoonPhase, Location, isEclipse, isMeteorShower } from "./locations-list";
 import { ITEMS, ItemId } from "./items-list";
+import { Potw } from '../../shared/src/badge2'
 
 export interface Event {
   /** Title of the event */
@@ -198,17 +199,29 @@ export const Events = {
       return date.month() === 0 && date.date() === 11
     }
   }),
+  'DRAGODAY': assert<Event>({
+    title: 'Dragon Appreciation Day',
+    description: 'Appreciate a dragon or else.',
+    frequentSpecies: [P.Axew],
+    encounterHoldItems: ['dragonfang'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // Every January 16th
+      return date.month() === 0 && date.date() === 16
+    }
+  }),
   'LUNAR_NY': assert<Event>({
     title: 'Lunar New Year',
-    description: 'Another year over, the new one just the same (except with Dragons)',
-    frequentSpecies: [P.Bagon],
-    encounterHoldItems: ['stardust'],
+    description: 'Another year over, the new one just the same (except with Snakes)',
+    frequentSpecies: [P.Ekans],
+    encounterHoldItems: ['shedshell'],
     shinyRate: 1.1, // Moderate increase
     isActive: (user) => {
       const date = getLocalTime(user)
       // Officially on the 10th but celebrations start on Friday.
-      // February 10 2024
-      return date.month() === 1 && date.date() <= 10 && date.date() >= 9
+      // January 29 2025
+      return date.month() === 0 && date.date() >= 28 && date.date() <= 30
     }
   }),
   'MEWTWO_BIRTHDAY': assert<Event>({
@@ -350,6 +363,18 @@ export const Events = {
     isActive: (user) => {
       const date = getLocalTime(user)
       return date.month() === 3 && (date.date() >= 9 && date.date() <= 12)
+    }
+  }),
+  'UNICORN': assert<Event>({
+    title: 'National Unicorn Day',
+    description: 'Only the pure of heart can celebrate today. That means you!',
+    frequentSpecies: [Potw(P.Ponyta, {form:'galarian'})],
+    encounterHoldItems: ['heartscale'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // Every April 9th
+      return date.month() === 3 && date.date() === 9
     }
   }),
   'EARTH_DAY': assert<Event>({

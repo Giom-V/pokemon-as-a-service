@@ -294,6 +294,9 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Meowth, {count: 7, event: 'CATDAY'}, p))
   list.push(...addIf(Potw(P.Meowth,{form:'alolan'}), {count: 7, event: 'CATDAY'}, p))
   list.push(...addIf(Potw(P.Meowth,{form:'galarian'}), {count: 7, event: 'CATDAY'}, p))
+  list.push(...addIf(P.Ekans, {event: 'LUNAR_NY', count: 20}, p))
+  list.push(...addIf(P.Axew, {event: 'DRAGODAY', count: 20}, p))
+  list.push(...addIf(Potw(P.Ponyta,{form:'galarian'}), {event: 'UNICORN', count: 20}, p))
 
   // Magikarp
   list.push(...addIf(Potw(P.Magikarp, {form: 'skelly'}), {tide: 'High Tide', weather: 'Sunny', item: ['gyaradosite']}, p))
@@ -461,7 +464,6 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Froakie, {gate: CATCH_CHARM_BW, item: ['blastoiseite']}, p))
   list.push(...addIf(P.Scatterbug, {gate: CATCH_CHARM_BW, item: ['beedrillite']}, p))
   list.push(...addIf(P.Bunnelby, {gate: CATCH_CHARM_BW, item: ['lopunnyite'], terrain: 'Rural'}, p))
-  list.push(...addIf(P.Bunnelby, {event: 'LUNAR_NY', count: 20}, p))
   list.push(...addIf(P.Fletchling, {gate: CATCH_CHARM_BW, item: ['pidgeotite']}, p))
   list.push(...addIf(P.Espurr, {gate: CATCH_CHARM_BW, item: ['alakazamite']}, p))
   list.push(...addIf(P.Honedge, {gate: CATCH_CHARM_BW, item: ['gengarite']}, p))
