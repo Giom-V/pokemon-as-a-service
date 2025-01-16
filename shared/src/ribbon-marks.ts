@@ -352,6 +352,22 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
     icon: 'menu-raid',
     description: 'A deprecated ribbon with no title',
     conditions: 'You cannot obtain this ribbon',
+  },
+  '💔': {
+    kind: 'mark',
+    name: 'Shadow Mark',
+    icon: 'menu-raid',
+    title: 'the Cold-Hearted',
+    description: 'A mark showing its heart has been closed by malice',
+    conditions: 'Team Rocket may be responsible for this'
+  },
+  '😻': {
+    kind: 'ribbon',
+    name: 'Purification Ribbon',
+    icon: 'menu-raid',
+    title: 'the Pure',
+    description: 'A ribbon awarded to those whose hearts have re-opened',
+    conditions: 'Awarded to a shadow Pokémon who has been purified'
   }
 }
 

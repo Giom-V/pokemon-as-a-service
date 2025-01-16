@@ -185,6 +185,12 @@ img.terastallized {
   animation: shine2 1s linear infinite;
 }
 
+img.shadow {
+  /* TODO: Replace with bg img */
+  background-color: purple;
+  filter: saturate(0.8) brightness(0.9);
+}
+
 #overlay {
   position: relative;
   top: -40px;

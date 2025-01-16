@@ -154,6 +154,7 @@ export class TeamsBadge implements IBadge {
   gender: 'male' | 'female' | ''
   shiny: boolean
   variant?: number
+  shadow: boolean
 
   /**
    * Creates a new badge.
@@ -171,10 +172,12 @@ export class TeamsBadge implements IBadge {
       return param !== 'shiny'
           && param !== 'male'
           && param !== 'female'
+          && param !== 'shadow'
           && param.substring(0, 3) !== 'var'
     })[0] as PokemonForm || undefined
     this.gender = params.includes('male') ? 'male' : params.includes('female') ? 'female' : ''
     this.shiny = params.includes('shiny')
+    this.shadow = params.includes('shadow')
     const variations = params.filter(param => { 
       return param.substring(0, 3) === 'var'
     })[0]

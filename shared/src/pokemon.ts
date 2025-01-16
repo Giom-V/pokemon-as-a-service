@@ -128,6 +128,9 @@ export const get = (id: string): (GottenPokemon | undefined) => {
       })
     }
   }
+  if (badge.shadow && baseDoc.shadowMoves) {
+    moveArray.push(...baseDoc.shadowMoves)
+  }
   baseDoc.move = moveArray
   if (!baseDoc.release) {
     baseDoc.release = 'pokeball'

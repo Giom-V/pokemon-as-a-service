@@ -249,6 +249,9 @@ export class SpritePokemonComponent implements OnChanges {
           if (teraSpriteKeys.includes(this.held)) {
             clist.push('terastallized', this.held)
           }
+          if (pkmnBadge.ribbons?.includes('💔')) {
+            clist.push('shadow')
+          }
           return clist.join(' ')
         })()
       } else {

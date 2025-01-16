@@ -649,6 +649,7 @@ export class Badge {
       + (gender ? `-${gender}` : '')
       + (shiny ? `-shiny` : '')
       + (variant !== undefined ? `-var${variant}` : '')
+      + (this.ribbons?.includes('💔') ? `-shadow` : '')
     return string as BadgeId 
   }
 
