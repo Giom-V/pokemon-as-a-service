@@ -2,7 +2,7 @@
 firebase deploy --only hosting
 firebase deploy --only functions:admin_stats_cron,functions:admin_dispense_cron,functions:admin_recycle_legendaries_cron,functions:admin_forbes_cron,functions:admin_hidden_id_cleanup,functions:about_info,functions:admin_notify_cron
 # Skip Battle Box
-firebase deploy --only functions:battle_stadium,functions:battle_stadium_history,functions:battle_stadium_leaderboards,functions:battle_stadium_leaderboard_cron
+firebase deploy --only functions:battle_stadium,functions:battle_stadium_history,functions:battle_stadium_leaderboards,functions:battle_stadium_leaderboard_cron,functions:battle_pwt
 firebase deploy --only functions:dowse,functions:quest_donate
 sleep 1m
 firebase deploy --only functions:draw_lotto,functions:draw_lotto_debug,functions:radio_quiz

@@ -525,6 +525,14 @@ export namespace F {
       pwt: PwtTrainer
       battleStadiumDoc: string
       dialogs: PwtDialog
+      battle?: BattleStadium.Res
+      prize?: Prize
+    }
+
+    export interface Prize {
+      pokegearId?: string
+      shadowPokemon?: BadgeId
+      prize?: ItemId
     }
   }
 

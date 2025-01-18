@@ -21,8 +21,7 @@ import { sendNotification } from './notifications'
 import { item } from '../../shared/src/sprites'
 import { matchup, ExecuteLog, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-controller'
 import * as PI from '../../shared/src/gen/type-pokemon-ids'
-import {PwtSelections, PwtTrainer, PwtSelection, PwtBattles, PwtDialogs} from '../../shared/src/pwt'
-import * as Prizes from '../../shared/src/prizes'
+import {PwtSelections, PwtTrainer, PwtSelection, PwtBattles, PwtDialogs, defaultPrizes} from '../../shared/src/pwt'
 
 // const db = salamander(admin.firestore())hj
 const db = admin.firestore()
@@ -463,8 +462,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
 })
 
 export const battle_pwt = functions.runWith(battleStadiumOptions)
-    // .https.onCall(async (data: F.BattlePwt.Req, context): Promise<F.BattlePwt.Res> => {
-      .https.onCall(async (data: F.BattlePwt.Req, context): Promise => {
+    .https.onCall(async (data: F.BattlePwt.Req, context): Promise<F.BattlePwt.Res> => {
   const userId = context.auth!.uid;
 
   // TODO Check requirements
@@ -559,7 +557,8 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     )
   }
   // Check you have valid Pokémon
-  if (!hasPokemonFuzzy(user, species.map(s => s.toString()))) {
+  const fuzzyStrings = species.map(s => s.toString()) as PokemonId[]
+  if (!hasPokemonFuzzy(user, fuzzyStrings)) {
     throw new functions.https.HttpsError('not-found', `Not found for user ${species.map(x => x.toString())}`)
   }
   // Check items
@@ -582,7 +581,6 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     }
   })
   const {location} = user
-  let {battleStadiumRecord} = user
 
   return await db.runTransaction(async t => {
     const battleDocRef = await db.collection('battleStadium').doc(data.docId!)
@@ -634,16 +632,14 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       if (match.result !== RESULT_PLAYER_VICTORY) {
         return undefined
       }
-      const res = {}
+      const res: F.BattlePwt.Prize = {}
       if (trainer.prizes.pokegearId) {
-        // TODO
         res.pokegearId = trainer.prizes.pokegearId
       } else if (trainer.prizes.shadowPokemon) {
         const newPkmn = randomItem(trainer.prizes.shadowPokemon)
-        // TODO
         res.shadowPokemon = newPkmn
       }
-      const prizePool = [...Prizes.TREASURE]
+      const prizePool = [...defaultPrizes]
       if (trainer.prizes.item) {
         trainer.prizes.item.forEach(i => {
           prizePool.push(...Array(3).fill(i))
@@ -654,191 +650,41 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       return res
     })()
 
-    return 1
-  })
-  // TODO Provide players with custom prize pool
-  // TODO Have a way to add trainer to PokeGear contact list
-
-
-  // TODO Consolidate user & user2??
-  /*
-  const user2 = await db.runTransaction(async transaction => {
-    // const userDoc = await transaction.get<Users.Doc>(userRef._raw)
-    // const userData = userDoc.data()
-
-    const userDoc = await transaction.get(userRef)
-    const userData = userDoc.data() as Users.Doc
-
-    const {lastBattleStadiumDate} = userData
-
-    // Check the last time for the player
-    const cooldown = 60 * 60 * 1000 // 1 Hour
-    if (!practice) {
-      if (lastBattleStadiumDate) {
-        const timeDiff = Date.now() - lastBattleStadiumDate
-        const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
-        if (timeDiff < cooldown) {
-          throw new functions.https.HttpsError('failed-precondition', 
-            `You've been playing too much. Try again later: ${minutes} minutes difference.`)
-        }
-      }
-
-      // Check you have valid Pokémon
-      for (const pkmn of species) {
-        const dblookup = Pkmn.get(pkmn.toLegacyString())!
-        if (!dblookup.tiers) {
-          throw new functions.https.HttpsError('failed-precondition',
-              `${pkmn} is not allowed to compete in any tier`)
-        }
-        if (tier === 'Beginners Cup') {
-          if (!canBeginnersCup(dblookup)) {
-            throw new functions.https.HttpsError('failed-precondition',
-              `${pkmn} is not allowed to compete (Tier ${tier})`)
-          }
-        } else {
-          if (!dblookup.tiers.includes(tier)) {
-            throw new functions.https.HttpsError('failed-precondition',
-              `${pkmn} is not allowed to compete (Tier ${tier})`)
-          }
-        }
-      }
-      if (!hasPokemonFuzzy(userData, species.map(s => s.toString()))) {
-        throw new functions.https.HttpsError('not-found', `Not found for user ${species.map(x => x.toString())}`)
-      }
-      // Check items
-      heldItems.forEach((item) => {
-        if (!hasItem(userData, item)) {
-          throw new functions.https.HttpsError('failed-precondition',
-            `You don't have the item ${item}`)
-        }
-        if (ITEMS[item].category === 'megastone' && !hasItem(userData, 'megabracelet')) {
-          throw new functions.https.HttpsError('failed-precondition',
-            `You don't have the Mega Bracelet.`)
-        }
-        if (ITEMS[item].category === 'zcrystal' && !hasItem(userData, 'zpowerring')) {
-          throw new functions.https.HttpsError('failed-precondition',
-            `You don't have the Z-Power Ring.`)
-        }
-        if (['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(item) && !hasItem(userData, 'dynamaxband')) {
-          throw new functions.https.HttpsError('failed-precondition',
-            `You don't have the Dynamax Band.`)
-        }
-      })
-      const maxWins = BATTLE_TIERS[tier].rules.maxWins
-      const userWins = userData.battleStadiumRecord[1]
-      if (maxWins) {
-        if (userWins > maxWins) {
-          throw new functions.https.HttpsError('failed-precondition',
-            `You have ${userWins}, more than the allowed ${maxWins}`)
-        }
-      }
-      // Update transaction
-      // await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
-    }
-    return userData
-  })
-
-  console.warn('+ match msg')
-  console.warn('- practice')
-  if (practice) {
-    console.log('- practice')
-    return {
-      match,
-      species: inBattleSpecies.map(x => x.toLegacyString()),
-      heldItems,
-      opponent,
-      opponentHeldItems: oppoHeldItems,
-      location: {
-        forecast: locationDoc.forecast,
-        terrain: locationDoc.terrain,
-      },
-      // No prize, no record
-    }
-  }
-
-  console.warn('- bsr check')
-  if (!battleStadiumRecord) {
-    console.warn('- not bsr')
-    // Need to generate this value first
-    battleStadiumRecord = [0, 0, 0, 0]
-    const userBattleBoxRecord = await db.collection('battleStadium')
-      .where('userId', '==', userId)
-      // .get<BattleStadium.Doc>()
-      .get()
-    for (const battle of userBattleBoxRecord.docs) {
-      const data = battle.data()
-      battleStadiumRecord[data.result]++
-    }
-    console.warn('+ not bsr')
-  }
-  console.warn('- update bsr')
-  battleStadiumRecord[match.result]++
-  console.warn('+ update bsr')
-  // Create a new match DB entry
-  const battleEntry: BattleStadiumDoc = {
-    userId,
-    timestamp: FieldValue.serverTimestamp(),
-    species: inBattleSpecies.map(x => x.toLegacyString()),
-    // species: inBattleSpecies.map(x => x.toString()),
-    opponent,
-    tier,
-    heldItems,
-    result: match.result
-  }
-  const battleRef = await db.collection('battleStadium').add(battleEntry)
-  console.warn('+ add battleEntry')
-
-  const prize: ItemId | undefined = (() => {
-    if (match.result === RESULT_PLAYER_VICTORY) {
-      if (BATTLE_TIERS[tier].keyItemPrizes) {
-        const filteredGifts = BATTLE_TIERS[tier].keyItemPrizes!.filter(gift =>
-          !hasItem(user, gift))
-        if (filteredGifts.length > 0) {
-          return filteredGifts[0]
-        }
-      }
-      // Award a prize to the user based on their total win count
-      // Check if prize count should double.
-      let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
+    if (prize?.prize) {
+      let count = 1
       if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
-        userWins *= 2
+        count = 2
       }
-  
-      let awardedPrize: ItemId = 'pokeball'
-      const prizeTierList = BATTLE_TIERS[tier].prizes
-      for (const prizeTier of prizeTierList) {
-        if (userWins >= prizeTier.wins) {
-          const userPrize = randomItem(prizeTier.items)
-          console.warn(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
-          awardedPrize = userPrize
-        }
-      }
-      return awardedPrize
+      t.update(userRef, {
+        [`items.${prize.prize}`]: FieldValue.increment(count),
+      })
     }
-
-    return undefined
-  })()
-  console.warn('+ finish prize calc')
-
-  await db.runTransaction(async (transaction) => {
-    const userTransRef = await transaction.get(userRef)
-    const user = userTransRef.data() as Users.Doc
-
-    // Check the last time for the player
-    const {lastBattleStadiumDate} = user
-    const cooldown = 60 * 60 * 1000 // 1 Hour
-    if (!practice) {
-      if (lastBattleStadiumDate) {
-        const timeDiff = Date.now() - lastBattleStadiumDate
-        const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
-        if (timeDiff < cooldown) {
-          throw new functions.https.HttpsError('failed-precondition', 
-            `You've been playing too much. Try again later: ${minutes} minutes difference.`)
-        }
-        await transaction.update(userTransRef.ref, {lastBattleStadiumDate: Date.now()})
-      }
+    if (prize?.pokegearId) {
+      t.update(userRef, {
+        'hiddenItemsFound': FieldValue.arrayUnion(prize.pokegearId),
+      })
     }
-
+    if (prize?.shadowPokemon) {
+      const shadowPkmn = Badge.fromLegacy(prize.shadowPokemon)
+      shadowPkmn.ribbons = ['💔'] // Shadow Pokémon
+      addPokemon(user, shadowPkmn)
+      t.update(userRef, {
+        'pokemon': user.pokemon,
+      })
+    }
+    user.battleStadiumRecord[match.result]++
+    t.update(userRef, {
+      battleStadiumRecord: user.battleStadiumRecord,
+      lastBattleStadiumDate: Date.now(),
+    })
+    // Update BattleStadiumDoc
+    t.update(battleDocRef, {
+      userId,
+      timestamp: FieldValue.serverTimestamp(),
+      species: playerSpecies.map(x => x.toLegacyString()),
+      heldItems,
+      result: match.result
+    })
     if (match.playerHeldItemsConsumed.length) {
       // Remove these items from the player's bag
       const {items} = user
@@ -846,81 +692,32 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
         if (item === undefined) return;
         items[item]--
       })
-      await transaction.update(userTransRef.ref, { items })
+      await t.update(userRef, { items })
     }
-    console.warn('+ consume items')
-  
+    const userTransaction = await t.get(userRef)
+    await handleInBattleEvolution(t, user, userTransaction, match)
 
-    await handleInBattleEvolution(transaction, user, userTransRef, match)
-
-    console.warn('- add prize')
-    if (typeof prize === 'string') {
-      const netWorth = calculateNetWorth(user)
-      // Improve prize output for newer users
-      const prizeMultiplier = (() => {
-        if (netWorth < 100) return 3
-        if (netWorth < 1000) return 2
-        return 1
-      })()
-      // Double the reward with an Amulet Coin
-      if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
-        if (prize) {
-          await transaction.update(userTransRef.ref, {
-            [`items.${prize}`]: FieldValue.increment(2 * prizeMultiplier)
-          })
-        }
-      } else {
-        if (prize) {
-          await transaction.update(userTransRef.ref, {
-            [`items.${prize}`]: FieldValue.increment(prizeMultiplier)
-          })
-        }
-      }
-      await transaction.update(userTransRef.ref, { battleStadiumRecord })
-    } else {
-      // Prize is undefined, so just updated record
-      await transaction.update(userTransRef.ref, { battleStadiumRecord })
+    const bsr = user.battleStadiumRecord
+    const record = `Your record: ${bsr[1]}-${bsr[2]}-${bsr[3]}`
+    return {
+      battle: {
+        match,
+        species: battle.species.map(x => new Badge(x).toLegacyString()),
+        heldItems: battle.heldItems,
+        opponent: battle.opponent.map(x => new Badge(x).toLegacyString()),
+        opponentHeldItems: battle.opponentHeldItems ?? [],
+        location: {
+          forecast: locationDoc.forecast,
+          terrain: locationDoc.terrain,
+        },
+        record,
+      },
+      prize,
+      pwt: battle.pwt!,
+      battleStadiumDoc: data.docId!,
+      dialogs: PwtDialogs[battle.pwt!]
     }
-    console.warn('+ add prize')
   })
-  /*
-  try {
-    battleEntry['docId'] = battleRef.id
-    // FieldValue.serverTimestamp() cannot be used inside of an array.
-    battleEntry['timestamp'] = new Date().getTime()
-    console.log('Add to adventure log for', userId, battleEntry)
-    await db.collection('users').doc(userId).collection('adventureLog').doc('battleStadium').update({
-      upToDate: true,
-      docs: FieldValue.arrayUnion(battleEntry)
-    })
-  } catch (e) {
-    console.warn('Battle Stadium - User does not have an adventure log', e)
-  }
-  
-  // Present value & log to user
-  console.warn('- gen res')
-  const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
-  const returnedPrize: ItemId | undefined = (() => {
-    if (typeof prize === 'string') {
-      return prize
-    }
-    return undefined
-  })()
-  console.warn('+ gen res')
-  return {
-    match,
-    species: species.map(x => x.toLegacyString()),
-    heldItems,
-    opponent,
-    opponentHeldItems: oppoHeldItems,
-    // {label: 'redorb'} => 'redorb' OR 'pokeball'
-    prize: returnedPrize,
-    record,
-    location: {
-      forecast: locationDoc.forecast,
-      terrain: locationDoc.terrain,
-    },
-  }*/
  //#endregion
 })
 

@@ -1,0 +1,83 @@
+<collapsible-card>
+  <span title>
+    Welcome to the Pokémon World Tournament!
+  </span>
+  <p>
+    Trainers come here from all over the world in order to compete to be the
+    best.
+  </p>
+  <sprite-pokemon [badge]="shadowDebug"></sprite-pokemon>
+</collapsible-card>
+
+<collapsible-card *ngIf="state == 0">
+  <span title>Register for Battle</span>
+  <p>
+    You are able to request a battle from one of the categories below.
+    You won't know the Pokémon they'll be using ahead of time, but you
+    will get a chance to meet your opponent.
+  </p>
+  <p>
+    Matches are a 3 v 3 single battle format. All regional battle
+    mechanics, like Mega Evolution and Gigantamax, are allowed.
+  </p>
+  <br><br>
+  <div *ngFor="let c of validCategories">
+    <button mat-button [disabled]="exec.initiateBattle" (click)="initiateBattle(c.key)">
+      <mat-icon>launch</mat-icon>
+      {{c.label}}
+    </button>
+  </div>
+</collapsible-card>
+
+<collapsible-card *ngIf="state == 1">
+  <span title>Pick your team</span>
+  <p>
+    Matches are a 3 v 3 single battle format. All regional battle
+    mechanics, like Mega Evolution and Gigantamax, are allowed.
+  </p>
+  <br><br>
+  <div>
+    <img [src]="opponent.sprite" /><br>
+    <em>
+      {{opponent.quote}}
+    </em>
+  </div>
+  <div>
+    <pokemon-dialog #pokemon show="false"></pokemon-dialog>
+    <button mat-button (click)="openPokemon()">
+      <mat-icon>launch</mat-icon>
+      Select Pokémon
+    </button>
+
+    <dialog-items #items></dialog-items>
+    <button mat-button (click)="openItems()">
+      <mat-icon>business_center</mat-icon>
+      Include item
+    </button>
+  </div>
+  <button mat-button *ngIf="exec.battle">
+    <mat-icon>launch</mat-icon>
+    Start Battle
+  </button>
+</collapsible-card>
+
+<collapsible-card *ngIf="state == 2">
+  <span title>Match Results</span>
+  <div>
+    <img [src]="opponent.sprite" /><br>
+    <em>
+      <!-- Either good or bad -->
+      {{opponent.quote}}
+    </em>
+    <br>
+    <div>
+      You've received a prize( TODO )
+    </div>
+  </div>
+  <!-- Match component -->
+  <battle-players #battleui>
+  </battle-players>
+
+  <match-log [log]="match?.msg?.join('\n')">
+  </match-log>
+</collapsible-card>

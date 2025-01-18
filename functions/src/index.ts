@@ -33,12 +33,13 @@ exports.battle_box_leaderboard = battleFrontier.battle_box_leaderboard
 // Read-only
 exports.battle_box_leaderboard_cron = battleFrontier.battle_box_leaderboard_cron
 
-const battleStadium = require('./battle-frontier-2')
-exports.battle_stadium = battleStadium.battle_stadium
-exports.battle_stadium_history = battleStadium.battle_stadium_history
-exports.battle_leaderboards = battleStadium.battle_leaderboards
+import * as battleStadium from './battle-frontier-2'
+export const battle_stadium = battleStadium.battle_stadium
+export const battle_stadium_history = battleStadium.battle_stadium_history
+export const battle_leaderboards = battleStadium.battle_leaderboards
 // Modifies `items` in txn
-exports.battle_stadium_leaderboard_cron = battleStadium.battle_stadium_leaderboard_cron
+export const battle_stadium_leaderboard_cron = battleStadium.battle_stadium_leaderboard_cron
+export const battle_pwt = battleStadium.battle_pwt
 
 import * as dowsingMachine from './dowsing-machine'
 export const dowse = dowsingMachine.dowse

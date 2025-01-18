@@ -32,6 +32,7 @@ import { PageChatbotComponent } from './pages/page-chatbot/page-chatbot.componen
 import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.component';
 import { PageWondertradeComponent } from './pages/page-wondertrade/page-wondertrade.component';
 import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.component';
+import { PagePwtComponent } from './pages/page-pwt/page-pwt.component';
 
 const routes: Routes = [
   {path: '', component: PagePokemonComponent},
@@ -59,6 +60,7 @@ const routes: Routes = [
     {path: 'daycare', component: PageDaycareComponent, data: {animation: 'm/d'}},
     {path: 'nursery', component: PageDaycareComponent, data: {animation: 'm/n'}},
     {path: 'gts', component: PageGtsComponent, data: {animation: 'm/g'}},
+    {path: 'pwt', component: PagePwtComponent, data: {animation: 'm/pwt'}},
     {path: 'trade', component: PageTradeComponent, data: {animation: 'm/t'}},
     {path: 'raids', component: PageRaidComponent, data: {animation: 'm/r'}},
     {path: 'voyages', component: PageVoyageComponent, data: {animation: 'm/v'}},

@@ -111,6 +111,7 @@ import { PokeballSpinnerComponent } from './ui/pokeball-spinner/pokeball-spinner
 import { TextIndicatorComponent } from './ui/text-indicator/text-indicator.component';
 import { PokegearCompanionComponent } from './ui/pokegear-companion/pokegear-companion.component';
 import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.component';
+import { PagePwtComponent } from './pages/page-pwt/page-pwt.component';
 
 @NgModule({
   declarations: [
@@ -197,6 +198,7 @@ import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.compo
     TextIndicatorComponent,
     PokegearCompanionComponent,
     PageAuctionsComponent,
+    PagePwtComponent,
   ],
   imports: [
     BrowserModule,
