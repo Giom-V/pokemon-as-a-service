@@ -1979,6 +1979,7 @@ export const ConditionMap = {
   RaidTotem,
   RaidAlpha,
   RaidNoble,
+  RaidIllumina,
   Raid1:  RaidDifficulty(1,  5,     3.25, 3,    2),
   Raid2:  RaidDifficulty(2,  14,    3.75, 4.5,  2.25),
   Raid3:  RaidDifficulty(3,  21.75, 4,    4.5,  2.5),

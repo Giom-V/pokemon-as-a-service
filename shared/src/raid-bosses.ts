@@ -964,6 +964,14 @@ export const standardBosses: RaidBoss[][] = [
       }]
     },
   }, {
+    species: Potw(P.Xerneas, {var:1,form:'illumina'}),
+    joinCondition: {
+      hints: [{
+        completed: L.complexRequirePotw(P.Meganium, {form: 'illumina'}),
+        msg: 'Requires an Illumina Meganium.'
+      }]
+    },
+  }, {
     species: Potw(P.Yveltal, {var:4}),
     joinCondition: {
       hints: [{

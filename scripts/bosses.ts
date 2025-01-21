@@ -5461,6 +5461,8 @@ export const bosses = [
     Potw(P.Breloom, {var:3}),
     Potw(P.Dusknoir, {var:1}),
     Potw(P.Relicanth, {var:1}),
+    Potw(P.Xerneas, {var:1,form:'illumina'}),
+    Potw(P.Meloetta, {var:2}),
   ],
 ]
 

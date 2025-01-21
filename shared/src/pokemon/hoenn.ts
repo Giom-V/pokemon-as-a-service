@@ -2519,7 +2519,7 @@ export const hoennBuilder = {
   'potw-340': ensurePkmnBuilder({
     species: 'Whiscash',
     type1: 'Water', type2: 'Ground',
-    release: 'greatball',
+    release: 'greatball', syncableForms: ['alpha'], needForm: false,
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
     pokedex: `WHISCASH is extremely territorial. Just one of these POKéMON will claim a large pond as its exclusive territory. If a foe approaches it, it thrashes about and triggers a massive earthquake.`,
     eggBase: 'potw-339', eggGroup: ['Water 2'], eggCycles: 20,

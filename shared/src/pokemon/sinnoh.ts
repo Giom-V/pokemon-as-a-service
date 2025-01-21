@@ -57,6 +57,7 @@ export const sinnohBuilder = {
   'potw-389': ensurePkmnBuilder({
     species: 'Torterra', type1: 'Grass', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Arceus Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', weight: 310,
+    syncableForms: ['alpha'], needForm: false,
     pokedex: `Small Pokémon occasionally gather on its unmoving back to begin building their nests.`,
     eggBase: 'potw-387', eggGroup: ['Monster', 'Grass'], eggCycles: 20,
     hp: 95, attack: 109, defense: 105, spAttack: 75, spDefense: 85, speed: 56,

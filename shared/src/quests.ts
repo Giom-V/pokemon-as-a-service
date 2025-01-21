@@ -1589,19 +1589,20 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
   hint: ['You will receive this charm when you have registered every Pokémon in your Pokédex.']
 }]
 
+const JANUARY = 0
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === DECEMBER &&
-    legendaryDate.getUTCDate() <= 18 // December 18th
+  return legendaryDate.getUTCMonth() === JANUARY &&
+    legendaryDate.getUTCDate() <= 24 // January 24th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'meloetta2',
   badge: 'potw-648-shiny',
   boss: Potw(P.Meloetta, {shiny: true, var: 2}),
