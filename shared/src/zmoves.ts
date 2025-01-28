@@ -58,6 +58,7 @@ export const zMoveMapping: Record<Type, MoveId> = {
   'Dark': 'Black Hole Eclipse',
   'Fairy': 'Twinkle Tackle',
   'Status': 'Splash', // Lol
+  'Shadow': 'Splash', // Lol
 }
 
 /**

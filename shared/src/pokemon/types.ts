@@ -8,7 +8,7 @@ import {AbilityId} from '../battle/ability'
 export const types = asLiterals([
   'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
     'Psychic', 'Dark', 'Dragon', 'Steel', 'Water', 'Grass', 'Ice', 'Electric',
-    'Ground', 'Rock', 'Status'
+    'Ground', 'Rock', 'Status', 'Shadow',
 ])
 
 export type Type = keyof {[K in (typeof types)[number]]: string}

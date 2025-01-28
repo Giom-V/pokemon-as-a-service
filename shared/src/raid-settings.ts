@@ -41,6 +41,7 @@ export const typedRaidMoves: Record<Type, MoveId> = {
   Ground: 'Raid High Ground',
   Rock: 'Raid Vetrification',
   Status: 'Raid Heal',
+  Shadow: 'Raid Sword',
 }
 
 export interface SharedRaidSetting {

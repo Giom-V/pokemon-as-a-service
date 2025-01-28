@@ -58,6 +58,7 @@ const commonMap: Record<Type, ItemId[]> = {
   Ground: ['softsand', 'soot', 'tinofbeans', 'sleepibeansausage', 'svifriedfillet', 'sviham'],
   Rock: ['hardstone', 'shoalsalt', 'pasta', 'sleepipotato', 'svibacon'],
   Status: [],
+  Shadow: [],
 }
 
 const uncommonMap: Record<Type, ItemId[]> = {
@@ -80,6 +81,7 @@ const uncommonMap: Record<Type, ItemId[]> = {
   Ground: ['ovalstone', 'shuca', 'groundgem', 'svcmustard'],
   Rock: ['nugget', 'charti', 'rockgem', 'svcmarmalade'],
   Status: [],
+  Shadow: [],
 }
 
 const rareMap: Record<Type, ItemId[]> = {
@@ -102,6 +104,7 @@ const rareMap: Record<Type, ItemId[]> = {
   Ground: ['earthplate','zgroundium', 'groundmemory', 'teraground'],
   Rock: ['stoneplate','zrockium', 'rockmemory', 'terarock'],
   Status: [],
+  Shadow: [],
 }
 
 export const allTypePrizes = [...Object.values(commonMap), ...Object.values(uncommonMap)]

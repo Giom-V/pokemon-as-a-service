@@ -41,6 +41,7 @@ export const maxMoveMapping: Record<Type, MoveId> = {
   'Dark': 'Max Darkness',
   'Fairy': 'Max Starfall',
   'Status': 'Splash', // Lol
+  'Shadow': 'Splash', // Lol
 }
 
 export function getMaxMoveset(moves: MoveId[], gmax?: MoveId) {

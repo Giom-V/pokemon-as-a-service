@@ -29,6 +29,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 2,
       Fairy: 0.5,
       Status: 1,
+      Shadow: 1,
     },
     Dark: {
       Normal: 1,
@@ -50,6 +51,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 0.5,
       Fairy: 0.5,
       Status: 1,
+      Shadow: 1,
     },
     Dragon: {
       Normal: 1,
@@ -71,6 +73,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 0,
       Status: 1,
+      Shadow: 1,
     },
     Electric: {
       Normal: 1,
@@ -92,6 +95,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Fairy: {
       Normal: 1,
@@ -113,6 +117,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 2,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Fighting: {
       Normal: 2,
@@ -134,6 +139,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 2,
       Fairy: 0.5,
       Status: 1,
+      Shadow: 1,
     },
     Fire: {
       Normal: 1,
@@ -155,6 +161,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Flying: {
       Normal: 1,
@@ -176,6 +183,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Ghost: {
       Normal: 0,
@@ -197,6 +205,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 0.5,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Grass: {
       Normal: 1,
@@ -218,6 +227,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Ground: {
       Normal: 1,
@@ -239,6 +249,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Ice: {
       Normal: 1,
@@ -260,6 +271,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Normal: {
       Normal: 1,
@@ -281,6 +293,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Poison: {
       Normal: 1,
@@ -302,6 +315,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 2,
       Status: 1,
+      Shadow: 1,
     },
     Psychic: {
       Normal: 1,
@@ -323,6 +337,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 0,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Rock: {
       Normal: 1,
@@ -344,6 +359,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Steel: {
       Normal: 1,
@@ -365,6 +381,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 2,
       Status: 1,
+      Shadow: 1,
     },
     Water: {
       Normal: 1,
@@ -386,6 +403,7 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
     },
     Status: {
       Normal: 1,
@@ -407,5 +425,28 @@ export const typeMatchup: MatchupChart = {
       Dark: 1,
       Fairy: 1,
       Status: 1,
+      Shadow: 1,
+    },
+    Shadow: {
+      Normal: 2,
+      Fighting: 2,
+      Flying: 2,
+      Poison: 2,
+      Ground: 2,
+      Rock: 2,
+      Bug: 2,
+      Ghost: 2,
+      Steel: 2,
+      Fire: 2,
+      Water: 2,
+      Grass: 2,
+      Electric: 2,
+      Psychic: 2,
+      Ice: 2,
+      Dragon: 2,
+      Dark: 2,
+      Fairy: 2,
+      Status: 1,
+      Shadow: 0.5,
     }
   }
