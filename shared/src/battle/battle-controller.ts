@@ -1309,6 +1309,7 @@ export function buildMatchup(players: Badge[], heldItems: ItemId[],
       return true
     }
   })
+  const {npcBoost} = rules
   const opponentPokemon = opponents.map((badge, index) => {
     const data = {...Pkmn.get(badge.toLegacyString())} as PokemonDoc
     const pkmn: Pokemon = {...data,
@@ -1324,7 +1325,9 @@ export function buildMatchup(players: Badge[], heldItems: ItemId[],
       heldItemTotallyConsumed: false,
       conditions: [],
       statBuffs: {
-        attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+        attack: npcBoost ?? 0, defense: npcBoost ?? 0,
+        spAttack: npcBoost ?? 0, spDefense: npcBoost ?? 0,
+        speed: npcBoost ?? 0,
         accuracy: 0, evasiveness: 0, criticalHit: 0,
       },
       targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],

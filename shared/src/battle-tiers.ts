@@ -54,6 +54,10 @@ export interface Rules {
    * Max number of allowed wins, or 0 for no limit.
    */
   maxWins: number
+  /**
+   * The number of stat buffs the opponent gets for free.
+   */
+  npcBoost?: number
 }
 
 /**
@@ -770,6 +774,7 @@ const PwtCup: BattleTier = {
     partySize: 3,
     mega: true, zmoves: true,
     maxWins: 0, tera: true,
+    npcBoost: 1,
   },
   prizes: TeraDlcCupPrizeList,
 }

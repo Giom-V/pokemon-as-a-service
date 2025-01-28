@@ -7,6 +7,7 @@ import { TeamsBadge } from '../badge2'
 import { BadgeId } from '../pokemon/types'
 import { LEGENDARY_ITEM_QUESTS, GLOBAL_QUESTS, KEY_ITEM_QUESTS, ONEP_ACHIEVEMENTS } from '../quests'
 import { Badge } from '../badge3'
+import { PwtDialogs } from '../pwt'
 
 test('Get item correctly', t => {
   t.is(
@@ -179,4 +180,17 @@ test('Check all Pkmn', t => {
     }
   })
   t.false(checkFail)
+})
+
+test('Check all PWT sprites', t => {
+  const names = Object.keys(PwtDialogs)
+  let pass = true
+  names.forEach(name => {
+    const found = fs.existsSync(`../images/sprites/trainers/${name}.png`)
+    if (!found) {
+      pass = false
+      t.log(`Cannot find trainer ${name}`)
+    }
+  })
+  t.true(pass)
 })
