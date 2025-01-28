@@ -127,6 +127,10 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     throw new functions.https.HttpsError('failed-precondition',
         `Tier ${tier} does not seem to exist`)
   }
+  if (tier === 'Pwt') {
+    throw new functions.https.HttpsError('failed-precondition',
+      `Tier ${tier} does not seem to exist`)
+  }
 
   const SLICE = BATTLE_TIERS[tier].rules.partySize
 
@@ -481,7 +485,8 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     if (lastBattleStadiumDate) {
       const timeDiff = Date.now() - lastBattleStadiumDate
       const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
-      if (timeDiff < cooldown) {
+      // Debugging so skip cooldown
+      if (timeDiff < cooldown && userId !== 'veXJXuNwZ7RsUXV6tQqWjboQOy03') {
         throw new functions.https.HttpsError('failed-precondition', 
           `You've been playing too much. Try again later: ${minutes} minutes difference.`)
       }
@@ -586,6 +591,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     const battleDocRef = await db.collection('battleStadium').doc(data.docId!)
     const battleDoc = await t.get(battleDocRef)
     const battle = battleDoc.data() as BattleStadiumDoc
+    const userTransaction = await t.get(userRef)
 
     console.log('Matchup', species, 'v', battle.opponent)
     const locationDoc = await (async () => {
@@ -596,15 +602,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       return forecast
     })()
 
-    const pwtTierRules: Rules = {
-      partySize: 3,
-      fieldSize: 1,
-      mega: true,
-      zmoves: true,
-      dynamax: true,
-      tera: true,
-      maxWins: 0,
-    }
+    const pwtTierRules = BATTLE_TIERS.Pwt.rules
 
     const playerSpecies: Badge[] = species.map(x =>
       x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
@@ -612,6 +610,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     const opponentSpecies: Badge[] = battle.opponent.map(x =>
       x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
     )
+
     const match = await matchup(
       playerSpecies, heldItems,
       opponentSpecies, battle.opponentHeldItems ?? [],
@@ -655,6 +654,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
         count = 2
       }
+      console.log(prize.prize, user.items[prize.prize], count)
       t.update(userRef, {
         [`items.${prize.prize}`]: FieldValue.increment(count),
       })
@@ -687,14 +687,13 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     })
     if (match.playerHeldItemsConsumed.length) {
       // Remove these items from the player's bag
-      const {items} = user
       match.playerHeldItemsConsumed.forEach(item => {
         if (item === undefined) return;
-        items[item]--
+        t.update(userRef, {
+          [`items.${item}`]: FieldValue.increment(-1)
+        })
       })
-      await t.update(userRef, { items })
     }
-    const userTransaction = await t.get(userRef)
     await handleInBattleEvolution(t, user, userTransaction, match)
 
     const bsr = user.battleStadiumRecord
@@ -702,8 +701,8 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
     return {
       battle: {
         match,
-        species: battle.species.map(x => new Badge(x).toLegacyString()),
-        heldItems: battle.heldItems,
+        species: playerSpecies.map(x => x.toLegacyString()),
+        heldItems: heldItems,
         opponent: battle.opponent.map(x => new Badge(x).toLegacyString()),
         opponentHeldItems: battle.opponentHeldItems ?? [],
         location: {

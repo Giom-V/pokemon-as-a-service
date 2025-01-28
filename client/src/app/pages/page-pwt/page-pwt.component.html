@@ -38,24 +38,32 @@
   <br><br>
   <div>
     <img [src]="opponent.sprite" /><br>
+    <span>
+      Versus
+      <strong>{{pwt}}</strong>
+    </span><br>
     <em>
       {{opponent.quote}}
     </em>
+    <br><br>
   </div>
   <div>
-    <pokemon-dialog #pokemon show="false"></pokemon-dialog>
     <button mat-button (click)="openPokemon()">
       <mat-icon>launch</mat-icon>
       Select Pokémon
     </button>
 
-    <dialog-items #items></dialog-items>
     <button mat-button (click)="openItems()">
       <mat-icon>business_center</mat-icon>
       Include item
     </button>
   </div>
-  <button mat-button *ngIf="exec.battle">
+  <br>
+  <li *ngFor="let info of battleInfo">
+    {{info}}
+  </li>
+  <br>
+  <button mat-button [disabled]="exec.battle" (click)="startBattle()">
     <mat-icon>launch</mat-icon>
     Start Battle
   </button>
@@ -63,21 +71,39 @@
 
 <collapsible-card *ngIf="state == 2">
   <span title>Match Results</span>
-  <div>
-    <img [src]="opponent.sprite" /><br>
+  <div style="text-align:right; width: 600px;">
+    <img [src]="opponent.sprite" />
+    <br>
     <em>
       <!-- Either good or bad -->
       {{opponent.quote}}
     </em>
     <br>
-    <div>
-      You've received a prize( TODO )
+  </div>
+  <div style="float:clear">
+    <div *ngIf="battleResult?.prizeLabel">
+      <sprite-item [item]="battleResult?.prize?.prize"></sprite-item>
+      You've received a {{battleResult?.prizeLabel}}
+    </div>
+    <div *ngIf="battleResult?.prize?.pokegearId">
+      Here's my contact info. You can reach me through the PokéGear.
+    </div>
+    <div *ngIf="battleResult?.prize?.shadowPokemon">
+      <sprite-pokemon [badge]="battleResult?.prize?.shadowPokemon"></sprite-pokemon>
+      Look at this weakling. I don't need it. Get out of here!
+      <br>
+      The Pokémon looks at you with sorrow in its eyes. It joins your team.
     </div>
   </div>
   <!-- Match component -->
+  <br>
   <battle-players #battleui>
   </battle-players>
 
-  <match-log [log]="match?.msg?.join('\n')">
+  <match-log [log]="battleResult?.match?.msg?.join('\n')">
   </match-log>
 </collapsible-card>
+
+<pokemon-dialog #pokemon show="false"></pokemon-dialog>
+<dialog-items #items></dialog-items>
+

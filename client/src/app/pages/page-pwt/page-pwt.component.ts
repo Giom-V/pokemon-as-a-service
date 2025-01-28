@@ -9,6 +9,9 @@ import { Globe } from '../../../../../shared/src/locations-list';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players.component';
+import { PwtTrainer, PwtDialog, PwtTrainerClass } from '../../../../../shared/src/pwt';
+import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
+import { BadgeId } from '../../../../../shared/src/pokemon/types';
 
 const STATE_INIT = 0
 const STATE_PREMATCH = 1
@@ -17,6 +20,20 @@ const STATE_POSTMATCH = 2
 interface BattleCategory {
   key: string
   label: string
+}
+
+interface BattleResult {
+  match: {
+    result: number
+    msg: string[]
+    playerHps: number[]
+    opponentHps: number[]
+  }
+  species?: PokemonId[]
+  opponent?: PokemonId[]
+  record: string
+  prize?: F.BattlePwt.Prize
+  prizeLabel?: string
 }
 
 @Component({
@@ -44,18 +61,34 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     initiateBattle: false,
     battle: false,
   }
-  match = undefined
+  battleResult?: BattleResult
   shadowDebug = (() => {
     const b = Badge.fromLegacy('potw-006')
     b.ribbons = ['💔']
     return b.toString() as PokemonId
   })()
   user?: Users.Doc
-    locationsLabel?: string = 'Placeholder'
+  locationsLabel?: string = 'Placeholder'
   locationsForecast?: string = 'Weather'
   firebaseListener: any
+  battleStadiumId?: string
+  dialogs?: PwtDialog
+  pwt?: PwtTrainer
 
-    constructor(
+  get battleInfo() {
+    if (!this.pokemon) return ''
+    const out: string[] = []
+    this.pokemon._selection.forEach((p, i) => {
+      let res = new Badge(p.species).toLabel()!
+      if (this.items?._selection[i]) {
+        res += ` holding ${ITEMS[this.items!._selection[i].item].label}`
+      }
+      out.push(res)
+    })
+    return out
+  }
+
+  constructor(
       private firebase: FirebaseService,
       private location: LocationService,
       private snackbar: MatSnackBar
@@ -80,11 +113,98 @@ export class PagePwtComponent implements OnInit, OnDestroy {
   initiateBattle(key: string) {
     this.exec.initiateBattle = true
     window.requestAnimationFrame(async () => {
-      this.exec.initiateBattle = false
+      try {
+        const res = await this.firebase.exec<F.BattlePwt.Req, F.BattlePwt.Res>('battle_pwt', {
+          category: key as PwtTrainerClass,
+        })
+        console.log('pwt res', res.data)
+        this.battleStadiumId = res.data.battleStadiumDoc
+        this.dialogs = res.data.dialogs
+        this.pwt = res.data.pwt
+        this.state = STATE_PREMATCH
+        this.opponent.quote = res.data.dialogs.intro
+        this.opponent.sprite = `/images/sprites/trainers/${res.data.pwt}.png`
+      } catch (e) {
+        this.snackbar.open(e.message, '', { duration: 5000 })
+      } finally {
+        this.exec.initiateBattle = false
+      }
     })
   }
  
-  openItems() {}
+  openItems() {
+    this.items!.open()
+    this.items!.filter('battle')
+  }
 
-  openPokemon() {}
+  openPokemon() {
+    this.pokemon.open()
+  }
+
+  async startBattle() {
+    this.exec.battle = true
+    // Grab now, since this element will disappear
+    const heldItems = this.items!._selection?.map(i => i.item)
+    // Show card now
+    this.battleResult = {
+      match: undefined,
+      record: undefined,
+      prize: undefined,
+    }
+
+    this.state = STATE_POSTMATCH
+    window.requestAnimationFrame(async () => {
+      this.battleUi.players = this.pokemon!._selection.map(p => p.species)
+      this.battleUi.playerItems = heldItems
+      this.battleUi.tier = 'Pwt'
+      this.battleUi.beforeMatch()
+      try {
+        const res = await this.firebase.exec<F.BattlePwt.Req, F.BattlePwt.Res>('battle_pwt', {
+          species: this.pokemon!._selection.map(p => p.species),
+          heldItems,
+          docId: this.battleStadiumId,
+          category: 'GYM_LEADER', // Should this be optional?
+        })
+        const battle = res.data.battle
+        this.battleResult = {
+          match: battle.match,
+          record: battle.record,
+          prize: res.data.prize,
+        }
+        if (res.data.prize?.prize && ITEMS[res.data.prize?.prize]) {
+          this.battleResult!.prizeLabel = ITEMS[res.data.prize.prize].label
+        }
+        /// TODO: more prize cases
+        this.battleResult!.species = battle.species
+          .map((x: BadgeId) => Badge.fromLegacy(x).toString())
+        this.battleResult!.opponent = battle.opponent
+          .map((x: BadgeId) => Badge.fromLegacy(x).toString())
+
+        this.battleUi.players = this.battleResult!.species
+        this.battleUi.playerItems = battle.heldItems
+        this.battleUi.playerHps = this.battleResult!.match.playerHps
+        this.battleUi.opponents = this.battleResult!.opponent
+        this.battleUi.opponentItems = battle.opponentHeldItems
+        this.battleUi.opponentHps = this.battleResult!.match.opponentHps
+        console.log(this.battleUi.playerItems, this.battleUi.opponentItems)
+        this.battleUi.afterMatch()
+
+        if (battle.match.result === 1) {
+          this.opponent.quote = this.dialogs.defeat
+        } else {
+          this.opponent.quote = this.dialogs.victory
+        }
+
+        setTimeout(() => {
+          this.firebase.refreshUser()
+        }, 1000)
+      } catch (e) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.battle = false
+      }
+    })
+  }
 }

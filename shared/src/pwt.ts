@@ -7,8 +7,8 @@ import { Pokemon } from './badge3'
 export type PwtTrainer =
   // Kanto
   //   > Gym Leaders
-  'Brock' | 'Misty' | 'Lt. Surge' | 'Erika' | 'Sabrina'/* | 'Koga'*/ | 'Blaine' /* |
-  'Giovanni'*/
+  'Brock' | 'Misty' | 'Lt. Surge' | 'Erika' | 'Sabrina' | 'Koga' | 'Blaine' |
+  'Giovanni'
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -75,11 +75,21 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Your mind is full of anxiety.",
     defeat: "You managed to outwit me!",
   },
+  'Koga': {
+    intro: 'This fight will be over in the blink of an eye.',
+    victory: "Not surprising.",
+    defeat: "I suppose you have demonstrated your worth."
+  },
   'Blaine': {
     intro: "Are you ready for a boiling match?",
     victory: "Wow you're hot-headed!",
     defeat: "I'm all burned out."
-  }
+  },
+  'Giovanni': {
+    intro: "Do you think you have a clue who you're fighting?",
+    victory: 'Game, set, match.',
+    defeat: 'I remember losing like this once. It was a life-changing moment.',
+  },
 }
 
 type TPwtSelection = {
@@ -107,10 +117,18 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
+  'Koga': {
+    trainerClass: ['GYM_LEADER', 'KANTO', 'ELITE_FOUR'],
+    requirement: CATCH_CHARM_RBY,
+  },
   'Blaine': {
     trainerClass: ['GYM_LEADER', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
-  }
+  },
+  'Giovanni': {
+    trainerClass: ['GYM_LEADER', 'KANTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
 }
 
 type TPwtBattle = {
@@ -249,7 +267,7 @@ export const PwtBattles: TPwtBattle = {
   },
   'Lt. Surge': {
     allPokemon: [{
-      species: Pokemon(P.Raichu),
+      species: Pokemon(P.Raichu, { variant: 1 }),
       heldItem: 'electricgem',
     }, {
       species: Pokemon(P.Electrode),
@@ -394,6 +412,54 @@ export const PwtBattles: TPwtBattle = {
       item: ['twistedspoon', 'tm-Psywave']
     }
   },
+  'Koga': {
+    allPokemon: [{
+      species: Pokemon(P.Venomoth),
+    }, {
+      species: Pokemon(P.Golbat),
+      heldItem: 'eviolite',
+    }, {
+      species: Pokemon(P.Marowak), // via anime
+      heldItem: 'thickclub',
+    }, {
+      species: Pokemon(P.Voltorb), // via anime
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Ditto), // via tcg
+      heldItem: 'silverpowder',
+    }, {
+      species: Pokemon(P.Muk),
+      heldItem: 'blacksludge',
+    }, {
+      species: Pokemon(P.Weezing),
+    }, {
+      species: Pokemon(P.Ariados),
+    }, {
+      species: Pokemon(P.Forretress),
+    }, {
+      species: Pokemon(P.Crobat),
+      heldItem: 'sitrus'
+    }, {
+      species: Pokemon(P.Skuntank),
+    }, {
+      species: Pokemon(P.Toxicroak),
+    }, {
+      species: Pokemon(P.Swalot),
+      heldItem: 'leftovers',
+    }, {
+      species: Pokemon(P.Tentacruel),
+    }, {
+      species: Pokemon(P.Rhydon), // Adventures
+      heldItem: 'rockgem',
+    }, {
+      species: Pokemon(P.Arbok), // Adventures
+      heldItem: 'poisongem',
+    }],
+    prizes: {
+      // TODO PokeGear ID
+      item: ['poisonbarb', 'tm-Sludge']
+    }
+  },
   'Blaine': {
     allPokemon: [{
       species: Pokemon(P.Rapidash),
@@ -442,5 +508,77 @@ export const PwtBattles: TPwtBattle = {
       // TODO PokeGear ID
       item: ['charcoal', 'tm-Fire Blast']
     }
-  }
+  },
+  'Giovanni': {
+    allPokemon: [{
+      species: Pokemon(P.Kangaskhan),
+      heldItem: 'kangaskhanite',
+    }, {
+      species: Pokemon(P.Persian),
+      heldItem: 'amuletcoin'
+    }, {
+      species: Pokemon(P.Nidoqueen),
+      heldItem: 'passho',
+    }, {
+      species: Pokemon(P.Nidoking),
+      heldItem: 'shuca',
+    }, {
+      species: Pokemon(P.Dugtrio),
+      // heldItem: 'smoothrock',
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Rhydon),
+    }, {
+      species: Pokemon(P.Honchkrow),
+    }, {
+      species: Pokemon(P.Rhyperior),
+      heldItem: 'liechi'
+    }, {
+      species: Pokemon(P.Golem),
+      heldItem: 'rindo'
+    }, {
+      species: Pokemon(P.Marowak),
+      heldItem: 'yache',
+    }, {
+      species: Pokemon(P.Sandslash),
+      heldItem: 'salac',
+    }, {
+      species: Pokemon(P.Garchomp),
+      heldItem: 'choicescarf',
+    }, {
+      species: Pokemon(P.Gliscor),
+      heldItem: 'flyinggem',
+    }, {
+      species: Pokemon(P.Krookodile),
+      heldItem: 'expertbelt'
+    }, {
+      species: Pokemon(P.Hippowdon),
+      heldItem: 'quickclaw',
+    }, {
+      species: Pokemon(P.Mewtwo),
+      heldItem: 'mewtwoitex',
+    }, {
+      species: Pokemon(P.Mewtwo),
+      heldItem: 'mewtwoitey'
+    }, {
+      species: Pokemon(P.Exeggutor),
+      heldItem: 'petaya',
+    }, {
+      species: Pokemon(P.Gyarados),
+      heldItem: 'wacan'
+    }, {
+      species: Pokemon(P.Arcanine),
+      heldItem: 'whiteherb',
+    }, {
+      species: Pokemon(P.Pinsir), // via TCG
+      heldItem: 'buggem',
+    }, {
+      species: Pokemon(P.Weezing), // via TCG
+      heldItem: 'fightinggem',
+    }],
+    prizes: {
+      // TODO PokeGear ID
+      item: ['softsand', 'tm-Earthquake']
+    }
+  },
 }
