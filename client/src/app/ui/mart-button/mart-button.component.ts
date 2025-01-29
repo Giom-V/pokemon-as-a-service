@@ -59,6 +59,10 @@ export class MartButtonComponent implements OnInit, OnChanges {
     }
 
     const item = ITEMS[this.item!]
+    if (item === undefined) {
+      console.error('item is undefined!', this.item)
+      return
+    }
     this.itemsInBag = this.items![this.item! as ItemId] ?? 0
     this.currencyUnits = this.items![this.currency] ?? 0
     this.label = item.label

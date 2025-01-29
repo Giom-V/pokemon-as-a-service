@@ -48,7 +48,7 @@ export class PageMartComponent implements OnInit, OnDestroy {
     cooking: 'Cooking Ingredients',
   }
   buyCategories: Category[] = [
-    'balls', 'items', 'hold', 'berry', 'fertilizer', 'battle', 'tms', 'trs',
+    'balls', 'items', 'berry', 'fertilizer', 'battle', 'tms', 'trs',
     'material', 'cooking',
   ]
   sellCategories: Category[] = [
