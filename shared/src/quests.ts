@@ -1601,8 +1601,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'meloetta2',
   badge: 'potw-648-shiny',
   boss: Potw(P.Meloetta, {shiny: true, var: 2}),

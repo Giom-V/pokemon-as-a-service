@@ -1468,6 +1468,7 @@ export const Voyages = {
         Potw(P.Rapidash, {form: 'alpha'}), Potw(P.Magikarp, {form: 'alpha'}), Potw(P.Scyther, {form: 'alpha'}),
         Potw(P.Gyarados, {form: 'alpha'}), Potw(P.Snorlax, {form: 'alpha'}), Potw(P.Heracross, {form: 'alpha'}),
         Potw(P.Bibarel, {form: 'alpha'}), Potw(P.Stantler, {form: 'alpha'}), Potw(P.Blissey, {form: 'alpha'}),
+        Potw(P.Raichu, {form: 'alpha'}), Potw(P.Whiscash, {form: 'alpha'}), Potw(P.Torterra, {form: 'alpha'}),
       ],
       [
         Potw(P.Decidueye, {form: 'hisuian'}), Potw(P.Typhlosion, {form: 'hisuian'}), Potw(P.Samurott, {form: 'hisuian'}),
