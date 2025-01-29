@@ -9359,6 +9359,18 @@ export const Movepool: Movepool = {
     flavor: 'The user thrusts their fist with the power of shadows. This move always hits.',
     aoe: 'Single Opponent', contact: true, punching: true,
   },
+  'Shadow Rush': {
+    name: 'Shadow Rush',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 1.1,
+    type: 'Shadow',
+    flavor: 'The user attacks with such harshness they take damage too.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => RECOIL(inp, 16),
+  },
   'Shadow Sneak': {
     name: 'Shadow Sneak',
     accuracy: 1,

@@ -34,6 +34,7 @@ export const johtoBuilder = {
     ],
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 6.4,
+    // shadowMoves: ['Shadow Rush'],
   }),
   "potw-153": ensurePkmnBuilder({
     "speed": 60,
@@ -139,6 +140,7 @@ export const johtoBuilder = {
     ],
     tiers: ['Tiny Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 7.9,
+    // shadowMoves: ['Shadow Rush'],
   }),
   "potw-156": ensurePkmnBuilder({
     "spDefense": 65,
@@ -248,6 +250,7 @@ export const johtoBuilder = {
     ],
     tiers: ['Tiny Cup'],
     shiny: 'WILD', weight: 9.5,
+    // shadowMoves: ['Shadow Rush'],
   }),
   "potw-159": ensurePkmnBuilder({
     "levelAt": 30,
