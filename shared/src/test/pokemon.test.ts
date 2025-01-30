@@ -268,3 +268,10 @@ test('Dex entries are properly encoded', t => {
   }
   t.pass()
 })
+
+test('Shadow Pokemon get Shadow Moves', t => {
+  const shadowChikorita = Pkmn.get('potw-152-shadow')!
+  t.log(shadowChikorita)
+  t.is(shadowChikorita.move[0], 'Razor Leaf')
+  t.is(shadowChikorita.move[1], 'Shadow Rush')
+})

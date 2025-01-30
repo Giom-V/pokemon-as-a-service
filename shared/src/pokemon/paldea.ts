@@ -2615,6 +2615,9 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Superpower', 'Slam', 'Leech Seed'],
+      ['Stomping Tantrum', 'Play Rough', 'Spiky Shield'],
+      ['Zen Headbutt', 'Throat Chop', 'Charm'],
+      ['Knock Off', 'Quick Attack', 'Synthesis'],
     ],
   }),
   'potw-1018': ensurePkmnBuilder({
@@ -2794,6 +2797,9 @@ export const paldeaBuilder = {
     ],
     novelMoves: [[],
       ['Foul Play', 'Toxic'],
+      ['Phantom Force', 'Rollout', 'Mean Look'],
+      ['Gunk Shot', 'Signal Beam', 'Destiny Bond'],
+      ['Sludge Wave', 'Tera Blast', 'Poison Gas']
     ],
   }),
 }
