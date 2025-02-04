@@ -557,24 +557,24 @@ export const standardBosses: RaidBoss[][] = [
   [
     {
       // Mega
-      species: Potw(P.Sceptile, {var:1}),
+      species: Potw(P.Sceptile, {var:4}),
       heldItem: 'sceptileite',
     },
     {
-      species: Potw(P.Swampert, {var:1}),
+      species: Potw(P.Swampert, {var:4}),
       heldItem: 'swampertite',
     },
     {
-      species: Potw(P.Sharpedo, {var:1}),
+      species: Potw(P.Sharpedo, {var:4}),
       heldItem: 'sharpedoite',
     },
     {
-      species: Potw(P.Camerupt, {var:1}),
+      species: Potw(P.Camerupt, {var:4}),
       heldItem: 'cameruptite',
     },
     {
       // see https://serebii.net/sunmoon/alolapokedex.shtml
-      species: Potw(P.Ribombee, {var:3}),
+      species: Potw(P.Ribombee, {var:4}),
       heldItem: 'zfairium',
     },
     {
@@ -589,13 +589,13 @@ export const standardBosses: RaidBoss[][] = [
     },
     {
       // DMax
-      species: Potw(P.Palafin, {var:3,form:'hero'}),
+      species: Potw(P.Palafin, {var:2,form:'hero'}),
       heldItem: 'dynamaxcandy',
     },
     {
       // GMax
       // see https://bulbapedia.bulbagarden.net/wiki/Gigantamax
-      species: Potw(P.Garbodor, {var:1}),
+      species: Potw(P.Garbodor, {var:4}),
       heldItem: 'maxmushroom',
     },
     {
