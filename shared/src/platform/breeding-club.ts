@@ -10,10 +10,10 @@ import * as P from '../gen/type-pokemon'
 // eslint-disable-next-line no-irregular-whitespace
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
- * Pidgey¹, Pidgey², Pidgey³, Pidgey⁴, Murkrow¹, Murkrow³, Murkrow², Murkrow⁴  (Send: Honchkrow², Pidgeot², Honchkrow⁴, Honchkrow¹, Pidgeot⁴, Pidgeot¹, Murkrow¹, Pidgeot³, Murkrow³, Murkrow², Murkrow⁴, Honchkrow³) (1)
+ * Stunfisk Galarian¹, Stunfisk Galarian², Stunfisk Galarian³, Stunfisk Galarian⁴  (Send: Stunfisk Galarian², Stunfisk Galarian³, Stunfisk Galarian⁴, Stunfisk Galarian¹) (3)
  */
 export const babyProduced: BadgeId[] = [
-  P.Shellos, P.Skrelp
+  P.Stunfisk
 ]
 
 /**
@@ -21,11 +21,10 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Shellos, {var: 1}),
-  Potw(P.Shellos, {var: 2}),
-  Potw(P.Shellos, {var: 3}),
-  Potw(P.Shellos, {var: 4}),
-  Potw(P.Dragalge, {var: 4}),
+  Potw(P.Stunfisk, {var: 1, form:'galarian'}),
+  Potw(P.Stunfisk, {var: 2, form:'galarian'}),
+  Potw(P.Stunfisk, {var: 3, form:'galarian'}),
+  Potw(P.Stunfisk, {var: 4, form:'galarian'}),
 ]
 
 export const history: BadgeId[] = [
@@ -551,4 +550,9 @@ export const history: BadgeId[] = [
   Potw(P.Honchkrow, {var: 2}),
   Potw(P.Honchkrow, {var: 3}),
   Potw(P.Honchkrow, {var: 4}),
+  Potw(P.Shellos, {var: 1}),
+  Potw(P.Shellos, {var: 2}),
+  Potw(P.Shellos, {var: 3}),
+  Potw(P.Shellos, {var: 4}),
+  Potw(P.Dragalge, {var: 4}),
 ]
