@@ -1603,12 +1603,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'meloetta2',
-  badge: 'potw-648-shiny',
-  boss: Potw(P.Meloetta, {shiny: true, var: 2}),
-  title: 'Mightiest Meloetta',
+  dbKey: 'diancie2',
+  badge: 'potw-719-shiny',
+  boss: Potw(P.Diancie, {shiny: true, var: 2}),
+  title: 'Mightiest Diancie',
   count: 1_000_000,
-  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against shiny Meloetta.']
+  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against shiny Diancie.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{

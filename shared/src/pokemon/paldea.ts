@@ -1289,7 +1289,7 @@ export const paldeaBuilder = {
   'potw-959': ensurePkmnBuilder({
     species: 'Tinkaton', type1: 'Fairy', type2: 'Steel', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 112.8,
+    weight: 112.8, release: 'greatball',
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     pokedex: `This intelligent Pokémon has a very daring disposition. It knocks rocks into the sky with its hammer, aiming for flying Corviknight.`,
     hp: 85, attack: 75, defense: 77, spAttack: 70, spDefense: 105, speed: 94,
