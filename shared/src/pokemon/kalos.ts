@@ -1995,6 +1995,7 @@ export const kalosBuilder = {
       ['Psychic', 'Magnet Rise'],
       ['Misty Explosion', 'Mystical Fire', 'Misty Terrain'],
       ['Earth Power', 'Sharpen'],
+      ['Dazzling Gleam', 'Bulldoze', 'Heal Bell'],
     ],
     mega: {
       attack: 160, defense: 110, spAttack: 160, spDefense: 110, speed: 110, weight: 27.8,
@@ -2026,6 +2027,7 @@ export const kalosBuilder = {
       ['Drain Punch', 'Magic Room'],
       ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
       ['Gunk Shot', 'Gravity'],
+      ['Psychic Noise', 'Uproar', 'Wonder Room'],
     ],
   }),
   'potw-720-confined': ensurePkmnBuilder({
@@ -2039,6 +2041,7 @@ export const kalosBuilder = {
       ['Drain Punch', 'Magic Room'],
       ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
       ['Gunk Shot', 'Gravity'],
+      ['Psychic Noise', 'Uproar', 'Wonder Room'],
     ],
   }),
   'potw-720-unbound': ensurePkmnBuilder({
@@ -2052,6 +2055,7 @@ export const kalosBuilder = {
       ['Fire Punch', 'Magic Room'],
       ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
       ['Throat Chop', 'Gunk Shot', 'Gravity'],
+      ['Psychic Noise', 'Uproar', 'Wonder Room'],
     ],
   }),
   'potw-721': ensurePkmnBuilder({
@@ -2075,6 +2079,7 @@ export const kalosBuilder = {
       ['Solar Beam', 'Sunny Day'],
       ['Focus Blast', 'Defog'],
       ['Weather Ball', 'Rain Dance'],
+      ['Heat Wave', 'Sludge Wave', 'Haze'],
     ],
   }),
 }
