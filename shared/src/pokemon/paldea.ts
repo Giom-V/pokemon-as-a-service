@@ -1928,6 +1928,7 @@ export const paldeaBuilder = {
       ['Clear Smog', 'Rage Powder'],
       ['Thief', 'Thrash', 'Spore'],
       ['Earth Power', 'Sunny Day'],
+      ['Outrage', 'Synthesis'],
     ],
   }),
   'potw-987': ensurePkmnBuilder({
@@ -2058,6 +2059,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Belly Drum'],
       ['Fake Out', 'Whirlwind'],
       ['Ice Punch', 'Electric Terrain'],
+      ['Supercell Slam', 'Bulldoze', 'Charge'],
     ],
   }),
   'potw-993': ensurePkmnBuilder({
