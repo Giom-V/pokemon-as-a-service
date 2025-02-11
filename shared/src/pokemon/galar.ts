@@ -506,7 +506,7 @@ export const galarBuilder = {
     species: 'Stunfisk', type1: 'Ground', type2: 'Steel',
     tiers: ['Traditional', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
     weight: 20.5,
-    eggBase: 'potw-618-galarian', eggGroup: ['Field'], eggCycles: 20,
+    eggBase: 'potw-618-galarian', eggGroup: ['Water 1', 'Amorphous'], eggCycles: 20,
     pokedex: `Living in mud with a high iron content has given it a strong steel body.`,
     hp: 109, attack: 81, defense: 99, spAttack: 66, spDefense: 84, speed: 32,
     move: ['Mud Shot', 'Metal Claw'],

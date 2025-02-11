@@ -12245,7 +12245,7 @@ export const Movepool: Movepool = {
   'Wild Charge': {
     name: 'Wild Charge', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1.5, accuracy: 1, criticalHit: 1,
+    power: 1.1, accuracy: 1, criticalHit: 1,
     flavor: 'The user recklessly charges at the target while it\'s charged (get it?). The user also takes some damage.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4)
