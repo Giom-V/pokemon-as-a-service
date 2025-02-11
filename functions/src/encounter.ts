@@ -4758,6 +4758,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
       pokeball: {
         [CATCH_CHARM_RBY]: [
           P.Ekans,
+        ],
+        [CATCH_CHARM_SV]: [
+          Potw(P.Wooper, {form:'paldean'}),
         ]
       },
       greatball: {
@@ -4778,6 +4781,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         [CATCH_CHARM_DPPT]: [
           P.Toxicroak,
         ],
+        [CATCH_CHARM_SV]: [
+          P.Clodsire,
+        ]
       }
     },
     // Ice

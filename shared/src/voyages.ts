@@ -1727,7 +1727,7 @@ export const Voyages = {
         P.Ekans, P.Gastly, P.Houndour, P.Sableye, P.Gulpin, P.Shuppet,
         P.Croagunk, P.Charmander, P.Rattata, P.Clefairy, P.Jigglypuff,
         P.Diglett, P.Ditto, P.Eevee, P.Wynaut, P.Geodude, P.Cubone,
-        P.Onix, P.Larvitar, P.Vulpix,
+        P.Onix, P.Larvitar, P.Vulpix, Potw(P.Wooper,{form:'paldean'}),
       ],
       [Leg.SNOWDROP]: [
         P.Bellsprout, P.Delibird, P.Absol, P.Snover, P.Riolu, P.Sneasel,
