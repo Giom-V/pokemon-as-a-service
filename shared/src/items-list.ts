@@ -4054,7 +4054,7 @@ const ITEMS_INGREDIENTS = {
   svsherbsausage: PaldeaSandwich('Herbed-Sausage Sandwich', { description: 'A sandwich with pieces of seasoned meat, simple yet tasty.' }),
   svsegg: PaldeaSandwich('Egg Sandwich', { description: 'A sandwich with hard-boiled eggs, simple yet tasty.' }),
   svspickle: PaldeaSandwich('Pickle Sandwich', { description: 'A sandwich with pickles, simple yet tasty.' }),
-  svsnoodle: PaldeaSandwich('Noodle Sandwich', { description: 'A sandwich made with wet noodles. Why?' }),
+  svsnoodle: PaldeaSandwich('Noodle Sandwich', { description: 'A sandwich made with wet noodles. I have heard it is better than it sounds.' }),
   svsnouveau: PaldeaSandwich('Nouveau Veggie Sandwich', { description: 'A sandwich full of flavorful veggies.' }),
   svspotatosalad: PaldeaSandwich('Great Potato Salad Sandwich', { description: 'A sandwich made of potatos and other veggies.' }),
   svssmoky: PaldeaSandwich('Smoky Sandwich', { description: 'A sandwich with smoked filet which dances on the tongue.' }),
