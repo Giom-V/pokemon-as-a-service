@@ -2836,6 +2836,12 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   } else {
     throw new Error(`Item ${item} has no relationship to ${dbKey} (${target}, ${dbKey}), must match ${JSON.stringify(availability.pokemon)}, got ${typeof availability.pokemon[target]}`)
   }
+
+  if (transform.changeForm &&
+      ['alpha', 'illumina', 'titan', 'totem', 'noble'].includes(badge.personality?.form || '')) {
+    throw new Error('Cannot change the form of this special Pokémon')
+  }
+
   if (!transform?.badge) {
     throw new Error(`Item ${item} does nothing to ${dbKey}`)
   }
