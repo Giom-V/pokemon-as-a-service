@@ -1,0 +1,123 @@
+.card-container {
+  width: 300px; /* Adjust as needed */
+  height: 420px; /* Adjust, maintain aspect ratio similar to a trading card */
+  perspective: 1000px; /*  Perspective for 3D effect */
+  display: flex; /* Important for centering. */
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease; /* Smooth transition for rotation */
+  transform-style: preserve-3d; /*  Important for 3D children */
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* More pronounced shadow */
+  overflow: hidden; /* Hides any overflow from foil effect */
+  border: solid 8px #aaa;
+  border-radius: 15px;
+}
+
+.card-foil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Makes the foil layer not interfere with clicks */
+  z-index: 2; /* Ensure foil is above the content, below text*/
+  border-radius: 15px; /* Match Card */
+}
+
+.card-content {
+  position: relative; /* Needed for z-index to work */
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-name {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.card-image-container {
+  position: relative; /* Position the text relative to this container */
+  flex: 1; /* Allow the image container to take up the remaining space */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-image {
+  width: calc(100% - 12px); /* Ensure the image doesn't overflow */
+  height: calc(100% - 12px); /*  Ensure the image fits nicely */
+  display: block; /* Removes any extra spacing below the image */
+  border-radius: 10px; /* Optional: rounded image corners */
+  z-index: 1;
+}
+
+h2, p, img {
+  user-select: none;
+  pointer-events: none;
+}
+
+h2.card-name {
+  margin-bottom: -5px;
+  margin-top: 0px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  text-align: left;
+  padding-left: 18px;
+  /* background-color: rgba(205, 205, 205,1); */
+  /* color: var(--app-text-color); */
+  background-color: #ccc;
+  color: #333;
+  text-shadow: 0px 0px 2px black; /* Add text shadow for visibility. */
+  /* text-stroke: 2px black; */
+}
+
+h2.card-name.gold {
+  background-color: rgba(205, 205, 205, 0.25);
+  border: solid 1px rgba(0, 0, 0, 0.25);
+}
+
+.card-body-text {
+  position: absolute; /*  Position the text over the image */
+  bottom: 10px;  /*  Position at the bottom of image container */
+  left: 50%;   /* Center horizontally */
+  transform: translateX(-50%); /* Adjust for centering */
+  color: white;
+  font-size: 10pt;
+  padding: 5px 10px;
+  background-color: rgba(0, 0, 0, 0.1); /* Semi-transparent background */
+  border-radius: 0px;
+  z-index: 3; /* Above foil and image */
+  text-shadow: 0px 0px 2px black; /* Add text shadow for visibility. */
+  /* text-stroke: 2px black; */
+  width: 90%; /* Fill image container */
+  text-align: center;
+}
+
+p.card-body-text {
+  height: 72px;
+  text-align: left;
+  padding-left: 18px;
+  bottom: -13px;
+  /** TODO:
+1. Extend bottom sheet to bottom
+2. Add a rarity symbol
+  */
+}
+
+p.rarity {
+  position: absolute;
+  bottom: 8px;
+  left: 18px;
+  z-index: 6;
+}

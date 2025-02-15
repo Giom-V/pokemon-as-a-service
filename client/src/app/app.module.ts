@@ -112,6 +112,7 @@ import { TextIndicatorComponent } from './ui/text-indicator/text-indicator.compo
 import { PokegearCompanionComponent } from './ui/pokegear-companion/pokegear-companion.component';
 import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.component';
 import { PagePwtComponent } from './pages/page-pwt/page-pwt.component';
+import { TradingCardComponent } from './ui/trading-card/trading-card.component';
 
 @NgModule({
   declarations: [
@@ -199,6 +200,7 @@ import { PagePwtComponent } from './pages/page-pwt/page-pwt.component';
     PokegearCompanionComponent,
     PageAuctionsComponent,
     PagePwtComponent,
+    TradingCardComponent,
   ],
   imports: [
     BrowserModule,
