@@ -1,8 +1,13 @@
-<div class="card-container">
-  <div class="card">
+<div class="card-container small" (click)="launchPop()">
+  <div class="card {{color}}">
     <div class="card-foil"></div>
     <div class="card-content">
-      <h2 class="card-name {{color}}">{{ name }}</h2>
+      <h2 class="card-name {{color}}">
+        {{ name }}
+        <small class="card-subtitle">
+          {{subtitle}}
+        </small>
+      </h2>
       <div class="card-image-container">
         <img [src]="imageUrl" alt="Trading Card Image" class="card-image" />
         <p class="card-body-text">{{ bodyText }}</p>
@@ -11,3 +16,24 @@
     </div>
   </div>
 </div>
+
+<dialog #pop>
+  <div class="card-container">
+    <div class="card">
+      <div class="card-foil"></div>
+      <div class="card-content">
+        <h2 class="card-name {{color}}">
+          {{ name }}
+          <small class="card-subtitle">
+            {{subtitle}}
+          </small>
+        </h2>
+        <div class="card-image-container">
+          <img [src]="imageUrl" alt="Trading Card Image" class="card-image" />
+          <p class="card-body-text">{{ bodyText }}</p>
+          <p class="rarity">{{ rarity() }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

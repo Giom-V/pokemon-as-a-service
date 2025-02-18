@@ -1,4 +1,4 @@
-import { Component, Input, HostListener, ElementRef, Renderer2, AfterViewInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, HostListener, ElementRef, Renderer2, AfterViewInit, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 
 /**
  * I want an angular component that resembles a trading card with a holofoil that pops over the main page. The user can use the mouse to rotate the card in different orientations to see the holofoil effect. The trading card should be able to be in a gold pattern or silver pattern. The trading card should have inputs to display a name at the top, space for a large image, and a body text that appears over the image.
@@ -11,9 +11,11 @@ import { Component, Input, HostListener, ElementRef, Renderer2, AfterViewInit, O
 })
 export class TradingCardComponent implements AfterViewInit, OnChanges {
   @Input() name: string = '';
+  @Input() subtitle: string = '';
   @Input() imageUrl: string = '';
   @Input() bodyText: string = '';
   @Input() color: 'gold' | 'silver' = 'silver'; // Default to silver
+  @ViewChild('pop') pop: ElementRef;
 
   rotationX = 0;
   rotationY = 0;
@@ -37,12 +39,23 @@ export class TradingCardComponent implements AfterViewInit, OnChanges {
   }
 
   ngAfterViewInit() {
-    this.cardElement = this.el.nativeElement.querySelector('.card');
+    this.findCardElement()
+  }
+
+  findCardElement() {
+    this.cardElement = this.el.nativeElement.querySelector('dialog .card');
     this.updateCardStyle();  // Initial Style
     if (!this.cardElement) {
       console.error("Card element not found!");
       return;
     }
+  }
+
+  launchPop() {
+    this.pop?.nativeElement.showModal()
+    window.requestAnimationFrame(() => {
+      this.findCardElement()
+    })
   }
 
   updateCardStyle() {
@@ -94,6 +107,8 @@ export class TradingCardComponent implements AfterViewInit, OnChanges {
 
 
   updateCardTransform() {
+    if (!this.cardElement) return;
+
     // Clamp rotation values for stability.
     const clamp = 30
     const clampedRotationX = Math.max(-clamp, Math.min(clamp, this.rotationX)); // Limit vertical rotation
