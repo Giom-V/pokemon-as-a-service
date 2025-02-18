@@ -1590,19 +1590,20 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 }]
 
 const JANUARY = 0
+const FEBRUARY = 1
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === JANUARY &&
-    legendaryDate.getUTCDate() <= 24 // January 24th
+  return legendaryDate.getUTCMonth() === FEBRUARY &&
+    legendaryDate.getUTCDate() <= 21 // February 21st
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'diancie2',
   badge: 'potw-719-shiny',
   boss: Potw(P.Diancie, {shiny: true, var: 2}),
