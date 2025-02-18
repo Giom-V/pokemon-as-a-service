@@ -11,9 +11,10 @@ import * as P from '../gen/type-pokemon'
 /**
  * Simple badge IDs for the species that have a 4x shiny chance.
  * Stunfisk Galarian¹, Stunfisk Galarian², Stunfisk Galarian³, Stunfisk Galarian⁴  (Send: Stunfisk Galarian², Stunfisk Galarian³, Stunfisk Galarian⁴, Stunfisk Galarian¹) (3)
+ * Klawf¹, Klawf², Klawf³, Klawf⁴  (Send: Klawf³, Klawf¹, Klawf⁴, Klawf²) (1) 
  */
 export const babyProduced: BadgeId[] = [
-  P.Stunfisk
+  P.Klawf
 ]
 
 /**
@@ -21,10 +22,10 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Stunfisk, {var: 1, form:'galarian'}),
-  Potw(P.Stunfisk, {var: 2, form:'galarian'}),
-  Potw(P.Stunfisk, {var: 3, form:'galarian'}),
-  Potw(P.Stunfisk, {var: 4, form:'galarian'}),
+  Potw(P.Klawf, {var: 1}),
+  Potw(P.Klawf, {var: 2}),
+  Potw(P.Klawf, {var: 3}),
+  Potw(P.Klawf, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -555,4 +556,8 @@ export const history: BadgeId[] = [
   Potw(P.Shellos, {var: 3}),
   Potw(P.Shellos, {var: 4}),
   Potw(P.Dragalge, {var: 4}),
+  Potw(P.Stunfisk, {var: 1, form:'galarian'}),
+  Potw(P.Stunfisk, {var: 2, form:'galarian'}),
+  Potw(P.Stunfisk, {var: 3, form:'galarian'}),
+  Potw(P.Stunfisk, {var: 4, form:'galarian'}),
 ]
