@@ -36,6 +36,18 @@ interface BattleResult {
   prizeLabel?: string
 }
 
+interface AppTradingCard {
+  name: string
+  subtitle: string
+  body: string
+  color: 'gold' | 'silver'
+  image: string
+}
+
+const TradingCardRegistry: Record<string, AppTradingCard> = {
+
+}
+
 @Component({
   selector: 'app-page-pwt',
   templateUrl: './page-pwt.component.html',
@@ -74,6 +86,13 @@ export class PagePwtComponent implements OnInit, OnDestroy {
   battleStadiumId?: string
   dialogs?: PwtDialog
   pwt?: PwtTrainer
+  cards: AppTradingCard[] = [{
+    name: 'Misty',
+    subtitle: 'Kanto Gym Leader',
+    body: 'A spirited Water-type trainer',
+    color: 'silver',
+    image: 'https://archives.bulbagarden.net/media/upload/f/f6/Lets_Go_Pikachu_Eevee_Misty.png',
+  }]
 
   get battleInfo() {
     if (!this.pokemon) return ''
@@ -102,6 +121,20 @@ export class PagePwtComponent implements OnInit, OnDestroy {
         const forecast = await this.location.getForecast(userLoc)
         this.locationsForecast = forecast
         this.user = user
+
+        // this.cards = []
+        for (const key of Object.keys(TradingCardRegistry)) {
+          if (user.hiddenItemsFound.includes(key)) {
+            const v = TradingCardRegistry[key]
+            this.cards.push({
+              name: v.name,
+              subtitle: v.subtitle,
+              body: v.body,
+              image: v.image,
+              color: v.color,
+            })
+          }
+        }
       }
     })
   }

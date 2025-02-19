@@ -104,6 +104,19 @@
   </match-log>
 </collapsible-card>
 
+<collapsible-card>
+  <span title>My Card Collection</span>
+  <span>You can collect trainer cards from those you've defeated.</span>
+  <br>
+  <trading-card *ngFor="let card of cards"
+    [name]="card.name"
+    [imageUrl]="card.image"
+    [bodyText]="card.body"
+    [color]="card.color"
+    [subtitle]="card.subtitle">
+  </trading-card>
+</collapsible-card>
+
 <pokemon-dialog #pokemon show="false"></pokemon-dialog>
 <dialog-items #items></dialog-items>
 

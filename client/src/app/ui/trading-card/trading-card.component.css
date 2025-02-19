@@ -13,6 +13,11 @@
   width: calc(300px * 0.6);
   height: calc(420px * 0.6);
   display: inline-block;
+  transition: all 0.2s;
+}
+
+.small:hover {
+  transform: scale(60%) perspective(1000px) rotateX(0deg) rotateY(10deg);
 }
 
 .card {
@@ -157,4 +162,8 @@ dialog {
 dialog .card-container {
   margin-left: 50px;
   margin-top: 50px;
+}
+
+dialog:focus-visible {
+  outline: none;
 }

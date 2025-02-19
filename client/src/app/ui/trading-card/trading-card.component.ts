@@ -5,7 +5,7 @@ import { Component, Input, HostListener, ElementRef, Renderer2, AfterViewInit, O
  */
 
 @Component({
-  selector: 'app-trading-card',
+  selector: 'trading-card',
   templateUrl: './trading-card.component.html',
   styleUrl: './trading-card.component.css'
 })
