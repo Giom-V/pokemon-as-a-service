@@ -633,7 +633,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       }
       const res: F.BattlePwt.Prize = {}
       if (trainer.prizes.pokegearId) {
-        res.pokegearId = trainer.prizes.pokegearId
+        res.pokegearId = randomItem(trainer.prizes.pokegearId)
       } else if (trainer.prizes.shadowPokemon) {
         const newPkmn = randomItem(trainer.prizes.shadowPokemon)
         res.shadowPokemon = newPkmn

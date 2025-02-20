@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from '../../service/firebase.service';
 import { F } from '../../../../../shared/src/server-types'
@@ -16,12 +16,17 @@ interface Chat {
   msg: string
 }
 
+/** Map of HiddenItemFound to Contact */
+const PwtRegistry: Record<string, Contact> = {
+
+}
+
 @Component({
   selector: 'pokegear-companion',
   templateUrl: './pokegear-companion.component.html',
   styleUrl: './pokegear-companion.component.css'
 })
-export class PokegearCompanionComponent {
+export class PokegearCompanionComponent implements OnInit {
   isOpen = false
   isConversation = false
   contacts: Contact[] = [{
@@ -82,6 +87,7 @@ export class PokegearCompanionComponent {
   chats: Record<string, Chat[]> = {}
   selectedChat: string = ''
   prompt: string = ''
+  firebaseListener: any
   exec = {
     sendPrompt: false
   }
@@ -95,6 +101,23 @@ export class PokegearCompanionComponent {
   }
 
   constructor(private firebase: FirebaseService, private snackbar: MatSnackBar) {}
+
+  ngOnInit() {
+    this.firebaseListener = this.firebase.subscribeUser(async user => {
+      if (user) {
+        for (const key of Object.keys(PwtRegistry)) {
+          if (user.hiddenItemsFound.includes(key)) {
+            const v = PwtRegistry[key]
+            // FIXME: Improve the way this is done for dedupe efficiently
+            const contactKeys = this.contacts.map(x => x.key)
+            if (!contactKeys.includes(v.key)) {
+              this.contacts.push(v)
+            }
+          }
+        }
+      }
+    })
+  }
 
   openChat(contact: Contact) {
     this.selectedChat = contact.label

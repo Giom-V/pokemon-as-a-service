@@ -21,6 +21,20 @@ export const defaultPrizes: ItemId[] = [
   'heartscale', 'reliccopper', 'tinybambooshoot',
 ]
 
+/**
+ * FIXME
+ * 
+ * When you add a new trainer, you need to generate new PokeGear IDs
+ *
+ * When you do this, you need to update:
+ * - Update page-pwt.component.ts
+ * - Update pokegear-companion.component.ts
+ * - Update assistant.ts (for Chatbot Key)
+ * - Update pwt.ts
+ *
+ * In the future we should be consolidating these disparate data
+*/
+
 export interface PwtDialog {
   intro: string
   victory: string
@@ -39,7 +53,7 @@ interface PwtBattle {
     heldItem?: ItemId
   }[]
   prizes: {
-    pokegearId?: string
+    pokegearId?: string[]
     item?: ItemId[]
     shadowPokemon?: BadgeId[]
   }
@@ -133,6 +147,14 @@ export const PwtSelections: TPwtSelection = {
 
 type TPwtBattle = {
   [name in PwtTrainer]: PwtBattle
+}
+
+/** There's a 10% (1 in 10) chance of pulling a gold card. */
+const gold10P = (keySilver, keyGold) => {
+  return [
+    ...Array(9).fill(keySilver),
+    keyGold,
+  ]
 }
 
 export const PwtBattles: TPwtBattle = {

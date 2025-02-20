@@ -10,7 +10,7 @@ import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players.component';
 import { PwtTrainer, PwtDialog, PwtTrainerClass } from '../../../../../shared/src/pwt';
-import { ITEMS, ItemId } from '../../../../../shared/src/items-list';
+import { ITEMS } from '../../../../../shared/src/items-list';
 import { BadgeId } from '../../../../../shared/src/pokemon/types';
 
 const STATE_INIT = 0
@@ -44,6 +44,7 @@ interface AppTradingCard {
   image: string
 }
 
+/** Map of HiddenItemFound to TradingCard */
 const TradingCardRegistry: Record<string, AppTradingCard> = {
 
 }
@@ -239,5 +240,12 @@ export class PagePwtComponent implements OnInit, OnDestroy {
         this.exec.battle = false
       }
     })
+  }
+
+  cardPrize() {
+    if (!this.battleResult?.prize?.pokegearId) return null
+    const pid = this.battleResult?.prize?.pokegearId
+    const card = TradingCardRegistry[pid]
+    return card
   }
 }

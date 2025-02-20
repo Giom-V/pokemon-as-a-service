@@ -87,6 +87,13 @@
     </div>
     <div *ngIf="battleResult?.prize?.pokegearId">
       Here's my contact info. You can reach me through the PokéGear.
+      <trading-card
+        [name]="cardPrize().name"
+        [imageUrl]="cardPrize().image"
+        [bodyText]="cardPrize().body"
+        [color]="cardPrize().color"
+        [subtitle]="cardPrize().subtitle">
+      </trading-card>
     </div>
     <div *ngIf="battleResult?.prize?.shadowPokemon">
       <sprite-pokemon [badge]="battleResult?.prize?.shadowPokemon"></sprite-pokemon>
