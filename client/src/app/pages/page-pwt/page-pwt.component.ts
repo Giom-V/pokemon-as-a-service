@@ -41,12 +41,26 @@ interface AppTradingCard {
   subtitle: string
   body: string
   color: 'gold' | 'silver'
+  // 285x392px
   image: string
 }
 
 /** Map of HiddenItemFound to TradingCard */
 const TradingCardRegistry: Record<string, AppTradingCard> = {
-
+  PKGR_BROCK: {
+    name: 'Brock',
+    subtitle: 'Kanto Gym Leader',
+    body: 'This guy rocks from Pewter City.',
+    color: 'silver',
+    image: '/images/sprites/trading/brock.png',
+  },
+  PKGR_BROCK_GOLD: {
+    name: 'Brock',
+    subtitle: 'Kanto Gym Leader',
+    body: 'This rock star spends his evenings at the Pewter City Museum.',
+    color: 'gold',
+    image: '/images/sprites/trading/brock.png',
+  },
 }
 
 @Component({
@@ -87,13 +101,7 @@ export class PagePwtComponent implements OnInit, OnDestroy {
   battleStadiumId?: string
   dialogs?: PwtDialog
   pwt?: PwtTrainer
-  cards: AppTradingCard[] = [{
-    name: 'Misty',
-    subtitle: 'Kanto Gym Leader',
-    body: 'A spirited Water-type trainer',
-    color: 'silver',
-    image: 'https://archives.bulbagarden.net/media/upload/f/f6/Lets_Go_Pikachu_Eevee_Misty.png',
-  }]
+  cards: AppTradingCard[] = []
 
   get battleInfo() {
     if (!this.pokemon) return ''

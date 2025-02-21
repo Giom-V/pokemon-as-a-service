@@ -218,6 +218,7 @@ export const PwtBattles: TPwtBattle = {
     }],
     prizes: {
       // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_BROCK', 'PKGR_BROCK_GOLD'),
       item: ['hardstone', 'tm-Bide']
     }
   },

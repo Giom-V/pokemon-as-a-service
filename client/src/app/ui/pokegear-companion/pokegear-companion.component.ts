@@ -18,7 +18,20 @@ interface Chat {
 
 /** Map of HiddenItemFound to Contact */
 const PwtRegistry: Record<string, Contact> = {
-
+  PKGR_BROCK: {
+    key: 'brock',
+    label: 'Brock',
+    pic: '/images/sprites/quests/face-brock.png',
+    description: 'A gym leader from Kanto. Ask him about Pokémon.',
+    suggestedPrompts: ['Tell me about Geodude'],
+  },
+  PKGR_BROCK_GOLD: {
+    key: 'brock',
+    label: 'Brock',
+    pic: '/images/sprites/quests/face-brock.png',
+    description: 'A gym leader from Kanto. Ask him about Pokémon.',
+    suggestedPrompts: ['Tell me about Geodude'],
+  },
 }
 
 @Component({
