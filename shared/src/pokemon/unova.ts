@@ -23,6 +23,7 @@ export const unovaBuilder = {
       ['V-create', 'Stored Power', 'Wild Charge', 'Work Up'],
       ['Blaze Kick', 'Grass Knot', 'Focus Energy'],
       ['Zen Headbutt', 'Signal Beam', 'Embargo'],
+      ['Dazzling Gleam', 'Helping Hand'],
     ],
   }),
   'potw-495': ensurePkmnBuilder({
@@ -3989,6 +3990,7 @@ export const unovaBuilder = {
       ['Scald', 'Aura Sphere', 'Air Slash', 'Calm Mind'],
       ['Air Slash', 'Coaching'],
       ['Vacuum Wave', 'Icy Wind', 'Reflect'],
+      ['Muddy Water', 'Swift', 'Pain Split'],
     ]
   }),
   'potw-647-ordinary': ensurePkmnBuilder({
@@ -4011,6 +4013,7 @@ export const unovaBuilder = {
       ['Scald', 'Aura Sphere', 'Air Slash', 'Calm Mind'],
       ['Air Slash', 'Coaching'],
       ['Vacuum Wave', 'Icy Wind', 'Reflect'],
+      ['Muddy Water', 'Swift', 'Pain Split'],
     ]
   }),
   'potw-647-resolute': ensurePkmnBuilder({
@@ -4033,6 +4036,7 @@ export const unovaBuilder = {
       ['Scald', 'Air Slash', 'Calm Mind'],
       ['Air Slash', 'Coaching'],
       ['Vacuum Wave', 'Icy Wind', 'Reflect'],
+      ['Muddy Water', 'Swift', 'Pain Split'],
     ]
   }),
   'potw-648': ensurePkmnBuilder({
@@ -4060,6 +4064,7 @@ export const unovaBuilder = {
       ['Echoed Voice', 'Sing'],
       ['Grass Knot', 'Teeter Dance'],
       ['Zen Headbutt', 'Signal Beam', 'Heal Bell'],
+      ['Dazzling Gleam', 'Magic Room'],
     ],
   }),
   'potw-648-aria': ensurePkmnBuilder({
@@ -4085,6 +4090,7 @@ export const unovaBuilder = {
       ['Echoed Voice', 'Dazzling Gleam', 'Sing'],
       ['Grass Knot', 'Teeter Dance'],
       ['Zen Headbutt', 'Signal Beam', 'Heal Bell'],
+      ['Dazzling Gleam', 'Magic Room'],
     ],
   }),
   'potw-648-pirouette': ensurePkmnBuilder({
@@ -4110,6 +4116,7 @@ export const unovaBuilder = {
       ['Power-Up Punch', 'Stone Edge', 'Sing'],
       ['Grass Knot', 'Teeter Dance'],
       ['Zen Headbutt', 'Heal Bell'],
+      ['Dazzling Gleam', 'Magic Room'],
     ],
   }),
   'potw-649': ensurePkmnBuilder({
@@ -4133,6 +4140,7 @@ export const unovaBuilder = {
       ['Magnet Bomb', 'Hidden Power_Ground', 'Double Team'],
       ['Tri Attack', 'Fell Stinger', 'Metal Sound'],
       ['Gunk Shot', 'Iron Head', 'Lock-On'],
+      ['Explosion', 'Recycle'],
     ]
   }),
 }

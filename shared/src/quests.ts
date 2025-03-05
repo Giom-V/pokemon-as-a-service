@@ -1602,14 +1602,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'diancie2',
-  badge: 'potw-719-shiny',
-  boss: Potw(P.Diancie, {shiny: true, var: 2}),
-  title: 'Mightiest Diancie',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'volcanion2',
+  badge: 'potw-721-shiny',
+  boss: Potw(P.Volcanion, {shiny: true, var: 2}),
+  title: 'Mightiest Volcanion',
   count: 1_000_000,
-  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against shiny Diancie.']
+  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against shiny Volcanion.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
