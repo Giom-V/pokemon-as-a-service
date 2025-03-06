@@ -2,10 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from '../../service/firebase.service';
 import { F } from '../../../../../shared/src/server-types'
+import { TradingCardRegistry } from '../../../../../shared/src/pwt';
 
 interface Contact {
   key: string
-  label: string
+  name: string
   pic: string
   description: string
   suggestedPrompts: string[]
@@ -14,24 +15,6 @@ interface Contact {
 interface Chat {
   who: 'me' | 'chat'
   msg: string
-}
-
-/** Map of HiddenItemFound to Contact */
-const PwtRegistry: Record<string, Contact> = {
-  PKGR_BROCK: {
-    key: 'brock',
-    label: 'Brock',
-    pic: '/images/sprites/quests/face-brock.png',
-    description: 'A gym leader from Kanto. Ask him about Pokémon.',
-    suggestedPrompts: ['Tell me about Geodude'],
-  },
-  PKGR_BROCK_GOLD: {
-    key: 'brock',
-    label: 'Brock',
-    pic: '/images/sprites/quests/face-brock.png',
-    description: 'A gym leader from Kanto. Ask him about Pokémon.',
-    suggestedPrompts: ['Tell me about Geodude'],
-  },
 }
 
 @Component({
@@ -44,55 +27,55 @@ export class PokegearCompanionComponent implements OnInit {
   isConversation = false
   contacts: Contact[] = [{
     key: 'oak2',
-    label: 'Professor Oak',
+    name: 'Professor Oak',
     pic: '/images/sprites/quests/face-oak.png',
     description: 'An expert from Kanto. Ask him about Pokémon.',
     suggestedPrompts: ['Tell me about Bulbasaur'],
   }, {
     key: 'elm',
-    label: 'Professor Elm',
+    name: 'Professor Elm',
     pic: '/images/sprites/quests/face-elm.png',
     description: 'An expert from Johto. Ask him about breeding.',
     suggestedPrompts: [],
   }, {
     key: 'birch',
-    label: 'Professor Birch',
+    name: 'Professor Birch',
     pic: '/images/sprites/quests/face-birch.png',
     description: 'An expert from Hoenn. Ask him about finding wild Pokémon.',
     suggestedPrompts: [],
   }, {
     key: 'rowan',
-    label: 'Professor Rowan',
+    name: 'Professor Rowan',
     pic: '/images/sprites/quests/face-rowan.png',
     description: 'An expert from Sinnoh. Ask him about evolutions and form changes.',
     suggestedPrompts: [],
   }, {
     key: 'juniper',
-    label: 'Professor Juniper',
+    name: 'Professor Juniper',
     pic: '/images/sprites/quests/face-juniper.png',
     description: 'An expert from Unova. Ask her about items in and out of battle.',
     suggestedPrompts: [],
   }, {
     key: 'sycamore',
-    label: 'Professor Sycamore',
+    name: 'Professor Sycamore',
     pic: '/images/sprites/quests/face-sycamore.png',
     description: 'An expert from Kalos. Ask him about mega evolution.',
     suggestedPrompts: [],
   }, {
     key: 'kukui',
-    label: 'Professor Kukui',
+    name: 'Professor Kukui',
     pic: '/images/sprites/quests/face-kukui.png',
     description: 'An expert from Alola. Ask him about Pokémon moves.',
     suggestedPrompts: [],
   }, {
     key: 'magnolia2',
-    label: 'Professor Magnolia',
+    name: 'Professor Magnolia',
     pic: '/images/sprites/quests/face-magnolia.png',
     description: 'An expert from Galar. Ask her about quests.',
     suggestedPrompts: [],
   }, {
     key: 'sada',
-    label: 'Professor Sada',
+    name: 'Professor Sada',
     pic: '/images/sprites/quests/face-sada.png',
     description: 'An expert from Paldea. Ask her about terastallization or Paradox Pokémon.',
     suggestedPrompts: [],
@@ -110,7 +93,7 @@ export class PokegearCompanionComponent implements OnInit {
   }
 
   get description() {
-    return this.contacts.find(c => c.label === this.selectedChat)?.description ?? ''
+    return this.contacts.find(c => c.name === this.selectedChat)?.description ?? ''
   }
 
   constructor(private firebase: FirebaseService, private snackbar: MatSnackBar) {}
@@ -118,9 +101,9 @@ export class PokegearCompanionComponent implements OnInit {
   ngOnInit() {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user) {
-        for (const key of Object.keys(PwtRegistry)) {
+        for (const key of Object.keys(TradingCardRegistry)) {
           if (user.hiddenItemsFound.includes(key)) {
-            const v = PwtRegistry[key]
+            const v = TradingCardRegistry[key]
             // FIXME: Improve the way this is done for dedupe efficiently
             const contactKeys = this.contacts.map(x => x.key)
             if (!contactKeys.includes(v.key)) {
@@ -133,7 +116,7 @@ export class PokegearCompanionComponent implements OnInit {
   }
 
   openChat(contact: Contact) {
-    this.selectedChat = contact.label
+    this.selectedChat = contact.name
     this.isConversation = true
   }
 
@@ -150,7 +133,7 @@ export class PokegearCompanionComponent implements OnInit {
     this.prompt = ''
 
     window.requestAnimationFrame(async () => {
-      const contact = this.contacts.find(c => c.label === this.selectedChat)?.key
+      const contact = this.contacts.find(c => c.name === this.selectedChat)?.key
       try {
         const res = await this.firebase.exec<F.Chatbot.Req, F.Chatbot.Res>('chatbot2', {
           contact, message,
@@ -190,7 +173,7 @@ export class PokegearCompanionComponent implements OnInit {
     if (who === 'me') {
       return '/images//sprites/quests/face-red.png'
     } else {
-      return this.contacts.find(c => c.label === this.selectedChat)?.pic ?? ''
+      return this.contacts.find(c => c.name === this.selectedChat)?.pic ?? ''
     }
   }
 }

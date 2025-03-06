@@ -29,7 +29,7 @@ export class TradingCardComponent implements AfterViewInit, OnChanges {
   }
 
   constructor(private el: ElementRef, private renderer: Renderer2) {
-    this.cardElement = this.el.nativeElement;
+    // this.cardElement = this.el.nativeElement;
   }
     
   ngOnChanges(changes: SimpleChanges): void {

@@ -605,3 +605,59 @@ export const PwtBattles: TPwtBattle = {
     }
   },
 }
+
+/** A fusion of TradingCard specs, PokeGear specs, and Chatbot prompt. */
+interface TradingCardRegistrant {
+  name: string
+  /** Trading card subtitle */
+  subtitle: string
+  /** Trading card body */
+  body: string
+  /** Trading card color */
+  color: 'gold' | 'silver'
+  /** Trading card image (285x392) */
+  image: string
+  /** PokeGear contact picture (24x24) */
+  pic: string
+  /** Chatbot Key */
+  key: string
+  /** PokeGear description */
+  description: string
+  /** PokeGear suggested prompts */
+  suggestedPrompts: string[]
+  /** Chatbot system prompt */
+  systemPrompt: string
+}
+
+function buildSystemPrompt(name: string, content: string) {
+  return `Pretend that you are ${name}, ${content}
+    
+    You know Pokemon generally. Use this data to answer questions as ${name}.`
+}
+
+function buildGoldCard(origKey, body: string): TradingCardRegistrant {
+  return {
+    ...TradingCardRegistry[origKey],
+    color: 'gold',
+    body,
+  }
+}
+
+export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
+  PKGR_BROCK: {
+    key: 'brock',
+    name: 'Brock',
+    subtitle: 'Kanto Gym Leader',
+    body: 'This guy rocks in Pewter City.',
+    color: 'silver',
+    image: '/images/sprites/trading/brock.png',
+    pic: '/images/sprites/quests/face-brock.png',
+    description: 'A gym leader from Kanto. Ask him about Pokémon.',
+    suggestedPrompts: ['Tell me about Geodude'],
+    systemPrompt: buildSystemPrompt('Brock', `a Rock-type gym leader. You live in Pewter City in the Kanto region.
+      You are a friendly but stoic guy. You are 20ish years old. You are in reasonable shape.`)
+  }
+}
+
+TradingCardRegistry['PKGR_BROCK_GOLD'] = buildGoldCard('PKGR_BROCK',
+  'This rock star spends his evenings at the Pewter City Museum.')

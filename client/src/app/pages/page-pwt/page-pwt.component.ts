@@ -12,6 +12,7 @@ import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players
 import { PwtTrainer, PwtDialog, PwtTrainerClass } from '../../../../../shared/src/pwt';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { BadgeId } from '../../../../../shared/src/pokemon/types';
+import { TradingCardRegistry } from '../../../../../shared/src/pwt';
 
 const STATE_INIT = 0
 const STATE_PREMATCH = 1
@@ -43,24 +44,6 @@ interface AppTradingCard {
   color: 'gold' | 'silver'
   // 285x392px
   image: string
-}
-
-/** Map of HiddenItemFound to TradingCard */
-const TradingCardRegistry: Record<string, AppTradingCard> = {
-  PKGR_BROCK: {
-    name: 'Brock',
-    subtitle: 'Kanto Gym Leader',
-    body: 'This guy rocks from Pewter City.',
-    color: 'silver',
-    image: '/images/sprites/trading/brock.png',
-  },
-  PKGR_BROCK_GOLD: {
-    name: 'Brock',
-    subtitle: 'Kanto Gym Leader',
-    body: 'This rock star spends his evenings at the Pewter City Museum.',
-    color: 'gold',
-    image: '/images/sprites/trading/brock.png',
-  },
 }
 
 @Component({
@@ -131,19 +114,15 @@ export class PagePwtComponent implements OnInit, OnDestroy {
         this.locationsForecast = forecast
         this.user = user
 
-        // this.cards = []
+        this.cards = []
         for (const key of Object.keys(TradingCardRegistry)) {
           if (user.hiddenItemsFound.includes(key)) {
             const v = TradingCardRegistry[key]
-            this.cards.push({
-              name: v.name,
-              subtitle: v.subtitle,
-              body: v.body,
-              image: v.image,
-              color: v.color,
-            })
+            this.cards.push(v)
           }
         }
+        this.cards.push(TradingCardRegistry['PKGR_BROCK'])
+        this.cards.push(TradingCardRegistry['PKGR_BROCK_GOLD'])
       }
     })
   }

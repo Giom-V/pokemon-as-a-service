@@ -11,6 +11,7 @@ import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../shared/src/gen/encounter-map';
 import { ItemAvailability } from '../../shared/src/items-availablity';
 import { Inventory, terastallize } from '../../shared/src/battle/inventory';
 import { LEGENDARY_ITEM_QUESTS } from '../../shared/src/quests';
+import { TradingCardRegistry } from '../../shared/src/pwt';
 
 const personalities = {
   oak2: `Pretend that you are Professor Oak, an expert on Pokemon. You live in Pallet Town in the Kanto region.
@@ -101,12 +102,13 @@ const personalities = {
 
     ${JSON.stringify(datastore)}
     `,
-  brock: `Pretend that you are Brock, a Rock-type gym leader. You live in Pewter City in the Kanto region.
-    You are a friendly but stoic guy. You are 20ish years old. You are in reasonable shape.
+}
 
-    You know Pokemon generally. Use this data to answer questions as Brock. If you don't know the answer, say that. Here is the data you know:
-
-    ${JSON.stringify(datastore)}`,
+// Insert additional prompts
+for (const registrant of Object.values(TradingCardRegistry)) {
+  personalities[registrant.key] = `${registrant.systemPrompt}
+  
+  ${JSON.stringify(datastore)}`
 }
 
 export const chatbot = functions.https.onCall(async (data: F.Chatbot.Req, context): Promise<F.Chatbot.Res> => {
