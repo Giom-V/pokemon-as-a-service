@@ -4087,7 +4087,7 @@ export const unovaBuilder = {
       'Laser Focus', 'Double Team', 
     ],
     novelMoves: [[],
-      ['Echoed Voice', 'Dazzling Gleam', 'Sing'],
+      ['Echoed Voice', 'Thunderbolt', 'Sing'],
       ['Grass Knot', 'Teeter Dance'],
       ['Zen Headbutt', 'Signal Beam', 'Heal Bell'],
       ['Dazzling Gleam', 'Magic Room'],

@@ -88,7 +88,7 @@ export const kalosBuilder = {
   }),
   'potw-653': ensurePkmnBuilder({
     species: 'Fennekin', type1: 'Fire', 
-    tiers: ['Tiny Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 9.4,
+    tiers: ['Tiny Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', weight: 9.4,
     eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 16, levelTo: 'potw-654',
     pokedex: `Eating a twig fills it with energy,  and its roomy ears give vent to air  hotter than 390 degrees Fahrenheit.`,
@@ -113,7 +113,7 @@ export const kalosBuilder = {
   }),
   'potw-654': ensurePkmnBuilder({
     species: 'Braixen', type1: 'Fire', 
-    tiers: ['Treasure Cup'], shiny: 'WILD', release: 'ultraball', weight: 14.5,
+    tiers: ['Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 14.5,
     eggBase: 'potw-653', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 36, levelTo: 'potw-655',
     pokedex: `It has a twig stuck in its tail. With  friction from its tail fur, it sets the  twig on fire and launches into battle.`,

@@ -6,7 +6,7 @@ import {hisuiBuilder} from './hisui'
 export const paldeaBuilder = {
   'potw-128-combat_breed': ensurePkmnBuilder({
     species: 'Tauros', type1: 'Fighting',
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 115, eggBase: 'potw-128-combat_breed', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `This Pokémon has a muscular body and excels at close-quarters combat. It uses its short horns to strike the opponent’s weak spots.`,
     hp: 75, attack: 110, defense: 105, spAttack: 30, spDefense: 70, speed: 100,
@@ -21,7 +21,7 @@ export const paldeaBuilder = {
   }),
   'potw-128-blaze_breed': ensurePkmnBuilder({
     species: 'Tauros', type1: 'Fighting', type2: 'Fire',
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 85, eggBase: 'potw-128-blaze_breed', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `When heated by fire energy, its horns can get hotter than 1,800 degrees Fahrenheit. Those gored by them will suffer both wounds and burns.`,
     hp: 75, attack: 110, defense: 105, spAttack: 30, spDefense: 70, speed: 100,
@@ -36,7 +36,7 @@ export const paldeaBuilder = {
   }),
   'potw-128-aqua_breed': ensurePkmnBuilder({
     species: 'Tauros', type1: 'Fighting', type2: 'Water',
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 110, eggBase: 'potw-128-aqua_breed', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `This Pokémon blasts water from holes on the tips of its horns—the high-pressure jets pierce right through Tauros’s enemies.`,
     hp: 75, attack: 110, defense: 105, spAttack: 30, spDefense: 70, speed: 100,
@@ -51,7 +51,7 @@ export const paldeaBuilder = {
   }),
   'potw-194-paldean': ensurePkmnBuilder({
     species: 'Wooper', type1: 'Poison', type2: 'Ground', 
-    tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 11,
     eggBase: 'potw-194-paldean', eggGroup: ['Water 1', 'Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-980',
@@ -2195,7 +2195,7 @@ export const paldeaBuilder = {
   }),
   'potw-999': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
-    shiny: 'SYNCABLE', weight: 3.8, syncableForms: ['chest', 'roaming'], needForm: 'chest',
+    shiny: 'WILD', weight: 3.8, syncableForms: ['chest', 'roaming'], needForm: 'chest',
     tiers: [],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.`,
@@ -2214,7 +2214,7 @@ export const paldeaBuilder = {
   }),
   'potw-999-chest': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
-    shiny: 'SYNCABLE', weight: 3.8,
+    shiny: 'WILD', weight: 3.8,
     tiers: ['Terastallize Cup', 'Treasure Cup'],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.`,
@@ -2230,7 +2230,7 @@ export const paldeaBuilder = {
   }),
   'potw-999-roaming': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
-    shiny: 'SYNCABLE', weight: 3.8,
+    shiny: 'WILD', weight: 3.8,
     tiers: ['Terastallize Cup', 'Treasure Cup'],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born from passion that seeped into a coin. It wanders, apparently seeking to return to the treasure chest it once inhabited.`,
@@ -2246,7 +2246,7 @@ export const paldeaBuilder = {
   }),
   'potw-1000': ensurePkmnBuilder({
     species: 'Gholdengo', type1: 'Steel', type2: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 30, eggCycles: -1, release: 'ultraball',
     pokedex: `Its body seems to be made up of 1,000 coins. This Pokémon gets along well with others and is quick to make friends with anybody.`,
     hp: 87, attack: 60, defense: 95, spAttack: 133, spDefense: 91, speed: 84,
@@ -2353,7 +2353,7 @@ export const paldeaBuilder = {
   }),
   'potw-1005': ensurePkmnBuilder({
     species: 'Roaring Moon', type1: 'Dragon', type2: 'Dark', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 380, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It is possible that this is the creature listed as Roaring Moon in an expedition journal that still holds many mysteries.`,
@@ -2375,7 +2375,7 @@ export const paldeaBuilder = {
   }),
   'potw-1006': ensurePkmnBuilder({
     species: 'Iron Valiant', type1: 'Fairy', type2: 'Fighting', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'SYNCABLE',
+    tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
     weight: 35, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `It has some similarities to a mad scientist's invention covered in a paranormal magazine.`,

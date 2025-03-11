@@ -1723,6 +1723,17 @@ export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
     sprite: 'potw-dex-hisui',
   }],
 }, {
+  badge: 'potw-dex-paldea',
+  title: `Sada's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.paldea
+  },
+  hints: [{
+    description: 'Professor Sada wants you to find all the Pokémon in Paldea',
+    count: regions[11].total,
+    sprite: 'potw-dex-paldea',
+  }],
+}, {
   badge: 'potw-shiny-kanto',
   title: `Oak's Special Evaluation`,
   condition: L.registerShinyRegion(regions[1]),
@@ -1784,6 +1795,33 @@ export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
     description: 'Professor Kukui wants you to find all the rare Pokémon in Alola',
     count: regions[7].total,
     sprite: 'potw-shiny-alola',
+  }],
+}, {
+  badge: 'potw-shiny-galar',
+  title: `Magnolia's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[9]),
+  hints: [{
+    description: 'Professor Magnolia wants you to find all the rare Pokémon in Galar',
+    count: regions[9].total,
+    sprite: 'potw-shiny-galar',
+  }],
+}, {
+  badge: 'potw-shiny-hisui',
+  title: `Laverton's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[10]),
+  hints: [{
+    description: 'Professor Kukui wants you to find all the rare Pokémon in Hisui',
+    count: regions[10].total,
+    sprite: 'potw-shiny-hisui',
+  }],
+}, {
+  badge: 'potw-shiny-paldea',
+  title: `Sada's Special Evaluation`,
+  condition: L.registerShinyRegion(regions[11]),
+  hints: [{
+    description: 'Professor Sada wants you to find all the rare Pokémon in Paldea',
+    count: regions[11].total,
+    sprite: 'potw-shiny-paldea',
   }],
 }]
 
