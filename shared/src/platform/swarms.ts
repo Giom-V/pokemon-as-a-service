@@ -6,38 +6,45 @@ import * as P from '../gen/type-pokemon'
 
 /**
  * ```@markdown
-potw-957 Tinkatink (2)
-potw-019 Rattata (2)
-potw-023 Ekans (2)
-potw-345 Lileep (1)
-potw-129-black_mask Magikarp (1)
-potw-999-chest Gimmighoul (1)
-potw-133 Eevee (1)
-potw-610 Axew (1)
+potw-025 Pikachu (2)
+potw-618 Stunfisk (1)
+potw-850 Sizzlipede (1)
+potw-877-hangry Morpeko (1)
+potw-025-libre Pikachu (1) [x]
+potw-906 Sprigatito (1)
+potw-909 Fuecoco (1)
+potw-088-alolan Grimer (1)
 ---
-potw-036 Clefable (1)
-potw-746 Wishiwashi (1)
-potw-370 Luvdisc (1)
-potw-876 Indeedee (1)
-potw-035 Clefairy (1)
-potw-363 Spheal (1)
-potw-622 Golett (1)
-potw-025 Pikachu (1)
-potw-118 Goldeen (1)
-potw-273 Seedot (1)
+potw-387 Turtwig (1)
+potw-824 Blipbug (1)
+potw-133 Eevee (1)
+potw-194-paldean Wooper (1)
+potw-551 Sandile (1)
+potw-501 Oshawott (1)
+potw-498 Tepig (1)
+potw-393 Piplup (1)
+potw-132 Ditto (1)
+potw-032 Nidoran♂ (1)
+potw-007 Squirtle (1)
+potw-175 Togepi (1)
+potw-025-belle Pikachu (1)
+potw-058 Growlithe (1)
+potw-940 Wattrel (1)
+potw-155 Cyndaquil (1)
 potw-001 Bulbasaur (1)
-22 votes in total
+potw-231 Phanpy (1)
+27 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Axew,
-  'Asia': P.Tinkatink,
-  'Australia / New Zealand': P.Ekans,
-  'Mediterranean': P.Wishiwashi,
-  'North America': P.Eevee,
-  "North Europe": Potw(P.Gimmighoul,{form:'roaming'}),
-  "Pacific Islands": Potw(P.Magikarp,{form:'black_mask'}),
-  "South America": P.Rattata,
+  'Africa / Middle East': P.Sandile,
+  'Asia': P.Pikachu,
+  'Australia / New Zealand': P.Fuecoco,
+  'Mediterranean': P.Sizzlipede,
+  'North America': P.Morpeko,
+  "North Europe": P.Sprigatito,
+  "Pacific Islands": Potw(P.Grimer, {form:'alolan'}),
+  "South America": P.Blipbug,
 }
 
 /**
@@ -53,14 +60,14 @@ export const Swarms: Record<RegionType, BadgeId> = {
  * minutes before and after half-past a particular hour.
  */
 export const MassiveOutbreaks: Record<WeatherType, BadgeId> = {
-  Cloudy: P.Golett,
-  'Diamond Dust': P.Seedot,
-  Snow: P.Seedot,
-  Fog: P.Seedot,
-  'Heat Wave': P.Bulbasaur,
-  Rain: P.Luvdisc,
-  Sandstorm: P.Lileep,
-  Thunderstorm: P.Cleffa,
-  Windy: P.Spearow,
+  Cloudy: P.Piplup,
+  'Diamond Dust': P.NidoranM,
+  Snow: P.NidoranM,
+  Fog: P.Togepi,
+  'Heat Wave': P.Growlithe,
+  Rain: P.Oshawott,
+  Sandstorm: P.Phanpy,
+  Thunderstorm: P.Wattrel,
+  Windy: P.Eevee,
   Sunny: P.Ditto // No-op
 }
