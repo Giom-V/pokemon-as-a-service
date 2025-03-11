@@ -47,6 +47,7 @@ export const SCARLETBOOK = 'PROFESSORSADARESEARCH'
 export const VIOLETBOOK = 'PROFESSORTURORESEARCH'
 export const GLIMMERINGCHARM = 'ENTERAREAZERO'
 export const AUCTIONS = 'PROJECTEBAY'
+export const PWT = 'TRAINERCARDS'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -294,6 +295,15 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['With the wind at your back, you will demonstrate your worldly experience.'],
   quest: L.VoyageCharm,
   item: 'voyagecharm',
+  recyclable: true,
+}, {
+  docId: PWT,
+  badge: 'pwt',
+  title: 'Proving your mettle in battle',
+  gate: CATCH_CHARM_BW,
+  hint: ['Your battles are being watched by someone, a talent scout? What might they recruit you for?'],
+  quest: L.PwtBattlePass,
+  item: 'pwtbattlepass',
   recyclable: true,
 }, {
   docId: MEGABRACELET,
@@ -1591,19 +1601,20 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 const JANUARY = 0
 const FEBRUARY = 1
+const MARCH = 2
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === FEBRUARY &&
-    legendaryDate.getUTCDate() <= 21 // February 21st
+  return legendaryDate.getUTCMonth() === MARCH &&
+    legendaryDate.getUTCDate() <= 14 // March 14th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'volcanion2',
   badge: 'potw-721-shiny',
   boss: Potw(P.Volcanion, {shiny: true, var: 2}),

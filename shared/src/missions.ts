@@ -71,6 +71,8 @@ export const questOrder = [
   L.GENESECT,
   L.THERIAN,
   Q.COLRESSMCHN,
+  Q.PWT,
+  Q.MEGABRACELET,
   L.VOYAGEPASS,
   L.VOYAGECHARM,
   L.VIVILLON,

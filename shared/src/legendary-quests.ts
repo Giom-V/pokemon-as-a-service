@@ -1180,6 +1180,34 @@ export const AuctionsPass: LegendaryQuest = {
   }]
 }
 
+export const PwtBattlePass: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
+    msg: 'Have you met with Professor Juniper of Unova?'
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Krookodile, P.Excadrill, P.Seismitoad, P.Sandslash, P.Steelix,
+    ]),
+    msg: 'Have you met Clay? He is a gym leader with some formidable Pokémon.'
+  }, {
+    completed: requireItem(['groundgem'], 9),
+    msg: 'Clay is a Ground-type gym leader. Outside of battle he works for a mining corporation, digging up glistening gems.'
+  }, {
+    completed: requireItem(['tm-Sludge Wave', 'tm-Chip Away', 'tm-Steamroller', 'tm-Electroweb',
+      'tm-Bulldoze', 'tm-Sky Drop', 'tm-Frost Breath', 'tm-Dual Chop',
+    ]),
+    msg: 'Have you taken on the gym leaders of the Unova region?'
+  }, {
+    completed: simpleRequirePotwArr([
+      P.Reshiram, P.Zekrom,
+    ]),
+    msg: 'Are you familiar with the legend of the dragons from Unova?',
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] > 151,
+    msg: "Before you can be invited to the World Tournament you'll need to prove yourself amongst other trainers.",
+  }]
+}
+
 export const RuinousTreasures: Task[] = [{
   completed: simpleRequirePotw(P.Gholdengo),
   msg: 'Are you familiar with the Pokémon of pure treasure?'

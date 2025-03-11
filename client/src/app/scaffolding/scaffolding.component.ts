@@ -220,7 +220,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.craft = user.items['craftingkit'] > 0
         this.gate.voyages = user.items['voyagepass'] > 0
         this.gate.auctions = this.engagement.isNextUi || user.items['auctionspass'] > 0
-        this.gate.pwt = this.engagement.isNextUi
+        this.gate.pwt = this.engagement.isNextUi || user.items['battlepass'] > 0
 
         this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
           .filter(([, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)
