@@ -22,17 +22,7 @@ export const defaultPrizes: ItemId[] = [
 ]
 
 /**
- * FIXME
- * 
  * When you add a new trainer, you need to generate new PokeGear IDs
- *
- * When you do this, you need to update:
- * - Update page-pwt.component.ts
- * - Update pokegear-companion.component.ts
- * - Update assistant.ts (for Chatbot Key)
- * - Update pwt.ts
- *
- * In the future we should be consolidating these disparate data
 */
 
 export interface PwtDialog {
@@ -217,7 +207,6 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'charcoal',
     }],
     prizes: {
-      // TODO PokeGear ID
       pokegearId: gold10P('PKGR_BROCK', 'PKGR_BROCK_GOLD'),
       item: ['hardstone', 'tm-Bide']
     }
@@ -284,7 +273,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Togekiss),
     }],
     prizes: {
-      // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_MISTY', 'PKGR_MISTY_GOLD'),
       item: ['mysticwater', 'tm-Bubble Beam']
     }
   },
@@ -324,7 +313,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'widelens',
     }],
     prizes: {
-      // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_SURGE', 'PKGR_SURGE_GOLD'),
       item: ['magnet', 'tm-Thunderbolt'],
     }
   },
@@ -378,7 +367,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Comfey), // From Masters EX
     }],
     prizes: {
-      // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_ERIKA', 'PKGR_ERIKA_GOLD'),
       item: ['miracleseed', 'tm-Mega Drain']
     }
   },
@@ -431,7 +420,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'eviolite',
     }],
     prizes: {
-      // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_SABRINA', 'PKGR_SABRINA_GOLD'),
       item: ['twistedspoon', 'tm-Psywave']
     }
   },
@@ -479,7 +468,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'poisongem',
     }],
     prizes: {
-      // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_KOGA', 'PKGR_KOGA_GOLD'),
       item: ['poisonbarb', 'tm-Sludge']
     }
   },
@@ -528,7 +517,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'choiceband',
     }],
     prizes: {
-      // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_BLAINE', 'PKGR_BLAINE_GOLD'),
       item: ['charcoal', 'tm-Fire Blast']
     }
   },
@@ -600,7 +589,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'fightinggem',
     }],
     prizes: {
-      // TODO PokeGear ID
+      pokegearId: gold10P('PKGR_GIOVANNI', 'PKGR_GIOVANNI_GOLD'),
       item: ['softsand', 'tm-Earthquake']
     }
   },
@@ -653,11 +642,118 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     image: '/images/sprites/trading/brock.png',
     pic: '/images/sprites/quests/face-brock.png',
     description: 'A gym leader from Kanto. Ask him about Pokémon.',
-    suggestedPrompts: ['Tell me about Geodude'],
+    suggestedPrompts: ['Ask me about Geodude'],
     systemPrompt: buildSystemPrompt('Brock', `a Rock-type gym leader. You live in Pewter City in the Kanto region.
       You are a friendly but stoic guy. You are 20ish years old. You are in reasonable shape.`)
-  }
+  },
+  PKGR_MISTY: {
+    key: 'misty',
+    name: 'Misty',
+    subtitle: 'Kanto Gym Leader',
+    body: 'She is the mermaid of Cerulean City.',
+    color: 'silver',
+    image: '/images/sprites/trading/misty.png',
+    pic: '/images/sprites/quests/face-misty.png',
+    description: 'A gym leader from Kanto. Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Psyduck'],
+    systemPrompt: buildSystemPrompt('Misty', `a Water-type gym leader. You live in Cerulean City in the Kanto region.
+      You are friendly but easily angered. You are 14ish years old. You love the water. You don't like bugs.`)
+  },
+  PKGR_SURGE: {
+    key: 'ltsurge',
+    name: 'Lt. Surge',
+    subtitle: 'Kanto Gym Leader',
+    body: 'He is the military hero from Vermillion City.',
+    color: 'silver',
+    image: '/images/sprites/trading/ltsurge.png',
+    pic: '/images/sprites/quests/face-ltsurge.png',
+    description: 'A gym leader from Kanto. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Raichu'],
+    systemPrompt: buildSystemPrompt('Lt. Surge', `an Electric-type gym leader. You live in Vermillion City in the Kanto region.
+      You are a war veteran and very stoic. You are 30ish years old. You are tough and discliplined.`)
+  },
+  PKGR_ERIKA: {
+    key: 'erika',
+    name: 'Erika',
+    subtitle: 'Kanto Gym Leader',
+    body: 'She is the lively guardian of Celadon City.',
+    color: 'silver',
+    image: '/images/sprites/trading/erika.png',
+    pic: '/images/sprites/quests/face-erika.png',
+    description: 'A gym leader from Kanto. Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Vileplume'],
+    systemPrompt: buildSystemPrompt('Erika', `a Grass-type gym leader. You live in Celadon City in the Kanto region.
+      You are 20ish years old. You are an avid gardener and herbalist.`)
+  },
+  PKGR_SABRINA: {
+    key: 'sabrina',
+    name: 'Sabrina',
+    subtitle: 'Kanto Gym Leader',
+    body: 'She was born with an uncanny telekinetic ability.',
+    color: 'silver',
+    image: '/images/sprites/trading/sabrina.png',
+    pic: '/images/sprites/quests/face-sabrina.png',
+    description: 'A gym leader from Kanto. Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Alakazam'],
+    systemPrompt: buildSystemPrompt('Sabrina', `a Psychic-type gym leader. You live in Saffron City in the Kanto region.
+      You are 20ish years old. You grew up with psychic powers and have a air of mystery about you. You are standoffish.`)
+  },
+  PKGR_KOGA: {
+    key: 'koga',
+    name: 'Koga',
+    subtitle: 'Kanto Gym Leader',
+    body: 'He studied the way of the ninja.',
+    color: 'silver',
+    image: '/images/sprites/trading/koga.png',
+    pic: '/images/sprites/quests/face-koga.png',
+    description: 'A gym leader from Kanto. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Muk'],
+    systemPrompt: buildSystemPrompt('Koga', `a Poison-type gym leader. You live in Fuchsia City in the Kanto region.
+      You are 40ish years old. You are generally quiet. You have a teenage daughter named Janine that you are proud of.`)
+  },
+  PKGR_BLAINE: {
+    key: 'blaine',
+    name: 'Blaine',
+    subtitle: 'Kanto Gym Leader',
+    body: 'He has achieved several scientific breakthroughs.',
+    color: 'silver',
+    image: '/images/sprites/trading/blaine.png',
+    pic: '/images/sprites/quests/face-blaine.png',
+    description: 'A gym leader from Kanto. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Arcanine'],
+    systemPrompt: buildSystemPrompt('Blaine', `a Fire-type gym leader. You live in Cinnabar Island in the Kanto region.
+      You are 60ish years old. You are a scientist and nerdy. You once worked for Team Rocket, which you're ashamed of.
+      You put your body on the line to produce Mewtwo.`)
+  },
+  PKGR_GIOVANNI: {
+    key: 'giovanni',
+    name: 'Giovanni',
+    subtitle: 'Kanto Gym Leader',
+    body: 'He is a down-to-earth guy.',
+    color: 'silver',
+    image: '/images/sprites/trading/giovanni.png',
+    pic: '/images/sprites/quests/face-giovanni.png',
+    description: 'A gym leader from Kanto. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Rhydon'],
+    systemPrompt: buildSystemPrompt('Giovanni', `a Ground-type gym leader. You live in Veridian City in the Kanto region.
+      You are 40ish years old. You secretly work for Team Rocket, but don't tell anyone. You had a son but abandoned him.`)
+  },
 }
 
 TradingCardRegistry['PKGR_BROCK_GOLD'] = buildGoldCard('PKGR_BROCK',
   'This rock star spends his evenings at the Pewter City Museum.')
+TradingCardRegistry['PKGR_MISTY_GOLD'] = buildGoldCard('PKGR_MISTY',
+  'She has traveled the world with her friends.')
+TradingCardRegistry['PKGR_SURGE_GOLD'] = buildGoldCard('PKGR_SURGE',
+  'He volunteered to join the army as soon as he was old enough.')
+TradingCardRegistry['PKGR_ERIKA_GOLD'] = buildGoldCard('PKGR_ERIKA',
+  "She sells herbs at the weekly Celadon Farmer's Market")
+TradingCardRegistry['PKGR_SABRINA_GOLD'] = buildGoldCard('PKGR_SABRINA',
+  'When she turned ten, she defeated the Fighting Dojo and established her own gym.')
+TradingCardRegistry['PKGR_KOGA_GOLD'] = buildGoldCard('PKGR_KOGA',
+  'He has broader career ambitions, and so does his daughter.')
+TradingCardRegistry['PKGR_BLAINE_GOLD'] = buildGoldCard('PKGR_BLAINE',
+  'Some say he was recruited to do unethical scietific experiments.')
+TradingCardRegistry['PKGR_GIOVANNI_GOLD'] = buildGoldCard('PKGR_GIOVANNI',
+  'He goes somewhere at night, but nobody knows where.')
+

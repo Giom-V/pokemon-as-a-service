@@ -7,7 +7,7 @@ import { TeamsBadge } from '../badge2'
 import { BadgeId } from '../pokemon/types'
 import { LEGENDARY_ITEM_QUESTS, GLOBAL_QUESTS, KEY_ITEM_QUESTS, ONEP_ACHIEVEMENTS } from '../quests'
 import { Badge } from '../badge3'
-import { PwtDialogs } from '../pwt'
+import { PwtDialogs, TradingCardRegistry } from '../pwt'
 
 test('Get item correctly', t => {
   t.is(
@@ -190,6 +190,24 @@ test('Check all PWT sprites', t => {
     if (!found) {
       pass = false
       t.log(`Cannot find trainer ${name}`)
+    }
+  })
+  t.true(pass)
+})
+
+test('Check all extra PWT sprites', t => {
+  const names = Object.values(TradingCardRegistry)
+  let pass = true
+  names.forEach(name => {
+    const foundCard = fs.existsSync(`..${name.image}`)
+    if (!foundCard) {
+      pass = false
+      t.log(`Cannot find trainer card image ${name.image}`)
+    }
+    const foundPic = fs.existsSync(`..${name.pic}`)
+    if (!foundPic) {
+      pass = false
+      t.log(`Cannot find trainer PokeGear image ${name.pic}`)
     }
   })
   t.true(pass)
