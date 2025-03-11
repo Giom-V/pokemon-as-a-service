@@ -121,8 +121,8 @@ export class PagePwtComponent implements OnInit, OnDestroy {
             this.cards.push(v)
           }
         }
-        this.cards.push(TradingCardRegistry['PKGR_BROCK'])
-        this.cards.push(TradingCardRegistry['PKGR_BROCK_GOLD'])
+        // this.cards.push(TradingCardRegistry['PKGR_BROCK'])
+        // this.cards.push(TradingCardRegistry['PKGR_BROCK_GOLD'])
       }
     })
   }

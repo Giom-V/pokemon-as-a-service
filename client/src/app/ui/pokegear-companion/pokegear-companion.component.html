@@ -11,8 +11,8 @@
     <ul>
       <li *ngFor="let c of contacts" class="contact" (click)="openChat(c)">
         <img src="{{c.pic}}" />
-        <span *ngIf="!isConversation">{{c.label}}</span>
-        <span class="badge">{{this.chats[c.label]?.length}}</span>
+        <span *ngIf="!isConversation">{{c.name}}</span>
+        <span class="badge">{{this.chats[c.name]?.length}}</span>
       </li>
     </ul>
   </div>

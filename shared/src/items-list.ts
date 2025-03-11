@@ -3476,6 +3476,11 @@ const ITEMS_KEY = {
     description: 'A pass awarded only to skilled trainers. It allows one into the Auction Hall of Port Marinada or its affiliates. The material of the pass is unnervingly furry.',
     buy: 0, sell: 0,
   },
+  pwtbattlepass: {
+    label: 'PWT Battle Pass', category: 'key',
+    description: 'A pass awarded only to skilled trainers. It allows one into the Pokémon World Tournament in Driftveil City or its affiliates. It is laminated for safe-keeping.',
+    sell: 0, buy: 0,
+  },
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
