@@ -4505,7 +4505,7 @@ export const Movepool: Movepool = {
     flavor: 'The user charges recklessly into the target. Afterwards, it will be highly vulnerable to counter-attacks.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.Glaiven},
-      `${inp.caster} is highly vulnerable.`)
+      `${inp.caster.species} is highly vulnerable.`)
   },
   'Glare': {
     name: 'Glare',
