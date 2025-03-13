@@ -85,6 +85,7 @@ export class PagePwtComponent implements OnInit, OnDestroy {
   dialogs?: PwtDialog
   pwt?: PwtTrainer
   cards: AppTradingCard[] = []
+  cheatMode = false
 
   get battleInfo() {
     if (!this.pokemon) return ''
@@ -116,7 +117,7 @@ export class PagePwtComponent implements OnInit, OnDestroy {
 
         this.cards = []
         for (const key of Object.keys(TradingCardRegistry)) {
-          if (user.hiddenItemsFound.includes(key)) {
+          if (user.hiddenItemsFound.includes(key) || this.cheatMode) {
             const v = TradingCardRegistry[key]
             this.cards.push(v)
           }

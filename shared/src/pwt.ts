@@ -9,6 +9,18 @@ export type PwtTrainer =
   //   > Gym Leaders
   'Brock' | 'Misty' | 'Lt. Surge' | 'Erika' | 'Sabrina' | 'Koga' | 'Blaine' |
   'Giovanni'
+  //   > Villain
+  // 'Rocket_Grass', ....
+  //   > Elite Four
+  // 'Lance', 'Bruno', 'Loreli', 'Agatha',
+  //   > Rival
+  // 'Blue', 'Green', 'Trace',
+  //   > Hero
+  // 'Red', 'Yellow', 'Chase', 'Elaine', 
+  //   > Ace Trainer
+  // 'Professor Oak',
+  //   > Rising Trainer
+  // '?'
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -147,63 +159,64 @@ const gold10P = (keySilver, keyGold) => {
   ]
 }
 
+// FIXME: Use variants
 export const PwtBattles: TPwtBattle = {
   Brock: {
     allPokemon: [{
-      species: Pokemon(P.Graveler),
+      species: Pokemon(P.Graveler, {variant: 1}),
       heldItem: 'hardstone',
     }, {
-      species: Pokemon(P.Golem),
+      species: Pokemon(P.Golem,{variant: 1}),
       heldItem: 'darkgem',
     }, {
-      species: Pokemon(P.Onix),
+      species: Pokemon(P.Onix,{variant: 1}),
       heldItem: 'focusband',
     }, {
-      species: Pokemon(P.Rhyhorn),
+      species: Pokemon(P.Rhyhorn,{variant: 1}),
     }, {
-      species: Pokemon(P.Omastar),
+      species: Pokemon(P.Omastar,{variant: 1}),
       heldItem: 'rindo',
     }, {
-      species: Pokemon(P.Kabutops),
+      species: Pokemon(P.Kabutops,{variant: 1}),
       heldItem: 'liechi',
     },{
-      species: Pokemon(P.Relicanth),
+      species: Pokemon(P.Relicanth,{variant: 1}),
       heldItem: 'rockgem',
     }, {
-      species: Pokemon(P.Rampardos),
+      species: Pokemon(P.Rampardos,{variant: 1}),
       heldItem: 'rockyhelmet',
     }, {
-      species: Pokemon(P.Aerodactyl),
+      species: Pokemon(P.Aerodactyl,{variant: 1}),
       heldItem: 'charti',
     }, {
-      species: Pokemon(P.Tyranitar),
+      species: Pokemon(P.Tyranitar,{variant: 1}),
       heldItem: 'chople',
     }, {
-      species: Pokemon(P.Rhyperior),
+      species: Pokemon(P.Rhyperior,{variant: 1}),
       heldItem: 'expertbelt',
     }, {
-      species: Pokemon(P.Steelix),
+      species: Pokemon(P.Steelix,{variant: 1}),
       heldItem: 'steelixite',
     }, {
-      species: Pokemon(P.Forretress),
+      species: Pokemon(P.Forretress,{variant: 1}),
       heldItem: 'occa',
     }, {
-      species: Pokemon(P.Marshtomp),
+      species: Pokemon(P.Marshtomp,{variant: 1}),
       heldItem: 'eviolite',
     }, {
-      species: Pokemon(P.Croagunk),
+      species: Pokemon(P.Croagunk,{variant: 1}),
       heldItem: 'poisonbarb',
     }, {
-      species: Pokemon(P.Crobat),
+      species: Pokemon(P.Crobat,{variant: 1}),
       heldItem: 'lum',
     }, {
-      species: Pokemon(P.Sudowoodo),
+      species: Pokemon(P.Sudowoodo,{variant: 1}),
       heldItem: 'hardstone',
     }, {
-      species: Pokemon(P.Comfey),
+      species: Pokemon(P.Comfey,{variant: 1}),
       heldItem: 'leftovers',
     }, {
-      species: Pokemon(P.Ninetales),
+      species: Pokemon(P.Ninetales,{variant: 1}),
       heldItem: 'charcoal',
     }],
     prizes: {
@@ -213,64 +226,64 @@ export const PwtBattles: TPwtBattle = {
   },
   Misty: {
     allPokemon: [{
-      species: Pokemon(P.Starmie),
+      species: Pokemon(P.Starmie,{variant: 2}),
       heldItem: 'petaya',
     }, {
-      species: Pokemon(P.Golduck),
+      species: Pokemon(P.Golduck,{variant: 2}),
       heldItem: 'watergem',
     }, {
-      species: Pokemon(P.Quagsire),
+      species: Pokemon(P.Quagsire,{variant: 2}),
       heldItem: 'focusband',
     }, {
-      species: Pokemon(P.Lapras),
+      species: Pokemon(P.Lapras,{variant: 2}),
       heldItem: 'ganlon',
     }, {
-      species: Pokemon(P.Lanturn),
+      species: Pokemon(P.Lanturn,{variant: 2}),
       heldItem: 'sitrus',
     }, {
-      species: Pokemon(P.Floatzel),
+      species: Pokemon(P.Floatzel,{variant: 2}),
     }, {
-      species: Pokemon(P.Milotic),
+      species: Pokemon(P.Milotic,{variant: 2}),
     }, {
-      species: Pokemon(P.Seaking),
+      species: Pokemon(P.Seaking,{variant: 2}),
       heldItem: 'wacan',
     }, {
-      species: Pokemon(P.Slowbro),
+      species: Pokemon(P.Slowbro,{variant: 2}),
       heldItem: 'apicot',
     }, {
-      species: Pokemon(P.Blastoise),
+      species: Pokemon(P.Blastoise,{variant: 2}),
       heldItem: 'salac',
     }, {
-      species: Pokemon(P.Jellicent),
+      species: Pokemon(P.Jellicent,{variant: 2}),
       heldItem: 'leftovers',
     }, {
-      species: Pokemon(P.Swanna),
+      species: Pokemon(P.Swanna,{variant: 2}),
       heldItem: 'wacan',
     }, {
-      species: Pokemon(P.Carracosta),
+      species: Pokemon(P.Carracosta,{variant: 2}),
       heldItem: 'chople',
     }, {
-      species: Pokemon(P.Dewgong),
+      species: Pokemon(P.Dewgong,{variant: 2}),
     }, {
-      species: Pokemon(P.Vaporeon),
+      species: Pokemon(P.Vaporeon,{variant: 2}),
     }, {
-      species: Pokemon(P.Politoed),
+      species: Pokemon(P.Politoed,{variant: 2}),
     }, {
-      species: Pokemon(P.Gyarados),
+      species: Pokemon(P.Gyarados,{variant: 2}),
       heldItem: 'gyaradosite',
     }, {
-      species: Pokemon(P.Azumarill),
+      species: Pokemon(P.Azumarill,{variant: 2}),
     }, {
-      species: Pokemon(P.Clawitzer),
+      species: Pokemon(P.Clawitzer,{variant: 2}),
     }, {
-      species: Pokemon(P.Seadra),
+      species: Pokemon(P.Seadra,{variant: 2}),
       heldItem: 'eviolite'
     }, {
-      species: Pokemon(P.Corsola),
+      species: Pokemon(P.Corsola,{variant: 2}),
     }, {
-      species: Pokemon(P.Luvdisc),
+      species: Pokemon(P.Luvdisc,{variant: 2}),
     }, {
-      species: Pokemon(P.Togekiss),
+      species: Pokemon(P.Togekiss,{variant: 2}),
     }],
     prizes: {
       pokegearId: gold10P('PKGR_MISTY', 'PKGR_MISTY_GOLD'),
@@ -279,37 +292,37 @@ export const PwtBattles: TPwtBattle = {
   },
   'Lt. Surge': {
     allPokemon: [{
-      species: Pokemon(P.Raichu, { variant: 1 }),
+      species: Pokemon(P.Raichu, { variant: 3}),
       heldItem: 'electricgem',
     }, {
-      species: Pokemon(P.Electrode),
+      species: Pokemon(P.Electrode,{variant: 3}),
       heldItem: 'lum',
     }, {
-      species: Pokemon(P.Magneton),
+      species: Pokemon(P.Magneton,{variant: 3}),
       heldItem: 'magnet',
     }, {
-      species: Pokemon(P.Electabuzz),
+      species: Pokemon(P.Electabuzz,{variant: 3}),
       heldItem: 'eviolite',
     }, {
-      species: Pokemon(P.Manectric),
+      species: Pokemon(P.Manectric,{variant: 3}),
       heldItem: 'pinap',
     }, {
-      species: Pokemon(P.Magnezone),
+      species: Pokemon(P.Magnezone,{variant: 3}),
       heldItem: 'airballoon',
     }, {
-      species: Pokemon(P.Pachirisu),
+      species: Pokemon(P.Pachirisu,{variant: 3}),
       heldItem: 'sitrus',
     }, {
-      species: Pokemon(P.Electivire),
+      species: Pokemon(P.Electivire,{variant: 3}),
       heldItem: 'sitrus',
     }, {
-      species: Pokemon(P.Jolteon),
+      species: Pokemon(P.Jolteon,{variant: 3}),
       heldItem: 'shuca',
     }, {
-      species: Pokemon(P.Ampharos),
+      species: Pokemon(P.Ampharos,{variant: 3}),
       heldItem: 'petaya',
     }, {
-      species: Pokemon(P.Lanturn),
+      species: Pokemon(P.Lanturn,{variant: 3}),
       heldItem: 'widelens',
     }],
     prizes: {
@@ -319,52 +332,54 @@ export const PwtBattles: TPwtBattle = {
   },
   'Erika': {
     allPokemon: [{
-      species: Pokemon(P.Victreebel),
+      species: Pokemon(P.Victreebel,{variant: 4}),
       heldItem: 'kelpsy',
     }, {
-      species: Pokemon(P.Tangela),
+      species: Pokemon(P.Tangela,{variant: 4}),
       heldItem: 'lum',
     }, {
-      species: Pokemon(P.Vileplume),
+      species: Pokemon(P.Vileplume,{variant: 4}),
       heldItem: 'grassgem',
     }, {
-      species: Pokemon(P.Shiftry),
+      species: Pokemon(P.Shiftry,{variant: 4}),
     }, {
-      species: Pokemon(P.Jumpluff),
+      species: Pokemon(P.Jumpluff,{variant: 4}),
     }, {
-      species: Pokemon(P.Bellossom),
+      species: Pokemon(P.Bellossom,{variant: 4}),
       heldItem: 'sitrus',
     }, {
-      species: Pokemon(P.Tangrowth),
+      species: Pokemon(P.Tangrowth,{variant: 4}),
       heldItem: 'liechi',
     }, {
-      species: Pokemon(P.Roserade),
+      species: Pokemon(P.Roserade,{variant: 4}),
       heldItem: 'blacksludge',
     }, {
-      species: Pokemon(P.Venusaur),
+      species: Pokemon(P.Venusaur,{variant: 4}),
       heldItem: 'sitrus'
     }, {
-      species: Pokemon(P.Exeggutor),
+      species: Pokemon(P.Exeggutor,{variant: 4}),
       heldItem: 'tanga',
     }, {
-      species: Pokemon(P.Cradily),
+      species: Pokemon(P.Cradily,{variant: 4}),
       heldItem: 'blacksludge',
     }, {
-      species: Pokemon(P.Abomasnow),
+      species: Pokemon(P.Abomasnow,{variant: 4}),
       heldItem: 'focusband',
     }, {
-      species: Pokemon(P.Whimsicott),
+      species: Pokemon(P.Whimsicott,{variant: 4}),
       heldItem: 'mentalherb',
     }, {
-      species: Pokemon(P.Lilligant),
+      species: Pokemon(P.Lilligant,{variant: 4}),
       heldItem: 'occa',
     }, {
-      species: Pokemon(P.Parasect),
+      species: Pokemon(P.Parasect,{variant: 4}),
       heldItem: 'miracleseed',
     }, {
-      species: Pokemon(P.Leafeon), // From anime
+      species: Pokemon(P.Leafeon,{variant: 4}), // From anime
+      heldItem: 'miracleseed',
     }, {
-      species: Pokemon(P.Comfey), // From Masters EX
+      species: Pokemon(P.Comfey,{variant: 4}), // From Masters EX
+      heldItem: 'leftovers',
     }],
     prizes: {
       pokegearId: gold10P('PKGR_ERIKA', 'PKGR_ERIKA_GOLD'),
@@ -373,50 +388,50 @@ export const PwtBattles: TPwtBattle = {
   },
   'Sabrina': {
     allPokemon: [{
-      species: Pokemon(P.Kadabra),
+      species: Pokemon(P.Kadabra,{variant: 1}),
       heldItem: 'eviolite',
     }, {
-      species: Pokemon(P.Mr_Mime),
+      species: Pokemon(P.Mr_Mime,{variant: 1}),
       heldItem: 'kasib',
     }, {
-      species: Pokemon(P.Venomoth),
+      species: Pokemon(P.Venomoth,{variant: 1}),
     }, {
-      species: Pokemon(P.Alakazam),
+      species: Pokemon(P.Alakazam,{variant: 1}),
       heldItem: 'twistedspoon',
     }, {
-      species: Pokemon(P.Espeon),
+      species: Pokemon(P.Espeon,{variant: 1}),
       heldItem: 'petaya',
     }, {
-      species: Pokemon(P.Mr_Mime),
+      species: Pokemon(P.Mr_Mime,{variant: 1}),
     }, {
-      species: Pokemon(P.Jynx),
+      species: Pokemon(P.Jynx,{variant: 1}),
       heldItem: 'salac',
     }, {
-      species: Pokemon(P.Wobbuffet),
+      species: Pokemon(P.Wobbuffet,{variant: 1}),
     }, {
-      species: Pokemon(P.Gallade),
+      species: Pokemon(P.Gallade,{variant: 1}),
       heldItem: 'sitrus',
     }, {
-      species: Pokemon(P.Hypno),
+      species: Pokemon(P.Hypno,{variant: 1}),
       heldItem: 'sitrus',
     }, {
-      species: Pokemon(P.Slowking),
+      species: Pokemon(P.Slowking,{variant: 1}),
       heldItem: 'ganlon',
     }, {
-      species: Pokemon(P.Metagross),
+      species: Pokemon(P.Metagross,{variant: 1}),
       heldItem: 'expertbelt'
     }, {
-      species: Pokemon(P.Exeggutor),
+      species: Pokemon(P.Exeggutor,{variant: 1}),
       heldItem: 'tanga',
     }, {
-      species: Pokemon(P.Sigilyph),
+      species: Pokemon(P.Sigilyph,{variant: 1}),
       heldItem: 'lifeorb',
     }, {
-      species: Pokemon(P.Slowbro),
+      species: Pokemon(P.Slowbro,{variant: 1}),
     }, {
-      species: Pokemon(P.Swoobat),
+      species: Pokemon(P.Swoobat,{variant: 1}),
     }, {
-      species: Pokemon(P.Haunter),
+      species: Pokemon(P.Haunter,{variant: 1}),
       heldItem: 'eviolite',
     }],
     prizes: {
@@ -426,45 +441,45 @@ export const PwtBattles: TPwtBattle = {
   },
   'Koga': {
     allPokemon: [{
-      species: Pokemon(P.Venomoth),
+      species: Pokemon(P.Venomoth,{variant: 2}),
     }, {
-      species: Pokemon(P.Golbat),
+      species: Pokemon(P.Golbat,{variant: 2}),
       heldItem: 'eviolite',
     }, {
-      species: Pokemon(P.Marowak), // via anime
+      species: Pokemon(P.Marowak,{variant: 2}), // via anime
       heldItem: 'thickclub',
     }, {
-      species: Pokemon(P.Voltorb), // via anime
+      species: Pokemon(P.Voltorb,{variant: 2}), // via anime
       heldItem: 'lifeorb',
     }, {
-      species: Pokemon(P.Ditto), // via tcg
+      species: Pokemon(P.Ditto,{variant: 2}), // via tcg
       heldItem: 'silverpowder',
     }, {
-      species: Pokemon(P.Muk),
+      species: Pokemon(P.Muk,{variant: 2}),
       heldItem: 'blacksludge',
     }, {
-      species: Pokemon(P.Weezing),
+      species: Pokemon(P.Weezing,{variant: 2}),
     }, {
-      species: Pokemon(P.Ariados),
+      species: Pokemon(P.Ariados,{variant: 2}),
     }, {
-      species: Pokemon(P.Forretress),
+      species: Pokemon(P.Forretress,{variant: 2}),
     }, {
-      species: Pokemon(P.Crobat),
+      species: Pokemon(P.Crobat,{variant: 2}),
       heldItem: 'sitrus'
     }, {
-      species: Pokemon(P.Skuntank),
+      species: Pokemon(P.Skuntank,{variant: 2}),
     }, {
-      species: Pokemon(P.Toxicroak),
+      species: Pokemon(P.Toxicroak,{variant: 2}),
     }, {
-      species: Pokemon(P.Swalot),
+      species: Pokemon(P.Swalot,{variant: 2}),
       heldItem: 'leftovers',
     }, {
-      species: Pokemon(P.Tentacruel),
+      species: Pokemon(P.Tentacruel,{variant: 2}),
     }, {
-      species: Pokemon(P.Rhydon), // Adventures
+      species: Pokemon(P.Rhydon,{variant: 2}), // Adventures
       heldItem: 'rockgem',
     }, {
-      species: Pokemon(P.Arbok), // Adventures
+      species: Pokemon(P.Arbok,{variant: 2}), // Adventures
       heldItem: 'poisongem',
     }],
     prizes: {
@@ -474,46 +489,46 @@ export const PwtBattles: TPwtBattle = {
   },
   'Blaine': {
     allPokemon: [{
-      species: Pokemon(P.Rapidash),
+      species: Pokemon(P.Rapidash,{variant: 3}),
       heldItem: 'shuca',
     }, {
-      species: Pokemon(P.Arcanine),
+      species: Pokemon(P.Arcanine,{variant: 3}),
       heldItem: 'liechi',
     }, {
-      species: Pokemon(P.Magcargo),
+      species: Pokemon(P.Magcargo,{variant: 3}),
       heldItem: 'whiteherb',
     }, {
-      species: Pokemon(P.Magmar),
+      species: Pokemon(P.Magmar,{variant: 3}),
       heldItem: 'whiteherb',
     }, {
-      species: Pokemon(P.Torkoal)
+      species: Pokemon(P.Torkoal,{variant: 3})
     }, {
-      species: Pokemon(P.Camerupt),
+      species: Pokemon(P.Camerupt,{variant: 3}),
     }, {
-      species: Pokemon(P.Houndoom),
+      species: Pokemon(P.Houndoom,{variant: 3}),
     }, {
-      species: Pokemon(P.Magmortar),
+      species: Pokemon(P.Magmortar,{variant: 3}),
       heldItem: 'petaya',
     }, {
-      species: Pokemon(P.Charizard),
+      species: Pokemon(P.Charizard,{variant: 3}),
       heldItem: 'dragongem',
     }, {
-      species: Pokemon(P.Flareon),
+      species: Pokemon(P.Flareon,{variant: 3}),
       heldItem: 'salac',
     }, {
-      species: Pokemon(P.Ninetales),
+      species: Pokemon(P.Ninetales,{variant: 3}),
       heldItem: 'charti',
     }, {
-      species: Pokemon(P.Rotom, {form:'heat'}),
+      species: Pokemon(P.Rotom, {form:'heat', variant:3}),
       heldItem: 'flameorb',
     }, {
-      species: Pokemon(P.Rhydon), // Anime
+      species: Pokemon(P.Rhydon,{variant: 3}), // Anime
       heldItem: 'eviolite',
     }, {
-      species: Pokemon(P.Entei), // ADventures
+      species: Pokemon(P.Entei,{variant: 3}), // Adventures
       heldItem: 'charcoal',
     }, {
-      species: Pokemon(P.Kangaskhan), // TCG
+      species: Pokemon(P.Kangaskhan,{variant: 3}), // TCG
       heldItem: 'choiceband',
     }],
     prizes: {
@@ -523,69 +538,69 @@ export const PwtBattles: TPwtBattle = {
   },
   'Giovanni': {
     allPokemon: [{
-      species: Pokemon(P.Kangaskhan),
+      species: Pokemon(P.Kangaskhan,{variant: 4}),
       heldItem: 'kangaskhanite',
     }, {
-      species: Pokemon(P.Persian),
+      species: Pokemon(P.Persian,{variant: 4}),
       heldItem: 'amuletcoin'
     }, {
-      species: Pokemon(P.Nidoqueen),
+      species: Pokemon(P.Nidoqueen,{variant: 4}),
       heldItem: 'passho',
     }, {
-      species: Pokemon(P.Nidoking),
+      species: Pokemon(P.Nidoking,{variant: 4}),
       heldItem: 'shuca',
     }, {
-      species: Pokemon(P.Dugtrio),
+      species: Pokemon(P.Dugtrio,{variant: 4}),
       // heldItem: 'smoothrock',
       heldItem: 'lifeorb',
     }, {
-      species: Pokemon(P.Rhydon),
+      species: Pokemon(P.Rhydon,{variant: 4}),
     }, {
-      species: Pokemon(P.Honchkrow),
+      species: Pokemon(P.Honchkrow,{variant: 4}),
     }, {
-      species: Pokemon(P.Rhyperior),
+      species: Pokemon(P.Rhyperior,{variant: 4}),
       heldItem: 'liechi'
     }, {
-      species: Pokemon(P.Golem),
+      species: Pokemon(P.Golem,{variant: 4}),
       heldItem: 'rindo'
     }, {
-      species: Pokemon(P.Marowak),
+      species: Pokemon(P.Marowak,{variant: 4}),
       heldItem: 'yache',
     }, {
-      species: Pokemon(P.Sandslash),
+      species: Pokemon(P.Sandslash,{variant: 4}),
       heldItem: 'salac',
     }, {
-      species: Pokemon(P.Garchomp),
+      species: Pokemon(P.Garchomp,{variant: 4}),
       heldItem: 'choicescarf',
     }, {
-      species: Pokemon(P.Gliscor),
+      species: Pokemon(P.Gliscor,{variant: 4}),
       heldItem: 'flyinggem',
     }, {
-      species: Pokemon(P.Krookodile),
+      species: Pokemon(P.Krookodile,{variant: 4}),
       heldItem: 'expertbelt'
     }, {
-      species: Pokemon(P.Hippowdon),
+      species: Pokemon(P.Hippowdon,{variant: 4}),
       heldItem: 'quickclaw',
     }, {
-      species: Pokemon(P.Mewtwo),
+      species: Pokemon(P.Mewtwo,{variant: 4}),
       heldItem: 'mewtwoitex',
     }, {
-      species: Pokemon(P.Mewtwo),
+      species: Pokemon(P.Mewtwo,{variant: 4}),
       heldItem: 'mewtwoitey'
     }, {
-      species: Pokemon(P.Exeggutor),
+      species: Pokemon(P.Exeggutor,{variant: 4}),
       heldItem: 'petaya',
     }, {
-      species: Pokemon(P.Gyarados),
+      species: Pokemon(P.Gyarados,{variant: 4}),
       heldItem: 'wacan'
     }, {
-      species: Pokemon(P.Arcanine),
+      species: Pokemon(P.Arcanine,{variant: 4}),
       heldItem: 'whiteherb',
     }, {
-      species: Pokemon(P.Pinsir), // via TCG
+      species: Pokemon(P.Pinsir,{variant: 4}), // via TCG
       heldItem: 'buggem',
     }, {
-      species: Pokemon(P.Weezing), // via TCG
+      species: Pokemon(P.Weezing,{variant: 4}), // via TCG
       heldItem: 'fightinggem',
     }],
     prizes: {
@@ -755,5 +770,5 @@ TradingCardRegistry['PKGR_KOGA_GOLD'] = buildGoldCard('PKGR_KOGA',
 TradingCardRegistry['PKGR_BLAINE_GOLD'] = buildGoldCard('PKGR_BLAINE',
   'Some say he was recruited to do unethical scietific experiments.')
 TradingCardRegistry['PKGR_GIOVANNI_GOLD'] = buildGoldCard('PKGR_GIOVANNI',
-  'He goes somewhere at night, but nobody knows where.')
+  'He is known as the Big Boss of Team Rocket.')
 

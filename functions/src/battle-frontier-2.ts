@@ -611,6 +611,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
     )
 
+    console.debug('Match begin against PWT', heldItems)
     const match = await matchup(
       playerSpecies, heldItems,
       opponentSpecies, battle.opponentHeldItems ?? [],

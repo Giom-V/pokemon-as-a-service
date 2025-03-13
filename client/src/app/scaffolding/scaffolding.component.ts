@@ -50,6 +50,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import { myPokemon } from '../../../../shared/src/badge-inflate';
 import { slideInAnimation } from '../ui/animations';
 import stringToPokemon from '../../../../shared/src/string-pokemon';
+import { PwtBattles, TradingCardRegistry } from '../../../../shared/src/pwt';
 
 declare var window: any;
 
@@ -204,6 +205,10 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       isMeteorShower,
     }
     window['stringToPokemon'] = stringToPokemon
+    window['pwt'] = {
+      battles: PwtBattles,
+      cards: TradingCardRegistry,
+    }
     this.firebase.init()
     this.firebaseListener = this.firebase.subscribeUser(async user => {
       if (user) {
@@ -220,7 +225,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.craft = user.items['craftingkit'] > 0
         this.gate.voyages = user.items['voyagepass'] > 0
         this.gate.auctions = this.engagement.isNextUi || user.items['auctionspass'] > 0
-        this.gate.pwt = this.engagement.isNextUi || user.items['battlepass'] > 0
+        this.gate.pwt = this.engagement.isNextUi || user.items['pwtbattlepass'] > 0
 
         this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
           .filter(([, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)
