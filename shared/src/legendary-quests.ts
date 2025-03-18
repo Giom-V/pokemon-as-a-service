@@ -4165,7 +4165,7 @@ export const RagingBolt: LegendaryQuest = {
     completed: simpleRequirePotw(P.Hydrapple),
     msg: 'Have you captured this Pokémon? Its many head live in a small sweet-smelling space.'
   }, {
-    completed: (r) => r.pokemonBadges.filter(b => b[0].personality.teraType === 'Electric').length >= 100,
+    completed: countFor((b) => b.personality.teraType === 'Electric', 100),
     msg: 'Did you know that many Pokémon can terastallize into the Electric-type?',
   }, {
     completed: (r) => r.battleStadiumRecord[1] >= 500,
@@ -4199,7 +4199,7 @@ export const GougingFire: LegendaryQuest = {
     completed: simpleRequirePotw(P.Hydrapple),
     msg: 'Have you captured this Pokémon? Its many head live in a small sweet-smelling space.'
   }, {
-    completed: (r) => r.pokemonBadges.filter(b => b[0].personality.teraType === 'Fire').length >= 100,
+    completed: countFor((b) => b.personality.teraType === 'Fire', 100),
     msg: 'Did you know that many Pokémon can terastallize into the Fire-type?',
   }, {
     completed: (r) => r.battleStadiumRecord[1] >= 500,
@@ -4233,7 +4233,7 @@ export const IronCrown: LegendaryQuest = {
     completed: simpleRequirePotw(P.Archaludon),
     msg: 'Have you captured this Pokémon? It gathers static electricity to fire into a devastating Electro Shot.'
   }, {
-    completed: (r) => r.pokemonBadges.filter(b => b[0].personality.teraType === 'Steel').length >= 100,
+    completed: countFor((b) => b.personality.teraType === 'Steel', 100),
     msg: 'Did you know that many Pokémon can terastallize into the Steel-type?',
   }, {
     completed: (r) => r.raidRecord[1] >= 500,
@@ -4267,7 +4267,7 @@ export const IronBoulder: LegendaryQuest = {
     completed: simpleRequirePotw(P.Archaludon),
     msg: 'Have you captured this Pokémon? It gathers static electricity to fire into a devastating Electro Shot.'
   }, {
-    completed: (r) => r.pokemonBadges.filter(b => b[0].personality.teraType === 'Rock').length >= 100,
+    completed: countFor((b) => b.personality.teraType === 'Rock', 100),
     msg: 'Did you know that many Pokémon can terastallize into the Rock-type?',
   }, {
     completed: (r) => r.raidRecord[1] >= 500,
