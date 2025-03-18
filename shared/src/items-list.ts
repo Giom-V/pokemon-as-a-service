@@ -3422,7 +3422,7 @@ const ITEMS_KEY = {
   }),
   voyagecharm: assert<Item>({
     label: 'Voyage Charm', category: 'key',
-    description: 'A hidden treasure uncovered in the depths of a voyage. It marks your expertise and serves as an indication you can handle more.',
+    description: 'A hidden treasure uncovered in the depths of a voyage. It serves as an indication you can travel more.',
     buy: 0, sell: 0,
   }),
   teraorb: assert<SouvenirContainer>({

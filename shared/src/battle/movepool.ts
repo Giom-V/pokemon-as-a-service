@@ -13600,6 +13600,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 16),
   },
+  'Shadow Storm': {
+    name: 'Shadow Storm', type: 'Shadow',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.15, accuracy: 1, criticalHit: 1, aoe: 'All Opponents',
+    flavor: 'Malicious aura is transformed into a tornado, striking all opponents.',
+  },
+  'Shadow Wave': {
+    name: 'Shadow Wave', type: 'Shadow',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.7, accuracy: 1, criticalHit: 1, aoe: 'All Opponents',
+    flavor: 'Malicious aura is released by the user, striking all opponents.',
+  },
 }
 
 // Copies of moves and special moves.
