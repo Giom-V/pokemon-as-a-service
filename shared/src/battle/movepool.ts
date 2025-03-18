@@ -9359,18 +9359,6 @@ export const Movepool: Movepool = {
     flavor: 'The user thrusts their fist with the power of shadows. This move always hits.',
     aoe: 'Single Opponent', contact: true, punching: true,
   },
-  'Shadow Rush': {
-    name: 'Shadow Rush',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 2,
-    power: 1.1,
-    type: 'Shadow',
-    flavor: 'The user attacks with such harshness they take damage too.',
-    aoe: 'Single Opponent', contact: true,
-    onAfterMove: (inp) => RECOIL(inp, 16),
-  },
   'Shadow Sneak': {
     name: 'Shadow Sneak',
     accuracy: 1,
@@ -12434,6 +12422,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Flinch(inp, 0.3),
   },
+  //#region Z-Moves
   /* Z-Moves Listings */
   '10_000_000 Volt Thunderbolt': zMove({
     name: '10,000,000 Volt Thunderbolt', type: 'Electric',
@@ -12629,6 +12618,7 @@ export const Movepool: Movepool = {
     name: 'Twinkle Tackle', type: 'Fairy',
     flavor: 'The target enters a cosmic space and becomes overwhelmed by the user.'
   }),
+  //#region Custom Raid Moves
   /* Raid Boss Listings */
   'Raid Protect': {
     name: 'Raid Protect', type: 'Status',
@@ -12935,6 +12925,7 @@ export const Movepool: Movepool = {
         `${inp.target.species} is beginning to turn into glass!`)
     }
   },
+  //#region Max Moves
   /* Max Moves Listings */
   'Max Flare': {
     name: 'Max Flare',
@@ -13177,6 +13168,7 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  //#region G-Max Moves
   /* G-Max Moves Listings */
   'G-Max Vine Lash': {
     name: 'G-Max Vine Lash', type: 'Grass',
@@ -13555,6 +13547,58 @@ export const Movepool: Movepool = {
       }
       return new Log()
     },
+  },
+  //#region Shadow Moves
+  'Shadow Blast': {
+    name: 'Shadow Blast', type: 'Shadow',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, accuracy: 1, criticalHit: 2, aoe: 'Single Opponent',
+    flavor: 'A wicked blade of wind is conjured with malice and fired at the opponent.',
+  },
+  'Shadow Blitz': {
+    name: 'Shadow Blitz', type: 'Shadow',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.6, accuracy: 1, criticalHit: 1, aoe: 'Single Opponent', contact: true,
+    flavor: 'The user, wrapped in a shadowy aura, smacks the opponent.',
+  },
+  'Shadow Bolt': {
+    name: 'Shadow Bolt', type: 'Shadow',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.95, accuracy: 1, criticalHit: 1, aoe: 'Single Opponent',
+    flavor: 'Lightning caused by shadowy malice strikes the opponent, potentially paralyzing.',
+    onAfterMove: (inp) => Paralyze(inp, 0.1),
+  },
+  'Shadow Break': {
+    name: 'Shadow Blitz', type: 'Shadow',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.95, accuracy: 1, criticalHit: 1, aoe: 'Single Opponent', contact: true,
+    flavor: 'The user rams into the opponent with great malice.',
+  },
+  'Shadow Chill': {
+    name: 'Shadow Chill', type: 'Shadow',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.95, accuracy: 1, criticalHit: 1, aoe: 'Single Opponent',
+    flavor: 'Ice caused by shadowy malice strikes the opponent, potentially freezing.',
+    onAfterMove: (inp) => Freeze(inp, 0.1),
+  },
+  'Shadow Fire': {
+    name: 'Shadow Fire', type: 'Shadow',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.95, accuracy: 1, criticalHit: 1, aoe: 'Single Opponent',
+    flavor: 'Flames caused by shadowy malice strikes the opponent, potentially burning.',
+    onAfterMove: (inp) => Burn(inp, 0.1),
+  },
+  'Shadow Rush': {
+    name: 'Shadow Rush',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 1.1,
+    type: 'Shadow',
+    flavor: 'The user attacks with such harshness they take damage too.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => RECOIL(inp, 16),
   },
 }
 
