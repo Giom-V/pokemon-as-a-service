@@ -15,8 +15,8 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-'OEnZO9joXvX299kftVU7', // potw-encounter-grass          potw-336
-'R3QYsg8hpoShEcNF1c39', // potw-encounter-grass          potw-336
+'BYkiJAHD42fPr1szLLcT', // potw-encounter-grass          potw-337
+'mSH8WfklgrIRLJgKjq4s', // potw-encounter-grass          potw-337
 ]
 
 const APRICORN_BLACK = {
@@ -443,7 +443,7 @@ const FOSSIL_SAIL = () => ({
 const seed = weeklyId
 
 const active = [
-  DOWSE_GRASS(P.Lunatone),
+  DOWSE_GRASS(P.Solrock),
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
