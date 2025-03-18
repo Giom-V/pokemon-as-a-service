@@ -21,6 +21,12 @@ export function sendNotification(user: Users.Doc, details: Notification) {
   if (!user.notifications) {
     user.notifications = []
   }
+  if ([
+    'tonybrix',
+    'hectorparra',
+  ].includes(user.ldap)) {
+    return // These accounts have bad FCMs
+  }
   const dbNotification: S.Notification = {
     msg: details.title,
     body: details.body,
@@ -33,23 +39,23 @@ export function sendNotification(user: Users.Doc, details: Notification) {
     return // Bail
   }
   const sendInAppNotification = user.settings?.notification?.[details.category].inapp ?? true
-  const sendFcmNotification = user.settings?.notification?.[details.category].push ?? true
+  // const sendFcmNotification = user.settings?.notification?.[details.category].push ?? true
   // Inline update of user.notifications.
   // Still requires manual update on Firestore document.
   if (sendInAppNotification !== false) {
     user.notifications.push(dbNotification)
   }
   
-  if (user.fcm && user.fcm.length && sendFcmNotification !== false) {
-    console.info(`User ${user.ldap} has fcm ${user.fcm} for notification ${details.title}`)
-    return admin.messaging().sendToDevice(user.fcm, {
-      notification: {
-        title: details.title,
-        tag: details.category,
-        icon: `https://pokemon-of-the-week.firebaseapp.com/${details.icon}`,
-        body: details.body,
-      }
-    })
-  }
+  // if (user.fcm && user.fcm.length && sendFcmNotification !== false) {
+  //   console.info(`User ${user.ldap} has fcm ${user.fcm} for notification ${details.title}`)
+  //   return admin.messaging().sendToDevice(user.fcm, {
+  //     notification: {
+  //       title: details.title,
+  //       tag: details.category,
+  //       icon: `https://pokemon-of-the-week.firebaseapp.com/${details.icon}`,
+  //       body: details.body,
+  //     }
+  //   })
+  // }
   return false
 }

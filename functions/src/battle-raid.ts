@@ -1728,8 +1728,8 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
       await allSettled(raid.playerList.map(async (userId) => {
         return await db.runTransaction(async transaction => {
           const ref = db.collection('users').doc(userId)
-          const doc = await transaction.get<Users.Doc>(ref)
-          const user = doc.data()
+          const userDoc = await transaction.get<Users.Doc>(ref)
+          const user = userDoc.data()
           const raidPrice = raidBattleSettings[raid.rating].cost
           if (user.raidActive && user.raidActive[doc.id]) {
             delete user.raidActive[doc.id]
