@@ -128,32 +128,32 @@ export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} =
     1: [{
       species: Potw(P.Ralts, {var: 1})
     }, {
-      species: Potw(P.Pumpkaboo, {var:4})
+      species: Potw(P.Pumpkaboo, {var:1, form:'average'})
     }],
     2: [{
       species: Potw(P.Kirlia, {var: 1})
     }, {
-      species: Potw(P.Pumpkaboo, {var:4})
+      species: Potw(P.Pumpkaboo, {var:1,form:'large'})
     }],
     3: [{
       species: Potw(P.Gallade, {var:1})
     }, {
-      species: Potw(P.Gourgeist, {var:4})
+      species: Potw(P.Gourgeist, {var:1,form:'super'})
     }]
   },
   'Asia': {
     1: [{
-      species: Potw(P.Lillipup, {var: 1})
+      species: Potw(P.Lillipup, {var: 2})
     }, {
       species: Potw(P.Cubchoo, {var: 3})
     }],
     2: [{
-      species: Potw(P.Herdier, {var: 1})
+      species: Potw(P.Herdier, {var: 2})
     }, {
       species: Potw(P.Cubchoo, {var: 3})
     }],
     3: [{
-      species: Potw(P.Stoutland, {var: 1})
+      species: Potw(P.Stoutland, {var: 2})
     }, {
       species: Potw(P.Beartic, {var: 3})
     }]
@@ -162,34 +162,34 @@ export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} =
     1: [{
       species: Potw(P.Munna, {var:4})
     }, {
-      species: Potw(P.Phantump, {var:1})
+      species: Potw(P.Phantump, {var:4})
     }],
     2: [{
       species: Potw(P.Munna, {var:4})
     }, {
-      species: Potw(P.Phantump, {var:1})
+      species: Potw(P.Phantump, {var:4})
     }],
     3: [{
       species: Potw(P.Musharna, {var:4})
     }, {
-      species: Potw(P.Trevenant, {var:1})
+      species: Potw(P.Trevenant, {var:4})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Potw(P.Gothita, {var:2})
+      species: Potw(P.Gothita, {var:4})
     }, {
-      species: Potw(P.Litwick, {var:2})
+      species: Potw(P.Litwick, {var:3})
     }],
     2: [{
-      species: Potw(P.Gothorita, {var:2})
+      species: Potw(P.Gothorita, {var:4})
     }, {
-      species: Potw(P.Lampent, {var:2})
+      species: Potw(P.Lampent, {var:3})
     }],
     3: [{
-      species: Potw(P.Gothitelle, {var:2})
+      species: Potw(P.Gothitelle, {var:4})
     }, {
-      species: Potw(P.Chandelure, {var:2})
+      species: Potw(P.Chandelure, {var:3})
     }]
   },
 }
