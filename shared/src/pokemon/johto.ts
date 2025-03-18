@@ -3547,6 +3547,7 @@ export const johtoBuilder = {
       ['Earth Power', 'Whirlwind'],
       ['Air Cutter', 'Blizzard', 'Curse'],
     ],
+    // shadowMoves: ['Shadow Blast'],
     tiers: ['Traditional', 'Crystal Cup', 'Sky Cup'],
     shiny: 'SYNCABLE', rarity: 'LEGENDARY', weight: 216, eggCycles: -1,
   }),

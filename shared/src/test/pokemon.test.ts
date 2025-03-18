@@ -6,6 +6,7 @@ import * as Pkmn from '../pokemon'
 import * as P from '../gen/type-pokemon'
 import { getValidBadges } from '../valid-badges'
 import { MoveTypeMap, SupportMoves } from '../gen/type-move-meta'
+import {ENCOUNTER_MAP} from '../gen/encounter-map'
 
 test('Get', t => {
   const chespin = Pkmn.get('potw-650')!
@@ -274,4 +275,22 @@ test('Shadow Pokemon get Shadow Moves', t => {
   t.log(shadowChikorita)
   t.is(shadowChikorita.move[0], 'Razor Leaf')
   t.is(shadowChikorita.move[1], 'Shadow Rush')
+})
+
+test('Pokemon cannot be released for less than being caught', t => {
+  const listOfEntries: string[] = []
+  for (const key of Object.keys(Pkmn.datastore)) {
+    const pkmn = Pkmn.get(key)!
+    const release = pkmn.release || 'pokeball'
+    for (const method of ENCOUNTER_MAP[key] ?? []) {
+      if (method.item === 'pokeball' && release === 'greatball' ||
+        method.item === 'pokeball' && release === 'ultraball' ||
+        method.item === 'greatball' && release === 'ultraball'
+      ) {
+        listOfEntries.push(`${pkmn.species} -- ${method.method} -- ${method.item}`)
+      }
+    }
+  }
+  t.log(listOfEntries)
+  t.true(listOfEntries.length === 0)
 })

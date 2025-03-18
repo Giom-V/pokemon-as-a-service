@@ -1865,7 +1865,7 @@ export const paldeaBuilder = {
   'potw-984': ensurePkmnBuilder({
     species: 'Great Tusk', type1: 'Ground', type2: 'Fighting', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 320,
+    weight: 320, release: 'greatball',
     eggGroup: [], eggCycles: 25,
     pokedex: `Sightings of this Pokémon have occurred in recent years. The name Great Tusk was taken from a creature listed in a certain book.`,
     hp: 115, attack: 131, defense: 131, spAttack: 53, spDefense: 53, speed: 87,
