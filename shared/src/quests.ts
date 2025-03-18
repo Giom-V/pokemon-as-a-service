@@ -1613,8 +1613,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'volcanion2',
   badge: 'potw-721-shiny',
   boss: Potw(P.Volcanion, {shiny: true, var: 2}),

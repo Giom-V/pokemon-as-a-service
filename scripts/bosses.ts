@@ -5739,6 +5739,22 @@ export const bosses = [
     Potw(P.Kabutops, {var:1}),
     Potw(P.Araquanid, {var:2}),
     Potw(P.Volcanion, {var:2}),
+    Potw(P.Grumpig, {var:4}),
+    Potw(P.Beheeyem, {var:4}),
+    Potw(P.Reuniclus, {var:4}),
+    Potw(P.Minior, {var:3}),
+    Potw(P.Honchkrow, {var:4}),
+    Potw(P.Arcanine, {var:4}),
+    Potw(P.Sawsbuck, {var:3}),
+    Potw(P.Tsareena, {var:3}),
+    Potw(P.Gallade, {var:1}),
+    Potw(P.Gourgeist, {var:1}),
+    Potw(P.Stoutland, {var:2}),
+    Potw(P.Beartic, {var:3}),
+    Potw(P.Musharna, {var:4}),
+    Potw(P.Trevenant, {var:4}),
+    Potw(P.Gothitelle, {var:4}),
+    Potw(P.Chandelure, {var:3}),
   ]
 ]
 
