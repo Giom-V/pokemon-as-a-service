@@ -10731,7 +10731,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     flavor: 'The target hears a high-pitched screech which leaves them confused.',
-    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1',
+    aoe: 'Single Opponent', zMoveFx: 'SpdBuff1', sound: true,
     onAfterMove: (inp) => Confuse(inp, 1),
   },
   Surf: {
@@ -13581,12 +13581,62 @@ export const Movepool: Movepool = {
     flavor: 'Ice caused by shadowy malice strikes the opponent, potentially freezing.',
     onAfterMove: (inp) => Freeze(inp, 0.1),
   },
+  'Shadow Down': {
+    name: 'Shadow Down', type: 'Shadow',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0, aoe: 'All Opponents',
+    flavor: "A chilling aura is released by the user, sharply lowering opponents' defense.",
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'defense', -2),
+  },
+  'Shadow End': {
+    name: 'Shadow End', type: 'Shadow',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.4, accuracy: 0.6, criticalHit: 1, aoe: 'Single Opponent', contact: true,
+    flavor: 'The user rams into the opponent with such force they take recoil damage.',
+    onAfterMove: (inp) => RECOIL(inp, 2),
+  },
   'Shadow Fire': {
     name: 'Shadow Fire', type: 'Shadow',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 0.95, accuracy: 1, criticalHit: 1, aoe: 'Single Opponent',
     flavor: 'Flames caused by shadowy malice strikes the opponent, potentially burning.',
     onAfterMove: (inp) => Burn(inp, 0.1),
+  },
+  'Shadow Hold': {
+    name: 'Shadow Hold', type: 'Shadow',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: 0.8, aoe: 'All Opponents',
+    flavor: 'Tentacles made of shadows wrap around the opponents, making it impossible for them to flee.',
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, ConditionMap.TrappedInBattle,
+        `${target.species} is trapped in the battle.`)
+    }
+  },
+  'Shadow Mist': {
+    name: 'Shadow Mist', type: 'Shadow',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0, aoe: 'All Opponents',
+    flavor: "A mist surrounds the opponents with a dark aura, which lowers their evasion.",
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'evasiveness', -2),
+  },
+  'Shadow Panic': {
+    name: 'Shadow Panic',
+    accuracy: 0.6,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Shadow',
+    flavor: 'A malicious screech confuses the opponents.',
+    aoe: 'All Opponents',
+    sound: true,
+    onAfterMove: (inp) => Confuse(inp, 1),
+  },
+  'Shadow Rave': {
+    name: 'Shadow Rave', type: 'Shadow',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.9, accuracy: 1, criticalHit: 1, aoe: 'All Opponents',
+    flavor: 'Aura is thrust through the ground beneath the opponents. When it rises in spikes, all opponents take damage.',
   },
   'Shadow Rush': {
     name: 'Shadow Rush',
