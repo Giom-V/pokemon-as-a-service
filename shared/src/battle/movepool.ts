@@ -2609,7 +2609,7 @@ export const Movepool: Movepool = {
       if (getCondition(target, 'Safeguard')) {
         // Doesn't hit all targets. This is a known issue.
         removeCondition(target, 'Safeguard')
-        log.add(`${target.species} safeguard was removed`)
+        log.add(`${target.species}'s safeguard was removed`)
       }
 
       if (field.weather.name === 'Fog') {
@@ -13602,6 +13602,24 @@ export const Movepool: Movepool = {
     flavor: 'Flames caused by shadowy malice strikes the opponent, potentially burning.',
     onAfterMove: (inp) => Burn(inp, 0.1),
   },
+  'Shadow Half': {
+    name: 'Shadow Half', type: 'Shadow',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 0,
+    aoe: 'Everyone',
+    flavor: "The power of shadows are thrust in every direction, cutting everyone's HP in half.",
+    onBeforeMove: ({target, move}) => {
+      move.power = 0 // Zero out
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+        return new Log().add(`The move failed on ${target.species}...`)
+      }
+      return new Log()
+    },
+    onAfterMove: ({target}) => {
+      return logDamage(target, target.currentHp / 2)
+    }
+  },
   'Shadow Hold': {
     name: 'Shadow Hold', type: 'Shadow',
     attackKey: 'attack', defenseKey: 'defense',
@@ -13649,6 +13667,39 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with such harshness they take damage too.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 16),
+  },
+  'Shadow Shed': {
+    name: 'Shadow Shed',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Shadow',
+    flavor: 'The user emits a toxic aura which dissolves Reflect and similar moves.',
+    aoe: 'All Opponents', contact: true,
+    onAfterMove: ({target}) => {
+      const log = new Log()
+      if (getCondition(target, 'Safeguard')) {
+        // Doesn't hit all targets. This is a known issue.
+        removeCondition(target, 'Safeguard')
+        log.add(`${target.species}'s safeguard was removed`)
+      }
+      return log
+    },
+    onAfterMoveOnce: ({field, targetPrefix}) => {
+      // Break screens
+      const log = new Log()
+      if (field.sides[targetPrefix].reflect) {
+        log.add('The reflected barrier shattered')
+        field.sides[targetPrefix].reflect = 0
+      }
+      if (field.sides[targetPrefix].lightscreen) {
+        log.add('The light screen shattered')
+        field.sides[targetPrefix].lightscreen = 0
+      }
+      return log
+    }
   },
   'Shadow Storm': {
     name: 'Shadow Storm', type: 'Shadow',
