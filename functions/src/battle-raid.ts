@@ -1499,6 +1499,47 @@ export const raid_tank = functions.https.onCall(async (data, context) => {
   })
 })
 
+/** Allows a host to remove a player. */
+export const raid_remove = functions.https.onCall(async (data: F.RaidRemove.Req, context): Promise<F.RaidRemove.Res> => {
+  const userId = context.auth!.uid
+  const {raidId, playerId} = data
+
+  /** If players are using raid removals for bad, don't let them. */
+  const badActors: string[] = []
+
+  if (badActors.includes(userId)) {
+    throw new functions.https.HttpsError('failed-precondition', '')
+  }
+
+  const doc = await db.collection('raids').doc(raidId).get()
+  const raid = doc.data() as DbRaid
+  if (raid.state !== CREATED) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You cannot change this for as the raid is set in stone.')
+  }
+  if (raid.host !== userId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Only the host can do this.')
+  }
+  if (!playerId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Failed precondition.')
+  }
+  if (!raid.playerList.includes(playerId)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Failed precondition 2.')
+  }
+
+  await db.collection('raids').doc(raidId).update({
+    [`players.${playerId}`]: FieldValue.delete(),
+    ['playerList']: FieldValue.arrayRemove(playerId)
+  })
+
+  return {
+    removed: true,
+  }
+})
+
 /**
  * This can now be pulled in directly through Users.Doc.raidActive
  * @deprecated
@@ -1838,7 +1879,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .where('state', '==', COMPLETED)
     .where('log', '==', '') // Empty string
     .get()
-  console.log(`There are ${stalledRaids.docs} stalled raids`)
+  console.log(`There are ${stalledRaids.docs.length} stalled raids`)
   for (const doc of stalledRaids.docs) {
     const raid = doc.data() as DbRaid
     // Reset them
@@ -1871,7 +1912,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     .where('log', '==', '') // Empty string
     .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))
     .get()
-  console.log(`There are ${brokenRaids.docs} broken raids`)
+  console.log(`There are ${brokenRaids.docs.length} broken raids`)
   for (const doc of brokenRaids.docs) {
     const raid = doc.data() as DbRaid
     // Reset them

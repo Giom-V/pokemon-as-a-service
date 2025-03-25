@@ -913,6 +913,17 @@ export namespace F {
     }
   }
 
+  export namespace RaidRemove {
+    export interface Req {
+      raidId: string
+      playerId: string
+    }
+
+    export interface Res {
+      removed: boolean
+    }
+  }
+
   export namespace RaidSelect {
     export interface PlayerSelect {
       raidId: string
