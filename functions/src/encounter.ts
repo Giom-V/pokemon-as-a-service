@@ -846,6 +846,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Skiddo, {gate: CATCH_CHARM_BW, item: ['houndoomite'], weather: 'Sunny'}, p))
   list.push(...addIf(P.Pancham, {gate: CATCH_CHARM_BW, item: ['lucarioite'], weather: 'Cloudy'}, p))
   list.push(...addIf(P.Bergmite, {gate: CATCH_CHARM_BW, item: ['abomasnowite'], weather: 'Snow'}, p))
+  list.push(...addIf(P.Bergmite, {gate: CATCH_CHARM_BW, event: 'GLACIER', count: 10}, p))
   list.push(...addIf(Potw(P.Furfrou, {form: 'natural'}), {gate: CATCH_CHARM_BW, item: ['kangaskhanite']}, p))
   list.push(...addIf(P.Hawlucha, {gate: CATCH_CHARM_BW, item: ['medichamite']}, p))
   list.push(...addIf(P.Goomy, {gate: CATCH_CHARM_BW, item: ['garchompite']}, p))

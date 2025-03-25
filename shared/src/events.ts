@@ -314,6 +314,18 @@ export const Events = {
       return date.month() === 2 && date.date() === 14
     }
   }),
+  'GLACIER': assert<Event>({
+    title: 'Glacier Day',
+    description: 'Whether shaken or stirred, ice is really nice.',
+    frequentSpecies: [P.Bergmite],
+    encounterHoldItems: ['nevermeltice'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 2 && date.date() === 21
+    }
+  }),
   'TRANSDAY': assert<Event>({
     title: 'Trans Day of Visibility',
     description: 'Celebrate and see people around you for who they are.',
