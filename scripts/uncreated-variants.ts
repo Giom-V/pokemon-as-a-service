@@ -43,60 +43,23 @@ var0set.forEach((pkmn: PokemonDoc) => {
 console.log(`Exploit variant: ${var0set.size} / ${Object.keys(pokemon.datastore).length}`)
 console.log()
 
-/// VAR1
-const var1set = new Set<PokemonDoc>()
-Object.values(pokemon.datastore).forEach(pokemon => {
-    if (pokemon.novelMoves && pokemon.novelMoves.length === 2) {
-        var1set.add(pokemon)
+const MAX_VAR = 5
+const labels = ['Explot', 'One', 'Two', 'Three', 'Four', 'Five']
+let totalVariants = 0
+for (let i = 1; i < MAX_VAR; i++) {
+  const varSet = new Set<PokemonDoc>()
+  Object.values(pokemon.datastore).forEach(pokemon => {
+    if (pokemon.novelMoves && pokemon.novelMoves.length === i + 1) {
+        varSet.add(pokemon)
     }
-})
+  })
 
-var1set.forEach((pkmn: PokemonDoc) => {
-    console.log(`${pkmn.species} var2 (${pkmn.type1} / ${pkmn.type2})`)
-})
-console.log(`One variant: ${var1set.size} / ${Object.keys(pokemon.datastore).length}`)
-console.log('')
+  varSet.forEach((pkmn: PokemonDoc) => {
+      console.log(`${pkmn.species} var${i + 1} (${pkmn.type1} / ${pkmn.type2})`)
+  })
+  console.log(`${labels[i]} variant: ${varSet.size} / ${Object.keys(pokemon.datastore).length}`)
+  console.log('')
+  totalVariants =+ varSet.size * i
+}
 
-/// VAR2
-const var2set = new Set<PokemonDoc>()
-Object.values(pokemon.datastore).forEach(pokemon => {
-    if (pokemon.novelMoves && pokemon.novelMoves.length === 3) {
-        var2set.add(pokemon)
-    }
-})
-
-var2set.forEach((pkmn: PokemonDoc) => {
-    console.log(`${pkmn.species} var3 (${pkmn.type1} / ${pkmn.type2})`)
-})
-console.log(`Two variant: ${var2set.size} / ${Object.keys(pokemon.datastore).length}`)
-console.log('')
-
-/// VAR3
-const var3set = new Set<PokemonDoc>()
-Object.values(pokemon.datastore).forEach(pokemon => {
-    if (pokemon.novelMoves && pokemon.novelMoves.length === 4) {
-        var3set.add(pokemon)
-    }
-})
-
-var3set.forEach((pkmn: PokemonDoc) => {
-    console.log(`${pkmn.species} var4 (${pkmn.type1} / ${pkmn.type2})`)
-})
-console.log(`Three variants: ${var3set.size} / ${Object.keys(pokemon.datastore).length}`)
-console.log('')
-
-/// VAR4
-const var4set = new Set<PokemonDoc>()
-Object.values(pokemon.datastore).forEach(pokemon => {
-    if (pokemon.novelMoves && pokemon.novelMoves.length === 5) {
-        var4set.add(pokemon)
-    }
-})
-
-var4set.forEach((pkmn: PokemonDoc) => {
-    console.log(`${pkmn.species} var5 (${pkmn.type1} / ${pkmn.type2})`)
-})
-console.log(`Four variants: ${var4set.size} / ${Object.keys(pokemon.datastore).length}`)
-console.log('')
-
-console.log(`Total variants #: ${var1set.size + var2set.size * 2 + var3set.size * 3 + var4set.size * 4}`)
+console.log(`Total variants #: ${totalVariants}`)
