@@ -8,17 +8,17 @@ export type PwtTrainer =
   // Kanto
   //   > Gym Leaders
   'Brock' | 'Misty' | 'Lt. Surge' | 'Erika' | 'Sabrina' | 'Koga' | 'Blaine' |
-  'Giovanni'
+  'Giovanni' |
   //   > Villain
   // 'Rocket_Grass', ....
   //   > Elite Four
-  // 'Lance', 'Bruno', 'Loreli', 'Agatha',
+  'Loreli' | 'Bruno' | 'Agatha' | 'Lance' |
   //   > Rival
-  // 'Blue', 'Green', 'Trace',
+  'Blue' | 'Trace' | 'Green' |
   //   > Hero
-  // 'Red', 'Yellow', 'Chase', 'Elaine', 
+  'Red' | 'Yellow' |
   //   > Ace Trainer
-  // 'Professor Oak',
+  'Professor Oak'
   //   > Rising Trainer
   // '?'
 
@@ -106,6 +106,56 @@ export const PwtDialogs: TPwtDialog = {
     victory: 'Game, set, match.',
     defeat: 'I remember losing like this once. It was a life-changing moment.',
   },
+  'Loreli': {
+    intro: 'I know everything I need to defeat you.',
+    victory: 'Your skills were inadequate',
+    defeat: "I'm chilled!"
+  },
+  'Bruno': {
+    intro: 'Are you ready for the fight of your life?',
+    victory: 'Your moves lack disclipline.',
+    defeat: 'Your moves are very discliplined!',
+  },
+  'Agatha': {
+    intro: 'Hehehe are you ready for the battle of your life?',
+    victory: 'Your moves lack soul.',
+    defeat: "This battle is haunting!",
+  },
+  'Lance': {
+    intro: 'Welcome to this match. Best of luck!',
+    victory: 'Now you see why I\'m the champion.',
+    defeat: 'Only a few trainers have defeated me. Good job!',
+  },
+  Blue: {
+    intro: 'This is going to be a lot of fun.',
+    victory: 'Ha! Smell ya later.',
+    defeat: "Well, well. Seems like I've been bested.",
+  },
+  Trace: {
+    intro: "Hey, let's have fun today.",
+    victory: 'Wow that was fun. Good game.',
+    defeat: 'Ah, well. I will try better next time.',
+  },
+  Green: {
+    intro: 'I must win this match.',
+    victory: 'Phew, that was closer than I thought.',
+    defeat: "I cannot believe I've lost.",
+  },
+  Red: {
+    intro: '...',
+    victory: '...',
+    defeat: '..!',
+  },
+  Yellow: {
+    intro: "Hey there!",
+    victory: "Wow that was a fun match.",
+    defeat: "Wow you did a great job!"
+  },
+  'Professor Oak': {
+    intro: "I'm excited to test your progress.",
+    victory: "Ah you did fine. I can help you with more training.",
+    defeat: "You have exceeded my expectations!",
+  },
 }
 
 type TPwtSelection = {
@@ -145,6 +195,48 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
+  'Loreli': {
+    // trainerClass: ['ELITE_FOUR', 'KANTO'],
+    trainerClass: [], // Inactive for now
+    requirement: CATCH_CHARM_RBY,
+  },
+  'Bruno': {
+    // trainerClass: ['ELITE_FOUR', 'KANTO'],
+    trainerClass: [], // Inactive for now
+    requirement: CATCH_CHARM_RBY,
+  },
+  'Agatha': {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Lance: {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Blue: {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Trace: {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Green: {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Red: {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Yellow: {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
+  'Professor Oak': {
+    trainerClass: [],
+    requirement: CATCH_CHARM_RBY,
+  },
 }
 
 type TPwtBattle = {
@@ -159,7 +251,6 @@ const gold10P = (keySilver, keyGold) => {
   ]
 }
 
-// FIXME: Use variants
 export const PwtBattles: TPwtBattle = {
   Brock: {
     allPokemon: [{
@@ -608,6 +699,366 @@ export const PwtBattles: TPwtBattle = {
       item: ['softsand', 'tm-Earthquake']
     }
   },
+  Loreli: {
+    allPokemon: [{
+      species: Pokemon(P.Dewgong,{variant:2}),
+    }, {
+      species: Pokemon(P.Cloyster,{variant:2}),
+      heldItem: 'kingsrock',
+    },{
+      species: Pokemon(P.Slowbro,{variant:2}),
+    },{
+      species: Pokemon(P.Jynx,{variant:2}),
+      heldItem: 'twistedspoon',
+    },{
+      species: Pokemon(P.Lapras,{variant:2}),
+      heldItem: 'cheri',
+    },{
+      species: Pokemon(P.Piloswine,{variant:2}),
+      heldItem: 'tr-Hail',
+    },{
+      species: Pokemon(P.Sandslash,{variant:2,form:'alolan'}),
+    },{
+      // From Pokemon Puzzle League
+      species: Pokemon(P.Poliwhirl,{variant:2}),
+      heldItem: 'eviolite',
+    },{
+      // From Pokemon Adventures
+      species: Pokemon(P.Politoed,{variant:2}),
+      heldItem: 'mysticwater',
+    }],
+    prizes: {
+      item: ['nevermeltice'],
+    }
+  },
+  Bruno: {
+    allPokemon: [{
+      species: Pokemon(P.Onix,{variant:1}),
+      heldItem: 'rindo',
+    },{
+      species: Pokemon(P.Hitmonchan,{variant:1}),
+      heldItem: 'blackbelt',
+    },{
+      species: Pokemon(P.Hitmonlee,{variant:1}),
+      heldItem: 'blackbelt',
+    },{
+      species: Pokemon(P.Machamp,{variant:1}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Onix,{variant:2}),
+      heldItem: 'rindo',
+    },{
+      species: Pokemon(P.Hitmontop,{variant:1}),
+    },{
+      species: Pokemon(P.Steelix,{variant:1}),
+    },{
+      species: Pokemon(P.Hariyama,{variant:1}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Lucario,{variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Poliwrath,{variant:1}),
+      heldItem: 'mysticwater',
+    },{
+      species: Pokemon(P.Golem,{variant:1,form:'alolan'}),
+      heldItem: 'airballoon'
+    },{
+      // From the TCG
+      species: Pokemon(P.Ursaring,{variant:1}),
+      heldItem: 'tr-Work Up',
+    }],
+    prizes: {
+      // pokegearId: // TODO
+      item: ['blackbelt'],
+    }
+  },
+  Agatha: {
+    allPokemon: [{
+      species: Pokemon(P.Gengar, {variant:3}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Golbat, {variant:3}),
+      heldItem: 'eviolite',
+    },{
+      species: Pokemon(P.Arbok, {variant:3}),
+      heldItem: 'blacksludge',
+    },{
+      species: Pokemon(P.Haunter, {variant:3}),
+      heldItem: 'eviolite',
+    },{
+      species: Pokemon(P.Misdreavus, {variant:3}),
+    },{
+      species: Pokemon(P.Crobat, {variant:3}),
+    },{
+      species: Pokemon(P.Weezing, {variant:3}),
+    },{
+      species: Pokemon(P.Marowak, {variant:3,form:'alolan'}),
+    },{
+      species: Pokemon(P.Gengar, {variant:3}),
+      heldItem: 'gengarite',
+    }],
+    prizes: {
+      item: ['spelltag'],
+    },
+  },
+  Lance: {
+    allPokemon: [{
+      species: Pokemon(P.Gyarados, {variant: 4}),
+    }, {
+      species: Pokemon(P.Dragonair, {variant: 4}),
+      heldItem: 'eviolite',
+    }, {
+      species: Pokemon(P.Aerodactyl, {variant: 4}),
+    },{
+      species: Pokemon(P.Dragonite, {variant: 4}),
+      heldItem: 'persim',
+    },{
+      species: Pokemon(P.Charizard, {variant: 4}),
+      heldItem: 'charti',
+    },{
+      species: Pokemon(P.Kingdra, {variant: 4}),
+      heldItem: 'scopelens',
+    },{
+      species: Pokemon(P.Salamence, {variant: 4}),
+      heldItem: 'lum',
+    },{
+      species: Pokemon(P.Garchomp, {variant: 4}),
+    },{
+      species: Pokemon(P.Altaria, {variant: 4}),
+    },{
+      species: Pokemon(P.Hydreigon, {variant: 4}),
+      heldItem: 'whiteherb',
+    },{
+      species: Pokemon(P.Haxorus, {variant: 4}),
+      heldItem: 'choicescarf',
+    },{
+      species: Pokemon(P.Flygon, {variant: 4}),
+      heldItem: 'powerherb',
+    },{
+      species: Pokemon(P.Exeggutor, {variant: 4,form:'alolan'}),
+    },{
+      // From Anime
+      species: Pokemon(P.Gyarados, {variant: 4,shiny: true}),
+    },{
+      // From manga
+      species: Pokemon(P.Tyranitar, {variant: 4}),
+      heldItem: 'chople',
+    },{
+      // From TCG
+      species: Pokemon(P.Ampharos, {variant: 4}),
+    },],
+    prizes: {
+      item: ['bignugget', 'tm-Dragon Rage'],
+    }
+  },
+  Blue: {
+    allPokemon: [{
+      species: Pokemon(P.Pidgeot, {variant:5}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Alakazam, {variant:5}),
+      heldItem: 'focusband',
+    },{
+      species: Pokemon(P.Rhydon, {variant:5}),
+    },{
+      species: Pokemon(P.Exeggutor, {variant:5}),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gyarados, {variant:5}),
+      heldItem: 'kingsrock',
+    },{
+      species: Pokemon(P.Charizard, {variant:5}),
+      heldItem: 'charizarditey'
+    },{
+      species: Pokemon(P.Sandslash, {variant:5}),
+    },{
+      species: Pokemon(P.Ninetales, {variant:5}),
+    },{
+      species: Pokemon(P.Magneton, {variant:5}),
+    },{
+      species: Pokemon(P.Cloyster, {variant:5}),
+    },{
+      species: Pokemon(P.Umbreon, {variant:5}),
+    },{
+      species: Pokemon(P.Heracross, {variant:4}),
+    },{
+      species: Pokemon(P.Tyranitar, {variant:4}),
+    },{
+      species: Pokemon(P.Arcanine, {variant:5}),
+      heldItem: 'expertbelt',
+    },{
+      species: Pokemon(P.Machamp, {variant:5}),
+      heldItem: 'ironball',
+    },{
+      species: Pokemon(P.Rhyperior, {variant:4}),
+    },{
+      species: Pokemon(P.Aerodactyl, {variant:5}),
+      heldItem: 'choiceband',
+    },{
+      species: Pokemon(P.Tauros, {variant:5}),
+    },{
+      // Gary Oak
+      species: Pokemon(P.Electivire, {variant:5}),
+      heldItem: 'magnet',
+    },{
+      species: Pokemon(P.Hatterene, {variant:4}),
+      heldItem: 'assaultvest',
+    },{
+      species: Pokemon(P.Kingler, {variant:5}),
+    },{
+      species: Pokemon(P.Nidoking, {variant:5}),
+    },{
+      species: Pokemon(P.Dodrio, {variant:5}),
+    },{
+      species: Pokemon(P.Nidoqueen, {variant:5}),
+    },{
+      species: Pokemon(P.Scizor, {variant:5}),
+    },{
+      species: Pokemon(P.Magmortar, {variant:5}),
+    },{
+      species: Pokemon(P.Golem, {variant:5}),
+    },],
+    prizes: {
+      item: ['bignugget', 'tm-Earthquake'],
+    }
+  },
+  Trace: {
+    allPokemon: [{
+      species: Pokemon(P.Pidgeot, {variant: 5}),
+      heldItem: 'pidgeotite',
+    },{
+      species: Pokemon(P.Vileplume, {variant: 5}),
+    },{
+      species: Pokemon(P.Marowak, {variant: 5}),
+    },{
+      species: Pokemon(P.Rapidash, {variant: 5}),
+    },{
+      species: Pokemon(P.Slowbro, {variant: 5}),
+    },{
+      species: Pokemon(P.Jolteon, {variant: 5}),
+    },{
+      species: Pokemon(P.Raichu, {variant: 5}),
+    },],
+    prizes: {
+      item: ['bignugget'],
+    }
+  },
+  Green: {
+    allPokemon: [{
+      species: Pokemon(P.Clefable, {variant: 5}),
+    },{
+      species: Pokemon(P.Gengar, {variant: 5}),
+    },{
+      species: Pokemon(P.Victreebel, {variant: 5}),
+    },{
+      species: Pokemon(P.Ninetales, {variant: 5}),
+    },{
+      species: Pokemon(P.Kangaskhan, {variant: 5}),
+    },{
+      species: Pokemon(P.Blastoise, {variant: 5}),
+      heldItem: 'blastoiseite',
+    },{
+      species: Pokemon(P.Wigglytuff, {variant: 5}),
+    },{
+      species: Pokemon(P.Granbull, {variant: 5}),
+    },{
+      species: Pokemon(P.Ditto, {variant: 5}),
+    },{
+      species: Pokemon(P.Nidoqueen, {variant: 5}),
+    },{
+      species: Pokemon(P.Beedrill, {variant: 5}),
+    },{
+      species: Pokemon(P.Kingdra, {variant: 5}),
+    },{
+      species: Pokemon(P.Alakazam, {variant: 5}),
+    },],
+    prizes: {
+      item: ['bignugget'],
+    }
+  },
+  Red: {
+    allPokemon: [{
+      species: Pokemon(P.Poliwrath, {variant:5}),
+    },{
+      species: Pokemon(P.Venusaur, {variant:5}),
+      heldItem: 'venusaurite',
+    },{
+      species: Pokemon(P.Pikachu, {variant:5}),
+      heldItem: 'lightball',
+    },{
+      species: Pokemon(P.Snorlax, {}),
+      heldItem: 'assaultvest',
+    },{
+      species: Pokemon(P.Gyarados, {variant:5}),
+    },{
+      species: Pokemon(P.Aerodactyl, {variant:5}),
+    },{
+      species: Pokemon(P.Nidoking, {variant:5}),
+    },{
+      species: Pokemon(P.Dugtrio, {variant:5}),
+    },{
+      species: Pokemon(P.Espeon, {variant:5}),
+    },{
+      species: Pokemon(P.Sandslash, {variant:5}),
+    },{
+      species: Pokemon(P.Victreebel, {variant:5}),
+    },{
+      species: Pokemon(P.Fearow, {variant:5}),
+    },{
+      species: Pokemon(P.Parasect, {variant:5}),
+    },{
+      species: Pokemon(P.Butterfree, {variant:5}),
+    },{
+      species: Pokemon(P.Lapras, {variant:5}),
+    },{
+      species: Pokemon(P.Charizard, {variant:5}),
+      heldItem: 'charizarditex',
+    },{
+      species: Pokemon(P.Blastoise, {variant:5}),
+      heldItem: 'blastoiseite',
+    },],
+    prizes: {
+      item: ['bignugget'],
+    }
+  },
+  Yellow: {
+    allPokemon: [{
+      species: Pokemon(P.Pikachu, {variant:2}),
+      heldItem: 'lightball',
+    },{
+      species: Pokemon(P.Raticate, {variant:2}),
+    },{
+      species: Pokemon(P.Dodrio, {variant:2}),
+    },{
+      species: Pokemon(P.Golem, {variant:2}),
+    },{
+      species: Pokemon(P.Omastar, {variant:2}),
+    },{
+      species: Pokemon(P.Butterfree, {variant:2}),
+    },],
+    prizes: {
+      item: ['lightball'],
+    }
+  },
+  'Professor Oak': {
+    allPokemon: [{
+      species: Pokemon(P.Mew, {variant: 1}),
+    }, {
+      species: Pokemon(P.Nidorino, {variant:1}),
+    }, {
+      species: Pokemon(P.Pidgeot, {variant:1}),
+    }, {
+      species: Pokemon(P.Rotom, {variant:1}),
+    }, {
+      species: Pokemon(P.Dragonite, {variant:1}),
+    }, {
+      species: Pokemon(P.Seaking, {variant:1}),
+    }],
+    prizes: {
+      item: ['miracleseed', 'mysticwater', 'charcoal'],
+    }
+  },
 }
 
 /** A fusion of TradingCard specs, PokeGear specs, and Chatbot prompt. */
@@ -753,6 +1204,95 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Giovanni', `a Ground-type gym leader. You live in Veridian City in the Kanto region.
       You are 40ish years old. You secretly work for Team Rocket, but don't tell anyone. You had a son but abandoned him.`)
   },
+  PKGR_BRUNO: {
+    key: 'bruno',
+    name: 'Bruno',
+    subtitle: 'Elite Four',
+    body: 'He has a burning passion to battle the best trainers.',
+    color: 'silver',
+    image: '/images/sprites/trading/bruno.png',
+    pic: '/images/sprites/quests/face-bruno.png',
+    description: 'A member of the Elite Four. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Machamp'],
+    systemPrompt: buildSystemPrompt('Bruno', `a Fighting-type Elite Four. You work at the Indigo League, taking on
+      trainers from both the Kanto and Johto regions. You are very disciplined and enjoy sparring.`),
+  },
+  PKGR_LORELI: {
+    key: 'loreli',
+    name: 'Loreli',
+    subtitle: 'Elite Four',
+    body: 'Her battle style is as tough as ice.',
+    color: 'silver',
+    image: '/images/sprites/trading/loreli.png',
+    pic: '/images/sprites/quests/face-loreli.png',
+    description: 'A member of the Elite Four. Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Lapras'],
+    systemPrompt: buildSystemPrompt('Loreli', `an Ice-type Elite Four. You work at the Indigo League, taking on
+      trainers from the Kanto region. You are analytical and cold, but can be as relaxed as water.`),
+  },
+  PKGR_AGATHA: {
+    key: 'agatha', name: 'Agatha', subtitle: 'Elite Four',
+    body: 'A skilled trainer from another generation.',
+    color: 'silver', image: '/images/sprites/trading/agatha.png', pic: '/images/sprites/quests/face-agatha.png',
+    description: 'A member of the Elite Four. Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Gengar'],
+    systemPrompt: buildSystemPrompt('Agatha', `a Ghost-type Elite Four. You work at the Indigo League, taking on
+      trainers from the Kanto region. You are sarcastic yet soulful.`),
+  },
+  PKGR_LANCE: {
+    key: 'lance', name: 'Lance', subtitle: 'Elite Four',
+    body: 'A champion and dragon tamer.',
+    color: 'silver', image: '/images/sprites/trading/lance.png', pic: '/images/sprites/quests/face-lance.png',
+    description: 'A member of the Elite Four. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Dragonite'],
+    systemPrompt: buildSystemPrompt('Lance', `a Dragon-type Elite Four. You work at the Indigo League, taking on
+      trainers from the Kanto and Johto regions. You are confident.`),
+  },
+  PKGR_BLUE: {
+    key: 'blue', name: 'Blue', subtitle: 'Elite Four',
+    body: 'A champion of famed origins.',
+    color: 'silver', image: '/images/sprites/trading/blue.png', pic: '/images/sprites/quests/face-blue.png',
+    description: 'A gym leader from Viridian City. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Rhydon'],
+    systemPrompt: buildSystemPrompt('Gary', `a Ground-type gym leader. You live in Viridian City, taking on
+      trainers from the Kanto and Johto regions. You are young and a bit rash. Your grandfather is Professor Oak.`),
+  },
+  PKGR_TRACE: {
+    key: 'trace', name: 'Trace', subtitle: 'Ace Trainer',
+    body: 'A spirited young trainer from Pallet Town.',
+    color: 'silver', image: '/images/sprites/trading/trace.png', pic: '/images/sprites/quests/face-trace.png',
+    description: 'A young boy. Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Eevee'],
+    systemPrompt: buildSystemPrompt('Trace', `a young boy. You live in Pallet Town, taking on
+      trainers and gym leaders from Kanto. You are young and a bit nervous.`),
+  },
+  PKGR_GREEN: {
+    key: 'green', name: 'Green', subtitle: 'Pokédex Holder',
+    body: 'An expert in Pokémon evolution.',
+    color: 'silver', image: '/images/sprites/trading/green.png', pic: '/images/sprites/quests/face-green.png',
+    description: 'Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Mewtwo'],
+    systemPrompt: buildSystemPrompt('Green', `a Pokédex holder. You live in Cerulean City, taking on
+      trainers from Kanto. You are bold and determined. You are an orphan.`),
+  },
+  PKGR_YELLOW: {
+    key: 'yellow', name: 'Yellow', subtitle: 'Pokédex Holder',
+    body: 'A famous trainer with a Pikachu.',
+    color: 'silver', image: '/images/sprites/trading/yellow.png', pic: '/images/sprites/quests/face-yellow.png',
+    description: 'Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Pikachu'],
+    systemPrompt: buildSystemPrompt('Yellow', `a trainer. You venture around the Kanto region.
+      You are young and a bit rash. You have a deep connection to your Pokémon.`),
+  },
+  PKGR_RED: {
+    key: 'red', name: 'Red', subtitle: 'Pokédex Holder',
+    body: 'A famous trainer who has traveled around the world.',
+    color: 'silver', image: '/images/sprites/trading/red.png', pic: '/images/sprites/quests/face-red.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Charizard'],
+    systemPrompt: buildSystemPrompt('Red', `a Pokémon champion. You venture to different regions.
+      You are young and quiet. You don't say very much.`),
+  },
 }
 
 TradingCardRegistry['PKGR_BROCK_GOLD'] = buildGoldCard('PKGR_BROCK',
@@ -771,4 +1311,21 @@ TradingCardRegistry['PKGR_BLAINE_GOLD'] = buildGoldCard('PKGR_BLAINE',
   'Some say he was recruited to do unethical scietific experiments.')
 TradingCardRegistry['PKGR_GIOVANNI_GOLD'] = buildGoldCard('PKGR_GIOVANNI',
   'He is known as the Big Boss of Team Rocket.')
-
+TradingCardRegistry['PKGR_BRUNO_GOLD'] = buildGoldCard('PKGR_BRUNO',
+  'He is known to rest at the Ember Spa to recover from fights.')
+TradingCardRegistry['PKGR_LORELI_GOLD'] = buildGoldCard('PKGR_LORELI',
+  'When she needs to relax, she returns to her island villa.')
+TradingCardRegistry['PKGR_AGATHA_GOLD'] = buildGoldCard('PKGR_AGATHA',
+  'She once had an exciting fight with a professor named Oak.')
+TradingCardRegistry['PKGR_LANCE_GOLD'] = buildGoldCard('PKGR_LANCE',
+  'He once took on Team Rocket.')
+TradingCardRegistry['PKGR_BLUE_GOLD'] = buildGoldCard('PKGR_BLUE',
+  'He was once the Kanto Champion for a few minutes.')
+TradingCardRegistry['PKGR_GREEN_GOLD'] = buildGoldCard('PKGR_BLUE',
+  'She has a personal vendetta with Team Rocket.')
+TradingCardRegistry['PKGR_YELLOW_GOLD'] = buildGoldCard('PKGR_BLUE',
+  'Her Pikachu is cute!')
+TradingCardRegistry['PKGR_TRACE_GOLD'] = buildGoldCard('PKGR_BLUE',
+  'He was inspired by Blue to become a Pokémon trainer.')
+TradingCardRegistry['PKGR_RED_GOLD'] = buildGoldCard('PKGR_RED',
+  'He is the Pokémon champion of Kanto.')
