@@ -296,8 +296,8 @@ export const Events = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      // February 21 2024
-      return date.month() === 1 && date.date() === 21
+      // March 4 2025
+      return date.month() === 2 && date.date() === 4
     }
   }),
   'PIDAY': assert<Event>({
@@ -353,7 +353,7 @@ export const Events = {
     }
   }),
   'EASTER': assert<Event>({
-    title: 'EASTER',
+    title: 'Easter',
     description: 'Pastel eggs are everywhere, but chocolate is inside??',
     frequentSpecies: [P.Buneary],
     encounterHoldItems: ['ragecandybar'],
@@ -361,8 +361,8 @@ export const Events = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      // March 31st 2024
-      return date.month() === 2 && date.date() === 31
+      // April 20 2025
+      return date.month() === 3 && date.date() === 20
     }
   }),
   'CLOUD_NEXT': assert<Event>({
@@ -434,8 +434,8 @@ export const Events = {
     shinyRate: 1.25,
     isActive: (user) => {
       const date = getLocalTime(user)
-      // May 14-16 2024
-      return date.month() === 4 && date.date() >= 14 && date.date() <= 16
+      // May 20-21 2025
+      return date.month() === 4 && date.date() >= 20 && date.date() <= 21
     }
   }),
   'MOTHERS_DAY': assert<Event>({
