@@ -64,8 +64,20 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     key: 'GYM_LEADER',
     label: 'Gym Leader',
   }, {
+    key: 'ELITE_FOUR',
+    label: 'Elite Four',
+  }, {
+    key: 'RIVAL',
+    label: 'Rival',
+  }, {
+    key: 'ACE_TRAINER',
+    label: 'Ace Trainer',
+  }, {
+    key: 'HERO',
+    label: 'Hero',
+  }, {
     key: 'KANTO',
-    label: 'Kanto',
+    label: 'Kanto Trainer',
   }]
   exec = {
     initiateBattle: false,
