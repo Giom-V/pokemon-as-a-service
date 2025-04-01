@@ -12,7 +12,7 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Magnemite
+  P.Quaxly,
 ]
 
 /**
@@ -20,12 +20,10 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Potw(P.Magnemite, {var: 1}),
-  Potw(P.Magnemite, {var: 2}),
-  Potw(P.Magneton, {var: 1}),
-  Potw(P.Magneton, {var: 2}),
-  Potw(P.Magnezone, {var: 1}),
-  Potw(P.Magnezone, {var: 2}),
+  Potw(P.Quaxly, {var: 1}),
+  Potw(P.Quaxly, {var: 2}),
+  Potw(P.Quaxly, {var: 3}),
+  Potw(P.Quaxly, {var: 4}),
 ]
 
 export const history: BadgeId[] = [
@@ -564,4 +562,10 @@ export const history: BadgeId[] = [
   Potw(P.Klawf, {var: 2}),
   Potw(P.Klawf, {var: 3}),
   Potw(P.Klawf, {var: 4}),
+  Potw(P.Magnemite, {var: 1}),
+  Potw(P.Magnemite, {var: 2}),
+  Potw(P.Magneton, {var: 1}),
+  Potw(P.Magneton, {var: 2}),
+  Potw(P.Magnezone, {var: 1}),
+  Potw(P.Magnezone, {var: 2}),
 ]
