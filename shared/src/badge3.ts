@@ -625,9 +625,9 @@ export class Badge {
     return `potw-${this.id.toString().padStart(3, '0')}`
     + (form ? `-${form.replace('?', 'question')}` : '')
     + (gender !== '' ? `-${gender}` : '')
-    // + (shiny ? `-shiny` : '') as BadgeId
+    + (shiny ? `-shiny` : '') as BadgeId
     // April Fools!
-    + '-shiny' as BadgeId
+    // + '-shiny' as BadgeId
   }
 
   /**

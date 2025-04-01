@@ -230,14 +230,15 @@ export class SpritePokemonComponent implements OnChanges {
         this.alt = pkmnBadge.toLabel()
         this.var = pkmnBadge.personality.variant
         this.classes = (() => {
+          const clist = []
           // April Fools!
-          const clist = ['shiny']
+          // const clist = ['shiny']
           if (this.var !== undefined) {
             clist.push(`var${this.var}`)
           }
-          // if (pkmnBadge.personality.shiny) {
-            // clist.push('shiny')
-          // }
+          if (pkmnBadge.personality.shiny) {
+            clist.push('shiny')
+          }
           if (this.animate) {
             clist.push('animate')
           }
