@@ -10543,12 +10543,12 @@ export const Movepool: Movepool = {
     flavor: `The user consumes its berry and boosts its defense.`,
     onBeforeMove: ({caster, move}) => {
       const log = new Log()
-      if (!caster.heldItem) {
+      if (!caster.heldItem || !caster.heldItemKey) {
         log.add(`It failed...`)
         move.failed = true
       }
       const key = caster.heldItemKey!
-      if (ITEMS[key].category !== 'berry') {
+      if (ITEMS[key]?.category !== 'berry') {
         log.add('It failed...')
         move.failed = true
       }
