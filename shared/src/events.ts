@@ -326,6 +326,19 @@ export const Events = {
       return date.month() === 2 && date.date() === 21
     }
   }),
+  'CHINCHILLA': assert<Event>({
+    title: 'Chinchilla Day',
+    description: 'They are like mice, but better somehow.',
+    frequentSpecies: [P.Minccino],
+    encounterHoldItems: ['tmm_minccino'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // Every March 23rd
+      return date.month() === 2 && date.date() === 23
+    }
+  }),
   'TRANSDAY': assert<Event>({
     title: 'Trans Day of Visibility',
     description: 'Celebrate and see people around you for who they are.',
@@ -724,6 +737,18 @@ export const Events = {
       // 10 23, b/w 6 & 6
       return date.month() === 9 && date.date() === 23
         && date.hour() >= 6 && date.hour() <= 18
+    }
+  }),
+  'WOMBAT': assert<Event>({
+    title: 'World Wombat Day',
+    description: 'These are fascinating animals who come from Australia.',
+    frequentSpecies: [P.Komala], // I guess
+    encounterHoldItems: ['tmm_komala'],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // October 22nd
+      return date.month() === 9 && date.date() === 22
     }
   }),
   'CATDAY': assert<Event>({
