@@ -196,45 +196,43 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   'Loreli': {
-    // trainerClass: ['ELITE_FOUR', 'KANTO'],
-    trainerClass: [], // Inactive for now
+    trainerClass: ['ELITE_FOUR', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   'Bruno': {
-    // trainerClass: ['ELITE_FOUR', 'KANTO'],
-    trainerClass: [], // Inactive for now
+    trainerClass: ['ELITE_FOUR', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   'Agatha': {
-    trainerClass: [],
+    trainerClass: ['ELITE_FOUR', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   Lance: {
-    trainerClass: [],
+    trainerClass: ['ELITE_FOUR', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   Blue: {
-    trainerClass: [],
+    trainerClass: ['RIVAL', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   Trace: {
-    trainerClass: [],
+    trainerClass: ['RIVAL', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   Green: {
-    trainerClass: [],
+    trainerClass: ['RIVAL', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   Red: {
-    trainerClass: [],
+    trainerClass: ['HERO', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   Yellow: {
-    trainerClass: [],
+    trainerClass: ['HERO', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
   'Professor Oak': {
-    trainerClass: [],
+    trainerClass: ['ACE_TRAINER', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
 }
@@ -1090,11 +1088,12 @@ function buildSystemPrompt(name: string, content: string) {
     You know Pokemon generally. Use this data to answer questions as ${name}.`
 }
 
-function buildGoldCard(origKey, body: string): TradingCardRegistrant {
+function buildGoldCard(origKey, body: string, goldImage?: string): TradingCardRegistrant {
   return {
     ...TradingCardRegistry[origKey],
     color: 'gold',
     body,
+    image: goldImage ?? TradingCardRegistry[origKey].image,
   }
 }
 
@@ -1217,9 +1216,9 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Bruno', `a Fighting-type Elite Four. You work at the Indigo League, taking on
       trainers from both the Kanto and Johto regions. You are very disciplined and enjoy sparring.`),
   },
-  PKGR_LORELI: {
-    key: 'loreli',
-    name: 'Loreli',
+  PKGR_LORELEI: {
+    key: 'lorelei',
+    name: 'Lorelei',
     subtitle: 'Elite Four',
     body: 'Her battle style is as tough as ice.',
     color: 'silver',
@@ -1227,7 +1226,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     pic: '/images/sprites/quests/face-loreli.png',
     description: 'A member of the Elite Four. Ask her about Pokémon.',
     suggestedPrompts: ['Ask me about Lapras'],
-    systemPrompt: buildSystemPrompt('Loreli', `an Ice-type Elite Four. You work at the Indigo League, taking on
+    systemPrompt: buildSystemPrompt('Lorelei', `an Ice-type Elite Four. You work at the Indigo League, taking on
       trainers from the Kanto region. You are analytical and cold, but can be as relaxed as water.`),
   },
   PKGR_AGATHA: {
@@ -1310,10 +1309,11 @@ TradingCardRegistry['PKGR_KOGA_GOLD'] = buildGoldCard('PKGR_KOGA',
 TradingCardRegistry['PKGR_BLAINE_GOLD'] = buildGoldCard('PKGR_BLAINE',
   'Some say he was recruited to do unethical scietific experiments.')
 TradingCardRegistry['PKGR_GIOVANNI_GOLD'] = buildGoldCard('PKGR_GIOVANNI',
-  'He is known as the Big Boss of Team Rocket.')
+  'He is known as the Big Boss of Team Rocket.',
+  '/images/sprites/trading/giovanni.png')
 TradingCardRegistry['PKGR_BRUNO_GOLD'] = buildGoldCard('PKGR_BRUNO',
   'He is known to rest at the Ember Spa to recover from fights.')
-TradingCardRegistry['PKGR_LORELI_GOLD'] = buildGoldCard('PKGR_LORELI',
+TradingCardRegistry['PKGR_LORELEI_GOLD'] = buildGoldCard('PKGR_LORELEI',
   'When she needs to relax, she returns to her island villa.')
 TradingCardRegistry['PKGR_AGATHA_GOLD'] = buildGoldCard('PKGR_AGATHA',
   'She once had an exciting fight with a professor named Oak.')
