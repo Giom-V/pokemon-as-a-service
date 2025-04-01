@@ -474,6 +474,7 @@ export const alolaBuilder = {
       ['Egg Bomb', 'Hypnosis'],
       ['Outrage', 'Leech Seed'],
       ['Earthquake', 'Moonlight'],
+      ['Brutal Swing', 'Trick'],
     ],
   }),
   'potw-105-alolan': ensurePkmnBuilder({
@@ -501,6 +502,7 @@ export const alolaBuilder = {
         ['Thunder Punch', 'Iron Defense'],
         ['Throat Chop', 'Belly Drum'],
         ['Rock Slide', 'Focus Energy'],
+        ['Bonemerang', 'Ally Switch'],
       ],
   }),
   'potw-105-totem': ensurePkmnBuilder({
@@ -528,6 +530,7 @@ export const alolaBuilder = {
         ['Thunder Punch', 'Iron Defense'],
         ['Throat Chop', 'Belly Drum'],
         ['Rock Slide', 'Focus Energy'],
+        ['Bonemerang', 'Ally Switch'],
       ],
   }),
   'potw-722': ensurePkmnBuilder({

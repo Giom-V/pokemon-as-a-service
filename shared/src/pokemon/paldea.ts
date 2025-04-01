@@ -1972,6 +1972,7 @@ export const paldeaBuilder = {
       ['Flame Charge', 'Poison Powder'],
       ['Heat Crash', 'Whirlwind'],
       ['Zen Headbutt', 'Sunny Day'],
+      ['Earthquake', 'Morning Sun'],
     ]
   }),
   'potw-989': ensurePkmnBuilder({
@@ -2104,6 +2105,7 @@ export const paldeaBuilder = {
       ['Bug Buzz', 'Metal Sound'],
       ['Acid Spray', 'Meteor Beam', 'Whirlwind'],
       ['Heat Wave', 'Electric Terrain'],
+      ['Discharge', 'Morning Sun'],
     ],
   }),
   'potw-995': ensurePkmnBuilder({
@@ -2689,6 +2691,7 @@ export const paldeaBuilder = {
       ['Flare Blitz', 'Crush Claw', 'Burning Bulwark'],
       ['Dragon Tail', 'Smart Strike', 'Morning Sun'],
       ['Heat Wave', 'Iron Head', 'Sunny Day'],
+      ['Breaking Swipe', 'Snarl', 'Dragon Cheer'],
     ],
   }),
   'potw-1021': ensurePkmnBuilder({
@@ -2710,6 +2713,7 @@ export const paldeaBuilder = {
       ['Body Press', 'Charge'],
       ['Snarl', 'Draco Meteor', 'Eerie Impulse'],
       ['Weather Ball', 'Sunny Day'],
+      ['Twister', 'Hyper Voice', 'Dragon Cheer'],
     ],
   }),
   'potw-1022': ensurePkmnBuilder({

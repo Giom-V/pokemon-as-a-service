@@ -1590,6 +1590,7 @@ export const sinnohBuilder = {
       ['Light Screen', 'Reflect'],
       ['Signal Beam', 'Magic Room'],
       ['Icy Wind', 'Recycle'],
+      ['Sucker Punch', 'Teeter Dance'],
     ]
   }),
   'potw-440': ensurePkmnBuilder({
@@ -2350,6 +2351,7 @@ export const sinnohBuilder = {
       ['Solar Beam', 'Sunny Day'],
       ['Heat Wave', 'Focus Blast', 'Barrier'],
       ['Flare Blitz', 'Earthquake', 'Belly Drum'],
+      ['Temper Flare', 'Belch', 'Follow Me'],
     ],
   }),
   'potw-468': ensurePkmnBuilder({
