@@ -48,6 +48,9 @@ export interface PwtSelection {
   requirement?: string /** Hidden Item ID */
 }
 
+/** For testing. */
+const skipPokegear = true
+
 interface PwtBattle {
   // All possible Pokémon. Party is pulled randomly.
   allPokemon: {
@@ -56,6 +59,7 @@ interface PwtBattle {
   }[]
   prizes: {
     pokegearId?: string[]
+    skipPokegear?: boolean
     item?: ItemId[]
     shadowPokemon?: BadgeId[]
   }
@@ -727,6 +731,7 @@ export const PwtBattles: TPwtBattle = {
     }],
     prizes: {
       item: ['nevermeltice'],
+      pokegearId: gold10P('PKGR_LORELI', 'PKGR_LORELI_GOLD'),
     }
   },
   Bruno: {
@@ -767,7 +772,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'tr-Work Up',
     }],
     prizes: {
-      // pokegearId: // TODO
+      pokegearId: gold10P('PKGR_BRUNO', 'PKGR_BRUNO_GOLD'),
       item: ['blackbelt'],
     }
   },
@@ -797,6 +802,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'gengarite',
     }],
     prizes: {
+      pokegearId: gold10P('PKGR_AGATHA', 'PKGR_AGATHA_GOLD'),
       item: ['spelltag'],
     },
   },
@@ -847,6 +853,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Ampharos, {variant: 4}),
     },],
     prizes: {
+      pokegearId: gold10P('PKGR_LANCE', 'PKGR_LANCE_GOLD'),
       item: ['bignugget', 'tm-Dragon Rage'],
     }
   },
@@ -918,6 +925,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Golem, {variant:5}),
     },],
     prizes: {
+      pokegearId: gold10P('PKGR_BLUE', 'PKGR_BLUE_GOLD'),
       item: ['bignugget', 'tm-Earthquake'],
     }
   },
@@ -939,6 +947,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Raichu, {variant: 5}),
     },],
     prizes: {
+      pokegearId: gold10P('PKGR_TRACE', 'PKGR_TRACE_GOLD'),
       item: ['bignugget'],
     }
   },
@@ -972,6 +981,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Alakazam, {variant: 5}),
     },],
     prizes: {
+      pokegearId: gold10P('PKGR_GREEN', 'PKGR_GREEN_GOLD'),
       item: ['bignugget'],
     }
   },
@@ -1017,6 +1027,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'blastoiseite',
     },],
     prizes: {
+      pokegearId: gold10P('PKGR_RED', 'PKGR_RED_GOLD'),
       item: ['bignugget'],
     }
   },
@@ -1026,16 +1037,22 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'lightball',
     },{
       species: Pokemon(P.Raticate, {variant:2}),
+      heldItem: 'sitrus',
     },{
       species: Pokemon(P.Dodrio, {variant:2}),
+      heldItem: 'sitrus',
     },{
       species: Pokemon(P.Golem, {variant:2}),
+      heldItem: 'sitrus',
     },{
       species: Pokemon(P.Omastar, {variant:2}),
+      heldItem: 'sitrus',
     },{
       species: Pokemon(P.Butterfree, {variant:2}),
+      heldItem: 'sitrus',
     },],
     prizes: {
+      pokegearId: gold10P('PKGR_YELLOW', 'PKGR_YELLOW_GOLD'),
       item: ['lightball'],
     }
   },
@@ -1054,6 +1071,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Seaking, {variant:1}),
     }],
     prizes: {
+      skipPokegear,
       item: ['miracleseed', 'mysticwater', 'charcoal'],
     }
   },

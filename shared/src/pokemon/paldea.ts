@@ -2633,7 +2633,8 @@ export const paldeaBuilder = {
   }),
   'potw-1018': ensurePkmnBuilder({
     species: 'Archaludon', type1: 'Steel', type2: 'Dragon',
-    shiny: 'WILD', weight: 60, eggCycles: 30, eggGroup: ['Mineral', 'Dragon'], release: 'ultraball',
+    shiny: 'WILD', weight: 60, release: 'ultraball',
+    eggCycles: 30, eggGroup: ['Mineral', 'Dragon'], eggBase: 'potw-884',
     tiers: ['Treasure Cup'],
     pokedex: `It gathers static electricity from its surroundings. The beams it launches when down on all fours are tremendously powerful.`,
     hp: 90, attack: 105, defense: 130, spAttack: 125, spDefense: 65, speed: 85,
@@ -2655,7 +2656,8 @@ export const paldeaBuilder = {
   }),
   'potw-1019': ensurePkmnBuilder({
     species: 'Hydrapple', type1: 'Grass', type2: 'Dragon',
-    shiny: 'WILD', weight: 93, eggCycles: 20, eggGroup: ['Grass', 'Dragon'], release: 'ultraball',
+    shiny: 'WILD', weight: 93, release: 'ultraball',
+    eggCycles: 20, eggGroup: ['Grass', 'Dragon'], eggBase: 'potw-840',
     tiers: ['Treasure Cup', 'Prime Cup'],
     pokedex: `Seven syrpents live inside an apple made of syrup. The syrpent in the center is the commander.`,
     hp: 80, attack: 120, defense: 84, spAttack: 60, spDefense: 96, speed: 110,

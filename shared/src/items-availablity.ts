@@ -474,7 +474,9 @@ function getPokemonMap(level) {
         })
       }
       if (Array.isArray(value.levelTo)) {
-        map[key] = { badge: randomItem<BadgeId>(value.levelTo) }
+        map[key] = (_, vv) => ({
+          badge: randomItem<BadgeId>(vv.levelTo)
+        })
       } else {
         map[key] = {
           badge: value.levelTo!
@@ -2832,7 +2834,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   } else if (typeof availability.pokemon[dbKey] === 'function') {
     // Evaluate based on the time.
     const evoFunction = availability.pokemon[dbKey] as EvolutionEntryFunction
-    transform = evoFunction(hours, Pkmn.get(target)!)
+    transform = evoFunction(hours, Pkmn.get(dbKey)!)
   } else {
     throw new Error(`Item ${item} has no relationship to ${dbKey} (${target}, ${dbKey}), must match ${JSON.stringify(availability.pokemon)}, got ${typeof availability.pokemon[target]}`)
   }

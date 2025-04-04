@@ -238,6 +238,29 @@ test('Basic evolutions', t => {
   })
 })
 
+test('Wurmple evo', t => {
+  const hours = 1
+  const location = Globe['US-MTV']
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  let cascoonCount = 0
+  for (let i = 0; i < 50; i++) {
+    const res = useItem({
+      target: Pokemon(P.Wurmple),
+      item: 'expcandyxl',
+      location, hours, items, gyroZ,
+    })
+
+    const badge = new Badge(res.output)
+    if (badge.id === P.Cascoon) {
+      cascoonCount++
+    }
+  }
+  t.true(cascoonCount < 50, `We have ${cascoonCount} Cascoon`)
+})
+
 test('Form shifts', t => {
   const hours = 1
   const location = Globe['US-MTV']

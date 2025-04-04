@@ -294,3 +294,17 @@ test('Pokemon cannot be released for less than being caught', t => {
   t.log(listOfEntries)
   t.true(listOfEntries.length === 0)
 })
+
+test('Pokemon with egg groups should also have an egg base', t => {
+  for (const [key, pkmn] of Object.entries(Pkmn.datastore)) {
+    if (pkmn.eggGroup !== undefined && pkmn.eggGroup.length > 0) {
+      if (pkmn.eggGroup?.[0] !== 'Undiscovered' && pkmn.eggBase === undefined) {
+        t.fail(`${pkmn.species} ${key} needs an egg base`)
+      }
+    }
+    if (pkmn.eggGroup === undefined && pkmn.eggBase !== undefined) {
+      t.fail(`${pkmn.species} ${key} needs an egg group`)
+    }
+  }
+  t.pass()
+})

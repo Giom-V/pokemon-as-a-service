@@ -2868,6 +2868,7 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Psyshock', 'Pollen Puff_Damage', 'Life Dew'],
       ['Expanding Force', 'Lash Out', 'Psychic Terrain'],
+      ['Seed Bomb', 'Outrage', 'Leech Seed'],
     ],
   }),
   'potw-898-ice_rider': ensurePkmnBuilder({
