@@ -239,12 +239,14 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
           : 0
         this.updateTheme(user)
         if (user.settings.flagKeyboard || this.engagement.isNextUi) {
-          this.keyboard.init()
-          this.keyboard.omniSearchListener.subscribe(shouldOpen => {
-            if (!shouldOpen) return
-            this.omniRes = []
-            this.omni.nativeElement!.showModal()
-          })
+          const keyboardInit = this.keyboard.init()
+          if (keyboardInit) {
+            this.keyboard.omniSearchListener.subscribe(shouldOpen => {
+              if (!shouldOpen) return
+              this.omniRes = []
+              this.omni.nativeElement!.showModal()
+            })
+          }
         }
       } else {
         this.firestoreManual = false

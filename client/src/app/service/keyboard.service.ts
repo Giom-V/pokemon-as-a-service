@@ -27,6 +27,7 @@ export interface OmniRes {
 export class KeyboardService {
   enableOmniSearch = true
   enableNavigation = true
+  isInit = false
 
   omniSearchListener = new Subject<boolean>()
   allSearchOptions: OmniRes[] = []
@@ -37,6 +38,8 @@ export class KeyboardService {
   ) {}
 
   init() {
+    if (this.isInit) return false
+
     this.firebase.subscribeUser(user => {
       if (user) {
         this.generateSearchOptions(user)
@@ -121,6 +124,9 @@ export class KeyboardService {
       }
       return null;
     })
+
+    this.isInit = true
+    return true
   }
 
     // Notes to change in the future:
