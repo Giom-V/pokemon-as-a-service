@@ -523,7 +523,7 @@ export function getScore(voyageId: VoyageId, party: PokemonId[]) {
       if (badge.personality.shiny) {
         score += 10
       }
-      if (badge.personality.variant) {
+      if (badge.personality.variant !== undefined) {
         score += 10
       }
     } catch (e) {
