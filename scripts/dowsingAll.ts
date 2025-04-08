@@ -15,20 +15,34 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-'0ov5h3IU5exwQmDb7D3y', // potw-encounter-surfing          potw-131
-'66deTLunYe92s5HN9QeP', // potw-encounter-egg          undefined
-'BD6StG93Yv4pTlzEHrGz', // potw-npc-haircutbros          undefined
-'IN6Lr145OPbPFcQQGBb1', // potw-item-pokeball          pokeball
-'IyHkRGy2jciiUvTQ054p', // potw-npc-radio          undefined
-'LFdO0G6z0S69aG1IJb6G', // potw-encounter-fishing          potw-339
-'TWUBX9Eeyevv5Xuemd1I', // potw-item-greenapricorn          friendball
-'WERs4q6xcIm21t9ZLkDq', // potw-encounter-rocksmash          potw-213
-'Ym0WTIxAIpZi19eHQC7l', // potw-encounter-headbutt          potw-102
-'cXh0081pBSHSYe77cz7x', // potw-encounter-honey          potw-214
-'g8hYd77Px09PkuaPZwIE', // potw-encounter-grass          potw-338
-'t5cvMLNpSR2PhvzcQGFN', // potw-location-cave          potw-075
-'zRsa33732JX9JJC4zlkr', // potw-npc-steven          potw-042
-'zYMkzbtItYNZEpiz1LFs', // potw-npc-steven          waterstone
+'4KcEAWvKtqSCNvijE1tk', // potw-encounter-rocksmash          potw-222
+'5FzQDSaEteCjBC4VwYyh', // potw-encounter-egg          undefined
+'Keng0ABidyG4JSgXIWpk', // potw-encounter-grass          potw-343
+'LefV0gVxStL6cPe3gosF', // potw-item-redapricorn          levelball
+'OnNnnhoyU72FetTtGX5S', // potw-encounter-fishing          potw-456
+'QciEVIImKlYCGTOqYmTU', // potw-npc-steven          potw-079
+'QuRAEpR23FhMfRbdUAr2', // potw-npc-steven          thunderstone
+'RyrpwTNDDoQdFvRvPElB', // potw-npc-haircutbros          undefined
+'UXBUwCGAJvrlgKAl5msU', // potw-item-pokeball          pokeball
+'YDfHIlFxE2djJEYnvpJd', // potw-encounter-surfing          potw-226
+'eEatiUQefYiPlDUS1dKv', // potw-item-pokeball          pokeball
+'elidr3mzSr9h0GQ6Bhc5', // potw-encounter-egg          undefined
+'htMTy31hSosZg29vXN5X', // potw-npc-radio          undefined
+'juIPkgr7WIjuR4fJPJ9u', // potw-npc-radio          undefined
+'jwzfxS8b1IBDunESlRXJ', // potw-encounter-honey          potw-412-plant-male
+'kXzXDcDMNaxHoMhwXww3', // potw-encounter-fishing          potw-550-red_stripe
+'oMJFTIz5ZgMzkToXqgTX', // potw-encounter-headbutt          potw-190
+'pBUS6mVaC4AfZ9ximTWy', // potw-encounter-grass          potw-341
+'pV4yU6RNYMmKXPDLEDPe', // potw-encounter-rocksmash          potw-524
+'qYNanxnBrNEUL0UB0yfe', // potw-npc-steven          potw-061
+'qvyyjXFr1KkT4UdqqlL1', // potw-npc-steven          sunstone
+'tVGgeQNWD8MVJ2JNKUuM', // potw-encounter-honey          potw-412-plant-female
+'v4GkQJoGf17z9BYbXETW', // potw-location-cave          potw-220
+'wwfzkFs0Mjzs8IflkH1w', // potw-encounter-headbutt          potw-204
+'xQkdi0og5rR9XUoeKEyq', // potw-encounter-surfing          potw-194
+'ydp7UyZs0tWqrTf50sc9', // potw-item-blackapricorn          heavyball
+'yuh447kCa4u9YmrBZLpK', // potw-location-cave          potw-218
+'z3dJP0hdtQPGaUnsgPCd', // potw-npc-haircutbros          undefined
 ]
 
 const APRICORN_BLACK = {
@@ -455,7 +469,7 @@ const FOSSIL_SAIL = () => ({
 const seed = weeklyId
 
 const active = [
-  DOWSE_GRASS(P.Baltoy),
+  DOWSE_GRASS(P.Lileep),
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),

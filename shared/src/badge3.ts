@@ -655,6 +655,14 @@ export class Badge {
     return string as BadgeId 
   }
 
+  get isShadow() {
+    return this.ribbons?.includes('💔')
+  }
+
+  get isPurified() {
+    return this.ribbons?.includes('😻')
+  }
+
   /**
    * TODO: This needs to be redone as the 'simple' form will need to be
    * reconsidered.
