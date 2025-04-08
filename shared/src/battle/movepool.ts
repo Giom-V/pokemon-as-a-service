@@ -1149,7 +1149,7 @@ export const Movepool: Movepool = {
     flavor: `The user consumes its berry. It doesn't go down well. In fact it comes up in a huge burst of gas.`,
     onBeforeMove: ({caster, move}) => {
       const log = new Log()
-      if (!caster.heldItem) {
+      if (!caster.heldItem || !caster.heldItemKey) {
         log.add(`It failed...`)
         move.failed = true
       }
@@ -8598,7 +8598,7 @@ export const Movepool: Movepool = {
     accuracy: Infinity, power: 0, criticalHit:0, recovery: true,
     flavor: 'The user takes a consumed held item and finds a way to rejuvenate it.',
     onAfterMove: ({caster}) => {
-      if (!caster.heldItem) return new Log().add('Nothing happened.')
+      if (!caster.heldItem || !caster.heldItemKey) return new Log().add('Nothing happened.')
       caster.heldItemConsumed = false
       caster.heldItemTotallyConsumed = false
       const hiLabel = ITEMS[caster.heldItemKey!].label
