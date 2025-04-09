@@ -362,6 +362,9 @@ export namespace Users {
     wonderTradeCount?: number
     auctionsSold?: number
     auctionsBought?: number
+    purificationChambers?: number
+    /** Indicates the number of Pokémon you have purified through a purification chamber */
+    purified?: number
   }
 }
 
@@ -461,14 +464,14 @@ export interface PublicAuction {
   }
 }
 
-interface Chamber {
-  species: PokemonId[]
-  center: PokemonId
-  timestampReady: number
+export interface Chamber {
+  species?: PokemonId[]
+  center?: PokemonId
+  timestampReady?: number
 }
 
 // /purification/<user-id>
-interface PurificationChamber {
+export interface PurificationChamber {
   chambers: Chamber[]
 }
 
@@ -842,18 +845,19 @@ export namespace F {
   }
 
   // function purification_update
-  namespace PurificationUpdate {
-    type Req = {
-      species: PokemonId
-      index: number
+  export namespace PurificationUpdate {
+    export interface Req {
+      /** You can either select a Pokemon species in the circle or in the center. */
+      species?: PokemonId
+      /** When selecting a circle Pokemon, this chooses the index. */
+      index?: number
+      center?: PokemonId
       setOrRemove: boolean
+      chamberIndex: number
       confirmWithdrawl?: boolean
-    } | {
-      center: PokemonId
-      setOrRemove: boolean
     }
 
-    interface Res {
+    export interface Res {
       chamber: Chamber
       chamberIndex: number
       warning?: string
@@ -862,10 +866,10 @@ export namespace F {
 
 
   // function purification_purchase
-  namespace PurificationPurchase {
+  export namespace PurificationPurchase {
     // interface Req {}
 
-    interface Res {
+    export interface Res {
       pokeballs: number
       totalChambers: number
     }
