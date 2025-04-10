@@ -377,7 +377,7 @@ const getNaughtyPower = (caster, target, field, move) => {
 }
 
 /**
- * Calculate the Naughty-optimized power of a given move.
+ * Calculate the Jolly-optimized power of a given move.
  */
 const getJollyPower = (caster, target, field, move) => {
   const moveType = (() => {
@@ -599,11 +599,6 @@ const modestMoveSelection: MoveSelection = (caster, target, field, turnCount, in
 
   // Secondary move logic
   if (hasSupportMoves && turnCount === 0 && inTurnCount === 0) {
-    const supportMove = {...randomItem(secondaryMoves)} as Move
-    const weatherMove = getWeatherChangeMove(supportMove, field)
-    if (weatherMove) return weatherMove
-  }
-  if (hasSupportMoves && turnCount % 2 === 0 && inTurnCount === 0 && isInDanger) {
     const supportMove = {...randomItem(secondaryMoves)} as Move
     const weatherMove = getWeatherChangeMove(supportMove, field)
     if (weatherMove) return weatherMove
