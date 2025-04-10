@@ -12,7 +12,7 @@ export type PwtTrainer =
   //   > Villain
   // 'Rocket_Grass', ....
   //   > Elite Four
-  'Loreli' | 'Bruno' | 'Agatha' | 'Lance' |
+  'Lorelei' | 'Bruno' | 'Agatha' | 'Lance' |
   //   > Rival
   'Blue' | 'Trace' | 'Green' |
   //   > Hero
@@ -110,7 +110,7 @@ export const PwtDialogs: TPwtDialog = {
     victory: 'Game, set, match.',
     defeat: 'I remember losing like this once. It was a life-changing moment.',
   },
-  'Loreli': {
+  'Lorelei': {
     intro: 'I know everything I need to defeat you.',
     victory: 'Your skills were inadequate',
     defeat: "I'm chilled!"
@@ -199,7 +199,7 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
-  'Loreli': {
+  'Lorelei': {
     trainerClass: ['ELITE_FOUR', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -701,7 +701,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['softsand', 'tm-Earthquake']
     }
   },
-  Loreli: {
+  Lorelei: {
     allPokemon: [{
       species: Pokemon(P.Dewgong,{variant:2}),
     }, {
@@ -731,7 +731,7 @@ export const PwtBattles: TPwtBattle = {
     }],
     prizes: {
       item: ['nevermeltice'],
-      pokegearId: gold10P('PKGR_LORELI', 'PKGR_LORELI_GOLD'),
+      pokegearId: gold10P('PKGR_LORELEI', 'PKGR_LORELEI_GOLD'),
     }
   },
   Bruno: {
@@ -1339,11 +1339,11 @@ TradingCardRegistry['PKGR_LANCE_GOLD'] = buildGoldCard('PKGR_LANCE',
   'He once took on Team Rocket.')
 TradingCardRegistry['PKGR_BLUE_GOLD'] = buildGoldCard('PKGR_BLUE',
   'He was once the Kanto Champion for a few minutes.')
-TradingCardRegistry['PKGR_GREEN_GOLD'] = buildGoldCard('PKGR_BLUE',
+TradingCardRegistry['PKGR_GREEN_GOLD'] = buildGoldCard('PKGR_GREEN',
   'She has a personal vendetta with Team Rocket.')
-TradingCardRegistry['PKGR_YELLOW_GOLD'] = buildGoldCard('PKGR_BLUE',
+TradingCardRegistry['PKGR_YELLOW_GOLD'] = buildGoldCard('PKGR_YELLOW',
   'Her Pikachu is cute!')
-TradingCardRegistry['PKGR_TRACE_GOLD'] = buildGoldCard('PKGR_BLUE',
+TradingCardRegistry['PKGR_TRACE_GOLD'] = buildGoldCard('PKGR_TRACE',
   'He was inspired by Blue to become a Pokémon trainer.')
 TradingCardRegistry['PKGR_RED_GOLD'] = buildGoldCard('PKGR_RED',
   'He is the Pokémon champion of Kanto.')
