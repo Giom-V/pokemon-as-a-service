@@ -1602,19 +1602,20 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 const JANUARY = 0
 const FEBRUARY = 1
 const MARCH = 2
+const APRIL = 3
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === MARCH &&
-    legendaryDate.getUTCDate() <= 14 // March 14th
+  return legendaryDate.getUTCMonth() === APRIL &&
+    legendaryDate.getUTCDate() <= 18 // April 18th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'hoopa2',
   badge: 'potw-720-unbound-shiny',
   boss: Potw(P.Hoopa, {shiny: true,form:'unbound', var: 2}),
