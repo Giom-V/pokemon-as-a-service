@@ -3,8 +3,9 @@ import * as admin from 'firebase-admin'
 import { salamander } from '@fleker/salamander'
 import {rank} from '../../shared/src/purification'
 import {Badge} from '../../shared/src/badge3'
+import {get} from '../../shared/src/pokemon'
 import {F, Chamber, PurificationChamber} from '../../shared/src/server-types'
-import {getNextPlotCost} from '../../shared/src/farming'
+import {getNextPlotCost, randomVariant} from '../../shared/src/farming'
 import { hasItem, hasPokemon, addPokemon, removePokemon } from './users.utils'
 import { Users } from './db-types'
 
@@ -99,10 +100,9 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
             `You cannot purify a non-shadow Pokémon`
           ) 
         }
-        // FIXME: All these updates are not correct!
         purification.chambers[data.chamberIndex].center = data.center
         t.update(chamberRef, {
-          center: data.center
+          [`chambers.${data.chamberIndex}.center`]: data.center,
         })
       } else {
         if (data.index === undefined) {
@@ -117,15 +117,18 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
             `You cannot place a shadow Pokémon in the chamber`
           )
         }
-        purification.chambers[data.chamberIndex].species[data.index!] = data.species!
+        if (purification.chambers[data.chamberIndex].species === undefined) {
+          purification.chambers[data.chamberIndex].species = []
+        }
+        purification.chambers[data.chamberIndex].species![data.index!] = data.species!
         t.update(chamberRef, {
-          species: purification.chambers[data.chamberIndex].species,
+          [`chambers.${data.chamberIndex}.species`]: purification.chambers[data.chamberIndex].species,
         })
       }
       // If set, recalculate pure time
       const ready = calcTimestampReady(purification.chambers[data.chamberIndex])
       t.update(chamberRef, {
-        timestampReady: ready,
+        [`chambers.${data.chamberIndex}.timestampReady`]: ready,
       })
     } else {
       if (data.center !== undefined) {
@@ -135,10 +138,10 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
           )
         }
         // If remove, check if purified
-        if (Date.now() < purification.chambers[data.chamberIndex].timestampReady) {
+        if (purification.chambers[data.chamberIndex].timestampReady === undefined || Date.now() < purification.chambers[data.chamberIndex].timestampReady!) {
           purification.chambers[data.chamberIndex].center = undefined
           t.update(chamberRef, {
-            center: undefined
+            [`chambers.${data.chamberIndex}.center`]: undefined,
           })
         } else {
           // Purify!
@@ -148,6 +151,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
               `Cannot purify a non-shadow`
             )
           }
+          // Purify Pokemon if needed (remove shadow mark, add purification mark)
           const shadowIndex = center.ribbons!.indexOf('💔')
           if (shadowIndex === -1) {
             throw new functions.https.HttpsError('failed-precondition',
@@ -156,10 +160,15 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
           }
           center.ribbons!.splice(shadowIndex, 1)
           center.ribbons!.push('😻')
+          // Give it a random variant
           removePokemon(user, new Badge(data.center))
+          const db = get(center.toLegacyString())!
+          center.personality.variant = randomVariant(db)
           addPokemon(user, center)
+          // Increment purification count
           t.update(userRef, {
             pokemon: user.pokemon,
+            purified: FieldValue.increment(1)
           })
         }
       } else {
@@ -169,17 +178,14 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
           )
         }
         // Remove Pokemon from chamber
-        purification.chambers[data.chamberIndex].species.splice(data.index!, 1)
+        purification.chambers[data.chamberIndex].species!.splice(data.index!, 1)
 
         const ready = calcTimestampReady(purification.chambers[data.chamberIndex])
         t.update(chamberRef, {
-          species: purification.chambers[data.chamberIndex].species,
-          timestampReady: ready,
+          [`chambers.${data.chamberIndex}.species`]: purification.chambers[data.chamberIndex].species,
+          [`chambers.${data.chamberIndex}.timestampReady`]: ready,
         })
       }
-      // 2.1.1. Purify Pokemon if needed (remove shadow mark, add purification mark)
-      // 2.1.2. Give it a random variant
-      // 2.1. Increment purification count
     }
     return {
       chamberIndex: data.chamberIndex,

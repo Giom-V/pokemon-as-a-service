@@ -25,6 +25,9 @@ export function rankChamberStage(species1: PokemonDoc, species2: PokemonDoc) {
 
 export const rank = (chamber: Chamber) => {
   let totalMultiplier = 0
+  if (chamber.species === undefined) {
+    return 0
+  }
   const dbs: PokemonDoc[] = chamber.species.map(specie => {
     const pkmn = new Badge(specie)
     return Pkmn.get(pkmn.toLegacyString())!
