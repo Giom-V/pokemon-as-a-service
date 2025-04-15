@@ -118,6 +118,8 @@ exports.raid_history = raid.raid_history
 exports.raid_public_remove = raid.raid_public_remove
 exports.raid_tank = raid.raid_tank
 exports.raid_remove = raid.raid_remove
+exports.raid_remove2 = raid.raid_remove
+exports.raid_active_clear = raid.raid_active_clear
 
 import * as research from './research-quests'
 export const research_claim = research.research_claim

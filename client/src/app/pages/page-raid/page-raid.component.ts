@@ -272,6 +272,10 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     return raidBattleSettings[this.rating].canWish
   }
 
+  get uid() {
+    return this.firebase.getUid()
+  }
+
   constructor(
     readonly firebase: FirebaseService,
     private snackbar: MatSnackBar,
@@ -887,6 +891,23 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     const res = await this.firebase.exec('battle_leaderboards', {})
     const json = res.data
     this.stats = json.raids.ratio
+  }
+
+  async removePlayer(playerId: string) {
+    // this.exec.claimPrizes = true
+    window.requestAnimationFrame(async () => {
+      try {
+        const res = await this.firebase.exec('raid_remove', {
+          raidId: this.raidId,
+          playerId,
+        })
+        this.snackbar.open(`You removed a player!`, '', {duration: 3000})
+      } catch (e: any) {
+        this.snackbar.open(e.message, '', {duration: 5000})
+      } finally {
+        // this.exec.claimPrizes = false
+      }
+    })
   }
 
   async shareRaid() {
