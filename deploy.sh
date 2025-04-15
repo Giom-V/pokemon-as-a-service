@@ -14,7 +14,8 @@ firebase deploy --only functions:exchange,functions:exchange_bazaar,functions:ex
 firebase deploy --only functions:hatch,functions:throw,functions:release,functions:swarm_vote,functions:swarm_notify,functions:daycare_notify,functions:tag,functions:tag_manage
 sleep 1m
 firebase deploy --only functions:daycare,functions:create_user_auto,functions:settings,functions:npc,functions:user_dowsing,functions:user_pokedex,functions:user_adventurelog_clear,functions:user_location,functions:notifications_clear,functions:fcm_manage,functions:user_history,functions:user_sync_ldap
-firebase deploy --only functions:raid_create,functions:raid_select,functions:raid_start,functions:raid_claim,functions:raid_wish,functions:raid_dispense,functions:raid_publicize,functions:raid_list,functions:raid_history,functions:raid_public_remove,functions:raid_tank,functions:raid_active_clear,functions:raid_remove
+# firebase deploy --only functions:raid_create,functions:raid_select,functions:raid_start,functions:raid_claim,functions:raid_wish,functions:raid_dispense,functions:raid_publicize,functions:raid_list,functions:raid_history,functions:raid_public_remove,functions:raid_tank,functions:raid_active_clear,functions:raid_remove
+firebase deploy --only functions:raid_create,functions:raid_select,functions:raid_start,functions:raid_claim,functions:raid_wish,functions:raid_dispense,functions:raid_publicize,functions:raid_list,functions:raid_history,functions:raid_public_remove,functions:raid_tank,functions:raid_remove
 firebase deploy --only functions:research_claim,functions:research_get
 sleep 1m
 firebase deploy --only functions:trade_room_create,functions:trade_offer,functions:trade_close,functions:trade_room_join,functions:trade_confirm
