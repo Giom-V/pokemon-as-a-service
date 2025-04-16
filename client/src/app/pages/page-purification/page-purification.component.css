@@ -1,0 +1,93 @@
+.chamber-ctr {
+  margin-top: 160px;
+  height: 400px;
+}
+
+.chamber-ctr sprite-pokemon.species {
+  background: black;
+  border-radius: 100%;
+  padding: 12px;
+  border: solid 2px white;
+  z-index: 2;
+}
+
+.chamber-ctr sprite-pokemon.species {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -26px;
+  margin-top: -26px;
+}
+
+.chamber-ctr sprite-pokemon.center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -20px;
+  margin-top: -20px;
+}
+
+.purification-ring {
+  border: solid 3px white;
+  border-radius: 100%;
+  /* margin-top: -550px; */
+  height: 400px;
+  width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  transform: translateY(-100px);
+}
+
+.purification-pulse-wrapper {
+  position: relative;
+  top: -505px;
+  /* margin-left: auto; */
+  width: 400px;
+  height: 400px;
+  transform-origin: center center;
+  z-index: 1;
+  pointer-events: none;
+  /* margin-top: 14px; */
+  animation: rotate-tracer 10s linear infinite;
+  border-radius: 100%;
+  /* margin-right: auto; */
+  left: 50%;
+  margin-left: -200px;
+}
+
+.purification-pulse {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  margin-top: 164px;
+  /* Change */
+  width: var(--pulse-size);
+  height: var(--pulse-size);
+  background-color: #09f;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px rgba(0, 220, 255, 0.6);
+  pointer-events: none;
+  animation: pulse 3s linear infinite;
+}
+
+@keyframes rotate-tracer {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 6px 2px rgba(0, 220, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 6px 2px rgba(0, 220, 255, 1);
+  }
+  100% {
+    box-shadow: 0 0 6px 2px rgba(0, 220, 255, 0);
+  }
+}

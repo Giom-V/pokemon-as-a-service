@@ -1,0 +1,40 @@
+<collapsible-card>
+  <span title>Purification 101</span>
+  <p>
+    If you find a <strong>Shadow Pokémon</strong>, its heart has been closed.
+    But don't fret! By placing your Pokémon friends in a chamber with a
+    shadow Pokémon, their heart will open up.
+  </p>
+  <p *ngIf="purificationCount > 0">
+    You've purified <strong>{{purificationCount}}</strong> Pokémon. Way to go!
+  </p>
+  <p>
+    Currently you have {{chamberCount}} chambers. You can purchase another one
+    for {{nextChamberCost}} PokéBalls.
+  </p>
+  <p>
+    <button mat-button>
+      Purchase next chamber
+      <sprite-item item="pokeball"></sprite-item>
+      x {{nextChamberCost}}
+    </button>
+  </p>
+</collapsible-card>
+
+<collapsible-card *ngFor="let c of chambers; index as i">
+  <span title>Chamber {{i}} <span *ngIf="isReady(c)">*</span></span>
+
+  <div class="chamber-ctr {{c.species.length}}">
+    <sprite-pokemon *ngFor="let p of c.species; index as j" [badge]="p" class="species sprite-{{j}}" [style.transform]="speciesTransform(j, c.species.length)">
+    </sprite-pokemon>
+    <sprite-pokemon [badge]="c.center" class="center">
+    </sprite-pokemon>
+
+    <div class="purification-ring"></div>
+    <div class="purification-pulse-wrapper">
+      <div class="purification-pulse" [style.--pulse-size]="getPulseSize(c)"></div>
+    </div>
+  </div>
+
+
+</collapsible-card>

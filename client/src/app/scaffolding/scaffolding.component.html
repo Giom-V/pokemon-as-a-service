@@ -143,6 +143,10 @@
           <span class="label">Research</span>
         </span>
       </a>
+      <a routerLink="/base/purification" routerLinkActive="activebutton" *ngIf="gate.purification">
+        <mat-icon svgIcon="menu-achievements"></mat-icon>
+        <span class="label">Purification*</span>
+      </a>
       <strong>Account</strong>
       <a routerLink="/profile/trainer" routerLinkActive="activebutton">
         <mat-icon svgIcon="menu-trainer"></mat-icon>

@@ -33,6 +33,7 @@ import { PageBattlesimComponent } from './pages/page-battlesim/page-battlesim.co
 import { PageWondertradeComponent } from './pages/page-wondertrade/page-wondertrade.component';
 import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.component';
 import { PagePwtComponent } from './pages/page-pwt/page-pwt.component';
+import { PagePurificationComponent } from './pages/page-purification/page-purification.component';
 
 const routes: Routes = [
   {path: '', component: PagePokemonComponent},
@@ -73,6 +74,7 @@ const routes: Routes = [
     {path: 'achievements', component: PageAchievementsComponent, data: {animation: 'b/a'}},
     {path: 'research', component: PageResearchComponent, data: {animation: 'b/r'}},
     {path: 'soundtest', component: PageResearchComponent, data: {animation: 'b/s'}},
+    {path: 'purification', component: PagePurificationComponent, data: {animation: 'b/p'}},
   ]},
   {path: 'profile', children: [
     {path: 'trainer', component: PageTrainerComponent, data: {animation: 'p/t'}},

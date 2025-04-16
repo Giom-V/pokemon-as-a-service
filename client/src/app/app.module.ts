@@ -113,6 +113,7 @@ import { PokegearCompanionComponent } from './ui/pokegear-companion/pokegear-com
 import { PageAuctionsComponent } from './pages/page-auctions/page-auctions.component';
 import { PagePwtComponent } from './pages/page-pwt/page-pwt.component';
 import { TradingCardComponent } from './ui/trading-card/trading-card.component';
+import { PagePurificationComponent } from './pages/page-purification/page-purification.component';
 
 @NgModule({
   declarations: [
@@ -201,6 +202,7 @@ import { TradingCardComponent } from './ui/trading-card/trading-card.component';
     PageAuctionsComponent,
     PagePwtComponent,
     TradingCardComponent,
+    PagePurificationComponent,
   ],
   imports: [
     BrowserModule,

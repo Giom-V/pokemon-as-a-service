@@ -54,22 +54,6 @@ import { PwtBattles, TradingCardRegistry } from '../../../../shared/src/pwt';
 
 declare var window: any;
 
-interface Gate {
-  kanto: boolean
-  johto: boolean
-  hoenn: boolean
-  sinnoh: boolean
-  kalos: boolean
-  farm: boolean
-  bank: boolean
-  eggs: boolean
-  raids: boolean
-  craft: boolean
-  voyages: boolean
-  auctions: boolean
-  pwt: boolean
-}
-
 @Component({
   selector: 'app-scaffolding',
   templateUrl: './scaffolding.component.html',
@@ -92,7 +76,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
   drawerMode?: MatDrawerMode = 'side'
   drawerCollapsed = true
   pwaClass = ''
-  gate: Gate = {
+  gate = {
     kanto: false,
     johto: false,
     hoenn: false,
@@ -106,6 +90,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
     voyages: false,
     auctions: false,
     pwt: false,
+    purification: false,
   }
   achievementEvents: AchievementEvent[] = []
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -226,6 +211,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.voyages = user.items['voyagepass'] > 0
         this.gate.auctions = this.engagement.isNextUi || user.items['auctionspass'] > 0
         this.gate.pwt = this.engagement.isNextUi || user.items['pwtbattlepass'] > 0
+        this.gate.purification = this.engagement.isNextUi
 
         this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
           .filter(([, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)

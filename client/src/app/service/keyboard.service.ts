@@ -99,8 +99,8 @@ export class KeyboardService {
             return this.router.navigate(['/pokemon/collection'])
           case 'KeyE':
             return this.router.navigate(['/pokemon/eggs'])
-          // case 'KeyR':
-          //   return this.router.navigate(['/pokemon/release'])
+          case 'KeyX':
+            return this.router.navigate(['/pokemon/release'])
           case 'KeyC':
             return this.router.navigate(['/pokemon/catch'])
           case 'KeyT':
@@ -119,6 +119,8 @@ export class KeyboardService {
             return this.router.navigate(['/base/achievements'])
           case 'KeyF':
             return this.router.navigate(['/base/farm'])
+          case 'KeyZ':
+            return this.router.navigate(['/base/purification'])
         }
         e.preventDefault()
       }
@@ -292,18 +294,18 @@ export class KeyboardService {
       svgIcon: 'menu-about',
       sublabel: '/help',
     }, {
-      label: 'Chat',
-      url: '/chat',
-      keywords: ['PokéGear', 'pokegear', 'chatbot', 'llm', 'help', 'in-game help'],
-      svgIcon: 'menu-pokegear',
-      sublabel: '/chat',
+      label: 'Pokémon World Tournament',
+      url: '/multiplayer/pwt',
+      keywords: ['world tournament', 'pwt'],
+      svgIcon: 'menu-battle',
+      sublabel: '/multiplayer/pwt',
     }, {
-      label: 'Professor Oak',
-      url: '/chat',
-      keywords: ['professor oak', 'chatbot', 'llm', 'in-game help'],
-      svgIcon: 'menu-pokegear',
-      sublabel: '/chat',
-    }]
+      label: 'Purification Chambers',
+      url: '/base/purification',
+      keywords: ['shadow', 'pure', 'purify'],
+      svgIcon: 'menu-about',
+      sublabel: '/base/purification',
+    },]
     for (const stall of Object.values(BAZAAR)) {
       allSearchOptions.push({
         label: stall.name,
