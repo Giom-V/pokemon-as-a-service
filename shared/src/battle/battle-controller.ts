@@ -316,24 +316,33 @@ function applyEntryHazards(field: Field, prefix: Prefix, pkmn: Pokemon, party: P
  *
  * @param rules Rules for this battle format
  * @param item The item ID being held
- * @returns Return true if item should not be used
+ * @returns Return true if item should be rendered inert
  */
-export function renderItemInert(rules: Rules, item?: ItemId): true | string {
+export function renderItemInert(rules: Rules, item?: ItemId): boolean | string {
   if (!item) return true
   const {category} = ITEMS[item]
+  const isDynamaxItem = ['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(item)
   if (category === 'megastone' && rules.mega) {
     return 'mega'
+  } else if (category === 'megastone' && !rules.mega) {
+    return true
   }
   if (category === 'zcrystal' && rules.zmoves) {
     return 'zmove'
+  } else if (category === 'zcrystal' && !rules.zmoves) {
+    return true
   }
-  if (['maxmushroom', 'maxhoney', 'dynamaxcandy'].includes(item) && rules.dynamax) {
+  if (isDynamaxItem && rules.dynamax) {
     return 'dmax'
+  } else if (isDynamaxItem && !rules.dynamax) {
+    return true
   }
   if (item.startsWith('tera') && rules.tera) {
     return 'tera'
+  } else if (item.startsWith('tera') && !rules.tera) {
+    return true
   }
-  return true
+  return false
 }
 
 export interface AttackParams {
@@ -1017,7 +1026,7 @@ export class ExecuteLog extends Log {
   }[]
 }
 
-export const MATCH_MAX_LENGTH = 30
+export const MATCH_MAX_LENGTH = 100
 export function execute(
   players: Pokemon[], opponents: Pokemon[],
   options: BattleOptions, location: Location,
@@ -1250,14 +1259,15 @@ export function buildMatchup(players: Badge[], heldItems: ItemId[],
   // even starts
   const heldItemConsumed = heldItems.map(item => {
     const mechanic = renderItemInert(rules, item)
-    if (mechanic !== true) {
+    console.log(`${item} (${mechanic}): Mega: ${rules.mega}, ZMoves: ${rules.zmoves}, DMax: ${rules.dynamax}, Tera: ${rules.tera}`)
+    if (typeof mechanic === 'string') {
       if (!playerSelectMechanic[mechanic]) {
         playerSelectMechanic[mechanic] = true
         return false
       }
-      return true // Doubling up
+      return true // You cannot double-up on one mechanic
     } else {
-      return true
+      return mechanic
     }
   })
 
@@ -1299,14 +1309,14 @@ export function buildMatchup(players: Badge[], heldItems: ItemId[],
 
   const oppoHeldItemConsumed = oppoHeld.map(item => {
     const mechanic = renderItemInert(rules, item)
-    if (mechanic !== true) {
+    if (typeof mechanic === 'string') {
       if (!oppoSelectMechanic[mechanic]) {
         oppoSelectMechanic[mechanic] = true
         return false
       }
-      return true // Doubling up
+      return true // You cannot double-up on one mechanic
     } else {
-      return true
+      return mechanic
     }
   })
   const {npcBoost} = rules
