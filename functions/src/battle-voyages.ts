@@ -48,6 +48,19 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
       }
     }
 
+    let {voyagesActive} = user
+    if (!voyagesActive) {
+      voyagesActive = {}
+    }
+    if (voyagesActive[data.voyage]) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You already have a voyage scheduled here.')
+    }
+    if (Object.keys(voyagesActive).length >= getMaxVoyages(user)) {
+      throw new functions.https.HttpsError('out-of-range',
+        `You are already in ${Object.keys(voyagesActive).length} voyages`)
+    }
+
     // 2. Construct voyage object.
     const filterBadges = inflate(user.pokemon)!
     let leg0 = Leg.ITEM
@@ -78,19 +91,6 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
       started: -1,
       state: State.CREATED,
       prizes: [], // None yet
-    }
-
-    let {voyagesActive} = user
-    if (!voyagesActive) {
-      voyagesActive = {}
-    }
-    if (voyagesActive[voyage.vid as string]) {
-      throw new functions.https.HttpsError('failed-precondition',
-        'You already have a voyage scheduled here.')
-    }
-    if (Object.keys(voyagesActive).length >= getMaxVoyages(user)) {
-      throw new functions.https.HttpsError('out-of-range',
-        `You are already in ${Object.keys(voyagesActive).length} voyages`)
     }
 
     const doc = await db.collection('voyages').add<Doc>(voyage)

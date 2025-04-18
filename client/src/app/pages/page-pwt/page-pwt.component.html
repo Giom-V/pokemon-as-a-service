@@ -86,7 +86,9 @@
       You've received a {{battleResult?.prizeLabel}}
     </div>
     <div *ngIf="battleResult?.prize?.pokegearId">
-      Here's my contact info. You can reach me through the PokéGear.
+      <p style="text-align:right; width: 600px; font-style:italic">
+        Here's my contact info. You can reach me through the PokéGear.
+      </p>
       <trading-card
         [name]="cardPrize().name"
         [imageUrl]="cardPrize().image"
@@ -97,7 +99,9 @@
     </div>
     <div *ngIf="battleResult?.prize?.shadowPokemon">
       <sprite-pokemon [badge]="battleResult?.prize?.shadowPokemon"></sprite-pokemon>
-      Look at this weakling. I don't need it. Get out of here!
+      <p style="text-align:right; width: 600px; font-style:italic">
+        Look at this weakling. I don't need it. Get out of here!
+      </p>
       <br>
       The Pokémon looks at you with sorrow in its eyes. It joins your team.
     </div>

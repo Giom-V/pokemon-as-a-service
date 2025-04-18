@@ -897,7 +897,7 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     // this.exec.claimPrizes = true
     window.requestAnimationFrame(async () => {
       try {
-        const res = await this.firebase.exec('raid_remove', {
+        await this.firebase.exec('raid_remove2', {
           raidId: this.raidId,
           playerId,
         })

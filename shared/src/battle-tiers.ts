@@ -773,8 +773,8 @@ const PwtCup: BattleTier = {
     fieldSize: 1,
     partySize: 3,
     mega: true, zmoves: true,
-    maxWins: 0, tera: true,
-    npcBoost: 1,
+    dynamax: true, tera: true,
+    maxWins: 0, npcBoost: 1,
   },
   prizes: TeraDlcCupPrizeList,
 }

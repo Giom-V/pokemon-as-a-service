@@ -317,8 +317,7 @@
           Join here
         </button>
       </td>
-      <!-- <td *ngIf="uid === raid.host && raid.host !== item.key"> -->
-      <td>
+      <td *ngIf="hosting">
         <button mat-buton (click)="removePlayer(item.key)">
           Remove
         </button>

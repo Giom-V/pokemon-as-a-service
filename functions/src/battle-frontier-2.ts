@@ -22,6 +22,7 @@ import { item } from '../../shared/src/sprites'
 import { matchup, ExecuteLog, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-controller'
 import * as PI from '../../shared/src/gen/type-pokemon-ids'
 import {PwtSelections, PwtTrainer, PwtSelection, PwtBattles, PwtDialogs, defaultPrizes} from '../../shared/src/pwt'
+import { shinyRate } from '../../shared/src/platform/game-config'
 
 // const db = salamander(admin.firestore())hj
 const db = admin.firestore()
@@ -327,8 +328,6 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     heldItems,
     result: match.result
   }
-  const battleRef = await db.collection('battleStadium').add(battleEntry)
-  console.warn('+ add battleEntry')
 
   const prize: ItemId | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
@@ -351,7 +350,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       for (const prizeTier of prizeTierList) {
         if (userWins >= prizeTier.wins) {
           const userPrize = randomItem(prizeTier.items)
-          console.warn(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
+          console.warn(`${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
           awardedPrize = userPrize
         }
       }
@@ -381,6 +380,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       }
     }
 
+    await db.collection('battleStadium').add(battleEntry)
+    console.warn('+ add battleEntry')
+
     if (match.playerHeldItemsConsumed.length) {
       // Remove these items from the player's bag
       const {items} = user
@@ -405,24 +407,14 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
         return 1
       })()
       // Double the reward with an Amulet Coin
-      if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
-        if (prize) {
-          await transaction.update(userTransRef.ref, {
-            [`items.${prize}`]: FieldValue.increment(2 * prizeMultiplier)
-          })
-        }
-      } else {
-        if (prize) {
-          await transaction.update(userTransRef.ref, {
-            [`items.${prize}`]: FieldValue.increment(prizeMultiplier)
-          })
-        }
+      const multiplier = (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) ? 2 : 1
+      if (prize) {
+        await transaction.update(userTransRef.ref, {
+          [`items.${prize}`]: FieldValue.increment(multiplier * prizeMultiplier)
+        })
       }
-      await transaction.update(userTransRef.ref, { battleStadiumRecord })
-    } else {
-      // Prize is undefined, so just updated record
-      await transaction.update(userTransRef.ref, { battleStadiumRecord })
     }
+    await transaction.update(userTransRef.ref, { battleStadiumRecord })
     console.warn('+ add prize')
   })
   /*
@@ -522,7 +514,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       // opponentHeldItems.push(opponent.heldItem) // TODO
     }
 
-    // 2. TODO Generate Battle Stadium Doc
+    // 2. Generate Battle Stadium Doc
     const playerBattleConfig: BattleStadiumDoc = {
       species: [], // We don't know these yet
       opponent,
@@ -535,7 +527,7 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       pwt: randomTrainer,
     }
 
-    // 3. TODO Add document, get ID
+    // 3. Add document, get ID
     const battleStadiumEntry = await db.collection('battleStadium').add(playerBattleConfig)
 
     // 4. Return data
@@ -666,8 +658,12 @@ export const battle_pwt = functions.runWith(battleStadiumOptions)
       })
     }
     if (prize?.shadowPokemon) {
-      const shadowPkmn = Badge.fromLegacy(prize.shadowPokemon)
+      const shadowPkmn = Badge.create(prize.shadowPokemon)
       shadowPkmn.ribbons = ['💔'] // Shadow Pokémon
+      shadowPkmn.personality.location = user.location
+      if (Math.random() < shinyRate('dowsing', user.hiddenItemsFound)) {
+        shadowPkmn.personality.shiny = true
+      }
       addPokemon(user, shadowPkmn)
       t.update(userRef, {
         'pokemon': user.pokemon,
