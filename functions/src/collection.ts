@@ -717,6 +717,10 @@ export const swarm_vote = functions.https.onCall(async (data: F.SwarmVote.Req, c
   // Reset fortnightly?
   // Votes will then get placed into `Swarms` structure.
   // Pass via location_list to client.
+  const validPositions = ['daycare', 'raid', 'swarm']
+  if (!validPositions.includes(position)) {
+    throw new functions.https.HttpsError('not-found', 'Cannot found position')
+  }
   const ref = db.collection('test').doc(position)
   return await db.runTransaction(async t => {
     const swarmCurrentDoc = await t.get<Swarm.Doc>(ref)

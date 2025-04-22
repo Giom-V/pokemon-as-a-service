@@ -17,21 +17,37 @@ const db = salamander(admin.firestore())
 
 function maxQuests(researchCompleted = 0) {
   // As your level increases, you can take on more tasks in parallel
-  if (researchCompleted > 5760) {
+  if (researchCompleted > 2880) {
+    return 15
+  }
+  if (researchCompleted > 2520) {
+    return 14
+  } 
+  if (researchCompleted > 2160) {
+    return 13
+  }
+  if (researchCompleted > 1800) {
     return 12
-  } else if (researchCompleted > 2880) {
+  }
+  if (researchCompleted > 1440) {
     return 11
-  } else if (researchCompleted > 1440) {
+  }
+  if (researchCompleted > 1080) {
     return 10
-  } else if (researchCompleted > 720) {
+  }
+  if (researchCompleted > 720) {
     return 9
-  } else if (researchCompleted > 360) {
+  }
+  if (researchCompleted > 360) {
     return 8
-  } else if (researchCompleted > 180) {
+  } 
+  if (researchCompleted > 180) {
     return 7
-  } else if (researchCompleted > 150) {
+  }
+  if (researchCompleted > 150) {
     return 6
-  } else if (researchCompleted > 30) {
+  } 
+  if (researchCompleted > 30) {
     return 5
   }
   return 4

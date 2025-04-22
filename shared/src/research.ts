@@ -51,7 +51,7 @@ const LEVEL = {
 }
 
 // Quests only go up to this level
-export const LEVEL_MAX = 9
+export const LEVEL_MAX = Object.keys(LEVEL).length
 
 const PRIZES_SIMPLE: ItemId[] = [
   'premierball'
