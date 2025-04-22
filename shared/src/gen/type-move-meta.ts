@@ -1050,6 +1050,7 @@ export const SupportMoves: Set<MoveId> = new Set([
    "Guard Split",
    "Guard Swap",
    "Hail",
+   'Pollen Puff_Heal',
    "Happy Hour",
    "Harden",
    "Haze",

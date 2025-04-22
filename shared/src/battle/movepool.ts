@@ -7834,15 +7834,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.1,
+    power: 0,
     type: 'Bug',
     flavor: 'A burst of pollen shoots out from the user. If the target is an ally, they will be healed.',
     aoe: 'Single Ally',
     recovery: true,
-    onBeforeMove: ({move}) => {
-      move.power = 0
-      return new Log()
-    },
     onAfterMove: ({target}) => {
       return logHeal(target, target.totalHp / 2)
     }
