@@ -1,5 +1,6 @@
 import {ItemId} from './items-list'
 import * as P from './gen/type-pokemon-ids'
+import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
 import { CATCH_CHARM_RBY } from './quests'
 import { Pokemon } from './badge3'
@@ -9,8 +10,6 @@ export type PwtTrainer =
   //   > Gym Leaders
   'Brock' | 'Misty' | 'Lt. Surge' | 'Erika' | 'Sabrina' | 'Koga' | 'Blaine' |
   'Giovanni' |
-  //   > Villain
-  // 'Rocket_Grass', ....
   //   > Elite Four
   'Lorelei' | 'Bruno' | 'Agatha' | 'Lance' |
   //   > Rival
@@ -18,9 +17,15 @@ export type PwtTrainer =
   //   > Hero
   'Red' | 'Yellow' |
   //   > Ace Trainer
-  'Professor Oak'
+  'Professor Oak' |
   //   > Rising Trainer
-  // '?'
+  // Johto
+  //   > Rocket
+  'TRGrass' | 'TRFire' | 'TRWater'
+  //   > Gym Leaders
+  // 'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' | 'Chuck' | 'Jasmine' |
+  // 'Pryce' | 'Clair'
+  // ...
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -148,7 +153,7 @@ export const PwtDialogs: TPwtDialog = {
   Red: {
     intro: '...',
     victory: '...',
-    defeat: '..!',
+    defeat: '..?!',
   },
   Yellow: {
     intro: "Hey there!",
@@ -159,6 +164,21 @@ export const PwtDialogs: TPwtDialog = {
     intro: "I'm excited to test your progress.",
     victory: "Ah you did fine. I can help you with more training.",
     defeat: "You have exceeded my expectations!",
+  },
+  TRGrass: {
+    intro: 'Are you ready to be mowed down?',
+    victory: 'Team Rocket is ready to bloom',
+    defeat: 'No fair! I got pollen in my eye!'
+  },
+  TRFire: {
+    intro: "You won't win, I'm all fired up.",
+    victory: "Team Rocket is firing on all cylinders!",
+    defeat: 'My fiery spirit has been extinguished',
+  },
+  TRWater: {
+    intro: 'Team Rocket is flooding the World Tournament!',
+    victory: "If you can't handle the water stay out of the ocean!",
+    defeat: "I lost? I'm tearing up."
   },
 }
 
@@ -239,6 +259,18 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['ACE_TRAINER', 'KANTO'],
     requirement: CATCH_CHARM_RBY,
   },
+  TRGrass: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRFire: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRWater: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  }
 }
 
 type TPwtBattle = {
@@ -1073,6 +1105,243 @@ export const PwtBattles: TPwtBattle = {
     prizes: {
       skipPokegear,
       item: ['miracleseed', 'mysticwater', 'charcoal'],
+    }
+  },
+  TRGrass: {
+    allPokemon: [{
+      // Colosseum/XD
+      species: Pokemon(P.Bayleef, {variant: 1}, [], [], ['💔']),
+      heldItem: 'eviolite',
+    }, {
+      species: Pokemon(P.Parasect, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Victreebel, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Exeggutor, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Tangrowth, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Jumpluff, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Sunflora, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Shiftry, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Breloom, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Roserade, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Tropius, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+      // GO
+    }, {
+      species: Pokemon(P.Venusaur, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Vileplume, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Exeggutor, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Meganium, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Bellossom, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Sceptile, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Cacturne, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Cradily, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Torterra, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Abomasnow, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Serperior, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Amoonguss, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Ferrothorn, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Bayleef,
+      ]
+    }
+  },
+  TRFire: {
+    allPokemon: [{
+      // Colosseum/XD
+      species: Pokemon(P.Quilava, {variant: 1}, [], [], ['💔']),
+      heldItem: 'eviolite',
+    }, {
+      species: Pokemon(P.Ninetales, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Arcanine, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Magmortar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Typhlosion, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Magcargo, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Houndoom, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      // GO
+      species: Pokemon(P.Charizard, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Blaziken, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Camerupt, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Infernape, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Emboar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Darmanitan, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Chandelure, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Quilava,
+      ]
+    }
+  },
+  TRWater: {
+    allPokemon: [{
+      // Colosseum/XD
+      species: Pokemon(P.Golduck, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Poliwrath, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Cloyster, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Starmie, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Lapras, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Croconaw, {variant: 1}, [], [], ['💔']),
+      heldItem: 'eviolite',
+    }, {
+      species: Pokemon(P.Feraligatr, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Quagsire, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Qwilfish, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Octillery, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Sharpedo, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Walrein, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      // GO
+      species: Pokemon(P.Blastoise, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Politoed, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Tentacruel, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Slowbro, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Cloyster, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Kingdra, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Gyarados, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Omastar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Slowking, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Swampert, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Wailord, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Whiscash, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Crawdaunt, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Empoleon, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Samurott, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Carracosta, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Swanna, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    }],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Croconaw,
+      ]
     }
   },
 }

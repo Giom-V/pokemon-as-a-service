@@ -3,10 +3,13 @@ import { ITEMS } from '../items-list'
 import { Potw } from '../badge2'
 import { Item, MegaStone } from '../items-list'
 import * as Pkmn from '../pokemon'
+import {PokemonDocBuilder} from '../pokemon/types'
 import * as P from '../gen/type-pokemon'
 import { getValidBadges } from '../valid-badges'
 import { MoveTypeMap, SupportMoves } from '../gen/type-move-meta'
 import {ENCOUNTER_MAP} from '../gen/encounter-map'
+import {PwtBattles} from '../pwt'
+import {Badge} from '../badge3'
 
 test('Get', t => {
   const chespin = Pkmn.get('potw-650')!
@@ -307,4 +310,37 @@ test('Pokemon with egg groups should also have an egg base', t => {
     }
   }
   t.pass()
+})
+
+test('Pokemon with novelMoves should not override themselves', t => {
+  // Salandit var2 has both 'Swift' and 'Endeavor'
+  // 'Endeavor' overrides 'Swift' as they're both Normal-type attacks
+  // We should verify that novelMoves _extends_ the existing moveset
+  const errors: string[] = []
+  for (const [key, pkmn] of Object.entries(Pkmn.datastore) as [string, PokemonDocBuilder][]) {
+    for (let i = 1; i < pkmn.novelMoves!.length; i++) {
+      const db = Pkmn.get(`${key}-var${i}`)!
+      for (const nm of pkmn.novelMoves![i]) {
+        if (!db.move.includes(nm)) {
+          errors.push(`${key}-var${i} (${pkmn.species}) lacks move ${nm}`)
+        }
+      }
+    }
+  }
+  t.log(errors)
+  t.is(errors.length, 0)
+})
+
+test('Shadow Pokemon in PWT listings have shadow moves', t => {
+  for (const [key,value] of Object.entries(PwtBattles)) {
+    const {prizes} = value
+    const {shadowPokemon} = prizes
+    if (shadowPokemon !== undefined) {
+      for (const pkmn of shadowPokemon) {
+        const db = Pkmn.get(pkmn)!
+        t.true(db.shadowMoves !== undefined, `${pkmn} is missing shadow moves for ${key}`)
+        t.true(db.shadowMoves!.length > 0, `${pkmn} is missing shadow moves for ${key}`)
+      }
+    }
+  }
 })
