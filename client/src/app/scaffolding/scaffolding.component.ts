@@ -12,7 +12,7 @@ import { datastore, get } from '../../../../shared/src/pokemon';
 import { babyProduced } from '../../../../shared/src/platform/breeding-club';
 import { PokemonEntries } from '../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../shared/src/pokemon/types';
-import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_XY, COMMUNITY_ACHIEVEMENTS, LEGENDARY_ITEM_QUESTS, ONEP_ACHIEVEMENTS, POKEDOLL } from '../../../../shared/src/quests';
+import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_XY, COMMUNITY_ACHIEVEMENTS, LEGENDARY_ITEM_QUESTS, ONEP_ACHIEVEMENTS, POKEDOLL, PURIFICATIONCHAMBER } from '../../../../shared/src/quests';
 import { ACTIVE_RESEARCH } from '../../../../shared/src/research';
 import { Users } from '../../../../shared/src/server-types';
 import { MassiveOutbreaks, Swarms } from '../../../../shared/src/platform/swarms';
@@ -211,7 +211,7 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
         this.gate.voyages = user.items['voyagepass'] > 0
         this.gate.auctions = this.engagement.isNextUi || user.items['auctionspass'] > 0
         this.gate.pwt = this.engagement.isNextUi || user.items['pwtbattlepass'] > 0
-        this.gate.purification = this.engagement.isNextUi
+        this.gate.purification = this.engagement.isNextUi || user.hiddenItemsFound.includes(PURIFICATIONCHAMBER)
 
         this.cronsViolatingSlo = Object.entries(this.engagement.timingMap)
           .filter(([, v]) => v > 0 && Date.now() - v > 1000 * 60 * 60 * 24 * 7)

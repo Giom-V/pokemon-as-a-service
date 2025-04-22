@@ -1208,6 +1208,28 @@ export const PwtBattlePass: LegendaryQuest = {
   }]
 }
 
+export const PurificationChambers: LegendaryQuest = {
+  hints: [{
+    completed: countFor((b) => b.ribbons?.includes('💔'), 1),
+    msg: 'What is that Pokémon? It seems to be emitting a shadowy aura'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('TRAINERCARDS'),
+    msg: 'Have you been able to challenge Team Rocket in the Battle Stadium?'
+  }, {
+    completed: simpleRequirePotw(P.Ludicolo),
+    msg: 'There is a guy with a big afro who is willing to talk about shadow Pokémon.'
+  }, {
+    completed: simpleRequirePotw(P.Celebi),
+    msg: 'Have you heard of the legendary Pokémon living near Agate Village?'
+  }, {
+    completed: requireItem(['pokeball'], 50),
+    msg: 'After learning about shadow Pokémon, we think there is something that help them.'
+  }, {
+    completed: countFor((b) => b.personality.affectionate, 1),
+    msg: 'Are you ready to help purify their hearts?'
+  }]
+}
+
 export const RuinousTreasures: Task[] = [{
   completed: simpleRequirePotw(P.Gholdengo),
   msg: 'Are you familiar with the Pokémon of pure treasure?'

@@ -48,6 +48,7 @@ export const VIOLETBOOK = 'PROFESSORTURORESEARCH'
 export const GLIMMERINGCHARM = 'ENTERAREAZERO'
 export const AUCTIONS = 'PROJECTEBAY'
 export const PWT = 'TRAINERCARDS'
+export const PURIFICATIONCHAMBER = 'ORRESHADOWPKMN'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -1614,8 +1615,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'hoopa2',
   badge: 'potw-720-unbound-shiny',
   boss: Potw(P.Hoopa, {shiny: true,form:'unbound', var: 2}),
