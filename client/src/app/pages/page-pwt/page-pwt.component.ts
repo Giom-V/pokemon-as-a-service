@@ -251,4 +251,11 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     const card = TradingCardRegistry[pid]
     return card
   }
+
+  get shadowPokemonSprite() {
+    if (this.battleResult?.prize?.shadowPokemon) {
+      return Badge.fromLegacy(this.battleResult?.prize?.shadowPokemon).toString()
+    }
+    return undefined
+  }
 }

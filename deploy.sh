@@ -28,3 +28,5 @@ firebase deploy --only functions:admin_unown_cron,functions:admin_sync_cron
 sleep 1m
 firebase deploy --only functions:chatbot2,functions:chatbot_report
 firebase deploy --only functions:auction_create,functions:auction_bid,functions:auction_remove,functions:auction_cron
+sleep 1m
+firebase deploy --only functions:purification_update,functions:purification_purchase

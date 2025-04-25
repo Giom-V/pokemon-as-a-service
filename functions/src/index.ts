@@ -171,3 +171,7 @@ export const auction_create = auctions.auction_create
 export const auction_bid = auctions.auction_bid
 export const auction_remove = auctions.auction_remove
 export const auction_cron = auctions.auction_cron
+
+import * as purification from './purification-chambers'
+export const purification_update = purification.purification_update
+export const purification_purchase = purification.purification_purchase
