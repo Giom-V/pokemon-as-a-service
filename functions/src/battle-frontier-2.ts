@@ -22,7 +22,7 @@ import { item } from '../../shared/src/sprites'
 import { matchup, ExecuteLog, RESULT_PLAYER_VICTORY } from '../../shared/src/battle/battle-controller'
 import * as PI from '../../shared/src/gen/type-pokemon-ids'
 import {PwtSelections, PwtTrainer, PwtSelection, PwtBattles, PwtDialogs, defaultPrizes} from '../../shared/src/pwt'
-import { shinyRate } from '../../shared/src/platform/game-config'
+import { shinyRate } from './platform/game-config'
 
 // const db = salamander(admin.firestore())hj
 const db = admin.firestore()

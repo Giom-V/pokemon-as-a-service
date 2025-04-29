@@ -1259,7 +1259,7 @@ export function buildMatchup(players: Badge[], heldItems: ItemId[],
   // even starts
   const heldItemConsumed = heldItems.map(item => {
     const mechanic = renderItemInert(rules, item)
-    console.log(`${item} (${mechanic}): Mega: ${rules.mega}, ZMoves: ${rules.zmoves}, DMax: ${rules.dynamax}, Tera: ${rules.tera}`)
+    // console.log(`${item} (${mechanic}): Mega: ${rules.mega}, ZMoves: ${rules.zmoves}, DMax: ${rules.dynamax}, Tera: ${rules.tera}`)
     if (typeof mechanic === 'string') {
       if (!playerSelectMechanic[mechanic]) {
         playerSelectMechanic[mechanic] = true
