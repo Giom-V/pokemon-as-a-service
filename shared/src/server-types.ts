@@ -852,6 +852,7 @@ export namespace F {
       /** When selecting a circle Pokemon, this chooses the index. */
       index?: number
       center?: PokemonId
+      /** TRUE means set */
       setOrRemove: boolean
       chamberIndex: number
       confirmWithdrawl?: boolean

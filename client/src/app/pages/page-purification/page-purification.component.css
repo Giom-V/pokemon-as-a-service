@@ -19,12 +19,13 @@
   margin-top: -26px;
 }
 
-.chamber-ctr sprite-pokemon.center {
+.chamber-ctr .center {
   position: absolute;
   left: 50%;
   top: 50%;
   margin-left: -20px;
   margin-top: -20px;
+  z-index: 5;
 }
 
 .purification-ring {

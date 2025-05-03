@@ -45,7 +45,16 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
     const user = userDoc.data() as Users.Doc
 
     const chamberDoc = await t.get(chamberRef)
-    const purification = chamberDoc.data() as PurificationChamber
+    let purification
+    if (!chamberDoc.exists) {
+      await db.collection('purification').doc(userId).set({
+        chambers: [],
+      })
+      purification = {
+        chambers: [],
+      }
+    }
+    purification = chamberDoc.data() as PurificationChamber
     // Check you have that chamber available
     if (user.purificationChambers === undefined || user.purificationChambers === 0) {
       throw new functions.https.HttpsError('failed-precondition',

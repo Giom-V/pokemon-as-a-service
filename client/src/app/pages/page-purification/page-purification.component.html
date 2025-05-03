@@ -13,7 +13,7 @@
     for {{nextChamberCost}} PokéBalls.
   </p>
   <p>
-    <button mat-button>
+    <button mat-button (click)="purchase()" [disabled]="exec.purchase">
       Purchase next chamber
       <sprite-item item="pokeball"></sprite-item>
       x {{nextChamberCost}}
@@ -24,11 +24,14 @@
 <collapsible-card *ngFor="let c of chambers; index as i">
   <span title>Chamber {{i}} <span *ngIf="isReady(c)">*</span></span>
 
-  <div class="chamber-ctr {{c.species.length}}">
+  <div class="chamber-ctr {{c.species.length}}" *ngIf="c.species">
     <sprite-pokemon *ngFor="let p of c.species; index as j" [badge]="p" class="species sprite-{{j}}" [style.transform]="speciesTransform(j, c.species.length)">
     </sprite-pokemon>
-    <sprite-pokemon [badge]="c.center" class="center">
+    <sprite-pokemon *ngIf="c.center" [badge]="c.center" class="center">
     </sprite-pokemon>
+    <button mat-button *ngIf="!c.center" class="center" [disabled]="exec.chamber" (click)="selectCenter(i)">
+      place
+    </button>
 
     <div class="purification-ring"></div>
     <div class="purification-pulse-wrapper">
@@ -36,5 +39,10 @@
     </div>
   </div>
 
+  <button mat-button *ngIf="c.species?.length < 6" [disabled]="exec.chamber" (click)="selectPerimeter(i)">
+    Add to Perimeter
+  </button>
 
 </collapsible-card>
+
+<pokemon-dialog #pokemon [max]="1" show="false"></pokemon-dialog>

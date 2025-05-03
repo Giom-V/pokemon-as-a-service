@@ -19,7 +19,7 @@ export function rankChamberStage(species1: PokemonDoc, species2: PokemonDoc) {
   if (species1.type2 && species2.type2) {
     seMultiplier *= typeMatchup[species2.type2][species1.type2]
   }
-  console.log(species1.species, '->', species2.species)
+  // console.log(species1.species, '->', species2.species)
   return seMultiplier
 }
 
