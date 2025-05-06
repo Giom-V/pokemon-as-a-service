@@ -1,5 +1,5 @@
 import * as P from '../gen/type-pokemon'
 import * as I from '../gen/type-pokemon-ids'
 
-export const weekly = P.Milotic
-export const weeklyId = I.Milotic
+export const weekly = P.Castform
+export const weeklyId = I.Castform

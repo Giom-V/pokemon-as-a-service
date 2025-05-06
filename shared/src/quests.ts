@@ -1617,12 +1617,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'hoopa2',
-  badge: 'potw-720-unbound-shiny',
-  boss: Potw(P.Hoopa, {shiny: true,form:'unbound', var: 2}),
-  title: 'Mightiest Hoopa',
+  dbKey: 'magearna2',
+  badge: 'potw-801-shiny',
+  boss: Potw(P.Magearna, {shiny: true, var: 2}),
+  title: 'Mightiest Magearna',
   count: 1_000_000,
-  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against shiny Hoopa.']
+  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against the Mightiest Shiny Magearna.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
