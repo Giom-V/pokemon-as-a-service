@@ -21,8 +21,9 @@ export type PwtTrainer =
   //   > Rising Trainer
   // Johto
   //   > Rocket
-  'TRGrass' | 'TRFire' | 'TRWater'
+  'TRGrass' | 'TRFire' | 'TRWater' |
   //   > Gym Leaders
+  'Falkner' | 'Bugsy'
   // 'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' | 'Chuck' | 'Jasmine' |
   // 'Pryce' | 'Clair'
   // ...
@@ -180,6 +181,16 @@ export const PwtDialogs: TPwtDialog = {
     victory: "If you can't handle the water stay out of the ocean!",
     defeat: "I lost? I'm tearing up."
   },
+  Falkner: {
+    intro: 'Are you ready for a sky-high fight?',
+    victory: 'Bird is the word.',
+    defeat: "I feel like I can't get off the ground.",
+  },
+  Bugsy: {
+    intro: "OKAY! Let's get into a fight!",
+    victory: "You spun out of control.",
+    defeat: "Your attacks really pestered me.",
+  }
 }
 
 type TPwtSelection = {
@@ -269,6 +280,14 @@ export const PwtSelections: TPwtSelection = {
   },
   TRWater: {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Falkner: {
+    trainerClass: ['GYM_LEADER', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Bugsy: {
+    trainerClass: ['GYM_LEADER', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   }
 }
@@ -1344,6 +1363,133 @@ export const PwtBattles: TPwtBattle = {
       ]
     }
   },
+  Falkner: {
+    allPokemon: [{
+      species: Pokemon(P.Pidgeotto, {variant: 1}),
+      heldItem: 'eviolite',
+    },{
+      species: Pokemon(P.Staraptor, {variant: 1}),
+      heldItem: 'sharpbeak',
+    },{
+      species: Pokemon(P.Noctowl, {variant: 1}),
+      heldItem: 'ganlon',
+    },{
+      species: Pokemon(P.Swellow, {variant: 1}),
+      heldItem: 'flameorb',
+    },{
+      species: Pokemon(P.Honchkrow, {variant: 1}),
+      heldItem: 'salac'
+    },{
+      species: Pokemon(P.Pelipper, {variant: 1}),
+    },{
+      species: Pokemon(P.Pidgeot, {variant: 1}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Fearow, {variant: 1}),
+      heldItem: 'liechi',
+    },{
+      species: Pokemon(P.Dodrio, {variant: 1}),
+      heldItem: 'wacan',
+    },{
+      species: Pokemon(P.Xatu, {variant: 1}),
+      heldItem: 'petaya',
+    },{
+      species: Pokemon(P.Crobat, {variant: 1}),
+      heldItem: 'redcard',
+    },{
+      species: Pokemon(P.Aerodactyl, {variant: 1}),
+      heldItem: 'focusband',
+    },{
+      species: Pokemon(P.Lugia, {variant: 1}),
+      heldItem: 'leftovers',
+    },{
+      // From manga
+      species: Pokemon(P.Skarmory, {variant: 1}),
+      heldItem: 'metalcoat',
+    },{
+      species: Pokemon(P.Articuno, {variant: 1}),
+      heldItem: 'nevermeltice',
+    },{
+      // From TCG
+      species: Pokemon(P.Farfetchd, {variant: 1}),
+      heldItem: 'leek',
+    },{
+      species: Pokemon(P.Togetic, {variant: 1}),
+      heldItem: 'eviolite',
+    },{
+      species: Pokemon(P.Delibird, {variant: 1}),
+      heldItem: 'lifeorb',
+    },],
+    prizes: {
+      item: ['sharpbeak', 'tm-Mud-Slap'],
+      pokegearId: gold10P('PKGR_FALKNER', 'PKGR_FALKNER_GOLD'),
+    }
+  },
+  Bugsy: {
+    allPokemon: [{
+      species: Pokemon(P.Metapod, {variant: 2}),
+      heldItem: 'eviolite',
+    },{
+      species: Pokemon(P.Kakuna, {variant: 2}),
+      heldItem: 'eviolite',
+    },{
+      species: Pokemon(P.Scyther, {variant: 2}),
+      heldItem: 'eviolite',
+    },{
+      species: Pokemon(P.Scizor, {variant: 2}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Shedinja, {variant: 2}),
+      heldItem: 'focusband',
+    },{
+      species: Pokemon(P.Yanmega, {variant: 2}),
+      heldItem: 'charti',
+    },{
+      species: Pokemon(P.Pinsir, {variant: 2}),
+      heldItem: 'liechi',
+    },{
+      species: Pokemon(P.Heracross, {variant: 2}),
+      heldItem: 'coba',
+    },{
+      species: Pokemon(P.Vespiquen, {variant: 2}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Shuckle, {variant: 2}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Forretress, {variant: 2}),
+      heldItem: 'apicot',
+    },{
+      species: Pokemon(P.Armaldo, {variant: 2}),
+      heldItem: 'quickclaw',
+    },{
+      // Masters EX
+      species: Pokemon(P.Beedrill, {variant: 2}),
+      heldItem: 'beedrillite',
+    },{
+      species: Pokemon(P.Kricketune, {variant: 2}),
+      heldItem: 'metronome',
+    },{
+      // Via anime
+      species: Pokemon(P.Spinarak, {variant: 2}),
+      heldItem: 'poisonbarb',
+    },{
+      // Via Manga
+      species: Pokemon(P.Unown, {variant: 2,form:'g'}),
+      heldItem: 'leftovers',
+    },{
+      // Via TCG
+      species: Pokemon(P.Ledian, {variant: 2}),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Butterfree, {variant: 2}),
+      heldItem: 'brightpowder',
+    },],
+    prizes: {
+      item: ['silverpowder', 'tm-Fury Cutter'],
+      pokegearId: gold10P('PKGR_BUGSY', 'PKGR_BUGSY_GOLD'),
+    }
+  }
 }
 
 /** A fusion of TradingCard specs, PokeGear specs, and Chatbot prompt. */
@@ -1579,6 +1725,24 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Red', `a Pokémon champion. You venture to different regions.
       You are young and quiet. You don't say very much.`),
   },
+  PKGR_FALKNER: {
+    key: 'falkner', name: 'Falkner', subtitle: 'Gym Leader',
+    body: 'A young gym leader specialized in birds.',
+    color: 'silver', image: '/images/sprites/trading/falkner.png', pic: '/images/sprites/quests/face-falkner.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Skarmory'],
+    systemPrompt: buildSystemPrompt('Falkner', `a gym leader in Johto specialized in Flying-type Pokémon.
+      You are young, having recently become a gym leader. You are spunky.`),
+  },
+  PKGR_BUGSY: {
+    key: 'bugsy', name: 'Bugsy', subtitle: 'Gym Leader',
+    body: 'A young gym leader who likes bugs.',
+    color: 'silver', image: '/images/sprites/trading/bugsy.png', pic: '/images/sprites/quests/face-bugsy.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Scyther'],
+    systemPrompt: buildSystemPrompt('Bugsy', `a gym leader in Johto specialized in Bug-type Pokémon.
+      You are a young kid who enjoys bugs and camping. You are quick to anger.`),
+  }
 }
 
 TradingCardRegistry['PKGR_BROCK_GOLD'] = buildGoldCard('PKGR_BROCK',
@@ -1616,3 +1780,7 @@ TradingCardRegistry['PKGR_TRACE_GOLD'] = buildGoldCard('PKGR_TRACE',
   'He was inspired by Blue to become a Pokémon trainer.')
 TradingCardRegistry['PKGR_RED_GOLD'] = buildGoldCard('PKGR_RED',
   'He is the Pokémon champion of Kanto.')
+TradingCardRegistry['PKGR_FALKNER_GOLD'] = buildGoldCard('PKGR_FALKNER',
+  'His father was gym leader before him.')
+TradingCardRegistry['PKGR_BUGSY_GOLD'] = buildGoldCard('PKGR_BUGSY',
+  'He knows everything about Bug-type Pokémon.')
