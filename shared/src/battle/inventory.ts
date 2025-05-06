@@ -2126,6 +2126,9 @@ export const Inventory: Inventory = {
       // Apply stat changes
       caster.attack *= 170/130
       caster.speed *= 148/138
+      caster.move.push('Behemoth Blade')
+      caster.movepool.push({...Movepool['Behemoth Blade']})
+      caster.type2 = 'Steel'
       log.add(`Zacian's Intrepid Sword activated`)
       caster.statBuffs.attack++
       return log
@@ -2143,6 +2146,11 @@ export const Inventory: Inventory = {
       caster.defense *= 145/115
       caster.spDefense *= 145/115
       caster.speed *= 128/138
+      caster.attack *= 170/130
+      caster.speed *= 148/138
+      caster.move.push('Behemoth Bash')
+      caster.movepool.push({...Movepool['Behemoth Bash']})
+      caster.type2 = 'Steel'
       log.add(`Zamazenta's Dauntless Shield activated`)
       caster.statBuffs.defense++
       return log
