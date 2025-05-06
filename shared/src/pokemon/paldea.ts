@@ -1995,6 +1995,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Metal Sound'],
       ['Mirror Coat', 'Spikes'],
       ['Power Gem', 'Electroweb', 'Eerie Impulse'],
+      ['Discharge', 'Earthquake', 'Gravity'],
     ],
   }),
   'potw-990': ensurePkmnBuilder({
@@ -2129,6 +2130,7 @@ export const paldeaBuilder = {
       ['Ice Fang', 'Sandstorm'],
       ['Dragon Tail', 'Spikes'],
       ['Electroweb', 'Iron Head', 'Electric Terrain'],
+      ['Breaking Swipe', 'Rock Slide', 'Rest'],
     ],
   }),
   'potw-996': ensurePkmnBuilder({

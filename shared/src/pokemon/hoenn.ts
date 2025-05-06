@@ -3136,6 +3136,7 @@ export const hoennBuilder = {
       ['Counter', 'Safeguard'],
       ['Counter', 'Amnesia'],
       ['Counter', 'Charm'],
+      ['Counter', 'Destiny Bond'],
     ],
     shiny: 'WILD', weight: 14, eggCycles: 20,
   }),

@@ -1352,6 +1352,7 @@ export const sinnohBuilder = {
       ['Steel Wing', 'Haze'],
       ['Air Cutter', 'Ominous Wind', 'Embargo'],
       ['Snarl', 'Slash', 'Roost'],
+      ['Mirror Move', 'Psychic Noise', 'Psycho Shift']
     ],
   }),
   'potw-431': ensurePkmnBuilder({
@@ -1563,6 +1564,7 @@ export const sinnohBuilder = {
       ['Rock Polish'],
       ['Earth Power', 'Mimic'],
       ['Rock Slide', 'Magnitude', 'Fake Tears'],
+      ['Copycat', 'Tearful Look'],
     ],
   }),
   'potw-439': ensurePkmnBuilder({
@@ -2098,6 +2100,7 @@ export const sinnohBuilder = {
       ['Signal Beam', 'Aqua Ring'],
       ['Air Cutter', 'Slam', 'Mud Sport'],
       ['Surf', 'Swift', 'Roost'],
+      ['Dive', 'Psybeam', 'Water Sport'],
     ],
   }),
   'potw-459': ensurePkmnBuilder({
@@ -2188,6 +2191,7 @@ export const sinnohBuilder = {
       ['Metal Claw', 'Screech'],
       ['Throat Chop', 'Ice Shard', 'Fake Out'],
       ['Snarl', 'Blizzard', 'Nasty Plot'],
+      ['Beat Up', 'Trailblaze', 'Snowscape'],
     ],
   }),
   'potw-462': ensurePkmnBuilder({
@@ -2381,6 +2385,7 @@ export const sinnohBuilder = {
       ['Metronome', 'Steel Wing'],
       ['Signal Beam', 'Sweet Kiss'],
       ['Heat Wave', 'Air Cutter', 'Morning Sun'],
+      ['Mirror Move', 'Encore'],
     ],
   }),
   'potw-469': ensurePkmnBuilder({
