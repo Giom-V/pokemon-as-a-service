@@ -28,6 +28,9 @@ export const rank = (chamber: Chamber) => {
   if (chamber.species === undefined) {
     return 0
   }
+  if (chamber.species.length < 3) {
+    return 0
+  }
   const dbs: PokemonDoc[] = chamber.species.map(specie => {
     const pkmn = new Badge(specie)
     return Pkmn.get(pkmn.toLegacyString())!

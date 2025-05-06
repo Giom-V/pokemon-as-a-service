@@ -37,6 +37,7 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
   selection?: string
   pickEvent: 'PERIMETER' | 'CENTER' = 'CENTER'
   pickChamber = -1
+  pickIndex = -1
 
   get nextChamberCost() {
     return getNextPlotCost(this.chamberCount)
@@ -54,16 +55,23 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
       if (this.firebaseChambersListener === undefined) {
         // Fetch chambers document
         this.firebaseChambersListener = this.firebase.dbListen(['purification', this.firebase.getUid()], (doc) => {
-          console.log('user chambers: ', user.purificationChambers)
+          console.log('user chambers: ', this.chamberCount)
           if (!doc.exists()) {
-            this.chambers = Array(user.purificationChambers ?? 0).fill({
+            this.chambers = Array(this.chamberCount ?? 0).fill({
               timestampReady: Date.now() + 1000 * 60 * 60 * 24 * 10,
               species: [],
             })
             return;
           }
           const data = doc.data() as PurificationChamber
-          this.chambers = data.chambers
+          this.chambers = Object.values(data.chambers)
+          console.debug(this.chambers)
+          while (this.chambers.length < this.chamberCount) {
+            this.chambers.push({
+              timestampReady: Date.now() + 1000 * 60 * 60 * 24 * 10,
+              species: [],
+            })
+          }
         })
       }
     })
@@ -148,9 +156,10 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
     })
   }
 
-  selectPerimeter(chamber: number) {
+  selectPerimeter(chamber: number, index?: number) {
     this.pickEvent = 'PERIMETER'
     this.pickChamber = chamber
+    this.pickIndex = index ?? this.chambers[this.pickChamber].species?.length ?? 0
     this.pokemon!.usePredicate(x => {
       return !new Badge(x).isShadow
     })
@@ -173,9 +182,9 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
         await this.firebase.exec<F.PurificationUpdate.Req, F.PurificationUpdate.Res>('purification_update', {
           confirmWithdrawl: false,
           chamberIndex: this.pickChamber,
+          index: this.pickIndex,
           species: pokemon,
           setOrRemove: true,
-          index: this.chambers[this.pickChamber].species?.length ?? 0,
         })
       } catch (e) {
         this.snackbar.open(e.message, '', {
@@ -212,6 +221,22 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
   }
 
   async withdrawFromChamberCenter(pokemon: PokemonId) {
-    // FIXME
+    this.exec.chamber = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.PurificationUpdate.Req, F.PurificationUpdate.Res>('purification_update', {
+          confirmWithdrawl: true,
+          chamberIndex: this.pickChamber,
+          center: pokemon,
+          setOrRemove: false,
+        })
+      } catch (e) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.chamber = false
+      }
+    })
   }
 }

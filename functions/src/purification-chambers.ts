@@ -47,6 +47,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
     const chamberDoc = await t.get(chamberRef)
     let purification
     if (!chamberDoc.exists) {
+      console.log('chamber doc does not exist. it must be created.')
       await db.collection('purification').doc(userId).set({
         chambers: [],
       })
@@ -100,6 +101,9 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
       )
     }
 
+    console.log('pre-checks pass')
+
+    console.log(`isSet: ${isSet}, center: ${data.center}, species: ${data.species}, index: ${data.index}`)
     if (isSet) {
       if (data.center !== undefined) {
         // You cannot place a non-shadow in the middle
@@ -109,7 +113,16 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
             `You cannot purify a non-shadow Pokémon`
           ) 
         }
+        if (purification.chambers[data.chamberIndex] === undefined) {
+          purification.chambers[data.chamberIndex] = {
+            species: [],
+          }
+        }
+        if (purification.chambers[data.chamberIndex].species === undefined) {
+          purification.chambers[data.chamberIndex].species = []
+        }
         purification.chambers[data.chamberIndex].center = data.center
+        console.log('Place', data.center, 'in center')
         t.update(chamberRef, {
           [`chambers.${data.chamberIndex}.center`]: data.center,
         })
@@ -126,10 +139,14 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
             `You cannot place a shadow Pokémon in the chamber`
           )
         }
+        if (purification.chambers[data.chamberIndex] === undefined) {
+          purification.chambers[data.chamberIndex] = {}
+        }
         if (purification.chambers[data.chamberIndex].species === undefined) {
           purification.chambers[data.chamberIndex].species = []
         }
         purification.chambers[data.chamberIndex].species![data.index!] = data.species!
+        console.log('Place', data.species, 'around the circle')
         t.update(chamberRef, {
           [`chambers.${data.chamberIndex}.species`]: purification.chambers[data.chamberIndex].species,
         })
@@ -178,6 +195,10 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
           t.update(userRef, {
             pokemon: user.pokemon,
             purified: FieldValue.increment(1)
+          })
+          purification.chambers[data.chamberIndex].center = undefined
+          t.update(chamberRef, {
+            [`chambers.${data.chamberIndex}.center`]: undefined,
           })
         }
       } else {
@@ -229,6 +250,16 @@ export const purification_purchase = functions.https.onCall(async (data: unknown
     await t.update(userRef, { items, purificationChambers })
     return {purificationChambers, pokeballs: items.pokeball}
   })
+
+  // Initialize the purification doc if appropriate
+  const chamberRef = db.collection('purification').doc(userId)
+  const chamberDoc = await chamberRef.get()
+  if (!chamberDoc.exists) {
+    await chamberRef.set({
+      chambers: []
+    })
+  }
+
   return {
     pokeballs: dbtx.pokeballs,
     totalChambers: dbtx.purificationChambers

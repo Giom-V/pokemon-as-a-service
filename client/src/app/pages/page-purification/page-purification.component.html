@@ -10,7 +10,7 @@
   </p>
   <p>
     Currently you have {{chamberCount}} chambers. You can purchase another one
-    for {{nextChamberCost}} PokéBalls.
+    for {{nextChamberCost}} Poké Balls.
   </p>
   <p>
     <button mat-button (click)="purchase()" [disabled]="exec.purchase">
@@ -25,7 +25,7 @@
   <span title>Chamber {{i}} <span *ngIf="isReady(c)">*</span></span>
 
   <div class="chamber-ctr {{c.species.length}}" *ngIf="c.species">
-    <sprite-pokemon *ngFor="let p of c.species; index as j" [badge]="p" class="species sprite-{{j}}" [style.transform]="speciesTransform(j, c.species.length)">
+    <sprite-pokemon *ngFor="let p of c.species; index as j" [badge]="p" class="species sprite-{{j}}" [style.transform]="speciesTransform(j, c.species.length)" (click)="selectPerimeter(i, j)">
     </sprite-pokemon>
     <sprite-pokemon *ngIf="c.center" [badge]="c.center" class="center">
     </sprite-pokemon>
