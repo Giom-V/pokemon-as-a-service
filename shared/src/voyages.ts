@@ -1731,6 +1731,7 @@ export const Voyages = {
       ],
       [Leg.SNOWDROP]: [
         P.Bellsprout, P.Delibird, P.Absol, P.Snover, P.Riolu, P.Sneasel,
+        P.Happiny, P.Rufflet,
       ],
       [Leg.LAPIS]: [
         P.Mankey, P.Dratini, P.Chikorita, P.Ralts, P.Dedenne,
@@ -1738,12 +1739,12 @@ export const Voyages = {
       ],
       [Leg.GOLDPOWER]: [
         P.Grubbin, P.Sprigatito, P.Fuecoco, P.Quaxly, P.Drifloon,
-        P.Shinx, P.Aron,
+        P.Shinx, P.Aron, P.Pawmi, P.Mimikyu, P.Munna,
       ]
     },
     bosses: [
       [P.Snorlax, P.Comfey, P.Dedenne, P.Cramorant],
-      [P.Raikou, P.Entei, P.Suicune],
+      [P.Raikou, P.Entei, P.Suicune, P.Cresselia],
     ],
     unlocked: {
       hints: [{

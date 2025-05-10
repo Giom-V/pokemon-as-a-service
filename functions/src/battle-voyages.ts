@@ -1,4 +1,5 @@
 import * as functions from 'firebase-functions'
+import { RuntimeOptions } from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { salamander } from '@fleker/salamander'
 import { DbRaid, Users } from './db-types'
@@ -22,6 +23,7 @@ import { pkmn } from '../../shared/src/sprites'
 import * as I from '../../shared/src/gen/type-pokemon-ids'
 import { myPokemon } from '../../shared/src/badge-inflate'
 import {assignMarks} from '../../shared/src/ribbon-marks'
+import * as P from '../../shared/src/gen/type-pokemon'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
@@ -444,6 +446,14 @@ function executeLeg(leg: Leg, voyageDb: Voyage, weather: WeatherType, bucket: nu
     // 1 pull from the Pokemon pool
     const pool = [...voyageDb.pokemon[bucket]]
     pool.push(...voyageDb.weatherPokemon[weather])
+    if (voyageDb.label === 'Area Zero') {
+      console.debug('voyage pool', pool)
+    }
+    if (pool.length === 0) {
+      // For some reason, the player is in a Leg that should not be valid
+      // If we don't have something in the pool, they will break the voyage
+      pool.push(P.Magikarp) // okay I guess
+    }
     caught.push(randomItem(pool))
   } else if ([
     Leg.FISHING, Leg.SAND, Leg.KITE,
@@ -497,6 +507,7 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
       // If we don't have 3 legs, this may cause a crash. Ah well.
       const legResult = executeLeg(voyage.legs[i], voyageDb, voyage.weather, bucket)
       // Return leg results into main doc
+      // console.log('    ', legResult)
       const caught = legResult.caught.map(bid => Badge.create(bid))
         .map(badge => {
           badge.personality.location = host.location
@@ -665,7 +676,12 @@ export const voyage_start = functions.https.onCall(async (data: F.VoyageStart.Re
 })
 
 // At the 30th minute of every hour
-export const voyage_completion_cron = functions.pubsub.schedule('30 * * * *').onRun(async () => {
+const voyageCompletionCron = {
+  timeoutSeconds: 540,
+  memory: '512MB'
+} as RuntimeOptions
+export const voyage_completion_cron = functions.runWith(voyageCompletionCron)
+    .pubsub.schedule('30 * * * *').onRun(async () => {
   // ~1 day
   // At most it's 22h + 59m => 23h
   const startMin = Date.now() - 1000 * 60 * 60 * 22
