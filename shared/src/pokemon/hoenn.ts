@@ -1281,6 +1281,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Focus Energy'],
       ['Bulldoze', 'Wide Guard'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 86.4,
   }),
   'potw-297': ensurePkmnBuilder({

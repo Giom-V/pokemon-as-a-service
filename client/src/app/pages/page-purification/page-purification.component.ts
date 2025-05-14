@@ -91,14 +91,28 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
       if (event === 'CLOSE') {
         if (!this.selection.length) return
         if (this.pickEvent === 'PERIMETER') {
-          const approve = confirm(`Place ${this.selection} into this chamber?`)
-          if (approve) {
-            this.insertIntoChamberPerimeter(this._selection[0])
+          if (this.chambers[this.pickChamber].species[this.pickIndex]) {
+            const approve = confirm(`Withdraw ${this.selection} from this chamber?`)
+            if (approve) {
+              this.withdrawFromChamberPerimeter(this._selection[0])
+            }  
+          } else {
+            const approve = confirm(`Place ${this.selection} into this chamber?`)
+            if (approve) {
+              this.insertIntoChamberPerimeter(this._selection[0])
+            }
           }
         } else if (this.pickEvent === 'CENTER') {
-          const approve = confirm(`Place ${this.selection} into this chamber?`)
-          if (approve) {
-            this.insertIntoChamberCenter(this._selection[0])
+          if (this.pickIndex === -1) {
+            const approve = confirm(`Withdraw ${this.selection} into this chamber?`)
+            if (approve) {
+              this.withdrawFromChamberCenter(this._selection[0])
+            }
+          } else {
+            const approve = confirm(`Place ${this.selection} into this chamber?`)
+            if (approve) {
+              this.insertIntoChamberCenter(this._selection[0])
+            }
           }
         }
         this.pokemon!.clearSelection()
@@ -169,6 +183,7 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
   selectCenter(chamber: number) {
     this.pickEvent = 'CENTER'
     this.pickChamber = chamber
+    this.pickIndex = -1
     this.pokemon!.usePredicate(x => {
       return new Badge(x).isShadow
     })
@@ -217,7 +232,24 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
   }
 
   async withdrawFromChamberPerimeter(pokemon: PokemonId) {
-    // FIXME
+    this.exec.chamber = true
+    window.requestAnimationFrame(async () => {
+      try {
+        await this.firebase.exec<F.PurificationUpdate.Req, F.PurificationUpdate.Res>('purification_update', {
+          confirmWithdrawl: true,
+          chamberIndex: this.pickChamber,
+          index: this.pickIndex,
+          species: pokemon,
+          setOrRemove: false,
+        })
+      } catch (e) {
+        this.snackbar.open(e.message, '', {
+          duration: 5000,
+        })
+      } finally {
+        this.exec.chamber = false
+      }
+    })
   }
 
   async withdrawFromChamberCenter(pokemon: PokemonId) {

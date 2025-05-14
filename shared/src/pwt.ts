@@ -21,12 +21,11 @@ export type PwtTrainer =
   //   > Rising Trainer
   // Johto
   //   > Rocket
-  'TRGrass' | 'TRFire' | 'TRWater' |
+  'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
   //   > Gym Leaders
-  'Falkner' | 'Bugsy'
-  // | 'Whitney' | 'Morty' | 'Chuck'
-  // 'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' | 'Chuck' | 'Jasmine' |
-  // 'Pryce' | 'Clair'
+  'Falkner' | 'Bugsy' | 'Whitney' | 'Morty'
+  // 'Chuck' | 'Jasmine' |
+  // 'Pryce' | 'Clair' | 'Gold' | 'Silver' | 'Crystal'
   // ...
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
@@ -182,6 +181,11 @@ export const PwtDialogs: TPwtDialog = {
     victory: "If you can't handle the water stay out of the ocean!",
     defeat: "I lost? I'm tearing up."
   },
+  TRFighting: {
+    intro: 'Team Rocket is ready to fight! Are you?',
+    victory: "I hope you enjoyed that pummeling.",
+    defeat: "Ouch. I feel like I got sandbagged."
+  },
   Falkner: {
     intro: 'Are you ready for a sky-high fight?',
     victory: 'Bird is the word.',
@@ -192,7 +196,7 @@ export const PwtDialogs: TPwtDialog = {
     victory: "You spun out of control.",
     defeat: "Your attacks really pestered me.",
   },
-  /*
+  
   Whitney: {
     intro: 'I hope you have a fun battle!',
     victory: 'Whoops looks like you got moo-ed down.',
@@ -203,7 +207,6 @@ export const PwtDialogs: TPwtDialog = {
     victory: 'The future was already decided.',
     defeat: "I did not see this outcome.",
   }
-  */
 }
 
 type TPwtSelection = {
@@ -295,6 +298,10 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
+  TRFighting: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
   Falkner: {
     trainerClass: ['GYM_LEADER', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
@@ -303,7 +310,6 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
-  /*
   Whitney: {
     trainerClass: ['GYM_LEADER', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
@@ -312,7 +318,6 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
-  */
 }
 
 type TPwtBattle = {
@@ -1386,6 +1391,71 @@ export const PwtBattles: TPwtBattle = {
       ]
     }
   },
+  TRFighting: {
+    allPokemon: [{
+      // Colosseum/XD
+      species: Pokemon(P.Makuhita, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Meditite, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Hitmontop, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Heracross, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Primeape, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Hitmonchan, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Hitmonlee, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Poliwrath, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Machop, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Sneasel, {variant: 1,form:'hisuian'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Blaziken, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Infernape, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Toxicroak, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gallade, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Emboar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Conkeldurr, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Sawk, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Throh, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Makuhita,
+      ]
+    }
+  },
   Falkner: {
     allPokemon: [{
       species: Pokemon(P.Pidgeotto, {variant: 1}),
@@ -1513,7 +1583,7 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_BUGSY', 'PKGR_BUGSY_GOLD'),
     }
   },
-  /*Whitney: {
+  Whitney: {
     allPokemon: [{
       species: Pokemon(P.Clefairy,{variant:3}),
       heldItem: 'eviolite',
@@ -1564,7 +1634,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'silkscarf',
     },{
       // From Masters EX
-      species: Pokemon(P.Sawsbuck,{variant:3,form:'winter}),
+      species: Pokemon(P.Sawsbuck,{variant:3,form:'winter'}),
       heldItem: 'tr-Grass Whistle',
     },{
       // From anime
@@ -1587,7 +1657,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Furret,{variant:3}),
       heldItem: 'lifeorb',
-    },]
+    }],
+    prizes: {
+      item: ['silkscarf', 'tm-Rollout'],
+      pokegearId: gold10P('PKGR_WHITNEY', 'PKGR_WHITNEY_GOLD'),
+    }
   },
   Morty: {
     allPokemon: [{
@@ -1612,7 +1686,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Banette,{variant:4}),
       heldItem: 'liechi',
     },{
-      species: Pokemon(P.Frosslass,{variant:4}),
+      species: Pokemon(P.Froslass,{variant:4}),
       heldItem: 'icegem',
     },{
       species: Pokemon(P.Chandelure,{variant:4}),
@@ -1625,7 +1699,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'watergem'
     },{
       // Masters EX
-      species: Pokemon(P.Bannete,{variant:4}),
+      species: Pokemon(P.Banette,{variant:4}),
       heldItem: 'banetteite',
     },{
       species: Pokemon(P.Ho_Oh,{variant:4,shiny:true}),
@@ -1649,8 +1723,13 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Marowak,{variant:4}),
       heldItem: 'thickclub'
-    },]
+    },],
+    prizes: {
+      item: ['spelltag', 'tm-Shadow Ball'],
+      pokegearId: gold10P('PKGR_MORTY', 'PKGR_MORTY_GOLD'),
+    }
   },
+  /*
   Chuck: {
     allPokemon: [{
       species: Pokemon(P.Poliwrath,{variant:1}),
@@ -1987,6 +2066,72 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Drowzee,{variant:1}),
     },]
+  },
+  Silver: {
+    allPokemon: [{
+      species: Pokemon(P.Weavile,{variant:2}),
+    },{
+      species: Pokemon(P.Kingdra,{variant:1}),
+    },{
+      species: Pokemon(P.Honchkrow,{variant:1}),
+    },{
+      species: Pokemon(P.Feraligatr,{variant:1}),
+    },{
+      species: Pokemon(P.Gyarados,{variant:1}),
+      shiny: true,
+    },{
+      species: Pokemon(P.Ursaring,{variant:1}),
+    },{
+      species: Pokemon(P.Entei,{variant:1}),
+    },]
+  },
+  Crystal: {
+    allPokemon: [{
+      species: Pokemon(P.Smoochum,{variant:1}),
+    },{
+      species: Pokemon(P.Arcanine,{variant:1}),
+    },{
+      species: Pokemon(P.Parasect,{variant:1}),
+    },{
+      species: Pokemon(P.Cubone,{variant:1}),
+    },{
+      species: Pokemon(P.Hitmonlee,{variant:1}),
+    },{
+      species: Pokemon(P.Xatu,{variant:1}),
+    },{
+      species: Pokemon(P.Meganium,{variant:1}),
+    },{
+      species: Pokemon(P.Mr_Mime,{variant:1}),
+    },{
+      species: Pokemon(P.Blissey,{variant:1}),
+    },{
+      species: Pokemon(P.Rapidash,{variant:1}),
+    },{
+      species: Pokemon(P.Starmie,{variant:1}),
+    },{
+      species: Pokemon(P.Alakazam,{variant:1}),
+    },{
+      species: Pokemon(P.Donphan,{variant:1}),
+    },{
+      species: Pokemon(P.Shedinja,{variant:1}),
+    },{
+      species: Pokemon(P.Metagross,{variant:1}),
+    },{
+      species: Pokemon(P.Suicune,{variant:1}),
+    },]
+  },
+  YoungsterJoey: {
+    allPokemon: [{
+      species: Pokemon(P.Rattata,{variant:1}),
+    },{
+      species: Pokemon(P.Rattata,{variant:2}),
+    },{
+      species: Pokemon(P.Rattata,{variant:3}),
+    },{
+      species: Pokemon(P.Rattata,{variant:4}),
+    },{
+      species: Pokemon(P.Rattata,{variant:5}),
+    },]
   }
   */
 }
@@ -2244,7 +2389,6 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
   },
   // https://bulbapedia.bulbagarden.net/wiki/Whitney#/media/File:Game_Freak_Whitney_Aipom.png
   // https://bulbapedia.bulbagarden.net/wiki/Whitney#/media/File:Game_Freak_Whitney_Ethan.jpg
-  /*
   PKGR_WHITNEY: {
     key: 'whitney', name: 'Whitney', subtitle: 'Gym Leader',
     body: 'A young gym leader who loves cute Pokémon.',
@@ -2253,7 +2397,17 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     suggestedPrompts: ['Ask me about Miltank'],
     systemPrompt: buildSystemPrompt('Whitney', `a gym leader in Johto specialized in Normal-type Pokémon.
       You are a young kid who enjoys city life and cute Pokémon. You can get insulted easily.`),
-  }
+  },
+  PKGR_MORTY: {
+    key: 'morty', name: 'Morty', subtitle: 'Gym Leader',
+    body: 'A man who can see the future.',
+    color: 'silver', image: '/images/sprites/trading/morty.png', pic: '/images/sprites/quests/face-morty.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Gengar'],
+    systemPrompt: buildSystemPrompt('Morty', `a gym leader in Johto specialized in Ghost-type Pokémon.
+      You are a young man who likes tradition and can see the future.`),
+  },
+  /*
   */
 }
 
@@ -2296,6 +2450,9 @@ TradingCardRegistry['PKGR_FALKNER_GOLD'] = buildGoldCard('PKGR_FALKNER',
   'His father was gym leader before him.')
 TradingCardRegistry['PKGR_BUGSY_GOLD'] = buildGoldCard('PKGR_BUGSY',
   'He knows everything about Bug-type Pokémon.')
-// TradingCardRegistry['PKGR_WHITNEY_GOLD'] = buildGoldCard('PKGR_WHITNEY',
-//   'Her friends say she is a sore loser.',
-//   '/images/sprites/trading/whitney-gold.png')
+TradingCardRegistry['PKGR_WHITNEY_GOLD'] = buildGoldCard('PKGR_WHITNEY',
+  'Her friends say she is a sore loser.',
+  '/images/sprites/trading/whitney-gold.png')
+TradingCardRegistry['PKGR_MORTY_GOLD'] = buildGoldCard('PKGR_MORTY',
+  'He spends more time with ghosts than with friends.',
+  '/images/sprites/trading/morty-gold.png')
