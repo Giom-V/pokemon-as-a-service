@@ -29,6 +29,10 @@ const rankHours = [
 function calcTimestampReady(chamber: Chamber) {
   const now = Date.now()
   const chamberRank = rank(chamber)
+  if (chamberRank === 0) {
+    // One year
+    return now + 1000 * 60 * 60 * 24 * 365
+  }
   return now + (rankHours[chamberRank] * 1000 * 60 * 60)
 }
 
@@ -39,6 +43,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
   const userRef = db.collection('users').doc(userId)
 
   const isSet = data.setOrRemove
+  let purified;
 
   return await db.runTransaction(async t => {
     const userDoc = await t.get(userRef)
@@ -167,7 +172,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
         if (purification.chambers[data.chamberIndex].timestampReady === undefined || Date.now() < purification.chambers[data.chamberIndex].timestampReady!) {
           purification.chambers[data.chamberIndex].center = undefined
           t.update(chamberRef, {
-            [`chambers.${data.chamberIndex}.center`]: undefined,
+            [`chambers.${data.chamberIndex}.center`]: null,
           })
         } else {
           // Purify!
@@ -191,6 +196,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
           const db = get(center.toLegacyString())!
           center.personality.variant = randomVariant(db)
           addPokemon(user, center)
+          purified = center.toString()
           // Increment purification count
           t.update(userRef, {
             pokemon: user.pokemon,
@@ -198,7 +204,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
           })
           purification.chambers[data.chamberIndex].center = undefined
           t.update(chamberRef, {
-            [`chambers.${data.chamberIndex}.center`]: undefined,
+            [`chambers.${data.chamberIndex}.center`]: null,
           })
         }
       } else {
@@ -221,6 +227,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
       chamberIndex: data.chamberIndex,
       chamber: purification.chambers[data.chamberIndex],
       warning: undefined,
+      purified,
     }
   })
 })

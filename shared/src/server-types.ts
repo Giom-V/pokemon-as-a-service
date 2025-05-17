@@ -862,6 +862,7 @@ export namespace F {
       chamber: Chamber
       chamberIndex: number
       warning?: string
+      purified?: PokemonId
     }
   }
 

@@ -24,10 +24,14 @@
 <collapsible-card *ngFor="let c of chambers; index as i">
   <span title>Chamber {{i}} <span *ngIf="isReady(c)">*</span></span>
 
+  <span class="debug" *ngIf="false">
+    {{debug(c)}}
+  </span>
+
   <div class="chamber-ctr {{c.species.length}}" *ngIf="c.species">
     <sprite-pokemon *ngFor="let p of c.species; index as j" [badge]="p" class="species sprite-{{j}}" [style.transform]="speciesTransform(j, c.species.length)" (click)="selectPerimeter(i, j)">
     </sprite-pokemon>
-    <sprite-pokemon *ngIf="c.center" [badge]="c.center" class="center">
+    <sprite-pokemon *ngIf="c.center" [badge]="c.center" class="center" (click)="withdrawCenter(i)">
     </sprite-pokemon>
     <button mat-button *ngIf="!c.center" class="center" [disabled]="exec.chamber" (click)="selectCenter(i)">
       place

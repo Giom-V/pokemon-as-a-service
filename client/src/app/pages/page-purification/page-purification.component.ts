@@ -121,7 +121,17 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
   }
 
   isReady(c: Chamber) {
-    return c.timestampReady < Date.now()
+    return c.timestampReady < Date.now() && c.center !== undefined
+  }
+
+  debug(c: Chamber) {
+    return `
+      ${c.center}: ${c.species}
+
+      ${new Date(c.timestampReady).toString()} -> ${new Date().toString()}
+
+      Rank: ${rank(c)}
+    `
   }
 
   speciesTransform(index: number, count: number) {
@@ -183,11 +193,20 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
   selectCenter(chamber: number) {
     this.pickEvent = 'CENTER'
     this.pickChamber = chamber
-    this.pickIndex = -1
+    this.pickIndex = 0
     this.pokemon!.usePredicate(x => {
       return new Badge(x).isShadow
     })
     this.pokemon!.open()
+  }
+
+  withdrawCenter(chamber: number) {
+    const approve = confirm('Withdraw this Pokémon?')
+    if (!approve) return
+    this.pickEvent = 'CENTER'
+    this.pickChamber = chamber
+    this.pickIndex = -1
+    this.withdrawFromChamberCenter(this.chambers[this.pickChamber].center)
   }
 
   async insertIntoChamberPerimeter(pokemon: PokemonId) {
@@ -242,6 +261,10 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
           species: pokemon,
           setOrRemove: false,
         })
+        this.snackbar.open('Removed this Pokémon', '', {
+          duration: 3000,
+        })
+        this.firebase.refreshUser()
       } catch (e) {
         this.snackbar.open(e.message, '', {
           duration: 5000,
@@ -256,12 +279,21 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
     this.exec.chamber = true
     window.requestAnimationFrame(async () => {
       try {
-        await this.firebase.exec<F.PurificationUpdate.Req, F.PurificationUpdate.Res>('purification_update', {
+        const {data} = await this.firebase.exec<F.PurificationUpdate.Req, F.PurificationUpdate.Res>('purification_update', {
           confirmWithdrawl: true,
           chamberIndex: this.pickChamber,
           center: pokemon,
           setOrRemove: false,
         })
+        if (data.purified) {
+          this.snackbar.open("You purified this Pokémon's heart", '', {
+            duration: 3000,
+          })
+        } else {
+          this.snackbar.open('Withdrew this Pokémon', '', {
+            duration: 3000,
+          })
+        }
       } catch (e) {
         this.snackbar.open(e.message, '', {
           duration: 5000,
