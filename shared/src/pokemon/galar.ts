@@ -183,6 +183,7 @@ export const galarBuilder = {
       ['Flamethrower', 'Misty Terrain'],
       ['Gunk Shot', 'Toxic Spikes'],
       ['Sludge Wave', 'Dazzling Gleam', 'Brutal Swing', 'Aromatherapy'],
+      ['Misty Explosion', 'Venom Drench', 'Infestation'],
     ],
   }),
   'potw-122-galarian': ensurePkmnBuilder({

@@ -6078,7 +6078,22 @@ export const bosses = [
     Potw(P.Carnivine,{var:4}),
     Potw(P.Pinsir,{var:1}),
     Potw(P.Starmie,{var:4}),
-    Potw(P.Floatzel,{var:3}),
+    Potw(P.Vikavolt,{var:1}),
+    Potw(P.Crabominable,{var:4}),
+    Potw(P.Mr_Rime,{var:3}),
+    Potw(P.Falinks,{var:2}),
+    Potw(P.Simisage,{var:4}),
+    Potw(P.Garganacl,{var:1}),
+    Potw(P.Eldegoss,{var:3}),
+    Potw(P.Bombirdier,{var:1}),
+    Potw(P.Carracosta,{var:4}),
+    Potw(P.Houndstone,{var:1}),
+    Potw(P.Drednaw,{var:3}),
+    Potw(P.Veluza,{var:1}),
+    Potw(P.Squawkabilly,{var:2,form:'green_plumage'}),
+    Potw(P.Squawkabilly,{var:2,form:'white_plumage'}),
+    Potw(P.Squawkabilly,{var:2,form:'blue_plumage'}),
+    Potw(P.Squawkabilly,{var:2,form:'yellow_plumage'}),
   ]
 ]
 
