@@ -25,8 +25,8 @@ export type PwtTrainer =
   'TRFlying' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
-  'Chuck' | 'Jasmine'
-  // 'Pryce' | 'Clair' | 'Gold' | 'Silver' | 'Crystal'
+  'Chuck' | 'Jasmine' | 'Pryce' | 'Clair'
+  // | 'Gold' | 'Silver' | 'Crystal'
   // ...
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
@@ -222,6 +222,16 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Seems like you need to work on your metal.",
     defeat: "You did so well my heart is melting.",
   },
+  Pryce: {
+    intro: "You won't win. I'm as patient as a glacier.",
+    victory: "You need to think long-term.",
+    defeat: "You've warmed my heart.",
+  },
+  Clair: {
+    intro: "I have trained with the best. You have no chance.",
+    victory: "The power of dragons knows no bounds.",
+    defeat: "I'm left overwhelmed.",
+  },
 }
 
 type TPwtSelection = {
@@ -342,6 +352,14 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   Jasmine: {
+    trainerClass: ['GYM_LEADER', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Pryce: {
+    trainerClass: ['GYM_LEADER', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Clair: {
     trainerClass: ['GYM_LEADER', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -1964,7 +1982,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_JASMINE', 'PKGR_JASMINE_GOLD'),
     }
   },
-  /*
   Pryce: {
     allPokemon: [{
       species: Pokemon(P.Dewgong,{variant:3}),
@@ -2013,7 +2030,11 @@ export const PwtBattles: TPwtBattle = {
       // via tcg
       species: Pokemon(P.Articuno,{variant:3}),
       heldItem: 'sitrus',
-    }]
+    }],
+    prizes: {
+      item: ['nevermeltice', 'tm-Icy Wind'],
+      pokegearId: gold10P('PKGR_PRYCE', 'PKGR_PRYCE_GOLD'),
+    }
   },
   Clair: {
     allPokemon: [{
@@ -2062,8 +2083,13 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Mantine,{variant:4}),
       heldItem: 'salac',
-    },]
+    },],
+    prizes: {
+      item: ['dragonfang', 'tm-Dragon Breath'],
+      pokegearId: gold10P('PKGR_CLAIR', 'PKGR_CLAIR_GOLD'),
+    }
   },
+  /*
   Will: {
     allPokemon: [{
       species: Pokemon(P.Xatu,{variant:1}),
@@ -2554,6 +2580,24 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Jasmine', `a gym leader in Johto specialized in Steel-type Pokémon.
       You are a young woman in a coastal city who seems nice but can be tough when needed.`),
   },
+  PKGR_PRYCE: {
+    key: 'pryce', name: 'Pryce', subtitle: 'Gym Leader',
+    body: 'The patient, icy elder.',
+    color: 'silver', image: '/images/sprites/trading/pryce.png', pic: '/images/sprites/quests/face-pryce.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Swinub'],
+    systemPrompt: buildSystemPrompt('Pryce', `a gym leader in Johto specialized in Ice-type Pokémon.
+      You are an old man in a mountain town who has a cold personality.`),
+  },
+  PKGR_CLAIR: {
+    key: 'clair', name: 'Clair', subtitle: 'Gym Leader',
+    body: 'The dragon lady.',
+    color: 'silver', image: '/images/sprites/trading/clair.png', pic: '/images/sprites/quests/face-clair.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Dratini'],
+    systemPrompt: buildSystemPrompt('Clair', `a gym leader in Johto specialized in Dragon-type Pokémon.
+      You are a woman in a mountain town who is adamant about her skill.`),
+  },
   /*
   */
 }
@@ -2607,3 +2651,7 @@ TradingCardRegistry['PKGR_CHUCK_GOLD'] = buildGoldCard('PKGR_CHUCK',
   'He has trained Brawly from the Hoenn region.')
 TradingCardRegistry['PKGR_JASMINE_GOLD'] = buildGoldCard('PKGR_JASMINE',
   "She is responsible for Olivine's grand lighthouse.")
+TradingCardRegistry['PKGR_PRYCE_GOLD'] = buildGoldCard('PKGR_PRYCE',
+  "Rumors suggest he once worked for Team Rocket.")
+TradingCardRegistry['PKGR_CLAIR_GOLD'] = buildGoldCard('PKGR_CLAIR',
+  "She was a student of the champion, Lance.")
