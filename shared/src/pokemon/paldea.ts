@@ -1745,7 +1745,7 @@ export const paldeaBuilder = {
   'potw-979': ensurePkmnBuilder({
     species: 'Annihilape', type1: 'Fighting', type2: 'Ghost', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 56,
+    weight: 56, release: 'greatball',
     eggBase: 'potw-056', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `When its anger rose beyond a critical point, this Pokémon gained power that is unfettered by the limits of its physical body.`,
     hp: 110, attack: 115, defense: 80, spAttack: 50, spDefense: 90, speed: 90,
@@ -1792,7 +1792,7 @@ export const paldeaBuilder = {
   'potw-981': ensurePkmnBuilder({
     species: 'Farigiraf', type1: 'Normal', type2: 'Psychic', 
     tiers: ['Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 160,
+    weight: 160, release: 'greatball',
     eggBase: 'potw-203', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Now that the brain waves from the head and tail are synced up, the psychic power of this Pokémon is 10 times stronger than Girafarig's.`,
     hp: 120, attack: 90, defense: 70, spAttack: 110, spDefense: 70, speed: 60,
