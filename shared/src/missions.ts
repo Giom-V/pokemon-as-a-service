@@ -159,6 +159,7 @@ export const questOrder = [
   L.IRONCROWN,
   L.TERAPAGOS,
   L.PECHARUNT,
+  Q.PURIFICATIONCHAMBER,
 ]
 
 export const pokedexOrder = [

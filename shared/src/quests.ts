@@ -468,6 +468,13 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   quest: L.AuctionsPass,
   item: 'auctionspass',
   recyclable: true,
+}, {
+  docId: PURIFICATIONCHAMBER,
+  badge: 'potw-item-purificationchamber',
+  title: "Opening Your Heart",
+  gate: CATCH_CHARM_SV,
+  hint: [`Team Rocket seems to be up to no good`],
+  quest: L.PurificationChambers,
 }]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
@@ -1604,19 +1611,20 @@ const JANUARY = 0
 const FEBRUARY = 1
 const MARCH = 2
 const APRIL = 3
+const MAY = 4
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === APRIL &&
-    legendaryDate.getUTCDate() <= 18 // April 18th
+  return legendaryDate.getUTCMonth() === MAY &&
+    legendaryDate.getUTCDate() <= 23 // May 23rd
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'magearna2',
   badge: 'potw-801-shiny',
   boss: Potw(P.Magearna, {shiny: true, var: 2}),
