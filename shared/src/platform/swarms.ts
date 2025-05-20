@@ -6,89 +6,44 @@ import * as P from '../gen/type-pokemon'
 
 /**
  * ```@markdown
-potw-004 Charmander (5)
-potw-025 Pikachu (5)
-potw-007 Squirtle (4)
-potw-984 Great Tusk (3) (no)
-potw-016 Pidgey (3)
-potw-001 Bulbasaur (3)
-potw-032 Nidoran♂ (2)
-potw-092 Gastly (2)
----
-potw-050 Diglett (2)
-potw-054 Psyduck (2)
-potw-132 Ditto (2) (no)
-potw-025-rock_star Pikachu (2)
-potw-025-pop_star Pikachu (2)
-potw-035 Clefairy (2)
-potw-877 Morpeko (1)
-potw-999-chest Gimmighoul (1)
-potw-876 Indeedee (1)
-potw-757-female Salandit (1)
-potw-859 Impidimp (1)
-potw-921 Pawmi (1)
-potw-066 Machop (1)
-potw-974 Cetoddle (1)
-potw-840 Applin (1)
-potw-194 Wooper (1)
-potw-513 Pansear (1)
-potw-875-noice_face Eiscue (1)
-potw-052 Meowth (1)
-potw-039 Jigglypuff (1)
-potw-104 Cubone (1)
-potw-058-hisuian Growlithe (1)
-potw-370 Luvdisc (1)
+potw-921 Pawmi (3)
+potw-131 Lapras (2)
+potw-280 Ralts (2)
+potw-957 Tinkatink (1)
 potw-875 Eiscue (1)
-potw-131 Lapras (1)
+potw-677 Espurr (1)
+potw-979 Annihilape (1) (x)
+potw-054y Psyduck (1)
+---
 potw-175 Togepi (1)
-potw-554-galarian Darumaka (1)
-potw-129 Magikarp (1)
-potw-019 Rattata (1)
-potw-765 Oranguru (1)
-potw-328 Trapinch (1)
+potw-925-family_of_three Maushold (1)
+potw-001 Bulbasaur (1)
+potw-054 Psyduck (1)
+potw-351 Castform (1)
+potw-004 Charmander (1)
+potw-722 Rowlet (1)
 potw-999-roaming Gimmighoul (1)
-potw-501 Oshawott (1)
-potw-908 Meowscarada (1)
-potw-774-violet_core Minior (1)
-potw-177 Natu (1)
-potw-393 Piplup (1)
-potw-622 Golett (1)
-potw-223 Remoraid (1)
-potw-276 Taillow (1)
-potw-133 Eevee (1)
-potw-290 Nincada (1)
-potw-074 Geodude (1)
-potw-069 Bellsprout (1)
-potw-258 Mudkip (1)
-potw-280 Ralts (1)
-potw-215 Sneasel (1)
-potw-1012-artisan Poltchageist (1)
-potw-027 Sandshrew (1)
-potw-873 Frosmoth (1)
-potw-095 Onix (1)
-potw-403 Shinx (1)
-potw-924 Tandemaus (1)
-potw-042 Golbat (1)
-potw-361 Snorunt (1)
-potw-078-galarian Rapidash (1)
-potw-023 Ekans (1)
-potw-024 Arbok (1)
-potw-438 Bonsly (1)
-potw-079 Slowpoke (1)
-potw-010 Caterpie (1)
-potw-129-violet_blue Magikarp (1)
-95 votes in total
+potw-132 Ditto (1)
+potw-025 Pikachu (1)
+potw-749 Mudbray (1)
+potw-765 Oranguru (1)
+potw-032 Nidoran♂ (1)
+potw-077 Ponyta (1)
+potw-588 Karrablast (1)
+potw-327 Spinda (1)
+potw-328 Trapinch (1)
+29 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Gastly,
-  'Asia': P.NidoranM,
-  'Australia / New Zealand': P.Pidgey,
-  'Mediterranean': P.Squirtle,
-  'North America': P.Diglett,
-  "North Europe": P.Pikachu,
-  "Pacific Islands": P.Charmander,
-  "South America": P.Bulbasaur,
+  'Africa / Middle East': P.Pawmi,
+  'Asia': P.Ralts,
+  'Australia / New Zealand': P.Espurr,
+  'Mediterranean': P.Lapras,
+  'North America': P.Tinkatink,
+  "North Europe": P.Psyduck,
+  "Pacific Islands": P.Mankey,
+  "South America": P.Eiscue,
 }
 
 /**
@@ -104,14 +59,14 @@ export const Swarms: Record<RegionType, BadgeId> = {
  * minutes before and after half-past a particular hour.
  */
 export const MassiveOutbreaks: Record<WeatherType, BadgeId> = {
-  Cloudy: P.Clefairy,
-  'Diamond Dust': P.Cetoddle,
-  Snow: P.Cetoddle,
-  Fog: P.Applin,
-  'Heat Wave': P.Tandemaus,
-  Rain: P.Psyduck,
-  Sandstorm: P.Cubone,
-  Thunderstorm: P.Morpeko,
-  Windy: P.Machop,
+  Cloudy: P.Castform,
+  'Diamond Dust': P.Spinda,
+  Snow: P.Spinda,
+  Fog: P.Togepi,
+  'Heat Wave': P.Bulbasaur,
+  Rain: P.NidoranM,
+  Sandstorm: P.Mudbray,
+  Thunderstorm: P.Pichu,
+  Windy: P.Rowlet,
   Sunny: P.Ditto // No-op
 }

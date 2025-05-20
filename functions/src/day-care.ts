@@ -316,7 +316,10 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     return p
   })()
 
-  if (!fatherDb.eggGroup || isPrivate && !motherDb.eggGroup) {
+  const hasNoEggGroup = !fatherDb.eggGroup || isPrivate && !motherDb.eggGroup
+  const isShadow = father.isShadow || mother.isShadow
+
+  if (hasNoEggGroup || isShadow) {
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
       const {items} = user.data()!

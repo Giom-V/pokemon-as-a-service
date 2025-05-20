@@ -12,7 +12,7 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Tyrogue,
+  P.Horsea, P.Feebas
 ]
 
 /**
@@ -21,10 +21,10 @@ export const babyProduced: BadgeId[] = [
  * Tyrogue¹, Tyrogue², Tyrogue³, Tyrogue⁴  (Send: Hitmontop¹, Hitmontop³, Hitmontop², Hitmontop⁴) (2)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Hitmontop, {var: 1}),
-  Potw(P.Hitmontop, {var: 2}),
-  Potw(P.Hitmontop, {var: 3}),
-  Potw(P.Hitmontop, {var: 4}),
+  Potw(P.Horsea, {var: 1}),
+  Potw(P.Seadra, {var: 1}),
+  Potw(P.Kingdra, {var: 1}),
+  Potw(P.Feebas, {var: 1}),
 ]
 
 export const history: BadgeId[] = [
@@ -573,4 +573,8 @@ export const history: BadgeId[] = [
   Potw(P.Quaxly, {var: 2}),
   Potw(P.Quaxly, {var: 3}),
   Potw(P.Quaxly, {var: 4}),
+  Potw(P.Hitmontop, {var: 1}),
+  Potw(P.Hitmontop, {var: 2}),
+  Potw(P.Hitmontop, {var: 3}),
+  Potw(P.Hitmontop, {var: 4}),
 ]
