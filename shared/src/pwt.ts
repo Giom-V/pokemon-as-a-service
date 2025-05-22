@@ -22,7 +22,7 @@ export type PwtTrainer =
   // Johto
   //   > Rocket
   'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
-  'TRFlying' |
+  'TRFlying' | 'TRElectric' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
   'Chuck' | 'Jasmine' | 'Pryce' | 'Clair'
@@ -192,6 +192,11 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Bird is the word.",
     defeat: "I'm crashing hard right now.",
   },
+  TRElectric: {
+    intro: "You'll be shocked by how quickly you lose.",
+    victory: "An electrifying battle!",
+    defeat: "I'm shocked by how quickly I lost...",
+  },
   Falkner: {
     intro: 'Are you ready for a sky-high fight?',
     victory: 'Bird is the word.',
@@ -328,6 +333,10 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   TRFlying: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRElectric: {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -1592,6 +1601,43 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Noctowl,
+      ]
+    }
+  },
+  TRElectric: {
+    allPokemon: [{
+      species: Pokemon(P.Flaaffy, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Electrode, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Magnezone, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Electivire, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Manectric, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Golem, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Ampharos, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Luxray, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Galvantula, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Flaaffy,
       ]
     }
   },
