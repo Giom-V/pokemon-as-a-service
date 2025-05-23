@@ -697,6 +697,54 @@ const ITEMS_TREASURE = {
     label: 'Distortion Slate',
     description: 'An old slate from a world unlike our own'
   }),
+  treatcobalion: Slate({
+    label: 'Cobalion Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Cobalion',
+  }),
+  treatvirizion: Slate({
+    label: 'Virizion Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Virizion',
+  }),
+  treatterrakion: Slate({
+    label: 'Terrakion Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Terrakion',
+  }),
+  treatreshiram: Slate({
+    label: 'Reshiram Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Reshiram',
+  }),
+  treatzekrom: Slate({
+    label: 'Zekrom Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Zekrom',
+  }),
+  treatkyurem: Slate({
+    label: 'Kyurem Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Kyurem',
+  }),
+  treatsolgaleo: Slate({
+    label: 'Solgaleo Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Solgaleo',
+  }),
+  treatlunala: Slate({
+    label: 'Lunala Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Lunala',
+  }),
+  treatnecrozma: Slate({
+    label: 'Necrozma Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Necrozma',
+  }),
+  treatkubfu: Slate({
+    label: 'Kubfu Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Kubfu',
+  }),
+  treatglastrier: Slate({
+    label: 'Glastrier Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Glastrier',
+  }),
+  treatspectrier: Slate({
+    label: 'Spectrier Treat',
+    description: 'A boxed snack favored by the Legendary Pokémon Spectrier',
+  }),
   armorite: Treasure({
     label: 'Armorite Ore',
     description: 'Ore that comes from the northeastern region of Galar. Some collectors will pay a lot for it.'
@@ -3392,7 +3440,7 @@ const ITEMS_KEY = {
   }),
   clearbell: assert<Item>({
     label: 'Clear Bell', category: 'key',
-    description: 'A pretty bell. This should not be owned by anyone.',
+    description: 'A pretty bell with a traditional sound.',
     buy: 0, sell: 0,
   }),
   campinggear: assert<Item>({
@@ -3481,6 +3529,11 @@ const ITEMS_KEY = {
     description: 'A pass awarded only to skilled trainers. It allows one into the Pokémon World Tournament in Driftveil City or its affiliates. It is laminated for safe-keeping.',
     sell: 0, buy: 0,
   },
+  purificationgears: assert<Item>({
+    label: 'Purification Gears', category: 'key',
+    description: 'Gears that can move pulses of kindness in Purification Chambers.',
+    buy: 0, sell: 0,
+  }),
   // For integration with the page-encounter page
   'catchingcharm-rby': {
     label: 'RBY Catching Charm',
@@ -5249,7 +5302,16 @@ export const BAZAAR = {
     },{
       name: 'slategiratina',
       rate: 3
-    },]
+    },{
+      name: 'treatcobalion',
+      rate: 6
+    },{
+      name: 'treatvirizion',
+      rate: 6
+    },{
+      name: 'treatterrakion',
+      rate: 6
+    }]
   }),
   ramanasl: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',

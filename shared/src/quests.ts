@@ -475,6 +475,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_SV,
   hint: [`Team Rocket seems to be up to no good`],
   quest: L.PurificationChambers,
+  item: 'purificationgears',
 }]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
@@ -500,7 +501,9 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   badge: 'potw-item-clearbell',
   title: 'Collect the Clear Bell',
   gate: CATCH_CHARM_RBY,
-  hint: ['You can obtain the Clear Bell after getting a correct answer in the radio quiz.']
+  hint: ['You can obtain the Clear Bell after getting a correct answer in the radio quiz.'],
+  item: 'clearbell',
+  quest: L.ClearBell
 }, {
   docId: L.GYARADOS,
   quest: L.captureGyarados,

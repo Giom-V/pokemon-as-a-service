@@ -166,6 +166,18 @@ const slateItems: Partial<Record<ItemId, BadgeId[]>> = {
   slategroudon: [...Array(5).fill(P.Groudon), P.Jirachi],
   slaterayquaza: [...Array(5).fill(P.Rayquaza), P.Deoxys],
   slategiratina: [...Array(5).fill(P.Giratina), P.Darkrai, P.Manaphy, P.Shaymin],
+  treatcobalion: [...Array(5).fill(P.Cobalion), P.Keldeo],
+  treatvirizion: [...Array(5).fill(P.Virizion), P.Keldeo],
+  treatterrakion: [...Array(5).fill(P.Terrakion), P.Keldeo],
+  treatreshiram: [...Array(5).fill(P.Reshiram), P.Meloetta],
+  treatzekrom: [...Array(5).fill(P.Zekrom), P.Meloetta],
+  treatkyurem: [...Array(5).fill(P.Kyurem), P.Genesect],
+  treatsolgaleo: [...Array(5).fill(P.Solgaleo), P.Cosmog],
+  treatlunala: [...Array(5).fill(P.Lunala), P.Cosmog],
+  treatnecrozma: [...Array(5).fill(P.Necrozma), P.Cosmog],
+  treatkubfu: [P.Kubfu],
+  treatglastrier: [...Array(5).fill(P.Glastrier), P.Calyrex],
+  treatspectrier: [...Array(5).fill(P.Spectrier), P.Calyrex],
 }
 
 async function useItemTarget(data: F.UseItem.OnTarget, userId: string): Promise<F.UseItem.Res> {

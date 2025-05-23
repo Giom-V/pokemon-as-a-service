@@ -372,15 +372,16 @@ export const radio_quiz = functions.https.onCall(async (data, context) => {
   
       // The prizes you may win depend on the day of the week
       const prize = (() => {
+        const prizePool = radioQuizRewards[new Date().getDay()]
+        let randomPrize
         if (!hiddenItemsFound.includes(CLEAR_BELL)) {
           hiddenItemsFound.push(CLEAR_BELL)
-          return 'Clear Bell'
+          randomPrize = 'clearbell'
         } else {
-          const prizePool = radioQuizRewards[new Date().getDay()]
-          const randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]
-          awardItem(user, randomPrize)
-          return randomPrize
+          randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]
         }
+        awardItem(user, randomPrize)
+        return randomPrize
       })()
       try {
         await t.update<Users.Doc>(userRef, { items, hiddenItemsFound })
