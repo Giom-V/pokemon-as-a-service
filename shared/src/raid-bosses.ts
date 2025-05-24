@@ -1357,122 +1357,122 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
     3: [{
-     species: Potw(P.Skitty, {var:3}),
+     species: Potw(P.Blitzle, {var:2}),
     }, {
-     species: Potw(P.Anorith, {var:2}),
+     species: Potw(P.Stunfisk, {var:3}),
     }],
     4: [{
-      species: Potw(P.Delcatty, {var:3}),
+      species: Potw(P.Zebstrika, {var:2}),
     }, {
-      species: Potw(P.Armaldo, {var:2}),
+      species: Potw(P.Stunfisk, {var:3}),
     }]
   },
   Fog: {
     3: [{
-     species: Potw(P.Slowpoke, {var:3,form:'galarian'}),
+     species: Potw(P.Klefki, {var:1}),
     }, {
-     species: Potw(P.Chimecho, {var:2}),
+     species: Potw(P.Kangaskhan, {var:5}),
     }],
     4: [{
-      species: Potw(P.Slowking, {var:3,form:'galarian'}),
+      species: Potw(P.Klefki, {var:1}),
     }, {
-      species: Potw(P.Chimecho, {var:2}),
+      species: Potw(P.Kangaskhan, {var:5}),
     }]
   },
   'Heat Wave': {
     3: [{
-      species: Potw(P.Cacnea, {var:2})
+      species: Potw(P.Ponyta, {var:1})
     }, {
-      species: Potw(P.Yanma, {var:1})
+      species: Potw(P.Metapod, {var:4})
     }],
     4: [{
-      species: Potw(P.Cacturne, {var:2})
+      species: Potw(P.Rapidash, {var:1})
     }, {
-      species: Potw(P.Yanmega, {var:1})
+      species: Potw(P.Butterfree, {var:4})
     }]
   },
   Rain: {
     3: [{
-      species: Potw(P.Minun, {var:3}),
+      species: Potw(P.Bidoof, {var:3}),
     }, {
-      species: Potw(P.Luvdisc, {var:4}),
+      species: Potw(P.Pikachu, {var:5}),
     }],
     4: [{
-      species: Potw(P.Minun, {var:3}),
+      species: Potw(P.Bibarel, {var:3}),
     }, {
-      species: Potw(P.Luvdisc, {var:4}),
+      species: Potw(P.Raichu, {var:5}),
     }]
   },
   Sandstorm: {
     3: [{
-      species: Potw(P.Scyther, {var:1}),
+      species: Potw(P.Sandygast, {var:4}),
     }, {
-      species: Potw(P.Lairon, {var:3}),
+      species: Potw(P.Dwebble, {var:2}),
     }],
     4: [{
-      species: Potw(P.Scizor, {var:1}),
+      species: Potw(P.Palossand, {var:4}),
     }, {
-      species: Potw(P.Aggron, {var:3}),
+      species: Potw(P.Crustle, {var:2}),
     }],
   },
   'Diamond Dust': {
     3: [{
-      species: Potw(P.Chansey, {var:2}),
+      species: Potw(P.Cryogonal, {var:3}),
     }, {
-      species: Potw(P.Skorupi, {var: 1}),
+      species: Potw(P.Cetoddle, {var: 1}),
     }],
     4: [{
-      species: Potw(P.Blissey, {var:2}),
+      species: Potw(P.Cryogonal, {var:3}),
     }, {
-      species: Potw(P.Drapion, {var:1}),
+      species: Potw(P.Cetitan, {var:1}),
     }],
   },
   Snow: {
     3: [{
-      species: Potw(P.Chansey, {var:2}),
+      species: Potw(P.Cryogonal, {var:3}),
     }, {
-      species: Potw(P.Skorupi, {var: 4}),
+      species: Potw(P.Cetoddle, {var: 1}),
     }],
     4: [{
-      species: Potw(P.Blissey, {var:2}),
+      species: Potw(P.Cryogonal, {var:3}),
     }, {
-      species: Potw(P.Drapion, {var:4}),
+      species: Potw(P.Cetitan, {var:1}),
     }],
   },
   Thunderstorm: {
     3: [{
-      species: Potw(P.Mawile, {var:1}),
+      species: Potw(P.Drifloon, {var:1}),
     }, {
-      species: Potw(P.Plusle, {var:3}),
+      species: Potw(P.Tentacool, {var:5}),
     }],
     4: [{
-      species: Potw(P.Mawile, {var:1}),
+      species: Potw(P.Drifblim, {var:1}),
     }, {
-      species: Potw(P.Plusle, {var:3}),
+      species: Potw(P.Tentacruel, {var:5}),
     }]
   },
   Sunny: {
     3: [{
-      species: Potw(P.Sunkern, {var:3}),
+      species: Potw(P.Espurr, {var:4}),
     }, {
-      species: Potw(P.Loudred, {var:2}),
+      species: Potw(P.Glameow, {var:4}),
     }],
     4: [{
-      species: Potw(P.Sunflora, {var:3}),
+      species: Potw(P.Meowstic, {var:4}),
     }, {
-      species: Potw(P.Exploud, {var:2}),
+      species: Potw(P.Purugly, {var:4}),
     }]
   },
   Windy: {
     3: [{
-      species: Potw(P.Skiploom, {var:4}),
+      species: Potw(P.Oricorio, {var:1,form:'baile'}),
     }, {
-      species: Potw(P.Staravia, {var:2}),
+      species: Potw(P.Carnivine, {var:4}),
     }],
     4: [{
-      species: Potw(P.Jumpluff, {var:4}),
+      species: Potw(P.Oricorio, {var:1,form:'baile'}),
     }, {
-      species: Potw(P.Staraptor, {var:2}),
+      species: Potw(P.Carnivine, {var:4}),
     }]
   },
 }
