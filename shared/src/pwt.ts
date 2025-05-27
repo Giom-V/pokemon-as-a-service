@@ -25,14 +25,28 @@ export type PwtTrainer =
   'TRFlying' | 'TRElectric' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
-  'Chuck' | 'Jasmine' | 'Pryce' | 'Clair'
-  // | 'Gold' | 'Silver' | 'Crystal'
+  'Chuck' | 'Jasmine' | 'Pryce' | 'Clair' |
+  'Karen' | 'Will' | 'Eusine' |
+  'Gold' | 'Silver' | 'Crystal' |
+  'YoungsterJoey'
   // ...
+  /*
+  'Roxxane' | 'Brawly' | 'Wattson' | 'Winona' | 'Normal' | 'Flannery' |
+  'Tate and Lisa' | 'Wallace' | 'Juan' |
+  'Wally' | 'Ruby' | 'Sapphire' | 'Emerald' |
+  'Frontier Brains' |
+  'Magma' | 'Aqua' |
+  'TV Bouls' |
+  'E4 Hoenn' |
+  'Steven' |
+  'Team Cipher' | 'Team Snagem' ...
+  */
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
   'KANTO' | 'JOHTO' | 'HOENN' | 'SINNOH' | 'UNOVA' | 'KALOS' | 'ALOLA' |
-  'GALAR' | 'HISUI' | 'PALDEA' | 'ANIME' | 'ORRE' | 'SEVII' | 'CINEMA'
+  'GALAR' | 'HISUI' | 'PALDEA' | 'ANIME' | 'ORRE' | 'SEVII' | 'CINEMA' |
+  'MANGA'
 
 export const defaultPrizes: ItemId[] = [
   'stardust', 'tinymushroom', 'expcandym', 'nugget', 'pearl',
@@ -237,6 +251,41 @@ export const PwtDialogs: TPwtDialog = {
     victory: "The power of dragons knows no bounds.",
     defeat: "I'm left overwhelmed.",
   },
+  Karen: {
+    intro: "I will battle with my favorites.",
+    victory: "Power is not enough in battle.",
+    defeat: "You battled with a lot of heart.",
+  },
+  Will: {
+    intro: "I foresee a good future for me.",
+    victory: "Your willpower was not enough",
+    defeat: "Your willpower was impressive",
+  },
+  Gold: {
+    intro: "Alright, let's battle!",
+    victory: "Haha that was fun.",
+    defeat: "What? I lost?",
+  },
+  Silver: {
+    intro: "You think you can defeat me?",
+    victory: "Your lost was pathetic.",
+    defeat: "I failed..."
+  },
+  Crystal: {
+    intro: "Here's a bunch of Pokémon I've caught.",
+    victory: "Haha my Pokémon did so well.",
+    defeat: "Your battling skills were great."
+  },
+  Eusine: {
+    intro: "My journey has led me to this fight.",
+    victory: "I imagine Suicune will be impressed.",
+    defeat: "Suicune! I'm sorry!"
+  },
+  YoungsterJoey: {
+    intro: "Battle against my strong Pokémon!",
+    victory: "Haha my Rattata are in the top 1 percent!",
+    defeat: "But my Pokémon were trained so well!"
+  }
 }
 
 type TPwtSelection = {
@@ -293,7 +342,7 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   Blue: {
-    trainerClass: ['RIVAL', 'KANTO'],
+    trainerClass: ['RIVAL', 'KANTO', 'MANGA'],
     requirement: CATCH_CHARM_RBY,
   },
   Trace: {
@@ -301,15 +350,15 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   Green: {
-    trainerClass: ['RIVAL', 'KANTO'],
+    trainerClass: ['RIVAL', 'KANTO', 'MANGA'],
     requirement: CATCH_CHARM_RBY,
   },
   Red: {
-    trainerClass: ['HERO', 'KANTO'],
+    trainerClass: ['HERO', 'KANTO', 'MANGA'],
     requirement: CATCH_CHARM_RBY,
   },
   Yellow: {
-    trainerClass: ['HERO', 'KANTO'],
+    trainerClass: ['HERO', 'KANTO', 'MANGA'],
     requirement: CATCH_CHARM_RBY,
   },
   'Professor Oak': {
@@ -370,6 +419,34 @@ export const PwtSelections: TPwtSelection = {
   },
   Clair: {
     trainerClass: ['GYM_LEADER', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Karen: {
+    trainerClass: ['ELITE_FOUR', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Will: {
+    trainerClass: ['ELITE_FOUR', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Gold: {
+    trainerClass: ['HERO', 'JOHTO', 'MANGA'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Crystal: {
+    trainerClass: ['HERO', 'JOHTO', 'MANGA'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Silver: {
+    trainerClass: ['RIVAL', 'JOHTO', 'MANGA'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  Eusine: {
+    trainerClass: ['ACE_TRAINER', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  YoungsterJoey: {
+    trainerClass: ['RISING_TRAINER', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
 }
@@ -2135,7 +2212,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_CLAIR', 'PKGR_CLAIR_GOLD'),
     }
   },
-  /*
   Will: {
     allPokemon: [{
       species: Pokemon(P.Xatu,{variant:1}),
@@ -2163,6 +2239,10 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Girafarig,{variant:1}),
     },],
+    prizes: {
+      item: ['twistedspoon'],
+      pokegearId: gold10P('PKGR_WILL', 'PKGR_WILL_GOLD'),
+    }
   },
   Karen: {
     allPokemon: [{
@@ -2192,7 +2272,7 @@ export const PwtBattles: TPwtBattle = {
     },{
       // via Manga
       species: Pokemon(P.Ho_Oh,{variant:2}),
-      heldItem: 'sacredash',
+      heldItem: 'charcoal',
     },{
       // via TCG
       species: Pokemon(P.Rapidash,{variant:2}),
@@ -2202,7 +2282,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Tyranitar,{variant:2}),
     },{
       species: Pokemon(P.Flareon,{variant:2}),
-    },]
+    },],
+    prizes: {
+      item: ['blackglasses'],
+      pokegearId: gold10P('PKGR_KAREN', 'PKGR_KAREN_GOLD'),
+    }
   },
   Eusine: {
     allPokemon: [{
@@ -2217,7 +2301,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Alakazam,{variant:5}),
     },{
       species: Pokemon(P.Jumpluff,{variant:5}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_EUSINE', 'PKGR_EUSINE_GOLD'),
+    }
   },
   Gold: {
     allPokemon: [{
@@ -2266,7 +2353,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Kakuna,{variant:1}),
     },{
       species: Pokemon(P.Drowzee,{variant:1}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_GOLD', 'PKGR_GOLD_GOLD'),
+    }
   },
   Silver: {
     allPokemon: [{
@@ -2278,13 +2368,15 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Feraligatr,{variant:1}),
     },{
-      species: Pokemon(P.Gyarados,{variant:1}),
-      shiny: true,
+      species: Pokemon(P.Gyarados,{variant:1, shiny: true}),
     },{
       species: Pokemon(P.Ursaring,{variant:1}),
     },{
       species: Pokemon(P.Entei,{variant:1}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_SILVER', 'PKGR_SILVER_GOLD'),
+    }
   },
   Crystal: {
     allPokemon: [{
@@ -2319,7 +2411,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Metagross,{variant:1}),
     },{
       species: Pokemon(P.Suicune,{variant:1}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_CRYSTAL', 'PKGR_CRYSTAL_GOLD'),
+    }
   },
   YoungsterJoey: {
     allPokemon: [{
@@ -2332,9 +2427,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Rattata,{variant:4}),
     },{
       species: Pokemon(P.Rattata,{variant:5}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_JOEY', 'PKGR_JOEY_GOLD'),
+    }
   }
-  */
 }
 
 /** A fusion of TradingCard specs, PokeGear specs, and Chatbot prompt. */
@@ -2644,6 +2741,69 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Clair', `a gym leader in Johto specialized in Dragon-type Pokémon.
       You are a woman in a mountain town who is adamant about her skill.`),
   },
+  PKGR_KAREN: {
+    key: 'karen', name: 'Karen', subtitle: 'Elite Four',
+    body: 'The full moon of Johto',
+    color: 'silver', image: '/images/sprites/trading/Karen.png', pic: '/images/sprites/quests/face-karen.png',
+    description: 'Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Umbreon'],
+    systemPrompt: buildSystemPrompt('Karen', `an elite four leader in Johto specialized in Dark-type Pokémon.
+      You see power as something inward and not something that can be forced.`),
+  },
+  PKGR_WILL: {
+    key: 'will', name: 'Will', subtitle: 'Elite Four',
+    body: 'A world traveler.',
+    color: 'silver', image: '/images/sprites/trading/Will.png', pic: '/images/sprites/quests/face-will.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Xatu'],
+    systemPrompt: buildSystemPrompt('Will', `an elite four leader in Johto specialized in Psychic-type Pokémon.
+      You have been all over the world of Pokémon honing your psychic ability.`),
+  },
+  PKGR_GOLD: {
+    key: 'gold', name: 'Gold', subtitle: 'Pokédex Holder',
+    body: 'The hero of Johto.',
+    color: 'silver', image: '/images/sprites/trading/gold.png', pic: '/images/sprites/quests/face-gold.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Togepi'],
+    systemPrompt: buildSystemPrompt('Gold', `a Pokédex holder from Johto specialized in egg Pokémon.
+      You have a gutsy personality.`),
+  },
+  PKGR_SILVER: {
+    key: 'silver', name: 'Silver', subtitle: 'Pokédex Holder',
+    body: 'An anti-hero of Johto.',
+    color: 'silver', image: '/images/sprites/trading/silver.png', pic: '/images/sprites/quests/face-silver.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Sneasel'],
+    systemPrompt: buildSystemPrompt('Silver', `a Pokédex holder from Johto specialized in trade evolution Pokémon.
+      You have an introverted, thoughtful personality.`),
+  },
+  PKGR_CRYSTAL: {
+    key: 'crystal', name: 'Crystal', subtitle: 'Pokédex Holder',
+    body: 'The hero of Johto.',
+    color: 'silver', image: '/images/sprites/trading/crystal.png', pic: '/images/sprites/quests/face-crystal.png',
+    description: 'Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Chikorita'],
+    systemPrompt: buildSystemPrompt('Crystal', `a Pokédex holder from Johto specialized in catching Pokémon.
+      You have an upbeat, go-get-em personality.`),
+  },
+  PKGR_EUSINE: {
+    key: 'eusine', name: 'Eusine', subtitle: 'Trainer',
+    body: 'The seeker of the beasts.',
+    color: 'silver', image: '/images/sprites/trading/Eusine.png', pic: '/images/sprites/quests/face-eusine.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Suicune'],
+    systemPrompt: buildSystemPrompt('Eusine', `a man from Johto who wants to find the legendary beasts.
+      You have a poetic personality and are quite obsessed with Suicune.`),
+  },
+  PKGR_JOEY: {
+    key: 'joey', name: 'Joey', subtitle: 'Youngster',
+    body: 'The Rattata kid.',
+    color: 'silver', image: '/images/sprites/trading/youngsterjoey.png', pic: '/images/sprites/quests/face-youngsterjoey.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Rattata'],
+    systemPrompt: buildSystemPrompt('Rattata', `a kid from Johto who trains Rattata.
+      You are quite proud your Rattata are in the top percentage.`),
+  },
   /*
   */
 }
@@ -2701,3 +2861,18 @@ TradingCardRegistry['PKGR_PRYCE_GOLD'] = buildGoldCard('PKGR_PRYCE',
   "Rumors suggest he once worked for Team Rocket.")
 TradingCardRegistry['PKGR_CLAIR_GOLD'] = buildGoldCard('PKGR_CLAIR',
   "She was a student of the champion, Lance.")
+TradingCardRegistry['PKGR_KAREN_GOLD'] = buildGoldCard('PKGR_KAREN',
+  "Her Houndoom has the ability to Mega Evolve.")
+TradingCardRegistry['PKGR_WILL_GOLD'] = buildGoldCard('PKGR_WILL',
+  "At sunset he walks with his Slowbro along the coast.")
+TradingCardRegistry['PKGR_GOLD_GOLD'] = buildGoldCard('PKGR_GOLD',
+  "He is a famed athlete in Pokéthalon.")
+TradingCardRegistry['PKGR_SILVER_GOLD'] = buildGoldCard('PKGR_SILVER',
+  "Rumors say his dad is Giovanni.")
+TradingCardRegistry['PKGR_CRYSTAL_GOLD'] = buildGoldCard('PKGR_CRYSTAL',
+  "She previously worked at an orphanage.")
+TradingCardRegistry['PKGR_EUSINE_GOLD'] = buildGoldCard('PKGR_EUSINE',
+  "He is really into Suicune.")
+TradingCardRegistry['PKGR_JOEY_GOLD'] = buildGoldCard('PKGR_JOEY',
+  "His Rattata are in the top percentage of Rattata.")
+
