@@ -86,7 +86,7 @@ export class PokemonDatalistComponent implements OnInit, OnDestroy {
       }
       return allEntries
     })()
-    entries.forEach(([id, data]) => {
+    entries.forEach(([id, _]) => {
       const badge = Badge.fromLegacy(id)
       this.map[badge.toLabel()] = id
       listobj.push({
