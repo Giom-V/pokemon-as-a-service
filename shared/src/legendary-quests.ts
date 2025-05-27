@@ -1364,6 +1364,13 @@ export const Mew: LegendaryQuest = {
   }]
 }
 
+export const ClearBell: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('clearbell'),
+    msg: 'Get a correct answer in the radio quiz to receive the Clear Bell'
+  }]
+}
+
 export const captureGyarados: LegendaryQuest = {
   hints: [{
     completed: countFor(b => b.personality.shiny),

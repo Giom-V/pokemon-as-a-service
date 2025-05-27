@@ -1626,14 +1626,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'magearna2',
-  badge: 'potw-801-shiny',
-  boss: Potw(P.Magearna, {shiny: true, var: 2}),
-  title: 'Mightiest Magearna',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'marshadow2',
+  badge: 'potw-802-shiny',
+  boss: Potw(P.Marshadow, {shiny: true, var: 2}),
+  title: 'Mightiest Marshadow',
   count: 1_000_000,
-  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against the Mightiest Shiny Magearna.']
+  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against the Mightiest Shiny Marshadow.']
 }]
 
 export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
