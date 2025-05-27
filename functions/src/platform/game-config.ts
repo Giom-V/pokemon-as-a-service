@@ -10,11 +10,12 @@ export const MAIL_BADGES = {
   'potw-351': 'Castform',
   'potw-352': 'Kecleon',
   'potw-353': 'Shuppet',
+  'potw-354': 'Banette',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Hyper Drill',
-  tr: 'tr-Aurora Veil',
+  tm: 'tm-Rage Fist',
+  tr: 'tr-Speed Swap',
 }
 
 export const adminIds = [

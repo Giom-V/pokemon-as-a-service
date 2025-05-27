@@ -83,7 +83,7 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     label: 'From Johto',
   }, {
     key: 'VILLAIN',
-    label: 'Team Rocket (Experimental)',
+    label: 'Team Rocket',
   }]
   exec = {
     initiateBattle: false,

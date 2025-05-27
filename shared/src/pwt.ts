@@ -2762,7 +2762,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
   PKGR_GOLD: {
     key: 'gold', name: 'Gold', subtitle: 'Pokédex Holder',
     body: 'The hero of Johto.',
-    color: 'silver', image: '/images/sprites/trading/gold.png', pic: '/images/sprites/quests/face-gold.png',
+    color: 'silver', image: '/images/sprites/trading/Gold.png', pic: '/images/sprites/quests/face-gold.png',
     description: 'Ask him about Pokémon.',
     suggestedPrompts: ['Ask me about Togepi'],
     systemPrompt: buildSystemPrompt('Gold', `a Pokédex holder from Johto specialized in egg Pokémon.
