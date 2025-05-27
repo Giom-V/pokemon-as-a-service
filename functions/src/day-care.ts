@@ -339,7 +339,7 @@ export const daycare = functions.https.onCall(async (data: F.Daycare.Req, contex
     }
   }
 
-  const breedResult = compatibleEggGroup(motherDb.eggGroup!, fatherDb.eggGroup)
+  const breedResult = compatibleEggGroup(motherDb.eggGroup!, fatherDb!.eggGroup!)
   if (breedResult === 'INVALID') {
     // Insert record
     const record: DayCareDoc = {

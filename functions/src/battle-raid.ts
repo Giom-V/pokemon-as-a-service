@@ -180,19 +180,27 @@ export const raid_create = functions.https.onCall(async (data, context) => {
   }
   // Create a raid object
   // Auto-enroll host
-  let filterBadges = getAllPokemon(hostData)
-  if (rating === 7) {
-    filterBadges = filterBadges.filter(
-      b => Pkmn.get(b)?.tiers?.includes('Tiny Cup')
-    )
-  }
+  const species = (() => {
+    for (const [id, _] of myPokemon(hostData.pokemon)) {
+      if (rating === 7) {
+        const bid = new Badge(id).toLegacyString()
+        const isTiny = Pkmn.get(bid)?.tiers?.includes('Tiny Cup')
+        if (isTiny) {
+          return id
+        }
+      }
+      return id
+    }
+    throw new Error('User has no Pokemon')
+  })()
+
   const entry: DbRaid = {
     host,
     players: {
       [host]: {
         ldap: hostData.ldap,
         ready: false,
-        species: Badge.fromLegacy(filterBadges[0]).toString(),
+        species,
       }
     },
     playerList: [host],
@@ -348,16 +356,18 @@ export const raid_wish = functions.https.onCall(async (data: RaidWishParams, con
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish about a ${raid.rating}-star raid`)
     }
-
     if (!raidBattleSettings[raid.rating].canWish) {
       // Special case
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish about a ${raid.rating}-star raid`)
     }
-
     if (raid.host !== userId) {
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish when it is not your raid`)
+    }
+    if (raid.state !== CREATED) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot wish as the raid already came true`)
     }
 
     const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
@@ -1746,13 +1756,13 @@ export const raid_history = functions.https.onCall(async (_, context) => {
   }
 })
 
-// Periodically, 1AM GMT
+// Periodically at 1AM, 7AM, 1PM, 7PM GMT
 const raidPublicRemoveCron = {
   timeoutSeconds: 540,
-  memory: '256MB'
+  memory: '1GB'
 } as RuntimeOptions
 export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
-    .pubsub.schedule('0 1 */1 * *').onRun(async () => {
+    .pubsub.schedule('0 1,7,13,19 */1 * *').onRun(async () => {
   // Run through all expired raids, refund
   for (let i = 1; i < raidBattleSettings.length; i++) {
     const expiredRaids = await db.collection('raids')
@@ -1877,35 +1887,43 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
 
   const stalledRaids = await db.collection('raids')
     .where('state', '==', COMPLETED)
-    .where('log', '==', '') // Empty string
+    .where('log', '==', '') // Empty
     .get()
   console.log(`There are ${stalledRaids.docs.length} stalled raids`)
-  for (const doc of stalledRaids.docs) {
-    const raid = doc.data() as DbRaid
-    // Reset them
-    console.info(`Reset stalled raid ${doc.id}`)
-    await doc.ref.update({
-      state: CREATED,
-      timestamp: FieldValue.serverTimestamp(),
-    })
 
-    const hostDoc = await db.collection('users').doc(raid.host).get()
-    const hostData = hostDoc.data() as Users.Doc
-    try {
-      sendNotification(hostData, {
-        title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has reset.`,
-        body: 'This raid has been automatically reset after getting stuck for some reason.',
-        category: 'RAID_EXPIRE',
-        icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
-        link: `/multiplayer/raids?${doc.id}`,
+  const stalledPromises = stalledRaids.docs.map(doc => {
+    // eslint-disable-next-line no-async-promise-executor
+    return new Promise(async (res, rej) => {
+      const raid = doc.data() as DbRaid
+      // Reset them
+      console.info(`Reset stalled raid ${doc.id}`)
+      await doc.ref.update({
+        state: CREATED,
+        timestamp: FieldValue.serverTimestamp(),
       })
-      await hostDoc.ref.update({
-        notifications: hostData.notifications,
-      })
-    } catch (e) {
-      console.error(`Error notifying stalled raid: ${e}`)
-    }
-  }
+  
+      const hostDoc = await db.collection('users').doc(raid.host).get()
+      const hostData = hostDoc.data() as Users.Doc
+      try {
+        sendNotification(hostData, {
+          title: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has reset.`,
+          body: 'This raid has been automatically reset after getting stuck for some reason.',
+          category: 'RAID_EXPIRE',
+          icon: pkmn(Badge.fromLegacy(raid.boss).toSprite()),
+          link: `/multiplayer/raids?${doc.id}`,
+        })
+        await hostDoc.ref.update({
+          notifications: hostData.notifications,
+        })
+        res(true)
+      } catch (e) {
+        console.error(`Error notifying stalled raid: ${e}`)
+        rej()
+      }
+    })
+  })
+
+  await Promise.allSettled(stalledPromises)
 
   const brokenRaids = await db.collection('raids')
     .where('state', '==', IN_PROGRESS)

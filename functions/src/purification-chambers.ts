@@ -191,6 +191,7 @@ export const purification_update = functions.https.onCall(async (data: F.Purific
           }
           center.ribbons!.splice(shadowIndex, 1)
           center.ribbons!.push('😻')
+          center.personality.affectionate = true
           // Give it a random variant
           removePokemon(user, new Badge(data.center))
           const db = get(center.toLegacyString())!
