@@ -3032,6 +3032,18 @@ export const DirectMap: Partial<Record<ItemId, DirectUsage>> = {
   slategroudon: slateUsage,
   slaterayquaza: slateUsage,
   slategiratina: slateUsage,
+  treatcobalion: slateUsage,
+  treatvirizion: slateUsage,
+  treatterrakion: slateUsage,
+  treatreshiram: slateUsage,
+  treatzekrom: slateUsage,
+  treatkyurem: slateUsage,
+  treatsolgaleo: slateUsage,
+  treatlunala: slateUsage,
+  treatnecrozma: slateUsage,
+  treatkubfu: slateUsage,
+  treatglastrier: slateUsage,
+  treatspectrier: slateUsage,
   gimmighoulbill: {
     isValid: () => true,
     exchange: (user) => {
