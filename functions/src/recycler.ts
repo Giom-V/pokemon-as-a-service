@@ -4,13 +4,17 @@ import { BadgeId } from '../../shared/src/pokemon/types'
 import { KEY_ITEM_QUESTS, LEGENDARY_ITEM_QUESTS } from '../../shared/src/quests'
 
 const legendarySpeciesKeyMap: {[key in BadgeId]?: string} = {}
+const keyItemKeyMap: {[key in BadgeId]?: string} = {}
+
 for (const q of LEGENDARY_ITEM_QUESTS) {
-  if (q.recyclable) {
+  if (q.recyclable && q.encounter) {
     legendarySpeciesKeyMap[q.encounter!] = q.docId
+  }
+  if (q.recyclable && q.item) {
+    keyItemKeyMap[q.item!] = q.docId
   }
 }
 
-const keyItemKeyMap: {[key in BadgeId]?: string} = {}
 for (const q of KEY_ITEM_QUESTS) {
   if (q.recyclable) {
     keyItemKeyMap[q.item!] = q.docId
