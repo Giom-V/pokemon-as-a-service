@@ -307,11 +307,11 @@ export const PwtDialogs: TPwtDialog = {
     victory: "I'm all charged up now.",
     defeat: "I was discharged.",
   },
-  Flannery: {
-    intro: "I've got a fiery passion!",
-    victory: "You were turned into ash!",
-    defeat: "I need to rest in a hot spring..."
-  },
+  // Flannery: {
+  //   intro: "I've got a fiery passion!",
+  //   victory: "You were turned into ash!",
+  //   defeat: "I need to rest in a hot spring..."
+  // },
 }
 
 type TPwtSelection = {
@@ -491,10 +491,10 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'HOENN'],
     requirement: CATCH_CHARM_RSE,
   },
-  Flannery: {
-    trainerClass: ['GYM_LEADER', 'HOENN'],
-    requirement: CATCH_CHARM_RSE,
-  },
+  // Flannery: {
+  //   trainerClass: ['GYM_LEADER', 'HOENN'],
+  //   requirement: CATCH_CHARM_RSE,
+  // },
 }
 
 type TPwtBattle = {
@@ -1868,6 +1868,7 @@ export const PwtBattles: TPwtBattle = {
       ]
     }
   },
+  /*
   Archer: {
     allPokemon: [{
       species: Pokemon(P.Golbat, {variant: 1}),
@@ -1926,6 +1927,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'lifeorb',
     },]
   },
+  */
   Falkner: {
     allPokemon: [{
       species: Pokemon(P.Pidgeotto, {variant: 1}),
@@ -2774,6 +2776,7 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_WATTSON', 'PKGR_WATTSON_GOLD'),
     }
   },
+  /*
   Flannery: {
     allPokemon: [{
       species: Pokemon(P.Torkoal, {variant:4}),
@@ -3727,6 +3730,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Espeon, {variant:2}),
     },]
   }
+    */
   //#region End of PWT Battles
 }
 
@@ -4163,11 +4167,14 @@ TradingCardRegistry['PKGR_KAREN_GOLD'] = buildGoldCard('PKGR_KAREN',
 TradingCardRegistry['PKGR_WILL_GOLD'] = buildGoldCard('PKGR_WILL',
   "At sunset he walks with his Slowbro along the coast.")
 TradingCardRegistry['PKGR_GOLD_GOLD'] = buildGoldCard('PKGR_GOLD',
-  "He is a famed athlete in Pokéthalon.")
+  "He is a famed athlete in Pokéthalon.",
+  '/images/sprites/trading/gold-gold.png')
 TradingCardRegistry['PKGR_SILVER_GOLD'] = buildGoldCard('PKGR_SILVER',
-  "Rumors say his dad is Giovanni.")
+  "Rumors say his dad is Giovanni.",
+  '/images/sprites/trading/silver-gold.png')
 TradingCardRegistry['PKGR_CRYSTAL_GOLD'] = buildGoldCard('PKGR_CRYSTAL',
-  "She previously worked at an orphanage.")
+  "She previously worked at an orphanage.",
+  '/images/sprites/trading/crystal-gold.png')
 TradingCardRegistry['PKGR_EUSINE_GOLD'] = buildGoldCard('PKGR_EUSINE',
   "He is really into Suicune.")
 TradingCardRegistry['PKGR_JOEY_GOLD'] = buildGoldCard('PKGR_JOEY',

@@ -5311,6 +5311,12 @@ export const BAZAAR = {
     },{
       name: 'treatterrakion',
       rate: 6
+    },{
+      name: 'treatreshiram',
+      rate: 10
+    },{
+      name: 'treatzekrom',
+      rate: 10
     }]
   }),
   ramanasl: assert<Bazaar>({
