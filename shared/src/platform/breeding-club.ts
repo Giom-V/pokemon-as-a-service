@@ -12,19 +12,24 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Horsea, P.Feebas
+  P.Staryu
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
- * Tyrogue¹, Tyrogue², Tyrogue³, Tyrogue⁴  (Send: Hitmontop¹, Hitmontop³, Hitmontop², Hitmontop⁴) (2)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Horsea, {var: 1}),
-  Potw(P.Seadra, {var: 1}),
-  Potw(P.Kingdra, {var: 1}),
-  Potw(P.Feebas, {var: 1}),
+  Potw(P.Staryu, {var: 1}),
+  Potw(P.Staryu, {var: 2}),
+  Potw(P.Staryu, {var: 3}),
+  Potw(P.Staryu, {var: 4}),
+  Potw(P.Staryu, {var: 5}),
+  Potw(P.Starmie, {var: 1}),
+  Potw(P.Starmie, {var: 2}),
+  Potw(P.Starmie, {var: 3}),
+  Potw(P.Starmie, {var: 4}),
+  Potw(P.Starmie, {var: 5}),
 ]
 
 export const history: BadgeId[] = [
@@ -577,4 +582,8 @@ export const history: BadgeId[] = [
   Potw(P.Hitmontop, {var: 2}),
   Potw(P.Hitmontop, {var: 3}),
   Potw(P.Hitmontop, {var: 4}),
+  Potw(P.Horsea, {var: 1}),
+  Potw(P.Seadra, {var: 1}),
+  Potw(P.Kingdra, {var: 1}),
+  Potw(P.Feebas, {var: 1}),
 ]
