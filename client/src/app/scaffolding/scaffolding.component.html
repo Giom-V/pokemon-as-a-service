@@ -93,7 +93,7 @@
       </a>
       <a routerLink="/multiplayer/pwt" routerLinkActive="activebutton" *ngIf="gate.pwt">
         <span matBadge="·" [matBadgeHidden]="engagement.timeUntil.battle > 0" matBadgeOverlap="true" matBadgePosition="after" matBadgeSize="small">
-          <mat-icon svgIcon="menu-battle"></mat-icon>
+          <mat-icon svgIcon="menu-pwt"></mat-icon>
           <span class="label">World Tournament</span>
         </span>
       </a>
@@ -144,8 +144,8 @@
         </span>
       </a>
       <a routerLink="/base/purification" routerLinkActive="activebutton" *ngIf="gate.purification">
-        <mat-icon svgIcon="menu-achievements"></mat-icon>
-        <span class="label">Purification*</span>
+        <mat-icon svgIcon="menu-purify"></mat-icon>
+        <span class="label">Purification</span>
       </a>
       <strong>Account</strong>
       <a routerLink="/profile/trainer" routerLinkActive="activebutton">

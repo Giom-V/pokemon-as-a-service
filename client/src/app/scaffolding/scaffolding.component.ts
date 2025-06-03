@@ -333,6 +333,8 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       'menu-pokeball': 'images/sprites/icons/menu-pokeball.svg',
       'menu-pokedex': 'images/sprites/icons/menu-pokedex.svg',
       'menu-pokegear': 'images/sprites/icons/menu-pokegear.svg',
+      'menu-purify': 'images/sprites/icons/menu-purify.svg',
+      'menu-pwt': 'images/sprites/icons/menu-pwt.svg',
       'menu-quests': 'images/sprites/icons/menu-quests.svg',
       'menu-raids': 'images/sprites/icons/menu-raids.svg',
       'menu-release': 'images/sprites/icons/menu-release.svg',
