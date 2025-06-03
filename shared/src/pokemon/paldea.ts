@@ -1454,6 +1454,7 @@ export const paldeaBuilder = {
       ['Uproar', 'Taunt'],
       ['Assurance', 'Parting Shot'],
       ['Zen Headbutt', 'Parting Shot'],
+      ['Sludge Wave', 'Bulldoze', 'Poison Gas'],
     ],
   }),
   'potw-966': ensurePkmnBuilder({
@@ -1475,6 +1476,7 @@ export const paldeaBuilder = {
       ['Uproar', 'Shift Gear'],
       ['Assurance', 'Toxic Spikes'],
       ['Gunk Shot', 'Zen Headbutt', 'Parting Shot'],
+      ['Sludge Wave', 'Bulldoze', 'Poison Gas'],
     ],
   }),
   'potw-967': ensurePkmnBuilder({
@@ -2375,6 +2377,7 @@ export const paldeaBuilder = {
       ['Flamethrower', 'Dragon Dance'],
       ['Jaw Lock', 'Thunder Fang', 'Leer'],
       ['Heat Wave', 'Roar'],
+      ['Breaking Swipe', 'Snarl', 'Hyper Voice', 'Roost'],
     ],
   }),
   'potw-1006': ensurePkmnBuilder({
@@ -2399,6 +2402,7 @@ export const paldeaBuilder = {
       ['Leaf Blade', 'Wide Guard'],
       ['Expanding Force', 'Psychic Terrain'],
       ['Vacuum Wave', 'Throat Chop', 'Destiny Bond'],
+      ['Dazzling Gleam', 'Hyper Voice', 'Coaching'],
     ],
   }),
   'potw-1007': ensurePkmnBuilder({
@@ -2466,6 +2470,7 @@ export const paldeaBuilder = {
       ['Flamethrower', 'Sunny Day'],
       ['Hurricane', 'Noble Roar'],
       ['Weather Ball', 'Dragon Cheer'],
+      ['Breaking Swipe', 'Snarl', 'Leer'],
     ],
   }),
   'potw-1010': ensurePkmnBuilder({
@@ -2487,6 +2492,7 @@ export const paldeaBuilder = {
       ['Leaf Blade', 'Megahorn', 'Electric Terrain'],
       ['Smart Strike', 'Psychic Terrain'],
       ['Throat Chop', 'Coaching'],
+      ['Swift', 'Rest'],
     ],
   }),
   'potw-1011': ensurePkmnBuilder({

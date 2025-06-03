@@ -2870,6 +2870,7 @@ export const galarBuilder = {
       ['Psyshock', 'Pollen Puff_Damage', 'Life Dew'],
       ['Expanding Force', 'Lash Out', 'Psychic Terrain'],
       ['Seed Bomb', 'Outrage', 'Leech Seed'],
+      ['Snarl', 'Aromatherapy'],
     ],
   }),
   'potw-898-ice_rider': ensurePkmnBuilder({
@@ -2884,6 +2885,8 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Zen Headbutt', 'Glacial Lance', 'Life Dew'],
       ['Expanding Force', 'High Horsepower', 'Psychic Terrain'],
+      ['Outrage', 'Leech Seed'],
+      ['Snarl', 'Aromatherapy'],
     ],
   }),
   'potw-898-shadow_rider': ensurePkmnBuilder({
@@ -2898,6 +2901,8 @@ export const galarBuilder = {
     novelMoves: [[],
       ['Psyshock', 'Astral Barrage', 'Life Dew'],
       ['Expanding Force', 'High Horsepower', 'Psychic Terrain'],
+      ['Outrage', 'Leech Seed'],
+      ['Snarl', 'Aromatherapy'],
     ],
   }),
 }
