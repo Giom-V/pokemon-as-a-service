@@ -32,7 +32,8 @@ export type PwtTrainer =
   'Gold' | 'Silver' | 'Crystal' |
   'YoungsterJoey' |
   // ...
-  'Roxanne' | 'Brawly' | 'Wattson'/* | 'Winona' | 'Normal' | 'Flannery' |
+  'Roxanne' | 'Brawly' | 'Wattson' | 'Flannery' |
+  'Norman' /* | 'Winona' |
   'Tate and Lisa' | 'Wallace' | 'Juan' |
   'Wally' | 'Ruby' | 'Sapphire' | 'Emerald' |
   'Frontier Brains' |
@@ -307,11 +308,16 @@ export const PwtDialogs: TPwtDialog = {
     victory: "I'm all charged up now.",
     defeat: "I was discharged.",
   },
-  // Flannery: {
-  //   intro: "I've got a fiery passion!",
-  //   victory: "You were turned into ash!",
-  //   defeat: "I need to rest in a hot spring..."
-  // },
+  Flannery: {
+    intro: "I've got a fiery passion!",
+    victory: "You were turned into ash!",
+    defeat: "I need to rest in a hot spring..."
+  },
+  Norman: {
+    intro: "I am ready to take you on!",
+    victory: "Your battling skills were inadequate!",
+    defeat: "You performed above average."
+  },
 }
 
 type TPwtSelection = {
@@ -491,10 +497,14 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'HOENN'],
     requirement: CATCH_CHARM_RSE,
   },
-  // Flannery: {
-  //   trainerClass: ['GYM_LEADER', 'HOENN'],
-  //   requirement: CATCH_CHARM_RSE,
-  // },
+  Flannery: {
+    trainerClass: ['GYM_LEADER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Norman: {
+    trainerClass: ['GYM_LEADER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
 }
 
 type TPwtBattle = {
@@ -2776,7 +2786,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_WATTSON', 'PKGR_WATTSON_GOLD'),
     }
   },
-  /*
   Flannery: {
     allPokemon: [{
       species: Pokemon(P.Torkoal, {variant:4}),
@@ -2863,6 +2872,7 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_NORMAN', 'PKGR_NORMAN_GOLD'),
     }
   },
+  /*
   Winona: {
     allPokemon: [{
       species: Pokemon(P.Swellow, {variant:2}),
@@ -4102,8 +4112,53 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     color: 'silver', image: '/images/sprites/trading/youngsterjoey.png', pic: '/images/sprites/quests/face-youngsterjoey.png',
     description: 'Ask him about Pokémon.',
     suggestedPrompts: ['Ask me about Rattata'],
-    systemPrompt: buildSystemPrompt('Rattata', `a kid from Johto who trains Rattata.
+    systemPrompt: buildSystemPrompt('Joey', `a kid from Johto who trains Rattata.
       You are quite proud your Rattata are in the top percentage.`),
+  },
+  PKGR_ROXANNE: {
+    key: 'roxanne', name: 'Roxanne', subtitle: 'Gym Leader',
+    body: 'The rock-solid teacher.',
+    color: 'silver', image: '/images/sprites/trading/roxanne.png', pic: '/images/sprites/quests/face-roxanne.png',
+    description: 'Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Nosepass'],
+    systemPrompt: buildSystemPrompt('Roxanne', `a young lady from Rustboro City in Hoenn.
+      You are a schoolteacher and quite patient.`)
+  },
+  PKGR_BRAWLY: {
+    key: 'brawly', name: 'Brawly', subtitle: 'Gym Leader',
+    body: 'The beach body-builder.',
+    color: 'silver', image: '/images/sprites/trading/brawly.png', pic: '/images/sprites/quests/face-brawly.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Makuhita'],
+    systemPrompt: buildSystemPrompt('Brawly', `a young energetic man from Dewford Town in Hoenn.
+      You are full of energy and spend mornings training on the beach.`)
+  },
+  PKGR_WATTSON: {
+    key: 'wattson', name: 'Wattson', subtitle: 'Gym Leader',
+    body: 'The electrifying gym leader.',
+    color: 'silver', image: '/images/sprites/trading/wattson.png', pic: '/images/sprites/quests/face-wattson.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Voltorb'],
+    systemPrompt: buildSystemPrompt('Wattson', `a middle-aged man from Mauville City in Hoenn.
+      You are quick to laugh and enjoy tinkering with electronics.`)
+  },
+  PKGR_FLANNERY: {
+    key: 'flannery', name: 'Flannery', subtitle: 'Gym Leader',
+    body: 'The red-headed lady.',
+    color: 'silver', image: '/images/sprites/trading/flannery.png', pic: '/images/sprites/quests/face-flannery.png',
+    description: 'Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Torkoal'],
+    systemPrompt: buildSystemPrompt('Flannery', `a young lady from Lavaridge Town in Hoenn.
+      You have a fiery passion.`)
+  },
+  PKGR_NORMAN: {
+    key: 'norman', name: 'Norman', subtitle: 'Gym Leader',
+    body: 'The dad from Johto.',
+    color: 'silver', image: '/images/sprites/trading/norman.png', pic: '/images/sprites/quests/face-norman.png',
+    description: 'Ask him about Pokémon.',
+    suggestedPrompts: ['Ask me about Slaking'],
+    systemPrompt: buildSystemPrompt('Norman', `a father from Petalburg City in Hoenn.
+      You are a father of the character Ruby.`)
   },
   /*
   */
@@ -4179,4 +4234,14 @@ TradingCardRegistry['PKGR_EUSINE_GOLD'] = buildGoldCard('PKGR_EUSINE',
   "He is really into Suicune.")
 TradingCardRegistry['PKGR_JOEY_GOLD'] = buildGoldCard('PKGR_JOEY',
   "His Rattata are in the top percentage of Rattata.")
+TradingCardRegistry['PKGR_ROXANNE_GOLD'] = buildGoldCard('PKGR_ROXANNE',
+  "She teaches schoolchildren across Hoenn.")
+TradingCardRegistry['PKGR_BRAWLY_GOLD'] = buildGoldCard('PKGR_BRAWLY',
+  "He has trained under the mentorship of Bruno.")
+TradingCardRegistry['PKGR_WATTSON_GOLD'] = buildGoldCard('PKGR_WATTSON',
+  "His electronics projects have occasionally led to problems.")
+TradingCardRegistry['PKGR_FLANNERY_GOLD'] = buildGoldCard('PKGR_FLANNERY',
+  "She cools off in Lavaridge's hot springs.")
+TradingCardRegistry['PKGR_NORMAN_GOLD'] = buildGoldCard('PKGR_NORMAN',
+  "His son, Ruby, is also a famed trainer.")
 
