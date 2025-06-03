@@ -476,6 +476,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: [`Team Rocket seems to be up to no good`],
   quest: L.PurificationChambers,
   item: 'purificationgears',
+  recyclable: true,
 }]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
@@ -1615,19 +1616,20 @@ const FEBRUARY = 1
 const MARCH = 2
 const APRIL = 3
 const MAY = 4
+const JUNE = 5
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === MAY &&
-    legendaryDate.getUTCDate() <= 23 // May 23rd
+  return legendaryDate.getUTCMonth() === JUNE &&
+    legendaryDate.getUTCDate() <= 6 // June 6th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'marshadow2',
   badge: 'potw-802-shiny',
   boss: Potw(P.Marshadow, {shiny: true, var: 2}),

@@ -6226,6 +6226,7 @@ export const bosses = [
     Potw(P.Iron_Leaves,{var:4}),
     Potw(P.Beautifly,{var:5}),
     Potw(P.Dustox,{var:5}),
+    Potw(P.Marshadow,{var:2}),
   ]
 ]
 
