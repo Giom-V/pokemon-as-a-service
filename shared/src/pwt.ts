@@ -275,7 +275,7 @@ export const PwtDialogs: TPwtDialog = {
   },
   Silver: {
     intro: "You think you can defeat me?",
-    victory: "Your lost was pathetic.",
+    victory: "Your loss was pathetic.",
     defeat: "I failed..."
   },
   Crystal: {

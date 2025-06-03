@@ -70,6 +70,9 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     key: 'RIVAL',
     label: 'Rival',
   }, {
+    key: 'RISING_TRAINER',
+    label: 'Rising Trainer',
+  }, {
     key: 'ACE_TRAINER',
     label: 'Ace Trainer',
   }, {
@@ -81,6 +84,9 @@ export class PagePwtComponent implements OnInit, OnDestroy {
   }, {
     key: 'JOHTO',
     label: 'From Johto',
+  }, {
+    key: 'HOENN',
+    label: 'From Hoenn',
   }, {
     key: 'VILLAIN',
     label: 'Team Rocket',

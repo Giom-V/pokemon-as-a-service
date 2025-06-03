@@ -140,7 +140,7 @@ export const paldeaBuilder = {
   'potw-908': ensurePkmnBuilder({
     species: 'Meowscarada', type1: 'Grass', type2: 'Dark', 
     tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 31.2,
+    weight: 31.2, release: 'greatball',
     eggBase: 'potw-906', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `This Pokémon uses the reflective fur lining its cape to camouflage the stem of its flower, creating the illusion that the flower is floating.`,
     hp: 76, attack: 110, defense: 70, spAttack: 81, spDefense: 70, speed: 123,
@@ -206,7 +206,7 @@ export const paldeaBuilder = {
   'potw-911': ensurePkmnBuilder({
     species: 'Skeledirge', type1: 'Fire', type2: 'Ghost', 
     tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD',
-    weight: 326.5,
+    weight: 326.5, release: 'greatball',
     eggBase: 'potw-909', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `The fiery bird changes shape when Skeledirge sings. Rumor has it that the bird was born when the fireball on Skeledirge's head gained a soul.`,
     hp: 104, attack: 75, defense: 100, spAttack: 110, spDefense: 75, speed: 66,
@@ -270,7 +270,7 @@ export const paldeaBuilder = {
   'potw-914': ensurePkmnBuilder({
     species: 'Quaquaval', type1: 'Water', type2: 'Fighting', 
     tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
-    weight: 61.9,
+    weight: 61.9, release: 'greatball',
     eggBase: 'potw-912', eggGroup: ['Flying', 'Water 1'], eggCycles: 10,
     pokedex: `A single kick from a Quaquaval can send a truck rolling. This Pokémon uses its powerful legs to perform striking dances from far-off lands.`,
     hp: 85, attack: 120, defense: 80, spAttack: 85, spDefense: 75, speed: 85,
