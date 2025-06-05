@@ -23,7 +23,7 @@ export type PwtTrainer =
   // Johto
   //   > Rocket
   'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
-  'TRFlying' | 'TRElectric' | 'TRGround' |
+  'TRFlying' | 'TRElectric' | 'TRGround' | 'TRGhost' |
   // 'Archer' | 'Ariana' | 'Petrel' | 'Proton' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
@@ -217,6 +217,11 @@ export const PwtDialogs: TPwtDialog = {
     intro: "You're going to be buried.",
     victory: "You were ground up...",
     defeat: "Not fair! I got sand in my eyes!",
+  },
+  TRGhost: {
+    intro: "Hearing voices in the shadows?",
+    victory: "I'm going to haunt you.",
+    defeat: "I got ghosted by my battle strategy.",
   },
   Falkner: {
     intro: 'Are you ready for a sky-high fight?',
@@ -422,6 +427,10 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   TRGround: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRGhost: {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -1875,6 +1884,49 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Quagsire,
+      ]
+    }
+  },
+  TRGhost: {
+    allPokemon: [{
+      species: Pokemon(P.Misdreavus, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Dusclops, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Sableye, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Banette, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Mismagius, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gengar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Marowak, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Drifblim, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Dusknoir, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Chandelure, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Annihilape, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Misdreavus,
       ]
     }
   },
