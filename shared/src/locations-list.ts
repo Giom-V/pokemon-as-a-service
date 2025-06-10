@@ -896,6 +896,16 @@ export const Globe = {
     weatherAutumn:{Cloudy:0.075,Rain:0.05,Fog:0.075,'Heat Wave':0.025, 'Thunderstorm': 0.05},
     weatherWinter:{Rain:0.1,Cloudy:0.075,Fog:0.075}
   }),
+  'IN-PNQ': assert<Location>({
+    label:"Pune", region:"Asia", terrain:"Urban", flag: '🇮🇳', id: 163,
+    hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Kolkata', vivillon: 'monsoon',
+    latitude: 18.52, longitude: 73.89,
+    fact: "This city was once the capital of Maratha.",
+    weatherSpring:{Rain:0.15,Cloudy:0.075,Fog:0.075},
+    weatherSummer:{Cloudy:0.075,Rain:0.05,Fog:0.075, 'Thunderstorm': 0.125, 'Heat Wave':0.175},
+    weatherAutumn:{Cloudy:0.075,Rain:0.05,Fog:0.075,'Heat Wave':0.05, 'Thunderstorm': 0.075},
+    weatherWinter:{Rain:0.125,Cloudy:0.075,Fog:0.075}
+  }),
   'IT-MIL': assert<Location>({
     label:"Milan", region:"North Europe", terrain:"Grasslands", flag: '🇮🇹', id: 55,
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna', vivillon: 'marine',
