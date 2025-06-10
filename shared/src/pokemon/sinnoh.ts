@@ -1327,6 +1327,7 @@ export const sinnohBuilder = {
       ['Power Gem', 'Lucky Chant'],
       ['Dazzling Gleam', 'Pain Split'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-430': ensurePkmnBuilder({
     species: 'Honchkrow',

@@ -1792,6 +1792,7 @@ export const johtoBuilder = {
       ['Power Gem', 'Lucky Chant'],
       ['Psywave', 'Pain Split'],
     ],
+    shadowMoves: ['Shadow Rush'],
     "spAttack": 85,
     "spDefense": 85,
     "hp": 60,

@@ -773,6 +773,7 @@ export const hoennBuilder = {
       ['Shock Wave', 'Rain Dance'],
       ['Liquidation', 'Gust', 'Mist'],
       ['Air Cutter', 'Uproar', 'Roost'],
+      ['Swallow', 'Stockpile'],
     ],
     tiers: ['Tiny Cup', 'Sky Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 9.5,
@@ -802,6 +803,7 @@ export const hoennBuilder = {
       ['Shock Wave', 'Rain Dance'],
       ['Liquidation', 'Hurricane', 'Mist'],
       ['Air Cutter', 'Blizzard', 'Roost'],
+      ['Spit Up', 'Stockpile'],
     ],
     shiny: 'WILD', weight: 28,
   }),
@@ -3185,6 +3187,7 @@ export const hoennBuilder = {
       ['Night Slash', 'Quick Attack', 'Swords Dance'],
       ['Zen Headbutt', 'Razor Wind', 'Detect'],
       ['Rock Slide', 'Mist'],
+      ['Retaliate', 'Mean Look'],
     ],
     shiny: 'WILD', weight: 47,
     mega: {
@@ -3470,7 +3473,8 @@ export const hoennBuilder = {
       ['Earthquake'],
       ['Head Smash', 'Take Down', 'Amnesia'],
       ['Zen Headbutt', 'Yawn'],
-      ['Surf', 'Flail', 'Safeguard']
+      ['Surf', 'Flail', 'Safeguard'],
+      ['Body Press', 'Water Sport'],
     ],
     shiny: 'WILD', weight: 23.4,
   }),  
