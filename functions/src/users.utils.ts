@@ -63,11 +63,14 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => 
   }
   // Normalize to array
   const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
-  const pmap = structuredClone(user.pokemon)
+  const pmap = {}
   for (const p of pkmn) {
     const id = new Badge(p).fragments[0]
-    if (pmap[id] === undefined) {
+    if (user.pokemon[id] === undefined) {
       return false
+    }
+    if (pmap[id] === undefined) {
+      pmap[id] = structuredClone(user.pokemon[id]);
     }
     const keys = Object.keys(pmap[id]).map(p => `${id}#${p}` as PokemonId)
     const matcher = Badge.match(p, keys, MATCH_GTS)
