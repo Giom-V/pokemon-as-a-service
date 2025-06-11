@@ -218,6 +218,7 @@ export function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, pa
   const eligiblePartners = party.filter(p => !p.fainted && !getCondition(p, 'OnField'))
   if (eligiblePartners.length === 0) {
     // what if it's one of the last pkmn on the field?
+    // console.debug('Current pkmn is last one on field')
     return log // No Pokemon in party to swap with.
   }
   removeCondition(pkmn, 'OnField')
@@ -239,9 +240,11 @@ export function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, pa
   // Double-check that we should be sending out a new Pkmn
   const onFieldPkmn = party.filter(p => !p.fainted && getCondition(p, 'OnField'))
   if (onFieldPkmn.length >= field.size) {
+    // console.debug(`More Pokemon are already on field ${onFieldPkmn.length} than field size ${field.size}`)
     return log // No more Pokemon should be sent out.
   }
   const next = eligiblePartners[0]
+  // console.debug(`Next Pkmn to send is ${next.species}`)
   APPLY_TEMP_STATUS(next, {...ConditionMap['OnField']})
   const p = Math.random()
   if (p < 0.33) {
@@ -725,11 +728,13 @@ export function attack(params: AttackParams): Log {
       }
       if (getCondition(caster, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
+        // log.debug(`To switch out ${caster.species}`)
         log.push(switchOutPokemon(field, moveInput.prefix, moveInput.caster, params.casterParty))
       }
       if (getCondition(target, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
         log.push(switchOutPokemon(field, moveInput.targetPrefix, moveInput.target, params.targetParty))
+        removeCondition(target, 'SwitchOut')
       }
       // TODO: Will this be a problem for certain ally moves?
       if (targetAbility) {
@@ -1335,10 +1340,10 @@ export function buildMatchup(players: Badge[], heldItems: ItemId[],
       heldItemTotallyConsumed: false,
       conditions: [],
       statBuffs: {
-        attack: npcBoost ?? 0, defense: npcBoost ?? 0,
-        spAttack: npcBoost ?? 0, spDefense: npcBoost ?? 0,
-        speed: npcBoost ?? 0,
-        accuracy: 0, evasiveness: 0, criticalHit: 0,
+        attack: 0, defense: npcBoost ?? 0,
+        spAttack: 0, spDefense: npcBoost ?? 0,
+        speed: 0,
+        accuracy: npcBoost ?? 0, evasiveness: 0, criticalHit: 0,
       },
       targetingLogic: targetSelection[badge.personality.nature ?? 'Hardy'],
       moveLogic: moveSelection[badge.personality.nature ?? 'Hardy'],

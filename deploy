@@ -1,0 +1,85 @@
+yarn run v1.22.21
+$ sh -c './node_modules/.bin/tsc --downlevelIteration --skipLibCheck --lib es2019 --target ES5 scripts/${0}.ts && node --max-old-space-size=8192 scripts/${0}.js ${*:1}' dowsingAll list
+[{"id":"2I17neYwutPiM31JdeVH","badge":"potw-fossil-jaw","encounter":"potw-696","keyItem":true},{"id":"2J4pUD9DKaMyM1bgyuer","badge":"potw-item-adamantorb","encounter":"potw-483","keyItem":true},{"id":"34IUF3NitmVZ2qjYmcPZ","badge":"potw-encounter-grass","encounter":"potw-313"},{"id":"36NAlRfdNYXVi0Nh2Xvz","badge":"potw-item-pokedoll","keyItem":true},{"id":"4rIca77rI58p349pgWEK","badge":"potw-encounter-regir","encounter":"potw-377","keyItem":true},{"id":"5uvA4dShzMo3gprD4ZP5","badge":"vivillon-fancy","encounter":"potw-666-fancy","keyItem":true},{"id":"6AEJ5VzuGf0rinHd1FkU","badge":"potw-encounter-fishing","encounter":"potw-129"},{"id":"8vfiGZRacUPJnCA6PtAX","badge":"potw-encounter-rocksmash","encounter":"potw-618-galarian"},{"id":"93Nj1QmwJlx8eGW9Vq18","badge":"potw-item-shinycharm","keyItem":true},{"id":"9pMpzklpko0uWo9LxXG6","badge":"potw-152-ditto","encounter":"potw-132","keyItem":true},{"id":"ACUITY","badge":"potw-480","encounter":"potw-480","keyItem":true},{"id":"BN8nYZ0sxowvdLgz8WOp","badge":"potw-npc-steven","encounter":"potw-042"},{"id":"BZNDy1Hccc6xO03MdStA","badge":"potw-encounter-wish","encounter":"potw-385","keyItem":true},{"id":"BillPRwi517H2SsXdXk6","badge":"potw-encounter-meteorite","encounter":"potw-386-attack","keyItem":true},{"id":"BpxsD1I3P130zMTHtYXv","badge":"potw-488","encounter":"potw-488","keyItem":true},{"id":"DISTORTION","badge":"potw-487","encounter":"potw-487-altered","keyItem":true},{"id":"DKOImOGrqPs1Gkr4gGaT","badge":"potw-fossil-root","encounter":"potw-345","keyItem":true},{"id":"DPdTSAh9NQRUkGfoQmT9","badge":"potw-npc-radio"},{"id":"E37CUdJXNmD0EjHmv5BS","badge":"potw-158-ditto","encounter":"potw-132","keyItem":true},{"id":"F51ZDRuKX1fbHWJr2atm","badge":"potw-fossil-claw","encounter":"potw-347","keyItem":true},{"id":"FVcK5iCSSwfp1EeXbsWF","badge":"potw-encounter-surfing","encounter":"potw-341"},{"id":"FtRxknhtZhUmYfFjXVgc","badge":"potw-item-yellowapricorn"},{"id":"GRACIDEA","badge":"potw-492-land","encounter":"potw-492-land","keyItem":true},{"id":"GZejp1VvyFQ9jGAv2fTS","badge":"potw-item-oddkeystone","encounter":"potw-442","keyItem":true},{"id":"GqkJ38ATL8BF4ltkTGEO","badge":"potw-130-shiny","encounter":"potw-130-shiny","keyItem":true},{"id":"HA1wJdNBeLQug9IYmMG9","badge":"potw-encounter-headbutt","encounter":"potw-204"},{"id":"JCEfxRxUSKnEwXU0sG6x","badge":"potw-encounter-honey","encounter":"potw-446"},{"id":"JuCHMym4GZdwCHJeq9bw","badge":"potw-item-redorb","keyItem":true},{"id":"KT67Urw7EtzXitZ4KFa0","badge":"potw-encounter-skypillar","encounter":"potw-384","keyItem":true},{"id":"LcyYjBeK4KAq1BkYgzlx","badge":"potw-item-catchingcharm-gsc","keyItem":true},{"id":"MgVCiDYOZSai0b1wTYVw","badge":"potw-item-lustrousorb","encounter":"potw-484","keyItem":true},{"id":"PdRaCqqYpkh12XD6dQn1","badge":"potw-491","encounter":"potw-491","keyItem":true},{"id":"QqI0dN03SbKqGlc2LuyD","badge":"potw-item-pokeball"},{"id":"RDYwoV8ZGOpBSdrp7vUc","badge":"potw-encounter-truck","encounter":"potw-151","keyItem":true},{"id":"SNOWPOINT","badge":"potw-486","encounter":"potw-486","keyItem":true},{"id":"STARK","badge":"potw-485","encounter":"potw-485","keyItem":true},{"id":"VALOR","badge":"potw-482","encounter":"potw-482","keyItem":true},{"id":"VGYhxusMAeeqQHuOW3Ew","badge":"potw-item-blueorb","keyItem":true},{"id":"VOIDEGG","badge":"potw-493","encounter":"potw-493","keyItem":true},{"id":"WEc42pgIYY5KboXnsusd","badge":"potw-fossil-dome","encounter":"potw-140","keyItem":true},{"id":"Xv1vMdFBFFqitJNgmPrU","badge":"potw-encounter-meteorite","encounter":"potw-386","keyItem":true},{"id":"Xv6mAuwg9cnNykghYYEl","badge":"potw-item-fabmail","keyItem":true},{"id":"ZgfdGOEsnr5Xa7DIjFBB","badge":"potw-010-ditto","encounter":"potw-132","keyItem":true},{"id":"aCSab2jD3CkpIKUqmMp7","badge":"potw-encounter-meteorite","encounter":"potw-386-defense","keyItem":true},{"id":"acEfMaNcEAbk3ZHOUJUn","badge":"potw-item-rainbowwing","encounter":"potw-250","keyItem":true},{"id":"anOUNkH5HIfmTJJW0gbU","badge":"potw-item-devonscope","keyItem":true},{"id":"ay3QBG847HAGqlT5Rmrp","badge":"potw-fossil-plume","encounter":"potw-566","keyItem":true},{"id":"cfXsDy5kEnnSj6w8vXHe","badge":"potw-fossil-sail","encounter":"potw-698","keyItem":true},{"id":"cx55RoDKxPgJbStLh7OI","badge":"potw-npc-steven"},{"id":"drIVxbAeXnuVuWCYWTf5","badge":"potw-item-catchingcharm-dppt","keyItem":true},{"id":"eCXEqefPja8yTktiDnkC","badge":"potw-encounter-manaphy","encounter":"potw-490","keyItem":true},{"id":"eJVpmMyPO0vJRfX8KEpU","badge":"potw-fossil-armor","encounter":"potw-410","keyItem":true},{"id":"eumLWmbJz5bTJtP3g9d1","badge":"potw-001-ditto","encounter":"potw-132","keyItem":true},{"id":"fkRVdArfT9Ar6LSBf9UO","badge":"potw-004-ditto","encounter":"potw-132","keyItem":true},{"id":"geEzpCyuSiPxeaVUuCen","badge":"potw-item-dreammail","keyItem":true},{"id":"ggJHm8iE2YI0bxlyXxjo","badge":"potw-encounter-regii","encounter":"potw-378","keyItem":true},{"id":"hDcDXWmJgszg2w01NsYT","badge":"potw-item-beadmail","keyItem":true},{"id":"i6JxFNB0vflDn6EVCzCK","badge":"potw-013-ditto","encounter":"potw-132","keyItem":true},{"id":"isFjK6JGICsf62oRV3ej","badge":"potw-fossil-skull","encounter":"potw-408","keyItem":true},{"id":"jPtqR5h7bhZCQCWS0qdk","badge":"potw-007-ditto","encounter":"potw-132","keyItem":true},{"id":"mHLcBbkc7T5jAZOyr1vf","badge":"potw-location-cave","encounter":"potw-757"},{"id":"mKB5KRO0zXgdYRX5IT9u","badge":"potw-item-airmail","encounter":"potw-150","keyItem":true},{"id":"mSBDKuUnWUr1KUXLrEvl","badge":"potw-encounter-egg"},{"id":"nYMmUHukrSWQA6dKVhT9","badge":"potw-item-silverwing","encounter":"potw-249","keyItem":true},{"id":"nftcE6UVRH5UbA8V37kB","badge":"potw-npc-haircutbros"},{"id":"oscgmHCCtAgoVD15KG1e","badge":"potw-encounter-seacave","encounter":"potw-382","keyItem":true},{"id":"p1ngq8RwVXMH7XeApCxW","badge":"potw-fossil-helix","encounter":"potw-138","keyItem":true},{"id":"s233iymSHWm4HxT3Q2M4","badge":"potw-item-squirtbottle","keyItem":true},{"id":"sKc0iyRkjxMHfCoT3Poo","badge":"potw-fossil-cover","encounter":"potw-564","keyItem":true},{"id":"tv035IHt8ZXhiHbrcL9p","badge":"potw-155-ditto","encounter":"potw-132","keyItem":true},{"id":"u77F1gEHfRe5kbMN5hP5","badge":"potw-encounter-regis","encounter":"potw-379","keyItem":true},{"id":"uKy8bueq7RfB2Ia6akfq","badge":"potw-item-gsball","encounter":"potw-251","keyItem":true},{"id":"unown-potw-326"},{"id":"unown-potw-327"},{"id":"vJHZReab8dpsCgz6ixJy","badge":"potw-item-catchingcharm-rse","keyItem":true},{"id":"vf0sLO0DvvXFDvb23mlf","badge":"potw-encounter-lavacave","encounter":"potw-383","keyItem":true},{"id":"xdDzQkmHNctK2tLbGwd7","badge":"potw-encounter-meteorite","encounter":"potw-386-speed","keyItem":true},{"id":"yTIJvMaSvvpsjdLQ0nsE","badge":"potw-item-clearbell","keyItem":true},{"id":"yXtLcNYok4EFrsN4HctI","badge":"potw-fossil-oldamber","encounter":"potw-142","keyItem":true},{"id":"yuQPa32crRiPBJvi9HU9","badge":"potw-item-catchingcharm-rby","keyItem":true}]
+2I17neYwutPiM31JdeVH potw-fossil-jaw            potw-696
+2J4pUD9DKaMyM1bgyuer potw-item-adamantorb            potw-483
+36NAlRfdNYXVi0Nh2Xvz potw-item-pokedoll            undefined
+4rIca77rI58p349pgWEK potw-encounter-regir            potw-377
+5uvA4dShzMo3gprD4ZP5 vivillon-fancy            potw-666-fancy
+93Nj1QmwJlx8eGW9Vq18 potw-item-shinycharm            undefined
+9pMpzklpko0uWo9LxXG6 potw-152-ditto            potw-132
+ACUITY potw-480            potw-480
+BZNDy1Hccc6xO03MdStA potw-encounter-wish            potw-385
+BillPRwi517H2SsXdXk6 potw-encounter-meteorite            potw-386-attack
+BpxsD1I3P130zMTHtYXv potw-488            potw-488
+DISTORTION potw-487            potw-487-altered
+DKOImOGrqPs1Gkr4gGaT potw-fossil-root            potw-345
+E37CUdJXNmD0EjHmv5BS potw-158-ditto            potw-132
+F51ZDRuKX1fbHWJr2atm potw-fossil-claw            potw-347
+GRACIDEA potw-492-land            potw-492-land
+GZejp1VvyFQ9jGAv2fTS potw-item-oddkeystone            potw-442
+GqkJ38ATL8BF4ltkTGEO potw-130-shiny            potw-130-shiny
+JuCHMym4GZdwCHJeq9bw potw-item-redorb            undefined
+KT67Urw7EtzXitZ4KFa0 potw-encounter-skypillar            potw-384
+LcyYjBeK4KAq1BkYgzlx potw-item-catchingcharm-gsc            undefined
+MgVCiDYOZSai0b1wTYVw potw-item-lustrousorb            potw-484
+PdRaCqqYpkh12XD6dQn1 potw-491            potw-491
+RDYwoV8ZGOpBSdrp7vUc potw-encounter-truck            potw-151
+SNOWPOINT potw-486            potw-486
+STARK potw-485            potw-485
+VALOR potw-482            potw-482
+VGYhxusMAeeqQHuOW3Ew potw-item-blueorb            undefined
+VOIDEGG potw-493            potw-493
+WEc42pgIYY5KboXnsusd potw-fossil-dome            potw-140
+Xv1vMdFBFFqitJNgmPrU potw-encounter-meteorite            potw-386
+Xv6mAuwg9cnNykghYYEl potw-item-fabmail            undefined
+ZgfdGOEsnr5Xa7DIjFBB potw-010-ditto            potw-132
+aCSab2jD3CkpIKUqmMp7 potw-encounter-meteorite            potw-386-defense
+acEfMaNcEAbk3ZHOUJUn potw-item-rainbowwing            potw-250
+anOUNkH5HIfmTJJW0gbU potw-item-devonscope            undefined
+ay3QBG847HAGqlT5Rmrp potw-fossil-plume            potw-566
+cfXsDy5kEnnSj6w8vXHe potw-fossil-sail            potw-698
+drIVxbAeXnuVuWCYWTf5 potw-item-catchingcharm-dppt            undefined
+eCXEqefPja8yTktiDnkC potw-encounter-manaphy            potw-490
+eJVpmMyPO0vJRfX8KEpU potw-fossil-armor            potw-410
+eumLWmbJz5bTJtP3g9d1 potw-001-ditto            potw-132
+fkRVdArfT9Ar6LSBf9UO potw-004-ditto            potw-132
+geEzpCyuSiPxeaVUuCen potw-item-dreammail            undefined
+ggJHm8iE2YI0bxlyXxjo potw-encounter-regii            potw-378
+hDcDXWmJgszg2w01NsYT potw-item-beadmail            undefined
+i6JxFNB0vflDn6EVCzCK potw-013-ditto            potw-132
+isFjK6JGICsf62oRV3ej potw-fossil-skull            potw-408
+jPtqR5h7bhZCQCWS0qdk potw-007-ditto            potw-132
+mKB5KRO0zXgdYRX5IT9u potw-item-airmail            potw-150
+nYMmUHukrSWQA6dKVhT9 potw-item-silverwing            potw-249
+oscgmHCCtAgoVD15KG1e potw-encounter-seacave            potw-382
+p1ngq8RwVXMH7XeApCxW potw-fossil-helix            potw-138
+s233iymSHWm4HxT3Q2M4 potw-item-squirtbottle            undefined
+sKc0iyRkjxMHfCoT3Poo potw-fossil-cover            potw-564
+tv035IHt8ZXhiHbrcL9p potw-155-ditto            potw-132
+u77F1gEHfRe5kbMN5hP5 potw-encounter-regis            potw-379
+uKy8bueq7RfB2Ia6akfq potw-item-gsball            potw-251
+vJHZReab8dpsCgz6ixJy potw-item-catchingcharm-rse            undefined
+vf0sLO0DvvXFDvb23mlf potw-encounter-lavacave            potw-383
+xdDzQkmHNctK2tLbGwd7 potw-encounter-meteorite            potw-386-speed
+yTIJvMaSvvpsjdLQ0nsE potw-item-clearbell            undefined
+yXtLcNYok4EFrsN4HctI potw-fossil-oldamber            potw-142
+yuQPa32crRiPBJvi9HU9 potw-item-catchingcharm-rby            undefined
+---
+'34IUF3NitmVZ2qjYmcPZ', // potw-encounter-grass          potw-313
+'6AEJ5VzuGf0rinHd1FkU', // potw-encounter-fishing          potw-129
+'8vfiGZRacUPJnCA6PtAX', // potw-encounter-rocksmash          potw-618-galarian
+'BN8nYZ0sxowvdLgz8WOp', // potw-npc-steven          potw-042
+'DPdTSAh9NQRUkGfoQmT9', // potw-npc-radio          undefined
+'FVcK5iCSSwfp1EeXbsWF', // potw-encounter-surfing          potw-341
+'FtRxknhtZhUmYfFjXVgc', // potw-item-yellowapricorn          moonball
+'HA1wJdNBeLQug9IYmMG9', // potw-encounter-headbutt          potw-204
+'JCEfxRxUSKnEwXU0sG6x', // potw-encounter-honey          potw-446
+'QqI0dN03SbKqGlc2LuyD', // potw-item-pokeball          pokeball
+'cx55RoDKxPgJbStLh7OI', // potw-npc-steven          sunstone
+'mHLcBbkc7T5jAZOyr1vf', // potw-location-cave          potw-757
+'mSBDKuUnWUr1KUXLrEvl', // potw-encounter-egg          undefined
+'nftcE6UVRH5UbA8V37kB', // potw-npc-haircutbros          undefined
+'unown-potw-326', // undefined          undefined
+'unown-potw-327', // undefined          undefined
+Done in 33.76s.

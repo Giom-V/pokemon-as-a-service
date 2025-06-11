@@ -1,0 +1,152 @@
+yarn run v1.22.21
+$ sh -c './node_modules/.bin/tsc --downlevelIteration --skipLibCheck --lib es2019 --target ES5 scripts/${0}.ts && node --max-old-space-size=8192 scripts/${0}.js ${*:1}' boss-month Amoonguss Blaziken Reshiram Kyogre Pikachu Tapu Koko Xerneas Mimikyu Alcremie Lucario Koraidon Clodsire Tyranitar Dialga Zacian Snorlax Lugia Noivern Leafeon Hydrapple Iron Leaves Sinistcha Ogerpon Flareon Gouging Fire Vaporeon Garchomp Glaceon Palafin Walking Wake Jolteon Iron Hands Iron Thorns Espeon Sylveon Iron Valiant Iron Crown Sandy Shocks Umbreon Roaring Moon Okidogi Munkidori Fezandipiti Pecharunt Gholdengo Dragapult Raging Bolt Ursaluna Terapagos Vileplume Exeggutor Pinsir Lilligant Durant Virizion Torkoal Victini Heatmor Volcarona Talonflame Pyroar Slowking Azumarill Suicune Pelipper Glalie Regice Golem Electrode Zapdos Togedemaru Marowak Aromatisse Sylveon Dedenne Oricorio Dhelmise Grimmsnarl Hippowdon Toxicroak Toedscruel Houndoom Lokix Bombirdier Bronzong Heatran Stunfisk Copperajah Archaludon Persian Dudunsparce Miltank Linoone Kecleon Tropius Lopunny Chatot Shaymin Audino Cinccino Furfrou Hawlucha Bewear Drampa Greedent Cramorant Indeedee Oinkologne Squawkabilly Cyclizar Roserade Whimsicott Rillaboom Brambleghast Rabsca Wo-Chien Iron Moth Chi-Yu Seaking Feraligatr Milotic Froslass Wugtrio Iron Bundle Chien-Pao Zeraora Alakazam Xatu Dusknoir Slurpuff Ceruledge Flutter Mane Iron Boulder Relicanth Groudon Excadrill Great Tusk Slither Wing Ting-Lu Garbodor Zoroark Morpeko Brute Bonnet Metagross Jirachi Aegislash Revavroom Iron Treads Tatsugiri Miraidon Noctowl Rotom Regigigas Bouffalant Iron Jugulis
+~~~
+# potw-NaN-varNaN
+Found 175 Pokémon to score
+potw-807 Zeraora 235
+potw-385 Jirachi 185
+potw-1014 Okidogi 145
+potw-1015 Munkidori 145
+potw-1016 Fezandipiti 145
+potw-1017 Ogerpon 135
+potw-1007 Koraidon 125
+potw-1025 Pecharunt 125
+potw-1024 Terapagos 125
+potw-1008 Miraidon 125
+potw-887 Dragapult 110
+potw-492 Shaymin 105
+potw-780 Drampa 105
+potw-820 Greedent 105
+potw-980 Clodsire 90
+potw-949 Toedscruel 90
+potw-920 Lokix 90
+potw-982 Dudunsparce 90
+potw-931 Squawkabilly 90
+potw-947 Brambleghast 90
+potw-954 Rabsca 90
+potw-1001 Wo-Chien 90
+potw-1004 Chi-Yu 90
+potw-961 Wugtrio 90
+potw-1002 Chien-Pao 90
+potw-1003 Ting-Lu 90
+potw-877 Morpeko 90
+potw-778 Mimikyu 85
+potw-869 Alcremie 85
+potw-470 Leafeon 85
+potw-135 Jolteon 85
+potw-196 Espeon 85
+potw-631 Heatmor 85
+potw-663 Talonflame 85
+potw-668 Pyroar 85
+potw-777 Togedemaru 85
+potw-781 Dhelmise 85
+potw-861 Grimmsnarl 85
+potw-879 Copperajah 85
+potw-1018 Archaludon 85
+potw-352 Kecleon 85
+potw-357 Tropius 85
+potw-676 Furfrou 85
+potw-760 Bewear 85
+potw-845 Cramorant 85
+potw-967 Cyclizar 85
+potw-812 Rillaboom 85
+potw-978 Tatsugiri 85
+potw-241 Miltank 80
+potw-362 Glalie 70
+potw-478 Froslass 70
+potw-065 Alakazam 70
+potw-1019 Hydrapple 65
+potw-494 Victini 65
+potw-591 Amoonguss 60
+potw-257 Blaziken 60
+potw-716 Xerneas 60
+potw-248 Tyranitar 60
+potw-888 Zacian 60
+potw-715 Noivern 60
+potw-136 Flareon 60
+potw-134 Vaporeon 60
+potw-700 Sylveon 60
+potw-197 Umbreon 60
+potw-045 Vileplume 60
+potw-103 Exeggutor 60
+potw-127 Pinsir 60
+potw-549 Lilligant 60
+potw-632 Durant 60
+potw-324 Torkoal 60
+potw-637 Volcarona 60
+potw-184 Azumarill 60
+potw-279 Pelipper 60
+potw-702 Dedenne 60
+potw-450 Hippowdon 60
+potw-454 Toxicroak 60
+potw-229 Houndoom 60
+potw-437 Bronzong 60
+potw-264 Linoone 60
+potw-441 Chatot 60
+potw-531 Audino 60
+potw-573 Cinccino 60
+potw-407 Roserade 60
+potw-547 Whimsicott 60
+potw-119 Seaking 60
+potw-178 Xatu 60
+potw-477 Dusknoir 60
+potw-369 Relicanth 60
+potw-530 Excadrill 60
+potw-569 Garbodor 60
+potw-571 Zoroark 60
+potw-376 Metagross 60
+potw-164 Noctowl 60
+potw-626 Bouffalant 60
+potw-1013 Sinistcha 30
+potw-964 Palafin 30
+potw-643 Reshiram 25
+potw-382 Kyogre 25
+potw-249 Lugia 25
+potw-901 Ursaluna 25
+potw-378 Regice 25
+potw-962 Bombirdier 25
+potw-485 Heatran 25
+potw-701 Hawlucha 25
+potw-160 Feraligatr 25
+potw-937 Ceruledge 25
+potw-383 Groudon 25
+potw-025 Pikachu 0
+potw-448 Lucario 0
+potw-483 Dialga 0
+potw-143 Snorlax 0
+potw-445 Garchomp 0
+potw-471 Glaceon 0
+potw-1000 Gholdengo 0
+potw-640 Virizion 0
+potw-199 Slowking 0
+potw-245 Suicune 0
+potw-076 Golem 0
+potw-101 Electrode 0
+potw-145 Zapdos 0
+potw-105 Marowak 0
+potw-683 Aromatisse 0
+potw-741 Oricorio 0
+potw-618 Stunfisk 0
+potw-053 Persian 0
+potw-428 Lopunny 0
+potw-876 Indeedee 0
+potw-916 Oinkologne 0
+potw-350 Milotic 0
+potw-685 Slurpuff 0
+potw-681 Aegislash 0
+potw-966 Revavroom 0
+potw-479 Rotom 0
+potw-486 Regigigas 0
+Koraidon has not been every boss
+Hydrapple has not been every boss
+Ogerpon has not been every boss
+Okidogi has not been every boss
+Munkidori has not been every boss
+Fezandipiti has not been every boss
+Pecharunt has not been every boss
+Terapagos has not been every boss
+Victini has not been every boss
+Zeraora has not been every boss
+Jirachi has not been every boss
+Miraidon has not been every boss
+Done in 13.08s.

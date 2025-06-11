@@ -25,7 +25,10 @@
       "es2020",
       "dom"
     ],
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "@shared/*": ["../../../../../shared/src/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

@@ -10,11 +10,11 @@
     "start:all": "firebase emulators:start --import=./firestore --export-on-exit",
     "serve:polymer": "npm run start",
     "serve:firebase": "polymer build && firebase serve",
-    "build": "yarn build:hosting && yarn build:functions",
+    "build": "npm run build:hosting && npm run build:functions",
     "build:gen": "bash gen.sh",
-    "build:hosting": "cd client && yarn build",
+    "build:hosting": "cd client && npm run build",
     "build:hosting:legacy": "polymer build",
-    "build:functions": "cd functions/ && yarn build",
+    "build:functions": "cd functions/ && npm run build",
     "copy:images": "cp -r images client/src/assets/",
     "lint": "polymer lint",
     "test": "exit 0",
@@ -29,7 +29,7 @@
     "daycare": "./node_modules/.bin/tsc --downlevelIteration --lib es2019 --target ES5 scripts/daycare-club.ts && node scripts/daycare-club.js",
     "script": "sh -c './node_modules/.bin/tsc --downlevelIteration --skipLibCheck --lib es2019 --target ES5 scripts/${0}.ts && node --max-old-space-size=8192 scripts/${0}.js ${*:1}'",
     "rescript": "sh -c 'node scripts/${0}.js ${*:1}'",
-    "raid-sync": "yarn script bosses nevervar > bosses1 && yarn rescript bosses > bosses3 && yarn rescript uncreated-variants > bosses2"
+    "raid-sync": "yarn script bosses nevervar > bosses1 && yarn script bosses > bosses3 && yarn script uncreated-variants > bosses2"
   },
   "dependencies": {
     "@fleker/salamander": "^1.0.2",
