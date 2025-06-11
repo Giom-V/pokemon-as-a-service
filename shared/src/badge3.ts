@@ -946,9 +946,9 @@ export class Badge {
     }
   }
 
-  private static matchPersonality(fields: Partial<Personality>, base: Personality) {
+  matchPersonality(fields: Partial<Personality>) {
     for (const [pk, pv] of Object.entries(fields)) {
-      if (base[pk] !== pv) {
+      if (this.personality[pk] !== pv) {
         return false
       }
     }
@@ -967,7 +967,7 @@ export class Badge {
       const ks = k.split('#')
       if (b64 === ks[0]) {
         const badge = new Badge(k)
-        if (Badge.matchPersonality(personality, badge.personality)) {
+        if (badge.matchPersonality(personality)) {
           return true
         }
       }

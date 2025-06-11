@@ -4,7 +4,6 @@ import { Badge, Pokemon, fromPersonality } from '../badge3';
 import { toBase64 } from '../baseconv';
 import { Requirements, requirePotw, simpleRequirePotw, simpleRequirePotwArr, complexRequirePotw, requireType } from '../legendary-quests';
 import { Globe } from '../locations-list';
-import { PokemonId } from '../pokemon/types';
 import { myPokemon } from '../badge-inflate';
 import * as P from '../gen/type-pokemon'
 import * as I from '../gen/type-pokemon-ids'
@@ -36,22 +35,11 @@ test('requirePokemon', t => {
   t.log([...myPokemon(pokemon)])
   t.log([...myPokemon(pokemon)].map(([x]) => new Badge(x).toLegacyString()))
   t.log([...myPokemon(pokemon)].map(([x]) => new Badge(x).toLabel()))
-  const pokemonKeys = [...myPokemon(pokemon)].filter(([, v]) => v > 0).map(([k]) => k) as PokemonId[]
-  const pokemonBadges = [...myPokemon(pokemon)]
-    .filter(([, v]) => v > 0)
-    .map(([k, v]) => [new Badge(k), v]) as [Badge, number][]
-  const teamsBadges = pokemonBadges
-    .map(([k, v]) => [new TeamsBadge(k.toLegacyString()), v]) as [TeamsBadge, number][]
-  const badgeKeys = teamsBadges.map(([k]) => k.toString())
 
   const r: Requirements = {
     battleStadiumRecord: [0, 0, 0, 0],
     berryGrown: 0,
     pokemon,
-    badgeKeys,
-    pokemonBadges,
-    pokemonKeys,
-    teamsBadges,
     hiddenItemsFound: [],
     id: '',
     items: {},
