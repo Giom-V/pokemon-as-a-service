@@ -32,6 +32,7 @@ import isDemo from '../../shared/src/platform/isDemo'
 import { myPokemon } from '../../shared/src/badge-inflate'
 import spacetime from 'spacetime'
 import {assignMarks} from '../../shared/src/ribbon-marks'
+import { RuntimeOptions } from 'firebase-functions';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -523,7 +524,12 @@ export function checkScripting(releasedTimes) {
 
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 
-export const release = functions.https.onCall(async (data: F.Release.Req, context): Promise<F.Release.Res> => {
+const releaseRuntime = {
+  timeoutSeconds: 540,
+  memory: '2GB'
+} as RuntimeOptions
+export const release = functions.runWith(releaseRuntime).https
+.onCall(async (data: F.Release.Req, context): Promise<F.Release.Res> => {
   const userId = context.auth!.uid
   console.log(`=== Release (${userId}) ===`)
   console.log(data)

@@ -9,6 +9,7 @@ import { Users } from './db-types';
 import { addPokemon, hasPokemon, removePokemon } from './users.utils';
 import { get } from '../../shared/src/pokemon';
 import * as A from './adventure-log'
+import { RuntimeOptions } from 'firebase-functions';
 
 const db = salamander(admin.firestore())
 
@@ -40,10 +41,15 @@ function isV1Format(badgeId: string) {
   return false
 }
 
+const bankRuntime = {
+  timeoutSeconds: 540,
+  memory: '2GB'
+} as RuntimeOptions
+
 /**
  * Basic LIST/GET operation for system cold storage.
  */
-export const bank_list = functions.https.onCall(async (data: BankListParams, context) => {
+export const bank_list = functions.runWith(bankRuntime).https.onCall(async (data: BankListParams, context) => {
   const userId = context.auth!.uid
   // Go to /users/<user-id>/archive/pokemon
   const playerCollection = await db.collection('users')
@@ -90,7 +96,7 @@ interface BankIOParams {
 /**
  * Write Pokemon into cold storage.
  */
-export const bank_deposit = functions.https.onCall(async (data: BankIOParams, context) => {
+export const bank_deposit = functions.runWith(bankRuntime).https.onCall(async (data: BankIOParams, context) => {
   const userId = context.auth!.uid
   const notices: string[] = []
   await db.runTransaction(async t => {
@@ -168,7 +174,7 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
 /**
  * Remove Pokemon into cold storage.
  */
- export const bank_withdraw = functions.https.onCall(async (data: BankIOParams, context) => {
+ export const bank_withdraw = functions.runWith(bankRuntime).https.onCall(async (data: BankIOParams, context) => {
   const userId = context.auth!.uid
   const notices: string[] = []
   await db.runTransaction(async t => {
