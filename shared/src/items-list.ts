@@ -5320,7 +5320,25 @@ export const BAZAAR = {
     },{
       name: 'treatkyurem',
       rate: 12
-    }]
+    },{
+      name: 'treatsolgaleo',
+      rate: 10
+    },{
+      name: 'treatlunala',
+      rate: 10
+    },/*{
+      name: 'treatnecrozma',
+      rate: 12
+    },{
+      name: 'treatkubfu',
+      rate: 15
+    },{
+      name: 'treatglastrier',
+      rate: 10
+    },{
+      name: 'treatspectrier',
+      rate: 10
+    }*/]
   }),
   ramanasl: assert<Bazaar>({
     name: 'Ramanas Park', icon: 'park',
