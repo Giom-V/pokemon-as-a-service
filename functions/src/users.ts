@@ -12,11 +12,10 @@ import { salamander } from '@fleker/salamander';
 import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
-import { getAllPokemon, myPokemon } from '../../shared/src/badge-inflate';
+import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { F } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge, fromPersonality } from '../../shared/src/badge3';
-import { PokemonId } from '../../shared/src/pokemon/types';
 import { obtainUsernameFromEmail, verifyUserEmail } from './vendor/google-tasks'
 import { RuntimeOptions } from 'firebase-functions';
 
@@ -246,20 +245,8 @@ export function toRequirements(uid: string, user: Users.Doc, location: Location)
     console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
     return lastPokeball
   })()
-  const pokemonKeys = [...myPokemon(user.pokemon)]
-    .filter(([, v]) => v > 0).map(([k]) => k) as PokemonId[]
-  const pokemonBadges = [...myPokemon(user.pokemon)]
-    .filter(([, v]) => v > 0)
-    .map(([k, v]) => [new Badge(k), v]) as [Badge, number][]
-  const teamsBadges = pokemonBadges
-    .map(([k, v]) => [new TeamsBadge(k.toLegacyString()), v]) as [TeamsBadge, number][]
-  const badgeKeys = teamsBadges.map(([k]) => k.toString())
   const questArgs: Requirements = {
     battleStadiumRecord: user.battleStadiumRecord,
-    teamsBadges,
-    badgeKeys,
-    pokemonBadges,
-    pokemonKeys,
     pokemon: user.pokemon!,
     hiddenItemsFound: user.hiddenItemsFound,
     id: uid,

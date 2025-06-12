@@ -181,10 +181,6 @@ const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 export interface Requirements {
   userJoinedDate: number // Timestamp
   location: Location
-  badgeKeys: BadgeId[]
-  teamsBadges: [TeamsBadge, number][]
-  pokemonBadges: [Badge, number][]
-  pokemonKeys: PokemonId[]
   pokemon: TPokemon
   items: {[item in ItemId]?: number}
   hiddenItemsFound: string[]
@@ -245,84 +241,35 @@ export function haveCaught(count: number) {
  * @returns true if this Pokemon appears, short-circuits
  */
 export function simpleRequirePotw(badge: BadgeId) {
-  const b64 = toBase64(new TeamsBadge(badge).id.toString(16).toUpperCase())
-  return (req: Requirements) => {
-    for (const k of req.pokemonKeys) {
-      const ks = k.split('#')
-      if (ks[0] === b64) return true
-    }
-    return false
-  }
+  const b64 = toBase64(new TeamsBadge(badge).id)
+  return (req: Requirements) => req.pokemon[b64] != undefined && Object.values(req.pokemon[b64]).some(n => n > 0)
 }
 
-export function simpleRequirePotwArr(badge: BadgeId[]) {
-  const b64 = badge.map(b => toBase64(new TeamsBadge(b).id.toString(16).toUpperCase()))
-  const validArray = Array(badge.length).fill(false)
-  return (req: Requirements) => {
-    for (const k of req.pokemonKeys) {
-      const ks = k.split('#')
-      const i = b64.indexOf(ks[0])
-      if (i > -1) {
-        validArray[i] = true
-      }
-      if (validArray.every(x => x)) return true
-    }
-    return false
-  }
+export function simpleRequirePotwArr(badges: BadgeId[]) {
+  return (req: Requirements) => badges.every(badge => simpleRequirePotw(badge)(req))
 }
 
 export function complexRequirePotw(badge: BadgeId, personality: Partial<Personality>) {
-  const pid = new TeamsBadge(badge).id
-  return (req: Requirements) => {
-    return Badge.quickMatch(pid, personality, [...myPokemon(req.pokemon)].map(([k]) => k) as PokemonId[])
-  }
+  const b64 = toBase64(new TeamsBadge(badge).id)
+  return (req: Requirements) =>
+    req.pokemon[b64] != undefined
+    && Object.keys(req.pokemon[b64]).some(k => new Badge(b64 + '#' + k).matchPersonality(personality))
 }
 
 type BidQuestFilter = (badge: BadgeId) => boolean | undefined;
-type LegacyQuestFilter = (badge: TeamsBadge) => boolean | undefined;
 type QuestFilter = (badge: Badge) => boolean | undefined;
 
 export function countForBid(filter: BidQuestFilter, total = 1) {
-  return (req: Requirements) => {
-    const tempArr = req.teamsBadges
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .filter(([key, _]) => filter(key.toString()))
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .map(([_, value]) => value)
-    let count = 0
-    for (const v of tempArr) {
-      count += v
-      if (count >= total) return true
-    }
-    return false
-  }
-}
-
-export function countForLegacy(filter: LegacyQuestFilter, total = 1) {
-  return (req: Requirements) => {
-    const tempArr = req.teamsBadges
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .filter(([key, _]) => filter(key))
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .map(([_, value]) => value)
-    let count = 0
-    for (const v of tempArr) {
-      count += v
-      if (count >= total) return true
-    }
-    return false
-  }
+  return countFor(p => filter(p.toLegacyString()), total)
 }
 
 export function countFor(filter: QuestFilter, total = 1) {
   return (req: Requirements) => {
-    const tempArr = req.pokemonBadges
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .filter(([key, _]) => filter(key))
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .map(([_, value]) => value)
     let count = 0
-    for (const v of tempArr) {
+    for (const [id, v] of myPokemon(req.pokemon)) {
+      if (!filter(new Badge(id))) {
+        continue
+      }
       count += v
       if (count >= total) return true
     }
@@ -341,19 +288,7 @@ export function requirePotwCount(badges: [BadgeId, Partial<Personality>][]) {
 }
 
 export function requireMove(move: MoveId, total = 1) {
-  return (req: Requirements) => {
-    const tempArr = req.teamsBadges
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .filter(([key, _]) => get(key.toString())?.move.map(m => MoveTypeMap[m]!.name).includes(move))
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .map(([_, value]) => value)
-    let count = 0
-    for (const v of tempArr) {
-      count += v
-      if (count >= total) return true
-    }
-    return false
-  }
+  return countForBid(p => get(p)?.move.map(m => MoveTypeMap[m]!.name).includes(move), total)
 }
 
 export function countType(type: Type) {
@@ -620,7 +555,7 @@ export const EnigmaStone: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 151,
     msg: 'First obtain experience in raids.'
   }, {
-    completed: countForLegacy(x => get(x.toString())!.rarity === 'LEGENDARY', 30),
+    completed: countForBid(x => get(x)!.rarity === 'LEGENDARY', 30),
     msg: 'Are you able to handle legendary Pokémon?'
   }]
 }
@@ -3132,29 +3067,13 @@ export const MagearnaPokeball: LegendaryQuest = {
     completed: countFor((x => x.personality.variant !== undefined), 807),
     msg: 'Some Pokémon are "variants" and have different backgrounds. Catch a bunch to research different kinds.'
   }, {
-    completed: (r) => {
-      // FIXME use countFor method
-      const valid = [...myPokemon(r.pokemon)] 
-        .filter(([key]) => new Badge(key).personality.shiny)
-        .map(([, count]) => count)
-      return valid.length > 81
-    },
+    completed: countFor(p => p.personality.shiny, 82),
     msg: 'Some Pokémon have alternate colors. Try finding more of them.'
   }, {
-    completed: (r) => {
-      const valid = [...myPokemon(r.pokemon)] 
-        .filter(([key]) => new Badge(key).personality.gender)
-        .map(([, count]) => count)
-      return valid.length > 81
-    },
+    completed: countFor(p => !!p.personality.gender, 82),
     msg: 'Some Pokémon have distinct genders. Try finding more of them.'
   }, {
-    completed: (r) => {
-      const valid = [...myPokemon(r.pokemon)] 
-        .filter(([key]) => new Badge(key).personality.form)
-        .map(([, count]) => count)
-      return valid.length > 81
-    },
+    completed: countFor(p => !!p.personality.form, 82),
     msg: 'Some Pokémon have distinct forms. Try finding more of them.'
   }, {
     completed: simpleRequirePotw(P.Magearna),
@@ -3211,12 +3130,7 @@ export const Zeraora: LegendaryQuest = {
     completed: (r) => r.voyagesCompleted >= 100,
     msg: "Go on more than 100 voyages."
   }, {
-    completed: (r) => {
-      for (const [b] of r.pokemonBadges) {
-        if (b.personality.nature === 'Jolly') return true
-      }
-      return false
-    },
+    completed: countFor(p => p.personality.nature === 'Jolly'),
     msg: 'You will need a Pokémon with a Jolly nature.',
   }, {
     completed: (r) => r.location.forecast === 'Thunderstorm',
@@ -3286,12 +3200,7 @@ export const Marshadow: LegendaryQuest = {
     ]),
     msg: "When you enter a battle, your heart race quickens and you are filled with Adrenaline."
   }, {
-    completed: (r) => {
-      for (const [b] of r.pokemonBadges) {
-        if (b.personality.nature === 'Adamant') return true
-      }
-      return false
-    },
+    completed: countFor(p => p.personality.nature === 'Adamant'),
     msg: 'You will need a Pokémon with an Adamant nature.',
   }, {
     completed: requireItem('townmap'),

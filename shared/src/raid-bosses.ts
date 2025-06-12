@@ -2,15 +2,17 @@ import * as P from './gen/type-pokemon'
 import { WeatherType, RegionType, TerrainType, Location, getTidesByLocation, getMoonPhase, timeOfDay } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './items-list'
-import { TeamsBadge, Potw } from './badge2'
+import { Potw } from './badge2'
+import { Badge } from './badge3'
 import * as Q from './quests'
 import { BadgeId, PokemonForm } from './pokemon/types'
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Events } from './events'
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Users } from './server-types'
-import {KUBFU} from './legendary-quests'
+import { KUBFU } from './legendary-quests'
 import { MoveId } from '../../shared/src/gen/type-move-meta'
+import { toBase64 } from "./baseconv"
 
 // Mark species as 4x likely to be shiny
 // See https://www.serebii.net/pokemon/jigglypuff/
@@ -1772,14 +1774,14 @@ for (const boss of allBosses) {
  */
 const captureUnown: L.LegendaryQuest = {
   hints: [{
-    completed: (r) => {
-      const {badgeKeys} = r
+    completed: ({ pokemon }) => {
       const unownSet = new Set<string>()
-      badgeKeys.forEach(id => {
-        const badge = new TeamsBadge(id)
-        const title = badge.toLabel()!
-        unownSet.add(title.substring(0, 1))
-      })
+      const unownId = toBase64(201);
+      for (const [k, v] of Object.entries(pokemon[unownId])) {
+        if (v > 0) {
+          unownSet.add(new Badge(unownId + '#' + k).personality.form!)
+        }
+      }
       return unownSet.size >= 26
     },
     msg: 'Pokémon come in all shapes and names. Can you find one starting with every letter?'

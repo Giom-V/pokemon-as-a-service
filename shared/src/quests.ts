@@ -1,4 +1,4 @@
-import { TeamsBadge, Potw } from "./badge2"
+import { Potw } from "./badge2"
 import * as P from './gen/type-pokemon'
 import * as I from './gen/type-pokemon-ids'
 import { LegendaryQuest } from "./legendary-quests"
@@ -12,6 +12,7 @@ import { Users } from "./server-types"
 import { MEGA_STONES, PLATES } from "./prizes"
 import { datastore, get } from "./pokemon"
 import { myPokemon } from "./badge-inflate"
+import { toBase64 } from "./baseconv"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -1843,15 +1844,14 @@ export const POKEDEX_ACHIEVEMENTS: Medal[] = [{
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',
-  condition: ({badgeKeys}) => {
+  condition: ({ pokemon }) => {
     const unownSet = new Set<string>()
-    badgeKeys.forEach(id => {
-      const badge = new TeamsBadge(id as BadgeId)
-      const isUnown = badge.id === 201 // Unown
-      if (isUnown) {
-        unownSet.add(badge.form!)
+    const unownId = toBase64(201);
+    for (const [k, v] of Object.entries(pokemon[unownId])) {
+      if (v > 0) {
+        unownSet.add(new Badge(unownId + '#' + k).personality.form!)
       }
-    })
+    }
     return unownSet.size
   },
   hints: [{
