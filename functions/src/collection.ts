@@ -43,7 +43,11 @@ interface Egg {
 }
 
 // Gotta remove the egg & add a new badge
-export const hatch = functions.https.onCall(async (data: F.Hatch.Req, context): Promise<F.Hatch.Res> => {
+const hatchRuntime = {
+  timeoutSeconds: 90,
+  memory: '512MB'
+} as RuntimeOptions
+export const hatch = functions.runWith(hatchRuntime).https.onCall(async (data: F.Hatch.Req, context): Promise<F.Hatch.Res> => {
   const userId = context.auth!.uid
   const {key} = data
   let status = 'You do not have this egg.'
@@ -123,7 +127,12 @@ const lureBallMapping: Record<LureId, PokeballId[]> = {
   glimmeringcharm: ['dreamball'],
 }
 
-exports.throw = functions.https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res | F.Throw.DebugRes> => {
+const throwRuntime = {
+  timeoutSeconds: 90,
+  memory: '512MB'
+} as RuntimeOptions
+
+exports.throw = functions.runWith(throwRuntime).https.onCall(async (data: F.Throw.Req, context): Promise<F.Throw.Res | F.Throw.DebugRes> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

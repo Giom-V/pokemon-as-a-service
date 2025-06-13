@@ -1393,7 +1393,11 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   return { result }
 })
 
-export const raid_claim = functions.https.onCall(async (data, context) => {
+const raidClaimRuntime = {
+  timeoutSeconds: 90,
+  memory: '512MB'
+} as RuntimeOptions
+export const raid_claim = functions.runWith(raidClaimRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId} = data
   const prizes = await db.runTransaction(async transaction => {
