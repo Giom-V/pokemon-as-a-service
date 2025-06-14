@@ -25,6 +25,7 @@ export type PwtTrainer =
   'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
   'TRFlying' | 'TRElectric' | 'TRGround' | 'TRGhost' |
   'TRNormal' |
+  // 'TRBug' | 'TRPoison' | 'TRPsychic' | 'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' | 'TRFairy' | 'TRDragon'
   // 'Archer' | 'Ariana' | 'Petrel' | 'Proton' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
@@ -2064,6 +2065,485 @@ export const PwtBattles: TPwtBattle = {
       ]
     }
   },
+/*
+  TRBug: {
+    allPokemon: [{
+      species: Pokemon(P.Yanma, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Forretress, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Ariados, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Heracross, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Shuckle, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Ledian, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Parasect, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Beedrill, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Butterfree, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Venomoth, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Scyther, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Scizor, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Armaldo, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Skorupi, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Crustle, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Escavalier, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Galvantula, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Accelgor, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Yanma,
+      ]
+    }
+  },
+  TRPoison: {
+    allPokemon: [{
+      species: Pokemon(P.Qwilfish, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Ariados, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Swalot, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Roserade, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Muk, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Beedrill, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Venomoth, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Victreebel, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Arbok, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Venusaur, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Nidoqueen, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Nidoking, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Vileplume, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Tentacruel, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Muk, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gengar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Weezing, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Weezing, {variant: 1,form:'galarian'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Crobat, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Sneasel, {variant: 1,form:'hisuian'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Skuntank, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Drapion, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Scolipede, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Garbodor, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Amoonguss, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },]
+    // Qwilfish
+  },
+  TRPsychic: {
+    allPokemon: [{
+      species: Pokemon(P.Medicham, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Metagross, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Claydol, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gardevoir, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gallade, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Xatu, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Starmie, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Exeggutor, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Mr_Mime, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Alakazam, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Slowbro, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Slowking, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Hypno, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Girafarig, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Grumpig, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gothitelle, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Reuniclus, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Malamar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },],
+    // Meditite
+  },
+  TRRock: {
+    allPokemon:[{
+      species: Pokemon(P.Sudowoodo, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Tyranitar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Shuckle, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Lunatone, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Probopass, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Solrock, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Rhyperior, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Golem, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Golem, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Onix, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Omastar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Aerodactyl, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Aggron, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Cradily, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Armaldo, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Rampardos, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Bastiodon, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gigalith, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Crustle, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Carracosta, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Archeops, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Tyrantrum, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Aurorus, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },]
+    // Sudowoodo
+  },
+  TRIce: {
+    allPokemon: [{
+      species: Pokemon(P.Piloswine, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Mamoswine, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Delibird, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Weavile, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Walrein, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Dewgong, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Cloyster, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Lapras, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Ninetales, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Glalie, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Froslass, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Abomasnow, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Aurorus, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },],
+    // Piloswine
+  },
+  TRDark: {
+    allPokemon: [{
+      species: Pokemon(P.Sneasel, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Weavile, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Tyranitar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Honchkrow, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Absol, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Houndoom, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Mightyena, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Shiftry, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Sharpedo, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Sableye, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Raticate, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Muk, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Obstagoon, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Crawdaunt, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Skuntank, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Drapion, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Liepard, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Malamar, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Mawile, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },]
+    // Sneasel
+  },
+  TRSteel: {
+    allPokemon: [{
+      species: Pokemon(P.Forretress, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Skarmory, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Metagross, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Mawile, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Aurorus, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Probopass, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Magnezone, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Steelix, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Scizor, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Aggron, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Bastiodon, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Excadrill, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Escavalier, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Ferrothorn, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P., {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },]
+    // Forretress
+  },
+  TRFairy: {
+    allPokemon: [{
+      species: Pokemon(P.Granbull, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Togetic, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Togekiss, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Gardevoir, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Mr_Mime, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Ninetales, {variant: 1,form:'alolan'}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Aurorus, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },]
+    // Granbull
+  },
+  TRDragon: {
+    allPokemon: [{
+      species: Pokemon(P.Altaria, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Dragonite, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Salamence, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Flygon, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Kingdra, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Garchomp, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Tyrantrum, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },]
+    // Altaria
+  }*/
+
   /*
   Archer: {
     allPokemon: [{
