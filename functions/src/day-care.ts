@@ -18,6 +18,7 @@ import { Ditto } from '../../shared/src/gen/type-pokemon-ids';
 import { F } from '../../shared/src/server-types';
 import * as I from '../../shared/src/gen/type-pokemon-ids';
 import { getLocation } from './location';
+import { RuntimeOptions } from 'firebase-functions';
 
 const db = admin.firestore()
 
@@ -103,7 +104,11 @@ export async function getDayCareHistory(userId) {
   return { }
 }
 
-export const daycare = functions.https.onCall(async (data: F.Daycare.Req, context): Promise<F.Daycare.Res> => {
+const daycareRuntime = {
+  timeoutSeconds: 90,
+  memory: '512MB'
+} as RuntimeOptions
+export const daycare = functions.runWith(daycareRuntime).https.onCall(async (data: F.Daycare.Req, context): Promise<F.Daycare.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

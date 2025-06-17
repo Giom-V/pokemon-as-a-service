@@ -517,7 +517,11 @@ export const user_adventurelog_clear = functions.https.onCall(async (data, conte
   return {}
 })
 
-export const user_location = functions.https.onCall(async (data: F.UserLocation.Req, context): Promise<F.UserLocation.Res> => {
+const userLocationOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const user_location = functions.runWith(userLocationOptions).https.onCall(async (data: F.UserLocation.Req, context): Promise<F.UserLocation.Res> => {
   const userId = context.auth!.uid
   const {location} = data
   if (!Globe[location] || !Globe[location].label) {

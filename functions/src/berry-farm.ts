@@ -12,6 +12,7 @@ import { F, BerryPlot } from '../../shared/src/server-types'
 import { accomodateResearch } from './research-quests'
 import { assignMarks } from '../../shared/src/ribbon-marks'
 import { getForecast } from './location'
+import { RuntimeOptions } from 'firebase-functions'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -190,7 +191,11 @@ export const berry_plant = functions.https.onCall(async (data: F.BerryPlant.Req,
   return args
 })
 
-export const berry_harvest = functions.https.onCall(async (data: F.BerryHarvest.Req, context) => {
+const berryFarmOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const berry_harvest = functions.runWith(berryFarmOptions).https.onCall(async (data: F.BerryHarvest.Req, context) => {
   const userId = context.auth!.uid
   const dataIndex = (() => {
     if (Array.isArray(data.index)) return data.index

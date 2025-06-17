@@ -253,7 +253,11 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   locationCache.lastDay = lastDayTimestamp() // Complete
 })
 
-export const location_list = functions.https.onCall(async (_, context) => {
+const locationListOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as functions.RuntimeOptions
+export const location_list = functions.runWith(locationListOptions).https.onCall(async (_, context) => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

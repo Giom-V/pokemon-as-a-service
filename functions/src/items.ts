@@ -515,7 +515,11 @@ async function useItemDirect(data: F.UseItem.Directly, userId: string): Promise<
   }
 }
 
-export const use_item = functions.https.onCall(async (data: F.UseItem.Req, context): Promise<F.UseItem.Res> => {
+const useItemOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as functions.RuntimeOptions
+export const use_item = functions.runWith(useItemOptions).https.onCall(async (data: F.UseItem.Req, context): Promise<F.UseItem.Res> => {
   if (!('uid' in context.auth!)) {
     throw new functions.https.HttpsError('not-found', '')
   }

@@ -111,7 +111,7 @@ const handleInBattleEvolution = async (t: admin.firestore.Transaction, user: Use
 
 const battleStadiumOptions = {
   timeoutSeconds: 60,
-  memory: '256MB'
+  memory: '512MB'
 } as RuntimeOptions
 export const battle_stadium = functions.runWith(battleStadiumOptions)
     .https.onCall(async (data: F.BattleStadium.Req, context): Promise<F.BattleStadium.Res> => {

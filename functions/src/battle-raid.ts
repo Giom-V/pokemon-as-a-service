@@ -587,7 +587,11 @@ async function handleStringSelectRecommendation(data: F.RaidSelect.StringSelect,
   })
 }
 
-export const raid_select = functions.https.onCall(async (data: F.RaidSelect.Req, context): Promise<F.RaidSelect.Res> => {
+const raidSelectRuntime = {
+  timeoutSeconds: 90,
+  memory: '512MB'
+} as RuntimeOptions
+export const raid_select = functions.runWith(raidSelectRuntime).https.onCall(async (data: F.RaidSelect.Req, context): Promise<F.RaidSelect.Res> => {
   const userId = context.auth!.uid
   if ('recommendedSpecies' in data) {
     // This is a RecommendSelect
@@ -1058,6 +1062,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
 
 const raidStartRuntime = {
   timeoutSeconds: 240,
+  memory: '512MB',
 } as RuntimeOptions
 export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
