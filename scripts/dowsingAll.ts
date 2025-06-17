@@ -22,10 +22,12 @@ const inactive = [
 'OVCOQwDIHFYsHu2u6AXS', // potw-location-cave          potw-075
 'OdPFFvUVtIRcO6ubc5yD', // potw-npc-steven          firestone
 'P2RifYISoPmO227I5jFM', // potw-npc-haircutbros          undefined
+'PniJB6zZowIdBL3Ukuvq', // potw-encounter-grass          potw-355
 'VI1yCheOuy5fWh0WSkLn', // potw-encounter-rocksmash          potw-213
 'VZS9hz9dsiwAWrliyX5g', // potw-item-blueapricorn          lureball
 'XZGCOK7LubHc22xQoKve', // potw-npc-radio          undefined
 'gP8wtDnIgYTcE6BQlAHj', // potw-encounter-grass          potw-355
+'jmRpyaSio1mD6kAPfvTY', // potw-encounter-grass          potw-355
 'v17GxC4QPN7lIeHN6jJe', // potw-encounter-headbutt          potw-204
 'ye08afwE6gLfldK3qevt', // potw-encounter-surfing          potw-339
 'zBfAIGCDEqIfmiGDBy7j', // potw-encounter-egg          undefined
@@ -455,7 +457,7 @@ const FOSSIL_SAIL = () => ({
 const seed = weeklyId
 
 const active = [
-  DOWSE_GRASS(P.Tropius),
+  DOWSE_GRASS(P.Chimecho),
   DOWSE_FISHING(seed),
   DOWSE_ROCKSMASH(seed),
   DOWSE_SURFING(seed),
