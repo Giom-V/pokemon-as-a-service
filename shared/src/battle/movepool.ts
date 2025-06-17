@@ -13662,7 +13662,7 @@ export const Movepool: Movepool = {
     type: 'Shadow',
     flavor: 'The user attacks with such harshness they take damage too.',
     aoe: 'Single Opponent', contact: true,
-    onAfterMove: (inp) => RECOIL(inp, 16),
+    onAfterMove: (inp) => logDamage(inp.caster, inp.caster.totalHp / 16),
   },
   'Shadow Shed': {
     name: 'Shadow Shed',
