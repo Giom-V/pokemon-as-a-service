@@ -35,8 +35,8 @@ export type PwtTrainer =
   'YoungsterJoey' |
   // ...
   'Roxanne' | 'Brawly' | 'Wattson' | 'Flannery' |
-  'Norman' /* | 'Winona' |
-  'Tate and Lisa' | 'Wallace' | 'Juan' |
+  'Norman' | 'Winona' |
+  'Tate and Lisa'/* | 'Wallace' | 'Juan' |
   'Wally' | 'Ruby' | 'Sapphire' | 'Emerald' |
   'Frontier Brains' |
   'Magma' | 'Aqua' |
@@ -330,6 +330,16 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Your battling skills were inadequate!",
     defeat: "You performed above average."
   },
+  Winona: {
+    intro: "You'll come crashing down.",
+    victory: "Your mind is lost in the clouds.",
+    defeat: "I need to land and take a break."
+  },
+  'Tate and Lisa': {
+    intro: "We will defeat you.",
+    victory: "Teamwork makes the dream work!",
+    defeat: "You managed to outnumber us..."
+  },
 }
 
 type TPwtSelection = {
@@ -522,6 +532,14 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RSE,
   },
   Norman: {
+    trainerClass: ['GYM_LEADER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Winona: {
+    trainerClass: ['GYM_LEADER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  'Tate and Lisa': {
     trainerClass: ['GYM_LEADER', 'HOENN'],
     requirement: CATCH_CHARM_RSE,
   },
@@ -3538,7 +3556,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_NORMAN', 'PKGR_NORMAN_GOLD'),
     }
   },
-  /*
   Winona: {
     allPokemon: [{
       species: Pokemon(P.Swellow, {variant:2}),
@@ -3640,6 +3657,7 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_TATE', 'PKGR_TATE_GOLD'),
     }
   },
+  /*
   'Juan': {
     allPokemon: [{
       species: Pokemon(P.Lapras, {variant:4}),
@@ -4826,6 +4844,24 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Norman', `a father from Petalburg City in Hoenn.
       You are a father of the character Ruby.`)
   },
+  PKGR_WINONA: {
+    key: 'winona', name: 'Winona', subtitle: 'Gym Leader',
+    body: 'The sky-high lady of Fortree.',
+    color: 'silver', image: '/images/sprites/trading/winona.png', pic: '/images/sprites/quests/face-winona.png',
+    description: 'Ask her about Pokémon.',
+    suggestedPrompts: ['Ask me about Altaria'],
+    systemPrompt: buildSystemPrompt('Winona', `a woman from Fortree City in Hoenn.
+      You like flying.`)
+  },
+  PKGR_TATE: {
+    key: 'tate', name: 'Tate', subtitle: 'Gym Leader',
+    body: 'The young telepathic twins.',
+    color: 'silver', image: '/images/sprites/trading/tatelisa.png', pic: '/images/sprites/quests/face-tate.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Solrock'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
   /*
   */
 }
@@ -4910,4 +4946,9 @@ TradingCardRegistry['PKGR_FLANNERY_GOLD'] = buildGoldCard('PKGR_FLANNERY',
   "She cools off in Lavaridge's hot springs.")
 TradingCardRegistry['PKGR_NORMAN_GOLD'] = buildGoldCard('PKGR_NORMAN',
   "His son, Ruby, is also a famed trainer.")
+TradingCardRegistry['PKGR_WINONA_GOLD'] = buildGoldCard('PKGR_WINONA',
+  "She has the opposite of a fear of heights.")
+TradingCardRegistry['PKGR_TATE_GOLD'] = buildGoldCard('PKGR_TATE',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
 
