@@ -3888,6 +3888,7 @@ export const hoennBuilder = {
       ['Lava Plume', 'Rock Slide', 'Safeguard'],
     ],
     mega: {
+      type2: 'Fire',
       attack: 180, defense: 160, spAttack: 150, spDefense: 90, speed: 90, weight: 999.7,
       move: ['Precipice Blades', 'Eruption'],
       // Use AS

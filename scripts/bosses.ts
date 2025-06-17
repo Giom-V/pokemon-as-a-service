@@ -6254,6 +6254,23 @@ export const bosses = [
     Potw(P.Oranguru,{var:4}),
     Potw(P.Braviary,{var:1}),
     Potw(P.Quaquaval,{var:2}),
+    Potw(P.Hitmonlee,{var:4}),
+    Potw(P.Hitmonchan,{var:4}),
+    Potw(P.Oinkologne,{var:3}),
+    Potw(P.Skeledirge,{var:3}),
+    Potw(P.Altaria,{var:5}),
+    Potw(P.Perrserker,{var:2}),
+    Potw(P.Tinkaton,{var:1}),
+    Potw(P.Orthworm,{var:1}),
+    Potw(P.Maushold,{var:1}),
+    Potw(P.Golem,{var:4}),
+    Potw(P.Grafaiai,{var:1}),
+    Potw(P.Hydreigon,{var:4}),
+    Potw(P.Armarouge,{var:1}),
+    Potw(P.Ceruledge,{var:1}),
+    Potw(P.Victreebel,{var:5}),
+    Potw(P.Hitmontop,{var:4}),
+    Potw(P.Jynx,{var:2}),
   ]
 ]
 

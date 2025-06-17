@@ -2412,6 +2412,7 @@ export const sinnohBuilder = {
       ['Signal Beam', 'Steel Wing'],
       ['Air Cutter', 'Roost'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-470': ensurePkmnBuilder({
     species: 'Leafeon',
