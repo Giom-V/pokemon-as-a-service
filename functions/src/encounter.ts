@@ -575,8 +575,8 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   }
 }
 
-const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
-  const p = {user: user as Users.Doc, location, format}
+const ENCOUNTERS_UNCOMMON = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p = {user, location, format}
   const date = spacetime(now, location.timezone)
   const nowSeason = season(location, now)
 
@@ -811,7 +811,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Axew, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Deino, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
   list.push(...addIf(P.Durant, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', other: p.user.berryGrown! >= 32}, p))
-  list.push(...addIf(P.Heatmor, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest', other: TeamsBadge.match(P.Durant, getAllPokemon(p.user), MATCH_REQS).match}, p))
+  list.push(...addIf(P.Heatmor, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest', other: hasPokemonFuzzy(user, Pokemon(I.Durant))}, p))
   list.push(...addIf(P.Pawniard, {gate: CATCH_CHARM_DPPT, other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Frillish, {gate: CATCH_CHARM_DPPT, region: 'Pacific Islands', weather: 'Fog'}, p))
   list.push(...addIf(P.Vullaby, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', item: ['lightstone']}, p))
@@ -979,10 +979,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
 }
 
 const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
-  const p = {user: user as Users.Doc, location, format}
+  const p = {user, location, format}
   const nowSeason = season(location, now)
-  const allBadges = getAllPokemon(user)
-  const simpleBadges = allBadges.map(badge => new TeamsBadge(badge).toSimple())
 
   const list: BadgeId[] = []
   list.push(...addIf(P.Ivysaur, {count: 1}, p))
@@ -1083,8 +1081,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Camerupt, {gate: CATCH_CHARM_GSC, region: 'Africa / Middle East', tide: 'Low Tide'}, p))
   list.push(...addIf(P.Grumpig, {gate: CATCH_CHARM_GSC, count: 1, weather: 'Fog'}, p))
   list.push(...addIf(P.Vibrava, {gate: CATCH_CHARM_GSC, weather: 'Sandstorm'}, p))
-  list.push(...addIf(P.Seviper, {gate: CATCH_CHARM_GSC, count: 1, other: simpleBadges.includes(P.Zangoose)}, p))
-  list.push(...addIf(P.Zangoose, {gate: CATCH_CHARM_GSC, count: 1, other: simpleBadges.includes(P.Seviper)}, p))
+  list.push(...addIf(P.Seviper, {gate: CATCH_CHARM_GSC, count: 1, other: hasPokemonFuzzy(user, Pokemon(I.Zangoose))}, p))
+  list.push(...addIf(P.Zangoose, {gate: CATCH_CHARM_GSC, count: 1, other: hasPokemonFuzzy(user, Pokemon(I.Seviper))}, p))
   list.push(...addIf(P.Cacturne, {gate: CATCH_CHARM_GSC, terrain: 'Desert'}, p))
   list.push(...addIf(P.Altaria, {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
   list.push(...addIf(P.Crawdaunt, {event: 'LOBSTER', count: 5}, p))
@@ -1257,7 +1255,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
 }
 
 function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterParamFormat = 'List'): Encounter {
-  const p = {user: user as Users.Doc, location, format}
+  const p = {user, location, format}
 
   const list: BadgeId[] = []
   list.push(...addIf(P.Articuno, {count: 1}, p))
@@ -1289,11 +1287,11 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   list.push(...addIf(P.Phione, {gate: CATCH_CHARM_DPPT, tide: 'High Tide', terrain: 'Tropical'}, p))
 
   // Unova
-  const hasLandorus = TeamsBadge.match(P.Landorus, getAllPokemon(p.user), MATCH_REQS).match
+  const hasLandorus = hasPokemonFuzzy(user, Pokemon(I.Landorus))
   list.push(...addIf(P.Haxorus, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
-  list.push(...addIf(Potw(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item:['lightstone'], others: [hasLandorus]}, p))
-  list.push(...addIf(Potw(P.Thundurus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item: ['darkstone'], others: [hasLandorus]}, p))
+  list.push(...addIf(Potw(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item:['lightstone'], other: hasLandorus}, p))
+  list.push(...addIf(Potw(P.Thundurus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', item: ['darkstone'], other: hasLandorus}, p))
   list.push(...addIf(P.Volcarona, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', time: 'Day'}, p))
 
   // Kalos

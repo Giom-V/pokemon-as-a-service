@@ -8,7 +8,6 @@ import { Doc, Voyages, State, Leg, getScore, getBucket, Voyage, LegendaryBossCon
 import { toRequirements } from './users'
 import { getLocation } from './location'
 import { SHINY_CHARM } from '../../shared/src/quests'
-import {  inflate } from '../../shared/src/badge-inflate'
 import { shinyRate } from './platform/game-config'
 import { addPokemon, awardItem, hasPokemon, removePokemon } from './users.utils'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types'
@@ -64,7 +63,7 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
     }
 
     // 2. Construct voyage object.
-    const filterBadges = inflate(user.pokemon)!
+    const [[species, _]] = myPokemon(user.pokemon)
     let leg0 = Leg.ITEM
     let leg1 = Leg.ITEM
     let leg2 = Leg.ITEM
@@ -83,7 +82,7 @@ export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.
       players: {
         [uid]: {
           ldap: user.ldap,
-          species: filterBadges[0],
+          species,
           ready: false,
         }
       },

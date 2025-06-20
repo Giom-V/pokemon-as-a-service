@@ -12,7 +12,6 @@ import { salamander } from '@fleker/salamander';
 import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { registerShinyRegion, Requirements } from '../../shared/src/legendary-quests';
-import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { F } from '../../shared/src/server-types';
 import { assert } from '@fleker/gents';
 import { Badge, fromPersonality } from '../../shared/src/badge3';
@@ -294,7 +293,7 @@ export const user_pokedex = functions.https.onCall(async (_, context) => {
   if (!userDoc.exists || !userDoc.data()) {
     throw new functions.https.HttpsError('invalid-argument', 'This user does not exist')
   }
-  const pokeArr = getAllPokemon(userDoc.data())
+  const pokeArr = Object.keys(userDoc.data().pokemon)
 
   if (pokeArr.length) {
     pokeArr.forEach(badge => {

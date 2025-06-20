@@ -30,7 +30,6 @@ import { timeOfDay } from './location.utils';
 import * as A from './adventure-log'
 import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
-import { getAllPokemon } from '../../shared/src/badge-inflate'
 import { toRequirements } from './users'
 import { accomodateResearch } from './research-quests'
 import { sendNotification } from './notifications'
