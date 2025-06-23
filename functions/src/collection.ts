@@ -93,9 +93,12 @@ export const hatch = functions.runWith(hatchRuntime).https.onCall(async (data: F
       const badge = Badge.create(egg.species)
       // Already some factors like shiny and form are determined from breeding
       badge.personality.location = 'Hatched'
-      addPokemon(user, badge)
       const {researchCurrent} = await accomodateResearch(user, badge.toLegacyString(), 'pokeball')
-      await transaction.update(ref, { eggs, pokemon: user.pokemon, researchCurrent })
+      await transaction.update(ref, {
+        eggs,
+        ['pokemon.' + badge.fragments.join('.')]: FieldValue.increment(1),
+        researchCurrent,
+      })
       await A.updatePokedex(transaction._raw, {
         userId,
         speciesId: badge.toLegacyString(),

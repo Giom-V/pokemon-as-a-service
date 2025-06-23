@@ -1018,12 +1018,11 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
           'You cannot catch any more Pokemon in demo mode')
       }
     }
-    addPokemon(user, claimedBoss)
     const {researchCurrent} = await accomodateResearch(user, claimedBoss.toLegacyString(), 'premierball')
     const mandateClaim = raidBattleSettings[raid.rating].mandateClaim || claimedBoss.personality.shiny
     if (!mandateClaim) {
       await transaction.update(userRef, {
-        pokemon: user.pokemon,
+        ['pokemon.' + claimedBoss.fragments.join('.')]: FieldValue.increment(1),
         items,
         raidRecord,
         researchCurrent,
@@ -1455,7 +1454,6 @@ export const raid_claim = functions.runWith(raidClaimRuntime).https.onCall(async
           'You cannot catch any more Pokemon in demo mode')
       }
     }
-    addPokemon(user, claimedBoss)
     const {researchCurrent} = await accomodateResearch(user, claimedBoss.toLegacyString(), 'premierball')
     let {raidActive} = user
     if (!raidActive) {
@@ -1464,7 +1462,7 @@ export const raid_claim = functions.runWith(raidClaimRuntime).https.onCall(async
       delete raidActive[raidId]
     }
     await transaction.update<Users.Doc>(userRef, {
-      pokemon: user.pokemon,
+      ['pokemon.' + claimedBoss.fragments.join('.')]: FieldValue.increment(1),
       items,
       raidRecord,
       raidActive,
