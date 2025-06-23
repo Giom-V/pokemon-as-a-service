@@ -5326,10 +5326,10 @@ export const BAZAAR = {
     },{
       name: 'treatlunala',
       rate: 10
-    },/*{
+    },{
       name: 'treatnecrozma',
       rate: 12
-    },{
+    },/*{
       name: 'treatkubfu',
       rate: 15
     },{

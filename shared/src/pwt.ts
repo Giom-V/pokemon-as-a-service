@@ -24,8 +24,8 @@ export type PwtTrainer =
   //   > Rocket
   'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
   'TRFlying' | 'TRElectric' | 'TRGround' | 'TRGhost' |
-  'TRNormal' |
-  // 'TRBug' | 'TRPoison' | 'TRPsychic' | 'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' | 'TRFairy' | 'TRDragon'
+  'TRNormal' | 'TRBug' |
+  // 'TRPoison' | 'TRPsychic' | 'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' | 'TRFairy' | 'TRDragon'
   // 'Archer' | 'Ariana' | 'Petrel' | 'Proton' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
@@ -229,6 +229,11 @@ export const PwtDialogs: TPwtDialog = {
     intro: "Normal doesn't mean weak.",
     victory: "Normie victory!",
     defeat: "I guess I need to find a new hobby..."
+  },
+  TRBug: {
+    intro: "I'm going to make you squirm.",
+    victory: "Creeped out yet?",
+    defeat: "You're really pestering me"
   },
   Falkner: {
     intro: 'Are you ready for a sky-high fight?',
@@ -452,6 +457,10 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   TRNormal: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRBug: {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -1380,6 +1389,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['miracleseed', 'mysticwater', 'charcoal'],
     }
   },
+  //#region Team Rocket
   TRGrass: {
     allPokemon: [{
       // Colosseum/XD
@@ -1461,6 +1471,27 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Bayleef,
+        //Pk.Skiploom
+        //Pk.Tropius
+        //Pk.Roselia
+        //Pk.Paras
+        //Pk.Weepinbell
+        //Pk.Exeggutor
+        //Pk.Bulbasaur,
+        //Pk.Oddish
+        //Pk.Bellsprout
+        //Pk.Exeggcute
+        //Pk.Chikorita
+        //Pk.Treecko
+        //Pk.Seedot
+        //Pk.Cacnea
+        //Pk.Lileep
+        //Pk.Turtwig
+        //Pk.Snover
+        //Pk.Tangela
+        //Pk.Snivy
+        //Pk.Foongus
+        //Pk.Ferroseed
       ]
     }
   },
@@ -1515,6 +1546,21 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Quilava,
+        //Pk.Slugma
+        //Pk.Houndoom
+        //Pk.Houndour
+        //Pk.Numel
+        //Pk.Vulpix
+        //Pk.Growltihe
+        //Pk.Magmar
+        //Pk.Magcargo
+        //Pk.Charmander
+        //Pk.Cyndaquil
+        //Pk.Torchic
+        //Pk.Chimchar
+        //Pk.Tepig
+        //Pk.Darumaka
+        //Pk.Litwick
       ]
     }
   },
@@ -1614,6 +1660,35 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Croconaw,
+        //Pk.Quagsire
+        //Pk.Qwilfish
+        //Pk.Remoraid
+        //Pk.spheal
+        //Pk.Carvanha
+        //Pk.Seel
+        //Pk.Shellder
+        //Pk.Golduck
+        //Pk.Poliwrath
+        //Pk.Starmie
+        //Pk.Lapras
+        //Pk.Squirtle,
+        //Pk.Poliwag
+        // Pk.Psyduck
+        //Pk.Tentacool
+        //Pk.Slowpoke
+        //Pk.Horsea
+        //Pk.Magikarp,
+        //Pk.Omanyte
+        //Pk.totodile
+        //Pk.Wooper
+        //Pk.Mudkip
+        //Pk.Wailmer
+        //Pk.Barboach
+        //Pk.Corphis
+        //Pk.Piplup
+        //Pk.Oshawott
+        //Pk.Tirtouga
+        //Pk.Ducklett
       ]
     }
   },
@@ -1679,6 +1754,18 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Makuhita,
+        //Pk.Meditite
+        //Pk.Hitmontop
+        //Pk.Heracross
+        //Pk.Primeape
+        //Pk.Hitmonchan
+        //Pk.Hitmonlee
+        //Pk.Poliwrath
+        //Pk.Machop
+        //Pk.Croagunk
+        //Pk.Timburr
+        //Pk.Sawk
+        //Pk.Throh
       ]
     }
   },
@@ -1767,12 +1854,44 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Noctowl, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Charizard, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Noctowl,
+        //Pk.Yanma
+        //Pk.Mantine
+        //Pk.Swablu
+        //Pk.Gligar
+        //Pk.Murkrow
+        //Pk.Vibrava
+        //Pk.Skarmory
+        //Pk.Delibird
+        //Pk.Tropius
+        //Pk.Togetic
+        //Pk.Ledyba
+        //Pk.Natu
+        //Pk.Spearow
+        //Pk.Pidgeotto
+        //Pk.Butterfree
+        //Pk.Dodrio
+        //Pk.Altaria
+        //Pk.Scyther
+        //Pk.Swellow
+        //Pk.Pidgey
+        //Pk.Zubat
+        //Pk.Aerodactyl
+        //Pk.Hoppip
+        //Pk.Taillow
+        //Pk.Starly
+        //Pk.Drifloon
+        //Pk.Pidove
+        //Pk.Archen
+        //Pk.Ducklett
       ]
     }
   },
@@ -1810,6 +1929,16 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Flaaffy,
+        //Pk.Mareep
+        //Pk.Magneton
+        //Pk.Electabuzz
+        //Pk.Manectric
+        //Pk.A-Geodude
+        //Pk.Magnemite
+        //Pk.Voltorb
+        //Pk.Electrike
+        //Pk.Blitzle
+        //Pk.Joltik        
       ]
     }
   },
@@ -1913,6 +2042,26 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Quagsire,
+        //Pk.Marowak
+        //Pk.Dugtrio
+        //Pk.Swinub
+        //Pk.Numel
+        //Pk.Baltoy
+        //Pk.Vibrava
+        //Pk.Piloswine
+        //Pk.Drilbur
+        //Pk.Hippopotas
+        //Pk.Gible
+        //Pk.Trapinch
+        //Pk.Phanpy
+        //Pk.Gligar
+        //Pk.Wooper
+        //Pk.Rhyhorn
+        //Pk.Cubone
+        //Pk.Onix
+        //Pk.Geodude
+        //Pk.Diglett
+        //Pk.Sandshrew
       ]
     }
   },
@@ -1950,12 +2099,22 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Annihilape, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Froslass, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Misdreavus,
+        //Pk.Gastly
+        //Pk.Marowak-A
+        //Pk.Sableye
+        //Pk.Shuppet
+        //Pk.Duskull
+        //Pk.Drifloon
+        //Pk.Litwick
       ]
     }
   },
@@ -2080,10 +2239,23 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Furret,
+        //Pk.Pidgey
+        //Pk.Rattata
+        //Pk.Spearow
+        //Pk.Meowth
+        //Pk.Porygon
+        //Pk.Snorlax
+        //Pk.Aipom
+        //Pk.Teddiursa
+        //Pk.Stantler
+        //Pk.zigzagoon-g
+        //Pk.Taillow
+        //Pk.Slakoth
+        //Pk.Whismur
+        //Pk.Bidoof
       ]
     }
   },
-/*
   TRBug: {
     allPokemon: [{
       species: Pokemon(P.Yanma, {variant: 1}, [], [], ['💔']),
@@ -2145,9 +2317,12 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Yanma,
+        //Pk.Forretress
+        //Pk.Pineco
+        //Pk.Beedrill
       ]
     }
-  },
+  },/*
   TRPoison: {
     allPokemon: [{
       species: Pokemon(P.Qwilfish, {variant: 1}, [], [], ['💔']),
@@ -4937,17 +5112,23 @@ TradingCardRegistry['PKGR_EUSINE_GOLD'] = buildGoldCard('PKGR_EUSINE',
 TradingCardRegistry['PKGR_JOEY_GOLD'] = buildGoldCard('PKGR_JOEY',
   "His Rattata are in the top percentage of Rattata.")
 TradingCardRegistry['PKGR_ROXANNE_GOLD'] = buildGoldCard('PKGR_ROXANNE',
-  "She teaches schoolchildren across Hoenn.")
+  "She teaches schoolchildren across Hoenn.",
+  '/images/sprites/trading/roxanne-gold.png')
 TradingCardRegistry['PKGR_BRAWLY_GOLD'] = buildGoldCard('PKGR_BRAWLY',
-  "He has trained under the mentorship of Bruno.")
+  "He has trained under the mentorship of Bruno.",
+  '/images/sprites/trading/brawly-gold.png')
 TradingCardRegistry['PKGR_WATTSON_GOLD'] = buildGoldCard('PKGR_WATTSON',
-  "His electronics projects have occasionally led to problems.")
+  "His electronics projects have occasionally led to problems.",
+  '/images/sprites/trading/wattson-gold.png')
 TradingCardRegistry['PKGR_FLANNERY_GOLD'] = buildGoldCard('PKGR_FLANNERY',
-  "She cools off in Lavaridge's hot springs.")
+  "She cools off in Lavaridge's hot springs.",
+  '/images/sprites/trading/flannery-gold.png')
 TradingCardRegistry['PKGR_NORMAN_GOLD'] = buildGoldCard('PKGR_NORMAN',
-  "His son, Ruby, is also a famed trainer.")
+  "His son, Ruby, is also a famed trainer.",
+  '/images/sprites/trading/norman-gold.png')
 TradingCardRegistry['PKGR_WINONA_GOLD'] = buildGoldCard('PKGR_WINONA',
-  "She has the opposite of a fear of heights.")
+  "She has the opposite of a fear of heights.",
+  '/images/sprites/trading/winona-gold.png')
 TradingCardRegistry['PKGR_TATE_GOLD'] = buildGoldCard('PKGR_TATE',
   "One time they traveled to space.",
   '/images/sprites/trading/tatelisa-gold.png')
