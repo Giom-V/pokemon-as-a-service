@@ -209,7 +209,11 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
   return false
 }
 
-export const voyage_select = functions.https.onCall(async (data: F.VoyageSelect.Req, context): Promise<F.VoyageSelect.Res> => {
+const voyageSelectOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const voyage_select = functions.runWith(voyageSelectOptions).https.onCall(async (data: F.VoyageSelect.Req, context): Promise<F.VoyageSelect.Res> => {
   const {uid} = context.auth!
   return await db.runTransaction(async t => {
     const ref = db.collection('users').doc(uid)
@@ -741,7 +745,11 @@ export const voyage_completion_cron = functions.runWith(voyageCompletionCron)
  * Prizes need to be manually claimed to avoid txn issues.
  * Also, players need to prep for the raid anyway.
  */
-export const voyage_claim = functions.https.onCall(async (data: F.VoyageClaim.Req, context): Promise<F.VoyageClaim.Res> => {
+const voyageClaimOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const voyage_claim = functions.runWith(voyageClaimOptions).https.onCall(async (data: F.VoyageClaim.Req, context): Promise<F.VoyageClaim.Res> => {
   const userId = context.auth!.uid
   const {voyageId} = data
 

@@ -379,7 +379,11 @@ interface GtsTradeParams {
   tradeSpeciesId: BadgeId | PokemonId
 }
 
-export const gts_trade = functions.https.onCall(async (data: GtsTradeParams, context) => {
+const gtsTradeOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const gts_trade = functions.runWith(gtsTradeOptions).https.onCall(async (data: GtsTradeParams, context) => {
   const userId = context.auth!.uid
   const {tradeId} = data
   if (data.tradeSpeciesId.startsWith('potw-')) {

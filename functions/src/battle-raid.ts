@@ -131,7 +131,11 @@ const checkShiny = (raid) => {
   return 1/raidDefault
 }
 
-export const raid_create = functions.https.onCall(async (data, context) => {
+const raidCreateOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const raid_create = functions.runWith(raidCreateOptions).https.onCall(async (data, context) => {
   const host = context.auth!.uid
   const {rating} = data
 
@@ -339,7 +343,7 @@ interface RaidWishParams {
    */
   wishForBoss?: BadgeId
 }
-export const raid_wish = functions.https.onCall(async (data: RaidWishParams, context) => {
+export const raid_wish = functions.runWith(raidCreateOptions).https.onCall(async (data: RaidWishParams, context) => {
   const userId = context.auth!.uid
   const {raidId, wishForBoss} = data
   const raidRef = db.collection('raids').doc(raidId)
@@ -1560,7 +1564,7 @@ export const raid_remove = functions.https.onCall(async (data: F.RaidRemove.Req,
  * This can now be pulled in directly through Users.Doc.raidActive
  * @deprecated
  */
-export const raid_list = functions.https.onCall(async (data, context) => {
+export const raid_list = functions.runWith(raidCreateOptions).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   // Do a list query with the smallest number of document reads
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -312,7 +312,11 @@ export const berry_harvest = functions.runWith(berryFarmOptions).https.onCall(as
   return args
 })
 
-export const berry_fertilize = functions.https.onCall(async (data: F.BerryFertilize.Req, context): Promise<F.BerryFertilize.Res> => {
+const berryFertilizeOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const berry_fertilize = functions.runWith(berryFertilizeOptions).https.onCall(async (data: F.BerryFertilize.Req, context): Promise<F.BerryFertilize.Res> => {
   const userId = context.auth!.uid
   const dataFertilizer = (() => {
     if (Array.isArray(data.fertilizer)) return data.fertilizer

@@ -35,7 +35,11 @@ function buildCart(data: F.Exchange.Req | F.ExchangeInverse.Req) {
   return batch as unknown as CartItem[]
 }
 
-export const exchange = functions.https.onCall(async (data: F.Exchange.Req, context): Promise<F.Exchange.Res> => {
+const exchangeOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const exchange = functions.runWith(exchangeOptions).https.onCall(async (data: F.Exchange.Req, context): Promise<F.Exchange.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -115,7 +119,7 @@ export const exchange = functions.https.onCall(async (data: F.Exchange.Req, cont
 });
 
 // Exchange in certain circumstances
-export const exchange_bazaar = functions.https.onCall(async (data: F.ExchangeBazaar.Req, context): Promise<F.ExchangeBazaar.Res> => {
+export const exchange_bazaar = functions.runWith(exchangeOptions).https.onCall(async (data: F.ExchangeBazaar.Req, context): Promise<F.ExchangeBazaar.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -203,7 +207,7 @@ export const exchange_bazaar = functions.https.onCall(async (data: F.ExchangeBaz
   })
 });
 
-export const exchange_inverse = functions.https.onCall(async (data: F.ExchangeInverse.Req, context): Promise<F.ExchangeInverse.Res> => {
+export const exchange_inverse = functions.runWith(exchangeOptions).https.onCall(async (data: F.ExchangeInverse.Req, context): Promise<F.ExchangeInverse.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

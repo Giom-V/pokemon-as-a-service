@@ -169,7 +169,11 @@ export const npc = functions.https.onCall(async (data, context) => {
   }
 });
 
-export const user_dowsing = functions.https.onCall(async (_, context): Promise<F.UserDowsing.Res> => {
+const userDowsingOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const user_dowsing = functions.runWith(userDowsingOptions).https.onCall(async (_, context): Promise<F.UserDowsing.Res> => {
   const userId = context.auth!.uid
 
   const doc = await db.collection('users').doc(userId).get<Users.Doc>()
@@ -269,7 +273,11 @@ export function toRequirements(uid: string, user: Users.Doc, location: Location)
   return questArgs
 }
 
-export const user_pokedex = functions.https.onCall(async (_, context) => {
+const userPokedexOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const user_pokedex = functions.runWith(userPokedexOptions).https.onCall(async (_, context) => {
   const userId = context.auth!.uid
 
   console.log(`${userId} - Init...`)

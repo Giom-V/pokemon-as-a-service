@@ -96,7 +96,12 @@ export const accomodateResearch = async (
   return user
 }
 
-export const research_claim = functions.https.onCall(async (data: F.ResearchClaim.Req, context): Promise<F.ResearchClaim.Res> => {
+const researchOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+
+export const research_claim = functions.runWith(researchOptions).https.onCall(async (data: F.ResearchClaim.Req, context): Promise<F.ResearchClaim.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -202,7 +207,7 @@ const getNewResearch = (user: Users.Doc, activeResearch: Record<string, number>)
   return researchId as string
 }
 
-export const research_get = functions.https.onCall(async (data: F.ResearchGet.Req, context): Promise<F.ResearchGet.Res> => {
+export const research_get = functions.runWith(researchOptions).https.onCall(async (data: F.ResearchGet.Req, context): Promise<F.ResearchGet.Res> => {
   const userId = context.auth!.uid
   const {key} = data || {}
   return await db.runTransaction(async t => {

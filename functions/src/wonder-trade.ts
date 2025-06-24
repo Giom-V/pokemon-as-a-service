@@ -42,7 +42,11 @@ function checkWonderTradeTimer(lastWonderTrade?: number) {
   return false
 }
 
-export const wonder_trade_upload = functions.https.onCall(async (data: F.WonderTradeUpload.Req, context): Promise<F.WonderTradeUpload.Res> => {
+const wonderTradeOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const wonder_trade_upload = functions.runWith(wonderTradeOptions).https.onCall(async (data: F.WonderTradeUpload.Req, context): Promise<F.WonderTradeUpload.Res> => {
   const userId = context.auth!.uid
 
   const {species} = data
