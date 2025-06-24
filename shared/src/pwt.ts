@@ -36,15 +36,19 @@ export type PwtTrainer =
   // ...
   'Roxanne' | 'Brawly' | 'Wattson' | 'Flannery' |
   'Norman' | 'Winona' |
-  'Tate and Lisa'/* | 'Wallace' | 'Juan' |
+  'Tate and Lisa' | 'Wallace' | 'Juan' |
   'Wally' | 'Ruby' | 'Sapphire' | 'Emerald' |
-  'Frontier Brains' |
-  'Magma' | 'Aqua' |
-  'TV Bouls' |
-  'E4 Hoenn' |
-  'Steven' |
-  'Team Cipher' | 'Team Snagem' ...
+  'Sidney' | 'Phoebe' | 'Glacia' | 'Drake' |
+  'Steven' | 'Tabitha' | 'Courtney' | 'Maxie' | 'Matt' | 'Shelly' | 'Archie' |
+  'Zinnia' | 'Gabby and Ty' | 'Greta' | 'Tucker' | 'Noland' | 'Spenser' |
+  'Lucy' | 'Brandon' | 'Anabel'
+/*  'Team Cipher' | 'Team Snagem' ...
   */
+ /*
+ 'Diamond' | 'Pearl' | 'Platinum' |
+ 'Mars' | 'Jupiter' | 'Saturn' | 'Cyrus' | 'Galaxy Scientist' |
+ 'Gym Leadres' | 'E4' |'Brains'|
+ */
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -345,6 +349,136 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Teamwork makes the dream work!",
     defeat: "You managed to outnumber us..."
   },
+  Juan: {
+    intro: 'Hello, I hope you are ready.',
+    victory: "You must make your Pokémon shine!",
+    defeat: "You've done very well!"
+  },
+  Wallace: {
+    intro: 'Are you ready for a dazzling battle?',
+    victory: 'Your moves were not beautiful.',
+    defeat: 'You outshined me!',
+  },
+  Wally: {
+    intro: "Don't go easy on me just 'cause I'm sick.",
+    victory: "You can do better than that!",
+    defeat: "Congrats, you fought well."
+  },
+  Ruby: {
+    intro: "This isn't a contest but I can still beat you.",
+    victory: "I won cause my Pokémon are tough.",
+    defeat: "I lost cause my Pokémon are too cute to fight."
+  },
+  Sapphire: {
+    intro: "I defeated the gym leaders and I'll defeat you.",
+    victory: "Just another victory for me.",
+    defeat: "What? I lost?!"
+  },
+  Emerald: {
+    intro: "I love Pokémon battles!",
+    victory: "I love winning!",
+    defeat: "I love battles but hate losing!",
+  },
+  Sidney: {
+    intro: "Yo, I'm looking forward to this fight.",
+    victory: "You need to embrace the darkness.",
+    defeat: "I lost. Feeling dark right now..."
+  },
+  Phoebe: {
+    intro: 'You have a strong aura around you.',
+    victory: 'You need to get in touch with your aura.',
+    defeat: 'Your aura is very impressive.'
+  },
+  Glacia: {
+    intro: 'Are you ready for a cool fight?',
+    victory: 'You froze in place!',
+    defeat: "Your Pokémon fought so well."
+  },
+  Drake: {
+    intro: 'Arr you ready for a fight?',
+    victory: 'A victory for me and my crew.',
+    defeat: "You have outmatched me. Impressive."
+  },
+  Steven: {
+    intro: "Are you ready to rock?",
+    victory: 'Perhaps try using stones to evolve your Pokémon.',
+    defeat: "I'm shook."
+  },
+  Tabitha: {
+    intro: 'Team Magma rules!',
+    victory: 'Yay!',
+    defeat: "I can't believe you!"
+  },
+  Courtney: {
+    intro: 'Do you want to join Team Magma?',
+    victory: 'If you join, you can become stronger.',
+    defeat: "You're already too strong for us."
+  },
+  Maxie: {
+    intro: "I have calculated the outcomes of this match.",
+    victory: "All according to plan.",
+    defeat: "My numbers must be off."
+  },
+  Matt: {
+    intro: "You are no match for Team Aqua!",
+    victory: "You're sunk!",
+    defeat: "Oh no!"
+  },
+  Shelly: {
+    intro: "Yo, I'm going to teach you a lesson.",
+    victory: "Hit the books kiddo",
+    defeat: "I just got schooled...",
+  },
+  Archie: {
+    intro: "I swam the seven seas. I won't lose to you.",
+    victory: "Team Aqua bows to no one.",
+    defeat: "How can this be?"
+  },
+  Zinnia: {
+    intro: "I cannot let my ancestors down.",
+    victory: "I take this victory with pride.",
+    defeat: "No! I'm sorry I lost!"
+  },
+  'Gabby and Ty': {
+    intro: "We're ready for your close-up.",
+    victory: "Our victory won't look good on broadcast.",
+    defeat: "Wow we got your victory in slo-mo."
+  },
+  Greta: {
+    intro: "Ha let's fight.",
+    victory: 'I know you can do better.',
+    defeat: 'Well done.'
+  },
+  Tucker: {
+    intro: "I'm looking forward to this.",
+    victory: 'Well, that was fun.',
+    defeat: 'I lost, but I had fun.',
+  },
+  Noland: {
+    intro: "I'm picking my favorites.",
+    victory: 'Turns out my favorites are great.',
+    defeat: 'Looks like I need new favorites.'
+  },
+  Spenser: {
+    intro: 'Are you ready for a fabulous battle?',
+    victory: 'Your fighting lacks style.',
+    defeat: 'You fought fabulously.'
+  },
+  Lucy: {
+    intro: 'Are you feeling lucky?',
+    victory: 'Seems like bad luck.',
+    defeat: 'Good luck.'
+  },
+  Brandon: {
+    intro: 'I expect I will win.',
+    victory: 'Your loss was expected.',
+    defeat: "I'm pleasantly surprised.",
+  },
+  Anabel: {
+    intro: "I'm Anabel, reporting for this match.",
+    victory: "I won, doing my duty.",
+    defeat: "I didn't do my duty.",
+  }
 }
 
 type TPwtSelection = {
@@ -550,6 +684,110 @@ export const PwtSelections: TPwtSelection = {
   },
   'Tate and Lisa': {
     trainerClass: ['GYM_LEADER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Wallace: {
+    requirement: CATCH_CHARM_RSE,
+    trainerClass: ['GYM_LEADER', 'ELITE_FOUR', 'HOENN'],
+  },
+  'Juan': {
+    trainerClass: ['GYM_LEADER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Wally: {
+    trainerClass: ['RIVAL', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Ruby: {
+    trainerClass: ['HERO', 'MANGA', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Sapphire: {
+    trainerClass: ['HERO', 'MANGA', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Emerald: {
+    trainerClass: ['MANGA', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Sidney: {
+    trainerClass: ['ELITE_FOUR', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Phoebe: {
+    trainerClass: ['ELITE_FOUR', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Glacia: {
+    trainerClass: ['ELITE_FOUR', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Drake: {
+    trainerClass: ['ELITE_FOUR', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Steven: {
+    trainerClass: ['ELITE_FOUR', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Tabitha: {
+    trainerClass: ['VILLAIN', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Courtney: {
+    trainerClass: ['VILLAIN', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Matt: {
+    trainerClass: ['VILLAIN', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Shelly: {
+    trainerClass: ['VILLAIN', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Maxie: {
+    trainerClass: ['ELITE_VILLAIN', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Archie: {
+    trainerClass: ['ELITE_VILLAIN', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Zinnia: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  'Gabby and Ty': {
+    trainerClass: ['RISING_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Greta: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Tucker: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Noland: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Spenser: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Lucy: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Brandon: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
+    requirement: CATCH_CHARM_RSE,
+  },
+  Anabel: {
+    trainerClass: ['ACE_TRAINER', 'HOENN'],
     requirement: CATCH_CHARM_RSE,
   },
 }
@@ -3832,7 +4070,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_TATE', 'PKGR_TATE_GOLD'),
     }
   },
-  /*
   'Juan': {
     allPokemon: [{
       species: Pokemon(P.Lapras, {variant:4}),
@@ -3862,7 +4099,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'petaya'
     },{
       species: Pokemon(P.Relicanth, {variant:4}),
-      heldItem: 'damprock'
+      // heldItem: 'damprock'
     },{
       // Anime
       species: Pokemon(P.Milotic, {variant:4}),
@@ -4108,7 +4345,7 @@ export const PwtBattles: TPwtBattle = {
     },],
     prizes: {
       item: [],
-      pokegearId: gold10P('PKGR_SAPPHIRE', 'PKGR_SAPPHIRE_GOLD'),
+      pokegearId: gold10P('PKGR_RUBY', 'PKGR_RUBY_GOLD'),
     }
   },
   Sidney: {
@@ -4136,7 +4373,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Zoroark, {variant:1}),
     },{
       species: Pokemon(P.Registeel, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SIDNEY', 'PKGR_SIDNEY_GOLD'),
+    }
   },
   Phoebe: {
     allPokemon: [{
@@ -4158,7 +4399,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // Masters EX
       species: Pokemon(P.Cofagrigus, {variant:2}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_PHOEBE', 'PKGR_PHOEBE_GOLD'),
+    }
   },
   Glacia: {
     allPokemon: [{
@@ -4177,7 +4422,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Vanilluxe, {variant:3}),
     },{
       species: Pokemon(P.Regice, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_GLACIA', 'PKGR_GLACIA_GOLD'),
+    }
   },
   Drake: {
     allPokemon: [{
@@ -4199,7 +4448,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // Regirock
       species: Pokemon(P.Regirock, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_DRAKE', 'PKGR_DRAKE_GOLD'),
+    }
   },
   Steven: {
     allPokemon: [{
@@ -4242,7 +4495,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Stoutland, {variant:5,shiny:true}),
     },{
       species: Pokemon(P.Deoxys, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_STEVEN', 'PKGR_STEVEN_GOLD'),
+    }
   },
   Emerald: {
     allPokemon: [{
@@ -4261,7 +4518,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Latios, {variant:5}),
     },{
       species: Pokemon(P.Latias, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_EMERALD', 'PKGR_EMERALD_GOLD'),
+    }
   },
   Tabitha: {
     allPokemon: [{
@@ -4274,7 +4535,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Swellow, {variant:1}),
     },{
       species: Pokemon(P.Torkoal, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_TABITHA', 'PKGR_TABITHA_GOLD'),
+    }
   },
   Courtney: {
     allPokemon: [{
@@ -4288,7 +4553,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Swellow, {variant:3}),
     },{
       species: Pokemon(P.Ninetales, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_COURTNEY', 'PKGR_COURTNEY_GOLD'),
+    }
   },
   Maxie: {
     allPokemon: [{
@@ -4307,7 +4576,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Swellow, {variant:5}),
     },{
       species: Pokemon(P.Houndoom, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MAXIE', 'PKGR_MAXIE_GOLD'),
+    }
   },
   Matt: {
     allPokemon: [{
@@ -4320,7 +4593,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Azumarill, {variant:1}),
     },{
       species: Pokemon(P.Flygon, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MATT', 'PKGR_MATT_GOLD'),
+    }
   },
   Shelly: {
     allPokemon: [{
@@ -4339,7 +4616,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Flygon, {variant:3}),
     },{
       species: Pokemon(P.Ninjask, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SHELLY', 'PKGR_SHELLY_GOLD'),
+    }
   },
   Archie: {
     allPokemon: [{
@@ -4358,7 +4639,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Walrein, {variant:5}),
     },{
       species: Pokemon(P.Tentacruel, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ARCHIE', 'PKGR_ARCHIE_GOLD'),
+    }
   },
   Zinnia: {
     allPokemon: [{
@@ -4371,14 +4656,18 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Noivern, {variant:5}),
     },{
       species: Pokemon(P.Salamence, {variant:5}),
-      heldItem: 'salamencite'
+      heldItem: 'salamenceite'
     },{
       // Masters EX
       species: Pokemon(P.Thievul, {variant:5}),
     },{
       species: Pokemon(P.Rayquaza, {variant:5}),
       heldItem: 'tm-Dragon Ascent'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ZINNIA', 'PKGR_ZINNIA_GOLD'),
+    }
   },
   'Gabby and Ty': {
     allPokemon: [{
@@ -4401,7 +4690,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Klinklang, {variant:4}),
     },{
       species: Pokemon(P.Togedemaru, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_GABBYTY', 'PKGR_GABBYTY_GOLD'),
+    }
   },
   Greta: {
     allPokemon: [{
@@ -4423,7 +4716,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Hariyama, {variant:1}),
     },{
       species: Pokemon(P.Medicham, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_GRETA', 'PKGR_GRETA_GOLD'),
+    }
   },
   Tucker: {
     allPokemon: [{
@@ -4444,7 +4741,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Arcanine, {variant:2}),
       heldItem: 'lifeorb',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_TUCKER', 'PKGR_TUCKER_GOLD'),
+    }
   },
   Noland: {
     allPokemon: [{
@@ -4488,7 +4789,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Steelix, {variant:3}),
     },{
       species: Pokemon(P.Electabuzz, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_NOLAND', 'PKGR_NOLAND_GOLD'),
+    }
   },
   Spenser: {
     allPokemon: [{
@@ -4518,7 +4823,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Shiftry, {variant:4}),
     },{
       species: Pokemon(P.Claydol, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SPENSER', 'PKGR_SPENSER_GOLD'),
+    }
   },
   Lucy: {
     allPokemon: [{
@@ -4536,7 +4845,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Gyarados, {variant:5}),
       heldItem: 'chesto',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_LUCY', 'PKGR_LUCY_GOLD'),
+    }
   },
   Brandon: {
     allPokemon: [{
@@ -4563,7 +4876,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Ninjask, {variant:1}),
     },{
       species: Pokemon(P.Solrock, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BRANDON', 'PKGR_BRANDON_GOLD'),
+    }
   },
   Anabel: {
     allPokemon: [{
@@ -4597,9 +4914,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Metagross, {variant:2}),
     },{
       species: Pokemon(P.Espeon, {variant:2}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ANABEL', 'PKGR_ANABEL_GOLD'),
+    }
   }
-    */
   //#region End of PWT Battles
 }
 
