@@ -58,7 +58,11 @@ interface DowseEggDoc {
   egg: string
 }
 
-export const dowse = functions.https.onCall(async (data, context) => {
+const dowseRuntime = {
+  timeoutSeconds: 90,
+  memory: '512MB'
+} as functions.RuntimeOptions
+export const dowse = functions.runWith(dowseRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const hiddenItem = data.hiddenId.replace('?', '')
   console.info(`Hidden Id ${hiddenItem} for ${userId}`)

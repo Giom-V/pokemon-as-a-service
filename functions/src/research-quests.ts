@@ -99,8 +99,7 @@ export const accomodateResearch = async (
 const researchOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
-
+} as functions.RuntimeOptions
 export const research_claim = functions.runWith(researchOptions).https.onCall(async (data: F.ResearchClaim.Req, context): Promise<F.ResearchClaim.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')

@@ -38,7 +38,7 @@ function buildCart(data: F.Exchange.Req | F.ExchangeInverse.Req) {
 const exchangeOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const exchange = functions.runWith(exchangeOptions).https.onCall(async (data: F.Exchange.Req, context): Promise<F.Exchange.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')

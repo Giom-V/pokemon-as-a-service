@@ -66,7 +66,11 @@ async function getTicketDraws(userId): Promise<number> {
   return Math.min(Math.max(iterations.size, 1), MAX_DRAWS) * 0.6
 }
 
-export const draw_lotto = functions.https.onCall(async (data: F.DrawLotto.Req, context): Promise<F.DrawLotto.Res> => {
+const lottoRuntime = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as functions.RuntimeOptions
+export const draw_lotto = functions.runWith(lottoRuntime).https.onCall(async (data: F.DrawLotto.Req, context): Promise<F.DrawLotto.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -294,7 +298,11 @@ const radioQuizRewards: ItemId[][] = [
   ],
 ]
 
-export const radio_quiz = functions.https.onCall(async (data, context) => {
+const radioQuizRuntime = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as functions.RuntimeOptions
+export const radio_quiz = functions.runWith(radioQuizRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {question, answer, hiddenItem} = data
   await gameConfigLoad()

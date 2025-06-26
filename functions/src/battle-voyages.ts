@@ -27,7 +27,11 @@ import * as P from '../../shared/src/gen/type-pokemon'
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
 
-export const voyage_create = functions.https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
+const voyageCreateOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
+export const voyage_create = functions.runWith(voyageCreateOptions).https.onCall(async (data: F.VoyageCreate.Req, context): Promise<F.VoyageCreate.Res> => {
   const {uid} = context.auth!
   const userRef = db.collection('users').doc(uid)
   const {docId} = await db.runTransaction(async t => {

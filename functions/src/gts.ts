@@ -267,7 +267,11 @@ interface GtsUploadParams {
   lookingForItem: ItemId
 }
 
-export const gts_upload = functions.https.onCall(async (data: GtsUploadParams, context) => {
+const gtsUploadRuntime = {
+  timeoutSeconds: 90,
+  memory: '512MB'
+} as functions.RuntimeOptions
+export const gts_upload = functions.runWith(gtsUploadRuntime).https.onCall(async (data: GtsUploadParams, context) => {
   const userId = context.auth!.uid
   const {heldItem, lookingForItem} = data
   if (data.speciesId.startsWith('potw-')) {
@@ -382,7 +386,7 @@ interface GtsTradeParams {
 const gtsTradeOptions = {
   timeoutSeconds: 60,
   memory: '512MB'
-} as RuntimeOptions
+} as functions.RuntimeOptions
 export const gts_trade = functions.runWith(gtsTradeOptions).https.onCall(async (data: GtsTradeParams, context) => {
   const userId = context.auth!.uid
   const {tradeId} = data
