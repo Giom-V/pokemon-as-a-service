@@ -4,7 +4,7 @@ import { salamander } from '@fleker/salamander'
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as B2 from '../../shared/src/badge2'
 import * as B3 from '../../shared/src/badge3'
-import {TPokemon, myPokemon} from '../../shared/src/badge-inflate'
+import { TPokemon } from '../../shared/src/badge-inflate'
 import { Users } from './db-types';
 import { addPokemon, hasPokemon, removePokemon } from './users.utils';
 import { get } from '../../shared/src/pokemon';
@@ -19,11 +19,6 @@ interface BankListParams {
    * implemented.
    */
   tag?: string
-  /**
-   * A temporary flag to indicate whether to show the old or new badge strings.
-   * This is only a field for output, not internal representation.
-   */
-  tmp_display_fmt: 'V1' | 'V2'
   /**
    * If a box is provided, the document then becomes `users/<user-id>/archive/pokemon<box>`
    */
@@ -63,27 +58,8 @@ export const bank_list = functions.runWith(bankRuntime).https.onCall(async (data
       notices: ['Your collection is empty.']
     }
   }
-  const pokemon = [...myPokemon(playerCollection.data())]
-  const output = (() => {
-    if (data?.tmp_display_fmt === 'V1') {
-      // Convert everything
-      const legacyArr: string[] = []
-      pokemon.forEach(([key, count]) => {
-        const legacyBadge = new B3.Badge(key).toLegacyString()
-        for (let i = 0; i < count; i++) {
-          legacyArr.push(legacyBadge)
-        }
-      })
-      return {
-        legacy: legacyArr,
-      }
-    } else {
-      return playerCollection.data()
-    }
-  })()
-
   return {
-    pokemon: output,
+    pokemon: playerCollection.data(),
     notices: []
   }
 })
