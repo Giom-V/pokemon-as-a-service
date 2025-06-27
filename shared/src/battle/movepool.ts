@@ -162,7 +162,7 @@ const Poison = (input: MoveInput, odds = 1) => {
   return new Log()
 }
 
-const RECHARGE = (input: MoveInput): Log => {
+export const RECHARGE = (input: MoveInput): Log => {
   const {caster} = input
   return APPLY_TEMP_STATUS(caster, {...ConditionMap.Recharge}, `${caster.species} needs to cool down.`)
 }
