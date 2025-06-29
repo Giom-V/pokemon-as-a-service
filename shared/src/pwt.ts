@@ -24,8 +24,8 @@ export type PwtTrainer =
   //   > Rocket
   'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
   'TRFlying' | 'TRElectric' | 'TRGround' | 'TRGhost' |
-  'TRNormal' | 'TRBug' |
-  // 'TRPoison' | 'TRPsychic' | 'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' | 'TRFairy' | 'TRDragon'
+  'TRNormal' | 'TRBug' | 'TRPoison' |
+  // 'TRPsychic' | 'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' | 'TRFairy' | 'TRDragon'
   // 'Archer' | 'Ariana' | 'Petrel' | 'Proton' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
@@ -237,7 +237,12 @@ export const PwtDialogs: TPwtDialog = {
   TRBug: {
     intro: "I'm going to make you squirm.",
     victory: "Creeped out yet?",
-    defeat: "You're really pestering me"
+    defeat: "You're really pestering me."
+  },
+  TRPoison: {
+    intro: "I have a toxic personality.",
+    victory: "I'm full of venom.",
+    defeat: "I'm melting."
   },
   Falkner: {
     intro: 'Are you ready for a sky-high fight?',
@@ -595,6 +600,10 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   TRBug: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRPoison: {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -2560,7 +2569,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Beedrill
       ]
     }
-  },/*
+  },
   TRPoison: {
     allPokemon: [{
       species: Pokemon(P.Qwilfish, {variant: 1}, [], [], ['💔']),
@@ -2637,9 +2646,15 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Amoonguss, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
-    },]
-    // Qwilfish
-  },
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Qwilfish,
+      ]
+    }
+  },/*
   TRPsychic: {
     allPokemon: [{
       species: Pokemon(P.Medicham, {variant: 1}, [], [], ['💔']),
@@ -5357,6 +5372,225 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
       You must identify yourself as either Tate or Lisa depending on who is replying.`)
   },
+  PKGR_WALLACE: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'The champion of the sea.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+  PKGR_JUAN: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+  PKGR_WALLY: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+  PKGR_RUBY: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+  PKGR_SAPPHIRE: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+  PKGR_EMERALD: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+    PKGR_SIDNEY: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+    PKGR_PHOEBE: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+    PKGR_GLACIA: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+    PKGR_DRAKE: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
+    PKGR_STEVEN: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_TABITHA: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_COURTNEY: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_MAXIE: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_MATT: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_SHELLY: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_ARCHIE: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_ZINNIA: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_GABBYTY: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_GRETA: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_TUCKER: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_NOLAND: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_SPENSER: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_LUCY: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_BRANDON: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },  PKGR_ANABEL: {
+    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    body: 'This is a placeholder.',
+    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Milotic'],
+    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+  },
   /*
   */
 }
@@ -5452,4 +5686,81 @@ TradingCardRegistry['PKGR_WINONA_GOLD'] = buildGoldCard('PKGR_WINONA',
 TradingCardRegistry['PKGR_TATE_GOLD'] = buildGoldCard('PKGR_TATE',
   "One time they traveled to space.",
   '/images/sprites/trading/tatelisa-gold.png')
-
+TradingCardRegistry['PKGR_WALLACE_GOLD'] = buildGoldCard('PKGR_WALLACE',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_JUAN_GOLD'] = buildGoldCard('PKGR_JUAN',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_WALLY_GOLD'] = buildGoldCard('PKGR_WALLY',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_RUBY_GOLD'] = buildGoldCard('PKGR_RUBY',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_SAPPHIRE_GOLD'] = buildGoldCard('PKGR_SAPPHIRE',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_EMERALD_GOLD'] = buildGoldCard('PKGR_EMERALD',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_SIDNEY_GOLD'] = buildGoldCard('PKGR_SIDNEY',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_PHOEBE_GOLD'] = buildGoldCard('PKGR_PHOEBE',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_GLACIA_GOLD'] = buildGoldCard('PKGR_GLACIA',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_DRAKE_GOLD'] = buildGoldCard('PKGR_DRAKE',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_STEVEN_GOLD'] = buildGoldCard('PKGR_STEVEN',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_TABITHA_GOLD'] = buildGoldCard('PKGR_TABITHA',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_COURTNEY_GOLD'] = buildGoldCard('PKGR_COURTNEY',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_MAXIE_GOLD'] = buildGoldCard('PKGR_MAXIE',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_MATT_GOLD'] = buildGoldCard('PKGR_MATT',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_SHELLY_GOLD'] = buildGoldCard('PKGR_SHELLY',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_ARCHIE_GOLD'] = buildGoldCard('PKGR_ARCHIE',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_ZINNIA_GOLD'] = buildGoldCard('PKGR_ZINNIA',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_GABBYTY_GOLD'] = buildGoldCard('PKGR_GABBYTY',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_GRETA_GOLD'] = buildGoldCard('PKGR_GRETA',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_TUCKER_GOLD'] = buildGoldCard('PKGR_TUCKER',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_NOLAND_GOLD'] = buildGoldCard('PKGR_NOLAND',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_SPENSER_GOLD'] = buildGoldCard('PKGR_SPENSER',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_LUCY_GOLD'] = buildGoldCard('PKGR_LUCY',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_BRANDON_GOLD'] = buildGoldCard('PKGR_BRANDON',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
+TradingCardRegistry['PKGR_ANABEL_GOLD'] = buildGoldCard('PKGR_ANABEL',
+  "One time they traveled to space.",
+  '/images/sprites/trading/tatelisa-gold.png')
