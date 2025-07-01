@@ -5,7 +5,6 @@ import { Users } from "./db-types"
 import { ItemId } from '../../shared/src/items-list'
 import { hasItem, awardItem, hasPokemon, removePokemon, addPokemon } from "./users.utils"
 import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
-import { myPokemon } from '../../shared/src/badge-inflate'
 
 export type ItemBasedFunction = (item?: ItemId) => string
 
@@ -298,10 +297,8 @@ export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: Badg
 }
 
 export const trainerVerify = (user: Users.Doc, species: PokemonId, item?: ItemId) => {
-  const b3Pokemon = [...myPokemon(user.pokemon)].map(([k]) => k)
-  const searchBadge = new Badge(species)
-  if (!Badge.match(searchBadge.toString(), b3Pokemon, MATCH_EXACT).match) {
-    throw new Error(`[G-M] Trainer ${user.ldap} does not have exact Pokémon ${searchBadge.toSimple()}/${species}`)
+  if (!hasPokemon(user, species)) {
+    throw new Error(`[G-M] Trainer ${user.ldap} does not have exact Pokémon ${new Badge(species).toSimple()}/${species}`)
   }
   if (item !== undefined && item !== null) {
     if (!hasItem(user, item)) {

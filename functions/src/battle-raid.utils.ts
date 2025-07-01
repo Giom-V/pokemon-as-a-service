@@ -252,34 +252,26 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
   const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
       // Select a canonically-valid pkmn
-      let filterBadges = [...myPokemon(user.pokemon)].map(([k]) => k)
-        .filter(b => {
-          const badge = new Badge(b)
-          return badge.toString() === b && !violatesSpeciesClause(raid, userId, b)
-        }) as PokemonId[]
-
-      if (raid.rating === 7) {
-        filterBadges = filterBadges.filter(
-          b => get(new Badge(b).toLegacyString())?.tiers?.includes('Tiny Cup')
-        )
-      }
-      if (!filterBadges.length) {
-        throw new Error('You have no smol Pokémon.')
-      }
-
-      // Join raid quickly
-      const buddy = (() => {
-        for (const b of filterBadges) {
-          const badge = new Badge(b)
-          if (badge.defaultTags?.includes('BUDDY')) {
-            return b
+      let first_pokemon: PokemonId | undefined = undefined;
+      for (const [b, _] of myPokemon(user.pokemon)) {
+        const badge = new Badge(b)
+        if (badge.toString() !== b || violatesSpeciesClause(raid, userId, b)) {
+          continue;
+        }
+        if (raid.rating === 7) {
+          if (!get(badge.toLegacyString())?.tiers?.includes('Tiny Cup')) {
+            continue;
           }
         }
-        return undefined
-      })()
-
-      if (buddy && filterBadges.includes(buddy)) return buddy
-      return new Badge(filterBadges[0]).toString() // Convert to canonical string
+        if (badge.defaultTags?.includes('BUDDY')) {
+          return b
+        }
+        first_pokemon ??= b;
+      }
+      if (!first_pokemon) {
+        throw new Error(raid.rating === 7 ? 'You have no smol Pokémon.' : 'You have no Pokémon.')
+      }
+      return first_pokemon!
     } else {
       // User selected a real Pokémon, do checks
       if (!hasPokemonFuzzy(user, species)) {
