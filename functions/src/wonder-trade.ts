@@ -103,7 +103,7 @@ export const wonder_trade_upload = functions.runWith(wonderTradeOptions).https.o
 })
 
 /** Run cron to shuffle and execute wonder trades at the 30th minute every eight hours */
-export const wonder_trade_cron = functions.pubsub.schedule('30 */8 * * *').onRun(async () => {
+export const wonder_trade_cron = functions.runWith(wonderTradeOptions).pubsub.schedule('30 */8 * * *').onRun(async () => {
   // Start by collecting all of our trades
   const activeTrades = await db.collection('wonderTrades')
     .where('state', '==', WonderTradeStatus.ACTIVE)

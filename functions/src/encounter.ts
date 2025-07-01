@@ -392,6 +392,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Spheal, {gate: CATCH_CHARM_GSC, terrain: 'Beach'}, p))
   list.push(...addIf(P.Azurill, {event: 'INTERN_DAY', count: 20}, p))
   list.push(...addIf(P.Swablu, {event: 'CLOUD_NEXT', count: 20}, p))
+  list.push(...addIf(P.Barboach, {event: 'CATFISH', count: 20}, p))
 
   // Sinnoh
   list.push(...addIf(P.Turtwig, {gate: CATCH_CHARM_RSE, other: p.location.mossyRock === true}, p))

@@ -16,6 +16,10 @@ import { RuntimeOptions } from 'firebase-functions'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
+const berryFarmOptions = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as RuntimeOptions
 
 interface BerryEntry {
   item: BerryId,
@@ -96,7 +100,7 @@ const weeds: ItemId[] = [
 
 const EXTRA_ITEM_ODDS = 0.075
 
-export const berry_plot = functions.https.onCall(async (data, context) => {
+export const berry_plot = functions.runWith(berryFarmOptions).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const plots = await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(userId)
@@ -123,7 +127,7 @@ export const berry_plot = functions.https.onCall(async (data, context) => {
   }
 })
 
-export const berry_plant = functions.https.onCall(async (data: F.BerryPlant.Req, context): Promise<F.BerryPlant.Res> => {
+export const berry_plant = functions.runWith(berryFarmOptions).https.onCall(async (data: F.BerryPlant.Req, context): Promise<F.BerryPlant.Res> => {
   const userId = context.auth!.uid
   const dataBerry = (() => {
     if (Array.isArray(data.berry)) return data.berry
@@ -191,10 +195,6 @@ export const berry_plant = functions.https.onCall(async (data: F.BerryPlant.Req,
   return args
 })
 
-const berryFarmOptions = {
-  timeoutSeconds: 60,
-  memory: '512MB'
-} as RuntimeOptions
 export const berry_harvest = functions.runWith(berryFarmOptions).https.onCall(async (data: F.BerryHarvest.Req, context) => {
   const userId = context.auth!.uid
   const dataIndex = (() => {

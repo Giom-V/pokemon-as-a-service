@@ -533,7 +533,7 @@ export const use_item = functions.runWith(useItemOptions).https.onCall(async (da
   }
 })
 
-export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, context): Promise<F.MoveTutor.Res> => {
+export const move_tutor = functions.runWith(useItemOptions).https.onCall(async (data: F.MoveTutor.Req, context): Promise<F.MoveTutor.Res> => {
   const {uid} = context.auth!
   const {tutorId} = data
   if (data.species === undefined) {
@@ -615,7 +615,7 @@ export const move_tutor = functions.https.onCall(async (data: F.MoveTutor.Req, c
   }
 })
 
-export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Req, context): Promise<F.MoveDeleter.Res> => {
+export const move_deleter = functions.runWith(useItemOptions).https.onCall(async (data: F.MoveDeleter.Req, context): Promise<F.MoveDeleter.Res> => {
   const {uid} = context.auth!
 
   const {badge} = await db.runTransaction(async (t) => {
@@ -652,7 +652,7 @@ export const move_deleter = functions.https.onCall(async (data: F.MoveDeleter.Re
   }
 })
 
-export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, context): Promise<F.UseTmTr.Res> => {
+export const use_tmtr = functions.runWith(useItemOptions).https.onCall(async (data: F.UseTmTr.Req, context): Promise<F.UseTmTr.Res> => {
   const {uid} = context.auth!
   const {item} = data
   const itemDb = ITEMS[item]
@@ -724,7 +724,7 @@ export const use_tmtr = functions.https.onCall(async (data: F.UseTmTr.Req, conte
 })
 
 
-export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, context): Promise<F.CraftItem.Res> => {
+export const craft_item = functions.runWith(useItemOptions).https.onCall(async (data: F.CraftItem.Req, context): Promise<F.CraftItem.Res> => {
   const {craft} = data
   const {uid} = context.auth!
 
@@ -793,7 +793,7 @@ export const craft_item = functions.https.onCall(async (data: F.CraftItem.Req, c
   })
 })
 
-export const train_pokemon = functions.https.onCall(async (data: F.TrainPokemon.Req, context): Promise<F.TrainPokemon.Res> => {
+export const train_pokemon = functions.runWith(useItemOptions).https.onCall(async (data: F.TrainPokemon.Req, context): Promise<F.TrainPokemon.Res> => {
   const {uid} = context.auth!
   const {item} = data
   const itemDb = ITEMS[item]
