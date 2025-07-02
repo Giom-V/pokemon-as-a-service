@@ -2189,6 +2189,7 @@ export const johtoBuilder = {
       ['Signal Beam', 'Haze'],
       ['Rock Slide', 'Acupressure'],
     ],
+    shadowMoves: ['Shadow Rush'],
     "spAttack": 55,
     "spDefense": 55,
     "hp": 65,

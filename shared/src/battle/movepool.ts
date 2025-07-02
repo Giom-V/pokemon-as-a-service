@@ -6676,11 +6676,15 @@ export const Movepool: Movepool = {
       const updatedMoveCondition = getCondition(input.target, 'LastMove')
       if (!updatedMoveCondition) {
         input.move.failed = true
-        return new Log().add('There were moves to mirror')
+        return new Log().add('There were no moves to mirror')
       }
       const updatedMove = updatedMoveCondition.p!.selectedMove!
+      log.add(`Mirror Move became ${updatedMove.name}!`)
+      if (updatedMove.name === 'Mirror Move') {
+        input.move.failed = true
+        return new Log().add('This prevents infinite recursion')
+      }
       move.name = updatedMove.name
-      log.add(`Mirror Move became ${move.name}!`)
       if (move.accuracy !== Infinity) {
         // Keep perfect accuracy for tests/Lock-On
         move.accuracy = updatedMove.accuracy

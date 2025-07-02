@@ -2744,6 +2744,7 @@ export const paldeaBuilder = {
       ['Sacred Sword', 'Electric Terrain'],
       ['Wild Charge', 'Swords Dance'],
       ['Throat Chop', 'Iron Defense'],
+      ['Earthquake', 'Rest'],
     ],
   }),
   'potw-1023': ensurePkmnBuilder({
@@ -2763,6 +2764,7 @@ export const paldeaBuilder = {
       ['Sacred Sword', 'Electric Terrain'],
       ['Steel Beam', 'Focus Blast', 'Quick Guard'],
       ['Iron Head', 'Volt Switch', 'Metal Sound'],
+      ['Earthquake', 'Rest'],
     ],
   }),
   'potw-1024': ensurePkmnBuilder({

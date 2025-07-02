@@ -506,6 +506,19 @@ export const Events = {
       return date.month() === 5 && date.date() === 21
     }
   }),
+  'CATFISH': assert<Event>({
+    title: 'Catfish Day',
+    description: 'A fish, with whiskers? More likely than you think.',
+    frequentSpecies: [P.Barboach],
+    encounterHoldItems: ['tmm_barboach'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      // June 25th
+      return date.month() === 5 && date.date() === 25
+    }
+  }),
   'ICE_CREAM_DAY': assert<Event>({
     title: 'National Ice Cream Day',
     description: 'A day to grab a cold treat.',
