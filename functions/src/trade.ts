@@ -17,9 +17,14 @@ import { updateFriendSafari } from '../../shared/src/friend-safari';
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
 
+const tradeRuntime = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as functions.RuntimeOptions
+
 // Note: The lack of transactions being used can cause data loss issues
 
-export const trade_room_create = functions.https.onCall(async (_, context): Promise<F.TradeRoomCreate.Res> => {
+export const trade_room_create = functions.runWith(tradeRuntime).https.onCall(async (_, context): Promise<F.TradeRoomCreate.Res> => {
   const userId = context.auth!.uid
 
   const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
@@ -45,7 +50,7 @@ export const trade_room_create = functions.https.onCall(async (_, context): Prom
   }
 })
 
-export const trade_room_join = functions.https.onCall(async (data: F.TradeRoomJoin.Req, context): Promise<F.TradeRoomJoin.Res> => {
+export const trade_room_join = functions.runWith(tradeRuntime).https.onCall(async (data: F.TradeRoomJoin.Req, context): Promise<F.TradeRoomJoin.Res> => {
   const userId = context.auth!.uid
   const {roomId} = data
 
@@ -83,7 +88,7 @@ export const trade_room_join = functions.https.onCall(async (data: F.TradeRoomJo
   }
 })
 
-export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req, context): Promise<F.TradeOffer.Res> => {
+export const trade_offer = functions.runWith(tradeRuntime).https.onCall(async (data: F.TradeOffer.Req, context): Promise<F.TradeOffer.Res> => {
   const userId = context.auth!.uid
   const {roomId, species, item} = data
 
@@ -158,7 +163,7 @@ export const trade_offer = functions.https.onCall(async (data: F.TradeOffer.Req,
   }
 })
 
-export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.Req, context): Promise<F.TradeConfirm.Res> => {
+export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async (data: F.TradeConfirm.Req, context): Promise<F.TradeConfirm.Res> => {
   const userId = context.auth!.uid
   const {roomId, confirmed} = data
 
@@ -316,7 +321,7 @@ export const trade_confirm = functions.https.onCall(async (data: F.TradeConfirm.
   }
 })
 
-export const trade_close = functions.https.onCall(async (data: F.TradeClose.Req, context): Promise<F.TradeClose.Res> => {
+export const trade_close = functions.runWith(tradeRuntime).https.onCall(async (data: F.TradeClose.Req, context): Promise<F.TradeClose.Res> => {
   const userId = context.auth!.uid
   const {roomId} = data
 

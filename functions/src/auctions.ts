@@ -10,8 +10,12 @@ import { item } from '../../shared/src/sprites'
 
 const _db = admin.firestore()
 const db = salamander(_db)
+const auctionRuntime = {
+  timeoutSeconds: 60,
+  memory: '512MB'
+} as functions.RuntimeOptions
 
-export const auction_create = functions.https.onCall(async (data: F.AuctionCreate.Req, context): Promise<F.AuctionCreate.Res> => {
+export const auction_create = functions.runWith(auctionRuntime).https.onCall(async (data: F.AuctionCreate.Req, context): Promise<F.AuctionCreate.Res> => {
   const userId = context.auth!.uid
 
   // Verify user item
@@ -99,7 +103,7 @@ export const auction_create = functions.https.onCall(async (data: F.AuctionCreat
   }
 })
 
-export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req, context): Promise<F.AuctionBid.Res> => {
+export const auction_bid = functions.runWith(auctionRuntime).https.onCall(async (data: F.AuctionBid.Req, context): Promise<F.AuctionBid.Res> => {
   const userId = context.auth!.uid
 
   await db.runTransaction(async t => {
@@ -161,7 +165,7 @@ export const auction_bid = functions.https.onCall(async (data: F.AuctionBid.Req,
   }
 })
 
-export const auction_remove = functions.https.onCall(async (data: F.AuctionRemove.Req, context): Promise<F.AuctionRemove.Res> => {
+export const auction_remove = functions.runWith(auctionRuntime).https.onCall(async (data: F.AuctionRemove.Req, context): Promise<F.AuctionRemove.Res> => {
   const userId = context.auth!.uid
 
   await db.runTransaction(async t => {

@@ -768,7 +768,7 @@ export const gts_prune_stale_cron = functions.pubsub.schedule('0 */23 * * *').on
   return `Pruned old GTS entries (${stale})`
 })
 
-export const gts_cancel = functions.https.onCall(async (data, context) => {
+export const gts_cancel = functions.runWith(gtsUploadRuntime).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {tradeId} = data
   console.log(tradeId, userId)

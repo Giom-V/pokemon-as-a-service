@@ -555,7 +555,7 @@ export const user_location = functions.runWith(userLocationOptions).https.onCall
   })
 })
 
-export const notifications_clear = functions.https.onCall(async (data: F.NotificationsClear.Req, context): Promise<F.NotificationsClear.Res> => {
+export const notifications_clear = functions.runWith(userLocationOptions).https.onCall(async (data: F.NotificationsClear.Req, context): Promise<F.NotificationsClear.Res> => {
   const userId = context.auth!.uid
   const {index} = data || {}
   if (index !== undefined) {
@@ -582,7 +582,7 @@ export const notifications_clear = functions.https.onCall(async (data: F.Notific
 
 const FieldValue = admin.firestore.FieldValue
 
-export const fcm_manage = functions.https.onCall(async (data: F.FcmManage.Req, context): Promise<F.FcmManage.Res> => {
+export const fcm_manage = functions.runWith(userLocationOptions).https.onCall(async (data: F.FcmManage.Req, context): Promise<F.FcmManage.Res> => {
   if (!context.auth) {
     throw new functions.https.HttpsError('not-found', '')
   }

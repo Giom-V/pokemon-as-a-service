@@ -294,7 +294,7 @@ export const raid_create = functions.runWith(raidCreateOptions).https.onCall(asy
   } as any
 })
 
-export const raid_publicize = functions.https.onCall(async (data, context) => {
+export const raid_publicize = functions.runWith(raidCreateOptions).https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {raidId} = data
   const doc = await db.collection('raids').doc(raidId).get()
