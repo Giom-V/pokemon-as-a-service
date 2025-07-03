@@ -2,7 +2,7 @@ import {ItemId} from './items-list'
 import * as P from './gen/type-pokemon-ids'
 import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
-import { CATCH_CHARM_RBY, CATCH_CHARM_RSE } from './quests'
+import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from './quests'
 import { Pokemon } from './badge3'
 import { allTypePrizes } from './raid-prizes'
 
@@ -24,8 +24,8 @@ export type PwtTrainer =
   //   > Rocket
   'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
   'TRFlying' | 'TRElectric' | 'TRGround' | 'TRGhost' |
-  'TRNormal' | 'TRBug' | 'TRPoison' |
-  // 'TRPsychic' | 'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' | 'TRFairy' | 'TRDragon'
+  'TRNormal' | 'TRBug' | 'TRPoison' | 'TRPsychic'|
+  // 'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' | 'TRFairy' | 'TRDragon'
   // 'Archer' | 'Ariana' | 'Petrel' | 'Proton' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
@@ -41,14 +41,17 @@ export type PwtTrainer =
   'Sidney' | 'Phoebe' | 'Glacia' | 'Drake' |
   'Steven' | 'Tabitha' | 'Courtney' | 'Maxie' | 'Matt' | 'Shelly' | 'Archie' |
   'Zinnia' | 'Gabby and Ty' | 'Greta' | 'Tucker' | 'Noland' | 'Spenser' |
-  'Lucy' | 'Brandon' | 'Anabel'
+  'Lucy' | 'Brandon' | 'Anabel' |
 /*  'Team Cipher' | 'Team Snagem' ...
   */
- /*
+ 'Roark' | 'Gardenia' | 'Maylene' | 'Crasher Wake' |
+ 'Fantina' | 'Byron' | 'Candice' | 'Volkner' |
+ 'Aaron' | 'Bertha' | 'Flint' | 'Lucian' | 'Cynthia' |
+ 'Argenta' | 'Dahlia' | 'Darach' | 'Palmer' | 'Thorton' |
+ 'Looker' |
  'Diamond' | 'Pearl' | 'Platinum' |
- 'Mars' | 'Jupiter' | 'Saturn' | 'Cyrus' | 'Galaxy Scientist' |
- 'Gym Leadres' | 'E4' |'Brains'|
- */
+ 'Cheryl' | 'Riley' | 'Buck' | 'Mira' | 'Marley' |
+ 'Mars' | 'Jupiter' | 'Saturn' | 'Cyrus'
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -242,7 +245,12 @@ export const PwtDialogs: TPwtDialog = {
   TRPoison: {
     intro: "I have a toxic personality.",
     victory: "I'm full of venom.",
-    defeat: "I'm melting."
+    defeat: "This battle was so toxic."
+  },
+  TRPsychic: {
+    intro: "I am going to use my unseen power.",
+    victory: "I have blown your mind.",
+    defeat: "My mind is blown!"
   },
   Falkner: {
     intro: 'Are you ready for a sky-high fight?',
@@ -483,7 +491,162 @@ export const PwtDialogs: TPwtDialog = {
     intro: "I'm Anabel, reporting for this match.",
     victory: "I won, doing my duty.",
     defeat: "I didn't do my duty.",
-  }
+  },
+  Roark: {
+    intro: "I am ready to rock.",
+    victory: "You didn't rock.",
+    defeat: "You fought well.",
+  },
+  Gardenia: {
+    intro: "You'll be uprooted.",
+    victory: "You got cut down.",
+    defeat: "You really blossomed.",
+  },
+  Maylene: {
+    intro: "I will fight with honor.",
+    victory: "You need to focus.",
+    defeat: "You fought well.",
+  },
+  'Crasher Wake': {
+    intro: "I'm ready to charge.",
+    victory: "You got wiped out.",
+    defeat: "I crashed out.",
+  },
+  Fantina: {
+    intro: "Show me your Pokémon's moves.",
+    victory: "Your Pokémon were spooked.",
+    defeat: "You have impressive Pokémon.",
+  },
+  Byron: {
+    intro: "Steel yourself for a tough fight.",
+    victory: "You couldn't handle my metal.",
+    defeat: "My will was broken.",
+  },
+  Candice: {
+    intro: "I'm all fired up.",
+    victory: "Can't handle the cold?",
+    defeat: "I need to chill out.",
+  },
+  Volkner: {
+    intro: "Can you show me a good battle?",
+    victory: "You made me smile.",
+    defeat: "You showed me up.",
+  },
+  Aaron: {
+    intro: "Do you like creepy things?",
+    victory: "You got bugged out.",
+    defeat: "My bugs are all scattered.",
+  },
+  Bertha: {
+    intro: "I am as sturdy as the earth itself.",
+    victory: "Slow and steady wins.",
+    defeat: "I'm feeling tremors.",
+  },
+  Flint: {
+    intro: "Can you handle the heat?",
+    victory: "You got burned",
+    defeat: "I'm all burned out.",
+  },
+  Lucian: {
+    intro: "I meditated and am focused on winning.",
+    victory: "You seemed out of focus.",
+    defeat: "I need to meditate more.",
+  },
+  Cynthia: {
+    intro: "Are you prepared for a fight?",
+    victory: "You fought well, but it wasn't enough.",
+    defeat: "I can't believe I lost.",
+  },
+  Argenta: {
+    intro: "Time for a battle!",
+    victory: "Congrats to me.",
+    defeat: "Congrats to you.",
+  },
+  Dahlia: {
+    intro: "I don't care who wins.",
+    victory: "Que sera sera.",
+    defeat: "Que sera sera.",
+  },
+  Darach: {
+    intro: "I will fight for my lady.",
+    victory: "This victory is for you, my lady.",
+    defeat: "I am sorry, my lady.",
+  },
+  Palmer: {
+    intro: "I've got the home field advantage.",
+    victory: "You remind me of my kid.",
+    defeat: "You remind me of my kid.",
+  },
+  Thorton: {
+    intro: "I have calculated the odds of winning.",
+    victory: "The math always works.",
+    defeat: "You beat the odds this time.",
+  },
+  Looker: {
+    intro: "I am a member of the international police.",
+    victory: "My Pokémon are my partners.",
+    defeat: "My Pokémon need more training.",
+  },
+  Diamond: {
+    intro: "A fight? I just ate a big meal.",
+    victory: "I win the most on a full stomach.",
+    defeat: "I need a snack.",
+  },
+  Pearl: {
+    intro: "I'M READY TO BEAT YOU.",
+    victory: "I BEAT YOU. TIME TO COLLECT MY WINNINGS.",
+    defeat: "YOU BEAT ME? I NEED TO FINE YOU.",
+  },
+  Platinum: {
+    intro: "I'm determined to win.",
+    victory: "My Pokémon earned this victory.",
+    defeat: "Oh dear. Well, you did a good job.",
+  },
+  Cheryl: {
+    intro: "I'm here for a fun time.",
+    victory: "Oh wow, I had fun.",
+    defeat: "I lost but had a fun time.",
+  },
+  Riley: {
+    intro: "I work with my Pokémon's aura.",
+    victory: "You need to learn to harness your aura.",
+    defeat: "Your aura is strong.",
+  },
+  Buck: {
+    intro: "I am tough to beat.",
+    victory: "I work hard.",
+    defeat: "You worked harder than me.",
+  },
+  Mira: {
+    intro: "Okay, let's battle.",
+    victory: "My Pokémon fought well.",
+    defeat: "Your Pokémon fought well.",
+  },
+  Marley: {
+    intro: "A battle. Ready?",
+    victory: "Ha I beat you.",
+    defeat: "Ouch, you beat me.",
+  },
+  Mars: {
+    intro: "I am working for all of Team Galactic.",
+    victory: "This is one more victory for the boss.",
+    defeat: "I'm sorry Cyrus. I failed.",
+  },
+  Jupiter: {
+    intro: "I am working for all of Team Galactic.",
+    victory: "This is one more victory for the boss.",
+    defeat: "I'm sorry Cyrus. I failed.",
+  },
+  Saturn: {
+    intro: "I am working for all of Team Galactic.",
+    victory: "This is one more victory for the boss.",
+    defeat: "I'm sorry Cyrus. I failed.",
+  },
+  Cyrus: {
+    intro: "I dream of a world without the need for emotion.",
+    victory: "You got too emotional. That is why you lost.",
+    defeat: "You fought with great emotion, yet you won.",
+  },
 }
 
 type TPwtSelection = {
@@ -604,6 +767,10 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   TRPoison: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRPsychic: {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -798,6 +965,130 @@ export const PwtSelections: TPwtSelection = {
   Anabel: {
     trainerClass: ['ACE_TRAINER', 'HOENN'],
     requirement: CATCH_CHARM_RSE,
+  },
+  Roark: {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Gardenia: {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Maylene: {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  'Crasher Wake': {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Fantina: {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Byron: {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Candice: {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Volkner: {
+    trainerClass: ['GYM_LEADER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Looker: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Aaron: {
+    trainerClass: ['ELITE_FOUR', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Bertha: {
+    trainerClass: ['ELITE_FOUR', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Flint: {
+    trainerClass: ['ELITE_FOUR', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Lucian: {
+    trainerClass: ['ELITE_FOUR', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Cynthia: {
+    trainerClass: ['ELITE_FOUR', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Argenta: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Dahlia: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Darach: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Palmer: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Thorton: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Diamond: {
+    trainerClass: ['HERO', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Pearl: {
+    trainerClass: ['RIVAL', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Platinum: {
+    trainerClass: ['HERO', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Cheryl: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Riley: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Buck: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Mira: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Marley: {
+    trainerClass: ['ACE_TRAINER', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Mars: {
+    trainerClass: ['VILLAIN', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Jupiter: {
+    trainerClass: ['VILLAIN', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Saturn: {
+    trainerClass: ['VILLAIN', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
+  },
+  Cyrus: {
+    trainerClass: ['ELITE_VILLAIN', 'SINNOH'],
+    requirement: CATCH_CHARM_DPPT,
   },
 }
 
@@ -2654,7 +2945,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Qwilfish,
       ]
     }
-  },/*
+  },
   TRPsychic: {
     allPokemon: [{
       species: Pokemon(P.Medicham, {variant: 1}, [], [], ['💔']),
@@ -2711,8 +3002,14 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Malamar, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
     },],
-    // Meditite
-  },
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Meditite,
+      ]
+    }
+  },/*
   TRRock: {
     allPokemon:[{
       species: Pokemon(P.Sudowoodo, {variant: 1}, [], [], ['💔']),
@@ -4934,6 +5231,1117 @@ export const PwtBattles: TPwtBattle = {
       item: [],
       pokegearId: gold10P('PKGR_ANABEL', 'PKGR_ANABEL_GOLD'),
     }
+  },
+  Roark: {
+    allPokemon: [{
+      species: Pokemon(P.Golem, {variant:1}),
+      heldItem: 'passho',
+    },{
+      species: Pokemon(P.Onix, {variant:1}),
+      heldItem: 'rindo'
+    },{
+      species: Pokemon(P.Rampardos, {variant:1}),
+      heldItem: 'salac'
+    },{
+      species: Pokemon(P.Aerodactyl, {variant:1}),
+      heldItem: 'scopelens'
+    },{
+      species: Pokemon(P.Probopass, {variant:1}),
+      heldItem: 'chople',
+    },{
+      species: Pokemon(P.Tyranitar, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Sudowoodo, {variant:1}),
+    },{
+      species: Pokemon(P.Relicanth, {variant:1}),
+      heldItem: 'ganlon'
+    },{
+      species: Pokemon(P.Archeops, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Crustle, {variant:1}),
+      heldItem: 'powerherb'
+    },{
+      species: Pokemon(P.Armaldo, {variant:1}),
+      heldItem: 'sitrus'
+    },],
+    prizes: {
+      item: ['tm-Stone Edge'],
+      pokegearId: gold10P('PKGR_ROARK', 'PKGR_ROARK_GOLD'),
+    }
+  },
+  Gardenia: {
+    allPokemon: [{
+      species: Pokemon(P.Cherrim, {variant:2,form:'sunshine'}),
+      heldItem: 'grassgem'
+    },{
+      species: Pokemon(P.Torterra, {variant:2}),
+      heldItem: 'yache'
+    },{
+      species: Pokemon(P.Roserade, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Jumpluff, {variant:2}),
+      // heldItem: 'heatrock'
+    },{
+      species: Pokemon(P.Bellossom, {variant:2}),
+    },{
+      species: Pokemon(P.Carnivine, {variant:2}),
+      heldItem: 'liechi'
+    },{
+      species: Pokemon(P.Tangrowth, {variant:2}),
+      heldItem: 'salac'
+    },{
+      species: Pokemon(P.Leafeon, {variant:2}),
+      heldItem: 'occa'
+    },{
+      species: Pokemon(P.Tropius, {variant:2}),
+      // heldItem: 'heatrock'
+    },{
+      species: Pokemon(P.Breloom, {variant:2}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Sunflora, {variant:2}),
+      heldItem: 'choicescarf'
+    },{
+      // Masters EX
+      species: Pokemon(P.Dhelmise, {variant:2}),
+    },{
+      // anime
+      species: Pokemon(P.Cacnea, {variant:2}),
+    },],
+    prizes: {
+      item: ['tm-Leaf Storm'],
+      pokegearId: gold10P('PKGR_GARDENIA', 'PKGR_GARDENIA_GOLD'),
+    }
+  },
+  Maylene: {
+    allPokemon: [{
+      species: Pokemon(P.Medicham, {variant:3}),
+      heldItem: 'kasib'
+    },{
+      species: Pokemon(P.Machamp, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Lucario, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Hitmontop, {variant:3}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Breloom, {variant:3}),
+      heldItem: 'toxicorb'
+    },{
+      species: Pokemon(P.Infernape, {variant:3}),
+      heldItem: 'firegem'
+    },{
+      species: Pokemon(P.Toxicroak, {variant:3}),
+      heldItem: 'payapa'
+    },{
+      species: Pokemon(P.Gallade, {variant:3}),
+      heldItem: 'coba'
+    },],
+    prizes: {
+      item: ['tm-Close Combat'],
+      pokegearId: gold10P('PKGR_MAYLENE', 'PKGR_MAYLENE_GOLD'),
+    }
+  },
+  'Crasher Wake': {
+    allPokemon: [{
+      species: Pokemon(P.Floatzel, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Gyarados, {variant:4}),
+      heldItem: 'wacan'
+    },{
+      species: Pokemon(P.Quagsire, {variant:4}),
+      heldItem: 'rindo'
+    },{
+      species: Pokemon(P.Sharpedo, {variant:4}),
+    },{
+      species: Pokemon(P.Ludicolo, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Empoleon, {variant:4}),
+      heldItem: 'petaya'
+    },{
+      species: Pokemon(P.Lumineon, {variant:4}),
+      heldItem: 'icegem'
+    },{
+      species: Pokemon(P.Gastrodon, {variant:4}),
+      heldItem: 'apicot'
+    },{
+      species: Pokemon(P.Poliwrath, {variant:4}),
+      heldItem:  'salac'
+    },{
+      species: Pokemon(P.Politoed, {variant:4}),
+      // heldItem: 'damprock'
+    },{
+      species: Pokemon(P.Kingdra, {variant:4}),
+      heldItem: 'chesto'
+    },{
+      species: Pokemon(P.Huntail, {variant:4}),
+      heldItem: 'focusband'
+    },],
+    prizes: {
+      item: ['tm-Brine'],
+      pokegearId: gold10P('PKGR_CRASHERWAKE', 'PKGR_CRASHERWAKE_GOLD'),
+    }
+  },
+  Fantina: {
+    allPokemon: [{
+      species: Pokemon(P.Drifblim, {variant:1}),
+      heldItem: 'flyinggem'
+    },{
+      species: Pokemon(P.Gengar, {variant:1}),
+      heldItem: 'psychicgem'
+    },{
+      species: Pokemon(P.Mismagius, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Dusknoir, {variant:1}),
+      heldItem: 'apicot'
+    },{
+      species: Pokemon(P.Banette, {variant:1}),
+      heldItem: 'ironball'
+    },{
+      species: Pokemon(P.Spiritomb, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Rotom, {variant:1}),
+      heldItem: 'electricgem'
+    },{
+      species: Pokemon(P.Jellicent, {variant:1}),
+      heldItem: 'ghostgem'
+    },{
+      species: Pokemon(P.Giratina, {variant:1}),
+      heldItem: 'ghostgem'
+    },{
+      species: Pokemon(P.Froslass, {variant:1}),
+      heldItem: 'focusband'
+    },],
+    prizes: {
+      item: ['tm-Shadow Claw'],
+      pokegearId: gold10P('PKGR_FATIMA', 'PKGR_FATIMA_GOLD'),
+    }
+  },
+  Byron: {
+    allPokemon: [{
+      species: Pokemon(P.Bronzong, {variant:2}),
+      heldItem: 'ironball'
+    },{
+      species: Pokemon(P.Steelix, {variant:2}),
+      heldItem: 'passho'
+    },{
+      species: Pokemon(P.Bastiodon, {variant:2}),
+      heldItem: 'chesto'
+    },{
+      species: Pokemon(P.Magnezone, {variant:2}),
+      heldItem: 'shuca'
+    },{
+      species: Pokemon(P.Skarmory, {variant:2}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Aggron, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Forretress, {variant:2}),
+      heldItem: 'lightclay'
+    },{
+      species: Pokemon(P.Excadrill, {variant:2}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Empoleon, {variant:2}),
+      heldItem: 'expertbelt'
+    },],
+    prizes: {
+      item: ['tm-Flash Cannon'],
+      pokegearId: gold10P('PKGR_BYRON', 'PKGR_BYRON_GOLD'),
+    }
+  },
+  Candice: {
+    allPokemon: [{
+      species: Pokemon(P.Abomasnow, {variant:3}),
+      heldItem: 'occa'
+    },{
+      species: Pokemon(P.Weavile, {variant:3}),
+      heldItem: 'chople'
+    },{
+      species: Pokemon(P.Medicham, {variant:3}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Froslass, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Mamoswine, {variant:3}),
+      heldItem: 'liechi'
+    },{
+      species: Pokemon(P.Glaceon, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Glalie, {variant:3}),
+      heldItem: 'rockgem'
+    },{
+      species: Pokemon(P.Jynx, {variant:3}),
+      heldItem: 'focusband'
+    },{
+      // Masters EX
+      species: Pokemon(P.Darmanitan, {variant:3,form:'galarian'}),
+    },],
+    prizes: {
+      item: ['tm-Ice Shard'],
+      pokegearId: gold10P('PKGR_CANDICE', 'PKGR_CANDICE_GOLD'),
+    }
+  },
+  Volkner: {
+    allPokemon: [{
+      species: Pokemon(P.Raichu, {variant:4}),
+      heldItem: 'grassgem'
+    },{
+      species: Pokemon(P.Ambipom, {variant:4}),
+      heldItem: 'chople'
+    },{
+      species: Pokemon(P.Octillery, {variant:4}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Luxray, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Electivire, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Jolteon, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Lanturn, {variant:4}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Rotom, {variant:4}),
+      heldItem: 'colbur'
+    },{
+      species: Pokemon(P.Electrode, {variant:4}),
+      heldItem: 'electricgem'
+    },{
+      species: Pokemon(P.Rotom, {variant:4,form:'fan'}),
+      heldItem: 'kingsrock'
+    },{
+      species: Pokemon(P.Eelektross, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Galvantula, {variant:4}),
+      heldItem: 'occa'
+    },{
+      species: Pokemon(P.Zebstrika, {variant:4}),
+      heldItem: 'lum'
+    },{
+      species: Pokemon(P.Pelipper, {variant:4}),
+      // heldItem: 'damprock'
+    },],
+    prizes: {
+      item: ['tm-Charge Beam'],
+      pokegearId: gold10P('PKGR_VOLKNER', 'PKGR_VOLKNER_GOLD'),
+    }
+  },
+  Aaron: {
+    allPokemon: [{
+      species: Pokemon(P.Dustox, {variant:1}),
+      heldItem: 'blacksludge'
+    },{
+      species: Pokemon(P.Beautifly, {variant:1}),
+      heldItem: 'wiseglasses'
+    },{
+      species: Pokemon(P.Vespiquen, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Heracross, {variant:1}),
+      heldItem: 'flameorb'
+    },{
+      species: Pokemon(P.Drapion, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Yanmega, {variant:1}),
+      heldItem: 'wiseglasses'
+    },{
+      species: Pokemon(P.Scizor, {variant:1}),
+      heldItem: 'occa'
+    },{
+      species: Pokemon(P.Flygon, {variant:1}),
+      heldItem: 'wiseglasses'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_AARON', 'PKGR_AARON_GOLD'),
+    }
+  },
+  Bertha: {
+    allPokemon: [{
+      species: Pokemon(P.Hippowdon, {variant:2,gender:'female'}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Quagsire, {variant:2}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Sudowoodo, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Golem, {variant:2}),
+      heldItem: 'softsand'
+    },{
+      species: Pokemon(P.Whiscash, {variant:2}),
+      heldItem: 'rindo'
+    },{
+      species: Pokemon(P.Gliscor, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Rhyperior, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Mamoswine, {variant:2}),
+      heldItem: 'nevermeltice'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BERTHA', 'PKGR_BERTHA_GOLD'),
+    }
+  },
+  Flint: {
+    allPokemon: [{
+      species: Pokemon(P.Rapidash, {variant:3}),
+      heldItem: 'widelens'
+    },{
+      species: Pokemon(P.Steelix, {variant:3}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Drifblim, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Lopunny, {variant:3}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Infernape, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Houndoom, {variant:3}),
+      heldItem: 'wiseglasses'
+    },{
+      species: Pokemon(P.Flareon, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Magmortar, {variant:3}),
+      heldItem: 'lum'
+    },{
+      species: Pokemon(P.Ninetales, {variant:3}),
+      // heldItem: 'heatrock'
+    },{
+      species: Pokemon(P.Arcanine, {variant:3}),
+      heldItem: 'shuca'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_FLINT', 'PKGR_FLINT_GOLD'),
+    }
+  },
+  Lucian: {
+    allPokemon: [{
+      species: Pokemon(P.Mr_Mime, {variant:4}),
+      heldItem: 'lightclay'
+    },{
+      species: Pokemon(P.Girafarig, {variant:4}),
+      heldItem: 'mentalherb'
+    },{
+      species: Pokemon(P.Medicham, {variant:4}),
+      heldItem: 'muscleband'
+    },{
+      species: Pokemon(P.Alakazam, {variant:4}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Bronzong, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Espeon, {variant:4}),
+      heldItem: 'mentalherb'
+    },{
+      species: Pokemon(P.Gallade, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Slowbro, {variant:4}),
+      heldItem: 'leftovers'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_LUCIAN', 'PKGR_LUCIAN_GOLD'),
+    }
+  },
+  Cynthia: {
+    allPokemon: [{
+      species: Pokemon(P.Spiritomb, {variant:5}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Roserade, {variant:5}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Gastrodon, {variant:5,form:'west_sea'}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Lucario, {variant:5}),
+      heldItem: 'wiseglasses'
+    },{
+      species: Pokemon(P.Milotic, {variant:5}),
+      heldItem: 'flameorb'
+    },{
+      species: Pokemon(P.Garchomp, {variant:5}),
+      heldItem: 'yache'
+    },{
+      species: Pokemon(P.Togekiss, {variant:5}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Eelektross, {variant:5}),
+    },{
+      species: Pokemon(P.Braviary, {variant:5}),
+    },{
+      species: Pokemon(P.Glaceon, {variant:5}),
+    },{
+      species: Pokemon(P.Porygon_Z, {variant:5}),
+      heldItem: 'expertbelt'
+    },{
+      // MASTERS EX
+      species: Pokemon(P.Garchomp, {variant:5}),
+      heldItem: 'garchompite'
+    },{
+      species: Pokemon(P.Kommo_o, {variant:5}),
+    },{
+      species: Pokemon(P.Giratina, {variant:5,form:'altered'}),
+    },{
+      // Via TCG
+      species: Pokemon(P.Rayquaza, {variant:5}),
+    },{
+      species: Pokemon(P.Lickilicky, {variant:5}),
+    },{
+      species: Pokemon(P.Altaria, {variant:5}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CYNTHIA', 'PKGR_CYNTHIA_GOLD'),
+    }
+  },
+  Looker: {
+    allPokemon: [{
+      species: Pokemon(P.Croagunk, {variant:1}),
+    },{
+      species: Pokemon(P.Croagunk, {variant:2}),
+    },{
+      species: Pokemon(P.Croagunk, {variant:3}),
+    },{
+      species: Pokemon(P.Croagunk, {variant:4}),
+    },{
+      species: Pokemon(P.Croagunk, {variant:5}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_LOOKER', 'PKGR_LOOKER_GOLD'),
+    }
+  },
+  Argenta: {
+    allPokemon: [{
+      // In Masters EX
+      species: Pokemon(P.Skarmory, {variant:1}),
+      heldItem: 'dynamaxband'
+    },{
+      // In Adventures
+      species: Pokemon(P.Dragonite, {variant:1}),
+    },{
+      // In TCG
+      species: Pokemon(P.Drifblim, {variant:1}),
+    },{
+      species: Pokemon(P.Butterfree, {variant:1}),
+    },{
+      // Basically random
+      // See Group 4
+      species: Pokemon(P.Venusaur, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Charizard, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Blastoise, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Ninetales, {variant:1}),
+      heldItem: 'whiteherb'
+    },{
+      species: Pokemon(P.Golduck, {variant:1}),
+      heldItem: 'petaya'
+    },{
+      species: Pokemon(P.Arcanine, {variant:1}),
+      heldItem: 'razorclaw'
+    },{
+      species: Pokemon(P.Poliwrath, {variant:1}),
+      heldItem: 'zoomlens'
+    },{
+      species: Pokemon(P.Machamp, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Tentacruel, {variant:1}),
+      heldItem: 'brightpowder'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ARGENTA', 'PKGR_ARGENTA_GOLD'),
+    }
+  },
+  Dahlia: {
+    allPokemon: [{
+      species: Pokemon(P.Dusknoir, {variant:2}),
+    },{
+      species: Pokemon(P.Medicham, {variant:2}),
+    },{
+      species: Pokemon(P.Ludicolo, {variant:2}),
+      heldItem: 'dynamaxband'
+    },{
+      species: Pokemon(P.Zapdos, {variant:2}),
+    },{
+      species: Pokemon(P.Blaziken, {variant:2}),
+    },{
+      species: Pokemon(P.Togekiss, {variant:2}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_DAHLIA', 'PKGR_DAHLIA_GOLD'),
+    }
+  },
+  Darach: {
+    allPokemon: [{
+      species: Pokemon(P.Houndoom, {variant:3}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Empoleon, {variant:3}),
+      heldItem: 'razorclaw'
+    },{
+      species: Pokemon(P.Staraptor, {variant:3}),
+      heldItem: 'kingsrock'
+    },{
+      species: Pokemon(P.Entei, {variant:3}),
+      heldItem: 'shuca'
+    },{
+      species: Pokemon(P.Gallade, {variant:3}),
+      heldItem: 'scopelens'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_DARACH', 'PKGR_DARACH_GOLD'),
+    }
+  },
+  Palmer: {
+    allPokemon: [{
+      species: Pokemon(P.Milotic, {variant:4}),
+      heldItem: 'salac'
+    },{
+      species: Pokemon(P.Rhyperior, {variant:4}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Dragonite, {variant:4}),
+      heldItem: 'widelens'
+    },{
+      species: Pokemon(P.Regigigas, {variant:4}),
+      heldItem: 'chople'
+    },{
+      species: Pokemon(P.Heatran, {variant:4}),
+      heldItem: 'brightpowder'
+    },{
+      species: Pokemon(P.Cresselia, {variant:4}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Regigigas, {variant:4}),
+      heldItem: 'dynamaxband'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_PALMER', 'PKGR_PALMER_GOLD'),
+    }
+  },
+  Thorton: {
+    allPokemon: [{
+      species: Pokemon(P.Bronzong, {variant:5}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:5}),
+    },{
+      species: Pokemon(P.Tyranitar, {variant:5}),
+    },{
+      species: Pokemon(P.Ledian, {variant:5}),
+    },{
+      species: Pokemon(P.Ursaring, {variant:5}),
+    },{
+      species: Pokemon(P.Electivire, {variant:5}),
+    },{
+      species: Pokemon(P.Skarmory, {variant:5}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_THORTON', 'PKGR_THORTON_GOLD'),
+    }
+  },
+  Diamond: {
+    allPokemon: [{
+      species: Pokemon(P.Snorlax, {variant:1}),
+    },{
+      species: Pokemon(P.Torterra, {variant:1}),
+    },{
+      species: Pokemon(P.Bastiodon, {variant:1}),
+    },{
+      species: Pokemon(P.Lickilicky, {variant:1}),
+    },{
+      species: Pokemon(P.Mamoswine, {variant:1}),
+    },{
+      species: Pokemon(P.Regigigas, {variant:1}),
+    },{
+      species: Pokemon(P.Rotom, {variant:1,form:'fan'}),
+    },{
+      // DPPt
+      species: Pokemon(P.Clefable, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Alakazam, {variant:1}),
+    },{
+      species: Pokemon(P.Mothim, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Magmortar, {variant:1}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Gallade, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Tangrowth, {variant:1}),
+      heldItem: 'lum'
+    },{
+      species: Pokemon(P.Milotic, {variant:1}),
+      heldItem: 'flameorb'
+    },{
+      species: Pokemon(P.Gliscor, {variant:1}),
+      heldItem: 'toxicorb'
+    },{
+      species: Pokemon(P.Cradily, {variant:1}),
+      heldItem: 'bigroot'
+    },{
+      species: Pokemon(P.Glaceon, {variant:1}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Rotom, {variant:1,form:'heat'}),
+      heldItem: 'choicespecs'
+    },{
+      species: Pokemon(P.Tauros, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Dusknoir, {variant:1}),
+      heldItem: 'lum'
+    },{
+      species: Pokemon(P.Flareon, {variant:1}),
+      heldItem: 'toxicorb'
+    },{
+      species: Pokemon(P.Rampardos, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Rotom, {variant:1,form:'wash'}),
+      heldItem: 'choicespecs'
+    },{
+      species: Pokemon(P.Dunsparce, {variant:1}),
+      heldItem: 'kingsrock'
+    },{
+      species: Pokemon(P.Absol, {variant:1}),
+      heldItem: 'razorclaw'
+    },{
+      species: Pokemon(P.Kabutops, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Espeon, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Rotom, {variant:1,form:'mow'}),
+      heldItem: 'choicespecs'
+    },{
+      species: Pokemon(P.Porygon_Z, {variant:1}),
+      heldItem: 'silkscarf'
+    },{
+      // Masters EX
+      species: Pokemon(P.Dialga, {variant:1}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_DIAMOND', 'PKGR_DIAMOND_GOLD'),
+    }
+  },
+  Pearl: {
+    allPokemon: [{
+      species: Pokemon(P.Chatot, {variant:2}),
+    },{
+      species: Pokemon(P.Infernape, {variant:2}),
+    },{
+      species: Pokemon(P.Luxray, {variant:2}),
+    },{
+      species: Pokemon(P.Floatzel, {variant:2}),
+      heldItem: 'quickclaw'
+    },{
+      species: Pokemon(P.Tauros, {variant:2}),
+    },{
+      species: Pokemon(P.Dugtrio, {variant:2}),
+    },{
+      species: Pokemon(P.Staraptor, {variant:2}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Roserade, {variant:2}),
+      heldItem: 'blacksludge'
+    },{
+      species: Pokemon(P.Heracross, {variant:2}),
+      heldItem: 'heracrossite'
+    },{
+      species: Pokemon(P.Snorlax, {variant:2}),
+    },{
+      species: Pokemon(P.Rapidash, {variant:2}),
+      heldItem: 'expertbelt'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_PEARL', 'PKGR_PEARL_GOLD'),
+    }
+  },
+  Platinum: {
+    allPokemon: [{
+      species: Pokemon(P.Rapidash, {variant:3}),
+    },{
+      species: Pokemon(P.Empoleon, {variant:3}),
+    },{
+      species: Pokemon(P.Lopunny, {variant:3}),
+      heldItem: 'laggingtail'
+    },{
+      species: Pokemon(P.Froslass, {variant:3}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Cherrim, {variant:3}),
+    },{
+      species: Pokemon(P.Pachirisu, {variant:3}),
+    },{
+      // Anime
+      species: Pokemon(P.Mamoswine, {variant:3}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Togekiss, {variant:3}),
+      heldItem: 'lum'
+    },{
+      species: Pokemon(P.Typhlosion, {variant:3}),
+      heldItem: 'choicescarf'
+    },{
+      // DPPt
+      species: Pokemon(P.Clefable, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Alakazam, {variant:3}),
+    },{
+      species: Pokemon(P.Wormadam, {variant:3,form:'plant'}),
+      heldItem: 'whiteherb'
+    },{
+      species: Pokemon(P.Wormadam, {variant:3,form:'trash'}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Wormadam, {variant:3,form:'sandy'}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Tangrowth, {variant:3}),
+      heldItem: 'choicespecs'
+    },{
+      species: Pokemon(P.Magmortar, {variant:3}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Milotic, {variant:3}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Bellossom, {variant:3}),
+      heldItem: 'persim'
+    },{
+      species: Pokemon(P.Crobat, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Arcanine, {variant:3}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Mr_Mime, {variant:3}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Blastoise, {variant:3}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Lickilicky, {variant:3}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Honchkrow, {variant:3}),
+      heldItem: 'scopelens'
+    },{
+      species: Pokemon(P.Gorebyss, {variant:3}),
+      heldItem: 'wiki'
+    },{
+      species: Pokemon(P.Sceptile, {variant:3}),
+      heldItem: 'whiteherb'
+    },{
+      species: Pokemon(P.Ambipom, {variant:3}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Alcremie, {variant:3}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Oricorio, {variant:3,form:'sensu'}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Cresselia, {variant:3}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_PLATINUM', 'PKGR_PLATINUM_GOLD'),
+    }
+  },
+  Cheryl: {
+    allPokemon: [{
+      species: Pokemon(P.Blissey, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Wobbuffet, {variant:1}),
+    },{
+      species: Pokemon(P.Drifblim, {variant:1}),
+    },{
+      species: Pokemon(P.Hariyama, {variant:1}),
+    },{
+      species: Pokemon(P.Wailord, {variant:1}),
+    },{
+      // Anime
+      species: Pokemon(P.Wormadam, {variant:1,form:'trash'}),
+    },{
+      species: Pokemon(P.Wormadam, {variant:1,form:'plant'}),
+    },{
+      species: Pokemon(P.Wormadam, {variant:1,form:'sandy'}),
+    },{
+      species: Pokemon(P.Mothim, {variant:1}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CHERYL', 'PKGR_CHERYL_GOLD'),
+    }
+  },
+  Riley: {
+    allPokemon: [{
+      species: Pokemon(P.Absol, {variant:2}),
+    },{
+      species: Pokemon(P.Ursaring, {variant:2}),
+    },{
+      species: Pokemon(P.Metagross, {variant:2}),
+    },{
+      species: Pokemon(P.Salamence, {variant:2}),
+    },{
+      species: Pokemon(P.Lucario, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Lucario, {variant:2}),
+      heldItem: 'dynamaxband'
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_RILEY', 'PKGR_RILEY_GOLD'),
+    }
+  },
+  Mira: {
+    allPokemon: [{
+      species: Pokemon(P.Porygon_Z, {variant:3}),
+    },{
+      species: Pokemon(P.Gengar, {variant:3}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:3}),
+    },{
+      species: Pokemon(P.Togekiss, {variant:3}),
+    },{
+      species: Pokemon(P.Alakazam, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      // anime
+      species: Pokemon(P.Sandslash, {variant:3}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MIRA', 'PKGR_MIRA_GOLD'),
+    }
+  },
+  Buck: {
+    allPokemon: [{
+      species: Pokemon(P.Shuckle, {variant:4}),
+    },{
+      species: Pokemon(P.Umbreon, {variant:4}),
+    },{
+      species: Pokemon(P.Torkoal, {variant:4}),
+    },{
+      species: Pokemon(P.Dusknoir, {variant:4}),
+    },{
+      species: Pokemon(P.Claydol, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Mantine, {variant:4}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BUCK', 'PKGR_BUCK_GOLD'),
+    }
+  },
+  Marley: {
+    allPokemon: [{
+      species: Pokemon(P.Ninjask, {variant:5}),
+    },{
+      species: Pokemon(P.Electrode, {variant:5}),
+    },{
+      species: Pokemon(P.Crobat, {variant:5}),
+    },{
+      species: Pokemon(P.Weavile, {variant:5}),
+    },{
+      species: Pokemon(P.Arcanine, {variant:5}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Shaymin, {variant:5}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MARLEY', 'PKGR_MARLEY_GOLD'),
+    }
+  },
+  Mars: {
+    allPokemon: [{
+      species: Pokemon(P.Crobat, {variant:1}),
+    },{
+      species: Pokemon(P.Bronzong, {variant:1}),
+    },{
+      species: Pokemon(P.Purugly, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      // Adventures
+      species: Pokemon(P.Electivire, {variant:1}),
+    },{
+      species: Pokemon(P.Yanmega, {variant:1}),
+    },{
+      // Diamond and Pearl Adventure
+      species: Pokemon(P.Kangaskhan, {variant:1}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:1}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MARS', 'PKGR_MARS_GOLD'),
+    }
+  },
+  Jupiter: {
+    allPokemon: [{
+      species: Pokemon(P.Crobat, {variant:2}),
+    },{
+      species: Pokemon(P.Bronzong, {variant:2}),
+    },{
+      species: Pokemon(P.Skuntank, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      // Adventures
+      species: Pokemon(P.Sableye, {variant:2}),
+    },{
+      species: Pokemon(P.Gastrodon, {variant:2}),
+    },{
+      species: Pokemon(P.Tangrowth, {variant:2}),
+    },{
+      // Diamond and Pearl Adventure
+      species: Pokemon(P.Toxicroak, {variant:2}),
+    },{
+      // TCG
+      species: Pokemon(P.Probopass, {variant:2}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_JUPITER', 'PKGR_JUPITER_GOLD'),
+    }
+  },
+  Saturn: {
+    allPokemon: [{
+      species: Pokemon(P.Crobat, {variant:3}),
+    },{
+      species: Pokemon(P.Bronzong, {variant:3}),
+    },{
+      species: Pokemon(P.Toxicroak, {variant:3}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Alakazam, {variant:3}),
+      // heldItem: 'damprock'
+    },{
+      // Adventures
+      species: Pokemon(P.Octillery, {variant:3}),
+    },{
+      // Diamond and Pearl Adventure
+      species: Pokemon(P.Gallade, {variant:3}),
+    },{
+      species: Pokemon(P.Rhyperior, {variant:3}),
+    },{
+      species: Pokemon(P.Magmortar, {variant:3}),
+    },{
+      // via tcg
+      species: Pokemon(P.Ambipom, {variant:3}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SATURN', 'PKGR_SATURN_GOLD'),
+    }
+  },
+  Cyrus: {
+    allPokemon: [{
+      species: Pokemon(P.Honchkrow, {variant:4}),
+      heldItem: 'scopelens'
+    },{
+      species: Pokemon(P.Gyarados, {variant:4}),
+      heldItem: 'wacan'
+    },{
+      species: Pokemon(P.Crobat, {variant:4}),
+      heldItem: 'quickclaw'
+    },{
+      species: Pokemon(P.Weavile, {variant:4}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Houndoom, {variant:4}),
+    },{
+      species: Pokemon(P.Dialga, {variant:4}),
+    },{
+      species: Pokemon(P.Palkia, {variant:4}),
+    },{
+      species: Pokemon(P.Darkrai, {variant:4}),
+    },{
+      // Manga
+      species: Pokemon(P.Probopass, {variant:4}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:4}),
+    },{
+      // tcg
+      species: Pokemon(P.Electrode, {variant:4}),
+    },{
+      species: Pokemon(P.Absol, {variant:4}),
+    },{
+      species: Pokemon(P.Arcanine, {variant:4}),
+    },{
+      species: Pokemon(P.Camerupt, {variant:4}),
+    },{
+      species: Pokemon(P.Charizard, {variant:4}),
+    },{
+      species: Pokemon(P.Crawdaunt, {variant:4}),
+    },{
+      species: Pokemon(P.Sableye, {variant:4}),
+    },{
+      species: Pokemon(P.Chatot, {variant:4}),
+    },{
+      species: Pokemon(P.Manectric, {variant:4}),
+    },{
+      species: Pokemon(P.Raticate, {variant:4}),
+    },{
+      species: Pokemon(P.Zapdos, {variant:4}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CYRUS', 'PKGR_CYRUS_GOLD'),
+    }
   }
   //#region End of PWT Battles
 }
@@ -4967,11 +6375,11 @@ function buildSystemPrompt(name: string, content: string) {
     You know Pokemon generally. Use this data to answer questions as ${name}.`
 }
 
-function buildGoldCard(origKey, body: string, goldImage?: string): TradingCardRegistrant {
+function buildGoldCard(origKey, goldBody?: string, goldImage?: string): TradingCardRegistrant {
   return {
     ...TradingCardRegistry[origKey],
     color: 'gold',
-    body,
+    body: goldBody ?? TradingCardRegistry[origKey].body,
     image: goldImage ?? TradingCardRegistry[origKey].image,
   }
 }
@@ -5373,223 +6781,500 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
       You must identify yourself as either Tate or Lisa depending on who is replying.`)
   },
   PKGR_WALLACE: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
+    key: 'wallace', name: 'Wallace', subtitle: 'Champion',
     body: 'The champion of the sea.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    color: 'silver', image: '/images/sprites/trading/wallace-silver.png', pic: '/images/sprites/quests/face-wallace.png',
     description: 'Ask them about Pokémon.',
     suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    systemPrompt: buildSystemPrompt('Wallace', `You live in Sootopolis City.
+      You love the sea. You are the champion of Hoenn.`)
   },
   PKGR_JUAN: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    key: 'juan', name: 'Juan', subtitle: 'Gym Leader',
+    body: 'The commander of the sea.',
+    color: 'silver', image: '/images/sprites/trading/juan-silver.png', pic: '/images/sprites/quests/face-juan.png',
     description: 'Ask them about Pokémon.',
     suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    systemPrompt: buildSystemPrompt('Juan', `the gym leader of Sootopolis City.`)
   },
   PKGR_WALLY: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    key: 'wally', name: 'Wally', subtitle: 'Rival',
+    body: 'A kid with a touching background.',
+    color: 'silver', image: '/images/sprites/trading/wally-silver.png', pic: '/images/sprites/quests/face-wally.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Ralts'],
+    systemPrompt: buildSystemPrompt('Wally', `a trainer who lives in Hoenn.`)
   },
   PKGR_RUBY: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    key: 'ruby', name: 'Ruby', subtitle: 'Pokédex Holder',
+    body: 'A champion of Pokémon contests.',
+    color: 'silver', image: '/images/sprites/trading/ruby-silver.png', pic: '/images/sprites/quests/face-ruby.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Swampert'],
+    systemPrompt: buildSystemPrompt('Ruby', `a kid from Littleroot Town in Hoenn.
+      Your dad is the gym leader Norman. You like Pokémon contests.`)
   },
   PKGR_SAPPHIRE: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    key: 'sapphire', name: 'Sapphire', subtitle: 'Pokédex Holder',
+    body: 'Has collected 8 Hoenn badges.',
+    color: 'silver', image: '/images/sprites/trading/sapphire-silver.png', pic: '/images/sprites/quests/face-sapphire.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Blaziken'],
+    systemPrompt: buildSystemPrompt('Sapphire', `a kid from Littleroot Town in Hoenn.
+      You like gym battles.`)
   },
   PKGR_EMERALD: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    key: 'emerald', name: 'Emerald', subtitle: 'Pokédex Holder',
+    body: 'A champion of the Battle Frontier.',
+    color: 'silver', image: '/images/sprites/trading/emerald-silver.png', pic: '/images/sprites/quests/face-emerald.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Sceptile'],
+    systemPrompt: buildSystemPrompt('Emerald', `You are an orphan. You are
+      very familiar with Pokémon ecosystems. You have completed the Battle Frontier.`)
+  },
+  PKGR_SIDNEY: {
+    key: 'sidney', name: 'Sidney', subtitle: 'Elite Four',
+    body: 'The cool guy of Dark-types.',
+    color: 'silver', image: '/images/sprites/trading/sidney-silver.png', pic: '/images/sprites/quests/face-sidney.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Mightyena'],
+    systemPrompt: buildSystemPrompt('Sidney', `An Elite Four member specializing in Dark-types.`)
+  },
+  PKGR_PHOEBE: {
+    key: 'phoebe', name: 'Phoebe', subtitle: 'Elite Four',
+    body: 'The lady of Ghost-types.',
+    color: 'silver', image: '/images/sprites/trading/phoebe-silver.png', pic: '/images/sprites/quests/face-phoebe.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Banette'],
+    systemPrompt: buildSystemPrompt('Phoebe', `An Elite Four member specializing in Ghost-types.`)
+  },
+  PKGR_GLACIA: {
+    key: 'glacia', name: 'Glacia', subtitle: 'Elite Four',
+    body: 'The mighty glacier of Ice-types.',
+    color: 'silver', image: '/images/sprites/trading/glacia-silver.png', pic: '/images/sprites/quests/face-glacia.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Glalie'],
+    systemPrompt: buildSystemPrompt('Glacia', `An Elite Four member specializing in Ice-types.`)
+  },
+  PKGR_DRAKE: {
+    key: 'drake', name: 'Drake', subtitle: 'Elite Four',
+    body: 'The pirate of Dragon-types.',
+    color: 'silver', image: '/images/sprites/trading/drake-silver.png', pic: '/images/sprites/quests/face-drake.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Salamence'],
+    systemPrompt: buildSystemPrompt('Drake', `An Elite Four member specializing in Dragon-types.`)
+  },
+  PKGR_STEVEN: {
+    key: 'steven', name: 'Steven', subtitle: 'Champion',
+    body: 'The heir to the Stone fortune.',
+    color: 'silver', image: '/images/sprites/trading/steven-silver.png', pic: '/images/sprites/quests/face-steven.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Metagross'],
+    systemPrompt: buildSystemPrompt('Steven', `You retired from being the Hoenn champion to explore
+      archaeology.`)
+  },
+  PKGR_TABITHA: {
+    key: 'tabitha', name: 'Tabitha', subtitle: 'Team Magma',
+    body: 'An admin of Team Magma.',
+    color: 'silver', image: '/images/sprites/trading/tabitha-silver.png', pic: '/images/sprites/quests/face-tabitha.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Torkoal'],
+    systemPrompt: buildSystemPrompt('Tabitha', `An angry man who is in Team Magma.`)
+  },
+  PKGR_COURTNEY: {
+    key: 'courtney', name: 'Courtney', subtitle: 'Team Magma',
+    body: 'An admin of Team Magma.',
+    color: 'silver', image: '/images/sprites/trading/courtney-silver.png', pic: '/images/sprites/quests/face-courtney.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Torkoal'],
+    systemPrompt: buildSystemPrompt('Courtney', `A woman who is in Team Magma.`)
+  },
+  PKGR_MAXIE: {
+    key: 'maxie', name: 'Maxie', subtitle: 'Team Magma',
+    body: 'The wise leader of Team Magma.',
+    color: 'silver', image: '/images/sprites/trading/maxie-silver.png', pic: '/images/sprites/quests/face-maxie.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Groudon'],
+    systemPrompt: buildSystemPrompt('Maxie', `The leader of Team Magma. You prefer
+      scientific innovation over nature to an unhealthy degree.`)
+  },
+  PKGR_MATT: {
+    key: 'matt', name: 'Matt', subtitle: 'Team Aqua',
+    body: 'An admin of Team Aqua.',
+    color: 'silver', image: '/images/sprites/trading/matt-silver.png', pic: '/images/sprites/quests/face-matt.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Sharpedo'],
+    systemPrompt: buildSystemPrompt('Matt', `An angry man who is in Team Aqua.`)
+  },
+  PKGR_SHELLY: {
+    key: 'shelly', name: 'Shelly', subtitle: 'Team Aqua',
+    body: 'An admin of Team Aqua.',
+    color: 'silver', image: '/images/sprites/trading/shelly-silver.png', pic: '/images/sprites/quests/face-shelly.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Sharpedo'],
+    systemPrompt: buildSystemPrompt('Shelly', `A woman who is in Team Aqua.`)
+  }, 
+  PKGR_ARCHIE: {
+    key: 'archie', name: 'Archie', subtitle: 'Team Aqua',
+    body: 'The tough leader of Team Aqua.',
+    color: 'silver', image: '/images/sprites/trading/archie-silver.png', pic: '/images/sprites/quests/face-archie.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Kyogre'],
+    systemPrompt: buildSystemPrompt('Archie', `The leader of Team Aqua. You prefer
+      nature over scientific innovation to an unhealthy degree.`)
+  },
+  PKGR_ZINNIA: {
+    key: 'zinnia', name: 'Zinnia', subtitle: 'Ace Trainer',
+    body: 'A guardian of dragons.',
+    color: 'silver', image: '/images/sprites/trading/zinnia-silver.png', pic: '/images/sprites/quests/face-zinnia.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Rayquaza'],
+    systemPrompt: buildSystemPrompt('Zinnia', `You are a dragon tamer. Your
+      best friend is a Whismur named Aster.`)
+  },
+  PKGR_GABBYTY: {
+    key: 'gabbyty', name: 'Gabby and Ty', subtitle: 'Rising Trainers',
+    body: 'The great television duo.',
+    color: 'silver', image: '/images/sprites/trading/gabbyty-silver.png', pic: '/images/sprites/quests/face-gabbyty.png',
     description: 'Ask them about Pokémon.',
     suggestedPrompts: ['Ask me about Milotic'],
     systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
       You must identify yourself as either Tate or Lisa depending on who is replying.`)
   },
-    PKGR_SIDNEY: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+  PKGR_GRETA: {
+    key: 'greta', name: 'Greta', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Arena.',
+    color: 'silver', image: '/images/sprites/trading/greta-silver.png', pic: '/images/sprites/quests/face-greta.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Medicham'],
+    systemPrompt: buildSystemPrompt('Greta', `A Battle Frontier Brain.`)
   },
-    PKGR_PHOEBE: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+  PKGR_TUCKER: {
+    key: 'tucker', name: 'Tucker', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Dome.',
+    color: 'silver', image: '/images/sprites/trading/tucker-silver.png', pic: '/images/sprites/quests/face-tucker.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Arcanine'],
+    systemPrompt: buildSystemPrompt('Tucker', `A Battle Frontier Brain.`)
   },
-    PKGR_GLACIA: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+  PKGR_NOLAND: {
+    key: 'noland', name: 'Noland', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Factory.',
+    color: 'silver', image: '/images/sprites/trading/noland-silver.png', pic: '/images/sprites/quests/face-noland.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Articuno'],
+    systemPrompt: buildSystemPrompt('Noland', `A Battle Frontier Brain.`)
   },
-    PKGR_DRAKE: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+  PKGR_SPENSER: {
+    key: 'spenser', name: 'Spenser', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Palace.',
+    color: 'silver', image: '/images/sprites/trading/spenser-silver.png', pic: '/images/sprites/quests/face-spenser.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Venusaur'],
+    systemPrompt: buildSystemPrompt('Spenser', `A Battle Frontier Brain.`)
   },
-    PKGR_STEVEN: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+  PKGR_LUCY: {
+    key: 'lucy', name: 'Lucy', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Pike.',
+    color: 'silver', image: '/images/sprites/trading/lucy-silver.png', pic: '/images/sprites/quests/face-lucy.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_TABITHA: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Seviper'],
+    systemPrompt: buildSystemPrompt('Lucy', `A Battle Frontier Brain.`)
+  },
+  PKGR_BRANDON: {
+    key: 'brandon', name: 'Brandon', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Pyramid.',
+    color: 'silver', image: '/images/sprites/trading/brandon-silver.png', pic: '/images/sprites/quests/face-brandon.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_COURTNEY: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Regice'],
+    systemPrompt: buildSystemPrompt('Brandon', `A Battle Frontier Brain.`)
+  },
+  PKGR_ANABEL: {
+    key: 'anabel', name: 'Anabel', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Tower.',
+    color: 'silver', image: '/images/sprites/trading/anabel-silver.png', pic: '/images/sprites/quests/face-anabel.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_MAXIE: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Alakazam'],
+    systemPrompt: buildSystemPrompt('Anabel', `A Battle Frontier Brain.`)
+  },
+  PKGR_ROARK: {
+    key: 'roark', name: 'Roark', subtitle: 'Gym Leader',
+    body: 'Rock-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/roark-silver.png',
+    pic: '/images/sprites/quests/face-roark.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_MATT: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Cranidos'],
+    systemPrompt: buildSystemPrompt('Roark', `A Rock-type Gym Leader.`)
+  },
+  PKGR_GARDENIA: {
+    key: 'gardenia', name: 'Gardenia', subtitle: 'Gym Leader',
+    body: 'Grass-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/gardenia-silver.png',
+    pic: '/images/sprites/quests/face-gardenia.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_SHELLY: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Roserade'],
+    systemPrompt: buildSystemPrompt('Gardenia', `A Grass-type Gym Leader.`)
+  },
+  PKGR_MAYLENE: {
+    key: 'maylene', name: 'Maylene', subtitle: 'Gym Leader',
+    body: 'Fighting-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/maylene-silver.png',
+    pic: '/images/sprites/quests/face-maylene.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_ARCHIE: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Meditite'],
+    systemPrompt: buildSystemPrompt('Maylene', `A Fighting-type Gym Leader.`)
+  },
+  PKGR_CRASHERWAKE: {
+    key: 'crasherwake', name: 'Crasher Wake', subtitle: 'Gym Leader',
+    body: 'Water-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/crasherwake-silver.png',
+    pic: '/images/sprites/quests/face-crasherwake.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_ZINNIA: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Floatzel'],
+    systemPrompt: buildSystemPrompt('Crasher Wake', `A Water-type Gym Leader.`)
+  },
+  PKGR_FANTINA: {
+    key: 'fantina', name: 'Fantina', subtitle: 'Gym Leader',
+    body: 'Ghost-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/fantina-silver.png',
+    pic: '/images/sprites/quests/face-fantina.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_GABBYTY: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Mismagius'],
+    systemPrompt: buildSystemPrompt('Fantina', `A Ghost-type Gym Leader.`)
+  },
+  PKGR_BYRON: {
+    key: 'byron', name: 'Byron', subtitle: 'Gym Leader',
+    body: 'Steel-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/byron-silver.png',
+    pic: '/images/sprites/quests/face-byron.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_GRETA: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Bastiodon'],
+    systemPrompt: buildSystemPrompt('Byron', `A Steel-type Gym Leader.`)
+  },
+  PKGR_CANDICE: {
+    key: 'candice', name: 'Candice', subtitle: 'Gym Leader',
+    body: 'Ice-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/candice-silver.png',
+    pic: '/images/sprites/quests/face-candice.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_TUCKER: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Snover'],
+    systemPrompt: buildSystemPrompt('Candice', `An Ice-type Gym Leader.`)
+  },
+  PKGR_VOLKNER: {
+    key: 'volkner', name: 'Volkner', subtitle: 'Gym Leader',
+    body: 'Electric-type Gym Leader.',
+    color: 'silver', image: '/images/sprites/trading/volkner-silver.png',
+    pic: '/images/sprites/quests/face-volkner.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_NOLAND: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Electivire'],
+    systemPrompt: buildSystemPrompt('Volkner', `An Electric-type Gym Leader.`)
+  },
+  PKGR_AARON: {
+    key: 'aaron', name: 'Aaron', subtitle: 'Elite Four',
+    body: 'Bug-type Elite Four.',
+    color: 'silver', image: '/images/sprites/trading/aaron-silver.png',
+    pic: '/images/sprites/quests/face-aaron.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_SPENSER: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Yanmega'],
+    systemPrompt: buildSystemPrompt('Aaron', `A Bug-type Elite Four member.`)
+  },
+  PKGR_BERTHA: {
+    key: 'bertha', name: 'Bertha', subtitle: 'Elite Four',
+    body: 'Ground-type Elite Four.',
+    color: 'silver', image: '/images/sprites/trading/bertha-silver.png',
+    pic: '/images/sprites/quests/face-bertha.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_LUCY: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Hippowdon'],
+    systemPrompt: buildSystemPrompt('Bertha', `A Ground-type Elite Four member.`)
+  },
+  PKGR_FLINT: {
+    key: 'flint', name: 'Flint', subtitle: 'Elite Four',
+    body: 'Fire-type Elite Four.',
+    color: 'silver', image: '/images/sprites/trading/flint-silver.png',
+    pic: '/images/sprites/quests/face-flint.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_BRANDON: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Rapidash'],
+    systemPrompt: buildSystemPrompt('Flint', `A Fire-type Elite Four member.`)
+  },
+  PKGR_LUCIAN: {
+    key: 'lucian', name: 'Lucian', subtitle: 'Elite Four',
+    body: 'Psychic-type Elite Four.',
+    color: 'silver', image: '/images/sprites/trading/lucian-silver.png',
+    pic: '/images/sprites/quests/face-lucian.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
-  },  PKGR_ANABEL: {
-    key: 'wallace', name: 'Wallace', subtitle: 'Gym Leader',
-    body: 'This is a placeholder.',
-    color: 'silver', image: '/images/sprites/trading/todo.png', pic: '/images/sprites/quests/face-todo.png',
+    suggestedPrompts: ['Ask me about Bronzong'],
+    systemPrompt: buildSystemPrompt('Lucian', `A Psychic-type Elite Four member.`)
+  },
+  PKGR_CYNTHIA: {
+    key: 'cynthia', name: 'Cynthia', subtitle: 'Champion',
+    body: 'Sinnoh Champion.',
+    color: 'silver', image: '/images/sprites/trading/cynthia-silver.png',
+    pic: '/images/sprites/quests/face-cynthia.png',
     description: 'Ask them about Pokémon.',
-    suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    suggestedPrompts: ['Ask me about Togekiss'],
+    systemPrompt: buildSystemPrompt('Cynthis', `Champion of Sinnoh.`)
+  },
+  PKGR_ARGENTA: {
+    key: 'argenta', name: 'Argenta', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Hall.',
+    color: 'silver', image: '/images/sprites/trading/argenta-silver.png',
+    pic: '/images/sprites/quests/face-argenta.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Dragonite'],
+    systemPrompt: buildSystemPrompt('Argenta', `A frontier brain.`)
+  },
+  PKGR_DAHLIA: {
+    key: 'dahlia', name: 'Dahlia', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Arcade.',
+    color: 'silver', image: '/images/sprites/trading/dahlia-silver.png',
+    pic: '/images/sprites/quests/face-dahlia.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Dahlia', `A frontier brain.`)
+  },
+  PKGR_THORTON: {
+    key: 'thorton', name: 'Thorton', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Factory.',
+    color: 'silver', image: '/images/sprites/trading/thorton-silver.png',
+    pic: '/images/sprites/quests/face-thorton.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Tyranitar'],
+    systemPrompt: buildSystemPrompt('Thorton', `A frontier brain.`)
+  },
+  PKGR_DARACH: {
+    key: 'darach', name: 'Darach', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Castle.',
+    color: 'silver', image: '/images/sprites/trading/darach-silver.png',
+    pic: '/images/sprites/quests/face-darach.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Darach', `A frontier brain.`)
+  },
+  PKGR_PALMER: {
+    key: 'palmer', name: 'Palmer', subtitle: 'Frontier Brain',
+    body: 'Leader of the Battle Tower.',
+    color: 'silver', image: '/images/sprites/trading/palmer-silver.png',
+    pic: '/images/sprites/quests/face-palmer.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Palmer', `A frontier brain.`)
+  },
+  PKGR_DIAMOND: {
+    key: 'diamond', name: 'Diamond', subtitle: 'Pokédex Holder',
+    body: 'Pokédex Holder in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/diamond-silver.png',
+    pic: '/images/sprites/quests/face-diamond.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Diamond', `A Pokédex Holder in Sinnoh.`)
+  },
+  PKGR_PEARL: {
+    key: 'pearl', name: 'Pearl', subtitle: 'Pokédex Holder',
+    body: 'Pokédex Holder in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/pearl-silver.png',
+    pic: '/images/sprites/quests/face-pearl.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Pearl', `A Pokédex Holder in Sinnoh.`)
+  },
+  PKGR_PLATINUM: {
+    key: 'platinum', name: 'Platinum', subtitle: 'Pokédex Holder',
+    body: 'Pokédex Holder in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/platinum-silver.png',
+    pic: '/images/sprites/quests/face-platinum.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Platinum', `A Pokédex Holder in Sinnoh.`)
+  },
+  PKGR_CHERYL: {
+    key: 'cheryl', name: 'Cheryl', subtitle: 'Ace Trainer',
+    body: 'An ace trainer in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/cheryl-silver.png',
+    pic: '/images/sprites/quests/face-cheryl.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Cheryl', `A trainer who lives in Sinnoh.`)
+  },
+  PKGR_RILEY: {
+    key: 'riley', name: 'Riley', subtitle: 'Ace Trainer',
+    body: 'An ace trainer in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/riley-silver.png',
+    pic: '/images/sprites/quests/face-riley.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Riley', `A trainer who lives in Sinnoh.`)
+  },
+  PKGR_BUCK: {
+    key: 'buck', name: 'Buck', subtitle: 'Ace Trainer',
+    body: 'An ace trainer in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/buck-silver.png',
+    pic: '/images/sprites/quests/face-buck.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Buck', `A trainer who lives in Sinnoh.`)
+  },
+  PKGR_MIRA: {
+    key: 'mira', name: 'Mira', subtitle: 'Ace Trainer',
+    body: 'An ace trainer in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/mira-silver.png',
+    pic: '/images/sprites/quests/face-mira.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mira', `A trainer who lives in Sinnoh.`)
+  },
+  PKGR_MARLEY: {
+    key: 'marley', name: 'Marley', subtitle: 'Ace Trainer',
+    body: 'An ace trainer in Sinnoh.',
+    color: 'silver', image: '/images/sprites/trading/marley-silver.png',
+    pic: '/images/sprites/quests/face-marley.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Marley', `A trainer who lives in Sinnoh.`)
+  },
+  PKGR_MARS: {
+    key: 'mars', name: 'Mars', subtitle: 'Team Galactic',
+    body: 'An admin of Team Galactic.',
+    color: 'silver', image: '/images/sprites/trading/mars-silver2.png',
+    pic: '/images/sprites/quests/face-mars.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mars', `An admin of Team Galactic.`)
+  },
+  PKGR_JUPITER: {
+    key: 'jupiter', name: 'Jupiter', subtitle: 'Team Galactic',
+    body: 'An admin of Team Galactic.',
+    color: 'silver', image: '/images/sprites/trading/jupiter-silver.png',
+    pic: '/images/sprites/quests/face-jupiter.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Jupiter', `An admin of Team Galactic.`)
+  },
+  PKGR_SATURN: {
+    key: 'saturn', name: 'Saturn', subtitle: 'Team Galactic',
+    body: 'An admin of Team Galactic.',
+    color: 'silver', image: '/images/sprites/trading/saturn-silver.png',
+    pic: '/images/sprites/quests/face-saturn.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Saturn', `An admin of Team Galactic.`)
+  },
+  PKGR_CYRUS: {
+    key: 'cyrus', name: 'Cyrus', subtitle: 'Team Galactic',
+    body: 'The leader of Team Galactic.',
+    color: 'silver', image: '/images/sprites/trading/cyrus-silver.png',
+    pic: '/images/sprites/quests/face-cyrus.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Cyrus', `The evil leader of Team Galactic.`)
+  },
+  PKGR_LOOKER: {
+    key: 'looker', name: 'Looker', subtitle: 'Ace Trainer',
+    body: 'A member of the international police.',
+    color: 'silver', image: '/images/sprites/trading/looker-silver.png',
+    pic: '/images/sprites/quests/face-looker.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Looker', `A do-gooder.`)
   },
   /*
   */
@@ -5687,80 +7372,77 @@ TradingCardRegistry['PKGR_TATE_GOLD'] = buildGoldCard('PKGR_TATE',
   "One time they traveled to space.",
   '/images/sprites/trading/tatelisa-gold.png')
 TradingCardRegistry['PKGR_WALLACE_GOLD'] = buildGoldCard('PKGR_WALLACE',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_JUAN_GOLD'] = buildGoldCard('PKGR_JUAN',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_WALLY_GOLD'] = buildGoldCard('PKGR_WALLY',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_RUBY_GOLD'] = buildGoldCard('PKGR_RUBY',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_SAPPHIRE_GOLD'] = buildGoldCard('PKGR_SAPPHIRE',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_EMERALD_GOLD'] = buildGoldCard('PKGR_EMERALD',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_SIDNEY_GOLD'] = buildGoldCard('PKGR_SIDNEY',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_PHOEBE_GOLD'] = buildGoldCard('PKGR_PHOEBE',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_GLACIA_GOLD'] = buildGoldCard('PKGR_GLACIA',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_DRAKE_GOLD'] = buildGoldCard('PKGR_DRAKE',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
+  undefined, 
+  '/images/sprites/trading/wallace-gold.png'
+)
+TradingCardRegistry['PKGR_JUAN_GOLD'] = buildGoldCard('PKGR_JUAN')
+TradingCardRegistry['PKGR_WALLY_GOLD'] = buildGoldCard('PKGR_WALLY')
+TradingCardRegistry['PKGR_RUBY_GOLD'] = buildGoldCard('PKGR_RUBY')
+TradingCardRegistry['PKGR_SAPPHIRE_GOLD'] = buildGoldCard('PKGR_SAPPHIRE')
+TradingCardRegistry['PKGR_EMERALD_GOLD'] = buildGoldCard('PKGR_EMERALD')
+TradingCardRegistry['PKGR_SIDNEY_GOLD'] = buildGoldCard('PKGR_SIDNEY')
+TradingCardRegistry['PKGR_PHOEBE_GOLD'] = buildGoldCard('PKGR_PHOEBE')
+TradingCardRegistry['PKGR_GLACIA_GOLD'] = buildGoldCard('PKGR_GLACIA')
+TradingCardRegistry['PKGR_DRAKE_GOLD'] = buildGoldCard('PKGR_DRAKE')
 TradingCardRegistry['PKGR_STEVEN_GOLD'] = buildGoldCard('PKGR_STEVEN',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_TABITHA_GOLD'] = buildGoldCard('PKGR_TABITHA',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_COURTNEY_GOLD'] = buildGoldCard('PKGR_COURTNEY',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_MAXIE_GOLD'] = buildGoldCard('PKGR_MAXIE',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_MATT_GOLD'] = buildGoldCard('PKGR_MATT',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_SHELLY_GOLD'] = buildGoldCard('PKGR_SHELLY',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_ARCHIE_GOLD'] = buildGoldCard('PKGR_ARCHIE',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
+  undefined,
+  '/images/sprites/trading/steven-gold.png'
+)
+TradingCardRegistry['PKGR_TABITHA_GOLD'] = buildGoldCard('PKGR_TABITHA')
+TradingCardRegistry['PKGR_COURTNEY_GOLD'] = buildGoldCard('PKGR_COURTNEY')
+TradingCardRegistry['PKGR_MAXIE_GOLD'] = buildGoldCard('PKGR_MAXIE')
+TradingCardRegistry['PKGR_MATT_GOLD'] = buildGoldCard('PKGR_MATT')
+TradingCardRegistry['PKGR_SHELLY_GOLD'] = buildGoldCard('PKGR_SHELLY')
+TradingCardRegistry['PKGR_ARCHIE_GOLD'] = buildGoldCard('PKGR_ARCHIE')
 TradingCardRegistry['PKGR_ZINNIA_GOLD'] = buildGoldCard('PKGR_ZINNIA',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_GABBYTY_GOLD'] = buildGoldCard('PKGR_GABBYTY',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_GRETA_GOLD'] = buildGoldCard('PKGR_GRETA',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_TUCKER_GOLD'] = buildGoldCard('PKGR_TUCKER',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_NOLAND_GOLD'] = buildGoldCard('PKGR_NOLAND',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_SPENSER_GOLD'] = buildGoldCard('PKGR_SPENSER',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_LUCY_GOLD'] = buildGoldCard('PKGR_LUCY',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
-TradingCardRegistry['PKGR_BRANDON_GOLD'] = buildGoldCard('PKGR_BRANDON',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
+  undefined,
+  '/images/sprites/trading/zinnia-gold.png'
+)
+TradingCardRegistry['PKGR_GABBYTY_GOLD'] = buildGoldCard('PKGR_GABBYTY')
+TradingCardRegistry['PKGR_GRETA_GOLD'] = buildGoldCard('PKGR_GRETA')
+TradingCardRegistry['PKGR_TUCKER_GOLD'] = buildGoldCard('PKGR_TUCKER')
+TradingCardRegistry['PKGR_NOLAND_GOLD'] = buildGoldCard('PKGR_NOLAND')
+TradingCardRegistry['PKGR_SPENSER_GOLD'] = buildGoldCard('PKGR_SPENSER')
+TradingCardRegistry['PKGR_LUCY_GOLD'] = buildGoldCard('PKGR_LUCY')
+TradingCardRegistry['PKGR_BRANDON_GOLD'] = buildGoldCard('PKGR_BRANDON')
 TradingCardRegistry['PKGR_ANABEL_GOLD'] = buildGoldCard('PKGR_ANABEL',
-  "One time they traveled to space.",
-  '/images/sprites/trading/tatelisa-gold.png')
+  undefined,
+  '/images/sprites/trading/anabel-gold.png'
+)
+TradingCardRegistry['PKGR_ROARK_GOLD'] = buildGoldCard('PKGR_ROARK')
+TradingCardRegistry['PKGR_GARDENIA_GOLD'] = buildGoldCard('PKGR_GARDENIA')
+TradingCardRegistry['PKGR_MAYLENE_GOLD'] = buildGoldCard('PKGR_MAYLENE')
+TradingCardRegistry['PKGR_CRASHERWAKE_GOLD'] = buildGoldCard('PKGR_CRASHERWAKE')
+TradingCardRegistry['PKGR_FANTINA_GOLD'] = buildGoldCard('PKGR_FANTINA')
+TradingCardRegistry['PKGR_BYRON_GOLD'] = buildGoldCard('PKGR_BYRON')
+TradingCardRegistry['PKGR_CANDICE_GOLD'] = buildGoldCard('PKGR_CANDICE')
+TradingCardRegistry['PKGR_VOLKNER_GOLD'] = buildGoldCard('PKGR_VOLKNER')
+TradingCardRegistry['PKGR_AARON_GOLD'] = buildGoldCard('PKGR_AARON')
+TradingCardRegistry['PKGR_BERTHA_GOLD'] = buildGoldCard('PKGR_BERTHA')
+TradingCardRegistry['PKGR_FLINT_GOLD'] = buildGoldCard('PKGR_FLINT')
+TradingCardRegistry['PKGR_LUCIAN_GOLD'] = buildGoldCard('PKGR_LUCIAN')
+TradingCardRegistry['PKGR_CYNTHIA_GOLD'] = buildGoldCard('PKGR_CYNTHIA',
+  undefined,
+  '/images/sprites/trading/cynthia-gold.png'
+)
+TradingCardRegistry['PKGR_ARGENTA_GOLD'] = buildGoldCard('PKGR_ARGENTA')
+TradingCardRegistry['PKGR_DAHLIA_GOLD'] = buildGoldCard('PKGR_DAHLIA')
+TradingCardRegistry['PKGR_DARACH_GOLD'] = buildGoldCard('PKGR_DARACH')
+TradingCardRegistry['PKGR_PALMER_GOLD'] = buildGoldCard('PKGR_PALMER')
+TradingCardRegistry['PKGR_THORTON_GOLD'] = buildGoldCard('PKGR_THORTON')
+TradingCardRegistry['PKGR_LOOKER_GOLD'] = buildGoldCard('PKGR_LOOKER')
+TradingCardRegistry['PKGR_DIAMOND_GOLD'] = buildGoldCard('PKGR_DIAMOND')
+TradingCardRegistry['PKGR_PEARL_GOLD'] = buildGoldCard('PKGR_PEARL')
+TradingCardRegistry['PKGR_PLATINUM_GOLD'] = buildGoldCard('PKGR_PLATINUM')
+TradingCardRegistry['PKGR_CHERYL_GOLD'] = buildGoldCard('PKGR_CHERYL')
+TradingCardRegistry['PKGR_RILEY_GOLD'] = buildGoldCard('PKGR_RILEY')
+TradingCardRegistry['PKGR_BUCK_GOLD'] = buildGoldCard('PKGR_BUCK')
+TradingCardRegistry['PKGR_MIRA_GOLD'] = buildGoldCard('PKGR_MIRA')
+TradingCardRegistry['PKGR_MARLEY_GOLD'] = buildGoldCard('PKGR_MARLEY')
+TradingCardRegistry['PKGR_MARS_GOLD'] = buildGoldCard('PKGR_MARS')
+TradingCardRegistry['PKGR_JUPITER_GOLD'] = buildGoldCard('PKGR_JUPITER')
+TradingCardRegistry['PKGR_SATURN_GOLD'] = buildGoldCard('PKGR_SATURN')
+TradingCardRegistry['PKGR_CYRUS_GOLD'] = buildGoldCard('PKGR_CYRUS',
+  undefined,
+  '/images/sprites/trading/cyrus-gold.png'
+)

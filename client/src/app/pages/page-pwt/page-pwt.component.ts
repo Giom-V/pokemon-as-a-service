@@ -88,8 +88,14 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     key: 'HOENN',
     label: 'From Hoenn',
   }, {
+    key: 'SINNOH',
+    label: 'From Sinnoh',
+  }, {
     key: 'VILLAIN',
-    label: 'Team Rocket',
+    label: 'Villain',
+  }, {
+    key: 'ELITE_VILLAIN',
+    label: 'The Boss',
   }]
   exec = {
     initiateBattle: false,

@@ -202,7 +202,7 @@ test('Check all extra PWT sprites', t => {
     const foundCard = fs.existsSync(`..${name.image}`)
     if (!foundCard) {
       pass = false
-      t.log(name)
+      // t.log(name)
       t.log(`Cannot find trainer card image ${name.image}`)
     }
     const foundPic = fs.existsSync(`..${name.pic}`)

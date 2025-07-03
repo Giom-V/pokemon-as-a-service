@@ -963,6 +963,28 @@ export const Inventory: Inventory = {
       return new Log()
     },
   },
+  // muscleband: {
+  //   onCasterMove: ({move}) => {
+  //     if (move.attackKey === 'attack') {
+  //       move.power *= 1.1
+  //     }
+  //     return new Log()
+  //   },
+  // },
+  // wiseglasses: {
+  //   onCasterMove: ({move}) => {
+  //     if (move.attackKey === 'spAttack') {
+  //       move.power *= 1.1
+  //     }
+  //     return new Log()
+  //   },
+  // },
+  // zoomlens: {
+  //   onCasterMove: ({move}) => {
+//       move.accuracy *= 1.2
+  //     return new Log()
+  //   },
+  // },
   blacksludge: {
     onTurnEnd: (caster) => {
       const divisor = (() => {

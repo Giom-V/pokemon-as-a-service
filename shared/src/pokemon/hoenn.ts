@@ -1647,6 +1647,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Gravity'],
       ['Swift', 'Pain Split']
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 11.2,
   }),
   'potw-308': ensurePkmnBuilder({
@@ -1677,6 +1678,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Gravity'],
       ['Rock Slide', 'Pain Split'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 31.5,
     mega: {
       attack: 100, defense: 85, spAttack: 80, spDefense: 85, speed: 100, weight: 31.5,
