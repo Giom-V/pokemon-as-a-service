@@ -1,5 +1,5 @@
 import { Location, season } from "./locations-list";
-import { BadgeId, PokemonId, Type, types } from "./pokemon/types";
+import { BadgeId, Type, types } from "./pokemon/types";
 import * as I from './gen/type-pokemon-ids'
 import * as P from './gen/type-pokemon'
 import * as Sw from './platform/swarms'
@@ -228,11 +228,7 @@ export interface LegendaryQuest {
 const ONE_WEEK_ERR = `You sense a powerful force blocking your progress. Try again later.`
 
 export function haveCaught(count: number) {
-  return (req: Requirements) => {
-    const pkmn: [PokemonId, number][] = [...myPokemon(req.pokemon)]
-    const caught: number[]  = pkmn.map(([p, n]) => n)
-    return caught.reduce((prev, curr) => prev + curr) >= count
-  }
+  return countFor(_ => true, count)
 }
 
 /**
@@ -293,19 +289,16 @@ export function requireMove(move: MoveId, total = 1) {
 
 export function countType(type: Type) {
   return (req: Requirements) => {
-    const typeArr = [...myPokemon(req.pokemon)]
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .filter(([key, _]) => {
+    let count = 0
+    for (const [key, c] of myPokemon(req.pokemon)) {
       const dbkey = new Badge(key).toLegacyString()
-      const db = get(dbkey)!
-      return db.type1 === type || db.type2 === type
-    })
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    .map(([_, value]) => value)
-    if (typeArr.length) {
-      return typeArr.reduce((prev, curr) => prev + curr)
+      const db = get(dbkey)
+      if (!db) continue;
+      if (db.type1 === type || db.type2 === type) {
+        count += c
+      }
     }
-    return 0
+    return count
   }
 }
 
@@ -622,16 +615,9 @@ export const SootSack: LegendaryQuest = {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_RSE),
     msg: 'Professor Birch has a quest for you.'
   }, {
-    completed: ({pokemon}) => {
-      const map = [...myPokemon(pokemon)]
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      .filter(([key, _]) => new Badge(key).id === I.Spinda)
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      .map(([_, value]) => value)
-      if (map.length) {
-        return map.reduce((prev, curr) => prev + curr) > 12
-      }
-      return false
+    completed: ({ pokemon }) => {
+      const spindas = pokemon[toBase64(I.Spinda)]
+      return spindas != undefined && Object.keys(spindas).length > 0 && Object.values(spindas).reduce((prev, curr) => prev + curr) > 12
     },
     msg: 'There is a Pokémon with a variety of spots. Can you find a few of them?'
   }, {
@@ -2811,10 +2797,7 @@ export const TapuX: LegendaryQuest = {
     completed: (r) => r.location.terrain === 'Tropical',
     msg: 'Alola is a Tropical location.'
   }, {
-    completed: (r) => [...myPokemon(r.pokemon)]
-      .filter(([key]) => ['totem', 'alpha', 'noble', 'titan'].includes(new Badge(key).personality.form ?? ''))
-      .map(([, count]) => count)
-      .length > 0,
+    completed: countFor(b => ['totem', 'alpha', 'noble', 'titan'].includes(b.personality.form ?? '')),
     msg: 'Alola is known for having larger-than-normal Totem Pokémon. Catch one.'
   }, {
     completed: complexRequirePotw(P.Pikachu, {form: 'alolan'}),

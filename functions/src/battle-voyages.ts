@@ -157,24 +157,22 @@ export async function voyageSelectPreconditionCheck(voyage: Doc, user: Users.Doc
 
   const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
-      const filterBadges = [...myPokemon(user.pokemon)].map(([k]) => k)
-        .filter(b => {
-          const badge = new Badge(b)
-          return badge.toString() === b && !violatesSpeciesClause(voyage, userId, b)
-        }) as PokemonId[]
-
       // Join raid quickly
-      const buddy = (() => {
-        for (const b of filterBadges) {
-          const badge = new Badge(b)
-          if (badge.defaultTags?.includes('BUDDY')) {
-            return b
-          }
+      let first_pokemon: PokemonId | undefined = undefined;
+      for (const [b, _] of myPokemon(user.pokemon)) {
+        const badge = new Badge(b)
+        if (badge.toString() !== b || violatesSpeciesClause(voyage, userId, b)) {
+          continue;
         }
-        return undefined
-      })()
-      if (buddy && filterBadges.includes(buddy)) return buddy
-      return filterBadges[0]
+        if (badge.defaultTags?.includes('BUDDY')) {
+          return b
+        }
+        first_pokemon ??= b;
+      }
+      if (!first_pokemon) {
+        throw new Error('You have no Pokémon.')
+      }
+      return first_pokemon!
     } else {
       // User selected a real Pokémon, do checks
       if (!hasPokemon(user, species)) {

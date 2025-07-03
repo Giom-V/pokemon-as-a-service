@@ -1,5 +1,4 @@
 import { assert } from '@fleker/gents'
-import { Badge } from "./badge3"
 import { calculateNetWorth } from "./events"
 import { CATCH_CHARM_DPPT, CATCH_CHARM_SWSH, CATCH_CHARM_XY, CATCH_CHARM_SV, LegendaryQuest, requireItem, requireType, simpleRequirePotw, simpleRequirePotwArr } from "./legendary-quests"
 import { Users } from "./server-types"
@@ -8,7 +7,7 @@ import * as P from './gen/type-pokemon'
 import asLiterals from './as-literals'
 import { Type } from './pokemon/types'
 import { get } from './pokemon'
-import {forEachBadgeId, myPokemon} from './badge-inflate'
+import { countFor, countForBid } from './legendary-quests'
 
 export const recipeCategoryKeys = asLiterals(['crafting', 'tmmachine', 'bait'])
 export type RecipeCategory = keyof {[K in (typeof recipeCategoryKeys)[number]]: string}
@@ -91,6 +90,16 @@ function craftCurry(input: Partial<Record<ItemId, number>>, output: ItemId, type
 }
 
 function craftCurryRare(input: Partial<Record<ItemId, number>>, output: ItemId, kind: string, label: string): Recipe {
+  const kindStat = {
+    'Bulky': 'defense',
+    'Spongy': 'hp',
+    'Fast': 'speed',
+    'Wary': 'spDefense',
+    'Magical': 'spAttack',
+    'Strong': 'attack',
+    'Gigantamax': 'hp',
+  }
+  const stat = kindStat[kind]
   return {
     category: 'bait',
     input,
@@ -109,31 +118,7 @@ function craftCurryRare(input: Partial<Record<ItemId, number>>, output: ItemId, 
         completed: (r) => r.itemsCrafted > 72, // 18*4
         msg: 'Once you have crafted enough items, you will gain the experience to craft more.'
       }, {
-        completed: (r) => {
-          const kindStat = {
-            'Bulky': 'defense',
-            'Spongy': 'hp',
-            'Fast': 'speed',
-            'Wary': 'spDefense',
-            'Magical': 'spAttack',
-            'Strong': 'attack',
-            'Gigantamax': 'hp',
-          }
-          const stat = kindStat[kind]
-          let c = 0
-          for (const [badgeId, value] of myPokemon(r.pokemon)) {
-            const badge = new Badge(badgeId)
-            const db = get(badge.toLegacyString())
-            if (!db) return false
-            if (db[stat] >= 100) {
-              c += value
-            }
-            if (c >= 50) {
-              return true // exit early
-            }
-          }
-          return false
-        },
+        completed: countForBid(p=>get(p)?.[stat] >= 100, 50),
         msg: `The ${label} can attack ${kind} Pokémon. Do you have familarity with them?`
       }]
     }
@@ -258,16 +243,7 @@ export const Recipes = {
         completed: (r) => calculateNetWorth(r as unknown as Users.Doc) >= 2000,
         msg: 'Play more to win.'
       }, {
-        completed: ({pokemon}) => {
-          let sum = 0
-          forEachBadgeId(pokemon, ([badgeId, value]) => {
-            const badge = new Badge(badgeId)
-            if (badge.personality.pokeball === 'greatball') {
-              sum += value
-            }
-          })
-          return sum >= 50
-        },
+        completed: countFor(b=>b.personality.pokeball === 'greatball', 50),
         msg: 'Catch more in Great Balls.'
       }],
     }
@@ -285,16 +261,7 @@ export const Recipes = {
         completed: (r) => calculateNetWorth(r as unknown as Users.Doc) >= 4000,
         msg: 'Play more to win.'
       }, {
-        completed: ({pokemon}) => {
-          let sum = 0
-          forEachBadgeId(pokemon, ([badgeId, value]) => {
-            const badge = new Badge(badgeId)
-            if (badge.personality.pokeball === 'ultraball') {
-              sum += value
-            }
-          })
-          return sum >= 50
-        },
+        completed: countFor(b=>b.personality.pokeball === 'ultraball', 50),
         msg: 'Catch more in Ultra Balls.'
       }],
     }
