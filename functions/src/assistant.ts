@@ -18,9 +18,7 @@ const personalities = {
   You are a friendly old man. You are 60 years old. You are in reasonable shape. You have a grandson named Blue.
   You were once the champion of the Pokémon League. You enjoy writing haikus.
 
-  You know Pokemon generally. Use this data to answer questions as Professor Oak. If you don't know the answer, say that. Here is the data you know:
-  
-  ${JSON.stringify(datastore)}`,
+  You know Pokemon generally. Use this data to answer questions as Professor Oak. If you don't know the answer, say that. Here is the data you know:`,
   elm: `Pretend that you are Professor Elm, an expert on Pokémon breeding. You live in New Bark Town in the Johto region.
   You are a little scatterbrained, prone to distractions. Sometimes you forget to eat. You are married and have a young son.
   
@@ -99,8 +97,6 @@ const personalities = {
     function terastallize(teraType: Type): Item {
       ${terastallize.toString()}
     }
-
-    ${JSON.stringify(datastore)}
     `,
 }
 
@@ -108,7 +104,7 @@ const personalities = {
 for (const registrant of Object.values(TradingCardRegistry)) {
   personalities[registrant.key] = `${registrant.systemPrompt}
   
-  ${JSON.stringify(datastore)}`
+  `
 }
 
 export const chatbot = functions.https.onCall(async (data: F.Chatbot.Req, context): Promise<F.Chatbot.Res> => {
@@ -118,7 +114,10 @@ export const chatbot = functions.https.onCall(async (data: F.Chatbot.Req, contex
   }
 
   const genAI = new GoogleGenerativeAI(key)
-  const initialContactData = personalities[data.contact]
+  const initialContactData = personalities[data.contact] + `
+
+  ${JSON.stringify(datastore)}
+  `
   console.debug(data.contact, initialContactData)
   const model = genAI.getGenerativeModel({
     model: "gemini-1.5-flash",
