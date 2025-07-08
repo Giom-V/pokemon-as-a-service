@@ -8,10 +8,11 @@ export const MAIL_BADGES = {
   'potw-357': 'Tropius',
   'potw-358': 'Chimecho',
   'potw-359': 'Absol',
+  'potw-360': 'Wynaut',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Trailblaze',
+  tm: 'tm-Volt Switch',
   tr: 'tr-Protect',
 }
 

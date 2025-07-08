@@ -80,6 +80,7 @@ export type BattleItemId =
   'leftovers' |
   'quickclaw' |
   'scopelens' |
+  'zoomlens' |
   'amuletcoin' |
   'lifeorb' |
   'shellbell' |
@@ -98,6 +99,8 @@ export type BattleItemId =
   'choicespecs' |
   'choicescarf' |
   'expertbelt' |
+  'muscleband' |
+  'wiseglasses' |
   'blacksludge' |
   'flameorb' |
   'toxicorb' |
