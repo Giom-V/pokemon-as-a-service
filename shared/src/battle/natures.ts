@@ -1,7 +1,7 @@
 import randomItem from "../random-item"
 import { SupportMoves, MoveId } from "../gen/type-move-meta"
 import { typeMultiplier } from "./typeMultiplier"
-import { Movepool } from "./movepool"
+import { Movepool, RECHARGE } from "./movepool"
 import { getCondition } from './conditions'
 import { Move, Pokemon, Stat, Field } from "./types"
 import { Nature } from '../badge3'
@@ -206,6 +206,8 @@ const conditionsModifier = (target, mult, move: Move) => {
   return 1
 }
 
+const rechargeMultiplier = (move: Move) => move.onAfterMove === RECHARGE ? 0.5 : 1
+
 /**
  * Calculate the average net power of a given move.
  * Takes into account accuracy.
@@ -222,7 +224,7 @@ const getNetPower = (caster, target, field, move) => {
     stabMult = 1.5
   }
   const accuracy = Math.min(move.accuracy, 1.01)
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   return mult * power * accuracy * stabMult
     * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
@@ -242,7 +244,7 @@ const getTotalPower = (caster, target, field, move) => {
   if (moveType === caster.type1 || moveType === caster.type2) {
     stabMult = 1.5
   }
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   return mult * power * stabMult
     * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
@@ -264,7 +266,7 @@ const getRatioPower = (caster, target, field, move) => {
     stabMult = 1.5
   }
   const ratioPower = caster[move.attackKey] / target[move.defenseKey]
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   return mult * power * stabMult * ratioPower
     * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
 }
@@ -284,7 +286,7 @@ const getTimidPower = (caster, target, field, move) => {
     stabMult = 1.5
   }
   const accuracy = Math.min(move.accuracy, 1.01)
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   const targetMult = move.aoe === 'Single Opponent' ? 2 : 1
   return mult * power * accuracy * stabMult * targetMult
     * itemFieldModifier(caster, field, move) * conditionsModifier(target, mult, move)
@@ -305,7 +307,7 @@ const getModestPower = (caster, target, field, move) => {
     stabMult = 1.5
   }
   const accuracy = Math.min(move.accuracy, 1.01)
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   const targetMult = move.aoe === 'Single Opponent' ? 2 : 1
   const moveMetaMult = (() => {
     let mult = 1
@@ -332,7 +334,7 @@ const getCalmPower = (caster, target, field, move) => {
     stabMult = 1.5
   }
   const accuracy = Math.min(move.accuracy, 1.01)
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   const targetMult = (() => {
     if (move.aoe === 'Everyone') return 4
     if (move.aoe === 'All Opponents') return 3
@@ -358,7 +360,7 @@ const getNaughtyPower = (caster, target, field, move) => {
     stabMult = 1.5
   }
   const accuracy = Math.min(move.accuracy, 1.01)
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   const targetMult = (() => {
     if (move.aoe === 'Everyone') return 2
     if (move.aoe === 'All Opponents') return 2
@@ -391,7 +393,7 @@ const getJollyPower = (caster, target, field, move) => {
     stabMult = 1.5
   }
   const accuracy = Math.min(move.accuracy, 1.01)
-  const power = Math.min(move.power, 5)
+  const power = Math.min(move.power, 5) * rechargeMultiplier(move)
   const targetMult = (() => {
     if (move.aoe === 'Single Opponent') return 3
     return 1 
