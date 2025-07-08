@@ -2575,6 +2575,7 @@ export const paldeaBuilder = {
       ['Crunch', 'Howl'],
       ['Metal Claw', 'Toxic'],
       ['Throat Chop', 'Roar'],
+      ['Brutal Swing', 'Rest'],
     ],
   }),
   'potw-1015': ensurePkmnBuilder({
@@ -2595,6 +2596,7 @@ export const paldeaBuilder = {
       ['Shadow Ball', 'Nasty Plot'],
       ['Grass Knot', 'Toxic'],
       ['Gunk Shot', 'Hex', 'Trick'],
+      ['Psychic Noise', 'Uproar', 'Rest'],
     ],
   }),
   'potw-1016': ensurePkmnBuilder({
@@ -2616,6 +2618,7 @@ export const paldeaBuilder = {
       ['Wing Attack', 'Flatter'],
       ['U-turn', 'Toxic'],
       ['Air Cutter', 'Psych Up'],
+      ['Disarming Voice', 'Beat Up', 'Rest'],
     ],
   }),
   'potw-1017': ensurePkmnBuilder({
@@ -2786,6 +2789,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Gyro Ball', 'Withdraw'],
       ['Stored Power', 'Rock Polish'],
+      ['Power Gem', 'Stealth Rock'],
     ],
   }),
   'potw-1024-terastal': ensurePkmnBuilder({
@@ -2798,7 +2802,8 @@ export const paldeaBuilder = {
     moveTMs: [],
     novelMoves: [[],
       ['Heavy Slam', 'Iron Defense'],
-      ['Stored Power', 'Rock Polish']
+      ['Stored Power', 'Rock Polish'],
+      ['Power Gem', 'Stealth Rock'],
     ],
   }),
   'potw-1024-stellar': ensurePkmnBuilder({
@@ -2812,6 +2817,7 @@ export const paldeaBuilder = {
     novelMoves: [[],
       ['Body Press', 'Heavy Slam', 'Iron Defense'],
       ['Supercell Slam', 'Meteor Beam', 'Rock Polish'],
+      ['Power Gem', 'Earth Power', 'Stealth Rock'],
     ],
   }),
   'potw-1025': ensurePkmnBuilder({

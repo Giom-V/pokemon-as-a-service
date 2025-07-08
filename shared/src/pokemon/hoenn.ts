@@ -1645,7 +1645,8 @@ export const hoennBuilder = {
       ['Thunder Punch', 'Meditate'],
       ['Force Palm', 'Bullet Punch', 'Acupressure'],
       ['Ice Punch', 'Gravity'],
-      ['Swift', 'Pain Split']
+      ['Swift', 'Pain Split'],
+      ['Axe Kick', 'Grass Knot', 'Mind Reader'],
     ],
     shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 11.2,
@@ -1677,6 +1678,7 @@ export const hoennBuilder = {
       ['Force Palm', 'Zen Headbutt', 'Bullet Punch', 'Acupressure'],
       ['Ice Punch', 'Gravity'],
       ['Rock Slide', 'Pain Split'],
+      ['Axe Kick', 'Grass Knot', 'Mind Reader'],
     ],
     shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 31.5,
@@ -1877,6 +1879,7 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Grass Whistle'],
       ['Seed Bomb', 'Toxic'],
       ['Razor Leaf', 'Swift', 'Grassy Terrain'],
+      ['Petal Blizzard', 'Cut', 'Toxic Spikes'],
     ],
     shiny: 'WILD', weight: 2,
   }),
@@ -3238,7 +3241,8 @@ export const hoennBuilder = {
       ['Bite'],
       ['Water Pulse', 'Hail'],
       ['Weather Ball', 'Fake Tears'],
-      ['Icy Wind', 'Hex', 'Safeguard']
+      ['Icy Wind', 'Hex', 'Safeguard'],
+      ['Chilling Water', 'Leer'],
     ],
     shiny: 'WILD', weight: 16.8,
   }),
@@ -3256,7 +3260,8 @@ export const hoennBuilder = {
       ['Bite'],
       ['Water Pulse', 'Hail'],
       ['Weather Ball', 'Fake Tears'],
-      ['Icy Wind', 'Hex', 'Safeguard']
+      ['Icy Wind', 'Hex', 'Safeguard'],
+      ['Chilling Water', 'Leer'],
     ],
     shiny: 'WILD', weight: 16.8,
   }),
@@ -3283,7 +3288,8 @@ export const hoennBuilder = {
       ['Crunch'],
       ['Water Pulse', 'Hail'],
       ['Weather Ball', 'Fake Tears'],
-      ['Earthquake', 'Safeguard']
+      ['Earthquake', 'Safeguard'],
+      ['Explosion', 'Leer'],
     ],
     shiny: 'WILD', weight: 256.5,
     mega: {

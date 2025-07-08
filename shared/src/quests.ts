@@ -1618,19 +1618,20 @@ const MARCH = 2
 const APRIL = 3
 const MAY = 4
 const JUNE = 5
+const JULY = 6
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === JUNE &&
-    legendaryDate.getUTCDate() <= 6 // June 6th
+  return legendaryDate.getUTCMonth() === JULY &&
+    legendaryDate.getUTCDate() <= 11 // July 11th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'zeraora2',
   badge: 'potw-807-shiny',
   boss: Potw(P.Zeraora, {shiny: true, var: 2}),

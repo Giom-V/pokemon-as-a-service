@@ -702,6 +702,7 @@ export const sinnohBuilder = {
       ['String Shot'],
       ['Electroweb'],
       ['Tackle'],
+      ['Snore'],
     ],
   }),
   'potw-412-plant-female': ensurePkmnBuilder({
@@ -722,6 +723,7 @@ export const sinnohBuilder = {
       ['String Shot'],
       ['Electroweb'],
       ['Tackle'],
+      ['Snore'],
     ],
   }),
   'potw-412-sandy-female': ensurePkmnBuilder({
@@ -742,6 +744,7 @@ export const sinnohBuilder = {
       ['String Shot'],
       ['Electroweb'],
       ['Tackle'],
+      ['Snore'],
     ],
   }),
   'potw-412-trash-female': ensurePkmnBuilder({
@@ -762,6 +765,7 @@ export const sinnohBuilder = {
       ['String Shot'],
       ['Electroweb'],
       ['Tackle'],
+      ['Snore'],
     ],
   }),
   'potw-412-male': ensurePkmnBuilder({
@@ -782,6 +786,7 @@ export const sinnohBuilder = {
       ['String Shot'],
       ['Electroweb'],
       ['Tackle'],
+      ['Snore'],
     ],
   }),
   'potw-413': ensurePkmnBuilder({
@@ -807,6 +812,7 @@ export const sinnohBuilder = {
       ['Electroweb', 'Growth'],
       ['Gunk Shot', 'Sleep Powder'],
       ['Razor Leaf', 'Safeguard'],
+      ['Sucker Punch', 'Flash'],
     ],
   }),
   'potw-413-plant': ensurePkmnBuilder({
@@ -831,6 +837,7 @@ export const sinnohBuilder = {
       ['Electroweb', 'Growth'],
       ['Gunk Shot', 'Sleep Powder'],
       ['Razor Leaf', 'Safeguard'],
+      ['Sucker Punch', 'Flash'],
     ],
   }),
   'potw-413-sandy': ensurePkmnBuilder({
@@ -855,6 +862,7 @@ export const sinnohBuilder = {
       ['Shadow Ball', 'Growth'],
       ['Gunk Shot', 'Sleep Powder'],
       ['Uproar', 'Safeguard'],
+      ['Sucker Punch', 'Flash'],
     ],
   }),
   'potw-413-trash': ensurePkmnBuilder({
@@ -879,6 +887,7 @@ export const sinnohBuilder = {
       ['Gunk Shot', 'Growth'],
       ['Electroweb', 'Sleep Powder'],
       ['Acid', 'Safeguard'],
+      ['Sucker Punch', 'Flash'],
     ],
   }),
   'potw-414': ensurePkmnBuilder({
@@ -903,6 +912,7 @@ export const sinnohBuilder = {
       ['Energy Ball', 'Poison Powder'],
       ['Electroweb', 'Metal Sound'],
       ['Air Cutter', 'Safeguard'],
+      ['Lunge', 'Twister', 'Flash'],
     ],
   }),
   'potw-415': ensurePkmnBuilder({
@@ -998,6 +1008,7 @@ export const sinnohBuilder = {
       ['Iron Tail', 'Sweet Kiss'],
       ['Seed Bomb', 'Ion Deluge'],
       ['Discharge', 'Hyper Voice' ,'Bestow'],
+      ['Super Fang', 'Follow Me'],
     ],
   }),
   'potw-418': ensurePkmnBuilder({
@@ -1394,7 +1405,7 @@ export const sinnohBuilder = {
       ['Steel Wing', 'Haze'],
       ['Air Cutter', 'Ominous Wind', 'Embargo'],
       ['Snarl', 'Slash', 'Roost'],
-      ['Mirror Move', 'Psychic Noise', 'Psycho Shift']
+      ['Mirror Move', 'Psychic Noise', 'Psycho Shift'],
     ],
   }),
   'potw-431': ensurePkmnBuilder({
@@ -2595,6 +2606,7 @@ export const sinnohBuilder = {
       ['Amnesia'],
       ['Iron Head'],
       ['Rock Slide', 'Mud Sport'],
+      ['Hard Press'],
     ],
   }),
   'potw-474': ensurePkmnBuilder({
@@ -2734,14 +2746,14 @@ export const sinnohBuilder = {
       'Switcheroo', 'Attract', 'Substitute', 'Telekinesis', 'Endure', 
       'Confide', 'Flash', 'Taunt', 'Fake Tears', 'Laser Focus', 
       'Aurora Veil', 'Double Team', 'Icicle Spear', 'Reflect', 'Charm', 
-      'Imprison', 'Trailblaze', 'Chilling Water', 'Ice Spinner', 'Haze', 
-      
+      'Imprison', 'Trailblaze', 'Chilling Water', 'Ice Spinner', 'Haze',
     ],
     novelMoves: [[],
       ['Thunderbolt'],
       ['Water Pulse', 'Hail'],
       ['Weather Ball', 'Switcheroo'],
-      ['Draining Kiss', 'Safeguard']
+      ['Draining Kiss', 'Safeguard'],
+      ['Icicle Spear', 'Sucker Punch', 'Snowscape'],
     ]
   }),
   'potw-479': ensurePkmnBuilder({
@@ -2767,6 +2779,7 @@ export const sinnohBuilder = {
       ['Disarming Voice', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
       ['Discharge', 'Disarming Voice', 'Charge'],
+      ['Sucker Punch', 'Defog'],
     ],
   }),
   'potw-479-fan': ensurePkmnBuilder({
@@ -2790,6 +2803,7 @@ export const sinnohBuilder = {
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
       ['Discharge', 'Disarming Voice', 'Charge'],
+      ['Sucker Punch', 'Defog'],
     ],
   }),
   'potw-479-frost': ensurePkmnBuilder({
@@ -2813,6 +2827,7 @@ export const sinnohBuilder = {
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
       ['Discharge', 'Disarming Voice', 'Charge'],
+      ['Sucker Punch', 'Defog'],
     ],
   }),
   'potw-479-heat': ensurePkmnBuilder({
@@ -2836,6 +2851,7 @@ export const sinnohBuilder = {
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
       ['Discharge', 'Disarming Voice', 'Charge'],
+      ['Sucker Punch', 'Defog'],
     ],
   }),
   'potw-479-mow': ensurePkmnBuilder({
@@ -2859,6 +2875,7 @@ export const sinnohBuilder = {
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
       ['Discharge', 'Disarming Voice', 'Charge'],
+      ['Sucker Punch', 'Defog'],
     ],
   }),
   'potw-479-wash': ensurePkmnBuilder({
@@ -2882,6 +2899,7 @@ export const sinnohBuilder = {
       ['Hex', 'Will-O-Wisp'],
       ['Signal Beam', 'Confuse Ray'],
       ['Discharge', 'Disarming Voice', 'Charge'],
+      ['Sucker Punch', 'Defog'],
     ],
   }),
   'potw-480': ensurePkmnBuilder({
