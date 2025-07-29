@@ -7151,7 +7151,7 @@ export const Movepool: Movepool = {
         return log
       }
       move.failed = true
-      log.add(`The ${caster.species} cannot eat the ${caster.heldItemKey}`)
+      log.add(`Natural Gift failed. The ${caster.species} cannot eat the ${caster.heldItemKey}`)
       return log
     },
   },
@@ -11153,7 +11153,7 @@ export const Movepool: Movepool = {
     },
   },
   'Temper Flare': {
-    name: 'Temper Flare', type: 'Ground',
+    name: 'Temper Flare', type: 'Fire',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0.95, accuracy: 1, criticalHit: 1,
     flavor: 'The user strikes with fiery desperation. If the previous move failed, this move\'s power doubles.',
