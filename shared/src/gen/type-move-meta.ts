@@ -727,7 +727,7 @@ export const MoveTypeMap = {
    "Teeter Dance": { name: "Teeter Dance", type: 'Normal' as Type, attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user begins dancing erratically. It seems fun, so nearby Pokémon join it. They become confused." },
    "Telekinesis": { name: "Telekinesis", type: 'Psychic' as Type, attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The target begins to hover helplessly in the air, making them vulnerable to attacks." },
    "Teleport": { name: "Teleport", type: 'Psychic' as Type, attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user focuses their telekinetic energy and returns to its trainer's PokéBall." },
-   "Temper Flare": { name: "Temper Flare", type: 'Ground' as Type, attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user strikes with fiery desperation. If the previous move failed, this move's power doubles." },
+   "Temper Flare": { name: "Temper Flare", type: 'Fire' as Type, attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user strikes with fiery desperation. If the previous move failed, this move's power doubles." },
    "Tera Blast": { name: "Tera Blast", type: 'Normal' as Type, attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user draws upon tera crystals to launch a strong attack." },
    "Tera Starstorm": { name: "Tera Starstorm", type: 'Normal' as Type, attackKey: 'spAttack', power: 1.4, accuracy: 1, flavor: "The user draws upon crystalline power to bombard the target. In a Stellar form, this attack strikes more opponents." },
    "Terrain Pulse": { name: "Terrain Pulse", type: 'Normal' as Type, attackKey: 'spAttack', power: 0.7, accuracy: 1, flavor: "The user generates a ray of energy. The type of this move depends on the terrain." },
