@@ -179,6 +179,8 @@ export class PageRaidComponent implements OnDestroy, OnInit {
     8: this.bossList(RB.standardBosses[8]),
     9: this.bossList(RB.standardBosses[9]),
     10: this.bossList(RB.standardBosses[10]),
+    12: this.bossList(RB.standardBosses[12]),
+    13: this.bossList(RB.standardBosses[13]),
   }
   iconMap = iconMap
 
@@ -933,6 +935,9 @@ export class PageRaidComponent implements OnDestroy, OnInit {
    */
   avgRatio(star: number) {
     if (!this.stats) return 0
+    if (this.stats[star] === undefined) {
+      return 0
+    }
     const ratioByPlayers = this.stats[star].split(',')
     if (ratioByPlayers?.length) {
       let sum = 0

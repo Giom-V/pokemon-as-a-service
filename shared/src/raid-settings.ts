@@ -770,4 +770,141 @@ export const raidBattleSettings: SharedRaidSetting[] = [
       return weakerTargets[0]
     },
   },
+    // 12-Star (SOS Raids)
+  {
+    eligible: requireItem('enigmastone'),
+    maxMembers: 4,
+    wishes: 0, // Cannot wish.
+    cost: 0, // Cannot join.
+    prizes: potentialPrizes[1], // A lot of prizes will be pulled
+    prizeCount: 8,
+    canWish: false,
+    expires: EXPIRY_TIME_11S,
+    buff: (opponent: Pokemon) => {
+      opponent.conditions.push({...ConditionMap['Raid11']})
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.33) {
+        return 3
+      } else if (pct < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (turn % 5 === 4 && inTurn === 0) {
+        return {...Movepool['Raid SOS']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.25) {
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.4) {
+            return {...Movepool['Raid SOS']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid SOS']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid SOS']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
+  },
+    // 13-Star (Centurion Raids)
+  {
+    eligible: requireItem('enigmastone'),
+    maxMembers: 100,
+    wishes: 0, // Cannot wish.
+    cost: 0, // Cannot join.
+    prizes: potentialPrizes[1], // A lot of prizes will be pulled
+    prizeCount: 8,
+    canWish: false,
+    expires: EXPIRY_TIME_11S,
+    buff: (opponent: Pokemon) => {
+      opponent.conditions.push({...ConditionMap['Raid13']})
+    },
+    moves: (self: Pokemon) => {
+      const pct = self.currentHp / self.totalHp
+      if (pct < 0.33) {
+        return 3
+      } else if (pct < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.33) {
+          // Different behavior when weakened
+          if (prob < 0.2) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else if (pct < 0.67) {
+          if (prob < 0.2) {
+            return {...Movepool['Raid Sword']} 
+          } else if (prob < 0.25) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (_, __, targets) => {
+      // Go after the Pokemon with the least current HP.
+      // This is a direct number, not pct.
+      // Blissey may be at 10% but still not be picked.
+      const weakerTargets = targets.sort((a, b) => {
+        return a.currentHp - b.currentHp
+      })
+      return weakerTargets[0]
+    },
+  },
 ]

@@ -21,7 +21,7 @@ export const BOOSTED_SHINY: BadgeId[] = [
 ]
 
 export const MONTH_THEME = {
-  label: "Sinnoh Celebration",
+  label: "Unova Celebration",
 }
 
 /** These show up as specially marked in the Public Raids section. */
@@ -1333,6 +1333,17 @@ export const standardBosses: RaidBoss[][] = [
       }]
     }
   }],
+  /* 11-Star is empty as it's only for voyages */
+  [],
+  /* 12-Star SOS Raids */
+  //#region 12-Star
+  [{
+    species: Potw(P.Dragonite, {var: 1}),
+  }],
+  //#region 13-Star
+  [{
+    species: Potw(P.Mewtwo, {var: 5}),
+  }]
 ]
 //#endregion
 
@@ -1693,6 +1704,11 @@ export let terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} =
   }
 }
 //#endregion
+
+//#region SOS Partners
+export const SosPartners: Partial<Record<BadgeId, BadgeId[]>> = {
+  [P.Dragonite]: [P.Dratini],
+}
 
 // July raid changes
 //#region Weekly Changes

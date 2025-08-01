@@ -111,6 +111,15 @@
   <button mat-button raised (click)="createRaid(10)" [disabled]="exec.createRaid">
     Create a Legendary Raid
   </button>
+  <hr>
+  <strong>Experiments</strong>
+  <br>
+  <button mat-button raised (click)="createRaid(12)" [disabled]="exec.createRaid">
+    Create an SoS Raid
+  </button>
+  <button mat-button raised (click)="createRaid(13)" [disabled]="exec.createRaid">
+    Create a Centurion Raid
+  </button>
   </collapsible-card>
 
 <collapsible-card *ngIf="!raid">
@@ -129,6 +138,8 @@
         <td>Expert Raid</td>
         <td>Grand Underground Raid</td>
         <td>Legendary Raid</td>
+        <td>SoS Raid</td>
+        <td>Centurion Raid</td>
       </tr>
     </thead>
     <tbody>
@@ -143,6 +154,8 @@
         <td>{{avgRatio(8)}}%</td>
         <td>{{avgRatio(9)}}%</td>
         <td>{{avgRatio(10)}}%</td>
+        <td>{{avgRatio(12)}}%</td>
+        <td>{{avgRatio(13)}}%</td>
       </tr>
     </tbody>
   </table>
@@ -442,6 +455,12 @@
     <br><br>
     <strong>Legendary Raid (Most have special conditions)</strong><br>
     <sprite-pokemon *ngFor="let b of standardBossList[10]" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
+    <br><br>
+    <strong>SoS Raids</strong><br>
+    <sprite-pokemon *ngFor="let b of standardBossList[12]" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
+    <br><br>
+    <strong>Centurion Raids</strong><br>
+    <sprite-pokemon *ngFor="let b of standardBossList[13]" [badge]="b.id" [class.hide]="b.condition"></sprite-pokemon>
     <br><br>
     <strong>Time of Day (1-2☆) (Changes first week of each month)</strong>
     <br>

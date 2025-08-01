@@ -4,13 +4,17 @@ import * as Pkmn from '../../../shared/src/pokemon'
 import randomItem from "../random-item"
 import { Weathers } from "./weather"
 import { TerrainType, } from "../../../shared/src/locations-list"
-import { Type, types } from "../../../shared/src/pokemon/types"
+import { BadgeId, Type, types } from "../../../shared/src/pokemon/types"
 import { ITEMS, ItemId, BerryId } from "../../../shared/src/items-list"
 import { MoveId } from '../../../shared/src/gen/type-move-meta'
 import { getCondition, removeCondition } from './conditions'
 import * as T from './terrain'
 import { ZMoveEffects } from './zmoves'
 import { typeMatchup } from "./matchup"
+import {SosPartners} from '../raid-bosses'
+import { moveSelection, targetSelection } from "./natures"
+import { PokemonDoc } from "../pokemon/types"
+import { Badge } from '../badge3'
 
 type Movepool = {
   [K: string]: Move
@@ -12923,6 +12927,66 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       return APPLY_TEMP_STATUS(inp.target, ConditionMap.Vetrifying,
         `${inp.target.species} is beginning to turn into glass!`)
+    }
+  },
+  'Raid SOS': {
+    name: 'Raid SOS', type: 'Status',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'Self', hide: true,
+    flavor: 'The raid boss calls for help. It attracts a new Pokémon to the fight.',
+    onAfterMove: (input) => {
+      const log = new Log()
+      log.add(`The raid boss ${input.caster.species} called out for help`)
+      const casterBadge = input.caster.badge
+      const pool: BadgeId[] | undefined = SosPartners[casterBadge.toSimple()]
+      if (pool === undefined || Math.random() < 0.1) {
+        log.add('But no help came...')
+        return log
+      }
+      const newPartnerId = randomItem(pool)
+      const badge = Badge.fromLegacy(newPartnerId)
+
+      /*
+       * We fetch a new _standard_ Pokemon
+       * It has:
+       *   - No held item
+       *   - No NPC boosts
+       *   - Hardy 'generic' nature
+       *   - Normal size
+       *   - Always 'on field'
+       */
+      const data = {...Pkmn.get(newPartnerId)} as PokemonDoc
+      const pkmn: Pokemon = {...data,
+        badge: badge,
+        title: badge.toBattleTitle(),
+        fainted: false,
+        totalHp: (data.hp || 50) * 4,
+        currentHp: (data.hp || 50) * 4,
+        movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
+        heldItem: undefined,
+        heldItemKey: undefined,
+        heldItemConsumed: false,
+        heldItemTotallyConsumed: false,
+        conditions: [],
+        statBuffs: {
+          attack: 0, defense: 0,
+          spAttack: 0, spDefense: 0,
+          speed: 0,
+          accuracy: 0, evasiveness: 0, criticalHit: 0,
+        },
+        targetingLogic: targetSelection['Hardy'],
+        moveLogic: moveSelection['Hardy'],
+      }
+      pkmn.conditions = [{...ConditionMap.OnField}]
+      console.log('Pulled badge', badge)
+      console.log('  Pulled pkmn', pkmn)
+
+      input.casters.push(pkmn)
+      // FIXME: this isn't reflected in the UI or Database
+      log.add(`A wild ${pkmn.species} joined the fray!`)
+      log.add(`To defeat the raid boss, you'll need to defeat this Pokémon too!`)
+      return log
     }
   },
   //#region Max Moves
