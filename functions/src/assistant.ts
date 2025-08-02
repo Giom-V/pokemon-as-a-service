@@ -2,6 +2,7 @@
 import {key} from './palm.key'
 import * as functions from 'firebase-functions'
 import { F } from '../../shared/src/server-types'
+import { DbTradeRoom, Users } from './db-types';
 import { ITEMS } from '../../shared/src/items-list';
 import { datastore } from '../../shared/src/pokemon';
 import { Movepool } from '../../shared/src/battle/movepool';
@@ -11,7 +12,14 @@ import { ENCOUNTER_MAP, HOLD_ITEMS } from '../../shared/src/gen/encounter-map';
 import { ItemAvailability } from '../../shared/src/items-availablity';
 import { Inventory, terastallize } from '../../shared/src/battle/inventory';
 import { LEGENDARY_ITEM_QUESTS } from '../../shared/src/quests';
-import { TradingCardRegistry } from '../../shared/src/pwt';
+import { TradingCardRegistry, TrainerTrades } from '../../shared/src/pwt';
+import {Badge} from '../../shared/src/badge3'
+import * as admin from 'firebase-admin'
+import { salamander } from '@fleker/salamander';
+import {isAdmin} from './platform/game-config'
+
+const db = salamander(admin.firestore())
+const FieldValue = admin.firestore.FieldValue;
 
 const personalities = {
   oak2: `Pretend that you are Professor Oak, an expert on Pokemon. You live in Pallet Town in the Kanto region.
@@ -113,14 +121,29 @@ export const chatbot = functions.https.onCall(async (data: F.Chatbot.Req, contex
     throw new functions.https.HttpsError('failed-precondition', 'User ID invalid')
   }
 
+  const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
+  const user = userDoc.data()
+
   const genAI = new GoogleGenerativeAI(key)
+  const tradeWithPlayerPrompt = `
+  If the user is nice to you and you want to trade with them, tell them that and also
+  append the word TRADE in all-caps.`
+  // [x] FIXME: Not every trainer will be eligible for trading
+  // [~] FIXME: Make sure that players only get one and then turn off trade for that contact
+  // TODO: If we support P2P battles, then maybe we could battle NPCs in the future
+
+  const tradeHiddenId = `chatbot_trade_${data.contact}`
+  const enableTradePrompt = isAdmin(userId) || TrainerTrades[data.contact]
+  // && user.hiddenItemsFound.includes()
+
   const initialContactData = personalities[data.contact] + `
 
   ${JSON.stringify(datastore)}
+  ${enableTradePrompt ? tradeWithPlayerPrompt : ''}
   `
   console.debug(data.contact, initialContactData)
   const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.0-flash",
     systemInstruction: initialContactData,
   })
   const generationConfig = {
@@ -141,9 +164,56 @@ export const chatbot = functions.https.onCall(async (data: F.Chatbot.Req, contex
   });
 
   const result = await chatSession.sendMessage(data.message)
+  let response = result.response.text()
+  let tradeRoomId: string | undefined = undefined
+
+  // TODO: Handle trade room setup
+  if (response.includes('TRADE')) {
+    // 1. clean up response
+    response = response.replace('TRADE', '')
+    // 2. add the trading pokemon to an npc account
+    // TODO: Add this as an optional value to trainer table
+    const offerSpecies = TrainerTrades[data.contact] || Badge.fromLegacy('potw-129').toString()
+    // 3. create a trade room with this populated pkmn and others
+    const tradeRoom: DbTradeRoom = {
+      host: {
+        id: 'npc-chatbot',
+        ldap: data.contact,
+        hiddenItems: [],
+        offerConfirmed: true,
+        offerItem: null, // TODO: maybe this would be useful in the future?
+        offerSpecies,
+      },
+      player: {
+        id: userId,
+        ldap: user.ldap,
+        hiddenItems: [], // doesn't matter
+        offerConfirmed: false,
+        offerItem: null,
+        offerSpecies: null,
+      },
+      active: true,
+      timestamp: FieldValue.serverTimestamp(),
+      trades: 0,
+    }
+    // 4. get the traderoom ID
+    const roomDoc = await db.collection('trades').add(tradeRoom)
+    tradeRoomId = roomDoc.id
+    console.log('Opened up trade room', tradeRoomId)
+    // Close out this trade.
+    await userDoc.ref.update<Users.DbDoc>({
+      hiddenItemsFound: FieldValue.arrayUnion(tradeHiddenId)
+    })
+
+    // [x] TODO: If I offer my own Pokemon, the isReady flag is disabled. This would need to be updated to support NPCs.
+    // [x] TODO: We may also need to auto-close a trade once one is made if it's an NPC
+    // TODO: Can I get this to work as a new dowsing badge?
+  }
+
   return {
     contact: data.contact,
-    response: result.response.text(),
+    response,
+    tradeRoomId,
   }
 })
 

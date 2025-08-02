@@ -151,7 +151,11 @@ export const trade_offer = functions.runWith(tradeRuntime).https.onCall(async (d
     if (item) {
       room.player.offerItem = item
     }
-    room.player.offerConfirmed = false
+    if (room.host.id.startsWith('npc-')) {
+      room.player.offerConfirmed = true
+    } else {
+      room.player.offerConfirmed = false
+    }
   } else {
     throw new functions.https.HttpsError('failed-precondition', 'Who are you?')
   }
@@ -283,6 +287,9 @@ export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async 
         room.player.offerSpecies = null
         room.player.offerItem = null
         room.player.offerConfirmed = false
+        if (room.host.id.startsWith('npc-')) {
+          room.active = false // Automatically close after first trade
+        }
         await roomDoc.ref.update(room)
         return swap
       } catch (e) {

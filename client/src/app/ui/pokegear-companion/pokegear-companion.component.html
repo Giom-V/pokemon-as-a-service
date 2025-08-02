@@ -8,7 +8,7 @@
     <mat-icon>minimize</mat-icon>
   </button>
   <div *ngIf="!isConversation" [class.condensed]="isConversation">
-    <ul>
+    <ul style="overflow-y: auto; height: 500px;">
       <li *ngFor="let c of contacts" class="contact" (click)="openChat(c)">
         <img src="{{c.pic}}" />
         <span *ngIf="!isConversation">{{c.name}}</span>
@@ -26,6 +26,7 @@
         <img [src]="msgPic(c.who)" />
         <markdown ngPreserveWhitespaces [data]="c.msg" [class]="c.who">
         </markdown>
+        <button *ngIf="c.tradeRoomId" (click)="openTradeRoom(c.tradeRoomId)">start trade</button>
         <button mat-icon-button (click)="report(c)" *ngIf="c.who === 'chat'">
           <mat-icon>thumb_down</mat-icon>
         </button>

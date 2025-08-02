@@ -3,6 +3,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FirebaseService } from '../../service/firebase.service';
 import { F } from '../../../../../shared/src/server-types'
 import { TradingCardRegistry } from '../../../../../shared/src/pwt';
+import { Router } from '@angular/router';
 
 interface Contact {
   key: string
@@ -15,6 +16,7 @@ interface Contact {
 interface Chat {
   who: 'me' | 'chat'
   msg: string
+  tradeRoomId?: string
 }
 
 @Component({
@@ -96,7 +98,11 @@ export class PokegearCompanionComponent implements OnInit {
     return this.contacts.find(c => c.name === this.selectedChat)?.description ?? ''
   }
 
-  constructor(private firebase: FirebaseService, private snackbar: MatSnackBar) {}
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
     this.firebaseListener = this.firebase.subscribeUser(async user => {
@@ -141,6 +147,7 @@ export class PokegearCompanionComponent implements OnInit {
         this.chats[this.selectedChat].push({
           msg: res.data.response,
           who: 'chat',
+          tradeRoomId: res.data.tradeRoomId,
         })
       } catch (e) {
         this.chats[this.selectedChat].push({
@@ -175,5 +182,13 @@ export class PokegearCompanionComponent implements OnInit {
     } else {
       return this.contacts.find(c => c.name === this.selectedChat)?.pic ?? ''
     }
+  }
+
+  openTradeRoom(tradeRoomId?: string) {
+    this.router.navigate(['/multiplayer/trade'], {
+      queryParams: {
+        [tradeRoomId]: '',
+      }
+    })
   }
 }

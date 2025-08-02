@@ -632,6 +632,8 @@ export namespace F {
     export interface Res {
       contact: Contact
       response: string
+      // The ID for a trade room
+      tradeRoomId?: string
     }
   }
 

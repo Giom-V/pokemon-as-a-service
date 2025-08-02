@@ -368,6 +368,14 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
     title: 'the Pure',
     description: 'A ribbon awarded to those whose hearts have re-opened',
     conditions: 'Awarded to a shadow Pokémon who has been purified'
+  },
+  'A': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    title: 'the Brock',
+    description: "Marks the Pokémon's OT was Brock",
+    conditions: 'Received from Brock'
   }
 }
 
