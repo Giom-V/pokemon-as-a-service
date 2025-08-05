@@ -2137,6 +2137,7 @@ export const hoennBuilder = {
       ['Stone Edge', 'Shell Smash'],
       ['Earth Power', 'Amnesia'],
       ['Lava Plume', 'Earthquake', 'Smokescreen'],
+      ['Heat Crash', 'Rapid Spin', 'Withdraw'],
     ],
     shiny: 'WILD', weight: 80.4,
   }),

@@ -5500,6 +5500,7 @@ export const kantoBuilder = {
       ['Icy Wind'],
       ['Outrage', 'Haze'],
       ['Blizzard', 'Surf', 'Mist'],
+      ['Breaking Swipe', 'Rage', 'Dragon Cheer'],
     ],
     speed: 50,
     eggBase: "potw-147",
@@ -5537,6 +5538,7 @@ export const kantoBuilder = {
       ['Ice Beam'],
       ['Outrage', 'Light Screen'],
       ['Blizzard', 'Surf', 'Mist'],
+      ['Breaking Swipe', 'Brutal Swing', 'Dragon Cheer'],
     ],
     spDefense: 70,
     spAttack: 70,
@@ -5580,6 +5582,7 @@ export const kantoBuilder = {
       ['Ice Beam'], // var2
       ['Dragon Rush', 'Iron Head', 'Rain Dance'],
       ['Earthquake', 'Roost'],
+      ['Breaking Swipe', 'Brutal Swing', 'Dragon Cheer'],
     ],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
     shiny: 'WILD', weight: 210,
