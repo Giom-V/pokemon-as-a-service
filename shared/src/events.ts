@@ -570,6 +570,18 @@ export const Events = {
       return date.month() === 6 && date.date() === 29 /* July 29 */
     }
   }),
+  'CHICKENWING': assert<Event>({
+    title: 'Chicken Wing Day',
+    description: 'A day to eat some wings.',
+    frequentSpecies: [P.Torchic],
+    encounterHoldItems: ['svcchilisauce'],
+    other: [],
+    shinyRate: 1,
+    isActive: (user) => {
+      const date = getLocalTime(user)
+      return date.month() === 6 && date.date() === 29 /* July 29 */
+    }
+  }),
   'POTW_ANNIVERSARY': assert<Event>({
     title: 'Pokémon of the Week Anniversary',
     description: 'Several years ago this game started. Wow, how things have changed.',

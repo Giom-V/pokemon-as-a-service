@@ -33,6 +33,7 @@ import { myPokemon } from '../../shared/src/badge-inflate'
 import spacetime from 'spacetime'
 import {assignMarks} from '../../shared/src/ribbon-marks'
 import { RuntimeOptions } from 'firebase-functions';
+import {isAdmin} from './platform/game-config'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -140,6 +141,12 @@ exports.throw = functions.runWith(throwRuntime).https.onCall(async (data: F.Thro
     throw new functions.https.HttpsError('not-found', '')
   }
   const userId = context.auth!.uid
+
+  if (data.debug?.uid !== undefined && !isAdmin(userId)) {
+    throw new functions.https.HttpsError('invalid-argument',
+        'Invalid parameter for this user ID');
+  }
+
   const {pokeball, duplicates, locationId, lure, friendSafari, bait} = data
   await gameConfigLoad()
   let items;
