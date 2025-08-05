@@ -1739,7 +1739,7 @@ export const Voyages = {
       ],
       [Leg.GOLDPOWER]: [
         P.Grubbin, P.Sprigatito, P.Fuecoco, P.Quaxly, P.Drifloon,
-        P.Shinx, P.Aron, P.Pawmi, P.Mimikyu, P.Munna,
+        P.Shinx, P.Aron, P.Pawmi, P.Mimikyu, P.Munna, P.Toxel,
       ]
     },
     bosses: [

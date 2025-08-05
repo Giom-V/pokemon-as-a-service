@@ -368,6 +368,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   // Hoenn
   list.push(...addIf(P.Treecko, {gate: CATCH_CHARM_GSC, count: 1}, p))
   list.push(...addIf(P.Torchic, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Torchic, {event: 'CHICKENWING', count: 20}, p))
   list.push(...addIf(P.Mudkip, {gate: CATCH_CHARM_GSC, count: 1}, p))
   list.push(...addIf(P.Zigzagoon, {gate: CATCH_CHARM_GSC, count: 1, terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Poochyena, {gate: CATCH_CHARM_GSC, terrain: 'Rural'}, p))
@@ -4976,6 +4977,9 @@ const ENCOUNTERS_BAIT = (user, now, location, format, params) => {
         ],
         [CATCH_CHARM_DPPT]: [
           P.Shinx,
+        ],
+        [CATCH_CHARM_SWSH]: [
+          P.Toxel,
         ]
       },
       greatball: {
