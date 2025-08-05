@@ -376,7 +376,7 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
     title: 'the Brock',
     description: "Marks the Pokémon's OT was Brock",
     conditions: 'Received from Brock'
-  }
+  },
 }
 
 export type RibbonMarks = keyof typeof RibbonMarksTable

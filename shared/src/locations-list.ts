@@ -436,7 +436,7 @@ export const Globe = {
     weatherSummer:{Rain:0.1,Cloudy:0.225,Thunderstorm:0.15,Fog:0.125,'Heat Wave':0.125},
   }),
   'BR-PRA': assert<Location>({
-    label:"Praja Grande", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 10,
+    label:"Praia Grande", region:"South America", terrain:"Beach", mossyRock: true, flag: '🇧🇷', id: 10,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
     latitude: -24.01, longitude: -46.41,
     fact: "While ships may enter a port, this city is where cables land.",
