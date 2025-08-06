@@ -133,6 +133,24 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     ],
     mandateClaim: true,
   },
+  // 12-Star (SoS Raids)
+  {
+    ...sharedSettings[12],
+    pctLogs: [
+      [0.5, 'The opponent is growing tired but not finished. It is acting more aggressively!'],
+      [0.33, 'The opponent has become enraged. It is acting more assertive!'],
+    ],
+    mandateClaim: true,
+  },
+  // 13-Star (Centurion Raids)
+  {
+    ...sharedSettings[13],
+    pctLogs: [
+      [0.5, 'The opponent is growing tired but not finished. It is acting more aggressively!'],
+      [0.33, 'The opponent has become enraged. It is acting more assertive!'],
+    ],
+    mandateClaim: true,
+  },
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: PokemonId) => {

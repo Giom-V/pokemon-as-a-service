@@ -774,8 +774,8 @@ export const raidBattleSettings: SharedRaidSetting[] = [
   {
     eligible: requireItem('enigmastone'),
     maxMembers: 4,
-    wishes: 0, // Cannot wish.
-    cost: 0, // Cannot join.
+    wishes: 2,
+    cost: 2,
     prizes: potentialPrizes[1], // A lot of prizes will be pulled
     prizeCount: 8,
     canWish: false,
@@ -844,8 +844,8 @@ export const raidBattleSettings: SharedRaidSetting[] = [
   {
     eligible: requireItem('enigmastone'),
     maxMembers: 100,
-    wishes: 0, // Cannot wish.
-    cost: 0, // Cannot join.
+    wishes: 2,
+    cost: 2,
     prizes: potentialPrizes[1], // A lot of prizes will be pulled
     prizeCount: 8,
     canWish: false,
