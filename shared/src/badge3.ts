@@ -536,7 +536,13 @@ export class Badge {
     if (!dbRes) {
       return undefined
     }
-    let res = dbRes.species
+    let res = '';
+    if (this.ribbons?.length) {
+      if (RibbonMarksTable[this.ribbons[0]].possession) {
+        res += `${RibbonMarksTable[this.ribbons[0]].possession} `
+      }
+    }
+    res += dbRes.species
     const {form, gender, shiny, variant, affectionate} = this.personality
     if (form && dbRes.syncableForms!.includes(form)) {
       form.split('_').forEach(f => {

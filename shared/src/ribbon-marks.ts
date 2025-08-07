@@ -14,6 +14,9 @@ interface RibbonMark {
   kind: Kind
   name: string
   icon?: string
+  /** A prefix to the title, ie. "Brock's Geodude" */
+  possession?: string
+  /** A suffix to the title, ie. "Geodude the Unrivaled" */
   title?: string
   description: string
   conditions: string
@@ -369,11 +372,12 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
     description: 'A ribbon awarded to those whose hearts have re-opened',
     conditions: 'Awarded to a shadow Pokémon who has been purified'
   },
+  //#region Trainer Marks
   'A': {
     kind: 'mark',
     name: 'Trainer Mark',
     icon: 'menu-raid',
-    title: 'the Brock',
+    possession: "Brock's",
     description: "Marks the Pokémon's OT was Brock",
     conditions: 'Received from Brock'
   },

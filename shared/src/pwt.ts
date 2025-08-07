@@ -8080,6 +8080,6 @@ TradingCardRegistry['PKGR_CYRUS_GOLD'] = buildGoldCard('PKGR_CYRUS',
   '/images/sprites/trading/cyrus-gold.png'
 )
 
-export const TrainerTrades: Partial<Record<PwtTrainer, PokemonId>> = {
-  Brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A'])
+export const TrainerTrades: Partial<Record<string, PokemonId>> = {
+  brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A'])
 }

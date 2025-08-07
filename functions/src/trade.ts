@@ -13,6 +13,7 @@ import { salamander } from '@fleker/salamander';
 import {Badge} from '../../shared/src/badge3'
 import {F} from '../../shared/src/server-types'
 import { updateFriendSafari } from '../../shared/src/friend-safari';
+import {addPokemon } from "./users.utils"
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -174,6 +175,8 @@ export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async 
   const roomRef = db.collection('trades').doc(roomId)
   const roomDoc = await roomRef.get<DbTradeRoom>()
   const room = roomDoc.data()
+  const isNPCTrade = room.host.id.startsWith('npc-')
+
   if (!room.active) {
     throw new functions.https.HttpsError('out-of-range',
       'This room is not available')
@@ -211,9 +214,11 @@ export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async 
       const playerDoc = await t.get<Users.Doc>(playerRef)
       const player = playerDoc.data()
 
-      if (!hasPokemon(host, room.host!.offerSpecies!)) {
-        throw new functions.https.HttpsError('failed-precondition',
-          `[T-HP] Host does not have species ${room.host!.offerSpecies!}`)
+      if (!isNPCTrade) {
+        if (!hasPokemon(host, room.host!.offerSpecies!)) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `[T-HP] Host does not have species ${room.host!.offerSpecies!}`)
+        }
       }
 
       if (!hasPokemon(player, room.player!.offerSpecies!)) {
@@ -223,6 +228,10 @@ export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async 
 
       const hostOffer = new Badge(room.host!.offerSpecies!).toString()
       const playerOffer = new Badge(room.player!.offerSpecies!).toString()
+      // Fake ownership for host
+      if (isNPCTrade) {
+        addPokemon(host, new Badge(room.host!.offerSpecies!))
+      }
       const dataP = swapNoCheck(host, player, room.player!.id, hostOffer, room.host!.offerItem, playerOffer)
       const dataH = swapNoCheck(player, host, room.host.id, playerOffer, room.player!.offerItem, hostOffer);
 
@@ -233,7 +242,9 @@ export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async 
       host.friendSafari = updateFriendSafari(host.friendSafari || '', room.player!.id)
       player.friendSafari = updateFriendSafari(player.friendSafari || '', room.host!.id)
 
-      t.update<Users.Doc>(hostRef, host)
+      if (!isNPCTrade) {
+        t.update<Users.Doc>(hostRef, host)
+      }
       t.update<Users.Doc>(playerRef, player)
 
       // Reset confirmations
@@ -287,7 +298,7 @@ export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async 
         room.player.offerSpecies = null
         room.player.offerItem = null
         room.player.offerConfirmed = false
-        if (room.host.id.startsWith('npc-')) {
+        if (isNPCTrade) {
           room.active = false // Automatically close after first trade
         }
         await roomDoc.ref.update(room)
@@ -310,6 +321,9 @@ export const trade_confirm = functions.runWith(tradeRuntime).https.onCall(async 
         room.player.offerSpecies = null
         room.player.offerItem = null
         room.player.offerConfirmed = false
+        if (isNPCTrade) {
+          room.active = false // Automatically close after first trade
+        }
         await roomDoc.ref.update(room)
         return swap
       } catch (e) {
