@@ -1081,6 +1081,8 @@ export const raid_start = functions.runWith(raidStartRuntime).https.onCall(async
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
   const timestampUpdated = raid.timestampLastUpdated as FirebaseFirestore.Timestamp
+  console.log(raid.rating, raidBattleSettings[raid.rating])
+  console.log('expires', raidBattleSettings[raid.rating].expires)
   const expiryTime = raidBattleSettings[raid.rating].expires
   if (timestamp.toMillis() < Date.now() - expiryTime) {
     await doc.ref.update({ state: EXPIRED })

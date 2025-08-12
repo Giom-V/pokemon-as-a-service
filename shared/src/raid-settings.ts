@@ -779,7 +779,7 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     prizes: potentialPrizes[1], // A lot of prizes will be pulled
     prizeCount: 8,
     canWish: false,
-    expires: EXPIRY_TIME_11S,
+    expires: EXPIRY_TIME,
     buff: (opponent: Pokemon) => {
       opponent.conditions.push({...ConditionMap['Raid11']})
     },
@@ -794,10 +794,10 @@ export const raidBattleSettings: SharedRaidSetting[] = [
       return 2
     },
     moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
+      if (turn % 5 === 4 && inTurn === 0) {
         return {...Movepool['Raid Protect']}
       }
-      if (turn % 5 === 4 && inTurn === 0) {
+      if (turn % 5 === 1 && inTurn === 0) {
         return {...Movepool['Raid SOS']}
       }
       if (inTurn > 1) {

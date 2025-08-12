@@ -1352,18 +1352,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Wurmple, {var:5})
+      species: Potw(P.Sewaddle, {var:5})
     }],
     2: [{
-      species: Potw(P.Silcoon, {var:5})
+      species: Potw(P.Sewaddle, {var:5})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Wurmple, {var:5})
+      species: Potw(P.Venipede, {var:5})
     }],
     2: [{
-      species: Potw(P.Cascoon, {var:5})
+      species: Potw(P.Venipede, {var:5})
     }]
   }
 }
