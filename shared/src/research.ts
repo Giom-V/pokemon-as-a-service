@@ -1531,7 +1531,7 @@ export const QUEST_TRAVEL: Record<string, ResearchQuest> = {
     icon: Sprite.item('strangesouvenir'),
     prize: ['strangesouvenir'],
     level: LEVEL.L5,
-    active: false, //TODO Wait until Gen 7
+    active: true,
     origin: 'gen7',
     completedStep: ({capturedPokemon, location}) => capturedPokemon !== undefined && location?.region === 'Pacific Islands',
   },

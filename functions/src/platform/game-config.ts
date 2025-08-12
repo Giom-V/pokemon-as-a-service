@@ -7,11 +7,12 @@ export const GROUP_BADGE_ID = weeklyId
 export const MAIL_BADGES = {
   'potw-363': 'Spheal',
   'potw-364': 'Sealeo',
+  'potw-365': 'Walrein',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Hyper Drill',
-  tr: 'tr-Flatter',
+  tm: 'tm-Rage Fist',
+  tr: 'tr-Defense Curl',
 }
 
 export const adminIds = [
