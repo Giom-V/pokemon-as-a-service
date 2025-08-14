@@ -968,10 +968,10 @@ const Levitating = assert<Status>({
   onTargetMove: ({target, move}) => {
     const log = new Log()
     if (getCondition(target, 'Grounded')) {
-      return log.add('[D] Target is also Grounded') // not really floating
+      return log.debug('[D] Target is also Grounded') // not really floating
     }
-    if (move.type === 'Ground') {
-      log.add('It had no effect on the floating target')
+    if (getCondition(target, 'Grounded') && move.type === 'Ground') {
+      log.debug('It had no effect on the floating target')
       move.accuracy = 0
     }
     return log
@@ -1991,7 +1991,7 @@ export const ConditionMap = {
   Raid9:  RaidDifficulty(9,  6.5,   3,    4,    2),
   Raid10: RaidDifficulty(10, 6,     3,    2.25, 2),
   Raid11: RaidDifficulty(11, 4.5,   2.75, 2,    1.5),
-  Raid13: RaidDifficulty(13, 75,    3,    3,    2),
+  Raid13: RaidDifficulty(13, 75,    3,    4,    2),
 }
 
 export type StatusId = keyof typeof StatusMap;
