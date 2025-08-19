@@ -2790,6 +2790,7 @@ export const paldeaBuilder = {
       ['Gyro Ball', 'Withdraw'],
       ['Stored Power', 'Rock Polish'],
       ['Power Gem', 'Stealth Rock'],
+      ['Surf', 'Dazzling Gleam', 'Rest'],
     ],
   }),
   'potw-1024-terastal': ensurePkmnBuilder({
@@ -2804,6 +2805,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Iron Defense'],
       ['Stored Power', 'Rock Polish'],
       ['Power Gem', 'Stealth Rock'],
+      ['Surf', 'Dazzling Gleam', 'Gravity'],
     ],
   }),
   'potw-1024-stellar': ensurePkmnBuilder({
@@ -2818,6 +2820,7 @@ export const paldeaBuilder = {
       ['Body Press', 'Heavy Slam', 'Iron Defense'],
       ['Supercell Slam', 'Meteor Beam', 'Rock Polish'],
       ['Power Gem', 'Earth Power', 'Stealth Rock'],
+      ['Surf', 'Dazzling Gleam', 'Gravity'],
     ],
   }),
   'potw-1025': ensurePkmnBuilder({

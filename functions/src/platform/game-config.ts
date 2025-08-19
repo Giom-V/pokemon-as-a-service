@@ -8,11 +8,12 @@ export const MAIL_BADGES = {
   'potw-363': 'Spheal',
   'potw-364': 'Sealeo',
   'potw-365': 'Walrein',
+  'potw-366': 'Clamperl',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Rage Fist',
-  tr: 'tr-Defense Curl',
+  tm: 'tm-Twin Beam',
+  tr: 'tr-Mimic',
 }
 
 export const adminIds = [

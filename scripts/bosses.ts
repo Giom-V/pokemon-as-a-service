@@ -6552,6 +6552,22 @@ export const bosses = [
     Potw(P.Persian, {var:4}),
     Potw(P.Cramorant, {var:4}),
     Potw(P.Kilowattrel, {var:2}),
+    Potw(P.Parasect, {var:4}),
+    Potw(P.Furret, {var:1}),
+    Potw(P.Electrode, {var:2,form:'hisuian'}),
+    Potw(P.Forretress, {var:4}),
+    Potw(P.Thievul, {var:2}),
+    Potw(P.Smeargle, {var:4}),
+    Potw(P.Runerigus, {var:3}),
+    Potw(P.Ninjask, {var:2}),
+    Potw(P.Clefable, {var:1}),
+    Potw(P.Granbull, {var:3}),
+    Potw(P.Slowbro, {var:3}),
+    Potw(P.Dragapult, {var:2}),
+    Potw(P.Arcanine, {var:3}),
+    Potw(P.Wishiwashi, {var:3}),
+    Potw(P.Komala, {var:3}),
+    Potw(P.Ribombee, {var:3}),
   ]
 ]
 

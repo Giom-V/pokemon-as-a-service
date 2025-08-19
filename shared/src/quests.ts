@@ -1619,14 +1619,15 @@ const APRIL = 3
 const MAY = 4
 const JUNE = 5
 const JULY = 6
+const AUGUST = 7
 const SEPTEMBER = 8
 const NOVEMBER = 10
 const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === JULY &&
-    legendaryDate.getUTCDate() <= 11 // July 11th
+  return legendaryDate.getUTCMonth() === AUGUST &&
+    legendaryDate.getUTCDate() <= 22 // August 22nd
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{

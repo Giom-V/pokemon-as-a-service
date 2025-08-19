@@ -479,6 +479,10 @@ test('Marks: Valid title', t => {
   badge.ribbons = ['👑', '~']
   t.is(badge.toString(), '1#fM22#42a$👑~')
   t.is(badge.toLabel(), 'Bulbasaur⁰ the Unrivaled')
+
+  badge.ribbons = ['A', '👑', '~']
+  t.is(badge.toString(), '1#fM22#42a$A👑~')
+  t.is(badge.toLabel(), "Brock's Bulbasaur⁰")
 })
 
 test('Marks: Decode', t => {

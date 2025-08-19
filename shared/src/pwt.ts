@@ -24,8 +24,8 @@ export type PwtTrainer =
   'TRGrass' | 'TRFire' | 'TRWater' | 'TRFighting' |
   'TRFlying' | 'TRElectric' | 'TRGround' | 'TRGhost' |
   'TRNormal' | 'TRBug' | 'TRPoison' | 'TRPsychic'|
-  'TRRock' | 'TRIce' | 'TRDark' |
-  // | 'TRSteel' | 'TRFairy' | 'TRDragon'
+  'TRRock' | 'TRIce' | 'TRDark' | 'TRSteel' |
+  'TRFairy' | 'TRDragon' |
   // 'Archer' | 'Ariana' | 'Petrel' | 'Proton' |
   //   > Gym Leaders
   'Falkner' | 'Bugsy' | 'Whitney' | 'Morty' |
@@ -268,6 +268,21 @@ export const PwtDialogs: TPwtDialog = {
     intro: "Mwahaha",
     victory: "Mwahaha!",
     defeat: "But... but...",
+  },
+  TRSteel: {
+    intro: "Steel yourself for a battle!",
+    victory: "You really melted down last minute.",
+    defeat: "I melted down last minute.",
+  },
+  TRFairy: {
+    intro: "I have some really cute Pokémon!",
+    victory: "Cute and strong go together!",
+    defeat: "I didn't know my Pokémon were cute but weak..."
+  },
+  TRDragon: {
+    intro: "Roar! Brace yourself.",
+    victory: "My draconic energy overwhelmed you.",
+    defeat: "I've been frozen in my tracks.",
   },
   Falkner: {
     intro: 'Are you ready for a sky-high fight?',
@@ -800,6 +815,18 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_RBY,
   },
   TRDark: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRFairy: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRSteel: {
+    trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
+    requirement: CATCH_CHARM_RBY,
+  },
+  TRDragon: {
     trainerClass: ['VILLAIN', 'KANTO', 'JOHTO'],
     requirement: CATCH_CHARM_RBY,
   },
@@ -3234,7 +3261,6 @@ export const PwtBattles: TPwtBattle = {
       ]
     }
   },
-  /*
   TRSteel: {
     allPokemon: [{
       species: Pokemon(P.Forretress, {variant: 1}, [], [], ['💔']),
@@ -3278,11 +3304,14 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Ferrothorn, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
-    },{
-      species: Pokemon(P., {variant: 1}, [], [], ['💔']),
-      heldItem: 'lifeorb',
-    },]
-    // Forretress
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Forretress,
+      ]
+    }
   },
   TRFairy: {
     allPokemon: [{
@@ -3303,11 +3332,14 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Ninetales, {variant: 1,form:'alolan'}, [], [], ['💔']),
       heldItem: 'lifeorb',
-    },{
-      species: Pokemon(P.Aurorus, {variant: 1}, [], [], ['💔']),
-      heldItem: 'lifeorb',
-    },]
-    // Granbull
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Granbull,
+      ]
+    }
   },
   TRDragon: {
     allPokemon: [{
@@ -3331,10 +3363,15 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Tyrantrum, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
-    },]
-    // Altaria
-  }*/
-
+    },],
+    prizes: {
+      skipPokegear,
+      item: ['energyroot'],
+      shadowPokemon: [
+        Pk.Altaria,
+      ]
+    }
+  },
   /*
   Archer: {
     allPokemon: [{

@@ -1928,138 +1928,138 @@ if (new Date() > week3) {
   regionBoss = {
       'North America': {
     1: [{
-      species: Potw(P.Oricorio, {var:1,form:'pom_pom'})
+      species: Potw(P.Paras, {var:4})
     }, {
-      species: Potw(P.Rellor, {var:2})
+      species: Potw(P.Sentret, {var:1})
     }],
     2: [{
-      species: Potw(P.Oricorio, {var:1,form:'pom_pom'})
+      species: Potw(P.Paras, {var:4})
     }, {
-      species: Potw(P.Rellor, {var:2})
+      species: Potw(P.Sentret, {var:1})
     }],
     3: [{
-      species: Potw(P.Oricorio, {var:1,form:'pom_pom'})
+      species: Potw(P.Parasect, {var:4})
     }, {
-      species: Potw(P.Rabsca, {var:2})
+      species: Potw(P.Furret, {var:1})
     }]
   },
   'South America': {
     1: [{
-      species: Potw(P.Hoothoot, {var:1})
+      species: Potw(P.Voltorb, {var:2,form:'hisuian'})
     }, {
-      species: Potw(P.Nymble, {var:2})
+      species: Potw(P.Pineco, {var:4})
     }],
     2: [{
-      species: Potw(P.Hoothoot, {var:1})
+      species: Potw(P.Voltorb, {var:2,form:'hisuian'})
     }, {
-      species: Potw(P.Nymble, {var:2})
+      species: Potw(P.Pineco, {var:4})
     }],
     3: [{
-      species: Potw(P.Noctowl, {var:1})
+      species: Potw(P.Electrode, {var:2,form:'hisuian'})
     }, {
-      species: Potw(P.Lokix, {var:2})
+      species: Potw(P.Forretress, {var:4})
     }]
   },
   'North Europe': {
     1: [{
-      species: Potw(P.Tauros, {var:1,form:'blaze_breed'})
+      species: Potw(P.Nickit, {var:2})
     }, {
-      species: Potw(P.Goomy, {var:2})
+      species: Potw(P.Smeargle, {var:4})
     }],
     2: [{
-      species: Potw(P.Tauros, {var:1,form:'blaze_breed'})
+      species: Potw(P.Nickit, {var:2})
     }, {
-      species: Potw(P.Goomy, {var:2})
+      species: Potw(P.Smeargle, {var:4})
     }],
     3: [{
-      species: Potw(P.Tauros, {var:1,form:'blaze_breed'})
+      species: Potw(P.Thievul, {var:2})
     }, {
-      species: Potw(P.Sliggoo, {var:2,form:'hisuian'})
+      species: Potw(P.Smeargle, {var:4})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Potw(P.Tauros, {var:1,form:'aqua_breed'})
+      species: Potw(P.Yamask, {var:3,form:'galarian'})
     }, {
-      species: Potw(P.Pincurchin, {var:2})
+      species: Potw(P.Nincada, {var:2})
     }],
     2: [{
-      species: Potw(P.Tauros, {var:1,form:'aqua_breed'})
+      species: Potw(P.Yamask, {var:3,form:'galarian'})
     }, {
-      species: Potw(P.Pincurchin, {var:2})
+      species: Potw(P.Nincada, {var:2})
     }],
     3: [{
-      species: Potw(P.Tauros, {var:1,form:'aqua_breed'})
+      species: Potw(P.Yamask, {var:3,form:'galarian'})
     }, {
-      species: Potw(P.Pincurchin, {var:2})
+      species: Potw(P.Ninjask, {var:2})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Potw(P.Tauros, {var: 1,form:'combat_breed'})
+      species: Potw(P.Clefairy, {var: 1})
     }, {
-      species: Potw(P.Morpeko, {var:2})
+      species: Potw(P.Snubbull, {var:3})
     }],
     2: [{
-      species: Potw(P.Tauros, {var: 1,form:'combat_breed'})
+      species: Potw(P.Clefairy, {var: 1})
     }, {
-      species: Potw(P.Morpeko, {var:2})
+      species: Potw(P.Snubbull, {var:3})
     }],
     3: [{
-      species: Potw(P.Tauros, {var:1,form:'combat_breed'})
+      species: Potw(P.Clefable, {var:1})
     }, {
-      species: Potw(P.Morpeko, {var:2})
+      species: Potw(P.Granbull, {var:3})
     }]
   },
   'Asia': {
     1: [{
-      species: Potw(P.Meowth, {var: 3,form:'alolan'})
+      species: Potw(P.Slowpoke, {var:3})
     }, {
-      species: Potw(P.Cufant, {var: 3})
+      species: Potw(P.Dreepy, {var: 2})
     }],
     2: [{
-      species: Potw(P.Meowth, {var: 3,form:'alolan'})
+      species: Potw(P.Slowpoke, {var:3})
     }, {
-      species: Potw(P.Cufant, {var: 3})
+      species: Potw(P.Dreepy, {var: 2})
     }],
     3: [{
-      species: Potw(P.Persian, {var:3,form:'alolan'})
+      species: Potw(P.Slowbro, {var:3})
     }, {
-      species: Potw(P.Copperajah, {var: 3})
+      species: Potw(P.Drakloak, {var: 2})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Potw(P.Qwilfish, {var:2,form:'hisuian'})
+      species: Potw(P.Growlithe, {var:3})
     }, {
-      species: Potw(P.Dhelmise, {var:1})
+      species: Potw(P.Wishiwashi, {var:3})
     }],
     2: [{
-      species: Potw(P.Qwilfish, {var:2,form:'hisuian'})
+      species: Potw(P.Growlithe, {var:3})
     }, {
-      species: Potw(P.Dhelmise, {var:1})
+      species: Potw(P.Wishiwashi, {var:3})
     }],
     3: [{
-      species: Potw(P.Overqwil, {var:2})
+      species: Potw(P.Arcanine, {var:3})
     }, {
-      species: Potw(P.Dhelmise, {var:1})
+      species: Potw(P.Wishiwashi, {var:3,form:'school'})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Potw(P.Impidimp, {var:3})
+      species: Potw(P.Komala, {var:3})
     }, {
-      species: Potw(P.Seel, {var:4})
+      species: Potw(P.Cutiefly, {var:3})
     }],
     2: [{
-      species: Potw(P.Morgrem, {var:3})
+      species: Potw(P.Komala, {var:3})
     }, {
-      species: Potw(P.Seel, {var:4})
+      species: Potw(P.Cutiefly, {var:3})
     }],
     3: [{
-      species: Potw(P.Grimmsnarl, {var:3})
+      species: Potw(P.Komala, {var:3})
     }, {
-      species: Potw(P.Dewgong, {var:4})
+      species: Potw(P.Ribombee, {var:3})
     }]
   },
   }

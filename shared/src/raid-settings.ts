@@ -856,12 +856,12 @@ export const raidBattleSettings: SharedRaidSetting[] = [
     moves: (self: Pokemon) => {
       const pct = self.currentHp / self.totalHp
       if (pct < 0.33) {
-        return 3
+        return 9
       } else if (pct < 0.5) {
         // Be more aggressive
-        return 3
+        return 7
       }
-      return 2
+      return 5
     },
     moveLogic: (self: Pokemon, __, ___, turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
