@@ -1887,6 +1887,16 @@ export const Globe = {
     weatherAutumn:{Rain:0.025,'Heat Wave':0.05,Cloudy:0.1},
     weatherWinter:{Thunderstorm:0.075,Rain:0.05,Cloudy:0.1},
   }),
+  'US-STY': assert<Location>({
+    label:"Storey County", region:"North America", terrain:"Desert", flag: '🇺🇸', id: 164,
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
+    latitude: 39.53, longitude: -119.81,
+    fact: "This county is named after a captain.",
+    weatherSpring:{Thunderstorm:0.01,Rain:0.01,Cloudy:0.1,'Heat Wave':0.1},
+    weatherSummer:{Cloudy:0.05,Thunderstorm:0.05,'Heat Wave':0.15},
+    weatherAutumn:{Rain:0.01,'Heat Wave':0.05,Cloudy:0.05},
+    weatherWinter:{Thunderstorm:0.075,Rain:0.01,Cloudy:0.05},
+  }),
   'US-SVL': assert<Location>({
     label:"Sunnyvale", region:"North America", terrain:"Bay", flag: '🇺🇸', id: 148,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles', vivillon: 'highplains',
