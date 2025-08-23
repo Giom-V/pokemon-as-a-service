@@ -42,18 +42,26 @@ export type PwtTrainer =
   'Steven' | 'Tabitha' | 'Courtney' | 'Maxie' | 'Matt' | 'Shelly' | 'Archie' |
   'Zinnia' | 'Gabby and Ty' | 'Greta' | 'Tucker' | 'Noland' | 'Spenser' |
   'Lucy' | 'Brandon' | 'Anabel' |
-/*  'Team Cipher' | 'Team Snagem' ...
+  /*  'Team Cipher' | 'Team Snagem' ...
   */
- 'Roark' | 'Gardenia' | 'Maylene' | 'Crasher Wake' |
- 'Fantina' | 'Byron' | 'Candice' | 'Volkner' |
- 'Aaron' | 'Bertha' | 'Flint' | 'Lucian' | 'Cynthia' |
- 'Argenta' | 'Dahlia' | 'Darach' | 'Palmer' | 'Thorton' |
- 'Looker' |
- 'Diamond' | 'Pearl' | 'Platinum' |
- 'Cheryl' | 'Riley' | 'Buck' | 'Mira' | 'Marley' |
- 'Mars' | 'Jupiter' | 'Saturn' | 'Cyrus'
- // Unova
-//  'Cilan' | 'Chili' | 'Cress'
+  'Roark' | 'Gardenia' | 'Maylene' | 'Crasher Wake' |
+  'Fantina' | 'Byron' | 'Candice' | 'Volkner' |
+  'Aaron' | 'Bertha' | 'Flint' | 'Lucian' | 'Cynthia' |
+  'Argenta' | 'Dahlia' | 'Darach' | 'Palmer' | 'Thorton' |
+  'Looker' |
+  'Diamond' | 'Pearl' | 'Platinum' |
+  'Cheryl' | 'Riley' | 'Buck' | 'Mira' | 'Marley' |
+  'Mars' | 'Jupiter' | 'Saturn' | 'Cyrus' |
+  // Unova
+  'Cilan' | 'Chili' | 'Cress' | 'Lenora' |
+  'Burgh' | 'Elesa' | 'Clay' | 'Skyla' |
+  'Brycen' | 'Drayden' | 'Iris' |
+  'Cheren' | 'Roxie' | 'Marlon' |
+  'Shauntal' | 'Marshal' | 'Grimsley' | 'Alder' |
+  'Black' | 'White' | 'Blake' | 'Whitley' |
+  'N' | 'Ghetsis' | 'Colress' | 'Bianca' | 'Hugh'
+  // 'Ingo' | 'Emmett'
+  // Sages
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -5508,7 +5516,7 @@ export const PwtBattles: TPwtBattle = {
     },],
     prizes: {
       item: ['tm-Shadow Claw'],
-      pokegearId: gold10P('PKGR_FATIMA', 'PKGR_FATIMA_GOLD'),
+      pokegearId: gold10P('PKGR_FATINA', 'PKGR_FATINA_GOLD'),
     }
   },
   Byron: {
@@ -6428,7 +6436,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_CYRUS', 'PKGR_CYRUS_GOLD'),
     }
   },
-  /*
   Cilan: {
     allPokemon: [{
       species: Pokemon(P.Stoutland, {variant:1}),
@@ -6458,7 +6465,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Crustle, {variant:1}),
     },{
       species: Pokemon(P.Stunfisk, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CILAN', 'PKGR_CILAN_GOLD'),
+    }
   },
   Chili: {
     allPokemon: [{
@@ -6484,7 +6495,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Emboar, {variant:1}),
       heldItem: 'expertbelt'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CHILI', 'PKGR_CHILI_GOLD'),
+    }
   },
   Cress: {
     allPokemon: [{
@@ -6516,7 +6531,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Seismitoad, {variant:1}),
       heldItem: 'rindo',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CRESS', 'PKGR_CRESS_GOLD'),
+    }
   },
   Lenora: {
     allPokemon: [{
@@ -6548,7 +6567,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Lickilicky, {variant:2}),
       heldItem: 'expertbelt'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_LENORA', 'PKGR_LENORA_GOLD'),
+    }
   },
   Burgh: {
     allPokemon: [{
@@ -6581,7 +6604,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // Masters EX
       species: Pokemon(P.Togekiss, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BURGH', 'PKGR_BURGH_GOLD'),
+    }
   },
   Elesa: {
     allPokemon: [{
@@ -6612,7 +6639,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Togekiss, {variant:4}),
     },{
       species: Pokemon(P.Thundurus, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ELESA', 'PKGR_ELESA_GOLD'),
+    }
   },
   Clay: {
     allPokemon: [{
@@ -6864,7 +6895,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'maxmushroom',
     },]
   },
-  Manlon: {
+  Marlon: {
     allPokemon: [{
       species: Pokemon(P.Carracosta, {variant:4}),
       heldItem: 'liechi',
@@ -6946,7 +6977,7 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'expertbelt',
     },]
   },
-  Grimmsley: {
+  Grimsley: {
     allPokemon: [{
       species: Pokemon(P.Scrafty, {variant:4}),
       heldItem: 'leftovers',
@@ -6991,7 +7022,7 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Vanilluxe, {variant:5}),
     },{
-      species: Pokemon(P.Escvalier, {variant:5}),
+      species: Pokemon(P.Escavalier, {variant:5}),
     },{
       species: Pokemon(P.Volcarona, {variant:5}),
       heldItem: 'charti',
@@ -7011,8 +7042,279 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Chandelure, {variant:5}),
       heldItem: 'choicescarf'
     },]
-  }
-  */
+  },
+  Black: {
+    allPokemon: [{
+      species: Pokemon(P.Braviary, {variant:1}),
+    },{
+      species: Pokemon(P.Musharna, {variant:1}),
+    },{
+      species: Pokemon(P.Emboar, {variant:1}),
+    },{
+      species: Pokemon(P.Galvantula, {variant:1}),
+    },{
+      species: Pokemon(P.Carracosta, {variant:1}),
+    },{
+      // Masters EX (Hilbert)
+      species: Pokemon(P.Samurott, {variant:1}),
+    },{
+      species: Pokemon(P.Mightyena, {variant:1}),
+    },{
+      species: Pokemon(P.Genesect, {variant:1}),
+    },{
+      species: Pokemon(P.Glaceon, {variant:1}),
+    },]
+  },
+  White: {
+    allPokemon: [{
+      species: Pokemon(P.Serperior, {variant:1}),
+    },{
+      species: Pokemon(P.Sawsbuck, {variant:1,form:'summer'}),
+    },{
+      species: Pokemon(P.Stunfisk, {variant:1}),
+    },{
+      species: Pokemon(P.Alomomola, {variant:1}),
+    },{
+      species: Pokemon(P.Reuniclus, {variant:1}),
+    },{
+      species: Pokemon(P.Mandibuzz, {variant:1}),
+    },{
+      // Masters EX - Hilda
+      species: Pokemon(P.Emboar, {variant:1}),
+    },{
+      species: Pokemon(P.Diancie, {variant:1}),
+      heldItem: 'diancieite'
+    },{
+      species: Pokemon(P.Grapploct, {variant:1,shiny: true}),
+    },{
+      species: Pokemon(P.Victini, {variant:1}),
+    },{
+      species: Pokemon(P.Leafeon, {variant:1}),
+    },]
+  },
+  Blake: {
+    allPokemon: [{
+      species: Pokemon(P.Samurott, {variant:2}),
+    },{
+      species: Pokemon(P.Genesect, {variant:2}),
+    },{
+      species: Pokemon(P.Keldeo, {variant:2}),
+    },{
+      species: Pokemon(P.Kabutops, {variant:2}),
+    },{
+      species: Pokemon(P.Gliscor, {variant:2}),
+    },{
+      species: Pokemon(P.Escavalier, {variant:2}),
+    },{
+      // Masters EX - Nate
+      species: Pokemon(P.Braviary, {variant:2}),
+    },{
+      species: Pokemon(P.Haxorus, {variant:2,shiny: true}),
+    },]
+  },
+  Whitley: {
+    allPokemon: [{
+      species: Pokemon(P.Amoonguss, {variant:2}),
+    },{
+      species: Pokemon(P.Accelgor, {variant:2}),
+    },{
+      species: Pokemon(P.Delphox, {variant:2}),
+    },{
+      // Masters EX - Rosa
+      species: Pokemon(P.Serperior, {variant:2}),
+    },{
+      species: Pokemon(P.Delibird, {variant:2}),
+    },{
+      species: Pokemon(P.Shaymin, {variant:2,form:'sky'}),
+    },{
+      species: Pokemon(P.Samurott, {variant:2}),
+    },{
+      species: Pokemon(P.Meloetta, {variant:2}),
+    },{
+      species: Pokemon(P.Sawsbuck, {variant:1,form:'spring'}),
+    },]
+  },
+  N: {
+    allPokemon: [{
+      species: Pokemon(P.Zekrom, {variant:1}),
+    },{
+      species: Pokemon(P.Carracosta, {variant:1}),
+    },{
+      species: Pokemon(P.Vanilluxe, {variant:1}),
+      // heldItem: 'icyrock'
+    },{
+      species: Pokemon(P.Archeops, {variant:1}),
+    },{
+      species: Pokemon(P.Zoroark, {variant:1}),
+    },{
+      species: Pokemon(P.Klinklang, {variant:1}),
+    },{
+      species: Pokemon(P.Politoed, {variant:1}),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Lanturn, {variant:1}),
+    },{
+      species: Pokemon(P.Tentacruel, {variant:1}),
+      // heldItem: 'damprock'
+    },{
+      species: Pokemon(P.Omastar, {variant:1}),
+      // heldItem: 'damprock'
+    },{
+      species: Pokemon(P.Kabutops, {variant:1}),
+    },{
+      species: Pokemon(P.Starmie, {variant:1}),
+    },{
+      species: Pokemon(P.Ninetales, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Arcanine, {variant:1}),
+    },{
+      species: Pokemon(P.Rapidash, {variant:1}),
+    },{
+      species: Pokemon(P.Shiftry, {variant:1}),
+      // heldItem: 'heatrock'
+    },{
+      species: Pokemon(P.Ninjask, {variant:1}),
+      // heldItem: 'heatrock'
+    },{
+      species: Pokemon(P.Leafeon, {variant:1}),
+    },{
+      species: Pokemon(P.Zekrom, {variant:1}),
+    },{
+      species: Pokemon(P.Hippowdon, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Gastrodon, {variant:1}),
+      // heldItem: 'smoothrock'
+    },{
+      species: Pokemon(P.Cradily, {variant:1}),
+      // heldItem: 'smoothrock'
+    },{
+      species: Pokemon(P.Armaldo, {variant:1}),
+    },{
+      species: Pokemon(P.Scizor, {variant:1}),
+    },{
+      species: Pokemon(P.Rhyperior, {variant:1}),
+    },{
+      species: Pokemon(P.Abomasnow, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Cloyster, {variant:1}),
+    },{
+      species: Pokemon(P.Mamoswine, {variant:1}),
+    },{
+      species: Pokemon(P.Froslass, {variant:1}),
+      // heldItem: 'icyrock'
+    },{
+      species: Pokemon(P.Glaceon, {variant:1}),
+    },{
+      species: Pokemon(P.Liepard, {variant:1}),
+    },{
+      species: Pokemon(P.Unfezant, {variant:1}),
+    },{
+      species: Pokemon(P.Conkeldurr, {variant:1}),
+    },{
+      species: Pokemon(P.Seismitoad, {variant:1}),
+    },{
+      species: Pokemon(P.Swoobat, {variant:1}),
+    },{
+      species: Pokemon(P.Krookodile, {variant:1}),
+    },{
+      species: Pokemon(P.Darmanitan, {variant:1}),
+    },{
+      species: Pokemon(P.Scrafty, {variant:1}),
+    },{
+      species: Pokemon(P.Sigilyph, {variant:1}),
+    },{
+      species: Pokemon(P.Gigalith, {variant:1}),
+    },{
+      species: Pokemon(P.Galvantula, {variant:1}),
+    },{
+      species: Pokemon(P.Ferrothorn, {variant:1}),
+    },{
+      // Masters EX
+      species: Pokemon(P.Kyurem, {variant:1,form:'black'}),
+    },]
+  },
+  Ghetsis: {
+    allPokemon: [{
+      species: Pokemon(P.Kyurem, {variant:2,form:'black'}),
+    },{
+      species: Pokemon(P.Kyurem, {variant:2,form:'white'}),
+    },{
+      species: Pokemon(P.Cofagrigus, {variant:2}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Bouffalant, {variant:2}),
+    },{
+      species: Pokemon(P.Seismitoad, {variant:2}),
+    },{
+      species: Pokemon(P.Bisharp, {variant:2}),
+    },{
+      species: Pokemon(P.Eelektross, {variant:2}),
+    },{
+      species: Pokemon(P.Hydreigon, {variant:2}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Drapion, {variant:2}),
+    },{
+      species: Pokemon(P.Toxicroak, {variant:2}),
+    },]
+  },
+  Colress: {
+    allPokemon: [{
+      species: Pokemon(P.Magnezone, {variant:3}),
+      heldItem: 'wiseglasses'
+    },{
+      species: Pokemon(P.Rotom, {variant:3,form:'wash'}),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Metagross, {variant:3}),
+      heldItem: 'muscleband'
+    },{
+      species: Pokemon(P.Beheeyem, {variant:3}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Magneton, {variant:3}),
+      heldItem: 'eviolite'
+    },{
+      species: Pokemon(P.Klinklang, {variant:3}),
+      heldItem: 'airballoon'
+    },]
+  },
+  Hugh: {
+    allPokemon: [{
+      species: Pokemon(P.Unfezant, {variant:2}),
+      heldItem: 'scopelens'
+    },{
+      species: Pokemon(P.Simipour, {variant:2}),
+      heldItem: 'salac'
+    },{
+      species: Pokemon(P.Bouffalant, {variant:2}),
+      heldItem: 'muscleband'
+    },{
+      species: Pokemon(P.Flygon, {variant:2}),
+      heldItem: 'dragongem'
+    },{
+      species: Pokemon(P.Eelektross, {variant:2}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Emboar, {variant:2}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Simisage, {variant:2}),
+      heldItem: 'salac'
+    },{
+      species: Pokemon(P.Samurott, {variant:2}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Simisear, {variant:2}),
+      heldItem: 'salac'
+    },{
+      species: Pokemon(P.Serperior, {variant:2}),
+      heldItem: 'focusband'
+    },]
+  },
   //#region End of PWT Battles
 }
 
@@ -7946,6 +8248,66 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     suggestedPrompts: ['Ask me about Pokémon'],
     systemPrompt: buildSystemPrompt('Looker', `A do-gooder.`)
   },
+  PKGR_CILAN: {
+    key: 'cilan', name: 'Cilan', subtitle: 'Gym Leader',
+    body: 'A spicy gym leader.',
+    color: 'silver', image: '/images/sprites/trading/cilan-silver.png',
+    pic: '/images/sprites/quests/face-cilan.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Cilan',
+        `A Grass-type gym leader, amateur detective, chef.`)
+  },
+  PKGR_CHILI: {
+    key: 'chili', name: 'Chili', subtitle: 'Gym Leader',
+    body: 'A spicy gym leader.',
+    color: 'silver', image: '/images/sprites/trading/chili-silver.png',
+    pic: '/images/sprites/quests/face-chili.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Chili',
+        `A Fire-type gym leader and chef.`)
+  },
+  PKGR_CRESS: {
+    key: 'cress', name: 'Cress', subtitle: 'Gym Leader',
+    body: 'A spicy gym leader.',
+    color: 'silver', image: '/images/sprites/trading/cress-silver.png',
+    pic: '/images/sprites/quests/face-cress.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Cress',
+        `A Water-type gym leader and chef.`)
+  },
+  PKGR_LENORA: {
+    key: 'lenora', name: 'Lenora', subtitle: 'Gym Leader',
+    body: 'A studious gym leader.',
+    color: 'silver', image: '/images/sprites/trading/lenora-silver.png',
+    pic: '/images/sprites/quests/face-lenora.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Lenora',
+        `A Normal-type gym leader and archaeologist.`)
+  },
+  PKGR_BURGH: {
+    key: 'burgh', name: 'Burgh', subtitle: 'Gym Leader',
+    body: 'An artistic gym leader.',
+    color: 'silver', image: '/images/sprites/trading/burgh-silver.png',
+    pic: '/images/sprites/quests/face-burgh.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Burgh',
+        `A Bug-type gym leader and tragic artist.`)
+  },
+  PKGR_ELESA: {
+    key: 'elesa', name: 'Elesa', subtitle: 'Gym Leader',
+    body: 'A fashionable gym leader.',
+    color: 'silver', image: '/images/sprites/trading/elesa-silver.png',
+    pic: '/images/sprites/quests/face-elesa.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Elesa',
+        `An Electric-type gym and supermodel.`)
+  },
   /*
   */
 }
@@ -8116,7 +8478,35 @@ TradingCardRegistry['PKGR_CYRUS_GOLD'] = buildGoldCard('PKGR_CYRUS',
   undefined,
   '/images/sprites/trading/cyrus-gold.png'
 )
+TradingCardRegistry['PKGR_CILAN_GOLD'] = buildGoldCard('PKGR_CILAN',
+  undefined,
+  '/images/sprites/trading/cilan-gold.png'
+)
+TradingCardRegistry['PKGR_CILAN_GOLD'] = buildGoldCard('PKGR_CHILI',
+  undefined,
+  '/images/sprites/trading/chili-gold.png'
+)
+TradingCardRegistry['PKGR_CRESS_GOLD'] = buildGoldCard('PKGR_CRESS',
+  undefined,
+  '/images/sprites/trading/cress-gold.png'
+)
+TradingCardRegistry['PKGR_LENORA_GOLD'] = buildGoldCard('PKGR_LENORA')
+TradingCardRegistry['PKGR_BURGH_GOLD'] = buildGoldCard('PKGR_BURGH',
+  undefined,
+  '/images/sprites/trading/burgh-gold.png'
+)
+TradingCardRegistry['PKGR_ELESA_GOLD'] = buildGoldCard('PKGR_ELESA',
+  undefined,
+  '/images/sprites/trading/elesa-gold.png'
+)
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
-  brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A'])
+  brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A']),
+  misty: Pokemon(P.Psyduck, {variant: 1}, [], [], ['B']),
+  ltsurge: Pokemon(P.Voltorb, {variant: 1}, [], [], ['C']),
+  erika: Pokemon(P.Oddish, {variant: 1}, [], [], ['D']),
+  sabrina: Pokemon(P.Abra, {variant: 1}, [], [], ['E']),
+  koga: Pokemon(P.Grimer, {variant: 1}, [], [], ['F']),
+  blaine: Pokemon(P.Ponyta, {variant: 1}, [], [], ['G']),
+  giovanni: Pokemon(P.Rhydon, {variant: 1}, [], [], ['H']),
 }

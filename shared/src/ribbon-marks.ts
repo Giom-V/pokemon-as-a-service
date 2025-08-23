@@ -381,6 +381,62 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
     description: "Marks the Pokémon's OT was Brock",
     conditions: 'Received from Brock'
   },
+  'B': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: "Misty's",
+    description: "Marks the Pokémon's OT was Misty",
+    conditions: 'Received from Misty'
+  },
+  'C': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: "Lt. Surge's",
+    description: "Marks the Pokémon's OT was Lt. Surge",
+    conditions: 'Received from Lt. Surge'
+  },
+  'D': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: "Erika's",
+    description: "Marks the Pokémon's OT was Erika",
+    conditions: 'Received from Erika'
+  },
+  'E': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: "Sabrina's",
+    description: "Marks the Pokémon's OT was Sabrina",
+    conditions: 'Received from Sabrina'
+  },
+  'F': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: "Koga's",
+    description: "Marks the Pokémon's OT was Koga",
+    conditions: 'Received from Koga'
+  },
+  'G': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: "Blaine's",
+    description: "Marks the Pokémon's OT was Blaine",
+    conditions: 'Received from Blaine'
+  },
+  'H': {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: "Giovanni's",
+    description: "Marks the Pokémon's OT was Giovanni",
+    conditions: 'Received from Giovanni'
+  },
 }
 
 export type RibbonMarks = keyof typeof RibbonMarksTable
