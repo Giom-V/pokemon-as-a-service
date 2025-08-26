@@ -1621,6 +1621,7 @@ const JUNE = 5
 const JULY = 6
 const AUGUST = 7
 const SEPTEMBER = 8
+const OCTOBER = 9
 const NOVEMBER = 10
 const DECEMBER = 11
 
@@ -1631,8 +1632,8 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'zarude2',
   badge: 'potw-893-shiny',
   boss: Potw(P.Zarude, {shiny: true, var: 2}),

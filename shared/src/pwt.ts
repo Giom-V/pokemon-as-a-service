@@ -59,16 +59,17 @@ export type PwtTrainer =
   'Cheren' | 'Roxie' | 'Marlon' |
   'Shauntal' | 'Marshal' | 'Grimsley' | 'Alder' |
   'Black' | 'White' | 'Blake' | 'Whitley' |
-  'N' | 'Ghetsis' | 'Colress' | 'Bianca' | 'Hugh'
-  // 'Ingo' | 'Emmett' |
-  // Sages
-  // 'Gorm' | 'Bronius' | 'Rood' | 'Zinzolin' | 'Giallo' | 'Ryoku' |
+  'N' | 'Ghetsis' | 'Colress' | 'Hugh' | 'Bianca'
+  // 'Ingo' | 'Emmett' | 'Zinzolin' |
   // Kalos
   // 'Viola' | 'Grant' | 'Korrina' | 'Ramos' |
   // 'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric' |
   // 'Malva | 'Wikstrom' | 'Dransa' | 'Siebold' | 'Diantha' |
   // 'Shauna' | 'Tierno' | 'Trevor' |
-  // 'Lysandre' | 'AZ' | 'X' | 'Y' |
+  // 'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic'
+  // 'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore' |
+  // Alola
+  // 'Sina' | 'Dexio'
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -7679,6 +7680,600 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_BIANCA', 'PKGR_BIANCA_GOLD'),
     }
   },
+  /*
+  Ingo: {
+    allPokemon: [{
+      species: Pokemon(P.Crustle, {variant:1}),
+      heldItem: 'rockyhelmet'
+    },{
+      species: Pokemon(P.Klinklang, {variant:1}),
+      heldItem: 'occa'
+    },{
+      species: Pokemon(P.Garbodor, {variant:1}),
+      heldItem: 'blacksludge',
+    },{
+      species: Pokemon(P.Excadrill, {variant:1}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Haxorus, {variant:1}),
+      heldItem: 'yache'
+    },{
+      species: Pokemon(P.Chandelure, {variant:1}),
+      heldItem: 'whiteherb'
+    },{
+      species: Pokemon(P.Conkeldurr, {variant:2}),
+    },{
+      // via Legends Arceus
+      species: Pokemon(P.Alakazam, {variant:3}),
+    },{
+      species: Pokemon(P.Tangrowth, {variant:3}),
+    },{
+      species: Pokemon(P.Probopass, {variant:3}),
+    },{
+      species: Pokemon(P.Machamp, {variant:3}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:3}),
+    },{
+      species: Pokemon(P.Gliscor, {variant:3}),
+    },{
+      species: Pokemon(P.Kleavor, {variant:3,form:'alpha'}),
+    },{
+      species: Pokemon(P.Wyrdeer, {variant:3,form:'alpha'}),
+    },{
+      species: Pokemon(P.Basculegion, {variant:3,gender:'male',form:'alpha'}),
+    },]
+  },
+  Emmet: {
+    allPokemon: [{
+      species: Pokemon(P.Crustle, {variant:2}),
+      heldItem: 'rockyhelmet'
+    },{
+      species: Pokemon(P.Klinklang, {variant:2}),
+      heldItem: 'steelgem'
+    },{
+      species: Pokemon(P.Garbodor, {variant:2}),
+      heldItem: 'blacksludge',
+    },{
+      species: Pokemon(P.Durant, {variant:2}),
+      heldItem: 'occa'
+    },{
+      species: Pokemon(P.Excadrill, {variant:2}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Haxorus, {variant:2}),
+      heldItem: 'yache'
+    },{
+      species: Pokemon(P.Chandelure, {variant:2}),
+      heldItem: 'whiteherb',
+    },{
+      species: Pokemon(P.Eelektross, {variant:2}),
+      heldItem: 'magnet'
+    },{
+      species: Pokemon(P.Galvantula, {variant:2}),
+      heldItem: 'scopelens'
+    },{
+      species: Pokemon(P.Archeops, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Gigalith, {variant:2}),
+    },{
+      species: Pokemon(P.Escavalier, {variant:2}),
+    },]
+  },
+  Zinzolin: {
+    allPokemon: [{
+      species: Pokemon(P.Cryogonal, {variant:1}),
+    },{
+      species: Pokemon(P.Weavile, {variant:1}),
+    },]
+  },
+  Viola: {
+    allPokemon: [{
+      species: Pokemon(P.Masquerain, {variant:1}),
+    },{
+      species: Pokemon(P.Vivillon, {variant:1,form:'fancy'}),
+    },{
+      species: Pokemon(P.Vivillon, {variant:1,form:'icy_snow'}),
+    },]
+  },
+  Grant: {
+    allPokemon: [{
+      species: Pokemon(P.Aurorus, {variant:2}),
+    },{
+      species: Pokemon(P.Tyrantrum, {variant:2}),
+    },{
+      // via anime
+      species: Pokemon(P.Onix, {variant:2}),
+      heldItem: 'eviolite'
+    },]
+  },
+  Korrina: {
+    allPokemon: [{
+      species: Pokemon(P.Lucario, {variant:3}),
+      heldItem: 'lucarioite',
+    },{
+      species: Pokemon(P.Mienshao, {variant:3}),
+    },{
+      species: Pokemon(P.Machamp, {variant:3}),
+    },{
+      species: Pokemon(P.Hawlucha, {variant:3}),
+    },{
+      // via Masters EX
+      species: Pokemon(P.Marshadow, {variant:3}),
+    },]
+  },
+  Ramos: {
+    allPokemon: [{
+      species: Pokemon(P.Jumpluff, {variant:4}),
+    },{
+      species: Pokemon(P.Victreebel, {variant:4}),
+    },{
+      species: Pokemon(P.Gogoat, {variant:4}),
+    },{
+      // Anime
+      species: Pokemon(P.Sunflora, {variant:4}),
+    },{
+      species: Pokemon(P.Bellossom, {variant:4}),
+    },{
+      species: Pokemon(P.Exeggutor, {variant:4}),
+    },]
+  },
+  Clemont: {
+    allPokemon: [{
+      species: Pokemon(P.Emolga, {variant:1}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:1}),
+    },{
+      species: Pokemon(P.Heliolisk, {variant:1}),
+    },{
+      // anime
+      species: Pokemon(P.Diggersby, {variant:1}),
+    },{
+      species: Pokemon(P.Chesnaught, {variant:1}),
+    },{
+      species: Pokemon(P.Luxray, {variant:1}),
+    },{
+      species: Pokemon(P.Dedenne, {variant:1}),
+    },]
+  },
+  Valerie: {
+    allPokemon: [{
+      species: Pokemon(P.Mawile, {variant:2}),
+    },{
+      species: Pokemon(P.Mr_Mime, {variant:2}),
+    },{
+      species: Pokemon(P.Sylveon, {variant:2}),
+    },{
+      // via Anime
+      species: Pokemon(P.Aromatisse, {variant:2}),
+    },]
+  },
+  Olympia: {
+    allPokemon: [{
+      species: Pokemon(P.Sigilyph, {variant:3}),
+    },{
+      species: Pokemon(P.Slowking, {variant:3}),
+    },{
+      species: Pokemon(P.Meowstic, {variant:3,gender:'female'}),
+    },{
+      species: Pokemon(P.Meowstic, {variant:3,gender:'male'}),
+    },]
+  },
+  Wulfric: {
+    allPokemon: [{
+      species: Pokemon(P.Abomasnow, {variant:4}),
+    },{
+      species: Pokemon(P.Abomasnow, {variant:4}),
+      heldItem: 'abomasnowite',
+    },{
+      species: Pokemon(P.Cryogonal, {variant:4}),
+    },{
+      species: Pokemon(P.Avalugg, {variant:4}),
+    },]
+  },
+  Malva: {
+    allPokemon: [{
+      species: Pokemon(P.Pyroar, {variant:1,form:'female'}),
+    },{
+      species: Pokemon(P.Torkoal, {variant:1}),
+    },{
+      species: Pokemon(P.Chandelure, {variant:1}),
+    },{
+      species: Pokemon(P.Talonflame, {variant:1}),
+    },{
+      // via anime
+      species: Pokemon(P.Houndoom, {variant:1}),
+      heldItem: 'houndoomite',
+    },]
+  },
+  Siebold: {
+    allPokemon: [{
+      species: Pokemon(P.Clauncher, {variant:2}),
+    },{
+      species: Pokemon(P.Gyarados, {variant:2}),
+    },{
+      species: Pokemon(P.Starmie, {variant:2}),
+    },{
+      species: Pokemon(P.Barbaracle, {variant:2}),
+    },{
+      // via masters ex
+      species: Pokemon(P.Octillery, {variant:2}),
+    },{
+      // via anime
+      species: Pokemon(P.Blastoise, {variant:2}),
+      heldItem: 'blastoiseite'
+    },]
+  },
+  Wikstrom: {
+    allPokemon: [{
+      species: Pokemon(P.Klefki, {variant:3}),
+    },{
+      species: Pokemon(P.Probopass, {variant:3}),
+    },{
+      species: Pokemon(P.Scizor, {variant:3}),
+    },{
+      species: Pokemon(P.Aegislash, {variant:3}),
+    },{
+      // in anime
+      species: Pokemon(P.Scizor, {variant:3}),
+      heldItem: 'scizorite'
+    },{
+      species: Pokemon(P.Chandelure, {variant:3}),
+    },{
+      species: Pokemon(P.Escavalier, {variant:3}),
+    },{
+      species: Pokemon(P.Dedenne, {variant:3}),
+    },]
+  },
+  Drasna: {
+    allPokemon: [{
+      species: Pokemon(P.Dragalge, {variant:4}),
+    },{
+      species: Pokemon(P.Druddigon, {variant:4}),
+    },{
+      species: Pokemon(P.Altaria, {variant:4}),
+    },{
+      species: Pokemon(P.Noivern, {variant:4}),
+    },]
+  },
+  Dianthia: {
+    allPokemon: [{
+      species: Pokemon(P.Hawlucha, {variant:5}),
+    },{
+      species: Pokemon(P.Tyrantrum, {variant:5}),
+    },{
+      species: Pokemon(P.Aurorus, {variant:5}),
+    },{
+      species: Pokemon(P.Gourgeist, {variant:5}),
+    },{
+      species: Pokemon(P.Goodra, {variant:5}),
+    },{
+      species: Pokemon(P.Gardevoir, {variant:5}),
+      heldItem: 'gardevoirite',
+    },{
+      // via masters ex
+      species: Pokemon(P.Keldeo, {variant:5}),
+    },{
+      species: Pokemon(P.Diancie, {variant:5}),
+      heldItem: 'diancieite',
+    },]
+  },
+  Shauna: {
+    allPokemon: [{
+      species: Pokemon(P.Delcatty, {variant:1}),
+    },{
+      species: Pokemon(P.Goodra, {variant:1}),
+    },{
+      species: Pokemon(P.Chesnaught, {variant:1}),
+    },{
+      species: Pokemon(P.Delphox, {variant:1}),
+    },{
+      species: Pokemon(P.Greninja, {variant:1}),
+    },{
+      // via masters ex
+      species: Pokemon(P.Sylveon, {variant:1}),
+    },{
+      species: Pokemon(P.Klefki, {variant:1}),
+    },{
+      // via manga
+      species: Pokemon(P.Furfrou, {variant:1}),
+    },]
+  },
+  Tierno: {
+    allPokemon: [{
+      species: Pokemon(P.Talonflame, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Roserade, {variant:2}),
+    },{
+      species: Pokemon(P.Crawdaunt, {variant:2}),
+    },{
+      species: Pokemon(P.Hawlucha, {variant:2}),
+      heldItem: 'salac'
+    },]
+  },
+  Trevor: {
+    allPokemon: [{
+      species: Pokemon(P.Raichu, {variant:3}),
+    },{
+      species: Pokemon(P.Aerodactyl, {variant:3}),
+    },{
+      species: Pokemon(P.Florges, {variant:3,form:'orange}),
+    },{
+      species: Pokemon(P.Tyrantrum, {variant:3}),
+      heldItem: 'leftovers',
+    },{
+      species: Pokemon(P.Aurorus, {variant:3}),
+      heldItem: 'expertbelt'
+    },]
+  },
+  Lysandre: {
+    allPokemon: [{
+      species: Pokemon(P.Mienshao, {variant:5}),
+    },{
+      species: Pokemon(P.Honchkrow, {variant:5}),
+    },{
+      species: Pokemon(P.Pyroar, {variant:5,gender:'male'}),
+    },{
+      species: Pokemon(P.Gyarados, {variant:5}),
+      heldItem: 'gyaradosite',
+    },{
+      species: Pokemon(P.Xerneas, {variant:5}),
+    },{
+      species: Pokemon(P.Yveltal, {variant:5}),
+    },{
+      // via masters ex
+      species: Pokemon(P.Volcanion, {variant:5}),
+    },{
+      // via anime
+      species: Pokemon(P.Gyarados, {variant:5,shiny:true}),
+      heldItem: 'gyaradosite'
+    },]
+  },
+  Aliana: {
+    allPokemon: [{
+      species: Pokemon(P.Mightyena, {variant:1}),
+    },{
+      species: Pokemon(P.Druddigon, {variant:1}),
+    },{
+      // via manga
+      species: Pokemon(P.Diggersby, {variant:1}),
+    },{
+      species: Pokemon(P.Gourgeist, {variant:1}),
+    },]
+  },
+  Bryony: {
+    allPokemon: [{
+      species: Pokemon(P.Liepard, {variant:2}),
+    },{
+      species: Pokemon(P.Bisharp, {variant:2}),
+    },]
+  },
+  Celosia: {
+    allPokemon: [{
+      species: Pokemon(P.Manectric, {variant:3}),
+    },{
+      species: Pokemon(P.Drapion, {variant:3}),
+    },{
+      // manga
+      species: Pokemon(P.Aegislash, {variant:3}),
+    },]
+  },
+  Mable: {
+    allPokemon: [{
+      species: Pokemon(P.Houndoom, {variant:4}),
+    },{
+      species: Pokemon(P.Weavile, {variant:4}),
+    },]
+  },
+  Xerosic: {
+    allPokemon: [{
+      species: Pokemon(P.Crobat, {variant:4}),
+    },{
+      species: Pokemon(P.Malamar, {variant:4}),
+    },]
+  },
+  Emma: {
+    allPokemon: [{
+      species: Pokemon(P.Espurr, {variant:5}),
+    },{
+      species: Pokemon(P.Jellicent, {variant:5}),
+    },{
+      species: Pokemon(P.Volcarona, {variant:5}),
+    },{
+      species: Pokemon(P.Whimsicott, {variant:5}),
+    },{
+      species: Pokemon(P.Mawile, {variant:5}),
+    },{
+      species: Pokemon(P.Granbull, {variant:5}),
+    },{
+      species: Pokemon(P.Persian, {variant:5}),
+    },{
+      species: Pokemon(P.Crobat, {variant:4}),
+    },{
+      species: Pokemon(P.Malamar, {variant:4}),
+    },{
+      // via manga
+      species: Pokemon(P.Trevenant, {variant:5}),
+    },{
+      species: Pokemon(P.Hawlucha, {variant:5}),
+    },]
+  },
+  Sycamore: {
+    allPokemon: [{
+      species: Pokemon(P.Venusaur, {variant:5}),
+    },{
+      species: Pokemon(P.Charizard, {variant:5}),
+    },{
+      species: Pokemon(P.Blastoise, {variant:5}),
+    },{
+      species: Pokemon(P.Gogoat, {variant:5}),
+    },{
+      species: Pokemon(P.Xerneas, {variant:5}),
+    },]
+  },
+  X: {
+    allPokemon: [{
+      species: Pokemon(P.Meowstic, {variant:5,gender:'male'}),
+    },{
+      species: Pokemon(P.Clefable, {variant:5}),
+    },{
+      species: Pokemon(P.Jolteon, {variant:5}),
+    },{
+      species: Pokemon(P.Absol, {variant:5}),
+      heldItem: 'absolite'
+    },{
+      species: Pokemon(P.Altaria, {variant:5}),
+    },{
+      species: Pokemon(P.Delphox, {variant:5}),
+    },{
+      species: Pokemon(P.Flareon, {variant:5}),
+    },{
+      species: Pokemon(P.Greninja, {variant:5}),
+    },{
+      species: Pokemon(P.Vaporeon, {variant:5}),
+    },{
+      species: Pokemon(P.Chesnaught, {variant:5}),
+    },{
+      species: Pokemon(P.Greninja, {variant:5,shiny:true}),
+    },{
+      species: Pokemon(P.Sylveon, {variant:5}),
+    },{
+      // via animation
+      species: Pokemon(P.Charizard, {variant:5}),
+      heldItem: 'charizarditex'
+    },{
+      // via manga
+      species: Pokemon(P.Kangaskhan, {variant:5}),
+      heldItem: 'kangaskhanite'
+    },{
+      species: Pokemon(P.Manectric, {variant:5}),
+      heldItem: 'manectricite'
+    },{
+      species: Pokemon(P.Gengar, {variant:5}),
+      heldItem: 'gengarite'
+    },{
+      species: Pokemon(P.Pinsir, {variant:5}),
+      heldItem: 'pinsirite'
+    },]
+  },
+  Y: {
+    allPokemon: [{
+      species: Pokemon(P.Meowstic, {variant:5,gender:'female'}),
+    },{
+      species: Pokemon(P.Clefable, {variant:5}),
+    },{
+      species: Pokemon(P.Jolteon, {variant:5}),
+    },{
+      species: Pokemon(P.Absol, {variant:5}),
+      heldItem: 'absolite'
+    },{
+      species: Pokemon(P.Altaria, {variant:5}),
+    },{
+      species: Pokemon(P.Delphox, {variant:5}),
+    },{
+      species: Pokemon(P.Flareon, {variant:5}),
+    },{
+      species: Pokemon(P.Greninja, {variant:5}),
+    },{
+      species: Pokemon(P.Vaporeon, {variant:5}),
+    },{
+      species: Pokemon(P.Chesnaught, {variant:5}),
+    },{
+      species: Pokemon(P.Whimsicott, {variant:5}),
+    },{
+      species: Pokemon(P.Talonflame, {variant:5}),
+    },{
+      species: Pokemon(P.Zygarde, {variant:5,form:'complete'}),
+    },{
+      // via anime
+      species: Pokemon(P.Pancham, {variant:5}),
+    },{
+      // via manga
+      species: Pokemon(P.Rhyperior, {variant:5}),
+    },]
+  },
+  AZ: {
+    allPokemon: [{
+      species: Pokemon(P.Torkoal, {variant:5}),
+    },{
+      species: Pokemon(P.Golurk, {variant:5}),
+    },{
+      species: Pokemon(P.Sigilyph, {variant:5}),
+    },{
+      species: Pokemon(P.Floette, {variant:5,form:'eternal'}),
+    },]
+  },
+  Sina: {
+    allPokemon: [{
+      species: Pokemon(P.Drampa, {variant:1}),
+      heldItem: 'zdragonium'
+    },{
+      species: Pokemon(P.Lilligant, {variant:1}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Abomasnow, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Oranguru, {variant:1}),
+      heldItem: 'mentalherb'
+    },{
+      species: Pokemon(P.Mandibuzz, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Glaceon, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Sandslash, {variant:1}),
+      //heldItem: 'smoothrock'
+    },{
+      species: Pokemon(P.Abomasnow, {variant:1}),
+      heldItem: 'abomasnowite'
+    },{
+      species: Pokemon(P.Sandslash, {variant:1,form:'alolan'}),
+      heldItem: 'zicium'
+    },{
+      species: Pokemon(P.Jynx, {variant:1}),
+    },]
+  },
+  Dexio: {
+    allPokemon: [{
+      species: Pokemon(P.Espeon, {variant:2}),
+    },{
+      species: Pokemon(P.Raichu, {variant:2,form:'alolan}),
+    },{
+      species: Pokemon(P.Slowking, {variant:2}),
+    },{
+      species: Pokemon(P.Metagross, {variant:2}),
+    },{
+      species: Pokemon(P.Alakazam, {variant:2}),
+      heldItem: 'alakazamite'
+    },{
+      species: Pokemon(P.Zygarde, {variant:2,form:'ten'}),
+    },{
+      species: Pokemon(P.Turtonator, {variant:2}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Slowbro, {variant:2}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Whimsicott, {variant:2}),
+      heldItem: 'leftovers'
+    },{
+      species: Pokemon(P.Passimian, {variant:2}),
+      heldItem: 'choicescarf'
+    },{
+      species: Pokemon(P.Ninetales, {variant:2}),
+      heldItem: 'widelens'
+    },{
+      species: Pokemon(P.Braviary, {variant:2}),
+      heldItem: 'choicescarf'
+    },{
+      species: Pokemon(P.Ninetales, {variant:2,form:'alolan'}),
+      heldItem: 'zpsychium'
+    },]
+  }
+  */
   //#region End of PWT Battles
 }
 
