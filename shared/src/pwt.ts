@@ -2,7 +2,7 @@ import {ItemId} from './items-list'
 import * as P from './gen/type-pokemon-ids'
 import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
-import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from './quests'
+import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW } from './quests'
 import { Pokemon } from './badge3'
 
 export type PwtTrainer =
@@ -60,8 +60,15 @@ export type PwtTrainer =
   'Shauntal' | 'Marshal' | 'Grimsley' | 'Alder' |
   'Black' | 'White' | 'Blake' | 'Whitley' |
   'N' | 'Ghetsis' | 'Colress' | 'Bianca' | 'Hugh'
-  // 'Ingo' | 'Emmett'
+  // 'Ingo' | 'Emmett' |
   // Sages
+  // 'Gorm' | 'Bronius' | 'Rood' | 'Zinzolin' | 'Giallo' | 'Ryoku' |
+  // Kalos
+  // 'Viola' | 'Grant' | 'Korrina' | 'Ramos' |
+  // 'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric' |
+  // 'Malva | 'Wikstrom' | 'Dransa' | 'Siebold' | 'Diantha' |
+  // 'Shauna' | 'Tierno' | 'Trevor' |
+  // 'Lysandre' | 'AZ' | 'X' | 'Y' |
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -687,6 +694,141 @@ export const PwtDialogs: TPwtDialog = {
     victory: "You got too emotional. That is why you lost.",
     defeat: "You fought with great emotion, yet you won.",
   },
+  Cilan: {
+    intro: "How strong are your Pokémon? It's tasting time.",
+    victory: "Needs more flavor.",
+    defeat: "I feel like I got burned."
+  },
+  Chili: {
+    intro: "How strong are your Pokémon? I am fired up.",
+    victory: "Needs more flavor.",
+    defeat: "I feel like I got burned."
+  },
+  Cress: {
+    intro: "How strong are your Pokémon? Let's fight.",
+    victory: "Needs more flavor.",
+    defeat: "I feel like I got burned."
+  },
+  Lenora: {
+    intro: "My research suggests I will win.",
+    victory: "You need to learn more about Pokémon.",
+    defeat: "You taught me something."
+  },
+  Burgh: {
+    intro: "Let's make a masterpiece.",
+    victory: "I was personally quite stunning.",
+    defeat: "Your Pokémon moved artfully."
+  },
+  Elesa: {
+    intro: "Let's put on a show.",
+    victory: "You couldn't handle my power.",
+    defeat: "I fizzled out."
+  },
+  Clay: {
+    intro: "I have a few minutes before my next meeting.",
+    victory: "Onto the next project.",
+    defeat: "I think this battle should have been an email."
+  },
+  Skyla: {
+    intro: "Where will you take your Pokémon.",
+    victory: "Your head was in the clouds.",
+    defeat: "My head was in the clouds."
+  },
+  Brycen: {
+    intro: "To battle or not to battle...",
+    victory: "You froze and I cut.",
+    defeat: "You melted my heart."
+  },
+  Drayden: {
+    intro: "It is time to test your skills.",
+    victory: "Your Pokémon need to be led.",
+    defeat: "I need to become a better leader."
+  },
+  Iris: {
+    intro: "My Dragon-type Pokémon are unbeatable.",
+    victory: "My Pokémon are the best.",
+    defeat: "You did well."
+  },
+  Cheren: {
+    intro: "Are you ready?",
+    victory: "That was a fun match.",
+    defeat: "You remind me of an old rival."
+  },
+  Roxie: {
+    intro: "Are you ready for a rockin' match?",
+    victory: "YEEEAAAHHH.",
+    defeat: "Well, my loss just ruined the vibe",
+  },
+  Marlon: {
+    intro: "The weather is perfect for a battle.",
+    victory: "I had the high tide.",
+    defeat: "You had the high tide."
+  },
+  Shauntal: {
+    intro: "My fanfic says I won this match.",
+    victory: "This battle will inspire my next fanfic.",
+    defeat: "I need to do some rewrites."
+  },
+  Marshal: {
+    intro: "I've been up since 6am to prepare for this match.",
+    victory: "Discipline leads to victory.",
+    defeat: "Maybe I need to train even harder."
+  },
+  Grimsley: {
+    intro: "Odds are good I win.",
+    victory: "The odds were in my favor.",
+    defeat: "Ah, sometimes you lose. That's the way things go."
+  },
+  Alder: {
+    intro: "It's been a while since I've had a battle.",
+    victory: "Guess I won, like riding a bicycle.",
+    defeat: "I guess my Pokémon were out of their prime too."
+  },
+  Black: {
+    intro: "My dream is to defeat you and become the champion.",
+    victory: "I'm one more battle towards my dream.",
+    defeat: "This feels like a nightmare."
+  },
+  White: {
+    intro: "Look at how talented my Pokémon are.",
+    victory: "Aren't they great?",
+    defeat: "Your Pokémon are talented too."
+  },
+  Blake: {
+    intro: "I am here to look for criminals.",
+    victory: "I am impressed.",
+    defeat: "I am going to remain silent."
+  },
+  Whitley: {
+    intro: "I hope your Pokémon feel free.",
+    victory: "You would never be able to defeat N.",
+    defeat: "Your Pokémon seem happy to fight alongside you."
+  },
+  N: {
+    intro: "Are you friends with your Pokémon?",
+    victory: "Your Pokémon seem unhappy to be with you.",
+    defeat: "Your Pokémon say they are happy to be with you."
+  },
+  Ghetsis: {
+    intro: "I will liberate your Pokémon.",
+    victory: "You must release your Pokémon.",
+    defeat: "Garrghh!"
+  },
+  Colress: {
+    intro: "I have worked to enhance my Pokémon's strength.",
+    victory: "Perhaps you would be interested in my inventions.",
+    defeat: "This battle has given me good data."
+  },
+  Hugh: {
+    intro: "I will defeat you and then Team Plasma.",
+    victory: "Look out Team Plasma, you're next.",
+    defeat: "I need to train harder."
+  },
+  Bianca: {
+    intro: "I'm sure Professor Juniper is rooting for me.",
+    victory: "I had a fun time battling.",
+    defeat: "You did well. I sure had fun."
+  },
 }
 
 type TPwtSelection = {
@@ -1153,6 +1295,114 @@ export const PwtSelections: TPwtSelection = {
   Cyrus: {
     trainerClass: ['ELITE_VILLAIN', 'SINNOH'],
     requirement: CATCH_CHARM_DPPT,
+  },
+  Cilan: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Chili: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Cress: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Lenora: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Burgh: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Clay: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Elesa: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Skyla: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Brycen: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Drayden: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Iris: {
+    trainerClass: ['GYM_LEADER', 'ELITE_FOUR', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Cheren: {
+    trainerClass: ['GYM_LEADER', 'RIVAL', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Roxie: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Marlon: {
+    trainerClass: ['GYM_LEADER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Shauntal: {
+    trainerClass: ['ELITE_FOUR', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Marshal: {
+    trainerClass: ['ELITE_FOUR', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Grimsley: {
+    trainerClass: ['ELITE_FOUR', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Alder: {
+    trainerClass: ['ELITE_FOUR', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Black: {
+    trainerClass: ['HERO', 'MANGA', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  White: {
+    trainerClass: ['HERO', 'MANGA', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Blake: {
+    trainerClass: ['HERO', 'MANGA', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Whitley: {
+    trainerClass: ['HERO', 'MANGA', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  N: {
+    trainerClass: ['ELITE_VILLAIN', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Ghetsis: {
+    trainerClass: ['ELITE_VILLAIN', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Colress: {
+    trainerClass: ['ELITE_VILLAIN', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Hugh: {
+    trainerClass: ['RIVAL', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Bianca: {
+    trainerClass: ['RIVAL', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
   },
 }
 
@@ -6673,7 +6923,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Flygon, {variant:1}),
       heldItem: 'liechi'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CLAY', 'PKGR_CLAY_GOLD'),
+    }
   },
   Skyla: {
     allPokemon: [{
@@ -6713,7 +6967,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Tornadus, {variant:2,form:'therian'}),
       heldItem: 'widelens'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SYKLA', 'PKGR_SYKLA_GOLD'),
+    }
   },
   Brycen: {
     allPokemon: [{
@@ -6734,7 +6992,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Walrein, {variant:3}),
       heldItem: 'salac'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BRYCEN', 'PKGR_BRYCEN_GOLD'),
+    }
   },
   Drayden: {
     allPokemon: [{
@@ -6755,7 +7017,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Salamence, {variant:4}),
       heldItem: 'yache'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_DRAYDEN', 'PKGR_DRAYDEN_GOLD'),
+    }
   },
   Iris: {
     allPokemon: [{
@@ -6791,7 +7057,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Dragonite, {variant:5}),
     },{
       species: Pokemon(P.Emolga, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_IRIS', 'PKGR_IRIS_GOLD'),
+    }
   },
   Cheren: {
     allPokemon: [{
@@ -6861,7 +7131,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Bisharp, {variant:1}),
     },{
       species: Pokemon(P.Beartic, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CHEREN', 'PKGR_CHEREN_GOLD'),
+    }
   },
   Roxie: {
     allPokemon: [{
@@ -6893,7 +7167,11 @@ export const PwtBattles: TPwtBattle = {
       // Masters EX
       species: Pokemon(P.Toxtricity, {variant:2,form:'amped'}),
       heldItem: 'maxmushroom',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ROXIE', 'PKGR_ROXIE_GOLD'),
+    }
   },
   Marlon: {
     allPokemon: [{
@@ -6920,7 +7198,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Cloyster, {variant:4}),
       heldItem: 'kingsrock',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MARLON', 'PKGR_MARLON_GOLD'),
+    }
   },
   Shauntal: {
     allPokemon: [{
@@ -6948,7 +7230,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Gengar, {variant:1}),
       heldItem: 'expertbelt',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SHAUNTAL', 'PKGR_SHAUNTAL_GOLD'),
+    }
   },
   Marshal: {
     allPokemon: [{
@@ -6975,7 +7261,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Machamp, {variant:3}),
       heldItem: 'expertbelt',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MARSHAL', 'PKGR_MARSHAL_GOLD'),
+    }
   },
   Grimsley: {
     allPokemon: [{
@@ -7010,7 +7300,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Tyranitar, {variant:4}),
       heldItem: 'focusband',
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_GRIMSLEY', 'PKGR_GRIMSLEY_GOLD'),
+    }
   },
   Alder: {
     allPokemon: [{
@@ -7041,7 +7335,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Chandelure, {variant:5}),
       heldItem: 'choicescarf'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ALDER', 'PKGR_ALDER_GOLD'),
+    }
   },
   Black: {
     allPokemon: [{
@@ -7063,7 +7361,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Genesect, {variant:1}),
     },{
       species: Pokemon(P.Glaceon, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BLACK', 'PKGR_BLACK_GOLD'),
+    }
   },
   White: {
     allPokemon: [{
@@ -7090,7 +7392,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Victini, {variant:1}),
     },{
       species: Pokemon(P.Leafeon, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_WHITE', 'PKGR_WHITE_GOLD'),
+    }
   },
   Blake: {
     allPokemon: [{
@@ -7110,7 +7416,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Braviary, {variant:2}),
     },{
       species: Pokemon(P.Haxorus, {variant:2,shiny: true}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BLAKE', 'PKGR_BLAKE_GOLD'),
+    }
   },
   Whitley: {
     allPokemon: [{
@@ -7132,7 +7442,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Meloetta, {variant:2}),
     },{
       species: Pokemon(P.Sawsbuck, {variant:1,form:'spring'}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_WHITLEY', 'PKGR_WHITLEY_GOLD'),
+    }
   },
   N: {
     allPokemon: [{
@@ -7234,7 +7548,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // Masters EX
       species: Pokemon(P.Kyurem, {variant:1,form:'black'}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_N', 'PKGR_N_GOLD'),
+    }
   },
   Ghetsis: {
     allPokemon: [{
@@ -7259,7 +7577,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Drapion, {variant:2}),
     },{
       species: Pokemon(P.Toxicroak, {variant:2}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_GHETSIS', 'PKGR_GHETSIS_GOLD'),
+    }
   },
   Colress: {
     allPokemon: [{
@@ -7280,7 +7602,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Klinklang, {variant:3}),
       heldItem: 'airballoon'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_COLRESS', 'PKGR_COLRESS_GOLD'),
+    }
   },
   Hugh: {
     allPokemon: [{
@@ -7313,7 +7639,45 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Serperior, {variant:2}),
       heldItem: 'focusband'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_HUGH', 'PKGR_HUGH_GOLD'),
+    }
+  },
+  Bianca: {
+    allPokemon: [{
+      species: Pokemon(P.Stoutland, {variant:3}),
+    },{
+      species: Pokemon(P.Simisear, {variant:3}),
+    },{
+      species: Pokemon(P.Musharna, {variant:3}),
+    },{
+      species: Pokemon(P.Mienshao, {variant:3}),
+    },{
+      species: Pokemon(P.Chandelure, {variant:3}),
+    },{
+      species: Pokemon(P.Samurott, {variant:3}),
+    },{
+      species: Pokemon(P.Simipour, {variant:3}),
+    },{
+      species: Pokemon(P.Serperior, {variant:3}),
+    },{
+      species: Pokemon(P.Simisage, {variant:3}),
+    },{
+      species: Pokemon(P.Emboar, {variant:3}),
+    },{
+      species: Pokemon(P.Audino, {variant:3}),
+    },{
+      species: Pokemon(P.Haxorus, {variant:3}),
+    },{
+      // Masters EX
+      species: Pokemon(P.Virizion, {variant:3}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BIANCA', 'PKGR_BIANCA_GOLD'),
+    }
   },
   //#region End of PWT Battles
 }
@@ -8308,6 +8672,216 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Elesa',
         `An Electric-type gym and supermodel.`)
   },
+  PKGR_CLAY: {
+    key: 'clay', name: 'Clay', subtitle: 'Gym Leader',
+    body: 'A hard-headed gym leader.',
+    color: 'silver', image: '/images/sprites/trading/clay-silver.png',
+    pic: '/images/sprites/quests/face-clay.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Elesa',
+        `A Ground-type Gym Leader and CEO of a mining operation in Unova.`)
+  },
+  PKGR_SKYLA: {
+    key: 'skyla', name: 'Skyla', subtitle: 'Gym Leader',
+    body: 'A young gym leader whose head is in the clouds.',
+    color: 'silver', image: '/images/sprites/trading/skyla-silver.png',
+    pic: '/images/sprites/quests/face-skyla.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Skyla',
+        `A Flying-type gym leader and pilot.`)
+  },
+  PKGR_BRYCEN: {
+    key: 'brycen', name: 'Brycen', subtitle: 'Gym Leader',
+    body: 'A thespian gym leader.',
+    color: 'silver', image: '/images/sprites/trading/brycen-silver.png',
+    pic: '/images/sprites/quests/face-brycen.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Brycen',
+        `An Ice-type gym leader and thespian / movie star.`)
+  },
+  PKGR_DRAYDEN: {
+    key: 'drayden', name: 'Drayden', subtitle: 'Gym Leader',
+    body: 'A political gym leader.',
+    color: 'silver', image: '/images/sprites/trading/drayden-silver.png',
+    pic: '/images/sprites/quests/face-drayden.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Drayden',
+        `A Dragon-type gym leader and mayor of Opulecid City in Unova.`)
+  },
+  PKGR_IRIS: {
+    key: 'iris', name: 'Iris', subtitle: 'Champion',
+    body: 'A young champion of Unova.',
+    color: 'silver', image: '/images/sprites/trading/iris-silver.png',
+    pic: '/images/sprites/quests/face-iris.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Iris',
+        `A Dragon-type champion of Unova.`)
+  },
+  PKGR_CHEREN: {
+    key: 'cheren', name: 'Cheren', subtitle: 'Gym Leader',
+    body: 'A teaching gym leader.',
+    color: 'silver', image: '/images/sprites/trading/cheren-silver.png',
+    pic: '/images/sprites/quests/face-cheren.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Cheren',
+        `A Normal-type gym leader and elementary school teacher.`)
+  },
+  PKGR_ROXIE: {
+    key: 'roxie', name: 'Roxie', subtitle: 'Gym Leader',
+    body: 'A rocking gym leader.',
+    color: 'silver', image: '/images/sprites/trading/roxie-silver.png',
+    pic: '/images/sprites/quests/face-roxie.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Roxie',
+        `A Poison-type gym leader and rock star.`)
+  },
+  PKGR_MARLON: {
+    key: 'marlon', name: 'Marlon', subtitle: 'Gym Leader',
+    body: 'A surfing gym leader.',
+    color: 'silver', image: '/images/sprites/trading/marlon-silver.png',
+    pic: '/images/sprites/quests/face-marlon.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Marlon',
+        `A Water-type gym leader and surfer.`)
+  },
+  PKGR_SHAUNTAL: {
+    key: 'shauntal', name: 'Shauntal', subtitle: 'Elite Four',
+    body: 'An amateur novelist.',
+    color: 'silver', image: '/images/sprites/trading/shauntal-silver.png',
+    pic: '/images/sprites/quests/face-shauntal.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Shauntal',
+        `A Ghost-type Elite Four Member and amateur novelist.`)
+  },
+  PKGR_MARSHAL: {
+    key: 'marshal', name: 'Marshal', subtitle: 'Elite Four',
+    body: 'A fitness guru.',
+    color: 'silver', image: '/images/sprites/trading/marshal-silver.png',
+    pic: '/images/sprites/quests/face-marshal.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Marshal',
+        `A Fighting-type Elite Four Member and fitness buff.`)
+  },
+  PKGR_GRIMSLEY: {
+    key: 'grimsley', name: 'Grimsley', subtitle: 'Elite Four',
+    body: 'A famed gambler.',
+    color: 'silver', image: '/images/sprites/trading/grimsley-silver.png',
+    pic: '/images/sprites/quests/face-grimsley.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Grimsley',
+        `A Dark-type Elite Four Member and gambler.`)
+  },
+  PKGR_ALDER: {
+    key: 'alder', name: 'Alder', subtitle: 'Elite Four',
+    body: 'A retired Unovan champion.',
+    color: 'silver', image: '/images/sprites/trading/alder-silver.png',
+    pic: '/images/sprites/quests/face-alder.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Alder',
+        `A champion of Unova who has now retired.`)
+  },
+  PKGR_BLACK: {
+    key: 'black', name: 'Black', subtitle: 'Pokédex Holder',
+    body: 'A Pokémon Dreamer.',
+    color: 'silver', image: '/images/sprites/trading/black-silver.png',
+    pic: '/images/sprites/quests/face-black.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Black',
+        `A young champion of Unova who has big dreams.`)
+  },
+  PKGR_WHITE: {
+    key: 'white', name: 'White', subtitle: 'Pokédex Holder',
+    body: 'A Pokémon Dreamer.',
+    color: 'silver', image: '/images/sprites/trading/white-silver.png',
+    pic: '/images/sprites/quests/face-white.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('White',
+        `A young champion of Unova who has big dreams.`)
+  },
+  PKGR_BLAKE: {
+    key: 'blake', name: 'Blake', subtitle: 'Pokédex Holder',
+    body: 'A Pokémon Arrester.',
+    color: 'silver', image: '/images/sprites/trading/blake-silver.png',
+    pic: '/images/sprites/quests/face-blake.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Blake',
+        `A young Unovan trainer who is a member of the International Police with an S ranking (that is high).`)
+  },
+  PKGR_WHITLEY: {
+    key: 'whitley', name: 'Whitley', subtitle: 'Pokédex Holder',
+    body: 'A Pokémon Liberator.',
+    color: 'silver', image: '/images/sprites/trading/whitley-silver.png',
+    pic: '/images/sprites/quests/face-whitley.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Whitley',
+        `A young Unovan trainer who left Team Plasma but still admires N.`)
+  },
+  PKGR_N: {
+    key: 'n', name: 'N', subtitle: 'Team Plasma',
+    body: 'A moral leader of Team Plasma.',
+    color: 'silver', image: '/images/sprites/trading/n-silver.png',
+    pic: '/images/sprites/quests/face-n.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('N',
+        `A person who was raised on his own to talk to Pokémon. He once was the moral leader of Team Plasma.`)
+  },
+  PKGR_GHETSIS: {
+    key: 'ghetsis', name: 'Ghetsis', subtitle: 'Team Plasma',
+    body: 'The leader of Team Plasma.',
+    color: 'silver', image: '/images/sprites/trading/ghetsis-silver.png',
+    pic: '/images/sprites/quests/face-ghetsis.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Ghetsis',
+        `The leader of Team Plasma who wants to steal Pokémon for his own power.`)
+  },
+  PKGR_COLRESS: {
+    key: 'colress', name: 'Colress', subtitle: 'Team Plasma',
+    body: 'A scientist and inventor.',
+    color: 'silver', image: '/images/sprites/trading/colress-silver.png',
+    pic: '/images/sprites/quests/face-colress.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Colress',
+        `An ex-member of Team Plasma who used them for his unethical Pokémon experiments. He then fled to Alola.`)
+  },
+  PKGR_HUGH: {
+    key: 'hugh', name: 'Hugh', subtitle: 'Rival',
+    body: 'A trainer with a strong moral compass.',
+    color: 'silver', image: '/images/sprites/trading/hugh-silver.png',
+    pic: '/images/sprites/quests/face-hugh.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Hugh',
+        `When Team Plasma stole his younger sister's Purrloin, he decided to take revenge on them.`)
+  },
+  PKGR_BIANCA: {
+    key: 'bianca', name: 'Bianca', subtitle: 'Rival',
+    body: 'The wise assistant of Professor Juniper.',
+    color: 'silver', image: '/images/sprites/trading/bianca-silver.png',
+    pic: '/images/sprites/quests/face-bianca.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Bianca',
+        `She has been studying Pokémon with Professor Juniper for a few years.`)
+  },
   /*
   */
 }
@@ -8482,7 +9056,7 @@ TradingCardRegistry['PKGR_CILAN_GOLD'] = buildGoldCard('PKGR_CILAN',
   undefined,
   '/images/sprites/trading/cilan-gold.png'
 )
-TradingCardRegistry['PKGR_CILAN_GOLD'] = buildGoldCard('PKGR_CHILI',
+TradingCardRegistry['PKGR_CHILI_GOLD'] = buildGoldCard('PKGR_CHILI',
   undefined,
   '/images/sprites/trading/chili-gold.png'
 )
@@ -8498,6 +9072,78 @@ TradingCardRegistry['PKGR_BURGH_GOLD'] = buildGoldCard('PKGR_BURGH',
 TradingCardRegistry['PKGR_ELESA_GOLD'] = buildGoldCard('PKGR_ELESA',
   undefined,
   '/images/sprites/trading/elesa-gold.png'
+)
+TradingCardRegistry['PKGR_CLAY_GOLD'] = buildGoldCard('PKGR_CLAY')
+TradingCardRegistry['PKGR_SKYLA_GOLD'] = buildGoldCard('PKGR_SKYLA',
+  undefined,
+  '/images/sprites/trading/skyla-gold.png'
+)
+TradingCardRegistry['PKGR_BRYCEN_GOLD'] = buildGoldCard('PKGR_BRYCEN',
+  undefined,
+  '/images/sprites/trading/brycen-gold.png'
+)
+TradingCardRegistry['PKGR_DRAYDEN_GOLD'] = buildGoldCard('PKGR_DRAYDEN')
+TradingCardRegistry['PKGR_IRIS_GOLD'] = buildGoldCard('PKGR_IRIS',
+  undefined,
+  '/images/sprites/trading/iris-gold.png'
+)
+TradingCardRegistry['PKGR_CHEREN_GOLD'] = buildGoldCard('PKGR_CHEREN',
+  undefined,
+  '/images/sprites/trading/cheren-gold.png'
+)
+TradingCardRegistry['PKGR_ROXIE_GOLD'] = buildGoldCard('PKGR_ROXIE',
+  undefined,
+  '/images/sprites/trading/roxie-gold.png'
+)
+TradingCardRegistry['PKGR_MARLON_GOLD'] = buildGoldCard('PKGR_MARLON')
+TradingCardRegistry['PKGR_SHAUNTAL_GOLD'] = buildGoldCard('PKGR_SHAUNTAL',
+  undefined,
+  '/images/sprites/trading/shauntal-gold.png'
+)
+TradingCardRegistry['PKGR_MARSHAL_GOLD'] = buildGoldCard('PKGR_MARSHAL')
+TradingCardRegistry['PKGR_GRIMSLEY_GOLD'] = buildGoldCard('PKGR_GRIMSLEY',
+  undefined,
+  '/images/sprites/trading/grimsley-gold.png'
+)
+TradingCardRegistry['PKGR_ALDER_GOLD'] = buildGoldCard('PKGR_ALDER',
+  undefined,
+  '/images/sprites/trading/alder-gold.png'
+)
+TradingCardRegistry['PKGR_BLACK_GOLD'] = buildGoldCard('PKGR_BLACK',
+  undefined,
+  '/images/sprites/trading/elesa-gold.png'
+)
+TradingCardRegistry['PKGR_WHITE_GOLD'] = buildGoldCard('PKGR_WHITE',
+  undefined,
+  '/images/sprites/trading/elesa-gold.png'
+)
+TradingCardRegistry['PKGR_BLAKE_GOLD'] = buildGoldCard('PKGR_BLAKE',
+  undefined,
+  '/images/sprites/trading/blake-gold.png'
+)
+TradingCardRegistry['PKGR_WHITLEY_GOLD'] = buildGoldCard('PKGR_WHITLEY',
+  undefined,
+  '/images/sprites/trading/whitley-gold.png'
+)
+TradingCardRegistry['PKGR_N_GOLD'] = buildGoldCard('PKGR_N',
+  undefined,
+  '/images/sprites/trading/n-gold.png'
+)
+TradingCardRegistry['PKGR_GHETSIS_GOLD'] = buildGoldCard('PKGR_GHETSIS',
+  undefined,
+  '/images/sprites/trading/ghetsis-gold.png'
+)
+TradingCardRegistry['PKGR_COLRESS_GOLD'] = buildGoldCard('PKGR_COLRESS',
+  undefined,
+  '/images/sprites/trading/colress-gold.png'
+)
+TradingCardRegistry['PKGR_HUGH_GOLD'] = buildGoldCard('PKGR_HUGH',
+  undefined,
+  '/images/sprites/trading/hugh-gold.png'
+)
+TradingCardRegistry['PKGR_BIANCA_GOLD'] = buildGoldCard('PKGR_BIANCA',
+  undefined,
+  '/images/sprites/trading/bianca-gold.png'
 )
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {

@@ -2428,6 +2428,7 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Heal Bell'],
       ['Breaking Swipe', 'Fire Blast', 'Snowscape'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 20.6,
     mega: {
       type2: 'Fairy',
