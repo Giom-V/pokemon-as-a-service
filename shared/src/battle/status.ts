@@ -970,8 +970,8 @@ const Levitating = assert<Status>({
     if (getCondition(target, 'Grounded')) {
       return log.debug('[D] Target is also Grounded') // not really floating
     }
-    if (getCondition(target, 'Grounded') && move.type === 'Ground') {
-      log.debug('It had no effect on the floating target')
+    if (getCondition(target, 'Levitating') && move.type === 'Ground') {
+      log.add(`It had no effect on the floating ${target.species}`)
       move.accuracy = 0
     }
     return log

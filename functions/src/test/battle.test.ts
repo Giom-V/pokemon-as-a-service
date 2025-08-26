@@ -213,7 +213,6 @@ const DRAGONITE: Pokemon = {
   conditions: [ConditionMap.OnField],
 }
 
-
 const K_RAICHU: Pokemon = {
   species: 'Raichu',
   badge: Badge.fromLegacy('potw-026'),
@@ -309,6 +308,34 @@ const LAPRAS_V4: Pokemon = {
   movepool: [Movepool['Blizzard'], Movepool['Surf'], Movepool['Sing']],
   fainted: false,
   type1: 'Water', type2: 'Ice',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 20,
+  shiny: 'FALSE',
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0, criticalHit: 0,
+  },
+  weight: 1, eggCycles: -1,
+  conditions: [ConditionMap.OnField],
+}
+
+const STEELIX: Pokemon = {
+  species: 'Steelix',
+  badge: Badge.fromLegacy('potw-207'),
+  title: 'Steelix',
+  pokedex: '', moveTMs: [],
+  currentHp: 100,
+  totalHp: 100,
+  move: [],
+  movepool: [],
+  fainted: false,
+  type1: 'Steel', type2: 'Ground',
   hp: 1,
   attack: 1,
   defense: 1,
@@ -1348,7 +1375,6 @@ test('Status - Sleuthed and EyedUp', t => {
 })
 
 test('Gengarite works', t => {
-  const golem = {...GOLEM}
   const gengar = {...MAGIKARP}
   gengar.species = 'Gengar' // :|
   gengar.heldItem = Inventory.gengarite
@@ -1360,7 +1386,6 @@ test('Gengarite works', t => {
 })
 
 test('Gengarite fails on non-Gengar', t => {
-  const golem = {...GOLEM}
   const magikarp = {...MAGIKARP}
   magikarp.species = 'Magikarp' // :|
   magikarp.heldItem = Inventory.gengarite
@@ -2036,3 +2061,39 @@ test('Terastallization - Third Type', t => {
   t.is('Water', conditionTera.p!.type)
   t.falsy(conditionTera.p!.stabTera)
 })
+
+test('Magnet Rise', t => {
+  const steelix = { ...STEELIX };
+  const aRaichu1 = {...A_RAICHU_V1}
+
+  const log = new Log()
+  // Steelix uses Magnet Rise
+  log.push(attack({
+    caster: steelix, casters: [steelix], casterParty: [steelix],
+    target: steelix, targets: [steelix], targetParty: [steelix],
+    move: Movepool['Magnet Rise'], field: FIELD_BAY, prefix: 'Your',
+  }));
+  t.true(log.msg.includes("Steelix began levitating."));
+  t.truthy(getCondition(steelix, 'Levitating'), 'Steelix should have Magnet Rise condition');
+  t.falsy(getCondition(aRaichu1, 'Levitating'), 'Raichu should not have Magnet Rise condition');
+
+  // Earthquake should not be able to hit Steelix
+  Movepool.Earthquake.accuracy = Infinity;
+  log.push(attack({
+    target: steelix, targets: [steelix], targetParty: [steelix],
+    caster: aRaichu1, casters: [aRaichu1], casterParty: [aRaichu1],
+    move: Movepool.Earthquake, field: FIELD_BAY, prefix: 'Your',
+  }));
+  t.is(steelix.currentHp, steelix.totalHp, 'Steelix should not take damage from Earthquake after Magnet Rise');
+
+  // Earthquake should still be able to hit Raichu
+  Movepool.Earthquake.accuracy = Infinity;
+  log.push(attack({
+    caster: steelix, casters: [steelix], casterParty: [steelix],
+    target: aRaichu1, targets: [aRaichu1], targetParty: [aRaichu1],
+    move: Movepool.Earthquake, field: FIELD_BAY, prefix: 'Your',
+  }));
+  t.not(aRaichu1.currentHp, aRaichu1.totalHp, 'Raichu should take damage from Earthquake after Magnet Rise');
+
+  console.log(log)
+});
