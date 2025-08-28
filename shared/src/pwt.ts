@@ -2393,6 +2393,9 @@ export const PwtBattles: TPwtBattle = {
     }, {
       species: Pokemon(P.Chandelure, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Talonflame, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     }],
     prizes: {
       skipPokegear,
@@ -2507,6 +2510,9 @@ export const PwtBattles: TPwtBattle = {
     }, {
       species: Pokemon(P.Swanna, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Staryu, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     }],
     prizes: {
       skipPokegear,
@@ -2542,6 +2548,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Oshawott
         //Pk.Tirtouga
         //Pk.Ducklett
+        //Pk.Staryu
       ]
     }
   },
@@ -2710,6 +2717,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Charizard, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Toucannon, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Talonflame, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
@@ -2745,6 +2758,8 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Pidove
         //Pk.Archen
         //Pk.Ducklett
+        //Pk.Pikipek
+        //Pk.Fletchling
       ]
     }
   },
@@ -2775,6 +2790,9 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'lifeorb',
     },{
       species: Pokemon(P.Galvantula, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Vikavolt, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
     },],
     prizes: {
@@ -3086,6 +3104,9 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Ursaluna, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Toucannon, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
@@ -3106,6 +3127,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Slakoth
         //Pk.Whismur
         //Pk.Bidoof
+        //Pk.Pikipek
       ]
     }
   },
@@ -3164,15 +3186,40 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Accelgor, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Grubbin, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Yanma,
+        // Pk.Ledian,
         //Pk.Forretress
-        //Pk.Pineco
+        //Pk.Ariados
+        //Pk.Heracross
+        // Pk.Shuckle
+        //Pk.Scizor
+        //Pk.Ledyba,
+        //Pk.Spinarak
+        //Pk.Pineco,
+        //Pk.Paras
         //Pk.Beedrill
+        //Pk.Butterfree
+        //Pk.Venomoth
+        //Pk.Pinsir
+        //Pk.Scyther
+        //Pk.venonat
+        //Pk.Caterpie
+        //Pk.Weedle
+        //Pk.Anorith
+        //Pk.Skorupi
+        //Pk.Dwebble
+        //Pk.Karrablast
+        //Pk.Joltik
+        //Pk.Shelmet
+        //Pk.Grubbin
       ]
     }
   },
@@ -3258,6 +3305,37 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Qwilfish,
+        /*
+        Ariados
+        Gulpin
+        Spinarak
+        Shroomish
+        Rselia
+        Grimer
+        Beedrill
+        Venomoth
+        Weepinbell
+        Arbok
+        Bulbasaur
+        Weedle
+        Ekans
+        Nidoran_F
+        Nidoran_M
+        Zubat
+        Oddish
+        Venonat
+        Bellsprout
+        Tentacool
+        Gastly
+        Koffing
+        Sneasel-H
+        Stunky
+        Skorupi
+        Croagunk
+        Venipede
+        Trubblish
+        Foongus
+        */
       ]
     }
   },
@@ -3322,6 +3400,24 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Meditite,
+        /*
+        Metagross
+        Baltoy
+        Ralts
+        Natu
+        Starmie
+        Mr_Mime
+        Exeggutor
+        Abra
+        Drowzee
+        Exeggcute
+        Girafarig
+        Spoink
+        Slowpoke,
+        Gothia,
+        Solosis
+        Inkay
+        */
       ]
     }
   },
@@ -3401,6 +3497,32 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Sudowoodo,
+        /*
+        Tyranitar
+        Shuckle
+        Lunatone
+        Nosepass
+        Magcargo
+        Solrock
+        Rhydon
+        Geodude
+        Geodude-A
+        Onix
+        Rhyhorn
+        Omanyte
+        Aerodactyl
+        Aron
+        Lileep
+        Anorith
+        Cranidos
+        Shieldon
+        Roggenrolla
+        Dwebble
+        Tirtouga
+        Archen
+        Tyrunt
+        Amaura
+        */
       ]
     }
   },
@@ -3450,6 +3572,18 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Piloswine,
+        /*
+        Sneasel
+        Delibird
+        Spheal
+        Seel
+        Shellder
+        Lapras
+        Vulpix-A
+        Snorunt
+        Snover
+        Amaura
+        */
       ]
     }
   },
@@ -3508,15 +3642,27 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Malamar, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
-    },{
-      species: Pokemon(P.Mawile, {variant: 1}, [], [], ['💔']),
-      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Sneasel,
+        /*
+        Tyranitar
+        Murkrow
+        Absol
+        Houndour
+        Poochyena
+        Carvanha
+        Sableye
+        Ratata-A
+        Grimer-A
+        Zigzagogon-G
+        Stunky
+        Purrloin
+        Inkay
+        */
       ]
     }
   },
@@ -3532,9 +3678,6 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'lifeorb',
     },{
       species: Pokemon(P.Mawile, {variant: 1}, [], [], ['💔']),
-      heldItem: 'lifeorb',
-    },{
-      species: Pokemon(P.Aurorus, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
     },{
       species: Pokemon(P.Probopass, {variant: 1}, [], [], ['💔']),
@@ -3569,6 +3712,15 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Forretress,
+        /*
+        Skarmory
+        Metagross
+        Mawile
+        Magnemite
+        Aron
+        Shieldon
+        Ferroseed
+        */
       ]
     }
   },
@@ -3597,6 +3749,12 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Granbull,
+        /*
+        Togepi
+        Togetic
+        Ralts
+        Mr_Mime
+        */
       ]
     }
   },
@@ -3628,6 +3786,13 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Altaria,
+        /*
+        Dratini
+        Bagon
+        Vibrava
+        Gible
+        Tyrunt
+        */
       ]
     }
   },
