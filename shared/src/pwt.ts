@@ -7136,7 +7136,7 @@ export const PwtBattles: TPwtBattle = {
     },],
     prizes: {
       item: [],
-      pokegearId: gold10P('PKGR_SYKLA', 'PKGR_SYKLA_GOLD'),
+      pokegearId: gold10P('PKGR_SKYLA', 'PKGR_SKYLA_GOLD'),
     }
   },
   Brycen: {
