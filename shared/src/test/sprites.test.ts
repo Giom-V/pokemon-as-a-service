@@ -222,6 +222,14 @@ test('Check that PWT trainers have cards', t => {
       t.log(`Cannot fetch Pokegear info for ${key}`)
       pass = false
     }
+    if (x.prizes.pokegearId) {
+      x.prizes.pokegearId.forEach(pk => {
+        if (TradingCardRegistry[pk] === undefined) {
+          t.log(`Cannot find entry ${pk} for trainer ${key}`)
+          pass = false
+        }
+      })
+    }
   })
   t.true(pass)
 })

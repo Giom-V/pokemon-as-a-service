@@ -2324,7 +2324,8 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Bayleef,
-        //Pk.Skiploom
+        Pk.Skiploom,
+        Pk.Sunflora,
         //Pk.Tropius
         //Pk.Roselia
         //Pk.Paras
@@ -2402,7 +2403,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Quilava,
-        //Pk.Slugma
+        Pk.Slugma,
         //Pk.Houndoom
         //Pk.Houndour
         //Pk.Numel
@@ -2519,7 +2520,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Croconaw,
-        //Pk.Quagsire
+        Pk.Quagsire,
         //Pk.Qwilfish
         //Pk.Remoraid
         //Pk.spheal
@@ -2614,7 +2615,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Makuhita,
-        //Pk.Meditite
+        Pk.Meditite,
         //Pk.Hitmontop
         //Pk.Heracross
         //Pk.Primeape
@@ -2729,7 +2730,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Noctowl,
-        //Pk.Yanma
+        Pk.Yanma,
         //Pk.Mantine
         //Pk.Swablu
         //Pk.Gligar
@@ -2800,7 +2801,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Flaaffy,
-        //Pk.Mareep
+        Pk.Mareep,
         //Pk.Magneton
         //Pk.Electabuzz
         //Pk.Manectric
@@ -3113,6 +3114,8 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Furret,
+        Pk.Stantler,
+        Pk.Miltank,
         //Pk.Pidgey
         //Pk.Rattata
         //Pk.Spearow
@@ -3195,7 +3198,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Yanma,
-        // Pk.Ledian,
+        Pk.Ledian,
         //Pk.Forretress
         //Pk.Ariados
         //Pk.Heracross
@@ -3305,8 +3308,8 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Qwilfish,
+        Pk.Ariados,
         /*
-        Ariados
         Gulpin
         Spinarak
         Shroomish
@@ -3572,8 +3575,8 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Piloswine,
+        Pk.Sneasel,
         /*
-        Sneasel
         Delibird
         Spheal
         Seel
@@ -3749,6 +3752,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Granbull,
+        Pk.Togepi,
         /*
         Togepi
         Togetic
@@ -5932,7 +5936,7 @@ export const PwtBattles: TPwtBattle = {
     },],
     prizes: {
       item: ['tm-Shadow Claw'],
-      pokegearId: gold10P('PKGR_FATINA', 'PKGR_FATINA_GOLD'),
+      pokegearId: gold10P('PKGR_FANTINA', 'PKGR_FANTINA_GOLD'),
     }
   },
   Byron: {
