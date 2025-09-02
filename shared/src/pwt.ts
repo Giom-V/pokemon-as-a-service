@@ -9875,11 +9875,11 @@ TradingCardRegistry['PKGR_ALDER_GOLD'] = buildGoldCard('PKGR_ALDER',
 )
 TradingCardRegistry['PKGR_BLACK_GOLD'] = buildGoldCard('PKGR_BLACK',
   undefined,
-  '/images/sprites/trading/elesa-gold.png'
+  '/images/sprites/trading/black-gold.png'
 )
 TradingCardRegistry['PKGR_WHITE_GOLD'] = buildGoldCard('PKGR_WHITE',
   undefined,
-  '/images/sprites/trading/elesa-gold.png'
+  '/images/sprites/trading/white-gold.png'
 )
 TradingCardRegistry['PKGR_BLAKE_GOLD'] = buildGoldCard('PKGR_BLAKE',
   undefined,

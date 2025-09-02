@@ -27,6 +27,7 @@ export const kalosBuilder = {
       ['Gyro Ball', 'Belly Drum'],
       ['Grass Pledge', 'Zen Headbutt', 'Growth'],
       ['Bulldoze', 'Synthesis'],
+      ['Super Fang', 'Spikes'],
     ]
   }),
   'potw-651': ensurePkmnBuilder({
@@ -55,6 +56,7 @@ export const kalosBuilder = {
       ['Gyro Ball', 'Belly Drum'],
       ['Grass Pledge', 'Zen Headbutt', 'Growth'],
       ['Bulldoze', 'Synthesis'],
+      ['Super Fang', 'Spikes'],
     ]
   }),
   'potw-652': ensurePkmnBuilder({
@@ -84,6 +86,7 @@ export const kalosBuilder = {
       ['Frenzy Plant', 'Gyro Ball', 'Belly Drum'],
       ['Grass Pledge', 'Zen Headbutt', 'Growth'],
       ['Earthquake', 'Synthesis'],
+      ['High Horsepower', 'Spikes'],
     ],
   }),
   'potw-653': ensurePkmnBuilder({
@@ -109,6 +112,7 @@ export const kalosBuilder = {
       ['Solar Beam', 'Sunny Day'],
       ['Fire Pledge', 'Signal Beam', 'Howl'],
       ['Heat Wave', 'Dazzling Gleam', 'Recycle'],
+      ['Mud Shot', 'Copycat'],
     ],
   }),
   'potw-654': ensurePkmnBuilder({
@@ -135,6 +139,7 @@ export const kalosBuilder = {
       ['Solar Beam', 'Sunny Day'],
       ['Fire Pledge', 'Signal Beam', 'Howl'],
       ['Heat Wave', 'Dazzling Gleam', 'Recycle'],
+      ['Grass Knot', 'Trick'],
     ],
   }),
   'potw-655': ensurePkmnBuilder({
@@ -161,7 +166,8 @@ export const kalosBuilder = {
       ['Thunder', 'Lucky Chant'],
       ['Blast Burn', 'Solar Beam', 'Sunny Day'],
       ['Fire Pledge', 'Signal Beam', 'Howl'],
-      ['Heat Wave', 'Dazzling Gleam', 'Recycle']
+      ['Heat Wave', 'Dazzling Gleam', 'Recycle'],
+      ['Grass Knot', 'Psychic Noise', 'Trick'],
     ],
   }),
   'potw-656': ensurePkmnBuilder({
@@ -187,6 +193,7 @@ export const kalosBuilder = {
       ['Scald', 'Extrasensory', 'Camouflage'],
       ['Water Pledge', 'Gunk Shot', 'Haze'],
       ['Surf', 'Echoed Voice', 'Bestow'],
+      ['U-turn', 'Growl'],
     ]
   }),
   'potw-657': ensurePkmnBuilder({
@@ -212,6 +219,7 @@ export const kalosBuilder = {
       ['Scald', 'Extrasensory', 'Camouflage'],
       ['Water Pledge', 'Gunk Shot', 'Haze'],
       ['Surf', 'Echoed Voice', 'Bestow'],
+      ['U-turn', 'Growl'],
     ],
   }),
   'potw-658': ensurePkmnBuilder({
@@ -239,6 +247,7 @@ export const kalosBuilder = {
       ['Hydro Cannon', 'Extrasensory', 'Camouflage'],
       ['Water Pledge', 'Gunk Shot', 'Haze'],
       ['Surf', 'Echoed Voice', 'Bestow'],
+      ['Hydro Pump', 'U-turn', 'Mind Reader'],
     ],
   }),
   'potw-658-ash': ensurePkmnBuilder({
@@ -262,6 +271,7 @@ export const kalosBuilder = {
       ['Extrasensory', 'Camouflage'],
       ['Gunk Shot', 'Haze'],
       ['Echoed Voice', 'Bestow'],
+      ['U-turn', 'Toxic Spikes'],
     ],
   }),
   'potw-659': ensurePkmnBuilder({
@@ -287,6 +297,7 @@ export const kalosBuilder = {
       ['Fire Punch', 'Rototiller'],
       ['Gunk Shot', 'Spikes'],
       ['Bulldoze', 'Brutal Swing', 'Recycle'],
+      ['Super Fang', 'U-turn', 'Leer'],
     ],
   }),
   'potw-660': ensurePkmnBuilder({
@@ -313,6 +324,7 @@ export const kalosBuilder = {
       ['Fire Punch', 'Rototiller'],
       ['Gunk Shot', 'Spikes'],
       ['Earthquake', 'Brutal Swing', 'Recycle'],
+      ['Super Fang', 'U-turn', 'Laser Focus'],
     ],
   }),
   'potw-661': ensurePkmnBuilder({
@@ -336,6 +348,7 @@ export const kalosBuilder = {
       ['Acrobatics', 'Quick Attack', 'Work Up'],
       ['Heat Wave', 'Double Team'],
       ['Swift', 'Roost'],
+      ['Natural Gift', 'U-turn', 'Growl'],
     ],
   }),
   'potw-662': ensurePkmnBuilder({
@@ -360,6 +373,7 @@ export const kalosBuilder = {
       ['Acrobatics', 'Quick Attack', 'Swords Dance'],
       ['Heat Wave', 'Steel Wing', 'Will-O-Wisp'],
       ['Swift', 'Roost'],
+      ['Temper Flare', 'Natural Gift', 'Growl'],
     ],
   }),
   'potw-663': ensurePkmnBuilder({
@@ -384,6 +398,7 @@ export const kalosBuilder = {
       ['Acrobatics', 'Quick Attack', 'Swords Dance'],
       ['Heat Wave', 'Steel Wing', 'Will-O-Wisp'],
       ['Swift', 'Roost'],
+      ['Temper Flare', 'Natural Gift', 'Growl'],
     ],
   }),
   'potw-664': ensurePkmnBuilder({
@@ -402,6 +417,7 @@ export const kalosBuilder = {
       ['Rage Powder'],
       ['Electroweb', 'Harden'],
       ['Swift', 'Safeguard'],
+      ['Pounce'],
     ],
   }),
   'potw-665': ensurePkmnBuilder({
@@ -421,6 +437,7 @@ export const kalosBuilder = {
       ['Rage Powder'],
       ['Electroweb', 'Harden'],
       ['Swift', 'Safeguard'],
+      ['Pounce']
     ],
   }),
   'potw-666': ensurePkmnBuilder({
@@ -450,6 +467,7 @@ export const kalosBuilder = {
       ['Giga Drain', 'Quiver Dance'],
       ['Air Cutter', 'Electroweb', 'Psych Up'],
       ['Swift', 'Roost'],
+      ['Psybeam', 'Rage Powder'],
     ],
   }),
   'potw-667': ensurePkmnBuilder({
@@ -474,6 +492,7 @@ export const kalosBuilder = {
       ['Fire Spin', 'Solar Beam', 'Sunny Day'],
       ['Heat Wave', 'Hidden Power_Bug', 'Will-O-Wisp'],
       ['Snarl', 'Uproar', 'Roar'],
+      ['Psychic Fangs', 'Leer'],
     ],
   }),
   'potw-668': ensurePkmnBuilder({
@@ -497,6 +516,7 @@ export const kalosBuilder = {
       ['Fire Spin', 'Solar Beam', 'Sunny Day'],
       ['Heat Wave', 'Hidden Power_Bug', 'Will-O-Wisp'],
       ['Snarl', 'Roar'],
+      ['Psychic Fangs', 'Leer'],
     ],
   }),
   'potw-669': ensurePkmnBuilder({
@@ -521,7 +541,8 @@ export const kalosBuilder = {
       ['Magical Leaf', 'Aromatherapy'],
       ['Hidden Power_Psychic', 'Wish'],
       ['Seed Bomb', 'Flower Shield'],
-      ['Razor Leaf', 'Heal Bell']
+      ['Razor Leaf', 'Heal Bell'],
+      ['Chilling Water', 'Copycat',]
     ],
   }),
   'potw-670': ensurePkmnBuilder({
@@ -546,7 +567,8 @@ export const kalosBuilder = {
       ['Petal Blizzard', 'Aromatherapy'],
       ['Psychic', 'Wish'],
       ['Seed Bomb', 'Flower Shield'],
-      ['Razor Leaf', 'Dazzling Gleam', 'Heal Bell']
+      ['Razor Leaf', 'Dazzling Gleam', 'Heal Bell'],
+      ['Chilling Water', 'Celebrate']
     ],
   }),
   /* Defined as separate because it cannot evolve */
@@ -568,7 +590,8 @@ export const kalosBuilder = {
       ['Petal Dance', 'Aromatherapy'],
       ['Psychic', 'Wish'],
       ['Seed Bomb', 'Flower Shield'],
-      ['Petal Blizzard', 'Dazzling Gleam', 'Heal Bell']
+      ['Petal Blizzard', 'Dazzling Gleam', 'Heal Bell'],
+      ['Chilling Water', 'Celebrate']
     ],
   }),
   'potw-671': ensurePkmnBuilder({
@@ -593,7 +616,8 @@ export const kalosBuilder = {
       ['Petal Dance', 'Aromatherapy'],
       ['Psychic', 'Grass Knot', 'Wish'],
       ['Seed Bomb', 'Flower Shield'],
-      ['Petal Blizzard', 'Dazzling Gleam', 'Heal Bell']
+      ['Petal Blizzard', 'Dazzling Gleam', 'Heal Bell'],
+      ['Chilling Water', 'Celebrate']
     ],
   }),
   'potw-672': ensurePkmnBuilder({
@@ -619,6 +643,7 @@ export const kalosBuilder = {
       ['Vine Whip', 'Stomping Tantrum', 'Double Team'],
       ['Seed Bomb', 'Zen Headbutt', 'Grassy Terrain'],
       ['Bulldoze', 'Milk Drink'],
+      ['High Horsepower', 'Tail Whip'],
     ],
   }),
   'potw-673': ensurePkmnBuilder({
@@ -644,6 +669,7 @@ export const kalosBuilder = {
       ['Stomping Tantrum', 'Bulk Up'],
       ['Seed Bomb', 'Zen Headbutt', 'Grassy Terrain'],
       ['Razor Leaf', 'Earthquake', 'Milk Drink'],
+      ['High Horsepower', 'Tail Whip'],
     ],
   }),
   'potw-674': ensurePkmnBuilder({
@@ -670,6 +696,7 @@ export const kalosBuilder = {
       ['Storm Throw', 'Bulk Up'],
       ['Gunk Shot', 'Helping Hand'],
       ['Uproar', 'Focus Energy'],
+      ['Comet Punch', 'Parting Shot'],
     ],
   }),
   'potw-675': ensurePkmnBuilder({
@@ -696,6 +723,7 @@ export const kalosBuilder = {
       ['Darkest Lariat', 'Bullet Punch', 'Bulk Up'],
       ['Throat Chop', 'Gunk Shot', 'Helping Hand'],
       ['Beat Up', 'Outrage', 'Focus Energy'],
+      ['Comet Punch', 'Parting Shot'],
     ],
   }),
   'potw-676': ensurePkmnBuilder({
@@ -720,6 +748,7 @@ export const kalosBuilder = {
       ['Take Down', 'Iron Tail', 'Charm'],
       ['Zen Headbutt', 'Odor Sleuth'],
       ['Hyper Voice', 'Snarl', 'Refresh'],
+      ['Sucker Punch', 'Baby-Doll Eyes'],
     ],
   }),
   'potw-677': ensurePkmnBuilder({
@@ -746,6 +775,7 @@ export const kalosBuilder = {
       ['Psybeam', 'Magical Leaf', 'Psychic Terrain'],
       ['Signal Beam', 'Helping Hand'],
       ['Disarming Voice', 'Miracle Eye'],
+      ['Pay Day', 'Mean Look'],
     ],
   }),
   'potw-678': ensurePkmnBuilder({
@@ -773,6 +803,7 @@ export const kalosBuilder = {
       ['Future Sight', 'Magical Leaf', 'Psychic Terrain'],
       ['Signal Beam', 'Helping Hand'],
       ['Disarming Voice', 'Miracle Eye'],
+      ['Trailblaze', 'Mean Look'],
     ],
   }),
   'potw-679': ensurePkmnBuilder({
@@ -797,6 +828,7 @@ export const kalosBuilder = {
       ['Night Slash', 'Power Trick'],
       ['Iron Head', 'Cut', 'Metal Sound'],
       ['Brutal Swing', 'Wide Guard'],
+      ['Solar Blade', 'Block'],
     ],
   }),
   'potw-680': ensurePkmnBuilder({
@@ -821,6 +853,7 @@ export const kalosBuilder = {
       ['Night Slash', 'Power Trick'],
       ['Iron Head', 'Reversal', 'Swords Dance'],
       ['Brutal Swing', 'Wide Guard'],
+      ['Solar Blade', 'Block'],
     ],
   }),
   'potw-681': ensurePkmnBuilder({
@@ -846,6 +879,7 @@ export const kalosBuilder = {
       ['Solar Blade', 'Sunny Day'],
       ['Iron Head', 'Psycho Cut', 'Swords Dance'],
       ['Brutal Swing', 'Wide Guard'],
+      ['Steel Beam', 'Block'],
     ]
   }),
   'potw-681-blade': ensurePkmnBuilder({
@@ -869,6 +903,7 @@ export const kalosBuilder = {
       ['Solar Blade', 'Sunny Day'],
       ['Iron Head', 'Psycho Cut', 'Swords Dance'],
       ['Brutal Swing', 'Wide Guard'],
+      ['Steel Beam', 'Block'],
     ]
   }),
   'potw-681-shield': ensurePkmnBuilder({
@@ -886,6 +921,7 @@ export const kalosBuilder = {
       ['Magnet Rise', 'Metal Sound'],
       ['Iron Head', 'Psycho Cut', 'Swords Dance'],
       ['Brutal Swing', 'Wide Guard'],
+      ['Steel Beam', 'Block'],
     ]
   }),
   'potw-682': ensurePkmnBuilder({
@@ -910,6 +946,7 @@ export const kalosBuilder = {
       ['Hidden Power_Grass', 'Misty Terrain'],
       ['Outrage', 'Sweet Kiss'],
       ['Disarming Voice', 'Charge Beam', 'Aromatherapy'],
+      ['Hidden Power_Steel', 'Disable'],
     ],
   }),
   'potw-683': ensurePkmnBuilder({
@@ -934,6 +971,7 @@ export const kalosBuilder = {
       ['Energy Ball', 'Misty Terrain'],
       ['Outrage', 'Heal Pulse'],
       ['Dazzling Gleam', 'Charge Beam', 'Aromatherapy'],
+      ['Flash Cannon', 'Disable'],
     ],
   }),
   'potw-684': ensurePkmnBuilder({
@@ -958,6 +996,7 @@ export const kalosBuilder = {
       ['Hidden Power_Electric', 'Cotton Spore'],
       ['Play Rough', 'Hidden Power_Fighting', 'Sticky Web'],
       ['Surf', 'Aromatherapy'],
+      ['Thief', 'Play Nice'],
     ],
   }),
   'potw-685': ensurePkmnBuilder({
@@ -982,6 +1021,7 @@ export const kalosBuilder = {
       ['Thunder', 'Cotton Spore'],
       ['Play Rough', 'Drain Punch', 'Belly Drum'],
       ['Surf', 'Aromatherapy'],
+      ['Thief', 'Play Nice'],
     ],
   }),
   'potw-686': ensurePkmnBuilder({
@@ -1008,6 +1048,7 @@ export const kalosBuilder = {
       ['Peck', 'Psychic Terrain'],
       ['Liquidation', 'Camouflage'],
       ['Brutal Swing', 'Rock Slide', 'Acupressure'],
+      ['Lunge', 'Destiny Bond'],
     ],
   }),
   'potw-687': ensurePkmnBuilder({
@@ -1033,6 +1074,7 @@ export const kalosBuilder = {
       ['Pluck', 'Psychic Terrain'],
       ['Liquidation', 'Camouflage'],
       ['Brutal Swing', 'Rock Slide', 'Acupressure'],
+      ['Lunge', 'Destiny Bond'],
     ],
   }),
   'potw-688': ensurePkmnBuilder({
@@ -1113,6 +1155,7 @@ export const kalosBuilder = {
       ['Scald', 'Focus Blast', 'Smokescreen'],
       ['Gunk Shot', 'Hidden Power_Fighting', 'Venom Drench'],
       ['Surf', 'Twister', 'Tail Whip'],
+      ['Flip Turn', 'Dragon Tail', 'Toxic Spikes'],
     ],
   }),
   'potw-691': ensurePkmnBuilder({
@@ -1137,6 +1180,7 @@ export const kalosBuilder = {
       ['Focus Blast', 'Smokescreen'],
       ['Gunk Shot', 'Outrage', 'Focus Blast', 'Toxic'],
       ['Sludge Wave', 'Surf', 'Toxic Spikes'],
+      ['Flip Turn', 'Dragon Tail', 'Toxic Spikes'],
     ],
   }),
   'potw-692': ensurePkmnBuilder({
@@ -1161,6 +1205,7 @@ export const kalosBuilder = {
       ['Scald', 'Aura Sphere', 'Laser Focus'],
       ['Liquidation', 'Venoshock', 'Toxic'],
       ['Surf', 'Sludge Wave', 'Heal Pulse'],
+      ['Vise Grip', 'Dive', 'Rain Dance'],
     ],
   }),
   'potw-693': ensurePkmnBuilder({
@@ -1185,6 +1230,7 @@ export const kalosBuilder = {
       ['Scald', 'Aura Sphere', 'Laser Focus'],
       ['Liquidation', 'Venoshock', 'Toxic'],
       ['Muddy Water', 'Sludge Wave', 'Heal Pulse'],
+      ['Vise Grip', 'Dive', 'Rain Dance'],
     ],
   }),
   'potw-694': ensurePkmnBuilder({
@@ -1209,6 +1255,7 @@ export const kalosBuilder = {
       ['Grass Knot', 'Eerie Impulse'],
       ['Weather Ball', 'Sunny Day'],
       ['Discharge', 'Hidden Power_Ice', 'Glare'],
+      ['Breaking Swipe', 'Electric Terrain'],
     ],
   }),
   'potw-695': ensurePkmnBuilder({
@@ -1234,6 +1281,7 @@ export const kalosBuilder = {
       ['Grass Knot', 'Eerie Impulse'],
       ['Weather Ball', 'Sunny Day'],
       ['Discharge', 'Hidden Power_Ice', 'Glare'],
+      ['Breaking Swipe', 'Electric Terrain'],
     ],
   }),
   'potw-696': ensurePkmnBuilder({
@@ -1259,6 +1307,7 @@ export const kalosBuilder = {
       ['Fire Fang', 'Dragon Dance'],
       ['Zen Headbutt', 'Sandstorm'],
       ['Rock Slide', 'Outrage', 'Mist'],
+      ['High Horsepower', 'Curse'],
     ],
   }),
   'potw-697': ensurePkmnBuilder({
@@ -1284,6 +1333,7 @@ export const kalosBuilder = {
       ['Poison Fang', 'Dragon Dance'],
       ['Zen Headbutt', 'Sandstorm'],
       ['Rock Slide', 'Outrage', 'Mist'],
+      ['High Horsepower', 'Curse'],
     ],
   }),
   'potw-698': ensurePkmnBuilder({
@@ -1311,6 +1361,7 @@ export const kalosBuilder = {
       ['Thunderbolt', 'Thunder Wave'],
       ['Earth Power', 'Hail'],
       ['Blizzard', 'Rock Slide', 'Discharge', 'Mist'],
+      ['Freeze-Dry', 'Dragon Tail', 'Aurora Veil'],
     ],
   }),
   'potw-699': ensurePkmnBuilder({
@@ -1337,6 +1388,7 @@ export const kalosBuilder = {
       ['Body Slam_Refrigerate', 'Thunder', 'Thunder Wave'],
       ['Earth Power', 'Hail'],
       ['Blizzard', 'Rock Slide', 'Discharge', 'Mist'],
+      [ 'Dragon Tail', 'Aurora Veil'],
     ],
   }),
   'potw-700': ensurePkmnBuilder({
@@ -1413,6 +1465,7 @@ export const kalosBuilder = {
       ['Iron Tail', 'Flash'],
       ['Signal Beam', 'Helping Hand'],
       ['Discharge', 'Dazzling Gleam', 'Aerial Ace', 'Recycle'],
+      ['Super Fang', 'Eerie Impulse'],
     ],
   }),
   'potw-703': ensurePkmnBuilder({
@@ -1438,6 +1491,7 @@ export const kalosBuilder = {
       ['Power Gem', 'Gyro Ball', 'Misty Terrain'],
       ['Earth Power', 'Guard Swap'],
       ['Rock Slide', 'Dazzling Gleam', 'Explosion', 'Gravity'],
+      ['Heavy Slam', 'Spikes'],
     ],
   }),
   'potw-704': ensurePkmnBuilder({
@@ -1461,6 +1515,7 @@ export const kalosBuilder = {
       ['Poison Tail', 'Acid Armor'],
       ['Weather Ball', 'Sunny Day'],
       ['Sludge Wave', 'Substitute'],
+      ['Chilling Water', 'Curse'],
     ],
   }),
   'potw-705': ensurePkmnBuilder({
@@ -1486,6 +1541,7 @@ export const kalosBuilder = {
       ['Poison Tail', 'Acid Armor'],
       ['Weather Ball', 'Sunny Day'],
       ['Sludge Wave', 'Substitute'],
+      ['Chilling Water', 'Curse'],
     ],
   }),
   'potw-706': ensurePkmnBuilder({
@@ -1513,6 +1569,7 @@ export const kalosBuilder = {
       ['Power Whip', 'Poison Tail', 'Acid Armor'],
       ['Weather Ball', 'Focus Blast', 'Sunny Day'],
       ['Sludge Wave', 'Surf', 'Substitute'],
+      ['Breaking Swipe', 'Chilling Water', 'Curse'],
     ],
   }),
   'potw-707': ensurePkmnBuilder({
@@ -1536,7 +1593,8 @@ export const kalosBuilder = {
       ['Foul Play', 'Crafty Shield'],
       ['Psyshock', 'Recycle'],
       ['Iron Head', 'Power Gem', 'Metal Sound'],
-      ['Dazzling Gleam', 'Astonish', 'Spikes']
+      ['Dazzling Gleam', 'Astonish', 'Spikes'],
+      ['Thief', 'Fairy Lock']
     ],
   }),
   'potw-708': ensurePkmnBuilder({
@@ -1784,6 +1842,7 @@ export const kalosBuilder = {
       ['Icicle Spear', 'Heavy Slam', 'Sharpen'],
       ['Iron Head', 'Aurora Veil'],
       ['Rock Slide', 'Wide Guard'],
+      ['Hard Press', 'Snowscape'],
     ],
   }),
   'potw-713': ensurePkmnBuilder({
@@ -1810,6 +1869,7 @@ export const kalosBuilder = {
       ['Icicle Spear', 'Heavy Slam', 'Sharpen'],
       ['Iron Head', 'Rapid Spin', 'Aurora Veil'],
       ['Rock Slide', 'Earthquake', 'Wide Guard'],
+      ['Mountain Gale', 'Hard Press', 'Snowscape'],
     ],
   }),
   'potw-714': ensurePkmnBuilder({
@@ -1833,7 +1893,8 @@ export const kalosBuilder = {
       ['Leech Life', 'Tailwind'],
       ['Wing Attack', 'Flamethrower', 'Laser Focus'],
       ['Heat Wave', 'Screech'],
-      ['Uproar', 'Moonlight']
+      ['Uproar', 'Moonlight'],
+      ['Super Fang', 'Dragon Cheer'],
     ],
   }),
   'potw-715': ensurePkmnBuilder({
@@ -1857,7 +1918,8 @@ export const kalosBuilder = {
       ['Air Slash', 'Dragon Pulse', 'Water Pulse', 'Tailwind'],
       ['Air Cutter', 'Flamethrower', 'Laser Focus'],
       ['Heat Wave', 'Outrage', 'Screech'],
-      ['Boomburst', 'Moonlight']
+      ['Boomburst', 'Moonlight'],
+      ['Psychic Noise', 'Dragon Cheer'],
     ],
   }),
   'potw-716': ensurePkmnBuilder({
@@ -1883,6 +1945,7 @@ export const kalosBuilder = {
       ['Megahorn', 'Roar'],
       ['Zen Headbutt', 'Ingrain'],
       ['Dazzling Gleam', 'Outrage', 'Heal Pulse'],
+      ['Smart Strike', 'Roar'],
     ],
   }),
   'potw-717': ensurePkmnBuilder({
@@ -1906,6 +1969,7 @@ export const kalosBuilder = {
       ['Payback', 'Block'],
       ['Heat Wave', 'Tailwind'],
       ['Rock Slide', 'Snarl', 'Roost'],
+      ['Sucker Punch', 'Phantom Force', 'Disable'],
     ],
   }),
   'potw-718': ensurePkmnBuilder({
@@ -1928,7 +1992,8 @@ export const kalosBuilder = {
       ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Core Enforcer', 'Zen Headbutt', 'Sandstorm'],
-      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
+      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split'],
+      ['High Horsepower', 'Dragon Tail', 'Block'],
     ]
   }),
   'potw-718-ten': ensurePkmnBuilder({
@@ -1942,7 +2007,8 @@ export const kalosBuilder = {
       ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Zen Headbutt', 'Sandstorm'],
-      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
+      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split'],
+      ['High Horsepower', 'Dragon Tail', 'Block'],
     ]
   }),
   'potw-718-fifty': ensurePkmnBuilder({
@@ -1956,7 +2022,8 @@ export const kalosBuilder = {
       ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Core Enforcer', 'Zen Headbutt', 'Dragon Dance'],
-      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
+      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split'],
+      ['High Horsepower', 'Dragon Tail', 'Block'],
     ]
   }),
   'potw-718-complete': ensurePkmnBuilder({
@@ -1970,7 +2037,8 @@ export const kalosBuilder = {
       ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
       ['Core Enforcer', 'Zen Headbutt', 'Dragon Dance'],
-      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split']
+      ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split'],
+      ['High Horsepower', 'Dragon Tail', 'Block'],
     ]
   }),
   'potw-719': ensurePkmnBuilder({
@@ -1996,6 +2064,7 @@ export const kalosBuilder = {
       ['Misty Explosion', 'Mystical Fire', 'Misty Terrain'],
       ['Earth Power', 'Sharpen'],
       ['Dazzling Gleam', 'Bulldoze', 'Heal Bell'],
+      ['Body Press', 'Ally Switch'],
     ],
     mega: {
       attack: 160, defense: 110, spAttack: 160, spDefense: 110, speed: 110, weight: 27.8,
@@ -2028,6 +2097,7 @@ export const kalosBuilder = {
       ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
       ['Gunk Shot', 'Gravity'],
       ['Psychic Noise', 'Uproar', 'Wonder Room'],
+      ['Grass Knot', 'Destiny Bond'],
     ],
   }),
   'potw-720-confined': ensurePkmnBuilder({
@@ -2042,6 +2112,7 @@ export const kalosBuilder = {
       ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
       ['Gunk Shot', 'Gravity'],
       ['Psychic Noise', 'Uproar', 'Wonder Room'],
+      ['Grass Knot', 'Destiny Bond'],
     ],
   }),
   'potw-720-unbound': ensurePkmnBuilder({
@@ -2056,6 +2127,7 @@ export const kalosBuilder = {
       ['Expanding Force', 'Grass Knot', 'Psychic Terrain'],
       ['Throat Chop', 'Gunk Shot', 'Gravity'],
       ['Psychic Noise', 'Uproar', 'Wonder Room'],
+      ['Grass Knot', 'Laser Focus'],
     ],
   }),
   'potw-721': ensurePkmnBuilder({
@@ -2080,6 +2152,7 @@ export const kalosBuilder = {
       ['Focus Blast', 'Defog'],
       ['Weather Ball', 'Rain Dance'],
       ['Heat Wave', 'Sludge Wave', 'Haze'],
+      ['Heat Crash', 'Heavy Slam', 'Leer'],
     ],
   }),
 }
