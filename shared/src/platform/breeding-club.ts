@@ -12,24 +12,19 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Staryu
+  P.Togepi, P.Sigilyph,
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
+ * Togepi, Sigilyph¹, Sigilyph⁴, Sigilyph²  (Send: Sigilyph², Sigilyph¹, Togekiss, Togetic) (5)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Staryu, {var: 1}),
-  Potw(P.Staryu, {var: 2}),
-  Potw(P.Staryu, {var: 3}),
-  Potw(P.Staryu, {var: 4}),
-  Potw(P.Staryu, {var: 5}),
-  Potw(P.Starmie, {var: 1}),
-  Potw(P.Starmie, {var: 2}),
-  Potw(P.Starmie, {var: 3}),
-  Potw(P.Starmie, {var: 4}),
-  Potw(P.Starmie, {var: 5}),
+  Potw(P.Sigilyph, {var: 1}),
+  Potw(P.Sigilyph, {var: 2}),
+  Potw(P.Togetic, {var: 1}),
+  Potw(P.Togekiss, {var: 1}),
 ]
 
 export const history: BadgeId[] = [
@@ -586,4 +581,14 @@ export const history: BadgeId[] = [
   Potw(P.Seadra, {var: 1}),
   Potw(P.Kingdra, {var: 1}),
   Potw(P.Feebas, {var: 1}),
+  Potw(P.Staryu, {var: 1}),
+  Potw(P.Staryu, {var: 2}),
+  Potw(P.Staryu, {var: 3}),
+  Potw(P.Staryu, {var: 4}),
+  Potw(P.Staryu, {var: 5}),
+  Potw(P.Starmie, {var: 1}),
+  Potw(P.Starmie, {var: 2}),
+  Potw(P.Starmie, {var: 3}),
+  Potw(P.Starmie, {var: 4}),
+  Potw(P.Starmie, {var: 5}),
 ]
