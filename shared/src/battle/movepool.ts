@@ -9614,6 +9614,10 @@ export const Movepool: Movepool = {
         move.failed = true
         return new Log().add(`${target.species} is just too heavy to pick up!`)
       }
+      if (getCondition(target, 'Dynamax')) {
+        move.failed = true
+        return new Log().add(`${target.species} is just too massive to lift!`)
+      }
       const log = failsIfGravity(inp)
       log.push(multiTurnOnBeforeMove(inp, 'SkyDropping',
         `took ${target.species} to the sky`, 'dropped the opponent!'))
