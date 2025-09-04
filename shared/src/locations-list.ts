@@ -425,6 +425,16 @@ export const Globe = {
     weatherSpring:{Thunderstorm:0.05,Rain:0.125,'Heat Wave':0.025,Cloudy:0.1},
     weatherSummer:{'Heat Wave':0.1,Thunderstorm:0.15,Cloudy:0.1,Rain:0.05},
   }),
+  'BR-BSB': assert<Location>({
+    label:"Brasilia", region:"South America", terrain:"Urban", mossyRock: true, flag: '🇧🇷', id: 165,
+    hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
+    latitude: -15.80, longitude: -47.89,
+    fact: 'This city is shaped like an airplane.',
+    weatherAutumn:{Cloudy:0.125,Thunderstorm:0.075,Rain:0.075,Fog:0.1},
+    weatherWinter:{Rain:0.125,Cloudy:0.125,Thunderstorm:0.01,Fog:0.1,'Heat Wave':0.025},
+    weatherSpring:{Thunderstorm:0.025,Rain:0.10,'Heat Wave':0.05,Cloudy:0.125},
+    weatherSummer:{'Heat Wave':0.125,Thunderstorm:0.075,Cloudy:0.125,Rain:0.05},
+  }),
   'BR-GRU': assert<Location>({
     label:"Guarulhos", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷', id: 9,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo', vivillon: 'marine',
