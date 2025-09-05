@@ -1076,7 +1076,7 @@ export const Inventory: Inventory = {
   },
   griseousorb: {
     onCasterMove: ({caster, move}) => {
-      if (caster.species === 'Girantina') {
+      if (caster.species === 'Giratina') {
         if (move.type === 'Ghost' || move.type === 'Dragon') {
           move.power *= 1.2
         }

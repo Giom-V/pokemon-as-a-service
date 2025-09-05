@@ -2223,6 +2223,11 @@ export const Movepool: Movepool = {
       const updatedMove = updatedMoveCondition.p!.selectedMove!
       move.name = updatedMove.name
       log.add(`Copycat became ${move.name}!`)
+      if (move.name === 'Copycat') {
+        // Prvent infinite stack
+        move.failed = true
+        return log
+      }
       if (move.accuracy !== Infinity) {
         // Keep perfect accuracy for tests/Lock-On
         move.accuracy = updatedMove.accuracy
@@ -13020,7 +13025,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 1,
     power: 0,
-    type: 'Water',
+    type: 'Rock',
     flavor: 'The user unleashes a Rocking max move. This causes a sandstorm to be drawn to the field.',
     aoe: 'Single Opponent', hide: true, isDynamax: true,
     onAfterMove: ({field}) => {
