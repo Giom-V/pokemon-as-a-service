@@ -22,6 +22,17 @@ interface RibbonMark {
   conditions: string
 }
 
+function trainerMark(trainerName: string): RibbonMark {
+  return {
+    kind: 'mark',
+    name: 'Trainer Mark',
+    icon: 'menu-raid',
+    possession: `${trainerName}'s`,
+    description: `Marks the Pokémon's OT was ${trainerName}`,
+    conditions: `Received from ${trainerName}`
+  }
+}
+
 export const RibbonMarksTable: Record<string, RibbonMark> = {
   '👑': {
     kind: 'mark',
@@ -373,70 +384,22 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
     conditions: 'Awarded to a shadow Pokémon who has been purified'
   },
   //#region Trainer Marks
-  'A': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Brock's",
-    description: "Marks the Pokémon's OT was Brock",
-    conditions: 'Received from Brock'
-  },
-  'B': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Misty's",
-    description: "Marks the Pokémon's OT was Misty",
-    conditions: 'Received from Misty'
-  },
-  'C': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Lt. Surge's",
-    description: "Marks the Pokémon's OT was Lt. Surge",
-    conditions: 'Received from Lt. Surge'
-  },
-  'D': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Erika's",
-    description: "Marks the Pokémon's OT was Erika",
-    conditions: 'Received from Erika'
-  },
-  'E': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Sabrina's",
-    description: "Marks the Pokémon's OT was Sabrina",
-    conditions: 'Received from Sabrina'
-  },
-  'F': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Koga's",
-    description: "Marks the Pokémon's OT was Koga",
-    conditions: 'Received from Koga'
-  },
-  'G': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Blaine's",
-    description: "Marks the Pokémon's OT was Blaine",
-    conditions: 'Received from Blaine'
-  },
-  'H': {
-    kind: 'mark',
-    name: 'Trainer Mark',
-    icon: 'menu-raid',
-    possession: "Giovanni's",
-    description: "Marks the Pokémon's OT was Giovanni",
-    conditions: 'Received from Giovanni'
-  },
+  'A': trainerMark('Brock'),
+  'B': trainerMark('Misty'),
+  'C': trainerMark('Lt. Surge'),
+  'D': trainerMark('Erika'),
+  'E': trainerMark('Sabrina'),
+  'F': trainerMark('Koga'),
+  'G': trainerMark('Blaine'),
+  'H': trainerMark('Giovanni'),
+  'I': trainerMark('Falkner'),
+  'J': trainerMark('Bugsy'),
+  'K': trainerMark('Whitney'),
+  'L': trainerMark('Morty'),
+  'M': trainerMark('Chuck'),
+  'N': trainerMark('Jasmine'),
+  'O': trainerMark('Pryce'),
+  'P': trainerMark('Clair'),
 }
 
 export type RibbonMarks = keyof typeof RibbonMarksTable
