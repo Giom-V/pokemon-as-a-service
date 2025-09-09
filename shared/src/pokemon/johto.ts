@@ -826,6 +826,7 @@ export const johtoBuilder = {
       ['Double Slap'],
       ['Signal Beam', 'Cosmic Power'],
       ['Bubble', 'Heal Pulse'],
+      ['Seismic Toss', 'Spotlight']
     ],
     tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'], levelTo: 'potw-035',
     shiny: 'WILD', weight: 3, eggCycles: 10,

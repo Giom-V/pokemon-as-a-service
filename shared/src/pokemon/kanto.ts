@@ -1296,7 +1296,8 @@ export const kantoBuilder = {
       ['Metronome'],
       ['Double Slap'],
       ['Signal Beam', 'Cosmic Power'],
-      ['Dazzling Gleam', 'Bubble', 'Heal Pulse']
+      ['Dazzling Gleam', 'Bubble', 'Heal Pulse'],
+      ['Seismic Toss', 'Spotlight']
     ],
     spAttack: 60,
     spDefense: 65,
@@ -1342,6 +1343,7 @@ export const kantoBuilder = {
       ['Wake-Up Slap'],
       ['Signal Beam', 'Cosmic Power'],
       ['Dazzling Gleam', 'Blizzard', 'Recycle'],
+      ['Seismic Toss', 'Spotlight']
     ],
     speed: 60,
     eggBase: "potw-173", eggCycles: 10,

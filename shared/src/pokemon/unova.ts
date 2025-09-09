@@ -1684,6 +1684,7 @@ export const unovaBuilder = {
       ['Smack Down', 'Fake Out'],
       ['Zen Headbutt', 'Scary Face'],
       ['Snarl', 'Rock Slide', 'Sand Attack'],
+      ['Power-Up Punch', 'Retaliate', 'Encore'],
     ],
   }),
   'potw-560': ensurePkmnBuilder({
@@ -1711,6 +1712,7 @@ export const unovaBuilder = {
       ['Smack Down', 'Fake Out'],
       ['Outrage', 'Scary Face'],
       ['Snarl', 'Rock Slide', 'Detect'],
+      ['Power-Up Punch', 'Beat Up', 'Retaliate', 'Curse'],
     ],
   }),
   'potw-561': ensurePkmnBuilder({
@@ -1762,7 +1764,8 @@ export const unovaBuilder = {
       ['Dark Pulse', 'Will-O-Wisp'],
       ['Ominous Wind', 'Infestation', 'Nasty Plot'],
       ['Zen Headbutt', 'Wonder Room'],
-      ['Night Shade', 'Hidden Power_Fairy', 'Pain Split']
+      ['Night Shade', 'Hidden Power_Fairy', 'Pain Split'],
+      ['Payback', 'Curse'],
     ],
   }),
   'potw-563': ensurePkmnBuilder({
@@ -1787,7 +1790,8 @@ export const unovaBuilder = {
       ['Dark Pulse', 'Scary Face'],
       ['Ominous Wind', 'Infestation', 'Nasty Plot'],
       ['Zen Headbutt', 'Wonder Room'],
-      ['Phantom Force', 'Hidden Power_Fairy', 'Pain Split']
+      ['Phantom Force', 'Hidden Power_Fairy', 'Pain Split'],
+      ['Payback', 'Curse'],
     ],
   }),
   'potw-564': ensurePkmnBuilder({

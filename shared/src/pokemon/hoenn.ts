@@ -3449,7 +3449,7 @@ export const hoennBuilder = {
       'Mud Sport', 'Iron Defense', 'Amnesia', 'Agility', 'Captivate', 
       'Hail', 'Rain Dance', 'Safeguard', 'Aqua Ring', 'Attract', 
       'Substitute', 'Coil', 'Shell Smash', 'Endure', 'Confide', 
-      'Double Team', 
+      'Double Team',
     ],
     novelMoves: [[],
       ['Psychic'],

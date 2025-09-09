@@ -2007,7 +2007,7 @@ export const paldeaBuilder = {
     eggGroup: [], eggCycles: 25,
     pokedex: `This Pokémon closely resembles a scientific weapon that a paranormal magazine claimed was sent to this planet by aliens.`,
     hp: 90, attack: 112, defense: 120, spAttack: 72, spDefense: 70, speed: 106,
-    move: ['Stomping Tantrum', 'Steel Roller'],
+    move: ['Stomping Tantrum', 'Iron Head'],
     moveTMs: [
       'Hyper Beam', 'Double-Edge', 'Earthquake', 'Mud-Slap', 'Rollout', 
       'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 'Flash Cannon', 
@@ -2016,7 +2016,7 @@ export const paldeaBuilder = {
       'Sandstorm', 'Endeavor', 'Knock Off', 'Substitute', 'Electric Terrain', 
     ],
     novelMoves: [[],
-      ['Megahorn', 'Electric Terrain'],
+      ['Steel Roller', 'Megahorn', 'Electric Terrain'],
       ['Wild Charge', 'Metal Sound'],
       ['Earth Power', 'Zen Headbutt', 'Scary Face'],
       ['Earthquake', 'Rock Slide', 'Rest'],

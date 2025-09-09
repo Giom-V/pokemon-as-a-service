@@ -17,11 +17,11 @@ import { toBase64 } from "./baseconv"
 // Mark species as 4x likely to be shiny
 // See https://www.serebii.net/pokemon/jigglypuff/
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Stoutland,
+  P.Talonflame,
 ]
 
 export const MONTH_THEME = {
-  label: "Unova Celebration",
+  label: "Kalos Celebration",
 }
 
 /** These show up as specially marked in the Public Raids section. */
