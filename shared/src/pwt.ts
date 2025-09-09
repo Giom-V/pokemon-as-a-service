@@ -2,7 +2,7 @@ import {ItemId} from './items-list'
 import * as P from './gen/type-pokemon-ids'
 import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
-import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW } from './quests'
+import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY } from './quests'
 import { Pokemon } from './badge3'
 
 export type PwtTrainer =
@@ -59,10 +59,11 @@ export type PwtTrainer =
   'Cheren' | 'Roxie' | 'Marlon' |
   'Shauntal' | 'Marshal' | 'Grimsley' | 'Alder' |
   'Black' | 'White' | 'Blake' | 'Whitley' |
-  'N' | 'Ghetsis' | 'Colress' | 'Hugh' | 'Bianca'
-  // 'Ingo' | 'Emmett' | 'Zinzolin' |
+  'N' | 'Ghetsis' | 'Colress' | 'Hugh' | 'Bianca' |
+  'Ingo' | 'Emmet' | 'Zinzolin' |
   // Kalos
-  // 'Viola' | 'Grant' | 'Korrina' | 'Ramos' |
+  'Viola' | 'Grant'
+  // | 'Korrina' | 'Ramos' |
   // 'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric' |
   // 'Malva | 'Wikstrom' | 'Dransa' | 'Siebold' | 'Diantha' |
   // 'Shauna' | 'Tierno' | 'Trevor' |
@@ -830,6 +831,31 @@ export const PwtDialogs: TPwtDialog = {
     victory: "I had a fun time battling.",
     defeat: "You did well. I sure had fun."
   },
+  Ingo: {
+    intro: "I'm going to defeat you express-style.",
+    victory: "Stand clear of the closing doors.",
+    defeat: "Look at that strange light. I'm heading towards it.",
+  },
+  Emmet: {
+    intro: "I'm going to enjoy defeating you, slow like a local train.",
+    victory: "Stand clear of the closing doors.",
+    defeat: "Brother, I could use your support now. Where are you?"
+  },
+  Zinzolin: {
+    intro: 'Can you defeat me if you lack the faith?',
+    victory: 'You need more faith in victory, but ah you are too young to understand.',
+    defeat: 'You have a wisdom beyond your age.',
+  },
+  Viola: {
+    intro: 'This battle is going to make a nice photo.',
+    victory: "Yeah this is going on the 'gram.",
+    defeat: 'I hope I can photograph your future wins.',
+  },
+  Grant: {
+    intro: "Mountains are built up over millions of years. I have that much patience in battle.",
+    victory: 'I have climbed to new heights.',
+    defeat: 'I feel like I have fallen quite far.'
+  }
 }
 
 type TPwtSelection = {
@@ -1404,6 +1430,26 @@ export const PwtSelections: TPwtSelection = {
   Bianca: {
     trainerClass: ['RIVAL', 'UNOVA'],
     requirement: CATCH_CHARM_BW,
+  },
+  Ingo: {
+    trainerClass: ['ACE_TRAINER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Emmet: {
+    trainerClass: ['ACE_TRAINER', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Zinzolin: {
+    trainerClass: ['VILLAIN', 'UNOVA'],
+    requirement: CATCH_CHARM_BW,
+  },
+  Viola: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Grant: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
   },
 }
 
@@ -7849,7 +7895,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_BIANCA', 'PKGR_BIANCA_GOLD'),
     }
   },
-  /*
   Ingo: {
     allPokemon: [{
       species: Pokemon(P.Crustle, {variant:1}),
@@ -7890,7 +7935,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Wyrdeer, {variant:3,form:'alpha'}),
     },{
       species: Pokemon(P.Basculegion, {variant:3,gender:'male',form:'alpha'}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_INGO', 'PKGR_INGO_GOLD'),
+    }
   },
   Emmet: {
     allPokemon: [{
@@ -7927,14 +7976,24 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Gigalith, {variant:2}),
     },{
       species: Pokemon(P.Escavalier, {variant:2}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_EMMET', 'PKGR_EMMET_GOLD'),
+    }
   },
   Zinzolin: {
     allPokemon: [{
       species: Pokemon(P.Cryogonal, {variant:1}),
     },{
+      species: Pokemon(P.Cryogonal, {variant:2}),
+    },{
       species: Pokemon(P.Weavile, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ZINZOLIN', 'PKGR_ZINZOLIN_GOLD'),
+    }
   },
   Viola: {
     allPokemon: [{
@@ -7942,8 +8001,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Vivillon, {variant:1,form:'fancy'}),
     },{
-      species: Pokemon(P.Vivillon, {variant:1,form:'icy_snow'}),
-    },]
+      species: Pokemon(P.Vivillon, {variant:1,form:'icysnow'}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_VIOLA', 'PKGR_VIOLA_GOLD'),
+    }
   },
   Grant: {
     allPokemon: [{
@@ -7954,8 +8017,12 @@ export const PwtBattles: TPwtBattle = {
       // via anime
       species: Pokemon(P.Onix, {variant:2}),
       heldItem: 'eviolite'
-    },]
-  },
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_GRANT', 'PKGR_GRANT_GOLD'),
+    }
+  },/*
   Korrina: {
     allPokemon: [{
       species: Pokemon(P.Lucario, {variant:3}),
@@ -9646,6 +9713,56 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Bianca',
         `She has been studying Pokémon with Professor Juniper for a few years.`)
   },
+  PKGR_INGO: {
+    key: 'ingo', name: 'Ingo', subtitle: 'Battle Subway',
+    body: 'The co-lead of the Battle Subway.',
+    color: 'silver', image: '/images/sprites/trading/ingo-silver.png',
+    pic: '/images/sprites/quests/face-ingo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Ingo',
+        `He is an advent train fan and battles in the Battle Subway.`)
+  },
+  PKGR_EMMET: {
+    key: 'emmet', name: 'Emmet', subtitle: 'Battle Subway',
+    body: 'The co-lead of the Battle Subway.',
+    color: 'silver', image: '/images/sprites/trading/emmet-silver.png',
+    pic: '/images/sprites/quests/face-emmet.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Emmet',
+        `He is an advent train fan and battles in the Battle Subway.`)
+  },
+  PKGR_ZINZOLIN: {
+    key: 'zinzolin', name: 'Zinzolin', subtitle: 'Team Plasma',
+    body: 'The cold-hearted guru of Team Plasma.',
+    color: 'silver', image: '/images/sprites/trading/zinzolin-silver.png',
+    pic: '/images/sprites/quests/face-zinzolin.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Zinzolin',
+        `A power hungry elder administrator in Team Plasma.`)
+  },
+  PKGR_VIOLA: {
+    key: 'viola', name: 'Viola', subtitle: 'Gym Leader',
+    body: 'Photographer and gym leader.',
+    color: 'silver', image: '/images/sprites/trading/viola-silver.png',
+    pic: '/images/sprites/quests/face-viola.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Viola',
+        `She is a Bug-type gym leader. She likes photography.`)
+  },
+  PKGR_GRANT: {
+    key: 'grant', name: 'Grant', subtitle: 'Gym Leader',
+    body: 'A rock climber and gym leader.',
+    color: 'silver', image: '/images/sprites/trading/grant-silver.png',
+    pic: '/images/sprites/quests/face-grant.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Grant',
+        `He enjoys rock climbing and is the Rock-type gym leader.`)
+  },
   /*
   */
 }
@@ -9909,6 +10026,21 @@ TradingCardRegistry['PKGR_BIANCA_GOLD'] = buildGoldCard('PKGR_BIANCA',
   undefined,
   '/images/sprites/trading/bianca-gold.png'
 )
+TradingCardRegistry['PKGR_INGO_GOLD'] = buildGoldCard('PKGR_INGO',
+  undefined,
+  '/images/sprites/trading/ingo-gold.png'
+)
+TradingCardRegistry['PKGR_EMMET_GOLD'] = buildGoldCard('PKGR_EMMET',
+  undefined,
+  '/images/sprites/trading/emmet-gold.png'
+)
+TradingCardRegistry['PKGR_ZINZOLIN_GOLD'] = buildGoldCard('PKGR_ZINZOLIN')
+TradingCardRegistry['PKGR_VIOLA_GOLD'] = buildGoldCard('PKGR_VIOLA',
+  undefined,
+  '/images/sprites/trading/viola-gold.png'
+)
+TradingCardRegistry['PKGR_GRANT_GOLD'] = buildGoldCard('PKGR_GRANT')
+
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A']),
@@ -9919,4 +10051,12 @@ export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   koga: Pokemon(P.Grimer, {variant: 1}, [], [], ['F']),
   blaine: Pokemon(P.Ponyta, {variant: 1}, [], [], ['G']),
   giovanni: Pokemon(P.Rhydon, {variant: 1}, [], [], ['H']),
+  falkner: Pokemon(P.Pidgeotto, {variant: 1}, [], [], ['I']),
+  bugsy: Pokemon(P.Scyther, {variant: 1}, [], [], ['J']),
+  whitney: Pokemon(P.Miltank, {variant: 1}, [], [], ['K']),
+  morty: Pokemon(P.Haunter, {variant: 1}, [], [], ['L']),
+  chuck: Pokemon(P.Poliwhirl, {variant: 1}, [], [], ['M']),
+  jasmine: Pokemon(P.Onix, {variant: 1}, [], [], ['N']),
+  pryce: Pokemon(P.Swinub, {variant: 1}, [], [], ['O']),
+  clair: Pokemon(P.Dratini, {variant: 1}, [], [], ['P']),
 }
