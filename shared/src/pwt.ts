@@ -62,9 +62,8 @@ export type PwtTrainer =
   'N' | 'Ghetsis' | 'Colress' | 'Hugh' | 'Bianca' |
   'Ingo' | 'Emmet' | 'Zinzolin' |
   // Kalos
-  'Viola' | 'Grant'
-  // | 'Korrina' | 'Ramos' |
-  // 'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric' |
+  'Viola' | 'Grant' | 'Korrina' | 'Ramos' |
+  'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric'
   // 'Malva | 'Wikstrom' | 'Dransa' | 'Siebold' | 'Diantha' |
   // 'Shauna' | 'Tierno' | 'Trevor' |
   // 'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic'
@@ -855,7 +854,37 @@ export const PwtDialogs: TPwtDialog = {
     intro: "Mountains are built up over millions of years. I have that much patience in battle.",
     victory: 'I have climbed to new heights.',
     defeat: 'I feel like I have fallen quite far.'
-  }
+  },
+  Valerie: {
+    intro: "I'm going to show you my cute Pokémon.",
+    victory: 'My Pokémon are cute and strong.',
+    defeat: "Sadly, cute and strong don't always go together."
+  },
+  Korrina: {
+    intro: "I'm ready for a fight.",
+    victory: 'Yay!',
+    defeat: 'Oh boo...',
+  },
+  Ramos: {
+    intro: "Every rose has its thorns.",
+    victory: 'You need to learn to listen to nature.',
+    defeat: "Seems like I've stepped on a cactus."
+  },
+  Clemont: {
+    intro: "The power is now, thanks to science!",
+    victory: 'You should study harder.',
+    defeat: 'My experiment violated my hypothesis.'
+  },
+  Olympia: {
+    intro: "I can foretell a bright future for me.",
+    victory: 'My fate was sealed.',
+    defeat: 'My visions are cloudy.'
+  },
+  Wulfric: {
+    intro: "Do you have the strength of an iceberg?",
+    victory: 'Your ship has sunk.',
+    defeat: 'There was a crack right through my strategy.'
+  },
 }
 
 type TPwtSelection = {
@@ -1448,6 +1477,30 @@ export const PwtSelections: TPwtSelection = {
     requirement: CATCH_CHARM_XY,
   },
   Grant: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Valerie: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Ramos: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Korrina: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Wulfric: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Olympia: {
+    trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Clemont: {
     trainerClass: ['GYM_LEADER', 'KALOS'],
     requirement: CATCH_CHARM_XY,
   },
@@ -8004,7 +8057,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Vivillon, {variant:1,form:'icysnow'}),
     },],
     prizes: {
-      item: [],
+      item: ['tm-Infestation'],
       pokegearId: gold10P('PKGR_VIOLA', 'PKGR_VIOLA_GOLD'),
     }
   },
@@ -8019,10 +8072,10 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'eviolite'
     },],
     prizes: {
-      item: [],
+      item: ['tm-Head Smash'],
       pokegearId: gold10P('PKGR_GRANT', 'PKGR_GRANT_GOLD'),
     }
-  },/*
+  },
   Korrina: {
     allPokemon: [{
       species: Pokemon(P.Lucario, {variant:3}),
@@ -8036,7 +8089,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // via Masters EX
       species: Pokemon(P.Marshadow, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: ['tm-Power-Up Punch'],
+      pokegearId: gold10P('PKGR_KORRINA', 'PKGR_KORRINA_GOLD'),
+    }
   },
   Ramos: {
     allPokemon: [{
@@ -8052,7 +8109,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Bellossom, {variant:4}),
     },{
       species: Pokemon(P.Exeggutor, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: ['tm-Petal Blizzard'],
+      pokegearId: gold10P('PKGR_RAMOS', 'PKGR_RAMOS_GOLD'),
+    }
   },
   Clemont: {
     allPokemon: [{
@@ -8070,7 +8131,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Luxray, {variant:1}),
     },{
       species: Pokemon(P.Dedenne, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: ['tm-Nuzzle'],
+      pokegearId: gold10P('PKGR_CLEMONT', 'PKGR_CLEMONT_GOLD'),
+    }
   },
   Valerie: {
     allPokemon: [{
@@ -8082,7 +8147,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // via Anime
       species: Pokemon(P.Aromatisse, {variant:2}),
-    },]
+    },],
+    prizes: {
+      item: ['tm-Play Rough'],
+      pokegearId: gold10P('PKGR_VALERIE', 'PKGR_VALERIE_GOLD'),
+    }
   },
   Olympia: {
     allPokemon: [{
@@ -8093,7 +8162,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Meowstic, {variant:3,gender:'female'}),
     },{
       species: Pokemon(P.Meowstic, {variant:3,gender:'male'}),
-    },]
+    },],
+    prizes: {
+      item: ['tm-Psyshock'],
+      pokegearId: gold10P('PKGR_OLYMPIA', 'PKGR_OLYMPIA_GOLD'),
+    }
   },
   Wulfric: {
     allPokemon: [{
@@ -8105,8 +8178,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Cryogonal, {variant:4}),
     },{
       species: Pokemon(P.Avalugg, {variant:4}),
-    },]
-  },
+    },],
+    prizes: {
+      item: ['tm-Freeze-Dry'],
+      pokegearId: gold10P('PKGR_WULFRIC', 'PKGR_WULFRIC_GOLD'),
+    }
+  },/*
   Malva: {
     allPokemon: [{
       species: Pokemon(P.Pyroar, {variant:1,form:'female'}),
