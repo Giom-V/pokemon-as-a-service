@@ -4262,6 +4262,17 @@ const ITEMS_MEGA = {
   galladeite: genMegaStone(P.Gallade),
   audinoite: genMegaStone(P.Audino),
   diancieite: genMegaStone(P.Diancie),
+  // Legends ZA megas
+  //   We don't know the stone names yet or have sprites or even stats
+  // raichuitex
+  // raichuitey
+  // victreebelite
+  // dragoniteite
+  // chesnaughtite
+  // delphoxite
+  // greninjaite
+  // malamarite
+  // hawluchaite
 }
 
 export type MegaStoneId = keyof typeof ITEMS_MEGA;
