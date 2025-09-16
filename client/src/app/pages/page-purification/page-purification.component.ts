@@ -65,6 +65,11 @@ export class PagePurificationComponent implements OnInit, OnDestroy, AfterViewIn
           }
           const data = doc.data() as PurificationChamber
           this.chambers = Object.values(data.chambers)
+          for (let i = 0; i < this.chambers.length; i++) {
+            if (this.chambers[i].species === undefined) {
+              this.chambers[i].species = []
+            }
+          }
           console.debug(this.chambers)
           while (this.chambers.length < this.chamberCount) {
             this.chambers.push({
