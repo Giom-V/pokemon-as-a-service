@@ -6704,6 +6704,23 @@ export const bosses = [
     Potw(P.Venomoth, {var:5}),
     Potw(P.Vanilluxe, {var:5}),
     Potw(P.Starmie, {var:5}),
+    Potw(P.Mightyena, {var:4}),
+    Potw(P.Wigglytuff, {var:1}),
+    Potw(P.Swoobat, {var:4}),
+    Potw(P.Electrode, {var:4}),
+    Potw(P.Delcatty, {var:1}),
+    Potw(P.Marowak, {var:3}),
+    Potw(P.Luvdisc, {var:3}),
+    Potw(P.Basculin, {var:2}),
+    Potw(P.Chimecho, {var:3}),
+    Potw(P.Darmanitan, {var:1}),
+    Potw(P.Cacturne, {var:3}),
+    Potw(P.Emolga, {var:3}),
+    Potw(P.Sableye, {var:3}),
+    Potw(P.Gyarados, {var:1}),
+    Potw(P.Gliscor, {var:3}),
+    Potw(P.Mr_Mime, {var:4}),
+    Potw(P.Terapagos, {var:2}),
   ]
 ]
 

@@ -1627,13 +1627,13 @@ const DECEMBER = 11
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === AUGUST &&
-    legendaryDate.getUTCDate() <= 22 // August 22nd
+  return legendaryDate.getUTCMonth() === SEPTEMBER &&
+    legendaryDate.getUTCDate() <= 19
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'terapagos2',
   badge: 'potw-1024-shiny',
   boss: Potw(P.Terapagos, {shiny: true, var: 2}),
