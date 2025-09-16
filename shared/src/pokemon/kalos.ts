@@ -1441,6 +1441,7 @@ export const kalosBuilder = {
       ['Brave Bird', 'Poison Jab', 'Feather Dance'],
       ['Throat Chop', 'Tailwind'],
       ['Rock Slide', 'Roost'],
+      ['Lunge', 'Mean Look'],
     ],
   }),
   'potw-702': ensurePkmnBuilder({
@@ -1620,6 +1621,7 @@ export const kalosBuilder = {
       ['Power-Up Punch', 'Bestow'],
       [/* Seed Bomb */ 'Poison Jab', 'Will-O-Wisp'],
       ['Brutal Swing', 'Pain Split'],
+      ['Branch Poke', 'Dig', 'Grudge',]
     ],
   }),
   'potw-709': ensurePkmnBuilder({
@@ -1646,6 +1648,7 @@ export const kalosBuilder = {
       ['Drain Punch', 'Bestow'],
       ['Seed Bomb', 'Shadow Claw', 'Poison Jab', 'Will-O-Wisp'],
       ['Brutal Swing', 'Pain Split'],
+      ['Trailblaze', 'Psychic Noise', 'Destiny Bond'],
     ],
   }),
   'potw-710': ensurePkmnBuilder({

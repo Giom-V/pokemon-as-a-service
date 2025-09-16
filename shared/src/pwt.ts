@@ -9839,6 +9839,66 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Grant',
         `He enjoys rock climbing and is the Rock-type gym leader.`)
   },
+  PKGR_KORRINA: {
+    key: 'korrina', name: 'Korrina', subtitle: 'Gym Leader',
+    body: 'A skater and gym leader.',
+    color: 'silver', image: '/images/sprites/trading/korrina-silver.png',
+    pic: '/images/sprites/quests/face-korrina.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Korrina',
+        `She enjoys being fit with roller stakes and is a Fighting-type gym leader.`)
+  },
+  PKGR_RAMOS: {
+    key: 'ramos', name: 'Ramos', subtitle: 'Gym Leader',
+    body: 'A gardener and gym leader.',
+    color: 'silver', image: '/images/sprites/trading/ramos-silver.png',
+    pic: '/images/sprites/quests/face-ramos.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Ramos',
+        `He enjoys the calm and serenity of gardening and is a Grass-type gym leader.`)
+  },
+  PKGR_CLEMONT: {
+    key: 'clemont', name: 'Clemont', subtitle: 'Gym Leader',
+    body: 'An inventor and gym leader.',
+    color: 'silver', image: '/images/sprites/trading/clemont-silver.png',
+    pic: '/images/sprites/quests/face-clemont.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Clemont',
+        `He enjoys tinkering with electronics and is an Electric-type gym leader.`)
+  },
+  PKGR_VALERIE: {
+    key: 'valerie', name: 'Valerie', subtitle: 'Gym Leader',
+    body: 'A fashionista and gym leader.',
+    color: 'silver', image: '/images/sprites/trading/valerie-silver.png',
+    pic: '/images/sprites/quests/face-valerie.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Valerie',
+        `She is a fashion designer who always watches the latest trends and is a Fairy-type gym leader.`)
+  },
+  PKGR_OLYMPIA: {
+    key: 'olympia', name: 'Olympia', subtitle: 'Gym Leader',
+    body: 'A fortune teller and gym leader.',
+    color: 'silver', image: '/images/sprites/trading/olympia-silver.png',
+    pic: '/images/sprites/quests/face-olympia.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Olympia',
+        `She spends her free time reading poetry and fortune telling and is a Psychic-type gym leader.`)
+  },
+  PKGR_WULFRIC: {
+    key: 'wulfric', name: 'Wulfric', subtitle: 'Gym Leader',
+    body: 'The gym leader with the force of a blizzard.',
+    color: 'silver', image: '/images/sprites/trading/wulfric-silver.png',
+    pic: '/images/sprites/quests/face-wulfric.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Wulfric',
+        `He is a large man with a poetic heart and a fatherly attitude. He is an Ice-type gym leader.`)
+  },
   /*
   */
 }
@@ -10116,6 +10176,14 @@ TradingCardRegistry['PKGR_VIOLA_GOLD'] = buildGoldCard('PKGR_VIOLA',
   '/images/sprites/trading/viola-gold.png'
 )
 TradingCardRegistry['PKGR_GRANT_GOLD'] = buildGoldCard('PKGR_GRANT')
+TradingCardRegistry['PKGR_KORRINA_GOLD'] = buildGoldCard('PKGR_KORRINA', undefined,
+  '/images/sprites/trading/korrina-gold.png'
+)
+TradingCardRegistry['PKGR_RAMOS_GOLD'] = buildGoldCard('PKGR_RAMOS')
+TradingCardRegistry['PKGR_CLEMONT_GOLD'] = buildGoldCard('PKGR_CLEMONT')
+TradingCardRegistry['PKGR_VALERIE_GOLD'] = buildGoldCard('PKGR_VALERIE')
+TradingCardRegistry['PKGR_OLYMPIA_GOLD'] = buildGoldCard('PKGR_OLYMPIA')
+TradingCardRegistry['PKGR_WULFRIC_GOLD'] = buildGoldCard('PKGR_WULFRIC')
 
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
