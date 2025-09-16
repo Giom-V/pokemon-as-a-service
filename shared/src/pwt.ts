@@ -2620,7 +2620,7 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Croconaw,
         Pk.Quagsire,
-        //Pk.Qwilfish
+        Pk.Qwilfish,
         //Pk.Remoraid
         //Pk.spheal
         //Pk.Carvanha
@@ -2715,8 +2715,8 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Makuhita,
         Pk.Meditite,
-        //Pk.Hitmontop
-        //Pk.Heracross
+        Pk.Hitmontop,
+        Pk.Heracross,
         //Pk.Primeape
         //Pk.Hitmonchan
         //Pk.Hitmonlee
@@ -2830,7 +2830,7 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Noctowl,
         Pk.Yanma,
-        //Pk.Mantine
+        Pk.Mantine,
         //Pk.Swablu
         //Pk.Gligar
         //Pk.Murkrow
@@ -3298,9 +3298,9 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Yanma,
         Pk.Ledian,
-        //Pk.Forretress
-        //Pk.Ariados
-        //Pk.Heracross
+        Pk.Forretress,
+        Pk.Ariados,
+        Pk.Heracross,
         // Pk.Shuckle
         //Pk.Scizor
         //Pk.Ledyba,
@@ -3599,9 +3599,9 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Sudowoodo,
+        Pk.Shuckle,
         /*
         Tyranitar
-        Shuckle
         Lunatone
         Nosepass
         Magcargo
@@ -3675,8 +3675,8 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Piloswine,
         Pk.Sneasel,
+        Pk.Delibird,
         /*
-        Delibird
         Spheal
         Seel
         Shellder
@@ -3814,8 +3814,8 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Forretress,
+        Pk.Skarmory,
         /*
-        Skarmory
         Metagross
         Mawile
         Magnemite
@@ -3853,7 +3853,6 @@ export const PwtBattles: TPwtBattle = {
         Pk.Granbull,
         Pk.Togepi,
         /*
-        Togepi
         Togetic
         Ralts
         Mr_Mime
