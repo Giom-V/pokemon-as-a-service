@@ -142,24 +142,6 @@ echo "
 (async () => {
   try {
     const x: string[] = [
-      // 'potw-340-alpha-shiny',
-      // 'potw-389-alpha-shiny'
-      // 'potw-901-blood_moon-shiny'
-      // 'potw-350-illumina',
-      // 'potw-350-illumina-shiny',
-      // 'potw-899-alpha-shiny',
-      // 'potw-637-illumina-shiny',
-      // 'potw-669',
-      // 'potw-208-illumina',
-      // 'potw-208-illumina-shiny',
-      // 'potw-416-alpha',
-      // 'potw-435-alpha',
-      // 'potw-435-alpha-shiny'
-      // 'potw-450-alpha',
-      // 'potw-450-alpha-shiny',
-      // 'potw-430-alpha',
-      // 'potw-450-alpha-shiny',
-      'potw-430-alpha-shiny',
     ]
 
     for (const y of x) {
