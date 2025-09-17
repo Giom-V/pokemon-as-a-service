@@ -117,6 +117,7 @@ const Confuse = (input: MoveInput, odds = 1) => {
 }
 
 const Flinch = (input: MoveInput, odds = 1) => {
+  if (input.target.heldItemKey === 'covertcloak') return new Log()
   if (Math.random() < odds) {
     return APPLY_TEMP_STATUS(input.target, ConditionMap.Flinch)
   }
@@ -192,6 +193,8 @@ const statMgs = {
 }
 
 export const BUFF_STAT = (caster: Pokemon, input: MoveInput, stat: Stat, stages = 1): Log => {
+  if (caster.heldItemKey === 'covertcloak' && stages < 0) return new Log()
+
   const { field } = input
   const log = new Log()
   if (field?.sides[input.targetPrefix]?.mist && stages < 0) {
@@ -449,6 +452,8 @@ const logDrain = (caster: Pokemon, damage: number, ratio: number) => {
 }
 
 export const APPLY_STATUS = (target: Pokemon, status: StatusId, msg?: string) => {
+  if (target.heldItemKey === 'covertcloak') return new Log()
+  
   if (!target.status) {
     target.status = {...StatusMap[status]}
     const log = new Log()
@@ -8790,24 +8795,32 @@ export const Movepool: Movepool = {
       return new Log()
     }
   },
+  // 'Roar': {
+  //   name: 'Roar', type: 'Normal',
+  //   attackKey: 'attack', defenseKey: 'defense',
+  //   accuracy: Infinity, criticalHit: 0, power: 0,
+  //   flavor: 'The user shouts so loudly that the opponent is scared away.',
+  //   aoe: 'Single Opponent', priority: -6,
+  //   onBeforeMove: ({target, move}) => {
+  //     move.type = 'Status'
+  //     if (getCondition(target, 'TrappedInBattle')) {
+  //       move.failed = true
+  //       return new Log().add('But it failed...')
+  //     }
+  //     return new Log()
+  //   },
+  //   onAfterMove: (inp) => {
+  //     return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['SwitchOut']},
+  //       `${inp.target.species} is scared away!`)
+  //   },
+  // },
+  // FIXME: This is buggy right now so I am going to give it a move ~Hyper Voice
   'Roar': {
     name: 'Roar', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: Infinity, criticalHit: 0, power: 0,
-    flavor: 'The user shouts so loudly that the opponent is scared away.',
-    aoe: 'Single Opponent', priority: -6,
-    onBeforeMove: ({target, move}) => {
-      move.type = 'Status'
-      if (getCondition(target, 'TrappedInBattle')) {
-        move.failed = true
-        return new Log().add('But it failed...')
-      }
-      return new Log()
-    },
-    onAfterMove: (inp) => {
-      return APPLY_TEMP_STATUS(inp.target, {...ConditionMap['SwitchOut']},
-        `${inp.target.species} is scared away!`)
-    },
+    accuracy: 1, criticalHit: 1, power: 1,
+    flavor: 'The user shouts so loudly that the opponent is hurt.',
+    aoe: 'Single Opponent',
   },
   'Roar of Time': {
     name: 'Roar of Time', type: 'Dragon',

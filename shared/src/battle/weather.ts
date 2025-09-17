@@ -125,7 +125,7 @@ export const Weathers: Record<WeatherType | 'Snowscape', WeatherEvent> = {
       field.terrain = {...Terrains.Electric}
       return new Log()
         .add('It has started to rain.')
-        .add('A surge of electrictiy covered the field.')
+        .add('A surge of electricity covered the field.')
     },
     onCasterMove: (caster, __, move) => {
       if (caster.heldItemKey === 'utilityumbrella' && !caster.heldItemConsumed) {
