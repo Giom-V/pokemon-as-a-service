@@ -2425,7 +2425,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Bayleef,
         Pk.Skiploom,
         Pk.Sunflora,
-        //Pk.Tropius
+        Pk.Tropius,
         //Pk.Roselia
         //Pk.Paras
         //Pk.Weepinbell
@@ -2503,7 +2503,7 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Quilava,
         Pk.Slugma,
-        //Pk.Houndoom
+        Pk.Houndoom,
         //Pk.Houndour
         //Pk.Numel
         //Pk.Vulpix
@@ -2613,6 +2613,9 @@ export const PwtBattles: TPwtBattle = {
     }, {
       species: Pokemon(P.Staryu, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    }, {
+      species: Pokemon(P.Feebas, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     }],
     prizes: {
       skipPokegear,
@@ -2621,7 +2624,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Croconaw,
         Pk.Quagsire,
         Pk.Qwilfish,
-        //Pk.Remoraid
+        Pk.Remoraid,
         //Pk.spheal
         //Pk.Carvanha
         //Pk.Seel
@@ -2649,6 +2652,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Tirtouga
         //Pk.Ducklett
         //Pk.Staryu
+        // Pk.Feebas,
       ]
     }
   },
@@ -2831,11 +2835,11 @@ export const PwtBattles: TPwtBattle = {
         Pk.Noctowl,
         Pk.Yanma,
         Pk.Mantine,
-        //Pk.Swablu
-        //Pk.Gligar
-        //Pk.Murkrow
-        //Pk.Vibrava
-        //Pk.Skarmory
+        Pk.Swablu,
+        Pk.Gligar,
+        Pk.Murkrow,
+        Pk.Vibrava,
+        Pk.Skarmory,
         //Pk.Delibird
         //Pk.Tropius
         //Pk.Togetic
@@ -3018,8 +3022,8 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Swinub
         //Pk.Numel
         //Pk.Baltoy
-        //Pk.Vibrava
-        //Pk.Piloswine
+        Pk.Vibrava,
+        Pk.Piloswine,
         //Pk.Drilbur
         //Pk.Hippopotas
         //Pk.Gible
@@ -3301,8 +3305,8 @@ export const PwtBattles: TPwtBattle = {
         Pk.Forretress,
         Pk.Ariados,
         Pk.Heracross,
-        // Pk.Shuckle
-        //Pk.Scizor
+        Pk.Shuckle,
+        Pk.Scizor,
         //Pk.Ledyba,
         //Pk.Spinarak
         //Pk.Pineco,
@@ -3744,16 +3748,20 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Malamar, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Zweilous, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Sneasel,
+        Pk.Murkrow,
+        Pk.Absol,
+        Pk.Houndoom,
         /*
         Tyranitar
-        Murkrow
-        Absol
         Houndour
         Poochyena
         Carvanha
@@ -3764,6 +3772,7 @@ export const PwtBattles: TPwtBattle = {
         Stunky
         Purrloin
         Inkay
+        Deino
         */
       ]
     }
@@ -3882,18 +3891,22 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Tyrantrum, {variant: 1}, [], [], ['💔']),
       heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Zweilous, {variant: 1}, [], [], ['💔']),
+      heldItem: 'lifeorb',
     },],
     prizes: {
       skipPokegear,
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Altaria,
+        Pk.Vibrava,
         /*
         Dratini
         Bagon
-        Vibrava
         Gible
         Tyrunt
+        Deino,
         */
       ]
     }
