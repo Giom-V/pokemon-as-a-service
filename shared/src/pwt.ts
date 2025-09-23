@@ -35,8 +35,7 @@ export type PwtTrainer =
   'YoungsterJoey' |
   // ...
   'Roxanne' | 'Brawly' | 'Wattson' | 'Flannery' |
-  'Norman' | 'Winona' |
-  'Tate and Lisa' | 'Wallace' | 'Juan' |
+  'Norman' | 'Winona' | 'Tate and Lisa' | 'Wallace' | 'Juan' |
   'Wally' | 'Ruby' | 'Sapphire' | 'Emerald' |
   'Sidney' | 'Phoebe' | 'Glacia' | 'Drake' |
   'Steven' | 'Tabitha' | 'Courtney' | 'Maxie' | 'Matt' | 'Shelly' | 'Archie' |
@@ -69,7 +68,12 @@ export type PwtTrainer =
   // 'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic'
   // 'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore' |
   // Alola
-  // 'Sina' | 'Dexio'
+  // 'Sun' | 'Moon' | 'Hau' | 'Kukui' | 'Gladion' |
+  // 'Ilima' | 'Lana' | 'Kiawe' | 'Mallow' |
+  // 'Sophocles' | 'Acerola' | 'Mina' |
+  // 'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili' |
+  // 'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
+  // 'Sina' | 'Dexio' | 'Ryuki' | 'Moylene' | 'Tristan'
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |

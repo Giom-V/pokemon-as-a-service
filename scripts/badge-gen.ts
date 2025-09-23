@@ -142,6 +142,7 @@ echo "
 (async () => {
   try {
     const x: string[] = [
+      'potw-417-alpha'
     ]
 
     for (const y of x) {
