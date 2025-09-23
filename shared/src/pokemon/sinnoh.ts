@@ -1411,6 +1411,7 @@ export const sinnohBuilder = {
       ['Snarl', 'Slash', 'Roost'],
       ['Mirror Move', 'Psychic Noise', 'Psycho Shift'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-431': ensurePkmnBuilder({
     species: 'Glameow',

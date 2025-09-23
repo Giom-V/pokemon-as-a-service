@@ -1163,7 +1163,7 @@ export const Movepool: Movepool = {
         move.failed = true
       }
       const key = caster.heldItemKey!
-      if (ITEMS[key].category !== 'berry') {
+      if (ITEMS[key]?.category !== 'berry') {
         log.add('It failed...')
         move.failed = true
       }

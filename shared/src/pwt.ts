@@ -63,8 +63,8 @@ export type PwtTrainer =
   'Ingo' | 'Emmet' | 'Zinzolin' |
   // Kalos
   'Viola' | 'Grant' | 'Korrina' | 'Ramos' |
-  'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric'
-  // 'Malva | 'Wikstrom' | 'Dransa' | 'Siebold' | 'Diantha' |
+  'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric' |
+  'Malva' | 'Wikstrom' | 'Drasna' | 'Siebold' | 'Diantha'
   // 'Shauna' | 'Tierno' | 'Trevor' |
   // 'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic'
   // 'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore' |
@@ -885,6 +885,31 @@ export const PwtDialogs: TPwtDialog = {
     victory: 'Your ship has sunk.',
     defeat: 'There was a crack right through my strategy.'
   },
+  Malva: {
+    intro: 'Want to hear a secret?',
+    victory: 'Team Flare has notched another victory!',
+    defeat: 'I have brought shame to Team Flare.',
+  },
+  Wikstrom: {
+    intro: 'I will fight with honor. I hope you do the same.',
+    victory: 'You have fought honorably.',
+    defeat: 'I have lost, but I did with honor.',
+  },
+  Drasna: {
+    intro: 'Are you ready for my Dragon-types?',
+    victory: 'Oh my, dragons win again.',
+    defeat: 'My dragons were frozen in place.',
+  },
+  Siebold: {
+    intro: 'Like a rogue wave I will attack you with surprise.',
+    victory: 'You cannot fight the ocean.',
+    defeat: 'I feel boiled.',
+  },
+  Diantha: {
+    intro: 'Show me how beautiful you fight with your Pokémon.',
+    victory: 'You fought with beauty but it was not enough.',
+    defeat: 'I suppose you deserved to win.',
+  },
 }
 
 type TPwtSelection = {
@@ -1502,6 +1527,26 @@ export const PwtSelections: TPwtSelection = {
   },
   Clemont: {
     trainerClass: ['GYM_LEADER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Malva: {
+    trainerClass: ['ELITE_FOUR', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Wikstrom: {
+    trainerClass: ['ELITE_FOUR', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Drasna: {
+    trainerClass: ['ELITE_FOUR', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Siebold: {
+    trainerClass: ['ELITE_FOUR', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Diantha: {
+    trainerClass: ['ELITE_FOUR', 'KALOS'],
     requirement: CATCH_CHARM_XY,
   },
 }
@@ -8195,10 +8240,10 @@ export const PwtBattles: TPwtBattle = {
       item: ['tm-Freeze-Dry'],
       pokegearId: gold10P('PKGR_WULFRIC', 'PKGR_WULFRIC_GOLD'),
     }
-  },/*
+  },
   Malva: {
     allPokemon: [{
-      species: Pokemon(P.Pyroar, {variant:1,form:'female'}),
+      species: Pokemon(P.Pyroar, {variant:1,gender:'female'}),
     },{
       species: Pokemon(P.Torkoal, {variant:1}),
     },{
@@ -8209,7 +8254,11 @@ export const PwtBattles: TPwtBattle = {
       // via anime
       species: Pokemon(P.Houndoom, {variant:1}),
       heldItem: 'houndoomite',
-    },]
+    },],
+    prizes: {
+      item: ['houndoomite'],
+      pokegearId: gold10P('PKGR_MALVA', 'PKGR_MALVA_GOLD'),
+    }
   },
   Siebold: {
     allPokemon: [{
@@ -8227,7 +8276,11 @@ export const PwtBattles: TPwtBattle = {
       // via anime
       species: Pokemon(P.Blastoise, {variant:2}),
       heldItem: 'blastoiseite'
-    },]
+    },],
+    prizes: {
+      item: ['blastoiseite'],
+      pokegearId: gold10P('PKGR_SIEBOLD', 'PKGR_SIEBOLD_GOLD'),
+    }
   },
   Wikstrom: {
     allPokemon: [{
@@ -8248,7 +8301,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Escavalier, {variant:3}),
     },{
       species: Pokemon(P.Dedenne, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: ['scizorite'],
+      pokegearId: gold10P('PKGR_WIKSTROM', 'PKGR_WIKSTROM_GOLD'),
+    }
   },
   Drasna: {
     allPokemon: [{
@@ -8259,9 +8316,13 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Altaria, {variant:4}),
     },{
       species: Pokemon(P.Noivern, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_DRASNA', 'PKGR_DRASNA_GOLD'),
+    }
   },
-  Dianthia: {
+  Diantha: {
     allPokemon: [{
       species: Pokemon(P.Hawlucha, {variant:5}),
     },{
@@ -8281,8 +8342,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Diancie, {variant:5}),
       heldItem: 'diancieite',
-    },]
-  },
+    },],
+    prizes: {
+      item: ['gardevoirite'],
+      pokegearId: gold10P('PKGR_DIANTHA', 'PKGR_DIANTHA_GOLD'),
+    }
+  },/*
   Shauna: {
     allPokemon: [{
       species: Pokemon(P.Delcatty, {variant:1}),
@@ -9912,6 +9977,56 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Wulfric',
         `He is a large man with a poetic heart and a fatherly attitude. He is an Ice-type gym leader.`)
   },
+  PKGR_MALVA: {
+    key: 'malva', name: 'Malva', subtitle: 'Elite Four',
+    body: 'A newscaster with a fiery soul.',
+    color: 'silver', image: '/images/sprites/trading/malva-silver.png',
+    pic: '/images/sprites/quests/face-malva.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Malva',
+        `She is a fiery reporter and an Elite Four member who specializes in Fire-types.`)
+  },
+  PKGR_SIEBOLD: {
+    key: 'siebold', name: 'Siebold', subtitle: 'Elite Four',
+    body: 'Water-type Elite Four in Kalos.',
+    color: 'silver', image: '/images/sprites/trading/siebold-silver.png',
+    pic: '/images/sprites/quests/face-siebold.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Siebold',
+        `He is an Elite Four member who specializes in Water-types.`)
+  },
+  PKGR_WIKSTROM: {
+    key: 'wikstrom', name: 'Wikstrom', subtitle: 'Elite Four',
+    body: 'Steel-type Elite Four in Kalos.',
+    color: 'silver', image: '/images/sprites/trading/wikstrom-silver.png',
+    pic: '/images/sprites/quests/face-wikstrom.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Wikstrom',
+        `He is an Elite Four member who specializes in Steel-types.`)
+  },
+  PKGR_DRASNA: {
+    key: 'drasna', name: 'Drasna', subtitle: 'Elite Four',
+    body: 'Dragon-type Elite Four in Kalos.',
+    color: 'silver', image: '/images/sprites/trading/drasna-silver.png',
+    pic: '/images/sprites/quests/face-drasna.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Drasna',
+        `She is an Elite Four member who specializes in Dragon-types.`)
+  },
+  PKGR_DIANTHA: {
+    key: 'diantha', name: 'Diantha', subtitle: 'Champion',
+    body: 'She is a movie star and champion of Kalos.',
+    color: 'silver', image: '/images/sprites/trading/diantha-silver.png',
+    pic: '/images/sprites/quests/face-diantha.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Diantha',
+        `She is a movie star and a champion in the Kalos region.`)
+  },
   /*
   */
 }
@@ -10197,6 +10312,17 @@ TradingCardRegistry['PKGR_CLEMONT_GOLD'] = buildGoldCard('PKGR_CLEMONT')
 TradingCardRegistry['PKGR_VALERIE_GOLD'] = buildGoldCard('PKGR_VALERIE')
 TradingCardRegistry['PKGR_OLYMPIA_GOLD'] = buildGoldCard('PKGR_OLYMPIA')
 TradingCardRegistry['PKGR_WULFRIC_GOLD'] = buildGoldCard('PKGR_WULFRIC')
+TradingCardRegistry['PKGR_MALVA_GOLD'] = buildGoldCard('PKGR_MALVA')
+TradingCardRegistry['PKGR_SIEBOLD_GOLD'] = buildGoldCard('PKGR_SIEBOLD',
+  undefined,
+  '/images/sprites/trading/siebold-gold.png'
+)
+TradingCardRegistry['PKGR_WIKSTROM_GOLD'] = buildGoldCard('PKGR_WIKSTROM')
+TradingCardRegistry['PKGR_DRASNA_GOLD'] = buildGoldCard('PKGR_DRASNA')
+TradingCardRegistry['PKGR_DIANTHA_GOLD'] = buildGoldCard('PKGR_DIANTHA',
+  undefined,
+  '/images/sprites/trading/diantha-gold.png'
+)
 
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {

@@ -2254,6 +2254,7 @@ export const hoennBuilder = {
       ['Fissure', 'First Impression', 'Sand Attack'],
       ['Feint', 'Dig', 'Confide'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 15.3,
   }),
   'potw-329': ensurePkmnBuilder({
@@ -2284,6 +2285,7 @@ export const hoennBuilder = {
       ['Earthquake', 'First Impression', 'Sand Attack'],
       ['Sonic Boom', 'Dig', 'Confide'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 15.3,
   }),
   'potw-330': ensurePkmnBuilder({
@@ -2314,6 +2316,7 @@ export const hoennBuilder = {
       ['Earthquake', 'First Impression', 'Sand Attack'],
       ['Boomburst', 'Dragon Cheer'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 82,
   }),
   'potw-331': ensurePkmnBuilder({
@@ -2398,6 +2401,7 @@ export const hoennBuilder = {
       ['Swift', 'Dazzling Gleam', 'Heal Bell'],
       ['Mirror Move', 'Twister', 'Growl'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 1.2,
   }),
   'potw-334': ensurePkmnBuilder({
@@ -3138,6 +3142,7 @@ export const hoennBuilder = {
       ['Air Cutter', 'Leaf Tornado', 'Bestow'],
       ['Outrage', 'Roost'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 100,
   }),
   'potw-358': ensurePkmnBuilder({
@@ -3196,6 +3201,7 @@ export const hoennBuilder = {
       ['Rock Slide', 'Mist'],
       ['Retaliate', 'Mean Look'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 47,
     mega: {
       attack: 150, defense: 60, spAttack: 115, spDefense: 60, speed: 115, weight: 49,
