@@ -2223,7 +2223,7 @@ export const Movepool: Movepool = {
       const updatedMoveCondition = getCondition(input.target, 'LastMove')
       if (!updatedMoveCondition) {
         input.move.failed = true
-        return new Log().add('There were moves to copy')
+        return new Log().add('There were no moves to copy')
       }
       const updatedMove = updatedMoveCondition.p!.selectedMove!
       move.name = updatedMove.name
@@ -2244,6 +2244,8 @@ export const Movepool: Movepool = {
       move.type = updatedMove.type
       move.aoe = updatedMove.aoe
       move.onAfterMove = updatedMove.onAfterMove
+      // Prevent infinite stack.
+      move.onBeforeMove = updatedMove.onBeforeMove
       log.push(updatedMove.onBeforeMove?.(input))
       return log
     },
