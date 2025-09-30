@@ -63,10 +63,10 @@ export type PwtTrainer =
   // Kalos
   'Viola' | 'Grant' | 'Korrina' | 'Ramos' |
   'Clemont' | 'Valerie' | 'Olympia' | 'Wulfric' |
-  'Malva' | 'Wikstrom' | 'Drasna' | 'Siebold' | 'Diantha'
-  // 'Shauna' | 'Tierno' | 'Trevor' |
-  // 'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic'
-  // 'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore' |
+  'Malva' | 'Wikstrom' | 'Drasna' | 'Siebold' | 'Diantha' |
+  'Shauna' | 'Tierno' | 'Trevor' |
+  'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic' |
+  'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore'
   // Alola
   // 'Sun' | 'Moon' | 'Hau' | 'Kukui' | 'Gladion' |
   // 'Ilima' | 'Lana' | 'Kiawe' | 'Mallow' |
@@ -914,6 +914,76 @@ export const PwtDialogs: TPwtDialog = {
     victory: 'You fought with beauty but it was not enough.',
     defeat: 'I suppose you deserved to win.',
   },
+  Shauna: {
+    intro: 'I demand you battle with me.',
+    victory: 'Ha!',
+    defeat: 'Oh you did a good job...',
+  },
+  Tierno: {
+    intro: "I'm going to dance circles around you.",
+    victory: 'You fell on your feet!',
+    defeat: "I'm all dizzy now.",
+  },
+  Trevor: {
+    intro: "I've got my camera ready.",
+    victory: 'This battle is going in my scrapbook.',
+    defeat: "There's a lot of good shots of you winning...",
+  },
+  Lysandre: {
+    intro: "I refuse to lose.",
+    victory: 'Your battle lacked beauty.',
+    defeat: "I sense a beauty from this battle.",
+  },
+  Aliana: {
+    intro: "This battle is for Team Flare.",
+    victory: 'This victory is for all of us.',
+    defeat: "I brought shame to Team Flare.",
+  },
+  Bryony: {
+    intro: "This battle is for Team Flare.",
+    victory: 'This victory is for all of us.',
+    defeat: "I brought shame to Team Flare.",
+  },
+  Celosia: {
+    intro: "This battle is for Team Flare.",
+    victory: 'This victory is for all of us.',
+    defeat: "I brought shame to Team Flare.",
+  },
+  Mable: {
+    intro: "I love my city.",
+    victory: 'The streets are too strong for you.',
+    defeat: "Maybe it's time to change jobs.",
+  },
+  Xerosic: {
+    intro: "The power is now, thanks to science.",
+    victory: 'I have obtained the power.',
+    defeat: "My study of power seems incomplete.",
+  },
+  Emma: {
+    intro: "I am ready to win.",
+    victory: 'You fought well, but not well enough.',
+    defeat: "You fought well. I had a good time.",
+  },
+  Sycamore: {
+    intro: "I'm ready for a good fight.",
+    victory: 'Your victory was well-earned.',
+    defeat: "I think there are a few things you can learn.",
+  },
+  X: {
+    intro: "I will use the power of Mega Evolution to win.",
+    victory: "I'm proud of my Pokémon.",
+    defeat: "I think you've done a great job.",
+  },
+  Y: {
+    intro: "My mom rode Rhyhorns, but I have chosen my own path.",
+    victory: 'See mom? I can battle!',
+    defeat: "I will do better to forge my own path.",
+  },
+  AZ: {
+    intro: "I have lived a long time. I am an experienced battler.",
+    victory: 'Floette, you must be proud of me!',
+    defeat: "I am sorry, dear Floette.",
+  },
 }
 
 type TPwtSelection = {
@@ -1551,6 +1621,62 @@ export const PwtSelections: TPwtSelection = {
   },
   Diantha: {
     trainerClass: ['ELITE_FOUR', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Shauna: {
+    trainerClass: ['RIVAL', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Tierno: {
+    trainerClass: ['RIVAL', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Trevor: {
+    trainerClass: ['RIVAL', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Lysandre: {
+    trainerClass: ['ELITE_VILLAIN', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Aliana: {
+    trainerClass: ['VILLAIN', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Bryony: {
+    trainerClass: ['VILLAIN', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Celosia: {
+    trainerClass: ['VILLAIN', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Mable: {
+    trainerClass: ['VILLAIN', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Xerosic: {
+    trainerClass: ['VILLAIN', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Emma: {
+    trainerClass: ['ACE_TRAINER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Sycamore: {
+    trainerClass: ['ACE_TRAINER', 'KALOS'],
+    requirement: CATCH_CHARM_XY,
+  },
+  X: {
+    trainerClass: ['HERO', 'KALOS', 'MANGA'],
+    requirement: CATCH_CHARM_XY,
+  },
+  Y: {
+    trainerClass: ['HERO', 'KALOS', 'MANGA'],
+    requirement: CATCH_CHARM_XY,
+  },
+  AZ: {
+    trainerClass: ['ACE_TRAINER', 'KALOS'],
     requirement: CATCH_CHARM_XY,
   },
 }
@@ -8351,7 +8477,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['gardevoirite'],
       pokegearId: gold10P('PKGR_DIANTHA', 'PKGR_DIANTHA_GOLD'),
     }
-  },/*
+  },
   Shauna: {
     allPokemon: [{
       species: Pokemon(P.Delcatty, {variant:1}),
@@ -8371,7 +8497,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // via manga
       species: Pokemon(P.Furfrou, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SHAUNA', 'PKGR_SHAUNA_GOLD'),
+    }
   },
   Tierno: {
     allPokemon: [{
@@ -8384,7 +8514,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Hawlucha, {variant:2}),
       heldItem: 'salac'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_TIERNO', 'PKGR_TIERNO_GOLD'),
+    }
   },
   Trevor: {
     allPokemon: [{
@@ -8392,14 +8526,18 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Aerodactyl, {variant:3}),
     },{
-      species: Pokemon(P.Florges, {variant:3,form:'orange}),
+      species: Pokemon(P.Florges, {variant:3,form:'orange'}),
     },{
       species: Pokemon(P.Tyrantrum, {variant:3}),
       heldItem: 'leftovers',
     },{
       species: Pokemon(P.Aurorus, {variant:3}),
       heldItem: 'expertbelt'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_TREVOR', 'PKGR_TREVOR_GOLD'),
+    }
   },
   Lysandre: {
     allPokemon: [{
@@ -8422,7 +8560,11 @@ export const PwtBattles: TPwtBattle = {
       // via anime
       species: Pokemon(P.Gyarados, {variant:5,shiny:true}),
       heldItem: 'gyaradosite'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_LYSANDRE', 'PKGR_LYSANDRE_GOLD'),
+    }
   },
   Aliana: {
     allPokemon: [{
@@ -8434,14 +8576,22 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Diggersby, {variant:1}),
     },{
       species: Pokemon(P.Gourgeist, {variant:1}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ALIANA', 'PKGR_ALIANA_GOLD'),
+    }
   },
   Bryony: {
     allPokemon: [{
       species: Pokemon(P.Liepard, {variant:2}),
     },{
       species: Pokemon(P.Bisharp, {variant:2}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BRYONY', 'PKGR_BRYONY_GOLD'),
+    }
   },
   Celosia: {
     allPokemon: [{
@@ -8451,21 +8601,33 @@ export const PwtBattles: TPwtBattle = {
     },{
       // manga
       species: Pokemon(P.Aegislash, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_CELOSIA', 'PKGR_CELOSIA_GOLD'),
+    }
   },
   Mable: {
     allPokemon: [{
       species: Pokemon(P.Houndoom, {variant:4}),
     },{
       species: Pokemon(P.Weavile, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MABLE', 'PKGR_MABLE_GOLD'),
+    }
   },
   Xerosic: {
     allPokemon: [{
       species: Pokemon(P.Crobat, {variant:4}),
     },{
       species: Pokemon(P.Malamar, {variant:4}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_XEROSIC', 'PKGR_XEROSIC_GOLD'),
+    }
   },
   Emma: {
     allPokemon: [{
@@ -8491,7 +8653,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Trevenant, {variant:5}),
     },{
       species: Pokemon(P.Hawlucha, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_EMMA', 'PKGR_EMMA_GOLD'),
+    }
   },
   Sycamore: {
     allPokemon: [{
@@ -8504,7 +8670,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Gogoat, {variant:5}),
     },{
       species: Pokemon(P.Xerneas, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SYCAMORE', 'PKGR_SYCAMORE_GOLD'),
+    }
   },
   X: {
     allPokemon: [{
@@ -8549,7 +8719,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Pinsir, {variant:5}),
       heldItem: 'pinsirite'
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_X', 'PKGR_X_GOLD'),
+    }
   },
   Y: {
     allPokemon: [{
@@ -8585,7 +8759,11 @@ export const PwtBattles: TPwtBattle = {
     },{
       // via manga
       species: Pokemon(P.Rhyperior, {variant:5}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_Y', 'PKGR_Y_GOLD'),
+    }
   },
   AZ: {
     allPokemon: [{
@@ -8596,8 +8774,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Sigilyph, {variant:5}),
     },{
       species: Pokemon(P.Floette, {variant:5,form:'eternal'}),
-    },]
-  },
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_AZ', 'PKGR_AZ_GOLD'),
+    }
+  },/*
   Sina: {
     allPokemon: [{
       species: Pokemon(P.Drampa, {variant:1}),
@@ -10031,6 +10213,146 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Diantha',
         `She is a movie star and a champion in the Kalos region.`)
   },
+  PKGR_SHAUNA: {
+    key: 'shauna', name: 'Shauna', subtitle: 'Rival',
+    body: 'An energetic ace trainer in Kalos.',
+    color: 'silver', image: '/images/sprites/trading/shauna-silver.png',
+    pic: '/images/sprites/quests/face-shauna.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Shauna',
+        `She is a skilled trainer in the Kalos region.`)
+  },
+  PKGR_TIERNO: {
+    key: 'tierno', name: 'Tierno', subtitle: 'Rival',
+    body: 'A grooving ace trainer in Kalos.',
+    color: 'silver', image: '/images/sprites/trading/tierno-silver.png',
+    pic: '/images/sprites/quests/face-tierno.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Tierno',
+        `He is a skilled dancing trainer in the Kalos region.`)
+  },
+  PKGR_TREVOR: {
+    key: 'trevor', name: 'Trevor', subtitle: 'Rival',
+    body: 'A photogenic ace trainer in Kalos.',
+    color: 'silver', image: '/images/sprites/trading/trevor-silver.png',
+    pic: '/images/sprites/quests/face-trevor.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Trevor',
+        `He is a skilled photographer and trainer in the Kalos region.`)
+  },
+  PKGR_LYSANDRE: {
+    key: 'lysandre', name: 'Lysandre', subtitle: 'Team Flare',
+    body: 'A man from Kalos obssessed with beauty.',
+    color: 'silver', image: '/images/sprites/trading/lysandre-silver.png',
+    pic: '/images/sprites/quests/face-lysandre.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Lysandre',
+        `He is the boss of Team Flare.`)
+  },
+  PKGR_ALIANA: {
+    key: 'aliana', name: 'Aliana', subtitle: 'Team Flare',
+    body: 'A Team Flare admin.',
+    color: 'silver', image: '/images/sprites/trading/aliana-silver.png',
+    pic: '/images/sprites/quests/face-aliana.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Aliana',
+        `She is an admin of Team Flare.`)
+  },
+  PKGR_BRYONY: {
+    key: 'bryony', name: 'Bryony', subtitle: 'Team Flare',
+    body: 'A Team Flare admin.',
+    color: 'silver', image: '/images/sprites/trading/bryony-silver.png',
+    pic: '/images/sprites/quests/face-bryony.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Bryony',
+        `She is an admin of Team Flare.`)
+  },
+  PKGR_CELOSIA: {
+    key: 'celosia', name: 'Celosia', subtitle: 'Team Flare',
+    body: 'A Team Flare admin.',
+    color: 'silver', image: '/images/sprites/trading/celosia-silver.png',
+    pic: '/images/sprites/quests/face-celosia.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Celosia',
+        `She is an admin of Team Flare.`)
+  },
+  PKGR_MABLE: {
+    key: 'mable', name: 'Mable', subtitle: 'Team Flare',
+    body: 'A Team Flare admin.',
+    color: 'silver', image: '/images/sprites/trading/mable-silver.png',
+    pic: '/images/sprites/quests/face-mable.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mable',
+        `She is an admin of Team Flare.`)
+  },
+  PKGR_XEROSIC: {
+    key: 'xerosic', name: 'Xerosic', subtitle: 'Team Flare',
+    body: 'A Team Flare admin.',
+    color: 'silver', image: '/images/sprites/trading/xerosic-silver.png',
+    pic: '/images/sprites/quests/face-xerosic.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Xerosic',
+        `He is the lead scientist of Team Flare.`)
+  },
+  PKGR_EMMA: {
+    key: 'emma', name: 'Emma', subtitle: 'Detective',
+    body: 'The brave detective of Lumiose.',
+    color: 'silver', image: '/images/sprites/trading/emma-silver.png',
+    pic: '/images/sprites/quests/face-emma.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Emma',
+        `She was an orphan but is now a successful detective.`)
+  },
+  PKGR_AZ: {
+    key: 'az', name: 'AZ', subtitle: 'Some Guy',
+    body: 'He claims to have lived for thousands of years.',
+    color: 'silver', image: '/images/sprites/trading/az-silver.png',
+    pic: '/images/sprites/quests/face-az.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Az',
+        `He set off the Ultimate Weapon 3000 years ago. He is still alive.`)
+  },
+  PKGR_X: {
+    key: 'x', name: 'X', subtitle: 'Hero',
+    body: 'He is a skilled Mega Evolution trainer.',
+    color: 'silver', image: '/images/sprites/trading/x-silver.png',
+    pic: '/images/sprites/quests/face-x.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('X',
+        `He is fiercly loyal to his friends. He is good at mega evolution.`)
+  },
+  PKGR_Y: {
+    key: 'y', name: 'Y', subtitle: 'Hero',
+    body: 'She is a skilled Mega Evolution trainer.',
+    color: 'silver', image: '/images/sprites/trading/y-silver.png',
+    pic: '/images/sprites/quests/face-y.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Y',
+        `She is good at mega evolution.`)
+  },
+  PKGR_SYCAMORE: {
+    key: 'sycamore', name: 'Sycamore', subtitle: 'Professor',
+    body: 'She is a skilled Mega Evolution trainer.',
+    color: 'silver', image: '/images/sprites/trading/sycamore-silver.png',
+    pic: '/images/sprites/quests/face-sycamore.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Sycamore',
+        `A french professor from Kalos.`)
+  },
   /*
   */
 }
@@ -10327,6 +10649,36 @@ TradingCardRegistry['PKGR_DIANTHA_GOLD'] = buildGoldCard('PKGR_DIANTHA',
   undefined,
   '/images/sprites/trading/diantha-gold.png'
 )
+TradingCardRegistry['PKGR_SHAUNA_GOLD'] = buildGoldCard('PKGR_SHAUNA',
+  undefined,
+  '/images/sprites/trading/shauna-gold.png'
+)
+TradingCardRegistry['PKGR_TIERNO_GOLD'] = buildGoldCard('PKGR_TIERNO')
+TradingCardRegistry['PKGR_TREVOR_GOLD'] = buildGoldCard('PKGR_TREVOR')
+TradingCardRegistry['PKGR_LYSANDRE_GOLD'] = buildGoldCard('PKGR_LYSANDRE',
+  undefined,
+  '/images/sprites/trading/lysandre-gold.png'
+)
+TradingCardRegistry['PKGR_ALIANA_GOLD'] = buildGoldCard('PKGR_ALIANA')
+TradingCardRegistry['PKGR_BRYONY_GOLD'] = buildGoldCard('PKGR_BRYONY')
+TradingCardRegistry['PKGR_CELOSIA_GOLD'] = buildGoldCard('PKGR_CELOSIA')
+TradingCardRegistry['PKGR_XEROSIC_GOLD'] = buildGoldCard('PKGR_XEROSIC')
+TradingCardRegistry['PKGR_MABLE_GOLD'] = buildGoldCard('PKGR_MABLE')
+TradingCardRegistry['PKGR_EMMA_GOLD'] = buildGoldCard('PKGR_EMMA')
+TradingCardRegistry['PKGR_AZ_GOLD'] = buildGoldCard('PKGR_AZ')
+TradingCardRegistry['PKGR_X_GOLD'] = buildGoldCard('PKGR_X',
+  undefined,
+  '/images/sprites/trading/x-gold.png'
+)
+TradingCardRegistry['PKGR_Y_GOLD'] = buildGoldCard('PKGR_Y',
+  undefined,
+  '/images/sprites/trading/y-gold.png'
+)
+TradingCardRegistry['PKGR_SYCAMORE_GOLD'] = buildGoldCard('PKGR_SYCAMORE',
+  undefined,
+  '/images/sprites/trading/sycamore-gold.png'
+)
+
 
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
