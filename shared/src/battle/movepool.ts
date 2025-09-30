@@ -8820,7 +8820,7 @@ export const Movepool: Movepool = {
   'Roar': {
     name: 'Roar', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: 1, criticalHit: 1, power: 1,
+    accuracy: 1, criticalHit: 1, power: 1, sound: true,
     flavor: 'The user shouts so loudly that the opponent is hurt.',
     aoe: 'Single Opponent',
   },

@@ -1,5 +1,5 @@
 import { SHINY_CHARM } from '../../../shared/src/quests';
-import { ItemId } from '../../../shared/src/items-list';
+import { ItemId, ITEMS_TRS } from '../../../shared/src/items-list';
 import { weeklyId } from '../../../shared/src/platform/weekly';
 
 export const GROUP_BADGE_ID = weeklyId
@@ -11,11 +11,24 @@ export const MAIL_BADGES = {
   'potw-369': 'Relicanth',
   'potw-370': 'Luvdisc',
   'potw-371': 'Bagon',
+  'potw-372': 'Shelgon',
 }
 
+const trkeys = Object.keys(ITEMS_TRS)
+
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Chilling Water',
-  tr: 'tr-Will-O-Wisp',
+  tm: [
+    // We're in Gen 9
+    'tm-Pounce',
+    'tm-Trailblaze',
+    'tm-Volt Switch',
+    'tm-Chilling Water',
+    'tm-Hyper Drill',
+    'tm-Rage Fist',
+    'tm-Twin Beam',
+    'tm-Ice Spinner',
+  ][weeklyId % 8] as ItemId,
+  tr: trkeys[weeklyId % trkeys.length] as ItemId,
 }
 
 export const adminIds = [

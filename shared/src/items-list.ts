@@ -2856,7 +2856,7 @@ const ITEMS_TMS = {
   }),
 }
 
-const ITEMS_TRS = {
+export const ITEMS_TRS = {
   /* TRs */
   [TX('tr', 'String Shot')]: genTr(0, 'String Shot', {
     buy: 0, sell: 5,
