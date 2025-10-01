@@ -1632,14 +1632,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'terapagos2',
-  badge: 'potw-1024-shiny',
-  boss: Potw(P.Terapagos, {shiny: true, var: 2}),
-  title: 'Mightiest Terapagos',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'pecharunt2',
+  badge: 'potw-1025-shiny',
+  boss: Potw(P.Pecharunt, {shiny: true, var: 2}),
+  title: 'Mightiest Pecharunt',
   count: 1_000_000,
-  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against the Mightiest Shiny Terapagos.']
+  hint: ['A global pot of 1 million Poké Balls will unlock a day where you battle in raids against the Mightiest Shiny Pecharunt.']
 }]
 
 

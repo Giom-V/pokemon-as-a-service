@@ -240,6 +240,7 @@ export const galarBuilder = {
       ['Sheer Cold', 'Hypnosis'],
       ['Weather Ball', 'Psycho Shift'],
       ['Psychic Noise', 'Air Cutter', 'Blizzard', 'Recover'],
+      ['Rage', 'Ally Switch'],
     ],
   }),
   'potw-145-galarian': ensurePkmnBuilder({
@@ -265,6 +266,7 @@ export const galarBuilder = {
       ['Wild Charge', 'Quick Guard'],
       ['Weather Ball', 'Whirlwind'],
       ['Discharge', 'Air Cutter', 'Roost'],
+      ['Rage', 'Leer'],
     ],
   }),
   'potw-146-galarian': ensurePkmnBuilder({
@@ -290,6 +292,7 @@ export const galarBuilder = {
       ['Solar Beam', 'Sunny Day'],
       ['Weather Ball', 'Curse'],
       ['Snarl', 'Burning Jealousy', 'Air Cutter', 'Pain Split'],
+      ['Rage', 'Whirlwind'],
     ],
   }),
   'potw-199-galarian': ensurePkmnBuilder({
@@ -2672,6 +2675,7 @@ export const galarBuilder = {
       ['Low Kick', 'Acrobatics', 'Leer'],
       ['Ice Punch', 'Thunder Punch', 'Bulk Up'],
       ['U-turn', 'Coaching'],
+      ['Retaliate', 'Leer'],
     ],
   }),
   'potw-892': ensurePkmnBuilder({
@@ -2699,6 +2703,7 @@ export const galarBuilder = {
       ['Brick Break', 'Poison Jab', 'Coaching'],
       ['Liquidation', 'Bulk Up'],
       ['Rock Slide', 'Rest'],
+      ['Darkest Lariat', 'Protect'],
     ],
     gmax: {
       gmaxMove: 'G-Max One Blow',
@@ -2727,6 +2732,7 @@ export const galarBuilder = {
       ['Brick Break', 'Poison Jab', 'Coaching'],
       ['Throat Chop', 'Bulk Up'],
       ['Rock Slide', 'Rest'],
+      ['Dive', 'Roar'],
     ],
     gmax: {
       gmaxMove: 'G-Max Rapid Flow',
@@ -2871,6 +2877,7 @@ export const galarBuilder = {
       ['Expanding Force', 'Lash Out', 'Psychic Terrain'],
       ['Seed Bomb', 'Outrage', 'Leech Seed'],
       ['Snarl', 'Aromatherapy'],
+      ['Pay Day', 'Psych Up'],
     ],
   }),
   'potw-898-ice_rider': ensurePkmnBuilder({
@@ -2887,6 +2894,7 @@ export const galarBuilder = {
       ['Expanding Force', 'High Horsepower', 'Psychic Terrain'],
       ['Outrage', 'Leech Seed'],
       ['Snarl', 'Aromatherapy'],
+      ['Smart Strike', 'Disable'],
     ],
   }),
   'potw-898-shadow_rider': ensurePkmnBuilder({
@@ -2903,6 +2911,7 @@ export const galarBuilder = {
       ['Expanding Force', 'High Horsepower', 'Psychic Terrain'],
       ['Outrage', 'Leech Seed'],
       ['Snarl', 'Aromatherapy'],
+      ['Smart Strike', 'Disable'],
     ],
   }),
 }
