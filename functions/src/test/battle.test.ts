@@ -1997,7 +1997,6 @@ test('Loaded Dice guarantees four hits', t => {
   field.weather = {...Weathers.Sunny}
   const populationBomb = {...Movepool['Population Bomb']}
   populationBomb.accuracy = Infinity // Guarantee hit
-
   const minput1: MoveInput = {
     caster: aRaichu1, casters: [aRaichu1],
     target: tyranitar, targets: [tyranitar],
@@ -2097,3 +2096,36 @@ test('Magnet Rise', t => {
 
   console.log(log)
 });
+
+test('Slots: Roar forces a switch-out', t => {
+  const aRaichu1 = {...A_RAICHU_V1}
+  const tyranitar = {...TYRANITAR}
+  const magikarp = {...MAGIKARP}
+  const roar = {...Movepool.Roar}
+  roar.power = 0.01
+
+  // 1 slot each
+  aRaichu1.conditions = [ConditionMap.OnField]
+  tyranitar.conditions = []
+  tyranitar.fainted = false
+  t.falsy(getCondition(tyranitar, 'OnField'))
+  aRaichu1.speed = 2
+  magikarp.speed = 1 // Goes second
+  magikarp.move = ['Roar']
+  magikarp.movepool = [roar]
+  aRaichu1.movepool = [Movepool.Splash]
+  const location = Globe['US-MTV']
+  // should roar, then switch
+  const log = new Log()
+  log.push(execute(
+    [aRaichu1, tyranitar], [magikarp],
+    battleOptions, location, battleRules
+  ))
+  t.log(log.msg.slice(0, 20))
+  t.log(aRaichu1.conditions)
+  t.true(log.msg.includes('Raichu is scared away!'))
+  t.falsy(getCondition(aRaichu1!, 'SwitchOut'), 'Raichu should not be on field')
+  t.true(log.msg.some(m => m.includes('Tyranitar!')))
+  t.falsy(getCondition(aRaichu1!, 'OnField'), 'Raichu should not be on field')
+  t.truthy(getCondition(tyranitar, 'OnField'), 'Tyranitar should be on field')
+})

@@ -217,6 +217,8 @@ export function switchOutPokemon(field: Field, prefix: Prefix, pkmn: Pokemon, pa
   const log = new Log()
   const eligiblePartners = party.filter(p => !p.fainted && !getCondition(p, 'OnField'))
   if (eligiblePartners.length === 0) {
+    log.debug('sop: Current pkmn is last one on field')
+    log.debug(party.map(x => x.species).join(' | '))
     // what if it's one of the last pkmn on the field?
     // console.debug('Current pkmn is last one on field')
     return log // No Pokemon in party to swap with.
@@ -467,6 +469,7 @@ export function attack(params: AttackParams): Log {
 
   // Create move
   log.add(`${prefix} ${caster.title} used ${move.name}`)
+  log.debug(`target: ${target.species}`) //fixme
 
   const statusLog = new Log()
   const tempStatusLog = new Log();
@@ -557,6 +560,7 @@ export function attack(params: AttackParams): Log {
     }
     let onAfterMoveOnce = true
     targetList.forEach((target) => {
+      log.debug('targetList.forEach ' + target?.species)
       if (!target) return // This target is undefined
       // Setup the target
       moveInput.target = target
@@ -726,13 +730,18 @@ export function attack(params: AttackParams): Log {
         target.fainted = true
         log.add(`${target.title} fainted!`)
       }
+      log.debug('target.species '+ target.species)
+      log.debug(JSON.stringify(target.conditions))
       if (getCondition(caster, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
-        // log.debug(`To switch out ${caster.species}`)
+        log.debug(`To switch out caster ${caster.species}`)
         log.push(switchOutPokemon(field, moveInput.prefix, moveInput.caster, params.casterParty))
       }
       if (getCondition(target, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
+        log.debug(`To switch out target ${target.species}`)
+        log.debug('cp' + params.casterParty.map(x => x.species))
+        log.debug('tp' + params.targetParty.map(x => x.species))
         log.push(switchOutPokemon(field, moveInput.targetPrefix, moveInput.target, params.targetParty))
         removeCondition(target, 'SwitchOut')
       }
@@ -897,7 +906,7 @@ export function turn(p: TurnParameters): TurnLog {
         casterParty: opponents,
         casters: opponents.filter(c => getCondition(c, 'OnField')),
         targets: players.filter(c => getCondition(c, 'OnField')),
-        targetParty: opponents,
+        targetParty: players,
       }
       log.debug(`${action.move.name} -> ${action.target.title}`)
       log.push(attack(attackParams))
