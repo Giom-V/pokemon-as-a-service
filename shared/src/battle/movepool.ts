@@ -1391,7 +1391,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drawns upon the magnificient power of the full moon to deal devastating damage. This move cannot be used twice in succession.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...ConditionMap.BloodMooning},
-      `${inp.caster} needs to take a pause.`)
+      `${inp.caster.species} needs to take a pause.`)
   },
   'Blue Flare': {
     name: 'Blue Flare', type: 'Fire',
