@@ -341,6 +341,7 @@ export const alolaBuilder = {
       ['Seismic Toss', 'Charge'],
       ['Electroweb', 'Iron Head', 'Magnet Rise'],
       ['Discharge', 'Brutal Swing', 'Wide Guard'],
+      ['High Horsepower', 'Harden'],
     ],
   }),
   'potw-075-alolan': ensurePkmnBuilder({
@@ -370,6 +371,7 @@ export const alolaBuilder = {
       ['Brick Break', 'Charge'],
       ['Electroweb', 'Iron Head', 'Magnet Rise'],
       ['Discharge', 'Rock Slide', 'Brutal Swing', 'Wide Guard'],
+      ['High Horsepower', 'Curse'],
     ],
   }),
   'potw-076-alolan': ensurePkmnBuilder({
@@ -397,6 +399,7 @@ export const alolaBuilder = {
       ['Steamroller', 'Charge'],
       ['Electroweb', 'Iron Head', 'Magnet Rise'],
       ['Discharge', 'Rock Slide', 'Brutal Swing', 'Wide Guard'],
+      ['Supercell Slam', 'High Horsepower', 'Curse'],
     ],
   }),
   'potw-088-alolan': ensurePkmnBuilder({
@@ -1809,6 +1812,7 @@ export const alolaBuilder = {
       ['Echoed Voice', 'Helping Hand'],
       ['Seed Bomb', 'Flower Shield'],
       ['Dazzling Gleam', 'Petal Blizzard', 'Floral Healing'],
+      ['Bind', 'Alluring Voice', 'Trick'],
     ],
   }),
   'potw-765': ensurePkmnBuilder({
@@ -1833,7 +1837,8 @@ export const alolaBuilder = {
       ['Feint Attack', 'Trick Room'],
       ['Focus Blast', 'Trick'],
       ['Zen Headbutt', 'Bulldoze', 'Block'],
-      ['Brutal Swing', 'Pain Split']
+      ['Brutal Swing', 'Pain Split'],
+      ['Psychic Noise', 'Chilling Water', 'Encore'],
     ],
   }),
   'potw-766': ensurePkmnBuilder({
@@ -1858,6 +1863,7 @@ export const alolaBuilder = {
       ['Seismic Toss', 'Feint', 'Bestow'],
       ['Seed Bomb', 'Gunk Shot', 'Block'],
       ['Beat Up', 'Leer'],
+      ['Retaliate', 'U-turn', 'Curse'],
     ],
   }),
   'potw-767': ensurePkmnBuilder({
@@ -1978,6 +1984,7 @@ export const alolaBuilder = {
       ['Mirror Coat', 'Toxic'],
       ['Memento'],
       ['Water Sport', 'Recover'],
+      ['Counter', 'Harden'],
     ],
   }),
   'potw-772': ensurePkmnBuilder({
@@ -2125,6 +2132,7 @@ export const alolaBuilder = {
       ['U-turn', 'Magnet Rise'],
       ['Zen Headbutt', 'Electric Terrain'],
       ['Disarming Voice', 'Discharge', 'Gravity'],
+      ['Steel Beam', 'Super Fang', 'Eerie Impulse'],
     ],
   }),
   'potw-778': ensurePkmnBuilder({
@@ -2178,6 +2186,7 @@ export const alolaBuilder = {
       ['Aqua Jet', 'Poison Fang', 'Magic Room'],
       ['Zen Headbutt', 'Signal Beam', 'Pain Split'],
       ['Surf', 'Blizzard', 'Wonder Room'],
+      ['Wave Crash', 'Payback', 'Disable'],
     ],
   }),
   'potw-780': ensurePkmnBuilder({
