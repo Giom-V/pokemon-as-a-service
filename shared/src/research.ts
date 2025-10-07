@@ -671,6 +671,21 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
       return [P.Bisharp].includes(simple)
     }
   },
+  GIMMIGHOUL: {
+    title: 'Catch 1 Ghost-type Treasure Pokémon',
+    steps: 1,
+    icon: Sprite.item('gimmighoulcoin'),
+    prize: ['gimmighoulcoin'],
+    level: LEVEL.L9,
+    active: true,
+    origin: 'gen9',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const db = Pkmn.get(capturedPokemon)!
+      return (db.tiers?.includes('Treasure Cup') || false) &&
+        (db.type1 === 'Ghost' || db.type2 === 'Ghost')
+    }
+  },
   GHOLDENGO: {
     title: 'Catch 30 Ghost-type Treasure Pokémon',
     steps: 30,

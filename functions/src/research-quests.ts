@@ -208,16 +208,25 @@ const getNewResearch = (user: Users.Doc, activeResearch: Record<string, number>)
 
 export const research_get = functions.runWith(researchOptions).https.onCall(async (data: F.ResearchGet.Req, context): Promise<F.ResearchGet.Res> => {
   const userId = context.auth!.uid
-  const {key} = data || {}
+  const key = (() => {
+    if (data === undefined || data.key === undefined) {
+      return []
+    }
+    if (Array.isArray(data.key)) {
+      return data.key
+    } else {
+      return [data.key]
+    }
+  })()
   return await db.runTransaction(async t => {
     const userRef = db.collection('users').doc(userId)
     const userDoc = await t.get<Users.Doc>(userRef)
     const user = userDoc.data()
     let {researchCurrent} = user
     if (researchCurrent) {
-      if (key !== undefined) {
+      for (const k of key) {
         // Delete this entry, then next the function will add a new task.
-        delete researchCurrent[key]
+        delete researchCurrent[k]
       }
       // Keep giving quests to fill out their list right away
       while (Object.keys(researchCurrent).length < maxQuests(user.researchCompleted)) {

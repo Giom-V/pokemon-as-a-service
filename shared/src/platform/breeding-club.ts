@@ -12,19 +12,20 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Stunfisk,
+  P.Growlithe,
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
- * Stunfisk Galarian¹, Stunfisk Galarian², Stunfisk Galarian³, Stunfisk Galarian⁴  (Send: Stunfisk Galarian¹, Stunfisk Galarian³, Stunfisk Galarian⁴, Stunfisk Galarian²) (3)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Stunfisk, {var: 1,form:'galarian'}),
-  Potw(P.Stunfisk, {var: 2,form:'galarian'}),
-  Potw(P.Stunfisk, {var: 3,form:'galarian'}),
-  Potw(P.Stunfisk, {var: 4,form:'galarian'}),
+  Potw(P.Growlithe, {var: 1}),
+  Potw(P.Growlithe, {var: 2}),
+  Potw(P.Growlithe, {var: 3}),
+  Potw(P.Arcanine, {var: 1}),
+  Potw(P.Arcanine, {var: 2}),
+  Potw(P.Arcanine, {var: 3}),
 ]
 
 export const history: BadgeId[] = [
@@ -595,4 +596,8 @@ export const history: BadgeId[] = [
   Potw(P.Sigilyph, {var: 2}),
   Potw(P.Togetic, {var: 1}),
   Potw(P.Togekiss, {var: 1}),
+  Potw(P.Stunfisk, {var: 1,form:'galarian'}),
+  Potw(P.Stunfisk, {var: 2,form:'galarian'}),
+  Potw(P.Stunfisk, {var: 3,form:'galarian'}),
+  Potw(P.Stunfisk, {var: 4,form:'galarian'}),
 ]

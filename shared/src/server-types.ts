@@ -979,7 +979,7 @@ export namespace F {
       /**
        * If true, deletes the research task with the given key, to be replaced.
        */
-      key?: string
+      key?: string | string[]
     }
 
     export interface Res {
