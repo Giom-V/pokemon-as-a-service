@@ -9630,15 +9630,24 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => {
       const {target, move} = inp
+      const log = new Log()
+      log.add(`${target.species} weights about ${target.weight} pounds`)
       if (target.weight > 200) {
         move.failed = true
-        return new Log().add(`${target.species} is just too heavy to pick up!`)
+        log.add(`${target.species} is just too heavy to pick up!`)
+        return log
       }
       if (getCondition(target, 'Dynamax')) {
         move.failed = true
-        return new Log().add(`${target.species} is just too massive to lift!`)
+        log.add(`${target.species} is just too massive to lift!`)
+        return log
       }
-      const log = failsIfGravity(inp)
+      if (target.type1 === 'Flying' || target.type2 === 'Flying') {
+        move.failed = true
+        log.add(`${target.species} is not worried about flying!`)
+        return log
+      }
+      log.push(failsIfGravity(inp))
       log.push(multiTurnOnBeforeMove(inp, 'SkyDropping',
         `took ${target.species} to the sky`, 'dropped the opponent!'))
       return log
