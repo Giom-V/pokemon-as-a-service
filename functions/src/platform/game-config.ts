@@ -13,6 +13,7 @@ export const MAIL_BADGES = {
   'potw-371': 'Bagon',
   'potw-372': 'Shelgon',
   'potw-373': 'Salamence',
+  'potw-374': 'Beldum',
 }
 
 const trkeys = Object.keys(ITEMS_TRS)

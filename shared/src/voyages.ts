@@ -1847,6 +1847,7 @@ export const Voyages = {
       [Leg.PLAZAJAUNE]: [P.Staryu, P.Spinarak, P.Fletchling],
     },
     bosses: [
+      // TODO: Enable these to be mega bosses or Alphas
       [P.Pinsir, P.Heracross],
       [P.Goodra, P.Noivern, P.Florges],
     ],

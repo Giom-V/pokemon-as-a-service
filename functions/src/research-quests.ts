@@ -209,7 +209,7 @@ const getNewResearch = (user: Users.Doc, activeResearch: Record<string, number>)
 export const research_get = functions.runWith(researchOptions).https.onCall(async (data: F.ResearchGet.Req, context): Promise<F.ResearchGet.Res> => {
   const userId = context.auth!.uid
   const key = (() => {
-    if (data === undefined || data.key === undefined) {
+    if (data === undefined || data === null || data.key === undefined) {
       return []
     }
     if (Array.isArray(data.key)) {

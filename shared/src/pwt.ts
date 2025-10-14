@@ -8968,6 +8968,336 @@ export const PwtBattles: TPwtBattle = {
     },]
     / Dragon Pulse
   }
+  Hala: {
+    allPokemon: [{
+      species: Pokemon(P.Primeape, {variant:1}),
+    },{
+      species: Pokemon(P.Crabrawler, {variant:1}),
+      heldItem: 'zfightium',
+    },{
+      species: Pokemon(P.Hariyama, {variant:1}),
+    },{
+      species: Pokemon(P.Poliwrath, {variant:1}),
+    },{
+      species: Pokemon(P.Bewear, {variant:1}),
+    },{
+      species: Pokemon(P.Machamp, {variant:1}),
+    },]
+  }
+  Olivia: {
+    allPokemon: [{
+      species: Pokemon(P.Probopass, {variant:2}),
+    },{
+      species: Pokemon(P.Lycanroc, {variant:2,form:'midnight'}),
+      heldItem: 'zrockium',
+    },{
+      species: Pokemon(P.Gigalith, {variant:2}),
+    },{
+      species: Pokemon(P.Relicanth, {variant:2}),
+    },{
+      species: Pokemon(P.Carbink, {variant:2}),
+    },{
+      species: Pokemon(P.Golem, {variant:2,form:'alolan'}),
+    },{
+      species: Pokemon(P.Armaldo, {variant:2}),
+    },{
+      species: Pokemon(P.Cradily, {variant:2}),
+    },{
+      species: Pokemon(P.Lycanroc, {variant:2,form:'midday'}),
+    },]
+  },
+  Nanu: {
+    allPokemon: [{
+      species: Pokemon(P.Sableye, {variant:3}),
+    },{
+      species: Pokemon(P.Krookodile, {variant:3}),
+    },{
+      species: Pokemon(P.Persian, {variant:3,form:'alolan'}),
+      heldItem: 'zdarkium',
+    },{
+      species: Pokemon(P.Honchkrow, {variant:3}),
+    },{
+      species: Pokemon(P.Absol, {variant:3}),
+    },]
+  },
+  Hapu: {
+    allPokemon: [{
+      species: Pokemon(P.Dugtrio, {variant:4,form:'alolan'}),
+    },{
+      species: Pokemon(P.Mudsdale, {variant:4}),
+      heldItem: 'zgroundium',
+    },{
+      species: Pokemon(P.Gastrodon, {variant:4,form:'east_sea'}),
+    },{
+      species: Pokemon(P.Flygon, {variant:4}),
+    },{
+      species: Pokemon(P.Krookodile, {variant:4}),
+    },{
+      species: Pokemon(P.Golurk, {variant:4}),
+    },]
+  }
+  Molayne: {
+    allPokemon: [{
+      species: Pokemon(P.Skarmory, {variant:1}),
+    },{
+      species: Pokemon(P.Metagross, {variant:1}),
+    },{
+      species: Pokemon(P.Dugtrio, {variant:1,form:'alolan'}),
+      heldItem: 'zsteelium',
+    },{
+      species: Pokemon(P.Magnezone, {variant:1}),
+    },{
+      species: Pokemon(P.Sandslash, {variant:1,form:'alolan'}),
+    },{
+      species: Pokemon(P.Klefki, {variant:1}),
+    },{
+      species: Pokemon(P.Bisharp, {variant:1}),
+    },]
+  }
+  Kahili: {
+    allPokemon: [{
+      species: Pokemon(P.Skarmory, {variant:4}),
+    },{
+      species: Pokemon(P.Crobat, {variant:4}),
+    },{
+      species: Pokemon(P.Oricorio, {variant:4,form:'baile'}),
+    },{
+      species: Pokemon(P.Mandibuzz, {variant:4}),
+    },{
+      species: Pokemon(P.Toucannon, {variant:4}),
+      heldItem: 'zflyium',
+    },{
+      species: Pokemon(P.Braviary, {variant:4}),
+    },{
+      species: Pokemon(P.Hawlucha, {variant:4}),
+    },]
+  },
+  Plumeria: {
+    allPokemon: [{
+      species: Pokemon(P.Crobat, {variant:1}),
+    },{
+      species: Pokemon(P.Salazzle, {variant:1}),
+      heldItem: 'zpoisonium'
+    },{
+      species: Pokemon(P.Muk, {variant:1,form:'alolan'}),
+    },{
+      species: Pokemon(P.Toxapex, {variant:1}),
+    },{
+      species: Pokemon(P.Gengar, {variant:1}),
+    },]
+  }
+  Gladion: {
+    allPokemon: [{
+      species: Pokemon(P.Silvally, {variant:2}),
+      heldItem: 'fairymemory'
+    },{
+      species: Pokemon(P.Crobat, {variant:2}),
+    },{
+      species: Pokemon(P.Weavile, {variant:2}),
+    },{
+      species: Pokemon(P.Lucario, {variant:2}),
+      heldItem: 'zsteelium',
+    },{
+      species: Pokemon(P.Porygon_Z, {variant:2}),
+    },{
+      species: Pokemon(P.Zoroark, {variant:2}),
+    },{
+      species: Pokemon(P.Venusaur, {variant:2}),
+    },{
+      species: Pokemon(P.Charizard, {variant:2}),
+    },{
+      species: Pokemon(P.Blastoise, {variant:2}),
+    },{
+      // Masters EX
+      species: Pokemon(P.Magearna, {variant:2}),
+    },]
+  },
+  Guzma: {
+    allPokemon: [{
+      species: Pokemon(P.Golisopod, {variant:3}),
+    },{
+      species: Pokemon(P.Ariados, {variant:3}),
+    },{
+      species: Pokemon(P.Masquerain, {variant:3}),
+    },{
+      species: Pokemon(P.Pinsir, {variant:3}),
+    },{
+      species: Pokemon(P.Scizor, {variant:3}),
+    },{
+      species: Pokemon(P.Vikavolt, {variant:3}),
+    },{
+      // Masters EX
+      species: Pokemon(P.Buzzwole, {variant:3}),
+    },]
+  }
+  Faba: {
+    allPokemon: [{
+      species: Pokemon(P.Hypno, {variant:4}),
+    },{
+      species: Pokemon(P.Bruxish, {variant:4}),
+    },{
+      species: Pokemon(P.Slowbro, {variant:4}),
+    },{
+      species: Pokemon(P.Raichu, {variant:4,form:'alolan'}),
+    },{
+      species: Pokemon(P.Alakazam, {variant:4}),
+    },{
+      species: Pokemon(P.Claydol, {variant:4}),
+    },]
+  }
+  Lusamine: {
+    allPokemon: [{
+      species: Pokemon(P.Clefable, {variant:5}),
+    },{
+      species: Pokemon(P.Lilligant, {variant:5}),
+    },{
+      species: Pokemon(P.Mismagius, {variant:5}),
+    },{
+      species: Pokemon(P.Milotic, {variant:5}),
+    },{
+      species: Pokemon(P.Bewear, {variant:5}),
+    },{
+      species: Pokemon(P.Lopunny, {variant:5}),
+    },{
+      species: Pokemon(P.Pheromosa, {variant:5}),
+    },{
+      species: Pokemon(P.Necrozma, {variant:5,form:'dusk_mane'}),
+    },]
+  }
+  Hau: {
+    allPokemon: [{
+      species: Pokemon(P.Decidueye, {variant:5}),
+      heldItem: 'zgrassium',
+    },{
+      species: Pokemon(P.Incineroar, {variant:5}),
+      heldItem: 'zfirium',
+    },{
+      species: Pokemon(P.Primarina, {variant:5}),
+      heldItem: 'zwaterium',
+    },{
+      species: Pokemon(P.Raichu, {variant:5,form:'alolan'}),
+    },{
+      species: Pokemon(P.Vaporeon, {variant:5}),
+    },{
+      species: Pokemon(P.Flareon, {variant:5}),
+    },{
+      species: Pokemon(P.Leafeon, {variant:5}),
+    },{
+      species: Pokemon(P.Komala, {variant:5}),
+    },{
+      species: Pokemon(P.Crabominable, {variant:5}),
+    },{
+      species: Pokemon(P.Tauros, {variant:5}),
+    },{
+      species: Pokemon(P.Noivern, {variant:5}),
+    },{
+      // masters ex
+      species: Pokemon(P.Tapu_Koko, {variant:5}),
+    },]
+  }
+  Ryuki: {
+    allPokemon: [{
+      species: Pokemon(P.Garchomp, {variant:5}),
+    },{
+      species: Pokemon(P.Drampa, {variant:5}),
+    },{
+      species: Pokemon(P.Turtonator, {variant:5}),
+    },{
+      species: Pokemon(P.Dragonite, {variant:5}),
+    },{
+      species: Pokemon(P.Kommo_o, {variant:5}),
+    },{
+      // anime
+      species: Pokemon(P.Hydreigon, {variant:5}),
+    },{
+      species: Pokemon(P.Druddigon, {variant:5}),
+    },]
+  },
+  Kukui: {
+    allPokemon: [{
+      species: Pokemon(P.Lycanroc, {variant:1,form:'midday'}),
+    },{
+      species: Pokemon(P.Ninetales, {variant:1,form:'alolan'}),
+    },{
+      species: Pokemon(P.Braviary, {variant:1}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:1}),
+    },{
+      species: Pokemon(P.Snorlax, {variant:1}),
+    },{
+      species: Pokemon(P.Decidueye, {variant:1}),
+      heldItem: 'zgrassium'
+    },{
+      species: Pokemon(P.Incineroar, {variant:1}),
+      heldItem: 'zfirium'
+    },{
+      species: Pokemon(P.Primarina, {variant:1}),
+      heldItem: 'zwaterium',
+    },{
+      // anime
+      species: Pokemon(P.Lucario, {variant:1}),
+    },{
+      species: Pokemon(P.Venusaur, {variant:1}),
+    },{
+      species: Pokemon(P.Empoleon, {variant:1}),
+    },]
+  }
+  Tristan: {
+  // https://www.serebii.net/ultrasunultramoon/elitefour.shtml
+    allPokemon: [{
+      species: Pokemon(P.Emolga, {variant:1}),
+    },{
+      species: Pokemon(P.Exeggutor, {variant:1,form:'alolan'}),
+    },{
+      species: Pokemon(P.Sharpedo, {variant:1}),
+    },{
+      species: Pokemon(P.Magmortar, {variant:1}),
+    },{
+      species: Pokemon(P.Tauros, {variant:1}),
+    },]
+  }
+  Sun: {
+    allPokemon: [{
+      species: Pokemon(P.Persian, {variant:1,form:'alolan'}),
+    },{
+      species: Pokemon(P.Incineroar, {variant:1}),
+    },{
+      species: Pokemon(P.Wishiwashi, {variant:1,form:'school'}),
+    },{
+      species: Pokemon(P.Mimikyu, {variant:1}),
+    },{
+      species: Pokemon(P.Crabominable, {variant:1}),
+    },{
+      species: Pokemon(P.Stakataka, {variant:1}),
+    },{
+      // masters
+      species: Pokemon(P.Primarina, {variant:1}),
+    },{
+      species: Pokemon(P.Espeon, {variant:1}),
+    },{
+      species: Pokemon(P.Necrozma, {variant:1,form:'dusk_mane'}),
+    },]
+  }
+  Moon: {
+    allPokemon: [{
+      species: Pokemon(P.Decidueye, {variant:1}),
+    },{
+      species: Pokemon(P.Umbreon, {variant:1}),
+    },{
+      species: Pokemon(P.Scizor, {variant:1}),
+      heldItem: 'scizorite',
+    },{
+      species: Pokemon(P.Nihilego, {variant:1}),
+    },{
+      species: Pokemon(P.Necrozma, {variant:1,form:'dawn_wings'}),
+    },{
+      species: Pokemon(P.Vikavolt, {variant:1}),
+    },{
+      species: Pokemon(P.Toxapex, {variant:1}),
+    },{
+      species: Pokemon(P.Muk, {variant:1,form:'alolan'}),
+    },]
+  }
   Sina: {
     allPokemon: [{
       species: Pokemon(P.Drampa, {variant:1}),

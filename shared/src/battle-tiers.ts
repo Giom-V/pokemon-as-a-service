@@ -20,8 +20,9 @@ export type Tier =
   'Terastallize Cup' |
   'Treasure Cup' |
   // 'Lumiose Cup' |
-  'Prime Cup' |
+  // 'Lumiose DLC Cup' |
   // 'Illumina Cup' |
+  'Prime Cup' |
   'Beginners Cup' |
   'Pwt'
 
@@ -753,6 +754,42 @@ const TreasureCup: BattleTier = {
   },
   prizes: TeraDlcCupPrizeList,
 }
+
+// const LumioseCup: BattleTier = {
+//   label: 'Treasure Cup',
+//   icon: 'battle-paldeadlc',
+//   rules: {
+//     fieldSize: 1,
+//     partySize: 1,
+//     mega: true, zmoves: false,
+//     maxWins: 0, tera: false,
+//   },
+//   prizes: TeraDlcCupPrizeList,
+// }
+
+// const LumioseDlcCup: BattleTier = {
+//   label: 'Lumiose DLC Cup',
+//   icon: 'battle-paldeadlc',
+//   rules: {
+//     fieldSize: 1,
+//     partySize: 3,
+//     mega: true, zmoves: false,
+//     maxWins: 0, tera: false,
+//   },
+//   prizes: TeraDlcCupPrizeList,
+// }
+
+// const IlluminaCup: BattleTier = {
+//   label: 'Illumina Cup',
+//   icon: 'battle-paldeadlc',
+//   rules: {
+//     fieldSize: 2,
+//     partySize: 2,
+//     mega: false, zmoves: false,
+//     maxWins: 0, tera: false,
+//   },
+//   prizes: TeraDlcCupPrizeList,
+// }
 
 const PrimeCup: BattleTier = {
   label: 'Prime Cup',
