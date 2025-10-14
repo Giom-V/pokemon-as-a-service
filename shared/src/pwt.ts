@@ -2,7 +2,7 @@ import {ItemId} from './items-list'
 import * as P from './gen/type-pokemon-ids'
 import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
-import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY } from './quests'
+import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY, CATCH_CHARM_SM } from './quests'
 import { Pokemon } from './badge3'
 
 export type PwtTrainer =
@@ -66,10 +66,10 @@ export type PwtTrainer =
   'Malva' | 'Wikstrom' | 'Drasna' | 'Siebold' | 'Diantha' |
   'Shauna' | 'Tierno' | 'Trevor' |
   'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic' |
-  'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore'
+  'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore' |
   // Alola
   // 'Sun' | 'Moon' | 'Hau' | 'Kukui' | 'Gladion' |
-  // 'Ilima' | 'Lana' | 'Kiawe' | 'Mallow' |
+  'Ilima' | 'Lana' | 'Kiawe' | 'Mallow'
   // 'Sophocles' | 'Acerola' | 'Mina' |
   // 'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili' |
   // 'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
@@ -984,6 +984,26 @@ export const PwtDialogs: TPwtDialog = {
     victory: 'Floette, you must be proud of me!',
     defeat: "I am sorry, dear Floette.",
   },
+  Ilima: {
+    intro: "I'm going to teach you a lesson!",
+    victory: "I hope you were taking notes.",
+    defeat: "Looks like I got schooled."
+  },
+  Lana: {
+    intro: "Are you fishing for a win?",
+    victory: "I landed a victory.",
+    defeat: "Another victory swam away."
+  },
+  Kiawe: {
+    intro: "Like a volcano I bring the fire.",
+    victory: "Couldn't handle the heat?",
+    defeat: "I am all burned out."
+  },
+  Mallow: {
+    intro: "I'm going to win, I'm cooking right now.",
+    victory: "Victory tastes sweet.",
+    defeat: "This battle left a bitter taste."
+  },
 }
 
 type TPwtSelection = {
@@ -1678,6 +1698,22 @@ export const PwtSelections: TPwtSelection = {
   AZ: {
     trainerClass: ['ACE_TRAINER', 'KALOS'],
     requirement: CATCH_CHARM_XY,
+  },
+  Ilima: {
+    trainerClass: ['GYM_LEADER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Lana: {
+    trainerClass: ['GYM_LEADER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Kiawe: {
+    trainerClass: ['GYM_LEADER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Mallow: {
+    trainerClass: ['GYM_LEADER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
   },
 }
 
@@ -8779,7 +8815,159 @@ export const PwtBattles: TPwtBattle = {
       item: [],
       pokegearId: gold10P('PKGR_AZ', 'PKGR_AZ_GOLD'),
     }
+  },
+  Ilima: {
+    allPokemon: [{
+      species: Pokemon(P.Gumshoos, {form:'totem',variant:1}),
+    },{
+      species: Pokemon(P.Raticate, {form:'totem',variant:1}),
+    },{
+      species: Pokemon(P.Smeargle, {variant:1}),
+    },{
+      species: Pokemon(P.Komala, {variant:1}),
+      heldItem: 'znormalium',
+    },{
+      // Anime
+      species: Pokemon(P.Eevee, {variant:1}),
+    },{
+      species: Pokemon(P.Kangaskhan, {variant:1}),
+    },],
+    prizes: {
+      item: ['tm-Power Trip'],
+      pokegearId: gold10P('PKGR_ILIMA', 'PKGR_ILIMA_GOLD'),
+    }
+  },
+  Lana: {
+    allPokemon: [{
+      species: Pokemon(P.Araquanid, {form:'totem',variant:2}),
+      heldItem: 'zwaterium',
+    },{
+      species: Pokemon(P.Lanturn, {variant:2}),
+    },{
+      species: Pokemon(P.Cloyster, {variant:2}),
+    },{
+      // Masters EX
+      species: Pokemon(P.Tapu_Lele, {variant:2}),
+    },{
+      species: Pokemon(P.Wishiwashi, {variant:2,form:'school'}),
+    },{
+      // Anime
+      species: Pokemon(P.Primarina, {variant:2}),
+    },{
+      species: Pokemon(P.Eevee, {variant:2}),
+      heldItem: 'eviolite'
+    },],
+    prizes: {
+      item: ['tm-Liquidation'],
+      pokegearId: gold10P('PKGR_LANA', 'PKGR_LANA_GOLD'),
+    }
+  },
+  Kiawe: {
+    allPokemon: [{
+      species: Pokemon(P.Marowak, {form:'totem',variant:3}),
+      heldItem: 'zfirium',
+    },{
+      species: Pokemon(P.Arcanine, {variant:3}),
+    },{
+      species: Pokemon(P.Talonflame, {variant:3}),
+    },{
+      // Manga
+      species: Pokemon(P.Charizard, {variant:3}),
+    },{
+      // Anime
+      species: Pokemon(P.Turtonator, {variant:3}),
+    },],
+    prizes: {
+      item: ['tm-Burn Up'],
+      pokegearId: gold10P('PKGR_KIAWE', 'PKGR_KIAWE_GOLD'),
+    }
+  },
+  Mallow: {
+    allPokemon: [{
+      species: Pokemon(P.Lurantis, {form:'totem',variant:4}),
+      heldItem: 'zgrassium',
+    },{
+      species: Pokemon(P.Trevenant, {variant:4}),
+    },{
+      species: Pokemon(P.Shiinotic, {variant:4}),
+    },{
+      species: Pokemon(P.Tsareena, {variant:4}),
+      heldItem: 'zgrassium',
+    },{
+      // Masters EX
+      species: Pokemon(P.Appletun, {variant:4}),
+    }],
+    prizes: {
+      item: ['tm-Solar Blade'],
+      pokegearId: gold10P('PKGR_MALLOW', 'PKGR_MALLOW_GOLD'),
+    }
   },/*
+  Sophocles: {
+    allPokemon: [{
+      species: Pokemon(P.Togedemaru, {variant:1,form:'totem'}),
+    },{
+      species: Pokemon(P.Vikavolt, {variant:1,form:'totem'}),
+    },{
+      species: Pokemon(P.Electivire, {variant:1}),
+    },{
+      species: Pokemon(P.Magnezone, {variant:1}),
+    },{
+      species: Pokemon(P.Golem, {variant:1,form:'alolan'}),
+      heldItem: 'zelectrium',
+    },],
+    / Zing Zap
+  },
+  Acerola: {
+    allPokemon: [{
+      species: Pokemon(P.Mimikyu, {variant:2,form:'totem'}),
+    },{
+      species: Pokemon(P.Sableye, {variant:2}),
+    },{
+      species: Pokemon(P.Drifblim, {variant:2}),
+    },{
+      species: Pokemon(P.Froslass, {variant:2}),
+    },{
+      species: Pokemon(P.Dhelmise, {variant:2}),
+    },{
+      species: Pokemon(P.Banette, {variant:2}),
+    },{
+    // Masters EX
+      species: Pokemon(P.Tapu_Bulu, {variant:2}),
+    },{
+      species: Pokemon(P.Jellicent, {variant:2,form:'male'}),
+    },{
+      // in anime
+      species: Pokemon(P.Mimikyu, {variant:2,shiny:true}),
+    },{
+      species: Pokemon(P.Palossand, {variant:2}),
+      heldItem: 'zghostium',
+    },],
+    /  Phantom Force
+  },
+  Mina: {
+    allPokemon: [{
+      species: Pokemon(P.Klefki, {variant:3}),
+    },{
+      species: Pokemon(P.Shiinotic, {variant:3}),
+    },{
+      species: Pokemon(P.Granbull, {variant:3}),
+    },{
+      species: Pokemon(P.Ribombee, {variant:3}),
+      heldItem: 'zfarium',
+    },{
+      species: Pokemon(P.Wigglytuff, {variant:3}),
+    },{
+      species: Pokemon(P.Mawile, {variant:3}),
+    },{
+      species: Pokemon(P.Mr_Mime, {variant:3}),
+    },{
+      species: Pokemon(P.Ninetales, {variant:3,form:'alolan'}),
+    },{
+      // masters ex
+      species: Pokemon(P.Tapu_Fini, {variant:3}),
+    },]
+    / Dragon Pulse
+  }
   Sina: {
     allPokemon: [{
       species: Pokemon(P.Drampa, {variant:1}),
@@ -8850,7 +9038,7 @@ export const PwtBattles: TPwtBattle = {
     },]
   }
   */
-  //#region End of PWT Battles
+  //#region End Trainer
 }
 
 /** A fusion of TradingCard specs, PokeGear specs, and Chatbot prompt. */
@@ -10353,6 +10541,46 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Sycamore',
         `A french professor from Kalos.`)
   },
+  PKGR_ILIMA: {
+    key: 'ilima', name: 'Ilima', subtitle: 'Captain',
+    body: 'He is a Trial Captain.',
+    color: 'silver', image: '/images/sprites/trading/ilima-silver.png',
+    pic: '/images/sprites/quests/face-ilima.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Ilima',
+        `A Normal-type trial captain from Alola.`)
+  },
+  PKGR_LANA: {
+    key: 'lana', name: 'Lana', subtitle: 'Captain',
+    body: 'She is a Trial Captain.',
+    color: 'silver', image: '/images/sprites/trading/lana-silver.png',
+    pic: '/images/sprites/quests/face-lana.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Lana',
+        `A Water-type trial captain from Alola.`)
+  },
+  PKGR_KIAWE: {
+    key: 'kiawe', name: 'Kiawe', subtitle: 'Captain',
+    body: 'He is a Trial Captain.',
+    color: 'silver', image: '/images/sprites/trading/kiawe-silver.png',
+    pic: '/images/sprites/quests/face-kiawe.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Kiawe',
+        `A Fire-type trial captain from Alola.`)
+  },
+  PKGR_MALLOW: {
+    key: 'mallow', name: 'Mallow', subtitle: 'Captain',
+    body: 'She is a Trial Captain.',
+    color: 'silver', image: '/images/sprites/trading/mallow-silver.png',
+    pic: '/images/sprites/quests/face-mallow.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mallow',
+        `A Grass-type trial captain from Alola.`)
+  },
   /*
   */
 }
@@ -10678,6 +10906,22 @@ TradingCardRegistry['PKGR_SYCAMORE_GOLD'] = buildGoldCard('PKGR_SYCAMORE',
   undefined,
   '/images/sprites/trading/sycamore-gold.png'
 )
+TradingCardRegistry['PKGR_ILIMA_GOLD'] = buildGoldCard('PKGR_ILIMA',
+  undefined,
+  '/images/sprites/trading/ilima-gold.png'
+)
+TradingCardRegistry['PKGR_LANA_GOLD'] = buildGoldCard('PKGR_LANA',
+  undefined,
+  '/images/sprites/trading/lana-gold.png'
+)
+TradingCardRegistry['PKGR_KIAWE_GOLD'] = buildGoldCard('PKGR_KIAWE',
+  undefined,
+  '/images/sprites/trading/kiawe-gold.png'
+)
+TradingCardRegistry['PKGR_MALLOW_GOLD'] = buildGoldCard('PKGR_MALLOW',
+  undefined,
+  '/images/sprites/trading/mallow-gold.png'
+)
 
 
 
@@ -10698,4 +10942,12 @@ export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   jasmine: Pokemon(P.Onix, {variant: 1}, [], [], ['N']),
   pryce: Pokemon(P.Swinub, {variant: 1}, [], [], ['O']),
   clair: Pokemon(P.Dratini, {variant: 1}, [], [], ['P']),
+  roxanne: Pokemon(P.Nosepass, {variant: 1}, [], [], ['Q']),
+  brawly: Pokemon(P.Makuhita, {variant: 1}, [], [], ['R']),
+  wattson: Pokemon(P.Electrike, {variant: 1}, [], [], ['S']),
+  flannery: Pokemon(P.Numel, {variant: 1}, [], [], ['T']),
+  norman: Pokemon(P.Slakoth, {variant: 1}, [], [], ['U']),
+  winona: Pokemon(P.Taillow, {variant: 1}, [], [], ['V']),
+  tate: Pokemon(P.Ralts, {variant: 1}, [], [], ['W']),
+  juan: Pokemon(P.Feebas, {variant: 1}, [], [], ['X']),
 }
