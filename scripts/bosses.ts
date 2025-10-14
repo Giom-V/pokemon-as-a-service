@@ -6870,6 +6870,22 @@ export const bosses = [
     Potw(P.Skarmory, {var:4}),
     Potw(P.Bruxish, {var:5}),
     Potw(P.Lapras, {var:4}),
+    Potw(P.Tauros, {var:2}),
+    Potw(P.Tyranitar, {var:3}),
+    Potw(P.Kingdra, {var:2}),
+    Potw(P.Abomasnow, {var:3}),
+    Potw(P.Magcargo, {var:3}),
+    Potw(P.Weavile, {var:4}),
+    Potw(P.Lanturn, {var:2}),
+    Potw(P.Gallade, {var:2}),
+    Potw(P.Ampharos, {var:2}),
+    Potw(P.Probopass, {var:1}),
+    Potw(P.Sunflora, {var:2}),
+    Potw(P.Audino, {var:1}),
+    Potw(P.Quagsire, {var:1}),
+    Potw(P.Crustle, {var:3}),
+    Potw(P.Espathra, {var:2}),
+    Potw(P.Kangaskhan, {var:4}),
   ]
 ]
 
