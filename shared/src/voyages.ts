@@ -35,6 +35,7 @@ export enum Leg {
   SNOWDROP = 25,
   LAPIS = 26,
   GOLDPOWER = 27,
+  AMBERCANYON = 28,
   /** For Area Zero */
   CAVERN = 31,
   CLIFFS = 32,
@@ -77,6 +78,7 @@ export const LegLabels: Record<Leg, string> = {
   [Leg.SNOWDROP]: 'Visit Snowdrop Tundra',
   [Leg.LAPIS]: 'Visit Lapis Lakeside',
   [Leg.GOLDPOWER]: 'Visit Old Gold Power Plant',
+  [Leg.AMBERCANYON]: 'Visit Amber Canyon',
   [Leg.CAVERN]: 'Check Deep Cavern',
   [Leg.CLIFFS]: 'Check Tall Cliffs',
   [Leg.FIELDS]: 'Check Grassy Fields',
@@ -316,6 +318,7 @@ const sleepCruiseMap: Map = {
       new MapPoint(Leg.GREENGRASSBERRY, []),
       new MapPoint(Leg.CYANBEACH, []),
       new MapPoint(Leg.TAUPEHOLLOW, []),
+      new MapPoint(Leg.SNOWDROP, []),
     ]),
     new MapPoint(Leg.CYANBEACH, [
       new MapPoint(Leg.GREENGRASSBERRY, []),
@@ -347,6 +350,18 @@ const sleepCruiseMap: Map = {
       new MapPoint(Leg.GOLDPOWER, []),
     ]),
   ],
+  [Leg.SNOWDROP]: [
+    new MapPoint(Leg.GREENGRASSBERRY, [
+      new MapPoint(Leg.LAPIS, []),
+      new MapPoint(Leg.GOLDPOWER, []),
+      new MapPoint(Leg.AMBERCANYON, []),
+    ]),
+    new MapPoint(Leg.LAPIS, [
+      new MapPoint(Leg.GREENGRASSBERRY, []),
+      new MapPoint(Leg.GOLDPOWER, []),
+      new MapPoint(Leg.AMBERCANYON, []),
+    ]),
+  ]
 }
 
 const coralBeachMap: Map = {
@@ -1716,7 +1731,7 @@ export const Voyages = {
       [Leg.GREENGRASS]: [
         P.Bulbasaur, P.Slakoth, P.Pikachu, P.Meowth, P.Slowpoke,
         P.Kangaskhan, P.Ditto, P.Eevee, P.Cyndaquil, P.Togepi, P.Mareep,
-        P.Magnemite, P.Doduo, P.Swablu, P.Vulpix,
+        P.Magnemite, P.Doduo, P.Swablu, P.Vulpix, Potw(P.Pumpkaboo,{form:'small'}),
       ],
       [Leg.CYANBEACH]: [
         P.Caterpie, P.Ekans, P.Psyduck, P.Mankey, P.Pinsir,
@@ -1742,6 +1757,11 @@ export const Voyages = {
       [Leg.GOLDPOWER]: [
         P.Grubbin, P.Sprigatito, P.Fuecoco, P.Quaxly, P.Drifloon,
         P.Shinx, P.Aron, P.Pawmi, P.Mimikyu, P.Munna, P.Toxel,
+      ],
+      // Pokémon Sleep has revealed the next island in the game: Amber Canyon. This island needs you to have unlocked 450 Sleep Styles and has Snorlax's Favourite Berries being Chesto Berry, Lum Berry and Yache Berry
+      // With this island, Trapinch, Vibrava, Flygon, Bagon, Shelgon, Salamence, Dwebble and Crustle will be added
+      [Leg.AMBERCANYON]: [
+        P.Trapinch, P.Bagon, P.Dwebble,
       ]
     },
     bosses: [
