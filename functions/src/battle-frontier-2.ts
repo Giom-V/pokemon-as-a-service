@@ -141,7 +141,7 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
   }
 
   const userRef = db.collection('users').doc(userId)
-  const user = await db.runTransaction(async transaction => {
+  return await db.runTransaction(async transaction => {
     // const userDoc = await transaction.get<Users.Doc>(userRef._raw)
     // const userData = userDoc.data()
 
@@ -214,160 +214,155 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       // Update transaction
       // await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
     }
-    return userData
-  })
-  const {location} = user
-  let {battleStadiumRecord} = user
+    const {location} = userData
+    let {battleStadiumRecord} = userData
 
-  // Grab the last player's Pokémon to use as your opponent
-  const {opponent, oppoHeldItems} = await (async () => {
+    // Grab the last player's Pokémon to use as your opponent
+    const {opponent, oppoHeldItems} = await (async () => {
+      if (practice) {
+        // FIXME at some point improve the slicing
+        if (species.length < SLICE * 2) {
+          throw new functions.https.HttpsError('not-found',
+            'Practice battles now require you to select both your Pokémon and ' +
+            'your opponent from your collection.')
+        }
+        const opponent = [...species.slice(SLICE).map(x => x.toLegacyString())]
+        // const opponent = [...species.slice(SLICE).map(x => x.toString())]
+        const oppoHeldItems = [...heldItems.slice(SLICE)]
+        return {opponent, oppoHeldItems}
+      } else {
+          const querySnapshot = await db.collection('battleStadium')
+          .where('tier', '==', tier)
+          .orderBy('timestamp', 'desc')
+          .limit(1)
+          // .get<BattleStadiumDoc>()
+          .get()
+        const lastMatch = (() => {
+          if (!querySnapshot.empty && querySnapshot.docs[0]) {
+            return querySnapshot.docs[0].data()
+          }
+          // Bootstrap new tier
+          return {
+            species: ['potw-003'],
+            // species: ['3#Yf_4'],
+            opponent: ['potw-006'],
+            // opponent: ['6#Yf_4'],
+            result: 1,
+            timestamp: 0,
+            userId: 'npc-joey',
+            heldItems: [],
+            tier
+          }
+        })()
+        const opponent = lastMatch.species as BadgeId[]
+        const oppoHeldItems = lastMatch.heldItems as ItemId[]
+        return {opponent, oppoHeldItems}
+      }
+    })()
+
+    console.log('Matchup', species, 'v', opponent)
+    const locationDoc = await (async () => {
+      if (!location) {
+        return await getLocation('US-MTV')
+      }
+      const forecast = await getLocation(location)
+      return forecast
+    })()
+
+    // Slice species
+    const inBattleSpecies: Badge[] = species.slice(0, SLICE)
+    const opponentSpecies: Badge[] = opponent.slice(0, SLICE).map(x => x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x))
+    console.info(`await matchup(`, inBattleSpecies, species, opponentSpecies)
+    const match = await matchup(
+      inBattleSpecies, heldItems,
+      opponentSpecies, oppoHeldItems,
+      locationDoc, BATTLE_TIERS[tier].rules,
+    )
+    console.warn('Match result', match.msg)
+    console.warn('+ match msg')
+    console.warn('- practice')
     if (practice) {
-      // FIXME at some point improve the slicing
-      if (species.length < SLICE * 2) {
-        throw new functions.https.HttpsError('not-found',
-          'Practice battles now require you to select both your Pokémon and ' +
-          'your opponent from your collection.')
+      console.log('- practice')
+      return {
+        match,
+        species: inBattleSpecies.map(x => x.toLegacyString()),
+        heldItems,
+        opponent,
+        opponentHeldItems: oppoHeldItems,
+        location: {
+          forecast: locationDoc.forecast,
+          terrain: locationDoc.terrain,
+        },
+        // No prize, no record
       }
-      const opponent = [...species.slice(SLICE).map(x => x.toLegacyString())]
-      // const opponent = [...species.slice(SLICE).map(x => x.toString())]
-      const oppoHeldItems = [...heldItems.slice(SLICE)]
-      return {opponent, oppoHeldItems}
-    } else {
-        const querySnapshot = await db.collection('battleStadium')
-        .where('tier', '==', tier)
-        .orderBy('timestamp', 'desc')
-        .limit(1)
-        // .get<BattleStadiumDoc>()
+    }
+
+    console.warn('- bsr check')
+    if (!battleStadiumRecord) {
+      console.warn('- not bsr')
+      // Need to generate this value first
+      battleStadiumRecord = [0, 0, 0, 0]
+      const userBattleBoxRecord = await db.collection('battleStadium')
+        .where('userId', '==', userId)
+        // .get<BattleStadium.Doc>()
         .get()
-      const lastMatch = (() => {
-        if (!querySnapshot.empty && querySnapshot.docs[0]) {
-          return querySnapshot.docs[0].data()
-        }
-        // Bootstrap new tier
-        return {
-          species: ['potw-003'],
-          // species: ['3#Yf_4'],
-          opponent: ['potw-006'],
-          // opponent: ['6#Yf_4'],
-          result: 1,
-          timestamp: 0,
-          userId: 'npc-joey',
-          heldItems: [],
-          tier
-        }
-      })()
-      const opponent = lastMatch.species as BadgeId[]
-      const oppoHeldItems = lastMatch.heldItems as ItemId[]
-      return {opponent, oppoHeldItems}
+      for (const battle of userBattleBoxRecord.docs) {
+        const data = battle.data()
+        battleStadiumRecord[data.result]++
+      }
+      console.warn('+ not bsr')
     }
-  })()
-
-  console.log('Matchup', species, 'v', opponent)
-  const locationDoc = await (async () => {
-    if (!location) {
-      return await getLocation('US-MTV')
-    }
-    const forecast = await getLocation(location)
-    return forecast
-  })()
-
-  // Slice species
-  const inBattleSpecies: Badge[] = species.slice(0, SLICE)
-  const opponentSpecies: Badge[] = opponent.slice(0, SLICE).map(x => x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x))
-  console.info(`await matchup(`, inBattleSpecies, species, opponentSpecies)
-  const match = await matchup(
-    inBattleSpecies, heldItems,
-    opponentSpecies, oppoHeldItems,
-    locationDoc, BATTLE_TIERS[tier].rules,
-  )
-  console.warn('Match result', match.msg)
-  console.warn('+ match msg')
-  console.warn('- practice')
-  if (practice) {
-    console.log('- practice')
-    return {
-      match,
+    console.warn('- update bsr')
+    battleStadiumRecord[match.result]++
+    console.warn('+ update bsr')
+    // Create a new match DB entry
+    const battleEntry: BattleStadiumDoc = {
+      userId,
+      timestamp: FieldValue.serverTimestamp(),
       species: inBattleSpecies.map(x => x.toLegacyString()),
-      heldItems,
+      // species: inBattleSpecies.map(x => x.toString()),
       opponent,
-      opponentHeldItems: oppoHeldItems,
-      location: {
-        forecast: locationDoc.forecast,
-        terrain: locationDoc.terrain,
-      },
-      // No prize, no record
+      tier,
+      heldItems,
+      result: match.result
     }
-  }
 
-  console.warn('- bsr check')
-  if (!battleStadiumRecord) {
-    console.warn('- not bsr')
-    // Need to generate this value first
-    battleStadiumRecord = [0, 0, 0, 0]
-    const userBattleBoxRecord = await db.collection('battleStadium')
-      .where('userId', '==', userId)
-      // .get<BattleStadium.Doc>()
-      .get()
-    for (const battle of userBattleBoxRecord.docs) {
-      const data = battle.data()
-      battleStadiumRecord[data.result]++
-    }
-    console.warn('+ not bsr')
-  }
-  console.warn('- update bsr')
-  battleStadiumRecord[match.result]++
-  console.warn('+ update bsr')
-  // Create a new match DB entry
-  const battleEntry: BattleStadiumDoc = {
-    userId,
-    timestamp: FieldValue.serverTimestamp(),
-    species: inBattleSpecies.map(x => x.toLegacyString()),
-    // species: inBattleSpecies.map(x => x.toString()),
-    opponent,
-    tier,
-    heldItems,
-    result: match.result
-  }
-
-  const prize: ItemId | undefined = (() => {
-    if (match.result === RESULT_PLAYER_VICTORY) {
-      if (BATTLE_TIERS[tier].keyItemPrizes) {
-        const filteredGifts = BATTLE_TIERS[tier].keyItemPrizes!.filter(gift =>
-          !hasItem(user, gift))
-        if (filteredGifts.length > 0) {
-          return filteredGifts[0]
+    const prize: ItemId | undefined = (() => {
+      if (match.result === RESULT_PLAYER_VICTORY) {
+        if (BATTLE_TIERS[tier].keyItemPrizes) {
+          const filteredGifts = BATTLE_TIERS[tier].keyItemPrizes!.filter(gift =>
+            !hasItem(user, gift))
+          if (filteredGifts.length > 0) {
+            return filteredGifts[0]
+          }
         }
-      }
-      // Award a prize to the user based on their total win count
-      // Check if prize count should double.
-      let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
-      if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
-        userWins *= 2
-      }
-  
-      let awardedPrize: ItemId = 'pokeball'
-      const prizeTierList = BATTLE_TIERS[tier].prizes
-      for (const prizeTier of prizeTierList) {
-        if (userWins >= prizeTier.wins) {
-          const userPrize = randomItem(prizeTier.items)
-          console.warn(`${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
-          awardedPrize = userPrize
+        // Award a prize to the user based on their total win count
+        // Check if prize count should double.
+        let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
+        if (match.field.sides.Your.goldCoins || heldItems.includes('amuletcoin')) {
+          userWins *= 2
         }
+    
+        let awardedPrize: ItemId = 'pokeball'
+        const prizeTierList = BATTLE_TIERS[tier].prizes
+        for (const prizeTier of prizeTierList) {
+          if (userWins >= prizeTier.wins) {
+            const userPrize = randomItem(prizeTier.items)
+            console.warn(`${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
+            awardedPrize = userPrize
+          }
+        }
+        return awardedPrize
       }
-      return awardedPrize
-    }
 
-    return undefined
-  })()
-  console.warn('+ finish prize calc')
+      return undefined
+    })()
+    console.warn('+ finish prize calc')
 
-  await db.runTransaction(async (transaction) => {
     const userTransRef = await transaction.get(userRef)
     const user = userTransRef.data() as Users.Doc
 
     // Check the last time for the player
-    const {lastBattleStadiumDate} = user
-    const cooldown = 60 * 60 * 1000 // 1 Hour
     if (!practice) {
       if (lastBattleStadiumDate) {
         const timeDiff = Date.now() - lastBattleStadiumDate
@@ -416,45 +411,32 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
     }
     await transaction.update(userTransRef.ref, { battleStadiumRecord })
     console.warn('+ add prize')
-  })
-  /*
-  try {
-    battleEntry['docId'] = battleRef.id
-    // FieldValue.serverTimestamp() cannot be used inside of an array.
-    battleEntry['timestamp'] = new Date().getTime()
-    console.log('Add to adventure log for', userId, battleEntry)
-    await db.collection('users').doc(userId).collection('adventureLog').doc('battleStadium').update({
-      upToDate: true,
-      docs: FieldValue.arrayUnion(battleEntry)
-    })
-  } catch (e) {
-    console.warn('Battle Stadium - User does not have an adventure log', e)
-  }
-  */
-  // Present value & log to user
-  console.warn('- gen res')
-  const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
-  const returnedPrize: ItemId | undefined = (() => {
-    if (typeof prize === 'string') {
-      return prize
+
+    // Present value & log to user
+    console.warn('- gen res')
+    const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
+    const returnedPrize: ItemId | undefined = (() => {
+      if (typeof prize === 'string') {
+        return prize
+      }
+      return undefined
+    })()
+    console.warn('+ gen res')
+    return {
+      match,
+      species: species.map(x => x.toLegacyString()),
+      heldItems,
+      opponent,
+      opponentHeldItems: oppoHeldItems,
+      // {label: 'redorb'} => 'redorb' OR 'pokeball'
+      prize: returnedPrize,
+      record,
+      location: {
+        forecast: locationDoc.forecast,
+        terrain: locationDoc.terrain,
+      },
     }
-    return undefined
-  })()
-  console.warn('+ gen res')
-  return {
-    match,
-    species: species.map(x => x.toLegacyString()),
-    heldItems,
-    opponent,
-    opponentHeldItems: oppoHeldItems,
-    // {label: 'redorb'} => 'redorb' OR 'pokeball'
-    prize: returnedPrize,
-    record,
-    location: {
-      forecast: locationDoc.forecast,
-      terrain: locationDoc.terrain,
-    },
-  }
+  })
 })
 
 export const battle_pwt = functions.runWith(battleStadiumOptions)

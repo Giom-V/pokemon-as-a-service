@@ -731,7 +731,7 @@ export function attack(params: AttackParams): Log {
         log.add(`${target.title} fainted!`)
       }
       log.debug('target.species '+ target.species)
-      log.debug(JSON.stringify(target.conditions))
+      // log.debug(JSON.stringify(target.conditions))
       if (getCondition(caster, 'SwitchOut')) {
         // If 'SwitchOut' condition then replace player
         log.debug(`To switch out caster ${caster.species}`)
