@@ -69,11 +69,20 @@ export type PwtTrainer =
   'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore' |
   // Alola
   // 'Sun' | 'Moon' | 'Hau' | 'Kukui' | 'Gladion' |
-  'Ilima' | 'Lana' | 'Kiawe' | 'Mallow'
-  // 'Sophocles' | 'Acerola' | 'Mina' |
-  // 'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili' |
+  'Ilima' | 'Lana' | 'Kiawe' | 'Mallow' |
+  'Sophocles' | 'Acerola' | 'Mina' |
+  'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili'
   // 'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
   // 'Sina' | 'Dexio' | 'Ryuki' | 'Moylene' | 'Tristan'
+  // Galar
+  // 'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
+  // 'Milo' | 'Nessa' | 'Kabu' | 'Bea' | 'Allister' |
+  // 'Opal' | 'Gordie' | 'Melony' | 'Piers' | 'Raihan' |
+  // 'Hop' | 'Leon' | 'Chairman Rose' | 'Oleana' | 'Marnie' |
+  // 'Klara' | 'Avery' | 'Mustard' | 'Peony' |
+  // Hisui
+  // Paldea
+  // Lumiose
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
@@ -1004,6 +1013,46 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Victory tastes sweet.",
     defeat: "This battle left a bitter taste."
   },
+  Sophocles: {
+    intro: "It's time for a shocking battle!",
+    victory: "Ha, wasn't tough at all.",
+    defeat: "I got zapped too hard."
+  },
+  Acerola: {
+    intro: "I'm going to have fun.",
+    victory: "Don't feel too bad.",
+    defeat: "I feel pretty bad."
+  },
+  Mina: {
+    intro: "Let's do a beautiful battle",
+    victory: "This was a colorful match.",
+    defeat: "I feel inspired to return to my art."
+  },
+  Hala: {
+    intro: "I'm going all out.",
+    victory: "Discipline and strength win.",
+    defeat: "I need more discipline."
+  },
+  Olivia: {
+    intro: "Gems are exquisite, aren't they?",
+    victory: "Diamonds are beautiful but also strong.",
+    defeat: "You're a diamond in the rough."
+  },
+  Nanu: {
+    intro: "Let's get this over with.",
+    victory: "Wow, it's been a while since I've won.",
+    defeat: "Don't let this victory go to your head."
+  },
+  Hapu: {
+    intro: "I will make the island guardians proud.",
+    victory: "I dedicate this victory to the island guardians.",
+    defeat: "I apologize for losing."
+  },
+  Kahili: {
+    intro: "Can you swing this victory with the pros?",
+    victory: "Maybe you should work on your short game.",
+    defeat: "I need to relax and hit the green."
+  },
 }
 
 type TPwtSelection = {
@@ -1713,6 +1762,38 @@ export const PwtSelections: TPwtSelection = {
   },
   Mallow: {
     trainerClass: ['GYM_LEADER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Sophocles: {
+    trainerClass: ['GYM_LEADER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Acerola: {
+    trainerClass: ['GYM_LEADER', 'ELITE_FOUR', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Mina: {
+    trainerClass: ['GYM_LEADER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Hala: {
+    trainerClass: ['ELITE_FOUR', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Olivia: {
+    trainerClass: ['ELITE_FOUR', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Nanu: {
+    trainerClass: ['ACE_TRAINER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Hapu: {
+    trainerClass: ['ACE_TRAINER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Kahili: {
+    trainerClass: ['ELITE_FOUR', 'ALOLA'],
     requirement: CATCH_CHARM_SM,
   },
 }
@@ -8901,7 +8982,7 @@ export const PwtBattles: TPwtBattle = {
       item: ['tm-Solar Blade'],
       pokegearId: gold10P('PKGR_MALLOW', 'PKGR_MALLOW_GOLD'),
     }
-  },/*
+  },
   Sophocles: {
     allPokemon: [{
       species: Pokemon(P.Togedemaru, {variant:1,form:'totem'}),
@@ -8915,7 +8996,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Golem, {variant:1,form:'alolan'}),
       heldItem: 'zelectrium',
     },],
-    / Zing Zap
+    prizes: {
+      item: ['tm-Zing Zap'],
+      pokegearId: gold10P('PKGR_SOPHOCLES', 'PKGR_SOPHOCLES_GOLD'),
+    }
   },
   Acerola: {
     allPokemon: [{
@@ -8934,7 +9018,7 @@ export const PwtBattles: TPwtBattle = {
     // Masters EX
       species: Pokemon(P.Tapu_Bulu, {variant:2}),
     },{
-      species: Pokemon(P.Jellicent, {variant:2,form:'male'}),
+      species: Pokemon(P.Jellicent, {variant:2,gender:'male'}),
     },{
       // in anime
       species: Pokemon(P.Mimikyu, {variant:2,shiny:true}),
@@ -8942,7 +9026,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Palossand, {variant:2}),
       heldItem: 'zghostium',
     },],
-    /  Phantom Force
+    prizes: {
+      item: ['tm-Phantom Force'],
+      pokegearId: gold10P('PKGR_ACEROLA', 'PKGR_ACEROLA_GOLD'),
+    }
   },
   Mina: {
     allPokemon: [{
@@ -8953,7 +9040,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Granbull, {variant:3}),
     },{
       species: Pokemon(P.Ribombee, {variant:3}),
-      heldItem: 'zfarium',
+      heldItem: 'zfairium',
     },{
       species: Pokemon(P.Wigglytuff, {variant:3}),
     },{
@@ -8965,15 +9052,18 @@ export const PwtBattles: TPwtBattle = {
     },{
       // masters ex
       species: Pokemon(P.Tapu_Fini, {variant:3}),
-    },]
-    / Dragon Pulse
-  }
+    },],
+    prizes: {
+      item: ['tm-Dragon Pulse'],
+      pokegearId: gold10P('PKGR_MINA', 'PKGR_MINA_GOLD'),
+    }
+  },
   Hala: {
     allPokemon: [{
       species: Pokemon(P.Primeape, {variant:1}),
     },{
       species: Pokemon(P.Crabrawler, {variant:1}),
-      heldItem: 'zfightium',
+      heldItem: 'zfightinium',
     },{
       species: Pokemon(P.Hariyama, {variant:1}),
     },{
@@ -8982,8 +9072,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Bewear, {variant:1}),
     },{
       species: Pokemon(P.Machamp, {variant:1}),
-    },]
-  }
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_HALA', 'PKGR_HALA_GOLD'),
+    }
+  },
   Olivia: {
     allPokemon: [{
       species: Pokemon(P.Probopass, {variant:2}),
@@ -9004,7 +9098,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Cradily, {variant:2}),
     },{
       species: Pokemon(P.Lycanroc, {variant:2,form:'midday'}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_OLIVIA', 'PKGR_OLIVIA_GOLD'),
+    }
   },
   Nanu: {
     allPokemon: [{
@@ -9013,12 +9111,16 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Krookodile, {variant:3}),
     },{
       species: Pokemon(P.Persian, {variant:3,form:'alolan'}),
-      heldItem: 'zdarkium',
+      heldItem: 'zdarkinium',
     },{
       species: Pokemon(P.Honchkrow, {variant:3}),
     },{
       species: Pokemon(P.Absol, {variant:3}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_NANU', 'PKGR_NANU_GOLD'),
+    }
   },
   Hapu: {
     allPokemon: [{
@@ -9034,8 +9136,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Krookodile, {variant:4}),
     },{
       species: Pokemon(P.Golurk, {variant:4}),
-    },]
-  }
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_HAPU', 'PKGR_HAPU_GOLD'),
+    }
+  },/*
   Molayne: {
     allPokemon: [{
       species: Pokemon(P.Skarmory, {variant:1}),
@@ -9053,7 +9159,7 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Bisharp, {variant:1}),
     },]
-  }
+  }*/
   Kahili: {
     allPokemon: [{
       species: Pokemon(P.Skarmory, {variant:4}),
@@ -9065,13 +9171,17 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Mandibuzz, {variant:4}),
     },{
       species: Pokemon(P.Toucannon, {variant:4}),
-      heldItem: 'zflyium',
+      heldItem: 'zflyinium',
     },{
       species: Pokemon(P.Braviary, {variant:4}),
     },{
       species: Pokemon(P.Hawlucha, {variant:4}),
-    },]
-  },
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_KAHILI', 'PKGR_KAHILI_GOLD'),
+    }
+  },/*
   Plumeria: {
     allPokemon: [{
       species: Pokemon(P.Crobat, {variant:1}),
@@ -10911,6 +11021,86 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Mallow',
         `A Grass-type trial captain from Alola.`)
   },
+  PKGR_SOPHOCLES: {
+    key: 'sophocles', name: 'Sophocles', subtitle: 'Captain',
+    body: 'He is a Trial Captain.',
+    color: 'silver', image: '/images/sprites/trading/sophocles-silver.png',
+    pic: '/images/sprites/quests/face-sophocles.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Sophocles',
+        `An Electric-type trial captain from Alola.`)
+  },
+  PKGR_ACEROLA: {
+    key: 'acerola', name: 'Acerola', subtitle: 'Captain',
+    body: 'She is a Trial Captain.',
+    color: 'silver', image: '/images/sprites/trading/acerola-silver.png',
+    pic: '/images/sprites/quests/face-acerola.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Acerola',
+        `A Ghost-type trial captain from Alola.`)
+  },
+  PKGR_MINA: {
+    key: 'mina', name: 'Mina', subtitle: 'Captain',
+    body: 'She is a Trial Captain.',
+    color: 'silver', image: '/images/sprites/trading/mina-silver.png',
+    pic: '/images/sprites/quests/face-mina.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mina',
+        `A Fairy-type trial captain from Alola.`)
+  },
+  PKGR_HALA: {
+    key: 'hala', name: 'Hala', subtitle: 'Kahuna',
+    body: 'He is a kahuna.',
+    color: 'silver', image: '/images/sprites/trading/hala-silver.png',
+    pic: '/images/sprites/quests/face-hala.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Hala',
+        `An Alolan Kahuna.`)
+  },
+  PKGR_OLIVIA: {
+    key: 'olivia', name: 'Olivia', subtitle: 'Kahuna',
+    body: 'She is a kahuna.',
+    color: 'silver', image: '/images/sprites/trading/olivia-silver.png',
+    pic: '/images/sprites/quests/face-olivia.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Olivia',
+        `An Alolan Kahuna.`)
+  },
+  PKGR_NANU: {
+    key: 'nanu', name: 'Nanu', subtitle: 'Kahuna',
+    body: 'He is a kahuna.',
+    color: 'silver', image: '/images/sprites/trading/nanu-silver.png',
+    pic: '/images/sprites/quests/face-nanu.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Nanu',
+        `An Alolan kahuna and a reformed police officer with a dark past.`)
+  },
+  PKGR_HAPU: {
+    key: 'hapu', name: 'Hapu', subtitle: 'Kahuna',
+    body: 'She is a kahuna.',
+    color: 'silver', image: '/images/sprites/trading/hapu-silver.png',
+    pic: '/images/sprites/quests/face-hapu.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Hapu',
+        `An Alolan Kahuna.`)
+  },
+  PKGR_KAHILI: {
+    key: 'kahili', name: 'Kahili', subtitle: 'Elite Four',
+    body: 'She is in the Alolan Elite Four.',
+    color: 'silver', image: '/images/sprites/trading/kahili-silver.png',
+    pic: '/images/sprites/quests/face-kahili.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Kahili',
+        `A Flying-type member of the Alolan Elite Four.`)
+  },
   /*
   */
 }
@@ -11252,8 +11442,32 @@ TradingCardRegistry['PKGR_MALLOW_GOLD'] = buildGoldCard('PKGR_MALLOW',
   undefined,
   '/images/sprites/trading/mallow-gold.png'
 )
-
-
+TradingCardRegistry['PKGR_SOPHOCLES_GOLD'] = buildGoldCard('PKGR_SOPHOCLES',
+  undefined,
+  '/images/sprites/trading/sophocles-gold.png'
+)
+TradingCardRegistry['PKGR_ACEROLA_GOLD'] = buildGoldCard('PKGR_ACEROLA',
+  undefined,
+  '/images/sprites/trading/acerola-gold.png'
+)
+TradingCardRegistry['PKGR_MINA_GOLD'] = buildGoldCard('PKGR_MINA',
+  undefined,
+  '/images/sprites/trading/mina-gold.png'
+)
+TradingCardRegistry['PKGR_HALA_GOLD'] = buildGoldCard('PKGR_HALA',
+  undefined,
+  '/images/sprites/trading/hala-gold.png'
+)
+TradingCardRegistry['PKGR_OLIVIA_GOLD'] = buildGoldCard('PKGR_OLIVIA',
+  undefined,
+  '/images/sprites/trading/olivia-gold.png'
+)
+TradingCardRegistry['PKGR_NANU_GOLD'] = buildGoldCard('PKGR_NANU',
+  undefined,
+  '/images/sprites/trading/nanu-gold.png'
+)
+TradingCardRegistry['PKGR_HAPU_GOLD'] = buildGoldCard('PKGR_HAPU')
+TradingCardRegistry['PKGR_KAHILI_GOLD'] = buildGoldCard('PKGR_KAHILI')
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A']),
