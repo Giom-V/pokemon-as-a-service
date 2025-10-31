@@ -71,17 +71,17 @@ export type PwtTrainer =
   // 'Sun' | 'Moon' | 'Hau' | 'Kukui' | 'Gladion' |
   'Ilima' | 'Lana' | 'Kiawe' | 'Mallow' |
   'Sophocles' | 'Acerola' | 'Mina' |
-  'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili'
-  // 'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
-  // 'Sina' | 'Dexio' | 'Ryuki' | 'Moylene' | 'Tristan'
+  'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili' |
+  'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
+  'Sina' | 'Dexio' | 'Ryuki' | 'Molayne' | 'Tristan'
   // Galar
   // 'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
   // 'Milo' | 'Nessa' | 'Kabu' | 'Bea' | 'Allister' |
   // 'Opal' | 'Gordie' | 'Melony' | 'Piers' | 'Raihan' |
   // 'Hop' | 'Leon' | 'Chairman Rose' | 'Oleana' | 'Marnie' |
   // 'Klara' | 'Avery' | 'Mustard' | 'Peony' |
-  // Hisui
   // Paldea
+  // Hisui
   // Lumiose
 
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
@@ -9475,6 +9475,312 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Ninetales, {variant:2,form:'alolan'}),
       heldItem: 'zpsychium'
+    },]
+  },
+  Sword: {
+  },
+  Shield: {
+  },
+  Sordward: {
+  },
+  Shieldbert: {
+  },
+  Milo: {
+    allPokemon: [{
+      species: Pokemon(P.Shiftry, {variant:1}),
+    },{
+      species: Pokemon(P.Eldegoss, {variant:1}),
+    },{
+      species: Pokemon(P.Bellossom, {variant:1}),
+    },{
+      species: Pokemon(P.Cherrim, {variant:1}),
+    },{
+      species: Pokemon(P.Ludicolo, {variant:1}),
+    },{
+      species: Pokemon(P.Tsareena, {variant:1}),
+    },{
+      species: Pokemon(P.Flapple, {variant:1, gmax: true}),
+      heldItem: 'dynamaxband'
+    },{
+      species: Pokemon(P.Appletun, {variant:1, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  // Leafage
+  Nessa: {
+    allPokemon: [{
+      species: Pokemon(P.Golisopod, {variant:2}),
+    },{
+      species: Pokemon(P.Pelipper, {variant:2}),
+    },{
+      species: Pokemon(P.Quagsire, {variant:2}),
+    },{
+      species: Pokemon(P.Toxapex, {variant:2}),
+    },{
+      species: Pokemon(P.Drednaw, {variant:2, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  // Razor Shell
+  Kabu: {
+    allPokemon: [{
+      species: Pokemon(P.Torkoal, {variant:3}),
+    },{
+      species: Pokemon(P.Ninetales, {variant:3}),
+    },{
+      species: Pokemon(P.Arcanine, {variant:3}),
+    },{
+      species: Pokemon(P.Salazzle, {variant:3}),
+    },{
+      species: Pokemon(P.Centiskorch, {variant:3, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  // Flame Wheel
+  Bea: {
+    allPokemon: [{
+      species: Pokemon(P.Hawlucha, {variant:4}),
+    },{
+      species: Pokemon(P.Grapploct, {variant:4}),
+    },{
+      species: Pokemon(P.Sirfetchd, {variant:4}),
+    },{
+      species: Pokemon(P.Falinks, {variant:4}),
+    },{
+      species: Pokemon(P.Machamp, {variant:4, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  // Body Press
+  Allister: {
+    allPokemon: [{
+      species: Pokemon(P.Dusknoir, {variant:4}),
+    },{
+      species: Pokemon(P.Chandelure, {variant:4}),
+    },{
+      species: Pokemon(P.Cursola, {variant:4}),
+    },{
+      species: Pokemon(P.Runerigus, {variant:4}),
+    },{
+      species: Pokemon(P.Gengar, {variant:4, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  Bede: {
+    allPokemon: [{
+      species: Pokemon(P.Mawile, {variant:1}),
+    },{
+      species: Pokemon(P.Gardevoir, {variant:1}),
+    },{
+      species: Pokemon(P.Rapidash, {variant:1,form:'galarian'}),
+    },{
+      species: Pokemon(P.Sylveon, {variant:1}),
+    },{
+      species: Pokemon(P.Hatterene, {variant:1, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  Opal: {
+    allPokemon: [{
+      species: Pokemon(P.TODO, {variant:4}),
+    }
+  }
+  // draining kiss
+  Gordie: {
+    allPokemon: [{
+      species: Pokemon(P.Barbaracle, {variant:2}),
+    },{
+      species: Pokemon(P.Shuckle, {variant:2}),
+    },{
+      species: Pokemon(P.Stonjourner, {variant:2}),
+    },{
+      species: Pokemon(P.Tyranitar, {variant:2}),
+    },{
+      species: Pokemon(P.Coalossal, {variant:2, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  Melony: {
+    allPokemon: [{
+      species: Pokemon(P.Frosmoth, {variant:2}),
+    },{
+      species: Pokemon(P.Mr_Rime, {variant:2}),
+    },{
+      species: Pokemon(P.Eiscue, {variant:2,form:'ice_face'}),
+    },{
+      species: Pokemon(P.Darmanitan, {variant:2,form:'galarian'}),
+    },{
+      species: Pokemon(P.Lapras, {variant:2, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  // mud shot
+  Piers: {
+    allPokemon: [{
+      species: Pokemon(P.Scrafty, {variant:3}),
+    },{
+      species: Pokemon(P.Malamar, {variant:3}),
+    },{
+      species: Pokemon(P.Skuntank, {variant:3}),
+    },{
+      species: Pokemon(P.Toxtricity, {variant:3,form:'low_key'}),
+    },{
+      species: Pokemon(P.Obstagoon, {variant:3}),
+    },]
+  }
+  Marnie: {
+    allPokemon: [{
+      species: Pokemon(P.Liepard, {variant:3}),
+    },{
+      species: Pokemon(P.Toxicroak, {variant:3}),
+    },{
+      species: Pokemon(P.Scrafty, {variant:3}),
+    },{
+      species: Pokemon(P.Morpeko, {variant:3}),
+    },{
+      species: Pokemon(P.Grimmsnarl, {variant:3, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  // beat up
+  Raihan: {
+    allPokemon: [{
+      species: Pokemon(P.Torkoal, {variant:4}),
+    },{
+      species: Pokemon(P.Goodra, {variant:4}),
+    },{
+      species: Pokemon(P.Turtonator, {variant:4}),
+    },{
+      species: Pokemon(P.Flygon, {variant:4}),
+    },{
+      species: Pokemon(P.Duraludon, {variant:4, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  // twister
+  // payback
+  // icicle spear
+  Hop: {
+    allPokemon: [{
+      species: Pokemon(P.Dubwool, {variant:5}),
+    },{
+      species: Pokemon(P.Snorlax, {variant:5}),
+    },{
+      species: Pokemon(P.Zacian, {variant:5}),
+      heldItem: 'rustedsword'
+    },{
+      species: Pokemon(P.Zamazenta, {variant:5}),
+      heldItem: 'rustedshield'
+    },{
+      species: Pokemon(P.Rillaboom, {variant:5}),
+    },{
+      species: Pokemon(P.Cinderace, {variant:5}),
+    },{
+      species: Pokemon(P.Inteleon, {variant:5}),
+    },{
+      species: Pokemon(P.Corviknight, {variant:5, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  Leon: {
+    allPokemon: [{
+      species: Pokemon(P.Aegislash, {variant:5}),
+    },{
+      species: Pokemon(P.Dragapult, {variant:5}),
+    },{
+      species: Pokemon(P.Seismitoad, {variant:5}),
+    },{
+      species: Pokemon(P.Cinderace, {variant:5}),
+    },{
+      species: Pokemon(P.Mr_Rime, {variant:5}),
+    },{
+      species: Pokemon(P.Inteleon, {variant:5}),
+    },{
+      species: Pokemon(P.Rhyperior, {variant:5}),
+    },{
+      species: Pokemon(P.Rillaboom, {variant:5}),
+    },{
+      species: Pokemon(P.Charizard, {variant:5, gmax: true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+  Sordward: {
+    allPokemon: [{
+      species: Pokemon(P.Sirfetchd, {variant: 1}),
+    },{
+      species: Pokemon(P.Golisopod, {variant: 1}),
+    },{
+      species: Pokemon(P.Doublade, {variant: 1}),
+    },{
+      species: Pokemon(P.Bisharp, {variant: 1}),
+    },]
+  }
+Sordward: {
+    allPokemon: [{
+      species: Pokemon(P.Sirfetchd, {variant: 2}),
+    },{
+      species: Pokemon(P.Bronzong, {variant: 2}),
+    },{
+      species: Pokemon(P.Falinks, {variant: 2}),
+    },{
+      species: Pokemon(P.Klinklang, {variant: 2}),
+    },]
+  }
+Klara: {
+    allPokemon: [{
+      species: Pokemon(P.Slowking, {variant: 3,form:'galarian'}),
+    },{
+      species: Pokemon(P.Weezing, {variant: 3,form:'galarian'}),
+    },{
+      species: Pokemon(P.Drapion, {variant: 3}),
+    },{
+      species: Pokemon(P.Scolipede, {variant: 3}),
+    },{
+      species: Pokemon(P.Slowbro, {variant: 3,form:'galarian'}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+Avery: {
+    allPokemon: [{
+      species: Pokemon(P.Slowbro, {variant: 4,form:'galarian'}),
+    },{
+      species: Pokemon(P.Rapidash, {variant: 4,form:'galarian'}),
+    },{
+      species: Pokemon(P.Swoobat, {variant: 4}),
+    },{
+      species: Pokemon(P.Alakazam, {variant: 4}),
+    },{
+      species: Pokemon(P.Slowking, {variant: 4,form:'galarian'}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+Mustard: {
+    allPokemon: [{
+      species: Pokemon(P.Mienshao, {variant:5}),
+    },{
+      species: Pokemon(P.Luxray, {variant:5}),
+    },{
+      species: Pokemon(P.Lycanroc, {variant:5,form:'midday'}),
+    },{
+      species: Pokemon(P.Corviknight, {variant:5}),
+    },{
+      species: Pokemon(P.Kommo_o, {variant:5}),
+    },{
+      species: Pokemon(P.Urshifu, {variant:5,form:'single_strike',gmax:true}),
+      heldItem: 'dynamaxband'
+    },{
+      species: Pokemon(P.Urshifu, {variant:5,form:'rapid_strike',gmax:true}),
+      heldItem: 'dynamaxband'
+    },]
+  }
+Peony: {
+    allPokemon: [{
+      species: Pokemon(P.Perrserker, {variant:5}),
+    },{
+      species: Pokemon(P.Aggron, {variant:5}),
+    },{
+      species: Pokemon(P.Copperajah, {variant:5,gmax:true}),
+      heldItem: 'dynamaxband'
     },]
   }
   */
