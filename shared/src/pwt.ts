@@ -35,7 +35,7 @@ export type PwtTrainer =
   'YoungsterJoey' |
   // ...
   'Roxanne' | 'Brawly' | 'Wattson' | 'Flannery' |
-  'Norman' | 'Winona' | 'Tate and Lisa' | 'Wallace' | 'Juan' |
+  'Norman' | 'Winona' | 'Tate and Liza' | 'Wallace' | 'Juan' |
   'Wally' | 'Ruby' | 'Sapphire' | 'Emerald' |
   'Sidney' | 'Phoebe' | 'Glacia' | 'Drake' |
   'Steven' | 'Tabitha' | 'Courtney' | 'Maxie' | 'Matt' | 'Shelly' | 'Archie' |
@@ -425,7 +425,7 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Your mind is lost in the clouds.",
     defeat: "I need to land and take a break."
   },
-  'Tate and Lisa': {
+  'Tate and Liza': {
     intro: "We will defeat you.",
     victory: "Teamwork makes the dream work!",
     defeat: "You managed to outnumber us..."
@@ -1365,7 +1365,7 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['GYM_LEADER', 'HOENN'],
     requirement: CATCH_CHARM_RSE,
   },
-  'Tate and Lisa': {
+  'Tate and Liza': {
     trainerClass: ['GYM_LEADER', 'HOENN'],
     requirement: CATCH_CHARM_RSE,
   },
@@ -5385,7 +5385,7 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_WINONA', 'PKGR_WINONA_GOLD'),
     }
   },
-  'Tate and Lisa': {
+  'Tate and Liza': {
     allPokemon: [{
       species: Pokemon(P.Lunatone, {variant:3}),
       heldItem: 'chesto'
@@ -10418,13 +10418,13 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
       You like flying.`)
   },
   PKGR_TATE: {
-    key: 'tate', name: 'Tate and Lisa', subtitle: 'Gym Leader',
+    key: 'tate', name: 'Tate and Liza', subtitle: 'Gym Leader',
     body: 'The young telepathic twins.',
     color: 'silver', image: '/images/sprites/trading/tatelisa.png', pic: '/images/sprites/quests/face-tate.png',
     description: 'Ask them about Pokémon.',
     suggestedPrompts: ['Ask me about Solrock'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    systemPrompt: buildSystemPrompt('Tate and Liza', `twin gym leaders from Mossdeep City in Hoenn.
+      You must identify yourself as either Tate or Liza depending on who is replying.`)
   },
   PKGR_WALLACE: {
     key: 'wallace', name: 'Wallace', subtitle: 'Champion',
