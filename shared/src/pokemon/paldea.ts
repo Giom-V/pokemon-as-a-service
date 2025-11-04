@@ -1104,6 +1104,7 @@ export const paldeaBuilder = {
       ['Vise Grip', 'Block'],
       ['Guillotine', 'Iron Defense'],
       ['Rock Slide', 'Brutal Swing', 'Stealth Rock'],
+      ['High Horsepower', 'Trailblaze', 'Harden'],
     ],
   }),
   'potw-951': ensurePkmnBuilder({
@@ -1455,6 +1456,7 @@ export const paldeaBuilder = {
       ['Assurance', 'Parting Shot'],
       ['Zen Headbutt', 'Parting Shot'],
       ['Sludge Wave', 'Bulldoze', 'Poison Gas'],
+      ['Thief', 'Toxic Spikes'],
     ],
   }),
   'potw-966': ensurePkmnBuilder({
@@ -1477,6 +1479,7 @@ export const paldeaBuilder = {
       ['Assurance', 'Toxic Spikes'],
       ['Gunk Shot', 'Zen Headbutt', 'Parting Shot'],
       ['Sludge Wave', 'Bulldoze', 'Poison Gas'],
+      ['Temper Flare', 'Curse'],
     ],
   }),
   'potw-967': ensurePkmnBuilder({
@@ -2663,6 +2666,7 @@ export const paldeaBuilder = {
       ['Steel Beam', 'Electro Shot', 'Metal Sound'],
       ['Iron Head', 'Dark Pulse', 'Dragon Cheer'],
       ['Breaking Swipe', 'Rock Slide', 'Roar'],
+      ['Heavy Slam', 'Stomping Tantrum', 'Scary Face'],
     ],
   }),
   'potw-1019': ensurePkmnBuilder({

@@ -287,6 +287,7 @@ export const alolaBuilder = {
       ['Pay Day', 'Taunt'],
       ['Gunk Shot', 'Flatter'],
       ['Uproar', 'Snarl', 'Helping Hand'],
+      ['Trailblaze', 'Tail Whip'],
     ],
   }),
   'potw-053-alolan': ensurePkmnBuilder({
@@ -314,6 +315,7 @@ export const alolaBuilder = {
       ['Power Gem', 'Nasty Plot'],
       ['Gunk Shot', 'Parting Shot'],
       ['Hyper Voice', 'Snarl', 'Helping Hand'],
+      ['Trailblaze', 'Tail Whip'],
     ],
   }),
   'potw-074-alolan': ensurePkmnBuilder({

@@ -3867,6 +3867,7 @@ export const hoennBuilder = {
       ['Hydro Pump', 'Ice Beam', 'Ancient Power', 'Calm Mind'],
       ['Liquidation', 'Iron Head', 'Signal Beam', 'Aqua Ring'],
       ['Earthquake', 'Rock Slide', 'Safeguard'],
+      ['Heavy Slam', 'Scald', 'Thunderbolt', 'Roar'],
     ],
     mega: {
       attack: 150, defense: 90, spAttack: 180, spDefense: 160, speed: 90, weight: 430,
@@ -3902,6 +3903,7 @@ export const hoennBuilder = {
       ['Hammer Arm', 'Aerial Ace', 'Bulk Up'],
       ['Earth Power', 'Iron Head', 'Stone Edge', 'Hone Claws'],
       ['Lava Plume', 'Rock Slide', 'Safeguard'],
+      ['Seismic Toss', 'Heat Crash', 'Spikes'],
     ],
     mega: {
       type2: 'Fire',
