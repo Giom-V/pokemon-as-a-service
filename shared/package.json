@@ -3,7 +3,7 @@
   "description": "Shared files",
   "main": "lib/index.js",
   "engines": {
-    "node": ">=12.22.0"
+    "node": ">=20.0.0"
   },
   "version": "5.0.0",
   "dependencies": {

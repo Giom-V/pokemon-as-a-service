@@ -3,7 +3,7 @@
   "description": "API",
   "main": "lib/functions/src/index.js",
   "engines": {
-    "node": "18"
+    "node": "20"
   },
   "dependencies": {
     "@fleker/gents": "^1.1.1",
