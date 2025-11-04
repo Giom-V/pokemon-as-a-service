@@ -5,15 +5,10 @@ import { weeklyId } from '../../../shared/src/platform/weekly';
 export const GROUP_BADGE_ID = weeklyId
 
 export const MAIL_BADGES = {
-  'potw-366': 'Clamperl',
-  'potw-367': 'Huntail',
-  'potw-368': 'Gorebyss',
-  'potw-369': 'Relicanth',
-  'potw-370': 'Luvdisc',
-  'potw-371': 'Bagon',
-  'potw-372': 'Shelgon',
-  'potw-373': 'Salamence',
   'potw-374': 'Beldum',
+  'potw-375': 'Metang',
+  'potw-376': 'Metagross',
+  'potw-377': 'Regirock',
 }
 
 const trkeys = Object.keys(ITEMS_TRS)

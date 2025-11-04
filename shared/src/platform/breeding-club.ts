@@ -12,20 +12,20 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Growlithe,
+  P.Rattata,
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
+ * Rattata¹, Rattata², Rattata³, Rattata⁴, Rattata⁵  (Send: Raticate¹, Raticate³, Raticate², Raticate⁵, Raticate⁴) (2)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Growlithe, {var: 1}),
-  Potw(P.Growlithe, {var: 2}),
-  Potw(P.Growlithe, {var: 3}),
-  Potw(P.Arcanine, {var: 1}),
-  Potw(P.Arcanine, {var: 2}),
-  Potw(P.Arcanine, {var: 3}),
+  Potw(P.Raticate,{var:1}),
+  Potw(P.Raticate,{var:2}),
+  Potw(P.Raticate,{var:3}),
+  Potw(P.Raticate,{var:4}),
+  Potw(P.Raticate,{var:5}),
 ]
 
 export const history: BadgeId[] = [
@@ -600,4 +600,10 @@ export const history: BadgeId[] = [
   Potw(P.Stunfisk, {var: 2,form:'galarian'}),
   Potw(P.Stunfisk, {var: 3,form:'galarian'}),
   Potw(P.Stunfisk, {var: 4,form:'galarian'}),
+  Potw(P.Growlithe, {var: 1}),
+  Potw(P.Growlithe, {var: 2}),
+  Potw(P.Growlithe, {var: 3}),
+  Potw(P.Arcanine, {var: 1}),
+  Potw(P.Arcanine, {var: 2}),
+  Potw(P.Arcanine, {var: 3}),
 ]

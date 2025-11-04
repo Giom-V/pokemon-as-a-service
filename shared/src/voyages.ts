@@ -1731,20 +1731,22 @@ export const Voyages = {
       [Leg.GREENGRASS]: [
         P.Bulbasaur, P.Slakoth, P.Pikachu, P.Meowth, P.Slowpoke,
         P.Kangaskhan, P.Ditto, P.Eevee, P.Cyndaquil, P.Togepi, P.Mareep,
-        P.Magnemite, P.Doduo, P.Swablu, P.Vulpix, Potw(P.Pumpkaboo,{form:'small'}),
+        P.Magnemite, P.Doduo, P.Swablu, P.Vulpix,
+        Potw(P.Pumpkaboo,{form:'small'}), P.Treecko, P.Farfetchd,
       ],
       [Leg.CYANBEACH]: [
         P.Caterpie, P.Ekans, P.Psyduck, P.Mankey, P.Pinsir,
         P.Chikorita, P.Heracross, P.Pichu,
         P.Cleffa, P.Igglybuff, P.Growlithe, P.Slowpoke, P.Mr_Mime,
         P.Ditto, P.Eevee, P.Squirtle, P.Totodile, P.Bonsly, P.Spheal,
-        P.Comfey, P.Wooper,
+        P.Comfey, P.Wooper, P.Mudkip,
       ],
       [Leg.TAUPEHOLLOW]: [
         P.Ekans, P.Gastly, P.Houndour, P.Sableye, P.Gulpin, P.Shuppet,
         P.Croagunk, P.Charmander, P.Rattata, P.Clefairy, P.Jigglypuff,
         P.Diglett, P.Ditto, P.Eevee, P.Wynaut, P.Geodude, P.Cubone,
         P.Onix, P.Larvitar, P.Vulpix, Potw(P.Wooper,{form:'paldean'}),
+        P.Torchic, P.Murkrow,
       ],
       [Leg.SNOWDROP]: [
         P.Bellsprout, P.Delibird, P.Absol, P.Snover, P.Riolu, P.Sneasel,
@@ -1752,11 +1754,12 @@ export const Voyages = {
       ],
       [Leg.LAPIS]: [
         P.Mankey, P.Dratini, P.Chikorita, P.Ralts, P.Dedenne,
-        P.Stufful,
+        P.Stufful, P.Natu,
       ],
       [Leg.GOLDPOWER]: [
         P.Grubbin, P.Sprigatito, P.Fuecoco, P.Quaxly, P.Drifloon,
         P.Shinx, P.Aron, P.Pawmi, P.Mimikyu, P.Munna, P.Toxel,
+        P.Plusle, P.Minun, P.Mawile,
       ],
       // Pokémon Sleep has revealed the next island in the game: Amber Canyon. This island needs you to have unlocked 450 Sleep Styles and has Snorlax's Favourite Berries being Chesto Berry, Lum Berry and Yache Berry
       // With this island, Trapinch, Vibrava, Flygon, Bagon, Shelgon, Salamence, Dwebble and Crustle will be added
