@@ -68,7 +68,7 @@ export type PwtTrainer =
   'Lysandre' | 'Aliana' | 'Bryony' | 'Celosia' | 'Mable' | 'Xerosic' |
   'Emma' | 'AZ' | 'X' | 'Y' | 'Sycamore' |
   // Alola
-  // 'Sun' | 'Moon' | 'Hau' | 'Kukui' | 'Gladion' |
+  'Sun' | 'Moon' | 'Hau' | 'Kukui' | 'Gladion' |
   'Ilima' | 'Lana' | 'Kiawe' | 'Mallow' |
   'Sophocles' | 'Acerola' | 'Mina' |
   'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili' |
@@ -1104,7 +1104,32 @@ export const PwtDialogs: TPwtDialog = {
     intro: "Age doesn't count. I'm going to win.",
     victory: "Young people are going to take over.",
     defeat: "Wha... wha... waaahhhh",
-  }
+  },
+  Sun: {
+    intro: "Are you bright enough to win?",
+    victory: "Sorry, I was just too bright.",
+    defeat: "You out-shined me.",
+  },
+  Moon: {
+    intro: "The tidal forces will overwhelm you.",
+    victory: "Are you feeling loony after that loss?",
+    defeat: "I feel a bit loony after losing.",
+  },
+  Hau: {
+    intro: "Battles are fun no matter who wins.",
+    victory: "I had fun, I hope you did too.",
+    defeat: "Well, I lost, but I had fun.",
+  },
+  Kukui: {
+    intro: "Show me how powerful your Pokémon's moves are.",
+    victory: "Have you considered teaching your Pokémon new moves?",
+    defeat: "Those were some amazing moves.",
+  },
+  Gladion: {
+    intro: "Humph.",
+    victory: "I won. Cool.",
+    defeat: "Humph.",
+  },
 }
 
 type TPwtSelection = {
@@ -1884,6 +1909,26 @@ export const PwtSelections: TPwtSelection = {
     trainerClass: ['ACE_TRAINER', 'ALOLA'],
     requirement: CATCH_CHARM_SM,
   },
+  Sun: {
+    trainerClass: ['MANGA', 'HERO', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Moon: {
+    trainerClass: ['MANGA', 'HERO', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Hau: {
+    trainerClass: ['RIVAL', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Kukui: {
+    trainerClass: ['ACE_TRAINER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
+  Gladion: {
+    trainerClass: ['ELITE_VILLAIN', 'ACE_TRAINER', 'ALOLA'],
+    requirement: CATCH_CHARM_SM,
+  },
 }
 
 type TPwtBattle = {
@@ -1896,6 +1941,13 @@ const gold10P = (keySilver, keyGold) => {
     ...Array(9).fill(keySilver),
     keyGold,
   ]
+}
+
+const noItemsAndCard = (key) => {
+  return {
+    item: [],
+    pokegearId: gold10P(`PKGR_${key}`, `PKGR_${key}_GOLD`)
+  }
 }
 
 //#region PwtBattles
@@ -9291,7 +9343,7 @@ export const PwtBattles: TPwtBattle = {
       item: [],
       pokegearId: gold10P('PKGR_PLUMERIA', 'PKGR_PLUMERIA_GOLD'),
     }
-  },/*
+  },
   Gladion: {
     allPokemon: [{
       species: Pokemon(P.Silvally, {variant:2}),
@@ -9316,9 +9368,9 @@ export const PwtBattles: TPwtBattle = {
     },{
       // Masters EX
       species: Pokemon(P.Magearna, {variant:2}),
-    },]
+    },],
+    prizes: noItemsAndCard('GLADION'),
   },
-  */
   Guzma: {
     allPokemon: [{
       species: Pokemon(P.Golisopod, {variant:3}),
@@ -9382,7 +9434,7 @@ export const PwtBattles: TPwtBattle = {
       item: [],
       pokegearId: gold10P('PKGR_LUSAMINE', 'PKGR_LUSAMINE_GOLD'),
     }
-  },/*
+  },
   Hau: {
     allPokemon: [{
       species: Pokemon(P.Decidueye, {variant:5}),
@@ -9412,8 +9464,9 @@ export const PwtBattles: TPwtBattle = {
     },{
       // masters ex
       species: Pokemon(P.Tapu_Koko, {variant:5}),
-    },]
-  }*/
+    },],
+    prizes: noItemsAndCard('HAU'),
+  },
   Ryuki: {
     allPokemon: [{
       species: Pokemon(P.Garchomp, {variant:5}),
@@ -9435,7 +9488,7 @@ export const PwtBattles: TPwtBattle = {
       item: [],
       pokegearId: gold10P('PKGR_RYUKI', 'PKGR_RYUKI_GOLD'),
     }
-  },/*
+  },
   Kukui: {
     allPokemon: [{
       species: Pokemon(P.Lycanroc, {variant:1,form:'midday'}),
@@ -9463,8 +9516,9 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Venusaur, {variant:1}),
     },{
       species: Pokemon(P.Empoleon, {variant:1}),
-    },]
-  }*/
+    },],
+    prizes: noItemsAndCard('KUKUI'),
+  },
   Tristan: {
   // https://www.serebii.net/ultrasunultramoon/elitefour.shtml
     allPokemon: [{
@@ -9483,7 +9537,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_TRISTAN', 'PKGR_TRISTAN_GOLD'),
     }
   },
-  /*
   Sun: {
     allPokemon: [{
       species: Pokemon(P.Persian, {variant:1,form:'alolan'}),
@@ -9504,8 +9557,9 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Espeon, {variant:1}),
     },{
       species: Pokemon(P.Necrozma, {variant:1,form:'dusk_mane'}),
-    },]
-  }
+    },],
+    prizes: noItemsAndCard('SUN'),
+  },
   Moon: {
     allPokemon: [{
       species: Pokemon(P.Decidueye, {variant:1}),
@@ -9524,8 +9578,9 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Toxapex, {variant:1}),
     },{
       species: Pokemon(P.Muk, {variant:1,form:'alolan'}),
-    },]
-  }*/
+    },],
+    prizes: noItemsAndCard('MOON'),
+  },
   Sina: {
     allPokemon: [{
       species: Pokemon(P.Drampa, {variant:1}),
@@ -9646,6 +9701,15 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Drednaw, {variant:2, gmax: true}),
       heldItem: 'dynamaxband'
+    },{
+      // Masters EX
+      species: Pokemon(P.Eiscue, {variant:2,form:'ice_face'}),
+    },{
+      // Twilight Wings
+      species: Pokemon(P.Milotic, {variant:2}),
+    },{
+      // Pokemon Adventures
+      species: Pokemon(P.Barraskewda, {variant:2}),
     },]
   }
   // Razor Shell
@@ -9676,6 +9740,14 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Machamp, {variant:4, gmax: true}),
       heldItem: 'dynamaxband'
+    },{
+      // Masters EX
+      species: Pokemon(P.Hitmontop, {variant:4}),
+    },{
+      species: Pokemon(P.Vanilluxe, {variant:4}),
+    },{
+      // anime
+      species: Pokemon(P.Pangoro, {variant:4}),
     },]
   }
   // Body Press
@@ -9691,6 +9763,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Gengar, {variant:4, gmax: true}),
       heldItem: 'dynamaxband'
+    },{
+      // masters ex
+      species: Pokemon(P.Gourgeist, {variant:4,form:'super'}),
+    },{
+      // manga
+      species: Pokemon(P.Drakloak, {variant:4}),
     },]
   }
   Bede: {
@@ -10277,7 +10355,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
       You have a poetic personality and are quite obsessed with Suicune.`),
   },
   PKGR_JOEY: {
-    key: 'joey', name: 'Joey', subtitle: 'Youngster',
+    key: 'joey', name: 'YoungsterJoey', subtitle: 'Youngster',
     body: 'The Rattata kid.',
     color: 'silver', image: '/images/sprites/trading/youngsterjoey.png', pic: '/images/sprites/quests/face-youngsterjoey.png',
     description: 'Ask him about Pokémon.',
@@ -10324,7 +10402,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
   PKGR_NORMAN: {
     key: 'norman', name: 'Norman', subtitle: 'Gym Leader',
     body: 'The dad from Johto.',
-    color: 'silver', image: '/images/sprites/trading/norman.png', pic: '/images/sprites/quests/face-norman.png',
+    color: 'silver', image: '/images/sprites/trading/norman-silver.png', pic: '/images/sprites/quests/face-norman.png',
     description: 'Ask him about Pokémon.',
     suggestedPrompts: ['Ask me about Slaking'],
     systemPrompt: buildSystemPrompt('Norman', `a father from Petalburg City in Hoenn.
@@ -10340,7 +10418,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
       You like flying.`)
   },
   PKGR_TATE: {
-    key: 'tate', name: 'Tate', subtitle: 'Gym Leader',
+    key: 'tate', name: 'Tate and Lisa', subtitle: 'Gym Leader',
     body: 'The young telepathic twins.',
     color: 'silver', image: '/images/sprites/trading/tatelisa.png', pic: '/images/sprites/quests/face-tate.png',
     description: 'Ask them about Pokémon.',
@@ -11624,24 +11702,81 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Dexio',
         `A Pokémon researcher under the guidance of Professor Sycamore of Kalos.`)
   },
+  PKGR_SUN: {
+    key: 'sun', name: 'Sun', subtitle: 'Pokédex Holder',
+    body: 'A person who recently moved to Alola.',
+    color: 'silver', image: '/images/sprites/trading/sun-silver.png',
+    pic: '/images/sprites/quests/face-sun.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Sun',
+        `An expert Pokémon trainer from Alola.`)
+  },
+  PKGR_MOON: {
+    key: 'moon', name: 'Moon', subtitle: 'Pokédex Holder',
+    body: 'A person who recently moved to Alola.',
+    color: 'silver', image: '/images/sprites/trading/moon-silver.png',
+    pic: '/images/sprites/quests/face-moon.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Moon',
+        `An expert Pokémon trainer from Alola.`)
+  },
+  PKGR_HAU: {
+    key: 'hau', name: 'Hau', subtitle: 'Rival',
+    body: 'A person well-situated in Alolan life.',
+    color: 'silver', image: '/images/sprites/trading/hau-silver.png',
+    pic: '/images/sprites/quests/face-hau.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Hau',
+        `A Pokemon trainer from Alola. His grandfather is Hala.`)
+  },
+  PKGR_KUKUI: {
+    key: 'kukui', name: 'Kukui', subtitle: 'Professor',
+    body: 'A traveler and professor from Alola.',
+    color: 'silver', image: '/images/sprites/trading/kukui-silver.png',
+    pic: '/images/sprites/quests/face-kukui.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Kukui',
+        `A Pokémon professor from Alola focused on Pokémon moves and Z-Moves.`)
+  },
+  PKGR_GLADION: {
+    key: 'gladion', name: 'Gladion', subtitle: 'Rival',
+    body: 'A kid who travels around a lot.',
+    color: 'silver', image: '/images/sprites/trading/gladion-silver.png',
+    pic: '/images/sprites/quests/face-gladion.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Gladion',
+        `An expert Pokémon trainer from Alola.`)
+  },
   /*
   */
 }
 
 TradingCardRegistry['PKGR_BROCK_GOLD'] = buildGoldCard('PKGR_BROCK',
-  'This rock star spends his evenings at the Pewter City Museum.')
+  'This rock star spends his evenings at the Pewter City Museum.',
+  '/images/sprites/trading/brock-gold.png')
 TradingCardRegistry['PKGR_MISTY_GOLD'] = buildGoldCard('PKGR_MISTY',
-  'She has traveled the world with her friends.')
+  'She has traveled the world with her friends.',
+  '/images/sprites/trading/misty-gold.png'
+)
 TradingCardRegistry['PKGR_SURGE_GOLD'] = buildGoldCard('PKGR_SURGE',
   'He volunteered to join the army as soon as he was old enough.')
 TradingCardRegistry['PKGR_ERIKA_GOLD'] = buildGoldCard('PKGR_ERIKA',
-  "She sells herbs at the weekly Celadon Farmer's Market")
+  "She sells herbs at the weekly Celadon Farmer's Market",
+  '/images/sprites/trading/erika-gold.png'
+)
 TradingCardRegistry['PKGR_SABRINA_GOLD'] = buildGoldCard('PKGR_SABRINA',
-  'When she turned ten, she defeated the Fighting Dojo and established her own gym.')
+  'When she turned ten, she defeated the Fighting Dojo and established her own gym.',
+  '/images/sprites/trading/sabrina-gold.png')
 TradingCardRegistry['PKGR_KOGA_GOLD'] = buildGoldCard('PKGR_KOGA',
   'He has broader career ambitions, and so does his daughter.')
 TradingCardRegistry['PKGR_BLAINE_GOLD'] = buildGoldCard('PKGR_BLAINE',
-  'Some say he was recruited to do unethical scietific experiments.')
+  'Some say he was recruited to do unethical scietific experiments.',
+  '/images/sprites/trading/blaine-gold.png')
 TradingCardRegistry['PKGR_GIOVANNI_GOLD'] = buildGoldCard('PKGR_GIOVANNI',
   'He is known as the Big Boss of Team Rocket.',
   '/images/sprites/trading/giovanni.png')
@@ -11680,7 +11815,9 @@ TradingCardRegistry['PKGR_JASMINE_GOLD'] = buildGoldCard('PKGR_JASMINE',
 TradingCardRegistry['PKGR_PRYCE_GOLD'] = buildGoldCard('PKGR_PRYCE',
   "Rumors suggest he once worked for Team Rocket.")
 TradingCardRegistry['PKGR_CLAIR_GOLD'] = buildGoldCard('PKGR_CLAIR',
-  "She was a student of the champion, Lance.")
+  "She was a student of the champion, Lance.",
+  '/images/sprites/trading/clair-gold.png',
+)
 TradingCardRegistry['PKGR_KAREN_GOLD'] = buildGoldCard('PKGR_KAREN',
   "Her Houndoom has the ability to Mega Evolve.")
 TradingCardRegistry['PKGR_WILL_GOLD'] = buildGoldCard('PKGR_WILL',
@@ -11731,7 +11868,10 @@ TradingCardRegistry['PKGR_EMERALD_GOLD'] = buildGoldCard('PKGR_EMERALD')
 TradingCardRegistry['PKGR_SIDNEY_GOLD'] = buildGoldCard('PKGR_SIDNEY')
 TradingCardRegistry['PKGR_PHOEBE_GOLD'] = buildGoldCard('PKGR_PHOEBE')
 TradingCardRegistry['PKGR_GLACIA_GOLD'] = buildGoldCard('PKGR_GLACIA')
-TradingCardRegistry['PKGR_DRAKE_GOLD'] = buildGoldCard('PKGR_DRAKE')
+TradingCardRegistry['PKGR_DRAKE_GOLD'] = buildGoldCard('PKGR_DRAKE',
+  undefined,
+  '/images/sprites/trading/drake-gold.png'
+)
 TradingCardRegistry['PKGR_STEVEN_GOLD'] = buildGoldCard('PKGR_STEVEN',
   undefined,
   '/images/sprites/trading/steven-gold.png'
@@ -12006,6 +12146,26 @@ TradingCardRegistry['PKGR_LUSAMINE_GOLD'] = buildGoldCard('PKGR_LUSAMINE',
 )
 TradingCardRegistry['PKGR_RYUKI_GOLD'] = buildGoldCard('PKGR_RYUKI')
 TradingCardRegistry['PKGR_MOLAYNE_GOLD'] = buildGoldCard('PKGR_MOLAYNE')
+TradingCardRegistry['PKGR_SUN_GOLD'] = buildGoldCard('PKGR_SUN',
+  undefined,
+  '/images/sprites/trading/sun-gold.png'
+)
+TradingCardRegistry['PKGR_MOON_GOLD'] = buildGoldCard('PKGR_MOON',
+  undefined,
+  '/images/sprites/trading/moon-gold.png'
+)
+TradingCardRegistry['PKGR_KUKUI_GOLD'] = buildGoldCard('PKGR_KUKUI',
+  undefined,
+  '/images/sprites/trading/kukui-gold.png'
+)
+TradingCardRegistry['PKGR_HAU_GOLD'] = buildGoldCard('PKGR_HAU',
+  undefined,
+  '/images/sprites/trading/hau-gold.png'
+)
+TradingCardRegistry['PKGR_GLADION_GOLD'] = buildGoldCard('PKGR_GLADION',
+  undefined,
+  '/images/sprites/trading/gladion-gold.png'
+)
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A']),

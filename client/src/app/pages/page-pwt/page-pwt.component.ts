@@ -9,7 +9,7 @@ import { Globe } from '../../../../../shared/src/locations-list';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players.component';
-import { PwtTrainer, PwtDialog, PwtTrainerClass } from '../../../../../shared/src/pwt';
+import { PwtTrainer, PwtDialog, PwtTrainerClass, PwtSelections } from '../../../../../shared/src/pwt';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { BadgeId } from '../../../../../shared/src/pokemon/types';
 import { TradingCardRegistry } from '../../../../../shared/src/pwt';
@@ -125,6 +125,8 @@ export class PagePwtComponent implements OnInit, OnDestroy {
   pwt?: PwtTrainer
   cards: AppTradingCard[] = []
   cheatMode = false
+  cardProgress = false
+  cardSetProgress: [string, number, number][] = []
 
   get battleInfo() {
     if (!this.pokemon) return ''
@@ -274,6 +276,64 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     const pid = this.battleResult?.prize?.pokegearId
     const card = TradingCardRegistry[pid]
     return card
+  }
+
+  runSort(kind: 'name' | 'generation') {
+    if (kind === 'name') {
+      this.cards.sort(this.sortCardsByName)
+    } else {
+      this.cards = []
+      for (const key of Object.keys(TradingCardRegistry)) {
+        if (this.user?.hiddenItemsFound.includes(key) || this.cheatMode) {
+          const v = TradingCardRegistry[key]
+          this.cards.push(v)
+        }
+      }
+    }
+  }
+
+  sortCardsByName(a: AppTradingCard, b: AppTradingCard) {
+    return a.name.localeCompare(b.name)
+  }
+
+  toggleCardProgress() {
+    this.cardProgress = !this.cardProgress
+    // Good time to re-calculate progress
+    const cardProgressMap: Record<string, [number, number]> = {
+      'Silver Cards': [0,0],
+      'Gold Cards': [0,0],
+    }
+
+    for (const key of Object.keys(TradingCardRegistry)) {
+      const v = TradingCardRegistry[key]
+      const name = v.name
+      const classification = PwtSelections[name]
+      const hasCard = this.user?.hiddenItemsFound.includes(key) || this.cheatMode
+      console.log(name, classification, hasCard)
+      classification.trainerClass.forEach(tc => {
+        if (!cardProgressMap[tc]) {
+          cardProgressMap[tc] = [0, 0]
+        }
+        if (hasCard) {
+          cardProgressMap[tc][0]++
+        }
+        cardProgressMap[tc][1]++
+      })
+      if (key.includes('GOLD')) {
+        if (hasCard) {
+          cardProgressMap['Gold Cards'][0]++
+        }
+        cardProgressMap['Gold Cards'][1]++
+      } else {
+        if (hasCard) {
+          cardProgressMap['Silver Cards'][0]++
+        }
+        cardProgressMap['Silver Cards'][1]++
+      }
+    }
+
+    this.cardSetProgress = Object.entries(cardProgressMap)
+      .map(([key, value]) => [key, value[0], value[1]])
   }
 
   get shadowPokemonSprite() {

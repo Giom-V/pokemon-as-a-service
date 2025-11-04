@@ -118,6 +118,21 @@
 <collapsible-card>
   <span title>My Card Collection</span>
   <span>You can collect trainer cards from those you've defeated.</span>
+  <div>
+    <button mat-button (click)="runSort('name')">Sort by Name</button>
+    <button mat-button (click)="runSort('generation')">Sort by Generation</button>
+    <button mat-button (click)="toggleCardProgress()">Collection Progress</button>
+  </div>
+  <div *ngIf="cardProgress">
+    <table>
+      <tr *ngFor="let p of cardSetProgress">
+        <td>{{p[0]}}</td>
+        <td>{{p[1]}}</td>
+        <td>/</td>
+        <td>{{p[2]}}</td>
+      </tr>
+    </table>
+  </div>
   <br>
   <trading-card *ngFor="let card of cards"
     [name]="card.name"
