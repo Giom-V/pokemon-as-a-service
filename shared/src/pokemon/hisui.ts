@@ -247,6 +247,7 @@ export const hisuiBuilder = {
       ['Assurance', 'Taunt'],
       ['Liquidation', 'Head Smash', 'Rain Dance'],
       ['Uproar', 'Muddy Water', 'Tail Whip'],
+      ['Mud Shot', 'Snowscape'],
     ],
   }),
   'potw-570-hisuian': ensurePkmnBuilder({
@@ -559,7 +560,7 @@ export const hisuiBuilder = {
       ['Psychic Fangs', 'Taunt'],
       ['Liquidation', 'Head Smash', 'Pain Split'],
       ['Outrage', 'Muddy Water', 'Calm Mind'],
-      // Last Respects
+      ['Mud Shot', 'Last Respects', 'Snowscape'],
     ],
   }),
   'potw-902-male': ensurePkmnBuilder({
@@ -581,6 +582,7 @@ export const hisuiBuilder = {
       ['Psychic Fangs', 'Taunt'],
       ['Liquidation', 'Head Smash', 'Pain Split'],
       ['Outrage', 'Muddy Water', 'Calm Mind'],
+      ['Mud Shot', 'Last Respects', 'Snowscape'],
     ],
   }),
   'potw-902-female': ensurePkmnBuilder({
@@ -602,6 +604,7 @@ export const hisuiBuilder = {
       ['Ice Fang', 'Taunt'],
       ['Liquidation', 'Head Smash', 'Snowscape'],
       ['Outrage', 'Muddy Water', 'Calm Mind'],
+      ['Mud Shot', 'Last Respects', 'Snowscape'],
     ],
   }),
   'potw-903': ensurePkmnBuilder({
