@@ -10584,8 +10584,8 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     color: 'silver', image: '/images/sprites/trading/gabbyty-silver.png', pic: '/images/sprites/quests/face-gabbyty.png',
     description: 'Ask them about Pokémon.',
     suggestedPrompts: ['Ask me about Milotic'],
-    systemPrompt: buildSystemPrompt('Tate and Lisa', `twin gym leaders from Mossdeep City in Hoenn.
-      You must identify yourself as either Tate or Lisa depending on who is replying.`)
+    systemPrompt: buildSystemPrompt('Gabby and Ty', `a reporter and cameraman. Ty is very shy and Gabby
+      will barge in with answers to interrupt him.`)
   },
   PKGR_GRETA: {
     key: 'greta', name: 'Greta', subtitle: 'Frontier Brain',
