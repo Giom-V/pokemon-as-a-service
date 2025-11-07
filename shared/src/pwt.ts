@@ -73,13 +73,13 @@ export type PwtTrainer =
   'Sophocles' | 'Acerola' | 'Mina' |
   'Hala' | 'Olivia' | 'Nanu' | 'Hapu' | 'Kahili' |
   'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
-  'Sina' | 'Dexio' | 'Ryuki' | 'Molayne' | 'Tristan'
+  'Sina' | 'Dexio' | 'Ryuki' | 'Molayne' | 'Tristan' |
   // Galar
-  // 'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
-  // 'Milo' | 'Nessa' | 'Kabu' | 'Bea' | 'Allister' |
-  // 'Opal' | 'Gordie' | 'Melony' | 'Piers' | 'Raihan' |
-  // 'Hop' | 'Leon' | 'Chairman Rose' | 'Oleana' | 'Marnie' |
-  // 'Klara' | 'Avery' | 'Mustard' | 'Peony' |
+  'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
+  'Milo' | 'Nessa' | 'Kabu' | 'Bea' | 'Allister' |
+  'Opal' | 'Gordie' | 'Melony' | 'Piers' | 'Raihan' |
+  'Hop' | 'Leon' | 'Chairman Rose' | 'Oleana' | 'Marnie' |
+  'Klara' | 'Avery' | 'Mustard' | 'Peony'
   // Paldea
   // 'Penny' | 'Arven' | 'Nemona' |
   // 'Katy' | 'Brassius' | 'Iono' | 'Kofu' | 'Larry' |
@@ -9660,12 +9660,56 @@ export const PwtBattles: TPwtBattle = {
   },
   /*
   Sword: {
+    allPokemon: [{
+      species: Pokemon(P.Zacian,{variant:5}),
+      heldItem: 'rustedsword',
+    },{
+      species: Pokemon(P.Inteleon, {variant:5}),
+    },{
+      species: Pokemon(P.Urshifu, {variant:5,form:'single_strike',gmax:true}),
+      heldItem: 'dynamaxband',
+    },{
+      species: Pokemon(P.Rillaboom, {variant:5}),
+    },{
+      species: Pokemon(P.Cinderace, {variant:5,gmax:true}),
+      heldItem: 'dynamaxband'
+    },{
+      species: Pokemon(P.Cinderace, {variant:5,tera:'Rock'}),
+      heldItem: 'teraorb',
+    },{
+      // Manga
+      species: Pokemon(P.Barraskewda, {variant:5}),
+    },{
+      species: Pokemon(P.Toxtricity, {variant:5,gmax:true,form:'amped'}),
+    },{
+      species: Pokemon(P.Eiscue, {variant:5,form:'ice_face'}),
+    },{
+      species: Pokemon(P.Falinks, {variant:5}),
+    },{
+      species: Pokemon(P.Stunfisk, {variant:5,form:'galarian'}),
+    },]
   },
   Shield: {
-  },
-  Sordward: {
-  },
-  Shieldbert: {
+    allPokemon: [{
+      species: Pokemon(P.Greedent, {variant:5}),
+    },{
+      species: Pokemon(P.Rillaboom, {variant:5,gmax:true}),
+      heldItem: 'dynamaxband',
+    },{
+      species: Pokemon(P.Spectrier, {variant:5}),
+      heldItem: 'dynamaxband',
+    },{
+      // masters ex
+      species: Pokemon(P.Sirfetchd, {variant:5}),
+    },{
+      species: Pokemon(P.Conkeldurr, {variant:5}),
+    },{
+      species: Pokemon(P.Oranguru, {variant:5}),
+    },{
+      species: Pokemon(P.Mr_Rime, {variant:5}),
+    },{
+      species: Pokemon(P.Urshifu, {variant:5,form:'rapid_strike'}),
+    },]
   },
   Milo: {
     allPokemon: [{
@@ -9783,12 +9827,27 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Hatterene, {variant:1, gmax: true}),
       heldItem: 'dynamaxband'
+    },{
+      // Masters EX
+      species: Pokemon(P.Articuno, {variant:1,form:'galarian'}),
+    },{
+      species: Pokemon(P.Inteleon, {variant:1, gmax: true}),
+      heldItem: 'dynamaxband'
+    },{
+      species: Pokemon(P.Iron_Valiant, {variant:1}),
     },]
   }
   Opal: {
     allPokemon: [{
-      species: Pokemon(P.TODO, {variant:4}),
-    }
+      species: Pokemon(P.Weezing, {variant:4,form:'galarian'}),
+    },{
+      species: Pokemon(P.Togekiss, {variant:4}),
+    },{
+      species: Pokemon(P.Alcremie, {variant:4,gmax:true}),
+      heldItem: 'dynamaxband'
+    },{
+      species: Pokemon(P.Mawile, {variant:4}),
+    },]
   }
   // draining kiss
   Gordie: {
@@ -9857,6 +9916,8 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Turtonator, {variant:4}),
     },{
       species: Pokemon(P.Flygon, {variant:4}),
+    },{
+      species: Pokemon(P.Sandaconda, {variant:4}),
     },{
       species: Pokemon(P.Duraludon, {variant:4, gmax: true}),
       heldItem: 'dynamaxband'
@@ -9983,6 +10044,10 @@ Peony: {
       species: Pokemon(P.Perrserker, {variant:5}),
     },{
       species: Pokemon(P.Aggron, {variant:5}),
+    },{
+      species: Pokemon(P.Bronzong, {variant:5}),
+    },{
+      species: Pokemon(P.Scizor, {variant:5}),
     },{
       species: Pokemon(P.Copperajah, {variant:5,gmax:true}),
       heldItem: 'dynamaxband'

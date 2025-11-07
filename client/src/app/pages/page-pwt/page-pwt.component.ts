@@ -100,6 +100,9 @@ export class PagePwtComponent implements OnInit, OnDestroy {
     key: 'ALOLA',
     label: 'From Alola',
   }, {
+    key: 'GALAR',
+    label: 'From Galar',
+  }, {
     key: 'VILLAIN',
     label: 'Villain',
   }, {
