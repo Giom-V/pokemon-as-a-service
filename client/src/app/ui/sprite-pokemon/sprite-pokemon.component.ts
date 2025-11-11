@@ -224,6 +224,10 @@ export class SpritePokemonComponent implements OnChanges {
         } else if (teraSpriteKeys.includes(this.held)) {
           this.overlaySrc = teraSprites[this.held]
           this.src = pkmn(pkmnBadge.toSprite())
+        } else if (this.held === 'teraorb') {
+          const teratype = pkmnBadge.personality.teraType?.toLowerCase()
+          this.overlaySrc = teraSprites[`tera${teratype}`]
+          this.src = pkmn(pkmnBadge.toSprite())
         } else {
           this.src = pkmn(pkmnBadge.toSprite())
         }
