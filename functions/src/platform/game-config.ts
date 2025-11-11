@@ -9,6 +9,7 @@ export const MAIL_BADGES = {
   'potw-375': 'Metang',
   'potw-376': 'Metagross',
   'potw-377': 'Regirock',
+  'potw-378': 'Regice',
 }
 
 const trkeys = Object.keys(ITEMS_TRS)

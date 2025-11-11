@@ -1887,6 +1887,7 @@ export const Voyages = {
       }]
     }
   }),
+  // HYPERSPACE_LUMIOSE
   /**
   // Desert/Rural area?
   - Sandshrew, Cyndaquil, Phanpy, Electrike, Trapinch, Cacnea, Zangoose, Gible, Hippopotas, Skorupi, Maractus, Dwebble, Vullaby,

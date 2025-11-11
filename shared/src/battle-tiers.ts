@@ -756,8 +756,8 @@ const TreasureCup: BattleTier = {
 }
 
 // const LumioseCup: BattleTier = {
-//   label: 'Treasure Cup',
-//   icon: 'battle-paldeadlc',
+//   label: 'Lumiose Cup',
+//   icon: 'battle-lumiose',
 //   rules: {
 //     fieldSize: 1,
 //     partySize: 1,
@@ -768,8 +768,8 @@ const TreasureCup: BattleTier = {
 // }
 
 // const LumioseDlcCup: BattleTier = {
-//   label: 'Lumiose DLC Cup',
-//   icon: 'battle-paldeadlc',
+//   label: 'Hyperspace Cup',
+//   icon: 'battle-lumiosedlc',
 //   rules: {
 //     fieldSize: 1,
 //     partySize: 3,

@@ -327,6 +327,9 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       result: match.result
     }
 
+    const userTransRef = await transaction.get(userRef)
+    const user = userTransRef.data() as Users.Doc
+
     const prize: ItemId | undefined = (() => {
       if (match.result === RESULT_PLAYER_VICTORY) {
         if (BATTLE_TIERS[tier].keyItemPrizes) {
@@ -358,9 +361,6 @@ export const battle_stadium = functions.runWith(battleStadiumOptions)
       return undefined
     })()
     console.warn('+ finish prize calc')
-
-    const userTransRef = await transaction.get(userRef)
-    const user = userTransRef.data() as Users.Doc
 
     // Check the last time for the player
     if (!practice) {

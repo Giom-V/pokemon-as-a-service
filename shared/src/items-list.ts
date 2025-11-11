@@ -4215,6 +4215,7 @@ function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
 }
 
 const ITEMS_MEGA = {
+  // Fixme, add a label for stones which are not exactly following a simple pattern
   venusaurite: genMegaStone(P.Venusaur),
   charizarditex: genMegaStone(P.Charizard, ' X'),
   charizarditey: genMegaStone(P.Charizard, ' Y'),
@@ -4264,15 +4265,37 @@ const ITEMS_MEGA = {
   diancieite: genMegaStone(P.Diancie),
   // Legends ZA megas
   //   We don't know the stone names yet or have sprites or even stats
-  // raichuitex
-  // raichuitey
+  // clefableite
   // victreebelite
+  // starmieite
   // dragoniteite
+  // meganiumite
+  // feraligatorite
+  // skarmoryite
+  // froslassite
+  // emboarite
+  // excadrillite
+  // scolipedeite
+  // scraftyite
+  // eelektrossite
+  // chandelureite
   // chesnaughtite
   // delphoxite
   // greninjaite
+  // pyroarite
+  // floetteite
   // malamarite
+  // barbaracleite
+  // dragalgeite
   // hawluchaite
+  // zygardeite
+  // drampaite
+  // falinksite
+  // Legends ZA DLC megas
+  // raichuitex
+  // raichuitey
+  // chimechoite
+  // baxcaliburite
 }
 
 export type MegaStoneId = keyof typeof ITEMS_MEGA;
