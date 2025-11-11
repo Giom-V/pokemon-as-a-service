@@ -385,19 +385,20 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       'type-Fairy': 'images/sprites/icons/type-Fairy.svg',
       'gmax': 'images/sprites/icons/gmax.svg',
       // Egg Groups
-      'egg-monster': 'images/sprites/icons/battle-red.svg', // shape-bipedal-tail
-      'egg-human-like': 'images/sprites/icons/battle-red.svg', // shape-bipedal-tailless
+      'egg-monster': 'images/sprites/icons/shape-bipedal-tail.svg', // shape-bipedal-tail
+      'egg-human-like': 'images/sprites/icons/shape-bipedal-tailless.svg', // shape-bipedal-tailless
       'egg-water1': 'images/sprites/icons/shape-head-legs.svg', // shape-head-legs
-      'egg-water2': 'images/sprites/icons/battle-red.svg', // shape-with-fins
+      'egg-water2': 'images/sprites/icons/shape-fin.svg', // shape-with-fins
       'egg-water3': 'images/sprites/icons/shape-tentacles.svg', // shape-tentacles
       'egg-bug': 'images/sprites/icons/shape-insectoid.svg', // shape-insectoid
       'egg-mineral': 'images/sprites/icons/shape-head-arms.svg', // shape-head-arms
       'egg-flying': 'images/sprites/icons/shape-wings.svg', // shape-single-wing 
-      'egg-amorphous': 'images/sprites/icons/battle-red.svg', // shape-multiple-bodies
+      'egg-amorphous': 'images/sprites/icons/shape-multiple-bodies.svg', // shape-multiple-bodies
       'egg-field': 'images/sprites/icons/shape-quadruped.svg', // shape-quadruped
-      'egg-fairy': 'images/sprites/icons/battle-red.svg', // shape-two-wings
+      'egg-fairy': 'images/sprites/icons/shape-two-wings.svg', // shape-two-wings
       'egg-grass': 'images/sprites/icons/shape-bipedal-base.svg', // shape-head-base
       'egg-dragon': 'images/sprites/icons/shape-serpentine.svg', // shape-serpentine
+      // FIXME: Switch colors to 'currentColor'
       // Misc
       'delibird-face': 'images/sprites/icons/delibird-face.svg',
       'delibird-full': 'images/sprites/icons/delibird-full.svg',
