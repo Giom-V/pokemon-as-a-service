@@ -1958,8 +1958,8 @@ export const Movepool: Movepool = {
     type: 'Dragon',
     sound: true,
     flavor: "The scales on the user echo loudly. Its defense drops afterwards.",
-    aoe: 'Everyone',
-    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', -1)
+    aoe: 'Nearby Opponents',
+    onAfterMoveOnce: (inp) => BUFF_STAT(inp.caster, inp, 'defense', -1)
   },
   'Clangorous Soul': {
     name: 'Clangorous Soul', type: 'Dragon',

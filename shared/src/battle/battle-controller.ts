@@ -461,6 +461,11 @@ export function attack(params: AttackParams): Log {
 
   // Will this fail once and not for others? I don't think so?
   log.push(move.onBeforeMove?.(moveInput))
+  if (caster.conditions) {
+    caster.conditions.forEach(condition => {
+      tempStatusLog.push(condition?.onBeforeMove?.(moveInput))
+    })
+  }
   if (move.failed) {
     APPLY_TEMP_STATUS(caster, {...StatusMap['PreviousMoveFailed']})
     return log.debug('Move marked as failed') // No-op. Exit now.

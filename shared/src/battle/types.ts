@@ -290,6 +290,10 @@ export interface Status {
    */
   onTurnStart?:  (status: Status, battler: Pokemon, move: Move) => Log
   /**
+   * Logic to run before the move is used (once).
+   */
+  onBeforeMove?: (input: MoveInput) => Log
+  /**
    * Logic to run before when the move is about to hit you.
    */
   onTargetMove?: (input: MoveInput) => Log

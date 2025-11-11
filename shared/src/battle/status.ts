@@ -1441,7 +1441,7 @@ const Terastallized = assert<Status>({
     }
     return new Log().add(`${battler.species} terastallized into a ${status.p!.type}-type!`)
   },
-  onTargetMove: (input) => {
+  onBeforeMove: (input) => {
     const {caster, move} = input
     const tera = getCondition(caster, 'Terastallized')
     const stab = getCondition(caster, 'Stab')
