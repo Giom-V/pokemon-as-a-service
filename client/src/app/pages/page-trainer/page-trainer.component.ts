@@ -26,6 +26,7 @@ declare var window: any;
 export class PageTrainerComponent implements OnInit, OnDestroy {
   @ViewChild('dforbes') dialogForbes?: ElementRef
   @ViewChild('dyir') dialogYir?: ElementRef
+  @ViewChild('dmg') dialogMysteryGift?: ElementRef
   forbes: string[] = []
   user?: Users.Doc
   settings: Record<string, any> = {}
@@ -39,7 +40,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   }
   firebaseListener: any
   yir?: any;
-  enableYir = true
+  enableYir = false
 
   constructor(
     private firebase: FirebaseService,
@@ -257,11 +258,17 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   close() {
     this.dialogForbes!.nativeElement.close()
     this.dialogYir!.nativeElement.close()
+    this.dialogMysteryGift!.nativeElement.close()
   }
 
   launchYir() {
     this.dialogYir!.nativeElement.showModal()
   }
+
+  openMysteryGift() {
+    this.dialogMysteryGift!.nativeElement.showModal()
+  }
+
 
   /**
    * 2023 recap:

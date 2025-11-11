@@ -55,6 +55,9 @@
   <span>
     Trainer doc size: ~{{docSize}} KB ({{docPercent}}% of limit)
   </span>
+  <button mat-button (click)="openMysteryGift()" style="display:inline-block;">
+    Show Mystery Gifts
+  </button>
 </mat-card>
 
 <collapsible-card>
@@ -552,4 +555,16 @@
       </div>
     </mat-step>
   </mat-stepper>
+</dialog>
+
+<dialog #dmg>
+  <h1>My Received Gifts</h1>
+  <ul>
+    <li *ngFor="let h of user.hiddenItemsFound">
+      {{h}}
+    </li>
+  </ul>
+  <button mat-button (click)="close()">
+    Close
+  </button>
 </dialog>
