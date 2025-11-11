@@ -1534,6 +1534,7 @@ export const unovaBuilder = {
       ['Headbutt', 'Taunt'],
       ['Zen Headbutt', 'Focus Energy'],
       ['Rock Slide', 'Double Team'],
+      ['Rage', 'Encore'],
     ],
   }),
   'potw-555': ensurePkmnBuilder({
@@ -1561,6 +1562,7 @@ export const unovaBuilder = {
       ['Smack Down', 'Belly Drum'],
       ['Zen Headbutt', 'Focus Energy'],
       ['Rock Slide', 'Yawn'],
+      ['Power-Up Punch', 'Encore'],
     ],
   }),
   'potw-555-zen': ensurePkmnBuilder({
@@ -1585,6 +1587,7 @@ export const unovaBuilder = {
       ['Solar Beam', 'Substitute'],
       ['Hidden Power', 'Focus Energy'],
       ['Uproar', 'Yawn'],
+      ['Body Press', 'Encore'],
     ],
   }),
   'potw-556': ensurePkmnBuilder({

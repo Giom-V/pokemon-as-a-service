@@ -148,6 +148,7 @@ export const hisuiBuilder = {
       ['Ice Ball', 'Minimize'],
       ['Throat Chop', 'Gunk Shot', 'Acupressure'],
       ['Sludge Wave', 'Surf', 'Haze'],
+      ['Fell Stinger', 'Curse'],
     ],
   }),
   'potw-215-hisuian': ensurePkmnBuilder({
@@ -175,6 +176,7 @@ export const hisuiBuilder = {
       ['Shadow Claw', 'Focus Energy'],
       ['Vacuum Wave', 'Gunk Shot', 'Hone Claws'],
       ['Rock Slide', 'Coaching'],
+      ['Fury Swipes', 'Toxic Spikes'],
     ],
   }),
   'potw-503-hisuian': ensurePkmnBuilder({
@@ -540,6 +542,7 @@ export const hisuiBuilder = {
       ['Ice Punch', 'Scary Face'],
       ['Earthquake', 'Sweet Scent'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Mist'],
   }),
   'potw-902': ensurePkmnBuilder({
     species: 'Basculegion', type1: 'Water', type2: 'Ghost', 
@@ -629,6 +632,7 @@ export const hisuiBuilder = {
       ['Shadow Claw', 'Focus Energy'],
       ['Vacuum Wave', 'Gunk Shot', 'Toxic Spikes'],
       ['Rock Slide', 'Coaching'],
+      ['Trailblaze', 'Leer'],
     ],
   }),
   'potw-904': ensurePkmnBuilder({
@@ -651,6 +655,7 @@ export const hisuiBuilder = {
       ['Ice Ball', 'Spikes'],
       ['Throat Chop', 'Gunk Shot', 'Acupressure'],
       ['Sludge Wave', 'Surf', 'Haze'],
+      ['Fell Stinger', 'Curse'],
     ],
   }),
   'potw-905': ensurePkmnBuilder({

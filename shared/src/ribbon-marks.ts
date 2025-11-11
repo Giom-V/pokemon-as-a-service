@@ -408,6 +408,15 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
   'V': trainerMark('Winona'),
   'W': trainerMark('Tate'),
   'X': trainerMark('Juan'),
+  // placeholders for other marks
+  'a': trainerMark('Roark'),
+  'b': trainerMark('Gardenia'),
+  'c': trainerMark('Maylene'),
+  'd': trainerMark('Crasher Wake'),
+  'e': trainerMark('Fatina'),
+  'f': trainerMark('Byron'),
+  'g': trainerMark('Candice'),
+  'h': trainerMark('Volkner'),
 }
 
 export type RibbonMarks = keyof typeof RibbonMarksTable

@@ -2,7 +2,7 @@ import {ItemId} from './items-list'
 import * as P from './gen/type-pokemon-ids'
 import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
-import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY, CATCH_CHARM_SM } from './quests'
+import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY, CATCH_CHARM_SM, CATCH_CHARM_SWSH } from './quests'
 import { Pokemon } from './badge3'
 
 export type PwtTrainer =
@@ -75,11 +75,11 @@ export type PwtTrainer =
   'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
   'Sina' | 'Dexio' | 'Ryuki' | 'Molayne' | 'Tristan' |
   // Galar
-  'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
+  // 'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
   'Milo' | 'Nessa' | 'Kabu' | 'Bea' | 'Allister' |
   'Opal' | 'Gordie' | 'Melony' | 'Piers' | 'Raihan' |
   'Hop' | 'Leon' | 'Chairman Rose' | 'Oleana' | 'Marnie' |
-  'Klara' | 'Avery' | 'Mustard' | 'Peony'
+  'Klara' | 'Avery' | 'Mustard' | 'Peony' | 'Bede'
   // Paldea
   // 'Penny' | 'Arven' | 'Nemona' |
   // 'Katy' | 'Brassius' | 'Iono' | 'Kofu' | 'Larry' |
@@ -1130,6 +1130,106 @@ export const PwtDialogs: TPwtDialog = {
     victory: "I won. Cool.",
     defeat: "Humph.",
   },
+  Milo: {
+    intro: "Today is great day for a battle.",
+    victory: "You'll do better next time.",
+    defeat: "Well that was a lot of fun.",
+  },
+  Nessa: {
+    intro: "I can be as strong as a wave at high tide.",
+    victory: "Water crushes all those in its way.",
+    defeat: "I'm left high and dry.",
+  },
+  Kabu: {
+    intro: "Do you have a fire inside of you?",
+    victory: "Your hearth needs more fuel.",
+    defeat: "You shined brightly.",
+  },
+  Bea: {
+    intro: "I have trained hard for this moment.",
+    victory: "Let's celebrate with chocolate.",
+    defeat: "I need some chocolate.",
+  },
+  Allister: {
+    intro: "Ghosts are my friends.",
+    victory: "Are you spooked?",
+    defeat: "Maybe all my advice is old.",
+  },
+  Opal: {
+    intro: "You'd look better wearing pink.",
+    victory: "You should wear something pink.",
+    defeat: "I suppose clothes don't bring you victory.",
+  },
+  Gordie: {
+    intro: "Let's rock and roll.",
+    victory: "Did you like getting crushed?",
+    defeat: "I feel shattered.",
+  },
+  Melony: {
+    intro: "Are you cool in the heat of battle?",
+    victory: "You weren't chill enough.",
+    defeat: "I need a sauna to relax.",
+  },
+  Piers: {
+    intro: "I'm going to make my sister proud.",
+    victory: "That's for you, Marnie!",
+    defeat: "I should just stick to music.",
+  },
+  Raihan: {
+    intro: "Yes, it's me in person. I hope you're ready.",
+    victory: "Let's get a selfie together to commemorate your loss.",
+    defeat: "Let's get a selfie together to commemorate your win.",
+  },
+  Hop: {
+    intro: "I've been training hard.",
+    victory: "I'm one step closer to being the champion.",
+    defeat: "Looks like I need to work even harder.",
+  },
+  Leon: {
+    intro: "I haven't lost a battle once.",
+    victory: "One more win under my belt.",
+    defeat: "I am stunned.",
+  },
+  'Chairman Rose': {
+    intro: "This battle is for everyone at Macro Cosmos.",
+    victory: "Even after that, I'm still full of energy.",
+    defeat: "Well, I can see how you've made it this far.",
+  },
+  Oleana: {
+    intro: "The boss said to battle, so I will.",
+    victory: "A victory for me is a victory for the boss.",
+    defeat: "Grrrr...",
+  },
+  Marnie: {
+    intro: "I'm battling for all of Team Yell.",
+    victory: "I knew I was going to win.",
+    defeat: "I'm going to lose with a smile...",
+  },
+  Klara: {
+    intro: "My Pokémon are ready to sparkle.",
+    victory: "Yippee!",
+    defeat: "You haven't seen my venomous wrath yet.",
+  },
+  Avery: {
+    intro: "Are you scared of trainers with foresight?",
+    victory: "Heh, not a surprising outcome.",
+    defeat: "I haven't forgotten this. I'll beat you next time.",
+  },
+  Mustard: {
+    intro: "I bring discipline to every match.",
+    victory: "Looks like you were outmatched.",
+    defeat: "I think I lost my focus",
+  },
+  Peony: {
+    intro: "Are you ready for an ultra-exciting battle?",
+    victory: "This was a mega win for me.",
+    defeat: "This was a mega loss for me.",
+  },
+  Bede: {
+    intro: "I'm going to win, that's just a fact.",
+    victory: "You didn't stand a chance..",
+    defeat: "Are you serious?!",
+  },
 }
 
 type TPwtSelection = {
@@ -1928,6 +2028,86 @@ export const PwtSelections: TPwtSelection = {
   Gladion: {
     trainerClass: ['ELITE_VILLAIN', 'ACE_TRAINER', 'ALOLA'],
     requirement: CATCH_CHARM_SM,
+  },
+  Milo: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Nessa: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Kabu: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Bea: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Allister: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Opal: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Gordie: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Melony: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Piers: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Raihan: {
+    trainerClass: ['GYM_LEADER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Hop: {
+    trainerClass: ['RIVAL', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Leon: {
+    trainerClass: ['ELITE_FOUR', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  'Chairman Rose': {
+    trainerClass: ['ELITE_VILLAIN', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Oleana: {
+    trainerClass: ['ELITE_VILLAIN', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Marnie: {
+    trainerClass: ['ELITE_VILLAIN', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Klara: {
+    trainerClass: ['ACE_TRAINER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Avery: {
+    trainerClass: ['ACE_TRAINER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Mustard: {
+    trainerClass: ['ACE_TRAINER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Peony: {
+    trainerClass: ['ACE_TRAINER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Bede: {
+    trainerClass: ['RIVAL', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
   },
 }
 
@@ -2868,7 +3048,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Exeggcute
         //Pk.Chikorita
         //Pk.Treecko
-        //Pk.Seedot
+        Pk.Seedot,
         //Pk.Cacnea
         //Pk.Lileep
         //Pk.Turtwig
@@ -2936,7 +3116,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Quilava,
         Pk.Slugma,
         Pk.Houndoom,
-        //Pk.Houndour
+        Pk.Houndour,
         //Pk.Numel
         //Pk.Vulpix
         //Pk.Growltihe
@@ -3057,7 +3237,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Quagsire,
         Pk.Qwilfish,
         Pk.Remoraid,
-        //Pk.spheal
+        Pk.Spheal,
         //Pk.Carvanha
         //Pk.Seel
         //Pk.Shellder
@@ -3275,7 +3455,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Delibird
         //Pk.Tropius
         //Pk.Togetic
-        //Pk.Ledyba
+        Pk.Ledyba,
         //Pk.Natu
         //Pk.Spearow
         //Pk.Pidgeotto
@@ -3453,7 +3633,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Dugtrio
         //Pk.Swinub
         //Pk.Numel
-        //Pk.Baltoy
+        Pk.Baltoy,
         Pk.Vibrava,
         Pk.Piloswine,
         //Pk.Drilbur
@@ -3658,7 +3838,7 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Porygon
         //Pk.Snorlax
         //Pk.Aipom
-        //Pk.Teddiursa
+        Pk.Teddiursa
         //Pk.Stantler
         //Pk.zigzagoon-g
         //Pk.Taillow
@@ -3739,7 +3919,7 @@ export const PwtBattles: TPwtBattle = {
         Pk.Heracross,
         Pk.Shuckle,
         Pk.Scizor,
-        //Pk.Ledyba,
+        Pk.Ledyba,
         //Pk.Spinarak
         //Pk.Pineco,
         //Pk.Paras
@@ -3938,9 +4118,9 @@ export const PwtBattles: TPwtBattle = {
       item: ['energyroot'],
       shadowPokemon: [
         Pk.Meditite,
+        Pk.Baltoy,
         /*
         Metagross
-        Baltoy
         Ralts
         Natu
         Starmie
@@ -4112,8 +4292,8 @@ export const PwtBattles: TPwtBattle = {
         Pk.Piloswine,
         Pk.Sneasel,
         Pk.Delibird,
+        Pk.Spheal,
         /*
-        Spheal
         Seel
         Shellder
         Lapras
@@ -4192,10 +4372,10 @@ export const PwtBattles: TPwtBattle = {
         Pk.Murkrow,
         Pk.Absol,
         Pk.Houndoom,
+        Pk.Poochyena,
+        Pk.Houndour,
         /*
         Tyranitar
-        Houndour
-        Poochyena
         Carvanha
         Sableye
         Ratata-A
@@ -9710,7 +9890,7 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Urshifu, {variant:5,form:'rapid_strike'}),
     },]
-  },
+  },*/
   Milo: {
     allPokemon: [{
       species: Pokemon(P.Shiftry, {variant:1}),
@@ -9730,9 +9910,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Appletun, {variant:1, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
-  // Leafage
+    },],
+    prizes: {
+      item: ['tm-Leafage'],
+      pokegearId: gold10P('PKGR_MILO', 'PKGR_MILO_GOLD'),
+    }
+  },
   Nessa: {
     allPokemon: [{
       species: Pokemon(P.Golisopod, {variant:2}),
@@ -9754,8 +9937,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       // Pokemon Adventures
       species: Pokemon(P.Barraskewda, {variant:2}),
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Razor Shell'],
+      pokegearId: gold10P('PKGR_NESSA', 'PKGR_NESSA_GOLD'),
+    }
+  },
   // Razor Shell
   Kabu: {
     allPokemon: [{
@@ -9769,8 +9956,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Centiskorch, {variant:3, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Flame Wheel'],
+      pokegearId: gold10P('PKGR_KABU', 'PKGR_KABU_GOLD'),
+    }
+  },
   // Flame Wheel
   Bea: {
     allPokemon: [{
@@ -9792,8 +9983,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       // anime
       species: Pokemon(P.Pangoro, {variant:4}),
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Body Press'],
+      pokegearId: gold10P('PKGR_BEA', 'PKGR_BEA_GOLD'),
+    }
+  },
   // Body Press
   Allister: {
     allPokemon: [{
@@ -9813,8 +10008,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       // manga
       species: Pokemon(P.Drakloak, {variant:4}),
-    },]
-  }
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_ALLISTER', 'PKGR_ALLISTER_GOLD'),
+    }
+  },
   Bede: {
     allPokemon: [{
       species: Pokemon(P.Mawile, {variant:1}),
@@ -9835,8 +10034,12 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'dynamaxband'
     },{
       species: Pokemon(P.Iron_Valiant, {variant:1}),
-    },]
-  }
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_BEDE', 'PKGR_BEDE_GOLD'),
+    }
+  },
   Opal: {
     allPokemon: [{
       species: Pokemon(P.Weezing, {variant:4,form:'galarian'}),
@@ -9847,8 +10050,12 @@ export const PwtBattles: TPwtBattle = {
       heldItem: 'dynamaxband'
     },{
       species: Pokemon(P.Mawile, {variant:4}),
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Draining Kiss'],
+      pokegearId: gold10P('PKGR_OPAL', 'PKGR_OPAL_GOLD'),
+    }
+  },
   // draining kiss
   Gordie: {
     allPokemon: [{
@@ -9862,8 +10069,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Coalossal, {variant:2, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Mud Shot'],
+      pokegearId: gold10P('PKGR_GORDIE', 'PKGR_GORDIE_GOLD'),
+    }
+  },
   Melony: {
     allPokemon: [{
       species: Pokemon(P.Frosmoth, {variant:2}),
@@ -9876,8 +10087,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Lapras, {variant:2, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Icicle Spear'],
+      pokegearId: gold10P('PKGR_MELONY', 'PKGR_MELONY_GOLD'),
+    }
+  },
   // mud shot
   Piers: {
     allPokemon: [{
@@ -9890,8 +10105,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Toxtricity, {variant:3,form:'low_key'}),
     },{
       species: Pokemon(P.Obstagoon, {variant:3}),
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Beat Up'],
+      pokegearId: gold10P('PKGR_PIERS', 'PKGR_PIERS_GOLD'),
+    }
+  },
   Marnie: {
     allPokemon: [{
       species: Pokemon(P.Liepard, {variant:3}),
@@ -9904,8 +10123,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Grimmsnarl, {variant:3, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MARNIE', 'PKGR_MARNIE_GOLD'),
+    },
+  },
   // beat up
   Raihan: {
     allPokemon: [{
@@ -9921,8 +10144,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Duraludon, {variant:4, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
+    },],
+    prizes: {
+      item: ['tm-Twister'],
+      pokegearId: gold10P('PKGR_RAIHAN', 'PKGR_RAIHAN_GOLD'),
+    }
+  },
   // twister
   // payback
   // icicle spear
@@ -9946,8 +10173,12 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Corviknight, {variant:5, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_HOP', 'PKGR_HOP_GOLD'),
+    }
+  },
   Leon: {
     allPokemon: [{
       species: Pokemon(P.Aegislash, {variant:5}),
@@ -9968,31 +10199,43 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Charizard, {variant:5, gmax: true}),
       heldItem: 'dynamaxband'
-    },]
-  }
-  Sordward: {
-    allPokemon: [{
-      species: Pokemon(P.Sirfetchd, {variant: 1}),
-    },{
-      species: Pokemon(P.Golisopod, {variant: 1}),
-    },{
-      species: Pokemon(P.Doublade, {variant: 1}),
-    },{
-      species: Pokemon(P.Bisharp, {variant: 1}),
-    },]
-  }
-Sordward: {
-    allPokemon: [{
-      species: Pokemon(P.Sirfetchd, {variant: 2}),
-    },{
-      species: Pokemon(P.Bronzong, {variant: 2}),
-    },{
-      species: Pokemon(P.Falinks, {variant: 2}),
-    },{
-      species: Pokemon(P.Klinklang, {variant: 2}),
-    },]
-  }
-Klara: {
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_LEON', 'PKGR_LEON_GOLD'),
+    }
+  },
+  // Sordward: {
+  //   allPokemon: [{
+  //     species: Pokemon(P.Sirfetchd, {variant: 1}),
+  //   },{
+  //     species: Pokemon(P.Golisopod, {variant: 1}),
+  //   },{
+  //     species: Pokemon(P.Doublade, {variant: 1}),
+  //   },{
+  //     species: Pokemon(P.Bisharp, {variant: 1}),
+  //   },],
+  //   prizes: {
+  //     item: [],
+  //     pokegearId: gold10P('PKGR_SORDWARD', 'PKGR_SORDWARD_GOLD'),
+  //   }
+  // },
+  // Shieldbert: {
+  //   allPokemon: [{
+  //     species: Pokemon(P.Sirfetchd, {variant: 2}),
+  //   },{
+  //     species: Pokemon(P.Bronzong, {variant: 2}),
+  //   },{
+  //     species: Pokemon(P.Falinks, {variant: 2}),
+  //   },{
+  //     species: Pokemon(P.Klinklang, {variant: 2}),
+  //   },],
+  //   prizes: {
+  //     item: [],
+  //     pokegearId: gold10P('PKGR_SHIELDBERT', 'PKGR_SHIELDBERT_GOLD'),
+  //   }
+  // },
+  Klara: {
     allPokemon: [{
       species: Pokemon(P.Slowking, {variant: 3,form:'galarian'}),
     },{
@@ -10004,9 +10247,13 @@ Klara: {
     },{
       species: Pokemon(P.Slowbro, {variant: 3,form:'galarian'}),
       heldItem: 'dynamaxband'
-    },]
-  }
-Avery: {
+    },],
+    prizes: {
+      item: ['galaricatwig'],
+      pokegearId: gold10P('PKGR_KLARA', 'PKGR_KLARA_GOLD'),
+    }
+  },
+  Avery: {
     allPokemon: [{
       species: Pokemon(P.Slowbro, {variant: 4,form:'galarian'}),
     },{
@@ -10018,9 +10265,13 @@ Avery: {
     },{
       species: Pokemon(P.Slowking, {variant: 4,form:'galarian'}),
       heldItem: 'dynamaxband'
-    },]
-  }
-Mustard: {
+    },],
+    prizes: {
+      item: ['galaricatwig'],
+      pokegearId: gold10P('PKGR_AVERY', 'PKGR_AVERY_GOLD'),
+    }
+  },
+  Mustard: {
     allPokemon: [{
       species: Pokemon(P.Mienshao, {variant:5}),
     },{
@@ -10037,9 +10288,13 @@ Mustard: {
     },{
       species: Pokemon(P.Urshifu, {variant:5,form:'rapid_strike',gmax:true}),
       heldItem: 'dynamaxband'
-    },]
-  }
-Peony: {
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_MUSTARD', 'PKGR_MUSTARD_GOLD'),
+    }
+  },
+  Peony: {
     allPokemon: [{
       species: Pokemon(P.Perrserker, {variant:5}),
     },{
@@ -10051,9 +10306,48 @@ Peony: {
     },{
       species: Pokemon(P.Copperajah, {variant:5,gmax:true}),
       heldItem: 'dynamaxband'
-    },]
-  }
-  */
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_PEONY', 'PKGR_PEONY_GOLD'),
+    }
+  },
+  'Chairman Rose': {
+    allPokemon: [{
+      species: Pokemon(P.Perrserker, {variant:1}),
+    },{
+      species: Pokemon(P.Ferrothorn, {variant:1}),
+    },{
+      species: Pokemon(P.Escavalier, {variant:1}),
+    },{
+      species: Pokemon(P.Klinklang, {variant:1}),
+    },{
+      species: Pokemon(P.Copperajah, {variant:1,gmax:true}),
+      heldItem: 'dynamaxband'
+    },],
+    prizes: {
+      item: ['wishingpiece'],
+      pokegearId: gold10P('PKGR_CHAIRMAN_ROSE', 'PKGR_CHAIRMAN_ROSE_GOLD'),
+    }
+  },
+  Oleana: {
+    allPokemon: [{
+      species: Pokemon(P.Froslass, {variant:1}),
+    },{
+      species: Pokemon(P.Tsareena, {variant:1}),
+    },{
+      species: Pokemon(P.Salazzle, {variant:1}),
+    },{
+      species: Pokemon(P.Milotic, {variant:1}),
+    },{
+      species: Pokemon(P.Garbodor, {variant:1,gmax:true}),
+      heldItem: 'dynamaxband'
+    },],
+    prizes: {
+      item: ['nugget'],
+      pokegearId: gold10P('PKGR_OLEANA', 'PKGR_OLEANA_GOLD'),
+    }
+  },
   //#region End Trainer
 }
 
@@ -11817,6 +12111,206 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Gladion',
         `An expert Pokémon trainer from Alola.`)
   },
+  PKGR_MILO: {
+    key: 'milo', name: 'Milo', subtitle: 'Gym Leader',
+    body: 'Grass-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/milo-silver.png',
+    pic: '/images/sprites/quests/face-milo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Milo',
+        `A Grass-type gym leader from Galar.`)
+  },
+  PKGR_NESSA: {
+    key: 'nessa', name: 'Nessa', subtitle: 'Gym Leader',
+    body: 'Water-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/nessa-silver.png',
+    pic: '/images/sprites/quests/face-nessa.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Nessa',
+        `A Water-type gym leader from Galar.`)
+  },
+  PKGR_KABU: {
+    key: 'kabu', name: 'Kabu', subtitle: 'Gym Leader',
+    body: 'Fire-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/kabu-silver.png',
+    pic: '/images/sprites/quests/face-kabu.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Kabu',
+        `A Fire-type gym leader from Galar.`)
+  },
+  PKGR_BEA: {
+    key: 'bea', name: 'Bea', subtitle: 'Gym Leader',
+    body: 'Fighting-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/bea-silver.png',
+    pic: '/images/sprites/quests/face-bea.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Bea',
+        `A Fighting-type gym leader from Galar.`)
+  },
+  PKGR_ALLISTER: {
+    key: 'allister', name: 'Allister', subtitle: 'Gym Leader',
+    body: 'Ghost-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/allister-silver.png',
+    pic: '/images/sprites/quests/face-allister.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Allister',
+        `A Ghost-type gym leader from Galar.`)
+  },
+  PKGR_OPAL: {
+    key: 'opal', name: 'Opal', subtitle: 'Gym Leader',
+    body: 'Fairy-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/opal-silver.png',
+    pic: '/images/sprites/quests/face-opal.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Opal',
+        `A Fairy-type gym leader from Galar.`)
+  },
+  PKGR_GORDIE: {
+    key: 'gordie', name: 'Gordie', subtitle: 'Gym Leader',
+    body: 'Rock-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/gordie-silver.png',
+    pic: '/images/sprites/quests/face-gordie.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Gordie',
+        `A Rock-type gym leader from Galar.`)
+  },
+  PKGR_MELONY: {
+    key: 'melony', name: 'Melony', subtitle: 'Gym Leader',
+    body: 'Grass-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/melony-silver.png',
+    pic: '/images/sprites/quests/face-melony.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Melony',
+        `A Grass-type gym leader from Galar.`)
+  },
+  PKGR_PIERS: {
+    key: 'piers', name: 'Piers', subtitle: 'Gym Leader',
+    body: 'Dark-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/piers-silver.png',
+    pic: '/images/sprites/quests/face-piers.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Piers',
+        `A Dark-type gym leader from Galar.`)
+  },
+  PKGR_RAIHAN: {
+    key: 'raihan', name: 'Raihan', subtitle: 'Gym Leader',
+    body: 'Dragon-type gym leader of Galar.',
+    color: 'silver', image: '/images/sprites/trading/raihan-silver.png',
+    pic: '/images/sprites/quests/face-raihan.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Raihan',
+        `A Dragon-type gym leader from Galar.`)
+  },
+  PKGR_HOP: {
+    key: 'hop', name: 'Hop', subtitle: 'Rival',
+    body: 'The ambitious younger brother of Leon.',
+    color: 'silver', image: '/images/sprites/trading/hop-silver.png',
+    pic: '/images/sprites/quests/face-hop.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Hop',
+        `A trainer from the Galar region.`)
+  },
+  PKGR_LEON: {
+    key: 'leon', name: 'Leon', subtitle: 'Champion',
+    body: 'The undefeated champion of Galar.',
+    color: 'silver', image: '/images/sprites/trading/leon-silver.png',
+    pic: '/images/sprites/quests/face-leon.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Leon',
+        `The undefeated champion of Galar.`)
+  },
+  PKGR_CHAIRMAN_ROSE: {
+    key: 'rose', name: 'Chairman Rose', subtitle: 'Macro Cosmos',
+    body: 'CEO of Macro Cosmos.',
+    color: 'silver', image: '/images/sprites/trading/rose-silver.png',
+    pic: '/images/sprites/quests/face-rose.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Rose',
+        `The CEO of Macro Cosmos in the Galar region.`)
+  },
+  PKGR_OLEANA: {
+    key: 'oleana', name: 'Oleana', subtitle: 'Macro Cosmos',
+    body: 'The loyal VP of Macro Cosmos.',
+    color: 'silver', image: '/images/sprites/trading/oleana-silver.png',
+    pic: '/images/sprites/quests/face-oleana.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Oleana',
+        `A VP of Macro Cosmos in the Galar region.`)
+  },
+  PKGR_MARNIE: {
+    key: 'marnie', name: 'Marnie', subtitle: 'Team Yell',
+    body: 'The reason for Team Yell.',
+    color: 'silver', image: '/images/sprites/trading/marnie-silver.png',
+    pic: '/images/sprites/quests/face-marnie.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Marnie',
+        `A young trainer who is followed by the annoying Team Yell.`)
+  },
+  PKGR_KLARA: {
+    key: 'klara', name: 'Klara', subtitle: 'Isle of Armor',
+    body: 'A Poison-type expert.',
+    color: 'silver', image: '/images/sprites/trading/klara-silver.png',
+    pic: '/images/sprites/quests/face-klara.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Klara',
+        `A Poison-type Pokemon trainer.`)
+  },
+  PKGR_AVERY: {
+    key: 'avery', name: 'Avery', subtitle: 'Isle of Armor',
+    body: 'A Psychic-type expert.',
+    color: 'silver', image: '/images/sprites/trading/avery-silver.png',
+    pic: '/images/sprites/quests/face-avery.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Avery',
+        `A Psychic-type Pokemon trainer.`)
+  },
+  PKGR_MUSTARD: {
+    key: 'mustard', name: 'Mustard', subtitle: 'Isle of Armor',
+    body: 'Head of a small dojo.',
+    color: 'silver', image: '/images/sprites/trading/mustard-silver.png',
+    pic: '/images/sprites/quests/face-mustard.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mustard',
+        `The head of a small dojo who trains Kubfu.`)
+  },
+  PKGR_PEONY: {
+    key: 'peony', name: 'Peony', subtitle: 'Crown Tundra',
+    body: 'An adventurous explorer-slash-dad.',
+    color: 'silver', image: '/images/sprites/trading/peony-silver.png',
+    pic: '/images/sprites/quests/face-peony.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Peony',
+        `A dad and explorer who enjoys dad jokes.`)
+  },
+  PKGR_BEDE: {
+    key: 'bede', name: 'Bede', subtitle: 'Rival',
+    body: 'A challenger of Galar\'s gyms.',
+    color: 'silver', image: '/images/sprites/trading/bede-silver.png',
+    pic: '/images/sprites/quests/face-bede.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Bede',
+        `A mean Pokemon trainer. He was an orphan before being taken in by Chairman Rose.`)
+  },
   /*
   */
 }
@@ -12231,6 +12725,83 @@ TradingCardRegistry['PKGR_GLADION_GOLD'] = buildGoldCard('PKGR_GLADION',
   undefined,
   '/images/sprites/trading/gladion-gold.png'
 )
+TradingCardRegistry['PKGR_MILO_GOLD'] = buildGoldCard('PKGR_MILO',
+  undefined,
+  '/images/sprites/trading/milo-gold.png'
+)
+TradingCardRegistry['PKGR_NESSA_GOLD'] = buildGoldCard('PKGR_NESSA',
+  undefined,
+  '/images/sprites/trading/nessa-gold.png'
+)
+TradingCardRegistry['PKGR_KABU_GOLD'] = buildGoldCard('PKGR_KABU',
+  undefined,
+  '/images/sprites/trading/kabu-gold.png'
+)
+TradingCardRegistry['PKGR_BEA_GOLD'] = buildGoldCard('PKGR_BEA',
+  undefined,
+  '/images/sprites/trading/bea-gold.png'
+)
+TradingCardRegistry['PKGR_ALLISTER_GOLD'] = buildGoldCard('PKGR_ALLISTER',
+  undefined,
+  '/images/sprites/trading/allister-gold.png'
+)
+TradingCardRegistry['PKGR_OPAL_GOLD'] = buildGoldCard('PKGR_OPAL',
+  undefined,
+  '/images/sprites/trading/opal-gold.png'
+)
+TradingCardRegistry['PKGR_GORDIE_GOLD'] = buildGoldCard('PKGR_GORDIE',
+  undefined,
+  '/images/sprites/trading/gordie-gold.png'
+)
+TradingCardRegistry['PKGR_MELONY_GOLD'] = buildGoldCard('PKGR_MELONY',
+  undefined,
+  '/images/sprites/trading/melony-gold.png'
+)
+TradingCardRegistry['PKGR_PIERS_GOLD'] = buildGoldCard('PKGR_PIERS',
+  undefined,
+  '/images/sprites/trading/piers-gold.png'
+)
+TradingCardRegistry['PKGR_RAIHAN_GOLD'] = buildGoldCard('PKGR_RAIHAN',
+  undefined,
+  '/images/sprites/trading/raihan-gold.png'
+)
+TradingCardRegistry['PKGR_HOP_GOLD'] = buildGoldCard('PKGR_HOP',
+  undefined,
+  '/images/sprites/trading/hop-gold.png'
+)
+TradingCardRegistry['PKGR_LEON_GOLD'] = buildGoldCard('PKGR_LEON',
+  undefined,
+  '/images/sprites/trading/leon-gold.png'
+)
+TradingCardRegistry['PKGR_CHAIRMAN_ROSE_GOLD'] = buildGoldCard('PKGR_CHAIRMAN_ROSE',
+  undefined,
+  '/images/sprites/trading/rose-gold.png'
+)
+TradingCardRegistry['PKGR_OLEANA_GOLD'] = buildGoldCard('PKGR_OLEANA')
+TradingCardRegistry['PKGR_MARNIE_GOLD'] = buildGoldCard('PKGR_MARNIE',
+  undefined,
+  '/images/sprites/trading/marnie-gold.png'
+)
+TradingCardRegistry['PKGR_KLARA_GOLD'] = buildGoldCard('PKGR_KLARA',
+  undefined,
+  '/images/sprites/trading/klara-gold.png'
+)
+TradingCardRegistry['PKGR_AVERY_GOLD'] = buildGoldCard('PKGR_AVERY',
+  undefined,
+  '/images/sprites/trading/avery-gold.png'
+)
+TradingCardRegistry['PKGR_MUSTARD_GOLD'] = buildGoldCard('PKGR_MUSTARD',
+  undefined,
+  '/images/sprites/trading/mustard-gold.png'
+)
+TradingCardRegistry['PKGR_PEONY_GOLD'] = buildGoldCard('PKGR_PEONY',
+  undefined,
+  '/images/sprites/trading/peony-gold.png'
+)
+TradingCardRegistry['PKGR_BEDE_GOLD'] = buildGoldCard('PKGR_BEDE',
+  undefined,
+  '/images/sprites/trading/bede-gold.png'
+)
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A']),
@@ -12257,4 +12828,12 @@ export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   winona: Pokemon(P.Taillow, {variant: 1}, [], [], ['V']),
   tate: Pokemon(P.Ralts, {variant: 1}, [], [], ['W']),
   juan: Pokemon(P.Feebas, {variant: 1}, [], [], ['X']),
+  roark: Pokemon(P.Cranidos, {variant: 1}, [], [], ['a']),
+  gardenia: Pokemon(P.Cherubi, {variant: 1}, [], [], ['b']),
+  maylene: Pokemon(P.Meditite, {variant: 1}, [], [], ['c']),
+  crasherwake: Pokemon(P.Buizel, {variant: 1}, [], [], ['d']),
+  fatina: Pokemon(P.Drifloon, {variant: 1}, [], [], ['e']),
+  byron: Pokemon(P.Shieldon, {variant: 1}, [], [], ['f']),
+  candice: Pokemon(P.Snover, {variant: 1}, [], [], ['g']),
+  volkner: Pokemon(P.Shinx, {variant: 1}, [], [], ['h']),
 }

@@ -435,6 +435,7 @@ export const galarBuilder = {
       ['Lash Out', 'Yawn'],
       ['Zen Headbutt', 'Work Up'],
       ['Powder Snow', 'Rock Slide', 'Taunt'],
+      ['Rage', 'Encore'],
     ],
   }),
   'potw-555-galarian': ensurePkmnBuilder({
@@ -460,6 +461,7 @@ export const galarBuilder = {
       ['Lash Out', 'Yawn'],
       ['Ice Punch', 'Thunder Punch', 'Focus Energy'],
       ['Rock Slide', 'Taunt'],
+      ['Power-Up Punch', 'Encore'],
     ],
   }),
   'potw-555-galarian_zen': ensurePkmnBuilder({
@@ -485,6 +487,7 @@ export const galarBuilder = {
       ['Lash Out', 'Will-O-Wisp'],
       ['Zen Headbutt', 'Bulk Up'],
       ['Rock Slide', 'Taunt'],
+      ['Power-Up Punch', 'Encore'],
     ],
   }),
   'potw-562-galarian': ensurePkmnBuilder({
@@ -2105,6 +2108,7 @@ export const galarBuilder = {
       ['Pin Missile', 'Toxic Spikes'],
       ['Liquidation', 'Spikes'],
       ['Discharge', 'Muddy Water', 'Recover'],
+      ['Reversal', 'Curse'],
     ],
   }),
   'potw-872': ensurePkmnBuilder({
@@ -2249,6 +2253,7 @@ export const galarBuilder = {
       ['Mystical Fire', 'Ally Switch'],
       ['Signal Beam', 'Psychic Terrain'],
       ['Hyper Voice', 'Dazzling Gleam', 'Heal Pulse'],
+      ['Pay Day', 'Draining Kiss', 'Psycho Shift'],
     ],
   }),
   'potw-876-male': ensurePkmnBuilder({
@@ -2273,6 +2278,7 @@ export const galarBuilder = {
       ['Mystical Fire', 'Ally Switch'],
       ['Signal Beam', 'Psychic Terrain'],
       ['Hyper Voice', 'Dazzling Gleam', 'Heal Pulse'],
+      ['Pay Day', 'Draining Kiss', 'Psycho Shift'],
     ],
   }),
   'potw-876-female': ensurePkmnBuilder({
@@ -2297,6 +2303,7 @@ export const galarBuilder = {
       ['Mystical Fire', 'Trick Room'],
       ['Signal Beam', 'Play Nice'],
       ['Hyper Voice', 'Disarming Voice', 'Heal Pulse'],
+      ['Pay Day', 'Draining Kiss', 'Psycho Shift'],
     ],
   }),
   'potw-877': ensurePkmnBuilder({
@@ -2321,6 +2328,7 @@ export const galarBuilder = {
       ['Ice Fang', 'Electric Terrain'],
       ['Outrage', 'Tickle'],
       ['Snarl', 'Uproar', 'Tail Whip'],
+      ['Revenge', 'Parting Shot'],
     ],
   }),
   'potw-877-hangry': ensurePkmnBuilder({
@@ -2343,6 +2351,7 @@ export const galarBuilder = {
       ['Ice Fang', 'Electric Terrain'],
       ['Outrage', 'Parting Shot'],
       ['Snarl', 'Uproar', 'Leer'],
+      ['Super Fang', 'Eerie Impulse'],
     ],
   }),
   'potw-878': ensurePkmnBuilder({
