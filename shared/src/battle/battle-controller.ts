@@ -459,6 +459,8 @@ export function attack(params: AttackParams): Log {
     log.add(`${target.title} fainted!`)
   }
 
+  const statusLog = new Log()
+  const tempStatusLog = new Log();
   // Will this fail once and not for others? I don't think so?
   log.push(move.onBeforeMove?.(moveInput))
   if (caster.conditions) {
@@ -476,8 +478,6 @@ export function attack(params: AttackParams): Log {
   log.add(`${prefix} ${caster.title} used ${move.name}`)
   log.debug(`target: ${target.species}`) //fixme
 
-  const statusLog = new Log()
-  const tempStatusLog = new Log();
   const effectArray: {accuracy: number, failed: boolean}[] = []
   const originalAccuracy = move.accuracy
   // This might be verbose
@@ -558,13 +558,17 @@ export function attack(params: AttackParams): Log {
   } else {
     // Damage-dealing move
     // Adjust move power based on the number of targets
-    const many = targetList.filter(t => t).length > 1
+    const filteredTargetList = targetList.filter(t => t &&
+      t.fainted === false &&
+      t.currentHp > 0
+    ) 
+    const many = filteredTargetList.length > 1
     if (many) {
       move.power /= targetList.length
       move.power *= (targetList.length > 1 ? 1.2 : 1)
     }
     let onAfterMoveOnce = true
-    targetList.forEach((target) => {
+    filteredTargetList.forEach((target) => {
       log.debug('targetList.forEach ' + target?.species)
       if (!target) return // This target is undefined
       // Setup the target

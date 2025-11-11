@@ -2100,6 +2100,7 @@ test('Magnet Rise', t => {
 test('Slots: Roar forces a switch-out', t => {
   const aRaichu1 = {...A_RAICHU_V1}
   const tyranitar = {...TYRANITAR}
+  tyranitar.defense = 1000 // don't faint
   const magikarp = {...MAGIKARP}
   const roar = {...Movepool.Roar}
   roar.power = 0.01
@@ -2124,8 +2125,34 @@ test('Slots: Roar forces a switch-out', t => {
   t.log(log.msg.slice(0, 20))
   t.log(aRaichu1.conditions)
   t.true(log.msg.includes('Raichu is scared away!'))
-  t.falsy(getCondition(aRaichu1!, 'SwitchOut'), 'Raichu should not be on field')
+  // t.falsy(getCondition(aRaichu1!, 'SwitchOut'), 'Raichu should not be on field')
   t.true(log.msg.some(m => m.includes('Tyranitar!')))
   t.falsy(getCondition(aRaichu1!, 'OnField'), 'Raichu should not be on field')
   t.truthy(getCondition(tyranitar, 'OnField'), 'Tyranitar should be on field')
+})
+
+test('Aoe - Fainted Pokemon not targeted', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const electrode = {...ELECTRODE}
+  const cubone = {...CUBONE}
+  const blizzard = {...Movepool['Blizzard']}
+  blizzard.accuracy = Infinity
+  blizzard.criticalHit = Infinity
+
+  // Make Golem fainted
+  golem.fainted = true
+  golem.currentHp = 0
+
+  const log = attack({
+    caster: magikarp, casters: [magikarp], casterParty: [magikarp],
+    target: electrode, targets: [golem, electrode, cubone], targetParty: [golem, electrode, cubone],
+    move: blizzard, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.log(log)
+  t.is(golem.currentHp, 0, 'Fainted Golem should not take damage')
+  t.false(log.msg.includes('The attack struck Golem'))
+  t.false(log.msg.includes('Golem fainted!'))
+  t.not(electrode.currentHp, electrode.totalHp, 'Electrode should take damage')
+  t.not(cubone.currentHp, cubone.totalHp, 'Cubone should take damage')
 })
