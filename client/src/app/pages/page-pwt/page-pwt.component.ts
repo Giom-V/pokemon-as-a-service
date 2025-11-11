@@ -322,7 +322,7 @@ export class PagePwtComponent implements OnInit, OnDestroy {
         }
         cardProgressMap[tc][1]++
       })
-      if (key.includes('GOLD')) {
+      if (key.includes('_GOLD')) {
         if (hasCard) {
           cardProgressMap['Gold Cards'][0]++
         }
