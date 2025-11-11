@@ -277,6 +277,10 @@ export class PokedexDialog implements OnInit, OnDestroy {
     }
   }
 
+  eggGroupIcon(eggGroup: string) {
+    return `egg-${eggGroup.toLowerCase()}`
+  }
+
   close() {
     this.dialogs.closePokedex()
   }

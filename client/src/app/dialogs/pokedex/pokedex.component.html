@@ -258,6 +258,7 @@
       <strong>Egg Groups:</strong>
       <br>
       <span *ngFor="let item of eggGroup">
+        <mat-icon [svgIcon]="eggGroupIcon(item)"></mat-icon>
         {{item}}
       </span>
       <br><br>
