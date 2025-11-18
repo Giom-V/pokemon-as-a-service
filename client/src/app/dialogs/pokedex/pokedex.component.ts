@@ -160,6 +160,8 @@ export class PokedexDialog implements OnInit, OnDestroy {
     console.debug('pkmn key', this.key)
     if (Array.isArray(this.pokemon.eggBase)) {
       this.eggBase = [...this.pokemon.eggBase]
+    } else if (!this.pokemon.eggBase) {
+      this.eggBase = []
     } else {
       this.eggBase = [this.pokemon.eggBase]
     }
@@ -168,6 +170,8 @@ export class PokedexDialog implements OnInit, OnDestroy {
     this.eggBase = this.eggBase.filter(x => x).map(x => Badge.fromLegacy(x).toString())
     if (Array.isArray(this.pokemon.eggGroup)) {
       this.eggGroup = [...this.pokemon.eggGroup]
+    } else if (!this.pokemon.eggGroup) {
+      this.eggGroup = []
     } else {
       this.eggGroup = [this.pokemon.eggGroup]
     }

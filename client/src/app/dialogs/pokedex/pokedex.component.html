@@ -257,18 +257,22 @@
 
       <strong>Egg Groups:</strong>
       <br>
-      <span *ngFor="let item of eggGroup">
-        <mat-icon [svgIcon]="eggGroupIcon(item)"></mat-icon>
-        {{item}}
-      </span>
+      <div *ngIf="eggGroup">
+        <span *ngFor="let item of eggGroup">
+          <mat-icon [svgIcon]="eggGroupIcon(item)"></mat-icon>
+          {{item}}
+        </span>
+      </div>
       <br><br>
 
       <strong>Egg Species</strong>
       <br>
-      <span *ngFor="let item of eggBase">
-        <sprite-pokemon badge="{{item}}">
-        </sprite-pokemon>
-      </span>
+      <div *ngIf="eggBase">
+        <span *ngFor="let item of eggBase">
+          <sprite-pokemon badge="{{item}}">
+          </sprite-pokemon>
+        </span>
+      </div>
     </mat-tab>
 
     <mat-tab *ngIf="unlocked.mega && hasMega" label="Mega Evolution">
