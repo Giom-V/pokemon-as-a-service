@@ -344,3 +344,35 @@ test('Shadow Pokemon in PWT listings have shadow moves', t => {
     }
   }
 })
+
+test('Every Pokemon should have a battle tier', t => {
+  const errors: string[] = []
+  for (const [key, pkmn] of Object.entries(Pkmn.datastore) as [string, PokemonDocBuilder][]) {
+    if (pkmn.tiers === undefined) {
+      errors.push(`${key} / ${pkmn.species} has no tiers`)
+    }
+  }
+  t.log(errors)
+  /**
+   * The following Pokemon have no tiers
+   * 1. Grovyle
+   * 2. Combusken
+   * 3. Marshtomp
+   * These will be added in Lumiose DLC
+   * 4. Silcoon
+   * 5. Cascoon
+   */
+  t.is(errors.length, 5)
+})
+
+// test('Correctly added every Pokemon to tier', t => {
+//   const keysLumioseCup: string[] = []
+//   for (const [key, pkmn] of Object.entries(Pkmn.datastore) as [string, PokemonDocBuilder][]) {
+//     if (pkmn.tiers?.includes('Lumiose Cup')) {
+//       keysLumioseCup.push(key)
+//     }
+//   }
+//   t.log(keysLumioseCup)
+//   t.is(keysLumioseCup.length, 231)
+// })
+

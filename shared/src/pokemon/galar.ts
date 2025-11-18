@@ -2065,7 +2065,7 @@ export const galarBuilder = {
   }),
   'potw-870': ensurePkmnBuilder({
     species: 'Falinks', type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/], shiny: 'WILD',
     weight: 62,
     eggBase: 'potw-870', eggGroup: ['Fairy', 'Mineral'], eggCycles: 25,
     pokedex: `Five of them are troopers, and one is the brass. The brass's orders are absolute.`,

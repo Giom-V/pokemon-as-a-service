@@ -34,7 +34,7 @@ export const johtoBuilder = {
       ['Solar Blade', 'Stomping Tantrum', 'Grassy Terrain'],
     ],
     shadowMoves: ['Shadow Rush'],
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 6.4,
   }),
   "potw-153": ensurePkmnBuilder({
@@ -73,6 +73,7 @@ export const johtoBuilder = {
     shadowMoves: ['Shadow Rush'],
     release: 'greatball',
     shiny: 'WILD', weight: 15.8,
+    tiers: [/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
   }),
   "potw-154": ensurePkmnBuilder({
     "spAttack": 83,
@@ -115,7 +116,7 @@ export const johtoBuilder = {
     },
     shadowMoves: ['Shadow Rush'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup'],
+    tiers: ['Traditional', 'Crystal Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 100.5,
     syncableForms: ['illumina'], needForm: false,
   }),
@@ -266,7 +267,7 @@ export const johtoBuilder = {
       ['Waterfall', 'Psychic Fangs', 'Water Sport'],
     ],
     shadowMoves: ['Shadow Rush'],
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 9.5,
   }),
   "potw-159": ensurePkmnBuilder({
@@ -307,6 +308,7 @@ export const johtoBuilder = {
     shadowMoves: ['Shadow Rush'],
     release: 'greatball',
     shiny: 'WILD', weight: 25,
+    tiers: [/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
   }),
   "potw-160": ensurePkmnBuilder({
     "spAttack": 79,
@@ -344,7 +346,7 @@ export const johtoBuilder = {
     ],
     shadowMoves: ['Shadow Rush'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup'],
+    tiers: ['Traditional', 'Crystal Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 88.8,
     mega: {
       type2: 'Dragon',
@@ -601,7 +603,7 @@ export const johtoBuilder = {
     "defense": 40,
     "type1": "Bug",
     "levelTo": "potw-168",
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup', 'Prime Cup'],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 8.5,
   }),
   "potw-168": ensurePkmnBuilder({
@@ -634,7 +636,7 @@ export const johtoBuilder = {
       ['Acid', 'X-Scissor', 'Shadow Sneak', 'Toxic'],
     ],
     shadowMoves: ['Shadow Blitz', 'Shadow Mist'],
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 33.5,
   }),
   "potw-169": ensurePkmnBuilder({
@@ -776,7 +778,7 @@ export const johtoBuilder = {
     "attack": 40,
     "defense": 15,
     "type1": "Electric",
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], levelTo: 'potw-025',
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/], levelTo: 'potw-025',
     shiny: 'WILD', weight: 2, eggCycles: 10,
     needForm: false, syncableForms: ['spiky'],
   }),
@@ -841,7 +843,7 @@ export const johtoBuilder = {
       ['Bubble', 'Heal Pulse'],
       ['Seismic Toss', 'Spotlight']
     ],
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'], levelTo: 'potw-035',
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/], levelTo: 'potw-035',
     shiny: 'WILD', weight: 3, eggCycles: 10,
   }),
   "potw-174": ensurePkmnBuilder({
@@ -1059,7 +1061,7 @@ export const johtoBuilder = {
     "pokedex": "It stores lots of air in its soft fur, allowing it to stay cool in summer and warm in winter.",
     "speed": 35,
     "eggBase": "potw-179", eggCycles: 20,
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 7.8,
   }),
   "potw-180": ensurePkmnBuilder({
@@ -1099,7 +1101,7 @@ export const johtoBuilder = {
     "eggBase": "potw-179", eggCycles: 20,
     release: 'greatball',
     shiny: 'WILD', weight: 13.3,
-    tiers: ['Ultra Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Ultra Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
   }),
   "potw-181": ensurePkmnBuilder({
     "defense": 85,
@@ -1136,7 +1138,7 @@ export const johtoBuilder = {
     "hp": 90,
     "attack": 75,
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 61.5,
     mega: {
       type2: 'Dragon',
@@ -1686,7 +1688,7 @@ export const johtoBuilder = {
     "eggBase": "potw-133", eggCycles: 20,
     eggGroup: ['Field'],
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 26.5,
   }),
   "potw-197": ensurePkmnBuilder({
@@ -1722,7 +1724,7 @@ export const johtoBuilder = {
     "hp": 95,
     "attack": 65,
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 27,
   }),
   "potw-198": ensurePkmnBuilder({
@@ -1800,7 +1802,7 @@ export const johtoBuilder = {
     "defense": 80,
     "type1": "Water",
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 79.5,
     needForm: false, syncableForms: ['galarian'],
   }),
@@ -2115,7 +2117,7 @@ export const johtoBuilder = {
     "eggBase": "potw-095", eggCycles: 25,
     eggGroup: ['Mineral'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 400,
     mega: {
       attack: 125, defense: 230, spAttack: 55, spDefense: 95, speed: 30, weight: 740,
@@ -2271,7 +2273,7 @@ export const johtoBuilder = {
     "eggBase": "potw-123", eggCycles: 25,
     eggGroup: ['Bug'],
     release: 'ultraball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 118,
     mega: {
       attack: 150, defense: 140, spAttack: 65, spDefense: 100, speed: 75, weight: 125,
@@ -2349,7 +2351,7 @@ export const johtoBuilder = {
     "defense": 75,
     "type1": "Bug",
     "species": "Heracross",
-    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 54,
     "pokedex": "With its Herculean powers, it can easily throw around an object that is 100 times its own weight.",
     mega: {
@@ -2763,7 +2765,7 @@ export const johtoBuilder = {
     "defense": 45,
     "type1": "Ice",
     "species": "Delibird",
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 16,
     "pokedex": "It always carries its food with it, wherever it goes. If attacked, it throws its food at the opponent."
   }),
@@ -2837,7 +2839,7 @@ export const johtoBuilder = {
     "defense": 140,
     "type1": "Steel",
     "species": "Skarmory",
-    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 50.5,
     mega: {
       attack: 140, defense: 110, spAttack: 40, spDefense: 100, speed: 110, weight: 40.4,
@@ -2879,7 +2881,7 @@ export const johtoBuilder = {
     "pokedex": "Around dawn, its ominous howl echoes through the area to announce that this is its territory.",
     "speed": 65,
     "eggBase": "potw-228", eggCycles: 20,
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 10.8,
   }),
   "potw-229": ensurePkmnBuilder({
@@ -2916,7 +2918,7 @@ export const johtoBuilder = {
     eggGroup: ['Field'],
     "type2": "Fire",
     release: 'greatball',
-    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Platinum Cup', 'Kalos Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 35,
     mega: {
       attack: 90, defense: 90, spAttack: 140, spDefense: 90, speed: 115, weight: 49.5,
@@ -3557,7 +3559,7 @@ export const johtoBuilder = {
       ['Retaliate', 'High Horsepower', 'Stealth Rock'],
     ],
     "speed": 41,
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 72,
   }),
   "potw-247": ensurePkmnBuilder({
@@ -3595,7 +3597,7 @@ export const johtoBuilder = {
     "type1": "Rock",
     "levelTo": "potw-248",
     shiny: 'WILD', weight: 152,
-    tiers: ['Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
   }),
   "potw-248": ensurePkmnBuilder({
     "species": "Tyranitar", release: 'ultraball',
@@ -3634,7 +3636,7 @@ export const johtoBuilder = {
       ['Rock Slide', 'Snarl', 'Outrage', 'Dragon Dance'],
       ['Hard Press', 'Curse'],
     ],
-    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Crystal Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 202,
     mega: {
       attack: 164, defense: 150, spAttack: 95, spDefense: 120, speed: 71, weight: 255,

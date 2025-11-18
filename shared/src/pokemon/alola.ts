@@ -2193,7 +2193,7 @@ export const alolaBuilder = {
   }),
   'potw-780': ensurePkmnBuilder({
     species: 'Drampa', type1: 'Normal', type2: 'Dragon', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 185,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 185,
     eggBase: 'potw-780', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `It has a compassionate personality, but if it is angered, it completely destroys its surroundings with its intense breath.`,
     hp: 78, attack: 60, defense: 85, spAttack: 135, spDefense: 91, speed: 36,
