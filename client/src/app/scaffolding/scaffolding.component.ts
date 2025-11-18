@@ -398,7 +398,6 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       'egg-fairy': 'images/sprites/icons/shape-two-wings.svg', // shape-two-wings
       'egg-grass': 'images/sprites/icons/shape-bipedal-base.svg', // shape-head-base
       'egg-dragon': 'images/sprites/icons/shape-serpentine.svg', // shape-serpentine
-      // FIXME: Switch colors to 'currentColor'
       // Misc
       'delibird-face': 'images/sprites/icons/delibird-face.svg',
       'delibird-full': 'images/sprites/icons/delibird-full.svg',

@@ -12,7 +12,7 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Rattata,
+  P.Deerling,
 ]
 
 /**
@@ -21,11 +21,16 @@ export const babyProduced: BadgeId[] = [
  * Rattata¹, Rattata², Rattata³, Rattata⁴, Rattata⁵  (Send: Raticate¹, Raticate³, Raticate², Raticate⁵, Raticate⁴) (2)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Raticate,{var:1}),
-  Potw(P.Raticate,{var:2}),
-  Potw(P.Raticate,{var:3}),
-  Potw(P.Raticate,{var:4}),
-  Potw(P.Raticate,{var:5}),
+  Potw(P.Deerling,{var:1}),
+  Potw(P.Deerling,{var:2}),
+  Potw(P.Deerling,{var:3}),
+  Potw(P.Deerling,{var:4}),
+  Potw(P.Deerling,{var:5}),
+  Potw(P.Sawsbuck,{var:1}),
+  Potw(P.Sawsbuck,{var:2}),
+  Potw(P.Sawsbuck,{var:3}),
+  Potw(P.Sawsbuck,{var:4}),
+  Potw(P.Sawsbuck,{var:5}),
 ]
 
 export const history: BadgeId[] = [
@@ -606,4 +611,9 @@ export const history: BadgeId[] = [
   Potw(P.Arcanine, {var: 1}),
   Potw(P.Arcanine, {var: 2}),
   Potw(P.Arcanine, {var: 3}),
+  Potw(P.Raticate,{var:1}),
+  Potw(P.Raticate,{var:2}),
+  Potw(P.Raticate,{var:3}),
+  Potw(P.Raticate,{var:4}),
+  Potw(P.Raticate,{var:5}),
 ]

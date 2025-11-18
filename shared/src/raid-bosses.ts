@@ -1947,7 +1947,7 @@ if (new Date() > week3) {
       species: Potw(P.Drilbur, {var:4})
     }],
     3: [{
-      species: Potw(P.Miltnak, {var:4})
+      species: Potw(P.Miltank, {var:4})
     }, {
       species: Potw(P.Excadrill, {var:4})
     }]
