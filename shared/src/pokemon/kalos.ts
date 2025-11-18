@@ -88,6 +88,11 @@ export const kalosBuilder = {
       ['Earthquake', 'Synthesis'],
       ['High Horsepower', 'Spikes'],
     ],
+    mega: {
+      attack: 137, defense: 172, spAttack: 74, spDefense: 115, speed: 44, weight: 90,
+      move: ['Wood Hammer', 'Close Combat'],
+      pokedex: `It has fortified armor and a will to defend at all costs. Both are absurdly strong.`
+    }
   }),
   'potw-653': ensurePkmnBuilder({
     species: 'Fennekin', type1: 'Fire', 
@@ -169,6 +174,11 @@ export const kalosBuilder = {
       ['Heat Wave', 'Dazzling Gleam', 'Recycle'],
       ['Grass Knot', 'Psychic Noise', 'Trick'],
     ],
+    mega: {
+      attack: 69, defense: 72, spAttack: 159, spDefense: 125, speed: 134, weight: 39,
+      move: ['Fire Blast', 'Psychic'],
+      pokedex: `It wields flaming branches to dazzle its opponents before incinerating them with a huge fireball.`,
+    }
   }),
   'potw-656': ensurePkmnBuilder({
     species: 'Froakie', type1: 'Water', 
@@ -249,6 +259,11 @@ export const kalosBuilder = {
       ['Surf', 'Echoed Voice', 'Bestow'],
       ['Hydro Pump', 'U-turn', 'Mind Reader'],
     ],
+    mega: {
+      attack: 125, defense: 77, spAttack: 133, spDefense: 81, speed: 142, weight: 40,
+      move: ['Hydro Pump', 'Night Slash'],
+      pokedex: `This Pokémon spins a giant shuriken at high speed to make it float, then clings to it upside down to catch opponents unawares.`,
+    },
   }),
   'potw-658-ash': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
@@ -518,6 +533,11 @@ export const kalosBuilder = {
       ['Snarl', 'Roar'],
       ['Psychic Fangs', 'Leer'],
     ],
+    mega: {
+      attack: 88, defense: 92, spAttack: 129, spDefense: 86, speed: 126, weight: 93.3,
+      move: ['Flamethrower', 'Hyper Voice'],
+      pokedex: `This Pokémon spews flames hotter than 18,000 degrees Fahrenheit. It swings around its grand, blazing mane as it protects its allies.`
+    },
   }),
   'potw-669': ensurePkmnBuilder({
     species: 'Flabébé', type1: 'Fairy',
@@ -593,6 +613,11 @@ export const kalosBuilder = {
       ['Petal Blizzard', 'Dazzling Gleam', 'Heal Bell'],
       ['Chilling Water', 'Celebrate']
     ],
+    mega: {
+      attack: 85, defense: 87, spAttack: 155, spDefense: 148, speed: 102, weight: 100.8,
+      move: ['Light of Ruin'],
+      pokedex: `The Eternal Flower has absorbed all the energy from Mega Evolution. The flower now attacks enemies on its own.`,
+    }
   }),
   'potw-671': ensurePkmnBuilder({
     species: 'Florges', type1: 'Fairy', 
@@ -1076,6 +1101,11 @@ export const kalosBuilder = {
       ['Brutal Swing', 'Rock Slide', 'Acupressure'],
       ['Lunge', 'Destiny Bond'],
     ],
+    mega: {
+      attack: 102, defense: 88, spAttack: 98, spDefense: 120, speed: 88, weight: 69.8,
+      move: ['Night Slash', 'Psycho Cut'],
+      pokedex: `It uses its colorful lights to overwrite the personalities and memories of others—and to control them.`
+    }
   }),
   'potw-688': ensurePkmnBuilder({
     species: 'Binacle', type1: 'Rock', type2: 'Water', 
@@ -1132,6 +1162,12 @@ export const kalosBuilder = {
       ['Liquidation', 'Outrage', 'Sand Attack'],
       ['Surf', 'Beat Up', 'Water Sport'],
     ],
+    mega: {
+      type2: 'Fighting',
+      attack: 140, defense: 130, spAttack: 64, spDefense: 106, speed: 88, weight: 100,
+      move: ['Stone Edge', 'Close Combat'],
+      pokedex: `It uses its many arms to toy with its opponents. This keeps the head extremely busy.`,
+    }
   }),
   'potw-690': ensurePkmnBuilder({
     species: 'Skrelp', type1: 'Poison', type2: 'Water',
@@ -1182,6 +1218,11 @@ export const kalosBuilder = {
       ['Sludge Wave', 'Surf', 'Toxic Spikes'],
       ['Flip Turn', 'Dragon Tail', 'Toxic Spikes'],
     ],
+    mega: {
+      attack: 85, defense: 105, spAttack: 132, spDefense: 163, speed: 44, weight: 100.3,
+      move: ['Sludge Wave', 'Dragon Pulse'],
+      pokedex: `It spits a liquid that causes the regenerative power of cells to run wild. The liquid is deadly poison to everything other than itself.`
+    }
   }),
   'potw-692': ensurePkmnBuilder({
     species: 'Clauncher', type1: 'Water', 
@@ -1443,6 +1484,11 @@ export const kalosBuilder = {
       ['Rock Slide', 'Roost'],
       ['Lunge', 'Mean Look'],
     ],
+    mega: {
+      attack: 137, defense: 100, defense: 74, spAttack: 93, speed: 118, weight: 25,
+      move: ['Flying Press', 'Brave Bird'],
+      pokedex: `Mega Evolution has pumped up all its muscles. Hawlucha flexes to show off its strength.`
+    }
   }),
   'potw-702': ensurePkmnBuilder({
     species: 'Dedenne', type1: 'Electric', type2: 'Fairy',
@@ -2034,15 +2080,21 @@ export const kalosBuilder = {
     tiers: ['Traditional'], shiny: 'WILD', release: 'ultraball', rarity: 'LEGENDARY', weight: 610, eggCycles: -1,
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
     hp: 216, attack: 100, defense: 121, spAttack: 91, spDefense: 95, speed: 85,
-    move: ["Land's Wrath", 'Outrage'],
+    move: ["Land's Wrath", 'Core Enforcer'],
     moveTMs: [],
     novelMoves: [['Rock Slide', 'Iron Tail'],
       ['Thousand Arrows', 'Dragon Tail', 'Camouflage'],
       ['Thousand Waves', 'Extreme Speed', 'Coil'],
-      ['Core Enforcer', 'Zen Headbutt', 'Dragon Dance'],
+      ['Zen Headbutt', 'Dragon Dance'],
       ['Breaking Swipe', 'Earthquake', 'Sludge Wave', 'Pain Split'],
       ['High Horsepower', 'Dragon Tail', 'Block'],
-    ]
+    ],
+    mega: {
+      attack: 70, defense: 91, spAttack: 216, spDefense: 85, speed: 100, weight: 610,
+      // move: ['Nihil Light', 'Thousand Arrows'],
+      move: ['Splash', 'Thousand Arrows'],
+      pokedex: `In response to people's emotions during an unprecedented crisis, Zygarde Mega Evolves and calms the situation with its unmatched power.`.
+    }
   }),
   'potw-719': ensurePkmnBuilder({
     species: 'Diancie', type1: 'Rock', type2: 'Fairy',

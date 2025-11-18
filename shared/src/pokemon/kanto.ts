@@ -4543,6 +4543,11 @@ export const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup'],
     shiny: 'WILD', weight: 80,
+    mega: {
+      attack: 140, defense: 105, spAttack: 130, spDefense: 105, speed: 120, weight: 80,
+      move: ['Liquidation', 'Zen Headbutt'],
+      pokedex: `Its movements have become more humanlike. Whether it's simply trying to communicate or wants to supplant humanity is unclear.`,
+    },
   }),
   "potw-122": ensurePkmnBuilder({
     species: "Mr. Mime",
@@ -5624,6 +5629,11 @@ export const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
     shiny: 'WILD', weight: 210,
+    mega: {
+      attack: 124, defense: 115, spAttack: 145, spDefense: 125, speed: 100, weight: 290,
+      move: ['Outrage', 'Hurricane'],
+      pokedex: `Mega Evolution has excessively powered up this Pokémon's feelings of kindness. It finishes off its opponents with mercy in its heart.`,
+    },
   }),
   "potw-150": ensurePkmnBuilder({
     species: "Mewtwo", release: 'ultraball',

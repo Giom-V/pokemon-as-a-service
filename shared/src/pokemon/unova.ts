@@ -182,6 +182,11 @@ export const unovaBuilder = {
       ['Heat Wave', 'Bulldoze', 'Swagger'],
       ['Heat Crash', 'Hard Press', 'Block'],
     ],
+    mega: {
+      attack: 148, defense: 75, spAttack: 110, spDefense: 110, speed: 75, weight: 180.3,
+      move: ['Flare Blitz', 'Close Combat'],
+      pokedex: `Brandishing a blazing flame shaped like a serpentine spear, it rushes in to rescue its imperiled allies.`
+    }
   }),
   'potw-501': ensurePkmnBuilder({
     species: 'Oshawott', type1: 'Water',
@@ -918,7 +923,6 @@ export const unovaBuilder = {
       'Swords Dance', 'Iron Defense', 'Metal Sound', 'Sandstorm', 'Attract', 
       'Substitute', 'Hone Claws', 'Confide', 'Double Team', 'Rock Blast', 
       'Mud Shot', 'Sand Tomb', 'Endure', 'Double-Edge', 'Sunny Day', 
-      
     ],
     novelMoves: [[],
       ['Rock Slide', 'Hone Claws'],
@@ -926,6 +930,11 @@ export const unovaBuilder = {
       ['Throat Chop', 'Magnet Rise'],
       ['Earthquake', 'Smart Strike', 'X-Scissor', 'Mud Sport'],
     ],
+    mega: {
+      attack: 165, defense: 100, spAttack: 65, spDefense: 65, speed: 103, weight: 60,
+      move: ['Drill Run', 'Iron Head'],
+      pokedex: `If this Pokémon brings its arms and head together to form a streamlined shape and spins at high speeds, it can destroy anything.`,
+    },
   }),
   'potw-531': ensurePkmnBuilder({
     species: 'Audino', type1: 'Normal',
@@ -1306,6 +1315,11 @@ export const unovaBuilder = {
       ['Acid', 'Earthquake', 'Double Team'],
       ['Stomping Tantrum', 'Toxic Spikes'],
     ],
+    mega: {
+      attack: 140, defense: 149, spAttack: 75, spDefense: 99, speed: 62, weight: 230.5,
+      move: ['Megahorn', 'Poison Jab'],
+      pokedex: `Its deadly venom gives off a faint glow. The venom affects Scolipede's mind, honing its viciousness.`,
+    }
   }),
   'potw-546': ensurePkmnBuilder({
     species: 'Cottonee', type1: 'Grass', type2: 'Fairy',
@@ -1717,6 +1731,11 @@ export const unovaBuilder = {
       ['Snarl', 'Rock Slide', 'Detect'],
       ['Power-Up Punch', 'Beat Up', 'Retaliate', 'Curse'],
     ],
+    mega: {
+      attack: 130, defense: 135, spAttack: 55, spDefense: 135, speed: 68, weight: 31,
+      move: ['Crunch', 'Dynamic Punch'],
+      pokedex: `Mega Evolution has caused Scrafty's shed skin to turn white, growing tough and supple. Of course, this Pokémon is still as feisty as ever.`
+    }
   }),
   'potw-561': ensurePkmnBuilder({
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
@@ -2825,6 +2844,11 @@ export const unovaBuilder = {
       ['Discharge', 'Rock Slide', 'Coil'],
       ['Stomping Tantrum', 'Eerie Impulse'],
     ],
+    mega: {
+      attack: 145, defense: 80, spAttack: 135, spDefense: 90, speed: 80, weight: 180,
+      move: ['Wild Charge'],
+      pokedex: `It now generates 10 times the electricity it did before Mega Evolving. It discharges this electricity from its false Eelektrik, which are made of mucus.`,
+    }
   }),
   'potw-605': ensurePkmnBuilder({
     species: 'Elgyem', type1: 'Psychic',
@@ -2953,6 +2977,11 @@ export const unovaBuilder = {
       ['Inferno', 'Haze', 'Dark Pulse'],
       ['Temper Flare', 'Thief', 'Ally Switch'],
     ],
+    mega: {
+      attack: 75, defense: 110, spAttack: 175, spDefense: 110, speed: 90, weight: 69.6,
+      move: ['Shadow Ball', 'Overheat'],
+      pokedex: `One of its eyes is a window linking our world with the afterlife. This Pokémon draws in hatred and converts it into power.`
+    }
   }),
   'potw-610': ensurePkmnBuilder({
     species: 'Axew', type1: 'Dragon',

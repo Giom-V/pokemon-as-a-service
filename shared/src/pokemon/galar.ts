@@ -2086,6 +2086,11 @@ export const galarBuilder = {
       ['Rock Slide', 'Beat Up', 'Helping Hand'],
       ['Revenge', 'Smart Strike', 'Psych Up'],
     ],
+    mega: {
+      attack: 135, defense: 135, spAttack: 70, spDefense: 65, speed: 100, weight: 99,
+      move: ['Close Combat'],
+      pokedex: `Mega Falinks has taken on the ultimate battle formation, which can be achieved only if the troopers and brass have the strongest of bonds.`,
+    },
   }),
   'potw-871': ensurePkmnBuilder({
     species: 'Pincurchin', type1: 'Electric', 

@@ -2218,6 +2218,11 @@ export const alolaBuilder = {
       ['Breaking Swipe', 'Snarl', 'Helping Hand'],
       ['Grass Knot', 'Block'],
     ],
+    mega: {
+      attack: 85, defense: 110, spAttack: 160, spDefense: 116, speed: 36, weight: 240.5,
+      move: ['Hyper Voice', 'Dragon Pulse'],
+      pokedex: `Drampa's cells have been invigorated, allowing it to regain its youth. It manipulates the atmosphere to summon storms.`,
+    },
   }),
   'potw-781': ensurePkmnBuilder({
     species: 'Dhelmise', type1: 'Ghost', type2: 'Grass', 

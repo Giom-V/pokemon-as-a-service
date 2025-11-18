@@ -2766,7 +2766,12 @@ export const sinnohBuilder = {
       ['Weather Ball', 'Switcheroo'],
       ['Draining Kiss', 'Safeguard'],
       ['Icicle Spear', 'Sucker Punch', 'Snowscape'],
-    ]
+    ],
+    mega: {
+      attack: 80, defense: 70, spAttack: 140, spDefense: 100, speed: 120, weight: 29.6,
+      move: ['Blizzard', 'Shadow Ball'],
+      pokedex: `This Pokémon can use eerie cold air imbued with ghost energy to freeze even insubstantial things, such as flames or the wind.`,
+    }
   }),
   'potw-479': ensurePkmnBuilder({
     species: 'Rotom',

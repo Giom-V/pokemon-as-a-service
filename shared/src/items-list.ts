@@ -4204,10 +4204,10 @@ const ITEMS_INGREDIENTS = {
   sleepsheatwave: SleepSalad('Heat Wave Tofu', {}),
 }
 
-function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
+function genMegaStone(badge: BadgeId, label?: string): MegaStone {
   const pkmn = get(badge)!
   return {
-    label: `${pkmn.species}ite${xy}`, category: 'megastone',
+    label: label ?? `${pkmn.species}ite`, category: 'megastone',
     description: `An odd stone which draws out the power of ${pkmn.species}.`,
     battle: true,  buy: 0, sell: 12,
     badge,
@@ -4215,82 +4215,83 @@ function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): MegaStone {
 }
 
 const ITEMS_MEGA = {
-  // Fixme, add a label for stones which are not exactly following a simple pattern
   venusaurite: genMegaStone(P.Venusaur),
-  charizarditex: genMegaStone(P.Charizard, ' X'),
-  charizarditey: genMegaStone(P.Charizard, ' Y'),
-  blastoiseite: genMegaStone(P.Blastoise),
+  charizarditex: genMegaStone(P.Charizard, 'Charizardite X'),
+  charizarditey: genMegaStone(P.Charizard, 'Charizardite Y'),
+  blastoiseite: genMegaStone(P.Blastoise, 'Blastoisinite'),
   beedrillite: genMegaStone(P.Beedrill),
   pidgeotite: genMegaStone(P.Pidgeot),
-  alakazamite: genMegaStone(P.Alakazam),
-  slowbroite: genMegaStone(P.Slowbro),
+  alakazamite: genMegaStone(P.Alakazam, 'Alakazite'),
+  slowbroite: genMegaStone(P.Slowbro, 'Slowbronite'),
   gengarite: genMegaStone(P.Gengar),
   kangaskhanite: genMegaStone(P.Kangaskhan),
   pinsirite: genMegaStone(P.Pinsir),
   gyaradosite: genMegaStone(P.Gyarados),
   aerodactylite: genMegaStone(P.Aerodactyl),
-  mewtwoitex: genMegaStone(P.Mewtwo, ' X'),
-  mewtwoitey: genMegaStone(P.Mewtwo, ' Y'),
+  mewtwoitex: genMegaStone(P.Mewtwo, 'Mewtwoite X'),
+  mewtwoitey: genMegaStone(P.Mewtwo, 'Mewtwoite Y'),
   ampharosite: genMegaStone(P.Ampharos),
   steelixite: genMegaStone(P.Steelix),
   scizorite: genMegaStone(P.Scizor),
-  heracrossite: genMegaStone(P.Heracross),
-  houndoomite: genMegaStone(P.Houndoom),
+  heracrossite: genMegaStone(P.Heracross, 'Heracronite'),
+  houndoomite: genMegaStone(P.Houndoom, 'Houndoominite'),
   tyranitarite: genMegaStone(P.Tyranitar),
   sceptileite: genMegaStone(P.Sceptile),
   blazikenite: genMegaStone(P.Blaziken),
   swampertite: genMegaStone(P.Swampert),
   gardevoirite: genMegaStone(P.Gardevoir),
   aggronite: genMegaStone(P.Aggron),
-  sableyeite: genMegaStone(P.Sableye),
-  mawileite: genMegaStone(P.Mawile),
+  sableyeite: genMegaStone(P.Sableye, 'Sablenite'),
+  mawileite: genMegaStone(P.Mawile, 'Mawilite'),
   medichamite: genMegaStone(P.Medicham),
-  manectricite: genMegaStone(P.Manectric),
-  sharpedoite: genMegaStone(P.Sharpedo),
+  manectricite: genMegaStone(P.Manectric, 'Manectite'),
+  sharpedoite: genMegaStone(P.Sharpedo, 'Sharpedonite'),
   cameruptite: genMegaStone(P.Camerupt),
-  altariaite: genMegaStone(P.Altaria),
-  banetteite: genMegaStone(P.Banette),
+  altariaite: genMegaStone(P.Altaria, 'Altarianite'),
+  banetteite: genMegaStone(P.Banette, 'Banettite'),
   absolite: genMegaStone(P.Absol),
-  glalieite: genMegaStone(P.Glalie),
-  salamenceite: genMegaStone(P.Salamence),
+  glalieite: genMegaStone(P.Glalie, 'Glalitite'),
+  salamenceite: genMegaStone(P.Salamence, 'Salamancite'),
   metagrossite: genMegaStone(P.Metagross),
   latiosite: genMegaStone(P.Latios),
   latiasite: genMegaStone(P.Latias),
-  lopunnyite: genMegaStone(P.Lopunny),
-  lucarioite: genMegaStone(P.Lucario),
+  lopunnyite: genMegaStone(P.Lopunny, 'Lopunnite'),
+  lucarioite: genMegaStone(P.Lucario, 'Lucarionite'),
   garchompite: genMegaStone(P.Garchomp),
-  abomasnowite: genMegaStone(P.Abomasnow),
-  galladeite: genMegaStone(P.Gallade),
-  audinoite: genMegaStone(P.Audino),
+  abomasnowite: genMegaStone(P.Abomasnow, 'Abomasite'),
+  galladeite: genMegaStone(P.Gallade, 'Galladite'),
+  audinoite: genMegaStone(P.Audino, 'Audinite'),
   diancieite: genMegaStone(P.Diancie),
   // Legends ZA megas
   //   We don't know the stone names yet or have sprites or even stats
-  // clefableite
-  // victreebelite
-  // starmieite
-  // dragoniteite
-  // meganiumite
-  // feraligatorite
-  // skarmoryite
-  // froslassite
-  // emboarite
-  // excadrillite
-  // scolipedeite
-  // scraftyite
-  // eelektrossite
-  // chandelureite
-  // chesnaughtite
-  // delphoxite
-  // greninjaite
-  // pyroarite
-  // floetteite
-  // malamarite
-  // barbaracleite
-  // dragalgeite
-  // hawluchaite
-  // zygardeite
-  // drampaite
-  // falinksite
+  // clefableite: genMegaStone(P.Clefable, 'Clefablite'),
+  // victreebelite: genMegaStone(P.Victreebel),
+  // starmieite: genMegaStone(P.Starmie, 'Starminite'),
+  // dragoniteite: genMegaStone(P.Dragonite, 'Dragoninite'),
+  // meganiumite: genMegaStone(P.Meganium),
+  // feraligatrite: genMegaStone(P.Feraligatr, 'Feraligite'),
+  // skarmoryite: genMegaStone(P.Skarmory, 'Skarmorite'),
+  // froslassite: genMegaStone(P.Froslass),
+  // emboarite: genMegaStone(P.Emboar),
+  // excadrillite: genMegaStone(P.Excadrill, 'Excadrite'),
+  // scolipedeite: genMegaStone(P.Scolipede, 'Scolipite'),
+  // scraftyite: genMegaStone(P.Scrafty, 'Scraftinite'),
+  // eelektrossite: genMegaStone(P.Eelektross),
+  // chandelureite: genMegaStone(P.Chandelure, 'Chandelurite'),
+  // chesnaughtite: genMegaStone(P.Chesnaught),
+  // delphoxite: genMegaStone(P.Delphox),
+  // greninjaite: genMegaStone(P.Greninja, 'Greninjite'),
+  // pyroarite: genMegaStone(P.Pyroar),
+  // FIXME: How to ensure it only works for Floette?
+  // floetteite: genMegaStone(P.Floette, 'Floettite'),
+  // malamarite: genMegaStone(P.Malamar),
+  // barbaracleite: genMegaStone(P.Barbaracle, 'Barbaracite'),
+  // dragalgeite: genMegaStone(P.Dragalge, 'Dragalgite'),
+  // hawluchaite: genMegaStone(P.Hawlucha, 'Hawluchanite'),
+  // FIXME: How to ensure it only works for Zygarde?
+  // zygardeite: genMegaStone(P.Zygarde', 'Zygardite'),
+  // drampaite: genMegaStone(P.Drampa, 'Drampanite'),
+  // falinksite: genMegaStone(P.Falinks),
   // Legends ZA DLC megas
   // raichuitex
   // raichuitey

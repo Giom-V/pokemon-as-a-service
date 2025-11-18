@@ -107,6 +107,12 @@ export const johtoBuilder = {
       ['Petal Dance', 'Rock Slide', 'Synthesis'],
       ['Petal Blizzard', 'Dragon Tail', 'Grassy Terrain'],
     ],
+    mega: {
+      type2: 'Fairy',
+      attack: 92, defense: 115, spAttack: 143, spDefense: 115, speed: 80, weight: 201,
+      move: ['Leaf Storm', 'Dazzling Gleam'],
+      pokedex: `This Pokémon can fire a tremendously powerful Solar Beam from its four flowers. Another name for this is Mega Sol Cannon.`,
+    },
     shadowMoves: ['Shadow Rush'],
     release: 'ultraball',
     tiers: ['Traditional', 'Crystal Cup'],
@@ -340,6 +346,12 @@ export const johtoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Crystal Cup'],
     shiny: 'WILD', weight: 88.8,
+    mega: {
+      type2: 'Dragon',
+      attack: 160, defense: 125, spAttack: 89, spDefense: 93, speed: 78, weight: 108.8,
+      move: ['Liquidation', 'Outrage'],
+      pokedex: `With its arms and hoodlike fin, this Pokémon forms a gigantic set of jaws with a bite 10 times as powerful as Mega Feraligatr's actual jaws.`
+    }
   }),
   "potw-161": ensurePkmnBuilder({
     "spDefense": 45,
@@ -2827,6 +2839,11 @@ export const johtoBuilder = {
     "species": "Skarmory",
     tiers: ['Traditional', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Prime Cup'],
     shiny: 'WILD', weight: 50.5,
+    mega: {
+      attack: 140, defense: 110, spAttack: 40, spDefense: 100, speed: 110, weight: 40.4,
+      move: ['Steel Wing', 'Brave Bird'],
+      pokedex: `It flies faster than the speed of sound. After whipping up shock waves to send enemies flying, it finishes them off with its talons.`,
+    }
   }),
   "potw-228": ensurePkmnBuilder({
     eggGroup: ['Field'],

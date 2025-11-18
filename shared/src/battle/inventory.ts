@@ -1724,6 +1724,139 @@ export const Inventory: Inventory = {
       return performMegaEvolution(caster, P.Diancie)
     },
   },
+  // Legends ZA Megas
+  /*
+  clefableite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Clefable)
+    },
+  },
+  victreebelite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Victreebel)
+    },
+  },
+  starmieite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Starmie)
+    },
+  },
+  dragoniteite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Dragonite)
+    },
+  },
+  meganiumite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Meganium)
+    },
+  },
+  feraligatrite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Feraligatr)
+    },
+  },
+  skarmoryite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Skarmory)
+    },
+  },
+  froslassite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Froslass)
+    },
+  },
+  emboarite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Emboar)
+    },
+  },
+  excadrillite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Excadrill)
+    },
+  },
+  scolipedeite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Scolipede)
+    },
+  },
+  scraftyite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Scrafty)
+    },
+  },
+  eelektrossite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Eelektross)
+    },
+  },
+  chandelureite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Chandelure)
+    },
+  },
+  chesnaughtite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Chesnaught)
+    },
+  },
+  delphoxite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Delphox)
+    },
+  },
+  greninjaite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Greninja)
+    },
+  },
+  pyroarite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Pyroar)
+    },
+  },
+  floetteite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Floette)
+    },
+  },
+  malamarite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Malamar)
+    },
+  },
+  barbaracleite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Barbaracle)
+    },
+  },
+  dragalgeite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Dragalge)
+    },
+  },
+  hawluchaite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Hawlucha)
+    },
+  },
+  zygardeite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Zygarde)
+    },
+  },
+  drampaite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Drampa)
+    },
+  },
+  falinksite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Falinks)
+    },
+  },
+  */
   bigroot: {},
   gripclaw: {},
   lightclay: {},
