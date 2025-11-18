@@ -75,7 +75,7 @@ export type PwtTrainer =
   'Guzma' | 'Plumeria' | 'Lusamine' | 'Faba' |
   'Sina' | 'Dexio' | 'Ryuki' | 'Molayne' | 'Tristan' |
   // Galar
-  // 'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
+  'Sword' | 'Shield' | 'Sordward' | 'Shieldbert' |
   'Milo' | 'Nessa' | 'Kabu' | 'Bea' | 'Allister' |
   'Opal' | 'Gordie' | 'Melony' | 'Piers' | 'Raihan' |
   'Hop' | 'Leon' | 'Chairman Rose' | 'Oleana' | 'Marnie' |
@@ -1227,8 +1227,28 @@ export const PwtDialogs: TPwtDialog = {
   },
   Bede: {
     intro: "I'm going to win, that's just a fact.",
-    victory: "You didn't stand a chance..",
+    victory: "You didn't stand a chance.",
     defeat: "Are you serious?!",
+  },
+  Sword: {
+    intro: "I fight every battle with honor.",
+    victory: "You fought well.",
+    defeat: "I fought with honor and that's all I can do.",
+  },
+  Shield: {
+    intro: "Oy, you don't stand a chance.",
+    victory: "I win all my fights.",
+    defeat: "Oy, I can't believe it.",
+  },
+  Sordward: {
+    intro: "My ancestors won every match, so I must too.",
+    victory: "You didn't stand a chance.",
+    defeat: "Are you serious?!",
+  },
+  Shieldbert: {
+    intro: "I can't lose. I've spent so much on making my Pokemon stong.",
+    victory: "I pay money to win matches.",
+    defeat: "You can't always pay to win?",
   },
 }
 
@@ -2107,6 +2127,22 @@ export const PwtSelections: TPwtSelection = {
   },
   Bede: {
     trainerClass: ['RIVAL', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Sword: {
+    trainerClass: ['HERO', 'MANGA', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Shield: {
+    trainerClass: ['HERO', 'MANGA', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Sordward: {
+    trainerClass: ['ACE_TRAINER', 'GALAR'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Shieldbert: {
+    trainerClass: ['ACE_TRAINER', 'GALAR'],
     requirement: CATCH_CHARM_SWSH,
   },
 }
@@ -9847,7 +9883,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_DEXIO', 'PKGR_DEXIO_GOLD'),
     }
   },
-  /*
   Sword: {
     allPokemon: [{
       species: Pokemon(P.Zacian,{variant:5}),
@@ -9863,7 +9898,7 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Cinderace, {variant:5,gmax:true}),
       heldItem: 'dynamaxband'
     },{
-      species: Pokemon(P.Cinderace, {variant:5,tera:'Rock'}),
+      species: Pokemon(P.Cinderace, {variant:5,teraType:'Rock'}),
       heldItem: 'teraorb',
     },{
       // Manga
@@ -9876,7 +9911,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Falinks, {variant:5}),
     },{
       species: Pokemon(P.Stunfisk, {variant:5,form:'galarian'}),
-    },]
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SWORD', 'PKGR_SWORD_GOLD'),
+    }
   },
   Shield: {
     allPokemon: [{
@@ -9898,8 +9937,12 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Mr_Rime, {variant:5}),
     },{
       species: Pokemon(P.Urshifu, {variant:5,form:'rapid_strike'}),
-    },]
-  },*/
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SHIELD', 'PKGR_SHIELD_GOLD'),
+    }
+  },
   Milo: {
     allPokemon: [{
       species: Pokemon(P.Shiftry, {variant:1}),
@@ -9952,7 +9995,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_NESSA', 'PKGR_NESSA_GOLD'),
     }
   },
-  // Razor Shell
   Kabu: {
     allPokemon: [{
       species: Pokemon(P.Torkoal, {variant:3}),
@@ -9971,7 +10013,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_KABU', 'PKGR_KABU_GOLD'),
     }
   },
-  // Flame Wheel
   Bea: {
     allPokemon: [{
       species: Pokemon(P.Hawlucha, {variant:4}),
@@ -9998,7 +10039,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_BEA', 'PKGR_BEA_GOLD'),
     }
   },
-  // Body Press
   Allister: {
     allPokemon: [{
       species: Pokemon(P.Dusknoir, {variant:4}),
@@ -10065,7 +10105,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_OPAL', 'PKGR_OPAL_GOLD'),
     }
   },
-  // draining kiss
   Gordie: {
     allPokemon: [{
       species: Pokemon(P.Barbaracle, {variant:2}),
@@ -10102,7 +10141,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_MELONY', 'PKGR_MELONY_GOLD'),
     }
   },
-  // mud shot
   Piers: {
     allPokemon: [{
       species: Pokemon(P.Scrafty, {variant:3}),
@@ -10138,7 +10176,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_MARNIE', 'PKGR_MARNIE_GOLD'),
     },
   },
-  // beat up
   Raihan: {
     allPokemon: [{
       species: Pokemon(P.Torkoal, {variant:4}),
@@ -10159,9 +10196,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_RAIHAN', 'PKGR_RAIHAN_GOLD'),
     }
   },
-  // twister
-  // payback
-  // icicle spear
   Hop: {
     allPokemon: [{
       species: Pokemon(P.Dubwool, {variant:5}),
@@ -10214,36 +10248,36 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_LEON', 'PKGR_LEON_GOLD'),
     }
   },
-  // Sordward: {
-  //   allPokemon: [{
-  //     species: Pokemon(P.Sirfetchd, {variant: 1}),
-  //   },{
-  //     species: Pokemon(P.Golisopod, {variant: 1}),
-  //   },{
-  //     species: Pokemon(P.Doublade, {variant: 1}),
-  //   },{
-  //     species: Pokemon(P.Bisharp, {variant: 1}),
-  //   },],
-  //   prizes: {
-  //     item: [],
-  //     pokegearId: gold10P('PKGR_SORDWARD', 'PKGR_SORDWARD_GOLD'),
-  //   }
-  // },
-  // Shieldbert: {
-  //   allPokemon: [{
-  //     species: Pokemon(P.Sirfetchd, {variant: 2}),
-  //   },{
-  //     species: Pokemon(P.Bronzong, {variant: 2}),
-  //   },{
-  //     species: Pokemon(P.Falinks, {variant: 2}),
-  //   },{
-  //     species: Pokemon(P.Klinklang, {variant: 2}),
-  //   },],
-  //   prizes: {
-  //     item: [],
-  //     pokegearId: gold10P('PKGR_SHIELDBERT', 'PKGR_SHIELDBERT_GOLD'),
-  //   }
-  // },
+  Sordward: {
+    allPokemon: [{
+      species: Pokemon(P.Sirfetchd, {variant: 1}),
+    },{
+      species: Pokemon(P.Golisopod, {variant: 1}),
+    },{
+      species: Pokemon(P.Doublade, {variant: 1}),
+    },{
+      species: Pokemon(P.Bisharp, {variant: 1}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SORDWARD', 'PKGR_SORDWARD_GOLD'),
+    }
+  },
+  Shieldbert: {
+    allPokemon: [{
+      species: Pokemon(P.Sirfetchd, {variant: 2}),
+    },{
+      species: Pokemon(P.Bronzong, {variant: 2}),
+    },{
+      species: Pokemon(P.Falinks, {variant: 2}),
+    },{
+      species: Pokemon(P.Klinklang, {variant: 2}),
+    },],
+    prizes: {
+      item: [],
+      pokegearId: gold10P('PKGR_SHIELDBERT', 'PKGR_SHIELDBERT_GOLD'),
+    }
+  },
   Klara: {
     allPokemon: [{
       species: Pokemon(P.Slowking, {variant: 3,form:'galarian'}),
@@ -12320,6 +12354,46 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Bede',
         `A mean Pokemon trainer. He was an orphan before being taken in by Chairman Rose.`)
   },
+  PKGR_SWORD: {
+    key: 'sword', name: 'Sword', subtitle: 'Pokédex Holder',
+    body: 'A challenger of Galar\'s gyms.',
+    color: 'silver', image: '/images/sprites/trading/sword-silver.png',
+    pic: '/images/sprites/quests/face-sword.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Sword',
+        `A Pokédex holder from Galar.`)
+  },
+  PKGR_SHIELD: {
+    key: 'sheild', name: 'Shield', subtitle: 'Pokédex Holder',
+    body: 'A challenger of Galar\'s gyms.',
+    color: 'silver', image: '/images/sprites/trading/shield-silver.png',
+    pic: '/images/sprites/quests/face-shield.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Shield',
+        `A Pokédex holder from Galar.`)
+  },
+  PKGR_SORDWARD: {
+    key: 'sordward', name: 'Sordward', subtitle: 'Galar',
+    body: 'A descendent of the great Galarian heroes.',
+    color: 'silver', image: '/images/sprites/trading/sordward-silver.png',
+    pic: '/images/sprites/quests/face-sordward.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Sordward',
+        `A stuck-up trainer from Galar.`)
+  },
+  PKGR_SHIELDBERT: {
+    key: 'shieldbert', name: 'Shieldbert', subtitle: 'Galar',
+    body: 'A descendent of the great Galarian heroes.',
+    color: 'silver', image: '/images/sprites/trading/shieldbert-silver.png',
+    pic: '/images/sprites/quests/face-shieldbert.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Shieldbert',
+        `A stuck-up trainer from Galar.`)
+  },
   /*
   */
 }
@@ -12811,6 +12885,16 @@ TradingCardRegistry['PKGR_BEDE_GOLD'] = buildGoldCard('PKGR_BEDE',
   undefined,
   '/images/sprites/trading/bede-gold.png'
 )
+TradingCardRegistry['PKGR_SWORD_GOLD'] = buildGoldCard('PKGR_SWORD',
+  undefined,
+  '/images/sprites/trading/sword-gold.png'
+)
+TradingCardRegistry['PKGR_SHIELD_GOLD'] = buildGoldCard('PKGR_SHIELD',
+  undefined,
+  '/images/sprites/trading/shield-gold.png'
+)
+TradingCardRegistry['PKGR_SORDWARD_GOLD'] = buildGoldCard('PKGR_SORDWARD')
+TradingCardRegistry['PKGR_SHIELDBERT_GOLD'] = buildGoldCard('PKGR_SHIELDBERT')
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A']),
