@@ -840,6 +840,7 @@ export const hoennBuilder = {
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
       ['Mystical Fire', 'Teleport'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 6.6,
   }),
@@ -872,6 +873,7 @@ export const hoennBuilder = {
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
       ['Mystical Fire', 'Trick'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     shiny: 'WILD', weight: 20.2,
     tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
   }),
@@ -893,6 +895,7 @@ export const hoennBuilder = {
       ['Disarming Voice', 'Icy Wind', 'Heal Bell'],
       ['Mystical Fire', 'Trick'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     shiny: 'WILD', weight: 20.2,
     tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'],
   }),
@@ -926,6 +929,7 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Hyper Voice', 'Heal Bell'],
       ['Psychic Noise', 'Mystical Fire', 'Misty Terrain'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     shiny: 'WILD', weight: 48.4,
     mega: {
       attack: 85, defense: 65, spAttack: 165, spDefense: 135, speed: 100, weight: 48.4,
@@ -1011,6 +1015,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Venoshock', 'Leech Seed'],
       ['Acid', 'Synthesis'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Mist'],
     tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup'],
     shiny: 'WILD', weight: 4.5,
   }),
@@ -1033,7 +1038,6 @@ export const hoennBuilder = {
       'Flash', 'Fake Tears', 'Laser Focus', 'Double Team', 'Dig', 
       'Mud-Slap', 'Swift', 'Aerial Ace', 'Leaf Storm', 'Close Combat', 
       'Bulldoze', 'Mud Shot', 'Pounce', 'Rain Dance', 'Grassy Terrain', 
-      
     ],
     novelMoves: [[],
       ['Stone Edge'],
@@ -1041,6 +1045,7 @@ export const hoennBuilder = {
       ['Vacuum Wave', 'Poison Jab', 'Leech Seed'],
       ['Rock Slide', 'Synthesis'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Mist'],
     shiny: 'WILD', weight: 39.2,
   }),
   'potw-287': ensurePkmnBuilder({
@@ -1322,7 +1327,7 @@ export const hoennBuilder = {
       ['Ice Punch', 'Focus Energy'],
       ['Bulldoze', 'Wide Guard'],
     ],
-    shadowMoves: ['Shadow Rush'],
+    shadowMoves: ['Shadow Blitz', 'Shadow Shed'],
     shiny: 'WILD', weight: 86.4,
   }),
   'potw-297': ensurePkmnBuilder({
@@ -1352,6 +1357,7 @@ export const hoennBuilder = {
       ['Low Sweep', 'Throat Chop', 'Bullet Punch', 'Focus Energy'],
       ['Earthquake', 'Wide Guard'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Shed'],
     shiny: 'WILD', weight: 253.8,
   }),
   'potw-298': ensurePkmnBuilder({
@@ -1405,6 +1411,7 @@ export const hoennBuilder = {
       ['Earth Power', 'Gravity'],
       ['Discharge', 'Wide Guard'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Mist'],
     shiny: 'WILD', weight: 97,
   }),
   'potw-300': ensurePkmnBuilder({
@@ -1459,6 +1466,7 @@ export const hoennBuilder = {
       ['Zen Headbutt', 'Thunder Wave_Normalize'],
       ['Disarming Voice', 'Hyper Voice', 'Heal Bell'],
     ],
+    shadowMoves: ['Shadow Rush', 'Shadow Wave'],
     shiny: 'WILD', weight: 32.6,
   }),
   'potw-302': ensurePkmnBuilder({
@@ -1520,6 +1528,7 @@ export const hoennBuilder = {
       ['Metal Burst', 'Ice Punch', 'Fake Tears'],
       ['Rock Slide', 'Sweet Scent'],
     ],
+    shadowMoves: ['Shadow Rush', 'Shadow Wave'],
     shiny: 'WILD', weight: 11.5,
     mega: {
       attack: 105, defense: 125, spAttack: 55, spDefense: 95, speed: 50, weight: 23.5,
@@ -1913,6 +1922,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Poison Gas'],
       ['Sludge Wave', 'Infestation', 'Toxic'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Hold'],
     shiny: 'WILD', weight: 10.3,
   }),
   'potw-317': ensurePkmnBuilder({
@@ -1940,6 +1950,7 @@ export const hoennBuilder = {
       ['Seed Bomb', 'Poison Gas'],
       ['Sludge Wave', 'Infestation', 'Toxic'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Hold'],
     shiny: 'WILD', weight: 80,
   }),
   'potw-318': ensurePkmnBuilder({
@@ -1966,6 +1977,7 @@ export const hoennBuilder = {
       ['Surf', 'Snarl', 'Uproar', 'Double Team'],
       ['Super Fang', 'Destiny Bond'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Hold'],
     shiny: 'WILD', weight: 20.8,
   }),
   'potw-319': ensurePkmnBuilder({
@@ -1993,6 +2005,7 @@ export const hoennBuilder = {
       ['Surf', 'Snarl', 'Uproar', 'Screech'],
       ['Super Fang', 'Destiny Bond'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Hold'],
     shiny: 'WILD', weight: 88.8,
     mega: {
       attack: 140, defense: 70, spAttack: 110, spDefense: 65, speed: 105, weight: 130.3,
@@ -2081,6 +2094,7 @@ export const hoennBuilder = {
       ['Magnitude', 'Rock Slide', 'Sandstorm'],
       ['Heat Crash', 'Body Press', 'Stealth Rock'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Shed'],
     shiny: 'WILD', weight: 24,
   }),
   'potw-323': ensurePkmnBuilder({
@@ -2110,6 +2124,7 @@ export const hoennBuilder = {
       ['Earthquake', 'Rock Slide', 'Sandstorm'],
       ['Heat Crash', 'Body Press', 'Stealth Rock'],
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Shed'],
     shiny: 'WILD', weight: 220,
     mega: {
       attack: 120, defense: 100, spAttack: 145, spDefense: 105, speed: 20, weight: 320.5,
@@ -2477,6 +2492,7 @@ export const hoennBuilder = {
       ['Rock Slide', 'Toxic'],
       ['Retaliate', 'Power Trip', 'Roar'],
     ],
+    shadowMoves: ['Shadow Rush', 'Shadow Mist'],
     shiny: 'WILD', weight: 40.3,
   }),
   'potw-336': ensurePkmnBuilder({
@@ -2534,6 +2550,7 @@ export const hoennBuilder = {
       ['Blizzard', 'Moonlight'],
       ['Explosion', 'Heal Block'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Shed'],
     shiny: 'WILD', weight: 168,
   }),
   'potw-338': ensurePkmnBuilder({
@@ -2564,6 +2581,7 @@ export const hoennBuilder = {
       ['Heat Wave', 'Morning Sun'],
       ['Explosion', 'Ally Switch'],
     ],
+    shadowMoves: ['Shadow Rave', 'Shadow Panic'],
     shiny: 'WILD', weight: 154,
   }),
   'potw-339': ensurePkmnBuilder({
@@ -3093,6 +3111,7 @@ export const hoennBuilder = {
       ['Icy Wind', 'Gravity'],
       ['Thief', 'Memento'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     shiny: 'WILD', weight: 15,
   }),
   'potw-356': ensurePkmnBuilder({
@@ -3121,6 +3140,7 @@ export const hoennBuilder = {
       ['Icy Wind', 'Gravity'],
       ['Thief', 'Mean Look'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     shiny: 'WILD', weight: 30.6,
   }),
   'potw-357': ensurePkmnBuilder({
@@ -3259,6 +3279,7 @@ export const hoennBuilder = {
       ['Icy Wind', 'Hex', 'Safeguard'],
       ['Chilling Water', 'Leer'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Shed'],
     shiny: 'WILD', weight: 16.8,
   }),
   // To get a valid key when using Dawn Stone
@@ -3278,6 +3299,7 @@ export const hoennBuilder = {
       ['Icy Wind', 'Hex', 'Safeguard'],
       ['Chilling Water', 'Leer'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Shed'],
     shiny: 'WILD', weight: 16.8,
   }),
   'potw-362': ensurePkmnBuilder({
@@ -3306,6 +3328,7 @@ export const hoennBuilder = {
       ['Earthquake', 'Safeguard'],
       ['Explosion', 'Leer'],
     ],
+    shadowMoves: ['Shadow Wave', 'Shadow Shed'],
     shiny: 'WILD', weight: 256.5,
     mega: {
       attack: 120, defense: 80, spAttack: 120, spDefense: 80, speed: 100, weight: 350.2,
