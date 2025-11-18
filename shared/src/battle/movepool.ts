@@ -7326,6 +7326,23 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with a dark spirit. Critical hits are likely.',
     aoe: 'Single Opponent', contact: true,
   },
+  'Nihil Light': {
+    name: 'Nihil Light',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 2.2,
+    type: 'Dragon',
+    flavor: 'A supernatural blast of light annihilates everything in front of it, even Fairy-types.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({target, move}) => {
+      if (target.type1 === 'Fairy' || target.type2 === 'Fairy') {
+        move.type = 'Status'
+      }
+      return new Log()
+    }
+  },
   'No Retreat': {
     name: 'No Retreat', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
