@@ -134,7 +134,7 @@
     Actually, {{selectionLabel}} cannot be taught.
   </span>
 
-  <table>
+  <table *ngIf="showMovesInDialog()">
     <thead>
       <tr>
         <td>Current Moves</td>
@@ -151,7 +151,57 @@
     </tbody>
   </table>
 
-  <button mat-button (click)="close()">
+  <div *ngIf="mode === 2 && mintObj">
+    <p>
+      Change its nature to {{mintObj.selectedNature}}?
+    </p>
+
+    <table *ngIf="mintObj.statChanges">
+      <thead>
+        <tr>
+          <td>Affected Stat</td>
+          <td>Before Change</td>
+          <td>After Change</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Attack</td>
+          <td style="{{mintObj.statChanges.attack.btype}}">{{mintObj.statChanges.attack.before}}</td>
+          <td style="{{mintObj.statChanges.attack.atype}}">{{mintObj.statChanges.attack.after}}</td>
+        </tr>
+        <tr>
+          <td>Defense</td>
+          <td style="{{mintObj.statChanges.defense.btype}}">{{mintObj.statChanges.defense.before}}</td>
+          <td style="{{mintObj.statChanges.defense.atype}}">{{mintObj.statChanges.defense.after}}</td>
+        </tr>
+        <tr>
+          <td>Sp Attack</td>
+          <td style="{{mintObj.statChanges.spAttack.btype}}">{{mintObj.statChanges.spAttack.before}}</td>
+          <td style="{{mintObj.statChanges.spAttack.atype}}">{{mintObj.statChanges.spAttack.after}}</td>
+        </tr>
+        <tr>
+          <td>Sp Defense</td>
+          <td style="{{mintObj.statChanges.spDefense.btype}}">{{mintObj.statChanges.spDefense.before}}</td>
+          <td style="{{mintObj.statChanges.spDefense.atype}}">{{mintObj.statChanges.spDefense.after}}</td>
+        </tr>
+        <tr>
+          <td>Speed</td>
+          <td style="{{mintObj.statChanges.speed.btype}}">{{mintObj.statChanges.speed.before}}</td>
+          <td style="{{mintObj.statChanges.speed.atype}}">{{mintObj.statChanges.speed.after}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br>
+    <em>
+      {{mintObj.description}}
+    </em>
+    <br>
+    <br>
+  </div>
+
+  <button mat-button secondary (click)="close()">
     Cancel
   </button>
   <button mat-button (click)="confirm()" [disabled]="exec.confirm">

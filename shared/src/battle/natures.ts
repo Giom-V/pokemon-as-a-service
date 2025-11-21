@@ -9,8 +9,9 @@ import { typeMatchup } from "./matchup"
 
 export type TargetSelection = (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
 export type MoveSelection = (self: Pokemon, target: Pokemon, field: Field, turnCount: number, inTurnCount: number) => Move | undefined
+export type StatAdjustment = {buff?: Stat, nerf?: Stat}
 
-export const statAdjustment: Record<Nature, {buff?: Stat, nerf?: Stat}> = {
+export const statAdjustment: Record<Nature, StatAdjustment> = {
   Hardy: {},
   Adamant: { buff: 'attack', nerf: 'spAttack' },
   Bold: { buff: 'defense', nerf: 'attack' },

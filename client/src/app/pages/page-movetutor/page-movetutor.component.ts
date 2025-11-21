@@ -11,8 +11,10 @@ import { PokemonId, Type } from '../../../../../shared/src/pokemon/types';
 import {getEligiblePokemonForMove, getVariantForMove} from '../../../../../shared/src/items-availablity'
 import { MoveId } from '../../../../../shared/src/gen/type-move-meta';
 import { F } from '../../../../../shared/src/server-types';
+import { StatAdjustment, statAdjustment } from '../../../../../shared/src/battle/natures';
 import { EvolutionComponent } from 'src/app/ui/evolution/evolution.component';
 import { EngagementService } from 'src/app/engagement.service';
+import { Stat } from '../../../../../shared/src/battle/types';
 
 enum Mode {
   TM = 1,
@@ -90,6 +92,17 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
   tm?: ItemId
   mint?: ItemId
   teraShard?: ItemId
+  mintObj: {
+    selectedNature?: Nature
+    description?: string
+    statChanges?: {
+      attack: {before: number, after: number, btype: string, atype: string}
+      defense: {before: number, after: number, btype: string, atype: string}
+      spAttack: {before: number, after: number, btype: string, atype: string}
+      spDefense: {before: number, after: number, btype: string, atype: string}
+      speed: {before: number, after: number, btype: string, atype: string}
+    }
+  } = {}
   mode: Mode = Mode.Tutor3
   exec = {
     confirm: false
@@ -149,7 +162,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
       if (ev === 'CLOSE' && this.pokemon._selection) {
         this.selection = this.pokemon._selection[0].species
         const badge = new Badge(this.selection)
-        const pkmn = get(badge.toLegacyString())
+        const pkmn = {...get(badge.toLegacyString())}
         this.selectionLabel = badge.toLabel()
         this.currentMoves = pkmn.move
 
@@ -161,6 +174,73 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
           const variant = getVariantForMove(badge.toLegacyString(), move) // Any Tutor ID
           badge.personality.variant = variant
           this.selectionVar = variant
+        } else if (this.mode === Mode.Mint) {
+          // Load UI
+          const currNature = badge.personality.nature
+          const currAdj =  statAdjustment[currNature]
+          const nextAdj = statAdjustment[this.mintObj.selectedNature]
+
+          const statType = (adj: StatAdjustment, stat: Stat) => {
+            if (adj.buff === stat) {
+              return "color: var(--type-fire)"
+            } else if (adj.nerf === stat) {
+              return "color: var(--type-water)"
+            }
+            return ''
+          }
+
+          this.mintObj.statChanges = {
+            attack: {
+              before: pkmn.attack,
+              after: pkmn.attack,
+              btype: statType(currAdj, 'attack'),
+              atype: statType(nextAdj, 'attack'),
+            },
+            defense: {
+              before: pkmn.defense,
+              after: pkmn.defense,
+              btype: statType(currAdj, 'defense'),
+              atype: statType(nextAdj, 'defense'),
+            },
+            spAttack: {
+              before: pkmn.spAttack,
+              after: pkmn.spAttack,
+              btype: statType(currAdj, 'spAttack'),
+              atype: statType(nextAdj, 'spAttack'),
+            },
+            spDefense: {
+              before: pkmn.spDefense,
+              after: pkmn.spDefense,
+              btype: statType(currAdj, 'spDefense'),
+              atype: statType(nextAdj, 'spDefense'),
+            },
+            speed: {
+              before: pkmn.speed,
+              after: pkmn.speed,
+              btype: statType(currAdj, 'speed'),
+              atype: statType(nextAdj, 'speed'),
+            },
+          }
+
+          if (currAdj.buff) {
+            pkmn[currAdj.buff] /= 1.1
+            pkmn[currAdj.nerf] *= 1.1
+          }
+          if (nextAdj.buff) {
+            pkmn[nextAdj.buff] *= 1.1
+            pkmn[nextAdj.nerf] /= 1.1
+          }
+
+          this.mintObj.description = NatureDescription[this.mintObj.selectedNature]
+          this.mintObj.statChanges.attack.after = Math.floor(pkmn.attack)
+          this.mintObj.statChanges.spAttack.after = Math.floor(pkmn.spAttack)
+          this.mintObj.statChanges.defense.after = Math.floor(pkmn.defense)
+          this.mintObj.statChanges.spDefense.after = Math.floor(pkmn.spDefense)
+          this.mintObj.statChanges.speed.after = Math.floor(pkmn.speed)
+          
+          console.log(`${currNature} -> ${this.mintObj.selectedNature}`)
+          console.log(currAdj, nextAdj)
+          console.log(this.mintObj)
         }
         const tutorPkmn = get(badge.toLegacyString())
         this.newMoves = tutorPkmn.move
@@ -210,6 +290,7 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
   useMint(nature: Nature, mint: ItemId) {
     this.mode = Mode.Mint
     this.mint = mint
+    this.mintObj.selectedNature = nature
     this.pokemon.usePredicate(x => {
       const badge = new Badge(x)
       return badge.personality.nature !== nature
@@ -245,6 +326,14 @@ export class PageMovetutorComponent implements AfterViewInit, OnDestroy {
 
   close() {
     this.dialog!.nativeElement.close()
+  }
+
+  showMovesInDialog() {
+    return [
+      Mode.TM,
+      Mode.Tutor3,
+      Mode.Tutor6
+    ].includes(this.mode)
   }
 
   async confirm() {
