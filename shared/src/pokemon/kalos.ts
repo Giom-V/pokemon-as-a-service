@@ -597,7 +597,7 @@ export const kalosBuilder = {
     tiers: [/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/], shiny: 'FALSE', release: 'ultraball', weight: 0.9,
     eggBase: 'potw-669', eggGroup: ['Fairy'], eggCycles: 20,
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
-    hp: 54, attack: 45, defense: 47, spAttack: 75, spDefense: 98, speed: 52,
+    hp: 54, attack: 65, defense: 67, spAttack: 125, spDefense: 128, speed: 92,
     move: ['Light of Ruin'],
     moveTMs: [
       'Solar Beam', 'Snore', 'Facade', 'Petal Blizzard', 'Dazzling Gleam', 

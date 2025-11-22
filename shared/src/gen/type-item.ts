@@ -297,6 +297,32 @@ export type BattleItemId =
   'galladeite' |
   'audinoite' |
   'diancieite' |
+  'clefableite' |
+  'victreebelite' |
+  'starmieite' |
+  'dragoniteite' |
+  'meganiumite' |
+  'feraligatrite' |
+  'skarmoryite' |
+  'froslassite' |
+  'emboarite' |
+  'excadrillite' |
+  'scolipedeite' |
+  'scraftyite' |
+  'eelektrossite' |
+  'chandelureite' |
+  'chesnaughtite' |
+  'delphoxite' |
+  'greninjaite' |
+  'pyroarite' |
+  'floetteite' |
+  'malamarite' |
+  'barbaracleite' |
+  'dragalgeite' |
+  'hawluchaite' |
+  'zygardeite' |
+  'drampaite' |
+  'falinksite' |
   'zbuginium' |
   'zdarkinium' |
   'zdragonium' |

@@ -13,7 +13,7 @@ import { typeMatchup } from "./matchup"
 import { get } from "../pokemon"
 import { zMovePower, zMoveMapping, specialZMoveMapping } from "../zmoves"
 import { maxMovePower, getMaxMoveset } from "../dynamax"
-import { TeamsBadge } from '../badge2'
+import { Potw, TeamsBadge } from '../badge2'
 
 type Inventory = {
   [name in BattleItemId]: Item
@@ -43,7 +43,7 @@ const itemTechnicalMachine = (move: MoveId) => {
       }
       if (!replaced) {
         // Or append to the front
-        caster.movepool = [Movepool[move], ...caster.movepool]
+        caster.movepool = [{...Movepool[move]}, ...caster.movepool]
       }
       return { msg: [`${caster.species} learned the move ${move}`] }
     },
@@ -60,7 +60,7 @@ const itemTechnicalRecord = (move: MoveId) => {
       }
 
       // Overwrite the move
-      caster.movepool = [Movepool[move]]
+      caster.movepool = [{...Movepool[move]}]
       APPLY_TEMP_STATUS(caster, ConditionMap.Encore)
       return {
         msg: [`${caster.species} learned the move ${move}`]
@@ -154,6 +154,7 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   const pkmn = get(expectedSpecies)!
   const {species} = pkmn
   const mega = pkmn[key]
+  log.debug(`expectedSpecies ${expectedSpecies} holder.species ${holder.species} species ${species} mega ${mega}`)
   if (holder.species !== species) return log
   if (!mega) return log
   if (holder.heldItemConsumed) {
@@ -179,7 +180,7 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   // Modify & replace first few move slots
   mega.move.forEach((moveId, index) => {
     holder.move[index] = moveId
-    holder.movepool[index] = Movepool[moveId]
+    holder.movepool[index] = {...Movepool[moveId]}
   })
   log.add(`The mega stone has caused ${species} to Mega Evolve!`)
   return log
@@ -1725,7 +1726,6 @@ export const Inventory: Inventory = {
     },
   },
   // Legends ZA Megas
-  /*
   clefableite: {
     onEnterBattle: (caster) => {
       return performMegaEvolution(caster, P.Clefable)
@@ -1818,7 +1818,12 @@ export const Inventory: Inventory = {
   },
   floetteite: {
     onEnterBattle: (caster) => {
-      return performMegaEvolution(caster, P.Floette)
+      if (caster.badge.personality.form === 'eternal') {
+        return performMegaEvolution(caster, Potw(P.Floette, {form:'eternal'}))
+      }
+      const log = new Log()
+      log.add('The Floettite did not work on your Pokémon.')
+      return log
     },
   },
   malamarite: {
@@ -1843,7 +1848,12 @@ export const Inventory: Inventory = {
   },
   zygardeite: {
     onEnterBattle: (caster) => {
-      return performMegaEvolution(caster, P.Zygarde)
+      if (caster.badge.personality.form === 'complete') {
+        return performMegaEvolution(caster, Potw(P.Floette, {form:'complete'}))
+      }
+      const log = new Log()
+      log.add('The Zygardite did not work on your Pokémon.')
+      return log
     },
   },
   drampaite: {
@@ -1856,7 +1866,6 @@ export const Inventory: Inventory = {
       return performMegaEvolution(caster, P.Falinks)
     },
   },
-  */
   bigroot: {},
   gripclaw: {},
   lightclay: {},

@@ -7,6 +7,7 @@ import * as P from './gen/type-pokemon'
 import { get } from "./pokemon"
 import asLiterals from "./as-literals"
 import { CATCH_CHARM_GSC, CATCH_CHARM_SM, CATCH_CHARM_SV, CATCH_CHARM_SWSH, Requirements } from './legendary-quests'
+import { Potw } from './badge2'
 import { Nature } from './badge3'
 import { GALAR_INGREDIENTS, SWEETS, MINTS } from './prizes'
 
@@ -4263,39 +4264,37 @@ const ITEMS_MEGA = {
   audinoite: genMegaStone(P.Audino, 'Audinite'),
   diancieite: genMegaStone(P.Diancie),
   // Legends ZA megas
-  //   We don't know the stone names yet or have sprites or even stats
-  // clefableite: genMegaStone(P.Clefable, 'Clefablite'),
-  // victreebelite: genMegaStone(P.Victreebel),
-  // starmieite: genMegaStone(P.Starmie, 'Starminite'),
-  // dragoniteite: genMegaStone(P.Dragonite, 'Dragoninite'),
-  // meganiumite: genMegaStone(P.Meganium),
-  // feraligatrite: genMegaStone(P.Feraligatr, 'Feraligite'),
-  // skarmoryite: genMegaStone(P.Skarmory, 'Skarmorite'),
-  // froslassite: genMegaStone(P.Froslass),
-  // emboarite: genMegaStone(P.Emboar),
-  // excadrillite: genMegaStone(P.Excadrill, 'Excadrite'),
-  // scolipedeite: genMegaStone(P.Scolipede, 'Scolipite'),
-  // scraftyite: genMegaStone(P.Scrafty, 'Scraftinite'),
-  // eelektrossite: genMegaStone(P.Eelektross),
-  // chandelureite: genMegaStone(P.Chandelure, 'Chandelurite'),
-  // chesnaughtite: genMegaStone(P.Chesnaught),
-  // delphoxite: genMegaStone(P.Delphox),
-  // greninjaite: genMegaStone(P.Greninja, 'Greninjite'),
-  // pyroarite: genMegaStone(P.Pyroar),
-  // FIXME: How to ensure it only works for Floette?
-  // floetteite: genMegaStone(P.Floette, 'Floettite'),
-  // malamarite: genMegaStone(P.Malamar),
-  // barbaracleite: genMegaStone(P.Barbaracle, 'Barbaracite'),
-  // dragalgeite: genMegaStone(P.Dragalge, 'Dragalgite'),
-  // hawluchaite: genMegaStone(P.Hawlucha, 'Hawluchanite'),
-  // FIXME: How to ensure it only works for Zygarde?
-  // zygardeite: genMegaStone(P.Zygarde', 'Zygardite'),
-  // drampaite: genMegaStone(P.Drampa, 'Drampanite'),
-  // falinksite: genMegaStone(P.Falinks),
+  clefableite: genMegaStone(P.Clefable, 'Clefablite'),
+  victreebelite: genMegaStone(P.Victreebel),
+  starmieite: genMegaStone(P.Starmie, 'Starminite'),
+  dragoniteite: genMegaStone(P.Dragonite, 'Dragoninite'),
+  meganiumite: genMegaStone(P.Meganium),
+  feraligatrite: genMegaStone(P.Feraligatr, 'Feraligite'),
+  skarmoryite: genMegaStone(P.Skarmory, 'Skarmorite'),
+  froslassite: genMegaStone(P.Froslass),
+  emboarite: genMegaStone(P.Emboar),
+  excadrillite: genMegaStone(P.Excadrill, 'Excadrite'),
+  scolipedeite: genMegaStone(P.Scolipede, 'Scolipite'),
+  scraftyite: genMegaStone(P.Scrafty, 'Scraftinite'),
+  eelektrossite: genMegaStone(P.Eelektross),
+  chandelureite: genMegaStone(P.Chandelure, 'Chandelurite'),
+  chesnaughtite: genMegaStone(P.Chesnaught),
+  delphoxite: genMegaStone(P.Delphox),
+  greninjaite: genMegaStone(P.Greninja, 'Greninjite'),
+  pyroarite: genMegaStone(P.Pyroar),
+  floetteite: genMegaStone(Potw(P.Floette, {form:'eternal'}), 'Floettite'),
+  malamarite: genMegaStone(P.Malamar),
+  barbaracleite: genMegaStone(P.Barbaracle, 'Barbaracite'),
+  dragalgeite: genMegaStone(P.Dragalge, 'Dragalgite'),
+  hawluchaite: genMegaStone(P.Hawlucha, 'Hawluchanite'),
+  zygardeite: genMegaStone(Potw(P.Zygarde, {form:'complete'}), 'Zygardite'),
+  drampaite: genMegaStone(P.Drampa, 'Drampanite'),
+  falinksite: genMegaStone(P.Falinks),
   // Legends ZA DLC megas
   // raichuitex
   // raichuitey
   // chimechoite
+  // zeraoraite
   // baxcaliburite
 }
 

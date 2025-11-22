@@ -2157,26 +2157,26 @@ test('Aoe - Fainted Pokemon not targeted', t => {
   t.not(cubone.currentHp, cubone.totalHp, 'Cubone should take damage')
 })
 
-// test('Floetteite works only on form-specific Floette', t => {
-//   const floette = {...MAGIKARP}
-//   floette.species = 'Floette' // :|
-//   floette.badge.personality.form = 'eternal'
-//   floette.heldItem = Inventory.floetteite
-//   floette.spAttack = 125
-//   floette.heldItemKey = 'floetteite'
-//   const log = floette.heldItem!.onEnterBattle!(floette)
-//   t.log(log)
-//   t.is(Math.round(floette.spAttack), 155, 'Mega evo did not update stats')
-// })
+test('Floetteite works only on form-specific Floette', t => {
+  const floette = {...MAGIKARP}
+  floette.species = 'Floette' // :|
+  floette.badge.personality.form = 'eternal'
+  floette.heldItem = Inventory.floetteite
+  floette.spAttack = 125
+  floette.heldItemKey = 'floetteite'
+  const log = floette.heldItem!.onEnterBattle!(floette)
+  t.log(log)
+  t.is(Math.round(floette.spAttack), 155, 'Mega evo did not update stats')
+})
 
-// test('Floetteite fails on normal Floette', t => {
-//   const floette = {...MAGIKARP}
-//   floette.species = 'Floette' // :|
-//   floette.badge.personality.form = 'red' // Normal, red-flower
-//   floette.heldItem = Inventory.floetteite
-//   floette.spAttack = 125
-//   floette.heldItemKey = 'floetteite'
-//   const log = floette.heldItem!.onEnterBattle!(floette)
-//   t.log(log)
-//   t.is(Math.round(floette.spAttack), 155, 'Mega evo did not update stats')
-// })
+test('Floetteite fails on normal Floette', t => {
+  const floette = {...MAGIKARP}
+  floette.species = 'Floette' // :|
+  floette.badge.personality.form = 'red' // Normal, red-flower
+  floette.heldItem = Inventory.floetteite
+  floette.spAttack = 125
+  floette.heldItemKey = 'floetteite'
+  const log = floette.heldItem!.onEnterBattle!(floette)
+  t.log(log)
+  t.is(Math.round(floette.spAttack), 125, 'Mega evo did update stats')
+})
