@@ -387,9 +387,9 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       // Egg Groups
       'egg-monster': 'images/sprites/icons/shape-bipedal-tail.svg', // shape-bipedal-tail
       'egg-human-like': 'images/sprites/icons/shape-bipedal-tailless.svg', // shape-bipedal-tailless
-      'egg-water1': 'images/sprites/icons/shape-head-legs.svg', // shape-head-legs
-      'egg-water2': 'images/sprites/icons/shape-fin.svg', // shape-with-fins
-      'egg-water3': 'images/sprites/icons/shape-tentacles.svg', // shape-tentacles
+      'egg-water 1': 'images/sprites/icons/shape-head-legs.svg', // shape-head-legs
+      'egg-water 2': 'images/sprites/icons/shape-fin.svg', // shape-with-fins
+      'egg-water 3': 'images/sprites/icons/shape-tentacles.svg', // shape-tentacles
       'egg-bug': 'images/sprites/icons/shape-insectoid.svg', // shape-insectoid
       'egg-mineral': 'images/sprites/icons/shape-head-arms.svg', // shape-head-arms
       'egg-flying': 'images/sprites/icons/shape-wings.svg', // shape-single-wing 
