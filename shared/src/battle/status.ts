@@ -1653,7 +1653,7 @@ export const ConditionMap = {
       // Reset moves
       target.heldItemConsumed = true
       target.heldItemTotallyConsumed = true
-      target.movepool = target.move.map(move => Movepool[move] || Movepool.Tackle)
+      target.movepool = target.move.map(move => ({...Movepool[move]} || {...Movepool.Tackle}))
       return new Log()
     },
   }),

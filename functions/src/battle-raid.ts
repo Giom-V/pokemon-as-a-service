@@ -873,7 +873,7 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
-      movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
+      movepool: data.move.map(move => ({...Movepool[move]} || {...Movepool.Tackle})),
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index] as ItemId,
       heldItemConsumed: false,
@@ -907,7 +907,7 @@ export async function matchup(players: Badge[], heldItems: ItemId[], opponent: B
     fainted: false,
     totalHp: (data.hp || 50) * 4,
     currentHp: (data.hp || 50) * 4,
-    movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
+    movepool: data.move.map(move => ({...Movepool[move]} || {...Movepool.Tackle})),
     heldItem: {...Inventory[bossHeldItemKey]}, // Hold Lum Berry or something else.
     heldItemKey: bossHeldItemKey,
     heldItemConsumed: false,
