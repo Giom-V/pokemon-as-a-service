@@ -464,6 +464,7 @@ export const MoveTypeMap = {
    "Nightmare": { name: "Nightmare", type: 'Ghost' as Type, attackKey: 'attack', power: 0, accuracy: 1, flavor: "Places a bad dream in the sleeping target's head. It will damage them for several turns." },
    "Night Shade": { name: "Night Shade", type: 'Ghost' as Type, attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user covers the target with nighttime. This move always does the same amount of damage." },
    "Night Slash": { name: "Night Slash", type: 'Dark' as Type, attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user attacks with a dark spirit. Critical hits are likely." },
+   "Nihil Light": { name: "Nihil Light", type: 'Dragon' as Type, attackKey: 'spAttack', power: 2.2, accuracy: 1, flavor: "A supernatural blast of light annihilates everything in front of it, even Fairy-types." },
    "No Retreat": { name: "No Retreat", type: 'Fighting' as Type, attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user burns its bridges and boosts its stats. It is going to remain in the battle." },
    "Noble Roar": { name: "Noble Roar", type: 'Normal' as Type, attackKey: 'attack', power: 0, accuracy: 1, flavor: "A loud, reverberating roar echoes. The target drops their attacking stats." },
    "Noop": { name: "Noop", type: 'Normal' as Type, attackKey: 'attack', power: 1, accuracy: 0, flavor: "Nothing should happen. This is a placeholder for testing." },
