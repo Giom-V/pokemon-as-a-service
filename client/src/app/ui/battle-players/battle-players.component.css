@@ -6,7 +6,7 @@ table {
   padding-right: 16px
 }
 
-td.left sprite-pokemon {
+td.left sprite-pokemon ::ng-deep img#sprite {
   transform: scaleX(-1);
 }
 

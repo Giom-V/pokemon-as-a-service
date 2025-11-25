@@ -80,28 +80,36 @@ img.loaded {
   height: 44px;
 }
 
-img.var0 {
+img#backdrop {
+  z-index: -1;
+  /* position: relative; */
+  /* top: 0; */
+  /* left: 0; */
+  margin-top: -40px;
+}
+
+img#backdrop.var0 {
   background-image: url('/images/sprites/bgvar0.png');
 }
-img.var1 {
+img#backdrop.var1 {
   background-image: url('/images/sprites/bgvar1.png');
 }
-img.var2 {
+img#backdrop.var2 {
   background-image: url('/images/sprites/bgvar2.png');
 }
-img.var3 {
+img#backdrop.var3 {
   background-image: url('/images/sprites/bgvar3.png');
 }
-img.var4 {
+img#backdrop.var4 {
   background-image: url('/images/sprites/bgvar4.png');
 }
-img.var5 {
+img#backdrop.var5 {
   background-image: url('/images/sprites/bgvar5.png');
 }
-img.var6 {
+img#backdrop.var6 {
   background-image: url('/images/sprites/bgvar6.png');
 }
-img.var7 {
+img#backdrop.var7 {
   background-image: url('/images/sprites/bgvar7.png');
 }
 
