@@ -17,6 +17,7 @@ export const paldeaBuilder = {
       ['Horn Drill', 'Curse'],
       ['Outrage', 'Work Up'],
       ['Earthquake', 'Rest'],
+      ['Smart Strike', 'Tail Whip'],
     ],
   }),
   'potw-128-blaze_breed': ensurePkmnBuilder({
@@ -32,6 +33,7 @@ export const paldeaBuilder = {
       ['Flare Blitz', 'Rage', 'Focus Energy'],
       ['Iron Head', 'Will-O-Wisp'],
       ['Rock Slide', 'Double Team'],
+      ['Rock Climb', 'Leer'],
     ],
   }),
   'potw-128-aqua_breed': ensurePkmnBuilder({
@@ -47,6 +49,7 @@ export const paldeaBuilder = {
       ['Wave Crash', 'Skull Bash', 'Focus Energy'],
       ['Iron Head', 'Rain Dance'],
       ['Rock Slide', 'Double Team'],
+      ['Rock Climb', 'Leer'],
     ],
   }),
   'potw-194-paldean': ensurePkmnBuilder({
@@ -64,6 +67,7 @@ export const paldeaBuilder = {
       ['Low Kick', 'Curse'],
       ['Iron Head', 'Spikes'],
       ['Sludge Wave', 'Muddy Water', 'Recover'],
+      ['Stomping Tantrum', 'Dive', 'Tail Whip'],
     ],
   }),
   'potw-901-blood_moon': ensurePkmnBuilder({
@@ -89,6 +93,7 @@ export const paldeaBuilder = {
       ['Moonblast', 'Belly Drum'],
       ['Vacuum Wave', 'Scary Face'],
       ['Snarl', 'Substitute'],
+      ['Body Press', 'Curse'],
     ],
   }),
   'potw-906': ensurePkmnBuilder({
@@ -112,6 +117,7 @@ export const paldeaBuilder = {
       ['Sucker Punch', 'Helping Hand'],
       ['Grass Pledge', 'Acrobatics', 'Tail Whip'],
       ['Disarming Voice', 'Fake Tears'],
+      ['Copycat', 'Grassy Terrain'],
     ],
   }),
   'potw-907': ensurePkmnBuilder({
@@ -135,6 +141,7 @@ export const paldeaBuilder = {
       ['Sucker Punch', 'Leech Seed'],
       ['Grass Pledge', 'Acrobatics', 'Tail Whip'],
       ['Disarming Voice', 'Fake Tears'],
+      ['Copycat', 'Grassy Terrain'],
     ],
   }),
   'potw-908': ensurePkmnBuilder({
@@ -159,6 +166,7 @@ export const paldeaBuilder = {
       ['Low Sweep', 'Trick'],
       ['Frenzy Plant', 'Throat Chop', 'Power Gem', 'Toxic Spikes'],
       ['Petal Blizzard', 'Disarming Voice', 'Fake Tears'],
+      ['Copycat', 'Spikes'],
     ],
   }),
   'potw-909': ensurePkmnBuilder({
@@ -180,6 +188,7 @@ export const paldeaBuilder = {
       ['Disarming Voice', 'Helping Hand'],
       ['Fire Pledge', 'Seed Bomb', 'Will-O-Wisp'],
       ['Uproar', 'Slack Off'],
+      ['Round', 'Roar'],
     ],
   }),
   'potw-910': ensurePkmnBuilder({
@@ -201,6 +210,7 @@ export const paldeaBuilder = {
       ['Belch', 'Curse'],
       ['Fire Pledge', 'Seed Bomb', 'Will-O-Wisp'],
       ['Uproar', 'Slack Off'],
+      ['Round', 'Roar'],
     ],
   }),
   'potw-911': ensurePkmnBuilder({
@@ -222,6 +232,7 @@ export const paldeaBuilder = {
       ['Belch', 'Curse'],
       ['Blast Burn', 'Seed Bomb', 'Will-O-Wisp'],
       ['Heat Wave', 'Hyper Voice', 'Slack Off'],
+      ['Alluring Voice', 'Roar'],
     ],
   }),
   'potw-912': ensurePkmnBuilder({
@@ -243,6 +254,7 @@ export const paldeaBuilder = {
       ['Rapid Spin', 'Helping Hand'],
       ['Water Pledge', 'Air Cutter', 'Psych Up'],
       ['Disarming Voice', 'Roost'],
+      ['Low Kick', 'Growl'],
     ],
   }),
   'potw-913': ensurePkmnBuilder({
@@ -265,6 +277,7 @@ export const paldeaBuilder = {
       ['Low Sweep', 'Misty Terrain'],
       ['Water Pledge', 'Air Cutter', 'Psych Up'],
       ['Disarming Voice', 'Roost'],
+      ['Low Kick', 'Growl'],
     ],
   }),
   'potw-914': ensurePkmnBuilder({
@@ -288,6 +301,7 @@ export const paldeaBuilder = {
       ['U-turn', 'Misty Terrain'],
       ['Hydro Cannon', 'Air Cutter', 'Psych Up'],
       ['Surf', 'Disarming Voice', 'Roost'],
+      ['Wave Crash', 'Low Kick', 'Encore'],
     ],
   }),
   'potw-915': ensurePkmnBuilder({
@@ -310,6 +324,7 @@ export const paldeaBuilder = {
       ['Bullet Seed', 'Stuff Cheeks'],
       ['Zen Headbutt', 'Curse'],
       ['Bulldoze', 'Tail Whip'],
+      ['Stockpile', 'Swallow', 'Spit Up'],
     ],
   }),
   // https://serebii.net/pokedex-sv/oinkologne/
@@ -332,6 +347,7 @@ export const paldeaBuilder = {
       ['High Horsepower', 'Stuff Cheeks'],
       ['Zen Headbutt', 'Curse'],
       ['Hyper Voice', 'Bulldoze', 'Tail Whip'],
+      ['Stockpile', 'Swallow', 'Spit Up'],
     ],
   }),
   'potw-916-female': ensurePkmnBuilder({
@@ -348,6 +364,7 @@ export const paldeaBuilder = {
       ['Lash Out', 'Stuff Cheeks'],
       ['Iron Head', 'Curse'],
       ['Uproar', 'Bulldoze', 'Tail Whip'],
+      ['Stockpile', 'Swallow', 'Spit Up'],
     ],
   }),
   'potw-917': ensurePkmnBuilder({
@@ -369,6 +386,7 @@ export const paldeaBuilder = {
       ['Counter', 'Sticky Web'],
       ['Throat Chop', 'Memento'],
       ['Poison Jab', 'Rest'],
+      ['Thief', 'Scary Face'],
     ],
   }),
   'potw-918': ensurePkmnBuilder({
@@ -390,6 +408,7 @@ export const paldeaBuilder = {
       ['First Impression', 'Brick Break', 'Sticky Web'],
       ['Throat Chop', 'Toxic Spikes'],
       ['Poison Jab', 'Pain Split'],
+      ['Thief', 'Scary Face'],
     ],
   }),
   'potw-919': ensurePkmnBuilder({
@@ -410,6 +429,7 @@ export const paldeaBuilder = {
       ['Trailblaze', 'Agility'],
       ['First Impression', 'Double Kick', 'Signal Beam'],
       ['Sucker Punch', 'Rest'],
+      ['U-turn', 'Thief', 'Leer'],
     ],
   }),
   'potw-920': ensurePkmnBuilder({
@@ -431,6 +451,7 @@ export const paldeaBuilder = {
       ['Trailblaze', 'Swords Dance'],
       ['First Impression', 'Bounce', 'Signal Beam'],
       ['Thief', 'Rest'],
+      ['U-turn', 'Thief', 'Leer'],
     ]
   }),
   'potw-921': ensurePkmnBuilder({
@@ -454,6 +475,7 @@ export const paldeaBuilder = {
       ['Mach Punch', 'Sweet Kiss'],
       ['Seed Bomb', 'Celebrate'],
       ['Discharge', 'Swift', 'Helping Hand'],
+      ['Scratch', 'Nuzzle', 'Growl'],
     ],
   }),
   'potw-922': ensurePkmnBuilder({
@@ -477,6 +499,7 @@ export const paldeaBuilder = {
       ['Crunch', 'Sweet Kiss'],
       ['Seed Bomb', 'Electric Terrain'],
       ['Discharge', 'Swift', 'Helping Hand'],
+      ['Volt Switch', 'Grass Knot', 'Eerie Impulse'],
     ],
   }),
   'potw-923': ensurePkmnBuilder({
@@ -501,7 +524,8 @@ export const paldeaBuilder = {
       ['Wild Charge', 'Ice Punch', 'Thunder Wave'],
       ['Metal Claw', 'Coaching'],
       ['Seed Bomb', 'Electric Terrain'],
-      ['Discharge', 'Swift',],
+      ['Discharge', 'Swift'],
+      ['Supercell Slam', 'Grass Knot', 'Eerie Impulse'],
       // ['Revival Blessing'],
     ],
   }),
@@ -526,6 +550,7 @@ export const paldeaBuilder = {
       ['Thief', 'Copycat'],
       ['Seed Bomb', 'Helping Hand'],
       ['Swift', 'Low Kick', 'Encore'],
+      ['Play Rough', 'Celebrate']
     ],
   }),
   'potw-925': ensurePkmnBuilder({
@@ -549,6 +574,7 @@ export const paldeaBuilder = {
       ['Bullet Seed', 'Copycat'],
       ['Seed Bomb', 'Helping Hand'],
       ['Hyper Voice', 'Low Sweep', 'Encore'],
+      ['Play Rough', 'Baby-Doll Eyes'],
     ],
   }),
   'potw-926': ensurePkmnBuilder({
@@ -571,6 +597,7 @@ export const paldeaBuilder = {
       ['Psychic Fangs', 'Sweet Scent'],
       ['Zen Headbutt', 'Howl'],
       ['Dazzling Gleam', 'Snarl', 'Sweet Scent'],
+      ['Stomping Tantrum', 'Baby-Doll Eyes'],
     ],
   }),
   'potw-927': ensurePkmnBuilder({
@@ -593,6 +620,7 @@ export const paldeaBuilder = {
       ['Psychic Fangs', 'Baby-Doll Eyes'],
       ['Zen Headbutt', 'Roar'],
       ['Dazzling Gleam', 'Snarl', 'Sweet Scent'],
+      ['Stomping Tantrum', 'Roar'],
     ],
   }),
   'potw-928': ensurePkmnBuilder({
@@ -615,6 +643,7 @@ export const paldeaBuilder = {
       ['Earth Power', 'Strength Sap'],
       ['Weather Ball', 'Sunny Day'],
       ['Razor Leaf', 'Synthesis'],
+      ['Swift', 'Grassy Terrain'],
     ]
   }),
   'potw-929': ensurePkmnBuilder({
@@ -637,6 +666,7 @@ export const paldeaBuilder = {
       ['Earth Power', 'Strength Sap'],
       ['Weather Ball', 'Sunny Day'],
       ['Razor Leaf', 'Synthesis'],
+      ['Swift', 'Grassy Terrain'],
     ],
   }),
   'potw-930': ensurePkmnBuilder({
@@ -659,6 +689,7 @@ export const paldeaBuilder = {
       ['Earth Power', 'Strength Sap'],
       ['Weather Ball', 'Sunny Day'],
       ['Dazzling Gleam', 'Pollen Puff_Heal'],
+      ['Alluring Voice', 'Encore'],
     ],
   }),
   'potw-931': ensurePkmnBuilder({
@@ -682,6 +713,7 @@ export const paldeaBuilder = {
       ['Brave Bird', 'Pounce', 'Parting Shot'],
       ['Air Cutter', 'U-turn', 'Flatter'],
       ['Hyper Voice', 'Heat Wave', 'Roost'],
+      ['Fly', 'Foul Play', 'Growl'],
     ],
   }),
   'potw-932': ensurePkmnBuilder({
@@ -704,6 +736,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Curse'],
       ['Zen Headbutt', 'Wide Guard'],
       ['Bulldoze', 'Recover'],
+      ['Dig', 'Stealth Rock'],
     ],
   }),
   'potw-933': ensurePkmnBuilder({
@@ -727,6 +760,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Curse'],
       ['Zen Headbutt', 'Wide Guard'],
       ['Earthquake', 'Recover'],
+      ['Dig', 'Stealth Rock'],
     ],
   }),
   'potw-934': ensurePkmnBuilder({
@@ -750,6 +784,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Fissure', 'Curse'],
       ['Ice Punch', 'Stealth Rock'],
       ['Rock Slide', 'Earthquake', 'Recover'],
+      ['Hard Press', 'Block'],
     ],
   }),
   'potw-935': ensurePkmnBuilder({
@@ -770,6 +805,7 @@ export const paldeaBuilder = {
       ['Clear Smog', 'Destiny Bond'],
       ['Heat Wave', 'Take Down', 'Celebrate'],
       ['Lava Plume', 'Helping Hand'],
+      ['Disable'],
     ],
   }),
   'potw-936': ensurePkmnBuilder({
@@ -792,6 +828,7 @@ export const paldeaBuilder = {
       ['Meteor Beam', 'Helping Hand'],
       ['Heat Wave', 'Weather Ball', 'Disable'],
       ['Lava Plume', 'Aura Sphere', 'Wide Guard'],
+      ['Psybeam', 'Trick'],
     ],
   }),
   'potw-937': ensurePkmnBuilder({
@@ -814,6 +851,7 @@ export const paldeaBuilder = {
       ['X-Scissor', 'Helping Hand'],
       ['Heat Wave', 'Vacuum Wave', 'Destiny Bond'],
       ['Lava Plume', 'Dragon Claw', 'Leer'],
+      ['Solar Blade', 'Curse'],
     ],
   }),
   'potw-938': ensurePkmnBuilder({
@@ -837,6 +875,7 @@ export const paldeaBuilder = {
       ['Parabolic Charge', 'Flash'],
       ['Weather Ball', 'Soak'],
       ['Discharge', 'Muddy Water', 'Confuse Ray'],
+      ['Sucker Punch', 'Electric Terrain'],
     ],
   }),
   'potw-939': ensurePkmnBuilder({
@@ -859,6 +898,7 @@ export const paldeaBuilder = {
       ['Parabolic Charge', 'Acid Spray', 'Eerie Impulse'],
       ['Weather Ball', 'Rain Dance'],
       ['Discharge', 'Muddy Water', 'Confuse Ray'],
+      ['Chilling Water', 'Electric Terrain'],
     ],
   }),
   'potw-940': ensurePkmnBuilder({
@@ -882,6 +922,7 @@ export const paldeaBuilder = {
       ['U-turn', 'Eerie Impulse'],
       ['Electroweb', 'Weather Ball', 'Rain Dance'],
       ['Quick Attack', 'Air Cutter', 'Roost'],
+      ['Fly', 'Spit Up', 'Stockpile'],
     ],
   }),
   'potw-941': ensurePkmnBuilder({
@@ -904,6 +945,7 @@ export const paldeaBuilder = {
       ['Charge Beam', 'U-turn', 'Eerie Impulse'],
       ['Electroweb', 'Weather Ball', 'Rain Dance'],
       ['Take Down', 'Air Cutter', 'Roost'],
+      ['Supercell Slam', 'Spit Up', 'Stockpile'],
     ],
   }),
   'potw-942': ensurePkmnBuilder({
@@ -926,6 +968,7 @@ export const paldeaBuilder = {
       ['Fire Fang', 'Fake Tears'],
       ['Headbutt', 'Leer'],
       ['Snarl', 'Thunder Fang', 'Destiny Bond'],
+      ['Comeuppance', 'Curse'],
     ],
   }),
   'potw-943': ensurePkmnBuilder({
@@ -948,6 +991,7 @@ export const paldeaBuilder = {
       ['Fire Fang', 'Fake Tears'],
       ['Body Slam', 'Hone Claws'],
       ['Snarl', 'Thunder Fang', 'Destiny Bond'],
+      ['Comeuppance', 'Curse'],
     ],
   }),
   'potw-944': ensurePkmnBuilder({
@@ -971,6 +1015,7 @@ export const paldeaBuilder = {
       ['Pounce', 'Leer'],
       ['Throat Chop', 'Psych Up'],
       ['Sludge Wave', 'Low Kick', 'Taunt'],
+      ['Trailblaze', 'Psych Up'],
     ],
   }),
   'potw-945': ensurePkmnBuilder({
@@ -993,6 +1038,7 @@ export const paldeaBuilder = {
       ['Trailblaze', 'Toxic'],
       ['Throat Chop', 'Parting Shot'],
       ['Sludge Wave', 'Low Kick', 'Rest'],
+      ['Pounce', 'Psych Up'],
     ],
   }),
   'potw-946': ensurePkmnBuilder({
@@ -1015,6 +1061,7 @@ export const paldeaBuilder = {
       ['Rapid Spin', 'Strength Sap'],
       ['Seed Bomb', 'Thief', 'Spikes'],
       ['Beat Up', 'Pain Split'],
+      ['Absorb', 'Disable'],
     ],
   }),
   'potw-947': ensurePkmnBuilder({
@@ -1036,6 +1083,7 @@ export const paldeaBuilder = {
       ['Pounce', 'Disable'],
       ['Seed Bomb', 'Thief', 'Spikes'],
       ['Beat Up', 'Pain Split'],
+      ['Giga Drain', 'Strength Sap'],
     ],
   }),
   'potw-948': ensurePkmnBuilder({
@@ -1059,6 +1107,7 @@ export const paldeaBuilder = {
       ['Lunge', 'Spikes'],
       ['Earth Power', 'Acid Spray', 'Acupressure'],
       ['Dazzling Gleam', 'Rest'],
+      ['Mud Shot', 'Rage Powder'],
     ],
   }),
   'potw-949': ensurePkmnBuilder({
@@ -1082,6 +1131,7 @@ export const paldeaBuilder = {
       ['Lunge', 'Spikes'],
       ['Earth Power', 'Acid Spray', 'Acupressure'],
       ['Dazzling Gleam', 'Rest'],
+      ['Mud Shot', 'Rage Powder'],
     ],
   }),
   'potw-950': ensurePkmnBuilder({
@@ -1126,6 +1176,7 @@ export const paldeaBuilder = {
       ['Grass Knot', 'Super Fang', 'Ingrain'],
       ['Zen Headbutt', 'Rage Powder'],
       ['Razor Leaf', 'Leer'],
+      ['Stomping Tantrum', 'Leech Seed'],
     ],
   }),
   'potw-952': ensurePkmnBuilder({
@@ -1148,6 +1199,7 @@ export const paldeaBuilder = {
       ['Grass Knot', 'Stomping Tantrum', 'Ingrain'],
       ['Zen Headbutt', 'Seed Bomb', 'Rage Powder'],
       ['Razor Leaf', 'Burning Jealousy', 'Grassy Terrain'],
+      ['Fire Blast', 'Thief', 'Leech Seed'],
     ],
   }),
   'potw-953': ensurePkmnBuilder({
@@ -1168,7 +1220,8 @@ export const paldeaBuilder = {
       ['Rollout', 'Defense Curl'],
       ['Thief', 'Cosmic Power'],
       ['Gunk Shot', 'Sand Attack'],
-      ['Dig', 'Recover']
+      ['Dig', 'Recover'],
+      ['Mud Shot', 'Memento'],
     ],
   }),
   'potw-954': ensurePkmnBuilder({
@@ -1193,6 +1246,7 @@ export const paldeaBuilder = {
       ['Future Sight', 'Electro Ball', 'Cosmic Power'],
       ['Gunk Shot', 'Sand Attack'],
       ['Psychic Noise', 'Dazzling Gleam', /*'Revival Blessing'*/],
+      ['Mud Shot', 'Memento'],
     ],
   }),
   'potw-955': ensurePkmnBuilder({
@@ -1216,6 +1270,7 @@ export const paldeaBuilder = {
       ['Psybeam', 'Uproar', 'Trick'],
       ['Zen Headbutt', 'Seed Bomb', 'Psychic Terrain'],
       ['Dazzling Gleam', 'Roost'],
+      ['U-turn', 'Growl'],
     ],
   }),
   'potw-956': ensurePkmnBuilder({
@@ -1239,6 +1294,7 @@ export const paldeaBuilder = {
       ['Energy Ball', 'Trick'],
       ['Seed Bomb', 'Psychic Terrain'],
       ['Dazzling Gleam', 'Roost'],
+      ['Disarming Voice', 'Growl'],
     ],
   }),
   'potw-957': ensurePkmnBuilder({
@@ -1262,6 +1318,7 @@ export const paldeaBuilder = {
       ['Foul Play', 'Stealth Rock'],
       ['Iron Head', 'Metronome', 'Metal Sound'],
       ['Brutal Swing', 'Helping Hand'],
+      ['Ice Hammer', 'Covet'],
     ],
   }),
   'potw-958': ensurePkmnBuilder({
@@ -1285,6 +1342,7 @@ export const paldeaBuilder = {
       ['Foul Play', 'Stealth Rock'],
       ['Iron Head', 'Metronome', 'Metal Sound'],
       ['Brutal Swing', 'Helping Hand'],
+      ['Ice Hammer', 'Covet'],
     ],
   }),
   'potw-959': ensurePkmnBuilder({
@@ -1307,6 +1365,7 @@ export const paldeaBuilder = {
       ['Ice Hammer', 'Stealth Rock'],
       ['Iron Head', 'Stone Edge', 'Metal Sound'],
       ['Brutal Swing', 'Helping Hand'],
+      ['Hard Press', 'Covet'],
     ],
   }),
   'potw-960': ensurePkmnBuilder({
@@ -1329,6 +1388,7 @@ export const paldeaBuilder = {
       ['Foul Play', 'Rain Dance'],
       ['Throat Chop', 'Rain Dance'],
       ['Muddy Water', 'Bulldoze', 'Pain Split'],
+      ['Chilling Water', 'Memento'],
     ],
   }),
   'potw-961': ensurePkmnBuilder({
@@ -1350,6 +1410,7 @@ export const paldeaBuilder = {
       ['Foul Play', 'Rain Dance'],
       ['Throat Chop', 'Rain Dance'],
       ['Bulldoze', 'Pain Split'],
+      ['Stomping Tantrum', 'Memento'],
     ],
   }),
   'potw-962': ensurePkmnBuilder({
@@ -1373,6 +1434,7 @@ export const paldeaBuilder = {
       ['Drill Run', 'Parting Shot'],
       ['Air Cutter', 'Heat Wave', 'Stealth Rock'],
       ['Snarl', 'Hyper Voice', 'Roost'],
+      ['Power Trip', 'U-turn', 'Psych Up'],
     ],
   }),
   'potw-963': ensurePkmnBuilder({
@@ -1395,6 +1457,7 @@ export const paldeaBuilder = {
       ['Counter', 'Helping Hand'],
       ['Zen Headbutt', 'Encore'],
       ['Disarming Voice', 'Surf', 'Mist'],
+      ['Boomburst', 'Psych Up'],
     ],
   }),
   'potw-964': ensurePkmnBuilder({
@@ -1418,6 +1481,7 @@ export const paldeaBuilder = {
       ['Wave Crash', 'Drain Punch', 'Bulk Up'],
       ['Zen Headbutt', 'Focus Energy'],
       ['Hyper Voice', 'Surf', 'Disarming Voice', 'Mist'],
+      ['Hard Press', 'Psych Up'],
     ],
   }),
   'potw-964-hero': ensurePkmnBuilder({
@@ -1434,6 +1498,7 @@ export const paldeaBuilder = {
       ['Wave Crash', 'Acrobatics', 'Bulk Up'],
       ['Zen Headbutt', 'Focus Energy'],
       ['Boomburst', 'Surf', 'Disarming Voice', 'Haze'],
+      ['Hard Press', 'Psych Up'],
     ],
   }),
   'potw-965': ensurePkmnBuilder({
@@ -1503,6 +1568,7 @@ export const paldeaBuilder = {
       ['Dragon Tail', 'Power Whip', 'Shed Tail'],
       ['Outrage', 'Iron Head', 'Taunt'],
       ['Breaking Swipe', 'Hyper Voice', 'Thunder Fang', 'Dragon Cheer'],
+      ['Supercell Slam', 'Temper Flare'],
     ],
   }),
   'potw-968': ensurePkmnBuilder({
@@ -1525,6 +1591,7 @@ export const paldeaBuilder = {
       ['Wrap', 'Smack Down', 'Spikes'],
       ['Iron Head', 'Earth Power', 'Coil'],
       ['Earthquake', 'Curse'],
+      ['Heavy Slam', 'Harden'],
     ],
   }),
   'potw-969': ensurePkmnBuilder({
@@ -1548,6 +1615,7 @@ export const paldeaBuilder = {
       ['Energy Ball', 'Spiky Shield'],
       ['Earth Power', 'Acid Armor'],
       ['Sludge Wave', 'Dazzling Gleam', 'Toxic'],
+      ['Explosion'],
     ],
   }),
   'potw-970': ensurePkmnBuilder({
@@ -1571,6 +1639,7 @@ export const paldeaBuilder = {
       ['Energy Ball', 'Spiky Shield'],
       ['Earth Power', 'Acid Armor'],
       ['Rock Slide', 'Sludge Wave', 'Dazzling Gleam', 'Toxic'],
+      ['Mud Shot', 'Spikes'],
     ],
   }),
   'potw-971': ensurePkmnBuilder({
@@ -1593,6 +1662,7 @@ export const paldeaBuilder = {
       ['Shadow Sneak', 'Psychic Fangs', 'Disable'],
       ['Gunk Shot', 'Yawn'],
       ['Snarl', 'Pain Split'],
+      ['Thief', 'Ally Switch'],
     ],
   }),
   'potw-972': ensurePkmnBuilder({
@@ -1615,6 +1685,7 @@ export const paldeaBuilder = {
       ['Psychic Fangs', 'Destiny Bond'],
       ['Gunk Shot', 'Yawn'],
       ['Snarl', 'Pain Split'],
+      ['Thief', 'Ally Switch'],
     ],
   }),
   'potw-973': ensurePkmnBuilder({
@@ -1637,6 +1708,7 @@ export const paldeaBuilder = {
       ['Lunge', 'Psych Up'],
       ['Liquidation', 'Feather Dance'],
       ['Air Cutter', 'Throat Chop', 'Wide Guard'],
+      ['U-turn', 'Tailwind'],
     ],
   }),
   'potw-974': ensurePkmnBuilder({
@@ -1659,6 +1731,7 @@ export const paldeaBuilder = {
       ['Stomping Tantrum', 'Snowscape'],
       ['Ice Punch', 'Liquidation', 'Curse'],
       ['Powder Snow', 'Bulldoze', 'Growl'],
+      ['Hard Press', 'Helping Hand'],
     ],
   }),
   'potw-975': ensurePkmnBuilder({
@@ -1682,6 +1755,7 @@ export const paldeaBuilder = {
       ['Heavy Slam', 'Snowscape'],
       ['Liquidation', 'Curse'],
       ['Blizzard', 'Earthquake', 'Rest'],
+      ['Hard Press', 'Charm'],
     ],
   }),
   'potw-976': ensurePkmnBuilder({
@@ -1703,6 +1777,7 @@ export const paldeaBuilder = {
       ['Drill Run', 'Psychic Terrain'],
       ['Zen Headbutt', 'Ice Fang', 'Snowscape'],
       ['Blizzard', 'Surf', 'Pain Split'],
+      ['Aqua Cutter', 'Night Slash', 'Focus Energy'],
     ],
   }),
   'potw-977': ensurePkmnBuilder({
@@ -1724,6 +1799,7 @@ export const paldeaBuilder = {
       ['Avalanche', 'Curse'],
       ['Outrage', 'Yawn'],
       ['Surf', 'Rock Slide', 'Noble Roar'],
+      ['Heavy Slam', 'Scary Face'],
     ],
   }),
   'potw-978': ensurePkmnBuilder({
@@ -1745,6 +1821,7 @@ export const paldeaBuilder = {
       ['Draco Meteor', 'Chilling Water', 'Lunge', 'Nasty Plot'],
       ['Outrage', 'Hyper Beam', 'Soak'],
       ['Muddy Water', 'Icy Wind', 'Dragon Cheer'],
+      ['Rapid Spin', 'Celebrate'],
     ],
   }),
   'potw-979': ensurePkmnBuilder({
@@ -1769,6 +1846,7 @@ export const paldeaBuilder = {
       ['Close Combat', 'Thunder Punch', 'Bulk Up'],
       ['Gunk Shot', 'Screech'],
       ['Rock Slide', 'Taunt'],
+      ['Rage Fist', 'Assurance', 'Leer'],
     ],
   }),
   'potw-980': ensurePkmnBuilder({
@@ -1792,6 +1870,7 @@ export const paldeaBuilder = {
       ['Low Kick', 'Curse'],
       ['Gunk Shot', 'Iron Head', 'Toxic Spikes'],
       ['Earthquake', 'Sludge Wave', 'Muddy Water', 'Recover'],
+      ['Heavy Slam', 'Spikes'],
     ],
   }),
   'potw-981': ensurePkmnBuilder({
@@ -1817,6 +1896,7 @@ export const paldeaBuilder = {
       ['Crunch', 'Wish'],
       ['Signal Beam', 'Gravity'],
       ['Dazzling Gleam', 'Uproar', 'Recycle'],
+      ['High Horsepower', 'Mean Look'],
     ],
   }),
   'potw-982': ensurePkmnBuilder({
@@ -1843,6 +1923,7 @@ export const paldeaBuilder = {
       ['Drill Run', 'Glare'],
       ['Zen Headbutt', 'Coil'],
       ['Boomburst', 'Earthquake', 'Roost'],
+      ['Lunge', 'Curse'],
     ],
   }),
   'potw-983': ensurePkmnBuilder({
@@ -1865,6 +1946,7 @@ export const paldeaBuilder = {
       ['Sucker Punch', 'X-Scissor', 'Embargo'],
       ['Throat Chop', 'Metal Sound'],
       ['Snarl', 'Outrage', 'Thunder Wave'],
+      ['Retaliate', 'Mean Look'],
     ],
   }),
   'potw-984': ensurePkmnBuilder({
@@ -2001,6 +2083,7 @@ export const paldeaBuilder = {
       ['Mirror Coat', 'Spikes'],
       ['Power Gem', 'Electroweb', 'Eerie Impulse'],
       ['Discharge', 'Earthquake', 'Gravity'],
+      ['Supercell Slam', 'Stealth Rock'],
     ],
   }),
   'potw-990': ensurePkmnBuilder({
@@ -2136,6 +2219,7 @@ export const paldeaBuilder = {
       ['Dragon Tail', 'Spikes'],
       ['Electroweb', 'Iron Head', 'Electric Terrain'],
       ['Breaking Swipe', 'Rock Slide', 'Rest'],
+      ['Supercell Slam', 'Stealth Rock'],
     ],
   }),
   'potw-996': ensurePkmnBuilder({
@@ -2156,7 +2240,8 @@ export const paldeaBuilder = {
       ['Bite', 'Focus Energy'],
       ['Body Slam', 'Leer'],
       ['Outrage', 'Aqua Tail', 'Swords Dance'],
-      ['Blizzard', 'Helping Hand']
+      ['Blizzard', 'Helping Hand'],
+      ['Dragon Tail', 'Snowscape'],
     ],
   }),
   'potw-997': ensurePkmnBuilder({
@@ -2178,6 +2263,7 @@ export const paldeaBuilder = {
       ['Body Slam', 'Leer'],
       ['Outrage', 'Aqua Tail', 'Swords Dance'],
       ['Blizzard', 'Dragon Cheer'],
+      ['Dragon Tail', 'Snowscape'],
     ],
   }),
   'potw-998': ensurePkmnBuilder({
@@ -2200,6 +2286,7 @@ export const paldeaBuilder = {
       ['High Horsepower', 'Leer'],
       ['Iron Head', 'Swords Dance'],
       ['Breaking Swipe', 'Earthquake', 'Dragon Dance'],
+      ['Freeze-Dry', 'Body Press', 'Dragon Cheer'],
     ],
   }),
   'potw-999': ensurePkmnBuilder({
@@ -2219,6 +2306,7 @@ export const paldeaBuilder = {
       ['Thief', 'Reflect'],
       ['Power Gem', 'Nasty Plot'],
       ['Shadow Ball', 'Substitute'],
+      ['Night Shade', 'Confuse Ray'],
     ],
   }),
   'potw-999-chest': ensurePkmnBuilder({
@@ -2235,6 +2323,7 @@ export const paldeaBuilder = {
       ['Thief', 'Reflect'],
       ['Power Gem', 'Nasty Plot'],
       ['Shadow Ball', 'Substitute'],
+      ['Night Shade', 'Confuse Ray'],
     ],
   }),
   'potw-999-roaming': ensurePkmnBuilder({
@@ -2251,6 +2340,7 @@ export const paldeaBuilder = {
       ['Thief', 'Reflect'],
       ['Power Gem', 'Nasty Plot'],
       ['Shadow Ball', 'Endure'],
+      ['Night Shade', 'Confuse Ray'],
     ],
   }),
   'potw-1000': ensurePkmnBuilder({
@@ -2271,6 +2361,7 @@ export const paldeaBuilder = {
       ['Hex', 'Focus Blast', 'Thunder Wave'],
       ['Iron Head', 'Electro Ball', 'Light Screen'],
       ['Dazzling Gleam', 'Recover'],
+      ['Steel Beam', 'Thunderbolt', 'Confuse Ray'],
     ],
   }),
   'potw-1001': ensurePkmnBuilder({

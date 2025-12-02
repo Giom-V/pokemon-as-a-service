@@ -3029,6 +3029,7 @@ export const sinnohBuilder = {
       ['Power Gem', 'Flash'],
       ['Earth Power', 'Trick Room'],
       ['Breaking Swipe', 'Hyper Voice', 'Gravity'],
+      ['Fire Blast', 'Heal Block'],
     ]
   }),
   'potw-484': ensurePkmnBuilder({
@@ -3058,6 +3059,7 @@ export const sinnohBuilder = {
       ['Hydro Pump', 'Ice Beam', 'Gravity'],
       ['Earth Power', 'Rain Dance'],
       ['Breaking Swipe', 'Surf', 'Hyper Voice', 'Psych Up'],
+      ['Fire Blast', 'Snowscape'],
     ]
   }),
   'potw-485': ensurePkmnBuilder({
@@ -3084,6 +3086,7 @@ export const sinnohBuilder = {
       ['Dark Pulse', 'Will-O-Wisp'],
       ['Heat Wave', 'Earth Power', 'Double Team'],
       ['Lava Plume', 'Earthquake', 'Charm'],
+      ['Steel Beam', 'Lunge', 'Roar'],
     ],
   }),
   'potw-486': ensurePkmnBuilder({
