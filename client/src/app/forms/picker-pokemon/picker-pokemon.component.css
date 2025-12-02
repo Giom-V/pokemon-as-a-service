@@ -30,3 +30,8 @@ table {
   grid-row-gap: 4px;
   grid-column-gap: 4px;
 }
+
+#grid-inner sprite-pokemon {
+  max-height: 44px;
+  outline: none;
+}
