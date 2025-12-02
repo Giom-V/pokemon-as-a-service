@@ -1496,6 +1496,7 @@ export const hoennBuilder = {
       ['Metal Burst', 'Ice Punch'],
       ['Snarl', 'Dazzling Gleam', 'Pain Split']
     ],
+    shadowMoves: ['Shadow Blitz', 'Shadow Hold'],
     shiny: 'WILD', weight: 11,
     mega: {
       attack: 85, defense: 125, spAttack: 85, spDefense: 125, speed: 20, weight: 161,
@@ -2452,7 +2453,7 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Heal Bell'],
       ['Breaking Swipe', 'Fire Blast', 'Snowscape'],
     ],
-    shadowMoves: ['Shadow Rush'],
+    shadowMoves: ['Shadow Break', 'Shadow Mist', 'Shadow Rave'],
     shiny: 'WILD', weight: 20.6,
     mega: {
       type2: 'Fairy',
@@ -3051,6 +3052,7 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Magic Room'],
       ['Nightmare', 'Grudge'],
     ],
+    shadowMoves: ['Shadow Rush', 'Shadow Hold'],
     shiny: 'WILD', weight: 2.3,
   }),
   'potw-354': ensurePkmnBuilder({
@@ -3080,6 +3082,7 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Magic Room'],
       ['Nightmare', 'Grudge'],
     ],
+    shadowMoves: ['Shadow Rush', 'Shadow Hold'],
     shiny: 'WILD', weight: 12.5,
     mega: {
       attack: 165, defense: 75, spAttack: 93, spDefense: 83, speed: 75, weight: 13,

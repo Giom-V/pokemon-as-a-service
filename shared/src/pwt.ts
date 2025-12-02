@@ -3078,11 +3078,11 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Roselia
         Pk.Paras,
         Pk.Tangela,
-        //Pk.Weepinbell
+        Pk.Weepinbell,
         //Pk.Exeggutor
         //Pk.Bulbasaur,
         //Pk.Oddish
-        //Pk.Bellsprout
+        Pk.Bellsprout,
         //Pk.Exeggcute
         //Pk.Chikorita
         //Pk.Treecko
@@ -3158,8 +3158,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Numel,
         Pk.Vulpix,
         Pk.Growlithe,
-        //Pk.Magmar
-        //Pk.Magcargo
+        Pk.Magmar,
+        Pk.Rapidash,
+        Pk.Magcargo,
         //Pk.Charmander
         //Pk.Cyndaquil
         //Pk.Torchic
@@ -3279,13 +3280,13 @@ export const PwtBattles: TPwtBattle = {
         Pk.Carvanha,
         Pk.Seel,
         Pk.Shellder,
-        //Pk.Golduck
+        Pk.Golduck,
         //Pk.Poliwrath
         //Pk.Starmie
         //Pk.Lapras
         //Pk.Squirtle,
         //Pk.Poliwag
-        // Pk.Psyduck
+        Pk.Psyduck,
         //Pk.Tentacool
         //Pk.Slowpoke
         //Pk.Horsea
@@ -3371,9 +3372,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Meditite,
         Pk.Hitmontop,
         Pk.Heracross,
-        //Pk.Primeape
-        //Pk.Hitmonchan
-        //Pk.Hitmonlee
+        Pk.Primeape,
+        Pk.Hitmonchan,
+        Pk.Hitmonlee,
         //Pk.Poliwrath
         //Pk.Machop
         //Pk.Croagunk
@@ -3498,9 +3499,10 @@ export const PwtBattles: TPwtBattle = {
         Pk.Spearow,
         Pk.Pidgeotto,
         Pk.Butterfree,
-        //Pk.Dodrio
-        //Pk.Altaria
-        //Pk.Scyther
+        Pk.Dodrio,
+        Pk.Farfetchd,
+        Pk.Altaria,
+        Pk.Scyther,
         //Pk.Swellow
         //Pk.Pidgey
         //Pk.Zubat
@@ -3555,7 +3557,7 @@ export const PwtBattles: TPwtBattle = {
       shadowPokemon: [
         Pk.Flaaffy,
         Pk.Mareep,
-        //Pk.Magneton
+        Pk.Magneton,
         //Pk.Electabuzz
         //Pk.Manectric
         //Pk.A-Geodude
@@ -3735,8 +3737,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Misdreavus,
         //Pk.Gastly
         //Pk.Marowak-A
-        //Pk.Sableye
-        //Pk.Shuppet
+        Pk.Sableye,
+        Pk.Shuppet,
+        Pk.Banette,
         Pk.Duskull,
         //Pk.Drifloon
         //Pk.Litwick
@@ -3871,8 +3874,10 @@ export const PwtBattles: TPwtBattle = {
         Pk.Miltank,
         Pk.Delcatty,
         Pk.Pidgeotto,
+        Pk.Dodrio,
         //Pk.Pidgey
-        //Pk.Rattata
+        Pk.Rattata,
+        Pk.Raticate,
         Pk.Spearow,
         Pk.Meowth,
         //Pk.Porygon
@@ -3880,6 +3885,10 @@ export const PwtBattles: TPwtBattle = {
         //Pk.Aipom
         Pk.Teddiursa,
         Pk.Zangoose,
+        Pk.Farfetchd,
+        Pk.Kangaskhan,
+        Pk.Lickitung,
+        Pk.Chansey,
         //Pk.Stantler
         //Pk.zigzagoon-g
         //Pk.Taillow
@@ -3966,10 +3975,10 @@ export const PwtBattles: TPwtBattle = {
         Pk.Paras,
         Pk.Beedrill,
         Pk.Butterfree,
-        //Pk.Venomoth
-        //Pk.Pinsir
-        //Pk.Scyther
-        //Pk.venonat
+        Pk.Venomoth,
+        Pk.Pinsir,
+        Pk.Scyther,
+        Pk.Venonat,
         //Pk.Caterpie
         //Pk.Weedle
         //Pk.Anorith
@@ -4070,20 +4079,20 @@ export const PwtBattles: TPwtBattle = {
         Pk.Shroomish,
         Pk.Grimer,
         Pk.Beedrill,
+        Pk.Venomoth,
+        Pk.Venonat,
+        Pk.Bellsprout,
+        Pk.Weepinbell,
+        Pk.Ekans,
+        Pk.Arbok,
         /*
         Rselia
-        Venomoth
-        Weepinbell
-        Arbok
         Bulbasaur
         Weedle
-        Ekans
         Nidoran_F
         Nidoran_M
         Zubat
         Oddish
-        Venonat
-        Bellsprout
         Tentacool
         Gastly
         Koffing
@@ -4164,13 +4173,14 @@ export const PwtBattles: TPwtBattle = {
         Pk.Natu,
         Pk.Lunatone,
         Pk.Solrock,
+        Pk.Drowzee,
+        Pk.Hypno,
         /*
         Metagross
         Starmie
         Mr_Mime
         Exeggutor
         Abra
-        Drowzee
         Exeggcute
         Girafarig
         Spoink
@@ -4262,9 +4272,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Lunatone,
         Pk.Solrock,
         Pk.Nosepass,
+        Pk.Magcargo,
         /*
         Tyranitar
-        Magcargo
         Rhydon
         Geodude
         Geodude-A
@@ -4419,9 +4429,9 @@ export const PwtBattles: TPwtBattle = {
         Pk.Poochyena,
         Pk.Houndour,
         Pk.Carvanha,
+        Pk.Sableye,
         /*
         Tyranitar
-        Sableye
         Ratata-A
         Grimer-A
         Zigzagogon-G
@@ -4481,9 +4491,10 @@ export const PwtBattles: TPwtBattle = {
         Pk.Forretress,
         Pk.Skarmory,
         Pk.Mawile,
+        Pk.Magnemite,
+        Pk.Magneton,
         /*
         Metagross
-        Magnemite
         Aron
         Shieldon
         Ferroseed

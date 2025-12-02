@@ -2538,7 +2538,7 @@ export const johtoBuilder = {
       ['Lava Plume', 'Earthquake', 'Rock Polish'],
       ['Heat Crash', 'High Horsepower', 'Curse'],
     ],
-    shadowMoves: ['Shadow Rush'],
+    shadowMoves: ['Shadow Rave', 'Shadow Shed'],
     "speed": 30,
     "eggBase": "potw-218", eggCycles: 20,
     eggGroup: ['Amorphous'],
