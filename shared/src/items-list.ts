@@ -4294,6 +4294,7 @@ const ITEMS_MEGA = {
   // raichuitex
   // raichuitey
   // chimechoite
+  // lucarioitez
   // zeraoraite
   // baxcaliburite
 }
