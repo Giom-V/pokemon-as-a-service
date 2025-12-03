@@ -93,6 +93,7 @@ export interface PokemonDocBuilder {
   mega?: Mega
   megax?: Mega
   megay?: Mega
+  megaz?: Mega
   gmax?: Gigantamax
   rarity?: 'COMMON' | 'LEGENDARY' | 'MYTHICAL'
   /** Weight of the Pokémon in kilograms. See https://pokemondb.net/pokedex/stats/height-weight */

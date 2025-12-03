@@ -359,6 +359,13 @@ export class PagePokedexComponent implements OnInit, OnDestroy {
               const registered = items.includes(megastone)
               megaSpritesSet.add({ badge, registered, hold: 'charizarditey' })
             }
+            if (pokemon.megaz) {
+              const megastone = `${pokemon.species.toLowerCase()}itez` as ItemId
+            //   // const badge = `${badgeId}-megay`
+              const badge = Pokemon(id)
+              const registered = items.includes(megastone)
+              megaSpritesSet.add({ badge, registered, hold: 'lucarioite' })
+            }
             if (id % 50 === 0) {
               // Take a step back
               await this.yieldToMain()
