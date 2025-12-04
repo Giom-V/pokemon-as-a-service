@@ -483,6 +483,12 @@ export class Badge {
     // Come up with a deterministic way* to get size
     // ID & PokeBall & gender & shiny & Location
     if (!this.personality.debug) return undefined
+    const isAlwaysBig = [
+      'alpha',
+      'titan',
+      'totem',
+    ].includes(this.personality.form)
+    if (isAlwaysBig) return 'xxl'
     const {number1, number2, number4} = this.personality.debug
     const legacyId = this.toLegacyString()
     const {eggBase} = Pkmn.get(legacyId)!

@@ -1,10 +1,14 @@
 :host {
   display: inline-block;
+  cursor: pointer;
+  --pkmn-size: 40px;
+}
+
+:host(.completed-boss), :host(.classified) {
+  --pkmn-size: 120px;
 }
 
 :host(.completed-boss) img {
-  width: 120px;
-  height: 120px;
   cursor: initial;
 }
 
@@ -12,8 +16,6 @@
   filter: contrast(0);
   opacity: 1;
   cursor: initial;
-  width: 120px;
-  height: 120px;
   image-rendering: pixelated;
   background-image: none !important;
 }
@@ -45,75 +47,74 @@ img.loaded {
   opacity: 1;
 }
 
-img#backdrop {
-  z-index: -1;
+#backdrop {
+  z-index: 0;
   position: relative;
-  top: -20px;
-  /* left: 0; */
-  margin-top: -40px;
+  margin-top: calc(var(--pkmn-size) * -1);
   user-select: none;
-  height: 40px;
-  width: 40px;
+  height: var(--pkmn-size);
+  width: var(--pkmn-size);
+  background-size: contain;
 }
 
-img#backdrop.var0 {
+#backdrop.var0 {
   background-image: url('/images/sprites/bgvar0.png');
 }
-img#backdrop.var1 {
+#backdrop.var1 {
   background-image: url('/images/sprites/bgvar1.png');
 }
-img#backdrop.var2 {
+#backdrop.var2 {
   background-image: url('/images/sprites/bgvar2.png');
 }
-img#backdrop.var3 {
+#backdrop.var3 {
   background-image: url('/images/sprites/bgvar3.png');
 }
-img#backdrop.var4 {
+#backdrop.var4 {
   background-image: url('/images/sprites/bgvar4.png');
 }
-img#backdrop.var5 {
+#backdrop.var5 {
   background-image: url('/images/sprites/bgvar5.png');
 }
-img#backdrop.var6 {
+#backdrop.var6 {
   background-image: url('/images/sprites/bgvar6.png');
 }
-img#backdrop.var7 {
+#backdrop.var7 {
   background-image: url('/images/sprites/bgvar7.png');
 }
 
-:host(.small) img {
-  width: 24px;
-  height: 24px;
+:host(.small) {
+  --pkmn-size: 24px;
+}
+
+img {
+  width: var(--pkmn-size);
+  height: var(--pkmn-size);
+  z-index: 1;
+  position: relative;
 }
 
 :host(.xxs) img, img.xxs {
-  width: 36px;
-  height: 36px;
+  --pkmn-size: 36px;
 }
 
 :host(.xs) img, img.xs {
-  width: 39x;
-  height: 39px;
+  --pkmn-size: 39px;
 }
 
 :host(.s) img, img.s {
-  width: 39px;
-  height: 39px;
+  --pkmn-size: 39px;
 }
 
 :host(.l) img, img.l {
-  width: 41px;
-  height: 41px;
+  --pkmn-size: 41px;
 }
 
 :host(.xl) img, img.xl {
-  width: 41px;
-  height: 41px;
+  --pkmn-size: 41px;
 }
 
 :host(.xxl) img, img.xxl {
-  width: 44px;
-  height: 44px;
+  --pkmn-size: 44px;
 }
 
 img.teranormal {
@@ -204,8 +205,10 @@ img.shadow {
 
 #overlay {
   position: relative;
-  top: -40px;
-  margin-bottom: -40px;
+  height: var(--pkmn-size);
+  width: var(--pkmn-size);
+  top: calc(var(--pkmn-size) * -1.5);
+  margin-bottom: calc(var(--pkmn-size) * -1);
 }
 
 img#sprite:hover {
