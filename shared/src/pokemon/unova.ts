@@ -3365,6 +3365,7 @@ export const unovaBuilder = {
       ['X-Scissor', 'Embargo'],
       ['Iron Head', 'Guillotine', 'Metal Sound'],
       ['Snarl', 'Low Sweep', 'Double Team'],
+      ['Low Kick', 'Leer'],
     ],
   }),
   'potw-625': ensurePkmnBuilder({
@@ -3389,6 +3390,7 @@ export const unovaBuilder = {
       ['Foul Play', 'X-Scissor', 'Embargo'],
       ['Throat Chop', 'Metal Sound'],
       ['Snarl', 'Outrage', 'Double Team'],
+      ['Low Kick', 'Leer'],
     ],
   }),
   'potw-626': ensurePkmnBuilder({

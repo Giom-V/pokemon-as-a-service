@@ -752,6 +752,7 @@ export const hoennBuilder = {
       ['Boomburst', 'Sky Attack', 'Ominous Wind', 'Refresh'],
       ['Facade', 'U-turn', 'Whirlwind'],
     ],
+    shadowMoves: ['Shadow Break', 'Shadow Half', 'Shadow Mist'],
     tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Prime Cup'],
     shiny: 'WILD', weight: 19.8,
   }),
@@ -1751,6 +1752,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Charge'],
       ['Discharge', 'Snarl', 'Howl'],
     ],
+    shadowMoves: ['Shadow End', 'Shadow Mist'],
     shiny: 'WILD', weight: 40.2,
     mega: {
       attack: 75, defense: 80, spAttack: 135, spDefense: 80, speed: 135, weight: 44,
@@ -3636,6 +3638,7 @@ export const hoennBuilder = {
       ['Heat Wave', 'Roost'],
       ['Breaking Swipe', 'Fly', 'Temper Flare', 'Dragon Cheer'],
     ],
+    shadowMoves: ['Shadow Rush', 'Shadow Hold'],
     shiny: 'WILD', weight: 102.6,
     mega: {
       attack: 145, defense: 130, spAttack: 120, spDefense: 90, speed: 120, weight: 112.6,
