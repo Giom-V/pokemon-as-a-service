@@ -865,7 +865,7 @@ test('Technical Record plucked', t => {
     opponents: [golem],
     turnCount: 0,
   })
-  console.log(log.msg)
+  t.log(log.msg)
   t.true(log.msg.includes('Your Magikarp used Agility'))
   t.true(log.msg.includes(`Golem plucked the Magikarp's TR-025 Agility!`), log.msg.join('|'))
   // Verify that the move returns at the end of the turn
@@ -2094,7 +2094,7 @@ test('Magnet Rise', t => {
   }));
   t.not(aRaichu1.currentHp, aRaichu1.totalHp, 'Raichu should take damage from Earthquake after Magnet Rise');
 
-  console.log(log)
+  t.log(log)
 });
 
 test('Slots: Roar forces a switch-out', t => {
@@ -2180,3 +2180,63 @@ test('Floetteite fails on normal Floette', t => {
   t.log(log)
   t.is(Math.round(floette.spAttack), 125, 'Mega evo did update stats')
 })
+
+test('Magma Storm applies Fire Trap and TrappedInBattle', t => {
+  const caster = {...MAGIKARP};
+  const target = {...GOLEM};
+  target.type1 = 'Grass'; // Make it vulnerable and not immune
+  target.type2 = undefined;
+  target.conditions = [{
+    name: 'OnField',
+    turnsActive: 0,
+  }]
+
+  const magmaStorm = {...Movepool['Magma Storm']};
+  magmaStorm.accuracy = Infinity; // Ensure the move hits for the test
+
+  attack({
+    caster,
+    casters: [caster],
+    casterParty: [caster],
+    target,
+    targets: [target],
+    targetParty: [target],
+    move: magmaStorm,
+    field: FIELD_BAY,
+    prefix: 'Your',
+  });
+
+  t.truthy(getCondition(target, 'Fire Trap'), 'Target should have Fire Trap condition');
+  t.truthy(getCondition(target, 'TrappedInBattle'), 'Target should have TrappedInBattle condition');
+});
+
+test('Magma Storm applies just Fire Trap for Ghost-types', t => {
+  const caster = {...MAGIKARP};
+  const target = {...GOLEM};
+  target.type1 = 'Ghost'; // Make it immune
+  target.type2 = undefined;
+  target.conditions = [{
+    name: 'OnField',
+    turnsActive: 0,
+  }]
+
+  const magmaStorm = {...Movepool['Magma Storm']};
+  magmaStorm.accuracy = Infinity; // Ensure the move hits for the test
+
+  caster.move = ['Magma Storm']
+  caster.movepool = [magmaStorm]
+
+
+  const log = turn({
+    players: [caster],
+    opponents: [target],
+    field: FIELD_BAY,
+    turnCount: 0,
+  });
+
+  t.log(log)
+  t.log(target.conditions)
+  t.log(target.type1 + ' / ' + target.type2)
+  t.truthy(getCondition(target, 'Fire Trap'), 'Target should have Fire Trap condition');
+  t.falsy(getCondition(target, 'TrappedInBattle'), 'Target should not have TrappedInBattle condition');
+});

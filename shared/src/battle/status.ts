@@ -157,6 +157,9 @@ const Enduring = assert<Status>({
 const FireTrap = assert<Status>({
   name: 'Fire Trap',
   turnsActive: 0,
+  onActivation: (battler) => {
+    return APPLY_TEMP_STATUS(battler, {...ConditionMap['TrappedInBattle']}, '')
+  },
   onTurnEnd: (target, status) => {
     const log = new Log()
     log.add(`${target.species} was damaged by the magma`)
@@ -167,8 +170,10 @@ const FireTrap = assert<Status>({
     }
     if (status.turnsActive === 4 && Math.random() < 0.5) {
       removeCondition(target, 'Fire Trap')
+      removeCondition(target, 'TrappedInBattle')
     } else if (status.turnsActive >= 5) {
       removeCondition(target, 'Fire Trap')
+      removeCondition(target, 'TrappedInBattle')
     }
     return log
   },
@@ -1121,6 +1126,7 @@ const TrappedInBattle = assert<Status>({
   name: 'TrappedInBattle', turnsActive: 0,
   onActivation: (battler) => {
     const log = new Log()
+    log.add(`Battler is ${battler.species}: (${battler.type1} / ${battler.type2})`)
     if (battler.type1 === 'Ghost' || battler.type2 === 'Ghost') {
       log.add('Ghost-type Pokémon cannot be trapped')
       removeCondition(battler, 'TrappedInBattle')
@@ -1264,19 +1270,6 @@ const Cursed = assert<Status>({
 
 const HealBlocked = assert<Status>({
   name: 'HealBlocked', turnsActive: 0,
-})
-
-const Terastalized = assert<Status>({
-  name: 'Terastalized', turnsActive: 0,
-  onTargetMove: (inp) => {
-    const status = getCondition(inp.caster, 'Terastalized')
-    if (status) {
-      if (inp.move.type === status.p?.type) {
-        inp.move.power *= 1.5
-      }
-    }
-    return new Log()
-  },
 })
 
 const DestinyBonded = assert<Status>({
@@ -1955,7 +1948,7 @@ export const ConditionMap = {
   TrappedInBattle,
   Raging,
   MaxGuard,
-  Terastalized,
+  Terastallized,
   Glaiven,
   HammerTime,
   BloodMooning,
@@ -1974,7 +1967,6 @@ export const ConditionMap = {
   DestinyBonded,
   Begrudged,
   Syruped,
-  Terastallized,
   Stab,
   RaidTotem,
   RaidAlpha,

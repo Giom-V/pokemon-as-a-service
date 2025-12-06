@@ -482,10 +482,10 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   target.conditions.push({...status})
   const log = new Log()
   const activationLog = status.onActivation?.(target, status) || new Log()
+  log.add(msg)
   if (activationLog) {
     log.push(activationLog)
   }
-  log.add(msg)
   return log
 }
 
@@ -6254,8 +6254,12 @@ export const Movepool: Movepool = {
     power: 1.2, accuracy: 0.75, criticalHit: 1,
     flavor: 'Hot lava traps the target.',
     aoe: 'Single Opponent',
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, ConditionMap['Fire Trap'],
-      `${inp.target.species} has been caught in a storm of hot lava.`)
+    onAfterMove: (inp) => {
+      const log = new Log()
+      log.push(APPLY_TEMP_STATUS(inp.target, ConditionMap['Fire Trap'],
+      `${inp.target.species} has been caught in a storm of hot lava.`))
+      return log
+    }
   },
   'Magnet Bomb': {
     name: 'Magnet Bomb', type: 'Steel',
