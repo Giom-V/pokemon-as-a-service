@@ -7,6 +7,7 @@ export const GROUP_BADGE_ID = weeklyId
 export const MAIL_BADGES = {
   'potw-380': 'Latias',
   'potw-381': 'Latios',
+  'potw-382': 'Kyogre',
 }
 
 const trkeys = Object.keys(ITEMS_TRS)

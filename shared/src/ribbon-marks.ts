@@ -417,6 +417,20 @@ export const RibbonMarksTable: Record<string, RibbonMark> = {
   'f': trainerMark('Byron'),
   'g': trainerMark('Candice'),
   'h': trainerMark('Volkner'),
+  'i': trainerMark('Cilan'),
+  'j': trainerMark('Chili'),
+  'k': trainerMark('Cress'),
+  'l': trainerMark('Lenora'),
+  'm': trainerMark('Burgh'),
+  'n': trainerMark('Elesa'),
+  'o': trainerMark('Clay'),
+  'p': trainerMark('Skyla'),
+  'q': trainerMark('Brycen'),
+  'r': trainerMark('Drayden'),
+  's': trainerMark('Iris'),
+  't': trainerMark('Cheren'),
+  'u': trainerMark('Roxie'),
+  'v': trainerMark('Marlon'),
 }
 
 export type RibbonMarks = keyof typeof RibbonMarksTable

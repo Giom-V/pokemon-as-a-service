@@ -487,7 +487,7 @@ export class Badge {
       'alpha',
       'titan',
       'totem',
-    ].includes(this.personality.form)
+    ].includes(this.personality.form ?? '')
     if (isAlwaysBig) return 'xxl'
     const {number1, number2, number4} = this.personality.debug
     const legacyId = this.toLegacyString()
