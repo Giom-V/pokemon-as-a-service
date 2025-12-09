@@ -2240,3 +2240,111 @@ test('Magma Storm applies just Fire Trap for Ghost-types', t => {
   t.truthy(getCondition(target, 'Fire Trap'), 'Target should have Fire Trap condition');
   t.falsy(getCondition(target, 'TrappedInBattle'), 'Target should not have TrappedInBattle condition');
 });
+
+test('Sky Drop works over two turns', t => {
+  const caster = {...MAGIKARP};
+  caster.move = ['Sky Drop'];
+  caster.movepool = [{...Movepool['Sky Drop']}];
+  const target = {...GOLEM};
+  target.move = ['Tackle'];
+  target.movepool = [{...Movepool['Tackle']}];
+
+  const log = turn({
+    players: [caster],
+    opponents: [target],
+    field: FIELD_BAY,
+    turnCount: 0,
+  });
+
+  t.log(log);
+  t.true(log.msg.includes('Magikarp took Golem to the sky'), 'Caster should take target to the sky');
+  t.truthy(getCondition(caster, 'SkyDropping'), 'Caster should be SkyDropping');
+  t.truthy(getCondition(target, 'Immobile'), 'Target should be Immobile');
+  t.is(target.currentHp, target.totalHp, 'Target should not take damage on turn 1');
+
+  const log2 = turn({
+    players: [caster],
+    opponents: [target],
+    field: FIELD_BAY,
+    turnCount: 1,
+  });
+
+  t.log(log2);
+  t.true(log2.msg.includes('Magikarp dropped the opponent!'), 'Caster should drop the target');
+  t.falsy(getCondition(caster, 'SkyDropping'), 'Caster should not be SkyDropping anymore');
+  t.falsy(getCondition(target, 'Immobile'), 'Target should not be Immobile anymore');
+  t.not(target.currentHp, target.totalHp, 'Target should take damage on turn 2');
+});
+
+test('Sky Drop fails on heavy Pokemon', t => {
+  const caster = {...MAGIKARP};
+  caster.move = ['Sky Drop'];
+  caster.movepool = [{...Movepool['Sky Drop']}];
+  const target = {...GOLEM};
+  target.weight = 201; // Sky Drop fails on targets > 200kg
+
+  const log = attack({
+    caster, casters: [caster], casterParty: [caster],
+    target, targets: [target], targetParty: [target],
+    move: caster.movepool[0], field: FIELD_BAY, prefix: 'Your'
+  });
+
+  t.log(log);
+  t.true(log.msg.includes('Golem is just too heavy to pick up!'), 'Sky Drop should fail on heavy Pokemon');
+  t.is(target.currentHp, target.totalHp, 'Target should not take damage');
+});
+
+test('Sky Drop fails on Flying-type Pokemon', t => {
+  const caster = {...MAGIKARP};
+  caster.move = ['Sky Drop'];
+  caster.movepool = [{...Movepool['Sky Drop']}];
+  const target = {...DRAGONITE}; // Dragon/Flying type
+
+  const log = attack({
+    caster, casters: [caster], casterParty: [caster],
+    target, targets: [target], targetParty: [target],
+    move: caster.movepool[0], field: FIELD_BAY, prefix: 'Your'
+  });
+
+  t.log(log);
+  t.true(log.msg.includes('Dragonite is not worried about flying!'), 'Sky Drop should fail on Flying-type Pokemon');
+  t.is(target.currentHp, target.totalHp, 'Target should not take damage');
+});
+
+test('Beak Blast works over two turns and burns on contact', t => {
+  const caster = {...MAGIKARP}; // Will use Beak Blast
+  caster.species = 'Toucannon';
+  caster.move = ['Beak Blast'];
+  caster.movepool = [{...Movepool['Beak Blast']}];
+
+  const target = {...GOLEM}; // Will use a contact move
+  target.move = ['Tackle'];
+  target.movepool = [{...Movepool['Tackle']}];
+
+  // Turn 1: Caster starts charging Beak Blast, Target attacks and gets burned
+  const log1 = turn({
+    players: [caster],
+    opponents: [target],
+    field: FIELD_BAY,
+    turnCount: 0,
+  });
+
+  t.log(log1);
+  t.true(log1.msg.includes('Toucannon began heating up'), 'Caster should start heating up.');
+  t.truthy(getCondition(caster, 'Beaking'), 'Caster should have Beaking status.');
+
+  // Turn 2: Caster unleashes Beak Blast
+  const log2 = turn({
+    players: [caster],
+    opponents: [target],
+    field: FIELD_BAY,
+    turnCount: 1,
+  });
+
+  t.log(log2);
+  t.true(log2.msg.includes('Toucannon finally strikes!'), 'Caster should attack on the second turn.');
+  t.falsy(getCondition(caster, 'Beaking'), 'Beaking status should be removed after attacking.');
+  t.true(log2.msg.includes('Ouch! Golem crashed into the flaming beak of Toucannon.'), 'Target should get burned on contact.');
+  t.is(target.status?.name, 'Burn', 'Target should be burned.');
+  t.not(target.currentHp, target.totalHp, 'Target should have taken damage from Beak Blast.');
+});

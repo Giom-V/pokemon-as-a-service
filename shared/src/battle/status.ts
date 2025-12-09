@@ -1932,12 +1932,12 @@ export const ConditionMap = {
       log.add(`${caster.species} began heating up`)
       return log
     },
-    onTargetMove: ({target, move}) => {
+    onTargetMove: ({caster, target, move}) => {
       const log = new Log()
       if (move.contact) {
-        // Burn them
-        log.push(APPLY_STATUS(target, 'Burn',
-            `Ouch! ${target.species} crashed into the flaming beak.`))
+          // Burn the attacker
+          log.push(APPLY_STATUS(caster, 'Burn',
+              `Ouch! ${caster.species} crashed into the flaming beak of ${target.species}.`))
       }
       return log
     },

@@ -9652,7 +9652,7 @@ export const Movepool: Movepool = {
     onBeforeMove: (inp) => {
       const {target, move} = inp
       const log = new Log()
-      log.add(`${target.species} weights about ${target.weight} pounds`)
+      log.add(`${target.species} weighs about ${target.weight} pounds`)
       if (target.weight > 200) {
         move.failed = true
         log.add(`${target.species} is just too heavy to pick up!`)
