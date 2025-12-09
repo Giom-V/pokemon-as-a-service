@@ -2,7 +2,7 @@ import {ItemId} from './items-list'
 import * as P from './gen/type-pokemon-ids'
 import * as Pk from './gen/type-pokemon'
 import { BadgeId, PokemonId } from './pokemon/types'
-import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY, CATCH_CHARM_SM, CATCH_CHARM_SWSH } from './quests'
+import { CATCH_CHARM_RBY, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW, CATCH_CHARM_XY, CATCH_CHARM_SM, CATCH_CHARM_SWSH, CATCH_CHARM_SV } from './quests'
 import { Pokemon } from './badge3'
 
 export type PwtTrainer =
@@ -79,7 +79,7 @@ export type PwtTrainer =
   'Milo' | 'Nessa' | 'Kabu' | 'Bea' | 'Allister' |
   'Opal' | 'Gordie' | 'Melony' | 'Piers' | 'Raihan' |
   'Hop' | 'Leon' | 'Chairman Rose' | 'Oleana' | 'Marnie' |
-  'Klara' | 'Avery' | 'Mustard' | 'Peony' | 'Bede'
+  'Klara' | 'Avery' | 'Mustard' | 'Peony' | 'Bede' |
   // Paldea
   // 'Penny' | 'Arven' | 'Nemona' |
   // 'Katy' | 'Brassius' | 'Iono' | 'Kofu' | 'Larry' |
@@ -87,7 +87,8 @@ export type PwtTrainer =
   // 'Rika' | 'Poppy' | 'Hassel' | 'Geeta' |
   // 'Amarys' | 'Crispin' | 'Drayton' | 'Lacey' |
   // 'Kieran' | 'Carmine' |
-  // 'Scarlet' | 'Violet'
+  // 'Scarlet' | 'Violet' |
+  'Giacomo' | 'Mela' | 'Atticus' | 'Ortega' | 'Eri'
   // Hisui
   // Lumiose
 
@@ -1250,6 +1251,31 @@ export const PwtDialogs: TPwtDialog = {
     victory: "I pay money to win matches.",
     defeat: "You can't always pay to win?",
   },
+  Giacomo: {
+    intro: "I'm playing my Get Psyched mix before I win.",
+    victory: "Rock on!",
+    defeat: "Hasta la vistar!"
+  },
+  Mela: {
+    intro: "I'm not playing games.",
+    victory: "Flame on!",
+    defeat: "Hasta la vistar!"
+  },
+  Atticus: {
+    intro: "This outfit is giving me confidence.",
+    victory: "Ninjas rock!",
+    defeat: "Hasta la vistar!"
+  },
+  Ortega: {
+    intro: "I have to win quickly before piano practice.",
+    victory: "I hope my dad is happy about this!",
+    defeat: "Hasta la vistar!"
+  },
+  Eri: {
+    intro: "I'm not going to back down anymore.",
+    victory: "Yippee!",
+    defeat: "Hasta la vistar!"
+  },
 }
 
 type TPwtSelection = {
@@ -2144,6 +2170,26 @@ export const PwtSelections: TPwtSelection = {
   Shieldbert: {
     trainerClass: ['ACE_TRAINER', 'GALAR'],
     requirement: CATCH_CHARM_SWSH,
+  },
+  Giacomo: {
+    trainerClass: ['VILLAIN', 'PALDEA'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Mela: {
+    trainerClass: ['VILLAIN', 'PALDEA'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Atticus: {
+    trainerClass: ['VILLAIN', 'PALDEA'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Ortega: {
+    trainerClass: ['VILLAIN', 'PALDEA'],
+    requirement: CATCH_CHARM_SV,
+  },
+  Eri: {
+    trainerClass: ['VILLAIN', 'PALDEA'],
+    requirement: CATCH_CHARM_SV,
   },
 }
 
@@ -10410,6 +10456,571 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_OLEANA', 'PKGR_OLEANA_GOLD'),
     }
   },
+  /*
+  Pounce
+  Trailblaze
+  Volt Switch
+  Chilling Water
+  Hyper Drill
+  Rage Fist
+  Twin Beam
+  Ice Spinner
+  Katy: {
+    allPokemon: [{
+      species: Pokemon(P.Lokix, {variant:1})
+    },{
+      species: Pokemon(P.Forretress, {variant:1})
+    },{
+      species: Pokemon(P.Spidops, {variant:1})
+    },{
+      species: Pokemon(P.Heracross, {variant:1})
+    },{
+      species: Pokemon(P.Araquanid, {variant:1})
+    },{
+      species: Pokemon(P.Ursaring, {variant:1}),
+      heldItem: 'terabug',
+    },],
+  }
+  Brassius: {
+    allPokemon: [{
+      species: Pokemon(P.Breloom, {variant:2})
+    },{
+      species: Pokemon(P.Arboliva, {variant:2})
+    },{
+      species: Pokemon(P.Vileplume, {variant:2})
+    },{
+      species: Pokemon(P.Tsareena, {variant:2})
+    },{
+      species: Pokemon(P.Lilligant, {variant:2})
+    },{
+      species: Pokemon(P.Sudowoodo, {variant:2}),
+      heldItem: 'teragrass',
+    },],
+  }
+  Iono: {
+    allPokemon: [{
+      species: Pokemon(P.Kilowattrel, {variant:3})
+    },{
+      species: Pokemon(P.Electrode, {variant:3})
+    },{
+      species: Pokemon(P.Bellibolt, {variant:3})
+    },{
+      species: Pokemon(P.Luxray, {variant:3})
+    },{
+      species: Pokemon(P.Electivire, {variant:3})
+    },{
+      species: Pokemon(P.Mismagius, {variant:3}),
+      heldItem: 'teraelectric',
+    },{
+      // Masters EX
+      species: Pokemon(P.Flutter_Mane, {variant:3})
+    },{
+      species: Pokemon(P.Raging_Bolt, {variant:3})
+    },],
+  }
+  Kofu: {
+    allPokemon: [{
+      species: Pokemon(P.Pelipper, {variant:4})
+    },{
+      species: Pokemon(P.Veluza, {variant:4})
+    },{
+      species: Pokemon(P.Feraligatr, {variant:4})
+    },{
+      species: Pokemon(P.Wugtrio, {variant:4})
+    },{
+      species: Pokemon(P.Clawitzer, {variant:4})
+    },{
+      species: Pokemon(P.Crabominable, {variant:4}),
+      heldItem: 'terawater',
+    },],
+  }
+  Larry: {
+    allPokemon: [{
+      species: Pokemon(P.Oinkologne, {variant:1,gender:'female'})
+    },{
+      species: Pokemon(P.Tauros, {variant:1})
+    },{
+      species: Pokemon(P.Komala, {variant:1})
+    },{
+      species: Pokemon(P.Braviary, {variant:1})
+    },{
+      species: Pokemon(P.Dudunsparce, {variant:1,form:'two_segment'})
+    },{
+      species: Pokemon(P.Staraptor, {variant:1}),
+      heldItem: 'teranormal',
+    },{
+      species: Pokemon(P.Altaria, {variant:1})
+    },{
+      species: Pokemon(P.Flamigo, {variant:1}),
+      heldItem: 'teraflying',
+    },{
+      species: Pokemon(P.Tropius, {variant:1})
+    },{
+      species: Pokemon(P.Oricorio, {variant:1,form:'pom_pom'})
+    },],
+  }
+  Ryme: {
+    allPokemon: [{
+      species: Pokemon(P.Banette, {variant:2})
+    },{
+      species: Pokemon(P.Mimikyu, {variant:2})
+    },{
+      species: Pokemon(P.Golurk, {variant:2})
+    },{
+      species: Pokemon(P.Spiritomb, {variant:2})
+    },{
+      species: Pokemon(P.Houndstone, {variant:2})
+    },{
+      species: Pokemon(P.Toxtricity, {variant:2}),
+      heldItem: 'teraghost',
+    },],
+  }
+  Tulip: {
+    allPokemon: [{
+      species: Pokemon(P.Farigiraf, {variant:3})
+    },{
+      species: Pokemon(P.Gardevoir, {variant:3})
+    },{
+      species: Pokemon(P.Espathra, {variant:3})
+    },{
+      species: Pokemon(P.Gallade, {variant:3})
+    },{
+      species: Pokemon(P.Delphox, {variant:3})
+    },{
+      species: Pokemon(P.Florges, {variant:3}),
+      heldItem: 'terapsychic',
+    },],
+  }
+  Grusha: {
+    allPokemon: [{
+      species: Pokemon(P.Ninetales, {variant:4,form:'alolan'})
+    },{
+      species: Pokemon(P.Beartic, {variant:4})
+    },{
+      species: Pokemon(P.Frosmoth, {variant:4})
+    },{
+      species: Pokemon(P.Cetitan, {variant:4})
+    },{
+      species: Pokemon(P.Weavile, {variant:4})
+    },{
+      species: Pokemon(P.Alteria, {variant:4}),
+      heldItem: 'teraice',
+    },],
+  }
+  Rika: {
+    allPokemon: [{
+      species: Pokemon(P.Dugtrio, {variant:2})
+    },{
+      species: Pokemon(P.Whiscash, {variant:2})
+    },{
+      species: Pokemon(P.Camerupt, {variant:2})
+    },{
+      species: Pokemon(P.Torterra, {variant:2})
+    },{
+      species: Pokemon(P.Donphan, {variant:2})
+    },{
+      species: Pokemon(P.Clodsire, {variant:2}),
+      heldItem: 'teraground',
+    },],
+  }
+  Poppy: {
+    allPokemon: [{
+      species: Pokemon(P.Copperajah, {variant:3})
+    },{
+      species: Pokemon(P.Bastiodon, {variant:3})
+    },{
+      species: Pokemon(P.Bronzong, {variant:3})
+    },{
+      species: Pokemon(P.Magnezone, {variant:3})
+    },{
+      species: Pokemon(P.Corviknight, {variant:3})
+    },{
+      species: Pokemon(P.Tinkaton, {variant:3}),
+      heldItem: 'terasteel',
+    },{
+      // masters ex
+      species: Pokemon(P.Steelix, {variant:3}),
+      form: 'steelixite',
+    },],
+  }
+  Hassel: {
+    allPokemon: [{
+      species: Pokemon(P.Noivern, {variant:4})
+    },{
+      species: Pokemon(P.Haxorus, {variant:4})
+    },{
+      species: Pokemon(P.Dragalge, {variant:4})
+    },{
+      species: Pokemon(P.Flapple, {variant:4})
+    },{
+      species: Pokemon(P.Dragonite, {variant:4})
+    },{
+      species: Pokemon(P.Duraludon, {variant:4})
+    },{
+      species: Pokemon(P.Baxcalibur, {variant:4}),
+      heldItem: 'teradragon',
+    },],
+  }
+  Geeta: {
+    allPokemon: [{
+      species: Pokemon(P.Glimmora, {variant:5})
+    },{
+      species: Pokemon(P.Espathra, {variant:5})
+    },{
+      species: Pokemon(P.Chesnaught, {variant:5})
+    },{
+      species: Pokemon(P.Avalugg, {variant:5})
+    },{
+      species: Pokemon(P.Dragapult, {variant:5})
+    },{
+      species: Pokemon(P.Gogoat, {variant:5})
+    },{
+      species: Pokemon(P.Veluza, {variant:5})
+    },{
+      species: Pokemon(P.Kingambit, {variant:5}),
+      heldItem: 'teraflying',
+    }],
+  }
+  Penny: {
+    allPokemon: [{
+      species: Pokemon(P.Umbreon, {variant:5})
+    },{
+      species: Pokemon(P.Vaporeon, {variant:5})
+    },{
+      species: Pokemon(P.Jolteon, {variant:5})
+    },{
+      species: Pokemon(P.Flareon, {variant:5})
+    },{
+      species: Pokemon(P.Leafeon, {variant:5})
+    },{
+      species: Pokemon(P.Sylveon, {variant:5}),
+      heldItem: 'terafairy',
+    },],
+  }
+  Arven: {
+    allPokemon: [{
+      species: Pokemon(P.Greedent, {variant:5})
+    },{
+      species: Pokemon(P.Cloyster, {variant:5})
+    },{
+      species: Pokemon(P.Scovillain, {variant:5})
+    },{
+      species: Pokemon(P.Toedscruel, {variant:5})
+    },{
+      species: Pokemon(P.Garganacl, {variant:5})
+    },{
+      species: Pokemon(P.Mabosstiff, {variant:5}),
+      heldItem: 'teradark',
+    },],
+  }
+  Nemona: {
+    allPokemon: [{
+      species: Pokemon(P.Lycanroc, {variant:5})
+    },{
+      species: Pokemon(P.Kommo_o, {variant:5})
+    },{
+      species: Pokemon(P.Decidueye, {variant:5})
+    },{
+      species: Pokemon(P.Ribombee, {variant:5})
+    },{
+      species: Pokemon(P.Pawmot, {variant:5})
+    },{
+      species: Pokemon(P.Infernape, {variant:5})
+    },{
+      species: Pokemon(P.Milotic, {variant:5})
+    },{
+      species: Pokemon(P.Greninja, {variant:5})
+    },{
+      species: Pokemon(P.Dusknoir, {variant:5})
+    },{
+      species: Pokemon(P.Goodra, {variant:5})
+    },{
+      species: Pokemon(P.Scream_Tail, {variant:5})
+    },{
+      species: Pokemon(P.Quaquaval, {variant:5}),
+      heldItem: 'terafighting',
+    },{
+      species: Pokemon(P.Meowscarada, {variant:5}),
+      heldItem: 'teradark',
+    },{
+      species: Pokemon(P.Skeledirge, {variant:5}),
+      heldItem: 'teraghost',
+    },],
+  }
+  Crispin: {
+    allPokemon: [{
+      species: Pokemon(P.Talonflame, {variant:1}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Rotom, {variant:1,form:'heat'}),
+      heldItem: 'rockyhelmet',
+    },{
+      species: Pokemon(P.Exeggutor, {variant:1}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Camerupt, {variant:1}),
+      heldItem: 'expertbelt',
+    },{
+      species: Pokemon(P.Magmortar, {variant:1}),
+      heldItem: 'passho',
+    },{
+      species: Pokemon(P.Blaziken, {variant:1}),
+      heldItem: 'terafire',
+      // heldItem: 'assaultvest',
+    },],
+  }
+  Amarys: {
+    allPokemon: [{
+      species: Pokemon(P.Skarmory, {variant:2}),
+      heldItem: 'rockyhelmet'
+    },{
+      species: Pokemon(P.Dugtrio, {variant:2,form:'alolan'}),
+      heldItem: 'focusband',
+    },{
+      species: Pokemon(P.Scizor, {variant:2}),
+      heldItem: 'occa'
+    },{
+      species: Pokemon(P.Reuniclus, {variant:2}),
+      heldItem: 'leftovers',
+    },{
+      species: Pokemon(P.Empoleon, {variant:2}),
+      heldItem: 'mysticwater',
+    },{
+      species: Pokemon(P.Metagross, {variant:2}),
+      heldItem: 'terasteel',
+      // heldItem: 'expertbelt',
+    },],
+  }
+  Lacey: {
+    allPokemon: [{
+      species: Pokemon(P.Whimsicott, {variant:3}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Granbull, {variant:3}),
+      heldItem: 'expertbelt',
+    },{
+      species: Pokemon(P.Primarina, {variant:3}),
+      heldItem: 'throatspray'
+    },{
+      species: Pokemon(P.Slowbro, {variant:3,form:'galarian'}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Alcremie, {variant:3}),
+      heldItem: 'leftovers',
+    },{
+      // via anime
+      species: Pokemon(P.Plusle, {variant:3}),
+    },{
+      species: Pokemon(P.Minun, {variant:3}),
+    },{
+      species: Pokemon(P.Excadrill, {variant:3}),
+      heldItem: 'terafairy',
+      // heldItem: 'assaultvest',
+    },],
+  }
+  Drayton: {
+    allPokemon: [{
+      species: Pokemon(P.Dragonite, {variant:4}),
+      heldItem: 'yache'
+    },{
+      species: Pokemon(P.Flygon, {variant:4}),
+      heldItem: 'lifeorb',
+    },{
+      species: Pokemon(P.Haxorus, {variant:4}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Sceptile, {variant:4}),
+      heldItem: 'weaknesspolicy',
+    },{
+      species: Pokemon(P.Kingdra, {variant:4}),
+      heldItem: 'expertbelt',
+    },{
+      species: Pokemon(P.Archaludon, {variant:4}),
+      heldItem: 'teradragon',
+      // heldItem: 'assaultvest',
+    },],
+  }
+  Kieran: {
+    allPokemon: [{
+      species: Pokemon(P.Furret, {variant:5}),
+    },{
+      species: Pokemon(P.Yanmega, {variant:5}),
+      heldItem: 'kee',
+    },{
+      species: Pokemon(P.Gliscor, {variant:5}),
+      heldItem: 'yache',
+    },{
+      species: Pokemon(P.Cramorant, {variant:5}),
+    },{
+      species: Pokemon(P.Poliwrath, {variant:5}),
+      heldItem: 'sitrus',
+    },{
+      species: Pokemon(P.Shiftry, {variant:5}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Probopass, {variant:5}),
+      heldItem: 'petaya'
+    },{
+      species: Pokemon(P.Dragonite, {variant:5}),
+      heldItem: 'expertbelt'
+    },{
+      species: Pokemon(P.Politoed, {variant:5}),
+      heldItem: 'wacan'
+    },{
+      species: Pokemon(P.Porygon_Z, {variant:5}),
+      heldItem: 'lifeorb'
+    },{
+      species: Pokemon(P.Grimmsnarl, {variant:5}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Incineroar, {variant:5}),
+      heldItem: 'sitrus'
+    },{
+      species: Pokemon(P.Hydrapple, {variant:5}),
+      heldItem: 'terafighting',
+      // heldItem: 'assaultvest',
+    },],
+  }
+  Carnine: {
+    allPokemon: [{
+      species: Pokemon(P.Morpeko, {variant:5}),
+      heldItem: 'focusband'
+    },{
+      species: Pokemon(P.Toucannon, {variant:5}),
+    },{
+      species: Pokemon(P.Mightyena, {variant:5}),
+    },{
+      species: Pokemon(P.Ninetales, {variant:5}),
+    },{
+      species: Pokemon(P.Scrafty, {variant:5}),
+    },{
+      species: Pokemon(P.Leavanny, {variant:5}),
+    },{
+      species: Pokemon(P.Sinistcha, {variant:5}),
+      heldItem: 'teragrass',
+      // heldItem: 'occa',
+    },],
+  }
+  Scarlet: {
+    // scarlet koito
+    allPokemon: [{
+      species: Pokemon(P.Pikachu, {variant:1}),
+      heldItem: 'teraflying'
+    },{
+      species: Pokemon(P.Meowscarada, {variant:1}),
+    },{
+      species: Pokemon(P.Palafin, {variant:1}),
+    },{
+      species: Pokemon(P.Armarouge, {variant:1}),
+    },{
+      species: Pokemon(P.Koraidon, {variant:1}),
+      // juliana
+    }],
+  }
+  Violet: {
+    // violet lang
+    allPokemon: [{
+      species: Pokemon(P.Skeledirge, {variant:2}),
+    },{
+      species: Pokemon(P.Lokix, {variant:2}),
+    },{
+      species: Pokemon(P.Clodsire, {variant:2}),
+    },{
+      species: Pokemon(P.Arboliva, {variant:2}),
+    },{
+      species: Pokemon(P.Cyclizar, {variant:2}),
+    },{
+      species: Pokemon(P.Miraidon, {variant:2}),
+    },{
+      // florian
+      species: Pokemon(P.Oinkologne, {variant:2,gender:'male'}),
+    },],
+  }*/
+  Giacomo: {
+    allPokemon: [{
+      species: Pokemon(P.Cacturne, {variant:1}),
+    },{
+      species: Pokemon(P.Honchkrow, {variant:1}),
+    },{
+      species: Pokemon(P.Mabosstiff, {variant:1}),
+    },{
+      species: Pokemon(P.Krookodile, {variant:1}),
+    },{
+      species: Pokemon(P.Kingambit, {variant:1}),
+    }],
+    prizes: {
+      item: ['teradark'],
+      pokegearId: gold10P('PKGR_GIACOMO', 'PKGR_GIACOMO_GOLD'),
+    }
+  },
+  Mela: {
+    allPokemon: [{
+      species: Pokemon(P.Torkoal, {variant:2}),
+    },{
+      species: Pokemon(P.Coalossal, {variant:2}),
+    },{
+      species: Pokemon(P.Houndoom, {variant:2}),
+    },{
+      species: Pokemon(P.Arcanine, {variant:2}),
+    },{
+      species: Pokemon(P.Armarouge, {variant:2}),
+    }],
+    prizes: {
+      item: ['terafire'],
+      pokegearId: gold10P('PKGR_MELA', 'PKGR_MELA_GOLD'),
+    }
+  },
+  Atticus: {
+    allPokemon: [{
+      species: Pokemon(P.Skuntank, {variant:3}),
+    },{
+      species: Pokemon(P.Muk, {variant:3}),
+    },{
+      species: Pokemon(P.Dragalge, {variant:3}),
+    },{
+      species: Pokemon(P.Toxapex, {variant:3}),
+    },{
+      species: Pokemon(P.Revavroom, {variant:3}),
+    }],
+    prizes: {
+      item: ['terapoison'],
+      pokegearId: gold10P('PKGR_ATTICUS', 'PKGR_ATTICUS_GOLD'),
+    }
+  },
+  Ortega: {
+    allPokemon: [{
+      species: Pokemon(P.Klefki, {variant:4}),
+    },{
+      species: Pokemon(P.Azumarill, {variant:4}),
+    },{
+      species: Pokemon(P.Wigglytuff, {variant:4}),
+    },{
+      species: Pokemon(P.Hatterene, {variant:4}),
+    },{
+      species: Pokemon(P.Dachsbun, {variant:4}),
+    }],
+    prizes: {
+      item: ['terafairy'],
+      pokegearId: gold10P('PKGR_ORTEGA', 'PKGR_ORTEGA_GOLD'),
+    }
+  },
+  Eri: {
+    allPokemon: [{
+      species: Pokemon(P.Primeape, {variant:5}),
+    },{
+      species: Pokemon(P.Toxicroak, {variant:5}),
+    },{
+      species: Pokemon(P.Passimian, {variant:5}),
+    },{
+      species: Pokemon(P.Lucario, {variant:5}),
+    },{
+      species: Pokemon(P.Annihilape, {variant:5}),
+    }],
+    prizes: {
+      item: ['terafighting'],
+      pokegearId: gold10P('PKGR_ERI', 'PKGR_ERI_GOLD'),
+    }
+  },
   //#region End Trainer
 }
 
@@ -12413,10 +13024,61 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Shieldbert',
         `A stuck-up trainer from Galar.`)
   },
+  PKGR_GIACOMO: {
+    key: 'giacomo', name: 'Giacomo', subtitle: 'Team Star',
+    body: 'The darkness of Team Star.',
+    color: 'silver', image: '/images/sprites/trading/giacomo-silver.png',
+    pic: '/images/sprites/quests/face-giacomo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Giacomo',
+        `A DJ student in Paldea.`)
+  },
+  PKGR_MELA: {
+    key: 'mela', name: 'Mela', subtitle: 'Team Star',
+    body: 'The eternal fire of Team Star.',
+    color: 'silver', image: '/images/sprites/trading/mela-silver.png',
+    pic: '/images/sprites/quests/face-mela.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mela',
+        `A shy girl student in Paldea with giant boots.`)
+  },
+  PKGR_ATTICUS: {
+    key: 'atticus', name: 'Atticus', subtitle: 'Team Star',
+    body: 'The venomous ninja of Team Star.',
+    color: 'silver', image: '/images/sprites/trading/atticus-silver.png',
+    pic: '/images/sprites/quests/face-giacomo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Atticus',
+        `A student in Paldea who likes dressing up as a ninja.`)
+  },
+  PKGR_ORTEGA: {
+    key: 'ortega', name: 'Ortega', subtitle: 'Team Star',
+    body: 'The fashionista of Team Star.',
+    color: 'silver', image: '/images/sprites/trading/ortega-silver.png',
+    pic: '/images/sprites/quests/face-ortega.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Ortega',
+        `A student in Paldea who enjoys designing clothing.`)
+  },
+  PKGR_ERI: {
+    key: 'eri', name: 'Eri', subtitle: 'Team Star',
+    body: 'The tall girl of Team Star.',
+    color: 'silver', image: '/images/sprites/trading/eri-silver.png',
+    pic: '/images/sprites/quests/face-eri.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Eri',
+        `A girl student in Paldea who had an early growth spurt. Enjoys wrestling.`)
+  },
   /*
   */
 }
 
+//#region GOLD CARDS
 TradingCardRegistry['PKGR_BROCK_GOLD'] = buildGoldCard('PKGR_BROCK',
   'This rock star spends his evenings at the Pewter City Museum.',
   '/images/sprites/trading/brock-gold.png')
@@ -12914,6 +13576,11 @@ TradingCardRegistry['PKGR_SHIELD_GOLD'] = buildGoldCard('PKGR_SHIELD',
 )
 TradingCardRegistry['PKGR_SORDWARD_GOLD'] = buildGoldCard('PKGR_SORDWARD')
 TradingCardRegistry['PKGR_SHIELDBERT_GOLD'] = buildGoldCard('PKGR_SHIELDBERT')
+TradingCardRegistry['PKGR_GIACOMO_GOLD'] = buildGoldCard('PKGR_GIACOMO')
+TradingCardRegistry['PKGR_MELA_GOLD'] = buildGoldCard('PKGR_MELA')
+TradingCardRegistry['PKGR_ATTICUS_GOLD'] = buildGoldCard('PKGR_ATTICUS')
+TradingCardRegistry['PKGR_ORTEGA_GOLD'] = buildGoldCard('PKGR_ORTEGA')
+TradingCardRegistry['PKGR_ERI_GOLD'] = buildGoldCard('PKGR_ERI')
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   brock: Pokemon(P.Geodude, {variant: 1}, [], [], ['A']),
@@ -12948,4 +13615,38 @@ export const TrainerTrades: Partial<Record<string, PokemonId>> = {
   byron: Pokemon(P.Shieldon, {variant: 1}, [], [], ['f']),
   candice: Pokemon(P.Snover, {variant: 1}, [], [], ['g']),
   volkner: Pokemon(P.Shinx, {variant: 1}, [], [], ['h']),
+  cilan: Pokemon(P.Pansage, {variant: 1}, [], [], ['i']),
+  chili: Pokemon(P.Pansear, {variant: 1}, [], [], ['j']),
+  cress: Pokemon(P.Panpour, {variant: 1}, [], [], ['k']),
+  lenora: Pokemon(P.Patrat, {variant: 1}, [], [], ['l']),
+  burgh: Pokemon(P.Sewaddle, {variant: 1}, [], [], ['m']),
+  elesa: Pokemon(P.Blitzle, {variant: 1}, [], [], ['n']),
+  clay: Pokemon(P.Drilbur, {variant: 1}, [], [], ['o']),
+  skyla: Pokemon(P.Pidove, {variant: 1}, [], [], ['p']),
+  brycen: Pokemon(P.Cubchoo, {variant: 1}, [], [], ['q']),
+  drayden: Pokemon(P.Axew, {variant: 1}, [], [], ['r']),
+  iris: Pokemon(P.Axew, {variant: 1}, [], [], ['s']),
+  cheren: Pokemon(P.Lillipup, {variant: 1}, [], [], ['t']),
+  roxie: Pokemon(P.Koffing, {variant: 1}, [], [], ['u']),
+  marlon: Pokemon(P.Tympole, {variant: 1}, [], [], ['v']),
+  // katy: Pokemon(P.Combee, {variant: 1,gender:'female'}, [], [], ['v']),
+  // brassius: Pokemon(P.Sunkern, {variant: 1}, [], [], ['v']),
+  // iono: Pokemon(P.Magnemite, {variant: 1}, [], [], ['v']),
+  // kofu: Pokemon(P.Veluza, {variant: 1}, [], [], ['v']),
+  // larry: Pokemon(P.Dunsparce, {variant: 1}, [], [], ['v']),
+  // ryme: Pokemon(P.Greavard, {variant: 1}, [], [], ['v']),
+  // tulip: Pokemon(P.Flittle, {variant: 1}, [], [], ['v']),
+  // grusha: Pokemon(P.Cetoddle, {variant: 1}, [], [], ['v']),
+  // rika: Pokemon(P.Wooper, {variant: 1,form:'paldean'}, [], [], ['v']),
+  // poppy: Pokemon(P.Tinkatink, {variant: 1}, [], [], ['v']),
+  // hassel: Pokemon(P.Frigibax, {variant: 1}, [], [], ['v']),
+  // geeta: Pokemon(P.Glimmet, {variant: 1}, [], [], ['v']),
+  // penny: Pokemon(P.Eevee, {variant: 1}, [], [], ['v']),
+  // arven: Pokemon(P.Skwovet, {variant: 1}, [], [], ['v']),
+  // nemona: Pokemon(P.Tauros, {variant: 1,form:'combat_breed'}, [], [], ['v']),
+  // crispin: Pokemon(P.Magby, {variant: 1}, [], [], ['v']),
+  // amayrs: Pokemon(P.Skarmoy, {variant: 1}, [], [], ['v']),
+  // lacey: Pokemon(P.Snubbull, {variant: 1}, [], [], ['v']),
+  // drayton: Pokemon(P.Duraludon, {variant: 1}, [], [], ['v']),
+  // kieran: Pokemon(P.Applin, {variant: 1}, [], [], ['v']),
 }
