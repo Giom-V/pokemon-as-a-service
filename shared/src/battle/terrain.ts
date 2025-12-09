@@ -37,6 +37,9 @@ export const Terrains: TerrainsMapType = {
         if (getCondition(battler, 'Float') || getCondition(battler, 'FloatUnintentional') || getCondition(battler, 'Levitating')) {
           return
         }
+        if (battler.fainted || battler.currentHp <= 0) {
+          return
+        }
         log.push(logHeal(battler, battler.totalHp / 16))
       })
       return log
