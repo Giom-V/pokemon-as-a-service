@@ -354,6 +354,35 @@ export namespace Users {
       currentBadgesLength: number
       wealth: 0
     }
+    yearInReview24?: {
+      battleWins: number
+      raidWins: number
+      eggsLaid: number
+      pokedex: {
+        kanto: number
+        johto: number
+        hoenn: number
+        sinnoh: number
+        unova: number
+        kalos: number
+        alola: number
+        galar: number
+        hisui: number
+        paldea: number
+      }
+      gtsTraded: number
+      berryGrown: number
+      researchCompleted: number
+      voyagesCompleted: number
+      formChangeCount: number
+      evolutionCount: number
+      restorationCount: number
+      currentBadgesLength: number
+      wealth: 0
+      purified: 0
+      auctionsSold: number
+      auctionsBought: number
+    }
     /** Custom badges that the user may have, which we need to sync */
     customBadges?: string[]
     /** Metric for number of wonder trades made by player. */

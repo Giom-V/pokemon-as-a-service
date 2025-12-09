@@ -277,30 +277,35 @@
       <br>
       <sprite-item item="{{yir?.battleItem}}"></sprite-item>
       <p>
-        There have been a lot of changes to the battle system this year,
-        with a whole new badge structure enabling Marks, tera types,
-        and technically abilities.
+        With the new Pokémon World Tournament, players this year got an
+        entirely new way to battle.
       </p>
       <p *ngIf="yir?.battleWins > 0">
         Wow you've been battling a lot this year! You have won
         {{this.user?.battleStadiumRecord[1] - yir!.battleWins}}
         matches.
       </p>
-      <p *ngIf="yir?.battleItem === 'maskteal'">
-        With the Teal Mask, your Ogerpon dons an impressive form in battle.
+      <p *ngIf="yir?.battleItem === 'treatcobalion'">
+        You've been able to obtain new legendary Pokémon raids.
       </p>
       <p *ngIf="yir?.battleItem === 'teraorb'">
         With the Tera Orb, you can terastallize your Pokémon in battle! Have
         you had fun with all the various crowns?
       </p>
-      <p *ngIf="yir?.battleItem === 'ruinousstakenw'">
-        You found a strangely glowing stake. Have you found the ruinous Pokémon?
+      <p *ngIf="yir?.battleItem === 'zoomlens'">
+        The battles have been enhanced with new items.
       </p>
-      <p *ngIf="yir?.battleItem === 'auspiciousarmor'">
-        You found ancient armor worn by an auspicious hero. Have you found a Pokémon who will don it?
+      <p *ngIf="yir?.battleItem === 'muscleband'">
+        The battles have been enhanced with new items.
       </p>
-      <p *ngIf="yir?.battleItem === 'gimmighoulcoin'">
-        You found a Gimmighoul Coin. What happens when you collect 999 of them?
+      <p *ngIf="yir?.battleItem === 'pwtbattlepass'">
+        The new Pokémon World Tournament gives you new ways to battle.
+      </p>
+      <p *ngIf="yir?.battleItem === 'purificationgears'">
+        When you battle against Team Rocket grunts, you can purify shadow Pokémon.
+      </p>
+      <p *ngIf="yir?.battleItem === 'clefableite'">
+        Wait, how do you have this? Nobody should have this item.
       </p>
       <sprite-pokemon *ngIf="yir?.rb" badge="{{yir?.rb?.sprite}}"></sprite-pokemon>
       <br>
@@ -310,7 +315,7 @@
         this year, you have been victorious!
       </p>
       <p *ngIf="yir?.raidWins > 0">
-        There are still over 600 Pokémon who have not debuted in raids.
+        There are still over 400 Pokémon who have not debuted in raids.
         I hope you're willing to catch them all.
       </p>
       <p *ngIf="yir?.rb">
@@ -332,15 +337,15 @@
       <img src="{{yir?.egg}}">
       <p *ngIf="yir?.eggsLaid">
         You have gone to the Day Care a lot this year. {{this.user?.eggsLaid - yir?.eggsLaid}} eggs
-        were laid in 2024.
+        were laid in 2025.
       </p>
       <sprite-item item="ovalcharm" *ngIf="yir?.ovalcharm"></sprite-item>
       <p *ngIf="yir?.ovalcharm">
         It probably helps that you have the Oval Charm.
       </p>
       <p>
-        Oranguru was the first Pokémon to be voted in the
-        Breeding Club this year. Since then, the club has updated 16 times.
+        Murkrow was the first Pokémon to be voted in the
+        Breeding Club this year. Since then, the club has updated 13 times.
         Thanks to all your votes!
       </p>
       <div>
@@ -373,7 +378,13 @@
       </p>
       <p *ngIf="!yir?.sandwich">
         If you feel hungry, try making sandwiches. Many wild Pokémon will enjoy
-        thme too.
+        them too.
+      </p>
+      <p *ngIf="yir?.auctionsSold">
+        You've been busy in auctions, having bought
+        {{this.user?.auctionsBought - yir?.auctionsBought}} items this year.
+        You're giving it back though, selling {{this.user?.auctionsSold - yir?.auctionsSold}}
+        items at auction.
       </p>
       <p *ngIf="yir?.alcremie">
         <sprite-pokemon badge="dB#Yf_4"></sprite-pokemon>
@@ -440,6 +451,10 @@
         Your Pokémon have come from all kinds of places.
         {{this.user?.restorationCount - yir?.restorationCount}} have been restored from an item.
       </p>
+      <p *ngIf="this.user?.purified">
+        Thanks for your help in opening the hearts of shadow Pokémon.
+        {{this.user?.purified}} have been purified by you.
+      </p>
       <p *ngIf="yir">
         You have used the GTS {{this.user?.gtsTraded - yir?.gtsTraded}} times
         this year. You have also traded personally with {{this.user?.trainersTraded}}.
@@ -463,7 +478,8 @@
           You not only unlocked Paldea this year, but caught
           {{this.user?.pokedex.paldea}}
           of the Pokémon there! You're so close!
-        </span>        <span *ngIf="this.user?.pokedex.galar === 89">
+        </span>
+        <span *ngIf="this.user?.pokedex.galar === 89">
           You not only unlocked Galar this year, but caught all of the Pokémon!
         </span>
         <span *ngIf="this.user?.pokedex.galar < 89">
@@ -484,23 +500,33 @@
     <mat-step>
       <b>New Features</b>
       <br>
-      <sprite-pokemon badge="ea#3MfUga"></sprite-pokemon>
+      <sprite-pokemon badge="ec#3MfUga"></sprite-pokemon>
       &emsp;
-      <sprite-pokemon badge="ed#3MfUga"></sprite-pokemon>
+      <sprite-pokemon badge="ef#3MfUga"></sprite-pokemon>
       &emsp;
-      <sprite-pokemon badge="eh#3MfUga"></sprite-pokemon>
+      <sprite-pokemon badge="ei#3MfUga"></sprite-pokemon>
       <p>
-        There have been many new features launched throughout the year.
-        Auctions, terastallization, and more give you a lot more to do.
-        Additionally, the UI has been improved a lot. Global search, ItemDex,
-        and other pieces of polish make the game easier to use for beginners
-        and experienced players.
+        We've caught up to the main series this year. Thera are over 1,000
+        Pokémon for you to catch here across a variety of game modes. Many
+        of these have been improved and enhanced, but not necessarily added.
       </p>
       <p>
-        The PokéGear has seen a large improvement in its UI and with
-        more context and more contacts. Using LLMs in a video game is
-        an active area of research, and I hope to find more opportunities
-        in the next year to integrate AI and gameplay.
+        That's not to say nothing is new. The Pokémon World Tournament has been
+        an intensive effort, adding over a hundred trainers from across the series
+        with all kinds of details to give each flavor including a card collection
+        system. Many have different art for silver and gold variants. That's not to
+        mention a whole new shadow Pokémon and purification system.
+      </p>
+      <p>
+        Beyond that, a lot of work has been around polish and making things work better.
+        The PokéGear feature released a while ago has been given a big update, letting you
+        chat with various characters using LLMs and even being able to trade with many
+        of them to get special Pokémon.
+      </p>
+      <p>
+        I've been working to add more game stability and catching bugs. There are a bunch of
+        new tests and I am looking forward to improving the game's UX in the future to make
+        things easier and more accessible to new players.
       </p>
       <p>
         The continued update of an <a href="https://github.com/fleker/pokemon-as-a-service">
@@ -508,23 +534,10 @@
         </a>
         will let the game expand to new domains.
       </p>
-      <p>
-        Many Pokémon have been added from the Paldea regions.
-        Today you can actually catch them all!
-      </p>
-      <p>
-        New game features have made gameplay more exciting, giving you more
-        opportunities to play.
-      </p>
       <p *ngIf="this.user?.voyagesCompleted">
         Many game modes have seen more content added over time.
         You have gone on {{this.user?.voyagesCompleted - yir?.voyagesCompleted}}
         voyages over the last year.
-      </p>
-      <p>
-        Next year we'll see the release of Pokémon Legends Z-A, with a
-        lot of news as we inch closer to the franchise's 30th anniversary.
-        I'm excited for the future.
       </p>
       <div>
         <button mat-button matStepperPrevious>Back</button>
@@ -534,7 +547,7 @@
     <mat-step>
       <b>That's a wrap!</b>
       <br>
-      <sprite-pokemon badge="g0#3MfUga"></sprite-pokemon>
+      <sprite-pokemon badge="g1#3MfUga"></sprite-pokemon>
       <p>
         Wow it's been a busy year for all of us.
         I realize that being able to play a Pokémon game at work, with your
@@ -542,8 +555,14 @@
         feedback and help to keep this going on. -Nick
       </p>
       <p>
-        As we head into 202<strong class="var5 teaser">5</strong>, I believe this game
-        is just getting started.
+        This year marks Pokémon's 30th anniversary. Can you believe it? With
+        new mega evolutions being added and plenty of more exciting news,
+        I'm excited for the future.
+      </p>
+      <p>
+        As we head into 2026, I think we have the <strong class="ability-teaser">
+          ability
+        </strong> to do great work and make a big impact.
       </p>
       <div>
         <button mat-button matStepperPrevious>Back</button>

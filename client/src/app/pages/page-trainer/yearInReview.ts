@@ -53,7 +53,9 @@ export function yirCalculate(pkmn: PokemonId) {
   } else if (db.release === 'greatball') {
     score += 1
   }
-  if (badge.id >= 906) { // Paldea
+  if (badge.id >= 1009) { // Paldea DLC
+    score += 67
+  } else if (badge.id >= 906) { // Paldea
     score += 65
   } else if (badge.id >= 899) { // Hisui
     score += 50

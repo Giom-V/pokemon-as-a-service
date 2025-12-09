@@ -40,7 +40,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   }
   firebaseListener: any
   yir?: any;
-  enableYir = false
+  enableYir = true
 
   constructor(
     private firebase: FirebaseService,
@@ -288,17 +288,16 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
   computeYir() {
     const pkmnKeys = inflate(this.user.pokemon)
     const battleItems = [
-      'maskteal',
+      'treatcobalion',
+      'zoomlens',
+      'muscleband',
+      'pwtbattlepass',
+      'purificationgears',
+      'clefableite',
       'teraorb',
-      'ruinousstakenw',
-      'auspiciousarmor',
-      'gimmighoulcoin',
-      'loadeddice',
-      'punchingglove',
-      'expcandyxs'
     ]
     this.yir = {
-      ...this.user.yearInReview23,
+      ...this.user.yearInReview24,
       battleItem: (() => {
         for (const i of battleItems) {
           console.debug(i, this.user.items[i])
@@ -312,21 +311,20 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
       tera: this.user.items.teraorb,
       rb: (() => {
         const globalBosses = [
-          ['61', 'Shiny Jirachi'],
-          ['7G', 'Shiny Manaphy'],
-          ['62', 'Shiny Deoxys'],
-          ['7H', 'Shiny Darkrai'],
-          ['7I', 'Shiny Shaymin'],
+          ['a8', 'Shiny Meloetta'],
+          ['bf', 'Shiny Diancie'],
+          ['bh', 'Shiny Volcanion'],
+          ['bg', 'Shiny Hoopa'],
+          ['cx', 'Shiny Magearna'],
+          ['cy', 'Shiny Marshadow'],
+          ['cD', 'Shiny Zeraora'],
+          ['dZ', 'Shiny Zarude'],
+          ['g0', 'Shiny Terapagos'],
+          ['g1', 'Shiny Pecharunt'],
+          ['fV', 'Shiny Ogerpon'],
           ['fS', 'Okidogi'],
           ['fT', 'Munkidori'],
           ['fU', 'Fezandipiti'],
-          ['fV', 'Shiny Ogerpon'],
-          ['g1', 'Pecharunt'],
-          ['g0', 'Terapagos'],
-          ['a8', 'Shiny Meloetta'],
-          ['a7', 'Shiny Keldeo'],
-          ['7J', 'Shiny Arceus'],
-          ['7K', 'Shiny Victini'],
         ]
         for (const b of globalBosses) {
           if (Badge.match(`${b[0]}#3MfUhq`, pkmnKeys, MATCH_REQS)) {
@@ -410,7 +408,7 @@ export class PageTrainerComponent implements OnInit, OnDestroy {
       newDex: (() => {
         const {pokedex} = this.user
         if (pokedex.paldea === 120 && this.user.yearInReview23?.pokedex.paldea < 120) {
-          return 'Galar'
+          return 'Paldea'
         }if (pokedex.galar === 89 && this.user.yearInReview23?.pokedex.galar < 89) {
           return 'Galar'
         }
