@@ -2387,6 +2387,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     [P.Kricketune, {gender: 'female'}],
     [P.Shinx, {gender: 'female'}],
     [P.Luxio, {gender: 'female'}],
+    [P.Luxray, {gender: 'female'}],
     [P.Burmy, {gender: 'female', form: 'trash'}],
     [P.Burmy, {gender: 'female', form: 'plant'}],
     [P.Burmy, {gender: 'female', form: 'sandy'}],
@@ -2421,7 +2422,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   ]),
   hints: [{
     description: 'Catch all female Pokémon',
-    count: 42, // 43
+    count: 43, // 44
     sprite: 'female',
   }]
 }, {
@@ -2442,6 +2443,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     [P.Kricketune, {gender: 'male'}],
     [P.Shinx, {gender: 'male'}],
     [P.Luxio, {gender: 'male'}],
+    [P.Luxray, {gender: 'male'}],
     [P.Burmy, {gender: 'male', form: 'trash'}],
     [P.Burmy, {gender: 'male', form: 'plant'}],
     [P.Burmy, {gender: 'male', form: 'sandy'}],
@@ -2472,7 +2474,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   ]),
   hints: [{
     description: 'Catch all male Pokémon',
-    count: 39, // 40
+    count: 40, // 41
     sprite: 'male',
   }]
 }, {
