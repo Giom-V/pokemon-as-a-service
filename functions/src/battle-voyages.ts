@@ -492,6 +492,9 @@ async function runVoyage(voyageId: string): Promise<F.VoyageStart.Res> {
     const hostRef = db.collection('users').doc(voyage.host)
     const hostDoc = await t.get<Users.Doc>(hostRef)
     const host = hostDoc.data()
+    if (host === undefined || host.location === undefined) {
+      throw new functions.https.HttpsError('failed-precondition', `Host ${voyage.host} has no location`)
+    }
 
     // Calculate voyage bucket
     const party = Object.values(voyage.players).map(player => player.species)
@@ -698,7 +701,12 @@ export const voyage_completion_cron = functions.runWith(voyageCompletionCron)
   
   console.log(`Found ${voyagesToComplete.docs.length} voyages to complete`)
   for (const voyage of voyagesToComplete.docs) {
-    await runVoyage(voyage.id)
+    if (voyage.data().playerList.length === 0) continue // Skip no-player voyages
+    try {
+      await runVoyage(voyage.id)
+    } catch (e) {
+      console.error(`Cannot run voyage ${voyage.id}`, e)
+    }
   }
   console.log(`Finished running ${voyagesToComplete.docs.length} started voyages`)
 
