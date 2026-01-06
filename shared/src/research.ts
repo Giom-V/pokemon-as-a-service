@@ -47,7 +47,9 @@ const LEVEL = {
   L7: 180,
   L8: 210,
   L9: 270, // +60 for +PLA
-  L9_5: 330, // SV-DLC 
+  L9_5: 330, // SV-DLC
+  L9_L: 390, // SV-Legends
+  L9_L2: 450, // SV-Legends DLC
 }
 
 // Quests only go up to this level
@@ -875,6 +877,33 @@ function megaQuest(species: BadgeId[], item: ItemId, steps = 12): ResearchQuest 
 }
 
 /**
+ * A research quest to give someone a mega stone when they catch 12 of a given
+ * Pokemon.
+ * @param species BadgeId of the specific Pokemon
+ * @param item The mega stone they'll receive as a reward
+ * @param steps The number of Pokémon to catch
+ * @returns A capture-based Mega Quest
+ */
+function legendsMegaQuest(species: BadgeId[], item: ItemId, steps = 12, level = LEVEL.L9_L): ResearchQuest {
+  const label = species.map(s => Pkmn.get(s)!.species).join(', ')
+  return {
+    title: `Catch ${steps} ${label}`,
+    steps,
+    icon: Sprite.item(item),
+    prize: [item],
+    level,
+    active: true,
+    // origin: 'genLumiose',
+    origin: 'gen6',
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
+      return species.includes(simple)
+    }
+  }
+}
+
+/**
  * Quests that will give someone a specific Pokemon mega stone
  * @see https://serebii.net/omegarubyalphasapphire/megaevolutions.shtml
  */
@@ -925,6 +954,10 @@ export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   LATIASITE: megaQuest([P.Latias], 'latiasite', 6),
   LATIOSITE: megaQuest([P.Latios], 'latiosite', 6),
   DIANCIEITE: megaQuest([P.Carbink], 'diancieite', 24),
+  // Legends ZA
+  VICTREBELLITE: legendsMegaQuest([P.Bellsprout, P.Weepinbell, P.Victreebel], 'victreebelite', 9),
+  DRAGONITEITE: legendsMegaQuest([P.Dratini, P.Dragonair, P.Dragonite], 'dragoniteite', 9),
+  MALAMARITE: legendsMegaQuest([P.Inkay, P.Malamar], 'malamarite', 9),
 }
 
 function zcrystalQuest(item: ItemId, type: Type, steps = 14): ResearchQuest {

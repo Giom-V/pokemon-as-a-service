@@ -1,0 +1,214 @@
+(and prevos)
+- Venusaur
+- Charizard
+- Blastoise
+- Beedrill
+- Pidgeot
+- Arbok
+- Raichu
+- ARaichu*
+- Clefable
+- Alakazam
+- Machamp
+- Victreebel
+- Slowbro
+- GSlowbro*
+- Gengar
+- Kangaskhan
+- Starmie
+- Scizor
+- Pinsir
+- Gyarados
+- Eeveelutions
+- Aerodactyl
+- Dragonite
+- Mewtwo
+- Meganium
+- Feraligatr
+- Ariados
+- Ampharos
+- Slowking
+- Slowking*
+- Steelix
+- Heracross
+- Delibird
+- Skarmory
+- Houndoom
+- Tyranitar
+- Gardevoir/Gallade
+- Sableye
+- Mawile
+- Aggron
+- Medicham
+- Manectric
+- Roserade
+- Sharpedo
+- Camerupt
+- Altaria
+- Banette
+- Absol
+- Glalie/Froslass
+- Salamence
+- Metagross
+- Lopunny
+- Garchomp
+- Lucario
+- Hippowdon
+- Abomasnow
+- Emboar
+- Watchog
+- Simisage
+- Simisear
+- Simipour
+- Excadrill
+- Audino
+- Scolipede
+- Krookodile
+- Scrafty
+- Garbodor
+- Vanilluxe
+- Emolga
+- Eelektross
+- Chandelure
+- Stunfisk
+- Furfrou
+- Trevenant
+- Pyroar
+- Vivillon
+- Dragalge
+- Diggersby
+- Florges
+- Noivern
+- Delphox
+- Chesnaught
+- Greninja
+- Malamar
+- Gogoat
+- Pangoro
+- Heliolisk
+- Meowstic
+- Gourgeist
+- Tyrantrum
+- Auoorus
+- Dedenne
+- Slurpuff
+- Aegislash
+- Barbaracle
+- Avalugg
+- Talonflame
+- Clawitzer
+- Aromatisse
+- Klefki
+- hawluch
+- Googdra
+- HGoodra*
+- HAvalugg*
+- Carbink
+- Xerneas
+- Yveltal
+- Zygarde
+- Diancie
+- Hoopa
+- Volcanion
+- Drampa
+- Falinks
+
+Mega order
+
+1. Dragonite, Victreebel, Malamar (teaser) (3/26)
+2. Hawlucha, Starmie, Barbaracle, Froslass (boss battles) (7/26)
+3. Falinks, Chandelure, Eelektross, Excadrill (Trainer battles) (11/26)
+4. Skarmory, Scolipede, Pyroar, Drampa (Trainer battles) (15/26)
+5. Clefable, Dragalge, Scrafty (18/26)
+6. Meganium, Feraligatr, Emboar (21/26)
+7. Greninja, Chesnaught, Delphox (24/26)
+8. event: zygarde, floette (26/26)
+~~~
+9. Staraptor, Chimecho, Baxcalibur (3/20)
+10. raichu x, raichu y, meowstic (6/20)
+11. crabominable, golisopod, golurk (9/20)
+12. glimmora, tatsugiri, scovillain (12/20)
+13. absol z, garchomp z, lucario z (15/20)
+14. magearna, zeraora,  heatran, darkrai (19/20)
+
+DLC-only
+- Wigglytuff
+- Crobat
+~~
+- Persian
+- A-Persian
+- Annihilape
+- Farfetchd
+- Marowak
+- A-Marowak
+- Mr_Mime
+- Mr_Rime
+- Porygon-Z
+- Qwilfish
+- Overqwil
+- Sceptile
+- Blaziken
+- Swampert
+- Swalot
+- Grumpig
+- Zangoose
+- Seviper
+- Milotic
+- Kecleon
+- Chimecho
+- Latios
+- Latias
+- Kyogre/Groudon/Rayquaza
+- Staraptor
+- Rotom
+- Heatrn
+- Darkrai
+- Liepard
+- Musharna
+- Throh
+- Swak
+- Cofragrigus
+- Runerigus
+- Amoonguss
+- Cryogonal
+- Golurk
+- Cobalion
+- Terrakion
+- Virizion
+- Keldeo
+- Meloetta
+- Genesect
+- Crabominable
+- Golisopod
+- Palossand
+- Mimikyu
+- Magearna
+- Marshadow
+- Zeraora
+- Melmetal
+- Corviknight
+- Thievul
+- Toxtricity
+- Grapploct
+- Sirfetchd
+- Obstagoon
+- Indeedee
+- Morpeko
+- Kleavor
+- Dachsbun
+- Squawkabilly
+- Garganacl
+- Armarouge
+- Ceruledge
+- Mabosstiff
+- Grafaiai
+- Scovillain
+- Tinkaton
+- Cyclicar
+- Glimmora
+- Houndstone
+- Flamigo
+- Dondozo
+- Tatsugiri
+- Baxcalibur
+- Gholdengo

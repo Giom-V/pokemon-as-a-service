@@ -6,36 +6,39 @@ import * as P from '../gen/type-pokemon'
 
 /**
  * ```@markdown
-potw-039 Jigglypuff (3)
-potw-131 Lapras (2)
-potw-570-hisuian Zorua (1)
-potw-120 Staryu (1)
-potw-052 Meowth (1)
-potw-390 Chimchar (1)
-potw-007 Squirtle (1)
-potw-328 Trapinch (1)
----
-potw-010 Caterpie (1)
-potw-054 Psyduck (1)
-potw-074 Geodude (1)
-potw-191 Sunkern (1)
-potw-209 Snubbull (1)
-potw-661 Fletchling (1)
+potw-001 Bulbasaur (3)
+potw-868 Milcery (3)
+potw-004 Charmander (3)
+potw-066 Machop (2)
+potw-133 Eevee (2)
 potw-016 Pidgey (1)
-potw-179 Mareep (1)
-potw-175 Togepi (1)
-20 votes in total
+potw-025-kantonian Pikachu (1)
+potw-050 Diglett (1)
+---
+potw-035 Clefairy (1)
+potw-885 Dreepy (1)
+potw-058 Growlithe (1)
+potw-032 Nidoran♂ (1)
+potw-236 Tyrogue (1)
+potw-869 Alcremie (1)
+potw-877 Morpeko (1)
+potw-007 Squirtle (1)
+potw-765 Oranguru (1)
+potw-363 Spheal (1)
+potw-025 Pikachu (1)
+potw-347 Anorith (1)
+28 votes in total
  * ```
  */
 export const Swarms: Record<RegionType, BadgeId> = {
-  'Africa / Middle East': P.Staryu,
-  'Asia': Potw(P.Zorua, {form:'hisuian'}),
-  'Australia / New Zealand': P.Chimchar,
-  'Mediterranean': P.Squirtle,
-  'North America': P.Trapinch,
-  "North Europe": P.Meowth,
-  "Pacific Islands": P.Lapras,
-  "South America": P.Jigglypuff,
+  'Africa / Middle East': P.Diglett,
+  'Asia': Potw(P.Pikachu,{form:'kantonian'}),
+  'Australia / New Zealand': P.Pidgey,
+  'Mediterranean': P.Eevee,
+  'North America': P.Machop,
+  "North Europe": P.Milcery,
+  "Pacific Islands": P.Bulbasaur,
+  "South America": P.Charmander,
 }
 
 /**
@@ -51,14 +54,14 @@ export const Swarms: Record<RegionType, BadgeId> = {
  * minutes before and after half-past a particular hour.
  */
 export const MassiveOutbreaks: Record<WeatherType, BadgeId> = {
-  Cloudy: P.Psyduck,
-  'Diamond Dust': P.Togepi,
-  Snow: P.Togepi,
-  Fog: P.Fletchling,
-  'Heat Wave': P.Sunkern,
-  Rain: P.Snubbull,
-  Sandstorm: P.Geodude,
-  Thunderstorm: P.Mareep,
-  Windy: P.Caterpie,
+  Cloudy: P.Clefairy,
+  'Diamond Dust': P.Spheal,
+  Snow: P.Spheal,
+  Fog: P.Dreepy,
+  'Heat Wave': P.Growlithe,
+  Rain: P.Squirtle,
+  Sandstorm: P.Anorith,
+  Thunderstorm: P.Morpeko,
+  Windy: P.Starly,
   Sunny: P.Ditto // No-op
 }

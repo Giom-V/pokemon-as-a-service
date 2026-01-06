@@ -2032,3 +2032,19 @@ export const Munkidori = 1015
 export const Fezandipiti = 1016
 // 1017 potw-1017
 export const Ogerpon = 1017
+// 1018 potw-1018
+export const Archaludon = 1018
+// 1019 potw-1019
+export const Hydrapple = 1019
+// 1020 potw-1020
+export const Gouging_Fire = 1020
+// 1021 potw-1021
+export const Raging_Bolt = 1021
+// 1022 potw-1022
+export const Iron_Boulder = 1022
+// 1023 potw-1023
+export const Iron_Crown = 1023
+// 1024 potw-1024
+export const Terapagos = 1024
+// 1025 potw-1025
+export const Pecharunt = 1025

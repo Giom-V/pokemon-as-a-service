@@ -12,25 +12,25 @@ import * as P from '../gen/type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Deerling,
+  P.Tangela
 ]
 
 /**
  * For labeling purposes, the parents who may be bred together.
  * Note that this only is for labels, and has no pragmatic effect.
- * Rattata¹, Rattata², Rattata³, Rattata⁴, Rattata⁵  (Send: Raticate¹, Raticate³, Raticate², Raticate⁵, Raticate⁴) (2)
+ * Tangela¹, Tangela², Tangela³, Tangela⁴, Tangela⁵  (Send: Tangela⁵, Tangela⁴, Tangrowth⁵, Tangela², Tangrowth³, Tangela³, Tangela¹, Tangrowth², Tangrowth⁴, Tangrowth¹) (1)
  */
 export const parents: BadgeId[] = [
-  Potw(P.Deerling,{var:1}),
-  Potw(P.Deerling,{var:2}),
-  Potw(P.Deerling,{var:3}),
-  Potw(P.Deerling,{var:4}),
-  Potw(P.Deerling,{var:5}),
-  Potw(P.Sawsbuck,{var:1}),
-  Potw(P.Sawsbuck,{var:2}),
-  Potw(P.Sawsbuck,{var:3}),
-  Potw(P.Sawsbuck,{var:4}),
-  Potw(P.Sawsbuck,{var:5}),
+  Potw(P.Tangela,{var:1}),
+  Potw(P.Tangela,{var:2}),
+  Potw(P.Tangela,{var:3}),
+  Potw(P.Tangela,{var:4}),
+  Potw(P.Tangela,{var:5}),
+  Potw(P.Tangrowth,{var:1}),
+  Potw(P.Tangrowth,{var:2}),
+  Potw(P.Tangrowth,{var:3}),
+  Potw(P.Tangrowth,{var:4}),
+  Potw(P.Tangrowth,{var:5}),
 ]
 
 export const history: BadgeId[] = [
@@ -616,4 +616,21 @@ export const history: BadgeId[] = [
   Potw(P.Raticate,{var:3}),
   Potw(P.Raticate,{var:4}),
   Potw(P.Raticate,{var:5}),
+  Potw(P.Deerling,{var:1}),
+  Potw(P.Deerling,{var:2}),
+  Potw(P.Deerling,{var:3}),
+  Potw(P.Deerling,{var:4}),
+  Potw(P.Deerling,{var:5}),
+  Potw(P.Sawsbuck,{var:1}),
+  Potw(P.Sawsbuck,{var:2}),
+  Potw(P.Sawsbuck,{var:3}),
+  Potw(P.Sawsbuck,{var:4}),
+  Potw(P.Sawsbuck,{var:5}),
+  Potw(P.Dugtrio,{var:1}),
+  Potw(P.Dugtrio,{var:2}),
+  Potw(P.Dugtrio,{var:3}),
+  Potw(P.Dugtrio,{var:4}),
+  Potw(P.Dugtrio,{var:5}),
+  Potw(P.Quagsire,{var:2}),
+  Potw(P.Quagsire,{var:4}),
 ]
