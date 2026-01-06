@@ -2348,3 +2348,56 @@ test('Beak Blast works over two turns and burns on contact', t => {
   t.is(target.status?.name, 'Burn', 'Target should be burned.');
   t.not(target.currentHp, target.totalHp, 'Target should have taken damage from Beak Blast.');
 });
+
+test('Earthquake fails on Magnet Rise targets', t => {
+  const landorus = {...MAGIKARP}; // Using Magikarp as a base for Landorus
+  landorus.species = 'Landorus';
+  landorus.type1 = 'Ground';
+  landorus.type2 = 'Flying'; // Landorus-Therian is Ground/Flying
+  landorus.attack = 145; // High attack stat
+
+  const excadrill = {...GOLEM}; // Using Golem as a base for Excadrill
+  excadrill.species = 'Excadrill';
+  excadrill.type1 = 'Ground';
+  excadrill.type2 = 'Steel';
+  excadrill.defense = 110;
+
+  const ferrothorn = {...ELECTRODE}; // Using Electrode as a base for Ferrothorn
+  ferrothorn.species = 'Ferrothorn';
+  ferrothorn.type1 = 'Grass';
+  ferrothorn.type2 = 'Steel';
+  ferrothorn.defense = 131;
+
+  const field = {...FIELD_BAY};
+
+  // Excadrill and Ferrothorn use Magnet Rise
+  attack({
+    caster: excadrill, casters: [excadrill], casterParty: [excadrill],
+    target: excadrill, targets: [excadrill], targetParty: [excadrill],
+    move: Movepool['Magnet Rise'], field, prefix: 'Your',
+  });
+  t.truthy(getCondition(excadrill, 'Levitating'), 'Excadrill should be levitating');
+
+  attack({
+    caster: ferrothorn, casters: [ferrothorn], casterParty: [ferrothorn],
+    target: ferrothorn, targets: [ferrothorn], targetParty: [ferrothorn],
+    move: Movepool['Magnet Rise'], field, prefix: 'Your',
+  });
+  t.truthy(getCondition(ferrothorn, 'Levitating'), 'Ferrothorn should be levitating');
+
+  const earthquake = {...Movepool['Earthquake']};
+  earthquake.accuracy = Infinity; // Ensure it hits
+  earthquake.criticalHit = 0; // Prevent flaky critical hits
+
+  const log = attack({
+    caster: landorus, casters: [landorus], casterParty: [landorus],
+    target: excadrill, targets: [excadrill, ferrothorn], targetParty: [excadrill, ferrothorn],
+    move: earthquake, field, prefix: 'Your',
+  });
+
+  t.log(log);
+  t.is(excadrill.currentHp, excadrill.totalHp, 'Excadrill should not take damage from Earthquake due to Magnet Rise');
+  t.is(ferrothorn.currentHp, ferrothorn.totalHp, 'Ferrothorn should not take damage from Earthquake due to Magnet Rise');
+  t.true(log.msg.includes('It had no effect on the floating Excadrill'), 'Log should indicate no effect on Excadrill');
+  t.true(log.msg.includes('It had no effect on the floating Ferrothorn'), 'Log should indicate no effect on Ferrothorn');
+});

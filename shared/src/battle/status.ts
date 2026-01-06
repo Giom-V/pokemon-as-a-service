@@ -209,6 +209,23 @@ const Float = assert<Status>({
   },
 })
 
+const Levitating = assert<Status>({
+  name: 'Levitating',
+  turnsActive: 0,
+  onTargetMove: ({target, move}) => {
+    const log = new Log()
+    if (getCondition(target, 'Grounded')) {
+      return log.debug('[D] Target is also Grounded') // not really floating
+    }
+    if (getCondition(target, 'Levitating') && move.type === 'Ground') {
+      log.add(`It had no effect on the floating ${target.species}`)
+      move.accuracy = 0
+      // move.failed = true
+    }
+    return log
+  },
+})
+
 const FloatUnintentional = assert<Status>({
   name: 'FloatUnintentional',
   turnsActive: 0,
@@ -967,22 +984,6 @@ const Lucky = assert<Status>({
   },
 })
 
-const Levitating = assert<Status>({
-  name: 'Levitating',
-  turnsActive: 0,
-  onTargetMove: ({target, move}) => {
-    const log = new Log()
-    if (getCondition(target, 'Grounded')) {
-      return log.debug('[D] Target is also Grounded') // not really floating
-    }
-    if (getCondition(target, 'Levitating') && move.type === 'Ground') {
-      log.add(`It had no effect on the floating ${target.species}`)
-      move.accuracy = 0
-    }
-    return log
-  },
-})
-
 const EyedUp = assert<Status>({
   name: 'EyedUp',
   turnsActive: 0,
@@ -1081,7 +1082,7 @@ const Sprinting = assert<Status>({
 
 const Mindfulness = assert<Status>({
   name: 'Mindfulness', turnsActive: 0,
-  onTargetMove: (inp) => {
+  onBeforeMove: (inp) => {
     if (inp.move.attackKey === 'spAttack') {
       inp.move.power *= 2
     }

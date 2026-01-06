@@ -12757,7 +12757,7 @@ export const Movepool: Movepool = {
   'Raid Headwinds': {
     name: 'Raid Headwinds', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1.4, criticalHit: 2, accuracy: Infinity,
+    power: 0.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss unleashes a gust of wind. Those struck will find moves drop in priority.',
     onAfterMove: (inp) => {
@@ -12773,7 +12773,7 @@ export const Movepool: Movepool = {
   'Raid Boil': {
     name: 'Raid Boil', type: 'Fire',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 1.4, criticalHit: 2, accuracy: Infinity,
+    power: 0.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss unleashes releases boiling hot liquid on opponents. If weak, they will burn. Else their stats will drop.',
     onAfterMove: (inp) => {
@@ -12792,7 +12792,7 @@ export const Movepool: Movepool = {
   'Raid Haze': {
     name: 'Raid Haze', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1.4, criticalHit: 2, accuracy: Infinity,
+    power: 0.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss unleashes a murky haze. Any stat drops it has will be cleared. If a weak Pokémon breathes this in, they are badly poisoned.',
     onAfterMove: (inp) => {
@@ -12813,7 +12813,7 @@ export const Movepool: Movepool = {
   'Raid Sparkle': {
     name: 'Raid Sparkle', type: 'Fairy',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 1.4, criticalHit: 2, accuracy: Infinity,
+    power: 0.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss starts shining brightly. Opponents must look away and their accuracy will drop.',
     onAfterMove: (inp) => {
@@ -12824,7 +12824,7 @@ export const Movepool: Movepool = {
   'Raid Shadow': {
     name: 'Raid Shadow', type: 'Ghost',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 1.4, criticalHit: 2, accuracy: Infinity,
+    power: 0.4, criticalHit: 2, accuracy: Infinity,
     aoe: 'All Opponents', hide: true,
     flavor: 'The raid boss dissolves into a shadow. Moves will become harder to land.',
     onAfterMove: (inp) => {
