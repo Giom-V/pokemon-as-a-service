@@ -906,6 +906,7 @@ export const unovaBuilder = {
       ['X-Scissor', 'Rototiller'],
       ['Throat Chop', 'Magnet Rise'],
       ['Bulldoze', 'Smart Strike', 'Mud Sport'],
+      ['Fury Swipes', 'Leer'],
     ],
   }),
   'potw-530': ensurePkmnBuilder({
@@ -929,6 +930,7 @@ export const unovaBuilder = {
       ['Submission', 'Rototiller'],
       ['Throat Chop', 'Magnet Rise'],
       ['Earthquake', 'Smart Strike', 'X-Scissor', 'Mud Sport'],
+      ['Brutal Swing', 'Stealth Rock'],
     ],
     mega: {
       attack: 165, defense: 100, spAttack: 65, spDefense: 65, speed: 103, weight: 60,
@@ -3942,6 +3944,7 @@ export const unovaBuilder = {
       ['Fusion Flare', 'Earth Power', 'Helping Hand'],
       ['Earth Power', 'Will-O-Wisp'],
       ['Draco Meteor', 'Hyper Voice', 'Roost'],
+      ['Heat Crash', 'Body Press', 'Roar'],
     ],
   }),
   'potw-644': ensurePkmnBuilder({
@@ -3970,6 +3973,7 @@ export const unovaBuilder = {
       ['Fusion Bolt', 'Crunch', 'Helping Hand'],
       ['Earth Power', 'Thunder Wave'],
       ['Breaking Swipe', 'Rock Slide', 'Roost'],
+      ['Supercell Slam', 'Brutal Swing', 'Dragon Cheer'],
     ],
   }),
   'potw-645': ensurePkmnBuilder({

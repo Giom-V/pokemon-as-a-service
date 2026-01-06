@@ -80,7 +80,7 @@ export const alolaBuilder = {
   }),
   'potw-026-alolan': ensurePkmnBuilder({
     species: 'Raichu', type1: 'Electric', type2: 'Psychic',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 21,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 21,
     eggBase: 'potw-172', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `It only evolves to this form in the Alola region. According to researchers, its diet is one of the causes of this change.`,
     hp: 60, attack: 85, defense: 50, spAttack: 95, spDefense: 85, speed: 110,
@@ -1017,7 +1017,7 @@ export const alolaBuilder = {
       ['Hard Press', 'Snowscape'],
     ],
     mega: {
-      attack: 157, defense: 122, spAttack: 62, spDefense: 107, speed: 33,
+      attack: 157, defense: 122, spAttack: 62, spDefense: 107, speed: 33, weight: 252.8,
       move: ['Close Combat', 'Ice Hammer'],
       pokedex: `It can pulverize reinforced concrete with a light swing of one of its fists, each of which is covered in a thick layer of ice.`,
     },

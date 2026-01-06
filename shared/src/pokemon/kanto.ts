@@ -1500,7 +1500,7 @@ export const kantoBuilder = {
     eggBase: "potw-174", eggCycles: 10,
     eggGroup: ['Fairy'],
     levelTo: 'potw-040',
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 5.5,
   }),
   "potw-040": ensurePkmnBuilder({
@@ -1541,7 +1541,7 @@ export const kantoBuilder = {
     speed: 45,
     eggBase: "potw-174", eggCycles: 10,
     eggGroup: ['Fairy'],
-    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Crystal Cup', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 12, release: 'greatball',
   }),
   "potw-041": ensurePkmnBuilder({
@@ -1577,7 +1577,7 @@ export const kantoBuilder = {
     eggBase: "potw-041", eggCycles: 15,
     eggGroup: ['Flying'],
     type2: "Flying",
-    tiers: ['Tiny Cup', 'Sky Cup', 'Ultra Cup', 'Crown Cup', 'Prime Cup'],
+    tiers: ['Tiny Cup', 'Sky Cup', 'Ultra Cup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 7.5,
   }),
   "potw-042": ensurePkmnBuilder({
@@ -1612,7 +1612,7 @@ export const kantoBuilder = {
     ],
     speed: 90,
     evolveTo: ['potw-169'],
-    tiers: ['Traditional', 'Red Cup', 'Sky Cup', 'Ultra Cup', 'Crown Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Sky Cup', 'Ultra Cup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 55,
     syncableForms: ['alpha'], needForm: false,
   }),
@@ -4799,6 +4799,7 @@ export const kantoBuilder = {
       ['Submission', 'String Shot'],
       ['Throat Chop', 'Focus Energy'],
       ['Earthquake', 'Strength', 'Bulk Up'],
+      ['Circle Throw', 'Harden'],
     ],
     shadowMoves: ['Shadow Break', 'Shadow Shed'],
     speed: 85,

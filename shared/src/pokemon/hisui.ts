@@ -273,6 +273,7 @@ export const hisuiBuilder = {
       ['Shadow Sneak', 'Foul Play', 'Curse'],
       ['Throat Chop', 'Happy Hour'],
       ['Uproar', 'Icy Wind', 'Pain Split'],
+      ['Sucker Punch', 'Snowscape'],
     ],
   }),
   'potw-571-hisuian': ensurePkmnBuilder({
@@ -297,6 +298,7 @@ export const hisuiBuilder = {
       ['Dark Pulse', 'Curse'],
       ['Throat Chop', 'Snowscape'],
       ['Hyper Voice', 'Icy Wind', 'Pain Split'],
+      ['Sucker Punch', 'Snowscape'],
     ],
   }),
   'potw-628-hisuian': ensurePkmnBuilder({
@@ -325,7 +327,7 @@ export const hisuiBuilder = {
   }),
   'potw-705-hisuian': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Arceus Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball',
+    tiers: ['Arceus Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball',
     weight: 68.5, levelAt: 50, levelTo: ['potw-706-hisuian'],
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `A creature given to melancholy. I suspect its metallic shell developed as a result of the mucus on its skin reacting with the iron in Hisui’s water.`,
@@ -347,7 +349,7 @@ export const hisuiBuilder = {
   }),
   'potw-706-hisuian': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Steel', type2: 'Dragon', 
-    tiers: ['Traditional', 'Arceus Cup', 'Treasure Cup'], shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Arceus Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'ultraball',
     weight: 334.1,
     eggBase: 'potw-704', eggGroup: ['Dragon'], eggCycles: 40,
     pokedex: `Able to freely control the hardness of its metallic shell. It loathes solitude and is extremely clingy—it will fume and run riot if those dearest to it ever leave its side.`,
@@ -372,7 +374,7 @@ export const hisuiBuilder = {
   }),
   'potw-713-hisuian': ensurePkmnBuilder({
     species: 'Avalugg', type1: 'Ice', type2: 'Rock', 
-    tiers: ['Traditional', 'Arceus Cup', 'Treasure Cup'], shiny: 'WILD',
+    tiers: ['Traditional', 'Arceus Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
     weight: 262.4, release: 'greatball',
     eggBase: 'potw-712', eggGroup: ['Monster', 'Mineral'], eggCycles: 20,
     pokedex: `The armor of ice covering its lower jaw puts steel to shame and can shatter rocks with ease. This Pokémon barrels along steep mountain paths, cleaving through the deep snow.`,

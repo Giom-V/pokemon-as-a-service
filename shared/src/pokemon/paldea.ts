@@ -2491,6 +2491,7 @@ export const paldeaBuilder = {
       ['Jaw Lock', 'Thunder Fang', 'Leer'],
       ['Heat Wave', 'Roar'],
       ['Breaking Swipe', 'Snarl', 'Hyper Voice', 'Roost'],
+      ['Stomping Tantrum', 'Dragon Cheer'],
     ],
   }),
   'potw-1006': ensurePkmnBuilder({
@@ -2516,6 +2517,7 @@ export const paldeaBuilder = {
       ['Expanding Force', 'Psychic Terrain'],
       ['Vacuum Wave', 'Throat Chop', 'Destiny Bond'],
       ['Dazzling Gleam', 'Hyper Voice', 'Coaching'],
+      ['Low Kick', 'Misty Terrain'],
     ],
   }),
   'potw-1007': ensurePkmnBuilder({

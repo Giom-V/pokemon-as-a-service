@@ -1138,6 +1138,7 @@ export const kalosBuilder = {
       ['Razor Shell', 'Brick Break', 'Withdraw'],
       ['Liquidation', 'X-Scissor', 'Sand Attack'],
       ['Beat Up', 'Water Sport'],
+      ['Grass Knot', 'Withdraw'],
     ],
   }),
   'potw-689': ensurePkmnBuilder({
@@ -1166,6 +1167,7 @@ export const kalosBuilder = {
       ['Cross Chop', 'Withdraw'],
       ['Liquidation', 'Outrage', 'Sand Attack'],
       ['Surf', 'Beat Up', 'Water Sport'],
+      ['Grass Knot', 'Withdraw'],
     ],
     mega: {
       type2: 'Fighting',
