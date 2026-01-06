@@ -830,6 +830,11 @@ export const kalosBuilder = {
       ['Disarming Voice', 'Miracle Eye'],
       ['Trailblaze', 'Mean Look'],
     ],
+    mega: {
+      attack: 48, defense: 76, spAttack: 143, spDefense: 101, speed: 124, weight: 10.1,
+      move: ['Future Sight'],
+      pokedex: `Mega Meowstic can use its psychic power to compress or expand anything. It overwhelms foes by contorting space itself.`,
+    }
   }),
   'potw-679': ensurePkmnBuilder({
     species: 'Honedge', type1: 'Steel', type2: 'Ghost', 

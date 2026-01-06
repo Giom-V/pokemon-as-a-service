@@ -171,6 +171,9 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'm
   holder.spDefense *= (mega.spDefense / pkmn.spDefense)
   holder.speed *= (mega.speed / pkmn.speed)
   holder.weight *= (mega.weight / pkmn.weight)
+  if (mega.type1 !== undefined) {
+    holder.type1 = mega.type1
+  }
   if (mega.type2 !== undefined && mega.type2 !== false) {
     holder.type2 = mega.type2
   }

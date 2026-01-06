@@ -335,6 +335,12 @@ export const sinnohBuilder = {
       ['Air Cutter', 'Ominous Wind', 'Roost'],
       ['Mirror Move', 'Thief', 'Whirlwind'],
     ],
+    mega: {
+      type1: 'Fighting', weight: 50,
+      attack: 140, defense: 100, spAttack: 60, spDefense: 90, speed: 110,
+      move: ['Close Combat', 'Brave Bird'],
+      pokedex: `Mega Staraptor is a top-class flier. It can easily soar through the sky while gripping a Steelix that weighs more than 880 lbs.`,
+    }
   }),
   'potw-399': ensurePkmnBuilder({
     species: 'Bidoof', gender: ['male', 'female'],
@@ -1825,6 +1831,12 @@ export const sinnohBuilder = {
       move: ['Dragon Rush', 'Stomping Tantrum'],
       pokedex: `Excess energy melted its arms and wings, transforming them into giant scythes.`
     },
+    megaz: {
+      type2: false, weight: 99,
+      attack: 130, defense: 85, spAttack: 141, spDefense: 85, speed: 151,
+      move: ['Draco Meteor'],
+      pokedex: `Garchomp has gained a new Mega-Evolved form. It flies around foes at Mach speed and cuts them to shreds with its sinister wing claws.`,
+    }
   }),
   'potw-446': ensurePkmnBuilder({
     species: 'Munchlax',
@@ -1917,6 +1929,11 @@ export const sinnohBuilder = {
       move: ['High Jump Kick', 'Meteor Mash'],
       pokedex: `Black streaks all over its body show where its auras and the energy of Mega Evolution intermingled and raced through it.`,
     },
+    megaz: {
+      attack: 100, defense: 80, spAttack: 164, spDefense: 70, speed: 151, weight: 49.4,
+      move: ['Aura Sphere', 'Steel Beam'],
+      pokedex: `By completely cloaking itself in its aura, Mega Lucario Z can parry all manner of attacks, battling as if it were gracefully dancing.`, 
+    }
   }),
   'potw-449': ensurePkmnBuilder({
     species: 'Hippopotas', gender: ['female', 'male'],
@@ -3088,6 +3105,11 @@ export const sinnohBuilder = {
       ['Lava Plume', 'Earthquake', 'Charm'],
       ['Steel Beam', 'Lunge', 'Roar'],
     ],
+    mega: {
+      attack: 120, defense: 106, spAttack: 175, spDefense: 141, speed: 67, weight: 570,
+      move: ['Magma Storm', 'Steel Beam'],
+      pokedex: `It's said that if it goes all out, it can heat its body up to temperatures over 1.8 million degrees Fahrenheit. This heat keeps enemies at bay.`,
+    }
   }),
   'potw-486': ensurePkmnBuilder({
     species: 'Regigigas',
@@ -3301,6 +3323,11 @@ export const sinnohBuilder = {
       ['Throat Chop', 'Dream Eater'],
       ['Snarl', 'Blizzard', 'Wonder Room'],
     ],
+    mega: {
+      attack: 120, defense: 130, spAttack: 165, spDefense: 130, speed: 85, weight: 240,
+      move: ['Dark Pulse', 'Dark Void'],
+      pokedex: `Its dark power blocks out the sun, plunging the surrounding area into darkness. There is no escaping its evil eye.`,
+    }
   }),
   'potw-492': ensurePkmnBuilder({
     species: 'Shaymin',

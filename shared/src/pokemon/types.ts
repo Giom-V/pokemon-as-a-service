@@ -25,6 +25,7 @@ interface Mega {
   spAttack: number
   spDefense: number
   speed: number
+  type1?: Type
   type2?: Type | false
   move: MoveId[]
   weight: number

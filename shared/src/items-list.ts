@@ -1550,6 +1550,42 @@ const ITEMS_BERRIES = {
   tamato: BERRY_TREASURE2('Tamato Berry', true),
   wiki: BERRY_TREASURE2('Wiki Berry'),
   hopo: BERRY_TREASURE('Hopo Berry'), // PLA berry
+  // hyperspace berries: https://www.serebii.net/legendsz-a/newitems.shtml
+  /*
+  oranhyper
+  chestohyper
+  pechahyper
+  rawsthyper
+  aspearhyper
+  oranhyper
+  persimhyper
+  lumhyper
+  sitrushyper
+  pomeghyper
+  kelpsyhyper
+  qualothyper
+  hondewhyper
+  grepahyper
+  tamatohyper
+  occahyper
+  passhohyper
+  wacanhyper
+  rindohyper
+  yachehyper
+  choplehyper
+  kebiahyper
+  shucahyper
+  cobahyper
+  payapahyper
+  tangahyper
+  chartihyper
+  kasibhyper
+  habanhyper
+  colburhyper
+  babirihyper
+  chilanhyper
+  roselihyper
+  */
 }
 
 export type BerryId = keyof typeof ITEMS_BERRIES;
@@ -4203,6 +4239,27 @@ const ITEMS_INGREDIENTS = {
   sleepsapplecheese: SleepSalad('Dazzling Apple Cheese', {}),
   sleepsninja: SleepSalad('Ninja', {}),
   sleepsheatwave: SleepSalad('Heat Wave Tofu', {}),
+  // Legends DLC
+  // https://www.serebii.net/legendsz-a/newitems.shtml
+  /*
+  breadcanari
+  butterlumosian
+  butternice
+  buttergreat
+  butteramazing
+  buttersupreme
+  butterhyper
+  salthoennian
+  epicenoire
+  arbolivaoil
+  poppingcandy
+  // Legends ZA Donuts
+  donutkyogre
+  donutgroudon
+  donutrayquaza
+  donutzeraora
+  // ??
+  */
 }
 
 function genMegaStone(badge: BadgeId, label?: string): MegaStone {
@@ -4291,11 +4348,27 @@ const ITEMS_MEGA = {
   drampaite: genMegaStone(P.Drampa, 'Drampanite'),
   falinksite: genMegaStone(P.Falinks),
   // Legends ZA DLC megas
+  // https://www.serebii.net/legendsz-a/newitems.shtml
   // raichuitex
   // raichuitey
   // chimechoite
+  // absolitez
+  // staraptorite
+  // garchompitez
   // lucarioitez
+  // heatranite
+  // darkraiite
+  // golurkite
+  // meowsticite
+  // crabominableite
+  // golisopodite
+  // magearnaite
   // zeraoraite
+  // scovillainite
+  // glimmoraite
+  // tatsugiriitecurly
+  // tatsugiriitedroopy
+  // tatsugiriitestretchy
   // baxcaliburite
 }
 

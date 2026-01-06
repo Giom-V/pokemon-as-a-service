@@ -1192,7 +1192,6 @@ export const paldeaBuilder = {
       'Facade', 'Leaf Storm', 'Giga Impact', 'Leafage', 'Trailblaze', 
       'Protect', 'Will-O-Wisp', 'Sunny Day', 'Sandstorm', 'Ingrain', 
       'Endeavor', 'Substitute', 'Leech Seed', 'Endure', 'Grassy Terrain', 
-      
     ],
     novelMoves: [[],
       ['Super Fang', 'Spicy Extract'],
@@ -1201,6 +1200,11 @@ export const paldeaBuilder = {
       ['Razor Leaf', 'Burning Jealousy', 'Grassy Terrain'],
       ['Fire Blast', 'Thief', 'Leech Seed'],
     ],
+    mega: {
+      attack: 138, defense: 85, spAttack: 138, spDefense: 85, speed: 75, weight: 22,
+      move: ['Seed Bomb', 'Overheat'],
+      pokedex: `Mega Evolution has dialed up this Pokémon's spiciness. It swings its “necktie” around to wallop its foes.`,
+    }
   }),
   'potw-953': ensurePkmnBuilder({
     species: 'Rellor', type1: 'Bug', 
@@ -1641,6 +1645,11 @@ export const paldeaBuilder = {
       ['Rock Slide', 'Sludge Wave', 'Dazzling Gleam', 'Toxic'],
       ['Mud Shot', 'Spikes'],
     ],
+    mega: {
+      attack: 90, defense: 105, spAttack: 150, spDefense: 96, speed: 101, weight: 77,
+      move: ['Power Gem', 'Sludge Wave'],
+      pokedex: `Glimmora's petals-now larger and separated from its main body-rotate around it to provide defense while scattering poisonous fragments.`,
+    }
   }),
   'potw-971': ensurePkmnBuilder({
     species: 'Greavard', type1: 'Ghost', 
@@ -1823,6 +1832,11 @@ export const paldeaBuilder = {
       ['Muddy Water', 'Icy Wind', 'Dragon Cheer'],
       ['Rapid Spin', 'Celebrate'],
     ],
+    mega: {
+      attack: 65, defense: 90, spAttack: 135, spDefense: 125, speed: 92, weight: 24,
+      move: ['Dragon Pulse', 'Muddy Water'],
+      pokedex: `Tatsugiri's brain has been invigorated by Mega Evolution, making it even wilier. It can create and command copies of itself.`,
+    }
   }),
   'potw-979': ensurePkmnBuilder({
     species: 'Annihilape', type1: 'Fighting', type2: 'Ghost', 
@@ -2288,6 +2302,11 @@ export const paldeaBuilder = {
       ['Breaking Swipe', 'Earthquake', 'Dragon Dance'],
       ['Freeze-Dry', 'Body Press', 'Dragon Cheer'],
     ],
+    mega: {
+      attack: 175, defense: 117, spAttack: 105, spDefense: 101, speed: 87, weight: 315,
+      move: ['Glaive Rush', 'Ice Hammer'],
+      pokedex: `Baxcalibur's dorsal blade has grown even more massive thanks to Mega Evolution. This Pokémon fires beams from the hilt at its solar plexus.`,
+    }
   }),
   'potw-999': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',

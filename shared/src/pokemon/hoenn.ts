@@ -3204,6 +3204,12 @@ export const hoennBuilder = {
       ['Dazzling Gleam', 'Heal Pulse'],
     ],
     shiny: 'WILD', weight: 1,
+    mega: {
+      attack: 50, defense: 110, spAttack: 135, spDefense: 120, speed: 65, weight: 8,
+      type2: 'Steel',
+      move: ['Psychic', 'Flash Cannon'],
+      pokedex: `It vibrates its entire body to attack in all directions using sound waves. Any who hear the vibrations get so confused, they forget who they are.`,
+    }
   }),
   'potw-359': ensurePkmnBuilder({
     species: 'Absol',
@@ -3240,6 +3246,12 @@ export const hoennBuilder = {
       move: ['Throat Chop'],
       pokedex: `When this Pokémon whips the winglike fur on its back as though beating its wings, it sends an intimidating aura flying at its opponents.`,
     },
+    megaz: {
+      type2: 'Ghost', weight: 49,
+      attack: 154, defense: 60, spAttack: 75, spDefense: 60, speed: 151,
+      move: ['Night Slash', 'Shadow Claw'],
+      pokedex: `Using fur that it has made into sharp, clawlike shapes, it cuts down foes with a single blow. This is an act of kindness to keep them from suffering.`,
+    }
   }),
   'potw-360': ensurePkmnBuilder({
     species: 'Wynaut',

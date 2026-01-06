@@ -1015,7 +1015,12 @@ export const alolaBuilder = {
       ['Iron Head', 'Bulk Up'],
       ['Brutal Swing', 'Wide Guard'],
       ['Hard Press', 'Snowscape'],
-    ]
+    ],
+    mega: {
+      attack: 157, defense: 122, spAttack: 62, spDefense: 107, speed: 33,
+      move: ['Close Combat', 'Ice Hammer'],
+      pokedex: `It can pulverize reinforced concrete with a light swing of one of its fists, each of which is covered in a thick layer of ice.`,
+    },
   }),
   'potw-741': ensurePkmnBuilder({
     species: 'Oricorio', type1: 'Fire', type2: 'Flying',
@@ -1908,7 +1913,6 @@ export const alolaBuilder = {
       'Substitute', 'Wide Guard', 'Confide', 'Taunt', 'Laser Focus', 
       'Double Team', 'Hyper Beam', 'Dive', 'Rollout', 'Swift', 
       'Close Combat', 'Mud Shot', 'Defense Curl', 'Screech', 'Endure', 
-      
     ],
     novelMoves: [[],
       ['Liquidation', 'Metal Claw', 'Swords Dance'],
@@ -1917,6 +1921,12 @@ export const alolaBuilder = {
       ['Rock Slide', 'Pain Split'],
       ['Sucker Punch', 'Spikes'],
     ],
+    mega: {
+      type2: 'Steel', weight: 148,
+      attack: 150, defense: 175, spAttack: 70, spDefense: 120, speed: 40,
+      move: ['Leech Life', 'Iron Head'],
+      pokedex: `It uses four of its arms to fiercely assail its foes. Once they've been pushed to the brink of defeat, it finishes them off with the arms it kept hidden.`,
+    }
   }),
   'potw-769': ensurePkmnBuilder({
     species: 'Sandygast', type1: 'Ghost', type2: 'Ground', 
@@ -2776,6 +2786,11 @@ export const alolaBuilder = {
       ['Electroweb', 'Heal Bell'],
       ['Misty Explosion', 'Round', 'Crafty Shield'],
     ],
+    mega: {
+      attack: 125, defense: 115, spAttack: 170, spDefense: 115, speed: 95, weight: 248.1,
+      move: ['Steel Beam', 'Fleur Cannon'],
+      pokedex: `This is Magearna once a previously hidden mode activates. The emotions Magearna had begun to feel now hide away as it fells foe after foe.`,
+    }
   }),
   'potw-802': ensurePkmnBuilder({
     species: 'Marshadow', type1: 'Fighting', type2: 'Ghost', 
@@ -2904,6 +2919,11 @@ export const alolaBuilder = {
       ['Outrage', 'Throat Chop', 'Electric Terrain'],
       ['Brutal Swing', 'Discharge', 'Helping Hand'],
     ],
+    mega: {
+      attack: 157, defense: 75, spAttack: 147, spDefense: 80, speed: 153, weight: 44.5,
+      move: ['Plasma Fists'],
+      pokedex: `It stores up 10 lightning strikes' worth of electricity. When it stops limiting itself, it's in the strongest class of electric Pokémon.`,
+    }
   }),
   // Stick these into alola.ts rather than create a separate file for just two entries.
   'potw-808': ensurePkmnBuilder({

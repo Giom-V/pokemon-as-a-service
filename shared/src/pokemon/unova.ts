@@ -3341,6 +3341,11 @@ export const unovaBuilder = {
       ['Earthquake', 'Rock Slide', 'Safeguard'],
       ['Darkest Lariat', 'Block'],
     ],
+    mega: {
+      attack: 159, defense: 105, spAttack: 70, spDefense: 105, speed: 55, weight: 330,
+      move: ['Earthquake', 'Phantom Force'],
+      pokedex: `The energy within Golurk has been stimulated by Mega Evolution. The Pokémon could explode at any moment.`,
+    },
   }),
   'potw-624': ensurePkmnBuilder({
     species: 'Pawniard', type1: 'Dark', type2: 'Steel',

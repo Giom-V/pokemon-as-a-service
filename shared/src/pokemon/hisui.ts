@@ -515,6 +515,7 @@ export const hisuiBuilder = {
       ['Quick Attack', 'Tailwind'],
       ['Vacuum Wave', 'Swords Dance'],
       ['Skull Bash', 'Roost'],
+      ['Reversal', 'Stealth Rock'],
     ],
   }),
   'potw-901': ensurePkmnBuilder({

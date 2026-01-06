@@ -986,6 +986,16 @@ export const kantoBuilder = {
     shiny: 'WILD', weight: 30,
     needForm: false,
     syncableForms: ['alolan', 'alpha'],
+    megax: {
+      attack: 135, defense: 95, spAttack: 90, spDefense: 95, speed: 110, weight: 38,
+      move: ['Volt Tackle'],
+      pokedex: `It resembles an X as it flies through the air with 50 million volts of electricity sparking from its ears and forked tail.`,
+    },
+    megay: {
+      attack: 100, defense: 55, spAttack: 160, spDefense: 80, speed: 130, weight: 26,
+      move: ['Thunder'],
+      pokedex: `It fires bolts of electricity from the tip of its tail and from the spiky tufts of fur growing out of its temples. This electricity forms the letter Y.`,
+    },
   }),
   "potw-027": ensurePkmnBuilder({
     eggGroup: ['Field'],
@@ -4644,6 +4654,7 @@ export const kantoBuilder = {
       ['X-Scissor', 'Quick Attack', 'Tailwind'],
       ['Vacuum Wave', 'Swords Dance'],
       ['Skull Bash', 'Roost'],
+      ['Reversal', 'Curse'],
     ],
     shadowMoves: ['Shadow Rush', 'Shadow Mist'],
     speed: 105,

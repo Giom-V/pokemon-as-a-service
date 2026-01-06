@@ -2269,6 +2269,7 @@ export const johtoBuilder = {
       ['Bullet Punch', 'Brick Break', 'Tailwind'],
       ['Vacuum Wave', 'Swords Dance'],
       ['Razor Wind', 'Roost'],
+      ['Reversal', 'Curse'],
     ],
     shadowMoves: ['Shadow Rush'],
     "speed": 65,

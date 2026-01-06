@@ -95,6 +95,22 @@ const validMegas = [
   P.Zygarde,
   P.Drampa,
   P.Falinks,
+  // Legends ZA DLC megas
+  P.Raichu,
+  P.Chimecho,
+  P.Staraptor,
+  P.Heatran,
+  P.Darkrai,
+  P.Golurk,
+  P.Meowstic,
+  P.Crabominable,
+  P.Golisopod,
+  P.Magearna,
+  P.Zeraora,
+  P.Scovillain,
+  P.Glimmora,
+  P.Tatsugiri,
+  P.Baxcalibur,
 ]
 
 const validGmax = [
@@ -302,6 +318,7 @@ export class SpritePokemonComponent implements OnChanges {
       // This is for sprite rendering only, not having any backend effect
       if (this.held.endsWith('x')) return '-megax'
       if (this.held.endsWith('y')) return '-megay'
+      if (this.held.endsWith('z')) return '-megaz'
       return '-mega'
     }
     if (['redorb', 'blueorb', 'tm-Dragon Ascent'].includes(this.held)) {
