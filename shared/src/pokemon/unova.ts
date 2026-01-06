@@ -392,7 +392,7 @@ export const unovaBuilder = {
   }),
   'potw-509': ensurePkmnBuilder({
     species: 'Purrloin', type1: 'Dark',
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD', weight: 10.1,
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 10.1,
     eggBase: 'potw-509', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-510',
     pokedex: `They steal from people for fun, but their victims can't help but forgive them. Their deceptively cute act is perfect.`,
@@ -418,7 +418,7 @@ export const unovaBuilder = {
   }),
   'potw-510': ensurePkmnBuilder({
     species: 'Liepard', type1: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 37.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 37.5,
     eggBase: 'potw-509', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `These Pokémon vanish and appear unexpectedly. Many Trainers are drawn to their beautiful form and fur.`,
     hp: 64, attack: 88, defense: 50, spAttack: 88, spDefense: 50, speed: 106,
@@ -590,7 +590,7 @@ export const unovaBuilder = {
   }),
   'potw-517': ensurePkmnBuilder({
     species: 'Munna', type1: 'Psychic',
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'], eggCycles: 10, levelTo: 'potw-518', weight: 23.3,
     pokedex: `Munna always float in the air. People whose dreams are eaten by them forget what the dreams had been about.`,
     hp: 76, attack: 25, defense: 45, spAttack: 67, spDefense: 55, speed: 24,
@@ -614,7 +614,7 @@ export const unovaBuilder = {
   }),
   'potw-518': ensurePkmnBuilder({
     species: 'Musharna', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 60.5,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 60.5,
     eggBase: 'potw-517', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `The mist emanating from their foreheads is packed with the dreams of people and Pokémon.`,
     hp: 116, attack: 55, defense: 85, spAttack: 107, spDefense: 95, speed: 29,
@@ -1125,7 +1125,7 @@ export const unovaBuilder = {
   }),
   'potw-538': ensurePkmnBuilder({
     species: 'Throh', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 55.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 55.5,
     eggBase: 'potw-538', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `When it tightens its belt, it becomes stronger. Wild Throh use vines to weave their own belts.`,
     hp: 120, attack: 100, defense: 85, spAttack: 30, spDefense: 85, speed: 45,
@@ -1148,7 +1148,7 @@ export const unovaBuilder = {
   }),
   'potw-539': ensurePkmnBuilder({
     species: 'Sawk', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 51,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 51,
     eggBase: 'potw-539', eggGroup: ['Human-Like'], eggCycles: 20,
     pokedex: `The sound of Sawk punching boulders and trees can be heard all the way from the mountains where they train.`,
     hp: 75, attack: 125, defense: 75, spAttack: 30, spDefense: 75, speed: 85,
@@ -1767,7 +1767,7 @@ export const unovaBuilder = {
   }),
   'potw-562': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ghost',
-    tiers: ['Tiny Cup'], shiny: 'WILD', weight: 1.5,
+    tiers: ['Tiny Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 1.5,
     needForm: false, syncableForms: ['galarian'],
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 25,
     levelAt: 34, levelTo: 'potw-563',
@@ -1794,7 +1794,7 @@ export const unovaBuilder = {
   }),
   'potw-563': ensurePkmnBuilder({
     species: 'Cofagrigus', type1: 'Ghost',
-    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'], shiny: 'WILD', release: 'greatball', weight: 76.5,
+    tiers: ['Traditional', 'Plasma Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 76.5,
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 25,
     pokedex: `It has been said that they swallow those who get too close and turn them into mummies. They like to eat gold nuggets.`,
     hp: 58, attack: 50, defense: 145, spAttack: 95, spDefense: 105, speed: 30,
@@ -2491,7 +2491,7 @@ export const unovaBuilder = {
   }),
   'potw-590': ensurePkmnBuilder({
     species: 'Foongus', type1: 'Grass', type2: 'Poison',
-    tiers: ['Tiny Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 1,
+    tiers: ['Tiny Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 1,
     eggBase: 'potw-590', eggGroup: ['Grass'], eggCycles: 20,
     levelAt: 39, levelTo: 'potw-591',
     pokedex: `It lures people in with its Poké Ball pattern, then releases poison spores. Why it resembles a Poké Ball is unknown.`,
@@ -2515,7 +2515,7 @@ export const unovaBuilder = {
   }),
   'potw-591': ensurePkmnBuilder({
     species: 'Amoonguss', type1: 'Grass', type2: 'Poison',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 10.5,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 10.5,
     eggBase: 'potw-590', eggGroup: ['Grass'], eggCycles: 20,
     pokedex: `It lures prey close by dancing and waving its arm caps, which resemble Poké Balls, in a swaying motion.`,
     hp: 114, attack: 85, defense: 70, spAttack: 85, spDefense: 80, speed: 30,
@@ -3118,7 +3118,7 @@ export const unovaBuilder = {
   }),
   'potw-615': ensurePkmnBuilder({
     species: 'Cryogonal', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 148,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Sky Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 148,
     eggBase: 'potw-615', eggGroup: ['Mineral'], eggCycles: 25,
     pokedex: `When its body temperature goes up, it turns into steam and vanishes. When its temperature lowers, it returns to ice.`,
     hp: 70, attack: 50, defense: 30, spAttack: 95, spDefense: 135, speed: 105,
@@ -3291,7 +3291,7 @@ export const unovaBuilder = {
   }),
   'potw-622': ensurePkmnBuilder({
     species: 'Golett', type1: 'Ground', type2: 'Ghost',
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 92,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 92,
     eggBase: 'potw-622', eggGroup: ['Mineral'], eggCycles: 25,
     levelAt: 43, levelTo: 'potw-623',
     pokedex: `The energy that burns inside it enables it to move, but no one has yet been able to identify this energy.`,
@@ -3318,7 +3318,7 @@ export const unovaBuilder = {
   }),
   'potw-623': ensurePkmnBuilder({
     species: 'Golurk', type1: 'Ground', type2: 'Ghost',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball', weight: 330,
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 330,
     eggBase: 'potw-622', eggGroup: ['Mineral'], eggCycles: 25,
     pokedex: `It flies across the sky at Mach speeds. Removing the seal on its chest makes its internal energy go out of control.`,
     hp: 89, attack: 124, defense: 80, spAttack: 55, spDefense: 80, speed: 55,
@@ -3706,7 +3706,7 @@ export const unovaBuilder = {
   }),
   'potw-638': ensurePkmnBuilder({
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Crown Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 250, eggCycles: -1,
     pokedex: `This legendary Pokémon battled against humans to protect Pokémon. Its personality is calm and composed.`,
     hp: 91, attack: 90, defense: 129, spAttack: 90, spDefense: 72, speed: 108,
@@ -3731,7 +3731,7 @@ export const unovaBuilder = {
   }),
   'potw-639': ensurePkmnBuilder({
     species: 'Terrakion', type1: 'Rock', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Crown Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 260, eggCycles: -1,
     pokedex: `This Pokémon came to the defense of Pokémon that had lost their homes in a war among humans.`,
     hp: 91, attack: 129, defense: 90, spAttack: 72, spDefense: 90, speed: 108,
@@ -3755,7 +3755,7 @@ export const unovaBuilder = {
   }),
   'potw-640': ensurePkmnBuilder({
     species: 'Virizion', type1: 'Grass', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Crown Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 200, eggCycles: -1,
     pokedex: `This Pokémon fought humans in order to protect its friends. Legends about it continue to be passed down.`,
     hp: 91, attack: 90, defense: 72, spAttack: 90, spDefense: 129, speed: 108,
@@ -4126,7 +4126,7 @@ export const unovaBuilder = {
   'potw-647': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     syncableForms: ['ordinary', 'resolute'], needForm: 'ordinary',
-    tiers: ['Traditional', 'Plasma Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 48.5, eggCycles: -1,
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
@@ -4150,7 +4150,7 @@ export const unovaBuilder = {
   }),
   'potw-647-ordinary': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 48.5, eggCycles: -1,
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
@@ -4173,7 +4173,7 @@ export const unovaBuilder = {
   }),
   'potw-647-resolute': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup', 'Prime Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 48.5, eggCycles: -1,
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
@@ -4197,7 +4197,7 @@ export const unovaBuilder = {
   'potw-648': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
     syncableForms: ['aria', 'pirouette'],
-    tiers: ['Traditional', 'Plasma Cup', 'Treasure Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 6.5, eggCycles: -1,
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
@@ -4224,7 +4224,7 @@ export const unovaBuilder = {
   }),
   'potw-648-aria': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 6.5, eggCycles: -1,
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
@@ -4250,7 +4250,7 @@ export const unovaBuilder = {
   }),
   'potw-648-pirouette': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'],
+    tiers: ['Traditional', 'Plasma Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 6.5, eggCycles: -1,
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 128, defense: 90, spAttack: 77, spDefense: 77, speed: 128,
@@ -4276,7 +4276,7 @@ export const unovaBuilder = {
   }),
   'potw-649': ensurePkmnBuilder({
     species: 'Genesect', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'],
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 82.5, eggCycles: -1,
     pokedex: `Over 300 million years ago, it was feared as the strongest of hunters. It has been modified by Team Plasma.`,
     hp: 71, attack: 120, defense: 95, spAttack: 120, spDefense: 95, speed: 99,

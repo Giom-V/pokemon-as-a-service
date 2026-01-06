@@ -264,7 +264,8 @@ export const alolaBuilder = {
   }),
   'potw-052-alolan': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Dark',
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', weight: 4.2,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    shiny: 'WILD', weight: 4.2,
     eggBase: 'potw-052-alolan', eggGroup: ['Field'], eggCycles: 20,
     evolveTo: ['potw-053-alolan'],
     pokedex: `This Pokémon was not originally found in Alola. Human actions caused a surge in their numbers, and they went feral. They’re prideful and crafty.`,
@@ -292,7 +293,8 @@ export const alolaBuilder = {
   }),
   'potw-053-alolan': ensurePkmnBuilder({
     species: 'Persian', type1: 'Dark',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 33,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    shiny: 'WILD', release: 'greatball', weight: 33,
     eggBase: 'potw-052-alolan', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `Its round face and smooth coat—softer than the most high-class velvet—have made this a very popular Pokémon in Alola.`,
     hp: 65, attack: 60, defense: 60, spAttack: 75, spDefense: 65, speed: 115,
@@ -485,7 +487,7 @@ export const alolaBuilder = {
   }),
   'potw-105-alolan': ensurePkmnBuilder({
     species: 'Marowak', type1: 'Fire', type2: 'Ghost',
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'WILD', release: 'greatball', weight: 34,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 34,
     eggBase: 'potw-104', eggGroup: ['Monster'], eggCycles: 20,
     pokedex: `The bones it possesses were once its mother’s. Its mother’s regrets have become like a vengeful spirit protecting this Pokémon.`,
     hp: 60, attack: 80, defense: 110, spAttack: 50, spDefense: 80, speed: 45,
@@ -965,7 +967,7 @@ export const alolaBuilder = {
   }),
   'potw-739': ensurePkmnBuilder({
     species: 'Crabrawler', type1: 'Fighting', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', weight: 7,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 7,
     eggBase: 'potw-739', eggGroup: ['Water 3'], eggCycles: 20,
     levelAt: 1, levelTo: 'potw-740',
     pokedex: `While guarding its weak points with its pincers, it looks for an opening and unleashes punches. When it loses, it foams at the mouth and faints.`,
@@ -992,7 +994,7 @@ export const alolaBuilder = {
   }),
   'potw-740': ensurePkmnBuilder({
     species: 'Crabominable', type1: 'Fighting', type2: 'Ice', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 180,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 180,
     eggBase: 'potw-739', eggGroup: ['Water 3'], eggCycles: 20,
     pokedex: `It aimed for the top but got lost and ended up on a snowy mountain. Being forced to endure the cold, this Pokémon evolved and grew fur.`,
     hp: 97, attack: 132, defense: 77, spAttack: 62, spDefense: 67, speed: 43,
@@ -1875,7 +1877,7 @@ export const alolaBuilder = {
   }),
   'potw-767': ensurePkmnBuilder({
     species: 'Wimpod', type1: 'Bug', type2: 'Water', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', weight: 12,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 12,
     eggBase: 'potw-767', eggGroup: ['Bug'], eggCycles: 20,
     levelAt: 30, levelTo: 'potw-768',
     pokedex: `This Pokémon is a coward. As it desperately dashes off, the flailing of its many legs leaves a sparkling clean path in its wake.`,
@@ -1898,7 +1900,7 @@ export const alolaBuilder = {
   }),
   'potw-768': ensurePkmnBuilder({
     species: 'Golisopod', type1: 'Bug', type2: 'Water', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'], shiny: 'WILD', release: 'greatball', weight: 108,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 108,
     eggBase: 'potw-767', eggGroup: ['Bug'], eggCycles: 20,
     pokedex: `With a flashing slash of its giant sharp claws, it cleaves seawater—or even air—right in two.`,
     hp: 75, attack: 125, defense: 140, spAttack: 60, spDefense: 90, speed: 40,
@@ -1930,7 +1932,7 @@ export const alolaBuilder = {
   }),
   'potw-769': ensurePkmnBuilder({
     species: 'Sandygast', type1: 'Ghost', type2: 'Ground', 
-    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'], shiny: 'WILD', weight: 70,
+    tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 70,
     eggBase: 'potw-769', eggGroup: ['Amorphous'], eggCycles: 15,
     levelAt: 42, levelTo: 'potw-770',
     pokedex: `Born from a sand mound playfully built by a child, this Pokémon embodies the grudges of the departed.`,
@@ -1955,7 +1957,7 @@ export const alolaBuilder = {
   }),
   'potw-770': ensurePkmnBuilder({
     species: 'Palossand', type1: 'Ghost', type2: 'Ground', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', release: 'greatball', weight: 250,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball', weight: 250,
     eggBase: 'potw-769', eggGroup: ['Amorphous'], eggCycles: 15,
     pokedex: `Possessed people controlled by this Pokémon transformed its sand mound into a castle. As it evolved, its power to curse grew ever stronger.`,
     hp: 85, attack: 75, defense: 110, spAttack: 100, spDefense: 75, speed: 35,
@@ -2149,7 +2151,7 @@ export const alolaBuilder = {
   }),
   'potw-778': ensurePkmnBuilder({
     species: 'Mimikyu', type1: 'Ghost', type2: 'Fairy', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'], shiny: 'WILD', weight: 0.7,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', weight: 0.7,
     eggBase: 'potw-778', eggGroup: ['Amorphous'], eggCycles: 20,
     syncableForms: ['totem'], needForm: false,
     pokedex: `Its actual appearance is unknown. A scholar who saw what was under its rag was overwhelmed by terror and died from the shock.`,
@@ -2764,7 +2766,7 @@ export const alolaBuilder = {
   'potw-801': ensurePkmnBuilder({
     species: 'Magearna', type1: 'Steel', type2: 'Fairy', 
     syncableForms: ['original'], needForm: false,
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 80.5, eggCycles: -1,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 80.5, eggCycles: -1,
     pokedex: `This artificial Pokémon, constructed more than 500 years ago, can understand human speech but cannot itself speak.`,
     hp: 80, attack: 95, defense: 115, spAttack: 130, spDefense: 115, speed: 65,
     move: ['Flash Cannon', 'Fleur Cannon'],
@@ -2794,7 +2796,7 @@ export const alolaBuilder = {
   }),
   'potw-802': ensurePkmnBuilder({
     species: 'Marshadow', type1: 'Fighting', type2: 'Ghost', 
-    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 22.2, eggCycles: -1,
+    tiers: ['Traditional', 'Alolan Cup', 'Ultra Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 22.2, eggCycles: -1,
     pokedex: `Able to conceal itself in shadows, it never appears before humans, so its very existence was the stuff of myth.`,
     hp: 90, attack: 125, defense: 80, spAttack: 90, spDefense: 90, speed: 125,
     move: ['Force Palm', 'Spectral Thief'],
@@ -2899,7 +2901,7 @@ export const alolaBuilder = {
   }),
   'potw-807': ensurePkmnBuilder({
     species: 'Zeraora', type1: 'Electric', 
-    tiers: ['Traditional', 'Ultra Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 44.5, eggCycles: -1,
+    tiers: ['Traditional', 'Ultra Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 44.5, eggCycles: -1,
     pokedex: `It electrifies its claws and tears its opponents apart with them. Even if they dodge its attack, they'll be electrocuted by the flying sparks.`,
     hp: 88, attack: 112, defense: 75, spAttack: 102, spDefense: 80, speed: 143,
     move: ['Plasma Fists'],
@@ -2928,7 +2930,7 @@ export const alolaBuilder = {
   // Stick these into alola.ts rather than create a separate file for just two entries.
   'potw-808': ensurePkmnBuilder({
     species: 'Meltan', type1: 'Steel', 
-    tiers: ['Traditional'], shiny: 'SYNCABLE', release: 'pokeball',
+    tiers: ['Traditional'/*, 'Lumiose DLC Cup'*/], shiny: 'SYNCABLE', release: 'pokeball',
     rarity: 'MYTHICAL', weight: 8, eggCycles: -1, evolveTo: ['potw-809'],
     pokedex: `It electrifies its claws and tears its opponents apart with them. Even if they dodge its attack, they'll be electrocuted by the flying sparks.`,
     hp: 46, attack: 65, defense: 65, spAttack: 55, spDefense: 35, speed: 34,
@@ -2946,7 +2948,7 @@ export const alolaBuilder = {
   }),
   'potw-809': ensurePkmnBuilder({
     species: 'Melmetal', type1: 'Steel', 
-    tiers: ['Traditional', 'Prime Cup'], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 800, eggCycles: -1,
+    tiers: ['Traditional', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'SYNCABLE', release: 'ultraball', rarity: 'MYTHICAL', weight: 800, eggCycles: -1,
     pokedex: `It electrifies its claws and tears its opponents apart with them. Even if they dodge its attack, they'll be electrocuted by the flying sparks.`,
     hp: 135, attack: 143, defense: 143, spAttack: 80, spDefense: 65, speed: 34,
     move: ['Double Iron Bash'],
