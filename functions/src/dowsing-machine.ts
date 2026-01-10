@@ -537,7 +537,7 @@ function captureMagnetTrainPass(quest: L.Requirements, hiddenItem: string, items
   if (!hiddenItemsFound.includes(POKEDOLL)) {
     // You do not have the train pass
     throw new functions.https.HttpsError('failed-precondition', 
-    'You do not have a ticket to board the train.')
+    'You do not have a Magnet Train Pass.')
   }
   const {itemGift} = magnetTrainIds()[hiddenItem] as {itemGift: ItemId}
   if (items[itemGift]) {

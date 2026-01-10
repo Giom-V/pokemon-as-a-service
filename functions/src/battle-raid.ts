@@ -162,7 +162,7 @@ export const raid_create = functions.runWith(raidCreateOptions).https.onCall(asy
   const hostData = hostDoc.data() as Users.Doc
   if (!hostData.hiddenItemsFound.includes(POKEDOLL)) {
     throw new functions.https.HttpsError('failed-precondition',
-    'To host raids you must first have a transit pass')
+    'To host raids you must first have a Magnet Train Pass')
   }
 
   // Get player current location

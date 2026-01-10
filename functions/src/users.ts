@@ -542,7 +542,7 @@ export const user_location = functions.runWith(userLocationOptions).https.onCall
     const {hiddenItemsFound} = user.data()
     if (!hiddenItemsFound.includes(POKEDOLL)) {
       throw new functions.https.HttpsError('failed-precondition',
-        'You have no way to travel! Perhaps you should find a transit pass.')
+        'You have no way to travel! Perhaps you should find a Magnet Train Pass.')
     }
     // Update DB
     t.update<Users.Doc>(userRef, {

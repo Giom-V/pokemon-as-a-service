@@ -171,7 +171,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   docId: POKEDOLL,
   badge: 'potw-item-pokedoll',
   title: 'Finding a Lost Doll',
-  hint: ['A little girl has put up a poster for a missing doll near the train station.'],
+  hint: ['A little girl has put up a poster for a missing doll near the Magnet Train station.'],
   quest: L.Pokedoll,
 }, {
   docId: POKEDOLL,

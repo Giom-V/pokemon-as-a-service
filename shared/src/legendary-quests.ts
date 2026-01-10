@@ -400,7 +400,7 @@ export const BerryPouch: LegendaryQuest = {
 }
 
 /**
- * Quest to complete to get a transit pass.
+ * Quest to complete to get a Magnet Train Pass.
  */
 export const Pokedoll: LegendaryQuest = {
   hints: [{
@@ -805,7 +805,7 @@ export const TownMap: LegendaryQuest = {
 
 /**
  * BW Catching Charm
- * Get Transit Pass
+ * Get Magnet Train Pass
  * Complete 30 research tasks
  * Win 30 raids
  */
@@ -815,7 +815,7 @@ export const VoyagePass: LegendaryQuest = {
     msg: 'Professor Juniper has a quest for you to complete.'
   }, {
     completed: (r) => r.hiddenItemsFound.includes('36NAlRfdNYXVi0Nh2Xvz'),
-    msg: 'To go on voyages, you will need to take the Magnet Train.'
+    msg: 'To go on voyages, you will need the Magnet Train Pass.'
   }, {
     completed: (r) => r.researchCompleted > 60,
     msg: 'Complete tasks for professors.'
