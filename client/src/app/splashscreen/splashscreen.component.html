@@ -9,25 +9,16 @@
     </button>
     <br>
     <!-- <img class="sihouette" src='/images/sprites/pokemon/potw-898.png' /> -->
-    <img class="animate normal legend1" src='/images/sprites/pokemon/potw-133.png' />
-    <img class="animate normal legend2" src='/images/sprites/pokemon/potw-133.png' />
+    <img class="animate normal legend1" src='/images/sprites/pokemon/potw-718.png' />
+    <img class="animate normal legend2" src='/images/sprites/pokemon/potw-718.png' />
   </div>
   <div class="ground">
-    <img class="ambient psychic" src='/images/sprites/pokemon/potw-196.png'>
-    <img class="ambient grass d1" src='/images/sprites/pokemon/potw-470.png'>
-    <img class="ambient fire d2" src='/images/sprites/pokemon/potw-700.png'>
-    <img class="ambient grass d1" src='/images/sprites/pokemon/potw-471.png'>
-    <img class="ambient psychic" src='/images/sprites/pokemon/potw-197.png'>
-    <br>
-    <img class="animate-shake d2" src="/images/sprites/pokemon/potw-134.png" />
-    <img class="animate-shake d1" src="/images/sprites/pokemon/potw-135.png" />
-    <img class="animate-shake d2" src="/images/sprites/pokemon/potw-136.png" />
-    <img class="animate-shake d1" src="/images/sprites/pokemon/potw-135.png" />
-    <img class="animate-shake d2" src="/images/sprites/pokemon/potw-134.png" />
-    <br>
-    <img class='small' src='/images/sprites/items/potw-item-waterstone.png'>
-    <img class='small' src='/images/sprites/items/potw-item-thunderstone.png'>
-    <img class='small' src='/images/sprites/items/potw-item-firestone.png'>
+    <div class="soaring-pokemon animate-soar">
+      <img *ngFor="let id of soaringPokemon; let i = index" [src]="id.sprite"
+      [style.width.px]="24"
+      [style.height.px]="24"
+      [style.display]="'inline-block'"
+      />
   </div>
   <br>
 

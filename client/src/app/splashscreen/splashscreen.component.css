@@ -338,14 +338,29 @@ pokeball-spinner {
 
 @keyframes animate-soar {
   0% {
-    left: 100vw;
-  }
-  40% {
-    left: 50vw;
+    /* left: 100vw; */
+    transform: translateX(100vw);
   }
   100% {
-    left: -150px;
+    /* left: -150px; */
+    transform: translateX(-100vw);
   }
+}
+
+.soaring-pokemon {
+  /* position: fixed; */
+  /* top: 280px; */
+  left: 0;
+  height: 32px;
+  animation: animate-soar 15s infinite linear;
+}
+
+.soaring-pokemon img {
+  width: 120px;
+  height: 120px;
+  image-rendering: pixelated;
+  /* margin: 0 -24px; */
+  border: none;
 }
 
 @keyframes animate-shadow {

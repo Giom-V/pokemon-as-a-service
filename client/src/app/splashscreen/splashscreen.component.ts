@@ -50,6 +50,11 @@ const tips = [
   'When Pawniwards or Bisharps are defeated in a raid, they may drop a particular item.',
 ]
 
+interface SoaringPokemon {
+  sprite: string
+  marginRight: number
+}
+
 @Component({
   selector: 'app-splashscreen',
   templateUrl: './splashscreen.component.html',
@@ -66,11 +71,34 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
   needLogin: boolean = false
   selectedTip: string = '...'
   isLoaded = false
+  soaringPokemon: SoaringPokemon[] = []
 
   constructor(private firebase: FirebaseService, private renderer: Renderer2) { }
 
   ngOnInit(): void {
     this.selectedTip = tips[Math.floor(Math.random() * tips.length)]
+    for (let i = 0; i < 20; i++) {
+      const isShiny = Math.random() < 0.05
+      const id = (Math.floor(Math.random() * 1025) + 1).toString().padStart(3, '0')
+      const sprite = `/images/sprites/pokemon/potw-${id}${isShiny ? '-shiny' : ''}.png`
+      this.soaringPokemon.push({
+        sprite: sprite,
+        marginRight: i * 200,
+      });
+    }
+    // const intreval = setInterval(() => {
+    //   for (const p of this.soaringPokemon) {
+    //     p.marginRight -= 10;
+    //   }
+    //   if (this.isLoaded) {
+    //     clearInterval(intreval);
+    //     return;
+    //   }
+    // }, 50);
+  }
+
+  getSprite(id: number) {
+    return `/images/sprites/pokemon/potw-${id}.png`
   }
 
   ngAfterViewInit() {
@@ -78,6 +106,13 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
       this.needLogin = !res || !res.user
       this.uid = res?.user?.uid
       console.log(`Need login: ${this.needLogin}`)
+      // For the sandbox page skip this splashscreen
+      if (window.location.href.includes('sandbox')) {
+        this.clear = true
+        this.showSplash = 'none'
+        this.isLoaded = true
+        return
+      }
       if (res.user) {
         setTimeout(() => {
           this.clear = true
