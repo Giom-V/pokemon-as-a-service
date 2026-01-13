@@ -207,6 +207,14 @@ const Float = assert<Status>({
     }
     return log
   },
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    if (status.turnsActive === 5) {
+      removeCondition(target, 'Float')
+      log.add(`${target.species} is no longer floating`)
+    }
+    return log
+  },
 })
 
 const Levitating = assert<Status>({
@@ -221,6 +229,14 @@ const Levitating = assert<Status>({
       log.add(`It had no effect on the floating ${target.species}`)
       move.accuracy = 0
       // move.failed = true
+    }
+    return log
+  },
+  onTurnEnd: (target, status) => {
+    const log = new Log()
+    if (status.turnsActive === 5) {
+      removeCondition(target, 'Levitating')
+      log.add(`${target.species} is no longer levitating`)
     }
     return log
   },
