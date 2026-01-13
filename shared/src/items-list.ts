@@ -4349,27 +4349,25 @@ const ITEMS_MEGA = {
   falinksite: genMegaStone(P.Falinks),
   // Legends ZA DLC megas
   // https://www.serebii.net/legendsz-a/newitems.shtml
-  // raichuitex
-  // raichuitey
-  // chimechoite
-  // absolitez
-  // staraptorite
-  // garchompitez
-  // lucarioitez
-  // heatranite
-  // darkraiite
-  // golurkite
-  // meowsticite
-  // crabominableite
-  // golisopodite
-  // magearnaite
-  // zeraoraite
-  // scovillainite
-  // glimmoraite
-  // tatsugiriitecurly
-  // tatsugiriitedroopy
-  // tatsugiriitestretchy
-  // baxcaliburite
+  raichuitex: genMegaStone(P.Raichu, 'Raichunite X'),
+  raichuitey: genMegaStone(P.Raichu, 'Raichunite Y'),
+  chimechoite: genMegaStone(P.Chimecho, 'Chimechite'),
+  absolitez: genMegaStone(P.Absol, 'Absolite Z'),
+  staraptorite: genMegaStone(P.Staraptor, 'Staraptite'),
+  garchompitez: genMegaStone(P.Garchomp, 'Garchompite Z'),
+  lucarioitez: genMegaStone(P.Lucario, 'Lucarionite Z'),
+  heatranite: genMegaStone(P.Heatran),
+  darkraiite: genMegaStone(P.Darkrai, 'Darkrainite'),
+  golurkite: genMegaStone(P.Golurk),
+  meowsticite: genMegaStone(P.Meowstic, 'Meowsticite'),
+  crabominableite: genMegaStone(P.Crabominable, 'Crabominite'),
+  golisopodite: genMegaStone(P.Golisopod, 'Golisopite'),
+  magearnaite: genMegaStone(P.Magearna, 'Magearnite'),
+  zeraoraite: genMegaStone(P.Zeraora, 'Zeraorite'),
+  scovillainite: genMegaStone(P.Scovillain),
+  glimmoraite: genMegaStone(P.Glimmora, 'Glimmoranite'),
+  tatsugiriite: genMegaStone(P.Tatsugiri, 'Tatsugirinite'),
+  baxcaliburite: genMegaStone(P.Baxcalibur, 'Baxcalibrite'),
 }
 
 export type MegaStoneId = keyof typeof ITEMS_MEGA;

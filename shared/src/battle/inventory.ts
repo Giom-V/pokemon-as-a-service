@@ -149,7 +149,7 @@ function removeStatus(msg: string) {
   }
 }
 
-function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'mega' | 'megax' | 'megay' = 'mega') {
+function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'mega' | 'megax' | 'megay' | 'megaz' = 'mega') {
   const log = new Log()
   const pkmn = get(expectedSpecies)!
   const {species} = pkmn
@@ -1867,6 +1867,101 @@ export const Inventory: Inventory = {
   falinksite: {
     onEnterBattle: (caster) => {
       return performMegaEvolution(caster, P.Falinks)
+    },
+  },
+  raichuitex: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Raichu, 'megax')
+    },
+  },
+  raichuitey: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Raichu, 'megay')
+    },
+  },
+  chimechoite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Chimecho)
+    },
+  },
+  absolitez: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Absol, 'megaz')
+    },
+  },
+  staraptorite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Staraptor)
+    },
+  },
+  garchompitez: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Garchomp, 'megaz')
+    },
+  },
+  lucarioitez: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Lucario, 'megaz')
+    },
+  },
+  heatranite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Heatran)
+    },
+  },
+  darkraiite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Darkrai)
+    },
+  },
+  golurkite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Golurk)
+    },
+  },
+  meowsticite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Meowstic)
+    },
+  },
+  crabominableite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Crabominable)
+    },
+  },
+  golisopodite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Golisopod)
+    },
+  },
+  magearnaite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Magearna)
+    },
+  },
+  zeraoraite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Zeraora)
+    },
+  },
+  scovillainite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Scovillain)
+    },
+  },
+  glimmoraite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Glimmora)
+    },
+  },
+  tatsugiriite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Tatsugiri)
+    },
+  },
+  baxcaliburite: {
+    onEnterBattle: (caster) => {
+      return performMegaEvolution(caster, P.Baxcalibur)
     },
   },
   bigroot: {},
