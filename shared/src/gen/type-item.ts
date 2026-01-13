@@ -323,6 +323,25 @@ export type BattleItemId =
   'zygardeite' |
   'drampaite' |
   'falinksite' |
+  'raichuitex' |
+  'raichuitey' |
+  'chimechoite' |
+  'absolitez' |
+  'staraptorite' |
+  'garchompitez' |
+  'lucarioitez' |
+  'heatranite' |
+  'darkraiite' |
+  'golurkite' |
+  'meowsticite' |
+  'crabominableite' |
+  'golisopodite' |
+  'magearnaite' |
+  'zeraoraite' |
+  'scovillainite' |
+  'glimmoraite' |
+  'tatsugiriite' |
+  'baxcaliburite' |
   'zbuginium' |
   'zdarkinium' |
   'zdragonium' |

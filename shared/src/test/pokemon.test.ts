@@ -355,14 +355,10 @@ test('Every Pokemon should have a battle tier', t => {
   t.log(errors)
   /**
    * The following Pokemon have no tiers
-   * 1. Grovyle
-   * 2. Combusken
-   * 3. Marshtomp
-   * These will be added in Lumiose DLC
-   * 4. Silcoon
-   * 5. Cascoon
+   * 1. Silcoon
+   * 2. Cascoon
    */
-  t.is(errors.length, 5)
+  t.is(errors.length, 2)
 })
 
 // test('Correctly added every Pokemon to tier', t => {

@@ -15,7 +15,7 @@ import { getTidesByLocation, Location, timeOfDay } from './locations-list';
 import { weekly } from './platform/weekly';
 
 export type ResearchOrigin = 'gen2' | 'gen3' | 'gen4' | 'gen5' | 'gen6' | 'gen7' |
-  'gen8' | 'gen8-pla' | 'gen9'
+  'gen8' | 'gen8-pla' | 'gen9' | 'gen9z'
 
 export interface ResearchParams {
   capturedPokemon?: BadgeId
@@ -893,8 +893,7 @@ function legendsMegaQuest(species: BadgeId[], item: ItemId, steps = 12, level = 
     prize: [item],
     level,
     active: true,
-    // origin: 'genLumiose',
-    origin: 'gen6',
+    origin: 'gen9z',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()

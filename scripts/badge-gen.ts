@@ -154,7 +154,9 @@ echo "
       // 'potw-455-alpha',
       // 'potw-455-alpha-shiny',
       // 'potw-463-alpha',
-      'potw-463-alpha-shiny',
+      // 'potw-463-alpha-shiny',
+      'potw-465-alpha',
+      'potw-465-alpha-shiny'
     ]
 
     for (const y of x) {
