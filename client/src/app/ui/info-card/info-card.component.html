@@ -28,6 +28,13 @@
         [nature]="hover.nature">
     </stats-hexagon>
     <br>
+    <small>
+      <span *ngFor="let item of hover.eggGroup">
+        <mat-icon [svgIcon]="eggGroupIcon(item)"></mat-icon>
+        {{item}}
+      </span>
+    </small>
+    <br>
     <small id="moveset">
       <div *ngFor="let m of hover.moves">
         <mat-icon svgIcon="type-{{m.type}}"></mat-icon>

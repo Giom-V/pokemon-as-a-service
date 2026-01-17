@@ -26,6 +26,7 @@ export interface HoverSelection {
   nature: Nature
   tera: Type
   gmax: boolean
+  eggGroup: string[]
 }
 
 @Component({
@@ -62,6 +63,7 @@ export class InfoCardComponent {
       nature: 'Hardy',
       tera: 'Status',
       gmax: false,
+      eggGroup: [],
     }
   }
 
@@ -74,5 +76,9 @@ export class InfoCardComponent {
 
   reset() {
     this.hover = this.getHover()
+  }
+
+  eggGroupIcon(eggGroup: string) {
+    return `egg-${eggGroup.toLowerCase()}`
   }
 }

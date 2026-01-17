@@ -191,6 +191,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
       dupCount: this.dupCount(badge.toLabel()),
       tera: this.user.items.teraorb > 0 ? badge.personality.teraType : 'Status',
       gmax: badge.personality.gmax,
+      eggGroup: pokemon.eggGroup,
     }
     if (pokemon.type2) {
       this.hoverSelect.type[1] = pokemon.type2
