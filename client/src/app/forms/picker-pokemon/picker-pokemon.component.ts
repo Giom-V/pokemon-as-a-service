@@ -115,7 +115,7 @@ export class PickerPokemonComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.firebaseListener = this.firebase.subscribeUser(user => {
       if (user) {
-        this.useCel = user.settings.flagSearch2
+        // this.useCel = user.settings.flagSearch2
         this.useSchedulerYield = user.settings.flagSchedulerYield
         if (this.useSchedulerYield) {
           console.debug('Will get data from scheduler yield')

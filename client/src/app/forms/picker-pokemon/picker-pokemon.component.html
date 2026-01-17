@@ -22,7 +22,12 @@
 <div *ngIf="useCel && celPct && !xlong">
   <mat-progress-bar mode="determinate" [value]="celPct" class="long"></mat-progress-bar>
 </div>
-<mat-slide-toggle [(ngModel)]="duplicate" (click)="resetDuplicate()">Duplicates</mat-slide-toggle>
+<mat-slide-toggle [(ngModel)]="duplicate" (click)="resetDuplicate()">
+  <mat-icon>content_copy</mat-icon>
+</mat-slide-toggle>
+<mat-slide-toggle [(ngModel)]="useCel">
+  <mat-icon>memory</mat-icon>
+</mat-slide-toggle>
 <br><br>
 <table>
   <tr>
