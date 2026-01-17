@@ -214,14 +214,14 @@ export const Events = {
   'LUNAR_NY': assert<Event>({
     title: 'Lunar New Year',
     description: 'Another year over, the new one just the same (except with Snakes)',
-    frequentSpecies: [P.Ekans],
-    encounterHoldItems: ['shedshell'],
+    frequentSpecies: [P.Ponyta],
+    encounterHoldItems: ['charcoal'],
     shinyRate: 1.1, // Moderate increase
     isActive: (user) => {
       const date = getLocalTime(user)
       // Officially on the 10th but celebrations start on Friday.
-      // January 29 2025
-      return date.month() === 0 && date.date() >= 28 && date.date() <= 30
+      // February 17 2026
+      return date.month() === 1 && date.date() >= 16 && date.date() <= 18
     }
   }),
   'MEWTWO_BIRTHDAY': assert<Event>({
@@ -296,8 +296,8 @@ export const Events = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      // March 4 2025
-      return date.month() === 2 && date.date() === 4
+      // February 17 2026
+      return date.month() === 1 && date.date() === 17
     }
   }),
   'PIDAY': assert<Event>({
@@ -374,8 +374,8 @@ export const Events = {
     shinyRate: 1,
     isActive: (user) => {
       const date = getLocalTime(user)
-      // April 20 2025
-      return date.month() === 3 && date.date() === 20
+      // April 5 2026
+      return date.month() === 3 && date.date() === 5
     }
   }),
   'CLOUD_NEXT': assert<Event>({
