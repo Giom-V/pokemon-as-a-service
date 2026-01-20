@@ -12,7 +12,7 @@ import { BattlePlayersComponent } from 'src/app/ui/battle-players/battle-players
 import { PwtTrainer, PwtDialog, PwtTrainerClass, PwtSelections } from '../../../../../shared/src/pwt';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { BadgeId } from '../../../../../shared/src/pokemon/types';
-import { TradingCardRegistry } from '../../../../../shared/src/pwt';
+import { TradingCardRegistry, PwtBattles } from '../../../../../shared/src/pwt';
 
 const STATE_INIT = 0
 const STATE_PREMATCH = 1
@@ -133,6 +133,9 @@ export class PagePwtComponent implements OnInit, OnDestroy {
   cheatMode = false
   cardProgress = false
   cardSetProgress: [string, number, number][] = []
+  hasGoldCard = false
+  showOpponentPokemon = false
+  opponentPokemon: PokemonId[] = []
 
   get battleInfo() {
     if (!this.pokemon) return ''
@@ -181,6 +184,9 @@ export class PagePwtComponent implements OnInit, OnDestroy {
 
   initiateBattle(key: string) {
     this.exec.initiateBattle = true
+    this.hasGoldCard = false; // Reset on new battle
+    this.showOpponentPokemon = false; // Reset on new battle
+    this.opponentPokemon = []; // Reset on new battle
     window.requestAnimationFrame(async () => {
       try {
         const res = await this.firebase.exec<F.BattlePwt.Req, F.BattlePwt.Res>('battle_pwt', {
@@ -193,6 +199,18 @@ export class PagePwtComponent implements OnInit, OnDestroy {
         this.state = STATE_PREMATCH
         this.opponent.quote = res.data.dialogs.intro
         this.opponent.sprite = `/images/sprites/trainers/${res.data.pwt}.png`
+
+        if (this.pwt && this.user) {
+          const goldCardId = Object.keys(TradingCardRegistry).find(id =>
+            id.endsWith('_GOLD') && TradingCardRegistry[id].name === this.pwt
+          );
+          if (goldCardId && this.user.hiddenItemsFound.includes(goldCardId)) {
+            this.hasGoldCard = true;
+            if (PwtBattles[this.pwt] && PwtBattles[this.pwt].allPokemon) {
+              this.opponentPokemon = PwtBattles[this.pwt].allPokemon.map(p => new Badge(p.species).toString());
+            }
+          }
+        }
       } catch (e) {
         this.snackbar.open(e.message, '', { duration: 5000 })
       } finally {
@@ -297,6 +315,11 @@ export class PagePwtComponent implements OnInit, OnDestroy {
       }
     }
   }
+
+  toggleOpponentPokemon() {
+    this.showOpponentPokemon = !this.showOpponentPokemon;
+  }
+
 
   sortCardsByName(a: AppTradingCard, b: AppTradingCard) {
     return a.name.localeCompare(b.name)

@@ -45,7 +45,17 @@
     <em>
       {{opponent.quote}}
     </em>
-    <br><br>
+    <br>
+    <mat-slide-toggle
+      *ngIf="hasGoldCard"
+      [checked]="showOpponentPokemon"
+      (change)="toggleOpponentPokemon()">
+      Show potential Pokémon
+    </mat-slide-toggle>
+    <div *ngIf="showOpponentPokemon" style="display: flex; flex-wrap: wrap;">
+      <sprite-pokemon *ngFor="let p of opponentPokemon" [badge]="p"></sprite-pokemon>
+    </div>
+    <br>
   </div>
   <div>
     <button mat-button (click)="openPokemon()">
