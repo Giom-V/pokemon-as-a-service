@@ -112,6 +112,7 @@ export const sinnohBuilder = {
       ['Heat Wave', 'Uproar', 'Slack Off'],
       ['Scratch', 'Encore'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-391': ensurePkmnBuilder({
     species: 'Monferno', type1: 'Fire', type2: 'Fighting',
@@ -1266,6 +1267,7 @@ export const sinnohBuilder = {
       ['Air Cutter', 'Icy Wind', 'Recycle'],
       ['Constrict', 'Disable'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-426': ensurePkmnBuilder({
     species: 'Drifblim',
@@ -1525,6 +1527,7 @@ export const sinnohBuilder = {
       ['Snarl', 'Headbutt', 'Poison Gas'],
       ['Temper Flare', 'Toxic Spikes'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-435': ensurePkmnBuilder({
     species: 'Skuntank',
@@ -1770,6 +1773,7 @@ export const sinnohBuilder = {
       ['Bulldoze', 'Swift', 'Sand Attack'],
       ['Dragon Tail', 'Rock Climb', 'Stealth Rock'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-444': ensurePkmnBuilder({
     species: 'Gabite', gender: ['male', 'female'],
@@ -1960,6 +1964,7 @@ export const sinnohBuilder = {
       ['Magnitude', 'Rock Slide', 'Sand Attack'],
       ['Body Press', 'Stockpile', 'Swallow'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-450': ensurePkmnBuilder({
     species: 'Hippowdon', gender: ['female', 'male'],
@@ -2012,6 +2017,7 @@ export const sinnohBuilder = {
       ['Acid', 'Fell Stinger', 'Flash'],
       ['Thief', 'Toxic Spikes'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-452': ensurePkmnBuilder({
     species: 'Drapion',
@@ -2068,7 +2074,8 @@ export const sinnohBuilder = {
       ['Gunk Shot', 'Mud Bomb', 'Work Up'],
       ['Acid', 'Rock Slide', 'Double Team'],
       ['Cross Chop', 'Sucker Punch', 'Venom Drench'],
-    ]
+    ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-454': ensurePkmnBuilder({
     species: 'Toxicroak', gender: ['male', 'female'],
@@ -2232,6 +2239,7 @@ export const sinnohBuilder = {
       ['Stomp', 'Mist'],
       ['Chilling Water', 'Snowscape'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-460': ensurePkmnBuilder({
     species: 'Abomasnow', gender: ['female', 'male'],

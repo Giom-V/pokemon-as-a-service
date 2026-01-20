@@ -1071,8 +1071,7 @@ export const kalosBuilder = {
       'Knock Off', 'Substitute', 'Power Split', 'Telekinesis', 'Confide', 
       'Flash', 'Taunt', 'Double Team', 'Liquidation', 'Nasty Plot', 
       'Acupressure', 'Endure', 'Fake Tears', 'Swift', 'Psyshock', 
-      
-    ],
+  ],
     novelMoves: [[],
       ['Rock Smash', 'Topsy-Turvy'],
       ['Peck', 'Psychic Terrain'],
@@ -1080,6 +1079,7 @@ export const kalosBuilder = {
       ['Brutal Swing', 'Rock Slide', 'Acupressure'],
       ['Lunge', 'Destiny Bond'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-687': ensurePkmnBuilder({
     species: 'Malamar', type1: 'Dark', type2: 'Psychic', 

@@ -415,6 +415,7 @@ export const unovaBuilder = {
       ['Snarl', 'Uproar', 'Sand Attack'],
       ['Rock Smash', 'Copycat'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-510': ensurePkmnBuilder({
     species: 'Liepard', type1: 'Dark',
@@ -734,6 +735,7 @@ export const unovaBuilder = {
       ['Discharge', 'Rock Smash', 'Flash'],
       ['Rage', 'Eerie Impulse'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-523': ensurePkmnBuilder({
     species: 'Zebstrika', type1: 'Electric',
@@ -908,6 +910,7 @@ export const unovaBuilder = {
       ['Bulldoze', 'Smart Strike', 'Mud Sport'],
       ['Fury Swipes', 'Leer'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-530': ensurePkmnBuilder({
     species: 'Excadrill', type1: 'Ground', type2: 'Steel',
@@ -995,6 +998,7 @@ export const unovaBuilder = {
       ['Bulldoze', 'Focus Energy'],
       ['Comet Punch', 'Leer'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-533': ensurePkmnBuilder({
     species: 'Gurdurr', type1: 'Fighting',
@@ -1145,6 +1149,7 @@ export const unovaBuilder = {
       ['Zen Headbutt', 'Bide'],
       ['Bulldoze', 'Double Team'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-539': ensurePkmnBuilder({
     species: 'Sawk', type1: 'Fighting',
@@ -1169,6 +1174,7 @@ export const unovaBuilder = {
       ['Zen Headbutt', 'Bide'],
       ['Bulldoze', 'Double Team'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-540': ensurePkmnBuilder({
     species: 'Sewaddle', type1: 'Bug', type2: 'Grass',
@@ -2441,6 +2447,7 @@ export const unovaBuilder = {
       ['Nuzzle', 'Knock Off', 'Ion Deluge'],
       ['Signal Beam', 'Tailwind'],
       ['Discharge', 'Hidden Power_Water', 'Roost'],
+      ['U-turn', 'Speed Swap'],
     ],
   }),
   'potw-588': ensurePkmnBuilder({
@@ -2634,6 +2641,7 @@ export const unovaBuilder = {
       ['Discharge', 'Hidden Power_Dragon', 'Electric Terrain'],
       ['Sucker Punch', 'Spider Web'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-596': ensurePkmnBuilder({
     species: 'Galvantula', type1: 'Bug', type2: 'Electric',
@@ -2681,6 +2689,7 @@ export const unovaBuilder = {
       ['Seed Bomb', 'Poison Jab', 'Magnet Rise'],
       ['Bulldoze', 'Growth'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-598': ensurePkmnBuilder({
     species: 'Ferrothorn', type1: 'Grass', type2: 'Steel',
@@ -2930,6 +2939,7 @@ export const unovaBuilder = {
       ['Night Shade', 'Smog', 'Flash'],
       ['Temper Flare', 'Thief', 'Ally Switch'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-608': ensurePkmnBuilder({
     species: 'Lampent', type1: 'Ghost', type2: 'Fire',
@@ -3601,6 +3611,7 @@ export const unovaBuilder = {
       ['Uproar', 'Outrage', 'Screech'],
       ['Rock Smash', 'Dragon Cheer'],
     ],
+    shadowMoves: ['Shadow Rush'],
   }),
   'potw-634': ensurePkmnBuilder({
     species: 'Zweilous', type1: 'Dark', type2: 'Dragon',

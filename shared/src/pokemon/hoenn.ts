@@ -124,6 +124,7 @@ export const hoennBuilder = {
       ['Heat Wave', 'Bulldoze', 'Defog'],
       ['Mirror Move', 'Growl'],
     ],
+    shadowMoves: ['Shadow Rush'],
     tiers: ['Tiny Cup'/*, 'Lumiose DLC Cup'*/],
     shiny: 'WILD', weight: 2.5,
   }),
@@ -1532,6 +1533,7 @@ export const hoennBuilder = {
       ['Ice Fang', 'Iron Defense'],
       ['Metal Burst', 'Ice Punch', 'Fake Tears'],
       ['Rock Slide', 'Sweet Scent'],
+      ['Vise Grip', 'Misty Terrain'],
     ],
     shadowMoves: ['Shadow Rush', 'Shadow Wave'],
     shiny: 'WILD', weight: 11.5,
@@ -1568,6 +1570,7 @@ export const hoennBuilder = {
       ['Uproar', 'Rock Polish'],
       ['Body Press', 'Harden'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 60,
   }),
   'potw-305': ensurePkmnBuilder({
@@ -1730,6 +1733,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Charge'],
       ['Discharge', 'Snarl', 'Double Team'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 15.2,
   }),
   'potw-310': ensurePkmnBuilder({
@@ -1901,6 +1905,7 @@ export const hoennBuilder = {
       ['Razor Leaf', 'Swift', 'Grassy Terrain'],
       ['Petal Blizzard', 'Cut', 'Toxic Spikes'],
     ],
+    shadowMoves: ['Shadow Shed', 'Shadow Wave'],
     shiny: 'WILD', weight: 2,
   }),
   'potw-316': ensurePkmnBuilder({
@@ -2193,6 +2198,7 @@ export const hoennBuilder = {
       ['Bulldoze', /*'Magic Coat'*/],
       ['Grass Knot', 'Whirlwind'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 30.6,
   }),
   'potw-326': ensurePkmnBuilder({
@@ -2220,7 +2226,7 @@ export const hoennBuilder = {
       ['Power Gem', 'Trick'],
       ['Focus Blast', 'Confuse Ray'],
       ['Signal Beam', 'Telekinesis'],
-      ['Bulldoze', /*'Magic Coat'*/],
+      ['Bulldoze', /*'Magic Coat'*/], // FIXME
       ['Grass Knot', 'Whirlwind'],
     ],
     shiny: 'WILD', weight: 71.5,
@@ -2844,6 +2850,7 @@ export const hoennBuilder = {
       ['Rock Slide', 'Earthquake', 'Mud Sport'],
       ['Rapid Spin', 'Block'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 12.5,
   }),
   'potw-348': ensurePkmnBuilder({
@@ -3596,6 +3603,7 @@ export const hoennBuilder = {
       ['Heat Wave', 'Defog'],
       ['Rage', 'Dragon Cheer'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 42.1,
   }),
   'potw-372': ensurePkmnBuilder({
@@ -3679,6 +3687,7 @@ export const hoennBuilder = {
       ['Headbutt'],
       ['Steel Beam'],
     ],
+    shadowMoves: ['Shadow Rush'],
     shiny: 'WILD', weight: 95.2,
   }),
   'potw-375': ensurePkmnBuilder({
