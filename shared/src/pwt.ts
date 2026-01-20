@@ -88,9 +88,9 @@ export type PwtTrainer =
   'Amarys' | 'Crispin' | 'Drayton' | 'Lacey' |
   'Kieran' | 'Carmine' | 'Cyrano' | 'Clavell' |
   'Scarlet' | 'Violet' |
-  'Giacomo' | 'Mela' | 'Atticus' | 'Ortega' | 'Eri'
+  'Giacomo' | 'Mela' | 'Atticus' | 'Ortega' | 'Eri' |
   // Hisui
-  // 'Adaman' | 'Mai' | 'Arezu' | 'Melli' | 'Sabi' |
+  'Adaman' | 'Mai' | 'Arezu' | 'Melli' | 'Sabi'
   // 'Irida' | 'Lian' | 'Gaeric' |
   // 'Akari' | 'Kamado' | 'Volo'
   // // 'Clover' | 'Coin' | 'Charm' (not enough pkmn)
@@ -103,7 +103,8 @@ export type PwtTrainer =
 export type PwtTrainerClass = 'VILLAIN' | 'GYM_LEADER' | 'ELITE_FOUR' |
   'RIVAL' | 'ACE_TRAINER' | 'RISING_TRAINER' | 'HERO' | 'ELITE_VILLAIN' |
   'KANTO' | 'JOHTO' | 'HOENN' | 'SINNOH' | 'UNOVA' | 'KALOS' | 'ALOLA' |
-  'GALAR' | 'HISUI' | 'PALDEA' | 'ANIME' | 'ORRE' | 'SEVII' | 'CINEMA' |
+  'GALAR' | 'HISUI' | 'PALDEA' | 'LUMIOSE' |
+  'ANIME' | 'ORRE' | 'SEVII' | 'CINEMA' |
   'MANGA'
 
 export const defaultPrizes: ItemId[] = [
@@ -1409,6 +1410,31 @@ export const PwtDialogs: TPwtDialog = {
     victory: "Our bond is unbreakable!",
     defeat: "I need to strengthen my bond further...",
   },
+  Adaman: {
+    intro: "Strength and honor guide my battles.",
+    victory: "Victory through strength!",
+    defeat: "I must train harder to uphold my honor...",
+  },
+  Mai: {
+    intro: "A battle is the perfect way to test my skills.",
+    victory: "My skills are unmatched!",
+    defeat: "I need to refine my skills further...",
+  },
+  Arezu: {
+    intro: "Let's see how powerful your Pokémon are.",
+    victory: "Power prevails!",
+    defeat: "I need to unlock more power within my Pokémon...",
+  },
+  Melli: {
+    intro: "I'm excited to battle you!",
+    victory: "How dare you defeat me!",
+    defeat: "I can't wait for our next battle!",
+  },
+  Sabi: {
+    intro: "Prepare to be amazed by my battling skills!",
+    victory: "I'm the best there is!",
+    defeat: "I need to practice more to reach the top...",
+  },
 }
 
 type TPwtSelection = {
@@ -2423,6 +2449,26 @@ export const PwtSelections: TPwtSelection = {
   Violet: {
     trainerClass: ['HERO', 'MANGA', 'PALDEA'],
     requirement: CATCH_CHARM_SV,
+  },
+  Adaman: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Mai: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Arezu: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Melli: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Sabi: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
   }
 }
 
@@ -11440,7 +11486,6 @@ export const PwtBattles: TPwtBattle = {
       pokegearId: gold10P('PKGR_ERI', 'PKGR_ERI_GOLD'),
     }
   },
-  /*
   Adaman: {
     allPokemon: [{
       species: Pokemon(P.Leafeon, {variant: 1}),
@@ -11452,6 +11497,9 @@ export const PwtBattles: TPwtBattle = {
       // Masteres EX
       species: Pokemon(P.Ursaluna, {variant: 1}),
     },],
+    prizes: {
+      pokegearId: gold10P('PKGR_ADAMAN', 'PKGR_ADAMAN_GOLD'),
+    }
   },
   Mai: {
     allPokemon: [{
@@ -11463,7 +11511,10 @@ export const PwtBattles: TPwtBattle = {
     },{
       // TCG
       species: Pokemon(P.Wyrdeer, {variant: 1}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_MAI', 'PKGR_MAI_GOLD'),
+    }
   },
   Arezu: {
     allPokemon: [{
@@ -11472,7 +11523,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Purugly, {variant: 1}),
     },{
       species: Pokemon(P.Bronzong, {variant: 1}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_AREZU', 'PKGR_AREZU_GOLD'),
+    }
   },
   Melli: {
     allPokemon: [{
@@ -11481,7 +11535,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Drapion, {variant: 1}),
     },{
       species: Pokemon(P.Golbat, {variant: 1}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_MELLI', 'PKGR_MELLI_GOLD'),
+    }
   },
   Sabi: {
     allPokemon: [{
@@ -11490,8 +11547,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Electivire, {variant: 1}),
     },{
       species: Pokemon(P.Magmortar, {variant: 1}),
-    },]
-  },
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_SABI', 'PKGR_SABI_GOLD'),
+    }
+  },/*
   Irida: {
     allPokemon: [{
       species: Pokemon(P.Glaceon, {variant:2}),
@@ -14163,6 +14223,56 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Violet',
         `A student at Uva Academy who has befriended Miraidon.`)
   },
+  PKGR_ADAMAN: {
+    key: 'adaman', name: 'Adaman', subtitle: 'Diamond Clan',
+    body: 'A leader of the Diamond Clan.',
+    color: 'silver', image: '/images/sprites/trading/adaman-silver.png',
+    pic: '/images/sprites/quests/face-adaman.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Adaman',
+        `A leader of the Diamond Clan in Hisui.`)
+  },
+  PKGR_MAI: {
+    key: 'mai', name: 'Mai', subtitle: 'Diamond Clan',
+    body: 'A leader of the Diamond Clan.',
+    color: 'silver', image: '/images/sprites/trading/mai-silver.png',
+    pic: '/images/sprites/quests/face-mai.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Mai',
+        `A leader of the Diamond Clan in Hisui.`)
+  },
+  PKGR_AREZU: {
+    key: 'arezu', name: 'Arezu', subtitle: 'Diamond Clan',
+    body: 'A leader of the Diamond Clan.',
+    color: 'silver', image: '/images/sprites/trading/arezu-silver.png',
+    pic: '/images/sprites/quests/face-arezu.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Arezu',
+        `A leader of the Diamond Clan in Hisui.`)
+  },
+  PKGR_MELLI: {
+    key: 'melli', name: 'Melli', subtitle: 'Diamond Clan',
+    body: 'A leader of the Diamond Clan.',
+    color: 'silver', image: '/images/sprites/trading/melli-silver.png',
+    pic: '/images/sprites/quests/face-melli.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Melli',
+        `A leader of the Diamond Clan in Hisui.`)
+  },
+  PKGR_SABI: {
+    key: 'sabi', name: 'Sabi', subtitle: 'Diamond Clan',
+    body: 'A leader of the Diamond Clan.',
+    color: 'silver', image: '/images/sprites/trading/sabi-silver.png',
+    pic: '/images/sprites/quests/face-sabi.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Sabi',
+        `A leader of the Diamond Clan in Hisui.`)
+  },
   /*
   */
 }
@@ -14746,6 +14856,17 @@ TradingCardRegistry['PKGR_VIOLET_GOLD'] = buildGoldCard('PKGR_VIOLET',
   undefined,
   '/images/sprites/trading/violet-gold.png'
 )
+TradingCardRegistry['PKGR_ADAMAN_GOLD'] = buildGoldCard('PKGR_ADAMAN',
+  undefined,
+  '/images/sprites/trading/adaman-gold.png'
+)
+TradingCardRegistry['PKGR_MAI_GOLD'] = buildGoldCard('PKGR_MAI',
+  undefined,
+  '/images/sprites/trading/mai-gold.png'
+)
+TradingCardRegistry['PKGR_AREZU_GOLD'] = buildGoldCard('PKGR_AREZU')
+TradingCardRegistry['PKGR_MELLI_GOLD'] = buildGoldCard('PKGR_MELLI')
+TradingCardRegistry['PKGR_SABI_GOLD'] = buildGoldCard('PKGR_SABI')
 
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
