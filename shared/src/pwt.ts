@@ -90,9 +90,9 @@ export type PwtTrainer =
   'Scarlet' | 'Violet' |
   'Giacomo' | 'Mela' | 'Atticus' | 'Ortega' | 'Eri' |
   // Hisui
-  'Adaman' | 'Mai' | 'Arezu' | 'Melli' | 'Sabi'
-  // 'Irida' | 'Lian' | 'Gaeric' |
-  // 'Akari' | 'Kamado' | 'Volo'
+  'Adaman' | 'Mai' | 'Arezu' | 'Melli' | 'Sabi' |
+  'Irida' | 'Lian' | 'Gaeric' |
+  'Akari' | 'Kamado' | 'Volo'
   // // 'Clover' | 'Coin' | 'Charm' (not enough pkmn)
   // Lumiose
   // 'Zach' | 'Yvon' | 'Xavi' | 'Rintaro' | 'Vinnie' |
@@ -1435,6 +1435,36 @@ export const PwtDialogs: TPwtDialog = {
     victory: "I'm the best there is!",
     defeat: "I need to practice more to reach the top...",
   },
+  Irida: {
+    intro: "The waves of battle are about to crash!",
+    victory: "I am the tide that cannot be stopped!",
+    defeat: "I need to ride the waves better next time...",
+  },
+  Lian: {
+    intro: "I will cleave you down!",
+    victory: "Sharpness and skill win!",
+    defeat: "I need to hone my skills further...",
+  },
+  Gaeric: {
+    intro: "I am all fired up!",
+    victory: "Feel the heat of my victory!",
+    defeat: "I need to stoke my flames better...",
+  },
+  Akari: {
+    intro: "I trust in my Pokemon!",
+    victory: "Our trust led us to victory!",
+    defeat: "I need to build more trust with my Pokemon...",
+  },
+  Kamado: {
+    intro: "I will not go easy on you.",
+    victory: "I told you I was strong!",
+    defeat: "I need to train harder...",
+  },
+  Volo: {
+    intro: "I have traveled across the land to find worthy opponents.",
+    victory: "Another victory for my collection!",
+    defeat: "I need to seek out stronger opponents...",
+  },
 }
 
 type TPwtSelection = {
@@ -2468,6 +2498,30 @@ export const PwtSelections: TPwtSelection = {
   },
   Sabi: {
     trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Irida: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Lian: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Gaeric: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Akari: {
+    trainerClass: ['RIVAL', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Kamado: {
+    trainerClass: ['ACE_TRAINER', 'HISUI'],
+    requirement: CATCH_CHARM_SWSH,
+  },
+  Volo: {
+    trainerClass: ['ELITE_VILLAIN', 'HISUI'],
     requirement: CATCH_CHARM_SWSH,
   }
 }
@@ -11551,7 +11605,7 @@ export const PwtBattles: TPwtBattle = {
     prizes: {
       pokegearId: gold10P('PKGR_SABI', 'PKGR_SABI_GOLD'),
     }
-  },/*
+  },
   Irida: {
     allPokemon: [{
       species: Pokemon(P.Glaceon, {variant:2}),
@@ -11563,7 +11617,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Zoroark, {variant:2,form:'hisuian'}),
     },{
       species: Pokemon(P.Typhlosion, {variant:2,form:'hisuian'}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_IRIDA', 'PKGR_IRIDA_GOLD'),
+    }
   },
   Lian: {
     allPokemon: [{
@@ -11574,7 +11631,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Whiscash, {variant:2}),
     },{
       species: Pokemon(P.Kleavor, {variant:2}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_LIAN', 'PKGR_LIAN_GOLD'),
+    }
   },
   Gaeric: {
     allPokemon: [{
@@ -11583,7 +11643,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Avalugg, {variant:2,form:'hisuian'}),
     },{
       species: Pokemon(P.Froslass, {variant:2}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_GAERIC', 'PKGR_GAERIC_GOLD'),
+    }
   },
   Kamado: {
     allPokemon: [{
@@ -11596,7 +11659,10 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Ursaluna, {variant:3}),
     },{
       species: Pokemon(P.Snorlax, {variant:3}),
-    },]
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_KAMADO', 'PKGR_KAMADO_GOLD'),
+    }
   },
   Volo: {
     allPokemon: [{
@@ -11614,6 +11680,9 @@ export const PwtBattles: TPwtBattle = {
     },{
       species: Pokemon(P.Giratina, {variant:4,form:'origin'}),
     },],
+    prizes: {
+      pokegearId: gold10P('PKGR_VOLO', 'PKGR_VOLO_GOLD'),
+    }
   },
   Akari: {
     allPokemon: [{
@@ -11643,8 +11712,11 @@ export const PwtBattles: TPwtBattle = {
       species: Pokemon(P.Arcanine, {variant:3,form:'hisuian'}),
     },{
       species: Pokemon(P.Hippowdon, {variant:3}),
-    },]
-  },
+    },],
+    prizes: {
+      pokegearId: gold10P('PKGR_AKARI', 'PKGR_AKARI_GOLD'),
+    }
+  },/*
   Zach: {
     allPokemon: [{
       species: Pokemon(P.Slowpoke),
@@ -14273,6 +14345,66 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Sabi',
         `A leader of the Diamond Clan in Hisui.`)
   },
+  PKGR_IRIDA: {
+    key: 'irida', name: 'Irida', subtitle: 'Pearl Clan',
+    body: 'A leader of the Pearl Clan.',
+    color: 'silver', image: '/images/sprites/trading/irida-silver.png',
+    pic: '/images/sprites/quests/face-irida.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Irida',
+        `A leader of the Pearl Clan in Hisui.`)
+  },
+  PKGR_LIAN: {
+    key: 'lian', name: 'Lian', subtitle: 'Pearl Clan',
+    body: 'A leader of the Pearl Clan.',
+    color: 'silver', image: '/images/sprites/trading/lian-silver.png',
+    pic: '/images/sprites/quests/face-lian.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Lian',
+        `A leader of the Pearl Clan in Hisui.`)
+  },
+  PKGR_GAERIC: {
+    key: 'gaeric', name: 'Gaeric', subtitle: 'Pearl Clan',
+    body: 'A leader of the Pearl Clan.',
+    color: 'silver', image: '/images/sprites/trading/gaeric-silver.png',
+    pic: '/images/sprites/quests/face-gaeric.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Gaeric',
+        `A leader of the Pearl Clan in Hisui.`)
+  },
+  Akari: {
+    key: 'akari', name: 'Akari', subtitle: 'Galaxy Team',
+    body: 'A leader of the Galaxy Team.',
+    color: 'silver', image: '/images/sprites/trading/akari-silver.png',
+    pic: '/images/sprites/quests/face-akari.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Akari',
+        `A leader of the Galaxy Team in Hisui.`)
+  },
+  Kamado: {
+    key: 'kamado', name: 'Kamado', subtitle: 'Galaxy Team',
+    body: 'A leader of the Galaxy Team.',
+    color: 'silver', image: '/images/sprites/trading/kamado-silver.png',
+    pic: '/images/sprites/quests/face-kamado.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Kamado',
+        `A leader of the Galaxy Team in Hisui.`)
+  },
+  Volo: {
+    key: 'volo', name: 'Volo', subtitle: 'Gingko Guild',
+    body: 'A traveling merchant and member of the Gingko Guild.',
+    color: 'silver', image: '/images/sprites/trading/volo-silver.png',
+    pic: '/images/sprites/quests/face-volo.png',
+    description: 'Ask them about Pokémon.',
+    suggestedPrompts: ['Ask me about Pokémon'],
+    systemPrompt: buildSystemPrompt('Volo',
+        `A traveling merchant and member of the Gingko Guild in Hisui.`)
+  }
   /*
   */
 }
@@ -14867,6 +14999,22 @@ TradingCardRegistry['PKGR_MAI_GOLD'] = buildGoldCard('PKGR_MAI',
 TradingCardRegistry['PKGR_AREZU_GOLD'] = buildGoldCard('PKGR_AREZU')
 TradingCardRegistry['PKGR_MELLI_GOLD'] = buildGoldCard('PKGR_MELLI')
 TradingCardRegistry['PKGR_SABI_GOLD'] = buildGoldCard('PKGR_SABI')
+TradingCardRegistry['PKGR_IRIDA_GOLD'] = buildGoldCard('PKGR_IRIDA',
+  undefined,
+  '/images/sprites/trading/irida-gold.png'
+)
+TradingCardRegistry['PKGR_LIAN_GOLD'] = buildGoldCard('PKGR_LIAN')
+TradingCardRegistry['PKGR_GAERIC_GOLD'] = buildGoldCard('PKGR_GAERIC')
+TradingCardRegistry['PKGR_AKARI_GOLD'] = buildGoldCard('PKGR_AKARI',
+  undefined,
+  '/images/sprites/trading/akari-gold.png'
+)
+TradingCardRegistry['PKGR_KAMADO_GOLD'] = buildGoldCard('PKGR_KAMADO')
+TradingCardRegistry['PKGR_VOLO_GOLD'] = buildGoldCard('PKGR_VOLO',
+  undefined,
+  '/images/sprites/trading/volo-gold.png'
+)
+
 
 
 export const TrainerTrades: Partial<Record<string, PokemonId>> = {
