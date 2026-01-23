@@ -579,7 +579,7 @@ export const paldeaBuilder = {
   }),
   'potw-926': ensurePkmnBuilder({
     species: 'Fidough', type1: 'Fairy', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 10.9,
     eggBase: 'potw-926', eggGroup: ['Field', 'Mineral'], eggCycles: 10,
     levelAt: 26, levelTo: 'potw-927',
@@ -602,7 +602,7 @@ export const paldeaBuilder = {
   }),
   'potw-927': ensurePkmnBuilder({
     species: 'Dachsbun', type1: 'Fairy', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 14.9,
     eggBase: 'potw-926', eggGroup: ['Field', 'Mineral'], eggCycles: 10,
     pokedex: `The pleasant aroma that emanates from this Pokémon's body helps wheat grow, so Dachsbun has been treasured by farming villages.`,
@@ -694,7 +694,7 @@ export const paldeaBuilder = {
   }),
   'potw-931': ensurePkmnBuilder({
     species: 'Squawkabilly', type1: 'Normal', type2: 'Flying', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     syncableForms: ['green_plumage', 'white_plumage', 'blue_plumage', 'yellow_plumage'], needForm: true,
     weight: 2.4,
     eggBase: 'potw-931', eggGroup: ['Flying'], eggCycles: 15,
@@ -718,7 +718,7 @@ export const paldeaBuilder = {
   }),
   'potw-932': ensurePkmnBuilder({
     species: 'Nacli', type1: 'Rock', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 16,
     eggBase: 'potw-932', eggGroup: ['Mineral'], eggCycles: 10,
     levelAt: 24, levelTo: 'potw-933',
@@ -741,7 +741,7 @@ export const paldeaBuilder = {
   }),
   'potw-933': ensurePkmnBuilder({
     species: 'Naclstack', type1: 'Rock', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 105,
     eggBase: 'potw-932', eggGroup: ['Mineral'], eggCycles: 10,
     levelAt: 38, levelTo: 'potw-934',
@@ -765,7 +765,7 @@ export const paldeaBuilder = {
   }),
   'potw-934': ensurePkmnBuilder({
     species: 'Garganacl', type1: 'Rock', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 240,
     eggBase: 'potw-932', eggGroup: ['Mineral'], eggCycles: 10,
     pokedex: `Garganacl will rub its fingertips together and sprinkle injured Pokémon with salt. Even severe wounds will promptly heal afterward.`,
@@ -789,7 +789,7 @@ export const paldeaBuilder = {
   }),
   'potw-935': ensurePkmnBuilder({
     species: 'Charcadet', type1: 'Fire', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 10.5,
     eggBase: 'potw-935', eggGroup: ['Human-Like'], eggCycles: 15,
     evolveTo: ['potw-936', 'potw-937'],
@@ -810,7 +810,7 @@ export const paldeaBuilder = {
   }),
   'potw-936': ensurePkmnBuilder({
     species: 'Armarouge', type1: 'Fire', type2: 'Psychic', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 85,
     eggBase: 'potw-935', eggGroup: ['Human-Like'], eggCycles: 15,
     pokedex: `Armarouge evolved through the use of a set of armor that belonged to a distinguished warrior. This Pokémon is incredibly loyal.`,
@@ -833,7 +833,7 @@ export const paldeaBuilder = {
   }),
   'potw-937': ensurePkmnBuilder({
     species: 'Ceruledge', type1: 'Fire', type2: 'Ghost', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 62,
     eggBase: 'potw-935', eggGroup: ['Human-Like'], eggCycles: 15,
     pokedex: `The fiery blades on its arms burn fiercely with the lingering resentment of a sword wielder who fell before accomplishing their goal.`,
@@ -950,7 +950,7 @@ export const paldeaBuilder = {
   }),
   'potw-942': ensurePkmnBuilder({
     species: 'Maschiff', type1: 'Dark', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 16,
     eggBase: 'potw-942', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-943',
@@ -973,7 +973,7 @@ export const paldeaBuilder = {
   }),
   'potw-943': ensurePkmnBuilder({
     species: 'Mabosstiff', type1: 'Dark', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 61,
     eggBase: 'potw-942', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `This Pokémon can store energy in its large dewlap. Mabosstiff unleashes this energy all at once to blow away enemies.`,
@@ -996,7 +996,7 @@ export const paldeaBuilder = {
   }),
   'potw-944': ensurePkmnBuilder({
     species: 'Shroodle', type1: 'Poison', type2: 'Normal', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 0.7,
     eggBase: 'potw-944', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 28, levelTo: 'potw-945',
@@ -1020,7 +1020,7 @@ export const paldeaBuilder = {
   }),
   'potw-945': ensurePkmnBuilder({
     species: 'Grafaiai', type1: 'Poison', type2: 'Normal', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 27.2,
     eggBase: 'potw-944', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `The color of the poisonous saliva depends on what the Pokémon eats. Grafaiai covers its fingers in its saliva and draws patterns on trees in forests.`,
@@ -1159,7 +1159,7 @@ export const paldeaBuilder = {
   }),
   'potw-951': ensurePkmnBuilder({
     species: 'Capsakid', type1: 'Grass', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 3,
     eggBase: 'potw-951', eggGroup: ['Grass'], eggCycles: 10,
     evolveTo: ['potw-952'],
@@ -1181,7 +1181,7 @@ export const paldeaBuilder = {
   }),
   'potw-952': ensurePkmnBuilder({
     species: 'Scovillain', type1: 'Grass', type2: 'Fire', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 15,
     eggBase: 'potw-951', eggGroup: ['Grass'], eggCycles: 10,
     pokedex: `The red head converts spicy chemicals into fire energy and blasts the surrounding area with a super spicy stream of flame.`,
@@ -1303,7 +1303,7 @@ export const paldeaBuilder = {
   }),
   'potw-957': ensurePkmnBuilder({
     species: 'Tinkatink', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 8.9,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     levelAt: 24, levelTo: 'potw-958',
@@ -1327,7 +1327,7 @@ export const paldeaBuilder = {
   }),
   'potw-958': ensurePkmnBuilder({
     species: 'Tinkatuff', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 59.1,
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     levelAt: 38, levelTo: 'potw-959',
@@ -1351,7 +1351,7 @@ export const paldeaBuilder = {
   }),
   'potw-959': ensurePkmnBuilder({
     species: 'Tinkaton', type1: 'Fairy', type2: 'Steel', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 112.8, release: 'greatball',
     eggBase: 'potw-957', eggGroup: ['Fairy'], eggCycles: 10,
     pokedex: `This intelligent Pokémon has a very daring disposition. It knocks rocks into the sky with its hammer, aiming for flying Corviknight.`,
@@ -1553,7 +1553,7 @@ export const paldeaBuilder = {
   }),
   'potw-967': ensurePkmnBuilder({
     species: 'Cyclizar', type1: 'Dragon', type2: 'Normal', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 63,
     eggBase: 'potw-967', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `Apparently Cyclizar has been allowing people to ride on its back since ancient times. Depictions of this have been found in 10,000-year-old murals.`,
@@ -1600,7 +1600,7 @@ export const paldeaBuilder = {
   }),
   'potw-969': ensurePkmnBuilder({
     species: 'Glimmet', type1: 'Rock', type2: 'Poison', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 8,
     eggBase: 'potw-969', eggGroup: ['Mineral'], eggCycles: 15,
     levelAt: 35, levelTo: 'potw-970',
@@ -1624,7 +1624,7 @@ export const paldeaBuilder = {
   }),
   'potw-970': ensurePkmnBuilder({
     species: 'Glimmora', type1: 'Rock', type2: 'Poison', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 45,
     eggBase: 'potw-969', eggGroup: ['Mineral'], eggCycles: 15,
     pokedex: `When this Pokémon detects danger, it will open up its crystalline petals and fire beams from its conical body.`,
@@ -1653,7 +1653,7 @@ export const paldeaBuilder = {
   }),
   'potw-971': ensurePkmnBuilder({
     species: 'Greavard', type1: 'Ghost', 
-    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 35,
     eggBase: 'potw-971', eggGroup: ['Field'], eggCycles: 10,
     levelAt: 30, levelTo: 'potw-972', // TODO: Only at night
@@ -1676,7 +1676,7 @@ export const paldeaBuilder = {
   }),
   'potw-972': ensurePkmnBuilder({
     species: 'Houndstone', type1: 'Ghost', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 15,
     eggBase: 'potw-971', eggGroup: ['Field'], eggCycles: 10,
     pokedex: `Houndstone spends most of its time sleeping in graveyards. Among all the dog Pokémon, this one is most loyal to its master.`,
@@ -1699,7 +1699,7 @@ export const paldeaBuilder = {
   }),
   'potw-973': ensurePkmnBuilder({
     species: 'Flamigo', type1: 'Flying', type2: 'Fighting', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 37,
     eggBase: 'potw-973', eggGroup: ['Flying'], eggCycles: 10,
     pokedex: `This Pokémon apparently ties the base of its neck into a knot so that energy stored in its belly does not escape from its beak.`,
@@ -1791,7 +1791,7 @@ export const paldeaBuilder = {
   }),
   'potw-977': ensurePkmnBuilder({
     species: 'Dondozo', type1: 'Water', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 220, syncableForms: ['titan'], needForm: false,
     eggBase: 'potw-977', eggGroup: ['Water 2'], eggCycles: 20,
     pokedex: `This Pokémon is a glutton, but it's bad at getting food. It teams up with a Tatsugiri to catch prey.`,
@@ -1813,7 +1813,7 @@ export const paldeaBuilder = {
   }),
   'potw-978': ensurePkmnBuilder({
     species: 'Tatsugiri', type1: 'Dragon', type2: 'Water', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 8, syncableForms: ['droopy', 'curly', 'stretchy'], needForm: true,
     eggBase: 'potw-978', eggGroup: ['Water 2'], eggCycles: 35,
     pokedex: `This is a small dragon Pokémon. It lives inside the mouth of Dondozo to protect itself from enemies on the outside.`,
@@ -1840,7 +1840,7 @@ export const paldeaBuilder = {
   }),
   'potw-979': ensurePkmnBuilder({
     species: 'Annihilape', type1: 'Fighting', type2: 'Ghost', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 56, release: 'greatball',
     eggBase: 'potw-056', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `When its anger rose beyond a critical point, this Pokémon gained power that is unfettered by the limits of its physical body.`,
@@ -2238,7 +2238,7 @@ export const paldeaBuilder = {
   }),
   'potw-996': ensurePkmnBuilder({
     species: 'Frigibax', type1: 'Dragon', type2: 'Ice', 
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 17,
     eggBase: 'potw-996', eggGroup: ['Dragon'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-997',
@@ -2260,7 +2260,7 @@ export const paldeaBuilder = {
   }),
   'potw-997': ensurePkmnBuilder({
     species: 'Arctibax', type1: 'Dragon', type2: 'Ice', 
-    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 30, release: 'greatball',
     eggBase: 'potw-996', eggGroup: ['Dragon'], eggCycles: 20,
     levelAt: 54, levelTo: 'potw-998',
@@ -2282,7 +2282,7 @@ export const paldeaBuilder = {
   }),
   'potw-998': ensurePkmnBuilder({
     species: 'Baxcalibur', type1: 'Dragon', type2: 'Ice', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 210, release: 'greatball',
     eggBase: 'potw-996', eggGroup: ['Dragon'], eggCycles: 20,
     pokedex: `This Pokémon blasts cryogenic air out from its mouth. This air can instantly freeze even liquid-hot lava.`,
@@ -2331,7 +2331,7 @@ export const paldeaBuilder = {
   'potw-999-chest': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
     shiny: 'WILD', weight: 3.8,
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born inside a treasure chest about 1,500 years ago. It sucks the life-force out of scoundrels who try to steal the treasure.`,
     hp: 45, attack: 30, defense: 70, spAttack: 75, spDefense: 70, speed: 10,
@@ -2348,7 +2348,7 @@ export const paldeaBuilder = {
   'potw-999-roaming': ensurePkmnBuilder({
     species: 'Gimmighoul', type1: 'Ghost',
     shiny: 'WILD', weight: 3.8,
-    tiers: ['Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     evolveTo: ['potw-1000'], eggCycles: -1,
     pokedex: `This Pokémon was born from passion that seeped into a coin. It wanders, apparently seeking to return to the treasure chest it once inhabited.`,
     hp: 45, attack: 30, defense: 25, spAttack: 75, spDefense: 45, speed: 80,
@@ -2364,7 +2364,7 @@ export const paldeaBuilder = {
   }),
   'potw-1000': ensurePkmnBuilder({
     species: 'Gholdengo', type1: 'Steel', type2: 'Ghost', 
-    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 30, eggCycles: -1, release: 'ultraball',
     pokedex: `Its body seems to be made up of 1,000 coins. This Pokémon gets along well with others and is quick to make friends with anybody.`,
     hp: 87, attack: 60, defense: 95, spAttack: 133, spDefense: 91, speed: 84,

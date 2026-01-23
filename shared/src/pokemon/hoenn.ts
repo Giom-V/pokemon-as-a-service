@@ -28,7 +28,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Synthesis'],
       ['Low Kick', 'Dragon Cheer'],
     ],
-    tiers: ['Tiny Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Tiny Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 5,
   }),
   'potw-253': ensurePkmnBuilder({
@@ -58,7 +58,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Synthesis'],
       ['Low Kick', 'Dragon Cheer'],
     ],
-    tiers: [/*, 'Lumiose DLC Cup'*/],
+    tiers: [, 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 21.6,
   }),
   'potw-254': ensurePkmnBuilder({
@@ -89,7 +89,7 @@ export const hoennBuilder = {
       ['Earthquake', 'Synthesis'],
       ['Seismic Toss', 'Dragon Cheer'],
     ],
-    tiers: ['Traditional', 'Emerald Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 52.2,
     mega: {
       attack: 110, defense: 75, spAttack: 145, spDefense: 85, speed: 145, weight: 55.2,
@@ -125,7 +125,7 @@ export const hoennBuilder = {
       ['Mirror Move', 'Growl'],
     ],
     shadowMoves: ['Shadow Rush'],
-    tiers: ['Tiny Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Tiny Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 2.5,
   }),
   'potw-256': ensurePkmnBuilder({
@@ -154,7 +154,7 @@ export const hoennBuilder = {
       ['Heat Wave', 'Bulldoze', 'Defog'],
       ['Mirror Move', 'Growl'],
     ],
-    tiers: [/*, 'Lumiose DLC Cup'*/],
+    tiers: [, 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 19.5,
   }),
   'potw-257': ensurePkmnBuilder({
@@ -162,7 +162,7 @@ export const hoennBuilder = {
     type1: 'Fire', type2: 'Fighting', release: 'ultraball',
     pokedex: 'In battle, BLAZIKEN blows out intense flames from its wrists and attacks foes courageously. The stronger the foe, the more intensely this POKéMON\'s wrists burn.',
     eggBase: 'potw-255', eggGroup: ['Field'], eggCycles: 20,
-    tiers: ['Traditional', 'Emerald Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Prime Cup', 'Lumiose DLC Cup'],
     hp: 80, attack: 120, defense: 70, spAttack: 110, spDefense: 70, speed: 80,
     move: ['Blaze Kick', 'Sky Uppercut'],
     moveTMs: [
@@ -220,7 +220,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Barrier'],
       ['Chilling Water', 'Rock Smash', 'Curse'],
     ],
-    tiers: ['Tiny Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Tiny Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 7.6,
   }),
   'potw-259': ensurePkmnBuilder({
@@ -251,7 +251,7 @@ export const hoennBuilder = {
       ['Bulldoze', 'Sludge Wave', 'Barrier'],
       ['Chilling Water', 'Rock Smash', 'Curse'],
     ],
-    tiers: [/*, 'Lumiose DLC Cup'*/],
+    tiers: [, 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 28,
   }),
   'potw-260': ensurePkmnBuilder({
@@ -283,7 +283,7 @@ export const hoennBuilder = {
       ['Earthquake', 'Sludge Wave', 'Barrier'],
       ['Hard Press', 'Curse'],
     ],
-    tiers: ['Traditional', 'Emerald Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 81.9,
     mega: {
       attack: 150, defense: 110, spAttack: 95, spDefense: 110, speed: 70, weight: 102,
@@ -373,7 +373,7 @@ export const hoennBuilder = {
       ['Uproar', 'Surf', 'Rototiller'],
       ['Retaliate', 'Assurance', 'Roar'],
     ],
-    tiers: ['Tiny Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Tiny Cup', 'Prime Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 17.5,
   }),
   'potw-264': ensurePkmnBuilder({
@@ -405,7 +405,7 @@ export const hoennBuilder = {
       ['Hyper Voice', 'Surf', 'Rototiller'],
       ['Retaliate', 'Assurance', 'Roar'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 32.5,
   }),
   'potw-265': ensurePkmnBuilder({
@@ -846,7 +846,7 @@ export const hoennBuilder = {
       ['Mystical Fire', 'Teleport'],
     ],
     shadowMoves: ['Shadow Wave', 'Shadow Hold'],
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 6.6,
   }),
   'potw-281': ensurePkmnBuilder({
@@ -880,7 +880,7 @@ export const hoennBuilder = {
     ],
     shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     shiny: 'WILD', weight: 20.2,
-    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
   }),
   // To get a valid key when using Dawn Stone
   'potw-281-male': ensurePkmnBuilder({
@@ -902,13 +902,13 @@ export const hoennBuilder = {
     ],
     shadowMoves: ['Shadow Wave', 'Shadow Hold'],
     shiny: 'WILD', weight: 20.2,
-    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
   }),
   'potw-282': ensurePkmnBuilder({
     species: 'Gardevoir',
     type1: 'Psychic', type2: 'Fairy',
     release: 'ultraball', gender: ['male', 'female'],
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'GARDEVOIR has the ability to read the future. If it senses impending danger to its TRAINER, this POKéMON is said to unleash its psychokinetic energy at full power.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'], eggCycles: 20,
     hp: 68, attack: 65, defense: 65, spAttack: 125, spDefense: 115, speed: 80,
@@ -1476,7 +1476,7 @@ export const hoennBuilder = {
   }),
   'potw-302': ensurePkmnBuilder({
     species: 'Sableye',
-    type1: 'Dark', type2: 'Ghost', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Dark', type2: 'Ghost', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'SABLEYE lead quiet lives deep inside caverns. They are feared, however, because these POKéMON are thought to steal the spirits of people when their eyes burn with a sinister glow in the darkness.',
     eggBase: 'potw-302', eggGroup: ['Human-Like'], eggCycles: 25,
     hp: 50, attack: 75, defense: 75, spAttack: 65, spDefense: 65, speed: 50,
@@ -1511,7 +1511,7 @@ export const hoennBuilder = {
   }),
   'potw-303': ensurePkmnBuilder({
     species: 'Mawile',
-    type1: 'Steel', type2: 'Fairy', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Steel', type2: 'Fairy', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `MAWILE's huge jaws are actually steel horns that have been transformed. Its docile-looking face serves to lull its foe into letting down its guard. When the foe least expects it, MAWILE chomps it with its gaping jaws.`,
     eggBase: 'potw-303', eggGroup: ['Field', 'Fairy'], eggCycles: 20,
     hp: 50, attack: 85, defense: 85, spAttack: 55, spDefense: 55, speed: 50,
@@ -1545,7 +1545,7 @@ export const hoennBuilder = {
   }),
   'potw-304': ensurePkmnBuilder({
     species: 'Aron',
-    type1: 'Steel', type2: 'Rock', tiers: ['Tiny Cup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Steel', type2: 'Rock', tiers: ['Tiny Cup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'This POKéMON has a body of steel. To make its body, ARON feeds on iron ore that it digs from mountains. Occasionally, it causes major trouble by eating bridges and rails.',
     eggBase: 'potw-304', eggGroup: ['Monster'], eggCycles: 35,
     levelAt: 32, levelTo: 'potw-305',
@@ -1576,7 +1576,7 @@ export const hoennBuilder = {
   'potw-305': ensurePkmnBuilder({
     species: 'Lairon',
     type1: 'Steel', type2: 'Rock',
-    release: 'greatball', tiers: ['Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'LAIRON tempers its steel body by drinking highly nutritious mineral springwater until it is bloated. This POKéMON makes its nest close to springs of delicious water.',
     eggBase: 'potw-304', eggGroup: ['Monster'], eggCycles: 35,
     levelAt: 42, levelTo: 'potw-306',
@@ -1606,7 +1606,7 @@ export const hoennBuilder = {
   'potw-306': ensurePkmnBuilder({
     species: 'Aggron',
     type1: 'Steel', type2: 'Rock',
-    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'AGGRON claims an entire mountain as its own territory. It mercilessly beats up anything that violates its environment. This POKéMON vigilantly patrols its territory at all times.',
     eggBase: 'potw-304', eggGroup: ['Monster'], eggCycles: 35,
     hp: 70, attack: 110, defense: 180, spAttack: 60, spDefense: 60, speed: 50,
@@ -1645,7 +1645,7 @@ export const hoennBuilder = {
   }),
   'potw-307': ensurePkmnBuilder({
     species: 'Meditite',
-    type1: 'Fighting', type2: 'Psychic', tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Fighting', type2: 'Psychic', tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `MEDITITE undertakes rigorous mental training deep in the mountains. However, whenever it meditates, this POKéMON always loses its concentration and focus. As a result, its training never ends.`,
     eggBase: 'potw-307', eggGroup: ['Human-Like'], eggCycles: 20,
     levelAt: 37, levelTo: 'potw-308',
@@ -1676,7 +1676,7 @@ export const hoennBuilder = {
   'potw-308': ensurePkmnBuilder({
     species: 'Medicham',
     type1: 'Fighting', type2: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `It is said that through meditation, MEDICHAM heightens energy inside its body and sharpens its sixth sense. This POKéMON hides its presence by merging itself with fields and mountains.`,
     eggBase: 'potw-307', eggGroup: ['Human-Like'], eggCycles: 20,
     // With Huge Power ability
@@ -1713,7 +1713,7 @@ export const hoennBuilder = {
   }),
   'potw-309': ensurePkmnBuilder({
     species: 'Electrike',
-    type1: 'Electric', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Electric', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'ELECTRIKE stores electricity in its long body hair. This POKéMON stimulates its leg muscles with electric charges. These jolts of power give its legs explosive acceleration performance.',
     eggBase: 'potw-309', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 26, levelTo: 'potw-310',
@@ -1739,7 +1739,7 @@ export const hoennBuilder = {
   'potw-310': ensurePkmnBuilder({
     species: 'Manectric',
     type1: 'Electric',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'MANECTRIC is constantly discharging electricity from its mane. The sparks sometimes ignite forest fires. When it enters a battle, this POKéMON creates thunderclouds.',
     eggBase: 'potw-309', eggGroup: ['Field'], eggCycles: 20,
     hp: 70, attack: 75, defense: 60, spAttack: 105, spDefense: 60, speed: 105,
@@ -1883,7 +1883,7 @@ export const hoennBuilder = {
   'potw-315': ensurePkmnBuilder({
     species: 'Roselia',
     type1: 'Grass', type2: 'Poison',
-    tiers: ['Traditional', 'Emerald Cup', 'GigantaCup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'GigantaCup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `ROSELIA shoots sharp thorns as projectiles at any opponent that tries to steal the flowers on its arms. The aroma of this POKéMON brings serenity to living things.`,
     eggBase: 'potw-315', eggGroup: ['Fairy', 'Grass'], levelTo: 'potw-407', eggCycles: 20,
     hp: 50, attack: 60, defense: 45, spAttack: 100, spDefense: 80, speed: 65,
@@ -1911,7 +1911,7 @@ export const hoennBuilder = {
   'potw-316': ensurePkmnBuilder({
     species: 'Gulpin',
     type1: 'Poison',
-    tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `Virtually all of GULPIN's body is its stomach. As a result, it can swallow something its own size. This POKéMON's stomach contains a special fluid that digests anything.`,
     eggBase: 'potw-316', eggGroup: ['Amorphous'], eggCycles: 20,
     levelAt: 26, levelTo: 'potw-317',
@@ -1939,7 +1939,7 @@ export const hoennBuilder = {
   'potw-317': ensurePkmnBuilder({
     species: 'Swalot',
     type1: 'Poison',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'],
     pokedex: `When SWALOT spots prey, it spurts out a hideously toxic fluid from its pores and sprays the target. Once the prey has weakened, this POKéMON gulps it down whole with its cavernous mouth.`,
     eggBase: 'potw-316', eggGroup: ['Amorphous'], eggCycles: 20,
     hp: 100, attack: 73, defense: 83, spAttack: 73, spDefense: 83, speed: 55,
@@ -1966,7 +1966,7 @@ export const hoennBuilder = {
   }),
   'potw-318': ensurePkmnBuilder({
     species: 'Carvanha',
-    type1: 'Water', type2: 'Dark', tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Water', type2: 'Dark', tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `CARVANHA's strongly developed jaws and its sharply pointed fangs pack the destructive power to rip out boat hulls. Many boats have been attacked and sunk by this POKéMON.`,
     eggBase: 'potw-318', eggGroup: ['Water 2'], eggCycles: 20,
     levelAt: 30, levelTo: 'potw-319',
@@ -1994,7 +1994,7 @@ export const hoennBuilder = {
   'potw-319': ensurePkmnBuilder({
     species: 'Sharpedo',
     type1: 'Water', type2: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `Nicknamed "the bully of the sea," SHARPEDO is widely feared. Its cruel fangs grow back immediately if they snap off. Just one of these POKéMON can thoroughly tear apart a supertanker.`,
     eggBase: 'potw-318', eggGroup: ['Water 2'], eggCycles: 20,
     hp: 70, attack: 120, defense: 40, spAttack: 95, spDefense: 40, speed: 95,
@@ -2081,7 +2081,7 @@ export const hoennBuilder = {
   }),
   'potw-322': ensurePkmnBuilder({
     species: 'Numel',
-    type1: 'Fire', type2: 'Ground', tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Fire', type2: 'Ground', tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `NUMEL is extremely dull witted - it doesn't notice being hit. However, it can't stand hunger for even a second. This POKéMON's body is a seething cauldron of boiling magma.`,
     eggBase: 'potw-322', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 33, levelTo: 'potw-323',
@@ -2111,7 +2111,7 @@ export const hoennBuilder = {
   'potw-323': ensurePkmnBuilder({
     species: 'Camerupt',
     type1: 'Fire', type2: 'Ground',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `CAMERUPT has a volcano inside its body. Magma of 18,000 degrees F courses through its body. Occasionally, the humps on this POKéMON's back erupt, spewing the superheated magma.`,
     eggBase: 'potw-322', eggGroup: ['Field'], eggCycles: 20,
     hp: 70, attack: 100, defense: 70, spAttack: 105, spDefense: 75, speed: 40,
@@ -2174,7 +2174,7 @@ export const hoennBuilder = {
   }),
   'potw-325': ensurePkmnBuilder({
     species: 'Spoink',
-    type1: 'Psychic', tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    type1: 'Psychic', tiers: ['Tiny Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `SPOINK bounces around on its tail. The shock of its bouncing makes its heart pump. As a result, this POKéMON cannot afford to stop bouncing - if it stops, its heart will stop.`,
     eggBase: 'potw-325', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 32, levelTo: 'potw-326',
@@ -2203,7 +2203,7 @@ export const hoennBuilder = {
   }),
   'potw-326': ensurePkmnBuilder({
     species: 'Grumpig',
-    type1: 'Psychic', release: 'greatball',  tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    type1: 'Psychic', release: 'greatball',  tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `GRUMPIG uses the black pearls on its body to amplify its psychic power waves for gaining total control over its foe. When this POKéMON uses its special power, its snorting breath grows labored.`,
     eggBase: 'potw-325', eggGroup: ['Field'], eggCycles: 20,
     hp: 80, attack: 45, defense: 65, spAttack: 90, spDefense: 110, speed: 80,
@@ -2410,7 +2410,7 @@ export const hoennBuilder = {
   }),
   'potw-333': ensurePkmnBuilder({
     species: 'Swablu',
-    type1: 'Normal', type2: 'Flying', tiers: ['Tiny Cup', 'Sky Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Normal', type2: 'Flying', tiers: ['Tiny Cup', 'Sky Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `SWABLU has light and fluffy wings that are like cottony clouds. This POKéMON is not frightened of people. It lands on the heads of people and sits there like a cotton-fluff hat.`,
     eggBase: 'potw-333', eggGroup: ['Flying', 'Dragon'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-334',
@@ -2439,7 +2439,7 @@ export const hoennBuilder = {
   'potw-334': ensurePkmnBuilder({
     species: 'Altaria',
     type1: 'Dragon', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `ALTARIA dances and wheels through the sky among billowing, cotton-like clouds. By singing melodies in its crystal-clear voice, this POKéMON makes its listeners experience dreamy wonderment.`,
     eggBase: 'potw-333', eggGroup: ['Flying', 'Dragon'], eggCycles: 20,
     hp: 75, attack: 70, defense: 90, spAttack: 70, spDefense: 105, speed: 80,
@@ -2477,7 +2477,7 @@ export const hoennBuilder = {
   'potw-335': ensurePkmnBuilder({
     species: 'Zangoose',
     type1: 'Normal',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `Memories of battling its arch-rival SEVIPER are etched into every cell of ZANGOOSE's body. This POKéMON adroitly dodges attacks with incredible agility.`,
     eggBase: 'potw-335', eggGroup: ['Field'], eggCycles: 20,
     hp: 75, attack: 115, defense: 60, spAttack: 60, spDefense: 60, speed: 90,
@@ -2510,7 +2510,7 @@ export const hoennBuilder = {
   'potw-336': ensurePkmnBuilder({
     species: 'Seviper',
     type1: 'Poison',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `SEVIPER shares a generations-long feud with ZANGOOSE. The scars on its body are evidence of vicious battles. This POKéMON attacks using its sword- edged tail.`,
     eggBase: 'potw-336', eggGroup: ['Field', 'Dragon'], eggCycles: 20,
     hp: 73, attack: 100, defense: 60, spAttack: 100, spDefense: 60, speed: 65,
@@ -2884,7 +2884,7 @@ export const hoennBuilder = {
   }),
   'potw-349': ensurePkmnBuilder({
     species: 'Feebas',
-    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
+    type1: 'Water', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'],
     levelTo: 'potw-350',
     pokedex: `FEEBAS's fins are ragged and tattered from the start of its life. Because of its shoddy appearance, this POKéMON is largely ignored. It is capable of living in both the sea and in rivers.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'], eggCycles: 20,
@@ -2912,7 +2912,7 @@ export const hoennBuilder = {
   'potw-350': ensurePkmnBuilder({
     species: 'Milotic',
     type1: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `MILOTIC is said to be the most beautiful of all the POKéMON. It has the power to becalm such emotions as anger and hostility to quell bitter feuding.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'], eggCycles: 20,
     hp: 95, attack: 60, defense: 79, spAttack: 100, spDefense: 125, speed: 81,
@@ -3012,7 +3012,7 @@ export const hoennBuilder = {
   }),
   'potw-352': ensurePkmnBuilder({
     species: 'Kecleon',
-    type1: 'Normal', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup'/*, 'Lumiose DLC Cup'*/],
+    type1: 'Normal', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'Lumiose DLC Cup'],
     pokedex: `KECLEON is capable of changing its body colors at will to blend in with its surroundings. There is one exception - this POKéMON can't change the zigzag pattern on its belly.`,
     eggBase: 'potw-352', eggGroup: ['Field'], eggCycles: 20,
     hp: 60, attack: 90, defense: 70, spAttack: 60, spDefense: 120, speed: 40,
@@ -3040,7 +3040,7 @@ export const hoennBuilder = {
   }),
   'potw-353': ensurePkmnBuilder({
     species: 'Shuppet',
-    type1: 'Ghost', tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Ghost', tiers: ['Tiny Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `SHUPPET is attracted by feelings of jealousy and vindictiveness. If someone develops strong feelings of vengeance, this POKéMON will appear in a swarm and line up beneath the eaves of that person's home.`,
     eggBase: 'potw-353', eggGroup: ['Amorphous'], eggCycles: 25,
     levelAt: 37, levelTo: 'potw-354',
@@ -3070,7 +3070,7 @@ export const hoennBuilder = {
   'potw-354': ensurePkmnBuilder({
     species: 'Banette',
     type1: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Ultra Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `BANETTE generates energy for laying strong curses by sticking pins into its own body. This POKéMON was originally a pitiful plush doll that was thrown away.`,
     eggBase: 'potw-353', eggGroup: ['Amorphous'], eggCycles: 25,
     hp: 64, attack: 115, defense: 65, spAttack: 83, spDefense: 63, speed: 65,
@@ -3190,7 +3190,7 @@ export const hoennBuilder = {
   'potw-358': ensurePkmnBuilder({
     species: 'Chimecho',
     type1: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Sky Cup', 'Arceus Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.`,
     eggBase: 'potw-358', eggGroup: ['Amorphous'], eggCycles: 25,
     hp: 65, attack: 50, defense: 70, spAttack: 95, spDefense: 80, speed: 65,
@@ -3224,7 +3224,7 @@ export const hoennBuilder = {
   'potw-359': ensurePkmnBuilder({
     species: 'Absol',
     type1: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Prime Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `Every time ABSOL appears before people, it is followed by a disaster such as an earthquake or a tidal wave. As a result, it came to be known as the disaster POKéMON.`,
     eggBase: 'potw-359', eggGroup: ['Field'], eggCycles: 25,
     hp: 65, attack: 130, defense: 60, spAttack: 75, spDefense: 60, speed: 75,
@@ -3284,7 +3284,7 @@ export const hoennBuilder = {
   }),
   'potw-361': ensurePkmnBuilder({
     species: 'Snorunt', gender: ['male', 'female'],
-    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'], eggCycles: 20,
@@ -3312,7 +3312,7 @@ export const hoennBuilder = {
   // To get a valid key when using Dawn Stone
   'potw-361-female': ensurePkmnBuilder({
     species: 'Snorunt',
-    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Ice', tiers: ['Tiny Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'], eggCycles: 20,
@@ -3332,7 +3332,7 @@ export const hoennBuilder = {
   'potw-362': ensurePkmnBuilder({
     species: 'Glalie', gender: ['male', 'female'],
     type1: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Arceus Cup', 'Alolan Cup', 'Ultra Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'], eggCycles: 20,
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
@@ -3580,7 +3580,7 @@ export const hoennBuilder = {
   }),
   'potw-371': ensurePkmnBuilder({
     species: 'Bagon',
-    type1: 'Dragon', tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Dragon', tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `BAGON has a dream of one day soaring in the sky. In doomed efforts to fly, this POKéMON hurls itself off cliffs. As a result of its dives, its head has grown tough and as hard as tempered steel.`,
     eggBase: 'potw-371', eggGroup: ['Dragon'], eggCycles: 40, release: 'greatball',
     levelAt: 30, levelTo: 'potw-372',
@@ -3611,7 +3611,7 @@ export const hoennBuilder = {
     type1: 'Dragon',
     pokedex: `Inside SHELGON's armor-like shell, cells are in the midst of transformation to create an entirely new body. This POKéMON's shell is extremely heavy, making its movements sluggish.`,
     eggBase: 'potw-371', eggGroup: ['Dragon'], eggCycles: 40,
-    levelAt: 50, levelTo: 'potw-373', release: 'greatball', tiers: ['Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    levelAt: 50, levelTo: 'potw-373', release: 'greatball', tiers: ['Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     hp: 65, attack: 95, defense: 100, spAttack: 60, spDefense: 50, speed: 50,
     move: ['Dragon Breath'],
     moveTMs: [
@@ -3636,7 +3636,7 @@ export const hoennBuilder = {
   'potw-373': ensurePkmnBuilder({
     species: 'Salamence',
     type1: 'Dragon', type2: 'Flying',
-    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Kalos Cup', 'Sky Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `SALAMENCE came about as a result of a strong, long-held dream of growing wings. It is said that this powerful desire triggered a sudden mutation in this POKéMON's cells, causing it to sprout its magnificent wings.`,
     eggBase: 'potw-371', eggGroup: ['Dragon',], eggCycles: 40, release: 'ultraball',
     hp: 95, attack: 135, defense: 80, spAttack: 110, spDefense: 80, speed: 100,
@@ -3671,7 +3671,7 @@ export const hoennBuilder = {
   }),
   'potw-374': ensurePkmnBuilder({
     species: 'Beldum',
-    type1: 'Steel', type2: 'Psychic', tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Steel', type2: 'Psychic', tiers: ['Tiny Cup', 'Ultra Cup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `Instead of blood, a powerful magnetic force courses throughout BELDUM's body. This POKéMON communicates with others by sending controlled pulses of magnetism.`,
     eggBase: 'potw-374', eggGroup: ['Mineral',], eggCycles: 40, release: 'greatball',
     levelAt: 20, levelTo: 'potw-375',
@@ -3692,7 +3692,7 @@ export const hoennBuilder = {
   }),
   'potw-375': ensurePkmnBuilder({
     species: 'Metang',
-    type1: 'Steel', type2: 'Psychic', tiers: ['Ultra Cup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    type1: 'Steel', type2: 'Psychic', tiers: ['Ultra Cup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `When two BELDUM fuse together, METANG is formed. The brains of the BELDUM are joined by a magnetic nervous system. By linking its brains magnetically, this POKéMON generates strong psychokinetic power.`,
     eggBase: 'potw-374', eggGroup: ['Mineral'], eggCycles: 40,
     levelAt: 45, levelTo: 'potw-376', release: 'greatball',
@@ -3722,7 +3722,7 @@ export const hoennBuilder = {
   'potw-376': ensurePkmnBuilder({
     species: 'Metagross',
     type1: 'Steel', type2: 'Psychic',
-    tiers: ['Traditional', 'Emerald Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Alolan Cup', 'Ultra Cup', 'Crown Cup', 'Lumiose Cup', 'Lumiose DLC Cup'],
     pokedex: `METAGROSS has four brains in total. Combined, the four brains can breeze through difficult calculations faster than a supercomputer. This POKéMON can float in the air by tucking in its four legs.`,
     eggBase: 'potw-374', eggGroup: ['Mineral',], eggCycles: 40, release: 'ultraball',
     hp: 80, attack: 135, defense: 130, spAttack: 95, spDefense: 90, speed: 70,
@@ -3911,7 +3911,7 @@ export const hoennBuilder = {
     species: 'Kyogre',
     type1: 'Water',
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 352, eggCycles: -1,
-    tiers: ['Traditional', 'Emerald Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
     move: ['Water Spout'],
@@ -3943,7 +3943,7 @@ export const hoennBuilder = {
     species: 'Groudon',
     type1: 'Ground',
     shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 950, eggCycles: -1,
-    tiers: ['Traditional', 'Emerald Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'Emerald Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'],
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
     move: ['Earthquake'],
@@ -3980,7 +3980,7 @@ export const hoennBuilder = {
      species: 'Rayquaza',
      type1: 'Dragon', type2: 'Flying',
      shiny: 'SYNCABLE', release: 'ultraball', rarity: 'LEGENDARY', weight: 206.5, eggCycles: -1,
-     tiers: ['Traditional', 'Emerald Cup', 'Sky Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/],
+     tiers: ['Traditional', 'Emerald Cup', 'Sky Cup', 'Treasure Cup', 'Lumiose DLC Cup'],
      pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
      hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
      move: ['Outrage', 'Air Slash'],

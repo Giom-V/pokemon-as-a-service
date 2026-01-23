@@ -19,8 +19,8 @@ export type Tier =
   'Arceus Cup' |
   'Terastallize Cup' |
   'Treasure Cup' |
-  // 'Lumiose Cup' |
-  // 'Lumiose DLC Cup' |
+  'Lumiose Cup' |
+  'Lumiose DLC Cup' |
   // 'Illumina Cup' |
   'Prime Cup' |
   'Beginners Cup' |
@@ -538,6 +538,67 @@ const TeraDlcCupPrizeList: PrizeList = [{
     ...Prizes.SV_HMS, ...Prizes.SV_DLC_ITEMS, 'terastellar'],
 }]
 
+const LumioseCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: 6,
+  items: ['greatball', ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: 24,
+  items: ['ultraball', ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE, ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TYPE_XY_ITEMS, ...Prizes.TMS_XY],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TYPE_XY_ITEMS,
+    ...Prizes.TMS_XY],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_XY_ITEMS,
+    ...Prizes.TMS_XY, 'teragrass', 'terafire', 'terawater',
+  ],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_XY_ITEMS,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY, ...Prizes.LUMIOSE_ITEMS],
+}]
+
+const LumioseDlcCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: 6,
+  items: ['greatball', ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: 24,
+  items: ['ultraball', ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE, ...Prizes.TYPE_XY_ITEMS],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TYPE_XY_ITEMS, ...Prizes.TMS_XY],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TYPE_XY_ITEMS,
+    ...Prizes.TMS_XY],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_XY_ITEMS,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY,
+  ],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_XY_ITEMS,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY, ...Prizes.LUMIOSE_ITEMS,
+    ...Prizes.HYPERDIMENSION_ITEMS],
+}]
+
 const TinyCupPrizeList: PrizeList = [{
   wins: -1,
   items: ['pokeball', 'tinymushroom'],
@@ -755,29 +816,29 @@ const TreasureCup: BattleTier = {
   prizes: TeraDlcCupPrizeList,
 }
 
-// const LumioseCup: BattleTier = {
-//   label: 'Lumiose Cup',
-//   icon: 'battle-lumiose',
-//   rules: {
-//     fieldSize: 1,
-//     partySize: 1,
-//     mega: true, zmoves: false,
-//     maxWins: 0, tera: false,
-//   },
-//   prizes: TeraDlcCupPrizeList,
-// }
+const LumioseCup: BattleTier = {
+  label: 'Lumiose Battle Cup',
+  icon: 'battle-lumiose',
+  rules: {
+    fieldSize: 1,
+    partySize: 1,
+    mega: true, zmoves: false,
+    maxWins: 0, tera: false,
+  },
+  prizes: LumioseCupPrizeList,
+}
 
-// const LumioseDlcCup: BattleTier = {
-//   label: 'Hyperspace Cup',
-//   icon: 'battle-lumiosedlc',
-//   rules: {
-//     fieldSize: 1,
-//     partySize: 3,
-//     mega: true, zmoves: false,
-//     maxWins: 0, tera: false,
-//   },
-//   prizes: TeraDlcCupPrizeList,
-// }
+const LumioseDlcCup: BattleTier = {
+  label: 'Hyperspace Cup',
+  icon: 'battle-lumiosedlc',
+  rules: {
+    fieldSize: 1,
+    partySize: 3,
+    mega: true, zmoves: false,
+    maxWins: 0, tera: false,
+  },
+  prizes: LumioseDlcCupPrizeList,
+}
 
 // const IlluminaCup: BattleTier = {
 //   label: 'Illumina Cup',
@@ -861,6 +922,9 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Arceus Cup': ArceusCup,
   'Terastallize Cup': TerastallizeCup,
   'Treasure Cup': TreasureCup,
+  'Lumiose Cup': LumioseCup,
+  'Lumiose DLC Cup': LumioseDlcCup,
+  // 'Illumina Cup': IlluminaCup,
   'Prime Cup': PrimeCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,

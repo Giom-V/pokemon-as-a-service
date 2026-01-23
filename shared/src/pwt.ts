@@ -14375,7 +14375,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Gaeric',
         `A leader of the Pearl Clan in Hisui.`)
   },
-  Akari: {
+  PKGR_AKARI: {
     key: 'akari', name: 'Akari', subtitle: 'Galaxy Team',
     body: 'A leader of the Galaxy Team.',
     color: 'silver', image: '/images/sprites/trading/akari-silver.png',
@@ -14385,7 +14385,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Akari',
         `A leader of the Galaxy Team in Hisui.`)
   },
-  Kamado: {
+  PKGR_KAMADO: {
     key: 'kamado', name: 'Kamado', subtitle: 'Galaxy Team',
     body: 'A leader of the Galaxy Team.',
     color: 'silver', image: '/images/sprites/trading/kamado-silver.png',
@@ -14395,7 +14395,7 @@ export const TradingCardRegistry: Record<string, TradingCardRegistrant> = {
     systemPrompt: buildSystemPrompt('Kamado',
         `A leader of the Galaxy Team in Hisui.`)
   },
-  Volo: {
+  PKGR_VOLO: {
     key: 'volo', name: 'Volo', subtitle: 'Gingko Guild',
     body: 'A traveling merchant and member of the Gingko Guild.',
     color: 'silver', image: '/images/sprites/trading/volo-silver.png',

@@ -418,6 +418,14 @@ export const TERA_SHARDS: ItemId[] = [
   'terasteel', 'terafairy',
 ]
 
+export const LUMIOSE_ITEMS: ItemId[] = [
+  'lumiosegalette',
+]
+
+export const HYPERDIMENSION_ITEMS: ItemId[] = [
+
+]
+
 /**
  * Pattern:
  *   Wins = Wins(T-1) + X

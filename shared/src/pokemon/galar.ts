@@ -3,7 +3,7 @@ import { ensurePkmnBuilder } from './types'
 export const galarBuilder = {
   'potw-052-galarian': ensurePkmnBuilder({
     species: 'Meowth', type1: 'Steel',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 4.2,
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 28, levelTo: 'potw-863',
@@ -111,7 +111,7 @@ export const galarBuilder = {
   }),
   'potw-080-galarian': ensurePkmnBuilder({
     species: 'Slowbro', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD', release: 'greatball',
     weight: 70.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A Shellder bite set off a chemical reaction with the spices inside Slowbro's body, causing Slowbro to become a Poison-type Pokémon.`,
@@ -140,7 +140,7 @@ export const galarBuilder = {
   }),
   'potw-083-galarian': ensurePkmnBuilder({
     species: "Farfetch'd", type1: 'Fighting',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 42,
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     evolveTo: ['potw-865'],
@@ -192,7 +192,7 @@ export const galarBuilder = {
   }),
   'potw-122-galarian': ensurePkmnBuilder({
     species: 'Mr. Mime', type1: 'Ice', type2: 'Psychic',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 54.5,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     levelAt: 42, levelTo: 'potw-866',
@@ -301,7 +301,7 @@ export const galarBuilder = {
   }),
   'potw-199-galarian': ensurePkmnBuilder({
     species: 'Slowking', type1: 'Poison', type2: 'Psychic',
-    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Crown Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD', release: 'greatball',
     weight: 79.5,
     eggBase: 'potw-079-galarian', eggGroup: ['Monster', 'Water 1'], eggCycles: 20,
     pokedex: `A combination of toxins and the shock of evolving has increased Shellder’s intelligence to the point that Shellder now controls Slowking.`,
@@ -359,7 +359,7 @@ export const galarBuilder = {
   }),
   'potw-263-galarian': ensurePkmnBuilder({
     species: 'Zigzagoon', type1: 'Dark', type2: 'Normal',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 17.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 20, levelTo: 'potw-264-galarian',
@@ -387,7 +387,7 @@ export const galarBuilder = {
   }),
   'potw-264-galarian': ensurePkmnBuilder({
     species: 'Linoone', type1: 'Dark', type2: 'Normal',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 32.5,
     eggBase: 'potw-263-galarian', eggGroup: ['Field'], eggCycles: 20,
     levelAt: 35, levelTo: 'potw-862',
@@ -492,7 +492,7 @@ export const galarBuilder = {
   }),
   'potw-562-galarian': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ground', type2: 'Ghost',
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 4.2,
     eggBase: 'potw-562-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 20,
     evolveTo: ['potw-867'],
@@ -972,7 +972,7 @@ export const galarBuilder = {
   }),
   'potw-827': ensurePkmnBuilder({
     species: 'Nickit', type1: 'Dark', 
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 8.9,
     eggBase: 'potw-827', eggGroup: ['Field'], eggCycles: 15,
     levelAt: 18, levelTo: 'potw-828',
@@ -996,7 +996,7 @@ export const galarBuilder = {
   }),
   'potw-828': ensurePkmnBuilder({
     species: 'Thievul', type1: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 19.9,
     eggBase: 'potw-827', eggGroup: ['Field'], eggCycles: 15,
     pokedex: `It secretly marks potential targets with a scent. By following the scent, it stalks its targets and steals from them when they least expect it.`,
@@ -1490,7 +1490,7 @@ export const galarBuilder = {
   }),
   'potw-848': ensurePkmnBuilder({
     species: 'Toxel', type1: 'Electric', type2: 'Poison', 
-    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Tiny Cup', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 11,
     eggGroup: [], eggCycles: 25,
     evolveTo: ['potw-849'], levelAt: 30,
@@ -1512,7 +1512,7 @@ export const galarBuilder = {
   }),
   'potw-849': ensurePkmnBuilder({
     species: 'Toxtricity', type1: 'Electric', type2: 'Poison', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 40, syncableForms: ['amped', 'low_key'], needForm: true,
     eggBase: 'potw-848', eggGroup: ['Human-Like'], eggCycles: 25,
     pokedex: `When this Pokémon sounds as if it's strumming a guitar, it's actually clawing at the protrusions on its chest to generate electricity.`,
@@ -1591,7 +1591,7 @@ export const galarBuilder = {
   }),
   'potw-852': ensurePkmnBuilder({
     species: 'Clobbopus', type1: 'Fighting', 
-    tiers: ['GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 4,
     eggBase: 'potw-852', eggGroup: ['Water 1', 'Human-Like'], eggCycles: 25,
     evolveTo: ['potw-853'],
@@ -1615,7 +1615,7 @@ export const galarBuilder = {
   }),
   'potw-853': ensurePkmnBuilder({
     species: 'Grapploct', type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 39,
     eggBase: 'potw-852', eggGroup: ['Water 1', 'Human-Like'], eggCycles: 25,
     pokedex: `A body made up of nothing but muscle makes the grappling moves this Pokémon performs with its tentacles tremendously powerful.`,
@@ -1846,7 +1846,7 @@ export const galarBuilder = {
   }),
   'potw-862': ensurePkmnBuilder({
     species: 'Obstagoon', type1: 'Dark', type2: 'Normal', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 46, release: 'greatball',
     eggBase: 'potw-263-galarian', eggGroup: [], eggCycles: 15,
     pokedex: `Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout—this move is known as Obstruct.`,
@@ -1872,7 +1872,7 @@ export const galarBuilder = {
   }),
   'potw-863': ensurePkmnBuilder({
     species: 'Perrserker', type1: 'Steel', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/],
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Prime Cup', 'Lumiose DLC Cup'],
     shiny: 'WILD', weight: 28, release: 'greatball',
     eggBase: 'potw-052-galarian', eggGroup: ['Field'], eggCycles: 20,
     pokedex: `What appears to be an iron helmet is actually hardened hair. This Pokémon lives for the thrill of battle.`,
@@ -1926,7 +1926,7 @@ export const galarBuilder = {
   }),
   'potw-865': ensurePkmnBuilder({
     species: "Sirfetch'd", type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 117, release: 'greatball',
     eggBase: 'potw-083-galarian', eggGroup: ['Flying', 'Field'], eggCycles: 20,
     pokedex: `Only Farfetch'd that have survived many battles can attain this evolution. When this Pokémon's leek withers, it will retire from combat.`,
@@ -1949,7 +1949,7 @@ export const galarBuilder = {
   }),
   'potw-866': ensurePkmnBuilder({
     species: 'Mr. Rime', type1: 'Ice', type2: 'Psychic', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD', release: 'greatball',
     weight: 58.2,
     eggBase: 'potw-122-galarian', eggGroup: ['Human-Like'], eggCycles: 25,
     pokedex: `It's highly skilled at tap-dancing. It waves its cane of ice in time with its graceful movements.`,
@@ -1977,7 +1977,7 @@ export const galarBuilder = {
   }),
   'potw-867': ensurePkmnBuilder({
     species: 'Runerigus', type1: 'Ground', type2: 'Ghost', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Lumiose DLC Cup'], shiny: 'WILD', release: 'ultraball',
     weight: 66.6,
     eggBase: 'potw-562-galarian', eggGroup: ['Mineral', 'Amorphous'], eggCycles: 25,
     pokedex: `A powerful curse was woven into an ancient painting. After absorbing the spirit of a Yamask, the painting began to move.`,
@@ -2065,7 +2065,7 @@ export const galarBuilder = {
   }),
   'potw-870': ensurePkmnBuilder({
     species: 'Falinks', type1: 'Fighting', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose Cup', 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 62,
     eggBase: 'potw-870', eggGroup: ['Fairy', 'Mineral'], eggCycles: 25,
     pokedex: `Five of them are troopers, and one is the brass. The brass's orders are absolute.`,
@@ -2238,7 +2238,7 @@ export const galarBuilder = {
   }),
   'potw-876': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal', gender: ['female', 'male'],
-    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
     pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.`,
@@ -2263,7 +2263,7 @@ export const galarBuilder = {
   }),
   'potw-876-male': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
     pokedex: `It uses the horns on its head to sense the emotions of others. Males will act as valets for those they serve, looking after their every need.`,
@@ -2288,7 +2288,7 @@ export const galarBuilder = {
   }),
   'potw-876-female': ensurePkmnBuilder({
     species: 'Indeedee', type1: 'Psychic', type2: 'Normal',
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Terastallize Cup', 'Treasure Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 28,
     eggBase: 'potw-876', eggGroup: ['Fairy'], eggCycles: 40,
     pokedex: `These intelligent Pokémon touch horns with each other to share information between them.`,
@@ -2313,7 +2313,7 @@ export const galarBuilder = {
   }),
   'potw-877': ensurePkmnBuilder({
     species: 'Morpeko', type1: 'Electric', type2: 'Dark', 
-    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup'/*, 'Lumiose DLC Cup'*/], shiny: 'WILD',
+    tiers: ['Traditional', 'GigantaCup', 'Crown Cup', 'Treasure Cup', 'Prime Cup', 'Lumiose DLC Cup'], shiny: 'WILD',
     weight: 3, syncableForms: ['full_belly', 'hangry'], needForm: true,
     eggBase: 'potw-877', eggGroup: ['Field', 'Fairy'], eggCycles: 10,
     pokedex: `As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It's also generating electricity.`,

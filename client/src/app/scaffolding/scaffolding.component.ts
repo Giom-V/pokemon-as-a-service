@@ -312,6 +312,8 @@ export class ScaffoldingComponent implements OnInit, OnDestroy, AfterViewInit {
       'battle-prime': 'images/sprites/icons/battle-prime.svg',
       'battle-tiny': 'images/sprites/icons/battle-tiny.svg',
       'battle-beginner': 'images/sprites/icons/battle-beginner.svg',
+      'battle-lumiose': 'images/sprites/icons/battle-lumiose.svg',
+      'battle-lumiosedlc': 'images/sprites/icons/battle-lumiosedlc.svg',
       // Menu Icons
       'menu-about': 'images/sprites/icons/menu-about.svg',
       'menu-achievements': 'images/sprites/icons/menu-achievements.svg',
